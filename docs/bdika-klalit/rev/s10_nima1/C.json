@@ -1,0 +1,274 @@
+{
+  "row": "s10:nima1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מתי לעזוב, מתי לבלום)", "result": "pass", "evidence": "code:src/game/h133/kevesh-model.js:43-73; code:src/game/h133/nima-model.js:71-83" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h133/nima.js:270 (X.line('',0)); code:src/game/h133/nima.js:142 (walkLine ריק); still:pc/02-ready.jpg; still:pc/09-play-early.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h133/nima-model.js:86-87; measure:profiles.pc.play.scriptLog drive gap 0.104 טפח → stars 1 q 0.5" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h133/nima.js:219-242 (הנחה אחת מסיימת את המשחקון; ניסיון חוזר רק בכניסה מחדש)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h133/nima-model.js:34 (אבן אחת)" },
+        { "test_he": "אין הצלחה בלי מיומנות (הקשה סתמית)", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps].gained=true, delta.score=50, stepCompleted=true" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (אין מדידה); code:src/game/h133/kit10.js:64 (חלון מהירות 0.1 שנ' מוסיף שיהוי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h133/nima.js:220 (busy רק אחרי ההנחה, שהיא סוף המשחקון)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.phone.eventLog.feedback juice craft:good + vibrate 10 + sound ui; code:src/game/h133/nima.js:220 thud+dust" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h133/nima.js:233-235 (מושלם! + שערה סביב המזבח + נבל)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1022-1024; code:src/game/h133/kit10.js:38" },
+        { "test_he": "המצב לא משתנה בשקט: רואים את הפער ברגע ההכרעה", "result": "fail", "evidence": "still:pc/08-play-driven.jpg; still:pc/09-play-early.jpg; still:phone/06-play-driven.jpg; still:phone/07-play-early.jpg (מסך כהה)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/10-hit.jpg; still:pc/11-burst-hit-1.jpg; still:pc/12-burst-hit-2.jpg (תיבה שחורה ענקית מכסה את האבן לפחות 200ms זמן משחק)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h133/nima.js:158-159 (קופסה/טריז בצבע לבן אחיד); code:src/game/h132/world.js:46; still:pc/02-ready.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "pass", "evidence": "still:pc/02-ready.jpg (גלילי עץ חומים מול אבן לבנה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h133/nima.js:165,196 (ה'סדק' תיבה שחורה MeshBasic); code:src/game/h133/nima.js:166 (נוצה = מישור שטוח); code:src/game/h133/nima.js:161 (גלגלות 8 פאות); still:pc/13-burst-hit-3.jpg (מתומן גלוי)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/32-L3-ready.jpg (אין אבן, אין מסלול, אין פאה); still:phone/07-play-early.jpg" },
+        { "test_he": "דמויות מהסט החדש ליד החפץ", "result": "pass", "evidence": "still:pc/02-ready.jpg; still:pc/14-burst-hit-4.jpg" },
+        { "test_he": "הקוד מפעיל לדמויות אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h133/nima.js:171-172 (role 'hold'); code:src/game/h109/kit.js:80 (hold רק מסובב פנים, אין ענף תנועה)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h133/nima-model.js:26-27 (רק אורך, מסה ושיפוע משתנים)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h133/nima-model.js:28,49-53 (פנייה במהירות עד 1.2)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h133/nima.js:261-262 (יד בכל רמה); code:src/game/h133/nima-model.js:18-20 (אותה סבולת, אותו קירוב והאטה פי 3 בכל רמה)" },
+        { "test_he": "הרמות נבדלות למראה", "result": "unknown", "evidence": "still:phone/30-L2-ready.jpg; still:phone/32-L3-ready.jpg (ברמה 3 לא רואים כלום)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: חלון 'מושלם' של כ-80ms בשחרור במהירות קבועה; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע/תנועה", "result": "pass", "evidence": "code:src/game/h133/nima.js:200 (גרירה וחריקת בלם רציפים)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h133/nima.js:220,231; measure:profiles.phone.eventLog.soundsByMoment.success=[ui]" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h133/nima.js:206 (נבל 392); code:src/game/h109/director.js:888" },
+        { "test_he": "צליל לטעות נבדל", "result": "fail", "evidence": "code:src/game/h133/nima.js:214 מול :220 (אותו thud לשריטה ולהנחה טובה; רק ה-X.loss מוסיף סדק)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.end=[star]" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:40,47 (לולאה אחת שמשנים לה עוצמה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:56" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h133/model.js:26-34 (3 רמות, מכפיל ×2/×4)" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/h133/model.js:156 (bestOf לפי כוכבים); code:src/game/h133/nima-model.js:87 (טוב ורחוק = כוכב אחד, אין שיפור נראה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "unknown", "evidence": "code:src/game/h133/nima.js:292 (האבן וקו הצל נמחקים בסוף); code:src/game/h133/nima.js:214 (שריטה נשמרת כפגם); still:phone/25-play-world.jpg" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "measure:profiles.pc.play.scriptLog nima1 stars 1 ב-0.104 טפח; code:src/game/h133/nima-model.js:87" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רגע ההכרעה עיוור: הקירוב מראה מסך כהה ותיבה שחורה במקום פער דק",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-driven.jpg" },
+        { "type": "still", "ref": "pc/09-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/10-hit.jpg" },
+        { "type": "code", "ref": "src/game/h133/nima.js:123 (CLOSE_FOV 7)" },
+        { "type": "code", "ref": "src/game/h133/nima.js:165,196 (slit = תיבה כהה בגובה 0.6 ורוחב 16)" }
+      ],
+      "child_impact_he": "בדיוק כשהאבן מתקרבת לקיר והזמן מואט, המסך נהיה סגול-שחור. הילד לא רואה את האבן, לא את הקיר ולא את הרווח, ולכן לא יכול לכוון. זה כל המשחק.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לבנות את הקירוב כך שרואים שני קצוות בהירים ופס צל דק ביניהם (צד מבט, FOV רחב יותר, בלי תיבה שחורה גבוהה). להוסיף סרגל טפחים או ניצוץ אור בפער שמצטמצם.",
+      "retest_he": "בצילומי play-driven ו-play-early רואים את פאת האבן, את פאת המזבח ואת הרווח ביניהם, בטלפון ובמחשב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שורת הוראה ואין הדגמה של הבלם והשחרור",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima.js:270 (X.line('',0))" },
+        { "type": "code", "ref": "src/game/h133/nima.js:261-265 (היד מראה רק גרירה)" },
+        { "type": "code", "ref": "src/game/h133/kit10.js:71 (בלם = החזקה 0.18 שנ' בלי תזוזה; ההנחה רק כשעוזבים את הבלם)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד גורר, האבן נוסעת, נעצרת ואחרי רגע מחליקה אחורה. אף אחד לא אמר לו שצריך להחזיק אצבע כדי לבלום ולעזוב כדי להניח. הוא ינסה שוב ושוב ולא יבין למה זה לא נגמר, או שיצליח במקרה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h133/kit10.js:51 (אותו אגודל גם בעבודה 3, הכבש)",
+      "fix_he": "שורה קצרה: 'גרור, החזק לבלום, עזוב להניח', ויד שמדגימה גרירה ואז עצירה והרמה. סימן בלם על האבן כשהאצבע מוחזקת.",
+      "retest_he": "צילום ready מראה שורת הוראה; ילד בלי הסבר מניח אבן עד הניסיון השלישי (בדיקה חיה).",
+      "needs_live": true
+    },
+    {
+      "title_he": "ניקוד לא משקף דיוק: הקשות אקראיות מסיימות, וכמעט-מושלם שווה כוכב אחד כמו רחוק",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[spam-taps]: gained=true, delta.score=50, stepCompleted=true" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: gap 0.104 טפח → grade good, stars 1, q 0.5" },
+        { "type": "code", "ref": "src/game/h133/nima-model.js:72-78,86-87" },
+        { "type": "code", "ref": "src/game/h133/nima.js:225-230 (העוזר מקרב אבן רחוקה בעצמו)" }
+      ],
+      "child_impact_he": "ילד שעצר במרחק שיערה מהמושלם מקבל אותו כוכב אחד ואותו בונוס 50 כמו ילד שהקיש בלי לכוון. אין סיבה להתאמץ.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טוב = 2 כוכבים, מושלם = 3, רחוק = כוכב אחד בלי בונוס; הנחה שנעשתה רחוק מאמה אחת לא נחשבת, האבן חוזרת.",
+      "retest_he": "ניסיון spam-taps לא מסיים את המשחקון; טוב נותן 2 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משחקון של אבן אחת ושחרור אחד",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima-model.js:34,71-83 (הנחה אחת = סוף)" },
+        { "type": "code", "ref": "src/game/h133/nima.js:219-242" }
+      ],
+      "child_impact_he": "כל העבודה היא דחיפה אחת ועזיבה אחת. אם זה יצא 'טוב' אין דרך לנסות שוב בלי לצאת ולהיכנס. אין תחושת יחידה שלמה (כלל 28).",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כמה אבנים בכל רמה (למשל שלוש אבנים אחרונות של הכבשים), או מקום לתקן: להרים ולנסות שוב לפני האישור של הנוצה.",
+      "retest_he": "ספירת הנחות במשחקון: 3 ומעלה, או אפשרות 'עוד ניסיון' בלי ניווט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן קופסה לבנה חלקה, גלילים מתומנים, נוצה שטוחה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima.js:158-161,166" },
+        { "type": "code", "ref": "src/game/h132/world.js:46 (y9white = צבע לבן בלבד)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/13-burst-hit-3.jpg" }
+      ],
+      "child_impact_he": "האבן שהילד מוביל נראית כמו קופסת פלסטיק לבנה, ובקירוב רואים בבירור שהגלגלת היא מתומן. זה נראה כמו אבטיפוס, לא כמו אבן מזבח.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h131/world.js:56 (box), src/game/h133/world.js:64 (wedge)",
+      "fix_he": "אבן עם קצוות מעוגלים קלות, מרקם סיד/אבן, פסי מפגש; גלילים 16 פאות ומעלה עם מרקם עץ; נוצה עם נפח.",
+      "retest_he": "צילום ready וקירוב: האבן נראית אבן, הגלגלת עגולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצוות עומד: ה'עוזר' והכהן בלי אנימציית משיכה, ובר2 העוזר מסתיר את האבן",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima.js:171-172 (role 'hold')" },
+        { "type": "code", "ref": "src/game/h109/kit.js:80-116 (ל-hold אין ענף תנועה)" },
+        { "type": "still", "ref": "phone/30-L2-ready.jpg" }
+      ],
+      "child_impact_he": "כתוב שהצוות מושך את האבן, אבל הדמויות רק עומדות ומחזיקות. ברמה 2 העוזר עומד בדיוק על האבן ומסתיר אותה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h109/kit.js:56",
+      "fix_he": "role 'pull' לעוזר עם חבל לאבן, תנוחת כריעה לכהן עם הנוצה; להזיז את העוזר לצד הלא-מצולם.",
+      "retest_he": "בכל צילום הדמויות בתנוחת עבודה ואינן מכסות את האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 בתחילת המשחקון לא רואים אבן, מסלול או פאה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/32-L3-ready.jpg" },
+        { "type": "code", "ref": "src/game/h133/nima.js:134-135 (אבן 1×1 ומצלמה ממרחק)" }
+      ],
+      "child_impact_he": "הילד רואה רצפה ויד. הוא לא יודע מה להזיז ולאן, ובוודאי לא רואה את הפינה שצריך לעבור לאט.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לכוון את מצלמת רמה 3 כך שרואים את האבן, את הפינה ואת פאת השלוחה, ולסמן את הפינה בסימן אתר.",
+      "retest_he": "צילום L3-ready מראה אבן, פינה ופאה ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 היא רק מספרים, והעזרה לא יורדת",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima-model.js:18-29" },
+        { "type": "code", "ref": "src/game/h133/nima.js:261-262" }
+      ],
+      "child_impact_he": "ברמה 2 רק הדרך ארוכה יותר והאבן קלה יותר; הקירוב, ההאטה פי 3, היד וסבולת המושלם זהים בכל רמה. ההאטה ליד הקיר מוחקת את רוב ההבדל במשקל.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: בלי האטה אוטומטית או האטה חלשה, או שיפוע צידי שצריך ליישר; רמה 3: בלי יד ובלי קירוב מלא. להצר את סבולת המושלם ברמות.",
+      "retest_he": "טבלת רמות בקוד שמראה כלל חדש ועזרה יורדת בכל רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חגיגה כפולה ומשולשת לפעולה אחת",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima.js:233-235 (מושלם! ואז שערה 3.4 שנ')" },
+        { "type": "code", "ref": "src/game/h133/kit10.js:38 (X.perfect)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1024 (perfectScreen)" }
+      ],
+      "child_impact_he": "על שחרור אחד מושלם יש ארבע חגיגות ברצף. השערה סביב המזבח יפה, אבל עם החותמת ומסך המושלם זה מרגיש ארוך.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:1022-1024",
+      "fix_he": "במשחקון של צעד אחד: לוותר על X.quick או על X.perfect ולהשאיר את השערה ואת מסך הסוף.",
+      "retest_he": "ספירת אירועי חגיגה במושלם: לכל היותר שניים לפני מסך הסוף.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אותו צליל חבטה לשריטה ולהנחה טובה",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima.js:214 (touch: V.thud)" },
+        { "type": "code", "ref": "src/game/h133/nima.js:220 (seated: V.thud)" }
+      ],
+      "child_impact_he": "הטעות וההצלחה נשמעות אותו דבר בהתחלה. ההבדל רק בצליל הנוסף של X.loss.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "לשריטה צליל גירוד אבן על אבן; להנחה חבטה רכה ונקישת עץ של הגלגלות.",
+      "retest_he": "בקוד שני צלילים שונים ל-touch ול-seated.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: לקרב אבן כבדה לקיר עד שערה ולעצור בזמן, בלי לגעת. זו מיומנות אמיתית של תזמון ובלימה, והשערה שרצה סביב המזבח במושלם היא תגמול מקורי.",
+    "worst": "רגע הדיוק עצמו עיוור: הקירוב מראה מסך כהה או תיבה שחורה, ואין שורה שמסבירה שעוזבים את הבלם כדי להניח.",
+    "prototype": "אבן קופסה לבנה, גלגלות מתומנות, נוצה שטוחה, דמויות שעומדות, ורמה 3 שבה לא רואים כלום בפתיחה.",
+    "needs_live": [
+      "האם ילד מגלה לבד את 'החזק לבלום, עזוב להניח'",
+      "חלון המושלם (כ-80ms בשחרור) עם שיהוי של חלון המהירות 0.1 שנ': האם זה קשה מדי לבן 8",
+      "תחושת המשקל וההאטה פי 3 ליד הקיר",
+      "עוצמת הגרירה והחריקה הרציפות",
+      "אורך רצף החגיגות במושלם",
+      "מסך הסיכום מראה 0 נקודות ו-0 כוכבים בצילום: האם זו ספירה מונפשת או באג",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "סבולת 'מושלם' של עשירית טפח והציונים לפי טפחים אינם מהמקור; לסמן המחשה", "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן המחשה או טיוטה'", "verified": false },
+    { "claim_he": "הכהן שמוריד נוצה ברווח כבדיקה, והשערה שרצה סביב המזבח, נראים המצאה; לסמן המחשה", "rule_or_source": "klalim-he.md כלל 37", "verified": false },
+    { "claim_he": "הקוד מצטט את רמב\"ם בית הבחירה ב, יג 'ואויר מעט היה מפסיק בין הכבש למזבח' ואת זבחים סב: לגבי הכבשים הקטנים; צריך לבדוק את הלשון במקור, ואת ייחוס 'פורח' לאבן הראש ברמה 1", "rule_or_source": "nima-model.js:2-3; klalim-he.md כלל 37", "verified": false },
+    { "claim_he": "האיפיון shlav-10-he.md שהקוד מצטט לא קיים במאגר", "rule_or_source": "map.json notes; shared.md §9.7", "verified": true }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה עצמה טובה: דחיפה, בלימה ועצירה בשערה מהקיר. אבל ברגע ההכרעה המסך כהה, אין הסבר לבלם ולשחרור, וההקשה הסתמית מסיימת עם אותו כוכב כמו כמעט-מושלם. המראה אבטיפוס (קופסה לבנה, מתומנים, דמויות עומדות), ורמה 2 רק משנה מספרים."
+}

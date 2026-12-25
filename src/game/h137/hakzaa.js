@@ -10,7 +10,9 @@
  *   · nothing held to keep a state: the plane rests on the board where it was left, the wheel keeps its notch.
  * The camera never moves while a finger is down. Juice: the curled chip (one long chip when clean), the creak turning to a hiss, the
  * charcoal fading cell by cell, the clean tone and the wood's sheen when the board is flat; the board rises to the House. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { BOOK } from '../world/grid.js';
+import { planeBody, planeHorn } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 67)
 import * as K from './hakzaa-model.js';
 import { WORDS } from './model.js';
 import { mats14, box } from './look.js';
@@ -18,7 +20,7 @@ import { award, extra, hurt, finish, V3, lens, voices14, ring, HANDS, dp, finger
 
 const S14 = BOOK.s14, YD = S14.yard, HK = K.HK;
 export const HT = Object.freeze({ HANDLE: 56, WHEEL: 56, SKEW_DP: 40, LEAN_DP: 35, LEAN_LOCK: 24, NOTCH_DP: 28, TAP: 0.25, TAP_DP: 12, FOV: 40, EL: 45, SIDE: 15 });
-const RAD = Math.PI / 180, M_DP = 0.01, WH = [0, 1.25, -0.36];   // (the wheel on its post, over the plane's middle and back)   // (a board dp in metres)
+const RAD = Math.PI / 180, M_DP = 0.01, WH = GOVA1 ? [0, 0.84, -0.3] : [0, 1.25, -0.36];   // (the wheel on its post, over the plane's middle and back)   // (a board dp in metres)
 const NAMES = K.NAMES;
 
 function make(m, X) {
@@ -92,11 +94,13 @@ function make(m, X) {
   box(X, Mt.y14wood, -PL / 2 + 0.05, 0.2, -0.11, PL / 2 - 0.05, 0.26, 0.11, plane);
   const hA = box(X, Mt.y14wood, -PL / 2 + 0.02, 0.2, -0.07, -PL / 2 + 0.2, 0.46, 0.07, plane);   // (the handle at the −x end)
   const hB = box(X, Mt.y14wood, PL / 2 - 0.2, 0.2, -0.07, PL / 2 - 0.02, 0.46, 0.07, plane);     // (the handle at the +x end)
-  const post = box(X, Mt.y14woodD, -0.03, 0.235, -0.21, 0.03, 1.275, -0.15, plane); post.rotation.x = -Math.atan2(WH[2] * -1, WH[1] - 0.26);   // (leaning back: the wheel ≥ 20 dp clear of both handles' targets on the screen)
+  if (OR) { for (const c of [...plane.children]) c.visible = false; plane.add(planeBody(T, PL, Mt.y14wood, Mt.y14woodD), planeHorn(T, -PL / 2 + 0.11, -1, 0.46, Mt.y14wood), planeHorn(T, PL / 2 - 0.11, 1, 0.46, Mt.y14wood)); }
+  const post = box(X, Mt.y14woodD, -0.03, 0.235, -0.21, 0.03, WH[1] + 0.025, -0.15, plane); post.rotation.x = -Math.atan2(WH[2] * -1, WH[1] - 0.26);   // (leaning back: the wheel ≥ 20 dp clear of both handles' targets on the screen)
   const wheel = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.06, 18), Mt.y14woodL); wheel.rotation.x = Math.PI / 2; wheel.position.set(0, WH[1], WH[2]); plane.add(wheel);
   const notch = box(X, Mt.y14dark, -0.02, 0, -0.035, 0.02, 0.2, 0.035, wheel); notch.position.set(0, 0.04, 0); notch.rotation.set(Math.PI / 2, 0, 0);
-  const capA = box(X, Mt.y14handR, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capA.position.x = -PL / 2 + 0.11;
-  const capB = box(X, Mt.y14handL, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capB.position.x = PL / 2 - 0.11;
+  const capOf = (m) => { const c = new T.Mesh(new T.SphereGeometry(0.075, 14, 10), m); c.position.y = 0.48; plane.add(c); return c; };
+  const capA = OR ? capOf(Mt.y14handR) : box(X, Mt.y14handR, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capA.position.x = -PL / 2 + 0.11;
+  const capB = OR ? capOf(Mt.y14handL) : box(X, Mt.y14handL, -0.06, 0.46, -0.06, 0.06, 0.5, 0.06, plane); capB.position.x = PL / 2 - 0.11;
   void post;
   const rings = { work: ring(HANDS.R), helper: ring(HANDS.L) };
   // the depth's word under the wheel (three names, no millimetres), and level 3's gauge
@@ -113,11 +117,17 @@ function make(m, X) {
   let twist0 = null;
   const gaugeEl = lv === 3 ? ui('h137-gauge', 'position:fixed;z-index:4;pointer-events:none;right:14px;top:70px;width:22px;height:120px;border-radius:6px;background:#F6EAD2cc;border:2px solid #7A4E2C') : null;
   const gaugeMk = gaugeEl ? (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-4px;width:26px;height:4px;background:#7A2E1A;border-radius:2px'; gaugeEl.appendChild(d); const band = document.createElement('div'); band.style.cssText = `position:absolute;left:0;width:22px;top:${60 - 60 * HK.GAUGE / 1.0}px;height:${120 * HK.GAUGE / 1.0}px;background:#9EE08A88`; gaugeEl.appendChild(band); return d; })() : null;
-  try { X.kohen(false); } catch (e) { /* (the board and the plane only: the hands are the player's) */ }
+  // ── bamai-2 ── (the plane ran along the board by itself, two coloured balls for hands: he stands behind the board, his face to us, his two
+  // hands on its horns, and walks along with it)
+  if (GOVA1 && X.hands) {
+    const zS = BZ - BW / 2 - 0.26, feet = { x: 0, z: zS, yaw: 0 }, q = { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 0, y: 1, z: 0 }, feet }; capA.visible = capB.visible = false;
+    try { X.kohen(true); X.stages.hero.place({ x: BX, z: zS, face: [BX, BZ] }); } catch (e) { /* */ }
+    X.hands(() => { plane.updateWorldMatrix(true, false); plane.localToWorld(q.R.set(-PL / 2 + 0.11, 0.4, 0)); plane.localToWorld(q.L.set(PL / 2 - 0.11, 0.4, 0)); feet.x = plane.position.x; return q; });
+  } else try { X.kohen(false); } catch (e) { /* (the board and the plane only: the hands are the player's) */ }
   // ── the view: fixed (45° over, 15° off the side), the board 300 dp: the distance that makes a metre 100 dp at this lens
   const cam0 = X.camera, fov0 = cam0.fov;
-  const D = 360 / (200 * Math.tan(HT.FOV / 2 * RAD));
-  const aim = [BX, TOP + 0.55, BZ - 0.1];   // (the board low in the frame: the wheel clear of the top bar)
+  const D = 360 / (200 * Math.tan(HT.FOV / 2 * RAD)) * (GOVA1 ? 1.22 : 1);
+  const aim = [BX, TOP + (GOVA1 ? 1.25 : 0.55), BZ - 0.1];   // (the board low in the frame: the wheel clear of the top bar)
   const eye = [aim[0] + D * Math.cos(HT.EL * RAD) * Math.sin(HT.SIDE * RAD), aim[1] + D * Math.sin(HT.EL * RAD), aim[2] + D * Math.cos(HT.EL * RAD) * Math.cos(HT.SIDE * RAD)];
   function view(d = 0.6) { lens(X, HT.FOV); X.shot(eye, aim, d); }
   // ── screen helpers: the board's axis on the screen, a point's board dp along it and across it

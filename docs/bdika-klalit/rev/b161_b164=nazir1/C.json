@@ -1,0 +1,221 @@
+{
+  "row": "b161:b164=nazir1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:29 (התשובה למיון כתובה בבאנר) + code:src/game/h161/m-cards5.js:27 (סדר המגש = סדר המדפים); רק בגילוח יש משתנה אמיתי (קשת), וגם הוא סף בינארי 0.55: code:src/game/h161/m-cards5.js:55" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (באנר החוק + 'גררו כל אחד למדף שלו' + חמישה מדפים עם שמות)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-common.js:5 (40/20/10 לפי מספר טעויות בלבד, לא לפי איכות); code:src/game/h161/act-cards5.js:17-19 (בטלפון המגש יושב על המדפים: הקשה בלי גרירה נספרת כטעות) + still:phone/06-play-mid.jpg" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: הרובוט לא הגיע לסוף (meta.profiles.pc.play.ended=false)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:42-49 (שלוש לחיצות אישור על כפתורים, שאלון ולא פעולה) + code:src/game/h161/act-cards5.js:47 (גרירת השער לדוד: גרירה סתמית בלי אתגר)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא נגע); אין צליל או סימון בהרמת פריט: code:src/game/h161/act-cards5.js:37" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 (רק השהיית סיום 1800ms אחרי done)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:45 (צליל pop + הפריט נוחת על המדף, still:pc/08-play-mid.jpg); אבל מעבר גילוח מוצלח: רק צליל 'ui' ונקודות נעלמות :46" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick רק לזהב); אבל המילה היא 'מדויק!' ולא 'מושלם!', ורק בסוף כל שלב (4 פעמים במשחקון), לא בכל צעד" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 + code:src/game/h160/kit160.js:52" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "code:src/game/h161/act-cards5.js:15 (הודעות pop ב-y=164, בדיוק על המגש ב-y=150 :19); אין רצף פריימים (meta bursts={})" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:24,60 (הכבשים, האיל והסל הם אימוג'י בעיגולים על קנבס) + still:pc/08-play-mid.jpg; הראש לגילוח הוא עיגול שטוח עם נקודות חומות :63-65; השער 🧶 והתנופה 🍖🍞🫓 אימוג'י :67,69" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:33 (הדוד גליל בצבע אחיד #5A4A3A, האש גליל כתום) + still:pc/08-play-mid.jpg (גליל כהה ומשטח כתום ליד הדמות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:33,60,63 + still:phone/06-play-mid.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (הדמות מוסתרת בין עיגולי המגש, הדוד לא נראה)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:17-19 (ambientDmut, חלוק צבעוני = עולה רגל) ; אין dmutAct באקט: code:src/game/h161/act-cards5.js:33; still:pc/08-play-mid.jpg (עומד ליד הדוד, לא עובד)" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:27 (רק ברמה 3 ובביקור זוגי: שני כבשים במקום איל); ספי הגילוח זהים בכל הרמות :55; רמה 2 = רמה 1 בלי חצי התנופה: code:src/game/h161/act-cards5.js:57" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:29 (באנר החוק עם התשובה מוצג בכל הרמות) + :57 (ברמה 3 הרמז מסגיר 'משהו חסר ומשהו עודף?')" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:35-36 (הודעה מסבירה במקרה שני הכבשים)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:37-38 (אין צליל בהרמת פריט או בתחילת גילוח)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:45,47,53 (pop, chime, starPop)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick עם צליל עולה) + code:src/game/h157/kit157.js:79" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:46 (ציצת שיער: רטט 20ms ומילה בלבד, בלי צליל); שאר הטעויות thud" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:54 (fanfare)" },
+        { "test_he": "אין הצטברות ויש השתקה", "result": "unknown", "evidence": "guess: השתקה גלובלית בהגדרות; עוצמה והצטברות דורשים בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:27 (רמה 2 כמעט זהה לרמה 1); code:src/game/h161/act-cards5.js:34 (האש מתלקחת ונרגעת, שום דבר לא נשאר בעולם)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h161/m-common.js:5 (ניקוד לפי מספר טעויות בלבד, אין מדד דיוק או שיא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המיון בלי החלטה: התשובה כתובה בבאנר, והפריטים כבר מסודרים מעל המדף הנכון",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:29 (law: 'כבשה לחטאת, כבש לעולה, איל לשלמים')" },
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:27 (items: kivsa, keves, ayil, sal = סדר המדפים chatat, olah, shelamim, sal)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד קורא את השורה העליונה וגורר כל עיגול ישר למטה. אין מה לחשוב, ואין הבדל בין ילד שיודע לילד שלא.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h161/act-cards5.js:17-19 (shelves/trayPos משותפים לצירופים)",
+      "fix_he": "לערבב את סדר המגש, להסתיר את החוק אחרי רמה 1 (או להציג רק אחרי טעות), ולהבדיל את הכבשה מהכבש במראה ולא בסימן ♀.",
+      "retest_he": "רמה 2: באנר החוק לא מציג את המיפוי, והמגש בסדר אחר מהמדפים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שעובדים עליהם הם אימוג'י ועיגולים שטוחים, הדוד והאש גלילים חשופים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:24,60 (בעלי החיים והסל: אימוג'י בתוך A.disc)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:63-65 (הראש לגילוח: עיגול בצבע עור ונקודות חומות)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:33 (A.cyl לדוד ולאש, צבע אחיד)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "זה נראה כמו דף עבודה עם מדבקות מעל העולם, לא כמו לשכה שבה מביאים כבשים ומגלחים נזיר. הלב של המשחקון (הגילוח) קורה על עיגול שטוח.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס-העל של Phase B שבו מצוירים הפריטים)",
+      "fix_he": "כבשה, כבש ואיל כדגמים בעולם (יש lambMesh ב-kit157.js:43 להתחלה), ראש הנזיר כדגם עם שיער שנעלם בפס התער, דוד נחושת עם אש חלקיקים.",
+      "retest_he": "צילום 800×360 בשלב המיון ובשלב הגילוח: כל חפץ פעיל הוא דגם תלת-ממדי עם חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגילוח, המיומנות היחידה, הוא סף כן/לא, והניקוד סופר טעויות ולא איכות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:55 (straight<0.55 = ציצה, אחרת נקי; אין דרגות)" },
+        { "type": "code", "ref": "src/game/h161/m-common.js:5 (40/20/10 לפי מספר טעויות)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:76 (המעבר הארוך נבחן רק לפי רוחב 1.2r)" }
+      ],
+      "child_impact_he": "מעבר מושלם ומעבר עקום שעבר את הסף נותנים אותו דבר. אין סיבה לנסות לגלח יפה יותר.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h160/m-common.js:3 (grade)",
+      "fix_he": "לתת ציון לכל מעבר לפי הדיוק (מהודר/כשר/ציצה), להראות את פס התער שנשאר, ולהקשיח את הסף ברמות 2 ו-3.",
+      "retest_he": "שני מעברים בדיוק שונה מקבלים ציון ותגובה שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון המגש יושב על המדפים: הקשה בלי גרירה נספרת כטעות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:17 (מדפים ב-y=H-190=170 כשגובה המסך 360)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:19 (מגש ב-y=150, רדיוס 34) + :45 (שחרור מעל מדף = מיון)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg (העיגולים מכסים את שמות 'עולה' ו'שלמים')" }
+      ],
+      "child_impact_he": "ילד שנוגע בכבשה כדי להרים אותה ועוזב מקבל 'לא המדף הזה' ורטט, ומפסיד ניקוד בלי שעשה כלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h161/act-cards5.js:17-19 (גם במשחקון הצירופים)",
+      "fix_he": "פריסה לפי גובה המסך: מגש למעלה, מדפים למטה עם מרווח, ושחרור בלי תזוזה של 20px ומעלה לא נחשב מיון.",
+      "retest_he": "ב-800×360 וב-640×360: הקשה ושחרור על פריט לא משנים ניקוד; אין חפיפה בין מגש למדפים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות כמעט זהות: רמה 2 היא רמה 1 בלי חצים, רמה 3 משנה רק פריט אחד ורק בביקור זוגי",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:27" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:57 (D.lv===1 רק ברמז התנופה)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget' (אין צילומי רמה 2-3)" }
+      ],
+      "child_impact_he": "מי שחוזר לכרטיס ברמה 2 משחק את אותו דבר בדיוק. אין תחושת התקדמות.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h161/m-cards5.js (אותה תבנית בכל ארבעת הכרטיסים)",
+      "fix_he": "לכל רמה כלל חדש: רמה 2 נזיר שנטמא או סל עם חסר, סדר האישור מוסתר; רמה 3 קימור מדויק יותר וחוק מוסתר. המקרה של שני הכבשים בכל ביקור ברמה 3.",
+      "retest_he": "צילום וקוד: ברמה 2 וברמה 3 יש כלל שאין ברמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדמות עומדת ליד הדוד ולא עובדת; אף אחד לא מגלח בעולם; התאורה חשוכה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:17-19 (ambientDmut בלי dmutAct)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:33" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "רואים גבר כהה עומד בפינה חשוכה. אין לשכה, אין נזיר שמגלח, אין עשן מהדוד.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh לכל Phase B)",
+      "fix_he": "הנזיר יושב ליד הדוד, כהן או עוזר מחזיק תער, והשיער נופל באמת; אור חם מהאש.",
+      "retest_he": "צילום אמצע משחק: דמות בתנוחת עבודה, הדוד מואר ומזוהה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הדופמין לצעד מגיע רק בסוף כל שלב, והמילה היא 'מדויק!' ולא 'מושלם!'",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.quick(at,'מדויק!') רק על אירוע score)" },
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:39,48,60,62 (ארבעה אירועי score בכל המשחקון)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:46 (מעבר גילוח נקי: רק צליל 'ui')" }
+      ],
+      "child_impact_he": "מעבר תער מצוין או כבש במקום הנכון מקבלים צליל קטן בלבד. ההבזק מגיע מאוחר, אחרי שלב שלם.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "לפי כלל 64: הבזק זהב על החפץ, צליל ו'מושלם!' על כל צעד נקי (מעבר תער, מיון ראשון נכון), לא רק בסוף השלב.",
+      "retest_he": "רצף פריימים סביב מעבר גילוח נקי: הבזק, מילה וצליל תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין צליל במגע ואין צליל לציצת שיער",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:37-38" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:46 (tuft: buzz בלבד)" }
+      ],
+      "child_impact_he": "בהרמת כבש או בתחילת מעבר תער אין שום צליל, ובטעות בגילוח יש רק רטט שבמחשב לא מורגש.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:96",
+      "fix_he": "צליל הרמה קצר, צליל תער רציף בזמן הגרירה, וצליל טעות לציצה.",
+      "retest_he": "יומן הצלילים בכל אחד מחמשת הרגעים: מגע, הצלחה, מושלם, טעות, סיום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם ואין מדד אישי: אין סיבה לחזור",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:34 (האש מתלקחת ודועכת)" },
+        { "type": "code", "ref": "src/game/h161/m-common.js:5" }
+      ],
+      "child_impact_he": "אחרי הכרטיס הלשכה נראית בדיוק כמו קודם, ואין 'הגילוח הכי נקי שלי' לשבור.",
+      "systemic": true, "layer": "save",
+      "shared_code": null,
+      "fix_he": "סימן שנשאר בלשכה (ערימת שער מתחת לדוד, ספירת נזירים ששירת) ושיא דיוק לגילוח.",
+      "retest_he": "כניסה שנייה: רואים בעולם את מה שנעשה בפעם הראשונה ואת השיא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של רצף אמיתי מהמקורות (מיון, אישור, גילוח, שער תחת הדוד, תנופה) עם הודעות טעות שמלמדות את ההלכה.",
+    "worst": "שלב המיון בלי החלטה: התשובה כתובה בבאנר והפריטים כבר מעל המדפים הנכונים; ובטלפון הקשה פשוטה נספרת כטעות.",
+    "prototype": "הכול: אימוג'י בעיגולים, ראש שהוא עיגול שטוח, דוד ואש מגלילים, דמות עומדת. זה דף עבודה מעל העולם, לא משחקון.",
+    "needs_live": ["האם הגילוח בקשת מרגיש טוב באצבע ובעכבר", "שיהוי בין מגע לתגובה", "עוצמת הצלילים והצטברות", "האם ילד ירצה לשחק שוב", "האם הפופ מכסה את המגש יותר מחצי שנייה", "שלבי הגילוח, השער והתנופה לא צולמו כלל (הרובוט נעצר במיון)"]
+  },
+  "sources_flags": [
+    { "claim_he": "דפוס הגילוח 'מעבר אחד ארוך ואז שלושה מעברים לאורך הקימור: ימין, שמאל, אחור' מוצג כחוק, בלי מקור", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'", "verified": false },
+    { "claim_he": "'שני כבשים ואין איל: כבש אחד חוזר, והבעלים מביא איל' מוצג כנוהג, בלי מקור", "rule_or_source": "כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה היא בעיקר שאלון גרירה שהתשובה שלו כתובה על המסך, ורק הגילוח הוא מיומנות, וגם הוא סף כן/לא. כל החפצים הפעילים הם אימוג'י ועיגולים שטוחים, והדוד גליל. הרמות כמעט זהות ושלבי הגילוח והתנופה לא צולמו."
+}

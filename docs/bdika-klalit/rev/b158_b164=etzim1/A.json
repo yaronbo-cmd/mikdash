@@ -1,0 +1,252 @@
+{
+  "row": "b158:b164=etzim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בעץ שעל הספסל, בשורות, באזור הפסול)", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:42 (claim לפי מיקום העץ על המסך, logAt :81)" },
+        { "test_he": "יעד מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:81 (רדיוס תפיסה 60px סביב מרכז העץ); אזורי השחרור גדולים (:48 עיגול לשורה)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:69 (נגרר אימוג'י 🪵 72px מעל האצבע) ו-:78 (העץ התלת־ממדי נשאר על הספסל עד השחרור)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].before.st.phase='walk' (הבדיקה נעשתה לפני המשחקון, לא בתוכו)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:45 (up מנקה held/drag/lensOn); code:src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת הרמז, שם המשפחה והלוח העליון תופסים כשליש עליון; 'נשארו 10' יושב על 'שורה 1'; ערימת עצים קישוטית מכסה חלק משורות 2–3)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הספסל בימין והשורות בשמאל, גרירה של כחצי מסך; דורש טלפון אמיתי" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:41 (13 מילים: 'החזיקו עץ: עדשה. תולעת = פסול לצד. גררו לשורה: שורה מלאה ממין אחד נדלקת בזהב'); still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:62-71 (אין קריאה ל-A.hand / dragIcon, בניגוד ל-act-maaracha2.js:105 ו-kit158.js:26); הרמז לא מתנקה: still:pc/14-end-budget.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:41 (אין הדגמה כלל, רק טקסט)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (העץ הפעיל הוא גליל אפור קטן ליד המרכז, קטן וחיוור מערימות העצים הקישוטיות); code:src/game/h158/kit158.js:21-23 + act-lishkot.js:68 (בעדשה כל עץ כשר מוצג 🪵 זהה ושם המין לא נכתב, אז אי אפשר לדעת איזה 'מין אחד' לשים בשורה)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:56 (הודעה 'תולעת! השורה נחתכה — הוציאו אותו לצד'), :63 ('⚡ חתוכה'), :66 (סדק אדום מתפשט)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:78 (העץ המתולע לא מסומן בשורה; logMesh crack לא מופעל), :46-48 (שחרור מחוץ לאזור חוזר בשקט), :49 (גרירה משורה לשורה משמיעה 'thud' ורטט אף שלא קרה דבר: toRow מחזיר null ב-m-lishkot.js:35), m-lishkot.js:49-53 (שורה מלאה מעורבת לא מקבלת הסבר)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:81 (עץ שהונח בפסול לא ניתן לתפיסה שוב; עץ כשר שנשלח לצד אבוד בלי הודעה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:59 (בונוס ניקיון יורד 40/20/10, אין מינוס, אין טיימר)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:54-61 (סיום כשהשורות מלאות או כשנגמרו העצים, אחרי הוצאת המתולע)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg (עברית ומספרים בכיוון נכון)" },
+        { "test_he": "גופן 12px ומעלה בנייד; הוראה 16px", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ לרוחב 520: בערך 12px בטלפון); measure:profiles.phone.dom.controls[gm-db].font=10.5" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט לבן עם קו מתאר קריא על הרצפה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h158/kit158.js:9 (מיני העץ נבדלים רק בצבע הקליפה BARK) + kit158.js:21-23 (תווית רק לעץ פגום)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg ו-phone/07-end-budget.jpg ('בני ארח בן יהודה · נשארו 10' על 'שורה 1'); code:src/game/h158/act-lishkot.js:63,70" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: ניצוצות זהב בשורה זהובה (:57); דורש וידאו" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:41 (הוראה דחוסה בסימני '=' ונקודתיים: מובנת לבוגר, לא לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:41 ('עדשה', 'פסול', 'ממין אחד', '(תענית ד, ה)'); kit158.js:21-23 (שמות תאנה/אגוז/עץ שמן לא מוצגים לעץ כשר)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js (אין קישורים; 'תולעת!' עניינית)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הוראה של 13 מילים, בלי יד־רמז, והיא לא נעלמת",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:41" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:62-71 (אין A.hand / dragIcon)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/14-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא שורה של 13 מילים בגופן קטן. אין יד שמראה 'תחזיק כאן וגרור לשם', אז הוא לא יודע במה לגעת. הרמז נשאר על המסך גם אחרי שהבין.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h158/kit158.js:26 (dragIcon עם יד קיים ולא בשימוש כאן)",
+      "fix_he": "שורה אחת קצרה ('גררו עץ לשורה'), יד מונפשת מהעץ שעל הספסל לשורה, שנעלמת אחרי הגרירה הראשונה. הכלל על מין אחד ועל תולעת יופיע רק ברגע שהוא רלוונטי.",
+      "retest_he": "צילום טלפון 5 שניות אחרי הפתיחה: שורה עד 5 מילים ויד; אחרי עץ ראשון: היד נעלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מיני העץ לא מוצגים: אי אפשר לבנות 'שורה ממין אחד'",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:68 (בעדשה 🪵 לכל עץ כשר)" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:21-23 (התווית מוצגת רק אם flaw)" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:9 (ההבדל היחיד: צבע הקליפה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הניקוד העיקרי (שורה זהובה) תלוי בזיהוי תאנה, אגוז ועץ שמן, אבל המשחק לא אומר לילד איזה עץ הוא מחזיק. העדשה מראה אותו ציור לכולם. הוא ימלא שורות במזל ולא יבין למה אין זהב.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "בעדשה: שם המין ותמונת קליפה וחתך מובחנים לכל מין (גם לכשר). על השורה: אייקון המין של העץ הראשון שהונח בה.",
+      "retest_he": "החזקת כל אחד משלושת המינים בטלפון: שם וציור שונים בכל פעם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העץ הפעיל הוא גליל אפור קטן בן 8 פאות, ליד ערימות עצים יפות שאינן חלק מהמשחק",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:11-13 (CylinderGeometry 8 פאות, צבע אחיד, flatShading)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:35 (אורך 1.2, עובי 2)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg" }
+      ],
+      "child_impact_he": "בטלפון העץ שצריך לגעת בו נראה כמו צינור אפור קטן (כ-45 על 25 פיקסלים), והעין נמשכת לערימות העצים הגדולות והמרקמות. הילד ינסה לגרור את הערימה ולא יקרה כלום.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h158/kit158.js:11 (logMesh משותף לתחנות גל 158)",
+      "fix_he": "עץ אמיתי עם קליפה וחתך טבעות, גדול בהרבה, על ספסל אמיתי, עם הילה עדינה עד הנגיעה הראשונה. להרחיק או להחליש את ערימות הקישוט מאזור העבודה.",
+      "retest_he": "צילום טלפון בפתיחה: העץ הפעיל הוא החפץ הבולט בפריים ומזוהה כעץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בגרירה זז אימוג'י, לא העץ",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:69" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:78 (show נקרא רק בשחרור)" }
+      ],
+      "child_impact_he": "הילד מושך עץ, והעץ נשאר במקום ומעליו קופץ ציור קטן. לא מרגיש שהוא סוחב בול עץ.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h158/kit158.js:26 (dragIcon: אותה גרירת אימוג'י בכמה תחנות)",
+      "fix_he": "להזיז את העץ התלת־ממדי עצמו מתחת לאצבע (על מישור הרצפה, מורם מעט), עם צל במקום הנחיתה.",
+      "retest_he": "רצף פריימים בגרירה: העץ התלת־ממדי זז והספסל ריק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעויות שקטות או מטעות: צליל 'הונח' כשלא קרה כלום, עץ שנשלח לצד אבוד",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:48-49 + src/game/h158/m-lishkot.js:35 (גרירה משורה לשורה: toRow מחזיר null ובכל זאת thud ורטט)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:46-48 (שחרור מחוץ לאזור: חזרה בלי סימן)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:81 (עץ בצד לא ניתן להרים שוב)" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:49-53 (שורה מלאה מעורבת: אין הסבר)" }
+      ],
+      "child_impact_he": "הילד שומע 'טוק' ומרגיש רטט, ובטוח שהעץ עבר שורה, אבל הוא לא זז. עץ טוב ששם בטעות בפסול נעלם לו ואין דרך לתקן. שורה מלאה בלי זהב לא אומרת למה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לאפשר העברה בין שורות ומהצד בחזרה; צליל ורטט רק כשמשהו קרה; חזרה מונפשת לספסל כשמשחררים מחוץ לאזור; על שורה מלאה מעורבת: 'שני מינים — אין זהב'.",
+      "retest_he": "גרירת עץ משורה 1 ל-2, ומהצד לשורה: העץ זז; שחרור באוויר: העץ חוזר בתנועה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העץ המתולע לא מסומן בתוך השורה החתוכה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:78 (logMesh בלי crack, אין סימון)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:56" }
+      ],
+      "child_impact_he": "ההודעה אומרת 'הוציאו אותו לצד' ונעלמת אחרי שנייה וחצי, אבל בשורה יש שלושה עצים זהים. הילד צריך לנחש או לבדוק כל אחד.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לסמן את העץ הפגום בשורה (חור שחור, הבהוב אדום עדין) עד שהוא יוצא, וחץ קטן ממנו לאזור הפסול.",
+      "retest_he": "הנחת עץ מתולע בשורה בטלפון: בצילום רואים איזה עץ להוציא ולאן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסטים חופפים ואזורי עבודה מוסתרים בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:63,70 (תוויות שורה ב-x-90, שם המשפחה ב-y=150 קבוע)" },
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg" }
+      ],
+      "child_impact_he": "בטלפון 'נשארו 10' עולה על 'שורה 1' ואי אפשר לקרוא אף אחד. תוויות שורה 2 ו-3 יושבות על ערימת עצים קישוטית, כך שלא ברור איפה השורה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לעגן את המונה מתחת לפס העליון בלי לחפוף לעולם; לכתוב את שם השורה על הרצפה שלה בתוך המלבן; לפנות את הקישוט מאזור השורות.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: אין שני טקסטים חופפים, כל שלוש השורות גלויות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מתכווצת לכ-12px בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (רוחב מרבי 520, הגופן יורד עד 11px)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ההוראה היחידה כתובה באותיות קטנות מדי לקריאה מהירה בטלפון ביד.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לא לכווץ מתחת ל-16px; אם לא נכנס, לקצר את הטקסט (וזה ממילא נדרש בממד 7).",
+      "retest_he": "מדידה בטלפון: גופן הרמז 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ה-HUD העליון: גופן 10.5px ויעדים 34px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-db].font=10.5, box h=44 w=50" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-chip].box h=34" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: צוותים/מסך הבית overlap=true" }
+      ],
+      "child_impact_he": "תוויות קטנות מתחת ל-12px, ושני כפתורים עליונים חופפים: נגיעה ב'צוותים' עלולה לפתוח את מסך הבית ולצאת מהמשחקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "במהלך משחקון לצמצם את הפס העליון לאייקונים של 48px עם מרווח 8px, ולהגדיל תוויות ל-12px ומעלה.",
+      "retest_he": "מדידת DOM בטלפון 800×360 ו-640×360: אין small-font, אין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: עדשה, פסול, ממין אחד, (תענית ד, ה)",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:41" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'עדשה' במשחק, מה זה 'פסול', ומה זה 'מין' של עץ. ציון 'תענית ד, ה' ושם משפחה עתיקה בפתיחה נראים כמו שיעור, לא כמו משימה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות במקום לכתוב: זכוכית מגדלת מעל העץ בנגיעה ראשונה, ארגז 'פסול' עם ציור עץ מחורר. את המקור והמשפחה להעביר לספר המידות או לסיום.",
+      "retest_he": "קריאת כל הטקסט שעל המסך בפתיחה: אין מונח שלא מלווה בציור או בהדגמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אצבע שנייה או ביטול מגע עלולים להפיל עץ לשורה",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel מטופל כמו up)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:42 (held יחיד; אצבע שנייה על עץ דורסת אותו)" },
+        { "type": "guess", "ref": "לא נבדק במגע אמיתי" }
+      ],
+      "child_impact_he": "ילד שמנסה צביטה כשאצבע אחת על עץ עלול להניח עץ במקום לא רצוי.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel יבטל את הגרירה ויחזיר את העץ; אצבע שנייה בזמן גרירה תבטל את הגרירה.",
+      "retest_he": "גרירה ואז נגיעה של אצבע שנייה: העץ חוזר לספסל.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין טיימר ואין מינוס, ותולעת בשורה מקבלת סדק אדום ותווית '⚡ חתוכה' שנשארים בעולם עד התיקון.",
+    "worst": "בעשר השניות הראשונות בטלפון הילד רואה הוראה של 13 מילים באותיות קטנות, בלי יד, וגליל אפור קטן ליד ערימות עצים גדולות. הוא לא יודע במה לגעת, ואחר כך לא יכול לדעת איזה מין עץ הוא מחזיק.",
+    "prototype": "העץ הפעיל הוא גליל של 8 פאות בצבע אחיד; הגרירה היא אימוג'י; השורות הן מלבנים שקופים; העדשה מציגה אותו אימוג'י לכל עץ כשר.",
+    "needs_live": [
+      "האם ילד מזהה את העץ על הספסל בלי עזרה",
+      "נוחות גרירה מימין לשמאל באגודל בטלפון לרוחב",
+      "צביטה וגרירת אגודל ימין בתוך המשחקון (הבדיקה נעשתה בהליכה)",
+      "רגע הכישלון: מראה השורות עם עצים, הסדק וההודעה (הרובוט קרא למודל ישירות והעצים לא הוצגו בשורות: pc/14-end-budget.jpg)",
+      "קריאות העדשה מתחת לאצבע בטלפון",
+      "מסך הסיום (שני הפרופילים נעצרו בתקציב בלי סיום)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "רשימת המשפחות: 'בני סנאה בן בנימין' ו'בני יואב בן דוד' ושתי משפחות נפרדות 'בני גונבי עלי', 'בני קוצעי קציעות'. במשנה (תענית ד, ה) כתוב לפי זכרוני 'בני סנאב בן בנימין', ו'בני גונבי עלי ובני קוצעי קציעות' באים יחד. צריך לבדוק מול הנוסח.",
+      "rule_or_source": "כלל 37 ברשימת הכללים: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; משנה תענית ד, ה; קוד: src/game/h158/m-lishkot.js:18",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה (מיון עצים לשורות, תולעת לצד) הגיונית ובלי לחץ זמן, אבל בטלפון ילד בן 9 לא יבין במה לגעת: הוראה של 13 מילים באותיות קטנות, בלי יד־רמז, והעץ הפעיל הוא גליל אפור קטן. מיני העץ לא מוצגים בכלל, ולכן אי אפשר ללמוד את כלל 'שורה ממין אחד'. טעויות עוברות בשקט או עם צליל מטעה, ועץ שנשלח לצד אבוד."
+}

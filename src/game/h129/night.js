@@ -11,6 +11,7 @@
  * The night's look (nightRig: the world's dark and the fire's light) serves the pack's finale too.
  * The model: model.js (slabFresh, slabStep, nightPts, SLAB). Places: BOOK.s07.night (its locks read from stage 04's gate entries).
  */
+import { marblePlate } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh, coalLook, soilTex } from '../olam/tnu-props.js'; import { lump, logGeo } from '../olam/tnu-even.js';   // ── tzevet-10 ──
 import { SLAB, TILT, QUICK, LOSS, LINES, slabFresh, slabStep, slabTilt, nightPts, qOf, starsOf } from './model.js';
 import { SH7, mats7, box, own, setBusy, vaultWhole, slabDamage, walkHide } from './world.js';
 import { createVoices } from './sound129.js';
@@ -41,13 +42,14 @@ export function nightRig(X) {
   const charM = M.h7char || (M.h7char = new T.MeshStandardMaterial({ color: '#1E1712', roughness: 1, flatShading: true }));
   const hsM = M.h7hearth || (M.h7hearth = new T.MeshStandardMaterial({ color: '#8A7E70', roughness: 1, flatShading: true }));
   // the hearth's ring of rough stones (rounded, never cubes) and its bed of ash
-  const stoneG = new T.IcosahedronGeometry(1, 1);
+  const stoneG = OR ? lump(1, 3, 1, 5) : new T.IcosahedronGeometry(1, 1);
   for (let i = 0; i < F.ringN; i++) { const a = (i / F.ringN) * Math.PI * 2 + FL[i] * 0.2, q = new T.Mesh(stoneG, hsM); q.scale.set(0.3 + 0.08 * FL[i + 3], 0.18 + 0.06 * FL[i + 7], 0.26 + 0.07 * FL[i + 11]); q.rotation.y = a + FL[i + 5]; q.position.set(...at(Math.cos(a) * F.ringR, 0.12, Math.sin(a) * F.ringR)); q.castShadow = true; q.receiveShadow = true; g.add(q); }
   const ash = new T.Mesh(new T.CircleGeometry(F.ringR - 0.2, 24), new T.MeshStandardMaterial({ color: '#2A2420', roughness: 1 })); ash.rotation.x = -Math.PI / 2; ash.position.set(...at(0, 0.012, 0)); g.add(ash);
   // the logs: three layers crosswise (along x, along z, along x), each a long round log with its charred ends
   const logs = [];
   F.layers.forEach((L, li) => L.forEach((off, i) => {
     const k = li * 3 + i, len = F.len[0] + (F.len[1] - F.len[0]) * FL[k + 13], r = F.r * (0.85 + 0.3 * FL[k + 2]), lg = new T.Group();
+    if (OR) { const q = logGeo(len, r, k + 30), bk = M.or7bark || (M.or7bark = new T.MeshStandardMaterial({ color: '#6E523A', roughness: 1, map: soilTex(T) })), en = M.or7end || (M.or7end = new T.MeshStandardMaterial({ color: '#8E6A44', roughness: 1 })); const b7 = new T.Mesh(q.body, li ? bk : charM); b7.castShadow = true; lg.add(b7); for (const c of q.caps) lg.add(new T.Mesh(c, li ? en : charM)); const y7 = F.r + li * 2 * F.r * 0.9; lg.rotation.y = (li % 2 ? Math.PI / 2 : 0) + (FL[k + 21] - 0.5) * 0.14; lg.position.set(...(li % 2 ? at(off, y7, 0) : at(0, y7, off))); g.add(lg); logs.push(lg); return; }
     const body = new T.Mesh(new T.CylinderGeometry(r, r * 1.06, len, 9), logM); body.rotation.z = Math.PI / 2; body.castShadow = true; lg.add(body);
     for (const e of [-1, 1]) { const c = new T.Mesh(new T.CircleGeometry(r * 0.98, 9), charM); c.rotation.y = (e * Math.PI) / 2; c.position.x = (e * len) / 2 + e * 0.002; lg.add(c); }
     const y = F.r + li * 2 * F.r * 0.9, along = li % 2 ? Math.PI / 2 : 0;
@@ -56,6 +58,8 @@ export function nightRig(X) {
   // the embers: a glowing bed under the logs and coals between the layers (three shades, swapped by the table)
   const emberMs = [0x7A1E06, 0xC2410C, 0xFF8A2A].map((c) => new T.MeshBasicMaterial({ color: c }));
   const bed = new T.Mesh(new T.CircleGeometry(F.ringR - 0.7, 20), emberMs[0]); bed.rotation.x = -Math.PI / 2; bed.position.set(...at(0, 0.02, 0)); g.add(bed);
+  const coal7 = OR ? coalLook(new T.MeshStandardMaterial({ color: '#1C1210', roughness: 1, flatShading: true, emissive: '#FF3C08', emissiveIntensity: 0.35 })) : null;   // ── tzevet-10 ── (a flat red plate lay under the logs: a bed of coals)
+  if (OR) { bed.visible = false; const n7 = 150, R7 = F.ringR - 0.35, im = new T.InstancedMesh(lump(0.17, 1, 1.4, 8), coal7, n7), o7 = new T.Object3D(); for (let i = 0; i < n7; i++) { const a = i * 2.39996, d = R7 * Math.sqrt((i + 0.5) / n7); o7.position.set(...at(Math.cos(a) * d, 0.06 + 0.12 * (1 - d / R7) + 0.05 * FL[i % 32], Math.sin(a) * d)); o7.rotation.set(i, i * 2.1, i * 0.7); o7.scale.setScalar(0.7 + 0.7 * FL[(i * 3) % 32]); o7.updateMatrix(); im.setMatrixAt(i, o7.matrix); } im.receiveShadow = true; g.add(im); }
   const coalG = new T.SphereGeometry(1, 7, 5), embers = [];
   for (let i = 0; i < F.embers; i++) { const a = i * 2.39996, r = (F.ringR - 0.8) * Math.sqrt((i + 0.5) / F.embers), lay = i % 3, e = new T.Mesh(coalG, emberMs[1 + (i % 2)]); e.scale.set(0.09 + 0.07 * FL[i % 32], 0.05 + 0.03 * FL[(i + 9) % 32], 0.08 + 0.06 * FL[(i + 4) % 32]); e.position.set(...at(Math.cos(a) * r, 0.04 + lay * 2 * F.r * 0.9, Math.sin(a) * r)); g.add(e); embers.push(e); }
   // the flames: many, each its own height and width and pace (a teardrop turned on a lathe: no cones, no boxes); orange round, yellow inside
@@ -73,7 +77,7 @@ export function nightRig(X) {
   const moon = new T.Group(); { const hm = new T.HemisphereLight(0x8AA4E8, 0x141A2A, 0.9), md = new T.DirectionalLight(0x9DB6FF, 0.9); md.position.set(...N7.moon.at); md.target.position.set(...N7.moon.aim); moon.add(hm, md, md.target); }
   let fire = 0, dim = 1;
   const R = {
-    lit: (v) => { fire = v ? 1 : 0; light.intensity = v ? FIRE_I * dim : 0; for (const f of flames) f.visible = !!v; for (const e of embers) e.visible = !!v; bed.material = v ? emberMs[1] : emberMs[0]; },
+    lit: (v) => { fire = v ? 1 : 0; if (coal7) coal7.emissiveIntensity = v ? 1.1 : 0.35; light.intensity = v ? FIRE_I * dim : 0; for (const f of flames) f.visible = !!v; for (const e of embers) e.visible = !!v; bed.material = v ? emberMs[1] : emberMs[0]; },
     /** the fire's light only (0 … 1): while the gates are locked far off, the court's own night stays the moon's */
     dim: (k) => { dim = clamp(+k, 0, 1); },
     /** the moon over the courts (the finale's pictures outside the hall: the water in the troughs, the Gazit's bench) */
@@ -149,6 +153,16 @@ export function nightRelease(X) {
   if (AC) for (const a of K.actors) { try { AC.remove(a); } catch (e) { /* */ } NIGHTA.set.delete(a); }
   try { X.props.remove(K.g); } catch (e) { /* */ }
 }
+/** a clay oil lamp on the floor: a low round body, its spout, the filling hole and a small flame (a glowing ball stood for it before) */
+function clayLamp(T, parent, x, y, z) {
+  const g = new T.Group(), m = new T.MeshStandardMaterial({ color: '#B8703F', roughness: 0.9 });
+  const b = new T.Mesh(new T.SphereGeometry(0.17, 20, 14), m); b.scale.y = 0.5; b.position.y = 0.085; b.castShadow = true; g.add(b);
+  const n = new T.Mesh(new T.SphereGeometry(0.08, 14, 10), m); n.scale.set(1.5, 0.6, 0.9); n.position.set(0.18, 0.1, 0); g.add(n);
+  const h = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.02, 14), new T.MeshBasicMaterial({ color: '#241208' })); h.position.y = 0.168; g.add(h);
+  const f = flameMesh(T, 0.05, 0.22); f.position.set(0.25, 0.13, 0); g.add(f);
+  g.position.set(x, y, z); parent.add(g); return g;
+}
+
 /** stage 04's gold, for the night: the goldsmiths' leaf metal with less metalness (by torch and moon it reads as gold, not as black) */
 function nightGold(X) { const M4 = mats4(X); return M4.goldN || (M4.goldN = Object.assign(M4.goldL.clone(), { metalness: 0.35, roughness: 0.45 })); }
 /** a gateway's two leaves, stage 04's own (h113 makeLeaf: planks, battens on the back, the pins), built to the gateway's width w and
@@ -218,8 +232,8 @@ export const NIGHT = {
     box(X, MT.h7dark, sx - HS / 2 + 0.06, F16 + 0.004, sz - HS / 2 + 0.06, sx + HS / 2 - 0.06, F16 + 0.008, sz + HS / 2 - 0.06, root);   // (the hall's floor is whole under it: the pit is drawn as its dark mouth, the chain and keys in it)
     for (const [a, b, c, d] of [[-1, -1, 1, -0.94], [-1, 0.94, 1, 1], [-1, -0.94, -0.94, 0.94], [0.94, -0.94, 1, 0.94]]) box(X, MT.h7holy, sx + (a * HS) / 2, F16 + 0.004, sz + (b * HS) / 2, sx + (c * HS) / 2, F16 + 0.03, sz + (d * HS) / 2, root);
     const plate = new T.Group(); slab.add(plate);
-    const marble = new T.Mesh(X.props.geo.box, new T.MeshStandardMaterial({ color: '#EEE8DE', roughness: 0.6 })); marble.scale.set(HS, 0.12, HS); marble.position.set(0, 0.06, 0); marble.castShadow = true; plate.add(marble);
-    const RR = 0.26, ringM = new T.Mesh(new T.TorusGeometry(RR, 0.035, 6, 24), MT.h7bronze); ringM.rotation.x = Math.PI / 2; ringM.position.set(0, 0.15, 0); plate.add(ringM);
+    const marble = new T.Mesh(X.props.geo.box, new T.MeshStandardMaterial({ color: '#EEE8DE', roughness: 0.6 })); marble.scale.set(HS, 0.12, HS); marble.position.set(0, 0.06, 0); marble.castShadow = true; plate.add(marble); if (OR) { marble.visible = false; const q = marblePlate(T, HS, 0.12); q.position.copy(marble.position); plate.add(q); }
+    const RR = 0.26, ringM = new T.Mesh(new T.TorusGeometry(RR, 0.035, OR ? 12 : 6, OR ? 40 : 24), MT.h7bronze); ringM.rotation.x = Math.PI / 2; ringM.position.set(0, 0.15, 0); plate.add(ringM);
     for (const sg of [-1, 1]) box(X, MT.h7bronze, sg * RR - 0.05, 0.12, -0.05, sg * RR + 0.05, 0.17, 0.05, plate);   // (the ring's two staples)
     const haloM = new T.MeshBasicMaterial({ color: 0xFFD86A, transparent: true, opacity: 0.9, depthWrite: false }), haloF = new T.MeshBasicMaterial({ color: 0xFFE6A0, transparent: true, opacity: 0.3, depthWrite: false });
     const halos = [-1, 1].map((sg) => { const h = new T.Group(); h.position.set(sg * RR, 0.17, 0); h.rotation.x = -Math.PI / 2; h.add(new T.Mesh(new T.TorusGeometry(0.13, 0.008, 4, 32), haloF)); const arc = new T.Mesh(new T.TorusGeometry(0.13, 0.016, 4, 24, 1.9), haloM); h.add(arc); h.userData.arc = arc; plate.add(h); return h; });
@@ -233,17 +247,24 @@ export const NIGHT = {
     { const b = new T.Mesh(X.props.geo.box, MT.h7timberD); b.scale.set(0.09, 0.84, 0.09); b.position.set(0, 0.42, 0); b.castShadow = true; stay.add(b); }
     const staySet = (u) => { stay.rotation.z = -(Math.PI / 2) * (1 - u); };   // (u 0 lying east along the floor … 1 standing)
     staySet(0);
-    const torch = new T.Group(); { const s = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.1, 6), MT.h7timberD); s.rotation.z = Math.PI / 2; torch.add(s); const tip = new T.Mesh(new T.ConeGeometry(0.13, 0.35, 7), new T.MeshBasicMaterial({ color: 0xFF9A3A })); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.7; torch.add(tip); }
+    const torch = new T.Group(); let torchF = null;
+    if (OR) {   // (a real torch: a staff, its head bound in oiled linen, burning upward; it waits standing in a clay jar, not lying on the air)
+      const s = new T.Mesh(new T.CylinderGeometry(0.06, 0.045, 1.5, 10), MT.h7timberD); s.position.y = 0.17; s.castShadow = true; torch.add(s);
+      const wm = new T.MeshStandardMaterial({ color: '#4A3626', roughness: 1 }), wrap = new T.Mesh(new T.CylinderGeometry(0.13, 0.09, 0.34, 12), wm); wrap.position.y = 0.98; torch.add(wrap);
+      for (let i = 0; i < 3; i++) { const b = new T.Mesh(new T.TorusGeometry(0.105 + i * 0.012, 0.018, 6, 16), MT.h7iron); b.rotation.x = Math.PI / 2; b.position.y = 0.87 + i * 0.11; torch.add(b); }
+      torchF = flameMesh(T, 0.17, 0.7); torchF.position.y = 1.1; torch.add(torchF); torch.rotation.z = -0.1;
+    } else { const s = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.1, 6), MT.h7timberD); s.rotation.z = Math.PI / 2; torch.add(s); const tip = new T.Mesh(new T.ConeGeometry(0.13, 0.35, 7), new T.MeshBasicMaterial({ color: 0xFF9A3A })); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.7; torch.add(tip); }
     const th0 = [N7.hearth[0] + 3.2, F16 + 0.6, N7.hearth[1] - 1.6]; torch.position.set(...th0); root.add(torch);
+    if (OR) { const jar = bowlMesh(T, 0.34, 0.62, '#A8623A', 0); jar.position.set(th0[0] - 0.05, F16, th0[2]); root.add(jar); }
     // (closing round 2: the night's first frame, before the fire, was all but black — the torch now lights the hall round it (the
     //  brightest thing in the frame), and a low cool fill shows the hall's walls, the wood and the sleepers; both go when the fire is lit,
     //  so the frames after keep their light)
-    const torchL = new T.PointLight(0xFFB060, 9, 20, 1.3); torchL.position.set(0.75, 0.35, 0); torch.add(torchL);
+    const torchL = new T.PointLight(0xFFB060, 9, 20, 1.3); torchL.position.set(OR ? 0 : 0.75, OR ? 1.9 : 0.35, 0); torch.add(torchL);
     const fill = new T.HemisphereLight(0x8C9CC8, 0x3A2A20, 0.55); fill.visible = false; root.add(fill);
     const LP = [sx + 1.0, sz + 1.5];   // (his lamp on the floor beside him, by the slab: the ring, the pit and the keys read at night)
     const lamp = new T.PointLight(0xFFD9A0, 0, 9, 1.6); lamp.position.set(LP[0], F16 + 2.2, LP[1]); root.add(lamp);
-    const lampM = new T.Mesh(new T.SphereGeometry(0.08, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lampM.position.set(LP[0], F16 + 0.14, LP[1]); root.add(lampM);
-    { const bowl = new T.Mesh(new T.CylinderGeometry(0.12, 0.08, 0.08, 10), MT.h7stone); bowl.position.set(LP[0], F16 + 0.04, LP[1]); root.add(bowl); }
+    const lampM = new T.Mesh(new T.SphereGeometry(0.08, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lampM.position.set(LP[0], F16 + 0.14, LP[1]); root.add(lampM); if (OR) { lampM.visible = false; clayLamp(T, root, LP[0], F16, LP[1]); }
+    if (!OR) { const bowl = new T.Mesh(new T.CylinderGeometry(0.12, 0.08, 0.08, 10), MT.h7stone); bowl.position.set(LP[0], F16 + 0.04, LP[1]); root.add(bowl); }
     // (his garment, spread over the slab when it is down: he sleeps on it)
     // (closing round 2: a garment seen as one — a darker wool than the floor, laid over the ring (the ring hidden under it), its two
     //  ends falling from the slab's edges to the floor, a fold across it; it was a pale sheet at the ring's height before and read as
@@ -283,8 +304,8 @@ export const NIGHT = {
     const LV = N7.levi, LD = N7.leviDoor;
     let levi = null;
     { const fr = leavesPair(X, LD.w, LD.h, gold); fr.userData.set(1); fr.userData.bolt(1); fr.position.set(LV[0], LV[2], N7.door.chel[1] - LD.out); fr.rotation.y = Math.PI; leviG.add(fr);
-      const lp = [LV[0] + 2.3, LV[1] - 0.4]; const lm = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lm.position.set(lp[0], LV[2] + 0.16, lp[1]); leviG.add(lm);
-      const lb = new T.Mesh(new T.CylinderGeometry(0.14, 0.09, 0.09, 10), MT.h7stone); lb.position.set(lp[0], LV[2] + 0.05, lp[1]); leviG.add(lb);
+      const lp = [LV[0] + 2.3, LV[1] - 0.4]; const lm = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), new T.MeshBasicMaterial({ color: 0xFFC060 })); lm.position.set(lp[0], LV[2] + 0.16, lp[1]); leviG.add(lm); if (OR) { lm.visible = false; clayLamp(T, leviG, lp[0], LV[2], lp[1]); }
+      const lb = new T.Mesh(new T.CylinderGeometry(0.14, 0.09, 0.09, 10), MT.h7stone); lb.position.set(lp[0], LV[2] + 0.05, lp[1]); if (!OR) leviG.add(lb);
       const ll = new T.PointLight(0xFFC070, 2.5, 8, 1.6); ll.position.set(lp[0], LV[2] + 1.2, lp[1] - 1.8); leviG.add(ll); }
     const leviOn = (v) => {
       // (closing round 2: the Chel's terrace before the door is half an amah deep (the BOOK's note on night.levi) and below it are its

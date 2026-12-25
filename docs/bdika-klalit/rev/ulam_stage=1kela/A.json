@@ -1,0 +1,217 @@
+{
+  "row": "ulam:stage=1kela",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (אין כפתורי צד)", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:207-221 (לחיצה בכל מקום על הקנבס מתחילה משיכה; רק כפתור השהיה בצד) | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets ➜ (חזרה) 44×44 ב-800×360; measure:profiles.phone640.hud.smallTargets כפתורי השלבים 47×47 ב-640×360; code:src/game/ulam/hall.js:453 calc(48px*var(--k)); code:src/game/ulam/chain.js:238 max(44px,…). כפתור ההשהיה במשחק 48×48 (view.js:89) עובר" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:357-359 (הכיס זז עם המשיכה ומסלול הנקודות מתעדכן; הכיס זז רק 55% מתנועת האצבע ולא נמצא מתחתיה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:217-221 (אצבע שנייה מחליפה את המשיכה בלי בדיקה ש-drag קיים) ו-:232-241 (שחרור האצבע השנייה יורה אבן)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:220 setPointerCapture, :246 pointercancel מנקה, :248 השהיה מנקה משיכה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:218-219 (המשיכה יחסית למקום הלחיצה, אפשר להתחיל בכל מקום) | guess: משיכה מלאה למטה מהכיס (110px) מגיעה כמעט לקצה התחתון במסך 360, דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (לוח המטרות והפס למעלה, המבנים והמטרות פנויים); code:src/game/ulam/kela/view.js:477-495 (חץ קצה לאבן מעל המסך)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/ulam/kela/levels.js:11 (לשלב 1 אין tip); code:src/game/ulam/kela/view.js:498 (שורה מוצגת רק כש-L.tip קיים); code:view.js:504-519 (הפתיחה: כותרת + goalLine של כ-15 מילים ל-2.6 שניות, בלי 'איך')" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js (אין יד-רמז בכל הקובץ; 'משוך ושחרר' מופיע רק ב-aria-label בשורה 61) | still:phone/02-ready.jpg, still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/kela/index.js:57-104 (אנימציית הכרטיס מראה אבן עפה אבל לא אצבע מושכת); still:phone/01-open.jpg (במסך השלבים אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:365 (הכיס זוהר כשמוכן), :474 (האבן הבאה בתור מקפצת), :359 (בשלבים 1–4 מסלול מלא בזמן משיכה), :238 ('משוך ימינה, הרחק מהמבנים' למשיכה הפוכה)" }
+      ]
+    },
+    "9": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (האבן החלשה שוכבת ליד הקלע, נקודות המסלול הקודם נשארות); code:src/game/ulam/kela/view.js:294 (מסלול הזריקה הקודמת נשאר עד הזריקה הבאה), :238 (הודעה למשיכה לכיוון הלא נכון). חריג: משיכה קצרה מ-16px נעלמת בשקט (:236)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:186-189 (כישלון: 'האבנים נגמרו' 1.7 שניות) ואז code:src/game/ulam/chain.js:100 (מסך סיכום, ורק שם 'שוב!'). בתוך הסיבוב האבן הבאה מוכנה מיד (model.js:181), ובהשהיה יש 'התחל מחדש' (view.js:66)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js (אין טיימר); code:src/game/ulam/kela/model.js:309-312 (ההכרעה לפי שקט הגופים); code:src/game/ulam/chain.js:17 ('כמעט!' בכישלון)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/kela/model.js:309-312 (settled לכל המאוחר אחרי 360 צעדים), :294 (fail כשהאבנים נגמרו)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:phone/05-play-early.jpg (עברית נכונה, '≤ 2' ו-'0 / 2' בכיוון נכון); code:src/game/ulam/kela/view.js:276-280 (direction לכל טקסט)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:454 ('מתוך N' ב-11px), :467-468 (תוויות הדרגות 11.5px, 10px כשהעמודה צרה), :516 (שורת היעדים יורדת עד 10.5px); measure:profiles.phone.hud.smallText 'עוד 200 לכסף' 10.2px; measure:profiles.phone640.hud.smallText תיאורי היעדים 9.9px, 'עוד 200 לכסף' 8.3px" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על לוחות כהים, מספר '0 / 2' גדול ולבן)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:443 (סימן ✓ על אייקון מטרה שנפלה), :469 (קו חוצה דרגה שאבדה), :447 (מספר מטרות)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:350 (פעימה במחזור כ-0.57 שנייה), :533 (הבזק 'מושלם' אחד של 0.7 שנייה), :17 ו-:561 (כיבוד prefers-reduced-motion)" }
+      ]
+    },
+    "15": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/01-open.jpg (שמות שלבים קצרים: 'שתי קסדות'); code:src/game/ulam/kela/view.js:26-29 (כרטיסי 'חדש!' בשפה פשוטה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הסימן '≤ 1', '≤ 2' בפס הדרגות בלי הסבר); code:src/game/ulam/kela/view.js:29 ('חריץ סתת', 'אבני גזית' בכרטיס – יש ציור של הגוש, עובר חלקית)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js (אין קישורים; רק המשך/התחל מחדש/יציאה)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:527 ('נסו שוב: זה בחינם' – מסגור כספי מוזר אך לא לחץ); code:src/game/ulam/chain.js:17 ('כמעט!'). המטרות הן קסדות ומגינים על עמודים, לא אנשים" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה של מחוות 'משוך ושחרר': אין יד-רמז ואין שורת הוראה בשלב 1",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/levels.js:11 (שלב 1 בלי tip)" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:498 (שורה רק כשיש tip), :504-519 (פתיחה = כותרת + שורת יעדים ארוכה, 2.6 שניות)" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:61 ('משוך ושחרר' רק ב-aria-label)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 שלא שיחק Angry Birds רואה קלע זוהר ושתי קסדות, אבל אף אחד לא מראה לו שצריך ללחוץ, למשוך אחורה (ימינה ולמטה) ולשחרר. הוא ינסה להקיש על הקסדה או לגרור לכיוון המטרה. רק אחרי גרירה הפוכה יופיע 'משוך ימינה'. ב-10 השניות הראשונות הוא קורא יעדים ('טוב: ב־2 אבנים או פחות') במקום ללמוד איך זורקים.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בשלב 1, עד הזריקה הראשונה: יד מונפשת שלוחצת על הכיס, מושכת ימינה-למטה ומשחררת, ושורה 'משוך אחורה ושחרר'. היד נעלמת ברגע שמתחילה משיכה נכונה. את שורת היעדים להציג אחרי ההדגמה ולא במקומה.",
+      "retest_he": "צילום טלפון של שלב 1 בפתיחה נקייה: רואים יד ושורה עד 5 מילים; אחרי משיכה ראשונה (מעל 16px ימינה) היד נעלמת ולא חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אצבע שנייה (צביטה) חוטפת את המשיכה ויכולה לירות אבן",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:217-221 (pointerdown נוסף יוצר drag חדש בלי לבדוק שכבר יש משיכה)" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:232-241 (שחרור האצבע השנייה משגר אם המשיכה ימינה)" }
+      ],
+      "child_impact_he": "ילד שרגיל לצבוט כדי להתרחק (כמו בשאר המשחק) מניח שתי אצבעות: האבן נורית בלי כוונה ונספרת. כך הוא מפסיד 'מושלם' בלי להבין למה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "כשכבר יש משיכה, להתעלם מאצבע נוספת; ואם נוגעות שתי אצבעות, לבטל את המשיכה בלי לירות.",
+      "retest_he": "בשלב 1: צביטה החוצה של שתי אצבעות על הקנבס. 'אבנים' נשאר 0 ואין אירוע launch.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מ-12px בטלפון: פס הדרגות, שורת היעדים ומסך השלבים",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:454 ('מתוך N' 11px), :467-468 (11.5px, עד 10px), :515-516 (שורת יעדים עד 10.5px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'עוד 200 לכסף' 10.2px; תיאורי היעדים 12px" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallText: תיאורי היעדים 9.9px, 'עוד 200 לכסף' 8.3px" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "דווקא המידע שמסביר מה זה 'טוב' ו'מושלם' כתוב באותיות הכי קטנות. בטלפון של 6 אינץ' ילד בן 9 לא יקרא אותו, ולכן לא יבין למה הקסדות נמחקו בפס.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:524 (גדלי מסך השלבים לפי --k)",
+      "fix_he": "רצפה של 12px לכל טקסט בקנבס ובאולם, 16px לשורת ההוראה והיעד. לקצר את המילים במקום להקטין את הגופן.",
+      "retest_he": "מדידת hud ב-800×360 וב-640×360: smallText ריק; בדיקת הקוד: אין גודל קטן מ-12 בשורות 454, 467-468, 516.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים מ-48px באולם: כפתור חזרה 44px, כפתורי שלב 47px ב-640",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: ➜ 44×44" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallTargets: u-lv 47×47" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:453, :524 (calc(48px*var(--k)), k<1 בטלפון); src/game/ulam/chain.js:238 (max(44px,…))" }
+      ],
+      "child_impact_he": "בטלפון קטן ילד עלול ללחוץ על השלב הלא נכון או לפספס את כפתור החזרה. ההבדל קטן, אבל הוא חוזר בכל משחקי האולם.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:453",
+      "fix_he": "max(48px, …) בכל כפתור של האולם ושל מסך הסיכום.",
+      "retest_he": "מדידה ב-800×360 וב-640×360: smallTargets לא כולל כפתורי אולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי כישלון אין ניסיון חוזר מיד: מסך 'האבנים נגמרו' ואז מסך סיכום",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:186-189 (1.7 שניות 'האבנים נגמרו')" },
+        { "type": "code", "ref": "src/game/ulam/chain.js:100 ('שוב!' רק במסך הסיכום)" }
+      ],
+      "child_impact_he": "הילד כמעט הצליח ורוצה לזרוק שוב, אבל עובר שני מסכים. זה לא קשה, רק מאט את הלולאה של 'עוד פעם אחת'.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/ulam/chain.js:100",
+      "fix_he": "בכישלון: כפתור 'שוב!' גדול כבר על מסך 'האבנים נגמרו' בתוך המשחק, והסיכום רק אחרי ניצחון או יציאה.",
+      "retest_he": "כישלון בשלב 1: מלחיצת 'שוב' ועד שהאבן מוכנה פחות מ-2 שניות ולחיצה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משיכה קצרה נעלמת בשקט",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:236 (מתחת ל-16px: return בלי הודעה), :221 (צליל חבל ברגע הלחיצה)" }
+      ],
+      "child_impact_he": "ילד שמקיש על הקלע שומע צליל חבל ואז לא קורה כלום. הוא לא יודע אם המשחק תקוע או שצריך למשוך יותר.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בשחרור מתחת ל-16px: הכיס קופץ קלות חזרה והשורה 'משוך חזק יותר' (או היד-רמז חוזרת).",
+      "retest_he": "הקשה בלי גרירה על הקנבס: מופיעה תגובה גלויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסימן '≤' ומספרי ענק (+5,000, +10,000) בלי הסבר; 'זה בחינם' בכישלון",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg ('טוב ≤ 2', 'מושלם ≤ 1')" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:407, :177 (+5,000 / +10,000), :527 ('נסו שוב: זה בחינם')" }
+      ],
+      "child_impact_he": "בן 8–9 עוד לא מכיר את '≤'. המספרים הענקיים לא קשורים לנקודות שהוא מקבל בסיכום. 'זה בחינם' רומז שיש ניסיונות שעולים כסף.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "'טוב: 2 אבנים', 'מושלם: אבן 1' (או אייקוני אבנים); להוריד את 'זה בחינם' ולכתוב 'נסו שוב!'; ליישר את המספרים עם נקודות הסיכום או להוריד אותם.",
+      "retest_he": "צילום פס הדרגות ומסך הכישלון בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכיס זז רק כחצי מתנועת האצבע ולא מתחתיה",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:357-358 (pouch = ANCHOR + pull × 0.55/s)" }
+      ],
+      "child_impact_he": "ילד שתופס את האבן מצפה שהיא תהיה מתחת לאצבע; כאן היא מפגרת אחריה. ייתכן שזה מרגיש 'חבל אלסטי' טוב, וייתכן שמבלבל.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבדוק חי; אם מבלבל, לקשור את הכיס לאצבע כשהלחיצה התחילה עליו.",
+      "retest_he": "בדיקה חיה עם ילד: האם תופס ומושך בניסיון הראשון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המשיכה עובדת מכל מקום במסך, ובשלבים 1–4 מוצג כל המסלול בזמן המשיכה (view.js:359). משיכה הפוכה מקבלת תיקון ברור 'משוך ימינה' (view.js:238). אין טיימר, ואין מצב תקוע.",
+    "worst": "אין הדגמה איך זורקים: בלי יד-רמז ובלי שורה קצרה, ובפתיחה ילד קורא יעדים במקום ללמוד את המחווה. בנוסף, צביטה יכולה לירות אבן.",
+    "prototype": "המידע על הדרגות בפס העליון: אותיות של 10–12px עם '≤', ומספרי +5,000 שלא קשורים לנקודות. מסך השלבים מציג 25 כפתורים ושלוש שורות יעדים לפני שהילד זרק אבן אחת.",
+    "needs_live": [
+      "האם ילד בן 9 בלי הסבר מגלה את המשיכה עד הניסיון השלישי",
+      "נוחות משיכה מלאה למטה (110px) בטלפון של 360px גובה עם פס מחוות באנדרואיד",
+      "האם שתי אצבעות יורות אבן בטעות בשימוש אמיתי",
+      "קריאות טקסט של 11px בקנבס במסך 6 אינץ'",
+      "תחושת הרטט והצלילים ברגע הפגיעה ('נפל!')",
+      "האם ילד רוצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "משחק קלע במחצבה (הפלת קסדות ומגינים, גלית) לא קשור לבניית המקדש או לעבודה בו",
+      "rule_or_source": "klalim-he.md כלל 36: 'משחקון שלא קשור לבנייה יוצא'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק אולם דו-ממדי עם מכניקת משיכה טובה ועזרה נדיבה בשלב 1 (מסלול מלא), אבל ילד בטלפון לא מקבל שום הדגמה של המחווה ונשאר עם יעדים כתובים בלבד. צביטה יכולה לירות אבן, וטקסט חיוני קטן מ-12px. הערה: מדידות ה-DOM כוללות גם את ה-HUD של העולם שמתחת לאולם (gm-pill, תפריט), ולכן החפיפות שם הן ארטיפקט ולא ממצא."
+}

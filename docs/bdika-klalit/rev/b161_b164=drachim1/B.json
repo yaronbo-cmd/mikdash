@@ -1,0 +1,205 @@
+{
+  "row": "b161:b164=drachim1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק על נקודה / כפתור)", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:95-101 (קליק בתוך 48px מהנקודה או על הכפתור)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בהליכה בתחנה); בתוך המשחקון הגלגלת אמורה לעבוד לפי code:src/game/h109/director.js:390-397 אבל לא נמדד" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false; code:src/game/h139/act3d.js:155 (שכבת h109-ui חוסמת את המבט); code:src/game/h161/act-lishkot5.js:95 (claim לא בודק f.button: קליק ימני על נקודה = הקשת עבודה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h109/director.js:399 (רק Esc ורק במבט העל); אין מקש באקט" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (מלבן ירוק שקוף עם אימוג'י אחד וכפתור עגול 'סיימתי')" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-399 (גלגלת, Esc, כפתור חזרה); הבדיקות של הרובוט רצו בהליכה (act=null), לא בתוך המשחקון: measure:profiles.pc.controls.probes[*].before.st.act=null" },
+        { "test_he": "אחרי זום המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:105-111 (כל המשחק מצויר על קנבס צמוד למסך, ולכן תמיד בפריים, אבל זה מפני שהוא לא בעולם)" },
+        { "test_he": "החפץ הפעיל גדול מספיק לזהות נקודת מגע (כלל 15: 30% מהרוחב)", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:106 (אימוג'י 34px = כ-2% מ-1600); still:pc/08-play-mid.jpg; measure:profiles.pc.stills[play-mid].cam.dist=1215" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161 (X.kohen(false)); still:pc/08-play-mid.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:94 (מצלמה קבועה MP.cam)" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה מה נבנה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:357,430-432 (הסוף חוזר לאותה מצלמת מפה; אין בעולם שום דבר חדש לראות)" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:89-112 (אין גוף תלת־ממדי באקט, הכול ציור דו־ממדי)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:89-112 (אין build, אין חפצים בעולם)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:103-104 (חצץ = +0.12 לכל הקשה, הידוק = מספר; אין משקל ואין תנועה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:103,106 (8 הקשות 'חצץ' מ-1- מגיעות ל-0.04- ← 'העגלה' = 40 מלא בלי הידוק אחד); code:src/game/h161/act-lishkot5.js:110 (כפתור העגלה פעיל תמיד, גם כש'כבוי'); code:src/game/h161/act-lishkot5.js:106 ('סיימתי' סוגר את הקברות בכל רגע)" }
+      ]
+    },
+    "12": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2394-2395 (המצלמה מכוונת ל-(0,0,0), מרכז המקדש; עמדה 40,40 בתוך הר הבית, לא דרכים וקברות סביב ירושלים); still:pc/08-play-mid.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:177 (st.graves נשמר ואף קוד לא קורא אותו); code:src/game/h161/world161.js:14 (אין drachim במפתח העולם)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:89-112 (האקט לא בונה שום כלי או פיגום בעולם; act3d מסיר את A.G ב-end: code:src/game/h139/act3d.js:184-189); אין צילום סיום: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:89-112 (אין snapAt, לכן midSave לא נקרא: code:src/game/h160/kit160.js:46)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "התווית לא טוענת דבר שלא נמדד (כלל 55)", "result": "fail", "evidence": "code:src/game/h164/pack164.js:357,430-432 ('הדרכים מתוקנות' מוצג בכל תוצאה, גם אחרי 'העגלה קופצת')" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:93-106 (כל פעולה בודקת phase; cart מסיים ו-phase='end'); code:src/game/h160/kit160.js:33 (claim חוזר null אחרי done)" },
+        { "test_he": "רענון באמצע לא שובר", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "static_load": {
+      "score": null,
+      "na_reason_he": "אינדיקציה בלבד, לא ציון",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ו-500 אלף משולשים בפריים", "result": "fail", "evidence": "measure:profiles.pc.load[play-mid].calls=2757, triangles=2278794; profiles.phone.load[play-mid].calls=1388, triangles=1141018" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לקבל ציון מלא בלי מיומנות: 8 הקשות חצץ ואז עגלה; ההידוק מיותר",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:103-106" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:110" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:106" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה תוך ניסיון אחד שסופרים 8 הקשות על 'חצץ' ולוחצים 'העגלה' = 40 נקודות מלאות. 'הדקו בשני האגודלים' לא נדרש בכלל. בקברות ברמה 1 יש נקודה אחת: שתי הקשות. כפתור העגלה עובד גם כשהוא כבוי, ו'סיימתי' מדלג על הקברות, כך שאפשר לסיים בשתי לחיצות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "חצץ בכמות משתנה לפי משך הלחיצה ועם פיזור; הידוק חובה (בלי הידוק הבור שוקע כשהעגלה עוברת); כפתור העגלה לא מגיב עד שהמשטח ישר; 'סיימתי' רק אחרי שנבדקו כל הנקודות.",
+      "retest_he": "לנסות 8 הקשות חצץ ועגלה בלי הידוק: לא אמור לתת 40. לחיצה על עגלה בבור ריק: לא מסיימת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל המשחקון הוא ציור דו־ממדי: מלבן ירוק שקוף ואימוג'י, בלי שום חפץ תלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:89-112 (אין build; draw = A.rr + A.text של 🌿 ⚱ 🪨 ומלבנים לבור)" }
+      ],
+      "child_impact_he": "הילד רואה את כל ההר מלמעלה ועליו מלבן ירוק חצי שקוף עם עלה קטן אחד. אין דרך, אין קבר, אין סיד, אין עגלה. הבור הוא שני מלבנים חומים. נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:24 (stationAct: אקט בלי build הוא ציור בלבד; אותו דפוס בכרוז ובצאן באותו קובץ)",
+      "fix_he": "לבנות את העבודה בעולם: קטע דרך אמיתי מחוץ לחומה, עשב שזז במודל, מצבה/גולל, טבעת סיד על הקרקע, בור עם חצץ שמתמלא, עגלה GLB שעוברת.",
+      "retest_he": "צילום במחשב ובטלפון: כל חפץ שנוגעים בו הוא מודל עם נפח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ הפעיל זעיר והעולם הוא רק טפט: מצלמה במרחק 1215 ומלבן שמכסה רוב המסך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.stills[play-mid].cam.dist=1215.07" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:106 (אימוג'י 34px; מלבן 60..W-60 × 150..H-150)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg (בטלפון המלבן רק 60px גובה והעלה יוצא מהשוליים)" }
+      ],
+      "child_impact_he": "העלה שצריך ללחוץ עליו הוא כ-2% מרוחב המסך. זום החוצה או פנימה לא משנה כלום במשחק, כי המשחק מצויר על הזכוכית ולא בעולם.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "מצלמת עבודה קרובה על קטע הדרך (חפץ לפחות 30% מהרוחב), והמפה הרחוקה רק לשלב בחירת הדרך ברמה 3.",
+      "retest_he": "צילום אמצע: נקודת העבודה תופסת שליש מהרוחב, ההר והאופק מאחור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם, והסוף טוען 'הדרכים מתוקנות' בכל תוצאה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:177 (st.graves נשמר)" },
+        { "type": "code", "ref": "src/game/h161/world161.js:14 (אין drachim; st.graves לא נקרא בשום מקום)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:357,430-432" }
+      ],
+      "child_impact_he": "אחרי העבודה הילד רואה את אותה מפה בדיוק עם הכיתוב 'הדרכים מתוקנות והקברות מצוינים', גם אם העגלה קפצה. אין טבעת סיד, אין דרך מתוקנת, גם לא אחרי טעינה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לצייר בעולם את טבעות הסיד ואת הטלאי בדרך מתוך st.graves, ולהראות אותם בשוט הסיום; הכיתוב לפי התוצאה (קפיצה = 'הדרך עוד לא ישרה').",
+      "retest_he": "לסיים, לטעון מחדש, זום החוצה: הטבעות והטלאי נראים; אחרי 'קופצת' הכיתוב שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא במקום האמיתי: המשחקון על מרכז המקדש ולא על הדרכים והקברות מחוץ לעיר",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2394-2395 (cam aim [0,0,0])" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:91,93 (stand 40,40; place 0,FL,0)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד 'מתקן דרכים' כשבמסך רואים את ההיכל והעזרה. אין קשר בין מה שעושים לבין המקום.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "כתובת בספר הכתובות לקטע דרך עולי רגל מחוץ לחומה (למשל ליד השילוח), עמדה ומצלמה שם.",
+      "retest_he": "צילום פתיחה ואמצע: רואים דרך ושדה מחוץ לחומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: כפתור ימני לא מסתכל סביב, וקליק ימני על נקודה נספר כהקשת עבודה; גלגלת מתה בהליכה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בהליכה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-156" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:95-97" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר בכפתור ימני כדי להסתכל, ובמקום זה מסמן בטעות סיד. הגלגלת לא עושה כלום עד שהמשחקון מתחיל.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153 (קנבס h109-ui חוסם מבט ימני וצביטה, shared.md §2, §9.1-9.2); src/main.js:509",
+      "fix_he": "בשכבת act3d: כפתור ימני תמיד עובר למבט של הבמאי ולא ל-claim; גלגלת בהליכה מזיזה זום.",
+      "retest_he": "גרירה ימנית באמצע המשחקון: המצלמה זזה ושום נקודה לא מסומנת. גלגלת בהליכה: המרחק גדל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "שחקן מחשב לא יכול ללחוץ רווח לחצץ או מקש להידוק. Esc עובד רק במבט העל.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:150-160",
+      "fix_he": "מקשים קבועים לכל אקטי act3d: רווח/Enter = הכפתור החי, חיצים בין נקודות.",
+      "retest_he": "לסיים את המשחקון במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע: יציאה באמצע מתחילה את הקברות מחדש",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:89-112 (אין snapAt)" }, { "type": "code", "ref": "src/game/h160/kit160.js:46" } ],
+      "child_impact_he": "מי שיצא אחרי הקברות חוזר לנקודה הראשונה. המשחקון קצר, אז הנזק קטן.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "snapAt: ['pit'] כמו בפרוכת.",
+      "retest_he": "לרענן בשלב הבור: חוזרים לבור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס כבד בשביל לוח דו־ממדי: 2757 קריאות ציור ו-2.3 מיליון משולשים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=2757, triangles=2278794" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=1388, triangles=1141018" }
+      ],
+      "child_impact_he": "המצלמה הרחוקה מציירת את כל ירושלים מאחורי מלבן ירוק. בטלפון חלש זה עלול להיות איטי. דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/world/grid.js:2395 (מצלמת המפה של גל 5, גם לצאן)",
+      "fix_he": "מצלמת עבודה קרובה (ממצא המצלמה) תוריד את העומס; אחרת LOD לעיר במבט מפה.",
+      "retest_he": "renderer.info באמצע: מתחת ל-300 קריאות בטלפון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ושומר על כל פעולה לפי שלב, ואין שגיאות קונסול (consoleErrors ריק).",
+    "worst": "אפשר לקבל ציון מלא בלי שום מיומנות (8 הקשות חצץ ועגלה), והכול מצויר כאימוג'י על מלבן ירוק מעל מפה רחוקה.",
+    "prototype": "כל המשחקון: אין build, אין חפץ תלת־ממדי, הבור הוא מלבנים, ושום דבר לא נשאר בעולם.",
+    "needs_live": [
+      "גלגלת, Esc וכפתור 'חזרה לעבודה' בתוך המשחקון (הרובוט בדק רק בהליכה)",
+      "משחק מלא עד הסוף: הרובוט לא נתן אף קלט (inputCount=0, ended=false)",
+      "רמות 2 ו-3 (דילג בגלל זמן)",
+      "רענון באמצע וכניסה חוזרת (edge cases דולגו)",
+      "קצב פריימים בטלפון עם 1388 קריאות ציור"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שהיא לוח דו־ממדי עם אימוג'י מעל מפה רחוקה של מרכז המקדש, לא דרך מחוץ לעיר. ציון מלא מושג בלי מיומנות (חצץ ×8 ואז עגלה; הידוק מיותר), ושום דבר לא נשאר בעולם למרות הכיתוב 'הדרכים מתוקנות'. במחשב אין מבט בכפתור ימני ואין מקלדת."
+}

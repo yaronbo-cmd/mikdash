@@ -1,0 +1,218 @@
+{
+  "row": "b163:b163=knafayim1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:157 (מרחק האגודל למעלה, עד 140px, קובע את מהירות הכנף) ; code:src/game/h163/m-yachad.js:167" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds creak ב-tGame 36225, כ-1.2 שניות אחרי נחיתת המשחקון (act log ב-33944): עוזר ההר מתחיל לדחוף מיד, לפני שהילד הבין מה עושים ; code:src/game/h163/m-yachad.js:152-160" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:176-178 — שתי קפיצות ניקוד בלבד בסוף (40/20 לשער, 40/20/10 לפי מספר החריקות); אין מדידה רציפה של כמה צמוד היה הקצב" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — אין צילום של מסך הסיום (play.timedOut=true, ended=false)" },
+        { "test_he": "אין חזרות מיותרות / יש מספיק עבודה ליחידה", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:149,167 — כל המשחקון הוא תנועה אחת של כ-3 שניות (מהירות העוזר 0.33 ליחידה לשנייה ברמה 1); אין יחידת עבודה" },
+        { "test_he": "אין הקשה סתמית / הצלחה בהמתנה", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:167-171 — בלי דחיפה הכנף לא זזה, ובדחיפה מלאה יש טריקה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h163/act-yachad.js:157 הכנף על הקנבס זזה באותו פריים; שיהוי אמיתי דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:155 — claim פתוח כל עוד phase==='gate'" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:165 — צליל fanfare/chime, ניצוצות ושורת טקסט" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:165 (fanfare מול chime) ; code:src/game/h157/kit157.js:79 (מסך מושלם רק ב-perfect)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — ההודעה בגובה 164 והכנפיים במרכז-מטה" },
+        { "test_he": "העולם עצמו מגיב (לא רק מספר או ציור)", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:148-182 — אין build ואין שינוי בשער התלת־ממדי; כל התגובה היא קווים על קנבס ; still:pc/09-end-budget.jpg" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח וחומר תלת־ממדי", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:171 — כל כנף היא A.seg (קו צהוב בעובי 16px) ועיגול ; still:pc/08-play-mid.jpg ; still:phone/06-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (עץ, נחושת, אבן)", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — קווים צהובים אחידים על מסגרת חומה; השער האמיתי לא נראה" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:170-172 ; still:pc/07-play-early.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שני מקלות על פס; לא מזוהה כשער" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:163 (X.kohen(false)) ; code:src/game/h163/act-yachad.js:151 (quiet מנקה דמויות סביב השער) ; still:pc/08-play-mid.jpg — אין אף דמות" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:148,152-159 — ברמה 2 העוזר עוצר פעמיים ומזהיר רגע לפני" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:147 — רק משקלים שונים; כנף הילד (W=1.35) לא יכולה להגיע למהירות טריקה (0.6/1.35=0.44<0.5) כך שהכלל 'לאט בסוף' נעלם; ובסגנון 'זריז' כנף העוזר (0.75*0.6/0.8=0.56>0.5) טורקת תמיד" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:168-181 — אותו ציור, אותה יד־רמז ואותה שורת הוראה בכל הרמות" },
+        { "test_he": "הרמות נבדלות במראה (צילום)", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:147,160,176-178 — ברמה 3 עם סגנון 'זריז' מושלם ו-3 כוכבים בלתי אפשריים" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע / לפעולה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:155-158 — אין צליל לדחיפה; M.gap() נכתב 'לגובה צליל הציר' ולא נקרא בשום מקום (src/game/h163/m-yachad.js:183)" },
+        { "test_he": "צליל להצלחה ולמושלם, נבדלים", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:165 — chime מול fanfare" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:161,164 — creak, thud ; measure:profiles.pc.eventLog.sounds creak" },
+        { "test_he": "צליל ייחודי למשחקון ולא גנרי", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:162,164 — ui, pop, chime, fanfare גנריים; creak הוא חבל הגלגלת (src/game/audio.js:204)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:172-173 — חריקה רק במעבר מצב" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h163/plan163.js:154 (רמה ותוצאה נשמרות) ; links רמה 1-3" },
+        { "test_he": "שיא אישי או הישג", "result": "pass", "evidence": "code:src/game/h163/plan163.js:21,151 — הישג 'קול אחד' פעם אחת; Y.smooth נספר" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:148-182 — שום דבר לא נבנה ולא משתנה בעולם; השער התלת־ממדי לא נפתח" },
+        { "test_he": "החוויה אחרת בביקור חוזר ורואים שיפור", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:148 — הביקור משנה רק את נקודות המנוחה ב-±0.06; אותו ציור" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כנפי השער הן שני קווים צהובים מצוירים על קנבס; השער התלת־ממדי לא זז",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:171" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:124" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד לא פותח שער. הוא מזיז מקל צהוב על פס במרכז מסך כהה וריק. אין עץ, אין נחושת, אין משקל, ואין רגע שבו השער הגדול נפתח לעיניו.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:124",
+      "fix_he": "לבנות שתי כנפי שער תלת־ממדיות (עץ מצופה נחושת, צירים) במקום השער בעולם, ולסובב אותן לפי D.a. האגודל נוגע בכנף עצמה. הקנבס רק לרמז.",
+      "retest_he": "צילום באמצע ובסוף: שתי כנפיים בעולם בזוויות שונות, השער פתוח בסוף, אין קווים מצוירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין אף דמות: הכוהן מוסתר והאזור סביב השער מרוקן",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:163" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:151" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "משחקון 'יחד' בלי אף אחד. עוזר ההר הוא רק מילה מתחת לקו. אין כוהן שדוחף כנף ואין שותף שרואים.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:88",
+      "fix_he": "להציב את דמות הכוהן ואת עוזר ההר, כל אחד ליד כנף, בתנוחת דחיפה עם אנימציה לפי מהירות הכנף.",
+      "retest_he": "צילום באמצע: שתי דמויות מהסט החדש דוחפות את הכנפיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: בסגנון 'זריז' העוזר תמיד טורק, ולכן אי אפשר להגיע למושלם; וכנף הילד לא יכולה לטרוק בכלל",
+      "dim": 8, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:147" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:160" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:167-171" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:24 (STYLE zariz push 0.75)" }
+      ],
+      "child_impact_he": "ילד שבחר עוזר זריז מגיע לרמה 3, עושה הכול נכון, ומקבל 'טריקה' ושני כוכבים בגלל העוזר. בלי שום דרך לתקן. מנגד, הכלל 'לאט בסוף' נעלם לו עצמו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להגביל את דחיפת העוזר כך שמהירותו (push*VMAX/W) תמיד מתחת ל-SLAM, ולהעלות את VMAX לכנף הכבדה או להוריד את סף הטריקה לפי משקל, כך שגם כנף כבדה יכולה לטרוק.",
+      "retest_he": "סימולציה של רמה 3 בשלושת הסגנונות: העוזר לא טורק; דחיפה מלאה של הילד עד הקיר כן טורקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העוזר מתחיל לדחוף ברגע הנחיתה, והחריקה הראשונה באה לפני שהילד הבין מה לעשות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:152-160" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: creak tGame 36225; feedback log 'act knafayim1' tGame 33944 (+כ-1050 נחיתה)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הכנף של העוזר כבר בורחת, הציר חורק והילד מקבל 'הכנפיים נפרדו' כבר בניסיון הראשון. זה מרגיש לא הוגן, כי 'יחד' אומר שמחכים זה לזה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "העוזר מתחיל רק כשהאגודל של הילד נוגע (או אחרי ספירה 'אחת, שתיים, דחפו!'), ובהמשך מתאים את עצמו מעט לקצב הילד ברמה 1.",
+      "retest_he": "יומן אירועים: אין creak לפני הקלט הראשון; ניסיון ראשון של ילד תמים מסתיים בלי חריקה לפחות פעם בשלושה ניסיונות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כל המשחקון הוא תנועה אחת של כ-3 שניות; אין יחידת עבודה ואין עליה במתח",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:143" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:174-180" }
+      ],
+      "child_impact_he": "מחזיקים אגודל למעלה כמה שניות וזה נגמר. אין שער שני, אין פתיחה וסגירה, אין שיא. קשה להרגיש שעשו משהו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבנות יחידה: פתיחת הפשפש, אחר כך שתי הכנפיים בכמה שלבים, עם כנף כבדה שמתחילה באיחור (משקל) ומנוחות של העוזר; ניקוד רציף לפי הפער לאורך כל הדרך.",
+      "retest_he": "משך משחקון ברמה 1 לפחות 20-30 שניות פעילות, עם 2-3 צעדים שונים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הניקוד גס: שלוש מדרגות בסוף בלבד, ולא מודד כמה צמוד היה הקצב",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:176-178" }, { "type": "code", "ref": "src/game/h161/m-common.js:5" } ],
+      "child_impact_he": "ילד שהיה צמוד כל הדרך וילד שעבר בדיוק מתחת לסף מקבלים אותו דבר. אין במה להשתפר מעבר לאפס חריקות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לצבור ניקוד לפי הפער הממוצע, ולתת 'קול אחד' כמדרגה מעל מושלם.",
+      "retest_he": "שני ריצות עם פער שונה מתחת לסף מקבלות ניקוד שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מושלם וקול אחד לא מתואמים: מסך 'מושלם!' יכול לבוא בלי 'קול אחד'",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:176-178" }, { "type": "code", "ref": "src/game/h157/kit157.js:79" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:165" } ],
+      "child_impact_he": "הילד שומע צליל רגיל ו'השער פתוח', ומיד מקבל מסך מלא של 'מושלם!'. המסרים סותרים.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "perfect רק כש-one=true, או לתת ל-chime בלי one להוביל ל-3 כוכבים בלי מסך מלא.",
+      "retest_he": "ריצה בלי חריקה שמגיעה לקיר בהפרש מעל 0.35 שניות: אין מסך מושלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל רציף לדחיפה ולציר; הפונקציה שנכתבה לזה לא מחוברת",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:183" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:161-165" } ],
+      "child_impact_he": "דוחפים שער ענק בשקט. החריקה מגיעה רק כשכבר נכשלו, ולא אפשר לשמוע מתי מתקרבים לטעות.",
+      "systemic": false, "layer": "sound",
+      "shared_code": "src/game/audio.js:204",
+      "fix_he": "צליל ציר רציף שגובהו לפי M.gap() ועוצמתו לפי המהירות; צליל עץ כבד שמתחיל בדחיפה.",
+      "retest_he": "יומן צלילים: צליל ציר בזמן תנועה, משתנה עם הפער.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שום תוצאה לא נשארת בעולם, והרמות נראות זהות",
+      "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:148-182" }, { "type": "code", "ref": "src/game/h163/m-yachad.js:148" }, { "type": "measure", "ref": "levels[*].skipped='row time budget'" } ],
+      "child_impact_he": "אחרי המשחקון השער בעולם נראה אותו דבר, וברמה הבאה אותם שני קווים. אין מה לראות שהשתפר.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h160/kit160.js:27",
+      "fix_he": "השער נשאר פתוח בעולם עד סוף המשמרת, ורמה 3 מוסיפה גורם נראה (כנף כבדה עם נחושת, רוח, הפשפש).",
+      "retest_he": "צילום מהזום אחרי המשחקון: השער פתוח; צילומי רמות 2 ו-3 שונים מרמה 1.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של התאמת קצב עם שותף, וכלל 'לאט בסוף' נגד טריקה, הם משתנה אמיתי שהאגודל שולט בו (m-yachad.js:143-171).",
+    "worst": "השער עצמו לא קיים במשחק: שני קווים צהובים על מסך כהה, בלי דמויות, והשער בעולם לא זז.",
+    "prototype": "כל המסך במשחק הוא דיאגרמה של קנבס; ניקוד של שתי מדרגות; תנועה אחת של שלוש שניות; צלילים גנריים.",
+    "needs_live": ["האם ילד מצליח להתאים קצב לעוזר בניסיון הראשון", "תחושת המשקל של הכנף והשיהוי של האגודל", "עוצמת החריקה והטריקה", "האם ילד ירצה לשחק שוב", "רמות 2 ו-3 לא צולמו"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק מציג את קול הציר כטעות, בעוד שבמשנה קול פתיחת השער הגדול הוא דבר שנשמע עד יריחו, ולא נאמר שזו טעות.",
+      "rule_or_source": "משנה תמיד ג, ח: 'מיריחו היו שומעין קול שער הגדול שנפתח'",
+      "verified": false
+    },
+    {
+      "claim_he": "במשנה כוהן אחד פותח את השער הגדול; שני אנשים, כל אחד כנף, הם המחשה וצריך לסמן אותה כך.",
+      "rule_or_source": "משנה תמיד ג, ז; כלל 37 ב-klalim-he.md ('מה שאין לו מקור מסומן המחשה')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה (התאמת קצב דחיפה עם שותף ובלי טריקה) היא רעיון טוב אבל קצרה מאוד, ניקודה גס, והעוזר מתחיל לפני הילד. במסך עצמו אין שער: שני קווים צהובים על קנבס, בלי דמויות, והשער בעולם לא נפתח. ברמה 3 בסגנון 'זריז' מושלם בלתי אפשרי. לא מאושר."
+}

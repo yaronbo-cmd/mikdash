@@ -21,6 +21,8 @@ import * as THREE from 'three';
 import { rng, smooth } from './util.js';
 import { terrainH, setCityMask } from './world.js';
 import { PLAT } from './mount.js';
+import { batimOn, buildBatim } from './batim.js';   // ── batim ── (the houses: ?batim=0 = buildHouses() below, as before)
+const OR10 = !/[?&]or=0/.test(String(globalThis.location && location.search));   // ── tzevet-10 ── (objects 46, 49)
 
 /* ───────── the plan ───────── */
 // the walls' lines (x, z); the towers of Herod on the first wall's north-western corner (world.js had them since wave 1)
@@ -116,7 +118,18 @@ class Acc {
   }
   // a dark opening (door, window) on a face: axis 'z' (face at z = w, facing sign s) or 'x'
   hole(axis, w, s, u0, u1, y0, y1, k = 0.16) {
-    const K = this.col; this.k(k * 1.05, k, k * 0.92); const o = w + s * 0.06;
+    const K = this.col; const o = w + s * 0.06;
+    if (OR10 && !this.plain) {   // ── tzevet-10 ── (the openings were black oblongs stuck on the walls: a dark room lit a little from its threshold, a stone lintel and sill that stand out, a door leaf ajar)
+      const door = y1 - y0 > 2.6, at = (u, d, y) => (axis === 'z' ? [u, y, w + s * d] : [w + s * d, y, u]), nrm = axis === 'z' ? [0, 0, s] : [s, 0, 0];
+      const bx = (a, b, c, d, e) => (axis === 'z' ? this.box(a, b, c, d, Math.min(w, w + s * e), Math.max(w, w + s * e), true) : this.box(Math.min(w, w + s * e), Math.max(w, w + s * e), c, d, a, b, true));
+      const f = (a, b, c, d, e) => this.quad(at(a, e, c), at(b, e, c), at(b, e, d), at(a, e, d), ...nrm);
+      this.k(0.2, 0.165, 0.13); this.grad = (y) => 0.45 + 0.95 * Math.max(0, 1 - (y - y0) / (y1 - y0)); f(u0, u1, y0, y1, 0.06); this.grad = null;
+      this.k(1.1, 1.08, 1.03); bx(u0 - 0.38, u1 + 0.38, y1, y1 + 0.42, 0.22); this.k(1.02, 1, 0.95); f(u0 - 0.26, u0, y0, y1, 0.09); f(u1, u1 + 0.26, y0, y1, 0.09);
+      if (door) { this.k(0.5, 0.33, 0.2); const m = u0 + (u1 - u0) * 0.48; for (let i = 0; i < 3; i++) { this.k(0.5 - 0.05 * (i % 2), 0.33 - 0.035 * (i % 2), 0.2); f(u0 + (m - u0) * i / 3, u0 + (m - u0) * (i + 1) / 3, y0, y1, 0.13); } this.k(0.34, 0.22, 0.13); f(u0, m, y0 + 0.7, y0 + 0.95, 0.16); f(u0, m, y1 - 0.95, y1 - 0.7, 0.16); }
+      else { this.k(1.08, 1.05, 0.99); bx(u0 - 0.3, u1 + 0.3, y0 - 0.24, y0, 0.28); this.k(0.4, 0.27, 0.17); const c = (u0 + u1) / 2, h = (y0 + y1) / 2; f(c - 0.06, c + 0.06, y0, y1, 0.1); f(u0, u1, h - 0.05, h + 0.05, 0.1); }
+      this.col = K; return this;
+    }
+    this.k(k * 1.05, k, k * 0.92);
     if (axis === 'z') this.quad([u0, y0, o], [u1, y0, o], [u1, y1, o], [u0, y1, o], 0, 0, s);
     else this.quad([o, y0, u0], [o, y0, u1], [o, y1, u1], [o, y1, u0], s, 0, 0);
     this.col = K; return this;
@@ -456,7 +469,7 @@ function buildOlivet(B, r) {
 /* ───────── the houses ───────── */
 // archetypes: local x across the street front, z depth (+z = the front: door side), y 0 = the main roof; walls reach down to
 // -40 (hidden in the ground: an instance is placed by its roof, so no archetype is ever stretched in height)
-function archetypes() {
+export function archetypes() {
   const A = {};
   const G = -40;
   // courtyard house: a two-storey back wing, lower side wings and a porch wing, a court, a roof stair, an upper room
@@ -490,11 +503,30 @@ function archetypes() {
     .hole('z', 6, 1, -5.6, -4, -10, -6.4).hole('z', 6, 1, -0.6, 1, -10, -6.4).hole('z', 6, 1, 6, 7.6, -10, -6.4)
     .hole('z', 6, 1, 3.8, 5, -4.4, -3.2).hole('z', 6, 1, -8.6, -7.4, -3.4, -2.2).hole('z', -10, -1, -1, 0.2, -4.6, -3.4);
   // far: a plain block with a parapet · an L-house round a court
-  A.far = new Acc(true).k(1).block(-9.6, 9.6, -9.6, 9.6, G, 0).hole('z', 9.6, 1, -1.2, 1.2, -10, -6.6);
+  A.far = new Acc(true).k(1); A.far.plain = 1; A.far.block(-9.6, 9.6, -9.6, 9.6, G, 0).hole('z', 9.6, 1, -1.2, 1.2, -10, -6.6);
   A.farL = new Acc(true).k(1).block(-9.6, 9.6, -9.6, 0, G, 0).block(-9.6, 0, 0, 9.6, G, -3.5).k(0.8, 0.78, 0.74).box(0, 9.6, G, -10.5, 0, 9.6);
+  if (OR10) {   // ── tzevet-10 ── (a man on the roads outside sees them near: bare boxes; small dark windows on every side, two triangles each)
+    for (const [w, a, b] of [[9.6, -6.6, 4.4], [-9.6, -4.8, 5.6]]) for (const u of [a, b]) { A.far.hole('z', w, Math.sign(w), u, u + 1.2, -4.2, -2.5); A.far.hole('x', w, Math.sign(w), u + 0.7, u + 1.9, -4.4, -2.7); }
+    A.farL.plain = 1; for (const u of [-6.4, 3.6]) { A.farL.hole('z', -9.6, -1, u, u + 1.2, -4, -2.3); } A.farL.hole('z', 0, 1, 2.6, 4.6, -10, -6.4).hole('z', 0, 1, 6.4, 7.6, -4, -2.4).hole('x', 9.6, 1, -5.6, -4.4, -4, -2.4).hole('x', -9.6, -1, -5, -3.8, -4.2, -2.6).hole('x', 0, 1, 3.4, 4.6, -7.4, -5.8);
+  }
   // pergola with a vine (on roofs and in courts) · an awning of cloth over a door
   A.pergola = new Acc(true).k(0.42, 0.33, 0.24).box(-2.8, -2.4, 0, 3.4, 1.8, 2.2).box(2.4, 2.8, 0, 3.4, 1.8, 2.2).box(-3, 3, 3.4, 3.7, 1.8, 2.2)
     .k(0.36, 0.52, 0.24).box(-3.3, 3.2, 3.7, 4.3, -2.6, 2.5).k(0.3, 0.46, 0.2).box(-2.4, 1.2, 4.3, 4.8, -1.6, 1.4);
+  if (OR10) {   // ── tzevet-10 ── (two green boxes on two sticks; a flat board on two sticks, 463 times)
+    // four posts, two beams, rafters, a vine's stem climbing one of them and its leaves lying over all
+    const V = (A.pergola = new Acc(true)), W = (k = 1) => V.k(0.46 * k, 0.34 * k, 0.23 * k), rr = rng(4646); for (const x of [-2.7, 2.7]) for (const z of [-2.1, 2]) { W(0.95 + rr() * 0.2); V.box(x - 0.13, x + 0.13, 0, 3.4, z - 0.13, z + 0.13); }
+    W(1.05); for (const z of [-2.1, 2]) V.box(-3.1, 3.1, 3.4, 3.62, z - 0.11, z + 0.11, true); for (let i = 0; i < 6; i++) { W(0.85 + rr() * 0.3); const x = -2.6 + i * 1.04; V.box(x - 0.07, x + 0.07, 3.62, 3.76, -2.7, 2.6, true); }
+    V.k(0.36, 0.27, 0.19); V.quad([2.45, 0, 2.25], [2.62, 0, 2.25], [2.5, 3.6, 2.2], [2.36, 3.6, 2.2], 0, 0, 1); V.quad([2.55, 0, 2.3], [2.55, 0, 2.1], [2.42, 3.6, 2.1], [2.42, 3.6, 2.3], -1, 0, 0);
+    const leaf = (x, y, z, s) => { const a = rr() * 6.28, t = (rr() - 0.5) * 0.9, u = [Math.cos(a) * s, Math.sin(t) * s * 0.5, Math.sin(a) * s], v = [-Math.sin(a) * s * 0.8, (rr() - 0.5) * s * 0.7, Math.cos(a) * s * 0.8], g = 0.75 + rr() * 0.5; V.k(0.34 * g, 0.5 * g, 0.2 * g);
+      const P = [[u[0], u[1], u[2]], [v[0], v[1], v[2]], [-u[0] * 0.8, -u[1], -u[2] * 0.8], [-v[0], -v[1], -v[2]]].map((q) => [x + q[0], y + q[1], z + q[2]]); V.quad(...P, 0, 1, 0); V.k(0.24 * g, 0.36 * g, 0.14 * g); V.quad(...P, 0, -1, 0); };
+    for (let i = 0; i < 120; i++) { const x = -3.1 + rr() * 6.2, z = -2.8 + rr() * 5.6; if (Math.sin(x * 1.9 + 1) * Math.sin(z * 2.3) > 0.72) continue; leaf(x, 3.84 + rr() * 0.42, z, 0.27 + rr() * 0.2); } for (let i = 0; i < 9; i++) leaf(-3 + rr() * 6, 3.5 - rr() * 0.5, 2.5 + rr() * 0.25, 0.26 + rr() * 0.12); for (let i = 0; i < 5; i++) leaf(2.45, 1 + i * 0.55, 2.3, 0.22);
+    // the cloth: six stripes that sag between the wall and its poles, a scalloped edge hanging in front, two poles with their feet apart
+    const C = (A.awning = new Acc(true)), y = (t, u) => -1.1 * t - 0.34 * Math.sin(Math.PI * t) * (1 - 0.35 * Math.abs(u)) - 0.1 * t * (1 - u * u), n = 4, m = 8;
+    for (let i = 0; i < m; i++) { const u0 = -1 + 2 * i / m, u1 = -1 + 2 * (i + 1) / m; C.k(...(i % 2 ? [1.12, 1.08, 0.98] : [0.86, 0.8, 0.74])); for (let j = 0; j < n; j++) { const a = j / n, b = (j + 1) / n, q = [[u0 * 2.4, y(a, u0), a * 2.6], [u1 * 2.4, y(a, u1), a * 2.6], [u1 * 2.4, y(b, u1), b * 2.6], [u0 * 2.4, y(b, u0), b * 2.6]], sl = (y(a, u0) - y(b, u0)) / (2.6 / n); C.quad(...q, 0, 1, sl); C.quad(...q, 0, -1, -sl); }
+      const e = y(1, u0), e1 = y(1, u1), c = (u0 + u1) * 1.2; for (const s of [1, -1]) { C.quad([u0 * 2.4, e, 2.6], [u1 * 2.4, e1, 2.6], [u1 * 2.4 - 0.08, e1 - 0.3, 2.62], [u0 * 2.4 + 0.08, e - 0.3, 2.62], 0, 0, s); C.quad([u0 * 2.4 + 0.08, e - 0.3, 2.62], [u1 * 2.4 - 0.08, e1 - 0.3, 2.62], [c + 0.1, e - 0.42, 2.62], [c - 0.1, e - 0.42, 2.62], 0, 0, s); } }
+    C.k(0.45, 0.34, 0.24); for (const x of [-2.3, 2.3]) C.box(x - 0.08, x + 0.08, -3.6, -0.98, 2.5, 2.66); C.box(-2.45, 2.45, -1.12, -1.02, 2.53, 2.63, true);
+    return A;
+  }
   A.awning = new Acc(true).k(1);
   { const q = (a, b, c, d, n) => A.awning.quad(a, b, c, d, ...n); q([-2.4, 0, 0], [2.4, 0, 0], [2.4, -1.1, 2.6], [-2.4, -1.1, 2.6], [0, 0.92, 0.39]); q([-2.4, 0, 0], [2.4, 0, 0], [2.4, -1.1, 2.6], [-2.4, -1.1, 2.6], [0, -0.92, -0.39]);
     A.awning.k(0.45, 0.36, 0.28).box(-2.35, -2.15, -3.4, -1.1, 2.45, 2.65).box(2.15, 2.35, -3.4, -1.1, 2.45, 2.65); }
@@ -596,6 +628,16 @@ function buildHouses(scene, r, tex) {
   return { meshes, lamps, smoke, courtTrees, count: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.length])) };
 }
 
+// ── batim ── (the Upper Market's stalls alone: the same awnings at the same places as in buildHouses())
+function marketStalls(scene, r) {
+  const { x0, x1, z0, z1 } = MARKET, L = [], q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+  const stall = (x, z, ang) => { q.setFromAxisAngle(up, ang); L.push([new THREE.Matrix4().compose(new THREE.Vector3(x, terrainH(x, z) + 3.6, z), q, one), CLOTH[Math.floor(r() * CLOTH.length)]]); };
+  for (let x = x0 + 5; x < x1 - 3; x += 6.5) { stall(x, z0 + 1, 0); stall(x, z1 - 1, Math.PI); }
+  for (let z = z0 + 8; z < z1 - 6; z += 6.5) { stall(x0 + 1, z, Math.PI / 2); stall(x1 - 1, z, -Math.PI / 2); }
+  const m = new THREE.InstancedMesh(archetypes().awning.geo(), new THREE.MeshStandardMaterial({ roughness: 0.93, vertexColors: true }), L.length); L.forEach(([a, c], i) => { m.setMatrixAt(i, a); m.setColorAt(i, c); });
+  m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'city-shuk'; m.computeBoundingSphere(); scene.add(m);
+}
+
 /* ───────── oven smoke (dawn, dusk): one Points draw call; each column's puffs rise, drift, swell and fade in the shader ───────── */
 function buildSmoke(cols) {
   const N = 11, pos = new Float32Array(cols.length * N * 3), seed = new Float32Array(cols.length * N);
@@ -642,7 +684,8 @@ export function buildJerusalem(scene, B, P, opts = {}) {
   buildStreets(B);
   buildXystus(B);
   const olives = buildOlivet(B, r);
-  const H = buildHouses(scene, r, opts.houseTex);
+  const H = batimOn() ? buildBatim(scene, CITY_PLAN, { phone: opts.phone }) : buildHouses(scene, r, opts.houseTex);   // ── batim ──
+  if (batimOn()) marketStalls(scene, r);
   { const { x0, x1, z0, z1 } = MARKET, g = (x, z) => terrainH(x, z) + 0.45; B.slab('pave', [[x0, g(x0, z0), z0], [x0, g(x0, z1), z1], [x1, g(x1, z1), z1], [x1, g(x1, z0), z0]], 4); }
   const sm = buildSmoke(H.smoke.slice(0, 48)); scene.add(sm.pts);
   // lamps also along the stepped street (both curbs, every ~22 amot) and at the gates and Herod's towers
@@ -703,3 +746,16 @@ export const BEAUTY = {
   vision: { p: [740, 280, 200], p2: [612, 249, 171], t: [-110, 72, 5], time: 'golden', he: 'חזון הבית — מעל העיר העתיקה', down: { p: [612, 249, 171], t: [-110, 72, 5] }, end: { p: [224, 66, -39], t: [128, 9.5, -84] } },   // (end: the first boulder at 120 amot on the game's own bearing — the hero ≈ 45 px tall on a phone)
   siloamDawn: { p: [-300, -30, 1135], t: [-324, -92, 1330], time: 'dawn', he: 'בריכת השילוח והרחוב המדורג' },
 };
+/** ── batim ── the plan's tests for the houses (src/batim.js, tools/batim-ktovot.mjs) */
+// the stepped street's own level beside (x, z), or null away from it (as buildStreets lays it)
+let LEVELS = null;
+function streetLevel(x, z) {
+  if (!LEVELS) {
+    LEVELS = []; const pieces = [];
+    for (let i = 1; i < STEPPED.length; i++) { const [ax, az] = STEPPED[i - 1], [bx, bz] = STEPPED[i], n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 9)); for (let k = 0; k < n; k++) pieces.push([ax + (bx - ax) * k / n, az + (bz - az) * k / n, ax + (bx - ax) * (k + 1) / n, az + (bz - az) * (k + 1) / n]); }
+    let lev = -86;
+    for (let i = pieces.length - 1; i >= 0; i--) { const [ax, az, bx, bz] = pieces[i], mx = (ax + bx) / 2, mz = (az + bz) / 2, ux = bz - az, uz = -(bx - ax), L = Math.hypot(ux, uz) || 1; let g = -1e9; for (const s of [-0.6, 0, 0.6]) for (const [px, pz] of [[mx, mz], [ax, az], [bx, bz]]) g = Math.max(g, terrainH(px + ux / L * 14 * s, pz + uz / L * 14 * s)); lev = Math.max(g + 0.35, lev); LEVELS.push([mx, mz, Math.round(lev / 0.45) * 0.45]); }
+  }
+  let b = null, d = 30; for (const q of LEVELS) { const e = Math.hypot(q[0] - x, q[1] - z); if (e < d) { d = e; b = q[2]; } } return b;
+}
+export const CITY_PLAN = { streetLevel, REGIONS, clearOf, distMount, STEPPED, OPHEL };

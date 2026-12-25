@@ -13,6 +13,10 @@
  * Test mode (window.__U148_TEST = { songClock:'frames' }): the song time moves 1/60 s a frame; window.__U148_SHIR = { play(), tap(lane,
  * t), up(lane, t), pause(), resume(), state(), layout() } (robots inject taps in song time). */
 import { makeJudge, buildChart, buildEndless, extendEndless, lanesFor, laneAt, calibrate, delayOf, Q_HE, CAL_BEATS, CAL_BPM, hand } from './model.js';
+import { instrument } from '../../olam/tnu-neginah.js';   // ── tzevet-10 ──
+import { OR } from '../../olam/tnu-or.js';
+import { man } from '../../dmuyot/tmuna.js';
+import { GOVA1 } from '../../dmuyot/gova.js'; import { leviId } from '../../olam/leviim/duchan.js';   // ── leviim ──
 import { makeAudio, accompEvents, LOOK } from './audio.js';
 import { GOAL_LINE, SOURCES, TORCHES_SRC, endlessBars, endlessGrade } from './levels.js';
 
@@ -413,7 +417,7 @@ export function playShir(o) {
       drawFlames(g, Wd, Hd, Lo, T, torches, verseGlow);
       const playing = phase === 'play' && chart;
       // during play the Levites and the podium step back (dimmed): the eye stays on the lanes
-      g.save(); if (playing) g.globalAlpha = 0.45; drawLevites(g, Wd, Hd, Lo, T, combo); g.restore();
+      g.save(); if (playing && !OR) g.globalAlpha = 0.45; drawLevites(g, Wd, Hd, Lo, T, combo); g.restore();
       if (playing) { g.fillStyle = 'rgba(10,6,16,0.38)'; g.fillRect(Lo.x[1] + Lo.w + 2, Lo.yTop + 60, Lo.x[2] - Lo.x[1] - Lo.w - 4, Hd - Lo.yTop - 60); }
       // the verse's step up: the hall warms (a little more each verse, a pulse at the boundary)
       const wk = Math.max(0, 1 - (T - verseT) / 1200);
@@ -696,11 +700,34 @@ function shade(hex) { const n = parseInt(hex.slice(1), 16), f = (v) => Math.roun
 function star(g, x, y, s, col) { g.save(); g.translate(x, y); g.fillStyle = col; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * 0.45 : s, a = -Math.PI / 2 + (i * Math.PI) / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(90,50,4,0.7)'; g.lineWidth = 1; g.stroke(); g.restore(); }
 /** the instruments as line icons (Arakhin 2:3–6): the kinnor an ancient lyre (not a violin), the nevel a harp, the chalil a pipe, the tziltzal a cymbal */
 export function drawInstrument(g, id, s) {
+  if (OR && instrument(g, id, s)) return;   // ── tzevet-10 ── (the instruments as they were)
   g.lineCap = 'round'; g.lineJoin = 'round';
   if (id === 'kinor') { g.beginPath(); g.moveTo(-s * 0.45, s * 0.5); g.quadraticCurveTo(-s * 0.7, -s * 0.1, -s * 0.35, -s * 0.55); g.moveTo(s * 0.45, s * 0.5); g.quadraticCurveTo(s * 0.7, -s * 0.1, s * 0.35, -s * 0.55); g.moveTo(-s * 0.45, -s * 0.38); g.lineTo(s * 0.45, -s * 0.38); g.moveTo(-s * 0.45, s * 0.5); g.lineTo(s * 0.45, s * 0.5); g.stroke(); g.lineWidth = 1.2; g.beginPath(); for (const k of [-0.2, 0, 0.2]) { g.moveTo(s * k, -s * 0.38); g.lineTo(s * k, s * 0.5); } g.stroke(); }
   if (id === 'nevel') { g.beginPath(); g.moveTo(-s * 0.4, s * 0.55); g.lineTo(-s * 0.4, -s * 0.55); g.lineTo(s * 0.5, s * 0.45); g.closePath(); g.stroke(); g.lineWidth = 1.2; g.beginPath(); for (const k of [-0.2, 0, 0.2]) { g.moveTo(s * k, -s * 0.55 + (k + 0.4) * s * 1.1); g.lineTo(s * k, s * 0.5); } g.stroke(); }
   if (id === 'chalil') { g.save(); g.rotate(-0.6); g.beginPath(); g.moveTo(-s * 0.7, 0); g.lineTo(s * 0.7, 0); g.lineWidth = s * 0.22; g.stroke(); g.fillStyle = 'rgba(0,0,0,0.45)'; for (const k of [-0.3, -0.05, 0.2, 0.45]) { g.beginPath(); g.arc(s * k, 0, s * 0.06, 0, TAU); g.fill(); } g.restore(); }
   if (id === 'tziltzal') { g.beginPath(); g.ellipse(0, s * 0.05, s * 0.55, s * 0.2, 0, 0, TAU); g.stroke(); g.beginPath(); g.arc(0, -s * 0.05, s * 0.1, 0, TAU); g.fill(); g.beginPath(); g.moveTo(0, -s * 0.15); g.lineTo(0, -s * 0.5); g.stroke(); }
+}
+// ── tzevet-10 ── the fifteen half-round steps as one body of stone, the wall and the bronze gate above them (they were seven ovals in the air)
+function stand(g, W, H, Lo, cx, cw) {
+  const y0 = Lo.yHit + 34, up = H * 0.031, N = 15, topY = y0 - N * up, gw = cw * 0.2, gh = H * 0.34, wy = topY - gh * 1.25;
+  g.fillStyle = lin(g, 0, wy, 0, y0, [[0, '#3A2E40'], [0.6, '#6A5548'], [1, '#54402F']]); g.fillRect(0, wy, W, y0 - wy);
+  g.fillStyle = lin(g, 0, y0 - 6, 0, H, [[0, '#6E573E'], [1, '#3E2D22']]); g.fillRect(0, y0 - 6, W, H - y0 + 6);
+  g.strokeStyle = 'rgba(20,12,24,0.35)'; g.lineWidth = 1;
+  for (let r = 0, y = wy; y < y0 - 8; y += H * 0.045, r++) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); for (let x = r % 2 ? 30 : 78; x < W; x += 96) { g.moveTo(x, y); g.lineTo(x, Math.min(y0 - 6, y + H * 0.045)); } g.stroke(); }
+  g.beginPath(); for (let k = 1, y = y0; y < H; y += 10 + k * 8, k++) { g.moveTo(0, y); g.lineTo(W, y); } for (let k = -12; k <= 12; k++) { g.moveTo(cx + k * 90, y0 - 6); g.lineTo(cx + k * 175, H); } g.stroke();
+  g.fillStyle = '#A08A68'; g.fillRect(cx - gw * 0.62, topY - gh - 14, gw * 1.24, gh + 14);
+  for (const k of [-1, 1]) {
+    const x = k < 0 ? cx - gw / 2 : cx + 1, w = gw / 2 - 1; g.fillStyle = lin(g, x, 0, x + w, 0, [[0, '#5E3810'], [0.5, '#B47C2C'], [1, '#6A4012']]); g.fillRect(x, topY - gh, w, gh);
+    g.strokeStyle = 'rgba(70,36,8,0.7)'; g.lineWidth = 1.5; for (let i = 0; i < 4; i++) g.strokeRect(x + w * 0.14, topY - gh + gh * (0.05 + i * 0.24), w * 0.72, gh * 0.19);
+  }
+  for (let i = N - 1; i >= 0; i--) {   // the highest first: each lower step stands before it
+    const y = y0 - i * up, w = cw * (0.98 - i * 0.036) / 2, ry = 15 - i * 0.55, h = up + 2;
+    g.beginPath(); g.moveTo(cx - w, y - up); g.lineTo(cx - w, y); g.ellipse(cx, y, w, ry, 0, Math.PI, 0, true); g.lineTo(cx + w, y - up); g.ellipse(cx, y - up, w, ry, 0, 0, Math.PI); g.closePath();
+    g.fillStyle = lin(g, cx - w, 0, cx + w, 0, [[0, '#6E573C'], [0.3, '#A98C62'], [0.6, '#B99B6E'], [1, '#66502F']]); g.fill();
+    g.strokeStyle = 'rgba(48,30,16,0.4)'; g.lineWidth = 1; g.beginPath(); for (let k = 1; k < 14; k++) { const a = Math.PI * (k + (i % 2) * 0.5) / 14; if (a < Math.PI) { const x = cx + Math.cos(a) * w, q = Math.sin(a) * ry; g.moveTo(x, y - up + q); g.lineTo(x, y + q); } } g.stroke();
+    g.beginPath(); g.ellipse(cx, y - up, w, ry, 0, 0, TAU); g.fillStyle = lin(g, 0, y - up - ry, 0, y - up + ry, [[0, '#A88C64'], [1, '#E3CFA4']]); g.fill();
+    g.strokeStyle = 'rgba(48,30,16,0.45)'; g.beginPath(); g.ellipse(cx, y - up, w, ry, 0, 0, Math.PI); g.stroke();
+  }
 }
 /** the night of the stand: the court's sky, the fifteen steps, the great golden lamps (and the eight torches) — once a layout */
 export function paintBackdrop(g, W, H, Lo, torches) {
@@ -708,7 +735,7 @@ export function paintBackdrop(g, W, H, Lo, torches) {
   for (let i = 0; i < 60; i++) { const x = (i * 97.3) % W, y = ((i * 53.1) % (H * 0.45)); g.fillStyle = `rgba(255,250,230,${0.15 + (i % 5) * 0.08})`; g.fillRect(x, y, 1.4, 1.4); }
   const cx = W / 2, l = Lo.x[1] + Lo.w + 10, r = Lo.x[2] - 10, cw = r - l;
   // the fifteen steps (a few shown), arcs of stone
-  for (let i = 0; i < 7; i++) {
+  if (OR) stand(g, W, H, Lo, cx, cw); else for (let i = 0; i < 7; i++) {
     const y = Lo.yHit + 30 - i * (H * 0.045), w = cw * (1 - i * 0.07);
     g.fillStyle = lin(g, 0, y - 10, 0, y + 6, [[0, '#D9C49A'], [1, '#8A6E44']]); g.beginPath(); g.ellipse(cx, y, w / 2, 10, 0, Math.PI, 0); g.lineTo(cx + w / 2, y + 8); g.ellipse(cx, y + 8, w / 2, 10, 0, 0, Math.PI); g.closePath(); g.fill();
     g.strokeStyle = 'rgba(60,40,20,0.5)'; g.lineWidth = 1; g.stroke();
@@ -716,6 +743,16 @@ export function paintBackdrop(g, W, H, Lo, torches) {
   // the great lamps (Sukkah 5:2): golden poles with four bowls of fire
   for (const fx of [l + cw * 0.12, r - cw * 0.12]) {
     const top = H * 0.16;
+    if (OR) {   // ── tzevet-10 ── a column with a foot on the floor, arms, and four real bowls
+      const by = Lo.yHit + 78, gold = (w) => lin(g, fx - w, 0, fx + w, 0, [[0, '#6E4408'], [0.35, '#FFE68A'], [0.6, '#C98A22'], [1, '#5E3A08']]);
+      g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(fx, by, 34, 8, 0, 0, TAU); g.fill();
+      g.fillStyle = gold(26); g.beginPath(); g.moveTo(fx - 26, by); g.quadraticCurveTo(fx - 8, by - 8, fx - 6, by - 34); g.lineTo(fx + 6, by - 34); g.quadraticCurveTo(fx + 8, by - 8, fx + 26, by); g.ellipse(fx, by, 26, 6, 0, 0, Math.PI); g.closePath(); g.fill();
+      g.fillStyle = gold(5); g.beginPath(); g.moveTo(fx - 6, by - 30); g.lineTo(fx - 3.5, top + 10); g.lineTo(fx + 3.5, top + 10); g.lineTo(fx + 6, by - 30); g.closePath(); g.fill();
+      for (const k of [0.25, 0.5, 0.75]) { g.fillStyle = gold(10); g.beginPath(); g.ellipse(fx, top + (by - top) * k, 10, 5, 0, 0, TAU); g.fill(); }
+      g.strokeStyle = '#C98A22'; g.lineWidth = 4; for (const dx of [-30, -11, 11, 30]) { g.beginPath(); g.moveTo(fx, top + 30); g.quadraticCurveTo(fx + dx, top + 28, fx + dx, top + 4); g.stroke(); }
+      for (const dx of [-30, -11, 11, 30]) { g.fillStyle = lin(g, fx + dx - 9, 0, fx + dx + 9, 0, [[0, '#7A4C0C'], [0.4, '#FFE27A'], [1, '#8A5A10']]); g.beginPath(); g.ellipse(fx + dx, top - 3, 9, 9, 0, 0, Math.PI); g.closePath(); g.fill(); g.fillStyle = '#5E3A08'; g.beginPath(); g.ellipse(fx + dx, top - 3, 9, 2.6, 0, 0, TAU); g.fill(); }
+      continue;
+    }
     g.fillStyle = lin(g, fx - 3, 0, fx + 3, 0, [[0, '#8A5A10'], [0.5, '#FFE27A'], [1, '#8A5A10']]); g.fillRect(fx - 2.5, top, 5, Lo.yHit - top - 10);
     g.fillRect(fx - 16, top, 32, 3);
     for (const dx of [-14, -5, 5, 14]) { g.fillStyle = '#C98A22'; g.beginPath(); g.ellipse(fx + dx, top - 2, 4, 2.2, 0, 0, TAU); g.fill(); }
@@ -728,16 +765,29 @@ function drawFlames(g, W, H, Lo, T, torches, glow) {
   const l = Lo.x[1] + Lo.w + 10, r = Lo.x[2] - 10, cw = r - l, top = H * 0.16;
   g.save(); g.globalCompositeOperation = 'lighter';
   const fl = (x, y, s, i) => { const f = 1 + 0.15 * Math.sin(T / 90 + i * 1.7) + 0.08 * Math.sin(T / 37 + i); g.fillStyle = rad(g, x, y, 0, s * 3 * f, [[0, 'rgba(255,240,180,0.95)'], [0.3, 'rgba(255,170,60,0.6)'], [1, 'rgba(255,120,20,0)']]); g.beginPath(); g.arc(x, y, s * 3 * f, 0, TAU); g.fill(); };
-  [l + cw * 0.12, r - cw * 0.12].forEach((fx, j) => [-14, -5, 5, 14].forEach((dx, i) => fl(fx + dx, top - 6, 3 + glow, i + j * 4)));
+  [l + cw * 0.12, r - cw * 0.12].forEach((fx, j) => (OR ? [-30, -11, 11, 30] : [-14, -5, 5, 14]).forEach((dx, i) => fl(fx + dx, top - 6, (OR ? 4.5 : 3) + glow, i + j * 4)));
   if (torches) for (let i = 0; i < 8; i++) fl(l + cw * (0.2 + (i * 0.6) / 7), H * 0.32 - 4, 3, i + 9);
   g.restore();
 }
+const NEG9 = { kinor: 'kinor', nevel: 'nevel', chalil: 'chalil', tziltzal: 'metziltayim' };   // ── leviim ──
+const LEVI = (g, T, i, x, y, s, kli) => { try { if (GOVA1 && kli) return man({ g, t: T / 1000 }, leviId(i), 'neg:' + NEG9[kli], x, y + s * 0.4, s * 4.6, { ph: i * 0.12, yaw: [0.3, -0.25, 0.1][i % 3] }); return man({ g, t: T / 1000 }, i % 2 ? 'levi-shoer' : 'levi-meshorer', 'idle', x, y + s * 0.4, s * 4.6, { ph: i * 1.7, reach: 0.9 }); } catch (e) { return false; } };
 /** the Levites on the steps, with their instruments; they lift them on a long streak */
 function drawLevites(g, W, H, Lo, T, combo) {
   const l = Lo.x[1] + Lo.w + 10, r = Lo.x[2] - 10, cw = r - l, base = Lo.yHit + 6, lift = combo >= 25 ? 4 + 2 * Math.sin(T / 120) : 0;
   const ids = ['kinor', 'nevel', 'chalil', 'kinor', 'tziltzal'];
+  if (OR) {   // ── tzevet-10 ── twelve Levites (Arachin 2:3–5, no fewer), a man to his instrument, on the steps from the back row to the front
+    const up = H * 0.031, y0 = Lo.yHit + 34, play = ['kinor', 'nevel', 'kinor', 'chalil', 'kinor', 'nevel', 'tziltzal', 'kinor', 'chalil', 'nevel', 'kinor', 'kinor'], s = Math.min(26, cw * 0.034, H * 0.036); let ok = true;
+    for (let i = 0; i < 12 && ok; i++) {
+      const back = i < 6, k = i % 6, st = back ? 7 : 3, half = cw * (0.98 - st * 0.036) / 2 * 0.8, u = (k + (back ? 0.5 : 0.32)) / 6 * 2 - 1 + ((i * 37) % 11 - 5) * 0.008, x = W / 2 + u * half, y = y0 - (st + 1) * up + Math.sqrt(1 - u * u * 0.6) * 9;
+      g.fillStyle = 'rgba(30,18,10,0.35)'; g.beginPath(); g.ellipse(x, y + s * 0.2, s * 1.1, s * 0.28, 0, 0, TAU); g.fill();
+      ok = LEVI(g, T, i, x, y, s, play[i]); if (!ok) break; if (GOVA1) continue;
+      const lf = lift ? lift * (1 + 0.5 * Math.sin(T / 140 + i * 1.9)) : 1.2 * Math.sin(T / (330 + i * 23) + i); g.save(); g.translate(x + s * 0.35, y - s * 2.3 - lf); if (play[i] === 'chalil') g.rotate(1.4); drawInstrument(g, play[i], s * 0.95); g.restore();
+    }
+    if (ok) return;
+  }
   for (let i = 0; i < 5; i++) {
     const x = l + cw * (0.18 + i * 0.16), y = base - (i % 2) * 10 - 20, s = Math.min(14, cw * 0.05);
+    if (OR && LEVI(g, T, i, x, y, s, ids[i])) { if (GOVA1) continue; g.save(); g.translate(x + s * 0.35, y - s * 2.3 - lift); if (ids[i] === 'chalil') g.rotate(1.4); drawInstrument(g, ids[i], s * 0.95); g.restore(); continue; }   // ── tzevet-10 ── (Levites of flesh and blood)
     g.fillStyle = '#F4EEDC'; g.beginPath(); g.moveTo(x - s * 0.9, y); g.lineTo(x + s * 0.9, y); g.lineTo(x + s * 0.5, y - s * 2.6); g.lineTo(x - s * 0.5, y - s * 2.6); g.closePath(); g.fill();
     g.fillStyle = '#E2B48A'; g.beginPath(); g.arc(x, y - s * 3.1, s * 0.55, 0, TAU); g.fill();
     g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(x, y - s * 3.35, s * 0.5, Math.PI, 0); g.fill();
@@ -754,4 +804,4 @@ function drawCardArt(g, id) {
   if (id === 'shir:trill') { tile(2, 40); tile(3, 22); tile(2, 4); }
   if (id === 'shir:split') { g.fillStyle = 'rgba(255,200,60,0.7)'; g.fillRect(lane(0) + 10, 4, 20, 46); tile(0, 40); tile(2, 30); tile(3, 6); }
 }
-export { hand };
+export { hand, drawLevites };

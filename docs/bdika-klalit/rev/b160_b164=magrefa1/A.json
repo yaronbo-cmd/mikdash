@@ -1,0 +1,247 @@
+{
+  "row": "b160:b164=magrefa1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:287 (claim רק ברדיוס 140 מכפתור הפינה A.right) | still:phone/05-play-early.jpg (כפתור ⛏ 'משכו ושחררו' בפינה הימנית התחתונה)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:298 (כפתור ברדיוס 44, קוטר 88px; תפיסה ברדיוס 140)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:297 (רק קו זהב ואזור נחיתה משוער עוקבים; המגרפה עצמה לא קיימת כחפץ ולא זזה עם האצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:287 (אצבע רחוקה מהכפתור לא נתפסת)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:288 (משיכה קטנה מ-0.08 מבוטלת ואפשר שוב); הערה: pointercancel מפעיל זריקה, code:src/game/h139/act3d.js:157" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "code:src/game/h139/act3d.js:71 + src/game/h160/act-stations4.js:288 (הכפתור ב-y=256 מתוך 360; כוח מלא דורש 240px למטה; אפשר רק 104px, כלומר כוח מרבי 0.43; השורה הרחוקה דורשת 0.67)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה מכסה את השורה העליונה של האבנים, צד האולם)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:290 (רמה 1: 12 מילים; רמה 3: כ-20 מילים) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:273-307 (אין קריאה ל-A.hand); shared.md סעיף 5: גל 4 ומעלה בלי יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:288 (אין הדגמה; משיכה למטה = רחוק (הפוך), אבל משיכה ימינה = ימינה (לא הפוך): שתי מטפורות בתנועה אחת)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (המגרפה לא נראית בשום מקום; ⛏ הוא סמל של מכוש; הכפתור לא פועם, A.button ולא bigBtn: code:src/game/h160/act-stations4.js:298)" },
+        { "test_he": "אין רמז שחוזר אחרי שהילד יודע", "result": "na", "evidence": "code:src/game/h160/m-magrefa.js:33 (זריקה אחת בלבד, אין חזרה)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:44 (ברמה 1 אין טעות אפשרית: כל זריקה 80/80); code:src/game/h160/act-stations4.js:303 (ברמות 2-3 רק אימוג'י ⛏ זז על משטח שטוח, בלי סימון החטאה)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:305 (אחרי 1.8 שנ' לוח 'קול המגרפה' ב-y=210-326 בטלפון מכסה את שתי השורות התחתונות, כולל מקום העצירה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:285 + src/game/h160/m-magrefa.js:55 (זריקה אחת, אחרי 4.6 שנ' התחנה נגמרת)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h160/m-magrefa.js (אין טיימר במודל או במעשה)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-magrefa.js:44-48 (מינימום 10 לכל צעד)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.play.ended=false (הרובוט קרא למודל ישירות ולכן ההצגה לא רצה; זה ארטיפקט של הרובוט, אבל הסוף האמיתי לא צולם)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:139 (direction rtl) | still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות הסרגל 10.5px, 'עד כאן בנוי המשחק' 11px) | code:src/game/h139/act3d.js:177 (הוראת רמה 3 מתכווצת עד 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg + still:pc/07-play-early.jpg (התווית 'האולם' יושבת על כפתור 'השלב הבא' ונקראת בקושי)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:267-271 (רטוב = פס ברק, מלח = גבישים, סדק = קו כהה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:294 (מסגרת האבן המוארת פועמת לאט)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:290,305 (משפטים כמו 'ראש המעמד מעמיד את הטמאים בשער המזרח' לא מובנים לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (המגרפה מוצגת כמכוש ⛏; 'האולם' ו'המזבח' רק מילים מעל רשת; 'הלויים נכנסים לדבר בשיר', 'הטמאים' רק טקסט בלוח, code:src/game/h160/act-stations4.js:305)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:273-307" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון אי אפשר למשוך חזק: השורה הרחוקה (ליד האולם) לא ניתנת להשגה",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:71 (A.right: y = H-104 = 256 בטלפון 360)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:288 (כוח = משיכה למטה / 240px)" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:30 (שורה 2 דורשת כוח 0.67 ומעלה)" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:23-24 (רמה 2: אבן 12 מוארת בכל ביקור שלישי; רמה 3: היעד הוא אבן 12)" }
+      ],
+      "child_impact_he": "הילד מושך עד קצה המסך והמגרפה תמיד נופלת קרוב. ברמה 2 וברמה 3 הוא לא יכול לנחות על האבן המוארת ליד האולם, לא מבין למה, ומרגיש שהמשחק לא הוגן. במחשב זה אפשרי רק אם גוררים מחוץ לחלון.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h139/act3d.js:71",
+      "fix_he": "למדוד את הכוח לפי המרחק שבאמת זמין עד קצה המסך (או לפי משיכה לכל כיוון ממקום נוח), כך שכוח מלא מגיע בתוך 100px.",
+      "retest_he": "בטלפון 800×360 ו-640×360: משיכה עד הקצה נוחתת בשורה הרחוקה; ברמה 3 אפשר לנחות על אבן היעד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון כולו ציור שטוח: המגרפה היא אימוג'י מכוש, האבנים מלבנים דו-ממדיים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:294 (האבנים: A.rr מלבנים מעוגלים על קנבס שקוף)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:298,303 (המגרפה = הטקסט '⛏')" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:280 (build בונה רק כוהן, אין מגרפה ואין רצפה בתלת-ממד)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה לוח משבצות כמו במשחק זיכרון, מעל רקע כהה ומטושטש. אין מקדש, אין מגרפה, אין זריקה אמיתית. זה נראה כמו אבטיפוס ולא כמו משחק.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:16 (panel/bigBtn: ציור דו-ממדי במעשים של גל 4)",
+      "fix_he": "לבנות את הרצפה בין האולם למזבח כאבנים בתלת-ממד במקומן בעולם, ומגרפה אמיתית שעפה, נוחתת ומחליקה עליהן.",
+      "retest_he": "צילום טלפון בזמן משחק: אבנים בנפח ובחומר, מגרפה מזוהה, האולם והמזבח נראים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 כל זריקה היא 'מדויק!' ומושלמת, בלי קשר לכישור",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:44 (40 תמיד על הנחיתה; 40 אם עצרה בשורה 1 ומעלה)" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:18 + :36 (ברמה 1 כל אבן מחליקה לפחות אחת, ולכן כל זריקה מגיעה לשורה 1)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.feedback: 'quick מדויק!' פעמיים ו-perfect בזריקה אחת" }
+      ],
+      "child_impact_he": "כל משיכה מקבלת 'מדויק!' ומסך זהב. אין במה להשתפר ואין רגע של הפסד, ולכן גם החגיגה לא שווה כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 לתת יעד אמיתי (הרצועה האמצעית בין האולם למזבח) עם צל שמראה אותו, וציון לפי המרחק ממנו.",
+      "retest_he": "זריקה חלשה מאוד וזריקה חזקה מאוד ברמה 1 מקבלות פחות מ-80 ולא 'מדויק!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור בפינה במקום מגע בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:287,298" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על עיגול שחור בצד ולא נוגע במגרפה או ברצפה. אין תחושה שהוא זורק משהו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:69-71 (A.left/A.right פינות)",
+      "fix_he": "לתפוס את המגרפה עצמה ביד הכוהן (או בכל מקום פנוי בצד ימין) ולמשוך ממנה.",
+      "retest_he": "מגע על המגרפה בעולם מתחיל את המשיכה; אין כפתור צד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה ארוכה, בלי יד-רמז ובלי הדגמה, והמחווה מבלבלת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:290 (12 מילים ברמה 1, כ-20 ברמה 3)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:288 (למטה = רחוק, אבל ימינה = ימינה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יקרא 12 מילים. 'משכו אחורה (למטה)' כשאין מגרפה על המסך לא אומר לו כלום. אם יבין שזה כמו קלע, יצפה שמשיכה ימינה תזרוק שמאלה, והמגרפה תלך ימינה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:30 (hint טקסט בלבד, אין יד מגל 4)",
+      "fix_he": "שורה של עד 5 מילים ('משכו למטה ושחררו') ויד שמדגימה משיכה מהמגרפה למטה; לבחור מטפורה אחת (קלע: הכול הפוך, או זריקה: הכול ישר).",
+      "retest_he": "ילד שלא קרא מצליח בזריקה הראשונה; היד נעלמת אחרי משיכה נכונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פס ההוראה מכסה את שורת היעד, והתווית 'האולם' עולה על כפתור 'השלב הבא'",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (ההוראה ב-y=96 עד 134) מול src/game/h160/act-stations4.js:265 (הרשת מתחילה ב-y=110)" }
+      ],
+      "child_impact_he": "השורה ליד האולם, שהיא היעד ברמה 3, מוסתרת חלקית מתחת לפס כהה כל זמן הזריקה. המילה 'האולם' מתערבבת בכפתור אחר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להשתמש ב-A.hintY להזיז את ההוראה מעל או מתחת לאזור המשחק, ולהוריד את הרשת מתחת לפס העליון.",
+      "retest_he": "צילום טלפון: כל 15 האבנים גלויות לגמרי והתוויות לא חופפות לשום כפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון: זריקה אחת, אין ניסיון חוזר, והלוח מכסה את מקום העצירה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:285 (אחרי 4.6 שנ' התחנה נגמרת)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:305 (לוח 520×116 ב-y=H-150: בטלפון 210 עד 326, על השורות התחתונות)" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:55" }
+      ],
+      "child_impact_he": "ילד שהחטיא ברמה 2 או 3 רואה ⛏ קטן נעצר, ואז לוח טקסט מכסה אותו. הוא לא יודע כמה פספס ולא יכול לנסות שוב מיד; הוא צריך לצאת ולחזור לתחנה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להשאיר סימון של מקום העצירה ושל היעד, לא לכסות אותם, ולתת 'עוד זריקה' מיד (למשל שלוש זריקות ביחידה).",
+      "retest_he": "החטאה ברמה 2: רואים בעולם איפה נעצרה ואיפה היעד, ואפשר לזרוק שוב בלי ניווט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: המגרפה כמכוש, ראש המעמד, הטמאים, הלויים בשיר",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:298,303,305" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד מכיר מגרפה של גינה ורואה מכוש. שלוש התגובות של המשנה, שהן כל הסיבה לזריקה, מופיעות רק כשלוש שורות טקסט ולא קורות בעולם.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להראות את המגרפה האמיתית, ולהפעיל את התגובות בעולם: כהנים רצים, לויים עולים לדוכן, ראש המעמד בשער המזרח, עם מילה אחת לכל אחד.",
+      "retest_he": "צילום אחרי הזריקה: שלוש התגובות נראות בעולם; אין שורת טקסט עם מונח שלא מוצג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן: הוראת רמה 3 מתכווצת ל-11px, ותוויות הסרגל העליון 10.5px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (כיווץ עד 11px)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:290 (הוראת רמה 3 כ-113 תווים)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: צוותים/מלכים/היום 10.5px, 'עד כאן בנוי המשחק' 11px" }
+      ],
+      "child_impact_he": "ברמה 3, שבה ההוראה הכי חשובה (מה כל אבן עושה), היא הכי קטנה ואולי יוצאת מהפס.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לקצר את ההוראה ולהעביר את מקרא האבנים לסמלים ליד הרשת; להגדיל את תוויות הסרגל ל-12px ומעלה.",
+      "retest_he": "מדידה ב-800×360 וב-640×360: כל טקסט הוראה 16px ומעלה, כל טקסט 12px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע של המערכת זורק את המגרפה",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:288 (up זורק אם המשיכה מעל 0.08)" }
+      ],
+      "child_impact_he": "אם התראה או מחוות מערכת קוטעות את המשיכה, הזריקה היחידה יוצאת בלי שהילד שחרר, והתחנה נגמרת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "ב-pointercancel לבטל את המשיכה ולא לקרוא ל-up.",
+      "retest_he": "ביטול מגע באמצע משיכה: אין זריקה, אפשר למשוך שוב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "10 השניות הראשונות: מגיעים לסצנה כהה בלי לראות מגרפה, אולם או מזבח",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הפתיחה היא מבט עליון כהה עם כוהן קטן וטבעת. כשהמשחקון נפתח, הרקע מטושטש ואין שום דבר בעולם שמסביר איפה עומדים ומה זורקים.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "מצלמה שמראה את הכוהן עם המגרפה ביד, את הרצפה ואת האולם מאחור, ורק אז מתקרבת לעבודה.",
+      "retest_he": "צילום הפתיחה בטלפון: המגרפה, הרצפה, האולם והמזבח מזוהים תוך 5 שניות.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "תצוגת אזור הנחיתה המשוער בזמן המשיכה והחלוקה לשלושה רגעים (נחיתה, החלקה, עצירה) עם סוגי אבנים שמסומנים גם בסימן ולא רק בצבע.",
+    "worst": "בטלפון אי אפשר למשוך חזק מספיק כדי להגיע לשורה ליד האולם, וברמה 1 כל משיכה מקבלת 'מדויק!' ממילא: אין כישור ואין כישלון.",
+    "prototype": "כל המשחקון הוא ציור דו-ממדי על קנבס: רשת מלבנים, אימוג'י ⛏ במקום מגרפה, ותגובות המשנה כשלוש שורות טקסט בלוח.",
+    "needs_live": [
+      "נוחות המשיכה מטה מהפינה הימנית התחתונה בטלפון אמיתי",
+      "האם ילד בן 9 מבין 'משכו למטה' בלי הדגמה",
+      "רמות 2 ו-3 לא צולמו (דילוג בגלל תקציב זמן)",
+      "רגע הסוף האמיתי: אנימציית ה-⛏, הלוח והמצלמה הגבוהה לא צולמו כי הרובוט קרא למודל ישירות",
+      "עוצמת הצלילים ותחושת הרטט בזריקה",
+      "התנהגות ב-640×360 (דולג)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המגרפה מוצגת כמכוש (⛏). לפי המשנה זה כלי של המקדש, ובגמרא יש מחלוקת אם 'מגריפה' היא כלי לגריפת אפר או כלי נגינה. מכוש אינו אף אחד מהם.",
+      "rule_or_source": "תמיד ה, ו: 'נטל אחד את המגרפה וזורקה בין האולם ולמזבח'; ערכין י ע\"ב - יא ע\"א (מגריפה)",
+      "verified": false
+    },
+    {
+      "claim_he": "סוגי האבנים (רטובה, מלוחה, סדוקה) ברצפה בין האולם למזבח והחלקת המגרפה עליהן אינם מוצגים כ'המחשה'. המלח המוכר במקורות היה על הכבש ולא על הרצפה הזו.",
+      "rule_or_source": "כלל 37 (כל טענה עם מקור, מה שאין לו מקור מסומן 'המחשה'); עירובין קד ע\"א: 'זורקין מלח על גבי כבש בשביל שלא יחליקו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון של מחווה אחת על לוח משבצות שטוח, עם כפתור בפינה במקום מגע בעולם ואימוג'י מכוש במקום מגרפה. בטלפון אי אפשר להגיע בכוח לשורה הרחוקה, וברמה 1 כל משיכה היא 'מדויק!', כך שלילד אין כישור ללמוד ואין רגע כישלון שמלמד. ההוראה ארוכה, בלי יד ובלי הדגמה, ואין ניסיון חוזר מיד."
+}

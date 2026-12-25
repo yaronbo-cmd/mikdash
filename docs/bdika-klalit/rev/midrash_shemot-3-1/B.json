@@ -1,0 +1,178 @@
+{
+  "row": "midrash:shemot-3-1",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה על שאלה ואז על תשובה עובדת, קליקים לא אובדים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..5] firstFeedback dWallMs 2-16, sounds ui/win3" },
+        { "test_he": "גלגלת מזיזה זום (בתוך מה שהשחקן רואה)", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (זהה ל-02-ready) · measure:profiles.pc.controls.probes[0].change.distRatio=3.82 על מצלמת עולם מוסתרת · code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false · code:src/game/h109/director.js:338 (התפריט נחסם רק כי מערכה מוסתרת רצה מתחת)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc ליציאה, חיצים/מספרים לבחירה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape reacted=false) · code:src/game/midrash/games/common.js (אין keydown)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-play-mid.jpg (כרטיסים ברוחב 779px, שליש עליון ריק, אין מצב hover) · code:src/game/midrash/games/common.js:179-186" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess: צולם רק 1600x900 במחשב; הכרטיס הנבחר (scale 1.04) נחתך בקצה הימני ב-pc/09-play-mid.jpg" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "חידון DOM על מסך קלף מלא (לפי איפיון בית המדרש), אין סצנה תלת־ממדית ואין מצלמה במשחקון. העולם מוחזק מאחור (B.hold). הבעיה שהגלגלת מזיזה מצלמה מוסתרת נרשמה כממצא בממד 16.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "na", "evidence": "code:src/game/midrash/index.js:57 (layer() מחזיק את לולאת העולם)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לדעת: זוג נבדק לפי התשובה הנכונה, כולל תשובות מטעות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:76 · code:src/game/midrash/games/shemot.js:26-33" },
+        { "test_he": "הקשה חוזרת/ניחוש לא מזכה: רק ההכרעה הראשונה על פריט נספרת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:78,87" },
+        { "test_he": "אין עקיפה של כלל הניסיון הראשון", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:47 + src/game/midrash/index.js:200 (יציאה ב-✕ מוחקת את כל הטעויות, סיבוב חדש עם אותן 7 שאלות)" },
+        { "test_he": "הציון משקף את מה שהשחקן עשה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:87 · still:pc/13-end-budget.jpg (טעות אחת = שתי נקודות אדומות)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/01-open.jpg (מסך קלף אטום, אין עולם) · code:src/game/midrash/games/common.js:155" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה / כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js (חידון: לא נבנה דבר ואין כלים)" },
+        { "test_he": "התקדמות נשמרת אחרי סיבוב", "result": "pass", "evidence": "code:src/game/midrash/index.js:212-216 (scoreRound + B.persist)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/midrash/index.js:200 (out=null → open(), כלום לא נשמר) מול docs/specs/beit-midrash-he.md:184 'סיבוב שנקטע ממשיך מאותו פריט'" },
+        { "test_he": "אין תגמול כפול בסיבוב נוסף", "result": "pass", "evidence": "code:src/game/midrash/model.js:88 (10 לפריט פעם אחת) · code:src/game/midrash/model.js:98-99 (בונוס כהפרש)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:play.ended=false, timedOut=true: מסך הסיום וכרטיס 'מה למדנו' לא צולמו" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] · measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:70 (כרטיס ok/gone מתעלם) · code:src/game/midrash/games/shemot.js:85 (next פעם אחת)" },
+        { "test_he": "קלט על המשחקון לא משנה מצב נסתר של העולם", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[0].after.look={u:0.6,play:false,away:true} בזמן שהחידון פתוח · code:src/game/h109/director.js:390-397" },
+        { "test_he": "המצב המוצג נכון אחרי טעות (אין שאריות)", "result": "fail", "evidence": "still:pc/13-end-budget.jpg ('חושן' נשאר ורוד והודעת 'לא זוג' נשארת אחרי זוגות נכונים) · code:src/game/midrash/games/shemot.js:88 · code:src/game/midrash/games/common.js:134" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יציאה באמצע ב-✕ מוחקת את הטעויות: אפשר לנחש, לצאת, ולחזור לסיבוב 'נקי'",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:47" },
+        { "type": "code", "ref": "src/game/midrash/index.js:200" },
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md:184" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר: טועה, לוחץ ✕, נכנס שוב, ואותן 7 שאלות מחכות. אחרי שתיים-שלוש יציאות הוא מקבל 'מושלם', 40 נקודות בונוס ו'בקיא' בלי לדעת באמת. כלל הניסיון הראשון נעקף.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/midrash/index.js:200",
+      "fix_he": "לשמור את ההכרעות הראשונות של סיבוב פתוח בשמירה (כמו שהאיפיון דורש: 'סיבוב שנקטע ממשיך מאותו פריט'), ובחזרה להמשיך מאותו לוח. טעות שנעשתה נשארת טעות.",
+      "retest_he": "לטעות בזוג, ✕, להיכנס שוב לאותו קישור: הנקודה האדומה עדיין שם והסיבוב ממשיך; בסוף 'נכון בניסיון ראשון' לא כולל את הפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זוג שגוי מסמן כשגויה גם שאלה שהילד לא נגע בה",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:87" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg" },
+        { "type": "still", "ref": "pc/12-miss.jpg" }
+      ],
+      "child_impact_he": "הילד חיבר 'באיזה צבע המעיל?' ל'חושן' בטעות. גם 'איזה בגד לובש רק הכהן הגדול?' נצבעת אדום, נספרת כשגויה ונכנסת לחזרה מחר, אף שאחר כך ענה עליה נכון בפעם הראשונה. טעות אחת עולה שני פריטים, והציון לא משקף את מה שעשה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טעות מסמנת רק את השאלה שבזוג (או רק את הפריט שהילד בחר ראשון). כרטיס התשובה לא 'שורף' שאלה אחרת.",
+      "retest_he": "טעות אחת בכוונה ואז כל השאר נכון: נקודה אדומה אחת בלבד, ובסיכום 'נכון בניסיון ראשון' = כל הפריטים פחות אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגלגלת והכפתור הימני מפעילים מצלמה של מערכה נסתרת מתחת לחידון",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[0]: distRatio=3.82, look.u 0→0.6, play:false, away:true, still pc/03-wheel-out.jpg זהה ל-02" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-397" },
+        { "type": "code", "ref": "src/game/h109/director.js:338" },
+        { "type": "measure", "ref": "profiles.pc.ready.state={phase:act, act:seker1}" }
+      ],
+      "child_impact_he": "שחקן מחשב מגלגל בעכבר (לגלול, לזום) ולא קורה כלום על המסך. בפועל העולם מאחור זז ונכנס למבט על; כשסוגרים את בית המדרש העולם במצב אחר ממה שהשאיר. גם גלילה בגלגלת בכרטיס 'מה למדנו' (overflow:auto) נחסמת ב-preventDefault כל עוד המערכה רצה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "המאזינים של הבמאי (wheel, contextmenu, pointer) יוצאים מיד כשמסך מלא של בית המדרש/האולם פתוח (B.hold פעיל או e.target בתוך .m147/.u142). או: לסיים/להשהות את המערכה לפני פתיחת בית המדרש מקישור.",
+      "retest_he": "לפתוח #shemot-3-1, לגלגל 10 נקודות ולסגור: מצלמת העולם לא זזה (look.u=0). עם 10 טעויות: הגלגלת גוללת את כרטיס 'מה למדנו'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זה אפליקציית טלפון מוגדלת: אין hover, אין מקלדת, אין Esc",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:179-186" }
+      ],
+      "child_impact_he": "בן 13 במחשב רואה פסים ברוחב 780 פיקסל, שליש מסך ריק למעלה, אין תגובה כשהעכבר עובר על כרטיס, ו-Esc לא יוצא. מרגיש כמו טופס, לא כמו משחק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:153",
+      "fix_he": "במחשב: רוחב כרטיסים מוגבל ומרוכז, מצב hover (הרמה והאור), Esc ליציאה, ומקשי מספר/אותיות לבחירת כרטיס. משותף לכל משחקי בית המדרש.",
+      "retest_he": "צילום 1600x900 עם העכבר מעל כרטיס: הכרטיס מגיב; Esc סוגר; הלוח לא מתפרס על כל הרוחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימון הטעות לא נמחק: כרטיס התשובה הנכונה נשאר ורוד והודעת 'לא זוג' נשארת",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/13-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:88" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:183" }
+      ],
+      "child_impact_he": "אחרי שני זוגות נכונים עדיין כתוב למטה 'לא זוג', ו'חושן' צבוע ורוד כאילו הוא שגוי, בזמן שהוא התשובה הנכונה לשאלה שנשארה. הילד נמנע ממנו ומתבלבל.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:134",
+      "fix_he": "להסיר את המחלקה no אחרי סוף הרעידה (animationend), ולנקות את ההודעה בזוג נכון.",
+      "retest_he": "טעות ואז זוג נכון: אין כרטיס ורוד ואין הודעת 'לא זוג'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס הנבחר נחתך בקצה הימני של המסך",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:181" }
+      ],
+      "child_impact_he": "הכרטיס המוגדל יוצא מהמסך ומסגרתו נחתכת. נראה לא גמור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "ריווח צד של לפחות 3% או transform-origin פנימה.",
+      "retest_he": "בחירת שאלה ב-1600x900: המסגרת הכתומה שלמה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הניקוד חסין לחזרה: 10 לפריט פעם אחת ובונוס רק כהפרש, כך ש'סיבוב נוסף' לא מייצר נקודות (model.js:88,98). אין שגיאות קונסול.",
+    "worst": "כלל הניסיון הראשון נעקף ביציאה וחזרה, וטעות אחת מורידה שני פריטים. הציון לא משקף ידע.",
+    "prototype": "מסך קלף אטום עם פסי טקסט ברוחב כל המסך, בלי hover ובלי מקלדת; במחשב זו אפליקציית טלפון מוגדלת. האיפיון מדבר על איור ↔ שם, וכאן טקסט מול טקסט.",
+    "needs_live": [
+      "רענון באמצע לוח וכניסה חוזרת (מצבי הקצה לא צולמו)",
+      "מסך הסיום, כרטיס 'מה למדנו' וגלילה בגלגלת בתוכו",
+      "מה רואים בעולם אחרי סגירת בית המדרש כשגלגלו בזמן החידון",
+      "שינוי גודל חלון במחשב (1280x720, 1920x1080)",
+      "האם החזקת לולאת העולם (B.hold) באמת עוצרת רינדור: renderer.info מראה 136 קריאות ו-1.68 מיליון משולשים מאחורי מסך אטום"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חידון התאמה תקין בעכבר, בלי שגיאות ובלי תגמול כפול. אבל אפשר לעקוף את 'ניסיון ראשון' ביציאה וחזרה, טעות אחת מסמנת שני פריטים, והגלגלת מזיזה מצלמה נסתרת. במחשב זה מסך טלפון מוגדל בלי hover ובלי מקלדת. לא מאושר."
+}

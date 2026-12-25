@@ -1,0 +1,98 @@
+{
+  "row": "b161:b164=menorah1", "reviewer": "A", "itemType": "shift",
+  "scores": {
+    "4": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:249 (claim: חצי ימני של המסך = 'carry', חצי שמאלי = 'palm', לא נגיעה בלהבה או בנר)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (צ'יפים 34px, כפתורי דוק 50×44) ; כפתור 'מדליקים שוב' r=44 תקין: code:src/game/h160/kit160.js:22" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:244 (ds = Math.abs(dx): כל תזוזה לכל כיוון מקדמת את הלהבה במסלול קבוע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes pinch נבדקה רק בשלב ההליכה (st.phase=walk), לא בתוך המשחקון" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:244 (בלי אצבע: S.lx=null, v=0; כף היד חוזרת ל-0)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת ההוראה מכסה את שורת שבעת הנרות והטבעת של הנר הבא; הלהבה הנישאת מתחת לפס 'עד כאן בנוי המשחק')" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:249 (כל חצי מסך הוא אזור קלט; כפתור ההדלקה מחדש בפינה הימנית התחתונה)" }
+      ] },
+    "7": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:251 ('ימין: הלהבה אל הנר · שמאל: כף היד בצד הנטייה' = 9 מילים ושתי הוראות)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:235-270 (אין קריאה ל-A.hand); map.json notes: אין יד 👆 מגל 4" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:235-270 (אין הדגמה כלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (המנורה התלת־ממדית מציגה שבע להבות דולקות כבר בהתחלה, בעוד המשחק אומר שרק המערבי דולק; הטבעת של הנר הבא מוסתרת)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:251,239 ('הנטייה', 'בין הערביים', 'פתילה מפויחת', 'מזבח העולה')" }
+      ] },
+    "9": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:249,269 (הכיבוי מוצג רק בשכבת 2D: קו עשן וטקסט; המנורה התלת־ממדית לא משתנה); בלי צילום כישלון: measure:profiles.phone.eventLog.inputCount=0" },
+        { "test_he": "ברור לאן לתקן (למה זה קרה)", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:249 (ההודעה 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק' לא אומרת שזזת מהר מדי או ששכחת את כף היד)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:248,269 (כפתור 'מדליקים שוב' מיד; relight מחזיר רק מקטע אחד: src/game/h161/m-menorah.js:45)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-menorah.js:54 (20 במקום 40, אין טיימר; ברמה 1 אין רוח: :31)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:248 (כשהלהבה כבויה כל נגיעה בכפתור מדליקה שוב)" }
+      ] },
+    "13": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg ; code:src/game/h139/act3d.js:121 (direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הוראה לבנה על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:265 (הנר הבא מסומן רק בצבע ובעובי הטבעת; נר מפויח רק בצבע כהה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:pc/09-hit.jpg (הבזק לבן גדול בהדלקת נר; התדירות דורשת בדיקה חיה)" }
+      ] },
+    "15": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:251 ('כף היד בצד הנטייה' לא מובן לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('בין הערביים' בלי הסבר); code:src/game/h161/act-stations5.js:251 ('פתילה מפויחת', 'מזבח העולה')" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "still:phone/05-play-early.jpg" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "בטלפון שורת ההוראה מכסה את שבעת הנרות ואת הנר הבא", "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:233 (הנרות ב-y=H-240=120)" }, { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס ההוראה ב-y=96 עד 134)" } ],
+      "child_impact_he": "הילד לא רואה לאיזה נר להביא את הלהבה. הלהבה הנישאת נעלמת מתחת לפס העליון.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177", "fix_he": "להזיז את ההוראה (A.hintY) או למקם את שורת הנרות לפי גובה ה-HUD, ובדיקה אוטומטית שאין חפיפה בין פס ההוראה לאזור העבודה.", "retest_he": "צילום 800×360 ו-640×360: שבעת הנרות והלהבה גלויים במלואם.", "needs_live": false },
+    { "title_he": "מנורה שטוחה מצוירת בקווים מעל המנורה התלת־ממדית ולא מיושרת איתה", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:262-266 (A.seg ו-A.disc: קנים ונרות כקווים ועיגולים דו־ממדיים)" } ],
+      "child_impact_he": "רואים שתי מנורות: אחת יפה ואחת מקווים צהובים שחותכים אותה. הילד לא יודע באיזו מהן לגעת.", "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:121", "fix_he": "להעביר את הנרות והלהבה למנורה התלת־ממדית (הלהבה כחפץ בעולם, הנר הבא מואר במודל) ולוותר על השרטוט.", "retest_he": "צילום משחק: אין קווים צהובים מעל המנורה; הלהבה זזה על הקנים של המודל.", "needs_live": false },
+    { "title_he": "המנורה בעולם דולקת כולה כבר בהתחלה, בניגוד למה שהמשחק מבקש", "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h161/m-menorah.js:15 (רק הנר המערבי דולק בתחילת רמה 1)" } ],
+      "child_impact_he": "שבע להבות כבר בוערות. ילד בן 9 יחשוב שאין מה לעשות או שהמשימה כבר נעשתה.", "systemic": false, "layer": "world",
+      "shared_code": null, "fix_he": "להסתיר את להבות המודל במשחקון ולהדליק אותן אחת אחת לפי מצב המודל.", "retest_he": "צילום פתיחה: רק נר אחד דולק; אחרי כל הדלקה נוספת להבה אחת בעולם.", "needs_live": false },
+    { "title_he": "שליטה בשתי ידיים מופשטת, עם הוראה של 9 מילים ובלי הדגמה", "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:251" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:243-246 (אין A.hand ואין הדגמה)" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הילד קורא 'ימין... שמאל... כף היד בצד הנטייה' ולא יודע מה זה נטייה ואיפה לגעת. אין יד שמראה גרירה ימינה ואצבע שנייה שמגינה.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:30", "fix_he": "הדגמה של 2 שניות: יד מובילה את הלהבה לנר הבא, ויד שנייה מתקרבת לצד שהלהבה נוטה אליו. הוראה קצרה: 'הובילו את האש לנר'. את כף היד ללמד רק כשהלהבה נוטה בפעם הראשונה.", "retest_he": "צילום פתיחת משחקון: יד־רמז נראית ונעלמת אחרי הגרירה הראשונה; ההוראה עד 5 מילים.", "needs_live": true },
+    { "title_he": "הלהבה לא עוקבת אחרי האצבע: כל תזוזה לכל כיוון מקדמת אותה", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:244 (ds = Math.abs(dx) / 150)" } ],
+      "child_impact_he": "גוררים שמאלה והלהבה זזה ימינה. מרגיש כמו שפשוף המסך ולא כמו נשיאת אש.", "systemic": false, "layer": "input",
+      "shared_code": null, "fix_he": "להזיז את הלהבה לפי מיקום האצבע לאורך הקנים (הקרנה על המסלול), ולא לפי כמות התנועה.", "retest_he": "גרירה בכיוון ההפוך לנר הבא לא מקדמת; הלהבה נמצאת מתחת לאצבע.", "needs_live": true },
+    { "title_he": "ברגע הכישלון לא מוסבר למה הלהבה כבתה", "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:249" }, { "type": "code", "ref": "src/game/h161/m-menorah.js:38-41" } ],
+      "child_impact_he": "הלהבה כבתה, מופיע טקסט ארוך ונעלם תוך 1.4 שניות. הילד לא יודע שזז מהר מדי או שכף היד הייתה בצד הלא נכון, וחוזר על אותה טעות.", "systemic": false, "layer": "feedback",
+      "shared_code": null, "fix_he": "לפני הכיבוי: הלהבה נוטה חזק, מהבהבת ורוטטת, וכף יד מרומזת מופיעה בצד הנכון. אחרי כיבוי: 'לאט יותר' או 'כף היד כאן'.", "retest_he": "צילומי miss ו-miss-2s: רואים את הסיבה ואת הצד לתיקון.", "needs_live": true },
+    { "title_he": "גופנים קטנים ויעדי מגע קטנים ב-HUD בטלפון", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5, box 50×44" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets (צ'יפים בגובה 34px, מרווחים 4-6px)" } ],
+      "child_impact_he": "תוויות הדוק קשות לקריאה, וקל ללחוץ על הכפתור הלא נכון.", "systemic": true, "layer": "hud",
+      "shared_code": null, "fix_he": "גופן 12px לפחות, יעדים 48px ומרווח 8px, או להסתיר את הדוק בזמן המשחקון.", "retest_he": "meta.json phone: אין small-font ואין small-target.", "needs_live": false },
+    { "title_he": "מונחים לא מוכרים בלי המחשה", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:251" } ],
+      "child_impact_he": "'בין הערביים', 'הנטייה', 'פתילה מפויחת', 'מזבח העולה' לא אומרים כלום לבן 9.", "systemic": false, "layer": "content",
+      "shared_code": null, "fix_he": "להחליף במילים פשוטות ('בערב', 'הצד שהלהבה נוטה אליו') ולהמחיש בתמונה את הפתילה המפויחת ואת המזבח.", "retest_he": "קריאת כל הטקסטים במשחקון מול רשימת מילים לגיל 8.", "needs_live": false },
+    { "title_he": "10 השניות הראשונות: הילד נוחת בהליכה רחוק מהמנורה", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk, act=null" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "רואים כהן על רצפה ושלט 'המנורה בערב'. לא רואים מנורה ולא מבינים מה לעשות עד שמגיעים.", "systemic": true, "layer": "world",
+      "shared_code": null, "fix_he": "בפתיחה: מבט קצר על ההיכל עם המנורה, ואז הליכה מכוונת אליה.", "retest_he": "צילום open/ready: המנורה או החץ אליה גלויים.", "needs_live": true },
+    { "title_he": "אזורי הימין והשמאל לא מתהפכים במצב שמאלי", "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:249 (f.x > A.W / 2 קבוע)" }, { "type": "code", "ref": "src/game/h139/act3d.js:69" } ],
+      "child_impact_he": "ילד שמאלי מקבל את המשימה העדינה ביד החלשה.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:69", "fix_he": "להשתמש בהגדרת היד השולטת בחלוקת האזורים.", "retest_he": "במצב שמאלי: גרירה בצד שמאל נושאת את הלהבה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון: לשאת אש בעדינות ולהגן עליה בכף היד. הכישלון רך: חוזרים רק לנר האחרון, 20 במקום 40, בלי טיימר.",
+    "worst": "בטלפון ההוראה מכסה את הנרות, המנורה בעולם כבר דולקת כולה, ויש מנורה שנייה מקווים צהובים מעליה. ילד בן 9 לא יבין מה לעשות.",
+    "prototype": "כל המשחקון מצויר בקווים ועיגולים דו־ממדיים מעל המודל; ההוראה ארוכה ובלי יד־רמז.",
+    "needs_live": [ "האם ילד מבין לבד את השליטה בשתי הידיים", "מהירות הגרירה שמכבה את הלהבה ונוחות האגודל", "תחושת הנטייה של הלהבה", "הבזק ההצלחה: משך ותדירות", "רמות 2 ו-3 (לא צולמו: row time budget)", "רגע הכישלון בפועל (לא צולם: inputCount=0)" ]
+  },
+  "sources_flags": [
+    { "claim_he": "סדר ההדלקה מהנר המערבי החוצה (0, 2, 3...) מסומן בקוד 'הסדר שלנו', בלי מקור.", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; code:src/game/h161/m-menorah.js:18", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (נשיאת אש והגנה בכף היד) וכישלון רך, אבל בטלפון היא לא מובנת: ההוראה מכסה את הנרות, המנורה בעולם כבר דולקת, ומעליה שרטוט שטוח. אין הדגמה, ההוראה ארוכה ומלאה מונחים, והכישלון לא מסביר למה הלהבה כבתה. לא מאושר."
+}

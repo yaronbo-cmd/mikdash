@@ -189,6 +189,9 @@ export function makeWord(rows, o = {}) {
     rub(x, y, r = 24) { let n = 0; for (const d of W.drips) { if (d.gone || !d.dry) continue; if (Math.abs(d.x - x) < r && y > d.y0 - r && y < d.y + r) { d.rubs = (d.rubs | 0) + 1; if (d.rubs >= 3) { d.gone = true; d.cleaned = 'dry'; n++; } } } return n; },
     check(L) {
       if (L.flowing > 0) return;
+      // ── bodkim ── (the round ends of the strokes hid a dry cell or two: every letter looked red and the work never ended. A small hole
+      // between two wet cells, or at a groove's end, fills by itself, as wet paint does)
+      for (const s of L.segs) for (let i = 0; i < s.n; i++) if (!s.wet[i]) { let j = i; while (j < s.n && !s.wet[j]) j++; if (j - i <= 2 && j - i < s.n) for (let k = i; k < j; k++) s.wet[k] = 1; i = j; }
       const dry = L.segs.reduce((n, s) => n + s.wet.filter((w) => !w).length, 0);
       L.missing = dry;
       if (!dry && !L.done) { L.done = true; L.score = W.scoreOf(L); W.events.push({ k: 'done', L: L.i, score: L.score }); }

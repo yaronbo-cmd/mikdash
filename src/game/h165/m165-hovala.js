@@ -40,7 +40,7 @@ export const HV = {
 const GROUND_NAME = { s: 'סלע חלק', p: 'עפר כבוש', g: 'חצץ', t: 'מדרגות סלע', e: 'קצה מדרון' };
 export const groundName = (c) => GROUND_NAME[c] || '';
 
-export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
+export function makeHv({ lv = 1, region = 'sw', cfg = 0, noLose = false } = {}) {
   const C = cfgOf('hovala', lv, cfg);
   let road = C.road.split('');
   const posts = lv >= 2 ? [0, 40, 80] : [0];
@@ -167,7 +167,8 @@ export function makeHv({ lv = 1, region = 'sw', cfg = 0 } = {}) {
   };
   function runOff() {
     M.runOff++;
-    if (region === 'e') { M.lost = true; M.done = true; hurt('severe', 'lost'); return; }
+    if (region === 'e' && !noLose) { M.lost = true; M.done = true; hurt('severe', 'lost'); return; }
+    if (region === 'e') { hurt('severe', 'edge'); M.v = 0; M.secStopped = true; M.y = 0; ev({ k: 'edge' }); return; }   // ── tnufa (round 3): the stone catches on the Kidron's edge; it is hauled back, the points are lost, the stone is not ──
     hurt('medium', 'run'); M.v = 0.2; M.secStopped = true; M.y = 0; ev({ k: 'back' });
   }
   M.result = () => {

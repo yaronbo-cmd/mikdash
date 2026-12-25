@@ -12,6 +12,7 @@
  *          entries [{ id, kind, x, z, y?, cell, label, src }] (cell = nameOf(cellOf(x, z)); src: the source, or "המחשה"), and the
  *          stage's own tables the code reads its places from (stage 05: h120/layout.js, routes.js and model.js read BOOK.s05)
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { KIYOR, KIYOR_MECHANISM, GAZIT, ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL, ULAM_TABLES, HEICHAL, KODESH, UPPER_OPENINGS, AMAH_TRAKSIN } from '../../places.js';
 import { MENORAH as B160_MENORAH, MENORAH_STONE as B160_STONE, GOLD_ALTAR as B160_GALTAR, SHULCHAN as B160_SHULCHAN, GATES as B160_GATES } from '../../places.js';   // ── b160 ── (build 160: the Heichal's vessels and the court's gates for wave 4) ── /b160 ──   // ── h136 ── (+ stage 13's: the Ulam, the Heichal's door, the steps, the levels, the tables) ── /h136 ──   // ── h135 ── (stage 12's places are derived from the shared map) ── /h135 ──
 export const CELL = 25;
@@ -103,6 +104,58 @@ function allSectors() {
   const O = kohenRocks(OTHER_CELLS, 3, KOHEN_CELLS.length, all, stands);
   return K.concat(O);
 }
+/* ── tzevet-5 (24.12.2026) ── batch 2 of docs/brainstorm/tzevet/05-reshima-meuchedet.md (roots R22, R23): Phase B's men out of the stone
+ * and its cameras out of the walls. Every eye below was tested by rays against the world's solids (09-ayin-fizika.md F9-36, F9-47).
+ * ?pB=0 / #pB=0 = the places before it */
+export const PB = (() => { try { return !/[?&#]pB=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+function placesB(S) {
+  const { sB, sB2, sB3, sB4, sB5, sB6, sB8 } = S, FL = 16;
+  const gate = { eye: [-17, 27, 7], aim: [-4, 14.5, 0] };   // (over the Levites' heads into Nikanor's gate, from the open court)
+  // the patrol: along the north wall on the court's floor, not in the wall's thickness
+  sB.route.splice(0, 2, [-38, -64], [-8, -62]); sB.routeW.splice(0, 2, [-38, -64], [-8, -62]);
+  sB.places.kelim = { ...sB.places.kelim, x: -24, z: -63 };
+  sB.kiyor.stand = { x: -53.5, z: 20 };   // (east of the Ulam's lowest step)
+  sB2.barkai.eye = [-75.6, 118.6, -20];   // (tzevet-10: on the top of the front wall, 115; behind it half the east was hidden)
+  sB2.card.cam.eye = [-20, 21.5, 9];
+  Object.assign(sB2.etzim, { x: 121.6, cam: { eye: [131, 19, -31.5], aim: [119, 7, -45] } });   // (tzevet-8: between the wood chamber's own stacks, not under one)
+  sB2.kelim.x = -19; Object.assign(sB2.kelim.cam, { eye: [-10, 24.5, -50.5], aim: [-20, 16.5, -63] });   // (on the court's floor: the east stands hung over the steps down)
+  Object.assign(sB3.chotamot, { x: -64, z: 53.4, cam: { eye: [-53, 24, 43.5], aim: [-64, 17.4, 53.4] } });   // (before the south wall: the table stood inside it)
+  Object.assign(sB3.chavitin, { x: -14, pan: { x: -12, z: 14 }, cam: { eye: [-2, 27, 26], aim: [-14, 17, 12] } });   // (the bench on the court's flat floor, out of the gate house)
+  Object.assign(sB3.malbish, { z: 53, cam: { eye: [-60.5, 20, 54], aim: [-71, 17.8, 52.6] } });   // (south of the Ulam's stairs)
+  sB3.nisuch.duchan.x = -11.5;
+  Object.assign(sB4.machta, { pour: { x: -50, z: 20 }, stand: { x: -52, z: 24 }, cam: { eye: [-58, 23, 32], aim: [-50, 17, 20] } });   // (beside the ramp's foot, west of it)
+  Object.assign(sB.moked, { wicket: { x: -159, z: -58.4 }, cam: { eye: [-150.5, 21.8, -42.5], aim: [-159.4, 18.4, -59] } });   // (R29: from the court, before its small gate to it)
+  Object.assign(sB.deshen.cam, { eye: [-23.5, 32.2, -1.5], aim: [-36.6, 25.6, -3.3] });   // (tzevet-10: from a man's height beside the heap, the court behind it; it looked straight down on a bare white field)
+  sB8.hakhel.cam = { eye: [79, 19.5, 17], aim: [61, 7.6, 0.6] };   // (tzevet-10: the platform fills the picture)
+  Object.assign(sB.olah.gate.cam, { eye: [-14.2, 19.4, 9], aim: [-11.6, 17.4, 0.6] });   // (tzevet-10: at the lamb's side; from the altar's corner its ear was a dot)
+  sB.deshen.place.x = -26.7;   // (O7-deshen-4: beside the small ramp, not inside it)
+  Object.assign(sB4.magrefa.cam, { eye: [-54.2, 20.6, 8.5], aim: [-62.5, 17, 0] });
+  sB4.card4.sovev = 22; sB4.card4.cam.gate = gate;
+  // ── bamai-3 (24.12) ── the kohanim's works seen from a man's height and near him (docs/brainstorm/tzevet/33-bamai-kohanim.md §B: each
+  // eye 55–60° off his side and 15–20° down; they were filmed from the roofs, 8–20 % of the picture's height)
+  if (GOVA1) {
+    const C = (o, eye, aim) => { if (o && o.cam && o.cam.eye) Object.assign(o.cam, { eye, aim }); };
+    sB.kiyor.stand = { x: -59.1, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
+    C(sB.deshen, [-27.2, 29.2, -6.8], [-36, 26.3, -1.5]); C(sB.maaracha, [-21.4, 30, 1], [-31.8, 26.5, -2.8]);
+    C(sB2.tapuach, [-27.9, 31, -5.1], [-38, 26.4, 0.3]); C(sB2.maaracha2, [-57.3, 29.6, 11.2], [-47.8, 26.3, 7.7]);
+    C(sB2.payis, [-81, 25.4, 60.2], [-81, 17, 71.5]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);
+    C(sB2.etzim, [126.5, 10.4, -36.5], [118.9, 7.8, -43.6]); C(sB2.kelim, [-12.6, 20.4, -54.2], [-19.8, 18, -61.8]); C(sB2.tlaim, [-17.4, 19.8, -51.2], [-24.5, 17, -57.5]);
+    C(sB3.chotamot, [-57.4, 21.2, 47.2], [-63.5, 17.9, 53.9]); C(sB2.taleh, [-16.9, 20.2, -50.6], [-23.6, 17, -57.4]);
+    C(sB3.nituach, [-32, 20.6, -49.6], [-37.1, 17.9, -57]); C(sB3.haalaa, [-21.1, 30, 3.1], [-32, 26.4, -0.3]);
+    C(sB3.malbish, [-65.3, 19.8, 59.7], [-70.5, 18.2, 53]); C(sB3.chavitin, [-11.4, 20.4, 23.3], [-11.7, 17.7, 13.8]);
+    C(sB4.magrefa, [-63.7, 20.6, 9.6], [-58.5, 17.4, 0]);
+  }
+  sB5.card5.sovev = 22; sB5.card5.cam.gate = gate;
+  sB5.card5.cam.nazir = { eye: [109, 14.5, 38], aim: [121, 8, 49] };   // (the women's court's floor is 6)
+  sB5.birkat.cam.eye = [-54.2, 21, 5];
+  sB6.chaluka.cam.eye = [-80, FL + 12, 8];
+  sB6.musafs.cam = { eye: [-6, 40, -40], aim: [-38, 20, 0] };   // (from the north-east: both lanes seen)
+  sB6.regel.cam = gate;
+  { const m = S.sB7.madaf; Object.assign(m.etzim, { y: S.s10.rampY(m.etzim.z) }); Object.assign(m.machta, { x: -56.7, y: 16.5 }); }   // (the shelves: on the slope; beside the altar, not in it)
+  sB8.tokea.cam.eye = [-5, FL + 5, 8];
+  sB8.pesach2.cam = { eye: [60, 12, 10], aim: [45, 8, 0] };
+  sB8.kupot.cam = { eye: [18, 12, -52], aim: [10, 7.5, -63] };
+}
 const deepFreeze = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const k of Object.keys(o)) deepFreeze(o[k]); } return o; };
 function makeBook() {
   const SECTORS = allSectors();
@@ -128,6 +181,7 @@ function makeBook() {
   stages.sB3 = sB3();   // ── b159 ── (build 159: Phase B wave 3 = rank 3 — stations 3, 13, 14, 22, 23, the cards, three chambers, the wood caravan's map; table docs/specs/sefer-ktovot-he.md) ── /b159 ──
   stages.sB2 = sB2();   // ── b158 ── (build 158: Phase B wave 2 = rank 2 — stations 2, 6, 8, 9, 15, the cards, the three chambers; table docs/specs/sefer-ktovot-he.md) ── /b158 ──
   stages.sB = sB();   // ── b157 ── (build 157: Phase B wave 1, one shift — docs/specs/shlav-b-he.md §3.1–3.7, §13.2; table docs/specs/sefer-ktovot-he.md) ── /b157 ──
+  if (PB) placesB(stages);   // ── tzevet-5 ── (batch 2: Phase B stands on its floor; ?pB=0 = the old places)
   stages.camp = camp();   // ── m149 ── (build 149: "מחנה הבונים", spec docs/specs/machane-habonim-he.md §5 — BOOK.camp at כב־צ9) ── /m149 ──
   stages.s15 = s15(stages.s14);   // ── h138 ── (build 138: stage 15's section, derived from places.js KODESH, AMAH_TRAKSIN, UPPER_OPENINGS) ── /h138 ──
   const pit = (k, r) => { const R = rectOf(k, r); return { name: nameOf(k, r), x: R.cx, z: R.cz, w: 12, d: 10, depth: 4.5 }; };
@@ -214,6 +268,168 @@ function makeBook() {
         [0, 392, [[-8, 393, 0, 'hammer'], [8, 393, 0, 'hammer'], [3, 398, Math.PI, 'pull']], [[0, 380], [-4, 386], [-6, 390]]],
         [245, 100, [[240, 106, -1.2, 'dig'], [250, 108, -2, 'dig']], [[262, 100], [254, 102], [246, 98]]],
         [-292, 340, [[-298, 336, 0.9, 'hammer'], [-288, 333, 1.3, 'hammer']], [[-285, 330], [-292, 334], [-296, 338]]],
+        // ── prusa1 (ירון 22.12: "כשאני מזיז מצלמה אני צריך לראות תנופת בנייה… והכול בנ.צ"): more crews at stage 1's own
+        //  stations (the station table below), so that every turn of the camera shows work: the steep road's rope team, the SW
+        //  wall's masons, the SW fill's diggers, a second shelf beside the SW rock, the bend, the S fill, the E wall. ──
+        [-262, 249, [[-258, 244, 2.5, 'pull'], [-255, 240, 2.5, 'pull'], [-252, 236, 2.5, 'pull'], [-268, 256, -0.6, 'hammer']], [[-262, 260], [-240, 228], [-215, 210]]],
+        [-291, 334, [[-286, 328, 0.8, 'hammer'], [-282, 324, 0.8, 'hammer'], [-296, 326, 1.6, 'pull'], [-300, 330, 1.6, 'pull']], [[-276, 320], [-262, 300], [-262, 270]]],
+        [-247, 342, [[-243, 338, -0.4, 'dig'], [-251, 336, 0.3, 'dig'], [-247, 348, 3.0, 'dig'], [-240, 346, -1.2, 'dig']], [[-238, 330], [-232, 312], [-240, 290]]],
+        [-222, 172, [[-226, 168, 0.7, 'hammer'], [-218, 166, 0.2, 'hammer'], [-222, 178, 3.4, 'dig']], [[-214, 182], [-206, 190]]],
+        [-168, 232, [[-172, 236, 2.2, 'hammer'], [-164, 238, 2.6, 'hammer'], [-160, 228, -1.8, 'dig']], [[-176, 226], [-186, 214]]],
+        [-233, -97, [[-229, -101, 2.0, 'pull'], [-226, -104, 2.0, 'pull'], [-223, -107, 2.0, 'pull']], [[-240, -90], [-250, -70]]],
+        [0, 362, [[-6, 358, 0.2, 'dig'], [6, 360, -0.3, 'dig'], [0, 368, 3.1, 'dig']], [[12, 352], [20, 340]]],
+        [265, 97, [[260, 92, -1.4, 'hammer'], [262, 102, -1.6, 'hammer'], [270, 104, -2.2, 'pull']], [[252, 92], [240, 84]]],
+        // the quarry yard behind the opening's two stakes (h139/pack.js ropeStretch, rockSpot('n:quarry') = (45, −408)): the child's
+        //  first picture is a quarry at work, not a rock alone: cutters at the face beyond the rock, a rope team, a carrier to the yard
+        [45, -425, [[37, -424.8, Math.PI, 'hammer'], [45, -424.8, Math.PI, 'hammer'], [53, -424.8, Math.PI, 'hammer'], [28, -420, 0.9, 'dig']], [[28, -414], [18, -404], [10, -396]]],
+        [64, -414, [[66, -418, -1.9, 'pull'], [69, -415, -1.9, 'pull'], [72, -412, -1.9, 'pull']], [[60, -404], [56, -394]]],
+        // (the opening's camera looks north over the two stakes at the rock: men on both sides of it, in the picture)
+        [33, -412, [[33, -410, 1.4, 'hammer'], [30, -415, 1.0, 'hammer'], [36, -418, 0.3, 'dig']], [[28, -404], [20, -396]]],
+        [57, -412, [[57, -410, -1.4, 'hammer'], [60, -415, -1.0, 'hammer'], [54, -418, -0.3, 'dig']], [[62, -404], [70, -396]]],
+        // ── prusa1 ── the north road below road:n (the hauling's own way, heading (−0.51, 0.86)): a gang levelling the road's edge, masons
+        //  dressing a pile of blocks by it, a carrier walking the road's side: the stone goes down a road at work, not across a bare hill
+        [-121, -280, [[-123, -283, -2.6, 'dig'], [-119, -279, -2.6, 'dig'], [-117, -274, -2.4, 'dig']], [[-114, -292], [-128, -266], [-142, -242]]],
+        [-147, -275, [[-150, -272, 1.0, 'hammer'], [-145, -279, 0.6, 'hammer'], [-152, -279, 1.6, 'hammer']], [[-150, -262], [-158, -248]]],
+        [-133, -236, [[-131, -232, -2.2, 'dig'], [-127, -238, -2.0, 'hammer']], [[-126, -226], [-136, -210]]],
+      ],
+      // ── tnufa ── (ירון 23.12 05:48: "שלב 0… חסר פועלים ברקע, אין תנופת בנייה… הכול בנ.צ, אף אחד לא זז סתם") stage 0's crews, each at a
+      //  fixed address doing one visible work (the brainstorm's three: road east, surveyors west, the quarry north = stage 1's quarry
+      //  groups above, shown in stage 0 too): clearing the house's place, hammering the survey stakes along the west and south lines,
+      //  dressing the first blocks by the SW corner, levelling the east road; a carrier on a fixed lap between heap and work.
+      s0: [
+        [250, -100, [[246, -104, -1.4, 'dig'], [252, -96, -1.6, 'dig'], [258, -104, -1.8, 'dig']], [[262, -120], [256, -100], [262, -80]]],
+        [250, 60, [[246, 56, -1.5, 'dig'], [254, 64, -1.5, 'dig']], [[262, 40], [262, 70]]],
+        [-282, -40, [[-282, -44, 1.57, 'hammer'], [-282, -36, 1.57, 'hammer']], null],
+        [-282, 120, [[-282, 116, 1.57, 'hammer'], [-282, 124, 1.57, 'hammer'], [-276, 120, 1.57, 'dig']], null],
+        [-120, 382, [[-124, 382, 0, 'hammer'], [-116, 382, 0, 'hammer']], null],
+        [-118, 50, [[-124, 46, 0.4, 'dig'], [-114, 48, -0.3, 'dig'], [-120, 56, 3.0, 'dig']], [[-110, 60], [-96, 70], [-80, 76]]],
+        [-250, 330, [[-254, 326, 0.8, 'hammer'], [-246, 326, 0.6, 'hammer'], [-250, 336, 3.1, 'hammer']], [[-240, 320], [-226, 300]]],
+        [-200, 250, [[-204, 246, 2.5, 'pull'], [-200, 242, 2.5, 'pull'], [-196, 238, 2.5, 'pull']], null],
+        [60, 382, [[56, 382, 0, 'dig'], [64, 382, 0, 'dig']], [[70, 370], [80, 356]]],
+        [-240, -330, [[-244, -334, 2.2, 'hammer'], [-236, -334, 2.0, 'hammer'], [-240, -326, -0.8, 'dig']], [[-230, -340], [-214, -360]]],
+        // round the SW corner, where all three of stage 0's works stand (the measuring, the plan's board, the cart): the corner's
+        //  first course being dressed along the west line, the south line's stakes, the ground cleared inside, a rope team bringing
+        //  a block to the corner, a dressing yard behind the cart's way
+        [-290, 350, [[-290, 346, 1.57, 'hammer'], [-290, 354, 1.57, 'hammer']], [[-276, 352], [-262, 356]]],
+        [-292, 300, [[-292, 296, 1.57, 'hammer'], [-292, 304, 1.57, 'hammer']], null],
+        [-262, 392, [[-266, 392, 0, 'hammer'], [-258, 392, 0, 'hammer']], null],
+        [-262, 338, [[-266, 334, 0.6, 'dig'], [-258, 334, -0.4, 'dig']], [[-250, 330], [-236, 322]]],
+        [-232, 372, [[-236, 372, 1.57, 'pull'], [-240, 372, 1.57, 'pull']], null],
+        [-226, 330, [[-230, 330, 0.4, 'hammer'], [-222, 330, -0.4, 'hammer']], [[-216, 320], [-206, 310]]],
+      ],
+      // ── tnufa ── stage 2's crews round the Azarah's ring (x −193…8, z ±76; h146/site2.js), outside the courses the child sets: masons
+      //  dressing blocks on the west and south sides, a rope team hauling a block on its sled along the north side, diggers filling
+      //  behind the south wall, a dressing yard east of the ring; the quarry north (stage 1's groups) keeps cutting.
+      s2: [
+        [-212, -40, [[-212, -44, 1.57, 'hammer'], [-212, -36, 1.57, 'hammer'], [-218, -40, 1.57, 'hammer']], null],
+        [-212, 40, [[-212, 36, 1.57, 'hammer'], [-212, 44, 1.57, 'hammer']], [[-222, 50], [-230, 70]]],
+        [-100, -98, [[-104, -98, 1.57, 'pull'], [-108, -98, 1.57, 'pull'], [-112, -98, 1.57, 'pull'], [-116, -98, 1.57, 'pull']], null],
+        [-40, -96, [[-44, -96, 0, 'hammer'], [-36, -96, 0, 'hammer']], [[-30, -110], [-20, -130]]],
+        [-140, 94, [[-144, 94, 3.14, 'hammer'], [-136, 94, 3.14, 'hammer'], [-140, 100, 3.14, 'hammer']], null],
+        [-60, 96, [[-64, 92, 3.0, 'dig'], [-56, 92, 3.2, 'dig'], [-60, 100, 0, 'dig']], [[-50, 110], [-40, 126]]],
+        [30, -60, [[26, -60, -1.57, 'hammer'], [34, -60, -1.57, 'hammer'], [30, -54, -1.57, 'dig']], [[40, -70], [56, -84]]],
+        [30, 60, [[26, 60, -1.57, 'hammer'], [34, 60, -1.57, 'hammer']], null],
+      ],
+      // ── tnufa ── stage 3's crews round the soreg's ring (x −211.5…165.5, z ±92; S03.ring), outside the lattice the child sets: post
+      //  dressers on the east line north and south of the flight, a rope team bringing a step block to the flight, carpenters at the
+      //  lattice panels, levellers on the chel between the ring and the courts' wall, masons on the north, south and west sides
+      // ── tnufa ── the machines and stores (olam/hamon-props.js): [stages, kind, x, z, yaw] — treadwheel cranes over the soreg's corners,
+      //  beam piles and stone carts by the crews (Gemini on build 68: "a crane over the wall, beams and carts by the work")
+      props: [
+        ['3', 'crane', 128, 56, Math.PI], ['3', 'crane', -172, -52, 0], ['3', 'crane', 128, -56, 0],   // (23.12: kept 35+ amot inside the ring, off every sighting line)
+        ['3', 'beams', 140, 62, 0], ['3', 'beams', -60, 88, 0], ['3', 'beams', 60, -88, 0],
+        ['3', 'cart', 140, 100, 1.57], ['3', 'cart', -140, -100, 1.57], ['3', 'cart', 196, 30, 0],
+        ['4', 'crane', -74, -100, 0], ['4', 'beams', -80, -76, 0], ['4', 'beams', -66, -76, 0], ['4', 'cart', 0, 40, 1.57],
+        ['5', 'beams', 128, -36, 0], ['5', 'cart', 140, 8, 1.57], ['5', 'beams', 56, -60, 0], ['5', 'beams', 56, 60, 0], ['5', 'beams', 76, -60, 0],
+        ['6', 'crane', 66, -34, 0], ['6', 'beams', 58, 18, 0], ['6', 'cart', 72, -10, 1.57], ['6', 'crane', -2, 26, Math.PI],
+        ['7', 'crane', -108, 46, 0], ['7', 'beams', -122, 50, 0], ['7', 'cart', -60, 48, 1.57],
+        ['8', 'cart', -8, -30, 1.57], ['8', 'cart', -8, 24, 1.57], ['8', 'beams', -62, 22, 0], ['8', 'crane', -14, 34, Math.PI],
+      ],
+      s3: [
+        [180, -50, [[180, -54, -1.57, 'hammer'], [180, -46, -1.57, 'hammer']], [[188, -60], [196, -76]]],
+        [180, 50, [[180, 46, -1.57, 'hammer'], [180, 54, -1.57, 'hammer']], null],
+        [192, 20, [[196, 20, -1.57, 'pull'], [200, 20, -1.57, 'pull']], null],
+        [150, -60, [[150, -64, 1.57, 'dig'], [150, -56, 1.57, 'dig']], [[146, -78], [140, -86]]],
+        [150, 60, [[150, 56, 1.57, 'hammer'], [150, 64, 1.57, 'hammer']], null],
+        [-60, -100, [[-64, -100, 0, 'hammer'], [-56, -100, 0, 'hammer']], [[-50, -110], [-40, -124]]],
+        [60, -100, [[56, -100, 0, 'dig'], [64, -100, 0, 'dig']], null],
+        [-60, 100, [[-64, 100, 3.14, 'hammer'], [-56, 100, 3.14, 'hammer']], null],
+        [60, 100, [[56, 100, 1.57, 'pull'], [52, 100, 1.57, 'pull']], null],
+        [-222, 0, [[-222, -4, 1.57, 'hammer'], [-222, 4, 1.57, 'hammer']], [[-230, 14], [-236, 30]]],
+      ],
+      // ── tnufa ── stage 4's crews (S04): the carpenters' yard on the chel north (x −84…−64, z −80) planing and joining the wings, a
+      //  team carrying planks to it; at each gate in the north and south walls (outside, on the chel) the smiths fitting hinges and
+      //  sockets; a rope team at Nikanor's gate (x 3) and masons at the east gate
+      s4: [
+        [-74, -88, [[-78, -88, 0, 'hammer'], [-70, -88, 0, 'hammer']], [[-60, -96], [-46, -104]]],
+        [-92, -94, [[-96, -94, 1.57, 'pull'], [-100, -94, 1.57, 'pull']], null],
+        [-38, -88, [[-42, -88, 0, 'hammer'], [-34, -88, 0, 'hammer']], null],
+        [-128, -88, [[-132, -88, 0, 'hammer'], [-124, -88, 0, 'hammer']], null],
+        [-160, -86, [[-164, -86, 0, 'hammer'], [-156, -86, 0, 'hammer']], null],
+        [-38, 88, [[-42, 88, 3.14, 'hammer'], [-34, 88, 3.14, 'hammer']], null],
+        [-118, 88, [[-122, 88, 3.14, 'hammer'], [-114, 88, 3.14, 'hammer']], [[-110, 100], [-100, 112]]],
+        [-160, 88, [[-164, 88, 3.14, 'dig'], [-156, 88, 3.14, 'dig']], null],
+        [16, 18, [[16, 22, -1.57, 'pull'], [20, 22, -1.57, 'pull']], null],
+        [160, 14, [[160, 10, -1.57, 'hammer'], [160, 18, -1.57, 'hammer']], null],
+        // inside the court, beside each gate the acts look at from the court's side: the wing's carriers and the hinge smiths at
+        //  the gate's foot, in the act's picture (it looks out from the court)
+        [-56, -58, [[-60, -58, 0.4, 'hammer'], [-52, -58, -0.4, 'hammer']], null],
+        [-20, -58, [[-24, -58, 0.4, 'hammer'], [-16, -58, -0.4, 'hammer']], null],
+        [-38, -48, [[-42, -48, 1.57, 'pull'], [-46, -48, 1.57, 'pull']], null],
+        [-110, -58, [[-114, -58, 0, 'hammer'], [-106, -58, 0, 'hammer']], null],
+        [-56, 58, [[-60, 58, 3.14, 'hammer'], [-52, 58, 3.14, 'hammer']], null],
+        [-20, 58, [[-24, 58, 3.14, 'dig'], [-16, 58, 3.14, 'dig']], null],
+      ],
+      // ── tnufa ── stage 5's crews in the women's court (x 6…141, z ±67): carpenters raising the gallery's beams along the north and
+      //  south walls, a rope team hoisting a beam, wood carriers between the wood chamber's corner and the gate, lamp-stand masons
+      s5: [
+        [40, -58, [[36, -58, 0, 'hammer'], [44, -58, 0, 'hammer']], null],
+        [100, -58, [[96, -58, 0, 'hammer'], [104, -58, 0, 'hammer']], null],
+        [40, 58, [[36, 58, 3.14, 'hammer'], [44, 58, 3.14, 'hammer']], null],
+        [100, 58, [[96, 58, 3.14, 'pull'], [104, 58, 3.14, 'pull']], null],
+        [120, -40, [[124, -40, -1.57, 'dig'], [124, -32, -1.57, 'dig']], [[110, -30], [90, -10], [70, 0]]],
+        [70, 30, [[66, 30, 0.8, 'hammer'], [74, 30, -0.8, 'hammer']], [[80, 40], [96, 46]]],
+        // ── tnufa (23.12, Gemini stage 5 §4: three fixed crews that answer the child's work) ──
+        // the wood chamber: beam checkers by the trestles, the clean heap carried on
+        [120, -40, [[116, -40, 3.14, 'hammer'], [126, -40, 3.14, 'hammer']], [[128, -44], [112, -30]]],
+        // the gallery wall, north and south: men on the props, a rope team lifting the joists
+        [64, -54, [[60, -54, 0, 'hammer'], [68, -54, 0, 'hammer']], null],
+        [84, -54, [[80, -54, 0, 'pull'], [88, -54, 0, 'pull']], null],
+        [64, 54, [[60, 54, 3.14, 'hammer'], [68, 54, 3.14, 'hammer']], null],
+        [84, 54, [[80, 54, 3.14, 'pull'], [88, 54, 3.14, 'pull']], null],
+        // the lamps' plaza: bases set, ropes stretched, jars of oil made ready round the great lamp
+        [73.5, 34, [[69, 34, 3.14, 'pull'], [78, 34, 3.14, 'pull']], null],
+        [62, 24, [[62, 20, 1.57, 'hammer'], [62, 28, 1.57, 'dig']], null],
+        // (Gemini's loop "מהלשכה אל האור": the clean wood goes up to the gallery) a carrier from the wood chamber to each gallery wall
+        [118, -44, [[118, -46, 3.14, 'dig']], [[116, -42], [96, -50], [72, -52]]],
+        [118, -34, [[120, -30, 3.14, 'dig']], [[116, -34], [100, 10], [72, 52]]],
+      ],
+      // ── tnufa 6–8 (ירון 23.12 "סער 6-8 באותו נוהל"; Gemini: crews by the ramp, the steps and the gate; the chambers' court; the altar)
+      // stage 6, Nikanor: the ramp's rope team, masons in the steps' yard, a carrier from the yard to the steps, scaffold masons on the
+      // gate house north and south, the doors' supply from the east gate
+      s6: [
+        [60, 12, [[58, 12, -1.57, 'pull'], [62, 14, -1.57, 'pull'], [66, 12, -1.57, 'pull']], null],
+        [40, -16, [[38, -18, 0.6, 'hammer'], [43, -15, -0.6, 'hammer'], [40, -20, 0, 'dig']], null],
+        [36, -12, [[38, -12, -1.57, 'dig']], [[40, -12], [30, -6], [24, -2]]],
+        [-2, -18, [[-4, -18, 1.57, 'hammer'], [0, -19, 1.57, 'hammer']], null],
+        [-2, 18, [[-4, 18, 1.57, 'hammer'], [0, 19, 1.57, 'climb']], null],
+        [110, 8, [[112, 8, -1.57, 'dig']], [[128, 8], [96, 10], [70, 12]]],
+      ],
+      // stage 7, the chambers: masons along the north court wall under the Gazit and the Golah, a water carrier between them, diggers
+      s7: [
+        [-90, 52, [[-92, 52, 3.14, 'hammer'], [-88, 53, 3.14, 'hammer']], null],
+        [-72, 52, [[-74, 52, 3.14, 'hammer'], [-70, 52, 3.14, 'dig']], null],
+        [-139, 52, [[-141, 52, 3.14, 'pull'], [-137, 52, 3.14, 'pull']], null],
+        [-115, 50, [[-117, 50, 1.57, 'dig']], [[-135, 52], [-115, 49], [-95, 51]]],
+        [-150, -62, [[-152, -62, 0, 'hammer'], [-148, -61, 0, 'hammer']], null],
+      ],
+      // stage 8, the altar's foundation: lime mixers west of the frame, stone carriers from the cart to the frame's edge, masons at corners
+      s8: [
+        [-62, -26, [[-63, -27, 0.8, 'dig'], [-60, -28, -0.8, 'dig']], null],
+        [-14, -28, [[-12, -28, -1.57, 'dig']], [[-10, -30], [-20, -24], [-30, -22]]],
+        [-14, 20, [[-12, 20, -1.57, 'dig']], [[-10, 22], [-18, 18], [-30, 15]]],
+        [-58, 16, [[-58, 18, 0.8, 'hammer'], [-56, 18, 0, 'hammer']], null],
+        [-20, -24, [[-19, -24, -0.8, 'hammer'], [-18, -22, -1.57, 'pull']], null],
       ],
     },
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
@@ -831,11 +1047,12 @@ function s01site() {
  *  the kohen's way to the work nor the minigame's own things. The hovala flag of a road is shown only where the transport works now.
  *  §11: the tables are SCREENS, not places — they have no address here. The main store (`stock:main`) is the quarry's yard, where the
  *  split blocks wait (stage 01 has no other store); the unloading area (`unload`) waits for the first supply contract (§13). */
+const OLD5 = (() => { try { return /[?&#]olam=old\b/.test(String(location.search) + String(location.hash)); } catch (e) { return false; } })();   // ── tzevet-5 ──
 const NIHUL_FLAGS = [
   // [station, x, z]  (from tools: the station + 8–10 amot toward the Mount's middle, checked against the roads and the walls)
   ['n:quarry', 59, -430], ['n:rock', -49, -342], ['e:rock', 222, -58], ['sw:rock', -194, 194],
-  ['road:n', -117, -293], ['road:bend', -233, -97], ['road:steep', -262, 249], ['road:e', 233, -97],
-  ['sw:wall', -291, 334], ['s:wall', 0, 388], ['e:wall', 265, 97],
+  ['road:n', -117, -293], ['road:bend', ...(OLD5 ? [-233, -97] : [-230, -92])], ['road:steep', -262, 249], ['road:e', 233, -97],
+  ['sw:wall', ...(OLD5 ? [-291, 334] : [-286, 332])], ['s:wall', 0, 388], ['e:wall', 265, 97],
   ['sw:fill', -247, 342], ['s:fill', 0, 362], ['e:fill', 238, 97],
 ];
 function nihul150() {
@@ -1260,10 +1477,10 @@ const S07 = {
     //  HaMoked from the north)
     open: [[[70.2, 103.2, 54.1], [4, 19, 0]], [[-52.8, 112.6, 2.3], [-81, 28, 70]], [[-125.9, 84.2, 73.9], [-139, 22, 66]], [[-127.9, 108.7, -124], [-160, 23, -70.5]]], openFov: 44,
     // (part 2) the Gazit's play view: from high over the north wall, down on the chol half (the roof is not on yet); its lens (degrees)
-    gazit: [[-81, 44, 59], [-81, 16, 75.5]], gazitFov: 40,
+    gazit: GOVA1 ? [[-81, 38, 54], [-81, 16.5, 74.5]] : [[-81, 44, 59], [-81, 16, 75.5]], gazitFov: 40,
     // (the rows: nearly overhead, the holy half's strip by the line in the frame where the mats wait; from so high a kneeling student
     //  covers only his own place, never the bench behind him)
-    gazitRows: [[-81, 50, 64], [-81, 16, 74.5]],
+    gazitRows: GOVA1 ? [[-81, 41, 54.5], [-81, 16.5, 73.6]] : [[-81, 50, 64], [-81, 16, 74.5]],
     // (part 2) the instruments chambers from inside, at the stand, looking east at the arch against the day (a wide lens: the room is 6
     // deep); Beit HaMoked's great vault from the hall west of ring 1, at the deck's height
     vaultN: [[1.4, 9.6, -20], [8, 10.2, -20]], vaultS: [[1.4, 9.6, 20], [8, 10.2, 20]], vaultFov: 64,
@@ -2273,10 +2490,10 @@ function sB() {
     },
     kiyor: { x: -63.5, z: 20, stand: { x: -57, z: 20 }, cam: { eye: [-41, 24, 31], aim: [-61, 19.5, 20] } },
     altar: { x: -38, z: -3.5, x0: -51.5, x1: -24.5, z0: -17, z1: 10 },
-    deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 25, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
+    deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 26.8, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
     maaracha: { x: -29.5, z: -3.5, stand: { x: -38, z: 12 }, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
     olah: {
-      gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)
+      gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)
       rings: { x: -41, z: -33.5, north: -17, cam: { eye: [-30, 26, -16], aim: [-41, 16, -33.5] } },
       salt: { x: -38, z: 34, cam: { eye: [-24, 27, 40], aim: [-38, 19.5, 34] } },
       pyre: { x: -29.5, z: -3.5, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
@@ -2308,7 +2525,7 @@ function sB2() {
     // half the kevesh down (z 26.5 … 42.5); the three stability stones on the way
     evarim: { x0: -46, x1: -30, zTop: 10.5, zFoot: 42.5, west: -42.5, start: { x: -38, z: 50 }, stones: [46, 40, 34, 28], cam: { eye: [-14, 30, 48], aim: [-40, 19, 34] }, src: 'תמיד ד, ג; עירובין י, יד' },
     // the cards: Nikanor's gate (the olah's), the court's places for the shelamim, the bowls' table, the pyre; the mincha's table
-    card: { gate: { x: -12, z: 0 }, cam: { eye: [-24, 21.5, 9], aim: [-11, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
+    card: { gate: { x: -12, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
     // the chambers (rank 2): their doors in the court (המחשה) — the wood chamber in the women's court's NE corner (Middot 2:5),
     // the lambs' chamber of Beit HaMoked (Middot 1:6) at its door, the vessels' chamber by the north passage
     etzim: { x: 118, z: -44, floor: 6, cam: { eye: [128, 20, -30], aim: [116, 7, -44] }, src: 'מידות ב, ה; תענית ד, ה' },
@@ -2349,7 +2566,7 @@ function sB3() {
     // the chambers of rank 3 (their work at the door in the court, [מח]): the seals, the dresser, Beit Avtinas
     chotamot: { x: -70, z: 62, cam: { eye: [-57, 26, 49], aim: [-70, 17, 62] },   // (the probe: the eye stood outside the court's wall)
       src: 'שקלים ה, א; ה, ג–ד' },
-    malbish: { x: -70, z: 44, cam: { eye: [-56, 26, 32], aim: [-70, 17.5, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
+    malbish: { x: -70, z: 44, cam: { eye: [-58, 24, 40], aim: [-70, 17.8, 44] }, src: 'שקלים ה, א; תמיד ה, ג' },   // (the probe: at (5, −12) it stood in the Ulam's porch; moved to the court's west, by the seals' chamber)
     avtinas: { x: -38, z: 71, y: 50, door: { x: -38, z: 62 }, cam: { eye: [-29, 26, 48], aim: [-38, 17, 62] }, src: 'שקלים ה, א; יומא א, ה; כריתות ו, א–ב' },
     // layer 3, the wood caravan: the map round Jerusalem (the camera high over the Mount); the map's grid on the screen
     shayara: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, src: 'תענית ד, ה' },
@@ -2379,10 +2596,10 @@ function sB5() {
       out: { eye: [-60, 60, 34], aim: [-110, 40, 0] }, withdraw: { x: -70, z: 0 }, src: 'תמיד ו, ב–ג' },
     // station 21: the Ulam's steps (x −76 at the top … −55 at the foot); the five stand south of their brothers; the people east of the steps
     birkat: { steps: { x0: ST.x0, x1: ST.x1, z0: -12, z1: 12, top: HF, foot: FL }, row: [-6, -3, 0, 3, 6].map((z) => ({ x: -74.5, z })), people: { x: -40, z: 0 },
-      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
+      cam: { eye: [-36, FL + 3, 2], aim: [-74, HF + 2.4, 0] }, near: { eye: [-60.5, HF + 3.4, 1.2], aim: [-74.5, HF + 2.3, 0] }, sun: { eye: [-30, 60, 40], aim: [-70, 20, 0] }, src: 'תמיד ז, ב' },
     // station 24: the menorah in the evening (places.js MENORAH, MENORAH_STONE); the way out to the outer altar for level C
     menorah: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: -122.8, z: MN.z }, stand: { x: -121.6, z: MN.z - 1.5 }, altar: { x: -38, z: -3.5, y: 25 }, door: { x: -95, z: 0 },
-      cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },
+      cam: { eye: [MN.x + 3.4, HF + 4.2, MN.z - 2.8], aim: [MN.x, HF + MN.h - 0.2, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, night: { eye: [80, 160, 160], aim: [-80, 30, 0] }, src: 'תמיד ג, ט; ו, א' },
     // the cards of rank 5: the Nazirites' chamber (SE of the women's court) and its cauldron, the lepers' chamber (NE) and Nikanor's gate,
     // the altar's yesod (none under the SE horn, Middot 3:1)
     card5: { nezirim: { x: 122, z: 48.5, pot: { x: 119, z: 46 } }, metzoraim: { x: 25, z: -48.5 }, nikanor: { x: -6, z: 0 }, yesodSE: { x: -24.5, z: 10 }, yesodW: { x: -51.5, z: -3.5 }, sovev: 23,
@@ -2390,7 +2607,7 @@ function sB5() {
     // the chambers of rank 5: the curtain mended in place, at the Heichal's west end [מח: the spot]; the crier on the duchan's step
     parochet: { x: -136.5, z: 0, y: HF, cam: { eye: [-131, HF + 4, 3], aim: [-137.5, HF + 4, 0] }, src: 'שקלים ה, א; ח, ה; יומא עא, ב' },
     karoz: { at: { x: -10, z: 0, y: FL + 1.5 }, kohanim: { x: -38, z: 20 }, leviim: { x: -8.5, z: -18 }, israel: { x: -2, z: 14 },
-      cam: { eye: [26, 54, 46], aim: [-30, 16, 0] }, src: 'שקלים ה, א; יומא כ, ב; תמיד ג, ח' },
+      cam: { eye: [-32, 27, 12], aim: [-8, 17.5, 0] }, src: 'שקלים ה, א; יומא כ, ב; תמיד ג, ח' },
     // layer 3: the roads and graves, the flock to the sheep gate (the map round Jerusalem, as the water works)
     map: { cam: { eye: [420, 900, 700], aim: [0, 0, 0] }, sheepGate: { x: 60, z: -150 }, src: 'שקלים א, א; מועד קטן א, ב; מעשר שני ה, א; נחמיה ג, א' },
     // the rank-up ceremony "מצטיין המשמרת": the lot stops on him in the Gazit, then the five new stations
@@ -2410,7 +2627,7 @@ function sB4() {
     // station 11: the golden altar, a cubit square and two high (places.js GOLD_ALTAR)
     zahav: { x: GA.x, z: GA.z, y: HF + GA.h, w: GA.w, stand: { x: GA.x + 2.2, z: GA.z + 1.6 }, cam: { eye: [GA.x + 2.4, HF + 4.2, GA.z + 1.6], aim: [GA.x, HF + GA.h, GA.z] }, src: 'תמיד ג, ט; ו, א' },
     // station 12: the menorah and the stone of three steps before it (places.js MENORAH, MENORAH_STONE); the lamps run east–west (Rashi Shabbat 22b)
-    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
+    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
     shulchan: { x: SH.x, z: SH.z },
     // station 17: the second pyre on the altar's top, the pour at the kevesh's foot, the amah south of it
     machta: { pyre: { x: -49.5, z: 6.5 }, pour: { x: -38, z: 14 }, amah: { x: -54.6, z: 12 }, stand: { x: -36, z: 17 }, cam: { eye: [-33, FL + 7, 21], aim: [-39, FL + 0.6, 13] }, src: 'תמיד ה, ה; יומא ד, ד' },
@@ -2447,9 +2664,9 @@ function sB6() {
     luach: { x: -158.5, z: -64.5, y: FL, cam: { eye: [-151, FL + 4.5, -58], aim: [-158.5, FL + 2.2, -64.5] } },
     // Shabbat: the table in the Heichal (north side), the two tables in the Ulam (marble for the new, gold for the old: Menachot 11:7)
     panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
-      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
+      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, near: { eye: [SH.x + 5.8, HF + 4.6, SH.z + 0.3], aim: [SH.x, HF + 1.9, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
     // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
-    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, src: 'סוכה ה, ז–ח' },
+    chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, near: { eye: [-78.6, HF + 6, 7.4], aim: [-89.5, HF + 1.6, 7] }, src: 'סוכה ה, ז–ח' },
     // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
     musafs: { laneA: { x: -42, z: -33.5 }, laneB: { x: -38, z: 30 }, ne: { x: -24.5, z: -17 }, top: { x: -38, z: -3.5 }, duchan: { x: -8.5, z: 0 },
       cam: { eye: [-6, 44, 40], aim: [-38, 20, 0] }, src: 'במדבר כח, ט–י; ראש השנה לא, א' },
@@ -2459,7 +2676,7 @@ function sB6() {
     par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
     // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court
     kitot: { rows: [{ x: -44, z0: -30, z1: -20 }, { x: -32, z0: -30, z1: -20 }], yesod: { x: -38, z: -19.5 }, gate: { x: 3, z: 0 },
-      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, src: 'פסחים ה, ה–י' },
+      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, near: { eye: [-30.6, 20.8, -33.4], aim: [-38, 17.9, -26.3] }, src: 'פסחים ה, ה–י' },
     // Sukkot: the Water Gate (the court's south side), the cups on the SW corner (the world's own, stage 09)
     sefalim: { gate: { x: B160_GATES.mayim.x, z: B160_GATES.mayim.z }, cups: { x: -49.1, z: 9.3, y: TOP }, cam: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, walk: { eye: [-40, 40, 110], aim: [-50, 16, 60] }, src: 'סוכה ד, ט' },
     // Chanukah: the oil chamber of the women's court (stage 05's), the menorah, the defiled stones' chamber in בית המוקד (NE room: Middot 1:6)
@@ -2552,7 +2769,7 @@ function sB8() {
 // round them; the main street is the middle path (x −264 … −260). Plot 1 (the west column's southern, nearest the gate) is always the
 // player's own until there is a server. The ground's height is NEVER stored here: the camp reads it from the world at run time. המחשה.
 function camp() {
-  const P = 28, W = 4, X0 = -296, X1 = -228, Z0 = -476, Z1 = -312, CX = -262, CZ = -394;
+  const P = 28, W = 4, MV = OLD5 ? 0 : 30, X0 = -296 + MV, X1 = -228 + MV, Z0 = -476 + MV, Z1 = -312 + MV, CX = -262 + MV, CZ = -394 + MV;   // ── tzevet-5 ── (30 east and south: it stood in the columns of the porticoes; ?olam=old)
   const colX = { w: X0 + W + P / 2, e: X1 - W - P / 2 };   // −278, −246
   const plotZ = (k) => Z1 - W - P / 2 - (k - 1) * (P + W);   // k 1 … 5 from the south: −330, −362, −394, −426, −458
   const plots = {};
@@ -2565,9 +2782,9 @@ function camp() {
     src: 'קדמוניות טו, יא, ב (אומנים ועגלות; המחנה עצמו המחשה)',
     centre: { x: CX, z: CZ }, box: { x0: X0, x1: X1, z0: Z0, z1: Z1 }, plot: P, path: W,
     street: { x0: CX - 2, x1: CX + 2, z0: Z0, z1: Z1 },
-    gate: { x: CX, z: -314 },
-    unload: { x: CX, z: -307, x0: -266, x1: -258, z0: -310, z1: -304 },
-    road: { from: { x: CX, z: -314 }, to: { x: -120, z: -300 } },   // (to: BOOK.s01's road:n, the quarry road)
+    gate: { x: CX, z: -314 + MV },
+    unload: { x: CX, z: -307 + MV, x0: CX - 4, x1: CX + 4, z0: -310 + MV, z1: -304 + MV },
+    road: { from: { x: CX, z: -314 + MV }, to: { x: -120, z: -300 + (MV ? 15 : 0) } },   // (to: BOOK.s01's road:n, the quarry road)
     plots,
     tiers: { a: { area: 12, h: 6 }, b: { area: 20, h: 8 }, c: { area: 28, h: 10 } },
   };

@@ -1,0 +1,219 @@
+{
+  "row": "b158:b164=kelim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:155 | code:src/game/h158/m-lishkot.js:92-96" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:151 | still:phone/05-play-early.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:122 | code:src/game/h158/m-lishkot.js:124" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:93 | code:src/game/h158/act-lishkot.js:155" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "guess" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:152-167" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:165 | code:src/game/h158/act-lishkot.js:168 | code:src/game/h139/act3d.js:75" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:124 | code:src/game/h139/act3d.js:75" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "guess" },
+        { "test_he": "אין מצב שמשתנה בשקט (טעות, הנחה)", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:165 | code:src/game/h158/act-lishkot.js:155" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:170 | still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (עץ, מתכת, זהב)", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:149 | still:pc/08-play-mid.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:149 | code:src/game/h158/m-lishkot.js:90" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/08-edge-rapid-taps.jpg" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:182 | still:pc/07-play-early.jpg" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:93-95" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:151" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:93" },
+        { "test_he": "רמות נבדלות למראה (צילום)", "result": "unknown", "evidence": "measure:levels[*].skipped=row time budget" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:155" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:165" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:165" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:93 | code:src/game/h158/world158.js:24" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:129" },
+        { "test_he": "החוויה משתנה בין ביקורים", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:94-95 | code:src/game/h158/kit158.js:8" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכלים הם אימוג׳י מצויר על מסך שקוף, לא חפצים תלת־ממדיים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:170" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:90" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/08-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "הילד מסדר מדבקות של טלפון (🏺 🔪 🥣) מעל קופסאות. אין כלי כסף או זהב שאפשר להרים ולראות. זה נראה כמו טיוטה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h158/kit158.js:26",
+      "fix_he": "להחליף לכלים תלת־ממדיים מתכתיים (יש כבר kliMesh ב-src/game/dmuyot/kelim.js:49), מונחים על העמדה ונישאים ביד בזמן גרירה.",
+      "retest_he": "צילום טלפון של שלב 2: כל כלי מזוהה לפי צללית וחומר בלי אייקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העמדות הן קופסאות חומות חשופות בלי חומר",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:149" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "14 קוביות זהות במסדרון. אין מדף, אין שולחן, אין לשכה. קשה להבין שזה מחסן כלים במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js (A.box)",
+      "fix_he": "מדפי עץ או שולחנות שיש עם מדרגות, וקיר הלשכה מאחור; להבדיל שורה קדמית ואחורית בגובה ובצורה, לא רק בגוון.",
+      "retest_he": "צילום מחשב וטלפון של שלב 1: העמדות נראות כרהיט ולא כקופסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הסידור הוא 12–20 הקשות זהות בלי החלטה אמיתית",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:155" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:93" }
+      ],
+      "child_impact_he": "כל הקשה על עמדה פנויה מניחה את הכלי הבא. אין טעות ואין משמעות עד שלב 2. הילד מקיש 12 פעמים ומשתעמם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות את בקשות הממונה (או חלקן) כבר בזמן הסידור, או לתת כלל מיון (כלי זהב לחוד, כלים לכל תחנה), כך שהסידור הוא החלטה. לקצר את הסידור לגרירה של הכלי עצמו.",
+      "retest_he": "קריאת קוד: יש מצב סידור שנותן פחות נקודות בשלב 2 ושהילד יכול לצפות מראש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הבקשות לא ידועות בזמן הסידור: ההצלחה בשלב 2 תלויה במזל או בטריק אחד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:95" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:171" }
+      ],
+      "child_impact_he": "ילד שלא גילה ש'אחד מכל סוג מקדימה' מקבל פחות נקודות בלי להבין למה. ילד שגילה מנצח תמיד, בכל רמה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחשוף את רשימת הבקשות בתחילת הסידור, או להגדיל את מספר הבקשות ולצמצם את השורה הקדמית כך שצריך לתכנן.",
+      "retest_he": "ניתוח: בכל רמה אין אסטרטגיה קבועה אחת שנותנת 120.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על כלי לא נכון לא עולה כלום: אפשר לנחש עד שפוגעים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:122" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:124" }
+      ],
+      "child_impact_he": "הניקוד סופר רק הזזות, לא טעויות. ילד שמקיש על כל עמדה עד שמצליח מקבל 'מדויק!' ואת כל הנקודות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טעות בבחירה מורידה את דרגת הבקשה (40 → 20) כמו הזזה.",
+      "retest_he": "בדיקת מודל: הקשה שגויה ואז נכונה נותנת פחות מ-40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 2 ו-3 רק מוסיפות כלים; אין כלל חדש והעזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:93-95" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:151" },
+        { "type": "measure", "ref": "levels[0].skipped=row time budget" }
+      ],
+      "child_impact_he": "ברמה 3 עושים אותו דבר עם 20 כלים במקום 12. יותר הקשות, לא יותר חשיבה. השורה הקדמית גדלה יחד עם הכמות, אז זה אפילו לא קשה יותר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לכל רמה כלל חדש: רמה 2 שתי בקשות בבת אחת, רמה 3 כלי זהב וכסף נפרדים או מעבר שנחסם משני הצדדים; להסיר את הרמז הכתוב ברמה 3.",
+      "retest_he": "צילומי רמה 2 ו-3 וטבלת רמות בקוד עם כלל שונה בכל רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין ממונה ואין כוהן: 'הממונה מבקש' הוא תיבת טקסט",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:182" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:172" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "אף אחד לא מושיט יד ולא לוקח את הכלי. אין למי למסור, והלשכה ריקה מאנשים.",
+      "systemic": false, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13",
+      "fix_he": "דמות ממונה מהסט החדש שעומדת בקצה המעבר, מצביעה על הכלי המבוקש ומקבלת אותו לידיה.",
+      "retest_he": "צילום שלב 2 עם הממונה בפריים ואנימציית קבלה בקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אייקוני השורה האחורית נבלעים מתחת לשורת ההוראה ולמונה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-edge-rapid-taps.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:171" }
+      ],
+      "child_impact_he": "הכלים שהונחו מאחור (🏺, 🔪) מוסתרים בחלקם בטקסט. בשלב 2 קשה לראות איפה הכלי המבוקש.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להוריד את המצלמה או להזיז את שורת ההוראה והמונה כך שאזור העמדות פנוי.",
+      "retest_he": "צילום טלפון 800×360 עם כל 14 העמדות מלאות: אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות ושלב הסידור בלי תגובה מספקת",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:165" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:155" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:168" }
+      ],
+      "child_impact_he": "כלי לא נכון: רק טקסט קטן, בלי צליל. הנחת כלי: רק 'טוק' ואייקון שמופיע. הניצוצות בהצלחה יוצאים ממרכז הלשכה ולא מהכלי שנלקח.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "צליל טעות ונענוע של הכלי; קפיצה קטנה של הכלי כשהוא מונח; ניצוצות על העמדה שממנה נלקח.",
+      "retest_he": "קריאת קוד ורצף פריימים סביב לקיחה מוצלחת ושגויה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון החסימה (מה שמקדימה חוסם את מה שמאחור) עם סימון ⬅ ➡ על הכלי החוסם: מכניקה ברורה עם תוצאה (act-lishkot.js:157, :174).",
+    "worst": "שלב הסידור הוא 12–20 הקשות בלי החלטה, ושלב 2 פתיר תמיד בטריק אחד או בניחוש חופשי; הכלים הם אימוג׳י על קופסאות.",
+    "prototype": "הכול חזותית: קופסאות A.box חשופות, כלים כאימוג׳י, אין ממונה, והתוצאה בעולם היא 4 גלילים זהובים (world158.js:24).",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "שיהוי בין הקשה לצליל ולאייקון", "עוצמת הצלילים והאם thud נשמע כמתכת", "האם הניצוצות מכסים את העמדה", "כמה זמן לוקח שלב הסידור בפועל ברמה 3"]
+  },
+  "sources_flags": [
+    { "claim_he": "הציטוט בשורת ההליכה לא בלשון המשנה: במשנה תמיד ג, ד 'ומשם הוציאו' ולא 'והוציאו משם'", "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו; משנה תמיד ג, ד", "verified": false },
+    { "claim_he": "אייקוני הכלים מטעים: מגרפה כמטאטא 🧹, כוס זהב כגביע ניצחון 🏆, סכין מטבח 🔪, כף כקערת דגנים 🥣", "rule_or_source": "כלל 37 (מה שאין לו מקור מסומן המחשה); m-lishkot.js:90", "verified": false },
+    { "claim_he": "סידור הכלים במעבר שבו עמדה קדמית חוסמת אחורית הוא המצאה של המשחק ולא מסומן 'המחשה'", "rule_or_source": "כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של חסימה במעבר היא רעיון טוב, אבל שלב הסידור הוא הקשות בלי החלטה, ושלב 2 נפתר בטריק אחד או בניחוש בלי מחיר. הרמות רק מוסיפות כלים. חזותית זה אבטיפוס: קופסאות חשופות, כלים כאימוג׳י ואין ממונה. לא מאושר."
+}

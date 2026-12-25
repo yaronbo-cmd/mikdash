@@ -1,0 +1,481 @@
+{
+ "row": "s6:only=wicket",
+ "reviewer": "C",
+ "itemType": "skill",
+ "scores": {
+  "1": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי (קצב משותף של שתי ידיים) והתוצאה משתנה",
+     "result": "fail",
+     "evidence": "code:src/game/h128/model.js:705-735 מתקיים במגע; במחשב טבעת אחת בכל פעם (wicket.js:175) והמיומנות נעלמת"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "unknown",
+     "evidence": "still:phone/05-play-wicketN.jpg (שורת הוראה של 17 מילים); guess"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "pass",
+     "evidence": "code:src/game/h128/model.js:737 (40 בלי חסימה ארוכה, 20 עם חסימה, 10 עם שן עקומה)"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "pass",
+     "evidence": "code:src/game/h128/model.js:767-770 (ננעלו בנפרד: שניהם נפתחים רבע סיבוב)"
+    },
+    {
+     "test_he": "אין חזרות מיותרות",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.play.scriptLog (גרירות של 17° לסירוגין, 596/720 אחרי 146 ש')"
+    },
+    {
+     "test_he": "אין הצלחה בהמתנה או במזל",
+     "result": "fail",
+     "evidence": "code:src/game/h128/model.js:746-755 (במחשב ברמה 3 השומר מתאם בשבילך)"
+    }
+   ]
+  },
+  "2": {
+   "score": 6,
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית תוך 100ms",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.inputs[*].firstStateChange.dGameMs=78-250 (תזמון רובוט, 20Hz)"
+    },
+    {
+     "test_he": "אין נעילת קלט שהמכניקה לא מחייבת",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:181 (רק 1.3 ש' פתיחה)"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:159 (נקישה + quick: הבזק, מילה, רטט)"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "fail",
+     "evidence": "code:src/game/h128/wicket.js:158-159"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:165 (perfect: pts>=40)"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)"
+    }
+   ]
+  },
+  "3": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "לכל חפץ פעיל נפח ומראה תלת-ממדי אמין",
+     "result": "fail",
+     "evidence": "still:pc/11-end-budget.jpg (לוח קופסה, בריחים קופסאות, מסגרת שחורה שטוחה)"
+    },
+    {
+     "test_he": "חומרים נבדלים (נחושת מול אבן)",
+     "result": "pass",
+     "evidence": "still:pc/07-play-wicketN.jpg; code:src/game/h128/world.js:29-30"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h128/world.js:45 (h6dark MeshBasic), wicket.js:52-54 (קשתות צהובות MeshBasic)"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "pass",
+     "evidence": "still:phone/05-play-wicketN.jpg"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה",
+     "result": "fail",
+     "evidence": "code:src/game/h128/wicket.js:42,58 (אין דמויות ברמות 1-2; ברמה 3 בנאי נשען: :138)"
+    }
+   ]
+  },
+  "8": {
+   "score": 6,
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות",
+     "result": "pass",
+     "evidence": "code:src/game/h128/model.js:697-700 (לוח סגור, בריח יבש עם נדנוד, שני פשפשים בקצב שונה)"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:46 (הלוח מכסה את המנגנון מרמה 2)"
+    },
+    {
+     "test_he": "הרמות נבדלות במראה",
+     "result": "unknown",
+     "evidence": "measure:levels=[] (אין צילומי רמה 2 ו-3)"
+    },
+    {
+     "test_he": "אין קיר קושי, והקושי עולה",
+     "result": "fail",
+     "evidence": "code:src/game/h128/model.js:700,746-755 (במחשב רמה 3 קלה מרמה 1)"
+    }
+   ]
+  },
+  "11": {
+   "score": 7,
+   "tests": [
+    {
+     "test_he": "צליל ייחודי למגע/התקדמות",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:120 (tick כל 30°), :142 (טיק בגובה ובצד של כל פשפש)"
+    },
+    {
+     "test_he": "צליל להצלחה ולסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:150,159 (knock, gong)"
+    },
+    {
+     "test_he": "צליל נפרד ל'מושלם'",
+     "result": "fail",
+     "evidence": "code:src/game/h128/wicket.js:159 (אותו quick לנעילה טובה ומושלמת)"
+    },
+    {
+     "test_he": "צליל לטעות",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:115,117,119,124 (rattle, squeal, groan, crack)"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "pass",
+     "evidence": "code:src/game/h128/sound128.js (squeal/grind לולאה אחת עם setTarget; rattle כל 0.34 ש')"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "pass",
+     "evidence": "code:src/game/h128/sound128.js frame()/muted()"
+    }
+   ]
+  },
+  "14": {
+   "score": 6,
+   "tests": [
+    {
+     "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:646-700"
+    },
+    {
+     "test_he": "שיא אישי",
+     "result": "fail",
+     "evidence": "code:src/game/h128/model.js:888-896 (נשמרים כוכבים בלבד)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h128/wicket.js:155; world.js:399 (שן עקומה ופשפש נעול נשמרים ומצוירים)"
+    },
+    {
+     "test_he": "רואים שיפור",
+     "result": "unknown",
+     "evidence": "guess"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "בטלפון: שני אגודלים צריכים לסובב בעיגול טבעות בקוטר כ-45 פיקסלים שמרכזיהן רחוקים כ-73 פיקסלים זה מזה",
+   "dim": 1,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/05-play-wicketN.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/world.js:222-223 (טבעות ברדיוס 0.3 במרחק ±0.55)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:74-75"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[0].before.fov=43.48 (המצלמה מורמת ומתרחקת בנייד)"
+    }
+   ],
+   "child_impact_he": "שני האגודלים נפגשים ומסתירים זה את זה ואת הטבעות. הפעולה שהיא כל הכיף (סיבוב בשתי ידיים בקצב אחד) כמעט לא ניתנת לביצוע פיזית, והילד יחווה חסימות וחריקות שלא באשמתו.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "להגדיל את הפשפש בפריים (לפחות 30% מהרוחב) ולהרחיק את אזורי האחיזה: כל אגודל מסובב בעיגול גדול בחצי המסך שלו, והטבעת בעולם רק מראה את הסיבוב.",
+   "retest_he": "בטלפון 800×360: קוטר אזור הסיבוב של כל אגודל 120px ומעלה, ואין חפיפה בין שני האזורים; ילד אמיתי משלים רמה 1 בלי יותר משתי חסימות.",
+   "needs_live": true
+  },
+  {
+   "title_he": "במחשב רמה 1 ו-2 הן מטלה חוזרת: גוררים טבעת אחת כ-15° ואז את השנייה, עשרות פעמים",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.scriptLog: גרירות לסירוגין של כ-17°; אחרי 146 שניות a=596 מתוך 720, לא ננעל (timedOut=true)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.eventLog.inputCount=60"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:175 (במחשב: טבעת אחת בכל פעם)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/model.js:698-699 (tol 14°/10°, END 720°)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/11-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "במחשב אין כאן מיומנות של קצב משותף, רק לזכור להחליף טבעת לפני החריקה. כ-80 גרירות זהות ושלוש דקות לפשפש אחד, וברמה 2 (סובלנות 10°) עוד יותר.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h113/acts.js:17 (MOUSE: חלופת עכבר למכניקות של שני אגודלים)",
+   "fix_he": "במחשב לתת לשתי הטבעות שתי ידיים אמיתיות (עכבר לטבעת אחת ומקשים או כפתור ימני לשנייה), או לקצר את המסלול ולהפוך את המכניקה במחשב לשמירת קצב מול השומר.",
+   "retest_he": "במחשב: רמה 1 נגמרת בתוך דקה בקצב סביר, ויש בה החלטה מעבר להחלפת טבעת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב רמה 3 קלה מרמה 1: השומר מסובב את הפשפש השני בשבילך",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h128/model.js:746-755 (השומר עוקב עד 240°/ש')"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/model.js:700 (TOG_MOUSE 1.2 ש' לעומת 0.3 במגע)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:172"
+    }
+   ],
+   "child_impact_he": "השיא של התחנה, שני פשפשים בקצבים שונים, הופך במחשב ל'לסובב לאט טבעת אחת'. כל קצב מתחת לכ-160° לשנייה ננעל יחד. אין תחושת שיא.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "במחשב לתת לילד לשלוט בשני הפשפשים (שתי ידיים או מעבר ביניהם), או לפחות לצמצם את חלון הזמן ולהוסיף לשומר קצב משלו שצריך להתאים אליו.",
+   "retest_he": "בטבלת הרמות: במחשב רמה 3 דורשת יותר דיוק מרמה 2 (נמדד בזמן ובכמות ניסיונות של בוט).",
+   "needs_live": false
+  },
+  {
+   "title_he": "'מושלם' לא נבדל מ'טוב': אותה חגיגה לנעילה נקייה ולנעילה עם חסימות, וחותמת 'מושלם' ברמה 3 גם אחרי כמה ניסיונות",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:159 (X.quick בכל נעילה בלי נזק, גם ב-20 נקודות)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:158 (X.perfect בכל נעילה יחד, בלי תנאי first)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/model.js:737,773"
+    }
+   ],
+   "child_impact_he": "ילד שנתקע וחרק כל הדרך מקבל את אותה מילה וזהב כמו מי שסובב חלק. ברמה 3 הוא מקבל חותמת, תרועה וזיקוקים גם בניסיון החמישי, ואז הסיכום אומר לו שזה לא היה מושלם.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": "src/game/h109/director.js:850-903 (quick), :937 (perfect)",
+   "fix_he": "לקרוא ל-quick/perfect רק כש-boltPts=40 או pairPts=40; לנעילה רגילה נקישה ו'ננעל' בלי זהב.",
+   "retest_he": "נעילה עם חסימה של יותר מחצי שנייה לא מציגה זהב ולא 'מושלם'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "המנגנון לא נקרא בעין: גלגל שיניים שצף בין שני מוטות חלקים, בלי שיני בריח ובלי מגע ביניהם",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/11-end-budget.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-wicketN.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/world.js:211-219 (בריחים = box, גלגל = Cylinder 12 צלעות עם קופסאות)"
+    },
+    {
+     "type": "code",
+     "ref": "docs/specs/shlav-06-he.md:92 (רמה 1: 'לומדים את המנגנון בעיניים')"
+    }
+   ],
+   "child_impact_he": "רמה 1 אמורה ללמד בעיניים למה צריך לסובב יחד, אבל אין שיניים שנפגשות ואין רואים מה נתקע. חוסר קצב מוצג רק ברעד של הטבעת. הילד לא מבין את הסיבה לחסימה.",
+   "systemic": false,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "לבנות פס שיניים (מסרק) על כל בריח שמשתלב בגלגל, ולהראות שן מול שן כשהטבעות לא בקצב (שן נתקעת על שן).",
+   "retest_he": "בצילום של רמה 1 באמצע חסימה רואים שן נתקעת בשן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הפשפש נראה כמו אבטיפוס: לוח קופסה אחד בצבע חרדל עם פסים כהים ומסגרת שחורה בלי תאורה",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/11-end-budget.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-wicketN.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/world.js:206-208 (box), :45 (h6dark = MeshBasicMaterial)"
+    }
+   ],
+   "child_impact_he": "דלת הנחושת של שער ניקנור, החפץ שהשחקן מתעסק בו כל הזמן, נראית כמו לוח עץ צבוע. המסגרת השחורה נראית כמו קו מתאר שטוח.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "shared.md §8: כל החפצים במשחקונים פרוצדורליים (box/cylinder)",
+   "fix_he": "דלת נחושת עם מסמרות, לוחות מוקצעים, בלאי וכתמים, משקוף אבן אמיתי במקום מסגרת שחורה; חומר מתכת עם מפת חספוס.",
+   "retest_he": "במבט מקרוב במחשב: הדלת מזוהה כנחושת, ואין משטח אחיד בצבע אחד על יותר מ-30% מהדלת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמות 1 ו-2 אין שום דמות ליד העבודה; הכהן מוסתר",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:42 (X.kohen(false))"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:58 (בנאים רק ברמה 3)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-wicketN.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-wicketN.jpg"
+    }
+   ],
+   "child_impact_he": "הילד מסובב טבעות על דלת בחלל ריק. אין אף אחד שמחזיק, מאיר או מחכה לנעילה, בניגוד לכלל 'הדמויות בצד בונות'.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "shared.md §8: שלבים 5 ו-6 לא בונים דמויות משלהם",
+   "fix_he": "להעמיד ליד הפשפש בנאי בתנוחת עבודה (מחזיק את הכנף, משמן את הבריח היבש ברמה 2) עם אנימציית עבודה.",
+   "retest_he": "בכל צילום של רמה 1 ו-2 רואים לפחות דמות אחת שעובדת ליד הפשפש.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמה 3 קשתות רמז צהובות ובריחים זוהרים בעולם (MeshBasic) במקום סימון אתר",
+   "dim": 3,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:49-55"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/world.js:211"
+    }
+   ],
+   "child_impact_he": "זה עוזר לראות טבעת קטנה בפריים רחוק, אבל נראה כמו ממשק מודבק על העולם. לפי הקוד זו בקשה של בעל המשחק (15.11), ולכן רק ליטוש.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להשאיר את הרמז אבל בשפה של העולם: חריטה זוהרת עדינה על הנחושת או קו סיד, ולהעלים אותו אחרי שהתחילו נכון.",
+   "retest_he": "צילום של רמה 3 (חסר כרגע בראיות).",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין סיבה פנימית לחזור לפשפש: אין שיא אישי, ואחרי רמה 3 נגמר",
+   "dim": 14,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:646-700 (ביקורים חוזרים ועליית רמה, משותף)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/model.js:847 (משימה שבוצעה לא נפתחת עד סוף השלב)"
+    }
+   ],
+   "child_impact_he": "הילד חוזר רק כדי לעלות רמה בביקור. אין 'נעלתי בפחות חסימות מבפעם הקודמת', ואחרי רמה 3 אין כלום חדש.",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/h109/director.js:646",
+   "fix_he": "לשמור שיא (מספר חסימות או זמן לנעילה יחד) ולהציג אותו בתחנה.",
+   "retest_he": "בכניסה שנייה רואים את השיא הקודם וגם אם הוא נשבר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "השערה: במחשב גרירה ארוכה אחרי החסימה מעקמת שן בתוך 0.8 שנייה",
+   "dim": 10,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h128/model.js:702,728 (BREAK 0.8)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h128/wicket.js:106-108"
+    },
+    {
+     "type": "guess",
+     "ref": "ילד גורר קשת גדולה ולא עוצר מיד בחריקה"
+    }
+   ],
+   "child_impact_he": "יש רעד, חריקה ורטט, אבל ילד שגורר בתנועה רחבה יאבד נקודות ושן לפני שהבין מה קרה.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "ברמה 1 להאריך את סף העיקום או לעצור את הגרירה הראשונה עם הסבר.",
+   "retest_he": "בבדיקה חיה: כמה ילדים מעקמים שן בניסיון הראשון ברמה 1 במחשב.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון המכני טוב: שתי ידיים בקצב אחד, טבעת מובילה רועדת וחורקת, שן מתעקמת אם דוחפים, ובריח יבש שצריך לנדנד. גם השמע עשיר (טיק לכל פשפש בגובה ובצד שלו).",
+  "worst": "הביצוע שובר את הרעיון: בטלפון הטבעות זעירות וצמודות מדי לשני אגודלים, ובמחשב המכניקה הופכת לעשרות גרירות לסירוגין, וברמה 3 השומר עושה את העבודה.",
+  "prototype": "הדלת (לוח קופסה בצבע חרדל עם מסגרת שחורה), בריחים חלקים בלי שיניים וגלגל שיניים שלא נוגע בהם, ואין דמויות ברמות 1-2.",
+  "needs_live": [
+   "האם שני אגודלים מצליחים לסובב טבעות כאלה בטלפון אמיתי",
+   "כמה זמן לוקחת רמה 1 לילד במחשב ובטלפון",
+   "האם החריקה והרעד מורגשים מספיק כדי ללמד קצב",
+   "עוצמת הצלילים והאם הטיקים מבדילים בין הפשפשים ברמה 3",
+   "האם ילד ירצה לחזור"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "מכניקה מעניינת על הנייר (סיבוב שתי טבעות בקצב אחד), עם שמע ותגובות טעות טובים. אבל בטלפון אזור האחיזה קטן מדי לשני אגודלים, במחשב היא הופכת לגרירה חוזרת והשיא של רמה 3 נעלם, והחפץ עצמו נראה כמו אבטיפוס בלי דמויות. לא מאושר."
+}

@@ -11,6 +11,7 @@
  *  · THE END (§3.5): the closing stone; a gold wave runs round the four sides, the full screen, the camera draws back over the whole ring
  *    (Dorfromantik's closed loop). */
 import { PLAN, TITLES, createH146, SIDES, SIDE_NAME, STRETCHES, segOf } from './site2.js';
+import { sgiraFollows } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
 import { MENOF_ACT } from './act-menof.js';
 import { ZIZIM_ACT } from './act-zizim.js';
 import { MASHKOF_ACT } from './act-mashkof.js';
@@ -101,6 +102,7 @@ export function makePack02N(env = {}) {
     id: 'wall', key: 'h146', name: 'חומת העזרה', PLAN, ACTS, icon: '🧱',
     create: (save) => createH146(save),
     count: (M) => M.count(),
+    noSum: (m, M) => sgiraFollows(m, M),   // ── bitul 0–2 ── (the lintel and the closing stone are one work: after the last gate, straight on) ── /bitul ──
     freeFilms: true,
     workLinks: true,
     workSeed(M) { M.st.intro = 1; },

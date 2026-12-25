@@ -1,0 +1,241 @@
+{
+  "row": "b164:b164=aravot1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה: מקום הבסיס על היסוד ונקודת האחיזה, והסטטיקה מכריעה (גולש, צונח, זקוף, נח)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:282-288 (willow) + code:src/game/h164/act-moadim.js:397-400 (move)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-play-early.jpg — הוראה של 11 מילים על שני אגודלים ושני משתנים מופשטים, יד ✋ ונקודה לבנה בלי המחשה מה זה 'בסיס' ו'יסוד'" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:309-314,320 — כל עמידה תקינה שווה; הניקוד רק לפי מספר הטעויות (g3), פעם אחת בסוף שלב ההעמדה; ברמה 1 שני ענפים בלבד" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:311 — אחרי כישלון השלב נשאר 'stand' והענף חוזר ליד" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:325-330 — ההקפה: מחזיקים אגודל למעלה כ-5 שניות לסיבוב, בלי ניקוד ובלי החלטה, ובהושענא רבה 7 סיבובים; ועוד נעילה של כ-2.6 שניות בהתייצבות כל ענף (measure:profiles.pc.eventLog.vibrate 40310→42872)" },
+        { "test_he": "הצלחה לא במזל: חלון הדיוק בגודל שאצבע יכולה לבצע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:374 AM=min((H-200)/12.6,W/22) → בטלפון 12.7px לאמה; חלון האחיזה s∈[d-0.05,d+0.3] = 0.35 אמה ≈ 4.4px CSS (במחשב ≈19px)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "guess — אין בורסטים ואין קלט אמיתי ביומן (measure:profiles.pc.eventLog.inputCount=0); בנגיעה עצמה אין צליל או רטט (code:src/game/h164/act-moadim.js:393)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:316-322 — נעילה רק בזמן התנודה המרוסנת של הענף, שהיא חלק מהמכניקה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:403,420-423 — צליל settle, רטט, תנודת הענף" },
+        { "test_he": "'מושלם' נבדל מ'טוב' בכל צעד", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:285-288 — אין דרגות בתוך 'stands'; 'מדויק!' רק פעם אחת בסוף ההעמדה (code:src/game/h139/act3d.js:80)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h158/kit158.js (finishAct, r.perfect && stars>=3) דרך code:src/game/h160/kit160.js:52" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" },
+        { "test_he": "הכישלון נראה בחומר ולא רק בטקסט", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:449-452 — במצב stand מצויר תמיד הענף ביד; גלישה, צניחה וזקיפות לא מונפשות, רק שורת טקסט ורטט (on.slip/flop/upright :417-419)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:375-383,440-452 — הערבה היא קווים ירוקים (A.seg) ועיגולים (A.disc) על קנבס דו־ממדי; still:pc/09-end-budget.jpg" },
+        { "test_he": "הציור מתאים לעולם: המזבח והיסוד הם המזבח התלת־ממדי", "result": "fail", "evidence": "still:pc/09-end-budget.jpg, still:phone/07-end-budget.jpg — מלבן בז' שקוף ופס אפור (code:act-moadim.js:440-441) מצוירים מעל המזבח האמיתי ובמקום אחר ממנו: שני מזבחות על המסך" },
+        { "test_he": "אבן, עץ, מתכת ומים נבדלים; חומר מזוהה", "result": "fail", "evidence": "still:pc/09-end-budget.jpg — הקיר הוא צבע אחיד שקוף, הענף קו ירוק" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:452 ✋ אימוג'י כיד; :447 שיח 🌿 ×16 כהמון בהקפה; :436-437 🧒 ומלבנים כשער; :422 גליל חשוף A.cyl(0.12,11) כערבה שנשארת" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg — שלושה קווים ירוקים וכתם עלים; בלי ההוראה לא ברור שזו ערבה" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:452,436 — אין דמות כלל; אימוג'י ✋ ו-🧒 במקום כהן שזוקף ערבה; still:pc/07-play-early.jpg" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:279,291 — רמה 2 מוסיפה את השער והטיית הראש וענף 11.6; רמה 3 מוסיפה בחירה במוצא מול מוט המידה וארבעה ענפים באורכים שונים (10.8 מצר את החלון)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' — אין צילומים לרמות 2 ו-3" },
+        { "test_he": "הכלל החדש הוא מיומנות אמיתית ולא נעקף", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:302-305 — אין מחיר להטיה מוקדמת: מחזיקים את האגודל הימני למטה כל הדרך ועוברים את השער בלי תזמון. במוצא: טעות רק מורידה ניקוד, אפשר לנחש 1 מ-4 בחיסול" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:433,452-453 — אותה הוראה, אותה ✋ ואותה נקודה לבנה בקצה בכל הרמות" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:374 — בטלפון חלון אחיזה של כ-4.4px כבר ברמה 1 (חישוב מהקוד, ללא בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:390-396 — claim בשלב ההעמדה לא משמיע דבר" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:403,421 — settle; measure:profiles.pc.eventLog.sounds includes 'settle'" },
+        { "test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:403 — אותו settle לכל עמידה; good/gold רק בסוף השלב (code:src/game/h139/act3d.js:80)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:392,403 — crack לכל סוגי הכישלון, ו-crack גם לחיתוך הנכון במוצא, thud לחיתוך שגוי: אותו צליל להצלחה ולכישלון בין שלבים" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:425,430 — fanfare ביופי לך מזבח" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess — שכבת הסאונד המשותפת, דורש בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h164/plan164.js:28-33 (PLAN לכל סוג ברמות 1-3, st.lv)" },
+        { "test_he": "שיא אישי או הישג", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:26 FEATS.aravot='יופי לך מזבח'; לא נראה בצילום" },
+        { "test_he": "התוצאה נשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:422 הגליל נוסף ל-A.G ונמחק ב-dispose (code:src/game/h139/act3d.js:183); אין ערבות סביב המזבח ב-world162" },
+        { "test_he": "גיוון בביקור חוזר", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:290 — ביום השביעי שבע הקפות וחביטה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הערבה, קיר המזבח והיסוד מצוירים כקווים ומלבן דו־ממדי מעל המזבח התלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:375-383" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:440-452" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מזבח אבן אמיתי ולידו מלבן בז' שקוף עם מקלות ירוקים. נראה כמו שרטוט שנשכח על המסך, ולא ברור על איזה מזבח שמים את הערבה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:121-124 (A.text/A.disc/A.seg — ציור קנבס שכל משחקוני גל 8 משתמשים בו כמכניקה)",
+      "fix_he": "ערבה תלת־ממדית (מוט עם עלים, שמתכופף בשלד) שזוקפים על היסוד של המזבח האמיתי, עם המצלמה קרובה לצד המזבח. בלי שכבת ציור.",
+      "retest_he": "צילום טלפון ומחשב באמצע ההעמדה: אין מלבן או קו מצויר, הערבה עומדת על יסוד המזבח האמיתי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דמות: אימוג'י ✋ ו-🧒 במקום כהן, ושיחי 🌿 במקום ההמון בהקפה",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:452" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:436" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:447" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "אין אף אחד שזוקף את הערבה. ההקפה, הרגע החגיגי, היא טבעת אימוג'ים שמסתובבת על מלבן.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h164/act-moadim.js (כל חמשת המשחקונים בקובץ מציירים אימוג'ים כדמויות)",
+      "fix_he": "כהנים מהסט החדש שזוקפים ערבות בצדי המזבח, והמון אמיתי שמקיף את המזבח בעולם.",
+      "retest_he": "צילום ההעמדה וההקפה: דמויות תלת־ממדיות בתנוחת עבודה, אפס אימוג'ים בתוך הסצנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון חלון נקודת האחיזה הוא כ-4 פיקסלים: הצלחה כמעט במזל",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:374 (AM = min((H-200)/12.6, W/22) → 12.7px לאמה ב-800×360)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:285-286 (s חייב להיות בין d-0.05 ל-d+0.3 = 0.35 אמה)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:400 (תזוזת אצבע של 1px = 1/u אמה)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg (כל המזבח המצויר כ-110px גובה)" }
+      ],
+      "child_impact_he": "האגודל מכסה את היד ואת הנקודה הלבנה, והחלון קטן מרוחב האצבע. הילד ייכשל שוב ושוב ב'גולש' בלי להבין מה לשנות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סצנה גדולה יותר (הענף ממלא את גובה המסך), חלון סובלני ברמה 1 ומצטמצם ברמות הבאות, והענף מוצג מעל האצבע (LIFT).",
+      "retest_he": "בבדיקה חיה בטלפון: ילד בן 9 מעמיד ענף ראשון עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין דרגות דיוק: כל ערבה שעומדת שווה, 'מושלם' לא קיים לצעד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:285-288,309-314" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "אין סיבה לכוון לכפיפה של אמה בדיוק. אחרי שענף עמד, אין רגע זהב ואין 'מושלם!' על הענף; הניקוד מגיע פעם אחת בסוף.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/m-common.js:7 (ניקוד 40/20/10 לפי מספר טעויות בלבד)",
+      "fix_he": "דרגה לפי r: כפיפה קרובה לאמה = מהודר עם הבזק זהב ו'מושלם!' על הראש של הערבה, כשר, נכשל. ניקוד לכל ענף.",
+      "retest_he": "שני ענפים, אחד בדיוק ואחד בקצה החלון: שתי תגובות שונות באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכישלון לא נראה בחומר: הענף לא גולש ולא צונח, רק שורת טקסט",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:449-452 (במצב stand תמיד מצויר הענף ביד, D.last לא מצויר)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:416-419" }
+      ],
+      "child_impact_he": "הילד מרים את האצבע והענף פשוט נשאר ביד, ומעליו טקסט 'הבסיס החליק החוצה'. המשחק מבטיח סטטיקה אמיתית ולא מראה אותה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להנפיש כל תוצאה: בסיס שגולש על היסוד, ראש שנופל על המזבח, ענף שנשאר זקוף, ואז חזרה ליד.",
+      "retest_he": "רצף פריימים אחרי כל אחד מארבעת סוגי הכישלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההקפה היא החזקת אגודל בלי החלטה, ובהושענא רבה שבע פעמים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:325-330" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:407" }
+      ],
+      "child_impact_he": "כ-5 שניות לסיבוב של החזקת אצבע למעלה מול טבעת אימוג'ים, ועד כ-25 שניות ביום השביעי. זמן מת בשיא החג.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקצר להקפה אחת קצרה עם מצלמה רחבה כתגמול, או לתת בה פעולה עם תוצאה (קצב עם ההמון, אמירת 'אנא' בזמן).",
+      "retest_he": "מדידת משך ההקפה ביום 7 ומספר הקלטים שבה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכלל של רמה 2 נעקף: מחזיקים את הראש מוטה כל הדרך",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:302-305 (אין מחיר להטיה מחוץ לחלון השער)" }
+      ],
+      "child_impact_he": "ילד שמגלה את זה עובר את השער בלי מיומנות; רמה 2 לא קשה יותר מרמה 1.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הטיה מאטה את ההליכה או שהענף נוגע ברצפה/בהמון, כך שצריך להטות רק ליד המשקוף.",
+      "retest_he": "ריצת רובוט ברמה 2 עם הטיה מלאה מההתחלה: לא מסיימת בלי עונש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות ואין צילום של רמות 2 ו-3",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:433,452-453" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "גם ברמה 3 היד והנקודה הלבנה מראות בדיוק איפה לאחוז.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 2 להעלים את הנקודה בקצה, ברמה 3 גם את היד.",
+      "retest_he": "צילום אמצע ההעמדה בשלוש הרמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת צלילים דלה: אין צליל מגע, crack לכל כישלון וגם לחיתוך נכון",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:392,393,403" }
+      ],
+      "child_impact_he": "באוזן אי אפשר להבחין בין חיתוך נכון במוצא לבין ענף שנכשל.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל עלים במגע, צליל חיתוך ייחודי, צליל נפרד לכל סוג כישלון ולעמידה מהודרת.",
+      "retest_he": "יומן הצלילים בריצה מלאה ברמה 3: שם שונה לכל רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הערבות שזוקפים לא נשארות בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:422 (גליל חשוף בתוך A.G)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:183 (A.G מוסר ב-dispose)" }
+      ],
+      "child_impact_he": "אחרי ההקפה המזבח חוזר להיות ריק. אין תמונה של 'עשיתי את זה' כשיוצאים לזום.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h162/world162.js (אין שם פריטים של ערבות)",
+      "fix_he": "ערבות כפופות סביב המזבח נשארות בעולם לכל ימי החג.",
+      "retest_he": "אחרי הסיום: זום החוצה ורענון, הערבות על המזבח.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון המכניקה טוב ומקורי: שני משתנים אמיתיים (מקום הבסיס ונקודת האחיזה) וסטטיקה שמכריעה, עם תנודה מרוסנת לפני שהענף נח.",
+    "worst": "הכול מצויר כשרטוט דו־ממדי על המסך מעל מזבח תלת־ממדי, ובטלפון חלון הדיוק כ-4 פיקסלים: קשה להבין וקשה לבצע.",
+    "prototype": "ענף מקווים, מזבח כמלבן שקוף, יד ✋, ילד 🧒, המון של 🌿, וגליל חשוף כערבה שנשארת: כל הסצנה אבטיפוס.",
+    "needs_live": [
+      "האם ילד בן 9 מעמיד ענף בטלפון עד הניסיון השלישי",
+      "זמן התגובה לגרירה ותחושת הכפיפה",
+      "משך ההקפה ביום השביעי והאם היא משעממת",
+      "עוצמת הצלילים והשתקה",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "ברמה 3 ענף של 12.6 אמה נפסל כ'ארוך וכבד מדי לשאת'. לא מצאתי לכך מקור; לפי כלל 37 צריך מקור או סימון 'המחשה'.", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'", "verified": false },
+    { "claim_he": "החביטה ('חבטו ערבה אחת') משויכת לסדר המקדש עם ערבות המזבח; החביטה בגמרא (סוכה מד ע\"ב) היא בערבה שביד, ולא בערבות שזקפו במזבח. כדאי לבדוק את הלשון ברמב\"ם לולב ז, כב.", "rule_or_source": "klalim-he.md כלל 37; סוכה מד ע\"ב", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של זקיפת הערבה (מקום הבסיס ונקודת האחיזה וסטטיקה אמיתית) מעניינת, אבל היא מצוירת כשרטוט דו־ממדי על המסך, בלי דמות, ובטלפון חלון הדיוק כ-4 פיקסלים. אין דרגות דיוק ואין 'מושלם' לענף, הכישלון לא נראה בחומר, וההקפה היא החזקת אגודל. לא מאושר."
+}

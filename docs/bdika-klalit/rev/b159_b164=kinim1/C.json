@@ -1,0 +1,243 @@
+{
+  "row": "b159:b164=kinim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:137-140 (פינה = חצי מסך ימין/שמאל, גובה = מעל/מתחת לקו; אין דיוק, אין כוח, אין קצב)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שורה אחת, ציפור עם סרט אדום)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:190-205 (40 או 20 לפי 'טעה/לא טעה' בלבד; אין מדד איכות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:141 (טעות מחזירה את הציפור, אפשר לגרור שוב)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:126 (מליקה: 2.2 שניות בלי מגע); הזאה ומיצוי הם אותה גרירה בדיוק (act-cards3.js:138)" },
+        { "test_he": "אין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:186-193 (ברמה 2 כל הקשה על כל ציפור נכונה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות; אין מדידת קלט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:128-135 (רק שלב המליקה בלי מגע)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (juice craft:perfect + sound ui/perfect/good + vibrate [12,30,18])" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 (כל שלב נכון הוא gold ומקבל 'מדויק!'; אין דרגה מעבר ל'לא טעה')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "measure:profiles.pc.eventLog.feedback juice 'craft:perfect' בצעד ההקשה הראשון; still:pc/08-hit.jpg (גוון זהב על כל המסך אחרי הקשה אחת)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/09-burst-hit-1.jpg עד pc/15-burst-hit-6.jpg (הכיתוב 'המליקה מאחורי מסך הפשתן' על הציפורים לאורך 550ms+)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:166 (הציפורים הן אימוג'י 🐦/🕊 בטקסט 40px על קנבס שטוח); still:phone/05-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:149 (קיר המזבח הוא מלבן שקוף אפרפר על המסך, לא אבן)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:149,166,169 (אימוג'י ציפור, אימוג'י 🩸, מלבן במקום קיר)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-early.jpg (מזהים 'ציפור', אבל ציפור כחולה מצוירת ולא תור)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:125 (kohenMesh עומד ב-(-36,16), אין אנימציית מליקה); still:pc/07-play-early.jpg (אין כהן בפריים)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:162-170,186-193 (רמה 2: אין סרט וכל בחירה נכונה = פחות אתגר; רמה 3: מיון לפי סימן בעדשה, זה התוספת היחידה); שלבי הדם והסוף זהים בכל הרמות" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:145 (ההוראה בשלב הדם אומרת את התשובה המלאה בכל רמה)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:172-217 (אין טיימר, טעות רק מורידה ל-20)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:130 ('ui' בהקשה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:139 ('chime'); measure:profiles.pc.eventLog.sounds good" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds 'perfect'" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:134,139 ('thud' / 'crack')" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק בסוף מושלם; סיום לא מושלם לא נצפה)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds (ui+perfect+good באותה מילישנייה, 3 צלילים יחד)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:162-170 (הביקור משנה רק תור/יונה וסדר); code:src/game/h159/plan159.js:50 (יעד 'בלי עצירה' בלבד)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:190-215 (אין מדד דיוק או זמן; 'מושלם' = לא טעה, מושג כבר בפעם הראשונה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:120-171 (אין שום חפץ או סימן שנשאר במזבח אחרי הכרטיס)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הציפורים הן אימוג'י וקיר המזבח הוא מלבן שקוף על המסך",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:166 (A.text('🐦'/'🕊', px 40))" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:149 (הקיר: A.rr מלבן rgba(200,190,170,.25) וקו אדום)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2348 (swLow/seHigh, הקרנות האמיתיות של המזבח, לא בשימוש בשום מקום)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד גורר מדבקה כחולה של ציפור מצוירת אל מלבן שקוף. אין תור, אין יונה, אין אבן מזבח ואין קרן. זה נראה כמו אפליקציה ולא כמו עבודה במקדש.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס השכבה שכל כרטיסי שלב ב מציירים עליו אימוג'י ופאנלים)",
+      "fix_he": "ציפור תלת־ממדית (תור ובן יונה נבדלים בצבע ובגודל) ביד הכהן; הגרירה אל הקרן האמיתית של המזבח בעולם (swLow/seHigh), עם חוט הסיקרא על האבן.",
+      "retest_he": "צילום 800×360 בשלב הדם: הציפור והקרן הן גאומטריה בעולם, לא טקסט על הקנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה היא מיון בינארי עם התשובה כתובה בהוראה",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:137-140 (פינה = חצי מסך, גובה = מעל/מתחת לקו)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:145 (ההוראה אומרת בדיוק איפה כל ציפור)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:138 (הזאה ומיצוי נקבעים לבד לפי מספר הגרירות, אותה תנועה)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:142 (הסוף: חצי עליון/תחתון)" }
+      ],
+      "child_impact_he": "כל משחקון הוא 6 פעולות: הקשה אחת, 3 גרירות לרבע מסך, 2 גרירות למעלה/למטה. אין מה לשפר ואין מיומנות; ילד בן 12 גומר בחצי דקה ולא ירצה שוב.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h159/kit159.js:29 (stationAct: כל כרטיסי הגל בנויים כשלבי בחירה)",
+      "fix_he": "לתת לגוף משחק: הזאה = תנועת ניעור קצרה שמתיזה טיפות בגובה שנמדד, מיצוי = לחיצה ממושכת על הקיר; ניקוד לפי מרחק מהקו ומהקרן; להוריד את התשובה מההוראה מרמה 2.",
+      "retest_he": "בקוד: הניקוד תלוי במרחק/גובה מדוד ולא רק בנכון/לא נכון; הזאה ומיצוי הן מחוות שונות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 קלה מרמה 1, ושלבי הדם והסוף זהים בכל הרמות",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:169 (רמה 2: אף ציפור לא מסומנת)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:186-193 (בלי סימון כל הקשה נכונה)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:145 (אותה הוראה מלאה בשלב הדם בכל רמה)" },
+        { "type": "measure", "ref": "levels: רמה 2 ו-3 skipped 'row time budget' (אין צילום)" }
+      ],
+      "child_impact_he": "ברמה 2 אי אפשר לטעות בבחירה. רמה 3 מוסיפה רק מיון לפי סימן בעדשה. הקושי לא עולה במה שבאמת עושים, בקיר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: שתי ציפורים מבעלים שקרא שם לעולה בלי לומר (צריך לקרוא בכרטיס); רמה 3: גובה הקו משתנה, אין הוראה, ציפור פסולה שצריך להחזיר. ההוראה בשלב הדם נעלמת מרמה 2.",
+      "retest_he": "צילום של שלוש הרמות בשלב הדם; בקוד: טבלת רמות שמשנה את שלב הדם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המליקה, לב הכרטיס, קורית מחוץ למסך בלי שום פעולה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:125-126 (קופסה שטוחה 4×2.6 'מסך פשתן' ו-2.2 שניות המתנה)" },
+        { "type": "still", "ref": "phone/06-hit.jpg (שלב המליקה: אין מסך ואין כהן בפריים, רק כיתוב)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "החוק הגדול 'מליקה' מופיע רק כמילה. הילד לא רואה כהן, לא רואה ידיים, לא רואה מסך; פשוט מחכה.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "הכהן (דמות מהסט) בפריים עם אנימציית עבודה מאחורי מסך בד אמיתי, או מחווה של הילד (לחיצת אגודל) בלי פרטים גרפיים.",
+      "retest_he": "צילום בשלב המליקה: כהן ומסך נראים בפריים, והקוד מפעיל לו אנימציה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חגיגת 'מושלם' מלאה על הקשה סתמית, וכיתוב שמכסה את הציפורים",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback: juice 'craft:perfect' + 3 צלילים + 2 רטט אחרי ההקשה הראשונה" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (כל ניקוד 40 = gold = 'מדויק!' והבזק)" },
+        { "type": "still", "ref": "pc/09-burst-hit-1.jpg עד pc/15-burst-hit-6.jpg (הכיתוב על הציפורים)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:147 (הכיתוב נצייר במרכז, y=200, בדיוק בשורת הציפורים)" }
+      ],
+      "child_impact_he": "הקשה על הציפור עם הסרט מקבלת אותה חגיגה כמו עבודה קשה. החגיגה מאבדת ערך, והציפורים מוסתרות בזמן שצריך לראות מה קרה.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "gold רק על ביצוע מדויק שנמדד; בצעד בחירה טריוויאלי צליל קטן בלבד. להזיז את הכיתוב מעל הציפורים או לקצר ל-0.4 שנ'.",
+      "retest_he": "רצף פריימים בהקשה: אין גוון זהב מלא; הציפורים גלויות אחרי 0.5 שנ' משחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדם לא נראה על הקיר: רק אימוג'י 🩸 מעל הציפור",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:169 (🩸 חוזר על עצמו מעל הציפור)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:143 (bloodOn: רק רטט 10ms)" }
+      ],
+      "child_impact_he": "הילד מניח דם בקרן ולא רואה שום סימן במקום שבו שם אותו. אין תחושה שעשה משהו בעולם.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כתם/פס על אבן הקרן במקום הנגיעה (לפי ההחלטה על הצגת דם), שנשאר עד סוף הכרטיס; צליל שונה להזאה ולמיצוי.",
+      "retest_he": "צילום אחרי כל נגיעה בקיר: סימן בנקודת המגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: שום דבר לא נשאר ואין מה לשפר",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:162-170 (הביקור משנה רק תור/יונה וסדר)" },
+        { "type": "code", "ref": "src/game/h159/plan159.js:50 (יעד: 'שני החוקים בלי עצירה')" }
+      ],
+      "child_impact_he": "אחרי פעם אחת בלי טעות אין יעד חדש. הביקור הבא נראה אותו דבר.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h159/kit159.js:29",
+      "fix_he": "ניקוד דיוק עם שיא אישי, ותוצאה בעולם (סימני דם על הקרנות, קן נוסף בתור של הבעלים).",
+      "retest_he": "בקוד: שיא נשמר ומוצג; ביקור שני שונה במשימה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילים כלליים בלבד; הזאה ומיצוי באותו צליל",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:139 ('chime' לכל נגיעה נכונה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:30 (VOICE בלי kinim)" }
+      ],
+      "child_impact_he": "אין קול כנפיים, אין קול טפטוף; אותו צלצול כמו בכל כרטיס אחר.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "VOICE ל-kinim: משק כנפיים בהרמה, טפטוף להזאה, זרם קצר למיצוי.",
+      "retest_he": "יומן צלילים: שמות שונים להזאה ולמיצוי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פריים ריק: לוח אבן אפור, כתם עשן במרכז, הציפורים קטנות למעלה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (ציפורים כ-45px ברוחב 1600)" },
+        { "type": "still", "ref": "pc/14-play-mid.jpg" }
+      ],
+      "child_impact_he": "רוב המסך משטח ריק; הילד לא רואה מזבח, קרנות או כהן, ולא מבין איפה הוא.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "זווית מצלמה על פינת המזבח הדרומית עם שתי הקרנות והחוט, הציפור ביד הכהן בקדמת הפריים.",
+      "retest_he": "צילום פתיחה: שתי הקרנות וחוט הסיקרא נראים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון במודל נכון: חוק ברור ('חטאת למטה, עולה למעלה') ושלבים לפי סדר העבודה, והחזרה אחרי טעות מיידית ובלי עונש.",
+    "worst": "אין מיומנות: מיון לחצאי מסך עם התשובה כתובה בהוראה, על אימוג'י ומלבן שקוף.",
+    "prototype": "כל שכבת המשחק: ציפורים אימוג'י, קיר מצויר על הקנבס, 🩸 כסימן דם, קופסה כמסך פשתן, כהן מחוץ לפריים.",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "עוצמת הצלילים והאם שלושה צלילים יחד נשמעים כרעש", "שיהוי בין גרירה לתגובה במכשיר אמיתי", "רמות 2 ו-3 לא צולמו (תקציב זמן)", "שלב הדם והסוף לא צולמו כלל"]
+  },
+  "sources_flags": [
+    { "claim_he": "המליקה נעשית 'מאחורי מסך פשתן'. לא נמצא מקור בקוד לפרט הזה.", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'", "verified": false },
+    { "claim_he": "חטאת העוף בקרן מערבית־דרומית: הקוד מצטט קינים א,א וזבחים ו לגבי למטה/למעלה, אבל לא מקור לפינה של החטאת.", "rule_or_source": "src/game/h159/m-cards3.js:22 (מצטט 'קינים א:א', 'זבחים ו:ד–ה', 'מדות ג:א')", "verified": false },
+    { "claim_he": "הדם מוצג כאימוג'י 🩸; צריך לבדוק מול ההחלטה איך מוצג דם.", "rule_or_source": "פרוטוקול סעיף ד: 'דם מוצג כפי שהוחלט'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס קינים הוא רצף של בחירות בינאריות (חצי מסך, מעל/מתחת לקו) שהתשובה להן כתובה בהוראה, בלי מיומנות ובלי מדד דיוק. החפצים הם אימוג'י וקיר מצויר על הקנבס, והמליקה קורית מחוץ לפריים. רמה 2 קלה מרמה 1, ואין סיבה לחזור."
+}

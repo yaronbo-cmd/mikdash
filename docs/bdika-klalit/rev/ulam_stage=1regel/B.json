@@ -1,0 +1,222 @@
+{
+  "row": "ulam:stage=1regel",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה בעכבר מחליפה נתיב, קופצת ומתגלגלת", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:222-236 (pointerdown/move על כל השכבה, swipeTracker 28px) ; code:src/game/ulam/regel/model.js:362-386" },
+        { "test_he": "לחיצה ימנית או אמצעית לא עושה פעולה לא צפויה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:222-229 (אין בדיקת e.button: גם כפתור ימני ואמצעי מזיזים את הרץ) ; code:src/game/h109/director.js:338 (תפריט הדפדפן נחסם רק כשמשחקון בעולם פעיל, לא במשחק האולם)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:233-243 (אין מאזין wheel בכלל)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:222-243 (אין מבט סביב ואין contextmenu preventDefault)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:241-243 (חצים, WASD, רווח; e.repeat מסונן)" },
+        { "test_he": "המקלדת מוסברת לשחקן במחשב", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:639 ('החליקו באצבע') ; code:src/game/ulam/regel/view.js:644 ('גע כדי לרוץ') ; code:src/game/ulam/regel/view.js:26-35 (כרטיסי חדש: 'החליקו למטה')" },
+        { "test_he": "מקלדת גם להשהיה, 'שוב' ויציאה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:241-242 (אין Escape/P/Enter) ; still:pc/10-miss-2s.jpg (רק כפתורים לעכבר)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (HUD טוב) אבל code:src/game/ulam/regel/view.js:639,644 (הוראות מגע בלבד במחשב)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:98-118,262-263 (layout מחדש על resize, U עד 1.6)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:233-243 (אין wheel ואין צביטה) ; code:docs/bdika-klalit/shared.md:44-45 (ulam בלי מצלמה)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "na", "evidence": "code:src/game/ulam/regel/view.js:119-124 (מצלמה קבועה בהטלה דו־ממדית, אין זום או סיבוב)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הרץ והנתיבים ברורים; נתיב כ־22% מהרוחב לפי האיפיון §3.4)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:121-124 (Xc עוקב אחרי הרץ בלבד, לא אחרי האצבע)" },
+        { "test_he": "מבט סביב ביד ימין או כפתור ימני (כלל 61, 66)", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:222-243" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/ulam/regel/view.js:126 (בניצחון המצלמה נעה 4 מ' קדימה עם הרץ אל השער, לא משיכה לאחור) ; measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/regel/model.js:220-246 (תיבות לפי גובה הרץ, גלגול 0.8 מ', סלחנות צד 0.25 מ') ; still:pc/09-miss.jpg" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/ulam/regel/model.js:109-128,193-206 (משטחים: קרקע, רמפה, גג) ; still:pc/07-play-early.jpg (צל מתחת לרגליים)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/ulam/regel/model.js:15 (GRAV 30, VY 9: קפיצה של כ־1.35 מ' ב־0.6 ש') ; guess: נדרשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:profiles.pc.play.events[0]=miss m3fail (בלי החלקה 2.5 ש' = התנגשות) ; code:src/game/ulam/regel/model.js:131-142 (מאגר של פעולה אחת, הקשה רצופה לא עוברת מכשולים)" },
+        { "test_he": "אין עקיפה דרך השהיה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:244-253,221 (השהיה מקפיאה, 'המשך' חוזר למצב ready ומגע אחד ממשיך מיד בלי ספירה)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:109 (div במסך מלא z-index 9500) ; still:pc/07-play-early.jpg (נוף מצויר דו־ממדי, לא ההר)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/ulam/regel/index.js:4 (המשחק מחזיר ציון בלבד; לא נבנה דבר בעולם)" },
+        { "test_he": "כלל 69: הכלים, העגורנים והפיגומים יורדים בסוף", "result": "na", "evidence": "code:src/game/ulam/regel/view.js:275-330 (אין כלים או פיגומים; משחק ריצה) ; still:pc/11-end-budget.jpg (מסך ההתנגשות, הסוף לא צולם)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:256 ; code:src/game/ulam/index.js:212-218 (quit = אין תוצאה, השמירה לא נוגעת בשיא)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259 (runId בספר) ; code:src/game/ulam/model.js:284 (תשלום רק על שיפור דרגה)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped ; guess" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; measure:profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/ulam/regel/model.js:136-139 (פעולה שנייה ממתינה, שלישית מחליפה) ; code:src/game/ulam/regel/view.js:242 (e.repeat)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped: row time budget" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false ; measure:v2.complete=false" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259,284" },
+        { "test_he": "שיבוש במחשב: מעבר חלון או תפריט ימני לא מפילים ריצה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:260 (רק visibilitychange, אין blur) ; code:src/game/ulam/regel/view.js:222-229 (אין חסימת תפריט ימני)" },
+        { "test_he": "אין ניפוח ניקוד דרך הכלכלה של האולם", "result": "fail", "evidence": "code:src/game/ulam/model.js:245,267-268 (רצף 'מושלם' גדל גם בשלב ששולם כבר, ואז ×2 על שלב חדש)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום החוצה ואין מבט סביב בריצה (גלגלת, צביטה, כפתור ימני)",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:233-243" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md:44-45" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (נמדד על מסך בחירת השלבים, לא בריצה)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל את הגלגלת או לוחץ ימני ולא קורה כלום. אין רגע של 'איפה אני בעולם'.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/ulam/index.js:109",
+      "fix_he": "החלטה של בעל המשחק אם משחקי האולם פטורים מכלל 53. אם לא: גלגלת וצביטה מרימות את המצלמה (השהיה אוטומטית) ורואים את הדרך עד ירושלים, וחזרה בגלגלת או בכפתור.",
+      "retest_he": "בריצה: גלגלת למטה, צביטה, גרירה ימנית; המצלמה עולה, הריצה מושהית, וחוזרים בלי לאבד פירות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה ימנית פותחת את תפריט הדפדפן באמצע ריצה, וגם כפתור ימני ואמצעי מזיזים את הרץ",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:222-229" },
+        { "type": "code", "ref": "src/game/h109/director.js:338" }
+      ],
+      "child_impact_he": "ילד בן 12 לוחץ ימני מתוך הרגל. נפתח תפריט, הריצה ממשיכה מתחתיו, והוא מתנגש בעגלה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/ulam/regel/view.js:233",
+      "fix_he": "contextmenu preventDefault על wrap; לקבל ב-pointerdown רק e.button===0 לעכבר (או לתת לימני תפקיד מוגדר).",
+      "retest_he": "בריצה: לחיצה ימנית וגרירה ימנית. אין תפריט, אין פעולה לא רצויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראות מדברות רק על אצבע ומגע; החצים והרווח לא מוסברים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:639" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:644" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:241" }
+      ],
+      "child_impact_he": "הילד במחשב קורא 'החליקו באצבע' ו'גע כדי לרוץ', ומשחק בגרירת עכבר שהיא איטית יותר מהחצים. מרגיש כמו אפליקציה של טלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בזיהוי עכבר (hover:hover, pointer:fine) להציג 'חצים או W A S D · רווח לקפיצה' ו'לחצו על מקש כדי לרוץ'; גם בכרטיסי 'חדש'.",
+      "retest_he": "פתיחה במחשב 1600×900: שורת ההוראה מזכירה מקלדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקש להשהיה, ל'שוב' וליציאה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:241-242" },
+        { "type": "still", "ref": "pc/10-miss-2s.jpg" }
+      ],
+      "child_impact_he": "אחרי התנגשות הילד צריך לעזוב את החצים ולחפש את העכבר כדי ללחוץ 'שוב'. Esc לא עוצר.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "Esc או P = השהיה; Enter או רווח במסך ההתנגשות = 'שוב'.",
+      "retest_he": "במחשב: Esc בריצה עוצר; רווח אחרי התנגשות מתחיל מחדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעבר לחלון אחר במחשב לא עוצר את הריצה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:260" }
+      ],
+      "child_impact_he": "הילד עובר רגע לחלון אחר (הדף עדיין נראה) וחוזר למסך 'התנגשות!'.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להשהות גם על window blur, לא רק על visibilitychange.",
+      "retest_he": "במחשב עם שני חלונות: Alt+Tab בריצה; הריצה מושהית.",
+      "needs_live": true
+    },
+    {
+      "title_he": "השהיה מקפיאה ומראה את המכשולים הבאים, והמשך במגע אחד בלי ספירה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:244-253" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:221" }
+      ],
+      "child_impact_he": "ילד ממולח עוצר לפני כל מכשול קשה, מתכנן ומשחרר. הקושי של השלבים הגבוהים נשבר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ספירה של 3 אחרי המשך (כמו בריצות מסחריות), או טשטוש העולם בזמן השהיה.",
+      "retest_he": "השהיה מול מכשול והמשך: יש ספירה והמסך לא חושף את הדרך בזמן ההשהיה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניפוח נקודות באולם: 'מושלם' בשלב ששולם כבר מגדיל את הרצף, ואז ×2 על שלב חדש",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/model.js:245" },
+        { "type": "code", "ref": "src/game/ulam/model.js:267-268" },
+        { "type": "code", "ref": "src/game/ulam/model.js:284-288" }
+      ],
+      "child_impact_he": "ילד משחק 3 פעמים את שלב 1 הקל במושלם (בלי תשלום), ואז מקבל פי 2 נקודות על שלב חדש.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/ulam/model.js:267",
+      "fix_he": "להגדיל את הרצף רק בריצה ששולמה, או רק בשלב שעוד לא הושג בו מושלם.",
+      "retest_he": "3 מושלמים בשלב 1 ואז מושלם בשלב 2: הכפולה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק הוא מסך נפרד מעל העולם, עם נוף מצויר דו־ממדי ולא ההר",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:109" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד יוצא מהמקדש למסך אחר. מה שהוא עושה פה לא נראה בעולם (כללים 1 ו־49 של בעל המשחק).",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/ulam/index.js:109",
+      "fix_he": "החלטה של בעל המשחק על משחקי האולם. לפחות: התוצאה מופיעה בעולם (למשל ביכורים שהובאו לעזרה) וחזרה לנקודה שבה עמדת.",
+      "retest_he": "אחרי ריצה: יש סימן בעולם; בזום מהעולם רואים אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס העולם מאחורי האולם: כ־2 מיליון משולשים ו־185 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=2018884, calls=185 (ready) ; load[1].triangles=2051936, calls=195 (play-mid)" },
+        { "type": "code", "ref": "src/main.js:812,897 (בזמן משחק באולם הלולאה התלת־ממדית מוחזקת, כך שבמשחק אמיתי העומס הזה לא רץ)" }
+      ],
+      "child_impact_he": "בזמן הריצה כנראה אין פגיעה, כי העולם מושהה. העומס שייך לעולם עצמו, פי 4 מתקציב הנייד.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/main.js:812",
+      "fix_he": "לבדוק בעולם, לא במשחקון. במשחקון: לוודא במכשיר שהציור הדו־ממדי (מעברי צבע ו־shadowBlur בכל פריים) מחזיק 60.",
+      "retest_he": "טלפון אנדרואיד אמיתי: FPS בריצה ובעולם.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מנוע הריצה מוצק: צעדים קבועים של 1/60, מאגר של פעולה אחת, תיבות התנגשות לפי גובה ומיקום, ותשלום שנרשם פעם אחת לכל ריצה (model.js:259).",
+    "worst": "במחשב זה מרגיש כמו אפליקציית טלפון: אין זום, אין מבט סביב, לחיצה ימנית פותחת תפריט באמצע ריצה, וההוראות מדברות על אצבע.",
+    "prototype": "הגדרות המחשב: אין שכבה ייעודית לעכבר ולמקלדת מעבר למיפוי החצים. גם הסוף לא נבדק: הרובוט לא הגיע לשער.",
+    "needs_live": [
+      "תחושת הקפיצה והמשקל ומהירות ההחלקה בעכבר",
+      "FPS של הציור הדו־ממדי בטלפון אנדרואיד",
+      "מסך הסיום, השער ושרשרת הסיום של האולם",
+      "רענון באמצע ריצה וכניסה חוזרת אחרי סיום",
+      "Alt+Tab ותפריט ימני בדפדפן אמיתי",
+      "האם ילד בן 12 מגלה את החצים לבד"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בכרטיס המשחק ציטוט 'השור הולך לפניהם… החליל מכה לפניהם' מיוחס למשנה ביכורים ג, ג. נראה ששני המשפטים הם במשנה ג, ב; משנה ג, ג פותחת 'הגיעו קרוב לירושלים'.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור ובדיקת הלשון במקור עצמו (src/game/ulam/regel/index.js:123)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק ריצה דו־ממדי עם מנוע הוגן ויציב, בלי שגיאות. במחשב הוא חלש: אין זום ואין מבט סביב, לחיצה ימנית פותחת תפריט באמצע ריצה, וההוראות מדברות על מגע. הסוף, הרענון והכניסה החוזרת לא נבדקו, ולכן לא מאושר."
+}

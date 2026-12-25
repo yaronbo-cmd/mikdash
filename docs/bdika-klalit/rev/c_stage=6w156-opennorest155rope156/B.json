@@ -1,0 +1,507 @@
+{
+ "row": "c:stage=6w156-opennorest155rope156",
+ "reviewer": "B",
+ "itemType": "skill",
+ "scores": {
+  "5": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה (גרירה סביב הגלגל, לכידת מצביע)",
+     "result": "pass",
+     "evidence": "code:src/game/minigames/frame.js:224"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:lookAroundWorks=true מעל העולם; code:src/game/minigames/frame.js:217 מעל הקנבס תופס את הגלגל ואין חסימת contextmenu"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס (כולל יציאה)",
+     "result": "fail",
+     "evidence": "code:src/game/minigames/frame.js:243 רק רווח/Enter; אין Esc"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "tests": [
+    {
+     "test_he": "זום החוצה וחזרה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; phone pinch zoomOut=false"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים ולא חותך",
+     "result": "unknown",
+     "evidence": "measure:right-drag lookAround=true בהליכה, לא נבדק כשהגיליון פתוח"
+    },
+    {
+     "test_he": "החפץ הפעיל גדול מספיק (כ-30% רוחב) והכוהן לא מסתיר",
+     "result": "pass",
+     "evidence": "still:pc/08-play-mid.jpg (קנבס כ-500 מתוך 1600)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "measure:stills cam זהה בכל צילומי play"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "fail",
+     "evidence": "code:src/game/nihul156/index.js:256-259"
+    }
+   ]
+  },
+  "10": {
+   "score": 5,
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "na",
+     "evidence": "code:src/game/nihul156/rope-game.js (קנבס דו־ממדי, אין גופים)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "na",
+     "evidence": "code:src/game/nihul156/rope-game.js"
+    },
+    {
+     "test_he": "משקל מורגש (הגלגל מגיב באיחור)",
+     "result": "unknown",
+     "evidence": "code:src/game/nihul156/rope-game.js:33 החלקה של הקצב; תחושה דורשת בדיקה חיה"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/nihul156/rope-game.js:22-23 (שפשוף קווי נספר); code:src/game/minigames/frame.js:243 (רווח)"
+    }
+   ]
+  },
+  "12": {
+   "score": 3,
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/nihul156/rope-game.js:1; still:pc/08-play-mid.jpg"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/nihul156/model.js:212-218 החבלים רק במונה המחסן, לא בעולם"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "na",
+     "evidence": "code:src/game/nihul156/rope-game.js (לא נוצרים כלים או פיגומים בעולם)"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "pass",
+     "evidence": "measure:edge.reload-mid-play.progressKept=true, scoreKept=true"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "fail",
+     "evidence": "still:phone/07-end-budget.jpg; code:src/game/nihul156/index.js:239-242"
+    }
+   ]
+  },
+  "16": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:errors=[], profiles.pc.consoleErrors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב",
+     "result": "pass",
+     "evidence": "measure:edge.rapid-taps.stuck.pointersStillDown=0; still:phone/08-edge-rapid-taps.jpg"
+    },
+    {
+     "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים פעולה תקועה",
+     "result": "pass",
+     "evidence": "measure:edge.release-mid-drag/cancel-mid-drag pointersStillDown=0; code:src/game/minigames/frame.js:228-231"
+    },
+    {
+     "test_he": "רענון וכניסה חוזרת לא שוברים ולא מכפילים",
+     "result": "fail",
+     "evidence": "still:phone/07-end-budget.jpg (שני גיליונות)"
+    },
+    {
+     "test_he": "אין תגמול כפול או חוות ניקוד",
+     "result": "fail",
+     "evidence": "code:src/game/nihul156/index.js:246"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "אין זום החוצה בזמן שזירת החבל, לא בגלגלת ולא בצביטה",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out: distRatio 1)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:239-240 (המשחקון נפתח רק במצב walk, שבו twin לוקח את המצלמה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/main.js:434-439 twinCam מכבה את הזום של OrbitControls"
+    }
+   ],
+   "child_impact_he": "ילד במחשב מגלגל את הגלגלת כדי לראות איפה הוא בעולם ושום דבר לא קורה. בטלפון הצביטה לא עושה כלום.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/main.js:434 (twinCam) + twin.js:11/118 (אין מאזין גלגלת)",
+   "fix_he": "להפעיל זום גלגלת וצביטה במצב הליכה גם כשגיליון משחקון פתוח (או בשכבת twin), עם חזרה למבט הקודם; הגיליון ממשיך לחכות.",
+   "retest_he": "לפתוח את שזירת החבל במחשב, 3 קליקים גלגלת החוצה: המצלמה מתרחקת והגיליון נשאר; גלגלת פנימה מחזירה. אותו דבר בצביטה בטלפון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שני גיליונות של שזירת החבל פתוחים זה על זה (כניסה כפולה, תגמול כפול אפשרי)",
+   "dim": 16,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg (שתי כותרות 'שזירת החבל' זו מעל זו)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:239-242 (הלולאה מחכה ל-n155-busy רק 6.4 שניות ואז בודקת רק phase, לא playing)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:256-257 (כל גיליון שמסתיים מוסיף חבלים ונקודות)"
+    }
+   ],
+   "child_impact_he": "הילד רואה שני משחקונים מוערמים, משחק באחד והשני תקוע מתחתיו. אם שניהם מסתיימים הוא מקבל חבלים ונקודות פעמיים.",
+   "systemic": true,
+   "layer": "other",
+   "shared_code": "src/game/nihul156/index.js:237-248 (sheet(), משותף גם ל-goYafo)",
+   "fix_he": "ב-sheet(): אם playing כבר true, לצאת מיד (או להחזיר את ההבטחה הקיימת). לא לפתוח גיליון שני בשום מסלול (קישור, צ'יפ, מחסן, שער).",
+   "retest_he": "לקרוא ל-goRope פעמיים ברווח של 7 שניות, ולוודא שנפתח גיליון אחד בלבד וחבלים נוספים פעם אחת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "המשחקון הוא גיליון דו־ממדי מנותק, לא תחנה בעולם, והחבל שנשזר לא נראה בעולם",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:1-7 ('A 2D sheet game')"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:10 ('a bottom sheet')"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg (גיליון באמצע המסך, הכוהן בעולם מאחוריו לא עושה כלום)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:256-258 (התוצאה: הודעה ומספר במחסן בלבד)"
+    }
+   ],
+   "child_impact_he": "הילד לא שוזר חבל במקום כלשהו בהר: נפתח חלון, והחבל נעלם לתוך מונה. אין מסלול שוזרים, אין חבל שנשאר בעולם.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/minigames/frame.js:120 (runFrame, כל משחקוני הגיליון)",
+   "fix_he": "להעמיד מסלול שוזרים בכתובת קבועה בספר הכתובות (ליד שער ניקנור), לשחק את הגלגל בעולם (כמו craft של flow16), ולהשאיר את סלילי החבל המוכנים שם.",
+   "retest_he": "ללכת למסלול השוזרים, לשזור, לזום החוצה ולטעון מחדש: סליל החבל עומד במקום.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ציור דו־ממדי שטוח: השוזר הוא מלבן ועיגול, הגלגל עיגול מצויר",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:75-76 (fillRect + arc לשוזר)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:93-96 (הגלגל)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "בן 12 רואה ציור קנבס של מלבן חום עם ראש עגול ותגית 'טיוטה': נראה כמו אבטיפוס, לא כמו משחק מסחרי.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/minigames/frame.js:151 (תגית טיוטה בכל גיליון)",
+   "fix_he": "לבנות את הגלגל והחבל כמודל תלת־ממדי בעולם עם דמות מהסט, או לפחות איור מלא; להוריד את תגית 'טיוטה' מגרסת השחקן.",
+   "retest_he": "צילום 800×360 ו-1600×900: הגלגל, הגדילים והשוזר בנפח ובחומר מזוהה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור ימני על הקנבס תופס את הגלגל ופותח את תפריט הדפדפן",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:217-224 (onTap לא בודק ev.button)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:239 (contextmenu נחסם רק בכפתורי החזקה)"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב בכפתור ימני מעל הגיליון מקבל תפריט דפדפן, והגלגל מקבל סיבוב שלא התכוון אליו.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/minigames/frame.js:217",
+   "fix_he": "להתעלם מ-button!==0 בעכבר על הקנבס ולמנוע contextmenu על כל הגיליון; כפתור ימני מעביר את המבט לעולם.",
+   "retest_he": "כפתור ימני וגרירה מעל הגיליון: אין תפריט, אין סיבוב, המבט זז.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אין דרך לסגור את הגיליון: אין Esc ואין כפתור סגירה; 'אפשר לדלג' רק אחרי 20 שניות בלי התקדמות",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:243-244 (רק רווח ו-Enter)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:288 (הדילוג מופיע אחרי 20 שניות)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[escape].reacted=false"
+    },
+    {
+     "type": "guess",
+     "ref": "הגיליון pointer-events:none מחוץ לו, אז אפשר כנראה ללכת בעולם ולהיכנס לעבודה כשהגיליון פתוח"
+    }
+   ],
+   "child_impact_he": "מי שפתח בטעות תקוע 20 שניות. Esc, הרגל של כל שחקן מחשב, לא עושה כלום.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/minigames/frame.js:242",
+   "fix_he": "Esc וכפתור ✕ קבוע שסוגרים בלי פרס; לחסום הליכה או לסגור את הגיליון כשמתחילה עבודה.",
+   "retest_he": "לפתוח ולהקיש Esc: הגיליון נסגר מיד, בלי חבלים ובלי נקודות.",
+   "needs_live": true
+  },
+  {
+   "title_he": "סיבוב נגד כיוון השעון לא נספר בשקט, וגם קשקוש הלוך־חזור בקו ישר מסובב את הגלגל",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:22-23 (רק d>0 נספר, אין בדיקת רדיוס סביב הגלגל)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:112 (ההוראה לא אומרת כיוון)"
+    }
+   ],
+   "child_impact_he": "ילד שמסובב לכיוון השני רואה 'רפוי: מהר יותר' ולא מבין למה. ילד אחר מגלה שאפשר לשפשף הלוך־חזור במקום לסובב, כך שהתנועה האמיתית לא נדרשת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לספור את שני הכיוונים (או להראות חץ כיוון ולהגיב לכיוון ההפוך), ולדרוש שהאצבע תהיה בטבעת סביב הגלגל.",
+   "retest_he": "לסובב נגד השעון: יש תגובה ברורה; לשפשף בקו ישר: הקצב לא עולה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מקש רווח או Enter 'מסובבים' את הגלגל בלי תנועת סיבוב",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:243 (רווח/Enter קוראים ל-M.tap)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:27 (tap מוסיף 0.9 רדיאן)"
+    },
+    {
+     "type": "guess",
+     "ref": "החזקת רווח עם חזרת מקלדת של כ-20–30 בשנייה עשויה להשאיר את הסמן בפס בלי מיומנות"
+    }
+   ],
+   "child_impact_he": "בן 13 במחשב יכול להחזיק רווח ולתת למקלדת לשזור, בלי לגעת בגלגל.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": "src/game/minigames/frame.js:243",
+   "fix_he": "במשחקוני גרירה, להתעלם מ-tap מהמקלדת או לתת למקשי חצים סיבוב אמיתי שנמדד כמו הגרירה.",
+   "retest_he": "להחזיק רווח 30 שניות: הקצב לא נשאר בפס.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אין משיכה לאחור ואין רגע בעולם בסוף: רק הודעה קטנה",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:256-259 (toast בלבד)"
+    },
+    {
+     "type": "measure",
+     "ref": "stills cam זהה בכל צילומי play (pos 152.66,26.76,-82.66)"
+    }
+   ],
+   "child_impact_he": "חבל שלם מסתיים בשורת טקסט. אין רגע שבו רואים את החבל משמש בבנייה.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "בסוף: הגיליון יורד, המצלמה נמשכת אל המחסן או אל הכננת שתשתמש בחבל, ושם רואים את הסלילים.",
+   "retest_he": "לסיים שזירה: המצלמה זזה אל מקום החבל ורואים אותו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אפשר לחוות נקודות וחבלים בלי הגבלה, ונקודות ניתנות גם כשהחבל לא פתוח",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:246 (BASE.addPoints בכל סיום)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/model.js:144-148, 212-218 (העודף לחצר בלי תקרה)"
+    }
+   ],
+   "child_impact_he": "ילד יכול לשזור שוב ושוב ולצבור נקודות, גם אחרי שהמחסן מלא.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "לתת נקודות רק כשהחבל פתוח וכשיש מקום, או להקטין אחרי התקרה.",
+   "retest_he": "לשזור 5 פעמים עם מחסן מלא: אין נקודות נוספות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב זה נראה כמו גיליון טלפון מוגדל: רוחב 520 ותגית 'טיוטה'",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/minigames/frame.js:70 (max-width 520px)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/rope-game.js:106 (גופן אורך החבל H*0.026, כ-11px במחשב)"
+    }
+   ],
+   "child_impact_he": "בן 13 במסך רחב רואה חלון קטן במרכז עם טקסט זעיר, לא משחק מחשב.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/minigames/frame.js:70",
+   "fix_he": "פריסה רחבה במחשב וגופנים בקנבס לפי פיקסלים לוגיים עם מינימום 14.",
+   "retest_he": "צילום 1600×900: הגיליון והטקסט בגודל משחק מחשב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי מעל התקציב (העולם שמאחור)",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[ready]: calls 332, triangles 2485848"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[ready]: calls 176, triangles 1234846 (פי 2.5 מתקציב 500 אלף)"
+    }
+   ],
+   "child_impact_he": "בטלפון ילדים חלש העולם שמאחורי הגיליון עלול לגמגם. לא נמדד.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להוריד LOD ולהחשיך את העולם (או להפסיק לצייר אותו) בזמן גיליון.",
+   "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "קישור הבדיקה #rope156 לא נפתח בטעינה טרייה",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.linkClosed='the link opened nothing that stayed'"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/nihul156/index.js:423-430 (טיימר 3.6 ש׳) ו-:239-240 (מחכה רק 6.4 ש׳, ההליכה מתחילה ב-18 ש׳)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.events=[] (הרובוט לא שיחק ולא הגיע לסיום)"
+    }
+   ],
+   "child_impact_he": "לא משפיע על הילד; מונע בדיקה אוטומטית של המשחקון עצמו.",
+   "systemic": false,
+   "layer": "other",
+   "shared_code": null,
+   "fix_he": "להמתין ל-walk בלי מגבלה קצרה (או לאירוע walk) לפני פתיחת הקישור.",
+   "retest_he": "הקישור פותח גיליון בטעינה ראשונה והרובוט משלים שזירה.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "המודל עצמו פשוט ונקי: קצב מוחלק, פס זהב, תגובה שונה למתוח ולרפוי, ולכידת מצביע כך שהגרירה לא מתנתקת (frame.js:224, rope-game.js:33-46).",
+  "worst": "שני גיליונות נפתחים זה על זה (phone/07), ואין זום ואין יציאה: בן 13 במחשב תקוע בחלון קטן באמצע המסך.",
+  "prototype": "גיליון דו־ממדי עם תגית 'טיוטה', שוזר שהוא מלבן ועיגול, וסיום שהוא הודעה בלבד. לא תחנה בעולם.",
+  "needs_live": [
+   "תחושת משקל של הגלגל וקצב הסיבוב הנוח לפס",
+   "האם החזקת רווח משאירה את הסמן בפס (קצב חזרת מקלדת)",
+   "מה קורה בכפתור ימני על הקנבס (תפריט, גרירה תקועה)",
+   "האם אפשר ללכת ולהיכנס לעבודה כשהגיליון פתוח",
+   "מסך הסיום, הכוכבים והחבלים שנוספו: הרובוט לא שיחק עד הסוף",
+   "FPS בטלפון אמיתי עם העולם שמאחורי הגיליון",
+   "סאונד ורטט של מתוח/רפוי/חבל שלם"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "העובדה מציגה כעובדה שכל גדיל מסובב לכיוון אחד והחבל לשני ולכן לא נפרם, ומצמידה את זה לקהלת ד, יב. הפסוק אומר רק שחוט משולש לא ניתק מהר; ההסבר הטכני בלי מקור ולא מסומן 'המחשה'.",
+   "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; src/game/nihul156/rope-game.js:9",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "שזירת החבל היא גיליון דו־ממדי מעל העולם, לא תחנה בעולם. במחשב אין זום, אין Esc, וכפתור ימני על הקנבס תופס את הגלגל. נמצא גם פתיחה כפולה של הגיליון (שני משחקונים זה על זה) שיכולה לתת תגמול כפול, ומסלולי עקיפה (שפשוף, רווח). לא מאושר."
+}

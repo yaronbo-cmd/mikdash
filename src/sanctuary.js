@@ -151,7 +151,7 @@ function menorahGeos(style) {
     put(new THREE.SphereGeometry(0.085, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.4, 0.75, 1).translate(d, TOP - 0.03, 0));
     put(new THREE.TorusGeometry(0.08, 0.011, 5, 16).rotateX(Math.PI / 2).scale(1.4, 1, 1).translate(d, TOP - 0.03, 0));
     put(new THREE.CylinderGeometry(0.022, 0.034, 0.1, 8).rotateZ(Math.PI / 2 * -dir).translate(d + dir * 0.14, TOP - 0.026, 0));
-    flames.push([d + dir * 0.19, TOP + 0.01]);
+    flames.push([d + (kelimOn() ? 0 : dir * 0.19), TOP + 0.01]);   // ── tzevet-10 ── (the Meshy cups have no spout: the flame burned beside its cup, in the air between two branches)
   }
   return { gold: gold.map(clean), flames };
 }
@@ -826,12 +826,12 @@ export function createSanctuary(ctx) {
   }
   function updateFlames() {
     for (let l = 0; l < 7; l++) {
-      const P = FP[l], L = S.lampShow[l];
+      const P = FP[l], L = S.lampShow[l], M = PL.MENORAH, lx = -Math.sign(Math.round((P.x - M.x) * 10)) * 0.055, lz = -Math.sign(Math.round((P.z - M.z) * 10)) * 0.055;   // (every flame leans to the middle lamp: "אל מול פני המנורה יאירו שבעת הנרות")
       for (let j = 0; j < NF; j++) {
         const i = l * NF + j, s = fl.seed[i], ph = time * (7 + s * 5) + s * 40;
-        fl.pos[i * 3] = P.x + Math.sin(ph) * 0.012; fl.pos[i * 3 + 1] = P.y + 0.07 + j * 0.035 + Math.sin(ph * 1.3) * 0.01; fl.pos[i * 3 + 2] = P.z + Math.cos(ph * 0.9) * 0.012;
+        fl.pos[i * 3] = P.x + lx * j + Math.sin(ph) * 0.012; fl.pos[i * 3 + 1] = P.y + 0.07 + j * 0.035 + Math.sin(ph * 1.3) * 0.01; fl.pos[i * 3 + 2] = P.z + lz * j + Math.cos(ph * 0.9) * 0.012;
         fl.size[i] = L * (0.34 - j * 0.05) * (0.9 + 0.1 * Math.sin(ph * 2.1));
-        fl.alpha[i] = L > 0.01 ? 0.85 - j * 0.12 : 0;
+        fl.alpha[i] = L > 0.01 ? (0.85 - j * 0.12) * Math.min(1, L * L * 1.6) : 0;
       }
     }
     const A = flG.attributes; A.position.needsUpdate = A.size.needsUpdate = A.alpha.needsUpdate = true;
@@ -1338,4 +1338,17 @@ export function createSanctuary(ctx) {
     _dbg: { inner, innerK, doors, parochot, vessels, light, flames, smoke, S, U, UV, refreshVisibility, PATH },
   };
   return api;
+}
+
+/** ── tzevet-9 ── the House's own showbread for an act: `one()` = a single loaf (lies on y 0, open to ±x), `stack(i)` = six loaves of
+ *  stack i (0 west, 1 east) in the table's own frame, `cup(i)` = its bazich with the frankincense */
+export function breadParts() {
+  const sh = shulchanGeos(), mat = new THREE.MeshStandardMaterial({ color: '#C98F4E', roughness: 0.85 }), gold = new THREE.MeshStandardMaterial({ color: '#E0B040', roughness: 0.32, metalness: 0.85 }), lev = new THREE.MeshStandardMaterial({ color: '#EDE4CC', roughness: 0.8 });
+  const M = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = true; return o; };
+  return {
+    one() { return M(loafGeo(0.96, 7 / 24, 0.075, 0.81), mat); },
+    stack(i) { return M(mergeGeometries(sh.bread.slice(i * 6, i * 6 + 6).map(clean)), mat); },
+    cup(i) { const g = new THREE.Group(); g.add(M(sh.bez[i * 2], gold), M(sh.bez[i * 2 + 1], gold), M(sh.lev[i], lev)); return g; },
+    sites: sh.loaves,
+  };
 }

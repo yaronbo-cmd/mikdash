@@ -1,0 +1,274 @@
+{
+  "row": "c:stage=6w156-opennorest155yafo156",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:1 (משחק דף דו־ממדי בקנבס) | code:src/game/minigames/frame.js:10 (bottom sheet)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:36 (חלון פגיעה ±0.13 מגובה הקנבס) + code:src/game/minigames/frame.js:166 (גובה קנבס בטלפון 800×360 = min(496*0.86, 360*0.46) = 166px → חלון אנכי כ-43px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul156/yafo-game.js:42 (מכניקת הקשה בלבד, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/minigames/frame.js:217-229 (כל pointerdown הוא tap, גם אצבע שנייה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:42 (רק 'down' נספר, אין מצב החזקה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הקנבס ברוחב 496px במרכז התחתון של מסך 800px; דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "code:src/game/minigames/frame.js:92,265 (יד 54px על קורה בגובה כ-25px בטלפון)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:115-116 (רמז 16 מילים, הדרכה כ-30 מילים) | code:src/game/nihul156/index.js:151 (כרטיס יפו בפאנל ההזמנות: חומת טקסט)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:114 (guide: 6) + code:src/game/minigames/frame.js:193,249 (היד נשארת 6 קורות, נספרות גם טעויות)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:20,63-64 (קורה 0 אף פעם לא מתולעת; cue() נופל לקורה הראשונה על המסך → היד מקפצת על קורה טובה כ-3.5 שניות)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:110 (מונה 'נשארו' בגופן כ-6px בטלפון); אין הדגמה ל'לתת לעבור'" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:53-56 (קורה מתולעת שעברה: רק כיתוב אחרי שהקורה יצאה מהמסך) | code:src/game/nihul156/yafo-game.js:40 (פסילה שגויה: כיתוב מסביר 'זה רק קשר בעץ' — טוב)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/minigames/frame.js:155,339-353 (כפתור 'שוב, לשיא' בכרטיס התוצאה)" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:16,52 (מסוע שלא נעצר; ברמה 3 קורה חוצה את המסך בכ-5 שניות)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:69 + code:src/game/nihul156/model.js:55 (רצפה של ★, בונוס 0 ולא מינוס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:60 (המשחק תמיד מסתיים כשכל הקורות עברו) + code:src/game/minigames/frame.js:288 ('אפשר לדלג' אחרי 20 ש')" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/minigames/frame.js:69 (direction:rtl) + code:src/game/nihul156/yafo-game.js:88 (g.direction='rtl')" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:88,93,109-110 (גופן H*0.035 ו-H*0.03; בטלפון H≈166 → 5–6px) | code:src/game/nihul156/index.js:26 (שבב יפו 11.5px)" },
+        { "test_he": "ניגודיות", "result": "unknown", "evidence": "guess: מהקוד הצבעים סבירים (חור שחור עם הילה בהירה, טקסט קרם על פס כהה), אבל אין אף צילום של המשחקון" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:102-106 (חור = עיגול שחור + תולעת לבנה; קשר = אליפסה עם טבעת; הצורה שונה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/minigames/frame.js:183 (רעד 0.25 ש' בלבד, מכבד reduced-motion)" },
+        { "test_he": "טקסט לא חתוך", "result": "unknown", "evidence": "guess: לפי ה-CSS כרטיס התוצאה (כ-530px) גבוה מ-360px ונחתך מלמעלה בטלפון לרוחב; לא צולם" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:39-60 ('תולעת! פסולה', 'הסבלים עולים לירושלים!')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:116 ('קשר כהה עם טבעות', 'סבלים', 'פסולה' מוסברים רק במילים; אין מקרא חזותי לפני המשחק) | code:src/game/minigames/frame.js:328 ('דיוק %' בלי הסבר)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:151 ('לא חובה: הרפסודה מגיעה בכל מקרה')" },
+        { "test_he": "בלי תוויות פיתוח מול הילד", "result": "fail", "evidence": "code:src/game/minigames/frame.js:151,331 (תווית 'טיוטה' בראש הגיליון ובעובדה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יד־הרמז מדגימה הקשה על קורה טובה בשניות הראשונות",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:20 (קורה 0 אף פעם לא מתולעת)" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:63-64 (cue נופל לקורה הראשונה על המסך כשאין מתולעת בטווח)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:193,249,266 (היד מקפצת על ה-cue ל-6 קורות)" }
+      ],
+      "child_impact_he": "אחרי 'הקש כדי להתחיל' נכנסת קורה טובה, והיד מקפצת עליה כ-3.5 שניות. ילד בן 9 עושה מה שהיד מראה, מקיש, ומקבל 'הקורה הייתה טובה', רעד ורטט. הטעות הראשונה שלו נגרמה בידי ההדרכה. אין שום הדגמה ל'לתת לקורה לעבור'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "cue יחזיר רק קורה מתולעת; כשאין, היד לא מופיעה או מראה תנועת 'עצור/תן לעבור' ליד הסבלים. קורה ראשונה מתולעת ברמה 1, ויד שנעלמת אחרי פסילה נכונה ראשונה.",
+      "retest_he": "רצף פריימים מ-0 עד 8 שניות ברמה 1: היד מופיעה רק על קורה עם חורים; ילד ראשון לא נכשל בהקשה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומת טקסט במקום שורה קצרה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:115-116" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:151" }
+      ],
+      "child_impact_he": "בפתיחה הילד מקבל כ-30 מילים (חורים, תולעת לבנה, קשר כהה עם טבעות, כוכבים) על פס צהוב, ובכרטיס הנמל עוד פסקה על בונוסים. בן 9 לא קורא, מקיש, ולא יודע מה מבדיל קשר מחור.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה אחת: 'הקש על קורה עם תולעת'. ההבדל בין קשר לחור מוצג בתמונה קטנה (שתי קורות זו ליד זו, ✓ ו-✗), לא במילים.",
+      "retest_he": "ספירת מילים בשורת ההוראה ≤ 5; צילום הפתיחה בטלפון מראה תמונת השוואה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט הקנבס בטלפון בגודל 5–6 פיקסלים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:166 (H = min(W*0.86, innerHeight*0.46) → 166px ב-800×360)" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:88,93,109-110 (גופן H*0.035 / H*0.03)" }
+      ],
+      "child_impact_he": "המונה '✓ ✗ נשארו', השלט 'לירושלים' ו'פסולות' לא קריאים בטלפון. במחשב אותו טקסט כ-14px: חוסר עקביות. הילד לא יודע כמה קורות נשארו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/minigames/frame.js:166",
+      "fix_he": "גופן בקנבס בפיקסלים קבועים (מינימום 14–16px) ולא כאחוז מהגובה, או להעביר את המונה ל-DOM מעל הקנבס.",
+      "retest_he": "צילום 800×360 של המשחקון: כל טקסט ≥ 12px, המונה ≥ 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חורי התולעת בטלפון קטנים מדי לזיהוי על קורה זזה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:23 (r = 0.15/0.105/0.08 מגובה הקורה)" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:96,103 (bh = H*0.15 ≈ 25px בטלפון → חור בקוטר 6–7px, ברמות 2–3 המינימום 3px רדיוס)" }
+      ],
+      "child_impact_he": "בטלפון החור הוא נקודה של 6 פיקסלים, והקשר אליפסה של 8×5. על קורה שזזה, ההבדל הוא בדיקת ראייה ולא מיומנות. במחשב החורים גדולים פי 2.5.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גודל חור מינימלי בפיקסלים (≥ 14px) ללא תלות בגובה הקנבס; קנבס גבוה יותר בטלפון לרוחב או קורה אחת גדולה במרכז.",
+      "retest_he": "צילום 800×360 ברמה 3: החור הקטן ≥ 12px והקשר נבדל ממנו בצילום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון הוא גיליון דו־ממדי ולא נגיעה בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:1,77-111 (ציור קנבס: קורות = מלבנים מעוגלים, סבלים = מלבן ועיגול)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:10,69-73" }
+      ],
+      "child_impact_he": "הילד לא נוגע בנמל או בקורות בעולם, אלא בציור שטוח בגיליון בתחתית המסך. זה נוגד את כלל 20 ('נוגעים בעולם עצמו') ואת כלל 1 (אין מסך נפרד).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/minigames/frame.js:120",
+      "fix_he": "להעביר את הבדיקה לסצנה תלת־ממדית בנמל יפו (קורות על רמפה, הקשה ב-raycast), או לפחות קורה תלת־ממדית אחת שהילד מסובב ובודק.",
+      "retest_he": "צילום טלפון: הקורות בעולם, המגע ב-raycast.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אצבע שנייה או צביטה על הקנבס פוסלות קורות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:217-229 (כל pointerdown → M.tap, בלי סינון מגע שני)" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:32-38" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי להתרחק (כפי שהמשחק לימד אותו בעולם) או מחזיק את הטלפון באגודל על הקנבס, פוסל קורה טובה בלי כוונה ומקבל טעות.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/minigames/frame.js:217",
+      "fix_he": "במשחקי הקשה: רק המגע הראשון נספר; מגע שני בתוך 300ms מבטל את הראשון ומועבר לזום.",
+      "retest_he": "צביטה על הקנבס: אין שינוי ב-right/wrong.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז מסתירה את הקורה שהיא מצביעה עליה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:92 (יד 54×54px)" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:265 (ההיסט שם את כף היד מתחת לנקודה)" }
+      ],
+      "child_impact_he": "בטלפון הקורה בגובה כ-25px והיד 54px: היד מכסה בדיוק את החורים שהילד אמור ללמוד לראות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/minigames/frame.js:265",
+      "fix_he": "במשחקי זיהוי: חץ או טבעת סביב הקורה במקום יד מעליה, או יד מעל הקורה ולא עליה.",
+      "retest_he": "צילום עם היד: כל החורים של הקורה המסומנת נראים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קורה מתולעת שהוחמצה: הטעות לא נראית",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:53-56 (הקורה נעלמת ורק אז כיתוב 'קורה מתולעת עברה')" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:92-93 ('פסולות: N' סופר גם קורות טובות שנפסלו בטעות)" }
+      ],
+      "child_impact_he": "הילד לא רואה איזו קורה פספס ואיפה היו החורים, אז אין לו ממה ללמוד. ערימת 'פסולות' כוללת קורות טובות, וזה מבלבל.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "קורה מתולעת שעברה נעצרת אצל הסבלים, החורים מהבהבים באדום, והסבל מחזיר אותה. קורה טובה שנפסלה מסומנת בנפרד ואפשר להחזיר אותה בהקשה.",
+      "retest_he": "רצף פריימים אחרי החמצה: החורים מסומנים לפחות שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסוע שלא נעצר: לחץ זמן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:16,52 (מהירות 0.13–0.2 רוחב לשנייה, בלי עצירה)" }
+      ],
+      "child_impact_he": "הילד לא יכול לעצור ולהסתכל על קורה, וזה בדיוק מה שבודק עץ עושה. ברמה 3 קורה חוצה את המסך בכ-5 שניות ושתי שורות במהירויות שונות. נוגד את כלל 32 ('בלי לחץ זמן').",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הקורה נעצרת לבדיקה כשנוגעים בה (החזקה = עצירה וזכוכית מגדלת), והקושי בא מחורים קטנים יותר ומקשרים, לא ממהירות.",
+      "retest_he": "ילד בן 9 בטלפון אמיתי ברמה 3: האם הוא מספיק לראות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שבב 'רפסודה ביפו' בטלפון יושב על מונה הכוכבים וסמן המטרה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:24-26 (position:fixed; left:12px; bottom:252px; תת־כיתוב 11.5px)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-sc box=[10,58,117,40], tw-goal box=[47,102,50,50] (ב-360px גובה, השבב תופס בערך y=58–108)" }
+      ],
+      "child_impact_he": "הכניסה היחידה למשחקון בטלפון נערמת על מונה הכוכבים ועל סמן ה-🌊. הילד עלול להקיש על הלא נכון, והטקסט הקטן לא נקרא.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מיקום השבב לפי מקום פנוי בטלפון לרוחב (למשל מעל כפתורי התחתית), טקסט ≥ 13px.",
+      "retest_he": "צילום טלפון כשרפסודה ביפו: אין חפיפה עם gm-sc ו-tw-goal.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מומחשים: קשר בעץ, סבלים, פסולה, דיוק %",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:115-116" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:328" }
+      ],
+      "child_impact_he": "בן 8–9 לא יודע מה זה 'קשר בעץ' ולמה הוא בסדר; ההסבר רק במילים. 'דיוק 62%' אחרי שתי טעויות לא אומר לו כלום.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מקרא חזותי לפני המשחק: קורה עם חור ותולעת ✗, קורה עם קשר ✓. בכרטיס התוצאה: 'פספסת 1 · פסלת קורה טובה 1' במקום אחוז.",
+      "retest_he": "צילום פתיחה בטלפון עם המקרא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תווית 'טיוטה' מוצגת לילד",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/minigames/frame.js:76,151,331" }
+      ],
+      "child_impact_he": "בראש כל משחקון בגיליון כתוב 'טיוטה'. זה נראה כמו מוצר לא גמור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/minigames/frame.js:151",
+      "fix_he": "להציג את התווית רק במצב פיתוח.",
+      "retest_he": "צילום הגיליון בלי 'טיוטה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור לא פותח את המשחקון ומציג הודעה לא נכונה",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.screen.opened=false; profiles.phone.play.timedOut=true" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:250 (בלי רפסודה ביפו: 'הרפסודה כבר עלתה לירושלים')" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (אין גיליון יפו)" }
+      ],
+      "child_impact_he": "לשחקן חדש שלא שלח רפסודה מופיעה הודעה שהרפסודה 'כבר עלתה', וזה לא נכון. לבדיקה: אף צילום לא מראה את המשחקון, וכל הציונים כאן מהקוד.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "הודעה נכונה ('עוד אין רפסודה ביפו: שלח קורות בים'); בקישור הבדיקה ליצור רפסודה ביפו כדי שהמשחקון ייפתח.",
+      "retest_he": "צילום מחדש עם קישור שפותח את הגיליון בשני הפרופילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס התוצאה גבוה ממסך טלפון לרוחב",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "guess", "ref": "חישוב מ-src/game/minigames/frame.js:70-85,155 (קנבס 166 + כרטיס תוצאה כ-260 + ראש וגוף כ-100 ≈ 530px מול 360px; flex-end חותך מלמעלה)" }
+      ],
+      "child_impact_he": "בטלפון לרוחב ראש הגיליון והקנבס נחתכים בסוף המשחק; הכוכבים והכפתורים כנראה נראים.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/minigames/frame.js:82",
+      "fix_he": "בכרטיס התוצאה להסתיר את הקנבס או לקפל אותו, ולקצר את העובדה בטלפון.",
+      "retest_he": "צילום כרטיס התוצאה ב-800×360 וב-640×360.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המשוב לטעות מלמד: פסילת קורה עם קשר נותנת 'זה רק קשר בעץ: הקורה טובה' (yafo-game.js:40), והרצפה של ★ והכיתוב 'לא חובה' לא מענישים.",
+    "worst": "10 השניות הראשונות: חומת טקסט, ואז יד שמקפצת על קורה טובה ומזמינה את הילד לטעות. בטלפון החורים בקוטר 6px ומונה ההתקדמות 6px.",
+    "prototype": "גיליון דו־ממדי בתחתית המסך, קורות כמלבנים מעוגלים וסבלים ממלבן ועיגול, תווית 'טיוטה' גלויה. לא חלק מהעולם.",
+    "needs_live": [
+      "האם ילד בן 9 רואה חור בגודל 6px על קורה זזה בטלפון אמיתי",
+      "נוחות האגודל בהקשה על קנבס במרכז התחתון של טלפון לרוחב",
+      "האם כרטיס התוצאה נחתך ב-800×360 וב-640×360",
+      "קצב המסוע ברמה 3 מול ילד אמיתי",
+      "רטט ועוצמת צליל בטעות ובהצלחה",
+      "המסלול האמיתי עד שרפסודה מגיעה ליפו והשבב מופיע",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "העובדה מצטטת את עזרא ג, ז ('מן הלבנון אל ים יפוא'), פסוק מימי שיבת ציון, בשלב שעוסק בשער ניקנור. אם הבניין במשחק הוא בניין הורדוס, זה ערבוב.",
+      "rule_or_source": "klalim-he.md כלל 40: 'לא לערבב פסוקים משיבת ציון בבניין הורדוס'; src/game/nihul156/yafo-game.js:11",
+      "verified": false
+    },
+    {
+      "claim_he": "דין התולעת במשנה מידות ב, ה עוסק בעצי המערכה של המזבח, והמשחק מחיל אותו על קורות בנייה. בקוד זה מסומן 'המחשה', אבל לילד העובדה מוצגת בלי סימון '⚑ המחשה' (אין illus ב-FACT).",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\"'; src/game/nihul156/yafo-game.js:4-5,11; src/game/minigames/frame.js:331",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון לא נפתח באף צילום (אין רפסודה ביפו בשמירה חדשה), ולכן הציונים מהקוד בלבד. ההדרכה גורמת לטעות הראשונה: יד שמקפצת על קורה טובה וחומת טקסט. בטלפון החורים והמונה קטנים מדי, צביטה פוסלת קורות, וכל המשחקון הוא גיליון דו־ממדי ולא נגיעה בעולם. הערה לבדיקה: ב-map.json הקבצים רשומים כ-nihul155, אבל הקוד נמצא ב-src/game/nihul156/ (index.js, yafo-game.js)."
+}

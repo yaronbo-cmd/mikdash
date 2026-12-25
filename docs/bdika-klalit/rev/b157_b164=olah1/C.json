@@ -1,0 +1,249 @@
+{
+  "row": "b157:b164=olah1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה: בבדיקה יש סיבוב ומיקום אבוקה, במזרק יש מרחק מדורג. אבל הצפון, הסמיכה והמליחה הם גרירה או החזקה בלי דיוק.", "result": "fail", "evidence": "code:src/game/h157/m-olah.js:81" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h157/m-olah.js:104" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess" },
+        { "test_he": "אין חזרות מיותרות: שבעה שלבים עם מחוות שונות", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:50" },
+        { "test_he": "המשחקון אפשרי לסיום בשני המכשירים (סמיכה בעכבר)", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:56" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.feedback juice+vibrate+sound at tGame 31620" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת (המתנת הדם 3 שניות)", "result": "pass", "evidence": "code:src/game/h157/m-olah.js:89" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.perfect=[ui,perfect,good] + vibrate [12,30,18]" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "still:burst-hit-phone.jpg" },
+        { "test_he": "טעות ועצירה משנות משהו בעולם ולא רק טקסט", "result": "fail", "evidence": "still:pc/09-play-wrong-step.jpg" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "still:pc/07-play-early.jpg" },
+        { "test_he": "חומרים נבדלים", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:38" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h157/kit157.js:43" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-hit.jpg" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "still:pc/07-play-early.jpg" }
+      ]
+    },
+    "8": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h157/pack157.js:117" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:116" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h157/m-olah.js:23" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped=row time budget" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:137" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h157/act-olah.js:130" },
+        { "test_he": "צליל נפרד למושלם", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:130" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.sounds (perfect+good+ui in the same ms)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js (mute, by grep)" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "fail", "evidence": "code:src/game/h157/kit157.js:72" },
+        { "test_he": "גיוון בביקור חוזר: מום אחר בכל כרטיס לפי טבלה קבועה", "result": "pass", "evidence": "code:src/game/h157/m-olah.js:23" },
+        { "test_he": "שיא אישי או תוצאה שנשארת בעולם", "result": "unknown", "evidence": "guess" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h157/m-olah.js:115" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לעשות סמיכה: צריך שתי אצבעות בו-זמנית, ולעכבר יש מצביע אחד",
+      "dim": 1, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:56" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:74" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:137" }
+      ],
+      "child_impact_he": "ילד במחשב מגיע לשלב 2 מתוך 7 ונתקע. הנעילה נמחקת כשמשחררים את הכפתור, ואין מקש או נעילה שנשארת כמו בכיור.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "נעילה שנשארת לכל צד (כמו בכיור), או החזקה של כפתור שמאל וימין יחד, או מקש רווח.",
+      "retest_he": "במחשב בעכבר בלבד: לעבור את הסמיכה ולהגיע לשלב 3.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכבש שבודקים בנוי מכדורים, קופסאות וגלילים, ולידו כבש אמיתי מהסט החדש",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:34" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:43" }
+      ],
+      "child_impact_he": "החפץ המרכזי של כל הבדיקה נראה כמו צעצוע מקופסאות, ודווקא הכבש של הדוגמה לידו נראה אמיתי. הילד רואה מיד שזה לא אמיתי.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:54",
+      "fix_he": "להשתמש בכבש מהסט החדש ולסמן עליו את המומים כחלקים או טקסטורות של המודל עצמו (אוזן, עין, שפה).",
+      "retest_he": "צילום בשלב הבדיקה ב-800×360: כבש אחד מהסט החדש, והמום נראה עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שניים משלושת המומים לא קיימים על הכבש: רואים אותם רק באימוג'י בעדשה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:131" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:135" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:17" }
+      ],
+      "child_impact_he": "בעין ובשפה אין שום שינוי בדגם. הילד לא בודק כבש, הוא מחפש נקודה נסתרת עם האבוקה עד שקופצת עדשה עם 👁 או 👄. גם האוזן היא רק קופסה מקוצרת. זה מחפש-נקודות ולא מצא-את-ההבדל.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כל מום נבנה בדגם עצמו ונראה בעולם באור קרוב. העדשה מגדילה את הדגם, לא אימוג'י.",
+      "retest_he": "כרטיסים 2 ו-4 (עין, שפה): צילום קרוב שבו המום נראה על הכבש בלי העדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלבי הצפון, המזרק והמערכה הם גרירת אימוג'י על המסך; המזרק לא קיים בתלת־ממד והחלקים הם קופסאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:121" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:123" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:38" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:138" }
+      ],
+      "child_impact_he": "גוררים 🐑, 🏺 ו-⬜ מעל העולם. כלי השרת לא מונח בשום מקום, הטבעות הן עיגול מצויר, והאיברים העטופים הם קופסאות בצבע אחיד. אין תחושה של לגעת בדבר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/act-olah.js:139",
+      "fix_he": "מזרק ככלי מהסט (kelim), בעל הקרבן והכבש זזים בעצמם בעולם, טבעות כחפץ בעולם, איברים בצורה ובחומר של בשר עטוף פשתן.",
+      "retest_he": "צילום בכל אחד משלבים 3 עד 6: החפץ הנגרר הוא דגם תלת־ממדי בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 1, 2 ו-3 זהות: הקוד לא קורא את הרמה בכלל",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/pack157.js:117" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:72" },
+        { "type": "measure", "ref": "levels[*].skipped=row time budget" }
+      ],
+      "child_impact_he": "שלושת הקישורים פותחים את אותו כרטיס דוגמה (אוזן). אין כלל חדש, אין פחות עזרה, העדשה עם 'כך נראה שלם' תמיד שם.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טבלת רמות: רמה 2 בלי העדשה המשווה ומום עדין יותר, רמה 3 שני מומים או כבש שנראה תקין ויש בו מום, ומרחק טבעת צר יותר.",
+      "retest_he": "לפתוח את שלושת הקישורים על שמירה נקייה: שלושה כרטיסים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המערכה בכרטיס עצמאי מנוונת: אין מקום חם, ומושלם בלתי אפשרי",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-olah.js:124" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:104" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:44" }
+      ],
+      "child_impact_he": "בלי תחנת מערכה לפני, האוויר 0: אין 🔥, כל חלק שווה 20 לכל היותר ומעשן. 360 מתוך 440 לכל היותר, כך שמסך המושלם לא יגיע אף פעם. אפשר גם לשים את כל החלקים באותה נקודה, אז אין כאן פאזל סידור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברירת מחדל עם מקומות חמים אמיתיים, נקודה תפוסה לא מקבלת חלק שני, והמקסימום מחושב לפי מה שאפשר להשיג.",
+      "retest_he": "משחק מושלם בקישור העצמאי מגיע למסך הזהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלטה של כן או לא, החזקה וגרירה לכל מקום בצפון מקבלות 'מדויק!' וצליל מושלם",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:81" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.feedback: quick מדויק! on the first verdict" }
+      ],
+      "child_impact_he": "כל צעד נכון מקבל אותה חגיגה, גם כשלא היה שום דיוק. המילה 'מדויק!' מאבדת משמעות, והמזרק המדויק באמת לא בולט.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "צעד בינארי מקבל 'נכון' ו-good; זהב ו'מדויק!' רק לצעד שיש בו מדידה (מזרק, מערכה, בדיקה בלי טעות).",
+      "retest_he": "יומן אירועים: quick רק במזרק או במערכה בדרגת זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות ועצירה כמעט שקטות: צליל ממשק כללי ושורת טקסט, בלי סימן בעולם",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-wrong-step.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:130" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:73" }
+      ],
+      "child_impact_he": "כשקוראים 'תמים' לכבש עם מום, הכבש לא משתנה והאוזן לא מסומנת; רק שורה למטה וקליק כמו של תפריט. עצירה בצפון או במזרק היא טקסט בלי צליל. נעילת הסמיכה היא רטט של 8ms בלבד, ובמחשב אין כלום.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:86",
+      "fix_he": "הממונה מצביע על המום בעולם (הארה על המקום), צליל טעות ייחודי, וצליל נעילה לסמיכה.",
+      "retest_he": "קריאה שגויה: צילום שבו המום מסומן על הכבש, ויומן עם צליל טעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצפון והסמיכה בלי מיומנות: כל שחרור צפונית לקו מקבל 40, והסמיכה היא החזקה של 0.6 שניות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-olah.js:81" },
+        { "type": "code", "ref": "src/game/h157/m-olah.js:75" }
+      ],
+      "child_impact_he": "שני שלבים מתוך שבעה הם 'תעשה ותקבל'. אי אפשר לעשות אותם טוב יותר, ולכן אין בהם עניין.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בצפון: להוביל כבש שמתנגד במסלול בין אנשים אל טבעת פנויה מסוימת. בסמיכה: לחץ בשתי הידיים שצריך להחזיק יציב.",
+      "retest_he": "יש פער ניקוד בין ביצוע טוב לחלש בשני השלבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הממונה שעוצר ומראה לא קיים בעולם; בעל הקרבן עומד, ואף דמות לא עובדת בידיים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:32" }
+      ],
+      "child_impact_he": "הטקסט אומר 'הממונה עוצר' אבל אין ממונה. בפריים יש איש עומד ושני כבשים. זה נגד כללי בעל המשחק 5 ו-62.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "ממונה מהסט החדש שמצביע, מחזיק את הכבש ומסובב אותו בזמן שהילד בודק.",
+      "retest_he": "צילום בכל שלב: כל דמות בפריים עושה פעולה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון הבדיקה טוב: לסובב כבש ולקרב אבוקה כדי למצוא מום, כמו מצא-את-ההבדל עם זכוכית מגדלת. יש שבעה שלבים עם שבע מחוות שונות ויש מזרק עם מרחק מדורג.",
+    "worst": "במחשב אי אפשר לעבור את הסמיכה. בבדיקה עצמה המום לא קיים על הכבש (חוץ מאוזן מקוצרת): מחפשים נקודה נסתרת עד שקופץ אימוג'י.",
+    "prototype": "כבש מכדורים וקופסאות ליד כבש אמיתי, גרירת אימוג'י 🐑 🏺 ⬜ במקום חפצים, איברים כקופסאות, טבעות מצוירות, רמות זהות ומערכה מנוונת בכרטיס העצמאי.",
+    "needs_live": [
+      "האם ילד מוצא את המום באבוקה בלי לנחש, ותוך כמה זמן",
+      "סמיכה בשני אגודלים בטלפון אמיתי: נוחות ושיהוי",
+      "סמיכה בעכבר: לוודא שאין דרך עקיפה שלא ראיתי בקוד",
+      "שלבים 2 עד 7: הרובוט לא עבר את שלב 1 בשני הפרופילים, ואין להם צילום",
+      "עוצמת הצלילים והצטברות perfect+good+ui באותו רגע",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הילד, ככהן, עושה סמיכה על הכבש של בעל הקרבן. סמיכה היא של הבעלים בלבד, ושליח לא סומך.",
+      "rule_or_source": "משנה מנחות ט, ח: הכל סומכין חוץ מ... והעבד והשליח והאשה",
+      "verified": false
+    },
+    {
+      "claim_he": "הסמיכה בשער ניקנור ורק אחר כך הובלה לטבעות בצפון; לפי המשנה השחיטה במקום הסמיכה ומיד אחריה.",
+      "rule_or_source": "משנה מנחות ט, ח: ובמקום שסומכין שוחטין, ותכף לסמיכה שחיטה",
+      "verified": false
+    },
+    {
+      "claim_he": "כבש הדוגמה 'אוזן שלמה' הוא דגם של איל עם קרניים, בעוד הכרטיס הוא כבש.",
+      "rule_or_source": "still:pc/07-play-early.jpg; כלל 37 (כל טענה עם מקור)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "רעיון הבדיקה טוב, אבל במחשב הסמיכה בלתי אפשרית (S0). המומים כמעט לא קיימים על הכבש, והכבש עצמו וכל החפצים בשלבים 3 עד 6 הם פרימיטיבים או אימוג'י (S1). הרמות זהות, החגיגה אחידה לכל צעד, והמערכה בכרטיס העצמאי לא מאפשרת מושלם."
+}

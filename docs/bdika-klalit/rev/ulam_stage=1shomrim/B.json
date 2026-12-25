@@ -1,0 +1,164 @@
+{
+  "row": "ulam:stage=1shomrim",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה מעמדה מושכת קו, קליק על עמדה שולח את איש הר הבית, רדיוס פגיעה נדיב (64 פיקסלים)", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:60-93; still:pc/09-play-mid.jpg" },
+        { "test_he": "גרירה לא מתנתקת (לכידת מצביע)", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:67" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "code:src/game/ulam/shomrim/view.js:94-95 (אין מאזין גלגלת; כל הלוח תמיד בפריים, still:pc/10-hit.jpg). הבדיקה לא נמדדה בזמן משחק: כל בדיקות השליטה ב-meta צולמו במסך התפריט (measure:profiles.pc.controls.probes, הצילומים 03-06 זהים ל-02)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:61-66 (אין בדיקת e.button: קליק ימני על עמדה שולח את איש הר הבית; אין preventDefault ל-contextmenu ב-view.js וב-hayei.js)" },
+        { "test_he": "מקלדת לפעולות בסיס (לפחות Esc או P להשהיה)", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js (אין keydown בכלל, grep)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:44-46,77 (קצה הקו מצויר ונצמד 34 פיקסלים מעל הסמן, פיצוי אצבע שהוחל גם על עכבר); still:pc/01-open.jpg (רוב המסך ריק בתפריט המשחק)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:28-36 (resize מחשב קנה מידה וצובע מחדש)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "משחק אולם דו־ממדי במבט על: כל הר הבית תמיד בפריים, אין מצלמה תלת־ממדית, העולם מושהה מאחור (hold). הפער מול כלל 53 (זום החוצה לעולם) נרשם כממצא בממד 12.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב", "result": "na", "evidence": "code:src/game/ulam/index.js:261 (B.hold(true)); code:src/game/index.js:2407-2413 (pauseRender)" },
+        { "test_he": "המטרה בפריים, אין חיתוך", "result": "pass", "evidence": "still:pc/10-hit.jpg (כל 8 העמדות והחומה בפריים)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "pass", "evidence": "still:pc/09-play-mid.jpg; code:src/game/ulam/shomrim/view.js:60 (tapR 8 יחידות = 64px ב-1600)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "code:src/game/ulam/shomrim/view.js (אין מצלמה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "code:src/game/ulam/shomrim/view.js:149-160 (סוף לילה: שחר וכרטיס, אין מצלמה)" }
+      ]
+    },
+    "10": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/ulam/shomrim/model.js:320 (הדרגה רק לפי נרדמים בלילה שלם); code:src/game/ulam/shomrim/index.js:42; הקשות ומשיכות לא נותנות נקודות" },
+        { "test_he": "חוקים עקביים: קו נבנה רק בין עמדות דולקות, חוק המדרגות ברמה 3 נאכף גם בשבירת קו", "result": "pass", "evidence": "code:src/game/ulam/shomrim/model.js:129-135,186-211" },
+        { "test_he": "נושא הלפיד מעיר כל עמדה שהוא עובר גם בקפיצה בקצה הקו (אין 'דילוג')", "result": "pass", "evidence": "code:src/game/ulam/shomrim/model.js:255-267" },
+        { "test_he": "אין עריכה של הלוח כשהמשחק עצור לבחירה", "result": "fail", "evidence": "code:src/game/ulam/shomrim/model.js:186 (M.drag בלי בדיקת phase); code:src/game/ulam/shomrim/view.js:67,69-81" },
+        { "test_he": "התנגשויות לפי צורה, ריחוף ושקיעה, משקל", "result": "na", "evidence": "code:src/game/ulam/shomrim/view.js (לוח דו־ממדי, אין פיזיקה)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/08-play-early.jpg (מסך דו־ממדי נפרד); code:src/game/ulam/index.js:261 (העולם מושהה מאחור)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/ulam/shomrim/index.js:1-4 (המשחק לא בונה דבר בעולם)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/shomrim/view.js (אין כלים, מנופים או פיגומים; אין צילום סיום: measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/shomrim/index.js:41 (quit מחזיר grade null); code:src/game/ulam/index.js:215-225 (בלי תוצאה אין תשלום ואין שינוי בשיאים)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:255-281 (ledger לפי runId, תשלום רק על שיפור)" },
+        { "test_he": "תוצאה טובה לא אובדת", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:129,161,358 (רק הלילה האחרון בריצה מוחזר)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] , pageErrors=[] , errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:83-87 (הקשה רק מחליפה יעד לאיש הר הבית, בלי ניקוד)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false (הרובוט לא סיים לילה)" },
+        { "test_he": "מעבר לשונית לא מריץ את הלילה ברקע", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:100,167 (visibilitychange פותח השהיה, dt מוגבל ל-0.1)" },
+        { "test_he": "עומס סטטי: המשחק קנבס דו־ממדי; העולם התלת־ממדי מושהה מאחור. המספרים ב-meta (177-189 קריאות ציור, 1.9-2.0 מיליון משולשים) הם של העולם שהרובוט צייר לכל צילום, לא של המשחק. בלולאת הפריים כ-30 createRadialGradient חדשים לכל פריים", "result": "unknown", "evidence": "measure:profiles.pc.load[1].triangles=2002412, calls=189; code:src/game/index.js:2413 (pauseRender); code:src/game/ulam/shomrim/view.js:250-255" },
+        { "test_he": "קליק ימני לא משאיר מצב תקוע", "result": "unknown", "evidence": "guess: view.js:61-67 בלי סינון כפתור; אם תפריט הדפדפן בולע את pointerup, drag.id נשאר וקליק השמאלי הבא נבלע (view.js:63)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין מקלדת בכלל: אין Esc או P להשהיה",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/view.js (אין keydown; השהיה רק בכפתור ❚❚ בפינה, hayei.js:142-158)" } ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לעצור ושום דבר לא קורה; הלילה ממשיך ושומר נרדם.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/ulam/hayei.js:142",
+      "fix_he": "ב-pauseUI של hayei להוסיף Esc/P להשהיה ו-Enter לכפתור הראשי של הכרטיס.",
+      "retest_he": "במחשב: Esc באמצע לילה פותח השהיה, Esc שוב ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני ואמצעי עובדים כמו שמאלי ולא נחסם תפריט הדפדפן",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/view.js:61-67" }, { "type": "code", "ref": "src/game/ulam/shearim/view.js:67" } ],
+      "child_impact_he": "ילד שלוחץ ימני כדי להסתכל שולח בטעות את איש הר הבית, ואולי נפתח תפריט דפדפן מעל המשחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/hayei.js:68-80",
+      "fix_he": "ב-onDown לקבל רק e.button===0 (או מגע), ולהוסיף preventDefault ל-contextmenu על הקנבס ב-shell של hayei.",
+      "retest_he": "קליק ימני על עמדה: איש הר הבית לא זז, אין תפריט, והקליק השמאלי הבא עובד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קצה הקו מצויר 34 פיקסלים מעל הסמן גם בעכבר",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/view.js:44-46,77,339-341" } ],
+      "child_impact_he": "במחשב הקו לא נמצא מתחת לעכבר אלא מעליו; זה מרגיש כמו אפליקציית טלפון מוגדלת, וההצמדה לעמדה קורית לא בדיוק איפה שמכוונים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/shearim/view.js:47",
+      "fix_he": "להחיל את ההיסט רק כש-pointerType==='touch'.",
+      "retest_he": "במחשב: קצה הקו בדיוק בסמן; בטלפון: נשאר מעל האצבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לילה מושלם אובד אם לוחצים 'שוב' ואחר כך יוצאים",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/view.js:129 (בכרטיס הסיום 'שוב' מתחיל לילה חדש באותה ריצה)" }, { "type": "code", "ref": "src/game/ulam/shomrim/view.js:161,358 (M מוחלף; finish מחזיר רק את הדרגה של הלילה האחרון)" }, { "type": "code", "ref": "src/game/ulam/index.js:204,225" } ],
+      "child_impact_he": "ילד עשה לילה מושלם, לחץ 'שוב' כדי לשחק עוד, נכשל ויצא. הנקודות, הכתרים והמונה של 'לילות בלי נרדם' על הלילה המושלם לא נרשמים.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/ulam/shearim/view.js (אותו מבנה restart)",
+      "fix_he": "לשמור את הדרגה הטובה ביותר בריצה ולהחזיר אותה, או לסיים את הריצה (settle) לפני 'שוב' ולפתוח ריצה חדשה.",
+      "retest_he": "מושלם, 'שוב', כישלון, 'יציאה': הכתרים והשיא של המושלם נרשמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונה 'לילות בלי אף נרדם' בכרטיס הסיום לא סופר לילה מושלם שני באותה ריצה",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/view.js:125 (nowClean = best.clean מתחילת הריצה + 1)" }, { "type": "code", "ref": "src/game/ulam/index.js:204 (+1 לריצה בלבד)" } ],
+      "child_impact_he": "שני לילות מושלמים ברצף מראים אותו מספר; הילד חושב שהמשחק לא ספר.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לספור את הלילות המושלמים בריצה ולהחזיר אותם ב-stats.",
+      "retest_he": "שני לילות מושלמים בריצה: המונה עולה בשניים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משחק במסך נפרד מהעולם, בלי זום החוצה לעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-early.jpg" }, { "type": "code", "ref": "src/game/ulam/index.js:261" }, { "type": "code", "ref": "src/game/index.js:2407-2413" } ],
+      "child_impact_he": "הילד יוצא מהעולם התלת־ממדי ללוח מצויר; אין קשר בין השמירה לבין המקדש שבנה, ושום דבר לא נשאר בעולם.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/index.js:251-270",
+      "fix_he": "החלטת בעל המשחק: האם משחקי האולם פטורים מכללים 1, 2, 49 ו-53. אם לא: לפחות להראות בסוף הלילה את הר הבית בעולם עם הלפידים דולקים.",
+      "retest_he": "לפי ההחלטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה שהתחילה לפני סוף האשמורת ממשיכה לשנות קווים מתחת לכרטיס הבחירה",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/model.js:186 (M.drag בלי בדיקת phase)" }, { "type": "code", "ref": "src/game/ulam/shomrim/view.js:67,69-81" } ],
+      "child_impact_he": "הלוח משתנה כשהמשחק אמור לעמוד; קשה להבין למה הקו נראה אחרת אחרי הבחירה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "ב-onMove לבטל גרירה כש-M.phase אינו play, או לבדוק phase ב-M.drag.",
+      "retest_he": "גרירה פעילה ברגע סוף אשמורת: הקו לא משתנה עד שבוחרים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הגבלת אורך קו (linkMax) מוגדרת אבל לא נאכפת",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/shomrim/model.js:20 (CFG.linkMax=120, אין שימוש בקוד)" } ],
+      "child_impact_he": "קו אחד יכול לעבור בכל העמדות; אם הכוונה הייתה להגביל, הרמה קלה ממה שתוכנן.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לאכוף או למחוק, לפי טבלת הרמות.",
+      "retest_he": "קו מעל האורך המותר נדחה עם צליל 'תקוע'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנוע נקי ודטרמיניסטי: הדרגה נקבעת רק לפי נרדמים בלילה שלם, אין ניקוד על הקשות, והתשלום מוגן ב-ledger. גרירה עם לכידת מצביע ורדיוס פגיעה נדיב.",
+    "worst": "במחשב אין מקלדת, הכפתור הימני מתנהג כמו שמאלי, וקצה הקו מצויר מעל הסמן. לילה מושלם יכול לאבוד אם לוחצים 'שוב' ואחר כך יוצאים.",
+    "prototype": "המשחק כולו לוח דו־ממדי נפרד מהעולם; אין לו מצלמה ואין קשר לבנייה. מסך התפריט במחשב ריק ברובו.",
+    "needs_live": [
+      "קליק ימני במחשב: האם נפתח תפריט דפדפן והאם הקליק הבא נבלע",
+      "לילה שלם עד השחר (102 שניות ברמה 1): כרטיס סיום, חגיגת 'ברקאי!', שרשרת האולם; הרובוט לא הגיע לסוף",
+      "רענון באמצע לילה וכניסה חוזרת (מקרי הקצה דולגו)",
+      "קצב הציור של הקנבס בטלפון: כ-30 גרדיאנטים רדיאליים חדשים בכל פריים עם composite lighter ב-DPR 2",
+      "שיהוי ותחושת הגרירה בעכבר"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק אולם דו־ממדי עם מנוע יציב ובלי דרך לרמות בניקוד. במחשב השליטה חלשה: אין מקלדת, כפתור ימני לא מסונן, וההיסט של האצבע הוחל גם על העכבר. לילה מושלם יכול לאבוד ב'שוב', ואין ראיה מהרובוט לסוף לילה, לרענון או לכניסה חוזרת."
+}

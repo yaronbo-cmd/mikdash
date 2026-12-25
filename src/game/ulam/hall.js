@@ -700,6 +700,8 @@ export function hallCss() {
 .u142 .u-cat .u-shead small{font-size:max(12px,calc(13px*var(--k)));opacity:.95}
 .u142 .u-tnew{position:absolute;top:-7px;left:-5px;z-index:2;padding:1px 8px;border-radius:9px;background:linear-gradient(180deg,#C8FF9A,#3AA02A);color:#fff;font-weight:900;font-size:max(12px,calc(13px*var(--k)));text-shadow:0 1px 1px rgba(0,60,0,.6);box-shadow:0 2px 5px rgba(0,0,0,.5),0 0 10px rgba(160,255,110,.8);transform:rotate(-8deg)}
 @media (max-height:380px){.u142 .u-tile{min-height:calc(128px*var(--k))}}
+/* (a phone held sideways: the play button always stands whole at the panel's foot, the star rows on one line) */
+@media (max-height:420px){.u142 .u-side .u-play,.u142 .u-otzside .u-play{position:sticky;bottom:0;flex:none;z-index:1}.u142 .u-otzside .u-sttl{display:none}.u142 .u-otzside .u-srow{padding-top:3px;padding-bottom:3px;min-height:0;row-gap:0}}
 /* ── u153 r1 ── the hall's cards: a new game glows and its ribbon is big; a locked card's lock in a round badge */
 .u142 .u-card.fresh{border-color:#C8FF9A;animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both,u-freshcard 1.8s ease-in-out .4s infinite}
 @keyframes u-freshcard{0%,100%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 8px rgba(160,255,110,.45),inset 0 2px 0 rgba(255,255,255,.6)}50%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 0 3px rgba(160,255,110,.6),0 0 26px rgba(160,255,110,.85),inset 0 2px 0 rgba(255,255,255,.6)}}

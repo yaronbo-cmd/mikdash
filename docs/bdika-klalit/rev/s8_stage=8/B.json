@@ -1,0 +1,158 @@
+{
+  "row": "s8:stage=8",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה שמאלית לגרוף, גרירת קצה המנוף, לחיצה ממושכת להרמה)", "result": "unknown", "evidence": "code:src/game/h131/pit.js:273-305 (המסלול קיים בקוד; הרובוט לא ביצע אף קלט במשחקון: measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה); בתוך משחקון הקוד תומך: code:src/game/h109/director.js:390-398" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=17.8, lookAround=true; code:src/game/h109/director.js:173,338" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; אין מאזין מקשים בהליכה (src/game/twin.js); במשחקון רק Esc ביציאה מהמבט העליון: code:src/game/h109/director.js:399" },
+        { "test_he": "נראה כמו משחק מחשב, הממשק לא נשבר בגודל החלון", "result": "fail", "evidence": "measure:profiles.pc.hud.tightGaps (צוותים חופף את מסך הבית, overlap=true; רווח 2px בין כפתורי הסרגל העליון, תוויות 10.5px)" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעמדה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-399 (גלגלת בשלבים, מבט עליון, 'חזרה לעבודה', Esc); לא צולם בתוך משחקון: measure:profiles.pc.controls.stateBefore=walk|frame1|null" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.cameraReturned=true (בהליכה בלבד); בתוך משחקון לא נבדק" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/08-stage-45s.jpg (האבן כ-10% מרוחב המסך, כ-40% התחתון תפוס בסלעי עפר בחזית; הכוהן בצד ולא מסתיר)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h131/pit.js:302-303,337 (מחליפים צילום רק אחרי עזיבה, unseat(noCam))" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h131/pit.js:512-521 (סרט הנושאים), src/game/h109/director.js:1050,1095-1105" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: הקליטה על האבן היא עיגול מסך סביב מרכזה (code:src/game/h131/pit.js:270), לא צורה" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/08-stage-45s.jpg (בתמונה אחת אין ריחוף נראה; לא נבדק בתנועה)" },
+        { "test_he": "משקל מורגש (חפץ כבד זז באיחור)", "result": "pass", "evidence": "code:src/game/h131/pit-model.js:28-29 (LAG 0.32 ש', עלייה מדורגת); התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h131/pit.js:437-447 (בדיקת הציפורן: כל תנועה סיבובית מתקדמת בקצב קבוע עד הפגם; 'לאט' לא נאכף ואין כישלון)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h131/world.js:4-8,201-214 (הבור על רשת העולם, 7 ק\"מ מערבה; קפיצה לשם וחזרה); camera measure:profiles.pc.stills[07].cam.pos=[-13889,7,2203]" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h131/world.js:142-183,235-241 (נבנה מהשמירה); אין צילום אחרי טעינה או מהזום (measure:edge.skipped)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h131/finale.js:571 (כלי הסיום יורדים) אבל code:src/game/h131/world.js:132 (ארבע יתדות העד נבנות תמיד ולא יורדות) ו-world.js:111-113 + pit.js:529 (העריסה נשארת בבור); אין צילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h131/pit.js:88-91 (שמירת מצב העבודה אחרי כל צעד), model.js:116-117" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h109/director.js:1012-1013 (נעילת ending), model.js:122 (עבודה נספרת פעם אחת)" }
+      ]
+    },
+    "16": {
+      "score": null,
+      "na_reason_he": "לא נבדק: הרובוט דילג על מצבי קצה וניצול בשורת שלב שלם (measure:edge.skipped, exploit.skipped). ממד חובה שלא נבדק חוסם אישור.",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[] (90 שניות בלבד)" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "code:src/game/h131/pit.js:275 (A.busy חוסם קלט בזמן אנימציה); לא נבדק" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "code:src/game/h131/pit.js:88,560-563 (חזרה לבדיקת הציפורן אחרי רענון); לא נבדק" },
+        { "test_he": "כניסה חוזרת לא נותנת ניקוד כפול", "result": "unknown", "evidence": "code:src/game/h109/director.js:1026 (בונוס כוכבים בכל סיום, גם בביקור חוזר: בכוונה לפי כלל 10); לא נבדק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב המקלדת לא עושה כלום: חיצים ו-WASD לא מזיזים את הכוהן",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved=0" }, { "type": "code", "ref": "src/game/twin.js (אין מאזין keydown להליכה)" } ],
+      "child_impact_he": "בן 13 במחשב לוחץ על החיצים או WASD כדי ללכת אל הבור, ושום דבר לא זז. הוא חייב לגרור בעכבר כמו באפליקציה לטלפון.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/twin.js",
+      "fix_he": "להוסיף ב-twin.js הליכה בחיצים וב-WASD, ורווח או Enter להתחלת העבודה הקרובה.",
+      "retest_he": "במחשב, מצב הליכה: חיצים ו-WASD מזיזים את הכוהן; רווח פותח עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הגלגלת לא מזיזה זום בהליכה, בטלפון הצביטה כן",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.distRatio=1" }, { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=5" }, { "type": "code", "ref": "src/main.js:509; src/game/index.js:1484" } ],
+      "child_impact_he": "בהליכה בין הבור למזבח הילד מגלגל את העכבר כדי לראות את ההר, והמצלמה לא זזה. בטלפון זה עובד, במחשב לא.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509",
+      "fix_he": "להוסיף ב-twin.js מאזין גלגלת שמרחיק ומקרב את מצלמת ההליכה, כמו הצביטה שכבר קיימת שם.",
+      "retest_he": "במחשב, מצב הליכה: גלגלת אחורה מרחיקה, קדימה מקרבת, ואז ממשיכים ללכת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בדיקת הציפורן היא חשיפה ולא מיומנות: כל סיבוב מגיע לפגם, 'לאט' לא נאכף",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pit.js:437-447 (du מוגבל בזמן, C.u תמיד מגיע ל-chipU, אין כישלון על מהירות)" } ],
+      "child_impact_he": "הילד מסובב את העכבר מהר ככל שירצה וזה עובד באותו קצב. ההוראה 'לאט' לא אומרת כלום, והפגם תמיד נמצא.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "או לקצר אותה לסרט קצר, או להפוך אותה למיומנות: מהר מדי מדלג על הפגם וצריך לחזור.",
+      "retest_he": "סיבוב מהיר מאוד בבדיקת הציפורן: יש תגובה שונה מסיבוב איטי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלל 69: יתדות העד נשארות במזבח אחרי הסיום, והעריסה נשארת בבור",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/world.js:132 (היתדות נבנות בלי תנאי)" }, { "type": "code", "ref": "src/game/h131/world.js:111-113; src/game/h131/pit.js:529 (העריסה מוחזרת למקומה)" }, { "type": "guess", "ref": "אין צילום סוף שלב: לא ראיתי אם היתדות בולטות מעל היסוד הלבן" } ],
+      "child_impact_he": "אחרי שהיסוד הלבן גמור, עלולות לעמוד סביבו ארבע יתדות עבודה, כאילו העבודה לא נגמרה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "ב-siteSync להסתיר את היתדות כשהסיום הושלם (has('finale') או st.crews); לשקול להוריד את העריסה אחרי pit3.",
+      "retest_he": "צילום מלמעלה של המזבח אחרי הסיום ואחרי טעינה: רק היסוד, בלי יתדות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן קטנה בפריים העבודה והחזית מלאה בסלעי עפר",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-stage-45s.jpg (האבן כ-160 מתוך 1600 פיקסלים; הסלעים בחזית תופסים כ-40% התחתון)" }, { "type": "code", "ref": "src/game/h131/pit.js:60 (SHOT.work)" } ],
+      "child_impact_he": "העין נמשכת לערימת הסלעים הגדולה בחזית, והאבן שצריך לחשוף ולהרים קטנה ורחוקה. קשה לכוון את קצה המנוף לשפה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעלות ולקרב את צילום העבודה כך שהאבן תהיה כ-20 עד 30% מהרוחב, וערימת העפר מחוץ לחזית.",
+      "retest_he": "צילום עבודה ב-1600×900 וב-800×360: מדידת רוחב האבן ושטח החזית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צורות שקופות ורפאים ברקע הבור",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-stage-45s.jpg, pc/09-stage-70s.jpg (מלבנים לבנים שקופים מאחורי החופרים)" }, { "type": "guess", "ref": "אולי דמויות או פיגומים שהשער של הדמויות מעמעם; לא אומת בקוד" } ],
+      "child_impact_he": "ברקע הבור נראים צללים לבנים חצי שקופים, כמו תקלה בתמונה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/figgate.js (השערה)",
+      "fix_he": "לזהות מה מצויר שם ולהסתיר אותו לגמרי או להשאיר אותו אטום.",
+      "retest_he": "אותו צילום עבודה בבור: אין עצמים שקופים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל עליון במחשב: כפתורים צפופים, 'צוותים' חופף את 'מסך הבית'",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.hud.tightGaps: צוותים/מסך הבית overlap=true; רווחים 2px; תוויות 10.5px" } ],
+      "child_impact_he": "לחיצה על 'צוותים' עלולה לפתוח את מסך הבית ולצאת מהשלב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "לפרוס את הסרגל העליון בלי חפיפה ועם רווח של 8 פיקסלים לפחות.",
+      "retest_he": "מדידת HUD ב-1600×900 ו-800×360: אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: יותר ממיליון משולשים בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.load[ready]: calls=175, triangles=1236104; [play-mid]: calls=94, triangles=852096" }, { "type": "measure", "ref": "profiles.pc.load[ready]: calls=323, triangles=2458846" } ],
+      "child_impact_he": "בטלפון אנדרואיד זול זה עלול לקרטע. אינדיקציה בלבד.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש קרטוע, להוריד רמת פירוט לעולם הרחוק כשעובדים בבור.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בבור ובמזבח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השמירה אחרי כל צעד אמיתי והחזרה לאותו צעד אחרי רענון, והמצלמה שלא זזה מתחת לאצבע (pit.js:88-91, 302-303).",
+    "worst": "במחשב אין מקלדת ואין גלגלת בהליכה, והרובוט לא שיחק אף צעד בשלב: את רוב ההתנהגות בתוך המשחקונים אי אפשר לאמת מהראיות.",
+    "prototype": "בדיקת הציפורן היא סרט שמחכה לסיבוב עכבר, לא אתגר; וצילום העבודה בבור נשלט בידי ערימת סלעים.",
+    "needs_live": [
+      "צעד שלם בכל ארבעת המשחקונים בעכבר: גריפה, מנוף, לחיצה, מלבן, יציקה, משיכת הקורות",
+      "גלגלת וכפתור ימני בתוך משחקון, ו'חזרה לעבודה'",
+      "רענון באמצע כל משחקון וכניסה חוזרת אחרי סיום",
+      "צילום סוף שלב ואחרי טעינה: מה נשאר במזבח ובבור",
+      "תחושת המשקל של האבן הכבדה",
+      "FPS בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "השלב עומד בעולם, שומר אחרי כל צעד, והמשחקונים מקבלים עכבר, כפתור ימני וגלגלת בקוד. במחשב אין מקלדת ואין זום בגלגלת בהליכה, יתדות העד נשארות אחרי הסיום, ובדיקת הציפורן לא דורשת מיומנות. הרובוט לא שיחק אף צעד, ולכן מצבי קצה, ניצול וזום בתוך משחקון לא נבדקו. ממד 16 חוסם אישור."
+}

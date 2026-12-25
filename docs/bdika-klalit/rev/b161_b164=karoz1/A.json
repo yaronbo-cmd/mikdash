@@ -1,0 +1,299 @@
+{
+  "row": "b161:b164=karoz1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h161/act-lishkot5.js:76-84 (שלושה כרטיסים שטוחים על קנבס, לא אנשים בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:68 (כרטיס 190×150 בטלפון; החסר ברמה 2: רדיוס 30 = 60px, שורה 72)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:71 (מחווה של החזקה במקום, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:155-160 (כל אצבע בתוך כרטיס נתפסת 'call'; הצביטה של העולם חסומה על קנבס המשחקון, shared.md §2 שורה 120)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:162 (up מוחק את האצבע, אין מצב פתוח)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס עליון + פס 'עד כאן בנוי המשחק' + פס רמז תופסים כ-37% מגובה המסך)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess (הכרטיס האמצעי במרכז המסך; דורש טלפון אמיתי)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "still:phone/05-play-early.jpg ('החזיקו על: כהנים לעבודתכם'); ברמה 2 השורה מתארכת ל-9 מילים: code:src/game/h161/act-lishkot5.js:75" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:61-85 (אין קריאה ל-A.hand); shared.md §5: גלים 4–8 בלי יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:71 (צריך להחזיק 0.45 שנייה; אין שום הדגמה של החזקה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:phone/06-hit.jpg (השורה מתחלפת לקבוצה הבאה)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('לדוכנכם', 'למעמדכם'); still:phone/01-open.jpg ('הכרוז · על מעלת הדוכן')" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "pass", "evidence": "code:src/game/h160/kit160.js:38 (השורה מתעדכנת לפי הצעד)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:74 (רק מילה שדועכת תוך 1.4 שניות + חבטה ורטט; הכרטיס השגוי לא מסומן ואין תגובה בעולם)" },
+        { "test_he": "ברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:74 ('קודם: <הקבוצה>') + שורת הרמז" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:69-70 (קריאה שגויה לא מקדמת, אפשר מיד שוב)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:61-77 (אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:71-72 (20 במקום 40, לא מינוס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:72-73 (גם קריאה חלקית מתקדמת)" },
+        { "test_he": "ניסיון/סקרנות לא נענשים", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:69 (החזקה חוזרת על כרטיס ירוק שכבר נקרא נספרת טעות סדר ומורידה את הקריאה הבאה ל-20 ואת ה'מושלם')" },
+        { "test_he": "הקשה קצרה מקבלת תגובה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:71 + src/game/h139/act3d.js:162 (שחרור לפני 0.45 שנייה: שום דבר לא קורה, שקט)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg; code:src/game/h139/act3d.js:167 (direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט)" },
+        { "test_he": "מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:80 (שם הקבוצה על הכרטיס, שצריך להתאים לרמז, ב-13px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/06-hit.jpg (ה'+40' שקוף־אפור על גבול הכרטיס, כמעט לא קריא)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "still:phone/16-end-budget.jpg (קבוצה שנקראה מסומנת רק בצבע ירוק; הלויים לא זזים בצילום)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:phone/07..14-burst (אין הבהוב בין הפריימים)" },
+        { "test_he": "טקסט לא חתוך ולא גולש", "result": "pass", "evidence": "still:phone/05-play-early.jpg" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אימוג'י של אנשים בכרטיסים נראה כמו אפליקציית לימוד לקטנים; הלשון הארמית־משנאית לא מובנת לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:68-69 (דוכן, מעמד, כרוז: אין דוכן, אין מעמד ואין כרוז על המסך; הלויים מוצגים כתווי מוזיקה 🎶 ולא כאנשים)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:61-85" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האנשים הם אימוג'י בכרטיסים שטוחים; אין קהל תלת־ממדי שעונה לקריאה",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:69 (G_IC: 👨‍🦲 🎶 🧔 🚶)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:76-84 (הכול מצויר על קנבס דו־ממדי)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2392 (מקומות לכהנים, ללויים ולישראל מוגדרים בעולם ולא בשימוש; אין karoz ב-h161/world161.js)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד קורא לכהנים ללכת לעבודתם, ומה שזז זה שישה פרצופי אימוג'י בתוך מלבן סגול. אין דוכן, אין אנשים שרצים, עולים או נעמדים. זה לא מרגיש כמו להיות הכרוז במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:155 (קנבס שכבת־על שמעודד ציור דו־ממדי בכל משחקוני גל 4–8)",
+      "fix_he": "להעמיד שלוש קבוצות דמויות אמיתיות בנקודות שכבר מוגדרות ב-grid.js, ולגרום להן לרוץ, לעלות ולהיעמד. הנגיעה תהיה על הקבוצה בעולם.",
+      "retest_he": "צילום טלפון ברגע הקריאה: דמויות תלת־ממדיות זזות, אין אימוג'י בכרטיסים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נוגעים בכרטיסי ממשק מעל קיר אבן, לא בעולם; המצלמה מכוונת לקיר",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2393 (cam aim [-30,16,0])" }
+      ],
+      "child_impact_he": "מאחורי הכרטיסים רואים רק קיר. הכוהן־הכרוז לא נראה, והילד לא יודע איפה הוא עומד ולמי הוא קורא.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:166 (X.kohen(false) בתחילת כל משחקון)",
+      "fix_he": "מצלמה מהדוכן אל העזרה: הכרוז בשליש השמאלי, הקבוצות מולו. בלי כרטיסים.",
+      "retest_he": "צילום טלפון: הכרוז והקבוצות בפריים, אפס כרטיסים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה ומבט סביב חסומים בתוך המשחקון, ושתי אצבעות בתוך כרטיס יכולות להפעיל קריאה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:155-160 (קנבס touch-action:none, כל אצבע בכרטיס נתפסת)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:72" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes — נבדק רק בהליכה (act=null), לא בתוך המשחקון" }
+      ],
+      "child_impact_he": "ילד שמנסה להתרחק בצביטה כדי לראות את העזרה נשאר תקוע באותה תמונה, ואם אצבע נחה על כרטיס חצי שנייה הוא קורא לקבוצה בלי כוונה ומקבל 'קודם...'.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "להעביר צביטה ומשיכה ימנית מקנבס המשחקון לבמאי (כמו בעולם), ולבטל קריאה כשיש שתי אצבעות.",
+      "retest_he": "צביטה בתוך המשחקון בטלפון: המצלמה מתרחקת, אין קריאה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הדגמה של 'החזיקו'; הקשה קצרה לא עושה כלום ובשקט",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:71 (רק אחרי 0.45 שנייה של החזקה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:162 (אין up ב-KAROZ_ACT: שחרור מוקדם נבלע)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:79 (המשוב היחיד בזמן החזקה: מסגרת צהובה)" }
+      ],
+      "child_impact_he": "ילד בן 9 מקיש כמו בכל אפליקציה. כלום לא קורה, אין צליל ואין הסבר. הוא חושב שהמשחק תקוע.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:27 (stationAct בלי יד־רמז, shared.md §5)",
+      "fix_he": "יד־רמז שמחזיקה על הכרטיס הנכון, טבעת שמתמלאת בזמן ההחזקה, ובהקשה קצרה: 'החזיקו עוד רגע' עם צליל קטן.",
+      "retest_he": "הקשה קצרה בטלפון: מופיעה טבעת או מילה תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה: דוכן, מעמד, כרוז, משמרת יוצאת; 'העזרה' נקרא כ'עזרה'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:68,74 ('שלוש קריאות — וכל העזרה מסתדרת!')" }
+      ],
+      "child_impact_he": "הילד צריך להתאים מילים כמו 'לדוכנכם' ו'למעמדכם' בלי לדעת מה הן. 'כל העזרה מסתדרת' נשמע לו כמו 'כל העזרה מגיעה'.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות את הדוכן ואת מקום המעמד בעולם, ולכתוב 'עזרת ישראל' או 'החצר' במקום 'העזרה'.",
+      "retest_he": "ילד בן 8–9 מסביר במילים שלו לאן הלויים הלכו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הטעות: מילה שדועכת, הכרטיס השגוי לא מסומן, אין תוצאה בעולם",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:74 (order: pop + buzz 30)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (הפופ נעלם אחרי 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:71 (צליל thud)" }
+      ],
+      "child_impact_he": "הילד קרא לקבוצה הלא נכונה ורואה רק כיתוב קטן שנעלם. אין אנשים שמתבלבלים, אין סימון על הכרטיס שנבחר.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "הקבוצה שנקראה בטעות מתחילה לזוז ונעצרת מבולבלת, והקבוצה הנכונה מהבהבת פעם אחת.",
+      "retest_he": "רצף פריימים אחרי קריאה שגויה: רואים את הטעות בעולם יותר מחצי שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החזקה חוזרת על קבוצה שכבר נקראה נספרת טעות ומורידה ניקוד ו'מושלם'",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:69 (g !== M.now() → orderErr)" },
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:72 (הקריאה הבאה 20 במקום 40)" }
+      ],
+      "child_impact_he": "ילד שנהנה לראות את הכהנים רצים ומחזיק שוב על הכרטיס הירוק נענש, בלי להבין למה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "החזקה על קבוצה שכבר נקראה מנגנת שוב את התגובה ולא נספרת כטעות.",
+      "retest_he": "החזקה על כרטיס ירוק: אין 'קודם', הניקוד לא יורד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2: החסר מצויר מחוץ לכרטיס, ברווח בין שתי קבוצות; הקבוצה עדיין מראה שישה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:83 (החסר ב-b.x+b.w+6, ליד הכרטיס השכן)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:81 (תמיד 6 אייקונים בכרטיס, גם כשחסר)" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:75 (שורת רמז של 9 מילים ברמה 2)" }
+      ],
+      "child_impact_he": "הילד לא רואה 'חור' בקבוצה, והאייקון המיותר יושב בין שני כרטיסים, כך שלא ברור למי הוא שייך.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להשאיר מקום ריק בקבוצה, ואת החסר להראות רחוק יותר, בכיוון שממנו הוא צריך להגיע.",
+      "retest_he": "צילום רמה 2 בטלפון (לא צולם בריצה הזו).",
+      "needs_live": true
+    },
+    {
+      "title_he": "גופנים קטנים: שמות הקבוצות 13px, תוויות הפס העליון 10.5px; במחשב הכרטיסים זעירים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:80 (px: 13)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5, flags small-font" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:68 (רוחב מקסימלי 190px גם ב-1600)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "בטלפון צריך לקרוא שם קבוצה בגופן קטן כדי להתאים אותו לרמז. במחשב שלושת הכרטיסים תופסים פס קטן באמצע מסך ענק.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:167 (A.text ברירת מחדל ללא קנה מידה לפי מסך)",
+      "fix_he": "שם קבוצה 16px לפחות, תוויות הפס 12px לפחות, וכרטיסים/קבוצות בגודל יחסי למסך.",
+      "retest_he": "מדידת DOM וקנבס ב-800×360 וב-1600×900.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס מפתחים 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' באמצע המסך בזמן המשחק",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill attn jobs box [231,58,338,38]" }
+      ],
+      "child_impact_he": "ילד רואה הודעה שהמשחק לא גמור, צמודה לשורת ההוראה, ומתבלבל איזו מהן ההוראה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסתיר את הפס בזמן משחקון, או להוציא אותו לגמרי ממה שהילד רואה.",
+      "retest_he": "צילום טלפון בזמן משחקון: רק שורת רמז אחת במרכז העליון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהנים שנקראו 'בורחים' מהכרטיס ונערמים על גבול הכרטיס השכן",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:81 (x ± 40*a בלי גבול)" }
+      ],
+      "child_impact_he": "נראה כמו תקלה: פרצופים חתוכים בין שני כרטיסים ופרצופים כפולים זה על זה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "יבוטל עם קבוצות תלת־ממדיות; עד אז להגביל לתוך הכרטיס.",
+      "retest_he": "רצף פריימים אחרי הקריאה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'+40' שקוף ובניגודיות נמוכה, וקבוצה שנקראה מסומנת רק בצבע",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:79 (done = מילוי ירוק בלבד)" }
+      ],
+      "child_impact_he": "ילד עם קושי בצבעים לא יודע אילו קבוצות כבר נקראו; ה'+40' כמעט לא נראה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "סימן וי או תנוחה שונה לקבוצה שנקראה; '+40' אטום עם קו מתאר.",
+      "retest_he": "צילום אחרי קריאה בגווני אפור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סדר הקריאה הולך משמאל לימין, נגד כיוון הקריאה בעברית",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:68 (i=0 כהנים בצד שמאל)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד מתחיל מימין, מהכרטיס של ישראל, ומקבל 'קודם: כהנים'.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לסדר מימין לשמאל לפי סדר הקריאה, או לפזר את הקבוצות במקומן בעולם.",
+      "retest_he": "ילד בן 9: קריאה ראשונה נכונה בלי טעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "10 השניות הראשונות: כוהן בכיכר ריקה, אין דוכן, אין קהל, לא ברור לאן ללכת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "pc/01-open.jpg" }
+      ],
+      "child_impact_he": "הכיתוב אומר 'על מעלת הדוכן' אבל אין שום דוכן או חץ. הילד רואה ריצוף, ארבעה כפתורים וכיתוב 'גררו כאן כדי ללכת'.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "סימן עבודה בעולם על הדוכן עצמו, ומבט קצר מלמעלה שמראה את העזרה והקבוצות.",
+      "retest_he": "צילום פתיחה בטלפון: הדוכן והיעד בפריים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרמז הוא שורה אחת קצרה שמתחלפת אחרי כל קריאה, והכרטיסים גדולים מספיק לאצבע בטלפון.",
+    "worst": "ילד מקיש, לא מחזיק, ושום דבר לא קורה ובשקט; וכשהוא כן מצליח, מה שזז זה אימוג'י בכרטיס שטוח מעל קיר.",
+    "prototype": "כל המשחקון: שלושה מלבנים סגולים עם אימוג'י, בלי דוכן, בלי כרוז ובלי קהל בעולם, והשלמה מבוססת על קריאת מילה והתאמתה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין 'החזיקו' בלי הדגמה",
+      "האם 0.45 שנייה של החזקה מרגישה נכון באגודל",
+      "טווח האגודלים לכרטיס האמצעי בטלפון לרוחב",
+      "צביטה בתוך המשחקון בטלפון אמיתי",
+      "רמות 2 ו-3 לא צולמו בריצה הזו",
+      "מסך הסיום ו'מושלם!' לא צולמו (נגמר זמן הריצה)",
+      "עוצמת הצלילים bell/thud"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 הכרוז קורא קודם למשמרת הנכנסת ואחר כך ליוצאת (בשבת) — אין מקור מצוטט לסדר הזה בקוד.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה או טיוטה' (src/game/h161/m-lishkot5.js:9 'C (Shabbat): the incoming mishmar is called first')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון הכרוז הוא שלושה כרטיסים סגולים עם אימוג'י מעל קיר אבן. אין דוכן, אין כרוז ואין קהל בעולם, ואין הדגמה של 'החזיקו', כך שהקשה קצרה נבלעת בשקט. רגע הטעות הוא מילה שדועכת, המונחים לא מוסברים והגופנים קטנים. לא מאושר."
+}

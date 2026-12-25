@@ -1,0 +1,236 @@
+{
+  "row": "s0:gram1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בצלבים שעל הדף)", "result": "pass", "evidence": "still:phone/06-play-early.jpg | code:src/game/h140/act-gram.js:60-68" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח: ברמה 2 שלושה צלבים במרחק 11 עד 16px זה מזה; ברמה 1 בין c1 ל-p1 כ-30px", "result": "fail", "evidence": "still:phone/13-L2-open.jpg | still:phone/01-open.jpg | code:src/game/h140/m-gram.js:24 (snap 48)" },
+        { "test_he": "הקו עוקב אחרי האצבע בזמן הגרירה", "result": "pass", "evidence": "code:src/game/h140/act-gram.js:106 | still:phone/42-miss.jpg" },
+        { "test_he": "צביטה לא מתפרשת כמהלך (אבל גם לא עושה כלום)", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, stateKept=true" },
+        { "test_he": "שחרור או ביטול אצבע באמצע גרירה לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag,cancel-mid-drag].stuck.pointersStillDown=0 | still:phone/39-edge-release-mid-drag.jpg" },
+        { "test_he": "אין מחוות מתנגשות: גרירת אגודל ימין להסתכלות הפכה לקו שגוי ולקמט", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg | measure:profiles.phone.controls.lookAroundWorks=false" },
+        { "test_he": "HUD לא מכסה ולא מת: כפתור התפריט נראה אבל מכוסה בקנבס המשחקון", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[gm-rb].coveredBy=canvas.h109-ui.h139-act | code:src/game/h139/act3d.js:155 (z-index 55) | code:src/game/ui.css.js:30 (z-index 20)" },
+        { "test_he": "הכול בטווח האגודלים (לשונית הקיפול במרכז התחתון, צלבים לרוחב הדף)", "result": "unknown", "evidence": "still:phone/09-play-tab0.jpg | guess" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים: רמה 1 תשע מילים, רמה 2 שלוש־עשרה, הודעת הסדר ארבע־עשרה", "result": "fail", "evidence": "code:src/game/h140/act-gram.js:57 | code:src/game/h140/act-gram.js:82 | still:phone/13-L2-open.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h140/act-gram.js:108-109 | still:phone/07-hit.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה (היד מקישה על c1 ואז נעה הצידה לגרירה)", "result": "pass", "evidence": "code:src/game/h140/act-gram.js:108-109 | still:phone/01-open.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא: אחרי הקו הראשון אין צל או תבנית של הקווים הנדרשים; הילד מנחש", "result": "fail", "evidence": "code:src/game/h140/act-gram.js:147-175 (אין ציור יעד) | still:phone/08-play-two-lines.jpg" },
+        { "test_he": "ההוראה ברמה 3 לא סותרת את ההדגמה: כתוב (למטה) והחץ מצביע למעלה", "result": "fail", "evidence": "still:phone/17-L3-ready.jpg | code:src/game/h140/act-gram.js:57 | code:src/game/h140/act-gram.js:113" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית על הדף: קמט מקווקו אדמדם, צליל, רטט, מילה", "result": "pass", "evidence": "still:phone/42-miss.jpg | code:src/game/h140/act-gram.js:82 | code:src/game/h139/act3d.js:85-92" },
+        { "test_he": "ברור לאן לתקן: חץ של 46px ל-1.8 שניות, ואחר כך הטקסט עדיין אומר 'החץ מראה' כשאין חץ", "result": "fail", "evidence": "still:phone/43-miss-2s.jpg | code:src/game/h140/act-gram.js:82 | code:src/game/h140/act-gram.js:98 | code:src/game/h140/act-gram.js:111" },
+        { "test_he": "ניסיון חוזר מיד, העוגן נשאר", "result": "pass", "evidence": "still:phone/43-miss-2s.jpg | code:src/game/h140/m-gram.js:62-73" },
+        { "test_he": "בלי טיימר ובלי ניקוד שלילי (קמט = מילה בלבד)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:90 | measure:edge.cases[miss-on-purpose].after.score=0" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.pointersStillDown=0 | measure:exploit.attempts[*].gained=false" },
+        { "test_he": "הטעות הוגנת: קמט נספר גם על ניחוש של יעד שלא הוצג", "result": "fail", "evidence": "code:src/game/h140/m-gram.js:68-73 | code:src/game/h140/m-gram.js:104-107" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, מונה 'X / 8 קווים' נקרא נכון", "result": "pass", "evidence": "still:phone/07-hit.jpg | code:src/game/h139/act3d.js:121" },
+        { "test_he": "גופן 12px ומעלה ומידע חיוני 16px בנייד: 'המטרה' 11px, שורת המטרה 13.5px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText[המטרה].font=11 | measure:profiles.phone.hud.smallEssentialText" },
+        { "test_he": "שורת ההוראה 16px (מתכווצת עד 11px אם ארוכה)", "result": "pass", "evidence": "still:phone/42-miss.jpg | code:src/game/h139/act3d.js:177" },
+        { "test_he": "ניגודיות: 'צלב זהוב' מצויר חום־זהב כהה על פפירוס חום, הקמט בשקיפות 0.55", "result": "fail", "evidence": "still:phone/01-open.jpg | code:src/game/h140/act-gram.js:168-171 | code:src/game/h140/act-gram.js:163" },
+        { "test_he": "לא רק צבע: הקמט גם מקווקו ויש טקסט", "result": "pass", "evidence": "code:src/game/h140/act-gram.js:163 | still:phone/42-miss.jpg" },
+        { "test_he": "טקסט לא נחתך ולא מכוסה: '+50' ו'קמט' נוחתים על שורת המטרה", "result": "fail", "evidence": "still:phone/09-play-tab0.jpg | still:phone/42-miss.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (צריך וידאו)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד ולא ילדותי", "result": "pass", "evidence": "still:phone/06-play-early.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש: גרמושקה, רגל המחוגה (אין מחוגה במסך), עוגן, קמט, לשונית, עלה החזית, עלה המבט, הגבהים מהמגילה", "result": "fail", "evidence": "code:src/game/h140/act-gram.js:57 | code:src/game/h140/act-gram.js:186 | still:phone/01-open.jpg | still:phone/13-L2-open.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h140/act-gram.js (אין קישורים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין צל של התוכנית: הילד מנחש אילו צלבים לחבר, וכל ניחוש נספר כקמט",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-gram.js:147-175 (paint: אין ציור של הקווים הנדרשים)" },
+        { "type": "code", "ref": "src/game/h140/m-gram.js:68-73 (זוג לא נדרש = קמט ונזק)" },
+        { "type": "still", "ref": "phone/08-play-two-lines.jpg" },
+        { "type": "still", "ref": "phone/13-L2-open.jpg" }
+      ],
+      "child_impact_he": "אחרי הקו הראשון הילד רואה 9 צלבים ולא יודע איזו צורה לצייר. הוא מנסה, מקבל קמט אדום וכוכב פחות, על משהו שלא הראו לו. זה מרגיש כמו מבחן ולא כמו פאזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 צל חלש של כל הקווים הנדרשים (כלל 34), ברמה 2 צל רק לקווי הגובה, ברמה 3 בלי צל. או קו מנוקד חלש שמופיע מהעוגן לקו הבא אחרי 4 שניות בלי פעולה.",
+      "retest_he": "ילד חדש ברמה 1: מסיים 8 קווים עם קמט אחד לכל היותר בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלבים צמודים מדי לאצבע: ברמה 2 שלושה צלבים במרחק 11-16px",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/13-L2-open.jpg (צלבים ב-y 350/382/404 בתמונה x2)" },
+        { "type": "still", "ref": "phone/01-open.jpg (c1 ו-p1 כ-30px זה מזה)" },
+        { "type": "code", "ref": "src/game/h140/m-gram.js:24 (snap 48)" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:65-67 (רדיוס 40)" }
+      ],
+      "child_impact_he": "האצבע מכסה שלושה צלבים בבת אחת. הילד מכוון לקצה הקיר ונוחת על צלב אחר, מקבל קמט ולא מבין למה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לפרוס את דף החזית כך שהמרווח בין צלבים יהיה 48px לפחות ב-800×360 (סקלת גובה גדולה יותר, או זום לעלה בזמן ציור), ולהדגיש בזמן גרירה רק את הצלב שייבחר.",
+      "retest_he": "מדידת מרחק בין כל זוג צלבים במסך 800×360 ו-640×360 בכל רמה: 48px ומעלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אגודל ימין להסתכלות מצייר קו שגוי, וצביטה לא עושה כלום",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg (קמט והודעת 'הקו הזה לא שייך')" },
+        { "type": "measure", "ref": "profiles.phone.controls.lookAroundWorks=false, zoomOutWorks=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (קנבס מסך מלא תופס כל מגע)" }
+      ],
+      "child_impact_he": "הילד שלמד להסתכל סביב באגודל ימין מקבל קמט וענישה. צביטה למבט על לא עובדת בכלל, אז אין דרך לראות את ההר מהטלפון באמצע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155; src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)",
+      "fix_he": "ב-act3d: שתי אצבעות תמיד לצביטה של הבמאי; גרירה שמתחילה רחוק מצלב ומהעוגן (claim מחזיר null) תעבור להסתכלות של הבמאי.",
+      "retest_he": "בטלפון: צביטה פותחת מבט על וחוזרת; גרירה בחצי ימין רחוק מצלב מזיזה מצלמה בלי קמט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור התפריט נראה אבל מת בזמן המשחקון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-rb].flags=covered, coveredBy=canvas.h109-ui.h139-act" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (z-index 55)" },
+        { "type": "code", "ref": "src/game/ui.css.js:30 (.gm z-index 20)" }
+      ],
+      "child_impact_he": "הילד לוחץ על ☰ כדי לצאת או להשתיק, ושום דבר לא קורה. נראה שבור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להעביר את פס ה-HUD מעל קנבס המשחקון, או לפנות את פינת התפריט בקנבס (pointer-events) כך שהמגע יגיע לכפתור.",
+      "retest_he": "במשחקון act3d: הקשה על ☰ פותחת תפריט; מדידת coveredBy ריקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות ארוכות בהרבה מ-5 מילים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-gram.js:57 (9 ו-13 מילים)" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:82 (הודעת הסדר 14 מילים)" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:186" },
+        { "type": "still", "ref": "phone/13-L2-open.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יקרא 13 מילים באמצע משחק. ברמה 2 הוא לא יבין 'הגבהים מהמגילה' וידלג על השורה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה אחת קצרה לכל צעד: 'הקישו על צלב', 'גררו לצלב אחר', 'משכו למעלה'. את הסדר להראות בהדגשת הצלב הבא, לא בטקסט.",
+      "retest_he": "ספירת מילים בכל A.hint: עד 5.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 ההוראה אומרת (למטה) והחץ מצביע למעלה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/17-L3-ready.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:57" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:113" }
+      ],
+      "child_impact_he": "הילד מושך למטה כמו שכתוב, הדף לא זז, ואין לו מושג למה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להוריד את '(למטה)', לכתוב 'משכו את הלשונית למעלה', ולהשאיר את החץ.",
+      "retest_he": "צילום רמה 3 מוכן: הטקסט והחץ באותו כיוון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה; 'רגל המחוגה' כשאין מחוגה במסך",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-gram.js:57 (אין mesh של מחוגה בקובץ)" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:82,186" },
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/11-play-end.jpg (כותרת 'הגרמושקה')" }
+      ],
+      "child_impact_he": "'גרמושקה', 'לעגן', 'רגל המחוגה', 'קמט אדמדם', 'לשונית', 'עלה החזית' - הילד לא מכיר ולא רואה אותם. הוא מבין רק 'הקישו' ו'גררו'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מחוגה אמיתית על הדף שרגלה ננעצת בצלב והזרוע השנייה נמשכת עם האצבע; לשונית עם צורה של לשונית; להחליף מונחים במילים פשוטות.",
+      "retest_he": "כל מונח בהוראות מופיע כחפץ במסך באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החץ לתיקון נעלם אחרי 1.8 שניות, הטקסט ממשיך לדבר עליו",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/42-miss.jpg (חץ קצר)" },
+        { "type": "still", "ref": "phone/43-miss-2s.jpg (אין חץ, אותו טקסט)" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:82,98,111" }
+      ],
+      "child_impact_he": "הילד קורא 'החץ מראה לאן', מחפש חץ ולא מוצא. החץ הוא 46px ליד האצבע ולכן גם מוסתר בזמן שהוא קיים.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להשאיר את החץ עד הגרירה הבאה, להאריך אותו עד הצלב הנכון בהבהוב חלש.",
+      "retest_he": "צילום 2 ו-5 שניות אחרי טעות: החץ עדיין נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים קטנים בשורת המטרה (11 ו-13.5px)",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText[המטרה].font=11" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (13.5px)" }
+      ],
+      "child_impact_he": "את 'המטרה · 1 מתוך 4 עבודות' קשה לקרוא בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.css.js",
+      "fix_he": "12px מינימום לתווית, 16px למידע עיקרי בנייד.",
+      "retest_he": "מדידת HUD ב-800×360: smallText ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'+50' ו'קמט' נוחתים על שורת המטרה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-play-tab0.jpg" },
+        { "type": "still", "ref": "phone/42-miss.jpg" }
+      ],
+      "child_impact_he": "המספר והמילה מתערבבים עם הטקסט ונהיים לא קריאים.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:55",
+      "fix_he": "להקפיץ את המספר והמילה מעל המקום בדף ולא בפס העליון.",
+      "retest_he": "ברצף הפגיעה: שום מילה מעופפת לא חופפת לגלולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'צלב זהוב' שמצויר חום כהה על דף חום",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-gram.js:168-171 (#B07A10 על #D9C79A בתאורה חמה)" }
+      ],
+      "child_impact_he": "הילד מחפש משהו זהוב ורואה סימנים חומים קטנים. הם מתבהרים רק כשהאצבע קרובה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "צלבים בהירים וגדולים יותר עם הילה עדינה כשהם פעילים.",
+      "retest_he": "צילום פתיחה בטלפון: הצלבים מזוהים מיד.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "רגע הטעות בנוי טוב: קמט מקווקו נראה על הדף, צליל ורטט, בלי ניקוד שלילי, והעוגן נשאר אז מנסים שוב מיד. היד־רמז של הקו הראשון מדגימה נכון ונעלמת.",
+    "worst": "אחרי הקו הראשון הילד לא יודע מה לצייר: אין צל של התוכנית, וכל ניחוש נספר כקמט. ברמה 2 הצלבים צמודים מכדי לפגוע בהם באצבע.",
+    "prototype": "הוראות ארוכות עם מונחים ('רגל המחוגה' בלי מחוגה), כפתור תפריט מת, ותיקון ש'החץ מראה' כשהחץ כבר נעלם.",
+    "needs_live": ["האם ילד בן 9 מנחש את צורת הקווים בלי הסבר", "דיוק אצבע על צלבים במרחק 11-30px בטלפון אמיתי", "נוחות משיכת הלשונית 120dp במרכז התחתון", "קריאות הצלבים החומים בשמש ובמסך זול", "תחושת הרטט והצליל של נעילה מול קמט", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "שלושה עלים (תוכנית, חזית, מבט) מתוארים לפי ויטרוביוס, לא מקור מתקופת הבית; כדאי לסמן 'המחשה'", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה' (src/game/h140/m-gram.js:3)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הכישלון עצמו מטופל יפה, אבל הילד לא מקבל את היעד: אין צל של התוכנית והוא נענש על ניחושים. בטלפון הצלבים ברמה 2 צמודים מדי, אגודל ימין מצייר קו שגוי במקום להסתכל, והתפריט מת. ההוראות ארוכות ומלאות מונחים בלי המחשה."
+}

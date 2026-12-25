@@ -4,14 +4,17 @@
  *    a wrong horn shakes. The rest: south / west yesod. The eating: in the court / at home.
  *  · יולדת (by Nikanor): the basket's contents → rich / poor (C: a mixed one → return); which first; the birds' blood below / above the
  *    red line; the mother goes home pure. */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeChatat, makeYoledet, CT } from './m-cards4.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
+import { chatatMan, hornCam, hornWay, yoledetMen, NIKCAM } from './yad160b.js';   // ── bamai-3 ──
 import { stationAct, S4, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit160.js';
 
 const K4 = S4.card4;
 const HORN_NAME = { se: 'דרומית מזרחית', ne: 'מזרחית צפונית', nw: 'צפונית מערבית', sw: 'מערבית דרומית' };
 /** the altar from above: the four horns' screen points (north up, east right) */
-function horns(A) { const cx = A.W / 2, cy = A.H / 2 + 10, r = Math.min(150, A.H / 2 - 90); return { se: { x: cx + r, y: cy + r }, ne: { x: cx + r, y: cy - r }, nw: { x: cx - r, y: cy - r }, sw: { x: cx - r, y: cy + r }, cx, cy, r }; }
-const MIZ = (A) => ({ x: A.W - 110, y: 150, r: 46 });
+function horns(A) { const PH = GOVA1 && A.H < 460, cx = PH ? A.W - 226 : GOVA1 ? A.W - 190 : A.W / 2, cy = PH ? 250 : GOVA1 ? A.H - 190 : A.H / 2 + 10, r = PH ? 64 : GOVA1 ? 78 : Math.min(150, A.H / 2 - 90); return { se: { x: cx + r, y: cy + r }, ne: { x: cx + r, y: cy - r }, nw: { x: cx - r, y: cy - r }, sw: { x: cx - r, y: cy + r }, cx, cy, r }; }
+const MIZ = (A) => (A.H < 460 ? { x: A.W - 66, y: 236, r: 42 } : { x: A.W - 110, y: 150, r: 46 });
 
 /* ───────── חטאת יחיד ───────── */
 export const CHATAT_ACT = stationAct({
@@ -20,8 +23,9 @@ export const CHATAT_ACT = stationAct({
   law: 'ארבע מתנות על ארבע קרנות',
   model: (lv, n) => makeChatat({ lv, n }),
   place: () => ({ x: -38, y: K4.sovev, z: -3.5 }),
-  cam: (A, D) => (D.phase === 'check' ? K4.cam.gate : K4.cam.sovev),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + 1.5, K4.sovev, K4.corners.se.z + 1.5); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); },
+  cam: (A, D) => (D.phase === 'check' ? K4.cam.gate : GOVA1 && D.phase !== 'eat' ? hornCam(K4, (D.phase === 'horns' && D.horn()) || (D.phase === 'rest' ? 'sw' : 'se')) : K4.cam.sovev),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + (PB ? 0.3 : 1.5), K4.sovev, K4.corners.se.z + (PB ? 0.8 : 1.5)); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); if (GOVA1) S.men9 = chatatMan(A, S, K4); },
+  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D); const w = S.way9; if (w && (w.t -= dt) <= 0) { S.way9 = null; try { (X || A.X).shot(w.eye, w.aim, 0.8); } catch (e) { /* */ } } },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase !== 'horns') return null;
@@ -34,7 +38,7 @@ export const CHATAT_ACT = stationAct({
     if (f.role === 'wipe') { if (Math.abs(f.x - f.x0) < 30) { A.pop(A.W / 2, 164, 'קנחו: גררו לאורך שפת המזרק'); return; } D.touch(null, 'wipe'); A.snd('ui'); }
   },
   on: {
-    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn], dx = Math.sign(c.x + 38), dz = Math.sign(c.z + 3.5); try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); X.shot([c.x + dx * 12, K4.sovev + 9, c.z + dz * 12], [c.x, K4.sovev + 1, c.z], 0.9); } catch (er) { /* */ } },   // (the camera goes round the altar with the gifts)
+    gift(e, A, D, S, X) { A.snd('chime'); A.buzz(15); const c = K4.corners[e.horn], dx = Math.sign(c.x + 38), dz = Math.sign(c.z + 3.5); try { X.sparks(c.x, K4.sovev + 2.5, c.z, 10); if (GOVA1) { S.gift9(e.horn); const h = D.phase === 'horns' && D.horn(); if (h && h !== e.horn) S.way9 = hornWay(A, X, K4, e.horn, h); } else X.shot([c.x + dx * 12, K4.sovev + 9, c.z + dz * 12], [c.x, K4.sovev + 1, c.z], 0.9); } catch (er) { /* */ } },   // (the camera goes round the altar with the gifts)
     returned(e, A) { A.pop(A.W / 2, 164, 'זכר הוחזר. חטאת יחיד: נקבה'); }, wrongAnimal(e, A) { A.pop(A.W / 2, 164, 'זה זכר: חטאת יחיד היא נקבה', '#FFC0A0'); },
     goodOne(e, A) { A.pop(A.W / 2, 164, 'זו נקבה: היא כשרה', '#FFC0A0'); }, notNorth(e, A) { A.pop(A.W / 2, 164, 'שחיטתה בצפון', '#FFC0A0'); },
     notSouth(e, A) { A.pop(A.W / 2, 164, 'השיריים על יסוד דרומי', '#FFC0A0'); }, ate(e, A, D, S, X) { A.snd('fanfare'); },
@@ -49,7 +53,7 @@ export const CHATAT_ACT = stationAct({
     if (D.phase === 'north') two(['⬆', 'צפון', () => D.north('north')], ['⬇', 'דרום', () => D.north('south')]);
     if (D.phase === 'horns' || D.phase === 'rest' || D.phase === 'eat') {
       const H = horns(A); A.rr(H.cx - H.r, H.cy - H.r, 2 * H.r, 2 * H.r, 14, 'rgba(180,170,150,.5)', '#E9C46A', 3);
-      A.text('צפון', H.cx, H.cy - H.r - 30, { px: 13 }); A.text('מזרח ⟶', H.cx + H.r + 40, H.cy, { px: 13 });
+      A.text('צפון', H.cx, H.cy - H.r - 30, { px: 13 }); A.text('מזרח ⟶', A.H < 460 ? H.cx : H.cx + H.r + 40, H.cy, { px: 13 });
       for (const h of CT.HORNS) { const p = H[h], did = D.gifts.includes(h), cur = D.phase === 'horns' && D.horn() === h && D.step === 'stroke' && (D.lv === 1 || (D.lv === 2 && !D.gifts.length));   /* (rule 67 r1: A full guidance, B only the first horn, C none: the habit is the test) */ A.disc(p.x, p.y, 34, did ? 'rgba(160,20,30,.85)' : 'rgba(230,220,200,.9)', cur ? '#FFD24A' : '#8A6A3A', cur ? 5 : 3); if (D.lv === 1 || did) A.text(did ? '✓' : String(CT.HORNS.indexOf(h) + 1), p.x, p.y, { px: 16, c: did ? '#FFF' : '#3A2A10', stroke: false }); if (cur) A.seg({ x: p.x + 44, y: p.y - 30 }, { x: p.x + 44, y: p.y + 30 + 8 * Math.sin(A.t * 6) }, '#FFD24A', 4, [6, 6]); }
       const m = MIZ(A); A.disc(m.x, m.y, m.r, 'rgba(201,162,58,.9)', D.phase === 'horns' && D.step !== 'stroke' ? '#FFD24A' : '#8A6A3A', 4); A.disc(m.x, m.y, m.r - 12, '#7A1020'); A.text(D.step === 'wipe' ? 'קנחו ⟷' : 'מזרק', m.x, m.y + m.r + 16, { px: 13 });
       const f = A.has('stroke'); if (f) A.disc(f.x, f.y, 10, '#A01020');
@@ -67,8 +71,9 @@ export const YOLEDET_ACT = stationAct({
   law: 'עשירה: כבש ועוף · ענייה: שני עופות',
   model: (lv, n) => makeYoledet({ lv, n }),
   place: () => ({ x: K4.nikanor.x, y: FL + 2, z: K4.nikanor.z }),
-  cam: () => K4.cam.gate,
-  build(A, D, S) { S.m = kohenMesh(A, { robe: '#6A5A8A' }); S.m.position.set(K4.nikanor.x + 2, FL, K4.nikanor.z + 1.5); },
+  cam: () => (GOVA1 ? NIKCAM(K4) : K4.cam.gate),
+  build(A, D, S) { S.m = kohenMesh(A, { robe: '#6A5A8A', id: 'olat-regel' }); S.m.position.set(K4.nikanor.x + 2, FL, K4.nikanor.z + 1.5); S.f = kohenMesh(A, { robe: '#6A5A8A', id: 'naara-chag' }); S.f.position.set(K4.nikanor.x + 3.4, FL, K4.nikanor.z + 2.7); if (GOVA1) S.men9 = yoledetMen(A, S, K4); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'blood') return 'blood';

@@ -1,0 +1,198 @@
+{
+  "row": "ulam:stage=1sefer",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה על כפתור, עיגול או קלף עובדת", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..3].firstFeedback (צליל ui תוך 1–6ms זמן קיר בכל 4 הלחיצות)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "code:src/game/ulam/sefer/view.js:1 (מסך DOM ו-2D, אין מצלמה; shared.md §2: ulam בלי מצלמה)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/sefer/view-display.js:119-121 (pointerdown בכל כפתור, אין בדיקת button ואין חסימת contextmenu: לחיצה ימנית על הבובה נספרת כנגיעה)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר, חזרה)", "result": "fail", "evidence": "code:src/game/ulam/sefer (grep: אין keydown באף קובץ של הספר)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-play-mid.jpg (רצועת אריחים למעלה ו-60% מהמסך ריק); still:pc/07-play-early.jpg (לוח צד ריק כמעט כולו)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:61 (ResizeObserver מסדר מחדש את המפה והעיגולים); code:src/game/ulam/sefer/view.js:74" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "הספר הוא מסך DOM ו-2D מעל העולם, בלי מצלמה תלת־ממדית. המדידות של המצלמה (zoomOutWorks=false) מודדות את מצלמת העולם המושהית מתחת לאולם, לא את הספר.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (מצלמת העולם שמתחת; האולם עוצר את העולם: src/game/index.js:2413)" },
+        { "test_he": "המטרה בפריים אחרי זום או סיבוב", "result": "na", "evidence": "code:src/game/ulam/sefer/view.js:1" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:24 (עיגולים 48px, מרווח 58px); code:src/game/ulam/sefer/pages.js:147 (אזור פגיעה ≥44px)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "code:src/game/ulam/sefer/view.js:1" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "code:src/game/ulam/sefer/view.js:161 (סוף עמוד = טקס במסך מלא, לא מצלמה)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות ואזורי פגיעה לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/sefer/pages.js:145-149 (פגיעה בפרט רק בזווית שבה הוא נראה, תיבה ≥44px); code:src/game/ulam/sefer/view-map.js:99-117" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/ulam/sefer/art.js (ציור 2D, אין פיזיקה)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/ulam/sefer/view.js:1 (אלבום, אין חפץ כבד)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/ulam/sefer/pages.js:162 + code:src/game/ulam/sefer/view.js:234-235 (האתגר תמיד נגמר; הקשות אקראיות על 3 עיגולים מביאות 'רגיל' ותשלום: src/game/ulam/index.js:225)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/07-play-early.jpg; still:pc/09-play-mid.jpg (מסך סגול כהה מנותק מהעולם; כלל 1 ו-2)" },
+        { "test_he": "מה שהושג נשאר ונשמר אחרי טעינה", "result": "pass", "evidence": "code:src/game/ulam/sefer/view.js:96 (save אחרי כל הצבה); code:src/game/ulam/index.js:177 (save = B.persist); רענון לא נבדק ברובוט: v2.errors='edge cases skipped'" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/sefer/view.js:1 (לא נבנה דבר בעולם; אין כלים או פיגומים)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/sefer/index.js:60-68 (יציאה מחזירה את המצב שנשמר במקום); code:src/game/ulam/index.js:212-217" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259 (ledger) + :284 (משלם רק על שיפור); code:src/game/ulam/sefer/model.js:152 (אין קלף כפול)" },
+        { "test_he": "אין מסך ריק או הבהוב במעבר", "result": "unknown", "evidence": "still:pc/10-end.jpg (חזרה תקינה למסך הרמות); מעבר רציף דורש וידאו" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; measure:profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/ulam/sefer/view-map.js:100,107,109 (c.done ו-q=null חוסמים הקשה כפולה); code:src/game/ulam/sefer/view.js:31 (finish פעם אחת)" },
+        { "test_he": "רענון באמצע לא שובר", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/sefer/model.js:152,188-191 (sweep נותן כל קלף פעם אחת)" },
+        { "test_he": "אין ניקוד או בונוס כפול בחזרה", "result": "fail", "evidence": "code:src/game/ulam/model.js:267 + :245 (אתגר מושלם שחוזר עליו מעלה את הרצף גם כשלא משלם, והרצף מכפיל ×2 משחק הבא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אתגר העמוד אי אפשר להיכשל בו: הקשות אקראיות מביאות 'רגיל' ותשלום",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/pages.js:162" },
+        { "type": "code", "ref": "src/game/ulam/sefer/view.js:234-236" },
+        { "type": "code", "ref": "src/game/ulam/index.js:225" },
+        { "type": "code", "ref": "src/game/ulam/model.js:284-288" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שאפשר ללחוץ על כל העיגולים בלי לחשוב, לסיים את האתגר ולקבל 100 נקודות ו-8 כתרים. המיומנות לא נדרשת לציון הבסיסי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יותר מ-2 טעויות בשאלה אחת מחזירות את השאלה להתחלה, או ש'רגיל' דורש עד מספר טעויות מוגבל ומעליו 'נסה שוב' בלי תשלום.",
+      "retest_he": "רובוט שעונה רק תשובות שגויות עד שהעיגול הנכון נשאר: אין תשלום ואין כתרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל בספר: Esc לא סוגר חלון ולא יוצא",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/*.js (grep keydown: אין)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לסגור את גב הקלף או את האלבום, ולא קורה כלום. צריך לחפש את ה-✕ הקטן בפינה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/hall.js:249",
+      "fix_he": "מאזין keydown אחד ל-sf: Esc סוגר חלון פתוח או חוזר לתוכן; חצים מסובבים את הבובה; מספרים 1–3 בוחרים עיגול/שם.",
+      "retest_he": "פותחים גב קלף ולוחצים Esc: החלון נסגר. במסך התוכן Esc חוזר למסך הרמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה ימנית על הבובה נספרת כנגיעה ופותחת תפריט דפדפן",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/sefer/view-display.js:119-121" } ],
+      "child_impact_he": "באתגר של בגדי הכהן, לחיצה ימנית (הרגל של שחקן מחשב) יכולה להיספר כטעות, ובנוסף קופץ תפריט של הדפדפן.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להתעלם מ-pointerdown עם button≠0 בעכבר, ולחסום contextmenu על הבובה (או להפוך גרירה ימנית לסיבוב).",
+      "retest_he": "באתגר עמוד 3: לחיצה ימנית על הבובה לא משנה את מונה הטעויות ולא פותחת תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הספר נראה כמו אפליקציית טלפון מוגדלת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "ב-1600×900 תוכן הספר הוא רצועה דקה למעלה ושאר המסך סגול ריק; בעמוד המפה הלוח הימני כמעט ריק. זה לא מרגיש כמו ספר אספנות של משחק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/sefer/ui.js",
+      "fix_he": "פריסה למסך רחב: אריחים גדולים שממלאים את הגובה, ספר פתוח בשני עמודים, ולוח הצד עם תמונות הקלפים החסרים.",
+      "retest_he": "צילום 1600×900 של התוכן ושל עמוד: פחות מ-20% שטח ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הספר הוא מסך נפרד מהעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/ulam/index.js:116 (B.hold עוצר את העולם)" }
+      ],
+      "child_impact_he": "פותחים את הספר והעולם נעלם מאחורי רקע סגול. אין קשר בין הקלף שהושג למקום שלו בהר.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/index.js:109",
+      "fix_he": "לפחות: רקע של מבט על העולם מאחורי הספר, ובגב הקלף כפתור 'הראה בעולם' שמעיף את המצלמה אל המקום.",
+      "retest_he": "צילום הספר: רואים את ההר מאחוריו; 'הראה בעולם' מביא את המצלמה למקום הקלף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "8 מתוך 12 עמודים כתוב עליהם 'בבנייה הבאה'",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/ulam/sefer/view.js:67-69" }
+      ],
+      "child_impact_he": "שני שלישים מהספר הם אריחים אפורים עם 'בבנייה הבאה' שרק רועדים בלחיצה. הילד רואה מוצר לא גמור.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להסתיר עמודים שלא קיימים, או להציג אותם כעמודים נעולים עם תנאי פתיחה אמיתי בתוך המשחק.",
+      "retest_he": "צילום התוכן: אין 'בבנייה הבאה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חזרה על אתגר מושלם מנפחת את הרצף ומכפילה נקודות במשחק אחר",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/model.js:267" },
+        { "type": "code", "ref": "src/game/ulam/model.js:245" },
+        { "type": "code", "ref": "src/game/ulam/model.js:268,288" }
+      ],
+      "child_impact_he": "אחרי שזוכרים את הסדר הקבוע של עמוד, משחקים אותו מושלם 3 פעמים (בלי תשלום), והמשחק הבא באולם משלם פי 2.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/ulam/model.js:267",
+      "fix_he": "רצף עולה רק בריצה שמשלמת, או רק בפעם הראשונה למושלם באותה רמה ביום.",
+      "retest_he": "שלוש ריצות מושלמות של אתגר שכבר זהב: u.streak לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באתגר, עיגולי ההטעיה יכולים לשבת על מקום שכבר הוחזר ומסומן בשם",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/pages.js:74-79 (מאגר ההטעיות לא מוציא קלפים שכבר הוחזרו באתגר)" },
+        { "type": "code", "ref": "src/game/ulam/sefer/view-map.js:45 (קלף שהוחזר מקבל שם על המפה)" },
+        { "type": "guess", "ref": "לא נבדק אם העיגול מכסה את השם" }
+      ],
+      "child_impact_he": "ככל שהאתגר מתקדם, אפשר לפסול עיגול רק כי כבר כתוב לידו שם, בלי לדעת את התשובה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "באתגר לבחור הטעיות רק מקלפים שעוד מוסתרים, או להסתיר שמות עד סוף האתגר.",
+      "retest_he": "רובוט: בשאלה האחרונה של עמוד 1 אף עיגול שגוי לא יושב על מקום עם שם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כל קנבס חי מודד את עצמו בכל פריים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/sefer/ui.js:31,37 (getBoundingClientRect בכל פריים לכל liveCanvas)" },
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=194, triangles=2020408 (זה העולם המושהה מתחת לאולם, לא הספר: src/game/index.js:2413)" }
+      ],
+      "child_impact_he": "בטלפון חלש, מפה + זיקוקים + בובה עלולים לגרום לגמגום קל. העולם עצמו מושהה, כך שהעומס התלת־ממדי לא רלוונטי לספר.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/ulam/sefer/ui.js:26",
+      "fix_he": "למדוד רק ב-ResizeObserver ולא בכל פריים; לעצור ציור כשאין אנימציה.",
+      "retest_he": "פרופיילר בטלפון: אין forced layout בכל פריים בעמוד המפה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הקוד מוגן היטב מפני שבירה: הקשות כפולות, יציאה באמצע ושמירה אחרי כל הצבה מטופלים, אין שגיאות, ואין קלף כפול או תשלום כפול.",
+    "worst": "אתגר העמוד תמיד נגמר ומשלם: הקשות אקראיות מביאות 'רגיל'. ובמחשב: אין מקלדת, והמסך נראה כמו אפליקציית טלפון מוגדלת.",
+    "prototype": "8 עמודים 'בבנייה הבאה', מסך סגול מנותק מהעולם, ולוח צד כמעט ריק במפה.",
+    "needs_live": [
+      "רענון באמצע האתגר ובאמצע הצבה (הרובוט דילג על מצבי הקצה)",
+      "האם השם על המפה נראה מתחת לעיגול ההטעיה",
+      "חלקות בטלפון כשיש כמה קנבסים חיים",
+      "האם ילד בן 12 ירצה לחזור לאתגר שהסדר שלו קבוע"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הספר הוא אלבום DOM ו-2D, יציב ושומר נכון, אבל אתגר העמוד לא נכשל לעולם ומשלם גם על הקשות אקראיות. במחשב אין מקלדת, לחיצה ימנית נספרת כנגיעה, והמסך נראה כאפליקציה מוגדלת ומנותק מהעולם, עם 8 עמודים 'בבנייה הבאה'."
+}

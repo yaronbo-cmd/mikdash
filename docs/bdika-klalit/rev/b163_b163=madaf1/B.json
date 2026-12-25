@@ -1,0 +1,548 @@
+{
+ "row": "b163:b163=madaf1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:50 (מצב חבר לא אפשרי בעכבר); קליק על קלף עובד: still:pc/08-play-mid.jpg"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה בעמדה); בתוך המשחקון לא נבדק, הקוד מבטיח מבט על: director.js:390"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h109/director.js:348"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys reacted=false בכל הקבוצות"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (שורת קלפי אימוג'י, טקסט 10.5px בסרגל: measure:profiles.pc.dom.smallFonts=24)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:110 (setPointerCapture)"
+    },
+    {
+     "test_he": "ממשק לא נשבר בגודל חלון אחר",
+     "result": "unknown",
+     "evidence": "code:src/game/h139/act3d.js:101 (fit ב-resize); measure:v2.errors phone640 skipped"
+    }
+   ]
+  },
+  "6": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; בטלפון כן: measure:profiles.phone.controls.probes[pinch-zoom-out].distRatio=5. בתוך המשחקון לא נבדק"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי תקיעה וחיתוך",
+     "result": "unknown",
+     "evidence": "guess: לא נבדק בתוך המשחקון"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (המדף ~9% מהרוחב; המגע בקלפים דו-ממדיים)"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:162 (X.kohen(false)); still:pc/07-play-early.jpg"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.stills 07–09 cam.pos זהה [-20,34,30]"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.play.timedOut=true, ended=false: אין צילום סוף"
+    }
+   ]
+  },
+  "10": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "na",
+     "evidence": "code:src/game/h163/act-yachad.js:88 (אין פיזיקה: בחירה בקלפים)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "pass",
+     "evidence": "still:pc/07-play-early.jpg (שני הכוהנים על הרצפה)"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:131 (הגזר הוא אימוג'י על קלף; אין תנועה או משקל)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h163/m-yachad.js:109 ו-:119"
+    }
+   ]
+  },
+  "12": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h163/act-yachad.js:19 (BOOK.sB7); still:pc/07-play-early.jpg"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "na",
+     "evidence": "code:src/game/h163/m-yachad.js:135 (משחקון מסירה, לא נבנה חלק; נשמר lastShelf בלבד)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:183 (A.G מוסר). אין צילום סוף: measure:profiles.pc.play.ended=false"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:73 (צרור החבר נצרך לפני שמירה)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h163/plan163.js:151 (feat פעם אחת); הערה: כוכבים מצטברים בחזרות (plan163.js:149)"
+    },
+    {
+     "test_he": "אין הבהוב או מסך ריק במעבר",
+     "result": "unknown",
+     "evidence": "guess: אין רצף פריימים (measure:profiles.pc.bursts={})"
+    }
+   ]
+  },
+  "16": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; phone זהה"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h163/act-yachad.js:88 (L.on||L.aside חוסם הקשה שנייה)"
+    },
+    {
+     "test_he": "רענון לא שובר מצב ולא נותן תגמול",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:113 (טעויות אחרי השמירה האחרונה נמחקות); measure:v2.errors edge cases skipped"
+    },
+    {
+     "test_he": "כניסה חוזרת אחרי סיום",
+     "result": "pass",
+     "evidence": "code:src/game/h163/plan163.js:154 (delete s.mid[k]; visit n עולה)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "code:src/game/h163/m-yachad.js:114 (מצב חבר במחשב)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "מצב 'עם חבר על המכשיר' במחשב: אי אפשר להשלים את המסירה יד ליד ברמות 2 ו-3",
+   "dim": 16,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:50 (laneClaim: חצי שמאל = אצבע החבר)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:114 (יד העוזר זזה רק כש-!friend; אין גיבוי)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:99 (יד החבר קיימת רק בזמן שהאצבע שלו לחוצה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/ui163.js:32 (האפשרות מוצעת בלי בדיקת מגע)"
+    }
+   ],
+   "child_impact_he": "במחשב יש עכבר אחד. כשבוחרים 'עם חבר', היד של החבר מופיעה רק כשמחזיקים בחצי השמאלי, והמסירה דורשת להחזיק בחצי הימני באותו זמן. אי אפשר. אין טיימר ואין עוזר שנכנס במקום. הילד תקוע מול המדף.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h163/ui163.js:32",
+   "fix_he": "להסתיר את 'עם חבר על המכשיר' כשאין מגע, או לתת לחבר מקשים (למשל W/S) ולמחזיק העכבר את העכבר; גיבוי: אחרי כמה שניות בלי יד חבר העוזר נכנס.",
+   "retest_he": "במחשב 1600×900 בעכבר: לבחור 'עם חבר', להיכנס ל-#b163=madaf2 ולסיים מסירה של 3 פעמים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "במחשב בעמדה (מצב הליכה) הגלגלת לא מרחיקה, כפתור ימני לא מסתכל והמקשים לא מזיזים",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.lookAroundWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[arrows,wasd].change.moved=0, reacted=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/06-after-keys.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 13 במחשב מגיע לעמדה, מגלגל את הגלגלת ולוחץ על החצים ו-WASD, ושום דבר לא זז. בטלפון הצביטה כן מרחיקה פי 5. במחשב הוא מרגיש שהמשחק לא שלו.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "shared.md §2: twin.js פעיל בכל מחשב לרוחב, אין לו גלגלת; main.js:509",
+   "fix_he": "לתת לגלגלת זום במצב הליכה (כמו הצביטה ב-twin.js:410), כפתור ימני להסתכלות, ו-WASD/חצים להליכה.",
+   "retest_he": "במחשב: בעמדת מדף המסירה, 3 חריצי גלגלת החוצה וחזרה, גרירה ימנית, WASD: המצלמה זזה והמצב נשמר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בתוך המשחקון כפתור ימני לא מסתכל סביב: הקנבס של המשחקון חוסם אותו",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:153 (קנבס במסך מלא עם המחלקה h109-ui)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:348 (hudEl מדלג על h109-ui)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:158 (רק מבטל תפריט דפדפן)"
+    }
+   ],
+   "child_impact_he": "בזמן בחירת הגזרים לחיצה ימנית לא עושה כלום. אין 'קצת אופק' כמו בכלל 61.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:348",
+   "fix_he": "להעביר לבמאי גרירה ימנית ממנגנון act3d כשה-claim לא תפס אותה.",
+   "retest_he": "במחשב בתוך #b163=madaf1: גרירה ימנית על שטח ריק: המצלמה מסתובבת וחוזרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מקלדת בכלל: לא בהליכה ולא במשחקון",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys: כל הקבוצות reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:153-158 (רק pointer, אין keydown)"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לא יכול לבחור גזר במקשים 1–6 או להזיז את היד במסירה בחצים. כל דבר רק בקליק. מרגיש כמו אפליקציה מוגדלת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:153",
+   "fix_he": "מקשים 1–6 לבחירת גזר, חצים למעלה/למטה ורווח להחזקה במסירה.",
+   "retest_he": "במחשב: לסיים את רמה 1 ורמה 2 רק במקלדת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הצלחה בלי מיומנות ברמה 1: חצי מהניקוד ניתן על המתנה, והגזרים הפסולים מסומנים באייקון",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:109 (שלב המדף: השותף לוקח לבד, +40 מתוך 80)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:52 (ברמה 1 meets=0: אין מסירה יד ליד)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:131 (💧🐛🍇 על הקלף ברמות 1–2)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:87 (הקשה על כל 6 הקלפים = 10+40 = 50/80, 2 כוכבים)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ילד יכול ללחוץ על כל ששת הקלפים בלי לקרוא ולקבל 2 כוכבים. מי שמדלג על שלושת הקלפים עם האייקון מקבל 'מושלם'. אחר כך רק מחכים שהשותף ייקח.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להוריד את האייקונים כבר מרמה 1 ולהראות את הפגם בחומר (סדק, רטיבות, חור תולעת על גזר תלת-ממדי); לתת לשלב המדף פעולה (להניח כל גזר במקומו) במקום ניקוד על המתנה.",
+   "retest_he": "רמה 1: הקשה על כל 6 הקלפים צריכה לתת כוכב אחד לכל היותר; ניקוד שלב המדף רק אחרי פעולה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במסירה יד ליד: מי שלא נוגע לא נענש, והיד חוזרת לאותו מקום עד שתופסים",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:119 (החטאה נספרת רק אם _tried)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:115 (spotOf(n,j): j לא משתנה בהחטאה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:24 (פתיחה 0.95 ש׳, צריך 0.22 ש׳)"
+    }
+   ],
+   "child_impact_he": "ילד חכם מחכה שהיד תיפתח, רואה איפה, ורק אז מזיז את העכבר אליה. אין החטאות ותמיד מושלם. אין כאן תזמון אמיתי.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לספור החטאה גם כשלא הושיטו בזמן; להחליף מקום אחרי החטאה; להקטין את החלון ברמה 3.",
+   "retest_he": "רמה 2: לחכות מחזור אחד בלי לגעת ואז לתפוס: אסור שהציון יישאר מלא.",
+   "needs_live": true
+  },
+  {
+   "title_he": "רענון או יציאה באמצע מוחקים טעויות: שמירת האמצע רק ב-ready וב-catch",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:113 (snapAt: ['ready','catch'])"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:36 (שחזור midGet בכניסה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:49 (midSave רק באירועי snapAt)"
+    }
+   ],
+   "child_impact_he": "מי שבחר גזר פסול או פספס יד יכול לרענן ולחזור: הטעויות שאחרי השמירה האחרונה נמחקות. ילד בן 13 יגלה את זה מהר ויצבור 'מושלם' בלי לשחק טוב.",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/h160/kit160.js:49",
+   "fix_he": "לשמור גם באירועי bad, miss ו-wrong (כל שינוי ניקוד), או לשמור את מוני הטעויות מיד.",
+   "retest_he": "בשמירה רגילה (לא דף בדיקה): לבחור גזר פסול, לרענן, להיכנס שוב: מונה bad נשאר 1.",
+   "needs_live": true
+  },
+  {
+   "title_he": "צרור של חבר נצרך מהשמירה עוד לפני שמשחקים, ויציאה באמצע מאבדת אותו",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:73 (Y.shelfIn.splice בבניית המודל)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:113 (אין שמירה באירוע given)"
+    }
+   ],
+   "child_impact_he": "חבר הכין לילד גזרים בצרור. הילד נכנס, יוצא לפני התפיסה הראשונה, ובחזרה הצרור נעלם והוא מתחיל להכין לבד.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "להוציא את הצרור מ-shelfIn רק בסיום המשחקון, או לשמור snapshot באירוע given.",
+   "retest_he": "לפתוח צרור, להיכנס למדף, לצאת לפני תפיסה, לשמור ולטעון: הצרור עדיין שם.",
+   "needs_live": true
+  },
+  {
+   "title_he": "החפץ שעובדים עליו לא בעולם: קלפים עם אימוג'י על המסך, והמדף התלת-ממדי קופסה קטנה (~9% מהרוחב)",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:81 (A.box 2.4×0.12×0.8 flatShading)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:130-131 (pileRect: קלפים דו-ממדיים עם 🪵)"
+    }
+   ],
+   "child_impact_he": "המצלמה מראה מדף רחוק ושני כוהנים, אבל הילד לוחץ על שורת קלפים בתחתית המסך. לא רואים גזר אמיתי, לא רואים את הפגם בעץ, ולא רואים את הגזר עולה על המדף.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:54 (A.box)",
+   "fix_he": "גזרים תלת-ממדיים על המדף/ערימה בעולם, שנבחרים בקליק ישיר; מצלמה קרובה יותר שבה המדף 30% מהרוחב.",
+   "retest_he": "צילום pc באמצע הבחירה: הגזרים נראים בעולם והמדף תופס לפחות 30% מהרוחב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה: 624 קריאות ציור ו-2.09 מיליון משולשים במחשב, 427 ו-1.14 מיליון בטלפון",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[play-mid].calls=624, triangles=2093142"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[play-mid].calls=427, triangles=1138068"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[ready].calls=259"
+    }
+   ],
+   "child_impact_he": "המספרים מעל תקציב הנייד (300 קריאות, 500 אלף משולשים). בטלפון חלש זה יכול לגמגם. כניסה למשחקון מכפילה את הקריאות (259 ל-624).",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לבדוק מה מכפיל את הקריאות בכניסה למשחקון (צללים/workRes/MSAA); לאחד גאומטריות בעולם.",
+   "retest_he": "מדידת renderer.info ובדיקת FPS באנדרואיד אמיתי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "המדף והכוהנים נעלמים בסוף: אין לעמדה סימן קבוע בעולם",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:183 (A.G מוסר בסוף)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:81-85 (המדף והדמויות בתוך A.G)"
+    }
+   ],
+   "child_impact_he": "כלל 69 מתקיים (הכלים יורדים, ולא נבנה כאן דבר), אבל גם 'מדף המסירה' עצמו נעלם. כשחוזרים לעמדה רואים טבעת ולא מדף.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להשאיר מדף קבוע בעולם בכתובת S7.madaf, ולהסיר בסוף רק את הדמויות והאפקטים.",
+   "retest_he": "אחרי סיום ויציאה לזום: המדף עומד במקומו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לחיצה ימנית על קלף בוחרת אותו",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:88 (claim לא בודק f.button)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:104 (button נשמר ולא נבדק)"
+    }
+   ],
+   "child_impact_he": "שחקן שמנסה להסתכל בכפתור ימני מעל הקלפים בוחר גזר פסול בטעות ומקבל קנס.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:104",
+   "fix_he": "להתעלם מ-button 2 ב-claim של בחירה, ולהעביר אותו להסתכלות.",
+   "retest_he": "לחיצה ימנית על קלף: לא נבחר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כוכבים מכל חזרה נצברים בלי גבול ליעד השבועי, גם מהרמה הקלה",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/plan163.js:149 (st.stars += stars בכל משחק)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/plan163.js:174 (יעד השבוע לפי כוכבים שנצברו)"
+    }
+   ],
+   "child_impact_he": "אפשר למלא את היעד השבועי על ידי חזרה על רמה 1 הקלה (קלפים מסומנים והמתנה).",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "לתת כוכבים ליעד רק בשיא חדש או ברמה הנוכחית, או לתקרה לכל משחקון ביום.",
+   "retest_he": "5 חזרות על madaf1 מושלם: היעד השבועי לא מתמלא מהן לבד.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הקוד יציב: אין שגיאות קונסול, הקשה כפולה על קלף חסומה, והכלים והדמויות של המשחקון יורדים בסוף (act3d.js:183).",
+  "worst": "במחשב: מצב 'עם חבר' נתקע במסירה יד ליד, ובעמדה עצמה גלגלת, כפתור ימני ומקשים לא עושים כלום.",
+  "prototype": "החפץ הוא שורת קלפים עם אימוג'י מעל העולם, והמדף התלת-ממדי הוא קופסה. ברמה 1 חצי מהניקוד ניתן על המתנה.",
+  "needs_live": [
+   "האם בתוך המשחקון הגלגלת מגיעה למבט על וחוזרת לעבודה במחשב",
+   "משחק מלא של רמות 2 ו-3 (לא צולמו: row time budget)",
+   "מצב חבר במחשב ובטלפון, שני אגודלים בבת אחת",
+   "רענון באמצע בשמירה רגילה",
+   "FPS ו-draw calls בטלפון אמיתי",
+   "תחושת התזמון של יד העוזר (P=2.6 ש׳)"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "עץ גפן נפסל למערכה עם ציון 'תמיד ב, ג'; וקטע הקוד אומר 'no olive or vine wood' בתמיד ב:ג ואילו בשורה אחרת 'Tamid 2:3'. כדאי לוודא שהמשנה מונה זית וגפן ושהציון במשחק מדויק.",
+   "rule_or_source": "כלל 37: כל טענה עם מקור ובדיקת הלשון במקור (act-yachad.js:61, m-yachad.js:28)",
+   "verified": false
+  },
+  {
+   "claim_he": "'עץ לח: לא למערכה' מוצג בלי מקור, לעומת שני הפגמים האחרים.",
+   "rule_or_source": "כלל 37 (act-yachad.js:61)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "במחשב העמדה כמעט בלי שליטה: אין זום, אין מבט ימני ואין מקלדת. במצב 'עם חבר' עכבר אחד לא יכול להשלים את המסירה (S0). ברמה 1 אפשר להצליח בלי מיומנות, ורענון מוחק טעויות. רמות 2–3 וסוף המשחקון לא צולמו."
+}

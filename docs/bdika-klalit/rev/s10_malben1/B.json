@@ -1,0 +1,108 @@
+{
+  "row": "s10:malben1", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה מהצוות החוצה מושכת, החזקה על המרכז מורידה", "result": "fail", "evidence": "code:src/game/h133/malben.js:92 (move ריק: בזמן הגרירה שום דבר לא זז ואין חץ כוח; הכול נקבע רק בשחרור, ועוד 0.5 שנייה עיכוב malben-model.js:15)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=3.55, zoomOutWorks=true" },
+        { "test_he": "כפתור ימני מסתכל סביב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true, stateKept=true; still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל אחר", "result": "pass", "evidence": "still:pc/07-play-begin.jpg; measure:profiles.phone640 complete" }
+      ] },
+    "6": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.moved=0, zoomOutWorks=false; code:src/game/h133/malben.js:193 + src/game/h109/director.js:426" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; measure:controls.probes[right-drag].stateKept=true" },
+        { "test_he": "החפץ הפעיל גדול (30% רוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-begin.jpg (המלבן כ-37% מהרוחב); code:src/game/h133/malben.js:176 (הכוהן יוצא)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h133/malben.js:77 (צילום קבוע אחד לכל העבודה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h133/malben.js:146,148; still:pc/22-burst-end-2.jpg" }
+      ] },
+    "10": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (המלבן נעצר לפני השפה)", "result": "pass", "evidence": "code:src/game/h133/malben-model.js:53 (LIMIT 1.5 ועצירה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h133/malben.js:47,63,72 + src/game/h133/world.js:98 (בביקור ראשון הפיגומים מוסתרים והאנשים מוצבים בגובה 3 אמות); still:pc/20-play-mid.jpg" },
+        { "test_he": "משקל מורגש (עיכוב ובלימה)", "result": "pass", "evidence": "code:src/game/h133/malben-model.js:14-15,48-50" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps].gained=true, stepCompleted=true, delta.score=60" }
+      ] },
+    "12": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg, pc/03-wheel-out.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום", "result": "pass", "evidence": "still:pc/29-play-world.jpg; code:src/game/h133/world.js:107" },
+        { "test_he": "נשאר אחרי טעינה מחדש", "result": "unknown", "evidence": "measure:edge.reentry.progressKept=false (אבל דגל ה-hash מוחק את השמירה בכל טעינה, לכן לא ניתן לשפוט)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h133/world.js:98 (פיגומים וערמות רק עד שהגוף עומד); code:src/game/h133/malben.js:143,195 (המלבן והחבלים נעלמים, root מוסר)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h133/malben.js:43-45,102,187 (keep שומר את מצב המלבן)" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/30-end.jpg, phone/28-after-end.jpg (מסך סיכום כחול בלי העולם)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "guess: code:src/game/h133/malben.js:130-133,147 (הניקוד ניתן לפני המילוי, והעבודה נסגרת רק בסוף)" }
+      ] },
+    "16": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps].delta.score=60 (מנגד edge.cases[rapid-taps].delta.score=0 אחרי ההנחה)" },
+        { "test_he": "רענון באמצע לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, restartedClean=true" },
+        { "test_he": "כניסה חוזרת לא שוברת מצב", "result": "pass", "evidence": "measure:edge.reentry.firstPlay.delta.score=240, errors none; still:phone/29-reentry.jpg" },
+        { "test_he": "עזיבת אצבע/ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; code:src/game/h133/malben.js:191" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "צביטה לא מוציאה לזום במהלך העבודה בטלפון", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.moved=0, zoomOutWorks=false" }, { "type": "code", "ref": "src/game/h133/malben.js:193 holds() מחזיר true לכל אצבע שנגעה" }, { "type": "code", "ref": "src/game/h109/director.js:426 הצביטה נחסמת כש-act.holds() אמת" } ],
+      "child_impact_he": "ילד בטלפון צובט כדי לראות את העולם, ושום דבר לא קורה. האצבע הראשונה נחשבת 'מחזיקה' ולכן הצביטה לא נספרת.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:426",
+      "fix_he": "holds() יחזיר אמת רק כשהאצבע באמת מחזיקה ידית (החזקה על המרכז אחרי השהייה), או שהבמאי יזהה צביטה לפי שתי אצבעות שנעות זו אל זו גם אם הראשונה על החפץ.",
+      "retest_he": "בטלפון 800×360: צביטה 300→60 פיקסלים באמצע העבודה; המצלמה עולה וחוזרת, המלבן לא זז.", "needs_live": false },
+    { "title_he": "הצוותים מרחפים באוויר בביקור הראשון: הפיגומים מוסתרים", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/malben.js:47 own('upper',true) מסתיר את פיגומי העולם" }, { "type": "code", "ref": "src/game/h133/malben.js:63 פיגומי העבודה נבנים רק ב-upperBefore" }, { "type": "code", "ref": "src/game/h133/malben.js:72 fixedY = F+3" }, { "type": "code", "ref": "src/game/h133/world.js:98" }, { "type": "still", "ref": "pc/20-play-mid.jpg" } ],
+      "child_impact_he": "בפעם הראשונה שמונה האנשים עומדים בגובה שלוש אמות בלי שום דבר מתחתם. במבט מהצד או בזום החוצה זה נראה כמו באג.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לבנות את הפיגומים הקצרים בתוך העבודה גם בביקור הראשון (להסיר את התנאי upperBefore בשורה 63), או לא להסתיר אותם ב-own.",
+      "retest_he": "שמירה נקייה, #malben1, זום החוצה בגלגלת: כל אדם עומד על פיגום.", "needs_live": false },
+    { "title_he": "הקשות אקראיות הניבו ניקוד וסיום צעד", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[spam-taps]: 30 הקשות בלי כיוון, delta.score=60, hits=2, stepCompleted=true, gained=true" }, { "type": "still", "ref": "phone/40-exploit-after.jpg" }, { "type": "guess", "ref": "המנגנון לא אותר בקוד: הקשה אינה גרירה (MA.TAP) והנחה מ-dx=1.4 אמורה לסדוק; ייתכן שהניקוד בא מהקשות על ה-HUD" } ],
+      "child_impact_he": "אם זה אמיתי, ילד שמקיש בלי מטרה מקבל נקודות בלי למשוך ולכוון.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לשחזר ידנית ולמצוא מאיפה בא הניקוד; אם מההחזקה: לבדוק בבדיקת ההחזקה (malben.js:120) שהאצבע עדיין למטה.",
+      "retest_he": "30 הקשות אקראיות על העולם: הניקוד וההתקדמות לא משתנים.", "needs_live": true },
+    { "title_he": "אין שום מקש מקלדת בעבודה", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape — reacted=false" } ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חצים או רווח ולא קורה כלום; אין דרך מקלדת להוריד או למשוך.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "מקשים בסיסיים: חצים מושכים את הצוות בכיוון, רווח מוריד (\"מרפים יחד\"), Esc חוזר לעבודה.",
+      "retest_he": "במחשב: חץ ימינה מזיז את המלבן מזרחה, רווח מוריד אותו.", "needs_live": false },
+    { "title_he": "בגרירה לא רואים כלום: הכוח נקבע רק בשחרור", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/malben.js:92 move() {} ריק" }, { "type": "code", "ref": "src/game/h133/malben.js:95-99 המשיכה מחושבת רק ב-up" }, { "type": "code", "ref": "src/game/h133/malben-model.js:15 LAG 0.5" } ],
+      "child_impact_he": "גוררים עם העכבר ושום דבר לא מגיב: לא החבל נמתח, לא חץ, לא מספר. רק חצי שנייה אחרי השחרור המלבן זז, וקשה ללמוד כמה חזק למשוך.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בזמן הגרירה: החבל נמתח והצוות נשען לאחור לפי האורך, וקו חלש מראה לאן המלבן ייעצר. העיכוב יישאר אחרי השחרור.",
+      "retest_he": "רצף פריימים בזמן גרירה: החבל והצוות משתנים לפני השחרור.", "needs_live": true },
+    { "title_he": "סוף העבודה על מסך כחול מנותק, והניקוד שם מראה 0", "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/30-end.jpg" }, { "type": "still", "ref": "pc/31-after-end.jpg (זהה בבתים)" }, { "type": "still", "ref": "phone/28-after-end.jpg" }, { "type": "still", "ref": "pc/29-play-world.jpg (HUD: 240)" } ],
+      "child_impact_he": "אחרי שבנה את גוף המזבח, הילד עובר למסך כחול בלי העולם, ושם כתוב 0 נקודות בזמן שלמעלה היו 240. זה מבלבל ומוריד מהסיפוק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן מעל העולם והבניין (כלל 19); לוודא שהמספר נספר עד הניקוד האמיתי.",
+      "retest_he": "בסוף #malben1: הבניין נראה מאחורי הכרטיס והמספר שווה לניקוד שקיבל.", "needs_live": true },
+    { "title_he": "יציאה בזמן המילוי עלולה לתת את הניקוד פעמיים", "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/malben.js:130-133 הניקוד ניתן מיד בנחיתה" }, { "type": "code", "ref": "src/game/h133/malben.js:43 מצב שנחת נזרק בכניסה חוזרת" }, { "type": "code", "ref": "src/game/h133/malben.js:147-148 העבודה נסגרת רק אחרי כ-8 שניות של סרטים" }, { "type": "guess", "ref": "לא נבדק אם הבמאי מבטל ניקוד של עבודה שלא נגמרה" } ],
+      "child_impact_he": "ילד שיוצא או מרענן בזמן המילוי יכול לקבל שוב 40 נקודות על אותה עבודה.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לרשום את העבודה כגמורה ואת הניקוד ברגע הנחיתה, והסרטים יבואו אחר כך; או לשמור landed ולהמשיך ממנו.",
+      "retest_he": "הנחה מושלמת, רענון בזמן המילוי, משחק שוב: הניקוד הכולל לא עולה פעמיים.", "needs_live": true },
+    { "title_he": "עומס סטטי מעל התקציב בנייד", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.load[ready]: calls=314, triangles=1068710 (תקציב 300 / 500 אלף)" }, { "type": "measure", "ref": "profiles.pc.load[ready]: calls=598, triangles=2134196" } ],
+      "child_impact_he": "בטלפון חלש העבודה עלולה לגמגם; לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק איפה המשולשים בעולם (צל, דמויות, הר) ולהוריד רמת פירוט בזמן עבודה.",
+      "retest_he": "renderer.info בנייד: עד 300 קריאות ו-500 אלף משולשים; FPS בטלפון אמיתי.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת והמבט בכפתור ימני עובדים בלי לאבד את המצב, והמצלמה חוזרת בדיוק לאותה עמדה. הפיגומים יורדים בסוף והגוף הלבן נשאר בעולם.",
+    "worst": "בטלפון אין צביטה לזום בכלל, ובמחשב הגרירה לא מראה כלום עד השחרור. ברמה 1 משיכה אחת והחזקה מספיקות ל-3 כוכבים (הרובוט עשה pulls=1).",
+    "prototype": "המלבן הוא ארבע קופסאות, החבלים קופסאות מתוחות, והמילוי הוא קופסה לבנה שגדלה. מסך הסיום הכחול נראה מנותק מהעולם.",
+    "needs_live": [ "תחושת המשקל והעיכוב של חצי שנייה בגרירה בעכבר", "האם ההקשות האקראיות באמת נותנות ניקוד", "ספירת הנקודות במסך הסיום", "FPS בטלפון עם מיליון משולשים", "האם האנשים נראים מרחפים במבט מהצד", "שמירה אמיתית אחרי רענון בלי דגל hash" ]
+  },
+  "sources_flags": [
+    { "claim_he": "האפיון שהקוד מצטט (shlav-10-he.md) חסר בריפו, ולכן אין מול מה לבדוק את פרטי המילוי (חלוקים, סיד, זפת, קוניא) ואת מידות 28 על 28", "rule_or_source": "כלל 37: כל טענה עם מקור; map.json notes: spec shlav-10-he.md cited by code is absent", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "במחשב המצלמה טובה, אבל אין מקלדת והגרירה לא מראה כלום עד השחרור. בטלפון הצביטה לזום חסומה (S1). בביקור הראשון הצוותים עומדים באוויר, הסיום על מסך כחול מנותק, והקשות אקראיות הניבו ניקוד בבדיקת הניצול."
+}

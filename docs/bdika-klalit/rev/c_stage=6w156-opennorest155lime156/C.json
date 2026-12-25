@@ -1,0 +1,92 @@
+{
+  "row": "c:stage=6w156-opennorest155lime156",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/nihul156/model.js:204 (k = min(k, עודף, 3) נקבע לבד; הכפתור שולח תמיד את המקסימום, src/game/nihul156/index.js:178)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (יש 4 אבנים אבל הכפתור אומר 'לשרוף 0 אבנים עודפות'; ההסבר למה 0 נמצא בכרטיס הסוחר: 'שומרים 6')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/nihul156/index.js:138-139 (לחיצה אחת, אין איכות, אין ניקוד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/nihul156/index.js:178 (הכפתור באותו כרטיס במחסן)" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/nihul156/model.js:294 (הסיד מגיע רק אחרי העבודה הבאה; בינתיים אין מה לעשות בכבשן)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/nihul156/index.js:139 (צליל, רטט וטוסט סינכרוניים בלחיצה; לא נמדד, הרובוט לא שרף אבן: measure:profiles.pc.play.screen.open.buttons, אין עודף)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/nihul156/index.js:138-139" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul156/index.js:139 (snd('coin') + buzz(25) + toast)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "code:src/game/nihul156/index.js:138 (אין איכות בפעולה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "na", "evidence": "code:src/game/nihul156/index.js:138-139" },
+        { "test_he": "תגובה ייחודית ולא 'אותה חגיגה לכל דבר'", "result": "fail", "evidence": "code:src/game/nihul156/index.js:131,139,252,257,381 (אותו coin+buzz+toast למכירה, תוספת, כבשן, יפו, חבל, שליח)" },
+        { "test_he": "התוצאה נראית ברגע שהיא קורית", "result": "fail", "evidence": "code:src/game/nihul156/index.js:342 (טוסט הסיד מהמחצבה אחרי 3.4 שניות) ושורה ~346 (נחיתה אחרי 4.8 שניות)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/nihul156/index.js:176-178 (הכבשן הוא אימוג'י 🔥 וטקסט בכרטיס DOM); still:pc/08-screen-open.jpg" },
+        { "test_he": "אבן, סיד, אש נבדלים חזותית", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (סיד = עיגול לבן ⚪, אבן = 🪨)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/nihul156/model.js:38 (MAT_ICO אימוג'ים בלבד)" },
+        { "test_he": "צללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (כרטיס הכבשן לא בפריים בכלל, מתחת לקיפול)" },
+        { "test_he": "דמויות בתנוחת עבודה ליד החפץ עם אנימציה", "result": "fail", "evidence": "code:docs/specs/nihul-gal-4-he.md סעיף 7 ('יפו והכבשן הם מחוץ להר'); אין דמות שורפת" }
+      ] },
+    "8": { "score": null, "na_reason_he": "מסך ניהול: לכבשן אין רמות באיפיון (nihul-gal-4 סעיף 3) ובקוד (KILN_MAX קבוע 3, model.js:50). העומק של ההחלטה לא עולה; נרשם בממצא בממד 1.", "tests": [] },
+    "11": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/nihul156/index.js:128-135 ('tap' משותף לכל החלונות)" },
+        { "test_he": "צליל ייחודי להצלחה (שריפה)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:139 ('coin' כמו מכירה וחוזה; אין צליל אש/כבשן)" },
+        { "test_he": "צליל למושלם", "result": "na", "evidence": "code:src/game/nihul156/index.js:138" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/nihul156/index.js:138 ('creak' כשאי אפשר)" },
+        { "test_he": "צליל לסיום (הסיד הגיע)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:342 (טוסט בלבד, בלי snd)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/nihul156/model.js:24,30 (מלבן 2 וכבש 1 לכל רמה, 3 רמות: צריך ~9 סלים, בפתיחה 2)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/nihul156/model.js:198-209 (אותה פעולה בדיוק בכל פעם, בלי רמה, שיא או יעילות)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "unknown", "evidence": "code:src/game/h133/kevesh.js:178 (הסיד משמש במצע הכבש; לא צולם)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הכבשן לא קיים חזותית: אימוג'י 🔥 וטקסט בלבד", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/index.js:176-178" }, { "type": "still", "ref": "pc/08-screen-open.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "הילד לוחץ על כפתור ורואה הודעה. אין אש, אין עשן, אין אבנים שנכנסות ואין סלים לבנים שיוצאים. 'אבן גיר שנשרפת הופכת לסיד' נשאר משפט ולא חוויה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/nihul155/index.js (חלונות הצד של nihulC, DOM בלבד)",
+      "fix_he": "ציור או תלת־ממד קטן של כבשן בתוך הכרטיס: גחלים שזוהרות כשבוער, אבנים שנופלות פנימה בלחיצה, סלי סיד שיוצאים בנחיתה; וסבל עם סל סיד שמגיע אל הכהן בעולם, כמו סבלי הארז.",
+      "retest_he": "צילום של הכרטיס לפני, בזמן שריפה ובנחיתה: שלושה מצבים שנראים שונה.", "needs_live": false },
+    { "title_he": "אין מכניקה: לחיצה אחת, וההחלטה ריקה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/model.js:204" }, { "type": "code", "ref": "src/game/nihul156/index.js:293-294" }, { "type": "still", "ref": "pc/08-screen-open.jpg" } ],
+      "child_impact_he": "הכמות נקבעת לבד (עד 3), אין מה לכוון ואין איך לעשות טוב יותר. בכרטיס החסימה המחצבה מסומנת '⚡ הכי מהיר', כך שהשריפה מהעודף כמעט אף פעם לא כדאית. החלטה אמיתית (לשרוף, למכור לסוחר, להחליף בארז) לא מוצגת זו מול זו.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "או משחקון קצר של ליבוי האש (לשמור חום בפס, כמו שזירת החבל), או כרטיס החלטה אחד שמראה את האבן העודפת ושלוש הדרכים שלה עם מה שכל אחת נותנת.",
+      "retest_he": "ילד בוחר בין שתי דרכים לפחות ומסביר למה; או בכבשן יש תוצאה שתלויה בדיוק שלו.", "needs_live": true },
+    { "title_he": "'לשרוף 0 אבנים' כשיש 4 אבנים במחסן", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-screen-open.jpg" }, { "type": "code", "ref": "src/game/nihul156/index.js:178" }, { "type": "measure", "ref": "profiles.pc.play.screen.open.buttons: \"🔥 לשרוף 0 אבנים עודפות\"" } ],
+      "child_impact_he": "הילד רואה 4 אבנים ולא מבין למה אין מה לשרוף. ההסבר ('שומרים 6') נמצא בכרטיס אחר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להסתיר את כפתור השריפה כשאין עודף, ולכתוב בתוך כרטיס הכבשן 'כל 4 האבנים שמורות לעבודות של השלב'.",
+      "retest_he": "צילום של כרטיס הכבשן בלי עודף: אין כפתור 0, ויש שורה שמסבירה.", "needs_live": false },
+    { "title_he": "אותה תגובה לכל פעולה בחלונות הניהול, ותוצאה שמגיעה בטוסט מאוחר", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/index.js:131" }, { "type": "code", "ref": "src/game/nihul156/index.js:139" }, { "type": "code", "ref": "src/game/nihul156/index.js:342" } ],
+      "child_impact_he": "מכירת אבן, חתימה על תוספת ושריפה בכבשן נשמעות ונראות אותו דבר (מטבע, רטט, טוסט). כשהסיד מגיע הוא מופיע כטוסט אחרי 3–5 שניות, בלי צליל ובלי מספר שעף אל המחסן.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/nihul156/index.js:71 (snd) ; shared.md §6: nihulC לא משתמש ב-juice",
+      "fix_he": "להעביר את nihulC ל-juice המשותף (flyIn 'mat' אל צ'יפ הסיד בשורה העליונה), ולתת לכבשן צליל אש משלו בשריפה ובנחיתה.",
+      "retest_he": "שריפה ונחיתה: סל ⚪ שעף אל הצ'יפ למעלה וצליל שונה מהמכירה.", "needs_live": true },
+    { "title_he": "אין צליל ייחודי לכבשן ולהגעת הסיד", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul156/index.js:139" }, { "type": "code", "ref": "src/game/nihul156/index.js:342" } ],
+      "child_impact_he": "הילד לא שומע שמשהו בוער או שהסיד הגיע; האוזן לא מבדילה בין כבשן לקופה.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/audio.js:25",
+      "fix_he": "צליל להבה בשריפה, ו'chime' או flyIn בהגעה.",
+      "retest_he": "קריאת הקוד: שני מפתחות צליל שונים לשריפה ולנחיתה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הלולאה הכלכלית סגורה וחינמית: חסר סיד → כפתור 'לחצוב אבן לכבשן' → המחצבה (משחקון מיומנות אמיתי) → הסיד נכנס → חזרה לעבודה. ילד בלי כסף לא נתקע (index.js:293, model.js:290).",
+    "worst": "אין כאן משחק: הכבשן הוא כפתור בתוך כרטיס טקסט, בלי כבשן, בלי אש ובלי החלטה שמשנה משהו.",
+    "prototype": "כל הכרטיס: אימוג'ים במקום חומרים, '0 אבנים' בכפתור כבוי, והודעות טקסט במקום תוצאה בעולם. בנוסף בקוד: index.js:340 שומר ומכלה אבן בשני מפתחות Date.now() נפרדים, כך שאם המילישנייה מתחלפת האבן נשארת נעולה (לבדיקת בודק ב).",
+    "needs_live": [ "האם ילד בכלל מגיע לכרטיס הכבשן בטלפון (הוא מתחת לקיפול)", "האם ילד מבין 'אבן עודפת' ו'שומרים 6'", "האם ילד בוחר בשריפה או תמיד במחצבה", "עוצמת הצלילים והרטט" ]
+  },
+  "sources_flags": [
+    { "claim_he": "אבן גיר שנשרפת בכבשן הופכת לסיד, 2 סלים לאבן", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'. במודל מסומן 'המחשה' (model.js:49), אבל בכרטיס עצמו (index.js:177) הטענה מוצגת בלי סימון המחשה.", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הסיד הוא כרטיס בחלון המחסן: לחיצה אחת שולחת עד 3 אבנים עודפות לכבשן, והסיד מגיע אחרי העבודה הבאה. אין מכניקה, אין כבשן שרואים, והתגובה זהה לכל פעולת ניהול. הלולאה עם המחצבה הגיונית, אבל כמוצר מסחרי זה עדיין טופס ולא משחק."
+}

@@ -8,6 +8,7 @@
  * flawed ("המזבח שלם"), else the flawed horn keeps a faint light. Then the result card (as stage 10's) with "שוב, לשיפור" — the
  * repair of a flawed horn, or the station with the fewest stars.
  */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { h131Card } from '../h131/card.js';
 import { PLAN, LINES, NEXT_STAGE, TITLES, CORNERS, RU, LOSS, MUL, createH134, fromOld } from './model.js';
 import { ACTS } from './acts.js';
@@ -59,7 +60,7 @@ export async function circuit(X, opts = {}) {
   const k = gang.add(C.x, C.z, { role: 'hold', variant: 'kohen', item: null, fx: C.x, fz: C.z - 5 }); if (opts.keep) opts.keep.push(k); if (k && k.a) k.a.fixedY = F;
   // (the first stills: 'carry' gave him a stone on a barrow; build 134, r13 stills: the finale's figures gate hid him — he and the crews are the film's own)
   // the crews below the altar, on the court's floor, watching
-  const crew = []; for (let i = 0; i < 6; i++) { const z = 40 - i * 5, side = i % 2 ? R.x0 - 1.4 : R.x1 + 1.4; const w = gang.add(side, z, { role: 'point', crew: i, fx: (R.x0 + R.x1) / 2, fz: z }); if (w && w.a) w.a.fixedY = F; crew.push(w); if (opts.keep) opts.keep.push(w); }
+  const crew = []; for (let i = 0; i < 6; i++) { const z = PB && i === 5 ? 18 : 40 - i * 5, side = i % 2 ? R.x0 - (PB ? 3.4 : 1.4) : R.x1 + (PB ? 3.6 : 1.4); const w = gang.add(side, z, { role: 'point', crew: i, fx: (R.x0 + R.x1) / 2, fz: z }); if (w && w.a) w.a.fixedY = F; crew.push(w); if (opts.keep) opts.keep.push(w); }
   X.line('ההקפה: החזיקו אצבע על המסך והכהן הולך. נגעו בכל קרן כשהיא מוארת, לפי הסדר', 4200);
   near(X, true);
   const hornAt = (c) => { const h = S11.horns[c]; return [(h.box[0] + h.box[2]) / 2, (h.box[1] + h.box[3]) / 2]; };

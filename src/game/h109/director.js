@@ -12,6 +12,10 @@
  *     twin: () => TW, onDone(): the stage is built })
  *   D.owns() · D.acting() · D.start() · D.frame(ms) · D.marks() (twin's markers) · D.goal() (the compass) · D.goTo() · D.state()
  */
+import { bimui } from './bimui.js';   // ── bamai-3 ──
+import { BAMAI } from '../dmuyot/index.js';   // ── bamai-2 ──
+import { kavana, kavanaHide } from '../olam/kavana.js';
+import { mabatOn, beacon } from '../olam/mabat.js';   // ── mabat ── ── /mabat ──   // ── kavana ── ── /kavana ──
 import { saveKey } from '../savekey.js';   // ── b131 ── ── /b131 ──
 import * as THREE from 'three';
 import { createFigGate, filmFigs } from '../h128/figgate.js';   // ── h128 ── (the figures gate: one rule for every act) ── /h128 ──
@@ -69,6 +73,7 @@ export function workFlag(ids, src) {
   return { id: null, asked: null };
 }
 import { lvNote } from '../h151/lvnotes.js';   // ── h151 ── (rule 67 r2: what is new at this level, from each stage's spec) ── /h151 ──
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 export function createH109Director(o) {
   const PK = o.pack || PACK01, ACTS = PK.ACTS, PLAN = PK.PLAN;   // ── h111 ── ── /h111 ──
   const S0 = o.stages, view = o.view, ui = o.ui;
@@ -112,6 +117,7 @@ export function createH109Director(o) {
   function shot(p, t, dur = 0.8) {
     // ── h128 ── (B1: a shot that is no place is not taken; a camera that is no place — never again — is not eased from) ── /h128 ──
     if (![p[0], p[1], p[2], t[0], t[1], t[2]].every(Number.isFinite)) { if (!CAM.badShot) { CAM.badShot = 1; console.warn('[h109] a shot that is no place', String(p), String(t)); } return; }
+    const b7 = bimui(p, t); if (b7) { p = b7[0]; t = b7[1]; }   // ── bamai-3 ──
     view.camNow(cq); if (![cq.px, cq.py, cq.pz, cq.tx, cq.ty, cq.tz].every(Number.isFinite)) { cq.px = p[0]; cq.py = p[1]; cq.pz = p[2]; cq.tx = t[0]; cq.ty = t[1]; cq.tz = t[2]; }
     CAM.p0.set(cq.px, cq.py, cq.pz); CAM.t0.set(cq.tx, cq.ty, cq.tz);
     CAM.p1.set(p[0], p[1], p[2]); CAM.t1.set(t[0], t[1], t[2]); CAM.u = dur > 0 ? 0 : 1; CAM.dur = Math.max(0.01, dur); CAM.on = true; CAM.chase = 0;
@@ -119,6 +125,7 @@ export function createH109Director(o) {
   // ── h114 ── (ירון 9.11: "המסך קופץ 10 שניות") a follow shot: called every frame with where the camera should be, it never restarts the
   // ease (a shot() every frame did, and the picture jumped); the first call eases in, then the camera chases the moving aim smoothly ── /h114 ──
   function track(p, t, rate = 2.5, dur = 0.9) {
+    const b7 = bimui(p, t); if (b7) { p = b7[0]; t = b7[1]; }
     if (![p[0], p[1], p[2], t[0], t[1], t[2]].every(Number.isFinite)) return;   // ── h128 ── (B1: no place, no shot) ── /h128 ──
     if (!CAM.on || !CAM.chase) { shot(p, t, dur); CAM.chase = rate; return; }
     CAM.p1.set(p[0], p[1], p[2]); CAM.t1.set(t[0], t[1], t[2]); CAM.chase = rate;
@@ -135,6 +142,7 @@ export function createH109Director(o) {
   }
   function camStep(dt) {
     if (!CAM.on) return;
+    try { if (act && act.close && phase === 'act' && !OV.on && view.closeCam) view.closeCam(true, 'h109'); } catch (e) { /* */ }   // ── tzevet-10 ── (the work before's own end let the near hold go after this one had begun: the eye was pushed 35 amot back, into the altar)
     if (CAM.chase && CAM.u >= 1) { const k = 1 - Math.exp(-dt * CAM.chase); CAM.p.lerp(CAM.p1, k); CAM.t.lerp(CAM.t1, k); }   // ── h114 ── ── /h114 ──
     else { CAM.u = Math.min(1, CAM.u + dt / CAM.dur); const k = ease(CAM.u); CAM.p.lerpVectors(CAM.p0, CAM.p1, k); CAM.t.lerpVectors(CAM.t0, CAM.t1, k); }
     // ── h115 ── the right thumb's look (rule 61): the act's shot turned round its aim and lifted toward the horizon ── /h115 ──
@@ -152,7 +160,8 @@ export function createH109Director(o) {
     try {
       const p = camera.position, md = view.minDist ? view.minDist() : 0, d = p.distanceTo(CAM.t);
       if (md > 0 && d < md && d > 1e-6) p.sub(CAM.t).multiplyScalar(md / d).add(CAM.t);
-      const fl = S0.camFloor ? S0.camFloor(p.x, p.z) : null; if (Number.isFinite(fl) && p.y < fl) p.y = fl;
+      const low = globalThis.__EYE10 && act && phase === 'act' && mission && mission.k === globalThis.__EYE10.k ? globalThis.__EYE10.y : null; globalThis.__EYEY = low;   // ── tzevet-10 ── (an act down in the valley says its own floor for the eye: the valley's lies far under 7, and the omer's field was seen from the sky)
+      const fl = low != null ? low : S0.camFloor ? S0.camFloor(p.x, p.z) : null; if (Number.isFinite(fl) && p.y < fl) p.y = fl;
     } catch (e) { /* */ }
     try { camera.lookAt(CAM.t); camera.updateMatrixWorld(); } catch (e) { /* the controls turn it at the render */ }   // (the touch's ray and project() agree in this frame)
   }
@@ -876,7 +885,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
   // ── b131 ── (the look round 3b, D1: the combo words sat on the carriers and the crew — a word goes to the nearest place on the screen
   //  where it covers no man, nor the goal pill at the top nor the line at the bottom; where there is none it stays) ── /b131 ──
   function wordClear(q, text, avoid) {
-    const W = innerWidth, Hh = innerHeight, ww = Math.max(90, text.length * 19), hh = 46, B = avoid ? [avoid] : [];   // ── h132 ── (avoid: a box kept clear too — the points' own number) ── /h132 ── let L = []; try { const fg = figGate(); L = fg && fg.figures ? fg.figures() : []; } catch (e) { L = []; }
+    const W = innerWidth, Hh = innerHeight, ww = Math.max(90, text.length * 19), hh = 46, B = avoid ? [avoid] : [];   // ── h132 ── (avoid: a box kept clear too — the points' own number) ── /h132 ── ── tzevet-5: a line break (R16) ──
+        let L = []; try { const fg = figGate(); L = fg && fg.figures ? fg.figures() : []; } catch (e) { L = []; }
     for (const a of L) { if (!a || !a.alive || a.gateOff || !Number.isFinite(a.x)) continue; const p0 = scr(a.x, a.y || 0, a.z), p1 = scr(a.x, (a.y || 0) + 3.9 * (a.s || 1.1) / 1.1, a.z); if (!p0 || !p1 || (p0.on === false && p1.on === false)) continue; const hw = Math.max(12, Math.abs(p0.y - p1.y) * 0.17); B.push({ x0: Math.min(p0.x, p1.x) - hw, x1: Math.max(p0.x, p1.x) + hw, y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y) }); }
     try { const ex = act && act.figs ? act.figs() : []; for (const f of ex || []) { const p0 = scr(f.x, f.y, f.z), p1 = scr(f.x, f.y + (f.h || 3), f.z); const hw = Math.max(12, Math.abs(p0.y - p1.y) * 0.2); B.push({ x0: Math.min(p0.x, p1.x) - hw, x1: Math.max(p0.x, p1.x) + hw, y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y) }); } } catch (e) { /* (an act's own figures, when it has them) */ }
     const free = (x, y) => { const r = { x0: x - ww / 2, x1: x + ww / 2, y0: y - hh / 2 - 46, y1: y + hh / 2 }; if (r.x0 < 8 || r.x1 > W - 8 || r.y0 < 112 || r.y1 > Hh - 72) return false; return B.every((b) => r.x1 < b.x0 || r.x0 > b.x1 || r.y1 < b.y0 || r.y0 > b.y1); };
@@ -931,6 +941,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     sparks(x, y, z, n = 10) { try { S0.sparkBurst(x, y, z, n, 5, 6); } catch (e) { /* */ } },
     end: (res) => endAct(res),
     // ── h115 ── (ירון 10.11: the figure out where it has no work, the brief's figure rule) the kohen hidden for this act; back at its end ── /h115 ──
+    hands(fn) { try { if (S0.hero.hands) S0.hero.hands(BAMAI ? fn : null); globalThis.__YAD9 = !!(BAMAI && fn); } catch (e) { /* */ } },   // ── bamai-2 ── (fn() → { R, L, axis, look, stay }: his hands on the thing; let go at the act's end)
     kohen(v) { KOH.off = !v; try { S0.hero.show(!!v); } catch (e) { /* */ } },
     // ── h114 ── (ירון 9.11: an exact stop "צריך להיות תגובה מרגשת כמו 'הסתת רמה 4' — זה דופמין מדויק") the perfect moment: the level-up's
     // own stamp, fanfare and buzz, a fountain of sparks where it happened and a short shake ── /h114 ──
@@ -975,6 +986,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     return d;
   }
   // ── /h111 ──
+  const MB = { on: false, seen: new Set(), b: null, t: 0 };   // ── mabat ── ── /mabat ──
   function beginAct() {
     const A = ACTS[mission.k]; if (!A) { M.done({ stars: 0 }); openMission(); return; }
     // ── b154 ── (build 154, management wave 2: a building work that takes material from the hill's store — the gate answers; a work
@@ -983,6 +995,25 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
       let gt = null; try { gt = o.gate(mission, PK); } catch (e) { gt = null; }
       if (gt && gt.ok === false) { const m0 = mission; try { M.pick(null); } catch (e) { /* */ } mission = null; byWalk = false; VIS.lastK = m0.k; emit('h109gate', { id: m0.id, k: m0.k, pack: PK.key, ...gt }); openMission(); return; }
     }
+    // ── mabat ── (ירון 23.12: understand FROM THE WORLD where the work is and what it builds: the first visit of each kind, a wide look at
+    // the site with the place marked in gold, then down to the hands; a tap skips) ── /mabat ──
+    if (MB.on) return;
+    if (mabatOn() && !REP.on && !MB.seen.has(PK.key + ':' + mission.k)) {
+      MB.seen.add(PK.key + ':' + mission.k);
+      let sp = null; try { sp = standOf(mission); } catch (e) { sp = null; }
+      if (sp && Number.isFinite(sp.x)) {
+        MB.on = true; props().marker(null); line(''); log('mabat', mission.id); globalThis.__MABAT = (globalThis.__MABAT || '') + mission.id + ' ';
+        let gy = 0; try { const q = ground(sp.x, sp.z); gy = Number.isFinite(q) ? q : (q && Number.isFinite(q.y) ? q.y : 0); } catch (e) { gy = 0; }
+        try { MB.b = beacon(THREE, scene, sp.x, gy, sp.z); } catch (e) { MB.b = null; }
+        try { view.camNow(cq); const dx = cq.px - cq.tx, dz = cq.pz - cq.tz, L = Math.hypot(dx, dz) || 1, d = 120, el = 0.95; shot([sp.x + (dx / L) * d * Math.cos(el), gy + d * Math.sin(el), sp.z + (dz / L) * d * Math.cos(el)], [sp.x, gy, sp.z], 1.0); } catch (e) { /* */ }
+        const go = () => { if (!MB.on) return; MB.on = false; removeEventListener('pointerdown', tap, true); if (film && film.mb) film = null; try { if (MB.b) MB.b.dispose(); } catch (e) { /* */ } MB.b = null; if (mission) beginAct(); };
+        const tap = () => go();
+        setTimeout(() => { if (MB.on) addEventListener('pointerdown', tap, true); }, 400);
+        const secs = (() => { try { const q = String(location.hash).match(/mabatms=(\d+)/); return q ? +q[1] / 1000 : 2.8; } catch (e) { return 2.8; } })();   // (#mabatms=N: a robot's longer look)
+        phase = 'film'; tPhase = 0; film = { t: 0, dur: secs, res: go, mb: 1 };   // (the film phase holds the camera on the wide look)
+        return;
+      }
+    }
     props().marker(null);
     phase = 'act'; tPhase = 0; line(''); ptr.down = false; lossNow = 0; actWord = null;
     // ── b131 ── (fix round 1: every act begins with no finger of another's — a finger kept from the last act's pinch map or look (its
@@ -990,10 +1021,12 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     try { OV.pins.clear(); OV.pin0 = new Map(); LOOK.swallow = null; lookReset(); } catch (e) { /* */ }
     QK.run = 0;   // ── h120 ── ── /h120 ──
     if (act) { const a0 = act; act = null; log('act again', mission.id); call(a0.end, {}); polarUp(false); }   // ── h129 ── (closing round: an act begun again over one still on — the probes' vaultN, the first act after a skip during the stage's opening — left the first one's centering, stone and masons standing in the arch's picture: the old one ends first) ── /h129 ──
+    X.hands(null);   // ── bamai-2 ──
     try { act = A.make(mission, X) || {}; } catch (e) { console.warn('[h109] make', mission.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); act = null; phase = 'walk'; M.done({ stars: 1 }); syncMount(false); openMission(); return; }
     act.t = 0;
     // ── h114 ── the act's ground kept clear of the carts and the passing crews (ירון 9.11: an ox cart drove into the paving); a pack's
     // own act may set its own rects in its begin() ── /h114 ──
+    try { const sp = standOf(mission), at = act.at ? act.at() : null; if (sp) { const xs = [sp.x, at ? at.x : sp.x], zs = [sp.z, at ? at.z : sp.z]; globalThis.__H109_KEEP = [Math.min(...xs) - 16, Math.min(...zs) - 16, Math.max(...xs) + 16, Math.max(...zs) + 16]; } } catch (e) { /* */ }   // ── bitul 0–2 ── (the fixed crews keep out of the act's ground too: the physics eye saw a man standing in the giant's landing) ── /bitul ──
     try { const sp = standOf(mission), at = act.at ? act.at() : null; if (S0.keepOut && sp) { const xs = [sp.x, at ? at.x : sp.x], zs = [sp.z, at ? at.z : sp.z], m = 16; S0.keepOut([[Math.min(...xs) - m, Math.min(...zs) - m, Math.max(...xs) + m, Math.max(...zs) + m]], { walkOff: true }) /* ── h128 ── (the owner 15.11, "figures only when they are needed": a man whose way runs into the act's ground walks off to a place of his own, no clump at its edge — stage 05's rule for every stage) ── /h128 ── */; } } catch (e) { /* */ }
     // ── h118 ── the Mount's onlookers (crowd.js 'site': the scribe, the overseer, the bread seller) gather round the builder's spot and stand
     // there; inside a minigame only the crews who work are in the picture (rule: side figures build, never stand) ── /h118 ──
@@ -1004,24 +1037,26 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const g = document.querySelector('.gm'); if (g) g.classList.add('h109-own');
     try { figGate().begin(); } catch (e) { /* */ }   // ── h128 ── (the figures there before the act are the world's) ── /h128 ──
     try { SUM.pts0 = SCo && SCo.get ? SCo.get().total : 0; SUM.lv0 = REP.on ? repRec(mission.k).lv : M.levelOf ? M.levelOf(mission) : 1; } catch (e) { /* */ }   // ── b141 ── (the summary's points: this act's own) ── /b141 ──
+    try { kavana(PK, mission); } catch (e) { /* */ }   // ── kavana ── (ירון 23.12: the goal, what you do, the context: a corner card before every work of stages 0–8) ── /kavana ──
     call(act.begin);
     emit('h109act', { id: mission.id, on: true });
     log('act', mission.id, 'lv', M.levelOf(mission));
   }
   let ending = false;
   async function endAct(res = {}) {
-    if (!act || ending) return; ending = true;
+    if (!act || ending) return; ending = true; try { kavanaHide(); } catch (e) { /* */ }   // ── kavana ── ── /kavana ──
     if (OV.on) { OV.on = false; OV.free = 0; try { UI.ovb.classList.remove('on'); UI.line.classList.remove('h109-hide'); props().marker(null); if (OV.close && view.closeCam) view.closeCam(true, 'h109'); } catch (e) { /* */ } }   // ── h114 ── ── /h114 ──
     const m = mission, a = act;
     const stars = res.stars != null ? res.stars : starsOf(res.q || 0);
     log('end', m.id, 'stars', stars, res.lost ? 'LOST' : '');
-    line(''); hand(null); meter(null); count(null);
+    line(''); hand(null); meter(null); count(null); X.hands(null);
     // the result in the world first (the act's own last beat), then the stars and the work's end points (the old JOB_END)
     const J = o.juice && o.juice();
     const E = endAt(res.at, (() => { try { return a.at ? a.at() : null; } catch (e) { return null; } })()), at = E.world;   // ── h128 ── (B1: the stars at the act's own point; the pull-back at a world point) ── /h128 ──
     // ── h115 ── the perfect game fills the screen first ── /h115 ──
     const perfect = stars >= 3 && !res.lost && (res.perfect != null ? !!res.perfect : (res.q || 0) >= 0.999);
-    if (perfect) { const A0 = ACTS[m.k]; try { await perfectScreen(((A0 && A0.title) || 'המשחקון') + ' · בלי טעות אחת', res.word || (PK && PK.wordScreen ? actWord : null)); } catch (e) { /* */ } }
+    if (perfect && globalThis.__SLICE_INWORLD) { try { emit('h109perfectScreen', { sub: 'inworld', word: res.word || '' }); } catch (e) { /* */ } }   // ── prusa1 ── (a work inside the living world: its crew cheers in the world, no full-screen word) ── /prusa1 ──
+    else if (perfect) { const A0 = ACTS[m.k]; try { await perfectScreen(((A0 && A0.title) || 'המשחקון') + ' · בלי טעות אחת', res.word || (PK && PK.wordScreen ? actWord : null)); } catch (e) { /* */ } }
     if (J && stars > 0) { try { await J.result({ stars, at: E.stars }); } catch (e) { /* */ } }   // ── h128 ── (E.stars) ── /h128 ──
     if (stars > 0) bonus([0, 50, 100, 200][stars], 'job' + stars, `${'★'.repeat(stars)} ${res.lost ? 'הצוות סיים' : stars >= 3 ? 'מהודר' : 'כשר'}`);
     call(a.end, res); polarUp(false);
@@ -1032,9 +1067,11 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (res.film && typeof res.film.own === 'function') { try { filmBack = filmFigs({ scene, keep: () => (res.film.own() || []).filter(Boolean).map((a) => ({ a })), workers: (fn) => { if (S0.hero && S0.hero.h128Workers) S0.hero.h128Workers(fn); } }); } catch (e) { filmBack = null; } }
     if (res.film && res.film.kohen === false) X.kohen(false); else if (KOH.off) X.kohen(true);   // ── h115 ── ── /h115 ── ── h129 ── (closing round: a film without him — the great vault's ring from the hall — shows him when it ends) ── /h129 ──
     try { if (S0.keepOut) S0.keepOut([]); } catch (e) { /* */ }   // ── h114 ── ── /h114 ──
+    globalThis.__H109_KEEP = null;   // ── bitul 0–2 ── ── /bitul ──
     // ── b131 ── (the onlookers come back when the film ends, not before it: the scribe's table stood in the pit's after-film) ── /b131 ──
     phase = 'film'; tPhase = 0; act = null; ending = false;
     M.done({ ...res, stars, loss: lossNow });   // ── h125 ── (the points the act's damage cost — the score's −N — in its result too) ── /h125 ──
+    if (KELIM && ACTS.__frame) call(ACTS.__frame, 0.6, X);   // ── tzevet-1 ── (K1-82: the world draws its own copy at once, not at its next half-second tick)
     const repUp = REP.on ? repEnd(m, stars) : false;
     emit('h109end', { id: m.id, k: m.k, stars, lost: !!res.lost, rep: !!REP.on, pack: (PK && PK.key) || '' });   // ── b154 ── (build 154: the management's wave 2 hears every finished work: a shift's crew goes home, a messenger's 'later' comes) ── /b154 ──
     if (REP.on && !repUp) { try { const R = repRec(m.k); const h = heroAt(); if (h && R.lv < 3) word({ x: h.x, y: (h.y || 0) + 2.4, z: h.z }, stars >= 3 ? `★★★ נספר · ${R.s3} מתוך 3 לרמה ${'אבג'[R.lv]}` : `צריך ★★★ כדי שייספר · ${R.s3} מתוך 3`); } catch (e) { /* */ } }   // rule 67 r2 (Gemini): why the count moved, or not   // ── h151 ── (the visit's level; the real model draws the world again) ── /h151 ──
@@ -1169,6 +1206,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     for (let i = WAITS.length - 1; i >= 0; i--) { const w = WAITS[i]; w.t -= dt; if (w.t <= 0) { WAITS.splice(i, 1); w.r(); } }   // ── h111 ── X.wait: the films' beats in the world's own time ── /h111 ──
     if (!started) return;
     uiFrame();
+    if (MB.b) { try { MB.b.frame(dt); } catch (e) { /* */ } }   // ── mabat ── ── /mabat ──
     tPhase += dt;
     // ── b131 ── (a pack's quiet: no walk hint, no walk pad, no markers during a work, a film or the close — stage 08's look round) ── /b131 ──
     if (PK.quiet) { const q = phase === 'act' || phase === 'film' || phase === 'end'; if (q !== quietOn) { quietOn = q; globalThis.__HERO_RING_OFF = q; try { document.body.classList.toggle('h109-quiet', q); } catch (e) { /* */ } } try { document.body.classList.toggle('h109-film', q && phase !== 'act'); } catch (e) { /* */ } }
@@ -1176,7 +1214,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (PK.sync && (phase === 'walk' || phase === 'act')) { syncT -= dt; if (syncT <= 0) { syncT = 1.5; try { PK.sync(M, S0, false, X); } catch (e) { /* */ } } }   // ── h111 ── (the world checked against the plan) ── /h111 ──
     resFor(phase === 'act' && !!act);   // ── h117 ── ("נראה לא איכותי": full sharpness while a minigame runs) ── /h117 ──
     if (phase === 'act' && act && FG && CAM.u >= 1) { try { const at = act.at ? act.at() : null; FG.step(dt, at, LOOK.u.toFixed(2)); } catch (e) { /* */ } }   // ── h128 ── (the gate, once the act's camera has settled; again when the look changes) ── /h128 ──
-    if (phase === 'act' && act && !OV.on && !lookAway()) { act.t += dt; call(act.update, dt); try { if (S0.shadowSoon) S0.shadowSoon(); } catch (e) { /* */ } }   // ── h114 ── (the shadows follow what the act moves; the act waits while he looks from above) ── /h114 ──
+    if (phase === 'act' && act && !OV.on && !lookAway()) { act.t += dt; if ((act.t | 0) !== ((act.t - dt) | 0)) try { props().marker(null); } catch (e) { /* */ }   /* (tzevet-10: the station's flag stood in the lens after the wide look) */ call(act.update, dt); try { if (S0.shadowSoon) S0.shadowSoon(); } catch (e) { /* */ } }   // ── h114 ── (the shadows follow what the act moves; the act waits while he looks from above) ── /h114 ──
     if (OV.on) ovFrame();
     if (phase !== 'act' || OV.on) { if (LOOK.id != null || LOOK.u || LOOK.yaw || LOOK.away) lookReset(); } else lookFrame(dt);   // ── h115 ── ── /h115 ──
     if (phase === 'film' && film) { film.t += dt; if (film.t >= film.dur) { const r = film.res; film = null; CAM.on = false; r(); } }

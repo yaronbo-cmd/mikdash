@@ -11,6 +11,7 @@
  *   const S = createSea3d({ renderer });   S.set({ k, brk, swells, furl });   S.update(t, dt);   S.view('play'|'lift'|'round', u);
  *   S.render();   S.dbg() → { heave, pitch, roll, lift, k, brk, scriptMs }
  */
+import { dropTex } from '../olam/tnu-tipa.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BOOK } from '../world/grid.js';
@@ -34,7 +35,7 @@ const BRONZE = '#D9AF5A', BRONZE_D = '#C59E52';
 const SKY = {
   clear: { top: '#4E78B6', hor: '#F0C690', sea: '#1D5868', deep: '#072634', scat: '#2C9A88', foam: '#F2F3EC', sun: '#FFBA6E', sunI: 2.7, hemiS: '#B4C4DC', hemiG: '#8A7660', hemiI: 1.7,
     fog: '#EBCCA4', fogSea: '#B9AE9C', cloud: '#FFF0DC', cloudD: '#A3949A', pale: '#EBCCA4', cover: 0.46 },
-  storm: { top: '#2A3633', hor: '#56635C', sea: '#2B4F47', deep: '#06120F', scat: '#3C8C72', foam: '#D8E2DE', sun: '#B8C6CC', sunI: 0.75, hemiS: '#8494A0', hemiG: '#46504B', hemiI: 1.25,
+  storm: { top: '#2A3633', hor: '#56635C', sea: '#2B4F47', deep: '#06120F', scat: '#3C8C72', foam: '#D8E2DE', sun: '#B8C6CC', sunI: 0.75, hemiS: '#A4B4C0', hemiG: '#6A7068', hemiI: 2.4,
     fog: '#4E5A54', fogSea: '#45514B', cloud: '#4C5652', cloudD: '#121816', pale: '#7C887E', cover: 0.5 },
   brk: { top: '#5E86A6', hor: '#A9AFAA', sea: '#22485A', deep: '#0A2230', scat: '#46A08C', foam: '#EEF0EA', sun: '#FFC27A', sunI: 2.6, hemiS: '#9AA6AE', hemiG: '#6A6052', hemiI: 1.45,
     fog: '#8E9698', fogSea: '#5A676C', cloud: '#5C666A', cloudD: '#1C2427', pale: '#B9B8A8', cover: 0.55 },
@@ -565,6 +566,7 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   const SHIP_FIT = { s: 36, ox: -7.9, oy: 15.8 };   // model x → −x·s + ox (bow forward), y → y·s + oy, z → −z·s (tools/p168/shipm.mjs)
   const shipU = { uFurlY: { value: -99 } }; ship.userData.shipU = shipU;
   const SAIL_Y = [8.5, 35];   // the sail's foot and head in the ship's frame (the fitted model)
+  ship.visible = false; const shipIn = () => { ship.visible = true; };   // (the men and the doors wait for their ship: they stood on the bare sea till her model was read)
   loadKli('93-oniyat-nikanor-v1').then((src) => {
     const F = new THREE.Matrix4().makeTranslation(SHIP_FIT.ox, SHIP_FIT.oy, 0).multiply(new THREE.Matrix4().makeScale(-SHIP_FIT.s, SHIP_FIT.s, -SHIP_FIT.s));
     src.updateMatrixWorld(true);
@@ -584,7 +586,8 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
       };
       const m = new THREE.Mesh(g, mt); m.name = 'h128-ship-meshy'; m.castShadow = true; m.receiveShadow = true; ship.add(m);
     });
-  }).catch((e) => { console.warn('[h128] ship', e && e.message); });
+    shipIn();
+  }).catch((e) => { shipIn(); console.warn('[h128] ship', e && e.message); });
   const setStays = (sailH) => { shipU.uFurlY.value = sailH >= MAST.h * 0.6 - 0.05 ? -99 : SAIL_Y[1] - (SAIL_Y[1] - SAIL_Y[0]) * (sailH / (MAST.h * 0.6)); };
   // the rudder's housings: a heavy timber through the bulwark on each quarter, the post's lashing round it (the turns the sailor keeps tight)
   const steerLash = [], HOUSE_Y = 2.0;   // the housing's height over the deck (the post passes it there)
@@ -740,7 +743,7 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   const buckets = new THREE.InstancedMesh(bucketG, keep(new THREE.MeshLambertMaterial({ color: '#6E5232' })), 2); buckets.frustumCulled = false; deck.add(buckets);
   const NSP = 90, spP = new Float32Array(NSP * 3).fill(-999), spV = new Float32Array(NSP * 3), spL = new Float32Array(NSP);
   const spG = keep(new THREE.BufferGeometry()); spG.setAttribute('position', new THREE.BufferAttribute(spP, 3));
-  const spray = new THREE.Points(spG, keep(new THREE.PointsMaterial({ color: '#D7E7EA', size: 0.32, transparent: true, opacity: 0.85, depthWrite: false })));
+  const spray = new THREE.Points(spG, keep(new THREE.PointsMaterial({ map: dropTex(), color: '#D7E7EA', size: 0.32, transparent: true, opacity: 0.85, depthWrite: false })));
   spray.frustumCulled = false; deck.add(spray);
   const hl = new Float32Array(5 * 6), hlG = keep(new THREE.BufferGeometry()); hlG.setAttribute('position', new THREE.BufferAttribute(hl, 3));
   const handLines = new THREE.LineSegments(hlG, keep(new THREE.LineBasicMaterial({ color: '#8A6E46' }))); handLines.frustumCulled = false; deck.add(handLines);

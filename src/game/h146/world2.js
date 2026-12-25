@@ -11,14 +11,16 @@
  *  · the old world's wall (stages.js 'wall') stays in its survey (chalk lines) meanwhile; at the stage's end it stands done with its seven
  *    openings, and only what stays for ever is still drawn here: the closing stone's outer boss, the sparks gate's ascent.
  * An act running at a place hides the world's pieces it draws itself there (no double stones). */
+import { BEIT } from '../olam/tnu-beit.js';
 import { STRETCHES, GIANT, GATES, CORNERS, segOf } from './site2.js';
 import { partFrame, mainFrame, keyStones, gateOf, closingFrame, cornerFrame, Y0, TOP, H, TH, N2 } from './geom2.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 export const SW = { X: null, g: null, key: '', mats: null, live: null, gold: [], wave: [], pulse: 0, rest: false };
 function mats(X) {
   if (SW.mats) return SW.mats; const T = X.THREE, std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.86, ...o });
   SW.mats = {
-    stone: std('#E4D8BC', { flatShading: true }), stone2: std('#D7C9AB', { flatShading: true }), key: std('#EEE4CC', { flatShading: true }), boss: std('#CBBE9F', { flatShading: true }),
+    stone: std(TNUFA() ? '#BFAE8A' : '#E4D8BC', { flatShading: true }), stone2: std(TNUFA() ? '#B3A27F' : '#D7C9AB', { flatShading: true }), key: std('#EEE4CC', { flatShading: true }), boss: std('#CBBE9F', { flatShading: true }),
     ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.18, depthWrite: false }), edge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.6 }),
     wood: std('#8B6A44'), woodD: std('#6E5233'), crack: std('#3A2E22'), wet: std('#9C907A', { flatShading: true }), lintel: std('#E8DDC4', { flatShading: true }), gold: std('#FFD24A', { emissive: '#B07A00', emissiveIntensity: 0.8 }),
   };
@@ -38,26 +40,33 @@ function ghost(X, D, F, along, y0, L, h) {
 }
 /** a piece of wall in courses of stones (two tones, staggered): along a … b of frame F, y0 … y1, `hole` an [a, b, y0, y1] left open */
 function masonry(X, D, F, a, b, y0, y1, holes = []) {
-  const M = mats(X), CH = 2.5, n = Math.max(1, Math.round((y1 - y0) / CH)), ch = (y1 - y0) / n;
+  // ── tnufa ── (ירון 23.12: "קיר אפור בלי אבנים נפרדות… אבנים ענקיות כמו של הכותל") Herodian courses: 4.5 amot high, stones 9–14 long
+  //  (lengths vary by a fixed pattern, joints never over the joint below), a drafted margin round every stone: the dark margin is the
+  //  stone's own box, its boss a lighter face 0.25 proud on both sides, 0.8 in from every edge. ?tnufa=0 = build 146's 2.5 × 6. ──
+  const TN = TNUFA(), M = mats(X), CH = TN ? 4.5 : 2.5, n = Math.max(1, Math.round((y1 - y0) / CH)), ch = (y1 - y0) / n;
+  const LENS = [12, 9.5, 14, 10.5, 13, 11];
   for (let r = 0; r < n; r++) {
-    const ya = y0 + r * ch, off = (r % 2) * 3;
+    const ya = y0 + r * ch, off = TN ? (r % 2) * 5.5 + (r % 3) * 1.5 : (r % 2) * 3;
     let x = a; const cuts = [];
-    for (let k = a - off + 6; k < b; k += 6) if (k > a + 0.5) cuts.push(k);
+    if (TN) { let k = a - off + LENS[r % 6], j = r; while (k < b) { if (k > a + 0.5) cuts.push(k); k += LENS[++j % 6]; } }
+    else for (let k = a - off + 6; k < b; k += 6) if (k > a + 0.5) cuts.push(k);
     cuts.push(b);
     for (const c of cuts) {
       let s0 = x, s1 = c;
       for (const h of holes) if (ya + ch > h[2] + 0.01 && ya < h[3] - 0.01) { if (s1 > h[0] && s0 < h[1]) { if (s0 < h[0]) { put(s0, h[0]); } s0 = Math.max(s0, h[1]); } }
       if (s1 - s0 > 0.05) put(s0, s1);
       x = c;
-      function put(p, q) { const P = F.at((p + q) / 2 - F.mid, 0, ya + 0.03 + (ch - 0.08) / 2); INST[(Math.round(p) + r) % 2 ? 0 : 1].push([P.x, P.y, P.z, F.yaw, q - p - 0.1, ch - 0.08, TH]); }
+      function put(p, q) { const P = F.at((p + q) / 2 - F.mid, 0, ya + 0.03 + (ch - 0.08) / 2); const gap = TN ? 0.3 : 0.1; INST[(Math.round(p) + r) % 2 ? 0 : 1].push([P.x, P.y, P.z, F.yaw, q - p - gap, ch - (TN ? 0.3 : 0.08), TH]);
+        if (TN && q - p > 2.2 && ch > 2.2) INST[2].push([P.x, P.y, P.z, F.yaw, q - p - 1.6, ch - 1.6, TH + 0.5]); }
     }
   }
 }
-const INST = [[], []];
+const INST = [[], [], []];
+const TNUFA = () => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } };
 /** the masonry's stones as two instanced meshes (one draw call a tone: ~2000 stones on a phone) */
 function flushInst(X, D) {
   const T = X.THREE, Mt = mats(X), o = new T.Object3D();
-  [Mt.stone, Mt.stone2].forEach((mat, k) => {
+  [Mt.stone, Mt.stone2, Mt.face || (Mt.face = new T.MeshStandardMaterial({ color: '#EFE6D0', roughness: 0.8, flatShading: true }))].forEach((mat, k) => {
     const L = INST[k]; if (!L.length) return;
     const im = new T.InstancedMesh(geo(X), mat, L.length); im.name = 'h146-masonry'; im.castShadow = im.receiveShadow = true;
     L.forEach(([x, y, z, yaw, sx, sy, sz], i) => { o.position.set(x, y, z); o.rotation.set(0, yaw, 0); o.scale.set(sx, sy, sz); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
@@ -70,7 +79,7 @@ export function sync(X, M) {
   if (!SW.g || !M) return;
   const st = M.st, B = busy(X), L = SW.live, key = JSON.stringify([st.crane, st.ziz, st.gate, st.sgira, B, L, SW.rest]);
   if (key === SW.key) return; SW.key = key;
-  const D = SW.g, Mt = mats(X); clear(D); SW.gold = []; INST[0].length = INST[1].length = 0;
+  const D = SW.g, Mt = mats(X); clear(D); SW.gold = []; INST[0].length = INST[1].length = INST[2].length = 0;
   if (SW.rest) { restExtras(X, D, M); return; }
   try { drawAll(X, M, D, Mt, B, L); } finally { flushInst(X, D); }
 }
@@ -90,6 +99,8 @@ function drawAll(X, M, D, Mt, B, L) {
         // the closing stone's gap in the west wall's top course (between stretches 3 and 4)
         const holes = part[0] === 'W' && j === parts - 1 && !st.sgira && part[1] <= C.b && part[2] >= C.a ? [[C.a, C.b, C.y, TOP + 1]] : [];
         if (j < nSeat) masonry(X, D, F, part[1], part[2], y0, y1, holes);
+        else if (KELIM && live && j === nSeat && !live.hideKeys) { const bed = keyStones(s)[j].y; masonry(X, D, F, part[1], part[2], y0, bed); ghost(X, D, F, 0, bed, F.len, y1 - bed); }   // ── tzevet-1 ── (K1-92: the courses under the stone that is being lowered stand; the crew stands on them)
+        else if (BEIT && !live) { if (j === nSeat) ghost(X, D, F, 0, y0, F.len, 0.3); }   // ── tzevet-5 ── (O6-2-14: a gold cord on the ground where the wall will rise, not a forest of wire boxes)
         else ghost(X, D, F, 0, y0, F.len, step);
         if (holes.length && j < nSeat) { /* the gap stays gold */ }
       }
@@ -100,7 +111,8 @@ function drawAll(X, M, D, Mt, B, L) {
     K.forEach((k, i) => {
       if (i >= nSeat || (live && live.lift === i)) return;   // (the rain's re-seat: the crane holds that stone)
       const sd = (c.stones || [])[i] || {}, mat = sd.wet ? Mt.wet : Mt.key;
-      box(X, D, mat, F, k.along, 0, k.y, k.L - 0.04, k.h - 0.04, TH + 0.14, 'h146-key');
+      box(X, D, TNUFA() && !sd.wet ? Mt.stone : mat, F, k.along, 0, k.y, k.L - 0.3, k.h - 0.3, TH + 0.14, 'h146-key');
+      if (TNUFA() && k.L > 2.5 && k.h > 2.5) box(X, D, mat, F, k.along, 0, k.y + 0.8, k.L - 1.6, k.h - 1.6, TH + 0.6, 'h146-key');   // ── tnufa ── its drafted margin
       if (sd.cracked) box(X, D, Mt.crack, F, k.along + k.L / 2 - 0.7, TH / 2 + 0.08, k.y + 0.3, 0.12, k.h - 0.6, 0.06);
       const humps = z.humps || [];
       if (bossesOn && !(live && live.bossOff && live.bossOff.includes(i))) for (const side of [-1, 1]) box(X, D, Mt.boss, F, k.along, side * (TH / 2 + 0.35), k.y + k.h / 2 - 0.45, 1.3, 0.9, 0.7, 'h146-boss');
@@ -174,7 +186,7 @@ let jT = 0;
 function hideOld(X) { try { const g = SW.old || (SW.old = X.scene.getObjectByName('stage-wall')); if (g && !SW.rest && g.visible) g.visible = false; } catch (e) { /* */ } }
 export function frameWorld(dt, X) {
   if (!SW.X) return; jT -= dt; if (jT <= 0) { jT = 0.5; sync(X, X.M); hideOld(X); }
-  SW.pulse += dt; if (SW.mats) SW.mats.ghost.opacity = 0.15 + 0.05 * Math.sin(SW.pulse * 2.2);
+  SW.pulse += dt; if (SW.mats) SW.mats.ghost.opacity = (/[?&]slice1=0/.test(location.search) ? 0.15 + 0.05 * Math.sin(SW.pulse * 2.2) : 0.035 + 0.015 * Math.sin(SW.pulse * 2.2));   // ── prusa2 ── (the plan's gold washed the whole picture yellow, as in stage 1) ── /prusa2 ──
   for (let i = SW.wave.length - 1; i >= 0; i--) { const w = SW.wave[i]; w.t += dt; w.m.material.emissiveIntensity = Math.max(0, 1.2 - w.t); w.m.position.y = w.y0 + w.t * 2; if (w.t > 1.4) { w.m.parent && w.m.parent.remove(w.m); SW.wave.splice(i, 1); } }
 }
 /** a short gold wave along a piece (a stone seated, a stretch turned to stone, the finale's ring) */

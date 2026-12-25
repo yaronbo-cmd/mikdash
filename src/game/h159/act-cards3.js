@@ -8,6 +8,8 @@
  *  · קינים: C sort the birds by the lens to their owners; the roles (the ribbon); the melika behind linen; the wall: drag each bird's
  *    blood to its corner and height — chatat LOW at SW (haza'a, then mitzui), olah HIGH at SE (mitzui); the end: olah to the fire,
  *    chatat to the kohanim. */
+import { PB } from '../olam/tnu-pb.js'; import { OR } from '../olam/tnu-or.js'; import { linenScreen } from '../olam/tnu-props.js'; import { altarWall } from '../olam/tnu-sade.js';   // ── tzevet-5 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { SCALECAM, KINCAM, todahMen, ashamMen, kinimMan } from './yad159b.js';   // ── bamai-3 ──
 import { makeTodah, makeAsham, makeKinim, LECHEM, LK4, AS, KN } from './m-cards3.js';
 import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
 
@@ -21,8 +23,9 @@ export const TODAH_ACT = stationAct({
   law: 'ארבעים לחמים, ארבעה מינים',
   model: (lv, n) => makeTodah({ lv, n }),
   place: () => ({ x: K3.scale.x, y: FL + 2, z: K3.scale.z }),
-  cam: () => K3.cam.scale,
-  build(A, D, S) { S.owner = kohenMesh(A, { robe: '#8A6A4A' }); S.owner.position.set(K3.scale.x - 2, FL, K3.scale.z + 1); S.lamb = lambMesh(A); S.lamb.position.set(K3.scale.x - 4, FL, K3.scale.z + 2); },
+  cam: () => (GOVA1 ? SCALECAM(K3.scale) : K3.cam.scale),
+  build(A, D, S) { S.owner = kohenMesh(A, { robe: '#8A6A4A' }); S.owner.position.set(K3.scale.x - 2, FL, K3.scale.z + 1); S.lamb = lambMesh(A); S.lamb.position.set(K3.scale.x - 4, FL, K3.scale.z + 2); if (GOVA1) S.men9 = todahMen(A, S, K3.scale); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
     if (D.phase === 'sort') { if (hitBtn(f, S.back)) { const r = D.giveBack(); if (r === 'wrong') A.pop(A.W / 2, 220, 'עוד יש לחמים בסל'); return null; } const q = clusterAt(A, D, f); if (q) { f.data = { id: q.id }; S.drag = { x: f.x, y: f.y - LIFT, q }; return 'cluster'; } return null; }
     if (D.phase === 'teruma') { const t = trayAt(A, f); if (t) D.lift(t); return null; }
@@ -46,9 +49,9 @@ export const TODAH_ACT = stationAct({
     if (D.phase === 'strip') { strips(A).forEach((s) => { if (S.drag && S.drag.s === s.k) return; drawStrip(A, s.x, s.y, s.k); }); if (S.drag) drawStrip(A, S.drag.x - 110, S.drag.y - 22, S.drag.s); const o = A.scr(K3.scale.x - 2, FL + 2, K3.scale.z + 1); A.disc(o.x, o.y, 40, null, '#FFD24A', 3); A.text('🤲', o.x, o.y, { px: 28, stroke: false }); }
   },
 });
-function trays(A) { const w = Math.min(170, (A.W - 100) / 4), y = A.H - 150; return LK4.map((k, i) => ({ k, x: A.W / 2 - 2 * (w + 10) + i * (w + 10), y, w, h: 100 })); }
+function trays(A) { const w = Math.min(170, (A.W - 100) / 4), y = A.H - (A.H < 460 ? 112 : 150); return LK4.map((k, i) => ({ k, x: A.W / 2 - 2 * (w + 10) + i * (w + 10), y, w, h: 100 })); }
 const trayAt = (A, f) => { const t = trays(A).find((r) => inRect(f, r)); return t ? t.k : null; };
-function clusterPos(A, i) { const per = 8, x = A.W / 2 + 280 - (i % per) * 80, y = 190 + Math.floor(i / per) * 66; return { x, y }; }
+function clusterPos(A, i) { if (A.H < 460) return { x: A.W / 2 + 315 - (i % 10) * 70, y: 164 + Math.floor(i / 10) * 48 };   /* (on a phone the second row lay on the trays) */ const per = 8, x = A.W / 2 + 280 - (i % per) * 80, y = 190 + Math.floor(i / per) * 66; return { x, y }; }
 function clusterAt(A, D, f) { const L = D.left(); for (let i = 0; i < L.length; i++) { const p = clusterPos(A, i); if (Math.abs(f.x - p.x) < 36 && Math.abs(f.y - p.y) < 28) return L[i]; } return null; }
 function drawCluster(A, q, x, y, alike) {
   const shine = q.kind === 'rakik' || q.kind === 'revucha', thick = q.kind === 'chala' ? 13 : q.kind === 'chametz' ? 15 : 9;
@@ -67,9 +70,10 @@ export const ASHAM_ACT = stationAct({
   law: 'איל בן שתי שנים, בשתי סלעים',
   model: (lv, n) => makeAsham({ lv, n }),
   place: (D) => (D.phase === 'blood' || D.phase === 'eat' ? { x: K3.north.x, y: FL + 2, z: K3.north.z } : { x: K3.scale.x, y: FL + 2, z: K3.scale.z }),
-  cam: () => K3.cam.scale,
-  build(A, D, S) { S.ram = lambMesh(A); S.ram.position.set(K3.scale.x - 3, FL, K3.scale.z + 1); S.ram.scale.setScalar(1.2); S.owner = kohenMesh(A, { robe: '#6A5A8A' }); S.owner.position.set(K3.scale.x - 5, FL, K3.scale.z + 2); S.view = 'scale'; },
+  cam: () => (GOVA1 ? SCALECAM(K3.scale) : K3.cam.scale),
+  build(A, D, S) { S.ram = lambMesh(A); S.ram.position.set(K3.scale.x - 3, FL, K3.scale.z + 1); S.ram.scale.setScalar(1.2); S.owner = kohenMesh(A, { robe: '#6A5A8A' }); S.owner.position.set(K3.scale.x - 5, FL, K3.scale.z + 2); S.view = 'scale'; if (GOVA1) S.men9 = ashamMen(A, S, K3.scale); },
   frame(dt, A, D, S, X) {
+    if (S.men9) S.men9(dt, D);
     const v = D.phase === 'place' || D.phase === 'blood' || D.phase === 'eat' ? 'north' : 'scale';
     if (v !== S.view) { S.view = v; const c = K3.cam[v]; try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
     S.ram.scale.setScalar(D.ram.age === 2 ? 1.2 : 0.95);
@@ -118,13 +122,13 @@ function verdict(A, r) { A.snd(r === 'wrong' ? 'thud' : r === 'swap' ? 'chime' :
 /* ───────── קינים ───────── */
 export const KINIM_ACT = stationAct({
   k: 'kinim', walk: 'כרטיס קינים · זוג תורים או בני יונה',
-  stand: { x: -38, z: 18 }, quiet: { x0: -60, x1: -15, z0: 0, z1: 30 },
+  stand: GOVA1 ? { x: -50.4, z: 18.6 } : { x: -38, z: 18 }, quiet: { x0: -60, x1: -15, z0: 0, z1: 30 },
   law: 'מליקה, ופינה אחרת',
   model: (lv, n) => makeKinim({ lv, n }),
-  place: (D) => ({ x: -38, y: KN.LINE + FL + 3, z: 10 }),
-  cam: () => K3.cam.birds,
-  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -38, FL + 1.3, 14); S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(-36, FL, 16); },
-  frame(dt, A, D, S) { S.screen.visible = D.phase === 'melika'; if (D.phase === 'melika') { S.mt = (S.mt || 0) + dt; if (S.mt > 2.2) D.melikaDone(); } },
+  place: (D) => ({ x: GOVA1 ? -50 : -38, y: KN.LINE + FL + 3, z: 10 }),
+  cam: () => (GOVA1 ? KINCAM : K3.cam.birds),
+  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), GOVA1 ? -50.4 : -38, (PB && !GOVA1 ? A.ground(-38, 14) : FL) + 1.3, 14); if (OR) { const g = linenScreen(A.T, 4.2, 3.4), y0 = S.screen.position.y - 1.3; S.screen.parent.add(g); S.screen.parent.remove(S.screen); S.screen = g; g.position.set(GOVA1 ? -50.4 : -38, y0, 14.6); } S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(GOVA1 ? -49.4 : -36, FL, 16); if (GOVA1) S.men9 = kinimMan(A, S); },
+  frame(dt, A, D, S) { S.screen.visible = D.phase === 'melika'; if (S.men9) S.men9(dt, D); else if (OR) { const m = D.phase === 'melika'; if (m !== S.mel7) { S.mel7 = m; S.k.position.set(m ? -38 : -36, S.k.position.y, m ? 12.6 : 16); if (PB) S.k.position.y = A.ground(S.k.position.x, S.k.position.z); } }   /* (he does it behind the linen, not before it) */ if (D.phase === 'melika') { S.mt = (S.mt || 0) + dt; if (S.mt > 2.2) D.melikaDone(); } },
   claim(f, A, D, S) {
     const b = birdAt(A, D, f);
     if (D.phase === 'sortOwners') { if (b) { D.lens(b.id); S.drag = { b, x: f.x, y: f.y }; return 'bird'; } return null; }
@@ -149,8 +153,8 @@ export const KINIM_ACT = stationAct({
   hint(D) { return { sortOwners: 'שני זוגות התערבבו: גררו כל ציפור לבעלים שלה (ימין / שמאל). העדשה מראה את הסימן', name: D.lv === 1 ? 'הבעלים קרא "זו לחטאת" על אחת (הסרט). הקישו עליה' : 'הבעלים לא קרא שם: הכהן קובע. הקישו על אחת לחטאת', melika: '…', blood: 'גררו כל ציפור אל הקיר: חטאת למטה בקרן מערבית־דרומית (הזאה ואז מיצוי), עולה למעלה במזרחית־דרומית', end: 'העולה — גררו למעלה, לאש. החטאת — למטה, לכהנים' }[D.phase] || ''; },
   draw(A, D, S) {
     if (D.phase === 'sortOwners') { panel(A, 30, A.H - 170, 220, 120, 'הבעלים הראשון'); panel(A, A.W - 250, A.H - 170, 220, 120, 'הבעלים השני'); }
-    if (D.phase === 'blood' || D.phase === 'end') { const W = wall(A); A.rr(60, W.top, A.W - 120, W.base - W.top, 12, 'rgba(200,190,170,.25)', 'rgba(255,255,255,.4)', 2); A.seg({ x: 60, y: W.line }, { x: A.W - 60, y: W.line }, '#C0302A', 5); A.text('קרן מערבית־דרומית', A.W * 0.25, W.base + 16, { px: 13 }); A.text('קרן מזרחית־דרומית', A.W * 0.75, W.base + 16, { px: 13 }); if (D.phase === 'end') { A.text('🔥 לאש', A.W / 2, W.top - 10, { px: 16 }); A.text('לכהנים', A.W / 2, A.H - 40, { px: 16 }); } }
-    D.birds.forEach((b, i) => { if (S.drag && S.drag.b === b) return; if (b.gone) return; const p = birdPos(A, D, i); drawBird(A, D, b, p.x, p.y); });
+    if (D.phase === 'blood' || D.phase === 'end') { const W = wall(A); if (OR) altarWall(A, 60, W.top, A.W - 120, W.base, W.line); else A.rr(60, W.top, A.W - 120, W.base - W.top, 12, 'rgba(200,190,170,.25)', 'rgba(255,255,255,.4)', 2); if (!OR) A.seg({ x: 60, y: W.line }, { x: A.W - 60, y: W.line }, '#C0302A', 5); A.text('קרן מערבית־דרומית', A.W * 0.25, W.base + 16, { px: 13 }); A.text('קרן מזרחית־דרומית', A.W * 0.75, W.base + 16, { px: 13 }); if (D.phase === 'end') { A.text('🔥 לאש', A.W / 2, W.top - 10, { px: 16 }); A.text('לכהנים', A.W / 2, A.H - 40, { px: 16 }); } }
+    if (!(OR && D.phase === 'melika')) D.birds.forEach((b, i) => { if (S.drag && S.drag.b === b) return; if (b.gone) return; const p = birdPos(A, D, i); drawBird(A, D, b, p.x, p.y); });
     if (S.drag) drawBird(A, D, S.drag.b, S.drag.x, S.drag.y, true);
   },
 });

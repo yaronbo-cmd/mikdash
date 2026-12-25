@@ -14,6 +14,8 @@
  * the bench, the stand and the shelves too. The old game's 'karnot' model stays hidden (stages.stageOwn): this world draws the horns.
  *   SH11 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · hornGroup(X, c, st, o) · wallsAt11 · floorAt11
  */
+import { OR } from '../olam/tnu-or.js'; import { woodEnd, lump } from '../olam/tnu-even.js'; import { wickerBasket, sealFoot } from '../olam/tnu-props.js';   // ── tzevet-10 ──
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { wallsAt as walls10 } from '../h133/world.js';
@@ -58,8 +60,8 @@ export function hornGroup(X, c, st, o = {}) {
   }
   const core = h.core, ch = S11.tef * 6, half = h.coreHalf;
   if (!H.cored && !skip.core) {
-    const cm = box(X, Mt.y11wood, core[0] - half, Y, core[1] - half, core[0] + half, Y + ch, core[1] + half, g); cm.name = 'h134-core';
-    const loop = new T.Mesh(new T.TorusGeometry(0.11, 0.025, 6, 14), Mt.y11rope); loop.position.set(core[0], Y + ch + 0.1, core[1]); loop.name = 'h134-loop'; g.add(loop);
+    const cm = box(X, Mt.y11wood, core[0] - half, Y, core[1] - half, core[0] + half, Y + ch, core[1] + half, g); cm.name = 'h134-core'; if (OR) { const e = woodEnd(half * 2); e.position.set(core[0], Y + ch + 0.004, core[1]); e.name = 'h134-core-end'; g.add(e); }
+    const loop = new T.Mesh(new T.TorusGeometry(0.11, 0.025, 10, 30), Mt.y11rope); loop.position.set(core[0], Y + ch + 0.1, core[1]); loop.name = 'h134-loop'; g.add(loop);
   }
   if (H.cored && L) {
     // the hollow: the core's square open down to the altar's top, its inner faces dark
@@ -71,9 +73,23 @@ export function hornGroup(X, c, st, o = {}) {
     for (const q of [[x0 - t, z0 - t, x1 + t, z0], [x0 - t, z1, x1 + t, z1 + t], [x0 - t, z0, x0, z1], [x1, z0, x1 + t, z1]]) box(X, Mt.y11wood, q[0], Y, q[1], q[2], y1, q[3], g).name = 'h134-frame';
   }
   if (!H.packed && !skip.basket) {
+    if (OR) {   // ── tzevet-10 ── (a closed drum with six dice on its lid: a wicker basket with stones in it)
+      const [bx, bz] = h.basket, b = wickerBasket(T, 0.34, 0.32); b.position.set(bx, Y, bz); b.name = 'h134-basket'; g.add(b);
+      for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.24 * Math.sqrt((i % 9 + 0.5) / 9), q = new T.Mesh(lump(0.062 + 0.02 * ((i * 7) % 3), 2, 1, i), Mt['y11stone' + c]); q.position.set(bx + Math.cos(a) * r, Y + 0.17 + 0.085 * (i / 9 | 0) + 0.02 * (i % 3), bz + Math.sin(a) * r); q.rotation.set(i, i * 2, 0); q.castShadow = q.receiveShadow = true; g.add(q); }
+    } else {
     const [bx, bz] = h.basket, b = new T.Mesh(new T.CylinderGeometry(0.34, 0.26, 0.3, 12), Mt.y11basket); b.position.set(bx, Y + 0.15, bz); b.castShadow = true; b.name = 'h134-basket'; g.add(b);
     for (let i = 0; i < 6; i++) { const r = 0.12 + (i % 3) * 0.05, a = i * 2.1; box(X, Mt['y11stone' + c], bx + Math.cos(a) * r - 0.07, Y + 0.28, bz + Math.sin(a) * r - 0.05, bx + Math.cos(a) * r + 0.07, Y + 0.36, bz + Math.sin(a) * r + 0.05, g); }
+    }
   }
+  marks(X, Mt, g, c, st);
+  return g;
+}
+/** ── tzevet-5 ── the horn when stage 11 is over: one white block, an amah by an amah, a shallow hollow in its top (no frame, pitch or core);
+ *  the marks of the child's own flaws stay on it */
+function hornDone(X, c, st) {
+  const T = X.THREE, Mt = mats11(X), h = S11.horns[c], g = new T.Group(), [x0, z0, x1, z1] = h.box, core = h.core, q = h.coreHalf; g.name = 'h134-horn-' + c;
+  const b = box(X, Mt.y11white, x0, Y, z0, x1, Y + HH, z1, g); b.name = 'h134-horn-done'; b.castShadow = b.receiveShadow = true;
+  box(X, Mt['y11stone' + c], core[0] - q, Y + HH, core[1] - q, core[0] + q, Y + HH + 0.012, core[1] + q, g).name = 'h134-horn-top';
   marks(X, Mt, g, c, st);
   return g;
 }
@@ -134,20 +150,20 @@ function workshop(X, Mt, D, st) {
   void T;
 }
 function champion(X, Mt, D, won) {
-  const [x, z] = S11.champion, F = S11.floor; box(X, Mt.y11white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h134-seal';
+  const [x, z] = S11.champion, F = S11.floor; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y11white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h134-seal';
   if (won) { const T = X.THREE, c = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.12, 20), mats11(X).y10gold); c.position.set(x, F + 1.48, z); c.name = 'h134-seal-gold'; D.add(c); }
 }
 function clear(G) { while (G.children.length) { const c = G.children[0]; G.remove(c); c.traverse && c.traverse((o) => { if (o.geometry && o.geometry !== (SH11.X && SH11.X.props.geo.box)) { try { o.geometry.dispose(); } catch (e) { /* */ } } }); } }
 function sync(X, M) {
   if (!SH11.g || !M) return;
   const st = M.st, own = SH11.own;
-  const key = JSON.stringify([st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
+  const key = JSON.stringify([over(X, 'karnot'), over(X, 'kodesh'), st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
   if (key === SH11.key) return; SH11.key = key;
   const D = SH11.g, Mt = mats11(X); clear(D);
-  for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(hornGroup(X, c, st)); }
+  for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(over(X, 'karnot') ? hornDone(X, c, st) : hornGroup(X, c, st)); }
   if (st.cups.on && !own.cups) cupsOn(X, Mt, D);
-  if (!own.workshop) workshop(X, Mt, D, st);
-  champion(X, Mt, D, !!st.champion);
+  if (!own.workshop && !over(X, 'kodesh')) workshop(X, Mt, D, st);   // ── tzevet-5 ── (R17: the bench and its awning in the finished court)
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
 }
 
 /* ───────── the floor and the walls ───────── */

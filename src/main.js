@@ -1,4 +1,10 @@
+import { soilTex, marbleTex } from './game/olam/tnu-props.js'; import { endMat } from './game/olam/tnu-even.js';   // ── tzevet-10 ──
+import { OR } from './game/olam/tnu-or.js';
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
+import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
 import * as THREE from 'three';
+import { createMirror } from './game/olam/tnu-bavua.js';   // ── bamai-3 ── (?bavua=0)
 import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -8,7 +14,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Batch, groundAO } from './batch.js';
+import { Batch, groundAO, goldPlates } from './batch.js';
 import * as TX from './tex.js';
 import { buildTemple, buildMenorot, MENOROT } from './temple.js';
 import { buildMount, buildStreet, SQUARE } from './mount.js';
@@ -96,6 +102,7 @@ controls.autoRotateSpeed = 0.35;
 controls.rotateSpeed = 0.7; controls.zoomSpeed = 1.1;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
+let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
 
@@ -116,11 +123,12 @@ function makeMats() {
     pave: { mat: groundAO(std({ map: T.pave.map, normalMap: T.pave.normalMap, normalScale: n(0.7), roughness: 0.9 }), { macro: 0.14 }), tile: 24 },
     marble: { mat: groundAO(std({ map: T.marble.map, normalMap: T.marble.normalMap, normalScale: n(1.35), roughness: 0.34, envMapIntensity: 0.9 })), tile: 19.2 },
     marbleIn: { mat: groundAO(std({ map: T.marble.map, normalMap: T.marble.normalMap, color: '#A89F92', roughness: 0.5, envMapIntensity: 0.4 })), tile: 19.2 },
-    wmarble: { mat: groundAO(std({ color: '#EDE5D6', roughness: 0.42, envMapIntensity: 0.7 })), tile: 10 },
+    wmarble: { mat: groundAO(std({ color: '#EDE5D6', map: /[?&]or=0/.test(location.search) ? null : marbleTex(THREE), roughness: 0.42, envMapIntensity: 0.7 })), tile: 10 },
     plaster: { mat: groundAO(std({ map: T.plaster.map, normalMap: T.plaster.normalMap, normalScale: n(0.8), roughness: 0.95 })), tile: 10 },
-    gold: { mat: std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), tile: 5 },
+    gold: { mat: goldPlates(std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), 4), tile: 5 },   // ── bamai-2 ── (in plates: batch.js)
     bronze: { mat: std({ color: '#D9A060', metalness: 1, roughness: 0.3, envMapIntensity: 1.2 }), tile: 5 },
     cedar: { mat: groundAO(std({ map: T.wood.map, color: '#E8BE93', roughness: 0.72 })), tile: 4 },
+    log9: { mat: std({ color: '#93704C', roughness: 0.95, map: soilTex(THREE) }), tile: 2.2 }, logEnd9: { mat: std({ color: OR ? '#F2E2C8' : '#D8B684', roughness: 0.9, map: OR ? endMat().map : null }), tile: 4 }, logChar9: { mat: std({ color: '#33271F', roughness: 1, map: soilTex(THREE) }), tile: 2.2 }, ember9: { mat: std({ color: '#7A2A0C', emissive: new THREE.Color(1.15, 0.34, 0.05), roughness: 0.95 }), tile: 4, cast: false },   // ── tzevet-10 ── (split logs of the pyre and the wood chamber: they were a deep red)
     oak: { mat: std({ map: T.wood.map, color: '#B08A62', roughness: 0.7 }), tile: 4 },
     roof: { mat: std({ map: T.roof.map, normalMap: T.roof.normalMap, roughness: 0.78 }), tile: 8 },
     dark: { mat: std({ color: '#2C2118', roughness: 1 }), tile: 10, cast: false },
@@ -131,7 +139,8 @@ function makeMats() {
     clay: { mat: std({ color: '#B8784C', roughness: 0.8 }), tile: 10 },
     ashpile: { mat: std({ color: '#B9B3AA', roughness: 1 }), tile: 10, cast: false },
     // ── light28 ── the תפוח: grey-brown ash, its darker rim, the dust at its foot (the owner's shot 4: a white blob) ── /light28 ──
-    tapuach28: { mat: std({ color: '#8C867E', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
+    salt10: { mat: std({ color: '#DAD8D2', roughness: 0.75 }), tile: 10, cast: true }, hide10: { mat: std({ color: '#B08A66', roughness: 0.95, side: THREE.DoubleSide }), tile: 10, cast: true }, hide10b: { mat: std({ color: '#8A5E40', roughness: 0.95, side: THREE.DoubleSide }), tile: 10, cast: true },   // ── tzevet-10 ── (olam/tnu-lishkot.js)
+    tapuach28: { mat: std({ color: /[?&]or=0/.test(location.search) ? '#8C867E' : '#B4B0AA', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
   };
   return { mats, T };
 }
@@ -149,6 +158,7 @@ function columnGeo() {
 }
 
 /* ───────── lights, sky ───────── */
+let nb10 = null;
 const hemi = new THREE.HemisphereLight('#BFD6EE', '#CDB894', 1.0);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 3);
@@ -159,6 +169,7 @@ scene.add(sun, sun.target);
   const sc = sun.shadow.camera; sc.left = -600; sc.right = 600; sc.top = 600; sc.bottom = -600; sc.near = 100; sc.far = 3400;
   const S = FAST ? 256 : Q.level === 'high' ? 4096 : 2048; sun.shadow.mapSize.set(S, S);
   sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.5;
+  if (TZ5 && S >= 4096) { sun.shadow.bias = -0.0001; sun.shadow.normalBias = 0.25; }   // ── tzevet-5 ── (R11: the shadow began up to half an amah from the foot; −0.00004 / 0.12 made teeth on the chel's steps, tried live)
 }
 // ── world6 ── the sky (src/sky.js): gradient, sun, haze, far hills and Moab, horizon cumulus, a lit cloud layer, the moon
 const sky = createSky();
@@ -207,7 +218,13 @@ class HideDuring extends Pass {
   render(r, wb, rb, dt, m) {
     const v = this.objs.map((o) => o.visible);
     this.objs.forEach((o) => { o.visible = false; });
-    this.inner.render(r, wb, rb, dt, m);
+    // ── tzevet-5 ── (R09: this pass draws with a material of its own, so it saw what the game hides by its shaders (the pool of carried
+    //  things, the rigs, courses not laid yet) and what is see-through: grey furniture round people, a black plate behind every sign)
+    const H = [];
+    if (TZ5) scene.traverseVisible((o) => { if (o.isSprite) { H.push(o); return; } if (!o.isMesh) return; const M = Array.isArray(o.material) ? o.material[0] : o.material, A = o.geometry && o.geometry.attributes;
+      if (o.name === 'items' || (A && A.iA) || (M && (M.transparent || M.depthWrite === false || (M.defines && M.defines.BCLIP !== undefined && !(o.userData.whole5 && o.userData.whole5()))))) H.push(o); });
+    for (const o of H) o.visible = false;
+    try { this.inner.render(r, wb, rb, dt, m); } finally { for (const o of H) o.visible = true; }
     this.objs.forEach((o, i) => { o.visible = v[i]; });
   }
   dispose() { this.inner.dispose(); }
@@ -254,6 +271,7 @@ function applyGrade() {
 }
 // ── end world6 ──
 
+try { globalThis.__SETTIME = (k) => { if (TIMES[k] && k !== curTime) setTime(k); }; } catch (e) { /* */ }   // ── tzevet-10 ── (olam/tnu-zman.js: an act that opens in the dark)
 function setTime(k) {
   const t = TIMES[k]; curTime = k;
   const el = THREE.MathUtils.degToRad(t.el), az = THREE.MathUtils.degToRad(t.az);
@@ -306,7 +324,8 @@ function stepFly(now) {
 }
 function clampCam() {
   const p = camera.position, onMount = p.x > -310 && p.x < 290 && p.z > -490 && p.z < 410;
-  const minY = onMount ? (stages && typeof stages.camFloor === 'function' ? stages.camFloor(p.x, p.z) : 7) : terrainH(p.x, p.z) + 14;   // ── site9 ── (the Mount's walls: 8 over the ground there)
+  const low10 = globalThis.__EYEY; globalThis.__EYEY = null;   // ── tzevet-10 ── (an act's own floor, said anew every frame)
+  const minY = Number.isFinite(low10) ? low10 : onMount ? (stages && typeof stages.camFloor === 'function' ? stages.camFloor(p.x, p.z) : 7) : terrainH(p.x, p.z) + 14;   // ── site9 ── (the Mount's walls: 8 over the ground there)
   if (p.y < minY) p.y = minY;
   const t = controls.target;
   t.x = THREE.MathUtils.clamp(t.x, -1800, 1800); t.z = THREE.MathUtils.clamp(t.z, -1800, 1800); t.y = THREE.MathUtils.clamp(t.y, -60, 160);
@@ -643,7 +662,7 @@ async function boot() {
   prog(0.45, 'בונים את העזרות ואת ההיכל…'); await tick();
   buildTemple(B, P);
   B.stage('_');
-  city = buildJerusalem(scene, B, P, { houseTex: T.plaster });   // ── world6 ── (replaces world.js buildCity)
+  city = buildJerusalem(scene, B, P, { houseTex: T.plaster, phone: Q.level !== 'high' });   // ── world6 ── (replaces world.js buildCity)
   B.build(scene);
   const cg = columnGeo(), cm = groundAO(new THREE.MeshStandardMaterial({ color: '#EDE5D6', roughness: 0.42, envMapIntensity: 0.7 }), { instanced: true, strength: 0.45, range: 6 });
   const columns = [{ geo: cg, mat: cm, list: cols, sxz: 1, sy: 1 }, { geo: cg, mat: cm, list: royal, sxz: 1.45, sy: 20 / 25.6 }];
@@ -669,7 +688,7 @@ async function boot() {
   band(x0 - W2, z0 - W2, x1 + W2, z0 + W2); band(x0 - W2, z1 - W2, x1 + W2, z1 + W2); band(x0 - W2, z0, x0 + W2, z1); band(x1 - W2, z0, x1 + W2, z1);
   squareG.visible = false; scene.add(squareG);
   prog(0.78, 'עולי הרגל מגיעים…'); await tick();
-  life = buildLife(scene, T);
+  life = buildLife(scene, T);  try { globalThis.__LIFE = life; } catch (e) { /* */ }   // ── tzevet-4 ── (the gate leaves ask if it is night)
   // the 15 build stages (each its own group), the hill, boulders, construction and the builder hero
   stages = createStages({
     scene, camera, controls, renderer, B, mats, T, life, columns, flyToPos,
@@ -868,8 +887,10 @@ function nightSky() { try { const n = nightOf(); sky.setMoon(n.moon, !n.rain); }
 function renderFrame(dt) {
   // ── h128 ── (build 128, the sea: an act that draws a scene of its own — the ship at sea — draws it in place of the Mount's) ── /h128 ──
   if (globalThis.__H128_DRAW) { try { globalThis.__H128_DRAW(dt); return; } catch (e) { console.warn('[h128] draw', e && e.message); } }
+  try { if (!mirror) mirror = createMirror({ renderer, scene, camera, pmrem, phone: matchMedia('(pointer: coarse)').matches }); mirror.tick(dt); } catch (e) { mirror = { tick() {} }; console.warn('[bavua]', e && e.message); }   // ── bamai-3 ── (the metals mirror the place)
   const o = stages && !reducedMotion ? stages.shakeOffset : null, sh = o && (o.x || o.y || o.z);
   if (sh) camera.position.add(o);
+  if (TZ5) { if (nb10 == null) nb10 = sun.shadow.normalBias; sun.shadow.normalBias = nb10 + Math.max(0, Math.min(1, (camera.position.y - 70) / 160)) * 1.1; }   // ── tzevet-10 ── (from high over the Mount the House's front carried rings of its own shadow)
   composer.render(dt);
   if (sh) camera.position.sub(o);
   // ── h135 ── (build 135, stage 12's mukhni: the wheel stands right over the kiyor — the pit in a second window, drawn after the frame) ── /h135 ──
@@ -1131,6 +1152,7 @@ $('q').textContent = Q.level === 'high' ? 'איכות: גבוהה' : 'איכות
   view.closeCam = (on, key = 'f24') => {
     if (on) held.add(key); else held.delete(key);
     if (held.size && !saved) { saved = [controls.minDistance, camera.near]; controls.minDistance = 0.5; camera.near = 1.5; camera.updateProjectionMatrix(); }
+    else if (held.size && controls.minDistance > 0.5) { controls.minDistance = 0.5; camera.near = 1.5; camera.updateProjectionMatrix(); }   // ── tzevet-10 ── (the House's own camera put 35 back when the eye left it, while a work still held it near: the Pesach rows were seen from 40 amot off, the men eight amot apart)
     else if (!held.size && saved) { [controls.minDistance, camera.near] = saved; saved = null; camera.updateProjectionMatrix(); }
     return saved ? saved[0] : controls.minDistance;
   };

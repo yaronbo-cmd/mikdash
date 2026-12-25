@@ -14,6 +14,8 @@ import { JAFFA_F, offerOf } from '../nihul155/model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
 import { BASE } from '../base141/api.js';
+import { createYafo7, pin, ROPEWALK, KILN, YARDAT } from './yafo7.js';   // ── tzevet-11 ──
+const OLAM = (() => { try { return !/[?&#](nihulOlam|tnuot)=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -315,17 +317,37 @@ function start(g) {
   const chip = document.createElement('div'); chip.className = 'n156-chip'; chip.style.display = 'none'; document.body.appendChild(chip);
   let chipAct = null;
   chip.addEventListener('click', () => { if (!chipAct) return; snd('tap'); chipAct(); });
+  /* ── tzevet-11 ── (yafo7.js: the caravan on the road, the rope-walk and the kiln; the chip hangs over the place it speaks of) */
+  let Y7 = null, chipAtP = null, road7 = null; const CV = document.createElement('div'); CV.className = 'n156-chip w7'; CV.style.display = 'none'; document.body.appendChild(CV);
+  CV.addEventListener('click', () => { snd('tap'); N155.side(W3.open().scroll ? 'orders' : 'store'); });
+  if (OLAM) { const st = document.createElement('style'); st.textContent = '.n156-chip.w7{bottom:auto;animation:none;white-space:nowrap;background:linear-gradient(#FFF6DC,#F2D79A);color:#2A1A08}.n156-chip.p7[data-edge="▶"]::after,.n156-chip.p7[data-edge="◀"]::before{content:attr(data-edge);font-size:18px}'; document.head.appendChild(st); }
+  const sg7 = () => { try { return { har: 1, wall: 2, sorag: 3, gates: 4, nashim: 5, nikanor: 6, lishka: 7, yesod: 8 }[D().site] || (D().site ? 9 : 0); } catch (e) { return 0; } };
+  (function loop7(prev) { requestAnimationFrame((now) => { try {
+    if (OLAM) {
+      const d = D(), Xg = d && d.X, walk = phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen, dt = Math.min(0.05, (now - prev) / 1000 || 0);
+      if (Xg && Xg.scene && Xg.camera) {
+        if (!Y7 || Y7.X !== Xg) { if (Y7) Y7.dispose(); Y7 = createYafo7({ X: Xg, floor: (x, z) => { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor(x, z); if (Number.isFinite(f)) return f; } catch (e) { /* */ } return Xg.ground(x, z); } }); }
+        if (!road7 || now - road7.at > 900) { let L = []; try { L = W3.open().erez ? W3.status().ships.filter((q) => q.left > 0) : []; } catch (e) { /* */ } if (/#yafo7\b/.test(location.hash)) L = [{ op: 'try', left: 150000 - (now % 140000), n: 6 }]; L.sort((a, b) => a.left - b.left); road7 = { at: now, sh: L[0] || null }; }
+        const sg = sg7(), sh = sg >= 3 && road7.sh ? { ...road7.sh, left: road7.sh.left - (now - road7.at) } : null;
+        Y7.caravan(sh, now); Y7.shops({ chevel: sg >= 6 && (W4.open().chevel || /#yafo7\b/.test(location.hash)), sid: sg >= 6 && (W4.open().sid || /#yafo7\b/.test(location.hash)) }, dt);
+        const at = walk && !card && !gateEl && !playing ? Y7.where() : null; if (at) { CV.innerHTML = `<i>🌲</i><span>ארזים מיפו בדרך למחסן<small>${sh.n | 0} קורות · עוד ${mmss(sh.left)}</small></span>`; CV.style.display = ''; CV.classList.add('p7'); pin(CV, Xg.camera, at, 64); } else CV.style.display = 'none';
+        if (chip.style.display !== 'none' && chipAtP) { chip.classList.add('p7'); chip.style.animation = 'none'; pin(chip, Xg.camera, [chipAtP[0], (Xg.ground(chipAtP[0], chipAtP[1]) || 0) + 7, chipAtP[1]], 128); }
+      }
+    }
+  } catch (e) { if (!loop7.e) { loop7.e = 1; console.warn('[yafo7]', e && e.message); } } loop7(now); }); })(performance.now());
+  // ── /tzevet-11 ──
   function chipSync() {
     chipAct = null;
     const show = phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen && !gateEl && !card && !playing;
     if (!show) { chip.style.display = 'none'; return; }
     const J = W4.atJaffa(JAFFA_F)[0];
+    if (OLAM) { const m7 = sg7() || 1, mq = N155.merchAt ? N155.merchAt() : YARDAT; chipAtP = m7 >= 4 && m7 <= 8 ? YARDAT : mq; }   // ── tzevet-11 ── (the cedar yard; before it stands, the merchant's cedars)
     if (J) { chip.className = 'n156-chip'; chipAct = () => goYafo(J.op); chip.innerHTML = `<i>⚓</i><span>רפסודה ביפו! לבדוק את הקורות של השוק<small>בונוס: עד ${W4.n.yafoLv >= 1 ? 2 : 1} 🌲 · לא חובה · עוד ${mmss(J.left)}</small></span>`; chip.style.display = ''; return; }
     try {
       const d = D(), pk = d && d.pack && d.pack.key, st = d && d.state && d.state(), id = st && st.mission, L = d && d.openList ? d.openList() : [];
       const m = (id && L.find((q) => q.id === id)) || null;
       if (m) for (const mat of ['sid', 'chevel']) { const n = NEED_OF[mat][pk + ':' + m.k]; if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free + t.yard >= n) continue;   /* round 2: the yard counts for work */
-        chip.className = 'n156-chip m'; const kk = m.k; chipAct = mat === 'chevel' ? () => goRope(kk) : () => goQuarryKiln(kk);
+        chip.className = 'n156-chip m'; const kk = m.k; if (OLAM) chipAtP = mat === 'chevel' ? ROPEWALK : KILN; chipAct = mat === 'chevel' ? () => goRope(kk) : () => goQuarryKiln(kk);
         chip.innerHTML = `<i>${MAT_ICO[mat]}</i><span>${esc(TITLE_M[pk + ':' + m.k] || 'העבודה הקרובה')} צריכה ${n} ${MAT_N[mat]} · במחסן ${t.free}${t.way ? ` · בדרך ${t.way}` : ''}<small>${mat === 'chevel' ? '🪢 נגע כדי לשזור חבל בידיים (חינם) ולחזור לכאן' : '⛏ נגע כדי לחצוב אבן לכבשן (חינם) ולחזור לכאן'}</small></span>`;
         chip.style.display = ''; return; }
     } catch (e) { /* */ }

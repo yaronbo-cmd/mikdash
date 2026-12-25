@@ -1,0 +1,180 @@
+{
+  "row": "b161:b164=gazit1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h161/act-stations5.js:66-76 (עיגולים דו־ממדיים על קנבס שכבת־על; 12 הכהנים התלת־ממדיים שנבנים בשורה 45 לא נראים בצילום)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:37-38 — רמה 1: קוטר 60, תקין; רמה 2 בטלפון: מרכזים במרחק 47.5px עם קוטר 60 (חפיפה); רמה 3: קוטר 44 ומרחק 20.8px בין שכנים (חישוב מהקוד ל-800×360)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:80 (עיגול שקוף מצויר מתחת לאצבע בזמן החלקה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:49 — בשלב הסינון כל אצבע, בכל מקום במסך, נתפסת כ'swipe'; צביטה = שתי החלקות שנוגעות בכהנים. הקנבס מסומן h109-ui ולכן הבמאי מתעלם ממנו (src/game/h109/director.js:348)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:116-118 (up ו-pointercancel מוחקים את האצבע)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess — העיגולים במרכז המסך (x=160..640, y=114..325); נדרשת בדיקה ביד של ילד" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — פס הרמז (y 96–134) מכסה את ראש העיגול של יהודה (y 114), והעיגול המרכזי 🎲 מכסה את השם 'יהודה'; כפתור 'קראתי' חופף לעיגול של אלעזר" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שתי שורות בבת אחת: 'מי שנושא סימן ⚱ תכלת — כבר הקטיר' (7 מילים) ו'הממונה: \"חדשים לקטורת\". קראו את הסימן' (6), ועוד גלולת HUD מאחוריהן" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:27 (רק טקסט רמז, אין A.hand); docs/bdika-klalit/shared.md §5 — אין יד בגלים 4–8" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:64 — אין שום הדגמה של ההחלקה או של הספירה המעגלית" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (שורת ההליכה 'לשכת הגזית · הפייס השלישי' בלי פועל ובלי 'לכו אל'); still:pc/09-hit.jpg (הספירה 3 עם 2 כהנים: צריך להבין שחוזרים לראשון); code:src/game/h139/act3d.js:151 (ההסבר 'נשארו החדשים... מונים מן הראשון' נעלם אחרי 1.4 שניות)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/m-gazit.js:64 + src/game/h161/act-stations5.js:55 — החלקה על כהן לא נכון: אין צליל, אין סימון, רק רטט 15ms (ובנגיעה הראשונה בלי רטט בכלל); בספירה שגויה רק מילה שעפה 'סופרים שוב מן הראשון: N' בלי להראות את הספירה" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:76 (טעות בפיס לא נועלת, אפשר להקיש שוב מיד)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 ('no timer'); אין טיימר בקוד המשחקון" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (40/20/10, לא יורד מתחת לאפס) — אבל ההפחתה נסתרת, ראו ממצא" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:61-71 (רק כהן מתאים יוצא; הרמז הבא נפתח כשאין עוד מתאים)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (g.direction='rtl'); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:73 (שמות ב-10px ברמה 3); measure:profiles.phone.hud.smallText (כפתורי HUD עליונים 10.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שמות לבנים עם קו מתאר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h161/m-gazit.js:22 + act-stations5.js:71 — ברמה 2 יש שני רמזי חגורה, הסימן ⚱ מופיע על שני הצבעים, והילד צריך לדעת ש'שני' = אדום ו'ארגמן' = סגול. אדום/סגול/כחול בלבד" },
+        { "test_he": "טקסט לא חתוך ולא מוסתר", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 'יהודה' מוסתר בתוך עיגול 🎲; 'אלעזר' חתוך בידי כפתור 'קראתי'; טקסט גלולת ה-HUD נראה מבעד לבאנר הרמז" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (פעימה של כפתור בכ-1 הרץ, לא הבהוב)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 'כבר הקטיר', 'הפייס השלישי', 'הממונה' לא מובנים לבן 8 בלי הסבר" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:29-35,58-61 — קטורת, פייס, ממונה, תכלת/ארגמן/שני, 'מעלה את האברים מן הכבש' בלי תמונה; ⚱ הוא אמוג'י של כד אפר ולא מחתה, 12px" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:40-82 (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/05-play-early.jpg; code:src/game/h161/act-stations5.js:56-61" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החלקה על כהן לא נכון היא שקטה, ובכל זאת מורידה ניקוד",
+      "dim": 9, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-gazit.js:64" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:55" }, { "type": "code", "ref": "src/game/h161/m-gazit.js:68 (by(slips,2): 40→20→10)" } ],
+      "child_impact_he": "הילד מחליק, חלק מהעיגולים נשארים ולא קורה כלום. הוא לא יודע שטעה, לא יודע למה, ובסוף מקבל פחות כוכבים בלי להבין על מה. במחשב אין אפילו רטט.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לכהן שלא מתאים: נענוע קטן של העיגול, צליל 'לא', והסימן הנכון מהבהב פעם אחת. להראות את מונה הטעויות או לא להוריד עליו ניקוד.",
+      "retest_he": "החלקה על כהן לא מתאים בטלפון ובמחשב: רואים ושומעים תגובה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלקה אחת על קבוצה עוברת דרך שכנים לא נכונים ונספרת כטעות",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:55 (כל עיגול שהאצבע עוברת עליו נספר)" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:37" } ],
+      "child_impact_he": "ההוראה היא 'החליקו', אבל קו ישר בין שני כהנים מתאימים עובר דרך מי שביניהם. הילד עושה בדיוק מה שאמרו לו ונענש.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לספור טעות רק בהקשה או בעצירה על עיגול, או לסמן מראש מסלול; או להחליף את ההחלקה בהקשות.",
+      "retest_he": "החלקה אלכסונית בין שני כהנים מתאימים ברמה 1 ו-2: אין טעות שנספרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון ברמות 2–3 העיגולים חופפים זה לזה",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:37-39 (ry=min(H/2-110,…)=70 ב-360 גובה)" }, { "type": "measure", "ref": "חישוב מהקוד: 800×360, 24 כהנים, רדיוס 22, מרחק מינימלי בין מרכזים 20.8px; 12 כהנים: 47.5px עם קוטר 60" } ],
+      "child_impact_he": "ברמה 3 בטלפון 24 עיגולים נדחסים לאליפסה שטוחה; בצדדים הם עולים זה על זה, השמות ב-10px מתערבבים, ונגיעה תופסת את הכהן הלא נכון (gzAt לוקח את הראשון). הרמה הקשה נעשית קשה בגלל המסך, לא בגלל החידה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לפרוס את המעגל לפי גובה המסך בפועל (שתי שורות או קשת רחבה), להקטין את הבאנרים, ולוודא מרחק מרכזים ≥ 56px.",
+      "retest_he": "#b164=gazit3 ו-gazit2 ב-800×360 וב-640×360: אין חפיפה, כל עיגול נלחץ לבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הרמז, הקובייה וכפתור 'קראתי' מכסים כהנים ושמות",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "יהודה חצי מוסתר מתחת לפס הרמז והשם שלו בתוך הקובייה; 'קראתי' יושב על אלעזר; טקסט 'עד כאן בנוי המשחק' נראה מבעד להוראה. הילד לא בטוח מה אפשר ללחוץ ומה לקרוא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:178 (פס הרמז ב-y=96) ; src/game/h160/kit160.js:22 (bigBtn בפינה)",
+      "fix_he": "בפריסת טלפון להוריד את מרכז המעגל, להסתיר את גלולת ה-HUD בזמן משחקון, ולהזיז את 'קראתי' מחוץ למעגל.",
+      "retest_he": "צילום 05 בטלפון: אף שם ואף עיגול לא מכוסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה ואין יד־רמז; שתי שורות טקסט במקום שורה אחת",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:64" }, { "type": "code", "ref": "src/game/h160/kit160.js:27" } ],
+      "child_impact_he": "בן 9 רואה מעגל של 8 עיגולים צבעוניים, שתי שורות טקסט ומילים כמו 'הקטיר'. הוא לא יודע שצריך ללחוץ 'קראתי', ואחר כך לא יודע אם להקיש או להחליק ועל מי.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:27 (stationAct: רמז טקסט בלבד, אין A.hand)",
+      "fix_he": "יד שמדגימה החלקה על כהן אחד עם ⚱ ונעלמת אחרי ההצלחה הראשונה; שורה אחת: 'החליקו על מי שיש לו ⚱'.",
+      "retest_he": "ילד בלי הסבר: הוצאת כהן נכון בניסיון הראשון או השני.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ספירה מעגלית ('מונים 3 מן 👑') בלי הדגמה, וההסבר נעלם אחרי 1.4 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "code", "ref": "src/game/h161/m-gazit.js:74" }, { "type": "code", "ref": "src/game/h139/act3d.js:151 (pop נמחק אחרי 1.4s)" } ],
+      "child_impact_he": "נשארו 2 כהנים, מסומנים 1 ו-2, והמספר הוא 3. התשובה היא שוב הראשון. ילד בן 9 יקיש על 2 או יחפש 3, ישמע 'בום' ויקרא 'סופרים שוב מן הראשון: 3' שלא מסביר כלום.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ברמה 1 להנפיש את הספירה (כל כהן נדלק עם מספר) אחרי טעות, ולהראות את המספר עובר שוב סביב המעגל.",
+      "retest_he": "טעות בפיס ברמה 1: רואים את הספירה רצה ונעצרת על הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בדרך אל התחנה אין הוראה לאן ללכת",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:41 (walk בלי פועל; תחנות אחרות: 'לכו אל הכיור', src/game/h157/act-kiyor.js:18)" }, { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk אחרי 83s" } ],
+      "child_impact_he": "בשניות הראשונות הילד רואה חדר כהה מלמעלה, דמויות שחורות, ושורה 'לשכת הגזית · הפייס השלישי'. אין 'לכו אל...', אין יד. הוא לא יודע שצריך ללכת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורת הליכה עם פועל ויעד ('לכו אל מעגל הכהנים') ויד או חץ אל התחנה.",
+      "retest_he": "פתיחת #b164=gazit1 בטלפון: ילד מגיע לתחנה בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה, ורמזי צבע במילים קשות",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:29-35" }, { "type": "code", "ref": "src/game/h161/m-gazit.js:22" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "'מי שנושא סימן ⚱ ארגמן — כבר הקטיר': בן 9 לא יודע מה זה הקטיר, ארגמן או שני. ⚱ נראה כמו כד, לא כמו מחתה. ברמה 2 יש שני רמזי צבע ואז הסימן ⚱ כבר לא מבדיל.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בבאנר להראות דוגמית של הצבע עצמו ליד המילה; ציור קטן של מחתה במקום ⚱; משפט אחד שמסביר 'מי שכבר הקטיר פעם — לא מפיס שוב'.",
+      "retest_he": "רמה 2: ילד מזהה את הצבע הנכון בלי לדעת את המילה 'ארגמן'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צביטה בזמן הסינון נקלטת כהחלקה, ואין זום החוצה במגע",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:49" }, { "type": "code", "ref": "src/game/h109/director.js:348" }, { "type": "measure", "ref": "profiles.phone.controls.probes נבדקו רק במצב הליכה (st.act=null), לא בתוך המשחקון" } ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את החדר מוציא או 'מטעה' כהנים בלי כוונה, והמצלמה לא זזה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154 (קנבס h109-ui שחוסם את הצביטה של הבמאי)",
+      "fix_he": "שתי אצבעות בבת אחת = צביטה ולא החלקה; להעביר את הצביטה לבמאי.",
+      "retest_he": "צביטה בשלב הסינון בטלפון: אין שינוי במעגל, המצלמה יוצאת למבט על.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון הוא לוח עיגולים שטוח; הכהנים התלת־ממדיים לא נראים",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:45 (12 kohenMesh נבנים) מול :66-76 (הכול מצויר כעיגולים על קנבס)" } ],
+      "child_impact_he": "הילד לא רואה לשכה, לא רואה כהנים ולא ממונה: רק עיגולים עם אמוג'י על רקע כהה. זה נראה כמו מסך תפריט ולא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:23 (stationAct: הציור על קנבס שכבת־על)",
+      "fix_he": "לשים את המצלמה כך שהמעגל התלת־ממדי נראה, ולהפוך את העיגולים לטבעות סימון קטנות מעל הכהנים עצמם.",
+      "retest_he": "צילום play-early: רואים את הכהנים במעגל והסימנים עליהם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "החידה עצמה (להוציא קבוצות לפי רמז עד שנשארים החדשים, ואז לספור) היא רעיון טוב לילדים, ואין טיימר ואין מצב תקוע.",
+    "worst": "טעות בסינון שקטה לגמרי ובכל זאת מורידה כוכבים; ובטלפון ברמות 2–3 העיגולים חופפים, כך שגם ילד מדויק טועה.",
+    "prototype": "הכול לוח של עיגולים עם אמוג'י על קנבס, כפתור 'קראתי' בפינה, ⚱ במקום מחתה; לא מרגיש כמו לשכה עם כהנים.",
+    "needs_live": ["האם ילד בן 9 מבין להחליק בלי הדגמה", "נוחות האגודלים במרכז מסך 800×360", "האם רטט 15ms מורגש בכלל", "האם הספירה המעגלית מובנת ברמה 1", "רמות 2 ו-3 לא צולמו (row time budget)", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכהנים מובחנים בצבע חגורה אחד ('צבע בית אביו': תכלת/ארגמן/שני/לבן). לפי הרמב\"ם אבנט של כהן הדיוט עשוי מכל ארבעת המינים יחד, כך שאבנט בצבע אחד לכהן הדיוט אינו לפי ההלכה; במשחק זה לא מסומן 'המחשה'.",
+      "rule_or_source": "כלל 37 ('מה שאין לו מקור מסומן המחשה'); רמב\"ם כלי המקדש ח, א–ב (אבנט כהן הדיוט כלאיים); יומא יב ע\"ב (מחלוקת)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "החידה טובה, אבל ילד בן 9 בטלפון לא יקבל הדגמה, יראה שתי שורות טקסט עם מילים כמו 'הקטיר' ו'ארגמן', ויטעה בלי לדעת שטעה. ברמות 2–3 בטלפון העיגולים חופפים, והמשחקון כולו הוא לוח עיגולים שטוח ולא לשכה עם כהנים. לא מאושר."
+}

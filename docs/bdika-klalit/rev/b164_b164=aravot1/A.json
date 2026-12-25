@@ -1,0 +1,224 @@
+{
+  "row": "b164:b164=aravot1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:395-399 (claim לפי חצי מסך, לא לפי חפץ בעולם); still:phone/05-play-early.jpg (ציור דו־ממדי על שכבת קנבס מעל המזבח התלת־ממדי)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:269,281-282 (חלון האחיזה s בין d-0.05 ל-d+0.3 = 0.35 אמה); code:src/game/h164/act-moadim.js:376 (AM בטלפון ≈12.7px לאמה) => חלון של כ-4.4px; measure:profiles.phone.hud.smallTargets (שבבי HUD 34px שנשארים גם במשחק)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:401-404,448-449 (הבסיס זז עם הגרירה, ✋ מצויר בנקודת האחיזה המחושבת)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:398 (אצבע בחצי שמאל = grip, אצבע בחצי ימין = base); code:src/game/h164/act-moadim.js:406 (הרמת השמאל אחרי תזוזה = שחרור ושיפוט). צביטה רגילה = ניסיון שנשפט; shared.md §2: הצביטה לא מגיעה למצלמה על שכבת act3d"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:405-408 (שחרור ימין לא עושה כלום, שחרור שמאל שופט; אין מצב תלוי)"},
+        {"test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:398 (חצי שמאל / חצי ימין של המסך)"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (השורה העליונה, החוק והרמז תופסים כ-37% עליונים, הענף והמזבח מתחתם)"}
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:425 (רמז של 11 מילים, ועוד שורת משנה של 12 מילים מעליו); still:phone/05-play-early.jpg"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רמז טקסט בלבד); map.json notes: 'no 👆 hand from wave 4 on'; ה-✋ בשורה 449 הוא סמן סטטי, לא הדגמה"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:425 (אין הדגמה; במחשב הטקסט מדבר על אגודלים ו'הרימו את השמאל' שאין להם משמעות בעכבר); still:pc/07-play-early.jpg"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:450 (המטרה האמיתית היא נקודה לבנה ברדיוס 5px בפינת המזבח, ושום טקסט לא אומר להביא אליה את היד); still:phone/05-play-early.jpg (ה-✋ מסתיר את הנקודה)"}
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:443-449 (רק בשלב settle מצויר ענף משוחרר; בכישלון השלב נשאר stand והענף נשאר ביד בלי להחליק או לצנוח); code:src/game/h139/act3d.js:151 (הודעה צפה שדועכת תוך 1.4 שניות)"},
+        {"test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:282 (slip ניתן גם כשאוחזים גבוה מדי, אבל ההודעה בשורה act-moadim.js:413 אומרת 'הבסיס החליק החוצה'); act-moadim.js:415 'עומד זקוף ואינו גוחן' בלי כיוון תיקון"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:301 (הענף חוזר לידיים, השלב נשאר stand)"},
+        {"test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:303-312 (הזמן משמש רק לנדנוד הענף, אין טיימר)"},
+        {"test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:39 (g3: מינימום 10), :312"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:298-302 (אין מצב ללא יציאה; אבל אין עזרה מתגברת אחרי כישלונות חוזרים, ראו ממצא)"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:phone/05-play-early.jpg"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות השורה העליונה 10.5px: צוותים, מלכים, ספר מידות, היום, הפרויקט; נשארות גם בזמן המשחקון, still:phone/05-play-early.jpg)"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה, חוק בצהוב־חום)"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:410-416 (מילים + רטט + צליל)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (אין רצף פריימים; האש על המזבח נראית יציבה ב-still:phone/06-play-mid.jpg)"},
+        {"test_he": "אין טקסט חתוך או חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg (טקסט הגלולה 'השלב הבא: חנוכת הבית (בבנייה)' מציץ בין פס החוק לפס הרמז; קפסולת הניקוד נוגעת בקצה פס החוק)"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת משנה 'וזוקפין אותן בצדי המזבח, וראשיהן כפופין' בלשון חכמים; לבן 8 לא מובן); הטון עצמו מכבד"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:410-425 ('יסוד', 'גוחן', 'מוצא', 'מורבייה', 'משקוף', 'הושענא' בלי תווית על הציור או הדגמה)"},
+        {"test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/05-play-early.jpg; code:src/game/h164/act-moadim.js:409-424 (אין קישורים; ההודעות עניניות)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "חלון האחיזה בטלפון רוחבו כ-4 פיקסלים: אגודל של ילד לא יכול לפגוע בו",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/m-moadim.js:269 (SLACK 0.3) ו-:281-282 (short מתחת ל-d-0.05, slip מעל d+0.3)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:376 (AM=min((H-200)/12.6, W/22) = כ-12.7px לאמה ב-800×360)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:404 (המיקום לאורך הענף מחושב מתזוזת האצבע ביחס 1:1 בפיקסלים)"}
+      ],
+      "child_impact_he": "הילד מזיז את האגודל, מרים, ושומע סדק שוב ושוב. הטווח הנכון קטן מקצה האצבע. במחשב החלון כ-19px ועדיין צר. ילד בן 9 יוותר אחרי כמה ניסיונות.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להגדיל את הציור (הענף והמזבח לפחות 30% מהרוחב), לתת יחס הגברה (אצבע זזה 3 פיקסלים לכל פיקסל של היד על הענף), ולהרחיב את החלון ברמה 1 (צל של נקודת האחיזה הנכונה).",
+      "retest_he": "ב-800×360: חלון האחיזה התקין לפחות 24px בתנועת אצבע; ילד מצליח בענף הראשון עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צביטה נקראת כמהלך: שתי אצבעות בשני חצאי המסך הן אחיזה + בסיס, והרמתן שופטת ניסיון",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:398 (stand: x<W/2 → grip, אחרת → base)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:406 (שחרור grip אחרי תזוזה = D.release)"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:153 (קנבס שכבה במסך מלא עם h109-ui חוסם צביטה למצלמה, shared.md §2)"}
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את המזבח מרחוק (כמו בהליכה) מקבל במקום זה 'הבסיס החליק' או 'הראש צנח', ולא מבין מה עשה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "לזהות שתי אצבעות שמתקרבות או מתרחקות זו מזו ולהעביר אותן למצלמה; לבטל אחיזה פעילה כשמזוהה צביטה.",
+      "retest_he": "צביטה פנימה והחוצה בשלב stand: המצלמה מתרחקת, ולא נרשם שום אירוע release.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה: רמז של 11 מילים, והמטרה (הנקודה הלבנה בפינת המזבח) לא מוסברת",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:425 (הרמז 'ימין: היכן הבסיס על היסוד. שמאל: היכן אוחזים. הרימו את השמאל')"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:450 (A.disc(wall, top, 5) — יעד בקוטר 10px)"},
+        {"type": "code", "ref": "src/game/h160/kit160.js:38 (רמז טקסט בלבד, בלי יד)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "בעשר השניות הראשונות הילד רואה שני פסי טקסט ארוכים, מלבן בז' וקו ירוק. הוא לא יודע שצריך להביא את היד לנקודה הלבנה, ולא יודע מה זה 'יסוד'. נוגע, לא קורה כלום (בלי תזוזה אין שחרור), ונתקע.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד מונפשת שמראה פעם אחת: אגודל ימין גורר את הבסיס, אגודל שמאל מעלה את ה-✋ עד הנקודה הזוהרת, מרים. שורה עד 5 מילים: 'הביאו את היד לפינה'. הנקודה גדולה ומהבהבת ברכות ברמה 1.",
+      "retest_he": "צילום הפתיחה של השלב מראה יד מדגימה ושורה של עד 5 מילים; היד נעלמת אחרי תזוזה נכונה ראשונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החפץ שהילד פועל עליו הוא ציור דו־ממדי שטוח מעל המזבח התלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:377-385 (willowPic: קו A.seg ושבעה עיגולים)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:438-439 (צד המזבח והיסוד = מלבנים A.rr)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:434-436 (ברמות 2-3: '🧒' כדמות, שער ממלבנים, '🌿' כהמון ההקפה)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"}
+      ],
+      "child_impact_he": "הילד רואה שני מזבחות: מזבח לבן גדול בעולם, ומלבן בז' שקוף שמרחף מעליו. הענף הוא קו ירוק. זה נראה כמו שרטוט, לא כמו עבודה במקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:121",
+      "fix_he": "לבנות את הענף כגוף תלת־ממדי (גבעול ועלים) שעומד על היסוד של המזבח האמיתי, ולהעביר את המגע לעולם (raycast).",
+      "retest_he": "צילום משחק: אין מלבן או קו דו־ממדי על המסך; הענף התלת־ממדי נשען על המזבח של העולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון: הענף לא מחליק ולא צונח, רק מילים שדועכות תוך 1.4 שניות; הודעת 'החליק' גם כשאחזו גבוה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:443-449 (ענף משוחרר מצויר רק ב-settle)"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:151 (pop נעלם אחרי 1.4 שניות)"},
+        {"type": "code", "ref": "src/game/h164/m-moadim.js:282 (slip גם כש-s-d>SLACK = אחיזה גבוהה מדי)"},
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:413,415"}
+      ],
+      "child_impact_he": "ילד בן 9 שומע סדק, מרגיש רטט, ולא מספיק לקרוא משפט של 5-7 מילים שעולה ודועך. הענף נשאר ביד באותו מקום, אז אין לו מושג מה השתבש. כשאחז גבוה מדי נאמר לו שהבסיס החליק, והוא מזיז את הבסיס לשווא.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "להנפיש את הכישלון בעולם (הבסיס בורח החוצה, הראש צונח, הענף זקוף), ואז להחזיר את הענף ליד. הודעה קצרה עם חץ לכיוון התיקון, ומשך הצגה של 2.5 שניות לפחות. הודעה נפרדת ל'אחזתם גבוה מדי'.",
+      "retest_he": "רצף פריימים אחרי כל אחד מחמשת סוגי הכישלון: רואים את הענף זז בעולם ואת חץ התיקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הרמז מדבר על אגודלים ('הרימו את השמאל') ואין עם עכבר שתי ידיים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:425 (אותו רמז לכל מכשיר)"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"}
+      ],
+      "child_impact_he": "ילד במחשב מחזיק לחצן אחד ולא מבין מה זה 'ימין' ו'שמאל' ואיך מרימים 'את השמאל'. הוא צריך לגלות לבד שגוררים קודם בצד ימין ואחר כך בצד שמאל.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h113/acts.js:17",
+      "fix_he": "רמז נפרד לעכבר (לפי MOUSE): 'גררו את הבסיס, ואז את היד לפינה'.",
+      "retest_he": "צילום pc בשלב stand מציג רמז בלי המילים ימין/שמאל/הרימו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ הפעיל קטן מאוד בטלפון: המזבח המצויר והענף כ-14% מרוחב המסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:376,438 (רוחב צד המזבח 9×0.9 אמות × 12.7px ≈ 103px מתוך 800)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "האגודל השמאלי, כשהוא ליד הענף, מכסה אותו ואת הנקודה הלבנה. הילד עובד בעיוורון.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להגדיל את אזור העבודה לפחות ל-30% מהרוחב ולהציג את ה-✋ במרחק מהאצבע (הסטה כלפי מעלה).",
+      "retest_he": "ב-800×360 אזור הענף והמזבח רוחבו 240px ומעלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסטים נערמים בראש המסך, ותוויות השורה העליונה 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/05-play-early.jpg (גלולת 'השלב הבא: חנוכת הבית (בבנייה)' מציצה בין פס החוק לפס הרמז)"},
+        {"type": "measure", "ref": "profiles.phone.hud.smallText: gm-db font 10.5"},
+        {"type": "measure", "ref": "profiles.phone.hud.tightGaps: צוותים/מסך הבית overlap=true"}
+      ],
+      "child_impact_he": "שלוש שכבות טקסט בחלק העליון, אחת מהן חצי מוסתרת. הילד לא יודע מה לקרוא קודם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "להסתיר את גלולת 'השלב הבא' ואת תוויות השורה העליונה בזמן משחקון; תוויות 12px לפחות.",
+      "retest_he": "צילום טלפון במשחק: אין טקסט שמציץ מתחת לפס אחר; אין טקסט חיוני מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוסברים: יסוד, גוחן, מוצא, מורבייה, משקוף, הושענא, ושורת משנה בלשון חכמים",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:384,410-427"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "בן 8-10 לא יודע מה זה 'יסוד המזבח' ולכן לא יודע איפה לשים את הבסיס. השורה 'וזוקפין אותן בצדי המזבח' נשמעת לו כמו שפה זרה.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "תווית קטנה על הציור עצמו ('יסוד' מתחת לבליטה), ושורת הסבר פשוטה מתחת למשנה ('מעמידים ערבות בצד המזבח, הראש נוטה מעליו').",
+      "retest_he": "כל מונח שמופיע ברמז מסומן על החפץ בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת הכישלון עולה לתוך פס הרמז",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-moadim.js:410-416 (pop ב-y=164)"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:151 (עולה 40px בזמן הדעיכה), :177 (פס הרמז ב-96-134)"}
+      ],
+      "child_impact_he": "בחצי השני של ההודעה המילים עוברות על פס הרמז וקשה לקרוא את שתיהן.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "להציג את ההודעה ליד הענף ולא מעל, או לא להזיז אותה למעלה.",
+      "retest_he": "רצף פריימים של כישלון בטלפון: ההודעה לא חופפת לפס הרמז.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה (איפה אוחזים ואיפה הבסיס, וחוקי סטטיקה אמיתיים) היא משחק כישורי אמיתי, והניסיון החוזר חופשי בלי טיימר ובלי ניקוד שלילי.",
+    "worst": "בטלפון חלון האחיזה כ-4 פיקסלים, בלי הדגמה ובלי ציור של מה שהשתבש: ילד בן 9 ייכשל שוב ושוב ולא יבין למה.",
+    "prototype": "הענף הוא קו ירוק והמזבח מלבן בז' מצוירים על שכבה שטוחה מעל המזבח התלת־ממדי; ברמות 2-3 אימוג'י 🧒 ו-🌿 במקום דמויות.",
+    "needs_live": [
+      "האם ילד בן 9-10 מצליח להעמיד ענף בטלפון עד הניסיון השלישי",
+      "נוחות החזקת שני אגודלים בו בזמן",
+      "האם מספיקים לקרוא את הודעת הכישלון לפני שהיא נעלמת",
+      "האם הסדק והרטט מורגשים ומובחנים מהצלחה",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "האם ילד ירצה לנסות שוב"
+    ]
+  },
+  "sources_flags": [
+    {"claim_he": "שלב השער ברמה 2 (להטות את ראש הערבה לפני המשקוף) מוצג כחלק מהמצווה בלי מקור", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה או טיוטה'", "verified": false},
+    {"claim_he": "בסיס הערבה מוצב על היסוד של המזבח; המשנה אומרת 'וזוקפין אותן בצדי המזבח' ולא מזכירה יסוד", "rule_or_source": "משנה סוכה ד, ה; klalim-he.md כלל 37", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם מכניקה טובה ומקורית, אבל בטלפון היא כמעט בלתי אפשרית לילד: חלון אחיזה של כ-4 פיקסלים, צביטה שנשפטת כניסיון, ואין הדגמה. רגע הכישלון מוצג רק במילים שדועכות, והחפץ הוא ציור דו־ממדי שטוח מעל המזבח. לא מאושר."
+}

@@ -11,15 +11,20 @@
  *
  * Off switch: `?dmut=0` in the address (or globalThis.__DMUT_OFF) keeps every old figure, byte for byte as build 166.
  * Never a Divine Name. ── /m168 ── */
+import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
-import { GOVA, dmutOn } from './gova.js';
+import { GOVA, dmutOn, bodyH, VARY } from './gova.js';
+import { arbaClips } from './arba.js';
+import { TNUOT, cutActs, CUT, LEAN, FIST } from './tnuot.js';   // ── tzevet-7 ── (the acts cut from our own clips)
+import { YAD, curl } from './yad.js';   // ── tzevet-7 ──
 import { giborA } from './gibor.js';   // ── m168h ── the player's own figure never walks in the crowd
 
 export { GOVA, dmutOn };
+export { CREW_K, HERO_K } from './gova.js';
 
 /** the registry: the figures as Meshy made them (assets/dmuyot/meshy/README-he.md on branch claude/project-thread-dfaug1) */
 export const DMUT = Object.freeze({
@@ -34,7 +39,8 @@ export const DMUT = Object.freeze({
   // ── m168d ── the animals (v3: a four-legged rig, 6 clips; ירון 13.12: "החיות אינן נראות טבעיות", no motion): animal: true
   // ── m168e ── ירון 14.12: the lamb's fawn_idle01 sniff folds its head into its body ("טו מאצ'") → never for the lamb (skip);
   // the goat also white, brown and spotted: the same model, its texture recoloured in code (TINT); the two birds (no clips: tziporim.js)
-  keves: { he: 'כבש (איל)', role: 'animal', animal: true, skip: ['fawn_idle01'] }, par: { he: 'פר', role: 'animal', animal: true },
+  keves: { he: 'כבש (איל)', role: 'animal', animal: true, arba: true }, 'keves-v3': { he: 'כבש (הקודם)', role: 'animal', animal: true, skip: ['fawn_idle01'] }, par: { he: 'פר', role: 'animal', animal: true },
+  chamor: { he: 'חמור', role: 'animal', animal: true }, gamal: { he: 'גמל', role: 'animal', animal: true },   // ── bamai-30 ──
   sair: { he: 'שעיר', role: 'animal', animal: true }, 'shor-masa': { he: 'שור משא', role: 'animal', animal: true },
   'sair-lavan': { he: 'שעיר לבן', role: 'animal', animal: true, file: 'sair', tint: 'lavan' },
   'sair-chum': { he: 'שעיר חום', role: 'animal', animal: true, file: 'sair', tint: 'chum' },
@@ -58,6 +64,16 @@ export const DMUT = Object.freeze({
   'yeled-kehe': { he: 'ילד, עור כהה', role: 'olah', scale: 0.72 }, 'yalda-a': { he: 'ילדה', role: 'olah', female: true, scale: 0.72 },
   'yalda-b': { he: 'ילדה, עור כהה', role: 'olah', female: true, scale: 0.72 },
   'kohen-tzair-bahir': { he: 'כהן צעיר', role: 'kohen' }, 'kohen-tzair-kehe': { he: 'כהן צעיר, עור כהה', role: 'kohen' },
+  // ── yaron 25.12.2026 ("מאשר") ── eight new people. Their files carry only the walk and the run; every other act comes from the figure named in `acts`
+  // (the same skeleton; lend() below), and the young builder goes about in three more colours of tunic
+  'levi-tzair': { he: 'לוי צעיר', role: 'levi', acts: 'levi-meshorer' }, 'kohen-zaken': { he: 'כהן זקן', role: 'kohen', acts: 'levi-meshorer' },
+  // ── leviim ── (their dress is not described: undyed and faintly dyed wool, so that twelve in a row are twelve men)
+  'levi-tzair-tchelet': { he: 'לוי צעיר, כותונת תכלכלה', role: 'levi', acts: 'levi-meshorer', file: 'levi-tzair', tint: 'lTchelet' }, 'levi-meshorer-chum': { he: 'לוי משורר, כותונת חומה בהירה', role: 'levi', file: 'levi-meshorer', tint: 'lChum' }, 'levi-shoer-afor': { he: 'לוי, כותונת אפרפרה', role: 'levi', file: 'levi-shoer', tint: 'lAfor' },
+  'banai-zaken': { he: 'רב־בנאים זקן', role: 'uman', acts: 'levi-meshorer' }, 'banai-tzair': { he: 'בנאי צעיר', role: 'avoda', acts: 'levi-meshorer' },
+  'banai-tzair-kachol': { he: 'בנאי צעיר, כותונת כחולה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bKachol' }, 'banai-tzair-adom': { he: 'בנאי צעיר, כותונת אדמדמה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bAdom' },
+  'banai-tzair-yarok': { he: 'בנאי צעיר, כותונת ירקרקה', role: 'avoda', acts: 'levi-meshorer', file: 'banai-tzair', tint: 'bYarok' },
+  'isha-tzeira': { he: 'אישה צעירה', role: 'olah', female: true, acts: 'levi-meshorer' }, 'isha-zkena': { he: 'אישה זקנה', role: 'olah', female: true, acts: 'levi-meshorer' },
+  melech: { he: 'המלך בהקהל', role: 'melech', acts: 'levi-meshorer' }, yamai: { he: 'ימאי מיפו', role: 'yamai', acts: 'levi-meshorer' },
 });
 
 /** act → the clip's name (the first one the figure has). The v3 files (Meshy thread, 13.12) add Idle, Kneel_Both_Knees (כריעה,
@@ -65,10 +81,10 @@ export const DMUT = Object.freeze({
  *  Until a figure has them, `idle` is a still frame of the walk with breathing (see idleClip), and kneel/bow fall back to the pick-up.
  *  Full_Prostration moves the root forward: the hips' x/z are pinned for it (PIN_ROOT) */
 export const ACTS = Object.freeze({
-  idle: ['Idle', 'cattle_idle'],
-  walk: ['Walking', 'cattle_Fwalk'],
-  run: ['Running', 'cattle_Frun'],
-  graze: ['fawn_idle01', 'cattle_idle01'], alert: ['cattle_alert'],   // ── m168d ── (the animals' clips)
+  idle: ['Idle', 'cattle_idle', 'horse_Idle'],
+  walk: ['Walking', 'cattle_Fwalk', 'horse_Walk'],
+  run: ['Running', 'cattle_Frun', 'horse_Canter'],
+  graze: ['fawn_idle01', 'cattle_idle01', 'horse_Idle1'], alert: ['cattle_alert', 'horse_Idle1'],   // ── m168d ── (the animals' clips)
   carry: ['Back_Carry_Shoulder'],
   pull: ['Rope_Pull_Lean_Back', 'Rope_Pull_Standing'],
   climb: ['Walk_Up_Stairs'],
@@ -99,12 +115,13 @@ function b64ToBuf(url) {
 }
 /** rule 67 r1 (Gemini): a soft warm rim so a figure reads against a bright floor seen from above (the old figures had an outline);
  *  shared by every clone of the figure, one shader variant */
-function rim(m) {
+function rim(m) {   // ── tzevet-5 ── (R12: the edge shone in full by night: glass ghosts; now it follows the hour's light, and a normal turned away counts as turned to the eye)
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+      { float dn = dot(normalize(normal), normalize(vViewPosition)), fr = 1.0 - clamp(${TZ5 ? 'abs(dn)' : 'dn'}, 0.0, 1.0), lit = 1.0;
+        ${TZ5 ? '#if NUM_DIR_LIGHTS > 0\n lit = clamp(max(directionalLights[0].color.r, max(directionalLights[0].color.g, directionalLights[0].color.b)) / 2.6, 0.05, 1.0);\n #endif' : ''}
         diffuseColor.rgb *= mix(1.0, 0.38, smoothstep(0.55, 0.95, fr));   /* r2: a dark edge, the outline's job without a hull */
-        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18; }`);
+        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18 * lit; }`);
   };
   m.customProgramCacheKey = () => 'dmut-rim';
 }
@@ -180,6 +197,8 @@ function hash2(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; r
 function vnoise(x, y) { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
   return (hash2(ix, iy) * (1 - u) + hash2(ix + 1, iy) * u) * (1 - v) + (hash2(ix, iy + 1) * (1 - u) + hash2(ix + 1, iy + 1) * u) * v; }
 export function tintPixels(px, W, H, kind) {   // px: RGBA bytes (sRGB) → recoloured in place
+  const CLOTH = { bKachol: [0.42, 0.54, 0.68], bAdom: [0.72, 0.42, 0.33], bYarok: [0.52, 0.58, 0.4], lTchelet: [0.7, 0.8, 0.9], lChum: [0.84, 0.69, 0.52], lAfor: [0.76, 0.77, 0.72] }[kind];   // ── yaron 25.12 ── ("the builder in several colours": only the pale linen takes the dye, not the skin, the belt or the beard)
+  if (CLOTH) { const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; for (let i = 0; i < W * H * 4; i += 4) { const r = px[i], g = px[i + 1], b = px[i + 2], mx = Math.max(r, g, b), L = mx / 255, sat = mx ? (mx - Math.min(r, g, b)) / mx : 0, w = sm(0.42, 0.6, L) * (1 - sm(0.3, 0.42, sat)); if (w < 0.004) continue; for (let c = 0; c < 3; c++) px[i + c] = Math.round(px[i + c] * (1 - w) + w * 255 * Math.min(1, L * 1.12) * CLOTH[c]); } return px; }
   const T = TINTS[kind]; if (!T) return px;
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -216,15 +235,35 @@ export function loadDmut(id) {
     try {
       LOADER.parse(b64ToBuf(url), '', (g) => {
         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
-        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
+        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = !TZ5; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
         const clips = {}; for (const c of g.animations) { pinRoot(c); if (c.name === 'Idle') calmIdle(c); clips[c.name] = c; }
-        if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
-        res({ scene: g.scene, clips, h });
+        cutActs(clips);   // ── tzevet-7 ──
+        if (R.arba) Object.assign(clips, arbaClips(g.scene) || {});
+        const done = () => { if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene); res({ scene: g.scene, clips, h }); };
+        if (R.acts && R.acts !== id) loadDmut(R.acts).then((d) => { try { lend(d.clips, clips); } catch (e) { console.warn('[dmut] lend', id, e); } done(); }, done); else done();
       }, (e) => rej(e));
     } catch (e) { rej(e); }
   });
   CACHE.set(id, p);
   return p;
+}
+
+/** ── yaron 25.12.2026 ── the acts of one figure on another of the same skeleton. Both have the walk, made by the same hand for each body: at every
+ *  moment of it each bone of the one stands off the other's by the same small turn (measured: it holds within 1–5°), so that turn, taken from the walk,
+ *  is what every other act needs. The hips' height goes by the two walks' heights */
+function lend(from, to) {
+  const A = from.Walking, B = to.Walking; if (!A || !B) return; const Q = THREE.Quaternion, off = {}, find = (c, n) => c.tracks.find((t) => t.name === n); let hy = 1, hx = 0, hz = 0;
+  for (const t of B.tracks) {
+    const a = find(A, t.name); if (!a) continue;
+    if (t.name.endsWith('.quaternion')) { const s = [0, 0, 0, 0], p = new Q(), q = new Q(), n = Math.min(a.times.length, t.times.length); let r = null; for (let i = 0; i < n; i++) { p.fromArray(a.values, i * 4).normalize().invert(); q.fromArray(t.values, i * 4).normalize(); p.multiply(q); if (r && r.dot(p) < 0) p.set(-p.x, -p.y, -p.z, -p.w); if (!r) r = p.clone(); s[0] += p.x; s[1] += p.y; s[2] += p.z; s[3] += p.w; } off[t.name] = new Q(...s).normalize(); }
+    else if (t.name === BONE.hips + '.position') { const mean = (v) => { let m = 0; for (let i = 1; i < v.length; i += 3) m += v[i]; return m / (v.length / 3); }; hy = mean(t.values) / mean(a.values); hx = t.values[0]; hz = t.values[2]; }
+  }
+  const q = new Q();
+  for (const k in from) {
+    if (to[k]) continue; const src = from[k], tr = [];
+    for (const t of src.tracks) { const c = t.clone(); if (t.name.endsWith('.quaternion')) { const o = off[t.name]; if (o) for (let i = 0; i < c.values.length; i += 4) { q.fromArray(c.values, i).multiply(o).toArray(c.values, i); } } else if (t.name === BONE.hips + '.position') { for (let i = 0; i < c.values.length; i += 3) { c.values[i] = hx; c.values[i + 1] *= hy; c.values[i + 2] = hz; } } else if (t.name.endsWith('.position')) continue; tr.push(c); }
+    to[k] = new THREE.AnimationClip(src.name, src.duration, tr);
+  }
 }
 
 /** the game moves the figure: a clip that walks its hips away (the prostration, the push) keeps them over the feet — every
@@ -278,10 +317,27 @@ function idleClip(walk, scene) {
   return new THREE.AnimationClip('Idle', 4, tracks);
 }
 
+// ── bamai (24.12.2026) ── the director's engine fixes (docs/brainstorm/tzevet/31-bamai-rashi.md B1): the change of an act takes the time a
+// body needs (4), a turn takes time (5), feet follow the ground (6), no act dies in its last frame (9). ?bamai=0 = as before
+export const BAMAI = (() => { try { return !/[?&#]bamai=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+const SAID = new Set();
+const LOW = { kneel: 1, sit: 1, sweep: 1, bow: 1 }, STOOP = { bent: 1, hammer: 1, dig: 1, greet: 1, grind: 1 }, WALKS = { walk: 1, run: 1, push: 1, carry: 1 };
+const REST = { cheer: 1, pickup: 1 };   // (an act that ends: he goes back to standing)
+export function fadeOf(prev, act) {
+  if (!prev) return 0;
+  return LOW[act] !== LOW[prev] ? 0.75 : STOOP[act] !== STOOP[prev] ? 0.42 : WALKS[act] || WALKS[prev] ? 0.25 : 0.32;
+}
+const wrapA = (d) => { d = (d + Math.PI) % (Math.PI * 2); return (d < 0 ? d + Math.PI * 2 : d) - Math.PI; };
+/** a turn of the body: at most 4.4 radians a second, its end soft */
+const turnStep = (d, dt) => Math.max(-4.4 * dt, Math.min(4.4 * dt, d * Math.min(1, dt * 7)));
+
 /** which clip an act plays on this figure */
 export function clipFor(clips, act) {
+  if (TNUOT && CUT[act] && clips[CUT[act]]) return clips[CUT[act]];   // ── tzevet-7 ──
   const names = ACTS[act] || [act];
   for (const n of names) if (clips[n]) return clips[n];
+  if (BAMAI && clips['t-stand'] && !(act in ACTS)) { if (!SAID.has(act)) { SAID.add(act); console.warn('[dmut] no act', act); } return clips['t-stand']; }   // ── bamai-9 ── (an unknown act: he stands upright, never the crouch of Idle)
+  if (TZ5 && act !== 'idle') { const d = act === 'dig' ? clips.Heavy_Hammer_Swing : null; return d || clips.Idle || clips.idle || null; }   // ── tzevet-5 ── (R36: a name without a clip left him with his arms out like a scarecrow)
   return null;
 }
 
@@ -289,9 +345,16 @@ export function clipFor(clips, act) {
  * createDmut(id, { scene, height (amot, default GOVA.adam), yaw (model's facing offset) }) → figure.
  * The model faces +z (Meshy's front) and stands with its feet at y 0 of `root`.
  */
+const BREAK_ACTS = new Set(TZ5 ? ['hammer', 'dig', 'pull', 'climb', 'pickup', 'chisel', 'saw'] : ['hammer', 'dig', 'pull', 'climb', 'pickup', 'kneel', 'chisel', 'saw', 'push']);   // ── tzevet-5 ── (R36: who kneels or pushes does not stand up in the middle)
+const TNU_D = (() => { try { return new URLSearchParams(location.search + location.hash.replace(/^#/, '&')).get('tnufa') !== '0'; } catch (e) { return true; } })();
 export function createDmut(id, o = {}) {
   const root = new THREE.Group(); root.name = 'dmut:' + id; root.visible = false;
+  // ── tnufa (ירון 23.12: "כל הדמויות… עושות את אותן פעולות יחדיו משל היו רקדניות מתואמות… לא טוב. עולם… שכל אחד מתנהל בו עצמאי")
+  //  a working figure (o.crew) keeps its own pace (0.82–1.18), starts every loop at its own moment, and now and then stops for a breath
+  //  (straightens, looks round) and goes back to work, each on its own clock. ?tnufa=0 = all in step as before.
+  const CREW = !!o.crew && TNU_D, SPD = CREW ? 0.82 + Math.random() * 0.36 : 1;
   const st = { loaded: false, err: null, mixer: null, clips: {}, cur: null, act: '', bones: {}, model: null, h: 1.9, height: o.height || GOVA.adam, t: 0, once: null, follow: null, px: NaN, pz: NaN, sp: 0 };
+  const R0 = DMUT[id] || {};
   if (o.scene) o.scene.add(root);
   const ready = loadDmut(id).then((g) => {
     const model = SU.clone(g.scene); st.model = model; st.h = g.h; st.clips = g.clips;
@@ -304,7 +367,7 @@ export function createDmut(id, o = {}) {
     // lighter or darker cast over the whole texture (±7 %), and each starts its loop at its own moment (not a row moving as one)
     if (o.vary !== false) {
       const r1 = Math.random(), r2 = Math.random(), r3 = Math.random();
-      st.varyH = 0.95 + 0.1 * r1;
+      st.varyH = 1 - VARY / 2 + VARY * r1;
       const k = 0.93 + 0.14 * r2, warm = (r3 - 0.5) * 0.08;
       const done = new Set();
       model.traverse((n) => { if (!n.isMesh || !n.material || Array.isArray(n.material)) return;
@@ -313,7 +376,7 @@ export function createDmut(id, o = {}) {
     }
     if (R.tint) model.traverse((n) => { if (n.isMesh && n.material && n.material.map) { if (o.vary === false) n.material = n.material.clone(); n.material.map = tintMap(id, R.tint, n.material.map); n.material.needsUpdate = true; } });   // ── m168e ──
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
-    if (o.sun !== false) st.sun = sunShadow(root, () => (root.visible ? st.height * (st.varyH || 1) * root.getWorldScale(_ss).y : 0), R.animal ? 0.55 : 0.3);   // ── m168e ──
+    if (o.sun !== false) st.sun = sunShadow(root, () => (root.visible ? bodyH(R, st.height, o.noScale) * (st.varyH || 1) * root.getWorldScale(_ss).y : 0), R.animal ? 0.55 : 0.3);   // ── m168e ──
     if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);
     st.loaded = true; root.visible = o.visible !== false;
@@ -323,14 +386,17 @@ export function createDmut(id, o = {}) {
   function play(act, opt = {}) {
     if (!st.mixer) { st.want = [act, opt]; return false; }
     const clip = clipFor(st.clips, act); if (!clip) return false;
+    if (st.done) { if (st.done === act && st.act === 'idle' && st.t < st.doneT && !opt.restart) return true; if (act !== 'idle') st.done = null; }   // ── bamai-9 ── (he cheered; for a few seconds he only stands)
+    const prev = st.act;
     if (st.act === act && !opt.restart) { if (st.cur && opt.speed) st.cur.setEffectiveTimeScale(opt.speed); return true; }
-    const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale(opt.speed || 1); a.setEffectiveWeight(1);
-    const once = opt.once != null ? opt.once : ONCE.has(act);
+    if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; if (TZ5) st.nextBrk = st.t + 7 + Math.random() * 13; }   // ── tzevet-5 ── (R36: a break that was cut came back at once, for ever: he never struck again)
+    const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale((opt.speed || 1) * SPD); a.setEffectiveWeight(1);
+    const once = opt.once != null ? opt.once : ONCE.has(act) && !(TNUOT && CUT[act] && st.clips[CUT[act]]);
     if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else a.setLoop(THREE.LoopRepeat, Infinity);
-    if (st.cur && st.cur !== a) a.crossFadeFrom(st.cur, opt.fade != null ? opt.fade : 0.2, true);
-    if (opt.at != null) a.time = opt.at * clip.duration;
+    if (st.cur && st.cur !== a) a.crossFadeFrom(st.cur, opt.fade != null ? opt.fade : BAMAI ? fadeOf(prev, act) : 0.2, true);
+    if (opt.at != null) a.time = opt.at * clip.duration; else if (CREW && !once) a.time = Math.random() * clip.duration;
     a.play(); st.cur = a; st.act = act;
-    st.once = once ? { until: st.t + (clip.duration - (a.time || 0)) / (opt.speed || 1), then: opt.then || null } : null;
+    st.once = once ? { until: st.t + (clip.duration - (a.time || 0)) / ((opt.speed || 1) * SPD), then: opt.then || (BAMAI && REST[act] ? 'idle' : null), act } : null;
     return true;
   }
   function update(dt) {
@@ -338,29 +404,93 @@ export function createDmut(id, o = {}) {
     if (!st.loaded) return;
     if (st.follow) {   // a source moves him: position, facing, and the walk/run/idle by his pace (an act plays out first)
       const p = st.follow(); if (p) {
-        root.position.set(p.x, p.y, p.z); root.rotation.y = p.yaw || 0; root.visible = p.vis !== false;
+        const far = !Number.isFinite(st.px) || Math.hypot(p.x - st.px, p.z - st.pz) > 6 || !root.visible;
+        if (BAMAI && !R0.animal && !far && dt > 0) { st.ry += turnStep(wrapA((p.yaw || 0) - st.ry), dt); } else st.ry = p.yaw || 0;   // ── bamai-5 ──
+        root.position.set(p.x, p.y, p.z); root.rotation.y = st.ry; root.visible = p.vis !== false;
         if (Number.isFinite(st.px) && dt > 0) { const d = Math.hypot(p.x - st.px, p.z - st.pz) / dt; st.sp = d > 80 ? st.sp : st.sp + (d - st.sp) * Math.min(1, dt * 8); }
         st.px = p.x; st.pz = p.z;
-        if (!st.once && !p.act) { const k = st.height / 3.5, want = st.sp >= 9 * k ? 'run' : st.sp >= 0.6 * k ? 'walk' : 'idle'; play(want, { speed: want === 'walk' ? Math.max(0.6, Math.min(1.6, st.sp / (2.6 * k))) : want === 'run' ? Math.max(0.8, Math.min(1.5, st.sp / (11 * k))) : 1 }); }
+        if (!st.once && !p.act) { const k = st.height / 3.5, want = st.sp >= 9 * k ? 'run' : st.sp >= 0.6 * k ? 'walk' : 'idle'; play(want, { speed: want === 'walk' ? TNUOT ? Math.max(0.35, Math.min(1.6, st.sp / (3.1 * k))) : Math.max(0.6, Math.min(1.6, st.sp / (2.6 * k))) : want === 'run' ? Math.max(0.8, Math.min(1.5, st.sp / (11 * k))) : 1 }); }
         else if (p.act && p.act !== st.act) play(p.act, p.actOpt || {});
+        if (BAMAI && p.scrub == null) onGround(p.act, st.sp);   // ── bamai-6 ──
+        if (TNUOT && p.scrub != null && st.cur && st.act === p.act) { st.cur.setEffectiveTimeScale(0); st.cur.time = p.scrub * st.cur.getClip().duration; }   // ── tzevet-7 ── (a rope team heaves in one breath)
       }
     }
-    if (st.once && st.t >= st.once.until) { const th = st.once.then; st.once = null; if (th) play(th); }
+    if (st.once && st.t >= st.once.until) { const th = st.once.then; if (BAMAI && REST[st.once.act]) { st.done = st.once.act; st.doneT = st.t + 3 + Math.random() * 4; } st.once = null; if (th) play(th); }
+    if (CREW) breather();
+    if (TNUOT && st.model) {   // ── tzevet-7 ── (the whole man leans back on his rope; his fingers close on what he holds)
+      const L = st.brk ? 0 : LEAN[st.act] || 0; if (L || st.lean) { st.lean = (st.lean || 0) + (L - (st.lean || 0)) * Math.min(1, dt * 4); if (Math.abs(st.lean) < 0.002) st.lean = 0; st.model.rotation.x = st.lean; }
+      if (YAD && !(DMUT[id] || {}).animal) { const Q = (api.guf && api.guf.fist) || FIST[st.act]; curl(api, 'R', api.tool ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
+    }
+    if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }   // ── bamai-8 ── (the clip's own pose back first: the mixer writes only what changed)
+    if (api.guf) api.guf.pre();   // ── leviim ── (what was put on last comes off first)
     if (st.life) st.life.pre();
     st.mixer.update(dt);
-    if (st.life) st.life.post(dt, st.act);
+    if (st.life) st.life.post(dt, api.guf ? 'work' : st.act);
+    if (api.guf) { api.guf.post(dt, api); if (st.life && api.guf.pe) st.life.U.uPe.value.fromArray(api.guf.pe); }   // ── leviim ── (olam/leviim/nagan.js: a singer's or a player's body, over the clip)
+    if (st.hold || (st.holdFn && st.hw)) { let r = null; try { r = st.hold ? st.hold() : null; } catch (e) { r = null; } holdNow(r, dt); }   // ── bamai-8 ──
+  }
+  // ── bamai-8 ── HANDS THAT TAKE HOLD: each arm goes from the clip's pose to the thing in a quarter of a second and comes back so; to a far
+  //  thing he first leans with his back. r = { R, L, pole, palm: true = the points are where the palm lies, not the wrist }
+  const HW = { n: 0, u: [], R: 0, L: 0, b: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), pole: new THREE.Vector3(0, -1, 0), q1: new THREE.Quaternion(), q2: new THREE.Quaternion(), s: new THREE.Vector3(), e: new THREE.Vector3(), a: new THREE.Vector3(), q: new THREE.Quaternion(), p: new THREE.Quaternion() };
+  const keepQ = (b) => { const o = HW.u[HW.n] || (HW.u[HW.n] = { b: null, q: new THREE.Quaternion() }); o.b = b; o.q.copy(b.quaternion); HW.n++; };
+  function holdNow(r, dt) {
+    if (!st.model) return; if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }
+    const k = 1 - Math.exp(-dt * 11); let lean = 0; st.model.updateMatrixWorld(true);
+    if (r && r.pole) HW.pole.copy(r.pole);
+    for (const s of ['R', 'L']) {
+      const T = r && r[s], on = T && Number.isFinite(T.x), t = s === 'R' ? HW.tR : HW.tL; HW[s] += ((on ? 1 : 0) - HW[s]) * k; if (HW[s] < 0.01 && !on) HW[s] = 0; if (HW[s] > 0.985 && on) HW[s] = 1;
+      if (!on) continue; t.set(T.x, T.y, T.z);
+      const up = api.bone('arm' + s), lo = api.bone('fore' + s), hd = api.bone('hand' + s); if (!up || !lo || !hd) continue;
+      up.getWorldPosition(HW.s); lo.getWorldPosition(HW.e); hd.getWorldPosition(HW.a); const L = (HW.s.distanceTo(HW.e) + HW.e.distanceTo(HW.a));
+      if (r.palm) { HW.a.copy(t).sub(HW.s); const d = HW.a.length() || 1; t.addScaledVector(HW.a, -Math.min(0.05 * st.height, d * 0.3) / d); }
+      const miss = t.distanceTo(HW.s) - L * 0.98; if (miss > 0) lean = Math.max(lean, Math.min(0.6, miss / L * 0.9 + HW.b)); else lean = Math.max(lean, HW.b + miss / L * 0.4);
+    }
+    HW.b += (Math.max(0, Math.min(0.6, lean)) - HW.b) * (1 - Math.exp(-dt * 6)); if (HW.b < 0.004) HW.b = 0;
+    if (HW.b > 0 && !(r && r.lean === false)) {   // (his back bends at two places, toward his own front)
+      root.getWorldQuaternion(HW.p); HW.a.set(1, 0, 0).applyQuaternion(HW.p); HW.q.setFromAxisAngle(HW.a, HW.b / 2);
+      for (const n of ['spine', 'spine1']) { const b = api.bone(n); if (!b) continue; keepQ(b); b.getWorldQuaternion(HW.q1).premultiply(HW.q); b.parent.getWorldQuaternion(HW.q2).invert(); b.quaternion.copy(HW.q2.multiply(HW.q1)); b.updateMatrixWorld(true); }
+    }
+    for (const s of ['R', 'L']) {
+      const w = HW[s]; if (w <= 0) continue; const up = api.bone('arm' + s), lo = api.bone('fore' + s); if (!up || !lo) continue;
+      keepQ(up); keepQ(lo); HW.q1.copy(up.quaternion); HW.q2.copy(lo.quaternion);
+      reachArms(api, s === 'R' ? HW.tR : null, s === 'L' ? HW.tL : null, (r && r['pole' + s]) || HW.pole);
+      if (w < 1) { const e = w * w * (3 - 2 * w); up.quaternion.copy(HW.q1.slerp(up.quaternion, e)); lo.quaternion.copy(HW.q2.slerp(lo.quaternion, e)); up.updateMatrixWorld(true); }
+      if (r && r['q' + s]) { const hd = api.bone('hand' + s); if (hd) { keepQ(hd); lo.getWorldQuaternion(HW.q2).invert(); HW.q2.multiply(r['q' + s]); if (w < 1) hd.quaternion.slerp(HW.q2, w); else hd.quaternion.copy(HW.q2); hd.updateMatrixWorld(true); } }   // ── leviim ── (the palm itself turned to what it holds)
+    }
+    st.hw = HW.R + HW.L + HW.b;
+  }
+  // ── bamai-6 ── (a push or a pull at the pace of the ground: he does not tread on the spot; who stands leans on his load and breathes)
+  function onGround(act, sp) {
+    if (!st.cur || st.brk || st.act !== act || (act !== 'push' && act !== 'carry')) return;
+    const k = st.height / 3.5;
+    if (sp > 0.3 * k) st.cur.setEffectiveTimeScale(Math.max(0.3, Math.min(1.8, sp / ((act === 'push' ? 1.9 : 2.4) * k))));
+    else { st.cur.setEffectiveTimeScale(0); st.cur.time = 0.35 + 0.05 * Math.sin(st.t * 2.1 + (st.ph6 || (st.ph6 = Math.random() * 6))); }
+  }
+  // the breath: a crossfade to the idle loop and back, the figure's act unchanged (so a caller asking for its act again changes nothing)
+  function breather() {
+    if (st.nextBrk == null) st.nextBrk = st.t + 4 + Math.random() * 12;
+    if (st.brk) {
+      if (st.t >= st.brk.until) { const b = st.brk; st.brk = null; st.nextBrk = st.t + 7 + Math.random() * 13; try { b.w.enabled = true; b.w.play(); b.w.crossFadeFrom(b.a, 0.35, true); } catch (e) { /* */ } }
+      return;
+    }
+    if (st.t < st.nextBrk || st.once || !st.cur || !BREAK_ACTS.has(st.act)) return;
+    const ic = st.clips.idle || clipFor(st.clips, 'idle'); if (!ic) { st.nextBrk = st.t + 30; return; }
+    const ia = st.mixer.clipAction(ic); ia.reset(); ia.enabled = true; ia.setLoop(THREE.LoopRepeat, Infinity); ia.time = Math.random() * ic.duration; ia.play(); ia.crossFadeFrom(st.cur, 0.35, true);
+    st.brk = { a: ia, w: st.cur, until: st.t + 1.2 + Math.random() * 1.8 };
   }
   const v = new THREE.Vector3();
   const at = (name) => { const b = st.bones[BONE[name] || name]; if (!b) return null; b.getWorldPosition(v); return { x: v.x, y: v.y, z: v.z }; };
   const api = {
     id, root, ready, play, update,
     get model() { return st.model; }, get loaded() { return st.loaded; }, get err() { return st.err; }, get act() { return st.act; }, get clips() { return Object.keys(st.clips); },
-    get mixer() { return st.mixer; },
+    get mixer() { return st.mixer; }, onGround, get resting() { return !!st.brk; },   // ── bamai ──
     bone: (name) => st.bones[BONE[name] || name] || null, at, hand: (s) => at(s === 'L' ? 'handL' : 'handR'), head: () => at('head'),
     /** the figure's height in world units (amot); its model is 1.9 Meshy units tall */
-    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h * (st.varyH || 1) * ((!o.noScale && DMUT[id] && DMUT[id].scale) || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
+    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(bodyH(DMUT[id], h, o.noScale) * (st.varyH || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
     follow(fn) { st.follow = fn; return api; },
+    /** his hands on a thing: fn() → { R, L, pole, palm } each frame, or null */
+    hold(fn) { st.holdFn = true; st.hold = typeof fn === 'function' ? fn : null; return api; }, holdNow, get holding() { return !!st.hw; },   // ── bamai-8 ──
     state: () => ({ life: st.life ? st.life.state() : null, id, loaded: st.loaded, err: st.err, act: st.act, sp: +st.sp.toFixed(2), h: +st.height.toFixed(2), vis: root.visible, pos: [+root.position.x.toFixed(1), +root.position.y.toFixed(1), +root.position.z.toFixed(1)] }),
     destroy() { try { if (root.parent) root.parent.remove(root); if (st.mixer) st.mixer.stopAllAction(); } catch (e) { /* */ } },
   };
@@ -369,11 +499,11 @@ export function createDmut(id, o = {}) {
 
 /** a figure for a role (the crews, the shift, the pilgrims): the ids that fit, chosen by a seed so a person keeps his face */
 export const ROLE_IDS = Object.freeze({
-  kohen: ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna'],
+  kohen: ['kohen-shura', 'naar-kehuna', 'naar-zakan-kehuna', 'kohen-zaken'],
   gadol: ['kohen-gadol-zahav'], 'gadol-lavan': ['kohen-gadol-lavan'],
-  memune: ['kohen-memune'], levi: ['levi-meshorer', 'levi-shoer'],
-  avoda: ['uman-bniya', 'naar-avoda', 'naar-zakan-avoda', 'banai-chason'], uman: ['uman-bniya'], menahel: ['menahel-avoda'],
-  olah: ['ole-regel', 'olat-regel', 'naara-chag', 'ole-regel-kehe', 'ole-regel-zaken', 'isha-ola-regel', 'yeled', 'yeled-kehe', 'yalda-a', 'yalda-b'], socher: ['socher'],
+  memune: ['kohen-memune'], levi: ['levi-meshorer', 'levi-tzair', 'levi-shoer'],
+  avoda: ['uman-bniya', 'naar-avoda', 'naar-zakan-avoda', 'banai-chason', 'banai-tzair', 'banai-tzair-kachol', 'banai-tzair-adom', 'banai-tzair-yarok'], uman: ['uman-bniya', 'banai-zaken'], menahel: ['menahel-avoda'],
+  olah: ['ole-regel', 'olat-regel', 'naara-chag', 'ole-regel-kehe', 'ole-regel-zaken', 'isha-ola-regel', 'yeled', 'yeled-kehe', 'yalda-a', 'yalda-b', 'isha-tzeira', 'isha-zkena'], socher: ['socher'],
 });
 export function idFor(role, seed = 0) { let L = ROLE_IDS[role] || ROLE_IDS.kohen; const me = giborA(); if (L.includes(me) && L.length > 1) L = L.filter((x) => x !== me); return L[Math.abs(seed | 0) % L.length]; }   // ── m168h ── not the player's face
 
@@ -397,19 +527,28 @@ function ambLoop(t) {
     g.getWorldPosition(_wp);
     const sp = Number.isFinite(E.px) && dt > 0 ? Math.hypot(_wp.x - E.px, _wp.z - E.pz) / dt : 0; E.px = _wp.x; E.pz = _wp.z;
     E.sp += (Math.min(sp, 60) - E.sp) * Math.min(1, dt * 6);
-    const want = g.userData.dmutAct || (E.sp > 0.5 * (F.height / 3.5) ? 'walk' : 'idle');
-    F.play(want, want === 'walk' ? { speed: Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
+    let ask = g.userData.dmutAct; if (BAMAI && ask === 'carry' && E.sp < 0.3) ask = 'idle';   // ── bamai-6 ── (a load in the arms of a man who stands: the arms come from his reach)
+    const want = ask || (E.sp > 0.5 * (F.height / 3.5) ? 'walk' : 'idle');
+    F.play(want, want === 'walk' ? { speed: TNUOT ? Math.max(0.35, Math.min(1.6, E.sp / (3.1 * F.height / 3.5))) : Math.max(0.6, Math.min(1.6, E.sp / (2.6 * F.height / 3.5))) } : {});
+    if (BAMAI) {
+      F.onGround(want, E.sp);
+      // ── bamai-5 ── (the group turns at once; the man's body comes round after it)
+      const m = g.matrixWorld.elements, ry = Math.atan2(m[8], m[10]), up = m[5] / (Math.hypot(m[4], m[5], m[6]) || 1);
+      if (F.root.rotation.y !== E.last) E.base = F.root.rotation.y;
+      if (E.ry == null || up < 0.95 || sp > 40 || E.anim) E.back = 0; else { E.back = wrapA((E.back || 0) - wrapA(ry - E.ry)); const lim = g.userData.dmutReach ? 0.5 : 3; E.back = Math.max(-lim, Math.min(lim, E.back)); E.back -= turnStep(E.back, dt); if (Math.abs(E.back) < 0.002) E.back = 0; }
+      E.ry = ry; F.root.rotation.y = E.last = E.base + E.back;
+    }
     F.update(dt);
-    if (g.userData.dmutReach) { try { const r = g.userData.dmutReach(); if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } }   // ── m168d ──
+    if (g.userData.dmutReach) { try { const r = g.userData.dmutReach(); if (BAMAI) F.holdNow(r, dt); else if (r) reachArms(F, r.R, r.L, r.pole); } catch (e) { /* */ } } else if (BAMAI && F.holding) F.holdNow(null, dt);   // ── m168d ── · bamai-8
   }
   rehide();   // ── m168d ──
   if (AMB.size) requestAnimationFrame(ambLoop); else { ambOn = false; ambT = 0; }
 }
 /** a Meshy person inside `group` (feet at the group's origin, facing its +z), `height` in the group's units */
 export function ambientDmut(group, id, height) {
-  const F = createDmut(id, { height, visible: true });
+  const F = createDmut(id, { height, visible: true, crew: TNUOT });   // ── tzevet-7 ── (crew: each his own pace and moment, T3-07)
   group.add(F.root);
-  const E = { group, F, px: NaN, pz: NaN, sp: 0, gone: 0, seen: false };
+  const E = { group, F, px: NaN, pz: NaN, sp: 0, gone: 0, seen: false, anim: !!(DMUT[id] || {}).animal };
   AMB.add(E);
   if (!ambOn && typeof requestAnimationFrame === 'function') { ambOn = true; requestAnimationFrame(ambLoop); }
   return F;

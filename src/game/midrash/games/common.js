@@ -65,6 +65,7 @@ export const GAMES_CSS = `
 .ms-board{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;height:100%}
 .ms-col{display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0}
 .ms-col.two{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:7px}
+@media (max-height:480px){.ms-col{justify-content:safe center;gap:5px}.ms-col:has(>.ms-c:nth-child(5)):not(.two)>.ms-c{min-height:38px;padding:3px 12px;font-size:14px;line-height:1.15}}
 .ms-col h5{margin:0;font-size:12px;color:#8A6A40;text-align:center}
 .ms-c{min-height:50px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:800;line-height:1.25;padding:6px 12px;color:#2E2014;background:linear-gradient(#FFFDF4,#F1E2BE);box-shadow:0 3px 0 #B89A60,0 5px 10px #0002;text-align:center}
 .ms-c.q{background:linear-gradient(#FFF6DE,#EED9A6);text-align:right}

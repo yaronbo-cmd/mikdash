@@ -1,0 +1,301 @@
+{
+  "row": "s0:stage=0",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h140/m-seker.js:55-66 (מיקום רגל מול יעד נסתר, ספירת חציות קובעת 40/20/10); code:src/game/h140/m-ishur.js (מיקום תומכות קובע עומס)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-stage-20s.jpg (שורת הוראה של 11 מילים ומילה זרה 'כורובטס'; לא נמדד על ילד)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h140/m-seker.js:66 (חציות ≤1 = 40, ≤3 = 20, אחרת 10); code:src/game/h140/m-seker.js:28-35 (ארבעה סוגי קרקע בתחנות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h140/pack0.js:70 (חזרה דרך תחנה בעולם; לא צולם)" },
+        { "test_he": "אין חזרות מיותרות / אין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:115,199 (הקשת חותם אישור אחרי כל תחנה, 4 פעמים); code:src/game/h140/m-seker.js:52 (הכיוון ננעל לבד בטווח 4°); code:src/game/h140/pack0.js:188,245 (בסוף: הקשה סתמית מכניסה מסמך ומושכת לשונית)" },
+        { "test_he": "הצלחה לא במזל ולא בהמתנה", "result": "pass", "evidence": "code:src/game/h140/m-seker.js:24-27 (ערכים קבועים, לא אקראיים)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק אף צעד)" },
+        { "test_he": "אין נעילת קלט שלא נדרשת", "result": "unknown", "evidence": "measure:v2.pcPlay.drivenBy=none" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:129 (צליל tier, רטט, 'מפולס!', ניצוצות); code:src/game/h139/act3d.js:80 (X.hit + quick)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (רק gold מפעיל X.quick עם 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1023-1024; code:src/game/h140/pack0.js:150 (מסך מלא בסוף השלב)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:v2.burst קיים אך לא צולם רגע פגיעה (events=0)" },
+        { "test_he": "המחוון לא משקר על המצב", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (שני מחווני האנך ירוקים לפני שנגעו ברגל); code:src/game/h140/m-seker.js:61-62 (dev לא מחושב לפני כיוון, נשאר 0)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:63-67 (הכורובטס: קופסאות flatShading; אנך = קופסה 0.02 וגליל 8 פאות); still:pc/07-stage-20s.jpg (האנכים לא נראים, רק מחוון דו־ממדי)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "still:pc/07-stage-20s.jpg (רק עץ נראה; מים וזהב ברמות שלא צולמו)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:77 (הכד = גליל 8 פאות חשוף); code:src/game/h140/act-seker.js:78 (סימן הניקוז = קופסה כחולה זוהרת); still:pc/01-open.jpg (הבית הישן: שתי קופסאות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg (שולחן על רגליים ומוט מסומן מזוהים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:81, act-gram.js:53, act-kamut.js:82, act-ishur.js:69 (X.kohen(false) בכל ארבעת המשחקונים); still:pc/07-stage-20s.jpg (אין אדם בפריים)" },
+        { "test_he": "סימוני אתר אמיתיים ולא סימונים צהובים", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:74-75 (פס זהב זוהר וקופסאות זהב שקופות 12×12 כ'רוח המילוי'); code:src/game/h140/pack0.js:201-209 (קווי זהב ואדום על ההר)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h140/m-seker.js:9-17 (רוח+מים+חבל עומק, ואז כד+ניקוז+סגירת מעגל); code:src/game/h140/m-gram.js:15-19; code:src/game/h140/m-kamut.js:16-23; code:src/game/h140/m-ishur.js:2-17" },
+        { "test_he": "רמות 2 ו-3 נראות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:153-166 (יד־רמז מוצגת בכל רמה כשאין אצבע, בלי תלות ברמה)" },
+        { "test_he": "אין קיר קושי / קיר חזרות", "result": "fail", "evidence": "code:src/game/h140/plan0.js:91-93 (עלייה רק אחרי 3 גיליונות 3 כוכבים); code:src/game/h140/plan0.js:77-78 + m-seker.js:24-27 (לפני שנפתחים אזורים: אותו גיליון בדרום־מערב עם אותם ערכים נסתרים)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:108 (סיבוב כלי עץ = 'stone'); act-seker.js:130 (חתימת מגילה = 'rope' חריקה; seal/stamp קיימים ב-audio.js:58-60 ולא בשימוש)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:129 ('tier'); code:src/game/h139/act3d.js:80 ('good')" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:888 (quick עם צליל עולה)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:91 ('crack' גנרי: אין VOICE לארבעת המסמכים, act3d.js:30)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h140/pack0.js:221 ('fanfare' במשיכה השלישית); act-seker.js:137" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:127-129 + act3d.js:80 (בנעילה: good + צליל quick + tier באותו פריים)" },
+        { "test_he": "כל שם צליל קיים", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:116,134 (A.snd('water')); code:src/game/audio.js:471 (אין KIT.water: שקט)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ui.js:1101" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h140/plan0.js:91-93" },
+        { "test_he": "שיא אישי נשמר", "result": "pass", "evidence": "code:src/game/h140/plan0.js:26,88 (הגיליון הטוב נשמר)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h140/pack0.js:99-103 (קשרים, ניקוז, קווים, ערימות, חריטה, דגם זהב); code:src/game/h140/world0.js" },
+        { "test_he": "ביקור חוזר שונה ולא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h140/m-seker.js:24-27 (באותו אזור וברמה: אותם יעדים נסתרים, ניתן לשנן)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: לא צולמה חזרה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום בצביטה בטלפון, וגרירה בצד ימין מפעילה מהלך משחק במקום מבט",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, distRatio=1" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg (ההוראה התחלפה ל'משכו את רגל הכורובטס': הגרירה כיוונה את הכלי)" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:97 (כיוון נתפס בכל x<62% מהרוחב)" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לצבוט החוצה ולראות את ההר. ניסיון להסתכל סביב בצד ימין מזיז את הכלי בלי כוונה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:413 (דילוג על .h109-ui); src/game/h139/act3d.js:153",
+      "fix_he": "להעביר צביטה ושתי אצבעות מבד act3d אל המנהל. להשאיר אזור מבט ימני שלא נתפס בידי המשחקון.",
+      "retest_he": "צביטה בטלפון בתוך דו\"ח 0: המצלמה מתרחקת וחוזרת, והמשחקון לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ליבת המשחקון הראשון היא מחוון למקום נסתר ואז הקשת אישור",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-seker.js:52 (הכיוון ננעל לבד כשמגיעים ל-4°)" },
+        { "type": "code", "ref": "src/game/h140/m-seker.js:55-66 (מחוון רגל מול kT נסתר, החזקה 0.8 שנ')" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:154,165 (מחוון אנכי וכפתור חותם בפינה הימנית)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הילד גורר עד שהכלי 'קופץ' לכיוון, מזיז מחוון עד שהנקודה מוריקה, ומקיש על חותם. ארבע פעמים. מרגיש כמו כיוון מכשיר, לא כמו פילוס בידיים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להזיז את הרגל בגרירה על הרגל עצמה בעולם. להראות את האנכים בתלת־ממד מול סימנים על הקורה. לבטל את הקשת החותם, או לחבר אותה לפעולה (לחיצה ארוכה שמטביעה).",
+      "retest_he": "צילום תחנה: אין מחוון צד; האנכים נראים מתנדנדים מול הסימנים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "האנכים הם מחוון דו־ממדי, והכלים הם קופסאות וגלילים חשופים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:63-67 (קורה, רגליים, תעלה: A.box; אנך: קופסה 0.02 וגליל 8)" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:150-151 (המחוונים מצוירים על קנבס)" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:72-78 (חבל, משקולת, כד = גלילים; שלט ניקוז = קופסה כחולה)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הכלי שהילד 'מפלס' הוא שולחן קופסאות, והאנכים שעליהם כל המשחק לא נראים בכלל; רואים רק פס עם נקודה. נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js (A.box/A.cyl, שמשותף לשלבים 0–4)",
+      "fix_he": "דגם כורובטס אמיתי (GLB או גאומטריה מעוצבת עם קצוות מעוגלים וטקסטורת עץ), אנכים עבים ונראים, כד מדגם הכלים (kliMesh).",
+      "retest_he": "צילום 800×360 של תחנה: האנכים נראים בבירור; הכד ברמה ג' נראה ככד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין אף דמות בשלב: הכוהן מוסתר בכל ארבעת המסמכים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:81; act-gram.js:53; act-kamut.js:82; act-ishur.js:42,69 (X.kohen(false))" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg; phone/05-stage-20s.jpg (שטח ריק, אין אדם)" }
+      ],
+      "child_impact_he": "הילד מודד הר ריק. אין מי שמחזיק את הכלי ואין צוות סביב. האתר מרגיש מת, נגד כללי בעל המשחק 4, 5 ו-62.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h109/director.js (X.kohen)",
+      "fix_he": "כוהן או מודד בתנוחת עבודה ליד הכורובטס (בצד, לא בין המצלמה לכלי), ועוזר שמחזיק את המוט עם הדגל.",
+      "retest_he": "בכל צילום תחנה: דמות עובדת אחת לפחות, לא מסתירה את הכלי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המגילה, המסמך שבלב השלב, היא מלבן דו־ממדי ריק עם אימוג'י",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:220-236 (drawScroll על קנבס; אייקונים 〰 🪨 ▼ 💧)" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg (המגילה תופסת כשליש מהרוחב, ריקה)" }
+      ],
+      "child_impact_he": "השלב נקרא 'ארבעת המסמכים שהילד מחזיק', אבל המסמך נראה כמו חלון אפליקציה ריק שמכסה שליש מהמסך בטלפון.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "מגילה מצוירת עם קלף, צל וגליל עץ, קטנה יותר בטלפון, שנפתחת ומתמלאת בתנועה כשחותמים.",
+      "retest_he": "צילום טלפון: המגילה לא עולה על 25% מהרוחב ונראית כחפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימוני זהב זוהרים במקום סימוני אתר",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:74-75 (פס זהב זוהר וקוביות זהב שקופות)" },
+        { "type": "code", "ref": "src/game/h140/pack0.js:201-209 (קווי MeshBasic זהב ואדום על ההר)" }
+      ],
+      "child_impact_he": "מה שהילד מדד מופיע כקוביות צהובות שקופות וקווים זוהרים, לא כיתדות, חבל וקו סיד. נגד כלל 9 של בעל המשחק.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לסמן עומק ביתד עם חבל וקשרים, ואת קווי התוכנית בקו סיד ויתדות; זהב רק לרגע ההבזק.",
+      "retest_he": "צילום אחרי רמה ב' ואחרי סוף השלב: הסימונים חפצים באתר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מחווני האנך ירוקים לפני שהילד התחיל",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (שתי נקודות ירוקות על הסימן)" },
+        { "type": "code", "ref": "src/game/h140/m-seker.js:61-62; act-seker.js:150-151" }
+      ],
+      "child_impact_he": "הילד רואה 'ירוק' ויכול לחשוב שהכלי כבר מפולס, ואז הנקודות קופצות לבן אחרי הכיוון.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לחשב את הסטייה כבר מההתחלה, או להסתיר את המחוונים עד שהכיוון ננעל.",
+      "retest_he": "צילום תחילת תחנה: המחוונים אפורים או מראים סטייה אמיתית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל המים לא קיים, וצלילי המגע לא מתאימים לפעולה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:116,134 (A.snd('water'))" },
+        { "type": "code", "ref": "src/game/audio.js:471 (const f = KIT[name]; if (!f) return; אין water ב-KIT)" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:108,130 (סיבוב עץ = stone, חתימה = rope)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:30 (אין VOICE ל-seker/gram/kamut/ishur: good/crack גנריים)" }
+      ],
+      "child_impact_he": "מזיגת המים לתעלה וזרימת המים בהר שקטות לגמרי. חתימת מגילה נשמעת כמו חבל חורק.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "להשתמש ב-pour/splash הקיימים, seal/stamp לחותם, wood לסיבוב, ולהוסיף VOICE לארבעת המסמכים.",
+      "retest_he": "יומן צלילים בתחנה ברמה ב': pour בשפיכה, seal בחתימה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושה צלילים בבת אחת ברגע הנעילה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:127-129 (A.drain ואז tier)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (good + X.quick)" }
+      ],
+      "child_impact_he": "רגע ההצלחה נשמע כערבוב ולא כצליל אחד ברור.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "בנעילה מושלמת: צליל אחד מוביל (צליל quick), ו-tier רק כשלא gold.",
+      "retest_he": "יומן צלילים: בנעילה gold שם צליל אחד או שניים מתוזמנים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כדי לעלות רמה צריך לשחק שלוש פעמים את אותו גיליון בדיוק",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/plan0.js:91-93 (שלושה גיליונות 3 כוכבים לכל רמה)" },
+        { "type": "code", "ref": "src/game/h140/plan0.js:77-78 (לפני שאזורים נפתחים: תמיד sw)" },
+        { "type": "code", "ref": "src/game/h140/m-seker.js:24-27 (אותם kT לאזור, בלי תלות ברמה)" }
+      ],
+      "child_impact_he": "ילד שרוצה לראות את הרוח והמים צריך לחזור שלוש פעמים על אותן ארבע תחנות עם אותם יעדים. זה שינון, לא אתגר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להעלות רמה אחרי גיליון מהודר אחד, או לשנות את היעדים הנסתרים בכל חזרה מתוך טבלה קבועה לפי מספר החזרה.",
+      "retest_he": "שחזור של אותו מסמך פעמיים: יעדי הרגל שונים, או שהרמה כבר עלתה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז לא יורדת ברמות הגבוהות",
+      "dim": 8, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h140/act-seker.js:153,155,156,158,160,166 (A.hand בכל רמה)" } ],
+      "child_impact_he": "גם ברמה ג' המשחק מראה עם יד מה לעשות בכל צעד. אין תחושה שהעזרה נלקחת כי הילד השתפר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149 (A.hand)",
+      "fix_he": "יד־רמז רק ברמה א' ובפעם הראשונה לכל צעד; ברמה ב' רק אחרי המתנה; ברמה ג' בלי.",
+      "retest_he": "צילום רמה ג': אין יד בפריים בתחילת תחנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבית הישן, הגיבור של הפתיחה והסוף, הוא שתי קופסאות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "code", "ref": "src/game/h140/world0.js:47-67 (box(...) בלבד)" }
+      ],
+      "child_impact_he": "המצלמה עוברת לאט מעל 'הבית הישן, שלם' ורואים מבנה קרטון בלי עמודים, שערים או פרטים.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "דגם של הבית השני לפני הורדוס עם אולם, פתח, מדרגות וחומת עזרה, בחומר אבן.",
+      "retest_he": "צילום הפתיחה: הבית מזוהה כמקדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוף השלב: הכנסת מסמכים ומשיכת לשונית בלי מיומנות",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/pack0.js:137 (no way to fail), :188 (אחרי 20 שנ' כל נגיעה מכניסה), :245 (הקשה נחשבת משיכה)" }
+      ],
+      "child_impact_he": "רגע השיא הוא טקס של שש הקשות. זה בסדר כתגמול, אבל אין בו פעולה שמרגישה כמו לפתוח שרטוט כבד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "משיכה אחת ארוכה עם משקל שפותחת את הגיליונות ברצף, בלי הקשות נוספות.",
+      "retest_he": "צפייה חיה בסוף השלב: פעולה אחת ברורה שפותחת את השרטוט.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "למבנה יש עומק אמיתי: לכל מסמך שלוש רמות, וכל רמה מוסיפה כלל חדש (רוח ומים, סדר שרטוט, שתי אמות, אור צד). מה שנמדד נשאר בעולם ומשפיע על שלב 1.",
+    "worst": "המשחקון הראשון, שבו הילד פוגש את המשחק, הוא מחוון צד לערך נסתר והקשת חותם, על שולחן קופסאות בהר ריק מאנשים. בטלפון אין זום.",
+    "prototype": "הכורובטס, הכד, החבל וסימן הניקוז הם קופסאות וגלילים. האנכים הם מחוון דו־ממדי. המגילה היא מלבן עם אימוג'י. הבית הישן הוא שתי קופסאות. סימוני זהב זוהרים במקום יתדות וחבל.",
+    "needs_live": [
+      "האם ילד מבין את הכורובטס ואת המילה בלי הסבר",
+      "תחושת המחוון והחזקה של 0.8 שנייה: מתסכל או מספק",
+      "האם האנכים נראים בכלל בתנועה",
+      "תזמון התגובות ורצף הפריימים בנעילה",
+      "עוצמת הצלילים וההצטברות שלהם",
+      "האם ילד ירצה לחזור לאותו גיליון שלוש פעמים",
+      "משך המעבר הראשון (4–6 דקות לפי הקוד)",
+      "רמות ב' ו-ג' של ארבעת המסמכים: אף אחת לא צולמה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד אומר שהכללים 'בדיוק כמו באיפיון', אבל האיפיון לא נמצא במאגר, ואי אפשר לבדוק את הטענות.",
+      "rule_or_source": "klalim-he.md כלל 48: 'לפני כל שלב: איפיון ואישור'; map.json notes: docs/specs/shlav-00-he.md absent",
+      "verified": false
+    },
+    {
+      "claim_he": "בכתב הכמויות ברמה ב' כתוב שנוטלים בקטנה כשהשורה נלקחת ומחזירים בגדולה כשהיא מוחזרת. צריך לבדוק שזה תואם את לשון המשנה על האומנים.",
+      "rule_or_source": "כלים יז, ט: 'נוטלין בקטנה ומחזירין בגדולה' (מצוטט ב-src/game/h140/m-kamut.js:17)",
+      "verified": false
+    },
+    {
+      "claim_he": "חבל עומק עם קשרים מתחת לקו הכורובטס, וכיוון השמש מהדרום, מסומנים בקוד 'המחשה'. צריך לוודא שגם במשחק הם מוצגים כהמחשה.",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "במבנה הרמות של ארבעת המסמכים יש עומק אמיתי, ומה שנמדד נשאר בעולם. אבל המפגש הראשון הוא מחוון צד לערך נסתר והקשת חותם, על כלים מקופסאות ובלי אף דמות. הצילומים לא כוללים אף צעד משחק או רמה גבוהה. בטלפון אין זום, ויש קיר של שלוש חזרות זהות לפני רמה ב'. לא מאושר."
+}

@@ -9,6 +9,7 @@
  *  · כתב הכמויות (table 7): נדרש · במחסן · מוקצה · בדרך · נבנה · חסר, and on each row "קח משימה" / "הבא אבן" / "למה תקוע?".
  *  · On the home: the weekly goal's strip, the Rosh Chodesh box, the half shekel in Adar (bottom left). A prize is known in advance and
  *    opened by touches (shake, shake, open): never a lottery. */
+import { chestSvg, shekelSvg } from '../olam/tnu-teva.js';   // ── tzevet-10 ──
 import { MATS, STATES, WEEK_TIERS } from './model.js';
 
 export const CSS = `
@@ -101,17 +102,17 @@ export function createScreens(o) {
     const w = N.week(); if (!w) return '';
     const top = w.top, pct = (x) => Math.min(100, (x / top) * 100);
     return `<div class="n150-goal"><h4 class="b41-t">יעד השבוע של ההר</h4><p>${w.n} יחידות בנייה השבוע · רק בנייה אמיתית נספרת · כל מי שבנה מקבל את התיבה · מתחדש ביום ראשון</p>
-      <div class="n150-gbar"><i style="width:${pct(w.n)}%"></i>${w.tiers.map((T) => `<button class="${T.paid ? 'paid' : T.reached ? 'on due' : ''}" style="right:${pct(T.at)}%" data-a="tier" data-k="${T.i}" aria-label="תיבה ${T.i + 1}"><span class="e">${T.paid ? '✓' : '🎁'}</span>${T.d}<small>${T.at}</small></button>`).join('')}</div></div>`;
+      <div class="n150-gbar"><i style="width:${pct(w.n)}%"></i>${w.tiers.map((T) => `<button class="${T.paid ? 'paid' : T.reached ? 'on due' : ''}" style="right:${pct(T.at)}%" data-a="tier" data-k="${T.i}" aria-label="תיבה ${T.i + 1}"><span class="e">${T.paid ? '✓' : chestSvg(1.1)}</span>${T.d}<small>${T.at}</small></button>`).join('')}</div></div>`;
   }
   async function openChest(parent, d, title) {
-    const L = document.createElement('div'); L.className = 'n150-open'; L.innerHTML = `<div class="b41-t" style="font-size:22px">${esc(title)}</div><div class="box" role="button">🎁</div><div class="hint">גע בתיבה</div>`; parent.appendChild(L);
+    const L = document.createElement('div'); L.className = 'n150-open'; L.innerHTML = `<div class="b41-t" style="font-size:22px">${esc(title)}</div><div class="box" role="button">${chestSvg(1.25)}</div><div class="hint">גע בתיבה</div>`; parent.appendChild(L);
     const box = L.querySelector('.box'), hint = L.querySelector('.hint');
     await new Promise((res) => {
       let n = 0; const need = K.less() ? 1 : 3;
       const tap = () => { n++; K.snd(n < need ? 'tap' : 'chestOpen', { level: n < need ? 2 : 3 }); K.buzz(n < need ? 6 : 18); box.classList.remove('sh'); void box.offsetWidth; box.classList.add('sh'); if (n >= need) { box.removeEventListener('click', tap); res(); } };
       box.addEventListener('click', tap); setTimeout(() => { if (n < need) { hint.textContent = 'עוד נגיעה...'; } }, 2500);
     });
-    box.textContent = '🪙'; hint.textContent = ''; const ttl = L.firstElementChild; ttl.classList.add('got'); ttl.textContent = `+${d} דינר!`;
+    box.innerHTML = chestSvg(1.25, true); hint.textContent = ''; const ttl = L.firstElementChild; ttl.classList.add('got'); ttl.textContent = `+${d} דינר!`;
     K.fireworks(L, 22);
     await new Promise((r) => setTimeout(r, 650));
     await K.flyTo(box, 'd');
@@ -218,9 +219,9 @@ export function createScreens(o) {
   function homeHtml() {
     const w = N.week(), rc = N.rcBox(), ad = N.adar();
     let h = '<div class="n150-hb">';
-    if (w) { const nx = w.next, due = w.due.length; h += `<button class="b41-btn n150-wk" data-a="x150" data-k="goal"><small>יעד השבוע של ההר${due ? ' · תיבה מחכה!' : ''}</small><b class="b41-t">🎁 ${w.n} מתוך ${nx ? nx.at : w.top}</b><span class="n150-wkbar"><i style="width:${Math.min(100, (w.n / w.top) * 100)}%"></i>${w.tiers.map((T) => `<u class="${T.paid ? 'on' : T.reached ? 'on due' : ''}" style="right:${(T.at / w.top) * 100}%">${T.paid ? '✓' : ''}</u>`).join('')}</span></button>`; }
-    if (rc) h += `<button class="b41-btn n150-chest${rc.isRC && !rc.paid ? ' due' : ''}" data-a="x150" data-k="rc"><span class="e">${rc.paid ? '✨' : '🎁'}</span>${rc.isRC ? (rc.paid ? 'נפתחה' : 'ראש חודש!') : `ר"ח ${esc(rc.month)}`}<small>${rc.isRC ? (rc.paid ? 'חודש טוב' : 'גע לפתוח') : 'נפתחת בר"ח'}</small></button>`;
-    if (ad && ad.on) h += `<button class="b41-btn n150-chest${ad.placed ? '' : ' due'}" data-a="x150" data-k="adar"><span class="e">🪙</span>מחצית השקל<small>${ad.placed ? 'בתיבת ההר ✓' : 'הניחו בתיבה'}</small></button>`;
+    if (w) { const nx = w.next, due = w.due.length; h += `<button class="b41-btn n150-wk" data-a="x150" data-k="goal"><small>יעד השבוע של ההר${due ? ' · תיבה מחכה!' : ''}</small><b class="b41-t">${chestSvg(1)} ${w.n} מתוך ${nx ? nx.at : w.top}</b><span class="n150-wkbar"><i style="width:${Math.min(100, (w.n / w.top) * 100)}%"></i>${w.tiers.map((T) => `<u class="${T.paid ? 'on' : T.reached ? 'on due' : ''}" style="right:${(T.at / w.top) * 100}%">${T.paid ? '✓' : ''}</u>`).join('')}</span></button>`; }
+    if (rc) h += `<button class="b41-btn n150-chest${rc.isRC && !rc.paid ? ' due' : ''}" data-a="x150" data-k="rc"><span class="e">${rc.paid ? chestSvg(1.1, true) : chestSvg(1.1)}</span>${rc.isRC ? (rc.paid ? 'נפתחה' : 'ראש חודש!') : `ר"ח ${esc(rc.month)}`}<small>${rc.isRC ? (rc.paid ? 'חודש טוב' : 'גע לפתוח') : 'נפתחת בר"ח'}</small></button>`;
+    if (ad && ad.on) h += `<button class="b41-btn n150-chest${ad.placed ? '' : ' due'}" data-a="x150" data-k="adar"><span class="e">${shekelSvg(1.1)}</span>מחצית השקל<small>${ad.placed ? 'בתיבת ההר ✓' : 'הניחו בתיבה'}</small></button>`;
     return h + '</div>';
   }
   async function homeAct(k) {
@@ -244,7 +245,7 @@ export function createScreens(o) {
   /** round 1: the half shekel is a rite, bigger than a chest — the token waits over the hill's box; a touch drops it in, the box glows */
   async function shekelRite(parent) {
     const L = document.createElement('div'); L.className = 'n150-open';
-    L.innerHTML = `<div class="b41-t" style="font-size:22px">מחצית השקל</div><div class="box" role="button" style="font-size:64px;height:80px">🪙</div><div class="box" style="font-size:96px;cursor:default">🧰</div><div class="hint">גע באסימון כדי להניח אותו בתיבת ההר</div>`;
+    L.innerHTML = `<div class="b41-t" style="font-size:22px">מחצית השקל</div><div class="box" role="button" style="font-size:64px;height:80px">${shekelSvg(1.2)}</div><div class="box" style="font-size:96px;cursor:default">${chestSvg(1.25)}</div><div class="hint">גע באסימון כדי להניח אותו בתיבת ההר</div>`;
     parent.appendChild(L); const [coin, box] = L.querySelectorAll('.box'), hint = L.querySelector('.hint');
     await new Promise((res) => coin.addEventListener('click', res, { once: true }));
     K.snd('coin', { level: 2 }); coin.style.transition = 'transform .55s cubic-bezier(.5,0,.8,.4),opacity .55s'; coin.style.transform = 'translateY(110px) scale(.5)'; coin.style.opacity = '0';

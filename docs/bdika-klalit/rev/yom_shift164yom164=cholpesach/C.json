@@ -1,0 +1,194 @@
+{
+  "row": "yom:shift164yom164=cholpesach",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:46-58 (בחירה איזו בהמה למזבח/לשולחן/הביתה; הצרור והצלחות משתנים)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:205 (רמז של כ-12 מילים, שני יעדים ומילה 'שלחו')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-regel.js:69 (זריקה = כל הקשה); :79 (הגבהת השולחן תמיד 40, אין כישלון); act-rc-regel.js:205 (סדר התנופה כתוב ברמז)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: אין ראיה; הרובוט לא הגיע לתחנה" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-regel.js:30-37 (אותן משפחות בדיוק בכל ביקור, בלי תלות ב-n)" },
+        { "test_he": "הפריט עצמו (תחנת היום) מגיע לשחקן מהקישור", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + src/game/h164/pack164.js:131 + src/game/h161/plan161.js:115; still:pc/09-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' בלי שורת 📅)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.play.steps=0 (לא נמדד קלט בתחנה); דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:154-170 (אין המתנה בין הנחות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 (X.hit + צליל) ; act-rc-regel.js:181 (fanfare + ניצוצות ביציאת משפחה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 (זהב: X.quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:56 (finishAct בסוף בלבד)" },
+        { "test_he": "טעות לא משנה מצב בשקט", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:179 (תנופה שגויה: רטט 15ms וצליל 'ui' בלבד; במחשב אין רטט ואין שום סימן על המסך)" },
+        { "test_he": "לא אותה חגיגה לכל דבר", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:170 (אותו 'pop' למזבח, לשולחן ולהחזרה הביתה); :181,:183 (אותו fanfare ליציאת משפחה ולסוף)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:200 (הפר והכבש הם אימוג'י 🐂🐑 על קנבס דו־ממדי); :191-192 (המזבח והשולחן = מלבנים מעוגלים)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "code:src/game/h162/act-rc-regel.js:186-202 (אין חומרים בתחנה; הכול צבעי קנבס)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:195 (בני המשפחה = person() דו־ממדי של voice162); :197 (צרור מצויר)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:142 (גובה אזור המזבח/השולחן = A.H-290 = 70px בטלפון; בהמות בשולחן מצוירות ב-y=270, מחוץ לאזור)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:150 (שלושה עולי רגל Meshy דרך kohenMesh/ambientDmut עומדים ליד השער; אין קריאה לאנימציית עבודה; הכוהן לא מופיע בעולם בזמן התנופה)" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:30-37 (ב: שלוש משפחות כולל עשירה וקטנה + 'הרמת גבה'; ג: צרור מעשר שני וכלל 'ראייה וחגיגה מן החולין')" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (אין צילומי רמות)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:196-197 (תצוגה מקדימה של צרור קרוע וצלחות ריקות בכל הרמות); :205 (סדר התנופה כתוב ברמז בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142 (רמה נפתחת אחרי 3 כוכבים ברמה הקודמת)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:170 ('pop' זהה לכל יעד)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:155 ('starPop' בשליחה נכונה)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 (X.quick עם צליל עולה)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:155 ('thud' בהחזרה, אותו צליל של דפיקות הממונה בפתיחה: measure:profiles.pc.eventLog.sounds thud); :170 תנופה שגויה = 'ui' כמו לחיצת כפתור" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:183 ('fanfare')" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142" },
+        { "test_he": "שיא אישי או תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h162/world162.js:1-30 (בעולם נשאר רק לוח היום; אין שולחן, משפחה או בשר שנשארים); plan164.js:168 (רק מונה regelShifts)" },
+        { "test_he": "הביקור הבא שונה", "result": "fail", "evidence": "code:src/game/h162/m-regel.js:30-37 (אותן משפחות ואותם מספרים תמיד; הפתרון נלמד בעל פה)" },
+        { "test_he": "התחנה זמינה מספיק כדי לחזור אליה", "result": "fail", "evidence": "code:src/game/h164/cal164.js:20 (בסוכות של גל 8 'regel' הוסר); src/game/h162/cal162.js:34 (רק ג'–ו' בפסח: 4 ימים בשנה בלוח האמיתי)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור של 'חול המועד פסח' לא מגיע בכלל לתחנת היום אצל שחקן חדש",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn* חוזרת לפני הוספת פריטי היום)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:131 + src/game/h161/plan161.js:115 (learned<2 → learn1: סיור וכיור)" },
+        { "type": "code", "ref": "src/game/index.js:409 (#shift164 מוחק את השמירה)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg, phone/07-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' 🐑💧🔥, בלי שורת 📅 של היום)" },
+        { "type": "measure", "ref": "profiles.pc.play.stations=[] , steps=0" }
+      ],
+      "child_impact_he": "ילד שנכנס ל'חול המועד פסח' מקבל משמרת לימוד רגילה. היום משנה רק שורת טקסט על הלוח. עולי הרגל לא מופיעים.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מיוחד להוסיף את תחנת היום גם למשמרת לימוד (בסוף, ברמה א), או לפתוח בכפייה את הלוח עם התחנה כשהקישור מכריח יום.",
+      "retest_he": "שמירה חדשה, #shift164#yom164=cholpesach: הכרטיס מראה 📅 ותור הרגל, ומגיעים אליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר לסיים את תור הרגל: התנופה והגבהת השולחן דורשות שתי אצבעות",
+      "dim": 1, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:164,170 (התנופה נספרת רק כשיש גם tn וגם tn2)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:172 (הגבהה רק כש-lift ו-lift2 יחד)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-117 (אצבע לפי pointerId; לעכבר יש מצביע אחד; אין חלופת עכבר ב-h139/h160/h162)" }
+      ],
+      "child_impact_he": "ילד עם עכבר בוחר בהמות ושולח, ואז נתקע מול 'שני אגודלים יחד'. אין דרך להמשיך ואין יציאה מהתחנה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "חלופת עכבר לכל מחווה דו־אצבעית: גרירה אחת בכפתור שמאלי (או שמאלי+ימני) שמבצעת את שתי הידיים.",
+      "retest_he": "במחשב 1600×900 עם עכבר בלבד: תנופה מלאה והגבהת השולחן עד סוף התחנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הבהמות, המזבח והשולחן הם אימוג'י ומלבנים על קנבס שטוח",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:200 (A.text('🐂'/'🐑'))" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:191-192 (A.rr למזבח ולשולחן); :195 (person דו־ממדי)" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:55 (קיים פר Meshy, lambMesh kind par, ולא נעשה בו שימוש כאן)" }
+      ],
+      "child_impact_he": "העולם התלת־ממדי הופך לרקע, והעבודה היא גרירת סמלים בטבלה. זה נראה כמו אפליקציית חשבון, לא כמו שער ניקנור מלא עולי רגל.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:25 (stationAct: כל גלי 4–8 מציירים את המכניקה על קנבס)",
+      "fix_he": "הבהמות כדמויות Meshy בעולם (פר וכבש קיימים), המזבח והשולחן כחפצים בעולם, גרירה על העולם; הקנבס רק לצרור ולצלחות.",
+      "retest_he": "צילום של שלב הבחירה ב-800×360: הבהמות והשולחן בנפח ובחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פריסת התחנה נשברת בטלפון 800×360",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:142 (גובה אזור = A.H-290 = 70px)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:143 (בהמה בשולחן ב-y=Z.table.y+150=270, מחוץ לאזור וצמוד לשורת הבית ב-250)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:193 (6 סועדים בשתי שורות עד y≈268, מתחת לכפתור 'שלחו' ב-236)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (שורת הפס העליון תופסת עד ~110px; שורת הוראה בתחתית)" }
+      ],
+      "child_impact_he": "בטלפון הבהמות, הסועדים, הצרור וכפתור 'שלחו' נערמים זה על זה. קשה לראות לאן הבהמה הלכה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "פריסה לפי גובה המסך: אזורים לפחות 140px, בהמות בתוך האזור, סועדים בשורה אחת, כפתור מחוץ לאזור.",
+      "retest_he": "צילום רמה ב (3 משפחות, 6 סועדים) ב-800×360 וב-640×360.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חצי מהתחנה הוא הקשה סתמית או העתקת חצים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:162 (שולחן ריק: כל הקשה = זריקה ו-40 נקודות)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:205 (הרמז כותב את סדר התנופה ⟵ ⟶ ⇡ ⇣)" },
+        { "type": "code", "ref": "src/game/h162/m-regel.js:79 (הגבהה: אין כישלון, תמיד 40)" },
+        { "type": "code", "ref": "src/game/h162/m-regel.js:66 ('smicha' לא מחובר לשום קלט: הטעות 'הכהן סומך' לא יכולה לקרות)" }
+      ],
+      "child_impact_he": "אחרי החלטה מעניינת על הצרור והצלחות, הילד רק מעתיק ארבעה חצים ומושך למעלה. אין בזה כישור.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתנופה לתת מדד אמיתי (קצב, אורך, שתי הידיים יחד), להוריד את החצים מרמה ב, ולתת להגבהה סף יציבות או משקל.",
+      "retest_he": "קריאת קוד ובדיקה חיה: ניקוד התנופה משתנה לפי איכות התנועה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אותן שלוש משפחות ואותם מספרים בכל ביקור",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-regel.js:30-37 (familiesOf קבוע; n לא בשימוש)" },
+        { "type": "code", "ref": "src/game/h162/world162.js:1-30 (שום תוצאה של הרגל לא נשארת בעולם)" }
+      ],
+      "child_impact_he": "בפעם השנייה הילד כבר יודע את הפתרון. אין סיבה לחזור, ואין משהו בעולם שמזכיר מה עשה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h160/kit160.js:33 (visitOf קיים ולא מועבר למודל)",
+      "fix_he": "משפחות לפי מספר הביקור (סועדים, צרור, בהמות בשוק), ושולחן או משפחה שנשארים ליד השער.",
+      "retest_he": "שני ביקורים ברצף באותה רמה: משפחה אחרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בתנופה כמעט שקטה, וצליל ההנחה זהה לכל יעד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:179 (wave שגוי: רטט 15ms בלבד)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:170 (snd 'ui' לטעות, 'pop' לכל הנחה)" }
+      ],
+      "child_impact_he": "במחשב טעות בתנופה לא נראית ולא נשמעת כטעות. הילד לא יודע למה לא מתקדם.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לטעות: הידיים 🤲 רועדות וחץ נכון מהבהב, צליל טעות ייחודי. להנחה: צליל אחר למזבח (אש) ולשולחן (כלי).",
+      "retest_he": "רצף פריימים סביב תנופה שגויה: סימן נראה תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התחנה נדירה: ארבעה ימים בשנה בלוח האמיתי",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/cal164.js:20 (בגל 8 סוכות כבר לא כולל 'regel')" },
+        { "type": "code", "ref": "src/game/h162/cal162.js:34" }
+      ],
+      "child_impact_he": "כדי להגיע לרמה ג צריך שלושה ימי חול המועד עם 3 כוכבים. רוב הילדים לא יראו את רמה ג.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לפתוח את התחנה גם בחול המועד סוכות או כתחנה פתוחה בעולם לחזרה (כלל 2).",
+      "retest_he": "בדיקת cal164 לכל ימי השנה: כמה ימים מכילים 'regel'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שלב הבחירה בתור הרגל הוא פאזל משאבים אמיתי: צרור מול צלחות, והתצוגה המקדימה מראה מה יקרה לפני 'שלחו'. רמה ג מוסיפה כלל חדש (מעשר שני).",
+    "worst": "שחקן חדש לא מגיע בכלל לתחנת היום מהקישור, ובמחשב התחנה לא ניתנת לסיום כי היא דורשת שתי אצבעות.",
+    "prototype": "בהמות אימוג'י ומלבנים על קנבס מעל העולם; התנופה וההגבהה הן העתקת חצים ומשיכה בלי כישור.",
+    "needs_live": ["האם ילד מבין את הצרור והצלחות בלי הסבר", "נוחות שני אגודלים בתנופה בטלפון", "האם אפשר לסיים במחשב (אישור של S0)", "פריסה ב-800×360 ו-640×360 ברמה ב", "עוצמת הצלילים והבדלתם", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "'שבת אינה מקבלת' ראייה וחגיגה, וגם שלמי שמחה ותודה מוחלקים מהשבת כקרבנות יחיד", "rule_or_source": "חגיגה א, ו / פסחים ו, ג–ד (חגיגה נדחית בשבת); הקוד עצמו כותב 'the rule as the tools fixed it' (src/game/h162/m-regel.js:12-14)", "verified": false },
+    { "claim_he": "ההתנהגות 'הממונה מרים גבה' על משפחה עשירה שנתנה מעט למזבח", "rule_or_source": "חגיגה א, ה ('מי שיש לו אוכלין מרובים ונכסים מועטים'); הקוד מציין 'no formula' (m-regel.js:7)", "verified": false },
+    { "claim_he": "בני משפחת עולי הרגל נבנים דרך kohenMesh; הגוון קובע אם יוצא כהן או עולה רגל", "rule_or_source": "כלל 8 (דמויות אמיתיות, לא כפולות) — src/game/h157/kit157.js:18-19", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תור הרגל הוא פאזל משאבים טוב בבסיסו, אבל שחקן חדש לא מגיע אליו מהקישור, ובמחשב אי אפשר לסיים אותו. החפצים הם אימוג'י על קנבס, חצי מהתחנה הוא העתקת חצים, ואותן משפחות חוזרות בכל ביקור. הראיות המצולמות לא הגיעו לתחנה עצמה, והציונים נשענים על הקוד."
+}

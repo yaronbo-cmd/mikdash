@@ -4,6 +4,10 @@
  * burn, a broken jar and an oil stain lie where a jar fell (light.jar). Every place is the book's (BOOK.s05.light, ladders, court);
  * every number here is a size or an offset from a book place.
  */
+import { OR } from '../olam/tnu-or.js'; import { linenMat, foldedPile, wickerBasket } from '../olam/tnu-props.js';
+import { lampPillar, lampArm, lampBowl } from '../olam/tnu-etz.js';
+import { BEIT } from '../olam/tnu-beit.js';
+import { over } from '../olam/tnu-tzevet.js';
 import { BOOK } from '../world/grid.js';
 import { MEASURES } from './model.js';
 
@@ -24,8 +28,8 @@ export function matsL(X) {
   P.M.l30clay = std('#B06A40', { roughness: 0.9, emissive: '#000000' });
   P.M.l30clayD = std('#7A4428', { roughness: 0.95 });
   P.M.l30bronze = std('#B88A44', { roughness: 0.4, metalness: 0.7, flatShading: false, emissive: '#000000' });
-  P.M.l30linen = std('#ECE6D6', { roughness: 1, side: T.DoubleSide });
-  P.M.l30linenW = std('#D6CDB8', { roughness: 1, side: T.DoubleSide });
+  P.M.l30linen = OR ? linenMat(T, '#ECE6D6') : std('#ECE6D6', { roughness: 1, side: T.DoubleSide });
+  P.M.l30linenW = OR ? linenMat(T, '#D6CDB8') : std('#D6CDB8', { roughness: 1, side: T.DoubleSide });
   P.M.l30oil = new T.MeshStandardMaterial({ color: '#B8902A', roughness: 0.15, metalness: 0.1, emissive: '#3A2800', emissiveIntensity: 0.4 });
   P.M.l30stain = new T.MeshBasicMaterial({ color: 0x3A2A10, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
   P.M.l30flame = new T.MeshBasicMaterial({ color: 0xFFC860, transparent: true, opacity: 0.95, depthWrite: false });
@@ -78,6 +82,10 @@ export function menorahMesh(X, parent) {
   const M = matsL(X), T = X.THREE, g = new T.Group(); add(X, g, parent);
   const [mx, mz] = LT.menorah, top = FLOOR + LT.h;
   boxAt(X, M.l30stone, mx, FLOOR + 0.3, mz, 4.2, 0.6, 4.2, g); boxAt(X, M.l30stone, mx, FLOOR + 0.8, mz, 3, 0.4, 3, g);
+  if (OR) {   // ── tzevet-10 ── (olam/tnu-etz.js: the turned pillar; the arms bow to the bowls the ladders stand at)
+    const p = mesh(X, lampPillar(LT.h - 0.9, 0.7), M.l30gold, g); p.position.set(mx, FLOOR + 1, mz);
+    return { g, bowls: bowlsOf().map((B) => { const a = mesh(X, lampArm(B.x - mx, B.z - mz, 0), M.l30gold, g); a.position.set(mx, B.y + 0.1, mz); const b = mesh(X, lampBowl(), M.l30gold, g); b.scale.set(0.8, 0.75, 0.8); b.position.set(B.x, B.y + 0.1, B.z); return { ...B, mesh: b }; }) };
+  }
   const shaft = mesh(X, new T.CylinderGeometry(0.55, 0.9, LT.h - 1.4, 14), M.l30gold, g); shaft.position.set(mx, FLOOR + 1 + (LT.h - 1.4) / 2, mz);
   for (let k = 1; k < 5; k++) { const kn = mesh(X, new T.SphereGeometry(0.85, 12, 8), M.l30gold, g); kn.scale.set(1, 0.55, 1); kn.position.set(mx, FLOOR + 1 + (k * LT.h) / 5, mz); }
   const crown = mesh(X, new T.CylinderGeometry(1.1, 0.6, 1, 14), M.l30gold, g); crown.position.set(mx, top - 0.9, mz);
@@ -98,8 +106,9 @@ export function oilDisc(X, B, r0, r1, h, parent) {
 /** a flame: an outer and an inner cone, flickering; grows from 0 (k) */
 export function flameMesh(X, at, parent, size = 1) {
   const M = matsL(X), T = X.THREE, g = new T.Group(); g.position.set(...at); add(X, g, parent);
-  const o = new T.Mesh(new T.ConeGeometry(0.22 * size, 0.9 * size, 10), M.l30flame); o.position.y = 0.45 * size; g.add(o);
-  const i = new T.Mesh(new T.ConeGeometry(0.11 * size, 0.5 * size, 8), M.l30flameC); i.position.y = 0.27 * size; g.add(i);
+  const drop = (r, h) => new T.LatheGeometry([[0, 0], [0.55, 0.06], [0.95, 0.22], [1, 0.36], [0.78, 0.56], [0.42, 0.78], [0.14, 0.93], [0, 1]].map(([x, y]) => new T.Vector2(x * r, y * h)), 12);   // ── tzevet-10 ── (a flame's drop, not a cone)
+  const o = new T.Mesh(OR ? drop(0.24 * size, 0.95 * size) : new T.ConeGeometry(0.22 * size, 0.9 * size, 10), M.l30flame); o.position.y = OR ? 0 : 0.45 * size; g.add(o);
+  const i = new T.Mesh(OR ? drop(0.13 * size, 0.55 * size) : new T.ConeGeometry(0.11 * size, 0.5 * size, 8), M.l30flameC); i.position.y = OR ? 0.03 * size : 0.27 * size; g.add(i);
   g.userData = { k: 1, ph: at[0] * 1.7 + at[2] * 0.9 };
   g.userData.tick = (t) => { const f = 1 + 0.12 * Math.sin(t * 13 + g.userData.ph) + 0.07 * Math.sin(t * 29 + g.userData.ph * 2); const k = g.userData.k; g.scale.set(Math.max(1e-3, k), Math.max(1e-3, k * f), Math.max(1e-3, k)); g.visible = k > 0.01; };
   return g;
@@ -148,7 +157,8 @@ export function lightWorld(X, st) {
   if (!SL.g || SL.X !== X || !SL.g.parent) {
     SL.X = X; SL.g = new T.Group(); SL.g.name = 'h130-light-world'; X.props.root.add(SL.g); SL.key = ''; SL.flames = []; SL.dyn = null;
     SL.menorah = menorahMesh(X, SL.g);
-    SL.ladders = [0, 1, 2, 3].map((k) => ladderMesh(X, ladderOf(k), SL.g));
+    SL.lad = new T.Group(); SL.lad.name = 'h130-ladders'; SL.g.add(SL.lad);
+    SL.ladders = [0, 1, 2, 3].map((k) => ladderMesh(X, ladderOf(k), SL.lad));
     // the measures' bench and the seven cups on it, the great vat beside
     const ML = measuresLayout(); boxAt(X, M.l30stone, ML.bench[0], FLOOR + 0.45, ML.bench[2], 4.6, 0.9, 1.0, SL.g);
     SL.cups = ML.cups.map((c) => { const m = measureMesh(X, c.log, SL.g); m.position.set(...c.at); return m; });
@@ -158,8 +168,8 @@ export function lightWorld(X, st) {
     const WL = wicksLayout(), [tx, , tz] = WL.table;
     boxAt(X, M.l30wood, tx, WL.top - 0.05, tz, 2.6, 0.1, 1.4, SL.g);
     for (const [dx, dz] of [[-1.15, -0.55], [1.15, -0.55], [-1.15, 0.55], [1.15, 0.55]]) boxAt(X, M.l30woodD, tx + dx, FLOOR + 0.5, tz + dz, 0.12, 1.0, 0.12, SL.g);
-    const pile = boxAt(X, M.l30linenW, tx + 0.9, WL.top + 0.06, tz - 0.4, 0.6, 0.12, 0.4, SL.g); pile.rotation.y = 0.2;
-    const bk = mesh(X, new T.CylinderGeometry(0.3, 0.24, 0.2, 12, 1, true), M.l30woodD, SL.g); bk.position.set(WL.basket[0], WL.basket[1] + 0.1, WL.basket[2]);
+    if (OR) { const p = foldedPile(T, 0.62, 0.24, 0.42, M.l30linenW); p.position.set(tx + 0.9, WL.top, tz - 0.4); p.rotation.y = 0.2; SL.g.add(p); } else { const pile = boxAt(X, M.l30linenW, tx + 0.9, WL.top + 0.06, tz - 0.4, 0.6, 0.12, 0.4, SL.g); pile.rotation.y = 0.2; }
+    if (OR) { const b = wickerBasket(T, 0.3, 0.24); b.position.set(WL.basket[0], WL.top, WL.basket[2]); SL.g.add(b); } else { const bk = mesh(X, new T.CylinderGeometry(0.3, 0.24, 0.2, 12, 1, true), M.l30woodD, SL.g); bk.position.set(WL.basket[0], WL.basket[1] + 0.1, WL.basket[2]); }
     SL.dyn = new T.Group(); SL.g.add(SL.dyn);
   }
   lightSync(X, st);
@@ -168,6 +178,7 @@ export function lightWorld(X, st) {
 /** the save's light: st.light.lit { b0..b3: 1, clay: 1 } burn; st.marks light.jar: a broken jar and a stain where it fell */
 export function lightSync(X, st) {
   if (!SL.g || !st) return;
+  if (BEIT && SL.lad && !SL.lad.userData.held) { let act = false; try { act = X.acting && X.acting(); } catch (e) { /* */ } SL.lad.visible = !over(X, 'nashim') || !!act; }   // ── tzevet-5 ── (O7-W29: the four ladders stand while they are climbed: stage 5 and the water-drawing)
   const L = st.light || {}, lit = L.lit || {}, marks = (st.marks || []).filter((q) => q.f === 'light.jar' && q.at);
   const key = JSON.stringify([lit, marks.map((q) => q.at)]);
   if (key === SL.key) return; SL.key = key;

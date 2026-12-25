@@ -1,0 +1,246 @@
+{
+  "row": "b159:b164=avtinas1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:141-148 (בחירת תנועה: גרירה/הקשה/סיבוב, וכמה תנועות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (רק טקסט 'קליפה למעלה'; בציור הקליפה במרכז, לא למעלה; אין עלי ואין חומר בתלת־ממד)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:156,170-172 (הניקוד = כמות תנועות נכונות, אין מדד דיוק בתוך תנועה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסיום)" },
+        { "test_he": "אין זמן מת / הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:158,163 (החומר מתחלף לפי שעון קבוע של 25 שניות, לא לפי התקדמות; מי שסיים חומר מוקדם מחכה)" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h159/act-lishkot3.js:145-148 (צליל מיידי בקוד; אין מדידה: measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:141 (כל נגיעה בשלב grind נתפסת)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:145-148 (לכל תנועה רק צליל, ורטט בהלימה; בעולם ובמכתש אין ניצוץ/אבק לכל מכה; אותו צליל גם לתנועה שגויה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:176-178 (ציון רק בסוף; אין צעד מושלם בזמן המשחק, ולכן אין 'מושלם!' לצעד — כלל 64)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:153-154 (המכתש = עיגול דו־ממדי ונקודות צבעוניות); still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (שרף, קליפה, גביש)", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (נקודות כתומות וחומות בלבד); code:src/game/h159/act-lishkot3.js:132" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:139 (מכתש = גליל אפור 12 צלעות flatShading, בלי עלי); code:src/game/h159/world159.js:25 (צנצנת המלאי = גליל שקוף)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (העיגול ממלא את כל הגובה ועולה על ה-HUD; לא נראה מכתש)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הכוהן עומד מול הקיר, לא ליד המכתש); code:src/game/h157/kit157.js:21 (ambientDmut, אין dmutAct)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:143,146-148 (רמה 2 מוסיפה גביש/סיבוב — כלל חדש; רמה 3 רק מקצרת קטע ל-3.1 שניות)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:150,156 (אותו טקסט רמז ואותה קריאה בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (ברמה 3 החלפה כל 3.1 שניות — דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:145-148 (xpTick לסיבוב, ui לגרירה, thud להלימה)" },
+        { "test_he": "צליל להצלחה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:145-148 (אותו צליל לתנועה נכונה ושגויה; הצלחה נשמעת רק בסוף דרך drain)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick בציון זהב, בסוף)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:173 (אירוע slide בלי מטפל ב-on)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:149 (powder → chime)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:145-146 (צליל לכל 70 פיקסל גרירה, בלי הגבלת קצב)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (השתקה כללית במשחק, לא נבדק כאן)" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h159/plan159.js:175 (צנצנת המלאי מתמלאת בכל ביקור); code:src/game/h159/m-lishkot3.js:148 (הסדר משתנה לפי ביקור)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h159/plan159.js:175 (המלאי עולה ב-1 בכל מקרה, בלי קשר לאיכות; אין שיא אישי)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h159/world159.js:25 (צנצנת בעולם, אבל גליל פרימיטיבי)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המכתש הוא עיגול דו־ממדי עם נקודות; במכתש התלת־ממדי אין עלי והוא גליל אפור חשוף",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:139" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:153-154" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה עיגול אפור עם נקודות, לא מכתש, לא עלי ולא בשמים. אין תחושה ששוחקים משהו אמיתי.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h159/kit159.js:56 (stationAct: העבודה מצוירת על הקנבס הדו־ממדי של act3d)",
+      "fix_he": "מכתש אבן תלת־ממדי עם עלי שזז לפי האצבע, וחומרים תלת־ממדיים בתוכו (גושי שרף, שברי קליפה, גבישים) שנשחקים לאבקה. המצלמה מעל המכתש עצמו.",
+      "retest_he": "צילום אמצע משחק במחשב ובטלפון: רואים מכתש ועלי בנפח, ושלושה חומרים שונים במראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תנועה שגויה שקטה: אותו צליל כמו תנועה נכונה, אין סימן בעולם",
+      "dim": 2, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:170-173" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:145-149" }
+      ],
+      "child_impact_he": "ילד שמכה בשרף שומע את אותו 'בום' כמו במכה נכונה ולא מבין למה הפס כמעט לא עולה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h159/kit159.js:48 (אירוע בלי מטפל נבלע בשקט)",
+      "fix_he": "לאירוע slide: צליל החלקה, החומר קופץ ולא נשבר, ומילה קצרה 'לא כך — גרדו'. לתנועה נכונה: גרגרים מתפוררים על החפץ.",
+      "retest_he": "שלוש הלימות על שרף: נשמע צליל אחר ונראה סימן על המכתש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד מודד כמות תנועות ולא דיוק — מכניקת 'מעיכה'",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:156" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:167-174" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:145-148" }
+      ],
+      "child_impact_he": "ההצלחה באה מקשקוש מהיר בכל מקום במסך (כל 70 פיקסל = גרירה אחת). אין איכות תנועה ללמוד, רק מהירות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לכל תנועה איכות: גרירה ארוכה לאורך הדופן, הלימה במרכז ובקצב, סיבוב צמוד לשפה. מכה במקום הנכון שווה יותר.",
+      "retest_he": "קשקוש מהיר בלי כיוון לא מגיע לזהב; תנועה נכונה ומדויקת כן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החומר העליון מתחלף לפי שעון של 25 שניות, לא לפי ההתקדמות; יש פס זמן",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:143" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:158-163" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:159" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "מי שמהיר טוחן חומר שכבר אבקה ומבזבז תנועות; מי שאיטי לא יכול להשלים. זה לחץ זמן, בניגוד לכלל 32.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "החומר הבא עולה כשהקודם נטחן. אין שעון; האתגר הוא לזהות ולהחליף תנועה.",
+      "retest_he": "לסיים חומר מהר: החומר הבא עולה מיד; אין פס זמן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הדק היטב' איבד את הקצב: כל הלימה אחרי הקריאה נחשבת, החלון AV.WIN לא בשימוש",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:143" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:171" }
+      ],
+      "child_impact_he": "הרגע הכי יפה במשחקון (קריאה ותשובה בקצב) הוא בפועל 'הקש פעם אחת כשמופיע טקסט'.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הממונה אומר בקצב, והשחקן עונה בהלימות על הפעמות; הלימה בזמן = כפול וזהב, מחוץ לזמן = רגילה. בלי עונש.",
+      "retest_he": "הלימה מחוץ לפעמה לא מכפילה; הלימה בפעמה מכפילה ונשמעת בהד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם!' לצעד בזמן המשחק; כל הציונים נורים יחד בסוף",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:176-178" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "25 שניות בלי שום תגמול; בסוף שניים־שלושה 'מדויק!' באותו רגע. אין דופמין לצעד (כלל 64).",
+      "systemic": false, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:75",
+      "fix_he": "ציון זהב כשכל חומר מגיע לאבקה מלאה, ברגע הזה: הבזק על המכתש, ענן קטן, 'מושלם!'.",
+      "retest_he": "חומר ראשון מגיע לאבקה: באותו רגע ארבע התגובות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא רואים איזה חומר 'למעלה': הקליפה מצוירת במרכז והשרף בשפה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:154" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הכלל 'מה שלמעלה קובע' נלמד רק מהטקסט; התמונה לא מראה שכבה עליונה.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "החומר העליון גדול ומואר בראש הערימה, והאחרים מתחתיו; כשהוא מתחלף — הוא נשפך למעלה בתנועה.",
+      "retest_he": "צילום בלי טקסט: ילד יודע איזה חומר עליון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד מול הקיר, לא ליד המכתש, בלי אנימציית שחיקה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:139" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:21" }
+      ],
+      "child_impact_he": "דמות שעומדת בצד ולא עובדת (כללים 5, 62).",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh בלי פעולת עבודה)",
+      "fix_he": "הכוהן מחזיק עלי ושוחק במכתש בקצב השחקן, או יורד מהפריים.",
+      "retest_he": "צילום אמצע משחק: הכוהן ליד המכתש בתנוחת שחיקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 רק מהירה יותר; העזרה זהה בכל הרמות",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:143-148" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:150" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "רמה 3 מרגישה כמו רמה 2 מהירה; הטקסט ממשיך להגיד מה לעשות גם למי שכבר יודע.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 3: כלל חדש (למשל שני חומרים מעורבבים, או הממונה משנה קצב); הטקסט נעלם ברמה 3 ונשאר רק הסימן בחומר.",
+      "retest_he": "צילומי רמות 2 ו-3 שונים במראה ובכלל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המלאי עולה ב-1 בכל ביקור בלי קשר לאיכות; הצנצנת גליל שקוף",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/plan159.js:175" },
+        { "type": "code", "ref": "src/game/h159/world159.js:25" }
+      ],
+      "child_impact_he": "אין סיבה לעשות טוב יותר בפעם הבאה: אבקה גסה ואבקה מושלמת ממלאות אותו דבר.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "המלאי עולה לפי כמות האבקה (out.ketoret), ושיא אישי של אבקה דקה; צנצנת חרס אמיתית שמתמלאת.",
+      "retest_he": "שני ביקורים, אחד חלש ואחד מושלם: הצנצנת עולה בשיעור שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילי התנועה לא מוגבלים בקצב ואין צליל טעות",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:145-146" }
+      ],
+      "child_impact_he": "גרירה מהירה מייצרת רצף צפוף של אותו צליל.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "הגבלת קצב לצליל, צליל שחיקה רציף שמשתנה מגס לדק לפי האבקה (כפי שהאיפיון מתאר).",
+      "retest_he": "גרירה מהירה 3 שניות: צליל אחד מתמשך, לא מטח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: שלושה חומרים ושלוש תנועות שונות, וקריאה ותשובה של 'הדק היטב'. רמה 2 באמת מוסיפה תנועה חדשה (סיבוב).",
+    "worst": "החפץ הפעיל הוא עיגול שטוח עם נקודות, ותנועה שגויה נשמעת בדיוק כמו נכונה. הניקוד הוא כמות קשקוש בתוך שעון קבוע.",
+    "prototype": "כל שולחן העבודה: עיגול דו־ממדי, נקודות, פסי התקדמות, מכתש גליל אפור בלי עלי, צנצנת גליל שקוף, כוהן שעומד מול הקיר.",
+    "needs_live": ["תחושת השחיקה בגרירה ובהלימה", "האם קשקוש מהיר מספיק לזהב", "קצב ההחלפה ברמה 3 (3.1 שניות)", "עוצמה וצפיפות הצלילים", "האם ילד ירצה שוב", "רמות 2 ו-3 לא צולמו"]
+  },
+  "sources_flags": [
+    { "claim_he": "שרף, קליפה וגביש שמתנהגים שונה תחת העלי — המחשה בלי מקור, ובמשחק אין סימון 'המחשה'", "rule_or_source": "כלל 37: 'כל טענה עם מקור… מה שאין לו מקור מסומן \"המחשה\"'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "רעיון טוב (שלוש תנועות לשלושה חומרים וקריאה ותשובה), אבל הביצוע אבטיפוס: מכתש דו־ממדי עם נקודות, אין עלי ואין חומרים בנפח, והכוהן לא עובד. הניקוד הוא כמות תנועות בתוך שעון של 25 שניות, טעות שקטה, ואין 'מושלם!' עד הסוף. לא מאושר."
+}

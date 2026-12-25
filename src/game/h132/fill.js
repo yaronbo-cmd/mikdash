@@ -8,6 +8,8 @@
  * The rules: fill-model.js (pure). Its things: fill3d.js. Every place: BOOK.s09 (block, zone, gauge, ramp, sleds, oxen, stand.w2, cam.w2).
  *   FILL_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
+import { mesi } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS, LOSS } from './model.js';
 import { FILL, ZONES, zoneAt, gauges, band, fresh, load, save, canTake, take, tick, result, advise, onRamp, screenOf } from './fill-model.js';
@@ -123,6 +125,9 @@ export const FILL_ACT = {
     un.forEach((w, j) => place(w, UN0[j][0], UN0[j][1], R.head[0], R.head[1] - 6, 'hold'));
     // ── the oxen and their drivers: idle beside the ramp's foot; bringing a sled along the road from the east
     const road = { t: -1, q: null };
+    const pole7 = MNOF ? new X.THREE.Mesh(X.props.geo.box, X.props.M.y9woodD) : null; if (pole7) { pole7.visible = false; pole7.castShadow = true; root.add(pole7); }
+    // two men push each sled up the ramp, their hands on its tail
+    const M7 = mesi(X, [[-0.8, -FD.SLED[2] / 2 * FD.SLED_K - 0.75], [0.8, -FD.SLED[2] / 2 * FD.SLED_K - 0.75]], { get: () => { for (const s of sleds.values()) if (s.st === 'ramp' && s.want && Math.hypot(s.want.x - s.pos.x, s.want.z - s.pos.z) > 0.15) return s.g; return null; }, y: (x, z) => (z < R.foot[1] ? S9.floor : rampY(z)) });
     const OXW = [OX.to[0] + 4.5, OX.to[1]];
     function oxIdle() { ox.set(OXW[0], OXW[1], -Math.PI / 2, 0); }
     oxIdle();
@@ -135,10 +140,11 @@ export const FILL_ACT = {
       if (road.t >= 0) {
         road.t += dt; const u = Math.min(1, road.t / FK.OX_WALK), x0 = OX.from[0] + (OX.to[0] - OX.from[0]) * FK.ROAD0, x = x0 + (OX.to[0] + 4.5 - x0) * ease(u);   // (from the road's half that the work's view holds)
         ox.set(x, OXW[1], -Math.PI / 2, u < 1 ? 1 : 0);
-        const s = sleds.get(road.q.i); if (s) { s.pos.x = x + 4.2; s.pos.z = OX.to[1]; s.pos.y = S9.floor; s.ang = 0; s.yaw = Math.PI / 2; }
+        const s = sleds.get(road.q.i); if (s) { s.pos.x = x + 4.2; s.pos.z = OX.to[1]; s.pos.y = S9.floor; s.ang = 0; s.yaw = MNOF ? -Math.PI / 2 : Math.PI / 2; }
         if (u >= 1) { if (s) s.st = 'ramp'; road.t = -1; road.q = null; V.knock(0.7); }
       } else oxIdle();
       ox.update(dt);
+      if (pole7) { const s = road.t >= 0 && sleds.get(road.q.i); pole7.visible = !!s; if (s) { const x0 = ox.P.x - 1.6, y0 = S9.floor + 2.05, x1 = s.pos.x - FD.SLED[2] / 2 * FD.SLED_K - 0.2, y1 = S9.floor + 0.5, l = Math.hypot(x1 - x0, y1 - y0); pole7.position.set((x0 + x1) / 2, (y0 + y1) / 2, OX.to[1]); pole7.scale.set(l, 0.16, 0.16); pole7.rotation.z = Math.atan2(y1 - y0, x1 - x0); } }   // ── tzevet-10 ── (K1-80: the pole from the yoke to the sled)
       // the drivers walk beside the pair, their goads in hand
       drv.forEach((w, j) => place(w, ox.P.x + (j ? 2.4 : -0.6), ox.P.z + 2.5, ox.P.x - 6, ox.P.z, 'hold', { v: 14 }));   // (2.5 south of the pair: the figure gate's grid (scratch gate.json) has that line whole at u 0 and u 0.3 at 960x600 and 1600x900 for the whole road; north of the pair the lifted view cut them)
     }
@@ -346,7 +352,7 @@ export const FILL_ACT = {
       wants(p) { if (!p) return true; return !!pick(p); },
       holds() { return A.fl != null; },
       end() {
-        FG.detach(); V.stop(); X.hand(null); lens(fov0);
+        FG.detach(); M7.stop(); V.stop(); X.hand(null); lens(fov0);
         if (!A.done) { gang.clear(); ox.clear(); }
         X.props.remove(root); fillHold(false);
       },

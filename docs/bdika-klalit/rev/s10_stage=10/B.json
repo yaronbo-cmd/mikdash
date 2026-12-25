@@ -1,0 +1,451 @@
+{
+ "row": "s10:stage=10",
+ "reviewer": "B",
+ "itemType": "skill",
+ "scores": {
+  "5": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "גלגלת מזיזה זום (בהליכה בשלב)",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום בתוך עבודה",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:390 (יש קוד, אין צילום בתוך עבודה)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן (בהליכה)",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h109/director.js:338 (התפריט נחסם בהליכה רק כש-PK.look.walk, ולשלב 10 אין look)"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false"
+    },
+    {
+     "test_he": "כל פעולה בעכבר צפויה (בעבודת הציפורן)",
+     "result": "fail",
+     "evidence": "code:src/game/h133/nail.js:110 (לחיצה מימין ל-60% מהמסך על האבן היא סיבוב ולא בדיקה); still:pc/07-stage-20s.jpg"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/02-ready.jpg (הליכה בגרירת ג'ויסטיק וירטואלי 'גררו כאן כדי ללכת' בעכבר)"
+    },
+    {
+     "test_he": "ממשק לא נשבר / אין גלישה",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.dom.overflow=[]"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בגלגלת/צביטה וחזרה בלי לאבד מצב (בהליכה)",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false"
+    },
+    {
+     "test_he": "זום החוצה בתוך עבודה",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:390-397 (אין בדיקת שליטה בתוך עבודה בשורה הזו)"
+    },
+    {
+     "test_he": "מצב נשמר אחרי ניסיון שליטה",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.stateLost=false"
+    },
+    {
+     "test_he": "החפץ הפעיל לפחות 30% מהרוחב (אבן גדולה)",
+     "result": "fail",
+     "evidence": "still:pc/07-stage-20s.jpg (האבן כ-350 מ-1600 פיקסלים, כ-22%)"
+    },
+    {
+     "test_he": "פתיחה מראה איפה אני",
+     "result": "pass",
+     "evidence": "still:pc/01-open.jpg (המזבח מלמעלה)"
+    },
+    {
+     "test_he": "אחרי ready המטרה בפריים",
+     "result": "fail",
+     "evidence": "still:pc/02-ready.jpg (מבט מלמעלה על הכהן ועל רצפה; המזבח והכבש לא בפריים)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "unknown",
+     "evidence": "guess (דורש בדיקה חיה)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "code:src/game/h133/pack.js:177 (סוף השלב: shot רחב וזיקוקים); אין צילומי סוף"
+    }
+   ]
+  },
+  "10": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h133/nail.js:157 (סימון שגוי עולה 0 נקודות); code:src/game/h133/nail-model.js:107-108 (חלון 'כמעט' ±0.10 בלי תזמון); code:src/game/h133/nail-model.js:125 (כוכבים רק לפי q)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "still:pc/07-stage-20s.jpg (האבן על עריסה; אין דמויות לבדוק)"
+    },
+    {
+     "test_he": "התנגשויות לפי הצורה (רצפה וקירות הכבש)",
+     "result": "pass",
+     "evidence": "code:src/game/h133/world.js:180-205 (floorAt, wallsAt לפי מה שנבנה)"
+    },
+    {
+     "test_he": "קלט לא מתנגש בין שתי פעולות",
+     "result": "fail",
+     "evidence": "code:src/game/h133/nail.js:110 + still:pc/07-stage-20s.jpg (הקצה הימני של קו הבדיקה נמצא באזור הסיבוב)"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "unknown",
+     "evidence": "guess (דורש בדיקה חיה)"
+    }
+   ]
+  },
+  "12": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי בעולם",
+     "result": "fail",
+     "evidence": "still:pc/07-stage-20s.jpg..10-stage-90s.jpg; measure:profiles.pc.stills[6].cam.pos=[-13917.87,10.5,2210.97] (הציפורן בבית כרם: מישור חום ריק, בלי המזבח מאחור ובלי צוותים)"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה אחרי טעינה",
+     "result": "pass",
+     "evidence": "code:src/game/h133/world.js:89-127 (sync מצייר מהשמירה); code:src/game/h133/nail.js:44 (keep שומר גם את האבן שביד)"
+    },
+    {
+     "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h133/world.js:98 (פיגומי הצוותים וערמות המילוי יורדים כשהמלבן נבנה); :113 (פיגום הכבש יורד כשהכבש נבנה); :123 (סל המלח יורד אחרי העלייה); code:src/game/h133/pack.js:178 (קבוצת העלייה מוסרת)"
+    },
+    {
+     "test_he": "כלל 69 נראה בצילום הסיום",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.play.ended=false (אין צילומי סוף לשורת שלב שלם)"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "unknown",
+     "evidence": "measure:edge.skipped='a whole-stage row'; code:src/game/h133/nail.js:44"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h133/acts.js:19 (חותם האלוף פעם אחת, st.champion); code:src/game/h133/pack.js:172-174 (העלייה פעם אחת, st.finale)"
+    },
+    {
+     "test_he": "אין הבהוב או מסך ריק במעבר",
+     "result": "unknown",
+     "evidence": "guess (דורש וידאו)"
+    }
+   ]
+  },
+  "16": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone אותו דבר"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות",
+     "result": "unknown",
+     "evidence": "measure:edge.skipped"
+    },
+    {
+     "test_he": "רענון באמצע לא שובר",
+     "result": "unknown",
+     "evidence": "measure:edge.skipped; code:src/game/h133/nail.js:44 (שמירה בכל שינוי)"
+    },
+    {
+     "test_he": "כניסה חוזרת לא נותנת תגמול כפול",
+     "result": "unknown",
+     "evidence": "measure:exploit.skipped"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "code:src/game/h133/pack.js:66 (העלייה נכנסת לטייס אוטומטי אחרי 8 שניות בלי אגודל); :35 (מלח מוותר אחרי 9 שניות)"
+    },
+    {
+     "test_he": "כרטיס התוצאה לא נעלם לבד",
+     "result": "fail",
+     "evidence": "code:src/game/h133/pack.js:121 (נסגר אחרי 20 שניות בלי בחירה)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "בהליכה בשלב אין זום החוצה ואין מבט סביב: לא בגלגלת, לא בכפתור ימני, לא בצביטה",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:390 (הגלגלת רק בתוך עבודה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/pack.js:136 (לחבילה אין look, אז אין מבט בהליכה)"
+    }
+   ],
+   "child_impact_he": "ילד בן 12 מגלגל את העכבר כדי לראות את המזבח שהוא בונה, ושום דבר לא זז. הוא תקוע במבט מלמעלה על רצפה וכהן.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/main.js:434-439 (twinCam מכבה את הזום של המצלמה בהליכה); src/game/twin.js:410",
+   "fix_he": "גלגלת וכפתור ימני גם בהליכה, דרך שכבת המצלמה האחת, בכל שלב.",
+   "retest_he": "גלגלת 5 צעדים בהליכה בשלב 10: המצלמה מתרחקת ורואים את המזבח; חזרה בגלגלת למקום.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מקלדת בכלל, וההליכה במחשב היא גרירת ג'ויסטיק בעכבר",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg ('גררו כאן כדי ללכת')"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לוחץ W או חצים והכהן לא זז. זה מרגיש כמו אפליקציית טלפון מוגדלת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/twin.js (אין keydown לתנועה)",
+   "fix_he": "WASD וחצים להליכה, Esc לחזרה, רווח לפעולה.",
+   "retest_he": "בהליכה: W מזיז את הכהן קדימה, A/D מסובבים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לחיצה ימנית בהליכה פותחת את תפריט הדפדפן",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:338 (preventDefault רק בעבודה או כש-PK.look.walk)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/pack.js:136 (אין look בחבילה)"
+    }
+   ],
+   "child_impact_he": "הילד מנסה להסתובב עם כפתור ימני כמו בכל משחק, וקופץ תפריט 'שמור בשם / בדוק'.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:338",
+   "fix_he": "לחסום תפריט הקשר על הקנבס בכל המצבים, ולתת לכפתור ימני מבט סביב גם בהליכה.",
+   "retest_he": "לחיצה ימנית בהליכה: אין תפריט, המצלמה מסתובבת.",
+   "needs_live": true
+  },
+  {
+   "title_he": "הציפורן: אפשר לקבל 2 כוכבים בלי לקרוא את הניצוץ, בעצירות סתמיות לאורך הקצה",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail.js:157 (סימון שגוי: X.loss(0) - אין עונש)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail-model.js:108 (סימון 'טוב' בטווח 0.10 בלי תזמון)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail-model.js:125 (הכוכבים לפי q בלבד; wrong משפיע רק על 'מושלם')"
+    }
+   ],
+   "child_impact_he": "ילד חכם מגלה שעוצרים כל חמישית מהקצה ותמיד 'פוגעים'. ברמה 1: 100 מ-140 נקודות, 2 כוכבים, בלי לבדוק כלום. המיומנות מתרוקנת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "סימון שגוי עולה נקודות ונספר בכוכבים, או מגבלה של סימון אחד לכל קצה, וחלון 'טוב' רק סמוך לרגע השבירה.",
+   "retest_he": "בוט שעוצר כל 0.2 לאורך כל קצה: לא יותר מכוכב אחד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הציפורן במחשב: הקצה הימני של קו הבדיקה נופל באזור 'סובב את האבן'",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail.js:110 (x > 60% מהמסך ועל האבן = סיבוב)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail.js:232 (wants)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-stage-20s.jpg (האבן בין x≈650 ל-1000; הסף 960)"
+    }
+   ],
+   "child_impact_he": "ילד שמתחיל את הבדיקה מימין לשמאל (כיוון הקריאה בעברית) מושך ושום ניצוץ לא רץ; האבן אולי מסתובבת במקום. הוא לא מבין למה.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "במחשב: סיבוב בכפתור ימני או במקש, ובמגע: אזור הסיבוב רק מחוץ לקו הקצה.",
+   "retest_he": "גרירה מהקצה הימני של הקו שמאלה במחשב: הניצוץ רץ.",
+   "needs_live": true
+  },
+  {
+   "title_he": "הציפורן מתרחשת במישור חום ריק, מנותקת מהמזבח ומהצוותים",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-stage-20s.jpg, pc/10-stage-90s.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.stills[6].cam.pos=[-13917.87,10.5,2210.97]"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail.js:31 (העבודה קופצת לבית כרם)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h131/world.js:201 goPit"
+    }
+   ],
+   "child_impact_he": "הילד בא לבנות מזבח ומוצא את עצמו בשדה חום עם קופסה ובור. אין בניין מאחור, אין אנשים. זה נראה כמו מסך נפרד.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h131/world.js:201",
+   "fix_he": "להעמיד ליד הבור את המחצבה, צוותים חוצבים, ובאופק את הר הבית; או להעביר את הבדיקה לרגלי הכבש.",
+   "retest_he": "צילום ready של nail1: רואים צוותים עובדים ואופק מזוהה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "האבן שבודקים היא תיבה מלבנית חלקה, לא אבן שדה",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h133/nail.js:54 (box עם y10field)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h133/world.js:28 (ההערה: אבן שדה שלמה, לא חצובה)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-stage-20s.jpg"
+    }
+   ],
+   "child_impact_he": "כל המשחקון הוא לחפש פגם בקצה של אבן, והאבן היא קופסה ורודה מושלמת. אין מה לחפש בעין.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h131/world.js (box)",
+   "fix_he": "מודל אבן שדה עם קצוות לא אחידים ומרקם, והפגם כחריץ בגאומטריה.",
+   "retest_he": "צילום nail1 במחשב: אבן עם נפח, מרקם וחריץ נראה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה: מעל מיליון משולשים בטלפון בהליכה",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[ready]: calls=197, triangles=1098234"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[ready]: calls=352, triangles=2192888"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[play-mid]: triangles=653552, pixelRatio=2"
+    }
+   ],
+   "child_impact_he": "בטלפון אנדרואיד זול ייתכן גמגום בהליכה בשלב.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/main.js:64-65 (איכות לפי user agent)",
+   "fix_he": "LOD לעולם ולדמויות, והורדת pixelRatio בעבודה בטלפון.",
+   "retest_he": "מדידת FPS בטלפון אמיתי בהליכה ובציפורן.",
+   "needs_live": true
+  },
+  {
+   "title_he": "כרטיס סוף השלב נסגר לבד אחרי 20 שניות",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h133/pack.js:121"
+    }
+   ],
+   "child_impact_he": "ילד שקורא לאט את רשימת הפגמים מאבד את הכרטיס ואת כפתור 'שוב, לשיפור'.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להשאיר את הכרטיס עד בחירה.",
+   "retest_he": "להמתין 30 שניות על הכרטיס: עדיין פתוח.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "מה שנבנה נשמר ומצויר מהשמירה, והפיגומים יורדים כשהעבודה נגמרת (world.js:98, 113, 123). העבודה שביד נשמרת גם באמצע.",
+  "worst": "במחשב אין זום, אין מבט סביב ואין מקלדת בהליכה, ולחיצה ימנית פותחת תפריט דפדפן.",
+  "prototype": "הציפורן: תיבה ורודה במישור חום ריק, ואפשר לנצח בעצירות סתמיות.",
+  "needs_live": [
+   "האם לחיצה ימנית בהליכה פותחת תפריט",
+   "זום וכפתור ימני בתוך כל אחת מארבע העבודות",
+   "גרירה במחשב מהקצה הימני של האבן בציפורן",
+   "FPS בטלפון אמיתי בהליכה (1.1 מיליון משולשים)",
+   "צילומי סוף השלב: פיגומים וכלים ירדו",
+   "רענון באמצע עבודה וכניסה חוזרת",
+   "משקל וקצב בעלייה עם המלח"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "במחשב השלב לא נשלט כמו משחק: בהליכה אין זום, אין מבט ואין מקלדת. בציפורן יש עקיפה (עצירות סתמיות בלי עונש) ואזור סיבוב שמתנגש בקו הבדיקה, והיא מתרחשת במישור ריק. השמירה והורדת הפיגומים כתובות נכון בקוד, אבל לא נראו בצילום."
+}

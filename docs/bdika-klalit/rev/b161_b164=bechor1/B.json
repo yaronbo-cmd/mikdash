@@ -1,0 +1,193 @@
+{
+  "row": "b161:b164=bechor1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:140 (נגיעה בצד מזרח של המזבח נבלעת בלי שום תגובה); code:src/game/h160/kit160.js:30 (hitBtn לא בודק איזה כפתור עכבר: גם קליק ימני עונה)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה לתחנה, wheel-out distRatio=1); בתוך המשחקון יש מסלול בקוד code:src/game/h109/director.js:390 אבל לא נמדד" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:153 (שכבת הקנבס h109-ui חוסמת את מבט הכפתור הימני, director.js:347); act3d.js:155 רק מונע את התפריט" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd moved=0 reacted=false; code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל); אין מקש לשתי הבחירות" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שני כפתורים עגולים בפינות התחתונות, פריסת טלפון); code:src/game/h139/act3d.js:62-63" },
+        { "test_he": "הממשק לא נשבר בגודל חלון", "result": "fail", "evidence": "still:pc/08-hit.jpg (פס הרמז מכסה את התווית 'צפון', הטקסט הקופץ יושב על ראש המזבח, פס החוק מכסה את 'עד כאן בנוי המשחק')" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390,354,368 (גלגלת → מבט על, Esc/כפתור חזרה); הבדיקה של הרובוט רצה במצב הליכה ולא בתוך המשחקון: measure:profiles.pc.controls.stateBefore=walk|bechor1|null" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי חיתוך", "result": "unknown", "evidence": "guess: לא צולם זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/08-hit.jpg (המזבח הוא ריבוע שקוף 220px, כ-14% מהרוחב, ולא המזבח בעולם); code:src/game/h161/act-cards5.js:127" },
+        { "test_he": "המצלמה עוברת אל היסוד בשלב הדם", "result": "fail", "evidence": "code:src/game/h139/act3d.js:161 (def.cam נקרא פעם אחת בלבד ב-begin) מול code:src/game/h161/act-cards5.js:136 (cam לפי שלב: gate/yesod); measure:stills pc/07 ו-pc/08 באותה מצלמה pos=[8,20,8]" },
+        { "test_he": "הכוהן לא מסתיר ונראה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:137 (כוהן Meshy ב-yesodSE); still:pc/08-hit.jpg (לא נראה בפריים, במקומו אימוג'י 🧍 על הקנבס)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161 (זווית קבועה לכל המשחקון)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1095 pullBack קיים; סוף המשחקון לא צולם (play.timedOut=true, ended=false)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:105-110,117-124 (בחירה בין שתיים, טעות לא עוצרת: לוחצים על שני הכפתורים עד שעובר); code:src/game/h161/act-cards5.js:147,158 (בכור והכהנים באותה פינה ימנית, מעשר והבעלים בשמאלית)" },
+        { "test_he": "בכל צעד יש החלטה אמיתית", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:102 (ברמה 1 at='w': שלב הדם הוא לחיצה אחת בלי בחירה)" },
+        { "test_he": "אזור הפגיעה תואם את הציור", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:128 (se רק כש-dx>s/3) מול :153 (הקטע החשוף מצויר מ-0.7 מהצלע): לחיצה על הקטע החשוף בדרום מתקבלת כיסוד" },
+        { "test_he": "התנגשויות, ריחוף, משקל", "result": "na", "evidence": "code:src/game/h161/act-cards5.js:130-160 (אין פיזיקה: כרטיס החלטות)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שער ניקנור והעולם סביב) אבל still:pc/08-hit.jpg: שלב היסוד מתרחש על שרטוט דו־ממדי, המזבח האמיתי לא בפריים" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "תחנת משמרת: לא נבנה דבר" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183-188 (end מסיר את A.G: הכוהן והטלה, והקנבס); אין כלים או פיגומים במשחקון; סוף לא צולם" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:46 (midSave רק ב-snapAt) ו-BECHOR_ACT בלי snapAt: code:src/game/h161/act-cards5.js:130" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h161/plan161.js:176-179 (st.stars מצטבר בכל משחק חוזר) + director.js:1026 (בונוס 50/100/200 בכל סיום)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess: רק פריים לכל צילום" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone אותו דבר" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; code:src/game/h161/m-cards5.js:106,114,117 (כל פעולה מחוץ לשלב מחזירה null)" },
+        { "test_he": "רענון באמצע לא שובר", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:130 (אין snapAt): הכרטיס מתחיל מההתחלה; לא נבדק בפועל" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "fail", "evidence": "code:src/game/h161/plan161.js:176-179" }
+      ]
+    },
+    "load": {
+      "score": null,
+      "na_reason_he": "עומס סטטי: אינדיקציה בלבד, דורש מכשיר אמיתי",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ו-500 אלף משולשים בנייד", "result": "fail", "evidence": "measure:profiles.phone.load[1] calls=408 triangles=1171046; profiles.pc.load[1] calls=752 triangles=2271800" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המזבח והכוהן בשלב היסוד הם ציור שטוח על הקנבס",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:151-155" }, { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:126,147" } ],
+      "child_impact_he": "הילד לוחץ על ריבוע שקוף עם פסים ואימוג'י של איש. זה לא המזבח שבעולם. גם הכרטיס הוא שני אימוג'ים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:18 (panel)",
+      "fix_he": "להציג את המזבח האמיתי בעולם ואת הכוהן שהולך אליו. הלחיצה על הצד היא קרן אור על היסוד בעולם.",
+      "retest_he": "צילום שלב הדם: המזבח בעולם בפריים והכוהן ליד היסוד.", "needs_live": false
+    },
+    {
+      "title_he": "המצלמה לא עוברת אל המזבח בשלב הדם",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:161" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:136" }, { "type": "measure", "ref": "stills pc/07-play-early cam.pos=[8,20,8] ו-pc/08-hit cam.pos=[8,20,8]" } ],
+      "child_impact_he": "הילד מתבקש לבחור צד של המזבח, אבל רואה קיר וכבש בשער. המזבח לא על המסך.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:161",
+      "fix_he": "ב-kit160 לקרוא שוב ל-cam כשהשלב מתחלף ולעשות X.shot חלק אל היסוד.",
+      "retest_he": "אחרי זיהוי נכון: מיקום המצלמה משתנה ל-yesod והמזבח בפריים.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב, בהליכה אל התחנה: אין זום, אין מבט, המקשים לא זזים",
+      "dim": 5, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" }, { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }, { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd moved=0 reacted=false" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "ילד בן 12 מנסה חיצים, WASD וגלגלת כדי להגיע לתחנה. שום דבר לא זז. רק גרירה בעיגול בפינה.",
+      "systemic": true, "layer": "input", "shared_code": "src/main.js:434-439, twin.js:11 (shared.md §2)",
+      "fix_he": "גלגלת לזום ו-WASD/חיצים להליכה גם כש-twin פעיל במחשב.",
+      "retest_he": "בדיקת השליטה במחשב במצב הליכה: zoomOutWorks=true ו-moved>0 במקשים.", "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון כפתור ימני לא מסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:153" }, { "type": "code", "ref": "src/game/h109/director.js:347" } ],
+      "child_impact_he": "גרירה בכפתור ימני לא עושה כלום. אי אפשר להציץ על העולם מסביב.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:347",
+      "fix_he": "קנבס המשחקון יעביר גרירה ימנית וגרירה שלא נתפסה אל המבט של הבמאי.",
+      "retest_he": "בדיקת right-drag בתוך המשחקון: lookAround=true.", "needs_live": false
+    },
+    {
+      "title_he": "התשובה נגזרת מהצד: לבכור לוחצים ימינה שלוש פעמים",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:147" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:156" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:158" } ],
+      "child_impact_he": "בכור ימין, הכהנים ימין. מעשר שמאל, הבעלים שמאל. אחרי פעם אחת השאלה 'מי אוכל' לא בודקת כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לסדר את התשובות בשלב 'מי אוכל' בלי קשר לצד של הזיהוי, ולהחליף צדדים בין ביקורים.",
+      "retest_he": "קריאת הקוד: אין התאמה קבועה בין הצד של הזיהוי לצד של האוכל.", "needs_live": false
+    },
+    {
+      "title_he": "אפשר לעבור בניחוש, וברמה 1 שלב הדם בלי בחירה",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js:105-110" }, { "type": "code", "ref": "src/game/h161/m-cards5.js:102" } ],
+      "child_impact_he": "לוחצים על שני הכפתורים עד שעובר. הכרטיס תמיד נגמר. ברמה 1 הכוהן כבר עומד במערב, ולוחצים פעם אחת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טעות בזיהוי תחזיר את הבהמה לעיון עם הסימן מודגש. ברמה 1 להתחיל בקרן דרומית מזרחית עם צל יעד.",
+      "retest_he": "ברמה 1 שלב הדם דורש לפחות בחירת צד אחת.", "needs_live": false
+    },
+    {
+      "title_he": "הקטע החשוף בדרום מתקבל כיסוד, ולחיצה במזרח נבלעת",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:128" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:153" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:140" } ],
+      "child_impact_he": "לוחץ על החלק השחור של הדרום ומקבל 'נכון'. לוחץ במזרח ואין שום תגובה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "אזור הפגיעה לפי הציור, ותגובה גלויה לכל לחיצה על צד.",
+      "retest_he": "לחיצה על הקטע החשוף נותנת 'אין כאן יסוד'.", "needs_live": false
+    },
+    {
+      "title_he": "כל כפתור עכבר עונה, ואין מקשים לשתי הבחירות",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/kit160.js:30" }, { "type": "code", "ref": "src/game/h139/act3d.js:62-63" } ],
+      "child_impact_he": "קליק ימני בטעות על כפתור הוא תשובה. במחשב אין מקש 1/2 או חיצים לבחירה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:30",
+      "fix_he": "רק כפתור שמאלי לוחץ. מקשים לשני הכפתורים.",
+      "retest_he": "קליק ימני על כפתור לא משנה שלב.", "needs_live": false
+    },
+    {
+      "title_he": "התקדמות באמצע הכרטיס לא נשמרת",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/kit160.js:46" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:130" } ],
+      "child_impact_he": "רענון באמצע מחזיר להתחלה של הכרטיס. הכרטיס קצר, אז הנזק קטן.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h160/kit160.js:46",
+      "fix_he": "להוסיף snapAt: ['wall','feast','next'].",
+      "retest_he": "רענון בשלב 'מי אוכל' חוזר לאותו שלב.", "needs_live": false
+    },
+    {
+      "title_he": "משחק חוזר נותן כוכבים ובונוס שוב ושוב",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/plan161.js:176-179" }, { "type": "code", "ref": "src/game/h109/director.js:1026" } ],
+      "child_impact_he": "כרטיס של שלוש לחיצות ברמה 1 נותן כוכבים ובונוס בכל פעם. אפשר לצבור בלי ללמוד.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h161/plan161.js:178",
+      "fix_he": "כוכבים רק על שיפור מול השיא באותה רמה.",
+      "retest_he": "משחק שני זהה לא מעלה את st.stars.", "needs_live": false
+    },
+    {
+      "title_he": "עומס ציור גבוה מהתקציב בנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.load[1].calls=408 triangles=1171046" }, { "type": "measure", "ref": "profiles.pc.load[1].calls=752 triangles=2271800" } ],
+      "child_impact_he": "ייתכן גמגום בטלפון זול. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי לפני שינוי.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי.", "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין שגיאות קונסול, והמודל טהור ופשוט: כל פעולה מחוץ לשלב שלה מחזירה null.",
+    "worst": "השלב המרכזי, היסוד, הוא שרטוט שטוח והמצלמה לא עוברת אל המזבח. וכל הכרטיס נפתר בניחוש ולפי צד.",
+    "prototype": "הכרטיס עם אימוג'ים, המזבח כריבוע שקוף, הכוהן כאימוג'י 🧍, וכפתורי פינה של טלפון במחשב.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: מבט על וחזרה לעבודה",
+      "מסך הסוף, משיכה לאחור והמסך המלא",
+      "רמות 2 ו-3 (לא צולמו בגלל תקציב זמן)",
+      "הקשות מהירות ורענון באמצע (לא נבדקו)",
+      "FPS בנייד עם 1.17 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מצייר יסוד לאורך 70% מהדרום ומקבל כל לחיצה בדרום, ובמזרח אין יסוד כלל.",
+      "rule_or_source": "מידות ג, א: \"היסוד מהלך על פני כל הצפון וכל המערב, ואוכל בדרום אמה אחת ובמזרח אמה אחת\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס החלטות של 3 עד 6 לחיצות, עם שרטוט שטוח במקום המזבח ומצלמה שלא זזה אליו. במחשב אין זום, מבט ומקשים בהליכה, ובמשחקון אין מבט בכפתור ימני. אפשר לעבור בניחוש ולפי צד הכפתור."
+}

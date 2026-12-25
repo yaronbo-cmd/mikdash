@@ -1,0 +1,257 @@
+{
+  "row": "s10:stage=10",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h133/nail-model.js:83 (מהירות גרירה 150–450 ועצירה במקום הפגם); code:src/game/h133/malben-model.js:13 (משיכה עם איחור 0.5 שנ' ובלימה עצמית); code:src/game/h133/kevesh-model.js:5 (משיכה, שחרור, בלם, מהירות בהושבה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg עד pc/10-stage-90s.jpg — 70 שניות של קופסה ורודה ויד, בלי שורת הוראה; code:src/game/h133/nail.js:227 X.line('', 0)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h133/nail-model.js:105 (40 מדויק בזמן, 20 קרוב); code:src/game/h133/model.js:76 starsOf" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h133/nail-model.js:121 (ניסיון חינם מחזיר את האבן לשורה); code:src/game/h133/pack.js:126 (כפתור 'שוב, לשיפור')" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h133/nima-model.js:1 — עבודה 4 משתמשת באותה תנועה של עבודה 3 (motion/mstep), ונפתחת מיד אחריה (model.js NEEDS: nima אחרי kevesh)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/h133/nail-model.js:107 — ציון 'טוב' בלי לגרור כלל: לוחצים ומחזיקים על החריץ הנראה (nail.js:84 החריץ מצויר בעין)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא נגע במשחקון; בקוד הניצוץ זז באותו פריים (nail.js:119)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h133/nail.js:110 — נעילה רק בזמן מעוף האבן (0.8 שנ') וסיבוב (0.5 שנ')" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h133/nail.js:156 — צליל, רטט, נקודות, ניצוצות ו'מושלם!'" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h133/nail.js:156 (X.quick רק בזהב); code:src/game/h109/director.js:887" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h133/kit10.js:38 finish → X.perfect רק כש-res.perfect" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "guess — אין רצף פריימים; המילה 'מושלם!' (640ms) קופצת על השפה עצמה, nail.js:155" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h133/nail.js:145 — שבירת הניצוץ בפגם (רגע המפתח) רק חזותית ל-0.15 שנ', בלי צליל ובלי רטט; code:src/game/h133/nail-model.js:96 — פגם שהוחמץ נספר בשקט והשפה נדלקת עם צליל ההצלחה" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h133/nail.js:52 box(...) + code:src/game/h133/world.js:44 y10field צבע אחיד flatShading; still:pc/07-stage-20s.jpg — 'אבן שדה שלמה' היא תיבה ורודה חלקה" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg — האבן נראית כמו קרטון ורוד, הסל כמו גיגית, אין מרקם; code:src/game/h133/world.js:41 חומרים בצבע בלבד, בלי map" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h131/world.js:57 box() = תיבה מוגדלת; code:src/game/h133/nail.js:62 סל = גליל פתוח 14 צלעות; still:phone/05-stage-20s.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg — החלק העליון של האבן מתחת לגלולת המטרה; הסל (יעד המיון) מתחת לשבבי המשאבים" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07..10, phone/05..08 — אין אף דמות בפריים, למרות code:src/game/h133/nail.js:93 (כוהן כורע ושני מושכים)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h133/nail-model.js:23 (2 שפות, טחב, 4 פגמים); code:src/game/h133/malben-model.js:27 (ציר שני, סיבוב 3°); code:src/game/h133/kevesh-model.js:31 (6 לוחות, רבובה צרה, סיד מתקשה); code:src/game/h133/nima-model.js:27 (פנייה)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] — אין צילומי רמות" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h133/nail.js:229 (יד-רמז רק בפעם הראשונה); code:src/game/h133/kevesh-model.js:27 (רבובה 3 טפחים ← טפח אחד)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h133/nail.js:104 — נגיעה וגרירה על השפה בלי צליל גירוד (V.scrape לא נקרא בעבודה 1)" },
+        { "test_he": "צליל ייחודי להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/h133/nail.js:148 harp, :156 knock(1.2)+perfect ting, :157 knock(0.8)+loss, :209 thud/crack; code:src/game/h133/pack.js:90 fanfare" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:889 (מושלם מוגבל לרבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ui.js:242; code:src/game/h129/sound129.js:15" },
+        { "test_he": "עוצמה", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h133/model.js:120 nextLevel = רמות שנעשו + 1" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h133/model.js:16 (פגמים נשמרים במקומם; הושבה טובה מתקנת שפה)" },
+        { "test_he": "שיא אישי ורואים שיפור", "result": "pass", "evidence": "code:src/game/h133/pack.js:104 (כוכבים לכל עבודה, הרצף הטוב, כפתור לעבודה החלשה)" },
+        { "test_he": "רואים את השיפור בפועל", "result": "unknown", "evidence": "measure:levels=[] — אין צילום של ביקור שני או של כרטיס התוצאה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אבן השדה בעבודה 1 היא תיבה חלקה בצבע אחיד",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nail.js:52" },
+        { "type": "code", "ref": "src/game/h133/world.js:44" },
+        { "type": "code", "ref": "src/game/h131/world.js:57" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הילד רואה קופסה ורודה על רצפה חומה. זו לא אבן, ואין מה 'לבדוק בציפורן'. גם האבנים בתור הן אותה קופסה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h131/world.js:57",
+      "fix_he": "אבן שדה אמיתית: שפות מעוגלות קצת, משטח מחוספס, מרקם אבן, וכל אבן בתור שונה. שפה שנבדקת מודגשת באור רך.",
+      "retest_he": "צילום של עבודה 1 במחשב ובטלפון: האבן מזוהה כאבן בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פגם שהוחמץ נשמע ונראה כמו הצלחה",
+      "dim": 2, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nail-model.js:96" },
+        { "type": "code", "ref": "src/game/h133/nail.js:148" },
+        { "type": "code", "ref": "src/game/h133/nail.js:86" }
+      ],
+      "child_impact_he": "הילד גורר מעל הפגם בלי לעצור. השפה נדלקת, נשמע צליל נבל של הצלחה, ואחר כך אי אפשר לסמן. הוא שולח את האבן לסל ומקבל קנס, ולא מבין למה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כשעוברים מעל פגם בלי לעצור: צליל עמום, השפה לא נדלקת והחריץ מהבהב, ומותר לחזור ולסמן.",
+      "retest_he": "גרירה שלמה מעל אבן 2 ברמה 1 בלי עצירה: אין צליל הצלחה, ויש רמז לחזור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע המפתח בעבודה 1 שקט ונמצא מתחת לאצבע",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nail.js:145" },
+        { "type": "code", "ref": "src/game/h133/nail.js:119" },
+        { "type": "code", "ref": "src/game/h133/nail.js:225" }
+      ],
+      "child_impact_he": "בטלפון הניצוץ מצויר בדיוק מתחת לאגודל, והשבירה שלו נמשכת 0.15 שנייה בלי צליל ובלי רטט. הילד לא ירגיש את הפגם. הוא יחפש אותו בעיניים.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "השבירה עם צליל 'תיק' ורטט קצר, והניצוץ מצויר קצת לפני האצבע, לא מתחתיה.",
+      "retest_he": "בטלפון אמיתי: ילד מוצא פגם בלי להסתכל על החריץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אפשר לקבל ציון 'טוב' בלי המיומנות: לוחצים על החריץ שרואים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nail-model.js:107" },
+        { "type": "code", "ref": "src/game/h133/nail.js:84" },
+        { "type": "code", "ref": "src/game/h133/nail.js:225" }
+      ],
+      "child_impact_he": "ילד חכם מסתכל על החריץ הכהה, מניח שם אצבע ומחכה רבע שנייה. הוא מקבל 20 בלי לגרור. גם לחיצות חוזרות לאורך השפה מוצאות את הפגם, בלי קנס.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סימון נחשב רק אחרי גרירה שהגיעה לפגם. חריץ זעיר רק ברמה 1, ונעלם ברמות 2–3.",
+      "retest_he": "לחיצה ישירה על החריץ בלי גרירה: אין נקודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במשחקון אין דמויות בפריים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "pc/10-stage-90s.jpg" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" },
+        { "type": "code", "ref": "src/game/h133/nail.js:93" }
+      ],
+      "child_impact_he": "שדה חום וריק ואבן אחת. אין כוהן כורע, אין צוות שמרים אבנים. זה נראה כמו מסך ניסוי, לא כמו אתר בנייה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "לבנות את הפריים מחדש: ידיו של הכוהן על השפה בשליש התחתון, והצוות עם החבלים בקצה הפריים.",
+      "retest_he": "צילום של עבודה 1: לפחות שתי דמויות עובדות בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון ה-HUD מסתיר את האבן ואת הסל",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" },
+        { "type": "code", "ref": "src/game/h133/nail.js:99" }
+      ],
+      "child_impact_he": "גלולת המטרה יושבת על החלק העליון של האבן. הסל, שאליו צריך לגרור למעלה, מוסתר כולו מאחורי שבבי המשאבים. הילד לא רואה לאן לשלוח אבן כשרה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משחקון להסתיר את שבבי המשאבים ואת גלולת המטרה, ולמקם את האבן במרכז הגובה.",
+      "retest_he": "צילום 800×360 של עבודה 1: האבן והסל גלויים לגמרי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יחידות עבודה קצרות מדי: מלבן אחד, אבן אחת",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/malben-model.js:1" },
+        { "type": "code", "ref": "src/game/h133/nima-model.js:27" },
+        { "type": "code", "ref": "src/game/h133/model.js:79" }
+      ],
+      "child_impact_he": "המלבן הוא הורדה אחת, ומלא נימא היא אבן אחת. ברמה 1 של הכבש הילד מושיב רק 3 לוחות והצוות את השאר. העבודה נגמרת לפני שנבנה קצב.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בכל ביקור יחידה שלמה: כמה אבני מלא נימא בדרכים שונות, והמלבן בשני שלבים (יישור ואז הורדה).",
+      "retest_he": "ספירת פעולות בכל עבודה ברמה 1: לפחות 5 צעדים מדודים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עבודות 3 ו-4 הן אותה פעולת יד ברצף",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nima-model.js:20" },
+        { "type": "code", "ref": "src/game/h133/model.js:29" }
+      ],
+      "child_impact_he": "מושכים, משחררים ובולמים אבן על גלילים, ואז שוב בדיוק אותו דבר. זה מרגיש כמו חזרה ולא כמו שיא.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "במלא נימא להוסיף פעולה אחרת לסיום, למשל דחיפה עדינה במנוף בסנטימטרים האחרונים, או לפתוח את המלבן בין 3 ל-4.",
+      "retest_he": "סדר השלב: אין שתי עבודות עם אותה מחווה ברצף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שורת הוראה בעבודה 1, רק יד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h133/nail.js:227" },
+        { "type": "still", "ref": "pc/09-stage-70s.jpg" }
+      ],
+      "child_impact_he": "יד מראה לגרור, אבל לא אומרת מה מחפשים. הילד לא יודע שצריך לעצור בפגם או שיש מהירות נכונה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שורה אחת: 'העבירו ציפורן, עצרו בפגם', ואנימציית היד מראה עצירה.",
+      "retest_he": "צילום הפתיחה של עבודה 1: יש שורה של עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל למגע ולגרירה על השפה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/nail.js:104" } ],
+      "child_impact_he": "הגרירה, שהיא כל המשחק, שקטה. אין תחושה של ציפורן על אבן.",
+      "systemic": false, "layer": "sound",
+      "shared_code": "src/game/h129/sound129.js:40",
+      "fix_he": "לחבר את V.scrape למהירות הגרירה: גבוה מדי צורם, איטי מדי נעלם, בטווח הנכון גירוד נקי.",
+      "retest_he": "יומן צלילים בזמן גרירה: scrape רץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "האיפיון של השלב חסר במאגר",
+      "dim": 8, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/model.js:1" } ],
+      "child_impact_he": "אין לילד השפעה ישירה. אי אפשר לבדוק את טבלת הרמות מול האיפיון המאושר.",
+      "systemic": true, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להכניס את docs/specs/shlav-10-he.md למאגר.",
+      "retest_he": "הקובץ קיים, וטבלת הרמות בקוד תואמת לו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקות עצמן אמיתיות ומגוונות: ציפורן לפי מהירות ועצירה, מלבן עם איחור ובלימה, כבש עם משיכה, שחרור ובלם. והפגמים נשארים בעולם במקומם.",
+    "worst": "עבודה 1 כפי שהילד רואה אותה: קופסה ורודה בשדה ריק, בלי דמויות ובלי הוראה. פגם שהוחמץ מקבל צליל הצלחה.",
+    "prototype": "כל החפצים הם תיבות וגלילים בצבע אחיד. אבן השדה, הסל והאבנים בתור נראים כמו אבטיפוס.",
+    "needs_live": [
+      "האם אפשר להרגיש את שבירת הניצוץ מתחת לאגודל בטלפון",
+      "תחושת המשקל והאיחור במלבן ובכבש",
+      "חלון המהירות 150–450 בגרירה: קל מדי או מתסכל",
+      "עוצמת הצלילים והרטט",
+      "קצב הסרטונים בין העבודות (מילוי, הצוות מושיב, בניית הכבשים הקטנים)",
+      "האם ילד ירצה לחזור לרמה 2"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מייחס את דין 'שתחגור בה הציפורן' לרמב\"ם בית הבחירה א, יד. לבדוק את מספר ההלכה.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקות של שלב 10 מעניינות ונבדלות ברמות, אבל מה שהילד רואה הוא אבטיפוס: אבן שדה שהיא תיבה ורודה, שדה ריק בלי דמויות, וב-HUD בטלפון שמסתיר את האבן והסל. פגם שהוחמץ מקבל צליל הצלחה, והעבודות קצרות. לא מאושר."
+}

@@ -19,6 +19,8 @@
  * each stays to the eye (a rough knot, a hole in the plank and a bent ring) and goes on to the next work on the same ship.
  *   SEA = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dropTex } from '../olam/tnu-tipa.js';
+import { lump } from '../olam/tnu-even.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createSea3d } from './sea3d.js';
@@ -31,6 +33,7 @@ import { filmFigs } from './figgate.js';
 import { fingers, MOUSE } from '../h113/acts.js';
 import { SH6, leafSlab, clamp, lerp, ease, TAU } from './world.js';
 import { BOOK } from '../world/grid.js';
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── tnufa 6–8 ── ── /tnufa ──
 
 const S6 = BOOK.s06, SB = S6.sea, DK = SB.deck, QY = SB.quay, CM = SB.cam, CM6 = S6.cam;
 const GRIP = 46;                 // (a tail's, a ring's, the hook's touch radius on the screen, px: at least 44, the nearest wins)
@@ -99,7 +102,7 @@ function buildExtras(S) {
   const fib = keep(new THREE.BoxGeometry(1, 1, 1)); fib.translate(0, 0.5, 0);
   E.NF = 4 * 12; E.fib = new THREE.InstancedMesh(fib, keep(new THREE.MeshLambertMaterial({ color: '#D9C9A0' })), E.NF); E.fib.frustumCulled = false; deck.add(E.fib);
   // the rough knots (lumps of rope) and the scars a ring pulled out leaves: a hole in the plank, the bent ring beside it
-  const kg = keep(new THREE.IcosahedronGeometry(0.26, 0)); kg.scale(1.25, 0.8, 1.05);
+  const kg = keep(lump(0.26, 2, 1.6)); kg.scale(1.25, 0.8, 1.05);
   E.knot = new THREE.InstancedMesh(kg, keep(new THREE.MeshLambertMaterial({ color: '#7A5E3A' })), 8); E.knot.count = 0; E.knot.frustumCulled = false; deck.add(E.knot);
   const hole = new THREE.BoxGeometry(0.75, 0.05, 0.42); hole.translate(0, 0.02, 0);
   const bent = new THREE.TorusGeometry(0.28, 0.07, 5, 10, Math.PI * 1.35); bent.rotateX(Math.PI / 2 - 0.5); bent.scale(1.25, 1, 0.7); bent.translate(0.65, 0.1, 0.15);
@@ -111,7 +114,7 @@ function buildExtras(S) {
   // the splash (points thrown up where the door hits the water; in the sea's frame)
   const NS = 160, sp = new Float32Array(NS * 3).fill(-999);
   const spG = keep(new THREE.BufferGeometry()); spG.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  E.splash = new THREE.Points(spG, keep(new THREE.PointsMaterial({ color: '#E8F0EE', size: 0.55, transparent: true, opacity: 0.9, depthWrite: false })));
+  E.splash = new THREE.Points(spG, keep(new THREE.PointsMaterial({ map: dropTex(), color: '#E8F0EE', size: 0.55, transparent: true, opacity: 0.9, depthWrite: false })));
   E.splash.frustumCulled = false; E.splash.visible = false; S.scene.add(E.splash); E.sp = { P: sp, V: new Float32Array(NS * 3), L: new Float32Array(NS), N: NS, G: spG };
   // the shore the ship leaves (the opening picture only; המחשה): a long low strip astern
   const C = SB.coast, shore = new THREE.Mesh(keep(new THREE.BoxGeometry(60, C.h, C.w)), keep(new THREE.MeshLambertMaterial({ color: '#B8A27E' })));
@@ -892,6 +895,7 @@ function makeSea(m, X) {
         marks();
         if (id === 'sea3') { akkoBuild(); A.phase = 'arrive'; A.arT = 0; X.line(LINES.akko, 6200); }
         else if (id === 'sea1') { A.phase = 'open'; A.t = 0; X.line(LINES.open + ' · הקישו לדלג', 0); }
+        else if (TNU_CUT && id === 'sea2') ropesDone();   // ── tnufa 6–8 ── (the sea is one short story: from the throw, Yoma 38a) ── /tnufa ──
         else playStart();
         frame(0); if (fresh) fade(false, 600);
       }, fresh ? 1000 : 0);

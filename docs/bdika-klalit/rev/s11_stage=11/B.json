@@ -1,0 +1,198 @@
+{
+  "row": "s11:stage=11",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h113/acts.js:54 (fingers.move מעביר רק x,y: הכפתור הימני בזמן גרירה לא מגיע ל-orez.js:174); code:src/game/h134/chotem.js:118-119 (הלחץ רק ממקש רווח); code:src/game/h134/chilutz.js:75,81 (היד העוזרת דורשת מצביע שני)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה, 03-wheel-out.jpg זהה ל-02-ready.jpg); בתוך עבודה יש זום בקוד: code:src/game/h109/director.js:390, אבל הוא בולע את סיבוב החלוק שהאיפיון נותן לגלגלת (orez.js:194)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (בהליכה, still:pc/04-right-drag.jpg); בעבודה: code:src/game/h109/director.js:173 (ימני = מבט), contextmenu נחסם director.js:338" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd].reacted=false; אין טיפול במקשי הליכה ב-src/game/twin.js (grep); R/F/רווח קיימים בעבודות אבל לא מוסברים בשום שורה (orez.js:33 MOUSE לא בשימוש, orez.js:362, chotem.js:199)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (הליכה בגרירת כרית אגודל 'גררו כאן כדי ללכת' בעכבר; כפתור הבית מכסה את 'צוותים'); measure:profiles.pc.hud.tightGaps צוותים/מסך הבית overlap=true" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (הליכה במחשב); measure:profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=5 וחזרה 0.2 (טלפון עובד); בעבודה רק בקוד: director.js:354 ovEnter מבטל את החלוק המוחזק ומחזיר אותו (orez.js:381 cancel)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "measure:profiles.pc.controls.cameraReturned=true (בהליכה בלבד); לא צולם זום בתוך עבודה" },
+        { "test_he": "החפץ הפעיל גדול מספיק והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (המסגרת כ-45% מרוחב המסך, מבט מלמעלה FOV 16); code:src/game/h134/orez.js:359 X.kohen(false)" },
+        { "test_he": "כל החפצים שאפשר לגעת בהם בתוך המסך", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (חלוקי הסל בשמאל חתוכים בקצה המסך)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h134/orez.js:162,177 (הזזת מבט רק כשהאצבע על מקום ריק ואין חלוק מוחזק)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h134/pack.js:223 (משיכה לאחור בסוף השלב), code:src/game/h134/chilutz.js:9 (צלילה לקרן); לא צולם, הרובוט לא סיים אף עבודה" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h134/orez.js:322 (cellsOf/fits לפי צורת החלוק והכיוון)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: אין צילום של חלוק מונח; הרחפה של חלוק מוחזק מכוונת (OA.HOVER)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h134/orez.js:316 (עיכוב הרמה LIFT_LAG); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "unknown", "evidence": "code:src/game/h134/orez-model.js:13 (כל חלוק נספר פעם אחת לפי מקומו האחרון); measure:exploit.skipped='a whole-stage row' (לא נוסה ניצול)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg (הכהן על המזבח, סימני התחנות בעולם); still:phone/03-pinch-zoom-out.jpg (ארבע תחנות על המזבח)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h134/world.js:142-153 (העולם נבנה מהשמירה); אין צילום של קרן שנבנתה: הרובוט לא הניח אף חלוק (measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h134/world.js:68,73 (המסגרת והסל יורדים כשנארזה הקרן: טוב); code:src/game/h134/world.js:153 (בית המלאכה, הסוכך, מעמד הבדיקה והמדפים מצוירים תמיד, גם אחרי סוף השלב); code:src/game/h134/pack.js:228 (קופסאות אדומות של 'קרן פגומה' נשארות כשהסיום רץ שוב בלי הסרט)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h134/orez.js:377 (שמירת מצב כל שנייה, resumed); measure:edge.skipped (לא נבדק רענון)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h134/model.js:151,167 (bestOf); לא נבדק" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.pageErrors=[] consoleErrors=[]; measure:profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:edge.skipped='a whole-stage row'" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:edge.skipped; measure:exploit.skipped" },
+        { "test_he": "בדיקות השליטה לא שברו מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.stateLost=false, stateAfter='walk|orezSE1|null'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסובב או להפוך חלוק בעכבר: רק R ו-F, והמשחק לא אומר את זה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h113/acts.js:54 (fingers.move מעתיק רק x,y; f.chord לא מגיע)" },
+        { "type": "code", "ref": "src/game/h134/orez.js:174 (היפוך בכפתור ימני תלוי ב-f.chord: קוד מת)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390 (הגלגלת נבלעת ב-capture ו-stopImmediatePropagation) מול src/game/h134/orez.js:194,363 (סיבוב בגלגלת)" },
+        { "type": "code", "ref": "src/game/h134/orez.js:33 (MOUSE מוגדר ולא בשימוש), orez.js:362 (שורת הוראה של מגע בלבד)" }
+      ],
+      "child_impact_he": "ילד במחשב מחזיק חלוק, מגלגל כדי לסובב: המצלמה מתרחקת במקום, ובסוף קופצת למבט על והחלוק חוזר. לוחץ ימני כדי להפוך: כלום. בלי לנחש R/F הוא לא יכול לפתור את הפאזל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h113/acts.js:54; src/game/h109/director.js:390",
+      "fix_he": "להעביר את chord דרך fingers.move; לתת לעבודה לתפוס את הגלגלת כשחפץ מוחזק (act.wheel) לפני הזום של הבמאי; שורת הוראה נפרדת לעכבר.",
+      "retest_he": "במחשב: להחזיק חלוק, גלגלת אחת = רבע סיבוב, ימני = היפוך, המצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה של האריזה הפוכה: כתוב 'טאפ מסובב, גרירה הופכת' והקוד עושה ההפך",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/orez.js:362 ('אצבע שנייה: טאפ מסובב, גרירה הופכת')" },
+        { "type": "code", "ref": "src/game/h134/orez.js:182 (טאפ של היד העוזרת = flip), orez.js:169 (גרירה בעיגול = turn)" }
+      ],
+      "child_impact_he": "הילד עושה בדיוק מה שכתוב, מקבל חלוק הפוך במקום מסובב, ולא מבין למה החלוק לא נכנס.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לתקן את השורה: 'אצבע שנייה: סיבוב בעיגול, טאפ הופך' (או להחליף את המחוות בקוד).",
+      "retest_he": "לקרוא את השורה ולבצע: כל מחווה עושה מה שכתוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החוטמים במחשב: הלחץ רק ממקש רווח שלא מוזכר, ומשיכת קשת בעכבר נותנת רק 'שריטה'",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chotem.js:118-119 (pressure() מהרווח או מאצבע על ראש המקדח, אחרת 0)" },
+        { "type": "code", "ref": "src/game/h134/chotem-model.js:9 (בלי לחץ המקדח מחליק), chotem.js:125 + model.js:48 (מילת נזק 'שריטה דקה על הספל' וטלטלה)" },
+        { "type": "code", "ref": "src/game/h134/chotem.js:199 (ההוראה: 'אגודל אחד לוחץ... השני מושך', אין מילה על רווח)" }
+      ],
+      "child_impact_he": "בעכבר יש יד אחת. הילד מושך את הקשת שוב ושוב, שומע שריטה ורואה רעידה, והנקב לא מתקדם. הוא לא יודע שצריך להחזיק רווח.",
+      "systemic": true, "layer": "input", "shared_code": null,
+      "fix_he": "שורת הוראה לעכבר ('החזיקו רווח ומשכו את הקשת') ומחוון לחץ שמראה את המקש; או לחץ קבוע בכפתור שמאל מוחזק על הקשת.",
+      "retest_he": "במחשב, בלי הסבר: נקב ראשון עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בהליכה במחשב (תשע תחנות): אין זום בגלגלת, אין מבט בכפתור ימני, אין WASD",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg, pc/06-after-keys.jpg (זהים ל-02-ready.jpg)" }
+      ],
+      "child_impact_he": "בן 13 במחשב רוצה לראות את המזבח מלמעלה ולמצוא את התחנה הבאה: הגלגלת לא עושה כלום, והוא הולך בגרירת עיגול על המסך כמו בטלפון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js (אין גלגלת ואין מקשים); src/main.js:509",
+      "fix_he": "גלגלת = זום החוצה גם בהליכה, ימני = מבט, WASD/חצים = הליכה בשכבת twin.",
+      "retest_he": "במחשב בהליכה: גלגלת למבט על וחזרה, ימני מסובב, W הולך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חילוץ הגופים במחשב: אי אפשר לסובב את המבט תוך כדי הטיה (צריך מצביע שני)",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz.js:75,81 (A.yaw משתנה רק מיד עוזרת = מצביע שני)" },
+        { "type": "code", "ref": "src/game/h134/chilutz.js:139 (ברמות 2-3 פס האור נראה רק מהצד שלו), chilutz.js:50-55 (חרוזי זפת כעזרה)" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 הילד במחשב לא יכול לחפש את פס האור מהצד השני בזמן שהוא מטה. נשארים לו רק חרוזי הזפת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בעכבר: כפתור ימני מוחזק או גלגלת בזמן ההטיה מסובבים את A.yaw (כמו באיפיון: 'כפתור ימני או גלגלת בזמן שכפתור שמאל מוחזק הם היד העוזרת').",
+      "retest_he": "במחשב ברמה 2: הטיה וסיבוב מבט יחד, פס האור נמצא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור 'מסך הבית' מכסה את לשונית 'צוותים' במחשב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.hud.tightGaps: צוותים [1479,9,50,44] / מסך הבית [1484,8,50,50] overlap=true; dom coveredBy svg" },
+        { "type": "still", "ref": "pc/02-ready.jpg (בפינה הימנית רואים בית במקום צוותים)" }
+      ],
+      "child_impact_he": "לחיצה על 'צוותים' שולחת למסך הבית ומוציאה מהשלב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-tabs) מול כפתור b41-home",
+      "fix_he": "להזיז את כפתור הבית או לשמור לו מקום בשורת הלשוניות.",
+      "retest_he": "מדידת HUD ב-1600x900: אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בית המלאכה של הצורף (ספסל, סוכך, מעמד, מדפים) נשאר בעולם לתמיד, וקופסאות אדומות יכולות להישאר",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/world.js:153 (workshop() בכל sync בלי תנאי סיום), world.js:116-127" },
+        { "type": "code", "ref": "src/game/h134/pack.js:228-229 (h134-flawlight ל-X.props.root כשאין סרט C, ולא מוסר)" }
+      ],
+      "child_impact_he": "אחרי שהשלב נגמר, עמדת העבודה עדיין עומדת בעזרת הנשים; בכניסה חוזרת לסיום עם קרן פגומה עלולה להישאר קופסה אדומה על הקרן.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לפרק את בית המלאכה אחרי עבודה 3 (להשאיר רק את הספלים); להוסיף את קופסאות הסימון לקבוצה שמוסרת תמיד.",
+      "retest_he": "סיום שלב, ואז זום החוצה וטעינה: רק הקרנות והספלים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חלוקי הסל בשמאל חתוכים בקצה המסך במחשב",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" } ],
+      "child_impact_he": "חלוק שחציו מחוץ למסך קשה לראות ולתפוס; צריך לגלות שגרירה על ריק מזיזה את המבט.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להרחיק מעט את המצלמה או לקרב את הסל במסך רחב.",
+      "retest_he": "צילום מוכן במחשב: כל החלוקים בתוך המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.19 מיליון משולשים ו-346 עד 433 קריאות ציור במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2192816, calls=346; load[play-mid].calls=433" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1098040, calls=192 (כמו החציון של כל השורות, 1.03M / 144)" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם כולו עלול לגמגם. זה מהעולם המשותף, לא מהשלב.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש גמגום, LOD לעולם.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השלב בתוך העולם: המזבח, התחנות מסומנות, זום בצביטה בטלפון עובד, והקרן שנבנתה נשמרת מהשמירה. אין שגיאות קונסול.",
+    "worst": "במחשב השליטה בחלוקים שבורה: גלגלת וכפתור ימני לא מגיעים לחלוק, ושורת ההוראה עצמה הפוכה (טאפ/גרירה). בחוטמים לחץ רק ברווח שלא מוסבר.",
+    "prototype": "מסך העבודה הוא מבט מלמעלה עם רשת משבצות ותיבות חלוקים; משיכת העכבר מחקה אגודלים ולא נבנתה לעכבר. ההליכה במחשב היא כרית מגע.",
+    "needs_live": [
+      "משחק מלא של השלב: הרובוט לא הניח אף חלוק ב-90 שניות, אין צילומי הצלחה, סיום, חילוץ, חוטמים או סוף שלב",
+      "זום וגלגלת בתוך עבודה במחשב ובטלפון, וחזרה לעבודה",
+      "רענון באמצע אריזה וכניסה חוזרת: מה נשמר ואם יש ניקוד כפול",
+      "תחושת משקל החלוק והשיהוי",
+      "ביצועים בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "בדקתי שליטה במחשב, מצלמה, שמירה ויציבות. במחשב השליטה בחלוקים שבורה (סיבוב והיפוך רק במקשים שלא מוזכרים), שורת ההוראה הפוכה, בחוטמים הלחץ ברווח שלא מוסבר, ובהליכה אין זום ואין מקלדת. הרובוט לא שיחק מעבר לפתיחת העבודה הראשונה, ולכן הסיום, ירידת הכלים והשמירה נבדקו רק מהקוד."
+}

@@ -1,0 +1,226 @@
+{
+  "row": "ulam:stage=1daily",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "na", "evidence": "code:src/game/ulam/daily/index.js:146 — אתגר היום רק עוטף משחק אחר; המיומנות כולה במשחק הפנימי" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg — בכרטיס האמצעי (בינוני) אין שם משחק: 'בינוני · שלב 9' ותגית 'טעימה:' ריקה; code:src/game/ulam/daily/view.js:16 (GAME_HE בלי maalot ו-arba)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/daily/index.js:53-62 (התוצאה = שלבים שהושלמו מול דרישה), view.js:115 (ניסיונות), index.js:64-68 (שיתוף עם מספר ניסיונות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/index.js:243 ('שוב' מריץ שוב את אותו שלב); view.js:231 'ניסיון חוזר חינם'" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:src/game/ulam/daily/index.js:25,155 + src/game/ulam/index.js:238 — המתנה 1.5 שניות לפני כל ריצה, ואחרי כל שלב שני כרטיסי סיכום ברצף (כרטיס השלב ואז סיכום האולם); still:phone/07-miss.jpg כרטיס כישלון שלישי של המשחק הפנימי" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=9 (צליל ui על 'שחק'); בטלפון dGameMs=0, dWallMs=129 (הערכה בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/ulam/daily/index.js:25 INTRO_HOLD=1500, view.js:205-209; measure:profiles.pc.eventLog.inputs[1].target=div.d-prebg, firstFeedback=null — הקשה בזמן ההמתנה לא עושה כלום" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/daily/view.js:239-243 — פיצוץ חלקיקים, כוכב קופץ, צליל win3/fanfare, רטט 40" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/chain.js:28 — יום מושלם (3 שלבים) מקבל מסך מלא celebrate; שלב בודד מקבל win3 וכוכב" },
+        { "test_he": "מסך מלא רק בסוף מושלם ולא על צעד ביניים", "result": "pass", "evidence": "code:src/game/ulam/daily/index.js:60 (perfect רק כש-done=3), chain.js:28" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "na", "evidence": "מסך תפריט; אין חפץ פעיל. כרטיס התוצאה לא צולם: measure:profiles.pc.play.timedOut=true" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "na", "evidence": "מסך DOM של האולם, לא עולם תלת־ממדי (shared.md §4: ulam DOM/2D)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "אין חומרים במסך" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/ulam/daily/tasks.js:35 + view.js:35 — סמלי המשחקים הם תווי יוניקוד (♫ ⌂ ⛏) על ריבוע צבעוני; view.js:20 GCOL בלי maalot/arba, לכן מרוץ המעלות מקבל את צבעי גזית; still:pc/02-ready.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/02-ready.jpg — הסמל ⌂ (בית) של מרוץ המעלות לא אומר כלום, ואין לידו שם משחק" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "אין דמויות במסך הזה" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "דרגות 2 ו-3 מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/ulam/daily/tasks.js:40-98 — קל/בינוני/קשה = משחק אחר, שלב קשה יותר ודרישה גבוהה יותר (רגיל→טוב→מושלם), מכויל לרצועות בוט; still:pc/02-ready.jpg תגיות קל/בינוני/קשה" },
+        { "test_he": "העזרה יורדת", "result": "na", "evidence": "העזרה שייכת למשחקים הפנימיים" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "still:pc/02-ready.jpg — לילד חדש שלושת השלבים 'טעימה' ממשחקים נעולים (OPEN_AT shir 400, maalot 800, chafira 200: src/game/ulam/model.js:33), והשלב הקשה דורש 'מושלם' באתר 2 בחפירה שהוא מעולם לא שיחק" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/ulam/daily/view.js:242-243 (ui, chime, win3, fanfare, m3fail); measure:profiles.phone.eventLog.soundsByMoment.miss=['m3fail']" },
+        { "test_he": "אין הצטברות צלילים", "result": "unknown", "evidence": "code:src/game/ulam/daily/view.js:132-133 — chime ואז win3/fanfare בהפרש 340ms, ואחריו צלילי סיכום האולם; דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/index.js:169 (muted מועבר מהבסיס)" },
+        { "test_he": "עוצמה ואיכות", "result": "unknown", "evidence": "guess — דורש בדיקה חיה; הצלילים הם ספריה משותפת עם כינויים (src/game/ulam/base.js:82), 'מושלם' ו'סיום' אותו fanfare" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/ulam/daily/tasks.js:227-238 (אתגר חדש כל יום, מחזור 55 ימים), view.js:136-160 (ארכיון 30 יום, ספירת שבוע/חודש, שיתוף); still:pc/02-ready.jpg" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/ulam/daily/view.js:115 (ניסיונות), :148 (כוכבים לכל יום בפס הימים)" },
+        { "test_he": "השיתוף (הסיבה החברתית לחזור) עובד בכל יום", "result": "fail", "evidence": "code:src/game/ulam/daily/view.js:176 — GAME_HE[s.game] בלי ברירת מחדל: ביום עם מרוץ המעלות או ארבע בנדבך הטקסט המשותף מכיל 'undefined' (היום 17.12: '2 ⌂ undefined ·')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שם המשחק חסר במרוץ המעלות ובארבע בנדבך, והשיתוף כותב undefined",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:16" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:59" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:115-116" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:176" }
+      ],
+      "child_impact_he": "הילד רואה 'בינוני · שלב 9' ותגית 'טעימה:' ריקה, ולא יודע איזה משחק מחכה לו. כשהוא משתף, החבר מקבל את המילה undefined.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": "src/game/ulam/daily/index.js:23 (שם הטבלה המלאה; view.js מחזיק עותק ישן)",
+      "fix_he": "טבלת שמות אחת (לייבא את GAME_HE מ-index.js או model.js) גם לשמות הקצרים ולצבעים, וברירת מחדל שאינה undefined.",
+      "retest_he": "יום עם maalot ויום עם arba: שם בכרטיס, בתגית הטעימה, בכרטיס האולם ובטקסט השיתוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שניים־שלושה כרטיסי סיכום אחרי כל שלב",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:155" },
+        { "type": "code", "ref": "src/game/ulam/index.js:225-238" },
+        { "type": "code", "ref": "src/game/ulam/chain.js:25-50" },
+        { "type": "still", "ref": "phone/07-miss.jpg" }
+      ],
+      "child_impact_he": "אחרי כישלון הילד רואה את כרטיס המשחק ('המיתרים נקרעו'), אחר כך 'עוד לא הפעם' עם 'המשך', ואחר כך סיכום אולם עם 'כמעט!' ושלושה כפתורים. שלוש לחיצות עד ניסיון חוזר; הקצב נשבר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/index.js:238 (playChain לכל משחק עטוף)",
+      "fix_he": "באתגר היום להציג כרטיס אחד: כרטיס השלב עם 'שוב' ו'לשלב הבא', ולדלג על שרשרת האולם (או לשלב בה את הכוכבים).",
+      "retest_he": "שלב שנכשל ושלב שהצליח: לספור מסכים ולחיצות מסוף המשחק הפנימי עד הניסיון הבא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור הצהוב 'שוב' אחרי הצלחה מריץ שוב את השלב שכבר נעשה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:243" },
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:43-47" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:122" }
+      ],
+      "child_impact_he": "ילד שעבר את שלב 1 לוחץ על הכפתור הגדול 'שוב' ומקבל את שלב 1 שוב, בלי תשלום, במקום את שלב 2. רק 'לשלב הבא' הקטן מתקדם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "באתגר היום, אחרי הצלחה בשלב הבא בתור, הכפתור הראשי הוא 'לשלב 2' ו'שוב' משני.",
+      "retest_he": "לעבור את שלב 1 ולבדוק לאן מוביל הכפתור הראשי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ילד חדש מקבל שלושה משחקים נעולים, והשלב הקשה הוא 'מושלם' במשחק שמעולם לא ראה",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/ulam/model.js:33" },
+        { "type": "code", "ref": "src/game/ulam/daily/tasks.js:229-238" }
+      ],
+      "child_impact_he": "היום 17.12 כל שלושת השלבים הם 'טעימה' (שיר הלויים, מרוץ המעלות, החפירה). השלב הקשה: מושלם באתר 2 בחפירה, עד 10 מכות. ילד שעוד לא למד את המשחק כמעט בטוח ייכשל ויקבל 0 מתוך 3.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "האתגר נשאר זהה לכולם, אבל טעימה בדרגה קשה מקבלת שלב אימון קצר או דרישה מוקלת; או שהשלב הראשון תמיד ממשחק פתוח לכולם.",
+      "retest_he": "שמירה חדשה, שבעה ימים רצופים: כמה שלבים הם טעימה, ומה שיעור ההצלחה של ילד אמיתי בשלב הקשה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סמלי המשחקים הם תווי יוניקוד, ומרוץ המעלות מקבל צבעים של משחק אחר",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/tasks.js:35" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:20" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:35" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "♫, ⌂ ו-⛏ בריבוע צבעוני נראים כמו אבטיפוס. ⌂ (בית אפור) לא מזכיר מעלות. חצי המסך התחתון במחשב ריק.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/ulam/daily/view.js:35 (gic); אותם סמלים משמשים בכרטיס האולם",
+      "fix_he": "סמל מצויר לכל משחק (כמו ציור לוח השנה של הכרטיס), צבעים לכל 11 המשחקים, ולמלא את המסך במחשב.",
+      "retest_he": "צילום 800×360 ו-1600×900: כל סמל מזוהה בלי לקרוא את השם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המתנה של 1.5 שניות לפני כל ריצה, גם בניסיון חוזר",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:25" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:205-209" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[1].target=div.d-prebg, firstFeedback=null" }
+      ],
+      "child_impact_he": "הילד לוחץ על המסך הכהה ושום דבר לא קורה. בניסיון החמישי זה כבר מעצבן.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "הקשה מדלגת על ההמתנה; בניסיון חוזר לקצר ל-0.5 שניות.",
+      "retest_he": "יומן אירועים: הקשה בזמן ההמתנה מתחילה את המשחק מיד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כמה משימות שנבחרו לפי הבוט נראות מוזרות לילד",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/tasks.js:90-91" },
+        { "type": "code", "ref": "src/game/ulam/daily/tasks.js:175-176" },
+        { "type": "guess", "ref": "השערה: הקושי לבוט לא שווה לקושי לילד" }
+      ],
+      "child_impact_he": "'קשה' בארבע בנדבך הוא תחנה 1 ('טוב'), ו'בינוני' הוא תחנה 59 מתוך 61. ילד יראה 'קשה' על תחנת הפתיחה ולא יבין.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבדוק בידיים את המשימות שהוחלפו; לא לבחור שלבי לימוד לדרגה קשה.",
+      "retest_he": "שלושה ילדים, משימה אחת מכל דרגה: האם הסדר קל<בינוני<קשה נשמר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ספירת השבוע והחודש סופרת רק ימים של ★★★",
+      "dim": 14,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:187-196" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד שעושה כל יום שלב או שניים רואה 'השבוע: 0 ימים' כל הזמן, והמאמץ שלו לא נספר.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לספור ימים עם שלב אחד לפחות, ולסמן בזהב את הימים המושלמים.",
+      "retest_he": "שבוע עם יומיים של 1/3: המונה מראה 2.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה נכון: אתגר אחד ביום, זהה לכולם, בלי שעון ובלי הפסד, ארכיון 30 יום ושיתוף כמו ב-Wordle (tasks.js, view.js).",
+    "worst": "אחרי כל שלב שניים־שלושה כרטיסי סיכום, והכפתור הצהוב מחזיר לשלב שכבר נעשה; ביום עם מרוץ המעלות אין בכלל שם משחק.",
+    "prototype": "סמלי יוניקוד במקום ציורים, צבע ברירת מחדל למשחקים החדשים, וחצי מסך ריק במחשב.",
+    "needs_live": [
+      "כרטיס תוצאת השלב והסיכום אחריו (הריצה לא הגיעה לסוף: profiles.pc.play.timedOut=true)",
+      "האם ילד חדש מצליח בשלב קשה ממשחק נעול",
+      "עוצמת הצלילים והאם הם נערמים בין כרטיס השלב לסיכום האולם",
+      "האם ילדים חוזרים יום אחרי יום ומשתפים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מבנה האתגר היומי טוב והוגן: אין מזל, אין שעון, יש ארכיון ושיתוף. אבל חסר שם משחק בשני משחקים (גם בשיתוף), יש כרטיסי סיכום כפולים וכפתור ראשי שמחזיר לשלב שכבר נעשה, וילד חדש מקבל שלושה משחקים נעולים עם שלב קשה שאי אפשר לעבור. לא מאושר."
+}

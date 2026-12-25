@@ -1,0 +1,238 @@
+{
+  "row": "s3:pinaSE",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה שמאלית בחצי השמאלי מזיזה את האדן, קליק על 'פין' נועל", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:635-641,662-667" },
+        { "test_he": "המילים 'שמאל/ימין' בהוראה מתאימות לעכבר", "result": "fail", "evidence": "still:pc/02-ready.jpg (\"שמאל: הזיזו... · ימין: הפין\" = חצאי מסך של אגודלים, לא כפתורי עכבר); code:src/game/h145/act-gvul.js:626-641 (f.button לא נבדק: קליק ימני מתנהג כמו שמאלי)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved 0); still:pc/04-right-drag.jpg; code:src/game/h139/act3d.js:158 (התפריט נחסם, אבל אין מבט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code: אין keydown ב-act-gvul.js וב-act3d.js" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (שלושה כפתורי אגודל עגולים 'עין 1/עין 2/פין' בפינה, הוראה במונחי אגודלים)" },
+        { "test_he": "גרירה לא מתנתקת, ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture), :105,:156,:173 (fit ב-resize); code:src/game/h145/act-gvul.js:610 (הכפתורים לפי A.W/A.H)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רק קיר עם חלונות שחורים וגג); measure:probes[wheel-out].after.pos=[165,51.17,494.43] dist 589.86, fov נשאר 14.68" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/09-play-mid.jpg (הבד האדום לא נראה בכלל: מוט כהה של העולם באמצע קו הראייה); code:src/game/world/grid.js:413 (מוט המטרה E ב-[165,93.5] על הקו)" },
+        { "test_he": "מבט סביב בכפתור ימני / אגודל ימין בזמן המשחקון", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; canvasOverlay=['h109-ui h139-act']" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:392-397,417 (מעבר עין רק אחרי נעילה, לא באמצע גרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:256-262 (מבט רחב בגל של כל זרוע); לא צולם סיום" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "מה שהעין רואה תואם לניקוד (הבד נעלם = 40)", "result": "fail", "evidence": "still:pc/02-ready.jpg, still:phone/04-drag-right-half.jpg (הבד מוסתר מההתחלה מאחורי מוט עולם); code:src/game/world/grid.js:413 + src/game/h145/ring.js:104 + src/game/h145/act-gvul.js:378 (הסטה של 30-60dp → ציון 10 בזמן שהעין רואה 'נעלם')" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps].delta.score=30, stepCompleted=false אבל העבודה התקדמה; still:phone/21-exploit-after.jpg (עבר לשלב המסגרת); code:src/game/h145/m-sorag.js:27-29 (מינימום 10, אין 0)" },
+        { "test_he": "שינוי מצלמה לא משנה את הציון", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:139,405-408 (devAt לפי המצלמה הנוכחית) + src/game/h109/director.js:143-147,1179 + src/game/h109/look.js:8 (המשחקון ממשיך עד u=0.45)" },
+        { "test_he": "אין ריחוף ושקיעה: האדן והמוטות על הרצפה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:404 (gy=floorAt); src/game/h145/world3.js:110" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:684 (החלקה 0.15 ש'); דורש בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg; code:src/game/world/grid.js:419 (SE [165,91.5])" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h145/plan3.js:157, src/game/h145/world3.js:109-120 (האדן והזרועות נשמרים ב-st.gv); הרובוט לא הגיע לסיום" },
+        { "test_he": "כלי העבודה יורדים בסוף המשימה (כלל 69)", "result": "fail", "evidence": "code:src/game/h145/world3.js:208,212 (מוטות המטרה ומוט הסגירה נשארים עד סוף השלב כולו); code:src/game/h139/act3d.js:183 (רק כלי המשחקון עצמו יורדים); still:pc/02-ready.jpg (מוט מטרה של משימה קודמת עומד בקו)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, scoreKept=true, doubled=false" },
+        { "test_he": "אין תגמול כפול בכניסה חוזרת", "result": "pass", "evidence": "measure:edge.reentry.rewardAgain='no score from the replay', coinsAgain=0" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0; still:phone/16-edge-rapid-taps.jpg" },
+        { "test_he": "שחרור/ביטול באמצע גרירה לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag], [cancel-mid-drag] pointersStillDown=0; code:src/game/h139/act3d.js:157" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא מכפילים", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; edge.reentry.coinsAgain=0" },
+        { "test_he": "הקשות סתמיות לא נותנות ניקוד", "result": "fail", "evidence": "measure:exploit.anyGain=true, spam-taps score +30" },
+        { "test_he": "טיימרים של המשחקון נעצרים כשהמצלמה בחוץ", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:56 (setTimeout בזמן קיר) מול src/game/h109/director.js:1179 (העדכון נעצר בזמן מבט)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מוטות המטרה של העולם עומדים על קו הראייה של הפינה ומסתירים את הבד",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg, pc/09-play-mid.jpg, phone/04-drag-right-half.jpg: מוט כהה ברוחב כ-80px באמצע המסך, אין בד אדום באף צילום" },
+        { "type": "code", "ref": "src/game/world/grid.js:413 targets E [165,93.5] ו-'S:e' [167,91.5] — שתי אמות אחרי הפינה SE [165,91.5], בדיוק על שני הצירים" },
+        { "type": "code", "ref": "src/game/h145/ring.js:104 (העין 8.78 אמות לפני הפינה, מסתכלת לאורך x=165 אל NE ולאורך z=91.5 אל S)" },
+        { "type": "code", "ref": "src/game/h145/world3.js:206-210 (המוטות שנעצו בעבודות הקודמות נשארים)" }
+      ],
+      "child_impact_he": "הילד מתבקש להזיז עד שהבד נעלם, אבל הבד כבר מוסתר מהרגע הראשון על ידי מוט אחר. הוא נועל, מקבל '+10' ולא מבין למה. המיומנות עצמה לא ניתנת לביצוע.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/world/grid.js:413",
+      "fix_he": "להוריד או להסתיר את מוטות המטרה שעל הקו בזמן עבודת הפינה (או להזיז את העיניים), ולבדוק את כל ארבע הפינות (NE עם 'N:e' ו-NE, SW, NW).",
+      "retest_he": "צילום מכל עין של כל פינה: הבד האדום מציץ ליד המוט בהתחלה, ונעלם רק כשהניקוד 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניצול: גלגלת אחורה ואז 'פין' נותן 40 בלי לכוון",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:139,405-408 (הסטייה נמדדת בפיקסלים לפי המצלמה הנוכחית)" },
+        { "type": "code", "ref": "src/game/h109/director.js:143-147 (המבט מושך את המצלמה אחורה פי 1+3.2u)" },
+        { "type": "code", "ref": "src/game/h109/look.js:8 (עד u=0.45 המשחקון ממשיך לקבל קלט); src/game/h139/act3d.js:107-113 (הקלט נלקח גם כשהעדכון עצור)" }
+      ],
+      "child_impact_he": "שחקן בן 12 שמגלגל שלוש פעמים אחורה מגלה שהמוט והבד מתקרבים זה לזה על המסך, לוחץ 'פין' ומקבל 'הבד נעלם' ומושלם על אדן עקום. אין סיבה לכוון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:1179",
+      "fix_he": "לחשב את הסטייה מול מצלמת העין הקבועה (או בזוויות בעולם), ולחסום נעילה כשהמצלמה לא בעמדת העבודה.",
+      "retest_he": "שלוש נקישות גלגלת אחורה, לחיצה על 'פין' בלי גרירה: הציון חייב להיות 10, כמו בלי זום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'פין' מיד, בלי לכוון, נותן נקודות ומקדם את העבודה; אין ציון אפס",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[spam-taps].delta.score=30 (30 הקשות אקראיות)" },
+        { "type": "still", "ref": "phone/21-exploit-after.jpg (עבר משלב הפינה לשלב המסגרת)" },
+        { "type": "code", "ref": "src/game/h145/m-sorag.js:27-29 (beamScore מינימום 10)" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי לחשוב מתקדם ומקבל נקודות. ההבדל בין מכוון לא מכוון הוא רק 10 מול 40.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סטייה גדולה מ'נראה' = 0 נקודות ו'נכשל' (כלל 31), והאדן נשאר עקום בעולם; פין מיד אחרי ההגעה לא מתקבל.",
+      "retest_he": "רובוט exploit: 30 הקשות אקראיות לא מוסיפות ניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה בגלגלת מראה רק קיר",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.pos=[165,51.17,494.43], fov 14.68" },
+        { "type": "code", "ref": "src/game/h109/director.js:143-147 (משיכה לאחור בלי בדיקת התנגשות ובלי לפתוח את העדשה הצרה)" }
+      ],
+      "child_impact_he": "הילד מגלגל כדי לראות איפה הוא, ורואה קיר עם חלונות שחורים. סותר את כלל 66 'אף פעם לא קיר בלבד'.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:143",
+      "fix_he": "במבט אחורה: להרים את המצלמה מעל הגגות ולפתוח את העדשה הצרה (14°) לעדשה רגילה, או לעצור לפני קיר.",
+      "retest_he": "חמש נקישות גלגלת במשחקון: רואים את העזרה, הסורג וההר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב במחשב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; canvasOverlay=['h109-ui h139-act']" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:626-641 (f.button לא נבדק)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה כפתור ימני כמו בכל משחק, ושום דבר לא זז, או שהאדן זז במקום המבט.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:348 (hudEl חוסם את שכבת act3d)",
+      "fix_he": "בשכבת act3d: כפתור ימני תמיד עובר למבט של הבמאי.",
+      "retest_he": "גרירה בכפתור ימני במשחקון: המצלמה מסתובבת ואין תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת, וההוראות בשפת אגודלים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "בן 13 במחשב קורא 'ימין: הפין' ולוחץ קליק ימני או רווח. שום דבר לא קורה. מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "במחשב: חיצים להזזת האדן, רווח לפין, 1/2 לעיניים; הוראה לפי סוג הקלט (גרירה/קליק).",
+      "retest_he": "משחקון שלם במקלדת ועכבר בלי לגעת בכפתורי האגודל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מוטות המטרה ומוט הסגירה לא יורדים בסוף המשימה (כלל 69)",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/world3.js:208 (on = st.masts[k] && !st.ended), :212" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "כלי המדידה של עבודות קודמות עומדים בעולם עד סוף כל השלב, ואף חוסמים את העבודה הבאה (הממצא הראשון).",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד כל מוט כשאין עוד עבודה פתוחה שמכוונת אליו, ובכל מקרה להסתיר אותו כשהוא על קו ראייה פעיל.",
+      "retest_he": "אחרי הפינה: מבט מלמעלה, רק מה שנבנה נשאר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צעדי המשחקון רצים בטיימר גם כשהמצלמה בחוץ",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:56 (later = setTimeout), :396, :415 (cornerEye מזיז מצלמה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (העדכון נעצר במבט/מבט על, הטיימרים לא)" }
+      ],
+      "child_impact_he": "אם הילד מגלגל החוצה ברגע מעבר עין, המשחקון יכול לזרוק את המצלמה חזרה לעין או להחליף שלב בלי שראה.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/h109/director.js:1179",
+      "fix_he": "להריץ את ההשהיות בזמן המשחקון (A.t) ולא ב-setTimeout.",
+      "retest_he": "לגלול החוצה מיד אחרי נעילת ציר ראשון: המצלמה נשארת בחוץ עד שהילד חוזר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חשד: ביקור חוזר בפינה שנבנתה מאפס את מה שנשמר עוד לפני הסיום",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:376 (s.built=0, s.ang=[], s.layers=[] בתחילת הפינה)" },
+        { "type": "measure", "ref": "edge.cases[rapid-taps].delta.saveBytes=71 (השמירה נכתבת באמצע)" },
+        { "type": "guess", "ref": "לא נבדק אם פינה גמורה נפתחת שוב (כלל 2)" }
+      ],
+      "child_impact_he": "אם הפינה נפתחת שוב ויוצאים באמצע, הזרועות שנבנו יכולות להיעלם מהעולם.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לעבוד על עותק ולכתוב ל-st.gv רק בסיום.",
+      "retest_he": "פינה גמורה, כניסה חוזרת, רענון באמצע: הזרועות עדיין בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזום החוצה: 'המשחק ממתין' עולה על שורת ההוראה, ו'↩ מבט רגיל' לא נראה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "probes[wheel-out].backWayShown=null" },
+        { "type": "code", "ref": "src/game/h109/director.js:526-528" }
+      ],
+      "child_impact_he": "שני טקסטים זה על זה, ואין כפתור חזרה נראה; צריך לנחש לגלגל קדימה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:528",
+      "fix_he": "להזיז את 'המשחק ממתין' מתחת לשורה ולוודא שכפתור החזרה נראה מעל שכבת המשחקון.",
+      "retest_he": "צילום בזום החוצה: טקסט אחד קריא וכפתור חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 1.8 מיליון משולשים בפריים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=1816646, calls=226, geometries=460, textures=78" }
+      ],
+      "child_impact_he": "פי 3.6 מתקציב הנייד (500 אלף). בטלפון ילדים עלול להיות כבד. דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "LOD / הסתרת מבנים רחוקים בעדשה הצרה.",
+      "retest_he": "מדידה בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "החזרה מזום בגלגלת מדויקת ולא מאבדת מצב, ואין שגיאות או תקיעות ברענון, בהקשות מהירות ובכניסה חוזרת.",
+    "worst": "מוט מטרה של העולם עומד בדיוק על קו הראייה ומסתיר את הבד, כך שהמיומנות עצמה לא ניתנת לביצוע; ובנוסף אפשר לקבל 40 בזום אחורה ופין.",
+    "prototype": "במחשב זה ממשק טלפון: כפתורי אגודל, 'שמאל/ימין' של חצאי מסך, בלי מקלדת ובלי מבט בכפתור ימני. בזום רואים קיר.",
+    "needs_live": ["תחושת המשקל של הזזת האדן", "שיהוי בין גרירה לתזוזה", "אימות הניצול של זום+פין", "FPS בטלפון עם 1.8 מיליון משולשים", "האם המוט החוסם מופיע גם בפינות NE ו-SW", "האם ילד מבין את 'הבד נעלם' אחרי התיקון"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הפינה לא ניתנת לשחק כמתוכנן: מוט מטרה שנשאר בעולם עומד על קו הראייה ומסתיר את הבד, והציון לא תואם למה שהעין רואה. יש ניצול (זום אחורה ואז פין = 40) והקשות סתמיות נותנות נקודות. במחשב אין מקלדת, אין מבט בכפתור ימני, והזום מראה קיר."
+}

@@ -1,0 +1,254 @@
+{
+  "row": "b159:b164=nisuch1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:304 (כל המסך הוא אזור מגע, אין כפתורים צדדיים)" },
+        { "test_he": "החפץ עוקב אחרי האצבע (הכד נוטה, היין זורם)", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:290-298 (נבנה רק ספל גליל; אין כד ואין יין בעולם; ההטיה משנה רק מספר במודל) | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (כפתורי הסרגל העליון 50×44, צוותים חופף למסך הבית, overlap=true)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-113 (כל אצבע נתפסת בנפרד, אין שמירה מרב־מגע) + code:src/game/h159/act-stations3.js:304-316 (כל אצבע שעוזבת נספרת כסימן או מסיימת מזיגה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:310 (שחרור = stopPour) + code:src/game/h139/act3d.js:116 (pointercancel → up)" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/11-play-mid.jpg (כרטיס 340×90 במרכז; המנסך שצריך לראות אותו שוחה לא בפריים בטלפון) | still:pc/13-play-mid.jpg (במחשב הוא נראה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:331 (מזיגה 10 מילים, תשובה 11 מילים עם שלוש משוואות, שיר 13 מילים) | still:phone/11-play-mid.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:334 (היד מצוירת בכל פריים של שלב המזיגה, גם בזמן הגרירה); בשלבי התשובה והשיר אין יד כלל" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:299,337 (הממונה 'מראה' רק אייקונים שנדלקים, בלי יד ובלי צליל; המחוות החזקה, שלוש הקשות והחלקה למעלה לא מודגמות אף פעם) | still:phone/06-hit.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/11-play-mid.jpg (צריך לחכות שהמנסך ישתחווה, והוא מחוץ לפריים בטלפון; הסימן היחיד הוא אימוג׳י 🙇 ליד הכרטיס, code:src/game/h159/act-stations3.js:338)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:319,322,326 (גלישה, סדר שגוי ותקיעה באמצע: רק מילה קופצת ל-1.4 שניות, code:src/game/h139/act3d.js:151); אין יין נשפך בעולם" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:65 (סודרין מוקדם מאפס את כל התשובה, אבל ההודעה אומרת רק 'חכו שהמנסך ישתחווה') ; code:src/game/h159/act-stations3.js:301,314-315 (החזקה קצרה מ-0.35 שנ׳ או הקשה אחת או שתיים נבלעות בשקט)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:43-46 (מזיגה שגלשה לא חוזרת: מקבלים 20 ועוברים הלאה); בסדר הסימנים כן: הממונה מראה שוב (m-nisuch.js:66)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h159/m-nisuch.js:57 (בסוף פרק הלויים מחכים בלי גבול); אין טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-nisuch.js:36,45,74 (רק 40 או 20)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h159/m-nisuch.js:44 (שחרור מתחת לחצי לא נועל; אפשר להמשיך להטות)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/11-play-mid.jpg | code:src/game/h139/act3d.js:121 (direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:337 (שמות הסימנים 11px) | code:src/game/h139/act3d.js:177 (שורת רמז ארוכה מתכווצת עד 11px; שורות השיר והתשובה ארוכות) | measure:profiles.phone.hud.smallText (תוויות הסרגל 10.5px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:pc/13-play-mid.jpg + still:phone/05-play-early.jpg (סנוור האש על המזבח מכסה את המנסך ואת הספל)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:350-359 (נשימה = מדף באוויר, סוף = ירידה לקו + מילה 'נח על הקו')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:357 (פעימה רכה בכ-1 הרץ)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:320-327 (משפטים ענייניים, 'כל העזרה איתך!')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/11-play-mid.jpg (ממונה, סודרין, תרועה בלי המחשה; הסודרין מוצג כדגל אפור) | code:src/game/h159/act-stations3.js:320,331 (מנסך שוחה, דוכן, פרק, נשימה) | still:phone/01-open.jpg (קרן מערבית־דרומית)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:283-362 (אין קישורים או איומים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המחוות של התשובה (החזקה, שלוש הקשות, החלקה למעלה) לא מודגמות אף פעם",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:299 (שלב ההדגמה: רק שעון; אין צליל ואין יד)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:331,337 (רמז של 11 מילים; האייקונים 📯/🏳 לא מראים איזו תנועה לעשות)" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "phone/11-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה חצוצרה ודגל נדלקים, ואז 'עכשיו אתם'. הוא לא יודע שצריך להחזיק, להקיש שלוש פעמים או להחליק. הוא יקיש על האייקון, ולא יקרה כלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h159/kit159.js:37 (שלד stationAct: רמז טקסט בלבד)",
+      "fix_he": "הממונה מדגים כל סימן ביד מצוירת שעושה את התנועה עצמה (החזקה עם טבעת מתמלאת, שלוש נקישות, חץ החלקה), עם צליל החצוצרה של אותו סימן. רמז עד 5 מילים לכל סימן.",
+      "retest_he": "ילד שלא קרא את השורה עונה נכון על הרצף עד הניסיון השלישי; בצילום שלב ההדגמה רואים יד זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החזקה קצרה או הקשה אחת או שתיים נבלעות בשקט",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:301 (פחות משלוש הקשות ב-0.8 שנ׳ נמחקות בלי אירוע)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:314-315 (החזקה מתחת ל-0.35 שנ׳ נחשבת הקשה)" }
+      ],
+      "child_impact_he": "הילד 'מחזיק' רגע קצר, או מקיש פעמיים. אין צליל, אין מילה, אין כלום. הוא לא יודע אם טעה או שהמשחק תקוע.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "כל מגע מקבל תגובה מיידית: טבעת שמתמלאת בזמן החזקה (מלאה = תקיעה), נקודה לכל הקשה, וכשמשהו לא נספר מילה 'החזיקו עוד' או 'עוד הקשה'.",
+      "retest_he": "יומן אירועים: לכל pointerup בשלב התשובה יש אירוע נראה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במזיגה אין כד ואין יין בעולם: רק פס בצד שמאל",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:290 (ספל = גליל של 12 פאות; לא נבנה כד)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:298,334 (ההטיה משנה רק את הפס הצבוע בשמאל המסך)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "האצבע גוררת בימין, העיניים צריכות לקפוץ לפס בשמאל, ובעולם שום דבר לא נוטה ולא זורם. אין תחושה של מזיגה, וגלישה לא נראית.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "כד (מזרק) ביד הכוהן שנוטה לפי האצבע, זרם יין לספל, ספל שמתמלא עם קו סימון עליו עצמו, ויין שנשפך על הקרן כשגולש.",
+      "retest_he": "צילום אמצע מזיגה בטלפון: רואים כד נוטה וזרם; צילום גלישה: יין על האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אצבע שנייה או צביטה נספרות כמהלך",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 (כל pointerdown נתפס, בלי בדיקת מספר אצבעות)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:304-316 (בתשובה כל אצבע = סימן; במזיגה עזיבת אצבע אחת מסיימת את המזיגה)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות מלמעלה, או נוגע בטעות בשתי ידיים, מקבל 'לא כך: הממונה מראה שוב' או מסיים מזיגה חצי מלאה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "כשיש שתי אצבעות: מבטלים את המהלך של שתיהן ומעבירים לצביטה של המצלמה.",
+      "retest_he": "צביטה בשלב התשובה ובשלב המזיגה: אין אירוע wrong/poured; המצלמה מתרחקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'חכו שהמנסך ישתחווה', אבל בטלפון המנסך לא בפריים והוא לא באמת משתחווה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-play-mid.jpg (אין כוהן ליד הספלים בפריים)" },
+        { "type": "still", "ref": "pc/13-play-mid.jpg (במחשב הוא נראה, בתוך הסנוור)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:291,338 (הדמות לא מונפשת; הסימן הוא אימוג׳י 🙇 ליד הכרטיס)" }
+      ],
+      "child_impact_he": "הילד מחכה לרגע שהוא לא יכול לראות. הוא מחליק מוקדם, שומע 'עוד לא', וכל הרצף שלו נמחק.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "המנסך במרכז הפריים גם בטלפון, עם אנימציית שחייה ברורה, והכרטיס עובר לצד כדי לא לכסות אותו.",
+      "retest_he": "צילום טלפון ברגע bow: המנסך רואים ושוחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סודרין מוקדם מוחק את כל התשובה, אבל ההודעה אומרת רק 'חכו'",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nisuch.js:65 (answer=[], צריך לתקוע שוב מההתחלה)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:313" }
+      ],
+      "child_impact_he": "הילד מחכה כמו שנאמר לו, אבל שום דבר לא קורה, כי צריך קודם לתקוע שוב. הוא לא מבין למה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סודרין מוקדם לא מוחק את מה שכבר נענה נכון; או שההודעה אומרת 'מהתחלה: תקיעה'.",
+      "retest_he": "החלקה מוקדמת אחרי תקיעה נכונה: הצעד הבא המסומן הוא עדיין הסודרין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מזיגה שגלשה מקבלת את אותה חגיגה של הצלחה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nisuch.js:36,45 (גלישה = 20 בדרגת good)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (good מקבל X.hit וצליל הצלחה)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:319 (רק 'עלה על גדותיו' ל-1.4 שנ׳)" }
+      ],
+      "child_impact_he": "היין גלש, והמסך מעיף '+20' עם צליל טוב. הילד לא לומד שהייתה טעות, ואין לו הזדמנות לנסות שוב.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "גלישה מוצגת כ'כשר' בצבע ובצליל אחרים, עם יין על האבן; ברמה 1 מותר למזוג שוב.",
+      "retest_he": "גלישה מכוונת: צליל ומילה שונים מהצלחה, ונראה יין שנשפך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מ-12px בזמן המשחק",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:337 (תקיעה / הנפת הסודרין ב-11px)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: תוויות הסרגל העליון 10.5px" }
+      ],
+      "child_impact_he": "שמות הסימנים מתחת לאייקונים קטנים מדי לקריאה בטלפון, ושורת השיר הארוכה מתכווצת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "תוויות 14px לפחות; רמז קצר במקום הקטנה אוטומטית; תוויות הסרגל 12px לפחות.",
+      "retest_he": "מדידה ב-800×360 ו-640×360: אין טקסט מתחת ל-12px, הוראה 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: ממונה, סודרין, תרועה, מנסך שוחה, דוכן, פרק",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:320,331" },
+        { "type": "still", "ref": "phone/01-open.jpg ('הספלים בקרן מערבית־דרומית, הלויים על הדוכן')" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה סודרין או מי הממונה. הוא רואה דגל אפור ושם שלא מוכר לו.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כל מונח בפעם הראשונה עם תמונה בעולם: הסגן מניף בד לבן, הממונה מצביע, הלויים על המדרגות.",
+      "retest_he": "צילום הפעם הראשונה: לכל מונח בשורה יש חפץ או דמות מסומנים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סנוור האש מכסה את המנסך ואת הספל",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/13-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הכוהן והספל שבהם צריך להסתכל שטופים באור לבן, וקשה לראות אותם.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "להחליש את ההילה של אש המזבח כשהמצלמה קרובה, או להזיז את המצלמה כך שהאש לא בין העין לחפץ.",
+      "retest_he": "צילום מזיגה: הספל והכוהן בניגודיות מלאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד הרמז במזיגה לא נעלמת אחרי שמתחילים",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:334 (A.hand בלי בדיקת A.has('tilt'))" } ],
+      "child_impact_he": "היד ממשיכה לקפוץ גם כשהילד כבר גורר נכון.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לצייר את היד רק כשאין אצבע מטה.",
+      "retest_he": "צילום תוך גרירה: אין יד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי הסרגל העליון קטנים וחופפים, ופס 'עד כאן בנוי המשחק' נשאר בזמן המשחק",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: 50×44; tightGaps צוותים/מסך הבית overlap=true" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "נגיעה בפינה העליונה עלולה לפתוח מסך אחר; הפס 'בבנייה' מבלבל ומעמיס מעל שורת ההוראה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "יעדים 48×48 עם 8px מרווח; להסתיר את פס הבנייה בזמן משחקון.",
+      "retest_he": "מדידת HUD בטלפון בזמן משחקון: אין יעד קטן ואין חפיפה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שלב השיר: גל שמצויר מראש, נשימה נשארת באוויר וסוף פרק יורד לקו עם 'נח על הקו: תקיעה!', והלויים מחכים בלי גבול. רמז עקבי ולא רק בצבע.",
+    "worst": "שלב התשובה: הממונה 'מראה' אייקונים בלי יד ובלי צליל, ואז הילד צריך לנחש החזקה, שלוש הקשות והחלקה. מגע שלא נספר נבלע בשקט.",
+    "prototype": "המזיגה: גליל אחד בלי כד ובלי יין, והכול קורה בפס בצד המסך. הסימן לשחיית המנסך הוא אימוג׳י.",
+    "needs_live": [
+      "האם ילד בן 9 מבדיל בין החזקה של 0.35 שנ׳ להקשה",
+      "האם שלוש הקשות בתוך 0.8 שנ׳ נוחות לילד",
+      "נוחות גרירה של 140px למעלה ביד ימין בטלפון",
+      "האם הצלילים של תקיעה, תרועה וסוף פרק נשמעים שונים",
+      "רמות 2 ו-3 לא צולמו (נשימות, שני שירים, גל חיוור): הבנה של הנשימה מול סוף פרק",
+      "מסך הסיום והמסך המלא של 'מושלם' לא צולמו (הרובוט עצר בשלב התשובה)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "במשחק המזיגה מסתיימת לפני החצוצרות, והמנסך 'שוחה' אחרי שכבר מזג. לפי הערת המקורות באיפיון החצוצרות תוקעות לפני הניסוך, והסודרין מונף כשהכוהן שוחה לנסך.",
+      "rule_or_source": "docs/specs/nisuch-hayayin-he.md, 'לתקן' 2: 'החצוצרות תוקעות לפני הניסוך'; תמיד ז, ג: 'שחה לנסך, והניף הסגן בסודרין'",
+      "verified": false
+    },
+    {
+      "claim_he": "ברמה 1 הרצף הוא תקיעה וסודרין בלבד, בלי 'תקעו והריעו ותקעו'.",
+      "rule_or_source": "תמיד ז, ג: 'תקעו והריעו ותקעו' (מצוטט בקוד m-nisuch.js:2)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב לשיר, אבל ילד בן 9 בטלפון ייתקע בשלב התשובה: המחוות לא מודגמות, ומגע שלא נספר נבלע בשקט. המזיגה מתרחשת בפס בצד ולא בעולם, והטעויות מוצגות רק במילה שנעלמת. רמות 2–3 והסיום לא צולמו."
+}

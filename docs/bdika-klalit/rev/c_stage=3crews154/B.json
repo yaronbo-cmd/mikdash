@@ -1,0 +1,211 @@
+{
+  "row": "c:stage=3crews154",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (בחירת משימה, גודל צוות, כפתור מימון)", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0] קליק על כפתור → צליל tap אחרי 18ms והטקסט השתנה; code:src/game/nihul154/index.js:154-163" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; מסך DOM בלי מצלמה, play.screen.scroll='nothing scrolls on this screen'" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/base141/ui.js:195-215 (אין מאזין contextmenu על מסכי הבסיס; ב-src/game רק h139/h138/h136 חוסמים) — guess שהתפריט נפתח" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc לסגירה, Enter למימון, מספרים לגודל)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false; still:pc/06-after-keys.jpg המסך לא זז; code:src/game/base141/ui.js אין keydown" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/12-play-mid.jpg — כל התוכן ב-60% העליונים, 40% ריק כחול, כפתורי גודל 58px קטנים במרכז, מחירים בגופן 10.5px (code:src/game/nihul154/index.js:45-46)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:phone/07-play-mid.jpg ו-sheet-phone640.jpg — המסך נפרש בלי שבירה; measure:play.screen.open.clippedText=[]" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM שמכסה את כל העולם; אין לו מצלמה משלו ואין חפץ פעיל. הגלגלת והגרירה לא משנות דבר (measure:controls.zoomOutWorks=false, lookAroundWorks=false) וזה צפוי במסך כזה. הפועלים בעולם עומדים בגלגל המצלמה הרגיל של ההליכה.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (מסך DOM)" },
+        { "test_he": "המטרה בפריים אחרי זום/סיבוב", "result": "na", "evidence": "still:pc/03-wheel-out.jpg זהה ל-02" },
+        { "test_he": "חפץ פעיל בגודל ונקודת מגע", "result": "na", "evidence": "אין חפץ תלת־ממדי במסך" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "אין יחידת עבודה במסך" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר לממן בלי כסף, בלי פתיחה, בשבת או כשכבר יש משמרת", "result": "pass", "evidence": "code:src/game/nihul154/model.js:101-112" },
+        { "test_he": "תשלום אטומי לפי מזהה פעולה ונחיתת אבנים פעם אחת", "result": "pass", "evidence": "code:src/game/nihul154/model.js:111 ('s154:'+op), :151 ('s154land:'+op)" },
+        { "test_he": "תקרת המחסן ועודף לחצר בלי אובדן", "result": "pass", "evidence": "code:src/game/nihul154/model.js:86-89; still:pc/12-play-mid.jpg 'במחסן ההר 4 מתוך 12'" },
+        { "test_he": "אי אפשר לקבל אבן בלי לבצע מיומנות", "result": "fail", "evidence": "code:src/game/nihul154/model.js:28 quarryYield(0)=2 ו-:163 בלי בדיקת stars>0 — ביקור מחצבה שנכשל משלם 2 אבנים" },
+        { "test_he": "המחיר לא תלוי במניפולציה חיצונית", "result": "fail", "evidence": "code:src/game/nihul154/model.js:71,96 חצי מחיר לפי תאריך שעון המכשיר" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם / לא מסך מנותק", "result": "fail", "evidence": "still:pc/12-play-mid.jpg — דף כחול אטום שמסתיר את כל ההר (כלל 1: 'אין מסך נפרד, אין רקע כהה'); הפועלים מוצבים בעולם רק בדגל המחצבה של שלב 1 code:src/game/nihul154/index.js:105-108" },
+        { "test_he": "מה שנקנה נשאר ונראה (אבנים במחסן, צ'יפ למעלה)", "result": "pass", "evidence": "code:src/game/nihul154/index.js:305 (צ'יפ 🪨 בפס העליון), :159 persist אחרי מימון" },
+        { "test_he": "נשמר אחרי טעינה", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; קישור #stage=3 מוחק שמירה (shared.md §1)" },
+        { "test_he": "כלל 69: בסוף העבודה הפועלים והכלים יורדים, נשאר רק מה שנבנה", "result": "pass", "evidence": "code:src/game/nihul154/model.js:154 shift=null; code:src/game/nihul154/index.js:103-104 crewSync מסיר את הדמויות; :196 השליח הולך ומוסר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/nihul154/index.js:156-162 התשלום והמשמרת נשמרים יחד מיד" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul154/model.js:104-105 (busy), :151 op-id לנחיתה" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות על 'ממן משמרת' לא נותנות משמרת כפולה", "result": "pass", "evidence": "code:src/game/nihul154/model.js:105 busy; אבל op חדש בכל קליק :index.js:157 כך שהגנת op-id לא פועלת, רק busy" },
+        { "test_he": "הקשה כפולה לא מפעילה פעולה לא רצויה", "result": "fail", "evidence": "guess: אחרי מימון המסך מצויר מחדש ו'לעבודה!' יושב באותו מקום (code:src/game/nihul154/index.js:139,152,162) — קליק שני סוגר את הבית ושולח לעבודה" },
+        { "test_he": "פתיחה ראשונה לא נקטעת ולא נתקעת", "result": "fail", "evidence": "still:pc/02-ready.jpg..07 חלון 'בחרו מראה חדש' מעל המסך; still:pc/08-play-early.jpg,09-hit.jpg טקס מנעול; code:src/game/base141/ui.js:170, model.js:113" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "פתיחה ראשונה של המסך נקטעת בשני חלונות שלא קשורים אליו",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:170" },
+        { "type": "code", "ref": "src/game/base141/model.js:113" }
+      ],
+      "child_impact_he": "הילד לוחץ 'צוותי עבודה' ומקבל קודם 'בחרו מראה חדש' ואחריו מנעול שצריך להקיש עליו. המסך של הצוותים מאחור, מעומעם. הוא שוכח בשביל מה בא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:170",
+      "fix_he": "טקסים וחלונות בחירה של הבסיס יופיעו רק בבית עצמו, לא מעל מסך משנה שנפתח מכפתור או מקישור. או לתור אותם עד שהמסך נסגר.",
+      "retest_he": "שמירה חדשה, #stage=3#crews154: המסך נפתח נקי, החלונות מופיעים אחרי חזרה לבית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זה נראה כמו אפליקציה מוגדלת: תוכן בחלק העליון, חצי מסך ריק, כפתורים קטנים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:45-46" }
+      ],
+      "child_impact_he": "בן 13 במחשב רואה טופס כחול: שורות טקסט ארוכות למעלה, ארבעה ריבועי 58px במרכז, מחירים זעירים ו-40% ריק למטה. אין תחושה של משחק ניהול.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/css.js:74",
+      "fix_he": "פריסה למחשב: רוחב מוגבל וממורכז, כפתורי גודל צוות גדולים עם דמויות, מחיר בגופן קריא, ותמונה של המחצבה או הפועלים במקום השטח הריק.",
+      "retest_he": "צילום 1600×900: התוכן ממלא את המסך, אין שטח ריק מעל 20%, מחיר 14px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "Esc לא סוגר את המסך ואין קיצורי מקלדת",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[group=escape].reacted=false" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:195-215" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לצאת ולא קורה כלום; חייב לחפש את החץ בפינה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "Esc = חזור בכל מסך בסיס; Enter = הכפתור הראשי; 2–5 בוחרים גודל צוות.",
+      "retest_he": "פתיחת המסך, Esc: חוזרים לבית. Enter: מימון (כשיש כסף).",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני פותח את תפריט הדפדפן",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:195-215 (אין contextmenu)" },
+        { "type": "guess", "ref": "התפריט לא צולם" }
+      ],
+      "child_impact_he": "קליק ימני פותח תפריט של כרום ('שמור בשם', 'בדוק') באמצע המשחק.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "preventDefault על contextmenu בשכבת הבסיס כולה.",
+      "retest_he": "קליק ימני על המסך: אין תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביקור במחצבה שנכשל משלם 2 אבנים: אבן בלי מיומנות",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:28" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:163" }
+      ],
+      "child_impact_he": "ילד מגלה שאפשר להיכנס למחצבה, להיכשל מהר ולקבל 2 אבנים. ההבדל בין 0 כוכבים ל-3 הוא רק 2 אבנים, והעודף נערם בחצר בלי תקרה. החנות והמשמרות מאבדות משמעות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רק עבודה עם כוכב ומעלה משלמת (stars>0 בתנאי של :163); 0 כוכבים = 0 אבנים והאבן נסדקת וחוזרת. לשקול תקרה לחצר.",
+      "retest_he": "ביקור מחצבה שנכשל: המחסן לא עולה; ביקור ב-★: +2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חצי המחיר היומי לפי שעון המכשיר",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:71" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:96" }
+      ],
+      "child_impact_he": "שינוי תאריך בטלפון נותן חצי מחיר שוב ושוב. ילד בן 13 ימצא את זה.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/hooks/loop.js (dayKey)",
+      "fix_he": "בלי שרת אי אפשר למנוע לגמרי; לפחות לחסום תאריך שחוזר אחורה (לשמור את התאריך האחרון ולא לתת חצי מחיר כשהשעון חזר).",
+      "retest_he": "מימון, החזרת שעון יום אחורה ואז קדימה: אין חצי מחיר נוסף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה כפולה על 'ממן משמרת' נופלת על 'לעבודה!' ומוציאה מהמסך",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:139" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:162" },
+        { "type": "guess", "ref": "המימון לא צולם (0 דינרים)" }
+      ],
+      "child_impact_he": "דאבל־קליק במחשב: המשמרת נקנית, ומיד המסך נסגר והכהן הולך לעבודה בלי שהילד ראה את האישור.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "נעילת קלט של 400ms אחרי מימון, או 'לעבודה!' במקום אחר מהכפתור הקודם.",
+      "retest_he": "דאבל־קליק על 'ממן משמרת' עם כסף: נשארים במסך עם 'הפועלים יצאו'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המסך מסתיר את כל העולם, והפועלים שקנית עומדים רחוק במחצבה של שלב 1",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:105-108" }
+      ],
+      "child_impact_he": "הילד משלם דינרים ולא רואה אף פועל: הם במחצבה הרחוקה, והוא בונה בשלב 3. נשאר רק פס קטן בפינה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "אחרי מימון: משיכה קצרה של המצלמה אל המחצבה לראות את הצוות יוצא, או חלק מהצוות נושא אבנים ליד האתר הנוכחי.",
+      "retest_he": "מימון ואז הליכה: בתוך 10 שניות רואים לפחות פועל אחד של המשמרת בפריים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העולם כולו מרונדר מתחת למסך אטום (עומס סטטי)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=309, triangles=2452504" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=170, triangles=1239088, pixelRatio=1.5" },
+        { "type": "code", "ref": "src/main.js:896 pauseWorld משמש רק את אולם המשחקים (main.js:36)" }
+      ],
+      "child_impact_he": "בטלפון הסוללה והחום עובדים על הר שלא רואים בזמן שהילד קורא טבלה. במחשב 309 קריאות ציור ו-2.45 מיליון משולשים, מעל התקציב (300 / 500 אלף).",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/main.js:896",
+      "fix_he": "לעצור את הרינדור (pauseWorld) כשמסך בסיס אטום פתוח.",
+      "retest_he": "renderer.info בזמן שהמסך פתוח: 0 פריימים חדשים; בטלפון אמיתי: טמפרטורה וקצב.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי: תשלום אטומי לפי מזהה, חסימת משמרת כפולה, תקרת מחסן בלי אובדן, והפועלים יורדים מההר בסוף העבודה (כלל 69).",
+    "worst": "בפתיחה הראשונה שני חלונות זרים מכסים את המסך, ובמחשב זה טופס כחול עם חצי מסך ריק. ביקור מחצבה שנכשל עדיין נותן אבנים.",
+    "prototype": "הפריסה במחשב, כפתורי גודל 58px עם מחיר 10.5px, ואין מקלדת. הפועלים שנקנו לא נראים ליד השחקן.",
+    "needs_live": [
+      "מימון משמרת אמיתי עם דינרים: האישור, הפס, והפועלים בעולם (בשמירה חדשה יש 0 דינרים, לא צולם)",
+      "דאבל־קליק על ממן משמרת",
+      "רענון אחרי מימון: המשמרת והדינרים נשמרים",
+      "עומס וחום בטלפון כשהמסך פתוח והעולם מרונדר מתחתיו",
+      "האם ילד מוצא את הפועלים שלו במחצבה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM עם מודל אמין, אבל במחשב הוא נראה כמו אפליקציה מוגדלת בלי Esc ובלי מקלדת, ובפתיחה הראשונה נקטע בשני חלונות של הבסיס. ביקור מחצבה שנכשל נותן אבנים בלי מיומנות. המימון עצמו לא נבדק בראיות כי בשמירה חדשה יש 0 דינרים."
+}

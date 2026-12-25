@@ -1,0 +1,185 @@
+{
+  "row": "midrash:stage=1midrash",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על כפתור פותח את מה שכתוב עליו", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0] (קליק על 'שחק: שמות', צליל ui אחרי 20ms) + still:pc/09-play-mid.jpg" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; מסך DOM בלי מצלמה, הגלגלת גוללת את .mx-main (code:src/game/midrash/hub.js:231)" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code: אין מאזין contextmenu בתיקיית midrash ולא בשכבת .m147 (grep), לכן קליק ימני על המסך פותח את תפריט הדפדפן; דורש אישור חי" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc יוצא, סוגר חלון קבוצה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false; code: אין keydown באף קובץ של src/game/midrash (grep)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/01-open.jpg (לוח 'אתגר מומלץ' ריק ברובו, כ-530 על 720 פיקסלים); measure:profiles.pc.dom.texts שמות הקבוצות 11.5px ב-1600 רוחב; code:src/game/midrash/hub.js:210-275 אין שום :hover" },
+        { "test_he": "קליקים לא אובדים ולא מוכפלים", "result": "fail", "evidence": "code:src/game/ulam/kit.js:29 (אין חסימה של קליק כפול) + src/game/midrash/index.js:191-199 (קריאה שנייה מנקה ומריצה משחק שני, הראשון נשאר תלוי)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:pc/01-open.jpg, still:phone/10-end-budget.jpg (אותו מבנה, השורה התחתונה נגללת); measure:profiles.pc.play.screen.tablesFit=true" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך בסיס DOM אטום בלי מצלמה משלו; העולם מוקפא מתחתיו (code:src/game/midrash/index.js:57 B.hold(true)). זום, סיבוב ומשיכה לאחור לא חלים על מסך תפריט.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false, stateKept=true; מסך DOM" },
+        { "test_he": "המטרה בפריים, אין קיר, אין קפיצה", "result": "na", "evidence": "still:pc/01-open.jpg (אין עולם במסך)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "אין יחידת בנייה במסך הזה" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה, משקל", "result": "na", "evidence": "מסך תפריט בלי פיזיקה" },
+        { "test_he": "אי אפשר לצבור ניקוד בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/midrash/index.js:152 (מבחן משולב משלם 20 לכל כרטיס נכון בכל ניסיון) + :163 ('שוב' מריץ מחדש); מנוגד לאפיון §9 'תשלום רק על שיפור'" },
+        { "test_he": "סיבוב רגיל משלם פעם אחת לפריט ובונוס רק כהפרש", "result": "pass", "evidence": "code:src/game/midrash/model.js:88 (paid פעם אחת), :97-99 (בונוס כהפרש)" },
+        { "test_he": "מנעולים לא נעקפים", "result": "fail", "evidence": "code:src/game/midrash/index.js:241-252 (קישורי #shemot-G-L ו-#tik פותחים רמה ומבחן בלי בדיקת levelOpen או comboState.open)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם, לא מסך מנותק", "result": "fail", "evidence": "still:pc/01-open.jpg; code:src/game/midrash/index.js:42 (.m147 fixed inset:0 z-index:9000), hub.js:211 (רקע אטום), index.js:57 (העולם מוקפא)" },
+        { "test_he": "קשר לעולם: 'ראה בעולם' ופתיחת ערכים ממקום שנבנה (אפיון §1, §8)", "result": "fail", "evidence": "code: אין 'ראה בעולם' ואין שורת 'נפתח בבית המדרש' בקוד (grep); hub.js:139-170 לימוד בלי קישור לעולם" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "המסך לא בונה דבר" },
+        { "test_he": "כלי עבודה, מנופים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין עבודת בנייה; הרובוט גם לא הגיע לסוף (measure:profiles.pc.play.timedOut=true)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/midrash/games/common.js:17 (✕ = quit) → index.js:200 'if (!out) return open()' בלי שמירה; אפיון §12: 'סיבוב שנקטע ממשיך מאותו פריט'" },
+        { "test_he": "ההתקדמות נשמרת אחרי כל סיבוב", "result": "pass", "evidence": "code:src/game/midrash/index.js:215 B.persist() לפני התשלום" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/midrash/index.js:152" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/01-open.jpg לעומת phone/10-end-budget.jpg: הארנק חסר בפתיחה הראשונה; מעבר חי דורש וידאו" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/ulam/kit.js:29 + src/game/midrash/index.js:192 (קליק כפול מריץ שני משחקים, הראשון יתום)" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; מהקוד: רענון באמצע סיבוב מאבד את הסיבוב בלבד" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "fail", "evidence": "code:src/game/midrash/index.js:152,163 (מבחן משולב)" },
+        { "test_he": "המצב תקין בעלייה (הבסיס מוכן לפני המסך)", "result": "fail", "evidence": "still:pc/01-open.jpg (אין ארנק) לעומת still:phone/10-end-budget.jpg (יש ארנק); code:src/game/ulam/base.js:40 (purseBar מחזיר null כשהבסיס לא עלה), src/game/midrash/index.js:263 setTimeout(fromHash,0)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בית המדרש הוא מסך נפרד שמכסה את כל העולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/index.js:42" }, { "type": "code", "ref": "src/game/midrash/index.js:57" }, { "type": "code", "ref": "src/game/midrash/hub.js:211" } ],
+      "child_impact_he": "הילד יוצא מההר למסך חום של תפריט. אין שום קשר בין מה שהוא לומד לבין המקום שהוא בונה, ואין 'ראה בעולם'.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/base.js:81",
+      "fix_he": "להוסיף 'ראה בעולם' בלימוד (המצלמה טסה למקום), ושורת 'נפתח בבית המדרש' בסיכום עבודה כמו באפיון §1. לשקול מסך שקוף חלקית שהעולם נראה מאחוריו.",
+      "retest_he": "נגיעה ב'ראה בעולם' מעבירה למקום בעולם וחוזרת למסך; סיום עבודה שבונה מקום מראה שורה חדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יציאה באמצע סיבוב מוחקת את הסיבוב, בניגוד לאפיון",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/common.js:17" }, { "type": "code", "ref": "src/game/midrash/index.js:200" } ],
+      "child_impact_he": "ילד שענה על 5 מתוך 6 ויצא או רענן מתחיל מההתחלה. אפיון §12 מבטיח שהסיבוב ממשיך מאותו פריט.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/midrash/games/common.js:17",
+      "fix_he": "לשמור את מצב הסיבוב (פריטים ותשובות) ב-G.midrash בכל תשובה, ולהציע 'להמשיך?' בכניסה הבאה.",
+      "retest_he": "לענות על 3 פריטים, לרענן, לחזור: הסיבוב ממשיך מהפריט הרביעי בלי תשלום כפול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבחן משולב משלם שוב בכל ניסיון: אפשר לצבור נקודות בלי סוף",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/index.js:152" }, { "type": "code", "ref": "src/game/midrash/index.js:163" } ],
+      "child_impact_he": "ילד בן 13 יגלה מהר שאותו מבחן נותן 20 לכל כרטיס בכל פעם. הוא יחזור עליו שוב ושוב לנקודות במקום ללמוד. זה מנוגד לאפיון §9 ('תשלום רק על שיפור').",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לשלם רק את ההפרש מעל rec.best (כמו ב'איפה אני', index.js:177).",
+      "retest_he": "שני ניסיונות זהים במבחן משולב: השני משלם 0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מוגדלת",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "measure", "ref": "profiles.pc.dom.texts: שמות הקבוצות font=11.5" }, { "type": "code", "ref": "src/game/midrash/hub.js:225-234" } ],
+      "child_impact_he": "ב-1600 רוחב שליש מהמסך הוא לוח בהיר וריק עם כפתור אחד למטה. שמות הקבוצות זעירים. אין תגובת ריחוף לעכבר. זה מרגיש כמו טופס.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/kit.js:19",
+      "fix_he": "פריסה למחשב: לוח המלצה קומפקטי עם תצוגה מקדימה, שמות קבוצות 14px ומעלה, מצב hover לכל כפתור.",
+      "retest_he": "צילום 1600×900: אין שטח ריק גדול, ריחוף מסמן כפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר את המסך ולא את חלון הקבוצה",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false" }, { "type": "code", "ref": "src/game/midrash (אין keydown בשום קובץ)" } ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לצאת ושום דבר לא קורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/kit.js:19",
+      "fix_he": "Esc סוגר את החלון העליון (חלון קבוצה, אחר כך המסך); מספרים 1-3 ללשוניות.",
+      "retest_he": "Esc בחלון קבוצה סוגר אותו; Esc נוסף חוזר לעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ימני על המסך פותח את תפריט הדפדפן",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "אין מאזין contextmenu על .m147 (src/game/midrash/index.js:57)" }, { "type": "guess", "ref": "לא צולם" } ],
+      "child_impact_he": "קליק ימני מציג תפריט 'שמור בשם/בדוק', וזה שובר את תחושת המשחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/midrash/index.js:57",
+      "fix_he": "preventDefault ל-contextmenu על שכבת .m147 ושכבות ה-DOM של האולם והבסיס.",
+      "retest_he": "קליק ימני על המסך: אין תפריט דפדפן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קליק כפול על 'שחק' מריץ שני משחקים, הראשון נשאר תלוי",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/kit.js:29" }, { "type": "code", "ref": "src/game/midrash/index.js:191-199" } ],
+      "child_impact_he": "בדרך כלל לא נראה, אבל משחק יתום נשאר בזיכרון עם הצלילים והטיימרים שלו; ילד שלוחץ מהר יכול לשמוע צליל כפול.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/kit.js:29",
+      "fix_he": "דגל busy ב-play/combo/eifo, או חסימת קליק שני ב-btn תוך 300ms.",
+      "retest_he": "קליק כפול על 'שחק': נפתח משחק אחד בלבד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בפתיחה הראשונה חסר הארנק (נקודות ודינרים) בראש המסך",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "still", "ref": "phone/10-end-budget.jpg" }, { "type": "code", "ref": "src/game/ulam/base.js:40" }, { "type": "code", "ref": "src/game/midrash/index.js:263" } ],
+      "child_impact_he": "בכניסה הראשונה אין נקודות למעלה. אחרי משחק הן מופיעות. נראה לא יציב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/base.js:40",
+      "fix_he": "לצייר את הארנק מחדש כשהבסיס עולה (אירוע מוכנות), או לפתוח את המסך מהקישור רק אחרי שהבסיס עלה.",
+      "retest_he": "טעינה נקייה של #stage=1#midrash: הארנק בצילום הפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קישורים ישירים עוקפים מנעולים של רמות ומבחנים",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/index.js:241-252" } ],
+      "child_impact_he": "ילד שמגלה את הקישור (#shemot-1-4, #tik) משחק רמה נעולה ומקבל עליה נקודות ושליטה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בדיקת levelOpen ו-comboState.open בכניסה מקישור, או לשמור את הקישורים לרובוט בלבד (דגל).",
+      "retest_he": "#shemot-1-4 בשמירה חדשה פותח את המסך עם 'נעול', לא את המשחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרט הפתיחה של שלב 1 רץ מתחת למסך בית המדרש",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.sounds: whoosh tGame 0, stamp tGame 577; ready.state.phase='film' עד tGame 42511" } ],
+      "child_impact_he": "שומעים צלילים של סרט שלא רואים; כשסוגרים את המסך לא ברור אם הפתיחה של ההר כבר עברה.",
+      "systemic": true, "layer": "world", "shared_code": "src/main.js:1024",
+      "fix_he": "כשבית המדרש נפתח מקישור, לעצור את סרט הפתיחה (או לדלג עליו) ולהמשיך אותו בסגירה.",
+      "retest_he": "פתיחה מ-#stage=1#midrash, סגירה: סרט הפתיחה מתחיל אז, בלי צלילים קודם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה של העולם מאחורי מסך אטום",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready]: calls=197, triangles=2042900, textures=108" } ],
+      "child_impact_he": "פי 4 מתקציב המשולשים, אבל העולם מוקפא מתחת למסך (B.hold), כך שזה רק אינדיקציה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/index.js:2407",
+      "fix_he": "לוודא במכשיר אמיתי שבזמן שהמסך פתוח העולם לא מצויר בכלל.",
+      "retest_he": "טלפון אנדרואיד: FPS וטמפרטורה עם בית המדרש פתוח 5 דקות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הניקוד של סיבוב רגיל אטום לניצול: 10 לפריט פעם אחת והבונוס רק כהפרש (model.js:88, :97-99), והשמירה נעשית לפני התשלום.",
+    "worst": "מבחן משולב שמשלם מחדש בכל ניסיון, ויציאה באמצע שמוחקת את הסיבוב בניגוד לאפיון.",
+    "prototype": "במחשב: לוח המלצה ריק וגדול, טקסט 11.5px, בלי ריחוף, בלי מקלדת. מסך תפריט מנותק מהעולם בלי 'ראה בעולם'.",
+    "needs_live": [ "קליק ימני: האם מופיע תפריט דפדפן", "קליק כפול על 'שחק'", "רענון באמצע סיבוב ומה נשמר", "האם העולם באמת לא מצויר מתחת למסך (FPS בטלפון)", "סרט הפתיחה של שלב 1 מתחת למסך" ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך תפריט DOM תקין ויציב (אין שגיאות), ומודל הניקוד של סיבוב רגיל טוב. אבל הוא מנותק מהעולם, יציאה באמצע מוחקת את הסיבוב, ומבחן משולב נותן נקודות בלי סוף. במחשב הוא נראה כמו אפליקציה מוגדלת בלי מקלדת. לא מאושר."
+}

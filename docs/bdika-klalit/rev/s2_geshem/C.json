@@ -1,0 +1,227 @@
+{
+  "row": "s2:geshem",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:94-97 (שלב החיפוש: כל גרירה לאורך הקו שעוברת ליד נקודה קבועה מצליחה; אין תשובה שגויה). רק שלב העגורן (מיקום ומהירות הורדה) משנה כוכבים: act-events.js:133" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h146/act-events.js:113-117 (5.8 שניות של לילה ושחר לפני פעולה ראשונה, בלי דילוג); still:pc/02-ready.jpg, still:pc/07-play-layla-s1.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h146/act-events.js:101 (pts:0 תמיד), :130 (בונוס 'תיקון' 20 קבוע לכל תוצאה); רק הכוכבים לפי dev בשורה 133" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h146/site2.js:137-156 (אירוע אקראי, לא תחנה; לא חוזר ברצף; אין כפתור 'שוב')" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h146/act-events.js:125 (אותו עגורן של 'מורידים את הענק' ברמה א, תנודה 8 ס\"מ שדועכת לבד, בלי פעימות)" },
+        { "test_he": "אין הצלחה בהמתנה או הקשה סתמית", "result": "fail", "evidence": "measure:edge.cases[release-mid-drag] גרירה גנרית של הרובוט העבירה לשלב העגורן (still:phone/12-edge-release-mid-drag.jpg); code:act-events.js:118 במסלול 'יבש' אין שום קלט ומקבלים 3 כוכבים" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק; אין רצף פריימים). בקוד: בזמן הגרירה יש רק שובל דהוי, בלי צליל או רטט עד הפגיעה: act-events.js:144-150" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h146/act-events.js:114-116 (5.8 שניות שבהן כל מגע לא נתפס: claim מחזיר null כי phase='night'), :97 עוד 0.9 שנייה אחרי המציאה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h146/act-events.js:96-97 (צליל chime, רטט, מילה קופצת, ניצוצות, טבעת זהב); act-menof.js:84-88 (אבק, רעד, thud, רטט, גל זהב בהנחה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h146/kit2.js:16-18 (drainDamage מושך רק נזק; אירוע score של העגורן לא מגיע ל-X.hit/X.quick, אין 'מדויק!' על הושבה מדויקת); act-menof.js:84-88 אותה חגיגה לכל ציון" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h146/act-events.js:101 (perfect:false קבוע) → director.js:1023 לעולם לא מסך מלא, גם בהושבה של 1 ס\"מ (כלל 60)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ פעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:38 (האבן התלויה = BoxGeometry בצבע אחיד flatShading, הזיזים קופסאות); code:act-events.js:146-150 (המישק הרטוב והמקום הפתוח הם קו ועיגול דו־ממדיים על הקנבס, לא מים או אבן רטובה בעולם); still:pc/09-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/09-play-mid.jpg (אבן ועץ נבדלים בצבע בלבד, בלי מרקם; המים = פס כחול שטוח); הגשם והלילה בעולם טובים: still:pc/02-ready.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h139/act3d.js:54 (A.box) ו-act-menof.js:38; יד־רמז היא אמוג'י ☝ act-events.js:150; still:pc/09-play-mid.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg, still:phone/12-edge-release-mid-drag.jpg (האבן המורמת מוסתרת מאחורי פס ההוראה וקפסולת היעד)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "unknown", "evidence": "code:act-events.js:135 K.crane.kohen(X) (כהן בגלגל הדריכה); still:phone/04-drag-right-half.jpg (גלגל קטן בפינה, לא רואים דמות עובדת ליד האבן); אין צילום של שלב ההושבה במחשב" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h146/site2.js:66 ו-:24 (האירוע נפתח תמיד ברמה 1); act-events.js:125 (עגורן lv:1, swing:8 קבוע); map.json notes: 'one level only'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:act-events.js:148,150 (התשובה מצוירת מראש כעיגול כהה, והיד תמיד מוצגת); אין רמה בלי עזרה" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:24-25 (רמה א: דעיכה 15%, בלי פעימות; אין כישלון מוחלט)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:act-events.js:93-97 (גרירה לאורך המישק שקטה עד הפגיעה)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:act-events.js:96 chime; act-menof.js:85 thud; act-menof.js:82 rope" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:kit2.js:16-18 ו-act-events.js:101 (אין X.quick ואין מסך מושלם, לכן אין צליל מושלם)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:kit2.js:17 → act3d.js:91 (קול תקלה ו-crack); act-menof.js:91 grind בשפשוף" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:director.js:1024-1026 (צלילי הכוכבים והבונוס של הבמאי); measure:eventLog.sounds = whoosh, stamp, splash בלבד, הרובוט לא הגיע לסוף" },
+        { "test_he": "אין הצטברות ויש השתקה", "result": "unknown", "evidence": "guess: ההשתקה גלובלית ב-audio.js; לא נבדק" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h146/site2.js:120 (התיקון נשמר באבן: טוב), אבל אין רמה עולה, אין שיא, ואי אפשר לבחור לחזור: site2.js:147-156 אירוע אקראי בסיכוי 1/3" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:act-events.js:101,130 (pts 0 ובונוס קבוע; רק כוכבים לפי dev בשורה 133)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שלב 'מצאו איפה המישק פתוח' הוא חיפוש מזויף: התשובה מצוירת מראש, וכל העברת אצבע מצליחה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:148 (עיגול כהה בדיוק על find.at, מוצג מההתחלה)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:94-96 (כל נקודה במרחק 60px מהקו, בטווח ±8% מהנקודה הקבועה, מצליחה; אין טעות אפשרית)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:121 (רק שני מקומות אפשריים: 0.28 או 0.72)" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg (הנקודה הכהה נראית על הקו)" },
+        { "type": "measure", "ref": "edge.cases[release-mid-drag]: גרירה גנרית של 72px העבירה לשלב העגורן (still:phone/12-edge-release-mid-drag.jpg)" }
+      ],
+      "child_impact_he": "הילד רואה נקודה, מעביר עליה אצבע, ו'מצא'. אין כאן חיפוש ואין מה לחשוב. זו הקשה סתמית שמתחפשת לאתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להסתיר את התשובה: המישק כולו רטוב באותה מידה, והילד מרגיש (רטט ועוצמת צליל) או רואה (טיפות שמחלחלות) לפי רוחב הפתח. הוא מסמן מקום אחד, וטעות עולה בניסיון. המקום נקבע לפי האבן האמיתית שהילד הניח, לא שני ערכים קבועים.",
+      "retest_he": "גרירה גנרית לאורך כל הקו לא מצליחה לבד; סימון במקום הלא נכון מראה בעולם שהמישק סגור שם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קטע לילה ושחר של כ-6 שניות לפני כל משחק, בלי דילוג ובלי קלט",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:113-117 (3000ms + 2800ms המתנה)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:138 (claim לא מקבל אצבע עד phase='find')" },
+        { "type": "still", "ref": "phone/02-ready.jpg, phone/05-play-layla-s1.jpg (שורת טקסט ארוכה של 14 מילים)" }
+      ],
+      "child_impact_he": "הילד נוגע במסך ושום דבר לא קורה. בפעם הראשונה זה יפה, מהפעם השנייה זה זמן מת.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "פעם ראשונה מלא, בפעמים הבאות שנייה אחת או דילוג במגע. לקצר את השורה, ואת המקור להעביר לכרטיס או לספר המידות.",
+      "retest_he": "ביקור שני: הפעולה הראשונה אפשרית תוך שנייה; מגע מדלג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה אחת בלבד: האירוע תמיד ברמה 1, והעגורן תמיד ברמה הקלה ביותר",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:66 (mission(e.k, 1, e.place))" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:125 (craneKit lv:1, swing:8)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:18 (רמה א: תנודה שכמעט נעצרת לבד, בלי פעימות)" }
+      ],
+      "child_impact_he": "ילד שכבר הושיב אבנים ברמה ב וג עם פעימות, מקבל שוב את הגרסה הכי קלה. אין אתגר ואין חידוש (נגד כלל 29).",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h146/site2.js:66 (גם sgira ו-memune נפתחים ברמה 1)",
+      "fix_he": "להעביר לעגורן את הרמה שהילד הגיע אליה ב'מורידים את הענק' (st.lv.menof), ולהוסיף לכל ביקור כלל: שני מישקים פתוחים, אבן שכנה, רוח שמגדילה תנודה.",
+      "retest_he": "ילד ברמה 2 של המנוף: האירוע מבקש פעימות; טבלת רמות לאירוע בקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הושבה מדויקת לא מקבלת 'מושלם!', ומסך המושלם חסום לתמיד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/kit2.js:16-18 (drainDamage מעביר רק נזק; אירוע score של העגורן לא מגיע ל-X.hit ול-X.quick)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:101 (perfect:false קבוע)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1023-1024 (מסך מלא רק כש-perfect)" }
+      ],
+      "child_impact_he": "הושבה של סנטימטר אחד ושל שלושה סנטימטרים נשמעות ונראות אותו דבר (אבק, חבטה). הילד לא יודע שעשה מושלם, ואין לו סיבה לנסות לדייק (נגד כללים 60 ו-64).",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h146/kit2.js:16 (משותף לאירועי שלב 2 ולמשקוף)",
+      "fix_he": "במשחקון התיקון לשלוח את ציון ההושבה ל-X.quick גם אם לא נותנים נקודות על ההנחה עצמה; perfect = dev<=1 ובלי נזק.",
+      "retest_he": "הושבה בתוך 1 ס\"מ: הבזק זהב, 'מושלם!', צליל, ובסוף מסך מלא. הושבה של 2-3 ס\"מ: בלי כל אלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן והמישק הרטוב נראים כמו אבטיפוס: קופסה בצבע אחיד וקו דו־ממדי",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:38 (stoneMesh: BoxGeometry בצבע אחיד, flatShading, זיזים קופסאות)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:146-150 (הרטיבות: A.seg ו-A.disc על קנבס שקוף, לא בעולם)" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" }
+      ],
+      "child_impact_he": "הסיפור הוא גשם שחושף מישק פתוח, אבל הילד לא רואה מים או אבן כהה מרטיבות, רק פס כחול מצויר. האבן ההורדיאנית היא קופסה חלקה בלי שוליים מסותתים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box לכל משחקוני שלבים 0-4)",
+      "fix_he": "אבן עם שוליים מסותתים ומרקם; רטיבות כחומר בעולם (האבן מתכהה, טיפות מחלחלות מהפתח, נקז קטן למטה).",
+      "retest_he": "צילום 800×360 של שלב החיפוש: רואים אבן רטובה ומים שיוצאים מהפתח, בלי קו קנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון האבן המורמת מוסתרת מאחורי פס ההוראה וקפסולת היעד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" },
+        { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg" }
+      ],
+      "child_impact_he": "הילד מניף אבן שהוא בקושי רואה. הצללית של החפץ העיקרי נבלעת ב-HUD.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h146/act-menof.js:144-146 (menofCam)",
+      "fix_he": "בשלב העגורן להוריד את המצלמה או להזיז את הרמז למטה (A.hintY), כך שהאבן כולה מתחת לפס העליון.",
+      "retest_he": "800×360 ו-640×360 בשלב העגורן: האבן כולה גלויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: אי אפשר לבחור את האירוע, אין שיא ואין רמה עולה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:147-156 (eventAfter: אקראי, סיכוי שליש, לא פעמיים ברצף)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:130 (בונוס קבוע 20)" }
+      ],
+      "child_impact_he": "הילד לא יכול ללכת ולשחק שוב כשהוא רוצה (נגד כלל 2), ואין לו מה לשפר. מה שטוב: התיקון נשמר באבן בעולם (site2.js:120).",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h146/site2.js:147",
+      "fix_he": "סימן עבודה קבוע בעולם על כל מישק פתוח מעל 1 ס\"מ, שאפשר ללכת אליו; שיא 'החומה הכי יבשה' לפי סכום הסטיות.",
+      "retest_he": "אחרי הנחה עם סטייה: רואים בעולם מישק פתוח ונכנסים לתקן בלי לחכות לאירוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסלול 'יבש': משחקון בלי שום קלט שנותן 3 כוכבים ובונוסים",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:118" } ],
+      "child_impact_he": "הילד צופה בגשם ומקבל כוכבים בלי לגעת. זה תגמול על עבודה קודמת, אבל מוצג כמשחקון.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להציג את זה כרגע תגמול קצר בעולם (החומה מתייבשת אחידה) בלי מסך כוכבים של משחקון.",
+      "retest_he": "כל המישקים סגורים: אין כוכבי משחקון, יש רגע תגמול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימון המושב צהוב-זהב ולא סימון אתר",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:43-52" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" }
+      ],
+      "child_impact_he": "פס צהוב זוהר על האבן נראה כמו ממשק, לא כמו אתר בנייה (כלל 9).",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h146/act-menof.js:43",
+      "fix_he": "קו סיד או חוט על הנדבך, עם הבהק זהב רק ברגע הנגיעה.",
+      "retest_he": "צילום שלב העגורן: אין פס צהוב קבוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב החיפוש שקט: אין צליל או רטט בזמן הגרירה עצמה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:93-97" } ],
+      "child_impact_he": "האצבע זזה על הקו ואין שום תגובה עד הפגיעה, אז אין 'חם-קר' שמוביל.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "טפטוף שמתחזק ככל שמתקרבים לפתח, ורטט קל.",
+      "retest_he": "יומן אירועים: צלילים במהלך הגרירה, בעוצמה עולה ליד הפתח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון והאווירה: לילה, גשם ושחר בעולם עצמו (still:pc/02-ready.jpg), והתיקון נשמר באבן של הילד (site2.js:120). זו תוצאה אמיתית של איכות ההנחה הקודמת.",
+    "worst": "אין כאן מיומנות: התשובה ל'איפה פתוח' מצוירת מראש ומספיקה העברת אצבע, ואחר כך עגורן ברמה הכי קלה. הושבה מושלמת לא מקבלת שום הבדל בתגובה.",
+    "prototype": "אבן קופסה בצבע אחיד, רטיבות כקו כחול על קנבס, יד אמוג'י, ו-perfect:false קבוע בקוד.",
+    "needs_live": [
+      "תחושת העגורן ברמה א והאם יש בה אתגר בכלל",
+      "שיהוי בין גרירה לשובל ולפגיעה",
+      "אורך קטע הלילה והשחר בביקור שני",
+      "עוצמת הצלילים (splash, chime, thud) והאם הם נבדלים",
+      "סוף המשחקון: כוכבים, בונוסים ומשיכה לאחור (הרובוט לא הגיע לסוף)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הציטוט מתענית כג, א מדבר על בניית ההיכל, והמשחק מצמיד אותו לחומת העזרה. כדאי לסמן 'המחשה' או לנסח 'כמו בבניין ההיכל'.",
+      "rule_or_source": "כלל 37 ברשימת הכללים: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; תענית כג, א: 'בשעה שהיו בונין את ההיכל היו יורדין גשמים בלילה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הלילה שופט הוא רעיון יפה (הגשם חושף את המישק הכי פתוח של הילד), אבל המימוש הוא קטע צפייה, חיפוש מזויף שהתשובה בו מצוירת מראש, והושבה בעגורן ברמה הקלה ביותר, ברמה אחת בלבד. אין 'מושלם!' ואין מסך מושלם, והמראה הוא קופסאות וקווים על קנבס. לא מאושר."
+}

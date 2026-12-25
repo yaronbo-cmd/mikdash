@@ -7,6 +7,28 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as THREE from 'three';
 import { createAnimals } from '../../../animals.js';
+import { ambientDmut, dmutOn } from '../../dmuyot/index.js'; import { GOVA1 } from '../../dmuyot/gova.js';   // ── bamai-2 ──
+
+/* ── bamai-2 ── the game's own animals (with bones and motion) stand where the old low-poly flock's stood: they follow its place and turn, and
+ * the numbered points sit on their bones. Birds keep the old points (their size is the same). */
+const REAL = { lamb: 'keves', ram: 'keves', goat: 'sair', bull: 'par', calf: 'par', dove: 'ben-yona', turtledove: 'tor' };
+function realBeast(scene, herd, h, d, kind) {
+  const id = REAL[kind]; if (!GOVA1 || !dmutOn() || !id || !(globalThis.__DMUT_FILES && globalThis.__DMUT_FILES[id])) return null;
+  const P = d.piv, H = d.bird ? (P[1][1] + 0.12) * 1.15 : P[7][1] * 1.12, G = new THREE.Group(); scene.add(G); const F = ambientDmut(G, id, H), S = { G, F, H, B: null };
+  const v = new THREE.Vector3();
+  F.ready.then(() => { h.K.mesh.visible = false; const B = []; F.root.updateWorldMatrix(true, true); F.root.traverse((n) => { if (n.isBone) B.push(n); }); S.B = B; });
+  S.step = () => { G.position.set(h.x, h.y, h.z); G.rotation.y = h.yaw; };
+  const at = (n) => G.worldToLocal(n.getWorldPosition(v)).toArray();
+  S.spot = (sid) => {
+    if (!S.B || !S.B.length || d.bird) return null; const T = S.T || (S.T = {}), t = performance.now(); if (S.t0 && t - S.t0 < 30) return T[sid] || null; S.t0 = t;
+    const pick = (re, f) => { let b = null, q = -1e9; for (const n of S.B) { if (!re.test(n.name)) continue; const p = at(n), k = f(p); if (k > q) { q = k; b = p; } } return b || [0, H * 0.6, 0]; };
+    const nose = pick(/^head/, (p) => p[2]), top = pick(/^head/, (p) => p[1]), sp = pick(/^spine/, (p) => -Math.abs(p[2])), tail = pick(/^tail/, (p) => -p[2]), leg = pick(/^frontLeg/, (p) => p[0] - Math.abs(p[1] - H * 0.3) * 2), hind = pick(/^rearLeg/, (p) => p[0] - Math.abs(p[1] - H * 0.35) * 2), w = 0.2 * H;
+    T.min = [w * 0.9, sp[1] + 0.02 * H, sp[2] + 0.12 * H]; T.or = [w, sp[1] - 0.1 * H, sp[2] - 0.16 * H]; T.shalem = [hind[0] + 0.04 * H, H * 0.2, hind[2]]; T.regel = [leg[0] + 0.05 * H, H * 0.18, leg[2]];
+    T.ozen = [0.13 * H, top[1], top[2] - 0.03 * H]; T.ayin = [0.09 * H, (top[1] + nose[1]) / 2 + 0.03 * H, (top[2] + nose[2]) / 2]; T.chotem = [0, nose[1], nose[2] + 0.03 * H]; T.keren = [0.02 * H, top[1] + 0.1 * H, top[2]]; T.gil = [0.1 * H, (nose[1] + sp[1]) / 2, (nose[2] + sp[2]) / 2 + 0.04 * H];
+    T.zanav = [0.02 * H, tail[1], tail[2] - 0.02 * H]; T.zachar = [0.08 * H, sp[1] - 0.24 * H, sp[2] - 0.16 * H]; return T[sid] || null;
+  };
+  return S;
+}
 
 function spotLocal(d, id) {
   const P = d.piv, k = P[0][1];
@@ -49,8 +71,8 @@ export function createView(host, o = {}) {
   floor.rotation.x = -Math.PI / 2; scene.add(floor);
   const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 2.68, 64), new THREE.MeshBasicMaterial({ color: 0xc9b48a })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; scene.add(ring);
   const herd = createAnimals({ scene, camera });
-  const h = herd.add(o.kind || 'lamb', 0, 0, { yaw: 0.95 - Math.PI / 2 + 0.3, y: 0, calm: true, scale: 1 });
-  const d = h.K.d;
+  const h = herd.add(o.kind || 'lamb', 0, 0, { yaw: 0.95 - Math.PI / 2 + 0.3, y: 0, calm: true, scale: 1, exact: true });
+  const d = h.K.d, RB = realBeast(scene, herd, h, d, o.kind || 'lamb'), spotAt = (id) => (RB && RB.spot(id)) || spotLocal(d, id);   // ── bamai-2 ──
   const R0 = Math.max(0.6, d.r);
   const target = new THREE.Vector3(0, d.bird ? d.piv[0][1] : d.piv[0][1] * 0.78, 0);
   // the orbit: theta around, phi up, dist
@@ -99,7 +121,7 @@ export function createView(host, o = {}) {
   }
   /** turn the camera to a part (the "next point" of a tour) */
   function focus(id) {
-    const p = spotLocal(d, id);
+    const p = spotAt(id);
     const a = Math.atan2(p[0], p[2]);
     want.th = a; want.ph = Math.max(0.1, Math.min(0.8, (p[1] - target.y) / R0 + 0.25)); want.dist = R0 * (d.bird ? 2.6 : 2.5);
   }
@@ -116,7 +138,7 @@ export function createView(host, o = {}) {
     target.x += ((inT && h.path ? h.x * 0.6 : 0) - target.x) * k;
     camera.position.set(target.x + Math.sin(cam.th) * Math.cos(cam.ph) * cam.dist, target.y + Math.sin(cam.ph) * cam.dist, target.z + Math.cos(cam.th) * Math.cos(cam.ph) * cam.dist);
     camera.lookAt(target);
-    herd.update(dt);
+    herd.update(dt); if (RB) RB.step();
     renderer.render(scene, camera);
     // the dots follow the body (hidden on the far side and while it walks in)
     const cy = Math.cos(h.yaw), sy = Math.sin(h.yaw);
@@ -125,7 +147,7 @@ export function createView(host, o = {}) {
     const pos = [];
     for (const s of spots) {
       const b = dots.get(s.id); if (!b) continue;
-      const p = spotLocal(d, s.id);
+      const p = spotAt(s.id);
       v.set(h.x + p[0] * cy + p[2] * sy, h.y + p[1], h.z - p[0] * sy + p[2] * cy);
       const far = camera.position.distanceTo(v) > dc + R0 * 0.18;
       v.project(camera);
@@ -156,6 +178,6 @@ export function createView(host, o = {}) {
     setSpots, focus, walkIn, home: () => Object.assign(want, home),
     /** px: slide the picture left by px (the loupe covers the right side in RTL); 0 = centred */
     shift(px) { shiftWant = px || 0; },
-    dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* */ } canvas.remove(); layer.remove(); },
+    dispose() { alive = false; if (RB) { scene.remove(RB.G); } cancelAnimationFrame(raf); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* */ } canvas.remove(); layer.remove(); },
   };
 }

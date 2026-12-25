@@ -1,0 +1,280 @@
+{
+  "row": "s7:only=vault",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (ראש התמוכה, הטריז, כתף הקשת)", "result": "pass", "evidence": "code:src/game/h129/vault.js:466-485 | measure:profiles.phone.eventLog.inputs[0..1] target=canvas" },
+        { "test_he": "יעדי מגע 48px ומעלה ובלי חפיפה", "result": "fail", "evidence": "code:src/game/h129/vault.js:272 (בעבודה: רדיוס 64px, עובר) | measure:profiles.phone.hud.smallTargets gm-chip 53x34, gm-db 50x44 עם רווח 2px; phone640 gm-chip 32x34" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h129/vault.js:297 (לוח התמוכה זז 0.18 יחידה לכל יחידת לחיצה, בזמן שהאצבע עוברת עד 108px) | still:phone/07-play-mid.jpg" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.zoomOutWorks=true, stateKept=true | code:src/game/h109/director.js:426 (act.holds חוסם צביטה כשאגודל על תמוכה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag] אותו דבר | code:src/game/h129/vault.js:509" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs x=228 ו-572 מתוך 800, y=266: אפשרי לשני אגודלים, אבל נוחות של 30 שניות החזקה דורשת בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg (שורת ההוראה 636x61 בגובה 286 מכסה את חצי ראשי התמוכה ואת היד) | measure:edge.workPoint.at=[400,11] (נקודת הכתר, שם קופצים −20 ו'מחזיק!', מתחת לסרגל העליון)" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h129/vault.js:281 (19 מילים), :332 (24 מילים) | still:phone/02-ready.jpg, pc/10-miss.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h109/director.js:183,575 (נעלמת בכל נגיעה, גם שגויה); code:src/game/h129/vault.js:288 (יד רק על התמוכה השמאלית, וצריך שתיים)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h129/vault.js:288 (היד זזה gripR/3 = 18px בטלפון) מול :270 (צריך 46–67px פנימה ועוד החלקה מתמדת, model.js:442 CREEP) ; ההוראה אומרת 'לחצו והחזיקו' ומגע עומד נכשל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/09-miss-2s.jpg (אחרי הבריחה אין תמוכות במסך, אין שורה, אין יד) | measure:profiles.phone.eventLog.inputs[2].firstStateChange=null" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "still:phone/08-miss.jpg (הרגליים והאבנים זזות החוצה), pc/10-miss.jpg (סדק שחור נשאר) | code:src/game/h129/vault.js:260,299" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "still:phone/09-miss-2s.jpg (התמוכות יצאו מהמסך) | code:src/game/h129/model.js:478 (x גדל בלי גבול) ; :479 (התיקון היחיד הוא לחיצה חזקה מדי, שמוצגת כטעות 'לחצתם חזק מדי', vault.js:313)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h129/model.js:480 (סדק פעם אחת ונשאר; חלק א ממשיך ונגמר לבד) ; אין חזרה לתחילת חלק א, בניגוד לאיפיון 'הפיגום תופס אותה, ומנסים שוב'" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h129/model.js:461 (הכוח לא מתחיל לפני ששני האגודלים על התמוכות); אין טיימר. אבל אחרי ההתחלה אסור להרים אגודל יותר מ-0.6 שניות (HOLD)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h129/vault.js:266 → src/game/h109/director.js:959 (קפיצת '−20' עם תווית הנזק)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h129/model.js:487-491 (כשכל המשקולות הונחו ואין לחיצה, חלק א נגמר ועוברים לטריזים) | still:phone/12-edge-release-mid-drag.jpg (שורת חלק ב)" }
+      ]
+    },
+    "13": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, phone/08-miss.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'המטרה' 11px, תוויות gm-db 10.5px; phone640 10px (שורת ההוראה עצמה 17px, עובר)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "code:src/game/h109/director.js:492 (#FFF6DA על רקע כהה 0.84) | still:phone/02-ready.jpg" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h129/vault.js:252,299,320 (אור בתפר, אבק, חריקה, תזוזה)" },
+        { "test_he": "בלי הבהוב מהיר; טקסט לא חתוך", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[] | code:src/game/h129/vault.js:260 (רעידה קצרה בלבד)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h129/vault.js:281,313,332 (משפטים ארוכים עם שני חלקים ומפריד '·', לא מובנים לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h129/vault.js:281,312,313,332 (תמוכה, חוט האנך, כתפיים, כתר, טריז, פיגום, תפר; אין תמונה או סימון שמראה מה כל אחד)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/08-miss.jpg (הקשת 'מתפרקת' ויכולה להבהיל קצת, אבל אין מסר מפחיד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה אומרת 'לחצו והחזיקו', אבל מגע עומד שובר את הקשת תוך שנייה וחצי",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:281 (ההוראה), :270 (יחידת לחיצה = 15% מגובה המסך), :481 (הלחיצה נמדדת לפי גרירה פנימה)" },
+        { "type": "code", "ref": "src/game/h129/model.js:442,474-480 (בלי גרירה p=0; בריחה אחרי 0.6 שנ'; סדק קבוע כש-|x|>0.3, כ-0.7 שנ' אחר כך)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog: אגודלים ב-tGame 7248, צליל סדק ב-10981; profiles.pc.eventLog אותו דבר (3.75 שנ'); שני הרובוטים קיבלו 'סדק בתקרה' בניסיון הראשון" },
+        { "type": "still", "ref": "phone/08-miss.jpg" }
+      ],
+      "child_impact_he": "בטלפון אין 'לחיצה חזקה'. ילד שם שני אגודלים על הטבעות ומחזיק, כמו שכתוב. תוך שנייה וחצי נשמע סדק, הקשת מתפרקת ונכתב −20. הוא לא יודע מה עשה לא נכון.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לכתוב את הפעולה האמיתית ('דחפו פנימה'), להראות חץ או יד שגוררת את כל המרחק, ולתת לרמה 1 זמן חסד ארוך (2–3 שניות) לפני בריחה ובלי סדק קבוע בניסיון הראשון.",
+      "retest_he": "רובוט שמניח שני אגודלים בלי לגרור: לא נשבר כלום לפני שמופיע רמז. ילד בן 9 בלי הסבר מצליח עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי טעות הרגליים והתמוכות עפות מהמסך, ואי אפשר לתקן",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-miss-2s.jpg (אין קשת, אין תמוכות, רק הפיגום והחוטים)" },
+        { "type": "still", "ref": "pc/10-miss.jpg, pc/12-hit.jpg (בחלק ב הקשת עדיין 'מפוצצת': אבנים עפות ימינה, צד שמאל חסר)" },
+        { "type": "code", "ref": "src/game/h129/model.js:478 (x גדל בלי גבול); src/game/h129/vault.js:293-297 (K עד 9, התמוכה זזה עם הרגל); A.drawn לא מתאפס ב-partB :330" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[2]: נגיעה חוזרת במקום התמוכה, firstStateChange=null" }
+      ],
+      "child_impact_he": "הילד רואה את הקשת מתפרקת לגמרי והטבעות נעלמות. הוא מנסה ללחוץ שוב ולא קורה כלום. אחר כך מבקשים ממנו להוציא טריזים מתחת לקשת שנראית הרוסה. האיפיון אומר שהקשת לא קורסת אף פעם, והמסך אומר שכן.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להגביל את תזוזת הרגל המצוירת (עד בערך LIMIT), להשאיר את התמוכה בתוך המסך, ואחרי סדק להחזיר את הקשת למקום עם סדק גלוי ולתת להמשיך להחזיק. לאפס את המראה לפני חלק ב.",
+      "retest_he": "לשחרר את שני האגודלים ל-5 שניות: התמוכות נשארות במסך ונגיעה חוזרת בהן עובדת; בחלק ב הקשת שלמה עם סדק אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדרך לתקן רגל שברחה מוצגת כטעות חדשה, ויש פחות משנייה להגיב",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:479 (x חוזר פנימה רק כשהלחיצה חזקה מדי, וזה סופר lifts)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:312-313 ('לחצו פנימה' ואז 'לחצתם חזק מדי... הרפו מעט')" },
+        { "type": "code", "ref": "src/game/h129/model.js:442 (HOLD 0.6, RATE 0.5, LIMIT 0.3: בערך 0.7 שנ' בין ההודעה לסדק)" }
+      ],
+      "child_impact_he": "הילד מתקן כמו שאמרו לו, ומיד נכתב לו שלחץ חזק מדי. הוא מקבל שתי הודעות סותרות ונשאר בלי ציון 'מושלם' בכל מקרה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לרגל לחזור כשהלחיצה בחלון הנכון (לא רק מעליו), לא לספור את התיקון כטעות, ולהאריך את הזמן עד סדק ברמה 1.",
+      "retest_he": "רגל שברחה וחוזרת בלחיצה נכונה: אין הודעת 'חזק מדי' ואין lifts ביומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין ניסיון חוזר לחלק א, ומוצג −20",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:480 (סדק פעם אחת ונשאר עד סוף העבודה)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:266 → src/game/h109/director.js:959 (קפיצת −20)" },
+        { "type": "guess", "ref": "האיפיון (shlav-07 תחנה 3): 'הקשת עצמה לא קורסת אף פעם: הפיגום תופס אותה, ומנסים שוב' – בקוד אין 'מנסים שוב'" }
+      ],
+      "child_impact_he": "מי שטעה בשנייה הראשונה צריך לשבת עוד חצי דקה בעבודה שכבר 'נכשלה', בלי דרך לנסות שוב, ורואה מספר שלילי.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "אחרי סדק: הפיגום תופס, המשקולות יורדות, וחלק א מתחיל שוב (הסדק נשאר בעולם ובניקוד). להציג את הנזק כמילה ולא כמספר שלילי.",
+      "retest_he": "טעות בחלק א: תוך 2 שניות חלק א מתחיל שוב, והסדק נשאר גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התגובות על הכתר (−20, 'מחזיק!', 'עומדת!') יוצאות מתחת לסרגל העליון בטלפון",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.workPoint.at=[400,11] (act.at = crownAt, מוקרן לגובה 11px מתוך 360)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:256,266,315,440 (loss ו-quick נקשרים ל-crownAt)" },
+        { "type": "still", "ref": "phone/08-miss.jpg (ברגע הסדק אין שום תווית נזק גלויה; כדור המטרה מכסה את ראש הקשת)" }
+      ],
+      "child_impact_he": "ברגע הכישלון הילד לא רואה את המילים שמסבירות מה קרה, וברגע ההצלחה 'מחזיק!' מוסתר. גם האור בתפר העליון (סימן ללחיצה חזקה מדי) יושב מאחורי כדור 'המטרה'.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:850-903 (quick), :959 (loss)",
+      "fix_he": "להזיז את נקודת התגובה לאמצע הקשת או לצד הרגל, או להגביל את ההקרנה לתוך האזור שמתחת ל-HUD (y>110 בטלפון); להסתיר את כדור המטרה בזמן עבודה.",
+      "retest_he": "צילום טלפון 800x360 ברגע הסדק וברגע 'מחזיק!': המילה כולה גלויה ולא מתחת לאף רכיב HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מכסה את ראשי התמוכות ואת היד",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts line box=[82,286,636,61] (7 שנ'), נקודות האגודלים y=266 (eventLog)" },
+        { "type": "still", "ref": "phone/02-ready.jpg, phone640/02-ready.jpg (היד יושבת על הטקסט, הטבעות חתוכות)" }
+      ],
+      "child_impact_he": "האגודלים צריכים לשבת בדיוק על קצה התיבה הכהה. הילד מכסה בעצמו את המילים, ולא רואה את הטבעת השלמה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:492 (.h109-line בתחתית)",
+      "fix_he": "שורה קצרה אחת למעלה בזמן חלק א, או להעלות את המצלמה כך שהתמוכות יהיו מעל 60% מהגובה.",
+      "retest_he": "בטלפון 800x360 ו-640x360: אין חפיפה בין תיבת השורה לבין עיגולי התמוכות והיד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות של 19 ו-24 מילים",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:281 (חלק א), :332 (חלק ב: שני כללים ותיקון בשורה אחת), :333" },
+        { "type": "still", "ref": "phone/02-ready.jpg, phone/12-edge-release-mid-drag.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא שתי שורות בזמן ששני האגודלים כבר צריכים לעבוד. הוא יפספס את החלק החשוב ('בלי לעזוב בבת אחת', 'לסירוגין').",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לפרק לשורות קצרות לפי הרגע: 'דחפו את שתי התמוכות' → 'הרפו לאט' → 'משכו טריז' → 'אור? הקישו על הכתף'.",
+      "retest_he": "כל שורה בעבודה עד 5 מילים; כל כלל מופיע רק ברגע שהוא נדרש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז מראה גרירה של 18px על תמוכה אחת ונעלמת בנגיעה הראשונה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:288 (hand dx=gripR/3), :334 (בחלק ב רק על הטריז הראשון)" },
+        { "type": "code", "ref": "src/game/h109/director.js:183,575 (hintSeen בכל נגיעה)" },
+        { "type": "still", "ref": "phone/02-ready.jpg (יד אחת בצד שמאל בלבד)" }
+      ],
+      "child_impact_he": "הילד מחקה את היד: אגודל אחד, תנועה קטנה. כלום לא קורה, כי צריך שני אגודלים. אחרי הנגיעה הראשונה היד נעלמת ואין עוד הדגמה. אין הדגמה של 'הרפו לאט' ושל הקשה על הכתף.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:574-575",
+      "fix_he": "שתי ידיים בו בזמן, תנועה באורך האמיתי; היד נעלמת רק אחרי לחיצה נכונה; יד נוספת לרגע השחרור ולכתף כשמופיע אור.",
+      "retest_he": "צילום רצף של הרמז: שתי ידיים, תנועה של לפחות 50px בטלפון; נגיעה לא נכונה משאירה את היד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: תמוכה, חוט האנך, כתפיים, כתר, טריז, פיגום, תפר",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:281,312,313,321,332,370" },
+        { "type": "still", "ref": "phone/02-ready.jpg (חוט האנך הוא קו של פיקסל אחד; אין סימון שמראה מה זה 'כתף')" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'חוט האנך' או 'כתף של קשת', ולא יכול לבדוק בעצמו אם 'הרגל נוגעת בחוט'.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להחליף במילים פשוטות או להבליט את החפץ ברגע שהמילה מופיעה (החוט מהבהב, הכתף מסומנת).",
+      "retest_he": "כל מונח בשורה מלווה בהדגשה של החפץ בעולם באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התמוכה לא זזה עם האצבע, והמשוב היחיד הוא חוט דק מאוד",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:297 (הלוח זז 0.18 יחידת עולם לכל יחידת לחיצה), :187 (רדיוס החוט 0.01)" },
+        { "type": "code", "ref": "src/game/h129/model.js:473-474 (הרגל 'דוחפת' את האצבע החוצה רק בחישוב: האצבע עצמה לא זזה)" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg (חוט האנך כמעט לא נראה)" }
+      ],
+      "child_impact_he": "האצבע זזה הרבה והתמוכה כמעט לא. הילד לא מרגיש ש'הרגל דוחפת חזרה', ולא מבין למה פתאום הוא צריך לגרור עוד.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצייר את ראש התמוכה מתחת לאצבע ולהזיז אותו החוצה כשהרגל דוחפת, כדי שהילד יראה שהוא צריך לרדוף אחריו; חוט עבה יותר או טבעת שמשנה מצב.",
+      "retest_he": "רצף פריימים בזמן לחיצה: ראש התמוכה במרחק עד 20px מהאצבע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתורי הסרגל העליון קטנים וצפופים ותוויות של 10.5px",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: gm-chip 53x34, gm-db 50x44 רווח 2px, תוויות 10.5px; phone640: chips 32x34, תוויות 10px" }
+      ],
+      "child_impact_he": "אגודל שמגיע לראש המסך פותח בטעות חלון (כמו בצילום הקשות מהירות, נפתח חלון 'ארז'). התוויות כמעט לא קריאות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-top, gm-chip, gm-db)",
+      "fix_he": "להסתיר את רוב הסרגל בזמן עבודה או להגדיל ל-48px עם רווח 8px, ותוויות של 12px לפחות.",
+      "retest_he": "מדידת HUD בטלפון ו-640: אין smallTargets ואין smallFont בזמן עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שם הפריט 'הכיפות' לא תואם 'הקשתות' ו'הקשת' בתוך המשחק",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:65-66 (title 'הקשתות', walkLine 'הקשת')" },
+        { "type": "measure", "ref": "meta.name='הכיפות'" }
+      ],
+      "child_impact_he": "ילד שבחר 'הכיפות' מגיע ל'קשת'. בלבול קטן.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שם אחד בכל המקומות.",
+      "retest_he": "אותו שם במפה, בשורת ההליכה ובסיכום.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכוח לא מתחיל עד ששני האגודלים על התמוכות (model.js:461), אין טיימר, ושחרור או ביטול באמצע לא משאירים מגע תקוע (edge). הרעיון של חוט אנך במקום מד הוא יפה.",
+    "worst": "רגע הכישלון: מגע עומד, כמו שההוראה מבקשת, נותן סדק תוך שנייה וחצי. אחר כך הקשת עפה מהמסך עם התמוכות, ההסבר קופץ מתחת לסרגל העליון, ואין ניסיון חוזר. שני הרובוטים נכשלו ככה בניסיון הראשון.",
+    "prototype": "קשת 'מתפוצצת' (אבנים עפות, צד חסר) שנשארת כך גם בחלק ב; הדרכה בטקסט ארוך במקום הדגמה. הערה מחוץ לתחומי: ב-drawB הבדיקה ld[i + s] משתמשת במפתח '0L' ולא '1L' (vault.js:413 מול model.js:510), ולכן כל טריז מצויר כטריז עמוס. ברמה 3 זה מבטל את ההבדל בין טריז חופשי לעמוס, שהוא כל הפאזל.",
+    "needs_live": [
+      "האם ילד בן 9–10 מחזיק שני אגודלים כ-30 שניות בלי עייפות",
+      "האם רואים את חוט האנך ואת האור בתפר במסך טלפון אמיתי",
+      "האם הרמת אגודל והנחתו מחדש תוך 0.6 שניות אפשרית לילד",
+      "עוצמת החריקה והסדק, והאם הם מספיקים כדי להבין את הטעות",
+      "האם ילד בלי הסבר מצליח בחלק א עד הניסיון השלישי"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "בטלפון הילד מבין שצריך לשים אגודלים על הטבעות, אבל לא שצריך לגרור פנימה ולהמשיך לגרור. מגע עומד שובר את הקשת מיד, והקשת והתמוכות עפות מהמסך בלי דרך לתקן או לנסות שוב. ההוראות ארוכות ומלאות מונחים, ותגובות הכתר מוסתרות מתחת ל-HUD. לא מאושר."
+}

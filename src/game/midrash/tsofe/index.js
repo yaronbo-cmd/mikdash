@@ -7,7 +7,8 @@
  * Touch: drag = turn around it, two fingers / wheel = zoom, double tap = the first view.
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as THREE from 'three';
-import { VESSELS, MATS } from './vessels.js';
+import { MATS } from './vessels.js';
+import { vessels } from './vessels10.js';   // ── tzevet-10 ──
 import * as D from '../data.js';
 import { el, btn, esc, sleep, fxLayer } from '../../ulam/kit.js';
 
@@ -37,6 +38,7 @@ export const TSOFE_CSS = `
 
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
+  const VESSELS = vessels();   // ── tzevet-10 ──
   const scr = el('div', 'mv-scr');
   scr.innerHTML = `<div class="mv-top"><h3>הצופה</h3><div class="mv-ves"></div><div class="mv-modes"></div></div><div class="mv-stage"><canvas class="mv-cv"></canvas><div class="mv-dots"></div><div class="mv-card" hidden></div><div class="mv-hint"></div></div>`;
   root.appendChild(scr);

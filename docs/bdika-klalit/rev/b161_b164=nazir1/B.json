@@ -1,0 +1,215 @@
+{
+  "row": "b161:b164=nazir1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה ושחרור על מדף)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:107-116 (העכבר הוא 'אצבע' אחת, לכידת מצביע); code:src/game/h161/act-cards5.js:37,45" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה לתחנה, distRatio=1); בתוך המשחקון הגלגלת קיימת רק בקוד: code:src/game/h109/director.js:390-397, לא נבדקה בפועל" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved=0); code:src/game/h109/director.js:347 (קנבס המשחקון h109-ui מדולג) + code:src/game/h139/act3d.js:107-112 (claim לא בודק כפתור: גרירה ימנית בגילוח/תנופה היא תנועת עבודה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false; code:src/game/h161/act-cards5.js:26-71 (אין שום מקש במשחקון)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כפתורי מדף ועיגולי אימוג'י על קנבס דו־ממדי מעל רקע כהה)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:105,173 (fit בכל שינוי); code:src/game/h161/act-cards5.js:17 (רוחב המדפים לפי A.W)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה); code:src/game/h109/director.js:390-397 (בתוך המשחקון יש גלגלת), אבל חזרה בגלגלת קדימה ובסיבוב העולם חסומה כי קנבס המשחקון מכסה את #c: code:src/game/h139/act3d.js:155 + src/main.js:89" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, המצלמה לא תקועה", "result": "unknown", "evidence": "guess (הבדיקות רצו רק במצב הליכה, act=null)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הדוד התלת־ממדי קטן וכהה, כ-5% מהרוחב; כל העבודה האמיתית בשכבה דו־ממדית שאינה קשורה למצלמה)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הכוהן עומד בין המצלמה לדוד); code:src/game/h161/act-cards5.js:33 (כוהן ב-pot.x+1.2, pot.z+1, לכיוון המצלמה ב-[132,26,60])" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills 07-09 cam.pos=[132,26,60] קבוע; code:src/game/h139/act3d.js:161-162 (shot אחד בתחילה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא שיחק עד הסוף)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (אזורי שחרור)", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:17-18,45 (מלבן המדף), :47 (70px מהדוד)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הכוהן עומד על הרצפה); code:src/game/h161/act-cards5.js:33 (FL)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h161/act-cards5.js:60 (גרירת אימוג'י דו־ממדי, אין גוף פיזיקלי)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:38,76,83 (המעבר הארוך: כל קו אופקי רחב בכל מקום במסך, גם לא על הראש); :77-85 (שלושת מעברי הקימור: 3 נקודות על רדיוס 0.75r מספיקות, בלי אורך מינימלי)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "code:src/world/grid.js:530,2388 (לשכת הנזירים, nezirim.pot); still:pc/07-play-early.jpg (קירות ורצפה של לשכה)" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h161/world161.js:12-23 (אין שום שארית לכרטיס נזיר); code:src/game/h139/act3d.js:183 (הדוד והאש נמחקים בסוף)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G מוסר, הכוהן של המשחקון מוסר, quiet(false) ב-kit160.js:60); אין פיגומים במשחקון. צילום סוף אמיתי אין (still:pc/09-end-budget.jpg הוא עצירת תקציב)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:36,51 (midGet/midSave ב-confirm וב-hair); code:src/game/h160/m-common.js:10-11" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:52 (ended מונע סיום כפול); כניסה חוזרת לא נבדקה (v2.errors: edge cases skipped)" },
+        { "test_he": "אין מסך מנותק: הפעולה בעולם", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:67,73 (ה'דוד' שאליו גוררים שיער הוא עיגול מצויר בימין המסך, לא הדוד התלת־ממדי שבמרכז)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; code:src/game/h161/m-cards5.js:34 (פריט שכבר הונח נדחה)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "code:src/game/index.js:404 (בכתובת #b164= רענון מוחק את השמירה כולה); בתוך המשמרת האמיתית midSave בשתי נקודות בלבד" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, levels 2-3 skipped" },
+        { "test_he": "שחרור/ביטול באמצע גרירה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel מטופל כ-up: גרירה שבוטלה נספרת כהנחה במקום שבו נעצרה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אין זום בגלגלת ואין תנועה במקלדת בדרך לתחנה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes wheel-out distRatio=1" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd moved=0 reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/06-after-keys.jpg (זהים לפני ואחרי)" }
+      ],
+      "child_impact_he": "ילד בן 12 במחשב מגלגל ולוחץ חצים ו-WASD, ושום דבר לא זז. הוא חושב שהמשחק תקוע.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js:11,118 (twin פעיל בכל דסקטופ, אין גלגלת); src/main.js:509",
+      "fix_he": "במצב הליכה בדסקטופ: גלגלת לזום, WASD/חצים להליכה.",
+      "retest_he": "באותה תחנה במצב הליכה: גלגלת אחורה → distRatio>1; W → moved>0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב, ובתוך המשחקון הוא עושה תנועת עבודה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false (right-drag moved=0)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347 (קנבס .h109-ui מדולג ולכן אין מבט)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (claim לא בודק e.button)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:38,40 (בגילוח ובתנופה כל מצביע נלכד)" }
+      ],
+      "child_impact_he": "גרירה ימנית כדי להסתכל הופכת למעבר תער או לתנופה שגויה ('מן ההתחלה'). הילד נענש על ניסיון להזיז מצלמה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור עכבר שאינו 0 עובר למבט של הבמאי ולא ל-claim.",
+      "retest_he": "בשלב התנופה: גרירה ימנית → המצלמה זזה, waveErr לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון כולו שכבה דו־ממדית: אימוג'י בעיגולים, ראש כעיגול שטוח",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (🐑 🐏 🧺 בעיגולים, מדפים כמלבנים)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:24,60 (NZ_IC אימוג'י על A.disc)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:63-65 (הראש לגילוח הוא disc בצבע עור, השיער 6 עיגולים חומים)" }
+      ],
+      "child_impact_he": "זה נראה כמו כרטיסיות באפליקציה ולא כמו לשכת הנזירים. בן 13 יראה טופס, לא משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:27 (stationAct: ציור על קנבס)",
+      "fix_he": "כבשה, כבש, איל וסל כמודלים בעולם; ראש הנזיר מדמות ה-Meshy; גרירה בעולם.",
+      "retest_he": "צילום מיון וגילוח: כל חפץ פעיל הוא מודל תלת־ממדי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה מתוך המשחקון: השכבה קופאת על המסך, חוסמת סיבוב העולם, ועדיין מקבלת לחיצות",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:155-157 (קנבס מלא מסך עם pointer-events:auto)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (update לא נקרא במבט על: הציור קופא)" },
+        { "type": "code", "ref": "src/main.js:89 (OrbitControls על #c שמתחת לשכבה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:392 (במבט על הגלגלת חוזרת מיד)" }
+      ],
+      "child_impact_he": "הילד מגלגל החוצה, המדפים נשארים תלויים באוויר, אי אפשר לסובב את העולם, וגלגלת קדימה לא מחזירה. רק הכפתור או Esc.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "במבט על: להסתיר את קנבס המשחקון ולהעביר אליו pointer-events:none.",
+      "retest_he": "בתוך המשחקון: גלגלת עד מבט על → גרירה מסובבת עולם, גלגלת קדימה מחזירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הגילוח אפשר לעקוף: קו אופקי בכל מקום ושלוש 'רעידות' קטנות על הקשת",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:38 (כל נגיעה בשלב shave היא תער)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:76,83 (long: רק |dx|>1.2r וישרות y, לא נבדק שהקו עובר על הראש)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:82-85 (שלוש נקודות על רדיוס 0.75r מספיקות; אין אורך מינימלי)" }
+      ],
+      "child_impact_he": "ילד ממולח מגלה שקו בתחתית המסך ושלוש נגיעות קטנות מגלחים את כל הראש. הלב של הכרטיס מאבד ערך.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לדרוש שהקו יעבור על הראש ושאורך הקשת יהיה לפחות רבע היקף.",
+      "retest_he": "קו אופקי מחוץ לראש → 'first'/אין מעבר; רעידה קצרה → tuft.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן מסתיר את הדוד, והדוד הוא גליל חשוף",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:33 (A.cyl פשוט לדוד ולאש; הכוהן ב-pot+1.2,+1 לכיוון המצלמה)" }
+      ],
+      "child_impact_he": "הדוד, שאליו שולחים את השער, הוא כתם כהה מאחורי גב הכוהן. לא רואים איפה האש מתלקחת.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להזיז את הכוהן לשליש השמאלי ולהחליף את הגליל בדוד אמיתי.",
+      "retest_he": "צילום התחנה: הדוד שלם ולא מכוסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה'דוד' שגוררים אליו שיער הוא עיגול מצויר בצד המסך, לא הדוד שבעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:67,73 (potScr = W-170, H/2+40 קבוע)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:31-33 (הדוד התלת־ממדי במרכז)" }
+      ],
+      "child_impact_he": "יש שני דודים: אחד בעולם ואחד מצויר. הילד לא מבין לאיזה לגרור, והעולם לא משתתף בפעולה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "יעד הגרירה = הקרנה של הדוד בעולם (A.scr).",
+      "retest_he": "שלב fire: היעד המצויר יושב על הדוד בתמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מצביע נספר כשחרור",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" } ],
+      "child_impact_he": "מעבר חלון באמצע גרירה עלול להניח פריט או לספור טעות שהילד לא עשה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "ב-pointercancel להחזיר את הפריט בלי up.",
+      "retest_he": "גרירה ואז blur → הפריט חוזר, sortErr לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.35 מיליון משולשים במחשב, 1.18 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2353224 calls=263; play-mid calls=295" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1176616 calls=144" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח: דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD / הסתרת עולם רחוק בתוך לשכה סגורה.",
+      "retest_he": "מדידת FPS באנדרואיד אמיתי בתחנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בכתובת הבדיקה רענון מוחק את כל השמירה",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/index.js:404 (B164_ON && !B164_KEEP → store.remove)" } ],
+      "child_impact_he": "רק במסלול הבדיקה; ילד שקיבל קישור כזה יאבד הכול ברענון.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/index.js:404",
+      "fix_he": "למחוק רק בכניסה ראשונה, לא בכל רענון.",
+      "retest_he": "רענון באמצע עם #b164=nazir1 → חוזר לאותו שלב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו מסודר: חמישה שלבים שונים (מיון, אישור, גילוח, דוד, תנופה), נקודות שמירה באמצע, ואין שגיאות קונסול.",
+    "worst": "במחשב אין שליטה של משחק: אין זום בדרך, אין מקלדת, וכפתור ימני הופך לתנועת עבודה שגויה במקום מבט.",
+    "prototype": "כל העבודה היא ציור דו־ממדי מעל רקע כהה: אימוג'י בעיגולים, ראש כעיגול, דוד מצויר בצד, ודוד תלת־ממדי שהוא גליל חשוף מאחורי הכוהן.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: האם מבט על באמת עובד והאם אפשר לחזור",
+      "משחק מלא עד הסוף ברמות 1–3 (הרובוט לא שיחק: inputCount=0)",
+      "רענון, הקשות מהירות וכניסה חוזרת (דולגו)",
+      "קצב וזמני נעילה בין שלבים, FPS בטלפון"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שכולה שכבה דו־ממדית מעל לשכה כהה. במחשב אין זום, מקלדת או מבט בכפתור ימני, והגילוח ניתן לעקיפה. לא מאושר."
+}

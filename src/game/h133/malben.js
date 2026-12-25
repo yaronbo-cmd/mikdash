@@ -12,6 +12,7 @@
  * (−20, a crack stays). The right thumb is the camera.
  *   MALBEN_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, pull, turn, step, moving, margins, green, land, crackCorner, result, can, MK } from './malben-model.js';
@@ -21,6 +22,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, U = S10.upper, B9 = S10.block9, F = S10.floor, Y0 = S10.base, Y1 = S10.top, MID = S10.mid;
 export const MA = Object.freeze({ FOV: 62, HANG: 2.6, PICK: 0.5, TAP: 14, MIDR: 80, FILL: 4.2 });
@@ -61,6 +63,11 @@ export const MALBEN_ACT = {
     const ropes = {}; for (const k of SIDES) { ropes[k] = box(X, Mt.y10rope, -0.04, -0.04, 0, 0.04, 0.04, 1, root); }
     // the crews' short scaffolds (drawn by the world before the block stands; here again on a later visit)
     if (upperBefore) for (const k of SIDES) { const [x, z] = S10.crew[k], wide = k === 'N' || k === 'S', hx = wide ? 2 : 1, hz = wide ? 1 : 2, y0 = k === 'W' ? F + 0.5 : F; for (const [dx, dz] of [[-hx, -hz], [hx, -hz], [-hx, hz], [hx, hz]]) box(X, Mt.y10woodD, x + dx - 0.12, y0, z + dz - 0.12, x + dx + 0.12, y0 + 3, z + dz + 0.12, root); box(X, Mt.y10wood, x - hx, y0 + 2.8, z - hz, x + hx, y0 + 3, z + hz, root); }
+    // ── tzevet-10 ── (K1-48: the frame floated, its ropes ran DOWN to the men) on every scaffold a braced post with an arm and a pulley: the rope goes from the frame up, over it, down to their hands
+    const post = {}, haul = {};
+    if (MNOF) { const Z = chizuk(T, root), top = Y0 + MA.HANG + 3.2; for (const k of SIDES) { const [x, z] = S10.crew[k], ux = Math.sign(k === 'E' ? 1 : k === 'W' ? -1 : 0), uz = Math.sign(k === 'S' ? 1 : k === 'N' ? -1 : 0), y0 = k === 'W' ? F + 0.5 : F, px = x + ux * 1.4, pz = z + uz * 1.4, q = [x - ux * 1.2, top - 0.4, z - uz * 1.2];
+      Z.rod([px, y0, pz], [px, top + 0.4, pz], 0.5); Z.rod([px + ux * 0.6, top, pz + uz * 0.6], [x - ux * 1.6, top, z - uz * 1.6], 0.4); Z.rod([px, top - 2.6, pz], [x - ux * 0.4, top, z - uz * 0.4], 0.26, 'dark'); for (const s of [-1, 1]) Z.rod([px + uz * s * 4, y0, pz + ux * s * 4], [px, top - 4, pz], 0.26, 'dark'); Z.stay([px, top, pz], [px + ux * 9, F, pz + uz * 9]);
+      Z.pulley(q).rotation.set(ux ? Math.PI / 2 : 0, 0, ux ? 0 : Math.PI / 2); post[k] = q; haul[k] = box(X, Mt.y10rope, -0.04, -0.04, 0, 0.04, 0.04, 1, root); } }
     // the fill (the first time): a white body rising inside the frame; the four lines of light; the top's places in light
     const fillB = box(X, Mt.y10white, U[0], Y0, U[1], U[2], Y0 + 0.01, U[3], root); fillB.visible = false;
     // ── the crews: two men on each scaffold, the rope in hand
@@ -112,7 +119,8 @@ export const MALBEN_ACT = {
       frame.position.set(MID[0] + S.dx, y, MID[1] + S.dz); frame.rotation.y = (S.a * Math.PI) / 180;
       for (const k of SIDES) {
         const [x, z] = toW(...SM[k]), w = crew[k] && crew[k][0], a = [x, y, z], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.3, w.a.z] : [...S10.crew[k].slice(0, 1), (F + 4), S10.crew[k][1]];
-        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(1, 1, L); r.lookAt(b[0], b[1], b[2]);
+        if (post[k]) { const h = haul[k], q = post[k], l = Math.hypot(b[0] - q[0], b[1] - q[1], b[2] - q[2]); h.visible = !A.fill; h.position.set((q[0] + b[0]) / 2, (q[1] + b[1]) / 2, (q[2] + b[2]) / 2); h.scale.set(0.08, 0.08, l); h.lookAt(b[0], b[1], b[2]); b[0] = q[0]; b[1] = q[1]; b[2] = q[2]; }
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(KELIM ? 0.08 : 1, KELIM ? 0.08 : 1, L); r.lookAt(b[0], b[1], b[2]);
       }
       const G = green(S); for (const k of SIDES) lines[k].userData.glow.visible = !!G[k] && !S.landed;
       V.creak(Math.min(1, Math.hypot(S.vx, S.vz) * 0.8 + Math.abs(S.va) * 0.2));

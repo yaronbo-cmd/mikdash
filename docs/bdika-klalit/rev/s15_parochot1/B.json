@@ -1,0 +1,269 @@
+{
+  "row": "s15:parochot1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (wheel-out distRatio 4.16)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h138/parochot-view.js:38 (כפתור ימני = יד עוזרת, לא מבט); code:src/game/h138/screen.js:98 (התפריט נחסם, זה כן עובד)" },
+        { "test_he": "מקלדת לפעולות בסיס (כולל Esc)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (Esc רק במבט העל)" },
+        { "test_he": "כל פעולה בעכבר צפויה, הקליקים לא אובדים", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h138-screen (התפריט וכל כפתורי ה-HUD מכוסים); code:src/game/h138/kit15.js:15" },
+        { "test_he": "גרירה לא מתנתקת", "result": "pass", "evidence": "code:src/game/h138/screen.js:94 (setPointerCapture), :97 (שחרור מסומן up)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h138/screen.js:53-54 (fit על resize), parochot-view.js:109 (פריסה מחדש מהמצלמה כל 0.5 שנ׳)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/02-ready.jpg (מסך תלת־ממד, אבל הרובוט לא הצליח לשחק: profiles.pc.play.timedOut=true)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים ואין קיר שמסתיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (חזית עם גפן ממלאת את המסך, הפרוכות לא נראות)" },
+        { "test_he": "מבט סביב (כפתור ימני / אגודל ימין)", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; measure:profiles.phone.controls.probes[drag-right-half].change.lookAround=false" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (הפרוכות כ-70% מהרוחב); code:src/game/h138/kit15.js:23 (הכוהן מוסתר)" },
+        { "test_he": "נקודת המגע והיעד מזוהים", "result": "fail", "evidence": "still:pc/02-ready.jpg (הטבעת על רצפה כהה ליד פינת הבד; הקרס הדרומי, היעד של רמה 1, לא נראה; הקרס היחיד שנראה הוא הצפוני של רמה 2); code:src/game/h138/parochot3d.js:108" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h138/parochot3d.js:77-81 (מצלמה קבועה לכל המשחקון)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h138/acts.js:139 (film בסוף); הסוף לא צולם: profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h138/parochot-model.js:1-10 (בד וגל חד־ממדי, אין התנגשות גופים)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h138/parochot3d.js:108 (מקום הקרס נגזר מנקודה על המסך ולא מהעולם; לא צולם רגע ההנחה)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h138/parochot-model.js:25,117 (הבד מפגר 0.4 שנ׳ לאורך) — דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h138/parochot-view.js:135 (+10 'ריסון' על כל לחיצה ימנית/אצבע שנייה ליד הקצה); still:phone/03-pinch-zoom-out.jpg (הניקוד קפץ ל-10 מצביטה)" },
+        { "test_he": "הקפל והקרס לפי חוקים פיזיים עקביים", "result": "pass", "evidence": "code:src/game/h138/parochot-model.js:127-147 (קיפול לא חוזר אחורה, קרס רק כשהבד רגוע, קריעה מעל 400)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg; code:src/game/h138/parochot3d.js:18-21 (BOOK.s15.parochet)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h138/world.js:39-50, src/game/index.js:825 (נבנה מהשמירה); לא צולם כי הרובוט לא סיים" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h138/world.js:49 (התיבה הצרה נשארת תלויה אחרי העבודה, גם ברמה 1 שבה לא משתמשים בה)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[gm-rb תפריט].flags=covered (אין יציאה מסודרת); code:src/game/h138/parochot-model.js:39 (מצב העבודה לא נשמר, מתחילים מאפס)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h138/kit15.js:18 + parochot-view.js:122 (נקודות לכל צעד נכנסות מיד לשמירה, score.js:60); רענון והתחלה מחדש משלמים שוב" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/01-open.jpg → pc/02-ready.jpg (אין רצף פריימים של המעבר)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; meta.errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות", "result": "pass", "evidence": "code:src/game/h138/parochot-view.js:34-46 (יד עבודה אחת, יד עוזרת אחת)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "fail", "evidence": "code:src/game/h138/parochot-view.js:122,135; src/game/score.js:60" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h138/parochot-model.js:130 (הקיפול לא נסוג), :245-252 (יציאה אחרי 6 החטאות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מסך המשחקון מכסה את כל ה-HUD: אי אפשר ללחוץ על התפריט או לצאת באמצע",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h138-screen, flags=covered (תפריט, ניקוד, המטרה, כל הכפתורים)" },
+        { "type": "code", "ref": "src/game/h138/kit15.js:15 (קנבס מלא, z-index 55, pointer-events:auto) מול src/game/ui.css.js:30 (.gm z-index 20)" }
+      ],
+      "child_impact_he": "ילד שרוצה לעצור, לפתוח תפריט או ללכת למקום אחר לוחץ על התפריט ושום דבר לא קורה. הדרך היחידה החוצה היא לסיים או לרענן את הדף.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h138/kit15.js:15",
+      "fix_he": "לתת לקנבס של המשחקון z-index מתחת ל-HUD, או להשאיר את פס ה-HUD מעליו עם pointer-events פעילים.",
+      "retest_he": "באמצע המשחקון, במחשב ובטלפון: לחיצה על התפריט פותחת אותו; coveredBy ריק לכל הכפתורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אין זום החוצה: צביטה לא עושה כלום (וגם נותנת נקודות)",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:458 (hudEl דוחה מגע על .h109-ui), src/game/h138/kit15.js:14" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לראות איפה הוא בעולם במשחקון הזה, בניגוד לכל השאר. האצבע השנייה נתפסת כ'כף' ומזכה ב-10 נקודות במקום לזוז.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:458",
+      "fix_he": "להעביר צביטה ומבט אגודל ימין מקנבס השלב ל-director (כמו בשלבים 5–14), ולתת לקנבס לוותר על מגע שני כשהוא צביטה.",
+      "retest_he": "צביטה החוצה בטלפון 800×360: zoomOutWorks=true, הניקוד לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "היעד של רמה 1 לא נראה; הקרס היחיד שנראה הוא של רמה 2",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (הטבעת על רצפה כהה מתחת לפינת הבד; אין קרס זהב לידה; קרס זהב אחד מימין למעלה על הפרוכת הפנימית)" },
+        { "type": "code", "ref": "src/game/h138/parochot3d.js:108 (הקרס ממוקם בהקרנה של נקודת מסך על מישור הבד), src/game/h138/parochot-view.js:65 (בתלת־ממד הקנבס לא מצייר קרסים)" }
+      ],
+      "child_impact_he": "ברמה 1 צריך לשחרר את הקפל על הקרס הדרומי, אבל הילד לא רואה אותו. הוא רואה קרס זהב רחוק בצד השני וסביר שיגרור לשם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "למקם את הקרסים בנקודות עולם קבועות (BOOK.s15.keres) ולהקרין אותם למסך, ולא להפך; להסתיר את הקרס הצפוני כשהשלב לא משתמש בו.",
+      "retest_he": "צילום מוכן ברמה 1: קרס זהב נראה בטווח הגרירה מהטבעת, ואין קרס שני.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זום בגלגלת נוחת על קיר: חזית עם גפן ממלאת את המסך",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.dist=80.36, look.play=false" }
+      ],
+      "child_impact_he": "הילד מגלגל כדי לראות את העולם ורואה רק קיר עם עלים, בלי הפרוכות ובלי אופק. נראה כאילו המשחק נשבר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:396 (LOOK.u בלי בדיקת הסתרה)",
+      "fix_he": "בשלב 15 להרים את המצלמה מעל הגג או להכניס חתך (לחזית שקופה) כשהמצלמה בצד החיצוני.",
+      "retest_he": "גלגלת 1–5 מדרגות: בכל צילום רואים את הפרוכות או את ההיכל מבחוץ, לא קיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: כפתור ימני לא מסתכל סביב, ואף מקש לא עושה כלום (גם לא Esc)",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h138/parochot-view.js:38 (כפתור 2 = יד עוזרת תמיד)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה לסובב את המבט בעכבר ימני או לצאת ב-Esc ולא קורה כלום. כלל 61 לא מתקיים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h138/screen.js:93",
+      "fix_he": "יד עוזרת במקש (Shift או רווח) או כפתור ימני רק כשמחזיקים ליד הבד; גרירה ימנית בשטח פנוי מעבירה ל-director למבט. Esc יוצא למבט על.",
+      "retest_he": "גרירה ימנית בשטח פנוי מזיזה מצלמה; Esc פותח מבט על; היד העוזרת עדיין עובדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט העל הקנבס עדיין מכסה את העולם: הסיבוב והזום החופשי מתים",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/kit15.js:15 (הקנבס נשאר מעל #c), src/game/h109/director.js:394 (הגלגלת לא מטופלת כש-OV.on), :1179 (המשחקון לא מצויר כשמבט העל פתוח)" },
+        { "type": "guess", "ref": "הרובוט לא בדק מבט על (u>1)" }
+      ],
+      "child_impact_he": "במבט העל הילד לא יכול לסובב או לקרב את העולם, והטבעות הקפואות של המשחקון נשארות מרחפות מעל ההר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h138/kit15.js:15",
+      "fix_he": "במבט העל להסתיר את קנבס המשחקון או לשים עליו pointer-events:none.",
+      "retest_he": "גלגלת עד מבט על: גרירה מסובבת, גלגלת מקרבת וחוזרת לעבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התיבה הצרה נשארת תלויה בעולם אחרי העבודה (כלל 69), גם ברמה 1",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/world.js:46-49 (done2 → קופסת 'h138-teivah' קבועה)" }
+      ],
+      "child_impact_he": "בסוף העבודה כלי העבודה לא יורד. ברמה 1 הילד לא השתמש בתיבה בכלל, והיא מופיעה פתאום.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעלות את התיבה דרך הלול באנימציה בסוף העבודה ולא לצייר אותה במצב הגמור.",
+      "retest_he": "צילום עולם אחרי סיום וטעינה מחדש: רק הפרוכות והקפלים, בלי תיבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודות נכנסות לשמירה באמצע העבודה: רענון ושוב = ניקוד כפול; +10 'ריסון' בלי לרסן",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/kit15.js:18, src/game/h138/parochot-view.js:122 (40 לכל קיפול), :135 (+10 בלחיצה הראשונה של יד עוזרת), src/game/score.js:60 (נשמר)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg, phone/04-drag-right-half.jpg (★10 בלי שום פעולת עבודה)" }
+      ],
+      "child_impact_he": "ילד מגלה שקיפול ראשון ורענון נותנים 80 נקודות כל פעם, בלי לסיים. הניקוד מפסיק לשקף מיומנות.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h138/kit15.js:18",
+      "fix_he": "לצבור את נקודות הצעדים במשחקון ולשלם רק ב-X.end; את בונוס הריסון לתת רק כשגל באמת עבר דרך הכף ונחלש (אירוע 'palm').",
+      "retest_he": "קיפול, רענון, קיפול: הניקוד השמור לא עולה; צביטה או לחיצה ימנית לא נותנות נקודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מקום הקרס והקיפול נגזר מנקודות מסך: זז עם הזום וצורת החלון",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/parochot3d.js:108,113 (onPlane של נקודת dp), src/game/h138/parochot-view.js:21,27,109 (REST נקבע מחדש כל 0.5 שנ׳)" },
+        { "type": "guess", "ref": "קפיצת REST תוך כדי גרירה ובזום יכולה להיקרא כמשיכה מהירה (גל או קרע)" }
+      ],
+      "child_impact_he": "הקרס עלול לזוז על הבד כשמגלגלים, וקפיצה באמצע גרירה עלולה לשלוח גל שהילד לא עשה.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לקבע את הקרסים ואת נקודות המנוחה בעולם ולהקרין למסך; לא לעדכן REST בזמן שאצבע מחזיקה.",
+      "retest_he": "מחזיקים את הקצה ומגלגלים מדרגה: אין אירוע pulse או tear.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.15 מיליון משולשים במחשב, 1.08 מיליון בטלפון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2151442, calls=275; profiles.phone.load[ready].triangles=1077622, calls=178" }
+      ],
+      "child_impact_he": "פי 2 עד פי 4 מתקציב 500 אלף המשולשים. בטלפון חלש זה עלול לגמגם. לא הוכח.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "בזמן המשחקון להסתיר את מה שמחוץ לפריים (ההר, הצוותים) או להוריד LOD.",
+      "retest_he": "renderer.info בזמן המשחקון מתחת ל-500 אלף משולשים; FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כשהמצלמה בחוץ הקנבס קופא: הטבעת והיד נשארות מרחפות מעל הקיר",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (הטבעת והיד באותו מקום כמו בעבודה, מעל החזית)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא נקרא כשהמבט בחוץ)" }
+      ],
+      "child_impact_he": "הטבעת מסמנת מקום שאין בו כלום. זה מבלבל.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:1179",
+      "fix_he": "לנקות את קנבס המשחקון או לעמעם אותו כשהמבט מחוץ לאזור המשחק.",
+      "retest_he": "גלגלת 5 מדרגות: אין טבעת על המסך.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הגל עצמו רציני: קיפול שלא נסוג, קרס רק כשהבד רגוע, קריעה במשיכה מהירה ויציאה אחרי 6 החטאות. אין מצב תקוע (parochot-model.js:127-147, 245-252). הגלגלת מוציאה וחוזרת בלי לאבד מצב.",
+    "worst": "בזמן המשחקון הקנבס חוסם את כל ה-HUD, אז אי אפשר לפתוח תפריט או לצאת. בטלפון אין זום החוצה. ברמה 1 היעד (הקרס הדרומי) לא נראה, ורואים רק קרס אחר רחוק.",
+    "prototype": "הפריסה מבוססת על נקודות מסך של אב־הטיפוס הדו־ממדי (640×360) ומוקרנת לעולם, ולא להפך. הטבעת יושבת על רצפה כהה ולא על הבד, ויד הרמז כהה על רקע כהה.",
+    "needs_live": [
+      "האם אפשר לסיים את רמה 1 בעכבר ב-1600×900 (הרובוט לא שיחק: play.timedOut=true, ended=false)",
+      "רמות 2 ו-3 (לא צולמו)",
+      "תחושת משקל הבד והשהיה",
+      "מסך הסיום, משיכה לאחור, ומה נשאר בעולם אחרי טעינה",
+      "מבט על (u>1) בזמן המשחקון",
+      "קפיצות REST בזמן גרירה עם זום",
+      "FPS במכשיר אמיתי מול 2.15 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "התיבה הצרה נשארת תלויה מעל האמה אחרי העבודה, כחלק מהבניין",
+      "rule_or_source": "מדות ד, ה: התיבות שימשו להורדת האומנים לתיקון קודש הקדשים, כלומר כלי עבודה ולא חלק קבוע; כלל בעל המשחק 69",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המודל המכני טוב, אבל במחשב המשחקון חוסם את ה-HUD, אין מבט בכפתור ימני ואין מקלדת. הזום בגלגלת נוחת על קיר, ובטלפון אין זום בכלל. ברמה 1 היעד לא נראה, התיבה נשארת בעולם בניגוד לכלל 69, ואפשר לצבור נקודות ברענון."
+}

@@ -10,9 +10,13 @@
  *  · LEVEL C, the upper storey's floor over שער הניצוץ: three beams, six boards (the height, then the push, then the pegs' sweep), the
  *    walk (LEFT leads the kohen; a board that jumps = its peg; boards that sink together = the beam under them), RIGHT taps the place;
  *    then the guard goes up. */
+import { GOVA1, HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
+import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { makeKanaf, KN } from './m-kanaf.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, sweepStart, sweepMove, loupe, loupeAt, board, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
+const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
 const PW = (5 - 0.25) / 6;
 const BAT_Y = [3, 10.15, 17.3], PEG_U = [0.9, 2.5, 4.1];
@@ -44,8 +48,19 @@ export const KANAF_ACT = {
       return S(A, onLeaf(A.T, Q.leaves[M.leaf], 4.4, 0.5, Q.leaves[M.leaf].k * 0.9));
     }
     const battenPts = (A, i) => { const L = Q.leaves[i]; return PEG_U.map((u) => S(A, onLeaf(A.T, L, u, BAT_Y[1], L.k * 0.5))); };
+    // ── bamai-2 ── (a board eleven amot tall slid to its place alone: he stands at its free edge, both palms on it, and walks in after it; at the
+    // batten and the trial he stands by the foot lever, his hands on its end)
+    const man9 = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, feet: { x: 0, z: 0, yaw: 0 } };
+    function hands9(A) {
+      if (!M || M.done || !Q) return null; const L = Q.leaves[M.leaf], q = man9, F9 = q.feet, on = (x, y, z) => onLeaf(A.T, L, x, y, z * L.k); let a, b, c;
+      if (M.part === 'join' || M.part === 'sweep') { const set = halfOf(m.lv, M.j), p = L.planks[set[set.length - 1]], e = p.position.x * L.dir + PW / 2; a = on(e + 0.02, 2.75, 0.3); b = on(e + 0.02, 2.2, 0.16); c = on(e + 0.75, 0, 1.0); }
+      else if (M.part === 'test' || M.part === 'fix') { a = on(5.3, 0.95, 0.75); b = on(5.3, 0.95, 1.1); c = on(6.3, 0, 1.2); q.axis.y = 0; q.axis.z = 1; } else { a = on(3.4, 2.7, 0.4); b = on(2.6, 2.7, 0.4); c = on(3, 0, 1.35); }
+      F9.x = c.x; F9.z = c.z; const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2; F9.yaw = Math.atan2(mx - c.x, mz - c.z); const rx = -(mz - c.z), rz = mx - c.x, r = (a.x - b.x) * rx + (a.z - b.z) * rz >= 0; Object.assign(q.R, r ? a : b); Object.assign(q.L, r ? b : a); return q;
+    }
     const def = {
+      kohen: HERO_K < 1 && m.lv !== 3,
       build(A) {
+        if (HERO_K < 1 && m.lv !== 3 && X.hands) X.hands(() => hands9(A));
         M = makeKanaf({ lv: A.lv, seed }); A.model = M;
         if (A.lv === 3) return buildFloor(A);
         gk = gateOfWork(m, X); F = frameOf(gk); Q = gateInAct(A, gk);
@@ -60,7 +75,7 @@ export const KANAF_ACT = {
         A.light = A.box(0.08, LEAF_H, 0.5, Ms.light, 0, FLOOR + LEAF_H / 2, F.zp); A.light.visible = false;
         A.stand = { x: F.c, z: F.inn(9) };
       },
-      cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, { d: 40, up: 12 }); },
+      cam(A) { if (A.lv === 3) { const Fn = frameOf('nitzotz'); return { eye: [Fn.c - 2, W4.floorY + 13, Fn.f + 15], aim: [Fn.c, W4.floorY, -70.4] }; } return gateCam(gk, GOVA1 ? { d: 42, up: 10, ty: FLOOR + 8 } : TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },
       ready(A) {
         A.bot = { beamEnd: (i) => beamEnd(A, i), boardPts: (b) => boardPts(A, b), push: () => pushVec(A), seam: () => seamPts(A, M.leaf, M.j), batten: () => battenPts(A, M.leaf), right: () => actPt(A), tray: (t) => trayPt(A, t), left: () => leftBtn(A) };
         A.hint = A.lv === 3 ? 'הקורה אל הגומה שבאבן' : 'הלוח מול השקעים, ודוחפים';
@@ -141,6 +156,7 @@ export const KANAF_ACT = {
         const Lf = M.cur(); A.light.visible = false;
         if (Lf && (M.part === 'fix' || testT > 0) && m.lv === 1 && Lf.loose.length) { const p = onLeaf(A.T, Q.leaves[M.leaf], seamX(1, Lf.loose[0]), LEAF_H / 2, 0); A.light.position.set(p.x, p.y, p.z); A.light.visible = true; }
         if (M.done && !A.sent) { A.sent = true; A.say('הכנפיים עומדות בפתח: עץ במקום הזהב', 2600); A.snd('tier'); A.finish(M.result(), M.out()); }
+        if (TNU4 && m.lv !== 3) closeCam(A);   // ── havana ──
         hintOf(A);
       },
       draw(g, A) {
@@ -166,9 +182,21 @@ export const KANAF_ACT = {
       dbg() { return M ? { part: M.part, leaf: M.leaf, j: M.j, pts: M.pts, max: M.max, err: M.part === 'join' ? M.err() : null, done: M.done } : {}; },
     };
     let A0 = null;
+    // ── havana ── (ירון 23.12, "הבנה מתוך העולם": the work on the door itself, not in circles on the screen: the camera comes close
+    //  to the part the hands work (the seam of the plank in work, then the batten), on the court's side; the close look is a small aid)
+    let camKey = '';
+    function closeCam(A) {
+      const k = M.leaf + ':' + (M.part === 'join' || M.part === 'sweep' ? 'j' + M.j : 'b'); if (k === camKey) return; camKey = k;
+      const L = Q.leaves[M.leaf], seam = k.indexOf(':j') > 0;
+      const ax = seam ? seamX(m.lv, M.j) : PEG_U[1], ay = seam ? 10.15 : BAT_Y[1];
+      const aim = onLeaf(A.T, L, ax, ay, 0), ref = gateCam(gk, { d: 62, up: 14 }).eye;
+      const e1 = onLeaf(A.T, L, ax, ay + 5, 24), e2 = onLeaf(A.T, L, ax, ay + 5, -24), d = (e) => (e.x - ref[0]) ** 2 + (e.z - ref[2]) ** 2, eye = d(e1) < d(e2) ? e1 : e2;
+      try { X.shot([eye.x, eye.y, eye.z], [aim.x, aim.y, aim.z], 0.9); } catch (e) { /* */ }
+    }
+    // ── /havana ──
     const b0 = def.build; def.build = (A) => { A0 = A; b0(A); };
     /** (round 1 of the review: the loupe hid the gate) a smaller loupe, on the side away from the part being worked */
-    function lpK(A, at) { const P = loupeAt(A, at && at.x > A.W / 2 ? -1 : 1); return { x: P.x, y: P.y, R: Math.round(P.R * 0.82) }; }
+    function lpK(A, at) { const P = loupeAt(A, at && at.x > A.W / 2 ? -1 : 1); return { x: P.x, y: P.y, R: Math.round(P.R * (TNU4 ? 0.55 : 0.82)) }; }   // ── havana ── (TNU4: the door is close in the world now; the look only a small aid)
     function trayPt(A, t) { const L = leftBtn(A); return { x: L.x - 40 + TRAY.indexOf(t) * 52, y: L.y + 10 }; }
     function drawTray(A) { for (const t of TRAY) { const p = trayPt(A, t); A.disc(p.x, p.y, 24, 'rgba(30,20,10,.6)', 'rgba(255,235,190,.7)', 2); A.disc(p.x, p.y, t * 1.3, '#8A5A2E', '#3A2410', 2); } }
     function onEvent(e, A) {
@@ -290,6 +318,11 @@ export const KANAF_ACT = {
         const x = Fn.c - 5.5 + Fl.u * 11, row = Math.round(Fl.w * 5), z = boardZ(row);
         if (Fl.guardT >= 0) { Fl.guardT += dt; }
         Fl.kohen.position.set(x, FY + 1.6, z);
+        if (MNOF) {   // ── tzevet-10 ── (T3-91: a bare post went over the boards; now the guard walks them, and stamps where a board gives)
+          Fl.kohen.visible = false; if (!Fl.man7) { Fl.man7 = ish(A.X, 'levi-shoer'); (A.onEnd || (A.onEnd = [])).push(() => Fl.man7.stop()); Fl.p7 = { x, z, yaw: Math.PI / 2, t: 9 }; }
+          const p7 = Fl.p7, dx = x - p7.x, dz = z - p7.z, d = Math.hypot(dx, dz), k = d > 0.02 ? Math.min(1, 6 * dt / d) : 0; p7.x += dx * k; p7.z += dz * k; p7.t = d > 0.05 ? 0 : p7.t + dt; if (d > 0.05) p7.yaw = Math.atan2(dx, dz);
+          const f7 = Fd.faults || {}, bad = p7.t > 0.4 && f7.board === row && !Fd.fixed.peg; Fl.man7.at(p7.x, FY + 0.3, p7.z, p7.yaw, p7.t < 0.2 ? null : bad ? 'bent' : 'idle');
+        }
         const fa = Fd.faults || {}, q = Fd.faults && Fd.faults.quiet;
         const jump = !q && fa.board === row && !Fd.fixed.peg, sink = !q && fa.beam != null && !Fd.fixed.beam && Math.abs(x - beamX(fa.beam)) < 2.2;
         Fl.boards.forEach((b, i) => { b.position.y = FY + 0.15 - (sink ? 0.12 : 0) + (jump && i === row ? Math.abs(Math.sin(A.t * 14)) * 0.12 : 0); });

@@ -15,6 +15,10 @@
  *     dark earth). The goal: the basin full to its line with the white stones showing; then the night passes fast and the pit fills.
  *   HAMSHACHA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { flameMesh } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { dab } from '../olam/tnu-pic.js'; import { soilOver, ragged, fieldStones, troughOf } from '../olam/tnu-adama.js';
+import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as H from './hamshacha-model.js';
@@ -42,23 +46,25 @@ function make(m, X) {
   const base = document.createElement('canvas'); base.width = NX * px; base.height = NZ * px;
   { const g = base.getContext('2d'); g.fillStyle = C.earth; g.fillRect(0, 0, base.width, base.height); let s = 11; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
     for (let i = 0; i < NX * NZ * 3; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,40,22,0.2)' : 'rgba(180,150,110,0.18)'; g.fillRect(rnd() * base.width, rnd() * base.height, 2 + rnd() * 4, 2 + rnd() * 4); }
-    const tr = Mo.st.trace; if (tr && tr.cells) { g.fillStyle = 'rgba(60,42,28,0.55)'; for (const k of tr.cells) { const i = k % NX, j = (k / NX) | 0; g.fillRect(i * px, j * px, px, px); } } }
+    if (OR) soilOver(T, g, base.width, base.height, 0);   // ── tzevet-10 ── (a speckled carpet: now clods, small stones)
+    const tr = Mo.st.trace; if (tr && tr.cells) { g.fillStyle = 'rgba(60,42,28,0.55)'; for (const k of tr.cells) { const i = k % NX, j = (k / NX) | 0; if (OR) dab(g, i * px, j * px, px, 'rgba(60,42,28,0.4)', k); else g.fillRect(i * px, j * px, px, px); } }
+    if (OR) ragged(g, base.width, base.height); }
   const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height; const cg = cv.getContext('2d');
   const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
-  const plane = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), new T.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.18 }));
+  const plane = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), new T.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: OR ? 0.1 : 0.18, transparent: OR, depthWrite: !OR }));
   plane.rotation.x = -Math.PI / 2; plane.position.set((Fd.x0 + Fd.x1) / 2, F + 0.012, (Fd.z0 + Fd.z1) / 2); plane.receiveShadow = true; root.add(plane);
   // (canvas row 0 is the strip's north edge, z0: the texture's top is the plane's +y, −z after the rotation)
   const cell = (i, j) => [i * px, j * px];
   // the hard stones (raised) and the trough (a wooden box), in 3D over the earth
-  for (const b of S12.stones[lv] || []) box(X, Mt.y12stoneHard, b[0] + 0.05, F, b[1] + 0.05, b[2] - 0.05, F + 0.35, b[3] - 0.05, root);
+  for (const b of S12.stones[lv] || []) if (OR) fieldStones(T, root, b, F); else box(X, Mt.y12stoneHard, b[0] + 0.05, F, b[1] + 0.05, b[2] - 0.05, F + 0.35, b[3] - 0.05, root);
   const tb = S12.trough[lv]; let trX = null;
-  if (tb) { box(X, Mt.y12woodD, tb[0], F, tb[1], tb[2], F + 0.45, tb[3], root); trX = new T.Group(); trX.visible = true; root.add(trX);   // (review: the wooden X stands on the trough from the start — a vessel, keep out)
+  if (tb) { if (OR) troughOf(T, root, tb, F); else box(X, Mt.y12woodD, tb[0], F, tb[1], tb[2], F + 0.45, tb[3], root); trX = new T.Group(); trX.visible = true; root.add(trX);   // (review: the wooden X stands on the trough from the start — a vessel, keep out)
     const L = Math.hypot(tb[2] - tb[0], tb[3] - tb[1]); for (const s of [-1, 1]) { const b = new T.Mesh(new T.BoxGeometry(L * 0.9, 0.1, 0.14), Mt.y12x); b.rotation.y = s * Math.atan2(tb[3] - tb[1], tb[2] - tb[0]); trX.add(b); } trX.position.set((tb[0] + tb[2]) / 2, F + 0.52, (tb[1] + tb[3]) / 2); }
   // the torches (the night's light) and one warm light over the strip
-  const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); root.add(torch);
+  const torch = new T.PointLight('#FFB060', 2.2, 46, 1.2); torch.position.set((Fd.x0 + Fd.x1) / 2 + 4, F + 9, (Fd.z0 + Fd.z1) / 2); if (HERO_K < 1) { torch.intensity = 9; torch.distance = 70; const fill = new T.HemisphereLight("#8FA4D8", "#6A5038", 1.1); root.add(fill); } root.add(torch);
   for (const [x, z] of [[Fd.x1 + 1, Fd.z1 - 2], [Fd.x1 + 1, (Fd.z0 + Fd.z1) / 2], [Fd.x1 + 1, Fd.z0 + 2], [Fd.x0 - 1, (Fd.z0 + Fd.z1) / 2]]) {
     box(X, Mt.y12woodD, x - 0.08, F, z - 0.08, x + 0.08, F + 2.4, z + 0.08, root);
-    const fl = new T.Mesh(new T.ConeGeometry(0.16, 0.5, 8), Mt.y12torch); fl.position.set(x, F + 2.65, z); root.add(fl);
+    const fl = HERO_K < 1 ? flameMesh(T, 0.2, 0.75) : new T.Mesh(new T.ConeGeometry(0.16, 0.5, 8), Mt.y12torch); fl.position.set(x, F + (HERO_K < 1 ? 2.4 : 2.65), z); root.add(fl);
   }
   // the basin's water (rising to its line) and the pit's (the big moment), in the cut
   const inCut = (mm, k) => { const M = mm.material; M.transparent = false; M.blending = T.CustomBlending; M.blendSrc = T.SrcAlphaFactor; M.blendDst = T.OneMinusSrcAlphaFactor; M.blendEquation = T.AddEquation; mm.renderOrder = -7.5 + 0.5 + 0.2 * k; return mm; };
@@ -83,11 +89,11 @@ function make(m, X) {
       if (A.finished || A.busy) return;
       const p = gp(f); if (!onField(p)) return;
       if (A.dig || (H.packTarget(S, p.x, p.z) && !A.dig && S.bends.length)) { A.packs.set(f.id, { x: p.x, z: p.z }); ev('pack'); return; }
-      A.dig = { id: f.id }; H.touch(S, p.x, p.z); X.hand(null); ev('dig'); out(H.dig(S, p.x, p.z));
+      A.dig = { id: f.id }; A.dig7 = { x: p.x, z: p.z }; H.touch(S, p.x, p.z); X.hand(null); ev('dig'); out(H.dig(S, p.x, p.z));
     },
     move(f) {
       const p = gp(f); if (!p) return;
-      if (A.dig && f.id === A.dig.id) { out(H.dig(S, Math.max(Fd.x0, Math.min(Fd.x1, p.x)), Math.max(Fd.z0, Math.min(Fd.z1, p.z)))); return; }
+      if (A.dig && f.id === A.dig.id) { if (A.dig7) { A.dig7.x = p.x; A.dig7.z = p.z; } out(H.dig(S, Math.max(Fd.x0, Math.min(Fd.x1, p.x)), Math.max(Fd.z0, Math.min(Fd.z1, p.z)))); return; }
       if (A.packs.has(f.id)) A.packs.set(f.id, { x: p.x, z: p.z });
     },
     up(f) {
@@ -100,7 +106,7 @@ function make(m, X) {
   /** the events of the digging */
   function out(evs) {
     for (const e of evs) {
-      if (e.k === 'dug') { if (!A.sounds.dug || A.t - A.sounds.dug > 0.12) { A.sounds.dug = A.t; V.earth(); } A.dirty = true; }
+      if (e.k === 'dug') { if (HERO_K < 1 && A.dig7 && (!A.hit7 || A.t - A.hit7 > 0.75)) { const h = X.hero && X.hero.mesh && X.hero.mesh.position; if (h && Math.hypot(h.x - A.dig7.x, h.z - A.dig7.z) < 2.6) { A.hit7 = A.t; try { X.hero.act('pick', { x: A.dig7.x, y: F, z: A.dig7.z }, { snap: true }); } catch (er) { /* */ } } } if (!A.sounds.dug || A.t - A.sounds.dug > 0.12) { A.sounds.dug = A.t; V.earth(); } A.dirty = true; }
       else if (e.k === 'stone') { if (!A.sounds.stone || A.t - A.sounds.stone > 0.4) { A.sounds.stone = A.t; V.knock && V.knock(1.4); } }
       else if (e.k === 'trough') { V.trough(); if (trX) { trX.visible = true; A.trT = 0; } ev('trough'); }
       else if (e.k === 'bend') { ev('bend:' + e.ang); A.dirty = true; }
@@ -127,16 +133,16 @@ function make(m, X) {
   }
   /** the canvas: the earth, the channels (dry dark, wet water — muddy as the mud), the bends' strips and cracks, the breaches' fans */
   function paint() {
-    cg.drawImage(base, 0, 0);
+    if (OR) cg.clearRect(0, 0, cv.width, cv.height); cg.drawImage(base, 0, 0);
     const mud = S.mud, wc = C.water.map((v, i) => Math.round(v + (C.mud[i] - v) * Math.min(1, mud * 1.3))), sh = Math.sin(A.t * 3);
     for (let k = 0; k < S.cells.length; k++) {
       const kind = S.cells[k]; if (kind === H.KIND.EARTH) continue;
       const i = k % NX, j = (k / NX) | 0, [x, y] = cell(i, j);
-      if (kind === H.KIND.STONE) { cg.fillStyle = C.stone; cg.fillRect(x, y, px, px); continue; }
-      if (kind === H.KIND.TROUGH) { cg.fillStyle = C.trough; cg.fillRect(x, y, px, px); continue; }
+      if (kind === H.KIND.STONE) { if (OR) { dab(cg, x, y, px, 'rgba(58,40,24,.55)', k); continue; } cg.fillStyle = C.stone; cg.fillRect(x, y, px, px); continue; }
+      if (kind === H.KIND.TROUGH) { if (OR) { dab(cg, x, y, px, 'rgba(58,40,24,.55)', k); continue; } cg.fillStyle = C.trough; cg.fillRect(x, y, px, px); continue; }
       if (S.wet[k] >= 0) { const l = 1 + 0.08 * Math.sin(i * 1.7 + j * 0.9 - A.t * 4) + 0.03 * sh; cg.fillStyle = `rgb(${Math.round(wc[0] * l)},${Math.round(wc[1] * l)},${Math.round(wc[2] * l)})`; }
       else cg.fillStyle = C.dug;
-      cg.fillRect(x, y, px, px);
+      if (OR) { const col = cg.fillStyle; dab(cg, x, y, px * 1.12, S.wet[k] >= 0 ? col : 'rgba(40,26,16,.8)', k); } else cg.fillRect(x, y, px, px);
     }
     const toC = (wx, wz) => [((wx - Fd.x0) / H.HK.CELL) * px, ((wz - Fd.z0) / H.HK.CELL) * px];
     for (const b of S.bends) {
@@ -175,6 +181,10 @@ function make(m, X) {
       X.line(lv === 1 ? 'לילה. חפרו באצבע תעלה מהמוצא אל אגן הארבעים: המים זורמים בה מיד' : 'חפרו באצבע אחת. בכל פנייה, האצבע השנייה מהדקת את פס הדופן שמבחוץ', 5200);
       try { addEventListener('keydown', onKey); addEventListener('keyup', onKey); addEventListener('pointermove', onPtr, true); } catch (e) { /* */ }
       try { X.stages.hero.place({ x: Fd.x1 + 1.2, z: S12.golah.mouth1[1] - 4, face: [S12.golah.mouth1[0], S12.golah.mouth1[1] - 4] }); } catch (e) { /* (the kohen kneels in the earth by the strip) */ }
+      // ── bamai-2 ── (the channel dug itself under the finger while he knelt in a corner: he walks with it, on the dry side, and strikes the earth)
+      if (HERO_K < 1 && X.hands) { const feet = { x: 0, z: 0, yaw: 0 }, q = { R: null, L: null, look: null, feet }; X.hands(() => {
+        const p = A.dig7; if (!p || A.finished) return null; if (!A.dig && A.packs.size) { const k = [...A.packs.values()][0]; feet.x = k.x + 1.0; feet.z = k.z + 0.5; feet.yaw = Math.atan2(-1.0, -0.5); q.look = { x: k.x, y: F, z: k.z }; q.R = { x: k.x, y: F + 0.15, z: k.z + 0.25 }; q.L = { x: k.x, y: F + 0.15, z: k.z - 0.25 }; return q; }
+        feet.x = p.x + 1.5; feet.z = p.z + 0.5; feet.yaw = Math.atan2(-1.5, -0.5); q.R = q.L = null; q.look = { x: p.x, y: F, z: p.z }; return q; }); }
       X.wait(1.0).then(() => { if (!A.ended) hint(); });
       paint(); ev('begin');
     },

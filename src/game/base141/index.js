@@ -6,7 +6,7 @@
 import { createBaseModel } from './model.js';
 import { createUI } from './ui.js';
 import { attachBase } from './api.js';
-import { applyToHero } from './look3d.js';
+import { applyToHero, dressWorld } from './look3d.js';
 import * as C from './catalog.js';
 import { NEED, ON_REGIONS } from '../h139/site.js';
 import { BOOK } from '../world/grid.js';
@@ -60,7 +60,7 @@ export function createBase141(o = {}) {
     haptic: (p) => { try { o.haptic && o.haptic(p); } catch (e) { /* */ } },
     name: () => { const g = G(); return g && g.name ? String(g.name).trim().split(/\s+/)[0] : ''; },
     go: (k) => { const D = dir(); if (!D) return; if (k && D.goKind) D.goKind(k); else if (D.goTo) D.goTo(); },
-    applyLook: (look) => { const h = o.hero ? o.hero() : globalThis.__HERO35; if (h) applyToHero(h, look); },
+    applyLook: (look) => { const h = o.hero ? o.hero() : globalThis.__HERO35; if (h) applyToHero(h, look); dressWorld(look); },
   };
   const U = createUI(H, B);
 
@@ -98,6 +98,7 @@ export function createBase141(o = {}) {
     }
     const h = o.hero ? o.hero() : globalThis.__HERO35;
     if (h && h.loaded && heroDressed !== h) { heroDressed = h; try { applyToHero(h, B.lookNow()); } catch (e) { /* */ } }
+    if (t % 7 === 0) { try { dressWorld(B.lookNow()); } catch (e) { console.warn('[b141] dress', e && e.message); } }   // ── tzevet-10 ──
     t++;
   }
   // test pages: #osef #profile #shop #summary open their screen straight away
@@ -113,6 +114,7 @@ export function createBase141(o = {}) {
   return {
     model: B, ui: U, tick, progress,
     summary: (info) => U.summary(info),
+    redress: () => { const h = o.hero ? o.hero() : globalThis.__HERO35; if (h) applyToHero(h, B.lookNow()); return dressWorld(B.lookNow()); },   // ── tzevet-10 ──
     openHome: () => U.openHome(),
   };
 }

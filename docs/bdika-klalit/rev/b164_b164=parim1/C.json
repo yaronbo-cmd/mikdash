@@ -1,0 +1,241 @@
+{
+  "row": "b164:b164=parim1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה: בחירת לוחית ההתחלה ותזמון 'הלאה' בכבשים הן החלטות אמיתיות. הסיבוב סביב השולחן אינו משתנה: אי אפשר לטעות בו", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:195 | code:src/game/h164/m-shana.js:171-178" },
+        { "test_he": "המטרה מובנת תוך 5 שניות: ההוראה 'הלוחית שאחרי הפר האחרון של אתמול' דורשת להבין שהחריץ הזעיר על הלוחית הוא פר של אתמול; הצביעה של 'אתמול' כמעט לא נבדלת במחשב", "result": "fail", "evidence": "still:pc/07-play-early.jpg | code:src/game/h164/act-shana.js:232" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (40/20/10 לפי מספר הטעויות בהתחלה ובכבשים)", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:168 | code:src/game/h164/m-shana.js:194" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הסוף לא צולם)" },
+        { "test_he": "אין חזרות מיותרות: כ-15 מעברי אצבע בלי אפשרות טעות, ואחריהם כ-23 הקשות על חצאי מסך (ימין=כבש, שמאל=הלאה)", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:190 | code:src/game/h164/m-shana.js:177" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "guess (אין כרטיס מסך; דורש בדיקה חיה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:184-195" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (צליל chime + perfect, הבזק זהב, רטט)", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[ui,perfect,good] | still:pc/08-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב' (ציון gold/good/ok)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם: הגוון הזהוב מכסה את כל המסך כבר בהקשה הראשונה (צעד ביניים)", "result": "fail", "evidence": "still:pc/08-hit.jpg | still:pc/09-burst-hit-1.jpg" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/10-burst-hit-2.jpg (נקי אחרי 100ms זמן משחק)" },
+        { "test_he": "המצב לא משתנה בשקט: אסימונים מופיעים ליד הלוחית בלי נפילה או תנועה; ההבזק יוצא במרכז הבמה ולא על הלוחית שנגעו בה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:181 | code:src/game/h164/act-shana.js:235 | still:pc/08-hit.jpg" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי: השולחן הוא עיגול מצויר על הקנבס, הלוחיות מלבנים מעוגלים, הפרים והכבשים אימוג'י", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:227 | code:src/game/h164/act-shana.js:232 | code:src/game/h164/act-shana.js:175 | still:pc/18-end-budget.jpg" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, מתכת)", "result": "fail", "evidence": "still:pc/07-play-early.jpg (רק רצפה וקירות; כל החפצים בצבע בז' שטוח)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:175 (🐂🐏🐐🐑) | still:phone/07-hit.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360: הלוחיות בצדדים נערמות זו על זו והשמות נבלעים", "result": "fail", "evidence": "still:phone/05-play-early.jpg" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ: הכהן נבנה מחוץ לפריים ואין אף דמות בכל צילומי המשחק", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:183 | still:pc/07-play-early.jpg ... pc/18-end-budget.jpg" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל: לנעוץ דגל ביום שבו יגיע פר למשמר שלך, ולזרוע עד היום הזה; רמה 3 מוסיפה: לבחור מראש את שתי המשמרות שיקבלו פר רק פעמיים", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:151 | code:src/game/h164/m-shana.js:158-163 | code:src/game/h164/m-shana.js:202" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת: ברמה 3 אין צביעה של לוחיות אתמול והרמז משתנה ל'זכרו מי הקריב אתמול'", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:228 | code:src/game/h164/act-shana.js:209" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (ברמה 3 צריך להסיק את 'אתמול' מספירת חריצים זעירים; דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:185-195 ('pop')" },
+        { "test_he": "צליל להצלחה ולמושלם נפרדים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[ui,perfect,good] | code:src/game/h164/act-shana.js:187 ('chime')" },
+        { "test_he": "צליל לטעות: בהתחלה 'thud', אבל טעות 'לוחית מרימה יד' בכבשים מקבלת 'ui', אותו צליל כמו מעבר תקין", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:190" },
+        { "test_he": "צליל לסיום (fanfare בסוף יום, perfect בסוף)", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:203 | code:src/game/h157/kit157.js:79" },
+        { "test_he": "אין הצטברות: 'pop' לכל לוחית בסיבוב מהיר", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (השתקה כללית קיימת במשחק, לא נבדקה כאן)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור: היום בחג לפי יום המשחק, המשמר שלך משתנה לפי מספר הביקור, ושלוש רמות עם כלל חדש", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:180 | code:src/game/h164/m-shana.js:148" },
+        { "test_he": "תוצאה שנשארת בעולם: החריצים והאסימונים קיימים רק בשכבת הקנבס, ושום דבר לא נשאר בלשכת הגזית אחרי היציאה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:233-235 | code:src/game/h164/m-shana.js:209" },
+        { "test_he": "רואים שיפור (ניקוד לפי טעויות)", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:168" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון הוא ציור דו־ממדי על הקנבס: שולחן עגול מצויר, לוחיות מלבנים, פרים וכבשים באימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:175" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:227-239" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "הילד רואה לוח משחק שטוח עם מדבקות על רצפה, לא לשכה עם שולחן ופרים. 13 פרים הם שורת אימוג'י זעירה. אין תחושה שזה קורה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:123 (ציור הקנבס שכל פעולות act-shana נשענות עליו)",
+      "fix_he": "שולחן עגול תלת־ממדי בלשכה עם 24 לוחיות אבן עליו, ואסימונים של פר/איל/שעיר/כבש כחפצים קטנים בעולם. דגם הפר של Meshy כבר קיים (lambMesh עם kind:'par') ואפשר להעמיד ליד השולחן פרים אמיתיים.",
+      "retest_he": "צילום 800×360 באמצע הזריעה: השולחן, הלוחיות והאסימונים הם גאומטריה בעולם, בלי אימוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הלוחיות בצדדים נערמות זו על זו: פתחיה, הפצץ, יחזקאל, הקוץ ואביה כמעט אי אפשר לקרוא או להקיש עליהן",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:172 (ry=(H-210)/2=75 בגובה 360)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:186 (רדיוס פגיעה 26, הלוחית הראשונה בלולאה מנצחת)" }
+      ],
+      "child_impact_he": "כשלוחית ההתחלה או המשמר שלו נופלת בצד, הילד מקיש והמשחק בוחר את הלוחית השכנה, ומקבל 'טעות' שלא עשה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "בטלפון לרוחב לפרוס את 24 הלוחיות על אליפסה רחבה יותר או על שני חצאי קשת, ולבחור את הלוחית הקרובה ביותר לאצבע ולא את הראשונה בלולאה.",
+      "retest_he": "ב-800×360 ו-640×360: אין חפיפה בין לוחיות; הקשה על מרכז כל לוחית בוחרת אותה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הסיבוב סביב השולחן הוא עבודה בלי מיומנות: אי אפשר לטעות בו",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:195" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:171-178" }
+      ],
+      "child_impact_he": "הילד מעביר אצבע על כ-15 לוחיות ומשהו נופל על כל אחת. אין מה לעשות טוב יותר, ואין סיבה לשים לב. זה זמן מת בין ההחלטה הראשונה לכבשים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את הזריעה להחלטה: הילד מניח בעצמו בסדר הנכון פרים, אחר כך אילים ושעיר, וטעות בסדר (איל לפני שנגמרו הפרים) נראית ומתוקנת. או לקצר לתנועה אחת שמראה את הסדר.",
+      "retest_he": "בקוד: יש בשלב הזריעה מצב שגוי אפשרי שמשפיע על הניקוד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכבשים: כ-23 הקשות על חצאי מסך ולא על הלוחית עצמה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:190" }
+      ],
+      "child_impact_he": "ימין = כבש, שמאל = הלאה, בכל מקום במסך. ההחלטה (שניים לראשונות, אחד לשאר) מעניינת, אבל הפעולה היא הקשה חוזרת על כפתור בלתי נראה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לגרור כבש מהערימה אל הלוחית המאירה (או להקיש על הלוחית עצמה), כך שהפעולה בעולם וההחלטה היא איפה לשים שניים.",
+      "retest_he": "בקוד: הקשה מחוץ ללוחית ולערימה אינה מניחה כבש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן מחוץ לפריים ואין אף דמות שעובדת: אין ממונה, אין כהנים מהמשמרות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:183" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הלשכה ריקה. המשחקון על 24 משמרות של כהנים, ולא רואים אף כהן אחד.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:87 (quiet מפנה דמויות מאזור הפעולה)",
+      "fix_he": "להעמיד את הכהן בשליש השמאלי בפריים, ונציגי משמרות סביב השולחן שמקבלים את האסימון בתנועה.",
+      "retest_he": "בכל צילום משחק נראה לפחות כהן אחד שלם בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההקשה הראשונה מקבלת הבזק זהב על כל המסך ו'מדויק!' כמו סוף משחקון",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback: craft:perfect בזמן 37681, אחרי הקשה אחת" }
+      ],
+      "child_impact_he": "החגיגה הגדולה מגיעה על החלק הקל, ובסוף היום אין יותר מזה. החגיגה נשחקת.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "לצעדי ביניים: תגובה קטנה על הלוחית עצמה (נצנוץ, צליל). את הזהב על כל המסך לשמור לסוף יום מושלם.",
+      "retest_he": "רצף פריימים אחרי הקשת ההתחלה: אין גוון על כל המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האפקט יוצא במרכז הבמה ולא על הלוחית שנגעו בה, והאסימונים מופיעים בלי תנועה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:181" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:235" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הילד מקיש על ישבאב למטה, והנצנוץ יוצא למעלה מאחורי יהויריב. כל פר פשוט מופיע ליד הלוחית בלי לראות אותו נופל.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לעגן את X.hit ללוחית שנבחרה, ולהנפיש את מעבר האסימון מהיד אל הלוחית.",
+      "retest_he": "צילום רגע הפגיעה: האפקט על הלוחית הנבחרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות 'הלוחית מרימה יד' בכבשים נשמעת כמו מעבר רגיל ('ui')",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:190" } ],
+      "child_impact_he": "בלי מבט על הטקסט, הילד לא שומע שטעה.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל טעות עדין משלו ל-raise.",
+      "retest_he": "בקוד: raise מפעיל צליל שונה מ-ui.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם: החריצים והאסימונים נעלמים עם הקנבס",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:233-235" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:209" }
+      ],
+      "child_impact_he": "אחרי שבוע חג של עבודה אין בלשכה שולחן עם חריצים שאפשר לחזור ולראות.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h162/world162.js",
+      "fix_he": "שולחן הלוחיות כחפץ קבוע בלשכת הגזית, שהחריצים בו נשמרים לפי out.grooves ומצטברים מיום ליום.",
+      "retest_he": "יציאה וכניסה מחדש: החריצים נראים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כיתוב 'היום השני של החג' נכתב מתחת ללוחיות העליונות בטלפון; החריץ האנכי נראה כמו האות ו",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h164/act-shana.js:233" } ],
+      "child_impact_he": "הכותרת והשמות מתערבבים; ילד יכול לקרוא 'חרם ו'.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להזיז את שורת היום מעל הטבעת, ולצייר חריצים כשקעים בלוחית ולא כקו דק לצד השם.",
+      "retest_he": "צילום 800×360: אין חפיפה בין שורת היום ללוחיות.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו: חוזרין חלילה, הכבשים שניים שניים ואחר כך אחד אחד, והחיזוי ברמות 2 ו-3 (מתי יגיע פר למשמר שלך, ומי יקבלו רק פעמיים). זה פאזל ספירה אמיתי מהמשנה.",
+    "worst": "הוא נראה ומרגיש כמו לוח קנבס שטוח עם אימוג'י מעל רצפה, ובטלפון הלוחיות בצדדים חופפות ולא ניתנות להקשה.",
+    "prototype": "שולחן מצויר, לוחיות מלבנים בגופן 9px, פרים כאימוג'י, אין דמויות, וחצאי מסך במקום חפצים.",
+    "needs_live": [
+      "האם ילד מבין מהחריצים מי הקריב אתמול",
+      "קצב הסיבוב סביב השולחן ואם הוא משעמם",
+      "שיהוי התגובה להקשה",
+      "הצטברות צלילי pop בסיבוב מהיר",
+      "רמות 2 ו-3 לא צולמו",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שורת ההלכה מציינת 'סוכה נה, ב' למשנה 'מי שהקריב פרים היום לא יקריב למחר, אלא חוזרין חלילה'. זו משנה סוכה ה, ו, וצריך לבדוק באיזה עמוד בבבלי היא (ייתכן נה, א).",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    },
+    {
+      "claim_he": "'לוחית אחרונה מרימה יד' ו'הממונה מונה' בשמיני הם המחשה. צריך לבדוק שהם מסומנים כהמחשה.",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן המחשה או טיוטה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה מבוססת על פאזל ספירה טוב מהמשנה, והרמות מוסיפות כללים אמיתיים. אבל הביצוע הוא לוח דו־ממדי של לוחיות ואימוג'י בלי שולחן, בלי פרים ובלי דמויות, ושני שלבים מתוך שלושה הם הקשות בלי מיומנות. בטלפון הלוחיות בצדדים חופפות. לא מאושר."
+}

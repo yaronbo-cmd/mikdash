@@ -1,0 +1,168 @@
+{
+  "row": "base:stage=1osef",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": 3,
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בחירת מראה/לבוש/כלי משנה את הכהן)", "result": "fail", "evidence": "code:src/game/base141/look3d.js:140 set() ריקה; code:src/game/base141/look3d.js:181 applyToHero מחזיר false לדמות Meshy — שום בחירה לא משנה את הכהן לא על הבמה ולא בעולם"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/02-ready.jpg — לשוניות, מד 6 מתוך 31, אריחים סגורים עם תנאי פתיחה כתוב"},
+        {"test_he": "יש במה להשתפר / ההתקדמות משקפת מאמץ", "result": "pass", "evidence": "code:src/game/base141/catalog.js:34-47 — כל פריט סגור עם תנאי קבוע (רמה ב/ג, אבן דרך, חותמים), בלי מזל"},
+        {"test_he": "ניסיון נוסף בלי ניווט (לבישה ב-2 נגיעות)", "result": "pass", "evidence": "code:src/game/base141/ui.js:276-284 — נגיעה באריח ואז 'בחר'/'לבש'"},
+        {"test_he": "אין חזרות מיותרות / אין פעולה סתמית", "result": "fail", "evidence": "code:src/game/base141/ui.js:288 — שמירת 3 תלבושות שלא נראות בשום מקום; נגיעה במראה אחר = אותו כהן"}
+      ]
+    },
+    "2": {
+      "score": 4,
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.phone.eventLog.inputs[0].firstFeedback.dWallMs=6 (צליל tap)"},
+        {"test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/base141/ui.js:281-284 — אין נעילה"},
+        {"test_he": "הצלחה (לבישה) בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/base141/ui.js:284 — צליל tool + רטט 10 + תג 'עליי'"},
+        {"test_he": "התצוגה המקדימה מראה את הפריט על הכהן (המשוב המרכזי של המסך, איפיון §4)", "result": "fail", "evidence": "code:src/game/base141/ui.js:269 קורא st.set(...) אבל code:src/game/base141/look3d.js:140 ריקה; still:phone/08-play-mid.jpg — לשונית לבוש, הכהן זהה"},
+        {"test_he": "'מושלם' נבדל מ'טוב' / מסך מלא רק בסוף מושלם", "result": "na", "evidence": "מסך בסיס, אין צעדי מיומנות"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "pass", "evidence": "still:pc/09-play-mid.jpg"}
+      ]
+    },
+    "3": {
+      "score": 3,
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי אמין", "result": "fail", "evidence": "code:src/game/base141/look3d.js:140 — 12 המראות, 11 הבגדים ו-8 הכלים לא מוצגים בתלת-ממד בכלל; רק תמונת SVG שטוחה באריח (code:src/game/base141/icons.js:24)"},
+        {"test_he": "חומרים נבדלים (עץ, עור, פשתן, גימורים)", "result": "fail", "evidence": "code:src/game/base141/look3d.js:42-47 finishMats קיים אבל לא מגיע לבמה; still:pc/09-play-mid.jpg"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:phone/07-hit.jpg — פרצופי אימוג'י מצוירים באריחים מול דמות Meshy ריאליסטית; 6 מראות בגוני עור ושיער שונים, דמות אחת"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg — הכהן וצלליות הנעולים קריאים"},
+        {"test_he": "הדמות מהסט החדש, בתנועה", "result": "pass", "evidence": "code:src/game/base141/look3d.js:136 createDmut(giborA()); still:pc/09-play-mid.jpg — דמות Meshy איכותית; ACT idle"}
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך בסיס: אין קושי ואין רמות משחק. התקדמות האוסף נבדקת בממד 14.",
+      "tests": []
+    },
+    "11": {
+      "score": 6,
+      "tests": [
+        {"test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41; measure:profiles.pc.eventLog.sounds — tap"},
+        {"test_he": "צליל ייחודי להצלחה (לבישה/שמירה/קנייה)", "result": "pass", "evidence": "code:src/game/base141/ui.js:284 tool, :288 stamp, :350 coinsIn"},
+        {"test_he": "צליל לטעות/נעול", "result": "fail", "evidence": "code:src/game/base141/ui.js:283 — נגיעה בפריט נעול נותנת אותו tap כמו פתוח"},
+        {"test_he": "צליל סיום/פתיחה (טקס)", "result": "pass", "evidence": "code:src/game/base141/ui.js:424-430 creak/shatter/fanfare לפי דרגה"},
+        {"test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds — שני tap באותה מילישנייה (74298/74299); דורש בדיקה חיה"},
+        {"test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:11 sfx.muted"}
+      ]
+    },
+    "14": {
+      "score": 4,
+      "tests": [
+        {"test_he": "יש סיבה מהותית לביקור חוזר (מונה, פריט הבא)", "result": "pass", "evidence": "still:phone/07-hit.jpg — '6 מתוך 31 · עוד 1 ← אוסף ראשון'; תנאי פתיחה על כל אריח"},
+        {"test_he": "רואים שיפור / התוצאה נשארת בעולם", "result": "fail", "evidence": "code:src/game/base141/look3d.js:181 — הכהן בעולם לא מקבל מראה או בגד; grep: אף משחקון לא קורא את הכלי הנבחר (איפיון §10.4 'בעבודה הבאה הפריט נראה בידיים')"},
+        {"test_he": "פריט שנפתח מרגיש שונה מפריט נעול", "result": "fail", "evidence": "code:src/game/base141/look3d.js:140 — פריט שהושג נראה בדיוק כמו לפני: אריח בלבד"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בחירת מראה, לבוש או כלי לא משנה כלום: הכהן תמיד אותו כהן",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/look3d.js:140 — function set() { } ריקה (הערה: הדמות Meshy לובשת את הבגדים שלה)"},
+        {"type": "code", "ref": "src/game/base141/look3d.js:181 — applyToHero: if (api.dmut) return false"},
+        {"type": "code", "ref": "src/game/base141/ui.js:269,284 — preview ו-wear קוראים st.set ו-applyWorld שלא עושים דבר"},
+        {"type": "still", "ref": "phone/08-play-mid.jpg, phone/07-hit.jpg — אותו כהן בכל לשונית"}
+      ],
+      "child_impact_he": "הילד בוחר 'בעל הרעמה' עם עור כהה ושיער שחור, לוחץ 'בחר', מקבל צליל ותג 'עליי' — והכהן על הבמה ובעולם נשאר אותו ילד. כל ההבטחה של המסך ('כהן אחד שהוא שלי') ריקה. ילד ירגיש שהכפתור שבור.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/base141/look3d.js:126-181",
+      "fix_he": "להחזיר את dress() על שלד ה-Meshy: צבע עור ושיער בטקסטורה, תוספות שיער, בגדים וכלי על עצמות ה-Meshy; או לייצר וריאנטים של הגיבור. עד אז להסתיר את לשוניות המראה/לבוש/כלים.",
+      "retest_he": "לבחור כל אחד מ-6 המראות, בגד וכלי: צילום הבמה משתנה בכל אחד; אחר כך בעולם הכהן לובש אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפריט שהושג לא מופיע בעבודה: אין תוצאה למשחק מחוץ למסך",
+      "dim": 14, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/look3d.js:181 — הכהן בעולם לא מתלבש"},
+        {"type": "code", "ref": "grep src/game — אף משחקון לא קורא את look.tool או את הגימור (רק base141)"},
+        {"type": "guess", "ref": "איפיון osef-he.md §10.4: 'בלי זה הוא מרגיש כמו תמונה בגלריה'"}
+      ],
+      "child_impact_he": "ילד שעבד עד רמה ב כדי לפתוח פטיש עץ לא יראה אותו בידיים במבקעים את הסלע. האוסף הופך לרשימת מדבקות, והסיבה לחזור נעלמת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/base141/look3d.js:178-188",
+      "fix_he": "לחבר את הכלי הנבחר והגימור לכלי שבידי הכהן במשחקון שלו (kliMesh בגימור), ואת הבגד לגיבור בעולם.",
+      "retest_he": "לפתוח כלי ברמה ב, ללבוש, להיכנס למשחקון: הכלי בידיים בגימור שנבחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אריחי המראות הם פרצופי אימוג'י שלא תואמים את הדמות התלת-ממדית",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/07-hit.jpg — 6 פרצופים מצוירים בגוונים שונים, כהן Meshy ריאליסטי אחד"},
+        {"type": "code", "ref": "src/game/base141/icons.js:24 pic() — SVG 60×60"}
+      ],
+      "child_impact_he": "שתי שפות ציור על אותו מסך. הילד לא יודע איך המראה ייראה באמת, ובפועל הוא לא ייראה בכלל.",
+      "systemic": false, "layer": "assets", "shared_code": "src/game/base141/icons.js:24",
+      "fix_he": "תמונות אריח שמרונדרות מהדמות עצמה (צילום ראש של כל וריאנט), באותה תאורה של הבמה.",
+      "retest_he": "צילום אריחי המראות ליד הבמה: אותו סגנון ואותו פרצוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב רוב המסך ריק: רשת קטנה בפס עליון ומשטח כחול ריק",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/09-play-mid.jpg — אריחים 96×102 בשתי שורות, כ-65% מהחצי הימני ריק"},
+        {"type": "measure", "ref": "profiles.pc.play.screen.open.buttons — pick 96x102 ב-1600×900"}
+      ],
+      "child_impact_he": "נראה כמו אפליקציית טלפון שנמתחה למסך גדול, לא כמו מסך אוסף של משחק מחשב. אין חגיגה של מה שאספתי.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js:109",
+      "fix_he": "להגדיל אריחים לפי רוחב החלון (clamp), להוסיף מדף או תאורה לאזור הרשת, ולהציג פרטי פריט גדולים בצד.",
+      "retest_he": "צילום 1600×900: הרשת ממלאת את החצי הימני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבמה לא מראה את הכלי ביד ואין לה תנועת המתנה של אוסף",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/ui.js:243 — במסך האוסף אין st.play; רק idle"},
+        {"type": "code", "ref": "src/game/base141/look3d.js:140 — הכלי הנבחר לא מוצמד"}
+      ],
+      "child_impact_he": "איפיון §4 מבטיח כהן שמחזיק את הכלי הנבחר. הילד רואה כהן בידיים ריקות על דיסק פשוט.",
+      "systemic": false, "layer": "assets", "shared_code": "src/game/base141/look3d.js:126",
+      "fix_he": "חלק מתיקון ה-dress: כלי ביד ימין, ותנועת 'שליפה' קצרה בבחירת כלי.",
+      "retest_he": "בלשונית כלים, בחירת כלי פתוח: הכלי בידו על הבמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה בפריט נעול נשמעת כמו נגיעה בפריט פתוח",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/ui.js:41,283 — רק tap משותף"}
+      ],
+      "child_impact_he": "אין רגע של 'עוד לא שלי' באוזן; חסר צליל מנעול קצר שמגביר את הרצון.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל מנעול עמום ורטט קצר לפריט סגור, צליל 'הצגה' לפריט פתוח.",
+      "retest_he": "יומן הצלילים: שני שמות שונים לנעול ולפתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תלבושות שמורות בלי שום ערך נראה",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/base141/ui.js:288 — saveOutfit/loadOutfit מחליפים נתונים בלבד"},
+        {"type": "still", "ref": "phone/07-hit.jpg — '+ שמור 1/2/3'"}
+      ],
+      "child_impact_he": "שלושה כפתורים שעושים צליל ולא משנים כלום על המסך. מבלבל.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להסתיר עד שהלבוש נראה על הכהן.",
+      "retest_he": "שמירה וטעינה של תלבושת משנות את הבמה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה נכון ונקי: לשוניות, מד 6 מתוך 31, כל פריט סגור אומר בדיוק איך פותחים אותו, דרגה בצבע וגם בסמל, בלי מזל. דמות ה-Meshy על הבמה איכותית.",
+    "worst": "הבחירה לא עושה כלום: set() ריקה, והכהן לא משתנה לא בבמה ולא בעולם. מסך שכל הכיף שלו הוא 'לראות את הכהן שלי משתנה' לא מראה שינוי.",
+    "prototype": "פרצופי אימוג'י באריחים, רשת קטנה על מסך מחשב ריק, תלבושות שמורות שאין להן תוצאה, ובמה בלי כלי ביד.",
+    "needs_live": ["סיבוב הכהן בגרירה: תחושה ו-60 פריימים", "טקס שבירת המנעול: עוצמה וקצב", "עוצמת הצלילים והאם tap כפול נשמע", "האם ילד רוצה להראות את הכהן לחבר (איפיון §15)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך האוסף בנוי היטב כרשימה, אבל הליבה שלו מתה: בחירת מראה, בגד או כלי לא משנה את הכהן בכלל (look3d.js set ריקה מאז המעבר לדמות Meshy), וגם בעולם ובמשחקונים לא רואים את הפריט. בלי זה אין סיבה לאסוף. לא מאושר."
+}

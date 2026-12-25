@@ -1,0 +1,112 @@
+{
+  "row": "c:stage=6w156-opennorest155lime156",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul156/index.js:174 — זה מסך ניהול בחלון צד (DOM). אין חפץ בעולם, ואין כבשן תלת־ממדי."},
+        {"test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.pc.play.screen.open.buttons — כפתורי הכבשן 191x52 עוברים, אבל ✕ הוא 44x44 (code:src/game/nihul155/index.js:43). בשורה העליונה בטלפון: chips בגובה 34px ומרווחים של 2px (measure:profiles.phone.hud.smallTargets, tightGaps)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul156/index.js:138 — רק הקשות על כפתורים, בלי גרירה"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; cancel-mid-drag כנ״ל"},
+        {"test_he": "הכול בטווח האגודלים, ו-HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg — בטלפון החלון מראה רק את המלאי. כבשן הסיד נמצא בערך מסך אחד למטה, ורק גלילה מגיעה אליו (code:src/game/nihul155/index.js:44 overflow:auto). החלון מכסה 55% מהמסך"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים ויד־רמז", "result": "fail", "evidence": "code:src/game/nihul156/index.js:177 — ההסבר של הכבשן הוא משפט של כ-25 מילים בגופן 12px, ואין יד־רמז. גם כרטיס החסימה (code:src/game/nihul156/index.js:296-301) הוא חומת טקסט"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul156/index.js:174-178 — אין הדגמה. לא רואים כבשן, לא רואים אבן נשרפת ולא סל סיד. יש רק אימוג׳י ⚪"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/08-screen-open.jpg — כשאין אבן עודפת, הכפתור הזהוב (הבולט) הוא 'לשרוף 0 אבנים' המושבת, והדרך היחידה שעובדת ('לחצוב אבן לכבשן') לבנה. measure:profiles.pc.play.metrics.clearPrimary=false"}
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul156/model.js:205 + index.js:138 — הקשה על 'לשרוף 0' מחזירה צליל חריקה והודעה קופצת (toast): 'אין אבן עודפת... חצוב עוד במחצבה'. ההסבר טוב, אבל הוא רק טקסט שנעלם. בכפתור המושבת השכן ('למכור אבן אחת') לא נראה שום שינוי (measure:profiles.pc.play.screen.disabled.change='no visible text change', still:pc/09-miss.jpg)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul156/index.js:138 — אין נעילה. אפשר ללחוץ שוב או ללכת למחצבה"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul156/index.js:177 'חינם', model.js:198-209 — אין שעון ואין קנס"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul156/model.js:290-294 — הכבשן נוחת אחרי כל עבודה, גם ביקור במחצבה. 'לחצוב אבן לכבשן' זמין תמיד (index.js:178)"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg, still:pc/08-screen-open.jpg"},
+        {"test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16px)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:50 — ההסבר של הכבשן ב-12px ובשקיפות .8, וזה מידע חיוני. בשורה העליונה 10.5px ו'המטרה' 11px (measure:profiles.phone.hud.smallEssentialText)"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "still:pc/08-screen-open.jpg — הטקסט של 'לשרוף 0 אבנים' המושבת חיוור, זהוב על בז׳ (code:src/game/nihul155/index.js:55 opacity:.5)"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/nihul155/index.js:55 — מושבת מסומן רק בשקיפות, בלי מנעול ובלי סמל"},
+        {"test_he": "בלי הבהוב מהיר ובלי טקסט חתוך", "result": "fail", "evidence": "still:pc/09-miss.jpg — השורה 'אין אבן עודפת עכשיו...' יושבת על המסגרת התחתונה של הכרטיס. שבר השורה ב'לחצוב אבן לכבשן · / חינם' לא נוח. אין הבהוב (pass)"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון מכבד את בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/nihul155/index.js:221 + nihul156/index.js:177 — הטון מכבד, אבל 'שומרים 6: 0 לעבודות של השלב הזה, 6 לעבודות האבן של השלבים הבאים' לא מובן לבן 8–10"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:pc/08-screen-open.jpg — 'אבן גיר', 'כבשן', 'סלי סיד', 'אבן עודפת', 'קופת הלשכה', 'מעות', 'כתב הכמויות' מופיעים בלי תמונה. לסיד יש רק עיגול לבן ⚪"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:174-181"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul156/index.js:177 'חינם', אין לחץ"}
+      ]
+    }
+  },
+  "findings": [
+    {"title_he": "בטלפון, כבשן הסיד מוסתר מתחת לקצה המסך", "dim": 4, "severity": "S2",
+     "evidence": [{"type": "still", "ref": "phone/07-end-budget.jpg"}, {"type": "code", "ref": "src/game/nihul155/index.js:44"}, {"type": "measure", "ref": "profiles.phone.play.timedOut=true (הרובוט לא הגיע לכבשן בטלפון)"}],
+     "child_impact_he": "הילד פותח 'מחסן' ורואה ארבעה מספרים. אין סימן שצריך לגלול, והוא לא יודע שהכבשן קיים.",
+     "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:38-44",
+     "fix_he": "קישור #lime156 וכפתור הסיד יפתחו את החלון גלול ישר אל הכבשן (יש כבר כותרת 'kiln' ב-TITLES ואין לה תצוגה). בטלפון: מלאי מקופל וחץ 'עוד למטה'.",
+     "retest_he": "800×360: פותחים מחסן. כפתור הכבשן נראה בלי גלילה, או שיש רמז גלילה ברור.", "needs_live": false},
+    {"title_he": "הכפתור הבולט מושבת: 'לשרוף 0 אבנים', והדרך שעובדת לבנה", "dim": 7, "severity": "S2",
+     "evidence": [{"type": "still", "ref": "pc/08-screen-open.jpg"}, {"type": "code", "ref": "src/game/nihul156/index.js:178"}, {"type": "measure", "ref": "profiles.pc.play.metrics.clearPrimary=false"}],
+     "child_impact_he": "העין הולכת לכפתור הזהוב. הוא חיוור, כתוב בו 0, ולחיצה עליו נותנת חריקה. מה שבאמת אפשר לעשות (לחצוב) נראה משני.",
+     "systemic": false, "layer": "hud", "shared_code": null,
+     "fix_he": "כשאין עודף: להסתיר את 'לשרוף 0', ולהפוך את 'לחצוב אבן לכבשן' לכפתור הזהוב עם ⚡, כמו בכרטיס החסימה (index.js:294).",
+     "retest_he": "מצב בלי עודף: כפתור זהוב אחד בלבד, והוא עובד.", "needs_live": false},
+    {"title_he": "אין שום המחשה לכבשן או לסיד: רק טקסט ואימוג׳י", "dim": 15, "severity": "S2",
+     "evidence": [{"type": "code", "ref": "src/game/nihul156/index.js:174-178"}, {"type": "still", "ref": "pc/08-screen-open.jpg"}],
+     "child_impact_he": "ילד בן 9 לא יודע מה זה אבן גיר, כבשן או סל סיד, ולמה שורפים אבן. העיגול הלבן ⚪ לא מסביר כלום. יוצא כפתור שמשנה מספר.",
+     "systemic": true, "layer": "content", "shared_code": "src/game/nihul155/index.js:221",
+     "fix_he": "איור קטן בכרטיס: אבן → אש → סל סיד לבן, ובהקשה אנימציה קצרה של אבן שנכנסת לכבשן. שורה קצרה: 'אבן + אש = סיד'.",
+     "retest_he": "ילד שלא קרא מסביר במילים שלו מה עושה הכבשן.", "needs_live": true},
+    {"title_he": "חומת טקסט בגופן 12px: הסבר הכבשן, הסוחר וכרטיס החסימה", "dim": 13, "severity": "S2",
+     "evidence": [{"type": "code", "ref": "src/game/nihul155/index.js:50"}, {"type": "code", "ref": "src/game/nihul156/index.js:177"}, {"type": "code", "ref": "src/game/nihul156/index.js:296-301"}, {"type": "measure", "ref": "profiles.phone.hud.smallEssentialText (13 פריטים)"}],
+     "child_impact_he": "בטלפון מגיעים 3–4 שורות צפופות ודהויות (שקיפות .8) לכל כרטיס. ילד מדלג עליהן, ואז לא מבין למה יש 0 עודף כשבמחסן 4 אבנים.",
+     "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:50",
+     "fix_he": "שורה חיונית אחת ב-16px. השאר מקופל מאחורי ⓘ. את 'עודף' להראות במונה: 4 אבנים, 4 שמורות לעבודות, 0 עודף.",
+     "retest_he": "מדידת DOM ב-800×360: אין מידע חיוני מתחת ל-16px.", "needs_live": false},
+    {"title_he": "כפתור מושבת מסומן רק בשקיפות, ונשאר לחיץ", "dim": 9, "severity": "S3",
+     "evidence": [{"type": "code", "ref": "src/game/nihul155/index.js:55"}, {"type": "measure", "ref": "profiles.pc.play.screen.disabled.change='no visible text change'"}, {"type": "still", "ref": "pc/09-miss.jpg"}],
+     "child_impact_he": "נראה כמעט כמו כפתור רגיל. בכפתור 'למכור אבן אחת' לחיצה לא משנה שום דבר על המסך, והילד לוחץ שוב ושוב.",
+     "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:55",
+     "fix_he": "מנעול או אפור מלא עם סיבה קצרה מתחת לכפתור. לכל לחיצה על כפתור מושבת: רעידה קטנה של הכפתור והסבר ליד הכפתור עצמו.",
+     "retest_he": "לחיצה על כל כפתור מושבת בחלון נותנת תגובה שרואים ליד הכפתור.", "needs_live": false},
+    {"title_he": "שני מסרים שונים על מתי הסיד מגיע", "dim": 7, "severity": "S3",
+     "evidence": [{"type": "code", "ref": "src/game/nihul156/index.js:177"}, {"type": "code", "ref": "src/game/nihul156/index.js:294"}, {"type": "code", "ref": "src/game/nihul156/index.js:340-343"}],
+     "child_impact_he": "במחסן כתוב 'מוכנים אחרי העבודה הבאה', ובכרטיס החסימה כתוב 'מיד'. ההודעה אחרי המחצבה מגיעה רק אחרי 3.4 שניות. הילד לא בטוח אם הסיד כבר אצלו.",
+     "systemic": false, "layer": "content", "shared_code": null,
+     "fix_he": "לכתוב ליד כל כפתור את הזמן שלו: 'לשרוף: אחרי העבודה הבאה' ו'לחצוב: סיד מיד'. את ההודעה להציג מיד כשחוזרים.",
+     "retest_he": "קריאת שני המסכים: אותו ניסוח לאותה דרך.", "needs_live": false},
+    {"title_he": "כפתור הסגירה ✕ קטן מ-48px, ובשורה העליונה בטלפון יעדים צפופים", "dim": 4, "severity": "S3",
+     "evidence": [{"type": "code", "ref": "src/game/nihul155/index.js:43"}, {"type": "measure", "ref": "profiles.phone.hud.tightGaps: צוותים/מסך הבית overlap=true, מרווחים של 2px"}],
+     "child_impact_he": "אגודל של ילד מפספס את ✕, או לוחץ על 'מסך הבית' במקום על 'צוותים'.",
+     "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:43",
+     "fix_he": "✕ בגודל 48x48. בשורה העליונה: מרווח של 8px לפחות, ופתרון לחפיפה של צוותים ומסך הבית.",
+     "retest_he": "מדידת DOM בטלפון: אין יעד מתחת ל-48 ואין חפיפה.", "needs_live": false}
+  ],
+  "answers_he": {
+    "best": "אין מצב תקוע: 'לחצוב אבן לכבשן · חינם' זמין תמיד, בלי שעון ובלי קנס. הסירוב מסביר מה לעשות (model.js:205).",
+    "worst": "בטלפון הכבשן מתחת לקצה המסך. כשמגיעים אליו, הכפתור הזהוב הוא 'לשרוף 0 אבנים' המושבת, ומעליו פסקה של 12px עם מונחים שלא מוסברים.",
+    "prototype": "הסיד הוא שורת טקסט עם שני כפתורים ועיגול לבן ⚪. אין כבשן, אין אבן נשרפת ואין סל סיד. מסך ניהול טקסטואלי ולא חוויה.",
+    "needs_live": ["האם ילד בן 9 מוצא את הכבשן בטלפון בלי עזרה", "האם ילד מבין מה זה 'אבן עודפת' כשבמחסן יש 4 אבנים", "כרטיס החסימה של הסיד ב-800×360: האם נכנס כולו למסך (לא צולם)", "נוחות גלילה של חלון הצד באגודל"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הסיד הוא חלק טקסטואלי בתוך חלון המחסן. בטלפון לא רואים אותו בלי גלילה. כשאין עודף, הכפתור הבולט מושבת ומראה 0, והמונחים (אבן גיר, כבשן, אבן עודפת) לא מומחשים. אין מצב תקוע ואין לחץ, אבל לילד בן 9–10 זה לא מובן ולא מושך, ולכן לא מאושר."
+}

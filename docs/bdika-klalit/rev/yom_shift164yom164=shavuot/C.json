@@ -1,0 +1,410 @@
+{
+ "row": "yom:shift164yom164=shavuot",
+ "reviewer": "C",
+ "itemType": "shift",
+ "scores": {
+  "1": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בשתי הלחם: מרחק העריבה מהתנור, אורך ורוחב, אורך הקרן, מקום האגודל מתחת למרכז הכובד)",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-moadim.js:47"
+    },
+    {
+     "test_he": "ילד שנכנס בקישור של שבועות מגיע בכלל למשחקון של שבועות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:49 | still:phone/07-shift-card.jpg | measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah]"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "unknown",
+     "evidence": "guess: הצילום לא הגיע לשום תחנה"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-moadim.js:55 (g3 לפי מספר טעויות, 40/20/10; ברמה 2 דמיון בין שני הלחמים)"
+    },
+    {
+     "test_he": "אין הצלחה בהמתנה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:38 (SLOW 0.03: עריבה רחוקה תופחת לבד ב-18 שניות בלי שום סיכון)"
+    },
+    {
+     "test_he": "אין זמן מת בין פעולות",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.play.lines (פתיחה, פשפש, יציאת כהנים, לוח היום, כרטיס, ואחריהם שלוש תחנות רגילות לפני שבועות)"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "unknown",
+     "evidence": "guess: הקישור מוחק את השמירה בכל טעינה (src/game/index.js:409)"
+    }
+   ]
+  },
+  "2": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית לקלט תוך 100ms",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=15"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.feedback (creak + vibrate 20 + levelUp); code:src/game/h164/act-moadim.js:120 (twins: fanfare + buzz + מילה)"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:80 (זהב בלבד מקבל 'מדויק!')"
+    },
+    {
+     "test_he": "חגיגת 'מושלם' רק על הישג ולא על פעולה טריוויאלית",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:80 | measure:profiles.pc.eventLog.vibrate=[20,[20,40,30]] על הקשה אחת על הפשפש"
+    },
+    {
+     "test_he": "אין אותה חגיגה לכל דבר",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:92 (fanfare על לחיצה על 'לתנור', אותו צליל כמו 'שתיים שוות' בשורה 120)"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)"
+    }
+   ]
+  },
+  "3": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:135-160 (העריבה, הבצק, הלוח והלחם הם מלבנים מעוגלים בציור דו־ממדי על קנבס השכבה)"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:144 (הכבשים הם אימוג'י 🐑 בגודל 120px); code:src/game/h164/act-moadim.js:86 (התנור הוא קופסה חשופה 3×2.4×3)"
+    },
+    {
+     "test_he": "חומרים נבדלים (עץ, בצק, אש)",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:136 (צבע אחיד בלי חומר)"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (מסך כמעט שחור, לוח היום נראה כקו לבן); still:pc/08-play-mid.jpg"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ",
+     "result": "unknown",
+     "evidence": "code:src/game/h164/act-moadim.js:86 (kohenMesh ליד התנור; אין קוד אנימציית עבודה בתחנה)"
+    },
+    {
+     "test_he": "יש לשבועות זהות חזותית בעולם",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg | still:pc/08-play-mid.jpg (היום מוצג רק בשורת טקסט)"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-moadim.js:43-44 (ב: לחם שני שצריך להיות זהה לראשון; ג: תנופה על שני כבשים עם מרכז כובד)"
+    },
+    {
+     "test_he": "רמות 2 ו-3 נראות שונות בצילום",
+     "result": "unknown",
+     "evidence": "measure:levels=[] (הרובוט לא צילם רמות)"
+    },
+    {
+     "test_he": "העזרה יורדת ברמות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:117 (רמז הבועות fizz קיים בכל הרמות; אין צל-יעד ברמה 1 ואין הורדה)"
+    },
+    {
+     "test_he": "אפשר להגיע לרמות 2 ו-3 בזמן סביר",
+     "result": "fail",
+     "evidence": "code:src/game/h164/cal164.js:61 (רק ה' וז' בסיוון) + code:src/game/h164/plan164.js:184 (עלייה רק ב-3 כוכבים)"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "unknown",
+     "evidence": "guess: חלון התפיחה ליד התנור 0.8 שניות; דורש בדיקה חיה"
+    }
+   ]
+  },
+  "11": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל ייחודי למגע",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:90-97 (chime/thud/settle/pop/swoosh)"
+    },
+    {
+     "test_he": "צליל ייחודי להצלחה ולמושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:80 + code:src/game/h164/act-moadim.js:120"
+    },
+    {
+     "test_he": "צליל ייחודי לטעות",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:115-116 (crack לבועות, thud לקריסה)"
+    },
+    {
+     "test_he": "צליל סיום שונה מצליל ביניים",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:92 (fanfare כבר על 'לתנור')"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.sounds (thud שלוש פעמים בדפיקת הממונה; בתחנה לא נמדד)"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "pass",
+     "evidence": "code:src/game/audio.js:34"
+    }
+   ]
+  },
+  "14": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמה עולה בביקור חוזר",
+     "result": "fail",
+     "evidence": "code:src/game/h164/cal164.js:61 (שבועות פעמיים בשנה); code:src/game/index.js:409 (הקישור מוחק שמירה)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:93 (out() מחזיר רק מספר לחמים; אין קוד עולם ל-shtei ב-world162/world157)"
+    },
+    {
+     "test_he": "שיא אישי או הישג",
+     "result": "pass",
+     "evidence": "code:src/game/h164/plan164.js:30 (הישג 'שתיים שוות') + plan164.js:181 (best)"
+    },
+    {
+     "test_he": "רואים שיפור",
+     "result": "unknown",
+     "evidence": "guess"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "שבועות לא מופיע במשמרת: ילד חדש מקבל משמרת לימוד בלי שתי הלחם",
+   "dim": 1,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:49 (תפקיד learn חוזר לפני הוספת פריטי היום)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/index.js:409 (הקישור מוחק את השמירה בכל טעינה, אז תמיד learn1)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-shift-card.jpg (בכרטיס רק 🐑 💧 🔥, אין 🥖 ואין שורת 📅 שבועות)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]}"
+    }
+   ],
+   "child_impact_he": "הילד רואה 'היום: שבועות. שתי הלחם', ואז משחק משמרת רגילה לגמרי. שבועות לא מגיע. ההבטחה נשברת.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:49",
+   "fix_he": "להוסיף את פריט היום גם למשמרת לימוד, או להתחיל את קישור היום ישר בתחנת היום.",
+   "retest_he": "לפתוח #shift164#yom164=shavuot בשמירה נקייה: בכרטיס המשמרת יש 🥖 ושורת שבועות, והתחנה מגיעה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שתי הלחם מצוירת בדו־ממד: כבשים אימוג'י, בצק מלבנים, תנור קופסה",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:144 (A.text('🐑') בגודל 120px)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:135-160 (עריבה, בצק, לוח, לחם: A.rr / A.seg על קנבס השכבה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:86 (תנור = A.box 3×2.4×3 בצבע אחיד)"
+    }
+   ],
+   "child_impact_he": "באמצע עולם תלת־ממדי, המשחקון הופך לציור שטוח עם כבש של מקלדת. נראה כמו אפליקציה, לא כמו משחק.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js:25 (stationAct: ציור דו־ממדי בכל תחנות גלים 4–8)",
+   "fix_he": "לבנות עריבה, לוח, בצק עם קרנות ותנור כמודלים תלת־ממדיים בעולם; כבשים מהסט (lambMesh).",
+   "retest_he": "צילום של כל שלב בשתי הלחם ב-800×360: כל חפץ בנפח וחומר, אין אימוג'י.",
+   "needs_live": false
+  },
+  {
+   "title_he": "התפיחה נפתרת בהמתנה: עריבה רחוקה, מחכים 18 שניות, בלי סיכון",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:38 (SLOW 0.03, RIPE 0.85, START 0.3)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:47-51 (אין מחיר לזמן)"
+    }
+   ],
+   "child_impact_he": "ילד חכם מגלה שמרחיקים ומחכים. הצעד הראשון הופך להמתנה משעממת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לתת מחיר למרחק: בצק רחוק מתקרר ונעשה דחוס, או חלון תפיחה צר גם רחוק.",
+   "retest_he": "בקוד: אין אסטרטגיה בלי סיכון שמקבלת זהב.",
+   "needs_live": true
+  },
+  {
+   "title_he": "חגיגת 'מושלם' מלאה על הקשה אחת על הפשפש",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:80 (X.perfect('הפשפש שבנית'))"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.eventLog.feedback: creak, levelUp, vibrate [20,40,30], stamp"
+    }
+   ],
+   "child_impact_he": "הצליל והרטט של 'מושלם' ניתנים על פתיחת דלת. אחר כך הם שווים פחות כשבאמת מצליחים.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h157/pack157.js:69",
+   "fix_he": "על הפשפש: חריקה וניצוצות בלבד. 'מושלם' רק על הישג.",
+   "retest_he": "יומן האירועים: אין levelUp ואין רטט [20,40,30] על הקשת הפשפש.",
+   "needs_live": false
+  },
+  {
+   "title_he": "תרועת fanfare כבר על לחיצה על 'לתנור'",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:92"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:120 (אותו fanfare ל'שתיים שוות')"
+    }
+   ],
+   "child_impact_he": "כפתור פשוט נשמע כמו ניצחון. ההצלחה האמיתית לא נשמעת מיוחדת.",
+   "systemic": false,
+   "layer": "sound",
+   "shared_code": null,
+   "fix_he": "ל'לתנור': צליל עץ או אש. fanfare רק לסוף.",
+   "retest_he": "בקוד: fanfare רק בסוף או בהישג.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמות 2 ו-3 כמעט לא נגישות, ושום דבר לא נשאר בעולם",
+   "dim": 14,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/cal164.js:61 (רק ה' וז' בסיוון)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:184 (עלייה רק ב-3 כוכבים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:93 (out מחזיר רק מספר)"
+    }
+   ],
+   "child_impact_he": "רמה 3 (הכבשים, החלק הכי מעניין) תגיע אחרי שנתיים-שלוש. אין לחם שנשאר בעולם.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/cal164.js:20",
+   "fix_he": "לאפשר לחזור לתחנת היום במשך חלון זמן (למשל ספירת העומר עד שבועות), ולהשאיר את שני הלחמים בעולם.",
+   "retest_he": "שמירה עם 3 כוכבים ברמה 1: בביקור הבא רמה 2 זמינה בלי לחכות שנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לשבועות אין זהות בעולם: מסך כהה, לוח היום נראה כקו לבן",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:176 (המצלמה על הלוח בלילה, רק שורת טקסט)"
+    }
+   ],
+   "child_impact_he": "הילד לא רואה שזה חג: אין חיטה, אין לחם, אין קישוט. רק משפט קטן בתחתית.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h164/pack164.js:173",
+   "fix_he": "סימן חג בעולם (חיטה, לחם, הלוח קריא ומואר), ומצלמה שרואה את הלוח מקדימה.",
+   "retest_he": "צילום רגע לוח היום ב-800×360: רואים שזה שבועות בלי לקרוא.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "המכניקה של שתי הלחם על הנייר טובה: סיכון ותזמון בתפיחה, מידה בעיניים, לחם שני כמו הראשון, ומרכז כובד על כבש.",
+  "worst": "ילד שנכנס בקישור של שבועות לא מגיע לשבועות בכלל: הוא מקבל משמרת לימוד רגילה.",
+  "prototype": "כל תחנת שתי הלחם היא ציור דו־ממדי עם כבשים אימוג'י ותנור קופסה.",
+  "needs_live": [
+   "האם חלון התפיחה ליד התנור (פחות משנייה) הוגן",
+   "תחושת משיכת הקרנות באגודל",
+   "תנופה בשני אגודלים על כבשים",
+   "עוצמת הצלילים",
+   "האם ילד ירצה לחזור"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "לבדוק שהמשחק לא מציג את אפיית שתי הלחם ביום טוב עצמו. לפי המשנה הן נאפות מערב יום טוב, והתנופה ביום טוב.",
+   "rule_or_source": "מנחות יא, ט: 'נאפות מערב יום טוב, נאכלות ביום טוב'; מנחות יא, ב: 'לישתן ועריכתן בחוץ ואפייתן בפנים'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "המכניקה של שתי הלחם מעניינת ויש לה שלוש רמות אמיתיות בקוד. אבל ילד שנכנס בקישור של שבועות לא מגיע אליה בכלל, והתחנה עצמה מצוירת בדו־ממד עם כבשים אימוג'י. הרובוט לא הגיע לשום תחנה, ולכן רוב התחושה דורשת בדיקה חיה."
+}

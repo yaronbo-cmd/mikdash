@@ -1,0 +1,209 @@
+{
+  "row": "s8:frame1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:165-184 — ברמה 1 המסגרת קשיחה; כל פינה שמשוחררת בטווח 1.1 אמה (FR.SEAT) נצמדת ליתד במגנט, ופינה שנייה שנצמדת מושיבה את כל הארבע. אין דיוק שאפשר לשלוט בו"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg — יתד עם טבעת ירוקה, פינה עם טבעת כתומה ויד־רמז שמראה את כיוון הגרירה (code:src/game/h131/frame.js:335-338)"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:268-271 — הציון 40/20/10 תלוי רק בטעות או בנזק. ברמה 1 המסגרת תמיד רבועה אחרי שתי פינות (stiffSeat :175-184), ולכן הדרך היחידה לטעות היא להוריד את האלכסון מוקדם מדי. ריצת הרובוט: 3 פעולות, 3 כוכבים ו-40 נקודות (measure:profiles.pc.play.scriptLog)"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — לא צולמה כניסה חוזרת למחשב. בצילום phone/27-reentry.jpg לא נבדק ניסיון חוזר באותה רמה"},
+        {"test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h131/frame.js:408 — ברמה 1 מוצג ציטוט רש\"י כשש שניות לפני שורת ההוראה. code:frame.js:266 — המצלמה ממתינה 1.8 שניות למכות הפטיש אחרי כל פינה. code:frame.js:322-324 — המתנה של 1.4 שניות ואחריה כרטיס מקור של עד 8 שניות לפני הסיום. כל העבודה היא 3 פעולות ב-34 שניות (measure:profiles.pc.play.scriptLog 'act 34.2 s')"},
+        {"test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה"}
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstStateChange.dWallMs=19. בקלט הראשון נמדדו 357ms, ייתכן שזה ארטיפקט של הרובוט. בלחיצה עצמה (down) אין צליל; צליל הגרירה scrape מתחיל רק כשהמסגרת זזה (code:src/game/h131/frame.js:423)"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h131/frame.js:281,293 — A.busy פעיל רק בזמן נפילת האלכסון (0.4 עד 0.45 שניות)"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h131/frame.js:254-258 — בהושבת פינה: X.quick (מילה, הבזק זהב, טינג ורטט), נקישת עץ, אבק, haptic ומכות פטיש. ב-fit (:316-319): חבטה, רעד מסך, זוהר המסגרת ורטט"},
+        {"test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "fail", "evidence": "code:src/game/h131/frame.js:254 — כל פינה שנצמדת מקבלת אותו 'במקום!' דרך המגנט. אין דרגת הושבה טובה או מושלמת, ואין מספר נקודות או רצף בכל צעד: מונה 🔥 נשאר 0 לאורך כל הריצה (still:pc/18-play-mid.jpg, pc/20-burst-end-2.jpg)"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/19-burst-end-1.jpg — 'מושלם!' על מסך מלא רק בסוף; measure:profiles.pc.play.events 'perfect screen ... בלי טעות אחת'"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/10-burst-hit-1.jpg עד pc/17-burst-hit-8.jpg — ענן האבק קטן והפינה נראית. המילה 'במקום!' לא נראית ברצף בגלל הקפאת אנימציות CSS אצל הרובוט (ארטיפקט)"}
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לחפץ שהשחקן פועל עליו יש נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h131/frame3d.js:39,45 — כל קרש הוא קופסת יחידה (geo.box) מתוחה ל-32×1×0.5 בצבע אחיד עם flatShading, בלי טקסטורת עץ, בלי סיבים ובלי חיבורי פינה. still:pc/02-ready.jpg — מוטות חלקים בצבע חום־אדמדם, והקורות חוצות זו את זו בפינה"},
+        {"test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/02-ready.jpg — הקרש לא נראה כמו עץ: אותו גוון אחיד וחלק כמו צבע. היתד דקה ונראית כמקל (code:src/game/h131/world.js:132)"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h131/frame3d.js:49 — סימוני הפינות הם טבעות שטוחות MeshBasic בירוק, בכתום ובאדום. הכתומה היא בדיוק 'סימון צהוב' שכלל 9 של בעל המשחק אוסר. still:pc/09-hit.jpg"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/08-burst-hit-1.jpg — המסגרת, הדמויות והיתדות מזוהות"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, והקוד מפעיל אנימציית עבודה", "result": "fail", "evidence": "still:pc/10-burst-hit-1.jpg — איש כורע עם פטיש עץ ליד הפינה (code:frame.js:265-268), וזה טוב. אבל ב-still:pc/18-play-mid.jpg וב-pc/20-burst-end-2.jpg אנשי הפינות עומדים זקופים ליד הקרש, בלי ידיים עליו. code:src/game/h109/kit.js setRole: 'brace' ו-'push' עוברים ל-pose 'stand'"},
+        {"test_he": "אין גאומטריה זרה או חצי־שקופה באזור העבודה", "result": "fail", "evidence": "still:pc/09-hit.jpg, pc/10-burst-hit-1.jpg — רפאים חצי־שקופים של פיגום או מכונה סביב האיש והפינה, ובפינה הימנית התחתונה. נראה שזה חפץ עולם שנמוג (figure gate)"}
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "measure:levels[*].skipped='row time budget' — אין צילומים של רמות 2 ו-3. בקוד יש כללים חדשים באמת: ברמה 2 ארבע קורות נפרדות וחיבור פינות, ומשיכה יתרה מוציאה פינה מהיתד (code:src/game/h131/frame-model.js:62-70,125-139). ברמה 3 צריך לבחור איזו יתד לשחרר (:71-76,223-227). המבחן דורש גם צילום, ולכן נכשל"},
+        {"test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h131/frame.js:335-341 — ברמה 1 יד־רמז לכל פינה עם כיוון; ברמה 2 יד לפינה הלא מושבת (A.hint2 לא נקבע אף פעם, ולכן היד לא נעלמת: :339); ברמה 3 אין יד, רק שורה"},
+        {"test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — רמה 1 כמעט בלי אתגר, ורמה 3 היא חידת ניחוש אחת: איזו מבין שלוש היתדות. הקפיצה עלולה להיות חדה. דורש בדיקה חיה"},
+        {"test_he": "רמה 1 עצמה מלמדת את הכלל המרכזי של האיפיון", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:61 — ברמה 1 האלכסונים הם אילוצים פנימיים, ולכן המסגרת אף פעם לא נהיית מעוין. 'בדיקת האלכסון', שהיא לב האיפיון (docs/specs/shlav-08-he.md חלק 2), לא יכולה להיכשל ברמה 1 אחרי שתי פינות"}
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h131/frame.js:220-231 — בלחיצה על פינה אין צליל. scrape מתחיל רק כשהמסגרת זזה (:423)"},
+        {"test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h131/frame.js:254 — V.knock(1.4) וטינג 'perfect' עולה (src/game/h109/director.js quick)"},
+        {"test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h131/frame.js:316 — V.thud כשהאלכסון נופל, ועוד מסך מושלם בסוף. אבל הושבת פינה טובה ומושלמת נשמעות זהה"},
+        {"test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h131/frame.js:293,308,420-422 — groan כשהאלכסון נתקע, crack כשכופים, creak במתח"},
+        {"test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:614 perfectScreen (shared.md §6)"},
+        {"test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js quick — QK.last 250ms; scrape ו-creak הם לולאות רציפות עם gain"},
+        {"test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:15,27 — הקולות מכבדים את sfx.muted; src/game/audio.js:34 bh_mute"}
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h131/model.js:76,84 — frame1 ← frame2 ← frame3, כל רמה עם כלל חדש"},
+        {"test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "still:pc/22-burst-end-4.jpg — המסגרת עומדת על היתדות אחרי העבודה; code:src/game/h131/frame3d.js:61-70 — קרש סדוק נשאר בגוון אחר לתמיד"},
+        {"test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:268-271 — אין מדד שמשתפר (זמן, דיוק). ברמה 1 כל ריצה נקייה זהה: 40 נקודות ו-3 כוכבים"},
+        {"test_he": "לא אותה חוויה בדיוק בחזרה", "result": "fail", "evidence": "code:src/game/world/grid.js:1471 — המיקום ההתחלתי של המסגרת קבוע (shift [7,-2], turn -12). כל חזרה לרמה 1 זהה לגמרי"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמה 1 בלי מיומנות: מגנט מושיב, והמסגרת תמיד רבועה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/frame-model.js:175-184 (stiffSeat: פינה שנייה מושיבה את כולן)"},
+        {"type": "code", "ref": "src/game/h131/frame-model.js:199 (FR.SEAT 1.1 אמה מגנט)"},
+        {"type": "code", "ref": "src/game/h131/frame-model.js:268-271 (ציון תלוי רק בטעות)"},
+        {"type": "measure", "ref": "profiles.pc.play.scriptLog: 3 פעולות, act 34.2 s, stars 3, pts 40"}
+      ],
+      "child_impact_he": "הילד גורר, משחרר בערך ליד היתד, והכול נצמד לבד. אחרי שתי גרירות המסגרת מושלמת. אין מה לכוון ואין מה לשפר, ו'מושלם!' מגיע תמיד. זה מרגיש כמו הדגמה, לא אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 לתת למסגרת להתעוות (לבטל את אילוצי האלכסון ב-E), כדי שהסיבוב יכניס עיוות קל שצריך לתקן. או לצמצם את המגנט ולדרג את ההושבה לפי המרחק מהיתד (מושלם, טוב), כך שהאלכסון ייתקע אם הפינה רק 'בערך'.",
+      "retest_he": "לשחק רמה 1 שלוש פעמים בכוונה ברישול: התוצאה חייבת להיות שונה מריצה מדויקת (כוכבים או נקודות).",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקרשים הם קופסאות חלקות בצבע אחיד, בלי מראה עץ ובלי חיבורי פינה",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/frame3d.js:39,45 (geo.box מתוח, std צבע אחיד flatShading)"},
+        {"type": "still", "ref": "pc/02-ready.jpg"},
+        {"type": "still", "ref": "pc/09-hit.jpg"}
+      ],
+      "child_impact_he": "החפץ שעובדים עליו כל הזמן נראה כמו מוטות פלסטיק חומים, והקורות חוצות זו את זו בפינות. לא מרגישים 'קרשי עץ כבדים'.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/frame3d.js:39 (גם שלב 9 משתמש)",
+      "fix_he": "מודל קרש עם סיבי עץ (טקסטורה או נורמל), קצוות חתוכים וחיבור פינה (שן־חריץ או חפיפה), וגוון שמשתנה מעט בין קרשים.",
+      "retest_he": "צילום 02-ready ו-18-play-mid: הקרש מזוהה כעץ בלי הסבר, ובפינה יש חיבור ולא קורות חוצות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טבעות סימון שטוחות (ירוקה, כתומה, אדומה) במקום סימוני אתר",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/frame3d.js:28-30,49"},
+        {"type": "still", "ref": "pc/02-ready.jpg"}
+      ],
+      "child_impact_he": "הטבעת הכתומה על הפינה נראית כמו ממשק של אפליקציה, לא כמו אתר בנייה. כלל 9 של בעל המשחק אוסר סימונים צהובים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/frame3d.js:49",
+      "fix_he": "להשאיר את היעד הירוק (כלל 59), ולסמן את הפינה הנגררת בחבל, בקו סיד או בהבלטה של הקרש עצמו במקום טבעת כתומה.",
+      "retest_he": "בצילום מוכן אין טבעת כתומה, והפינה הפעילה עדיין ברורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רפאים חצי־שקופים של פיגום או מכונה בתוך שוט העבודה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/09-hit.jpg"},
+        {"type": "still", "ref": "pc/10-burst-hit-1.jpg"}
+      ],
+      "child_impact_he": "סביב האיש והפינה מרחפים קווים שקופים מוזרים, וגם בפינה הימנית התחתונה. נראה כמו באג גרפי בדיוק ברגע ההצלחה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/figgate.js (השערה: חפץ עולם שנמוג)",
+      "fix_he": "להסתיר לגמרי חפצי עולם שחותכים את שוט העבודה (visible=false) במקום להשאיר אותם חצי־שקופים, או להרחיק אותם מהאתר.",
+      "retest_he": "רצף burst-hit במחשב: אין שום גאומטריה חצי־שקופה בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אנשי המסגרת עומדים זקופים ליד הקרש ולא אוחזים בו",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/18-play-mid.jpg"},
+        {"type": "still", "ref": "pc/20-burst-end-2.jpg"},
+        {"type": "code", "ref": "src/game/h109/kit.js setRole (brace/push → pose 'stand')"}
+      ],
+      "child_impact_he": "האיפיון מבטיח ארבעה אנשים שדוחפים לפי הגרירה, אבל בתמונה הרחבה הם עומדים ומסתכלים. זה בדיוק מה שבעל המשחק ביקש לא לראות (כלל 5).",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h109/kit.js:44 createGang",
+      "fix_he": "תנוחת 'אוחז' אמיתית (גב כפוף, ידיים על הקרש) לתפקידים brace ו-push, ותנועת דחיפה בזמן גרירה.",
+      "retest_he": "בצילומי 18-play-mid ו-20-burst-end כל איש פינה כפוף עם ידיים על הקרש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הבדל בין הושבה 'טובה' ל'מושלמת', ואין ניקוד או רצף בכל צעד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/frame.js:254"},
+        {"type": "still", "ref": "pc/18-play-mid.jpg (🔥 0, ★ 0 אחרי שתי הושבות)"}
+      ],
+      "child_impact_he": "כל פינה מקבלת אותה מילה ואותו צליל. המספרים למעלה לא זזים עד הסוף, ולכן הילד לא רואה את ההתקדמות שלו (כלל 51).",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850-903 (quick לא מוסיף נקודות או רצף)",
+      "fix_he": "לדרג כל הושבה לפי הדיוק, ולתת נקודות ורצף על הושבה מושלמת דרך X.hit, עם מילה שונה ל'טוב'.",
+      "retest_he": "ברצף burst-hit: מספר שעף אל המונה, והמונה עולה מיד אחרי הפינה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זמן מת: ציטוט לפני ההוראה, המתנה לפטיש וכרטיס מקור לפני הסיום",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/frame.js:408"},
+        {"type": "code", "ref": "src/game/h131/frame.js:266"},
+        {"type": "code", "ref": "src/game/h131/frame.js:322-324"}
+      ],
+      "child_impact_he": "בעבודה של שלוש פעולות, כ-6 שניות של ציטוט, כ-3.6 שניות של מכות פטיש ועד 9 שניות של כרטיס ממלאים חלק גדול מהזמן.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "שורת ההוראה מיד והציטוט אחר כך. הפטיש ברקע בלי לעצור את המצלמה. הכרטיס אחרי מסך הסיום או בלחיצה.",
+      "retest_he": "לספור במקרה רגיל את הזמן מהפתיחה ועד הגרירה הראשונה האפשרית, ואת הזמן מהאלכסון ועד הסיכום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמות 2 ו-3 לא צולמו, והקושי שלהן נבדק רק בקוד",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "levels[*].skipped='row time budget'"},
+        {"type": "code", "ref": "src/game/h131/frame-model.js:62-76"}
+      ],
+      "child_impact_he": "לא ידוע אם ילד מבין את חידת היתדות ברמה 3 בלי יד־רמז, או אם הוא פשוט מנחש.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לצלם את #frame2 ואת #frame3. לשקול רמז בעולם לרמה 3 (המתח בקרש נראה לעין) במקום שאלת ניחוש.",
+      "retest_he": "צילומי רמה 2 ו-3 מראים כלל חדש וקושי עולה בלי ניחוש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין צליל במגע הראשון בפינה",
+      "dim": 11, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h131/frame.js:220-231"}],
+      "child_impact_he": "לחיצה על הפינה שקטה עד שהמסגרת זזה, כך שלא ברור אם הילד 'תפס' אותה.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "חריקת עץ קצרה או 'תפיסה' ב-down.",
+      "retest_he": "בקוד: קריאת V בתוך down.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רגע האלכסון: חבטה, רעד, זוהר וצליל thud, ותוצאה שנשארת בעולם (קרש סדוק בגוון אחר). מכות פטיש העץ של איש הפינה הן נגיעה יפה.",
+    "worst": "רמה 1 לא דורשת מיומנות: המגנט מושיב, המסגרת תמיד רבועה, ו'מושלם!' מובטח בשלוש פעולות.",
+    "prototype": "קרשים הם קופסאות חלקות בצבע אחיד, טבעות סימון שטוחות, רפאים חצי־שקופים בשוט, ואנשים שעומדים במקום לאחוז.",
+    "needs_live": ["האם ילד רוצה לשחק שוב", "תחושת המשקל של המסגרת בגרירה (FOLLOW 3.2)", "האם המילה 'במקום!' מופיעה ונראית בזמן (ברובוט האנימציה הוקפאה)", "עוצמת הצלילים והרעד", "הבנת חידת היתדות ברמה 3", "קצב הזמן המת בפתיחה ובסיום"]
+  },
+  "sources_flags": [
+    {"claim_he": "העד (נביא שהעיד על מקום המזבח) מיוחס בקוד לרמב\"ם בית הבחירה ב, א–ד. המקור הישיר לשלושת הנביאים הוא זבחים סב ע\"א", "rule_or_source": "כלל 37: \"כל טענה עם מקור, ובדיקת הלשון במקור עצמו\"; src/game/h131/frame.js:3", "verified": false},
+    {"claim_he": "הציטוט מרש\"י זבחים נד ע\"א מוצג כשורת פתיחה. לבדוק את הלשון המדויקת במקור, ולוודא שהוא מתאר את הדפוס של היסוד ולא דבר אחר", "rule_or_source": "כלל 37; src/game/h131/model.js:41", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של המלבן טובה על הנייר (מעוין ובדיקת אלכסון), אבל רמה 1 שנבדקה ריקה ממיומנות: מגנט ומסגרת קשיחה נותנים 'מושלם' בשלוש פעולות. המראה נשאר באבטיפוס: קרשי קופסה חלקים, טבעות סימון ורפאים חצי־שקופים. רמות 2 ו-3 מוסיפות כללים אמיתיים בקוד, אבל לא צולמו."
+}

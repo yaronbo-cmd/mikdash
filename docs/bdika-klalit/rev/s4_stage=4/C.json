@@ -1,0 +1,113 @@
+{
+  "row": "s4:stage=4", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:82-113 (גובה הלוח, מקום הדחיפה, דחיפה-משיכה בשגם עבה, היסט הבריח ועובי היתד ברמה ב)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/08-stage-45s.jpg (שורה 'הלוח מול השקעים, ודוחפים' וזכוכית מגדלת, בלי יד-רמז בשלב החיבור: code:src/game/h144/act-kanaf.js:150)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:146-147 (40 בדחיפה ראשונה בטווח 8 מ\"מ, 20 עם תיקונים, 10 אחרת)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:120-123 (לוח שנעצר חוזר מעט ודוחפים שוב)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h144/m-kanaf.js:159,185 (ברמה א סריקת הבריח ומבחן המנוף לא נותנים נקודות, והמבחן לעולם לא נכשל)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא נגע בתוך המשחקון)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:68-93 (אין המתנה בין שלבים בקוד)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:177,182-183 (צליל, רטט, אבק/ניצוצות, הבזק, רעידה)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (בציון 40 נוסף quick עם המילה 'מדויק!' ולא 'מושלם!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1022-1024 (perfectScreen בסוף בלבד; perfect במודל: m-kanaf.js:278)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "guess (אין רצף פריימים של צעד; X.hit נורה במרכז הכנף: act-kanaf.js:165)" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h144/world4.js:46-57 (לוחות = BoxGeometry בצבע אחיד בלי טקסטורה); code:src/game/h144/act-kanaf.js:198-211 (השגמים והשקעים רק כמלבנים בציור דו־ממדי)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/08-stage-45s.jpg (הלוח מעץ כמעט לא נבדל משרטוט הזהב השקוף)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:242 (הכוהן ברמה ג הוא גליל A.cyl)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (רואים פסים צהובים, לא דלת)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציה", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js (אין דמות במשחקונים; 'הכוהן הולך עם הכנף' בלי דמות); still:pc/08-stage-45s.jpg" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:16-27 (ב: יתדות בריח, בחירת עובי, איתור חריקה; ג: רצפה, הליכה ואבחון)" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (רק רמה א צולמה)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:151-162 (הזכוכית המגדלת ושרטוט הזהב נשארים ברמה ב; רק העיגולים על היתדות יורדים)" },
+        { "test_he": "אין קיר קושי / הקושי עולה", "result": "fail", "evidence": "code:src/game/h144/m-kanaf.js:51-58 (שלושת ביקורי רמה א זהים בקושי); code:src/game/h144/plan4.js:58,131-132 (עלייה מוקדמת לפי כישרון לא יכולה לקרות)" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:176-188 (tap, wood, wedge, thud, grind, crack, settle, tier) + director quick ting" },
+        { "test_he": "לא צליל אחד לכל דבר", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:281-282 ('tap' גם לטעות ברמה ג וגם לכל תקתוק הצלחה); code:src/game/h139/act3d.js:30 (אין VOICE ל-h144: צליל כללי)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:850-853 (quick מוגבל לרבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:609-614" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h109/director.js:646-651 (ביקורים חוזרים ברמה שמורה, עלייה אחרי 3 ביקורי שלושה כוכבים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h144/plan4.js:122-126,281 (השער נשאר בנוי ותלוי, וחיבור מעוך משאיר קו אור)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess (אין צילום של ביקור שני; ביקור חוזר לא בונה דבר חדש: director.js:648)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הדיוק נקרא רק בציור שטוח: השגמים והשקעים קיימים רק כמלבנים בזכוכית המגדלת, לא בלוח התלת־ממדי", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-kanaf.js:198-211" }, { "type": "code", "ref": "src/game/h144/act4.js:loupe" }, { "type": "code", "ref": "src/game/h144/world4.js:52" }, { "type": "still", "ref": "pc/08-stage-45s.jpg" }, { "type": "still", "ref": "phone/05-stage-20s.jpg" } ],
+      "child_impact_he": "הילד מזיז לוח בעולם, אבל רואה את התוצאה בעיגול עם מלבנים חומים ושחורים. זה מרגיש כמו אפליקציה, לא כמו נגרות.", "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h144/act4.js:loupe (אותה זכוכית בשלושת משחקוני השלב)", "fix_he": "לבנות שגמים ושקעים אמיתיים בלוח, ולהביא את המצלמה קרוב לתפר ברגע העדין. את העיגול להשאיר רק כמבט מוגדל על הגאומטריה האמיתית.",
+      "retest_he": "צילום של שלב החיבור: השגם נראה בתלת־ממד נכנס לשקע", "needs_live": false },
+    { "title_he": "ברמה א סריקת הבריח ומבחן המנוף הם טקס: אין להם ניקוד, והמבחן אף פעם לא נכשל", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/m-kanaf.js:159" }, { "type": "code", "ref": "src/game/h144/m-kanaf.js:132-136,185" } ],
+      "child_impact_he": "אחרי כל כנף הילד עושה שני צעדים שבהם אי אפשר לטעות ואי אפשר להצליח יותר. ארבע פעמים בביקור. זה זמן מת.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "לתת למבחן ברמה א למצוא חיבור לא מדויק (למשל שגם שנכנס עם 20), ולתת לסריקה ניקוד לפי סדר או קצב. או להוריד את שני הצעדים מרמה א.",
+      "retest_he": "ביקור ברמה א עם חיבור של 20: המבחן מראה פס אור", "needs_live": false },
+    { "title_he": "חגיגת זהב על צעד שלא יכול להיכשל", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-kanaf.js:185" } ],
+      "child_impact_he": "ברמה א הלחיצה על המנוף תמיד מקבלת הבזק זהב, אבק ורעידה. הזהב מאבד ערך כי הוא מגיע בלי מאמץ.", "systemic": false, "layer": "feedback",
+      "shared_code": null, "fix_he": "הבזק זהב רק כשהכנף כולה נבנתה בדיוק; אחרת תגובה רגילה.",
+      "retest_he": "כנף עם חיבור של 10: המבחן לא נותן זהב", "needs_live": false },
+    { "title_he": "המילה לצעד מושלם היא 'מדויק!' ולא 'מושלם!' כמו בכלל 64", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:80" } ],
+      "child_impact_he": "בשלבים אחרים הילד שומע ורואה 'מושלם!', כאן מילה אחרת. חוסר עקביות קטן.", "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80", "fix_he": "ליישר למילה אחת בכל המשחקים, לפי הכלל.",
+      "retest_he": "צעד של 40: המילה שקופצת", "needs_live": false },
+    { "title_he": "הכוהן ברמה ג (הרצפה של שער הניצוץ) הוא גליל", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-kanaf.js:242,292" } ],
+      "child_impact_he": "ברגע השיא של המשחקון הילד מוביל עמוד עץ במקום אדם. סותר את כלל 8 'אין גלילים'. לפי הפרוטוקול זה S1 ברגע שיש צילום.", "systemic": false, "layer": "assets",
+      "shared_code": null, "fix_he": "להשתמש בדמות מהסט (dmuyot createDmut) עם הליכה.",
+      "retest_he": "צילום של ההליכה ברמה ג", "needs_live": false },
+    { "title_he": "אין דמויות שעובדות בשום משחקון של השלב", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-tliya.js:10" }, { "type": "still", "ref": "pc/08-stage-45s.jpg" } ],
+      "child_impact_he": "הכנף נדחפת, נתלית ונבנית לבד. אין נגר ואין כוהן שמחזיק, ואין תחושה של עבודת ידיים.", "systemic": true, "layer": "assets",
+      "shared_code": "docs/bdika-klalit/shared.md §8 (שלבים 0, 4 ועוד לא בונים דמויות)", "fix_he": "דמות שדוחפת את הכנף בדחיפה, ונגר ליד הלוח בחיבור.",
+      "retest_he": "צילום של כל משחקון: דמות בעבודה ליד החפץ", "needs_live": false },
+    { "title_he": "הלוח מעץ כמעט לא נבדל משרטוט הזהב, והכנף נקראת כפסים צהובים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-stage-45s.jpg" }, { "type": "still", "ref": "phone/05-stage-20s.jpg" }, { "type": "code", "ref": "src/game/h144/world4.js:32,36" } ],
+      "child_impact_he": "הילד לא רואה בבירור איזה לוח הוא מזיז ומה כבר בנוי.", "systemic": false, "layer": "assets",
+      "shared_code": null, "fix_he": "עץ עם סיבים וגוון כהה יותר, שרטוט זהב דק וקווי בלבד.",
+      "retest_he": "צילום בטלפון: הלוח הפעיל בולט מהשרטוט", "needs_live": false },
+    { "title_he": "שוט הפתיחה 'הלוחות מחכים במתלה' מראה רצפה ריקה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "code", "ref": "src/game/world/grid.js:466" }, { "type": "code", "ref": "src/game/world/grid.js:454" } ],
+      "child_impact_he": "הטקסט מבטיח מתלה לוחות, והמסך מראה רק אבנים. הפתיחה לא מראה לאן הולכים.", "systemic": false, "layer": "world",
+      "shared_code": null, "fix_he": "לכוון את המצלמה למתלה (x בערך −55) ולהציב בו לוחות.",
+      "retest_he": "צילום הפתיחה ב-20 שניות: המתלה עם הלוחות בפריים", "needs_live": false },
+    { "title_he": "אין עלייה בקושי בתוך רמה א, והעלייה המוקדמת לפי כישרון לא יכולה לקרות", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/m-kanaf.js:51-58" }, { "type": "code", "ref": "src/game/h144/plan4.js:58" }, { "type": "code", "ref": "src/game/h144/plan4.js:131-132" } ],
+      "child_impact_he": "ילד טוב עושה שלושה ביקורים זהים בקושי של הכנף לפני שמשהו חדש מופיע.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "לצמצם את הסבולת בכל ביקור, ולהעלות לרמה ב אחרי שני ביקורים של שלושה כוכבים.",
+      "retest_he": "טבלת ביקורים 1–3: הסבולת יורדת", "needs_live": false },
+    { "title_he": "אותו צליל לטעות ולהצלחה קטנה, ואין צליל ייחודי לשלב", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-kanaf.js:282" }, { "type": "code", "ref": "src/game/h139/act3d.js:30" } ],
+      "child_impact_he": "הקשה במקום הלא נכון ברמה ג נשמעת כמו תקתוק של התקדמות.", "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30", "fix_he": "צליל טעות נפרד, ו-VOICE לשלב 4.",
+      "retest_he": "האזנה: טעות נשמעת אחרת", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "המכניקה של החיבור עשירה ואמיתית: גובה, דחיפה עם התנגדות, שגם עבה שצריך דחיפה-משיכה, ולוח קמור שדוחפים באמצע (m-kanaf.js:82-137). רמה ב ו-ג מוסיפות כללים חדשים.",
+    "worst": "הדיוק נראה רק בציור שטוח בתוך עיגול, הכנף נראית כפסים צהובים, ואין אף דמות שעובדת. ברמה א יש שני צעדי טקס בלי סיכון.",
+    "prototype": "הלוחות והמסגרת הם קופסאות בצבע אחיד, הכוהן ברמה ג הוא גליל, ושוט הפתיחה למתלה מראה רצפה ריקה.",
+    "needs_live": [ "האם ילד מבין את החיבור תוך 5 שניות בלי יד-רמז", "תחושת ההתנגדות בדחיפה וקצב הדחיפה-משיכה", "זמן תגובה וכיסוי האפקט על הכנף", "עוצמת הצלילים וההבדל ביניהם", "משך ביקור שלם וכמה זמן מת בו", "האם ילד ירצה לחזור" ]
+  },
+  "sources_flags": [
+    { "claim_he": "כותרת הסיום מייחסת 'הגיע זמן הנעילה' למשנה מידות א, ט; שם עיקר העניין הטבלה והמפתחות. האיפיון שהקוד מצטט חסר במאגר", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (pack4.js endSub)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של בניית הכנף טובה ומגוונת, עם משתנים אמיתיים ורמות שמוסיפות כללים. אבל הדיוק נקרא בציור שטוח, הכנף נראית כפסים צהובים, אין דמויות שעובדות, וברמה א יש צעדי טקס בלי סיכון. לא מאושר."
+}

@@ -1,0 +1,221 @@
+{
+  "row": "ulam:stage=1ulam",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": 7,
+      "na_reason_he": "מסך כניסה (תפריט בסגנון Brawl Stars), לא משחקון. אין בו משתנה שהשחקן שולט בו; הליבה כאן היא לולאת המטא: כתרים, דרך הכתרים, דרגות ואתגר יומי.",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "na", "evidence": "guess" },
+        { "test_he": "המטרה מובנת תוך 5 שניות (בחר משחק, כרטיסים גדולים, שורת רמז)", "result": "pass", "evidence": "still:pc/02-ready.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (דרגה, כתרים והישג אחרון על הכרטיס)", "result": "pass", "evidence": "code:src/game/ulam/hall.js:166-176" },
+        { "test_he": "ניסיון נוסף בלי ניווט (כפתור 'שוב' בשרשרת הסיום)", "result": "pass", "evidence": "code:src/game/ulam/chain.js:100" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות: יש מוקד אחד ברור לילד חדש", "result": "fail", "evidence": "still:pc/02-ready.jpg" }
+      ]
+    },
+    "2": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms (קריאת הצליל בקוד)", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..3].firstFeedback.dWallMs=11/4/7/2" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/index.js:138-149" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (פרס בדרך: ניצוצות, חצוצרות, רטט, תווית)", "result": "pass", "evidence": "code:src/game/ulam/hall.js:386-389" },
+        { "test_he": "'מושלם' נבדל מ'טוב' (בשרשרת הסיום)", "result": "pass", "evidence": "code:src/game/ulam/chain.js:131-138" },
+        { "test_he": "מסך מלא רק בסוף ולא על צעד ביניים", "result": "pass", "evidence": "code:src/game/ulam/chain.js:48-68" },
+        { "test_he": "הקשה על כרטיס נעול נותנת תגובה מובחנת", "result": "pass", "evidence": "code:src/game/ulam/hall.js:205-209" },
+        { "test_he": "האפקט לא מכסה חפץ פעיל יותר מחצי שנייה", "result": "na", "evidence": "guess" }
+      ]
+    },
+    "3": {
+      "score": 6,
+      "na_reason_he": "מסך DOM דו-ממדי בהחלטת האפיון (§1.2); מבחני נפח תלת-ממדי וחומרים לא חלים. נבדקים איכות הציורים, placeholder, צללית ב-800×360 והדמות.",
+      "tests": [
+        { "test_he": "לכל חפץ נפח ומראה תלת-ממדי וחומר מזוהה", "result": "na", "evidence": "code:src/game/ulam/index.js:113" },
+        { "test_he": "אפס נכסי placeholder (ציורי הכרטיסים ברמה אחת)", "result": "fail", "evidence": "still:pc/09-play-mid.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/01-open.jpg" },
+        { "test_he": "הדמויות מהסט של המשחק", "result": "fail", "evidence": "code:src/game/ulam/kit.js:48" },
+        { "test_he": "הרקע הוא ההר האמיתי בשקיעה, מטושטש", "result": "fail", "evidence": "code:src/game/ulam/hall.js:34-46" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "למסך הכניסה אין רמות. הקושי והרמות נבדקים בכל משחק אולם בנפרד.",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "na", "evidence": "guess" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/ulam/chain.js:131" },
+        { "test_he": "הקשה על כרטיס נעול נשמעת אחרת מכפתור רגיל", "result": "fail", "evidence": "code:src/game/ulam/hall.js:206" },
+        { "test_he": "אין הצטברות צלילים", "result": "fail", "evidence": "code:src/game/ulam/index.js:84" },
+        { "test_he": "יש השתקה שאפשר להגיע אליה מהמסך", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[gm-rb 'תפריט'].flags=covered" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (דרך כתרים עד 2,000, דרגות ועטרה, שש תוצאות ביום, אתגר יומי עם רצועת 7 ימים)", "result": "pass", "evidence": "code:src/game/ulam/model.js:33" },
+        { "test_he": "רואים שיפור (הישג אחרון וכוכבים על הכרטיס, פס הכתרים)", "result": "pass", "evidence": "code:src/game/ulam/hall.js:143-162" },
+        { "test_he": "פיתיון החזרה היומי קריא ושלם", "result": "fail", "evidence": "still:pc/11-hit.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "באתגר היום חסר שם המשחק: 'טעימה: · שלב 9'",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/11-hit.jpg" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:16" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:19" },
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:23" }
+      ],
+      "child_impact_he": "בכרטיס הסגול שבולט הכי הרבה, השורה השנייה ריקה. הילד לא יודע איזה משחק מחכה לו, והאתגר היומי נראה שבור.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": "src/game/ulam/daily/view.js:16",
+      "fix_he": "טבלת השמות של view.js חסרה את arba ו-maalot. לייבא את GAME_HE מ-model.js (וגם את השמות הקצרים) במקום להחזיק עותק.",
+      "retest_he": "יום שבו אתגר היום כולל את מרוץ המעלות או את ארבע בנדבך: השם מופיע בכרטיס ובמסך האתגר, במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ציורי הכרטיסים בלשונית 'חיי המקדש' הם שרטוט של מלבנים, קווים ונקודות",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:420-433" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:594" }
+      ],
+      "child_impact_he": "ליד ציור המחצבה ולוח האוצר, השניים האלה נראים כמו סקיצה של מפה. הילד לא רואה שומרים, אש או עולי רגל, ואין סיבה להקיש.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "לצייר את שני הכרטיסים באותה רמה כמו קלע המחצבה: סצנה עם דמויות גדולות (שומר עם לפיד בלילה, עולים בשער), ותנועה קטנה.",
+      "retest_he": "צילום הלשונית במחשב ובטלפון: מזהים מה כל משחק בלי לקרוא את השם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לשונית 'חיי המקדש' מציגה שני כרטיסים וחצי שורה ריקה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "phone/08-tab--hayei.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:24" }
+      ],
+      "child_impact_he": "בצד שמאל של המסך אין כלום. זה נראה כאילו משהו לא נטען.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "למרכז את שני הכרטיסים, או להוסיף כרטיסי 'בקרוב' בצללית כמו בלשונית הראשונה.",
+      "retest_he": "צילום הלשונית ב-1600×900 וב-800×360: השורה מאוזנת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן שלי הוא אייקון SVG שטוח, לא הדמות של המשחק",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/ulam/kit.js:48" }
+      ],
+      "child_impact_he": "בעולם הילד רואה כהן תלת-ממדי, ובאולם פרצוף מצויר אחר. אין תחושה שזה 'הכהן שלי'.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/ulam/kit.js:48",
+      "fix_he": "דיוקן מעובד מדמות הכהן של המשחק (src/game/dmuyot), עם מה שהילד לבש. אותו דיוקן בדרך הכתרים ובשרשרת.",
+      "retest_he": "צילום האולם ודרך הכתרים: הדיוקן תואם את הכהן בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרקע מצויר ממלבנים וגבעות סינוס, לא ההר האמיתי מטושטש",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hall.js:34-46" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" }
+      ],
+      "child_impact_he": "המסך מרגיש כמו אפליקציה נפרדת ולא חלק מההר שהילד בונה. מה שנבנה לא נראה מאחור.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/ulam/hall.js:34",
+      "fix_he": "לצלם את העולם מנקודת מבט קבועה בזמן הפתיחה, לטשטש ולהשתמש בתמונה כרקע. כך רואים את מה שנבנה.",
+      "retest_he": "אחרי שלב בנייה, פתיחת האולם: המבנה החדש נראה ברקע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לילד חדש כל כרטיס זועק 'חדש!', ואין סימון 'התחל כאן'",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:166" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:258" }
+      ],
+      "child_impact_he": "ארבעה סרטים 'חדש!' עם הילה, ועוד נקודה אדומה ו'חדש היום!'. אין רמז לאן ללכת קודם. הסימון u-disc קיים בקוד אבל לא נראה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בכניסה הראשונה להבליט כרטיס אחד בלבד (יד-רמז או הבהוב), ולהשאיר בשאר תגית קטנה.",
+      "retest_he": "פרופיל נקי: בצילום הפתיחה יש מוקד אחד ברור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין השתקה מתוך האולם",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[gm-rb 'תפריט'].flags=covered" },
+        { "type": "code", "ref": "src/game/ulam/base.js:94-101" }
+      ],
+      "child_impact_he": "ילד שרוצה לשחק בשקט צריך לצאת מהאולם, למצוא את התפריט של העולם ולחזור.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:94",
+      "fix_he": "כפתור רמקול קטן בשורה העליונה של האולם, שמשנה את אותה הגדרה של העולם.",
+      "retest_he": "באולם: הקשה על הרמקול, ואז הקשה על כרטיס: אין צליל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילי התפריט: כרטיס נעול נשמע כמו כל כפתור, ופתיחת כרטיס משמיעה swoosh פעמיים",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hall.js:204-206" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82" },
+        { "type": "code", "ref": "src/game/ulam/index.js:84" }
+      ],
+      "child_impact_he": "ההקשה על כרטיס נעול לא נשמעת כמו 'לא'. בפתיחת משחק יש שני swoosh בהפרש של 0.3 שנייה.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "צליל 'נעול' קצר ונמוך לכרטיס נעול; לוותר על ה-swoosh של push כשהגיעו מפתיחת כרטיס.",
+      "retest_he": "יומן הצלילים: הקשה על כרטיס נעול נותנת צליל אחר מ-ui; פתיחת כרטיס נותנת swoosh אחד.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "לולאת המטא שלמה ומוכרת: דרך כתרים עם הפרס הבא כתוב בשמו, דרגה והישג אחרון על כל כרטיס, ושרשרת סיום שמבחינה בין רגיל, טוב ומושלם. ציורי קלע המחצבה ולוח האוצר חיים וברורים גם ב-800×360.",
+    "worst": "אתגר היום, הכרטיס הכי בולט, מציג שורה בלי שם משחק ('טעימה: · שלב 9'). לשונית 'חיי המקדש' נראית לא גמורה: שני שרטוטים וחצי מסך ריק.",
+    "prototype": "ציורי שומרים ושערים (מלבנים ונקודות), אייקון הכהן השטוח, והרקע המצויר ממלבנים במקום ההר האמיתי.",
+    "needs_live": [
+      "האם ילד בן 8 מבין כתרים ודרך הכתרים בלי הסבר",
+      "חלקות הגלילה האופקית ומעבר הכרטיס למסך מלא בטלפון",
+      "עוצמת הצלילים והאם שני swoosh מורגשים",
+      "האם הכרטיסים החיים (הקלע, הלוח) מושכים להקיש",
+      "האם ילד חוזר מחר בשביל האתגר היומי"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך הכניסה לאולם הוא מסך בסיס בסגנון Brawl Stars עם לולאת מטא טובה (כתרים, דרגות, דרך, אתגר יומי) ותגובות מהירות. אבל בכרטיס אתגר היום חסר שם משחק, ציורי 'חיי המקדש' הם שרטוטים, ואין השתקה מתוך האולם. לא מאושר."
+}

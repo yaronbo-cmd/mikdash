@@ -1,0 +1,265 @@
+{
+  "row": "s10:stage=10",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו, בלי כפתורי צד בזמן העבודה", "result": "pass", "evidence": "code:src/game/h133/nail.js:220 (FG.attach: האצבע על האבן עצמה; אין כפתור עבודה)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=13 (שבבי משאבים 34px); code:src/game/h133/nail-model.js:17 (סימון מדויק בטווח 0.04 מאורך שפה של כ-140px בטלפון: כ-6px לכל צד, still:phone/05-stage-20s.jpg)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h133/nail.js:56 (הברק שעוקב אחרי האצבע הוא קופסה של 0.14 על 0.024 ומצויר בדיוק מתחת לקצה האצבע, כך שהאגודל מסתיר אותו)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false (נבדק רק במצב הליכה, לא בתוך עבודה)"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h133/nail.js cancel() מאפס את A.f ו-A.r; code:src/game/h133/kit10.js thumb.up מאפס את המשיכה"},
+        {"test_he": "הכול בטווח האגודלים ו-HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (גלולת המטרה מכסה את החלק העליון של האבן; שישה שבבי משאבים ושורת ניווט נשארים בזמן העבודה)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים ויד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h133/nail.js:220, malben.js:177, kevesh.js:207, nima.js:172 (כל ארבע העבודות מתחילות ב-X.line('', 0): אין שורת הוראה בכלל, רק יד); still:phone/05-stage-20s.jpg..08-stage-90s.jpg (70 שניות בלי מילה)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h133/nail-model.js:16-17 (חלון מהירות 150 עד 450, עצירה של 0.22 שניות על הפגם, 3 ניגובים לטחב) לעומת code:src/game/h109/director.js:574 (היד מראה רק כיוון גרירה); אין הדגמה ללחיצה ארוכה במלבן ולבלימה בכבש"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg ('בחרו עבודה ולכו אל יתד', בלי הסבר מה זה יתד; ארבעת הכפתורים למטה אינם עבודות); code:src/game/twin.js:74 (בועת 💅 נראית ככפתור אבל pointer-events:none)"}
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h133/nail-model.js:77 (שפה עם פגם שלא סומן נדלקת כשלמה, עם צליל נבל, code:src/game/h133/nail.js:148); code:src/game/h133/nail.js:157 (סימון שגוי: רק מילה קופצת, שום סימן לא נשאר על האבן)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h133/nail-model.js glide/stop (אפשר להעביר שוב את האצבע על השפה; ניסיון חינם בכל עבודה)"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h133/kit10.js:27 hurt → X.loss (מינוס 20 כפול הרמה, עד מינוס 80 ברמה 3, model.js MUL); בכבש ברמה 3 הסיד מתכהה ב-12 שניות (בונוס בלבד)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:160 (לוח שנסדק מוחלף); code:src/game/h133/nail.js:137 (מיון לפני בדיקה: רעד ושורה)"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg"},
+        {"test_he": "גופן 12px ומעלה בנייד, ומידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות ניווט 10.5px, ב-640: 10px); measure:profiles.phone.hud.smallEssentialText (גלולת המטרה 13.5px, 'המטרה' 11px)"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg (גלולות בהירות עם טקסט כהה)"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h133/nail.js:145 (הפגם מתגלה רק כשהברק נקטע לרגע: בלי צליל ובלי רטט)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (זיקוקים בסיום, code:src/game/h133/pack.js fireworks כל 330ms; דורש בדיקה חיה)"}
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h133/malben.js:164 ('ראש המזבח: מקום הקרנות, הילוך רגלי הכהנים, ומקום המערכה 24 על 24', 11 מילים); code:src/game/h133/nima.js:159"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h109/director.js:738 ('יתד'); code:src/game/h133/nail.js:137 ('שפות'); code:src/game/h133/malben.js:138 ('קוניא'); code:src/game/h133/kevesh.js:161 ('הניסוי החינם'); code:src/game/h133/model.js:37 ('מלא נימא', 'המלבן במרכז')"},
+        {"test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/02-ready.jpg (אין קישור חיצוני; נקודה אדומה על 'משחקים' היא משיכת קשב קלה, ממצא S3)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין שורת הוראה באף אחת מארבע העבודות: רק יד-רמז אחת שנעלמת במגע הראשון",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/nail.js:220"},
+        {"type": "code", "ref": "src/game/h133/malben.js:177"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:207"},
+        {"type": "code", "ref": "src/game/h133/nima.js:172"},
+        {"type": "still", "ref": "phone/05-stage-20s.jpg, phone/08-stage-90s.jpg"}
+      ],
+      "child_impact_he": "הילד רואה קופסה חומה על רקע חום ויד שזזה. אין מילה שאומרת שבודקים אבן או מה מחפשים. אחרי המגע הראשון היד נעלמת ולא חוזרת.",
+      "systemic": false, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "שורה קצרה לכל עבודה (למשל 'העבירו אצבע לאט על השפה') ויד שחוזרת אחרי כמה שניות בלי התקדמות.",
+      "retest_he": "צילום 3 שניות אחרי פתיחת כל עבודה: יש שורה עד 5 מילים ויד; אחרי 8 שניות בלי פעולה היד חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פגם שלא סומן: השפה נדלקת כשלמה עם צליל של הצלחה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/nail-model.js:77"},
+        {"type": "code", "ref": "src/game/h133/nail.js:148"}
+      ],
+      "child_impact_he": "הילד עבר על הפגם בלי לעצור, והמשחק מדליק את השפה ומשמיע נבל, כאילו האבן כשרה. הוא שולח אותה לסל ומקבל קנס. הוא מרגיש שהמשחק רימה אותו.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כשעוברים על פגם בלי לסמן: לא להדליק את השפה, להחזיר את הברק ולהבליט את החריץ לרגע ('יש כאן משהו?').",
+      "retest_he": "רובוט מעביר אצבע על אבן 2 בלי לעצור: לא נשמע נבל, השפה לא נדלקת, והחריץ מודגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקות הנסתרות לא מודגמות: מהירות, עצירה על הפגם, ניגוב טחב, לחיצה ארוכה, בלימה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/nail-model.js:16-17"},
+        {"type": "code", "ref": "src/game/h133/nail.js:26 (STILL 0.22)"},
+        {"type": "code", "ref": "src/game/h133/malben.js:1-12 (לחיצה של חצי שנייה במרכז)"},
+        {"type": "code", "ref": "src/game/h133/kit10.js thumb (משיכה, שחרור, בלימה)"},
+        {"type": "code", "ref": "src/game/h109/director.js:574"}
+      ],
+      "child_impact_he": "ילד בן 9 גורר מהר מדי ולא קורה כלום. הוא לא יודע שצריך לעצור על החריץ, שצריך לנגב טחב שלוש פעמים, או שבכבש מחזיקים כדי לבלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "הדגמה חיה לכל כלל בפעם הראשונה שהוא מופיע (יד שנעצרת על החריץ, יד שמנגבת הלוך ושוב), ומילה כשגוררים מהר מדי: 'לאט יותר'.",
+      "retest_he": "ילד בלי הסבר מצליח לסמן פגם ראשון עד הניסיון השלישי (בדיקה חיה).",
+      "needs_live": true
+    },
+    {
+      "title_he": "הברק והחריץ זעירים ומתחת לאגודל, ונקיעת הברק על פגם שקטה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/nail.js:56"},
+        {"type": "code", "ref": "src/game/h133/nail.js:145"},
+        {"type": "code", "ref": "src/game/h133/nail-model.js:17"},
+        {"type": "still", "ref": "phone/05-stage-20s.jpg (האבן כ-140px רוחב מתוך 800)"}
+      ],
+      "child_impact_he": "האגודל מסתיר בדיוק את המקום שבו הברק אמור להיקטע. בלי צליל או רטט ברגע הזה הילד לא מרגיש שעבר על פגם, ולסימון זהב צריך לעצור בטווח של כ-6 פיקסלים.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצייר את הברק לפני האצבע או מעליה, להוסיף צליל ורטט קצר בנקיעה, ולהגדיל את האבן או את טווח הסימון בטלפון.",
+      "retest_he": "צילום רצף בזמן גרירה בטלפון: הברק נראה מחוץ לאזור האצבע; יומן האירועים מראה צליל ורטט ב-break.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כיוון המיון לא מתאים למקום: למעלה זה הסל, אבל הסל משמאל; למטה זו הערימה, והיא מימין",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/nail.js:50"},
+        {"type": "code", "ref": "src/game/h133/nail.js:138"}
+      ],
+      "child_impact_he": "הילד רואה סל משמאל ומושך את האבן שמאלה, ושום דבר לא קורה או שהאבן מסתובבת. התנועה לא מחקה את מה שהוא רואה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לשים את הסל למעלה ואת הערימה למטה על המסך, או לקבל גרירה לעבר הסל עצמו.",
+      "retest_he": "גרירה מהאבן אל הסל על המסך מכניסה אותה לסל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'בחרו עבודה ולכו אל יתד': המילה יתד לא מוסברת, ובועת היעד נראית ככפתור ואינה לחיצה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg"},
+        {"type": "code", "ref": "src/game/h109/director.js:738"},
+        {"type": "code", "ref": "src/game/twin.js:74"}
+      ],
+      "child_impact_he": "בעשר השניות הראשונות הילד רואה ארבעה כפתורים גדולים למטה (הזמנות, צוותים, מחסן, שליחים) ומבין שאלה העבודות לבחור. הוא לוחץ על 💅 ושום דבר לא קורה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:738",
+      "fix_he": "'לכו אל הסימן המהבהב' עם חץ בעולם, ולחיצה על בועת היעד שמובילה אליו.",
+      "retest_he": "צילום מוכן בטלפון: השורה בלי מונח לא מוכר; לחיצה על הבועה מזיזה את הכהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה ושורות ארוכות: שפות, רבובה, קוניא, מלא נימא, 'הניסוי החינם'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/malben.js:138"},
+        {"type": "code", "ref": "src/game/h133/malben.js:164"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:161"},
+        {"type": "code", "ref": "src/game/h133/nima.js:159"},
+        {"type": "code", "ref": "src/game/h133/nail.js:137"}
+      ],
+      "child_impact_he": "ילד בן 9 קורא 'קודם בודקים את כל השפות' ולא יודע מה זו שפה של אבן. שורות של 10 מילים נעלמות אחרי 2.6 שניות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להחליף במילים פשוטות (קצה, פינה) או להראות את הדבר בעולם כשהמילה מופיעה; לקצר לחמש מילים.",
+      "retest_he": "מעבר על כל X.line בשלב: עד 5 מילים, וכל מונח מקורי מוצג בעולם באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימון שגוי לא משאיר סימן: רק מילה קופצת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/nail.js:157"},
+        {"type": "code", "ref": "src/game/h109/director.js:959"}
+      ],
+      "child_impact_he": "הילד עצר במקום הלא נכון. הוא שומע סדק ורואה 'סימון שגוי' לרגע, אבל לא רואה איפה הפגם האמיתי או לאן לזוז.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "סימן פחם אפור במקום השגוי שנמחק, והברק שרץ שוב לאורך השפה כדי לרמוז שיש להמשיך.",
+      "retest_he": "צילום אחרי עצירה שגויה: רואים על האבן איפה עצרו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קנס נקודות שגדל עם הרמה (עד מינוס 80) סותר את 'בלי ניקוד שלילי' בפרוטוקול",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/kit10.js:27"},
+        {"type": "code", "ref": "src/game/h133/model.js:44"}
+      ],
+      "child_impact_he": "הילד רואה את המספר שלו יורד ב-80 על טעות אחת ברמה 3. בן 9 חווה את זה כעונש ולא כלמידה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "החלטה של בעל המשחק: כלל 31 (נכשל = אפס) לעומת קנס. ההצעה: אפס נקודות לצעד, והנזק נשאר בעולם בלבד.",
+      "retest_he": "טעות ברמה 3 לא מורידה את הניקוד הכולל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים קטנים וכפתורים צפופים ב-HUD בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallText: תוויות ניווט 10.5px"},
+        {"type": "measure", "ref": "profiles.phone640.dom.controls: תוויות 10px, שבבים 32px רוחב, 'צוותים' מכוסה"},
+        {"type": "measure", "ref": "profiles.phone.hud.smallEssentialText: גלולת המטרה 13.5px"}
+      ],
+      "child_impact_he": "ילד בטלפון קטן לא קורא את שורת הניווט ולוחץ על הכפתור הלא נכון כשהם צמודים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן עבודה להסתיר את שבבי המשאבים ואת שורת הניווט; תוויות 12px לפחות; גלולת המטרה 16px.",
+      "retest_he": "מדידת HUD בטלפון וב-640: smallText ו-smallEssentialText ריקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולת המטרה מכסה את ראש האבן בזמן העבודה",
+      "dim": 4, "severity": "S3",
+      "evidence": [{"type": "still", "ref": "phone/05-stage-20s.jpg"}],
+      "child_impact_he": "חלק מהאבן מוסתר מאחורי טקסט שלא קשור למה שעושים עכשיו.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להקטין או להסתיר את גלולת המטרה בזמן עבודה.",
+      "retest_he": "צילום עבודה בטלפון: אין רכיב HUD מעל החפץ הפעיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אייקון 💅 (לק ציפורניים) לעבודת הציפורן",
+      "dim": 15, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h133/model.js:38"}, {"type": "still", "ref": "phone/02-ready.jpg"}],
+      "child_impact_he": "ילד רואה לק ציפורניים כסימן לבדיקת אבני המזבח, ומצחקק או מתבלבל.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "אייקון של אצבע על אבן או זכוכית מגדלת.",
+      "retest_he": "בועת היעד מראה אייקון של בדיקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודה אדומה על 'משחקים' בזמן השלב מושכת החוצה מהעבודה",
+      "dim": 15, "severity": "S3",
+      "evidence": [{"type": "still", "ref": "phone/02-ready.jpg"}],
+      "child_impact_he": "הילד לוחץ על הנקודה האדומה ויוצא לאולם המשחקים לפני שהתחיל לבנות.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בלי תג התראה בזמן שלב פעיל.",
+      "retest_he": "צילום מוכן: אין נקודה אדומה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מגע ישיר בעולם בלי כפתורי צד, ואין מצב תקוע: לוח שנסדק מוחלף והמיון לפני בדיקה עונה ברעד ובשורה.",
+    "worst": "ילד בן 9 נכנס לעבודה הראשונה ורואה קופסה על רקע חום, יד ושום מילה. כשהוא מפספס פגם, המשחק מדליק את השפה ומשמיע צליל הצלחה, ואז קונס אותו.",
+    "prototype": "יד-רמז אחת במקום הדרכה, ברק זעיר מתחת לאגודל, HUD מלא בזמן העבודה, ושורות ארוכות עם מונחים לא מוסברים.",
+    "needs_live": [
+      "האם ילד מוצא את חלון המהירות ואת העצירה על הפגם בלי הסבר",
+      "האם הברק נראה בטלפון אמיתי כשהאגודל עליו",
+      "צביטה בתוך עבודה (הרובוט בדק רק במצב הליכה)",
+      "נוחות הבלימה באגודל בכבש ובמלא נימא",
+      "קצב ההבהוב של הזיקוקים בסיום",
+      "עוצמת הצלילים והרטט",
+      "האם ילד רוצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {"claim_he": "הקוד מייחס את דין הציפורן לרמב\"ם בית הבחירה פרק א הלכה יד; ייתכן שזו הלכה טו", "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו (src/game/h133/nail-model.js:3)", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "מהזווית של ילד בן 9 בטלפון, השלב לא מוכן: אין שורת הוראה באף עבודה, המכניקות (מהירות, עצירה, ניגוב, בלימה) לא מודגמות, ופגם שפוספס נדלק כאבן כשרה. השליטה ישירה ובלי מצבים תקועים, אבל ה-HUD צפוף, הגופנים קטנים ויש מונחים בלי המחשה."
+}

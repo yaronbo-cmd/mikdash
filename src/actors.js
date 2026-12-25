@@ -20,6 +20,8 @@
 // Items: machta mizrak kaf bazach teni kuz flask limb salt log lamb oil trumpet bread torch cage kinor nevel cymbals
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
+import { lump } from './game/olam/tnu-even.js';
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
 
@@ -202,7 +204,7 @@ const ITEM_DEF = {
       P(box(0.03, 0.025, 2.3, [0, -0.19, 1.15]), '#8C6A43', 0, { rough: 0.8 }),
       P(rod([0, 0.1, 0], [0, -0.28, 0], 0.035, 0.035, 5), WOOD, 0), P(rod([0, 0.1, 2.3], [0, -0.28, 2.3], 0.035, 0.035, 5), WOOD, 0)] },
     stone: { hold: 'shoulder', y: 0.18, build: () => [P(box(0.95, 0.5, 0.62, [0, 0, 0]), ASH, 0, { rough: 0.92 })] },
-    fieldstone: { hold: 'arms', y: 0.06, build: () => [P(new THREE.IcosahedronGeometry(0.34, 0).scale(1.2, 0.85, 1).translate(0, 0, 0.12), '#D5CCBA', 0, { rough: 0.95 })] },
+    fieldstone: { hold: 'arms', y: 0.06, build: () => [P(lump(0.34, 2).scale(1.2, 0.85, 1).translate(0, 0, 0.12), '#D5CCBA', 0, { rough: 0.95 })] },
     basket: { hold: 'shoulder', y: 0.12, build: () => [
       P(lathe([[0.001, -0.2], [0.26, -0.19], [0.33, 0.02], [0.35, 0.12], [0.33, 0.13], [0.001, 0.1]], 10), '#B08A52', 0, { rough: 1 }),
       P(sph(0.28, [0, 0.1, 0], [1, 0.35, 1], 8, 4), EARTH, 0, { rough: 1 })] },
@@ -275,7 +277,9 @@ const HOLD = {
   none: null, two: [1.05, -0.3, 1.05, -0.3], R: [0, 0.05, 0.62, -0.05], shoulder: [0, 0.05, 2.55, -0.42], arms: [1.15, -0.36, 1.15, -0.36],
   blow: [1.75, -0.42, 1.95, -0.34], lyre: [0.95, -0.12, 0.85, -0.38], harp: [0.8, -0.2, 0.8, -0.2], cymbals: [1.25, 0.1, 1.25, 0.1], staff: [0, 0.05, 0.5, -0.05], rope: [0, 0.05, 0.5, -0.02],
 };
+const TNU_PERCH = (() => { try { return !/[?&#]tnufa=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();   // ── ayin ── (#tnufa=0 = old: figures on wall tops drawn) ── /ayin ──
 /** ctx: { scene, camera?, blobs, ground(x, z) } */
+const LENS9 = (() => { try { return !/[?&#]einayim=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();   // ── bodkim ── (?einayim=0: a passer-by may stand before the lens, as before)
 export function createActors(ctx) {
   const { scene, blobs } = ctx;
   let camera = ctx.camera || null;
@@ -312,7 +316,7 @@ export function createActors(ctx) {
     const a = {
       variant, x, z, y: opts.y !== undefined ? opts.y : (opts.ground || ground)(x, z), yaw: opts.yaw || 0, s: ACTOR_S * (opts.scale || (0.92 + rnd() * 0.16)),
       vis: opts.hidden ? 0 : (opts.fadeIn ? 0 : 1), visT: opts.hidden ? 0 : 1, ground: opts.ground || null, fixedY: opts.y,
-      path: null, pi: 0, speed: opts.speed || 3.4, res: null, face: null, faceRes: null, moving: false,
+      born: T, path: null, pi: 0, speed: opts.speed || 3.4, res: null, face: null, faceRes: null, moving: false,
       ph: rnd() * 6, wk: 0, bow: 0, bowT: 0, kn: 0, knT: 0, sway: 0,
       arm: [0, 0.05, 0, 0.05], armT: [0, 0.05, 0, 0.05], lift: 0, liftT: 0,
       hy: 0, hp: 0, hyT: 0, hpT: 0, lookT: rnd() * 3, look: null,
@@ -454,11 +458,42 @@ export function createActors(ctx) {
   let T = 0;
   let enabled = true;
   let NOGO = [];   // ── h117 ── [[x0, z0, x1, z1], …] ── /h117 ──
+  // ── ayin 9–15 (23.12.2026) ── the physics eye saw figures standing inside each other (stage 9's corner crew, stage 10's ramp,
+  // stage 12's laver pit): every 0.2 s two shown figures closer than SEP_R are pushed apart (a walker is not pushed, the one who
+  // stands gives way; a figure that an act holds in place each frame is put back by it). ?tnufa=0 = as before.
+  const SEP = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+  const SEP_R = TZ5 ? 1.2 : 0.62, CELL = TZ5 ? 1.3 : 1;   // ── tzevet-5 ── (R15: 0.62 amah = 30 cm between two middles: one lump with two hats)
+  function separate() {   // (every layer's figures together: the crews', the crowd's, a pack's own, FIGS)
+    const G = new Map(), key = (x, z) => (Math.floor(x / CELL) * 73856093) ^ (Math.floor(z / CELL) * 19349663);
+    const ALL = []; for (const F of FIGS) { if (F.scene !== scene) continue; for (const a of F.list) ALL.push(a); }
+    for (let i = 0; i < ALL.length; i++) { const a = ALL[i]; a._si = i; if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue; const k = key(a.x, a.z); let b = G.get(k); if (!b) G.set(k, (b = [])); b.push(a); }
+    for (const a of ALL) {
+      if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue;
+      const fx = Math.floor(a.x / CELL) * CELL, fz = Math.floor(a.z / CELL) * CELL;
+      for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+        const b = G.get(key(fx + (dx + 0.5) * CELL, fz + (dz + 0.5) * CELL)); if (!b) continue;
+        for (const o of b) {
+          if (o._si <= a._si) continue;
+          let ex = o.x - a.x, ez = o.z - a.z; const d = Math.hypot(ex, ez); if (d >= SEP_R) continue;
+          if (d < 1e-4) { const t = (a._si * 2.399) % (Math.PI * 2); ex = Math.cos(t); ez = Math.sin(t); } else { ex /= d; ez /= d; }
+          const need = SEP_R - d, ma = a.path ? 0.5 : 1, mo = o.path ? 0.5 : 1;
+          const ka = (need * ma) / (ma + mo), ko = (need * mo) / (ma + mo);
+          a.x -= ex * ka; a.z -= ez * ka; o.x += ex * ko; o.z += ez * ko;
+        }
+      }
+    }
+  }
+  // ── /ayin ──
   function update(dt) {
     T += dt;
     if (!enabled) { rigEnd(items, 0); if (CD) CD.frame([], null, dt); return; }
     let cx = 0, cy = 0, cz = 0;
     if (camera) { camera.updateMatrixWorld(); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); cx = camera.position.x; cy = camera.position.y; cz = camera.position.z; }
+    let perchN = 0;
+    const PERCH = TNU_PERCH && !/noperch/.test(location.hash) ? [[6, 0], [-6, 0], [0, 6], [0, -6]] : null;   // ── ayin ── ── /ayin ──
+    const HOOKS = globalThis.__HAMON_HOOKS && globalThis.__HAMON_HOOKS.length ? globalThis.__HAMON_HOOKS : null;   // ── ayin-b ──
+    let KEEP = null; try { const K = globalThis.__H109_KEEP, H9 = globalThis.__T && __T.game && __T.game.h109; if (K && H9 && H9.acting && H9.acting()) KEEP = [K[0] - 70, K[1] - 70, K[2] + 70, K[3] + 70]; } catch (e) { /* */ }   // ── bitul 0–2 ── ── /bitul ──
+    if (SEP) { const nowS = performance.now(); if (nowS - SEP_LAST.t > 200) { SEP_LAST.t = nowS; separate(); } }   // ── ayin 9–15 ── ── /ayin ──
     let ni = 0;
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
@@ -467,7 +502,20 @@ export function createActors(ctx) {
         const dir = a.visT > a.vis ? 1 : -1; a.vis += dir * dt / 0.45;
         if ((dir > 0 && a.vis >= a.visT) || (dir < 0 && a.vis <= a.visT)) { a.vis = a.visT; if (a.vis === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }
       }
-      let inView = a.vis > 0.001 && !a.gateOff;   // ── h128 ── (gateOff: the figures gate keeps a world figure out of an act's picture; it goes on living) ── /h128 ──
+      a.keepOff = !!KEEP && (a.variant === 'pilgrim' || a.variant === 'woman') && !a.gang && !a.cast && a.x > KEEP[0] && a.x < KEEP[2] && a.z > KEEP[1] && a.z < KEEP[3];   // ── bitul 0–2 ── (a passer-by is not drawn inside a running act's ground, 70 amot round it: the physics eye saw a pilgrim standing in the giant's landing) ── /bitul ──
+      if (ONLY !== null && older(a)) a.keepOff = true;
+      if (KEEP && !a.keepOff && (a.ambient || (!a.gang && !a.cast)) && a.x > KEEP[0] + 82 && a.x < KEEP[2] - 82 && a.z > KEEP[1] + 82 && a.z < KEEP[3] - 82) a.keepOff = true;   // ── bodkim ── (within 4 amot of the act's own place nobody of the world stands: a washer of the court stood in the player's body at the laver)
+      if (a.neg && globalThis.__NEGOFF && globalThis.__NEGOFF(a.neg)) a.keepOff = true;   // ── leviim ── (an act's own Levites stand on that platform now)
+      if (PERCH && !a.keepOff && !a.cast && !a.gang && a.fixedY === undefined && !a.path) {   // ── ayin ── (the physics eye 24.12: workers standing on the tops of high walls, a
+        //  ledge no one could climb to: a world figure whose floor stands 5+ amot above the floor 6 amot round it is not drawn; read again when he moves) ── /ayin ──
+        const kx = Math.round(a.x), kz = Math.round(a.z);
+        if (a.perchK !== kx * 4099 + kz && perchN++ < 3) {   /* (at most 3 figures read a frame: the ground read is a ray) */ a.perchK = kx * 4099 + kz; const g0 = ground(a.x, a.z); let lo = g0; for (const [ox, oz] of PERCH) { const g = ground(a.x + ox, a.z + oz); if (Number.isFinite(g) && g < lo) lo = g; } a.perch = Number.isFinite(g0) && g0 - lo > 5; if (a.perch) { const H = PERCH.map(([ox, oz]) => ground(a.x + ox, a.z + oz)), k = H.indexOf(lo), up = H[k ^ 1]; if (Number.isFinite(up) && up - g0 > (g0 - lo) * 0.35) a.perch = false; } }   /* ── tzevet-10 ── (a hillside falls on one side and rises on the other: it is no wall top; the sledge's men had vanished from their rope) */
+        if (a.perch) a.keepOff = true;
+      }
+      if (!a.keepOff && !a.cast && HOOKS) { for (const k of HOOKS) if (Math.hypot(a.x - k[0], a.z - k[1]) < 5) { a.keepOff = true; break; } }   // ── ayin-b ── (24.12: nobody drawn under a crane's hanging stone; hamon.js publishes the hooks) ── /ayin-b ──
+      if (a.fixedY !== undefined && !a.path && Math.abs(a.fixedY - a.y) > 6) a.y = a.fixedY;   // ── bamai-3 ── (a man put up on a scaffold or a wall began on the ground under it; if that ground was out of the picture he was never stepped, and never came up: the empty scaffolds)
+      if (KEEP && LENS9 && !a.keepOff && !a.cast && camera) { const c = camera.position, dx = a.x - c.x, dz = a.z - c.z, dy = a.y + 2 - c.y; if (dx * dx + dz * dz + dy * dy < 30) a.keepOff = true; }   // ── bodkim ── (the four testers 25.12: a worker's back or a giant hand filled the child's picture: nobody but the act's own people stands before the lens)
+      let inView = a.vis > 0.001 && !a.gateOff && !a.keepOff;   // ── h128 ── (gateOff: the figures gate keeps a world figure out of an act's picture; it goes on living) ── /h128 ──
       if (inView && camera) {
         const dx = a.x - cx, dy = a.y - cy, dz = a.z - cz;
         if (dx * dx + dy * dy + dz * dz > 700 * 700) inView = false;
@@ -484,7 +532,7 @@ export function createActors(ctx) {
       const p = props[i];
       if (p.vis !== p.visT && instantVis) p.vis = p.visT;   // ── h120 ── ── /h120 ──
       if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
-      if (p.vis <= 0.001) continue;
+      if (p.vis <= 0.001 || (ONLY !== null && older(p))) continue;
       if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
       IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
       rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
@@ -493,11 +541,13 @@ export function createActors(ctx) {
     // ── m168 ── (the held item and the lead rope, as before: moved into a function so a person drawn as a Meshy figure keeps them)
     function drawItem(a, i) {
       const sc = a.s * (a.vis < 1 ? Math.max(0.001, a.vis) : 1);
-      if (a.item && ni < MAXI - 1) {
+      if (a.item7) { /* ── tzevet-7 ── (his tool is in the fist: dmuyot/yad.js) */ }
+      else if (a.item && ni < MAXI - 1) {
         const def = ITEM_DEF[a.item];
         if (a.hold === 'R' || a.hold === 'staff' || a.hold === 'rope') { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, V); }
         else if (a.hold === 'shoulder') { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, V); V.y -= 0.05 * a.s; }
         else { armLocal(a, 1, HANDL, SHL, _e); toWorld(a, _e, a.handL); armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, a.handR); V.copy(a.handL).add(a.handR).multiplyScalar(0.5); }
+        if (a.hand7) V.set(a.hand7[0], a.hand7[1], a.hand7[2]);   // ── tzevet-7 ──
         V.y += (def.y || 0) * a.s + (a.hold === 'two' || a.hold === 'arms' ? 0.12 * a.s : 0);
         IA[0] = ITEM_ID[a.item]; IA[1] = a.tilt + (a.hold === 'blow' ? -0.45 - a.bow : 0); IA[2] = a.fill; IA[3] = a.hold === 'cymbals' ? Math.max(0, a.handL.distanceTo(a.handR) / a.s * 0.5 - 0.06) : 0;
         IB[0] = T + i * 1.7;
@@ -517,7 +567,7 @@ export function createActors(ctx) {
   }
   function prop(item, x, y, z, yaw = 0, o = {}) {
     if (!ITEM_DEF[item]) return null;
-    const p = { item, x, y, z, yaw, fill: o.fill || 0, tilt: o.tilt || 0, s: o.s, vis: o.fadeIn === false ? 1 : 0, visT: 1 };
+    const p = { born: T, item, x, y, z, yaw, fill: o.fill || 0, tilt: o.tilt || 0, s: o.s, vis: o.fadeIn === false ? 1 : 0, visT: 1 };
     props.push(p); return p;
   }
   function unprop(p) { const i = props.indexOf(p); if (i >= 0) props.splice(i, 1); }
@@ -614,12 +664,16 @@ export function createActors(ctx) {
     a.sway = (Math.sin(T * 0.55 + a.shade * 20) * 0.022 + Math.sin(T * 1.3 + a.shade * 7) * 0.006) * (1 - a.wk);
   }
 
+  // ── 24.12 ── (stages 2–5: the random crews go off while an act runs, and with their layer went the act's OWN men — the wood chamber's
+  //  second kohen and the roller, the galleries' bearer. Now the layer stays, and only who stood in it before the act is not drawn)
+  let ONLY = null; const older = (o) => ONLY !== null && !o.gang && !(o.born >= ONLY);
   let instantVis = false;   // ── h120 ── ── /h120 ──
   const API = {   // ── h128 ── (API: registered below in FIGS, the one list of every figure layer) ── /h128 ──
     add, remove, walk, face, pose, setItem, update, list, items, prop, unprop, props, ITEM_ID,
     setNoGo(L) { NOGO = (L || []).filter((r) => Array.isArray(r) && r.length >= 4 && r.every(Number.isFinite)); },   // ── h117 ── ── /h117 ──
     get noGo() { return NOGO.slice(); },
     setEnabled(v) { enabled = !!v; },
+    setGangOnly(v) { ONLY = v ? T - 3 : null; },
     setInstantVis(v) { instantVis = !!v; },   // ── h120 ── (stage 05: a fade never shrinks a figure) ── /h120 ──
     setCamera(c) { camera = c; },
     get drawn() { return items.visible ? 1 : 0; },
@@ -632,3 +686,4 @@ export function createActors(ctx) {
 }
 /** ── h128 ── the registry of figure layers (createActors adds each one) ── /h128 ── */
 export const FIGS = new Set();
+const SEP_LAST = { t: 0 };   // ── ayin 9–15 ── (one separation pass for all the layers, five times a second) ── /ayin ──

@@ -1,0 +1,201 @@
+{
+  "row": "b162:b164=chaluka1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא בשכבה מצוירת)", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h139/act3d.js:153 — הכול ציור דו־ממדי על קנבס שקוף מעל העולם; העולם מאחור הוא קיר אפור" },
+        { "test_he": "יעדי מגע 48px ומעלה במשחק עצמו", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:175 — שולחן 220×110, עיגולי קבוצה ברדיוס 74, אחיזה ברדיוס 70; measure:profiles.phone.hud.counts.smallTargets=12 (רק פס ה-HUD העליון קטן)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:184 (S.pos = מקום האצבע; החלות מצוירות שם)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך ולא מתנגשת", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:175 — אצבע שנייה נהפכת תמיד ל'מייצב'; shared.md §9.1: צביטה לזום החוצה חסומה על קנבס act3d (h109-ui)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:175,187 — שחרור מחוץ לקבוצה משאיר את החלות באוויר, ואפשר לאחוז בהן שוב בטווח 70px (בלי סימן לכך)" },
+        { "test_he": "אין כפתורי צד", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:214 — מסירת המפתחות בכפתור עגול בפינה הימנית התחתונה (bigBtn ב-A.right)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — פס ההוראה מכסה את שורת הכלל של הלוח; הבאנר מכסה את גלולת 'עד כאן בנוי המשחק'" },
+        { "test_he": "הכול בטווח האגודלים (שני אגודלים: נשיאה + ייצוב)", "result": "unknown", "evidence": "guess — השולחן במרכז המסך ונשיאה לשני הצדדים; דורש טלפון אמיתי" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:197 — 'קראו את הלוח, והקישו על השולחן: שתי חלות' (7 מילים), 'שאו לאט אל הידיים המושטות. האגודל השני מייצב מלמעלה' (9 מילים); still:phone/06-play-mid.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 — רק טקסט, אין יד (shared.md §5, גלים 4–8)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:165-216 — אין הדגמה בכלל; 'האגודל השני מייצב' לא מודגם אף פעם" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg — 'קראו את הלוח' אבל שורת הלוח מוסתרת; code:src/game/h162/act-shabbat.js:200 — ברמות 2–3 אין שורת כלל בכלל. טוב: ידיים מושטות מראות מי עוד צריך לחם (שורה 205)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:161,214 — 'הלוח', 'הנכנס', 'היוצא', 'משמר', 'זמנו קבוע', 'המתעכב' בלי תמונה; העיגולים בלי שם" },
+        { "test_he": "ההוראה ניתנת לביצוע בכל מכשיר", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106 — עכבר הוא אצבע אחת; במחשב אי אפשר 'אגודל שני', וההוראה זהה (still:pc/08-play-mid.jpg)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:172 + act-shabbat.js:185 — בהחלקה החלות נעלמות מהיד ומופיעות שוב על השולחן, בלי נפילה נראית; יש התנודדות של החלה העליונה לפני (act-shabbat.js:212) — זה טוב" },
+        { "test_he": "הודעת הכישלון קריאה לילד", "result": "fail", "evidence": "code:src/game/h139/act3d.js:150-151 + act-shabbat.js:191 — 9 מילים שעולות ונעלמות תוך 1.4 שניות" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:172 — החלות חוזרות לשולחן, מקישים שוב" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-common.js:4-9 (אין שעון); m-shabbat.js:179 — 40/20/10, אין הורדה" },
+        { "test_he": "מסירה לקבוצה מלאה: ברור שזו טעות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:186,192,211 — החלות גולשות חזרה לשולחן, הידיים שם מורדות; רק רטט קל וצליל ui, בלי מילים" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:173-187 — כל מצב חוזר לשולחן; אבל רגע הכישלון עצמו לא צולם (measure:profiles.phone.eventLog.inputCount=0)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:122 (direction rtl); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה, מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:200 — שורת הכלל 13px; measure:profiles.phone.hud.counts.smallText=20 (תוויות 10.5px בפס העליון)" },
+        { "test_he": "ניגודיות וקריאות", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שורת 'שבת רגילה: הנכנס נוטל שש...' חצויה מתחת לפס ההוראה" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg, still:pc/08-play-mid.jpg — הבאנר 'שבת רגילה' על גלולת 'עד כאן בנוי המשחק'; code:src/game/h139/act3d.js:177 (hintY=96) מול act-shabbat.js:200 (y=96)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:203-206 — הקבוצות נבדלות גם בצד ובידיים המושטות, לא רק בצבע החגורה" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 — פעימה רכה בכפתור בכ-1 הרץ" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:161-162 — 'יום אחד מפסיק: זמנו קבוע — עשר, המתעכב — שתיים' לא מובן לבן 8; הברכה בסוף (שורה 194) מכבדת" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:161,214 — משמר נכנס/יוצא, הלוח: אין שלט או תווית ליד הקבוצות" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:165-216" },
+        { "test_he": "לא ילדותי מדי", "result": "unknown", "evidence": "guess — הכוהנים מצוירים כבובות שטוחות פשוטות (voice162.js:59); מה בן 12–13 מרגיש דורש בדיקה חיה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הלוח שצריך 'לקרוא' מוסתר: שורת הכלל מצוירת מתחת לפס ההוראה ובגופן 13px",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:200" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" } ],
+      "child_impact_he": "ההוראה אומרת 'קראו את הלוח', אבל השורה 'הנכנס נוטל שש והיוצא נוטל שש' חצויה מתחת לפס כהה. הילד לא יודע כמה לתת לכל צד ולא מבין מה המשחק רוצה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להזיז את פס ההוראה או את שורת הכלל (A.hintY) כך שלא יחפפו; להגדיל את הכלל ל-16px; להראות את הלוח כשלט בעולם ליד השולחן ולא כטקסט.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: שורת הכלל קריאה כולה, בלי חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "באנר 'שבת רגילה' נכתב על גלולת 'עד כאן בנוי המשחק': שני טקסטים זה על זה",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "measure", "ref": "profiles.phone.dom.controls['gm-pill attn jobs'].box=[231,58,338,38]" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:199" } ],
+      "child_impact_he": "בראש המסך ערבוב של כותרות. הילד לא יודע מה חשוב לקרוא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להסתיר את הגלולה העליונה בזמן משחקון, או לשמור לקנבס אזור בטוח מתחת לפס העליון.",
+      "retest_he": "צילום טלפון ומחשב באמצע משחק: אין טקסט חופף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות ארוכות (7 ו-9 מילים) ואין יד־רמז או הדגמה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:197" }, { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "code", "ref": "src/game/h160/kit160.js:38" } ],
+      "child_impact_he": "ילד בן 9 לא קורא משפט של 9 מילים באמצע גרירה. הוא לא יודע שצריך לגרור לאט ולהניח אצבע שנייה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "שורה עד 5 מילים ('גררו לאט אל הידיים'); יד מונפשת שמראה הקשה על השולחן וגרירה לעיגול, ואגודל שני על הערימה.",
+      "retest_he": "קריאת קוד ההוראות; צילום עם היד ברגע הראשון, ושהיד נעלמת אחרי מסירה נכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה מבקשת 'אגודל שני' שאין לעכבר",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:106" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:175,191,197" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "ילד במחשב שומע שהחלה החליקה ושצריך 'אגודל שני מלמעלה', ואין לו דרך לעשות את זה. ההוראה נראית לו שבורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב: ייצוב בכפתור ימני מוחזק או רווח, והוראה נפרדת לעכבר.",
+      "retest_he": "במחשב: עם ייצוב הערימה מתנודדת פחות; ההוראה מתאימה לעכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: הלוח, הנכנס, היוצא, משמר; הקבוצות בלי שם; ברמות 2–3 אין כלל כתוב בכלל",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:161-162,200,214" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד לא יודע מי 'הנכנס' ומי 'היוצא' (כחול או סגול?). ברמה 3 '10 לקבוע, 2 למתעכב' בלי לדעת מי הקבוע. הוא יענה לפי הידיים המושטות ולא לפי הלוח.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שלט ליד כל קבוצה ('נכנסים' עם חץ פנימה, 'יוצאים' עם חץ החוצה); לוח בעולם עם ציור של 6 ו-6; שורת כלל קצרה בכל רמה.",
+      "retest_he": "צילומי רמות 1–3: לכל קבוצה תווית, והלוח מראה כמה לכל קבוצה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון חלש: החלות נעלמות וחוזרות לשולחן, וההסבר מתעמעם תוך 1.4 שניות",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:172" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:185,191" }, { "type": "code", "ref": "src/game/h139/act3d.js:151" } ],
+      "child_impact_he": "פתאום אין חלות ביד, נשמע 'תאד', ומשפט ארוך עף למעלה ונעלם. הילד לא רואה את החלה נופלת ולא מבין שהלך מהר מדי.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "להראות את החלה העליונה מחליקה ונופלת לשולחן; משפט של 3 מילים ('לאט יותר!') שנשאר 2.5 שניות.",
+      "retest_he": "רצף פריימים סביב החלקה: החלה נראית נופלת, וההודעה קריאה לפחות 2 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מסירת המפתחות בכפתור בפינת המסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:214" }, { "type": "code", "ref": "src/game/h139/act3d.js:71" } ],
+      "child_impact_he": "שיא המשחקון הוא לחיצה על כפתור בפינה, לא מסירה ביד לכוהן. נגד הכלל 'אין כפתורים בצד המסך'.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "גרירת המפתחות מהשולחן אל ידי המשמר הנכנס.",
+      "retest_he": "קוד: אין bigBtn בשלב המפתחות; צילום של סוף רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן המשחקון אין צביטה לזום החוצה: אצבע שנייה תמיד 'מייצבת'",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:175" }, { "type": "code", "ref": "src/game/h139/act3d.js:153" } ],
+      "child_impact_he": "ילד שמנסה לראות את האולם בצביטה לא מקבל כלום. הבדיקה בטלפון נעשתה רק במצב הליכה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "צביטה של שתי אצבעות שזזות זו לעומת זו תעבור למצלמה; ייצוב רק אצבע שעומדת במקום.",
+      "retest_he": "בדיקת צביטה בטלפון באמצע המשחקון: המצלמה יוצאת וחוזרת, המשחק לא נשבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חלות ששוחררו באמצע הדרך תלויות באוויר; הקשה לא קרובה אליהן לא עושה כלום",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:175,186-187" } ],
+      "child_impact_he": "ילד שהרים אצבע מקיש שוב על השולחן ולא קורה כלום (ההקשה נחשבת 'ייצוב'). הוא לא מבין שצריך לאחוז בחלות שבאוויר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "חלות ששוחררו בלי יעד גולשות לקצה השולחן (כמו בטעות קבוצה), או זוהרות כדי לסמן 'קחו אותי'.",
+      "retest_he": "שחרור באמצע המסך: החלות חוזרות או מסומנות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס עליון בטלפון: תוויות 10.5px, כפתורים 34px, 'צוותים' חופף ל'מסך הבית'",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.counts.smallTargets=12, smallText=20" }, { "type": "measure", "ref": "profiles.phone.dom.gaps צוותים/מסך הבית overlap=true" } ],
+      "child_impact_he": "אצבע של ילד פוגעת בכפתור הלא נכון בפס העליון, והתוויות כמעט לא קריאות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בטלפון: אייקונים בלי תווית או תפריט מקופל; יעדים 48px עם מרווח 8px.",
+      "retest_he": "מדידת HUD ב-800×360 ו-640×360: אין small-target ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלות, השולחן והכוהנים הם ציור שטוח דו־ממדי על קנבס, והעולם מאחור הוא קיר אפור",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/kit162.js:15" }, { "type": "code", "ref": "src/game/h162/voice162.js:59" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:171" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "זה נראה כמו אפליקציה של שקופיות, לא כמו האולם שבמקדש. החפץ שהילד נושא הוא מלבן מעוגל מצויר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h162/kit162.js:15",
+      "fix_he": "שולחן זהב וחלות כמודלים תלת־ממדיים באולם, כוהנים מהסט החדש, ומצלמה שמראה את האולם.",
+      "retest_he": "צילום טלפון באמצע משחק: השולחן והחלות בתלת־ממד, ברקע האולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הידיים המושטות: מי שעוד צריך לחם מושיט ידיים, ומי שקיבל מוריד אותן. זה רמז טוב בלי מילים. וגם אין טיימר ואין ניקוד שלילי.",
+    "worst": "ההוראה הראשונה אומרת 'קראו את הלוח', והלוח עצמו מוסתר מתחת לפס ההוראה. אחר כך דורשים 'אגודל שני' שלא הודגם, ובמחשב אי אפשר לעשות אותו.",
+    "prototype": "כל המשחקון הוא ציור דו־ממדי שטוח על קנבס מעל קיר אפור. במחשב הוא תופס פס קטן במרכז מסך ריק. שיא המשחקון הוא כפתור בפינה.",
+    "needs_live": [
+      "האם ילד בן 9–10 מצליח לשאת לאט ולייצב באגודל שני בו בזמן",
+      "נוחות האגודלים כשהשולחן במרכז המסך",
+      "רגע ההחלקה: האם ההתנודדות מורגשת ומזהירה בזמן",
+      "רמות 2 ו-3 לא צולמו (measure:levels skipped: row time budget)",
+      "רגע הכישלון ומסך הסיום לא צולמו (measure:profiles.phone.eventLog.inputCount=0)",
+      "האם ההוראה והצלילים ברורים בלי לקרוא"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "על השולחן 12 חלות בשלוש שורות של ארבע; במקדש לחם הפנים סודר בשתי מערכות של שש. לא ברור איך נראו החלות על שולחן הזהב שבאולם בשעת החלוקה.",
+      "rule_or_source": "ויקרא כד, ו: 'ושמת אותם שתים מערכות שש המערכת'; כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון החלוקה בנוי על רעיון טוב (ידיים מושטות, ערימה שמתנודדת, בלי טיימר), אבל ילד בטלפון לא יכול לקרוא את הלוח: הוא מוסתר מתחת לפס ההוראה. ההוראות ארוכות, אין הדגמה, המונחים (נכנס, יוצא, משמר) לא מוסברים, ו'האגודל השני' לא עובד במחשב. הכול ציור שטוח, ושיא המשחקון הוא כפתור בפינה."
+}

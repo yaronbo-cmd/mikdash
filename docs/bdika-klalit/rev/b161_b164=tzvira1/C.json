@@ -1,0 +1,218 @@
+{
+  "row": "b161:b164=tzvira1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h161/m-ketoret.js:37-45 (גריפה מתא לשכן מעבירה חצי מההפרש)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (שורת הוראה של 11 מילים עם 4 פעולות: גררו, גוש, נושם יחד, השתחוו)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:42 (גחלים עוברות רק מגבוה לנמוך, לכן קשקוש אקראי תמיד מיישר; אין מחיר למספר המשיכות ברמה 1)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (המשחקון לא הגיע לסוף בצילום)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:16,47 (יישור 36 תאים עד סטייה 14% דורש עשרות משיכות; guess לגבי המספר המדויק)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "pass", "evidence": "code:src/game/h161/m-ketoret.js:53-59 (הציון לפי הסטייה בפועל)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שלח קלט שנרשם)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:95-109 (אין נעילה בזמן הגריפה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:107 (משיכה מוצלחת = צפצוף ממשק 'ui' ושינוי צבע; אין ניצוץ, אין רטט; ציון רק בהשתחוויה)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב → X.quick 'מדויק!'); code:src/game/h157/kit157.js:79 (X.perfect בסוף מושלם)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 → finishAct; ציון אחד בלבד במשחקון (m-ketoret.js:56)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:118-126 (הגחלים הן 36 ריבועים מעוגלים מצוירים על קנבס שקוף); still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (זהב, גחלת)", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:93 (ערמת הגחלים בעולם = קופסה שטוחה כתומה 0.9×0.04×0.9); still:pc/07-play-early.jpg (הלוח מכסה את ראש המזבח)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/07-play-early.jpg (לוח משבצות אפור עם מסגרת, כמו משחק לוח דו־ממדי); code:src/game/h161/act-stations5.js:120,124" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (רואים משבצות, לא גחלים ולא מחתה)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:93 (kohenMesh מוצב ומסובב בלבד, אין אנימציה); still:pc/08-play-mid.jpg (אין כוהן בפריים)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h161/m-ketoret.js:30,41,58 (רמה 2: הזר ופיח, 2–3 גושים; רמה 3: גוש דורש 2 הקשות, גחלים לוהטות לפס האמצעי)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:127 (כפתור ההשתחוויה נדלק כשהמשטח אחיד בכל הרמות: אותו רמז שמבטל את השיפוט)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (רמה 3 מוסיפה חום שמוצג רק בגוון הירוק של הצבע, coalColor ב-kit161.js:12)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:107 (גריפת גחלים משמיעה 'ui', צפצוף כפתור 720Hz, audio.js:236)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 ('good' בציון); code:src/game/h157/kit157.js:79 (X.perfect עם fanfare)" },
+        { "test_he": "צליל לטעות שונה מצליל הצלחה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:100,113 (שבירת גוש מוצלחת וגחלת שנדחפה לזר משמיעות אותו 'crack')" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:114 ('chime' בהשתחוויה)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/audio.js:464-486 (אין ויסות ל-'ui'; קשקוש מהיר = רצף צפצופים; עוצמה דורשת בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69-70 (muted נשמר)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h161/plan161.js:181 (3 כוכבים פותחים את הרמה הבאה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h161/world161.js:19 (ערמה כתומה על המזבח); code:src/game/h161/plan161.js:198 (המשטח עובר לתחנה 20)" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:21,47 (כמות הגחלים מתחנה 17 לא משנה דבר שהילד רואה, כי הצבע והסטייה יחסיים לממוצע)" },
+        { "test_he": "הביקור החוזר אינו אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h161/m-ketoret.js:30 (רק מספר הגושים מתחלף לפי n%2; הערמה תמיד היכן שהילד מקיש)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגחלים הן לוח משבצות דו־ממדי שמרחף מעל המזבח, לא גחלים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:118-126 (36 ריבועים מעוגלים על קנבס השכבה, A.rr)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:93 (בעולם: קופסה שטוחה כתומה 0.9×0.04×0.9)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה לוח משבצות אפור כמו משחק טלפון ישן, תלוי באוויר מעל מזבח הזהב. אין גחלים, אין ערמה, אין מחתה. לא מרגיש שהוא צובר גחלים במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h161/kit161.js:10 (coalColor לתאי קנבס); src/game/h139/act3d.js:153 (קנבס השכבה)",
+      "fix_he": "לבנות את משטח הגחלים בתלת־ממד על ראש המזבח: גחלים כגושים קטנים עם זוהר וגובה לפי עובי, מחתה אמיתית שגורפת, בלי לוח על המסך.",
+      "retest_he": "צילום אמצע משחק במחשב ובטלפון: רואים גחלים על המזבח, לא משבצות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קשקוש אקראי תמיד מצליח, וכפתור ההשתחוויה נדלק כשהמשטח מוכן",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:42 (גחלים זזות רק מעבה לדק; כיוון שגוי = כלום)" },
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:43 (strokes נספר ואינו משפיע על הציון)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:127 (הכפתור נדלק כש-breath>0.75, כמעט סף הזהב 0.14)" }
+      ],
+      "child_impact_he": "ילד שמשפשף את האצבע הלוך ושוב על הלוח מגיע לציון זהב בלי להבין מה עשה. הכפתור הדולק אומר לו מתי לעצור, אז אין שיפוט ואין מה ללמוד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת מחיר לכל משיכה (גחלת שנמעכת או מתקררת, מספר משיכות מוגבל לזהב), לגרוף גם גחלים שגויות לכיוון הלא נכון, ולבטל את הדלקת הכפתור ברמות 2–3.",
+      "retest_he": "רובוט שמבצע משיכות אקראיות 60 שניות: לא מגיע לזהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחירת מקום הערמה היא החלטה ריקה",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:25-31 (המקום משנה רק את כמות העבודה; האמצע תמיד הכי טוב, אין סיכון)" }
+      ],
+      "child_impact_he": "ההקשה הראשונה לא מאתגרת: מקישים באמצע וממשיכים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחבר את השפיכה להטיית המחתה (כמו באיפיון): גובה ומהירות קובעים פיזור ונשירה, וגחלת שנשפכה מחוץ למזבח נגרעת.",
+      "retest_he": "בקוד ובצילום: שתי שפיכות שונות נותנות משטח התחלה שונה באיכותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משיכה מוצלחת עונה רק בצפצוף ממשק ושינוי צבע",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:107 (moved → 'ui' בלבד)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:111-112 (ניצוצות הערמה והגוש תמיד במרכז המזבח KE, לא בתא, ומאחורי הקנבס)" },
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:56 (ציון אחד בלבד, בהשתחוויה: אין מושלם לצעד)" }
+      ],
+      "child_impact_he": "עשרות משיכות בלי שום חגיגה, ניצוץ או רטט. גחלת שנגררה לכיוון הלא נכון לא עושה כלום, בשקט. הילד לא יודע אם הוא עוזר.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:27-56 (גל 4–8: ללא אבק, רעד או רגע מושלם לצעד)",
+      "fix_he": "ניצוצות קטנים וחריקת גחלים במקום המשיכה, רטט קל, ותא שהגיע לגובה הממוצע מהבהב זהב. גרירה לכיוון שגוי: גחלת שמתגלגלת חזרה.",
+      "retest_he": "רצף 8 פריימים סביב משיכה: אפקט בתא תוך 100ms, ושני ערוצים לפחות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אותו צליל לשבירת גוש מוצלחת ולטעות של פיח על הזר; הגריפה בצליל כפתור",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:100 (break → 'crack')" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:113 (zer → 'crack')" },
+        { "type": "code", "ref": "src/game/audio.js:236 ('ui' = צליל 720Hz קצר)" }
+      ],
+      "child_impact_he": "ברמה 2 הילד שומע את אותו צליל כשהצליח וכשטעה, ולא מבין שלכלך את הזהב. הגריפה נשמעת כמו לחיצה על תפריט.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל גחלים (רחש ונקישה רכה) לגריפה, ונקישה עמומה על מתכת לפיח על הזר, נבדלת מהשבירה.",
+      "retest_he": "יומן הצלילים: שלושה שמות שונים לגריפה, שבירה וזר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכוהן לא נראה ולא עובד; אין מחתה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:93 (kohenMesh מוצב ומסובב, בלי אנימציה)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2378 (המצלמה כמעט בנקודת העמידה של הכוהן)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "אין ידיים, אין מחתה ואין דמות שעובדת. האצבע של הילד היא הכלי, והפעולה לא נראית כמו 'רדדן בשולי המחתה'.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh בלי אנימציית עבודה בתחנות)",
+      "fix_he": "מחתת זהב בעולם שעוקבת אחרי האצבע וגורפת, וידי כוהן או כוהן בצד עם אנימציית גריפה.",
+      "retest_he": "צילום אמצע: מחתה נראית על הגחלים, והקוד מפעיל אנימציית עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החיבור לתחנה 17 לא מורגש, והביקור החוזר זהה",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:21 (q מקטין את הכמות)" },
+        { "type": "code", "ref": "src/game/h161/m-ketoret.js:47 (הסטייה יחסית לממוצע)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:123 (הצבע יחסי לממוצע)" }
+      ],
+      "child_impact_he": "גחלים שנשפכו בתחנה 17 לא משנות כלום, אז הקשר בין התחנות הוא רק על הנייר. בכל ביקור אותו לוח ואותה עבודה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "פחות גחלים = משטח דק שקשה לכסות בלי חורים (חור קר נראה ונספר). להראות בסוף את המשטח הטוב ביותר שהשיג.",
+      "retest_he": "שתי ריצות עם q שונה: תוצאה וקושי שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון תאי הגחלים כ-22 פיקסלים ושורת ההוראה מכסה את השורה העליונה",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:85 (c = min(52,(H-230)/6) = 21.7px ב-360 גובה; גוש ברדיוס 7px)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg (הפס השחור מעל השורה הראשונה)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "בטלפון קשה לפגוע בגוש או להתחיל משיכה בתא הנכון, והשורה העליונה מוסתרת.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לתת למשטח לפחות 48px לתא בטלפון (משטח בעולם, מצלמה קרובה) ולהזיז את שורת ההוראה מעל העבודה.",
+      "retest_he": "מדידת גודל תא בטלפון 800×360 ו-640×360: 48px ומעלה, ושום שכבה לא מכסה תא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון שהצבע הוא הממשק (עבה כהה, דק מהבהב, אחיד נושם יחד) והחיבור בין התחנות 17, 19 ו-20 טובים, והכללים של רמות 2–3 (הזר, גוש כפול, חום באמצע) מוסיפים מיומנות אמיתית בקוד.",
+    "worst": "הגחלים הן לוח משבצות דו־ממדי מעל המזבח, וקשקוש אקראי מגיע לזהב כשהכפתור הדולק אומר מתי לעצור.",
+    "prototype": "כל התחנה: משבצות על קנבס, קופסה כתומה שטוחה במקום גחלים, בלי מחתה ובלי כוהן עובד, וצפצוף ממשק לגריפה.",
+    "needs_live": [
+      "האם ילד ירצה לחזור",
+      "כמה משיכות וזמן נדרשים בפועל לזהב, והאם זה משעמם",
+      "עוצמה והצטברות של צליל 'ui' בגריפה מהירה",
+      "זמן תגובה למשיכה ולשבירת גוש",
+      "קריאות החום (רמה 3) בצבע במסך טלפון",
+      "רמות 2 ו-3 לא צולמו"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הגריפה נעשית באצבע ישירות על המשבצות, בלי המחתה, והמקור מדגיש שהיישור נעשה בשולי המחתה",
+      "rule_or_source": "\"צבר את הגחלים על גבי המזבח ורדדן בשולי המחתה\" (תמיד ו, ב), מצוטט ב-docs/specs/ketoret-he.md:15",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה (שפיכה, שבירת גושים, יישור) קיימת בקוד, אבל ברמה 1 קשקוש אקראי מיישר תמיד והכפתור הדולק מבטל את השיפוט. האמנות היא לוח משבצות דו־ממדי מעל המזבח, בלי גחלים, מחתה או כוהן עובד, והפידבק לכל משיכה הוא צפצוף ממשק בלבד. לא מאושר."
+}

@@ -1,0 +1,157 @@
+{
+  "row": "ulam:stage=1gazit",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת אבן מהמגש ללוח עובדת, צליל הרמה תוך 1 מ\"ש", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[1].takenByGame=prevented, firstFeedback.dWallMs=1 | code:src/game/ulam/gazit/view.js:211-230" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:233-245 (אין מאזין wheel בכלל) | measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:211-221 (onDown לא בודק e.button; אין contextmenu preventDefault, בניגוד ל-chafira/view.js:726)" },
+        { "test_he": "מקלדת לפעולות בסיס (לפחות Esc להשהיה)", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:233-245 (אין keydown; משחקי אולם אחרים כמו chevel/view.js כן מאזינים) | measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:14 (LIFT=66 גם לעכבר: האבן מרחפת 66px מעל הסמן) | still:pc/08-play-mid.jpg" },
+        { "test_he": "גרירה לא מתנתקת, ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:219 (setPointerCapture), :244 (resize → layout)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "משחק אולם דו-ממדי על קנבס, בלי מצלמה בכלל (לפי האיפיון, העתק של Block Blast). כל הלוח והמגש תמיד בפריים. הסתירה מול כלל 53 (זום החוצה בכל משחקון) נרשמה כממצא להכרעת בעל המשחק.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false | code:src/game/ulam/gazit/view.js:21-22" },
+        { "test_he": "המטרה בפריים, המצלמה לא תקועה", "result": "na", "evidence": "still:pc/08-play-mid.jpg (כל הלוח והמגש בתוך המסך)" },
+        { "test_he": "החפץ הפעיל בגודל שמזהים בו את נקודת המגע", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (משבצת כ-104px ב-1600×900)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "code:src/game/ulam/gazit/view.js (אין מצלמה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "code:src/game/ulam/gazit/view.js:190-202 (סיום = כיתוב על הקנבס, אין עולם)" }
+      ]
+    },
+    "10": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/gazit/model.js:64-69 (fitsAt בודק כל משבצת של הצורה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:113-117 (הצמדה לרשת) | still:pc/08-play-mid.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/ulam/gazit/view.js:137-138,271 (חבטה, רטט 18, כיווץ 160ms) — התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/ulam/gazit/model.js:190,202-223 (אחרי ניצחון status חוסם הנחות; כל נדבך נספר רק מהנחה אמיתית) | measure:profiles.pc.play.scriptLog (אבן מחוץ ללוח חזרה למגש)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:187-189 (runRoot מלא מסך z-index 9500) | code:src/game/ulam/gazit/view.js:21 | still:pc/07-play-early.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/ulam/gazit/index.js:4-5 (המשחק מחזיר ציון בלבד, לא מניח דבר בעולם)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/gazit/view.js (אין כלים, מנופים או פיגומים; לוח דו-ממדי שנמחק ב-cleanup :203-208)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/index.js:215-221 (quit = בלי תוצאה, best נשמר)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259 (ledger לפי runId), :283-292 (משלם רק על שיפור)" },
+        { "test_he": "התשלום נשמר לפני מסך הסיום", "result": "pass", "evidence": "code:src/game/ulam/index.js:224-231" },
+        { "test_he": "אין הבהוב או מצב עולם שמשתנה במעבר", "result": "fail", "evidence": "measure:profiles.pc.controls.stateBefore=film|null|null, stateAfter=act|bkia1|bkia1, stateLost=true" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:212 (גרירה אחת בכל פעם), :237 (השהיה חסומה בסיום), :198-201 (finish פעם אחת)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped: row time budget" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259,283-292" },
+        { "test_he": "אין עקיפה של התקדמות", "result": "fail", "evidence": "code:src/game/ulam/hall.js:333 (locked מתבטל כש-direct) + src/game/ulam/index.js:225 (settle משלם בלי בדיקת נעילה) | still:pc/01-open.jpg (שמירה נקייה, כל 30 השלבים פתוחים)" },
+        { "test_he": "עזיבת עכבר באמצע גרירה (מעבר חלון)", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:211-236 (אין blur או lostpointercapture; האבן נשארת דבוקה לסמן)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין מקלדת בכלל: אפילו Esc לא משהה",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/gazit/view.js:233-245" }, { "type": "code", "ref": "src/game/ulam/chevel/view.js (יש keydown במשחק אולם אחר)" } ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc או רווח ושום דבר לא קורה. כדי לעצור הוא חייב לחפש את כפתור ההשהיה הקטן בפינה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "Esc פותח וסוגר השהיה. 1/2/3 בוחרים אבן מהמגש, חיצים מזיזים את הצל, Enter מניח.",
+      "retest_he": "במחשב: Esc באמצע משחק פותח הפסקה; משחק שלב 1 שלם במקלדת בלבד.", "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני מרים אבן ופותח את תפריט הדפדפן",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/gazit/view.js:211-221" }, { "type": "code", "ref": "src/game/ulam/chafira/view.js:726 (שם כן חוסמים contextmenu)" } ],
+      "child_impact_he": "לחיצה ימנית על אבן במגש מתחילה גרירה, ובשחרור ב-Windows קופץ תפריט הדפדפן מעל הלוח.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להתעלם מ-e.button שאינו 0 ולחסום contextmenu על הקנבס.",
+      "retest_he": "לחיצה ימנית על המגש ועל הלוח: אין תפריט ואין גרירה.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב האבן מרחפת 66 פיקסלים מעל הסמן",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/gazit/view.js:14,115,584" } ],
+      "child_impact_he": "ההיסט נועד לאצבע שמסתירה. בעכבר האבן לא נמצאת איפה שהסמן, והמיקום מרגיש לא מדויק.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "LIFT=0 (או קטן מאוד) כשהמצביע הוא עכבר (e.pointerType==='mouse').",
+      "retest_he": "במחשב: מרכז האבן הנגררת מתחת לסמן; הנחה מדויקת בפינות הלוח.", "needs_live": true
+    },
+    {
+      "title_he": "אין זום החוצה ואין מבט על העולם בתוך המשחק",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false" }, { "type": "code", "ref": "src/game/ulam/gazit/view.js:21-22" } ],
+      "child_impact_he": "גלגלת וכפתור ימני לא עושים כלום. השחקן לא רואה איפה הוא בהר. זה סותר את כלל 53 ו-66, אבל תואם את איפיון האולם.",
+      "systemic": true, "layer": "camera", "shared_code": "docs/bdika-klalit/shared.md §2 (ulam: no camera)",
+      "fix_he": "בעל המשחק צריך להכריע אם משחקי האולם פטורים מכלל 53. אם לא: גלגלת החוצה מקטינה את הלוח ומראה את ההר מאחור.",
+      "retest_he": "גלגלת החוצה בתוך המשחק ואז חזרה, והלוח נשאר כמו שהיה.", "needs_live": false
+    },
+    {
+      "title_he": "המשחק הוא מסך נפרד, ושום דבר לא נשאר בעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/index.js:187-189" }, { "type": "code", "ref": "src/game/ulam/gazit/index.js:4-5" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "רקע סגול עם קיר מצויר במקום ההר. הנדבכים שהילד מנקה לא מופיעים בשום מקום בבית המקדש. זה סותר את כללים 1, 7 ו-49.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/index.js:187",
+      "fix_he": "החלטת בעל המשחק. אם לא פטור: לתת לכל שלב שהושג אבן או נדבך אמיתי באתר, ולהציג את הלוח מעל העולם החי.",
+      "retest_he": "אחרי שלב שהושג, יוצאים מהאולם, עושים זום החוצה ורואים את התוספת. אחרי טעינה מחדש היא עדיין שם.", "needs_live": false
+    },
+    {
+      "title_he": "העולם מתחת לאולם ממשיך: הסרט נגמר ומשחקון החבל נפתח מעצמו",
+      "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.stateBefore=film|null|null → stateAfter=act|bkia1|bkia1, stateLost=true" }, { "type": "code", "ref": "src/game/ulam/base.js:81 → src/game/index.js:2407-2413 (hold עוצר רק ציור)" } ],
+      "child_impact_he": "הילד פותח את האולם, ובזמן שהוא משחק השלב בעולם מתקדם. כשהוא סוגר את האולם הוא נמצא בתוך משחקון מתיחת החבל שלא בחר, ופספס את סרט הפתיחה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/base.js:81",
+      "fix_he": "hold צריך לעצור גם את הבמאי (h109 director) ואת שעון הסרט, לא רק את הציור.",
+      "retest_he": "פותחים את #stage=1#gazit, מחכים 60 שניות, סוגרים. מצב הבמאי זהה למצב לפני הפתיחה.", "needs_live": true
+    },
+    {
+      "title_he": "קישור ישיר פותח את כל 30 השלבים הנעולים, והם משלמים",
+      "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/hall.js:333" }, { "type": "code", "ref": "src/game/ulam/index.js:225 (settle בלי בדיקת נעילה)" }, { "type": "still", "ref": "pc/01-open.jpg (שמירה נקייה, כל השלבים פתוחים)" } ],
+      "child_impact_he": "ילד בן 13 שכותב #gazit30 בכתובת מדלג על כל השלבים ומקבל נקודות וכתרים על שלבים נעולים.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/ulam/index.js:251-279",
+      "fix_he": "את קישורי הבדיקה להפעיל רק עם דגל פיתוח. או: שלב נעול שנפתח בקישור לא משלם.",
+      "retest_he": "שמירה נקייה, #gazit30, ניצחון: אין נקודות ואין כתרים, או שהקישור לא עובד בבנייה רגילה.", "needs_live": false
+    },
+    {
+      "title_he": "מעבר חלון באמצע גרירה משאיר את האבן דבוקה לסמן",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/gazit/view.js:211-236" }, { "type": "guess", "ref": "Alt+Tab בזמן גרירה לא שולח pointerup בכל הדפדפנים" } ],
+      "child_impact_he": "כשחוזרים, האבן עדיין נגררת בלי לחיצה, ולחיצה הבאה מניחה אותה במקום לא מכוון.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "מאזינים ל-blur ול-lostpointercapture, ומחזירים את האבן למגש.",
+      "retest_he": "גוררים אבן, Alt+Tab, חוזרים: האבן במגש.", "needs_live": true
+    },
+    {
+      "title_he": "עומס: העולם מאחור נמדד 1.96 מיליון משולשים; המשחק עצמו קל",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[1]: calls=184, triangles=1997932, geometries=347, textures=101" }, { "type": "code", "ref": "src/game/ulam/gazit/view.js:255,385,475 (game.state() נבנה 3 פעמים בכל פריים)" } ],
+      "child_impact_he": "המספרים שייכים לעולם של שלב 1 שמתחת לאולם, לא למשחק. אם pauseRender באמת עוצר, אין השפעה. בפריים של המשחק יש הקצאות קטנות שאפשר לחסוך.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/index.js:2413",
+      "fix_he": "לוודא שהעולם לא מצויר כשהאולם פתוח. לקרוא state() פעם אחת בכל פריים.",
+      "retest_he": "renderer.info.render.calls לא עולה במשך 10 שניות כשהאולם פתוח, בטלפון אמיתי.", "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי וחסין: התאמה לפי כל משבצת, אין הנחות אחרי ניצחון, יומן runId מונע תשלום כפול, והתשלום נשמר לפני מסך הסיום.",
+    "worst": "במחשב זה משחק מגע שהוגדל: אין מקלדת, אין גלגלת, הכפתור הימני פותח תפריט דפדפן, והאבן מרחפת מעל הסמן. בנוסף, העולם מתחת ממשיך לרוץ.",
+    "prototype": "מסך דו-ממדי נפרד מההר, ששום דבר ממנו לא נשאר בבית המקדש. קישורי בדיקה שפותחים הכול נשארו בבנייה.",
+    "needs_live": ["תחושת המשקל של ההנחה והשיהוי בעכבר", "FPS בטלפון אמיתי כשהעולם מתחת מוחזק", "מסך הסיום והשרשרת: הרובוט לא הגיע לסוף (play.timedOut=true)", "רענון באמצע וכניסה חוזרת (מצבי הקצה דולגו)", "Alt+Tab באמצע גרירה", "האם ילד בן 13 ירצה לשחק שוב"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "ההיגיון של הלוח אמין, ואין בו עקיפה או תגמול כפול. אבל במחשב השליטה חלקית: אין מקלדת, אין גלגלת, ותפריט הדפדפן קופץ. המשחק מנותק מהעולם, העולם מתחתיו ממשיך לרוץ, וקישור ישיר פותח ומשלם על שלבים נעולים. לא מאושר."
+}

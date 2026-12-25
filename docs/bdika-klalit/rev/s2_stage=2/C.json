@@ -1,0 +1,238 @@
+{
+  "row": "s2:stage=2",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:60-98 (מטוטלת אמיתית: מיקום הוו, מהירות החבל, תזמון פעימה); code:src/game/h146/m-mashkof.js:26-43 (פותר כוחות אמיתי לתומכות); code:src/game/h146/m-zizim.js:46-66 (זווית ועומק מכה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (האבן התלויה היא קופסה חיוורת מתחת לשתי שורות טקסט; הוראה של 13 מילים לשתי ידיים); still:pc/04-right-drag.jpg … pc/09-stage-70s.jpg (בפתיחה: 'הקו חזר ליתד' יותר מדקה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:107-119 (40/20/10 לפי סטייה בס\"מ ומהירות נגיעה); code:src/game/h146/m-mashkof.js:129-137" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h146/site2.js:81 (רק העגורן חוזר לשיפור; זיזים ומשקוף שהושלמו לא נפתחים שוב: site2.js:72,76)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h146/site2.js:5,22-33 (32 ביקורים; 13 ביקורי זיזים × 6 זיזים × 3-4 מכות ≈ 250 מכות באותה מחווה); code:src/game/h146/m-zizim.js:30" },
+        { "test_he": "אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h146/m-menof.js:19,23,112 (ברמה א' התנודה 10-15 ס\"מ דועכת 15% במחזור ואין צורך בפעימות: מורידים לאט = 40 בלי לגעת בידית)" },
+        { "test_he": "אין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h146/pack2.js:86,90 (בפתיחה, אחרי 12-14 שניות כל הקשה בכל מקום תוקעת את היתד ומותחת את הקו)" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=90; profiles.phone.eventLog.inputs[1].firstFeedback.dWallMs=0 (הערכה בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:120 (1.5 ש' עליית החבל בין אבנים); code:src/game/h146/act-zizim.js:82 (2 ש' מעבר לגב החומה) - נעילות קצרות ומוצדקות" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:85-89 (אבק, רעד, thud, רטט, גל זהב, X.hit)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 (זהב: X.quick 'מדויק!' + צליל; טוב: רק X.hit)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1024; code:src/game/h146/pack2.js:154" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "אין רצף פריימים (burst) לשלב הזה בתיקיית הצילומים" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:26,39 (האבן = A.box בצבע אחיד flatShading); still:phone/05-stage-20s.jpg; code:src/game/h146/act-mashkof.js:66 (טריזים = קופסאות ישרות); code:src/game/h146/act-zizim.js:43,66 (זיז = BoxGeometry שמתכווץ ב-scale.z)" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "pass", "evidence": "code:src/game/h146/crane3d.js:7; code:src/game/h146/act-zizim.js:41 (צבעים וחומרים נפרדים, בלי טקסטורה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h146/pack2.js:50,52 (יתדות וחבל = צילינדרים חשופים); code:src/game/h146/crane3d.js:4 ('Built from boxes and cylinders')" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (האבן נבלעת ברקע הבהיר, החלק העליון מתחת ל-HUD)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg … phone/08-stage-90s.jpg (אין אדם ליד האבן והמושב; רק עגלות שוורים שחוצות את המושב); code:src/game/h146/crane3d.js:33 (הכוהן מוצב בגלגל; אנימציית הליכה בגלגל לא הוכחה)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:18-21 (ב': הבאה מהערימה ושתי פעימות; ג': רווח 2 ס\"מ); code:src/game/h146/m-zizim.js:7-15 (ב': שלב דק קפדני; ג': פינה רק עדין); code:src/game/h146/m-mashkof.js:8-12 (ב': זוג תקוע ותומכת גבוהה; ג': שלוש תומכות ובחירת מושבים)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2 ו-3)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:127-131 (רצועת עצה רק ברמה א'); code:src/game/h146/act-menof.js:155 (חץ רק בביקור הראשון ברמה ב')" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h146/site2.js:125-131 (עלייה לרמה ב' לכל המאוחר בביקור הרביעי, בלי כישלון חוסם)" },
+        { "test_he": "כל כלל של רמה ג' ממומש", "result": "fail", "evidence": "code:src/game/h146/m-menof.js:41,100 (markX מחזיר 0 בשני המקרים: נדבך הנסיגה של 3-5 ס\"מ לא קיים)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:102 (hammer/chisel); code:src/game/h146/act-mashkof.js:205,263 (wedge, creak לפי עומס)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:87 (thud); code:src/game/h146/act-mashkof.js:134 (settle)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:83 (chime לפעימת זהב); code:src/game/h139/act3d.js:79" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:94 (grind); code:src/game/h139/act3d.js:91 (crack גנרי: h146 לא ב-VOICE, act3d.js:30)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:1024 (perfectScreen עם fanfare)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: מכות זיזים מהירות מנגנות hammer לכל מכה; אין שומר נגד חפיפה מחוץ ל-heroBound (audio.js:471)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h146/site2.js:5-17 (32 כתובות, רמה לכל משחקון, אירועי 'הלילה שופט' ו'העולם מגיב' שחוזרים לעבודה שלך)" },
+        { "test_he": "התוצאה נשארת בעולם", "result": "pass", "evidence": "code:src/game/h146/site2.js:108-118 (סטיית כל אבן, גבנונים, סדק שערה במשקוף נשמרים)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/h146/site2.js:81,111 (שיפור עגורן: רק מה שטוב יותר נספר)" },
+        { "test_he": "אפשר לחזור לכל תחנה ולהמשיך לבנות אחרי היעד", "result": "fail", "evidence": "code:src/game/h146/site2.js:72,76,81 (זיזים ומשקוף שהושלמו לא נפתחים שוב; אחרי אבן הסגירה open() ריק) - נגד כללים 2, 10, 58" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האבן שמורידים בעגורן היא קופסה חלקה בצבע אחד, ובנייד נבלעת ברקע ומתחת ל-HUD",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:26" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:39" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" }
+      ],
+      "child_impact_he": "הילד לא מזהה אבן הרודיאנית ענקית. הוא רואה מלבן בהיר בלי מסגרת סיתות, ורוב החלק העליון שלו מוסתר בשורת ההוראה ובמונה 'אבן 1 מתוך 3'. קשה להבין מה תלוי ולאן הוא יורד.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:199 (A.box ו-boulderGeo בכל משחקוני act3d)",
+      "fix_he": "אבן מסותתת אמיתית: מסגרת מסותתת (drafted margin) ופנים בולטות, טקסטורת אבן, וזיזים בצורת זיז. להוריד את שורת ההוראה מעל האבן או להזיז את המצלמה כך שהאבן כולה תחת ה-HUD.",
+      "retest_he": "צילום טלפון 800×360 של רמה א': האבן שלמה בפריים, נבדלת מהקיר שמאחוריה, ומסגרת הסיתות נראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יתדות, חבל, עגורן, טריזים וזיזים בנויים מפרימיטיבים חשופים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/pack2.js:50" },
+        { "type": "code", "ref": "src/game/h146/crane3d.js:4" },
+        { "type": "code", "ref": "src/game/h146/act-mashkof.js:66" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:43" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" }
+      ],
+      "child_impact_he": "היתד הראשונה שהילד נוגע בה היא מקל חום. הטריזים שמחליקים הם קופסאות ישרות ולא טריזים. הזיז לא נשבר לשבבים אלא מתכווץ כמו מחוון. העגורן של המשחק מקופסאות, בזמן שליד נמצא עגורן GLB יפה שהוא רק תפאורה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/dmuyot/kelim.js:49 (kliMesh כבר קיים ולא משמש לחפצים הפעילים)",
+      "fix_he": "להחליף בנכסי kelim: יתד עם חוד, טריזים בצורת טריז, עגורן הגלגל (74) כעגורן הפעיל, וזיז שמאבד שבבים אמיתיים בכל מכה.",
+      "retest_he": "צילומי קרוב של כל אחד משלושת המשחקונים: אין קופסה או צילינדר בלי צורה בחפץ שנוגעים בו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה א' של העגורן מצליחים בהמתנה: התנודה דועכת לבד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-menof.js:19" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:23" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:112" }
+      ],
+      "child_impact_he": "תנודה של 12 ס\"מ עם דעיכה של 15% במחזור נעלמת בזמן ההורדה האיטית (0.15 אמה לשנייה, כ-20 שניות לאבן). ילד שרק מושך לאט מקבל 40, והידית השמאלית מיותרת. שלוש אבנים = כדקה של החזקת חבל בלי החלטה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה א' לתת רוח או מכה קלה שמזיזה את האבן באמצע הירידה, כך שצריך לתקן בידית. לקצר את גובה ההתחלה.",
+      "retest_he": "בוט שרק מוריד לאט בלי ידית: לא מגיע ל-40 ברמה א'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הסרת הזיזים חוזרת על עצמה: כ-250 מכות באותה מחווה לאורך השלב, ובברמה א' עוקבים אחרי רצועה מוארת",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-zizim.js:30" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:127" },
+        { "type": "code", "ref": "src/game/h146/site2.js:72" }
+      ],
+      "child_impact_he": "13 ביקורים × 6 זיזים × 3-4 מכות. ברמה א' המשחק מדליק את הרצועה הנכונה וכותב 'מכה עמוקה', כך שזה מתכון ולא כישור. בביקור השלישי זה מרגיש כמו מטלה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "פחות זיזים בכל ביקור (2-3) או לאחד ביקורי זיזים, וכלל חדש בכל ביקור (סדק נסתר, גוש קשה). ברמה א' להראות את העצה רק אחרי טעות.",
+      "retest_he": "ספירת מכות לשלב מלא, ובדיקה חיה: האם ילד בוחר מרצונו ביקור זיזים רביעי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בפתיחה היד-רמז מראה הקשה, אבל צריך לגרור מיתד ליתד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/pack2.js:61" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:74" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" },
+        { "type": "still", "ref": "pc/09-stage-70s.jpg" }
+      ],
+      "child_impact_he": "הטבעת עם 👆 מהבהבת על יתד אחת ואחר כך על השנייה, כאילו צריך להקיש. במחשב היתד בצד ימין והטקסט אומר 'עכשיו שמאל'. ההצלחה הראשונה של השלב יכולה להיתקע על 'הקו חזר ליתד'.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להחליף את ההקשה ביד שגוררת קו מקווקו מהיתד הראשונה לשנייה, ולהסיר את המילה 'שמאל' כשהיתדות לא בצד שמאל.",
+      "retest_he": "ריצת מחשב: ילד שעושה מה שהיד מראה מותח את הקו בניסיון הראשון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ליד האבן והמושב אין אף בונה, ועגלות שוורים חוצות את המושב",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" },
+        { "type": "code", "ref": "src/game/h146/crane3d.js:33" }
+      ],
+      "child_impact_he": "שיירת עגלות נוסעת דרך סימן הזהב שעליו צריך להניח את האבן. אין דמות שמכוונת, מושכת או מחכה לאבן, והכוהן בגלגל הדריכה מחוץ לפריים.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h128/figgate.js (שער הדמויות לא מנקה את אזור המושב מצוותים חולפים)",
+      "fix_he": "לסגור את אזור המושב לצוותי העולם בזמן המשחקון, ולהעמיד שני פועלים עם חבלי הכוונה בתנוחת עבודה ליד המושב, כשהכוהן בגלגל נראה בפריים.",
+      "retest_he": "צילומי 20/45/70 שניות בעגורן: המושב פנוי ויש דמות עובדת ליד האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה ג' של העגורן: נדבך הנסיגה (3-5 ס\"מ) לא קיים בקוד",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-menof.js:41" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:100" }
+      ],
+      "child_impact_he": "האבן הראשונה של רמה ג' זהה לאבן רגילה. רק האבן השנייה (הרווח הצר) באמת חדשה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "markX של האבן הראשונה ברמה ג' = הנסיגה (MENOF.setback), וסימן הזהב זז בהתאם.",
+      "retest_he": "בדיקת יחידה: makeMenof({lv:3}).markX() באבן 0 שונה מ-0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנות זיזים ומשקוף שהושלמו לא נפתחות שוב, ואחרי אבן הסגירה אין עבודה חופשית",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:72" },
+        { "type": "code", "ref": "src/game/h146/site2.js:76" },
+        { "type": "code", "ref": "src/game/h146/site2.js:82" }
+      ],
+      "child_impact_he": "ילד שרוצה לשפר משקוף שקיבל 10 עם סדק, או להמשיך לבנות אחרי שהחומה נסגרה, לא מוצא שום עבודה פתוחה.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לפתוח כל כתובת שהושלמה לשיפור (כמו העגורן), ואחרי הסגירה להשאיר את התחנות פתוחות ברמה העולה.",
+      "retest_he": "שמירה עם כל 32 העבודות: open() מחזיר עבודות שיפור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה בצעד מושלם היא 'מדויק!' ולא 'מושלם!', והצליל גנרי (h146 חסר ב-VOICE)",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:79" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:30" }
+      ],
+      "child_impact_he": "ההצלחה נשמעת כמו בכל משחקון אחר. אין צליל של אבן ענקית שמתיישבת כחלק מהציון.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "להוסיף ל-VOICE את menof/zizim/mashkof (chomaOk קיים ב-audio.js:455), ולאחד את המילה לפי כלל 64.",
+      "retest_he": "יומן צלילים: הצלחה בכל משחקון של שלב 2 מנגנת צליל משלו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה של העגורן: מטוטלת אמיתית עם תולה נע, 'טריק שתי הפעימות' של מפעילי עגורנים, וצל על המושב כמד גובה יחיד. גם המשקוף הוא פאזל כוחות אמיתי: איזה טריז לשחרר ומתי. אלה מכניקות מסחריות באמת.",
+    "worst": "המראה: האבן הענקית היא קופסה חלקה שנבלעת מתחת ל-HUD, הטריזים קופסאות, והזיז מתכווץ במקום להישבר. ובנוסף ברמה א' של העגורן מצליחים פשוט בהורדה איטית.",
+    "prototype": "יתדות וחבל צילינדריים בפתיחה, עגורן פעיל מקופסאות לצד עגורן GLB שהוא רק תפאורה, זיז BoxGeometry שמשנה scale.z, ושורת הוראה של 13 מילים לשתי ידיים.",
+    "needs_live": [
+      "תחושת המשקל והאיחור של האבן התלויה",
+      "האם חלון 0.4 שניות לפעימת זהב הוגן לבן 9",
+      "נוחות האגודל על חבל הכננת (גרירה של 160dp)",
+      "עוצמת הצלילים והאם מכות זיזים מהירות מצטברות",
+      "האם ילד ירצה ביקור זיזים רביעי ועגורן חמישי",
+      "קצב הפריימים בטלפון אנדרואיד עם הצוותים והשוורים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכוהן מפעיל את גלגל הדריכה של העגורן (crane3d.js:33). לא נמצא מקור בקוד לכוהנים כמפעילי עגורן; כדאי לסמן 'המחשה' או לצטט.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בליבה של שלב 2 יש שתי מכניקות חזקות באמת: מטוטלת העגורן ופותר הכוחות של המשקוף. אבל רמה א' של העגורן מצליחה בהמתנה, והזיזים חוזרים על עצמם עד שעמום. המראה של החפצים הפעילים הוא קופסאות וצילינדרים, והאבן המרכזית נבלעת בנייד מתחת ל-HUD (S1), ולכן השלב לא מאושר."
+}

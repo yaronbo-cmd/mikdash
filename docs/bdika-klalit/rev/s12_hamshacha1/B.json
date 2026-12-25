@@ -1,0 +1,251 @@
+{
+  "row": "s12:hamshacha1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: חפירה בגרירה שמאלית", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:82-96 (down/move/up דרך director.js:466-484); הרובוט חפר בקריאות פנימיות (measure:profiles.pc.eventLog.inputCount=0), כך שגרירת עכבר אמיתית לא הוכחה" },
+        { "test_he": "הידוק הדופן (רמות 2-3) אפשרי ומובן בעכבר", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:175 (ההוראה: 'האצבע השנייה מהדקת'), :98 ו-:189 (מקש רווח מהדק, לא כתוב בשום מקום על המסך), :85 (קליק ארוך על פנייה מהדק רק כשלא חופרים)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true, distRatio=3.56; wheel-back חזר בדיוק (backToStart.moved=0)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true; code:src/game/h109/director.js:338 (contextmenu נחסם)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false); רווח מהדק רק בקוד ולא מוסבר" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/07-play-hamshacha-start.jpg (רצועת העבודה כחצי מרוחב המסך, HUD עליון דק); measure:profiles.pc.hud.smallText (תוויות 10.5px בפס העליון, משני)" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true, stateKept=true; אבל measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved=0) ו-still:phone/03-pinch-zoom-out.jpg: הצביטה חפרה תעלה ולא הזיזה מצלמה" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי קיר מסתיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg: ב-u=0.6 קיר החצר הקרוב ממלא את חצי המסך התחתון והרצועה היא פס צר; still:pc/04-right-drag.jpg: אחרי גרירה ימנית הרצועה בפריים" },
+        { "test_he": "החפץ הפעיל גדול מספיק והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/13-end-budget.jpg: הרצועה כ-50% מהרוחב, ראש התעלה ברור, הכוהן בשליש השמאלי מחוץ לרצועה" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills[07..13].cam זהה (pos -42,46,42.5, dist 37.5) לאורך כל החפירה" },
+        { "test_he": "משיכה לאחור בסוף היחידה", "result": "unknown", "evidence": "code:src/game/h135/hamshacha.js:159 ו-:166 (shot אל הבור ו-finish עם eye רחוק); הרובוט לא הגיע לסוף: measure:profiles.pc.play.ended=false, timedOut=true" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (אבנים קשות, השוקת)", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js:85-94 (החפירה נעצרת בתא אבן/שוקת, צעדים של חצי תא, אין קפיצה דרך אבן)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:53 (אבנים מ-F עד F+0.35 על הקרקע); still:pc/13-end-budget.jpg. הערה: התעלה עצמה צבועה על משטח שטוח, בלי עומק (ראו ממצא ממד 3)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: החפירה עוקבת אחרי העכבר מיידית בכל מהירות, בלי התנגדות של עפר (code:src/game/h135/hamshacha-model.js:80-95); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח או לצבור ניקוד בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h135/hamshacha-model.js:205-213 (כל 2 אמות של כל תעלה רטובה מקבלות ציון, גם אם אינן מובילות לאגן, בלי תקרה); code:src/game/h135/hamshacha-model.js:26,107-109 (פנייה מעוגלת מתחת ל-55°/40° לכל אמה אינה פנייה: אין צורך בהידוק); measure:profiles.pc.play.scriptLog (מסלול עם פניות 90° ברמה 1: bends=[], כל המקטעים g)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg ו-still:pc/02-ready.jpg (החצר, הקירות, המוכני והבור סביב הרצועה); code:src/game/h135/hamshacha.js:27 (BOOK.s12)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h135/hamshacha.js:164 (trace ו-water נשמרים), code:src/game/h135/world.js:60-65,202-206 (מי הבור והתעלה הכהה בעולם); אין צילום אחרי סוף: measure:profiles.pc.play.ended=false" },
+        { "test_he": "כלי העבודה והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:211-213 (X.props.remove(root): הלפידים, האבנים, השוקת וה-X, מישור העבודה; השערים חוזרים למקום). אין עגורנים או פיגומים במשחקון. לא אומת בצילום סוף" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:36-37 ו-:164 (התעלה נשמרת רק בסוף; רענון באמצע מתחיל את הלילה מחדש); measure:profiles.pc.controls.stateKept=true לזום בלבד; v2.errors: 'edge cases skipped'" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h134/kit11.js:22-27 (award בלי תקרה) + src/game/score.js:60,70 (persist בכל תוספת) + hamshacha.js:164 (התעלה לא נשמרת עד הסוף): רענון באמצע מאפשר לחפור שוב ולקבל שוב" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.consoleErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:36,164 + src/game/score.js:60 (ניקוד נשמר מיד, התעלה לא); לא נבדק חי (edge cases skipped)" },
+        { "test_he": "קלט תקוע לא משאיר פעולה", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:98,189 (A.sp נשאר true אם הרווח שוחרר מחוץ לחלון: הידוק תקוע מתחת לסמן; ברמה 3 הידוק ארוך גורם גלישה, hamshacha-model.js:183-184)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "צביטה על הרצועה לא מרחיקה מצלמה, ובמקום זה חופרת תעלה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].change.moved=0" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (תעלה אופקית יבשה נחפרה באמצע הרצועה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:426 (צביטה רק אם act.holds() שקר) + src/game/h135/hamshacha.js:85-86,205 (אצבע ראשונה חופרת, שנייה מהדקת, holds אמת)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את העולם מקבל תעלה עקומה שלא ביקש, ואין דרך למחוק אותה. ברמות 2-3 תעלה כזו עם פנייה תיסדק ותפרוץ.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:426",
+      "fix_he": "לזהות צביטה לפני שהאצבע השנייה הופכת להידוק: אם שתי האצבעות זזות זו לעבר זו (או מתרחקות) והשנייה אינה על פס של פנייה, לבטל את החפירה האחרונה ולהיכנס לזום. holds() יחזיר אמת רק כשאצבע נמצאת על פנייה אמיתית.",
+      "retest_he": "בטלפון: צביטה על אמצע הרצועה ברמות 1 ו-2. המצלמה מתרחקת, ושום תא לא נחפר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין דרך מוסברת להדק את הדופן; ההוראה מדברת על אצבע שנייה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:175 (שורת ההוראה לרמות 2-3: 'האצבע השנייה מהדקת')" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:98,189 (רווח מהדק מתחת לסמן: לא כתוב על המסך), :85 (קליק ארוך על פנייה מהדק רק כשלא חופרים)" },
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:221 (העבודה לא מסתיימת כשיש פריצה פתוחה)" },
+        { "type": "measure", "ref": "levels[רמה 2, רמה 3].skipped='row time budget' (לא צולמו)" }
+      ],
+      "child_impact_he": "ילד במחשב לא יודע שיש רווח או קליק ארוך. הדופן נסדקת ופורצת, המים עכורים, והעבודה לא נגמרת עד שימצא במקרה איך להדק. סכנת תקיעה.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "שורת הוראה נפרדת לעכבר (MOUSE מ-h113/acts.js:17): 'עזבו, לחצו והחזיקו על הפס' או 'החזיקו רווח'. היד-רמז על הסדק הראשון גם במחשב, ושלט מקש קטן ליד הפנייה. אותו דבר במוכני ובדדים (רווח גם שם).",
+      "retest_he": "רמה 2 ורמה 3 בעכבר בלבד, ילד שלא קרא קוד: מהדק פנייה ראשונה בלי עזרה, והעבודה מסתיימת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ניקוד בלי גבול: כל שתי אמות של תעלה כלשהי משלמות, גם אם אינן מובילות לאגן",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:205-213 (כל מקטע רטוב מקבל ציון; אין תקרה ואין בדיקה שהוא בדרך לאגן)" },
+        { "type": "code", "ref": "src/game/h134/kit11.js:22-27 (40 לזהב כפול מכפיל הרמה, בלי תקרה)" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 10 פגיעות perfect באותו רגע (t=31782)" },
+        { "type": "still", "ref": "pc/09-play-hamshacha-flow.jpg (שרשרת +50 על הרצועה)" }
+      ],
+      "child_impact_he": "בן 13 יגלה מהר שחפירת מבוך על כל הרצועה לפני שמגיעים לאגן נותנת אלפי נקודות ודינרים. הניקוד לא משקף את המטרה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת ציון רק למקטעים שעל המסלול שמוביל מהמוצא לאגן (חישוב בסוף או כשהמים מגיעים), ולתקרה לפי אורך המסלול הקצר כפול מקדם.",
+      "retest_he": "לחפור ענפים מתים לאורך כל הרצועה ואז להגיע לאגן: הניקוד לא גבוה מזה של מסלול ישר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פנייה מעוגלת עוקפת את מיומנות ההידוק ברמות 2-3 (וברמה 1 אין פניות בכלל)",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:26 (THR 1:135, 2:55, 3:55, SOFT3 40) ו-:98-109 (הזווית נמדדת רק בין דגימות של אמה)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: מסלול עם פניות 90° ברמה 1 נתן bends=[] וכל המקטעים זהב" }
+      ],
+      "child_impact_he": "מי שמצייר את הפנייה בשתיים-שלוש קשתות של 30-45 מעלות לא יראה אף סדק, לא צריך יד שנייה, ומקבל שלושה כוכבים. ברמה 1 אין שום דבר שאפשר לטעות בו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "למדוד את סך הסיבוב בחלון של 2-3 אמות ולא בין שתי דגימות. אם רוצים לתגמל עיגול (נכון גם במציאות), שיהיה כלל מוסבר שעולה מקום או זמן, לא עקיפה שקטה.",
+      "retest_he": "רמה 2: פנייה של 90° בשלוש קשתות. נוצרת פנייה שדורשת הידוק או שיש לכך מחיר גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את התעלה אבל משאיר את הניקוד: אפשר לחפור שוב ולקבל שוב",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:36-37 (רענון מתחיל את הלילה מחדש), :164 (התעלה נשמרת רק בסוף)" },
+        { "type": "code", "ref": "src/game/score.js:60,70 (הניקוד נשמר בכל תוספת)" },
+        { "type": "measure", "ref": "v2.errors='edge cases skipped: row time budget' (רענון לא נבדק חי)" }
+      ],
+      "child_impact_he": "ילד שיצא באמצע חוזר לרצועה ריקה ומאבד את מה שחפר. ילד ממולח מרענן כדי לחפור שוב את אותם מקטעים ולצבור נקודות.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/score.js:60",
+      "fix_he": "לשמור את מצב התעלה (cells, wet, segs שקיבלו ציון) בכל מקטע, או לרשום אילו מקטעים שולמו ולא לשלם עליהם שוב אחרי רענון.",
+      "retest_he": "לחפור חצי דרך, לרענן, לחזור: התעלה שם, והניקוד לא עולה על אותם מקטעים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזום בגלגלת המצלמה נסוגה אל תוך קיר החצר",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (קיר אבן קרוב ממלא את חצי המסך התחתון, הרצועה פס צר)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.u=0.6, dist=133.5" }
+      ],
+      "child_impact_he": "ילד שגולל אחורה כדי לראות איפה הוא רואה בעיקר קיר, ולא את העבודה או את ההר.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:392-397",
+      "fix_he": "בדרך החוצה להרים את המצלמה מעל הקירות (או לבדוק חסימה בקרן אל מרכז העבודה ולהגביה), כמו בכניסה למבט העל.",
+      "retest_he": "גלגלת אחורה 3, 5 ו-8 נקיפות: אין קיר בחצי התחתון, הרצועה ברורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ שהשחקן פועל עליו, התעלה והמים, הוא ציור שטוח על משטח",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:41-49 (canvas על PlaneGeometry), :129-152 (תאים של 8 פיקסלים צבועים)" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg (המים כחול מדורג במדרגות פיקסלים, בלי עומק ובלי דפנות)" }
+      ],
+      "child_impact_he": "הילד 'חופר', אבל לא רואה חפירה: אין בור, אין גדה, אין עפר שנערם. המים הם פס כחול משונן.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "רשת קרקע עם עומק לתאים שנחפרו (או גאומטריה של חתך לאורך המסלול), דפנות, עפר שנערם בצד, ומים כמשטח מים אמיתי (h129/water.js כבר קיים).",
+      "retest_he": "צילום 800×360 ו-1600×900 באמצע חפירה: רואים תעלה שקועה עם דפנות ומים בתוכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי מבט בכפתור ימני אין דרך מהירה לחזור למבט העבודה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.cameraReturned=false, backToWork=null; keys.escape.reacted=false" },
+        { "type": "code", "ref": "src/game/h128/page.js:49-51 (כפתור '↩ מבט רגיל' הוסר), src/game/h109/director.js:400 (Esc רק במבט העל)" }
+      ],
+      "child_impact_he": "המבט נשאר מוטה; צריך לגרור בדיוק חזרה. לא חוסם (העבודה ממשיכה) אבל מעצבן.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:400",
+      "fix_he": "Esc (או לחיצה כפולה על הכפתור הימני) מחזיר גם מבט חלקי, או חזרה רכה אוטומטית אחרי כמה שניות בלי תנועה.",
+      "retest_he": "גרירה ימנית ואז Esc: המצלמה חוזרת לעמדת העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מקש רווח שנתקע (שחרור מחוץ לחלון) ממשיך להדק",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:98,189 (אין טיפול ב-blur)" },
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:183-184 (ברמה 3 הידוק מעל 1.8 שניות גורם גלישה ופריצה)" }
+      ],
+      "child_impact_he": "אחרי מעבר לשונית עם רווח לחוץ, הסמן ממשיך להדק. ברמה 3 זה גורם פריצה שהילד לא עשה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לאפס A.sp ב-blur וב-visibilitychange (וכך גם במוכני ובדדים).",
+      "retest_he": "רמה 3: להחזיק רווח, לעבור לשונית, לחזור: אין הידוק ואין גלישה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב הזמני לנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=461, triangles=982938; [play-mid]: 349, 924186 (תקציב 300 ו-500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=827, triangles=1957826" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:199 (ציור כל הקנבס והעלאת טקסטורה כל 80ms), hamshacha-model.js:163,205-208 (מיון התור ו-Math.max(...map) בכל פריים)" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום בזמן החפירה. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לצמצם את העולם סביב המשחקון (הסתרת מבנים רחוקים בזמן משחקון), לעדכן בקנבס רק תאים שהשתנו.",
+      "retest_he": "renderer.info בטלפון בזמן חפירה, ו-FPS במכשיר אנדרואיד אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסוף העבודה האבנים הקשות והשוקת נעלמות עם כלי המשחקון",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:53-56 (האבנים והשוקת בתוך root של המשחקון), :213 (root מוסר), src/game/h135/world.js:202-206 (העולם מצייר רק את התעלה הכהה)" },
+        { "type": "measure", "ref": "profiles.pc.play.ended=false (אין צילום סוף לאימות)" }
+      ],
+      "child_impact_he": "הלפידים יורדים כמו שצריך (כלל 69), אבל גם האבנים שעקף והשוקת נעלמות, והרצועה נראית אחרת ממה שעבד בה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעביר את האבנים והשוקת לעולם (world.js) ולהשאיר ב-root רק לפידים ואורות.",
+      "retest_he": "צילום מאותה נקודה לפני ואחרי סוף העבודה: רק הלפידים חסרים, התעלה והמים נשארים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הגלגלת במחשב עובדת נכון: נסוגה בצעדים, המשחקון ממתין מחוץ לאזור, וגלגול קדימה מחזיר בדיוק לעמדה (backToStart.moved=0). המצלמה יציבה לכל אורך החפירה.",
+    "worst": "שתי הפעולות של שתי ידיים לא מתורגמות: בטלפון הצביטה חופרת במקום לזום, ובמחשב ההידוק (רמות 2-3) לא מוסבר כלל ויכול להשאיר פריצה פתוחה בלי סוף.",
+    "prototype": "התעלה והמים הם ציור משונן על משטח שטוח; הניקוד משלם על כל ענף מת בלי גבול; ברמה 1 אין אף פנייה שאפשר לטעות בה.",
+    "needs_live": [
+      "רמות 2 ו-3 בעכבר ובמגע (לא צולמו): האם ילד מוצא איך להדק",
+      "סוף העבודה: משיכה לאחור, ירידת הלפידים, והתעלה והמים בעולם אחרי טעינה",
+      "רענון באמצע, הקשות מהירות, כניסה חוזרת (edge cases דולגו)",
+      "תחושת החפירה: האם יש משקל ועפר",
+      "FPS בטלפון אמיתי בזמן החפירה (עומס סטטי מעל התקציב)",
+      "הצטברות צלילים ורטט כשעשרה מקטעים מקבלים ציון באותו רגע"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "חפירת תעלת עפר בידי כוהן בלילה מבור הגולה אל 'אגן ארבעים סאה' בעזרה: אין מקור מצוטט בקוד, והאיפיון shlav-12-he.md שהקוד מפנה אליו לא קיים",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; map.json notes: 'Spec cited by code (shlav-12-he.md v7) is absent'",
+      "verified": false
+    },
+    {
+      "claim_he": "השוקת: 'מים שעוברים דרכה שאובים' עם הפניה למקוואות פרק ד",
+      "rule_or_source": "src/game/h135/hamshacha.js:5-6 ('a vessel: water through it is drawn — Mikvaot 4'); לא נבדקה הלשון במקור",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון מיומנות שעובד מכנית: הגלגלת במחשב תקינה והמצלמה יציבה בזמן העבודה. אבל הצביטה בטלפון חופרת במקום לזום, ההידוק במחשב לא מוסבר ועלול להשאיר את העבודה בלי סוף, והניקוד אפשר לצבור בלי גבול ובלי להתקדם למטרה. התעלה עצמה היא ציור שטוח, ולא נאסף צילום של הסוף ושל רמות 2-3."
+}

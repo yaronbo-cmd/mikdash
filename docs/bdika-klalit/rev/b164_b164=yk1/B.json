@@ -1,0 +1,289 @@
+{
+  "row": "b164:b164=yk1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:317 (בשלב ההשתחוויה כל לחיצה נתפסת כ-body) + code:src/game/h162/kit162.js:29 (גרירה קצרה מ-50px מחזירה null): קליק רגיל נבלע בלי שום תגובה. בשלב הגבעות נקודת הפגיעה לא על הגבעה המצוירת: act-moadim.js:319 מול :351" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (במצב הליכה לתחנה, act=null). בתוך המשחקון הגלגלת עוברת למבט על לפי code:src/game/h109/director.js:390-396 (סטטי, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false (במצב הליכה). בתוך המשחקון code:src/game/h139/act3d.js:139-143 הקנבס תופס כל כפתור (בלי בדיקת e.button) ו-director.js:348 מדלג על .h109-ui: הכפתור הימני מבצע השתחוויה במקום להסתכל" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false; אין מאזין מקלדת ב-act-moadim.js ובאקט; Esc רק יוצא ממבט על (director.js:399)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (ג'ויסטיק מגע 'גררו כאן כדי ללכת' במחשב) + still:pc/08-play-mid.jpg (המשחקון עצמו הוא שכבת אימוג'י דו-ממדית מעל העולם)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעמדה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=true, cameraReturned=true, stateLost=false (שני הבדיקות במצב הליכה בלבד). בתוך האקט: גלגלת למבט על (director.js:390, סטטי), צביטה חסומה על שכבת act3d (shared.md סעיף 2)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "unknown", "evidence": "guess: הרובוט לא בדק שליטה בזמן האקט (כל הבדיקות act=null)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg: הילד הוא אימוג'י 46px (כ-3% מרוחב 1600), ההמון 30-42px; code:src/game/h164/act-moadim.js:345-347" },
+        { "test_he": "קיר או גאומטריה לא מסתירים", "result": "fail", "evidence": "still:pc/08-play-mid.jpg: משטח לבן ענק (הכבש/המזבח) ממלא כ-40% התחתונים של המסך ולא משתתף במשחק; code:src/game/h164/act-moadim.js:64 (YKP.cam)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:173 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:44-49 (שוט קבוע לכל שלב, מתחלף רק במעבר שלב)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1021 (endAt מחזיר נקודת עולם), אבל אין צילום סיום: measure:v2.errors 'edge cases skipped', still:pc/09-end-budget.jpg לפני הסוף" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:319 (פגיעה בגבעה נבדקת ב-y=0.42H ברדיוס 50) מול :351 (הגבעה מצוירת ב-y+30 ברדיוס 20-36): לחיצה על חלקה התחתון של גבעה קטנה מפספסת" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg: שורות ההמון מצוירות בשורות מסך קבועות (act-moadim.js:345) ומרחפות מעל מסגרת הגלגל ולפני האולם, לא עומדות על רצפת העזרה; still:pc/09-end-budget.jpg: בתים ולפידים מרחפים באוויר מעל העזרה" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "אין חפץ פיזי: הכול ציור דו-ממדי" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:243 (התזמון with/early/late נרשם ואין לו שום תוצאה: אין handler ל-'bowed'); :246-251 (אפשר להקיש על כל 5 הגבעות בזו אחר זו); :239 (ההלבנה לפי שעון); :258-261 (החזקה בלבד); :235 + src/game/h160/m-common.js:9 (max=0 → share=1 → שלושה כוכבים תמיד)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/07-play-early.jpg (העזרה, נכון) אבל still:phone/07-end-budget.jpg (שלב הדרכיות: מסך חול שטוח עם עיגולים חומים, העולם נעלם) ו-still:pc/09-end-budget.jpg (התהלוכה לבית: בתים מאימוג'י מעל העזרה המוחשכת)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "משחקון חוויה, לא בונה דבר: code:src/game/h164/m-moadim.js:264 out={hayiti:true}" },
+        { "test_he": "הכלים, המנופים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:63,65 (הערות: 'west of the altar stands the Ulam's crane', 'the book's stood by the Ulam's crane, its boom across half the screen'), כלומר מנוף האולם עומד בעזרה בשלב ב; still:pc/09-end-budget.jpg: שני עמודי עץ גבוהים לפני האולם (x≈390, x≈1135), ערימת אבנים ועצים על המשטח. guess: זיהוי העמודים כתורן המנוף לא אומת" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (midSave רק באירועי snapAt) ו-act-moadim.js:311-318 (ל-YK אין snapAt): יציאה באמצע מחזירה להשתחוויה. אין אובדן של דבר שהורווח" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h109/director.js:1026 (בונוס 200 על שלושה כוכבים) + h160/m-common.js:9 (שלושה כוכבים תמיד) + director.js:695-696 (שלושה ביקורים = עליית רמה): כל כניסה חוזרת נותנת שוב 200 וקידום" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:profiles.phone.consoleErrors=[], pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'. סטטית תקין: כל פעולה במודל שמורה בבדיקת שלב (m-moadim.js:243-261)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'. סטטית: אין שמירת אמצע ל-YK, הרענון מתחיל מההתחלה (kit160.js:38)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "fail", "evidence": "code:src/game/h160/m-common.js:9 + src/game/h109/director.js:1026, :695-696 (ראו ממד 12)" },
+        { "test_he": "עומס סטטי (אינדיקציה)", "result": "fail", "evidence": "measure:profiles.pc.load[play-mid].calls=1439, triangles=2180706; measure:profiles.phone.load[play-mid].calls=762, triangles=1132664 (תקציב 300 / 500 אלף). האקט עצמו מוסיף כמעט אפס גאומטריה: העומס של העולם. דורש מכשיר אמיתי" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחקון כולו אימוג'י שטוחים מעל העולם: ההמון, הילד, הגבעות, הבתים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:345-347 (🧍/🙇/🧒 ב-A.text), :351-353 (גבעות = עיגולים), :371-372 (🏠, 👳 🧒)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-end-budget.jpg, phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד בן 12 רואה מדבקות טלפון מרחפות מעל המקדש התלת־ממדי. ההמון לא עומד בעזרה, הוא מודבק על המסך. זה נראה כמו טיוטה, לא כמו משחק.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (שכבת הקנבס הדו-ממדית ששאר אקטי שלב ב מציירים עליה)",
+      "fix_he": "להשתמש בדמויות Meshy של המשחק (dmuyot) כהמון אמיתי על רצפת העזרה עם אנימציית השתחוויה, גבעות ובמות במפה התלת־ממדית, תהלוכה אמיתית בעיר.",
+      "retest_he": "צילום אמצע: ההמון והילד הם דמויות תלת־ממדיות שעומדות על הרצפה ומשתחוות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום מיומנות לא נדרשת: תזמון ההשתחוויה לא משנה כלום, והמשחקון תמיד נותן שלושה כוכבים",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:243 (with/early/late נרשם, אין לו handler ואין תוצאה)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:246-251 (מקישים על כל הגבעות עד שמוצאים)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:239, :258-261 (ההלבנה לפי שעון, ההליכה = החזקה)" },
+        { "type": "code", "ref": "src/game/h160/m-common.js:9 (max=0 → שלושה כוכבים)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: כל השלבים עם pts 0 עד הסוף" }
+      ],
+      "child_impact_he": "בן 13 מבין מהר שאפשר להחליק למטה ולמעלה מיד, ללחוץ על כל הגבעות, ולהחזיק עד הסוף. אין במה להצליח או לטעות, אז אין סיבה להתאמץ.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לתזמון ההשתחוויה תוצאה נראית (ההמון משתחווה יחד איתך / אתה בולט כשאתה מקדים), לחפש את הבמה במבט בעולם ולא בהקשה על כולן, ולהפוך את ההליכה למשהו שדורש שליטה.",
+      "retest_he": "קריאת קוד ומשחק: השתחוויה מוקדמת ומאוחרת נראות אחרת מהשתחוויה בזמן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תגמול חוזר בלי ביצוע: כל כניסה נותנת 200 נקודות בונוס וקידום רמה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-common.js:9 (scoreless → share=1 → stars=3)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1026 (בונוס 200 על שלושה כוכבים)" },
+        { "type": "code", "ref": "src/game/h109/director.js:695-696 (שלושה ביקורים של שלושה כוכבים = עליית רמה)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:232-234 (makeYk לא משתמש ב-lv: רמות 2 ו-3 זהות)" }
+      ],
+      "child_impact_he": "ילד יכול לחזור על המשחקון שוב ושוב ולאסוף 200 בכל פעם בלי לעשות כלום, ולעלות ל'רמה' שהיא אותו משחק בדיוק.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h160/m-common.js:9",
+      "fix_he": "משחקון בלי ניקוד לא מחזיר כוכבים ולא בונוס (או בונוס פעם אחת בלבד), ולא נספר לעליית רמה; או להוסיף לו ניקוד אמיתי ורמות שונות.",
+      "retest_he": "לשחק פעמיים ברצף ולבדוק שהבונוס לא ניתן שוב ושהרמה לא עולה בלי הישג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל, וההליכה לתחנה במחשב רק בג'ויסטיק מגע",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape → reacted=false, moved=0" },
+        { "type": "still", "ref": "pc/02-ready.jpg ('גררו כאן כדי ללכת' בפינה)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:311-339 (אין מאזין מקלדת באקט)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על החצים או WASD ושום דבר לא זז. הוא צריך לגרור עיגול מגע בעכבר כמו בטלפון.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/twin.js (מקל ההליכה במצב רוחב, בלי מקלדת)",
+      "fix_he": "WASD/חצים להליכה, ובאקט: חץ למטה = להשתחוות, חץ למעלה = לקום, רווח = להניף, 1-5 לבחירת גבעה.",
+      "retest_he": "בדיקת מקשים במצב הליכה ובתוך האקט: המצלמה או המצב משתנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין גלגלת זום וגרירה ימנית בדרך לתחנה; בתוך האקט הכפתור הימני עושה פעולה במקום להסתכל",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false (מצב הליכה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:139-143 (dn לא בודק e.button) + src/game/h164/act-moadim.js:317 (בשלב bow כל לחיצה = body)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui, אין מבט ימני מעל שכבת האקט)" }
+      ],
+      "child_impact_he": "בן 12 מגלגל כדי לראות את העזרה מלמעלה בדרך, ושום דבר לא קורה. באקט הוא גורר בכפתור ימני כדי להסתכל, והדמות שלו משתחווה בטעות.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:434-439 (twinCam מכבה את הזום), src/game/h139/act3d.js:139",
+      "fix_he": "גלגלת זום במצב הליכה; באקט: כפתור ימני תמיד הולך למבט של הבמאי ולא נתפס על ידי הקנבס.",
+      "retest_he": "בדיקת גלגלת וגרירה ימנית גם במצב הליכה וגם בתוך האקט (הרובוט בדק רק במצב הליכה).",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק עכבר בשלב ההשתחוויה נבלע בלי תגובה",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:317, :321 + src/game/h162/kit162.js:29 (פחות מ-50px = null)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על הדמות שלו או על ההמון ולא קורה כלום, בלי שום סימן שצריך לגרור למטה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h162/kit162.js:29",
+      "fix_he": "קליק בלי גרירה מראה חץ קטן למטה ליד הילד או משמיע צליל 'גררו למטה'.",
+      "retest_he": "קליק בודד בשלב ההשתחוויה מקבל תגובה נראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה של האקט: משטח לבן ענק ממלא את חצי המסך התחתון והילד קטן מאוד",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:64 (YKP.cam eye [-8, FL+12, 26])" }
+      ],
+      "child_impact_he": "חצי מהמסך הוא קיר לבן ריק. הילד שהשחקן אמור לשלוט בו הוא אייקון קטן בצד ימין, קשה לדעת איפה 'אני'.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את העין מעל הכבש ולמסגר את ההמון והילד כך שהילד יהיה ברור (לפחות פי 3 מהיום) והרצפה המשותפת במרכז.",
+      "retest_he": "צילום אמצע: אין גאומטריה ריקה מעל 15% מהמסך, הילד מזוהה מיד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הדרכיות: המצלמה טסה למפה אבל המסך מכוסה בחול שטוח",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:316 (YKP.map) + :351 (מלבן חול על 55% מהמסך)" }
+      ],
+      "child_impact_he": "המעבר לגבעות נראה כמו מסך חום ריק עם עיגולים. אין תחושה שעומדים על גבעה ורואים את הדרך למדבר.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להראות את הגבעות והבמות בעולם עצמו מהמצלמה של המפה, בלי המלבן המכסה.",
+      "retest_he": "צילום של שלב הדרכיות במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלל 69: לפי הקוד מנוף האולם עדיין עומד בעזרה בשלב ב",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:63, :65 (הערות על 'the Ulam's crane' שעומד מערבית למזבח ובזרועו חוצה חצי מסך)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (עמודי עץ גבוהים לפני האולם, ערימת אבנים ועצים על המשטח)" },
+        { "type": "guess", "ref": "זיהוי העמודים כתורן המנוף לא אומת בקוד העולם" }
+      ],
+      "child_impact_he": "ביום הכיפורים, אחרי שהמקדש נגמר, עדיין רואים ציוד בנייה בעזרה. זה שובר את התחושה שהבית גמור.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/stages.js:4747-4750 (craneHide / craneRelease), src/stages.js:8945 (craneOff)",
+      "fix_he": "בכניסה לשלב ב (ובסוף כל משימת בנייה) להוריד את כל המנופים, הפיגומים והערימות; לבדוק מה העמודים בצילום.",
+      "retest_he": "צילום מבט על של העזרה בשלב ב: אין מנוף, פיגום או ערימת חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודת הלחיצה על הגבעה לא על הגבעה המצוירת",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:319 (פגיעה ב-y=0.42H, רדיוס 50) מול :351 (ציור ב-y+30, רדיוס 20-36)" }
+      ],
+      "child_impact_he": "לחיצה על החלק התחתון של גבעה קטנה לא נקלטת, ונראה שהמשחק לא מגיב.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבדוק את הפגיעה באותו מרכז וברדיוס של הגבעה המצוירת (עם תוספת).",
+      "retest_he": "לחיצה על כל נקודה בגבעה המצוירת נקלטת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע: יציאה או רענון מחזירים להשתחוויה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:38 (midSave רק ב-snapAt) + src/game/h164/act-moadim.js:311-318 (אין snapAt)" }
+      ],
+      "child_impact_he": "מי שיצא באמצע התהלוכה מתחיל שוב מההמון. המשחקון קצר, אז זה מעצבן ולא יותר.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "להוסיף snapAt במעברי השלבים (bama, midbar, lavan).",
+      "retest_he": "רענון בשלב הלשון חוזר לשלב הלשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב בזמן האקט",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=1439, triangles=2180706 (ב-ready: 261 קריאות)" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=762, triangles=1132664, pixelRatio=2" }
+      ],
+      "child_impact_he": "לא ידוע: בטלפון אנדרואיד חלש זה עלול לגמגם. האקט עצמו כמעט לא מוסיף גאומטריה, העומס מהעולם.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:446 (workRes מעלה רזולוציה באקט)",
+      "fix_he": "למדוד במכשיר אמיתי; אם יש בעיה, לאחד גאומטריה של העולם ולהוריד צללים באקט.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני במהלך האקט.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל יציב ושמור: כל פעולה בודקת את השלב, אין שגיאות קונסול בשני הפרופילים, והאקט מסתיים עד הסוף (measure:profiles.pc.play.actEnd.fin=true).",
+    "worst": "אין שום דבר לשלוט בו באמת: תזמון ההשתחוויה מתעלם, הכול הקשה או החזקה, ובכל זאת שלושה כוכבים ו-200 בונוס בכל פעם, על המחשב בלי מקלדת ועם כפתור ימני שעושה פעולה.",
+    "prototype": "כל המשחקון הוא אימוג'י דו-ממדיים מודבקים מעל העולם (המון, ילד, גבעות, בתים), ושלב הדרכיות הוא מלבן חול עם עיגולים.",
+    "needs_live": [
+      "האם ילד מבין שצריך לגרור למטה בעכבר כדי להשתחוות",
+      "שליטה בתוך האקט: גלגלת למבט על, כפתור ימני, Esc וחזרה לעבודה (הרובוט בדק רק במצב הליכה)",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "מצבי קצה: רענון, הקשות מהירות, כניסה חוזרת (דולגו)",
+      "FPS במכשיר אמיתי עם 1439 קריאות ציור",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בשלב הלשון הילד יכול לבחור לעמוד ליד האולם (🏛). ישראל אינם נכנסים לבין האולם ולמזבח.",
+      "rule_or_source": "משנה כלים א, ח-ט: 'בין האולם ולמזבח מקודש ממנו, שאין בעלי מומין ופרועי ראש נכנסין לשם'; עזרת ישראל מקודשת פחות מעזרת כהנים",
+      "verified": false
+    },
+    {
+      "claim_he": "בתהלוכה ללוות את הכהן הגדול לביתו יש לפידים (אבוקה). במשנה כתוב רק שכל העם מלווים אותו.",
+      "rule_or_source": "משנה יומא ז, ד: 'ויום טוב היה עושה לאוהביו בשעה שיצא בשלום מן הקודש'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון חוויה בלי ניקוד, שבנוי כולו מאימוג'י דו-ממדיים מעל העולם. אין בו מיומנות אמיתית, ובכל זאת הוא נותן שלושה כוכבים, בונוס וקידום רמה בכל כניסה. במחשב אין מקלדת, אין זום בגלגלת בדרך לתחנה, והכפתור הימני מבצע פעולה; לפי הקוד מנוף האולם עדיין עומד בעזרה."
+}

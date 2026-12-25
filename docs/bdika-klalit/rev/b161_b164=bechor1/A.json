@@ -1,0 +1,245 @@
+{
+  "row": "b161:b164=bechor1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "itemType_note_he": "תחנת משמרת מסוג כרטיס: בפועל חידון של שלוש בחירות בכפתורים (מה הובא, איפה נותנים, מי אוכל).",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:147 | code:src/game/h161/act-cards5.js:155 | code:src/game/h161/act-cards5.js:157 | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22-23 (רדיוס 44, אזור פגיעה 54) | still:phone/16-end-budget.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h161/act-cards5.js:138-142 (אין גרירה, רק הקשות)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[0].st.act=null (הצביטה נבדקה רק בהליכה, לא בתוך הכרטיס)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:138-142 (הכול בלחיצה, אין מצב החזקה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71 (כפתורים בפינות התחתונות) | still:phone/05-play-early.jpg; ברמות 2–3 הקשה על צד המזבח במרכז המסך: guess" },
+        { "test_he": "HUD לא מכסה את העבודה ואין חפיפות", "result": "fail", "evidence": "still:phone/06-hit.jpg (פס החוק על גלולת 'השלב הבא' ועל +40; פס הרמז מסתיר 'צפון'; הודעה קופצת על המזבח; האימוג'י מכסה 'יסוד')" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/06-hit.jpg (שלוש שורות טקסט בבת אחת: חוק בלשון משנה 6 מילים, רמז, והודעה קופצת)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין A.hand) | still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:143 (ההסבר מגיע רק אחרי טעות; אין הדגמה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (הכפתור הפעיל פועם) | still:phone/06-hit.jpg (כפתור אחד בלבד)" },
+        { "test_he": "מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:126 (פס 'אדום' של מעשר מצויר בצבע שמנת) | code:src/game/h161/act-cards5.js:143 (ההסבר מזכיר חבל וכהן שלא מצוירים)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:143 (טעות בזיהוי ובאכילה: רק משפט קופץ שדוהה; פינת הקרן: הבהוב אדום ודם, טוב יותר) | code:src/game/h139/act3d.js:151 (1.4 שניות)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:109 | code:src/game/h161/m-cards5.js:116 | code:src/game/h161/m-cards5.js:122 (נשארים באותו שלב)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (40/20/10, אין הורדה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:123-125 (אכילה נכונה → בהמה הבאה או סיום); measure:profiles.phone.play.timedOut=true הוא תקציב הרובוט, לא תקיעה" },
+        { "test_he": "רגע הכישלון צולם", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget'; אין צילום של טעות" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl) | still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד; מידע חיוני 16px", "result": "fail", "evidence": "code:src/game/h139/act3d.js:146 (תווית כפתור 'בכור'/'מעשר' 13px) | code:src/game/h161/act-cards5.js:151 ('יסוד','צפון' 12px) | measure:profiles.phone.hud.smallEssentialText (תוויות HUD 10.5px)" },
+        { "test_he": "ניגודיות וקריאות", "result": "fail", "evidence": "still:phone/06-hit.jpg (טקסטים חופפים: החוק על הגלולה, 'יסוד' מתחת לדמות) | still:pc/08-hit.jpg" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:126 (סימן המעשר הוא 'פס אדום' בלבד, ובפועל לא אדום)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:152 (הבהוב יחיד 0.8 שנ') | code:src/game/h160/kit160.js:22 (פעימה איטית)" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "still:phone/05-play-early.jpg | still:phone/16-end-budget.jpg" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:133 ('מתן אחת, ובלבד שיתן כנגד היסוד' בלשון משנה, בראש המסך כל הזמן)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:126-127 (בכור=🐂, מעשר=🔟, מום=✚, יסוד=פס חום 14px) | still:phone/06-hit.jpg" },
+        { "test_he": "העולם תואם את מה שנשאל", "result": "fail", "evidence": "still:phone/05-play-early.jpg (בכרטיס שור, בעולם איל) | code:src/game/h161/act-cards5.js:137 (אותה בהמה לכל המקרים)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:130-159" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הסימן של מעשר ('פס אדום') לא מצויר באדום, וההסבר אחרי טעות מדבר על חבל וכהן שלא רואים",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:126 (maaser: '🐑 ▬' נכתב ב-A.text בצבע ברירת המחדל #FFF6E0)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:121 (צבע ברירת מחדל שמנת)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:143 ('פס אדום = מעשר. ישראל מוסר חבל לכהן = בכור')" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (סמל הבכור: חקלאי + שור, אין חבל ואין כהן)" }
+      ],
+      "child_impact_he": "הילד טועה, קורא 'פס אדום = מעשר', מסתכל ולא רואה שום פס אדום. ההסבר לא מסביר מה קרה, והוא ממשיך לנחש.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לצייר בעולם ובכרטיס בהמה עם פס אדום אמיתי למעשר, ובכור עם ישראלי שמוסר חבל לכהן. ההסבר אחרי טעות צריך להצביע על הסימן עצמו (חץ או הבהוב).",
+      "retest_he": "רמה 1 בביקור אי־זוגי (מעשר) בטלפון: לצלם את הכרטיס ואת הטעות, ולוודא שהפס אדום ונראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל המשחק בכפתורים בפינות, לא נוגעים במזבח או בבהמה",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:147,155,157" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:70-71" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "זה מרגיש כמו מבחן בכפתורים, לא כמו עבודה של כהן. אין מחווה של נתינה, רק לחיצה על טיפת דם בפינה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:22 (bigBtn) ; src/game/h139/act3d.js:70",
+      "fix_he": "לגעת בבהמה כדי לזהות אותה, לגרור את הכהן לצד המזבח, ולמשוך את האצבע למטה אל היסוד כדי לתת.",
+      "retest_he": "בטלפון: כל שלב נעשה במגע על חפץ בעולם, בלי כפתור פינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שכבות טקסט חופפות בראש המסך ועל המזבח",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg (פס החוק מעל גלולת 'השלב הבא' ו-+40; 'צפון' מוסתר תחת פס הרמז; ההודעה הקופצת על ראש המזבח; 🧍 מכסה את 'יסוד')" },
+        { "type": "still", "ref": "pc/08-hit.jpg (אותה חפיפה במחשב)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:20 (law ב-y=46)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (hint ב-y=96)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:15,151 (pop ב-y=164, 'צפון' ב-b.y-34=106)" }
+      ],
+      "child_impact_he": "בטלפון יש בלגן של טקסטים אחד על השני. המילה 'צפון', היחידה שמכוונת את המפה, לא נראית.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20 ; src/game/h139/act3d.js:177",
+      "fix_he": "להסתיר את גלולת 'השלב הבא' בזמן כרטיס, למקם את החוק, הרמז וההודעות במסלולים שלא חופפים, ולהזיז את המזבח מתחת להם.",
+      "retest_he": "צילום 800×360 ו-640×360 בשלב הדם: אין שני טקסטים חופפים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה ואין יד־רמז; פותחים במשפט משנה ושאלה בלי ללמד",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:38 (רמז טקסט בלבד)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:133 (החוק)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות ילד בן 9 רואה 'מתן אחת, ובלבד שיתן כנגד היסוד' ו'מה הובא?', ושני כפתורים. הוא לא יודע מה זה בכור או מעשר, ולכן מנחש.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "הדגמה קצרה בפעם הראשונה: הבהמה עם הפס האדום נכנסת, יד מצביעה על הפס ועל כפתור 'מעשר'. החוק בשפה פשוטה ('נותנים פעם אחת, למטה, מעל המדרגה').",
+      "retest_he": "ילד בלי הסבר: הצלחה בזיהוי עד הניסיון השני (בדיקה חיה).",
+      "needs_live": true
+    },
+    {
+      "title_he": "העולם לא תואם לשאלה: איל בעולם, שור בכרטיס; המזבח הוא ריבוע אפור מצויר",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-hit.jpg (ריבוע שקוף מעל קיר; אין מזבח תלת־ממדי בפריים)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:137 (בהמה אחת לכל המקרים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:161-162 (המצלמה נבחרת פעם אחת; cam.yesod לא מופעל)" },
+        { "type": "measure", "ref": "profiles.pc.stills[08-hit].cam.pos=[8,20,8] (מצלמת השער גם בשלב הדם)" }
+      ],
+      "child_impact_he": "שואלים 'מה הובא?' ומראים שור, אבל ליד הילד עומד איל. בשלב הדם הוא לא רואה מזבח ולא יסוד, רק ריבוע אפור עם פסים דקים.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": "src/game/h139/act3d.js:161",
+      "fix_he": "בהמה בעולם לפי המקרה (פר בכור, טלה עם פס אדום, בעל מום), ומעבר מצלמה ליסוד האמיתי בשלב הדם.",
+      "retest_he": "צילום בכל שלב: הבהמה בעולם זהה לכרטיס, והמזבח והיסוד בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בזיהוי או באכילה: רק משפט ארוך שדוהה תוך 1.4 שניות",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:143 (look, notHim)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (pop נעלם אחרי 1.4 שנ' ועולה 56px אל פס הרמז)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא מספיק לקרוא 12 מילים. שום דבר בעולם לא משתנה, אז הוא לא יודע מה היה לא נכון.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "בטעות: הסימן בבהמה מהבהב, והתשובה הנכונה מסומנת עד הלחיצה הבאה. הודעה קצרה שנשארת עד הפעולה הבאה.",
+      "retest_he": "צילום טעות בכל אחד משלושת השלבים: רואים בעולם מה לא נכון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מידע חיוני בגופן קטן מ-16px בנייד",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:146 (תווית כפתור 13px)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:151 ('יסוד','צפון' 12px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (תוויות HUD 10.5px)" }
+      ],
+      "child_impact_he": "המילים 'בכור', 'מעשר' ו'יסוד', שעליהן כל המשחק, קטנות וקשות לקריאה בטלפון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:146",
+      "fix_he": "תוויות כפתורים ושמות חלקי המזבח 16px לפחות.",
+      "retest_he": "מדידת גופנים ב-800×360 בכל שלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על צד מזרח לא עושה כלום; ברמות 2–3 הרמז מגלה את התשובה לפני הניסיון",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:140 (s !== 'e': הקשה שקטה)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:144 ('כאן אין יסוד: הקישו על צד אחר' כבר בתחילת השלב)" }
+      ],
+      "child_impact_he": "ילד שמקיש על צד מזרח לא מקבל תגובה וחושב שהמשחק תקוע. וכשהרמז אומר מראש 'כאן אין יסוד', רגע הטעות והלמידה לא קורה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לכל הקשה על המזבח תגובה (הכהן הולך, או הסבר קצר). הרמז על הקרן מופיע רק אחרי טעות.",
+      "retest_he": "רמה 2 בטלפון: הקשה על מזרח ונתינה בקרן; צילום של שתיהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סמלים לא מוסברים: ✚ למום, 🔟 למעשר, 👨‍🦲 לכהנים",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:126 (mum: '🐂 ✚')" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:157 (👨‍🦲 הכהנים)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "✚ נראה כמו עזרה ראשונה ולא כמו מום. איש קירח לא נראה כמו כהן, וזה מתנגש בכהן של המשחק.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות את המום על הבהמה עצמה, ולהשתמש בדמות הכהן של המשחק בכפתור.",
+      "retest_he": "רמה 3 בטלפון: צילום כרטיס בעל מום ושלב האכילה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכפתורים גדולים (88px) בפינות שבהישג האגודלים, וטעות אף פעם לא תוקעת: נשארים באותו שלב ומנסים שוב, בלי ניקוד שלילי.",
+    "worst": "השאלה הראשונה ('מה הובא?') לא ניתנת לפתרון בלי ידע מוקדם. הסימן שמסביר אותה (פס אדום) לא מצויר באדום, וההסבר נעלם תוך 1.4 שניות.",
+    "prototype": "כל המשחק הוא שכבת ציור דו־ממדית מעל העולם: ריבוע אפור במקום מזבח, אימוג'י 🧍 במקום כהן, ואיל שלא קשור לשאלה. המצלמה לא עוברת ליסוד.",
+    "needs_live": [
+      "האם ילד בן 9–10 מבין את סמלי הבכור והמעשר בלי הסבר",
+      "האם ההודעה הקופצת אחרי טעות נקראת בזמן",
+      "צביטה וגרירה ביד ימין בתוך הכרטיס (נבדקו רק בהליכה)",
+      "נוחות אגודל בהקשה על צדי המזבח במרכז המסך ברמות 2–3",
+      "רמות 2 ו-3 ורוחב 640 לא צולמו (תקציב זמן)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מקבל נתינה בכל צד דרום כ'כנגד היסוד', והציור מראה יסוד לאורך 70% מהדרום. לפי המשנה היסוד אוכל בדרום רק אמה אחת מצד מערב, כך שרוב צד הדרום אינו כנגד היסוד. צד מזרח מתעלם לגמרי, אף שיש בו אמה של יסוד בצפון־מזרח.",
+      "rule_or_source": "מדות ג, א: \"והיסוד מהלך על פני כל הצפון ועל פני כל המערב, ואוכל בדרום אמה אחת ובמזרח אמה אחת\" (ציטוט מהזיכרון, לא נבדק מול המקור); code:src/game/h161/act-cards5.js:129,150,153",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידון של שלוש בחירות בכפתורי פינה, מעל ציור דו־ממדי שמכסה את העולם. ילד בן 9 בטלפון לא יכול לדעת מה בכור ומה מעשר: הסימן 'פס אדום' לא מצויר באדום, אין הדגמה, וההסבר אחרי טעות נעלם תוך שנייה וחצי. בנוסף, הטקסטים בראש המסך חופפים, והבהמה בעולם לא תואמת לכרטיס."
+}

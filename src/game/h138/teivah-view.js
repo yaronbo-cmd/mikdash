@@ -4,6 +4,7 @@
  * information). Bottom left: the pole (drag up = pressed to the wall, it stays; down = off; at the corner, drag sideways = turn the
  * box). Level 3: the shutter's tab on the opening's left edge (drag right = shut, left = open). The rope along the top: hold 1 s =
  * rise early. The model: teivah-model.js. Used by the game's act (teivah.js) and by the lab's prototype. */
+import { OR } from '../olam/tnu-or.js'; import { timber, lashing } from '../olam/tnu-pic.js';
 import * as T from './teivah-model.js';
 
 const MUL = [1, 1, 2, 4];
@@ -85,7 +86,7 @@ export function teivahView(SC, lv, opt = {}) {
   function drawHandle() {
     // the handle: a wooden bar; along it the ENGRAVED straight line, and the tool's light body beside it, bending over a lip
     const { x0, x1, y } = HANDLE, L = x1 - x0;
-    g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 - 10, y - 20, L + 20, 40, 14); g.fill(); g.stroke();
+    if (OR) timber(g, x0 - 10, y, x1 + 10, y, 40, { r: 12, hi: '#8A6238', mid: '#6B4A2A', lo: '#5A3C20', dk: '#2E1C0C' }); else { g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 - 10, y - 20, L + 20, 40, 14); g.fill(); g.stroke(); }
     const sep = (S.bend / T.TV.BEND) * 24 * (lv === 1 ? 1.6 : lv === 2 ? 1.25 : 1);   // dp between the arc and the line (≤ 24 at 12°; review 29.11: generous at level 1, finer after, never gone)
     const snapped = S.bend < T.TV.SNAP * 0.5;
     // the body (light wood), an arc
@@ -101,8 +102,12 @@ export function teivahView(SC, lv, opt = {}) {
   function drawPole() {
     // the pole: from the box's left side to the wall; pressed = its pad flat on the wall
     const p = S.pole, ex = 214, ey = p ? 228 : 262;
+    if (OR) {   // (a round pole with its grain, a cloth pad lashed on its end: it was one flat stroke)
+      const a = Math.atan2(ey - 342, ex - 40); g.fillStyle = p ? '#D9C7A2' : '#B9A680'; g.strokeStyle = '#5A4A2E'; g.lineWidth = 1; g.save(); g.translate(ex + 5, ey - 3); g.rotate(a); g.beginPath(); g.roundRect(-7, -11, p ? 9 : 14, 22, 5); g.fill(); g.stroke(); g.strokeStyle = 'rgba(90,70,40,.4)'; for (const y of [-6, -1, 4]) { g.beginPath(); g.moveTo(-5, y); g.lineTo(p ? 1 : 6, y + 1.5); g.stroke(); } g.restore();
+      timber(g, 40, 342, ex, ey, 14); lashing(g, ex - 9 * Math.cos(a), ey - 9 * Math.sin(a), a, 15, 5);
+    } else {
     g.strokeStyle = '#8A6A44'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(40, 342); g.lineTo(ex, ey); g.stroke(); g.lineCap = 'butt';
-    g.fillStyle = p ? '#C9A46A' : '#6B5234'; g.beginPath(); g.ellipse(ex + 4, ey - 4, 12, p ? 5 : 8, -0.6, 0, 7); g.fill();
+    g.fillStyle = p ? '#C9A46A' : '#6B5234'; g.beginPath(); g.ellipse(ex + 4, ey - 4, 12, p ? 5 : 8, -0.6, 0, 7); g.fill(); }
     if (S.st.corner) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(30, 352, 160, 4); g.fillStyle = '#9EE8FF'; g.fillRect(30 + 160 * (S.turn / T.TV.TURN) - 4, 348, 8, 12); }
     const f = [...F.values()].find((o) => o.role === 'pole' || o.role === 'shutter'); if (f) { g.strokeStyle = '#7FD8FF'; g.lineWidth = 3; g.beginPath(); g.arc(f.x, f.y, 26, 0, 7); g.stroke(); }
     if (lv === 3) { const x = SHUT.x + shutV * O.r * 2; g.fillStyle = '#7A5634'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 2; g.beginPath(); g.roundRect(x - 12, SHUT.y - 26, 24, 52, 8); g.fill(); g.stroke(); }

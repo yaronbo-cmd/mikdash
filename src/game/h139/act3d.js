@@ -11,12 +11,21 @@
  *    word and no points, medium −20, severe −40 (X.loss: never under zero). The stars, and the full-screen perfect, are the director's.
  *  · no timer: nothing fails from waiting.
  */
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
+import { crewOf, crew7 } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
+import { thing } from '../olam/tnu-pic.js';
+import { people, pending, mixed } from '../dmuyot/tmuna.js'; import { CAST_B } from '../world/people.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-9 ──
+import { works } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { house } from '../olam/tnu-beit.js';   // ── tzevet-5 ──
+import { feet, face } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (?kelim=0 = as before)
 /** the ground as it is SHOWN: the world's floor (X.ground) and the Mount's hill mesh, whichever is higher. (Beyond the old platform's
  *  bounds X.ground answers the valley's terrain, while the hill's own mesh still shows up to ~2.2 amot above it at the SW corner:
  *  stones set on X.ground there sank into the hill.) */
+let OFF10 = null;   // ── tzevet-10 ──
 export function shownGround(X, x, z) {
   let y = 0; try { y = X.ground(x, z); } catch (e) { y = 0; }
-  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
+  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt && !(KELIM && ((h.mesh && !h.mesh.visible) || (X.stages._dbg.ST && X.stages._dbg.ST.har && X.stages._dbg.ST.har.status === 'done')))) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
   return y;
 }
 export const DP = { slider: 160, target: 64, snap: 48, lift: 72, gap: 12 };
@@ -118,7 +127,9 @@ export function act3d(m, X, def) {
   // ── the drawing kit (dp) ──
   const g0 = () => A.g;
   A.font = (px, w = 800) => `${w} ${px}px Heebo, system-ui, sans-serif`;
-  A.text = (s, x, y, o = {}) => { const g = g0(); g.save(); g.font = A.font(o.px || 16, o.w || 800); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; if (o.stroke !== false) { g.lineWidth = 4; g.strokeStyle = o.sc || 'rgba(20,12,4,.75)'; g.strokeText(s, x, y); } g.fillStyle = o.c || '#FFF6E0'; g.fillText(s, x, y); g.restore(); };
+  A.text = (s, x, y, o = {}) => { if (TNUOT && typeof s === 'string' && s.length < 6 && thing(A, s, x, y, o.px || 16, o.c)) return;   /* ── tzevet-10 ── (what is held is the thing itself) */
+    if (!o.raw && people(A, s, x, y, o.px || 16, (t, tx, ty) => A.text(t, tx, ty, { ...o, raw: true }))) return; if (!o.raw && mixed(A, s, x, y, o.px || 16, o, (t, tx, ty) => A.text(t, tx, ty, { ...o, align: 'center', raw: true }))) return; const g = g0();   /* ── tzevet-9 ── (a person is a person, not a face emoji) */
+    g.save(); g.font = A.font(o.px || 16, o.w || 800); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; if (o.stroke !== false) { g.lineWidth = 4; g.strokeStyle = o.sc || 'rgba(20,12,4,.75)'; g.strokeText(s, x, y); } g.fillStyle = o.c || '#FFF6E0'; g.fillText(s, x, y); g.restore(); };
   A.disc = (x, y, r, fill, line, lw = 3) => { const g = g0(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } };
   A.rr = (x, y, w, h, r, fill, line, lw = 2) => { const g = g0(); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.lineWidth = lw; g.strokeStyle = line; g.stroke(); } };
   A.seg = (a, b, c, w = 3, dash = null) => { const g = g0(); g.save(); g.beginPath(); if (dash) g.setLineDash(dash); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.stroke(); g.restore(); };
@@ -147,9 +158,10 @@ export function act3d(m, X, def) {
     if (o.badge != null) { A.disc(x + r * 0.72, y - r * 0.72, 12, '#C08A1A', '#FFF', 2); A.text(String(o.badge), x + r * 0.72, y - r * 0.72 + 1, { px: 13, stroke: false }); }
   };
   A.hand = (x, y) => { const k = Math.sin(A.t * 5) * 8; A.text('👆', x, y + 26 + k, { px: 34, stroke: false }); };
-  A.pop = (x, y, s, c = '#FFE9A0') => A.pops.push({ x, y, s, c, t: 0 });
-  function popsDraw(dt) { for (let i = A.pops.length - 1; i >= 0; i--) { const p = A.pops[i]; p.t += dt; if (p.t > 1.4) { A.pops.splice(i, 1); continue; } const g = g0(); g.save(); g.globalAlpha = Math.max(0, 1 - p.t / 1.4); A.text(p.s, p.x, p.y - p.t * 40, { px: 20, c: p.c }); g.restore(); } }
+  A.pop = (x, y, s, c = '#FFE9A0') => { if (TNUOT) for (let i = 0; i < 4 && A.pops.some((p) => p.t < 1 && Math.abs(p.x - x) < 260 && Math.abs(p.y - y) < 26); i++) y += 30; A.pops.push({ x, y, s, c, t: 0 }); };   // ── tzevet-9 ── (two lines were written one over the other)
+  function popsDraw(dt) { for (let i = A.pops.length - 1; i >= 0; i--) { const p = A.pops[i]; p.t += dt; if (p.t > 1.4) { A.pops.splice(i, 1); continue; } const g = g0(); g.save(); g.globalAlpha = Math.max(0, 1 - p.t / 1.4); A.text(p.s, p.x, Math.max(p.y - p.t * 40, Math.min(p.y, 158)), { px: 20, c: p.c }); g.restore(); } }
   // ── the act ──
+  let hs = null;   // ── tzevet-5 ── (tnu-beit.js)
   function begin() {
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h139-act';
     cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:55;display:block;background:transparent;touch-action:none;pointer-events:auto';
@@ -157,18 +169,28 @@ export function act3d(m, X, def) {
     cv.addEventListener('pointerdown', dn); cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('contextmenu', (e) => e.preventDefault());
     try { X.props.root.add(A.G); } catch (e) { X.scene.add(A.G); }
+    A.kind7 = m.k;   // ── tzevet-7 ──
+    try { hs = house(X, m.k); if (hs) hs.begin(); } catch (e) { hs = null; }   // ── tzevet-5 ── (the House's own vessels answer)
     try { def.build && def.build(A); } catch (e) { console.error('[h139] build', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); }
+    A.kohen8 = !!def.kohen;
+    try { crewOf(A, m); } catch (e) { console.warn('[crew7]', m.id, e && e.message); }   // ── tzevet-6 ── (somebody is at every work)
+    try { face(A, def.at ? def.at(A) : null); feet(A); } catch (e) { /* */ }   // ── tzevet-5 ── (Phase B's men on their floor, turned to their work)
     const c = def.cam ? def.cam(A) : null;
-    if (c) { try { X.shot(c.eye, c.aim, 1.0); } catch (e) { /* */ } }
-    try { X.kohen(false); } catch (e) { /* */ }
+    if (c) { try { X.shot(c.eye, c.aim, c.t || 1.0); } catch (e) { /* */ } }   // ── slice1 ── (c.t: an act's own ease from the walking view) ── /slice1 ──
+    if (!def.kohen) { try { X.kohen(false); } catch (e) { /* */ } }   // ── slice1 ── (def.kohen: the act keeps the player's kohen in its picture, working) ── /slice1 ──
     try { X.polarUp(true); } catch (e) { /* */ }
     A.say('');
   }
   let errT = -9;
   function update(dt) {
     A.t += dt;
-    if (!A.landed && A.t > 1.05) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
+    if (def.tick) { try { def.tick(dt, A); } catch (e) { /* */ } }   // ── slice1 ── (an act's every frame, landed or not: the lens eased with the shot) ── /slice1 ──
+    // ── tzevet-10 ── (while the camera comes in, the act's first picture is drawn out of sight, so that its people are ready when it opens: a pole hung in the air until its men appeared)
+    const pre = OR && !!CAST_B[m.k]; if (pre && !A.landed && def.draw && A.g && A.t - (A.pre10 || -1) > 0.15) { A.pre10 = A.t; const g0 = A.g; if (!OFF10) { const c = document.createElement('canvas'); c.width = c.height = 8; OFF10 = c.getContext('2d'); } A.g = OFF10; OFF10.save(); try { def.draw(OFF10, A); } catch (e) { /* */ } OFF10.restore(); A.g = g0; }
+    if (!A.landed && A.t > 1.05 && (!pre || A.t > 2.8 || !pending())) { A.landed = true; try { def.ready && def.ready(A); } catch (e) { console.error('[h139] ready', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     try { if (A.landed && def.frame) { const k = Math.max(1, Math.min(20, globalThis.__H139_FF | 0)); for (let i = 0; i < k && !A.finished; i++) def.frame(Math.min(0.1, dt), A); } }   /* __H139_FF: the probes' fast-forward (slow headless frames) */ catch (e) { if (A.t - errT > 4) { errT = A.t; console.error('[h139] frame', m.id, e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
+    try { works(A, dt); crew7(A, dt); } catch (e) { /* */ }   // ── tzevet-7 ──
+    try { feet(A); if (hs) hs.frame(A.model); } catch (e) { /* */ }   // ── tzevet-5 ──
     const g = A.g; if (!g) return;
     if (A.el.width !== Math.round(innerWidth * A.dpr)) fit();
     g.setTransform(A.dpr, 0, 0, A.dpr, 0, 0); g.clearRect(0, 0, A.W, A.H);
@@ -179,6 +201,7 @@ export function act3d(m, X, def) {
   }
   function end() {
     A.finished = true;
+    try { if (hs) hs.end(); hs = null; } catch (e) { /* */ }   // ── tzevet-5 ──
     try { def.dispose && def.dispose(A); } catch (e) { /* */ }
     try { A.G.parent && A.G.parent.remove(A.G); A.G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); } catch (e) { /* */ }
     for (const k of Object.keys(A.mats)) { try { A.mats[k].dispose(); } catch (e) { /* */ } }
@@ -186,7 +209,7 @@ export function act3d(m, X, def) {
     try { X.kohen(true); } catch (e) { /* */ }
   }
   return {
-    close: true, kohenWorks: false,
+    close: true, kohenWorks: !!def.kohenWorks,   // ── slice1 ── (def.kohenWorks: his hands do the work: the figures gate moves him whole into the frame) ── /slice1 ──
     begin, update, end,
     down() {}, move() {}, up() {}, cancel() {},
     wants: () => false, holds: () => A.F.size > 0,
@@ -197,6 +220,10 @@ export function act3d(m, X, def) {
 }
 /** a low-poly boulder: an icosahedron pushed in and out by a seed (no randomness at run time beyond the seed) */
 export function boulderGeo(T, r, seed = 1, sy = 0.6) {
+  // ── prusa1 ── (ירון: "הסלע כדור מצולע מכוער") a limestone outcrop: a finer mesh, a smooth bulge (3 octaves of value noise), flat
+  //  bedding ledges across it (the Mount's meleke lies in beds), a flat top and a flat seat, light/dark tones in its vertex colours.
+  //  Same size band as before (0.82–1.12 r), so every act that reads the rock's top is unchanged. ?boulder=old = the old ball. ── /prusa1 ──
+  try { if (new URLSearchParams(location.search).get('boulder') !== 'old') return boulderGeo2(T, r, seed, sy); } catch (e) { /* */ }
   const geo = new T.IcosahedronGeometry(r, 1); const p = geo.attributes.position; let s = seed * 9301 + 49297;
   const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
   const seen = new Map();
@@ -206,4 +233,31 @@ export function boulderGeo(T, r, seed = 1, sy = 0.6) {
     p.setXYZ(i, p.getX(i) * k, Math.max(-r * 0.15, p.getY(i)) * k * sy, p.getZ(i) * k * 1.05);
   }
   geo.computeVertexNormals(); return geo;
+}
+function boulderGeo2(T, r, seed, sy) {
+  const geo = new T.IcosahedronGeometry(r, 4), p = geo.attributes.position, n = p.count, col = new Float32Array(n * 3);
+  const h3 = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + seed * 19.3) * 43758.5453; return v - Math.floor(v); };
+  const sm = (t) => t * t * (3 - 2 * t);
+  const vn = (x, y, z) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = sm(x - xi), yf = sm(y - yi), zf = sm(z - zi); let o = 0;
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) o += h3(xi + a, yi + b, zi + c) * (a ? xf : 1 - xf) * (b ? yf : 1 - yf) * (c ? zf : 1 - zf); return o; };
+  const bed = r * 0.32;
+  for (let i = 0; i < n; i++) {
+    const x = p.getX(i) / r, y = p.getY(i) / r, z = p.getZ(i) / r;
+    const nz = vn(x * 1.6 + 3, y * 1.6, z * 1.6) * 0.6 + vn(x * 3.4, y * 3.4 + 7, z * 3.4) * 0.28 + vn(x * 7, y * 7, z * 7 + 2) * 0.12;
+    const k = 0.82 + nz * 0.3;
+    let X = x * r * k, Y = Math.max(-0.15, y) * r * k * sy, Z = z * r * k * 1.05;
+    // bedding: each bed's outer face pulled in a little near its lower edge (a ledge under every bed)
+    const f = ((Y / bed) % 1 + 1) % 1, inset = f < 0.18 ? 0.93 + 0.07 * (f / 0.18) : 1;
+    X *= inset; Z *= inset;
+    if (Y > r * sy * 0.78) Y = r * sy * 0.78 + (Y - r * sy * 0.78) * 0.25;   // (a flat top: men stand and work on it)
+    p.setXYZ(i, X, Y, Z);
+    const t = 0.86 + vn(x * 5 + 9, y * 9, z * 5) * 0.2 - (f < 0.18 ? 0.08 : 0) - (Y < r * 0.05 ? 0.06 : 0);
+    col[i * 3] = t; col[i * 3 + 1] = t * 0.97; col[i * 3 + 2] = t * 0.9;
+  }
+  geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.computeVertexNormals();
+  // (the icosahedron is unindexed: its normals came out per face, a faceted ball. Averaged over the corners that share a place: smooth)
+  { const N = geo.attributes.normal, acc = new Map(), key = (i) => `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`;
+    for (let i = 0; i < n; i++) { const k = key(i); const a = acc.get(k) || [0, 0, 0]; a[0] += N.getX(i); a[1] += N.getY(i); a[2] += N.getZ(i); acc.set(k, a); }
+    for (let i = 0; i < n; i++) { const a = acc.get(key(i)), l = Math.hypot(a[0], a[1], a[2]) || 1; N.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); } N.needsUpdate = true; }
+  geo.userData.vcol = true; return geo;
 }

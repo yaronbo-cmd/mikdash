@@ -10,6 +10,7 @@ import { ACTS } from './acts.js';
 import { SH8, initWorld, finalWorld, restWorld } from './world.js';
 import { makeLook, ringBoxes, LOOK_RING_K } from '../world/look.js';
 import { BOOK } from '../world/grid.js';
+import { crewsTake, CUT, tnuSkipped } from '../olam/tnu-skip.js';   // ── tnufa 6–8 ── ── /tnufa ──
 
 const S8 = BOOK.s08, CAM = S8.cam;
 // the right thumb's look inside the Azarah's walls (as stage 07's), the House kept out
@@ -35,8 +36,8 @@ export function makePack08(env = {}) {
   const P = {
     time: env,
     id: 'yesod', key: 'h131', name: 'יסוד המזבח', PLAN, ACTS, icon: '🔥',
-    create: (save) => createH131(save),
-    count: (M) => M.count(),
+    create: (save) => crewsTake(createH131(save), CUT.h131),   // ── tnufa 6–8 ── (frame2/3 to the carpenters) ── /tnufa ──
+    count: (M) => { const k = tnuSkipped(M, PLAN); return [M.nDone() - k, PLAN.length - k]; },
     freeFilms: true,
     // ── b131 ── a link for every work (h109/director.js workFlag): the page opens at the work; what it needs from earlier works seeded —
     // the pour after the pit and the frame (done as the kind's page does them: the world draws them from the save), the finale after a

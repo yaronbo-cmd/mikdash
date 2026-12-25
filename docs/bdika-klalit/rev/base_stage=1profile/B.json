@@ -1,0 +1,201 @@
+{
+  "row": "base:stage=1profile",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (חזור, שורות השיאים)", "result": "fail", "evidence": "code:src/game/base141/ui.js:226 | measure:profiles.pc.eventLog.inputs[0].takenByGame=false (רק צליל tap)" },
+        { "test_he": "גלגלת: במסך DOM היא צריכה לגלול את הרשימה ולא להזיז מצלמה נסתרת", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 (capture + preventDefault כשמשחקון רץ מתחת) | measure:profiles.pc.controls.stateAfter=act|bkia1" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "unknown", "evidence": "code:src/game/h109/director.js:338 (חוסם רק במשחקון או בהליכה עם מבט; base141 בלי טיפול) | guess" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false | code:src/game/base141 (אין keydown)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורות ברוחב 1572px, הכוכבים בקצה השני מהשם) | measure:profiles.pc.play.screen.open.buttons (1572x56)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון", "result": "pass", "evidence": "still:pc/02-ready.jpg | still:phone/02-ready.jpg | measure:profiles.pc.play.screen.open.clippedText=[]" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך בסיס DOM בלי מצלמת עולם. יש רק תצוגת כהן קטנה עם סיבוב בגרירה (look3d.js:164-167). הבדיקות מראות שהמצלמה לא זזה, וזה נכון למסך כזה.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (מסך DOM, צפוי)" }
+      ]
+    },
+    "10": {
+      "score": null,
+      "na_reason_he": "אין מכניקת משחק במסך הפרופיל: אין התנגשויות, משקל או מיומנות. ניסיונות עקיפה נבדקו תחת ממד 16.",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי מיומנות", "result": "na", "evidence": "code:src/game/base141/ui.js:212-230 (אין פרס במסך)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "na", "evidence": "מסך בסיס, שכבת DOM מעל העולם (ui.js:154)" },
+        { "test_he": "מה שנבנה נשאר ונראה אחרי טעינה", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "המסך לא בונה כלום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/base141/ui.js:185 (closeHome שומר) | code:src/game/base141/ui.js:204 (back לא משנה נתונים)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/base141/ui.js:212-230 (הפרופיל לא נותן פרס)" },
+        { "test_he": "המידע תואם את מצב העולם, בלי מעבר קופץ", "result": "fail", "evidence": "still:pc/06-after-keys.jpg (מבקעים את הסלע: 'עוד לא נפתח' כשהמשחקון bkia1 כבר רץ) | measure:profiles.pc.controls.stateAfter=act|bkia1 | still:pc/01-open.jpg (סרט הפתיחה ואז המסך קופץ אחרי 1.5 שניות, index.js:113)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]" },
+        { "test_he": "המסך לא משאיר את העולם לרוץ ולשנות מצב מתחתיו", "result": "fail", "evidence": "measure:profiles.pc.controls.stateBefore=film|null|null stateAfter=act|bkia1|bkia1 stateLost=true | still:pc/06-after-keys.jpg | code:src/main.js:811-840 (הלולאה לא נעצרת) | code:src/game/h109/director.js (אין בדיקת isHomeOpen)" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:v2.errors (מצבי הקצה דולגו)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors (מצבי הקצה דולגו)" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "pass", "evidence": "code:src/game/base141/ui.js:226 (beat רק פותח עבודה פתוחה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "העולם ממשיך לרוץ מתחת לפרופיל ומשחקון מתחיל בלי הילד",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.stateBefore=film|null|null, stateAfter=act|bkia1|bkia1, stateLost=true, canvasOverlay=[h139-rope,h139-act]" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "code", "ref": "src/main.js:811-840 (game.frame ו-renderFrame רצים תמיד)" },
+        { "type": "code", "ref": "src/game/base141/css.js:6 (שכבה z-index 80 מעל קנבס המשחקון z 55, act3d.js:155)" }
+      ],
+      "child_impact_he": "הילד מסתכל בפרופיל, ובינתיים סרט הפתיחה נגמר ו'מבקעים את הסלע' מתחיל מאחור בלי שהוא רואה. כשהוא חוזר, הוא נוחת באמצע עבודה שלא בחר. גם לחיצת מקשים על הפרופיל עלולה לדלג על הסרט (film130.js:53).",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/h109/director.js:1003 (beginAct בלי בדיקת BASE.isHomeOpen)",
+      "fix_he": "כשמסך בסיס פתוח: לעצור את הבמאי ואת סרט הפתיחה (או לא להתחיל משחקון), ולעצור את ציור העולם. מקשים לא יעברו לעולם.",
+      "retest_he": "לפתוח #stage=1#profile, לחכות 60 שניות וללחוץ מקשים: המצב נשאר film או walk ואין act.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת על מסך בסיס נבלעת כשמשחקון רץ מאחור",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (wheel ב-capture על window עם preventDefault ו-stopImmediatePropagation, בלי בדיקה של היעד)" },
+        { "type": "code", "ref": "src/game/base141/css.js:81 (.b41-body overflow:auto)" },
+        { "type": "measure", "ref": "profiles.pc.controls.stateAfter=act|bkia1" }
+      ],
+      "child_impact_he": "במחשב נייד עם חלון קטן רשימת השיאים צריכה גלילה. הגלגלת לא גוללת, ובמקום זה מזיזה את המצלמה של משחקון נסתר אל מבט על.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במאזין הגלגלת של הבמאי לדלג על אירוע שיעדו בתוך .b41 (או כל שכבת DOM). עדיף: לא להריץ משחקון כשמסך בסיס פתוח.",
+      "retest_he": "חלון 1280×720, פרופיל פתוח אחרי שמשחקון התחיל: גלגלת גוללת את הרשימה והמצלמה לא זזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שורות השיאים שנראות כמו כפתורים לא עושות כלום",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:226 (map.beat יוצא בשקט אם המשחקון סגור)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0]: לחיצה ב-800,395, takenByGame=false, רק צליל tap" },
+        { "type": "still", "ref": "pc/02-ready.jpg (כל 8 השורות 'עוד לא נפתח')" }
+      ],
+      "child_impact_he": "שחקן חדש לוחץ על שורה ברוחב כל המסך ושומע רק 'טיק'. אין רעידה ואין הסבר איך פותחים אותה. במסך הבית יש לזה תגובה (later: רעידה ו-lockSay, ui.js:168), כאן אין.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בשורה סגורה: רעידה ושורה אחת שאומרת מה פותח אותה, כמו ב-later במסך הבית. או לא לעצב שורה סגורה ככפתור.",
+      "retest_he": "לחיצה על שורה סגורה בפרופיל: יש תגובה נראית תוך 100ms עם הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המידע בפרופיל לא מתעדכן ולא תואם את העולם",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/06-after-keys.jpg ('מבקעים את הסלע: עוד לא נפתח')" },
+        { "type": "measure", "ref": "profiles.pc.controls.stateAfter=act|bkia1|bkia1" },
+        { "type": "code", "ref": "src/game/base141/ui.js:212-214 (התמונה נבנית פעם אחת בפתיחה)" }
+      ],
+      "child_impact_he": "הפרופיל אומר שמשחקון סגור, אבל אותו משחקון כבר פתוח ורץ. ילד בן 12 ישים לב שהמסך לא אומר אמת.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": "src/game/base141/index.js:49-52 (openK מ-openList ברגע הפתיחה)",
+      "fix_he": "לרענן את השורות כשהמצב משתנה, או לא לתת לעולם להתקדם כשהמסך פתוח.",
+      "retest_he": "פרופיל פתוח בזמן שעבודה נפתחת: השורה מתעדכנת ל'שבור את השיא'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "Esc לא סוגר את הפרופיל, ואין מקלדת במסכי הבסיס",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[group=escape].reacted=false" },
+        { "type": "code", "ref": "src/game/base141/ui.js:40-45 (רק pointer ו-click; אין keydown בתיקייה)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לצאת וכלום לא קורה. חייב לחפש את החץ הקטן בפינה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:197 (screen)",
+      "fix_he": "Esc או Backspace מפעילים back במסך הפתוח; Esc במסך הבית סוגר אותו.",
+      "retest_he": "פרופיל פתוח, Esc: חוזרים למסך הבית; Esc שוב: חוזרים לעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הפרופיל נראה כמו אפליקציית טלפון מתוחה",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.open.buttons: שורות 1572x56" }
+      ],
+      "child_impact_he": "ב-1600 פיקסלים השם בקצה הימני והכוכבים בקצה השמאלי, ובאמצע כחול ריק. נראה כמו טופס, לא כמו מסך משחק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:81",
+      "fix_he": "במסך רחב: רוחב מרבי לתוכן או רשת של כרטיסים בשני טורים, עם הכוהן הגדול בצד.",
+      "retest_he": "צילום ב-1600×900 וב-1920×1080: אין שורה רחבה מ-900px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם המלא וגם תצוגת הבית ממשיכים להצטייר מתחת למסך אטום",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=234, triangles=2089348; profiles.phone.load[ready]: calls=103, triangles=1005462" },
+        { "type": "code", "ref": "src/main.js:811-840 (renderFrame בכל פריים)" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:126,156 (עוד WebGLRenderer לבית ועוד אחד לפרופיל; הבית מצייר כי הקנבס שלו עדיין מחובר מתחת למסך)" }
+      ],
+      "child_impact_he": "בטלפון חלש: הסוללה מתחממת והתצוגה של הכוהן עלולה לגמגם בזמן שהילד רק מסתכל ברשימה. צריך בדיקה במכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:812",
+      "fix_he": "כשמסך בסיס אטום פתוח (body.b41-open): לדלג על renderFrame של העולם ועל הציור של קנבס הבית שמוסתר.",
+      "retest_he": "renderer.info עם הפרופיל פתוח: אפס קריאות ציור לעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קליק ימני על הפרופיל עלול לפתוח את תפריט הדפדפן",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338 (preventDefault רק במשחקון או במבט בהליכה)" },
+        { "type": "guess", "ref": "בצילום אין תפריט דפדפן; לא ניתן לראות זאת בלכידה" }
+      ],
+      "child_impact_he": "קליק ימני בזמן סרט הפתיחה פותח תפריט 'שמור בשם / בדוק', שובר את תחושת המשחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "לחסום contextmenu בכל שכבת .b41.",
+      "retest_he": "קליק ימני על הפרופיל בדפדפן אמיתי: אין תפריט.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המסך יציב: אין שגיאות קונסול, הכול נכנס ב-1600×900 בלי טקסט חתוך, והכוהן המונפש באמת (Cheer) נראה טוב.",
+    "worst": "המסך הוא רק שכבה מעל עולם שממשיך לרוץ: משחקון מתחיל מאחור, הגלגלת נבלעת, והמידע במסך לא תואם את מה שקרה.",
+    "prototype": "במחשב: שורות ענק מתוחות, שורות סגורות שלא מגיבות, ואין מקלדת. מרגיש כמו מסך טלפון מוגדל.",
+    "needs_live": ["גלילת הרשימה בגלגלת בחלון 1280×720 כשמשחקון רץ מאחור", "קליק ימני על הפרופיל בדפדפן אמיתי", "ביצועים וחום בטלפון כשהעולם ושני קנבסים נוספים מצטיירים מתחת", "רענון וכניסה חוזרת (הרובוט דילג על מצבי הקצה)", "הקשות מהירות על חזור ועל השורות"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך פרופיל DOM יציב ונקי משגיאות, אבל הוא לא עוצר את העולם: סרט הפתיחה נגמר ו'מבקעים את הסלע' מתחיל מתחתיו, והגלגלת נבלעת בידי הבמאי. במחשב הוא נראה כמו אפליקציה מתוחה, שורות סגורות לא מגיבות ו-Esc לא עובד. לא מאושר."
+}

@@ -1,0 +1,235 @@
+{
+  "row": "b157:test164",
+  "reviewer": "B",
+  "itemType": "shift",
+  "itemType_note_he": "מסך בדיקה (כרטיס בחירה) שמפעיל תחנות משמרת. נבדק ככרטיס + התחנה הראשונה שהרובוט הגיע אליה: הסיור באבוקות רמה ג (siyur3).",
+  "scores": {
+    "5": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק על כפתור בכרטיס הבדיקה)", "result": "fail", "evidence": "measure:profiles.pc.play.unpressable[0]={button:'⭐ משמרת שלמה של היום (יום חול)', pointerEvents:'none', topElement:'CANVAS.'} | code:src/game/h109/director.js:491 + src/game/h164/pack164.js:53-57" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הכרטיס, phase=film). בתוך התחנה הגלגלת אמורה לעבוד לפי code:src/game/h109/director.js:390-398 אבל לא נמדד" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106-112 (אין סינון לפי e.button: כפתור ימני נתפס כאצבע עבודה) + code:src/game/h157/act-siyur.js:58 (ברמה ג כל נקודה במסך נתפסת). התפריט נחסם (act3d.js:158) אבל אין מבט. measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc). בתחנה אין מאזין מקשים: code:src/game/h157/act-siyur.js (אין keydown), רק Esc ביציאה ממבט-על director.js:399" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-early.jpg (כרטיס טלפוני של 40 כפתורים במרכז מסך 1600) ; still:pc/11-shift-station-1.jpg (מסך כהה ריק עם שורת טקסט)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure:profiles.pc.controls.stateBefore='film|null|null' – כל בדיקות השליטה רצו על הכרטיס ולא בתוך התחנה; בכרטיס zoomOutWorks=false. בתחנה: קוד בלבד director.js:390" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, בלי תקיעה ובלי חיתוך", "result": "fail", "evidence": "still:pc/11-shift-station-1.jpg, still:pc/12-end-budget.jpg – אין כהן, אין אבוקה, אין טבעות מקומות בפריים (גם בהבהרה)" },
+        { "test_he": "החפץ/הדמות הפעילים בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/11-shift-station-1.jpg ; still:phone/10-edge-rapid-taps.jpg (רק חצי טבעת לבנה וקיר) ; code:src/game/h157/act-siyur.js:99-101 (ברמה ג far=1.9: המצלמה ~21 אמה מאחור ו-15 מעל, ממורכזת בין שתי הקבוצות)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:101 – X.track עוקב אחרי הכהן בכל פריים בזמן הגרירה (בכוונה, אבל המצלמה זזה בזמן שהעכבר לחוץ)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true – לא הגענו לסוף תחנה" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h157/m-siyur.js – הליכה על מסלול (polyline), אין התנגשויות" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:42-43 – קובייה 0.45 ממוקמת בגובה קרקע+0.9: תחתיתה ~0.67 אמה באוויר (השערה: אם אין מדף במקום)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess – דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:67 (הקשה = aimAt באותה נקודה ואז report) + code:src/game/h157/m-siyur.js:117-127 (ברמה א טעות עולה 0; ברמה ב העונש min(10,pts) = 0 כל עוד אין נקודות) – ריסוס הקשות על הרצפה מוצא את החפץ בלי לחפש באור" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:21,25 (SB.route מספר הכתובות) ; still:phone/10-edge-rapid-taps.jpg (רצפת העזרה והלשכות)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "הסיור לא בונה דבר" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת התחנה A.G מוסרת ומשוחררת בסוף). אין צילום סוף: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "measure:edge.cases[3].progressKept=false, after.phase='film' ; code:src/game/index.js:409 (הדגל #test164 מוחק את השמירה בכל טעינה) – midSave (kit157.js:74) לא עוזר" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h164/pack164.js:163,172 – מצב הבדיקה כותב לשמירה דרגה 5 ו-learned=2 בלי משחק (X.save); measure:edge.cases[3].doubled=false (ניקוד לא הוכפל)" }
+      ]
+    },
+    "16": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "המערכת לא נתקעת: אפשר לצאת מהכרטיס בקלט אמיתי", "result": "fail", "evidence": "measure:profiles.pc.play.scriptLog='real tap did not press card' ; measure:profiles.phone.play.unpressable[0].topElement='BUTTON.gm-pill attn jobs' (ההקשה עברה דרך הכרטיס לכפתור ה-HUD מתחתיו ופתחה חלון: still:phone/07-end.jpg)" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[0].delta={score:0,progress:0,hits:0}, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1].stuck.pointersStillDown=0, edge.cases[2].stuck.pointersStillDown=0" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "fail", "evidence": "measure:edge.cases[3].restartedClean=false, progressKept=false ; still:phone/13-edge-reload.jpg (חזרה לכרטיס הבדיקה, שוב בלתי לחיץ)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[3].doubled=false" }
+      ]
+    }
+  },
+  "static_load": {
+    "pc": "ready: 462 calls, 2,480,514 triangles, 935 geometries, 125 textures; play-mid: 259 calls, 2,366,244 triangles (measure:profiles.pc.load)",
+    "phone": "ready: 244 calls, 1,241,880 triangles; after-end: 148 calls, 1,188,720 triangles (measure:profiles.phone.load)",
+    "verdict_he": "המשולשים פי 2.5 (טלפון) עד פי 5 (מחשב) מעל תקציב 500 אלף; קריאות הציור במחשב 462 מעל 300. רוב העומס מהעולם ולא מהתחנה. דורש בדיקה במכשיר אמיתי, לא נקבע S2."
+  },
+  "findings": [
+    {
+      "title_he": "אי אפשר ללחוץ על שום כפתור בכרטיס הבדיקה (וכנראה בכל כרטיסי שלב ב): הקליק עובר דרכו",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.unpressable[0]: pointerEvents='none', topElement='CANVAS.' at [907,117]" },
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0]: pointerEvents='none', topElement='BUTTON.gm-pill attn jobs'" },
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none}) + src/game/h164/pack164.js:53-57 (הכרטיס מקבל class h109-ui, z-index:70, בלי pointer-events:auto; הכפתורים יורשים none)" },
+        { "type": "still", "ref": "pc/08-play-early.jpg ; phone/07-end.jpg (ההקשה פתחה את חלון 'עד כאן בנוי המשחק' שמתחת לכרטיס)" }
+      ],
+      "child_impact_he": "הילד רואה 40 כפתורים ולוחץ, ושום דבר לא קורה. בטלפון הלחיצה פותחת חלון אחר מאחורי הכרטיס. אי אפשר להתחיל שום תחנה, אי אפשר לגלול לרשימה התחתונה. הרובוט עקף את זה רק בקריאה פנימית (goTo).",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491 ; אותה פונקציית card גם ב-src/game/h157/pack157.js:41, h158/pack158.js:54, h159/pack159.js:49, h160/pack160.js:48, h161/pack161.js:50, h162/pack162.js:51, h163/ui163.js:13",
+      "fix_he": "להוסיף pointer-events:auto לשורש הכרטיס (או לכלל CSS אחד .h157-card{pointer-events:auto}) בכל חבילות שלב ב.",
+      "retest_he": "קליק עכבר אמיתי והקשת מגע אמיתית על '⭐ משמרת שלמה' ועל כפתור רמה; elementFromPoint מחזיר את הכפתור; גלילה לכפתורים התחתונים בטלפון. לבדוק גם את לוח התפקידים וכרטיס המשמרת ב-#shift164.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתחנה (הסיור באבוקות, רמה ג) המסך כמעט ריק: לא רואים כהן, אבוקה או קבוצה",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/11-shift-station-1.jpg" },
+        { "type": "still", "ref": "pc/12-end-budget.jpg" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:99-101 (ברמה ג המצלמה פי 1.9 רחוקה, ממורכזת בין שתי הקבוצות)" }
+      ],
+      "child_impact_he": "הילד קורא 'שמאל: הקבוצה המזרחית הולכת. ימין: המערבית' ורואה רצפה כהה. אין מה לגרור ואין לדעת איפה הקבוצות.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לוודא ששתי הקבוצות בפריים (מסגור לפי שתי הנקודות ולא אמצע קבוע), להאיר אותן, ולסמן כל קבוצה בצד שלה.",
+      "retest_he": "צילום של siyur3 בשנייה 1, 5 ו-10 במחשב ובטלפון: שני הכהנים עם האבוקות נראים ובגודל מזוהה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב בתחנה: הוא נתפס כעבודה; אין מקלדת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-112 (claim לכל כפתור עכבר)" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:58 (ברמה ג כל נקודה = הליכה של קבוצה)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false ; keys[*].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתובב עם הכפתור הימני מזיז במקום זה קבוצה. חצים ו-WASD לא עושים כלום.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "ב-act3d: כפתור ימני (button 2) תמיד למבט של הבמאי; להוסיף מקשים בסיסיים (למשל W/S לקבוצה המזרחית, חצים למערבית).",
+      "retest_he": "גרירה ימנית בתחנה: המבט זז והמצב נשמר; מקשים מזיזים את הקבוצות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה ג בנויה לשני אגודלים בבת אחת; בעכבר אפשר רק לסירוגין, וחלון 'יחד' צר (2 אמות)",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:58,73-76" },
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:16 (MEET:2, SPEED:9) ו-72-74" }
+      ],
+      "child_impact_he": "במחשב צריך לגרור קבוצה אחת, לעזוב, לגרור את השנייה, ולנחש איפה סוף המסלול כדי ששתיהן יגיעו בהפרש של פחות מרבע שנייה הליכה. מתסכל ולא מיומנות.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "במחשב: מקש לכל קבוצה, או לחיצה על קבוצה שבוחרת אותה וגלגלת/גרירה שמזיזה; או חלון 'יחד' רחב יותר בעכבר.",
+      "retest_he": "שחקן במחשב מגיע ל'שלום, הכל שלום' עם בונוס המפגש תוך 3 ניסיונות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ניצול: ריסוס הקשות על הרצפה מוצא את החפץ בלי לחפש באור",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:67 (ההקשה מזיזה את האור לנקודה ומיד מדווחת)" },
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:117-127 (ברמה א טעות בחינם; ברמה ב min(10,pts) = 0 לפני הנקודה הראשונה)" }
+      ],
+      "child_impact_he": "ילד בן 12 יגלה מהר שמספיק להקיש על כל הרצפה. המיומנות (להחזיק אור ולהקשיב לתקתוק) מיותרת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "דיווח רק על חפץ שכבר הואר והתגלה (reveal) לפני ההקשה; עונש לטעות גם ברמה א (בלי לרדת מתחת ל-0, אבל בספירת כוכבים).",
+      "retest_he": "20 הקשות אקראיות על הרצפה ברמה א ו-ב: לא נמצא חפץ שלא הואר קודם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדגל #test164 מוחק את השמירה האמיתית בכל טעינה, וכותב לשמירה דרגה 5",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409 (store.remove בכל טעינה עם הדגל)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:163,172 (rank=5, learned=2, X.save)" },
+        { "type": "measure", "ref": "edge.cases[3].progressKept=false" }
+      ],
+      "child_impact_he": "ילד שפותח קישור עם #test164 (מחבר, מהיסטוריה) מאבד את כל ההר שבנה, ומקבל דרגה 5 בלי לשחק. רענון באמצע תחנה מחזיר לכרטיס.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/index.js:324-409 (כל דגלי שלב ב: #b15N, #b164, #yom164, #rank164)",
+      "fix_he": "במוצר: לבטל את דגלי הבדיקה או לעבוד בשמירה נפרדת (מפתח אחר) שלא נוגעת בשמירה האמיתית.",
+      "retest_he": "שמירה אמיתית, טעינה עם #test164, טעינה בלי הדגל: השמירה המקורית שלמה ובלי דרגה 5.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים 'שלא במקומם' הם קוביות שמרחפות כ-0.7 אמה מעל הרצפה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:42-43 (box 0.45 בגובה קרקע+0.9)" },
+        { "type": "guess", "ref": "לא נראה בצילום; אולי יש מדף במקומות" }
+      ],
+      "child_impact_he": "קובייה צבעונית תלויה באוויר נראית כמו באג ולא כמו כלי שנשכח.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "להניח על הרצפה (y0 + חצי גובה) או על מדף/וו אמיתי, ובמודל של חפץ ולא קובייה.",
+      "retest_he": "צילום קרוב של חפץ שנמצא ברמה א: נוגע במשטח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס 'בית המוקד' נשאר פתוח בפינה הימנית התחתונה בזמן התחנה",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/11-shift-station-1.jpg" },
+        { "type": "still", "ref": "pc/12-end-budget.jpg" }
+      ],
+      "child_impact_he": "מכסה חלק מחצי המסך הימני, שהוא אזור הגרירה של הקבוצה המערבית.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לסגור את כרטיס המקום כשתחנה מתחילה.",
+      "retest_he": "צילום בתחילת תחנה: אין כרטיס מקום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.4 מיליון משולשים במחשב, 1.2 מיליון בטלפון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=2480514, calls=462 ; profiles.phone.load[0].triangles=1241880, calls=244" }
+      ],
+      "child_impact_he": "בטלפון זול עלול להיות איטי. לא הוכח.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "למדוד במכשיר אמיתי; אם יש ירידה - LOD והסתרת עולם רחוק בזמן תחנה.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין שגיאות קונסול, והקשות מהירות או עזיבת אצבע באמצע לא משאירות מצב תקוע ולא נותנות ניקוד (edge).",
+    "worst": "כרטיס הבדיקה לא לחיץ: הקליק עובר דרכו לעולם או ל-HUD. בלי עקיפה פנימית אי אפשר להתחיל שום תחנה. ובתחנה שהרובוט פתח המסך ריק מדמויות.",
+    "prototype": "כרטיס של 40 כפתורים בגודל טלפון במרכז מסך מחשב; רמה ג של הסיור לשני אגודלים בלי פתרון עכבר/מקלדת; חפצים כקוביות.",
+    "needs_live": [
+      "האם הכרטיס באמת לא לחיץ גם בדפדפן רגיל (עכבר וגם מגע)",
+      "זום בגלגלת ו'חזרה לעבודה' בתוך התחנה עצמה (הבדיקות רצו רק על הכרטיס)",
+      "האם הקבוצות נראות בתחנה בתאורה אמיתית עם כרטיס מסך",
+      "רמה ג בעכבר: האם אפשר להגיע 'יחד'",
+      "FPS בטלפון אמיתי עם 1.2 מיליון משולשים",
+      "שאר התחנות ברשימה (גל 8, כל הרמות) לא צולמו כלל"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מצב הבדיקה נכשל כבר בכרטיס הראשון: הכפתורים יורשים pointer-events:none ולא מקבלים קליק או הקשה, באג משותף לכל כרטיסי שלב ב. בתחנה היחידה שנפתחה (סיור רמה ג) המצלמה לא מראה את הקבוצות, הכפתור הימני והמקלדת לא עושים כלום, ויש ניצול של ריסוס הקשות. לא מאושר."
+}

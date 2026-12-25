@@ -8,7 +8,11 @@
  * The wall's openings are holes again (stages.siteOpen + wallHoles: the pattern of h113/world.js).
  * LEAF FRAME: a leaf is a group at its pivot (the post's axis on the floor). Local +x along the leaf toward the opening's middle for the
  * west leaf (−x for the east one, built mirrored), local +z·k toward the court; θ (m-swing.js) turns it into the court. */
+import { socketStone } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
+import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
+import { TNUOT } from '../dmuyot/tnuot.js';
 import { GATES, GATE } from './plan4.js';
 
 export const W4 = BOOK.s04.w4;
@@ -70,6 +74,8 @@ export function leafMesh(T, i, k, o = {}) {
 }
 
 /* ───────── the gates in the world ───────── */
+/** the act's own slab stands in for the world's while it is lifted */
+export function slabAside(on) { try { for (const c of SH.slab.children) c.visible = !on; } catch (e) { /* */ } }
 const SH = { root: null, gates: {}, opened: false, hide: {}, final: false, nik: null, floor: null, slab: null, ev: null, X: null };
 export const W4SH = SH;
 function holeRects() {
@@ -97,7 +103,8 @@ function gateGroup(T, gk) {
   Q.hung = new T.Group(); G.add(Q.hung);
   for (const i of [0, 1]) {
     const P = pivotOf(gk, i);
-    box(T, 1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z, Q.hung);
+    if (OR) { const k = socketStone(T, 1.4, 0.36, Ms.stoneD, new T.MeshStandardMaterial({ color: '#8E8272', roughness: 0.22, metalness: 0.1 })); k.position.set(P.x, FLOOR - 0.08, P.z); k.rotation.y = i; Q.hung.add(k); }   // ── tzevet-10 ──
+    else box(T, 1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z, Q.hung);
     const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.12, 6, 14), Ms.bronze); ring.rotation.x = Math.PI / 2; ring.position.set(P.x, FLOOR + LEAF_H + 0.15, P.z); Q.hung.add(ring);
     box(T, 1.2, 0.6, 0.6, Ms.bronze, P.x + (i ? 0.2 : -0.2), FLOOR + LEAF_H + 0.15, F.f + F.k * 0.05, Q.hung);
     // the three wedges round the collar (0°, 120°, 240° in the leaf's frame)
@@ -140,19 +147,28 @@ function ensure(X) {
   SH.floorGhost = box(T, 12, 0.35, 6, Ms.gold, Fn.c, W4.floorY + 0.9, -70.5, SH.root);
   // Beit HaMoked's slab on the chel side, its ring and chain (BOOK moked:slab)
   SH.slab = new T.Group(); SH.root.add(SH.slab);
-  { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); }
+  { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } if (TNUOT) { const V = tavla(T, Ms.marble, Ms.bronze); V.g.position.set(sx, gy, sz); V.set(0); SH.slab.add(V.g); } else { box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); } }
   // Nikanor's doors, still missing (stage 6): a gold blueprint, shown after the ending
   SH.nik = new T.Group(); SH.root.add(SH.nik); SH.nik.visible = false;
   { const [nx, nz] = BOOK.s04.nikanor; let gy = FLOOR; try { gy = X.ground(nx - 4, nz); } catch (e) { /* */ } for (const s of [-1, 1]) box(T, 0.4, 20, 5, Ms.gold, nx, gy + 10, nz + s * 2.55, SH.nik); }
   return true;
 }
+/* ── tzevet-4 ── (R55, ?shaar=0) after stage 4's own evening the court's gates are shut by night only, and stand open all the day */
+const later = (X) => over(X, 'nashim') || !!globalThis.__B_ON;
+const SHAAR0 = (() => { try { return /[?&#]shaar=0\b/.test(location.search + location.hash); } catch (e) { return false; } })();
+/* ── tzevet-10 ── once Beit HaMoked is built round that gate (stage 7) its own two gates serve: the great leaves of stage 4 stood alone in the middle of the hall, taller than its chambers' walls */
+const inHall = (X, k) => k === 'moked' && !SHAAR0 && over(X, 'lishka');
+const isNight = () => { try { return !!(globalThis.__LIFE && globalThis.__LIFE.night); } catch (e) { return false; } };
+const shut = (X, st) => !!st.neila && (SHAAR0 || !later(X) || isNight());
+let LN = null, LW = null, LM = null, LT = 0;
 /** the world against the save (M.st.gates) */
 export function sync(X, M) {
   if (!ensure(X)) return;
+  LM = M; LN = isNight(); LW = later(X) + '' + inHall(X, 'moked'); globalThis.__W4TICK = frameWorld;
   holesSync(X);
   const st = M.st;
   for (const g of GATES) {
-    const Q = SH.gates[g.key], x = st.gates[g.key], hide = !!SH.hide[g.key], fin = !!st.neila;
+    const Q = SH.gates[g.key], x = st.gates[g.key], hide = !!SH.hide[g.key] || inHall(X, g.key), fin = shut(X, st);
     Q.G.visible = !hide;
     for (const Gh of Q.ghosts) Gh.g.visible = !x.built;
     for (const L of Q.leaves) { L.g.visible = !!x.built; L.setTheta(x.hung && !fin ? (L.th0 != null ? L.th0 : OPEN_DAY) : 0); if (L.house) L.house.visible = !!x.lock; if (L.loop) L.loop.visible = !!x.lock; if (L.wicket) L.wicket.visible = g.key === 'moked' && !!x.wicket; }
@@ -166,11 +182,14 @@ export function sync(X, M) {
   if (SH.ascentOwn == null || (SH.tAsc = (SH.tAsc | 0) + 1) % 20 === 0) { let own = false; try { own = !!X.scene.getObjectByName('h146-ascent'); } catch (e) { /* */ } SH.ascentOwn = own; SH.ascent.visible = !own; }
   SH.floorGhost.visible = !st.gates.nitzotz.floor && !!st.gates.nitzotz.built;
   SH.slab.visible = !!st.gates.moked.slab;
-  SH.nik.visible = !!st.neila;
+  SH.nik.visible = !!st.neila && !later(X);   // ── tzevet-5 ── (R17: the gold plan of Nikanor's leaves: glass sheets before the gate in every later stage)
 }
 /** a gate set aside while an act works on it (the act draws its own leaves) */
-export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on; }
+export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on && !(SH.X && inHall(SH.X, gk)); }
 export function gateOf(gk) { return SH.gates[gk] || null; }
-export function initWorld(X) { ensure(X); }
+export function initWorld(X) { ensure(X); globalThis.__W4TICK = frameWorld; }
 export function restWorld(X, M) { sync(X, M); }
-export function frameWorld() { /* (the leaves stand; the acts and the films move them) */ }
+export function frameWorld(dt) { /* (the leaves stand; the acts and the films move them; the evening shuts them) */
+  LT -= dt || 0.016; if (LT > 0) return; LT = 1;
+  if (LM && SH.X && LM.st.neila && LN + '|' + LW !== isNight() + '|' + later(SH.X) + inHall(SH.X, 'moked')) try { sync(SH.X, LM); } catch (e) { /* */ }
+}

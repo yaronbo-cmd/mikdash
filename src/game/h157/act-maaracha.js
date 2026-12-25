@@ -7,10 +7,15 @@
  *    bridges across them (layer 1). A log off its supports rolls back. LEFT (from level B): turn the held log (its facing).
  *  · A placed log can be lifted again (tap it) to fix a gap. Level C: the west wind (lit leaves blow from the west): close the windward
  *    gap. THE END: the helper lights it — the fire runs along the logs by their gaps. */
+import { logPic } from '../olam/tnu-pic.js';   // ── tzevet-10 ──
 import { makeMaaracha, MAR, WOODS } from './m-maaracha.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { SB, TOP, kohenMesh, visitN, midSave, midGet, finishAct, LIFT, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { lumps, coalLook } from '../olam/tnu-props.js';
+import { zug } from '../olam/tnu-zug.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-2 ──
 
 const P = SB.maaracha;
 // the bed in the world: across = z (x along the screen), along = x (each log of layer 0 lies east–west)
@@ -28,11 +33,24 @@ export const MAARACHA_ACT = {
     { const d = midGet({ X }, 'maaracha'); if (d) M.restore(d); }
     const logs = new Map(); let ember = null, held = null, drag = null, ev = 0, airT = 0, airGaps = [], fire = null, lit = 0, wind = 0;
     const pileXY = (A, i) => ({ x: A.W - 70 - (i % 3) * 70, y: 190 + Math.floor(i / 3) * 62 });
+    // ── bamai-2 ── (Tamid 2:3–4: they arranged the great pile. The logs dropped into place by themselves and the men stood by: now two
+    //  kohanim hold each log by its two ends; the finger's drag is their walk, and they lay it down together)
+    let pr = null, lg = null; const HOMEZ = P.z + 4.4;
+    function pairOn(A, k) {
+      lg = A.cyl(0.24, MAR.LEN * U, A.mat(BARK.teena, { flatShading: true }), A.G, 9); lg.visible = false;
+      for (let i = 0; i < 4; i++) { const s = A.cyl(0.24, MAR.LEN * U, A.mat(BARK[['teena', 'egoz', 'shemen', 'teena'][i]], { flatShading: true }), A.G, 9); s.rotation.z = Math.PI / 2; s.position.set(P.x, TOP + 0.25 + (i > 2 ? 0.42 : 0), HOMEZ + 0.55 + (i % 3) * 0.5 + (i > 2 ? 0.25 : 0)); s.castShadow = true; }
+      pr = zug(A, [k, kohenMesh(A)], { len: MAR.LEN * U, top: TOP, wide: 0.5, home: { x: P.x, z: HOMEZ, y: TOP + 0.5, a: 0 } });
+    }
+    function pairStep(dt, A) {
+      let w = null; const p = held && drag ? A.onPlane(drag.x, drag.y, { x: 0, y: TOP + 1.2, z: 0 }) : null;
+      if (p) { const x = Math.max(P.x - 3, Math.min(P.x + 3, p.x)); lg.material = A.mat(BARK[held.w], { flatShading: true }); w = { src: lg, x, z: Math.max(P.z - 3, Math.min(HOMEZ, p.z)), y: TOP + 1.75, a: lv > 1 ? M.rot : Math.abs(x - P.x) > MAR.LEN * U * 0.35 && M.layers[0].length >= 2 ? Math.PI / 2 : 0 }; }
+      pr.step(dt, w, M.done);
+    }
     const def = {
       build(A) {
         A.model = M;
-        ember = A.box(0.6, 0.15, 0.6, A.mat('#FF6A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }), P.x, TOP + 0.08, P.z);
-        const k = kohenMesh(A); k.position.set(P.x - 5, TOP, P.z + 5); k.rotation.y = 2.2;
+        ember = A.box(0.6, 0.15, 0.6, A.mat('#FF6A1A', { emissive: '#FF4A00', emissiveIntensity: 0.4 }), P.x, TOP + 0.08, P.z); if (TNUOT) { ember.geometry = lumps(A.T, 1.1, 5, 26); ember.scale.set(1, 1, 1); ember.material = coalLook(ember.material.clone()); ember.material.color.set('#241612'); ember.position.y = TOP + 0.02; }
+        const k = kohenMesh(A); k.position.set(P.x - 5, TOP, P.z + 5); k.rotation.y = 2.2; if (GOVA1 && TNUOT) pairOn(A, k);
         // the gold template (level A), fading by visit
         if (M.template && M.templateAlpha > 0) for (const [L, xs] of M.template.entries()) for (const x of xs) { const t = A.box(L ? 0.5 : MAR.LEN * U, 0.06, L ? MAR.LEN * U : 0.5, new A.T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.45 * M.templateAlpha, depthWrite: false })); if (L) t.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.62, P.z); else t.position.set(P.x, TOP + 0.05, bedZ(x)); }
         fire = new A.T.PointLight('#FF8A3A', 0, 30, 1.6); fire.position.set(P.x, TOP + 3, P.z); A.G.add(fire);
@@ -66,10 +84,10 @@ export const MAARACHA_ACT = {
         else if (e.k === 'full') A.pop(f.x, f.y - 90, 'השכבה מלאה', '#DDE6FF');
       },
       frame(dt, A) {
-        airT = Math.max(0, airT - dt); wind += dt;
+        airT = Math.max(0, airT - dt); wind += dt; if (pr) pairStep(dt, A);
         for (; ev < M.events.length; ev++) {
           const e = M.events[ev];
-          if (e.k === 'settle') { const q = M.layers[e.L].find((r) => r.id === e.id); if (q) addLog(A, q, e.L); A.snd('thud'); try { X.sparks(P.x, TOP + 1, P.z, 4); } catch (er) { /* */ } midSave(A, 'maaracha', M.snapshot()); }
+          if (e.k === 'settle') { const q = M.layers[e.L].find((r) => r.id === e.id); if (q) { addLog(A, q, e.L); if (pr) pr.land(logs.get(q.id), e.L ? Math.PI / 2 : 0); } A.snd('thud'); try { X.sparks(P.x, TOP + 1, P.z, 4); } catch (er) { /* */ } midSave(A, 'maaracha', M.snapshot()); }
           if (e.k === 'air') { airT = 1.2; airGaps = e.air.gaps; ember.material.emissiveIntensity = e.air.ember === 'glow' ? 1.4 : e.air.ember === 'smoke' ? 0.15 : 0.5; if (e.air.ember === 'smoke') try { X.dust(P.x, TOP + 0.5, P.z, 6, 1); } catch (er) { /* */ } }
           if (e.k === 'built') light(A);
         }
@@ -78,9 +96,9 @@ export const MAARACHA_ACT = {
       },
       draw(g, A) {
         // the pile (each wood by its bark), and the held log
-        for (let i = 0; i < M.pile.length; i++) { const p = pileXY(A, i), w = M.pile[i].w; A.rr(p.x - 30, p.y - 12, 60, 24, 10, BARK[w], 'rgba(255,240,210,.7)', 2); if (w === 'gefen') A.seg({ x: p.x - 26, y: p.y + 4 }, { x: p.x + 26, y: p.y - 4 }, '#3A2A1A', 2); if (w === 'zayit') A.text('〰', p.x, p.y, { px: 14, stroke: false, c: '#FFFFFF' }); }
+        for (let i = 0; i < M.pile.length; i++) { const p = pileXY(A, i), w = M.pile[i].w; if (TNUOT) logPic(A, p.x, p.y, 64, 24, BARK[w]); else A.rr(p.x - 30, p.y - 12, 60, 24, 10, BARK[w], 'rgba(255,240,210,.7)', 2); if (w === 'gefen') A.seg({ x: p.x - 26, y: p.y + 4 }, { x: p.x + 26, y: p.y - 4 }, '#3A2A1A', 2); if (w === 'zayit') A.text('〰', p.x, p.y, { px: 14, stroke: false, c: '#FFFFFF' }); }
         A.text('ערימת הגזרים', A.W - 140, 160, { px: 13 });
-        if (drag && held) { const g2 = A.g; g2.save(); g2.translate(drag.x, drag.y); g2.rotate(lv > 1 ? M.rot : 0); A.rr(-46, -12, 92, 24, 10, BARK[held.w], '#FFF6E0', 2); g2.restore(); }
+        if (drag && held) { const g2 = A.g; g2.save(); g2.translate(drag.x, drag.y); g2.rotate(lv > 1 ? M.rot : 0); if (TNUOT) logPic(A, 0, 0, 104, 34, BARK[held.w]); else A.rr(-46, -12, 92, 24, 10, BARK[held.w], '#FFF6E0', 2); g2.restore(); }
         if (held && lv > 1) { const L = A.left(); A.button(L.x, L.y, 40, '↻', { label: 'סיבוב הגזר' }); }
         // the air: a second of dust through the gaps after each log (steady = right, swirling = choked, broken = wide)
         if (airT > 0) for (const q of airGaps) {

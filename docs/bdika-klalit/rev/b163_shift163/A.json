@@ -1,0 +1,237 @@
+{
+  "row": "b163:shift163",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 0,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו / הכפתור הראשון עובד במגע", "result": "fail", "evidence": "measure:profiles.phone.play.unpressable[0]={button:'🧑 לבד · עם עוזר ההר',pointerEvents:'none',topElement:'CANVAS'}" },
+        { "test_he": "יעדי מגע 48px ומעלה (כפתורי הכרטיס)", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (כפתורי הכרטיס 123-191×56, אבל מסומנים covered)" },
+        { "test_he": "יעדי מגע 48px ומעלה (HUD משותף על המסך)", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12 (שבבים בגובה 34px, מרווח 2-6px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע (מסלול המפגש / כנפי השער)", "result": "unknown", "evidence": "code:src/game/h163/act-yachad.js:51 (laneClaim לפי חצי מסך) — לא צולם, הרובוט לא הגיע לתחנה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes pinch רק במצב film, לא בתוך תחנה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "code:src/game/h163/act-yachad.js:93 (up משחרר מזיגה) — לא נבדק חי" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess — אין צילום של תחנה בטלפון" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:115 ('בחרו 3 גזרים טובים למדף: יבשים, ישרים, בלי תולעת ובלי גפן'), :167, :213, :260" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:48, :175-176 (A.hand רק כשאין אצבע)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "unknown", "evidence": "guess — לא צולם; לבועות (לחיצה ארוכה, גרירת דגל) אין הדגמה בכלל: code:src/game/h163/ui163.js:172" },
+        { "test_he": "תמיד ברור מה הצעד הבא (10 השניות הראשונות)", "result": "fail", "evidence": "still:phone/01-open.jpg — שלוש אפשרויות עם מונחים לא מוכרים, והלחיצה לא עושה כלום" },
+        { "test_he": "אין חומת טקסט / מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/01-open.jpg ('צרור', 'עוזר ההר', 'העברנו ○○○'); code:src/game/h163/act-yachad.js:90 ('בסדר הנושאים (תמיד ד, ג)')" }
+      ]
+    },
+    "9": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:89 (עץ פסול: העוזר אומר למה, הגזר חוזר), :108, :161" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:111, :299 ('היד חוזרת ומושטת שוב')" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:178 (טריקה = 20 במקום 40, לא מינוס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "measure:profiles.pc.play.unpressable + profiles.phone.play.unpressable; play.ended=false, steps=0 — המשמרת לא מתחילה" },
+        { "test_he": "רגע הכישלון בתחנה נראה בעולם", "result": "unknown", "evidence": "guess — אין צילום של צעד שגוי (הרובוט לא הגיע)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:phone/08-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות 10.5px, 'משחקים' 11px); code:src/game/h163/ui163.js:114 (קישור הצרור 11px)" },
+        { "test_he": "טקסט חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.texts — שורת היעדים 14px והיעד השבועי 13px על כרטיס הבחירה" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (לבן על סגול כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h163/ui163.js:22 (●/○ צורות, לא רק צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/08-end-budget.jpg ('איזה עוזר ההר היום?' עם מדויק/זריז/רגוע)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('צרור'); code:src/game/h163/act-yachad.js:213 ('הפייס', 'הקטיר'), :90" },
+        { "test_he": "בלי קישורים החוצה", "result": "fail", "evidence": "code:src/game/h163/ui163.js:88 (שער הורים = 6×7, ילד בן 9 יודע), :113 (navigator.share עם קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h163/ui163.js:176-184 (בלי 'השחקן הטוב', בלי ניקוד כפול)" },
+        { "test_he": "בלי טקסט חופשי בין ילדים", "result": "pass", "evidence": "code:src/game/h163/ui163.js:52-56 (כינויים מרשימה סגורה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כפתורי 'איך עובדים היום?' לא מגיבים למגע או לעכבר: המשמרת לא מתחילה",
+      "dim": 4,
+      "severity": "S0",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0].pointerEvents='none', topElement='CANVAS'" },
+        { "type": "measure", "ref": "profiles.pc.play.unpressable[0].pointerEvents='none'; dom.controls flags=covered, coveredBy=canvas" },
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})" },
+        { "type": "code", "ref": "src/game/h163/ui163.js:13-14 (הכרטיס מקבל class h109-ui ולא מחזיר pointer-events:auto)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "הילד רואה שלושה כפתורים גדולים, לוחץ על 'לבד' ושום דבר לא קורה. הוא לוחץ שוב ושוב ונתקע במסך הראשון. אין משמרת בכלל.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491; אותו דפוס בכרטיסים: src/game/h161/pack161.js:50, src/game/h162/pack162.js:51, src/game/h164/pack164.js:53",
+      "fix_he": "להוסיף pointer-events:auto לכל כרטיס שמחזיק כפתורים (או כלל CSS אחד: .h109-ui button, .h160-card {pointer-events:auto}). לבדוק את כל הכרטיסים של גלים 5 עד 8.",
+      "retest_he": "ברובוט: הקשה אמיתית (לא קריאה פנימית) על 'לבד' בטלפון ובמחשב מעבירה לכרטיס הבא; unpressable ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גם כפתור הבועות 💬, גלגל ההודעות, הדגל וכרטיס התפקיד של החבר מתים מאותה סיבה",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/ui163.js:126-127 (h163-bub עם class h109-ui בלי pointer-events:auto)" },
+        { "type": "code", "ref": "src/game/h163/ui163.js:64, :148, :157 (כרטיס תפקיד, דגל, גלגל)" }
+      ],
+      "child_impact_he": "גם אם הילד יגיע למשמרת, 'צריך!', 'תודה!' ו'מוכן!' לא יעבדו. זה כל ה'ביחד' של המשמרת הזו.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491",
+      "fix_he": "אותו תיקון כמו בממצא הקודם, כולל הבועה, הגלגל והדגל.",
+      "retest_he": "הקשה קצרה על 💬 מציגה בועה; לחיצה ארוכה פותחת את הגלגל; גרירת 🚩 נשתלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך הראשון מלא מונחים לא מוכרים בלי המחשה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/h163/ui163.js:30-38" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'צרור', מי זה 'עוזר ההר', ומה פירוש 'העברנו ○○○ · עזרנו זה לזה ○○○ · פתחנו ○○○'. הוא בוחר באקראי. 'יש לי צרור' מוביל לתרגיל חשבון של הורים ולהדבקת קישור.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה: רק שתי אפשרויות (לבד / עם חבר) עם ציור קטן של שני כהנים. 'יש לי צרור' רק אחרי שקיבלו צרור. העיגולים של השבוע רק אחרי משמרת ראשונה.",
+      "retest_he": "ילד שלא שיחק בוחר דרך ומגיע לתחנה הראשונה תוך 10 שניות בלי שאלות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שורות ההוראה ארוכות ויש בהן ציטוט מקור במקום הסבר",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:115 (11 מילים)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:90 ('לא זה: בסדר הנושאים (תמיד ד, ג)')" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:213, :260" }
+      ],
+      "child_impact_he": "ילד בנייד לא קורא 11 מילים באמצע תנועה. 'תמיד ד, ג' לא אומר לו מה לשים במקום.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "עד 5 מילים בשורה, והמקור רק בספר המידות. בטעות: להראות את החלק הנכון מהבהב.",
+      "retest_he": "ספירת מילים בכל hint; צילום של צעד שגוי בסדר הנושאים מראה איפה לשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מחוות נסתרות בבועות: לחיצה ארוכה וגרירת דגל בלי הדגמה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/ui163.js:172 (לחיצה ארוכה 450ms פותחת גלגל)" },
+        { "type": "code", "ref": "src/game/h163/ui163.js:163 ('צריך!' נגרר מתחת לאצבע)" }
+      ],
+      "child_impact_he": "הילד מקיש על 💬 ושומע תמיד 'מוכן!'. הוא לא יגלה שיש גלגל של שש הודעות ודגל לשתול.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה: יד־רמז שלוחצת ארוכה על 💬 ופותחת את הגלגל, ואז גוררת 🚩.",
+      "retest_he": "צילום של הפעם הראשונה עם יד־רמז על הבועה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שער ההורים הוא 6×7: ילד בן 9 עובר אותו ושולח קישור החוצה",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/ui163.js:88" },
+        { "type": "code", "ref": "src/game/h163/ui163.js:113 (navigator.share)" }
+      ],
+      "child_impact_he": "לוח הכפל נלמד בכיתה ב-ג. הילד עונה 42 לבד, והשער נפתח לתמיד (Y.parents=true).",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "שער שמבוגר עובר וילד לא (למשל הקלדת שנת לידה או לחיצה ארוכה 3 שניות עם הוראה כתובה למבוגר), ולא לשמור אותו לתמיד.",
+      "retest_he": "בדיקת קוד: שער ההורים לא נפתח בתשובה מלוח הכפל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס ה-HUD העליון בטלפון: תוויות 10.5px וכפתורים בגובה 34px צמודים",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (צוותים/מלכים/ספר מידות/היום/הפרויקט 10.5px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps (מרווח 2px בין כפתורי הפס)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "אגודל של ילד פוגע בכפתור הלא נכון בפס העליון, והתוויות קטנות מכדי לקרוא.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "בנייד: יעד 48px ומרווח 8px, תוויות 12px לפחות, או להסתיר את הפס בזמן כרטיס ותחנה.",
+      "retest_he": "smallTargets ו-smallText ריקים בפרופיל phone.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח המידע 'הר הבית' נפתח מתחת לכרטיס הבחירה",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" }
+      ],
+      "child_impact_he": "שני חלונות טקסט זה על זה במסך הראשון. הילד לא יודע מה לקרוא קודם.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לא לפתוח לוח מידע כל עוד כרטיס בחירה פתוח.",
+      "retest_he": "צילומי play-early בלי לוח מידע מתחת לכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסיכום המשותף נסגר לבד אחרי 9 שניות",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/ui163.js:185-187" }
+      ],
+      "child_impact_he": "ילד שקורא לאט או מתלבט אם לשלוח תודה לחבר מאבד את המסך ואת הכפתור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לא לסגור לבד כשיש כפתור פעולה, או לסגור רק אחרי שהילד נגע במסך.",
+      "retest_he": "צילום אחרי 12 שניות: הסיכום עדיין פתוח.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בקוד של התחנות הטעויות מוסברות ויש ניסיון חוזר מיד ('היד חוזרת ומושטת שוב'), בלי ניקוד שלילי. בין ילדים יש רק כינויים מרשימה סגורה.",
+    "worst": "אי אפשר להתחיל: כפתורי 'איך עובדים היום?' לא מגיבים למגע ולא לעכבר (pointer-events:none), וגם כפתור הבועות לא מגיב. הילד נתקע במסך הראשון.",
+    "prototype": "המסך הראשון הוא כרטיס DOM עם שלוש אפשרויות ומונחים לא מוכרים מעל סרט הפתיחה, ושורות הוראה ארוכות עם ציטוטי מקור. לא ראינו אף תחנה בצילום.",
+    "needs_live": [
+      "שני ילדים על טלפון אחד לרוחב: האם שני אגודלים בחצי מסך כל אחד נוחים ב-800×360",
+      "מסלול המפגש (יד ליד): האם ילד מבין להחזיק בגובה היד המושטת",
+      "כנפי השער: האם 'אגודל למעלה' מרגיש כמו דחיפה",
+      "צילום של כל חמש תחנות ה'ביחד' ורגע הטעות בכל אחת, אחרי תיקון הכפתורים",
+      "האם ילד אמיתי נהנה ורוצה שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הודעת טעות מצטטת 'תמיד ד, ג' לסדר הנושאים ו'תמיד ב, ג' לעץ גפן; לא בדקתי את הלשון במקור",
+      "rule_or_source": "klalim-he.md כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשמרת עם חבר לא נפתחת: כפתורי הבחירה הראשונים (וגם כפתור הבועות) יורשים pointer-events:none, והרובוט אישר שהקשה אמיתית לא עושה כלום בטלפון ובמחשב. זה S0 שכנראה חוזר בכל כרטיסי גלים 5 עד 8. גם אחרי תיקון: מונחים לא מוכרים במסך הראשון, הוראות ארוכות, מחוות נסתרות ושער הורים חלש."
+}

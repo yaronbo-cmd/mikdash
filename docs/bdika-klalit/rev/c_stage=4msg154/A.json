@@ -1,0 +1,167 @@
+{
+  "row": "c:stage=4msg154",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בשליח)", "result": "fail", "evidence": "code:src/game/nihul154/index.js:55 הבועה קבועה בפינה הימנית (right:14px;bottom:150px) ולא על דמות השליח; still:phone/02-ready.jpg השליח ליד הכהן, הבועה בקצה המסך" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/nihul154/index.js:36 'לא עכשיו' min-height:40px; measure:profiles.phone.hud.tightGaps משחקים↔בועת השליח gap=3.8" },
+        { "test_he": "כפתורי התשובה גדולים", "result": "pass", "evidence": "code:src/game/nihul154/index.js:34 min-height:52px; still:phone/07-end-budget.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "מסך החלטה, אין חפץ נגרר" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.zoomOutWorks=true, stateLost=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases release-mid-drag/cancel-mid-drag pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/07-end-budget.jpg התשובות בתחתית, הבועה בגובה אגודל ימין" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg הכרטיס מכסה את השליח עצמו ואת רגלי הכהן ואת שורת הכפתורים התחתונה" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז", "result": "fail", "evidence": "still:phone/07-end-budget.jpg כותרת 8 מילים + פסוק מנוקד + כפתור של 13 מילים; code:src/game/nihul154/index.js:226 אין יד־רמז לבועה (רק 'נגע לשמוע')" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul154/index.js:229-235 השליח מגיע בלי שום הצגה ראשונה של מי הוא ומה 'אחר כך' אומר" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/nihul154/model.js:48 'שיחכו לעבודה הבאה: 4 אבנים אם תקבל ★★ ומעלה, אחרת 2' תנאי כפול; still:phone/02-ready.jpg הבועה רחוקה מהדמות" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "pass", "evidence": "code:src/game/nihul154/index.js:222-228 הבועה רק כשיש אירוע פתוח" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul154/index.js:315-316 תוצאת 'אחר כך' רק טוסט '+2 מהשליח (פחות מ־★★)' 3.8 שניות אחרי סוף העבודה, לא אומר שהפסדת 2 ולא מראה אבנים בעולם" },
+        { "test_he": "ניסיון חוזר מיד", "result": "na", "evidence": "החלטה חד־פעמית; האירוע הבא בסבב קבוע code:src/game/nihul154/model.js:179-183" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul154/model.js:17 STAY=2 עבודות, :165 הולך בלי קנס" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul154/index.js:207 'לא עכשיו' סוגר ומחזיר בועה; measure:edge rapid-taps stuck.pointersStillDown=0" },
+        { "test_he": "לכישלון יש משמעות (הילד מבין מה הפסיד)", "result": "fail", "evidence": "code:src/game/nihul154/model.js:48 'אחר כך' בכישלון = 2 = כמו 'עכשיו', אין סיכון אמיתי ואין רגע כישלון שילד ירגיש" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה, הוראה 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul154/index.js:56 'נגע לשמוע' 11.5px (ההוראה היחידה!), :32 שורת המקור 11.5px; measure:profiles.phone.hud.smallEssentialText (כפתורי הסרגל 10.5px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/nihul154/index.js:32 שורת המקור opacity:.7 על רקע בז׳ בגודל 11.5px, עם ניקוד" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-end-budget.jpg התשובות כתובות במילים" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul154/index.js:57 bob 1.1s" },
+        { "test_he": "עברית תקינה", "result": "fail", "evidence": "code:src/game/nihul154/index.js:226 'נגע לשמוע' (צ״ל 'גע'/'געו'), ואין מה לשמוע: נפתח כרטיס טקסט" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/nihul154/model.js:47-58 טקסטים ענייניים, לא ילדותיים" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul154/model.js:48 '★★ ומעלה' בלי המחשה; :20 'החלטת שטח'; index.js:213 'מחסן ההר'; פסוק מנוקד 11.5px" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/nihul154/index.js:198-216" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הבועה לא מחוברת לשליח: ילד לא יודע מי מדבר",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/nihul154/index.js:55" }, { "type": "code", "ref": "src/game/nihul154/index.js:190-192" } ],
+      "child_impact_he": "דמות קטנה עומדת ליד הכהן, ובקצה המסך קופצת בועה. הילד לא מקשר ביניהם, ואולי חושב שזו פרסומת או כפתור תפריט.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לעגן את הבועה מעל ראש השליח בעולם (הקרנה למסך), עם זנב שמצביע עליו, וגם הקשה על הדמות עצמה פותחת.",
+      "retest_he": "צילום טלפון: הבועה צמודה לשליח; הקשה על הדמות פותחת את הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס הוא חומת טקסט עם תנאי כפול שילד בן 9 לא יבין",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/nihul154/model.js:48" } ],
+      "child_impact_he": "כותרת של 8 מילים, פסוק מנוקד וכפתור של 13 מילים עם 'אם... אחרת'. ילד לוחץ על הכפתור הצהוב הגדול בלי לקרוא ולא מבין שבחר.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כפתור קצר עם ציור: '🪨🪨 עכשיו' מול '🪨🪨🪨🪨 אם ★★ בעבודה הבאה'. הפסוק בשורה נפתחת. פעם ראשונה: הדגמה קצרה של 'אחר כך'.",
+      "retest_he": "כל כפתור עד 5 מילים; צילום טלפון קריא בלי הגדלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הצגה ראשונה של השליח ואין יד־רמז לבועה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:229-235" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "באמצע הליכה מופיעים דמות, צליל 'פופ' ובועה. אף אחד לא מסביר מה זה שליח, ושהוא ילך אם מתעלמים ממנו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574 (יד־הרמז של הבמאי לא זמינה למסכי הניהול)",
+      "fix_he": "בפעם הראשונה: יד מצביעה על השליח ושורה 'שליח! גע בו'. לכתוב בכרטיס שהוא מחכה עד שתי עבודות.",
+      "retest_he": "שמירה חדשה, עבודה ראשונה: היד מופיעה ונעלמת אחרי ההקשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכישלון בהימור 'אחר כך' לא מורגש ולא מוסבר",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:315-316" }, { "type": "code", "ref": "src/game/nihul154/model.js:48" }, { "type": "code", "ref": "src/game/nihul154/model.js:160" } ],
+      "child_impact_he": "אם קיבל פחות מ־★★ הוא מקבל 2, בדיוק כמו 'עכשיו', ושומע על זה רק בטוסט קצר אחרי העבודה. אין רגע של 'אוי, פספסתי 2', ולא רואים אבנים מגיעות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בסוף העבודה להראות את השליח חוזר עם 2 אבנים ו-2 אבנים שקופות שלא הגיעו, ושורה 'עם ★★ היו 4'. לשקול ש'אחר כך' בכישלון ייתן פחות מ'עכשיו'.",
+      "retest_he": "לבחור 'אחר כך', לסיים עבודה ב־★: רואים בעולם מה הגיע ומה חסר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'לא עכשיו' קטן מדי, והבועה צמודה לכפתור 'משחקים'",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:36" }, { "type": "measure", "ref": "profiles.phone.hud.tightGaps משחקים↔בועת השליח gap=3.8" } ],
+      "child_impact_he": "אצבע של ילד מפספסת את 'לא עכשיו' (40px) או נוגעת ב'משחקים' במקום בבועה ונזרקת לאולם המשחקים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "min-height 48px ל'לא עכשיו'; להרחיק את הבועה לפחות 8px מ'משחקים' (או לעגן אותה לשליח).",
+      "retest_he": "meta.json: אין smallTargets ואין tightGaps סביב הבועה והכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס מסתיר את השליח, את רגלי הכהן ואת כפתורי הסרגל",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/nihul154/index.js:27-28" } ],
+      "child_impact_he": "ברגע שהשליח 'מדבר' הוא נעלם מתחת לכרטיס. הכרטיס גם לא נסגר בנגיעה בעולם ונשאר תלוי בזמן הליכה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "כרטיס נמוך יותר או בצד שמאל, והמצלמה מזיזה קצת כך שהשליח והכהן מעליו. נגיעה בעולם = 'לא עכשיו'.",
+      "retest_he": "צילום טלפון עם כרטיס פתוח: השליח והכהן נראים שלמים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט ההוראה והמקור קטנים מ-12px בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:56" }, { "type": "code", "ref": "src/game/nihul154/index.js:32" }, { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5–13.5px)" } ],
+      "child_impact_he": "'נגע לשמוע' היא ההוראה היחידה ובגודל 11.5px ושקופה למחצה. הפסוק המנוקד לא קריא לילד בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-db 10.5px) ו-src/game/nihul154/index.js:32,56",
+      "fix_he": "הוראה 16px, טקסט משני 12px לפחות ובלי שקיפות; לבדוק את כל הסרגלים של שלב ג.",
+      "retest_he": "meta.json: smallEssentialText ריק בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נגע לשמוע': שגיאת לשון ואין מה לשמוע",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/index.js:226" } ],
+      "child_impact_he": "'נגע' הוא עבר. וגם מצפים לקול ומקבלים כרטיס טקסט.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'גע בו' או 'מה הוא מבקש?'.",
+      "retest_he": "קריאת הקוד והצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: ★★ ומעלה, החלטת שטח, מחסן ההר",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul154/model.js:48" }, { "type": "code", "ref": "src/game/nihul154/index.js:20" }, { "type": "code", "ref": "src/game/nihul154/index.js:213" } ],
+      "child_impact_he": "ילד בן 9 לא יודע שכוכבים הם ציון לעבודה הבאה, ולא יודע איפה 'מחסן ההר'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ציור כוכבים כמו במסך הסיכום ליד התנאי, ואייקון של מחסן שמהבהב בסרגל כשאבנים נכנסות.",
+      "retest_he": "שמירה חדשה: כל מונח בכרטיס מופיע עם ציור.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "ההחלטה אמיתית ובלי קנס: שתי תשובות שמשנות כמה אבנים יש, 'לא עכשיו' לא מעניש, והכפתורים הראשיים גדולים (52px).",
+    "worst": "ילד בן 9 לא יודע מי השליח ומה ההבדל בין התשובות: הבועה רחוקה מהדמות, הכפתור ארוך עם תנאי כוכבים, והכישלון בהימור לא מורגש.",
+    "prototype": "כרטיס DOM על המסך במקום שיחה עם דמות בעולם; טוסט במקום אבנים שמגיעות; ההוראה בגופן 11.5px.",
+    "needs_live": [ "האם ילד מבין את תשובת 'אחר כך' בלי הסבר", "האם הטוסט אחרי העבודה נראה מעל מסך הסיכום", "האם ילד מקשר בין הבועה לדמות", "נוחות הקשה על 'לא עכשיו' באגודל" ]
+  },
+  "sources_flags": [
+    { "claim_he": "אירוע 'סדק' מצטט מידות ג,ד 'אבן שנפגמה פסולה למזבח' לאבני בניין; לבדוק את לשון המשנה ושההמחשה מסומנת", "rule_or_source": "כלל 37: כל טענה עם מקור ובדיקת הלשון במקור (src/game/nihul154/model.js:55)", "verified": false },
+    { "claim_he": "פסוק נדבת המשכן משמש לבניין הורדוס; מסומן 'המחשה', כנראה תקין", "rule_or_source": "כלל 40: לא לערבב פסוקים של תקופה אחרת בבניין הורדוס (model.js:47)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מסך החלטה של שליח עם בחירה אמיתית ובלי עונש, אבל לילד בן 9 בטלפון הוא לא מובן: הבועה לא מחוברת לדמות, הכרטיס עמוס ועם תנאי כוכבים, ואין הדגמה. הכישלון בהימור לא מורגש, וההוראה והמקור קטנים מ-12px."
+}

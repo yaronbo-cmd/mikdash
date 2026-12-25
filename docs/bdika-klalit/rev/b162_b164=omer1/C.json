@@ -1,0 +1,230 @@
+{
+  "row": "b162:b164=omer1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:94 — ברמה 1 המשתנה היחיד הוא 'לא ללחוץ בזמן ה\"הן!\"' (ANSWER 0.9 שנ'); הקציר: כל החלקה למטה של 80px נספרת (act-chag.js:100, m-chag.js:102)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/06-play-mid.jpg — שורה 'שאלו: \"בא השמש?\" — וחכו ל\"הן!\"' וכפתור 🗣 מהבהב בימין" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:102 — הקציר תמיד 40 (זהב); בקריאות רק 'כמה פעמים מיהרתי'. ברמה 1 אין מיומנות לשפר" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — סוף המשחקון לא צולם (measure:profiles.pc.play.timedOut=true, ended=false)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:94-97 — 12 הקשות על אותו כפתור עם המתנה כפויה של 0.9 שנ' אחרי כל אחת (כ-11 שנ' המתנה), ואז 3 החלקות זהות" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h162/act-chag.js:87 — האירוע מיידי בקוד; לא נמדד (measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:96 — ההמתנה ל\"הן!\" היא המכניקה עצמה; לחיצה מוקדמת נותנת 'clash' ולא נבלעת" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:87,104,120 — קריאה: פאנפרה + קול המון (hen) + רטט + ידי ההמון עולות + 'הן!' גדול" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:102 + src/game/h139/act3d.js:80 — שלוש החלקות קציר נותנות תמיד זהב ו'מדויק!' בלי שום דיוק" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 finishAct → X.perfect רק כש-perfect ו-3 כוכבים" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" },
+        { "test_he": "התקדמות נראית (מונה הקריאות)", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:120 (12 עיגולי התקדמות ב-y=120) מול src/game/h139/act3d.js:177 (פס הרמז ב-y=96..134) ; still:pc/08-play-mid.jpg — העיגולים נראים כנקודות כהות מאחורי פס ההוראה" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:119-127 — הכול מצויר על קנבס דו־ממדי: 🌾 ו-🧺 כאמוג'י, הרחיים עיגול אפור, האבוב מלבן מעוגל, הנפות פסים, הגרגרים עיגולים" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:122-123 — רחיים (אבן) ואבוב (מתכת) הם צבע שטוח בלבד" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:121 (A.text('🌾'), A.text('🧺'), '◯'); code:src/game/h162/world162.js — אין שום אביזר של העומר בעולם (grep omer: 0)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — ההמון הוא בובות נייר שטוחות בגושים של חמש, חצי מוסתר מאחורי הכפתור; אין שדה, אין שיבולים בתלת־ממד" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:84 build(){S.sw=0} — אין kohenMesh ואין דמות Meshy; ההמון הוא person() דו־ממדי (src/game/h162/voice162.js:59); still:pc/08-play-mid.jpg — אין כוהן בפריים" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:102,111,113-121 — רמה 2 מוסיפה קלייה ברגע הנכון וטחינה, רמה 3 מוסיפה 13 נפות לפי מה שרואים ותנופה" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:116 hint() — אותו טקסט רמז בכל הרמות, אין יד־רמז באף רמה, אין צל או סימון שנעלם" },
+        { "test_he": "השלבים המשותפים מתקשים", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:83 — ANSWER קבוע 0.9 וקציר זהה בשלוש הרמות; ברמה 3 עדיין 12 קריאות ו-3 החלקות לפני האתגר החדש" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/h162/m-chag.js:85 — רצף הנפות קבוע (אפשר לשנן) ו-13 חזרות; סבירות קיר נמוכה אבל לא נבדק" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h162/voice162.js:44 hen() — קול המון מסונתז לכל קריאה" },
+        { "test_he": "צליל ייחודי להצלחה, שונה מצליל הטעות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:100 — הנפת מגל מוצלחת משמיעה 'crack', אותו צליל של 'הגרגרים השחירו' (act-chag.js:107) ושל תקלה במשחקונים אחרים (act3d.js:91)" },
+        { "test_he": "צליל למושלם נבדל", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:87 — 'fanfare' על כל אחת מ-12 הקריאות, ושוב fanfare על עשרון (act-chag.js:111): אותה חגיגה לכל דבר" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:87 'thud' + רטט על clash" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 X.perfect (fanfare/levelUp) בסוף מושלם" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — פאנפרה + hen + צליל ציון של drain באותו רגע לכל קריאה; דורש האזנה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 MUTE_KEY 'bh_mute'" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:87-89 — המודל מקבל n (ביקור) ומתעלם ממנו; אין שיא אישי; code:src/game/h162/world162.js — העומר לא משאיר דבר בעולם" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:85 — הכול קבוע ובלי שינוי; ברמה 1 הציון כמעט תמיד מלא, אין מה לשפר" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון ציור דו־ממדי שטוח: אמוג'י 🌾 ו-🧺, עיגולים ומלבנים, בלי אף חפץ תלת־ממדי ובלי כוהן",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:119-127" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:84" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מסך כהה עם בובות נייר וכפתור אחד. השדה, השיבולים, המגל, האבוב והרחיים הם ציור ילדים או אמוג'י. זה לא נראה כמו המשחק סביב.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:30 (stationAct מעל קנבס act3d, src/game/h139/act3d.js:153) — אותה שיטה בכל ארבעת משחקוני act-chag ובגלים 4–8",
+      "fix_he": "לבנות את העומר בעולם: שדה שעורים תלת־ממדי, מגל וקופות כמודלים, כוהן ואנשי העיירות מסט הדמויות, אבוב ורחיים כנכסים עם חומר. הקנבס רק לסימון ולרמז.",
+      "retest_he": "צילום בכל שלב (קריאה, קציר, קלייה, טחינה, נפות) ב-800×360: כל חפץ שנוגעים בו הוא מודל עם נפח וחומר, וכוהן Meshy עובד בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 אין מיומנות: 12 הקשות על אותו כפתור עם המתנה כפויה, ואז 3 החלקות שכל אחת מהן מצליחה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:94-97" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:102" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:87,100" }
+      ],
+      "child_impact_he": "הילד לוחץ, מחכה שנייה, לוחץ שוב, 12 פעמים. אחר כך מחליק למטה שלוש פעמים. אין מה לכוון ואין איך להיכשל חוץ מלמהר. אחרי 20 שניות משעמם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את הקריאה והמענה לקצב אמיתי: ההמון עונה באורך משתנה והילד קורא בדיוק בסוף התשובה (שעון של חזן). הקציר: תנועת מגל בזווית ובאורך שקובעים כמה שיבולים נקצרו, ומילוי שלוש קופות שוות.",
+      "retest_he": "שחקן שמקיש מהר ושחקן שמקיש בקצב מקבלים ציון שונה; החלקה עקומה או קצרה בקציר נותנת פחות מזהב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'מדויק!' וזהב על הקציר בלי שום דיוק",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:102" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "הילד מקבל 'מדויק!' על כל החלקה. המילה מאבדת ערך גם במשחקונים שבהם היא באמת קשה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לתת ציון לקציר לפי איכות התנועה, או לא לתת עליו ציון זהב בכלל.",
+      "retest_he": "שלוש החלקות גרועות לא מפעילות X.quick ולא 'מדויק!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונה 12 הקריאות מוסתר מאחורי פס ההוראה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:120" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד לא יודע כמה קריאות נשארו (3 לכל שאלה, 12 בסך הכול). הוא רואה רק שאותה שאלה חוזרת ולא מבין למה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (פס הרמז ב-y=96 בלי שהמשחקון יודע עליו; A.hintY קיים אבל לא בשימוש כאן)",
+      "fix_he": "להזיז את העיגולים מתחת לפס, או להשתמש ב-A.hintY. עדיף: שלוש קריאות לכל שאלה כשלוש להבות או שלושה קולות בעולם.",
+      "retest_he": "בצילום של שלב הקריאה 12 העיגולים גלויים ונספרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שדה עומר בעולם: המצלמה על מבט־על של המקדש מתחת לשכבה כהה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:81-83 (place 0,30,0; cam S6.map.cam)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:119 (rgba(8,10,24,.6) על כל המסך)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הכותרת אומרת 'שדה העומר', אבל רואים את העזרה מלמעלה בחושך. אין מקום בעולם שהוא 'שם קצרו את העומר'.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "כתובת לשדה בספר הכתובות, מחוץ לחומה, עם שיבולים וקופות, ומצלמת עבודה שם.",
+      "retest_he": "צילום הפתיחה של המשחקון מראה שדה ושיבולים, והמקדש ברקע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילים: פאנפרה על כל אחת מ-12 הקריאות, וצליל 'crack' של תקלה על הנפת מגל מוצלחת",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:87" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:100" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:107" }
+      ],
+      "child_impact_he": "חגיגה על כל לחיצה מתישה, והקציר נשמע כמו שבירה. הילד לא שומע מה טוב ומה רע.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "קריאה: רק קול הילד וקול ההמון; פאנפרה פעם אחת אחרי 'קצור!'. מגל: צליל חיתוך שיבולים משלו.",
+      "retest_he": "יומן הצלילים: fanfare לכל היותר פעמיים במשחקון; crack לא מופיע על swing.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הרמות מוסיפות שלבים, אבל השלבים הקיימים לא מתקשים והעזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:83" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:116" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 3 הילד שוב עושה 12 קריאות ו-3 החלקות כמו ברמה 1 לפני שמגיע לחלק החדש. רצף 13 הנפות קבוע ואפשר לשנן אותו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמות גבוהות: קריאות קצרות (שאלה אחת לדוגמה), אורך מענה משתנה, רצף נפות שמשתנה לפי ביקור, רמז שנעלם.",
+      "retest_he": "צילומים של רמות 2 ו-3 (לא צולמו בהרצה הזו) ובדיקה שהקריאה והקציר שונים מרמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טחינה ברמה 2: סיבוב אצבע חופשי בלי התנגדות, קצב או מטרה",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-chag.js:111" }, { "type": "code", "ref": "src/game/h162/act-chag.js:123" } ],
+      "child_impact_he": "שלושה סיבובים מסביב למרכז המסך, בכל מהירות. אין מה ללמוד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רחיים כבדים שמאיצים לאט (משקל), או גריסה גסה מול דקה לפי הקצב.",
+      "retest_he": "סיבוב מהיר מדי או לא אחיד נותן תוצאה שונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין סיבה לחזור: אין זכר בעולם, אין שיא ואין שינוי בין ביקורים",
+      "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-chag.js:87-89" }, { "type": "code", "ref": "src/game/h162/m-chag.js:85" } ],
+      "child_impact_he": "בפעם השנייה הכול זהה בדיוק, ולא נשאר כלום בהר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "העשרון שהוכן נשאר בעזרה או במנחה; שיא של קריאות בלי התנגשות; רצף נפות לפי ביקור.",
+      "retest_he": "ביקור שני שונה ורואים בעולם את מה שנעשה בראשון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של קריאה ומענה מהמשנה ('בא השמש? הן!') עם ידי ההמון שעולות וקול המון מסונתז, ובשלב הנפות: מה שרואים על הנפה קובע את התנועה.",
+    "worst": "ברמה 1, שהיא מה שילד רואה ראשון, אין מיומנות: לחיצה וחכייה 12 פעמים ושלוש החלקות שתמיד מצליחות.",
+    "prototype": "כל המשחקון: ציור קנבס שטוח עם אמוג'י מעל מבט־על כהה של המקדש, בלי שדה, בלי כוהן ובלי אף חפץ תלת־ממדי.",
+    "needs_live": [
+      "האם הקצב של 12 קריאות מרגיש חגיגי או משעמם",
+      "עוצמה והצטברות של פאנפרה + קול המון + צליל ציון בכל קריאה",
+      "שלבי הקלייה, הטחינה, הנפות והתנופה (הרובוט לא שיחק מעבר לקריאה הראשונה)",
+      "רמות 2 ו-3 (לא צולמו)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בשלוש הקריאות האחרונות ('אקצור?') ההמון עונה 'הן!', אבל במשנה התשובה היא 'קצור'.",
+      "rule_or_source": "מנחות י, ג: \"אקצור? והן אומרים לו: קצור\"; קוד: src/game/h162/m-chag.js:96 (emit 'hen' לכל קריאה) ו-act-chag.js:120",
+      "verified": false
+    },
+    {
+      "claim_he": "נוסח הקריאה 'מגל זו?' ו'קופה זו?'; במשנה 'במגל זו?' 'בקופה זו?', וכשחל בשבת גם 'בשבת זו?'.",
+      "rule_or_source": "מנחות י, ג; קוד: src/game/h162/m-chag.js:82 CALLS",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון העומר הוא ציור קנבס שטוח (אמוג'י, בובות נייר, עיגולים) מעל מבט כהה על המקדש, בלי שדה, בלי כוהן ובלי חפץ תלת־ממדי. ברמה 1 אין מיומנות: 12 הקשות עם המתנה ושלוש החלקות שתמיד מקבלות זהב. ברמות 2–3 יש רעיונות טובים (צבע הקלייה, תנועה לפי מה שרואים על הנפה), אבל הן לא צולמו, והשלבים הראשונים לא מתקשים."
+}

@@ -1,0 +1,93 @@
+{
+  "row": "b164:chai164", "reviewer": "A", "itemType": "base",
+  "scores": {
+    "4": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו: הקשה בכל מקום מקדמת את הטיסה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:43-48" },
+        { "test_he": "יעדי מגע 48px ומעלה (HUD שנשאר על המסך)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (צ'יפים 34px גובה, gm-db 44px, רווח 2px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "guess: טיסת מצלמה, אין חפץ" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess: הטיסה לא צולמה; כל pointerdown נספר כהקשה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:45 (רק pointerdown, אין גרירה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h164/pack164.js:46 (מאזין על כל החלון)" }
+      ] },
+    "7": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/h164/pack164.js:381 ('המקדש שלך חי')" },
+        { "test_he": "יד־רמז / רמז שהקשה מקדמת", "result": "fail", "evidence": "code:src/game/h164/pack164.js:378-393 (אין hand ואין שורת 'הקישו להמשך')" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "guess: אין מכניקה, רק צפייה" },
+        { "test_he": "תמיד ברור מה הצעד הבא (כולל הקישור #chai164)", "result": "fail", "evidence": "still:phone/02-ready.jpg, phone/04-drag-right-half.jpg, phone/07-end-budget.jpg; code:src/game/h164/pack164.js:443" }
+      ] },
+    "9": { "score": null, "na_reason_he": "מסך סיום קולנועי: אין פעולה שאפשר להיכשל בה, אין טעות ואין ניסיון חוזר.", "tests": [] },
+    "13": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "unknown", "evidence": "guess: שורות הטיסה לא צולמו; שורות אחרות של אותו רכיב תקינות (still:phone/02-ready.jpg)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (שורת הטיסה 17px עובר; תוויות HUD 10.5px ו'עד כאן בנוי המשחק' 11px נכשל)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "code:src/game/h109/director.js:492 (nowrap); שורה של 79 תווים, הערכה כ-690px לפי measure:profiles.phone.dom.texts (54 תווים = 441px) — נחתכת ב-640px" },
+        { "test_he": "דקדוק ומספרים נכונים", "result": "fail", "evidence": "code:src/game/h164/pack164.js:369,372 ('1 משמרות', '1 נרות')" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:384 (טקסט מלא בכל שורה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h109/director.js:534 (קרני אור מסתובבות 9 שניות)" }
+      ] },
+    "15": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h164/pack164.js:368-374" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h164/pack164.js:391 (שורת אימוג'י '🔥 🕎 🎺 🌿 📜' בלי הסבר)" },
+        { "test_he": "שום תווית לא טוענת דבר שלא נמדד (כלל 55)", "result": "fail", "evidence": "code:src/game/h164/pack164.js:369,372 (Math.max(1,...) ו-menorah||1 ממציאים 1)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:378-393" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הקישור #chai164 לא מראה את הטיסה: נפתחת משמרת שלמה, והסיום מגיע רק בסוף שלה", "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:443 (ENV.chai נבדק רק בתוך finale)" }, { "type": "code", "ref": "src/game/h164/pack164.js:6 (ההערה טוענת 'shows it at once')" }, { "type": "still", "ref": "phone/02-ready.jpg, phone/04-drag-right-half.jpg, pc/09-end-budget.jpg" }, { "type": "measure", "ref": "profiles.phone.play.lines = פתיחת המשמרת בלבד" } ],
+      "child_impact_he": "מי שלוחץ 'שחק' רואה פשפש ו'משמרת לימוד: השומר', לא את 'המקדש שלך חי'. אי אפשר לבדוק את הסיום בלי לשחק משמרת שלמה. אף צילום בראיות לא מראה אותו.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "כש-ENV.chai דלוק: להריץ את chai() מיד אחרי הטעינה (ב-before או ב-create), ורק אחר כך את המשמרת.",
+      "retest_he": "פותחים #chai164: תוך 5 שניות רואים שקיעה, טיסה ושורה זהובה ראשונה; צילום בכל אחת מ-5 התחנות ובמסך הזהב.", "needs_live": false },
+    { "title_he": "מספרים מומצאים ושגיאת דקדוק: '1 משמרות', '1 נרות שהטבת' גם כשהילד לא עשה", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:369 (Math.max(1, st.shifts))" }, { "type": "code", "ref": "src/game/h164/pack164.js:372 (menorah || 1)" } ],
+      "child_impact_he": "הילד קורא '1 נרות שהטבת בו' על דבר שלא עשה. זה מסך של 'הנתונים האמיתיים שלך', וילד ששם לב מבין שזה מזויף. גם בעברית זה שגוי.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כשהמספר 0 להציג שורה בלי מספר (כמו בשורת המזבח); כשהוא 1 לכתוב 'משמרת אחת', 'נר אחד'.",
+      "retest_he": "שמירה עם shifts=1 ו-menorah=0: אין '1 משמרות' ואין '1 נרות'.", "needs_live": false },
+    { "title_he": "אין רמז שהקשה מקדמת; 27 שניות צפייה בלי לדעת שאפשר להמשיך", "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:383-388 (4 תחנות × 5.2 שניות + 3 + 2.8)" } ],
+      "child_impact_he": "ילד בן 9 שסיים משמרת ארוכה רוצה לשחק. הוא לא יודע שהקשה מעבירה הלאה, ומקיש באקראי.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "סימן קטן 'הקישו ›' בפינת השורה הזהובה, שנעלם אחרי ההקשה הראשונה.",
+      "retest_he": "צילום של התחנה הראשונה: יש סימן המשך; אחרי הקשה הוא נעלם.", "needs_live": true },
+    { "title_he": "ההקשה שמקדמת את הטיסה עוברת גם לכפתורי ה-HUD שמתחתיה", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:45 (pointerdown בלי stopPropagation)" }, { "type": "guess", "ref": "שה-HUD (תפריט, משחקים) פעיל בזמן finale; נראה פעיל בכל צילומי המשמרת" } ],
+      "child_impact_he": "ילד שמקיש כדי לקדם עלול לפתוח בטעות את 'משחקים' או את התפריט באמצע הסיום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h164/pack164.js:43",
+      "fix_he": "להסתיר את ה-HUD בזמן הטיסה, או לבלוע את ההקשה בשכבה שקופה מעל העולם.",
+      "retest_he": "הקשה על מקום כפתור 'משחקים' בזמן הטיסה: הטיסה מתקדמת ושום חלון לא נפתח.", "needs_live": true },
+    { "title_he": "השורה הזהובה הארוכה לא נשברת ותיחתך במסך צר", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:492 (white-space:nowrap, 17px)" }, { "type": "code", "ref": "src/game/h164/pack164.js:373 (עד 79 תווים עם 3 חגים)" }, { "type": "measure", "ref": "profiles.phone.dom.texts: 54 תווים = 441px" } ],
+      "child_impact_he": "בטלפון ברוחב 640 תחילת השורה וסופה נעלמים, והילד מאבד דווקא את שמות החגים שעשה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:492",
+      "fix_he": "max-width 92vw ושבירת שורה מותרת ב-.h109-line, או שני חגים בלבד.",
+      "retest_he": "צילום 640×360 של השורה 'המקדש שבנית' עם 3 חגים ארוכים: כולה בתוך המסך.", "needs_live": false },
+    { "title_he": "מסך הזהב מראה ★★★ ושורת אימוג'י בלי משמעות, ומיד אחריו מסך זהב שני של המשמרת", "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:391" }, { "type": "code", "ref": "src/game/h109/director.js:619 (★★★ קבוע)" }, { "type": "code", "ref": "src/game/h164/pack164.js:458 (מסך זהב נוסף)" } ],
+      "child_impact_he": "שלושה כוכבים על דבר שלא דורג, ושני מסכי זהב בתוך כמה שניות. הרגע הגדול של סוף השנה מרגיש כמו עוד 'מושלם'.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:614",
+      "fix_he": "מסך סיום ייחודי לטיסה (בלי כוכבים, עם תמונת המקדש או מספר אמיתי אחד), ומסך המשמרת אחריו קצר יותר.",
+      "retest_he": "צילום מסך הסיום: בלי ★★★, עם משפט אחד ברור.", "needs_live": false },
+    { "title_he": "תוויות ה-HUD בנייד 10.5-11px ויעדים 34px עם רווח 2px", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets, tightGaps (gap 2), smallEssentialText (10.5px)" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "ילד בן 9 בקושי קורא 'ספר מידות' ו'צוותים', ונוגע בכפתור הלא נכון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בנייד: אייקונים 48px עם רווח 8px, תווית 12px לפחות או בלי תווית.",
+      "retest_he": "מדידת hud ב-800×360: אין smallTargets ואין טקסט מתחת ל-12px.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון נכון: טיסה של חצי דקה מעל ההר עם שורות מהנתונים של הילד, בלי משימה, וכל הקשה מקדמת.",
+    "worst": "הקישור #chai164 לא מגיע לסיום בכלל: נפתחת משמרת רגילה, ואף צילום לא מראה את הטיסה.",
+    "prototype": "מספרים ממולאים ב-1 כשאין נתון, מסך זהב גנרי עם ★★★ ושורת אימוג'י, ובלי סימן המשך.",
+    "needs_live": ["האם השורות הזהובות קריאות מעל שמי השקיעה", "האם 27 שניות ארוכות מדי לילד אחרי משמרת", "האם הקשה בזמן הטיסה נוגעת בכפתורי HUD", "צלצול הפעמון ועוצמתו", "האם ילד מבין את שורת האימוג'י"]
+  },
+  "sources_flags": [
+    { "claim_he": "האימוג'י 🕎 הוא בדרך כלל חנוכייה בת 9 קנים, והוא מוצג כסמל המקדש במסך הסיום. המנורה במקדש בת 7 קנים.", "rule_or_source": "שמות כה, לב: \"וששה קנים יצאים מצדיה\" (6 + הקנה האמצעי = 7)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הקישור #chai164 לא מראה את הטיסה. היא רצה רק בסוף משמרת שלמה, ולכן אין עליה אף ראיה מצולמת. בקוד: מספרים מומצאים ('1 נרות'), אין רמז שהקשה מקדמת, שורה ארוכה שלא נשברת, ומסך זהב גנרי. לא מאושר."
+}

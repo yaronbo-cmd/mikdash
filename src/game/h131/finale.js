@@ -15,6 +15,8 @@
  * waterPath, finResult). Every place: BOOK.s08 (wood, reeds, yesod, stakes, work.lime / jar / water / logs, stand.south, cam.end).
  *   FINALE_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dab } from '../olam/tnu-pic.js';   // ── tzevet-10 ── (one soft brush: object 45)
+import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import { LINES, QUICK } from './model.js';
 import { FIN, finLoad, finSave, wipe, cover, clothStep, whiteAll, pullable, waterPath, finResult, cellsOf, STAKE, SIDES } from './frame-model.js';
@@ -25,6 +27,7 @@ import { createVoices } from '../h129/sound129.js';
 import { fingers, MOUSE } from '../h113/acts.js';
 import { createGang, createBeat, onPlane, clamp, ease, lerp } from '../h109/kit.js';
 import { LOOK_RING_K } from '../world/look.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S8 = BOOK.s08, W8 = S8.work, F = S8.floor, Y1 = S8.top, WD = S8.wood, MID = S8.mid;
 /** the act's shots ([eye], [aim]; המחשה) and numbers: the grip's reach round a timber's end (px), how far the crew carries a timber
@@ -226,7 +229,7 @@ export const FINALE_ACT = {
       for (const s of [-1, 1]) { const h = new T.Mesh(new T.TorusGeometry(0.17, 0.045, 5, 10, Math.PI), Mt.y8clay); h.position.set(s * 0.33, 1.15, 0); h.rotation.z = s * -Math.PI / 2; jar.add(h); } }
     jar.position.set(W8.jar[0], F, W8.jar[1]);
     // the white on the yesod: a canvas over the poured place, a cell an amah (the patches a little grey)
-    const CPX = 8, cv = document.createElement('canvas'); cv.width = FIN.NX * CPX; cv.height = FIN.NZ * CPX;
+    const CPX = OR ? 16 : 8, cv = document.createElement('canvas'); cv.width = FIN.NX * CPX; cv.height = FIN.NZ * CPX;
     const cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv); try { tex.colorSpace = T.SRGBColorSpace; } catch (e) { /* */ }
     const whiteM = new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     const white = new T.Mesh(new T.PlaneGeometry(FIN.NX, FIN.NZ), whiteM); white.rotation.x = -Math.PI / 2; white.position.set(FIN.X0 + FIN.NX / 2, Y1 + 0.025, FIN.Z0 + FIN.NZ / 2); white.renderOrder = 4; root.add(white);
@@ -236,7 +239,7 @@ export const FINALE_ACT = {
     const shade = (c) => { const h = ((c * 2654435761) >>> 0) % 17; return patch.has(c) ? `rgb(${222 + h % 6},${214 + h % 5},${196 + h % 7})` : `rgb(${246 + h % 9},${244 + h % 8},${236 + h % 9})`; };
     function paint(all) {
       if (all) cx.clearRect(0, 0, cv.width, cv.height);
-      for (let c = 0; c < CELLS.length; c++) if (CELLS[c] && Fs.mask[c] && (all || !A.painted[c])) { A.painted[c] = 1; const i = c % FIN.NX, j = Math.floor(c / FIN.NX); cx.fillStyle = shade(c); cx.fillRect(i * CPX, j * CPX, CPX, CPX); }
+      for (let c = 0; c < CELLS.length; c++) if (CELLS[c] && Fs.mask[c] && (all || !A.painted[c])) { A.painted[c] = 1; const i = c % FIN.NX, j = Math.floor(c / FIN.NX); if (OR) dab(cx, i * CPX, j * CPX, CPX, shade(c), c); else { cx.fillStyle = shade(c); cx.fillRect(i * CPX, j * CPX, CPX, CPX); } }
       tex.needsUpdate = true;
     }
     A.painted = new Uint8Array(CELLS.length);
@@ -294,7 +297,7 @@ export const FINALE_ACT = {
     }
     // the ropes: from each puller's hands to the timber's end
     const ropeM = new T.MeshStandardMaterial({ color: '#7A5A32', roughness: 0.95 });
-    const ropes = []; for (let i = 0; i < NK.PULLN; i++) { const r = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 1, 6), ropeM); r.visible = false; root.add(r); ropes.push(r); }
+    const ropes = []; for (let i = 0; i < NK.PULLN; i++) { const r = new T.Mesh(new T.CylinderGeometry(KELIM ? 0.06 : 0.1, KELIM ? 0.06 : 0.1, 1, 6), ropeM); r.visible = false; root.add(r); ropes.push(r); }
     const UPV = new T.Vector3(0, 1, 0), RV = new T.Vector3(), RA = new T.Vector3(), RB = new T.Vector3();
     function ropeStep(dt) {
       for (const w of crew) {
@@ -368,7 +371,8 @@ export const FINALE_ACT = {
     }
     async function giveWay(k) {
       const Tm = tim[k]; Tm.s = Tm.sT = Tm.s * NK.SLIDE; Tm.free = 1; Fs.n++;
-      V.thud(); V.knock(1.8); V.groan(); X.shake(NK.SHAKE, 0.42);   // (a heavy wood sound, the screen shaken NK.SHAKE s) try { if (X.haptic) X.haptic(BUZZ); } catch (e) { /* */ }
+      V.thud(); V.knock(1.8); V.groan(); X.shake(NK.SHAKE, 0.42);   // (a heavy wood sound, the screen shaken NK.SHAKE s) ── tzevet-5: a line break (R16) ──
+        try { if (X.haptic) X.haptic(BUZZ); } catch (e) { /* */ }
       const at = { x: GRIP_AT[0], y: Y1 + 0.5, z: GRIP_AT[1] }; X.dust(at.x, F + 0.6, at.z, 14, 3);
       X.quick(at, 'יוצאת!', Tm.g.children[0]); ev('free:' + k);
       // the crew takes it the rest of the way, then to the pile

@@ -1,0 +1,240 @@
+{
+  "row": "b164:b164=parim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:190 | still:phone/07-hit.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה, מרווח 8px, בלי חפיפה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:172 (ry=75 בגובה 360) + :232 (לוחית 44×32) | still:phone/05-play-early.jpg | measure:profiles.phone.hud.counts.smallTargets=12" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:239 (✋ מצויר במקום האצבע בשלב הזריעה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h164/act-shana.js:189 (בשלב הזריעה כל אצבע נוספת מקבלת 'sow') | guess" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:116 (up ו-pointercancel מוחקים את האצבע; השלב נשאר sow ונגיעה חדשה ממשיכה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess (לוחיות במרכז העליון והתחתון, וסיבוב יד סביב שולחן ברוחב 600px: דורש בדיקה חיה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:216 (8 מילים) + :223 (שורת משנה ארוכה מעליה) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:212-221 (רק טקסט; אין A.hand) | still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:177-243 (אין הדגמה לזריעה בסיבוב ולא לחלוקת ימין/שמאל של הכבשים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:218 (ימין/שמאל בלי כפתורים מצוירים) + :232 ('אתמול' מסומן בגוון בלבד)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:197-198 (רק טקסט צף 1.4 שניות) + src/game/h139/act3d.js:151 | code:src/game/h164/m-shana.js:165-167 (הלוחית הנכונה לא מוצגת גם אחרי טעויות)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:167 (טעות מחזירה 'wrong' והשלב נשאר start)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:168 (40/20/10, אין טיימר, אין הפחתה)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:195 (סיבוב נגד כיוון השעון לא עושה כלום, בשקט) + :186 (בטלפון הקשה במרכז אביה נרשמת כהקוץ)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl) | still:phone/07-hit.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:234 (שמות המשמרות 9px) | measure:profiles.phone.hud.smallEssentialText (10.5px)" },
+        { "test_he": "ניגודיות וקריאות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת המשנה יושבת על כפתור 'השלב הבא' וטקסט שקוף מבצבץ; 'היום השני של החג' מכסה את שורת הלוחיות העליונה) | still:phone/07-hit.jpg (יחזקאל/פתחיה/הפצץ חופפות ושמותיהן נחתכים)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:232 (לוחיות 'אתמול' רק בגוון כהה מעט; הלוחית המאירה בשלב הכבשים רק בצבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:236 (פעימה של כ-1.6 הרץ, לא הבהוב)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:198,200,223 ('חוזרין חלילה', 'לנותרות', 'סוכה נה, ב') | still:phone/05-play-early.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:216-223 (משמר, לוחית, פייס, חוזרין חלילה: בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:177-243 | still:phone/08-end-budget.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הלוחיות בצדדים חופפות, והקשה על הלוחית הנכונה נרשמת כטעות",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:172 (ry=(H-210)/2=75 ב-360px; המרחק בין לוחיות שכנות בצד 22px, הלוחית 44×32 ורדיוס הפגיעה 26)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:186 (הלולאה מחזירה את האינדקס הנמוך: הקשה במרכז אביה מחזירה הקוץ, במרכז פתחיה מחזירה הפצץ)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:131 startOf: ביום השישי של החג ההתחלה היא אביה" },
+        { "type": "still", "ref": "phone/05-play-early.jpg, phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "ביום השישי הילד יודע את התשובה, מקיש על 'אביה' ושומע חבטה ו'החמצה'. הוא חושב שהוא טעה ומפסיק להבין את הכלל.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בגובה נמוך לפרוס את 24 הלוחיות כך שאין חפיפה (שתי שורות, קשת רחבה, או גובה מינימלי לאליפסה), ולבחור את הלוחית הקרובה ביותר ולא את הראשונה בטווח.",
+      "retest_he": "ב-800×360 וב-640×360: הקשה במרכז כל אחת מ-24 הלוחיות בוחרת את אותה לוחית, ואין חפיפה בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הכבשים: חצי מסך ימני ושמאלי כפתורים בלתי נראים, והקשה על הלוחית המאירה עלולה לעשות 'הלאה'",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:190 (f.x > W/2 = כבש, אחרת = הלאה; שום כפתור לא מצויר)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:218 (ההוראה 'ימין: כבש... שמאל: הלאה')" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:188-190 (הלאה בלי כבש מחזיר null: לא קורה כלום)" }
+      ],
+      "child_impact_he": "ילד מקיש על הלוחית שמאירה, כמו שלימדו אותו בשלב הקודם. אם היא בצד שמאל, במקום כבש הוא מקבל 'הלאה' או שום דבר. נראה לו שהמשחק שבור.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הקשה על הלוחית המאירה מניחה כבש; 'הלאה' כפתור גלוי ליד הלוחית או גרירת כבש מהערימה ללוחית. בלי חלוקת מסך בלתי נראית.",
+      "retest_he": "בכל יום, כשהלוחית המאירה בצד שמאל: הקשה עליה מניחה כבש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: אין הדגמה, וההוראה מבקשת להבין 'הפר האחרון של אתמול' מגוון דהוי",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (24 לוחיות, שורת משנה, שורת הוראה של 8 מילים, בלי יד)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:216, :232 (אתמול מסומן רק בגוון 200,180,130 מול 215,208,190)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38 (רק טקסט); docs/bdika-klalit/shared.md §5 (אין יד בגלים 4–8)" }
+      ],
+      "child_impact_he": "בן 9 רואה טבעת של שמות שאינו מכיר ושתי שורות טקסט. הוא לא יודע מה זה 'פר של אתמול' ולא מה יקרה כשיקיש. הוא מקיש באקראי עד שמשהו עובד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "הדגמה של 2 שניות: יד מראה את פרי אתמול יורדים על הלוחיות (אסימון פר על כל אחת), עוצרת על האחרונה ומקישה על הבאה. הוראה של עד 5 מילים, למשל 'הפר הבא: אחרי האחרון'. פרי אתמול מוצגים כפרים על הלוחיות, לא כגוון.",
+      "retest_he": "ילד שלא קרא בוחר את הלוחית הנכונה עד הניסיון השלישי (מבחן 'הילד התמים').",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעות בלוחית: רק טקסט שנעלם אחרי 1.4 שניות, והתשובה הנכונה אף פעם לא מוצגת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:197-198 (נאמר 'האסימון מחליק הלאה', אבל שום אסימון לא מצויר זז)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (חלון חי של 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:165-168 (אין הסלמה: אחרי 2 טעויות שום רמז)" }
+      ],
+      "child_impact_he": "הילד לא רואה בעולם מה קרה ולאן לתקן. אחרי שתי טעויות הוא פשוט מקיש על כל הלוחיות לפי הסדר עד שאחת מצליחה, ולא לומד את הכלל.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "באמת לצייר את האסימון מחליק ללוחית הבאה; אחרי טעות שנייה הלוחית הנכונה פועמת; הטקסט נשאר עד הקשה הבאה.",
+      "retest_he": "רצף פריימים אחרי הקשה שגויה: רואים אסימון זז ולוחית נכונה מסומנת לפחות 2 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיבוב היד עובד רק עם כיוון השעון; נגד הכיוון לא קורה כלום ואין הסבר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:195 (זורעים רק כש-sectorOf === D.cur)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:174 (cur עולה באחד: רק כיוון השעון)" }
+      ],
+      "child_impact_he": "ילד שמסובב לכיוון השני, או מדלג מהר מעל לוחית, מסובב ומסובב ושום אסימון לא נופל. הוא לא יודע למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "חץ כיוון מצויר על השולחן מהלוחית הנוכחית; סיבוב הפוך נותן רמז ('לכיוון החץ'); הלוחית שמחכה לאסימון זוהרת.",
+      "retest_he": "סיבוב נגד כיוון השעון מציג רמז תוך שנייה; דילוג מהיר לא משאיר את היד תקועה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שמות המשמרות בגופן 9px, ותוויות ה-HUD 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:234 (px: 9)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: צוותים/מלכים/ספר מידות/היום/הפרויקט 10.5px" },
+        { "type": "still", "ref": "phone/05-play-early.jpg, pc/07-play-early.jpg (במחשב 9px על 1600 רוחב: כמעט לא קריא)" }
+      ],
+      "child_impact_he": "השמות הם כל המשחק, והם זעירים. ילד מתקרב למסך ומנחש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:121",
+      "fix_he": "שם לוחית 13px לפחות בטלפון (לקצר ללוחית רחבה יותר או לשתי שורות) ולהגדיל במחשב; תוויות ה-HUD 12px לפחות.",
+      "retest_he": "מדידת גופן לכל טקסט בקנבס ובדום: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסטים נערמים זה על זה: שורת המשנה על כפתור 'השלב הבא', וכותרת היום על הלוחיות",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg ו-phone/07-hit.jpg ('השלב הבא: חנוכת הבית' מבצבץ מתחת לשורת המשנה; 'היום השני של החג' מעל יהויריב/ידעיה)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:22 (lawFit ב-y 46) ו-:203 (פופ היום ב-y 194, על שורת הלוחיות העליונה)" }
+      ],
+      "child_impact_he": "שתי שורות טקסט בשכבות; קשה לקרוא את שתיהן, והלוחיות העליונות מוסתרות ברגע שצריך לבחור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "להסתיר את כפתור 'השלב הבא' בזמן משחקון, ולהעביר את כותרת היום למרכז השולחן.",
+      "retest_he": "צילומי פתיחה ואמצע בטלפון: אין טקסט שקוף מבצבץ ואין טקסט על לוחית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מידע רק בצבע: לוחיות 'אתמול' והלוחית המאירה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:232" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (ההבדל בין בז' לבז' כהה מעט)" }
+      ],
+      "child_impact_he": "ההבדל עדין מאוד, ובמסך בשמש או לילד עם עיוורון צבעים הוא נעלם. זה בדיוק הרמז היחיד לתשובה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "פר קטן על כל לוחית של אתמול (או חותמת), ומסגרת עבה וחץ ללוחית המאירה.",
+      "retest_he": "צילום בגווני אפור: עדיין רואים מי הקריב אתמול ואיזו לוחית מאירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: חוזרין חלילה, משמר, פייס, לנותרות, ציטוטי גמרא",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:198, :200, :217, :223" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יודע ארמית ולא יודע מה זה 'משמר'. הודעת הטעות עצמה ('חוזרין חלילה') היא עוד מונח שהוא לא מבין, כך שגם התיקון לא עוזר.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "הודעות ההוראה והטעות בעברית פשוטה ('ממשיכים מאיפה שאתמול נגמר'); הלשון המקורית נשארת בשורת המשנה, עם תמונה של 24 משמרות כוהנים ליד השולחן.",
+      "retest_he": "קריאת כל מחרוזת שמופיעה בשלבי start/sow/lambs: אין מונח בלי ציור או הסבר במילים פשוטות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החפצים שהשחקן פועל עליהם הם מלבנים דו־ממדיים ואמוג'י, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:175 (TOK = אמוג'י 🐂🐏🐐🐑) ו-:229-240 (השולחן disc והלוחיות rr בקנבס דו־ממדי)" },
+        { "type": "still", "ref": "phone/07-hit.jpg (שורת אמוג'י שטוחה מעל עיגול אפור)" }
+      ],
+      "child_impact_he": "זה נראה כמו לוח משחק מודבק על הרצפה, לא כמו שולחן בלשכת הגזית. אין מה למשש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:121",
+      "fix_he": "שולחן ולוחיות תלת־ממדיים בעולם, ואסימונים מגולפים (פר, איל, שעיר, כבש) שנופלים על הלוחיות.",
+      "retest_he": "צילום טלפון: כל לוחית ואסימון הם חפץ עם נפח וצל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ה-HUD העליונה בטלפון: יעדים קטנים וצפופים, נשארת בזמן המשחקון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: צ'יפים 34px גובה, כפתורי gm-db 50×44 עם מרווח 2px; 'צוותים' חופף ל'מסך הבית' (gap 0, overlap true)" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "אצבע שמכוונת ל'היום' פותחת 'ספר מידות'. בזמן המשחקון השורה מעל ההוראה גוזלת מקום מהשולחן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משחקון לכווץ את השורה לכפתור תפריט אחד; מחוץ למשחקון יעדים 48px ומרווח 8px.",
+      "retest_he": "מדידת hud בטלפון: smallTargets=0 ו-tightGaps=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביום הראשון של החג ההוראה מדברת על 'אתמול' שלא קיים; והדגל 🚩 מופיע ברמה 1 בלי הסבר",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:154 (yesterday ריק ביום 1) ו-act-shana.js:216 (אותה הוראה)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:238 (הדגל מצויר תמיד; ברמה 1 אין שאלת דגל)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (דגל על מימן)" }
+      ],
+      "child_impact_he": "ב-15 בתשרי הילד מחפש 'פר של אתמול' שאין. הדגל האדום מושך עין ולא אומר כלום.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ביום הראשון: 'מתחילים ביהויריב, הראשונה'. ברמה 1: שורה קצרה ליד הדגל 'המשמר שלך'.",
+      "retest_he": "פתיחה ביום 1 (תאריך מדומה): ההוראה מתאימה ללוח.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של מנקלה (יד שזורעת אסימון על כל לוחית) הוא מכניקה אמיתית, ובשלב הכבשים הלוחית האחרונה 'מרימה יד' ומתנדנדת: טעות שנראית בעולם (act-shana.js:236).",
+    "worst": "בטלפון הלוחיות בצדדים חופפות והקשה על התשובה הנכונה נרשמת כטעות; ושלב הכבשים מבוסס על חצאי מסך בלתי נראים, בלי הדגמה.",
+    "prototype": "לוח דו־ממדי של מלבנים ואמוג'י מודבק מעל רצפת הלשכה, שמות בגופן 9px, וטקסט מתנה במקום הדגמה.",
+    "needs_live": [
+      "האם בן 9 מבין בלי הסבר מה זה 'אחרי הפר האחרון של אתמול'",
+      "נוחות סיבוב היד סביב השולחן באצבע, בטלפון לרוחב",
+      "קצב: כמה זמן לוקח יום שלם (זריעה + 14 כבשים) והאם יש זמן מת",
+      "רמות 2 ו-3 (דגל היום, שתי לוחיות) לא צולמו: row time budget",
+      "640×360 לא צולם: החפיפה צפויה להחמיר",
+      "קריאות שמות 9px במסך אמיתי ובשמש"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקת המנקלה מעניינת, אבל לילד בן 9 בטלפון היא לא מובנת ולא אמינה: אין הדגמה, ההוראות במונחים לא מוכרים, הלוחיות חופפות וההקשה הנכונה נרשמת כטעות, ושלב הכבשים מסתמך על חצאי מסך בלתי נראים. טעויות מוצגות רק בטקסט שנעלם, והגופנים זעירים. לא מאושר."
+}

@@ -12,6 +12,8 @@
  * only here; the cups go up finished.
  *   CHOTEM_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { streamGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, press, stroke, replace, test, result, right, empty, betterPair, wouldTear, DK, WINE, SIDES } from './chotem-model.js';
@@ -42,37 +44,37 @@ function make(m, X) {
     if (cups[side]) root.remove(cups[side]);
     const g = cupMesh(X, DA.CUP_R); g.position.set(CX[side], TOP, TZ.stand[1]); g.name = 'h134-cup-' + side; root.add(g); cups[side] = g;
     const lq = new T.Mesh(new T.CylinderGeometry(DA.CUP_R * 0.95, DA.CUP_R * 0.7, 1, 16), side === 'water' ? Mt.y11water : Mt.y11wine); lq.visible = false; g.add(lq); lvlM[side] = lq;
-    const st = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 8), side === 'water' ? Mt.y11water : Mt.y11wine); st.visible = false; root.add(st); streams[side] = st;
+    const st = new T.Mesh(OR ? streamGeo(T) : new T.CylinderGeometry(1, 1, 1, 8), side === 'water' ? Mt.y11water : Mt.y11wine); st.visible = false; root.add(st); streams[side] = st;
     const ring = new T.Mesh(new T.TorusGeometry(1, 0.08, 6, 24), Mt.y11hollow); ring.rotation.x = Math.PI / 2; ring.position.y = DA.CUP_R * 1.72; ring.visible = false; g.add(ring); g.userData.hole = ring;
   }
   for (const s of SIDES) castCup(s);
   // ── the bow drill: a spindle with its copper bit, the head (a stone cap), the bow and its string
   const drill = new T.Group(); root.add(drill);
-  const spindle = new T.Mesh(new T.CylinderGeometry(0.012, 0.012, 0.42, 8), Mt.y11wood); spindle.position.y = 0.21; drill.add(spindle);
-  const bit = new T.Mesh(new T.ConeGeometry(0.016, 0.05, 8), Mt.y11copper); bit.rotation.x = Math.PI; bit.position.y = -0.02; drill.add(bit);
-  const head = new T.Mesh(new T.CylinderGeometry(0.045, 0.05, 0.05, 12), Mt.y11white); head.position.y = 0.44; drill.add(head);
+  const spindle = new T.Mesh(new T.CylinderGeometry(0.011, 0.013, 0.42, 16), Mt.y11wood); spindle.position.y = 0.21; drill.add(spindle);
+  const bit = new T.Mesh(new T.ConeGeometry(0.016, 0.05, 18), Mt.y11copper); bit.rotation.x = Math.PI; bit.position.y = -0.02; drill.add(bit);
+  const head = new T.Mesh(OR ? new T.LatheGeometry([[0, -0.012], [0.022, -0.014], [0.04, -0.006], [0.05, 0.012], [0.046, 0.03], [0.03, 0.042], [0, 0.046]].map(([x, y]) => new T.Vector2(x, y)), 32) : new T.CylinderGeometry(0.045, 0.05, 0.05, 12), OR ? new T.MeshStandardMaterial({ color: '#C9BFAE', roughness: 0.75 }) : Mt.y11white); head.position.y = 0.44; drill.add(head);
   const bow = new T.Group(); drill.add(bow); bow.position.y = 0.24;
-  const bowArc = new T.Mesh(new T.TorusGeometry(0.22, 0.01, 6, 20, Math.PI * 0.7), Mt.y11woodD); bowArc.rotation.z = Math.PI * 0.15; bowArc.position.set(0, -0.12, 0.04); bow.add(bowArc);
+  const bowArc = new T.Mesh(new T.TorusGeometry(0.22, 0.01, 10, 44, Math.PI * 0.7), Mt.y11woodD); bowArc.rotation.z = Math.PI * 0.15; bowArc.position.set(0, -0.12, 0.04); bow.add(bowArc);
   const string = box(X, Mt.y11rope, -0.2, -0.003, 0.035, 0.2, 0.003, 0.041, bow);
   // (build 134, the review: the pressure had no picture — three beads up a little post beside the head light 1, 2, 3; a bead whose
   // pressure would tear the cup now is red, and lit it burns red)
   const redS = new T.MeshBasicMaterial({ color: '#E0402A' });
-  const gauge = [1, 2, 3].map((n) => { const q = new T.Mesh(new T.SphereGeometry(0.014, 8, 6), Mt.y11woodD); q.position.set(0.085, 0.405 + n * 0.03, 0); drill.add(q); return q; });
+  const gauge = [1, 2, 3].map((n) => { const q = new T.Mesh(new T.SphereGeometry(0.014, 18, 12), Mt.y11woodD); q.position.set(0.085, 0.405 + n * 0.03, 0); drill.add(q); return q; });
   box(X, Mt.y11woodD, 0.08, 0.41, -0.005, 0.09, 0.53, 0.005, drill);
   // level 1: the gold ring of the right bore round the drill's foot, and the bore's own ring
   const rightRing = new T.Mesh(new T.TorusGeometry(1, 0.06, 6, 28), Mt.y11glow); rightRing.rotation.x = Math.PI / 2; rightRing.visible = lv === 1; root.add(rightRing);
   // ── the test handle (wood), the basin under the stand (the world's), the smith and the kohen, two pourers
   const handle = new T.Group(); root.add(handle); handle.position.set(TZ.stand[0] + DA.HANDLE[0], TOP - 0.25, TZ.stand[1] + DA.HANDLE[1]);
-  box(X, Mt.y11woodD, -0.025, -0.25, -0.025, 0.025, 0.25, 0.025, handle); const knob = new T.Mesh(new T.SphereGeometry(0.05, 10, 8), Mt.y11wood); knob.position.y = 0.27; handle.add(knob);
+  box(X, Mt.y11woodD, -0.025, -0.25, -0.025, 0.025, 0.25, 0.025, handle); const knob = new T.Mesh(new T.SphereGeometry(0.05, 28, 18), Mt.y11wood); knob.position.y = 0.27; handle.add(knob);
   const Bt = createBeat(X), gang = createGang(X), crew = [];
   function castMen() {
     gang.clear(); crew.length = 0;
-    const sm = gang.add(TZ.stand[0] + 0.95, TZ.stand[1] - 0.35, { role: 'hold', crew: 2, fx: TZ.stand[0], fz: TZ.stand[1] }); if (sm && sm.a) sm.a.fixedY = NY; crew.push(sm);
-    for (const dx of [-0.45, 0.45]) { const w = gang.add(TZ.stand[0] + dx, TZ.stand[1] - 0.8, { role: 'hold', item: 'jar', crew: 3, fx: TZ.stand[0], fz: TZ.stand[1] }); if (w && w.a) w.a.fixedY = NY; crew.push(w); }
+    const sm = gang.add(TZ.stand[0] + (HERO_K < 1 ? 2.1 : 0.95), TZ.stand[1] - (HERO_K < 1 ? 0.9 : 0.35), { role: 'hold', crew: 2, fx: TZ.stand[0], fz: TZ.stand[1] }); if (sm && sm.a) sm.a.fixedY = NY; crew.push(sm);
+    for (const dx of [-0.45, 0.45]) { const w = gang.add(TZ.stand[0] + (HERO_K < 1 ? dx * 1.2 - 1.9 : dx), TZ.stand[1] - (HERO_K < 1 ? 1.5 : 0.8), { role: 'hold', item: 'jar', crew: 3, fx: TZ.stand[0], fz: TZ.stand[1] }); if (w && w.a) w.a.fixedY = NY; crew.push(w); }
   }
   // ── the camera: the bench from the south, the cups big (each about a quarter of the screen's width)
-  const cam0 = X.camera, fov0 = cam0.fov;
-  const home = (d = 0) => { lens(X, DA.FOV); X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 32 : DA.FOV;   // ── bamai-2 ──
+  const home = (d = 0) => { lens(X, FOV9); if (HERO_K < 1) X.shot([TZ.stand[0] + 1.6, NY + 2.55, TZ.stand[1] + 5.6], [TZ.stand[0] + 0.05, TOP + 0.8, TZ.stand[1] - 0.2], d); else X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const g2 = () => Math.max(MIN_GRIP * px360(), 26);
   const headScr = () => scrOf(head.getWorldPosition(new T.Vector3()));
@@ -164,7 +166,7 @@ function make(m, X) {
     const side = S.sel, x = CX[side]; drill.position.x += (x - drill.position.x) * Math.min(1, dt * 8); drill.position.z = TZ.stand[1];
     const pr = pressure(), C = S.c[side];
     drill.position.y = TOP + DA.CUP_R * 0.32 + 0.02 - [0, 0.004, 0.009, 0.016][pr];
-    if (A.bow) { spindle.rotation.y += dt * 30; bow.position.x = Math.sin(A.t * 9) * 0.04; }
+    if (A.bow) { spindle.rotation.y += dt * 30; bow.position.x = Math.sin(A.t * 9) * (HERO_K < 1 ? 0.1 : 0.04); }
     V.whistle(A.bow ? 0.25 + pr * 0.25 : 0);
     gauge.forEach((q, j) => { const n = j + 1, bad = wouldTear(S, side, n), on = pr >= n; const mt = bad ? (on ? redS : Mt.y11bad) : on ? Mt.y11glow : Mt.y11woodD; if (q.material !== mt) q.material = mt; });
     for (const s of SIDES) {
@@ -199,7 +201,7 @@ function make(m, X) {
       X.line(resumed ? '' : 'אגודל אחד לוחץ על ראש המקדח, השני מושך את הקשת. נקב היין רחב יותר: שני הספלים צריכים להתרוקן יחד', resumed ? 0 : 5500);
       drill.position.set(CX[S.sel], TOP + 0.06, TZ.stand[1]);
       try { addEventListener('keydown', onKey); addEventListener('keyup', onKey); } catch (e) { /* */ }
-      try { X.stages.hero.place({ x: TZ.kohen[0], z: TZ.kohen[1], face: TZ.stand.slice() }); } catch (e) { /* (the kohen by the smith, in the picture) */ }
+      try { X.stages.hero.place(HERO_K < 1 ? { x: TZ.stand[0], z: TZ.stand[1] - 0.95, face: TZ.stand.slice() } : { x: TZ.kohen[0], z: TZ.kohen[1], face: TZ.stand.slice() }); if (HERO_K < 1 && X.hands) { const q = { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 1, y: 0, z: 0 }, look: new T.Vector3(), stay: true }; X.hands(() => { if (A.test || A.finished) return null; drill.updateWorldMatrix(true, true); bow.localToWorld(q.R.set(-0.23, -0.02, 0.04)); head.localToWorld(q.L.set(0, 0.05, 0)); q.look.set(drill.position.x, TOP + 0.15, TZ.stand[1]); return q; }); } } catch (e) { /* (the kohen by the smith, in the picture) */ }
       X.wait(0.9).then(() => { if (!A.ended) hint(); });
       ev(resumed ? 'resume' : 'begin'); keep();
     },
@@ -212,7 +214,7 @@ function make(m, X) {
     cancel() { A.pr = null; A.bow = null; A.hd = null; keep(); },
     wants(p) { if (!p) return true; if (A.pr || A.bow) return true; return onHead(p) || onBow(p) || onKnob(p) || !!onCup(p); },
     holds() { return !!(A.pr || A.bow || A.hd); },
-    lensFov: DA.FOV,
+    lensFov: FOV9,
     end() { A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('cupsWork', false); },
     at() { return V3(X, TZ.stand[0], TOP, TZ.stand[1]); },
     dbg() {

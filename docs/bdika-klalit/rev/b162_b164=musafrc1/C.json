@@ -1,0 +1,219 @@
+{
+  "row": "b162:b164=musafrc1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:63-69 (קצב ההקשות נמדד, סטיית תקן מול ממוצע CV<=0.22 ונדנוד)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/07-play-early.jpg (שורה 'ימין: החזיקו תקיעה אחת ארוכה' וכפתור חצוצרה פועם)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-rc.js:61 (התקיעה נותנת תמיד 40 'זהב' בלי שום דיוק; ברמה 1 חצי מהניקוד חינם)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (הריצה לא הגיעה לסוף: play.timedOut=true, ended=false)" },
+        { "test_he": "אין חזרות מיותרות / אין הקשה סתמית", "result": "fail", "evidence": "code:src/game/h162/m-rc.js:35-47 (ברמות 2-3: 24 או 35 גרירות זהות, המאגר שווה בדיוק לצורך, אין החלטה)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "unknown", "evidence": "measure:profiles.pc.timings.readyMs=78260 (מעבר ארוך עד תחילת העבודה, אבל בלי GPU לא ניתן לשפוט)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:45,74 (בזמן ההחזקה אין שום מד או שינוי בציור; שחרור מוקדם = רק buzz(10) בשורה 52, במחשב שקט לגמרי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:43-45" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (fanfare+perfect+good+vibrate [12,30,18] באותו tGame 31151)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב = X.quick 'מדויק!', טוב = X.hit בלבד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/11-burst-hit-3.jpg (אחרי 450ms הזוהר כבר דועך ולא מכסה את השורה)" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:37,53 (כל הקשה = אותו thud; נדנוד = רטט בלבד; אירוע stepUp בלי טיפול)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "still:pc/08-hit.jpg ; code:src/game/h162/act-rc-regel.js:71-73 (24 הכהנים הם צלליות דו־ממדיות מצוירות על קנבס, על פס אפור דו־ממדי)" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, מתכת, בשר)", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:62 (חלקי הפר = מלבנים מעוגלים בצבע אחיד עם כיתוב)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:59,74-75 (שעיר ופר באימוג'י 🐐🐂 בגודל 70, כפתורים 🎺 👣)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת הכהנים היא רצועת כתמים לבנים בלי צורה מזוהה)" },
+        { "test_he": "הדמויות מהסט החדש, בתנוחת עבודה ליד החפץ, עם אנימציה", "result": "fail", "evidence": "code:src/game/h162/voice162.js:59-63 (person() מצייר דמות בקנבס דו־ממדי, לא דמות Meshy); still:pc/15-end-budget.jpg" },
+        { "test_he": "החפץ המרכזי עצמו בתלת־ממד", "result": "pass", "evidence": "still:pc/08-hit.jpg (הפר הוא מודל Meshy אמיתי, kit157.js:60-61)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:24-27 (רמה 2: חלוקת 24 נושאים; רמה 3: שעיר קודם, ואיל עם 11)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (אין אף צילום של רמה 2 או 3)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:57 (אותה שורת רמז לכל רמה; אין צל או עזרה ברמה 1 שנעלמת אחר כך)" },
+        { "test_he": "אין קיר קושי, ויש עלייה אמיתית", "result": "fail", "evidence": "code:src/game/h162/m-rc.js:20 (הצעדה זהה בכל הרמות: STEPS 8, CV 0.22; החלוקה טריוויאלית כי מוסיפים עד שמתיישר)" }
+      ] },
+    "11": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:30,37 (thud גם להקשת צעד וגם לבחירה שגויה בשעיר/פר)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:47 (starPop כשחלק מתיישר)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds (perfect + good ב-tGame 31151)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:52-53 (תקיעה קצרה ונדנוד: רטט בלבד, אין צליל)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect עם fanfare)" },
+        { "test_he": "צליל לפעולה המרכזית (החצוצרה)", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:50-51 (fanfare כללי, אותו צליל כמו 'שורה' וכמו סוף שלב; אין צליל חצוצרה בזמן ההחזקה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ui.js (grep mute)" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:24-27 ; code:src/game/h162/plan162.js:31 (הישג 'בצעד אחד')" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:45,54 (רק S.climb של הציור הדו־ממדי; הפר לא זז ולא עולה, ובסוף רק ניצוצות)" },
+        { "test_he": "רואים שיפור בין ביקורים", "result": "fail", "evidence": "code:src/game/h162/m-rc.js:22 (makeMusafRC מתעלם ממספר הביקור n)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "שורת 24 הכהנים וחלקי הפר הם ציור דו־ממדי על הקנבס, לא בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:62-73" }, { "type": "code", "ref": "src/game/h162/voice162.js:59-63" } ],
+      "child_impact_he": "הילד רואה רצועה של בובות נייר לבנות קטנות על פס אפור שחוצה את הכבש באלכסון ומתחיל על הרצפה. זה לא נראה כמו כהנים שנושאים בשר במעלה הכבש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/voice162.js:59",
+      "fix_he": "להחליף את person() בדמויות Meshy בעולם (kohenMesh), כל אחת נושאת חלק תלת־ממדי, והולכות על משטח הכבש עצמו.",
+      "retest_he": "צילום רמה 1 בצעדה: הכהנים עומדים על הכבש, בגובה הנכון, עם חלקים בידיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פר שלם וחי עומד ליד הכבש בזמן שנושאים את חלקיו",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/15-end-budget.jpg" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:28" } ],
+      "child_impact_he": "הילד לא מבין מה נושאים: הפר עומד שלם על הרצפה ולא זז עד הסוף, והשורה עולה בלעדיו.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "בזמן הצעדה החלקים עצמם (עטופים) עולים עם הנושאים, והפר השלם לא מוצג או מוצג רק לפני החלוקה.",
+      "retest_he": "צילום אמצע הצעדה וסופה: אין פר חי ליד הכבש, החלקים על המזבח בסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שעיר ופר ברמה 3, וכפתורי החצוצרה והצעד, הם אימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:59" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:74-75" }, { "type": "still", "ref": "pc/08-hit.jpg" } ],
+      "child_impact_he": "בחירת 'מה קרב ראשון' היא בין שני אימוג'י גדולים על מסך שקוף, לא בין בהמות בעולם. נראה כמו חידון באפליקציה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "השעיר והפר כמודלים בעולם (lambMesh/ambientDmut), הקשה עליהם עצמם.",
+      "retest_he": "צילום רמה 3 בשלב השעיר: שתי בהמות תלת־ממדיות בעולם, נבחרות במגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 אין כמעט משחק: החזקה של שנייה ו-8 הקשות",
+      "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-rc.js:23-25" }, { "type": "code", "ref": "src/game/h162/m-rc.js:20" } ],
+      "child_impact_he": "הילד מחזיק כפתור, מקיש 8 פעמים, וזה נגמר בפחות מ-15 שניות. אין יחידה שלמה, אין תחושת עבודה (כלל 28).",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה 1 לתת חלק מהחלוקה (למשל 4 חלקים עם צל שמראה כמה), ולהאריך את הצעדה עם מקצב שמשתנה במעלה הכבש.",
+      "retest_he": "ספירת פעולות ברמה 1 ומשך המשחקון; יחידה שלמה שנגמרת ברגע סיפוק בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התקיעה נותנת 40 'זהב' ו'מדויק!' בלי שום מיומנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-rc.js:61" }, { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "measure", "ref": "profiles.pc.eventLog.feedback: quick מדויק! ב-tGame 31151" } ],
+      "child_impact_he": "ההצלחה הגדולה הראשונה, עם הבזק זהב ו'מדויק!', מגיעה רק על החזקת כפתור. חצי מהניקוד של רמה 1 חינם, ו'מושלם' מאבד ערך.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לתקיעה משתנה: אורך מדויק (לא קצר ולא ארוך מדי), או תקיעה-תרועה-תקיעה בתבנית; זהב רק לביצוע מדויק.",
+      "retest_he": "שחרור מוקדם ומאוחר נותנים ציון שונה; זהב רק לטווח הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חלוקת הנושאים היא מילוי עד שמתיישר, בלי החלטה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-rc.js:22,35-47" } ],
+      "child_impact_he": "המאגר שווה בדיוק לצורך, וחלק שמתיישר מסומן בזהב. מוסיפים אחד-אחד עד שמתיישר, 24 או 35 פעמים. אין סיכון ואין חשיבה, רק גרירות זהות (כלל 22).",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "פחות נושאים מהנדרש בהתחלה, או אילוצים (כהן חזק נחשב לשניים, חלקים שמתחלפים), כך שיש החלטה; לקצר את החזרה.",
+      "retest_he": "ברמה 2: יש לפחות דרך אחת להיכשל בחלוקה, והילד צריך לתכנן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזמן החזקת החצוצרה אין שום משוב, ושחרור מוקדם שקט לגמרי",
+      "dim": 2, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:45,52,74" }, { "type": "code", "ref": "src/game/h162/m-rc.js:62" } ],
+      "child_impact_he": "הילד לוחץ ולא רואה מד, לא שומע צליל. אם עזב מוקדם, במחשב לא קורה כלום (רק רטט בטלפון), והוא לא יודע למה לא עבר.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "צליל חצוצרה שמתחיל בלחיצה ונשמע לאורך ההחזקה, טבעת התמלאות סביב הכפתור, ובשחרור מוקדם צליל קטוע ומילה 'ארוכה יותר'.",
+      "retest_he": "רצף פריימים בזמן החזקה: הטבעת מתמלאת; שחרור אחרי 0.5 שנייה: מילה וצליל קטוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצעדה: כל הקשה אותו thud, והנדנוד בלי צליל ובלי תנועה בעולם",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:37,53,73" } ],
+      "child_impact_he": "הילד לא שומע אם הקצב שלו טוב. הנדנוד מופיע רק כרעידה של בובות הנייר, והפר והעולם לא מגיבים.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "פעימת קצב חוזרת (תוף או צעדים) שמראה את הקצב הנכון, צליל צעד אחר כשהקצב יציב, וחריקה או מטען מתנדנד בעולם כשהוא לא.",
+      "retest_he": "הקשות אחידות מול לא אחידות נותנות צליל ותמונה שונים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מלבן כהה שטוח מופיע ליד הפר ברגע ההצלחה",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-hit.jpg" } ],
+      "child_impact_he": "ברגע ה-+40 מופיע ליד הפר משטח שחור מוזר שנראה כמו באג.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:864",
+      "fix_he": "לבדוק מה נוצר ברגע X.hit/quick ליד נקודת ה-place (ייתכן שמשטח של אפקט בלי שקיפות).",
+      "retest_he": "רצף פריימים סביב ההצלחה בלי משטח כהה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החצוצרות מקבלות fanfare כללי, אותו צליל של 'שורה' ושל סוף שלב",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:50-51" }, { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.perfect=[fanfare,ui,perfect,good]" } ],
+      "child_impact_he": "רגע התקיעה, הלב של המשחקון, נשמע כמו כל ניצחון אחר. אין צליל חצוצרה.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/audio.js:209",
+      "fix_he": "צליל חצוצרות כסף ייעודי (גם לשלב השש תקיעות), שמתחיל בלחיצה; fanfare רק לסוף.",
+      "retest_he": "יומן צלילים: שם צליל ייחודי לתקיעה, שונה מסיום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמות לא נבדלות בעזרה, והצעדה זהה בכל רמה",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-rc.js:20" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:57" }, { "type": "measure", "ref": "levels[0].skipped='row time budget'" } ],
+      "child_impact_he": "רמה 3 ארוכה יותר אבל לא קשה יותר: אותו קצב, אותה סבולת, אותה שורת רמז. אין צל או עזרה שיורדת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סבולת קצב שמצטמצמת לפי רמה, משקל כבד יותר לאיל, וברמה 1 צל שמראה כמה נושאים לכל חלק.",
+      "retest_he": "טבלת רמות: פרמטר אחד לפחות שמשתנה בכל רמה, וצילומים של רמות 2-3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם אחרי המשחקון",
+      "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:45,54" } ],
+      "child_impact_he": "בסוף יש ניצוצות בראש הכבש, אבל הפר עדיין למטה ואין שינוי במזבח. אין סיבה לחזור חוץ מהרמה הבאה.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "החלקים מונחים על המזבח ונשרפים; שיא אישי של קצב אחיד שנשמר ומוצג בכניסה הבאה.",
+      "retest_he": "אחרי סיום: מבט על המזבח מראה את החלקים; בכניסה חוזרת מוצג השיא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה של הצעדה בקצב אחד היא רעיון אמיתי (מדידת אחידות ההקשות), והפר עצמו הוא מודל תלת־ממדי טוב.",
+    "worst": "רמה 1 היא החזקת כפתור ו-8 הקשות, עם 40 זהב חינם על ההחזקה, וכל מה שהילד 'מזיז' הוא ציור דו־ממדי שלא נמצא על הכבש.",
+    "prototype": "שורת הכהנים כבובות נייר על פס אפור, חלקי הפר כמלבנים עם כיתוב, שעיר ופר באימוג'י, כפתורי אימוג'י; פר חי שלא זז.",
+    "needs_live": [
+      "האם הקשה בקצב מרגישה כמו צעדה ויש בה כיף",
+      "תחושת ההחזקה של החצוצרה באגודל ימין בטלפון",
+      "עוצמת הצלילים והאם thud חוזר 8 פעמים מעייף",
+      "משך המעבר עד תחילת העבודה במכשיר עם GPU",
+      "רמות 2 ו-3 לא צולמו בכלל: נדרש צילום של החלוקה ושל שלב השעיר",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "במוסף ראש חודש שני פרים, איל ושבעה כבשים; המשחקון מציג פר אחד בלבד ואיל, בלי כבשים.",
+      "rule_or_source": "במדבר כח, יא: \"פרים בני בקר שנים ואיל אחד כבשים בני שנה שבעה תמימם\"",
+      "verified": true
+    },
+    {
+      "claim_he": "בחצוצרות על הקרבנות תקעו תקיעה, תרועה ותקיעה, לא תקיעה ארוכה אחת כפי שהמשחקון דורש.",
+      "rule_or_source": "תמיד ז, ג: \"תקעו והריעו ותקעו\" (על הנסכים)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של צעדה בקצב אחד היא רעיון טוב, אבל ברמה 1 היא כל המשחק: החזקה ו-8 הקשות, עם זהב חינם על ההחזקה. כל מה שהשחקן פועל עליו (הכהנים, החלקים, השעיר) הוא ציור דו־ממדי או אימוג'י, לא בעולם, ולחצוצרה אין משוב בזמן ההחזקה. לא מאושר."
+}

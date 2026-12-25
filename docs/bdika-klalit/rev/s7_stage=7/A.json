@@ -1,0 +1,203 @@
+{
+  "row": "s7:stage=7",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו: ראשי התמוכות הם האחיזה, אין כפתורי צד במשחקון", "result": "pass", "evidence": "code:src/game/h129/vault.js:466-472 | still:phone/05-stage-20s.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה: באחיזות של הקשת כן (רדיוס 64 לפחות), ב-HUD העליון לא (50x44, שבבים בגובה 34)", "result": "fail", "evidence": "code:src/game/h129/vault.js:36 | measure:profiles.phone.hud.counts.smallTargets=13" },
+        { "test_he": "מרווח 8px בלי חפיפה ב-HUD", "result": "fail", "evidence": "measure:profiles.phone.dom.gaps צוותים/מסך הבית overlap=true, gap 0" },
+        { "test_he": "החפץ עוקב אחרי האצבע (התמוכה זזה עם הלחיצה)", "result": "unknown", "evidence": "code:src/game/h129/vault.js:298 shoreSet לפי הלחיצה; הרובוט לא נגע (eventLog.inputCount=0)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך ולהפך", "result": "pass", "evidence": "code:src/game/h129/vault.js:517 holds() + src/game/h109/director.js:426; אבל שני אגודלים שהחטיאו את הטבעת ונלחצים פנימה הם צביטה (guess)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h129/vault.js:483 up() מאפס את הלחיצה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg ראשי התמוכות בשליש התחתון, משני הצדדים" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg גלולת המטרה יושבת על ראש הקשת, ושורת ההוראה על קורות התמוכות" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg כ-20 מילים בשתי שורות; code:src/game/h129/vault.js:281,332 (גם שלב הטריזים כ-25 מילים); code:src/game/h129/gazit.js:390" },
+        { "test_he": "יד־רמז שמדגימה בדיוק את המכניקה", "result": "fail", "evidence": "code:src/game/h129/vault.js:288 היד רק על תמוכה אחת, והמשחק מחכה לשני אגודלים יחד (src/game/h129/model.js:461)" },
+        { "test_he": "היד נעלמת כשמתחילים נכון (ולא בכל מגע)", "result": "fail", "evidence": "code:src/game/h109/director.js:473-575 hintSeen בכל מגע שמגיע למשחקון, גם מחוץ לאחיזה" },
+        { "test_he": "מונחים מוכרים או מומחשים", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg תמוכה, חוט האנך, אבני משקל, כתפיים בלי המחשה; חוט האנך קו דק בקושי נראה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg עד phone/08-stage-90s.jpg אחרי 7 שניות השורה נעלמת (vault.js:287, 7000ms) ונשארת רק יד אחת" },
+        { "test_he": "בהליכה: ברור לאן הולכים", "result": "unknown", "evidence": "still:phone/02-ready.jpg 'בחרו עבודה ולכו אל יתד' ואין יתד בפריים, רק עיגול 🌉 עם חץ; הרובוט הלך בקריאה ישירה (play.plan)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h129/vault.js:312-313 הרגל זזה מהחוט, אבק, חריקה, שורה 'לחצו פנימה' / 'הרפו מעט'; code:vault.js:260 סדק נשאר" },
+        { "test_he": "סימן הטעות לא מוסתר", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg אור בתפר העליון (lift) מופיע בראש הקשת, בדיוק מתחת לגלולת המטרה" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/base141/ui.js:493 'נסה שוב' בסיכום; הסדק נשאר עד סוף העבודה (כוונה)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h129/model.js:461 שום דבר לא מתחיל לפני ששני האגודלים על התמוכות; קצב המשקולות 3 שניות הוא חלק מהמכניקה" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h109/director.js:959-972 '−20' על כל נזק (לפי כלל 31 של בעל המשחק; סתירה לפרוטוקול, לא ממצא נפרד)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h129/model.js:461 עם אגודל אחד בלבד שום דבר לא קורה, בלי שורה ובלי יד (היד כבר נעלמה במגע הראשון)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg; still:phone/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts צוותים/מלכים/ספר מידות/היום/הפרויקט 10.5px, הזמנות/צוותים/מחסן/שליחים 10.5px, 'המטרה' 11px" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText גלולת המטרה 13.5px; שורת ההוראה 17px עוברת" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg טקסט בהיר על רקע כהה" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h129/vault.js:290-300 מצב הרגל נראה במקום (מרחק מהחוט) ובאבק" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: אין רצף פריימים בשלב זה" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg משפט ארוך ומקצועי; code:src/game/h129/gazit.js:332,390 משפטים של 20-30 מילים" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h129/vault.js:281 תמוכה, חוט האנך, כתפיים; code:src/game/h129/vault.js:332 טריז, פיגום; אין המחשה ייעודית" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls אין קישור חיצוני" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h129/model.js:46-50 מילים חיוביות; הקשת אף פעם לא קורסת (model.js:498)" },
+        { "test_he": "המחשה מסומנת", "result": "pass", "evidence": "code:src/game/h129/vault.js:454 '(המחשה)'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחק מחכה לשני אגודלים, אבל היד מראה רק אחד ונעלמת במגע הראשון",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:461" },
+        { "type": "code", "ref": "src/game/h129/vault.js:288" },
+        { "type": "code", "ref": "src/game/h109/director.js:473" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" }
+      ],
+      "child_impact_he": "ילד שם אגודל אחד על התמוכה כמו שהיד מראה. היד נעלמת, השורה כבר נעלמה אחרי 7 שניות, ושום דבר לא זז. הוא לא יודע שצריך גם את האגודל השני ונתקע.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:575",
+      "fix_he": "שתי ידיים מונפשות, אחת על כל תמוכה, עד ששני האגודלים מחזיקים. אגודל אחד בלבד: היד השנייה מהבהבת ומילה קצרה 'גם ביד השנייה'.",
+      "retest_he": "ילד בן 9 בלי הסבר: שני אגודלים על התמוכות עד הניסיון השני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה כ-20 מילים עם מונחים לא מוכרים",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h129/vault.js:281" },
+        { "type": "code", "ref": "src/game/h129/vault.js:332" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:390" }
+      ],
+      "child_impact_he": "בן 9 לא קורא שתי שורות של 'תמוכה' ו'חוט האנך' ב-7 שניות. גם בשאר העבודות בשלב השורות ארוכות.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה של עד 5 מילים ('שני אגודלים: דחפו פנימה'), והמונחים מוצגים בתוויות קטנות על החפץ עצמו לרגע.",
+      "retest_he": "ספירת מילים בכל X.line של השלב; צילום רגע ההוראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'לחצו פנימה' הוא בפועל גרירה פנימה, ולא לחיצה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:480" },
+        { "type": "code", "ref": "src/game/h129/model.js:472-478" }
+      ],
+      "child_impact_he": "ילד שלוחץ ומחזיק בלי להזיז נותן כוח אפס. הרגל בורחת והקשת נסדקת, והוא לא מבין למה, כי הוא 'לחץ'.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "מילה מדויקת ('דחפו פנימה'), ויד שמראה החלקה פנימה בשני הצדדים; בתחילה תגובה גלויה לעוצמת הדחיפה.",
+      "retest_he": "בדיקה חיה: כמה ילדים מחזיקים במקום בלי להזיז.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גלולת המטרה יושבת על ראש הקשת, בדיוק במקום שבו מופיע אור הטעות",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h129/vault.js:300-302" }
+      ],
+      "child_impact_he": "כשהוא לוחץ חזק מדי, האור בתפר העליון מופיע מתחת לגלולה, והוא לא רואה מה הוא עשה לא נכון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משחקון הגלולה מתכווצת לפינה, או שהמצלמה ממסגרת את ראש הקשת מתחת לפס העליון.",
+      "retest_he": "צילום רגע lift בטלפון: האור בתפר גלוי במלואו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז נעלמת בכל מגע, גם במגע שפספס",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:473" },
+        { "type": "code", "ref": "src/game/h109/director.js:575" }
+      ],
+      "child_impact_he": "מגע ליד הטבעת ולא עליה מעלים את היד לתמיד, והילד נשאר בלי רמז.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:575",
+      "fix_he": "המשחקון מסמן 'התחלה נכונה', ורק אז היד נעלמת; אחרי 6 שניות בלי התקדמות היא חוזרת.",
+      "retest_he": "מגע מחוץ לאחיזה: היד נשארת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים זעירים ויעדים קטנים ב-HUD העליון והתחתון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts: smallTargets=13, smallText=20" },
+        { "type": "measure", "ref": "profiles.phone.dom.gaps: צוותים חופף למסך הבית" }
+      ],
+      "child_impact_he": "תוויות של 10.5px לא נקראות בטלפון, ולחיצה על 'צוותים' עלולה לפתוח את מסך הבית.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px לפחות, כפתורים 48x48, ולהסתיר את רוב הפס בזמן משחקון.",
+      "retest_he": "מדידת DOM ב-800x360 וב-640x360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה: 'לכו אל יתד', ואין יתד שנראה בפריים",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.plan: הרובוט הלך בקריאה ישירה" }
+      ],
+      "child_impact_he": "ילד לא יודע מה זה יתד ואיפה הוא. רק עיגול 🌉 קטן עם חץ מרמז על הכיוון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "חץ על הרצפה אל העבודה הקרובה, והמילה 'עבודה' במקום 'יתד'.",
+      "retest_he": "בדיקה חיה: הזמן מהפתיחה עד המגע הראשון בעבודה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המגע בעולם עצמו: אחיזות גדולות על ראשי התמוכות בטווח האגודלים, והמשחק לא מתחיל להעניש לפני ששני האגודלים מחזיקים.",
+    "worst": "רגע הפתיחה של הקשת: יד אחת מראה אגודל אחד, המשחק מחכה לשניים, והשורה של 20 מילים נעלמת אחרי 7 שניות. ילד עלול להיתקע בלי לדעת למה.",
+    "prototype": "ההדרכה: שורות ארוכות מלשון האיפיון, מונחים בלי המחשה, וחוט אנך דק שבקושי נראה בטלפון.",
+    "needs_live": [
+      "כמה זמן לוקח לילד להגיע ברגל לעבודה הראשונה",
+      "האם ילדים לוחצים ומחזיקים במקום במקום לגרור פנימה",
+      "נוחות להחזיק שני אגודלים כ-30 שניות (10 משקולות, 3 שניות כל אחת)",
+      "האם חוט האנך והאור בתפר נראים במסך טלפון אמיתי",
+      "האם אגודלים שפספסו את הטבעת מפעילים צביטה שמרחיקה את המצלמה",
+      "שמיעות החריקה כסימן לעומס"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "נבדקה רק תחילת השלב (הליכה ופתיחת הקשת הראשונה), כי הרובוט לא נגע במשחק. המגע בעולם טוב, אבל ההדרכה לא עובדת לבן 9: יד אחת למשחק שדורש שני אגודלים, שורה של 20 מילים עם מונחים לא מוכרים, ו'לחצו' שהוא בעצם גרירה. גם ה-HUD מכסה את ראש הקשת ואת סימן הטעות, וגופני ה-HUD זעירים."
+}

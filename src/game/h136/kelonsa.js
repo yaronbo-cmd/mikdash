@@ -9,6 +9,9 @@
  * a tap on a pocket's pole brings it up. A crack in the plaster that grows, the seat that moves away: what the lean looks like.
  *   KELONSA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── ayin 9–15 ── ── /ayin ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as K from './kelonsa-model.js';
@@ -17,6 +20,8 @@ import { own, SH13 } from './world.js';
 import { award, extra, hurt, finish, V3, lens, voices13, ring, HANDS, dp } from './kit13.js';
 import { fingers } from '../h113/acts.js';
 
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { barHands } from '../dmuyot/yadayim.js';
 const S13 = BOOK.s13, KS = S13.kelonsa, FR = S13.front, HW = S13.heichalWall, RAD = Math.PI / 180;
 export const SEC_COL = Object.freeze(['#78B4F0', '#F0C850', '#D08CF0']);   // each wall section's colour: its waiting pole's ring and its band on the front
 export const KT = Object.freeze({ FOV: 44, GRIP: 34, CHOOSE: [[-86.5, 74, 28], [-86.5, 60, -14]], PICK_R: 70 });   // (the choice: from over the hall's south end, inside it — z 38 was in the wing's wall)
@@ -88,6 +93,7 @@ function make(m, X) {
     const y = KS.scaffold.y, h = KS.scaffold.half, x0 = HW.x1 + 0.3, x1 = FR.x0 - 0.3;
     const deck = new T.Mesh(X.props.geo.box, Mt.y13wood); deck.scale.set(x1 - x0, 0.25, h * 2); deck.position.set((x0 + x1) / 2, y - 0.12, z); deck.receiveShadow = true; scaf.add(deck);
     for (const x of [x0 + 0.3, x1 - 0.3]) for (const s of [-1, 1]) { const leg = new T.Mesh(X.props.geo.box, Mt.y13woodD); leg.scale.set(0.25, y - S13.hallFloor, 0.25); leg.position.set(x, (y + S13.hallFloor) / 2, z + s * (h - 0.2)); scaf.add(leg); }
+    if (MNOF) chizuk(T, scaf).scaffold(x0 + 0.3, z - h + 0.2, x1 - 0.3, z + h - 0.2, S13.hallFloor, y - 0.2);   // ── tzevet-10 ── (K1-54)
     SH13.scaf = [x0, z - h, x1, z + h, y];
   }
   function buildWaiting() {
@@ -112,7 +118,13 @@ function make(m, X) {
     own('pole' + S.cur, true); buildRail(S.cur); buildScaffold(S.cur); buildWaiting();
     // (level 1: the place's shadow — where the locked pole lies)
     ghost.visible = lv === 1; ghost.scale.set(KS.len, 2 * KS.r, 2 * KS.r); ghost.position.set((KS.lock.w + KS.lock.e) / 2, KS.y, S.cur);
-    try { X.stages.hero.place({ x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }
+    // ── bamai-2 ── (on our side of the pole, beside its strap, both hands on it: he slides it and it does not hide his face)
+    if (HERO_K < 1) {
+      try { X.stages.hero.place({ x: -86.5 - 2.3, z: S.cur + KS.r + 0.85, face: [-86.5 - 2.3, S.cur] }); } catch (e) { /* */ }
+      const ax7 = { x: 1, y: 0, z: 0 }, grip7 = () => { const p = S.phi * RAD, d = (X_7 - poleG.position.x) / Math.cos(p); ax7.x = Math.cos(p); ax7.y = Math.sin(p); return { x: X_7, y: KS.y + d * Math.sin(p) - KS.r * 0.45, z: S.cur + KS.r * 0.85 }; }, X_7 = -88.8;
+      X.hands(barHands({ at: () => (S.cur == null ? null : grip7()), axis: ax7, gap: 1.0 }));
+    } else
+    try { X.stages.hero.place(TNU_CUT ? { x: HW.x1 + 1.8, z: S.cur + KS.r + 1.2, face: [-86.5, S.cur] } : { x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }   // ── ayin 9–15 ── (the physics eye: the pole ran through his legs and his back was in the wall: he stands clear of both) ── /ayin ──
   }
   gear();
   // ── the screen: the strap and the ring where they are now
@@ -202,7 +214,7 @@ function make(m, X) {
     // the live cracks: in the corners and between the sections, as wide as the lean's difference
     for (let k = cracks.children.length - 1; k >= 0; k--) cracks.remove(cracks.children[k]);
     const SE = K.KL.SECT[lv] || K.KL.SECT[1];
-    const crackAt = (z, w) => { if (w < 0.01) return; const c = new T.Mesh(X.props.geo.box, Mt.y13crack); c.scale.set(0.05, 8 + w * 10, 0.05 + w * 0.8); c.position.set(FR.x0 - 0.02, KS.y - 1, z); cracks.add(c); };
+    const crackAt = (z, w) => { if (w < 0.01) return; const c = new T.Mesh(OR ? crackGeo(T) : X.props.geo.box, Mt.y13crack); c.scale.set(0.05, 8 + w * 10, 0.05 + w * 0.8); c.position.set(FR.x0 - 0.02, KS.y - 1, z); cracks.add(c); };
     crackAt(-29.6, S.d[0]); crackAt(29.6, S.d[S.d.length - 1]);
     for (let i = 1; i < SE.length; i++) crackAt(SE[i][0], Math.abs(S.d[i] - S.d[i - 1]));
     // (the seat's mark in the front's inner face moves east with its section: drawn live here for the poles of this level)

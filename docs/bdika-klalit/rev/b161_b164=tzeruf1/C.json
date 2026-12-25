@@ -1,0 +1,229 @@
+{
+  "row": "b161:b164=tzeruf1",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "itemType_note_he": "כרטיס ידע בתוך משמרת שלב ב: מיון שלושה פריטים למדפים ואז הקשה לפי סדר. אין מיומנות יד, ולכן סווג כחידון.",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:142-155 (רק בחירת מדף ובחירת סדר: תשובה נכונה או שגויה, בלי דיוק)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/06-play-mid.jpg (שורת 'מצורע עני: כל דבר למדף שלו' מובנת, אבל מה שייך לאיזה מדף דורש ידע מוקדם)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:138-139,144 (שתי היונים זהות במסך, ואחת מהן 'נכונה' רק לחטאת: טעות במזל נספרת)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (הרובוט לא הגיע לסוף: meta play.ended=false)" },
+        { "test_he": "אין הצלחה במזל, בהמתנה או בהקשה סתמית", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:144 (אפשר לעבור בניסוי וטעייה: 3 פריטים, 3 מדפים, אין תוצאה לטעות מלבד ניקוד)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:146,153 (שני שלבים קצרים, בלי המתנה; 1.8 שניות בסוף kit160.js:52)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:171-177 (אין נעילה בין גרירות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:177 (צליל pop) + :182 (האייקון מופיע על המדף)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב מקבל X.quick 'מדויק!', טוב לא) ; m-common.js by()" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק כש-perfect ו-3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" },
+        { "test_he": "כל הצלחה מקבלת ניקוד והבזק (כלל 51, 64)", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:146,153 (ניקוד רק פעמיים בכל הכרטיס, בסוף כל שלב; לאירוע placed אין מטפל act-cards5.js:178)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:162,182 (אימוג'י על עיגול קרם בקנבס דו־ממדי; ל-TZERUF_ACT אין build בכלל) ; still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים", "result": "na", "evidence": "code:src/game/h161/act-cards5.js:164-186 (אין חפצים תלת־ממדיים)" },
+        { "test_he": "אפס placeholder", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (מלבני קרם עם מילה, אימוג'י)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (היונה 🕊 לבנה על עיגול קרם, כמעט בלתי נראית)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:164-170 (אין kohenMesh ואין המביא; בשאר שלושת הכרטיסים יש) ; still:pc/08-play-mid.jpg (רק קיר ורצפה)" }
+      ] },
+    "8": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:181 (ההבדל היחיד: בלי ציון המקור) ; m-cards5.js:136-139" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:139 (פריט עודף שחוזר לבעלים)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:181 (המקור מוצג רק ברמה 1)" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:144-155 (אין כישלון סופי)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:173 (הרמת פריט בלי צליל)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:174,177 ('pop')" },
+        { "test_he": "צליל למושלם שונה מטוב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 (זהב וטוב מנגנים אותו 'good')" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:174,177 ('thud') + buzz :178" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:178 (reader → 'fanfare')" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess (לא נבדק בקוד השמע המשותף)" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:137 (שלושה מקרים בסבב לפי מספר הביקור, אחר כך חוזרים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:164-186 (אין build ואין world sync לכרטיס)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess (אין שיא אישי לכרטיס בקוד שנקרא)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "כל הכרטיס הוא אימוג'י על עיגולים ומלבנים דו־ממדיים, בלי אף חפץ או דמות בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:162-186 (TZERUF_ACT בלי build; TZ_IC אימוג'י; A.disc/A.rr)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה טופס מיון מעל קיר מטושטש. אין כבש, אין יונה, אין כהן ואין מזבח. זה מרגיש כמו דף עבודה ולא כמו משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס ה-act3d); אותה שפה בכרטיסי נזיר, מצורע, בכור (act-cards5.js:24,113,126)",
+      "fix_he": "להעמיד את מה שהאיש הביא כדגמים תלת־ממדיים (כבש, שתי יונים בכלוב, צנצנת שמן) ליד שער ניקנור, עם הכהן והמביא; את המדפים להחליף בשלוש עמדות בעולם (שולחן או שלט), ולגרור את החיה עצמה.",
+      "retest_he": "צילום אמצע משחק בטלפון ובמחשב: כל פריט שגוררים הוא דגם עם נפח, והכהן נראה ליד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי היונים נראות זהות, אבל רק אחת מהן 'נכונה' לחטאת: טעות במזל",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:131-132 (items tor,tor עם as chatat,olah לפי מיקום)" },
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:144 (x.as !== shelf → sortErr)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:182 (שתי היונים מצוירות אותו 🕊)" }
+      ],
+      "child_impact_he": "ילד שיודע בדיוק שיונה אחת לחטאת ואחת לעולה גורר יונה לעולה ושומע 'לא המדף הזה'. הוא לא יכול לדעת למה, מאבד את ה'מדויק' ומסיק שהמשחק לא הוגן. קורה במחצית מהפעמים במצורע עני ובנזיר שנטמא.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "פריטים זהים צריכים להתקבל בכל מדף שמתאים לאחד מהם (בדיקה לפי סוג ומקומות פנויים, לא לפי אינדקס).",
+      "retest_he": "במצורע עני: לגרור קודם את היונה השמאלית לעולה ואז את השנייה לחטאת: בלי טעות ובציון זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה היא שאלת זיכרון של 3 פריטים שאפשר לפתור בניסוי וטעייה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:142-155" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:177,182 (מוצגים בדיוק המדפים הנדרשים, אז אפשר לפסול)" }
+      ],
+      "child_impact_he": "כ-6 פעולות לכרטיס. מי שלא יודע פשוט מנסה מדף אחר עד שמצליח, ומקבל כוכבים פחות בלי שום תוצאה בעולם. אין 'הארד פאן' ואין רגע של שליטה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h160/m-common.js (base: ניקוד 40/20/10 בלי תוצאה בעולם) ; אותו דפוס בכרטיסי דרגה 5",
+      "fix_he": "לתת לסדר משמעות בעולם: הילד מוביל את הקרבנות לפי הסדר אל המזבח, וטעות בסדר נראית (הכהן עוצר, הקרבן חוזר לתור). להוסיף ברמות כמה אנשים בתור עם צירופים שונים כדי שיהיה מה לתכנן.",
+      "retest_he": "סופרים פעולות לכרטיס ובודקים שטעות משנה משהו בעולם, לא רק את הניקוד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 2 זהה לרמה 1 חוץ מהסתרת שם המקור",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:181 (D.lv===1 ? C.src : '')" },
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:136-139 (המקרה נבחר לפי ביקור n, לא לפי רמה; רק רמה 3 מוסיפה פריט עודף)" },
+        { "type": "measure", "ref": "levels[0].skipped='row time budget', levels[1].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 2 הילד עושה בדיוק אותו דבר. רמה 3 מוסיפה פריט אחד להחזיר. אין כלל חדש שנלמד בדרך.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: שני אנשים בתור עם קרבנות מעורבבים (צריך למיין גם למי שייך). רמה 3: הפריט העודף וגם החלטה איפה (למעלה או למטה) לכל קרבן.",
+      "retest_he": "צילומי רמה 1, 2, 3 זה לצד זה: בכל רמה רואים משהו חדש על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחה נכונה של פריט לא מקבלת ניקוד או הבזק: רק צליל",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:145-146 (M.add רק כשכל הפריטים מוינו)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:178 (לאירוע 'placed' ולאירוע 'click' אין מטפל)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "הפריט הראשון והשני נכנסים למדף בשקט יחסי. ההבזק והמספר מגיעים רק אחרי השלישי, כך שהקשר בין המעשה לתגמול חלש. כלל 51 ו-64 דורשים תגובה לכל הצלחה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:48-55 (אירועים בלי מטפל עוברים בשקט)",
+      "fix_he": "על כל הנחה נכונה: הבזק זהב קטן על המדף, מספר קטן שעף, והרצף עולה; הניקוד המצטבר נשאר בסוף השלב.",
+      "retest_he": "רצף פריימים סביב הנחה ראשונה: רואים הבזק ומספר תוך 100 מ״ש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון: היונה כמעט לא נראית, והפריטים יושבים על כותרות המדפים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg (🕊 לבן על עיגול קרם; העיגולים מסתירים 'חטאת' ו'עולה'; שורת המקור מוסתרת תחת שורת ההוראה והכרזת החוק)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:17,19 (מגש ב-y=150, מדפים ב-H-190=170 כשגובה 360)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:181 (שורת המקור ב-y=104 מתחת לבאנר)" }
+      ],
+      "child_impact_he": "בטלפון הילד רואה שני עיגולים ריקים במקום יונים, ולא רואה מה כתוב על המדפים מתחתם. גם שם המקור (העזרה של רמה 1) לא קריא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h161/act-cards5.js:17-20 (shelves/trayPos משותפים לנזיר ולצירופים)",
+      "fix_he": "לחשב את המגש והמדפים לפי גובה המסך בלי חפיפה; לצייר יונה צבעונית (או דגם) על רקע כהה; להוריד את שורת המקור מתחת לבאנרים.",
+      "retest_he": "צילום 800×360 ו-640×360: כל כותרת מדף ושורת המקור קריאות, והיונה נראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: שלושה מקרים בסבב ושום דבר לא נשאר בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:137 (n % 3)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:164-186 (אין build ואין סימן בעולם)" }
+      ],
+      "child_impact_he": "אחרי שלושה ביקורים הילד רואה את אותם שלושה כרטיסים שוב. אין שיא ואין תוצאה שרואים במקדש.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוסיף מקרים מהמקורות (יולדת, זב, מצורע עשיר) לפי רמה, ולהשאיר סימן בעולם: האיש שטוהר נכנס לעזרה, או תור שמתקצר.",
+      "retest_he": "חמישה ביקורים ברצף: לפחות ארבעה מקרים שונים, ורואים בעולם את מי ששירתת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל ל'טוב' ול'מושלם', ואין צליל בהרמת פריט",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (gold ו-good → 'good')" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:173" }
+      ],
+      "child_impact_he": "האוזן לא מבדילה בין סיום מדויק לסיום עם טעות. ההרמה שקטה.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "צליל נפרד לזהב (עולה בטון), וצליל רך בהרמת פריט.",
+      "retest_he": "יומן צלילים: זהב וטוב בשמות שונים; יש צליל ברגע ההרמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שלב 'נגיעה אחת לכל קרבן' (למעלה/למטה) כתוב בקוד אבל אי אפשר להגיע אליו",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:150 (next() מסיים את הכרטיס; phase לא נהיה 'act')" },
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:152-158 ; act-cards5.js:178-179,184 (מטפלי stop/did ורמז act מתים)" }
+      ],
+      "child_impact_he": "אין השפעה ישירה, אבל הצעד היחיד שהיה מוסיף החלטה מרחבית (חטאת למעלה, עולה ואשם למטה) נעלם, והכותרת בקוד מבטיחה אותו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להחזיר את הצעד ברמה 3 כמחווה בעולם (גרירה אל קרן המזבח או אל היסוד), או למחוק את הקוד המת.",
+      "retest_he": "ברמה 3: אחרי הסדר מופיעה החלטה למעלה/למטה, או שהקוד הוסר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה לצעד מושלם היא 'מדויק!' ולא 'מושלם!' (כלל 64)",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.quick(at, 'מדויק!'))" }
+      ],
+      "child_impact_he": "שתי מילים שונות לאותו רגע במשחקונים שונים. קטן, אבל לא עקבי עם הכלל.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "להחליט על מילה אחת לכל המשחק ולהשתמש בה ב-act3d.",
+      "retest_he": "צעד זהב בשני משחקונים ממשפחות שונות: אותה מילה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון נכון: צירופי קרבנות וסדר הקרבתם הם תוכן אמיתי שמתאים לדרגת 'מצטיין', והחוק 'חטאת קודמת לעולה' מוצג גדול למעלה.",
+    "worst": "אין משחק בעולם: אימוג'י על עיגולים, ושתי יונים זהות שאחת מהן 'שגויה' לפי סדר פנימי. ילד שיודע את התשובה עלול להיכשל.",
+    "prototype": "כל הכרטיס: מדפים כמלבני קרם, פריטים כאימוג'י, בלי כהן ובלי המביא, ורמה 2 שזהה לרמה 1.",
+    "needs_live": [
+      "האם ילד בן 8 עד 13 רוצה לשחק שוב",
+      "תגובה תוך 100 מ״ש להנחה נכונה ולשגויה",
+      "האם יש השתקה והאם הצלילים מצטברים",
+      "צילומי הצלחה, טעות, סיום ורמות 2 ו-3 (הרובוט לא שיחק: play.ended=false, levels skipped)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3, במצורע עני, לוג השמן הוא הפריט ה'עודף' שחוזר לבעלים. אבל לוג השמן הוא חלק מקרבן המצורע העני.",
+      "rule_or_source": "ויקרא יד, כא: \"וְעִשָּׂרוֹן סֹלֶת אֶחָד בָּלוּל בַּשֶּׁמֶן לְמִנְחָה וְלֹג שָׁמֶן\" ; קוד: src/game/h161/m-cards5.js:139",
+      "verified": false
+    },
+    {
+      "claim_he": "השם 'שולחן הסדר' ליד שער ניקנור נראה כהמצאה בלי מקור, ואינו מסומן 'המחשה'.",
+      "rule_or_source": "כלל 37 ב-klalim-he.md: \"כל טענה עם מקור... מה שאין לו מקור מסומן 'המחשה'\" ; קוד: src/game/h161/act-cards5.js:165",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס צירופים הוא חידון מיון של שלושה פריטים ואחריו הקשה לפי סדר, מצויר כולו באימוג'י על קנבס דו־ממדי, בלי חפץ תלת־ממדי ובלי דמות. יש באג הוגנות: שתי יונים זהות, ורק אחת מהן מתקבלת בחטאת. רמה 2 זהה לרמה 1, והרובוט לא שיחק עד הסוף, כך שאין צילומי הצלחה, סיום ורמות."
+}

@@ -1,0 +1,237 @@
+{
+  "row": "s12:hamshacha1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מסלול התעלה, ומרמה 2 הידוק הפניות ביד שנייה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js:80-118" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-hamshacha-start.jpg (המוצא והאגן לא מסומנים בעולם; ההוראה 11 מילים, hamshacha.js:175)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "measure:profiles.phone.play.scriptLog last flow = segs 16×g, bends [], breaches 0, done true (רמה 1: הרובוט קיבל זהב בכל מקטע בלי שום מיומנות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped: row time budget" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js:12 (המים זורמים מיד, V=12 תאים לשנייה)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/h135/hamshacha-model.js:25-26 (רמה 1: סף פנייה 135°, קצב סדק 0.16, חסד 1 שנייה: כמעט אי אפשר להיכשל)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:86,103,199 (חפירה מיידית בצליל עפר; ציור הקנבס כל 80ms; הערכה בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:83,155 (נעילה רק ברגע הגדול בסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/juice.js:219-224 (הבזק, מספר עף, רטט, צליל)" },
+        { "test_he": "'מושלם' נבדל מ'טוב' (כולל המילה מושלם! על כל צעד, כלל 64)", "result": "fail", "evidence": "code:src/game/h134/kit11.js:24 (ברמה 1 text='' ולכן הצליל הוא 'ui' לכל דרגה); measure:profiles.pc.eventLog.sounds name=ui moment=perfect; אין קריאה ל-X.quick בשלב 12" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1022-1024" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/09-play-hamshacha-flow.jpg (שבעה כדורי אור ושבעה '+50' על כל התעלה בבת אחת); bursts ריק, לא נמדד בזמן" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו (התעלה והמים) נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:41-49,129-152 (התעלה והמים הם ריבועי צבע על טקסטורת קנבס על מישור שטוח, 8 פיקסלים לתא); still:phone/11-play-mid.jpg (מדרגות פיקסלים, אין עומק)" },
+        { "test_he": "אבן, עץ, מתכת ומים נבדלים", "result": "fail", "evidence": "still:pc/13-end-budget.jpg (האבנים הקשות לוחות כהים, המים פס כחול שטוח באותו מישור של העפר)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:53,55-56,61 (אבנים ושוקת = box() חשוף; לפיד = קונוס בחומר בסיסי)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/02-ready.jpg (אבן קשה ושוקת נראות כמלבנים כהים; המוצא והאגן לא מזוהים)" },
+        { "test_he": "הדמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:177 (רק place, בלי תנוחה; ההערה 'כורע' לא ממומשת); still:pc/13-end-budget.jpg (הכוהן עומד על הריצוף מחוץ לרצועה)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js:25-27,42,62,183-185 (רמה 2: שני מוצאים, סדקים בפניות, יד שנייה; רמה 3: זרם פועם, פניות עדינות נסדקות, הידוק ארוך מדי גורם לגלישה, מים צלולים בקו)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped=row time budget; levels[1].skipped=row time budget" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js:26 (GRACE 1.0/0.7/0.5); hamshacha.js:112 (יד רמז על הסדק הראשון פעם אחת)" },
+        { "test_he": "אין קיר קושי / אין עקיפה של הכלל החדש", "result": "fail", "evidence": "code:src/game/h135/hamshacha-model.js:98-109 (פנייה נמדדת רק בין קטעים של אמה; קשת רכה עוקפת את הסף 55°/40° ואת היד השנייה) — guess, דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h135/kit12.js:49 earth(); hamshacha.js:103-105 (עפר, נקישת אבן, שוקת)" },
+        { "test_he": "צליל ייחודי להצלחה ולמושלם", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds name=ui moment=perfect (ברמה 1 הצלחה מושלמת = צליל ממשק כללי)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/h135/kit12.js:50-51 creakEarth, breach" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:156 V.meet + מסך מושלם של הבמאי director.js:1024" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — 7 צלילי ui באותו tGame 8757" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h135/kit12.js:20" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (רמה עולה)", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js:34 (שלוש רמות עם כללים חדשים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:45,164 (התעלה נשמרת כעקבה כהה, Mo.st.trace)" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js (אין שיא אישי או השוואה לניסיון קודם); רמה 1 חוזרת זהה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "התעלה והמים הם ציור שטוח על מישור: ריבועי פיקסלים כחולים בלי עומק, בלי גדות ובלי מים תלת־ממדיים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:41-49" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:129-152" },
+        { "type": "still", "ref": "phone/11-play-mid.jpg" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד חופר אבל לא רואה חפירה: קו כחול מדורג כמו במשחק דו־ממדי ישן. אין תחושה של עפר שנפתח ומים שזורמים.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "תעלה כגאומטריה: חריץ עם עומק וגדות עפר מורמות לאורך המסלול, משטח מים שקוף עם זרימה, קצף בחזית המים, וגוש עפר שעף מהאצבע.",
+      "retest_he": "צילום מקרוב בטלפון 800×360: רואים חתך של תעלה, גדות ומים בתוכה, בלי מדרגות פיקסלים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אבנים קשות, שוקת ולפידים הם קופסאות וקונוסים חשופים בצבע אחיד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:53,55-56,61" },
+        { "type": "code", "ref": "src/game/h131/world.js:56" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "המכשולים נראים כמו לוחות שחורים ולא כמו סלעים ושוקת עץ; קשה להבין למה אי אפשר לחפור שם.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/world.js:56",
+      "fix_he": "סלע אמיתי מהערכה (הסלע המשונן של הפרופס) ושוקת עץ עם דפנות וקרשים; לפיד עם להבה מונפשת.",
+      "retest_he": "צילום טלפון: מזהים סלע ושוקת עץ בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בצד הרצועה ולא חופר: אין תנוחת עבודה ואין אנימציה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:177" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg" }
+      ],
+      "child_impact_he": "האצבע חופרת אבל הדמות לא עושה כלום; העבודה מרגישה כמו ציור על מפה ולא עבודה של כוהן.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/h109/director.js:194",
+      "fix_he": "הכוהן כורע ליד חזית החפירה עם כלי חפירה מעץ ונע אחרי האצבע; או לפי כלל 62 יורד כשהידיים שלו לא עובדות.",
+      "retest_he": "רצף צילומים בזמן חפירה: הכוהן בתנוחת חפירה ליד הקצה הפעיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 בלי אתגר: כל מסלול מקבל זהב, אי אפשר לטעות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog: segs=gggggggggggggggg, bends=[], breaches=0, done=true" },
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:25-26" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:119" }
+      ],
+      "child_impact_he": "הילד מושך קו לאן שבא לו ומקבל 16 פעמים +50. אין רגע של 'כמעט' ואין סיבה להתאמץ; הניקוד לא אומר כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 להשאיר סלחנות אבל עם משתנה אמיתי: שיפוע (תעלה שעולה במקום לרדת נעצרת), מסלול קצר = טוב יותר, פנייה חדה נסדקת לאט עם צל שמראה איפה להדק.",
+      "retest_he": "רובוט שחופר קו ישר אקראי ברמה 1 לא מקבל 3 כוכבים; ילד שמתכנן מקבל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמות 2-3 אפשר לעקוף את היד השנייה: קשת רכה לא נספרת כפנייה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:98-109" },
+        { "type": "guess", "ref": "פנייה של 90° שנחפרת בשתי זוויות של 45° על פני שתי אמות לא עוברת את הסף 55° (רמה 3: שלוש של 30° מתחת ל-40°)" }
+      ],
+      "child_impact_he": "ילד שמגלה שעיגול רך לא נסדק לעולם לא צריך את היד השנייה, ורמה 2 הופכת לרמה 1 עם מוצא נוסף.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "למדוד עקמומיות מצטברת על 2-3 אמות (רדיוס סיבוב), או לשים אבנים כך שהמסלול מחייב פניות חדות; או לתגמל קשת רכה אבל להפוך אותה ליקרה (מסלול ארוך = מים לאט).",
+      "retest_he": "רובוט שחופר קשתות של 40° ברמה 2 ו-30° ברמה 3: חייב להיווצר לפחות סדק אחד או עלות ברורה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם!' לצעד מושלם, וברמה 1 הצליל של זהב הוא צליל ממשק כללי",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/kit11.js:24" },
+        { "type": "code", "ref": "src/game/juice.js:224" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: name=ui, moment=perfect" }
+      ],
+      "child_impact_he": "מקטע מושלם ומקטע רגיל נשמעים ונראים כמעט אותו דבר; אין רגע 'וואו' לצעד טוב (כלל 64).",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "בשלבים 11-15 לקרוא ל-X.quick בכל זהב; ב-award להעביר טקסט גם ברמה 1 כדי שיתנגן צליל perfect ולא ui.",
+      "retest_he": "יומן הצלילים: בכל מקטע זהב צליל perfect ומילה 'מושלם!' על המקום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד מגיע בגושים: 7-10 פרסים, צלילים והבזקים באותו רגע, מכסים את התעלה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-hamshacha-flow.jpg" },
+        { "type": "still", "ref": "phone/08-play-hamshacha-full.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 10 hits at t=31782; eventLog.sounds 7×ui at tGame 8757" },
+        { "type": "code", "ref": "src/game/h135/hamshacha-model.js:205-213" }
+      ],
+      "child_impact_he": "הפרס לא קשור לתנועת האצבע אלא מגיע מאוחר ובבת אחת; קיר של אור ו'+50' מסתיר את המים שהוא אמור לראות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לתת פרס לכל מקטע ברגע שחזית המים עוברת בו, אחד אחרי השני עם צליל עולה, ולקבץ פרסים שמגיעים יחד לאחד גדול.",
+      "retest_he": "רצף פריימים כשהמים זורמים: לכל היותר פרס אחד בכל 150ms, והתעלה נראית.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון צביטה חופרת תעלה במקום לזום החוצה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, moved=0" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (תעלה חדשה לרוחב שלא הייתה ב-phone/02-ready.jpg)" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:204" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות את העולם הורס לעצמו את המסלול, ואין לו דרך לזום בטלפון.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h135/hamshacha.js:85,204",
+      "fix_he": "שתי אצבעות שמתקרבות מהר לפני שעברו מרחק חפירה = צביטה; לבטל את החפירה הקצרה ולתת לבמאי את הזום.",
+      "retest_he": "צביטה על הרצועה בטלפון: המצלמה מתרחקת ואין תעלה חדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המוצא והאגן לא מסומנים בעולם; לא ברור מאיפה לאן לחפור",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-hamshacha-start.jpg" },
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:175" }
+      ],
+      "child_impact_he": "רואים מלבן עפר ויד; צריך לקרוא משפט ארוך כדי להבין שיש מקור מים ואגן.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "מים שמבצבצים מהמוצא, ואגן מואר עם קו מים ריק; הוראה של 5 מילים.",
+      "retest_he": "צילום פתיחה בטלפון: המוצא והאגן מזוהים בלי טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שיא אישי או השוואה לניסיון קודם",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:36-38,164" } ],
+      "child_impact_he": "חזרה לאותה רמה נותנת בדיוק אותה חוויה ואין מה לשבור.",
+      "systemic": true, "layer": "save", "shared_code": null,
+      "fix_he": "להציג את התעלה הקודמת כצל ואת מספר הפריצות/הזמן הטוב ביותר, ולתגמל שיפור.",
+      "retest_he": "משחק שני באותה רמה: רואים את השיא הקודם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: חופרים תעלה, המים זורמים מיד אחרי האצבע, ומרמה 2 יד שנייה מהדקת את הדופן בפנייה. זו מכניקה של שתי ידיים עם סיבה ותוצאה אמיתית (hamshacha-model.js).",
+    "worst": "רמה 1 בלי שום אתגר (16 זהב לרובוט), והתעלה והמים הם ציור פיקסלים שטוח על מישור.",
+    "prototype": "התעלה, המים, האבנים והשוקת: טקסטורת קנבס וקופסאות חשופות; הכוהן עומד ולא עובד.",
+    "needs_live": [
+      "האם ילד מרגיש שהוא חופר (קצב, מגע, צליל העפר)",
+      "רמות 2 ו-3 לא צולמו: האם הסדק נראה בזמן ואם ההידוק ביד שנייה נוח",
+      "האם קשת רכה באמת עוקפת את היד השנייה",
+      "עוצמת הצלילים המסונתזים וההצטברות שלהם",
+      "האם הגושים של '+50' מסתירים את המים יותר מחצי שנייה",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "אגן של ארבעים סאה שמתמלא מבור הגולה בתעלה ומשם לבור הכיור: לא נמצא מקור לתעלה כזו; מפלס בור הגולה 15.9 מסומן באיפיון כהמחשה",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; docs/specs/shlav-12-kinematika-he.md סעיף 3",
+      "verified": false
+    },
+    {
+      "claim_he": "מים שעוברים בשוקת עץ נעשים שאובים",
+      "rule_or_source": "הקוד מצטט 'Mikvaot 4' (hamshacha-model.js:9) בלי משנה מדויקת",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של רמות 2-3 (חפירה ביד אחת, הידוק פניות ביד שנייה, מים שזורמים מיד) מעניינת באמת, אבל רמה 1 לא דורשת שום מיומנות, וייתכן שגם ברמות הגבוהות קשת רכה עוקפת את היד השנייה. במראה, התעלה והמים הם פיקסלים על מישור שטוח והמכשולים קופסאות, וזה נכס placeholder. הפידבק מגיע בגושים, בלי 'מושלם!' ועם צליל ממשק כללי."
+}

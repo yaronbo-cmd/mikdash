@@ -11,9 +11,12 @@
  *  · LEVEL B: the meeting's band in the close look (top against foot); the wedges of either leaf; a touch on the band: done.
  *  · LEVEL C (Beit HaMoked's wicket): stand the wicket in its hole, lift it onto its pins, even the light round it by its pins, one
  *    wedge for the collar that settled, and the test with the wicket open. */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
+import { socketStone } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { makeTliya, TL } from './m-tliya.js';
 import { SW, mag } from './m-swing.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, loupe, loupeAt, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, LEAF_W, frameOf, pivotOf, mats } from './act4.js';
+const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
 const WEDGE_DEG = [0, 120, 240];
 export const TLIYA_ACT = {
@@ -30,9 +33,10 @@ export const TLIYA_ACT = {
     const pivotScr = (A, i) => { const P = pivotOf(gk, i); return S(A, { x: P.x, y: FLOOR + 0.2, z: P.z }); };
     /** the loupe: in the middle; while the leaf swings, on the side away from its free edge (the edge is what the left hand holds) */
     const HOLD_DP = 110;   // dp of thumb travel per radian of the leaf held by its edge
-    const lp = (A) => { const p = M && M.part; if (Q && (p === 'swing' || p === 'wtune' || p === 'wtest' || p === 'wicket' || p === 'band')) { const e = edgeScr(A, M.leaf); return loupeAt(A, e.x > A.W / 2 ? -1 : 1); } return loupeAt(A, 0); };
+    const lp = (A) => { const p = M && M.part; if (Q && (p === 'swing' || p === 'wtune' || p === 'wtest' || p === 'wicket' || p === 'band')) { const e = edgeScr(A, M.leaf); return loupeAt(A, e.x > A.W / 2 ? -1 : 1); } return loupeAt(A, GOVA1 ? -1 : 0); };
     const edgeScr = (A, i) => S(A, onLeaf(A.T, Q.leaves[i], LEAF_W - 0.4, 9, 0));
     const def = {
+      kohen: GOVA1 && m.lv !== 3,   // ── bamai-2 ── (he is seen: his hands do the work)
       build(A) {
         gk = gateOfWork(m, X); F = frameOf(gk);
         M = makeTliya({ lv: A.lv, visit, seed }); A.model = M;
@@ -40,7 +44,7 @@ export const TLIYA_ACT = {
         const Ms = mats(A.T);
         for (const L of Q.leaves) for (const r of L.pegs) for (const p of r) p.visible = true;
         // the socket stones in their grooves, the collars' housings, the stop; the trestles, the lever and the brake post
-        V.stones = [0, 1].map((i) => { const P = pivotOf(gk, i); return A.box(1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z); });
+        V.stones = [0, 1].map((i) => { const P = pivotOf(gk, i); if (OR) { const k = socketStone(A.T, 1.4, 0.36, Ms.stoneD, new A.T.MeshStandardMaterial({ color: '#8E8272', roughness: 0.22, metalness: 0.1 })); k.position.set(P.x, FLOOR - 0.08, P.z); k.rotation.y = i; A.G.add(k); return k; } return A.box(1.3, 0.35, 1.3, Ms.stoneD, P.x, FLOOR - 0.1, P.z); });
         V.rings = [0, 1].map((i) => { const P = pivotOf(gk, i), r = new A.T.Mesh(new A.T.TorusGeometry(0.42, 0.12, 6, 14), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(P.x, FLOOR + LEAF_H + 0.15, P.z); A.G.add(r); r.visible = false; return r; });
         A.box(10, 0.22, 0.35, Ms.stoneD, F.c, FLOOR + 0.11, F.f + F.k * 0.12);
         A.box(10, 0.35, 0.3, Ms.stoneD, F.c, FLOOR + LEAF_H - 0.15, F.f + F.k * 0.1);
@@ -54,8 +58,17 @@ export const TLIYA_ACT = {
           M.leaves[0].latch = true;
         }
         A.stand = { x: F.c, z: F.inn(10) };
+        // ── bamai-2 ── (the leaf was tried and swung with nobody at it: his two hands are on its free edge, and he walks with it)
+        if (GOVA1 && X.hands) {
+          const feet = { x: 0, z: 0, yaw: 0 }, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, feet };
+          X.hands(() => {
+            const L = Q && Q.leaves[M.leaf | 0]; if (!L || !L.g.visible || A.lv === 3 || M.done) return null; const kk = F.k;
+            const a = onLeaf(A.T, L, LEAF_W - 0.35, 2.7, 0.3 * kk), b = onLeaf(A.T, L, LEAF_W - 1.15, 2.7, 0.3 * kk), c = onLeaf(A.T, L, LEAF_W - 0.7, 0, 1.35 * kk); if (Math.abs(c.y - FLOOR) > 1.2) return null;
+            const n0 = (a.x - b.x) * -(c.z - a.z) + (a.z - b.z) * (c.x - a.x) > 0; Object.assign(q.R, n0 ? a : b); Object.assign(q.L, n0 ? b : a); feet.x = c.x; feet.z = c.z; feet.yaw = Math.atan2((a.x + b.x) / 2 - c.x, (a.z + b.z) / 2 - c.z); return q;
+          });
+        }
       },
-      cam(A) { return gateCam(gk, { d: 40, up: 12 }); },
+      cam(A) { return gateCam(gk, GOVA1 ? { d: 42, up: 10, ty: FLOOR + 8 } : TNU4 ? { d: 62, up: 14 } : { d: 40, up: 12 }); },   // ── tnufa ── (Gemini: a 20-amah gate looked like a house door; the child must be seen at its foot)
       ready(A) {
         A.bot = { hole: () => S(A, onLeaf(A.T, Q.leaves[1], 2.5, 2.3, 0)), pin: (i) => { const P = lp(A); return { x: P.x + P.R * 0.55, y: P.y + (i ? 1 : -1) * P.R * 0.55 }; }, right: () => actPt(A), left: () => leftPt(A), again: () => againPt(A), loupe: () => lp(A), edge: (i) => edgeScr(A, i), trestle: (i) => trestlePt(A, i), peg: () => S(A, V.peg.position), latch: () => latchPt(A), wedge: (w) => wedgePt(A, w), band: (leaf, w) => bandPt(A, leaf, w), edgeAt: (th) => { const P = pivotOf(gk, M.leaf), r = LEAF_W - 0.4; return S(A, { x: P.x + Math.cos(th) * r * (M.leaf ? -1 : 1), y: FLOOR + 9, z: P.z + Math.sin(th) * r * F.k }); } };
         A.hint = A.lv === 3 ? 'נוגעים בחור שבכנף' : 'נוגעים בציר: בדיקה';
@@ -303,6 +316,7 @@ export const TLIYA_ACT = {
       for (const i of [0, 1]) A.disc(P.x + P.R * 0.55, P.y + (i ? 1 : -1) * P.R * 0.55, 13, 'rgba(70,60,50,.8)', '#FFD24A', 2);
     }
     void mag; void FLOOR;
+    def.tnuDelivery = true;   // ── tnufa ── (Gemini stage 4: the wing comes from the carpenters' yard on rollers, then is hung)
     return act4(m, X, def);
   },
 };

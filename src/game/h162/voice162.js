@@ -9,6 +9,7 @@
  *  People (2D, drawn on the act's canvas over the world; small and alive, never a symbol):
  *    person(A, x, y, s, o)   a figure in a robe: o.robe, o.head, o.arms ('down' | 'up' | 'out' | {x,y} reach toward a point), o.bob
  *    hands(A, x, y, s, o)    a pair of hands reaching from below/side toward (x,y): o.from {x,y}, o.open (0…1), o.full (holding) */
+import { TMUNA, man, personId } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 const MODE = [0, 2, 3, 5, 7, 9, 10, 12, 14, 15];   // (a dorian-like mode: the Levites' song is not ours to know; a plain old mode)
 const BASE = 196;   // G3
 let NOISE = null;
@@ -57,6 +58,10 @@ export function splash(X, k = 0.5) {
 const SKIN = '#E2B48A', SKIN_L = '#8A5A3A';
 function arm(g, sx, sy, ex, ey, w) { g.lineCap = 'round'; g.lineWidth = w; g.beginPath(); g.moveTo(sx, sy); g.lineTo(ex, ey); g.stroke(); }
 export function person(A, x, y, s = 1, o = {}) {
+  if (TMUNA) {   // ── tzevet-9 ── our own people: his hands point where the old ones reached
+    const a = o.arms, up = a === 'up', at = a && typeof a === 'object' ? a : null, r = at ? Math.atan2(at.y - (y - 38 * s), at.x - x) : a === 'out' ? 0 : null;
+    if (man(A, personId(o), o.act || (up ? 'cheer' : 'idle'), x, y, 62 * s, { ph: o.ph || 0, reach: r, yaw: r != null ? Math.cos(r) * 0.9 : 0.2 })) return;
+  }
   const g = A.g; if (!g) return; const bob = o.bob ? Math.sin(A.t * 6 + (o.ph || 0)) * 2 * s : 0, top = y - 54 * s + bob, robe = o.robe || '#F4F0E6';
   g.save();
   g.fillStyle = robe; g.strokeStyle = 'rgba(60,40,20,.55)'; g.lineWidth = 1.5 * s;

@@ -3,6 +3,7 @@
  * release with the sway: no joint over a joint), 3.7 the great stone down the slope (build 116: held from behind by two rope crews,
  * he pulls it down off the rock to the west wall), 3.8 "לבית התקיעה" (the two words carved letter by letter).
  */
+import { lump } from '../olam/tnu-even.js';
 import { onPlane, clamp, lerp, ease } from './kit.js';
 import { bigR, nearPts, nearObjs, pickGrip } from './grips.js';   // (build 125)
 import { wasteAdd } from './acts2.js';
@@ -750,7 +751,7 @@ function seatPose(X) { const P = poseOf(X, restAt(TRK.L)); P.y = X.ground(GR.x, 
 function trackMarks(X, half, stations) {
   const T = X.THREE, out = [], g = (x, z) => X.ground(x, z);
   const edge = GR.d / 2 + half;
-  { const n = Math.floor(TRK.L / 2.6), geo = new T.IcosahedronGeometry(0.32, 0), mat = new T.MeshStandardMaterial({ color: '#F2EEE2', roughness: 0.8 });
+  { const n = Math.floor(TRK.L / 2.6), geo = lump(0.32, 2), mat = new T.MeshStandardMaterial({ color: '#F2EEE2', roughness: 0.8 });
     const im = new T.InstancedMesh(geo, mat, n * 2), M4 = new T.Matrix4(), q = new T.Quaternion(), sc = new T.Vector3(1, 0.7, 1), v = new T.Vector3(); let k = 0;
     for (let i = 0; i < n; i++) { const p = TRK.at(i * 2.6 + 1); for (const sd of [-1, 1]) { const x = p.x + p.nx * edge * sd, z = p.z + p.nz * edge * sd; v.set(x, g(x, z) + 0.12, z); M4.compose(v, q, sc); im.setMatrixAt(k++, M4); } }
     im.count = k; im.instanceMatrix.needsUpdate = true; im.receiveShadow = true; X.props.root.add(im); out.push(im); }

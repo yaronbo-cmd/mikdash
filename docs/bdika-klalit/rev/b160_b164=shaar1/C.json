@@ -1,0 +1,123 @@
+{
+  "row": "b160:b164=shaar1", "reviewer": "C", "itemType": "shift",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h160/m-shaar.js:22 (רמה 1: הקשה אחת = 40) ; code:src/game/h160/act-stations4.js:58 (הנגר: כל תזוזה לכל כיוון נספרת, Math.abs) ; רק דחיפת הדלתות (m-shaar.js:45-55) היא משתנה אמיתי של כוח ותזמון" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/07-play-early.jpg (שורה אחת 'הקישו סובבו' וכפתור מפתח)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-common.js:9 (3 כוכבים ב-80%); טריקה = 100/120 = 83% עדיין 3 כוכבים ופתיחת רמה 2 (src/game/h164/plan164.js:142)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (הלכידה לא הגיעה לסוף: measure:profiles.pc.play.ended=false)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:71 (endMs 1800/3600 בלבד)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.vibrate (רטט, צליל ו-juice באותו tGame 24462) ; תצוגה בפועל דורשת בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:50-55 (אין נעילה; נתקע רק בטעות פין, משחררים במשיכה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds (ui, perfect, good) + vibrate [25,[12,30,18],15] ; still:pc/08-hit.jpg (+40, 'מדויק!', הבזק)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h160/m-common.js:3 + src/game/h139/act3d.js:80 (כל 40 = זהב 'מדויק!'; ברמה 1 כל צעד הוא 40, גם הקשה וגם גרירת הנגר)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק ב-finishAct כש-perfect ו-3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-burst-hit-1.jpg..pc/13-burst-hit-4.jpg (ההילה עדיין על הדלת ~650ms זמן משחק; טיימרים בזמן קיר, הערכה בלי כרטיס מסך)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:82-94 (המפתח = אימוג'י בכפתור, חור המנעול ופס הנגר = מלבנים דו־ממדיים על קנבס ה-HUD) ; code:act-stations4.js:35 (כנפי הדלת = A.box חשוף) ; still:pc/08-hit.jpg, still:phone/06-hit.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב נבדלים", "result": "pass", "evidence": "still:pc/07-play-early.jpg (דלת זהב מרוקעת, קיר אבן, רצפת אבן נבדלים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:94 (הנגר הוא פס התקדמות '⟵ הנגר ⟶') ; code:act-stations4.js:97-100 (הדלתות במבט על = קווים דו־ממדיים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-early.jpg (השער והכוהן מזוהים)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:21 (ambientDmut בלי dmutAct) ; code:src/game/dmuyot/index.js:400 (idle) ; still:pc/07-play-early.jpg (הכוהן עומד עם ידיים פתוחות, לא נוגע בשער)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h160/m-shaar.js:20 (רמה 2: שלושה פינים בעומק) ; m-shaar.js:57-58 (רמה 3: שתי הדלתות יחד, 'קול אחד')" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels (הלכידה צילמה רק רמה 1; play.act.lv=1)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h160/m-shaar.js:21 (הפין המואר תלוי במספר הביקור n===0 ולא ברמה; שלושת ערוצי הרמז זהים ברמה 2 ו-3, act-stations4.js:44-47,86-87)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (מרמה 1 של הקשה אחת לרמה 2 של שתי ידיים וחיפוש פינים עם הוראה ארוכה, act-stations4.js:74; דורש בדיקה חיה)" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:51,64 ('thud' גם לטעות 'נתקע' וגם להגעה רכה ונכונה לקיר) ; act-stations4.js:47,51 ('chime' גם להצלחת רמה 1 וגם לטון החיפוש)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h160/act-stations4.js:41 (שני צירים חורקים כל 0.18 שנ' לפחות, עד ~11 חריקות בשנייה; דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ] },
+    "14": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142 (3 כוכבים פותחים רמה הבאה)" },
+        { "test_he": "תוצאה שנשארת בעולם / שיא אישי", "result": "fail", "evidence": "code:src/game/h164/plan164.js:162 (s.link.shaar נכתב) ; grep '.shaar' בכל src: אף קוד לא קורא אותו ; אין שיא אישי" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess (ברמה 3 'קול אחד' מזיז מצלמה ליריחו, act-stations4.js:67; לא צולם)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "המפתח, המנעול והנגר הם ציורים שטוחים על המסך, לא חפצים בעולם", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:82-94" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:35" }, { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "still", "ref": "phone/06-hit.jpg" } ],
+      "child_impact_he": "הילד מקיש על אימוג'י של מפתח וגורר פס התקדמות ריק. שום מפתח לא נכנס, שום בריח לא זז בשער. זה מרגיש כמו טופס ולא כמו פתיחת שער ענק.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:24 (stationAct; אותו דפוס ב-zahav, nerot, machta, magrefa באותו קובץ)",
+      "fix_he": "לבנות בעולם מנעול ומפתח תלת־ממדיים בשער, יד הכוהן שנכנסת עד השחי, ונגר עץ עבה שזז בגרירה. כנפי הדלת עם צירים וחיזוקים במקום קופסה.",
+      "retest_he": "צילום ברמה 2 בשלב המפתח ובשלב הנגר: המפתח והנגר נראים בעולם וזזים עם האצבע.", "needs_live": false },
+    { "title_he": "רמה 1 עוברת בלי מיומנות: הקשה, שפשוף, טריקה = 3 כוכבים", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-shaar.js:22" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:58" }, { "type": "code", "ref": "src/game/h160/m-common.js:9" }, { "type": "code", "ref": "src/game/h164/plan164.js:142" } ],
+      "child_impact_he": "הקשה אחת נותנת 40 ו'מדויק!'. הנגר מתמלא גם בשפשוף הלוך ושוב במקום. גם אם הדלת נטרקת, 100 מתוך 120 הם 3 כוכבים ורמה 2 נפתחת. אין מה ללמוד ואין מה לשפר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 לתת מיומנות אחת אמיתית: לסובב את המפתח בזווית נכונה (סיבוב ולא הקשה), נגר שנגרר בכיוון אחד עם משקל ונתקע אם מושכים מהר. טריקה מורידה מתחת ל-3 כוכבים.",
+      "retest_he": "שחקן בוט שמקיש, משפשף ודוחף בכוח מלא מקבל פחות מ-3 כוכבים.", "needs_live": false },
+    { "title_he": "חיפוש הפינים ברמות 2-3 בלי אתגר: עיגול 'אתה על הפין' ואין מחיר לחיפוש", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:86-87" }, { "type": "code", "ref": "src/game/h160/m-shaar.js:34-37" } ],
+      "child_impact_he": "גוררים לאט עד שמופיע עיגול זהב ואז מקישים. אין זמן ואין עונש על חיפוש, אז אף ילד לא צריך לטעות. שלושה ערוצים שכל אחד מספיק לבד מבטלים את הקושי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 3 להשאיר רק ערוץ אחד (רטט או צליל), להוריד את העיגול, ולהוסיף מחיר: היד מתעייפת או הפין זז אם עוברים אותו יותר מפעמיים.",
+      "retest_he": "ברמה 3 בלי ערוץ הזהב: אחוז הצלחה בפין בניסיון ראשון בבדיקה חיה.", "needs_live": true },
+    { "title_he": "אותה חגיגת 'מדויק!' להקשה, לשפשוף ולפין אמיתי", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "code", "ref": "src/game/h160/m-common.js:3" }, { "type": "still", "ref": "pc/08-hit.jpg" } ],
+      "child_impact_he": "הילד מקבל הבזק זהב, +40 ו'מדויק!' על כל דבר. החגיגה מאבדת ערך ולא מסבירה מה היה טוב.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "רק פעולה שנמדד בה דיוק מקבלת זהב. צעד בלי מדידה מקבל אישור קטן (צליל וניצוץ) בלי המילה.",
+      "retest_he": "רצף פריימים: הקשת מפתח ברמה 1 לא מציגה 'מדויק!'; פין בניסיון ראשון כן.", "needs_live": false },
+    { "title_he": "הכוהן עומד ולא עובד: אין יד במנעול ואין דחיפה בדלתות", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/kit157.js:21" }, { "type": "code", "ref": "src/game/dmuyot/index.js:400" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "הדמות עומדת בצד עם ידיים פתוחות בזמן שהשער 'נפתח'. אין קשר בין האצבע של הילד לגוף של הכוהן.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:13 (kohenMesh)",
+      "fix_he": "להגדיר dmutAct/dmutReach: יד שנכנסת לחור לפי העומק, שתי ידיים על הדלתות בשלב הדחיפה.",
+      "retest_he": "צילום בשלב המפתח ובשלב הדלתות: ידי הכוהן על השער.", "needs_live": false },
+    { "title_he": "הרמות לא מורידות עזרה, ורמה 3 זהה לרמה 2 בשלב המפתח", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-shaar.js:20-21" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:44-47" }, { "type": "measure", "ref": "levels: רק רמה 1 צולמה" } ],
+      "child_impact_he": "ברמה 3 אותו מנעול, אותה סבולת ואותם שלושה רמזים. ההבדל היחיד הוא הסנכרון של הדלתות בסוף. ברמה 2 הדלתות זהות לרמה 1.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לכל רמה כלל חדש בכל שלב: רמה 2 נגר כבד עם אינרציה, רמה 3 סבולת פין צרה ופחות ערוצים, ופין מואר רק ברמה 2.",
+      "retest_he": "צילומי רמות 2 ו-3 בכל שלב: נראה הבדל.", "needs_live": false },
+    { "title_he": "תוצאת 'קול אחד' נשמרת אבל אף אחד לא משתמש בה", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/plan164.js:162" }, { "type": "code", "ref": "src/game/h160/plan160.js:182" } ],
+      "child_impact_he": "פתיחה מושלמת או טרוקה נראות אותו דבר אחר כך. אין שיא ואין סימן בעולם שהשער נפתח יפה.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לקרוא את link.shaar בתחנת השחיטה (השוחט שומע ומתחיל מיד או מחכה), ולשמור שיא אישי של פער הדלתות.",
+      "retest_he": "אחרי 'קול אחד' התחנה הבאה מראה שינוי; אחרי טריקה לא.", "needs_live": false },
+    { "title_he": "אותו צליל לטעות ולהצלחה", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:51" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:64" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:47" } ],
+      "child_impact_he": "'thud' נשמע גם כשהמפתח נתקע וגם כשהדלת הגיעה לקיר כמו שצריך. 'chime' גם להצלחה וגם לטון החיפוש. באוזן קשה לדעת אם הצליח.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל נעילה מתכתי לטעות, נקישת עץ כבדה להגעה לקיר, וטון חיפוש נפרד מצליל ההצלחה.",
+      "retest_he": "בדיקה חיה: ילד מבחין בעיניים עצומות בין נתקע להצלחה.", "needs_live": true },
+    { "title_he": "הילת ההצלחה נשארת על השער ועל הנגר", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/09-burst-hit-1.jpg" }, { "type": "still", "ref": "pc/13-burst-hit-4.jpg" }, { "type": "measure", "ref": "profiles.pc.bursts.hit.steps (24812..25062 tGame)" } ],
+      "child_impact_he": "כתם אור גדול מכסה את הדלת ואת פס הנגר בזמן שצריך כבר לגרור.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:55",
+      "fix_he": "הבזק קצר וקטן על חור המנעול, לא ענן על חצי מסך.",
+      "retest_he": "רצף פריימים במכשיר עם כרטיס מסך: האפקט נעלם מהחפץ הפעיל תוך 0.5 שנ'.", "needs_live": true },
+    { "title_he": "המילה לכל צעד היא 'מדויק!' ולא 'מושלם!' כמו בכלל 64", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "still", "ref": "pc/08-hit.jpg" } ],
+      "child_impact_he": "מילה אחרת מזו שבשאר המשחק; פחות עקביות.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "להחליט מילה אחת לכל המשחק וליישר בתשתית.",
+      "retest_he": "צעד מושלם בכמה תחנות: אותה מילה.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הדלתות ברמה 3: כל אגודל דוחף כנף עם כוח ואינרציה, וצריך שיגיעו לקיר יחד בלי טריקה (m-shaar.js:45-58). זו מיומנות אמיתית של שתי ידיים.",
+    "worst": "רמה 1 היא הקשה ושפשוף של פס, והמפתח, המנעול והנגר הם ציורים שטוחים על המסך. אין רגע של 'פתחתי שער ענק'.",
+    "prototype": "פס הנגר הריק, חור המנעול הדו־ממדי, המפתח כאימוג'י, מבט העל של הדלתות כקווים, וכנפיים שהן קופסאות. הכוהן עומד בלי עבודה.",
+    "needs_live": [ "האם דחיפת הדלתות מרגישה כבדה ומשחקית", "קושי הסנכרון של רמה 3 (0.35 שנ')", "עוצמת החריקות והצטברותן", "משך ההילה על החפץ הפעיל", "צילום מעבר המצלמה ליריחו", "האם ילד ירצה לשחק שוב", "קיר הקושי בין רמה 1 לרמה 2" ]
+  },
+  "sources_flags": [
+    { "claim_he": "המפתח שיורד עד אמת השחי מופעל כאן על השער הגדול עצמו מבחוץ. לפי המשנה נראה שנכנסו בפשפש והשער נפתח מבפנים: הסרת הנגר והפותחות.", "rule_or_source": "תמיד ג, ז: \"נכנס בפשפש... הגיע לשער הגדול, העביר את הנגר ואת הפותחות ופתחו\"", "verified": false },
+    { "claim_he": "שלושה פינים בעומק מסומנים בקוד כהמחשה; לוודא שבמשחק זה מוצג כהמחשה ולא כמקור.", "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הדלתות ברמה 3 הן מכניקה טובה של כוח ותזמון בשתי ידיים. אבל רמה 1 עוברת בלי מיומנות, וחיפוש הפינים כמעט לא דורש מאמץ. המפתח, המנעול והנגר הם ציורים שטוחים על המסך, והכוהן עומד ולא עובד. רמות 2 ו-3 לא צולמו."
+}

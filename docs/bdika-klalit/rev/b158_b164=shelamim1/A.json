@@ -1,0 +1,258 @@
+{
+  "row": "b158:b164=shelamim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:121 (כפתורי ✓/✗ מצוירים בתחתית המסך); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח", "result": "pass", "evidence": "code:src/game/h158/act-shelamim.js:58,139 (רדיוס כפתור 40, אזור לחיצה 48, מרווח 140 בין המרכזים); בשלב הסמיכה עיגולים ברדיוס 48 (m-shelamim.js SH.LOCK)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h158/act-shelamim.js:66-68 (העדשה והחפץ הנגרר עוקבים, מורמים מעל האצבע LIFT)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:59,62 (בשלבי הסמיכה והתנופה כל אצבע שנייה נתפסת כמהלך); shared.md §2: צביטה למבט על חסומה על שכבת act3d" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h158/act-shelamim.js:75-83 (שחרור מאפס עדשה, אגודל וגרירה); הערה: pointercancel מתפרש כהנחה (act3d.js:157)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (כ-166 מתוך 360 פיקסלים עליונים תפוסים: צ'יפים, 'עד כאן בנוי המשחק', שורת רמז ב-96, שורת שלב ב-134-166; ראש הכבש ממש מתחת); code:src/game/h158/kit158.js:22-24 (העדשה מצוירת 90-152 פיקסלים מעל האצבע, כלומר לתוך פס ה-HUD)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: שני עיגולי הסמיכה במרכז המסך (ראש הכבש), ±40 פיקסלים; ייתכן שקשה להגיע בשני אגודלים בטלפון לרוחב. דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:147 ('האבוקה על האוזן: עדשה. תמים או בעל מום?' = 7 מילים; רמז המקום 12 מילים ומעלה); still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:133 (A.hand רק בשלב השריפה; אין יד בבדיקה, בסמיכה, במקום, במיון ובתנופה); still:phone/05-play-early.jpg (אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:58,66 (גוררים אצבע בכל מקום כדי להזיז 'אבוקה' מדומה, לא את האבוקה התלת־ממדית שבעולם); אין הדגמה של המחווה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg, still:phone/02-ready.jpg (בפתיחה: מבט חשוך מלמעלה, שער ניקנור לא בפריים, אין חץ אליו); measure:profiles.phone.ready.signal=timeout, state.phase=walk אחרי 97 שניות" },
+        { "test_he": "מונה שלבים מראה התקדמות", "result": "pass", "evidence": "code:src/game/h158/act-shelamim.js:120 ('שלב N מתוך 7'); still:pc/09-hit.jpg" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "still:pc/08-play-wrong-step.jpg (אחרי 'בעל מום' שגוי: טקסט חיוור-אפור 'בדקו שוב: אין כאן מום' למעלה, רחוק מהכבש, דוהה תוך 1.4 שניות; שום דבר לא משתנה בכבש); code:src/game/h158/act-shelamim.js:99,140 (צליל 'ui' כללי)" },
+        { "test_he": "אין טעות שנעלמת בשקט", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:81 (שריפה: הנחה מחוץ למערכה מחזירה 'miss' בלי פופ ובלי צליל); :80 (הנחה מחוץ למישור: return שקט)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h158/m-shelamim.js:verdict/lead/sort (טעות לא נועלת; אפשר לנסות שוב מיד); act-shelamim.js:108 (מיון שגוי: החלק קופץ חזרה עם סיבה קצרה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-shelamim.js (אין טיימר; טעות מורידה מ-40 ל-20/30, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:59,70 + m-shelamim.js M.step (סמיכה ותנופה דורשות שתי אצבעות בו בזמן; בעכבר יש מצביע אחד, act3d.js:106-116) ; still:pc/18-end-budget.jpg (תקוע ב'שלב 2 מתוך 7' עד סוף התקציב)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, still:pc/09-hit.jpg (טקסט עברי תקין, act3d.js:121 direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות סרגל עליון 10.5px, 'עד כאן בנוי המשחק' 11px); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:131 (שמות החלקים במיון 12px, שמות הקערות 14px); :121 תוויות 'תמים'/'בעל מום' 13px (act3d.js:146)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:pc/08-play-wrong-step.jpg (הודעת הטעות בצבע #DDE6FF דוהה על רקע כהה, כמעט לא קריאה); code:src/game/h158/act-shelamim.js:99" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h158/kit158.js:23-24 (המום מסומן בקו אדום וגם בכיתוב, ולצידו 'כך נראה שלם')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: לא נראה בצילומים; דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h158/act-shelamim.js:98-113 (משפטים מכבדים; הדם מאחורי מסך)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:147 (עדשה, תמים, בעל מום, סמיכה, אימורים, תנופה, עוזר ההר, מערכה בלי המחשה); :48 + kit158.js:19 (כל החלקים קופסאות פשתן זהות, הבדל רק בשם 12px); :133 (האימורים מוצגים כ-⬜)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/h158/act-shelamim.js (אין קישורים; דם לא מוצג, :88)" },
+        { "test_he": "אין הודעות פיתוח מול הילד", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' באמצע המסך בזמן המשחקון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: סמיכה ותנופה דורשות שתי אצבעות, ועכבר הוא מצביע אחד",
+      "dim": 5, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:59 (סמיכה: אצבע לפי חצי מסך); m-shelamim.js M.step (דורש lock.L וגם lock.R)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:70 (תנופה: fs.length < 2 → return)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-116 (עכבר = אצבע אחת, אין חלופת מקלדת/כפתור ימני)" },
+        { "type": "still", "ref": "pc/09-hit.jpg עד pc/18-end-budget.jpg: 'שלב 2 מתוך 7' בלי התקדמות" }
+      ],
+      "child_impact_he": "ילד במחשב מגיע לסמיכה, לוחץ על עיגול אחד, והשני נכבה. הוא לא יכול להמשיך בכלל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "חלופת עכבר לכל מחוות שתי אצבעות: לחיצה ארוכה אחת שנועלת את שני העיגולים, או לחיצה על הראש. תנופה: גרירה אחת בעכבר.",
+      "retest_he": "במחשב בעכבר בלבד: לשחק את כל 7 השלבים עד מסך הסוף, ברמה 1 ו-3. לבדוק גם בכרטיס העולה (סמיכה דומה).",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכבש שבודקים הוא גוף פרימיטיבי: כדורים, קופסאות ורגלי מקל",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:43-50 (SphereGeometry 9×7, אוזני Box, רגלי Cylinder 5 צלעות); act-shelamim.js:38 lambMesh({old:true}) עוקף את הכבש של Meshy" },
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg, phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "החפץ המרכזי של הבדיקה נראה כמו צעצוע מקופסאות. קשה להאמין שזה כבש, וקשה לראות את המום באוזן.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:55",
+      "fix_he": "להשתמש בכבש Meshy ולסמן את המום על המודל עצמו (אוזן חלופית או טקסטורה).",
+      "retest_he": "צילום 800×360 בשלב הבדיקה: כבש מזוהה, ומום שנראה בעדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות של המשחקון: רמז בשפה קשה, בלי יד ובלי הדגמה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:147 ('האבוקה על האוזן: עדשה. תמים או בעל מום?')" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:133 (A.hand רק בשריפה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זו 'עדשה' ושצריך לגרור אצבע אל האוזן. הוא רואה שני כפתורים ולוחץ באקראי. ברמה 1 בביקור הראשון אין מום, אז ניחוש '✓' מצליח בלי שבדק.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד שגוררת מהאבוקה אל האוזן בתחילת השלב ונעלמת בגרירה הראשונה; רמז קצר: 'גררו את האור לאוזן'. לא לאפשר ✓/✗ לפני שהעדשה הופעלה פעם אחת.",
+      "retest_he": "צילום 3 שניות אחרי הנחיתה: יד נראית ושורה של עד 5 מילים; אחרי גרירה: היד נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון ה-HUD תופס כמעט חצי מהגובה, והעדשה מצוירת לתוכו",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (צ'יפים, פס 'עד כאן בנוי', שורת רמז ושורת שלב עד y≈166 מתוך 360)" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:22-24 (העדשה 90 פיקסלים מעל האצבע, הכיתוב 152 מעל); act-shelamim.js:120; act3d.js:177" }
+      ],
+      "child_impact_he": "כשהילד מצמיד אור לאוזן (בערך y=185), העדשה וההשוואה 'כך נראה שלם' עולות אל אזור הפסים והכפתורים ונבלעות. הוא לא רואה את מה שהוא אמור לבדוק.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "בזמן משחקון להסתיר את פס 'עד כאן בנוי' ואת שורת השלב בטלפון, ולצייר את העדשה בצד הפנוי (שמאל או ימין של האצבע) ולא מעליה.",
+      "retest_he": "צילום 800×360 עם אצבע על האוזן: העדשה וההשוואה שלמות ולא מכוסות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעות בבדיקה כמעט לא נראית: טקסט חיוור, רחוק מהכבש, וצליל כללי",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-wrong-step.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:99,100,140" }
+      ],
+      "child_impact_he": "הילד לוחץ 'בעל מום', שומע את אותו קליק של כפתור, ובקושי רואה שורה אפורה למעלה. הוא לא מבין שטעה ולמה. כשטועים להפך, מופיעה 'נפגמה אזנו מן הסחוס' בלי שהאוזן מוצגת.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בטעות: העדשה נפתחת לבד על האוזן ומראה שלמה או פגומה, צליל טעות ייחודי, וטקסט קצר בצבע בולט ליד הכבש.",
+      "retest_he": "רצף פריימים אחרי בחירה שגויה: העדשה נפתחת על האוזן תוך 100ms והטקסט קריא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחה שגויה בשריפה, או מחוץ לחצר, נבלעת בשקט",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:81 (C.burn מחזיר 'miss' ואין תגובה)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:80 (if (!p) return)" }
+      ],
+      "child_impact_he": "הילד משחרר את האימורים ליד המערכה והם פשוט חוזרים לפינה. אין צליל ואין הסבר, והוא לא יודע אם זה עבד.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "החטאה: האימורים עפים חזרה בקשת, צליל החטאה, וטבעת המערכה מהבהבת.",
+      "retest_he": "שחרור מחוץ לטבעת: רואים ושומעים החטאה, וטבעת המטרה מודגשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ✓/✗ על המסך במקום מגע בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:121,139" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ההחלטה היא כפתור של אפליקציה, לא פעולה על הכבש. כלל בעל המשחק 20 אוסר כפתורים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:143",
+      "fix_he": "פעולה בעולם: לגרור את הכבש לשער (תמים) או להחזיר אותו לבעלים (בעל מום), או לגעת באוזן הפגומה.",
+      "retest_he": "צילום שלב הבדיקה בלי כפתורי צד, והחלטה שמתבצעת על הכבש עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בתוך המשחקון נקראת כמהלך (סמיכה/תנופה) ואינה מגיעה למבט על",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:59,62" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2: הצביטה חסומה על שכבת act3d (class h109-ui)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את העולם בשלב הסמיכה בעצם 'נוגע' בעיגולים, ולא מקבל זום.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להבדיל צביטה (שתי אצבעות שמתקרבות או מתרחקות) ממחוות המשחק, ולהעביר אותה לבמאי.",
+      "retest_he": "צביטה בשלבי הסמיכה והתנופה: יציאה למבט על בלי ניקוד ובלי נעילה, וחזרה לעבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הפתיחה: חצר חשוכה מלמעלה, היעד לא בפריים, והמשחקון לא נפתח",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg, phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, ready.state.phase=walk אחרי 97042ms" }
+      ],
+      "child_impact_he": "הילד רואה דמות כהה בטבעת, קו זהב, ושורה 'בעל הקרבן מחכה בשער ניקנור'. לא ברור איפה השער ולאן ללכת. ארבעה כפתורי ניהול בתחתית מושכים את העין.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:1187-1197",
+      "fix_he": "בפתיחה: מבט קצר על השער עם בעל הקרבן, חץ או יד על הדרך, והסתרת כפתורי הניהול עד שמגיעים.",
+      "retest_he": "צילום 4 שניות אחרי הטעינה: השער והכבש בפריים, וחץ אליהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, וחלקים שנראים כולם אותו דבר",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:48,131 (קופסאות פשתן זהות, שם 12px)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:133 (האימורים = ⬜), :128 (בעל הקרבן הנגרר = 🧍)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:147 (אימורים, תנופה, סמיכה, עוזר ההר, מערכה)" }
+      ],
+      "child_impact_he": "ילד בן 9 צריך למיין 'יותרת הכבד' ו'החלב' לקערות, אבל כל החלקים קופסאות לבנות זהות. הוא ממיין לפי ניחוש ומילים שהוא לא מכיר.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לכל חלק צורה וסמל משלו, ובפעם הראשונה כרטיס קטן עם ציור ('האימורים = החלקים שעולים למזבח'). להחליף את ⬜ ו-🧍 בחפצים ודמויות מהעולם.",
+      "retest_he": "צילום שלב המיון בטלפון: כל חלק נבדל בצורה, ושם קריא ב-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' מופיע בתוך המשחקון",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg, pc/08-play-wrong-step.jpg" } ],
+      "child_impact_he": "הודעה של מפתחים באמצע המשחק. מסיחה ומרגישה כמו משחק לא גמור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסתיר את הפס בזמן משחקון, או להעביר לתפריט.",
+      "retest_he": "כל צילום play בלי הפס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים קטנים בטלפון: 10.5 עד 13 פיקסלים בטקסט חיוני",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (10.5px בסרגל העליון, 11px 'עד כאן בנוי המשחק')" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:131 (12px), act3d.js:146 (תוויות כפתור 13px), act3d.js:177 (רמז מתכווץ עד 11px)" }
+      ],
+      "child_impact_he": "בטלפון קשה לקרוא את שמות החלקים ואת התוויות מתחת לכפתורים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "מינימום 16px לטקסט חיוני בתוך משחקון; לקצר רמזים במקום לכווץ.",
+      "retest_he": "מדידת DOM/קנבס ב-800×360 וב-640×360: אין טקסט חיוני מתחת ל-16px.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המיון לקערות סלחני: חלק בקערה שגויה קופץ חזרה עם סיבה קצרה, ובלי טיימר ובלי ניקוד שלילי (act-shelamim.js:108).",
+    "worst": "במחשב אי אפשר לעבור את הסמיכה (שתי אצבעות בעכבר אחד). בטלפון: שלב הבדיקה הראשון לא מובן בלי הדגמה, וניחוש עובד.",
+    "prototype": "כבש מכדורים וקופסאות, חלקים כקופסאות פשתן זהות, ⬜ כאימורים ו-🧍 כבעל הקרבן, כפתורי ✓/✗ על המסך.",
+    "needs_live": [
+      "האם שני אגודלים מגיעים בנוחות לעיגולי הסמיכה במרכז המסך בטלפון אמיתי",
+      "האם העדשה בטלפון נבלעת מתחת ל-HUD כשהאצבע על האוזן",
+      "תנופה בשתי אצבעות: האם ילד מצליח להזיז את שתיהן יחד 70 פיקסלים בכיוון הנכון",
+      "צביטה בתוך המשחקון מול מחוות הסמיכה והתנופה",
+      "רמות 2 ו-3 (לא צולמו: profiles levels skipped 'row time budget')",
+      "שלבים 3 עד 7 לא צולמו בכלל; הבנת המקום, המיון, התנופה והשריפה אצל ילד אמיתי",
+      "עוצמה וייחודיות של צלילי הטעות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המונח 'עוזר ההר' שעושה את עבודת הדם: לא ברור למה הכוונה ואם יש לו מקור.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "במחשב המשחקון נתקע בסמיכה, כי היא דורשת שתי אצבעות ועכבר הוא אחת (S0). בטלפון הפתיחה לא מובנת: רמז במילים קשות, בלי יד, כבש פרימיטיבי, עדשה שעולה לתוך ה-HUD, וניחוש של ✓ מצליח. טעויות כמעט לא נראות, וחלק מהן שקטות לגמרי. לא מאושר."
+}

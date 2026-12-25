@@ -10,6 +10,8 @@
  *     light — and stays until a touch, or 4 s.
  *   CHIL_ACT = { icon, title, walkLine, stand, prepare, make } · makeExtract(X, o) → act
  */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { OR } from '../olam/tnu-or.js'; import { woodEnd } from '../olam/tnu-even.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS, CORNER_OF } from './model.js';
 import { fresh, load, save, tiltTo, tiltEnd, step, pullBy, pullEnd, lights, allFree, result, CK, DIRS } from './chilutz-model.js';
@@ -37,8 +39,8 @@ export function makeExtract(X, o) {
   if (!o.chained) { own('horn:' + c, true); root.add(hornGroup(X, c, Mo.st, { skip: { core: true, basket: true } })); }
   const core = new T.Group(); root.add(core); core.position.set(h.core[0], Y, h.core[1]);
   const hf = h.coreHalf, CH = 1;
-  const body = box(X, lv === 2 ? Mt.y11stoneNW : Mt.y11wood, -hf, 0, -hf, hf, CH, hf, core); body.name = 'h134-core';
-  const loop = new T.Mesh(new T.TorusGeometry(0.1, 0.022, 6, 16), Mt.y11rope); loop.position.set(0, CH + CA.LOOP, 0); core.add(loop);
+  const body = box(X, lv === 2 ? Mt.y11stoneNW : Mt.y11wood, -hf, 0, -hf, hf, CH, hf, core); body.name = 'h134-core'; if (OR && lv !== 2) { const e = woodEnd(hf * 2); e.position.y = CH + 0.004; core.add(e); }
+  const loop = new T.Mesh(new T.TorusGeometry(0.1, 0.022, 10, 30), Mt.y11rope); loop.position.set(0, CH + CA.LOOP, 0); core.add(loop);
   const rope = box(X, Mt.y11rope, -0.012, CH, -0.012, 0.012, CH + CA.LOOP - 0.09, 0.012, core);
   // the strips of light: one per point, in the gap on its side (level 1 wide and bright, level 3 thin)
   const strips = S.pts.map((p) => {
@@ -55,12 +57,23 @@ export function makeExtract(X, o) {
   });
   const dust = new T.Group(); root.add(dust);
   // ── the camera: low over the lip, round the core (the helping hand turns it)
-  const cam0 = X.camera, fov0 = cam0.fov;
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 38 : CA.FOV;
+  // ── bamai-2 ── the body came out of the horn by itself, with nobody there. He stands on the altar's top on the horn's inner side, over
+  // against the eye, his two hands on the head (to tilt it) or in the rope's loop (to draw it up)
+  const man9 = { a: null, feet: { x: h.core[0] + h.in[0], z: h.core[1] + h.in[1], yaw: 0 }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 1, y: 0, z: 0 }, look: new T.Vector3() } };
+  function stand9(dt) {
+    const mid = Math.atan2(h.in[1], h.in[0]); let w = A.yaw + Math.PI - mid; w = Math.atan2(Math.sin(w), Math.cos(w)); const to = mid + Math.max(-0.75, Math.min(0.75, w)); if (man9.a == null) man9.a = to; man9.a += (to - man9.a) * Math.min(1, dt * 2.5);
+    const f = man9.feet; f.x = h.core[0] + Math.cos(man9.a) * 0.98; f.z = h.core[1] + Math.sin(man9.a) * 0.98; f.yaw = Math.atan2(h.core[0] - f.x, h.core[1] - f.z);
+  }
+  function hands9() {
+    if (A.lift || A.dive || A.finished || (A.salt && A.salt.on)) return null; const dx = Math.sin(man9.feet.yaw), dz = Math.cos(man9.feet.yaw), rx = -dz, rz = dx, q = man9.q, pull = A.w ? A.w.k === 'pull' : S.rise > 0.05, g = pull ? 0.07 : hf + 0.03, y = pull ? CH + CA.LOOP + 0.06 : CH - 0.03;
+    core.updateWorldMatrix(true, false); core.localToWorld(q.R.set(0, y, 0)); q.L.copy(q.R); q.look.copy(q.R); q.R.x += rx * g; q.R.z += rz * g; q.L.x -= rx * g; q.L.z -= rz * g; q.axis = pull ? { x: rx, y: 0, z: rz } : { x: dx, y: 0, z: dz }; q.feet = man9.feet; return q;
+  }
   { const v = viewOf(c), d0 = lv === 1 ? DIRS[S.pts[0].d] : [v.f[0], v.f[1]]; A.yaw = Math.atan2(-d0[1], -d0[0]); }   // (level 1: from opposite its point: the strip shows from the first view)
   function home(d = 0) {
-    lens(X, CA.FOV);
-    const R = CA.R, ex = h.core[0] + Math.cos(A.yaw) * R, ez = h.core[1] + Math.sin(A.yaw) * R;
-    X.shot([ex, Y + HH + CA.UP, ez], [h.core[0], Y + HH + 0.25, h.core[1]], d);
+    lens(X, FOV9);
+    const R = HERO_K < 1 ? 4.7 : CA.R, ex = h.core[0] + Math.cos(A.yaw) * R, ez = h.core[1] + Math.sin(A.yaw) * R;
+    if (HERO_K < 1) X.shot([ex, Y + HH + 2.0, ez], [h.core[0], Y + HH + 1.0, h.core[1]], d); else X.shot([ex, Y + HH + CA.UP, ez], [h.core[0], Y + HH + 0.25, h.core[1]], d);
   }
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const headScr = () => scrOf(new T.Vector3(h.core[0], Y + CH * 0.95 + S.rise * CK.TEF, h.core[1]));
@@ -117,7 +130,7 @@ export function makeExtract(X, o) {
     for (let i = 0; i < 10; i++) { const p = box(X, Mt.y11light, -0.006, -0.006, -0.006, 0.006, 0.006, 0.006, dust); p.position.set(h.core[0] + ((i * 37) % 9 - 4) * 0.04, Y + 0.2 + (i % 5) * 0.12, h.core[1] + ((i * 53) % 7 - 3) * 0.04); p.material = Mt.y11glow; }
     while (!A.ended && !A.dive.tap && A.dive.t < CA.DIVE) await X.wait(0.1);
     if (A.ended) return;
-    lens(X, CA.FOV); home(0.8);
+    lens(X, FOV9); home(0.8);
     const res = result(S, {});
     A.finished = true;
     if (!o.chained) { HC.cored = 1; X.save(); }
@@ -145,9 +158,9 @@ export function makeExtract(X, o) {
   }
   function hint() { if (resumed || A.hintOn || o.chained && lv > 1) return; A.hintOn = 1; const d = DIRS[S.pts[0].d]; const B = basis(X); const sx = -(d[0] * B.r[0] + d[1] * B.r[1]), sy = (d[0] * B.f[0] + d[1] * B.f[1]); X.hand({ x: h.core[0], y: Y + CH, z: h.core[1] }, Math.round(sx * 50), Math.round(sy * 50)); }
   const act = {
-    close: true,
+    close: true, kohenWorks: HERO_K < 1,
     begin() {
-      try { X.kohen(false); } catch (e) { /* (he kneels on the priests' walk, out of the picture) */ }
+      try { if (HERO_K < 1 && X.hands) { stand9(1); X.stages.hero.place({ x: man9.feet.x, z: man9.feet.z, face: h.core.slice() }); X.hands(hands9); } else X.kohen(false); } catch (e) { /* (he kneels on the priests' walk, out of the picture) */ }
       FG.attach(); home(o.chained ? 0.8 : 0.01);
       // (build 134, the review: one short line at the start)
       const L1 = 'הטו את הגוף הרחק מהנקודה השחורה עד שנפתח פס אור, ורק אחר כך משכו בחבל';
@@ -165,7 +178,7 @@ export function makeExtract(X, o) {
           if (A.w && A.w.k === 'pull') { const dy = A.w.last - A.w.y; A.w.last = A.w.y; const dR = (dy / Math.max(1, innerHeight)) * CK.PULL_SCREEN; for (const e of pullBy(S, dR, dt)) onEv(e); }
           else if (!A.w) pullBy(S, 0, dt);
         }
-        draw(dt);
+        draw(dt); if (HERO_K < 1) stand9(dt);
         if (A.t % 1 < dt) keep();
       } catch (e) { if (!A.errT || A.t - A.errT > 5) { A.errT = A.t; console.error('[h134] chilutz', e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
     },
@@ -173,7 +186,7 @@ export function makeExtract(X, o) {
     cancel() { if (A.w) { if (A.w.k === 'tilt') tiltEnd(S); else pullEnd(S); } A.w = null; A.hp = null; keep(); },
     wants(p) { if (!p) return true; if (A.salt && A.salt.on) return true; if (A.w) return true; if (A.dive) return true; return onLoop(p) || onHead(p); },
     holds() { return !!A.w; },
-    lensFov: CA.FOV,
+    lensFov: FOV9,
     end() {
       A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); if (A.salt) A.salt.end();
       try { (o.root || X.props.root).remove(root); } catch (e) { /* */ }

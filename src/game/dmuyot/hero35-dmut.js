@@ -40,7 +40,7 @@ export function createHero35Dmut(o = {}) {
   }
   const KB = { 'handslot.r': 'handR', 'hand.r': 'handR', 'handslot.l': 'handL', 'hand.l': 'handL', head: 'head', spine: 'spine2', chest: 'spine2' };
   const api = {
-    dmut: true, ready: F.ready, root: F.root, update, play,
+    dmut: true, fig: F, ready: F.ready, root: F.root, update, play,
     stop: () => { st.cur = ''; st.acting = null; F.play('idle'); },
     bone: (n) => F.bone(KB[n] || n), at: (n) => F.at(KB[n] || n), handR: () => F.hand('R'), handL: () => F.hand('L'), head: () => F.head(),
     get loaded() { return F.loaded; }, get err() { return F.err; },

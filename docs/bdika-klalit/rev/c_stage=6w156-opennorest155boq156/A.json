@@ -1,0 +1,214 @@
+{
+  "row": "c:stage=6w156-opennorest155boq156",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul156/index.js:191 (חלון DOM של ניהול, אין חפץ בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/nihul156/index.js:193 (כפתור ＋ עם min-height:34px, font 12px, padding 0 8px, כ-32×34 px) | code:src/game/nihul155/index.js:43 (✕ וחזור 44×44) | measure:profiles.pc.play.screen.open.buttons=[\"✕\" 44x44] | still:phone/07-end-budget.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul156/index.js:125 (רק הקשות על כפתורים)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess: לא נבדקה צביטה כשהחלון פתוח; ה-scrim סוגר בהקשה (src/game/nihul155/index.js:155)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | measure:edge.cases[cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/07-end-budget.jpg (✕ באמצע-למעלה של המסך, x≈390; שורות 3–4 וההיסטוריה מתחת לקו הגלילה) — דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul156/index.js:198 (פסקה של כ-25 מילים ב-12.5px) | still:phone/07-end-budget.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון / הדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul156/index.js:191-201 (אין יד ואין הדגמה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "measure:profiles.pc.play.screen.open.clearPrimary=false | measure:profiles.pc.play.screen.decision={none:'no button to press but close'} | still:pc/08-screen-open.jpg" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/nihul156/index.js:198-201 (כתב כמויות, גרסה, קולות, רוב החברים הרשומים, שרת, הר אישי)" },
+        { "test_he": "מבט ראשון: מה חסר בולט", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כרטיסים אדומים גדולים 'חסר 11 ארז')" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul156/index.js:130 (אישור בלי סיבה = toast כתום 'בחר סיבה' ל-2.5 שניות, src/game/nihul155/index.js:119) | code:src/game/nihul156/index.js:197 ('חסר' בלי שום כפתור שמוביל להשיג את החומר)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul156/index.js:128-131 (אפשר לתקן כמות וסיבה ולאשר שוב)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul156/index.js:191-209 (אין שעון ואין ניקוד בחלון)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul156/index.js:132 (אפשר להסיר תוספת) | measure:edge.cases[rapid-taps].stuck.state.modal=null" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg | still:pc/08-screen-open.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px", "result": "fail", "evidence": "code:src/game/nihul156/index.js:39-40 (כותרות טבלה 11px, מספרי הטבלה 13px, פתק 12.5px) | code:src/game/nihul156/index.js:193 (＋ ב-12px)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (כרטיס 'חסר חבל' חתוך משמאל, 'חסר אבן' נוגע בקצה ימין) | still:pc/08-screen-open.jpg (אותו דבר במחשב) | code:src/game/nihul156/index.js:37 (.n156-miss בלי flex-wrap, min-width 78 + ריפוד) | measure:profiles.pc.play.screen.open.tables[0].fits=false, sidewaysScroll=false" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כהה על שמנת)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/nihul156/index.js:193 (חסר = מספר, מכוסה = ✓)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul156/index.js:23-48 (אין אנימציה בחלון עצמו)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/nihul156/index.js:201 ('...וזה יגיע עם השרת' — שפת מפתחים)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul156/index.js:198-200 (כתב כמויות, גרסה, קולות 1/1; רק לחומרים יש סמלי אימוג'י)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul156/index.js:191-209" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כפתור ＋ מגדיל את ה'חסר' — ילד יחשוב שהוא מביא חומר",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:193" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:131" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "guess", "ref": "תגובת ילד בפועל" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה 'חסר 11 ארז' ולידו ＋. הוא לוחץ כדי להשיג ארז, והמספר האדום גדל ל-12. הוא לא מבין מה עשה, ואין הסבר בעולם.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להחליף את ＋ במילים 'צריך עוד' עם תמונה של ערימה שגדלה, ולהוסיף ליד החסר כפתור 'להזמין' שמוביל למגילה/לספק.",
+      "retest_he": "ילד שלא ראה את המסך: לבקש ממנו 'תשיג ארז' ולראות אם לוחץ ＋.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין צעד הבא: החסר מוצג ואין דרך ממנו להשיג את החומר",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.screen.open.clearPrimary=false; decision.none='no button to press but close'" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:197" },
+        { "type": "still", "ref": "pc/08-screen-open.jpg" }
+      ],
+      "child_impact_he": "הילד רואה ארבעה כרטיסים אדומים 'חסר' ונשאר עם ✕ ועם חץ › בלי מילים. לא ברור לאן ללכת כדי לתקן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:172",
+      "fix_he": "בכל כרטיס חסר כפתור 'להשיג' שמוביל לספק המתאים (ארז: ספרייה, סיד: כבשן, חבל: שזירה). לחץ החזור: 'חזרה למגילה' במילים.",
+      "retest_he": "מהחלון, הקשה על כרטיס חסר מגיעה למקום ההזמנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיסי החסר חתוכים מצדי החלון (בטלפון ובמחשב)",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:37" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.open.sidewaysScroll=false; tablesFit=false" }
+      ],
+      "child_impact_he": "כרטיס החבל חתוך משמאל וכרטיס האבן נוגע בקצה. אי אפשר לגלול אליהם. זה נראה שבור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "flex-wrap או min-width קטן יותר ל-.n156-miss span, כך שארבעה כרטיסים ייכנסו ב-416px.",
+      "retest_he": "צילום החלון עם 4 חומרים חסרים ב-800×360 וב-1600×900: כל הכרטיסים שלמים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים: ＋ כ-34px, ✕ וחזור 44px, 'להסיר' 28px",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:193" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:200" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:43" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:43" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "אצבע של ילד על ＋ הקטן ליד המספרים, בטלפון קטן, מפספסת או פוגעת בשורה. 'להסיר' בגובה 28px כמעט בלתי אפשרי.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:43",
+      "fix_he": "כל כפתור בחלונות הניהול לפחות 48×48 עם מרווח 8px; לבטל את ה-style הפנימי min-height:28/30/34.",
+      "retest_he": "מדידת DOM של החלון ב-800×360: אין כפתור מתחת ל-48px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומת טקסט ומונחים בלי המחשה (גרסה, קולות, רוב הרשומים, שרת)",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:198" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:200-201" },
+        { "type": "still", "ref": "pc/08-screen-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא 25 מילים ב-12.5px. 'זה יגיע עם השרת' לא אומר לו כלום, ו'קולות 1/1' נראה כמו טעות.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/nihul155/index.js:62",
+      "fix_he": "שורה אחת: 'מה חסר עד סוף הבנייה'. להוריד את פסקת הרוב והשרת עד שיש הר משותף. ההיסטוריה עם ציור של מגילה עם תיקונים.",
+      "retest_he": "ספירת מילים בטקסט הקבוע של החלון: עד 5 מילים בהוראה; אין 'שרת' בטקסט לילד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מדי: כותרות 11px, מספרים 13px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:39-40" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "'מקורי / תוספות / יש / חסר' הם המפתח לטבלה, והם הטקסט הקטן ביותר בחלון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:62",
+      "fix_he": "כותרות 14px לפחות, מספרים 16px; או לוותר על הטבלה ולהציג לכל חומר שורה 'יש 4 מתוך 15'.",
+      "retest_he": "מדידת גופנים בחלון ב-800×360: אין טקסט מתחת ל-12px, המספרים 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'יש 4 ארז' בטבלה מול '0 🌲' בשורה העליונה",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:89" }
+      ],
+      "child_impact_he": "ה'יש' כולל מה שבדרך ומה שמוחזק, אבל אין הסבר. הילד רואה שני מספרים שונים לאותו חומר.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לפרק: 'במחסן 0 · בדרך 4', או ליישר את המונה העליון.",
+      "retest_he": "צילום עם משלוח בדרך: המספרים מתיישבים זה עם זה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון רואים רק 2 מ-4 שורות, בלי סימן שיש עוד למטה",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:44" }
+      ],
+      "child_impact_he": "סיד, חבל וההיסטוריה מתחת לקו. ילד עלול לא לגלול.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:44",
+      "fix_he": "לצמצם את הכרטיסים העליונים בטלפון או להראות צל גלילה בתחתית.",
+      "retest_he": "צילום 800×360: כל ארבעת החומרים נראים בלי גלילה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכרטיסים האדומים הגדולים 'חסר 11 ארז' עם סמל החומר: במבט אחד רואים מה חסר.",
+    "worst": "כפתור ＋ מגדיל את החסר במקום להביא חומר, ואין מהחלון שום דרך להשיג את מה שחסר.",
+    "prototype": "טבלה של 6 עמודות ב-11–13px, כרטיסים חתוכים בצדדים, ופסקה על 'רוב הרשומים' ו'השרת' — נראה כמו מסך ניהול למבוגרים.",
+    "needs_live": [
+      "האם ילד בן 9 מבין מה עושה ＋",
+      "נוחות האגודל ל-✕ ולכפתורי ＋ בטלפון אמיתי",
+      "האם ילד גולל לשורות סיד וחבל",
+      "הקישור #boq156 לא השאיר את החלון פתוח (נסגר בזמן סרט הפתיחה); החלון נפתח ברובוט רק דרך קריאה פנימית"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM שבו מה שחסר בולט, אבל ילד בן 9 לא יבין מה לעשות איתו: ＋ מגדיל את החסר ואין דרך להשיג חומר. טקסט ארוך וקטן, מונחים של מבוגרים ושל מפתחים, כרטיסים חתוכים ויעדי מגע קטנים. לא מאושר."
+}

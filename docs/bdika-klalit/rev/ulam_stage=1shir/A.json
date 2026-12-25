@@ -1,0 +1,266 @@
+{
+  "row": "ulam:stage=1shir",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו: נגיעה באריח או בטור, לא רק בכפתור צד", "result": "pass", "evidence": "code:src/game/ulam/model.js:284 (laneAt: כל הטור מ-y 48 ועד למטה, ועוד 40px לצדדים)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls u-back box=[16,7,44,44]; profiles.phone640.dom.controls u-lv box 47x47 (הטורים עצמם 92px ו'השהיה' 48px עוברים: code:src/game/ulam/model.js:277, view.js:36)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/ulam/shir/view.js:267 (משחק הקשה וקצב, אין גרירה; החזקה נמדדת לפי pointerId)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/ulam/shir/view.js:267-279 (כל אצבע שנוגעת בטור היא הקשה; צביטה מעל הטורים תיספר כשתי הקשות ועלולה לעלות מיתר). הצביטה נבדקה רק בתפריט: measure:profiles.phone.controls.probes[pinch-zoom-out].st.phase=film" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:281-289 (pointerup ו-pointercancel משחררים; בהשהיה held.clear בשורה 233)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/06-play-early.jpg (שני זוגות טורים בקצוות, לוחות הכלים למטה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/05-play-intro.jpg; code:src/game/ulam/shir/view.js:313 (הכרטיס אומר רק רגיל/טוב/מושלם; ההוראה 'הקישו על אריחי הזהב כשהם מגיעים לקו' קיימת רק ב-aria-label בשורה 76; אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:145 (השיר מתחיל מיד ב-0.4- שניות, בלי אריח הדגמה ובלי עצירה על האריח הראשון); still:phone/06-play-early.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:phone/08-hit.jpg (טבעת לבנה על האריח שמגיע לקו, spec §2.2); code:src/game/ulam/shir/view.js:513" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/10-end-budget.jpg ('המיתרים נקרעו': החיים נקראים מיתרים ולא הוסברו בשום מקום); still:phone/05-play-intro.jpg ('המנגינה: המחשה' בגודל כותרת)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:171-176 (פספוס: הבהוב אדום ושוליים אדומים, בלי מילה); code:src/game/ulam/model.js:212 + view.js:161-189 (הקשה מוקדמת מחזירה 'early' והתצוגה לא מגיבה בכלל); code:view.js:39,210 + still:phone/10-end-budget.jpg (מסך הכישלון מטושטש ולא אומר מה קרה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "still:phone/10-end-budget.jpg ('שוב' 88px); code:src/game/ulam/shir/view.js:257 (newRun מיד, בלי טעינה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/model.js:144 (טעות מורידה מיתר, לא נקודות). התזמון הוא המיומנות עצמה במשחק קצב, אין שעון ספירה לאחור" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:227-264 (השהיה, המשך עם חזרה 2 שניות, התחל מחדש, יציאה); measure:profiles.phone.pageErrors=[]" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/09-miss.jpg ('בית 1 מתוך 3' תקין); code:src/game/ulam/shir/view.js:34 (direction:rtl), :432 (g.direction='rtl')" },
+        { "test_he": "גופן 12px ומעלה בנייד (ומידע חיוני 16px)", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:540 (שמות הכלים על הלוחות 11px); view.js:47 (שורת המקור 11.5px); view.js:46,60 (שורת היעד בכרטיס 14px, ובמסך נמוך 13px); measure:profiles.phone.hud.smallText 'אינסופי' 10.2px, 'עוד 200 לכסף' 10.2px" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-intro.jpg, still:phone/06-play-early.jpg (חום על שמנת, זהב על סגול כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:566-570 (מיתר קרוע משנה צורה, לא רק צבע); כל טור עם סמל כלי ושם (still:phone/06-play-early.jpg)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:408 (פעימת הדוכן לפי הקצב, דועכת 260ms), :447 (שוליים אדומים 380ms לטעות); prefers-reduced-motion בשורה 61" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/06-play-early.jpg (לויים על המעלות, מנורות, בלי איורים ילדותיים); code:src/game/ulam/model.js:21 ('צלול!', 'יפה', 'בקושי')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "הכלים מומחשים בסמל (still:phone/06-play-early.jpg), אבל 'מיתרים' כחיים, 'צרימה' (code:src/game/ulam/shir/view.js:175) ו'המחשה' (still:phone/05-play-intro.jpg) בלי שום המחשה" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:210 (כישלון: 'המיתרים נקרעו' ו'שוב', בלי פרסומת או החייאה; spec gal-3 §2.1 שורה 80)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הוראה ואין יד-רמז: הילד לא יודע שצריך להקיש כשהאריח מגיע לקו",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:313 (כרטיס הפתיחה: רק רגיל/טוב/מושלם ומקור)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:76 (ההוראה היחידה נמצאת ב-aria-label, לא על המסך)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:145 (השיר מתחיל מיד, בלי אריח הדגמה)" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה כרטיס עם 'רגיל: לנגן את השיר עד הסוף', לוחץ 'נגן', ואריחים מתחילים לרדת. אף אחד לא אמר לו מתי להקיש ואיפה. הוא מסתכל, האריח עובר את הקו, ומיתר נקרע.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js (במשפחת ulam אין את יד-הרמז של הבמאי; לכל משחק הדרכה משלו, shared.md §5)",
+      "fix_he": "שורה אחת על המסך 'הקישו כשהאריח בקו' ויד שמקישה על האריח הראשון. האריח הראשון בשלב 1 עוצר על הקו עד ההקשה הראשונה, והיד נעלמת אחרי שתי פגיעות.",
+      "retest_he": "ילד שלא קרא דבר מצליח בבית 1 של שלב 1 עד הניסיון השלישי; צילום של הרגע לפני האריח הראשון מראה שורה ויד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב 1 יש רק שני מיתרים: מי שמסתכל על שני האריחים הראשונים נכשל תוך כ-11 שניות",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:13 (n:1, L:2; באיפיון ברירת המחדל 3, spec gal-3 §2.3 ו-§2.1 'שלושה מיתרים מראש')" },
+        { "type": "measure", "ref": "profiles.phone.eventLog: 'נגן' ב-tGame 15402, פספוס ב-24846, m3fail ומוות ב-26293" },
+        { "type": "still", "ref": "phone/10-end-budget.jpg" }
+      ],
+      "child_impact_he": "השלב הכי קל סולח הכי פחות. ילד שלומד מצפייה מאבד את שני המיתרים לפני שהבין את המשחק, ורואה מסך כישלון כבר בהיכרות הראשונה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בשלב 1 לפחות 3 מיתרים (או 4 בפעם הראשונה), והפספוסים בשני האריחים הראשונים לא עולים מיתר.",
+      "retest_he": "יומן האירועים: שני פספוסים ראשונים בשלב 1 לא מסיימים את הריצה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה מוקדמת לא מקבלת שום תגובה, ופספוס לא נקרא בשם",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/model.js:212 (ev k:'early')" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:161-189 (onEvent מטפל ב-hit, miss, discord, hold, verse, dead; ל-early אין תגובה; לפספוס אין מילה, רק לצרימה)" },
+        { "type": "still", "ref": "phone/09-miss.jpg (אחרי פספוס: רק שני סלסולים אדומים קטנים מתחת ללוח)" }
+      ],
+      "child_impact_he": "ילד שמקיש קצת מוקדם לא מרגיש כלום: לא צליל, לא רטט, לא מילה. אחר כך האריח עובר והמיתר נקרע. הוא לא יודע אם היה מוקדם, מאוחר או בטור הלא נכון.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "על 'מוקדם' מילה קטנה 'מוקדם' ונקישה עמומה; על פספוס המילה 'מאוחר' מעל הקו והאריח נשאר אדום על הקו לרגע.",
+      "retest_he": "רצף פריימים סביב הקשה מוקדמת ופספוס: בכל אחד מילה ברורה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הכישלון מטשטש את הטעות ולא אומר מה קרה",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/10-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:39 (sh-ov backdrop-filter:blur), :210 (רק 'המיתרים נקרעו', 'שוב', 'לאולם')" }
+      ],
+      "child_impact_he": "האריח שפוספס מסומן באדום, אבל מאחורי טשטוש וצל כהה. הילד לא רואה באיזה טור טעה ולא יודע אם לחץ מוקדם או מאוחר. 'שוב' מגיע מיד, וזה טוב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/shir/view.js:39",
+      "fix_he": "בלי טשטוש בכישלון: שנייה אחת שבה האריח האדום והטור מודגשים, עם מילה אחת (מאוחר / מוקדם / טור אחר), ורק אז 'שוב'.",
+      "retest_he": "צילום מסך הכישלון: האריח האדום חד ונראה, ויש שורה שאומרת מה קרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המיתרים (החיים) לא מוסברים וכמעט לא נראים",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg (שני קווים זהובים קטנים מתחת ללוח)" },
+        { "type": "still", "ref": "phone/09-miss.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:563-571 (28px לקו, בלי תווית)" }
+      ],
+      "child_impact_he": "ילד לא יודע שיש לו שני ניסיונות. הוא לא מבין שהקווים הקטנים הם 'חיים', ו'המיתרים נקרעו' מגיע כהפתעה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בכרטיס הפתיחה ציור של המיתרים ושורה 'כל טעות קורעת מיתר'; במשחק מיתרים גדולים יותר שרוטטים ונקרעים באנימציה בולטת.",
+      "retest_he": "צילום אחרי פספוס ראשון: רואים בבירור שמיתר אחד נקרע ואחד נשאר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ארבעה מסכי טקסט לפני האריח הראשון (מטרות, כיול, טעינה)",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:318-323 (כרטיס כיול של 26 מילים בפעם הראשונה), :360 ('מכוונים את הכינורות…' עם אחוזים)" },
+        { "type": "still", "ref": "phone/01-open.jpg, phone/05-play-intro.jpg" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד קורא: מסך שלבים עם שלוש מטרות, כרטיס מטרות עם מקור, כרטיס כיול עם שני כפתורים, ומסך טעינה. עוד לא ניגן תו אחד.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לנגן ישר אחרי 'שחק'. הכיול רק בתפריט ההשהיה או אחרי כמה ריצות עם סטייה קבועה; כרטיס המטרות קצר ובלי שורת מקור.",
+      "retest_he": "סופרים הקשות וזמן מ'שחק' ועד האריח הראשון: הקשה אחת ופחות מ-3 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט קטן מדי בנייד: שמות הכלים 11px, המקור 11.5px, שורת היעד 13px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:540 (font 11px על הלוחות)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:46-47, :60" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'אינסופי' 10.2, 'עוד 200 לכסף' 10.2, 'לנגן את השיר עד הסוף' 12" }
+      ],
+      "child_impact_he": "ההוראה היחידה (שורת המטרות) ושמות הכלים קטנים בטלפון, וקשה לקרוא אותם תוך כדי משחק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:527 (u-lv small 11px*k)",
+      "fix_he": "מידע חיוני 16px ומעלה, שמות הכלים 13px ומעלה, ושום טקסט מתחת ל-12px.",
+      "retest_he": "מדידת smallText ו-smallEssentialText ב-800×360 וב-640×360: ריקות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור חזרה 44px בנייד, וכפתורי השלבים 47px ב-640",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls u-back box=[16,7,44,44]" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallTargets u-lv 47x47" }
+      ],
+      "child_impact_he": "באגודל של ילד קל לפספס את כפתור החזרה או ללחוץ על השלב הסמוך.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:453 (u-back 48px*var(--k)), :524 (u-lv 62px*k)",
+      "fix_he": "רצפה של 48px לכל כפתור באולם, גם כש-k קטן מ-1.",
+      "retest_he": "smallTargets ריק ב-800×360 וב-640×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה מעל הטורים נספרת כשתי הקשות, בניגוד להרגל הזום משאר המשחק",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:267-279 (כל pointerdown בטור הוא הקשה)" },
+        { "type": "guess", "ref": "הצביטה נבדקה רק בתפריט (phase film), לא בזמן נגינה" }
+      ],
+      "child_impact_he": "ילד שהתרגל לצבוט כדי לראות את העולם יצבוט גם כאן, ועלול לאבד שני מיתרים בצרימות.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "שתי אצבעות שזזות זו לעומת זו תוך 150ms לא נספרות כצרימה.",
+      "retest_he": "צביטה מעל הטורים בזמן נגינה: מספר המיתרים לא משתנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב אין מקלדת: שני אריחים יחד (משלב 9) צריכים שתי ידיים, ויש רק עכבר אחד",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js (אין keydown בקובץ; רק pointerdown בשורה 287)" },
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:61 ('מקישים בשניהם יחד, אגודל ימין ואגודל שמאל')" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg (הזוגות בקצוות המסך, כ-1400px זה מזה)" }
+      ],
+      "child_impact_he": "ילד במחשב צריך להזיז את העכבר מקצה לקצה בקצב השיר. בשלב 9 ואילך אי אפשר להקיש בשני טורים רחוקים באותו רגע.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "ארבעה מקשים (למשל D F J K) לטורים במחשב, ושורת הוראה שמראה אותם.",
+      "retest_he": "שלב 9 במחשב מסתיים ב'רגיל' במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'המנגינה: המחשה' מוצג בגודל כותרת, וילד לא יודע מה זה",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:45 (sh-sub 22px כמו הכותרת)" }
+      ],
+      "child_impact_he": "השורה השנייה הכי גדולה בכרטיס היא מילה לא מוכרת, והיא דוחקת את מה שבאמת צריך לדעת.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להעביר להערה קטנה ('המנגינה הומצאה למשחק'), ולשים במקומה את שורת ההוראה.",
+      "retest_he": "צילום כרטיס הפתיחה: השורה הבולטת אחרי הכותרת היא הוראת פעולה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הטורים גדולים (92px לכל הגובה) ונמצאים בקצוות, ממש מתחת לאגודלים. כל אצבע נספרת לחוד, ו'שוב' העגול מחזיר למשחק בהקשה אחת.",
+    "worst": "ההיכרות הראשונה: אין הוראה ואין יד, יש רק שני מיתרים שלא הוסברו, והקשה מוקדמת לא מקבלת תגובה. ילד בן 9 יכול להיכשל תוך כ-11 שניות בלי לדעת למה.",
+    "prototype": "הדרכה שהיא רק כרטיס טקסט של מטרות, מיתרים-חיים שהם קווים קטנים בלי תווית, ומחשב שמשוחק בעכבר אחד בלי מקלדת.",
+    "needs_live": [
+      "שיהוי השמע והסנכרון בטלפון אנדרואיד אמיתי, והאם הכיול עוזר",
+      "האם ילד בן 9 מבין בלי הסבר מתי להקיש (מבחן 'הילד התמים')",
+      "נוחות האגודלים בטורים הקיצוניים ובכפולים",
+      "האם צביטה או נגיעה בשתי אצבעות בזמן נגינה עולה מיתרים",
+      "עוצמת הצלילים והאם צליל 'מיתר נקרע' מובן",
+      "האם ילד ירצה לנסות שוב אחרי כישלון מהיר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "החליל מנגן בכל השלבים, גם ב'שיר של יום' (למשל שלב 21: שיר של יום חמישי). לפי המשנה החליל הכה לפני המזבח רק שנים עשר יום בשנה, ולא בשיר של כל יום.",
+      "rule_or_source": "משנה ערכין ב, ג: \"החליל מכה לפני המזבח שנים עשר יום בשנה\" (מהזיכרון, לא נבדק בטקסט); כלל 37 בקלים-he: 'כל טענה עם מקור'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המגע עצמו טוב: טורים רחבים בקצוות, כל אצבע לחוד, וניסיון חוזר מיידי. אבל הדקות הראשונות נכשלות. אין הוראה ואין יד-רמז, בשלב 1 יש רק שני מיתרים שלא הוסברו, הקשה מוקדמת שקטה, ומסך הכישלון לא מראה מה קרה. במחשב אין מקלדת, ומשלב 9 אי אפשר לנגן כפולים בעכבר אחד."
+}

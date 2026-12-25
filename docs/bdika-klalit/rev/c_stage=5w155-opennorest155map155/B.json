@@ -1,0 +1,132 @@
+{
+  "row": "c:stage=5w155-opennorest155map155",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: כפתור ✕ (46px) ולחיצה על עיר פותחת כרטיס עובדה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:308-313 | measure:profiles.pc.dom.controls ✕ box [421,148,46,46]" },
+        { "test_he": "גלגלת מזיזה זום (במפה או בעולם)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false; תפריט ההקשר נחסם רק בתנאי הבמאי director.js:338, לא על שכבת המפה" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר את המסך)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:308-315 (אין keydown בקובץ; סגירה רק ב-✕ או ברקע)" },
+        { "test_he": "גרירה לא מתנתקת ולא גורמת לפעולה לא רצויה", "result": "fail", "evidence": "still:pc/04-right-drag.jpg מול still:pc/05-left-drag-right-side.jpg: גרירה שמאלית על הרקע סגרה את המפה (code:index.js:309 e.target===mapEl)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/nihul155/index.js:73 height:min(96vh,620px) → 775×620 במסך 1600×900; still:pc/02-ready.jpg תמונה סטטית בלי שום פעולה מלבד הקשה על עיר" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך DOM ולא מקום בעולם (האיפיון סעיף 7: 'מסך ולא מקום'); אין מצלמה משלו. נבדק רק שהמצלמה של העולם לא אובדת.",
+      "tests": [
+        { "test_he": "המצלמה של העולם לא זזה ולא אובדת בזמן המפה ואחריה", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[*].stateKept=true, cam.pos זהה [152.66,26.76,-82.66] בכל הצילומים" },
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false — המפה מכסה את כל המסך" }
+      ]
+    },
+    "10": {
+      "score": null,
+      "na_reason_he": "אין מכניקה פיזיקלית ואין מיומנות: מפה לצפייה. נבדקה רק עקיפה של שעון המשלוחים.",
+      "tests": [
+        { "test_he": "אין ריחוף/שקיעה/התנגשויות", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-314 (SVG דו־ממדי)" },
+        { "test_he": "אי אפשר לקבל תוצאה בלי הפעולה (עקיפת שעון)", "result": "fail", "evidence": "code:src/game/nihul155/model.js:114,150-153 — ההתקדמות לפי Date.now בלבד; שינוי שעון המחשב מנחית את הארז מיד" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו (מסך לפי האיפיון, בלי נ.צ)", "result": "pass", "evidence": "code:src/game/nihul155/model.js:68 'a SCREEN, §11 — no address in the world' | docs/specs/nihul-gal-3-he.md:39" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "המסך לא בונה דבר" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין משימת בנייה ואין כלים במסך הזה" },
+        { "test_he": "יציאה באמצע ורענון לא מוחקים (המשלוחים נשמרים)", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, doubled=false | code:model.js:150 שעון קיר, נשמר ב-G.n155" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul155/model.js:159 (op id), :174 (sh.in פעם אחת)" },
+        { "test_he": "אין מסך מנותק/מסך ריק במעבר", "result": "fail", "evidence": "still:pc/01-open.jpg — הקישור פותח את המפה אחרי 3.2 שניות קבועות (index.js:431-438) מעל סרט הפתיחה, בלי לבדוק את השלב" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] , profiles.pc.consoleErrors=[] , pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות תגמול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta כולו 0 | still:phone/08-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 ; [cancel-mid-drag] זהה" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false | still:phone/11-edge-reload.jpg" },
+        { "test_he": "כניסה חוזרת למסך (פתיחה כפולה) תקינה", "result": "unknown", "evidence": "code:index.js:282,307 מסיר אלמנט ישן ומנקה טיימר; לא הורץ — measure:profiles.pc.play.screen.opened=false (הרובוט לא זיהה את המסך ולא הפעיל אותו)" },
+        { "test_he": "ניסיון ניצול", "result": "fail", "evidence": "measure:exploit.skipped='row time budget'; code:model.js:114 שעון מערכת ניתן לעקיפה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין סגירה במקלדת: Esc לא סוגר את מפת המשלוחים",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:308-315" } ],
+      "child_impact_he": "ילד במחשב לוחץ Esc כמו בכל משחק ושום דבר לא קורה; צריך לחפש את ה-✕ בפינה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/nihul155/index.js:308 (גם side() של אותו קובץ בלי keydown)",
+      "fix_he": "מאזין keydown אחד לכל מסכי הניהול: Esc סוגר את החלון העליון.",
+      "retest_he": "לפתוח את המפה במחשב, ללחוץ Esc: המפה נסגרת והעולם ממשיך.", "needs_live": false
+    },
+    {
+      "title_he": "גרירה על הרקע הכהה סוגרת את המפה בטעות",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/04-right-drag.jpg" }, { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:309" } ],
+      "child_impact_he": "ילד שמנסה להסתכל סביב בגרירה (כמו במשחקונים) מאבד את המפה בלי להבין למה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/nihul155/index.js:309",
+      "fix_he": "לסגור ברקע רק בלחיצה קצרה בלי תזוזה (פחות מ-8px), לא בסוף גרירה.",
+      "retest_he": "גרירה של 200px על הרקע: המפה נשארת; לחיצה קצרה על הרקע: נסגרת.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב המפה קטנה וסטטית: חלון 775×620 במסך 1600×900, בלי גלגלת ובלי זום למפה",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:73" }, { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false" } ],
+      "child_impact_he": "בן 13 רואה תמונה קבועה באמצע המסך; הגלגלת לא עושה כלום, והתוויות הקטנות (בים: רפסודות, בית כרם) קשות לקריאה. מרגיש כמו אפליקציה מוגדלת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "גובה עד 90vh בלי תקרה של 620px, וגלגלת שמגדילה את המפה סביב הסמן.",
+      "retest_he": "צילום 1600×900: המפה תופסת רוב הגובה; גלגלת מגדילה ומקטינה.", "needs_live": false
+    },
+    {
+      "title_he": "שעון המשלוחים לפי שעון המחשב: אפשר לקבל ארז מיד בשינוי השעה",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/model.js:114" }, { "type": "code", "ref": "src/game/nihul155/model.js:150-153" }, { "type": "code", "ref": "src/game/nihul155/model.js:171-174" } ],
+      "child_impact_he": "ילד בן 12–13 שמזיז את שעון המחשב קדימה מקבל את כל הרפסודות מיד, ועוקף את ההחלטה הכלכלית של החוזה.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/nihul155/model.js:114",
+      "fix_he": "לשמור את זמן הקיר האחרון שנראה ולהגביל קפיצה קדימה (למשל עד 12 שעות לטעינה), ולהתעלם מזמן שחוזר אחורה.",
+      "retest_he": "לחתום חוזה, להזיז את השעון שבוע קדימה ולטעון: המשלוח לא מגיע מיד.", "needs_live": false
+    },
+    {
+      "title_he": "העולם המלא ממשיך להירנדר מאחורי המפה, והעומס הסטטי חורג מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready]: calls=378, triangles=2689920" }, { "type": "measure", "ref": "profiles.phone.load[ready]: calls=201, triangles=1350804, pixelRatio=1.5" } ],
+      "child_impact_he": "בטלפון חלש: חימום וסוללה בזמן שמסתכלים על מפה דו־ממדית. לא הוכחה פגיעה בקצב.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "כשמסך ניהול אטום פתוח: להוריד קצב רינדור של העולם או רזולוציה.",
+      "retest_he": "מדידת renderer.info וזמן פריים בטלפון אמיתי עם המפה פתוחה.", "needs_live": true
+    },
+    {
+      "title_he": "קישור המפה נפתח בטיימר קבוע מעל סרט הפתיחה",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:431-438" }, { "type": "measure", "ref": "profiles.pc.stills[0].cam.dist=580.94 (מבט הפתיחה)" } ],
+      "child_impact_he": "מי שנכנס בקישור לא רואה את מבט הפתיחה על ההר: המפה מכסה אותו.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul155/index.js:431 (וכך כל קישורי nihul: shared.md §1)",
+      "fix_he": "לפתוח את המסך מהקישור רק כשהשלב 'walk' (כמו opener הרובוט), לא אחרי 3.2 שניות קבועות.",
+      "retest_he": "לפתוח את הקישור: סרט הפתיחה רץ עד הסוף, ואז נפתחת המפה.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המסך יציב: אין שגיאות, המצלמה של העולם לא אובדת, המשלוחים נשמרים בשעון קיר ואין תגמול כפול (op id).",
+    "worst": "במחשב זו תמונה קבועה: אין Esc, הגלגלת לא עושה כלום, גרירה סוגרת את המסך בטעות, ובצילומים אין אף רפסודה בדרך, אז הליבה (רפסודות זזות) לא נראתה בכלל. בנוסף תוויות חופפות בתחתית ('אבני המזבח, לא ארז' על 'אין רפסודה בדרך').",
+    "prototype": "SVG שטוח ב-775×620 עם משולשים כהרים וטקסט בגודל 2.6 יחידות; עדכון פעם בשנייה (setInterval) ולא תנועה רציפה.",
+    "needs_live": [
+      "רפסודה אמיתית בדרך: האם התנועה על המפה ברורה ומתעדכנת כל שנייה בלי קפיצות",
+      "הקשה על ערים וכרטיס העובדה במחשב ובטלפון (הרובוט לא הפעיל את המסך: play.screen.opened=false)",
+      "קליק ימני על המפה: האם מופיע תפריט הדפדפן",
+      "זמן פריים בטלפון עם המפה פתוחה מעל העולם",
+      "האם ילד בן 12–13 חוזר למפה מרצונו"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "עובדת ירושלים מסומנת 'המחשה' — תקין; לבדוק שציטוט עזרא ג, ז על הצידונים והצורים מדויק בלשון ('מאכל ומשתה ושמן')", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' ; model.js:71-72", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM יציב בלי שגיאות ובלי תגמול כפול, אבל במחשב הוא תמונה קבועה וקטנה: אין Esc, אין גלגלת, וגרירה סוגרת אותו בטעות. הליבה (רפסודות שזזות) לא נראתה בראיות כי לא היה משלוח, ושעון המשלוחים ניתן לעקיפה בשינוי שעון המחשב. לא מאושר."
+}

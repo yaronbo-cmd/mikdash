@@ -1,0 +1,252 @@
+{
+  "row": "s9:fill1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (גוררים את המזחלת מהרמפה אל הגוש)", "result": "pass", "evidence": "code:src/game/h132/fill.js:181-198 | still:phone/02-ready.jpg" },
+        { "test_he": "יעד מגע 48px ומעלה למזחלת", "result": "pass", "evidence": "code:src/game/h132/fill.js:23 (PICK 70px במגע, PICKM 46 בעכבר)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h132/fill.js:159 (lerp מהיר אל נקודת האצבע); תחושת העיכוב דורשת בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; code:src/game/h132/fill.js:344 (cancel מחזיר לרמפה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputs[0] x=394,y=136 (המזחלת במרכז העליון של המסך, הרחק משני האגודלים)" },
+        { "test_he": "HUD לא מכסה את העבודה ולא מתנגש בה", "result": "fail", "evidence": "measure:profiles.phone.hud כדור המטרה [249,58,302,38] נגמר ב-y=96, המזחלת ב-y≈136 עם רדיוס איסוף 70; measure:eventLog.inputs[2] target=button.gm-pill.attn; still:phone/22-edge-cancel-mid-drag.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/h132/fill.js:28 'גררו מזחלת אל אזור'; still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h132/fill.js:285 (ברמה 1 היד חוזרת לפני כל אחד מ-20 המטענים); still:phone/18-end-budget.jpg (היד עדיין שם אחרי 10 מטענים)" },
+        { "test_he": "ההדגמה זהה למכניקה (גרירה ושחרור על אזור)", "result": "fail", "evidence": "code:src/game/h109/director.js:494-496 (היד מתנדנדת הלוך ושוב), code:src/game/h132/fill.js:290 (תנועה חתוכה ל-85px, לא מגיעה לאזור ולא מראה שחרור)" },
+        { "test_he": "תמיד ברור מה הצעד הבא ולמה (המטרה: איזון)", "result": "fail", "evidence": "code:src/game/h132/fill.js:27-34 (אף שורה לא מסבירה איזון או מדי לחץ); code:src/game/h132/fill3d.js:120-133 (לשוניות עץ בלי שום הסבר)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h132/model.js:53-57 ('מתקמר', 'קן', 'התל גולש' כטקסט בלבד)" },
+        { "test_he": "עזרה ברמות 2 ו-3", "result": "unknown", "evidence": "measure:levels[רמה 2,רמה 3].skipped='row time budget'; code:src/game/h132/fill.js:285 (אחרי הניסיון החינם אין יד בכלל)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h132/fill.js:65-68 (לוח נפוח קבוע), :256, :275-279 (מילת הפסד במקום)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h132/fill.js:275-280 (רק מילה; אין סימון איזה אזור למלא כדי להוריד את הלשונית); code:src/game/h132/fill-model.js:189-196 (שכבה עקומה נסגרת בלי תיקון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h132/fill.js:192-196 (שחרור מעל אזור מפיל את המטען, אין ביטול); measure:edge.cases[release-mid-drag].delta.score=20" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h132/fill-model.js:30 BULGE_S=2 ו-:206-213 (שעון סמוי של 2 שניות); code:src/game/h132/fill.js:23 FALL (מטען לוקח 0.75-1.4 שניות לנחות); code:fill-model.js:40 CARAVAN every 5 ברמה 3" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h132/fill-model.js:185,211 (S.pts -= 20); code:src/game/h109/director.js:511 (מספר אדום)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.pointersStillDown=0; measure:edge.lock.lockMs=0" },
+        { "test_he": "רגע הכישלון נראה בפיקסלים", "result": "unknown", "evidence": "measure:edge.miss.found=false (אין צילום כישלון)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/22-edge-cancel-mid-drag.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (כפתורי הסרגל 10.5px, 'המטרה' 11px)" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (שורת המטרה 13.5px); שורת ההוראה 17px עוברת" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורה לבנה על כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h132/fill3d.js:36-37 (חריצים ולשונית, לא צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הבזק שכבה ומסך זהב (still:pc/20-burst-end-1.jpg) לא נראים מהירים; דורש בדיקה חיה" },
+        { "test_he": "טקסט נכון ולא חתוך", "result": "fail", "evidence": "still:phone/20-edge-rapid-taps.jpg, still:phone/22-edge-cancel-mid-drag.jpg (שבב המלאכה אומר 'הסתת' בזמן מילוי)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h132/fill.js:27-34" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h132/model.js:53-57 ('מתקמר', 'קן', 'התל גולש'); code:src/game/h132/fill.js:31 'ניסיון חינם' מופיע גם אחרי הצלחה (still:phone/07-hit.jpg)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/index.js:1063 (כרטיס תוכנית בלי קישור)" },
+        { "test_he": "בלי הפחדה", "result": "pass", "evidence": "code:src/game/h132/fill.js:256 (חריקה ורעד קצר; 'התמוטטות' מתון)" },
+        { "test_he": "בלי מסר מניפולטיבי או לחץ", "result": "fail", "evidence": "code:src/game/h132/fill.js:30,325 'השוורים מחכים' + שבירת רצף ברמה 3" },
+        { "test_he": "מראה מקצועי לילד (בלי סימני עבודה פנימיים)", "result": "fail", "evidence": "still:phone/22-edge-cancel-mid-drag.jpg (תווית 'טיוטה' בכרטיס)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הילד לא יודע שהמטרה היא איזון: מדי הלחץ על הקירות לא מוסברים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/fill.js:27-34 (כל המילים: 'גררו מזחלת אל אזור', 'ניסיון חינם' וכו')" },
+        { "type": "code", "ref": "src/game/h132/fill3d.js:120-133 (לשוניות עץ עם חריצים, בלי תווית)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/18-end-budget.jpg (לשונית בולטת בקיר השמאלי, בלי שום הסבר)" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה רק 'גררו מזחלת אל אזור'. הוא לא יודע שיש לחץ על הקירות, לא יודע מה זה הלשוניות שבולטות, ולא יודע למה קיבל 40 או 10. הוא פשוט מעתיק את היד.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "הדגמה של 3 שניות בפתיחה: סל כבד בפינה אחת, הלשונית בקיר שלידו יוצאת והקיר חורק; גיגית בצד השני והיא חוזרת. שורה שנייה קצרה: 'שמרו על הקירות ישרים'. סימון חזותי בולט על הלשונית בסכנה.",
+      "retest_he": "ילד שלא ראה את המשחק מסביר אחרי 3 מטענים למה הלשונית יצאה ואיפה לשים את הבא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 1 היד מראה את התשובה בכל אחד מ-20 המטענים, וברמה 2 נעלמת כל עזרה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/fill.js:285" },
+        { "type": "still", "ref": "phone/18-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.events: כל המטענים 'מושלם!' כשהבוט רק הולך אחרי היד" }
+      ],
+      "child_impact_he": "ברמה 1 מצליחים בלי לחשוב, רק עוקבים אחרי האצבע. ברמה 2 אין יד ואין הסבר, והילד נופל בבת אחת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1: יד רק בשני המטענים הראשונים ואחר כך רק אחרי טעות. במקום יד קבועה: צל ירוק חלש על האזור הטוב, שהולך ונחלש.",
+      "retest_he": "ספירת הופעות היד ברמה 1 (לא יותר מ-3 בלי טעות), וצילום רמה 2 עם רמז אחרי טעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז לא מדגימה גרירה ושחרור: מתנדנדת עד 85 פיקסלים ולא מגיעה לאזור",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:494-496 (אנימציה alternate הלוך ושוב)" },
+        { "type": "code", "ref": "src/game/h132/fill.js:290 (clamp ל-FK.HP=85)" },
+        { "type": "code", "ref": "src/game/h132/fill3d.js:116 (הירוק מופיע רק בזמן גרירה)" }
+      ],
+      "child_impact_he": "היד נראית כמו 'לשפשף' ליד המזחלת. אזור היעד לא מסומן לפני הנגיעה, אז הילד לא יודע לאן להביא ומתי לעזוב.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "יד שנוסעת מהחפץ עד היעד, נעצרת, 'עוזבת' ונעלמת וחוזר חלילה; היעד מואר בירוק עוד לפני הנגיעה (כלל 59).",
+      "retest_he": "רצף פריימים של היד: מתחילה על המזחלת ונגמרת על האזור המסומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שעון סמוי של 2 שניות הופך כל טעות לנזק קבוע, ורמה 3 עם שיירה כל 5 שניות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/fill-model.js:30 BULGE_S=2" },
+        { "type": "code", "ref": "src/game/h132/fill-model.js:206-213 (tick: אחרי 2 שניות בסכנה הלוח מתקמר לתמיד, מינוס 20)" },
+        { "type": "code", "ref": "src/game/h132/fill.js:23 FALL big 1.1 + 0.3 (מטען מתקן לא מספיק לנחות בזמן)" },
+        { "type": "code", "ref": "src/game/h132/fill-model.js:40 CARAVAN every 5" }
+      ],
+      "child_impact_he": "ילד שטעה פעם אחת לא מספיק לתקן: עד שהוא מבין, גורר ומחכה לנחיתה, הקיר כבר התנפח לתמיד. זה מרגיש כמו עונש על זה שחשב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הסכנה לא רצה בזמן: הלוח מתנפח רק אם המטען הבא לא מתקן. ברמה 3 השוורים מחכים בלי לשבור רצף.",
+      "retest_he": "מטען שמכניס קיר לסכנה, המתנה 5 שניות: אין נזק עד המטען הבא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי טעות לא רואים לאן לתקן, ויש ניקוד שלילי",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/fill.js:275-280 (רק מילה ומספר אדום)" },
+        { "type": "code", "ref": "src/game/h132/fill-model.js:185,211 (S.pts -= 20)" },
+        { "type": "code", "ref": "src/game/h132/fill-model.js:189-196 (שכבה לא ישרה נסגרת, אפשר רק להמשיך)" },
+        { "type": "measure", "ref": "edge.miss.found=false (אין צילום של רגע כישלון)" }
+      ],
+      "child_impact_he": "הילד רואה '−20' ו'לוח מתנפח' אבל לא אזור מסומן שאומר 'לכאן הבא'. הוא מנחש שוב ומפסיד שוב.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אחרי טעות: האזור הנמוך מהבהב בירוק עדין עם חץ מהלשונית שבסכנה. במקום מינוס: האבן נשארת אבל בדרגה 'כשר' (כלל 31).",
+      "retest_he": "צילום מכוון של טעות: רואים בפריים את האזור לתיקון; הניקוד לא יורד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור אצבע בדרך מעל אזור לא נכון מפיל את המטען, בלי אפשרות להרים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/fill.js:192-196" },
+        { "type": "measure", "ref": "edge.cases[release-mid-drag].delta.score=20, hits=1" }
+      ],
+      "child_impact_he": "המזחלת עוברת מעל אזורים בדרך. אצבע שהחליקה מהמסך באמצע מפילה סל במקום הלא נכון, והטעות נשארת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "המטען נוחת רק אחרי עצירה קצרה מעל האזור, או שהסל עומד על האזור שנייה וניתן להרים אותו לפני שהפועלים מטים (כלל 24).",
+      "retest_he": "גרירה ששוחררה במהירות באמצע הדרך: המטען חוזר לרמפה או ניתן להרמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המזחלת יושבת מתחת לכדור 'המטרה': נגיעה גבוהה מדי פותחת כרטיס טקסט באמצע המשחק",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud כדור המטרה box [249,58,302,38]; eventLog.inputs[0] המזחלת ב-(394,136)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[2] target=button.gm-pill.attn takenByGame=false" },
+        { "type": "still", "ref": "phone/22-edge-cancel-mid-drag.jpg" }
+      ],
+      "child_impact_he": "ילד שמושיט אצבע אל המזחלת למעלה פוגע בכדור המטרה, ומקבל כרטיס עם פסוק מנוקד וטקסט ארוך. גם יד־הרמז מצוירת מעל הכרטיס. המזחלת גם רחוקה משני האגודלים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-pill jobs), src/game/index.js:1063",
+      "fix_he": "בזמן משחקון: כדור המטרה מתקפל או לא לחיץ; או להוריד את המצלמה כך שהרמפה תהיה באמצע המסך ורחוקה מה-HUD.",
+      "retest_he": "נגיעה ב-30px מעל המזחלת: תופסת את המזחלת ולא פותחת כרטיס.",
+      "needs_live": true
+    },
+    {
+      "title_he": "HUD בטלפון: גופן 10.5-13.5px, יעדים קטנים מ-48px, רווח 2px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText font 10.5; smallEssentialText 'המטרה' 11px, שורת המטרה 13.5px" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps gap 2 בין כפתורי הסרגל" },
+        { "type": "measure", "ref": "profiles.phone640.hud smallTargets=14" }
+      ],
+      "child_impact_he": "שורת מספרים בלי שמות ותוויות זעירות תופסות כרבע מהמסך. ילד לא יודע מה זה 395 או 60, ולוחץ בטעות על הכפתור הסמוך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-top, .gm-db, .gm-chip)",
+      "fix_he": "בזמן משחקון להשאיר רק ניקוד, רצף ותפריט; תוויות 12px לפחות, יעדים 48px עם רווח 8px.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: אפס smallText ואפס tightGaps.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבב המלאכה כתוב 'הסתת' בזמן מילוי, ומטפס ל'רמה 2' באמצע עבודה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/20-edge-rapid-taps.jpg" },
+        { "type": "still", "ref": "phone/22-edge-cancel-mid-drag.jpg" },
+        { "type": "still", "ref": "phone/18-end-budget.jpg ('ממלאים רמה 2 10/25')" }
+      ],
+      "child_impact_he": "הילד ממלא והשבב אומר 'הסתת'. מבלבל: מה אני עושה עכשיו? ו'רמה 2' באמצע רמה 1.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:562-591 (chip)",
+      "fix_he": "השבב מתעדכן לפי המלאכה הפעילה מיד בתחילת המשחקון ואחרי טעינה מחדש; עליית רמת מלאכה מוצגת בסוף, לא באמצע.",
+      "retest_he": "טעינה מחדש באמצע מילוי: השבב אומר 'ממלאים'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מילים לא מוכרות בלי המחשה: 'מתקמר', 'קן', 'התל גולש', 'ניסיון חינם' אחרי הצלחה",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/model.js:53-57" },
+        { "type": "code", "ref": "src/game/h132/fill.js:252-253" },
+        { "type": "still", "ref": "phone/07-hit.jpg (+40 ו'ניסיון חינם' יחד)" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'מתקמר' או 'קן' של אבנים. 'ניסיון חינם' אחרי שהצליח נשמע כאילו ההצלחה לא נחשבה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מילים פשוטות ('הקיר התעקם', 'חור בין האבנים'), עם החפץ עצמו מודגש בעולם. 'ניסיון חינם' רק לפני המטען הראשון.",
+      "retest_he": "קריאת כל מילות ההפסד מול ילד בן 8-9.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תווית 'טיוטה' מופיעה בכרטיס שהילד רואה",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/22-edge-cancel-mid-drag.jpg" } ],
+      "child_impact_he": "נראה כמו משחק לא גמור.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/index.js:1063 (ui.storyCard)",
+      "fix_he": "להסתיר את תווית הטיוטה בגרסה לשחקנים.",
+      "retest_he": "צילום הכרטיס בלי התווית.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הגרירה עצמה פשוטה ונוגעת בעולם: יעד איסוף גדול (70px), צביטה וגרירה בצד ימין לא שוברות את המשחק, ושחרור או ביטול לא משאירים מצב תקוע.",
+    "worst": "הילד לא יודע מה המשחק רוצה ממנו: האיזון והלשוניות על הקירות לא מוסברים, ברמה 1 היד נותנת את התשובה בכל פעם, ואחרי טעות יש שעון של 2 שניות, מינוס 20, ואין סימון לאן לתקן.",
+    "prototype": "יד־רמז שמתנדנדת במקום להדגים גרירה עד היעד; שבב מלאכה עם שם לא נכון; תווית 'טיוטה' בכרטיס; HUD מלא מספרים בלי שמות בגופן זעיר.",
+    "needs_live": [
+      "האם ילד בן 9 מבין לבד מה הלשוניות על הקירות אומרות",
+      "נוחות האגודל בהגעה למזחלת במרכז העליון של טלפון אמיתי",
+      "תחושת העיכוב של המזחלת אחרי האצבע",
+      "האם אפשר בכלל לתקן קיר בסכנה לפני 2 השניות",
+      "רמות 2 ו-3 לא צולמו (נגמר זמן השורה)",
+      "מסך הסיכום במחשב מראה 0 נקודות ו-2 כוכבים אחרי ריצה מושלמת (pc/28-end.jpg, pc/29-after-end.jpg): ייתכן ספירה שעוד לא רצה; לבדוק חי",
+      "עוצמת החריקה והנקישה כאות סכנה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מילוי גוף המזבח בתוך תבנית לוחות עץ בסלי אבנים וגיגיות תערובת שנשפכת ומיושרת במגרפות: לא ראיתי מקור; אם זו המחשה יש לסמן כך.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הגרירה עובדת ונוגעת בעולם, אבל ילד בן 9 לא יבין שהמטרה היא איזון: הלשוניות על הקירות לא מוסברות, וברמה 1 היד נותנת את התשובה בכל מטען. רגע הכישלון קשה: שעון סמוי של 2 שניות, מינוס 20, ואין סימון לאן לתקן. ה-HUD בטלפון זעיר וכדור המטרה יושב ממש מעל המזחלת."
+}

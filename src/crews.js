@@ -31,10 +31,14 @@
  * then along the north side of the courts to the site. Road, colours, dress and numbers: illustration.
  * 1 unit = 1 amah; +x east, +z south, +y up.
  * ──────────────────────────────────────────────────────────────────────────── */
+import { SITEFIX } from './game/world/ktovot.js';   // ── tzevet-5 ──
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import { TNUOT } from './game/dmuyot/tnuot.js';   // ── tzevet-8 ──
 import * as THREE from 'three';
 import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
 import { createActors as defActors, ACTOR_S } from './actors.js';
 import { createAnimals as defAnimals, Blobs } from './animals.js';
+import { GOVA1 } from './game/dmuyot/gova.js';   // ── middot ──
 import { BOOK as G_BOOK } from './game/world/grid.js';   // ── h130 ── (stage 05's court crews: the book's) ── /h130 ──
 
 const TAU = Math.PI * 2;
@@ -89,6 +93,11 @@ const SITES = {
   kodesh: { kind: 'kohen', stand: [[-182, -44, -182, -40], [-176, -48, -176, -44], [-152, -45, -152, -41], [-146, -48, -146, -44]],
     pile: [-184, -54], drop: [-178, -40], saw: [-150, -54, 0], rope: [[-172, -50], [-163, -51], [-168, -55]], boss: [-158, -54], enter: [-130, -58] },
 };
+// ── tzevet-5 ── (agent 12: places that stood in a wall, a cart or on stairs; ?olam=old)
+if (!/[?&#]olam=old\b/.test(String(globalThis.location && location.search) + String(globalThis.location && location.hash))) for (const [id, F] of Object.entries(SITEFIX)) {
+  const S = SITES[id]; for (const k of ['saw', 'pile', 'drop']) if (F[k]) S[k] = F[k];
+  for (const [a, b] of F.men || []) for (const L of [S.rope, S.stand]) for (const m of L || []) if (m[0] === a[0] && m[1] === a[1]) { m[0] = b[0]; m[1] = b[1]; }
+}
 for (const id of ['sovev', 'guf', 'karnot']) SITES[id] = SITES.yesod;
 // the altar's pile of whole stones: the same field stones as its courses
 // (the har crew works at a boulder: its slots are made around the rock, see harLayout)
@@ -138,7 +147,7 @@ export function createCrews(ctx = {}) {
 
   const ownBlobs = !(life && life.blobs);
   const blobs = life && life.blobs ? life.blobs : new Blobs(scene, 256);
-  const actors = mkActors({ scene, camera, blobs, ground, max: 160, maxItems: 220 });   // ── site16 ── (the life layer shares the instance)
+  const actors = mkActors({ scene, camera, blobs, ground, max: 160, maxItems: 220, dmutMax: TZ5 ? 48 : undefined });   // ── site16 ── (the life layer shares the instance)
   const animals = mkAnimals({ scene, camera, blobs, ground });
 
   /* ── carts: bodies and wheels, instanced; per-instance culling by us ── */
@@ -146,7 +155,7 @@ export function createCrews(ctx = {}) {
   // ── m168o ── (ירון 16.12: "העגלות הישנות... להעיף מהקוד לחלוטין ולהחליף בחדשות"): the old box-and-disc carts are deleted; every
   // cart is Meshy's ox cart 75 (assets/kelim), 8 amot pole to tailboard, its pole forward between the oxen. A pool of MAXC.
   const CART_POOL = [];
-  for (let i = 0; i < MAXC; i++) { const g = kliMesh('75-agala-v4', { w: 8.2, h: 2.6, yaw: Math.PI / 2 }); g.visible = false; g.name = 'crews-cart'; scene.add(g); CART_POOL.push(g); }
+  for (let i = 0; i < MAXC; i++) { const g = kliMesh('75-agala-v4', { w: 8.2, h: 2.6, yaw: Math.PI / 2, pole: 0.3 }); g.visible = false; g.name = 'crews-cart'; scene.add(g); CART_POOL.push(g); }
   let cartsShown = 0;
   const cartsOff = () => { for (const g of CART_POOL) g.visible = false; cartsShown = 0; };
 
@@ -238,6 +247,7 @@ export function createCrews(ctx = {}) {
     try {
       const sc = stages && typeof stages.scaffold === 'function' ? stages.scaffold(id) : null;
       if (!sc || !sc.runs) return null;
+      if (TZ5) { const s5 = stages._dbg && stages._dbg.ST && stages._dbg.ST[id]; let q = s5 && s5.scaff && s5.scaff.P && s5.scaff.P.m; if (s5) { if (!q) return null; for (; q; q = q.parent) if (!q.visible) return null; } }   // ── tzevet-5 ── (R19: masons hammered in the empty air on a scaffold that is not drawn)
       const v = sc.view || { az: -30 }, az = v.az * Math.PI / 180, cx = Math.cos(az), cz = Math.sin(az);
       const runs = sc.runs.filter((r) => r[2][0] * cx + r[2][1] * cz > 0.3 && Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) > 8);
       return runs.length ? { sc, runs } : null;
@@ -635,8 +645,8 @@ export function createCrews(ctx = {}) {
   function ensureTrainPeople(t) {
     for (const c of t.carts) {
       if (!c.oxL) {
-        c.oxL = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: 0.86 });
-        c.oxR = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: 0.88 });
+        c.oxL = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: GOVA1 ? 0.98 : 0.86 });
+        c.oxR = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: GOVA1 ? 1 : 0.88 });
         for (const o of [c.oxL, c.oxR]) { o.followDist = 0.05; o.tint = new THREE.Color(0.92, 0.9, 0.86); }
       }
       if (!c.drv) {
@@ -1053,7 +1063,7 @@ export function createCrews(ctx = {}) {
 
   /* ───────── per frame ───────── */
   const near = (x, z, d) => { const dx = x - camP.x, dz = z - camP.z; return dx * dx + dz * dz < d * d; };
-  const farScale = (d2) => (d2 < 220 * 220 ? 1 : 1 + Math.min(0.35, (Math.sqrt(d2) - 220) / 950));
+  const farScale = (d2) => (TZ5 || d2 < 220 * 220 ? 1 : 1 + Math.min(0.35, (Math.sqrt(d2) - 220) / 950));
   let chk = 0;
   // ── h112 ── (stage 03, the owner's rule 19: nothing between the eye and the work) rects a director's act keeps clear of the
   // crews: a worker whose way takes him in steps out to its nearest edge (x0 z0 x1 z1)
@@ -1065,9 +1075,26 @@ export function createCrews(ctx = {}) {
     for (const r of KEEP) {
       if (a.x <= r[0] || a.x >= r[2] || a.z <= r[1] || a.z >= r[3]) continue;
       const d = [a.x - r[0], r[2] - a.x, a.z - r[1], r[3] - a.z], m = Math.min(...d), k = d.indexOf(m);
+      // ── tzevet-8 ── (R32: a work opens and its men stood in the ground of the act: they WALK out of it, nobody is thrown to its edge)
+      if (TNUOT && w.h120 && w.h120.deep) { if (T - w.h120.deep < 9) return; w.h120.deep = 0; }
+      if (TNUOT && m > 0.5 && walkOut(w, m, k)) return;
       if (k === 0) a.x = r[0] - 0.05; else if (k === 1) a.x = r[2] + 0.05; else if (k === 2) a.z = r[1] - 0.05; else a.z = r[3] + 0.05;
       if (OFF.on) offHold(w, k);   // ── h120 ── ── /h120 ──
     }
+  }
+  let KDT = 0;
+  function walkOut(w, m, k) {
+    const a = w.a, nx = k === 0 ? -1 : k === 1 ? 1 : 0, nz = k === 2 ? -1 : k === 3 ? 1 : 0;
+    if (!OFF.on) { const v = Math.min(m, 3.2 * KDT + 0.04); a.x += nx * v; a.z += nz * v; return true; }   // (his own way goes on; he is led out beside it)
+    if (w.h120 && w.h120.at) return false;
+    const taken = (x, z) => OFF.held.some((o) => o !== w && o.h120 && o.h120.at && Math.hypot(o.h120.at[0] - x, o.h120.at[1] - z) < 1.3);
+    for (let e = 1.5; e <= 12; e += 1.5) for (let j = 0; j < 9; j++) {
+      const q = (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 1.5, x = a.x + nx * (m + e) + (nx ? 0 : q), z = a.z + nz * (m + e) + (nz ? 0 : q);
+      if (inKeepAny(x, z, 0.4) || taken(x, z)) continue;
+      const p = a.path && a.path[a.path.length - 1]; w.h120 = { to: w.leaving ? null : p ? [p[0], p[1]] : Number.isFinite(w.x) && Number.isFinite(w.z) ? [w.x, w.z] : null, at: [x, z], deep: T || 0.001 }; OFF.held.push(w);
+      walkTo(w, x, z, 3 + 0.2 * (OFF.held.length % 4)); return true;
+    }
+    return false;
   }
   // ── h120 ── (stage 05: a man whose way runs into an act's ground has no job there in that moment: he does not wait at its edge
   // in a clump but walks off, to a place of his own outside it (1.2 amot and more from the others), and takes up his way again when
@@ -1097,12 +1124,18 @@ export function createCrews(ctx = {}) {
   }
   // ── /h120 ──
   // ── /h112 ──
+  let gangOnly = false;
   function update(dt) {
     if (!(dt > 0)) dt = 0;
     if (dt > 0.25) dt = 0.25;
-    T += dt;
+    T += dt; KDT = dt;
     const phaseOk = !life || life.phase === undefined || life.phase === 'build';
     const on = enabled && phaseOk;
+    if (!on && gangOnly && phaseOk) {   // (an act in stages 2–5: its own men stay, see actors.setGangOnly)
+      if (shown) { shown = false; animals.setEnabled(false); cartsOff(); dust.points.visible = false; }
+      actors.setEnabled(true); if (camera) actors.setCamera(camera); actors.update(dt); animals.update(dt);
+      return;
+    }
     if (!on) {
       if (shown) { shown = false; actors.setEnabled(false); animals.setEnabled(false); cartsOff(); dust.points.visible = false; }
       actors.update(dt); animals.update(dt);
@@ -1686,6 +1719,7 @@ export function createCrews(ctx = {}) {
     setCrews, setQuarry, caravan, trainees, cheer, update, reset, keepOut,
     lifeCount, lifeList, pickPerson, setLife(v) { LIFE.on = !!v; LIFE.key = ''; },   // ── site16 ── the life layer and the tap card
     setEnabled(v) { enabled = !!v; },
+    setGangOnly(v) { gangOnly = !!v; actors.setGangOnly(gangOnly); },
     setScale(s) { if (Number.isFinite(s) && s > 0) pxScale = s; },
     get enabled() { return enabled; },
     get stats() {
@@ -1720,7 +1754,7 @@ function makeDust(n) {
   const mat = new THREE.ShaderMaterial({
     uniforms: U,
     vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
-      void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * scale / max(1.0, -mv.z); gl_Position = projectionMatrix * mv; }`,
+      void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); float ps = size * scale / max(1.0, -mv.z); float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; } gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
       void main(){ vec4 t = texture2D(map, gl_PointCoord); if (t.a * vA < 0.01) discard; gl_FragColor = vec4(color, t.a * vA); }`,
     transparent: true, depthWrite: false,

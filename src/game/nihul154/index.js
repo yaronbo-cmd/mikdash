@@ -8,6 +8,7 @@
  *   · the hill's store (build 150's, by op id) shows its stones in the base's top bar (build 150's chip) and in the crews screen.
  *   Links: #stage=N#crews154 (the screen) · #msg154 (a messenger now, tests) · window.__N154 = { W, ui }
  * Not here (wave 3): the orders scroll, suppliers, wax-sealed contracts, the shipments map and the supply clocks. */
+import { FOREMAN } from '../world/ktovot.js';   // ── tzevet-5 ──
 import { createWave2, TASKS, WORKER_DINARS, SHIFT_MIN, SHIFT_MAX, quarryYield, NEED, STORE_CAP, LATER_STARS } from './model.js';
 import { createNihul } from '../nihul150/model.js';
 import { createGang, createBeat } from '../h109/kit.js';
@@ -17,6 +18,9 @@ import { BOOK } from '../world/grid.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const flagAt = (id) => { const f = (BOOK.nihul && BOOK.nihul.flags || []).find((q) => q.station === id); return f ? [f.x, f.z] : null; };
+// ── nihul-olam ── (ירון 24.12.2026 approved: the crews screen leaves the menu; the crews' foreman stands in the world by the quarry,
+//  a tap on him opens the same choice on a card over the world, and the workers WALK from his place to their work). #nihulOlam=0 = old.
+const OLAM = (() => { try { return !/[?&#]nihulOlam=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();
 const KIND_N = { opp: 'הזדמנות', field: 'החלטת שטח', look: 'מראה' };
 
 const CSS = `
@@ -57,6 +61,13 @@ body.h109-act .n154-need,body.h109-act .n154-bub{display:none}
 @keyframes n154bob{50%{transform:translateY(-5px)}}
 .n154-chain{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:800 13px Heebo,system-ui;margin:4px 0 8px}.n154-chain span{background:rgba(6,12,36,.45);border:2px solid var(--ink);border-radius:10px;padding:2px 8px}.n154-chain span.on{background:#FFB21C;color:var(--ink)}
 .n154-after{text-align:center;font:900 15px Heebo,system-ui;margin:2px 0 8px}
+.mini9 span{display:none!important}.mini9.mini9{padding:5px 8px;gap:3px}
+.n154-boss{right:auto;bottom:auto;transform:translate(-50%,-100%);border-radius:22px 22px 22px 6px}
+.n154-bc{position:fixed;inset:0;z-index:86;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;background:rgba(6,10,30,.25)}
+.n154-bc>div{width:min(640px,96vw);max-height:78vh;overflow:auto;border-radius:18px;border:3px solid #1B1340;background:linear-gradient(#2B3FA8,#1B2670);box-shadow:0 6px 0 #1B1340;padding:8px 12px 12px;animation:n154up .35s cubic-bezier(.3,1.5,.5,1)}
+.n154-bc .hd{display:flex;align-items:center;gap:8px;font:900 15px Heebo,system-ui}.n154-bc .hd b{background:#FFE266;color:#1B1340;border-radius:8px;padding:1px 10px}.n154-bc .hd span{opacity:.8;font-size:12.5px;flex:1}
+.n154-bc .x{border:0;background:#fff;color:#1B1340;border-radius:10px;font:900 16px Heebo;width:34px;height:34px;cursor:pointer}
+body.h109-act .n154-boss,body.h109-act .n154-bc{display:none}
 .n154-hist{font-weight:700;font-size:12.5px;opacity:.9;line-height:1.7;margin-top:8px}
 `;
 
@@ -91,9 +102,15 @@ function start(g) {
 
   /* ───────── the crew in the world (seen at work while the shift is on: never standing) ───────── */
   let gang = null, gangX = null, men = [], beat = null, msgMan = null;
+  let walkIn = false, boss = null;   // ── nihul-olam ──
+  const campAt = () => {   // the foreman's fixed place: by the quarry in stage 1, beside the stage's first fixed crew later (BOOK.hamon.sN), 7 amot toward the court
+    try { const H9 = D(), SG = { wall: '2', sorag: '3', gates: '4', nashim: '5', nikanor: '6', lishka: '7', yesod: '8' }[H9 && H9.site]; if (!/[?&#]olam=old\b/.test(location.search + location.hash)) { const q = FOREMAN[SG || (H9 && H9.site === 'har' ? 1 : 0)]; if (q) return [q[0], q[1]]; }   // ── tzevet-5 ── (tested places)
+      const L = SG && BOOK.hamon && BOOK.hamon['s' + SG];
+      if (L && L[0]) { const [x, z] = L[0], d = Math.hypot(x, z) || 1; return [x - (x / d) * 7, z - (z / d) * 7]; } } catch (e) { /* */ }
+    const q = flagAt('n:quarry') || [59, -430]; return [q[0] - 26, q[1] + 34]; };
   function gangOf() {
     const d = D(), X = d && d.X; if (!X || !X.actors || !X.actors()) return null;
-    if (gangX !== X) { try { if (gang) gang.clear(); } catch (e) { /* */ } gang = createGang(X); gangX = X; beat = createBeat(X); men = []; msgMan = null; }
+    if (gangX !== X) { try { if (gang) gang.clear(); } catch (e) { /* */ } gang = createGang(X); gangX = X; beat = createBeat(X); men = []; msgMan = null; boss = null; }
     return gang;
   }
   function crewSync() {
@@ -103,6 +120,16 @@ function start(g) {
     for (const w of men) gg.remove(w); men = []; men.task = sh ? sh.task : null;
     if (!sh) return;
     const at = flagAt('n:quarry') || [59, -430], rd = flagAt('road:n') || [-117, -293];
+    if (OLAM && walkIn) { walkIn = false; const cp = campAt();   // ── nihul-olam ── (from the foreman's place, on foot, to the work)
+      for (let i = 0; i < want; i++) {
+        const sx = cp[0] + (i - want / 2) * 1.6, sz = cp[1] + 2;
+        if (sh.task === 'chatziva') { const a = (i / want) * Math.PI * 1.2 - 0.6, x = at[0] + Math.cos(a) * 7, z = at[1] + 10 + Math.sin(a) * 5, role = i % 2 ? 'hammer' : 'pick';
+          const w = gg.add(sx, sz, { role: 'walk', crew: 2, col2: W.n.looks.sash }); if (!w) continue; men.push(w);
+          gg.walkTo(w, x, z, 2.8 + i * 0.15).then(() => { if (men.includes(w)) { gg.setRole(w, role, { fx: at[0], fz: at[1] + 4, off: i * 0.11 }); gg.face(w, at[0], at[1] + 4); } }); }
+        else { men.push(gg.add(sx, sz, { role: 'carry', from: [at[0] - 20 + i * 2, at[1] + 30], to: [rd[0] + i * 2, rd[1]], item: 'stone', crew: 2, col2: W.n.looks.sash })); }
+      }
+      men.task = sh.task; return;
+    }   // ── /nihul-olam ──
     for (let i = 0; i < want; i++) {
       if (sh.task === 'chatziva') { const a = (i / want) * Math.PI * 1.2 - 0.6, x = at[0] + Math.cos(a) * 7, z = at[1] + 10 + Math.sin(a) * 5; men.push(gg.add(x, z, { role: i % 2 ? 'hammer' : 'pick', fx: at[0], fz: at[1] + 4, crew: 2, off: i * 0.11, col2: W.n.looks.sash })); }
       else { const t = i / Math.max(1, want - 1); men.push(gg.add(rd[0] + 18 * t, rd[1] - 14 * t, { role: 'carry', from: [at[0] - 20 + i * 2, at[1] + 30], to: [rd[0] + i * 2, rd[1]], item: 'stone', crew: 2, col2: W.n.looks.sash })); }
@@ -114,7 +141,7 @@ function start(g) {
 
   /* ───────── the pill: what the crew does now ───────── */
   const pill = document.createElement('div'); pill.className = 'n154-pill'; pill.style.display = 'none'; document.body.appendChild(pill);
-  pill.addEventListener('click', () => { K.snd('tap', { level: 1 }); U.screen('crews'); });
+  pill.addEventListener('click', () => { K.snd('tap', { level: 1 }); if (OLAM) openBoss(); else U.screen('crews'); });   // ── nihul-olam ──
   function pillSync() {
     const sh = W.n.shift, home = U.isHomeOpen();
     if (!sh || home) { pill.style.display = 'none'; return; }
@@ -158,7 +185,7 @@ function start(g) {
       if (!r.ok) { K.snd('creak', { level: 1 }); toast(r.why || 'לא אפשרי עכשיו', '#FFA23A'); return; }
       persist(); K.snd('coin', { level: 2 }); try { K.buzz && K.buzz(30); } catch (e) { /* */ }
       try { U.barsUpdate(); } catch (e) { /* */ }
-      crewSync(); pillSync(); toast(`👷 ${r.shift.size} פועלים יצאו ל${TASKS[r.shift.task].n}`);
+      walkIn = OLAM; crewSync(); pillSync(); toast(`👷 ${r.shift.size} פועלים יצאו ל${TASKS[r.shift.task].n}`);
       drawCrews(s, body, map);
     };
   }
@@ -177,8 +204,55 @@ function start(g) {
   }
   const NAMES = { maalot: 'המעלות', ot: 'האות', steps: 'המעלות', gazit: 'הגזית', vault: 'הקשתות' };
   const hist = () => (W.n.hist.length ? `<div class="n154-hist">${W.n.hist.slice(0, 5).map((h) => '· ' + esc(h.txt)).join('<br>')}</div>` : '');
-  U.ext.addScreen('crews', 'צוותי משמרת', drawCrews);
-  BASE.homeSlot('crews154', { label: 'צוותי עבודה',   /* ── ichud ── (was 'צוותים', too close to 'הצוות') */  icon: '<span style="font-size:30px;line-height:1">👷</span>', side: 'right', badge: () => (W.n.shift ? 1 : 0), onTap: () => U.screen('crews') });
+  if (!OLAM || /#crews154/.test((typeof location !== 'undefined' && location.hash) || '')) U.ext.addScreen('crews', 'צוותי משמרת', drawCrews);   // ── nihul-olam ── (not in the menu: the foreman)
+  if (!OLAM) BASE.homeSlot('crews154', { label: 'צוותי עבודה',   /* ── ichud ── (was 'צוותים', too close to 'הצוות') */  icon: '<span style="font-size:30px;line-height:1">👷</span>', side: 'right', badge: () => (W.n.shift ? 1 : 0), onTap: () => U.screen('crews') });
+
+  /* ── nihul-olam ── the crews' foreman in the world: he stands at his fixed place by the quarry pointing at the work (never idle); a chip over
+   *  his head says what he offers; a tap opens the crews' choice on a card over the world (drawCrews itself, no second copy of the rules) ── */
+  const bossChip = document.createElement('button'); bossChip.className = 'n154-bub n154-boss'; bossChip.style.display = 'none'; document.body.appendChild(bossChip);
+  bossChip.addEventListener('click', (e) => { e.stopPropagation(); K.snd('tap', { level: 1 }); openBoss(); });
+  let bossCard = null;
+  function openBoss() {
+    closeBoss(); bossCard = document.createElement('div'); bossCard.className = 'n154-bc';
+    bossCard.innerHTML = `<div><div class="hd"><b>👷 רב הפועלים</b><span>${(() => { try { return D().site === 'har' || !D().site ? 'ליד המחצבה' : 'ליד הצוותים של השלב'; } catch (e) { return ''; } })()}</span><button class="x" data-a="x">✕</button></div><div class="bd"></div></div>`;
+    document.body.appendChild(bossCard);
+    const body = bossCard.querySelector('.bd'), map = {};
+    const draw = () => { try { drawCrews(null, body, map); } catch (e) { console.warn('[n154] boss', e && e.message); } };
+    bossCard.addEventListener('click', (e) => {
+      if (e.target === bossCard) { closeBoss(); return; }
+      const b = e.target.closest('[data-a]'); if (!b) return; e.stopPropagation();
+      if (b.dataset.a === 'x') { closeBoss(); return; }
+      const f = map[b.dataset.a]; if (typeof f === 'function') { f(b.dataset.k); if (b.dataset.a === 'work' || b.dataset.a === 'fund' && W.n.shift) setTimeout(closeBoss, 900); }
+    });
+    draw();
+  }
+  function closeBoss() { if (bossCard) { bossCard.remove(); bossCard = null; } }
+  function bossSync() {
+    if (!OLAM) return;
+    const gg = gangOf(), d = D(), X = d && d.X, op = W.open();
+    const want = !!(gg && op.crews && phase() === 'walk' && !U.isHomeOpen());
+    if (!want) { bossChip.style.display = 'none'; return; }
+    const cp = campAt();
+    if (boss && boss.at !== cp.join()) { gg.remove(boss); boss = null; }
+    if (!boss) { boss = gg.add(cp[0], cp[1], { role: 'point', fx: cp[0] * 1.2, fz: cp[1] * 1.2, crew: 3 }); if (boss) boss.at = cp.join(); }
+    try {
+      const cam = X.camera, T = X.THREE, P = bossSync.P || (bossSync.P = new T.Vector3()), y = boss && boss.a ? (boss.a.y || 0) : 0;
+      P.set(cp[0], y + 4.2, cp[1]); const far = P.distanceTo(cam.position) > 160; P.project(cam);
+      if (far) { bossChip.style.display = 'none'; return; }
+      // (off the frame but near: the chip waits at the frame's edge with an arrow, like the sites' flags, so he is found)
+      let x = P.x, yy = P.y, edge = 0; if (P.z > 1) { x = -x; yy = -Math.abs(yy) - 1; }
+      if (P.z > 1 || Math.abs(x) > 0.9 || yy < -0.85 || yy > 0.9) { const k = Math.max(Math.abs(x) / 0.84, Math.abs(yy) / 0.74, 1); x /= k; yy /= k; edge = x < 0 ? -1 : 1; }
+      bossChip.style.left = ((x * 0.5 + 0.5) * innerWidth) + 'px'; bossChip.style.top = ((-yy * 0.5 + 0.5) * innerHeight) + 'px';
+      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; bossChip.classList.toggle('mini9', mini); if (mini) { bossChip.style.left = (edge < 0 ? 44 : innerWidth - 44) + 'px'; bossChip.style.top = '150px'; } else if (ph) bossChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
+      bossChip.dataset.edge = edge;
+      const sh = W.n.shift;
+      bossChip.innerHTML = `${bossChip.dataset.edge === '-1' ? '<b>◀</b>' : ''}<i>👷</i><span>רב הפועלים<small>${sh ? `${sh.size} פועלים ${esc(TASKS[sh.task].verb)}` : 'צריך ידיים? שלח צוות'}</small></span>${bossChip.dataset.edge === '1' ? '<b>▶</b>' : ''}`;
+      bossChip.style.display = '';
+    } catch (e) { bossChip.style.display = 'none'; }
+  }
+  (function bossLoop() { try { bossSync(); } catch (e) { /* */ } requestAnimationFrame(bossLoop); })();
+  if (OLAM && /#crews154\b/.test((typeof location !== 'undefined' && location.hash) || '')) setTimeout(openBoss, 2400);
+  // ── /nihul-olam ──
 
   /* ───────── the messenger (§3.10) ───────── */
   let card = null;
@@ -326,5 +400,5 @@ function start(g) {
     if (/#crews154/.test(h)) U.screen('crews');
     if (/#msg154/.test(h)) { W.n.works = Math.max(1, W.n.works); W.n.lastWork = -1; tryMessenger(true); }
   }, 2600);
-  try { globalThis.__N154 = { W, crewSync, tryMessenger, showCard, /* ── b155 ── (wave 3 reads them) ── /b155 ── */ stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
+  try { globalThis.__N154 = { W, crewSync, openBoss: OLAM ? openBoss : null, /* ── nihul-olam ── */ tryMessenger, showCard, /* ── b155 ── (wave 3 reads them) ── /b155 ── */ stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
 }

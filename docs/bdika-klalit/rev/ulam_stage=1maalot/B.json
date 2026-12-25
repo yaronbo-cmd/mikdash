@@ -1,0 +1,222 @@
+{
+  "row": "ulam:stage=1maalot",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה שמאלית היא ג'ויסטיק צף שמזיז את הכוהן", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:203-224" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:221-231 (אין מאזין wheel בכלל במשחקון) | measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:203-212 (אין בדיקת e.button ואין preventDefault ל-contextmenu; ימני מפעיל ג'ויסטיק ופותח תפריט דפדפן)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:225-231 (חצים עובדים; WASD לפי e.key נכשל בפריסה עברית; אין מקש השהיה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-early.jpg (\"גררו באצבע\" במחשב, אותו שדה ראייה של 20 יחידות כמו בטלפון) | code:src/game/ulam/maalot/view.js:69,382" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:109-116,240-241 (layout מחדש ב-resize, U מוגבל 1–1.6)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:68-74 (קנה מידה קבוע s=min(W/20,H/11), אין זום) | measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "אחרי תנועת מצלמה המטרה בפריים, בלי היתקעות או חיתוך", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:70-72,457-458 (מצלמה עוקבת מוגבלת לגבולות הקומה)" },
+        { "test_he": "החפץ הפעיל (הכוהן וערימתו) בגודל שמאפשר לזהות מגע", "result": "pass", "evidence": "still:pc/08-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:246 (הג'ויסטיק במרחב המסך, תזוזת המצלמה לא משנה את הכיוון)" },
+        { "test_he": "המטרה (המעלות והשער) נראית או נגישה במבט", "result": "fail", "evidence": "still:pc/08-play-early.jpg (רק רצפת הרחבה, אין מעלות ואין שער בפריים) | code:src/game/ulam/maalot/view.js:69" },
+        { "test_he": "משיכה לאחור בסוף יחידה (קומה/שלב)", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:169,420-431 (בקומה חדשה רק באנר; בסוף רק החשכה וטקסט, אין מבט על המגדל)" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/maalot/model.js:97-100,177-191,331-353 (עיגולי כוהנים, קירות מלבניים, דחיפה והפרדה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/ulam/maalot/view.js:274-339 (משחק דו־ממדי במבט עליון)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/ulam/maalot/model.js:23 (במכוון: ערימה לא מאטה; אין מכניקת משקל)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/ulam/maalot/model.js:209-240 (גבייה על כל מעלה, נעילה, תקיעה בלי אבנים), :439-446 (ציון רק לפי מקום ראשון ופער)" },
+        { "test_he": "אין מצב תקוע מכני (אבנים נגמרות לתמיד)", "result": "pass", "evidence": "code:src/game/ulam/maalot/model.js:379-387 + levels.js:21-22 (מחצבות בכל קומה מייצרות אבנים)" },
+        { "test_he": "הוכחה בפועל שהחוקים עובדים במשחק", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false (הרובוט לא עלה אף מעלה) | still:pc/10-end-budget.jpg" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:187-189 (שכבה מלאה z-index 9500 מעל העולם) | code:src/game/index.js:2407-2413 (העולם מוקפא)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/ulam/maalot/index.js:1-10 (משחק אולם, לא בונה דבר בעולם)" },
+        { "test_he": "כלל 69: הכלים והפיגומים יורדים בסוף", "result": "na", "evidence": "code:src/game/ulam/maalot/view.js:187-194 (cleanup מסיר את כל הבד; אין פיגומים או כלים; אין צילום סיום כי הרובוט לא סיים)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/index.js:215-221 (יציאה = בלי תוצאה, השיא הקודם נשאר)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259,283-284 (ספר runId ותשלום רק על שיפור דרגה)" },
+        { "test_he": "בלי הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess (אין צילום מעבר; ui index.js:187 מסתיר את האולם לפני שהבד מצויר)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[] (גם phone)" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/ulam/index.js:163-164 (running guard), maalot/view.js:262 ({once:true}), :233 (השהיה חסומה בסיום ובכרטיס)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors=[\"edge cases skipped: row time budget\"]" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors=[\"edge cases skipped: row time budget\"]" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259,283-284" },
+        { "test_he": "קלט לא נתקע (מקש לחוץ, יציאה מהחלון)", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:225-233 (אין מאזין blur; השהיה לא מנקה keys)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום ואין מבט על: במחשב רואים רק 20 יחידות, בלי המעלות ובלי השער",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:68-74" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" }
+      ],
+      "child_impact_he": "בפתיחה הילד רואה רק רצפת אבן, אבנים ויריב. הוא לא רואה לאן עולים ואיפה השער. גלגלת לא עושה כלום, ומסך מחשב גדול מראה בדיוק אותו שטח כמו טלפון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2 (ulam ללא מצלמה משותפת)",
+      "fix_he": "גלגלת וצביטה שמרחיקות עד כל הקומה והמעלות, וחזרה אוטומטית. בפתיחת שלב: מבט קצר על כל המגדל ואז ירידה לכוהן. במסך רחב להראות יותר שטח.",
+      "retest_he": "במחשב 1600×900: גלגלת אחורה בזמן משחק מראה את כל הקומה והשער; גלגלת קדימה מחזירה; המשחק לא נשבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני פותח תפריט דפדפן ומזיז את הכוהן",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/maalot/view.js:203-212,221-224 (אין contextmenu ואין בדיקת e.button)" } ],
+      "child_impact_he": "ילד במחשב שלוחץ ימני מקבל תפריט של הדפדפן מעל המשחק, והכוהן מתחיל ללכת. אולי נשאר הולך אם ה-pointerup הולך לאיבוד.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/ulam/chafira/view.js:726 (רק חפירה חוסמת contextmenu)",
+      "fix_he": "לחסום contextmenu על המעטפת, ולהפעיל ג'ויסטיק רק בכפתור שמאלי. כפתור ימני: מבט או זום.",
+      "retest_he": "לחיצה ימנית בזמן משחק: אין תפריט, הכוהן לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה היא \"גררו באצבע\", בלי חצים או מקשים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:378-383" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב מקבל הוראה למגע, בגופן 15px קטן במסך רחב. הוא לא יודע שחצים עובדים. זה מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בזיהוי עכבר (hover:hover, pointer:fine): \"חצים או גרירה בעכבר\" עם ציור מקשים; טקסט מוגדל לפי U.",
+      "retest_he": "צילום pc בפתיחה: הוראת מקשים קריאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "WASD לא עובד בפריסת מקלדת עברית או ב-CapsLock",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/maalot/view.js:226-227 (מיפוי לפי e.key 'w','a','s','d' בלבד)" } ],
+      "child_impact_he": "ילד ישראלי שהמקלדת שלו בעברית לוחץ W ומקבל ' במקום w: הכוהן לא זז. נראה לו שהמשחק שבור.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/ulam/regel/view.js:242, shayara/view.js:242, arba/view.js:319 (אותו דפוס e.key)",
+      "fix_he": "למפות לפי e.code (KeyW/KeyA/KeyS/KeyD) ולא לפי e.key.",
+      "retest_he": "בפריסה עברית וב-CapsLock: WASD מזיז את הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור בסוף קומה או שלב",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/maalot/view.js:169,420-431" } ],
+      "child_impact_he": "הגעת לשער ראשון, אבל לא רואים את כל המגדל שטיפסת ואת היריבים מאחור. יש רק החשכה וטקסט.",
+      "systemic": true, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בניצחון: המצלמה מתרחקת עד כל המגדל, היריבים והמעלות שצבעת בצבע שלך, ואז הכרטיס.",
+      "retest_he": "רצף פריימים בסיום: קנה המידה קטן והמגדל כולו בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מקש תקוע: אין טיפול ביציאה מהחלון, והשהיה לא מנקה מקשים",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/maalot/view.js:225-233" } ],
+      "child_impact_he": "ילד שעובר ל-Alt+Tab כשחץ לחוץ חוזר ומוצא שהכוהן ממשיך ללכת לבד עד שילחץ שוב על החץ.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "ב-blur וב-visibilitychange ובהשהיה: לאפס את keys ואת keyDir.",
+      "retest_he": "ללחוץ חץ, לעבור חלון, לחזור: הכוהן עומד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקש השהיה (Esc או P)",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/maalot/view.js:225-231 (לעומת chevel/view.js:498 שמשהה ב-Esc)" } ],
+      "child_impact_he": "במחשב צריך ללכת עם העכבר לכפתור בפינה. במשחק אחר באולם Esc עובד, כאן לא.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/ulam/chevel/view.js:497-498",
+      "fix_he": "Esc ו-P פותחים את תפריט ההשהיה, כמו בחבל.",
+      "retest_he": "Esc בזמן משחק פותח הפסקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס חום ריק בתחתית מסך המחשב",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-early.jpg (בערך 170 פיקסלים תחתונים ריקים)" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:72 (cy עד W.H+3)" }
+      ],
+      "child_impact_he": "כמעט חמישית מהמסך מבוזבזת על חצר ריקה, דווקא בפתיחה שבה המטרה למעלה ולא נראית.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לצמצם את הגבול התחתון, או למקם את הכוהן נמוך יותר כדי שהמעלות ייראו.",
+      "retest_he": "צילום פתיחה pc: אין פס ריק גדול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק מסך נפרד מעל עולם מוקפא, לא במקום בעולם",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:187-189" },
+        { "type": "code", "ref": "src/game/index.js:2407-2413" }
+      ],
+      "child_impact_he": "יוצאים מההר למסך דו־ממדי. זה בכוונה, כי זה אולם המשחקים, אבל זה סותר את כלל 1 (\"אין מסך נפרד\").",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/ulam/index.js:186-189",
+      "fix_he": "לאשר מול בעל המשחק שהאולם פטור מכלל 1/2, או לפתוח אותו מתחנה בעולם.",
+      "retest_he": "החלטת בעל המשחק רשומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רצף \"מושלם\" נצבר גם בשלבים שכבר שולמו, ומכפיל את השלב הבא",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/model.js:245,267-268,283-288" } ],
+      "child_impact_he": "ילד חכם משחק 3 פעמים שלב קל שכבר קיבל עליו מושלם (0 נקודות), בונה רצף ×2, ואז משחק שלב חדש ומקבל כפול. זה ניצול קטן.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/ulam/model.js:267",
+      "fix_he": "להאריך את הרצף רק בריצה ששולמה (pays), או רק במושלם ראשון בשלב.",
+      "retest_he": "שלוש ריצות מושלם בשלב ששולם: streak לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: משחק דו־ממדי; העולם מוקפא; הקצאות קטנות בכל פריים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[1]: calls=178, triangles=1961924 (העולם המוקפא שמתחת, בציור כפוי של הרובוט)" },
+        { "type": "code", "ref": "src/game/index.js:2407-2413 (hold → pauseRender)" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:323,356,457-458 (מערכים ואובייקטים חדשים בכל פריים)" }
+      ],
+      "child_impact_he": "כנראה לא מורגש. המספרים הגבוהים שייכים לעולם התלת־ממדי שלא מצויר בזמן האולם. בטלפון חלש ייתכנו עצירות קטנות של איסוף זבל.",
+      "systemic": true, "layer": "other",
+      "shared_code": null,
+      "fix_he": "למדוד את מונה ה-load בזמן משחק אולם בלי ציור כפוי של העולם; לשמור מערכים קבועים בלולאה.",
+      "retest_he": "פרופיל ביצועים בטלפון אמיתי, 60 שניות משחק.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מנוע הכללים נקי ודטרמיניסטי: גבייה על כל מעלה, נעילה, גניבה, ותשלום רק על שיפור, כך שאין תגמול כפול.",
+    "worst": "במחשב הילד לא רואה את המטרה: אין זום, אין מבט על, השדה זהה לטלפון, וההוראה היא \"גררו באצבע\".",
+    "prototype": "השליטה במחשב: ימני פותח תפריט דפדפן, WASD לא עובד בעברית, אין Esc. וגם הסיום, שהוא רק החשכה וטקסט בלי משיכה לאחור.",
+    "needs_live": [
+      "סבב מלא עד השער: הרובוט לא עלה אף מעלה (play.timedOut=true)",
+      "רענון באמצע וכניסה חוזרת אחרי סיום (מקרי הקצה דולגו)",
+      "האם ג'ויסטיק בגרירת עכבר נוח לבן 13",
+      "קצב, חלקות ו-FPS בטלפון חלש",
+      "מה קורה ב-pointerup אחרי לחיצה ימנית ותפריט דפדפן"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "החוקים עצמם יציבים וקשה לנצל אותם, ואין תגמול כפול. אבל במחשב אין זום ואין מבט על, המטרה מחוץ למסך, והשליטה היא של טלפון מוגדל: ימני פותח תפריט, WASD נכשל בעברית, ואין מקש השהיה. אי אפשר לאשר."
+}

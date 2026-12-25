@@ -12,6 +12,8 @@
  * The flat canvas over it keeps only the hands' controls (handle, pole, shutter tab, rope) — teivah-view.js with opt.three.
  * Materials are unlit (MeshBasic, toneMapped false): the box is dark and closed, the light is painted in, as on the prototype. */
 import { BOOK } from '../world/grid.js';
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ── (object 105)
+import { boxLamp, boxWood } from '../olam/tnu-teivah.js';
 import * as T from './teivah-model.js';
 
 const B = BOOK.s15, TV = T.TV, DEG = Math.PI / 180;
@@ -30,7 +32,7 @@ function bands(k) { const out = []; for (let i = 0; i < 9; i++) { const pieces =
 export function teivah3D(X, lv) {
   const THREE = X.THREE, root = new THREE.Group(); root.name = 'h138-teivah3d'; X.props.root.add(root);
   const basic = (o) => new THREE.MeshBasicMaterial({ toneMapped: false, fog: false, ...o });
-  const wood = woodTex(THREE);
+  const wood = OR ? boxWood(THREE) : woodTex(THREE);
   const M = {
     board: basic({ map: wood, side: THREE.DoubleSide }), frame: basic({ color: '#2A1A0C' }), slot: basic({ color: '#0E0804' }),
     black: basic({ color: '#000000', side: THREE.DoubleSide }), sheet: basic({ color: '#B98A2C', side: THREE.DoubleSide }),
@@ -70,6 +72,8 @@ export function teivah3D(X, lv) {
   const edge = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), M.frame); m.position.set(x, y, BZ + 0.025); front.add(m); };
   edge(OP * 2 + 0.03, 0.015, 0, OP + 0.0075); edge(OP * 2 + 0.03, 0.015, 0, -OP - 0.0075); edge(0.015, OP * 2, -OP - 0.0075, 0); edge(0.015, OP * 2, OP + 0.0075, 0);
   { const s = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.01), M.slot); s.position.set(0, -OP - 0.07, BZ - 0.006); front.add(s); }
+  const ner = OR ? boxLamp(THREE, front, [-OP - 0.17, -OP + 0.07, BZ - 0.03]) : null;
+  if (OR) for (const [w, h, x, y, c] of [[OP * 2, 0.045, 0, OP + 0.0225, '#6E4A28'], [OP * 2, 0.045, 0, -OP - 0.0225, '#C08A4E'], [0.045, OP * 2 + 0.09, -OP - 0.0225, 0, '#B07C42'], [0.045, OP * 2 + 0.09, OP + 0.0225, 0, '#7E5630']]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.03), basic({ map: wood, color: c })); m.material.color.multiplyScalar(2.1); m.position.set(x, y, BZ - 0.008); front.add(m); }   // (the opening's frame of thick timber)
   const back = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), M.black); back.position.set(0, 0, 6); box.add(back);   // the room: one flat black
   const shut = new THREE.Mesh(new THREE.PlaneGeometry(1, OP * 2), M.shut); shut.position.set(0, 0, BZ + 0.052); shut.visible = false; front.add(shut);
   const tipM = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.023, 0.02), M.tip); root.add(tipM);

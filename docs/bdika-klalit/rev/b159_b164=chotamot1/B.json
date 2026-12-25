@@ -1,0 +1,213 @@
+{
+  "row": "b159:b164=chotamot1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (לחיצה על כלי וגרירה למעלה, גרירת קו מחותם למטבע)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:118-125 (העכבר הוא 'אצבע' אחת, setPointerCapture) ; code:src/game/h159/act-lishkot3.js:28-37" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה לתחנה) ; בתוך המשחקון הגלגלת קיימת רק בקוד: code:src/game/h109/director.js:390, לא נמדד בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false ; code:src/game/h109/director.js:348 (hudEl מדלג על .h109-ui) + code:src/game/h139/act3d.js:153 (קנבס המשחקון מסומן h109-ui). התפריט כן נחסם: act3d.js:155" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: moved 0, reacted=false) ; code:src/game/h109/director.js:399 (רק Esc ורק במבט על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שלושה מלבנים מעוגלים דו־ממדיים מעל קיר אבן, פאנל 'החותם' בצד) ; still:pc/18-end-budget.jpg" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 (גלגלת → LOOK.u → ovEnter) ו-:554 (כפתור חזרה). הבדיקות של הרובוט נעשו בהליכה (st.act=null), לא בתוך המשחקון: measure:profiles.pc.controls.probes[*].before.st.act=null" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "guess: אין צילום של זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל גדול ונראה, הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg (מרכז המסך הוא קיר אבן; שולחן החותמות והדמות לא נראים) ; code:src/game/world/grid.js:2350 (cam eye [-57,26,49] aim [-70,17,62], וההערה שם על המצלמה שעמדה מחוץ לחומה) ; still:phone/05-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:159-160 (X.shot פעם אחת ב-begin, אין מעקב)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:346 (שוט המסירה אל הנסכים ב-[-24,16,14]); לא צולם סיום: measure:profiles.pc.play.ended=false, timedOut=true" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h159/act-lishkot3.js:62-65 (אין פיזיקה; פגיעה במלבן או במעגל על המסך)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:26 (שולחן בגובה 1 ב-FL+0.5, הכוהן ב-FL). לא נראה בצילום כי הקיר מסתיר" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:27 ו-m-lishkot3.js:51-55 (המילוי נעצר מיד בשחרור; אין אינרציה של זרם, אין הטיה של כד בתלת־ממד)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:27 (קצב = גובה הגרירה/140, אפשר לשפוך לאט מאוד בלי מחיר) ; code:src/game/h159/act-lishkot3.js:53 (על כל מטבע כתובה האות הראשונה של החותם, והמטבע העודף מסומן '?') ; still:pc/18-end-budget.jpg ; code:src/game/h159/m-lishkot3.js:84-91 (שני כפתורים, טעות נותנת 20 ולא 0)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2350 (BOOK.sB3.chotamot x -70 z 62) ; code:src/game/h159/act-lishkot3.js:22,24" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h159/world159.js:23 (כדי הנסכים ב-(-24,14) לפי link של המשמרת, לא ליד הלשכה ב-(-70,62)); אין צילום אחרי טעינה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:186-189 (end מסיר את A.G: השולחן והכוהן) ; אין צילום סיום: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/kit159.js:35,50 (שמירת אמצע רק אם יש restore/snapAt) ; code:src/game/h159/m-lishkot3.js:42-95 (אין snapshot/restore ב-makeChotamot)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h159/kit159.js:51 (ended) ; code:src/game/h139/act3d.js:89 (A.finished) ; code:src/game/h159/m-lishkot3.js:85,91 (settle אחרי done מחזיר null)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; measure:profiles.pc.consoleErrors=[] ; measure:profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:29 (כלי שכבר דורג לא נתפס) ; code:src/game/h159/m-lishkot3.js:59 (fill<=0 לא מדורג) ; code:src/game/h159/kit159.js:42 (D.done). לא נמדד: measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:42-95 (אין restore): רענון מחזיר את המשחקון להתחלה. לא נמדד (edge skipped)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/h158/kit158.js:8 (visitOf מתקדם רק אחרי סיום) ; code:src/game/h157/kit157.js:77-81" },
+        { "test_he": "קישור למטבע תפוס או לחותם מקושר נותן תגובה", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:79 (מחזיר null בשקט) ; code:src/game/h159/act-lishkot3.js:36 (אין צליל ואין מילה כש-r=null)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המצלמה של המשחקון מביטה בקיר: השולחן, החותם והדמות לא נראים",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2350" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:25-26" }
+      ],
+      "child_impact_he": "הילד רואה פינת חומה ענקית ומעליה מלבנים מצוירים. אין לשכה, אין שולחן, אין בעל קרבן. הוא לא מבין איפה הוא ועל מה הוא עובד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את נקודת המצלמה לתוך העזרה, מול השולחן, בלי קיר בין העין לנקודת המטרה. להוסיף בדיקה אוטומטית שקרן מהמצלמה אל ה-aim לא פוגע בקיר.",
+      "retest_he": "צילום play-early במחשב ובטלפון: השולחן והכלים במרכז, אין קיר בחצי המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלי המידה הם מלבנים שטוחים על קנבס, לא כלים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:44-49" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד 'שופך' לתוך שלושה מלבנים מצוירים ו-אימוג'י 🫗. אין כד שנוטה ואין נוזל. זה נראה כמו טופס, לא כמו לשכה במקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:131 (A.rr) — כל תחנות גל 3 מציירות את החפץ על הקנבס",
+      "fix_he": "לבנות שלושה כלים תלת־ממדיים על השולחן (חומר חרס/נחושת), כד שנוטה לפי הגרירה, ומפלס נוזל אמיתי בתוך הכלי. הקו המואר כקו אור על הכלי.",
+      "retest_he": "צילום hit: הכלי והכד בתלת־ממד בגודל עבודה, המפלס עולה בתוך הכלי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הכלים נמעכים לגובה 40 פיקסלים: אי אפשר לקרוא את הקו",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:62 (h = Math.min(220, A.H - 320) → 40 ב-H=360)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בטלפון לרוחב כל כלי הוא פס דק. שש שנתות בתוך 40 פיקסלים, וחלון ה'מדויק' הוא כ-3 פיקסלים. הילד לא רואה מה הוא ממלא.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לחשב את גובה הכלי לפי השטח הפנוי (מינימום 120 בנייד), להזיז את פאנל החותם והרמז כדי לפנות מקום, או לעבור לכלים בעולם (ראו הממצא על הכלים השטוחים).",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: גובה כלי 120 ומעלה, השנתות נבדלות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור הימני לא מסתכל סביב בתוך המשחקון, ואין מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:348" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב לוחץ ימני וגורר כדי להסתכל, ושום דבר לא קורה. החצים ו-WASD לא עושים כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:348 (hudEl מדלג על כל .h109-ui, כולל קנבס act3d)",
+      "fix_he": "בקנבס של act3d: כפתור ימני (button 2) שלא נתפס בידי claim יעבור למבט של הבמאי. להוסיף מקשים: Esc/רווח למבט על וחזרה.",
+      "retest_he": "בדיקת right-drag בתוך המשחקון (st.act לא null): lookAround=true והמשחקון ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה לתחנה הגלגלת לא עושה זום",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out: distRatio 1)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בדרך ללשכה הילד מגלגל כדי לראות את העזרה, והמצלמה לא זזה. בתוך המשחקון עצמו הגלגלת כן אמורה לעבוד (מהקוד).",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:434-439 (twinCam מכבה zoom) ; src/game/twin.js:410",
+      "fix_he": "להוסיף לתאום (twin) מאזין גלגלת שמשנה מרחק מצלמה, כמו הצביטה.",
+      "retest_he": "wheel-out בהליכה במחשב: distRatio>1.5, wheel-back חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבדיקה הערבית נפתרת בלי לחשוב: על כל מטבע כתובה אות החותם, והעודף מסומן '?'",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:53" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:84-91" }
+      ],
+      "child_impact_he": "מחברים ז ל-זכר ו-ג ל-גדי, ו'?' אומר מיד שיש עודף להקדש. ואם טועים בקופה, לוחצים על הכפתור השני ומסיימים. אין כאן אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "על המטבעות לשים ערך (מחיר הנסכים) ולא אות החותם; לא לסמן את העודף; טעות בקופה מחזירה לבדיקת הזוגות.",
+      "retest_he": "קריאת הקוד והצילום: אין אות חותם על מטבע ואין '?'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המזיגה בלי משקל: שופכים לאט כמה שרוצים, והזרם נעצר מיד בשחרור",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:27" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:51-61" }
+      ],
+      "child_impact_he": "גרירה של כמה פיקסלים ממלאת לאט מאוד, ואפשר לחכות בדיוק עד הקו. כל מנה 'מדויק!' בלי מאמץ, והכלי לא מרגיש ככלי עם נוזל.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "קצב מינימום להטיה, ואינרציה: הנוזל ממשיך לזרום רגע אחרי השחרור (צריך לעזוב לפני הקו). ברמות 2–3 אינרציה גדולה יותר.",
+      "retest_he": "בקוד: שחרור לא עוצר מיד את המילוי; מבחן מהיר: שפיכה של פיקסל אחד לא מגיעה לזהב בלי ניבוי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון באמצע מחזיר את הלשכה להתחלה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/kit159.js:35,50" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:42-95" }
+      ],
+      "child_impact_he": "מי שמילא שתי מנות ויצא, חוזר ומתחיל מהמנה הראשונה. משחקון קצר, לכן זה מעצבן ולא חוסם.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "להוסיף ל-makeChotamot את snapshot/restore (pi, portions, links) ולהגדיר snapAt: ['portion','pair'].",
+      "retest_he": "רענון אחרי מנה אחת: המשחקון ממשיך מהמנה השנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קישור למטבע תפוס עובר בשקט",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:79" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:36" }
+      ],
+      "child_impact_he": "הילד גורר קו למטבע שכבר מחובר, הקו נעלם ואין צליל ואין מילה. הוא לא יודע אם זה נקלט.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "כש-link מחזיר null: צליל רך ומילה 'המטבע הזה כבר בזוג'.",
+      "retest_he": "קוד: לכל ערך חוזר של link יש תגובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.9–2.4 מיליון משולשים במחשב, כמיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=2405232, profiles.pc.load[1].calls=328" },
+        { "type": "measure", "ref": "profiles.phone.load[1].triangles=955454, calls=186" }
+      ],
+      "child_impact_he": "פי 2 עד 5 מעל תקציב 500 אלף משולשים. בטלפון ילד זול זה עלול לגמגם. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD לקירות ולדמויות הרחוקות בזמן משחקון, ולהסתיר את מה שמחוץ לפריים הקבוע.",
+      "retest_he": "renderer.info במשחקון: מתחת ל-500 אלף משולשים ו-300 קריאות; FPS בטלפון אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הקוד של המצבים נקי ובטוח: כלי שדורג לא נתפס שוב, אין סיום כפול, אין שגיאות קונסול, והכלים והדמות יורדים בסוף.",
+    "worst": "המצלמה מביטה בקיר, והעבודה עצמה היא שלושה מלבנים מצוירים מעליו. בטלפון הם נמעכים ל-40 פיקסלים.",
+    "prototype": "הכלים, הכד (אימוג'י) והשולחן הם ציור על קנבס; בדיקת הערב עם אותיות על מטבעות. נראה כמו טופס בדיקה, לא כמו לשכה.",
+    "needs_live": [
+      "זום בגלגלת בתוך המשחקון וחזרה לעבודה (נבדק רק בהליכה)",
+      "תחושת המזיגה והשהיית התגובה בגרירה",
+      "FPS בטלפון אמיתי עם כמיליון משולשים",
+      "צילום סיום: משיכה לאחור אל הנסכים והורדת השולחן",
+      "רענון באמצע וכניסה חוזרת (בדיקות הקצה דולגו)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם לוגיקה תקינה ובלי שגיאות, אבל במחשב היא נראית כמו טופס: המצלמה בקיר, הכלים מלבנים שטוחים, אין מבט בכפתור ימני ואין מקלדת. המזיגה בלי משקל ובדיקת הערב נפתרת מהאותיות על המטבעות. לא מאושר."
+}

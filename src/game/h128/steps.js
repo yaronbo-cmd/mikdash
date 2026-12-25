@@ -90,7 +90,8 @@ export const RING = {
     const tpl = add(new T.Mesh(tplGeo(), MT.h6timberL)); tpl.castShadow = true;
     const tplHome = [TB[0], TB[2] + 1.16, TB[1]]; tpl.position.set(...tplHome);
     const TP = { on: null, drag: false };
-    const light = add(new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFC21A })));   // (the line of light: a bright warm yellow, it must be seen on pale stone) light.visible = false;
+    const light = add(new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFC21A })));   // (the line of light: a bright warm yellow, it must be seen on pale stone) ── tzevet-5: a line break (R16) ──
+        light.visible = false;
     // (build 128 tuning T4) its bright core, so the line reads on a small tablet; and the gold edge a fitting stone shows for a moment
     const core = new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFF4B0 })); light.add(core); core.scale.set(1, 1.2, 0.45); core.position.y = 0.1;
     light.visible = false;

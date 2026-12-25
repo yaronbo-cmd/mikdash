@@ -1,0 +1,232 @@
+{
+  "row": "yom:shift164yom164=erevpesach",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (לקחת, להחליק שמאלה, להחזיר, לזרוק)", "result": "unknown", "evidence": "code:src/game/h162/act-chag.js:29 (התחנה מחולקת לשלישי מסך ימין/שמאל, לפי אגודלים); הרובוט לא הגיע לתחנה: measure:profiles.pc.play.steps=0" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בפתיחה ובכרטיסים); code:src/game/h109/director.js:391 (הגלגלת פועלת רק כש-phase==='act')" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-113 (כל כפתור עכבר נתפס כאצבע, אין סינון button) + act3d.js:153 (בד שקוף על כל המסך, class h109-ui, המבט של הבמאי מדלג עליו director.js:347); תפריט הדפדפן חסום act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc); code:src/game/h139/act3d.js (אין keydown בכלל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (עיגול 'גררו כאן כדי ללכת' של מקל אגודל מוצג במחשב); code:src/game/h162/act-chag.js:2 ('right thumb', 'left thumb')" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעמדה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false; measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; בתוך התחנה עצמה הגלגלת אמורה לעבוד לפי הקוד director.js:390-397 אבל לא צולם" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true, אבל השינוי הוא חיתוך של הסרט (מעבר ללוח היום), לא תגובה לגרירה: look.u ו-yaw נשארו 0" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "unknown", "evidence": "אין צילום של תחנת שלוש הכתות; code:src/game/h162/act-chag.js:58 (הבזיך מצויר דו־ממדי בתחתית המסך, לא במצלמה)" },
+        { "test_he": "שוט המצלמה מראה את מה שהוא אמור להראות", "result": "fail", "evidence": "still:pc/07-play-early.jpg ו-phone/05-play-early.jpg: בשוט 'לוח היום' רואים קיר חשוך, כבשים ופס לבן דק במרכז, לא לוח; code:src/game/h164/pack164.js:175-177" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: לא נבדק, הרובוט לא הגיע לפעולה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "אין צילום סיום; measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:41-58: take() דורש רק שהיד הימנית פנויה, pass() לא בודק שהריקן הוחזר. אפשר לקחת ולהעביר בלי להחזיר אף ריקן, והשגיאה היחידה (fullFirst) נוצרת רק כשמנסים להחזיר. לדלג על הכלל = ניקוד מלא" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:39 + m-chag.js:62: הזריקה אל היסוד היא חישוב x על המסך מול מרכז המסך (±0.22×0.3 רוחב), היסוד הוא מלבן עם המילה 'היסוד' (act-chag.js:58); אין גוף, אין מסלול, אין דם שפוגע ביסוד בעולם" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h162/act-chag.js:30 (שורת הכהנים על FL); אין צילום של התחנה" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "needs_live; הבזיך דו־ממדי מתנדנד sin (act-chag.js:61), אין משקל בקוד" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:19 (KI = S6.kitot מספר הכתובות BOOK.sB6, kit162.js:8)" },
+        { "test_he": "התווית של היום תואמת למה שמשחקים", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' עם 🐑💧🔥 בלי 🥈); still:pc/07-play-early.jpg ('היום: ערב פסח. שלוש כתות'); code:src/game/h164/plan164.js:49 (משמרת learn לא מקבלת את פריטי היום); measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "תחנת משמרת: אין בנייה. הבחירה בשורת כסף/זהב לא נשמרת בעולם (m-chag.js:80 out={voices} בלבד)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:181-185 (end() מסיר את A.G עם הכהנים והאביזרים ואת הבד); אין צילום סיום שמאשר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/index.js:409 (כל טעינה עם #shift164/#yom164 מוחקת את השמירה); code:src/game/h160/kit160.js:51 (midSave רק ב-katDone). רענון בקישור הזה מתחיל משמרת לימוד מחדש" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone אותו דבר" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "code:src/game/h162/m-chag.js:41-58 (כל קריאה בודקת phase/full/offered, נראה מוגן); לא נבדק חי" },
+        { "test_he": "רענון לא שובר מצב", "result": "fail", "evidence": "code:src/game/index.js:409: בקישור הזה רענון מוחק הכול; measure:v2.errors edge cases skipped" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "'ערב פסח' לא מגיע לשלוש הכתות: שחקן חדש מקבל משמרת לימוד רגילה",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg (משמרת לימוד: השומר, 🐑💧🔥, אין 🥈)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (השורה מבטיחה 'ערב פסח. שלוש כתות')" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (learn* חוזר לפני itemsOf)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:128 + h161/plan161.js:115 (שתי משמרות לימוד לפני כל תפקיד)" },
+        { "type": "code", "ref": "src/game/index.js:409 (הקישור מוחק שמירה, כך שתמיד מתחילים ב-learn1)" },
+        { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" }
+      ],
+      "child_impact_he": "ילד בוחר 'ערב פסח', רואה 'שלוש כתות', ומקבל סידור, כיור ועולה. את הפסח הוא יראה רק אחרי שתי משמרות שלמות, ובקישור הזה אף פעם, כי כל טעינה מתחילה מאפס. התווית מבטיחה משהו שלא קורה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "כשהיום כפוי (#yom164) או כשיש פריט יום, להוסיף את פריט היום גם למשמרת הלימוד, או לדלג על הלימוד ולפתוח משמרת יום. אם לא, לא להציג 'שלוש כתות' בכרטיס.",
+      "retest_he": "לפתוח #shift164#yom164=erevpesach מפרופיל נקי: כרטיס המשמרת מראה 🥈 ותחנת שלוש הכתות מגיעה במשמרת הראשונה. אותו דבר ל-20 ימי ה-yom האחרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לדלג על 'מחזיר את הריקן' ולקבל ניקוד מלא",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:41-58 (take לא בודק empty; pass לא דורש החזרה; errs עולה רק בניסיון החזרה מוקדם)" }
+      ],
+      "child_impact_he": "בן 13 יגלה מהר שאפשר רק להקיש ימינה ולהחליק שמאלה. הכלל של המשנה, שמוצג על המסך, לא נאכף, והדרך הבטוחה לקבל 3 כוכבים היא לא להחזיר אף ריקן.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "take() ייכשל כשיש ריקן ביד שלא הוחזר אחרי שנלקח המלא הבא, או שהעברה תיחסם עד ההחזרה; דילוג = שגיאה שנראית.",
+      "retest_he": "בדיקת יחידה: רצף take/pass בלי giveBack לא מסיים כת ב-40, או נחסם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזריקה ליסוד היא חישוב על המסך: מלבן עם מילה, יעד קבוע במרכז",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:39 (aim = מרחק x ממרכז המסך)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:58 (היסוד = A.rr מלבן + הטקסט 'היסוד'; הבזיך מצויר דו־ממדי)" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:62 (KT.AIM 0.22)" }
+      ],
+      "child_impact_he": "היעד תמיד באמצע המסך, לא באבן היסוד בעולם. גרירה ישר למעלה תמיד מצליחה, אין מה ללמוד ואין מה לראות בעולם. בצילום זה ייראה כמו ממשק, לא כמו מקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:121-147 (כלי הציור הדו־ממדיים שכל תחנות גל 4–8 משתמשות בהם)",
+      "fix_he": "לזרוק אל נקודת היסוד המוקרנת מהעולם (X.view.project של KI.yesod), עם מסלול וכתם בעולם; להזיז מעט את המצלמה בין בזיכים כדי שיהיה כיוון.",
+      "retest_he": "צילום של כת 3 ב-1600×900 וב-800×360: היסוד בעולם, הזריקה פוגעת בו, החטאה נראית בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב אין מבט בכפתור ימני בתחנה, והכפתור הימני נבלע כמהלך",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 (dn בלי בדיקת e.button)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 (בד h109-ui על כל המסך)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347 (hudEl מדלג על h109-ui)" }
+      ],
+      "child_impact_he": "ילד במחשב שלוחץ ימני כדי להסתכל סביב יעביר בזיך או יזרוק בטעות במקום לסובב מצלמה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור 2 לא נתפס כאצבע אלא מועבר למבט של הבמאי (lookCandidate).",
+      "retest_he": "גרירה ימנית בתוך תחנת שלוש הכתות: look.yaw משתנה, אין אירוע pass/throw.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (אין מאזין keydown)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 12 מצפה לרווח או למקשים. כאן הכול בעכבר לפי שלישי מסך שנבנו לאגודלים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "מקשים לפעולות הבסיס ב-act3d (למשל D לקחת, חץ שמאלה להעביר, A להחזיר, רווח לזרוק), ורווח לדלג על כרטיסים.",
+      "retest_he": "probe המקלדת בתחנה: reacted=true ופעולה מתקדמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום ואין מבט בכל הפתיחה: פשפש, יציאת הכהנים, לוח היום והכרטיסים",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.moved=0" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[drag-right-half].change.lookAround=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:391 (הגלגלת רק ב-phase 'act')" },
+        { "type": "code", "ref": "src/game/h157/pack157.js:53 (בד הפשפש על כל המסך)" }
+      ],
+      "child_impact_he": "בתחילת כל משמרת הילד לא יכול לצאת ולראות איפה הוא; הגלגלת והגרירה לא עושות כלום ולא אומרות למה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:391",
+      "fix_he": "לאפשר מבט על (ovEnter) גם ב-film ובכרטיסים, או לפחות להראות שהגלגלת קלטה ('עוד רגע').",
+      "retest_he": "גלגלת וצביטה בזמן הפשפש ובזמן כרטיס המשמרת: zoomOut=true וחזרה למקום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שוט 'לוח היום' מראה קיר חשוך ופס לבן דק במקום הלוח",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:175-177 (X.shot(L.cam.eye, L.cam.aim) של S6.luach)" }
+      ],
+      "child_impact_he": "הרגע שאמור להסביר 'היום ערב פסח' מראה חושך וכבשים; ההסבר היחיד הוא שורת טקסט בתחתית.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h164/pack164.js:177",
+      "fix_he": "לבדוק את כתובת המצלמה של הלוח בספר הכתובות (מבט מול הלוח, לא מהצד) ולהאיר אותו בלילה.",
+      "retest_he": "צילום של dayBoard: הלוח בחזית, טקסט היום קריא עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון בקישור מוחק את כל המשמרת",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409 (store.remove כשיש #shift164/#yom164 בלי __B164_KEEP)" }
+      ],
+      "child_impact_he": "מי שנכנס מהקישור ומרענן באמצע מתחיל מהפשפש ומשמרת לימוד. אם זה רק קישור בדיקה זה בסדר, אבל צריך לוודא שהכניסה האמיתית (משבצת המשמר בבית) לא עושה את זה.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/index.js:409",
+      "fix_he": "לוודא שכניסה רגילה שומרת; בקישור הבדיקה לשמור את היום הכפוי בלי למחוק התקדמות.",
+      "retest_he": "רענון באמצע כת 2 מהכניסה הרגילה: חוזרים לכת 2 (midSave).",
+      "needs_live": false
+    },
+    {
+      "title_he": "בד הפשפש מכסה את כל ה-HUD כולל התפריט בזמן הפתיחה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket' (תפריט, צ'יפים, ניקוד)" }
+      ],
+      "child_impact_he": "בזמן הפשפש לא אפשר לפתוח תפריט או לצאת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h157/pack157.js:53",
+      "fix_he": "z-index של הבד מתחת ל-.gm-top, או pointer-events רק על אזור הפשפש.",
+      "retest_he": "קליק על 'תפריט' בזמן הפשפש פותח תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל תקציב הנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=365, triangles=1310870 (תקציב 300 / 500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=610, triangles=2598348, geometries=1114" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד פשוט עלול להיות איטי. לא הוכח.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד את העולם הרחוק (LOD) בזמן משמרת לילה.",
+      "retest_he": "FPS במכשיר אנדרואיד בינוני בפתיחת המשמרת.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה של שלוש הכתות מבוססת על כלל מהמשנה (מקבל את המלא ומחזיר את הריקן, כסף וזהב לא מעורבים) וכל הפעולות מוגנות מפני הקשה כפולה בקוד; אין שגיאות קונסול.",
+    "worst": "מהקישור 'ערב פסח' ילד לא מגיע לפסח בכלל: מקבל משמרת לימוד רגילה, וכל טעינה מתחילה אותה מחדש.",
+    "prototype": "הזריקה ליסוד והבזיכים מצוירים דו־ממדית על המסך, היעד קבוע במרכז; במחשב אין מקלדת ואין מבט בכפתור ימני; מקל אגודל מוצג במחשב.",
+    "needs_live": [
+      "התחנה עצמה לא צולמה: הרובוט נעצר בכרטיס 'יוצאים לעבודה' (play.steps=0, cards=[])",
+      "תחושת הבזיך המתנדנד ומשקל ההעברה",
+      "האם הגלגלת בתוך התחנה באמת יוצאת למבט על וחוזרת",
+      "משיכה לאחור ומסך הסיום של המשמרת",
+      "FPS בטלפון אמיתי עם 1.3 מיליון משולשים",
+      "רענון, כניסה חוזרת והקשות מהירות (edge cases נדלגו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "גל 164 מעביר את שלוש הכתות ללילה (שעת 'nightd'), אבל הפסח נשחט אחר הצהריים, אחרי תמיד של בין הערביים",
+      "rule_or_source": "פסחים ה, א: 'בערבי פסחים נשחט בשבע ומחצה וקרב בשמונה ומחצה... והפסח אחריו'; קוד: src/game/h164/pack164.js:41 (LISH.night כולל 'kitot') + :38; בגל 162 היה LISH.eve (dusk), h162/pack162.js:39",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מהקישור הזה ילד לא מגיע לשלוש הכתות: מקבל משמרת לימוד רגילה, למרות שהמסך אומר 'ערב פסח, שלוש כתות'. בתחנה עצמה (מהקוד) אפשר לדלג על החזרת הריקן, הזריקה היא חישוב על המסך, ובמחשב אין מקלדת ואין מבט בכפתור ימני. הרובוט לא הגיע לתחנה, כך שהמשחק עצמו דורש בדיקה חיה."
+}

@@ -8,9 +8,12 @@
  *  · ONE LOCKING, THEN THE GATE OPENS: each step at its place, one at a time.
  *  · LEVEL C (Beit HaMoked): the wicket's lock built from the soot alone, tried by what it does; the slab, the keys on its chain, and the
  *    order of Middot 1:9 / Tamid 1:3. */
+import { OR } from '../olam/tnu-or.js';
 import { makeBariach, BR } from './m-bariach.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, loupe, loupeAt, rightBtn, leftBtn, near, S, FLOOR, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { ambientDmut } from '../dmuyot/index.js';
 
 const LENS = [3, 4, 5, 6, 7];
 const TL_LBL = { cover: 'סוגרים את המכסה', keyUp: 'המפתח פנימה ולמעלה', boltIn: 'הנגר פנימה', keyOut: 'המפתח החוצה', pull: 'מושכים: נעול' };
@@ -26,6 +29,7 @@ export const BARIACH_ACT = {
     const V = {};
     const st = X.M && X.M.st, seed = ((st && st.seed) | 0) + ((st && st.visits.bariach) | 0) * 29 + 5;
     const def = {
+      kohen: HERO_K < 1 && m.lv !== 3,   // ── bamai-2 ── (he is seen: his hands do the work)
       build(A) {
         gk = gateOfWork(m, X); F = frameOf(gk);
         const R0 = (seed * 9301 + 49297) % 233280 / 233280;
@@ -34,13 +38,33 @@ export const BARIACH_ACT = {
         const Ms = mats(A.T);
         for (const L of Q.leaves) { for (const r of L.pegs) for (const p of r) p.visible = true; if (L.loop) L.loop.visible = true; }
         if (A.lv === 3) Q.leaves[1].wicket.visible = true;
-        V.bracket = A.box(1.4, 1.8, 1.1, Ms.stone, F.c - 6, FLOOR + 3, F.zb);
-        V.pocket = A.box(1.6, 1.8, 1.1, Ms.stone, F.c + 6, FLOOR + 3, F.zb);
+        if (OR) {
+          // (each end of the beam rests on a stone bracket out of the wall, held by iron straps: the passage of the beam is seen, not a blank cube)
+          const iron = new A.T.MeshStandardMaterial({ color: '#3A3632', roughness: 0.55, metalness: 0.5 }), dark = new A.T.MeshStandardMaterial({ color: '#2A2018', roughness: 1 });
+          const y = FLOOR + 3, zw = F.zb - F.k * 0.42;   // the wall's side
+          const holder = (x, lid) => {
+            const b = A.box(1.5, 0.5, 1.1, Ms.stone, x, y - 0.56, F.zb);
+            A.box(1.1, 0.35, 0.7, Ms.stone, x, y - 0.95, F.zb - F.k * 0.2);
+            A.box(1.5, 0.66, 0.2, dark, x, y, zw);
+            if (lid) A.box(1.5, 0.4, 1.1, Ms.stone, x, y + 0.52, F.zb);
+            for (const d of [-0.42, 0.42]) { A.box(0.16, lid ? 1.5 : 1.0, 0.07, iron, x + d, y - (lid ? 0.02 : 0.27), F.zb + F.k * 0.58); if (!lid) A.box(0.16, 0.07, 1.0, iron, x + d, y - 0.3, F.zb + F.k * 0.08); }
+            return b;
+          };
+          V.bracket = holder(F.c - 6, false); V.pocket = holder(F.c + 6, true);
+        } else {
+          V.bracket = A.box(1.4, 1.8, 1.1, Ms.stone, F.c - 6, FLOOR + 3, F.zb);
+          V.pocket = A.box(1.6, 1.8, 1.1, Ms.stone, F.c + 6, FLOOR + 3, F.zb);
+        }
         V.beam = A.box(13, 0.55, 0.55, Ms.cedarD, 0, 0, 0);
         V.slab = A.box(2.4, 0.3, 2.4, Ms.marble, W4.slab[0], FLOOR + 0.15, W4.slab[1]); V.slab.visible = false;
+        // ── bamai-2 ── (one man on each leaf, both palms on it: they hold the gate shut while the boy bolts it)
+        if (HERO_K < 1 && A.lv !== 3) for (const [i, id] of [[0, 'banai-chason'], [1, 'uman-bniya']]) {
+          const sd = i ? 1 : -1, x = F.c + sd * 4.1, g = new A.T.Group(), v = (dx, y) => new A.T.Vector3(x + dx, y, F.zb - F.k * 0.38), R = v(-0.42 * -F.k, FLOOR + 2.15), L = v(0.42 * -F.k, FLOOR + 2.15 + 0.1 * i), H = { R, L, palm: true };
+          g.position.set(x, FLOOR, F.zb + F.k * 0.9); g.rotation.y = Math.atan2(0, -F.k); g.userData.own7 = true; g.userData.dmutAct = 'idle'; g.userData.dmutReach = () => (M.part === 'open' || M.done ? null : H); A.G.add(g); ambientDmut(g, id, 3.5);
+        }
         A.stand = { x: F.c, z: F.inn(9) };
       },
-      cam(A) { return gateCam(gk, { d: 22, up: 7, ty: FLOOR + 4 }); },
+      cam(A) { return gateCam(gk, HERO_K < 1 ? { d: 17, up: 6, ty: FLOOR + 3.4 } : { d: 22, up: 7, ty: FLOOR + 4 }); },
       ready(A) { A.bot = { right: () => actPt(A), left: () => (M.part === 'soot' ? housePt(A) : leftBtn(A)), edge: (i) => edgePt(A, i), lens: (L) => lenPt(A, L), hole: (i) => holePt(A, i), step: () => stepPt(A), seq: (w) => seqPt(A, w) }; },
       claim(f, A) {
         if (!M || M.done) return null;
@@ -92,6 +116,19 @@ export const BARIACH_ACT = {
         const B = M.bolt, out = M.part === 'open' && M.seq >= 2;
         const x = F.c - 6 - 6.5 + 13 * B.x * (out ? 0 : 1) + (B.head < 1 && B.x === 0 ? -1 : 0), y = FLOOR + (B.head >= 1 && !out ? 3 : 0.3 + 2.7 * B.head);
         V.beam.position.set(x + (B.x > 0 && !out ? 0 : 0), y, F.zb + (B.head >= 1 && !out ? 0 : F.k * 0.3)); V.beam.rotation.z = B.head > 0 && B.head < 1 ? 0.2 * B.head : 0;
+        // ── bamai-2 ── (the bolt slid home by itself behind a man with hanging arms: now he pushes it, and walks after it)
+        if (HERO_K < 1 && A.X && A.X.hands && A.lv !== 3) {
+          if (!A.hands7) { A.hands7 = 1; const b = V.beam.position, P = { x: 0, z: 0, yaw: 0 }, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 1, y: 0, z: 0 }, feet: P };
+            A.X.hands(() => {
+              if (M.done || !b) return null; const p = M.part, on = p === 'slide' || p === 'head' || p === 'tlock' || p === 'open' || p === 'trial';
+              if (!on) {   // (the pin house and its key: he stands beside it, his hands under it, not before it)
+                const h = Q && Q.leaves[0] && Q.leaves[0].house; if (!h || !h.visible) return null; h.updateWorldMatrix(true, false); const e = h.matrixWorld.elements, hx = e[12], hy = e[13], hz = e[14] + F.k * 0.3;
+                q.R.x = hx - 0.15 + 0.4 * F.k; q.L.x = hx - 0.15 - 0.4 * F.k; q.R.y = q.L.y = hy - 0.62; q.R.z = q.L.z = hz; P.x = hx - 1.5; P.z = F.zb + F.k * 1.35; P.yaw = Math.atan2(1.15, -F.k * 0.9); return q;
+              }
+              const xt = p === 'head' ? b.x - 1.2 : b.x - 5.2, side = F.zb + F.k * 0.3; q.R.x = xt + 0.45 * F.k; q.L.x = xt - 0.45 * F.k; q.R.y = q.L.y = b.y + (p === 'head' ? -0.1 : 0.2); q.R.z = q.L.z = side;
+              P.x = xt - 0.35; P.z = F.zb + F.k * 1.15; P.yaw = Math.atan2(0.5, -F.k); return q; });
+          }
+        }
         if (A.lv === 3) { V.beam.visible = false; V.slab.visible = M.slab.set || M.part === 'slab'; V.slab.position.x = W4.slab[0] + (M.slab.set ? 0 : M.slab.x * 0.03); V.slab.position.y = FLOOR + 0.15 + (M.slab.set ? 0 : 0.6); }
         if (M.done && !A.sent) { A.sent = true; A.say(A.lv === 3 ? 'המפתחות בשלשלת, והטבלה במקומה' : 'השער נפתח במפתח שבניתם', 2600); A.snd('tier'); A.finish(M.result(), M.out()); }
         hintOf(A);
@@ -166,7 +203,7 @@ export const BARIACH_ACT = {
       else if (p === 'key') A.hint = 'יתד מול הקו השחור';
       else if (p === 'trial') A.hint = A.lv === 3 ? 'מנסים את המפתח' : 'מפתח למעלה, ומושכים';
       else if (p === 'tlock') A.hint = 'נעילת ניסיון: ' + TL_LBL[M.tlockStep()];
-      else if (p === 'open') A.hint = 'השער נפתח: ' + OP_LBL[M.openStep()];
+      else if (p === 'open') A.hint = OP_LBL[M.openStep()] ? 'השער נפתח: ' + OP_LBL[M.openStep()] : 'השער פתוח';   // ── tzevet-5 ── (R21: "undefined")
       else if (p === 'slab') A.hint = 'הטבלה מעל מקומה, ומורידים';
       else if (p === 'hang') A.hint = 'המפתחות על השלשלת';
       else if (p === 'seq') A.hint = 'הסדר: הטבלה, המפתח, הפשפש, ובחזרה';

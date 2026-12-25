@@ -1,0 +1,256 @@
+{
+  "row": "midrash:shemot-2-1",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (כאן: איזה זוג מחברים)", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:69-92" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/01-open.jpg (\"חברו כל שאלה לתשובה שלה\")" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (ידע ולא ניחוש)", "result": "fail", "evidence": "still:phone/01-open.jpg + still:phone/05-hit.jpg: 'כמה' ← המספר היחיד, 'ממה עשויות' ← החומר היחיד, 'מה עושים' ← הפועל היחיד; code:src/game/midrash/games/shemot.js:26-33 (לכל היותר 1–2 מסיחים)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/base141/ui.js:493 (כפתור 'נסה שוב') + src/game/midrash/index.js:233" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "measure:content levels['2-1'].units.shemot=7 (הסיבוב הוא כל המאגר; כל סיבוב חוזר על אותן 7 שאלות); code:src/game/midrash/data.js:41" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:82,85,97 (360–900ms בסוף לוח בלבד)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[*].firstFeedback.dWallMs=4..17 (צליל ui)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:69-92 (אין נעילה בין נגיעות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:80-81 (ניצוצות, צליל win3, רטט 15)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:76-85 (זוג נכון הוא בינארי; אין 'מושלם!' לצעד, אין רצף, אין מספר עף)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם ולא על צעד ביניים", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:99 (קרני אור על כל המסך בכל לוח נקי, גם לוח 1 מתוך 2); code:src/game/midrash/index.js:218,230 (בסוף מושלם אין מסך 'מושלם!' מלא)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/07-hit.jpg, still:phone/05-hit.jpg (ניצוצות קטנים, הכרטיסים קריאים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו מראה אמין וחומר מזוהה (כאן: הכלים עצמם)", "result": "fail", "evidence": "still:pc/02-ready.jpg, still:phone/02-ready.jpg (כרטיסי טקסט בלבד); code:src/game/midrash/games/shemot.js:56-58" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:phone/05-hit.jpg ('כסף', 'ברזל' הם מילים, לא חומר)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "docs/specs/beit-midrash-he.md:35 (ר1: איור ↔ שם) מול code:src/game/midrash/games/shemot.js:56 (שאלה ↔ טקסט)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "na", "evidence": "אין חפץ תלת־ממדי במסך" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "fail", "evidence": "still:phone/01-open.jpg (אין דמות, אין ממונה, אין עולם)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "measure:content levels 2-2 games=[mapa,seder], 2-3=[midot], 2-4=[shearim]; code:src/game/midrash/data.js:22-30" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:meta.levels[*].skipped='row time budget' (לא צולמו)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js (אין שום עזרה ברמה 1 לרדת ממנה; ר2 של 'שמות' עם זוגות דומים לא קיימת בקבוצה 2: units.shemot=0 ברמה 2)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/midrash/model.js:70,112 (מאגר קטן: 'בקיא' רק בשני ימי משחק שונים; ביום הראשון רמה 2 נעולה גם אחרי 100%)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/ulam/kit.js:29 ('ui' בכל נגיעה)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/midrash/index.js:33 (lock=win3); shemot.js:81" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:src/game/midrash/index.js:33,218 (fanfare)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/midrash/index.js:33 (no=m3fail); measure:profiles.pc.play.events[0].text=m3fail" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/base141/ui.js:466,481 (starPop, pop)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:99 + src/game/midrash/index.js:218 (fanfare פעמיים בתוך כשנייה בסוף סיבוב מושלם; וגם ui + win3 על אותה נגיעה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-98 (דרך sfx של המשחק והגדרת mute)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/midrash/model.js:1-14 (מצבי שליטה, חזרה מרווחת 1/3/7 ימים, דרגות); code:src/game/midrash/index.js:260 (badge של חזרות)" },
+        { "test_he": "החוויה בביקור החוזר שונה ורואים שיפור", "result": "fail", "evidence": "measure:content levels['2-1'].units.shemot=7 (אותן 7 שאלות בכל סיבוב, רק בסדר אחר); code:src/game/midrash/model.js:9-11 (תשלום רק על שיפור: ביקור חוזר לא משלם)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/midrash/index.js:57 (שכבה אטומה מעל העולם; שום דבר לא נוסף לעולם)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לפתור את הלוח לפי סוג המשפט, בלי לדעת כלום",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-hit.jpg: 'כמה קרנות' מול המספר היחיד 'ארבע'; 'ממה עשויות' מול החומר היחיד 'כסף'" },
+        { "type": "still", "ref": "phone/01-open.jpg: 'איך עולים' מול 'בכבש משופע', 'מה עושים בכיור' מול הפועל היחיד" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:26-33 (מסיחים רק עד 5 כרטיסים: 1–2 בלוח)" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:14-22 (לוח של 3–4 זוגות; הזוג האחרון ניתן בחינם בהדרגה)" }
+      ],
+      "child_impact_he": "ילד בן 9 מתאים 'כמה' למספר ו'ממה' לחומר ומקבל 'מושלם' בלי ללמוד. הציון והשליטה ('בקיא') לא מודדים ידע. ילד בן 13 מרגיש שזה קל מדי.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:26",
+      "fix_he": "לוח שבו כל התשובות מאותו סוג (כל הכלים, או כל החומרים, או כל המספרים), ומסיחים מאותו סוג עד 5–6 כרטיסים. לפי האפיון: איור ↔ שם, כך שכל כרטיס הוא שם של כלי.",
+      "retest_he": "בכל לוח של קבוצה 2: לכל שאלה לפחות 3 תשובות דקדוקית אפשריות על הלוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין איורים בכלל: 'שמות' של כלי המקדש הוא טופס טקסט",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md:35 (ר1: איור ↔ שם)" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:56-58 (כרטיס שאלה וכרטיס טקסט)" },
+        { "type": "still", "ref": "pc/02-ready.jpg (רוב המסך ריק, כרטיסי בז' בגודל 779×50 עם שורה אחת)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד לומד על המזבח, הכיור והשולחן ולא רואה אף אחד מהם. במחשב זה נראה כמו טופס באתר, לא כמו משחק. אין מה לזכור בעין.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/midrash/games/common.js:174-186",
+      "fix_he": "לממש את ר1 כמו באפיון: כרטיס איור (או תמונה מהצופה התלת־ממדי tsofe של אותו כלי) ↔ כרטיס שם. במחשב: כרטיסים גדולים שממלאים את המסך.",
+      "retest_he": "צילום ready בשני הפרופילים: בכל לוח לפחות 5 איורים של כלים, וכל כלי מזוהה בלי לקרוא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיבוב מושלם מקבל פחות חגיגה מסיבוב רגיל: אין מסך 'מושלם!' והזיקוקים מבוטלים",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/index.js:218,230 (רק fanfare, ו-perfect:true לסיכום)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:494 (זיקוקים רק כש-!perfect, בהנחה שכבר היה מסך מלא)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:226 (3 כוכבים רק במושלם, כך שבבית המדרש הזיקוקים לא מופיעים אף פעם)" }
+      ],
+      "child_impact_he": "הילד מתאמץ ל-100% ומקבל מסך סיכום שקט יותר ממה שהוא היה מקבל במשחקון בעולם. כלל 60 (מסך דופמין מלא) לא מתקיים.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/base141/ui.js:494",
+      "fix_he": "במשחקי בית המדרש: מסך 'מושלם!' מלא (כמו perfectScreen של הבמאי) לפני הסיכום, או לא להעביר perfect:true בלי שהוצג מסך כזה.",
+      "retest_he": "סיבוב מושלם ב-#shemot-2-1: מסך זהב מלא ו'מושלם!', ואחריו סיכום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זוג נכון: ניצוץ קטן וזהו. אין מספר עף, אין רצף, אין 'מושלם!'",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:80-85 (burst של 18 חלקיקים, צליל, רטט; הכרטיסים נעלמים)" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:136 (רק נקודות התקדמות)" },
+        { "type": "still", "ref": "pc/07-hit.jpg (ניצוצות דלילים, אין מספר ואין מילה)" }
+      ],
+      "child_impact_he": "כל זוג מרגיש אותו דבר. אין רצף שבונה מתח, ולכן אין סיבה להיזהר בזוג הרביעי. כלל 51 ו-64 (מספר עף, רצף, 'מושלם!') לא מתקיימים.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:137",
+      "fix_he": "ב-shell המשותף: '+10' שעף לארנק, שבב רצף שעולה בכל זוג נכון בניסיון ראשון, והמילה 'מושלם!' מהכרטיס כשהרצף נשמר.",
+      "retest_he": "רצף תמונות סביב זוג נכון: מספר, רצף ומילה באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קרני אור על כל המסך בכל לוח נקי, גם באמצע הסיבוב",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:99 (S.fx.rays על שכבה בגודל המסך כולו)" },
+        { "type": "code", "ref": "src/game/ulam/kit.js:65-69" }
+      ],
+      "child_impact_he": "החגיגה של לוח 1 מתוך 2 דומה לחגיגה של הסוף, ולכן הסוף פחות מיוחד.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בלוח ביניים: הבזק זהב על הלוח בלבד. הקרניים רק בסוף סיבוב מושלם.",
+      "retest_he": "בלוח 1 נקי אין קרניים על כל המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא 7 שאלות בלבד, אותן שאלות בכל סיבוב, ואי אפשר להתקדם באותו יום",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "content levels['2-1'].units.shemot=7 (סיבוב קצר (7) בכותרת)" },
+        { "type": "still", "ref": "phone/01-open.jpg (כותרת 'סיבוב קצר (7)')" },
+        { "type": "code", "ref": "src/game/midrash/model.js:70,112 (מאגר קטן: צריך שני ימי משחק שונים ל'בקיא')" },
+        { "type": "code", "ref": "src/game/midrash/model.js:9-11 (סיבוב חוזר לא משלם)" }
+      ],
+      "child_impact_he": "ילד שעשה 100% ורוצה עוד, מקבל שוב את אותן 7 שאלות, בלי נקודות, ורמה 2 נשארת נעולה עד מחר. זה מרגיש כמו קיר, לא כמו אתגר.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/data.js:41",
+      "fix_he": "להגדיל את המאגר של קבוצה 2 רמה 1 לפחות ל-15 שאלות זיהוי מאומתות, או להראות לילד בבירור 'מחר נפתחת רמה 2' עם שעון ימי משחק.",
+      "retest_he": "שני סיבובים ברצף ב-#shemot-2-1: פחות מחצי מהשאלות חוזרות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות של קבוצה 2 דלות: בשמות אין רמה 2, וברמות 2–3 יש 4–6 פריטים למשחק",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "content levels: 2-2 units mapa=4 seder=5 shemot=0; 2-3 midot=6; 2-4 shearim=10" },
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md:36 (ר2: זוגות של פריטים דומים) מול src/game/midrash/data.js:24" },
+        { "type": "measure", "ref": "meta.levels[*].skipped='row time budget' (רמות אחרות לא צולמו)" }
+      ],
+      "child_impact_he": "כל רמה היא משחק אחר עם קומץ שאלות, ולכן אין עלייה הדרגתית באותה מיומנות. הילד לא מרגיש שהוא משתפר בשמות, רק עובר למשחק חדש.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/content.js",
+      "fix_he": "להוסיף לשמות רמה 2 לקבוצה 2 (מחתה / כף, מזבח הזהב / מזבח הנחושת) ולהשלים כל רמה לסף של 8 פריטים לפחות לכל משחק.",
+      "retest_he": "לצלם את רמות 2–4 של קבוצה 2: כל אחת נראית שונה ומחזיקה סיבוב מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישורים #shearim-2-1 ו-#midot-2-1 פותחים סיבוב של שאלה אחת",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "content levels['2-1'].units shearim=1, midot=1, games=['shemot']" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:17-24,47 (כרטיס יחיד מוצג 'חידת זוגות' ו'הגישו את הזוג')" },
+        { "type": "code", "ref": "src/game/midrash/index.js:241-242 (הקישור לא בודק אם המשחק שייך לרמה)" }
+      ],
+      "child_impact_he": "דרך הקישור ילד מקבל 'חידת זוגות' עם כרטיס אחד, וציון 0% או 100%. מהמסך של בית המדרש זה לא נפתח, ולכן הפגיעה קטנה.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/index.js:241",
+      "fix_he": "קישור למשחק שאין לו סף ברמה יפתח את הרמה במשחק שלה, או יראה 'אין עדיין מספיק שאלות'.",
+      "retest_he": "#shearim-2-1 ו-#midot-2-1 לא מראים סיבוב של פריט אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף סיבוב מושלם ה-fanfare מתנגן פעמיים",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:99 (fanfare בלוח האחרון הנקי)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:218 (fanfare שוב כשהציון מושלם)" }
+      ],
+      "child_impact_he": "שני צלצולי ניצחון אחד על השני נשמעים כמו תקלה, לא כמו שיא.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/midrash/index.js:218",
+      "fix_he": "בלוח האחרון צליל 'לוח נקי' קצר, וה-fanfare רק פעם אחת בסוף.",
+      "retest_he": "יומן הצלילים בסיבוב מושלם: fanfare אחד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכלל של ניסיון ראשון ו'מה למדנו' בסוף (הסבר ומקור לכל טעות) הוגנים וברורים, והתגובה לנגיעה מיידית (4–17ms).",
+    "worst": "אפשר לנצח לפי דקדוק ('כמה' ← מספר, 'ממה' ← חומר) בלי לדעת כלום, ואין אף איור של כלי.",
+    "prototype": "כל המסך: כרטיסי טקסט על רקע קלף, בלי איורים, בלי דמות ובלי עולם; אין מסך 'מושלם!' בסוף; 7 שאלות בלבד.",
+    "needs_live": [
+      "האם ילד רוצה לשחק שוב",
+      "עוצמת הצלילים win3, m3fail ו-fanfare והחפיפה ביניהם",
+      "תחושת הרעד והניצוצות בתנועה",
+      "רטט בטלפון אמיתי",
+      "האם הקרניים במסך מלא מפריעות לקריאה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'כמה קרנות למזבח?' מתויגת זיהוי (שמות) אף שזו שאלת כמות",
+      "rule_or_source": "beit-midrash-he.md §3: \"לכל משחק סוג חשיבה אחד… בנה במידות = כמות ומידה\"",
+      "verified": false
+    },
+    {
+      "claim_he": "השאלה 'באיזה כלי אסור לסתת את אבני המזבח?' עונה 'ברזל', שהוא חומר ולא כלי. כדאי לבדוק את הנוסח מול המקור",
+      "rule_or_source": "משנה מדות ג, ד: \"שהברזל פוסל בנגיעה\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "'שמות' בקבוצה 2 הוא חידון התאמה של טקסט לטקסט, בלי האיורים שהאפיון דורש, ורוב הזוגות נפתרים לפי סוג המשפט בלי ידע. הפידבק מיידי אבל דל: אין רצף, אין 'מושלם!' לצעד, ובסוף מושלם אין מסך מלא והזיקוקים אפילו מבוטלים. המאגר הוא 7 שאלות שחוזרות בכל סיבוב, ולכן אין סיבה אמיתית לחזור באותו יום."
+}

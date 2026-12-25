@@ -1,0 +1,287 @@
+{
+  "row": "b160:b164=machta1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:30-34 — בשלב העירוי יש הטיה וכיוון, אבל ברמה 1 הטיה של עד 0.48 בלי לגעת במחתת הזהב תמיד בתוך החלון (סחיפה 0.66×הטיה ≤ 0.32): הכיוון לא משנה כלום. שלב החתייה הוא שתי הקשות על כפתורים (act-stations4.js:226)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg — מסך אפור ריק, שני כפתורים בפינות ושורת הוראה של 14 מילים; אין מחתה, אין גחלים, אין מזבח" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:30-34,43-47 — מקסימום בעירוי מושג בהמתנה עם הטיה חלשה; בכיבוד ה-par הוא בדיוק המסלול הישר, כל החלקה שמאלה היא המהלך הנכון" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' — סוף המשחקון לא צולם" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:42-47 — בכיבוד כל גחלת זזה משבצת אחת בכל החלקה: בביקור ראשון 6+4=10 החלקות זהות שמאלה, בלי מכשול" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:30-34 — העירוי מצליח בהמתנה עם הטיה קבועה" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט קרא למודל ישירות, אין קלט אמיתי למדידה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:43 — claim חוסם רק כשהמשחקון נגמר" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback — צליל perfect+good, רטט [12,30,18], המספר +40 (still:pc/08-hit.jpg)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:79 — לזהב יש מילה 'מדויק!', אבל אותו צליל 'good' לטוב ולזהב (אין VOICE למחתה, act3d.js:30)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 — X.perfect רק כש-perfect ו-3 כוכבים בסוף" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "na", "evidence": "still:burst-hit-pc.jpg — אין חפץ פעיל גלוי בכלל; לא נראה שום אפקט על המסך ברצף" },
+        { "test_he": "כל שינוי מצב מקבל תגובה (לא מצב שמשתנה בשקט)", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:220 — שפיכה מחוץ למחתת הזהב מקבלת רק רטט של 10ms; אין צליל זרם, אין גחלים שנופלות בעולם; הטעות מופיעה רק כמספר נקודות בסוף השלב" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:218 + src/game/h139/act3d.js:55 — שתי המחתות הן CylinderGeometry בת 12 צלעות, דיסקית מלאה בלי ידית ובלי שקע; הגחלים, הזרם, המחתות והרשת מצוירים כמלבנים ועיגולים דו־ממדיים על קנבס (act-stations4.js:244-257)" },
+        { "test_he": "אבן, מתכת, זהב נבדלים", "result": "fail", "evidence": "still:pc/08-hit.jpg — הכסף והזהב הם שני מלבנים מעוגלים אפור וצהוב עם טקסט" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:phone/16-end-budget.jpg + code:src/game/h160/act-stations4.js:246-249 — 'מחתה' = מלבן, 'זרם גחלים' = 6 עיגולים כתומים" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-hit.jpg — אין שום חפץ בעולם על המסך; רק משטח אפור" },
+        { "test_he": "הדמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:218-222 — kohenMesh מוצב, ו-frame לא מזיז אותו; בצילומי המשחק הוא לא נראה כלל (still:pc/07-play-early.jpg)" },
+        { "test_he": "החפץ נראה בעולם (לא קבור בגאומטריה)", "result": "fail", "evidence": "code:src/game/world/grid.js:2416 (pour x−38 z14 y=FL+1.5=17.5, מצלמה [−33,23,21]) מול grid.js:1755-1757 (הכבש x−46…−30, z10.5…42.5, גובה בz=21 ≈22.05, בz=14 ≈24) — המחתות והכוהן בתוך גוף הכבש, והמצלמה מטר מעל משטחו; still:pc/07-play-early.jpg — משטח אפור אחיד ושפת הכבש כמשולש כהה בפינה" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (נראה בקוד)", "result": "pass", "evidence": "code:src/game/h160/m-machta.js:22,41,42 — רמה 2: שתי הזזות לפני חתייה וגחלות בחריץ (הקשה קודם); רמה 3: פסכתר במקום כיבוד; חלון התפיסה 0.32→0.22→0.16" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:241 — אותה שורת רמז ואותו פס חלון צהוב בכל הרמות" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:42,63-66 — ברמה 3 בביקור הראשון (n=0) שתי הגחלות ב-(0,1),(2,4): הרדיוס הקטן שמכסה את שתיהן 1.80 > COVER 1.45. זהב בפסכתר בלתי אפשרי, ולכן גם מסך מושלם. גם בכל ביקור עם 3 גחלים ומעלה (שפיכה ≥0.125 קב) זהב בלתי אפשרי (חישוב על הקוד)" },
+        { "test_he": "הקושי האמיתי עולה, לא רק מספר", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:30-34 — בכל רמה אפשר להתעלם מהכיוון ולהטות פחות (0.48/0.33/0.24): רמה גבוהה = רק המתנה ארוכה יותר (≈9/14/19 שניות)" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:226,251 — ui בהזזה, pop/thud בחתייה, ui בגלגול גחלת" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 + measure:profiles.pc.eventLog.soundsByMoment.perfect=[ui,perfect,good]" },
+        { "test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30,79 — לטוב ולזהב אותו 'good'; ה'perfect' של quick רק ברבע שנייה הראשונה" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:220 — שפיכה מחוץ לזהב: רטט בלבד, בלי צליל; המודל לא שולח אירוע damage" },
+        { "test_he": "צליל לפעולה המרכזית (הזרם)", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:219-221 — אין צליל בזמן העירוי, בלב המשחקון" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 — X.perfect (stamp/fanfare) בסוף מושלם" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — צריך שמיעה חיה; ui בכל גלגול גחלת חוזר עשר פעמים" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js — יש mute במערכת הקול המשותפת (grep)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h160/m-machta.js:22,41,42 — שלוש רמות עם כללים חדשים" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:214-258 — אין שום שינוי בעולם: הגחלים שבאמה נעלמות מהקנבס, המחתות קבורות" },
+        { "test_he": "שיא אישי או שיפור נראה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:258 — רק 'דחיפות X · יעד Y' בזמן הכיבוד, בלי שיא קודם" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "pass", "evidence": "code:src/game/h158/kit158.js:8 + m-machta.js:42 — מיקום הגחלים זז לפי מספר הביקורים" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המחתות והכוהן קבורים בתוך הכבש: הילד משחק מול משטח אפור ריק",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2416 (pour {x:-38,z:14}, cam eye [-33,FL+7,21], FL=16)" },
+        { "type": "code", "ref": "src/game/world/grid.js:1755-1757 (kevesh x -46…-30, z 10.5…42.5, rampY 9/32)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:218 (pans at FL+1.0…1.6)" }
+      ],
+      "child_impact_he": "כל המשחקון נראה כמו מסך אפור עם שני כפתורים ומלבנים. אין מזבח, אין גחלים, אין מחתה ואין כוהן. הילד לא יודע איפה הוא ולמה הוא מערה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/world/grid.js:2416",
+      "fix_he": "להזיז את נקודת העירוי לרגלי הכבש האמיתיות (z≈43 ומעלה, מחוץ לגוף הכבש) או לשים אותה על משטח הכבש, ולכוון מחדש את המצלמה. להוסיף בדיקה אוטומטית שכל pour/stand/cam של תחנה בספר הכתובות לא נמצא בתוך מבנה בנוי.",
+      "retest_he": "צילום play-early ב-PC ובטלפון: רואים את שתי המחתות, הכוהן והכבש מאחור; בדיקה שה-cam לא בתוך גאומטריה לכל תחנות sB4.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים הם placeholder: מחתות = גלילים חשופים, הגחלים והזרם = עיגולים דו־ממדיים על קנבס",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:218 (A.cyl(0.45,0.12) כסף, A.cyl(0.4,0.12) זהב)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:55 (CylinderGeometry 12 segments)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:244-257 (A.rr / A.disc לכל חפצי המשחק)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "מה שהילד מזיז הוא מלבן צהוב עם הכיתוב 'זהב 2.2/3' ושש נקודות כתומות. זה נראה כמו תרשים, לא כמו מחתה של בית המקדש.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:32 (stationAct: כל תחנות גל 4 מציירות את המשחק בקנבס דו־ממדי)",
+      "fix_he": "מודל אמיתי למחתת כסף ולמחתת זהב (קערה עם ידית), גחלים תלת־ממדיות זוהרות שנופלות בזרם פיזיקלי, והכיבוד על רצפת העזרה עד האמה בעולם עצמו.",
+      "retest_he": "צילום עירוי בטלפון: המחתות מזוהות בצללית, הגחלים נופלות ביניהן, ורואים לאן נפלו אלה שהתפזרו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העירוי נפתר בהמתנה: הטיה חלשה בלי להזיז את מחתת הזהב נותנת ציון מלא",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:28-34 (drift = tilt*0.22*sin(1.3t+n)*3 ≤ 0.66*tilt; CATCH 0.32/0.22/0.16)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:32 (כשהזהב מלא, השפיכה מתחת לשפה לא נספרת כ-lost)" }
+      ],
+      "child_impact_he": "ילד שמחזיק את האגודל הימני חצי למעלה ומחכה כ-9 שניות מקבל 40 מלאים. היד השמאלית, שהיא כל האתגר, מיותרת. ברמה 3 זה רק המתנה ארוכה יותר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סחיפה שלא תלויה רק בהטיה (רוח, מחתה כבדה שזזה), מינימום זרם שמחייב הטיה גבוהה, או זמן מוגבל לשמירת חום הגחלים; והקב הרביעי חייב להיספר כנשפך, והשאלה היא רק לאן.",
+      "retest_he": "בוט שמחזיק הטיה 0.45 קבועה וכיוון 0 לא מגיע ל-40 באף רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החתייה היא שתי הקשות על כפתורי צד, לא מחווה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:226,238" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "docs/specs/ketoret-he.md:9 (האפיון: 'החלקה למטה לחתיית גחלים')" }
+      ],
+      "child_impact_he": "הקשה על ↔ ואז על 🔥 נותנת 'מושלם' מיידי. אין כאן מיומנות, ואין קשר לתנועת החתייה האמיתית.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:27 (bigBtn)",
+      "fix_he": "לפנות את הגחלים בגרירה אמיתית על הערימה (שמאל וימין), ולחתות בהחלקה למטה לתוך הערימה הזוהרת, כשהמקום שבו חותים קובע כמה גחלים לוחשות נכנסו.",
+      "retest_he": "צילום שלב החתייה: אין כפתורים; גרירה על הגחלים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכיבוד לאמה הוא עשר החלקות זהות בלי חידה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:40-47 (2–3 גחלים ברמה 1, צעד אחד להחלקה, par = המרחק הישר)" }
+      ],
+      "child_impact_he": "בביקור ראשון: 6 החלקות שמאלה לגחלת אחת ו-4 לשנייה. אין מכשולים, אין בחירה. זו חזרה, לא 'סוקובאן'.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "החלקה אחת שמגלגלת עד מכשול (כמו קרח בסוקובאן), גחלים שחוסמות זו את זו, או כיבוד אמיתי במטאטא שאוסף כמה גחלים יחד.",
+      "retest_he": "בחישוב על המודל: יש לפחות שני מסלולים עם מספר דחיפות שונה בכל ביקור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: זהב בפסכתר בלתי אפשרי בביקור הראשון ובכל פיזור של 3 גחלים ומעלה",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:40-42 (מיקומי הגחלים), :63-66 (COVER 1.45)" },
+        { "type": "guess", "ref": "חישוב רדיוס כיסוי מינימלי על הנוסחה: n=0,k=2 → 1.80; כל k≥3 בכל n → ≥2.10" }
+      ],
+      "child_impact_he": "ילד שעירה מושלם ברמה 3 בכניסה ראשונה לא יכול לקבל מושלם, ולא מבין למה הפסכתר 'לא כיסה'.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לפזר את הגחלים כך שתמיד קיים מיקום שמכסה את כולן, או להגדיל את הפסכתר לפי מספר הגחלים, ולהוסיף בדיקה שלכל ביקור יש פתרון זהב.",
+      "retest_he": "בדיקת יחידה: לכל n ו-k יש נקודה שבה out=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפיכה מחוץ למחתת הזהב לא נראית ולא נשמעת",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:220 (A.buzz(10) בלבד)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:33 (scatter נשמר, אבל לא מצויר)" }
+      ],
+      "child_impact_he": "הילד לא רואה גחלים נופלות לרצפה ולא שומע כלום. רק בסוף השלב הוא מקבל 20 במקום 40 בלי להבין למה.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:85 (A.damage לא נקרא בתחנה הזו)",
+      "fix_he": "גחלים שנופלות ומתגלגלות על הרצפה בצד הנכון, ניצוצות וצליל 'טשש', והמספר בזהב שעולה רק כשתופסים.",
+      "retest_he": "ברצף פריימים בזמן שפיכה: רואים גחלים על הרצפה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל לטוב ולמושלם, ואין צליל לזרם",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:30,79" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:219-221" }
+      ],
+      "child_impact_he": "העירוי, לב המשחקון, שקט לגמרי. טוב ומושלם נשמעים אותו דבר.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30 (VOICE רק ל-4 משחקונים)",
+      "fix_he": "צליל לחישת גחלים שמתחזק עם ההטיה, 'טינג' כשנכנס לזהב וקול נבדל למושלם; קול ייחודי לתחנה.",
+      "retest_he": "יומן הצלילים בזמן עירוי: צליל רציף + צליל שונה לטוב ולזהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בלי אנימציית עבודה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:218-222 (kohenMesh מוצב, frame לא נוגע ב-S.k)" }
+      ],
+      "child_impact_he": "גם אם המצלמה תתוקן, הכוהן יעמוד ליד מחתה שמתהפכת לבד.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh)",
+      "fix_he": "הכוהן מחזיק את מחתת הכסף בידיו ומטה אותה, אנימציה שמתחברת להטיה.",
+      "retest_he": "צילום עירוי: הכוהן אוחז במחתה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין תוצאה שנשארת בעולם ואין שיא אישי",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:214-258" }
+      ],
+      "child_impact_he": "אין מה לראות אחרי המשחקון ואין מספר להכות. הסיבה היחידה לחזור היא הרמה הבאה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:32",
+      "fix_he": "מחתת הזהב המלאה עוברת עם הכוהן להיכל ומונחת על מזבח הזהב (המשך העבודה האמיתי), ושיא 'קב שנשפך' נשמר ומוצג.",
+      "retest_he": "אחרי סיום: רואים בעולם את הגחלים על מזבח הזהב, ובכניסה חוזרת את השיא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמז זהה בכל הרמות והעזרה לא יורדת",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:241,249" }
+      ],
+      "child_impact_he": "ברמה 3 עדיין יש שורה ארוכה ופס צהוב שמראה בדיוק איפה לתפוס.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להעלים את פס החלון ברמה 3 ולקצר את הרמז.",
+      "retest_he": "צילום רמה 3: אין פס חלון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון במקור טוב: ארבעה קבים לתוך שלושה, קב אחד תמיד נשפך והמיומנות היא לאן. ויש שלוש רמות עם כללים אמיתיים מהמשנה (חריץ, פסכתר בשבת).",
+    "worst": "הילד לא רואה את העולם בכלל: המחתות והכוהן קבורים בתוך הכבש, והמשחק כולו מלבנים ועיגולים על רקע אפור. והעירוי נפתר בהמתנה בלי היד השמאלית.",
+    "prototype": "הכול: מחתות כגלילים, זרם של שש נקודות, רשת משבצות דו־ממדית לכיבוד, כפתורי צד לחתייה.",
+    "needs_live": [
+      "האם המילה 'מדויק!' וההבזק מופיעים ונראים (בצילומי הרצף לא נראו)",
+      "תחושת ההטיה והמשקל בגרירת אגודל ימין",
+      "שיהוי בין קלט לזרם",
+      "עוצמת הצלילים והצטברות ui בכיבוד",
+      "רמות 2 ו-3 לא צולמו",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הנוסח במשחק לא אחיד: הרמז אומר 'הילך והילך' והכפתור אומר 'אילך ואילך'. צריך לבדוק את הלשון במשנה ולאחד.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; תמיד ה, ה",
+      "verified": false
+    },
+    {
+      "claim_he": "האפיון של הבעלים כולל ריבוד הגחלים על מזבח הזהב בהיכל ('ורדדן בשולי המחתה'), ובמשחקון הזה אין את החלק הזה.",
+      "rule_or_source": "docs/specs/ketoret-he.md:15 — תמיד ו, ב",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה במקור מעניינת, אבל בבנייה הילד משחק מול מסך אפור: המחתות והכוהן קבורים בתוך הכבש, והחפצים הם מלבנים ועיגולים. העירוי נפתר בהמתנה, החתייה היא שתי הקשות, והכיבוד הוא עשר החלקות זהות. לא מאושר."
+}

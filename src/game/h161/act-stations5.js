@@ -11,13 +11,21 @@
  *  · 21 ברכת כהנים: from the people's eyes: drag each vessel into the hand that worked with it today; drag a hidden one aside; both
  *    thumbs up and held.
  *  · 24 המנורה בערב: the flame is the figure: RIGHT carries it along the branch, LEFT is the palm round it (on the leaning side). */
+import { TMUNA, man, KOH } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
+import { TNUOT, row } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
+import { coals, palm } from '../olam/tnu-pic.js';   // ── tzevet-7 ──
+import { gazitOpen } from '../h158/kit158.js';
 import { makeGazit } from './m-gazit.js';
 import { makeTzvira, makeHaktara, KT } from './m-ketoret.js';
 import { makeBirkat } from './m-birkat.js';
 import { makeMenorah, ORDER } from './m-menorah.js';
 import { stationAct, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
 import { TITLES } from './plan161.js';
+import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh } from '../olam/tnu-props.js';
+import { lampHand } from '../h160/act-stations4.js';   // ── tzevet-10 ──
 
+import { GOVA1 } from '../dmuyot/gova.js'; import { goldMan, GOLDCAM } from './yad161.js';   // ── bamai-3 ──
 const GZ = S5.gazit, KE = S5.ketoret, BK = S5.birkat, MR = S5.menorah, HF = S5.hfloor;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const feed = (X) => { try { return X.M.feed(); } catch (e) { return { q: 1, bed: null, morning: null, today: [], zachu: [] }; } };
@@ -34,16 +42,19 @@ function clueText(q) {
   if (q.t === 'mishmar') return 'שבת: המשמרת היוצאת אינה מפיסה לקטורת';
   return '';
 }
-const gzPos = (A, D) => { const n = D.P.length, rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
-const gzR = (D) => (D.P.length > 12 ? 22 : 30);
+const gzW = (n, i, out) => { const a = (i / n) * Math.PI * 2, R = GZ.r * (n > 12 ? 1.25 : 1) + (out ? 2.6 : 0); return { x: GZ.x + Math.cos(a) * R, z: GZ.z + Math.sin(a) * R, a }; };   // ── tzevet-9 ── (man i of the ring; who is told "aside" steps back)
+const gzPos = (A, D) => { const n = D.P.length; if (TNUOT && A.scr) return D.P.map((p, i) => { const w = gzW(n, i, p.out && D.phase !== 'fourth'), q = A.scr(w.x, FL + 4.3, w.z); return { x: q.x, y: q.y }; }); const rx = Math.min(A.W / 2 - 90, n > 12 ? 300 : 240), ry = Math.min(A.H / 2 - 110, n > 12 ? 170 : 150); return circle(A, n, A.W / 2, A.H / 2 + 34, rx, ry); };
+const gzR = (D) => (D.P.length > 12 ? 22 : TNUOT ? 26 : 30);
 const gzAt = (A, D, f) => { const P = gzPos(A, D), r = gzR(D) + 6; for (let i = 0; i < P.length; i++) if (Math.hypot(f.x - P[i].x, f.y - P[i].y) < r) return i; return -1; };
 export const GAZIT_ACT = stationAct({
   k: 'gazit', walk: 'לשכת הגזית · הפייס השלישי',
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => { const f = feed(X); return makeGazit({ lv, n, today: f.today, zachu: f.zachu }); },
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
-  cam: () => GZ.cam,
-  build(A, D, S) { S.ring = []; const n = Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * GZ.r, FL, GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
+  cam: () => (TNUOT ? { eye: [GZ.x, FL + 28.5, GZ.z - 17], aim: [GZ.x, FL, GZ.z - 3.4] } : GZ.cam),
+  frame(dt, A, D, S) { if (TNUOT) S.ring.forEach((k, i) => { const w = gzW(D.P.length, i, D.P[i].out && D.phase !== 'fourth'), e = Math.min(1, dt * 2.4); k.position.x += (w.x - k.position.x) * e; k.position.z += (w.z - k.position.z) * e; }); },
+  dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
+  build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; const n = TNUOT ? D.P.length : Math.min(D.P.length, 12); for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = kohenMesh(A); const w = gzW(n, i); k.position.set(TNUOT ? w.x : GZ.x + Math.cos(a) * GZ.r, FL, TNUOT ? w.z : GZ.z + Math.sin(a) * GZ.r); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } S.mem = kohenMesh(A, { robe: '#6A5A8A' }); S.mem.position.set(GZ.x, FL, GZ.z); },
   claim(f, A, D, S) {
     if (D.phase === 'read') { if (hitBtn(f, S.go)) { D.skipRead(); A.snd('ui'); } return null; }
     if (D.phase === 'filter') { S.swept = new Set(); const i0 = gzAt(A, D, f); if (i0 >= 0) { S.swept.add(i0); const r = D.touch(i0); if (r === 'out') A.snd('pop'); } return 'swipe'; }
@@ -64,14 +75,15 @@ export const GAZIT_ACT = stationAct({
   hint(D) { return { read: 'הממונה: "חדשים לקטורת". קראו את הסימן', filter: 'החליקו על כל מי שהסימן מתאים לו', lot: `מונים ${D.num} מן 👑: היכן נעצרים?`, fourth: `כל המעגל: מונים ${D.num} מן 👑` }[D.phase] || ''; },
   draw(A, D, S) {
     const P = gzPos(A, D), r = gzR(D), head = D.phase === 'lot' ? D.left()[0] : D.phase === 'fourth' ? D.P[0] : null;
-    A.disc(A.W / 2, A.H / 2 + 34, 40, 'rgba(120,110,90,.6)', '#E9C46A', 2); A.text('🎲', A.W / 2, A.H / 2 + 34, { px: 26 });
+    A.disc(A.W / 2, A.H / 2 + 34, 40, 'rgba(120,110,90,.6)', '#E9C46A', 2); A.text(TMUNA ? '☝' : '🎲', A.W / 2, A.H / 2 + 34, { px: 26 });   // ── tzevet-9 ── (fingers are counted, no dice: Yoma 2:1)
     D.P.forEach((p, i) => {
       const q = P[i], gone = p.out && D.phase !== 'fourth';
+      if (!gone && !TNUOT) man(A, KOH[i % 3], D.phase === 'read' ? 'idle' : 'give', q.x, q.y + r * 0.5, r * 2.9, { ph: i, yaw: 0.15 });   // ── tzevet-9 ── (a kohen behind his plate)
       A.disc(q.x, q.y, r, gone ? 'rgba(60,50,40,.35)' : 'rgba(250,245,235,.95)', BELT_C[p.belt] || '#888', gone ? 2 : 6);
       if (!gone && D.clues.some((c) => (c.t === 'belt' || c.t === 'belt2') && c.v === p.belt)) { A.disc(q.x - r * 0.75, q.y - r * 0.75, 10, BELT_C[p.belt], '#3A2A10', 2); A.text('⚱', q.x - r * 0.75, q.y - r * 0.75, { px: 12, stroke: false }); }   // (the censer mark: he already offered)
       if (!gone) { A.text(p.house, q.x, q.y - 2, { px: r > 24 ? 18 : 13, stroke: false }); if (p.did) A.text(HAND[p.did] || '', q.x + r * 0.75, q.y - r * 0.75, { px: 14, stroke: false }); if (p.mishmar === 'out' && D.lv === 3) A.text('⇠', q.x - r * 0.8, q.y - r * 0.8, { px: 14, c: '#FFD24A' }); }
       A.text(p.name, q.x, q.y + r + 11, { px: r > 24 ? 12 : 10, c: gone ? 'rgba(255,240,210,.4)' : '#FFF6E0' });
-      if (head && p === head) A.text('👑', q.x, q.y - r - 10, { px: 16 });
+      if (head && p === head) A.text('👑', q.x, q.y - r * (TMUNA ? 2.5 : 1) - 10, { px: 16 });
     });
     if (D.lv === 1 && (D.phase === 'lot' || D.phase === 'fourth')) { const L = D.phase === 'lot' ? D.left() : D.P; L.forEach((p, j) => { const q = P[p.i]; A.text(String(j + 1), q.x + r + 6, q.y + r - 4, { px: 12, c: '#FFE9A0' }); }); }
     if (D.phase === 'read' || D.phase === 'filter') { const w = Math.min(A.W - 60, 560); A.rr(A.W / 2 - w / 2, 46, w, 40, 20, 'rgba(120,80,10,.88)', '#FFD24A', 3); A.text(`📜 ${clueText(D.clue())}`, A.W / 2, 66, { px: 17, c: '#FFF6E0' }); }   // (the clue sits where a card's law sits)
@@ -83,15 +95,18 @@ export const GAZIT_ACT = stationAct({
 
 /* ───────── 19 צבירת הגחלים ───────── */
 const tzOrg = (A) => { const c = Math.min(52, (A.H - 230) / KT.N), w = c * KT.N; return { x: A.W / 2 - w / 2, y: 128, c, w }; };
-const tzCell = (A, f) => { const o = tzOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; };
+// ── tzevet-7 ── the coals lie ON the golden altar's own top (they were a sheet of squares hung in the air above it): the grid's corner → the world → the screen
+const TZ = 0.8 / KT.N, tzAt = (A) => (x, y) => A.scr(KE.x + (y - KT.N / 2) * TZ, KE.y + 0.05, KE.z - (x - KT.N / 2) * TZ);
+const KNEAR = { eye: [KE.x + 1.05, KE.y + 2.05, KE.z], aim: [KE.x + 0.06, KE.y, KE.z] };
+const tzCell = (A, f) => { if (TNUOT) { const p = A.onPlane(f.x, f.y, { x: KE.x, y: KE.y + 0.05, z: KE.z }); if (!p) return { x: -1, y: -1, in: false }; const x = Math.floor((KE.z - p.z) / TZ + KT.N / 2), y = Math.floor((p.x - KE.x) / TZ + KT.N / 2); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; } const o = tzOrg(A), x = Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return { x, y, in: x >= 0 && y >= 0 && x < KT.N && y < KT.N }; };
 export const TZVIRA_ACT = stationAct({
   k: 'tzvira', walk: 'צבירת הגחלים · על מזבח הזהב',
   stand: KE.stand, quiet: { x0: -130, x1: -110, z0: -8, z1: 8 }, fire: 0.1,
   model: (lv, n, X) => makeTzvira({ lv, n, q: feed(X).q }),
   place: () => ({ x: KE.x, y: KE.y + 0.4, z: KE.z }),
-  cam: () => KE.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.bed = A.box(0.9, 0.04, 0.9, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.6 }), KE.x, KE.y + 0.06, KE.z); S.bed.visible = false; },
-  frame(dt, A, D, S) { S.bed.visible = D.phase !== 'pour'; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
+  cam: () => (GOVA1 ? GOLDCAM(KE) : TNUOT ? KNEAR : KE.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.bed = A.box(0.9, 0.04, 0.9, A.mat('#FF6A20', { emissive: '#FF5A10', emissiveIntensity: 0.6 }), KE.x, KE.y + 0.06, KE.z); S.bed.visible = false; if (GOVA1) S.men9 = goldMan(A, S, KE, HF, KT.N, 'tzvira'); },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); S.bed.visible = D.phase !== 'pour' && !TNUOT; if (S.bed.visible) S.bed.material.emissiveIntensity = 0.4 + 0.4 * D.breath() * (0.5 + 0.5 * Math.sin(A.t * 4)); },
   claim(f, A, D, S) {
     if (D.phase === 'spread' && hitBtn(f, S.br)) { D.bow(); return null; }   // (rule 67 r1 ChatGPT: one tap, not a two-thumb test)
     const c = tzCell(A, f);
@@ -117,6 +132,15 @@ export const TZVIRA_ACT = stationAct({
   hint(D) { if (D.phase === 'pour') return 'הקישו היכן הערמה נופלת מן המחתה'; return `גררו מגחלת עבה אל דקה · גוש: הקישו${D.lv === 3 ? ' · הלוהטות לפס האמצעי' : ''} · נושם יחד? הקישו השתחוו`; },
   draw(A, D, S) {
     const o = tzOrg(A), m = D.mean() || 1, br = D.breath();
+    if (TNUOT) {
+      const at = tzAt(A), R = Math.abs(at(1, 0).x - at(0, 0).x);
+      if (D.zer) for (let i = 0; i < Math.min(8, D.zer); i++) { const p = at((i * 1.7) % KT.N, -0.35); A.disc(p.x, p.y, R * 0.16, 'rgba(30,20,10,.85)'); }
+      coals(A, KT.N, at, (x, y) => { const i = y * KT.N + x; return D.h[i] < 0.02 && D.phase === 'pour' ? null : D.phase === 'pour' ? 'rgb(74,60,52)' : coalColor(D.h[i] / m, D.heat[i], A.t, br); });
+      if (D.phase === 'pour') { const f = [0, 0, KT.N, 0, KT.N, KT.N, 0, KT.N], g = A.g; g.save(); g.setLineDash([8, 8]); g.lineWidth = 2; g.strokeStyle = 'rgba(255,226,122,.8)'; g.beginPath(); for (let i = 0; i < 8; i += 2) { const p = at(f[i], f[i + 1]); g[i ? 'lineTo' : 'moveTo'](p.x, p.y); } g.closePath(); g.stroke(); g.restore(); }
+      for (let y = 0; y < KT.N; y++) for (let x = 0; x < KT.N; x++) if (D.lumpAt(x, y) >= 0) { const p = at(x + 0.5, y + 0.5); A.disc(p.x, p.y + R * 0.08, R * 0.46, 'rgba(20,8,4,.6)'); A.disc(p.x, p.y, R * 0.42, 'rgb(66,34,20)', '#FF8A30', 2); A.disc(p.x - R * 0.12, p.y - R * 0.12, R * 0.14, 'rgba(255,170,90,.55)'); }
+      if (D.phase === 'spread') S.br = bigBtn(A, A.right().x, A.right().y, '🙇', 'השתחוו', D.breath() > 0.75, 40);
+      return;
+    }
     A.rr(o.x - 14, o.y - 14, o.w + 28, o.w + 28, 18, D.lv >= 2 ? 'rgba(201,162,58,.9)' : 'rgba(150,140,120,.8)', '#FFE27A', 4);   // (the zer: the gold rim)
     if (D.zer) for (let i = 0; i < Math.min(8, D.zer); i++) A.disc(o.x + ((i * 53) % o.w), o.y - 7, 6, 'rgba(30,20,10,.8)');
     for (let y = 0; y < KT.N; y++) for (let x = 0; x < KT.N; x++) {
@@ -134,11 +158,13 @@ export const HAKTARA_ACT = stationAct({
   stand: KE.stand, quiet: { x0: -130, x1: -60, z0: -10, z1: 10 }, fire: 0.05,
   model: (lv, n, X) => makeHaktara({ lv, n, bed: feed(X).bed }),
   place: () => ({ x: KE.x, y: KE.y + 1, z: KE.z }),
-  cam: (A, D) => (D.phase === 'withdraw' ? KE.out : KE.cam),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); return k; }); S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; },
+  cam: (A, D) => (D.phase === 'withdraw' ? (TNUOT ? { eye: [-49, FL + 9.5, -27], aim: [-72, FL + 4.5, -3] } : KE.out) : TNUOT && (D.phase === 'wait' || D.phase === 'pour') ? (GOVA1 ? GOLDCAM(KE) : KNEAR) : KE.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KE.stand.x, HF, KE.stand.z); S.k.rotation.y = -2.3; S.out = [0, 1, 2].map((j) => { const k = kohenMesh(A); k.position.set(KE.x + 3 + j, HF, KE.z + 2 - j * 2); if (TNUOT) { k.position.set(-74 - j * 1.7, HF, 3.4 - j * 3.1); k.rotation.y = Math.PI / 2; } return k; });   // ── tzevet-7 ── (they come out of the Ulam and go down its steps, as the eye outside sees them)
+    S.wt = 0; S.gap = 0.6; S.tilt = 0; S.pos = 1; S.smoke = []; if (GOVA1) S.men9 = goldMan(A, S, KE, HF, KT.N, 'haktara'); },
   frame(dt, A, D, S) {
+    if (S.men9) S.men9(dt, D);
     if (D.phase === 'spoon') { const r = A.has('tilt'), l = A.has('gap'); S.tilt = r ? clamp((r.y0 - r.y) / 150, 0, 1) : 0; if (l) S.gap = clamp(S.gap0 + (l.x - l.x0) / 220, 0, 1); const q = D.spoon(S.tilt, S.gap, dt); if (q === 'scatter' && Math.random() < 0.2) A.buzz(6); }
-    if (D.phase === 'withdraw') { S.wt += dt; S.out.forEach((k, j) => { k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * (8 + j)); k.rotation.y = Math.PI / 2; }); if (S.wt > 2.4) D.withdrawn(); }
+    if (D.phase === 'withdraw') { S.wt += dt; S.out.forEach((k, j) => { if (TNUOT) { k.userData.own7 = true; if (S.wt < 0.5 + 0.4 * j) { k.userData.dmutAct = 'greet'; return; } k.userData.dmutAct = null; k.position.x = Math.min(-46 - j, k.position.x + dt * (4 + 0.35 * j)); const q = k.position.x; k.position.y = q < -76 ? HF : q > -55 ? FL : HF - (HF - FL) * (q + 76) / 21; k.rotation.y = Math.PI / 2; return; } k.position.x = Math.min(KE.withdraw.x, k.position.x + dt * (8 + j)); k.rotation.y = Math.PI / 2; }); if (S.wt > 2.4) D.withdrawn(); }
     if (D.phase === 'wait') { S.wt += dt; const r = A.has('tilt'); if (r && (r.y0 - r.y) / 150 > 0.2) { if (!S.early) { S.early = 1; D.pour(1, dt); } } else S.early = 0; if (S.wt > 3.8) D.haktar(); }
     if (D.phase === 'pour') {
       const r = A.has('tilt'), l = A.has('pos');
@@ -169,37 +195,43 @@ export const HAKTARA_ACT = stationAct({
     const cx = A.W / 2, by = A.H - 150, w = Math.min(420, A.W - 300);
     if (S.burn > 0) A.rr(0, 0, A.W, A.H, 0, `rgba(255,60,20,${0.25 * S.burn})`);
     if (D.phase === 'spoon') {
-      const g = 40 + S.gap * 160; A.disc(cx - g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
-      A.disc(cx, by - 120, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text('🥄', cx, by - 120, { px: 26, stroke: false });
+      const g = 40 + S.gap * 160; if (TNUOT) { palm(A, cx - g / 2 - 4, by, 40, -1, { turn: 0.25 }); palm(A, cx + g / 2 + 4, by, 40, 1, { turn: -0.25 }); } else A.disc(cx - g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3); if (!TNUOT) A.disc(cx + g / 2, by, 48, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
+      if (!TNUOT) A.disc(cx, by - 120, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text('🥄', cx, by - 120, { px: TNUOT ? 78 : 26, stroke: false });
       if (S.tilt > 0.05) A.seg({ x: cx, y: by - 92 }, { x: cx + (S.gap > KT.GAP ? 18 * Math.sin(A.t * 20) : 0), y: by - 30 }, '#B08040', 2 + 6 * S.tilt);
       A.rr(cx - 26, by - 26 + 30 * (1 - D.inHands), 52, 10 + 30 * D.inHands, 10, 'rgba(176,128,64,.9)');
     }
     if (D.phase === 'wait' || D.phase === 'pour') {
       // the bed (from 19), far = top of the strip, near = the bottom; the hands over it
       const line = (D.bed && D.bed.line) || [1, 1, 1, 1, 1, 1], top = 168, bot = by;
-      line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
-      const hy = top + (bot - top) * (1 - D.pos);
-      for (const s of S.smoke.slice(-120)) { const y = top + (bot - top) * (1 - s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
-      A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3);
-      if (S.tilt > 0.05 && D.phase === 'pour') A.seg({ x: cx, y: hy + 20 }, { x: cx, y: hy + 50 }, '#B08040', 2 + 6 * S.tilt);
+      const TT = TNUOT ? tzAt(A) : null, tm = TT && TT(KT.N / 2, 0), bm = TT && TT(KT.N / 2, KT.N), Y = (p) => (TT ? bm.y + (tm.y - bm.y) * p : top + (bot - top) * (1 - p));
+      if (TT) coals(A, KT.N, TT, (x, y) => coalColor(1, (D.lv === 3 ? line[line.length - 1 - y] ?? 1 : 1) * (0.85 + 0.15 * Math.sin(x * 3 + y)), A.t, 1)); else line.forEach((h, j) => { const y0 = top + (bot - top) * (1 - (j + 1) / line.length); A.rr(cx - w / 2, y0, w, (bot - top) / line.length - 3, 10, coalColor(1, D.lv === 3 ? h : 1, A.t, 1)); });
+      const hy = Y(D.pos);
+      for (const s of S.smoke.slice(-120)) { const y = Y(s.p), age = A.t - s.t, j = D.jitter(); if (!s.hot) continue; A.disc(cx + Math.sin(age * 3 + s.r * 9) * j * 300, y - age * 60, 4 + age * 5, `rgba(235,235,240,${Math.max(0, 0.5 - age * 0.12)})`); }
+      if (S.men9) { /* (his own hands) */ } else if (TNUOT) { palm(A, cx - 34, hy + 26, 30, -1, { turn: 0.35 }); palm(A, cx + 34, hy + 26, 30, 1, { turn: -0.35 }); } else { A.disc(cx - 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); A.disc(cx + 26, hy, 26, 'rgba(230,190,150,.95)', '#8A6A3A', 3); }
+      if (!S.men9 && S.tilt > 0.05 && D.phase === 'pour') A.seg({ x: cx, y: hy + 20 }, { x: cx, y: hy + 50 }, '#B08040', 2 + 6 * S.tilt);
     }
   },
 });
 
 /* ───────── 21 ברכת כהנים ───────── */
+const VT = (A, v, x, y, o) => A.text(VIC[v], x, y, o);   // ── tzevet-9 ── (tmuna.js draws our own five vessels for these signs)
 const VIC = { tani: '🧺', kuz: '🏺', machta: '🍳', bazach: '🥣', kaf: '🥄' };
 const SIGN = { tani: '🌫', kuz: '💧', machta: '🔥', bazach: '✨', kaf: '💨' };
 const VNAME = { tani: 'הטני', kuz: 'הכוז', machta: 'המחתה', bazach: 'הבזך', kaf: 'הכף וכיסויה' };
-const bkRow = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * Math.min(130, (A.W - 120) / D.vs.length), y: A.H / 2 + 60 }));
+/* ── tzevet-9 ── the five are real kohanim on the Ulam's step: the hand works on them, not on pictures; ?tnuot=0 = the pictures */
+const bkZ = (D, i) => { const h = D.phase !== 'vessels' && D.hide.find((q) => q.who === i && !q.fixed); return h ? { x: BK.row[i].x - 1.5, z: BK.row[i + 1 < D.vs.length ? i + 1 : i - 1].z + (i + 1 < D.vs.length ? -0.9 : 0.9) } : BK.row[i]; };
+const bkRow = (A, D) => (TNUOT && A.scr ? D.vs.map((v, i) => { const p = bkZ(D, i), q = A.scr(p.x, HF + 2, p.z); return { x: q.x, y: q.y }; }) : bkRow2(A, D));
+const bkRow2 = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * Math.min(130, (A.W - 120) / D.vs.length), y: A.H / 2 + 60 }));
 const bkTray = (A, D) => D.vs.map((v, i) => ({ x: A.W / 2 + (i - (D.vs.length - 1) / 2) * 96, y: 172 }));
 export const BIRKAT_ACT = stationAct({
   k: 'birkat', walk: 'ברכת כהנים · על מעלות האולם',
   stand: { x: BK.row[0].x + 1, z: BK.row[0].z - 2 }, quiet: { x0: -80, x1: -30, z0: -15, z1: 15 },
   model: (lv, n) => makeBirkat({ lv, n }),
   place: () => ({ x: BK.row[2].x, y: HF + 2, z: 0 }),
-  cam: (A, D) => (D.phase === 'bless' ? BK.sun : BK.cam),
-  build(A, D, S) { S.k = BK.row.slice(0, D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; }); },
-  frame(dt, A, D, S) { if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
+  cam: (A, D) => (TNUOT ? BK.near : D.phase === 'bless' ? BK.sun : BK.cam),
+  build(A, D, S) { S.k = BK.row.slice(0, D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; });
+    if (OR) S.k5 = BK.row.slice(D.vs.length).map((p) => { const k = kohenMesh(A); k.position.set(p.x, HF, p.z); k.rotation.y = Math.PI / 2; return k; }); },   // ── tzevet-10 ── (Tamid 7:2: five stood in the row; the first levels left it half empty)
+  frame(dt, A, D, S) { if (S.k5 && D.phase === 'bless') row(A, S.k5, A.has('upL') && A.has('upR') ? 'bless' : null); if (TNUOT) S.k.forEach((k, i) => { const p = bkZ(D, i), e = Math.min(1, dt * 3); k.position.x += (p.x - k.position.x) * e; k.position.z += (p.z - k.position.z) * e; }); if (D.phase === 'bless') { const both = !!(A.has('upL') && A.has('upR')); D.hold(both, dt); if (TNUOT) row(A, S.k, both ? 'bless' : null); else S.k.forEach((k) => { k.scale.y = both ? 1.04 : 1; }); } },
   claim(f, A, D, S) {
     if (D.phase === 'vessels') { const T = bkTray(A, D); for (let i = 0; i < D.vs.length; i++) if (D.given[D.vs[i]] == null && Math.hypot(f.x - T[i].x, f.y - T[i].y) < 40) { f.data = { v: D.vs[i] }; return 'vessel'; } return null; }
     if (D.phase === 'stand') { const R = bkRow(A, D); for (let i = 0; i < R.length; i++) if (Math.hypot(f.x - R[i].x, f.y - R[i].y) < 54) { f.data = { p: i }; return 'aside'; } return null; }
@@ -215,30 +247,33 @@ export const BIRKAT_ACT = stationAct({
   hint(D) { return { vessels: 'גררו כל כלי אל מי שעבד בו היום [מח]', stand: 'מישהו מוסתר: גררו את המסתיר הצידה', bless: 'שני האגודלים למעלה, והחזיקו' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = bkRow(A, D), T = bkTray(A, D);
-    A.rr(40, A.H / 2 + 120, A.W - 80, 30, 8, 'rgba(200,190,170,.5)');   // (the steps)
+    if (!TNUOT) A.rr(40, A.H / 2 + 120, A.W - 80, 30, 8, 'rgba(200,190,170,.5)');   // (the steps)
     R.forEach((q, i) => {
       const hidden = D.hide.find((h) => h.who === i && !h.fixed) && D.phase !== 'vessels';
+      if (hidden && TNUOT) { A.disc(q.x, q.y, 40 + 3 * Math.sin(A.t * 4), 'rgba(255,220,120,.12)', '#FFD24A', 3); return; }
       if (hidden) { A.rr(q.x + 26, q.y - 40, 16, 50, 8, 'rgba(240,236,224,.7)'); return; }
-      A.disc(q.x, q.y - 50, 22, '#E8C8A0', '#8A6A3A', 2); A.rr(q.x - 28, q.y - 28, 56, 90, 18, 'rgba(246,242,230,.95)', '#B0A080', 2);
-      const v = Object.keys(D.given).find((x) => D.given[x] === i); if (v) A.text(VIC[v], q.x, q.y + 10, { px: 28, stroke: false });
-      const mine = D.vs.find((x) => D.owner[x] === i); if (mine && D.phase === 'vessels') A.text(SIGN[mine], q.x + 30, q.y - 68, { px: 18, stroke: false });
-      if (D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
+      const up9 = D.phase === 'bless' && A.has('upL') && A.has('upR');   // ── tzevet-9 ── (our own kohanim, one after the other)
+      if (!TNUOT && !man(A, KOH[i % 3], up9 ? 'bless' : 'idle', q.x, q.y + 134, 210, { ph: i * 1.7, yaw: 0 })) { A.disc(q.x, q.y - 50, 22, '#E8C8A0', '#8A6A3A', 2); A.rr(q.x - 28, q.y - 28, 56, 90, 18, 'rgba(246,242,230,.95)', '#B0A080', 2); }
+      const v = Object.keys(D.given).find((x) => D.given[x] === i); if (v) VT(A, v, q.x, q.y + (TNUOT ? 4 : 10), { px: 28, stroke: false });
+      const mine = D.vs.find((x) => D.owner[x] === i); if (mine && D.phase === 'vessels') A.text(SIGN[mine], q.x + (TNUOT ? 0 : 30), q.y - (TNUOT ? 88 : 68), { px: 18, stroke: false });
+      if (!TNUOT && D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
     });
-    if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v, B = S.bounce, age = B && B.v === v ? (A.t - B.t) / 0.45 : 9; const p = drag ? f : age < 1 ? { x: R[B.p].x + (q.x - R[B.p].x) * age, y: R[B.p].y - 40 + (q.y - R[B.p].y + 40) * age - 30 * Math.sin(age * Math.PI) } : q; A.disc(p.x, p.y, 34, 'rgba(201,162,58,.95)', '#FFE27A', 3); A.text(VIC[v], p.x, p.y, { px: 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
+    if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v, B = S.bounce, age = B && B.v === v ? (A.t - B.t) / 0.45 : 9; const p = drag ? f : age < 1 ? { x: R[B.p].x + (q.x - R[B.p].x) * age, y: R[B.p].y - 40 + (q.y - R[B.p].y + 40) * age - 30 * Math.sin(age * Math.PI) } : q; A.disc(p.x, p.y, 34, OR ? 'rgba(44,30,18,.82)' : 'rgba(201,162,58,.95)', '#FFE27A', 3); VT(A, v, p.x, p.y, { px: OR ? 40 : 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
     if (D.phase === 'bless') { bigBtn(A, A.left().x, A.left().y, '🙌', 'למעלה', !A.has('upL')); bigBtn(A, A.right().x, A.right().y, '🙌', 'למעלה', !A.has('upR')); }
   },
 });
 
 /* ───────── 24 המנורה בערב ───────── */
 const mnBase = (A) => A.H - 60;
-const mnPos = (A) => { const cx = A.W / 2, by = mnBase(A), s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 180 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
+const mnPos = (A) => { if (TNUOT && A.landed) return Array.from({ length: 7 }, (_, i) => { const q = A.scr(MR.x + (3 - i) * 0.4, MR.top + 0.03, MR.z); return { x: q.x, y: q.y }; }); const cx = A.W / 2, by = mnBase(A), s = Math.min(70, (A.W - 260) / 7); return Array.from({ length: 7 }, (_, i) => ({ x: cx + (3 - i) * s, y: by - 180 - (Math.abs(3 - i) === 0 ? 10 : 0) })); };
 export const MENORAH_ACT = stationAct({
   k: 'menorah', walk: 'המנורה בערב · בין הערביים',
   stand: MR.stand, quiet: { x0: -130, x1: -110, z0: -2, z1: 12 }, fire: 0.1,
   model: (lv, n, X) => makeMenorah({ lv, n, morning: feed(X).morning }),
   place: () => ({ x: MR.x, y: MR.top, z: MR.z }),
-  cam: () => MR.cam,
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; S.fl = []; for (let i = 0; i < 7; i++) { const f = A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); f.position.set(MR.x + (3 - i) * 0.32, MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
+  cam: () => (TNUOT ? MR.front : MR.cam),
+  build(A, D, S) { S.k = kohenMesh(A); if (TNUOT) { S.k.position.set(MR.stone.x, HF + 0.5, MR.stone.z); S.k.rotation.y = -Math.PI / 2; lampHand(A, S.k, MR, () => { const i = D.target && D.target(); return i >= 0 ? i : 1; }); } else { S.k.position.set(MR.stand.x, HF, MR.stand.z); S.k.rotation.y = Math.PI; } S.fl = []; for (let i = 0; i < 7; i++) { if (OR && TNUOT) { const b = bowlMesh(A.T, 0.13, 0.12, '#D9A93E', 0.85); b.position.set(MR.x + (3 - i) * 0.4, MR.top + 0.01, MR.z); A.G.add(b); const oil = new A.T.Mesh(new A.T.CircleGeometry(0.105, 18), new A.T.MeshStandardMaterial({ color: '#A8821E', roughness: 0.15 })); oil.rotation.x = -Math.PI / 2; oil.position.y = 0.088; b.add(oil); }   /* (a gold lamp with oil; it burned like a wax candle) */
+    const f = OR && TNUOT ? flameMesh(A.T, 0.075, 0.26) : A.cyl(0.04, 0.16, A.mat('#FFB040', { emissive: '#FF9020', emissiveIntensity: 1 })); if (OR && TNUOT) A.G.add(f); f.userData.lean = Math.sign(3 - i) * 0.38; f.position.set(MR.x + (3 - i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.1, MR.z); f.visible = !!D.lamps[i].lit; S.fl.push(f); } S.vx = 0; },
   frame(dt, A, D, S) {
     const r = A.has('carry'), l = A.has('palm');
     let v = 0;
@@ -248,7 +283,7 @@ export const MENORAH_ACT = stationAct({
     D.lamps.forEach((L, i) => { if (S.fl[i]) { S.fl[i].visible = !!L.lit; S.fl[i].scale.y = 1 + 0.2 * Math.sin(A.t * 12 + i); } });
   },
   claim(f, A, D, S) { if (!D.burning) { if (hitBtn(f, S.re)) { D.relight(); A.snd('pop'); } return null; } return f.x > A.W / 2 ? 'carry' : 'palm'; },
-  on: { out(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק', '#FFC0A0'); }, lit(e, A, D, S, X) { A.snd('chime'); A.buzz(10); try { X.sparks(MR.x + (3 - e.i) * 0.32, MR.top + 0.15, MR.z, 6); } catch (er) { /* */ } }, western(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'הנר המערבי דולק מאש המזבח'); }, seven(e, A) { A.snd('fanfare'); } },
+  on: { out(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הלהבה כבתה בחוט עשן. חוזרים לנר האחרון שדלק', '#FFC0A0'); }, lit(e, A, D, S, X) { A.snd('chime'); A.buzz(10); try { X.sparks(MR.x + (3 - e.i) * (TNUOT ? 0.4 : 0.32), MR.top + 0.15, MR.z, 6); } catch (er) { /* */ } }, western(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'הנר המערבי דולק מאש המזבח'); }, seven(e, A) { A.snd('fanfare'); } },
   endMs: 2600,
   hint(D) { if (!D.burning) return 'הקישו: מדליקים שוב מן הנר האחרון'; if (D.phase === 'fetch') return 'הנר המערבי כבה: אש ממזבח העולה · שמאל: כף היד בצד הנטייה'; const L = D.lamps[D.target()]; return L && L.soot && D.s >= 1 ? 'פתילה מפויחת: החזיקו עליה' : 'ימין: הלהבה אל הנר · שמאל: כף היד בצד הנטייה'; },
   draw(A, D, S) {
@@ -261,13 +296,13 @@ export const MENORAH_ACT = stationAct({
       const fx = D.way <= 0.5 ? x0 + (x1 - x0) * D.way * 2 : x1 - (x1 - x0) * (D.way - 0.5) * 2;
       S.flame = { x: fx, y: y - 28 };
     } else {
-      A.seg({ x: cx, y: base + 60 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
-      for (let i = 0; i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
-      P.forEach((p, i) => { const L = D.lamps[i]; A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
+      if (!TNUOT) A.seg({ x: cx, y: base + 60 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
+      for (let i = 0; !TNUOT && i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
+      P.forEach((p, i) => { const L = D.lamps[i]; if (TNUOT) { if (i === D.target()) A.disc(p.x, p.y - 6, 20 + 2 * Math.sin(A.t * 5), null, '#FFE27A', 3); return; } A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
       const from = D.k === 0 ? P[1] : P[ORDER[D.k - 1]], to = P[D.target()] || from;
       S.flame = { x: from.x + (to.x - from.x) * D.s, y: from.y - 26 + (to.y - from.y) * D.s };
     }
-    if (D.burning && S.flame) { const f = S.flame, a = D.lean * 0.9; A.seg({ x: f.x, y: f.y + 12 }, { x: f.x + 26 * Math.sin(a), y: f.y - 24 * Math.cos(a) }, 'rgba(255,170,50,.95)', 12); A.disc(f.x, f.y + 6, 7, '#FFE9A0'); if (Math.abs(S.palm || 0) > 0.3) A.rr(f.x + (S.palm > 0 ? 18 : -34), f.y - 30, 16, 44, 8, 'rgba(230,190,150,.85)'); }
-    if (!D.burning) { if (S.flame) A.seg({ x: S.flame.x, y: S.flame.y }, { x: S.flame.x + 10 * Math.sin(A.t * 3), y: S.flame.y - 60 }, 'rgba(200,200,200,.5)', 3); S.re = bigBtn(A, A.right().x, A.right().y, '🔥', 'מדליקים שוב'); }
+    if (D.burning && S.flame) { const f = S.flame, a = D.lean * 0.9; if (TNUOT && A.g) { const g = A.g; g.save(); g.translate(f.x, f.y + 14); g.strokeStyle = '#7A5230'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 2); g.lineTo(34, 46); g.stroke(); g.rotate(a); g.scale(1, 1 + 0.12 * Math.sin(A.t * 13)); A.text('🔥', 0, -22, { px: 52, stroke: false }); g.restore(); } else { A.seg({ x: f.x, y: f.y + 12 }, { x: f.x + 26 * Math.sin(a), y: f.y - 24 * Math.cos(a) }, 'rgba(255,170,50,.95)', 12); A.disc(f.x, f.y + 6, 7, '#FFE9A0'); } if (Math.abs(S.palm || 0) > 0.3) A.rr(f.x + (S.palm > 0 ? 18 : -34), f.y - 30, 16, 44, 8, 'rgba(230,190,150,.85)'); }
+    if (!D.burning) { if (S.flame) { if (TNUOT) A.text('💨', S.flame.x + 4 * Math.sin(A.t * 3), S.flame.y - 34, { px: 64, stroke: false }); else A.seg({ x: S.flame.x, y: S.flame.y }, { x: S.flame.x + 10 * Math.sin(A.t * 3), y: S.flame.y - 60 }, 'rgba(200,200,200,.5)', 3); } S.re = bigBtn(A, A.right().x, A.right().y, '🔥', 'מדליקים שוב'); }
   },
 });

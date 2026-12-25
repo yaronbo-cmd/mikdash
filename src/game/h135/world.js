@@ -17,6 +17,12 @@
  * and stays down while st.sunk (after the finale).
  *   SH12 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · wallsAt12 · seatPose(n, yaw, pitch, d)
  */
+import { wickerBasket, mound } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { coil } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
+import { dab } from '../olam/tnu-pic.js';
+import { OR } from '../olam/tnu-or.js'; import { soilOver, ragged } from '../olam/tnu-adama.js'; import { sealFoot } from '../olam/tnu-props.js';
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { wallsAt11 } from '../h134/world.js';
@@ -93,7 +99,7 @@ function kiyor(X, Mt, st) {
   const bot = new T.Mesh(new T.CircleGeometry(K.r0, 32), Mt.y12copperIn); bot.rotation.x = -Math.PI / 2; bot.position.y = 0.05; g.add(bot);
   const lip = new T.Mesh(new T.TorusGeometry(K.r1, 0.06, 6, 40), Mt.y12copper); lip.rotation.x = Math.PI / 2; lip.position.y = K.h; g.add(lip);
   // the sun ring and the moon ring, engraved inside (ChatGPT): the morning's full level and the evening's
-  const rIn = (y) => K.r0 + (K.r1 - K.r0) * Math.pow((y - K.y0) / K.h, 1.4) - 0.02;
+  const rIn = (y) => K.r0 + (K.r1 - K.r0) * Math.pow((y - K.y0) / K.h, 1.4) - 0.07;   // (tzevet-10: at 0.02 the engraved ring broke through the outer wall as a white dashed line)
   for (const [y, m] of [[S12.rings.sun, Mt.y12ring], [S12.rings.moon, Mt.y12ringMoon]]) { const r = new T.Mesh(new T.TorusGeometry(rIn(y), 0.025, 4, 48), m); r.rotation.x = Math.PI / 2; r.position.y = y - K.y0; g.add(r); }
   // the water inside (full to the sun ring by day; the evening's to the moon ring is the act's)
   const wm = new T.MeshStandardMaterial({ color: '#3E7E8C', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8 });
@@ -146,7 +152,7 @@ function mukhni(X, Mt, D) {
   // walks along the groove as it pays out — up to 0.66 to a side; both grooves the same hand, so both chains move together)
   MK.chains.grooves.forEach(([g0, g1]) => {
     for (const e of [g0 - 0.03, g1 + 0.03]) { const f = new T.Mesh(new T.CylinderGeometry(0.36, 0.36, 0.05, 16), Mt.y12wood); f.rotation.x = Math.PI / 2; f.position.z = e; axle.add(f); }
-    for (let i = 0; i < MK.chains.coils; i++) { const r = new T.Mesh(new T.TorusGeometry(MK.drum.rDraw + 0.02, 0.04, 5, 16), Mt.y12copper); r.position.z = g0 + MK.chains.pitch * (i + 0.5); axle.add(r); R.wound.push(r); r.userData.i = i; }
+    const cg = OR ? coil(MK.drum.rDraw + 0.02) : null; for (let i = 0; i < MK.chains.coils; i++) { const r = new T.Mesh(cg || new T.TorusGeometry(MK.drum.rDraw + 0.02, 0.04, 5, 16), Mt.y12copper); r.position.z = g0 + MK.chains.pitch * (i + 0.5); axle.add(r); R.wound.push(r); r.userData.i = i; }
   });
   for (const dz of [-MK.drum.L / 2, MK.drum.L / 2]) { const f = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.08, 16), Mt.y12wood); f.rotation.x = Math.PI / 2; f.position.z = MK.drum.z + dz; axle.add(f); }
   const wheel = new T.Group(); wheel.position.z = WZ; axle.add(wheel); R.wheel = wheel;
@@ -201,8 +207,8 @@ function stations(X, Mt, D, lv) {
 /** the strip of earth (its old channels dark), the conduit's cover slabs, the mouths with their sluices */
 function field(X, Mt, D, st) {
   const T = X.THREE, Fd = S12.field;
-  if (!SH12.own.field) {
-    const tex = traceTex(T, st.trace), m = new T.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 1 });
+  if (!SH12.own.field && !over(X, 'kodesh')) {   // ── tzevet-5 ── (R17: a strip of dug earth on the finished marble)
+    const tex = traceTex(T, st.trace), m = new T.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 1, transparent: OR, depthWrite: !OR });
     const p = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), m); p.rotation.x = -Math.PI / 2; p.position.set((Fd.x0 + Fd.x1) / 2, F + 0.012, (Fd.z0 + Fd.z1) / 2); p.receiveShadow = true; p.name = 'h135-field'; D.add(p);
   }
   const C = S12.golah.conduit, n = Math.floor((C.x1 - C.x0) / 1.5);
@@ -214,17 +220,19 @@ function field(X, Mt, D, st) {
   }
 }
 /** the strip's earth as a canvas: soft deterministic speckles, the old channels dark (the trace of the last night) */
-export function traceTex(T, trace, size = 4) {
+export function traceTex(T, trace, size = OR ? 8 : 4) {
   const Fd = S12.field, NX = Math.round((Fd.x1 - Fd.x0) / Fd.cell), NZ = Math.round((Fd.z1 - Fd.z0) / Fd.cell);
   const c = document.createElement('canvas'); c.width = NX * size; c.height = NZ * size; const g = c.getContext('2d');
   g.fillStyle = '#8A6B4A'; g.fillRect(0, 0, c.width, c.height);
   let s = 7; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let i = 0; i < NX * NZ * 2; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,40,22,0.18)' : 'rgba(170,140,100,0.18)'; g.fillRect(rnd() * c.width, rnd() * c.height, 2 + rnd() * 3, 2 + rnd() * 3); }
-  if (trace && trace.cells) { g.fillStyle = 'rgba(52,36,22,0.75)'; for (const k of trace.cells) { const i = k % NX, j = (k / NX) | 0; g.fillRect(i * size, j * size, size, size); } }
+  if (OR) soilOver(T, g, c.width, c.height);
+  if (trace && trace.cells) { g.fillStyle = 'rgba(52,36,22,0.75)'; for (const k of trace.cells) { const i = k % NX, j = (k / NX) | 0; if (OR) dab(g, i * size, j * size, size, 'rgba(52,36,22,0.5)', k); else g.fillRect(i * size, j * size, size, size); } }
+  if (OR) ragged(g, c.width, c.height);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
 }
 function champion(X, Mt, D, won) {
-  const [x, z] = S12.champion; box(X, Mt.y12stone, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h135-seal';
+  const [x, z] = S12.champion; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y12stone, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h135-seal';
   if (won) { const T = X.THREE, c = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.12, 20), Mt.y12gold); c.position.set(x, F + 1.48, z); D.add(c); }
 }
 function clear(G) { while (G.children.length) { const c = G.children[0]; G.remove(c); c.traverse && c.traverse((o) => { if (o.geometry && o.geometry !== (SH12.X && SH12.X.props.geo.box)) { try { o.geometry.dispose(); } catch (e) { /* */ } } if (o.material && o.material.map && o.material.map.isCanvasTexture) { try { o.material.map.dispose(); } catch (e) { /* */ } } }); } }
@@ -232,7 +240,7 @@ const lvShown = (M) => Math.max(1, Math.min(3, (M.levelsDone && M.levelsDone('da
 function sync(X, M) {
   if (!SH12.g || !M) return;
   const st = M.st, own = SH12.own;
-  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
+  const key = JSON.stringify([over(X, 'kodesh'), st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
   if (key === SH12.key) return; SH12.key = key;
   const D = SH12.g, Mt = mats12(X); clear(D);
   if (!SH12.W) SH12.W = createWater(X.THREE);
@@ -244,10 +252,10 @@ function sync(X, M) {
   const R = mukhni(X, Mt, D); R.kiyor = kg;
   R.knobs = own.rack ? [] : rack(X, Mt, D);
   R.stations = own.stations ? [] : stations(X, Mt, D, lvShown(M));
-  if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
+  if (!own.basket && HERO_K < 1) { const [bx, bz] = S12.basket, b = wickerBasket(X.THREE, 0.46, 0.42), m = mound(X.THREE, 0.4, 0.14, '#B9B0A0', 2); m.position.y = 0.3; b.add(m); b.position.set(bx, F, bz); b.name = 'h135-basket'; D.add(b); } else if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
   field(X, Mt, D, st);
   basin(X, Mt, D, st);
-  champion(X, Mt, D, !!st.champion);
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
   SH12.refs = R;
   pose();
 }

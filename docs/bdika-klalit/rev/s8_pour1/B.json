@@ -1,0 +1,219 @@
+{
+  "row": "s8:pour1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (הקשה על המפגש, על הקנים, על האבנים, גרירה של המרזב)", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog (הבוט סיים בעכבר, end stars 3) | code:src/game/h131/pour.js:576-586" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (dist 16.78→93.94, חזרה מדויקת) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (turnDeg 28.6) | code:src/game/h109/director.js:338 | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false) | code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "measure:profiles.pc.hud.smallText (תוויות 10.5px בפס העליון, רווח 2px בין כפתורים) | still:pc/25-end-budget.jpg" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[1] (קליק בהכנה, 3.3 שניות בלי תגובה) | code:src/game/h131/pour.js:141-149 (קליק ליד הסימן בלבד, אחרת נבלע בשקט)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess (צולם רק 1600×900; camOf מחשב מרחק לפי יחס המסך, pour.js:77-80)" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true | measure:profiles.phone.controls.probes[pinch-zoom-out].backWayShown" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי קיר שמסתיר ובלי תקיעה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (שלוש לחיצות גלגלת: חצי מסך קיר, העבודה בשוליים התחתונים, ואין כפתור חזרה בעכבר, רק טקסט 'המשחק ממתין')" },
+        { "test_he": "החפץ הפעיל גדול מספיק לזהות את נקודת המגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/18-play-mid.jpg (המקטע כ-55% מהרוחב) | code:src/game/h131/pour.js:562 (הכוהן מוסתר)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h131/pour.js:136-137,146 (מעבר מצלמה רק אחרי שהצעד הסתיים) | measure:profiles.pc.stills[07..17].cam (קבועה בזמן העבודה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה את מה שנבנה בעולם", "result": "fail", "evidence": "code:src/game/h131/pour.js:501-503 (סרט הסיום: עין נמוכה במרחק כ-19 מטר) | still:pc/22-burst-end-4.jpg | still:pc/25-end-budget.jpg (שלושה אנשים מסתירים את המקטע)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h131/pourlv.js:70-79 (הקורה והקנים כגבהים בסימולציה) | code:src/game/h131/sim.js (שדה גבהים)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/18-play-mid.jpg | still:pc/20-burst-end-2.jpg (האבנים יושבות בתערובת)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (דורש בדיקה חיה: תגובת המרזב לגרירה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h131/pour.js:578 (בשלב האבנים כל הקשה בכל מקום מפילה את האבן הבאה למקום קבוע) | measure:edge.cases[rapid-taps].stepCompleted=true | measure:profiles.pc.play.events (quick 'במקום!' ו'מהבור שלך!' על הקשה)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg | code:src/game/h131/pourlv.js:17-19 (BOOK.s08.sections)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h131/world.js:181 (אחרי הסיום המקטע הוא קופסה אחידה, לא היציקה כפי שנעשתה: תיקונים וכתמים לא נשמרים) | still:pc/25-end-budget.jpg (המקטע נראה כלוח כהה שקוף למחצה)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h131/pour3d.js:509-514 (הקדרה, האש, המרזב והמקיש מוסרים) | code:src/game/h131/pour.js:599-603 | still:pc/25-end-budget.jpg (אין קדרה). הקורות והמסגרת נשארות בכוונה עד הסיום: world.js:160-170" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h131/pour.js:600 (keepWork ביציאה), :535 (שמירה כל 4 שניות ביציקה)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry (מפנה ל-edge.reentry, שלא קיים); כניסה חוזרת אחרי סיום לא נבדקה" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/19-burst-end-1.jpg → still:pc/20-burst-end-2.jpg (מסך מושלם ואז העולם)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] | measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול ולא שוברות מצב", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta (score 0, hits +2 לגיטימיים) | measure:exploit.anyGain=false" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | measure:edge.cases[cancel-mid-drag] | code:src/game/h131/pour.js:586-587" },
+        { "test_he": "רענון באמצע לא שובר ולא מכפיל", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play] (חזר להכנה) | code:src/game/index.js:181 (כתובת #pour1 מוחקת את השמירה, לכן הבדיקה לא מייצגת שחקן אמיתי)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.reentry (אין נתון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "סוף היציקה בלי משיכה לאחור: צילום קרוב שבו שלושה אנשים מסתירים את המקטע",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/pour.js:499-503" },
+        { "type": "still", "ref": "pc/22-burst-end-4.jpg" },
+        { "type": "still", "ref": "pc/25-end-budget.jpg" }
+      ],
+      "child_impact_he": "רגע הסיפוק של סוף העבודה הוא גב של שלושה אנשים. הילד לא רואה את המקטע שיצק ולא את המזבח סביבו.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "סרט הסיום: מצלמה גבוהה שמתרחקת ומראה את המקטע ואת כל יסוד המזבח; האנשים בצד ולא בין המצלמה למקטע.",
+      "retest_he": "צילום הסיום: המקטע גלוי כולו, ורואים לפחות את כל מסגרת המזבח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תקלה חזותית בסוף: המקטע נראה כלוח כהה שקוף למחצה, רואים דרכו חמורי עץ, וגוף שקוף משונה ליד רגלי דמות",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/21-burst-end-3.jpg" },
+        { "type": "still", "ref": "pc/25-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h131/world.js:47,181 (החומר אמור להיות אטום ובהיר)" }
+      ],
+      "child_impact_he": "מה שהילד יצק נראה כמו חור או רוח רפאים ולא כמו יסוד מוצק. זה נראה כמו באג.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה מצויר במקום המקטע אחרי act.end (siteSync והסרת G), ולמה החומר נראה שקוף; להסיר את הגוף השקוף ליד הדמות.",
+      "retest_he": "צילום אחרי הסיום ואחרי טעינה: מקטע אטום בצבע התערובת, בלי עצמים שקופים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מה שנשאר בעולם הוא קופסה אחידה ולא היציקה של הילד",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/world.js:181" },
+        { "type": "code", "ref": "src/game/h131/pour.js:11-12 (הכתם והתיקון אמורים להישאר לתמיד)" }
+      ],
+      "child_impact_he": "התיקון, הכתם והאבנים שהפיל נעלמים ברגע שהעבודה נגמרת. אין הבדל בעולם בין יציקה טובה לגרועה (כלל 55).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לשמור את תוצאת היציקה (או לפחות סימני התיקון והכתם) ולצייר אותם במקטע שנשאר.",
+      "retest_he": "יציקה עם תיקון אחד, טעינה מחדש וזום החוצה: התיקון נראה במקומו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב האבנים: הקשה בכל מקום מפילה אבן למקום קבוע ומקבלת מילת שבח",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/pour.js:578" },
+        { "type": "measure", "ref": "edge.cases[rapid-taps].stepCompleted=true" },
+        { "type": "measure", "ref": "profiles.pc.play.events: quick 'במקום!' ו'מהבור שלך!'" }
+      ],
+      "child_impact_he": "ילד בן 13 מבין מהר שאין כאן מה לעשות: לוחצים, והאבן נוחתת לבד. השבח על כלום מוריד מהערך של השבח האמיתי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לילד לבחור איפה להפיל כל אבן (והמקום משפיע על הכיסים ביציקה), או לקצר את השלב לאנימציה בלי מילת שבח.",
+      "retest_he": "הקשות אקראיות בשלב האבנים לא מקדמות ולא מקבלות 'במקום!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: reacted=false לכל הקבוצות" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה חצים, רווח או Esc לא מקבל כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "במנהל: Esc חוזר לעבודה גם מזום חלקי, +/- לזום, חצים להזזת המרזב ורווח להטיה.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לפחות ל-Esc ולחצים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום חלקי בעכבר אין כפתור חזרה, רק טקסט, והתמונה בעיקר קיר",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].backWayShown=null" }
+      ],
+      "child_impact_he": "המשחק עוצר ('המשחק ממתין'), והילד צריך לנחש שגלגלת חזרה פנימה מחזירה אותו.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:554-558",
+      "fix_he": "להציג את '↩ מבט רגיל' גם בעכבר בזום חלקי, ולהרים את המצלמה לאופק ולא אל הקיר.",
+      "retest_he": "שלוש לחיצות גלגלת: כפתור חזרה גלוי, ורואים עולם ואופק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ליד הסימן בהכנה נבלע בשקט",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[1]: אין שינוי מצב 3.3 שניות" },
+        { "type": "code", "ref": "src/game/h131/pour.js:141-149" }
+      ],
+      "child_impact_he": "הילד לוחץ ולא קורה כלום, בלי לדעת שפספס.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "קליק שפספס: תגובה קטנה (היד מצביעה שוב, טבעת על הסימן).",
+      "retest_he": "קליק רחוק מהסימן: תגובה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המרזב זז לפי גרירה יחסית ולא עוקב אחרי הסמן; הפס העליון בגופן 10.5px",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/pour.js:579-585" },
+        { "type": "measure", "ref": "profiles.pc.hud.smallText (gm-db 10.5px, רווח 2px)" }
+      ],
+      "child_impact_he": "במחשב הסמן לא נמצא על המרזב, וזה מרגיש כמו מגע מוגדל ולא כמו עכבר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בעכבר: המרזב הולך אל מיקום הסמן לרוחב, והגלגלת או גרירה אנכית מטה; הגדלת תוויות הפס ל-12px.",
+      "retest_he": "גרירה בעכבר: נקודת הסימון הירוקה מתחת לסמן; smallText ריק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי: 1.82 מיליון משולשים במחשב ו-909 אלף בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1815816, calls=183" },
+        { "type": "measure", "ref": "profiles.phone.load[0].triangles=909446, calls=101" },
+        { "type": "code", "ref": "src/game/h131/pour.js:542,549,551 (הקצאות עצמים בכל פריים)" }
+      ],
+      "child_impact_he": "על טלפון חלש ייתכנו קפיצות. אין הוכחה בלי מכשיר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה בעולם מוסיף את רוב המשולשים בזמן משחקון, ולהוריד את ההקצאות בלולאת הפריים.",
+      "retest_he": "renderer.info בטלפון מתחת ל-500 אלף, ובדיקת FPS במכשיר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בדיקת הרענון לא תקפה, ובשלב האבנים אין שמירה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:181 (#pour1 מוחק את השמירה)" },
+        { "type": "code", "ref": "src/game/h131/pour.js:399 (keepWork רק כשהיציקה מתחילה)" },
+        { "type": "measure", "ref": "edge.cases[reload-mid-play].after.line='קבעו את מפגש הקורות'" }
+      ],
+      "child_impact_he": "רענון באמצע הפלת האבנים מחזיר את האבנים לערימה. מעט עבודה, אבל מעצבן.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור אחרי כל אבן; לבדוק רענון בכתובת בלי hash.",
+      "retest_he": "רענון באמצע האבנים ובאמצע היציקה מכתובת רגילה: ממשיכים מאותו מקום.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המצלמה בזמן העבודה יציבה וגדולה (המקטע כחצי מסך), והגלגלת והכפתור הימני עובדים וחוזרים בדיוק למקום (03, 04).",
+    "worst": "סוף העבודה: צילום קרוב של גבות במקום משיכה לאחור, והמקטע שנשאר נראה כלוח כהה שקוף ולא כמו מה שהילד יצק.",
+    "prototype": "שלב האבנים (הקשה בכל מקום), הקופסה האחידה שנשארת בעולם, ואין מקלדת.",
+    "needs_live": [
+      "תחושת משקל וגרירת המרזב בעכבר",
+      "עזיבת העכבר מחוץ לחלון באמצע גרירה",
+      "שינוי גודל חלון",
+      "רמות 2 ו-3 (לא צולמו: row time budget)",
+      "האם ברמה 1 אפשר לקבל מושלם בלי לכוון",
+      "כניסה חוזרת אחרי סיום ותגמול כפול",
+      "FPS בטלפון עם 909 אלף משולשים",
+      "מקור השקיפות במקטע בסוף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "השליטה בעכבר והמצלמה בזמן העבודה עובדות, כולל זום וחזרה מדויקת. נכשל בסוף: אין משיכה לאחור, והמקטע שנשאר נראה שקוף ואחיד ולא כמו היציקה. שלב האבנים לא דורש מיומנות, אין מקלדת, ורמות 2 ו-3 לא נבדקו."
+}

@@ -7,6 +7,8 @@
  *  · RIGHT: drag from the anchor to another cross — it locks with a click and a double buzz when the pair belongs; the tab (a big pull
  *    tab at the leaf's free edge) pulled 120 dp folds a leaf, which completes by itself.
  *  · the camera over the table at about 55°, the leaf in work about 70 % of the screen (§12.2); the kohen out of the picture. */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa0 ──
+import { makeCrew } from '../h146/slice2.js';   // ── prusa0 ── stage 0 inside the living world: יואב and a crew beside the child (?slice1=0: as 140) ── /prusa0 ──
 import { BOOK } from '../world/grid.js';
 import { makeGram, leafCoords, GRAM } from './m-gram.js';
 import { act3d } from '../h139/act3d.js';
@@ -140,7 +142,7 @@ export const GRAM_ACT = {
       if (!C) return { eye: [0, 0, 0], aim: [0, 0, 1] };
       const k = !M ? 0 : M.phase === 'view' || (M.lv === 3 && M.foldsDone >= 2) ? 2 : (M.leaf === 'elev' && M.phase !== 'fold') || (M.lv === 2 && M.phase === 'fold') ? 1 : M.lv === 3 && M.foldsDone === 1 ? 1 : M.lv === 1 && M.foldsDone === 1 ? 0.5 : 0;
       const cz = C.z - LH * k + (M && M.phase === 'fold' && M.lv === 1 ? -LH * 0.25 : 0), asp = Math.max(1.3, (A.W || innerWidth) / (A.H || innerHeight)), s = Math.max(1, 2.1 / asp);
-      const dr = M && M.phase === 'draw' ? 0.8 : 1, az = M && M.phase === 'draw' ? cz + 0.7 : cz - 0.6;   // (drawing: closer, on the leaf's lower half where the crosses are)
+      const dr = (M && M.phase === 'draw' ? 0.8 : 1) * (slice1On() ? 1.3 : 1),   /* (prusa0: a step back, so the crew round the table is in the picture) */ az = M && M.phase === 'draw' ? cz + 0.7 : cz - 0.6;   // (drawing: closer, on the leaf's lower half where the crosses are)
       return { eye: [C.x, C.y + 10.5 * s * dr, az + 8.2 * s * dr], aim: [C.x, C.y, az] };
     }
     // ── the drawing of the leaves (papyrus, crosses, lines, creases) ──
@@ -195,6 +197,22 @@ export const GRAM_ACT = {
       A.box(LW * 0.5, 0.9, LH * 0.25, gold, C.x, 0.45, cz - LH * 0.05, S.rises);
       S.rises.position.y = C.y + 0.08; S.rises.scale.y = 0.001;
     }
+    // ── prusa0 ── (ירון 22.12: stage 0 the same way as stages 1–2) the crew, wrapped around the act's own frame/dispose
+    let CW = null;
+    { const f0 = def.frame, d0 = def.dispose;
+      def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!CW && slice1On() && M) { CW = makeCrew(A, X); crewMake(A); } if (CW) { crewFrame(dt, A); if (M && M.done && !CW.fin) { CW.fin = 1; CW.cheer(); CW.say('end', END, 3200); } CW.frame(dt); } } catch (e) { /* */ } return r; };
+      def.dispose = function (...a) { try { CW && CW.dispose(); } catch (e) { /* */ } return d0 ? d0.apply(this, a) : undefined; }; }
+    const g0 = (A, x, z) => ({ x, y: A.ground(x, z), z });
+    const every = (k, act, secs) => { const F = CW.men[k]; if (!F) return; F.__t = (F.__t || 0) + 1 / 60; if (F.__t > secs) { F.__t = 0; try { F.play(act, { restart: true, once: true }); } catch (e) { /* */ } } };
+    const END = 'זאת התוכנית. לפיה הבונים יידעו איפה כל קיר עומד';
+    function crewMake() { CW.man('yoav', 'banai-chason'); CW.man('h', 'uman-bniya', 'idle', '30-anach-v4');
+      CW.say('start', 'זאת התוכנית של הבית. מתחילים מהרגל, ואז מקפלים: חזית ומבט', 4200); }
+    function crewFrame(dt, A) {
+      const g = C.y - 2.8;
+      CW.put('yoav', { x: C.x - 5.2, y: g, z: C.z - 1.2 }, C); CW.put('h', { x: C.x + 4.8, y: g, z: C.z - 2.4 }, C);
+      every('h', 'pickup', 4.5);
+    }
+    // ── /prusa0 ──
     return act3d(m, X, def);
   },
 };

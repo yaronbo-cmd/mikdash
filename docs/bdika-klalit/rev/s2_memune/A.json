@@ -1,0 +1,106 @@
+{
+  "row": "s2:memune", "reviewer": "A", "itemType": "skill",
+  "scores": {
+    "4": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:82 (בשלב התיקון: חצי שמאל = זווית, חצי ימין = מכה; פקדים מצוירים בפינות) | still:phone/07-play-mid.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:82 (חצי מסך שלם); act-events.js:212 (רדיוס 80px סביב הגבנון) | still:phone/07-play-mid.jpg (כפתור הפטיש ברדיוס 46)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h146/act-events.js:211-216 (אין חפץ נגרר: הקשה ומכה בלבד)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:82-90 + src/game/h139/act3d.js:107-116 (בצביטה האצבע הימנית מקבלת 'hit' ובשחרור נותנת מכה; צביטה של יותר מ-0.35 שנ' = מכה עמוקה = שריטה) | measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71 (פקדים בפינות התחתונות) | still:phone/07-play-mid.jpg" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/06-play-early.jpg (הגבנון בגובה ~200 מתוך 360, מתחת לפס ההוראה)" },
+        { "test_he": "אין מחוות מתנגשות", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (הגבנון בדיוק על קו האמצע: הקשה עליו נופלת חצי מהפעמים לצד הזווית) | code:src/game/h146/act-zizim.js:82" }
+      ] },
+    "7": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h146/act-events.js:210 (10 מילים), :225 (6 מילים), :228 (7 מילים) | still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h146/act-events.js:235-239 (אין A.hand ואין X.hand; רק טבעת מהבהבת על הגבנון) | still:phone/06-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:228 (אין הדגמה של 'מכה עדינה' מול 'החזקה עמוקה'; רק טקסט 12px) | code:src/game/h146/act-zizim.js:140" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h146/act-events.js:219-221 (כ-3.4 שנ' של המתנה בלי פעולה) + act-zizim.js:83 + act-events.js:168 (מחוון הזווית מתחיל כבר ב-30°, שטוח: אין סיבה להזיז אותו, אבל הוא נראה כמו צעד חובה) | still:phone/05-play-memune-s1.jpg (אין ממונה בתמונה)" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "na", "evidence": "code:src/game/h146/act-events.js (אין רמז חוזר)" }
+      ] },
+    "9": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h146/act-events.js:174 (שריטה = מילה צפה 'שריטה', צליל ורעידה; אין סימן על האבן) + src/game/h139/act3d.js:90-92" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h146/act-events.js:174,228 (לא נאמר אם המכה הייתה עמוקה מדי או תלולה מדי; ההוראה לא משתנה). הקשה שגויה בשלב החיפוש: רק צליל 'ui' (:212)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h146/act-events.js:172-177 (אין נעילה; המכה הבאה נספרת)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h146/act-events.js:226 (אחרי 7 שנ' המשחק ממשיך לבד; אין כישלון מהמתנה)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h139/act3d.js:90 (light = מילה בלי הורדת נקודות); act-events.js:233 (2 כוכבים במקום 3)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; still:phone/12-edge-release-mid-drag.jpg (המשחקון הסתיים)" }
+      ] },
+    "13": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "fail", "evidence": "still:phone/02-ready.jpg ('קטע1' בלי רווח: שבירת כיווניות בכותרת) | code:src/game/h146/act-events.js:238" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה חיונית 16px", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:131,135,140 ('מכה עדינה', '30°', 'הקשה עדינה · החזקה עמוקה' ב-12px: הוראה חיונית) | measure:profiles.phone.hud.smallEssentialText (סרגל עליון 10.5px)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:136 + src/game/h139/act3d.js:70 (התווית 'זווית האזמל' ב-H+4: מחוץ למסך) | still:phone/07-play-mid.jpg (התווית חתוכה בתחתית)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/06-play-early.jpg (פס כהה וטקסט בהיר; טקסט הקנבס עם קו מתאר)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h146/act-zizim.js:130 (המניפה מסומנת גם במילה 'שטוח/תלול')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h146/act-events.js:237 (הטבעת פועמת ב-sin(7t), כ-1.1 הרץ)" }
+      ] },
+    "15": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h146/act-events.js:210,233 (טון ענייני, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:199-207 (נבנה רק סרגל; אין אנך בכלל, אף שההוראה אומרת 'סרגל ואנך') | still:phone/02-ready.jpg, phone/06-play-early.jpg, phone/07-play-mid.jpg (הממונה לא נראה; 'גבנון' הוא ריבוע אפור קטן)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h146/act-events.js (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/16-exploit-after.jpg ('אחר כך' זמין, בלי לחץ)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הטעות לא מוסברת: 'שריטה' בלי לומר אם המכה עמוקה מדי או תלולה מדי, וההבדל בין הקשה להחזקה כתוב רק ב-12px", "dim": 9, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:174" }, { "type": "code", "ref": "src/game/h139/act3d.js:90-92" }, { "type": "code", "ref": "src/game/h146/act-zizim.js:88,140" }, { "type": "still", "ref": "phone/07-play-mid.jpg" } ],
+      "child_impact_he": "ילד בן 9 מקיש קצת לאט (0.35 שנ'), רואה 'שריטה' ורעידה, ולא יודע מה עשה לא נכון. הוא מקיש שוב באותה דרך.", "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:85-93", "fix_he": "במילת הטעות לכתוב את הסיבה ('עמוק מדי: הקשה קצרה', 'תלול מדי: הורידו זווית'), להשאיר סימן שריטה על האבן, ולהראות פעם אחת יד שמקישה קצר.", "retest_he": "מכה עמוקה ומכה תלולה בטלפון: בכל אחת מופיעה סיבה שונה וסימן על האבן.", "needs_live": false },
+    { "title_he": "אין יד־רמז ואין הדגמה; ההוראה הראשונה 10 מילים", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:210,225,228" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/07-play-mid.jpg" } ],
+      "child_impact_he": "בעשר השניות הראשונות הילד קורא משפט ארוך, לא רואה את מי שמדברים עליו, ואין לו מה לעשות. אחר כך שלוש הוראות שונות מתחלפות.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149 (A.hand קיים ולא נקרא)", "fix_he": "שורה של עד 5 מילים לכל שלב ('הקישו על הבליטה', 'שתי הקשות קצרות') ויד שמקישה על הגבנון ואחר כך על הפטיש.", "retest_he": "צילום טלפון בכל שלב: שורה עד 5 מילים ויד שנעלמת אחרי הקשה נכונה.", "needs_live": false },
+    { "title_he": "הממונה שההוראה מדברת עליו לא נראה באף צילום, ואין אנך בכלל", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-memune-s1.jpg" }, { "type": "still", "ref": "phone/06-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-early.jpg" }, { "type": "code", "ref": "src/game/h146/act-events.js:198-207" } ],
+      "child_impact_he": "כתוב 'ממונה הבנייה בא עם סרגל ואנך', אבל רואים רק שולחן ריק וסרגל שמופיע מעצמו. 'העולם מגיב' נראה כמו קרש שמתנדנד.", "systemic": false, "layer": "assets",
+      "shared_code": null, "fix_he": "דמות אמיתית מהסט החדש עומדת על המגדל ומחזיקה את הסרגל ואת האנך בפריים, ומהנהנת בסוף.", "retest_he": "צילום טלפון בשלב הבדיקה: הממונה, הסרגל והאנך בפריים.", "needs_live": false },
+    { "title_he": "חלוקת המסך לחצאים: הגבנון יושב על קו האמצע, והקשה עליו הולכת לפעמים לזווית", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-zizim.js:82-83" }, { "type": "still", "ref": "phone/07-play-mid.jpg" } ],
+      "child_impact_he": "לפני רגע אמרו לו 'הקישו שם' על הגבנון. הוא מקיש שוב על הגבנון, ואם נגע קצת שמאלה לא קורה כלום או שהזווית זזה בשקט לתלולה.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h146/act-zizim.js:82", "fix_he": "הקשה על האבן עצמה = מכה; הזווית רק מגרירה על המחוון השמאלי.", "retest_he": "10 הקשות על הגבנון משני צדי קו האמצע: כולן מכות.", "needs_live": true },
+    { "title_he": "צביטה (ניסיון לזום) נותנת מכה, ואם היא ארוכה גם שריטה", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:107-116" }, { "type": "code", "ref": "src/game/h146/act-zizim.js:85-90" }, { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" } ],
+      "child_impact_he": "ילד שמנסה להתרחק בשתי אצבעות לא מקבל זום, ובמקום זה האבן נשרטת.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107", "fix_he": "כשיש שתי אצבעות: לבטל את המכה ולהעביר את הצביטה לבמאי (מבט על).", "retest_he": "צביטה בשלב התיקון: אין מכה, המצלמה מתרחקת.", "needs_live": false },
+    { "title_he": "אין זום החוצה בצביטה בתוך המשחקון", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" }, { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" } ],
+      "child_impact_he": "בטלפון אי אפשר לראות את החומה כולה ואת העולם תוך כדי.", "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:154 (קנבס h109-ui שחוסם את onPtr של הבמאי, director.js:413)", "fix_he": "להעביר צביטות ממשטח המשחקון לבמאי.", "retest_he": "צביטה בטלפון: מבט על ו'חזרה לעבודה'.", "needs_live": false },
+    { "title_he": "קנבס המשחקון מכסה את כל ה-HUD, כולל כפתור התפריט", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.controls[תפריט].coveredBy=canvas.h109-ui.h139-act" } ],
+      "child_impact_he": "ילד שרוצה לצאת או לפתוח תפריט באמצע לוחץ ולא קורה כלום.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155", "fix_he": "להעלות את ה-HUD מעל קנבס המשחקון או לא לתפוס מגע באזור ה-HUD.", "retest_he": "הקשה על התפריט באמצע המשחקון פותחת אותו.", "needs_live": false },
+    { "title_he": "מחוון הזווית הוא מלכודת: הוא מתחיל נכון, והדרך היחידה להשתמש בו היא לטעות", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:165,168" }, { "type": "still", "ref": "phone/07-play-mid.jpg" } ],
+      "child_impact_he": "הילד רואה מחוון גדול ובטוח שצריך להזיז אותו. אם יזיז, האזמל נעשה תלול והאבן נשרטת.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "להתחיל בזווית תלולה ולבקש להשכיב אותה, או להסתיר את המחוון ברמה 1.", "retest_he": "קוד: זווית התחלה שונה מהנדרשת, או מחוון מוסתר.", "needs_live": false },
+    { "title_he": "הקשה במקום הלא נכון בשלב החיפוש: רק צליל, בלי סימן", "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:212" } ],
+      "child_impact_he": "הילד לא יודע אם ההקשה נקלטה או שפספס.", "systemic": false, "layer": "feedback",
+      "shared_code": null, "fix_he": "גל קטן במקום ההקשה וחץ קצר לכיוון הגבנון.", "retest_he": "הקשה רחוקה: נראה סימן.", "needs_live": false },
+    { "title_he": "תוויות 12-13px והתווית 'זווית האזמל' נחתכת בתחתית המסך", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-zizim.js:131,136,140" }, { "type": "code", "ref": "src/game/h139/act3d.js:70" }, { "type": "still", "ref": "phone/07-play-mid.jpg" } ],
+      "child_impact_he": "ההוראה החשובה ביותר ('הקשה עדינה · החזקה עמוקה') קטנה מדי לקריאה בטלפון, ושם המחוון לא נראה.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h146/act-zizim.js:120-143 (bossKit, משותף לזיזים ולאבן הסגירה)", "fix_he": "הוראה חיונית 16px, ולמקם את התוויות בתוך המסך (מעל הפקד).", "retest_he": "צילום 800x360 ו-640x360: כל תווית שלמה ו-16px.", "needs_live": false },
+    { "title_he": "'קטע1' בלי רווח בכותרת", "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/h146/act-events.js:238" } ],
+      "child_impact_he": "פגם קטן שנראה לא גמור.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:121", "fix_he": "לעטוף מספרים בסימן כיווניות או לכתוב 'קטע ראשון'.", "retest_he": "צילום הכותרת.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "טבעת פועמת על הגבנון מראה בדיוק איפה להקיש, ויעד ההקשה נדיב (80px).",
+    "worst": "רגע הטעות: 'שריטה' בלי סיבה, והבדל הקשה/החזקה כתוב רק ב-12px. בנוסף, חצי מהמסך הוא זווית ולא מכה.",
+    "prototype": "הממונה לא נראה (בקוד: קופסה וכדור), אין אנך, מגדל שנראה כמו שולחן, ופקדי פינה מצוירים על קנבס.",
+    "needs_live": ["האם ילד בן 9 מקיש קצר מ-0.35 שנ' באופן טבעי", "נוחות האגודל בפקדי הפינות", "האם הילד מבין מה זה גבנון ולמה הסרגל מתנדנד", "עוצמת הצליל והרטט בטעות", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "הממונה בודק 'עם סרגל ואנך' ומשטח גבנון בשתי מכות: אין מקור בהערת הקוד, ואין סימון 'המחשה'.", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "משחקון קצר: מקישים על הגבנון ואחר כך שתי מכות עדינות. בטלפון יעד המגע נדיב, אבל אין יד־רמז, ההוראות ארוכות, הממונה לא נראה, והטעות ('שריטה') לא מסבירה מה קרה. המסך מחולק לחצאים, והצביטה נותנת מכה במקום זום."
+}

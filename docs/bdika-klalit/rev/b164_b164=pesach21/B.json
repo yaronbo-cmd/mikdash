@@ -1,0 +1,220 @@
+{
+  "row": "b164:b164=pesach21",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק שמאלי על החפץ ועל ההחלטה)", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:259-265 (claim: קליק על עיגול החפץ = look, על כפתור = judge)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בשלב ההליכה לתחנה); בתוך המשחקון רק לפי קוד: code:src/game/h109/director.js:390 — לא נמדד" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h109/director.js:348+458 (hudEl מדלג על .h109-ui) + code:src/game/h139/act3d.js:154 (שכבת המשחקון היא h109-ui) — בתוך המשחקון הכפתור הימני רק חוסם תפריט ולא מסתכל" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false, moved=0); code:src/game/h164/act-shana.js:250-305 אין שום מקש להחלטה או לעדשה" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg — שני כפתורי אגודל עגולים בפינות התחתונות במסך 1600×900, דמויות אימוג'י; code:src/game/h139/act3d.js:70-71" },
+        { "test_he": "גרירה לא מתנתקת / קליקים לא אובדים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:262-263 — אין נעילה בין נוסע לנוסע: קליק כפול על 'היכנס' שופט מיד את הנוסע הבא (קליק לא מכוון נספר)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors='phone640 skipped: row time budget'" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (הליכה); צביטה בתוך המשחקון חסומה: code:src/game/h109/director.js:416 (!hudEl) + code:src/game/h139/act3d.js:154; גלגלת בתוך המשחקון קיימת בקוד בלבד director.js:390" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes — כל הבדיקות רצו לפני תחילת המשחקון (st.act=null), אין מדידה בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg — 'החפץ' הוא אייקון 📜 בעיגול של 80px (5% מהרוחב), מצויר על שכבה דו־ממדית ולא בעולם; code:src/game/h164/act-shana.js:278" },
+        { "test_he": "הכוהן לא מוסתר", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/09-end-budget.jpg — אימוג'י 🧔 בגודל 80px מצויר בדיוק על ראש הכוהן; code:src/game/h164/act-shana.js:277 (A.W/2-30, A.H/2+44)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:253 cam קבוע (S8.pesach2.cam), המעבר היחיד באירוע kat אחרי הפסיקה האחרונה (:291)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/act-shana.js:291 (shot חדש ל'כת') — אין צילום סוף: measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה / אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h164/act-shana.js:259-268 — אין פיזיקה, רק הקשות על אייקונים" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:226 gateOf קבוע + :230-231 (n לא בשימוש) — אותו סדר נוסעים ואותן תשובות בכל ביקור; code:src/game/h164/m-shana.js:236-239 — אפשר לשפוט בלי להקיש על החפץ (look לא נדרש); טעות לא מקדמת, אז ניחוש עד שנכון" },
+        { "test_he": "שלב הסיום דורש מיומנות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:265 + m-shana.js:259 — 3 הקשות בכל מקום בחצי הימני של המסך מסיימות" },
+        { "test_he": "הניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:241 (0 טעויות=40, 1=20, יותר=10); לחיצה עיוורת על 'היכנס' נותנת 20/40 = 2 כוכבים" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2540 (pesach2.gate מספר הכתובות); still:pc/07-play-early.jpg — העזרה, המדרגות והשער בעולם" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:260 (out: admitted, far) — חיפוש בקוד לא מצא שום צרכן של התוצאה: 'האיש מן הדרך הרחוקה' לא נשאר בעזרה אחרי המשחקון" },
+        { "test_he": "הכלים והדמויות של המשחקון יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:181-184 (A.G והכוהן שבו מוסרים) + code:src/game/h157/kit157.js quiet(false) מחזיר את הקהל; אין פיגומים במשחקון. אין צילום סוף לאישור" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:293 snapAt=['houses','kat'] — ברמה 1 אין שמירה בשלב השער; רענון באמצע מחזיר את כל הנוסעים" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:262-263 + m-shana.js:236-243 — אין נעילה ואין אנימציית מעבר: קליק כפול שופט נוסע שעוד לא ראו; בנוסע האחרון הקליק השני כבר נספר כמעבר בזיך (:265)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים ניקוד כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; snapshot/restore קיים: code:src/game/h160/m-common.js:10-11" },
+        { "test_he": "המשחקון מגיע לסוף", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, drivenBy='none' (הרובוט לא שיחק — לא ממצא של המשחק)" }
+      ]
+    },
+    "static_load": {
+      "score": null,
+      "na_reason_he": "אינדיקציה בלבד: מחשב 633 קריאות ציור ו-2.1 מיליון משולשים באמצע המשחק; טלפון 345 קריאות ו-1.15 מיליון משולשים — מעל התקציב (300 / 500 אלף). דורש מכשיר אמיתי.",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ו-500 אלף משולשים", "result": "fail", "evidence": "measure:profiles.phone.load[1]={calls:345,triangles:1148244}; measure:profiles.pc.load[1]={calls:633,triangles:2118572}" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנוסע, החפץ, התור והבתים הם אימוג'י מצוירים על שכבה שטוחה, לא דמויות ועצמים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:277-280 (🧔 80px, THING 📜💧🪢, תור 🧍)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:286-292 (שלב הבתים והכת: 🧑🍖🍞🤫 בלבד)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד רואה פרצוף אימוג'י ענק מודבק על הכוהן וסמלים קטנים במקום אדם עם כבש ומטען. זה נראה כמו אבטיפוס, לא משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:117 (A.text משמש לציור 'עצמים')",
+      "fix_he": "נוסעים כדמויות Meshy (createDmut) בתור אמיתי בשער, עם החפץ על גופם כדגם תלת־ממדי; העדשה מתקרבת לחפץ בעולם.",
+      "retest_he": "צילום פתיחה: אין אימוג'י במרכז המסך; הנוסע הוא דמות שלמה בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אימוג'י הנוסע מכסה את ראש הכוהן",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:277" }
+      ],
+      "child_impact_he": "הכוהן של הילד נראה עם פרצוף מצויר עליו; לא ברור מי הכוהן ומי הנוסע. שובר את כלל 12.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "למקם את הנוסע בעולם מול הכוהן, או להזיז את הכוהן לשליש השמאלי לפי כלל 13.",
+      "retest_he": "בכל צילום של שלב השער הכוהן שלם וגלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון אין צביטה לזום ואין מבט בכפתור ימני (השכבה השקופה בולעת)",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (className 'h109-ui h139-act' על כל המסך)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 hudEl + :416 + :458" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "בטלפון ילד לא יכול לצבוט כדי לראות את העולם בזמן המשחקון; במחשב גרירה בכפתור ימני לא עושה כלום. רק הגלגלת עובדת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לא לסמן את שכבת act3d כ-HUD בבדיקת hudEl, או להעביר אליה צביטה וכפתור ימני שלא נתפסו ב-claim.",
+      "retest_he": "בתוך המשחקון: צביטה בטלפון וגרירה ימנית במחשב מזיזות מצלמה, וחזרה לעבודה בלי לאבד את הנוסע הנוכחי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה לתחנה במחשב גלגלת, כפתור ימני, חצים ו-WASD לא עושים כלום",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys[*].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מגלגל, גורר ולוחץ מקשים, והמסך קפוא. מרגיש שבור.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js (אין wheel; ראו shared.md סעיף 2)",
+      "fix_he": "גלגלת לזום ומקשי חצים/WASD להליכה במצב הליכה של twin.js בכל המחשבים.",
+      "retest_he": "בדיקת השליטה ברובוט: zoomOutWorks=true ו-keys.reacted=true לפני תחילת המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בתוך המשחקון ואין ממשק מחשב: כפתורי אגודל בפינות",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:281 (bigBtn בפינות A.left/A.right)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:70-71" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "במחשב צריך לגרור את העכבר מפינה לפינה בכל החלטה; אין חץ ימין/שמאל או רווח. מרגיש כמו אפליקציה מוגדלת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:70",
+      "fix_he": "מקשים קבועים לכל תחנות act3d: ← / → להחלטות, רווח לעדשה; כפתורים קרובים לנוסע במחשב.",
+      "retest_he": "משחקון שלם במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לעבור בלי לקרוא את החפץ: סדר קבוע בכל ביקור, ניחוש עד הצלחה, וסיום בשלוש הקשות",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:226 gateOf קבוע; :230 n לא בשימוש" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:236-239 (טעות לא מקדמת, look לא נדרש)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:265 (kat: כל הקשה בחצי ימין)" }
+      ],
+      "child_impact_he": "בביקור השני ילד זוכר 'נכנס, לא, נכנס' ולוחץ בלי להסתכל. המיומנות (להצליב סיפור וחפץ) נעלמת.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/m-shana.js:226",
+      "fix_he": "לגוון את התור לפי מספר הביקור (n) מתוך מאגר; לחייב הקשה על החפץ לפני שההחלטה נפתחת; בשלב הכת מחווה אמיתית (גרירה מיד ליד).",
+      "retest_he": "שני ביקורים ברצף: סדר הנוסעים שונה; החלטה בלי עדשה לא מתקבלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק כפול שופט את הנוסע הבא בלי שראו אותו",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:262-263" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:242" }
+      ],
+      "child_impact_he": "ילד שלוחץ פעמיים מהר מקבל טעות על נוסע שלא הספיק לראות, ומאבד את הציון המושלם.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:43",
+      "fix_he": "נעילה קצרה (כ-400 מ״ש) ואנימציית כניסה של הנוסע הבא לפני שההחלטה פתוחה.",
+      "retest_he": "שתי הקשות ב-100 מ״ש על 'היכנס': רק הנוסע הראשון נשפט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 רענון באמצע השער מאבד את כל ההתקדמות",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-shana.js:293 snapAt=['houses','kat']" } ],
+      "child_impact_he": "יציאה אחרי שני נוסעים מחזירה להתחלה. קצר, אז הנזק קטן.",
+      "systemic": false, "layer": "save", "shared_code": "src/game/h160/kit160.js:51",
+      "fix_he": "לשמור snapshot גם על admit/back.",
+      "retest_he": "רענון אחרי נוסע שני: חוזרים לנוסע השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה לא נשארת בעולם: האיש מן הדרך הרחוקה לא נראה בעזרה אחרי המשחקון",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-shana.js:260 (out.far) — אין צרכן בקוד h164/h162" } ],
+      "child_impact_he": "הילד הכניס אנשים לפסח שני, וכשהוא יוצא העזרה כמו קודם. אין תגמול שנשאר.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/h162/world162.js",
+      "fix_he": "להעמיד את הנוסעים שנכנסו (עם הכבש) בעזרה עד סוף היום, דרך world162.",
+      "retest_he": "יציאה מהמשחקון וזום החוצה: הנוסעים בעזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס ציור גבוה: 633 קריאות ו-2.1 מיליון משולשים במחשב, 1.15 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[1].calls=633, triangles=2118572; profiles.phone.load[1].triangles=1148244" } ],
+      "child_impact_he": "בטלפון זול זה עלול לגמגם. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר; LOD לעולם בזמן משחקון.",
+      "retest_he": "FPS באנדרואיד אמיתי בזמן המשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "ההחלטה עצמה (להצליב סיפור עם חפץ, בסגנון Papers, Please) היא רעיון טוב, והניקוד מעניש ניחוש עיוור (20 מתוך 40).",
+    "worst": "המשחקון כולו הוא אימוג'י על שכבה שטוחה מעל עולם תלת־ממדי, והאימוג'י של הנוסע מכסה את פני הכוהן.",
+    "prototype": "הנוסעים, החפצים, התור, שני הבתים והכת — כולם סמלים; כפתורי אגודל בפינות במחשב; סיום בשלוש הקשות.",
+    "needs_live": [
+      "המשחקון לא שוחק עד הסוף ברובוט (drivenBy=none): צריך משחק מלא ברמות 1–3 עם צילום סוף ומסך מושלם",
+      "גלגלת בתוך המשחקון: האם המצלמה יוצאת וחוזרת בלי לאבד את הנוסע",
+      "מעבר המצלמה בשלב הכת: קפיצה או תנועה רציפה",
+      "רענון באמצע וכניסה חוזרת: תגמול כפול",
+      "FPS בטלפון אמיתי",
+      "חלון 640×360 לא נבדק"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת החלטה בשער: ההצלבה בין סיפור לחפץ טובה, אבל הכול אימוג'י מעל העולם, ואימוג'י הנוסע מכסה את הכוהן. במחשב אין מקלדת ואין מבט בכפתור ימני, בתוך המשחקון אין צביטה, ואפשר לעבור על ידי זיכרון סדר קבוע. לא מאושר."
+}

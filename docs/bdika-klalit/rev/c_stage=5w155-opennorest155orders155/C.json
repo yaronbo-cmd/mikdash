@@ -1,0 +1,218 @@
+{
+  "row": "c:stage=5w155-opennorest155orders155",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (ספק מהיר ויקר מול איטי וזול, מכירת אבן עודפת)", "result": "pass", "evidence": "code:src/game/nihul155/model.js:39 | code:src/game/nihul155/model.js:52 | code:src/game/nihul155/index.js:263" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (ב-800×360 רואים רק קופה, מלאי ותחזית; כפתורי הספרייה, המפה והרפסודה מתחת לקו הגלילה) | code:src/game/nihul155/index.js:186 (הספרייה נפתחת בנגיעה בכותרת, רמז נסתר)" },
+        { "test_he": "יש במה להשתפר וההחלטה משנה", "result": "fail", "evidence": "code:src/game/nihul155/model.js:32 (רפסודה ביד חינם ובלי הגבלה נותנת 2–4 קורות) | code:src/game/nihul155/model.js:26 (קופה 8: אפשר רק חוזה אחד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/nihul155/index.js:275 (אחרי חתימה חוזרים למגילה לבד)" },
+        { "test_he": "אין זמן מת או חזרות מיותרות", "result": "unknown", "evidence": "guess: המתנה בשעון אמיתי (10/30 דקות) מכוונת; אחרי חוזה אחד הקופה ריקה והמסך נשאר לקריאה בלבד" },
+        { "test_he": "האם ילד ירצה לחזור", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט מיד", "result": "pass", "evidence": "code:src/game/nihul155/index.js:269 (לחיצה על החותם: טבעת מתחילה, צליל, רטט מיד) — לא נמדד בצילום" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:270 (החזקה 1.1 שנ' היא המכניקה עצמה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:272-274 (אנימציית חותמת, צליל, רטט 60, זיקוקים, הודעה)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "na", "evidence": "code: אין דירוג איכות במסך ניהול" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code: אין מסך מלא במסך הזה" },
+        { "test_he": "כל פעולה מסבירה מה קרה (גם עזיבה מוקדמת של החותם)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:277 (עזיבה מוקדמת: הטבעת נעלמת בשקט, בלי 'החזק עוד')" },
+        { "test_he": "רגע החתימה נראה בראיות", "result": "unknown", "evidence": "measure:profiles.pc.play.screen.decision={none:'no button to press but close'} — הרובוט לא פתח ספרייה, מכתב או מפה" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה אמין", "result": "fail", "evidence": "code:src/game/nihul155/index.js:66 (החותם: עיגול CSS עם המילה 'חתום', אחרי חתימה '✓'); code:src/game/nihul155/index.js:286-306 (מפה: משולשים, מלבן כרפסודה, אימוג'י 🚶🪵)" },
+        { "test_he": "חומרים נבדלים (עץ, שעווה, קלף)", "result": "fail", "evidence": "still:pc/09-screen-open.jpg (כל הסמלים אימוג'י: 🏺🌲⏳📋; אין קורת ארז מצוירת)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/nihul155/model.js:37 (ico אימוג'י לכל ספק) | still:phone/02-ready.jpg (סמלי המעגן אימוג'י)" },
+        { "test_he": "קריא ומזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (החלון מכסה כ-55% מהמסך והפעולות מחוץ לתצוגה)" },
+        { "test_he": "שפה חזותית אחידה (קלף, גופן תקופתי)", "result": "pass", "evidence": "still:pc/09-screen-open.jpg | code:src/game/nihul155/index.js:63 (מכתב בגופן Frank Ruhl על רקע קלף)" },
+        { "test_he": "דמויות מהסט החדש עובדות ליד החפץ", "result": "unknown", "evidence": "code:src/game/nihul155/index.js:409 (סבלים נושאי קורות דרך actors המשותף) — לא צולם" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות: אין משימה שחוזרת בקושי עולה. הספקים החדשים (סיד, חבל) נפתחים בגל אחר. רמות הרפסודה שייכות למשחקון 'רפסודות הארזים'.",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "code:src/game/nihul155/model.js:36-61 (שני ספקים קבועים, שניים נעולים)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:269 snd('tap')" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:272,263,340,420 (אותו 'coin' לחתימה, למכירה, לרפסודה ולהגעת משלוח) למרות שבערכה יש 'seal','stamp','arrive','sail' (src/game/audio.js:56-59)" },
+        { "test_he": "צליל למושלם", "result": "na", "evidence": "code: אין דירוג" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/nihul155/index.js:143,263,271 snd('creak') — חריקת חבל על גלגלת (src/game/audio.js:204) משמשת כצליל 'אי אפשר'" },
+        { "test_he": "צליל לסיום (הגעת משלוח)", "result": "pass", "evidence": "code:src/game/nihul155/index.js:420 (צליל + רטט + סבלים)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:417-420 (תור: משלוח אחד בכל שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:609-615" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור", "result": "pass", "evidence": "code:src/game/nihul155/index.js:415-421 (משלוח בשעון אמיתי, סבלים מביאים קורות אל הכהן, גם אם המשחק היה סגור)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "still:pc/09-screen-open.jpg (תחזית: צריך 21, יש 4, חסר 17)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/nihul155/model.js:39,52 (אותם שני חוזים בכל ביקור, אין מוניטין ספק, אין אירוע, אין שיא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הרפסודה ביד, חינם ובלי הגבלה, מרוקנת את ההחלטה על החוזה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/model.js:32 (raftYield: 2–4 קורות לכל משחקון, חינם)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:188 (כפתור 'להשיט רפסודה בידיים · חינם' תמיד במגילה)" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:39,52 (חוזה: 4 קורות ב-6 או 8 קורות ב-8, ואז 10–30 דקות המתנה)" }
+      ],
+      "child_impact_he": "ילד שחסר לו ארז לוחץ על הרפסודה החינמית ומקבל קורות מיד. החוזה עולה כסף ומחכים לו, אז אין סיבה אמיתית לחשוב. 'מהר ויקר או לאט וזול' הופך לקישוט.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לחוזה ערך שהרפסודה לא נותנת: למשל רפסודה ביד אחת ליום או מוגבלת לקורות קצרות, וחוזה מביא קורות ארוכות לגזוזטרא; או ביקוש גדול (תקרת ההיכל) שאי אפשר לכסות בידיים בזמן סביר.",
+      "retest_he": "סימולציה של שלבים 5–14: בכמה מקרים חוזה עדיף על רפסודה ביד? צריך שלפחות פעם אחת ההחלטה תשנה את הקצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפתיחה יש החלטה אחת בלבד, והשוואת 'שתי קטנות' לא זמינה",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/model.js:26 (START_FUND = 8)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:197-199 (כרטיס 'מה כדאי' משווה 2 קטנות ב-12 מול גדולה ב-8)" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:28 (רק 2 מעות לכל עבודה חדשה)" }
+      ],
+      "child_impact_he": "הילד חותם חוזה אחד והקופה ריקה. עד שיגמור 3–4 עבודות, המגילה היא מסך קריאה בלבד.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "קופה פותחת שמאפשרת את שתי הדרכים (12), או הצעה שלישית זולה, כך שההשוואה תהיה בחירה אמיתית כבר בפתיחה.",
+      "retest_he": "בפתיחה: האם שתי האפשרויות בכרטיס 'מה כדאי' ניתנות לחתימה?",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההחלטה היחידה במסך מוסתרת: בטלפון מתחת לקו הגלילה, ובכותרת שצריך לנחש שנוגעים בה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg (רואים קופה, מלאי ותחזית; בלי כפתור ספרייה, מפה או רפסודה)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:186-188 (הכפתורים אחרי התחזית; הכותרת היא קישור)" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.decision={none:'no button to press but close'}" }
+      ],
+      "child_impact_he": "ילד בן 9 פותח 'הזמנות' בטלפון, רואה מספרים (21, 4, 17) ולא רואה מה ללחוץ. הוא סוגר את החלון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:24 (.n155-side width:min(440px,94vw))",
+      "fix_he": "בראש המגילה כפתור פעולה אחד גדול לפי המצב ('הזמן ארז' או 'השט רפסודה'), והתחזית מתקפלת מתחתיו.",
+      "retest_he": "ב-800×360 ובפתיחה: כפתור הפעולה הראשי בתוך המסך בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת הצליל לא מתאימה: חתימה בצליל מטבע, 'אי אפשר' בחריקת חבל",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:272 (חתימה = 'coin')" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:263,340,420 (מכירה, רפסודה והגעת משלוח = אותו 'coin')" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:143,271 ('creak' כצליל שגיאה)" },
+        { "type": "code", "ref": "src/game/audio.js:56-59 (בערכה קיימים 'seal','stamp','deal','arrive','sail')" }
+      ],
+      "child_impact_he": "רגע החתימה, שהוא השיא של המסך, נשמע כמו כל מטבע אחר במשחק. כשמשהו נעול שומעים חריקת חבל ולא מבינים שזה 'לא'.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:51-59",
+      "fix_he": "חתימה = 'seal' ואחריו 'stamp'; משלוח שיוצא = 'sail'; משלוח שמגיע = 'arrive'; נעול או חסר = צליל 'לא' אחיד לכל מסכי הניהול.",
+      "retest_he": "יומן הצלילים בחתימה, במכירה ובהגעה: שלושה שמות שונים; בלחיצה על נעול: אותו צליל שגיאה כמו במסכי ניהול אחרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עזיבה מוקדמת של החותם נעלמת בשקט",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:277 (onSealUp: מסיר את הטבעת, בלי צליל ובלי הודעה)" }
+      ],
+      "child_impact_he": "ילד שלוחץ קצר רואה טבעת שמתחילה ונעלמת, ולא יודע אם נחתם או לא.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בעזיבה לפני הסוף: החותם רועד קלות, צליל רך, והמילים 'החזק עד שהטבעת נסגרת'.",
+      "retest_he": "לחיצה של 0.3 שנ' על החותם: מופיע רמז, ואין חתימה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מראה של אבטיפוס: אימוג'י במקום ציורים, ומפה ממשולשים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-screen-open.jpg (🏺🌲⏳📋📚🗺🌊 כסמלים היחידים)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:286-306 (הרים ועצים משולשים, רפסודה מלבן, סבלים 🚶🪵)" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:37,51 (סמל ספק = אימוג'י)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:66,272 (החותם עיגול צבוע עם טקסט, ואחרי חתימה '✓' ולא טביעה על המכתב)" }
+      ],
+      "child_impact_he": "המכתב בגופן יפה, אבל סביבו סמלי טלפון שנראים אחרת באנדרואיד ובמחשב. החותם לא משאיר טביעה על המכתב, כך שהחתימה לא 'נשארת'.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/nihul155/index.js:125-130 (סמלי המעגן, משותף לכל מסכי nihulC)",
+      "fix_he": "סט סמלים מצויר אחד למסכי הניהול (כד, קורת ארז, רפסודה, מגילה); חותם שעווה עם סמל הספק שנוחת על המכתב ונשאר; מפה מצוירת עם רפסודה וסבלים מצוירים.",
+      "retest_he": "צילומי פתיחת מכתב, אחרי חתימה ומפה ב-800×360: אין אימוג'י, ועל המכתב טביעת שעווה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין גיוון בביקור חוזר: אותם שני חוזים בכל פעם",
+      "dim": 14,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/model.js:36-61 (שתי הצעות קבועות)" }
+      ],
+      "child_impact_he": "הפעם הראשונה מרגשת (מכתב, חותם, מפה). בפעם החמישית זה אותו מכתב ואותה בחירה.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "אירוע קטן בדרך (סערה, שבת, נמל עמוס) או ספק שמכיר אותך ומוזיל, כדי שלחוזה הבא יהיה סיפור אחר.",
+      "retest_he": "שלוש חתימות ברצף: לפחות הבדל אחד בתנאים או במכתב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "התחזית 'כמה ארז צריך' (21 צריך, 4 יש, 17 חסר) ושעון אספקה אמיתי עם סבלים שמגיעים אל הכהן: חיבור טוב בין ניהול לעולם.",
+    "worst": "ההחלטה לא משנה: רפסודה ביד חינם ומיידית עדיפה כמעט תמיד על חוזה שעולה כסף ומחכים לו; ובטלפון כפתורי הפעולה בכלל לא בתצוגה.",
+    "prototype": "סמלי אימוג'י בכל מקום, מפה ממשולשים ומלבנים, חותם שהופך ל-'✓' בלי טביעה על המכתב.",
+    "needs_live": [
+      "רגע החתימה (טבעת, חותמת, זיקוקים, רטט): הרובוט לא פתח ספרייה, מכתב או מפה",
+      "האם ילד מבין שנוגעים בכותרת כדי להגיע לספקים",
+      "הגעת משלוח בעולם: הסבלים והצליל",
+      "האם ילד בוחר אי פעם חוזה כשיש רפסודה חינם",
+      "עוצמת הצלילים והרטט"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הארז ממומן מ'קופת הלשכה של ההר', אבל בעזרא ההתקשרות עם הצידונים והצורים היא 'כרשיון כורש'. לבדוק שהמחשה מסומנת ככזו.",
+      "rule_or_source": "עזרא ג, ז: \"כְּרִשְׁיוֹן כּוֹרֶשׁ מֶלֶךְ פָּרַס עֲלֵיהֶם\"",
+      "verified": false
+    },
+    {
+      "claim_he": "מכתב צור אומר שהקורות 'הובאו מן הלבנון בעגלות' לפני הרפסודה: אין לזה מקור, ולא מסומן המחשה בתוך המכתב.",
+      "rule_or_source": "כלל 37 ברשימת הכללים: כל טענה עם מקור, ומה שאין לו מקור מסומן המחשה",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול מסודר עם תחזית ברורה ושעון אספקה שמתחבר לעולם, אבל ההחלטה המרכזית (איזה חוזה) כמעט לא משנה כי הרפסודה ביד חינם ומיידית. בטלפון כפתורי הפעולה מחוץ לתצוגה, הסמלים הם אימוג'י וצליל החתימה הוא מטבע רגיל. רגע החתימה, הספרייה והמפה לא צולמו, והם דורשים בדיקה חיה."
+}

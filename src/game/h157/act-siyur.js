@@ -9,12 +9,21 @@
  *    outside the torch's light (rule 67 r1, ChatGPT: Luigi's Mansion). The light near a finding: a tick that climbs as it comes closer.
  *  · LEVEL C: the two groups — left drives the east group, right the west one; both reach the meeting place together.
  *  · THE END (A, B): at the route's end the button "סיימנו: שלום, הכל שלום". */
+import { OR } from '../olam/tnu-or.js';
+import { findMesh, glowFind } from '../olam/tnu-siyur.js';   // ── tzevet-10 ──
+import { TNUOT } from '../dmuyot/tnuot.js';
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeSiyur, SIY, PLACE_NAME } from './m-siyur.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, tag, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const THINGS = { ring: '#C0C6CF', clink: '#9C8A5A', smoke: '#8A8A8A', drip: '#4E9A3A', wood: '#A87A4A', creak: '#6B5A3A', glint: '#DCE6F0' };
+/** ── tzevet-10 ── the torch in his raised left hand as he walks: it swayed in the air an amah beside him */
+function held(k, t, u) {
+  const y = k.rotation.y, c = Math.cos(y), n = Math.sin(y), sd = 0.62, f = 0.72, up = 1.72 + 0.04 * Math.sin(u * 5.5); t.position.set(k.position.x + c * sd + n * f, k.position.y + up, k.position.z - n * sd + c * f); t.rotation.set(0.12 * c, 0, -0.12 * n);
+  if (!k.userData.dmutReach) { const L = t.position.clone(); k.userData.dmutReach = () => { L.copy(t.position); L.y += 0.42; return { R: null, L }; }; }
+}
 export const SIYUR_ACT = {
   icon: '🔥', title: TITLES.siyur,
   walkLine: () => `${TITLES.siyur} · צאו מן הפשפש, האבוקה ביד`,
@@ -26,7 +35,7 @@ export const SIYUR_ACT = {
     M.restore(midGet({ X }, 'siyur'));
     let kE = null, kW = null, tE = null, tW = null, light = null, second = null, mend = null, ev = 0, endBtn = false;
     const things = new Map(), rings = new Map(), trem = new Map(), checkedT = new Map(), reveal = new Map(); let hotT = 0;
-    const y0 = (A, x, z) => { const g = A.ground(x, z); return Number.isFinite(g) ? Math.max(g, FL - 0.2) : FL; };
+    const y0 = (A, x, z) => { const g = A.ground(x, z); return Number.isFinite(g) ? (PB ? g : Math.max(g, FL - 0.2)) : FL; };
     const def = {
       build(A) {
         A.model = M;
@@ -38,6 +47,7 @@ export const SIYUR_ACT = {
           const r = new A.T.Mesh(new A.T.RingGeometry(1.1, 1.35, 20), new A.T.MeshBasicMaterial({ color: '#E9DCC0', transparent: true, opacity: 0.35, depthWrite: false })); r.rotation.x = -Math.PI / 2; r.position.set(p.x, y0(A, p.x, p.z) + 0.05, p.z); A.G.add(r); rings.set(p.id, r);
         }
         for (const f of M.finds) {
+          const real = TNUOT && findMesh(A.T, f); if (real) { A.G.add(real); const up = f.what.includes('עלה') ? (f.at === 'kiyor' ? 2.4 : 0.1) : 0.02; real.position.set(f.x + 0.6, y0(A, f.x, f.z) + up, f.z + 0.4); real.visible = !f.found; things.set(f.i, real); continue; }
           const c = THINGS[f.hint] || '#CCC';
           const th = f.leaf ? A.box(0.5, 0.05, 0.35, A.mat('#4E9A3A', { emissive: '#1A3A10', emissiveIntensity: 0.3 })) : f.hint === 'smoke' ? A.cyl(0.08, 0.5, A.mat('#3A3A3A')) : A.box(0.45, 0.45, 0.45, A.mat(c, { metalness: 0.3, emissive: '#222', emissiveIntensity: 0.2 }));
           th.position.set(f.x + 0.6, y0(A, f.x, f.z) + (f.leaf ? 2.4 : 0.9), f.z + 0.4); th.visible = !f.found; things.set(f.i, th);
@@ -79,12 +89,12 @@ export const SIYUR_ACT = {
         M.step(dt);
         // the figures
         const k = M.kohen(); kE.position.set(k.x, y0(A, k.x, k.z), k.z); kE.rotation.y = k.yaw;
-        tE.position.set(k.x + Math.cos(k.yaw) * 1.1, kE.position.y + 1.2, k.z - Math.sin(k.yaw) * 1.1); flick(tE, A.t);
-        if (kW) { const w = M.kohenW(); kW.position.set(w.x, y0(A, w.x, w.z), w.z); kW.rotation.y = w.yaw; tW.position.set(w.x + 0.5, kW.position.y + 1.2, w.z + 0.3); flick(tW, A.t + 1); }
+        if (OR) held(kE, tE, A.t); else tE.position.set(k.x + Math.cos(k.yaw) * 1.1, kE.position.y + 1.2, k.z - Math.sin(k.yaw) * 1.1); flick(tE, A.t);
+        if (kW) { const w = M.kohenW(); kW.position.set(w.x, y0(A, w.x, w.z), w.z); kW.rotation.y = w.yaw; if (OR) held(kW, tW, A.t + 2); else tW.position.set(w.x + 0.5, kW.position.y + 1.2, w.z + 0.3); flick(tW, A.t + 1); }
         // the light's pool
         if (M.aim) { light.position.set(M.aim.x, y0(A, M.aim.x, M.aim.z) + 0.07, M.aim.z); light.material.opacity = 0.22 + 0.05 * Math.sin(A.t * 9); } else light.material.opacity = 0;
         // a finding is seen only in light (or near the kohen) and from its side
-        for (const f of M.finds) { const th = things.get(f.i); if (!th) continue; const lit = (M.aim && Math.hypot(f.x - M.aim.x, f.z - M.aim.z) < SIY.PULSE + 1) || Math.hypot(f.x - k.x, f.z - k.z) < SIY.NEAR + 3; const rv = reveal.get(f.i) || 0; if (rv > 0) reveal.set(f.i, rv - dt); th.visible = !f.found && M.visible(f) && (!!lit || rv > 0); if (th.material && th.material.emissive) { th.material.emissive.set(rv > 0 ? '#FFC040' : '#222'); th.material.emissiveIntensity = rv > 0 ? 0.9 : 0.2; } const tr = trem.get(f.i); if (tr != null && th.visible) { th.rotation.z = Math.sin(A.t * 40) * 0.25 * Math.max(0, tr); trem.set(f.i, tr - dt); } else th.rotation.z = f.hint === 'clink' ? Math.sin(A.t * 3) * 0.15 : 0; }
+        for (const f of M.finds) { const th = things.get(f.i); if (!th) continue; const lit = (M.aim && Math.hypot(f.x - M.aim.x, f.z - M.aim.z) < SIY.PULSE + 1) || Math.hypot(f.x - k.x, f.z - k.z) < SIY.NEAR + 3; const rv = reveal.get(f.i) || 0; if (rv > 0) reveal.set(f.i, rv - dt); th.visible = !f.found && M.visible(f) && (!!lit || rv > 0); if (th.isGroup) { if (th.visible) { if (th.userData.tick) th.userData.tick(A.t); glowFind(th, rv > 0); } } else if (th.material && th.material.emissive) { th.material.emissive.set(rv > 0 ? '#FFC040' : '#222'); th.material.emissiveIntensity = rv > 0 ? 0.9 : 0.2; } const tr = trem.get(f.i); if (tr != null && th.visible) { th.rotation.z = Math.sin(A.t * 40) * 0.25 * Math.max(0, tr); trem.set(f.i, tr - dt); } else th.rotation.z = f.hint === 'clink' ? Math.sin(A.t * 3) * 0.15 : 0; }
         // rule 67 r1 (Gemini: Monument Valley / Little Nightmares): the closer the light comes to a thing not in its place, the faster and
         // higher a soft tick climbs, and a light buzz when it is right under the light — the hunt is heard, not only seen
         if (M.aim && !M.done) {
@@ -98,6 +108,7 @@ export const SIYUR_ACT = {
         // (behind him along the route, and to the court's middle side: the walls of the chambers never stand between)
         let cx = k.x, cz = k.z; if (kW) { const w = M.kohenW(); cx = (k.x + w.x) / 2; cz = (k.z + w.z) / 2; }
         const far = kW ? 1.9 : 1, dx = Math.sin(k.yaw), dz = Math.cos(k.yaw), side = cz < 0 ? 1 : -1;
+        if (OR && !kW && cz < -52) { try { X.track([cx - 6.5, FL + 13.5, cz + 6.8], [cx + 1.5, FL + 2, cz - 0.6], 2.2); } catch (e) { /* */ } } else   // (tzevet-10: along the north wall over the hooks' rail; the gate's posts stood before the eye)
         try { X.track([cx - dx * 11 * far, FL + 8 * far, cz - dz * 11 * far + side * 3 * far], [cx + dx * 5, FL + 2.6, cz + dz * 5], 2.2); } catch (e) { /* */ }
         // the model's events
         for (; ev < M.events.length; ev++) {

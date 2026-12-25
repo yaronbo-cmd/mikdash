@@ -1,0 +1,113 @@
+{
+  "row": "b163:b163=chelki1", "reviewer": "C", "itemType": "shift",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "", "tests": [
+      { "test_he": "השחקן שולט במשתנה אמיתי (סדר שאלות, את מי לפסול) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:224-240" },
+      { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שלוש הוראות בשורה אחת, אימוג'י בלי מקרא, הדף סגור)" },
+      { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:233-238 (הקשה עיוורת על כל העיגולים מנצחת עם טעות אחת = 60/80; ב-1/N מהמקרים 80/80 בלי לקרוא רמז)" },
+      { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: לא צולם מסך סיום וכניסה חוזרת" },
+      { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:236 (נגמר מיד כשנשאר אחד)" },
+      { "test_he": "הצלחה לא במזל", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:233 (הקשה על התשובה רק מחזירה אותו ומגלה אותו: 'עוד לא הקטיר מעולם')" }
+    ] },
+    "2": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "תגובה ראשונית לכל קלט", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:202-203 (שאלה: צליל+בועה; פסילה: pop+עיגול מאפיר; טעות: thud+רטט+בועה)" },
+      { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:197-205" },
+      { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:203 (צליל pop + עיגול מאפיר)" },
+      { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:236 (שני אירועי ניקוד יוצאים באותו רגע בסוף; אין דירוג לצעד)" },
+      { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/10-end-budget.jpg" },
+      { "test_he": "האפקט לא מכסה את החפץ / לא נערם", "result": "fail", "evidence": "still:pc/09-hit.jpg (שני '+40' זה על זה); measure:profiles.pc.eventLog.sounds (8 צלילים באותו tGame 45076)" }
+    ] },
+    "3": { "score": 2, "na_reason_he": "", "tests": [
+      { "test_he": "לחפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:209 (A.disc + אימוג'י על קנבס שטוח); still:pc/07-play-early.jpg" },
+      { "test_he": "חומרים נבדלים", "result": "na", "evidence": "אין חומרים במשחק עצמו" },
+      { "test_he": "אפס placeholder", "result": "fail", "evidence": "still:pc/07-play-early.jpg (עיגולים עם 🔵🟢🟠 ו-🪣🔥🏺🕎 במקום כהנים)" },
+      { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אימוג'י זעירים, בלי דמויות)" },
+      { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:196 (נבנה מעגל kohenMesh); still:pc/07-play-early.jpg (המעגל לא נראה בכלל, רק משטח כהה)" }
+    ] },
+    "8": { "score": 6, "na_reason_he": "", "tests": [
+      { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:198,206-207 (2: 8 כהנים ורמז שלא מוסיף; 3: רמז מטעה על המחתה)" },
+      { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget'" },
+      { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:205 (אותה שורת רמז, אותם כפתורים בכל הרמות)" },
+      { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:213-214 (חלוקה שמבטיחה שאף צד לא פותר לבד, אבל שניהם יחד כן)" }
+    ] },
+    "11": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "צליל ייחודי למגע, הצלחה, טעות וסיום", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:202-208 (ui/chime, pop, thud, fanfare)" },
+      { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=['chime','fanfare','ui','perfect','good']" },
+      { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (chime, fanfare, ui, perfect, good, ui, perfect, good באותו tGame 45076)" },
+      { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+    ] },
+    "14": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "סיבה מהותית לחזור (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h163/plan163.js:21,151 (הישג 'בלי לשאול לשווא'); code:src/game/h163/m-yachad.js:198 (חידה לפי מספר הביקור)" },
+      { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h163/plan163.js:162 (רק מונה 'עזרנו'; אין סימן בעולם)" },
+      { "test_he": "רואים שיפור / לא אותה חוויה", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:198-199 (התשובה והסימנים חוזרים במחזור קבוע לפי n; אותו מבנה רמזים)" }
+    ] }
+  },
+  "findings": [
+    { "title_he": "המשחק כולו עיגולים שטוחים עם אימוג'י על רקע כהה, בלי כהנים ובלי לשכה", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:209" } ],
+      "child_impact_he": "הילד לא רואה כהנים במעגל בלשכת הגזית. הוא רואה שישה כפתורים עגולים עם נקודות צבע ואייקונים. זה נראה כמו חידון באפליקציה, לא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "לבחור ולפסול את הכהנים התלת־ממדיים עצמם: הקשה על כהן, הסימן שלו על הבגד או בידו, כהן שנפסל פוסע אחורה מהמעגל.",
+      "retest_he": "צילום משחק: רואים את מעגל הכהנים בגודל עבודה, וההקשה פוגעת בדמות.", "needs_live": false },
+    { "title_he": "המצלמה במשחק לא מראה את מעגל הכהנים שנבנה בעולם", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:196" }, { "type": "code", "ref": "src/game/world/grid.js:2376" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "measure", "ref": "profiles.pc.stills[play-early].cam.pos=[-81,40,58]" } ],
+      "child_impact_he": "הכהנים קיימים בקוד אבל לא בפריים. כל המסך משטח כהה (כנראה גג או תקרה). הילד מרגיש שיצא מהעולם למסך נפרד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להוריד את המצלמה מתחת לגג הלשכה או להסתיר את הגג בזמן המשחקון, ולמסגר את המעגל כך שימלא את המסך.",
+      "retest_he": "צילום play-early: לפחות 6 דמויות שלמות במסגרת.", "needs_live": false },
+    { "title_he": "אפשר לנצח בלי לקרוא אף רמז: מקישים על כולם", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:233-238" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:203" } ],
+      "child_impact_he": "ילד שמקיש על כל העיגולים לפי הסדר תמיד מנצח. הקשה על התשובה רק מקפיצה הודעה 'עוד לא הקטיר מעולם', שמגלה לו את הפתרון. ב-1 מכל 6 פעמים יקבל ציון מלא במזל. ההסקה, שהיא כל הכיף, לא נדרשת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טעות עולה משהו אמיתי (הכהן נפסל זמנית, רמז נשרף, אין ניצחון אחרי שתי טעויות), וההודעה לא מגלה שזה הוא. לשקול: בוחרים את החדש ישירות במקום לפסול את כולם.",
+      "retest_he": "בוט שמקיש לפי הסדר בלי לשאול לא מקבל יותר מכוכב אחד.", "needs_live": false },
+    { "title_he": "ההסקה רדודה: רוב הפסילות הן 'מקום X כבר הקטיר'", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:202-205" } ],
+      "child_impact_he": "רק רמז סימן אחד ורמז תחנה אחד דורשים חשיבה. שאר הרמזים אומרים במפורש מי לפסול. בן 12 יגמור בלי לחשוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לבנות את החידה משילובים (סימן וגם תחנה, 'לא ליד', סדר יחסי) ולהשאיר רמזי 'מקום X' רק ברמה 1.",
+      "retest_he": "ספירה בקוד: ברמה 2 ו-3 לפחות שני שלישים מהפסילות דורשים צירוף רמזים.", "needs_live": false },
+    { "title_he": "סוף המשחקון: שני ניקודים, שני 'מדויק!' ושמונה צלילים באותו רגע", "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "measure", "ref": "profiles.pc.eventLog.sounds tGame=45076: chime,fanfare,ui,perfect,good,ui,perfect,good" }, { "type": "code", "ref": "src/game/h163/m-yachad.js:236" } ],
+      "child_impact_he": "רעש מבולגן ושני '+40' זה על זה. הילד לא מבין על מה קיבל כל ניקוד (על הדיוק או על השאלות).",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:74-81",
+      "fix_he": "לפזר את אירועי הניקוד בזמן ובמקום, או לאחד לניקוד אחד עם תווית; ב-drain להשמיע צליל אחד לכל מסגרת.",
+      "retest_he": "יומן צלילים: לכל היותר שני צלילים באותו tGame בסוף.", "needs_live": false },
+    { "title_he": "אין פידבק בעולם לפסילה: הכהן לא זז, רק עיגול מאפיר", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:203,209" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "כל פסילה נראית אותו דבר: עיגול נעלם. אין רגע שבו כהן יוצא מהמעגל, ואין הבדל בין פסילה שהגיעה מהסקה חכמה לפסילה מרמז ישיר.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:74",
+      "fix_he": "הכהן הנפסל פוסע אחורה ומרכין ראש; פסילה מהסקה של שני רמזים מקבלת 'מדויק!'.",
+      "retest_he": "רצף פריימים סביב פסילה: הדמות זזה תוך חצי שנייה.", "needs_live": false },
+    { "title_he": "העזרה לא יורדת ברמות, ורמה 2 מוסיפה רק רעש", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:198,206" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:205" }, { "type": "measure", "ref": "levels[].skipped='row time budget'" } ],
+      "child_impact_he": "ברמה 2 יש רק עוד שני כהנים ורמז מיותר. רק ברמה 3 יש כלל חדש (המחתה אינה הקטורת). השורה והכפתורים זהים בכל הרמות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 2: כלל חדש (רמז שלילה או צירוף). להוריד ברמה 2-3 את שורת ההדרכה ואת התוויות של הכפתורים.",
+      "retest_he": "צילומי רמה 2 ו-3 שונים מרמה 1 בכלל ובעזרה.", "needs_live": false },
+    { "title_he": "שלב 'הפייס' לא קורה אף פעם (קוד מת)", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:236-240" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:200,212" } ],
+      "child_impact_he": "אין השפעה ישירה. אבל רגע השיא, הפייס על הקטורת, חסר: המשחק נגמר בבועת טקסט.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "או למחוק, או להפוך את הפייס לרגע סיום בעולם (הממונה מכריז, הכהן יוצא למחתה).",
+      "retest_he": "קריאת קוד: אין ענף phase='lot' שלא נגיש.", "needs_live": false },
+    { "title_he": "אין תוצאה שנשארת בעולם ואין סיבה מוחשית לחזור", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/plan163.js:162" }, { "type": "code", "ref": "src/game/h163/m-yachad.js:198-199" } ],
+      "child_impact_he": "אחרי ניצחון מתווסף רק מונה 'עזרנו'. החידות חוזרות במחזור קבוע, אז בביקור חוזר אין אתגר חדש.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שיא אישי (מספר שאלות מינימלי), חידות שנבנות מהמשמרת האמיתית של הילד, והכהן שזכה מופיע אחר כך בהיכל עם מחתה.",
+      "retest_he": "שני ביקורים ברמה זהה נותנים מבנה רמזים שונה, ושיא נשמר.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון: מידע מפוצל בין שני שחקנים ושלוש שאלות קבועות. זה מכניקה שיתופית אמיתית, והחלוקה מובטחת כך שאף צד לא פותר לבד (m-yachad.js:213-214).",
+    "worst": "אין מקדש ואין כהנים על המסך, רק עיגולים עם אימוג'י, ואפשר לנצח בהקשה עיוורת על כולם.",
+    "prototype": "כל המשחק הוא ממשק 2D על קנבס: עיגולים, כרטיס טקסט, כפתורי צד. סוף שמערבב שני ניקודים ושמונה צלילים.",
+    "needs_live": ["האם שני ילדים על אותו טלפון באמת מדברים ומשתפים רמזים", "האם 'החזיקו לקרוא' ביד אחת והקשה ביד שנייה נוחה בטלפון", "האם ילד ירצה לשחק שוב", "עוצמת הצלילים בסוף"]
+  },
+  "sources_flags": [
+    { "claim_he": "המשחק מסיים כשנשאר כהן אחד 'חדש לקטורת' בלי פייס. במשנה הפייס נעשה בין כל החדשים, ולא מסקים מי מהם", "rule_or_source": "יומא כו ע\"א / תמיד ה, ב: 'חדשים לקטורת באו והפיסו'", "verified": false },
+    { "claim_he": "רמז 'מי שעבד היום בתחנה X כבר הקטיר' קושר תחנת עבודה להקטרה בעבר. זו המצאה, ולא מסומנת 'המחשה'", "rule_or_source": "כלל 37 ב-klalim-he.md: 'מה שאין לו מקור מסומן המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה, הסקה שיתופית ממידע מפוצל, מעניינת ומתאימה. אבל היא מוגשת כממשק דו־ממדי של עיגולים ואימוג'י, בלי כהנים ובלי לשכה בפריים. אפשר לנצח בלי לקרוא אף רמז. הרמות והסיום צריכים עבודה לפני שזה מוצר."
+}

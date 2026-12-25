@@ -1,0 +1,111 @@
+{
+  "row": "s6:stage=6only=close", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כוח, קצב, בלימה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h128/model.js:792-820 (תנופה, חלון הישענות, בלימה, ציר צפוני נוקשה, מפגש עד 3°/ש)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/08-play-mid.jpg (הכנפיים פתוחות בחיתוך צד ונראות כפסים צרים; ההוראה המלאה מגיעה רק אחרי 5.3 ש' ואורכה כ-20 מילה, code:src/game/h128/close.js:126-127)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h128/model.js:822 (הציון תלוי רק בחבטה/המתנה; החלקות, כלומר דחיפה שלא בקצב, לא נספרות בציון)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: אין כפתור 'שוב' בקוד המשחקון; תלוי בסיכום של הבמאי" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog (כ-30 פעולות דחיפה ובלימה בכ-40 ש' משחק, כל אחת החלטה)" },
+        { "test_he": "הצלחה לא במזל או בהמתנה", "result": "pass", "evidence": "code:src/game/h128/model.js:812-817 (מהירות מעל 3°/ש = הקפצה, מעל 6 = שקע)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[*].firstFeedback=null; code:src/game/h128/close.js:100 (דחיפה טובה = רק V.knock, בלי סימן חזותי)" },
+        { "test_he": "אין נעילת קלט שלא נחוצה", "result": "pass", "evidence": "code:src/game/h128/close.js:73-87" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h128/close.js:111-112 (גונג + X.perfect בסוף); still:pc/12-burst-end-1.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב' גם בצעד", "result": "fail", "evidence": "code:src/game/h128/close.js (אין קריאה ל-X.quick; grep: X.quick קיים בשאר משחקוני h128 ולא כאן)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/12-burst-end-1.jpg; code:src/game/h128/close.js:112" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/13-burst-end-2.jpg (100ms משחק אחרי, השער נראה)" }
+      ] },
+    "3": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי וחומר מזוהה", "result": "pass", "evidence": "code:src/game/h128/world.js:156 (דלת Meshy 94-delet-nikanor-v1); still:pc/11-play-close-mid.jpg" },
+        { "test_he": "חומרים נבדלים (נחושת מול אבן)", "result": "fail", "evidence": "still:pc/10-play-mid.jpg (הכנפיים הפתוחות נראות עץ חום, לא נחושת; רק בסגירה הן מזהיבות)" },
+        { "test_he": "אפס placeholder ואפס סימונים צהובים", "result": "fail", "evidence": "still:pc/10-play-mid.jpg, pc/13-burst-end-2.jpg (תיבה צהובה שקופה עוטפת את אזור העבודה); still:pc/13-burst-end-2.jpg (כתם חום שטוח ליד הציר)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/08-play-mid.jpg (הכנפיים בחיתוך צד והאנשים כ-60px בגובה; אי אפשר לקרוא את תנוחת ההישענות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/11-play-close-mid.jpg, pc/13-burst-end-2.jpg (אנשי הכנף הצפונית יושבים על העקבים ולא דוחפים); code:src/game/h128/close.js:42-44 (4 אנשים במקום 20)" }
+      ] },
+    "8": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h128/model.js:830 ({k:'close', lv:1} יחידה; LEAF קבוע בלי טבלת רמות, model.js:779); measure:levels=[]" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h128/close.js:126-128 (אותה הוראה ויד בכל כניסה)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "measure:profiles.pc.play.events (הבוט סיים מושלם בכ-30 פעולות)" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע/דחיפה", "result": "pass", "evidence": "code:src/game/h128/close.js:100 (knock), :92 (tick בחלון), :96 (ציר: אנקה בצפון, לחישה בדרום)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h128/close.js:111-112 (גונג 55Hz + knock + perfect)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h128/close.js:101,104 (החלקה וכנף שמחכה: רק שורה ואבק, בלי צליל); הקפצה ושקע כן: :102-103" },
+        { "test_he": "צליל סיום", "result": "pass", "evidence": "code:src/game/h128/close.js:111" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "pass", "evidence": "code:src/game/h128/sound128.js:127-128 (frame עוקב אחרי השתקה, stop מכבה לולאות); קולות רציפים בלולאה אחת" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "fail", "evidence": "code:src/game/h128/model.js:830 (רמה אחת)" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/h128/close.js:110 (נשמר רק st.close.dent)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h128/close.js:32-33,109-110 (שקע בנחושת נשמר ונטען מחדש)" },
+        { "test_he": "רואים שיפור בין ביקורים", "result": "unknown", "evidence": "guess: לא ברור אם אפשר לחזור לסגירה אחרי שנגמרה (model.js:860)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "אין 'מושלם!' ואין סימן חזותי לדחיפה בזמן הנכון", "dim": 2, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:98-106" }, { "type": "measure", "ref": "profiles.pc.eventLog.inputs[*].firstFeedback=null" } ],
+      "child_impact_he": "הילד דוחף בקצב הנכון ולא רואה כלום, רק נקישה חלשה. הוא לא לומד מה זו דחיפה טובה, ואין דופמין עד הסוף.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "על דחיפה בחלון: X.quick על הכנף (הבזק, 'יחד!' או 'דחיפה!', רצף עולה), אבק מהרגליים ורעד קטן בכנף. על החלקה: צליל החלקה מובחן.",
+      "retest_he": "דחיפה אחת בחלון: ארבע תגובות תוך 100ms ברצף הפריימים.", "needs_live": false },
+    { "title_he": "הציון לא מודד את מיומנות הקצב", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/model.js:822" }, { "type": "code", "ref": "src/game/h128/model.js:802" } ],
+      "child_impact_he": "אפשר להקיש בלי קצב, לאט לאט, ועדיין לקבל 'מושלם'. דחיפה שלא בקצב רק מאטה, לא נענשת ולא מתוגמלת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לשלב בציון את יחס הדחיפות בחלון (למשל 80% ומעלה למושלם), ולהציג אותו בסיכום.",
+      "retest_he": "סגירה עם החלקות רבות בלי חבטה: לא מקבלת 3 כוכבים.", "needs_live": false },
+    { "title_he": "אין רמות: משחקון של פעם אחת", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/model.js:830" }, { "type": "code", "ref": "src/game/h128/model.js:779-786" } ],
+      "child_impact_he": "המכניקה הכי פיזית בשלב נגמרת אחרי ניסיון אחד, בלי סיבה לחזור ובלי אתגר שגדל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טבלת רמות ל-LEAF: רמה 2 ציר נוקשה יותר וחלון צר; רמה 3 רוח או כנף שנתקעת, חלון מפגש 1°, בלי יד.",
+      "retest_he": "שלוש כניסות: שלושה ערכי LEAF שונים, נראים בצילום ובקוד.", "needs_live": false },
+    { "title_he": "תיבה צהובה שקופה עוטפת את אזור העבודה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/10-play-mid.jpg" }, { "type": "still", "ref": "pc/13-burst-end-2.jpg" }, { "type": "still", "ref": "phone/08-play-mid.jpg" } ],
+      "child_impact_he": "נראה כמו סימון של עורך, לא כמו עולם. נוגד את כלל 9 (לא סימונים צהובים).",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לאתר את מקור התיבה (לא נמצא ב-close.js) ולהחליף בסימון אתר אמיתי או להסיר.",
+      "retest_he": "צילום אמצע משחק: אין שטח צהוב שקוף.", "needs_live": false },
+    { "title_he": "ארבעה אנשים במקום עשרים, ותנוחה שלא נראית כדחיפה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:37-44" }, { "type": "still", "ref": "pc/11-play-close-mid.jpg" }, { "type": "still", "ref": "pc/13-burst-end-2.jpg" } ],
+      "child_impact_he": "השורה אומרת 'עשרים איש' ורואים ארבעה. אנשי הכנף הצפונית נראים יושבים על הרצפה. תחושת המסה והקצב של הצוות לא עוברת.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "שורה שנייה של אנשים מאחור (או כתף אל גב), אנימציית דחיפה ייעודית עם רגליים מאחור; הישענות ברורה בחלון כדי שהקצב ייקרא בעין.",
+      "retest_he": "צילום טלפון באמצע: רואים לפחות 8 אנשים לכל כנף בתנוחת דחיפה, והבדל ברור בין 'נשען' ל'צועד'.", "needs_live": true },
+    { "title_he": "בטלפון החפץ קטן ובחיתוך צד", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/08-play-mid.jpg" }, { "type": "still", "ref": "phone/05-play-close.jpg" } ],
+      "child_impact_he": "הכנפיים הפתוחות הן שני פסים צרים, והאנשים קטנים. הילד לא רואה איך הכנף זזה ולא את קצב ההישענות.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "זווית מצלמה אלכסונית מלמעלה שרואה את פני הכנף ואת קשת הסיבוב; הכנפיים לפחות 30% מהרוחב.",
+      "retest_he": "צילום 800×360: פני הכנף נראים והזווית שלה קריאה.", "needs_live": false },
+    { "title_he": "הכנפיים הפתוחות נראות עץ ולא נחושת", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/10-play-mid.jpg" } ],
+      "child_impact_he": "רק בסוף מבינים שזו דלת נחושת.", "systemic": false, "layer": "assets", "shared_code": "src/game/h128/world.js:161",
+      "fix_he": "לבדוק את חומר הצד והגב של הדגם ואת התאורה כשהכנף פתוחה.", "retest_he": "צילום פתיחה: הכנף נראית מתכת.", "needs_live": false },
+    { "title_he": "כתם חלודה חום ושטוח ליד הציר", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/13-burst-end-2.jpg" }, { "type": "code", "ref": "src/game/h128/close.js:97" } ],
+      "child_impact_he": "נראה כמו שגיאת גרפיקה ולא כמו אבק חלודה.", "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "חלקיקים קטנים שנעלמים, לא ערימה שטוחה.", "retest_he": "צילום אחרי סגירה: אין כתם.", "needs_live": false },
+    { "title_he": "החלקה וכנף שמחכה בלי צליל", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:101" }, { "type": "code", "ref": "src/game/h128/close.js:104" } ],
+      "child_impact_he": "טעות הקצב נשמעת כמו דחיפה רגילה; הילד לא שומע שפספס.", "systemic": false, "layer": "sound", "shared_code": "src/game/h128/sound128.js",
+      "fix_he": "צליל החלקה (גרירת סנדל על אבן) וצליל עמום לכנף שמחכה.", "retest_he": "יומן __H128_SND: אירוע קול לכל slip ו-wait.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: מסה עם תנופה, חלון הישענות, בלימה, ציר נוקשה ומפגש רך של שתי כנפיים. זו מיומנות אמיתית ולא הקשה סתמית.",
+    "worst": "הילד לא רואה ולא מרגיש מתי דחף טוב: אין 'מושלם!' לצעד, הקצב נשען על תנוחה עדינה של ארבעה אנשים קטנים, והציון בכלל לא סופר את הקצב.",
+    "prototype": "תיבה צהובה שקופה סביב העבודה, ארבעה אנשים במקום עשרים (חלקם יושבים), כנפיים בחיתוך צד בטלפון, רמה אחת בלבד.",
+    "needs_live": ["תחושת המשקל והאיחור של הכנף", "האם אפשר לקרוא את הקצב מהאנשים ומה-tick", "נוחות שני אגודלים בבת אחת", "עוצמת הגונג והאנקה", "בעכבר: האם כנף אחת בכל פעם עדיין כיפית", "האם ילד ירצה שוב"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה טובה ומעניינת: מסה, קצב, בלימה וסנכרון שתי כנפיים. אבל אין תגובה לצעד טוב, הציון לא מודד את הקצב, אין רמות, והמראה בטלפון חלש (תיבה צהובה, ארבעה אנשים קטנים, כנפיים בחיתוך צד). לא מאושר."
+}

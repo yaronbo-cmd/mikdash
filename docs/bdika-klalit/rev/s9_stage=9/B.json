@@ -1,0 +1,210 @@
+{
+  "row": "s9:stage=9",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת המוט פנימה, הקשה על יתד, גרירת דופן למעלה (כל פיקסל = מעלות קבועות)", "result": "pass", "evidence": "code:src/game/h132/form.js:183-230" },
+        { "test_he": "גלגלת מזיזה זום (בתוך העבודה)", "result": "pass", "evidence": "code:src/game/h109/director.js:390-398" },
+        { "test_he": "גלגלת מזיזה זום (בהליכה בין התחנות, חלק מהשלב)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes.right-drag.lookAround=true; code:src/game/h109/director.js:338" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys reacted=true בהליכה בלבד; code:src/game/h109/director.js:399 (בתוך העבודה רק Esc מהמבט העילי, אין מקש לשום פעולה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (עיגול ג'ויסטיק מגע 'גררו כאן כדי ללכת' במחשב, ארבעה כפתורי אפליקציה בתחתית)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק את העבודה)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "code:src/game/h109/director.js:354-383 (ovEnter/ovLeave, act.cancel)" },
+        { "test_he": "זום החוצה בהליכה במחשב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת", "result": "unknown", "evidence": "guess: לא צולם זום בתוך העבודה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (המוט בפינה כ-30 פיקסל מתוך 1600, יד-הרמז ואיש היתדות מכסים אותו)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h132/form.js:318 (X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h132/form.js:215 → :163-167 (closeOn: מעוף מצלמה 0.5 שנ' או חיתוך ברגע תפיסת הדופן)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h132/form.js:273,279 (wide + film); src/game/h132/pack.js:91-103 (finale, endRound)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: הדפנות על ציר בלי התנגשות; לא נראה בצילום" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h132/form-model.js:184 (דופן שנעצרה מתחת ל-88 מעלות נשארת באוויר בזווית, הצוות 'מחזיק'); דורש צילום" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h132/form-model.js:32,40,143-151 (השהיה 0.6 ובלם, אבל הזווית הסופית = מרחק הגרירה בדיוק); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h132/form-model.js:184 (עצירה נמוכה בלי עונש), :182 (נוחת בדיוק במרחק הגרירה); src/game/h132/form.js:208 (0.2 מעלה לפיקסל ב-900)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h132/model.js:108-114 (blockOf מהשמירה); src/game/h132/world.js:279-284 (restWorld). אין צילום סוף או טעינה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף", "result": "fail", "evidence": "code:src/game/h132/walls3d.js:82-105 (ארבע דפנות התבנית שוכבות סביב הגוש לתמיד, המערבית על מדרגות האולם); src/game/h132/world.js:175,205-227 (ערמת עצים, טריזים, סלים, חגורות, קערות)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h132/form.js:56-58; src/game/h132/form-model.js:78-88" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h132/form.js:238-241 (נקודות היתד נשמרות מיד, מצב העבודה רק אחרי 1.5 שנ')" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h132/form.js:184,240 (busy בזמן המקבת); form-model.js:102 (יתד פעם אחת)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:edge.skipped, exploit.skipped" },
+        { "test_he": "רענון לא נותן תגמול כפול", "result": "fail", "evidence": "code:src/game/h132/form.js:238-241; src/game/score.js:60 (persist בכל הוספת ניקוד)" },
+        { "test_he": "העומס הסטטי בתקציב", "result": "fail", "evidence": "measure:profiles.pc.load[0].triangles=2182078 calls=295; load[1].calls=409; profiles.phone.load[0].triangles=1107624" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "דפנות התבנית ועצי העבודה נשארים בעולם אחרי סוף השלב",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/walls3d.js:82-105 (lieAfter מ-'bare' והלאה, לתמיד)" },
+        { "type": "code", "ref": "src/game/h132/world.js:175 (pileWood), :187-218 (keeps)" }
+      ],
+      "child_impact_he": "אחרי שהסובב והחוט מוכנים, ארבע דפנות עץ ענקיות שוכבות סביב המזבח ואחת על מדרגות האולם, וליד יש ערמת עצים וכלים. האתר נראה לא גמור.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בסוף עבודה 3 הצוות לוקח את הדפנות לערמה (stackAt כבר קיים) ובסוף השלב הערמה והכלים יורדים; נשאר רק הגוש והקו.",
+      "retest_he": "צילום מבט על אחרי סוף השלב ואחרי טעינה: אין דפנות, ערמה או כלים סביב הגוש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקיפת המיומנות: מרימים דופן בצעדים קטנים בלי עונש",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/form-model.js:184 (מתחת ל-88 מעלות: נעצרת, אין עונש, אפשר להרים שוב)" },
+        { "type": "code", "ref": "src/game/h132/form-model.js:144-151,182 (הזווית הסופית = מרחק הגרירה בדיוק)" },
+        { "type": "code", "ref": "src/game/h132/form.js:208 (90 מעלות לחצי גובה המסך: 0.2 מעלה לפיקסל במחשב)" }
+      ],
+      "child_impact_he": "שחקן מחשב מגלה מהר: גוררים קצת, משחררים ב-85 מעלות, ואז גרירה קטנה של כ-12 פיקסלים. 'מושלם' כל פעם, בלי להרגיש משקל ובלי לעצור בזמן.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "דופן שנעצרה נמוך נופלת חזרה לאט (כבידה) או עולה בעונש קטן; או שהזווית תלויה גם במהירות השחרור ולא רק במרחק.",
+      "retest_he": "ניסיון ניצול: שתי גרירות קצרות על אותה דופן. לא אמור לתת 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה עפה לתקריב ברגע שתופסים את הדופן",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/form.js:215 → :163-167 (closeOn → shotTo בתנועה של 0.5 שנ' או חיתוך)" }
+      ],
+      "child_impact_he": "הילד לוחץ על הדופן ומתחיל לגרור, ובאותו רגע כל התמונה זזה מתחת לעכבר. קשה לכוון את הזווית כשהמסך זז.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לעבור לתקריב לפני התפיסה (כשהצוות מגיע לדופן), ולא בזמן הגרירה.",
+      "retest_he": "רצף פריימים מרגע הלחיצה: מיקום המצלמה זהה עד השחרור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המוט והיתד קטנים מאוד, ויד-הרמז ואיש היתדות מכסים אותם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h132/form.js:174 (היד על קצה המוט)" }
+      ],
+      "child_impact_he": "בצילום הפינה רואים קירות חומים גדולים, ואת המוט שצריך לגרור כמעט לא רואים: היד הצהובה יושבת עליו והאיש עומד לידו.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "תקריב פינה נמוך וקרוב יותר שבו המוט והיתד גדולים; היד ליד המוט ולא עליו; איש היתדות מאחורי היתד.",
+      "retest_he": "צילום פינה ב-1600×900 וב-800×360: המוט לפחות 10% מרוחב המסך וגלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין זום בגלגלת בזמן ההליכה בין התחנות",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1)" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=true (pinch distRatio=5)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בטלפון צובטים ורואים את כל ההר, במחשב הגלגלת לא עושה כלום עד שנכנסים לעבודה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (wheel רק מבטל מעוף); twin.js בלי wheel (shared.md §2)",
+      "fix_he": "להוסיף גלגלת למצלמת ההליכה (twin.js) עם אותו מבט על כמו הצביטה.",
+      "retest_he": "גלגלת אחורה בהליכה: distRatio מעל 1.5 וחזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחת יתדות היא הקשה בלבד ונותנת שליש מהניקוד",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/form-model.js:94-107 (המוט נעצר לבד בסוף, היתד 10 נק' על כל הקשה)" },
+        { "type": "code", "ref": "src/game/h132/form-model.js:208 (ברמה 1: 40 מתוך 120)" }
+      ],
+      "child_impact_he": "החלק הראשון הוא גרירה עד שנעצר והקשה. אין אפשרות לטעות, אז אין אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להוסיף דיוק ליתד (מקום או עומק המכה), או להוריד את משקלו בניקוד.",
+      "retest_he": "קוד: stakeTap תלוי בדיוק כלשהו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: ג'ויסטיק מגע על המסך ואין מקלדת בתוך העבודה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg ('גררו כאן כדי ללכת')" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (רק Esc)" }
+      ],
+      "child_impact_he": "בן 13 במחשב רואה מסך של אפליקציית טלפון, ובתוך העבודה המקלדת לא עושה כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "להסתיר את עיגול ההליכה כשיש עכבר; מקשים לפעולות (רווח ליתד, חיצים לגרירה עדינה).",
+      "retest_he": "צילום מחשב בלי עיגול; בדיקת מקשים בתוך העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ליד הדופן (לא עליה) מקפיץ את המצלמה למבט רחב",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/form.js:212" } ],
+      "child_impact_he": "פספוס קטן בקליק מעיף את התקריב, והילד צריך לחפש שוב את הדופן.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "קליק ריק לא מחליף צילום כשהעבודה בתקריב.",
+      "retest_he": "קליק ריק בזמן תקריב דופן: המצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון מיד אחרי יתד נותן את נקודות היתד פעמיים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/form.js:238-241 (X.hit מיד, keep() רק אחרי 1.5 שנ')" },
+        { "type": "code", "ref": "src/game/score.js:60 (הניקוד נשמר מיד)" }
+      ],
+      "child_impact_he": "רענון בתוך שנייה וחצי אחרי הקשה: היתד לא בפנים אבל הנקודות כן, ואפשר לקבל אותן שוב.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לקרוא keep() מיד ב-drive, לפני ההמתנה.",
+      "retest_he": "הקשה על יתד, רענון אחרי 0.5 שנ': הניקוד לא גדל בהקשה השנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.2 מיליון משולשים ועד 409 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=2182078, load[1].calls=409" },
+        { "type": "measure", "ref": "profiles.phone.load[0].triangles=1107624, load[1].calls=226" }
+      ],
+      "child_impact_he": "בטלפון זול של ילד זה עלול להיות איטי. פי 2 מהתקציב בטלפון.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם יש פגיעה, LOD לעולם ולדמויות.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בתוך עבודה 1.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המצב נשמר טוב: יתדות ודפנות נעולות חוזרות אחרי טעינה, דופן באמצע תנועה חוזרת לשכב, ואין שגיאות בקונסול.",
+    "worst": "הרמת הדופן, הלב של העבודה, אפשר לעקוף בשתי גרירות קצרות בלי עונש, והמצלמה זזה ברגע שתופסים את הדופן.",
+    "prototype": "בסוף השלב דפנות התבנית שוכבות סביב המזבח לתמיד וערמת עצים בצד; עיגול ג'ויסטיק מגע על מסך המחשב.",
+    "needs_live": [
+      "האם הדופן מרגישה כבדה (השהיה ובלם) בעכבר",
+      "זום בגלגלת בתוך העבודה וחזרה לעבודה (לא צולם)",
+      "מהלך שלם של ארבע העבודות עד הסוף: הרובוט לא שיחק (inputCount=0, צילומים 07-10 זהים)",
+      "רענון וכניסה חוזרת (edge ו-exploit דולגו)",
+      "FPS בטלפון אמיתי מול 2.2 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "בעבודה 1 השמירה והקלט בסיסיים טובים, אבל המיומנות המרכזית ניתנת לעקיפה, המצלמה זזה מתחת לעכבר והחפץ הפעיל קטן ומוסתר. בסוף השלב התבנית והעצים נשארים בעולם, בניגוד לכלל 69. הרובוט לא שיחק את העבודות, אז הרבה נבדק רק מהקוד."
+}

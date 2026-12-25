@@ -11,6 +11,7 @@
  * A perfect gap: one hair runs round the whole altar through every gap there is and closes on itself, a thin string's sound.
  *   NIMA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (batch 2, ?pB=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, step, gapOf, closeOf, result, done, NM, WAYS } from './nima-model.js';
@@ -20,6 +21,8 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { OR } from '../olam/tnu-or.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, R = S10.ramp, U = S10.upper, F = S10.floor, B9 = S10.block9;
 export const NA = Object.freeze({ FOV: 50, CLOSE_FOV: 7, SLOW: 3, LIFT: 0.3 });
@@ -38,6 +41,13 @@ const WAY = {
 };
 void B9;
 
+/** ── tzevet-10 ── (object 101) a goose feather: a curved quill, its two vanes, a notch or two in their edge (a white slip of paper before) */
+function quillMesh(T) {
+  const g = new T.Group(), V = new T.Shape(); V.moveTo(0, -0.1); V.bezierCurveTo(-0.05, -0.05, -0.045, 0.1, 0.01, 0.2); V.bezierCurveTo(0.03, 0.12, 0.036, 0.08, 0.034, 0.05); V.lineTo(0.022, 0.035); V.lineTo(0.034, 0.018); V.bezierCurveTo(0.032, -0.03, 0.02, -0.08, 0, -0.1);
+  const vane = new T.Mesh(new T.ShapeGeometry(V, 8), new T.MeshStandardMaterial({ color: '#F6F1E4', roughness: 0.9, side: T.DoubleSide })); g.add(vane);
+  const C = new T.CatmullRomCurve3([new T.Vector3(0.004, -0.17, 0), new T.Vector3(-0.004, -0.05, 0.002), new T.Vector3(0, 0.08, 0.002), new T.Vector3(0.01, 0.19, 0)]);
+  g.add(new T.Mesh(new T.TubeGeometry(C, 12, 0.0045, 5), new T.MeshStandardMaterial({ color: '#CDB98C', roughness: 0.6 }))); return g;
+}
 export const NIMA_ACT = {
   icon: '🪶',
   title: 'מלא נימא',
@@ -65,11 +75,17 @@ export const NIMA_ACT = {
     const shadow = box(X, Mt.y10charcoal, -0.5, -0.5, -0.004, 0.5, 0.5, 0.004, root); shadow.visible = false;   // (the gap's thin shadow line, true size)
     // the gap itself, dark between the two faces (the shadow down in it): as wide as the gap, the close-up shows it large
     const slit = box(X, Mt.y10hole, -0.5, -0.6, -0.5, 0.5, 0, 0.5, root); slit.visible = false;
-    const feather = new T.Mesh(new T.PlaneGeometry(0.06, 0.32), Mt.y10salt); feather.visible = false; root.add(feather);
+    const feather = OR ? quillMesh(T) : new T.Mesh(new T.PlaneGeometry(0.06, 0.32), Mt.y10salt); feather.visible = false; root.add(feather);
     // ── the crew: the helper with the last roller, the kohen with the feather beside the stone
     const Bt = createBeat(X), gang = createGang(X), men = [];
     function castMen() {
       gang.clear(); men.length = 0; const a = W.at(0), side = lv === 1 ? 9.2 : 1.6;
+      if (PB) {   // ── tzevet-5 ── (F9-39: both men on the slope behind the stone, or on the small ramp and the floor beside it)
+        const at = { 1: [[-33, a.z + 3.6], [-43, a.z + 3.6]], 2: [[X2, a.z + 2.2], [X2 - 1.8, a.z + 1.2]], 3: [[-49.5, 17], [a.x - side, a.z + 1.2]] }[lv];
+        const yOf = (x, z) => (x >= R.x0 && x <= R.x1 && z >= R.head && z <= R.foot ? S10.rampY(z) : lv === 2 && x > R.x1 ? S10.ksY(z) : F);
+        for (const [i, role] of [[0, OR && lv === 1 ? { role: 'push', item: null, crew: 1 } : { role: 'hold', item: 'log', crew: 1 }], [1, { role: 'hold', variant: 'kohen' }]]) { const [x, z] = at[i], h = gang.add(x, z, { ...role, fx: a.x, fz: a.z - (i ? 3 : 0) }); if (h && h.a) h.a.fixedY = yOf(x, z); men.push(h); }
+        return;
+      }
       const h = gang.add(a.x + side, a.z + 2.2, { role: 'hold', item: 'log', crew: 1, fx: a.x, fz: a.z }); if (h && h.a) h.a.fixedY = a.y - (lv === 1 ? 0 : 0.9); men.push(h);
       const k = gang.add(a.x - side, a.z + 1.2, { role: 'hold', variant: 'kohen', fx: a.x, fz: a.z - 3 }); if (k && k.a) k.a.fixedY = a.y - (lv === 1 ? 0 : 0.9); men.push(k);
     }
@@ -90,15 +106,18 @@ export const NIMA_ACT = {
     });
     function draw(dt) {
       const a = pos(), d = dirAt(), Mm = S.mo;
+      if (OR && PB && lv === 1 && men[0] && men[0].a && !S.seated) { const q = men[0], z = a.z + 3.6; q.a.z = z; q.a.fixedY = z >= R.head && z <= R.foot ? S10.rampY(z) : q.a.fixedY; q.fz = a.z; }   // ── tzevet-10 ── (he pushes the stone and goes up behind it; he stood with a log over his head)
       // the stone: its leading edge at a, its body behind it (level 1 a wedge on the slope; else a block)
-      if (lv === 1) stone.position.set(a.x, a.y + NA.LIFT * (S.seated ? 0 : 1), a.z);
-      else { stone.position.set(a.x - d[0] * 0 , a.y + (S.seated ? 0 : NA.LIFT), a.z); stone.rotation.y = d[0] ? Math.PI / 2 * (d[0] < 0 ? 1 : -1) : 0; }
-      rollers.forEach((c, k) => { c.visible = !S.seated; const o = 0.4 + k * (lv === 1 ? 0.6 : 0.35); const x = a.x - d[0] * o, z = a.z - d[1] * o; c.position.set(x, (lv === 1 ? S10.rampY(z) : a.y) + 0.12, z); c.rotation.set(0, 0, 0); if (d[1]) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; });
+      // ── tzevet-10 ── (K1-85: it ploughed through the finished slabs, its rollers inside it) on its rollers ON the slope; by the face it comes down over the edge to its bed, and once seated it settles
+      const thick = lv === 1 ? 1.2 : 0.9, u = Math.max(0, Math.min(1, (gapOf(S) - 0.5) / 1.6)), up = !OR || lv === 3 ? NA.LIFT : NA.LIFT + (thick - 0.02) * u * u * (3 - 2 * u); A.lift = S.seated ? (OR && A.lift != null ? Math.max(0, A.lift - dt * 0.55) : 0) : up; const LF = A.lift;
+      if (lv === 1) stone.position.set(a.x, a.y + LF, a.z);
+      else { stone.position.set(a.x - d[0] * 0 , a.y + LF, a.z); stone.rotation.y = d[0] ? Math.PI / 2 * (d[0] < 0 ? 1 : -1) : 0; }
+      rollers.forEach((c, k) => { c.visible = !S.seated; const o = 0.4 + k * (lv === 1 ? 0.6 : 0.35); const x = a.x - d[0] * o, z = a.z - d[1] * o; c.position.set(x, OR ? (lv === 3 ? F + 0.2 : (lv === 1 ? S10.rampY(z) : S10.ksY(z)) + LF - thick - 0.14) : (lv === 1 ? S10.rampY(z) : a.y) + 0.12, z); if (OR && lv === 3) c.scale.set(1.43, 1, 1.43); c.rotation.set(0, 0, 0); if (d[1]) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; });
       bar.visible = !S.seated && Mm.brake > 0.05; if (bar.visible) { const x = a.x - d[0] * (W.size[1] + 0.5), z = a.z - d[1] * (W.size[1] + 0.5); bar.position.set(x, a.y + 0.2, z); bar.rotation.set(d[1] ? -0.9 * Mm.brake : 0, d[0] ? Math.PI / 2 : 0, d[0] ? 0.9 * Mm.brake : 0); }
-      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], 1, g0); slit.position.set(a.x, a.y - 0.012 + (S.seated ? 0 : NA.LIFT), W.face + g0 / 2); } }
+      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + LF - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
       // the true gap's thin shadow line (seen once the picture leaves the close-up)
       const g = gapOf(S); shadow.visible = !!S.seated && g > 0;
-      if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
+      if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, KELIM ? 0.008 : 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
       if (!S.seated) { V.scrape(Math.min(1, Math.abs(Mm.v) / 2)); V.creak(Mm.brake * Math.min(1, Math.abs(Mm.v) * 2)); }
       // the feather down the gap
       const Fh = A.feather; if (Fh) { Fh.t += dt; const u = Math.min(1, Fh.t / 2.2); feather.visible = true; feather.position.set(a.x + Math.sin(Fh.t * 5) * 0.05, a.y + 0.6 - u * (Fh.through ? 1.6 : 0.6), W.face + Math.max(0.002, g / 2)); feather.rotation.z = Math.sin(Fh.t * 3) * 0.3; if (u >= 1) { A.feather = null; feather.visible = false; Fh.res(); } }   // (review fix 16: the feather goes once it is down)

@@ -1,0 +1,224 @@
+{
+  "row": "midrash:shearim-7-1",
+  "reviewer": "A",
+  "itemType": "quiz",
+  "scores": {
+    "4": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/midrash/games/common.js:8 (חידון DOM במסך מלא, אין עולם במשחקון; סוג חידון)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (📖 34×34, ✕ 40×40, כפתור ההגשה 179×44)" },
+        { "test_he": "מרווח 8px בין יעדים", "result": "fail", "evidence": "measure:profiles.phone.hud.tightGaps (בין השערים 5px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/midrash/games/shearim.js:65 (הקשה בלבד, אין גרירה, למרות ההוראה 'הובילו')" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "still:phone/03-pinch-zoom-out.jpg (המסך לא השתנה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "HUD לא מכסה את העבודה / שום פקד לא מכוסה", "result": "fail", "evidence": "still:phone/07-miss.jpg; measure:profiles.phone.eventLog.inputs[9,11,13,15].target=button.mz-gate בנקודת כפתור ההגשה (400,270)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: השערים בשורה אחת לרוחב המסך; דורש בדיקה במכשיר" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/01-open.jpg; code:src/game/midrash/games/shearim.js:46 (כותרת של 6 מילים ועוד שורת חוקים של כ-30 מילים ב-12px)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:44-55 (אין יד, אין הדגמה); still:phone/01-open.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:46 ('הובילו' רומז לגרירה, בפועל הקשה על כפתור; אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-miss.jpg (אחרי טעות כפתור ההגשה מוסתר ולא ברור מה לתקן)" }
+      ]
+    },
+    "9": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:120-122 (רק רעד והודעה 'לא כל השלוש נכונות. לא נאמר איזו'); still:phone/07-miss.jpg" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputs[9..15] (ההקשות על 'הגישו' נופלות על שער); measure:profiles.phone.play.timedOut=true ended=false" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/midrash/games/common.js:24 (אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:108 (ציון 0 לשלשה, לא מינוס)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "still:phone/11-end-budget.jpg (+64 שניות, אותה שלשה, אותה הודעה אדומה); measure:profiles.phone.play.timedOut=true" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg; code:src/game/midrash/games/common.js:45 (direction:rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד (וטקסט חיוני 16px)", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (השאלות 14px, שורת החוקים 12px, הודעת הטעות 14px — טקסט חיוני מתחת ל-16)" },
+        { "test_he": "טקסט לא חתוך ולא גולש", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'כן, אוכלים קדשים בכל מאכל' box [367,218,67,90] בתוך שער [362,223,77,71]; still:phone/01-open.jpg" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (חום כהה על קרם)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "still:phone/07-miss.jpg (נקודות ההתקדמות אדום/ירוק בלבד); code:src/game/midrash/games/common.js:48" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/games/common.js:62 (רעד 0.35 שנ' בלבד)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/07-miss.jpg ('הציון של השלשה כבר נקבע; עכשיו לומדים' — ניסוח של מבחן, לא של משחק); still:phone/01-open.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg; still:phone/07-miss.jpg (אשם, חטאת, בכור, מעשר, שלוק, קדשים, 'איזהו מקומן' — בלי תמונה); code:src/game/midrash/games/shearim.js:85 (הספר עולה בציון)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:122" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אחרי טעות בטלפון כפתור 'הגישו את השלשה' נעלם מתחת לשערים, והילד תקוע",
+      "dim": 9,
+      "severity": "S0",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "still", "ref": "phone/11-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[9,11,13,15]: הקשה ב-(400,270) על מרכז כפתור ההגשה נופלת על button.mz-gate; אין צליל lock" },
+        { "type": "measure", "ref": "profiles.phone.play.timedOut=true, ended=false" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:140 (.mz-row height:calc(100% - 52px)) + :148 (.mz-gate position:relative מעל הכפתור) + common.js:53 (.mg-msg תופסת גובה)" }
+      ],
+      "child_impact_he": "הילד טעה, מנסה לתקן ולוחץ על הכפתור הצהוב, אבל כל לחיצה רק מחליפה את השער באמצע. אין דרך להמשיך חוץ מ-✕, וכל הסיבוב אובד. במחשב זה לא קורה (pc/10-miss.jpg), כך שזו גם חוסר עקביות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:10",
+      "fix_he": "לשמור מקום קבוע לשורת ההודעה (או להציג אותה כשכבה צפה), ולוודא שהכפתור תמיד מעל השערים (z-index) וגלוי ב-800×360 וב-640×360.",
+      "retest_he": "בטלפון 800×360 ו-640×360: הגשה שגויה, שינוי בחירה, הקשה במרכז הכפתור — השלשה ננעלת והסיבוב מגיע לסיכום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה ואין יד־רמז; הוראה ארוכה ו'הובילו' רומז לגרירה",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:46" }
+      ],
+      "child_impact_he": "בן 9 רואה שלוש שאלות ותשע קשתות וכפתור אפור. הוא לא יודע מה זה 'שער', מנסה לגרור כרטיס, ולא קורא את 30 המילים הקטנות. רוב הילדים פשוט ינחשו.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/shearim.js:46",
+      "fix_he": "שורה אחת: 'בחרו תשובה לכל שאלה'. יד שמקישה על שער אחד ואז על הכפתור, ונעלמת אחרי הבחירה הראשונה. את כלל 'ההגשה הראשונה קובעת' להראות פעם אחת בכרטיס קצר.",
+      "retest_he": "ילד שלא קרא: בחירה ראשונה נכונה בתוך 5 שניות; היד נעלמת אחרי הבחירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון לא מראה מה שגוי ולאן לתקן",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:120-122" }
+      ],
+      "child_impact_he": "הילד שומע צליל כישלון ורואה רעד והודעה ארוכה שאומרת 'לא נאמר איזו' ו'הציון כבר נקבע'. בלי רמז הוא מנחש צירופים (עד 27), וזה מתסכל ולא מלמד. זה סותר את כלל 33 של בעל המשחק ('כל טעות נראית: מה קרה ולאן לתקן'), גם אם האיפיון בחר בזה בכוונה.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/shearim.js:120",
+      "fix_he": "לבקש הכרעה מבעל המשחק בין כלל 33 לאיפיון 3.4. לפחות: אחרי ההגשה השנייה לסמן כמה שגויות, או לפתוח את הספר בלי עלות אחרי שהציון נקבע.",
+      "retest_he": "שלשה עם שגיאה אחת: אחרי לכל היותר שתי הגשות הילד יודע איזה כרטיס לתקן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כל השלשה נצבעת אדום בנקודות ההתקדמות, גם כשרק תשובה אחת שגויה",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:108" }
+      ],
+      "child_impact_he": "ילד שטעה באחת רואה שלוש נקודות אדומות ומבין שכל מה שעשה לא נכון. זה מייאש ומטעה, והאות היחיד הוא צבע.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:26",
+      "fix_he": "לסמן את השלשה כולה בסימן אחד (למשל ✗ אחד על קבוצה), ולהוסיף צורה ולא רק צבע.",
+      "retest_he": "טעות אחת בשלשה: ההתקדמות לא מציגה שלוש טעויות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן מדי בטלפון: השאלות 14px, החוקים 12px, הודעת הטעות 14px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts (מי אוכל את בשר האשם? font 14; שורת החוקים font 12)" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:143; src/game/midrash/games/common.js:51,53" }
+      ],
+      "child_impact_he": "השאלה עצמה היא הדבר הכי חשוב במסך, והיא קטנה יותר מהתשובות. ילד בן 9 בטלפון יתקשה לקרוא אותה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:51",
+      "fix_he": "שאלה והודעה ב-16px לפחות בנייד; להוריד את שורת החוקים ממסך המשחק.",
+      "retest_he": "מדידת dom.texts בטלפון: כל טקסט חיוני 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תשובה ארוכה גולשת מחוץ לשער ונחתכת בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts 'כן, אוכלים קדשים בכל מאכל' גובה 90px בתוך שער בגובה 71px" }
+      ],
+      "child_impact_he": "המילים 'כן,' ו'מאכל' יוצאות מהקשת, עולות על הכרטיס ויורדות מתחתיו. הילד לא בטוח מה כתוב ואיפה ללחוץ.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/shearim.js:148",
+      "fix_he": "לקצר תשובות בתוכן (למשל 'כן, בכל מאכל'), או לאפשר לשער לגדול / לשבור לשתי שורות בגופן קטן יותר בלי גלישה.",
+      "retest_he": "כל התשובות של קבוצה 7 בתוך השער ב-800×360 וב-640×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים וצפופים: ספר 34px, יציאה 40px, הגשה בגובה 44px, 5px בין השערים",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets; profiles.phone.hud.tightGaps gap=5" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:146-147,154; common.js:49" }
+      ],
+      "child_impact_he": "אצבע של ילד בין שני שערים צמודים בוחרת לפעמים את השכן. הספר הקטן קשה לפגיעה, וה-✕ בפינה קל ללחוץ בטעות.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/midrash/games/common.js:49",
+      "fix_he": "שערים עם רווח 8px לפחות, ספר ו-✕ 48px, כפתור הגשה בגובה 48px.",
+      "retest_he": "hud.smallTargets ו-hud.tightGaps ריקים בטלפון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה, והספר שמסביר אותם עולה בציון",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shearim.js:84-87" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה אשם, חטאת, בכור, מעשר או 'שלוק'. אין תמונה של הקרבן או של דרך הבישול, והדרך היחידה ללמוד (הספר) מורידה לו את הציון, אז הוא מנחש.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/games/shearim.js:85",
+      "fix_he": "סמל או ציור קטן לכל קרבן ולכל תשובה (צלי על שיפוד, סיר למבושל), וספר שמסביר את המונח בחינם ומחייב רק אם חושף את התשובה.",
+      "retest_he": "כל מונח בקבוצה 7 מופיע עם תמונה; פתיחת הסבר מונח לא משנה ציון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הבחירה עצמה ברורה וגדולה: שער נבחר נצבע צהוב עם נקודה, וההחלפה מיידית (still:phone/06-play-early.jpg, eventLog ui+רטט 8ms לכל הקשה).",
+    "worst": "בטלפון, אחרי טעות, כפתור ההגשה מוסתר מתחת לשערים, וכל ניסיון ללחוץ עליו משנה תשובה. הילד תקוע ואין רמז מה שגוי.",
+    "prototype": "זה טופס של שלוש שאלות אמריקאיות עם כפתור הגשה, בלי הדגמה, בלי תמונות, עם שורת חוקים של 30 מילים ב-12px; בטלפון הפריסה נשברת ברגע שמופיעה הודעה.",
+    "needs_live": [
+      "האם ילדים בני 9–10 מבינים בלי הסבר ש'שער' הוא תשובה ושצריך ללחוץ ואז להגיש",
+      "האם אפשר בכלל לפגוע בפס הדק של כפתור ההגשה שנשאר גלוי אחרי טעות בטלפון אמיתי",
+      "נוחות אגודל עם 5px בין שערים",
+      "עוצמת צלילי ה-lock וה-m3fail ותחושת הרטט",
+      "האם ילד ירצה לשחק סיבוב נוסף אחרי כישלון בלי רמז"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השאלה 'מי אוכל את המעשר?' עם המסיח 'רק לויים': בלי לציין מעשר בהמה, ילד שיודע שמעשר ראשון ניתן ללוויים יטעה בצדק. המשנה מדברת על מעשר בהמה.",
+      "rule_or_source": "משנה זבחים ה, ח: ״הבכור והמעשר והפסח... והמעשר לכל אדם״; content.js q-mq-1-07-2",
+      "verified": false
+    },
+    {
+      "claim_he": "השאלה 'מי יכול לאכול קדשים?' עם התשובה 'רק טהורים' מול המסיח 'רק כהנים': בקדשי קדשים התשובה 'רק כהנים (זכרים)' נכונה גם היא, ולכן השאלה כפולה משמעות.",
+      "rule_or_source": "רמב״ם מעשה הקרבנות י, ט (״אלא הטהורים בלבד״) מול משנה זבחים ה (קדשי קדשים ״לזכרי כהנה״); content.js q-mq-1-09-1",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידון DOM של שלוש שאלות אמריקאיות בכל שלשה. בטלפון יש באג חוסם: אחרי טעות כפתור ההגשה מוסתר מתחת לשערים והילד תקוע. אין הדגמה, הטקסט החיוני קטן, המונחים לא מומחשים, ורגע הכישלון לא מראה לאן לתקן."
+}

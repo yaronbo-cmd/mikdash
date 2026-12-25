@@ -1,0 +1,219 @@
+{
+  "row": "s6:only=capstan",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר צפויה (גרירה מעגלית סביב התוף, קליק על איש הטריז)", "result": "pass", "evidence": "code:src/game/h128/capstan.js:71-86"},
+        {"test_he": "גלגלת מזיזה זום וחוזרת", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; probes.wheel-back.backToStart.moved=0"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true; code:src/game/h109/director.js:338"},
+        {"test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/h109/director.js:399 (Esc רק במבט העל)"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת (הוראה מותאמת לעכבר)", "result": "fail", "evidence": "code:src/game/h128/capstan.js:198 ('באגודל שמאל' גם במחשב; MOUSE מיובא ולא בשימוש); still:pc/02-ready.jpg"}
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.stateLost=false; still:pc/03-wheel-out.jpg"},
+        {"test_he": "אחרי סיבוב המטרה בפריים ואין קיר מסתיר", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (קיר ממלא 3/4 מסך, הכננת חתוכה בקצה); measure:probes.right-drag.after.look={u:0.168,yaw:0.576,play:true}"},
+        {"test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "still:pc/11-hit.jpg (איש הטריז כ-20px, המזחלת והדלת רחוקות וקטנות)"},
+        {"test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills 07-14 cam.pos=[-37,32,8] קבוע"},
+        {"test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h128/capstan.js:60 X.kohen(false)"},
+        {"test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h128/capstan.js:164,179 (שוטים לתלייה ולהעלאה); אין צילום סיום: הרובוט לא הגיע לראש הכבש"}
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: המזחלת על מסלול קבוע (sledgeAt), אין התנגשות אמיתית לבדוק"},
+        {"test_he": "אין ריחוף ושקיעה (דמויות עומדות נכון)", "result": "fail", "evidence": "still:pc/11-hit.jpg; still:pc/02-ready.jpg; still:phone/10-edge-rapid-taps.jpg; code:src/game/h109/kit.js:102-104; code:src/game/dmuyot/crowd-dmut.js:41"},
+        {"test_he": "משקל מורגש (המזחלת מגיבה באיחור)", "result": "unknown", "evidence": "code:src/game/h128/model.js:385-389 (TAU_V); דורש בדיקה חיה"},
+        {"test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h128/capstan.js:79-80,128 (שפשוף הלוך-חזור נספר); code:src/game/h128/model.js:404-420,423 (מנוחה בכל שקע והקשות שגויות בלי מחיר)"}
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg; code:src/game/h128/capstan.js:17 (BOOK.s06)"},
+        {"test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h128/world.js:395-397 (שתי הכנפות תלויות כש-capstan גמור); אין צילום אחרי סיום"},
+        {"test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h128/capstan.js:220 (כבש, מזחלת, כננת, חבלים וטריזים מוסרים) אבל code:src/game/h128/capstan.js:166 (הכנף הדרומית מועברת ל-PR.root ולא נכנסת ל-all, לא מוסרת)"},
+        {"test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases.reload-mid-play.progressKept=true, scoreKept=true"},
+        {"test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h128/capstan.js:188; measure:edge.cases.reload-mid-play.doubled=false"}
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; profiles.pc.consoleErrors=[]; edge.consoleErrors=[]"},
+        {"test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases.rapid-taps.delta all 0, nextTapTaken=true"},
+        {"test_he": "עזיבת אצבע/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases.release-mid-drag.stuck.pointersStillDown=0; cancel-mid-drag same"},
+        {"test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases.reload-mid-play.restartedClean=true, doubled=false"},
+        {"test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:play.ended=false (לא הושג סיום); exploit.skipped='row time budget'"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אנשי הכננת שוכבים על הרצפה בהשתחוויה במקום לדחוף את המוטות",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        {"type": "still", "ref": "pc/11-hit.jpg"},
+        {"type": "still", "ref": "pc/02-ready.jpg"},
+        {"type": "still", "ref": "phone/10-edge-rapid-taps.jpg"},
+        {"type": "code", "ref": "src/game/h109/kit.js:102-104 (push: bow = 0.45..0.6 + w.lean)"},
+        {"type": "code", "ref": "src/game/h128/capstan.js:98 (w.lean = 0.15 + 0.45*F)"},
+        {"type": "code", "ref": "src/game/dmuyot/crowd-dmut.js:41 (bow > 0.6 → 'bow' = Full_Prostration, dmuyot/index.js:80)"}
+      ],
+      "child_impact_he": "הילד מסובב את הכננת ורואה ארבעה אנשים שוכבים על הבטן מתחת למוטות. זה נראה שבור ומצחיק, לא כמו צוות שמושך משא כבד. ככל שהצוות מתעייף, הם שוכבים כל הזמן.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/dmuyot/crowd-dmut.js:41",
+      "fix_he": "להפריד בין הטיית גוף של דוחף לבין השתחוויה: לתפקיד push להשתמש באנימציית Push_and_Walk_Forward, ולהעלות את סף ה-bow או לא להחיל אותו על תפקידי עבודה.",
+      "retest_he": "צילום בזמן סיבוב עם צוות רענן ועם צוות עייף (F>0.8): כל ארבעה עומדים ודוחפים. לבדוק גם תחנות אחרות עם role push.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה מדברת על אגודל, ואין שום פעולה במקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h128/capstan.js:198"},
+        {"type": "still", "ref": "pc/02-ready.jpg"},
+        {"type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false"},
+        {"type": "code", "ref": "src/game/h109/director.js:399 (Esc רק כשמבט העל פתוח)"}
+      ],
+      "child_impact_he": "ילד בן 13 במחשב קורא 'סובבו באגודל שמאל' ולא יודע מה לעשות עם העכבר. Esc לא מחזיר את המצלמה אחרי סיבוב, ורווח או מקש לא מורידים טריז.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h113/acts.js:17 (MOUSE קיים ולא בשימוש בשורה)",
+      "fix_he": "שורת הוראה לפי MOUSE ('גררו בעיגול סביב הכננת'), רווח לטריז, ו-Esc שמחזיר גם ממבט חלקי.",
+      "retest_he": "במחשב: השורה מדברת על עכבר; רווח מוריד טריז בשקע; Esc אחרי גרירה ימנית מחזיר את המצלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה בכפתור ימני מסובבת אל קיר, והכננת נחתכת בקצה המסך בזמן שהמשחק ממשיך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/04-right-drag.jpg"},
+        {"type": "measure", "ref": "profiles.pc.controls.probes.right-drag.after.look={u:0.168,yaw:0.576,play:true}"},
+        {"type": "measure", "ref": "profiles.pc.controls.cameraReturned=false"},
+        {"type": "code", "ref": "src/game/h109/look.js:8 (LOOK_PLAY yaw 1.0)"}
+      ],
+      "child_impact_he": "הילד מסתכל סביב ורואה רק קיר אבן. הכננת חצי מחוץ למסך, אבל המשחק עדיין במצב 'משחק', כך שאי אפשר לסובב בעיגול סביב התוף.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:167-171",
+      "fix_he": "להגביל את סיבוב המבט בתחנה הזו (act.lookYaw) או לבדוק שהתוף בפריים לפני שנשארים באזור 'play'; לא לאפשר זווית שבה קיר ממלא את המסך.",
+      "retest_he": "גרירה ימנית בכל כיוון: התוף והחבל בפריים, אין צילום של קיר בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדלת, המזחלת ואיש הטריז קטנים ורחוקים במצלמת העבודה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/11-hit.jpg"},
+        {"type": "still", "ref": "pc/07-play-capstan.jpg"}
+      ],
+      "child_impact_he": "הדבר שמעלים, הדלת, כמעט לא נראה. איש הטריז שצריך להקיש עליו הוא דמות קטנה בראש הכבש, ובטלפון עוד יותר קטן. קשה לראות מתי הזנב מעל השקע.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה שעוקבת אחרי המזחלת ליד שקע (מקרו קצר), או זווית שמראה את התוף ואת המזחלת יחד בגודל עבודה.",
+      "retest_he": "צילום ליד כל שקע: המזחלת והדלת לפחות 30% מרוחב המסך, איש הטריז ברור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר למשוך בשפשוף הלוך-חזור קרוב לתוף, בלי תנועה מעגלית",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h128/capstan.js:79-80 (כל תזוזת זווית מעל 18px מהמרכז נצברת)"},
+        {"type": "code", "ref": "src/game/h128/capstan.js:128 (Math.max(0, A.acc) לכל פריים: פריימים הפוכים נחתכים לאפס ולא מקוזזים)"},
+        {"type": "code", "ref": "src/game/h128/capstan.js:75 (לחיצה בכל מקום תופסת את התוף, בלי בדיקת קרבה)"}
+      ],
+      "child_impact_he": "ילד שמנסה לנצל מגלה שנענוע קטן ומהיר של העכבר ליד מרכז התוף מושך את הדלת. המחווה של 'לסובב כננת' הופכת לשפשוף.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצבור את הזווית לאורך זמן ולקזז תנועה הפוכה; לדרוש רדיוס מינימלי ביחס ל-drumR; לספור רק סיבוב רציף.",
+      "retest_he": "רובוט מנענע ±20 מעלות ליד המרכז: המזחלת לא זזה. סיבוב מלא כן מושך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין מחיר למנוחה בכל שקע ואין מחיר להקשה שגויה: התכנון נעלם",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h128/model.js:404-405 (על טריז העייפות יורדת 0.2 בשנייה)"},
+        {"type": "code", "ref": "src/game/h128/model.js:415-420 (הקשה שלא בזמן = 'clack' בלבד)"},
+        {"type": "code", "ref": "src/game/h128/model.js:423 (הניקוד לא תלוי במספר המנוחות או בהקשות)"}
+      ],
+      "child_impact_he": "האיפיון מבטיח 'מחליטים באילו שקעים לנוח'. בפועל עדיף תמיד לנוח בכל אחד משישת השקעים ולהקיש שוב ושוב על איש הטריז עד שזה נתפס. אין החלטה, רק המתנה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת למנוחה מחיר (החבל מתקרר, הצוות מאבד קצב, או בונוס על פחות מנוחות), ולהקשה מוקדמת תוצאה נראית (הטריז מחליק, הצוות מתעייף).",
+      "retest_he": "שני ריצות: מנוחה בכל שקע מול מנוחה בשניים; הציון או התוצאה שונים. 20 הקשות לא מורידות טריז מחוץ לחלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכנף הדרומית של ההנפשה לא מוסרת בסוף ונשארת כעותק ליד הכנף של העולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h128/capstan.js:166 (lf מועברת ל-PR.root, לא נוספת ל-all)"},
+        {"type": "code", "ref": "src/game/h128/capstan.js:220 (end מסיר רק את all)"},
+        {"type": "code", "ref": "src/game/h128/world.js:395-397 (העולם בונה leafS משלו)"}
+      ],
+      "child_impact_he": "אחרי התחנה יש שתי כנפות דרומיות באותו מקום (הבהוב או עובי כפול). כשסוגרים את השער בהמשך באותה ריצה, העותק עלול להישאר פתוח. נעלם רק אחרי רענון.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוסיף את lf ל-all (או להסיר אותו ב-end) ולתת לעולם להציג את הכנף התלויה.",
+      "retest_he": "לסיים את התחנה, לזום החוצה ולספור כנפות; להמשיך לסגירת השער באותה ריצה ולוודא ששתי הכנפות נסגרות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון באמצע ההעלאה מחזיר את הדלת לתחתית הכבש",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h128/capstan.js:162 (st.cap נשמר רק בראש הכבש)"},
+        {"type": "measure", "ref": "edge.cases.reload-mid-play.after.actT=3.56, line='הכננת והכבש: המחשה…'"}
+      ],
+      "child_impact_he": "ילד שיצא באמצע מתחיל את כל ההעלאה מחדש. לא נמחק כלום מהשלב, אבל העבודה של דקה הולכת לאיבוד.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור את השקע האחרון שבו הונח טריז (lastWedge) ולהתחיל ממנו.",
+      "retest_he": "טריז בשקע 3, רענון: המזחלת מתחילה בשקע 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-2 מיליון משולשים ו-562 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.load[0]: calls=562, sceneCalls=274, triangles=1980128, geometries=855"}
+      ],
+      "child_impact_he": "פי 4 מתקציב המשולשים לנייד ופי 2 בקריאות. בטלפון אנדרואיד חלש זה עלול לקרטע. לא הוכח: דורש מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; אם יש פגיעה, לצמצם את מודל בית השער ואת הדמויות הרחוקות בזמן התחנה.",
+      "retest_he": "renderer.info בטלפון בזמן התחנה ו-FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת עובד וחוזר בדיוק לאותה נקודה בלי לאבד מצב, ומצבי קצה (הקשות מהירות, עזיבה, רענון) לא שוברים ולא מכפילים.",
+    "worst": "אנשי הכננת שוכבים על הרצפה בהשתחוויה במקום לדחוף, והמכניקה ניתנת לעקיפה: שפשוף במקום סיבוב, מנוחה בכל שקע והקשות בלי מחיר.",
+    "prototype": "במחשב: הוראה של אגודל, אין מקלדת, מבט ימני שמסתובב אל קיר, והדלת שמעלים קטנה ורחוקה.",
+    "needs_live": [
+      "האם המזחלת מרגישה כבדה ומאחרת אחרי הסיבוב",
+      "האם אפשר להשלים את ההעלאה בכדקה וחצי (הרובוט לא הגיע לראש הכבש ב-145 שניות)",
+      "סוף התחנה: תלייה, משיכה לאחור, וירידת הכבש והכננת בצילום",
+      "עותק הכנף הדרומית אחרי הסיום ובסגירת השער",
+      "ניצול בשפשוף הלוך-חזור בעכבר",
+      "FPS בטלפון עם 2 מיליון משולשים",
+      "עוצמת הזמזום של החבל ונשימות הצוות"
+    ]
+  },
+  "sources_flags": [
+    {"claim_he": "אנשי הצוות מוצגים בהשתחוויה מלאה (Full_Prostration) בעזרה בזמן עבודה בכננת; השתחוויה היא מעשה פולחני ולא תנוחת עבודה", "rule_or_source": "כלל 5 ברשימת הכללים: 'הדמויות בצד בונות, לא עומדות ומסתכלות'", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "התשתית של המחשב עובדת (זום בגלגלת, מבט בכפתור ימני, אין שגיאות, מצבי קצה יציבים), אבל אנשי הכננת שוכבים על הרצפה במקום לדחוף, וזה כשל S1. המכניקה ניתנת לעקיפה בשפשוף ובמנוחה בכל שקע, ובמחשב אין מקלדת וההוראה מדברת על אגודל. כלל 69 מתקיים בקוד עבור הכבש והכננת, אבל כנף ההנפשה לא מוסרת, ואין צילום סיום שמאשר זאת."
+}

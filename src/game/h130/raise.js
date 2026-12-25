@@ -12,6 +12,7 @@
 import { RAISE_LV, CRADLE, BAL, COL_H, FINGER, colFresh, colStep, leanAfter, colPts, wedge, LOSS, QUICK } from './model.js';
 import { SH130, GEO, Y, mats, colMesh, shearLegs, label, box } from './world.js';
 import { fingers, MOUSE } from '../h113/acts.js';
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { clamp, lerp, ease } from '../h109/kit.js';
 import { BOOK } from '../world/grid.js';
 
@@ -118,7 +119,7 @@ export function raiseAct(X, o) {
       all.push(box(X, M.n5cedarD, Math.min(top.x, tip.x) - 0.04, tip.y - 0.04, Math.min(top.z, tip.z) - 0.04, Math.max(top.x, tip.x) + 0.04, tip.y + 0.04, Math.max(top.z, tip.z) + 0.04));
       const lean = A.lean[i], mark = { x: foot().x + dir[0] * 0.95, z: foot().z + dir[1] * 0.95 }, bob = new T.Vector3(mark.x + dir[0] * lean * F * VS, Y.PLINTH_TOP + 0.4, mark.z + dir[1] * lean * F * VS);
       const ln = PR.rope(4, 0.012); ln.set({ x: bob.x, y: tip.y, z: bob.z }, { x: bob.x, y: bob.y + 0.12, z: bob.z }, 0); lines.push(ln);
-      const bm = new T.Mesh(new T.ConeGeometry(0.1, 0.24, 8), M.n5lead); bm.rotation.x = Math.PI; bm.position.copy(bob); PR.root.add(bm); all.push(bm); bobs.push(bob);
+      const bm = new T.Mesh(OR ? new T.LatheGeometry([[0, 0.12], [0.035, 0.118], [0.1, 0.06], [0.104, 0.02], [0.088, -0.02], [0.03, -0.09], [0.028, -0.115], [0.012, -0.15], [0, -0.155]].reverse().map(([x, y]) => new T.Vector2(x, y)), 16) : new T.ConeGeometry(0.1, 0.24, 8), M.n5lead); bm.rotation.x = Math.PI; bm.position.copy(bob); PR.root.add(bm); all.push(bm); bobs.push(bob);
       all.push(box(X, M.n5cedarL, mark.x - Math.abs(dir[0]) * 0.5 - Math.abs(dir[1]) * 0.07, Y.PLINTH_TOP, mark.z - Math.abs(dir[1]) * 0.5 - Math.abs(dir[0]) * 0.07, mark.x + Math.abs(dir[0]) * 0.5 + Math.abs(dir[1]) * 0.07, Y.PLINTH_TOP + 0.03, mark.z + Math.abs(dir[1]) * 0.5 + Math.abs(dir[0]) * 0.07));
       for (let k = -2; k <= 2; k++) { const x = mark.x + dir[0] * k * F * VS, z = mark.z + dir[1] * k * F * VS; all.push(box(X, k === 0 ? M.n5green : M.n5dark, x - (dir[1] ? 0.09 : 0.012), Y.PLINTH_TOP + 0.03, z - (dir[0] ? 0.09 : 0.012), x + (dir[1] ? 0.09 : 0.012), Y.PLINTH_TOP + 0.045, z + (dir[0] ? 0.09 : 0.012))); }
     }

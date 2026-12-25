@@ -1,0 +1,8 @@
+--- src/game/dmuyot/olam.js
++++ src/game/dmuyot/olam.js
+@@ -17,0 +18,2 @@
++const FEET = (() => { try { return !/[?&#]feet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
++const glass = (m) => FEET && !Array.isArray(m.material) && !!m.material && m.material.transparent === true && m.material.depthWrite === false;   // ── tzevet-2 ── (D2-155, D2-69: a see-through plan, outline, glow or ghost is no floor) ──
+@@ -44 +46 @@
+-    if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !mine(m)) meshes.push(m); }); }
++    if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !glass(m) && !mine(m)) meshes.push(m); }); }

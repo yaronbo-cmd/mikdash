@@ -9,6 +9,7 @@
  *    open for the steps the child lays (stages.floorHook: he walks up them).
  * One group = two meshes (wood with vertex colours; both lattice layers on one tiling texture), its modules in order in the buffers,
  * so the WAVE (§2) reveals it module by module by the draw range. */
+import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-10 ──
 import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
 import { paintTablet } from './tablet3.js';
@@ -159,7 +160,7 @@ function stepsBuild(X, st) {
     const s = stepOf(k), laid = k <= n;
     // the prepared seat (§3.3: a stepped bed, ready like a scaffold): its top half an amah under the step's top, set back a hand
     const seat = new T.Mesh(new T.BoxGeometry(s.D, s.top - (laid ? 0.5 : 0.45), W - 0.04), M.seat); seat.position.set(s.face - s.D / 2, (s.top - (laid ? 0.5 : 0.45)) / 2, zc); seat.receiveShadow = true; G.add(seat);
-    if (laid) { const e = err[k - 1] || 0, m = new T.Mesh(new T.BoxGeometry(s.D, 0.5, W - 0.06), M.step); m.position.set(s.face - s.D / 2 + e, s.top - 0.25, zc); m.castShadow = true; m.receiveShadow = true; G.add(m); }
+    if (laid) { const e = err[k - 1] || 0, m = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, W - 0.06, 0.02) : new T.BoxGeometry(s.D, 0.5, W - 0.06), M.step); m.position.set(s.face - s.D / 2 + e, s.top - 0.25, zc); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   }
   // the podium's own core behind the flight (the opening is keyed half an amah into it)
   const c = new T.Mesh(new T.BoxGeometry(S.podium - S.x0, n >= 12 ? 6 : 5.5, W - 0.02), M.stone); c.position.set((S.x0 + S.podium) / 2, (n >= 12 ? 6 : 5.5) / 2, zc); G.add(c);
@@ -262,6 +263,7 @@ export function initWorld3(X) {
 /** the world against the save (cheap when nothing changed) */
 export function syncWorld3(X, st) {
   if (!W3.G) initWorld3(X);
+  if (W3.gold) W3.gold.visible = !over(X, 'sorag');   // ── tzevet-10 ── (the drawing on the floor goes when the ring stands: it lay there for ever)
   for (const id of [...PLACES, 'C', ...CORNER_IDS]) if (W3.keys[id] !== keyOf(st, id)) placeBuild(X, st, id);
   pillarsBuild(X, st); mastsBuild(X, st); marksBuild(X, st);
   const sk = JSON.stringify(st.steps); if (W3.stepsKey !== sk) { W3.stepsKey = sk; stepsBuild(X, st); }

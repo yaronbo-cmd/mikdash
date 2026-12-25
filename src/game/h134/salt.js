@@ -6,6 +6,9 @@
  *   createSalt(X, { at, corner, onDone }) → { on, update(dt), down(f), move(f), up(f), helperDown(f), helperMove(f), wheel(n), grip(f), dbg() }
  */
 import { mats11 } from './look.js';
+import { OR } from '../olam/tnu-or.js';
+/** ── tzevet-10 ── (object 62: a white tile): broken facets, as of a lump hewn from Sodom's salt */
+function crystal(g) { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), n = Math.sin(x * 61 + y * 37) * Math.sin(y * 53 - x * 29); P.setZ(i, z + (z > 0.05 ? 0.02 * n : 0)); } g.computeVertexNormals(); return g; }
 
 const TURN0 = { SE: -45, NE: -30, NW: -30, SW: -45 };   // (the lump comes turned this far from the notch: fixed, rule 56; build 134, the review: shorter — two or three taps of +15°, never twenty)
 export const SALT = Object.freeze({ OK: 12, PUSH: 26, STEP: 15, R: 0.16 });
@@ -14,7 +17,7 @@ export function createSalt(X, o) {
   const at = new T.Vector3(...o.at), cam = X.camera;
   const shape = new T.Shape(); const R = SALT.R; shape.moveTo(-R, -R * 0.6); shape.lineTo(R * 0.9, -R * 0.75); shape.lineTo(R * 0.55, R * 0.8); shape.lineTo(-R * 0.35, R * 0.55); shape.closePath();
   const notch = new T.Mesh(new T.ShapeGeometry(shape), Mt.y11hollow); root.add(notch);
-  const lump = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: false }), Mt.y11salt); lump.castShadow = true; root.add(lump);
+  const lump = new T.Mesh(OR ? crystal(new T.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 2 })) : new T.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: false }), Mt.y11salt); lump.castShadow = true; root.add(lump);
   const S = { on: true, a: TURN0[o.corner] || 60, f: null, h: null, pushed: false, t: 0, push: 0, ok: false };
   const face = () => { const q = cam.quaternion.clone(); return q; };
   const toward = () => cam.position.clone().sub(at).normalize();

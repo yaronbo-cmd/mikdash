@@ -23,6 +23,12 @@ import { KAMUT_ACT } from './act-kamut.js';
 import { ISHUR_ACT } from './act-ishur.js';
 import { initWorld0, frameWorld0, restWorld0, sync0, W0, groundLine, pointOf } from './world0.js';
 import { shownGround } from '../h139/act3d.js';
+// ── s0v2 ── (23.12: the rebuilt stage 0 — measuring, the plan, readiness — in place of the four documents; ?s0new=0 = as build 174) ── /s0v2 ──
+import { V2 } from './plan0.js';
+import { MEDIDA_ACT } from '../s0v2/act-medida.js';
+import { TOCHNIT_ACT } from '../s0v2/act-tochnit.js';
+import { MUCHANUT_ACT } from '../s0v2/act-muchanut.js';
+import { allSegs } from '../s0v2/kit.js';
 import { SH as SH1 } from '../h139/world3d.js';
 
 export const PLAN = Object.freeze([...PLAN0, ...PLAN1]);
@@ -42,8 +48,8 @@ function tapOr(X, ms) {
  *  the rig (the sages' level at the sample wall) */
 export function stationOf0(doc, lv, region) {
   if (doc === 'seker') return { region, station: region + ':survey' };
-  if (doc === 'gram') return { region, station: 'table' };
-  if (doc === 'kamut') return { region, station: 'yard:wax' };
+  if (doc === 'gram') return V2 ? { region: 'sw', station: 'sw:p4' } : { region, station: 'table' };
+  if (doc === 'kamut') return V2 ? { region: 'sw', station: 'sw:c2' } : { region, station: 'yard:wax' };
   return { region, station: lv === 2 ? 'yard:wall' : 'yard:rig' };
 }
 
@@ -79,7 +85,7 @@ export function createH140(save, mk = createH139) {   // ── ichud ── (bu
       if (m && m.s0) { if (!M.canDo(m) && !st.link) { s0.cur = null; return null; } s0.cur = m.id; st.cur = null; st.where = M.stationOf(m.k); return M.mission(); }
       s0.cur = null; return M1.pick(id);
     },
-    count() { return s0.ended ? M1.count() : [DOCS.filter((d) => S.has(d, 'sw', 1)).length, 4]; },
+    count() { return s0.ended ? M1.count() : [DOCS.filter((d) => S.has(d, 'sw', 1)).length, DOCS.length]; },
     finished() { return !!s0.ended && M1.finished(); },
     done(res = {}) {
       const m = M.mission(); if (!m) return null;
@@ -118,7 +124,7 @@ export function createH140(save, mk = createH139) {   // ── ichud ── (bu
         const need = DOCS.slice(0, DOCS.indexOf(off.k));
         for (const d of need) if (!S.has(d, 'sw', 1)) s0.sheets[`${d}:sw:1`] = { q: 'exact', stars: 3, errs: 0, seeded: 1 };
         if (off.k === 'gram' || off.k === 'kamut' || off.k === 'ishur') { if (!s0.lines.sw) s0.lines.sw = []; }
-        s0.lv[off.k] = off.lv; s0.cur = off.id; st.cur = null; st.where = stationOf0(off.k, off.lv, off.k === 'kamut' && off.lv === 3 ? 'global' : 'sw');
+        s0.lv[off.k] = off.lv; s0.cur = off.id; st.cur = null; st.where = stationOf0(off.k, off.lv, off.k === 'kamut' && off.lv === 3 && !V2 ? 'global' : 'sw');
         return M.mission();
       }
       s0.intro = 1; s0.ended = 1; s0.cur = null;
@@ -131,6 +137,7 @@ export function createH140(save, mk = createH139) {   // ── ichud ── (bu
 let X0 = null, M0 = null;
 /** the ending (§4): the slots, the old house, the three pulls, the full screen, the dive */
 async function ending(X, M) {
+  if (V2) return endingV2(X, M);
   const s0 = M.st.s0, e = E0('yard:board'), by = shownGround(X, e.x, e.z);
   globalThis.__H140_ENDING = true;   // (s0.ended only after the pulls: the director may ask before() again meanwhile — no second film over it)
   near(X, true);
@@ -139,7 +146,7 @@ async function ending(X, M) {
   await beat(X, 1100);
   await slotsDrag(X, M);
   // 2. the board: all three there; the camera passes slowly over the old house, whole
-  X.line('שלושת המסמכים בלוח. והבית הישן עומד שלם', 0);
+  X.line('שלושת המסמכים בלוח. בבית הישן נוגעים רק כשהכול מוכן', 0);
   const H = BOOK.s00.oldhouse, hx = (H.x0 + H.x1) / 2, hy = W0.house ? W0.house.y0 : shownGround(X, hx, 0);
   X.shot([hx + 110, hy + 70, 60], [hx, hy + 30, 0], 1.5); await tapOr(X, 1500);   // (the review of build 140: short, the pulls are the peak)
   // 3. the plan's tab: three pulls, the leaves open over the Mount and the locked lines stretch in gold
@@ -154,6 +161,33 @@ async function ending(X, M) {
   X.shot([-200, 120, 470], [-280, 0, 330], 2.2); await beat(X, 2300);
   near(X, false);
   globalThis.__H140_UNFOLDED = true;   // (stage 01's own opening goes on without its blueprint film: this was it)
+  globalThis.__H140_ENDING = false;
+  sync0(X, M);
+}
+/** ── s0v2 ── the ending of the rebuilt stage 0: no slots and no tab. The camera over the old house, the whole plan in gold on the Mount
+ *  (what the child drew), the full screen, and down to the south-west corner where the stakes are in. ── /s0v2 ── */
+async function endingV2(X, M) {
+  const s0 = M.st.s0;
+  globalThis.__H140_ENDING = true;
+  near(X, true);
+  const T = X.THREE, G = new T.Group(); G.name = 's0v2-ending'; X.props.root.add(G);
+  const gold = new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0, depthWrite: false, depthTest: false, side: T.DoubleSide });
+  for (const sg of allSegs()) groundLine(X, G, gold, { x: sg[0], z: sg[1] }, { x: sg[2], z: sg[3] }, 7, 0.7);
+  const H = BOOK.s00.oldhouse, hx = (H.x0 + H.x1) / 2, hy = W0.house ? W0.house.y0 : shownGround(X, hx, 0);
+  X.line(DOCS.includes('kamut') ? 'המדידה, התוכנית והאבנים מוכנות. בבית הישן נוגעים רק כשהכול מוכן' : 'המדידה והתוכנית מוכנות, והעגלות כבר מועמסות. בבית הישן נוגעים רק כשהכול מוכן', 0);   // ── bitul 0–2 ── ── /bitul ──
+  X.shot([hx + 150, hy + 120, 140], [hx, hy + 20, 0], 1.6);
+  const t0 = performance.now(), fade = () => { const k = Math.min(1, (performance.now() - t0) / 1800); gold.opacity = 0.9 * k; if (k < 1) requestAnimationFrame(fade); }; requestAnimationFrame(fade);
+  await tapOr(X, 1800);
+  X.shot([20, 760, 820], [-10, 0, 40], 2.0); await tapOr(X, 2400);
+  s0.ended = 1; X.save(); globalThis.__H140_SHOW1 = true;
+  try { X.sparks(-280, shownGround(X, -280, 380) + 6, 380, 40); } catch (er) { /* */ }
+  try { await X.perfectScreen('הכול מוכן', 'הדרום־מערב מוכן לבנייה!'); } catch (er) { /* */ }
+  try { X.bonus(250, 'h140-ready', 'הדרום־מערב מוכן לבנייה'); } catch (er) { /* */ }
+  X.line('');
+  X.shot([-200, 120, 470], [-280, 0, 330], 2.2); await beat(X, 2300);
+  near(X, false);
+  setTimeout(() => { try { G.parent && G.parent.remove(G); } catch (er) { /* */ } }, 8000);
+  globalThis.__H140_UNFOLDED = true;
   globalThis.__H140_ENDING = false;
   sync0(X, M);
 }
@@ -255,7 +289,7 @@ export function makePack00(env = {}, base = makePack01) {   // ── ichud ─�
     get name() { return M0 && M0.st && M0.st.s0 && !M0.st.s0.ended ? 'התכנון' : 'אתר הר הבית'; },
     PLAN,
     ACTS: {
-      ...P1.ACTS, seker: SEKER_ACT, gram: GRAM_ACT, kamut: KAMUT_ACT, ishur: ISHUR_ACT,
+      ...P1.ACTS, seker: V2 ? MEDIDA_ACT : SEKER_ACT, gram: V2 ? TOCHNIT_ACT : GRAM_ACT, kamut: V2 ? MUCHANUT_ACT : KAMUT_ACT, ishur: ISHUR_ACT,
       __init(X) { P1.ACTS.__init(X); initWorld0(X); },
       __sh: P1.ACTS.__sh,
       __frame(dt, X) { P1.ACTS.__frame(dt, X); frameWorld0(dt, X); try { if (SH1.g) SH1.g.visible = !(M0 && M0.st && M0.st.s0 && !M0.st.s0.ended) || !!globalThis.__H140_SHOW1; } catch (e) { /* */ } },   // (stage 01's blueprint and stations are not on the Mount before the plan is drawn: they appear with the ending's third pull)
@@ -271,8 +305,8 @@ export function makePack00(env = {}, base = makePack01) {   // ── ichud ─�
     unitEnd(m, M) {
       if (!m || !m.s0) return P1.unitEnd(m, M);
       const L = M.st.last || {};
-      if (L.mount) return { title: 'ההר מוכן לבנייה!', sub: 'ארבעת המסמכים, בכל ארבעת האזורים', bonus: 'ההר מוכן לבנייה' };
-      if (L.gold && L.gold.length && M.st.s0.ended) return { title: `${RN(L.gold[0])}: מוכן לבנייה`, sub: 'ארבעת המסמכים של האזור. הקווים שלו בזהב מלא', bonus: `גיליון ${RN(L.gold[0])}` };
+      if (L.mount) return { title: 'ההר מוכן לבנייה!', sub: V2 ? (DOCS.includes('kamut') ? 'המדידה, התוכנית והאבנים, בכל ארבעת האזורים' : 'המדידה והתוכנית, בכל ארבעת האזורים') : 'ארבעת המסמכים, בכל ארבעת האזורים', bonus: 'ההר מוכן לבנייה' };
+      if (L.gold && L.gold.length && M.st.s0.ended) return { title: `${RN(L.gold[0])}: מוכן לבנייה`, sub: V2 ? 'כל הפעולות של האזור מוכנות' : 'ארבעת המסמכים של האזור. הקווים שלו בזהב מלא', bonus: `גיליון ${RN(L.gold[0])}` };
       return null;
     },
     pullView(m, M) {
@@ -306,12 +340,12 @@ function opening0(X, M) {
       X.shot([180, 520, 520], [hx, 0, 60], 0.01);
       X.shot([60, 260, 300], [hx, 20, 0], 3.0);
       const skipped = await tapOr(X, 3000);
-      if (!skipped) { const y = E0('yard'); X.line('בחצר ההכנות מחכה לוח האישורים, וחריציו ריקים', 0); X.shot([y.x + 30, 40, y.z + 34], [y.x, 0, y.z], 2.4); await tapOr(X, 2600); }
+      if (!skipped && !V2) { const y = E0('yard'); X.line('בחצר ההכנות מחכה לוח האישורים, וחריציו ריקים', 0); X.shot([y.x + 30, 40, y.z + 34], [y.x, 0, y.z], 2.4); await tapOr(X, 2600); }
       X.line(''); near(X, false);
     }
     // the first success: the first survey station of the south-west (the act starts as he stands there)
     const v = M.visitOf('seker'); if (v) M.pick(v.id);
-    try { const sp = SEKER_ACT.stand(v, X); X.hero.setPos(sp.x - 6, sp.z, Math.atan2(6, 0)); } catch (e) { /* */ }
+    try { const sp = (V2 ? MEDIDA_ACT : SEKER_ACT).stand(v, X); X.hero.setPos(sp.x - 6, sp.z, Math.atan2(6, 0)); } catch (e) { /* */ }
     X.save();
   })();
 }

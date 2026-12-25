@@ -1,6 +1,11 @@
 /* ── build 157 ── h157/world157.js — what the shift leaves in the world (§1.1 "links between the stations are physical"): the ash the
  * child set east of the kevesh, the pyre he built on the altar's east (the card's parts burn on it), the altar's fire, the moon's night.
  * Drawn from the shift's save (M.link(), M.shift().res) on every sync; a new shift starts clean. Not an act: its own group in the props. */
+import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-10 ──
+import * as NISH from '../olam/tnu-nish.js';
+import { panMesh } from '../olam/tnu-props.js';
+import { BOOK } from '../world/grid.js';
+import { ownPyre } from '../olam/tnu-beit.js';
 import { ambientDmut } from '../dmuyot/index.js';   // ── m168d ──
 import { dmutOn, GOVA } from '../dmuyot/gova.js';   // ── m168d ──
 import { SB, TOP, FL } from './kit157.js';
@@ -26,21 +31,26 @@ export function sync(X, M) {
   if (key === W7.key) return; W7.key = key;
   while (g.children.length) g.remove(g.children[0]);
   const helped = (s && s.helped) || [];
+  if (TNUOT) try { const K = BOOK.s12 && BOOK.s12.kiyor; if (K) { let y = X.ground(K.x, K.z); if (!Number.isFinite(y) || y > K.y0) y = FL; NISH.kan(T, g, K.x, K.z, y, K.y0, K.r0, BOOK.s12.pit && BOOK.s12.pit.box); } } catch (e) { /* */ }
   // the ash east of the kevesh (the child's, or the helper's)
-  if (res.deshen || helped.includes('deshen')) { const a = new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); a.position.set(SB.deshen.place.x, FL + 0.25, SB.deshen.place.z); g.add(a); }
+  const ash7 = !!res.deshen || helped.includes('deshen');
+  if (!TNUOT && ash7) { const a = new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); a.position.set(SB.deshen.place.x, FL + 0.25, SB.deshen.place.z); g.add(a); }
   // the pyre (the child's layout; the helper's: the gold template)
   const pyre = link.pyre || ((res.maaracha || helped.includes('maaracha')) ? [[0.5, 2.1, 3.7, 5.3, 6.9].map((x) => ({ x, w: 'teena' })), [2.1, 3.7, 5.3].map((x) => ({ x, w: 'egoz' }))] : null);
+  ownPyre(X, !!pyre);   // ── tzevet-5 ── (his own pyre in the model's place)
+  if (TNUOT) NISH.w7(T, g, { ash: ash7, pyre, D: SB.deshen, P, TOP, FL, U, MAR });
   if (pyre) {
-    for (const [L, row] of pyre.entries()) for (const q of row) {
+    if (!TNUOT) for (const [L, row] of pyre.entries()) for (const q of row) {
       const m = new T.Mesh(new T.CylinderGeometry(0.24, 0.24, MAR.LEN * U, 7), mat(T, BARK[q.w] || '#8A6A3A', { emissive: '#FF4A00', emissiveIntensity: 0.35 }));
       if (L === 0) { m.rotation.z = Math.PI / 2; m.position.set(P.x, TOP + 0.26, P.z + (q.x - MAR.BED / 2) * U); } else { m.rotation.x = Math.PI / 2; m.position.set(P.x - (q.x - MAR.BED / 2) * U, TOP + 0.74, P.z); }
       g.add(m);
     }
     const f = new T.PointLight('#FF8A3A', 120, 26, 1.6); f.position.set(P.x, TOP + 3, P.z); g.add(f);
+    if (TNUOT) return;
     const flame = new T.Mesh(new T.ConeGeometry(1.2, 2.6, 8), new T.MeshBasicMaterial({ color: '#FFB050', transparent: true, opacity: 0.8 })); flame.position.set(P.x, TOP + 1.9, P.z); flame.name = 'h157-flame'; g.add(flame);
   }
 }
-export function frameWorld(dt) { const g = W7.g; if (!g) return; const f = g.getObjectByName('h157-flame'); if (f) { const t = performance.now() / 1000; f.scale.set(1, 1 + 0.15 * Math.sin(t * 11) + 0.08 * Math.sin(t * 23), 1); } void dt; }
+export function frameWorld(dt) { const g = W7.g; if (!g) return; if (TNUOT) NISH.tick(g); const f = g.getObjectByName('h157-flame'); if (f) { const t = performance.now() / 1000; f.scale.set(1, 1 + 0.15 * Math.sin(t * 11) + 0.08 * Math.sin(t * 23), 1); } void dt; }
 export function clearWorld() { if (W7.g) { while (W7.g.children.length) W7.g.remove(W7.g.children[0]); W7.key = ''; } }
 /* ── rule 67 r1 (Gemini 7.6, ChatGPT 8.4): the mountain's helper is SEEN doing the work, in fast motion, in the world — not a caption.
  *  deshen: a kohen with the pan walks from the heap over the altar's top, down the kevesh to the place east of it, and the ash heap
@@ -64,8 +74,8 @@ export async function helperLive(X, M, h, wait) {
   try {
     if (h === 'deshen') {
       const D = SB.deshen, path = [[D.heap.x, TOP, D.heap.z], [D.heap.x - 2, TOP, 10], [D.heap.x - 2, FL, 40], [D.place.x, FL, D.place.z]];
-      const pan = new T.Mesh(new T.BoxGeometry(0.7, 0.12, 0.5), mat(T, '#B88A4A', { metalness: 0.6, emissive: '#FF6A20', emissiveIntensity: 0.25 })); pan.position.set(0.7, 1.4, 0); k.add(pan);
-      const ash = new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); ash.position.set(D.place.x, FL + 0.25, D.place.z); ash.scale.setScalar(0.01); g.add(ash);
+      const pan = TNUOT ? new T.Group().add(panMesh(T, 0.4, 0.2, '#B9BEC6', 0.7), NISH.coals(T, 0.7, 2, 18)) : new T.Mesh(new T.BoxGeometry(0.7, 0.12, 0.5), mat(T, '#B88A4A', { metalness: 0.6, emissive: '#FF6A20', emissiveIntensity: 0.25 })); pan.position.set(0.7, 1.4, 0); k.add(pan);
+      const ash = TNUOT ? NISH.ashHeap(T, 0.95, 0.42, 3) : new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); ash.position.set(D.place.x, FL + (TNUOT ? 0 : 0.25), D.place.z); ash.scale.setScalar(0.01); g.add(ash);
       X.shot(D.down.eye, D.down.aim, 0.6);
       for (let i = 0; i <= N; i++) {
         const u = i / N, p = lerpPath(path, Math.min(1, u * 1.15)); k.position.set(p[0], p[1], p[2]);
@@ -81,13 +91,13 @@ export async function helperLive(X, M, h, wait) {
       const lay = [...[0.5, 2.1, 3.7, 5.3, 6.9].map((x) => [0, x]), ...[2.1, 3.7, 5.3].map((x) => [1, x])];
       for (let i = 0; i < lay.length; i++) {
         const [L, x] = lay[i];
-        const m = new T.Mesh(new T.CylinderGeometry(0.24, 0.24, MAR.LEN * U, 7), mat(T, L ? '#6B4A2E' : '#9A9690', { emissive: '#FF4A00', emissiveIntensity: 0.05 }));
-        if (L === 0) { m.rotation.z = Math.PI / 2; m.position.set(P.x, TOP + 0.26, P.z + (x - MAR.BED / 2) * U); } else { m.rotation.x = Math.PI / 2; m.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.74, P.z); }
+        const m = TNUOT ? NISH.logOf(T, MAR.LEN * U, 0.24, L ? 'egoz' : 'teena', 0, i) : new T.Mesh(new T.CylinderGeometry(0.24, 0.24, MAR.LEN * U, 7), mat(T, L ? '#6B4A2E' : '#9A9690', { emissive: '#FF4A00', emissiveIntensity: 0.05 }));
+        if (TNUOT) { m.rotation.y = L ? Math.PI / 2 : 0; if (L) m.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.7, P.z); else m.position.set(P.x, TOP + 0.24, P.z + (x - MAR.BED / 2) * U); } else if (L === 0) { m.rotation.z = Math.PI / 2; m.position.set(P.x, TOP + 0.26, P.z + (x - MAR.BED / 2) * U); } else { m.rotation.x = Math.PI / 2; m.position.set(P.x - (x - MAR.BED / 2) * U, TOP + 0.74, P.z); }
         g.add(m); logs.push(m); k.position.z = P.z + (x - MAR.BED / 2) * U + 1.4;
         try { X.play('thud'); X.dust(m.position.x, m.position.y, m.position.z, 4, 0.6); } catch (e) { /* */ }
         await wait(SECS * 1000 / (lay.length + 3));
       }
-      for (const m of logs) m.material.emissiveIntensity = 0.35;
+      for (const m of logs) (m.userData.bark || m.material).emissiveIntensity = TNUOT ? 0.12 : 0.35;
       try { X.play('light'); X.sparks(P.x, TOP + 1.5, P.z, 24); } catch (e) { /* */ }
       await wait(SECS * 1000 / (lay.length + 3) * 2);
     }

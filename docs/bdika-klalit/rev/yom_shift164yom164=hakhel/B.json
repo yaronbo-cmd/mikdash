@@ -1,0 +1,198 @@
+{
+  "row": "yom:shift164yom164=hakhel",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה (כולל שלב מסירת הספר בהקהל)", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:485 (give דורש אצבע שנייה בתפקיד under; לעכבר יש מצביע אחד, ואין חלופה ב-src/game/h160/kit160.js:27-73 וב-src/game/h139/act3d.js:106-118)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בפתיחת המשמרת, phase=film)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false; still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false, moved=0)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/08-play-mid.jpg (כרטיס DOM במרכז); phone640 דולג: measure:v2.errors" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=false" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (מצלמה צמודה לקיר כהה, כמעט כלום לא נראה); התחנה עצמה לא צולמה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:458-461,514-519 (הקורות, האנשים והמלך מצוירים דו־ממדית על קנבס העל; המצלמה HK.cam מכוונת לנקודה ריקה: src/game/world/grid.js:2544)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: לא צולם שלב פעיל" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "guess: הסיום לא הושג (measure:profiles.pc.play.ended=false)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (קורה נכנסת רק לשקע המתאים)", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:398-404 (fit משווה את דפוס השגמים)" },
+        { "test_he": "אין ריחוף ושקיעה; משקל מורגש", "result": "na", "evidence": "code:src/game/h164/act-shana.js:514-519 (אין חפצים תלת־ממדיים בתחנה, רק ציור דו־ממדי)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:478 (כל מגע שני בכל מקום במסך נחשב 'יד מתחת לספר'); code:src/game/h164/act-shana.js:481 (שלב הקריאה: הקשה בחצי ימין 7 פעמים)" },
+        { "test_he": "ניסוי וטעייה לא נותן ניקוד מלא", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:396 (err3: 40/20/10 לפי מספר הטעויות)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2543-2544 (בימה באמצע עזרת הנשים, כתובת בספר)" },
+        { "test_he": "הקישור של היום מביא את עבודת היום", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (במשמרת לימוד לא מוסיפים את פריטי היום); measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah], role=learn1" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:470 (build מוסיף רק כוהן; אין בימה תלת־ממדית בעולם, אין חיפוש של hakhel בקובצי העולם)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h164/act-shana.js:470 (אין כלים או פיגומים תלת־ממדיים שצריך להוריד; גם הבימה עצמה לא נבנית בעולם)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/index.js:409 (הקישור מוחק את השמירה בכל טעינה); code:src/game/h160/kit160.js:50 (snapshot באמצע תחנה קיים)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[]; measure:profiles.pc.pageErrors=[]; measure:errors=[]" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:413-414 + src/game/h164/act-shana.js:485 (בעכבר give תמיד מחזיר twoHands: אי אפשר להעביר את הספר)" },
+        { "test_he": "רענון לא שובר מצב", "result": "fail", "evidence": "code:src/game/index.js:409 (store.remove בכל טעינה עם הקישור)" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד או תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped); code:src/game/h164/m-shana.js:398 (fit מתעלם מקורה שכבר בשימוש)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעכבר אי אפשר לסיים את ההקהל: מסירת הספר דורשת שתי אצבעות",
+      "dim": 5, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:478" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:485" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:411-414" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-118" }
+      ],
+      "child_impact_he": "שחקן במחשב גורר את הספר למלך ושומע שוב ושוב 'הספר שוקע: אגודל שני מתחתיו'. לעכבר אין אגודל שני. הוא תקוע ולא יכול לסיים את התחנה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב: כפתור ימני מוחזק (או מקש רווח) נחשב היד השנייה. או לוותר על הדרישה כשאין מגע.",
+      "retest_he": "במחשב בעכבר בלבד: להגיע לשלב המסירה ולהעביר את הספר עד המלך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קישור 'הקהל' לא מביא את ההקהל: שחקן חדש מקבל משמרת לימוד רגילה",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:128" },
+        { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד בחר 'הקהל', רואה שורה 'היום: הקהל. המלך קורא בספר', ומקבל סידור, כיור ועולה. אין בימה ואין מלך. ביום אמיתי ההקהל מגיע רק בתש\"ץ.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:46-55",
+      "fix_he": "כשהיום כפוי, להוסיף את תחנת היום גם למשמרת לימוד, או לפתוח ישר את לוח התפקידים עם בקשת היום.",
+      "retest_he": "פרופיל נקי, #shift164#yom164=hakhel: תחנת ההקהל ברצף המשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום ואין מבט סביב בפתיחת המשמרת, לא בגלגלת ולא בצביטה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "בפתיחה הארוכה (פשפש, לוח היום, כרטיס) הילד מגלגל ומושך ימני ושום דבר לא זז. המסך כהה וקרוב לקיר, והוא לא יודע איפה הוא בעולם.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "להפעיל את זום הגלגלת והצביטה של הבמאי גם בשלבי הסרט והכרטיסים, עם חזרה לעמדה.",
+      "retest_he": "גלגלת, צביטה וכפתור ימני בפתיחה, בלוח היום ובתחנה עצמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת ההקהל מצוירת בדו־ממד: קורות כמלבנים, אנשים ומלך כאימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:458-461" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:514-534" },
+        { "type": "guess", "ref": "אין צילום של התחנה: הרובוט לא עבר את כרטיס 'יוצאים לעבודה'" }
+      ],
+      "child_impact_he": "הבימה, ההמון, חזן הכנסת, הכהן הגדול והמלך הם אימוג'י ומלבנים מעל העולם. זה נראה כמו אבטיפוס ולא כמו המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:27",
+      "fix_he": "בימת עץ תלת־ממדית בעזרת הנשים, קורות עם שגמים אמיתיים, ודמויות מהסט במקום אימוג'י.",
+      "retest_he": "צילום של כל ארבעת השלבים בתחנה, במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבימה שנבנתה לא נשארת בעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:470" },
+        { "type": "code", "ref": "src/game/world/grid.js:2544" }
+      ],
+      "child_impact_he": "הילד מרכיב בימה מקורות, אבל בעולם אין בימה, לא אחרי התחנה ולא בזום החוצה.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h160/kit160.js:27",
+      "fix_he": "להוסיף בימה תלת־ממדית בכתובת hakhel.bima שנבנית לפי הקורות ונשארת עד סוף היום.",
+      "retest_he": "אחרי שלב הבימה: זום החוצה ורואים את הבימה בעזרת הנשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'שתי ידיים מתחת לספר' עוקפים בכל מגע שני, והקריאה היא הקשה בלבד",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:478" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:481" }
+      ],
+      "child_impact_he": "בטלפון מספיק להניח אגודל בכל מקום במסך. בשלב הקריאה מקישים 7 פעמים בצד ימין בלי שום מיומנות.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "האגודל השני צריך להיות מתחת לספר ולזוז איתו. לקריאה לתת פעולה אמיתית או לקצר אותה לצפייה.",
+      "retest_he": "בטלפון: אגודל בפינה לא מאפשר מסירה; אגודל מתחת לספר כן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון עם הקישור מוחק את כל השמירה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409" }
+      ],
+      "child_impact_he": "ילד שרענן באמצע המשמרת חוזר לפשפש בבית המוקד, וכל מה שעשה נמחק.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/index.js:409",
+      "fix_he": "למחוק רק בכניסה הראשונה מהקישור, או לנקות את הקישור אחרי הטעינה.",
+      "retest_he": "לשחק תחנה, לרענן, לבדוק שההתקדמות נשארה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מתקציב הנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=366, triangles=1305116" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=610, triangles=2606348" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם עלול להיות איטי. אי אפשר לדעת בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם איטי, להוריד פרטים ולאחד רשתות בעולם הלילה.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בפתיחה ובתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו מסודר: קורה נכנסת רק לשקע המתאים, פקק במעבר צר מחזיר לבחירה, והמצב נשמר באמצע התחנה (m-shana.js:398-417, kit160.js:50).",
+    "worst": "במחשב אי אפשר לסיים את ההקהל, ובפרופיל חדש הקישור בכלל לא מביא את ההקהל.",
+    "prototype": "כל התחנה: מלבנים ואימוג'י על קנבס דו־ממדי מעל עולם כהה, בלי בימה אמיתית בעולם.",
+    "needs_live": [
+      "לאשר בדפדפן שבעכבר בלבד אי אפשר להעביר את הספר",
+      "צילומי התחנה עצמה: הרובוט נעצר בכרטיס 'יוצאים לעבודה'",
+      "מצבי קצה: רענון, הקשות מהירות, כניסה חוזרת (דולגו)",
+      "גודל 640x360",
+      "קצב פריימים בטלפון אמיתי",
+      "זום הגלגלת בתוך התחנה (לפי הקוד אמור לעבוד, לא נמדד)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "פריט 'הקהל' לא עובד במחשב: שלב מסירת הספר דורש שתי אצבעות ואין לו חלופה לעכבר. בפרופיל חדש הקישור נותן משמרת לימוד רגילה בלי ההקהל, ואין זום בפתיחה. התחנה עצמה מצוירת בדו־ממד ושום דבר ממנה לא נשאר בעולם."
+}

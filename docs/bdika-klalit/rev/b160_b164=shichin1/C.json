@@ -1,0 +1,227 @@
+{
+  "row": "b160:b164=shichin1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי (מסלול התעלה, מקום הבור) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:34-46"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/06-play-mid.jpg (הוראה של 13 מילים, בלי יד־רמז; דורש בדיקה חיה)"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:39 (בור בשורה העליונה נחשב 'רטוב' בלי שום תעלה) ; code:src/game/h160/m-mayim.js:46 (בור על קצה שרברובין מתמלא בלי תעלה) — ניקוד מלא בלי לחפור"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:53 (גשם שלא מילא מחזיר 'more', ממשיכים לחפור)"},
+        {"test_he": "אין חזרות מיותרות / אין זמן מת", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:140-141 (אין המתנה בין פעולות)"},
+        {"test_he": "אין הצלחה במזל או בלי המיומנות", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:39-46 (לחיצה ארוכה אחת על השורה העליונה + 'גשם' = 80/80 ומסך מושלם ברמה 1)"}
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h160/act-lishkot4.js:156 (התעלה מצוירת בפריים הבא) ; אין קלט אמיתי ביומן: measure:profiles.phone.eventLog.inputCount=0"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:137-141"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:145 (cistern: fanfare + רטט) ; still:phone/08-burst-end-1.jpg"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (gold → 'מדויק!') ; code:src/game/h157/kit157.js:79"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:phone/08-burst-end-1.jpg ; measure:profiles.phone.play.events[4]='perfect screen ... מושלם!'"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:phone/07-hit.jpg (הכיתוב '1 מתוך 1 מלאים' בגודל 20px על השורה העליונה של הלוח) ; code:src/game/h139/act3d.js:151 (נשאר 1.4 שניות)"},
+        {"test_he": "שום מצב לא משתנה בשקט: החפירה והגשם עצמם מורגשים", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:145 (חפירה = צליל 'ui' כללי ופס חום דק) ; code:src/game/h160/act-lishkot4.js:151,156 (המים מופיעים מיד, בלי זרימה, בלי ניתוז)"}
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:150-162 (כל המשחקון = מלבנים מעוגלים ועיגולים על קנבס דו־ממדי, אין build) ; still:pc/08-play-mid.jpg"},
+        {"test_he": "אבן, עפר ומים נבדלים בחומר", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:129 (CELLC: ארבעה גוונים חומים־אפורים שטוחים; מים = מלבן כחול #5AA8E8)"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (לוח משבצות חום מרחף מעל העזרה וההיכל)"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (משבצות של כ-20px; סלע ועפר נבדלים רק בגוון)"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:131-163 (אין kohenMesh ואין נחוניא; אין build) ; still:pc/08-play-mid.jpg"}
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:19-21 (רמה 2: שרברובין ועדשת סלע; רמה 3: דרך עולי הרגל)"},
+        {"test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget' ; measure:levels[1].skipped='row time budget'"},
+        {"test_he": "הכלל החדש באמת מקשה", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:46 (בור על שרברוב מתמלא בלי תעלה: רמה 2 קלה יותר) ; code:src/game/h160/m-mayim.js:39 (בורות בשורה העליונה עוקפים את הדרך ברמה 3)"},
+        {"test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:146 (אותו רמז טקסט בכל הרמות; אין צל יעד ברמה 1 ואין יד)"},
+        {"test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:13 (בורות 1/3/3, שטח 10×6 קבוע)"}
+      ]
+    },
+    "11": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע (חפירה)", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:145 (dig → 'ui', אותו צליל של לחיצת כפתור) ; measure:profiles.phone.eventLog.sounds (ui×5)"},
+        {"test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:145 (cistern → fanfare)"},
+        {"test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.perfect=['ui','chime','fanfare','perfect','good']"},
+        {"test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:145 (גשם שלא מילא = 'chime', אותו צליל כמו הקשה על סלע :138)"},
+        {"test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.phone.eventLog.sounds (levelUp, star)"},
+        {"test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.sounds (ui×5 באותו tGame — מהרובוט, דורש בדיקה חיה)"},
+        {"test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:609-615"}
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "still:phone/07-hit.jpg ('בונים רמה 1, 1/10') ; code:src/game/h160/m-mayim.js:13"},
+        {"test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/pack164.js:352 (טוען 'התעלות שלכם נשארות על המפה') ; code:src/game/h164/plan164.js:175 (נשמר ל-st.channels, ואף קוד לא מצייר אותו) ; still:phone/15-burst-end-8.jpg (אין תעלות ואין בורות בעולם)"},
+        {"test_he": "שיא אישי / רואים שיפור", "result": "unknown", "evidence": "guess (לא נמצא שיא אישי לשיחין בקוד שנקרא)"},
+        {"test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:17 (אותה צורת סלע, רק מוזזת לפי הביקור) ; code:src/game/h160/m-mayim.js:39 (אותו פתרון קצר עובד תמיד)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מנצחים בלי לחפור: בור בשורה העליונה מתמלא מיד",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:39 (wet() מתחיל מכל תא בשורה העליונה שיש בו תעלה או בור)"},
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:46-50 (בור על קצה שרברוב מלא בלי תעלה; ניקוד 40+40+40)"}
+      ],
+      "child_impact_he": "ילד שמנסה מגלה שלחיצה ארוכה אחת למעלה ו'גשם' נותנים 80/80 ומסך 'מושלם!'. ברמה 2: שני בורות על השרברובין ואחד למעלה = 120/120 בלי תעלה אחת. החפירה, שהיא כל המשחק, מיותרת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הגשם יורד על שורה עליונה שאין בה בורות (או שהבורות מותרים רק בשלוש השורות התחתונות), והבור צריך תעלה רציפה מלמעלה. בור על שרברוב מקבל מים רק אם גם תעלה מגיעה אליו, או רק בונוס.",
+      "retest_he": "ברמות 1–3: בור בשורה העליונה בלבד, ובורות על השרברובין בלי תעלה, ואז 'גשם': אסור שיתמלאו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון כולו לוח משבצות שטוח מצויר על המסך, בלי שדה תלת־ממדי, בלי מים ובלי נחוניא",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:150-162 (A.rr / A.disc על קנבס השכבה; אין build ואין גאומטריה)"},
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:129 (CELLC: ארבעה צבעים אחידים)"},
+        {"type": "still", "ref": "pc/08-play-mid.jpg"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg"}
+      ],
+      "child_impact_he": "הילד רואה טבלת אריחים חומים מרחפת מעל המקדש. אין מדרון, אין עפר שנחפר, אין סלע, אין מים שזורמים, ואין דמות שחופרת. זה נראה כמו מסך תכנון, לא כמו חפירה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:14-22 (panel/bigBtn: גל 4 מצייר את העבודה על קנבס דו־ממדי)",
+      "fix_he": "לבנות את המדרון בעולם: גאומטריית קרקע עם עפר, אבן ועפר רך בחומרים, תעלה שנחפרת בתוכה (שקע אמיתי), בורות עגולים בנויים, מים בתלת־ממד שזורמים בתעלות, ונחוניא (דמות Meshy) חופר ליד.",
+      "retest_he": "צילום טלפון 800×360 באמצע חפירה: התעלה והבור נראים כשקע בקרקע, הסלע כאבן, ונחוניא בתנוחת חפירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח השיחין מונח מעל העזרה וההיכל, לא בדרכים סביב ירושלים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/world/grid.js:2428 (mayim.cam aim [0,0,0] — מרכז הר הבית)"},
+        {"type": "still", "ref": "pc/08-play-mid.jpg (הלוח מכסה את ההיכל)"}
+      ],
+      "child_impact_he": "הילד חופר 'תעלות' כאילו על רצפת העזרה, והלוח מסתיר את ההיכל. אין קשר בין העבודה למקום שעולי הרגל הולכים בו.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/world/grid.js:2428 (אותה מצלמה גם לאמת המים)",
+      "fix_he": "לקבוע לשיחין כתובת בעולם על דרך עולי הרגל מחוץ להר, ולשים שם את המדרון ואת המצלמה.",
+      "retest_he": "צילום הפתיחה והסוף: המדרון ליד דרך, מחוץ לחומות הר הבית, וההיכל לא מוסתר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הגשם ריק: המים מופיעים מיד ואין זרימה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:151 (w = D.wet() מחושב בכל ציור; התאים נצבעים כחול בבת אחת)"},
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:145 (dig → 'ui' בלבד, בלי אבק או רגב)"},
+        {"type": "still", "ref": "phone/07-hit.jpg"}
+      ],
+      "child_impact_he": "הילד לוחץ 'גשם' ורואה פסים מחליפים צבע. הוא לא רואה את המים יורדים, נעצרים בסלע או נשפכים לבור, ולכן גם לא מבין למה בור לא התמלא.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:75-91 (A.drain: פידבק רק על אירועי ניקוד)",
+      "fix_he": "אנימציית גשם: טיפות, ואז חזית מים שמתקדמת תא אחרי תא לאורך התעלה (כ-1.5 שניות), ניתוז בבור שמתמלא, ושלולית שנעצרת איפה שהתעלה נקטעת. בחפירה: רגב עפר ואבק קטן.",
+      "retest_he": "רצף 8 פריימים אחרי 'גשם': רואים את המים מתקדמים, ובור שלא חובר נשאר יבש עם עצירה גלויה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שפת הצליל כללית: חפירה בצליל כפתור, וגשם שנכשל באותו צליל כמו הקשה על סלע; צלילי המים של המנוע לא בשימוש",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:138 (סלע → chime)"},
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:145 (dig → ui; rain → chime גם כשלא מילא)"},
+        {"type": "code", "ref": "src/game/audio.js:6-8,24 (rain, flow, pour, splash, drip קיימים)"}
+      ],
+      "child_impact_he": "באוזן אין הבדל בין 'חפרתי', 'לחצתי על כפתור' ו'הגשם לא הצליח'. משחק מים בלי קול של מים.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h139/act3d.js:30 (VOICE: רק ארבעה משחקונים עם קול משלהם)",
+      "fix_he": "חפירה: צליל עפר (חרבה במעדר); גשם: ambience('rain') ו-flow לפי אורך הזרימה; בור מתמלא: splash/pour; גשם שלא מילא: drip וצליל אכזבה קצר.",
+      "retest_he": "יומן הצלילים: dig, rain-ok, rain-fail, pit-full — ארבעה שמות שונים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הטקסט בסוף מבטיח שהתעלות נשארות על המפה, ושום דבר לא מצייר אותן",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/pack164.js:352"},
+        {"type": "code", "ref": "src/game/h164/plan164.js:175 (st.channels נשמר; אין קורא בקוד — grep '.channels')"},
+        {"type": "still", "ref": "phone/15-burst-end-8.jpg"}
+      ],
+      "child_impact_he": "הילד מחפש את התעלות שחפר ולא מוצא. אין תוצאה בעולם שמושכת אותו לחזור, והמשחק אומר משהו לא נכון (כלל 55).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לצייר בעולם את התעלות והבורות מ-st.channels (במקום הקבוע של השיחין), ולהראות אותם במשיכה לאחור בסוף.",
+      "retest_he": "לסיים, לטעון מחדש ולזום החוצה: התעלות והבורות של הילד נראים במקומם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפאזל רדוד: המים זורמים גם למעלה ולצדדים, חפירה בלי מחיר, ואין כלל 'בלי לאבד מים'",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:40 (BFS לארבעה כיוונים, כולל dy=-1: אין שיפוע)"},
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:34 (אין מגבלה על מספר התאים החפורים)"},
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:17 (שישה תאי סלע בלבד)"}
+      ],
+      "child_impact_he": "כל קו מחובר עובד, אפילו תעלה שעולה במדרון. אפשר לחפור את כל השדה. אין החלטה קשה: איפה לחפור כדי לחסוך, איך לעקוף סלע, איך לא לבזבז מים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "מים זורמים רק למטה או לצד (לפי גובה תא), תקציב חפירה שמתגמל תעלה קצרה, סלעים רבים יותר שמחייבים עקיפה, ומים שנשפכים מקצה תעלה פתוחה נספרים כאובדן.",
+      "retest_he": "תעלה שעולה במדרון לא מעבירה מים; פתרון קצר מקבל זהב ופתרון 'חפור הכול' לא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות לא מקשות באמת: השרברובין מקלים, והדרך ברמה 3 נעקפת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:19-21,46"},
+        {"type": "measure", "ref": "levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)"}
+      ],
+      "child_impact_he": "ברמה 2 הבור על השרברוב מתמלא לבד, כך שהכלל החדש מוריד עבודה. ברמה 3 הדרך חוסמת רק תעלות ארוכות, ובורות למעלה עוקפים אותה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "השרברובין נותנים מים רק לבור שגם מחובר, או רק בעומק מסוים; הדרך ברמה 3 מחייבת גשר או מעבר מתחת, ומספר הבורות והסלעים עולה.",
+      "retest_he": "צילומי רמה 2 ו-3 באמצע ובסוף, ומדידת מספר הפעולות המינימלי בכל רמה: עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון המשבצות כ-21 פיקסלים: לחיצה ארוכה על בור כמעט בלתי אפשרית באצבע",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:126 (SCELL = min(56, (W-160)/10, (H-230)/6) → 21.7 ב-360 גובה)"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg (הלוח תופס כרבע מרוחב המסך)"}
+      ],
+      "child_impact_he": "אצבע של ילד מכסה 2–3 משבצות. גרירה של תעלה תחפור תאים שכנים, ולחיצה ארוכה תשים בור במקום הלא נכון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177 (פס הרמז ב-y 96 דוחף את הלוח למטה)",
+      "fix_he": "לוח שתופס את רוב גובה המסך בטלפון (משבצות 48px ומעלה, להוריד את 230px השוליים), או להעביר את השדה לעולם ולגעת בקרקע.",
+      "retest_he": "מדידת גודל משבצת ב-800×360 וב-640×360: 48px ומעלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גרירה על תעלה קיימת מוחקת אותה",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h160/m-mayim.js:34 (dig על תא חפור = מילוי)"},
+        {"type": "code", "ref": "src/game/h160/act-lishkot4.js:140 (move קורא dig לכל תא שעוברים בו)"}
+      ],
+      "child_impact_he": "ילד שממשיך תעלה ועובר שוב על קטע שחפר מוחק אותו בלי לשים לב, ואז הגשם נכשל בלי הסבר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בגרירה: אם התא הראשון היה חפור הגרירה ממלאת, אחרת רק חופרת (מצב אחד לכל גרירה).",
+      "retest_he": "גרירה שחוזרת על תעלה קיימת לא משנה אותה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: לתכנן תעלות לבורות לפני הגשם, ולקרוא את הסלע כמו נחוניא. יש ניסיון חוזר מיידי וניקוד על מספר הגשמים.",
+    "worst": "אפשר לנצח בלי לחפור: בור בשורה העליונה מתמלא מיד, וברמה 2 בורות על השרברובין מתמלאים לבד.",
+    "prototype": "הכול: לוח משבצות חום על קנבס מעל המקדש, בלי קרקע, בלי מים זורמים, בלי דמות, צליל כפתור לחפירה, והתעלות לא נשארות בעולם.",
+    "needs_live": ["האם ילד מבין את המטרה תוך 5 שניות מההוראה הארוכה", "דיוק גרירה ולחיצה ארוכה על משבצות של 21px בטלפון אמיתי", "עוצמת הצלילים והאם ה-ui החוזר מצטבר", "תחושת רגע הגשם אחרי שתהיה לו אנימציה", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    {"claim_he": "השיחין מונחים במשחק מעל העזרה, אבל המקור מדבר על חפירת שיחין ומערות למים לעולי רגלים, בדרכים ולא בתוך המקדש.", "rule_or_source": "שקלים ה, א: \"נחוניה חופר שיחין\"; כלל 2 בכללים: \"במקום האמיתי שלו\"", "verified": false},
+    {"claim_he": "שם האיש: הכותרת כותבת 'נחוניא' והמשנה 'נחוניה'. לבדוק כתיב.", "rule_or_source": "שקלים ה, א; כלל 37: בדיקת הלשון במקור", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "הרעיון (לתכנן תעלות לבורות לפני הגשם) טוב, אבל המודל מאפשר לנצח בלי לחפור: בור בשורה העליונה מתמלא מיד. כל המשחקון הוא לוח משבצות שטוח על קנבס מעל המקדש, בלי קרקע, מים זורמים או דמות, עם צליל כפתור לחפירה ותעלות שלא נשארות בעולם. לא מאושר."
+}

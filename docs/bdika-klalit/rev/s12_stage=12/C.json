@@ -1,0 +1,240 @@
+{
+  "row": "s12:stage=12",
+  "reviewer": "C",
+  "itemType": "skill",
+  "itemType_note_he": "שורה של שלב שלם: שלוש עבודות מיומנות (הדדים, המוכני, ההמשכה), כל אחת בשלוש רמות, ופתיחה וסיום מצולמים. הרובוט לא ביצע אף קלט במשחק (inputCount=0), ולכן כמעט כל ההערכה של הליבה מבוססת קוד.",
+  "scores": {
+    "1": {
+      "score": 5,
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h135/dadim-model.js:1-17 (כיוון צד וגובה של כל דד, הקשת נוחתת על כפות/רגליים/לוח/רצפה), code:src/game/h135/mukhni-model.js:1-20 (מהירות הגלגל מול הבלם והכובד), code:src/game/h135/hamshacha.js:1-20 (מסלול החפירה והידוק הפניות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg, still:phone/05-stage-20s.jpg (אין סל דדים ואין יד-רמז בפריים); code:src/game/world/grid.js:1921 (הסל ב-[-55.5,26]) מול grid.js:1966 (מצלמת הדדים) = כ-31° מתחת למרכז, מחוץ לשדה הראייה 50°; code:src/game/h135/dadim.js:179 (היד מעוגנת לסל שמחוץ למסך)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h135/dadim-model.js:8-11 (כפות 40, רגליים 20, לוח 10), code:src/game/h135/mukhni.js:9-12 (סיבוב נקי 40, מהיר 20, תקוע/מכה 10)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h135/pack.js resultCard ('שוב, לשיפור' שולח ללכת אל העבודה); סיכום המשחקון עצמו לא צולם" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "pass", "evidence": "code:src/game/h135/dadim.js DA.SHOW 2.6s למבחן; code:src/game/h135/hamshacha.js HA.FILL_T 4.5s; הסיום ארוך אבל פעם אחת" },
+        { "test_he": "אין הצלחה בלי מיומנות", "result": "fail", "evidence": "code:docs/specs/shlav-12-kinematika-he.md טבלת העומס: ברמה 1 של המוכני כל אסטרטגיה (גם 'פזיז', גם 'יד אחת') = 3 כוכבים; code:src/game/h135/mukhni-model.js REVS {1:3}" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (לא היה קלט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h135/dadim.js:113 (A.busy רק בזמן מבחני הבוקר/ערב, שהם חלק מהמכניקה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/juice.js:182-226 (אבק, ניצוצות, הבזק, מספר עף, רטט, צליל) דרך code:src/game/h134/kit11.js:22-28 award" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/juice.js:190,196-197 (ניצוצות והבזק זהב ווינייטה רק בזהב); code:src/game/h135/dadim.js:104 (V.gold והעמדה מוארת)" },
+        { "test_he": "מילת 'מושלם!' קופצת מהמקום בכל צעד מושלם (כלל 64)", "result": "fail", "evidence": "code:src/game/h134/kit11.js:22-28 (award קורא רק ל-X.hit, אין X.quick); grep 'quick' ב-src/game/h135 ריק" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h133/kit10.js:36-41 finish → X.perfect רק כש-res.perfect; code:src/game/h135/pack.js wordScreen:true" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "אין רצף פריימים של פגיעה (לא היה קלט)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "tests": [
+        { "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (הכיור: LatheGeometry נחושת מתכתית, טוב); אבל code:src/game/h135/look.js:79-81 (כפות ורגליים = עיגול שטוח וקופסאות בעובי 0.01), code:src/game/h135/hamshacha.js:43-48,135-136 (העפר, התעלה, האבנים והשוקת מצוירים בריבועים על משטח שטוח)" },
+        { "test_he": "אבן, עץ, מתכת ומים נבדלים", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (נחושת מבריקה, עץ כהה, אבן אפורה, מים בהירים בתוך הכיור)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h135/look.js:79-81; still:phone/05-stage-20s.jpg (הכפות נראות כסמל 'Ш' לבן); code:src/game/h135/hamshacha.js:135-136 (fillRect)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (הכיור מזוהה; הכפות החרותות, שהן המטרה, לא מזוהות כידיים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (הכוהן עומד בלי עבודה); code:src/game/h135/dadim.js:227, mukhni.js:131, hamshacha.js:177 (רק hero.place, אין אנימציה; ההערה 'כורע' לא ממומשת)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h135/dadim-model.js:7-14 (רמה 2: יד שנייה על הכפתור ומבחן ערב; רמה 3: הזרם התחתון חלש), code:src/game/h135/mukhni.js:8-13 (רמה 2: בלם ביד, 9 אמות במים; רמה 3: כיור מלא ושפיכה), code:src/game/h135/hamshacha.js:8-14 (רמה 2: הידוק ידני, שני מוצאים; רמה 3: זרם גואה וכבה)" },
+        { "test_he": "ההבדל בין הרמות נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2-3)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h135/dadim.js:90 (ברמה 1 הפקק נפתח לבד וטבעת הנחיתה מוצגת), code:src/game/h135/look.js:76 (כפות גדולות ברמה 1), code:src/game/h135/mukhni.js:12 (בלם אוטומטי ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: ברמה 2 בכל שלוש העבודות צריך שתי ידיים בו-זמנית (שני אגודלים או עכבר+רווח); דורש בדיקה חיה עם ילדים" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/h135/kit12.js:55-75 (seat, plug, gold, wet, clash, creak, click, stuck, dent, breach, meet, splash); code:src/game/juice.js:224 (perfect/good); X.perfect בסיום" },
+        { "test_he": "צליל למגע הראשון (הרמת דד מהסל)", "result": "fail", "evidence": "code:src/game/h135/dadim.js:116 (גרירה מהסל בלי צליל; הצליל מגיע רק בהנחה, שורה 128)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h135/kit12.js hiss (צומת לולאה אחד), code:src/game/h135/hamshacha.js:103-104 (הגבלת קצב לחפירה ולאבן)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h135/kit12.js:20 (ok() בודק X.sfx.muted)" },
+        { "test_he": "עוצמה ואיזון", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.audioContext=[] (אין אודיו בצילום); דורש בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 8,
+      "tests": [
+        { "test_he": "רמה עולה בכל ביקור", "result": "pass", "evidence": "code:src/game/h135/model.js canDo/nextLevel (רמה לכל ביקור), MUL [1,1,2,4]" },
+        { "test_he": "שיא אישי", "result": "pass", "evidence": "code:src/game/h135/model.js better/bestOf, best (הרצף הטוב), pack.js pointsRows" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h135/model.js:9-12 (הדדים כפי שכוונו, התעלה שנחפרה, שריטות ושקעים נשמרים), code:src/game/h135/acts.js champion (חותם האלוף)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "code:src/game/h135/pack.js resultCard (כוכבים לכל עבודה ו'שוב, לשיפור' לחלשה); לא צולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעבודת הדדים הסל מחוץ למסך: אין מאיפה להתחיל, ויד-הרמז לא נראית",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg, pc/10-stage-90s.jpg, phone/05-stage-20s.jpg: אין סל דדים ואין יד-רמז בפריים; ב-pc/07 גם שורת ההוראה כבר נעלמה" },
+        { "type": "code", "ref": "src/game/world/grid.js:1921 basket [-55.5,26] ו-grid.js:1966 מצלמת הדדים [-55.6,25.8,33.2]→[-61.2,19.4,20]: הסל כ-31° מתחת לציר המבט, שדה הראייה האנכי 50° (חצי = 25°)" },
+        { "type": "code", "ref": "src/game/h135/dadim.js:179 (היד מעוגנת לסל), dadim.js:225 (ההוראה 5 שניות בלבד)" },
+        { "type": "measure", "ref": "profiles.pc.stills[07].cam: pos [-55.6,25.8,33.2], fov 50" }
+      ],
+      "child_impact_he": "הילד שומע 'גררו דד מהסל' ולא רואה סל. אחרי 5 שניות ההוראה נעלמת, ואין שום רמז על המסך. הוא נתקע מול כיור עם חורים.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להוריד את המצלמה או להזיז את הסל אל תוך הפריים (ליד הכוהן, בשליש השמאלי), ולוודא שהיד מופיעה עליו.",
+      "retest_he": "צילום של dadim1 בשנייה 2 ובשנייה 20: הסל והיד בפריים, גם ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסבב הראשון של השלב כמעט בלי מיומנות: המוכני ברמה 1 אי אפשר להיכשל",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/shlav-12-kinematika-he.md סעיף 2: ברמה 1 כל אסטרטגיה = 3 כוכבים" },
+        { "type": "code", "ref": "src/game/h135/mukhni-model.js REVS {1:3} (שלושה סיבובים, הבלם אוטומטי)" },
+        { "type": "code", "ref": "src/game/h135/dadim-model.js:26-27 (ברמה 1 רק 2 דדים ו-2 עמדות, עם טבעת נחיתה שמראה בדיוק איפה הזרם ינחת)" },
+        { "type": "code", "ref": "src/game/h135/model.js canDo: לפני סיום הסבב רק רמה 1; אחריו השלב 'נבנה'" }
+      ],
+      "child_impact_he": "השלב נחשב בנוי אחרי שני דדים, שלושה סיבובי גלגל שלא אפשר לטעות בהם וחפירה. הילד לא מרגיש שהוא עשה משהו קשה, ובטח לא 'יחידה שלמה'.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 של המוכני לתת מכה אמיתית למהירות יתר ליד שפת הבור (עם בלם חלקי), ובדדים להתחיל מ-4 דדים או להסתיר את טבעת הנחיתה אחרי הדד הראשון.",
+      "retest_he": "סימולציית העומס: ברמה 1 אסטרטגיית 'פזיז' מקבלת פחות מ-3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' שקופץ על צעד מושלם (כלל 64) בכל שלוש העבודות",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/kit11.js:22-28 (award → X.hit בלבד)" },
+        { "type": "code", "ref": "src/game/h109/director.js:883-903 (quick() קיים ולא נקרא משלב 12)" }
+      ],
+      "child_impact_he": "על דד שנוחת בדיוק על הכפות יש הבזק ומספר, אבל לא המילה שהילד מכיר מכל שאר השלבים. המושלם מרגיש פחות.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h134/kit11.js:22",
+      "fix_he": "ב-award, כשהציון זהב, לקרוא ל-X.quick(at, 'מושלם!', mesh) עם הדד או העמדה. תיקון אחד מכסה את שלבים 11 עד 14.",
+      "retest_he": "יומן h109quick מופיע על כל נעילה בזהב, בכל שלוש העבודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפות החרותות, המטרה שאליה מכוונים, הן עיגול לבן שטוח ופסים: נראות כסמל ולא כידיים חרותות באבן",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/look.js:79-81 (CircleGeometry + קופסאות בעובי 0.01)" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg, pc/07-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הילד רואה צורות כמו 'Ш' לבנות ולא מבין שאלה ידיים ורגליים שצריך לפגוע בהן. בטלפון ההבדל בין כפות לרגליים כמעט לא נראה.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "חריטה אמיתית: צורת כף יד ורגל שקועה באבן (מפת נורמל או גאומטריה שקועה) עם אור זהוב בתוך החריץ.",
+      "retest_he": "צילום 800×360 של העמדות: ילד מזהה כף יד ורגל בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההמשכה מצוירת דו־ממדית: העפר, התעלה, האבנים והשוקת הם ריבועים צבועים על משטח שטוח (חשד S1, לא צולם)",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/hamshacha.js:43-48 (CanvasTexture על PlaneGeometry), :135-136 (אבנים ושוקת = fillRect)" }
+      ],
+      "child_impact_he": "חופרים תעלה בלי עומק, ו'אבן קשה' היא ריבוע אפור על הרצפה. זה נראה כמו ציור על מפה, לא כמו חפירה באדמה.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "התעלה כגאומטריה שקועה (רשת גובה שמתעדכנת), אבנים כמודלים עם נפח, והשוקת כחפץ עץ אמיתי.",
+      "retest_he": "צילום של hamshacha1 באמצע החפירה: רואים עומק לתעלה, דפנות ואבנים בולטות. אם רואים ריבועים שטוחים, להעלות ל-S1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן לא עובד: בשלוש העבודות הוא רק מוצב במקום, בלי אנימציית עבודה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:227, mukhni.js:131, hamshacha.js:177 (רק hero.place; ההערה שהוא כורע בעפר לא ממומשת)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg עד pc/10-stage-90s.jpg (עומד באותה תנוחה)" }
+      ],
+      "child_impact_he": "הכוהן עומד בצד כמו צופה, והגלגל מסתובב בלי ידיים. זה בדיוק מה שבעל המשחק ביקש שלא יהיה (כללים 5 ו-62).",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "תנוחת עבודה לכל עבודה: מחזיק דד מול הכיור, ידיים על ידיות הגלגל, כורע וחופר. אם אין, להוריד אותו מהפריים.",
+      "retest_he": "צילומים בכל עבודה: הכוהן בתנוחת עבודה ליד החפץ, והקוד מפעיל אנימציה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דדים, גלגל ומסגרת בנויים מפרימיטיבים פשוטים, והדד זעיר במרחק העבודה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/look.js:51-66 (דד = גליל + טבעת + פקק; גלגל = טבעת + קורות קופסה)" },
+        { "type": "still", "ref": "pc/01-open.jpg (מסגרת קורות מרובעות, קווים דקים מהכיור)" }
+      ],
+      "child_impact_he": "זה נראה סביר, אבל הדד באורך שליש אמה קטן מאוד על המסך ונראה כמו צינור גנרי.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "דד נחושת עם פיה מעוצבת וידית פקק בולטת, גדול יותר במצלמת העבודה. חישורים עם עיבוד עץ.",
+      "retest_he": "צילום תקריב של דד מוצב ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל כשמרימים דד מהסל",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:116 (גרירה מהסל בלי V.*)" }
+      ],
+      "child_impact_he": "המגע הראשון שקט, והילד לא בטוח שתפס משהו.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "נקישת נחושת קצרה בהרמה.",
+      "retest_he": "יומן הצלילים: צליל ברגע ה-drag.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מרמה 2 כל שלוש העבודות דורשות שתי ידיים בו-זמנית: חשש לקיר קושי וחזרה על אותו דפוס",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:6-9, mukhni.js:8-9, hamshacha.js:9-12 (יד שנייה מחזיקה: כפתור, בלם, הידוק; במחשב מקש רווח)" },
+        { "type": "guess", "ref": "קושי לילד בן 8 בשני אגודלים, ובמחשב עכבר יחד עם רווח" }
+      ],
+      "child_impact_he": "ילד קטן עלול להיתקע ברמה 2 בשלוש העבודות בגלל אותה בעיה, ולהרגיש שזה אותו טריק שלוש פעמים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לגוון את הכלל החדש של רמה 2 בין העבודות, ולתת לפחות לאחת מהן כלל של תזמון או סדר במקום יד שנייה.",
+      "retest_he": "בדיקה חיה עם ילדים בני 8-9: הצלחה ברמה 2 עד הניסיון השלישי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקות עצמן טובות ושונות: לכוון קשת מים לכפות, להוריד כיור כבד בגלגל עם בלם, ולחפור תעלה ולהדק פניות. הרמות מוסיפות כללים אמיתיים, והכיור עצמו (נחושת, LatheGeometry) נראה טוב.",
+    "worst": "בעבודת הדדים הסל מחוץ למסך, יד-הרמז לא נראית וההוראה נעלמת אחרי 5 שניות: הילד לא יודע מאיפה להתחיל. בנוסף הסבב הראשון כמעט בלי מיומנות.",
+    "prototype": "הכפות החרותות (עיגול וקווים שטוחים), ההמשכה שמצוירת בריבועים על משטח, והכוהן שעומד בלי לעבוד.",
+    "needs_live": [
+      "אף צעד לא שוחק בצילום (inputCount=0): צריך צילום חוזר של צעד טוב, צעד מושלם, טעות וסיום בכל עבודה",
+      "רמות 2 ו-3 לא צולמו",
+      "תחושת המשקל של הגלגל והבלם",
+      "האם שתי ידיים ברמה 2 אפשריות לילד בן 8",
+      "עוצמת הצלילים ואיזון השריקה",
+      "הסיום 'הלילה הראשון': אורך וקצב",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "מילת הסיום של ההמשכה 'מים חיים!' עלולה ללמד שהכיור צריך מים חיים, וזכורני שכל המים כשרים לקידוש ידיים ורגליים", "rule_or_source": "src/game/h135/model.js:26 WORDS.hamshacha; לבדוק ברמב\"ם ביאת מקדש ה", "verified": false },
+    { "claim_he": "הציטוט 'הגיע עת' מיוחס למשנה תמיד א, ד; לא בטוח שזה המקום", "rule_or_source": "src/game/h135/pack.js jericho(): '\"הגיע עת\" (תמיד א, ד)'; כלל 37: כל טענה עם מקור ובדיקת הלשון", "verified": false },
+    { "claim_he": "מפלס בור הגולה 15.9 נקבע כהמחשה ושונה מהמשחקון של שלב 07 (עומק 10-30 אמות)", "rule_or_source": "docs/specs/shlav-12-kinematika-he.md סעיף 3 ('סטייה שצריך לדווח לירון')", "verified": false },
+    { "claim_he": "השוקת הישנה בתעלה כ'כלי שהמים דרכו שאובים' (מקוואות ד) מיושמת על אגן הארבעים שממלא את בור הכיור; לבדוק שדין שאובים חל כאן", "rule_or_source": "src/game/h135/hamshacha.js:5-6", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקות של שלב 12 מעניינות ושונות זו מזו, והרמות מוסיפות כללים אמיתיים. אבל בעבודה הראשונה הסל מחוץ למסך ואין רמז (S1), הסבב הראשון כמעט בלי מיומנות, ואין 'מושלם!' לכל צעד. במראה: כפות שטוחות, ההמשכה מצוירת בריבועים, והכוהן לא עובד. לא מאושר."
+}

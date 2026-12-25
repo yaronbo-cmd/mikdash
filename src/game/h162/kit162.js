@@ -2,6 +2,8 @@
  * (BOOK.sB6) and wave 6's titles and icons on the same act skeleton; small drawing helpers for the material-is-the-interface pictures
  * (loaves, cups, coins, plates, flames). No randomness. */
 import { BOOK } from '../world/grid.js';
+import { loafPic } from '../olam/tnu-batzek.js';
+import { OR } from '../olam/tnu-or.js';
 import { stationAct as act160 } from '../h160/kit160.js';
 import { TITLES, ICONS } from './plan162.js';
 export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
@@ -13,10 +15,12 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const feed162 = (X) => { try { return X.M.feed162(); } catch (e) { return { yom: 'chol', perek: 0, course: 0, again: false, bazichin: false }; } };
 /** a loaf of the Panim seen from above (a long rounded bread with its "horns"); steam rising when hot */
 export function loaf(A, x, y, w, h, o = {}) {
+  if (OR && A.g && !o.fill) loafPic(A.g, x, y, w, h, o); else {   // ── tzevet-10 ── (olam/tnu-batzek.js)
   const fill = o.fill || '#D9A05B';
   A.rr(x - w / 2, y - h / 2, w, h, h / 2.2, fill, o.line || '#7A4A18', 2);
   A.rr(x - w / 2 + h * 0.4, y - h / 2 + 2, w - h * 0.8, h * 0.38, h / 5, 'rgba(255,232,190,.55)');   // (the baked top)
   A.disc(x - w / 2 + 2, y - h * 0.28, h * 0.32, fill, o.line || '#7A4A18', 1.5); A.disc(x + w / 2 - 2, y - h * 0.28, h * 0.32, fill, o.line || '#7A4A18', 1.5);   // (its "horns", turned up at both ends)
+  }
   if (o.steam) for (let i = 0; i < 3; i++) { const t = (A.t * 0.8 + i / 3) % 1; A.disc(x - w / 4 + i * w / 4, y - h / 2 - 10 - t * 30, 5 + t * 6, `rgba(250,250,250,${0.45 * (1 - t)})`); }
 }
 /** a bazich of frankincense (a small gold cup with a white heap) */

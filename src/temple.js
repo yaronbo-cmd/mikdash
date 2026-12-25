@@ -5,12 +5,18 @@
 // Levels: Temple Mount 0 · Chel & Ezrat Nashim 6 (12 steps × ½) · Ezrat Yisrael 13.5 (15 steps × ½)
 //         Ezrat Kohanim 16 (+2½, R. Eliezer b. Yaakov) · Heichal floor 22 (12 steps × ½, אוטם 6)
 // Every piece is routed into one of the 15 build stages (B.stage(id)); see PROJECT.md §6.
+import { lampPillar, lampArm, lampBowl } from './game/olam/tnu-etz.js';
+import { OR } from './game/olam/tnu-or.js';
+import { lump, logGeo } from './game/olam/tnu-even.js';
+import { salt as salt10, hides as hides10, shofarot as shofarot10 } from './game/olam/tnu-lishkot.js';   // ── tzevet-10 ──
+import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import * as THREE from 'three';
 import { rng } from './util.js';
-import { mkParts, groundAO } from './batch.js';
+import { mkParts, groundAO, SHAAR } from './batch.js';
 import * as PL from './places.js';
 import { BLOOD } from './avodah/works/blood.js';   // ── blooda25 ── (the ember's orange; the palette's one source)
 import { H120, Y as H120Y, COLS as H120COLS, BEAMS as H120BEAMS, RUNS as H120RUNS, LADDERS as H120LAD, MIK as H120MIK, joistsOf as h120Joists } from './game/world/layout05.js';   // ── h120 ── ── /h120 ──
+const PLAIN = (() => { try { return /[?&]or=0/.test(location.search); } catch (e) { return false; } })();   // ── tzevet-10 ── (?or=0 = the steps and the floor of Beit HaMoked as they were)
 const H120HOLE = [H120MIK.x0, H120MIK.bottom - 0.1, H120MIK.z0, H120MIK.stair, 7, H120MIK.z1];   // ── h120 ── (the basin's cut) ── /h120 ──
 
 export const COMPLEX = { x0: -193, x1: 147, z0: -73.5, z1: 73.5 };
@@ -90,6 +96,11 @@ export function buildTemple(B, P) {
   gate('S', -127, 64, -109, 78, 6, 50, -118, 10, 6, 26, 'gold');   // שער הבכורות
   gate('S', -47, 64, -29, 78, 6, 50, -38, 10, 6, 26, 'gold');      // שער המים
   for (const [a, b, c, d] of [[-104, -78, -86, -64], [-47, -78, -29, -64], [-169, 64, -151, 78], [-127, 64, -109, 78], [-47, 64, -29, 78]]) P('azara-gates', a, 6, b, c, 51, d);
+  // ── tzevet-4 ── (R55) the court is ten amot above the Chel here: twenty steps of half an amah by half an amah (Middot 2:3) go up
+  // to each of the five gates and end at the wall's opening; before, the opening ended at a wall ten amot high
+  if (SHAAR) for (const [c, k] of [[-95, -1], [-38, -1], [-160, 1], [-118, 1], [-38, 1]]) for (let i = 0; i < 20; i++) {
+    const a = 83.5 - i * 0.5, b = 73.4, y = 6 + (i + 1) * 0.5; box('pave', c - 4.96, y - 0.5, k > 0 ? b : -a, c + 4.96, y, k > 0 ? a : -b, -999);
+  }
   // ── site14 ── (BRAIN14-SITE14 cause 5: "the building floats, not him") footings down to the Mount under the parts that stand on
   // the Chel's terrace (y 6): the gates, the chambers, Nikanor and the Ezrat Nashim can rise before the sorag lays the terrace round
   // them (the demo's order builds the gates and the Ezrat Nashim first); hidden inside the terrace once it is laid
@@ -129,9 +140,16 @@ export function buildTemple(B, P) {
   /* ───────── Azara floors: Ezrat Yisrael 13.5 → Duchan → Ezrat Kohanim 16 ───────── */
   S('wall');
   box('ash', -8, 6, -67.5, 0, 13.25, 67.5); box('pave', -8, 13.25, -67.5, 0, 13.5, 67.5, -999);
-  box('pave', -9, 6, -67.5, -8, 14.5, 67.5, -999);     // the 1-amah step on which the Duchan stands
-  box('pave', -10, 6, -67.5, -9, 15, 67.5, -999);      // three half-amah steps
-  box('pave', -11, 6, -67.5, -10, 15.5, 67.5, -999);
+  if (OR && !PLAIN) {   // ── tzevet-10 ── (the duchan's steps were three bare bands without a joint and read as a road of paint: slabs, each its length, a lip over the riser)
+    [[-9, -8, 14.5], [-10, -9, 15], [-11, -10, 15.5]].forEach(([x0, x1, y], j) => {
+      box('ash', x0, 6, -67.5, x1 - 0.08, y - 0.24, 67.5, -999); let z = -67.5, k = 0;
+      while (z < 67.4) { let L = 3.6 + 2.6 * Math.abs(Math.sin(k * 2.7 + j * 1.9)); if (z + L > 65.5) L = 67.5 - z; box('wmarble', x0, y - 0.24, z + 0.06, x1 + 0.03, y - 0.03 * (k % 3), z + L - 0.06, -999); z += L; k++; }
+    });
+  } else {
+  box(PLAIN ? 'pave' : 'wmarble', -9, 6, -67.5, -8, 14.5, 67.5, -999);     // the 1-amah step on which the Duchan stands
+  box(PLAIN ? 'pave' : 'wmarble', -10, 6, -67.5, -9, 15, 67.5, -999);      // three half-amah steps
+  box(PLAIN ? 'pave' : 'wmarble', -11, 6, -67.5, -10, 15.5, 67.5, -999);
+  }
   box('ash', -187, 6, -67.5, -11, 15.75, 67.5); box('pave', -187, 15.75, -67.5, -11, 16, 67.5, -999);
   P('azara', -187, 6, -67.5, -12, 16, 67.5);
   P('duchan', -12, 6, -67.5, 0, 15.6, 67.5);
@@ -172,9 +190,10 @@ export function buildTemple(B, P) {
   /* ───────── North of the altar: rings, pillars with cedar, marble tables (Middot 3:5) ───────── */
   // (b131 look round 2: the slaughter rings serve the altar — they come with it (its horns' stage), not with the chambers: on the
   //  altar's empty place in stage 08 they read as stray black rings on the floor)
-  S('karnot');
+  S(BEIT ? 'kodesh:kli' : 'karnot');   // ── tzevet-5 ── (R25: the building stages that draw the altar hide the whole set 'karnot')
   for (let k = 0; k < 6; k++) for (const x of [-47, -41, -35, -29]) {
-    const g = new THREE.TorusGeometry(0.45, 0.09, 6, 12); g.rotateX(Math.PI / 2); g.translate(x, 16.1, -29.5 - 4 * k); B.geo('iron', g, -999);
+    const g = new THREE.TorusGeometry(0.45, BEIT ? 0.045 : 0.09, BEIT ? 10 : 6, BEIT ? 36 : 12); g.rotateX(Math.PI / 2); if (BEIT) g.rotateX(0.07); g.translate(x, BEIT ? 16.09 : 16.1, -29.5 - 4 * k); B.geo('iron', g, -999);
+    if (BEIT) { const h = new THREE.TorusGeometry(0.1, 0.035, 8, 16, Math.PI); h.translate(x, 16, -29.5 - 4 * k - 0.45); B.geo('iron', h, -999); const p = new THREE.CylinderGeometry(0.17, 0.19, 0.04, 16); p.translate(x, 16.02, -29.5 - 4 * k - 0.45); B.geo('iron', p, -999); }   // ── bamai-2 ── (a forged ring on a staple set in lead, not a tyre)
   }
   S('lishka');
   for (let k = 0; k < 8; k++) { const x = -52 + 4 * k; box('wmarble', x - 0.4, 16, -60.4, x + 0.4, 19.6, -59.6, 16); }
@@ -246,14 +265,15 @@ export function buildTemple(B, P) {
   // wave 4 removed the old fixed lumps of gold that stood here, which read as blobs, not a vine)
   // (── site13 ── the poles and Queen Helena's candelabrum belong to the Ulam's stage: its finish raises the poles in "כלונסות הארז"
   //  and the gold in "גפן הזהב" — stages.js FINCUT)
-  S('ulam');
+  S(BEIT ? 'kodesh:kli' : 'ulam');
   box('cedar', -91.55, 22, -10.25, -91.2, 46.8, -9.75, -999); box('cedar', -91.55, 22, 9.75, -91.2, 46.8, 10.25, -999);
   box('cedar', -91.55, 46.45, -10.25, -91.2, 46.9, 10.25, -999);
   // Queen Helena's golden candelabrum over the opening (Yoma 3:10)
   B.cyl('gold', -86.5, 53.6, 0, 1.7, 1.0, 0.55, 18, -999);
   box('gold', -86.56, 54.2, -0.06, -86.44, 95, 0.06, -999);
-  S('ulam');
+  S(BEIT ? 'kodesh:kli' : 'ulam');
   buildUlamItems(B, box);
+  S('ulam');
   // five oak lintels over the Ulam opening, 22 → 30 amot, stone courses between (Middot 3:7)
   for (let i = 0; i < 5; i++) { const hw = 11 + i, y0 = 62.3 + 2 * i; box('oak', -76, y0, -hw, -75.3, y0 + 1.1, hw, -999); }
   // four engaged columns — the façade as drawn on the Bar Kokhba tetradrachm (schematic)
@@ -264,28 +284,32 @@ export function buildTemple(B, P) {
     box('wmarble', -78.8, 93, zc - 3.6, -71.6, 94.5, zc + 3.6, -999);
   }
   box('marble', -76, 94.5, -50, -72.4, 100, 50, -999);
-  box('gold', -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
+  // ── 25.12.2026 ── the owner: the House's front was never of gold (Bava Batra 4a: the Sages told Herod to leave the marble, "like the
+  // waves of the sea"). The bands and the coping, which had no source, are white marble; ?chazit=zahav = the gold bands as before.
+  const HAZIT = typeof location !== 'undefined' && /[?&]chazit=zahav\b/.test(location.search) ? 'gold' : 'wmarble';
+  box(HAZIT, -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
   // gold cornice band under the parapet (all round)
-  box('gold', -76, 109.6, -50.25, -75.75, 110.6, 50.25, -999);
-  box('gold', -92, 109.6, -50.25, -76, 110.6, -50, -999); box('gold', -92, 109.6, 50, -76, 110.6, 50.25, -999);
-  split((a, b) => { box('gold', a, 109.6, -35.25, b, 110.6, -35, -999); box('gold', a, 109.6, 35, b, 110.6, 35.25, -999); }, -176, -92);
+  if (BEIT) S('kodesh:chazit');   // ── tzevet-5 ── (the crown: the band, the parapet, the spikes; the four columns wait for the owner)
+  box(HAZIT, -76, 109.6, -50.25, -75.75, 110.6, 50.25, -999);
+  box(HAZIT, -92, 109.6, -50.25, -76, 110.6, -50, -999); box(HAZIT, -92, 109.6, 50, -76, 110.6, 50.25, -999);
+  split((a, b) => { box(HAZIT, a, 109.6, -35.25, b, 110.6, -35, -999); box(HAZIT, a, 109.6, 35, b, 110.6, 35.25, -999); }, -176, -92);
   S('kodesh');
-  box('gold', -176.25, 109.6, -35, -176, 110.6, 35, -999);
+  box(HAZIT, -176.25, 109.6, -35, -176, 110.6, 35, -999);
   // parapet (מעקה, 3 amot)
-  const Pp = (x0, z0, x1, z1) => { box('marble', x0, 112, z0, x1, 115, z1, -999); box('gold', x0, 115, z0, x1, 115.22, z1, -999); };   // (world7: the spikes' gold coping — illustration)
-  S('ulam');
+  const Pp = (x0, z0, x1, z1) => { box('marble', x0, 112, z0, x1, 115, z1, -999); box(HAZIT, x0, 115, z0, x1, 115.22, z1, -999); };   // (world7: the spikes' gold coping — illustration)
+  S(BEIT ? 'kodesh:chazit' : 'ulam');
   Pp(-77, -50, -76, 50); Pp(-92, -50, -77, -49); Pp(-92, 49, -77, 50);
-  Pp(-92, -49, -91, -35); Pp(-92, 35, -91, 49);
+  if (BEIT) { Pp(-98, -49, -97, -35); Pp(-98, 35, -97, 49); Pp(-98, -50, -92, -49); Pp(-98, 49, -92, 50); } else { Pp(-92, -49, -91, -35); Pp(-92, 35, -91, 49); }   // (the new roof ends at x −98)
   split((a, b) => { Pp(a, -35, b, -34); Pp(a, 34, b, 35); }, -176, -92);
   S('kodesh');
   Pp(-176, -34, -175, 34);
   // כלה עורב — gold spikes against the ravens (Middot 4:6)
   // (world7: 0.22 → 0.34 wide, on a gold coping — from the courts and the Mount of Olives the roofline now reads as a gold crest)
-  const spike = (x, z) => { S(x < KX ? 'kodesh' : x > -92 ? 'ulam' : 'heichal'); const g = new THREE.ConeGeometry(0.34, 1.0, 5); g.translate(x, 115.7, z); B.geo('gold', g, -999); };
+  const spike = (x, z) => { S(x < KX ? 'kodesh' : x > (BEIT ? -98 : -92) ? (BEIT ? 'kodesh:chazit' : 'ulam') : 'heichal'); const g = new THREE.ConeGeometry(0.34, 1.0, 5); g.translate(x, 115.7, z); B.geo(HAZIT === 'gold' ? 'gold' : 'iron', g, -999); };
   const lineSp = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 1.25)); for (let k = 0; k <= n; k++) spike(x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n); };
   lineSp(-76.5, -49.5, -76.5, 49.5);
   lineSp(-91.5, -49.5, -77.5, -49.5); lineSp(-91.5, 49.5, -77.5, 49.5);
-  lineSp(-91.5, -48.3, -91.5, -35.5); lineSp(-91.5, 35.5, -91.5, 48.3);
+  if (BEIT) { lineSp(-97.5, -48.3, -97.5, -35.5); lineSp(-97.5, 35.5, -97.5, 48.3); lineSp(-97.5, -49.5, -92.5, -49.5); lineSp(-97.5, 49.5, -92.5, 49.5); } else { lineSp(-91.5, -48.3, -91.5, -35.5); lineSp(-91.5, 35.5, -91.5, 48.3); }
   lineSp(-175.5, -34.5, -92.5, -34.5); lineSp(-175.5, 34.5, -92.5, 34.5); lineSp(-175.5, -33.3, -175.5, 33.3);
   S('heichal');
   P('heichal', -176, 16, -35, -92, 116, 35); P('heichal', -92, 16, -50, -81, 116, 50);
@@ -345,7 +369,7 @@ export function buildTemple(B, P) {
   for (const [px, pz] of [[112, -58], [128, -58], [112, -42], [128, -42]]) {
     let lay = 0;
     for (const n of [5, 4, 3]) {
-      for (let k = 0; k < n; k++) { const g = new THREE.CylinderGeometry(0.38, 0.38, 8, 7); g.rotateZ(Math.PI / 2); g.translate(px, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo('cedar', g, -999); }
+      for (let k = 0; k < n; k++) { if (OR) { const q = logGeo(7.6 + 0.8 * Math.sin(k * 5 + lay + px), 0.36, px + pz + lay * 7 + k, 18, 5), o = 0.2 * Math.sin(k * 7 + lay * 3); for (const [g, m] of [[q.body, 'log9'], ...q.caps.map((c) => [c, 'logEnd9'])]) { g.translate(px + o, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(m, g, -999); } continue; } const g = new THREE.CylinderGeometry(0.38, 0.38, 8, 7); g.rotateZ(Math.PI / 2); g.translate(px, 6.38 + lay * 0.68, pz - (n - 1) * 0.4 + k * 0.8); B.geo(OR ? 'log9' : 'cedar', g, -999); }
       lay++;
     }
   }
@@ -354,8 +378,20 @@ export function buildTemple(B, P) {
   box('wmarble', PL.ODD_STONE.x - 0.8, 5.99, PL.ODD_STONE.z - 0.55, PL.ODD_STONE.x + 0.8, 6.05, PL.ODD_STONE.z + 0.55, -999);
   B.stage('nashim-lc');   // ── site13 ──
   // Nazirites' hearth and pot (SE)
-  box('ash', 117.5, 6, 46.5, 124.5, 7.2, 53.5, 6);
-  B.cyl('bronze', 121, 7.2, 50, 2.3, 1.5, 2.4, 20, -999);
+  if (OR) box('ash', 118.9, 6, 47.9, 123.1, 7.2, 52.1, 6); else box('ash', 117.5, 6, 46.5, 124.5, 7.2, 53.5, 6);   // (25.12: a block of 7 on 7 swallowed whoever knelt by the fire)
+  if (OR) {   // ── tzevet-10 ── the great pot on three stones over its fire (it was a closed bucket four amot wide, standing on the bare block)
+    const g = new THREE.LatheGeometry([[0, 0], [0.5, 0.03], [0.88, 0.22], [1.08, 0.6], [1.06, 1.05], [0.9, 1.42], [0.86, 1.52], [1.0, 1.62], [1.02, 1.7], [0.94, 1.7], [0.82, 1.56], [0.84, 1.4]].map(([x, y]) => new THREE.Vector2(x * 1.4, y * 1.4)), 36); g.translate(121, 7.95, 50); B.geo('bronze', g, -999);
+    { const t = new THREE.CircleGeometry(1.2, 30); t.rotateX(-Math.PI / 2); t.translate(121, 7.95 + 1.98, 50); B.geo('oak', t, -999); }
+    for (const s7 of [-1, 1]) { const h = new THREE.TorusGeometry(0.34, 0.07, 8, 20); h.rotateY(0.3); h.translate(121 + s7 * 1.6, 9.45, 50); B.geo('iron', h, -999); }
+    for (let k = 0; k < 3; k++) { const a7 = k * 2.094 + 0.5, l = lump(0.5, 2, 1, k); l.scale(1.1, 0.95, 0.9); l.rotateY(a7); l.translate(121 + Math.cos(a7) * 1.05, 7.55, 50 + Math.sin(a7) * 1.05); B.geo('ash', l, -999); }
+    for (let k = 0; k < 6; k++) { const a7 = k * 1.047, q = logGeo(1.5, 0.11, k + 70, 10, 3); for (const c of [q.body, ...q.caps]) { c.rotateY(-a7); c.translate(121 + Math.cos(a7) * 1.25, 7.36, 50 + Math.sin(a7) * 1.25); B.geo(c === q.body ? 'log9' : 'logEnd9', c, -999); } }
+    for (let k = 0; k < 20; k++) { const a7 = k * 2.4, d = 0.85 * Math.sqrt((k + 0.5) / 20), e = lump(0.1, 1, 1.2, k); e.scale(1.2, 0.7, 1); e.translate(121 + Math.cos(a7) * d, 7.27 + (k % 3) * 0.05, 50 + Math.sin(a7) * d); B.geo('ember9', e, -999); }
+    // what the chamber lives by: split wood for the fire, a stone bench along the wall, water jars and a basin
+    for (let row = 0; row < 4; row++) for (let k = 0; k < 7 - row; k++) { const q = logGeo(4.2, 0.3, row * 9 + k + 90, 10, 4); for (const c of [q.body, ...q.caps]) { c.translate(136.5, 6.3 + row * 0.52, 58.2 + k * 0.62 + row * 0.31); B.geo(c === q.body ? 'log9' : 'logEnd9', c, -999); } }
+    for (const bz of [36, 41.2, 46.4]) { box('ash', 138.2, 6, bz - 1.8, 139.6, 7.1, bz - 1.1, -999); box('ash', 138.2, 6, bz + 1.1, 139.6, 7.1, bz + 1.8, -999); } box('ash', 137.9, 7.1, 33.8, 139.9, 7.55, 48.6, 6);
+    for (const [jx, jz, js] of [[105.6, 62.6, 0.95], [105.4, 60, 0.85], [107.8, 64.6, 0.9]]) { const g = new THREE.LatheGeometry([[0, 0], [0.5, 0.05], [0.9, 0.6], [1.05, 1.5], [0.9, 2.3], [0.45, 2.7], [0.4, 3.1], [0.55, 3.2], [0.42, 3.2], [0.3, 2.8]].map(([x, y]) => new THREE.Vector2(x * js, y * js)), 28); g.translate(jx, 6, jz); B.geo('clay', g, -999); }
+    { const g = new THREE.LatheGeometry([[0, 0], [0.9, 0.04], [1.15, 0.5], [1.3, 0.75], [1.18, 0.75], [1.0, 0.45], [0.7, 0.2], [0, 0.16]].map(([x, y]) => new THREE.Vector2(x, y)), 32); g.translate(111.4, 6, 64.4); B.geo('bronze', g, -999); }
+  } else B.cyl('bronze', 121, 7.2, 50, 2.3, 1.5, 2.4, 20, -999);
   // wine and oil jars (SW)
   const jar = new THREE.LatheGeometry([[0, 0], [0.5, 0.05], [0.9, 0.6], [1.05, 1.5], [0.9, 2.3], [0.45, 2.7], [0.4, 3.1], [0.55, 3.2], [0.01, 3.2]].map(([a, b]) => new THREE.Vector2(a, b)), 10);
   for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) { const g = jar.clone(); g.translate(13 + j * 4.2, 6, 42 + i * 5); B.geo('clay', g, 6); }
@@ -406,7 +442,7 @@ function buildMoked(B, box, cornice, door) {
   box('ash', -178, 15.7, -59, -142, 16.3, -57.8, -999);
   const well = [-175, 9.5, -81, -171, 16.5, -75];     // the stair down to the immersion (NW chamber)
   carve((q) => box('ash', ...q), [-177, 6, -82, -143, 15.75, -59], [well]);
-  carve((q) => box('wmarble', ...q, -999), [-177, 15.75, -82, -143, 16, -59], [well]);
+  carve((q) => box(PLAIN ? 'wmarble' : 'pave', ...q, -999), [-177, 15.75, -82, -143, 16, -59], [well]);   // ── tzevet-10 ── (laid flagstones: it was one bare sheet)
   // the dome ("בית המוקד כפה") — its own mesh, taken off when the camera comes close
   // ── h129 ── (the dome a set of its own: stage 07's world draws the vault ring by ring as the player and the crews build it, and keeps
   // its own after; sanctuary.js cuts this set away with the roofs) ── /h129 ──
@@ -415,7 +451,7 @@ function buildMoked(B, box, cornice, door) {
   B.stage('lishka');   // ── h129 ── ── /h129 ──
   door('N', -83, -160, 10, 6, 24, 'gold');
   // "שנים שערים היו לבית המוקד, אחד פתוח לחיל ואחד פתוח לעזרה" — the one to the azara a small wicket (R. Yehuda, Middot 1:7)
-  box('ash', PL.GATES.moked.x - 2.4, 23.6, -59.3, PL.GATES.moked.x + 2.4, 24.4, -57.7, -999);   // a lintel over the way to the azara
+  box(OR ? 'roofCut' : 'ash', PL.GATES.moked.x - 2.4, 23.6, -59.3, PL.GATES.moked.x + 2.4, 24.4, -57.7, -999);   // a lintel over the way to the azara
   // the four chambers "כקיטונות פתוחות לטרקלין" (Middot 1:6), low partitions with a doorway to the hall
   const C = PL.MOKED_CHAMBERS, H = 27;
   const part = (x0, z0, x1, z1, gap) => {        // a wall with a doorway gap [a, b] along its length
@@ -443,9 +479,17 @@ function buildMoked(B, box, cornice, door) {
   B.stage('lishka');   // ── h129 ── ── /h129 ──
   // a hearth in the hall (the name "בית המוקד"; illustration)
   B.stage('lishka:hearth');   // ── h129 ── (its own set: stage 07's night lays its own fire of long logs here, and this steps aside) ── /h129 ──
+  if (OR) {   // ── tzevet-10 ── rough field stones round it (they were cubes), split logs laid crosswise, coals low between them and tongues of fire
+    const hx = -160, hz = -70.5;
+    for (let k = 0; k < 11; k++) { const a = k / 11 * 6.283 + (r() - 0.5) * 0.15, g = lump(0.36, 2, 1.3, k); g.scale(1.05 + r() * 0.35, 0.72 + r() * 0.25, 0.85 + r() * 0.2); g.rotateY(a + 1.57 + (r() - 0.5) * 0.6); g.translate(hx + Math.cos(a) * 1.35, 16.16, hz + Math.sin(a) * 1.35); B.geo('ash', g, -999); }
+    for (let k = 0; k < 7; k++) { const L = k < 4 ? 0 : 1, q = logGeo(1.75 + r() * 0.3, 0.12 + r() * 0.04, k + 40, 12, 4), ry = (L ? Math.PI / 2 : 0) + (r() - 0.5) * 0.25, o = L ? (k - 5) * 0.52 : (k - 1.5) * 0.4; for (const g of [q.body, ...q.caps]) { g.rotateY(ry); g.translate(hx + (L ? o : 0), 16.17 + L * 0.27, hz + (L ? 0 : o)); B.geo(g === q.body ? (L ? 'log9' : 'logChar9') : 'dark', g, -999); } }
+    for (let k = 0; k < 16; k++) { const a = k * 2.4, d = 0.75 * Math.sqrt((k + 0.5) / 16), g = lump(0.1 + r() * 0.05, 1, 1, k); g.scale(1, 0.6, 1); g.translate(hx + Math.cos(a) * d, 16.06 + (k % 3) * 0.12, hz + Math.sin(a) * d); B.geo('ember9', g, -999); }
+    for (let k = 0; k < 7; k++) { const a = k * 2.4 + 0.5, d = k ? 0.55 * Math.sqrt(k / 7) : 0, h = (k ? 0.5 + r() * 0.4 : 1.15), w = 0.1 + h * 0.09, g = new THREE.LatheGeometry([[0, 0], [0.6, 0.07], [0.95, 0.22], [0.9, 0.38], [0.6, 0.6], [0.28, 0.82], [0, 1]].map(([x, y]) => new THREE.Vector2(x * w, y * h)), 10), P = g.attributes.position; for (let q = 0; q < P.count; q++) { const y = P.getY(q) / h; P.setX(q, P.getX(q) + Math.sin(y * 4 + k) * 0.1 * y * h); P.setZ(q, P.getZ(q) + Math.cos(y * 5 + k * 2) * 0.07 * y * h); } g.computeVertexNormals(); g.translate(hx + Math.cos(a) * d, 16.35, hz + Math.sin(a) * d); B.geo('ember', g, -999); }
+  } else {
   for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; box('ash', -160 + Math.cos(a) * 1.3 - 0.3, 16, -70.5 + Math.sin(a) * 1.3 - 0.3, -160 + Math.cos(a) * 1.3 + 0.3, 16.5, -70.5 + Math.sin(a) * 1.3 + 0.3, -999); }
   for (let k = 0; k < 5; k++) { const g = new THREE.CylinderGeometry(0.14, 0.14, 1.8, 6); g.rotateZ(Math.PI / 2); g.rotateY(k * 1.2); g.translate(-160, 16.25 + (k % 2) * 0.12, -70.5); B.geo('dark', g, -999); }
   for (let k = 0; k < 9; k++) { const g = new THREE.IcosahedronGeometry(0.16 + r() * 0.1, 0); g.translate(-160 + (r() - 0.5) * 1.4, 16.2, -70.5 + (r() - 0.5) * 1.4); B.geo('ember', g, -999); }   // ── blooda25 ── (was 'red': the coals of בית המוקד are the ember's orange)
+  }
   B.stage('lishka');   // ── h129 ── ── /h129 ──
   // SW — the lambs' chamber: a manger along the west wall, two stall rails, hay in the corners; the middle of the floor
   // (y = 16) stays clear for the lambs (the Life agent places six there)
@@ -463,7 +507,11 @@ function buildMoked(B, box, cornice, door) {
     box('cedar', L.x0 + 1, 16, L.z0 + 1, L.x0 + 4.5, 17.2, L.z0 + 2.4); box('clay', L.x0 + 1.2, 17.2, L.z0 + 1.2, L.x0 + 4.3, 17.35, L.z0 + 2.2, -999);
     box('cedar', L.x0 + 5, 17.6, L.z0 + 0.8, L.x1 - 0.8, 17.8, L.z0 + 2.6); for (const [x, z] of [[L.x0 + 5.2, L.z0 + 1], [L.x1 - 1, L.z0 + 1], [L.x0 + 5.2, L.z0 + 2.4], [L.x1 - 1, L.z0 + 2.4]]) box('cedar', x - 0.1, 16, z - 0.1, x + 0.1, 17.6, z + 0.1);
     for (let k = 0; k < 3; k++) { const x = L.x0 + 5.6 + k * 1.2; box('iron', x, 17.8, L.z0 + 1.1, x + 0.9, 17.86, L.z0 + 2.3, -999); box('iron', x, 17.8, L.z0 + 1.1, x + 0.9, 18.15, L.z0 + 1.16, -999); box('iron', x, 17.8, L.z0 + 2.24, x + 0.9, 18.15, L.z0 + 2.3, -999); }
-    for (let k = 0; k < 4; k++) box('clay', L.x0 + 1.1, 16 + k * 0.32, L.z1 - 1.6, L.x0 + 2.2, 16.24 + k * 0.32, L.z1 - 0.4, -999); }
+    if (OR) {   // ── tzevet-10 ── (four bricks with air between them stood for the moulds: they are open pans with two raised sides, one in the other, on a low bench)
+      const x0 = L.x0 + 0.9, z0 = L.z1 - 2, pan = (y, e) => { box('bronze', x0 + 0.2, y, z0 + 0.3 + e, x0 + 2.0, y + 0.05, z0 + 1.4 + e, -999); for (const q of [0.2, 1.93]) box('bronze', x0 + q, y, z0 + 0.3 + e, x0 + q + 0.07, y + 0.55, z0 + 1.4 + e, -999); };
+      box('cedar', x0, 16.5, z0, x0 + 2.2, 16.62, z0 + 1.7); for (const [i, j] of [[0.08, 0.08], [2.0, 0.08], [0.08, 1.5], [2.0, 1.5]]) box('cedar', x0 + i, 16, z0 + j, x0 + i + 0.13, 16.5, z0 + j + 0.13);
+      for (let k = 0; k < 4; k++) pan(16.62 + k * 0.09, 0.03 * (k % 2)); }
+    else for (let k = 0; k < 4; k++) box('clay', L.x0 + 1.1, 16 + k * 0.32, L.z1 - 1.6, L.x0 + 2.2, 16.24 + k * 0.32, L.z1 - 0.4, -999); }
   // NE — the stones of the altar the Greek kings defiled, stored by the Hasmoneans (a neat stack)
   { const L = C.stones;
     for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 4 - lay; i++) for (let j = 0; j < 2; j++) {
@@ -527,32 +575,40 @@ function buildKiyor(B, box) {
 
 function buildAltarService(B, box, S) {
   const r = rng(5), MA = PL.MAARACHOT;
-  S('karnot');
+  S(BEIT ? 'kodesh:maaracha' : 'karnot');
   // the great maaracha: logs laid crosswise, the lower ones charred, embers between
-  const log = (k, x, y, z, len, rad, rotY) => { const g = new THREE.CylinderGeometry(rad, rad * 1.06, len, 7); g.rotateZ(Math.PI / 2); g.rotateY(rotY); g.translate(x, y, z); B.geo(k, g, -999); };
+  let lg9 = 0; const log = (k, x, y, z, len, rad, rotY) => { if (OR) { const q = logGeo(len, rad, ++lg9); for (const [g, m] of [[q.body, k], ...q.caps.map((c) => [c, k === 'logChar9' ? 'dark' : 'logEnd9'])]) { g.rotateY(rotY); g.translate(x, y, z); B.geo(m, g, -999); } return; } const g = new THREE.CylinderGeometry(rad, rad * 1.06, len, 7); g.rotateZ(Math.PI / 2); g.rotateY(rotY); g.translate(x, y, z); B.geo(k, g, -999); };
   { const { x, z } = MA.great;
     for (let lay = 0; lay < 4; lay++) for (let i = 0; i < 5; i++) {
       const o = (i - 2) * 1.05 + (r() - 0.5) * 0.2, y = 25.3 + lay * 0.5;
-      log('cedar', lay % 2 ? x + o : x, y, lay % 2 ? z : z + o, 5.2 + r() * 0.6, 0.26 + r() * 0.05, lay % 2 ? Math.PI / 2 + (r() - 0.5) * 0.1 : (r() - 0.5) * 0.1);
+      log(OR ? (lay ? 'log9' : 'logChar9') : 'cedar', lay % 2 ? x + o : x, y, lay % 2 ? z : z + o, 5.2 + r() * 0.6, 0.26 + r() * 0.05, lay % 2 ? Math.PI / 2 + (r() - 0.5) * 0.1 : (r() - 0.5) * 0.1);
     }
-    for (let k = 0; k < 22; k++) { const g = new THREE.IcosahedronGeometry(0.2 + r() * 0.16, 0); g.translate(x + (r() - 0.5) * 4.4, 25.15 + r() * 0.5, z + (r() - 0.5) * 4.4); B.geo('ember', g, -999); } }
+    for (let k = 0; k < (OR ? 60 : 22); k++) { const g = OR ? lump(0.13 + r() * 0.13, 1, 1.3, k) : new THREE.IcosahedronGeometry(0.2 + r() * 0.16, 0); g.translate(x + (r() - 0.5) * 4.4, OR ? 25.06 + r() * 0.42 : 25.15 + r() * 0.5, z + (r() - 0.5) * 4.4); B.geo(OR ? 'ember9' : 'ember', g, -999); } }
   // the second maaracha, for the coals of the ketoret: small, of fine fig wood (Tamid 2:5)
+  if (BEIT) S('kodesh:maaracha2');
   { const { x, z } = MA.ketoret;
-    for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 3; i++) { const o = (i - 1) * 0.55; log('cedar', lay % 2 ? x + o : x, 25.2 + lay * 0.36, lay % 2 ? z : z + o, 2.4, 0.16, lay % 2 ? Math.PI / 2 : 0); }
-    for (let k = 0; k < 8; k++) { const g = new THREE.IcosahedronGeometry(0.12 + r() * 0.08, 0); g.translate(x + (r() - 0.5) * 1.6, 25.1 + r() * 0.2, z + (r() - 0.5) * 1.6); B.geo('ember', g, -999); } }
+    for (let lay = 0; lay < 3; lay++) for (let i = 0; i < 3; i++) { const o = (i - 1) * 0.55; log(OR ? 'log9' : 'cedar', lay % 2 ? x + o : x, 25.2 + lay * 0.36, lay % 2 ? z : z + o, 2.4, 0.16, lay % 2 ? Math.PI / 2 : 0); }
+    for (let k = 0; k < (OR ? 26 : 8); k++) { const g = OR ? lump(0.09 + r() * 0.07, 1, 1.3, k) : new THREE.IcosahedronGeometry(0.12 + r() * 0.08, 0); g.translate(x + (r() - 0.5) * 1.6, 25.1 + r() * 0.2, z + (r() - 0.5) * 1.6); B.geo(OR ? 'ember9' : 'ember', g, -999); } }
   // the תפוח: the heap of ashes in the middle
   // ── light28 ── the owner's shot 4: a white featureless mound. Now a heaped cone of grey-brown ash (a lathe: steep flanks, a rounded crown, the
   // shovels' furrows down its sides), a darker rim where it meets the altar's top, and the ash's dust strewn about its foot
+  if (OR) { S('kodesh'); shofarot10(B, box, [...[32, 34.1, 36.2, 38.3, 40.4, 42.5].map((x) => [x, -26.5, -Math.PI / 2]), ...[104.4, 106.2, 108, 109.8, 111.6, 113.4, 115.2].map((x) => [x, -26.5, -Math.PI / 2])], 6); }
+  if (BEIT) S('kodesh:tapuach');
   { const { x, z } = MA.tapuach;
     const prof = [[3.45, 0], [3.25, 0.18], [2.8, 0.55], [2.15, 1.05], [1.45, 1.55], [0.85, 1.92], [0.35, 2.12], [0, 2.18]].map(([r, y]) => new THREE.Vector2(r, y));
-    const g = new THREE.LatheGeometry(prof, 30), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), n = 1 + 0.07 * Math.sin(a * 7 + py * 1.3) + 0.05 * Math.sin(a * 13 - py * 2.1) - 0.04 * Math.max(0, Math.sin(a * 5)) * Math.min(1, py); p.setXYZ(i, px * n, py * (1 + 0.06 * Math.sin(a * 3)), pz * n); }
+    if (OR) prof.splice(0, prof.length, ...[[3.6, 0], [3.3, 0.1], [2.75, 0.38], [2.1, 0.86], [1.5, 1.33], [0.98, 1.66], [0.5, 1.84], [0.2, 1.89], [0, 1.9]].map(([r, y]) => new THREE.Vector2(r, y)));   // (tzevet-10: ash lies round, no peak and no ribs)
+    const g = new THREE.LatheGeometry(OR ? new THREE.SplineCurve(prof).getPoints(22) : prof, OR ? 72 : 30), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), n = OR ? 1 + 0.06 * Math.sin(a * 2 + 0.8) + 0.02 * Math.sin(a * 3 + 1.6) : 1 + 0.07 * Math.sin(a * 7 + py * 1.3) + 0.05 * Math.sin(a * 13 - py * 2.1) - 0.04 * Math.max(0, Math.sin(a * 5)) * Math.min(1, py); p.setXYZ(i, px * n, OR ? py + 0.1 * Math.min(1, py) * Math.sin(px * 1.3 + 0.6) * Math.cos(pz * 1.1) : py * (1 + 0.06 * Math.sin(a * 3)), pz * n); }
+    if (OR) for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), q = Math.hypot(px, pz), n = Math.sin(px * 2.9 + 1.4 * Math.sin(pz * 2.3)) * Math.sin(pz * 3.3 + 1.2 * Math.sin(px * 2.1 + py)) * 0.075 + Math.sin(px * 8.1 + pz * 3.7) * Math.sin(pz * 7.3 - px * 2.9) * 0.022; p.setXYZ(i, px * (1 + n * 0.5), Math.max(0, py + n * Math.min(1, py * 3)), pz * (1 + n * 0.5)); }   // (tzevet-10: soft shovelfuls; it was a brown pyramid)
     g.computeVertexNormals(); g.translate(x, 25, z); B.geo('tapuach28', g, -999);
-    const rim = new THREE.TorusGeometry(3.3, 0.3, 6, 30); rim.rotateX(Math.PI / 2); rim.scale(1, 0.55, 1); rim.translate(x, 25.06, z); B.geo('tapuachRim28', rim, -999);
+    const rim = OR ? new THREE.TorusGeometry(2.6, 0.1, 6, 30) : new THREE.TorusGeometry(3.3, 0.3, 6, 30);   // (tzevet-10: its broken black skirt showed through the heap's foot)
+    rim.rotateX(Math.PI / 2); rim.scale(1, 0.55, 1); rim.translate(x, 25.06, z); B.geo('tapuachRim28', rim, -999);
     const rr = rng(828);
-    for (let k = 0; k < 16; k++) { const t = rr() * Math.PI * 2, d = 3.7 + rr() * 2.2, w = 0.35 + rr() * 0.55; const f = new THREE.CylinderGeometry(w, w * 1.15, 0.05, 9); f.scale(1, 1, 0.6 + rr() * 0.6); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.03, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }
+    if (OR) for (let k = 0; k < 70; k++) { const t = rr() * Math.PI * 2, d = 3.5 + rr() * rr() * 2.6, w = 0.05 + rr() * 0.12, f = new THREE.IcosahedronGeometry(w, 0); f.scale(1, 0.6, 1); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.02, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }   // ── tzevet-10 ── (crumbs: they were flat dark discs)
+    else for (let k = 0; k < 16; k++) { const t = rr() * Math.PI * 2, d = 3.7 + rr() * 2.2, w = 0.35 + rr() * 0.55; const f = new THREE.CylinderGeometry(w, w * 1.15, 0.05, 9); f.scale(1, 1, 0.6 + rr() * 0.6); f.rotateY(rr() * 3); f.translate(x + Math.cos(t) * d, 25.03, z + Math.sin(t) * d); B.geo('tapuachDust28', f, -999); }
   }
   // ── /light28 ──
+  S('karnot');
   // two silver bowls by the SW horn, perforated — water (west) and wine (east) (Sukkah 4:9)
   for (const [x, y, z] of [PL.LIBATION_BOWLS.water, PL.LIBATION_BOWLS.wine]) {
     B.geo('silver', lathe([[0.02, 0], [0.18, 0.02], [0.3, 0.12], [0.36, 0.3], [0.33, 0.31], [0.26, 0.15], [0.02, 0.07]], 16).translate(x, y, z), -999);
@@ -560,12 +616,12 @@ function buildAltarService(B, box, S) {
   }
   // the two holes on the yesod at the SW corner, "כמין שני חטמין דקין" (Middot 3:2); and the marble slab with its ring in
   // the paving at that corner (Middot 3:3)
-  S('guf');
+  S(BEIT ? 'kodesh:kli' : 'guf');
   for (const [x, y, z] of PL.LIBATION_BOWLS.holes) { const g = new THREE.CircleGeometry(0.2, 12); g.rotateX(-Math.PI / 2); g.translate(x, y + 0.012, z); B.geo('dark', g, -999); }
   { const { x, z } = PL.RING_SLAB; box('plaster', x - 0.5, 15.98, z - 0.5, x + 0.5, 16.045, z + 0.5, -999);
     const g = new THREE.TorusGeometry(0.2, 0.045, 6, 14); g.rotateX(Math.PI / 2); g.translate(x, 16.08, z); B.geo('dark', g, -999); }
   // the place of the ashes on the floor east of the kevesh (Tamid 1:4)
-  { const g = new THREE.SphereGeometry(0.62, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.5, 1.2); g.translate(PL.DESHEN_PLACE.x + 0.3, 16, PL.DESHEN_PLACE.z); B.geo('plaster', g, -999); }
+  { const g = new THREE.SphereGeometry(0.62, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.5, 1.2); g.translate(PL.DESHEN_PLACE.x + (BEIT ? 2.6 : 0.3), 16, PL.DESHEN_PLACE.z); B.geo('plaster', g, -999); }
 }
 
 function buildUlamItems(B, box) {
@@ -579,7 +635,7 @@ function buildUlamItems(B, box) {
   table('wmarble', PL.ULAM_TABLES.marble.x, PL.ULAM_TABLES.marble.z);
   table('gold', PL.ULAM_TABLES.gold.x, PL.ULAM_TABLES.gold.z);
   // golden chains fixed in the Ulam's ceiling (Middot 3:8): links of alternating orientation
-  for (const z of [-24, -15, 15, 24]) {
+  for (const z of BEIT ? [-24, 15, 24] : [-24, -15, 15, 24]) {   // (stage 13 hung its own at −15)
     const y0 = 95, y1 = 25.5, n = Math.round((y0 - y1) / 0.34);
     for (let k = 0; k < n; k++) { const y = y0 - k * 0.34, g = new THREE.BoxGeometry(k % 2 ? 0.05 : 0.16, 0.38, k % 2 ? 0.16 : 0.05); g.translate(-86.5, y - 0.19, z); B.geo('gold', g, -999); }
     box('gold', -87, 94.6, z - 0.5, -86, 95, z + 0.5, -999);
@@ -597,10 +653,10 @@ function buildNorthChambers(B, box) {
     box('ash', a - 0.5, H, z0, b + 0.5, H + 0.7, z1 + 0.3, -999);
   }
   // salt: heaps and sacks
-  for (let k = 0; k < 3; k++) { const g = new THREE.ConeGeometry(1.2 + r() * 0.4, 1.3 + r() * 0.4, 14); g.translate(N.salt.x0 + 2 + k * 2.6, 16.7, z0 + 2.2 + (k % 2) * 1.2); B.geo('wmarble', g); }
+  if (OR) salt10(B, N.salt.x0, z0, 16); else for (let k = 0; k < 3; k++) { const g = new THREE.ConeGeometry(1.2 + r() * 0.4, 1.3 + r() * 0.4, 14); g.translate(N.salt.x0 + 2 + k * 2.6, 16.7, z0 + 2.2 + (k % 2) * 1.2); B.geo('wmarble', g); }
   for (let k = 0; k < 4; k++) B.geo('cedar', lathe([[0.45, 0], [0.55, 0.3], [0.5, 1.0], [0.3, 1.25], [0.12, 1.3]], 10).translate(N.salt.x0 + 1.5 + k * 1.3, 16, z1 - 3));
   // hides: salted on wooden racks
-  for (let k = 0; k < 3; k++) {
+  if (OR) hides10(B, box, N.parva.x0, z0, 16); else for (let k = 0; k < 3; k++) {
     const x = N.parva.x0 + 1.8 + k * 2.6;
     box('cedar', x - 0.08, 16, z0 + 1.5, x + 0.08, 19.4, z0 + 1.66); box('cedar', x - 0.08, 16, z0 + 5.5, x + 0.08, 19.4, z0 + 5.66); box('cedar', x - 0.1, 19.3, z0 + 1.4, x + 0.1, 19.5, z0 + 5.8, -999);
     const g = new THREE.BoxGeometry(3.8, 2.4, 0.06, 6, 1, 1); g.rotateY(Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + Math.sin(p.getZ(i) * 2) * 0.12);
@@ -644,14 +700,21 @@ function buildAvtinas(B, box) {
 
 // Sukkot night: four golden menorot, 50 amot, four gold bowls each (Sukkah 5:2; Bavli 52b)
 export const MENOROT = [[58, -26], [58, 26], [89, -26], [89, 26]];
+const LAD7 = (() => { try { return !/[?&#]mnof=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 export function buildMenorot(B) {
   for (const [x, z] of MENOROT) {
+    if (OR) { B.geo('gold', lampPillar(49.3).translate(x, 6, z), -999); for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) { B.geo('gold', lampArm(dx, dz, 49.3).translate(x, 6, z), -999); B.geo('gold', lampBowl().translate(x + dx, 55.3, z + dz), -999); } } else {   // ── tzevet-10 ── (olam/tnu-etz.js)
     B.cyl('gold', x, 6, z, 1.1, 2.1, 2, 16, -999);
     B.cyl('gold', x, 8, z, 0.45, 0.55, 46, 10, -999);
     B.box('gold', x - 3.2, 53.8, z - 0.3, x + 3.2, 54.4, z + 0.3, -999);
     B.box('gold', x - 0.3, 53.8, z - 3.2, x + 0.3, 54.4, z + 3.2, -999);
     for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) B.cyl('gold', x + dx, 54.4, z + dz, 0.95, 0.55, 0.9, 12, -999);
-    for (const [dx, dz] of [[1.5, 0], [-1.5, 0]]) {    // a ladder
+    }
+    if (LAD7) {   // ── tzevet-10 ── (two poles in one line with no rung between them: now a ladder, its head at the east cup)
+      const cx = x + 6.6, tx = Math.tan(0.12);
+      for (const s of [-0.6, 0.6]) { const g = new THREE.CylinderGeometry(0.11, 0.13, 50, 6); g.rotateZ(0.12); g.translate(cx, 30, z + s); B.geo('cedar', g, -999); }
+      for (let y = 6.9; y < 54; y += 1.2) B.box('cedar', cx - tx * (y - 30) - 0.06, y - 0.06, z - 0.6, cx - tx * (y - 30) + 0.06, y + 0.06, z + 0.6, -999);
+    } else for (const [dx, dz] of [[1.5, 0], [-1.5, 0]]) {    // a ladder
       const g = new THREE.CylinderGeometry(0.1, 0.1, 50, 5); g.rotateZ(0.12); g.translate(x + 3.1 + dx * 0.4, 30, z + dz); B.geo('cedar', g, -999);
     }
   }

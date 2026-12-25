@@ -1,0 +1,196 @@
+{
+  "row": "s6:stage=6",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לכל משחקון בשלב יש מצב עכבר משלו (עוזר מחזיק את היד השנייה)", "result": "pass", "evidence": "code:src/game/h128/wicket.js:175 ; code:src/game/h128/steps.js:381 ; code:src/game/h128/close.js:127 ; code:src/game/h128/model.js:255" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (wheel-out ו-wheel-back: moved 0, distRatio 1, במצב הליכה); בתוך משחקון יש מטפל גלגלת בקוד: code:src/game/h109/director.js:390 (לא נבדק בצילום)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true, turnDeg 17.8 ; still:pc/04-right-drag.jpg (בלי תפריט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows, wasd, space, escape: reacted=false, moved 0) ; code: אין keydown בקוד השלב, רק Esc ביציאה ממבט על src/game/h109/director.js:399" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "measure:profiles.pc.hud.smallText (כפתורי gm-db וכפתורי התחתית בגופן 10.5px ב-1600×900, 'צוותים' חופף ל'מסך הבית') ; still:pc/02-ready.jpg" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעמדה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (גלגלת בתוך משחקון) ו-src/game/h128/sea.js:367 (מבט על מעל הספינה); לא נבדק בצילום בתוך משחקון. במצב הליכה: measure:profiles.pc.controls.zoomOutWorks=false, profiles.phone.controls.zoomOutWorks=false" },
+        { "test_he": "אחרי סיבוב המטרה בפריים והמצלמה חוזרת", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.centerHitRatio=0.97 ; measure:profiles.pc.controls.cameraReturned=true ; stateLost=false" },
+        { "test_he": "החפץ הפעיל גדול ומזוהה, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg (שתי הדלתות וארבעת גלילי החבל ממלאים את המסך)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: אין קלט אמיתי בתוך משחקון בראיות (eventLog.inputCount=0)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1052 (pullBack אחרי כל עבודה) ; code:src/game/h128/sea.js:842 (נקודת at לסוף sea1/sea2)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputCount=0 + feedback 'end sea1 stars 2' ; measure:profiles.phone feedback 'end sea1 stars 2' ; still:pc/10-stage-90s.jpg (הנחשול ★★ 100 נקודות) ; code:src/game/h128/model.js:172 (חבלים מתחילים ב-0.45), :193 (רק דעיכה), :223-240 (חבל רפוי לא נותן נזק), :88 (בלי נזק = 20), :87,:86 (20 → 2 כוכבים)" },
+        { "test_he": "אין ריחוף ושקיעה של דמויות וחפצים", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg (המלחים עומדים על הסיפון) ; still:pc/02-ready.jpg" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: רק 90 השניות הראשונות צולמו; הכננת, המעלות, הפשפשים והסגירה לא נראו" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h128/model.js:194 (LAG 0.12 s לחבל) ; דורש בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg (בית השער בעולם) ; still:pc/02-ready.jpg ; code:src/game/h128/world.js:9 (כל מקום מספר הכתובות)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h128/world.js:384 (rebuild מהשמירה) ; code:src/game/h128/pack.js:173 (rest אחרי טעינה). אין צילום סוף שלב או טעינה מחדש (edge: skipped)" },
+        { "test_he": "כלי העבודה והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h128/world.js:373 (ramp רק לפני הכננת), :391-393 (כבש, מזחלת וכננת נבנים רק כש-!cap), :401 (חצר האבנים ושולחן התבניות רק עד הסוף). לא אומת בצילום: הלכידה נעצרה אחרי sea1" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "measure:edge.skipped ; code:src/game/h128/sea.js:483 (נזק נשמר מיד)" },
+        { "test_he": "אין תגמול כפול ואין אובדן תוצאה", "result": "fail", "evidence": "code:src/game/h128/model.js:893 (st.res נדרס בכל משחק חוזר, גם בתוצאה גרועה) ; code:src/game/h109/director.js:1022 (בונוס 50/100/200 בכל סיום, בלי תקרה)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[] ; controls.pageErrorsDuring=[]" },
+        { "test_he": "הקשות מהירות, רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:edge.skipped='a whole-stage row' ; measure:exploit.skipped" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputCount=0 עם 100 נקודות ו-2 כוכבים ; code:src/game/h109/director.js:1074 ('שוב' מחזיר לאותו משחקון) + :1022 (בונוס בכל סיום)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנחשול (sea1) נגמר בשני כוכבים ו-100 נקודות בלי לגעת בכלום",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputCount=0 ; feedback: 'act sea1 lv 1' (tGame 9604) → 'end sea1 stars 2' (tGame 70235)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.feedback: 'end sea1 stars 2' (אותה תוצאה במגע)" },
+        { "type": "still", "ref": "pc/10-stage-90s.jpg ; phone/08-stage-90s.jpg (הנחשול ★★ 100 נקודות)" },
+        { "type": "code", "ref": "src/game/h128/model.js:172 (כל חבל מתחיל במתח 0.45), :193 (בלי יד המתח רק יורד), :223 + :234-240 (חבל רפוי מוסיף 0.25 עומס, 0.28+0.55=0.83 מתחת ל-RING_LIM 1.0: אין נזק), :88 (בלי נזק = 20 נקודות), :87 (20 → q 0.75), :86 (0.75 → 2 כוכבים)" }
+      ],
+      "child_impact_he": "ילד שלא הבין מה עושים, או שפשוט עזב את העכבר, מקבל 'כשר' ושני כוכבים כמו ילד שעבד. גרוע מזה: לא לגעת בטוח יותר ממשיכה (משיכה חזקה עלולה לתלוש טבעת). אין סיבה ללמוד את המיומנות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": "src/game/h128/model.js:88",
+      "fix_he": "גל שפוגש חבל רפוי (snatch) הוא נזק או לפחות 'נכשל': הדלת מחליקה ונחבטת. בלי אף משיכה במשחקון: 0 כוכבים וחזרה. לבדוק את אותו דבר ב-sea2 ובשאר המשחקונים של השלב (בדיקת 'בלי קלט' אוטומטית).",
+      "retest_he": "להריץ #stage=6 בלי שום קלט עד סוף sea1: צריך להיגמר ב-0 כוכבים או 'נכשל', לא ★★. ובנוסף: משחק נכון מקבל יותר מאשר לא לגעת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לצבור נקודות ודינרים בלי מיומנות: 'שוב' + לא לגעת",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1022 (בונוס 100 על ★★ בכל סיום, בלי בדיקה אם כבר הושג)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1074 (כפתור 'שוב' בסיכום מחזיר לאותו משחקון)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:70 (כל 1,000 נקודות = דינר)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputCount=0, תוצאה ★★ 100 נקודות" }
+      ],
+      "child_impact_he": "ילד בן 12 יגלה מהר שאפשר להשאיר את המשחק לבד ולקבל 120 נקודות כל דקה. דינרים מאבדים ערך, והחנות נפתחת בלי עבודה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h109/director.js:1022",
+      "fix_he": "בונוס הכוכבים רק על שיפור מעל השיא של אותה עבודה; משחק חוזר נותן רק את נקודות הדיוק. לתקן גם את הממצא של sea1.",
+      "retest_he": "לשחק sea1 פעמיים באותה תוצאה: הבונוס ניתן פעם אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משחק חוזר גרוע מוחק את הכוכבים הטובים שכבר נשמרו",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:893 (st.res[m.id] נכתב מחדש בלי Math.max על הכוכבים הקודמים)" },
+        { "type": "code", "ref": "src/game/h128/pack.js:159 (כרטיס הסיום סופר את st.res[...].stars)" }
+      ],
+      "child_impact_he": "ילד שקיבל ★★★ ב'הנחשול' וחזר לשחק להנאה ונכשל, רואה בסוף השלב פחות כוכבים. ההישג שלו נלקח ממנו.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h109/model.js:203",
+      "fix_he": "לשמור את התוצאה הטובה ביותר (stars, q, pts) לצד התוצאה האחרונה; כרטיס הסיום והחותמים לפי הטובה.",
+      "retest_he": "★★★ ב-sea1, אחר כך לשחק שוב ולקבל ★: בשמירה נשארים ★★★.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: גלגלת העכבר לא עושה כלום בזמן הליכה בשלב",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change: moved 0, distRatio 1, fovRatio 1 ; zoomOutWorks=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready.jpg)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out]: moved 0 (גם צביטה לא עובדת בהליכה)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את ההר ואיפה השער ביחס לבית, ולא קורה כלום. הוא לא יודע שבתוך משחקון הגלגלת כן עובדת.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/twin.js:209 ; src/main.js:434 (twinCam מכבה את הזום של OrbitControls)",
+      "fix_he": "בהליכה במחשב: גלגלת מרחיקה את מצלמת המעקב עד מבט על, וגלגול חזרה מחזיר. אותו דבר לצביטה בטלפון.",
+      "retest_he": "#stage=6 במחשב, במצב הליכה: 5 נקישות גלגלת אחורה מגדילות את המרחק פי 2 לפחות, וחזרה מחזירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל: חצים, WASD ורווח לא עושים כלום",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved 0" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (המקש היחיד: Esc ביציאה ממבט על)" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב מצפה ללכת ב-WASD. הוא נשאר עם גרירה של עכבר על מקל וירטואלי, וזה מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/twin.js",
+      "fix_he": "WASD/חצים להליכה, רווח או E לפעולה/כניסה לתחנה, Esc חזרה, Q/E לסיבוב מצלמה. בשכבת twin, פעם אחת לכל המשחק.",
+      "retest_he": "במצב הליכה: W מזיז את הכוהן קדימה, רווח פותח את התחנה הקרובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט על מעל הים: חזרה בגלגלת תלויה במצלמה שלא מוצגת",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:384-388 (ovFrame: חוזר לעבודה רק כשמרחק המצלמה הראשית < 30%) ; :393 (הגלגלת לא מטופלת כשמבט העל פעיל)" },
+        { "type": "code", "ref": "src/game/h128/sea.js:367-369 (בים, מבט העל מצויר במצלמת הים שמסתובבת לבד, לא במצלמה הראשית)" },
+        { "type": "guess", "ref": "בים, גלגול קדימה מזיז מצלמה שלא רואים; הילד רואה ספינה שמסתובבת ולא מגיבה עד שפתאום חוזרים" }
+      ],
+      "child_impact_he": "ילד שיצא למבט על באמצע הסערה מגלגל קדימה ולא רואה שינוי, ואז פתאום קופץ חזרה לסיפון.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:384",
+      "fix_he": "בתחנת הים: גלגלת קדימה במבט על קוראת ישר ל-ovLeave, או שמבט העל של הים מתקרב בהדרגה לפי הגלגלת.",
+      "retest_he": "באמצע sea1: גלגלת אחורה עד מבט על, ואז נקישה אחת קדימה מתחילה חזרה נראית לסיפון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.5 מיליון משולשים במחשב, 1.26 מיליון בטלפון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: ready calls 316, triangles 2,410,320 ; play-mid calls 392, triangles 2,555,768" },
+        { "type": "measure", "ref": "profiles.phone.load: ready calls 170, triangles 1,207,840 ; play-mid calls 210, triangles 1,261,524 (פי 2.5 מתקציב 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד זול של ילד, הסערה עם ים, ספינה והר מצוירים עלולה לגמגם. לא ניתן לדעת בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי. אם יש גמגום: לא לצייר את ההר כשהים מוצג, ולהוריד LOD לצוותים הרחוקים.",
+      "retest_he": "renderer.info בטלפון בזמן sea1: פחות מ-500 אלף משולשים, או FPS יציב במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "סצנת הים עצמה: הספינה, הדלתות מהברונזה וגלילי החבל גדולים וברורים בפריים (pc/08-stage-45s.jpg), ולכל משחקון בשלב יש מצב עכבר מותאם עם עוזר שמחזיק את היד השנייה.",
+    "worst": "המשחקון הראשון בשלב, הנחשול, נותן שני כוכבים ו-100 נקודות למי שלא נוגע בכלום; לא לגעת בטוח יותר ממשיכה.",
+    "prototype": "השליטה במחשב בזמן הליכה: אין גלגלת, אין מקלדת, וכפתורי HUD בגופן 10.5px. מרגיש כמו טלפון מוגדל.",
+    "needs_live": [
+      "תחושת המשקל של משיכת החבל (LAG 0.12 s) בעכבר",
+      "האם ארבעה חבלים עם עכבר אחד בין גלים של 12 שניות אפשריים לילד בן 12",
+      "גלגלת וכפתור ימני בתוך משחקון (לא נבדקו בצילום)",
+      "FPS בטלפון אמיתי בסצנת הים (1.26 מיליון משולשים)",
+      "כל השלב אחרי sea1: הכננת, המעלות, הפשפשים, הסגירה וסרט הסיום לא צולמו",
+      "ירידת הכבש, המזחלת והכננת מהעולם אחרי העבודה (כלל 69) בצילום"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "השלב יציב (אפס שגיאות), אבל המשחקון הראשון בו נפרץ: בלי שום קלט מקבלים ★★ ו-100 נקודות, ועם 'שוב' אפשר לצבור נקודות ודינרים בלי מיומנות. במחשב אין גלגלת ואין מקלדת בזמן הליכה. הורדת הכלים (כלל 69) קיימת בקוד, אבל רוב השלב לא צולם ולכן לא אומת."
+}

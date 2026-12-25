@@ -1,0 +1,245 @@
+{
+  "row": "s4:kanaf1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-start.jpg, phone/07-hit.jpg, phone/16-play-mid.jpg — כל המשחק מתנהל על משטח אפור ריק; הכנף עצמה לא נראית, נוגעים בעיגולים צהובים שצוירו על שכבה שקופה ובזכוכית מגדלת דו־ממדית" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:100 (רדיוס תפיסה 46 ונעילה לתפר 70: עובר ברמה 1); code:src/game/h144/act-kanaf.js:172-173 (במגש היתדות ברמה 2 עיגולים ברדיוס 24 כל 52 פיקסלים: רווח 4px בלבד)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "still:phone/33-edge-no-miss.jpg — הלוח זז רק בתוך הזכוכית המגדלת המצוירת; בעולם אין לוח נראה שזז עם האצבע" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; code:src/game/h139/act3d.js:104-110 + src/game/h144/act-kanaf.js:72 — כל אצבע נתפסת לחוד: אצבע בחצי השמאלי = גובה, בימני = דחיפה. בצילום phone/03 לא נראה שינוי, אבל הצביטה לא מסוננת בקוד" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; edge.cases[cancel-mid-drag] זהה" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-hit.jpg — טבעת התפר הראשונה והיד יושבות על פס 'המטרה' ומתחת לשורת ההוראה, בראש המסך (measure:profiles.phone.eventLog.inputs[2] x=324,y=64)" },
+        { "test_he": "אין מחוות שמתנגשות", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg — גרירת 'מבט' באגודל ימין ביצעה דחיפה: הניקוד עלה ל-20 והשלב התקדם; still:pc/04-right-drag.jpg — גרירה בכפתור ימני הפכה לדחיפה שנכשלה ('השגמים פוגעים מתחת לשקעים')" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg 'הלוח מול השקעים, ודוחפים' (4 מילים, עובר); אבל שורות התיקון ארוכות: code:src/game/h144/act-kanaf.js:178 'השגמים פוגעים מעל השקעים: מורידים מעט ודוחפים שוב' (8 מילים), :187 (11 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:150 — בצעד הראשון (join) אין יד בכלל; code:act-kanaf.js:151,154 — בצעד התפר והבריח היד מצוירת בכל פריים ולא נעלמת (still:phone/08..15 היד נשארת)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h144/act4.js:47 isLeft + act-kanaf.js:72 — הצעד הראשון דורש שני אגודלים (שמאל למעלה/למטה = גובה, ימין גרירה = דחיפה) ואין שום הדגמה של החלוקה הזו; still:phone/05-play-start.jpg מראה רק זכוכית מגדלת" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-start.jpg, phone/16-play-mid.jpg — אין כנף, אין לוח, אין כוהן: רק עיגולים על רקע אפור. measure:profiles.phone.controls.before.centerHit=2.95 (משהו במרחק 3 יחידות חוסם את המצלמה)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "still:pc/04-right-drag.jpg — אחרי דחיפה שגויה משתנה רק שורת הטקסט; code:src/game/h144/act-kanaf.js:178 (רק צליל thud ושורה); measure:edge.cases[miss-on-purpose] / edge.miss.found=false — הרובוט לא מצא שום משוב כישלון" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "still:pc/04-right-drag.jpg — 'מרימים מעט' בטקסט ובזכוכית המגדלת, אבל אין חץ או סימון ירוק בעולם; הכנף לא נראית" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "measure:edge.lock.lockMs=100 (נעילה של עשירית שנייה בלבד); code:src/game/h144/m-kanaf.js:85 pushStart חוזר בלי ניווט" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:62-74 — אין שעון במודל" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:87 A.damage → X.loss(20) על 'כתף השגם נמעכה' (m-kanaf.js:125-126)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[rapid-taps|release-mid-drag|cancel-mid-drag].stuck.pointersStillDown=0; profiles.phone.play.ended=true" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, phone/33-edge-no-miss.jpg — עברית מיושרת ונקראת נכון" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 ('צוותים','מלכים','היום'), texts 'המטרה' font=11; code:src/game/h139/act3d.js:175 — שורת הרמז מתכווצת עד 11px כשהיא ארוכה" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-hit.jpg — טקסט בהיר על פס כהה; טבעות צהובות על אפור" },
+        { "test_he": "לא רק צבע", "result": "unknown", "evidence": "code:src/game/h144/act-kanaf.js:142 — 'פס אור' בתפר רפוי ברמה 1; לא צולם" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:phone/17-burst-end-1.jpg מסך זהב מלא; קצב ההבהוב דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/16-play-mid.jpg — שפה עניינית, לא ילדותית" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:66,177-195 — 'שקעים', 'שגמים', 'תפר', 'בריח', 'יתדות', 'מנוף הרגל', 'סהר עץ', 'גדם', 'צבת', 'חריקה'; הדבר היחיד שמומחש הוא ציור דו־ממדי מופשט בזכוכית (act-kanaf.js:198-211), והחלקים עצמם לא נראים בעולם (still:phone/16-play-mid.jpg)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "still:phone/* — אין קישור חיצוני או מסר מפחיד" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכנף שבונים לא נראית בכלל: המצלמה של המשחקון חסומה",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-start.jpg, phone/07-hit.jpg, phone/16-play-mid.jpg, pc/07-play-start.jpg — משטח אפור וחום, פס כחול למטה, בלי שער, בלי לוחות, בלי כוהן" },
+        { "type": "measure", "ref": "profiles.phone.controls.before.centerHit=2.95, cam.pos=[-95,28,-27.5] target=[-95,26,-67.5]: עצם במרחק 3 יחידות מול העדשה" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg — בזום החוצה רואים קיר/מבנה ענק מול המצלמה, ואת שרטוט הזהב של כנף רחוק בצד" },
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:63 gateCam(gk,{d:40,up:12}); src/game/h144/act4.js:40-43" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה מסך אפור עם עיגולים צהובים ויד. הוא לא יודע מה בונים, איפה השער ולמה הוא מחליק אצבע. ההצלחה של הרובוט הייתה לפי קואורדינטות, לא לפי מה שרואים. במצב הזה המשחקון לא מובן, וקרוב לחוסם.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h144/act4.js:40 (gateCam משמש את כל מעשי שלב 4)",
+      "fix_he": "להעמיד את המצלמה כך שהשער בפריים (לבדוק מה עומד 3 יחידות מול העין בחצר ולהסתיר או להזיז), ולהוסיף בדיקה אוטומטית שהכנף תופסת לפחות 30% מרוחב המסך ושאין חסימה בקרן המרכזית.",
+      "retest_he": "צילום play-start בטלפון ובמחשב: שתי הכנפיים ושרטוט הזהב בפריים, centerHit קרוב למרחק לשער (~40).",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצעד הראשון (גובה ודחיפה בשני אגודלים) בלי שום הדגמה",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:150 — בצעד join מצוירת רק הזכוכית; אין A.hand" },
+        { "type": "code", "ref": "src/game/h144/act4.js:47 + act-kanaf.js:72 — חצי שמאל = גובה, חצי ימין = דחיפה" },
+        { "type": "still", "ref": "phone/02-ready.jpg — 'הלוח מול השקעים, ודוחפים' וזכוכית מגדלת, בלי יד ובלי סימון חצאי מסך" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[0]: מגע ראשון בחצי השמאלי → act.err, משוב ראשון רק אחרי 2.69 שניות משחק" }
+      ],
+      "child_impact_he": "בעשר השניות הראשונות הילד לא יודע שיש שתי ידיים עם שני תפקידים. הוא ינסה לגרור את הזכוכית או להקיש, ויקבל רק שורת טקסט ארוכה. 'שקעים' לא אומר לו כלום.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "יד־רמז מונפשת שמראה קודם תנועה של אגודל שמאל למעלה/למטה עד שהקווים מתיישרים, ואז גרירה של אגודל ימין לכיוון הכנף; צל של שני האזורים. היד נעלמת אחרי מהלך נכון ראשון.",
+      "retest_he": "צילום ready ו-play-start: יד בצעד הראשון; אחרי דחיפה מוצלחת היד נעלמת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מבט באגודל ימין או בכפתור ימני מבצע דחיפה במקום להזיז מצלמה",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg — אחרי גרירת מבט הניקוד 20 והשלב עבר לתפר" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg — גרירה בכפתור ימני נרשמה כדחיפה שנחסמה" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[drag-right-half].change.lookAround=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 שכבה שקופה במסך מלא עם class h109-ui; act-kanaf.js:72 כל מגע בחצי ימין = push" }
+      ],
+      "child_impact_he": "ילד שמנסה להסתכל סביב (כלל 66) מזיז בטעות את הלוח, מקבל 'נחסם' או נקודות שלא הרוויח. הוא לא מבין מה הוא עשה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153; src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)",
+      "fix_he": "להגדיר אזור עבודה מוגבל סביב התפר והלוח; מגע בחצי ימין רחוק מהם עובר למבט של הבמאי, כמו grips.js בשלבים 5–14.",
+      "retest_he": "גרירה בחצי ימין רחוק מהלוח: המצלמה זזה, הניקוד והשלב לא משתנים; גרירה בכפתור ימני במחשב: אותו דבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה בצביטה בטלפון",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, distRatio=1" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg זהה ל-phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד שלא מבין איפה הוא (במיוחד כשהמסך אפור) לא יכול לצבוט החוצה ולראות את השער ואת ההר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413 + src/game/h139/act3d.js:153 (shared.md §9.1)",
+      "fix_he": "לנתב שתי אצבעות על שכבת act3d לצביטה של הבמאי לפני claim.",
+      "retest_he": "צביטה החוצה בטלפון: המצלמה מתרחקת, 'חזרה לעבודה' מופיע, המצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודת העבודה הראשונה של התפר מוסתרת מתחת לפס המטרה ולשורת ההוראה",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg — הטבעת העליונה והיד על פס 'המטרה', והפס הכהה של ההוראה חוצה אותן" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[2] x=324 y=64 (פס המטרה ב-[268,58,264,38])" }
+      ],
+      "child_impact_he": "הילד צריך להתחיל את התנועה מנקודה שהוא לא רואה, בראש המסך, רחוק מהאגודל. הוא יתחיל מהטבעת האמצעית וייכשל ב'לוח קמור'.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:175 (שורת הרמז ב-y=96 קבוע)",
+      "fix_he": "מצלמה שמכניסה את כל הכנף בין הפס העליון לתחתית; או להסתיר את פס המטרה בזמן משחקון.",
+      "retest_he": "בצילום התפר: שלוש הטבעות מתחת ל-y=140 ב-800×360 ולא מכוסות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כישלון מוצג רק כשורת טקסט ארוכה וצליל; ומעיכה מורידה 20 נקודות",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:178-179,187 — thud + שורה של 8–11 מילים" },
+        { "type": "measure", "ref": "edge.miss.found=false — 'no failure feedback from any wrong gesture'" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:87 X.loss(20) על crush" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "כשהלוח נחסם הילד לא רואה בעולם את השגם פוגע בקיר העץ; הוא צריך לקרוא משפט עם שתי מילים לא מוכרות. אחרי מעיכה הוא רואה מינוס, שמרגיש כעונש.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:84-91",
+      "fix_he": "להראות בעולם (ובזכוכית) את הלוח נתקע ונרתע עם חץ קטן למעלה/למטה; לקצר ל'גבוה מדי' / 'נמוך מדי'; להחליף את המינוס בסימן בעולם (פס אור קבוע) בלי מספר שלילי.",
+      "retest_he": "רצף פריימים סביב דחיפה שגויה: רואים תנועה של הלוח וחץ; אין '-20'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחי נגרות בלי המחשה",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:66,177-195 — שקעים, שגמים, תפר, בריח, יתדות, סהר עץ, גדם, צבת, מנוף הרגל" },
+        { "type": "still", "ref": "phone/33-edge-no-miss.jpg 'השגם עבה: דחיפה קצרה, משיכה קטנה, ושוב'" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'שגם' או 'בריח'. בלי לראות את החלק בעולם, המילה רק מבלבלת.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה שמונח מופיע: החלק עצמו בעולם מהבהב עם תווית קצרה; בהוראות להשתמש במילים כמו 'הבליטות', 'החורים', 'הקורה'.",
+      "retest_he": "כל מונח בשורה מופיע יחד עם החלק המסומן בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז לא נעלמת אחרי שהילד כבר יודע",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:151,154 — A.hand בכל פריים של sweep/batten" },
+        { "type": "still", "ref": "phone/16-play-mid.jpg — היד עדיין שם בצעד הבריח אחרי שני תפרים מוצלחים" }
+      ],
+      "child_impact_he": "הרמז ממשיך להופיע גם אחרי שהבין, ומכסה את נקודת ההתחלה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להציג את היד רק בפעם הראשונה של כל סוג צעד, או אחרי טעות.",
+      "retest_he": "בתפר השני ואילך אין יד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופני HUD של 10.5 ו-11 פיקסלים בטלפון",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5; texts 'המטרה' font=11" }
+      ],
+      "child_impact_he": "תוויות הכפתורים העליונים קשות לקריאה בטלפון קטן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "מינימום 12px לתוויות, 16px למידע חיוני.",
+      "retest_he": "מדידת dom בטלפון: אין font<12.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מגש היתדות ברמה 2: רווח של 4 פיקסלים בין יעדים",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:172-173 — רדיוס 24, מרחק 52; תפיסה ברדיוס 34 (act-kanaf.js:80) חופפת לשכן" }
+      ],
+      "child_impact_he": "אגודל של ילד יבחר יתד שכן בטעות, ויתד עבה מדי סודק את הלוח.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "מרווח 60 לפחות בין מרכזים ותפיסה ברדיוס 26.",
+      "retest_he": "צילום רמה 2 בטלפון, מדידת המגש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין תקיעות: שחרור וביטול באמצע גרירה לא משאירים מצב תקוע, ואין שעון (edge.cases). המכניקה בקוד (גובה, דחיפה, תפר בתנועה אחת) עשירה.",
+    "worst": "השער שבונים לא נראה: המצלמה חסומה ומראה משטח אפור עם עיגולים, והצעד הראשון בשני אגודלים בלי שום הדגמה.",
+    "prototype": "כל המשחק מתנהל בזכוכית מגדלת דו־ממדית ובעיגולים צהובים על שכבה שקופה, לא על חפץ בעולם.",
+    "needs_live": [
+      "האם ילד בן 9–10 מבין את חלוקת שני האגודלים בלי הסבר",
+      "נוחות התנועה 'לאורך התפר, בתנועה אחת' באגודל בטלפון אמיתי",
+      "עוצמת הצלילים thud/wood/crack והאם הם מספיקים כמשוב כישלון",
+      "קצב ההבהוב במסך 'מושלם!' המלא",
+      "רמות 2 ו-3 לא צולמו (row time budget): המגש, מנוף הרגל ורצפת הקומה העליונה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "בטלפון ובמחשב המצלמה של המשחקון חסומה: הילד לא רואה את השער ואת הלוחות, רק עיגולים ויד על רקע אפור. הצעד הראשון דורש שני אגודלים בלי הדגמה, גרירת מבט מבצעת מהלך, ואין צביטה החוצה. כישלון מוצג רק בטקסט ארוך עם מונחים לא מוכרים. לא מאושר."
+}

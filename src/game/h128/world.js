@@ -7,6 +7,8 @@
  * corner); the ground under the hero agreeing with what stands (stages.floorHook). The crews at work: masons in the yard, carriers.
  * Every place is the book's (BOOK.s06); every size a size.
  */
+import { OR } from '../olam/tnu-or.js';
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK, ringOf } from '../world/grid.js';
 import { ringPlan, CAP, tailX, Q } from './model.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
@@ -192,6 +194,7 @@ export function capstanMesh(X) {
   // the pawl ring on the floor (its teeth) and the pawl
   const ring = new T.Mesh(new T.CylinderGeometry(1.25, 1.25, 0.16, 20), M.h6timber); ring.position.y = 0.08; g.add(ring);
   box(X, M.h6bronzeD, 1.05, 0.12, -0.12, 1.55, 0.3, 0.12, g);
+  if (MNOF) { const Z = chizuk(T, g); for (const s of [-1, 1]) { Z.rod([0, 0, s * 5], [0, 3.7, s * 5], 0.5); Z.rod([-1.9, 0, s * 5], [0, 2.8, s * 5], 0.28, 'dark'); Z.rod([1.9, 0, s * 5], [0, 2.8, s * 5], 0.28, 'dark'); Z.rod([-2.3, 0.15, s * 5], [2.3, 0.15, s * 5], 0.32, 'dark'); Z.stay([0, 3.5, s * 5], [-9, 0, s * 7]); } Z.rod([0, 3.5, -5.6], [0, 3.5, 5.6], 0.45); Z.rod([0, 2.2, 0], [0, 3.4, 0], 0.34, 'iron'); }   // ── tzevet-10 ── (K1-34: the drum stands in a frame that is tied back)
   g.userData.rot = rot;
   g.userData.ropeAt = (out) => out.set(c[0] + 0.85, c[2] + 0.75, c[1]);   // (the rope leaves the drum toward the east)
   return g;
@@ -205,22 +208,30 @@ export function wicketMesh(X, k, o = {}) {
   const w = WK.w, h = WK.h, f = -0.04;   // (on the face, toward the Azarah: −x)
   box(X, M.h6dark, f - 0.02, 0, -w / 2 - 0.12, f, h + 0.12, w / 2 + 0.12, g);
   box(X, M.h6bronze, f - 0.2, 0.02, -w / 2, f - 0.02, h, w / 2, g);
-  for (const y of [0.5, h / 2, h - 0.5]) box(X, M.h6bronzeD, f - 0.26, y - 0.08, -w / 2 + 0.06, f - 0.2, y + 0.08, w / 2 - 0.06, g);
+  // (24.12: the long bolt with the rails across it drew one great upright-and-crossbar on the door. Now: four framed panels, two on each
+  //  side, and the bolts run free in the channel between them; nothing crosses a bolt)
+  if (OR) for (const e of [-1, 1]) for (const [y0, y1] of [[0.18, h * 0.36], [h * 0.68, h - 0.18]]) {
+    const z0 = e > 0 ? 0.26 : -w / 2 + 0.1, z1 = e > 0 ? w / 2 - 0.1 : -0.26, t = 0.06;
+    box(X, M.h6bronzeD, f - 0.25, y0, z0, f - 0.2, y0 + t, z1, g); box(X, M.h6bronzeD, f - 0.25, y1 - t, z0, f - 0.2, y1, z1, g);
+    box(X, M.h6bronzeD, f - 0.25, y0, z0, f - 0.2, y1, z0 + t, g); box(X, M.h6bronzeD, f - 0.25, y0, z1 - t, f - 0.2, y1, z1, g);
+    const ros = new T.Mesh(new T.SphereGeometry(0.11, 20, 12), M.h6bronze); ros.scale.x = 0.5; ros.position.set(f - 0.2, (y0 + y1) / 2, (z0 + z1) / 2); g.add(ros);
+  } else for (const y of [0.5, h / 2, h - 0.5]) box(X, M.h6bronzeD, f - 0.26, y - 0.08, -w / 2 + 0.06, f - 0.2, y + 0.08, w / 2 - 0.06, g);
   // the bolts: the upper rises into the lintel, the lower drops into the sill (their travel: 0 open … 1 locked)
   // (o.bold, both wickets in one far frame: the bolt bars thick and bright, so their slide reads at that size — the owner 15.11)
   if (o.bold && !M.h6boltB) M.h6boltB = new T.MeshStandardMaterial({ color: 0xFFD27A, emissive: 0x8A5A10, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.6 });
-  const bz = o.bold ? 0.26 : 0.12, bx0 = o.bold ? f - 0.5 : f - 0.42, bm = o.bold ? M.h6boltB : M.h6bronzeD;
+  if (OR && !M.h6boltI) M.h6boltI = new T.MeshStandardMaterial({ color: 0x8C8378, roughness: 0.42, metalness: 0.75 });   // (iron: the bolt is told from the bronze door)
+  const bz = o.bold ? 0.26 : OR ? 0.09 : 0.12, bx0 = o.bold ? f - 0.5 : f - 0.42, bm = o.bold ? M.h6boltB : OR ? M.h6boltI : M.h6bronzeD;
   const up = box(X, bm, bx0, h * 0.55, -bz, f - 0.26, h - 0.2, bz, g), lo = box(X, bm, bx0, 0.2, -bz, f - 0.26, h * 0.45, bz, g);
   const lintel = box(X, M.h6pass, f - 0.5, h + 0.12, -0.5, f, h + 0.5, 0.5, g); void lintel;
   // the gear between them (its teeth: a toothed wheel), and its cover plate
   // (its axle across the door: a group turned so the wheel's own axis is the world's x; the wheel turns about it, its ten teeth round it)
   const gearG = new T.Group(); gearG.position.set(f - 0.34, h / 2, 0); gearG.rotation.z = Math.PI / 2; g.add(gearG);
-  const gear = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.12, 12), M.h6bronzeD); gearG.add(gear);
+  const gear = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.12, OR ? 32 : 12), M.h6bronzeD); gearG.add(gear);
   const teeth = []; for (let i = 0; i < 10; i++) { const a = i * TAU / 10, t2 = new T.Mesh(X.props.geo.box, M.h6bronzeD); t2.scale.set(0.1, 0.1, 0.07); t2.position.set(Math.cos(a) * 0.32, 0, Math.sin(a) * 0.32); t2.rotation.y = -a; gear.add(t2); teeth.push(t2); }
   const plate = box(X, M.h6bronzeD, f - 0.5, h / 2 - 0.55, -0.42, f - 0.44, h / 2 + 0.55, 0.42, g); plate.visible = !!o.plate;
   // the two ring handles (left = north side seen from the Azarah: the camera faces east, so the left is −z)
-  const ringL = new T.Mesh(new T.TorusGeometry(0.3, 0.05, 6, 18), M.h6bronze); ringL.rotation.y = Math.PI / 2; ringL.position.set(f - 0.55, h * 0.52, -0.55); g.add(ringL);
-  const ringR = new T.Mesh(new T.TorusGeometry(0.3, 0.05, 6, 18), M.h6bronze); ringR.rotation.y = Math.PI / 2; ringR.position.set(f - 0.55, h * 0.52, 0.55); g.add(ringR);
+  const ringL = new T.Mesh(new T.TorusGeometry(0.3, 0.05, OR ? 14 : 6, OR ? 48 : 18), M.h6bronze); ringL.rotation.y = Math.PI / 2; ringL.position.set(f - 0.55, h * 0.52, -0.55); g.add(ringL);
+  const ringR = new T.Mesh(new T.TorusGeometry(0.3, 0.05, OR ? 14 : 6, OR ? 48 : 18), M.h6bronze); ringR.rotation.y = Math.PI / 2; ringR.position.set(f - 0.55, h * 0.52, 0.55); g.add(ringR);
   for (const r of [ringL, ringR]) { const sp = box(X, M.h6bronzeD, -0.03, -0.03, -0.03, 0.03, 0.03, 0.31, r); sp.position.set(0, 0, 0); }
   // a bent tooth (from the save): a tooth of the gear bent askew, dark
   const bent = [o.tooth && o.tooth[0], o.tooth && o.tooth[1]];
@@ -295,7 +306,7 @@ function stepsBuild(X, S, skip = 0) {
 /* ───────── the passage through the gate house (its stones are the world's: cut out there; ours line it) ───────── */
 const HOLES = () => {
   const x0 = GT.x[0], x1 = GT.x[1], h = GT.half, R = STP.R1;
-  return [[x0 - 0.1, -h, x1 + 0.9, h], [x1 + 0.9, -R - 0.1, C0[0] + R + 0.1, R + 0.1], [x1, h + 1.35, x1 + 0.9, R + 0.1], [x1, -R - 0.1, x1 + 0.9, -h - 1.35]];
+  return [[x0 - 0.1, -h, x1 + 0.9, h], [x1 + 0.9, -R - 0.1, C0[0] + R + 0.1, R + 0.1], [x1 + 0.03, h, x1 + 0.9, R + 0.1], [x1 + 0.03, -R - 0.1, x1 + 0.9, -h]];   // ── bodkim ── (from the wall's face itself the holes ate the wall in a stair-shaped stain, and a stack of the old treads hung beside the passage)
 };
 /* the gate house's own ashlar on what we add to it (the passage's lining, its ceiling, the face over the rings): the site's own built
  * material — its map, normal map and course joints (its bcJ) — with uniforms of our own (no holes cut in it), and the world-space
@@ -374,12 +385,13 @@ function stateOf(X) {
     laid: (i) => cap && (i <= laidN || i === next || M.finished()),
     closed: (i) => M.ringClosed(i),
     rec: (i) => st.rings[i] || null,
-    leaves: cap, closedGate: d('close'), dent: (st.close && st.close.dent) || [0, 0], salt: M.finished(),
+    leaves: cap, closedGate: d('close') && nightNow(X), /* ── tzevet-4 ── (R55: shut by night, open all the day) */ dent: (st.close && st.close.dent) || [0, 0], salt: M.finished(),
     wN: d('wicketN') || d('wickets'), wS: d('wicketS') || d('wickets'), tooth: { N: st.bolts.N.tooth, S: st.bolts.S.tooth },
     timber: (st.cap && st.cap.timber) || [],
   };
   return S;
 }
+const nightNow = (X) => { try { if (/[?&#]shaar=0\b/.test(location.search + location.hash)) return true; const L = X.life || (globalThis.__LIFE); return L ? !!L.night : false; } catch (e) { return true; } };
 const keyOf = (S) => JSON.stringify([S.cap, S.fin, [...Array(15)].map((_, k) => (S.laid(k + 1) ? 1 : 0) + (S.closed(k + 1) ? 2 : 0) + (S.rec(k + 1) ? JSON.stringify(S.rec(k + 1)).length * 4 : 0)), S.closedGate, S.dent, S.salt, S.wN, S.wS, S.tooth, S.timber, SH6.own]);
 export function rebuild(X, force) {
   const S = stateOf(X); SH6.state = S;
@@ -448,7 +460,7 @@ export function frameWorld(dt, X) {
   rustFrame(dt);
   // (the closing's lifted view — the act waits then — sees the twenty men from above: the passage's ceiling left out while the camera is high)
   const ce = SH6.parts.ceil; if (ce) { let hi = false; if (SH6.own.leaves && X.view && X.view.camNow) { const q = {}; try { X.view.camNow(q); hi = q.py > GT.top + 8; } catch (e) { /* */ } } ce.visible = !hi; }
-  jT -= dt; if (jT <= 0) { jT = 0.5; try { rebuild(X); holesSync(X); } catch (e) { console.warn('[h128] world', e && e.message); } }
+  jT -= dt; if (jT <= 0) { jT = 0.5; try { if (globalThis.__W4TICK) globalThis.__W4TICK(0.5); } catch (e) { /* */ } try { rebuild(X); holesSync(X); } catch (e) { console.warn('[h128] world', e && e.message); } }
   hookT -= dt; if (hookT <= 0) { hookT = 2; try { if (X.stages.floorHook) X.stages.floorHook(floorAt); } catch (e) { /* */ } }
 }
 /* ───────── (build 128 tuning) rust dust: a dry bolt, a stiff hinge shed rust when they are worked ───────── */

@@ -14,6 +14,7 @@
  * Level 1 one thumb: every drag up moves the lower hand (the other holds by itself).
  *   SHARSHERET_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as K from './sharsheret-model.js';
@@ -40,7 +41,8 @@ function make(m, X) {
   const scaf = new T.Group(); root.add(scaf);
   { const y = S.y0 - 1.8, h = 1.6, x = CH.x, z = CH.zc;
     const deck = new T.Mesh(X.props.geo.box, Mt.y13wood); deck.scale.set(h * 2, 0.25, h * 2); deck.position.set(x + 0.6, y - 0.12, z); scaf.add(deck);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new T.Mesh(X.props.geo.box, Mt.y13woodD); leg.scale.set(0.22, y - S13.hallFloor, 0.22); leg.position.set(x + 0.6 + sx * (h - 0.2), (y + S13.hallFloor) / 2, z + sz * (h - 0.2)); scaf.add(leg); } }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new T.Mesh(X.props.geo.box, Mt.y13woodD); leg.scale.set(0.22, y - S13.hallFloor, 0.22); leg.position.set(x + 0.6 + sx * (h - 0.2), (y + S13.hallFloor) / 2, z + sz * (h - 0.2)); scaf.add(leg); }
+    if (MNOF) chizuk(T, scaf).scaffold(x + 0.8 - h, z - h + 0.2, x + 0.4 + h, z + h - 0.2, S13.hallFloor, y - 0.2); }   // ── tzevet-10 ── (K1-54)
   const mark = new T.Mesh(new T.TorusGeometry(0.22, 0.05, 6, 16), Mt.y13goldLit); mark.visible = false; root.add(mark);
   const rays = new T.Group(); root.add(rays);
   const rings = { R: ring(HANDS.R, 52), L: ring(HANDS.L, 52) };

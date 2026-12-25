@@ -1,0 +1,235 @@
+{
+  "row": "midrash:bodek1",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על נקודה, על לשונית ועל כפתור עובד, גרירה שמאלית מסובבת את הבהמה", "result": "pass", "evidence": "still:pc/05-left-drag-right-side.jpg | code:src/game/midrash/bodek/view3d.js:72-76" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "still:pc/02-ready.jpg מול pc/03-wheel-out.jpg (זהים) | measure:profiles.pc.controls.probes[wheel-out].after.look={u:0.6,away:true} (זזה מצלמת העולם המוסתר) | code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "unknown", "evidence": "still:pc/04-right-drag.jpg (הבהמה הסתובבה) | code:src/game/h109/director.js:338 (התפריט נחסם רק כשמשחקון של הבמאי רץ מאחור) | code:src/game/midrash/bodek/view3d.js (אין טיפול ב-contextmenu)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc, חצים, רווח)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false | code:src/game/midrash/bodek/index.js (אין keydown)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (שולחן בודק בסגנון Papers, Please, פריסה מלאה ב-1600×900) | code:src/game/midrash/bodek/view3d.js:69 (ResizeObserver)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg | still:phone/03-pinch-zoom-out.jpg (הבהמה לא התרחקה) | measure:profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=16.59 (העולם המוסתר עף למבט על) | code:src/game/h109/director.js:390,416" },
+        { "test_he": "זום החוצה מראה את העולם (כלל 53)", "result": "fail", "evidence": "code:src/game/midrash/bodek/view3d.js:77,81 (זום עד R0*4.5 סביב הבהמה בלבד) | code:src/game/midrash/index.js:42 (שכבה קבועה z-index 9000)" },
+        { "test_he": "אחרי סיבוב המטרה בפריים, המצלמה לא תקועה", "result": "pass", "evidence": "still:pc/04-right-drag.jpg | still:pc/05-left-drag-right-side.jpg | code:src/game/midrash/bodek/view3d.js:115-118 (מסלול סביב מטרה קבועה)" },
+        { "test_he": "המצלמה לא חותכת גאומטריה", "result": "unknown", "evidence": "code:src/game/midrash/bodek/view3d.js:76 (ph עד -0.05: מבט מתחת לרצפה אפשרי) | guess" },
+        { "test_he": "החפץ הפעיל גדול, נקודות המגע מזוהות, אין כוהן שמסתיר", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (הבהמה כ-45% מרוחב הבמה, נקודות 1 ו-2 ברורות) | still:pc/10-end-budget.jpg (הזכוכית מזיזה את התמונה והבהמה נשארת שלמה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:112 (focus רק בלחיצה על שבב הרשימה, לא באמצע גרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:209-221 (בסוף שלשה כרטיס הוכחה בלבד, אין עולם)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (ההיגיון)", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:155,191 (סימון שגוי מבטל ניסיון ראשון; רק ניסיון ראשון נספר) | code:src/game/midrash/model.js:135" },
+        { "test_he": "אי אפשר לדלג על הבדיקה בבהמה עצמה", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:112 (שבב 'לבדוק' מפעיל inspect בלי לגעת או לסובב) | code:src/game/midrash/bodek/rules.js:83-86 (הממצא נכתב בטקסט)" },
+        { "test_he": "מה שנבדק נראה על החפץ (המום על הגוף)", "result": "fail", "evidence": "still:phone/06-hit.jpg (כתוב 'העצם שבורה, צולעת' והאיל עומד שלם) | code:src/game/midrash/bodek/view3d.js:52 (אותו דגם calm בלי מום)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (הבהמה על הרצפה עם צל)" },
+        { "test_he": "התנגשויות לפי הצורה ומשקל", "result": "na", "evidence": "guess: משחקון היגיון בלי פיזיקה" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/midrash/index.js:42,57 (מסך DOM מלא, העולם מושהה) | still:pc/01-open.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/midrash/index.js:211-216 (משחקון לימוד: נשמרים רק ניקוד ושליטה ברמה)" },
+        { "test_he": "כלל 69: כלים ופיגומים יורדים בסוף ונשאר רק מה שנבנה", "result": "na", "evidence": "code:src/game/midrash/bodek/index.js:233-237 (אין כלים או פיגומים; המסך והתצוגה מוסרים ב-finish)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/midrash/bodek/index.js:54,236 (✕ מחזיר null: שלשות נעולות נזרקות) | code:src/game/midrash/index.js:206" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/midrash/bodek/rules.js:229 (id כולל seed) | code:src/game/midrash/bodek/index.js:35 (seed מהשעון) | code:src/game/midrash/model.js:88 (תשלום 'פעם אחת לכל id')" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/01-open.jpg (הפתיחה כבר על המסך; המעבר עצמו לא צולם)" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/midrash/bodek/index.js:192 (כפתור ההגשה מוסר לפני ההמתנה) | code:src/game/midrash/bodek/index.js:171 (חותמת כפולה טוענת את אותה בהמה, בלי נזק)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget'] | code:src/game/midrash/bodek/index.js:35 (סיבוב חדש עם seed חדש)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "fail", "evidence": "code:src/game/midrash/bodek/rules.js:229 | code:src/game/midrash/model.js:84-88" },
+        { "test_he": "קלט על המסך לא משבש מצב אחר", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].after.look.away=true | measure:profiles.phone.controls.probes[pinch-back].change.moved=0 (העולם המוסתר נשאר במבט על)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגלגלת לא מזיזה זום על הבהמה: הבמאי של העולם המוסתר בולע אותה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg מול pc/03-wheel-out.jpg: התמונה זהה" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look={u:0.6,away:true,play:false}, ready.state.act=seker1" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (wheel ב-capture על window עם stopImmediatePropagation)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/view3d.js:81 (הזום של הבודק לא מקבל את האירוע)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי להתקרב לאוזן או לרגל, ולא קורה כלום. אחרי כ-9 סיבובים הזום פתאום מתחיל לעבוד, כי העולם המוסתר עבר למבט על. כשסוגרים את הבודק, העולם תקוע במבט על.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "הבמאי לא לוקח גלגלת ומגע כשהעולם מושהה (B.hold) או כשהאירוע על שכבה אחרת (.m147). עדיף: כשמסך מלא נפתח, להשהות גם את המשחקון של הבמאי.",
+      "retest_he": "לפתוח #bodek1 עם משחקון רץ מאחור, לגלגל 3 פעמים: הבהמה מתרחקת והמצלמה של העולם לא זזה; לסגור ולראות שהעולם במקומו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון מעיפה את העולם המוסתר למבט על, והבהמה לא מתקרבת",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (הבהמה באותו גודל כמו phone/02-ready.jpg)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=16.59; probes[pinch-back].change.moved=0" },
+        { "type": "code", "ref": "src/game/h109/director.js:416-425 (הצביטה נאספת בכל מקום שאינו .h109-ui)" }
+      ],
+      "child_impact_he": "הצביטה לא עושה את מה שהילד מצפה לו, ומאחורי הקלעים העולם נשאר במבט על אחרי היציאה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:416",
+      "fix_he": "כמו בממצא הגלגלת: הבמאי מתעלם ממגע כשמסך מלא פתוח, והצביטה של view3d מקבלת אותו.",
+      "retest_he": "צביטה על הבהמה בטלפון: הבהמה מתקרבת ומתרחקת; מצלמת העולם לא זזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מסך מנותק מהעולם: אין זום החוצה לעולם ואין מקום בעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/index.js:42 (.m147 position:fixed, z-index 9000)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:57 (B.hold: העולם מושהה)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/view3d.js:43-50 (סצנה נפרדת עם רצפה עגולה)" },
+        { "type": "still", "ref": "pc/01-open.jpg" }
+      ],
+      "child_impact_he": "הילד לא יודע איפה הוא במקדש. אין שער, אין עזרה ואין דרך לראות את ההר. זה מרגיש כמו אפליקציה נפרדת.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/midrash/index.js:57",
+      "fix_he": "להעמיד את הבדיקה בשער בעולם (לשכת הטלאים או שער הבדיקה), או לפחות לשים את העולם האמיתי מאחורי הבהמה ולאפשר זום החוצה אליו.",
+      "retest_he": "פותחים #bodek1: רואים את העולם סביב הבהמה, וזום החוצה מגיע להר הבית וחוזר לבדיקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לצבור נקודות בלי סוף: כל סיבוב מייצר מזהים חדשים",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/rules.js:229 (c.id = bodek-lv-seed-i)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:35 (seed = השעה בשניות)" },
+        { "type": "code", "ref": "src/game/midrash/model.js:84-88 (ITEM_PTS=10 'פעם אחת לכל id')" }
+      ],
+      "child_impact_he": "ילד גדול יגלה מהר שכל 'סיבוב נוסף' ברמה 1 הקלה משלם עוד עד 90 נקודות, ולא יעלה רמה.",
+      "systemic": false, "layer": "save",
+      "shared_code": "src/game/midrash/model.js:88",
+      "fix_he": "מזהה לפי סוג הסתירה והסעיף (למשל bodek-lv-clause), לא לפי seed, כדי שתשלום 'פעם אחת' יעבוד באמת.",
+      "retest_he": "לשחק שני סיבובים מושלמים ברמה 1: התשלום של הסיבוב השני הוא רק על סעיפים חדשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבדיקה בבהמה התלת־ממדית היא קישוט: המום לא נראה על הגוף, ואפשר לבדוק מהרשימה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg (כתוב 'העצם שבורה, הבהמה צולעת' והאיל עומד שלם)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:112 (שבב 'לבדוק' מפעיל inspect בלי לגעת בבהמה)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/view3d.js:52 (אותו דגם עדר, calm, בלי מום)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/rules.js:83-86 (הממצא בטקסט)" }
+      ],
+      "child_impact_he": "הסיבוב והחיפוש על הגוף לא משנים כלום. ילד בן 12 לוחץ 1, 2 בשורה למטה וקורא טקסט. התחושה של 'לבדוק בהמה' נעלמת.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "לשים את המום על הדגם עצמו (צליעה, אוזן סדוקה, קרן חתוכה) ולפתוח ממצא רק במגע על המקום בגוף; השבבים רק מסובבים אל האזור.",
+      "retest_he": "רמה 3 עם אוזן סדוקה: רואים את הסדק בזום על הדגם; לחיצה על השבב לא כותבת ממצא בלי מגע בגוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל: Esc לא סוגר זכוכית, ספר או מסך",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false" },
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js (אין keydown)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc או מספרים ולא קורה כלום. הכול בעכבר בלבד.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "Esc סוגר זכוכית או ספר; 1–4 בודקים; חצים מסובבים; רווח או Enter מגיש שלשה.",
+      "retest_he": "Esc כשהזכוכית פתוחה סוגר אותה; מקש 1 פותח את בדיקה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התפריט של הדפדפן בלחיצה ימנית נחסם רק במקרה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338 (חוסם contextmenu רק כשמשחקון של הבמאי פעיל)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/view3d.js:72-81 (אין טיפול ב-contextmenu)" },
+        { "type": "guess", "ref": "כשנכנסים מבית המדרש בלי משחקון פעיל, גרירה ימנית תפתח תפריט דפדפן" }
+      ],
+      "child_impact_he": "גרירה ימנית לסיבוב פותחת תפריט 'שמור תמונה' מעל הבהמה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "view3d חוסם contextmenu על הקנבס שלו.",
+      "retest_he": "כניסה מהבית לבית המדרש ואז לבודק, גרירה ימנית: אין תפריט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יציאה באמצע זורקת שלשות שכבר ננעלו",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:54,236 (finish(true) מחזיר null)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:206 (null חוזר לבית המדרש בלי ניקוד)" }
+      ],
+      "child_impact_he": "ילד שנעל שתי שלשות ויצא מאבד את כל העבודה בלי אזהרה.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור ולשלם על שלשות נעולות גם ביציאה, או לשאול 'לצאת? 2 שלשות לא יישמרו'.",
+      "retest_he": "לנעול שלשה, ללחוץ ✕: השלשה נרשמת או שמופיעה אזהרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פריטים שגויים נכנסים ל'חזרה' שלא קיימת לבודק ומנפחים את התג בבית",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/model.js:91 (פריט שגוי מקבל due)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:83-90 (החזרה כוללת רק shemot/mapa/seder/shearim/midot)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:260 (התג נופל ל-M.dueItems)" },
+        { "type": "guess", "ref": "אם D.dueCount מחזיר 0 התג סופר מזהי בודק שלא יחזרו לעולם" }
+      ],
+      "child_impact_he": "מספר אדום בבית המדרש שלא יורד אף פעם, כי אין משחק שמנקה אותו.",
+      "systemic": false, "layer": "save",
+      "shared_code": "src/game/midrash/model.js:91",
+      "fix_he": "לא לרשום מזהי בודק לחזרה, או לחבר אותם לסעיף הספר שנבדק.",
+      "retest_he": "סיבוב עם טעות, ולמחרת: התג לא סופר פריטי בודק בלי חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס: הקשר WebGL חדש ועדר חדש בכל מעבר בין בהמות; העומס שנמדד הוא של העולם המושהה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/bodek/index.js:97-98 (dispose ו-createView בכל load)" },
+        { "type": "code", "ref": "src/game/midrash/bodek/view3d.js:38,51,159 (WebGLRenderer ו-createAnimals חדשים, forceContextLoss)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=137, triangles=1683886 (המסגרת האחרונה של העולם המושהה, לא של הבודק)" }
+      ],
+      "child_impact_he": "בטלפון חלש מעבר בין לשוניות הבהמות עלול להבהב או להאט, ובדפדפן יש מגבלה על מספר הקשרים.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "קנבס ורנדרר אחד לכל הסיבוב; מחליפים רק את הדגם.",
+      "retest_he": "20 מעברים מהירים בין בהמה 1, 2 ו-3 בטלפון אמיתי: אין הבהוב, אין אזהרת context lost.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הליבה ההגיונית אמינה: סימון שגוי מבטל 'ניסיון ראשון', ורק ההגשה הראשונה של שלשה נספרת. אי אפשר לנחש בחינם.",
+    "worst": "במחשב הגלגלת לא מזיזה זום על הבהמה, כי הבמאי של העולם המוסתר לוקח אותה ומשנה מאחורי הקלעים את מצלמת העולם.",
+    "prototype": "הבהמה התלת־ממדית היא קישוט: המום לא מופיע על הגוף, ואפשר לבדוק מהשורה למטה. הזכוכית היא ציור SVG שטוח. המסך מנותק מהעולם.",
+    "needs_live": [
+      "חלקות הסיבוב והזום של view3d במחשב עם כרטיס מסך",
+      "הצביטה בטלפון אמיתי כשאין משחקון פעיל מאחור",
+      "תפריט הדפדפן בלחיצה ימנית כשנכנסים מבית המדרש",
+      "מעברים מהירים בין בהמות (הקשר WebGL חדש בכל מעבר) בטלפון אנדרואיד",
+      "רמות 2 עד 4 לא צולמו (נגמר זמן הבדיקה)",
+      "רענון באמצע ולחיצות מהירות לא נבדקו בפועל (מצבי הקצה דולגו)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חידון 'בודק המומים' עם ליבת היגיון הוגנת, אבל השליטה במצלמה במחשב שבורה: הבמאי של העולם המוסתר בולע את הגלגלת ואת הצביטה. המסך מנותק מהעולם, הבדיקה בגוף התלת־ממדי היא קישוט, וכל סיבוב חדש משלם שוב על מזהים חדשים. לא מאושר."
+}

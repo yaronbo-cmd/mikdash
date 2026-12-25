@@ -1,0 +1,300 @@
+{
+  "row": "yom:shift164yom164=yk",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (הפשפש בפתיחה)", "result": "pass", "evidence": "code:src/game/h164/pack164.js:61-82 | still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets=12 (שבבי ה-HUD בגובה 34px, כפתורי הסרגל 50×44 עם מרווח 2px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "guess: הרובוט לא הגיע לתחנה (play.steps=0, stations=[])" },
+        { "test_he": "צביטה לא מתפרשת כמהלך / עובדת כזום", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false; pinch-zoom-out distRatio=0.77 (התקרבות ולא התרחקות)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "guess: מצבי הקצה דולגו (v2.errors: edge cases skipped)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כפתור 'יוצאים לעבודה' באמצע, 56px גובה לפי code:src/game/h164/pack164.js:57)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg (הגלולה 'עד כאן בנוי המשחק' והסרגל העליון תופסים כשליש מגובה המסך)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.dom.line='הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' (10 מילים)" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h164/pack164.js:70-77" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:74-78 (טבעת ואצבע = הקשה, והפשפש נפתח בהקשה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-mid.jpg ('היום: יום הכיפורים') ואז still:phone/07-end-budget.jpg ('משמרת לימוד: השומר' בלי שום יום כיפורים)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/02-ready.jpg (ממונה, טבל, פשפש) | still:phone/07-end-budget.jpg (עוזר ההר, אייקונים בלי מילים)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:243 (bowed early/late נרשם) | code:src/game/h164/act-moadim.js:323-335 (אין טיפול באירוע bowed ולא ב-waveAir: אין תגובה לטעות)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "guess: אין רגע כישלון בצילומים; התחנה עצמה בלי ניקוד (scoreless) code:src/game/h164/m-moadim.js:234" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:234 (scoreless, max=0) | code:src/game/h164/pack164.js:119 (הפשפש נפתח לבד אחרי 60 שניות, לא עונש)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:119 (sleep 60000 כגיבוי) | measure:profiles.phone.freezes=[]" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg | still:phone/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (צוותים/מלכים/ספר מידות/היום/הפרויקט 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px) | code:src/game/h164/act-moadim.js:29 (שורת המקור בתחנה יורדת עד 10px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (הסצנה כמעט שחורה, הכבשים והדלת בקושי נראים) | still:phone/02-ready.jpg ('גררו כאן כדי ללכת' אפור על כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כפתור עם מילים)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: אי אפשר לדעת מצילומים בודדים" }
+      ]
+    },
+    "15": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/06-play-mid.jpg ('היום: יום הכיפורים. הייתי שם' – משפט שבן 9 לא מבין) | code:src/game/h164/pack164.js:113 ('(תמיד א, א)' מוצג לילד)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg (ממונה, טבל, פשפש) | code:src/game/h164/act-moadim.js:341 (דרכיות, תנא קמא, לשון של זהורית) | code:src/game/h164/act-moadim.js:320 ('הלשון הלבין', 'שעיר')" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg..07 (אין קישור חיצוני)" },
+        { "test_he": "בלי שבירת עולם / טקסט פיתוח", "result": "fail", "evidence": "still:phone/02-ready.jpg (גלולה קבועה 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)') | code:src/game/h128/page.js:47" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "קישור 'יום הכיפורים' לשחקן חדש לא מגיע בכלל לתחנת יום הכיפורים",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn* חוזרת לפני שמוסיפים את פריטי היום)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:128 (learned<2 → defaultRole = learn1)" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:41 (learn1 = siyur, kiyor בלבד)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' בלי שורת 📅 של היום)" },
+        { "type": "measure", "ref": "profiles.phone.play.stations=[], steps=0" }
+      ],
+      "child_impact_he": "הילד רואה 'היום: יום הכיפורים', ואז מקבל משמרת לימוד רגילה של שומר. מה שהובטח לא מגיע, והוא לא מבין למה.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "כשהיום כפוי (#yom164) או כשהיום מיוחד: להוסיף את תחנת היום גם למשמרת לימוד, או לא להראות את לוח היום עד שהמשמרת כוללת אותו.",
+      "retest_he": "שמירה נקייה, #shift164#yom164=yk: הכרטיס מראה 🤍 יום הכיפורים, והתחנה נפתחת בתוך המשמרת. לחזור על זה בכל 21 שורות היום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח היום אומר משפט שאין לו משמעות לילד: 'הייתי שם'",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/cal164.js:24" }
+      ],
+      "child_impact_he": "בן 9 קורא 'יום הכיפורים. הייתי שם' ולא יודע מי היה, איפה, ומה הוא צריך לעשות היום.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h164/cal164.js:24",
+      "fix_he": "שורה שאומרת מה עושים: למשל 'היום: יום הכיפורים. משתחווים עם העם'. ותמונה קטנה של התחנה.",
+      "retest_he": "צילום לוח היום בטלפון: השורה מתארת פעולה, עד 5 מילים אחרי שם היום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראת הפתיחה ארוכה ומלאה מונחים: ממונה, טבל, פשפש",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.line (10 מילים, 17px)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:118" }
+      ],
+      "child_impact_he": "הטבעת והאצבע מצילות את הרגע, אבל הילד לא מבין מה זה 'מי שטבל יבוא' ולמה הוא פותח דלת בלילה.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h164/pack164.js:118",
+      "fix_he": "שורה קצרה 'פתחו את הפשפש' והממונה בתמונה דופק. את 'מי שטבל יבוא' לתת כבועה של הדמות, לא כהוראה.",
+      "retest_he": "צילום 02: שורת הוראה עד 5 מילים, והדמות הדופקת נראית ליד הדלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת מקור '(תמיד א, א)' מוצגת בתוך הוראת הפתיחה",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:113" }
+      ],
+      "child_impact_he": "הילד רואה אותיות ומספרים בסוגריים ולא יודע לקרוא את זה. זה נראה כמו שגיאה.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/h164/pack164.js:113",
+      "fix_he": "להעביר את המקור לספר המידות או לסימן קטן שנפתח בהקשה.",
+      "retest_he": "שמירה נקייה: שורת הפתיחה בלי סוגרי מקור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס המשמרת: אייקונים בלי מילים ו'עוזר ההר' בלי הסבר",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg (🐑 💧 🔥, 'עוזר ההר: 🪵 0')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156" }
+      ],
+      "child_impact_he": "הילד לא יודע מה יעשה במשמרת. שלושה ציורים קטנים ו'עוזר ההר' לא אומרים לו כלום.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "מתחת לכל אייקון מילה אחת (סידור, כיור...). 'עוזר ההר' עם שורה קצרה: 'כהן אחר יעשה בשבילך'.",
+      "retest_he": "צילום הכרטיס בטלפון: כל אייקון עם מילה, 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים זעירים ויעדי מגע קטנים בסרגל העליון בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts: צוותים/מלכים/ספר מידות/היום/הפרויקט = 10.5px; 'עד כאן בנוי המשחק' = 11px; 'משחקים' = 11px" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets=12 (שבבים 34px; מרווח 2px בין כפתורי הסרגל)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 בטלפון לא קורא את התוויות ונוגע בכפתור הלא נכון בסרגל.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px לפחות, יעדים 48px עם מרווח 8px; לקבץ את כפתורי הסרגל לתפריט אחד בטלפון.",
+      "retest_he": "meta.json בטלפון: smallFonts=0 ו-smallTargets=0 בסרגל העליון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולת פיתוח קבועה 'עד כאן בנוי המשחק · (בבנייה)' באמצע המסך העליון",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h128/page.js:47" }
+      ],
+      "child_impact_he": "באמצע משמרת ביום כיפור הילד קורא שהמשחק 'בבנייה'. זה שובר את העולם ונראה לא גמור.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h128/page.js:47",
+      "fix_he": "להסתיר את הגלולה בזמן משמרת ומשחקון, ולהראות אותה רק במסך הבית.",
+      "retest_he": "צילומי play: אין גלולת 'בבנייה' בזמן משמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך כמעט שחור: הדלת, הכבשים והכהנים בקושי נראים בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "בטלפון בחוץ או בבהירות נמוכה הילד רואה מסך כהה ולא יודע איפה הוא ומה קורה סביבו.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:41 (night/LISH)",
+      "fix_he": "לילה עם אור לפידים חם על הדמויות ועל מקום העבודה, ולהבהיר את הצבע הכללי כך שצלליות נקראות.",
+      "retest_he": "צילום phone/06: הדלת והדמויות מזוהות בצללית; בדיקה בטלפון אמיתי בשמש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בתחנת יום הכיפורים טעות לא מקבלת תגובה: השתחוויה מוקדמת או מאוחרת, ניפוף לפני שמצאו",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:243 (bowed: with/early/late)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:323-335 (אין handler ל-bowed ול-waveAir)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:249 (waveAir)" }
+      ],
+      "child_impact_he": "הילד משתחווה מוקדם מדי או מנפף סתם, והמשחק ממשיך כאילו כלום. הוא לא לומד מה היה נכון, ואין במה להשתפר.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "השתחוויה עם הגל: הבזק זהב ו'מושלם!'; מוקדם או מאוחר: ההמון נראה עדיין עומד או כבר קם, ושורה 'חכו לגל'. ניפוף בלי שמצאו: האיש בגבעה לא עונה.",
+      "retest_he": "רצף פריימים בהשתחוויה מוקדמת ובזמן: שתי תגובות שונות ונראות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת המקור בתחנה: מחלוקת תנאים בגופן שיורד עד 10px",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:341 ('דרכיות (תנא קמא), חישוב (ר' יהודה), לשון של זהורית (ר' ישמעאל): יומא ו, ח')" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:27-30 (lawFit יורד עד 10px)" }
+      ],
+      "child_impact_he": "בראש המסך שורה ארוכה וזעירה של שמות תנאים. בן 9 לא קורא אותה ולא מבין אותה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "שורה קצרה אחת לשלב הנוכחי במילים של ילד ('רואים את הסימן מהגבעה'), והמקור המלא בספר המידות.",
+      "retest_he": "צילום כל שלב בתחנה בטלפון: שורת המקור 12px ומעלה ועד 8 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מרחיקה את המצלמה, וגרירה ביד ימין לא מסתכלת סביב",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; pinch-zoom-out.change.distRatio=0.77" },
+        { "type": "measure", "ref": "profiles.phone.controls.lookAroundWorks=false; drag-right-half.change.moved=0" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "הילד מנסה לצבוט כדי לראות את ההר, והמצלמה לא מתרחקת. הוא לא מבין איפה הוא בלילה החשוך.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לתת לצביטה ולגרירה ביד ימין לעבוד גם מעל שכבת ה-h109-ui של הפתיחה והכרטיסים.",
+      "retest_he": "בדיקת הצביטה בטלפון בכל שלב הפתיחה: zoomOutWorks=true וחזרה לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שכבת הפשפש מכסה את כל המסך, גם את כפתור התפריט, עד 60 שניות",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[תפריט].coveredBy='canvas.h109-ui.h157-wicket'" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:63-64 (canvas inset:0, pointer-events:auto)" }
+      ],
+      "child_impact_he": "ילד שרוצה לצאת או לשנות צליל לוחץ על התפריט ושום דבר לא קורה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:63",
+      "fix_he": "להעביר את שכבת המגע מתחת ל-HUD העליון, או לתפוס רק אזור סביב הדלת.",
+      "retest_he": "בזמן 'הקישו על הפשפש': לחיצה על תפריט פותחת אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוסר עקביות: במחשב 7 כפתורים בסרגל, בטלפון 5 (הכהן והמשמר חסרים)",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls כולל 'הכהן','המשמר'; profiles.phone.dom.controls בלעדיהם" }
+      ],
+      "child_impact_he": "ילד שמשחק בשני המכשירים לא מוצא בטלפון את 'המשמר' שראה במחשב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "אותם יעדים בשני המכשירים; בטלפון דרך תפריט אחד אם אין מקום.",
+      "retest_he": "השוואת רשימת הכפתורים ב-meta.json בין pc ל-phone.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "פתיחת הפשפש: טבעת זהב ואצבע מעל הדלת, הקשה פשוטה שעונה בחריקה, ניצוצות ורטט (eventLog: creak ו-vibrate באותו רגע).",
+    "worst": "השורה הזו לא מראה לשחקן חדש את יום הכיפורים: הלוח מכריז על היום, ואז מגיעה משמרת לימוד רגילה בלי התחנה.",
+    "prototype": "גלולת 'עד כאן בנוי המשחק (בבנייה)', כרטיס משמרת של אייקונים בלי מילים, ותחנת יום הכיפורים שבנויה מאימוג'י אנשים על קנבס דו־ממדי (act-moadim.js:345-349).",
+    "needs_live": [
+      "האם ילד מזהה בלילה החשוך את הדלת ואת הדמויות בטלפון אמיתי",
+      "תחנת יום הכיפורים עצמה: השתחוויה עם הגל, גבעות הדרכיות, הלשון, התהלוכה (הרובוט לא הגיע אליה)",
+      "נוחות האגודל בגרירת 'שמאל למעלה' בתהלוכה",
+      "שחרור אצבע באמצע גרירה ורענון באמצע (מצבי הקצה דולגו)",
+      "האם בן 9 מבין 'הייתי שם' בלי הסבר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שורת המקור של התחנה מייחסת 'חישוב' לר' יהודה ו'לשון של זהורית' לר' ישמעאל, ואת הדרכיות לתנא קמא, ביומא ו, ח. כדאי לוודא את הייחוס המדויק בלשון המשנה.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (klalim-he.md); act-moadim.js:341",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "שחקן חדש שנכנס לשורת יום הכיפורים מקבל משמרת לימוד בלי תחנת היום, כי משמרת לימוד מדלגת על פריטי היום (plan164.js:49). מה שנראה הוא לילה כהה מאוד, הוראות ארוכות עם מונחים לא מוסברים ('הייתי שם', 'מי שטבל יבוא'), וסרגל עליון עם תוויות של 10.5px. בתחנה עצמה, לפי הקוד, טעות לא מקבלת תגובה, ושורת המקור של מחלוקת התנאים יורדת עד 10px."
+}

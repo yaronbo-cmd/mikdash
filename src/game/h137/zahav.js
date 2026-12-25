@@ -8,6 +8,9 @@
  *   · the helper: level 1 — a second finger near the held leaf steadies its corner against the opening's draught (+10); levels 2–3 —
  *     the wooden mask on its track along the border of "אחר הדלתות", moved before wetting or laying there; it stays where it is left.
  * Juice: the leaf flutters and settles at once, matte to deep gold cell by cell under the agate, its soft hiss, the shine. */
+import { gripHand } from '../olam/tnu-props.js'; import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { dabMap } from '../olam/tnu-pic.js';
+import { OR } from '../olam/tnu-or.js'; import { gildTool, gildCushion } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
 import * as K from './zahav-model.js';
 import { WORDS } from './model.js';
@@ -45,14 +48,14 @@ function make(m, X) {
   { const L = W.a1 - W.a0, c = W.axis === 'x' ? [mid, W.face] : [W.face, mid]; const wl = new T.Mesh(new T.PlaneGeometry(L, 14), Mt.y14stone); wl.position.set(c[0] + nrm[0] * 0.01, horiz ? LINE + 1 : ZT.Y, c[1] + nrm[1] * 0.01); wl.rotation.y = faceRot; root.add(wl);
     const deck = box(X, Mt.y14wood, -2, 0, -1.5, 2, 0.2, 1.5, root); deck.scale.set(W.axis === 'x' ? N * SW + 2 : 3, 0.2, W.axis === 'x' ? 3 : N * SW + 2); deck.position.set(c[0] + nrm[0] * 1.6, (horiz ? LINE - SH : yb) - 1.6, c[1] + nrm[1] * 1.6); }
   const segG = [];
-  const wetQ = [], burnQ = [], leafQ = [];
+  const wetQ = [], burnQ = [], leafQ = []; const wetM = Mt.y14wet.clone(); if (OR) { wetM.transparent = true; wetM.depthWrite = false; wetM.alphaMap = dabMap(T); }   // ── tzevet-10 ── (dabs of a brush, not squares)
   for (let i = 0; i < N; i++) {
     quad(Mt.y14bole, i, 0, 0, ZH.W, ZH.H, 0.015);
     const wq = [], bq = [];
     for (let r = 0; r < ZH.ROWS; r++) for (let c = 0; c < ZH.COLS; c++) {
       const x0 = c * ZH.W / ZH.COLS, y0 = r * ZH.H / ZH.ROWS, x1 = x0 + ZH.W / ZH.COLS, y1 = y0 + ZH.H / ZH.ROWS;
-      const w = quad(Mt.y14wet, i, x0, y0, x1, y1, 0.02); w.visible = false; wq.push(w);
-      const b = quad(Mt.y14gold.clone(), i, x0, y0, x1, y1, 0.035); b.visible = false; b.material.transparent = true; b.material.opacity = 0; bq.push(b);
+      const w = quad(Mt.y14wet, i, x0, y0, x1, y1, 0.02); w.visible = false; wq.push(w); if (OR) { w.material = wetM; w.scale.setScalar(1.45); }
+      const b = quad(Mt.y14gold.clone(), i, x0, y0, x1, y1, 0.035); b.visible = false; b.material.transparent = true; b.material.opacity = 0; bq.push(b); if (OR) { b.material.alphaMap = dabMap(T); b.material.depthWrite = false; b.scale.setScalar(1.45); }
     }
     wetQ.push(wq); burnQ.push(bq); leafQ.push([]); segG.push(i);
   }
@@ -76,19 +79,32 @@ function make(m, X) {
   if (horiz) for (let i = 0; i < N; i++) { const g = S.P.segs[i]; if (!g.border) { quad(ghostM, i, -2, -70, ZH.W + 2, -25, 0.04); continue; } const y = g.border * ZH.H; const z = quad(ghostM, i, -2, -70, ZH.W + 2, y, 0.04); const l = quad(Mt.y14scar, i, -6, y - 1.2, ZH.W + 6, y + 1.2, 0.05); borders.push({ i, x: y, z, l }); }
   else for (let i = 0; i < N; i++) { const g = S.P.segs[i]; if (!g.border) continue; const x = (g.border * N - i) * ZH.W, side = g.border < 0.5 ? -1 : 1; const z = quad(Mt.y14dark, i, side < 0 ? x - 40 : x, 0, side < 0 ? x : x + 40, ZH.H, 0.04); z.material = Mt.y14dark.clone(); z.material.transparent = true; z.material.opacity = 0.18; const l = quad(Mt.y14scar, i, x - 1.2, -6, x + 1.2, ZH.H + 6, 0.05); borders.push({ i, x, z, l }); }
   let maskM = null;
-  if (horiz) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(SW + 0.5, 0.34, 0.06), Mt.y14mask); pl.position.y = -0.17; maskM.add(pl); const hd = new T.Mesh(new T.BoxGeometry(0.22, 0.4, 0.12), Mt.y14handL); hd.position.x = SW / 2 + 0.36; hd.position.y = -0.17; maskM.add(hd); }
-  else if (lv > 1) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(0.34, SH + 0.5, 0.06), Mt.y14mask); maskM.add(pl); const hd = new T.Mesh(new T.BoxGeometry(0.4, 0.22, 0.12), Mt.y14handL); hd.position.y = -(SH / 2 + 0.25); maskM.add(hd);
+  if (horiz) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(SW + 0.5, 0.34, 0.06), Mt.y14mask); pl.position.y = -0.17; maskM.add(pl); const hd = HERO_K < 1 ? gripHand(T, -1, 1.5) : new T.Mesh(new T.BoxGeometry(0.22, 0.4, 0.12), Mt.y14handL); hd.position.x = SW / 2 + 0.36; hd.position.y = -0.17; maskM.add(hd); }
+  else if (lv > 1) { maskM = new T.Group(); root.add(maskM); const pl = new T.Mesh(new T.BoxGeometry(0.34, SH + 0.5, 0.06), Mt.y14mask); maskM.add(pl); const hd = HERO_K < 1 ? gripHand(T, -1, 1.5) : new T.Mesh(new T.BoxGeometry(0.4, 0.22, 0.12), Mt.y14handL); hd.position.y = -(SH / 2 + 0.25); maskM.add(hd);
     const tr = new T.Mesh(new T.BoxGeometry(W.axis === 'x' ? N * SW : 0.05, 0.05, W.axis === 'x' ? 0.05 : N * SW), Mt.y14woodD); const tc = wallPt(0, 0, 0); const tc2 = wallPt(N - 1, ZH.W, 0); tr.position.set((tc[0] + tc2[0]) / 2 + nrm[0] * 0.05, yb + track.y * M_DP - 0.35, (tc[2] + tc2[2]) / 2 + nrm[1] * 0.05); root.add(tr); }
   const maskWorld = () => { if (horiz) return wallPt(S.k, ZH.W / 2, S.mask * ZH.H, 0.08); const t = S.mask * N; const i = Math.min(N - 1, Math.floor(t)); return wallPt(i, (t - i) * ZH.W, ZH.H / 2, 0.08); };
   // the cushion and the three tools' places (left of the segment), the held leaf on the gilder's tip
   const cushX = 24, cushY = -58;   // (under the segment's left end: never over a neighbour's gold)
-  const cushM = new T.Mesh(new T.BoxGeometry(0.5, 0.36, 0.1), Mt.y14belt); root.add(cushM);
+  const cushM = OR ? gildCushion(T) : new T.Mesh(new T.BoxGeometry(0.5, 0.36, 0.1), Mt.y14belt); root.add(cushM);
+  const ledge = OR ? new T.Group() : null; if (ledge) { const a = new T.Mesh(new T.BoxGeometry(1.62, 0.045, 0.24), Mt.y14wood); ledge.add(a); for (const x of [-0.62, 0.62]) { const b = new T.Mesh(new T.BoxGeometry(0.05, 0.16, 0.18), Mt.y14woodD); b.position.set(x, -0.1, -0.02); ledge.add(b); } ledge.traverse((o) => { o.castShadow = o.receiveShadow = true; }); root.add(ledge); }   // ── tzevet-10 ── (they hung in the air before the wall)
   const leafOnCush = new T.Mesh(new T.PlaneGeometry(0.32, 0.26), Mt.y14leaf); root.add(leafOnCush);
-  const toolM = [Mt.y14woodL, Mt.y14wood, Mt.y14agate].map((mt) => { const t = new T.Mesh(new T.BoxGeometry(0.1, 0.32, 0.06), mt.clone()); root.add(t); return t; });
+  const toolM = [Mt.y14woodL, Mt.y14wood, Mt.y14agate].map((mt) => { const t = new T.Mesh(new T.BoxGeometry(0.1, 0.32, 0.06), mt.clone()); root.add(t); return t; }); if (OR) toolM.splice(0, 3, ...[0, 1, 2].map((j) => { root.remove(toolM[j]); const t = gildTool(T, j); root.add(t); return t; }));
   const held = new T.Mesh(new T.PlaneGeometry(1, 1, 6, 1), Mt.y14leaf); held.visible = false; root.add(held);
-  const tip = new T.Mesh(new T.BoxGeometry(0.06, 0.5, 0.02), Mt.y14woodD); tip.visible = false; root.add(tip);
+  const tip = OR ? new T.Group() : new T.Mesh(new T.BoxGeometry(0.06, 0.5, 0.02), Mt.y14woodD); if (OR) { const q = gildTool(T, 1); q.rotation.z = Math.PI; q.scale.setScalar(2.2); q.position.y = 0.05; tip.add(q); } tip.visible = false; root.add(tip);
   const rings = { work: ring(HANDS.R), helper: ring(HANDS.L) };
-  try { X.kohen(false); } catch (e) { /* */ }
+  const SEEN = HERO_K < 1 && !!X.hands; if (!SEEN) try { X.kohen(false); } catch (e) { /* */ }
+  // ── bamai-2 ── the brush, the leaf and the agate went over the wall by themselves. He stands on the scaffold's plank at the segment's far
+  // edge, turned to it (what is still to be gilded is before him, the gold behind), the tool in his right hand, the left on the wall or on the mask
+  const man9 = { x: ZH.W + 48, g0: null, up: 0, q: { R: new T.Vector3(), L: new T.Vector3(), look: new T.Vector3(), feet: { x: 0, z: 0, yaw: 0 } } };
+  function at9() { const w = A.work && A.work.x != null ? A.work : S.held && S.held.on !== undefined ? S.held : null; return w; }
+  function hands9() {
+    if (A.finished) return null; const q = man9.q, w = at9(), set = (v, p) => v.set(p[0], p[1], p[2]);
+    const tx = w ? Math.min(ZH.W + 48, w.x + 165) : ZH.W + 48; man9.x += (tx - man9.x) * 0.1;
+    const p = wallPt(S.k, man9.x, 0, 0.95), side = wallPt(S.k, man9.x - (w ? 110 : 60), 0, 0), F = q.feet; q.R = q.R || man9.R9; man9.R9 = q.R; F.x = p[0]; F.z = p[2]; F.yaw = Math.atan2(side[0] - p[0], side[2] - p[2]);
+    const hy = p[1] - 2.15; if (man9.g0 == null) { X.stages.hero.lift(0); man9.g0 = X.stages.hero.position.y; } if (Math.abs(hy - man9.up) > 0.01) { man9.up = hy; X.stages.hero.lift(hy - man9.g0); }
+    if (w) set(q.R, S.phase === 'leaf' ? wallPt(S.k, w.x, ZH.H + 34, 0.2) : wallPt(S.k, w.x + 4, Math.max(0, Math.min(ZH.H, w.y)) - 16, 0.2)); else set(q.R, wallPt(S.k, man9.x - 30, 40, 0.1));
+    if (maskM && A.mask) { const m = maskWorld(); set(q.L, [m[0] + nrm[0] * 0.08, m[1], m[2] + nrm[1] * 0.08]); } else set(q.L, wallPt(S.k, man9.x - 80, -20, 0.08)); q.look.copy(q.R); if (!w) { q.look.copy(q.L); q.R = null; } return q;
+  }
   // ── the view: square to the wall, a metre 100 dp; the segment and the cushion on its left
   const cam0 = X.camera, fov0 = cam0.fov;
   const D = 360 / (200 * Math.tan(ZT.FOV / 2 * RAD));
@@ -210,11 +226,11 @@ function make(m, X) {
   function draw(dt) {
     paint();
     // the cushion, the tools' places (the active one glows), the leaf waiting on the cushion
-    const cp = wallPt(S.k, cushX, cushY, 0.1); cushM.position.set(cp[0], cp[1], cp[2]); cushM.rotation.y = faceRot;
+    const cp = wallPt(S.k, cushX, cushY, 0.1); cushM.position.set(cp[0], cp[1], cp[2]); cushM.rotation.y = faceRot; if (ledge) { const q = wallPt(S.k, cushX + 48, cushY - 20.5, 0.1); ledge.position.set(q[0], q[1], q[2]); ledge.rotation.y = faceRot; }
     leafOnCush.position.set(cp[0] + nrm[0] * 0.06, cp[1], cp[2] + nrm[1] * 0.06); leafOnCush.rotation.y = faceRot; leafOnCush.visible = S.phase === 'leaf' && !S.held;
     const ti = S.phase === 'wet' || S.phase === 'press' ? 0 : S.phase === 'leaf' ? 1 : 2;   // (the press: the soft brush, dry)
     { const P = grooves.get(S.k); if (P && S.pressed) for (const pc of P) { let n = 0; for (let j = pc.j0; j < pc.j1; j++) n += S.pressed[j] || 0; const ok = n >= (pc.j1 - pc.j0) * 0.7; pc.m.material = ok ? groovePressed : grooveM; pc.m.scale.y = !ok && S.phase === 'press' ? 1.3 + 0.5 * Math.sin(A.t * 5) : 1; } }   // (the grooves still to press throb: no hunting for the missed bit)
-    toolM.forEach((t, j) => { const p = wallPt(S.k, cushX + 52 + j * 20, cushY, 0.1); t.position.set(p[0], p[1], p[2]); t.rotation.y = faceRot; t.material.emissive && t.material.emissive.set(j === ti ? '#FFC23A' : '#000000'); t.material.emissiveIntensity = j === ti ? 0.6 + 0.3 * Math.sin(A.t * 5) : 0; t.scale.setScalar(j === ti ? 1.25 : 1); });
+    toolM.forEach((t, j) => { const p = wallPt(S.k, cushX + 52 + j * 20, cushY, 0.1); t.position.set(p[0], p[1], p[2]); t.rotation.y = faceRot; t.material.emissive && t.material.emissive.set(j === ti ? '#FFC23A' : '#000000'); t.material.emissiveIntensity = j === ti ? 0.6 + 0.3 * Math.sin(A.t * 5) : 0; t.scale.setScalar(j === ti ? 1.25 : 1); const w9 = SEEN && j === ti && j !== 1 ? at9() : null; if (w9) { const h = wallPt(S.k, w9.x, Math.max(0, Math.min(ZH.H, w9.y)) - 8, 0.12); t.position.set(h[0], h[1], h[2]); t.scale.setScalar(1.6); } });
     // the held leaf on the gilder's tip (it flutters a little unless steadied)
     if (S.held && S.held.on !== undefined) {
       const n = S.g.n, w = K.leafW(n), H = S.held, fl = lv === 1 && !A.steady ? ZH.FLUTTER * Math.sin(A.t * 7) : 0;
@@ -237,8 +253,9 @@ function make(m, X) {
     if (A.mask && mk) rings.helper.show(mk.x, mk.y, 0.5, K.masked(S)); else if (A.steady && S.held) { const p = segScr(S.held.x, S.held.y + ZH.H / 2); rings.helper.show(p.x, p.y, 0.5, true); } else rings.helper.hide();
   }
   return {
-    close: true, kohenWorks: false,
+    close: true, kohenWorks: SEEN,
     begin() {
+      if (SEEN) try { const p = wallPt(S.k, man9.x, 0, 0.95), t = wallPt(S.k, man9.x - 110, 0, 0); X.stages.hero.place({ x: p[0], z: p[2], face: [t[0], t[2]] }); X.hands(hands9); } catch (e) { /* */ }
       FG.attach(); A.camKey = ''; camTo(0.01);
       // the segments already done (a resumed visit): gold
       for (let i = 0; i < S.steps.length; i++) for (const b of burnQ[i]) { b.visible = true; b.material = Mt.y14gold; }
@@ -265,7 +282,7 @@ function make(m, X) {
     holds() { return !!(A.work || A.mask || A.steady); },
     lensFov: ZT.FOV,
     end() {
-      A.ended = true; FG.detach(); V.hush(); V.stop(); X.hand(null); lens(X, fov0);
+      A.ended = true; if (SEEN) try { X.hands(null); X.stages.hero.lift(0); } catch (e) { /* */ } FG.detach(); V.hush(); V.stop(); X.hand(null); lens(X, fov0);
       for (const r of Object.values(rings)) r.remove();
       try { X.kohen(true); } catch (e) { /* */ }
       X.props.remove(root);

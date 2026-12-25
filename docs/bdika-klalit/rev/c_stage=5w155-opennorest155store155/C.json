@@ -1,0 +1,189 @@
+{
+  "row": "c:stage=5w155-opennorest155store155",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/nihul155/model.js:214-223 (המשחק מחשב את העודף ומרשה למכור רק אותו, במחיר קבוע 1 מעה; אין בחירה שיכולה להיות שגויה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/07-screen-open.jpg (בטלפון רואים רק את הכותרת 'הסוחר' בתחתית; כפתורי המכירה מתחת לקצה) | measure:profiles.phone.play.screen.open.scrollers[0] sh=486 ch=293" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/nihul155/index.js:263 (מכירה = הקשה אחת, אין איכות ואין ניקוד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/nihul155/index.js:263 (draw() אחרי מכירה, הכפתורים נשארים)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:221 (כפתור 'למכור את כל העודף')" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=8 (creak)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:263" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:263 (coin + buzz 25 + toast)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "code:src/game/nihul155/index.js:263 (אין דרגות במכירה)" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code:src/game/nihul155/index.js:263" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "pass", "evidence": "code:src/game/nihul155/index.js:89 (הטוסט ב-24% מלמעלה, באמצע, לא על הפאנל)" },
+        { "test_he": "כפתור לא פעיל מסביר למה", "result": "fail", "evidence": "measure:profiles.pc.play.screen.disabled.change='no visible text change' | code:src/game/nihul155/index.js:263 (data-k=0 → רק creak)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי", "result": "na", "evidence": "code:src/game/nihul155/index.js:215-223 (מסך DOM, אין חפץ תלת־ממדי)" },
+        { "test_he": "חומרים נבדלים (אבן, עץ...)", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (אבן וארז מוצגים כאימוג'י ומספר בכרטיס זהה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-screen-open.jpg | code:src/game/nihul155/index.js:220 (הסוחר הוא האימוג'י 🧔 בשורת טקסט)" },
+        { "test_he": "קריא ב-800×360", "result": "pass", "evidence": "still:phone/08-play-scrolled.jpg (הכרטיסים חדים וקריאים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (אין סוחר ואין מחסן בעולם; הפאנל מעל מצלמת הליכה רגילה)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות. הכלל היחיד שמשתנה הוא כמה אבנים 'שומרים', וזה מחושב לבד ולא נחווה כרמה.",
+      "tests": []
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:144 (tap)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:263 (coin level 2)" },
+        { "test_he": "צליל למושלם", "result": "na", "evidence": "code:src/game/nihul155/index.js:263" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds creak בלחיצה על כפתור לא פעיל" },
+        { "test_he": "צליל ייחודי (לא אותו צליל לכל דבר)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:263,272,340,420 (אותו coin למכירה, חתימה, רפסודה והגעת משלוח)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (מכירות רצופות מנגנות coin כל אחת; דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69,96 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/nihul155/index.js:220-221 (מחיר קבוע, אין סוחר שמשתנה, אין מבצע או ביקוש)" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת", "result": "fail", "evidence": "code:src/game/nihul155/index.js:175 (רק מספר הקופה עולה; שום דבר לא משתנה בעולם)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אצל הסוחר אין החלטה: המשחק מחשב את העודף ומרשה רק מכירה שתמיד כדאית, ובמצב ההתחלה העודף הוא 0",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg (\"שומרים 9\", \"למכור את כל העודף (0)\")" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:214-223" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:240-249 (keep = 9 עם 4 אבנים במחסן)" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.decision.none='no button to press but close'" }
+      ],
+      "child_impact_he": "הילד פותח את המחסן, רואה סוחר, לוחץ 'למכור' ושומע חריקה. אין מה לחשוב: או שאין עודף, או שמוכרים הכול. זה כפתור המרה, לא משחק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת החלטה אמיתית: מחיר שמשתנה לפי יום או ביקוש, סוחר שמבקש סוג אבן מסוים, או אפשרות למכור גם אבן נחוצה בסיכון (ואז העבודה מחכה). להראות את המחיר מול מה שיקנה בקופה.",
+      "retest_he": "בפרופיל עם 12 אבנים: האם יש יותר מבחירה נכונה אחת, והאם בחירה שונה משנה תוצאה בהמשך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלכלה מבטלת את הסוחר: מעה לאבן מול חוזה של 6–8 מעות, ורפסודה בידיים נותנת ארז חינם",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/model.js:29 (SELL_STONE = 1)" },
+        { "type": "code", "ref": "docs/specs/nihul-gal-3-he.md:19-20,35 (חוזה 6/8 מעות; רפסודה בידיים 2–4 קורות חינם)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:247 (KEEP_MIN 4, ועוד 9 לשלבים הבאים)" }
+      ],
+      "child_impact_he": "כדי לממן חוזה אחד מהסוחר צריך 15 אבנים ומעלה במחסן. ילד שמבין את זה פשוט משיט רפסודה חינם ולא חוזר לסוחר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לכייל: מחיר אבן גבוה יותר או חוזה שאי אפשר להחליף ברפסודה (כמות גדולה, עבודה גדולה), כך שלמכירה יש תפקיד.",
+      "retest_he": "חישוב מסלול שחקן: כמה פעמים כדאי למכור עד סוף שלב 7; צריך להיות לפחות מצב אחד שבו המכירה היא הדרך הטובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במסך הטלפון הסוחר וכפתורי המכירה מתחת לקצה; רואים רק את המחסן",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-screen-open.jpg" },
+        { "type": "still", "ref": "phone/09-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.scrollers[0]: sh=486, ch=293; buttons רק ✕" }
+      ],
+      "child_impact_he": "בטלפון הילד רואה ארבעה כרטיסי חומרים וכותרת חתוכה 'הסוחר'. הפעולה היחידה של המסך לא נראית, ואין סימן שצריך לגלול.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:38,44",
+      "fix_he": "בטלפון לרוחב: לשים את הסוחר ראשון או בעמודה שנייה, ולהקטין את כרטיסי החומרים הנעולים (סיד, חבל) לשורה אחת.",
+      "retest_he": "צילום 800×360 של מסך המחסן: כפתור המכירה גלוי בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מכירה מצליחה בלי תנועה: אין אבנים שעפות אל הקופה ואין מונה שעולה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:263 (coin + buzz 25 + toast + draw)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:509 (kit.flyTo, kit.countUp קיימים ולא בשימוש כאן)" }
+      ],
+      "child_impact_he": "הפאנל מצויר מחדש והמספר מתחלף בשקט, ושורת טקסט צפה באמצע המסך. אין רגע של 'עשיתי עסקה'.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/base141/ui.js:88-101",
+      "fix_he": "להעיף את האבנים מכרטיס האבן אל קופת הלשכה (flyTo), להריץ countUp על המעות, ולהוסיף צליל מטבעות שונה מהשאר.",
+      "retest_he": "רצף פריימים אחרי מכירה: אבן בתנועה וקופה שסופרת למעלה תוך 100 מ\"ש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור מכירה לא פעיל נראה פעיל, ו'למכור את כל העודף (0)' עונה רק בחריקה",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg (כפתור צהוב 'למכור אבן אחת' עם עודף 0)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0].target=button.n155-btn.off, firstFeedback=creak" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:55,263 (off = רק שקיפות; data-k=0 → creak בלי טוסט)" }
+      ],
+      "child_impact_he": "הילד לוחץ על כפתור צהוב, שומע חריקה ולא מבין למה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:55",
+      "fix_he": "כפתור לא פעיל אפור עם שורה 'אין עודף: כל 4 האבנים שמורות לעבודות', וכל לחיצה עליו מסבירה.",
+      "retest_he": "לחיצה על שני הכפתורים כשהעודף 0: טקסט מסביר מופיע בשניהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'המחסן והסוחר' הוא פאנל טקסט עם אימוג'י: אין סוחר, אין מחסן ואין אבנים נראות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:217-220 (🪨, 🌲, 🧔 כמחרוזות)" }
+      ],
+      "child_impact_he": "ילד בן 12 רואה טבלה של אימוג'י ומספרים. זה נראה כמו מסך הגדרות של אפליקציה ולא כמו שוק בעיר העתיקה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/nihul155/index.js:83-85",
+      "fix_he": "דיוקן מצויר של הסוחר (או דמות מהסט ליד ערימת האבנים בעולם), איורי חומרים בסגנון הקלף, וערימת אבנים שקטנה כשמוכרים.",
+      "retest_he": "צילום המסך במחשב ובטלפון: אין אימוג'י בתפקיד דמות או חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור לסוחר: מחיר קבוע, תמיד אותה הצעה, שום דבר לא נשאר בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/model.js:29,215-225" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:220-221" }
+      ],
+      "child_impact_he": "אחרי ביקור אחד הילד יודע הכול. אין מבצע, אין ביקוש, אין סוחר שזוכר אותו.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "סוחר שמגיע בימים מסוימים עם ביקוש משתנה, או הזמנה שלו ('צריך 5 אבני גזית') עם בונוס לקופה, ותוצאה נראית בהר (עגלת הסוחר יוצאת עם אבנים).",
+      "retest_he": "שני ביקורים בימים שונים: ההצעה שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל מטבע למכירה, לחתימה, לרפסודה ולהגעת משלוח",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:263,272,340,420" }
+      ],
+      "child_impact_he": "האוזן לא מבדילה בין 'קיבלתי כסף' ל'הגיעו קורות'.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/base141/ui.js:35",
+      "fix_he": "צליל מטבעות נופלים לקופה למכירה, וצליל אחר (חבלים, עץ) להגעת ארז.",
+      "retest_he": "יומן הצלילים: שם צליל שונה למכירה ולהגעת משלוח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון שהכסף הולך לקופת הלשכה ולא לכיס מוסבר בשורה אחת ברורה, והסוחר לעולם לא לוקח אבן שעבודה צריכה, כך שאי אפשר להיתקע (index.js:220, model.js:220).",
+    "worst": "אין כאן החלטה: מחיר קבוע, העודף מחושב לבד ובהתחלה הוא 0, ורפסודה חינם עושה את הסוחר מיותר.",
+    "prototype": "פאנל טקסט עם אימוג'י במקום סוחר ומחסן, מכירה בלי שום תנועה, ובטלפון הכפתורים מתחת לקצה.",
+    "needs_live": ["האם ילד מוצא את הסוחר בטלפון בלי עזרה", "צליל המטבע בכמה מכירות רצופות", "האם ילד מבין 'שומרים 9' בלי הסבר", "האם ילד ירצה לחזור לסוחר"]
+  },
+  "sources_flags": [
+    { "claim_he": "מכירת אבן שנחצבה לבניין המקדש לסוחר פרטי. אם האבן הוקדשה, ייתכן שאלה של מעילה בהקדש; צריך לבדוק שהניסוח (גזבר מוכר, הדמים ללשכה) תואם.", "rule_or_source": "כלל 37: כל טענה עם מקור; משנה מעילה (דיני הקדש)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המחסן הוא לוח מצב טוב, אבל הסוחר הוא כפתור המרה בלי החלטה: מחיר קבוע, עודף שמחושב לבד (0 בהתחלה), ורפסודה חינם שמייתרת אותו. המכירה בלי תנועה, האמנות היא אימוג'י, ובטלפון הסוחר מתחת לקצה. לא מאושר."
+}

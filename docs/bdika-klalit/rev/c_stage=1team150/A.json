@@ -1,0 +1,209 @@
+{
+  "row": "c:stage=1team150",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "מסך ניהול ב-DOM: נגיעה בעולם, מעקב חפץ אחרי האצבע וצביטה לא חלים כאן (האיפיון קובע מסכים נפרדים).",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:docs/specs/nihul-habniya-v2-he.md:10 (הצוות הוא מסך נפרד)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.buttons = חזור 46x44, תיבות 48x44, לשוניות חברים 68x38 / התרומות שלי 104x38 (מרווח 6px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul150/screens.js:122 (מסך טבלאות, אין חפץ נגרר)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "na", "evidence": "code:src/game/nihul150/screens.js:122 (אין מצלמה במסך)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "measure:edge.cases ירו על העולם (phase=film/act) ולא על המסך; אין ראיה למסך עצמו" },
+        { "test_he": "HUD לא מכסה את העבודה / התוכן בפריים", "result": "fail", "evidence": "measure:profiles.phone.play.screen.scrollers b41-body ch=302 sh=443 (חברים), sh=737 (התרומות שלי); still:phone/10-play-tab.jpg" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/02-ready.jpg (חזור בפינה ימנית עליונה, לשוניות בתחתית ימין)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:103 (משפט של 16 מילים ב-12.5px מתחת לכותרת)" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:100-105,122-161 (אין יד ואין הדגמה); still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "code:src/game/nihul150/screens.js:122 (אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.clearPrimary=false, primary=null; still:phone/02-ready.jpg (אין כפתור 'לבנות' במסך)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "still:phone/08-hit.jpg ('עוד 6 יחידות בנייה לתיבה הזו' בלי לאן ללכת); code:src/game/nihul150/screens.js:153" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "still:phone/09-play-confirm.jpg (אחרי 'הבנתי' המסך חוזר כמו שהיה); code:src/game/nihul150/screens.js:165" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:151-158 (אין טיימר ואין הורדה); הערה: היעד מתאפס ביום ראשון, model.js:81" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:165 (החלון נסגר ב'הבנתי' או בנגיעה ברקע); still:phone/09-play-confirm.jpg" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט מימין, הסרגל מתמלא מימין: screens.js:33 right:0)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls תיבות font=10; texts '0 השבוע' / '0 נבנה בסך הכול' font=11.5; code:src/game/nihul150/screens.js:29,34" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט לבן על כחול/סגול כהה, קריא ב-800×360)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:35-36 (תיבה שהגיעה אליה מסומנת בצבע צהוב ופעימה בלבד; רק 'שולם' מקבל ✓)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:36 (פעימה של שנייה)" },
+        { "test_he": "אין טקסט חתוך", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.clippedText=[]" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg (טון מכבד, אבל 'יחידות בנייה', 'רק בנייה אמיתית נספרת' לא מובנים לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:103 ('יחידות בנייה' בלי תמונה), :126 ('מייסד'), :138-141 ('אספקה', 'חותמי מופת')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:159 (ההזמנה רק מציגה הודעה)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:153-155 (שפה רכה; 'בשבת ההר שובת. התיבה מחכה לכם')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון חצי מהמסך מתחת לקו: הלשוניות מחליפות תוכן שלא רואים",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.scrollers: b41-body ch=302, sh=443 (חברים) / sh=737 (התרומות שלי)" },
+        { "type": "still", "ref": "phone/10-play-tab.jpg (אחרי נגיעה ב'התרומות שלי' רק צבע הכפתור משתנה)" },
+        { "type": "still", "ref": "pc/02-ready.jpg (במחשב רואים את שורת 'אני' ואת ההסבר; בטלפון לא)" }
+      ],
+      "child_impact_he": "ילד נוגע ב'התרומות שלי' ולא קורה כלום שהוא רואה. הוא לא יודע שצריך לגלול, ולא רואה את עצמו בטבלה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:205",
+      "fix_he": "בטלפון לכווץ את כרטיס 'ההר שלי' ואת סרגל היעד, או לשים את הלשוניות למעלה ולגלול אוטומטית לתוכן הלשונית אחרי נגיעה. לפחות סימן גלילה ברור.",
+      "retest_he": "בצילום 800×360 אחרי נגיעה בכל לשונית: לפחות שורה אחת מהתוכן החדש בתוך המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צעד הבא: המסך רק מראה, אין כפתור שמוביל לבנות",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.primary=null, clearPrimary=false" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:122-161 (הפעולות היחידות: לשונית, תיבה, הזמנה)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד רואה 0 ושלוש מתנות נעולות, ולא יודע מה לעשות עכשיו. הדרך היחידה היא 'חזור' ולנחש.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:509 (goWork קיים בערכה ולא מופעל כאן)",
+      "fix_he": "כפתור צהוב אחד 'לבנות!' ליד הסרגל, שמביא לעבודה הפתוחה הבאה (goWork), כמו במסך הבית.",
+      "retest_he": "בצילום הפתיחה של המסך יש כפתור ראשי אחד, ונגיעה בו פותחת עבודה בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "על כל מתנה שני מספרים בלי הסבר (10 ו-6), בגופן 10px",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (🎁 10 ומתחת 6; 🎁 20 ומתחת 24)" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:104 (T.d = דינרים, T.at = יעד, בלי אייקון ובלי מילה)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls '🎁 10 6' font=10" }
+      ],
+      "child_impact_he": "ילד בן 9 יחשוב שצריך 10 כדי לפתוח את המתנה הראשונה, או לא יבין מה המספרים בכלל. הדינרים בלי אייקון מטבע.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בתוך המתנה: אייקון מטבע ליד הפרס (🪙10). מתחת: היעד עם אייקון אבן או לבנה. גופן 12px ומעלה.",
+      "retest_he": "צילום טלפון: ליד כל מספר יש אייקון שאומר מה הוא; גופן 12px ומעלה ב-meta.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'יחידות בנייה' לא מוסבר, וההסבר הוא משפט של 16 מילים",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:103" },
+        { "type": "still", "ref": "phone/08-hit.jpg ('עוד 6 יחידות בנייה לתיבה הזו')" }
+      ],
+      "child_impact_he": "הילד לא יודע מה זה יחידת בנייה: אבן? סלע? משחקון? הוא לא יכול לתכנן איך מגיעים ל-6. את השורה הארוכה הוא לא יקרא.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להחליף בתמונה: אייקונים קטנים של מה שנספר (סלע שנבקע, אבן שהובאה, נדבך). שורה אחת קצרה: 'בנו 6 ותפתחו מתנה'.",
+      "retest_he": "על המסך שורה של עד 5 מילים, ותמונה שמראה מה נספר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון: 'עוד 6' בלי לאן ללכת",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:153" }
+      ],
+      "child_impact_he": "ההודעה רכה ולא מענישה, אבל הכפתור היחיד הוא 'הבנתי'. הילד לא מקבל דרך להשיג את מה שחסר.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בחלון להוסיף כפתור 'לבנות עכשיו' לצד 'הבנתי'.",
+      "retest_he": "נגיעה במתנה נעולה: יש בחלון כפתור שמוביל לעבודה פתוחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים מ-48px: חזור, מתנות ולשוניות",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.buttons: חזור 46x44, תיבות 48x44, חברים 68x38, התרומות שלי 104x38; gaps חברים/התרומות שלי=6" }
+      ],
+      "child_impact_he": "אגודל של ילד על טלפון קטן יפספס לשונית בגובה 38px או ייגע בלשונית השכנה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js (מחלקות b41-tab ו-b41-x של ערכת הבסיס)",
+      "fix_he": "גובה מינימלי 48px ללשוניות ולכפתור חזור בערכת הבסיס, מרווח 8px.",
+      "retest_he": "meta.json: כל כפתורי המסך 48x48 ומעלה ומרווח 8px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים מתחת ל-12px ומצב 'מתנה מוכנה' רק בצבע",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:29 (תוויות 11.5px), :34 (10px), :35-36 (on/due רק צבע ופעימה)" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts '0 השבוע' font=11.5, '0 נבנה בסך הכול' font=11.5" }
+      ],
+      "child_impact_he": "התוויות 'השבוע' ו'נבנה בסך הכול' קטנות. ילד עם עיוורון צבעים לא יבחין שמתנה מוכנה לפתיחה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "גופן 12px לפחות; במתנה מוכנה להוסיף סימן או מילה ('פתח!').",
+      "retest_he": "meta.json בלי small-font במסך; צילום של מתנה מוכנה עם סימן שאינו צבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'אני (אני)' ו'מייסד' בהר של ילד אחד",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:96 (אין שם → 'אני'), :133 (מוסיף ' (אני)'), :126 (role 'מייסד')" },
+        { "type": "still", "ref": "pc/02-ready.jpg ('אני (אני)', 'מייסד · בונה את ההר')" }
+      ],
+      "child_impact_he": "נראה כמו באג. 'מייסד' היא מילה לא מוכרת לבן 9, וגם לא מובן ממה הוא מייסד כשהוא לבד.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בלי שם: להציג 'אני' פעם אחת. בהר אישי בלי תפקיד, או 'הבונה הראשי'.",
+      "retest_he": "צילום לשונית חברים בשמירה חדשה: אין שכפול, אין מונח לא מוסבר.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הודעת הכישלון רכה ונסגרת מיד, בלי עונש ובלי טיימר (phone/08-hit.jpg, screens.js:153-165). הסרגל עם שלוש מתנות ברורות מעביר 'יש לאן להתקדם' בלי מילים.",
+    "worst": "בטלפון ילד לא יודע מה לעשות: אין כפתור לבנות, המספרים על המתנות לא מוסברים, 'יחידות בנייה' לא מוגדר, והלשוניות מחליפות תוכן שמוסתר מתחת לקו.",
+    "prototype": "מסך שנראה כמו גרסת מחשב שהוקטנה: בטלפון חצי מהתוכן מחוץ למסך, בלי צעד הבא ובלי הדגמה. בגרסת יחיד לשונית החברים מכילה רק את הילד עצמו.",
+    "needs_live": [
+      "האם ילד בן 9 מבין את שני המספרים על המתנה בלי הסבר",
+      "האם ילדים מגלים לבד שיש גלילה בטלפון",
+      "פתיחת התיבה (3 נגיעות, זיקוקים, צליל, רטט): תחושה ועוצמה (openChest, screens.js:106-119) - לא צולמה",
+      "מסך ההדגמה #team150-demo עם חברים לא צולם",
+      "ההשפעה של איפוס היעד ביום ראשון על ילדים (אכזבה או מוטיבציה)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול נקי וקריא במחשב, אבל בטלפון 800×360 חצי ממנו מתחת לקו והלשוניות מחליפות תוכן שלא רואים. ילד בן 9 לא מבין מה זה 'יחידות בנייה' ומה שני המספרים על כל מתנה, ואין כפתור שאומר לו מה לעשות עכשיו. אין ממצא חוסם, אבל אף ממד שלי לא מגיע ל-9."
+}

@@ -1,0 +1,211 @@
+{
+  "row": "b157:b164=deshen1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:97-110 + code:src/game/h157/act-deshen.js:198 (בירידה הקצב קבוע 0.4; בלי שום נגיעה הנטייה מגיעה ל-0.16 בלבד, הסף 0.72 ו-1 לא נחצים: הדמיה של המודל, 12 ביקורים, 0 נפילות)"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (הוראה ארוכה של 9 מילים; פס לבן דק כמעט לא נראה) — דורש בדיקה חיה"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:83-91 (ברמה 2 ביקורים 0,3 וברמה 3 תמיד: מחתה בזווית הנכונה מקבלת 10 או גחלת בוערת, זווית שגויה מקבלת 20)"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h157/m-deshen.js:66-69 (אחרי שתי תנועות כושלות הגחלים חוזרים ומנסים מיד)"},
+        {"test_he": "אין הצלחה במזל או בהמתנה, אין זמן מת", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:101 (8 מדרגות ב-12.5 שניות של המתנה פסיבית שמקבלת 40); code:src/game/h157/act-deshen.js:163 (ברמה 2 אין שום רמז למקום החלון: ניחוש)"}
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs=[] (הרובוט קרא למודל ישירות, אין מדידת קלט) — דורש בדיקה חיה"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js:172-179"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds (chime+perfect+good ורטט [12,30,18] ב-tGame 32041); still:pc/08-hit.jpg (+40)"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick 'מדויק!' רק לזהב)"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/17-burst-end-1.jpg; code:src/game/h157/kit157.js:79"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/09-burst-hit-1.jpg..16 (העשן ליד הערימה, לא עליה)"},
+        {"test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:188 (כל תנועת מטאטא, גם מוצלחת, רק 'crack' ומונה 'תנועות: N מתוך 2'; פתיחה חלקית של החלון בלי פידבק משלה)"}
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:161 (הערימה = 11 קופסאות); code:src/game/h157/act-deshen.js:231-235 (המחתה בירידה = מלבן מעוגל דו־ממדי על קנבס); code:src/game/h157/act-deshen.js:240 (בהנחה המחתה היא אימוג'י 🥄); still:pc/07-play-early.jpg"},
+        {"test_he": "חומרים נבדלים (גחלים, אפר, עצים)", "result": "fail", "evidence": "still:pc/07-play-early.jpg (גחלים בוערות = קוביות כתומות אחידות, מתות = קוביות שחורות, העצים = קורות שחורות)"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:161,214,216 (A.box לגחלים, לגחלת שנופלת ולאפר שמונח)"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס קוביות; לא נקרא כערימת גחלים על מזבח)"},
+        {"test_he": "הדמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הכוהן עומד בצד בלי מחתה ובלי לגרוף); code:src/game/h157/act-deshen.js:164; still:pc/13-burst-hit-5.jpg (בירידה רואים רק קיר הכבש, הכוהן כמעט מחוץ לפריים)"}
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h157/m-deshen.js:22-26,71 (רמה 3: שתי שכבות); code:src/game/h157/act-deshen.js:163,165 (רמה 2-3 בלי פס ובלי אבן סימון)"},
+        {"test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)"},
+        {"test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js:163,165,215"},
+        {"test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:24-25,83-91 (חלונות ברוחב 2 עם מחתה ברוחב 3: ברמה 2 בחצי מהביקורים וברמה 3 תמיד מושלם בלתי אפשרי, והזווית ה'נכונה' נענשת)"},
+        {"test_he": "כל שלבי המשחקון מתקשים", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:97-110 (הירידה זהה בכל הרמות, אין פרמטר רמה)"}
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:188 ('crack' לכל תנועה)"},
+        {"test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good,levelUp,stamp]"},
+        {"test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:214 + code:src/game/h139/act3d.js:91 (גחלת נופלת ונזק גחלת בוערת = אותו 'crack' כמו תנועה רגילה; לחזרת הגחלים ולכיסוי אין צליל משלהם)"},
+        {"test_he": "צליל סיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=[levelUp,star]"},
+        {"test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds (4 צלילים באותו tGame 32041) — עוצמה וערבוב דורשים בדיקה חיה"},
+        {"test_he": "יש השתקה", "result": "unknown", "evidence": "guess (שכבה משותפת, לא נבדקה בפריט הזה)"}
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h157/m-deshen.js:22-26 (3 רמות); map.json links deshen1-3"},
+        {"test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h157/world157.js:30 (ערימת אפר נשארת במקום שממזרח לכבש)"},
+        {"test_he": "רואים שיפור / החוויה לא זהה", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:22-26 (החלונות קבועים בטבלה של 3-4 ביקורים שחוזרת; הירידה זהה תמיד); code:src/game/h157/m-deshen.js:83-91 (ברמה 3 אי אפשר להגיע למושלם, אז אין שיא לשבור)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הירידה בכבש מצליחה בלי לגעת: המתנה של 12 שניות שמקבלת ציון מלא",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/m-deshen.js:97-110 (kick=0.34*(0.35+0.4) לכל מדרגה, דעיכה; הנטייה המרבית בלי קלט 0.16, הסף לאזהרה 0.72 ולנפילה 1)"},
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:198 (pace קבוע 0.4, הקלט רק counter)"},
+        {"type": "measure", "ref": "הדמיה של makeDeshen לכל רמה וביקור: fallen=0 ו-40 נקודות בלי קלט, 12.5 שניות"}
+      ],
+      "child_impact_he": "הילד מחכה 12 שניות ומקבל 'מדויק!'. כל ניסיון ליישר רק מסכן אותו, כי גרירה מלאה של שנייה מפילה גחלת. האיפיון ביקש רוח שמטה את המחתה וצריך לתקן נגדה; כאן אין אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להחזיר את הרוח מהאיפיון: נדנוד אקראי שחוצה את סף האזהרה בתוך 2-3 מדרגות אם לא מתקנים, ומתחזק ברמות 2-3. לציין נקודות לפי זמן במרכז ולא רק לפי נפילות.",
+      "retest_he": "ירידה בלי קלט חייבת להפיל לפחות גחלת אחת; ירידה עם תיקון נכון בלי נפילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 2 (חצי מהביקורים) וברמה 3 (תמיד) מושלם בלתי אפשרי, וזווית מחתה שגויה מקבלת יותר נקודות",
+      "dim": 8, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/m-deshen.js:24-25 (חלונות [3,4],[5,6] ושכבות עמוקות ברוחב 2)"},
+        {"type": "code", "ref": "src/game/h157/m-deshen.js:83-91 (המחתה לוקחת 3 עמודות; splice של העמודה הראשונה רק בזווית שגויה)"},
+        {"type": "measure", "ref": "הדמיה: רמה 2 n=0,3 ורמה 3 n=0..3: הכי טוב 20, רק בזווית 0.1 (מחוץ לפס הירוק); בזווית נכונה 10 או 'גחלת בוערת'"}
+      ],
+      "child_impact_he": "ילד שעושה בדיוק מה שהפס הירוק אומר נענש בגחלת בוערת או ב-10 נקודות. ברמה 3 אין דרך לקבל 'מושלם!' ומסך הזהב. זה מלמד שהפס משקר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רוחב המחתה לפי רוחב החלון (או חלון של 3 עמודות לפחות), והזווית הנכונה תמיד הכי טובה. בדיקת יחידה: לכל רמה וביקור יש מהלך שנותן 120.",
+      "retest_he": "לכל רמה וביקור: מהלך מושלם קיים, וזווית מחוץ לפס תמיד נותנת פחות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים הם קופסאות ושרטוט דו־ממדי: גחלים = קוביות, מחתה = מלבן על המסך ואימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:161 (11 BoxGeometry לערימה)"},
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:231-235 (המחתה בירידה: rr ודיסקים על הקנבס)"},
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:240 (בהנחה: הטקסט 🥄)"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"},
+        {"type": "still", "ref": "pc/08-hit.jpg"}
+      ],
+      "child_impact_he": "במקום ערימת גחלים לוחשת על מזבח רואים שורה של קוביות כתומות ושחורות, ובמקום מחתת כסף ביד הכוהן מלבן אפור בתחתית המסך וכפית אימוג'י. נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box)",
+      "fix_he": "ערימת גחלים תלת־ממדית (חלקיקים או מש עם גחלים לא אחידים וזוהר), מחתת כסף אמיתית בידי הכוהן שנוטה בעולם, ואפר שנשפך כחלקיקים.",
+      "retest_he": "צילום 07 ו-08 ב-800×360: ערימה ומחתה מזוהות בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המטאטא: תנועה אחת מקצה החלון פותחת הכול, נקודת הסיום לא משנה, וברמה 2 המקום נחשף רק בניחוש",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/m-deshen.js:57-63 (רק עמודת ההתחלה והכיוון קובעים)"},
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:163 (הפס הלבן רק ברמה 1)"},
+        {"type": "still", "ref": "pc/07-play-early.jpg (החלון 4-6 בתוך 5 קוביות כתומות; הפס בקושי נראה)"}
+      ],
+      "child_impact_he": "'שתי תנועות, אחת לכל צד' לא נחוץ: מתחילים בקצה ומושכים פעם אחת. ברמה 2 כל העמודות נראות אותו דבר, אז הילד מנחש ונכשל בלי להבין למה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "התנועה מנקה רק את העמודות שהאצבע עברה עליהן; ברמה 2 רמז בעולם (אפר לבן מבצבץ, אדים) במקום ניחוש.",
+      "retest_he": "תנועה אחת מקצה לא פותחת; ברמה 2 ילד מזהה את החלון לפי מראה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההוראה בירידה אומרת 'ימין = הקצב' אבל הקצב קבוע",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:211 מול :198"},
+        {"type": "still", "ref": "pc/08-hit.jpg"}
+      ],
+      "child_impact_he": "הילד מנסה לשלוט בקצב ביד ימין, ובפועל הגרירה מטה את המחתה. מבלבל.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "הוראה אחת: 'גררו נגד הנדנוד'.",
+      "retest_he": "צילום ההוראה בירידה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בירידה המסך מראה קיר של הכבש; הכוהן והמחתה לא בעולם",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/13-burst-hit-5.jpg"},
+        {"type": "still", "ref": "pc/11-burst-hit-3.jpg"},
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:202"}
+      ],
+      "child_impact_he": "12 שניות של מבט על משטח אפור עם מלבן בתחתית. אין תחושה שהולכים בכבש עם אש ביד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "מצלמת גוף שלישי מאחורי הכוהן כמו באיפיון (15 מעלות), המחתה בידיו נוטה בעולם.",
+      "retest_he": "רצף פריימים בירידה: הכוהן והמחתה בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בצד ולא עובד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/07-play-early.jpg"},
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:164"}
+      ],
+      "child_impact_he": "הדמות מסתכלת על הקוביות בזמן שהילד מטאטא; שובר את כלל 'הדמויות עובדות' ו'דמות שלא עושה את הפעולה יורדת'.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:13 (kohenMesh)",
+      "fix_he": "הכוהן מחזיק את המחתה וגורף בקצב התנועה של הילד, או יורד מהפריים.",
+      "retest_he": "צילום 07: הכוהן בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל 'crack' לתנועה רגילה, לגחלת שנופלת ולגחלת בוערת במחתה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-deshen.js:188,214"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:30,91 (אין VOICE ל-deshen)"}
+      ],
+      "child_impact_he": "הילד לא שומע הבדל בין תנועה טובה לטעות.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "צליל גריפה למטאטא, צליל שפיכה לנפילה, צליל נזק נפרד; צליל קצר לחזרת הגחלים.",
+      "retest_he": "יומן צלילים: שמות שונים לכל אירוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלונות חוזרים במחזור קבוע של 3-4 ביקורים",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/m-deshen.js:22-26,30"}
+      ],
+      "child_impact_he": "אחרי סבב אחד אפשר לזכור את המקום; הביקור הבא לא חדש.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יותר וריאציות מקובעות בספר הכתובות, או רמז בעולם שצריך לקרוא בכל פעם.",
+      "retest_he": "5 ביקורים ברצף: חלון שונה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכיוון ההיסטורי טוב: שלושה שלבים (פינוי, חתייה, ירידה והנחה), אפר שמתגלה עם אדים וצליל, ומסך זהב רק בסוף מושלם.",
+    "worst": "הירידה בכבש היא המתנה שמקבלת ציון מלא, וברמות 2-3 הזווית 'הנכונה' נענשת ומושלם בלתי אפשרי.",
+    "prototype": "קוביות במקום גחלים, מלבן דו־ממדי ואימוג'י כפית במקום מחתת כסף, וכוהן שעומד בצד.",
+    "needs_live": ["האם ילד מבין את המטאטא תוך 5 שניות", "תחושת הגרירה בירידה במגע אמיתי", "עוצמת הצלילים והאם הם נבלעים זה בזה", "צילום רמות 2 ו-3 (לא צולמו)", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [
+    {"claim_he": "האיפיון קורא למחתה 'מחתת נחושת', והקוד 'מחתה של כסף'", "rule_or_source": "תמיד א, ד: \"נטל את המחתה של כסף\" (מצוטט בקוד m-deshen.js:2)", "verified": false},
+    {"claim_he": "האיפיון מזכיר 'שופר' בסיום תרומת הדשן; לא נמצא מקור", "rule_or_source": "כלל 37: כל טענה עם מקור", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב ושלושה שלבים, אבל הליבה חלשה: הירידה עוברת בלי לגעת, והמטאטא נפתר בתנועה אחת. ברמות 2-3 הניקוד הפוך ומושלם בלתי אפשרי. המראה הוא קוביות ומחתה דו־ממדית, לא מוכן כמוצר מסחרי."
+}

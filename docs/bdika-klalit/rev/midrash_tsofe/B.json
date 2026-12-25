@@ -1,0 +1,280 @@
+{
+  "row": "midrash:tsofe",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה שמאלית מסובבת את הכלי", "result": "pass", "evidence": "still:pc/05-left-drag-right-side.jpg (הכלי הסתובב לעומת pc/02-ready.jpg); code:src/game/midrash/tsofe/index.js:169" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg זהה לגמרי ל-pc/02-ready.jpg; measure:profiles.pc.controls.probes[0].after.look.u=0.6 (הגלגלת הזיזה את מצלמת העולם המוסתרת, לא את הצופה); code:src/game/h109/director.js:390-397" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "unknown", "evidence": "still:pc/04-right-drag.jpg (הכלי מסתובב, כל כפתור מסובב); code:src/game/h109/director.js:338 מונע תפריט רק כשהעולם במשחקון; לצופה עצמו אין contextmenu (src/game/midrash/tsofe/index.js:147) | guess" },
+        { "test_he": "מקלדת לפעולות בסיס (חצים, Esc ליציאה)", "result": "fail", "evidence": "still:pc/06-after-keys.jpg זהה ל-pc/05; measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/midrash/tsofe/index.js (אין שום keydown)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:pc/02-ready.jpg, phone/02-ready.jpg (פס עליון מתקפל לשתי שורות ב-800 ולא נחתך); code:src/game/midrash/tsofe/index.js:60-61 ResizeObserver" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה וחזרה בלי לאבד מצב", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg צביטה עובדת; still:pc/03-wheel-out.jpg גלגלת לא עושה כלום; code:src/game/midrash/tsofe/index.js:180 נגיעה כפולה מחזירה למבט הבית" },
+        { "test_he": "אחרי סיבוב או מעבר לנקודה המטרה בפריים, המצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (נבחר 8 הכבש: המצלמה יושבת על הכבש, הנקודה 8 מחוץ לפריים); code:src/game/midrash/tsofe/index.js:132-134 (רק זווית, המרכז tWant לא זז לחלק); still:pc/02-ready.jpg הכבש חתוך כבר במבט הפתיחה" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg, pc/09-hit.jpg (הכלי ממלא יותר מ-30%); אין כוהן במסך" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/midrash/tsofe/index.js:161-167 (בזמן נשיאת חלק המצלמה לא זזה); המעוף לנקודה רק אחרי נגיעה בכפתור" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:184-187 (סוף הרכבה: רק קרניים וניצוצות, בלי תנועת מצלמה); :141 סוף סיור בלי תנועת מצלמה" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/midrash/tsofe/index.js:161-166 (חלק נע על קו קבוע בלבד, אין התנגשות בין חלקים; בצופה זה מקובל)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/09-hit.jpg, phone/09-edge-rapid-taps.jpg (הכלים יושבים על הרצפה; ריחוף רק במבט מפורק, בכוונה)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/midrash/tsofe/index.js:165-166 (החלק עוקב מיד אחרי העכבר, בלי השהיה) | guess" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:165,176 (כל גרירה שיש בה רכיב לכיוון הבית נצמדת מתחת ל-0.18; אין מקום שגוי ואין סדר); מצב ההרכבה נעול בצילום (still:pc/02-ready.jpg '🔒 מפורק והרכבה') ולכן לא נבדק חי" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/midrash/hub.js:150 (הכניסה היחידה, מבית המדרש); האיפיון §4 'גם בעולם: נגיעה בכלי שנבנה פותחת את הצופה' לא ממומש (grep: אין קורא אחר); still:pc/02-ready.jpg מסך נפרד ברקע מדורג" },
+        { "test_he": "מה שנעשה נשאר אחרי טעינה", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:56,72 (החלקים שנלמדו 'seen' בזיכרון בלבד ומתאפסים בהחלפת כלי); still:phone/12-edge-reload.jpg אחרי רענון כל הנקודות צהובות מחדש" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין בנייה בצופה, אין כלים או פיגומים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/midrash/index.js:68-71 (יציאה חוזרת לבית המדרש; לא נשמר כלום ולכן לא נמחק כלום); code:src/game/midrash/index.js:57-58 hold משוחרר" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/midrash/tsofe/index.js (אין נקודות ואין שמירה בכלל; הסיום רק צליל ואפקט)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; measure:edge.consoleErrors=[]; measure:profiles.pc.pageErrors" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "still:phone/09-edge-rapid-taps.jpg; measure:edge.cases[0].stuck.pointersStillDown=0 (הערה: הרובוט כיוון לנקודת העבודה של העולם, לא לצופה)" },
+        { "test_he": "עזיבת אצבע או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "fail", "evidence": "still:phone/10-edge-release-mid-drag.jpg, phone/11-edge-cancel-mid-drag.jpg תקינים בסיבוב; אבל code:src/game/midrash/tsofe/index.js:156,166 אצבע שנייה בזמן נשיאת חלק משאירה אותו תלוי באמצע הדרך" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "pass", "evidence": "still:phone/12-edge-reload.jpg (הצופה נפתח שוב נקי); measure:edge.cases[3].doubled=false" },
+        { "test_he": "אין תגמול כפול בחזרה", "result": "pass", "evidence": "code:src/game/midrash/tsofe/index.js:141,184-187 (חגיגה חוזרת בלי נקודות; ראו ממצא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגלגלת לא עושה זום בצופה במחשב; היא מזיזה בסתר את מצלמת העולם שמתחת",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[0].after.look={u:0.6,play:false,away:true}, distRatio=3.82 (מצלמת העולם, לא הצופה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (wheel על window, capture, preventDefault + stopImmediatePropagation כשהעולם במשחקון)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:183 (מאזין הגלגלת של הצופה על הקנבס לא מקבל את האירוע)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי להתקרב למזבח ולא קורה כלום. ההוראה אומרת 'צבוט לזום' ואין לו איך. כשהוא סוגר את הצופה, מצלמת העבודה בעולם כבר נמשכה אחורה או קפצה למבט על.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "מאזין הגלגלת של הבמאי יחזור מיד כשהעולם מוחזק (hold/overlay) או כשהאירוע לא על קנבס העולם; כך כל שכבת DOM מעל משחקון (הצופה, בודק, איפה) מקבלת את הגלגלת שלה.",
+      "retest_he": "פותחים #tsofe במחשב, מגלגלים 5 פעמים: הכלי מתרחק; סוגרים: מצלמת המשחקון בעולם לא זזה (look.u=0).",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעבר לנקודה מסובב רק זווית: החלק הנבחר יוצא מהפריים והמצלמה נכנסת לתוך הכבש",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (כרטיס '8. הכבש', הנקודה 8 לא נראית, המצלמה על הכבש)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:132-134 (want.th/ph/dist בלבד; tWant נשאר במרכז הכלי)" },
+        { "type": "still", "ref": "pc/02-ready.jpg (במבט הפתיחה הכבש חתוך בפינה השמאלית)" }
+      ],
+      "child_impact_he": "הילד לוחץ 'הבא' ומקבל הסבר על חלק שהוא לא רואה. במזבח הגדול זה קורה בחלקים הרחוקים מהמרכז.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "במעבר לנקודה להזיז גם את מרכז המבט (tWant) לכיוון החלק, ולבדוק שהמצלמה מחוץ לתיבת הכלי; מבט הפתיחה לפי תיבת כל החלקים כולל הכבש.",
+      "retest_he": "סיור מלא על המזבח בטלפון ובמחשב: בכל כרטיס הנקודה הפעילה בתוך הפריים ולא מתחת לכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר, חצים לא מסובבים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/06-after-keys.jpg זהה ל-pc/05-left-drag-right-side.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:147-183 (רק pointer ו-wheel, אין keydown)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 לוחץ Esc כדי לצאת או חצים כדי לסובב, ושום דבר לא קורה. מרגיש כמו דף אינטרנט, לא משחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "Esc סוגר כרטיס ואז את הצופה; חצים מסובבים; +/- זום; רווח או Enter = 'הבא' בסיור.",
+      "retest_he": "בדיקת המקלדת של הרובוט: reacted=true לכל קבוצה, וצילום שמראה סיבוב אחרי חצים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תפריט הדפדפן בכפתור ימני לא נחסם על ידי הצופה עצמו",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:147 (אין contextmenu)" },
+        { "type": "code", "ref": "src/game/h109/director.js:338 (נחסם רק כשהעולם במשחקון או בהליכה עם look)" },
+        { "type": "guess", "ref": "כשנכנסים מבית המדרש והעולם לא במשחקון, כפתור ימני יפתח תפריט אחרי הגרירה" }
+      ],
+      "child_impact_he": "גרירה בכפתור ימני מסובבת את הכלי ואז אולי קופץ תפריט דפדפן.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "preventDefault ל-contextmenu על .mv-stage.",
+      "retest_he": "פתיחה מבית המדרש בהליכה, גרירה בכפתור ימני: אין תפריט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הצופה לא מחובר לעולם, ומה שנלמד בסיור לא נשמר",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/hub.js:150 (הכניסה היחידה; אין נגיעה בכלי בעולם, בניגוד לאיפיון §4)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:56,72 (seen בזיכרון, מתאפס בהחלפת כלי)" },
+        { "type": "still", "ref": "phone/12-edge-reload.jpg (אחרי רענון כל הנקודות שוב צהובות)" }
+      ],
+      "child_impact_he": "הילד עובר על 9 חלקי המזבח, מחליף לכיור וחוזר, וכל הנקודות הירוקות נעלמו. אין לו דרך לראות את הכלי מתוך העולם שבנה.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור לכל כלי אילו חלקים נלמדו בשמירה של בית המדרש; לחבר נגיעה בכלי שנבנה בעולם לפתיחת הצופה על אותו כלי.",
+      "retest_he": "לומדים 3 חלקים, מחליפים כלי, טוענים מחדש: 3 נקודות ירוקות. נגיעה במזבח בעולם פותחת את הצופה על המזבח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור וחגיגת מצלמה בסוף הרכבה או סיור",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:184-187 (done: צליל, קרניים, ניצוצות בלבד)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:141 (סוף סיור: שורת רמז וצליל)" }
+      ],
+      "child_impact_he": "סיים להרכיב את המנורה ולא רואה אותה שלמה מסתובבת לפניו; הרגע עובר בשורה קטנה למטה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בסוף הרכבה: חזרה למבט הבית וסיבוב איטי של 360 מעלות סביב הכלי השלם.",
+      "retest_he": "הרכבה מלאה: רצף פריימים מראה את המצלמה נסוגה ומסתובבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההרכבה היא מחוון: כל גרירה לכיוון נצמדת, אין מקום שגוי ואין סדר",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:163-166 (החלק נע רק על הקו בין מקומו למקום המפורק)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:176 (off<0.18 = במקום; אין בדיקת מקום אחר או סדר)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:121,184 (כל כניסה חוזרת למפורק מפעילה שוב את חגיגת 'מורכב!')" }
+      ],
+      "child_impact_he": "בן 12 מגלה תוך שנייה שמספיק למשוך כל חלק קצת לכיוון המרכז. אין מה ללמוד על מבנה הכלי מההרכבה.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "גרירה חופשית בתלת-ממד עם הצמדה רק ליד המקום הנכון, וסדר אמיתי (יסוד לפני גוף, קנה לפני נרות).",
+      "retest_he": "ניסיון לגרור את הנרות לפני הקנה: לא נצמד ומראה למה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אצבע שנייה בזמן נשיאת חלק משאירה אותו תלוי באוויר",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:156 (carry=null באצבע שנייה)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:166 (offWant כבר שווה לערך הגרירה, ולא חוזר ל-1)" }
+      ],
+      "child_impact_he": "חלק נשאר באמצע הדרך, לא במקום ולא בחוץ. אפשר לתפוס אותו שוב, אבל זה נראה כמו באג.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "באצבע שנייה: להחזיר את החלק הנשא ל-offWant=1 או להצמיד אם קרוב.",
+      "retest_he": "בטלפון: גוררים חלק ומניחים אצבע שנייה: החלק חוזר למקומו המפורק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'ראית את כל החלקים!' וצליל הניצחון חוזרים בכל נגיעה בחלק אחרי הסיום",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:141 (הדגל allSeen נשמר על החלק P ולא על הכלי)" }
+      ],
+      "child_impact_he": "אחרי שסיים, כל לחיצה על חלק אחר מנגנת שוב את צליל הניצחון. החגיגה מאבדת ערך.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "דגל אחד לכלי (V.allSeen) או משתנה מקומי שמתאפס ב-load.",
+      "retest_he": "סיור מלא ואז 3 נגיעות נוספות: הצליל מתנגן פעם אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודות של חלקים מוסתרים נשארות לחיצות ונערמות על נקודות קדמיות",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.hud.tightGaps: '1' חופף ל-'7', '6' חופף ל-'7' (overlap=true)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:24,27,213 (far = שקיפות בלבד, pointer-events נשאר)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (1 ו-7 אחד על השני במרכז המזבח)" }
+      ],
+      "child_impact_he": "לוחץ על 7 ולפעמים מקבל את היסוד שבצד השני של המזבח.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "נקודה מוסתרת: pointer-events:none, או סדר שכבות לפי עומק.",
+      "retest_he": "לחיצה על כל נקודה חופפת פותחת את החלק הקדמי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס: הצופה מצייר כל פריים גם במנוחה, לא משחרר גאומטריות בהחלפת כלי, והמדידה בפועל היא של העולם",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:192-205 (render בכל פריים בלי תנאי)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:64 (scene.remove בלי dispose של גאומטריות וחומרים)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:46 (הקשר WebGL שני ליד העולם)" },
+        { "type": "measure", "ref": "profiles.pc.load[0]: triangles=1683886, calls=136 — זה renderer של העולם (מוחזק), לא של הצופה; לצופה אין מדידה" }
+      ],
+      "child_impact_he": "בטלפון חלש: סוללה מתרוקנת וחום בזמן קריאה; החלפת כלים חוזרת מגדילה זיכרון. לא הוכח במכשיר.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לצייר רק כשמשהו זז; dispose לגאומטריות בהחלפת כלי; למדוד renderer.info של הצופה עצמו.",
+      "retest_he": "מדידת renderer.info של הצופה, ו-20 החלפות כלי: geometries לא עולה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכלים בנויים מקופסאות וגלילים חשופים: האש פירמידות כתומות, מזבח הקטורת קופסת זהב",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/vessels.js:1-2 ('built from primitives'), :8-10 (box/cyl בלבד)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/vessels.js:29 (אש = חרוט של 7 פאות)" },
+        { "type": "still", "ref": "pc/09-hit.jpg (מזבח הקטורת: תיבה מוזהבת עם 4 קוביות)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (שלוש המערכות: פירמידות כתומות על לוחות)" }
+      ],
+      "child_impact_he": "זה הכלי שהילד בא 'לראות מקרוב', ובמקרוב הוא רואה צורות של שיעור גאומטריה. מסך שכל כולו מראה, נראה כמו אבטיפוס.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/midrash/tsofe/vessels.js:8",
+      "fix_he": "מודלים אמיתיים לחמשת הכלים (נכסי GLB כמו בכלי העבודה), אש עם חלקיקים, אבני מזבח עם טקסטורה.",
+      "retest_he": "צילום מקרוב של כל כלי ב-800×360: אין פאות חדות של פרימיטיב בחלקים העיקריים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "סיבוב בגרירה וצביטה לזום בטלפון עובדים (phone/03), ואחרי רענון וקשקושים אין שגיאה ואין תקיעה.",
+    "worst": "במחשב הגלגלת מתה בצופה ומזיזה בסתר את מצלמת העולם (director.js:390); ואין מקלדת בכלל.",
+    "prototype": "הכלים עצמם מקופסאות וגלילים; ההרכבה היא מחוון חד-ממדי בלי טעות אפשרית; שום דבר לא נשמר ואין כניסה מהעולם.",
+    "needs_live": [
+      "האם תפריט הדפדפן קופץ בכפתור ימני כשנכנסים מבית המדרש בהליכה",
+      "חלקות הסיבוב והזום, ותחושת הגרירה בהרכבה (מצב נעול בצילום)",
+      "חום וסוללה בטלפון עם שני הקשרי WebGL",
+      "האם ילד ירצה לחזור לסיור"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "צופה שעובד בטלפון אבל שבור בזום במחשב: הגלגלת נבלעת אצל הבמאי של העולם ומזיזה את מצלמת העבודה שמתחת. המצלמה לא מביאה את החלק הנבחר לפריים, אין מקלדת, הסיור לא נשמר ואין כניסה מהעולם. הכלים בנויים מפרימיטיבים."
+}

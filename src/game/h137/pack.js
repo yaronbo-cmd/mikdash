@@ -8,6 +8,8 @@
  * camera out to the roof: the birds try to land on the parapet and turn away from the "כלה עורב" spikes (Middot 4:6). No dawn, no
  * gate, no doors that open (that was stage 13's). Then the result card with "שוב, לשיפור".
  */
+import { ravenMesh, gripHand } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { h131Card } from '../h131/card.js';
 import { PLAN, LINES, NEXT_STAGE, TITLES, KINDS, LOSS, MUL, WORDS, createH137, fromOld } from './model.js';
 import { ACTS } from './acts.js';
@@ -76,8 +78,8 @@ async function havraka(X) {
   let sparkT = 0;
   const stone = new T.Group(); root.add(stone);
   const bar = new T.Mesh(new T.BoxGeometry(AG * 0.01, 0.12, 0.1), Mt.y14agate); bar.position.x = -AG * 0.005; stone.add(bar);
-  const gW = new T.Mesh(new T.BoxGeometry(0.16, 0.2, 0.14), Mt.y14handR); stone.add(gW);
-  const gH = new T.Mesh(new T.BoxGeometry(0.16, 0.2, 0.14), Mt.y14handL); gH.position.x = -AG * 0.01; stone.add(gH);
+  const gW = HERO_K < 1 ? gripHand(T, 1) : new T.Mesh(new T.BoxGeometry(0.16, 0.2, 0.14), Mt.y14handR); stone.add(gW);
+  const gH = HERO_K < 1 ? gripHand(T, -1) : new T.Mesh(new T.BoxGeometry(0.16, 0.2, 0.14), Mt.y14handL); gH.position.x = -AG * 0.01; stone.add(gH);
   const rings = { w: ring(HANDS.R), h: ring(HANDS.L) };
   let tAll = 0;
   const S = HVK.fresh(); let ang = 0, tip = { x: 4, y: 0, down: false };
@@ -148,7 +150,7 @@ async function havraka(X) {
 async function roofBirds(X) {
   const T = X.THREE, Mt = mats14(X), root = new T.Group(); root.name = 'h137-birds'; X.props.root.add(root);
   X.shot([-84, RF.top + 16, -34], [-128, RF.parapet, 0], 2.2); await beat(X, 2000);
-  const birds = [0, 1, 2].map((i) => { const g = new T.Group(); const b = new T.Mesh(new T.BoxGeometry(0.6, 0.22, 0.22), Mt.y14bird); g.add(b); for (const s of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(0.3, 0.04, 0.6), Mt.y14bird); w.position.z = s * 0.35; g.add(w); g.userData['w' + s] = w; } g.position.set(-100 - i * 6, RF.top + 8 + i, -26 - i * 3); root.add(g); return g; });
+  const birds = [0, 1, 2].map((i) => { if (HERO_K < 1) { const q = ravenMesh(T); root.add(q); return q; } const g = new T.Group(); const b = new T.Mesh(new T.BoxGeometry(0.6, 0.22, 0.22), Mt.y14bird); g.add(b); for (const s of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(0.3, 0.04, 0.6), Mt.y14bird); w.position.z = s * 0.35; g.add(w); g.userData['w' + s] = w; } g.position.set(-100 - i * 6, RF.top + 8 + i, -26 - i * 3); root.add(g); return g; });
   try { X.line('"וכלה עורב" על המעקה: העורבים לא נוחתים (מדות ד, ו)', 4200); } catch (e) { /* */ }
   let t = 0;
   await frames((dt) => {

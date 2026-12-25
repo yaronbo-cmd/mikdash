@@ -1,0 +1,165 @@
+{
+  "row": "s6:stage=6only=steps",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירת תבנית, הקשה לסימון, גרירת אבן, דחיפת מוטות)", "result": "pass", "evidence": "measure:profiles.pc.play.ended=true, scriptLog 'bot END ring1 · act 56.7 s · stars 3' (נשלט בעכבר, drivenBy=pointer)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=4.78, zoomOut=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=23.9, stateKept=true; still:pc/04-right-drag.jpg (אין תפריט בצילום)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape: reacted=false, moved=0 לכולם" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/13-hit.jpg (עולם תלת־ממדי במסך מלא, HUD בפינות, hud.smallTargets=[])" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; phone pinch-zoom-out zoomOut=true stateKept=true (still:phone/03-pinch-zoom-out.jpg)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; measure:probes[right-drag].after.centerHit=23.37 (אותו מרחק למטרה)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, ושום דבר מהמשחקון לא מתחת ל-HUD", "result": "fail", "evidence": "measure:profiles.phone.play.scriptLog 'misfit s1.4 (model 4 px, drawn 6 px)' ו-'HUD under the touch 442,96 BUTTON.gm-pill'; still:phone/05-play-ring1.jpg (הבנאי והאבנים העליונות מתחת לכדור 'המטרה')" },
+        { "test_he": "הכוהן לא מסתיר את העבודה", "result": "pass", "evidence": "code:src/game/h128/steps.js:47 X.kohen(false); still:pc/02-ready.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h128/steps.js:325,380 (X.shot רק במעבר בין שלבי העבודה, לא בזמן גרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:pc/26-burst-end-5.jpg עד pc/29-burst-end-8.jpg (המצלמה נסוגה ורואים את המעלות)" }
+      ]
+    },
+    "10": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות והנחה לפי הצורה", "result": "pass", "evidence": "code:src/game/h128/steps.js:64-67 (אבן קשת אמיתית לפי רדיוס המעלה), :346-353 (אבן מחוץ לקשת חוזרת, אבן ארוכה מדי נשארת רופפת)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/13-hit.jpg, still:pc/23-burst-end-2.jpg (אבנים, תבנית ומוטות על הקרקע)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h128/model.js:670-676 (האבן עונה למוטות באיחור lag) — התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h128/model.js:626-630 (סימון אבן זרה תופס מקום של אבן נכונה, ולכן חייבים להחזיר אותה: wrongCarried → 20 נק'); model.js:678-686 (הטיה מעבר ל-tol נתקעת ונשברת); measure:exploit.anyGain=false" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (המגרש ליד חצי העיגול של המעלות מול שער ניקנור)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h128/steps.js:412-413 (st.rings[i] נשמר), code:src/game/h128/world.js:369-395 (העולם נבנה מהשמירה); measure:edge.cases[reload-mid-play].progressKept=true" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h128/steps.js:461-468 (כל חפצי המשחקון והבנאים מוסרים); still:pc/29-burst-end-8.jpg (אין מוטות ותבנית); השולחן והאבנים במגרש נשארים רק עד סוף כל המעלות: world.js:401" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] scoreKept=true, progressKept=true, restartedClean=true" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/30-end.jpg, still:pc/31-after-end.jpg (מסך סיכום כחול מלא בלי העולם)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שלא קיים במטא; code:src/game/h109/director.js:1066-1067 (עמוד only נטען מחדש בסוף)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag]/[cancel-mid-drag] nextTapTaken=true, pointersStillDown=0" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry (אין נתון)" },
+        { "test_he": "הניקוד המוצג עקבי", "result": "fail", "evidence": "still:pc/31-after-end.jpg ('0 נקודות' אחרי משחק מושלם) מול still:pc/29-burst-end-8.jpg (כדור הניקוד 200) ו-scriptLog 'pts 40'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון חלק מהמגרש מתחת ל-HUD, והקו הדק שמבדיל אבן זרה הוא 4-6 פיקסלים",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog: 'HUD under the touch 442,96 BUTTON.gm-pill attn jobs', 'misfit s1.4 (model 4 px, drawn 6 px)', play.timedOut=true" },
+        { "type": "still", "ref": "phone/05-play-ring1.jpg" },
+        { "type": "still", "ref": "phone/11-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד בטלפון מקיש על אבן או על הבנאי למעלה ופותח במקום זה את כדור 'המטרה'. קו האור שאומר 'האבן לא מתאימה' כמעט לא נראה. הרובוט לא הצליח לסיים את המשחקון בטלפון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h128/steps.js:29 camOf (BOOK.s06.cam.ring) + src/game/h109/director.js:111-160 shot",
+      "fix_he": "להוריד את שוט המגרש כך שכל האבנים והבנאי יהיו מתחת לפס העליון, ולקרב את המצלמה כשהתבנית על אבן (מקרו קצר) כדי שקו האור יהיה לפחות 12 פיקסלים.",
+      "retest_he": "800×360: כל יעד במגרש מחוץ למלבני ה-HUD; linePx בקו של אבן זרה 12 ומעלה; הרובוט מסיים בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיכום כחול ומנותק מהעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/30-end.jpg" },
+        { "type": "still", "ref": "pc/31-after-end.jpg" }
+      ],
+      "child_impact_he": "אחרי שסגר מעלה ורואה אותה בעולם, הילד עובר למסך כחול ריק עם דמות על במה. המעלה שבנה נעלמת מהעין בדיוק ברגע התגמול.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440 summary()",
+      "fix_he": "כרטיס סיכום קטן מעל העולם (כלל 19), עם הבניין מאחוריו, במקום רקע כחול מלא.",
+      "retest_he": "צילום הסיום: המעלות שנבנו נראות מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסיכום מראה '0 נקודות' אחרי משחק מושלם",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/31-after-end.jpg" },
+        { "type": "still", "ref": "pc/29-burst-end-8.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog 'bot end ring1 stars 3 pts 40'" },
+        { "type": "code", "ref": "src/game/h109/director.js:1080-1085 sumInfo pts = SCo total − SUM.pts0; director.js:888-904 quick() לא מוסיף ניקוד" }
+      ],
+      "child_impact_he": "שלושה כוכבים ו'מושלם!', ואז '0 נקודות' ופס התקדמות ריק. הילד מרגיש שהעבודה לא נספרה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:1080",
+      "fix_he": "לבדוק שה-pts של המשחקון (40) ובונוס הכוכבים נכנסים לניקוד לפני הסיכום, ושהסיכום סופר אותם.",
+      "retest_he": "משחק מושלם: המספר בסיכום שווה לעלייה בכדור הניקוד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזמן המשחקון אין מקלדת בכלל",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" } ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חצים, רווח או Esc ולא קורה כלום.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:390 (רק גלגלת ועכבר)",
+      "fix_he": "Esc או רווח: חזרה למבט העבודה; חצים: הסתכלות; מקש לדחיפת המוט הבא בשלב אבן הסגירה.",
+      "retest_he": "בדיקת המקשים: reacted=true לפחות ל-Esc ולחצים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום חלקי בגלגלת עוצר את המשחק בלי כפתור חזרה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.play=false, backWayShown=null" }
+      ],
+      "child_impact_he": "שני חריצים בגלגלת והמשחק עוצר ('המשחק ממתין'), אבל אין כפתור 'חזרה לעבודה' כמו בטלפון; צריך לנחש לגלגל חזרה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:354 ovEnter, :554-558",
+      "fix_he": "להציג את כפתור החזרה גם במבט חלקי שעוצר את המשחק.",
+      "retest_he": "גלגלת 0.6 החוצה: כפתור חזרה בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-2 מיליון משולשים במחשב ו-0.93 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[end].triangles=2230070, calls=318" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=927826, calls=98" }
+      ],
+      "child_impact_he": "בטלפון זול זה עלול להאט, ובמיוחד בסוף המשחקון כשהבמה של הסיכום נוספת.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש האטה, להוריד פרטים בעולם הרחוק בזמן משחקון.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עמידה לניצול: אבן זרה שסומנה תופסת מקום, הטיה של אבן הסגירה נתקעת ונשברת, ושום ניסיון קיצור לא נתן ניקוד. זום וגלגלת עובדים וחוזרים בדיוק למקום.",
+    "worst": "בטלפון המגרש נחתך תחת ה-HUD וקו האור הדק כמעט לא נראה, והרובוט לא סיים. בסוף: מסך כחול מנותק עם '0 נקודות' אחרי משחק מושלם.",
+    "prototype": "מסך הסיכום הכחול, היעדר מקלדת, וזום חלקי בלי כפתור חזרה.",
+    "needs_live": [
+      "תחושת המשקל והאיחור בדחיפת המוטות בעכבר",
+      "האם '0 נקודות' בסיכום הוא ספירה שלא הסתיימה או באג",
+      "FPS בטלפון עם כמיליון משולשים",
+      "האם ילד רואה את קו האור בטלפון אמיתי",
+      "כניסה חוזרת אחרי סיום (תגמול כפול)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה עצמה יציבה ולא ניתנת לעקיפה, והמצלמה במחשב עובדת. בטלפון חלק מהמגרש מתחת ל-HUD והרובוט לא סיים (S1). מסך סיכום כחול מנותק עם '0 נקודות' ואין מקלדת: לא מאושר."
+}

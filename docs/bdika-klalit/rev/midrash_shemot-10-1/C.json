@@ -1,0 +1,262 @@
+{
+  "row": "midrash:shemot-10-1",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (כאן: איזו תשובה לאיזו שאלה)", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:67" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (ידע ולא ניחוש)", "result": "fail", "evidence": "code:src/game/midrash/content.js (קבוצה 10 רמה 1: 5 שאלות zihui בדיוק, ולכן 0 מסיחים לפי shemot.js:32); still:pc/01-open.jpg — מילת השאלה (מי/איך/מאיפה) מסגירה 3 מ-5 זוגות, והזוג האחרון נכפה בהשלמה" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:222 (next: 'סיבוב נוסף' → play שוב)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/midrash/data.js:21 (המאגר = אותן 5 שאלות; כל סיבוב חוזר הוא אותו לוח בסדר אחר)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:73-75 (360ms היעלמות, 600ms ללוח הבא)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:61 (סימון 'נבחר' מיידי ב-CSS) + src/game/ulam/kit.js:29 (צליל ui בכל נגיעה); זמן אמיתי דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:58-80 (אין נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:71-72 (צבע ירוק, ניצוצות 18, צליל win3, רטט 15)" },
+        { "test_he": "'מושלם' נבדל מ'טוב' בכל צעד", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:69-76 — אין 'מושלם!', אין +N עף, אין רצף; כל זוג נכון זהה (כלל 51 ו-64 של בעל המשחק)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:91 (rays רק בלוח נקי; כאן יש לוח אחד בלבד) + index.js:205" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:phone/05-hit.jpg (ניצוצות דקים ושקופים)" },
+        { "test_he": "המשוב נשאר נכון לאורך זמן", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:69-76 (בזוג נכון לא נקרא S.msg); still:phone/10-play-mid.jpg — 'לא זוג' האדום נשאר אחרי זוגות נכונים" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה אמין", "result": "na", "evidence": "code:src/game/midrash/games/common.js:62-73 — משחק DOM של כרטיסי טקסט; אין חפץ תלת-ממדי" },
+        { "test_he": "אפס נכסי placeholder: האפיון מבקש איור ↔ שם", "result": "fail", "evidence": "code:docs/specs/beit-midrash-he.md:35 ('איור ↔ שם') מול shemot.js:43-46 (טקסט שאלה ↔ טקסט תשובה בלבד); still:pc/01-open.jpg — אין שום איור של לבונה, מלח, מזבח או בית אבטינס" },
+        { "test_he": "הקומפוזיציה קריאה ב-800×360", "result": "fail", "evidence": "still:phone/01-open.jpg — עמודת השאלות עולה על שורת ההוראה ומכסה את שורת המשנה, והשאלה החמישית חתוכה בתחתית" },
+        { "test_he": "הקומפוזיציה במחשב נראית כמו משחק ולא כמו טופס מוגדל", "result": "fail", "evidence": "still:pc/07-hit.jpg — כרטיסי 50px בגופן 15px בתחתית מסך 1600×900, כ-40% מהמסך ריק" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js (אין דמות במשחק; דמות רק במסך הסיכום still:phone/12-end-budget.jpg)" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/midrash/content.js levels['10-2'].units.shemot=0, ['10-3'].units.shemot=0; shemot.js:38 מתעלם מ-lv — ר3 'ספר שנפתח' ור4 'מחברת' של האפיון לא קיימות בקוד" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:30-34 (אין רמז/עזרה שמשתנים לפי רמה)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "still:pc/01-open.jpg (5 זוגות, בלי שעון)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/ulam/kit.js:29 ('ui' בכל נגיעה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:72 + index.js:33 (lock→win3)" },
+        { "test_he": "צליל נבדל ל'מושלם' בצעד", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:72 (אותו win3 לכל זוג; fanfare רק בלוח נקי :91)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:80 (no→m3fail); measure:profiles.phone.play.events[0].text=m3fail" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/midrash/index.js:211 (perfect→fanfare) + B.summary" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — בלוח נקי+סיכום מושלם fanfare עלול להתנגן פעמיים (shemot.js:91 ואז index.js:211); דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:93 (muted() מהגדרות המשחק); אין כפתור השתקה במסך עצמו" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "fail", "evidence": "code:src/game/midrash/content.js levels['10-2'].games=['mapa'] — 'שמות' בקטורת נגמר ברמה 1; הסיבוב הבא באותה רמה הוא אותן 5 שאלות" },
+        { "test_he": "שיא אישי / תוצאה שנשארת", "result": "pass", "evidence": "code:src/game/midrash/model.js:95-100 (שיא לפי קבוצה-רמה-משחק, בונוס הפרש) + index.js:215 (מצב הרמה לפני/אחרי)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/midrash/model.js:85-90 (תור חזרה מרווחת: פריט שגוי חוזר מחר) + index.js:217" },
+        { "test_he": "התגמול לא נגמר אחרי פעם אחת", "result": "fail", "evidence": "code:src/game/midrash/model.js:87 (10 נקודות לפריט רק בפעם הראשונה; אחרי סיבוב מושלם אחד אין מה להרוויח)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לפתור את הלוח בלי לדעת כלום על הקטורת: מילת השאלה מסגירה את התשובה",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:32 (מסיחים רק כשיש פחות מ-5 שאלות; כאן 5 → 0 מסיחים)" },
+        { "type": "code", "ref": "src/game/midrash/content.js levels['10-1'].units.shemot=5" }
+      ],
+      "child_impact_he": "'מי הכינו' → 'בית אבטינס' (השם היחיד), 'איך מכינים' → 'שוחקים דק' (הפועל היחיד), 'מאיפה האש' → 'מהמזבח החיצון' (המקום היחיד). נשארים 2 זוגות, והאחרון נכפה. ילד מקבל 'בקיא' על דקדוק, לא על ידע.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/games/shemot.js:30-34",
+      "fix_he": "תמיד 2–3 מסיחים מאותו סוג דקדוקי (עוד משפחות, עוד סממנים, עוד מקומות), גם כשיש 5 שאלות; או 'מאגר תשובות' של כל הקבוצה. לבדוק שכל תשובה עונה דקדוקית על לפחות 2 שאלות.",
+      "retest_he": "רובוט שמתאים רק לפי מילת השאלה (מי/איך/מאיפה) מקבל פחות מ-60%.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני זוגות סבירים: 'מלח' ו'לבונה' מתאימים שניהם ל'מה מוסיפים' ול'סממן שנזכר בתורה'",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/content.js q-kt-1-04-1 ו-q-kt-1-08-1" },
+        { "type": "still", "ref": "phone/11-play-proof.jpg" }
+      ],
+      "child_impact_he": "ילד שיודע ש'ממולח' כתוב בתורה, או שלבונה 'מוסיפים' לסממנים, נענש על תשובה הגיונית, ובגלל כלל הניסיון הראשון מאבד שני פריטים.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לנסח שאלות חד-משמעיות ('איזה סממן מ-11 הסממנים כתוב בשמו בתורה?', 'מה מוסיפים לקטורת שאינו סממן?') או לא לשים את שתיהן באותו לוח (רשימת veto קיימת).",
+      "retest_he": "קורא אנושי בודק שלכל שאלה בלוח יש בדיוק תשובה אחת סבירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'שמות' בקטורת הוא לוח אחד של 5 זוגות ואין לו רמה 2, 3 או 4",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/content.js levels['10-2'].units.shemot=0, ['10-3'].units.shemot=0" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:38 (run לא קורא את lv; ר3 'ספר שנפתח' ור4 'מחברת' מהאפיון לא קיימות)" },
+        { "type": "measure", "ref": "still:phone/01-open.jpg — 'סיבוב קצר (5)'" }
+      ],
+      "child_impact_he": "כל המשחק נגמר בפחות מדקה, וכשחוזרים זה אותו לוח בדיוק בסדר אחר. אין צעד הבא באותה מכניקה.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:38",
+      "fix_he": "לממש את ר2 (פריטים דומים), ר3 ו-ר4 לפי האפיון; להשלים תוכן zihui לרמות 2–4 של הקטורת (סממנים, כלים: מחתה, כף, בזך, טני).",
+      "retest_he": "#shemot-10-2 ו-#shemot-10-3 פותחים לוח עם כלל או מגע שונה מרמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין איורים בכלל: משחק 'זיהוי' של טקסט מול טקסט במקום איור מול שם",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md:35 ('איור ↔ שם')" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:43-46" },
+        { "type": "still", "ref": "pc/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 8 לא ראה מעולם לבונה, מחתה או מזבח הזהב. הוא קורא שתי עמודות של מילים, כמו דף עבודה, ולא מזהה דבר.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/midrash/games/shemot.js:43-46",
+      "fix_he": "כרטיס תשובה עם איור או רינדור קטן מהצופה התלת-ממדי (tsofe) לכל חומר וכלי; לפחות ברמה 1 של כל קבוצה.",
+      "retest_he": "בצילום ההתחלה: כל כרטיס תשובה עם תמונה מזוהה ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הלוח גולש: השאלה החמישית חתוכה והשאלה הראשונה מכסה את שורת ההוראה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/05-hit.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:68-69 (.ms-col justify-content:center בלי גלילה, min-height:50px לכל כרטיס)" }
+      ],
+      "child_impact_he": "שאלה אחת חצי מחוץ למסך ושורת 'נגיעה בשאלה ואז בתשובה' מוסתרת בדיוק במקום שבו הילד אמור ללמוד מה לעשות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:68",
+      "fix_he": "ב-360px גובה: עמודת שאלות בשתי עמודות או כרטיסים נמוכים יותר, ושורת ההוראה מקוצרת.",
+      "retest_he": "צילום 800×360 ו-640×360: כל 5 השאלות שלמות ושורת ההוראה גלויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצלחה חלשה: אין 'מושלם!', אין מספר שעף, אין רצף; כל זוג נכון זהה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:69-76" },
+        { "type": "still", "ref": "phone/05-hit.jpg" }
+      ],
+      "child_impact_he": "זוג נכון = כמה ניצוצות דקים והכרטיסים נעלמים. הנקודות מופיעות רק במסך הסיכום. אין דופמין לכל צעד כמו בשאר המשחק (כללים 51, 64).",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:31 (burst) ; ulam/kit.js:55",
+      "fix_he": "+10 שעף לפס הנקודות, מונה רצף, 'מושלם!' על זוג בניסיון ראשון ו'נכון' שקט יותר על זוג אחרי טעות.",
+      "retest_he": "ברצף הפריימים של זוג נכון: הבזק, צליל, מספר עף ורצף תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הודעת 'לא זוג' האדומה נשארת גם אחרי זוגות נכונים",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:69-76 (בענף הנכון אין S.msg)" },
+        { "type": "still", "ref": "phone/10-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד מתאים נכון ועדיין רואה למטה 'לא זוג. נסו שוב' באדום.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:27",
+      "fix_he": "לנקות את השורה (או להחליף ל'נכון!') בכל זוג נכון.",
+      "retest_he": "טעות ואז זוג נכון: השורה האדומה נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות אחת צובעת שתי נקודות אדומות בלי הסבר",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:78" },
+        { "type": "still", "ref": "phone/07-miss.jpg" }
+      ],
+      "child_impact_he": "הילד טעה פעם אחת ורואה שתי נקודות אדומות; גם השאלה שהתשובה שייכת לה נפסלה לפני שנגע בה. מרגיש לא הוגן.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לפסול רק את השאלה שנבחרה, או להראות במפורש ששני הכרטיסים 'נשרפו'.",
+      "retest_he": "טעות אחת = נקודה אדומה אחת, או הסבר גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: אותו לוח, ותשלום רק בפעם הראשונה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/model.js:87" },
+        { "type": "code", "ref": "src/game/midrash/data.js:21" }
+      ],
+      "child_impact_he": "אחרי סיבוב מושלם אחד, 'סיבוב נוסף' נותן את אותן 5 שאלות ואפס נקודות.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/data.js:21",
+      "fix_he": "רמה הבאה במכניקה (ראו ממצא רמות), ושיא מהירות/רצף או 'לוח זהב' כאתגר חוזר בלי לחץ זמן.",
+      "retest_he": "סיבוב שני אחרי מושלם מציג תוכן או כלל חדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך המחשב: טופס קטן על משטח ריק",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:73 (.ms-c font-size:15px קבוע)" }
+      ],
+      "child_impact_he": "ב-1600×900 הכרטיסים קטנים בתחתית והחצי העליון ריק; זה נראה כמו אפליקציה ולא כמו משחק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:65-73",
+      "fix_he": "גודל כרטיס וגופן לפי גובה המסך (clamp), לוח ממורכז, רקע של בית המדרש.",
+      "retest_he": "צילום 1600×900: הלוח ממלא לפחות 60% מהגובה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "ההתאמה עצמה עובדת נקי: נגיעה, סימון 'נבחר', זוג נכון נעלם בניצוץ וצליל, טעות רועדת, ובסוף 'מה למדנו' עם מקור לכל טעות (still:phone/11-play-proof.jpg).",
+    "worst": "אין אתגר ידע: 5 זוגות בלי מסיחים, ומילת השאלה מסגירה את רוב התשובות. ואחרי פעם אחת אין לאן להתקדם במשחק הזה.",
+    "prototype": "כרטיסי טקסט חלקים בלי איור אחד, לוח שגולש בטלפון וטופס קטן במחשב, תווית 'סיבוב קצר (5)' שחושפת שחסר תוכן.",
+    "needs_live": [
+      "האם הניצוצות בזוג נכון בכלל מורגשים",
+      "האם win3, m3fail ו-fanfare נבדלים ובעוצמה סבירה, והאם fanfare מתנגן פעמיים בסיבוב מושלם",
+      "שיהוי אמיתי בין נגיעה לסימון בטלפון אנדרואיד",
+      "מסך הסיכום מציג '0 נקודות' אחרי 3 מ-5 נכונים: האם המונה רק עוד לא רץ (still:phone/12-end-budget.jpg)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'איזה סממן נזכר בתורה? → לבונה' ו'מה מוסיפים לקטורת? → מלח' באותו לוח: גם מלח כתוב בתורה ('ממולח'), ולבונה גם היא 'מוסיפים' לסממנים. החלוקה לא חד-משמעית.",
+      "rule_or_source": "שמות ל, לד–לה: 'נטף ושחלת וחלבנה סמים ולבנה זכה... ממלח טהור קדש'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק התאמה נקי טכנית אבל בלי אתגר: 5 זוגות טקסט בלי מסיחים, שמילת השאלה פותרת. אין איורים כפי שהאפיון דורש, אין רמות נוספות בקטורת, והמשוב לכל צעד חלש לעומת כללי הדופמין. בטלפון הלוח גולש וחותך שאלה."
+}

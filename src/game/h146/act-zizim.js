@@ -9,6 +9,8 @@
  *  · RIGHT: a tap = a gentle blow; hold 0.35 s and let go = a deep one (the hammer rises while held; hold as long as you like).
  *  · each blow: chips fly, fresh pale stone shows where the boss was cut (PowerWash), the boss shrinks a stage; flat at the face: the gold
  *    line of the blueprint lights along the stone. */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa2 ──
+import { makeCrew } from './slice2.js';   // ── prusa2 ── יואב and a mason at the bosses (?slice1=0: as 146) ── /prusa2 ──
 import { makeZizim, bossesOf } from './m-zizim.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { craneKit, menofCam } from './act-menof.js';
@@ -154,15 +156,22 @@ export const ZIZIM_ACT = {
   make(m, X) {
     const place = m.place, lv = m.lv | 0 || 1, corner = CORNERS.includes(place), kind = corner ? 'corner' : GIANT.includes(place) ? 'giant' : 'stretch';
     const st = X.M.st;
-    let Z = null, B = null, C = null, phase = corner ? 'crane' : 'bosses';
+    let Z = null, B = null, C = null, phase = corner ? 'crane' : 'bosses', W = null, wev = 0;   // (W: the crew, prusa2)
     const dref = { ev: 0 };
     const kohenAt = (i) => { const s = B && bossSpots(place, kind)[i]; if (!s) return; try { const low = s.stone === 0; X.kohen(low); if (low) X.hero.setPos(s.p.x + s.nrm.x * 2.2, s.p.z + s.nrm.z * 2.2, Math.atan2(-s.nrm.x, -s.nrm.z)); } catch (e) { /* */ } };
     const startBosses = (A) => {
       Z = makeZizim({ lv, kind }); A.model = Z; A.ev = 0; phase = 'bosses';
-      B = bossKit(A, Z, bossSpots(place, kind), { kohen: kohenAt,
+      B = bossKit(A, Z, bossSpots(place, kind), { kohen: slice1On() ? null : kohenAt,   /* (prusa2: the mason on the scaffold does it) */
         onBoss: () => { const n = Z.B.filter((q) => q.done).length; A.hint = n === Z.B.length ? '' : Z.B[Z.cur] && Z.B[Z.cur].type === 'high' ? 'זיז גבוה: הרבה לחצוב' : Z.B[Z.cur] && Z.B[Z.cur].type === 'low' ? 'זיז נמוך: מעט לחצוב' : ''; },
         onDone: () => { const r = Z.result(); A.finish(r, { humps: r.humps, cornerStones: C ? C.M.stones : [] }); } });
       B.start();
+      // ── prusa2 ── the crew at the bosses: a mason with the chisel at a high boss (on a plank), the child's kohen at a low one; יואב beside
+      if (slice1On()) try {
+        W = makeCrew(A, X); W.man('yoav', 'banai-chason'); W.man('mason', 'uman-bniya', 'idle', '23-patish-v4'); W.man('m2', 'naar-avoda', 'hammer', '24-makevet-v4');
+        W.plank = new A.T.Mesh(new A.T.BoxGeometry(3.2, 0.25, 1.4), A.mat('#8B6A44')); A.G.add(W.plank);
+        W.say('start', 'הזיזים עזרו להרים את האבן. עכשיו מסתתים אותם: קודם מכות חזקות, בסוף עדינות', 4200);
+      } catch (e) { console.warn('prusa2 zizim crew', e); W = null; }
+      // ── /prusa2 ──
       A.hint = lv === 1 ? 'שמאל: זווית האזמל. ימין: הקשה עדינה, או החזקה למכה עמוקה' : lv === 2 ? 'השלב הדק קפדני: רק מכה עדינה ושטוחה' : 'מהקצה פנימה: ליד הפינה רק מכות עדינות';
     };
     const def = {
@@ -185,13 +194,33 @@ export const ZIZIM_ACT = {
       up(f) { const K = phase === 'crane' ? C : B; if (K) K.up(f); },
       frame(dt, A) {
         if (phase === 'crane' && C) { C.frame(dt); drainDamage(A, C.M, dref); return; }
-        if (B) { B.frame(dt); A.drain(Z, () => A.at()); }
+        if (B) { B.frame(dt); A.drain(Z, () => A.at()); if (W) try { crewFrame(dt, A); } catch (e) { globalThis.__W2E = String(e && e.stack); } }
       },
       draw(g, A) { if (phase === 'crane' && C) C.draw(); else if (B) B.draw(); A.text(`${TITLES.zizim} · ${placeName(place)}`, A.W / 2, 150, { px: 14 }); },
       at() { const s = Z && Z.boss ? bossSpots(place, kind)[Z.cur] : bossSpots(place, kind)[0]; return s ? { x: s.p.x, y: s.p.y, z: s.p.z } : null; },
       dbg() { return { phase, cur: Z ? Z.cur : -1, stage: Z ? Z.stage() : null, adv: Z ? Z.advice() : null, steep: Z ? Z.steep() : null, bdone: Z ? Z.B.filter((q) => q.done).length : 0, ang: Z ? Z.ang : 0, pts: Z ? Z.pts : 0, turning: Z ? Z.turning : 0, untie: B ? B.untie : 0, crane: C && !C.done ? { i: C.M.i, phase: C.M.phase, h: +C.M.h.toFixed(2) } : null }; },
-      dispose() { setLive(null); },
+      dispose() { setLive(null); try { W && W.dispose(); } catch (e) { /* */ } },
     };
+    // ── prusa2 ── where the crew stands at the current boss, and what each blow does to them
+    function crewFrame(dt, A) {
+      const sp = bossSpots(place, kind), i = Z.boss ? Z.cur : Math.max(0, Z.cur - 1), s = sp[Math.min(i, sp.length - 1)]; if (!s) return W.frame(dt);
+      const n = s.nrm, side = { x: -n.z, z: n.x };   /* (the camera's side, so יואב stands in its view) */
+      const gy = (x, z) => A.ground(x, z), at = (k, o, dy) => { const x = s.p.x + n.x * o + side.x * k, z = s.p.z + n.z * o + side.z * k; return { x, y: dy == null ? gy(x, z) : dy, z }; };
+      const deck = s.p.y - 1.45, up = true, dk = deck;   // (A.ground at the wall's face hits the wall itself: the scaffold's deck is taken from the boss)
+      W.put('mason', at(-1.15, 0.75, dk), at(-0.1, 0, s.p.y));   // (beside the boss, not in front of it: the boss and the chisel stay in view)
+      W.plank.visible = up; W.plank.scale.set(3.2, 1, 1); { const c = at(-0.3, 1.3, deck - 0.13); W.plank.position.set(c.x, c.y, c.z); } W.plank.rotation.y = Math.atan2(n.x, n.z);
+      W.put('yoav', at(2.5, 1.5, dk), at(0, 0.8, s.p.y));
+      W.put('m2', at(-4.6, 1.0, dk), at(-4.6, 0, s.p.y));
+      for (; wev < Z.events.length; wev++) {
+        const e = Z.events[wev];
+        if (e.k === 'blow') try { W.men.mason.play('hammer', { restart: true, once: true }); } catch (er) { /* */ }
+        if (e.k === 'blow' && Z.boss && Z.B[Z.cur].stages[Z.B[Z.cur].at] === 'f') W.say('fine', 'עכשיו נשאר מעט. מכה עדינה ושטוחה, אחרת נשבר', 3200);
+        if (e.k === 'boss') { const nd = Z.B.filter((q) => q.done).length; W.cheer(['yoav']); W.say(nd >= Z.B.length ? 'all' : nd === 1 ? 'one' : '', nd >= Z.B.length ? 'כל הזיזים ירדו. הקיר חלק, כאילו נולד ככה' : nd === 1 ? 'זיז אחד ירד. רואה איך הקיר נהיה חלק?' : 'עוד אחד ירד', 2600); }
+        if (e.k === 'turn') W.say('turn', 'עוברים לצד השני של החומה. גם שם יש זיזים', 2600);
+      }
+      W.frame(dt);
+    }
+    // ── /prusa2 ──
     return act3d(m, X, def);
   },
 };

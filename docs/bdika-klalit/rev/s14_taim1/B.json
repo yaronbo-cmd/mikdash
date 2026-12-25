@@ -1,0 +1,187 @@
+{
+  "row": "s14:taim1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true, distRatio=4.42" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true; still:pc/04-right-drag.jpg (אין תפריט)" },
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h109/director.js:173 (כל לחיצה ימנית הופכת למבט, ל-taim אין mouseRight) מול code:src/game/h137/taim.js:14 (ההערה מבטיחה כפתור ימני על הטבעת)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space].reacted=false" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; code:src/game/h137/kit14.js:121 (pointercancel מטופל)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess (לא נבדק שינוי גודל חלון)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "אחרי זום המטרה בפריים ואין קיר שמסתיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רק קיר קרוב, 'המשחק ממתין')" },
+        { "test_he": "הכוהן לא מוסתר והחפץ הפעיל מזוהה", "result": "fail", "evidence": "still:pc/02-ready.jpg, pc/07-play-start.jpg, pc/08-play-mid.jpg (אין כוהן, רק טבעת); measure:profiles.pc.controls.probes[wheel-out].before.centerHit=9.27 מול dist=16" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h137/taim.js:333 (camTo רק כש-inp.free)" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה את מה שנעשה", "result": "fail", "evidence": "still:pc/25-burst-end-2.jpg עד pc/31-burst-end-8.jpg, pc/15-after-end.jpg (משטח ריק מקרוב)" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h137/taim-model.js:10-12 (עיגול r נדחף מהקירות, משקוף נוגע/נשבר)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h137/taim.js:303 (הכוהן על S.y); still:pc/13-end.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:exploit.anyGain=false (spam-taps, drag-outside, cancel, camera-during-action)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg; code:src/game/world/grid.js:2163 (כתובות התאים בספר)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h137/model.js:62 (החומות עולות ל-62 אחרי עבודה 1); אחרי טעינה לא נבדק כי דגל ה-hash מוחק את השמירה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h137/taim.js:347-352 (root עם הקורות החוסמות, השלטים, עמוד האור והטבעות מוסר); code:src/game/h137/acts.js:19-24 (own חוזר)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h137/taim.js:121-123,263 (שמירה בכל צעד וחידוש); measure:edge.cases[reload-mid-play].progressKept=false אבל הדגל מוחק שמירה" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry.rewardAgain='the replay paid 200' (השמירה נמחקה בטעינה, לא מוכיח)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "fail", "evidence": "still:pc/14-play-after.jpg, pc/15-after-end.jpg, phone/11-play-after.jpg, phone/12-after-end.jpg" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0 (תוספת 100 = בונוס כוכבים של הסיום, לא מהקשות)" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag].delta=0, nextTapTaken=true" },
+        { "test_he": "רענון באמצע לא שובר", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry (השמירה נמחקת בדגל, אי אפשר לדעת)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בפתיחה הכוהן מוסתר מאחורי קיר: רואים רק טבעת כחולה שמרחפת",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/07-play-start.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-start.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].before.centerHit=9.27, dist=16 (משהו חוסם באמצע הדרך)" },
+        { "type": "code", "ref": "src/game/h137/look.js:44 (הטבעת depthTest:false, לכן נראית דרך הקיר)" },
+        { "type": "code", "ref": "src/game/h137/taim.js:27-30,154-161 (מצלמה קבועה מצפון-מזרח במרחק 16 בלי בדיקת חסימה)" }
+      ],
+      "child_impact_he": "ההוראה אומרת לגרור מהאגן של הכוהן, אבל הכוהן לא נראה. הילד גורר טבעת על רקע קיר כהה ולא מבין מי זז ולאן. רק אחרי שהכוהן נכנס לתא הראשון הוא מופיע.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בצילום של המעבר (pp, ההיכל) להוריד או לחתוך את הקיר שבצד המצלמה, או לבחור זווית שלא עוברת דרך הכותל המזרחי; בדיקת חסימה בין המצלמה לכוהן.",
+      "retest_he": "צילום מוכן ופתיחת משחק במחשב ובטלפון: הכוהן שלם בפריים, centerHit שווה למרחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף העבודה המסך ריק: המצלמה תקועה מול משטח חלק",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/24-burst-end-1.jpg (עוד רואים את המבוך)" },
+        { "type": "still", "ref": "pc/25-burst-end-2.jpg עד pc/31-burst-end-8.jpg" },
+        { "type": "still", "ref": "pc/15-after-end.jpg" },
+        { "type": "still", "ref": "phone/12-after-end.jpg" },
+        { "type": "code", "ref": "src/game/h137/taim.js:295-296 (צילום הסיום בגובה 64)" },
+        { "type": "code", "ref": "src/game/h137/taim.js:352 (המבוך כולו מוסר ב-end)" },
+        { "type": "code", "ref": "src/game/h137/model.js:62 + world.js:44 (האגף חוזר כגוש והחומות עולות ל-62)" }
+      ],
+      "child_impact_he": "רגע השיא (קרן אור דרך כל הפתחים) לא נראה. מיד אחרי הסיום הילד רואה משטח אפור מטושטש, בלי המבנה ובלי הכוהן, ולא יודע מה השיג ואיפה הוא בעולם.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להחזיק את המבוך המואר עד שהסרט נגמר, ולסיים במשיכה לאחור מגובה רב מספיק כדי לראות את החומות העולות ואת ההיכל.",
+      "retest_he": "רצף הסיום במחשב ובטלפון: בכל פריים רואים את המבוך המואר ואז את ההיכל מרחוק, אף פעם לא משטח ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום בגלגלת עוצר על קיר: לא רואים עולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.u=0.6, away=true" },
+        { "type": "code", "ref": "src/game/h109/director.js:390 (גלגלת → LOOK.u)" }
+      ],
+      "child_impact_he": "ילד שמגלגל כדי לראות איפה הוא מקבל קיר עם קרשים מקרוב והודעה 'המשחק ממתין'. צריך עוד כמה חריצים כדי להגיע למבט על. נוגד את כלל 66 (אף פעם לא קיר בלבד).",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "בתנועת LOOK להרחיק את המצלמה מעל המכשולים (או לקפוץ ישר למבט על בחריץ השני) ולבדוק שהקו אל הכוהן פנוי.",
+      "retest_he": "1, 3 ו-5 חריצי גלגלת: בכל אחד רואים את ההר או את ההיכל ואת הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: חיצים ו-WASD לא מזיזים את הכוהן במבוך",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows].reacted=false, [wasd].reacted=false, [space].reacted=false" },
+        { "type": "code", "ref": "src/game/h137/taim.js:184-218 (קלט רק מאצבעות)" }
+      ],
+      "child_impact_he": "זה משחק הליכה במבוך. ילד בן 13 במחשב מנסה מיד WASD או חיצים ושום דבר לא קורה; נשאר רק לגרור מהאגן עם העכבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h113/acts.js:17",
+      "fix_he": "במחשב: W/S או חיצים קדימה ואחורה (fwd), A/D לסיבוב (turn), ובאותם חוקי ציון ושבירת פינה.",
+      "retest_he": "בדיקת המקלדת של הרובוט: reacted=true לחיצים ול-WASD, צעד שלם במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור הימני על הטבעת לא עובד בעכבר: אי אפשר ללכת ולהסתובב יחד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:14 (ההערה: כפתור ימני על הטבעת = יד העזר)" },
+        { "type": "code", "ref": "src/game/h109/director.js:173 (בלי act.mouseRight כל לחיצה ימנית = מבט)" },
+        { "type": "code", "ref": "src/game/h109/director.js:461-467 (הלחיצה הימנית נבלעת ולא מגיעה לפעולה)" },
+        { "type": "code", "ref": "src/game/h137/taim-model.js:6 (מרמה 2 הטבעת היא הדרך היחידה להסתובב)" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 צריך להסתובב רק בטבעת. בעכבר אפשר רק לעצור, ללחוץ שמאלי על הטבעת, לשחרר, ואז שוב לגרור מהאגן. ההליכה נקטעת והפניות מסורבלות. לחיצה ימנית על הטבעת מזיזה את המצלמה במקום לסובב את הכוהן.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:173",
+      "fix_he": "להוסיף ל-taim פונקציית mouseRight שמחזירה true כשהלחיצה על הטבעת, או לתת לגלגלת/למקשים לסובב בזמן גרירה.",
+      "retest_he": "רמה 2 במחשב: גרירה שמאלית על האגן ובמקביל לחיצה ימנית על הטבעת, והכוהן הולך בקשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך מקום ארוך הכוהן נעצר בקצה המסך עד ששחררו את העכבר",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:213-214 (fwd=0 בקצה המסך)" },
+        { "type": "code", "ref": "src/game/h137/taim.js:333 (המצלמה מתעדכנת רק כשאין אצבע)" }
+      ],
+      "child_impact_he": "במעבר, בהיכל ובגגות הכוהן נעצר באמצע ההליכה, וצריך לעזוב את העכבר ולתפוס שוב. זה מרגיש כמו תקלה ולא כמו קיר.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לגלול את המצלמה ברכות כשהכוהן מתקרב לקצה, בלי לחכות לשחרור (המצלמה זזה לאט ולא מתחת לאצבע עצמה).",
+      "retest_he": "גרירה רציפה לאורך המעבר: הכוהן לא נעצר לפני היעד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: פי 4 מתקציב המשולשים במחשב ופי 2 בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: calls 333-389, triangles 1,873,956-2,270,828, geometries 241→897" },
+        { "type": "measure", "ref": "profiles.phone.load: calls 188-215, triangles 938,554-1,157,774, pixelRatio ירד 2→1.5 בסוף" },
+        { "type": "code", "ref": "src/game/h137/taim.js:36-63 (המבוך מרוסטר ל-0.25 אמה ונבנה מקופסה נפרדת לכל גוש, בלי instancing)" }
+      ],
+      "child_impact_he": "בטלפון ילדים חלש ייתכן שהמבוך יגמגם. לא הוכח: דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "למזג את הגושים של כל קומה לגאומטריה אחת (או InstancedMesh), ולבדוק את רוב המשולשים שמגיעים מהעולם עצמו.",
+      "retest_he": "renderer.info בטלפון: פחות מ-300 קריאות ופחות מ-500 אלף משולשים, ומדידת FPS במכשיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה חזקה מבחינה הנדסית: התנגשות אמיתית בקירות, ציון לפי נגיעה או שבירת פינה, אין דרך לקבל ניקוד בלי ללכת (ניסיונות הניצול נכשלו), והזום וחזרה לעבודה לא מאבדים מצב.",
+    "worst": "המצלמה: בפתיחה הכוהן לא נראה (קיר), בזום רואים קיר, ובסוף מקבלים מסך ריק במקום הבניין המואר.",
+    "prototype": "קירות המבוך מרוסטרים לקוביות של רבע אמה ומטילים צללים מדורגים (pc/31-burst-end-8.jpg), ובמחשב אין מקלדת והכפתור הימני המובטח לא מחובר.",
+    "needs_live": [
+      "תחושת ההליכה והמשקל של הכוהן בגרירה",
+      "האם ההיעצרות בקצה המסך מתסכלת",
+      "FPS וחימום בטלפון אמיתי עם המבוך",
+      "יציאה באמצע ושמירה אמיתית (בלי דגל hash שמוחק שמירה)",
+      "כניסה חוזרת: האם יש תגמול כפול או רמה עולה",
+      "שחרור הכפתור מחוץ לחלון הדפדפן בזמן גרירה",
+      "האם הכוהן לא נראה בפתיחה גם במחשב עם כרטיס מסך (אולי גם טעינת הדמות)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חוקי המבוך יציבים ואי אפשר לרמות אותם, אבל המצלמה שוברת את החוויה: בפתיחה הכוהן מוסתר מאחורי קיר, הזום מראה קיר, ובסוף המסך ריק במקום המבנה המואר. במחשב אין מקלדת, והכפתור הימני על הטבעת לא עובד, כך שברמות 2–3 ההליכה מסורבלת. לא מאושר."
+}

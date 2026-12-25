@@ -1,0 +1,549 @@
+{
+ "row": "b163:b163=chelki1",
+ "reviewer": "A",
+ "itemType": "skill",
+ "scores": {
+  "4": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:220 (כפתורי שאלה בצד), still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:196 (דף 46 גובה), measure:profiles.phone.hud.smallTargets=12; עיגולים 60 וכפתורים 52 עוברים"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "na",
+     "evidence": "code:act-yachad.js:200-210 (משחק הקשות, אין גרירה)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "unknown",
+     "evidence": "guess: claim בנגיעה הראשונה פוסל כהן מיד (act-yachad.js:207); צביטה על שכבת המשחקון לא מגיעה למצלמה (shared.md §2). הבדיקות רק במצב הליכה"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:act-yachad.js:218 (הדף נסגר כשעוזבים)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:196,201 (יש להחזיק את הדף בפינה ימין-למעלה ובו בזמן להקיש במרכז)"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (שליש עליון תפוס בשבבים ותוויות)"
+    }
+   ]
+  },
+  "7": {
+   "score": 3,
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:213 (9 מילים)"
+    },
+    {
+     "test_he": "יד-רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:214-222 (אין A.hand בשלב הרמזים)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:214-222 (אין הדגמה)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg (אותה שורה כל הזמן, לא אומרת מה עושים עם רמז)"
+    },
+    {
+     "test_he": "אין חומת טקסט",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg"
+    }
+   ]
+  },
+  "9": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:207 (רק חבטה, רטט וטקסט צף; העיגול לא משתנה)"
+    },
+    {
+     "test_he": "ברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:207 (ההודעה חושפת את התשובה); פסילה לא מוצדקת לא מסומנת m-yachad.js:235"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:m-yachad.js:234 (הכהן חוזר, ממשיכים)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:m-common.js:5 (מינימום 10), אין טיימר ב-makeChelki"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "code:m-yachad.js:236 (סיום כשנשאר אחד)"
+    },
+    {
+     "test_he": "רגע הכישלון צולם",
+     "result": "unknown",
+     "evidence": "measure:profiles.phone.play.timedOut=true, events=[]"
+    }
+   ]
+  },
+  "13": {
+   "score": 3,
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom gm-db font 10.5; קנבס 13 עובר"
+    },
+    {
+     "test_he": "מידע חיוני 16px ומעלה",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:219 (רמזים px 13), :223 (מספרים px 13)"
+    },
+    {
+     "test_he": "טקסט לא חתוך או מכוסה",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (המספר 2 מתחת לעיגול 3)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "fail",
+     "evidence": "code:m-yachad.js:189 (🔵🟢🟠)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "unknown",
+     "evidence": "still:pc/10-end-budget.jpg (וינייטה זהובה) — דורש בדיקה חיה"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "guess: חידת היגיון מכבדת את בן 13; בן 8 לא יבין את הכלל בלי הדגמה"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש",
+     "result": "fail",
+     "evidence": "code:act-yachad.js:184-186, m-yachad.js:190-193 (הקטיר, סימן, עוזר ההר, 🪣)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה",
+     "result": "pass",
+     "evidence": "code:act-yachad.js:194-226"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "אין הדגמה ואין יד-רמז; שורת ההוראה 9 מילים ולא מסבירה את ההיגיון",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:213"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:214-222"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 רואה שישה עיגולים עם אימוג'י ושלושה כפתורים, ושורה 'החזיקו 📜 · שאלו את העוזר · הקישו על מי שכבר הקטיר'. אף אחד לא מראה לו שמקישים על מי שהרמז פוסל, ושהאחרון שנשאר הוא החדש. הוא לא יודע מה זה 'הקטיר' ומי זה 'העוזר'.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:149",
+   "fix_he": "שורה של עד 5 מילים ('מצאו את מי שעוד לא הקטיר'), ויד-רמז שמדגימה צעד אחד: לוחצת על הדף, מראה רמז '🔵 כבר הקטיר', ומעבירה קו על עיגול כחול. היד נעלמת אחרי ההצלחה הראשונה.",
+   "retest_he": "ילד שלא קרא הוראות מגיע לפסילה נכונה ראשונה עד הניסיון השלישי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אפשר לנצח בלי לקרוא אף רמז: כל הקשה על כהן שאינו התשובה מתקבלת",
+   "dim": 10,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:232-238"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-common.js:5"
+    }
+   ],
+   "child_impact_he": "ילד שמקיש על כל העיגולים לפי הסדר מנצח עם טעות אחת לכל היותר, ומקבל 60 מתוך 80 (ואם המזל עובד, 80 ו'מושלם'). הוא לומד שלא צריך לחשוב.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "פסילה מותרת רק לכהן שרמז ידוע כבר פוסל. הקשה על כהן שאין עליו רמז: הוא רועד וחוזר, והדף מהבהב ('עוד אין לכם רמז עליו'). ניקוד לפי פסילות מוצדקות.",
+   "retest_he": "הקשה על כל העיגולים בלי לשאול: אי אפשר לסיים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכהנים שמקישים עליהם הם עיגולים שטוחים עם אימוג'י על רקע כהה, לא דמויות בעולם",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:223"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "הילד לא רואה את לשכת הגזית ולא כהנים. הוא רואה לוח משחק דו-ממדי על טפט כהה. עיגול הכהנים התלת-ממדי שנבנה בקוד (build) לא נראה בצילום.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js:50",
+   "fix_he": "להקיש על הכהנים עצמם בעולם (מצלמה מעל המעגל, הכהנים מוארים), והסימן והעבודה כתג קטן מעל הראש.",
+   "retest_he": "צילום טלפון באמצע המשחקון: רואים כהנים בתלת-ממד במעגל, ונוגעים בהם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הטעות מגלה את התשובה ולא מלמדת",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:206"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:234"
+    }
+   ],
+   "child_impact_he": "כשהילד מקיש בטעות על החדש, הוא שומע חבטה ורואה 'הוא חוזר למעגל: עוד לא הקטיר מעולם'. זו התשובה עצמה. מעכשיו הוא רק פוסל את כל השאר. פסילה שגויה בהיגיון (בלי רמז) לא מסומנת בכלל.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "בטעות: להראות בעולם איזה רמז חסר ('על מקום 4 עוד אין רמז, שאלו את העוזר'), בלי לחשוף שהוא החדש.",
+   "retest_he": "טעות מכוונת: ההודעה לא חושפת את התשובה והילד מבין מה לבדוק.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הסימן של הכהן הוא רק צבע (עיגול כחול/ירוק/כתום)",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:189"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ילד עם עיוורון צבעים (כ-8% מהבנים) לא מבדיל בין ירוק לכתום, ואז רמז 'הסימן הירוק כבר הקטיר' לא שמיש בשבילו.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להוסיף צורה לכל סימן (עיגול, משולש, ריבוע) או אות.",
+   "retest_he": "צילום בסינון עיוורון צבעים: שלושת הסימנים נבדלים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מספרי המקום מוסתרים מתחת לעיגולים בטלפון",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:196"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:223"
+    }
+   ],
+   "child_impact_he": "ב-800×360 המעגל נלחץ לגובה 70 פיקסל: המספר '2' מכוסה כמעט לגמרי בעיגול 3, וה-'6' נוגע בעיגול 5. הרמז 'מקום 2 כבר הקטיר' מפנה למספר שהילד לא רואה. במחשב זה לא קורה.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "בטלפון להקטין רוחב ולהגדיל גובה למעגל, או לשים את המספר בתוך העיגול.",
+   "retest_he": "צילום טלפון 800×360 וגם 640×360: כל ששת המספרים קריאים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טקסט הרמזים 13 פיקסל, וזה המידע החיוני של המשחקון",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:219"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:146"
+    }
+   ],
+   "child_impact_he": "הרמזים, המספרים ותוויות הכפתורים קטנים מ-16 בטלפון. ילד צריך להחזיק את הדף ולקרוא שורות קטנות בפינה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:146",
+   "fix_he": "רמזים ומספרים ב-16 ומעלה; דף רחב יותר.",
+   "retest_he": "מדידת גופן על קנבס המשחקון בטלפון: מידע חיוני 16 ומעלה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הרמזים נראים רק כשמחזיקים את הדף, ובעכבר אי אפשר להחזיק ולהקיש יחד",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:201"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:218-219"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106"
+    }
+   ],
+   "child_impact_he": "בטלפון אגודל ימין תקוע על הדף בפינה העליונה ואגודל שמאל מקיש על המעגל. במחשב העכבר הוא 'אצבע' אחת: צריך לקרוא, לזכור, לעזוב ולהקיש. ילד בן 9 שוכח אחרי רמז שני.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:106",
+   "fix_he": "כל רמז שנקרא נשאר פתוח על הדף (או מסמן את הכהנים שהוא פוסל בעמעום קל ברמה 1).",
+   "retest_he": "במחשב: משחק שלם בלי לזכור בעל-פה; בטלפון: אגודל אחד מספיק.",
+   "needs_live": true
+  },
+  {
+   "title_he": "מונחים וסמלים בלי המחשה: הקטיר, סימן, עוזר ההר, 🪣🔥🏺🕎",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:190-193"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:184-186"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הילד לא יודע מה זה קטורת או 'הקטיר', למה 'חדשים' באים לקטורת, ושדלי = דישון. 'עוזר ההר' לא נראה על המסך. זה נראה לו כמו חידת היגיון מופשטת.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "פתיח של 3 שניות: כהן מקטיר עם עשן, 'מי שעוד לא הקטיר זוכה'. מקרא קטן לסמלים, והעוזר מופיע כדמות שעונה.",
+   "retest_he": "ילד שואל 'מה זה הקטיר?' — בבדיקה חיה התשובה כבר על המסך.",
+   "needs_live": true
+  },
+  {
+   "title_he": "נוגעים בכפתורי צד ובלוח שטוח, לא בעולם",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:190"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:220"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "שלושה כפתורי שאלה בעמודה בצד שמאל ודף בפינה ימין. נוגד את כלל בעל המשחק 20 ('נוגעים בעולם עצמו, אין כפתורים בצד').",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לשאול את העוזר בנגיעה בדמות שלו (בועה עם שלוש שאלות), והדף בידו של הכוהן.",
+   "retest_he": "צילום: אין כפתורים קבועים בצד המסך בזמן המשחקון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ה-HUD העליון בטלפון צפוף וקטן, ונשאר גם בזמן המשחקון",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallTargets: 12 (gm-chip height 34)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls gm-db font 10.5, צוותים overlap מסך הבית gap 0"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "שתי שורות של שבבים, תווית 'עד כאן בנוי המשחק' ושורת ההוראה תופסות שליש עליון של המסך מעל החידה. נגיעה ב'צוותים' יכולה לפתוח את מסך הבית.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js",
+   "fix_he": "בזמן משחקון להשאיר רק ניקוד ורצף; להסתיר את תווית 'השלב הבא' ואת סרגל הכפתורים.",
+   "retest_he": "מדידת HUD בטלפון בזמן משחקון: אין יעד מתחת ל-48 ואין חפיפה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "קנס סמוי על שאלות 'לשווא'",
+   "dim": 9,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:224-227"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:236"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/plan163.js:21"
+    }
+   ],
+   "child_impact_he": "ילד שמנסה את שלושת הכפתורים כדי להבין מה הם עושים מאבד חצי מבונוס השאלות, ואף אחד לא אמר לו.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לא לקנוס ברמה 1, או להראות על הכפתור כמה שאלות טובות נשארו.",
+   "retest_he": "שאלה ריקה ברמה 1 לא מורידה ניקוד, או שהקנס מוצג.",
+   "needs_live": false
+  },
+  {
+   "title_he": "תשובת העוזר מופיעה על כהן מספר 1 ונעלמת אחרי 1.4 שניות",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:151"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:205"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-hit.jpg"
+    }
+   ],
+   "child_impact_he": "הטקסט צף בגובה 164, בדיוק מעל העיגול העליון, ונעלם מהר. ילד שקורא לאט מפספס (הוא נשמר בדף, אבל הוא לא יודע את זה).",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:151",
+   "fix_he": "בועה ליד העוזר שנשארת עד הנגיעה הבאה, והרמז 'עף' לדף.",
+   "retest_he": "רצף פריימים אחרי שאלה: הטקסט לא מכסה עיגול וקריא לפחות 3 שניות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "10 השניות הראשונות: עולם כהה וצריך ללכת, בלי לדעת מה מחכה",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.ready.signal=timeout, ms=84512"
+    }
+   ],
+   "child_impact_he": "הילד נוחת במבט כהה, רואה שתי חתיכות פאזל ושורה 'לשכת הגזית · חדשים לקטורת, בשניים'. אין רמז מה יעשה שם ולמה.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "בשורת ההליכה לכתוב פועל ('לכו למעגל ומצאו את החדש') וחץ אל הטבעת.",
+   "retest_he": "צילום פתיחה בטלפון: ברור לאן הולכים ומה עושים שם.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון של מידע חלקי ושאלות לשותף הוא חידה אמיתית, והעיגולים והכפתורים בגודל טוב לאצבע (60 ו-52 פיקסל).",
+  "worst": "אין הדגמה לכלל, ואפשר לנצח בהקשות עיוורות; והטעות היחידה שנספרת חושפת את התשובה.",
+  "prototype": "לוח דו-ממדי של עיגולים עם אימוג'י על טפט כהה, כפתורי צד ודף שצריך להחזיק — לא לשכת הגזית ולא כהנים.",
+  "needs_live": [
+   "האם ילד בן 9 מבין את כלל הפסילה בלי עזרה",
+   "נוחות החזקת הדף באגודל אחד והקשה באחר",
+   "הבהוב הווינייטה הזהובה",
+   "רמות 2 ו-3 לא צולמו",
+   "רגע הטעות לא צולם",
+   "מצב 'חבר' עם שני ילדים על טלפון אחד"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "המשחקון קובע שיש בדיוק חדש אחד ושאין פייס כשנשאר אחד; במשנה החדשים (ברבים) מפיסים ביניהם.",
+   "rule_or_source": "תמיד ה, ב: \"חדשים לקטורת באו והפיסו\"; כלל 37 בklalim-he.md",
+   "verified": false
+  },
+  {
+   "claim_he": "הרמז 'מי שעבד היום בדישון כבר הקטיר' יוצר קשר בין עבודת היום לקטורת שלא מופיע במקור; צריך סימון 'המחשה'.",
+   "rule_or_source": "klalim-he.md כלל 37: מה שאין לו מקור מסומן 'המחשה'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "חידה טובה במהותה, אבל ילד בן 9 בטלפון לא יקבל הדגמה, יראה מספרים מכוסים וסימנים שהם רק צבע, ויכול לנצח בהקשות עיוורות. הכהנים הם עיגולים שטוחים על רקע כהה ולא דמויות בעולם. לא מאושר."
+}

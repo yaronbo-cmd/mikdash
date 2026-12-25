@@ -12,6 +12,7 @@
  * A fit stone flips in the air into the basket with a deep stone sound; a flawed one splits at its mark as it lands on the heap.
  *   NAIL_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, cur, edgeOf, glide, stop, rotate, canSort, sort, done, result, NK } from './nail-model.js';
@@ -21,6 +22,8 @@ import { box, pitXYZ, goPit, backFromPit } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { OR } from '../olam/tnu-or.js'; import { earthPatch, wickerBasket } from '../olam/tnu-props.js'; import { lump } from '../olam/tnu-even.js';   // ── tzevet-10 ──
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, S8 = BOOK.s08;
 export const NA1 = Object.freeze({ FOV: 22, W: 1.4, H: 0.8, D: 0.9, NEAR: 46, STILL: 0.22, STILLPX: 5, SORT: 50, FLY: 0.8 });
@@ -52,6 +55,10 @@ export const NAIL_ACT = {
     // the stone
     const stone = new T.Group(); stone.position.set(base[0], base[1] + 0.25, base[2]); stone.rotation.y = yaw; root.add(stone);
     const body = box(X, Mt.y10field, -NA1.W / 2, 0, -NA1.D / 2, NA1.W / 2, NA1.H, NA1.D / 2, stone);
+    if (OR) {   // ── tzevet-10 ── a field stone as it was found: flat above, where the nail passes, uneven below; and real soil under the work
+      const g7 = new T.BoxGeometry(NA1.W, NA1.H, NA1.D, 16, 6, 12), Q = g7.attributes.position; for (let i = 0; i < Q.count; i++) { const x = Q.getX(i), y = Q.getY(i) / NA1.H + 0.5, z = Q.getZ(i), k = Math.max(0, 0.8 - y) * (1 - 0.0 * y), n7 = 0.10 * Math.sin(x * 7 + z * 3) + 0.08 * Math.sin(z * 9 - x * 4 + y * 5); Q.setXYZ(i, x * (1 + k * (n7 - 0.1)), Q.getY(i), z * (1 + k * (n7 - 0.12))); } g7.computeVertexNormals(); body.geometry = g7;
+      root.add(earthPatch(T, base[0], base[2], 11, () => base[1]));
+    }
     const marks = new T.Group(); stone.add(marks);
     const glint = box(X, Mt.y10glow, -0.07, -0.012, -0.012, 0.07, 0.012, 0.012, stone); glint.visible = false;
     const litBar = box(X, Mt.y10glow.clone(), -NA1.W / 2, NA1.H - 0.012, NA1.D / 2 - 0.012, NA1.W / 2, NA1.H + 0.012, NA1.D / 2 + 0.012, stone); litBar.visible = false;
@@ -63,13 +70,15 @@ export const NAIL_ACT = {
     // (seen from above: its floor and a thick rim, so the basket reads as a basket and not a thin arc)
     { const fl = new T.Mesh(new T.CircleGeometry(0.55, 14), Mt.y10woodD); fl.rotation.x = -Math.PI / 2; fl.position.set(bk[0], bk[1] + 0.02, bk[2]); root.add(fl);
       const rim = new T.Mesh(new T.TorusGeometry(0.75, 0.06, 6, 18), Mt.y10woodD); rim.rotation.x = Math.PI / 2; rim.position.set(bk[0], bk[1] + 0.6, bk[2]); root.add(rim); }
+    if (OR) { root.remove(...root.children.slice(root.children.indexOf(basket))); const w = wickerBasket(T, 0.75, 0.6); w.position.set(bk[0], bk[1] + 0.02, bk[2]); root.add(w); }
+    const field = (g, x0, y0, z0, x1, y1, z1, sd) => { const o = new T.Mesh(lump(0.5, 2, 1, sd), Mt.y10field); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); o.scale.set((x1 - x0) * 1.12, (y1 - y0) * 1.15, (z1 - z0) * 1.12); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
     const inB = new T.Group(); root.add(inB); const inH = new T.Group(); root.add(inH);
     const heapN = () => inH.children.length, bN = () => inB.children.length;
-    function pileUp(g, at, n, mat) { const i = n, a = i * 2.3, r = 0.15 + (i % 4) * 0.12; box(X, mat, at[0] + Math.cos(a) * r - 0.22, at[1] + 0.05 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r - 0.16, at[0] + Math.cos(a) * r + 0.22, at[1] + 0.25 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r + 0.16, g); }
+    function pileUp(g, at, n, mat) { const i = n, a = i * 2.3, r = 0.15 + (i % 4) * 0.12; (OR ? (...q) => field(q[8], ...q.slice(2, 8), i % 7).rotateY(i * 1.3) : box)(X, mat, at[0] + Math.cos(a) * r - 0.22, at[1] + 0.05 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r - 0.16, at[0] + Math.cos(a) * r + 0.22, at[1] + 0.25 + Math.floor(i / 5) * 0.2, at[2] + Math.sin(a) * r + 0.16, g); }
     for (let i = 0; i < S.basket; i++) pileUp(inB, bk, i, Mt.y10field); for (let i = 0; i < S.heap; i++) pileUp(inH, hp, i, Mt.y10field);
     // the row of stones still waiting
     const row = new T.Group(); root.add(row);
-    function drawRow() { while (row.children.length) row.remove(row.children[0]); const left = S.stones.length - S.i - 1; for (let i = 0; i < left; i++) { const q = P(sL[0] - rt[0] * (3.6 + i * 0.95) - dx * 1.2, 0, sL[1] - rt[1] * (3.6 + i * 0.95) - dz * 1.2); box(X, Mt.y10field, q[0] - 0.4, q[1], q[2] - 0.32, q[0] + 0.4, q[1] + 0.55, q[2] + 0.32, row).rotation.y = i * 0.7; } }
+    function drawRow() { while (row.children.length) row.remove(row.children[0]); const left = S.stones.length - S.i - 1; for (let i = 0; i < left; i++) { const q = P(sL[0] - rt[0] * (3.6 + i * 0.95) - dx * 1.2, 0, sL[1] - rt[1] * (3.6 + i * 0.95) - dz * 1.2); (OR ? (...k) => field(k[8], ...k.slice(2, 8), i % 7) : box)(X, Mt.y10field, q[0] - 0.4, q[1], q[2] - 0.32, q[0] + 0.4, q[1] + 0.55, q[2] + 0.32, row).rotation.y = i * 0.7; } }
     // ── the edge's marks: the flaw's notch, the mud, the moss (each edge in front, local +z, its top)
     const Ex = (u) => -NA1.W / 2 + u * NA1.W;
     function drawMarks() {
@@ -86,17 +95,24 @@ export const NAIL_ACT = {
     const Bt = createBeat(X), gang = createGang(X);
     function castMen() {
       gang.clear(); const k = P(st[0], 0, st[1]);
-      const w = gang.add(k[0], k[2], { role: 'kneel', variant: 'kohen', fx: base[0], fz: base[2] }); if (w && w.a) w.a.fixedY = k[1];
+      if (HERO_K < 1 && X.hands) {   // ── bamai-2 ── (the checker is the player's own kohen, over the stone, his two hands on its sides; he was never seen here)
+        const R = new T.Vector3(), L = new T.Vector3(), feet = { x: 0, z: 0, yaw: Math.atan2(dx, dz) }, q = { R, L, feet, axis: { x: 0, y: 1, z: 0 } }; feet.x = base[0] - dx * 1.05; feet.z = base[2] - dz * 1.05; let up = null;
+        try { X.kohen(true); X.stages.hero.place({ x: feet.x, z: feet.z, face: [base[0], base[2]] }); } catch (e) { /* */ }
+        X.hands(() => {
+          if (up == null) { try { X.stages.hero.lift(0); up = Math.max(0, k[1] - X.stages.hero.position.y); X.stages.hero.lift(up); } catch (e) { up = 0; } }
+          if (A.fly || !stone.visible) return null; stone.updateWorldMatrix(true, false); stone.localToWorld(R.set(NA1.W / 2 + 0.03, 0.45, 0.12)); stone.localToWorld(L.set(-NA1.W / 2 - 0.03, 0.45, 0.12)); if ((R.x - L.x) * -dz + (R.z - L.z) * dx < 0) { const t = R.clone(); R.copy(L); L.copy(t); } return q;
+        });
+      } else { const w = gang.add(k[0], k[2], { role: 'kneel', variant: 'kohen', fx: base[0], fz: base[2] }); if (w && w.a) w.a.fixedY = k[1]; }
       // (beside the row, left of the stone, raising the next on ropes: out of the narrow lens's line)
       for (const [o, f] of [[4.6, 1], [5.8, 1]]) { const q = P(sL[0] - rt[0] * o + dx * 0.6, 0, sL[1] - rt[1] * o + dz * 0.6); const h = gang.add(q[0], q[2], { role: 'pull', item: 'rope', crew: 2, fx: P(hole[0], 0, hole[1])[0], fz: P(hole[0], 0, hole[1])[2] }); if (h && h.a) h.a.fixedY = q[1]; void f; }
     }
     // ── the camera: low over his shoulder, the stone a third of the screen
-    const cam0 = X.camera, fov0 = cam0.fov;
+    const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 28 : NA1.FOV;   // ── bamai-2 ──
     // (the camera's floor is 7 over the valley everywhere off the Mount — the director's camFloor: so the eye stands high over his shoulder and the
     //  lens is narrow, the stone a third of the screen as the spec's low shot would give it)
-    const eye = () => { const k = P(st[0] - dx * 2.6 + rt[0] * 0.8, 0, st[1] - dz * 2.6 + rt[1] * 0.8); return [k[0], base[1] + 10.5, k[2]]; };
-    const aim = () => [base[0] - dx * 0.5, base[1] - 0.2, base[2] - dz * 0.5];   // (the stone in the frame's middle, not its lower third)
-    const home = (d = 0) => { lens(X, NA1.FOV); X.shot(eye(), aim(), d); };
+    const eye = () => { if (HERO_K < 1) { const q = P(st[0] - dx * 3.8 + rt[0] * 2.1, 0, st[1] - dz * 3.8 + rt[1] * 2.1); return [q[0], base[1] + 8.8, q[2]]; } const k = P(st[0] - dx * 2.6 + rt[0] * 0.8, 0, st[1] - dz * 2.6 + rt[1] * 0.8); return [k[0], base[1] + 10.5, k[2]]; };
+    const aim = () => HERO_K < 1 ? [base[0] - dx * 0.9, base[1] + 0.5, base[2] - dz * 0.9] : [base[0] - dx * 0.5, base[1] - 0.2, base[2] - dz * 0.5];   // (the stone in the frame's middle, not its lower third)
+    const home = (d = 0) => { lens(X, FOV9); X.shot(eye(), aim(), d); };
     // the edge on the screen: its two ends (world), u of a screen point
     const wEdge = (u) => { const v = new T.Vector3(Ex(u), NA1.H, NA1.D / 2); stone.localToWorld(v); return v; };
     const sEdge = (u) => { const w = wEdge(u); const r = X.scr(w.x, w.y, w.z); return { x: r.x, y: r.y }; };
@@ -194,7 +210,7 @@ export const NAIL_ACT = {
     function draw(dt) {
       // the stillness of the left thumb on the edge: the mark
       if (A.f && A.f.edge) { A.stillT += dt; if (A.stillT >= NA1.STILL && A.t - A.f.t > 0.15) doStop(); }
-      const G = A.glint; if (G) { G.t -= dt; const w = Ex(G.u); glint.visible = G.k !== 'off' && G.t > 0 && A.brk <= 0 && !A.fly; glint.position.set(w, NA1.H, NA1.D / 2); glint.scale.set(G.k === 'smear' ? 5 : 1, 1, 1); glint.material.opacity = G.k === 'smear' ? 0.35 : 0.95; if (G.t <= 0) A.glint = null; } else glint.visible = false;
+      const G = A.glint; if (G) { G.t -= dt; const w = Ex(G.u); glint.visible = G.k !== 'off' && G.t > 0 && A.brk <= 0 && !A.fly; glint.position.set(w, NA1.H, NA1.D / 2); if (KELIM) glint.scale.set(G.k === 'smear' ? 0.7 : 0.14, 0.024, 0.024); else glint.scale.set(G.k === 'smear' ? 5 : 1, 1, 1); glint.material.opacity = G.k === 'smear' ? 0.35 : 0.95; if (G.t <= 0) A.glint = null; } else glint.visible = false;
       if (A.brk > 0) A.brk -= dt;
       if (A.autoRot > 0) { A.autoRot -= dt; if (A.autoRot <= 0 && !A.f && !A.spin) { const s = cur(S); if (s && s.ck.some((c) => !c)) { while (s.ck[s.e]) rotate(S); spin(); } } }
       if (A.lit > 0) { A.lit -= dt; litBar.visible = true; litBar.material.opacity = 0.35 + A.lit; }
@@ -216,7 +232,7 @@ export const NAIL_ACT = {
       close: true, kohenWorks: true,
       begin() {
         goPit(X);
-        try { X.kohen(false); } catch (e) { /* (the kohen kneels at the stone as one of the figures, his hand the thumb) */ }
+        if (!(HERO_K < 1 && X.hands)) try { X.kohen(false); } catch (e) { /* (the kohen kneels at the stone as one of the figures, his hand the thumb) */ }
         castMen(); drawMarks(); drawRow(); FG.attach(); home(0.01); X.line('', 0);
         X.wait(0.9).then(() => { if (!A.ended) hintGlide(); });
         ev(resumed ? 'resume' : 'begin'); keep();
@@ -231,8 +247,8 @@ export const NAIL_ACT = {
       // (the right thumb on the stone turns it; elsewhere it is the director's look)
       wants(p) { if (!p) return true; if (p.x < innerWidth * 0.6) return true; return onStone(p.x, p.y); },
       holds() { return !!A.f || !!A.r; },
-      lensFov: NA1.FOV,
-      end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); backFromPit(X); },
+      lensFov: FOV9,
+      end() { A.ended = true; if (HERO_K < 1) try { X.hands(null); X.stages.hero.lift(0); } catch (e) { /* */ } FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); backFromPit(X); },
       at() { return V3(X, base[0], base[1] + 0.8, base[2]); },
       dbg() {
         const E = edgeOf(S), a = sEdge(0), b = sEdge(1), c = X.scr(base[0], base[1] + 0.4, base[2]);

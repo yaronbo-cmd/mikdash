@@ -1,0 +1,291 @@
+{
+  "row": "b158:b164=kelim1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק שמאלי על עמדה מניח כלי, קליק על כלי לוקח, גרירה מזיזה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:152-167" },
+        { "test_he": "גלגלת מזיזה זום (בתוך המשחקון)", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (קיים בקוד בזמן act); measure:profiles.pc.controls.zoomOutWorks=false (נבדק רק במצב הליכה ליד התחנה, act=null)" },
+        { "test_he": "גלגלת מזיזה זום במצב הליכה בתחנה", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=1; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348,458 (קנבס המשחקון h109-ui מדלג על המבט); code:src/game/h139/act3d.js:107-110 (claim בלי בדיקת כפתור: ימני = כמו שמאלי); measure:profiles.pc.controls.probes[right-drag].change.lookAround=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h158/act-lishkot.js (אין keydown במשחקון; Esc רק ליציאה ממבט-על director.js:399)" },
+        { "test_he": "גרירה לא מתנתקת", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 setPointerCapture" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:105,156,173 (fit על resize; המיקומים מוקרנים מחדש בכל פריים); still:pc/08-play-mid.jpg; still:phone/09-edge-release-mid-drag.jpg" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "measure:profiles.pc.dom.controls gm-db font=10.5 small-font; measure:profiles.pc.hud.tightGaps צוותים/מסך הבית overlap=true; still:pc/08-play-mid.jpg (כלים = אימוג'י על קנבס)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת/צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:390-398 (גלגלת בתוך act בלבד); code:src/game/h109/director.js:417 (צביטה מדולגת על קנבס h109-ui); measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה); measure:profiles.phone.controls.zoomOutWorks=true (במצב הליכה בלבד)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים ולא נתקעת", "result": "unknown", "evidence": "guess: לא צולם זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (14 העמדות בכ-65% מרוחב המסך)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:163 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162; code:src/game/world/grid.js:2316 (שוט קבוע KE.cam)" },
+        { "test_he": "כל מה שבמשחקון בתוך המסך ולא מוסתר (גם בטלפון)", "result": "fail", "evidence": "still:phone/09-edge-release-mid-drag.jpg (פס ההוראה ו'סודרו' מכסים את השורה האחורית והכלים שהונחו); code:src/game/h158/act-lishkot.js:171-172" },
+        { "test_he": "משיכה לאחור בסוף יחידה אל מה שנעשה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:345,431 (השוט מכוון ל-[-38,18,10], רחוק מהלשכה ב-z=-63); code:src/game/h158/world158.js:24" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h158/act-lishkot.js:181 (בחירת עמדה לפי מרחק מסך, אין פיזיקה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:170 (הכלי הוא אימוג'י מצויר מעל העמדה, לא חפץ שעומד עליה); still:phone/09-edge-release-mid-drag.jpg" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:155 (הקשה = הכלי מופיע מיד בעמדה, בלי תנועה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:94 (6 סוגים, הראשונים בשורה הקדמית מכסים את כולם); code:src/game/h158/m-lishkot.js:122 (טעות בשליפה בלי עונש); code:src/game/h158/act-lishkot.js:165" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2316; still:phone/03-pinch-zoom-out.jpg (סימון לשכת הכלים במפה); still:pc/08-play-mid.jpg" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h158/plan158.js:157 (layout נשמר ואף קוד לא קורא אותו); code:src/game/h158/world158.js:24 (4 גלילים זהובים קבועים, הרחק מהלשכה)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-187 (A.G מוסר בסוף); אין צילום סיום: הרובוט לא סיים (measure:profiles.pc.play.stepStuck)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "measure:edge.cases[reload-mid-play].progressKept=false, scoreKept=true" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; code:src/game/h158/m-lishkot.js:119-126" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess: אין רצף פריימים (bursts ריק)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:profiles.phone.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, errors none; still:phone/08-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; measure:edge.cases[cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "ביטול מגע (pointercancel) לא מבצע פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (cancel → up); code:src/game/h158/act-lishkot.js:162-166 (בשלב השליפה ביטול באמצע גרירה מניח את הכלי בעמדה)" },
+        { "test_he": "רענון לא שובר מצב ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=false, doubled=false, errors none" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ניקוד מושלם בלי מיומנות: ממלאים את השורה הקדמית ומקישים עד שפוגעים",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:94 (12 כלים, 6 סוגים ב-i*5 mod 6: ששת הראשונים הם ששת הסוגים, והשורה הקדמית מחזיקה 7)" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:122 (כלי שגוי: רק הודעה, בלי ניקוד שלילי ובלי moves)" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:124,129 (40 לכל שליפה כש-moves=0; perfect כש-pts>=120)" }
+      ],
+      "child_impact_he": "ילד שמקיש על העמדות הקדמיות משמאל לימין מקבל את כל הסוגים מקדימה. בשליפה הוא מקיש על כל כלי עד שפוגע. כל הבקשות 40, מסך 'מושלם', וחוק 'הקדמי חוסם' לא מופעל אף פעם. אין צורך לזכור ולתכנן. כך גם ברמות 2 ו-3.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כלי שגוי עולה: הוא 'נלקח ומוחזר' ומוריד את הדרגה של הבקשה. מספר הכלים גדול ממספר העמדות הקדמיות לכל סוג (או שהממונה מבקש סוג שיש רק עותק אחד שלו). מגבלת זמן אין, אבל מספר נגיעות מוגבל לבקשה.",
+      "retest_he": "לשחק כל רמה במילוי הקדמי ובהקשות עיוורות: הציון לא מגיע ל-3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלים הם אימוג'י על קנבס והעמדות קופסאות חשופות",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:90 (🏺 🥄 🧹 🏆 🥣 🔪)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:149 (A.box בצבע אחיד לכל עמדה); :170 (הכלי מצויר כטקסט)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/09-edge-release-mid-drag.jpg (קערה כחולה מפלסטיק ל'כף', סכין מטבח)" }
+      ],
+      "child_impact_he": "לשכה של 93 כלי כסף וזהב נראית כמו 14 קוביות חומות ומדבקות של טלפון. כוס זהב היא גביע ספורט, מגרפה היא מטאטא. אין כוהן בתמונה. ילד בן 13 יראה אבטיפוס.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54 (A.box), src/game/dmuyot/kelim.js:49 (kliMesh קיים ולא בשימוש כאן)",
+      "fix_he": "כלים תלת-ממדיים מכסף וזהב (kliMesh) שעומדים על מדפים או עמודי שיש, וכוהן שמניח אותם.",
+      "retest_he": "צילום 800×360 באמצע המשחקון: מזהים כל כלי לפי הצללית שלו בלי האייקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב: הוא פועל כמו קליק שמאלי",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:348,458 (קנבס המשחקון h109-ui נחשב HUD ולכן המבט לא מתחיל)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-110 (dn קורא ל-claim בלי לבדוק e.button)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב שלוחץ ימני כדי להסתכל מניח בטעות כלי בעמדה שלא בחר. אי אפשר לראות את האופק מתוך המשחקון.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107; src/game/h109/director.js:348",
+      "fix_he": "ב-act3d להחזיר כפתור ימני ל-director (look), ולא לזהות את קנבס המשחקון כ-HUD עבור לחיצה ימנית וצביטה.",
+      "retest_he": "גרירה ימנית בתוך המשחקון: המצלמה זזה, שום כלי לא מונח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין זום ואין הליכה במקלדת ליד התחנה, בטלפון יש צביטה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1, phase walk)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd].change.moved=0" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].distRatio=5" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "ילד במחשב מגיע ללשכה, מגלגל את הגלגלת ושום דבר לא קורה, לוחץ על החצים ו-WASD ושום דבר לא זז. בטלפון אותה פעולה עובדת.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:509; twin.js:410 (shared.md §2, פער 2)",
+      "fix_he": "גלגלת ב-twin במצב הליכה (כמו הצביטה), וחצים/WASD למקל השמאלי.",
+      "retest_he": "בדף #b164=kelim1 במחשב: גלגלת מרחיקה, WASD מזיז את הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון אין צביטה ואין מבט באגודל ימין: רק גלגלת",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:417 (pointerdown על h109-ui לא נרשם לצביטה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-155 (קנבס מלא-מסך עם המחלקה h109-ui)" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לצבוט החוצה מתוך הלשכה ולראות איפה אני בעולם. במחשב רק הגלגלת עובדת (לפי הקוד, לא נמדד בתוך המשחקון).",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לתת לצביטה ולגרירה ימנית לעבור דרך קנבס act3d כשאף אצבע לא תפסה חפץ.",
+      "retest_he": "צביטה וגרירה ימנית בתוך המשחקון בשני הפרופילים, ואז 'חזרה לעבודה' והמצב נשמר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון פס ההוראה והמונה מכסים את השורה האחורית",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-edge-release-mid-drag.jpg (🏺 ו-🔪 שהונחו מוסתרים מאחורי 'שלב 1...' ו'סודרו 2 מתוך 12')" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:171-172 (מונה ב-y=150, תיבת הבקשה ב-y=170..226 קבועים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס הרמז ב-y=96)" }
+      ],
+      "child_impact_he": "הילד לא רואה מה הניח בעמדות האחוריות. בשלב השליפה תיבת 'הממונה' יושבת בדיוק על השורה הזו, והוא צריך לנחש איפה הכלי.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להוריד את המצלמה או להזיז את הטקסטים לפי מסגרת העמדות המוקרנת (A.hintY), ולקצר את ההוראה לשורה אחת.",
+      "retest_he": "צילום 800×360 ו-640×360 בשלב הסידור ובשלב השליפה: כל 14 העמדות והכלים גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסידור של הילד לא נשאר בעולם: בסוף מופיעים 4 גלילים במקום אחר",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:183 (העמדות והכלים נמחקים בסוף)" },
+        { "type": "code", "ref": "src/game/h158/plan158.js:157; src/game/h164/plan164.js:172 (layout נשמר ולא נקרא בשום מקום)" },
+        { "type": "code", "ref": "src/game/h158/world158.js:24 (4 גלילים 0.6 קבועים ב-x -30..-50, z -30..44; הלשכה ב-z=-63)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:345 (שוט המסירה ל-[-38,18,10], והתווית 'כל תחנה מוצאת את הכלי שלה')" }
+      ],
+      "child_impact_he": "הילד סידר 12 כלים בעמדות שבחר. בסוף הכול נעלם, המצלמה עפה למקום אחר ומראה גלילים זעירים. אין 'מה שעשיתי'. התווית טוענת דבר שהמשחק לא מראה (כלל 55).",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להשאיר את העמדות והכלים בלשכה לפי layout השמור, ולמשוך את המצלמה לאחור מעל הלשכה עצמה.",
+      "retest_he": "לסיים, לטעון מחדש, להיכנס ללשכה ולזום החוצה: הכלים במקומות שהילד בחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע באמצע גרירה מבצע את ההנחה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:162-166 (up מניח כלי בעמדה הפנויה שמתחת לאצבע ומוסיף moves)" }
+      ],
+      "child_impact_he": "התראה או מחווה של המערכת באמצע גרירה מזיזה כלי שהילד לא שחרר, ומורידה לו ניקוד בבקשה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "ב-act3d לשלוח cancel נפרד, ובמשחקון לבטל את הגרירה ולהחזיר את הכלי.",
+      "retest_he": "בשלב השליפה: גרירה ואז touchcancel: הכלי חוזר, moves לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את הסידור ומתחיל מאפס",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[reload-mid-play].progressKept=false, after.phase=walk" },
+        { "type": "still", "ref": "phone/11-edge-reload.jpg" }
+      ],
+      "child_impact_he": "ילד שסידר חצי מהכלים ונסגר לו הדפדפן חוזר לתחנה ריקה. הניקוד הכללי נשמר ואין הכפלה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h157/kit157.js:74 (midSave קיים ולא בשימוש במשחקון)",
+      "fix_he": "לשמור את slots באמצע (midSave) ולשחזר בכניסה חוזרת.",
+      "retest_he": "רענון אחרי 5 כלים: חוזרים ל'סודרו 5 מתוך 12'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין תחושת חפץ: הכלי קופץ לעמדה, הקשה על עמדה תפוסה שקטה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:155 (place מיידי; עמדה תפוסה = return null בלי תגובה)" },
+        { "type": "measure", "ref": "edge.cases[rapid-taps]: 20 הקשות, רק 2 כלים הונחו (still:phone/08-edge-rapid-taps.jpg 'סודרו 2 מתוך 12')" }
+      ],
+      "child_impact_he": "אין הרמה ואין הנחה, רק אייקון שמופיע. 18 הקשות על עמדות תפוסות לא עשו כלום ולא אמרו למה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "הכלי עף מהפינה לעמדה ונוחת, ועמדה תפוסה מהבהבת עם צליל 'תפוס'.",
+      "retest_he": "הקשה על עמדה תפוסה: תגובה נראית ונשמעת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מקש בתוך המשחקון",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:136-187 (אין keydown); src/game/h109/director.js:399 (Esc רק ממבט-על)" }
+      ],
+      "child_impact_he": "שחקן מחשב לא יכול לבטל, להחזיר מצלמה או לחזור לעבודה במקלדת, חוץ מ-Esc ממבט-על.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js",
+      "fix_he": "ב-act3d: Esc מבטל גרירה, רווח מחזיר את המצלמה, מספרים או חצים לבחירת עמדה.",
+      "retest_he": "בדיקת מקשים בתוך act: לכל מקש בסיס יש תגובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: מיליוני משולשים, פי 2 עד 4 מהתקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=265, triangles=2392744, geometries=901" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=152, triangles=1004472, pixelRatio=2" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום בזמן ההקשות. לא הוכח: אין כרטיס מסך במכונת הצילום.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "LOD והסתרת העולם הרחוק בזמן משחקון בלשכה סגורה.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי בתוך המשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "שליטה בסיסית בעכבר יציבה: קליק מניח, גרירה עם pointer capture, אין שגיאות ואין תקיעה בהקשות מהירות, בשחרור או ברענון.",
+    "worst": "אפשר לקבל 'מושלם' בלי לזכור ובלי לתכנן: ממלאים את השורה הקדמית ומקישים על הכלים עד שפוגעים, בלי מחיר לטעות.",
+    "prototype": "קוביות חומות ואימוג'י במקום כלי כסף וזהב; בסוף הכול נעלם ונשארים 4 גלילים במקום אחר; כפתור ימני ומקלדת לא עושים כלום.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: האם המצלמה באמת מתרחקת והמשחקון ממשיך (לא נמדד, הבדיקות היו במצב הליכה)",
+      "צילום סיום אמיתי: שוט המסירה, מסך 'נמסר!', והאם העמדות נעלמות (הרובוט לא סיים, stepStuck)",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "FPS בטלפון עם 1-2.4 מיליון משולשים",
+      "תחושת ההנחה והשליפה ותזמון הצליל"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "כלי המקדש מוצגים כאימוג'י מודרניים: גביע ספורט ל'כוס זהב', מטאטא ל'מגרפה', קערת פלסטיק כחולה ל'כף'. זה מטעה לגבי צורת הכלים, ואין סימון 'המחשה'.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'; m-lishkot.js:90",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון יציב ולא נשבר, אבל המכניקה נעקפת: מילוי השורה הקדמית והקשות עיוורות נותנים ניקוד מושלם. במחשב אין מבט בכפתור ימני, אין מקלדת ואין זום ליד התחנה. בסוף לא נשאר בעולם שום דבר מהסידור של הילד. לא מאושר."
+}

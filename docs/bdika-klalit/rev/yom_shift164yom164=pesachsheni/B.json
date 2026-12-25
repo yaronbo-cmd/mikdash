@@ -1,0 +1,365 @@
+{
+ "row": "yom:shift164yom164=pesachsheni",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה (קליק על כפתור עובד)",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.eventLog.inputs[1].target=canvas (הקשה על 'יוצאים לעבודה' עברה לעולם) | code:src/game/h109/director.js:491 + src/game/h164/pack164.js:51-58"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בפתיחה ובכרטיס); בתוך תחנה הקוד מטפל בגלגלת: code:src/game/h109/director.js:390 (לא נבדק בצילום)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=false | code:src/game/h139/act3d.js:153 (שכבת h109-ui חוסמת מבט, shared.md §2)"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false | code:אין keydown ב-h139/act3d.js וב-h160/kit160.js"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:291-296 (אימוג'י 🧔 וכפתורי צד 'לא היום'/'היכנס' על קנבס דו־ממדי) | still:pc/09-end-budget.jpg"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; profiles.phone.controls.zoomOutWorks=false | code:src/game/h109/director.js:391 (גלגלת רק ב-phase act) ; צביטה חסומה על act3d (shared.md §9.1)"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי חיתוך גאומטריה",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (שוט לוח היום: קיר כהה, כבשים חתוכים בקיר, הלוח פס לבן דק) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע והכוהן לא מסתיר",
+     "result": "unknown",
+     "evidence": "guess: התחנה לא הגיעה לצילום (play.stations=[])"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-shana.js:279 (באירוע kat המצלמה עוברת שוט בזמן שלב ההקשות)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "pass",
+     "evidence": "code:src/game/h164/pack164.js finale: X.shot(F.eye,F.aim,3.4) (לא צולם)"
+    }
+   ]
+  },
+  "10": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-shana.js makePesach2 M.judge (תשובה שגויה משאירה את אותו נוסע; מעבר על 'היכנס'/'לא היום'/'לממונה' תמיד מסיים) ; code:src/game/h164/act-shana.js:265 (שלב הכת: כל הקשה בחצי הימני עוברת)"
+    },
+    {
+     "test_he": "אין תגמול על פעולה ריקה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:80 (הקשה על הפשפש מפעילה X.perfect 'הפשפש שבנית' עם fanfare) | measure:profiles.pc.eventLog.sounds levelUp ב-tGame 5272"
+    },
+    {
+     "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "guess: התחנה לא צולמה"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "na",
+     "evidence": "code:src/game/h164/act-shana.js:257-266 (החלטות והקשות, אין חפץ פיזי)"
+    }
+   ]
+  },
+  "12": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "still:pc/01-open.jpg (הר הבית בלילה) | still:pc/02-ready.jpg (פשפש בית המוקד)"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "na",
+     "evidence": "code:src/game/h164/pack164.js (משמרת, לא בנייה)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h164/pack164.js:121 (initWorld(X).remove(gO) מוריד את הכוהנים של הפתיחה) | code:src/game/h139/act3d.js end() (A.G מוסר ומשוחרר). צילום סיום לא קיים: still:pc/09-end-budget.jpg תקוע בכרטיס"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "fail",
+     "evidence": "code:src/game/index.js:407 (כל טעינה של הקישור #shift164#yom164 מוחקת את השמירה) ; בתוך השמירה עצמה יש המשך: code:src/game/h164/plan164.js:96, src/game/h160/kit160.js:51"
+    },
+    {
+     "test_he": "היום שנבחר באמת משחק את התחנה שלו",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:47 (newShift חוזר לפני הוספת pesach2 לתפקיד learn) | measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah] | still:pc/09-end-budget.jpg (כרטיס בלי 🐑 פסח שני)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "unknown",
+     "evidence": "guess: v2 edge skipped (measure:v2.errors)"
+    }
+   ]
+  },
+  "16": {
+   "score": 1,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "still:phone/08-end-budget.jpg (הכרטיס נשאר 9.5 שניות אחרי ההקשה, ומתחתיו נפתח כרטיס 'בית המוקד' מהעולם) | measure:profiles.phone.eventLog.inputs[1] target=canvas firstFeedback=null | code:src/game/h109/director.js:491"
+    },
+    {
+     "test_he": "הקשות מהירות, רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול",
+     "result": "unknown",
+     "evidence": "measure:v2.errors='edge cases skipped: row time budget'"
+    },
+    {
+     "test_he": "עומס סטטי בתקציב (300 קריאות, 500 אלף משולשים)",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.load[0].triangles=2583324 calls=610; profiles.phone.load[0].triangles=1311358 calls=365"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "כפתור 'יוצאים לעבודה' לא מגיב: המשמרת נתקעת על הכרטיס",
+   "dim": 16,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/08-end-budget.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.eventLog.inputs[1]: x=400,y=233 target=canvas, firstFeedback=null"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:51-58 (card: class h109-ui בלי pointer-events:auto)"
+    }
+   ],
+   "child_impact_he": "הילד לוחץ על הכפתור הזהוב וכלום לא קורה. הלחיצה עוברת לעולם ופותחת כרטיס מידע על בית המוקד. אי אפשר להתחיל את המשמרת בכלל.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h157/pack157.js:39 (אותה פונקציית card בכל pack157–pack164)",
+   "fix_he": "להוסיף pointer-events:auto לכרטיס (או כלל CSS אחד ל-.h109-ui button) בכל חבילות שלב ב.",
+   "retest_he": "בטלפון ובמחשב: הקשה על 'יוצאים לעבודה' סוגרת את הכרטיס והליכה לתחנה הראשונה מתחילה; גם בלוח התפקידים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "היום 'פסח שני' לא מגיע למשמרת: שחקן חדש מקבל משמרת לימוד כללית",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:47 (newShift חוזר לפני itemsOf לתפקידי learn)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/index.js:407 (הקישור מוחק את השמירה בכל טעינה)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "הלוח אומר 'היום: פסח שני', אבל המשמרת היא סידור, כיור ועולה. תחנת פסח שני מופיעה רק אחרי שתי משמרות לימוד, ובקישור הזה השמירה נמחקת בכל כניסה, כך שלא מגיעים אליה אף פעם.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:44-52 (כל 21 שורות היום)",
+   "fix_he": "להוסיף את פריט היום גם למשמרת הלימוד, או לפתוח את #yom164 עם learned=2. לשמור את השמירה בטעינה חוזרת.",
+   "retest_he": "פתיחת #shift164#yom164=pesachsheni בפרופיל נקי: הכרטיס מראה 🐑 פסח שני והתחנה נפתחת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בפתיחה ובכרטיסים אין זום, אין מבט בכפתור ימני ואין מקלדת",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:391 (גלגלת רק כש-phase==='act')"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    }
+   ],
+   "child_impact_he": "בפתיחה הארוכה (דפיקה, פשפש, לוח היום, כרטיס) השחקן במחשב מגלגל ולוחץ ימני ושום דבר לא זז. זה מרגיש כמו סרט נעול.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:390",
+   "fix_he": "לאפשר זום החוצה ומבט ימני גם בסרטי הפתיחה ובכרטיסים של שלב ב, וחזרה לשוט.",
+   "retest_he": "גלגלת וכפתור ימני בזמן הפשפש ולוח היום: המצלמה זזה וחוזרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בתוך התחנה: צביטה ומבט ימני חסומים על שכבת act3d, ואין מקלדת",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:153 (קנבס h109-ui על כל המסך)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:347 (hudEl מדלג על h109-ui)"
+    },
+    {
+     "type": "guess",
+     "ref": "התחנה לא צולמה; מבוסס על shared.md §9.1"
+    }
+   ],
+   "child_impact_he": "בתחנת השער השחקן לא יכול להסתכל סביב בכפתור ימני או בצביטה, רק בגלגלת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:153",
+   "fix_he": "להעביר כפתור ימני ושתי אצבעות מקנבס act3d למנהל המצלמה.",
+   "retest_he": "בתחנת פסח שני: גרירה ימנית וצביטה מזיזות מצלמה, ואז חזרה לעבודה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שוט לוח היום חותך קיר: כבשים חתוכים והלוח לא נקרא",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:175-177 (X.shot S6.luach.cam)"
+    }
+   ],
+   "child_impact_he": "הילד רואה מסך כמעט שחור עם חצאי כבשים בתוך קיר ופס לבן. את 'לוח היום' עצמו אי אפשר לראות.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h162/world162.js (sync12, הלוח)",
+   "fix_he": "להזיז את עמדת המצלמה של הלוח מחוץ לקיר ולהאיר את הלוח.",
+   "retest_he": "צילום לוח היום בלילה: הלוח בפריים ובלי גאומטריה חתוכה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אפשר לעבור את שער פסח שני בניחוש, ואת שלב הכת בהקשות סתמיות",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-shana.js makePesach2 M.judge (טעות לא מקדמת, אז ניסיון של כל שלוש התשובות תמיד עובר)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-shana.js:265 (כל הקשה בחצי הימני = העברת בזך)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:80 (X.perfect על הקשת הפשפש)"
+    }
+   ],
+   "child_impact_he": "ילד בן 12 מבין מהר שאפשר ללחוץ 'היכנס', ואם לא אז 'לא היום', ולסיים בלי לחשוב. הוא מקבל 'מושלם' ותרועה על הקשה פשוטה בפשפש.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "טעות בשער: הנוסע נכנס או נשלח לפי ההחלטה והטעות נראית בעולם. להוריד את X.perfect מהפשפש. בשלב הכת לחייב מסירה ליד הנכונה.",
+   "retest_he": "בוט שמקיש תשובות לפי סדר קבוע לא מקבל יותר מכוכב אחד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה: 2.6 מיליון משולשים ו-610 קריאות ציור",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[0].triangles=2583324, calls=610"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[0].triangles=1311358, calls=365"
+    }
+   ],
+   "child_impact_he": "בטלפון פשוט ייתכן שהעולם יהיה איטי בזמן המשמרת.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h157/world157.js",
+   "fix_he": "להסתיר את העיר והמבנים הרחוקים בלילה ובשוטים קרובים, ולאחד גאומטריות.",
+   "retest_he": "מדידה חוזרת של calls ו-triangles ב-ready ובתחנה, ו-FPS בטלפון אמיתי.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הפשפש בפתיחה מגיב מיד: חריקה, רטט וניצוצות באותו טיק (eventLog: dGameMs=0).",
+  "worst": "אי אפשר ללחוץ על 'יוצאים לעבודה'. המשמרת נתקעת לפני התחנה הראשונה. וגם אם תשתחרר, שחקן חדש לא יגיע לתחנת פסח שני.",
+  "prototype": "תחנת פסח שני עצמה היא קנבס דו־ממדי עם אימוג'י וכפתורי צד, מעל עולם חשוך.",
+  "needs_live": [
+   "האם 'יוצאים לעבודה' באמת לא עובד בדפדפן אמיתי, גם בעכבר",
+   "FPS בטלפון עם 1.3 מיליון משולשים",
+   "גלגלת ומבט בתוך תחנת פסח שני",
+   "האם הסוף מוריד את כל מה שנוסף לעולם"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "'כת אחת, והעזרה כמעט ריקה' בפסח שני: צריך מקור לכך שפסח שני נשחט בכת אחת",
+   "rule_or_source": "כלל 37: 'כל טענה עם מקור'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "המשמרת נתקעת על כרטיס 'יוצאים לעבודה': הכפתור יורש pointer-events:none, וההקשה עוברת לעולם (S0, בכל חבילות שלב ב). גם בלי התקלה, היום 'פסח שני' לא מכניס את התחנה שלו למשמרת של שחקן חדש, והקישור מוחק את השמירה בכל כניסה. במחשב אין זום, מבט ומקלדת בפתיחה, והתחנה עצמה אפשר לעבור בניחוש."
+}

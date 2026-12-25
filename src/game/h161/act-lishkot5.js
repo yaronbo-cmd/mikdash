@@ -9,6 +9,12 @@
  *    grass moves; a sunk grave → tap again: a lime ring; then the pit: pour, tamp with both thumbs, the cart rolls over.
  *  · הצאן: the finger is the shepherd: RIGHT drag = the push, LEFT up / down = the dog holds that side; the bridge, the field, the
  *    junction where the child's own caravan crosses. */
+import { clothPatch, woolThread } from '../olam/tnu-pic.js';   // ── bamai-2 ──
+import { hangingCurtain } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { nagan } from '../olam/leviim/nagan.js'; import { leviId, mine } from '../olam/leviim/duchan.js';   // ── leviim ──
+import { OR } from '../olam/tnu-or.js'; import { land, pothole } from '../olam/tnu-sade.js';   // ── tzevet-10 ──
+import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
+import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
 import { makeParochet, makeKaroz, makeDrachim, makeTzon, GROUPS, PR } from './m-lishkot5.js';
 import { stationAct, S5, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
@@ -24,7 +30,7 @@ export const PAROCHET_ACT = stationAct({
   model: (lv, n) => makeParochet({ lv, n }),
   place: () => ({ x: PC.x, y: HF + 4, z: PC.z }),
   cam: () => PC.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#6A5A8A' }); S.k.position.set(PC.x + 3, HF, PC.z + 1.5); S.c = A.box(0.2, 8, 9, A.mat('#5A3A8A'), PC.x, HF + 4, PC.z); },
+  build(A, D, S) { S.k = kohenMesh(A, GOVA1 ? { id: 'naar-kehuna' } : { robe: '#6A5A8A' }); S.k.position.set(PC.x + 3, HF, PC.z + 1.5); S.c = A.box(0.2, 8, 9, A.mat('#5A3A8A'), PC.x, HF + 4, PC.z); if (GOVA1) { S.c.visible = false; const h = hangingCurtain(A.T, 9, 7.4); h.position.set(PC.x, HF + 3.95, PC.z); A.G.add(h); } /* bamai-2: it was one flat purple box */ },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'pull') { f.data = { y: f.y, t: A.t }; return 'pull'; }
@@ -42,13 +48,13 @@ export const PAROCHET_ACT = stationAct({
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
     // the curtain's piece: rows of the weave in four colours; the tear in the middle
     const cw = Math.min(460, A.W - 260), ch = Math.min(280, A.H - 220), x0 = cx - cw / 2, y0 = cy - ch / 2;
-    A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);
-    for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
-    if (D.phase === 'pull') { const len = D.pulled / D.target(); A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); }
-    if (D.phase === 'twist') { A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
+    const W2 = GOVA1 && A.g; if (W2) clothPatch(A.g, x0, y0, cw, ch, D.phase === 'weave' ? Math.max(0, 1 - D.r / D.rows.length) : 0.75 + 0.4 * D.tear, A.t); else A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);   // ── bamai-2 ──
+    if (!W2) for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
+    if (D.phase === 'pull') { const len = D.pulled / D.target(); if (W2) { const q = 8 * Math.sin(A.t * 3); woolThread(A.g, [[cx - 6, cy - 6], [cx + 5, cy + 16], [cx - q * 0.5, cy + 40 + len * 90], [cx + q, cy + 46 + len * 180]], 6); } else { A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); } }
+    if (D.phase === 'twist') { if (!W2) A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; if (W2) { woolThread(A.g, [[cx, cy], [cx + 3 * Math.sin(A.t * 4), cy + 60], [cx, cy + 112]], 3 + n * 0.36); for (let i = n; i < 24; i++) { const a = (i / 24) * 6.2832 + D.turns * 2; woolThread(A.g, [[cx, cy + 112], [cx + 22 * Math.cos(a + 0.5), cy + 118 + 18 * Math.sin(a + 0.5)], [cx + 50 * Math.cos(a), cy + 124 + 40 * Math.sin(a)]], 2, [KINDS4[i % 4]]); } } else for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
     if (D.phase === 'weave') {
       const rows = D.rows, cs = Math.min(36, (cw - 40) / rows[0].length);
-      rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
+      rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; if (W2) { const g = A.g, on = ou === 'o' && (done || ref || D.lv === 1); g.save(); g.fillStyle = 'rgba(14,8,20,.55)'; g.fillRect(x - 2, y - 7, cs, 44); const V = () => { g.fillStyle = '#5C2A6E'; g.beginPath(); g.roundRect(x + cs * 0.28, y - 7, cs * 0.4, 44, 5); g.fill(); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + cs * 0.36, y - 7, 3, 44); }, H = (al) => { g.globalAlpha = al; g.fillStyle = KINDS4[(r + 3) % 4]; g.beginPath(); g.roundRect(x - 2, y + 5, cs, 19, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1.4; for (let k = 3; k < cs; k += 7) { g.beginPath(); g.moveTo(x + k - 5, y + 23); g.lineTo(x + k, y + 6); g.stroke(); } g.globalAlpha = 1; }; if (on) { V(); H(done || ref ? 1 : 0.5); } else { if (done || ref || D.lv === 1) H(done || ref ? 0.9 : 0.35); V(); } if (r === D.r && c === D.c) { g.strokeStyle = '#FFD24A'; g.lineWidth = 3; g.beginPath(); g.roundRect(x - 3, y - 9, cs + 2, 48, 8); g.stroke(); } g.restore(); return; } A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
       S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '⬆', 'מעל'), go: () => D.pass('o') }, { ...bigBtn(A, A.left().x, A.left().y, '⬇', 'מתחת'), go: () => D.pass('u') }];
     }
   },
@@ -57,18 +63,38 @@ export const PAROCHET_ACT = stationAct({
 /* ───────── הכרוז ───────── */
 const G_NM = { kohanim: 'כהנים לעבודתכם', leviim: 'לויים לדוכנכם', israel: 'ישראל למעמדכם', yotzim: 'המשמרת היוצאת' };
 const G_IC = { kohanim: '👨‍🦲', leviim: '🎶', israel: '🧔', yotzim: '🚶' };
-const kzBox = (A, D) => { const L = D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS, w = Math.min(190, (A.W - 80) / L.length - 14); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w + 14) - w / 2, y: A.H / 2 - 40, w, h: 150 })); };
+// ── tzevet-9 ── the court itself answers him: six of each, standing about at first, and at their call each walks to his own post (they were faces in boxes)
+const KZ7 = { cam: GOVA1 ? { eye: [-20.8, FL + 7.4, 16.5], aim: [-9.8, FL + 1.7, -2.5] } : { eye: [-20.5, FL + 11.5, 25], aim: [-9.5, FL + 1, -3] },
+  kohanim: { from: [-17, -7], to: (i) => [-20.4, 13 - i * 2.1, -Math.PI / 2], id: (i) => ['kohen-shura', 'naar-zakan-kehuna', 'kohen-tzair-kehe'][i % 3] },
+  leviim: { from: [-13, -16], to: (i) => (GOVA1 ? [i % 2 ? -10.34 : -10.62, -23 + i * 2.1, -Math.PI / 2] : [-8.6, -23 + i * 2.3, -Math.PI / 2]), id: (i) => (GOVA1 ? leviId(i) : ['levi-meshorer', 'levi-shoer'][i % 2]) },
+  israel: { from: [-6, 9], to: (i) => [-3.2 - (i % 2) * 2, 8.4 + i * 1.7, -Math.PI / 2], id: (i) => ['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken'][i % 3] },
+  yotzim: { from: [-14, 5], to: (i) => [2 + i * 1.8, i % 2 ? 1.1 : -1.1, Math.PI / 2], id: (i) => ['naar-zakan-kehuna', 'kohen-shura'][i % 2] } };
+function feet7(A, x, z) { try { const y = A.ground(x, z); if (Number.isFinite(y) && Math.abs(y - FL) < 7) return y; } catch (e) { /* */ } return FL; }
+const kzBox = (A, D) => { const L = D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS; if (TNUOT) { const w7 = Math.min(170, (A.W - 60) / L.length - 12); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w7 + 12) - w7 / 2, y: A.H - 92, w: w7, h: 62 })); } const w = Math.min(190, (A.W - 80) / L.length - 14); return L.map((g, i) => ({ g, x: A.W / 2 + (i - (L.length - 1) / 2) * (w + 14) - w / 2, y: A.H / 2 - 40, w, h: 150 })); };
 export const KAROZ_ACT = stationAct({
   k: 'karoz', walk: 'הכרוז · על מעלת הדוכן',
   stand: { x: KZ.at.x, z: KZ.at.z }, quiet: { x0: -45, x1: 5, z0: -25, z1: 25 },
   model: (lv, n) => makeKaroz({ lv, n }),
   place: () => ({ x: KZ.at.x, y: KZ.at.y + 2, z: KZ.at.z }),
-  cam: () => KZ.cam,
-  build(A, D, S) { S.k = kohenMesh(A, { robe: '#3A6A8A' }); S.k.position.set(KZ.at.x, FL, KZ.at.z); S.ans = {}; },
-  frame(dt, A, D, S) { const f = A.has('call'); if (f && f.data) { f.data.h += dt; if (f.data.h > 0.45 && !f.data.sent) { f.data.sent = 1; const r = D.call(f.data.g); A.snd(r === 'wrong' ? 'thud' : 'bell'); } } for (const g of Object.keys(S.ans)) S.ans[g] = Math.min(1, S.ans[g] + dt * 0.8); },
+  cam: () => (TNUOT ? KZ7.cam : KZ.cam),
+  build(A, D, S) {
+    S.k = kohenMesh(A, { robe: '#3A6A8A', id: TNUOT ? 'levi-shoer' : undefined }); S.k.position.set(KZ.at.x, FL, KZ.at.z); S.ans = {}; if (!TNUOT) return;
+    S.k.rotation.y = -Math.PI / 2; S.k.position.y = feet7(A, KZ.at.x, KZ.at.z); S.men = []; if (GOVA1) mine('duchan', A.G);   // ── leviim ── (the platform is empty until he calls them)
+   
+    for (const g of D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS) for (let i = 0; i < 6; i++) { const G = KZ7[g], a = i * 1.047 + 0.4, k = kohenMesh(A, { id: G.id(i) }), x = G.from[0] + 2 * Math.cos(a) * (0.75 + 0.25 * (i % 2)), z = G.from[1] + 2.3 * Math.sin(a); k.position.set(x, feet7(A, x, z), z); k.rotation.y = Math.atan2(G.from[0] - x, G.from[1] - z); k.userData.own7 = true; k.userData.dmutAct = i % 3 ? 'idle' : 'greet'; S.men.push({ k, g, i, wait: 0.15 + 0.22 * ((i * 5) % 6), v: 3 + 0.35 * ((i * 7) % 4) }); }
+  },
+  frame(dt, A, D, S) {
+    if (S.men) { const c = A.has('call'); S.k.userData.own7 = true; S.k.userData.dmutAct = c && !GOVA1 ? 'signal' : 'idle';
+      if (GOVA1) {   /* (both hands round his mouth, a breath and the chest goes back before the call) */
+        if (!S.H9) { S.H9 = { R: S.k.position.clone(), L: S.k.position.clone() }; S.u9 = 0; S.k.userData.dmutReach = () => (S.u9 > 0.05 ? S.H9 : null); }
+        S.u9 += ((c ? 1 : 0) - S.u9) * Math.min(1, dt * 7); const p9 = S.k.position, q9 = S.k.rotation.y, s9 = Math.sin(q9), c9 = Math.cos(q9), f9 = 0.42 + 0.03 * Math.sin(A.t * 11) * S.u9, h9 = 1.6 + 1.2 * S.u9;
+        S.H9.R.set(p9.x + s9 * f9 - c9 * 0.24, p9.y + h9, p9.z + c9 * f9 + s9 * 0.24); S.H9.L.set(p9.x + s9 * f9 + c9 * 0.24, p9.y + h9, p9.z + c9 * f9 - s9 * 0.24);
+      }
+      for (const m of S.men) { const gone = D.calls.indexOf(m.g) >= 0 && D.calls.indexOf(m.g) < D.ci; if (!gone) continue; if ((m.wait -= dt) > 0) continue; const [tx, tz, ty] = KZ7[m.g].to(m.i), p = m.k.position, dx = tx - p.x, dz = tz - p.z, L = Math.hypot(dx, dz); if (L > 0.12) { const s = Math.min(L, m.v * dt); p.x += dx / L * s; p.z += dz / L * s; p.y = feet7(A, p.x, p.z); m.k.rotation.y = Math.atan2(dx, dz); m.k.userData.dmutAct = null; } else { m.k.rotation.y += (ty - m.k.rotation.y) * Math.min(1, dt * 5); if (GOVA1 && m.g === 'leviim') { if (!m.q9) m.q9 = nagan(m.k, ['kinor', 'shir', 'nevel', 'kinor', 'metziltayim', 'shir'][m.i], { seed: m.i + 9 }); if (m.q9) m.q9.song = true; } else m.k.userData.dmutAct = m.g === 'leviim' ? (m.i % 2 ? 'bless' : 'idle') : m.i % 3 === 1 ? 'greet' : 'idle'; } } }
+    const f = A.has('call'); if (f && f.data) { f.data.h += dt; if (f.data.h > 0.45 && !f.data.sent) { f.data.sent = 1; const r = D.call(f.data.g); A.snd(r === 'wrong' ? 'thud' : 'bell'); } } for (const g of Object.keys(S.ans)) S.ans[g] = Math.min(1, S.ans[g] + dt * 0.8); },
   claim(f, A, D, S) {
     const B = kzBox(A, D);
-    for (const b of B) { if (D.missing[b.g] != null && Math.hypot(f.x - (b.x + b.w + 6), f.y - (b.y + b.h + 20)) < 30) { D.fetch(b.g); A.snd('pop'); return null; } }
+    for (const b of B) { if (D.missing[b.g] != null && Math.hypot(f.x - (b.x + b.w + 6), f.y - (TNUOT ? b.y - 26 : b.y + b.h + 20)) < 30) { D.fetch(b.g); A.snd('pop'); return null; } }
     const b = B.find((q) => f.x >= q.x && f.x <= q.x + q.w && f.y >= q.y && f.y <= q.y + q.h); if (!b) return null; f.data = { g: b.g, h: 0 }; return 'call';
   },
   on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'שלוש קריאות — וכל העזרה מסתדרת!'); } },
@@ -77,6 +103,7 @@ export const KAROZ_ACT = stationAct({
     kzBox(A, D).forEach((b) => {
       const done = D.calls.indexOf(b.g) < D.ci, a = S.ans[b.g] == null ? 0 : S.ans[b.g], hold = A.has('call');
       A.rr(b.x, b.y, b.w, b.h, 16, done ? 'rgba(60,90,60,.75)' : 'rgba(40,30,60,.75)', hold && hold.data && hold.data.g === b.g ? '#FFD24A' : '#8A7A9A', 3);
+      if (TNUOT) { A.text(G_NM[b.g], b.x + b.w / 2, b.y + b.h / 2, { px: 15 }); if (D.missing[b.g] != null) A.text(G_IC[b.g], b.x + b.w + 6, b.y - 26 + 3 * Math.sin(A.t * 3), { px: 30, stroke: false }); return; }
       A.text(G_NM[b.g], b.x + b.w / 2, b.y + 18, { px: 13 });
       for (let i = 0; i < 6; i++) { let x = b.x + 22 + (i % 3) * (b.w - 44) / 2, y = b.y + 60 + Math.floor(i / 3) * 44; if (done && a > 0) { if (b.g === 'kohanim') x += (i % 2 ? 1 : -1) * 40 * a; if (b.g === 'leviim') y -= 30 * a; if (b.g === 'israel') { x = b.x + 22 + (i % 3) * (b.w - 44) / 2; y = b.y + 60 + Math.floor(i / 3) * 34; } if (b.g === 'yotzim') x += 60 * a; } A.text(G_IC[b.g], x, y, { px: 22, stroke: false }); }
       if (D.missing[b.g] != null) A.text(G_IC[b.g], b.x + b.w + 6, b.y + b.h + 20 + 3 * Math.sin(A.t * 3), { px: 22, stroke: false });
@@ -102,11 +129,12 @@ export const DRACHIM_ACT = stationAct({
   hint(D) { return { choose: 'איזו דרך קודם? מספר העולים נראה במפה', graves: 'הקישו: העשב זז · קבר — הקישו שוב: סיד', pit: 'ימין: חצץ · שמאל: הדקו · ישר? העגלה' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = [];
-    if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
-    if (D.phase === 'graves') { A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? '⚱' : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
+    if (OR && D.phase === 'choose') land(A, 'dr3', (h) => { h.meadow(3); for (let i = 0; i < 3; i++) { const y = 150 + i * 70; h.road([[-20, y + 6], [A.W * 0.25, y - 5], [A.W * 0.5, y + 5], [A.W * 0.75, y - 5], [A.W + 20, y + 4]], 42, i * 40); } });
+    if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; if (!OR) A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
+    if (D.phase === 'graves') { if (OR) land(A, 'dr4', (h) => { h.meadow(8); h.road([[-20, A.H * 0.84], [A.W * 0.3, A.H * 0.8], [A.W * 0.6, A.H * 0.86], [A.W + 20, A.H * 0.8]], 74, 5); }); else A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? KEVER : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
     if (D.phase === 'pit') {
-      const y = A.H / 2; A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
-      if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');
+      const y = A.H / 2; if (OR) land(A, 'dr5', (h) => h.cut(y - 10)); else A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
+      if (OR) pothole(A, A.W / 2, y - 6, 190, D.level); else if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');
       S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪨', 'חצץ'), go: () => D.pour(0.12) }, { ...bigBtn(A, A.left().x, A.left().y, '👊', 'הדקו'), go: () => D.tamp() }, { ...bigBtn(A, A.W / 2, A.H - 80, '🛒', 'העגלה', Math.abs(D.level) < 0.08, 34), go: () => D.cart() }];
     }
   },
@@ -125,11 +153,20 @@ export const TZON_ACT = stationAct({
   hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה: שמאל למעלה — הכלב לצד הזה' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין גורר שמאלה: דוחפים. לאט = כולם יחד'; },
   draw(A, D, S) {
     const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
-    A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
-    if (D.lv >= 2) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
-    if (D.lv === 3) { A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
-    A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
+    if (OR) land(A, 'tz' + D.lv, (h) => { h.meadow(12); if (D.lv >= 2) h.wadi((X(0.55) + X(0.65)) / 2, Math.abs(X(0.65) - X(0.55)) * 0.62); if (D.lv === 3) h.roadV(X(0.76), -20, A.H + 20, 50); h.road([[-20, y + 3], [A.W * 0.3, y - 3], [A.W * 0.6, y + 3], [A.W + 20, y]], 128, 3); h.terrace(A.W * 0.14, y - 180, A.W * 0.35, y - 190, 8, 1); h.terrace(A.W * 0.48, y - 176, A.W * 0.7, y - 190, 8, 3); h.terrace(A.W * 0.52, y + 168, A.W + 10, y + 150, 8, 5); const OL = [[0.24, -210, 30], [0.34, -236, 34], [0.5, -226, 30], [0.62, 232, 34], [0.76, 214, 30], [0.9, 240, 36], [0.32, 236, 32], [0.2, 170, 27], [0.86, -196, 33], [0.97, -236, 30], [0.72, -250, 31], [0.5, 290, 33]]; h.trees = () => OL.map(([u, d, q], k) => [u * A.W, y + d, q * 1.4, k]).filter(([a, b]) => b > 0 && b < A.H + 60).sort((p, q) => p[1] - q[1]).forEach((o) => h.olive(...o)); if (D.lv >= 2) { h.wheat(Math.min(X(0.3), X(0.45)), y - 150, Math.abs(X(0.45) - X(0.3)), 96); h.bridge(Math.min(X(0.55), X(0.65)), y - 68, Math.abs(X(0.65) - X(0.55)), 136); } h.trees(); h.cityGate(66, y, 128); });
+    else A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
+    if (D.lv >= 2 && OR) A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 64, { px: 12 });
+    if (D.lv >= 2 && !OR) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
+    if (D.lv === 3) { if (!OR) A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
+    if (OR) A.text('שער הצאן', x1 + 26, y - 160, { px: 15 }); else A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
     const cx = X(D.at), sp = 18 + 50 * D.spread;
+    if (OR) {   // ── tzevet-10 ── (a flock the size of an ant on a bare green sheet)
+      const L = [], q = 34 + 52 * D.spread, mv = S.push > 0.05 ? 1 : 0, dog = S.dog === 1 ? -q - 46 : S.dog === -1 ? q + 46 : q + 40;
+      for (let i = 0; i < D.left; i++) { const a = i * 2.4, w = q * Math.sqrt((i + 1) / D.left); L.push([y + w * Math.sin(a) * 0.62 + mv * 2.2 * Math.sin(A.t * 9 + i * 1.9), cx + 14 + w * Math.cos(a) * 1.15, '🐑', 38]); }
+      L.push([y + 4 + mv * 1.6 * Math.sin(A.t * 7), cx + q * 1.15 + 62, '🧑‍🌾', 66], [y + dog + mv * 2 * Math.sin(A.t * 11), cx + 8, '🐕', 40]);
+      for (const [b, a, k, px] of L.sort((u, v) => u[0] - v[0])) { A.g.fillStyle = 'rgba(40,28,10,.28)'; A.g.beginPath(); A.g.ellipse(a + 4, b + px * 0.42, px * 0.44, px * 0.13, 0, 0, 7); A.g.fill(); A.text(k, a, b, { px, stroke: false }); }
+      return;
+    }
     for (let i = 0; i < D.left; i++) { const a = i * 2.4, r = sp * Math.sqrt((i + 1) / D.left); A.text('🐑', cx + 10 + r * Math.cos(a) * 0.8, y + r * Math.sin(a) * 0.6, { px: 16, stroke: false }); }
     A.text('🧑‍🌾', cx + sp + 40, y, { px: 24, stroke: false }); A.text('🐕', cx, y + (S.dog === 1 ? -sp - 30 : S.dog === -1 ? sp + 30 : sp + 30), { px: 20, stroke: false });
   },

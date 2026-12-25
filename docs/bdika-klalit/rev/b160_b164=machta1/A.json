@@ -1,0 +1,252 @@
+{
+  "row": "b160:b164=machta1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שני כפתורים עגולים בפינות, העולם ריק) | code:src/game/h160/act-stations4.js:226 (hitBtn על כפתורי צד), :232" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/kit160.js:24 (bigBtn רדיוס 44 = 88px); code:src/game/h160/act-stations4.js:213 (גחלת: רדיוס פגיעה 0.5 תא = 60px). אבל ב-HUD: measure:profiles.phone.hud.smallTargets (צ'יפים בגובה 34px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:232 (מחתת הזהב באמצע המסך זזה לפי מרחק האצבע מכפתור הפינה, לא לפי האצבע עליה); :234 (גחלת קופצת תא אחד רק אחרי שחרור)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:154 (קנבס h109-ui מכסה הכול, לפי shared.md §2 הצביטה לא מגיעה למבט-על במשחקון); measure:profiles.phone.controls.probes — הצביטה נבדקה רק בהליכה, לא בתוך המשחקון" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:222 (ההטיה רק כל עוד האצבע על המסך); code:src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "test_he": "הכול בטווח האגודלים ובתוך המסך", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:212 (רשת הגחלים מתחילה ב-y=130 עם תא 60px: 5 שורות עד y=430, המסך בטלפון 360) — השורה התחתונה מחוץ למסך" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.play.act.hint='שמאל: הילך והילך, מזיזים את החיצוניות. ימין: חותים פעם אחת מהגחלים הפנימיות, הזוהרות' (13 מילים, שני משפטים); still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:30 (רק טקסט רמז, אין A.hand); shared.md §5 (מגל 4 אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/06-hit.jpg (כפתור ⤴ 'הטו' נראה כמו כפתור הקשה, אבל צריך לגרור למעלה 180px: code:src/game/h160/act-stations4.js:222); אין הדגמה בכלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הכפתור הבא פועם — טוב), אבל אין גחלים, מחתות או מזבח על המסך: still:phone/06-hit.jpg; התווית 'האמה' מוסתרת מתחת לפס הרמז: code:src/game/h160/act-stations4.js:254 (y=114) מול code:src/game/h139/act3d.js:177 (פס ב-96 עד 134)" }
+      ]
+    },
+    "9": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:222 (שפיכה מחוץ למחתה = רטט 10ms בלבד, כלום על המסך, כלום במחשב); :234 ('blocked'/'wall' בלי שום תגובה); :257 (אחרי הנחת הפסכתר הוא נעלם ולא רואים איזו גחלת נשארה גלויה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:20-25 (חתייה אחת בלבד: גם חתייה שגויה מעבירה מיד לשלב ההערה, אף שההודעה אומרת 'קודם הזיזו אותן'); :65-68 (פסכתר: הנחה אחת, בלי ביטול)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h160/m-machta.js:30-37 (ההערה מתקדמת רק בזמן הטיה; אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-machta.js:24,40,56,68 (המינימום לכל שלב 10)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h160/m-machta.js:44 (בביקור ראשון n=0 גחלת מספר 1 בשורה y=4) + code:src/game/h160/act-stations4.js:212 (שורה 4 = y 370-430, מחוץ למסך 360) → בטלפון אי אפשר לגעת בה ואי אפשר לסיים את שלב הכיבוד (רמות 1-2)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, still:phone/16-end-budget.jpg; code:src/game/h139/act3d.js:136 (direction=rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px; רמז שלב החתייה נראה כ-12px: still:phone/05-play-early.jpg); measure:profiles.phone.hud.smallText (כפתורי gm-db בגופן 10.5px)" },
+        { "test_he": "ניגודיות וטקסט לא חתוך", "result": "fail", "evidence": "still:phone/16-end-budget.jpg (הודעת 'לרגלי הכבש' עולה לתוך פס הרמז ונכתבת עליו; תווית 'כסף 1.8 קב' מכסה את גלולת 'עד כאן בנוי המשחק')" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:252-254 (האמה = עמודות כחולות; התווית שלה מתחת לפס הרמז, כך שנשאר רק הצבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:24 (הפעימה היא שינוי גודל, לא הבהוב)" }
+      ]
+    },
+    "15": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "measure:profiles.phone.play.act.hint (לשון משנה: 'הילך והילך', 'חותים', 'מערים'); הטון מכבד, ההבנה לא" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:237,239 (מחתה, קב, אמה, כבש, פסכתר, חותים, מערים — בלי תמונה); still:phone/06-hit.jpg (אין מחתה, אין גחלים, אין כבש על המסך)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:214-260 (אין קישור ואין הפחדה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון גחלת אחת מחוץ למסך: אי אפשר לסיים את הכיבוד לאמה",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:212 (mcOrg: y=130, תא 60px, 5 שורות → עד y=430)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:44 (y=(i*3+1+n)%5: בביקור ראשון גחלת 1 בשורה 4)" },
+        { "type": "measure", "ref": "profiles.phone.viewport.height=360" }
+      ],
+      "child_impact_he": "הילד מזיז את כל הגחלים שהוא רואה, והשלב לא נגמר. גחלת שאי אפשר לראות או לגעת בה. הוא תקוע בלי לדעת למה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:15 (פאנלים ומיקומים בפיקסלים קבועים, לא לפי גובה המסך)",
+      "fix_he": "לגזור את גודל התא ואת y מגובה המסך (לפחות 5 שורות בין הרמז לתחתית), ולבדוק שכל גחלת בתוך המסך.",
+      "retest_he": "800×360 ו-640×360, רמה 1 ורמה 2, ביקור ראשון: כל הגחלים נראות ונוגעים בכולן עד הסוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם ריק בזמן המשחקון: מסך אפור בלי מזבח, בלי גחלים ובלי מחתות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg, phone/16-end-budget.jpg, pc/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:220 (המחתות הן שני גלילים חשופים A.cyl 0.45×0.12; אין גחלים בתלת-ממד)" }
+      ],
+      "child_impact_he": "הילד רואה מלבנים עם מילים על רקע אפור. אין מחתה להטות ואין גחלים 'זוהרות' לבחור. זה מרגיש כמו טופס, לא כמו עבודה במקדש.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/world/grid.js:2416 (MA.cam) + src/game/h139/act3d.js:162",
+      "fix_he": "לבדוק את זווית המצלמה (נראה שהיא בתוך קיר או מול משטח); לבנות מחתת כסף, מחתת זהב וגחלים כנכסים תלת-ממדיים ולהציג עליהם את ההטיה והזרם.",
+      "retest_he": "צילום בשלב החתייה ובשלב ההערה: המזבח, שתי המחתות והגחלים בפריים, בגודל 30% מהרוחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה: חומת טקסט של 13 מילים ובלי יד",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.act.hint" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:239; src/game/h160/kit160.js:30" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא שני משפטים בלשון משנה. הוא לוחץ על מה שפועם, ובשלב ההערה לוחץ על ⤴ ולא קורה כלום, כי צריך לגרור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:30 (stationAct: רק A.hint, בלי A.hand)",
+      "fix_he": "שורה אחת לכל צעד ('הטו למעלה', 'הזיזו את הזהב'), ויד מונפשת שמדגימה את הגרירה עצמה ונעלמת אחרי הצלחה ראשונה.",
+      "retest_he": "צילום בכל שלב: שורה של עד 5 מילים ויד; אחרי מגע נכון היד נעלמת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3 (שבת): כיסוי מלא בפסכתר בלתי אפשרי, וההנחה סופית",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:44 (בביקור ראשון גחלים ב-(0,1) ו-(2,4): מרחק 3.6 תאים)" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:13,65-68 (COVER=1.45 → קוטר 2.9 תאים; הנחה אחת)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:257 (אחרי השחרור הפסכתר נעלם מהציור)" }
+      ],
+      "child_impact_he": "גם בהערה מושלמת אי אפשר לכסות את כל הגחלים. הילד נכשל, לא רואה איפה הפסכתר נחת ומה נשאר גלוי, ואין ניסיון שני. זה מרגיש לא הוגן.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לפזר את הגחלים כך שכיסוי מלא אפשרי (או להגדיל את הפסכתר), להשאיר אותו מצויר במקום שהונח ולסמן בעולם גחלת שנשארה גלויה; לאפשר להרים ולהניח שוב לפני אישור.",
+      "retest_he": "רמה 3, ביקור ראשון: קיימת הנחה שמכסה הכול; אחרי הנחה רואים את הפסכתר ואת מה שבחוץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעויות לא נראות ולא ניתנות לתיקון",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-machta.js:20-25 (חתייה שגויה מסיימת את השלב)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:226 ('קודם הזיזו אותן' אחרי שכבר אי אפשר)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:222 (שפיכה = רטט 10ms בלבד)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:234 (דחיפה לקיר או לגחלת אחרת: שקט)" }
+      ],
+      "child_impact_he": "הילד שופך גחלים ולא רואה זאת (במחשב גם לא מרגיש). אומרים לו 'קודם הזיזו' כשכבר מאוחר. הוא לא מבין מה עשה לא טוב.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:150 (A.pop טקסט בלבד)",
+      "fix_he": "גחלים שנופלות ליד מחתת הזהב בעולם; חתייה שגויה מחזירה את הגחלים ומאפשרת שוב; טלטול קטן וצליל לדחיפה חסומה.",
+      "retest_he": "רצף פריימים בשפיכה ובדחיפה חסומה: רואים מה קרה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שליטת ההערה: כפתורי פינה שנראים כמו הקשה אבל דורשים גרירה, והזהב קופץ",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:232 (aim = (x − מרכז הכפתור)/120: מגע במרכז המחצית השמאלית מקפיץ את המחתה לקצה)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:249 (A.button '⤴' 'הטו')" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "הילד מקיש על 'הטו' ולא קורה כלום. נוגע בצד שמאל, ומחתת הזהב קופצת לקצה. הוא לא מחזיק את המחתה, הוא מפעיל שלט.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:70 (A.left/A.right פינות קבועות)",
+      "fix_he": "לגרור את מחתת הזהב עצמה (תנועה יחסית מנקודת המגע), ולהטות את מחתת הכסף בגרירה עליה; להסיר את הכפתורים או לצייר אותם כחץ גרירה.",
+      "retest_he": "מגע ראשון בכל מקום בחצי שמאל לא מזיז את המחתה; הקשה על ⤴ מראה הדגמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התווית 'האמה' ושורת הרשת העליונה מתחת לפס הרמז; הודעות עולות על הרמז",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:254 (y=114) מול src/game/h139/act3d.js:177 (פס 96–134)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:237 (pop ב-y=164 עולה 40px)" },
+        { "type": "still", "ref": "phone/13-burst-hit-7.jpg, phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד לא יודע לאן לדחוף: היעד מסומן רק בכחול. שתי שורות טקסט נכתבות זו על זו ואי אפשר לקרוא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (A.hintY קיים אבל לא בשימוש כאן)",
+      "fix_he": "להשתמש ב-A.hintY או להוריד את הרשת; להציג הודעות מתחת לפס הרמז ולא לתוכו.",
+      "retest_he": "צילום שלב הכיבוד בטלפון: 'האמה' קריאה, אין טקסט על טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראה בגופן קטן, ותגית הכסף מכסה את ה-HUD",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (רמז מתכווץ עד 11px)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (רמז כ-12px), phone/16-end-budget.jpg ('כסף 1.8 קב' על 'עד כאן בנוי המשחק')" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5–13.5px)" }
+      ],
+      "child_impact_he": "ההוראה הכי חשובה כתובה הכי קטן. במסך קטן בטלפון זול זה כמעט לא קריא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לקצר את הרמז במקום לכווץ אותו (מינימום 16px); למקם את תגית הכסף לפי גובה המסך מתחת ל-HUD.",
+      "retest_he": "מדידת גופן הרמז בכל שלב ב-800×360 וב-640×360: 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולת מפתחים 'עד כאן בנוי המשחק… (בבנייה)' וצ'יפים קטנים פתוחים בזמן המשחקון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: gm-pill 'עד כאן בנוי המשחק השלב הבא: חנוכת הבית (בבנייה)' box [231,58,338,38]; gm-chip בגובה 34px; gm-db גופן 10.5" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "שליש עליון של המסך תפוס בכפתורים ובהודעה שהמשחק לא גמור. ילד שלוחץ בטעות נזרק מהמשחקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-top)",
+      "fix_he": "בזמן משחקון להסתיר את הגלולה ואת כפתורי gm-db, ולהשאיר רק ניקוד ורצף.",
+      "retest_he": "צילום משחקון בטלפון: אין כפתור מתחת ל-48px ואין הודעת 'בבנייה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחי משנה בלי המחשה: חותים, קב, אמה, כבש, פסכתר, מערים",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:237,239,245" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'קב' או 'אמה' ולא רואה אותם במסך. 'זהב 2.2/3' עם שבר עשרוני לא אומר לו כמה חסר.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות כל דבר בעולם עם התווית שלו (חץ אל האמה, מחתה שמתמלאת), ולהחליף מספרים עשרוניים במילוי חזותי.",
+      "retest_he": "ילד בן 8–9 מסביר במילים שלו מה עשה בכל שלב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חוסר עקביות: 'הילך והילך' ברמז מול 'אילך ואילך' בכפתור, ומונה 0/2 כשברמה 1 מספיק אחד",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:239 מול :242" },
+        { "type": "code", "ref": "src/game/h160/m-machta.js:22 (ברמה 1 מספיקה הזזה אחת)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד חושב שצריך שתי הזזות ושהמילה בכפתור אחרת מההוראה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "כתיב אחד ('אילך ואילך' כמו במשנה) ומונה לפי הרמה.",
+      "retest_he": "צילום שלב החתייה ברמה 1 וברמה 2.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בשלב החתייה הכפתור הבא פועם בצהוב ושאר הכפתורים עמומים, כך שהילד יודע במה לגעת (still:phone/05-play-early.jpg). אין טיימר ואין ניקוד שלילי.",
+    "worst": "בטלפון השורה התחתונה של רשת הגחלים מחוץ למסך, והמשחקון לא נגמר. בנוסף, המסך אפור וריק: אין מזבח, אין מחתות ואין גחלים, רק מלבנים עם מספרים.",
+    "prototype": "כל המשחקון הוא ציור דו-ממדי על קנבס מעל עולם ריק: מלבן 'כסף', מלבן 'זהב', רשת משבצות ועיגולים כתומים. המחתות בתלת-ממד הן שני גלילים ולא נראות. במחשב העכבר הוא אצבע אחת, כך שאי אפשר להטות ולכוון את הזהב יחד.",
+    "needs_live": [
+      "האם ילד בן 9–10 מבין בלי עזרה שצריך לגרור למעלה כדי להטות",
+      "נוחות שני אגודלים בהערה (הטיה ביד ימין וכיוון ביד שמאל בו זמנית)",
+      "הרטט בשפיכה: האם מורגש בכלל במכשיר אנדרואיד זול",
+      "רמות 2 ו-3 לא צולמו (row time budget): החריצים והפסכתר",
+      "640×360 לא צולם",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד קובע שקב אחד תמיד מתפזר ('ONE kav always scatters (the source)'). המשנה מנסחת זאת כמקרה: 'נתפזר ממנו כקב גחלים', לא כחובה.",
+      "rule_or_source": "תמיד ה, ה: \"נתפזר ממנו כקב גחלים היה מכבדן לאמה\"; כלל 37 (כל טענה עם מקור)",
+      "verified": false
+    },
+    {
+      "claim_he": "ברמז כתוב 'הילך והילך', ובמשנה (וגם בכפתור) 'אילך ואילך'.",
+      "rule_or_source": "תמיד ה, ה: \"ופנה את הגחלים אילך ואילך\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון המשחקון לא נגמר: גחלת אחת ברשת הכיבוד מחוץ למסך. העולם בזמן המשחק אפור וריק, וההדרכה היא שני משפטים בלשון משנה בלי יד ובלי הדגמה. טעויות לא נראות ואי אפשר לתקן אותן, וברמה 3 אי אפשר בכלל לכסות את כל הגחלים."
+}

@@ -1,5 +1,7 @@
 // People, priests, Levites, doves, fire and the column of smoke. Also the shared animal herd (animals.js) and blob
 // shadows, and the hook through which the service layer (avodah3d.js) is advanced every frame (addUpdater).
+import { GOVA1 } from './game/dmuyot/gova.js'; import { leviId, DU } from './game/olam/leviim/duchan.js';   // ── leviim ──
+import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { rng } from './util.js';
 import { MENOROT } from './temple.js';
@@ -15,7 +17,7 @@ function particleMat(tex, color, additive) {
     // a torch's or a lamp's sprites seen from a close camera no longer stack into a white blob (the owner's shot 2, the pen at dawn)
     vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale; uniform float uNear;
       void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vA = alpha * mix(1.0, 0.12 + 0.88 * clamp((length(mv.xyz) - 6.0) / 34.0, 0.0, 1.0), uNear);
-        gl_PointSize = size * scale / max(1.0, -mv.z); gl_Position = projectionMatrix * mv; }`,
+        float ps = size * scale / max(1.0, -mv.z); float pm = 0.3 * scale; if (uNear < 0.5 && ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; } gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
       void main(){ vec4 t = texture2D(map, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)); gl_FragColor = vec4(color * t.rgb, t.a * vA); }`,
     transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -104,11 +106,18 @@ export function buildLife(scene, tex) {
   const inCourts = (x, y, z, c) => y >= 5.9 && x > -205 && x < 160 && Math.abs(z) < 86 && c !== LEVI;
   // (the floor as the world draws it, cached on a 2-amah grid: the courts stand higher than the old crowd's fixed heights)
   const gC = new Map();
-  const floorAt = (x, z, y0) => { const k = Math.round(x / 2) * 100000 + Math.round(z / 2); let y = gC.get(k); if (y === undefined) { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : null; } catch (e) { y = null; } if (y !== null) gC.set(k, y); } return y === null || y === undefined ? y0 : Math.max(y, y0); };
+  // ── tzevet-5 ── (F9-45: on the fifteen steps and the duchan's a cell of 2 amot covers four steps: half an amah there; ?pB=0 = as before)
+  const STEP5 = !/[?&#]pB=0\b/.test(location.search + location.hash);
+  const floorAt = (x, z, y0) => { const k = STEP5 && x > -14 && x < 32 && Math.abs(z) < 24 ? 5e8 + Math.round(x * 2) * 100000 + Math.round(z * 2) : Math.round(x / 2) * 100000 + Math.round(z / 2); let y = gC.get(k); if (y === undefined) { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : null; } catch (e) { y = null; } if (y !== null) gC.set(k, y); } return y === null || y === undefined ? y0 : Math.max(y, y0); };
   setInterval(() => gC.clear(), 30000);
   const cast = createActors({ scene, ground: (x, z) => floorAt(x, z, 0), max: 8, maxItems: 8, dmutMax: DAY_MAX, tag: 'life' });
   const kindOf = (c, i) => (c === WHITE ? 'kohen' : c === LEVI ? 'levite' : i % 3 === 1 ? 'woman' : 'pilgrim');
-  const people = st.map(([x, y, z, rot, c], i) => { const a = cast.add(kindOf(c, i), x, z, { ground: (X, Z) => floorAt(X, Z, y), yaw: rot, col: c === WHITE || c === LEVI ? undefined : '#' + c.getHexString() }); a.court = inCourts(x, y, z, c); a.visT = a.vis = 0; return a; });
+  // ── leviim ── (forty with empty hands looked every way: twenty on the steps now, their faces to the court of the women, each with his instrument or his voice; on the duchan the
+  // twelve of olam/hamon.js stand in the middle, these go on from them on both sides, "and they may add without end", Arakhin 2:6)
+  let n9 = 0;
+  const levi9 = (a, x, z) => { const up = x > 0, i = n9++; a.dmutId = leviId(i, 3); a.cast = true; if (up) { const j = Math.round((Math.hypot(x - 10, z) - 6.25) * 2), q9 = Math.round((Math.atan2(z, x - 10) + 1.2) / (2.4 / 7)); if ((q9 + (j - 1) / 3) % 2) { a.cleared = a.off9 = true; return; } a.yaw = Math.PI / 2 - 0.3 * Math.atan2(z, x - 10); a.neg = { maalot: true, kind: ['shir', 'kinor', 'nevel', 'shir', 'kinor'][i % 5], song: (t) => (t / 50) % 1 < 0.75 }; }
+    else { if (Math.abs(z) < 13) { a.cleared = a.off9 = true; return; } a.x = DU.up[0]; a.yaw = -Math.PI / 2; a.neg = { duchan: true, kind: i % 3 ? 'shir' : 'kinor', song: (t) => (t / 64) % 1 < 0.8 }; } };
+  const people = st.map(([x, y, z, rot, c], i) => { const a = cast.add(kindOf(c, i), x, z, { ground: (X, Z) => floorAt(X, Z, y), yaw: rot, col: c === WHITE || c === LEVI ? undefined : '#' + c.getHexString() }); a.court = inCourts(x, y, z, c); a.visT = a.vis = 0; if (GOVA1 && c === LEVI) levi9(a, x, z); return a; });
   const showN = (list, n) => list.forEach((a, i) => { a.visT = i < n && !a.cleared ? 1 : 0; });
 
   /* ── walkers ── */
@@ -146,12 +155,24 @@ export function buildLife(scene, tex) {
   const DC = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, dW = DC('#F4F2EE'), dT = DC('#6F777F'), dB = DC('#D8DADC'), dH = DC('#8C949C');
   dg.setAttribute('color', new THREE.BufferAttribute(new Float32Array([...dB, ...dT, ...dW, ...dB, ...dW, ...dT, ...dB, ...dT, ...dT, ...dH, ...dH, ...dH]), 3));
   dg.computeVertexNormals();
+  // ── tzevet-10 ── (?or=0 = the flat paper bird) a round body, a neck and head with a bill, wings of two joints with flight feathers' tips, and a fanned tail; and a bird that comes near the eye shrinks away instead of crossing the screen like a kite
+  if (OR) {
+    const P = [], C = [], tri = (a, b, c, ca, cb, cc) => { P.push(...a, ...b, ...c); C.push(...ca, ...(cb || ca), ...(cc || ca)); };
+    const RG = [[-0.95, 0.07, 0.03], [-0.6, 0.2, 0], [-0.1, 0.29, -0.03], [0.35, 0.24, 0], [0.62, 0.14, 0.06], [0.82, 0.13, 0.12], [1.0, 0.09, 0.13], [1.08, 0.03, 0.11], [1.2, 0.008, 0.08]], N7 = 7, col = (i, k) => i >= 7 ? DC('#5A4A44') : i >= 4 ? dH : (Math.sin(k / N7 * 6.283) > 0 ? dW : dB), at = (i, k) => { const [z, R7, y] = RG[i], a7 = k / N7 * 6.283; return [Math.cos(a7) * R7, y + Math.sin(a7) * R7 * 0.9, z]; };
+    for (let i = 0; i < RG.length - 1; i++) for (let k = 0; k < N7; k++) { tri(at(i, k), at(i + 1, k), at(i, k + 1), col(i, k), col(i + 1, k), col(i, k + 1)); tri(at(i + 1, k), at(i + 1, k + 1), at(i, k + 1), col(i + 1, k), col(i + 1, k + 1), col(i, k + 1)); }
+    for (const sd of [-1, 1]) {
+      const v = (x, y, z) => [x * sd, y, z], A7 = v(0.12, 0.1, 0.45), B7 = v(0.12, 0.08, -0.45), J = v(0.95, 0.3, 0.62), K = v(0.95, 0.24, -0.4), TP = [[1.5, 0.33, 0.42, -0.42], [1.85, 0.35, 0.2, -0.4], [2.1, 0.36, -0.02, -0.38], [2.25, 0.36, -0.2, -0.36]];
+      tri(A7, J, B7, dW); tri(J, K, B7, dW, dB, dB); let pf = J, pb = K; for (const [x, y, zf, zb] of TP) { const f7 = v(x, y, zf), b7 = v(x - 0.12, y - 0.04, zb), n7 = v(x - 0.3, y - 0.03, zb + 0.16); tri(pf, f7, pb, dB, dT, dT); tri(f7, b7, pb, dT, dT, dT); tri(pb, b7, n7, dT); pf = f7; pb = b7; }
+    }
+    for (let k = 0; k < 5; k++) { const a7 = (k - 2) * 0.17, b7 = (k - 1) * 0.17 - 0.03, o7 = [0, 0.05, -0.75], e = (q7, R7) => [Math.sin(q7) * R7, 0.05 - Math.abs(q7) * 0.05, -0.75 - Math.cos(q7) * R7]; tri(o7, e(a7 - 0.09, 0.85), e(b7 - 0.09, 0.85), dB, dT, dT); }
+    dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); dg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(C), 3)); dg.computeVertexNormals();
+  }
   const doves = new THREE.InstancedMesh(dg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), 16);
   const D = [...Array(16)].map(() => ({ cx: -110 + (r() - 0.5) * 120, cz: (r() - 0.5) * 140, R: 90 + r() * 170, y: 122 + r() * 50, w: (0.07 + r() * 0.07) * (r() < 0.5 ? -1 : 1), a: r() * 6.28, f: r() * 6.28 }));
-  doves.frustumCulled = false; scene.add(doves);
+  doves.frustumCulled = false; scene.add(doves); let dvEye = null; if (OR) doves.onBeforeRender = (R7, S7, c7) => { if (c7.isPerspectiveCamera) dvEye = new THREE.Vector3().setFromMatrixPosition(c7.matrixWorld); };
 
   /* ── fire, smoke ── */
-  const FIRE = [-29.5, 25.4, -3.5], KET = [-49.5, 25.3, 6.5], NAZ = [121, 9.3, 50];
+  const FIRE = [-29.5, 25.4, -3.5], KET = [-49.5, 25.3, 6.5], NAZ = OR ? [121, 7.4, 50] : [121, 9.3, 50];
   const smokeCol = new THREE.Color('#DDD4C9');
   // "ולא נצחה הרוח את עמוד העשן" — a straight column
   const smoke = new Emitter(120, particleMat(tex.puff, smokeCol, false), (e, i) => {
@@ -163,6 +184,8 @@ export function buildLife(scene, tex) {
     e.pos[i * 3] += dt * Math.sin(t * 0.3 + e.seed[i] * 6.28) * 0.35;
     e.size[i] = (2.4 + k * 26 + e.seed[i] * 2) * (0.7 + 0.3 * sm);
     e.alpha[i] = Math.min(1, e.age[i] / 3.5) * Math.pow(1 - k, 1.0) * Math.min(0.95, 0.62 * sm);
+    // ── tzevet-10 ── (object 99: a white ball half the altar wide lay over the altar and the men on it. A straight thin column now, clear low down)
+    if (OR) { e.size[i] = (1.7 + k * 12 + e.seed[i] * 1.4) * (0.7 + 0.3 * sm); e.alpha[i] *= 0.62; }
   });
   const flameCol = new THREE.Color(3.2, 1.55, 0.55);
   const spawnAt = (P, spread, life) => (e, i) => {
@@ -179,11 +202,11 @@ export function buildLife(scene, tex) {
   const flames = [
     new Emitter(46, fmGreat, spawnAt(FIRE, 4.5, 0.9), greatStep),
     new Emitter(14, fm, spawnAt(KET, 1.6, 0.7), flameStep(3.5, 2.6)),
-    new Emitter(10, fm, spawnAt(NAZ, 1.4, 0.7), flameStep(3, 2.2)),
+    new Emitter(10, fm, spawnAt(NAZ, OR ? 1.1 : 1.4, OR ? 0.15 : 0.7), OR ? flameStep(1.1, 0.9) : flameStep(3, 2.2)),
   ];
   const nightFlames = [];
   for (const [x, z] of MENOROT) for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) nightFlames.push([x + dx, 55.4, z + dz]);
-  const menFl = new Emitter(nightFlames.length * 4, fm, (e, i) => { const P = nightFlames[Math.floor(i / 4)]; e.pos.set([P[0] + (r() - 0.5) * 1.2, P[1], P[2] + (r() - 0.5) * 1.2], i * 3); e.life[i] = 0.6 + r() * 0.5; e.seed[i] = 0.8 + r() * 0.6; }, flameStep(4, 4.2));
+  const menFl = new Emitter(nightFlames.length * 4, fm, (e, i) => { const P = nightFlames[Math.floor(i / 4)]; e.pos.set([P[0] + (r() - 0.5) * 1.2, P[1], P[2] + (r() - 0.5) * 1.2], i * 3); e.life[i] = 0.6 + r() * 0.5; e.seed[i] = 0.8 + r() * 0.6; }, OR ? flameStep(3, 2.1) : flameStep(4, 4.2));   // (tzevet-10: four flames in four bowls; they ran into one white cloud)
   const torchPos = [[-95, 27, -78.8], [-38, 27, -78.8], [-160, 27, 78.8], [-118, 27, 78.8], [-38, 27, 78.8], [10.9, 34.5, -6], [10.9, 34.5, 6], [150.9, 27, -6], [150.9, 27, 6], [-160, 25, -83.8], [285.9, 21, -7], [285.9, 21, 7]];
   const torches = new Emitter(torchPos.length * 3, fm, (e, i) => { const P = torchPos[Math.floor(i / 3)]; e.pos.set([P[0] + (r() - 0.5) * 0.4, P[1], P[2] + (r() - 0.5) * 0.4], i * 3); e.life[i] = 0.5 + r() * 0.4; e.seed[i] = 0.7 + r() * 0.5; }, flameStep(2.4, 2.4));
   for (const e of [smoke, ...flames]) scene.add(e.points);
@@ -191,7 +214,7 @@ export function buildLife(scene, tex) {
 
   const fireLight = new THREE.PointLight('#FF8A3A', 120, 0, 2); fireLight.position.set(FIRE[0], FIRE[1] + 5, FIRE[2]);
   scene.add(fireLight);
-  const menLights = MENOROT.map(([x, z]) => { const L = new THREE.PointLight('#FFB35A', 0, 0, 2); L.position.set(x, 58, z); L.visible = false; scene.add(L); return L; });
+  const menLights = MENOROT.map(([x, z]) => { const L = new THREE.PointLight('#FFB35A', 0, 0, 2); L.position.set(x, OR ? 72 : 58, z); L.visible = false; scene.add(L); return L; });
   const menHome = menLights.map((L) => L.position.clone());
 
   // ── world12 ── the lamps hung for Chanukat HaBayit (the owner, 29.9 20:37: "והרבה אור"): little oil lamps along the courts'
@@ -265,6 +288,7 @@ export function buildLife(scene, tex) {
       q.setFromAxisAngle(up, -d.a + (d.w > 0 ? 0 : Math.PI));
       s3.set(1.4, 0.35 + Math.abs(Math.sin(T * 9 + d.f)) * 1.3, 1.4);
       p.set(x, d.y + Math.sin(T * 0.7 + d.f) * 3, z);
+      if (OR && dvEye) { const n7 = Math.hypot(p.x - dvEye.x, p.y - dvEye.y, p.z - dvEye.z); s3.multiplyScalar(n7 < 45 ? 0 : n7 < 75 ? (n7 - 45) / 30 : 1); }
       M.compose(p, q, s3); doves.setMatrixAt(i, M);
     });
     doves.instanceMatrix.needsUpdate = true;
@@ -301,7 +325,7 @@ export function buildLife(scene, tex) {
     // lights: the site, the builder's lantern); [2] and [3] light only the finished Temple's menorot.
     menLights.forEach((L, i) => {
       L.visible = S.night && (full || i < 2);
-      if (full) { L.position.copy(menHome[i]); L.color.set('#FFB35A'); L.distance = 0; L.decay = 2; L.intensity = S.night ? 5200 * S.menK : 0; }   // ── polish23 ── (menK: the Temple day's dark night lets the menorot light the House, not the whole court)
+      if (full) { L.position.copy(menHome[i]); L.color.set('#FFB35A'); L.distance = 0; L.decay = 2; L.intensity = S.night ? (OR ? 7600 : 5200) * S.menK : 0; }   // ── polish23 ── (menK: the Temple day's dark night lets the menorot light the House, not the whole court)
       else if (i > 1) L.intensity = 0;
     });
   }
@@ -328,7 +352,7 @@ export function buildLife(scene, tex) {
     // and back (rect null) — the field east of the altar holds only the shift's own people; the camera behind the kohen never stands in a head ── /flow31 ──
     clearField(r) {
       let n = 0;
-      st.forEach(([x, y, z], i) => { const inR = !!(r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0)); people[i].cleared = inR; if (inR) n++; });
+      st.forEach(([x, y, z], i) => { const inR = !!(r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0)); people[i].cleared = inR || !!people[i].off9; if (inR) n++; });
       apply(); return n;
     },
     // ── b158 ── the walkers (the priests going up and down the kevesh, the court's passers) out while an act holds the kevesh or the

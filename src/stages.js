@@ -2,6 +2,10 @@
 // (Mount Moriah) with its boulders, footprints and pins, foundation works, scaffolding, a treadwheel
 // crane, workers, and the builder hero (הבנאי). The game logic drives it through createStages(ctx).
 // 1 unit = 1 amah; +x east, +z south, +y up. Hot loops reuse preallocated objects (no per-frame garbage).
+import { bushGeo, leafMat } from './game/olam/tnu-etz.js';
+import { OR } from './game/olam/tnu-or.js';
+import { lump } from './game/olam/tnu-even.js';
+import { fieldKit } from './game/olam/tnu-field.js';   // ── bamai-2 ──
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildMaterial, setBuilding, buildDepthMaterial, BUILD_TIME, revealUniforms, jointUniforms, XRAY, xrayCode } from './batch.js';   // ── twin18 ── (XRAY) ── /twin18 ──
@@ -18,6 +22,8 @@ import { attachHeroKlei } from './game/dmuyot/hero-klei.js';   // ── m168j �
 import { dmutOn } from './game/dmuyot/gova.js';   // ── m168 ──
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168o ── (the site's workers: Meshy figures)
 import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
+import { HERO_K } from './game/dmuyot/gova.js';   // ── bamai-1 ──
+import { KELIM } from './game/olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 const CG = (() => {
   const K = 24, R0 = -12, R1 = 23, NR = R1 - R0 + 1, PITS = G_BOOK.pits, NC = K * NR, N = NC + PITS.length;
   const idOf = (k, r) => (k >= 0 && k < K && r >= R0 && r <= R1 ? k * NR + (r - R0) : -1);
@@ -30,6 +36,7 @@ const CG = (() => {
 })();
 // ── /h115 ──
 
+const OLD5 = /[?&#]olam=old\b/.test(String(globalThis.location && location.search) + String(globalThis.location && location.hash));   // ── tzevet-5 ── (cranes off the duchan's steps and the carts' lane)
 export const STAGE_IDS = ['har', 'wall', 'sorag', 'gates', 'nashim', 'nikanor', 'lishka', 'yesod', 'sovev', 'guf', 'karnot', 'kiyor', 'ulam', 'heichal', 'kodesh'];
 const FOUND = 0.15;   // progress below which the site is in its foundation phase
 
@@ -114,7 +121,7 @@ const DEF = {
   },
   yesod: {
     foot: [[-54, -19.5, -22, 12.5]], base: 16, stone: 'field',
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 24, reach: 13 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 24, reach: 13 },
     // (wave 4: the site's camera from the north-east, so the line of sight passes north of the Nikanor gatehouse, which hid the
     // whole altar from the old east view once it was built; the builder, the hot spot and the crews on the east and north faces)
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 32 }, crew: [6, 5],
@@ -124,24 +131,24 @@ const DEF = {
     scaff: { lift: 3, gap: 4, rows: 1, runs: [
       [[-53, -18.5], [-23, -18.5], [0, -1], 16, 22.5], [[-23, -18.5], [-23, 11.5], [1, 0], 16, 22.5],
       [[-53, 11.5], [-23, 11.5], [0, 1], 16, 22.5], [[-53, -18.5], [-53, 11.5], [-1, 0], 16, 22.5]] },
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 24, reach: 14 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 24, reach: 14 },
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 32 }, crew: [6, 5],
   },
   guf: {
     foot: [[-54, -19.5, -22, 12.5], [-46, 12.5, -30, 42.5]], base: 16, stone: 'field',
     scaff: { lift: 3, gap: 4, rows: 1, runs: [
       [[-52, -17.5], [-24, -17.5], [0, -1], 16, 25.5], [[-24, -17.5], [-24, 10.5], [1, 0], 16, 25.5], [[-52, -17.5], [-52, 10.5], [-1, 0], 16, 25.5]] },
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 32 }, crew: [6, 5],
   },
   karnot: {
     foot: [[-54, -19.5, -22, 12.5]], base: 16, stone: 'field',
-    crane: { mode: 'ground', x: -13, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
+    crane: { mode: 'ground', x: OLD5 ? -13 : -17, z: -31, dir: [-0.69, 0.72], H: 26, reach: 15 },
     spot: { x: -16.5, z: -4, face: [-24, -4], r: 'az' }, view: { az: -60, el: 36 }, crew: [5, 4],
   },
   kiyor: {
     foot: [[-66, 17.5, -61, 22.5]], base: 16, stone: 'bronze',
-    crane: { mode: 'ground', x: -63, z: 30, dir: [0, -1], H: 16, reach: 9.5 },
+    crane: { mode: 'ground', x: OLD5 ? -63 : -64, z: 30, dir: [0, -1], H: 16, reach: 9.5 },
     spot: { x: -55, z: 22, face: [-63.5, 20], r: 'az' }, view: { az: 30, el: 32 }, crew: [3, 3],
   },
   ulam: {
@@ -507,17 +514,22 @@ function makeHill(T) {
     if (BOULDERS.some((b) => Math.hypot(x - b[0], z - b[1]) < b[2] + 6)) continue;   // ── site9 ── (none in the boulder field's rocks)
     bushes.push([x, y, z, tree ? k * 1.7 : k, r() * 6.28, rockish ? 1 : tree ? 2 : 0]);
   }
-  const bg = new THREE.IcosahedronGeometry(1, 0);
-  const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: true }), bushes.length);
+  const bg = OR ? lump(1, 5, 1.9, 3) : lump(1, 2);
+  const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR, map: OR ? T.rock.map : null }), bushes.length);   // ── tzevet-10 ── (the bedrock lay on the slope like white plates)
   { const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), cc = new THREE.Color(), e = new THREE.Euler();
     const pal = ['#5F7040', '#6C7A45', '#56673A', '#76834B'].map((h) => new THREE.Color(h)), rk = ['#BFB6A1', '#B3A993', '#C8C0AD'].map((h) => new THREE.Color(h)), ol = new THREE.Color('#7D8A63');
     bushes.forEach(([x, y, z, k, a, kind], i) => {
-      if (kind === 1) { e.set((r() - 0.5) * 0.4, a, (r() - 0.5) * 0.4); q.setFromEuler(e); p.set(x, y - k * 0.16, z); s.set(k * 1.7, k * 0.34, k * 1.25); cc.copy(rk[i % 3]); }
+      if (kind === 1) { e.set((r() - 0.5) * 0.4, a, (r() - 0.5) * 0.4); q.setFromEuler(e); p.set(x, y - k * (OR ? 0.24 : 0.16), z); s.set(k * (OR ? 1.45 : 1.7), k * (OR ? 0.55 + 0.25 * ((i * 7) % 5) / 5 : 0.34), k * (OR ? 1.05 : 1.25)); cc.copy(rk[i % 3]); if (OR) cc.multiplyScalar(0.92); }
       else if (kind === 2) { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), a); p.set(x, y + k * 0.75, z); s.set(k * 1.25, k * 0.8, k * 1.2); cc.copy(ol); }
       else { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), a); p.set(x, y + k * 0.3, z); s.set(k * 1.3, k * 0.75, k * 1.1); cc.copy(pal[i % 4]); }
       M.compose(p, q, s); bm.setMatrixAt(i, M); bm.setColorAt(i, cc);
     }); }
   bm.castShadow = true; bm.receiveShadow = true; bm.frustumCulled = false;
+  if (OR) {   // ── tzevet-10 ── (object 61: the scrub was one sharp green lump each. The rocks stay stones, the plants are leafy: a second body on the same places)
+    const K = new Float32Array(bushes.map((b) => (b[5] === 1 ? 1 : 0))), only = (m, rock) => { const old = m.onBeforeCompile; m.onBeforeCompile = (s, R) => { if (old) old.call(m, s, R); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aK;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed *= ' + (rock ? 'aK;' : '(1.0 - aK);')); }; m.customProgramCacheKey = () => 'bush10' + rock; return m; };
+    const lg = bushGeo(), bf = new THREE.InstancedMesh(lg, only(leafMat('bush'), 0), bushes.length); lg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); bg.setAttribute('aK', new THREE.InstancedBufferAttribute(K, 1)); only(bm.material, 1);
+    bf.instanceMatrix = bm.instanceMatrix; bf.instanceColor = bm.instanceColor; bf.receiveShadow = true; bf.frustumCulled = false; bf.name = 'scrub-leaves'; bm.add(bf);
+  }
   // ── site12 ── the scrub stays on the hill until the works reach it (v21 cleared it all at the first course): gone under the
   // fill and the spoil tipped just above it, and from the cut crest with its benches
   const bushM = bushes.map((_, i) => { const M = new THREE.Matrix4(); bm.getMatrixAt(i, M); return M; }), ZM = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -560,17 +572,19 @@ const BOULDERS = [[206.3, -8.6, 8.6], [202.3, 15.3, 7.4], [225.9, 10.3, 9.2], [2
 const BORDER = [4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3];
 function makeBoulderChunks(T) {
   // one rock, cut into three pie slices around its vertical axis (fresh stone shows in the cuts)
-  let g = new THREE.IcosahedronGeometry(1, 2);
+  let g = new THREE.IcosahedronGeometry(1, OR ? 7 : 2);   // ── tzevet-10 ── (a cut gem, not a rock: finer, rounded, with its small hollows)
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   g = mergeVerticesSimple(g);
   const p = g.attributes.position, N3 = makeNoise(9);
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     const k = 0.8 + N3(x * 1.7 + 3, z * 1.7 + y * 1.3, 3) * 0.42;
+    if (OR) { const e = 1 + 0.05 * (N3(x * 5.1 + 7, z * 5.1 + y * 4.3, 3) - 0.5) * 2 - 0.035 * Math.max(0, Math.sin(y * 9 + 2 * x)) ** 3; x *= e; y *= e; z *= e; }
     x *= k; y *= k; z *= k;
     if (y < -0.25) y = -0.25 + (y + 0.25) * 0.35;
     p.setXYZ(i, x * 1.08, y * 0.82, z);
   }
+  if (OR) g.computeVertexNormals(); const nv = OR ? g.attributes.normal.array : null;
   const pa = p.array, ix = g.index.array, nt = ix.length / 3;
   const seeds = [0.3, 0.3 + 2.1, 0.3 + 4.2];
   const sector = (x, z) => { let a = Math.atan2(z, x) - seeds[0]; a = ((a % 6.2832) + 6.2832) % 6.2832; return a < 2.1 ? 0 : a < 4.2 ? 1 : 2; };
@@ -586,23 +600,23 @@ function makeBoulderChunks(T) {
     (edgeUse.get(key) || edgeUse.set(key, []).get(key)).push([t, a, b]);
   }
   const V = (k) => [pa[k * 3], pa[k * 3 + 1], pa[k * 3 + 2]];
-  const push = (s, A, B, C, col) => out[s].push(A, B, C, col);
+  const push = (s, A, B, C, col, id = null) => out[s].push(A, B, C, col, id);
   for (let t = 0; t < nt; t++) {
     const a = ix[t * 3], b = ix[t * 3 + 1], c = ix[t * 3 + 2], s = faceOf[t];
     const cy = (pa[a * 3 + 1] + pa[b * 3 + 1] + pa[c * 3 + 1]) / 3;
-    push(s, V(a), V(b), V(c), outer.clone().lerp(outerD, smooth(0.1, -0.25, cy)));
+    push(s, V(a), V(b), V(c), outer.clone().lerp(outerD, smooth(0.1, -0.25, cy)), [a, b, c]);
   }
   for (const list of edgeUse.values()) {
     if (list.length !== 2 || faceOf[list[0][0]] === faceOf[list[1][0]]) continue;
     for (const [t, a, b] of list) {
-      const s = faceOf[t], A = V(a), B = V(b), A2 = [0, A[1], 0], B2 = [0, B[1], 0];
+      const s = faceOf[t], A = V(a), B = V(b); if (OR) for (const Q of [A, B]) { Q[0] *= 0.975; Q[1] = Q[1] > 0 ? Q[1] * 0.975 : Q[1]; Q[2] *= 0.975; } const A2 = [0, A[1], 0], B2 = [0, B[1], 0];
       push(s, B, A, A2, inner); push(s, B, A2, B2, inner);
     }
   }
   const geos = out.map((L) => {
-    const n = L.length / 4, P = new Float32Array(n * 9), Cc = new Float32Array(n * 9), UV = new Float32Array(n * 6);
+    const n = L.length / 5, P = new Float32Array(n * 9), Cc = new Float32Array(n * 9), UV = new Float32Array(n * 6);
     for (let t = 0; t < n; t++) {
-      const [A, B, C, col] = [L[t * 4], L[t * 4 + 1], L[t * 4 + 2], L[t * 4 + 3]];
+      const [A, B, C, col] = [L[t * 5], L[t * 5 + 1], L[t * 5 + 2], L[t * 5 + 3]];
       P.set(A, t * 9); P.set(B, t * 9 + 3); P.set(C, t * 9 + 6);
       for (let q = 0; q < 3; q++) { Cc[t * 9 + q * 3] = col.r; Cc[t * 9 + q * 3 + 1] = col.g; Cc[t * 9 + q * 3 + 2] = col.b; }
       const e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
@@ -610,6 +624,7 @@ function makeBoulderChunks(T) {
       for (let q = 0; q < 3; q++) {
         const Pp = [A, B, C][q];
         const u = ny >= nx && ny >= nz ? [Pp[0], Pp[2]] : nx >= nz ? [Pp[2], Pp[1]] : [Pp[0], Pp[1]];
+        if (nv && L[t * 5 + 4]) { const d = Math.hypot(Pp[0], Pp[2]) || 1e-6, th = Math.atan2(d, Pp[1] + 0.3); u[0] = Pp[0] / d * th * 1.15; u[1] = Pp[2] / d * th * 1.15; }   // (one skin laid from the top down: each face had its own piece)
         UV[t * 6 + q * 2] = u[0] * 0.28; UV[t * 6 + q * 2 + 1] = u[1] * 0.28;
       }
     }
@@ -618,10 +633,11 @@ function makeBoulderChunks(T) {
     G.setAttribute('color', new THREE.BufferAttribute(Cc, 3));
     G.setAttribute('uv', new THREE.BufferAttribute(UV, 2));
     G.computeVertexNormals();
+    if (nv) { const N = G.attributes.normal; for (let t = 0; t < n; t++) { const id = L[t * 5 + 4]; if (id) id.forEach((v, q) => N.setXYZ(t * 3 + q, nv[v * 3], nv[v * 3 + 1], nv[v * 3 + 2])); } }
     return G;
   });
   const dirs = seeds.map((s) => [Math.cos(s + 1.05), Math.sin(s + 1.05)]);
-  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(1.32, 1.32, 1.32), vertexColors: true, map: T.rock.map, roughness: 0.9, flatShading: true });
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(1.32, 1.32, 1.32), vertexColors: true, map: T.rock.map, roughness: 0.9, flatShading: !OR });
   return { geos, dirs, mat };
 }
 // (BufferGeometryUtils.mergeVertices without the attribute juggling: positions only)
@@ -653,7 +669,7 @@ class Puffs {
       uniforms: { map: { value: tex }, color: { value: color }, scale: { value: 600 } },
       vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
         void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = size * scale / max(1.0, -mv.z); gl_Position = projectionMatrix * mv; }`,
+          float ps = size * scale / max(1.0, -mv.z); ${additive ? '' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
       fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
         void main(){ if (vA < 0.004) discard; vec4 t = texture2D(map, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)); gl_FragColor = vec4(color * t.rgb, t.a * vA); }`,
       transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -883,7 +899,12 @@ const GHOST_SOFT = new THREE.Color(1.15, 0.95, 0.62);  // the chapter showcase: 
    Sources for the look: barefoot on the Temple Mount (Berakhot 9:5, "לא יכנס להר הבית ... במנעלו"); the Herodian ashlar's
    drafted margins and flat boss (the stones of the Western Wall, archaeology); the tools (mallet, hammer, chisel, pick,
    wedges, plumb line): illustration of Roman-period masonry. The tunic, head cloth and sash: illustration. */
-const HERO_S = 1.6;
+/** ── bamai-2 ── the surveyors' mark on a stake: a strip of red cloth tied to its head, sagging and creased (it was a flat red board) */
+const degel9 = (put, x, y, z, yaw) => {
+  if (HERO_K === 1) { put(x, y, z, 0.05, 0.7, 1.0, yaw, '#B8352A'); return; }
+  let px = x, pz = z; for (let i = 0; i < 6; i++) { const a = yaw + 0.55 * Math.sin(i * 1.9 + x), w = 0.15; put(px + Math.sin(a) * w / 2, y - 0.32 - 0.035 * i * i, pz + Math.cos(a) * w / 2, 0.025, 0.4 - 0.035 * i, w * 1.08, a, i % 2 ? '#8E3226' : '#A43C2E'); px += Math.sin(a) * w; pz += Math.cos(a) * w; }
+};
+const HERO_S = HERO_K;   // ── bamai-1 ── (dmuyot/gova.js; ?gova=0 = 1.6)
 const HIDE_BODY = '(b < 15.5 || (b > 31.5 && b < 37.5))';   // ── m168 ── the old body's bones (dmuyot/hero-dmut.js BODY_BONES): 0–15 body, 32–37 beards, lids, avnet, belt ── /m168 ──
 const HJ = {   // joints in model space (bind pose)
   hips: [0, 1.15, 0], waist: [0, 1.62, 0], neck: [0, 3.0, 0], shL: [0.5, 2.7, 0], elL: [0.5, 2.1, 0], wrL: [0.5, 1.55, 0],
@@ -1659,6 +1680,8 @@ export function createStages(ctx) {
     st.U.uY.value = 1e6; st.U.uGlow.value.setRGB(0, 0, 0);
     st.mats.forEach((m) => setBuilding(m, !!on));
     for (const m of st.meshes) m.customDepthMaterial = on ? st.depth : undefined;
+    if (on && KELIM && st.lay && st.lay.kind !== 'cast') { try { stonesTo(st, st.lay.N, true); } catch (e) { /* */ } }   // ── tzevet-1 ── (K1-27, 73, 74: a finished site shows ALL its courses: the count stood at 0 and the reveal shader threw the wall, the court's floor and the platform away)
+    for (const m of st.meshes) m.userData.whole5 = () => st.status === 'done';   // ── tzevet-5 ── (R09: such a wall is drawn whole, so the shading pass must see it: main.js HideDuring)
     requestShadow(true);
     return true;
   }
@@ -1839,14 +1862,15 @@ export function createStages(ctx) {
   /* ── foundation props (stakes, ropes, flags, stone piles) in one instanced mesh ── */
   const props = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88 }), 4000);
   props.count = 0; props.castShadow = true; props.receiveShadow = true; props.frustumCulled = false; scene.add(props);
-  const field = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.7, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: true }), 1200);
+  const field = new THREE.InstancedMesh(lump(0.7, 3), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, flatShading: !OR }), 1200);
   field.count = 0; field.castShadow = true; field.frustumCulled = false; scene.add(field);
+  const FK = HERO_K < 1 ? fieldKit(THREE, scene) : null;   // ── bamai-2 ── (heaps, baskets, jars, wheels, oxen: each its own thing)
   // (wave 6) real stones: dressed/drafted ashlars and rough blocks — same materials (and programs) as props / field
   const ashGeo = ashlarGeometry(), roughGeo = roughGeometry();
   const ashI = new THREE.InstancedMesh(ashGeo, props.material, 900), roughI = new THREE.InstancedMesh(roughGeo, field.material, 300);
   for (const m of [ashI, roughI]) { m.count = 0; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.visible = false; scene.add(m); }
   const dirtTex = TX.texGround(97, 256).map;
-  const dirtMat = new THREE.MeshStandardMaterial({ color: '#B89C74', map: dirtTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const dirtMat = new THREE.MeshStandardMaterial({ color: '#B89C74', map: dirtTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -0.5, polygonOffsetUnits: -1 });   // ── prusa1 ── (−2/−4 drew the dirt patch over the tools and men standing on it: the quarry's "ghosts") ── /prusa1 ──
   dirtMat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aSize; varying vec2 vLoc; varying vec2 vSz;')
       .replace('#include <uv_vertex>', '#include <uv_vertex>\nvLoc = uv; vSz = aSize;')
@@ -1888,7 +1912,7 @@ export function createStages(ctx) {
         for (let k = 0; k < 4; k++) {
           const [ax, az] = cs[k], [bx, bz] = cs[(k + 1) % 4];
           put(ax, y0 + 0.9, az, 0.22, 2.0, 0.22, 0, '#6B4E31');
-          put(ax, y0 + 2.1, az, 0.05, 0.7, 1.0, k * 1.57 + 0.6, '#B8352A');
+          degel9(put, ax, y0 + 2.1, az, k * 1.57 + 0.6);
           const L = Math.hypot(bx - ax, bz - az);
           put((ax + bx) / 2, y0 + 1.25, (az + bz) / 2, 0.07, 0.07, L, Math.atan2(bx - ax, bz - az), '#EDE3C8');
         }
@@ -2071,7 +2095,7 @@ export function createStages(ctx) {
   }
   function rebuildProps() {
     propsDirty = false;
-    let n = 0, nf = 0, nd = 0, na = 0, nr = 0;
+    let n = 0, nf = 0, nd = 0, na = 0, nr = 0; if (FK) FK.begin();
     const tmpC = tmpC0;
     const put = (x, y, z, sx, sy, sz, yaw, hex, rot = 0) => {
       if (n >= 4000) return;
@@ -2090,6 +2114,7 @@ export function createStages(ctx) {
       tmpM.compose(tmpV, tmpQ, tmpS); roughI.setMatrixAt(nr, tmpM); roughI.setColorAt(nr, tmpC.set(hex).multiplyScalar(k)); nr++;
     };
     const putF = (x, y, z, sx, sy, sz, yaw, hex) => {   // a heap / a jar / a coil (the rough icosahedron, flattened)
+      if (FK && FK.put(x, y, z, sx, sy, sz, yaw, hex)) return;   // ── bamai-2 ──
       if (nf >= 1200) return;
       tmpV.set(x, y, z); tmpQ.setFromEuler(tmpE.set(0, yaw, 0)); tmpS.set(sx, sy, sz);
       tmpM.compose(tmpV, tmpQ, tmpS); field.setMatrixAt(nf, tmpM); field.setColorAt(nf, tmpC.set(hex)); nf++;
@@ -2119,7 +2144,7 @@ export function createStages(ctx) {
           for (let i = 0; i < k; i++) { const x = ax + (bx - ax) * i / k, z = az + (bz - az) * i / k; put(x, gy(x, z) + 0.8, z, 0.2, 1.8, 0.2, 0, '#6B4E31'); }
           if (st.id !== 'har') put((ax + bx) / 2, st.base + 1.3, (az + bz) / 2, 0.07, 0.07, L, yaw, '#E9DEC4');
           else for (let i = 0; i < k; i++) { const xa = ax + (bx - ax) * i / k, za = az + (bz - az) * i / k, xb = ax + (bx - ax) * (i + 1) / k, zb = az + (bz - az) * (i + 1) / k; const ya = gy(xa, za) + 1.3, yb = gy(xb, zb) + 1.3; put((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2, 0.07, 0.07, Math.hypot(xb - xa, zb - za, yb - ya), yaw, '#E9DEC4', -Math.atan2(yb - ya, Math.hypot(xb - xa, zb - za))); }
-          put(ax, gy(ax, az) + 2.05, az, 0.05, 0.7, 1.0, yaw + 0.6, '#B8352A');
+          degel9(put, ax, gy(ax, az) + 2.05, az, yaw + 0.6);
         }
         if (st.id !== 'har' && st.phase !== 'survey') {
           // foundation trenches along the edges, with spoil heaps beside them
@@ -2132,9 +2157,9 @@ export function createStages(ctx) {
             // (wave 6) cut down to the rock: a pale bedrock floor between the shadowed walls (thin, just above the dirt decal),
             // earth banked on both lips, so the cut reads sunk
             const mx = (ax + bx) / 2, mz = (az + bz) / 2;
-            put(mx + nx * tw / 2, st.base + 0.085, mz + nz * tw / 2, tw * 0.62, 0.03, L, yaw, '#D4C8AA');
-            put(mx + nx * tw * 0.1, st.base + 0.09, mz + nz * tw * 0.1, tw * 0.2, 0.03, L, yaw, '#3B2E22');
-            put(mx + nx * tw * 0.9, st.base + 0.09, mz + nz * tw * 0.9, tw * 0.2, 0.03, L, yaw, '#4A3A2A');
+            put(mx + nx * tw / 2, st.base + 0.085, mz + nz * tw / 2, tw * 0.62, 0.03, L, yaw, OR ? '#B7A27C' : '#D4C8AA');
+            put(mx + nx * tw * 0.1, st.base + 0.09, mz + nz * tw * 0.1, tw * 0.2, 0.03, L, yaw, OR ? '#7A6347' : '#3B2E22');
+            put(mx + nx * tw * 0.9, st.base + 0.09, mz + nz * tw * 0.9, tw * 0.2, 0.03, L, yaw, OR ? '#8A7152' : '#4A3A2A');
             const kb = Math.max(1, Math.ceil(L / 12));
             // ── site11 ── (by touch, 29.9: at the wall's first course the banks stood as tall beige tents in his working frame) once
             // the courses start the trench is being filled round the first stones: its banks lie low, the tall heaps are gone
@@ -2207,7 +2232,7 @@ export function createStages(ctx) {
     siteDressing(put, putA, putR, putF);
     jobProps(put, putA);   // ── site14 ── the planks, the chalk line, her lamps
     treadProps(put);       // ── site15 ── the stones the operator seated, until the count reveals them
-    props.count = n; field.count = nf; dirt.count = nd;
+    props.count = n; field.count = nf; dirt.count = nd; if (FK) FK.end();
     ashI.count = na; roughI.count = nr; ashI.visible = na > 0; roughI.visible = nr > 0;
     ashI.instanceMatrix.needsUpdate = true; if (ashI.instanceColor) ashI.instanceColor.needsUpdate = true;
     roughI.instanceMatrix.needsUpdate = true; if (roughI.instanceColor) roughI.instanceColor.needsUpdate = true;
@@ -2431,7 +2456,7 @@ export function createStages(ctx) {
     ['#CDBB94', '#CDBB94', '#BFAE88', '#BFAE88', dark, '#CDBB94', '#CDBB94', dark].forEach((h, i) => ropes.setColorAt(i, rc.set(h)));
     const blockMat = new THREE.MeshStandardMaterial({ color: '#D8C9A6', roughness: 0.85 });
     const block = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.0, 1.3), blockMat); block.castShadow = false; scene.add(block); block.visible = false;
-    const fieldBlock = new THREE.IcosahedronGeometry(0.85, 0), boxBlock = ashGeo;   // (wave 6: a real ashlar on the hook)
+    const fieldBlock = lump(0.85, 3), boxBlock = ashGeo;   // (wave 6: a real ashlar on the hook)
     return { g, base, wheel, tilt, legs, ropes, block, blockMat, fieldBlock, boxBlock, st: null, H: 20, t: 0, aP: 0.15, aW: 0.4, wheelA: 0, ropeL: 5, walking: 0, placeX: 0, placeZ: 0, fwd: new THREE.Vector2(0, 1) };
   })();
   function legsGeo(H) {
@@ -3050,7 +3075,7 @@ export function createStages(ctx) {
   scene.add(hero.mesh, hero.ring);
   // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body.
   // While building he wears the work clothes, not the priestly garments (osef-he.md §7, approved 30.11): the Meshy 'naar-avoda'
-  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke) }) : null;
+  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke || hero.gripping) }) : null;
   try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
   try { if (HD) globalThis.__HERO_KLEI = attachHeroKlei({ HB, HD }); } catch (e) { /* */ }   // ── m168j ── (?klei=0: the old code tools)
   // ── /m168 ──
@@ -3880,6 +3905,48 @@ export function createStages(ctx) {
     hD.copy(PZ.WR).add(PZ.WL).multiplyScalar(0.5); m2w(hD, H120R.hand);
   }
   // ── /h120 ──
+  // ── bamai-2 ── HIS HANDS ARE ON THE THING (the wheel turned, the pole rose and the bar slid while he stood by with hanging arms).
+  // hands(fn): fn() → { R, L: a world point of the grip (or null: that arm rests), axis: the held thing's direction, look, stay: his feet do
+  // not move } each frame. The arms ease in and out; he bends and lowers himself to a far or a low point, and only then steps to it.
+  const HNDS = { fn: null, w: [0, 0], P: [new THREE.Vector3(), new THREE.Vector3()], Q: [new THREE.Quaternion(), new THREE.Quaternion()], bow: 0, drop: 0, sh: new THREE.Vector3(), d: new THREE.Vector3(), y: new THREE.Vector3(), ax: new THREE.Vector3(), look: new THREE.Vector3(), home: null };
+  function handsHold(dt, moving) {
+    let q = null; if (HNDS.fn && !moving) { try { q = HNDS.fn(); } catch (e) { q = null; } }
+    const arm = HL.up + HL.fore + HL.palm - 0.06, c = Math.cos(hero.yaw), s = Math.sin(hero.yaw); let bow = 0, drop = 0, mx = 0, mz = 0, n = 0, low = false, dm = 0.42;
+    for (let i = 0; i < 2; i++) {
+      const tg = q ? (i ? q.L : q.R) : null, on = !!(tg && Number.isFinite(tg.x));
+      HNDS.w[i] += ((on ? 1 : 0) - HNDS.w[i]) * (1 - Math.exp(-dt * (on ? 8 : 5))); if (!on && HNDS.w[i] < 0.01) HNDS.w[i] = 0;
+      if (!on) continue;
+      const P = w2m(tg, HNDS.P[i]); shoulderAt(i ? 1 : -1, HNDS.drop, HNDS.bow, 0, 0, 0, HNDS.sh);
+      const d = HNDS.d.copy(P).sub(HNDS.sh), L = d.length() || 1, miss = L - arm; if (P.y < 0.75) { low = true; dm = Math.max(dm, P.y < 0.4 ? 0.85 : 0.52); }
+      // (a low thing: he bends and goes down to it; a far one: he leans, and the rest is a step)
+      if (miss > 0) { bow = Math.max(bow, Math.min(low ? 1.25 : 0.75, HNDS.bow + miss * 0.9)); if (d.y < -0.7) drop = Math.max(drop, Math.min(dm, HNDS.drop + miss * 0.5)); } else { bow = Math.max(bow, HNDS.bow + miss * 0.25); drop = Math.max(drop, HNDS.drop + miss * 0.25); }
+      const far = Math.hypot(d.x, d.z) - 0.8; if (miss > 0.12 || far > 0.35) { mx += d.x; mz += d.z; n++; }
+      // the hand: its fingers along the reach, its grip along the thing
+      const ax = HNDS.ax; if (q.axis) { ax.set(q.axis.x * c - q.axis.z * s, q.axis.y, q.axis.x * s + q.axis.z * c).normalize(); } else ax.set(i ? -1 : 1, 0, 0);
+      const y = HNDS.y.copy(d).multiplyScalar(-1 / L); y.addScaledVector(ax, -y.dot(ax)); if (y.lengthSq() < 0.04) y.set(0, 1, 0).addScaledVector(ax, -ax.y); y.normalize();
+      if (ax.z < 0) ax.multiplyScalar(-1);
+      frameQ(y, ax, HNDS.Q[i]); P.addScaledVector(y, HL.palm);
+    }
+    const kb = 1 - Math.exp(-dt * 6); HNDS.bow += (clamp(bow, 0, low ? 1.25 : 0.75) - HNDS.bow) * kb; HNDS.drop += (clamp(drop, 0, dm) - HNDS.drop) * kb;
+    if (n && !q.stay && !q.feet && !hero.step && !hero.path && HNDS.w[0] + HNDS.w[1] > 0.5) {   // (a step to the thing: slowly, on the same floor, never more than 2.5 amot from his place)
+      const L = Math.hypot(mx, mz) || 1, v = Math.min(1.6 * dt, 0.05), x = hero.x + (mx * c + mz * s) / L * v, z = hero.z + (-mx * s + mz * c) / L * v, H = HNDS.home || (HNDS.home = { x: hero.x, z: hero.z });
+      if (Math.hypot(x - H.x, z - H.z) < 2.5 && Math.abs(groundAt(x, z) - groundAt(hero.x, hero.z)) < 0.25) { hero.x = x; hero.z = z; hero.walkAmt = Math.max(hero.walkAmt, 0.35); }
+    }
+    // (feet: his place goes with the thing — a bar pushed, a load drawn: he walks after it, step by step, no more than a man's pace)
+    if (q && q.feet && !hero.step && !hero.path) {
+      const dx = q.feet.x - hero.x, dz = q.feet.z - hero.z, L = Math.hypot(dx, dz);
+      if (L > 0.04) { const v = Math.min(L, Math.min(7, 2.2 + L * 1.5) * dt); hero.x += dx / L * v; hero.z += dz / L * v; hero.ph += v / (2.2 * HERO_S) * Math.PI * 0.5; hero.walkAmt = Math.min(0.8, hero.walkAmt + dt * 5); }
+      if (Number.isFinite(q.feet.yaw)) { let d = q.feet.yaw - hero.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); hero.yaw += d * Math.min(1, dt * 6); }
+    }
+    const w0 = HNDS.w[0], w1 = HNDS.w[1], w = Math.max(w0, w1); if (w <= 0) return;
+    PZ.bow = lerp(PZ.bow, Math.max(PZ.bow, HNDS.bow), w); PZ.drop = lerp(PZ.drop, Math.max(PZ.drop, HNDS.drop), w); PZ.twist = lerp(PZ.twist, 0, w); PZ.roll = lerp(PZ.roll, 0, w);
+    if (w0 > 0) { const e = w0 * w0 * (3 - 2 * w0); PZ.WR.lerp(HNDS.P[0], e); PZ.QR.slerp(HNDS.Q[0], e); }
+    if (w1 > 0) { const e = w1 * w1 * (3 - 2 * w1); PZ.WL.lerp(HNDS.P[1], e); PZ.QL.slerp(HNDS.Q[1], e); }
+    PZ.poleR.lerp(POLE_R, w0); PZ.poleL.lerp(POLE_L, w1);
+    if (!moving) { const wf = w * (1 - Math.min(1, hero.walkAmt * 1.6)); PZ.FL.lerp(hA.set(0.26, 0.13, 0.28), wf); PZ.FR.lerp(hA.set(-0.27, 0.13, -0.22), wf); }
+    if (q) PZ.look = q.look ? w2m(q.look, HNDS.look) : HNDS.look.copy(HNDS.P[w0 >= w1 ? 0 : 1]).add(HNDS.P[w0 >= w1 ? (w1 > 0.3 ? 1 : 0) : (w0 > 0.3 ? 0 : 1)]).multiplyScalar(0.5);
+  }
+  // ── /bamai-2 ──
   function poseCarry(S, t) {
     // bend at the knees, both hands under the stone, lift it to the chest (the beat), and set it down again
     const tC = S.K.tC, tE = S.K.tE;
@@ -4003,7 +4070,7 @@ export function createStages(ctx) {
     if (globalThis.__HERO_TOOL) { hero.held = globalThis.__HERO_TOOL; hero.toolIn = true; }   // ── m168j ── (robot: tools/p168/klei.cjs shows one tool in his hand)
     // ── site12 ── (N59) between strokes at the altar being built, never an iron tool in his hand: the wooden mallet
     if (!S && IRON_TOOLS[hero.held] && atAltar()) hero.held = 'mallet';
-    const want = S ? S.tool : hero.held;
+    const want = S ? S.tool : HNDS.fn && HNDS.w[0] > 0.3 && HNDS.w[1] > 0.3 ? 'line' : hero.held;   // ── bamai-2 ── (both hands on the work: the mallet is not in them)
     for (const k in TOOL_BONES) HN[TOOL_BONES[k]].scale.setScalar(k === want ? (HB.tierScale[HB.toolTier(k) - 1] || 1) : 1e-4);   // ── tools21 ── (the top tier's head is bigger)
     // ── tools21 ── hung or in hand: k eases to the target (to the hand ≤ 90 ms, to the hook 0.28 s)
     { const tgt = hero.toolIn ? 0 : 1; hero.hungK = hero.hungK == null ? 1 : hero.hungK; hero.hungK = tgt < hero.hungK ? Math.max(tgt, hero.hungK - dt / 0.09) : Math.min(tgt, hero.hungK + dt / 0.28); }
@@ -4056,7 +4123,7 @@ export function createStages(ctx) {
     if (H.door) {
       H.door.t += dt;
       const u = H.door.t / 0.22;
-      if (H.door.phase === 0) { H.fade = 1 - clamp(u, 0, 1); if (u >= 1) { dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); H.x = H.door.x; H.z = H.door.z; H.y = groundAt(H.x, H.z); H.door.phase = 1; H.door.t = 0; dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); } }
+      if (H.door.phase === 0) { H.fade = 1 - clamp(u, 0, 1); if (u >= 1) { if (HERO_K >= 1) dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); H.x = H.door.x; H.z = H.door.z; H.y = groundAt(H.x, H.z); H.door.phase = 1; H.door.t = 0; if (HERO_K >= 1) dustBurst(H.x, H.y + 0.5, H.z, 6, 3, 2, 1); } }
       else { H.fade = clamp(u, 0, 1); if (u >= 1) { H.door = null; H.fade = 1; } }
     } else if (TWD.on) moving = twinStep(H, dt);   // ── twin17 ── (the left thumb wins over a walk the game asked for: it goes on at the release) ── /twin17 ──
     else if (H.path) {
@@ -4076,7 +4143,7 @@ export function createStages(ctx) {
       }
     }
     // ── nav19 ── the compass's quick walk leaves a dust trail at his heels (one pooled burst every 50 ms); it ends with the walk
-    if (H.dash) { if (!H.path && !H.door) H.dash = 0; else if (moving && H.dash === 1 && (H.dashT -= dt) <= 0) { H.dashT = 0.05; dust.spawn(H.x, H.y + 0.3, H.z, 3, PO(1.2, 0.4, 1.6, 1.2, 0.9, 2.6, 0.9, -0.3, 1.6, 0.55)); } }
+    if (H.dash) { if (!H.path && !H.door) H.dash = 0; else if (moving && H.dash === 1 && (H.dashT -= dt) <= 0) { H.dashT = HERO_K < 1 ? 0.12 : 0.05; if (HERO_K < 1) dust.spawn(H.x, H.y + 0.1, H.z, 1, PO(0.5, 0.1, 0.5, 0.3, 0.25, 0.9, 0.6, -0.1, 1.6, 0.4)); else dust.spawn(H.x, H.y + 0.3, H.z, 3, PO(1.2, 0.4, 1.6, 1.2, 0.9, 2.6, 0.9, -0.3, 1.6, 0.55)); } }
     // ── /nav19 ──
     if (!moving && H.face) {
       const want = Math.atan2(H.face[0] - H.x, H.face[1] - H.z); let dy = want - H.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
@@ -4110,7 +4177,7 @@ export function createStages(ctx) {
     }
     const stepD = H.px === undefined ? 0 : Math.hypot(H.x - H.px, H.z - H.pz); H.px = H.x; H.pz = H.z;
     const gyL = gy + TW.lift + (H120R.lift || 0);   // ── site15 ── (on the treadwheel's bottom tread: no edge there)   // ── h120 ── (+ a ladder's rung: H120R.lift) ── /h120 ──
-    if (Math.abs(gyL - H.y) > 1.05 + 2.2 * stepD && !H.door) { H.edgeT = 0.14; if (H.edgeF > 0.5) dustBurst(H.x, gy + 0.5, H.z, 6, 3, 2, 1); }
+    if (Math.abs(gyL - H.y) > 1.05 + 2.2 * stepD && !H.door) { H.edgeT = 0.14; if (H.edgeF > 0.5) { if (HERO_K < 1) dustBurst(H.x, gy + 0.15, H.z, 3, 1.4, 0.6, 0.45); else dustBurst(H.x, gy + 0.5, H.z, 6, 3, 2, 1); } }
     H.edgeT = Math.max(0, (H.edgeT || 0) - dt);
     H.edgeF = clamp((H.edgeF === undefined ? 1 : H.edgeF) + ((edge || H.edgeT > 0 ? 0 : 1) - (H.edgeF === undefined ? 1 : H.edgeF)) * Math.min(1, dt * 22), 0, 1);
     H.y = gyL;   // ── site15 ── (inside the treadwheel: on the bottom tread, 1.2 over the crane's base)
@@ -4188,12 +4255,14 @@ export function createStages(ctx) {
       if (craftPosing() && !moving && !stepping && !H.gest) craftPose();   // ── site16 ── his hands on the saw / the cord
       poseEase(Math.min(1, dt * 11), Math.min(1, dt * (moving ? 30 : 14)));
     }
+    if (!H.stroke && !H120R.on && (HNDS.fn || HNDS.w[0] || HNDS.w[1])) handsHold(dt, moving);   // ── bamai-2 ──
     if (H120R.on && !H.stroke && !moving) h120Hold(H120R.on);   // ── h120 ── ── /h120 ──
     applyPose();
     // ── people7 ── he blinks every few seconds (the lids fold down from the top of the eyes)
     H.blinkT = (H.blinkT === undefined ? 2 : H.blinkT) - dt;
     if (H.blinkT <= 0) { H.blinkT = 2.4 + Math.random() * 3.6; H.blink = 0.17; }
     if (H.blink > 0) { H.blink -= dt; const b = Math.sin(clamp(1 - H.blink / 0.17, 0, 1) * Math.PI); HN.lids.scale.set(1, Math.max(0.02, b), 1); if (H.blink <= 0) HN.lids.scale.setScalar(1e-4); }
+    H.gripping = HNDS.w[0] > 0.6 || HNDS.w[1] > 0.6;
     H.toolIn = !!(H.stroke || H.step || H.armed || craftPosing() || (H.readyS && !moving && !stepping && !H.gest && H.idle < 1.6));   // ── tools21 ── (in his hand: a stroke, the arm, the ready pose a moment after it; else hung)
     toolsUpdate(H.stroke, dt);
     wpUpdate(dt);
@@ -4211,20 +4280,20 @@ export function createStages(ctx) {
     H.ring.scale.setScalar(HERO_S * 3.1 * (fv < 1 ? fv : 1) * (1 + comboV * 0.12));
     // after dark: the lantern (hung on the banker's post while he works there, in his left hand when he walks) and a thin
     // cool rim; a combo warms the rim to gold, brightens the ring and sends up motes
-    const lampOn = nightK > 0.02 && H.fade > 0.3;
+    const lampOn = nightK > (HERO_K < 1 ? 0.6 : 0.02) && H.fade > 0.3 && (HERO_K > 1 || (H.vis && H.mesh.visible));   // ── bamai-15 ── (by day it lay as a white half ball on the floor, also when he was not there)
     const atBanker = wp.state && wp.state !== 'quarry' && Math.hypot(wp.x - H.x, wp.z - H.z) < 5 * HERO_S && !moving;
     if (atBanker) { wpToWorld(0.72, 1.55, 0.3, hA); w2m(hA, HN.lamp.position); }
     else HN.lamp.position.set(0, -HL.palm, 0.02).applyQuaternion(PZ.QL).add(PZ.WL);
     HN.lamp.quaternion.identity();
     HN.lamp.scale.setScalar(lampOn ? 1 : 1e-4);
     const cv = comboV, fl = 0.9 + 0.1 * Math.sin(time * 17) * Math.sin(time * 5.3);
-    HB.U.uLamp.value.setRGB(7, 4.2, 1.5).multiplyScalar(nightK * fl);
+    HB.U.uLamp.value.setRGB(7, 4.2, 1.5).multiplyScalar(nightK * fl * (HERO_K < 1 ? (lampOn ? 0.4 : 0) : 1));
     HB.U.uRim.value.setRGB(0.12 * nightK + 0.7 * cv, 0.16 * nightK + 0.45 * cv, 0.26 * nightK + 0.1 * cv);
     H.ring.material.color.setRGB(1 + 0.6 * cv, 1 + 0.3 * cv, 1 - 0.2 * cv);
     if (lampOn) {
       hA.copy(HN.lamp.position).sub(HB.lampBind).add(HB.lampAt);
       m2w(hA, lampW);
-      glows.set(G_LANTERN, lampW.x, lampW.y, lampW.z, 2.6, cLantern, 0.75 * nightK * fl, 0.12);
+      glows.set(G_LANTERN, lampW.x, lampW.y, lampW.z, HERO_K < 1 ? 0.7 : 2.6, cLantern, (HERO_K < 1 ? 0.45 : 0.75) * nightK * fl, 0.12);
     } else glows.off(G_LANTERN);
     if (cv > 0 && H.fade > 0.5) {
       glows.set(G_AURA, H.x, H.y + 2.2 * HERO_S, H.z, 6.5 + 2.5 * cv, cAura, 0.05 + 0.1 * cv, 0);
@@ -4240,6 +4309,7 @@ export function createStages(ctx) {
   const heroApi = {
     // ── h120 ── rope(target | null, reach, lean): both hands on a rope toward target, held until rope(null); → the hands' world point
     rope: (target, reach = 0.5, lean = 0) => { if (!target) { H120R.on = null; return null; } const o = H120R.on && H120R.on.tg === target ? H120R.on : { tg: target, S: planStroke('pull', target, {}) }; o.reach = clamp(+reach || 0, 0, 1); o.lean = clamp(+lean || 0, 0, 1); H120R.on = o; return H120R.hand; },
+    hands: (fn) => { HNDS.fn = typeof fn === 'function' ? fn : null; HNDS.home = null; },   // ── bamai-2 ──
     lift: (y) => { H120R.lift = Math.max(0, +y || 0); hero.y = groundAt(hero.x, hero.z) + H120R.lift; hero.edgeT = 0; hero.ring.visible = !H120R.lift; },   // (on a ladder's rung y over the floor; 0: down)
     // ── /h120 ──
     walkTo: heroWalkTo, swing: heroSwing, place: heroPlace, show: (v) => { hero.vis = !!v; hero.mesh.visible = hero.ring.visible = !!v; if (!v) heroCancel(); },
@@ -5121,6 +5191,15 @@ export function createStages(ctx) {
     for (const [a, b] of lp) lv.push(0, b, a);
     for (let i = 0; i < lp.length; i++) lidx.push(0, 1 + i, 1 + ((i + 1) % lp.length));
     const leafG = new THREE.BufferGeometry(); leafG.setAttribute('position', new THREE.Float32BufferAttribute(lv, 3)); leafG.setIndex(lidx);
+    if (OR) {   // ── tzevet-10 ── (object 63: paper stars. A beaten gold leaf: five toothed lobes, its veins raised, its edge curling back, on a stalk)
+      const V = [], I = [], NA = 44, NR = 4, lobe = [[0, 0.98], [0.95, 0.82], [-0.95, 0.82], [2.05, 0.62], [-2.05, 0.62]];
+      const rim = (a) => { let r = 0.3; for (const [c, h] of lobe) { let d = Math.abs(a - c); d = Math.min(d, 6.2832 - d); r = Math.max(r, h * Math.pow(Math.max(0, Math.cos(Math.min(1.57, d * 2.1))), 0.75)); } return Math.max(0.12, r * (1 + 0.07 * Math.sin(a * 21)) - (Math.PI - Math.abs(a) < 0.3 ? 0.2 : 0)); };
+      V.push(0.12, 0, 0);
+      for (let k = 1; k <= NR; k++) for (let i = 0; i < NA; i++) { const a = i / NA * 6.2832 - Math.PI, t = k / NR, r = rim(a) * t; let vein = 0; for (const [c] of lobe) { let d = Math.abs(a - c); d = Math.min(d, 6.2832 - d); vein = Math.max(vein, Math.exp(-d * d * 60)); } V.push(0.12 + 0.09 * vein * (1 - t * 0.5) - 0.3 * t * t * (0.6 + 0.4 * Math.sin(a * 3 + 1)), 0.32 + Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72); }
+      V[1] = 0.32; for (let i = 0; i < NA; i++) { const j = (i + 1) % NA; I.push(0, 1 + i, 1 + j); for (let k = 0; k < NR - 1; k++) { const p = 1 + k * NA; I.push(p + i, p + NA + i, p + NA + j, p + i, p + NA + j, p + j); } }
+      const b0 = V.length / 3; V.push(0.1, 0.2, -0.03, 0.1, 0.2, 0.03, 0, -0.25, 0.03, 0, -0.25, -0.03); I.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3);
+      leafG.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); leafG.setIndex(I);
+    }
     leafG.translate(0, -0.1, 0); leafG.computeVertexNormals();
     const grapeG = new THREE.SphereGeometry(0.24, 8, 6);
     const cl = [];
@@ -6108,7 +6187,7 @@ export function createStages(ctx) {
     for (let k = 0; k <= survey.n; k++) {
       const t = 5 + k * 6, x = survey.x + survey.ux * t - survey.uz * 2, z = survey.z + survey.uz * t + survey.ux * 2, y = groundAt(x, z);
       put(x, y + 0.8, z, 0.2, 1.8, 0.2, 0, '#6B4E31');
-      if (k === survey.n) put(x, y + 2.0, z, 0.05, 0.7, 1.0, 0.6, '#B8352A');
+      if (k === survey.n) degel9(put, x, y + 2.0, z, 0.6);
       if (k) {
         const L = Math.hypot(x - px, z - pz, y - py), yaw = Math.atan2(x - px, z - pz), tilt = -Math.atan2(y - py, Math.hypot(x - px, z - pz));
         put((x + px) / 2, (y + py) / 2 + 1.3, (z + pz) / 2, 0.06, 0.06, L, yaw, '#EDE3C8', tilt);
@@ -8942,7 +9021,8 @@ export function createStages(ctx) {
     stageOwn: (id, on) => { if (on) H131OWN.add(id); else H131OWN.delete(id); const st = ST[id]; if (st && on && st.group.visible) { st.group.visible = false; requestShadow(true); } else if (st && !on) applyStage(st, st.status); return !!st; },   // ── h131 ── (sticky: the stage's model hidden while a director draws its own) ── /h131 ──
     floorHookOf: () => floorHook,   // ── h131 ── (the floor a director laid before: the next one keeps it where it does not know the height) ── /h131 ──
     nashimGallery: (on) => { H120GZ.off = !on; if (H120GZ.g) H120GZ.g.visible = !!on; },   // (sticky: a rebuilt stage keeps it hidden)   // ── h120 ── ── /h120 ──
-    s20Pin, wallHoles, siteHoles, siteOpen, floorHook: (fn) => { floorHook = typeof fn === 'function' ? fn : null; }, craneOff: (on) => { craneHide = !!on; craneDirty = true; }, h120Scaff: (id, on) => { const sc = ST[id] && ST[id].scaff; if (sc) sc.P.m.visible = sc.Bd.m.visible = !!on; H120W.noScaff = !on; },   // ── h120 ── (a stage's own wall scaffold hidden while an act's close shots play) ── /h120 ── wallTopAt: (x, z) => shownTop('wall', x, z, ST.wall.top, 0),
+    s20Pin, wallHoles, siteHoles, siteOpen, floorHook: (fn) => { floorHook = typeof fn === 'function' ? fn : null; }, craneOff: (on) => { craneHide = !!on; craneDirty = true; }, h120Scaff: (id, on) => { const sc = ST[id] && ST[id].scaff; if (sc) sc.P.m.visible = sc.Bd.m.visible = !!on; H120W.noScaff = !on; },   // ── h120 ── (a stage's own wall scaffold hidden while an act's close shots play) ── /h120 ── ── tzevet-5: a line break (R16) ──
+        wallTopAt: (x, z) => shownTop('wall', x, z, ST.wall.top, 0),
     slotAt: (id, n) => { const st = ST[id]; if (!st) return null; const L = layout(st); if (!L.N) return null; const n0 = L.n, c0 = L.nwc; L.n = clamp(Math.round(+n || 0), 0, L.N); L.nwc = null; try { return nextSlot(id); } finally { L.n = n0; L.nwc = c0; } },   // ── h111 ── (stage 02: the ramp at the station, the gates' openings, the top as laid) ── /h111 ──
     // ── site8 ── the Mount's close camera (wave 8B): boulderView(i, from?) → { p, t, dist, az, el, hero } · clearView(x, y, z, dist,
     // az, el, also?) → { az, el, dist, moved } | null · occluded(x, y, z, from?) → bool · heroRock() → the builder's rock (−1: none)

@@ -9,6 +9,7 @@
  *   · the closing: a ring of dust round the form
  *   FORM3D: fmats(X) · rodMesh · stakeMesh · seLine · flagMesh · cloudMesh · ringDust
  */
+import { lump } from '../olam/tnu-even.js';
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats } from './world.js';
@@ -67,7 +68,7 @@ export function flap(g, w, t) {
 /** the dust cloud of the coming gust (level 3): a few soft puffs, coming in from the east across the court */
 export function cloudMesh(X, parent) {
   const Mt = fmats(X), g = new X.THREE.Group(); g.name = 'h132-cloud'; parent.add(g);
-  const geo = new X.THREE.IcosahedronGeometry(1, 0);
+  const geo = lump(1, 3);
   for (let i = 0; i < 7; i++) { const m = new X.THREE.Mesh(geo, Mt.y9dust); const r = 2.2 + (i % 3) * 0.9; m.scale.set(r * 1.5, r * 0.7, r); m.position.set((i % 4) * 2.6 - 4, F + 1 + (i % 2) * 1.2, ((i * 5) % 7) * 2.2 - 7); g.add(m); }
   return g;
 }

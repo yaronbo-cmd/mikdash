@@ -155,7 +155,7 @@ export function createCrews(ctx = {}) {
   // ── m168o ── (ירון 16.12: "העגלות הישנות... להעיף מהקוד לחלוטין ולהחליף בחדשות"): the old box-and-disc carts are deleted; every
   // cart is Meshy's ox cart 75 (assets/kelim), 8 amot pole to tailboard, its pole forward between the oxen. A pool of MAXC.
   const CART_POOL = [];
-  for (let i = 0; i < MAXC; i++) { const g = kliMesh('75-agala-v4', { w: 8.2, h: 2.6, yaw: Math.PI / 2 }); g.visible = false; g.name = 'crews-cart'; scene.add(g); CART_POOL.push(g); }
+  for (let i = 0; i < MAXC; i++) { const g = kliMesh('75-agala-v4', { w: 8.2, h: 2.6, yaw: Math.PI / 2, pole: 0.3 }); g.visible = false; g.name = 'crews-cart'; scene.add(g); CART_POOL.push(g); }
   let cartsShown = 0;
   const cartsOff = () => { for (const g of CART_POOL) g.visible = false; cartsShown = 0; };
 

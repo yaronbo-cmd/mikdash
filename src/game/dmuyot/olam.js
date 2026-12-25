@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
 import { terrainH } from '../../world.js';
 import { kliMesh, kelimOn } from './kelim.js'; import { GOVA1 } from './gova.js';
-import { tied, startCaravans, chamorimOn } from './chamorim.js';   // ── bamai-30 ──
+import { tied, omed, startCaravans, chamorimOn } from './chamorim.js';   // ── bamai-30 ──
 
 export function olamOn() {
   try { return kelimOn() && new URLSearchParams(location.search).get('olam') !== '0'; } catch (e) { return false; }
@@ -21,17 +21,29 @@ const PLACED = [];
 const NAME5 = { 'c75-agala': '75-agala-v4', 'sho-shor': '22-shor-masa', 'kev-keves': '18-keves' };
 /* ── middot (25.12) ── the oxen of the ready-made carts and the oxen that stand: the factor that brings the back to a bull's 2.9 amot (in k05 the ox's back is at .74 of the whole cart's height, in k04 at .97, the ox alone .87) */
 const MIDA = GOVA1 ? { 'k05-agalat-shvarim-etzim': 3.9 / 3.6, 'k04-agalat-shvarim-katzir': 3 / 3.6, 'sho-shor': 3.33 / 3 } : {};
+/** a bound sheaf: ears spread at one end, stalks at the other, drawn in by its band; every stalk ends where it likes */
+function sheaf(k) {
+  const g = new THREE.CylinderGeometry(1, 1, 2, 22, 8), p = g.attributes.position, n = (a) => { const v = Math.sin(a * 91.7 + k * 13.3) * 4375.5; return v - Math.floor(v) - 0.5; };
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getX(i), p.getZ(i)), j = Math.round(a * 3.5), r0 = Math.hypot(p.getX(i), p.getZ(i)), r = (y > -0.2 ? 0.2 + 0.3 * Math.pow((y + 0.2) / 1.2, 0.8) : 0.2 + 0.16 * (-0.2 - y) / 0.8) * (1 + 0.28 * n(j)); const e = Math.abs(y) > 0.99 ? 0.35 * n(j + 40 * Math.round(r0 * 2)) : 0; p.setXYZ(i, Math.sin(a) * r * r0, y + e, Math.cos(a) * r * r0); }
+  g.computeVertexNormals(); return g;
+}
+const LOADED = GOVA1 && chamorimOn() ? { 'k05-agalat-shvarim-etzim': 'stones', 'k04-agalat-shvarim-katzir': 'katzir' } : {};   // (the ready-made carts had their two oxen cast with them: a statue)
+const LIVE = { 'sho-shor': 'shor-masa', 'kev-keves': 'keves' };   // ── bodkim ──
 const here = (st) => !st || !globalThis.__HAMON_STG || st.includes(globalThis.__HAMON_STG);
 const mat5 = new Map(), M5 = (c) => { if (!mat5.has(c)) mat5.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.92 })); return mat5.get(c); };
 const DUCHAN = { 'awn-lechem': '113-duchan-lechem-v1', 'awn-peirot': '114-duchan-peirot-v1', 'awn-bad': '115-duchan-bad-v1' }, YARON25 = !/[?&#]duchan=0\b/.test(String(location.search) + String(location.hash));   // ── yaron 25.12 ── (the approved stalls of bread, fruit and cloth in the old stalls' addresses; ?duchan=0 = the ones built here)
-function own5(file, h, yaw) {
+function own5(file, h, yaw, load = null) {
   if (YARON25 && DUCHAN[file]) return kliMesh(DUCHAN[file], { h, yaw });
   if (!/^(awn|log|c7o)-/.test(file)) return null;
   const G = new THREE.Group(), S = new THREE.Group(); S.rotation.y = yaw; G.add(S); G.name = 'kli-' + file; G.userData.kli = { id: file, loaded: true, err: null, ready: Promise.resolve() };
   const add = (geo, c, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(geo, M5(c)); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = m.receiveShadow = true; S.add(m); return m; };
   if (file === 'c7o-agala-shvarim') {   // the cart and its two oxen before it
-    const c = kliMesh('75-agala-v4', { h, yaw: Math.PI / 2 });   /* (the model's shaft points along −x) */ S.add(c); const L = [c];
-    for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: GOVA1 ? 3.33 : 3 }); o.position.set(s * 1.25, 0, GOVA1 ? 4.75 : 4.1); S.add(o); L.push(o); }
+    const c = kliMesh('75-agala-v4', { h, yaw: Math.PI / 2, pole: GOVA1 ? 0.27 : 0 });   /* (the model's shaft points along −x) */ S.add(c); const L = [c];
+    for (const s of [-1, 1]) { const o = omed('shor-masa', GOVA1 ? 3.33 : 3); o.position.set(s * (GOVA1 ? 1.05 : 1.25), 0, GOVA1 ? 3.75 : 4.1); S.add(o); L.push(o); }
+    // ── bodkim ── what it carries, on the bed (2 amot up, from z .9 back to −4.4, 2.7 wide)
+    if (load === 'stones') for (const [x, y, z, w, hh, d] of [[-0.55, 2.42, -0.5, 1.05, 0.8, 1.7], [0.62, 2.38, -0.6, 1, 0.72, 1.5], [0.02, 2.46, -2.5, 1.9, 0.88, 1.5], [0.05, 3.2, -0.6, 1.3, 0.7, 1.3]]) add(new THREE.BoxGeometry(w, hh, d), ['#D3C3A0', '#C9B892', '#D9CBAA'][Math.round(w * 7) % 3], x, y, z);
+    if (load === 'logs') for (const [x, y] of [[-0.75, 2.32], [0, 2.32], [0.75, 2.32], [-0.38, 2.92], [0.38, 2.92]]) add(new THREE.CylinderGeometry(0.33, 0.37, 6.4, 10), x ? '#8A5A34' : '#7C4F2C', x, y, -2 + 0.2 * x, Math.PI / 2);
+    if (load === 'katzir') { for (let i = 0; i < 15; i++) { const r = i < 8 ? 0 : i < 13 ? 1 : 2, n = [8, 5, 2][r], j = i - [0, 8, 13][r], q = sheaf(i); const m = add(q, ['#D9B55C', '#CDA74E', '#E2C272'][i % 3], (j % 2 ? 0.42 : -0.42) * (r === 2 ? 0.2 : 1), 2.5 + r * 0.5, -3.7 + (j >> 1) * 1.3 + r * 0.6, 0, Math.PI / 2 + 0.12 * Math.sin(i * 3)); m.rotation.y = 0.15 * Math.sin(i * 5); m.scale.set(0.72, 0.72, 0.8); } }
     G.userData.kli.ready = Promise.all(L.map((q) => q.userData.kli.ready)); return G;
   }
   if (file === 'log-arazim') { const g = new THREE.CylinderGeometry(0.34, 0.38, 11, 9); for (const [y, z] of [[0.36, -0.8], [0.36, 0], [0.36, 0.8], [1.0, -0.4], [1.0, 0.4]]) add(g, '#8A5A34', 0, y, z, 0, Math.PI / 2); return G; }
@@ -58,7 +70,7 @@ export function startOlam(root, groundFn = null) {
   const ready = [];
   for (const [file, x, z, h, yaw, st, extra] of all) {
     const fix = !!(extra && extra.fix), k = fix ? 1 + 0 * rnd() : 1 + (rnd() - 0.5) * 0.12, tn = fix ? 0 * rnd() : (rnd() - 0.5) * 0.3;
-    const g = (chamorimOn() && /^k1[234]-/.test(file) ? tied(file, h * k, yaw + tn) : null) || own5(file, h * k, yaw + tn) || kliMesh(NAME5[file] || file, { h: h * k * (MIDA[file] || 1), yaw: yaw + tn + (file === 'c75-agala' ? Math.PI / 2 : 0) });
+    const g = (chamorimOn() && /^k1[234]-/.test(file) ? tied(file, h * k, yaw + tn) : null) || (LOADED[file] ? own5('c7o-agala-shvarim', 3 * k, yaw + tn + Math.PI, /cedar/.test((extra && extra.t) || '') ? 'logs' : LOADED[file]) : own5(file, h * k, yaw + tn)) || (LIVE[file] ? omed(LIVE[file], h * k * (MIDA[file] || 1), { yaw: yaw + tn, graze: true }) : null) || kliMesh(NAME5[file] || file, { h: h * k * (MIDA[file] || 1), yaw: yaw + tn + (file === 'c75-agala' ? Math.PI / 2 : 0) });
     if (st) g.userData.st = st;
     g.position.set(x, terrainH(x, z) - 0.05, z);   // (until the site answers: then the ground as the site SHOWS it — the hill's cut, the fill)
     g.userData.olam = file;

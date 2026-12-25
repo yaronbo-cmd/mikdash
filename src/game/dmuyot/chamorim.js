@@ -44,6 +44,21 @@ function beast(o) {
   };
   BEASTS.add(S); return S;
 }
+/* ── bodkim (25.12.2026) ── the oxen before the carts, at the manger and at the furrow and the sheep by the road were statues too. Near the eye
+ * the living beast of the same model takes the statue's place: it breathes, looks up, shakes its tail and (o.graze) lets its head down and eats.
+ * id: 'shor-masa' | 'keves'; h = the statue's own height. ?chamorim=0 = the statue alone. */
+const STAT = { 'shor-masa': '22-shor-masa', keves: '18-keves' }, ALIVE = 70;
+export function omed(id, h, o = {}) {
+  const W = kliMesh(STAT[id], { h, yaw: o.yaw || 0 }); if (!chamorimOn() || !(globalThis.__DMUT_FILES && globalThis.__DMUT_FILES[id])) return W;
+  const G = new THREE.Group(); G.rotation.y = o.yaw || 0; W.add(G); const S = { G, F: null, t: Math.random() * 6, next: 0, still: true };
+  const statue = (on) => { for (const c of W.children) if (c !== G) c.visible = on; };
+  S.step = (dt, d2) => {
+    if (!S.F) { if (d2 < ALIVE * ALIVE) { const F = S.F = ambientDmut(G, id, h); F.ready.then(() => { if (S.F === F) statue(false); }); } } else if (d2 > (ALIVE + 12) ** 2) { S.F.destroy(); S.F = null; statue(true); }
+    if (!S.F) return; S.t += dt;
+    if (S.t > S.next) { const r = Math.random(); G.userData.dmutAct = o.graze && r < 0.6 ? 'graze' : r < 0.8 ? 'alert' : null; S.next = S.t + (G.userData.dmutAct === 'graze' ? 7 : 3) + Math.random() * 7; }
+  };
+  BEASTS.add(S); return W;
+}
 /** in the place of a still donkey (dmuyot/olam.js) */
 export function tied(file, h, yaw) {
   const S = beast({ kind: 'chamor', k: h / 2.75, sort: SORT[file] || 'none' }), W = new THREE.Group(); S.G.rotation.y = yaw; W.add(S.G);

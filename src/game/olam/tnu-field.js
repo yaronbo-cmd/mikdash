@@ -5,6 +5,7 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { soilTex, weaveTex } from './tnu-props.js';
 import { kliMesh } from '../dmuyot/kelim.js'; import { GOVA1 } from '../dmuyot/gova.js';
+import { omed } from '../dmuyot/chamorim.js';   // ── bodkim ──
 
 const BASKET = new Set(['#8A6A3E', '#7E6038']), JAR = new Set(['#A0673E', '#A8674A']), WHEEL = '#4E3A26', OX = new Set(['#8C6A4A', '#A07E5A']);
 const rnd = (i) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
@@ -62,7 +63,7 @@ export function fieldKit(T, scene, cap = 700) {
       if (JAR.has(hex)) return put(jars, x, y, z, sy * 0.72, sy, sy * 0.72, yaw + k++, hex, 1.25);
       if (hex === WHEEL) return put(wheels, x, y, z, 0.5, sy * 0.5, sz * 0.5, yaw, '#8A6440');
       if (OX.has(hex)) {
-        const g = oxen[ox] || (oxen[ox] = kliMesh('22-shor-masa', { h: GOVA1 ? 3.33 : 2.9 })); if (!g.parent) scene.add(g); ox++; g.visible = true; g.position.set(x, y - 1.2, z); g.rotation.y = yaw + 0.04 * Math.sin(ox * 5); return true;
+        const g = oxen[ox] || (oxen[ox] = omed('shor-masa', GOVA1 ? 3.33 : 2.9)); if (!g.parent) scene.add(g); ox++; g.visible = true; g.position.set(x, y - 1.2, z); g.rotation.y = yaw + 0.04 * Math.sin(ox * 5); return true;
       }
       if (Math.min(sx, sz) > 1.5 && sy < 0.62 * Math.min(sx, sz) && sy > 0.45) return put(heaps[k++ % 3], x, y, z, sx * 0.8, sy * 0.8, sz * 0.8, yaw + k * 1.7, hex);
       return false;

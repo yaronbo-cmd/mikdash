@@ -49,15 +49,15 @@ const ALL = new Set();
  * |z| .371 of the model (nothing else is there): the vertex shader turns them about their two axles by the way the cart has really gone.
  * Measured on 75-agala-v4: axles x −.149 and .546, y −.069, radius .243 (model units). ?tnuot=0 = as before. */
 const WHEELS = !/[?&#]tnuot=0/.test(typeof location === 'undefined' ? '' : location.href);
-function rollWheels(mesh, mt) {
-  const U = { value: 0 }, last = new THREE.Vector3(NaN, 0, 0), now = new THREE.Vector3(), ax = new THREE.Vector3();
+function rollWheels(mesh, mt, pole = 0) {   // (pole: how far the yoke at the pole's end is raised, model units: onto the necks of the two oxen, it lay between their feet)
+  const U = { value: 0 }, UP = { value: pole }, last = new THREE.Vector3(NaN, 0, 0), now = new THREE.Vector3(), ax = new THREE.Vector3();
   mt.onBeforeCompile = (sh) => {
-    sh.uniforms.uRoll = U;
+    sh.uniforms.uRoll = U; sh.uniforms.uPole = UP;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-uniform float uRoll;
+uniform float uRoll, uPole;
 vec2 rollXY(vec2 v) { float c = cos(uRoll), s = sin(uRoll); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }`)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nif (abs(position.z) > .371) objectNormal.xy = rollXY(objectNormal.xy);')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (abs(position.z) > .371) { vec2 ax = vec2(position.x > .2 ? .546 : -.149, -.069); transformed.xy = ax + rollXY(transformed.xy - ax); }');
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (abs(position.z) > .371) { vec2 ax = vec2(position.x > .2 ? .546 : -.149, -.069); transformed.xy = ax + rollXY(transformed.xy - ax); }\nelse if (position.x < -.4) transformed.y += uPole * min(1., (-.4 - position.x) / .47);');
   };
   mt.customProgramCacheKey = () => 'kli-agala';
   mesh.onBeforeRender = () => {
@@ -96,7 +96,7 @@ export function kliMesh(id, o = {}) {
         };
         mt.customProgramCacheKey = () => 'kli-clip-' + o.clipY;
       }
-      if (WHEELS && id === '75-agala-v4') rollWheels(n, mt);
+      if (WHEELS && id === '75-agala-v4') rollWheels(n, mt, o.pole || 0);
       n.material = mt; K.mats.push(mt);
     });
     K.loaded = true; K.scale = [sx, sy, sz];

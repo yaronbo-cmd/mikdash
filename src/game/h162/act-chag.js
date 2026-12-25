@@ -241,7 +241,7 @@ export const SEFALIM_ACT = stationAct({
   cam: (A, D) => (TNUOT ? (D.phase === 'walk' ? SF7.walk : GOVA1 ? SEFCAM(SF.cups) : SF7.pour) : D.phase === 'walk' ? SF.walk : SF.cam),
   build(A, D, S) {
     S.d = 0; S.tilt = 0; if (!TNUOT) return;
-    S.k = kohenMesh(A); flask7(A, S.k, S); S.gx = SF.gate.x; S.gz = SF.gate.z; S.tr = [-1, 1].map((d) => { if (GOVA1) { const g = ish(A, d < 0 ? 'kohen-shura' : 'kohen-tzair-kehe', S.gx + d * 4.6, FL, S.gz - 10, Math.PI - d * 0.55), q = nagan(g, 'chatzotzra', { seed: 8 + d }); (S.tq9 = S.tq9 || []).push(q); return g; }   // ── leviim ── ("they blew, sounded and blew", Sukkah 4:9)
+    S.k = kohenMesh(A); flask7(A, S.k, S); S.gx = SF.gate.x; S.gz = SF.gate.z; S.tr = [-1, 1].map((d) => { if (GOVA1) { const g = ish(A, d < 0 ? 'kohen-shura' : 'kohen-tzair-kehe', S.gx + d * 4.6, FL, S.gz - 10, -d * 2), q = nagan(g, 'chatzotzra', { seed: 8 + d }); (S.tq9 = S.tq9 || []).push(q); return g; }   // ── leviim ── ("they blew, sounded and blew", Sukkah 4:9)
       const k = kohenMesh(A); k.position.set(S.gx + d * 5.4, FL, S.gz - 11); k.rotation.y = Math.PI - d * 0.55; trumpet7(A, k); return k; });
     S.men = [[-6.8, -17], [7.4, -16.2], [-8.4, -13.4]].map(([x, z], i) => { const k = kohenMesh(A, i === 1 ? { robe: '#8A6A3A' } : {}); k.position.set(S.gx + x, FL, S.gz + z); k.rotation.y = Math.atan2(-x, 12); k.userData.own7 = true; k.userData.dmutAct = ['greet', 'cheer', 'bless'][i]; return k; });
     if (GOVA1) { S.two = D.cups.length > 1; S.men9 = sefalimMan(A, S, SF); }

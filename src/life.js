@@ -115,8 +115,8 @@ export function buildLife(scene, tex) {
   // ── leviim ── (forty with empty hands looked every way: twenty on the steps now, their faces to the court of the women, each with his instrument or his voice; on the duchan the
   // twelve of olam/hamon.js stand in the middle, these go on from them on both sides, "and they may add without end", Arakhin 2:6)
   let n9 = 0;
-  const levi9 = (a, x, z) => { const up = x > 0, i = n9++; a.dmutId = leviId(i, 3); a.cast = true; if (up) { const j = Math.round((Math.hypot(x - 10, z) - 6.25) * 2), q9 = Math.round((Math.atan2(z, x - 10) + 1.2) / (2.4 / 7)); if ((q9 + (j - 1) / 3) % 2) { a.cleared = true; return; } a.yaw = Math.PI / 2 - 0.3 * Math.atan2(z, x - 10); a.neg = { maalot: true, kind: ['shir', 'kinor', 'nevel', 'shir', 'kinor'][i % 5], song: (t) => (t / 50) % 1 < 0.75 }; }
-    else { if (Math.abs(z) < 13) { a.cleared = true; return; } a.x = DU.up[0]; a.yaw = -Math.PI / 2; a.neg = { duchan: true, kind: i % 3 ? 'shir' : 'kinor', song: (t) => (t / 64) % 1 < 0.8 }; } };
+  const levi9 = (a, x, z) => { const up = x > 0, i = n9++; a.dmutId = leviId(i, 3); a.cast = true; if (up) { const j = Math.round((Math.hypot(x - 10, z) - 6.25) * 2), q9 = Math.round((Math.atan2(z, x - 10) + 1.2) / (2.4 / 7)); if ((q9 + (j - 1) / 3) % 2) { a.cleared = a.off9 = true; return; } a.yaw = Math.PI / 2 - 0.3 * Math.atan2(z, x - 10); a.neg = { maalot: true, kind: ['shir', 'kinor', 'nevel', 'shir', 'kinor'][i % 5], song: (t) => (t / 50) % 1 < 0.75 }; }
+    else { if (Math.abs(z) < 13) { a.cleared = a.off9 = true; return; } a.x = DU.up[0]; a.yaw = -Math.PI / 2; a.neg = { duchan: true, kind: i % 3 ? 'shir' : 'kinor', song: (t) => (t / 64) % 1 < 0.8 }; } };
   const people = st.map(([x, y, z, rot, c], i) => { const a = cast.add(kindOf(c, i), x, z, { ground: (X, Z) => floorAt(X, Z, y), yaw: rot, col: c === WHITE || c === LEVI ? undefined : '#' + c.getHexString() }); a.court = inCourts(x, y, z, c); a.visT = a.vis = 0; if (GOVA1 && c === LEVI) levi9(a, x, z); return a; });
   const showN = (list, n) => list.forEach((a, i) => { a.visT = i < n && !a.cleared ? 1 : 0; });
 
@@ -352,7 +352,7 @@ export function buildLife(scene, tex) {
     // and back (rect null) — the field east of the altar holds only the shift's own people; the camera behind the kohen never stands in a head ── /flow31 ──
     clearField(r) {
       let n = 0;
-      st.forEach(([x, y, z], i) => { const inR = !!(r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0)); people[i].cleared = inR; if (inR) n++; });
+      st.forEach(([x, y, z], i) => { const inR = !!(r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > (r.y0 == null ? -1e9 : r.y0)); people[i].cleared = inR || !!people[i].off9; if (inR) n++; });
       apply(); return n;
     },
     // ── b158 ── the walkers (the priests going up and down the kevesh, the court's passers) out while an act holds the kevesh or the

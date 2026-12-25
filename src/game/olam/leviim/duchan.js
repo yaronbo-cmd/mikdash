@@ -12,7 +12,7 @@ const OWN = {}; const inScene = (g) => { let q = g; while (q.parent) q = q.paren
 export const mine = (place, g) => { OWN[place] = g; };
 globalThis.__NEGOFF = (neg) => { for (const k in OWN) if (neg[k] && OWN[k]) { if (inScene(OWN[k])) return true; OWN[k] = null; } return false; };
 /** the Levite who stands i-th: no two brothers side by side */
-export const leviId = (i, k = 0) => DARK[(i * 5 + k * 2 + (i >> 2)) % DARK.length]; void LEVI_IDS;
+export const leviId = (i, k = 0) => DARK[(i * 5 + k * 2 + 3 * Math.floor(i / 6)) % DARK.length]; void LEVI_IDS;
 export const DU = Object.freeze({ up: [-10.62, 15.5], low: [-10.34, 15.5], step: 1.8 });
 /** the world's own twelve (olam/hamon.js): [x, z] of man i */
 export const duchanAt = (i, n = 12) => [i === 5 || i % 2 === 0 ? DU.up[0] : DU.low[0], (i - (n - 1) / 2) * 2];

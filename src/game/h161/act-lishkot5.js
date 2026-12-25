@@ -11,7 +11,7 @@
  *    junction where the child's own caravan crosses. */
 import { clothPatch, woolThread } from '../olam/tnu-pic.js';   // ── bamai-2 ──
 import { hangingCurtain } from '../olam/tnu-props.js';   // ── bamai-2 ──
-import { GOVA1 } from '../dmuyot/gova.js'; import { nagan } from '../olam/leviim/nagan.js'; import { leviId } from '../olam/leviim/duchan.js';   // ── leviim ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { nagan } from '../olam/leviim/nagan.js'; import { leviId, mine } from '../olam/leviim/duchan.js';   // ── leviim ──
 import { OR } from '../olam/tnu-or.js'; import { land, pothole } from '../olam/tnu-sade.js';   // ── tzevet-10 ──
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
@@ -79,7 +79,8 @@ export const KAROZ_ACT = stationAct({
   cam: () => (TNUOT ? KZ7.cam : KZ.cam),
   build(A, D, S) {
     S.k = kohenMesh(A, { robe: '#3A6A8A', id: TNUOT ? 'levi-shoer' : undefined }); S.k.position.set(KZ.at.x, FL, KZ.at.z); S.ans = {}; if (!TNUOT) return;
-    S.k.rotation.y = -Math.PI / 2; S.k.position.y = feet7(A, KZ.at.x, KZ.at.z); S.men = [];
+    S.k.rotation.y = -Math.PI / 2; S.k.position.y = feet7(A, KZ.at.x, KZ.at.z); S.men = []; if (GOVA1) mine('duchan', A.G);   // ── leviim ── (the platform is empty until he calls them)
+   
     for (const g of D.lv === 3 ? [...GROUPS, 'yotzim'] : GROUPS) for (let i = 0; i < 6; i++) { const G = KZ7[g], a = i * 1.047 + 0.4, k = kohenMesh(A, { id: G.id(i) }), x = G.from[0] + 2 * Math.cos(a) * (0.75 + 0.25 * (i % 2)), z = G.from[1] + 2.3 * Math.sin(a); k.position.set(x, feet7(A, x, z), z); k.rotation.y = Math.atan2(G.from[0] - x, G.from[1] - z); k.userData.own7 = true; k.userData.dmutAct = i % 3 ? 'idle' : 'greet'; S.men.push({ k, g, i, wait: 0.15 + 0.22 * ((i * 5) % 6), v: 3 + 0.35 * ((i * 7) % 4) }); }
   },
   frame(dt, A, D, S) {

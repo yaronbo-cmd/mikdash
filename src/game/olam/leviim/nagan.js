@@ -92,7 +92,7 @@ export function nagan(g, kind, o = {}) {
       if (blows) hold1(); else if (kind === 'kinor' || kind === 'nevel') lyre(dt, vo, sg, hs, sw); else if (kind === 'metziltayim') cymbals(vo, sg, hs); else if (kind === 'chalil') pipes(sg, hs); else gesture(vo, sg, hs, sw, sw2);
     } };
   function hold1() {   // a horn or a trumpet: at the lips, or down before his chest with the bell low
-    const k = ez(S.up), off = 0.045 * (1 - S.blow) * (S.soon ? 1 : 0.55), pt = 0.13 + 0.05 * S.blow + 0.02 * S.inh, H = inst.userData;
+    const k = ez(S.up), off = 0.024 * (1 - S.blow) * (S.soon ? 1 : 0.5), pt = 0.13 + 0.05 * S.blow + 0.02 * S.inh, H = inst.userData;
     D.set(0.34 * (1 - k), (1 - k) * -0.92 + k * Math.sin(pt), 0.5 + 0.5 * k).normalize(); P0.set(ch.x - 0.1, ch.y + 0.12, ch.z + 0.42).lerp(q8.copy(lp).addScaledVector(D, off), k); P0.z += 0.14 * Math.sin(Math.PI * k); inst.position.copy(P0); bas(inst, D, Y);
     lx.set(1, 0, 0).applyQuaternion(inst.quaternion); ly.set(0, 1, 0).applyQuaternion(inst.quaternion); const li = H.lift || [0, 0];
     on3(Pr, 0, li[0], H.hold[0]); on3(Pl, 0, li[1], H.hold[1]); f0.copy(ly).addScaledVector(D, 0.28); p0.copy(lx).addScaledVector(ly, 0.32); palm('R', Pr, f0, p0, H.r); f0.copy(ly).addScaledVector(D, 0.4); p0.copy(lx).negate().addScaledVector(ly, 0.45); palm('L', Pl, f0, p0, H.r);

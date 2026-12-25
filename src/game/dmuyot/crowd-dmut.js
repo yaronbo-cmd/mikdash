@@ -8,7 +8,7 @@
 import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';   // ── prusa1 ──
 import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool in a worker's hand: a.dmutTool)
-import { createDmut, idFor, GOVA, reachArms, BAMAI } from './index.js';
+import { GOVA1 } from './gova.js'; import { createDmut, idFor, GOVA, reachArms, BAMAI } from './index.js';
 import { gripTool } from './yad.js';   // ── tzevet-7 ──
 import { TNUOT } from './tnuot.js';
 import { giborA } from './gibor.js';   // ── m168h ──
@@ -117,6 +117,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
       nShown = 0;
       for (const a of want) {
         const F = get(a);
+        const r9 = a.s / actorS; if (GOVA1 && r9 > 0.82) F.setHeight(GOVA.adam * Math.max(0.965, Math.min(a.hero9 ? 1.07 : 1.035, r9 * (a.young ? 0.96 : 1)))); else   // ── middot ── (a grown person is a grown person: the crowd ran from 3.05 to 4.13)
         F.setHeight(Math.max(TNUOT && !a.rider ? 2.35 : 0, GOVA.adam * (a.s / actorS) * (a.young ? 0.96 : 1)));   // ── tzevet-7 ── (a child who walks alone is six or seven, not a baby)
         const act = a.dmutAct || actOf(a);   // ── m168m ── (a cast may name each person's act: the sailors at sea)
         const p = { x: a.x, y: a.y, z: a.z, yaw: a.yaw, vis: true, act: act === 'walk' || act === 'idle' ? null : act };

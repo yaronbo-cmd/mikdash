@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
-import { GOVA, dmutOn } from './gova.js';
+import { GOVA, dmutOn, bodyH, VARY } from './gova.js';
 import { arbaClips } from './arba.js';
 import { TNUOT, cutActs, CUT, LEAN, FIST } from './tnuot.js';   // ── tzevet-7 ── (the acts cut from our own clips)
 import { YAD, curl } from './yad.js';   // ── tzevet-7 ──
@@ -365,7 +365,7 @@ export function createDmut(id, o = {}) {
     // lighter or darker cast over the whole texture (±7 %), and each starts its loop at its own moment (not a row moving as one)
     if (o.vary !== false) {
       const r1 = Math.random(), r2 = Math.random(), r3 = Math.random();
-      st.varyH = 0.95 + 0.1 * r1;
+      st.varyH = 1 - VARY / 2 + VARY * r1;
       const k = 0.93 + 0.14 * r2, warm = (r3 - 0.5) * 0.08;
       const done = new Set();
       model.traverse((n) => { if (!n.isMesh || !n.material || Array.isArray(n.material)) return;
@@ -374,7 +374,7 @@ export function createDmut(id, o = {}) {
     }
     if (R.tint) model.traverse((n) => { if (n.isMesh && n.material && n.material.map) { if (o.vary === false) n.material = n.material.clone(); n.material.map = tintMap(id, R.tint, n.material.map); n.material.needsUpdate = true; } });   // ── m168e ──
     if (o.blob !== false) { st.blob = blobShadow(0.34); root.add(st.blob); }   // (rule 67 r1)
-    if (o.sun !== false) st.sun = sunShadow(root, () => (root.visible ? st.height * (st.varyH || 1) * root.getWorldScale(_ss).y : 0), R.animal ? 0.55 : 0.3);   // ── m168e ──
+    if (o.sun !== false) st.sun = sunShadow(root, () => (root.visible ? bodyH(R, st.height, o.noScale) * (st.varyH || 1) * root.getWorldScale(_ss).y : 0), R.animal ? 0.55 : 0.3);   // ── m168e ──
     if (o.outline === true) addOutline(model);   // (rule 67 r2: the hull shows through thin cloth; the dark edge in rim() does it)
     api.setHeight(st.height);
     st.loaded = true; root.visible = o.visible !== false;
@@ -481,7 +481,7 @@ export function createDmut(id, o = {}) {
     get mixer() { return st.mixer; }, onGround, get resting() { return !!st.brk; },   // ── bamai ──
     bone: (name) => st.bones[BONE[name] || name] || null, at, hand: (s) => at(s === 'L' ? 'handL' : 'handR'), head: () => at('head'),
     /** the figure's height in world units (amot); its model is 1.9 Meshy units tall */
-    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(h * (st.varyH || 1) * ((!o.noScale && DMUT[id] && DMUT[id].scale) || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
+    setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(bodyH(DMUT[id], h, o.noScale) * (st.varyH || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
     follow(fn) { st.follow = fn; return api; },
     /** his hands on a thing: fn() → { R, L, pole, palm } each frame, or null */

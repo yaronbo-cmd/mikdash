@@ -26,6 +26,21 @@ export const GOVA = Object.freeze({
   /** the role's factor over ADAM: the young (נער/נערה) a little shorter; the Kohen Gadol as the rest */
   role: Object.freeze({ naar: 0.94, naara: 0.9, isha: 0.95, gadol: 1, kohen: 1, levi: 1 }),
 });
+/** ── middot (25.12.2026) ── THE AGREED SIZES, in amot (1 amah = 0.48 m): a man 3.5, a woman 3.3, a child 2.2–2.9; animals by the height of the
+ *  back at the shoulders: bull 2.9, donkey 2.5, ram 1.7, lamb 1.45, goat 1.5. BEAST = the whole figure's height (ears, horns and all) that puts
+ *  that figure's back there (measured on the models' own meshes: the back stands at .89 of the bull's height, .85 the ox, .81 the lamb, .70 the donkey) */
+export const WOMAN = GOVA1 ? 0.943 : 1;
+export const BEAST = Object.freeze({ par: 3.26, 'shor-masa': 3.4, ayil: 2.1, keves: 1.79, sair: 1.95, chamor: 3.57 });
+/** a figure's own height for the height it was asked for. A child's body asked for at a child's height keeps it (it was made small twice over:
+ *  1.8 amot, a baby of two walking alone); a woman's body asked for as a man comes out a woman's height */
+export function bodyH(D, h, whole) {
+  if (whole || !D) return h; const k = D.scale || 1;
+  if (!GOVA1) return h * k;
+  if (k < 1) return h < 2.95 ? h : h * k;
+  return D.female && !D.animal && h > 3.2 ? h * WOMAN : h;
+}
+/** how much one man differs from the next (the whole spread; ±2.5 % of his own here and ±3.5 % of the crowd's: nobody is off by more than 6 %) */
+export const VARY = GOVA1 ? 0.05 : 0.1;
 /** the Meshy figures are on when the page carries them (dmuyot/files.js) and not `?dmut=0` (or globalThis.__DMUT_OFF) */
 export function dmutOn() {
   try { if (globalThis.__DMUT_OFF || !globalThis.__DMUT_FILES) return false; } catch (e) { return false; }   // (no files: the node tests, a page without main.js)

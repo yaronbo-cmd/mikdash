@@ -96,6 +96,7 @@ export function lambMesh(A, o = {}) {
     const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });
     g.add(k);
   }
+  if (GOVA1 && TNUOT && o.old) g.scale.setScalar(0.89);   // ── middot ── (the lamb of the inspection: his back was at 1.64 amot, now 1.46)
   A.G.add(g); stand(A, g);
   return g;
 }

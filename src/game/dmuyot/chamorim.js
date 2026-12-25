@@ -52,7 +52,7 @@ export function tied(file, h, yaw) {
 
 /** the roads: [points, stages (null: all), the train (d donkey · c camel, with the load), the driver's figure, pace] — between the lanes of
  *  world/people.js: the north road along the wall, the Herodian street, the causeway's middle, the street west of the valley */
-const ROADS = [
+export const ROADS = [   // ── batim ── (exported: the houses keep off the roads)
   [[[-150, -494], [-60, -496.5], [30, -508], [90, -495.5], [180, -493.5], [262, -495]], null, ['c:sacks', 'c:sacks', 'c:jars'], ['socher', 'ole-regel-kehe'], 2.5],
   [[[250, -505], [180, -503.4], [100, -505], [48, -517], [30, -540]], null, ['d:sacks', 'd:wood'], ['naar-avoda'], 2.7],
   [[[-309.3, 335], [-309.3, 200], [-309.3, 80], [-309.3, -32]], '23456789abcdef', ['d:jars', 'd:sacks'], ['ole-regel'], 2.6],

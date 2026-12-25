@@ -662,7 +662,7 @@ async function boot() {
   prog(0.45, 'בונים את העזרות ואת ההיכל…'); await tick();
   buildTemple(B, P);
   B.stage('_');
-  city = buildJerusalem(scene, B, P, { houseTex: T.plaster });   // ── world6 ── (replaces world.js buildCity)
+  city = buildJerusalem(scene, B, P, { houseTex: T.plaster, phone: Q.level !== 'high' });   // ── world6 ── (replaces world.js buildCity)
   B.build(scene);
   const cg = columnGeo(), cm = groundAO(new THREE.MeshStandardMaterial({ color: '#EDE5D6', roughness: 0.42, envMapIntensity: 0.7 }), { instanced: true, strength: 0.45, range: 6 });
   const columns = [{ geo: cg, mat: cm, list: cols, sxz: 1, sy: 1 }, { geo: cg, mat: cm, list: royal, sxz: 1.45, sy: 20 / 25.6 }];

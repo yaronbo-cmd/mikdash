@@ -154,7 +154,7 @@ export const HOUSES = {
     g.steps(9.4, 2.6, 0.5, 2.6, 0, 6.4).k(FIELD); if (g.D) g.box(2.4, 3.6, DEEP, 6.4, 0.5, 3.1, 'bn');
     g.open(Z(8.6), -5.4, 0, 2.3, 4.5, { arch: 1 }).open(Z(8.6), -0.4, 2.6, 1.2, 1.5).open(Z(0.5), -1.8, 6.5, 2, 4.1, { oak: 1, ajar: 1 }).open(Z(0.5), 6, 8.6, 1.3, 1.8, { shut: 1 }).open(Z(0.5), -7, 8.6, 1.3, 1.8);
     if (g.D) { g.open(X(9.6), -5, 9, 1.2, 1.7).open(X(9.6), -4, 2.6, 1, 1.3).open(X(-9.6, -1), -6, 9, 1.2, 1.7, { shut: 1 }).open(X(-9.6, -1), 4.6, 2.8, 1, 1.4).open(Z(-9.6, -1), -4, 9, 1.2, 1.7).open(Z(-9.6, -1), 4, 9, 1.2, 1.7, { shut: 1 }).open(Z(-9.6, -1), 5, 2.4, 1, 1.3); }
-    g.vine(-8.8, -3.6, 2, 7.8, 6.4, 3.6).jar(1.2, 6.4, 7.4, 1.5).jar(0.2, 6.4, 7.7, 1.1, 0.9).laundry(-6.5, 3.5, 13, -5).jar(7.8, 13, -1.2, 1.3).mat(5.6, 13, -6.4, 4, 3, 1); if (g.D > 1) g.jar(4.6, 0, 4, 1.6).jar(6, 0, 3.8, 1.2, 0.85);
+    g.laundry(-8.6, -2.8, 6.4, 5.6).jar(1.2, 6.4, 7.4, 1.5).jar(0.2, 6.4, 7.7, 1.1, 0.9).jar(7.8, 13, -1.2, 1.3).mat(5.6, 13, -6.4, 4, 3, 1); if (g.D > 1) g.jar(4.6, 0, 4, 1.6).jar(6, 0, 3.8, 1.2, 0.85);
   }],
   // a house round a court: a high back wing, low sides, a gate in the wall
   court: [10, 12.4, (g) => {
@@ -163,7 +163,7 @@ export const HOUSES = {
     if (g.D > 1) { g.k(PLAS); g.box(-4, 9.8, 5.6, 5.9, 8.7, 9.8, 'b'); }
     g.open(Z(9.6), 1.6, 0, 2.6, 4.6, { arch: 1 }).open(Z(-3.2), -1, 0, 2, 4.2, { ajar: 1 }).open(Z(-3.2), -1, 8, 1.4, 1.9, { arch: 1 }).open(Z(-3.2), 6.8, 8.2, 1.2, 1.6, { shut: 1 }).open(X(-4), 3, 0, 1.8, 4, { oak: 1 }).open(Z(9.6), -6.8, 2.8, 1.1, 1.4);
     if (g.D) { g.open(X(-9.6, -1), 1, 2.8, 1.1, 1.4).open(X(-9.6, -1), -6.4, 8.2, 1.2, 1.6).open(X(9.6), -6.4, 8.2, 1.2, 1.6, { shut: 1 }).open(X(9.6), 1.4, 2.8, 1.1, 1.4).open(Z(-9.6, -1), -5, 8.2, 1.2, 1.6).open(Z(-9.6, -1), 4, 8.2, 1.2, 1.6, { shut: 1 }).open(Z(-9.6, -1), -1, 2.4, 1, 1.3); }
-    g.ladder(2.6, -3.2, 0.1, 13.6, 2.4).jar(3.6, 0.1, 7.6, 1.6).jar(5, 0.1, 7.9, 1.2, 0.9).laundry(-8, 6, 12.4, -6.4).vine(5, 9, -2.4, 4.2, 6.6, 3.4).mat(-6.8, 6.2, 5, 3.4, 4.6, 1);
+    g.ladder(2.6, -3.2, 0.1, 13.6, 2.4).jar(3.6, 0.1, 7.6, 1.6).jar(5, 0.1, 7.9, 1.2, 0.9).vine(5, 9, -2.4, 4.2, 6.6, 3.4).mat(-6.8, 6.2, 5, 3.4, 4.6, 1);
     if (g.D > 1) { g.k(ROUGH, WHITE, 1.1); g.box(0.2, 2.6, 0, 1.2, 1.6, 4, 'b'); g.k(PLAS, DARK); g.quad([0.7, 1.22, 2.1], [0.7, 1.22, 3.5], [2.1, 1.22, 3.5], [2.1, 1.22, 2.1], [0, 1, 0]); }   // the cistern's mouth
   }],
   // one storey and an upper room, stairs along the front
@@ -178,7 +178,7 @@ export const HOUSES = {
     g.wing(-9.6, 0.4, -9.6, 5.2, 18.6).wing(0.4, 9.6, -8.4, 7.4, 7, { no: 'w', w: W2 });
     g.open(Z(5.2), -6.4, 0, 2.2, 4.4, { arch: 1 }).open(Z(5.2), -6.4, 8.2, 1.4, 2, { arch: 1 }).open(Z(5.2), -2.2, 8.2, 1.4, 2, { arch: 1 }).open(Z(5.2), -4.4, 14, 1.3, 1.8, { shut: 1 }).open(Z(7.4), 5, 0, 2.1, 4.3, { oak: 1, ajar: 1 }).open(X(0.4), -2, 7.1, 1.9, 3.8, { oak: 1 });
     if (g.D) { g.open(X(-9.6, -1), -5, 14, 1.2, 1.7).open(X(-9.6, -1), 0, 8.4, 1.2, 1.7, { shut: 1 }).open(X(0.4), -6, 14, 1.2, 1.7).open(Z(-9.6, -1), -6.6, 14, 1.2, 1.7, { shut: 1 }).open(Z(-9.6, -1), -3, 8.4, 1.2, 1.7).open(X(9.6), 1, 2.9, 1.1, 1.4).open(Z(-8.4, -1), 5, 2.9, 1.1, 1.4); }
-    g.vine(2, 8.6, -7, -1.4, 7, 3.6).mat(6, 7, 3.6, 3.6, 3, 1).jar(1.6, 7, 5.8, 1.4).laundry(-8, -1.4, 18.6, -3).ladder(8.4, 7.4, 0, 8.3, 1.8); if (g.D > 1) g.jar(-3, 0, 6.3, 1.7).jar(-1.8, 0, 6.2, 1.2, 0.9);
+    g.mat(6, 7, 3.6, 3.6, 3, 1).jar(1.6, 7, 5.8, 1.4).ladder(8.4, 7.4, 0, 8.3, 1.8); if (g.D > 1) g.jar(-3, 0, 6.3, 1.7).jar(-1.8, 0, 6.2, 1.2, 0.9);
     if (g.D > 1) { g.k(PLAS, DARK); for (const y of [6.7, 12.8]) { g.k(ASH, WHITE, 1.1); g.box(-9.75, 0.55, y, y + 0.35, 5.2, 5.4, 'n'); } }
   }],
   // three small houses under broken roofs, doors to the street
@@ -186,7 +186,7 @@ export const HOUSES = {
     g.wing(-9.6, -3.2, -9.6, 7, 6.6).wing(-3.2, 3.6, -9.6, 7.8, 8.6, { w: W2 }).wing(3.6, 9.6, -9.6, 6.4, 7.4);
     g.open(Z(7), -6.4, 0, 2.1, 4.3, { oak: 1 }).open(Z(7.8), -0.8, 0, 2.2, 4.4, { arch: 1 }).open(Z(6.4), 6.2, 0, 2, 4.2, { ajar: 1 }).open(Z(7.8), 2, 5.6, 1, 1.3).open(Z(6.4), 8.4, 3, 1, 1.3, { shut: 1 });
     if (g.D) g.open(Z(-9.6, -1), -6, 2.8, 1, 1.3).open(Z(-9.6, -1), 0, 5, 1, 1.3, { shut: 1 }).open(Z(-9.6, -1), 6.6, 3, 1, 1.3).open(X(-9.6, -1), -1, 2.8, 1, 1.3).open(X(9.6), -2, 3, 1, 1.3);
-    g.awn(-6.4, 6, 7, 4.4, 2.6).laundry(-2.6, 3, 8.6, -4).vine(4.4, 8.8, -8, -3, 7.4, 3.3).mat(-6.4, 6.6, -2, 4, 5, 1).jar(-8.6, 6.6, 5.4, 1.3).jar(3, 0, 8.8, 1.7).jar(8.8, 0, 7.5, 1.4).ladder(-4.4, 7, 0, 8, 1.6); if (g.D > 1) g.jar(1.9, 0, 8.9, 1.2, 0.8).jar(-9, 0, 8, 1.5, 0.9);
+    g.awn(-6.4, 6, 7, 4.4, 2.6).vine(4.4, 8.8, -8, -3, 7.4, 3.3).mat(-6.4, 6.6, -2, 4, 5, 1).jar(-8.6, 6.6, 5.4, 1.3).jar(3, 0, 8.8, 1.7).jar(8.8, 0, 7.5, 1.4).ladder(-4.4, 7, 0, 8, 1.6); if (g.D > 1) g.jar(1.9, 0, 8.9, 1.2, 0.8).jar(-9, 0, 8, 1.5, 0.9);
   }],
   // three arched shops with goods, dwellings above and behind
   shops: [10, 12.8, (g) => {
@@ -194,7 +194,7 @@ export const HOUSES = {
     for (const [i, x] of [-6.4, 0, 6.4].entries()) { g.open(Z(8), x, 0, 3.6, 5, { arch: 1, shop: 1 }); if (g.D) { g.k(ROUGH, WHITE, 1.05); g.box(x - 1.7, x + 1.1, -1, 1.5, 8, 9.1, 'bn'); g.k(WOOD, OAK); g.box(x - 1.85, x + 1.2, 1.5, 1.68, 7.9, 9.25, 'n'); } for (let k = 0; k < 4 && g.D > 1; k++) { if (i === 1) { g.k(CLOTH, WHITE, 0.8 + k * 0.12); g.box(x - 1.6 + k * 0.68, x - 1 + k * 0.68, 1.68, 1.95 + (k % 2) * 0.3, 8.3, 9.1, 'b'); } else g.jar(x - 1.3 + k * 0.68, 1.68, 8.6, i ? 0.62 : 0.8, 0.85 + k * 0.08); } }
     g.open(Z(1), -5.6, 6.7, 2, 4.1, { oak: 1 }).open(Z(1), 0, 8.6, 1.3, 1.8, { shut: 1 }).open(Z(1), 5.6, 8.6, 1.3, 1.8);
     if (g.D) g.open(X(9.6), -5, 8.8, 1.2, 1.7).open(X(-9.6, -1), -5, 8.8, 1.2, 1.7, { shut: 1 }).open(X(9.6), -4, 2.6, 1, 1.3).open(Z(-9.6, -1), -5, 8.8, 1.2, 1.7).open(Z(-9.6, -1), 4, 8.8, 1.2, 1.7, { shut: 1 }).open(Z(-9.6, -1), 1, 0, 2, 4.2, { oak: 1 });
-    g.awn(6.4, 6.4, 8, 5, 3).awn(-6.4, 6.3, 8, 5, 2.8).laundry(1, 8.6, 6.6, 4.4).vine(-8.8, -2.6, 2.4, 7.2, 6.6, 3.5).mat(-4, 12.8, -5, 5, 3.4, 1).jar(8, 12.8, -3, 1.4).jar(3, 6.6, 6.6, 1.3);
+    g.awn(6.4, 6.4, 8, 5, 3).awn(-6.4, 6.3, 8, 5, 2.8).vine(-8.8, -2.6, 2.4, 7.2, 6.6, 3.5).mat(-4, 12.8, -5, 5, 3.4, 1).jar(8, 12.8, -3, 1.4).jar(3, 6.6, 6.6, 1.3);
   }],
   // a house that climbs its slope: three roofs, one over the other
   slope: [10, 19, (g) => {
@@ -202,14 +202,14 @@ export const HOUSES = {
     g.k(FIELD); g.box(-9.6, -6.4, DEEP, 12.4, -9.6, -4, 'bse');
     g.open(Z(9.6), -4, 0, 2.3, 4.5, { arch: 1 }).open(Z(9.6), 1.6, 2.7, 1.1, 1.4).open(Z(9.6), 6.4, 2.7, 1.1, 1.4, { shut: 1 }).open(Z(3), 4.4, 6.3, 2, 4.1, { oak: 1 }).open(Z(3), -2, 8.4, 1.2, 1.7).open(Z(3), -7, 8.4, 1.2, 1.7, { shut: 1 }).open(Z(-4), 0, 12.5, 1.9, 3.9, { arch: 1 }).open(Z(-4), 6, 14.4, 1.2, 1.7);
     if (g.D) g.open(X(9.6), -7, 14.4, 1.2, 1.7).open(X(9.6), 0, 8.4, 1.2, 1.7, { shut: 1 }).open(X(-9.6, -1), 0, 8.4, 1.2, 1.7).open(X(-9.6, -1), 6.4, 2.7, 1.1, 1.4).open(X(-6.4, -1), -7, 14.4, 1.2, 1.7).open(Z(-9.6, -1), 0, 14.4, 1.2, 1.7).open(Z(-9.6, -1), 6, 14.4, 1.2, 1.7, { shut: 1 });
-    g.vine(-8.8, -2.4, 3.8, 8.8, 6.2, 3.6).jar(8.2, 6.2, 8.2, 1.5).jar(7, 6.2, 8.4, 1.1, 0.85).laundry(1.6, 8.8, 12.4, -0.6).ladder(-8, 3, 6.2, 13.8, 1.5).mat(-6, 12.4, -1, 4, 3.4, 1);
+    g.vine(-8.8, -2.4, 3.8, 8.8, 6.2, 3.6).jar(8.2, 6.2, 8.2, 1.5).jar(7, 6.2, 8.4, 1.1, 0.85).ladder(-8, 3, 6.2, 13.8, 1.5).mat(-6, 12.4, -1, 4, 3.4, 1);
   }],
   // a plastered house with a low vault, a walled yard before it
   vault: [10, 8.4, (g) => {
     g.wing(-9.6, 9.6, -9.6, 1.6, 7.2, { hp: 1.1 }).dome(-3.6, -4, 7.3, 5.2, 4.8, 3); g.k(FIELD); g.box(-9.6, 9.6, DEEP, 4.4, 8.9, 9.6, 'b'); g.box(-9.6, -8.9, DEEP, 4.4, 1.6, 8.9, 'bns'); g.box(8.9, 9.6, DEEP, 4.4, 1.6, 8.9, 'bns'); g.floor(-8.9, 8.9, 1.6, 8.9, 0.1);
     g.open(Z(9.6), -2, 0, 2.3, 3.9, { oak: 1 }).open(Z(1.6), 3, 0, 2.2, 4.4, { arch: 1 }).open(Z(1.6), -4, 2.9, 1.3, 1.6, { arch: 1 }).open(Z(1.6), 7.2, 2.9, 1.2, 1.5, { shut: 1 });
     if (g.D) g.open(X(9.6), -4, 2.9, 1.1, 1.4).open(X(-9.6, -1), -5, 2.9, 1.1, 1.4, { shut: 1 }).open(Z(-9.6, -1), -4, 2.9, 1.1, 1.4).open(Z(-9.6, -1), 5, 2.9, 1.1, 1.4);
-    g.vine(-8.4, -3, 2.4, 7.8, 0.1, 4.4).laundry(3, 9, 7.2, -5.4).jar(7.8, 0.1, 3, 1.7).jar(6.4, 0.1, 2.9, 1.3, 0.9).ladder(8, 1.6, 0.1, 8.2, 2); if (g.D > 1) { g.k(ROUGH, WHITE, 1.1); g.box(1.6, 4, 0, 1.3, 5, 7.4, 'b'); g.k(PLAS, DARK); g.quad([2.1, 1.32, 5.5], [2.1, 1.32, 6.9], [3.5, 1.32, 6.9], [3.5, 1.32, 5.5], [0, 1, 0]); }
+    g.vine(-8.4, -3, 2.4, 7.8, 0.1, 4.4).jar(7.8, 0.1, 3, 1.7).jar(6.4, 0.1, 2.9, 1.3, 0.9).ladder(8, 1.6, 0.1, 8.2, 2); if (g.D > 1) { g.k(ROUGH, WHITE, 1.1); g.box(1.6, 4, 0, 1.3, 5, 7.4, 'b'); g.k(PLAS, DARK); g.quad([2.1, 1.32, 5.5], [2.1, 1.32, 6.9], [3.5, 1.32, 6.9], [3.5, 1.32, 5.5], [0, 1, 0]); }
   }],
   // a mansion of the Upper City (two cells): a hall, side wings, a portico round its court, an arched gate
   man: [20, 15.4, (g) => {
@@ -219,7 +219,7 @@ export const HOUSES = {
     g.open(Z(9.6), 0, 0, 3.2, 5.4, { arch: 1 }); for (const x of [-15.5, 15.5]) g.open(Z(9.6), x, 2.8, 1.5, 2.2, { arch: 1 }); for (const x of [-15, -7.5, 0, 7.5]) g.open(Z(-1.6), x, 9.4, 1.6, 2.6, { arch: 1 }); g.open(Z(-2.2), 15.6, 14.5, 1.9, 3.8, { arch: 1 });
     if (g.D) { g.open(Z(-1.6), 0, 0.2, 2.6, 5, { arch: 1 }); for (const x of [-15, -5, 5, 15]) g.open(Z(-9.6, -1), x, 9.4, 1.5, 2.3, { arch: 1 }).open(Z(-9.6, -1), x + 2, 3, 1.1, 1.4); g.open(X(-19.6, -1), 4, 3, 1.2, 1.7).open(X(-19.6, -1), -5.6, 9.4, 1.5, 2.3, { arch: 1 }).open(X(19.6), 4, 3, 1.2, 1.7).open(X(19.6), -5.6, 9.4, 1.5, 2.3, { arch: 1 }); }
     if (g.D > 1) { g.k(ASH, WHITE, 1.14); g.box(-19.8, 19.8, 7.6, 8, -9.8, -9.6, 's'); g.box(-19.8, 12.4, 14.1, 14.5, -1.6, -1.35, 'n'); }
-    g.vine(-18.6, -12.6, 0.4, 8.4, 8, 3.7).vine(12.6, 18.6, 2, 8.4, 8, 3.7).laundry(-12, -4, 14.4, -6).jar(-10, 0.2, 7.6, 1.7).jar(9.8, 0.2, 7.4, 1.6).mat(4, 14.4, -5.6, 5, 3, 1).jar(10.8, 14.4, -3, 1.4);
+    g.vine(-18.6, -12.6, 0.4, 8.4, 8, 3.7).mat(15.4, 8, 5, 4, 4, 1).laundry(-12, -4, 14.4, -6).jar(-10, 0.2, 7.6, 1.7).jar(9.8, 0.2, 7.4, 1.6).mat(4, 14.4, -5.6, 5, 3, 1).jar(10.8, 14.4, -3, 1.4);
   }],
 };
 const build = (key, D) => { const g = new Geo(D); HOUSES[key][2](g); return g.done(); };
@@ -241,7 +241,9 @@ function stones(hq) {
       attribute vec4 aC; attribute vec4 iK; attribute vec3 iG; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW;
       vec3 cloth(float s) { s = floor(mod(s, 7.0)); return s < 1.0 ? vec3(.74,.30,.20) : s < 2.0 ? vec3(.86,.62,.28) : s < 3.0 ? vec3(.36,.45,.62) : s < 4.0 ? vec3(1.2,1.12,.98) : s < 5.0 ? vec3(.62,.40,.27) : s < 6.0 ? vec3(.48,.55,.32) : vec3(.60,.26,.34); }`)
       .replace('#include <color_vertex>', `
-      { float l = aC.a, own = 0.0; vec3 c = aC.rgb / 180.0; vec2 u = uv;
+      { float l = aC.a, own = 0.0; vec3 c = aC.rgb / 180.0; vec3 sc = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)), an = abs(normal);
+        vec2 u = uv * vec2(an.x > .7 ? sc.z : sc.x, an.y > .7 ? sc.z : sc.y);   // (a stone keeps its size on a house drawn narrower)
+       
         if (l > 11.5) { c *= cloth(iK.w * 13.0 + floor(position.x * .3)); l = 6.0; } else if (l > 9.5) { l = l > 10.5 ? iK.y : iK.x; own = 1.0; u += iK.zw; }
         vec3 t = instanceColor; if (own < .5) t = mix(vec3(1.0), t, l < 3.5 || l > 6.5 ? .75 : l < 4.5 ? .5 : .15);
         float g = position.y - iG.x - iG.y * position.x - iG.z * position.z;           // the height over the ground right here: dark and earthy at the foot
@@ -250,13 +252,14 @@ function stones(hq) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
       precision highp sampler2DArray; uniform sampler2DArray uStones; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; float bL;`)
       .replace('#include <map_fragment>', `
-      { float l = floor(vBU.z + .5); vec3 q = texture(uStones, vec3(vBU.xy, l)).rgb; bL = dot(q, vec3(.3, .5, .2));
+      { float l = floor(vBU.z + .5); vec3 q = texture(uStones, vec3(vBU.xy, l)).rgb; ${hq ? 'bL = dot(texture(uStones, vec3(vBU.xy, l), .7).rgb, vec3(.3, .5, .2));' : ''}
         ${hq ? 'float w = texture(uStones, vec3(vBW, 3.0)).g; q *= mix(1.0, .62 + w * .56, l < 3.5 || l > 6.5 ? 1.0 : .35);' : ''}
         diffuseColor.rgb *= q * vBC; }`)
       .replace('#include <color_fragment>', '');
     if (hq) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `
-      { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float hx = dFdx(bL), hy = dFdy(bL), far = 1.0 - smoothstep(60.0, 260.0, vViewPosition.z);   // the relief of the stones, out of their own light and shade
-        vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (hx * r1 + hy * r2) * .55 * far; normal = normalize(abs(det) * normal - g); }`);
+      { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float l = floor(vBU.z + .5), far = 1.0 - smoothstep(40.0, 190.0, vViewPosition.z);   // the relief of the stones, out of their own light and shade
+        if (far > 0.0) { float hx = dot(texture(uStones, vec3(vBU.xy + dFdx(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL, hy = dot(texture(uStones, vec3(vBU.xy + dFdy(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL;
+        vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (hx * r1 + hy * r2) * .26 * far; normal = normalize(abs(det) * normal - g); } }`);
   };
   mat.customProgramCacheKey = () => 'batim-' + (hq ? 1 : 0);
   return mat;
@@ -299,11 +302,11 @@ export function plan(C, B = BATIM) {
     for (const s of K.L) if (seg(q.x, q.z, s) < q.R + s[4]) { const n = Math.ceil(Math.hypot(s[2] - s[0], s[3] - s[1]) / 3); for (let i = 0; i <= n; i++) if (inside(q, s[0] + (s[2] - s[0]) * i / n, s[1] + (s[3] - s[1]) * i / n, s[4])) return null; }
     return hit(q) ? null : F;
   };
-  const TINT = [[1, 0.98, 0.94], [1.04, 1.0, 0.92], [0.94, 0.9, 0.84], [1.08, 1.05, 1.0], [1.0, 0.93, 0.83], [0.9, 0.87, 0.83], [1.02, 0.96, 0.86], [0.96, 0.95, 0.94], [1.06, 0.97, 0.87], [0.88, 0.82, 0.74]];
-  const wall = (rich) => { const a = r(); return rich ? (a < 0.44 ? ASH : a < 0.72 ? WORN : a < 0.88 ? PLAS : FIELD) : (a < 0.3 ? FIELD : a < 0.64 ? WORN : a < 0.82 ? ROUGH : a < 0.92 ? ASH : PLAS); };
-  const put = (x, z, ang, w, d, key, rich, test, far) => {
+  const TINT = [[1, 0.98, 0.94], [1.05, 1.0, 0.9], [0.9, 0.85, 0.78], [1.2, 1.18, 1.14], [1.0, 0.89, 0.77], [0.84, 0.82, 0.8], [1.04, 0.95, 0.82], [1.14, 1.13, 1.12], [1.02, 0.87, 0.78], [0.8, 0.72, 0.62], [1.24, 1.2, 1.12], [0.92, 0.9, 0.9]];
+  const wall = (rich) => { const a = r(); return rich ? (a < 0.36 ? ASH : a < 0.64 ? WORN : a < 0.88 ? PLAS : FIELD) : (a < 0.3 ? FIELD : a < 0.64 ? WORN : a < 0.82 ? ROUGH : a < 0.92 ? ASH : PLAS); };
+  const put = (x, z, ang, w, d, key, rich, test, far, street) => {
     const [half, H] = HOUSES[key]; let q = { x, z, ang, hw: w / 2, hd: d / 2, R: Math.hypot(w, d) / 2 }; let F = free(q, test); if (!F) return null;
-    const lvl = (F) => { const h = F.map(([a, b]) => ground(a, b)); return { h, y: Math.max(h[4], Math.max(h[2], h[3]) - 1.4) + 0.1 }; }; let L = lvl(F), hi = Math.max(...L.h), lo = Math.min(...L.h);
+    const lvl = (F) => { const h = F.map(([a, b]) => ground(a, b)); return { h, y: Math.max(h[4], Math.max(h[2], h[3]) - 1.4) + 0.1 }; }; let L = lvl(F), hi = Math.max(...L.h), lo = Math.min(...L.h); if (street) { const y = C.streetLevel(...F[4]); if (y !== null && y > L.y && y - L.y < 6) L.y = y; q.apron = y !== null; }
     if (hi - lo > 17) return null;
     if (hi - L.y > H - 4.5 || L.y - lo > 14) { q = { ...q, ang: ang + Math.PI }; F = foot(x, z, q.ang, q.hw, q.hd); L = lvl(F); if (hi - L.y > H - 3.5 || L.y - lo > 14) return null; }   // the door on the side that opens down the hill
     const sx = w / (2 * half), sz = d / 20, sy = 0.93 + r() * 0.16, h = L.h, t = TINT[Math.floor(r() * TINT.length)], f = 0.95 + r() * 0.09;
@@ -312,11 +315,11 @@ export function plan(C, B = BATIM) {
     keep(q); out.push(q); return q;
   };
   // 1. the approved models at their addresses
-  for (const [model, x, z, yaw, w, d, h] of B.models) { const q = { x, z, ang: yaw, hw: w / 2, hd: d / 2, R: Math.hypot(w, d) / 2, model, H: h, sx: w / 20, sz: d / 20, sy: 1 }; const F = foot(x, z, yaw, w / 2, d / 2), g = F.map(([a, b]) => ground(a, b)); q.y = Math.max(...g.slice(2, 5), (Math.max(...g) + Math.min(...g)) / 2) + 0.15; q.key = { koma: 'two', chatzer: 'court', chanut: 'row' }[model]; q.sy = h / HOUSES[q.key][1]; q.tint = TINT[Math.floor(r() * 4)]; q.K = [ASH, WORN, r(), r()]; q.G = [Math.min(...g) - q.y, 0, 0]; keep(q); out.push(q); }
+  for (const [model, x, z, yaw, w, d, h] of B.models) { const q = { x, z, ang: yaw, hw: w / 2, hd: d / 2, R: Math.hypot(w, d) / 2, model, H: h, sx: w / 20, sz: d / 20, sy: 1 }; const F = foot(x, z, yaw, w / 2, d / 2), g = F.map(([a, b]) => ground(a, b)); q.y = Math.max(...g.slice(2, 5), (Math.max(...g) + Math.min(...g)) / 2) + 0.15; { const y = C.streetLevel(...F[4]); if (y !== null && y - q.y < 6 && y - q.y > -4) { q.y = Math.max(q.y, y); q.apron = true; } } q.key = { koma: 'two', chatzer: 'court', chanut: 'row' }[model]; q.sy = h / HOUSES[q.key][1]; q.tint = TINT[Math.floor(r() * 4)]; q.K = [ASH, WORN, r(), r()]; q.G = [Math.min(...g) - q.y, 0, 0]; keep(q); out.push(q); }
   // 2. the street fronts: both sides of the stepped street and of the way to the Chuldah plaza, doors to the street
   for (const line of [C.STEPPED, C.OPHEL]) for (const side of [-1, 1]) for (let i = 1; i < line.length; i++) {
     const [ax, az] = line[i - 1], [bx, bz] = line[i], len = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / len, uz = (bz - az) / len, nx = -uz * side, nz = ux * side, ang = Math.atan2(-nx, -nz);
-    for (let s = 2; s < len - 8;) { const w = 14.5 + r() * 6, d = 15 + r() * 5, off = 11.2 + d / 2 + r() * 1.2, a = r(), key = a < 0.34 ? 'shops' : a < 0.54 ? 'row' : a < 0.74 ? 'two' : a < 0.88 ? 'one' : 'tall'; const ok = put(ax + ux * (s + w / 2) + nx * off, az + uz * (s + w / 2) + nz * off, ang, w, d, key, false, null, false); s += ok ? w + (r() < 0.16 ? 4 : 0.15) : 4; }
+    for (let s = 2; s < len - 8;) { const w = 14.5 + r() * 6, d = 15 + r() * 5, off = 11.2 + d / 2 + r() * 1.2, a = r(), key = a < 0.34 ? 'shops' : a < 0.54 ? 'row' : a < 0.74 ? 'two' : a < 0.88 ? 'one' : 'tall'; const ok = put(ax + ux * (s + w / 2) + nx * off, az + uz * (s + w / 2) + nz * off, ang, w, d, key, false, null, false, line === C.STEPPED); s += ok ? w + (r() < 0.16 ? 4 : 0.15) : 4; }
   }
   // 3. the quarters: blocks of houses between lanes that bend with the hill
   for (const R of C.REGIONS) {
@@ -349,7 +352,7 @@ const STATE = { atlas: false, err: null, houses: 0, seen: null };
 /** { scene, C, phone } → { lamps, smoke, courtTrees, meshes, count } (as city.js buildHouses gave) */
 export function buildBatim(scene, C, o = {}) {
   const phone = !!o.phone, list = plan(C), mat = stones(!phone), keys = Object.keys(HOUSES), r = rng(515);
-  const NEAR = phone ? 95 : 210, MID = phone ? 330 : 780, REAL = phone ? 130 : 330;
+  const NEAR = phone ? 95 : 210, MID = phone ? 330 : 600, REAL = phone ? 130 : 330;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   const lamps = [], smoke = [], courtTrees = [], mats = new Float32Array(list.length * 16);
   list.forEach((q, i) => {
@@ -374,8 +377,10 @@ export function buildBatim(scene, C, o = {}) {
   });
   // the approved models, each on a socle of rough stone where the ground falls away
   const FILE = { koma: '110-bayit-koma-v1', chatzer: '111-bayit-chatzer-v1', chanut: '112-chanut-v1' }, REALS = {};
-  { const g = new Geo(1); g.k(ROUGH); g.box(-10, 10, DEEP, -0.02, -10, 10, 'b'); const n = Math.max(1, BATIM.models.length), geo = g.done(), m = new THREE.InstancedMesh(geo, mat, n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3); const iK = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), iG = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); geo.setAttribute('iK', iK); geo.setAttribute('iG', iG);
-    list.filter((q) => q.model).forEach((q, i) => { Q.setFromAxisAngle(UP, q.ang); M.compose(P3.set(q.x, q.y, q.z), Q, S3.set(q.sx, 1, q.sz)); m.setMatrixAt(i, M); iG.setX(i, q.G[0]); iK.setXYZW(i, 2, 2, q.K[2], q.K[3]); }); m.receiveShadow = true; m.frustumCulled = false; m.matrixAutoUpdate = false; m.name = 'bayit-socle'; scene.add(m); }
+  { const g = new Geo(1); g.k(ROUGH); g.box(-10, 10, DEEP, -0.02, -10, 10, 'b'); const n = Math.max(1, list.filter((q) => q.model || q.apron).length + list.filter((q) => q.model && q.apron).length), geo = g.done(), m = new THREE.InstancedMesh(geo, mat, n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3); const iK = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), iG = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); geo.setAttribute('iK', iK); geo.setAttribute('iG', iG);
+    list.filter((q) => q.model).forEach((q, i) => { Q.setFromAxisAngle(UP, q.ang); M.compose(P3.set(q.x, q.y, q.z), Q, S3.set(q.sx, 1, q.sz)); m.setMatrixAt(i, M); iG.setX(i, q.G[0]); iK.setXYZW(i, 2, 2, q.K[2], q.K[3]); }); let at = list.filter((q) => q.model).length;
+    for (const q of list) if (q.apron) { const e = q.hd * 0.75 + 2.1; Q.setFromAxisAngle(UP, q.ang); M.compose(P3.set(q.x + e * Math.sin(q.ang), q.y - 0.12, q.z + e * Math.cos(q.ang)), Q, S3.set(q.hw / 10, 1, (q.hd * 0.5 + 4.3) / 20)); m.setMatrixAt(at, M); iG.setX(at, -3); iK.setXYZW(at, 2, 2, q.K[2], q.K[3]); at++; }   // (the paving between the street's curb and the thresholds)
+    m.receiveShadow = true; m.frustumCulled = false; m.matrixAutoUpdate = false; m.name = 'bayit-socle'; scene.add(m); }
   for (const [k, f] of Object.entries(FILE)) loadKli(f).then((src) => {
     let mesh = null; src.updateMatrixWorld(true); src.traverse((n) => { if (n.isMesh && !mesh) mesh = n; }); if (!mesh) return; const L = list.filter((q) => q.model === k); if (!L.length) return;
     const box = new THREE.Box3().setFromObject(src), z = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), mt = mesh.material.clone(); mt.metalness = 0; mt.roughness = 0.92; mt.emissive = new THREE.Color(0, 0, 0);

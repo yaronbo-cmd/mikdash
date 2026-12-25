@@ -684,7 +684,7 @@ export function buildJerusalem(scene, B, P, opts = {}) {
   buildStreets(B);
   buildXystus(B);
   const olives = buildOlivet(B, r);
-  const H = batimOn() ? buildBatim(scene, { REGIONS, clearOf, distMount, STEPPED, OPHEL }, { phone: opts.phone }) : buildHouses(scene, r, opts.houseTex);   // ── batim ──
+  const H = batimOn() ? buildBatim(scene, CITY_PLAN, { phone: opts.phone }) : buildHouses(scene, r, opts.houseTex);   // ── batim ──
   if (batimOn()) marketStalls(scene, r);
   { const { x0, x1, z0, z1 } = MARKET, g = (x, z) => terrainH(x, z) + 0.45; B.slab('pave', [[x0, g(x0, z0), z0], [x0, g(x0, z1), z1], [x1, g(x1, z1), z1], [x1, g(x1, z0), z0]], 4); }
   const sm = buildSmoke(H.smoke.slice(0, 48)); scene.add(sm.pts);
@@ -747,4 +747,15 @@ export const BEAUTY = {
   siloamDawn: { p: [-300, -30, 1135], t: [-324, -92, 1330], time: 'dawn', he: 'בריכת השילוח והרחוב המדורג' },
 };
 /** ── batim ── the plan's tests for the houses (src/batim.js, tools/batim-ktovot.mjs) */
-export const CITY_PLAN = { REGIONS, clearOf, distMount, STEPPED, OPHEL };
+// the stepped street's own level beside (x, z), or null away from it (as buildStreets lays it)
+let LEVELS = null;
+function streetLevel(x, z) {
+  if (!LEVELS) {
+    LEVELS = []; const pieces = [];
+    for (let i = 1; i < STEPPED.length; i++) { const [ax, az] = STEPPED[i - 1], [bx, bz] = STEPPED[i], n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 9)); for (let k = 0; k < n; k++) pieces.push([ax + (bx - ax) * k / n, az + (bz - az) * k / n, ax + (bx - ax) * (k + 1) / n, az + (bz - az) * (k + 1) / n]); }
+    let lev = -86;
+    for (let i = pieces.length - 1; i >= 0; i--) { const [ax, az, bx, bz] = pieces[i], mx = (ax + bx) / 2, mz = (az + bz) / 2, ux = bz - az, uz = -(bx - ax), L = Math.hypot(ux, uz) || 1; let g = -1e9; for (const s of [-0.6, 0, 0.6]) for (const [px, pz] of [[mx, mz], [ax, az], [bx, bz]]) g = Math.max(g, terrainH(px + ux / L * 14 * s, pz + uz / L * 14 * s)); lev = Math.max(g + 0.35, lev); LEVELS.push([mx, mz, Math.round(lev / 0.45) * 0.45]); }
+  }
+  let b = null, d = 30; for (const q of LEVELS) { const e = Math.hypot(q[0] - x, q[1] - z); if (e < d) { d = e; b = q[2]; } } return b;
+}
+export const CITY_PLAN = { streetLevel, REGIONS, clearOf, distMount, STEPPED, OPHEL };

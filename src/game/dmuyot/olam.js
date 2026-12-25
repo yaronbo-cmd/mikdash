@@ -4,6 +4,7 @@
  * inlined by files.js (globalThis.__KELIM_FILES). Each copy gets its own small turn and size (±6%), so repeated things never read as
  * stamped. A prop farther than BOOK.olam.near from the camera is not drawn. The donkeys and the oxen stand (tied at the market, the
  * cart parked) until they get a rig and walk. ?olam=0 (or ?kelim=0 / ?dmut=0) = the world as before. ── /m168g ── */
+import { RITZPA, topOf } from './ritzpa.js';   // ── yaron 25.12 ──
 import { OLAM as OLAM5, TREES } from '../world/ktovot.js';   // ── tzevet-5 ──
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
@@ -77,6 +78,7 @@ export function startOlam(root, groundFn = null) {
     if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !glass(m) && !mine(m)) meshes.push(m); }); }
     FROM.set(x, 600, z); RC.set(FROM, DOWN); RC.far = 1200; let top = -Infinity;
     for (const m of meshes) { if (!m.visible) continue; let v = true; for (let q = m.parent; q; q = q.parent) if (!q.visible) { v = false; break; } if (!v) continue;
+      if (RITZPA) { let t = null; try { t = topOf(m, x, z); } catch (e) { t = null; } if (t !== null) { if (t > top && t <= 600) top = t; continue; } }   // ── yaron 25.12 ──
       try { const h = RC.intersectObject(m, false); if (h.length && h[0].point.y > top) top = h[0].point.y; } catch (e) { /* */ } }
     if (top > -Infinity) return top;
     let y = null; try { y = groundFn ? groundFn(x, z) : null; } catch (e) { y = null; }

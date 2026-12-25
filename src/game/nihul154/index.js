@@ -61,6 +61,7 @@ body.h109-act .n154-need,body.h109-act .n154-bub{display:none}
 @keyframes n154bob{50%{transform:translateY(-5px)}}
 .n154-chain{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:800 13px Heebo,system-ui;margin:4px 0 8px}.n154-chain span{background:rgba(6,12,36,.45);border:2px solid var(--ink);border-radius:10px;padding:2px 8px}.n154-chain span.on{background:#FFB21C;color:var(--ink)}
 .n154-after{text-align:center;font:900 15px Heebo,system-ui;margin:2px 0 8px}
+.mini9 span{display:none!important}.mini9.mini9{padding:5px 8px;gap:3px}
 .n154-boss{right:auto;bottom:auto;transform:translate(-50%,-100%);border-radius:22px 22px 22px 6px}
 .n154-bc{position:fixed;inset:0;z-index:86;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;background:rgba(6,10,30,.25)}
 .n154-bc>div{width:min(640px,96vw);max-height:78vh;overflow:auto;border-radius:18px;border:3px solid #1B1340;background:linear-gradient(#2B3FA8,#1B2670);box-shadow:0 6px 0 #1B1340;padding:8px 12px 12px;animation:n154up .35s cubic-bezier(.3,1.5,.5,1)}
@@ -242,6 +243,7 @@ function start(g) {
       let x = P.x, yy = P.y, edge = 0; if (P.z > 1) { x = -x; yy = -Math.abs(yy) - 1; }
       if (P.z > 1 || Math.abs(x) > 0.9 || yy < -0.85 || yy > 0.9) { const k = Math.max(Math.abs(x) / 0.84, Math.abs(yy) / 0.74, 1); x /= k; yy /= k; edge = x < 0 ? -1 : 1; }
       bossChip.style.left = ((x * 0.5 + 0.5) * innerWidth) + 'px'; bossChip.style.top = ((-yy * 0.5 + 0.5) * innerHeight) + 'px';
+      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; bossChip.classList.toggle('mini9', mini); if (mini) { bossChip.style.left = (edge < 0 ? 44 : innerWidth - 44) + 'px'; bossChip.style.top = '150px'; } else if (ph) bossChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
       bossChip.dataset.edge = edge;
       const sh = W.n.shift;
       bossChip.innerHTML = `${bossChip.dataset.edge === '-1' ? '<b>◀</b>' : ''}<i>👷</i><span>רב הפועלים<small>${sh ? `${sh.size} פועלים ${esc(TASKS[sh.task].verb)}` : 'צריך ידיים? שלח צוות'}</small></span>${bossChip.dataset.edge === '1' ? '<b>▶</b>' : ''}`;

@@ -484,6 +484,7 @@ function start(g) {
       let x = P.x, yy = P.y, edge = 0; if (P.z > 1) { x = -x; yy = -Math.abs(yy) - 1; }
       if (P.z > 1 || Math.abs(x) > 0.9 || yy < -0.85 || yy > 0.9) { const k = Math.max(Math.abs(x) / 0.84, Math.abs(yy) / 0.66, 1); x /= k; yy /= k; edge = x < 0 ? -1 : 1; }
       mChip.style.left = ((x * 0.5 + 0.5) * innerWidth) + 'px'; mChip.style.top = ((-yy * 0.5 + 0.5) * innerHeight) + 'px';
+      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; mChip.classList.toggle('mini9', mini); if (mini) { mChip.style.left = (edge < 0 ? 44 : innerWidth - 44) + 'px'; mChip.style.top = '208px'; } else if (ph) mChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
       const t = (() => { try { return globalThis.__N154.stat(); } catch (e) { return { free: 0 }; } })(), ce = (() => { try { return W3.open().erez ? W3.status() : null; } catch (e) { return null; } })();
       mChip.innerHTML = `${edge < 0 ? '<b>◀</b>' : ''}<i>🧺</i><span>הסוחר<small>🪨 ${t.free | 0}${ce ? ` · 🌲 ${ce.free | 0}${ce.way ? ` (+${ce.way} בדרך)` : ''}` : ''} · ${W3.open().scroll ? 'להזמין' : 'המחסן'}</small></span>${edge > 0 ? '<b>▶</b>' : ''}`;
       mChip.style.display = '';

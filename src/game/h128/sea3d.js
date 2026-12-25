@@ -11,6 +11,7 @@
  *   const S = createSea3d({ renderer });   S.set({ k, brk, swells, furl });   S.update(t, dt);   S.view('play'|'lift'|'round', u);
  *   S.render();   S.dbg() → { heave, pitch, roll, lift, k, brk, scriptMs }
  */
+import { dropTex } from '../olam/tnu-tipa.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BOOK } from '../world/grid.js';
@@ -742,7 +743,7 @@ export function createSea3d({ renderer, quality = 1, play = false } = {}) {
   const buckets = new THREE.InstancedMesh(bucketG, keep(new THREE.MeshLambertMaterial({ color: '#6E5232' })), 2); buckets.frustumCulled = false; deck.add(buckets);
   const NSP = 90, spP = new Float32Array(NSP * 3).fill(-999), spV = new Float32Array(NSP * 3), spL = new Float32Array(NSP);
   const spG = keep(new THREE.BufferGeometry()); spG.setAttribute('position', new THREE.BufferAttribute(spP, 3));
-  const spray = new THREE.Points(spG, keep(new THREE.PointsMaterial({ color: '#D7E7EA', size: 0.32, transparent: true, opacity: 0.85, depthWrite: false })));
+  const spray = new THREE.Points(spG, keep(new THREE.PointsMaterial({ map: dropTex(), color: '#D7E7EA', size: 0.32, transparent: true, opacity: 0.85, depthWrite: false })));
   spray.frustumCulled = false; deck.add(spray);
   const hl = new Float32Array(5 * 6), hlG = keep(new THREE.BufferGeometry()); hlG.setAttribute('position', new THREE.BufferAttribute(hl, 3));
   const handLines = new THREE.LineSegments(hlG, keep(new THREE.LineBasicMaterial({ color: '#8A6E46' }))); handLines.frustumCulled = false; deck.add(handLines);

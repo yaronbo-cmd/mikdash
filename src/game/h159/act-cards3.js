@@ -122,12 +122,12 @@ function verdict(A, r) { A.snd(r === 'wrong' ? 'thud' : r === 'swap' ? 'chime' :
 /* ───────── קינים ───────── */
 export const KINIM_ACT = stationAct({
   k: 'kinim', walk: 'כרטיס קינים · זוג תורים או בני יונה',
-  stand: { x: -38, z: 18 }, quiet: { x0: -60, x1: -15, z0: 0, z1: 30 },
+  stand: GOVA1 ? { x: -50.4, z: 18.6 } : { x: -38, z: 18 }, quiet: { x0: -60, x1: -15, z0: 0, z1: 30 },
   law: 'מליקה, ופינה אחרת',
   model: (lv, n) => makeKinim({ lv, n }),
-  place: (D) => ({ x: -38, y: KN.LINE + FL + 3, z: 10 }),
+  place: (D) => ({ x: GOVA1 ? -50 : -38, y: KN.LINE + FL + 3, z: 10 }),
   cam: () => (GOVA1 ? KINCAM : K3.cam.birds),
-  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -38, (PB ? A.ground(-38, 14) : FL) + 1.3, 14); if (OR) { const g = linenScreen(A.T, 4.2, 3.4), y0 = S.screen.position.y - 1.3; S.screen.parent.add(g); S.screen.parent.remove(S.screen); S.screen = g; g.position.set(-38, y0, 14); } S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(-36, FL, 16); if (GOVA1) S.men9 = kinimMan(A, S); },
+  build(A, D, S) { S.screen = A.box(4, 2.6, 0.08, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), GOVA1 ? -50.4 : -38, (PB && !GOVA1 ? A.ground(-38, 14) : FL) + 1.3, 14); if (OR) { const g = linenScreen(A.T, 4.2, 3.4), y0 = S.screen.position.y - 1.3; S.screen.parent.add(g); S.screen.parent.remove(S.screen); S.screen = g; g.position.set(GOVA1 ? -50.4 : -38, y0, 14.6); } S.screen.visible = false; S.k = kohenMesh(A); S.k.position.set(GOVA1 ? -49.4 : -36, FL, 16); if (GOVA1) S.men9 = kinimMan(A, S); },
   frame(dt, A, D, S) { S.screen.visible = D.phase === 'melika'; if (S.men9) S.men9(dt, D); else if (OR) { const m = D.phase === 'melika'; if (m !== S.mel7) { S.mel7 = m; S.k.position.set(m ? -38 : -36, S.k.position.y, m ? 12.6 : 16); if (PB) S.k.position.y = A.ground(S.k.position.x, S.k.position.z); } }   /* (he does it behind the linen, not before it) */ if (D.phase === 'melika') { S.mt = (S.mt || 0) + dt; if (S.mt > 2.2) D.melikaDone(); } },
   claim(f, A, D, S) {
     const b = birdAt(A, D, f);

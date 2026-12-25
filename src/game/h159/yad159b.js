@@ -135,11 +135,11 @@ export function ashamMen(A, S, C) {
     two.forEach((c, i) => { c.visible = val; c.position.set(Ho.R.x - 0.06 + 0.02 * i, Ho.R.y + 0.1 + 0.03 * i, Ho.R.z + 0.05 - 0.1 * i); });
   };
 }
-export const KINCAM = { eye: [-44.6, 20.4, 18.6], aim: [-37.4, 18, 14.4] };
+export const KINCAM = { eye: [-57.4, 20.6, 19], aim: [-49.8, 18.4, 14] };   // ── bodkim ── (beside the altar's south-western corner, where the bird's chatat is done, Zevachim 6:2; he had stood on the ramp and the eye was under it)
 export function kinimMan(A, S) {
   const T = A.T, k = S.k, H = hands(T, k), b = wicker(0.62, true).children.filter((q) => q.name === 'dove')[0], g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } }; b.scale.setScalar(1.25); A.G.add(b); let t = 0;
   return (dt, D) => {   // he holds it at his chest, one hand under and one over its back; it looks about; for the act itself he goes behind the linen
-    t += dt; const m = D.phase === 'melika', x = m ? -38 : -36.6, z = m ? 12.4 : 15; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m;
+    t += dt; const m = D.phase === 'melika', x = m ? -50.4 : -49.4, z = m ? 12.9 : 14.4; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m;
     at(k, H.R, 0.62, 0.16, 1.88); at(k, H.L, 0.66, -0.12, 2.14);
   };
 }

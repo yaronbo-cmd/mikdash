@@ -19,6 +19,7 @@
  * each stays to the eye (a rough knot, a hole in the plank and a bent ring) and goes on to the next work on the same ship.
  *   SEA = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dropTex } from '../olam/tnu-tipa.js';
 import { lump } from '../olam/tnu-even.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -113,7 +114,7 @@ function buildExtras(S) {
   // the splash (points thrown up where the door hits the water; in the sea's frame)
   const NS = 160, sp = new Float32Array(NS * 3).fill(-999);
   const spG = keep(new THREE.BufferGeometry()); spG.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  E.splash = new THREE.Points(spG, keep(new THREE.PointsMaterial({ color: '#E8F0EE', size: 0.55, transparent: true, opacity: 0.9, depthWrite: false })));
+  E.splash = new THREE.Points(spG, keep(new THREE.PointsMaterial({ map: dropTex(), color: '#E8F0EE', size: 0.55, transparent: true, opacity: 0.9, depthWrite: false })));
   E.splash.frustumCulled = false; E.splash.visible = false; S.scene.add(E.splash); E.sp = { P: sp, V: new Float32Array(NS * 3), L: new Float32Array(NS), N: NS, G: spG };
   // the shore the ship leaves (the opening picture only; המחשה): a long low strip astern
   const C = SB.coast, shore = new THREE.Mesh(keep(new THREE.BoxGeometry(60, C.h, C.w)), keep(new THREE.MeshLambertMaterial({ color: '#B8A27E' })));

@@ -594,7 +594,7 @@ export const LIGHT = {
           return;
         }
         if (lv === 3) { prepared(); return; }
-        closeShot([W.cloth[0] + 0.7, W.cloth[1] - 0.1, W.cloth[2] - 0.1], CAM.wicks[0], 6.6, 0.5, 1.3);   // (the boy in the frame's left third, whole)
+        closeShot([W.cloth[0] + 0.7, W.cloth[1] + 0.85, W.cloth[2] - 0.1], CAM.wicks[0], 7.8, 0.5, 1.3);   // (the boy in the frame's left third, whole)
         later(0.05, () => { const a = X.scr(cx, cy, cz), b = X.scr(cx - 1, cy, cz); pullDir = b.x > a.x ? [-1, 0] : [1, 0]; clothDraw(); });
         X.line(LIGHT_LINES['w' + lv], 2400);
         later(1.6, wickStart);

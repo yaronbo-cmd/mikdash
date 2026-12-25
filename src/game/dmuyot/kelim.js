@@ -45,6 +45,27 @@ export function loadKli(id) {
 }
 
 const ALL = new Set();
+/* ── bodkim (25.12.2026) ── the ox cart is one welded piece, so its four wheels slid along like a sledge. The wheels are the part beyond
+ * |z| .371 of the model (nothing else is there): the vertex shader turns them about their two axles by the way the cart has really gone.
+ * Measured on 75-agala-v4: axles x −.149 and .546, y −.069, radius .243 (model units). ?tnuot=0 = as before. */
+const WHEELS = !/[?&#]tnuot=0/.test(typeof location === 'undefined' ? '' : location.href);
+function rollWheels(mesh, mt) {
+  const U = { value: 0 }, last = new THREE.Vector3(NaN, 0, 0), now = new THREE.Vector3(), ax = new THREE.Vector3();
+  mt.onBeforeCompile = (sh) => {
+    sh.uniforms.uRoll = U;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+uniform float uRoll;
+vec2 rollXY(vec2 v) { float c = cos(uRoll), s = sin(uRoll); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }`)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nif (abs(position.z) > .371) objectNormal.xy = rollXY(objectNormal.xy);')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (abs(position.z) > .371) { vec2 ax = vec2(position.x > .2 ? .546 : -.149, -.069); transformed.xy = ax + rollXY(transformed.xy - ax); }');
+  };
+  mt.customProgramCacheKey = () => 'kli-agala';
+  mesh.onBeforeRender = () => {
+    const e = mesh.matrixWorld.elements; now.setFromMatrixPosition(mesh.matrixWorld); ax.set(e[0], e[1], e[2]).normalize();
+    if (!Number.isNaN(last.x)) { const d = (now.x - last.x) * ax.x + (now.y - last.y) * ax.y + (now.z - last.z) * ax.z; if (Math.abs(d) < 6) U.value = (U.value - d / (0.243 * Math.hypot(e[4], e[5], e[6]))) % (2 * Math.PI); }
+    last.copy(now);
+  };
+}
 /** a vessel/animal/tool in amot (see the header) */
 export function kliMesh(id, o = {}) {
   const g = new THREE.Group(); g.name = 'kli-' + id;
@@ -75,6 +96,7 @@ export function kliMesh(id, o = {}) {
         };
         mt.customProgramCacheKey = () => 'kli-clip-' + o.clipY;
       }
+      if (WHEELS && id === '75-agala-v4') rollWheels(n, mt);
       n.material = mt; K.mats.push(mt);
     });
     K.loaded = true; K.scale = [sx, sy, sz];

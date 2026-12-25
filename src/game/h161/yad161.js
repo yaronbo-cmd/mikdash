@@ -25,7 +25,7 @@ export function nazirMen(A, S, Y) {
   };
 }
 
-const YI = 13.5;   /* the court of Israel's floor, by Nikanor's gate (2.5 below the kohanim's) */
+export const YI = 13.5;   /* the court of Israel's floor, by Nikanor's gate (2.5 below the kohanim's) */
 export const METCAM = (N) => ({ eye: [N.x - 5.6, YI + 3.9, N.z + 6.4], aim: [N.x + 1.8, YI + 1.8, N.z + 1.5] });
 export function metzoraMen(A, S, N) {
   const T = A.T, m = S.m, M = hands(T, m), k = kohenMesh(A), H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.36, metal: 1 }), log = kliMesh('50-tzlochit-v3', { h: 0.5 }); A.G.add(bowl, log); const mx = N.x + 1.5, mz = N.z; m.position.set(mx, YI, mz); m.rotation.y = -Math.PI / 2; k.position.set(mx - 1.75, YI, mz - 0.1); k.rotation.y = Math.PI / 2; let t = 0; const v = new T.Vector3();
@@ -42,13 +42,14 @@ export function metzoraMen(A, S, N) {
 }
 
 const SIDE = { n: [[-38, -20.6], 0], w: [[-55.4, -3.5], Math.PI / 2], s: [[-49.5, 13.6], Math.PI], se: [[-21.2, 13], -2.4] }, ORD = ['se', 'e', 'ne', 'n', 'nw', 'w', 'sw', 's'], VIA = { ne: [-21, -20.5], nw: [-55.2, -20.5], sw: [-55.2, 13.6], e: [-21, -3.5] };
-export const sideCam = (s) => { const [[x, z], a] = SIDE[s] || SIDE.se, dx = Math.sin(a), dz = Math.cos(a); return { eye: [x - dx * 3.4 + dz * 8.4, FL + 4.6, z - dz * 3.4 - dx * 8.4], aim: [x + dx * 1.4, FL + 2.1, z + dz * 1.4] }; };
+export const sideCam = (s) => { const [[x, z], a] = SIDE[s] || SIDE.se, dx = Math.sin(a), dz = Math.cos(a); return { eye: [x - dx * 3.4 + dz * 8.4, FL + 4.6, z - dz * 3.4 - dx * 8.4], aim: [x + dx * 1.4, FL + 2.8, z + dz * 1.4] }; };
 export function bechorMan(A, S) {
-  const T = A.T, k = S.k, H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), blood = new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 }), arc = new T.Mesh(new T.BufferGeometry(), blood); arc.frustumCulled = false; arc.visible = false; A.G.add(bowl, arc); let cur = 'se', way = [], pour = -1; const v = new T.Vector3();
+  const T = A.T, k = S.k, H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), blood = new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 }), arc = new T.Mesh(new T.BufferGeometry(), blood); arc.frustumCulled = false; arc.visible = false; A.G.add(bowl, arc); let cur = 'se', way = [], pour = -1, hop = 0; const v = new T.Vector3();
   k.position.set(SIDE.se[0][0], FL, SIDE.se[0][1]); k.rotation.y = SIDE.se[1]; S.give9 = () => { pour = 0; };
   return (dt, D, X) => {
     const s = D.phase === 'blood' && SIDE[D.at] ? D.at : cur;
-    if (s !== cur) { const n = ORD.length, a = ORD.indexOf(cur), b = ORD.indexOf(s), up = (b - a + n) % n, dir = cur === 'se' && s === 's' || s === 'se' && cur === 's' ? (cur === 'se' ? 1 : -1) : up <= n / 2 ? 1 : -1; way = []; for (let i = (a + dir + n) % n; i !== b; i = (i + dir + n) % n) if (VIA[ORD[i]]) way.push(VIA[ORD[i]]); cur = s; const c = sideCam(s); try { X.shot(c.eye, c.aim, 1.6); } catch (e) { /* */ } }
+    if (s !== cur) { const n = ORD.length, a = ORD.indexOf(cur), b = ORD.indexOf(s), up = (b - a + n) % n, dir = cur === 'se' && s === 's' || s === 'se' && cur === 's' ? (cur === 'se' ? 1 : -1) : up <= n / 2 ? 1 : -1; way = []; for (let i = (a + dir + n) % n; i !== b; i = (i + dir + n) % n) if (VIA[ORD[i]]) way.push(VIA[ORD[i]]); cur = s; if (way.length > 1) hop = 0.7; const c = sideCam(s); try { X.shot(c.eye, c.aim, 1.6); } catch (e) { /* */ } }
+    if (hop > 0 && (hop -= dt) <= 0 && way.length) { const [vx, vz] = way[way.length - 1]; k.position.set(vx, FL, vz); way = []; }   /* (the eye has left: he comes in round the last corner) */
     const [[x, z], yaw] = SIDE[cur]; let on = false; if (way.length) { if (go(k, way[0][0], way[0][1], yaw, dt, 'idle', 16)) way.shift(); } else on = go(k, x, z, yaw, dt, 'idle', 9);
     if (pour >= 0) { pour += dt; if (pour > 1.1) pour = -1; } const u = pour < 0 ? 0 : pour < 0.3 ? ease(pour / 0.3) : 1 - ease((pour - 0.6) / 0.5); at(k, bowl.position, 0.8 + 0.35 * u, 0, 1.62 - 0.25 * u); const c = Math.cos(k.rotation.y), n = Math.sin(k.rotation.y); bowl.rotation.set(1.1 * u * c, 0, -1.1 * u * n); at(k, H.R, 0.78 + 0.35 * u, 0.3, 1.8 - 0.2 * u); at(k, H.L, 0.78 + 0.35 * u, -0.3, 1.8 - 0.2 * u); H.on = true;
     arc.visible = on && pour > 0.18 && pour < 0.7; if (arc.visible) { const Q = []; for (let i = 0; i < 6; i++) { const w = i / 5; at(k, v, 1.45 + 1.0 * w, 0, 1.6 + 0.12 * w - 1.1 * w * w); Q.push(v.clone()); } arc.geometry.dispose(); arc.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(Q), 14, 0.075, 6); }
@@ -56,9 +57,9 @@ export function bechorMan(A, S) {
 }
 
 export function tzerufMen(A, S, N) {
-  const T = A.T, t9 = tableMesh(T, 3.4, 1.5, 1.35), x = N.x + 0.6, z = N.z + 0.2; t9.position.set(x, FL, z); A.G.add(t9); [['#F4EEDF', -1], ['#C8A43A', 0], ['#7A1A3A', 1]].forEach(([c, i]) => { const b = bowlMesh(T, 0.36, 0.42, '#D8DEE6'), q = mound(T, 0.3, i < 0 ? 0.16 : 0.01, c, i + 3, i < 0 ? 0.08 : 0); q.position.y = 0.28; b.add(q); b.position.set(x + i * 0.95, FL + 1.35, z - 0.1); A.G.add(b); });
-  const k = kohenMesh(A), H = hands(T, k), o = kohenMesh(A, { robe: '#8A6A4A', id: 'ole-regel' }), O = hands(T, o); k.position.set(x + 0.2, FL, z - 1.35); k.rotation.y = 0; o.position.set(x + 2.5, FL, z + 0.2); o.rotation.y = -Math.PI / 2; let t = 0, px = 0;
-  return (dt, D) => { t += dt; const f = A.has('item'), i = f && f.data ? (f.data.j % 3) - 1 : Math.round(Math.sin(t * 0.5)); px += (i * 0.95 - px) * Math.min(1, dt * 5); k.userData.dmutAct = o.userData.dmutAct = 'idle'; H.R.set(x + px * 0.8, FL + 1.85 + 0.03 * Math.sin(t * 2), z - 0.35); H.L.set(x + 0.75, FL + 1.44, z - 0.6); O.R.set(o.position.x - 0.75, FL + 1.75 + 0.1 * Math.sin(t * 1.3), o.position.z - 0.3); O.L.set(o.position.x - 0.7, FL + 1.6, o.position.z + 0.35); void D; };
+  const T = A.T, t9 = tableMesh(T, 3.4, 1.5, 1.35), x = N.x + 0.6, z = N.z + 0.2; t9.position.set(x, YI, z); A.G.add(t9); [['#F4EEDF', -1], ['#C8A43A', 0], ['#7A1A3A', 1]].forEach(([c, i]) => { const b = bowlMesh(T, 0.36, 0.42, '#D8DEE6'), q = mound(T, 0.3, i < 0 ? 0.16 : 0.01, c, i + 3, i < 0 ? 0.08 : 0); q.position.y = 0.28; b.add(q); b.position.set(x + i * 0.95, YI + 1.35, z - 0.1); A.G.add(b); });
+  const k = kohenMesh(A), H = hands(T, k), o = kohenMesh(A, { robe: '#8A6A4A', id: 'ole-regel' }), O = hands(T, o); k.position.set(x + 0.2, YI, z - 1.35); k.rotation.y = 0; o.position.set(x + 2.5, YI, z + 0.2); o.rotation.y = -Math.PI / 2; let t = 0, px = 0;
+  return (dt, D) => { t += dt; const f = A.has('item'), i = f && f.data ? (f.data.j % 3) - 1 : Math.round(Math.sin(t * 0.5)); px += (i * 0.95 - px) * Math.min(1, dt * 5); k.userData.dmutAct = o.userData.dmutAct = 'idle'; H.R.set(x + px * 0.8, YI + 1.85 + 0.03 * Math.sin(t * 2), z - 0.35); H.L.set(x + 0.75, YI + 1.44, z - 0.6); O.R.set(o.position.x - 0.75, YI + 1.75 + 0.1 * Math.sin(t * 1.3), o.position.z - 0.3); O.L.set(o.position.x - 0.7, YI + 1.6, o.position.z + 0.35); void D; };
 }
 
 /* ── the golden altar, twice more (Tamid 6:2–3): the kohen stands at its east side, half turned, and the eye is before him, over the coals.

@@ -20,7 +20,7 @@ import { award, extra, hurt, finish, V3, lens, voices14, ring, HANDS, dp, finger
 
 const S14 = BOOK.s14, YD = S14.yard, HK = K.HK;
 export const HT = Object.freeze({ HANDLE: 56, WHEEL: 56, SKEW_DP: 40, LEAN_DP: 35, LEAN_LOCK: 24, NOTCH_DP: 28, TAP: 0.25, TAP_DP: 12, FOV: 40, EL: 45, SIDE: 15 });
-const RAD = Math.PI / 180, M_DP = 0.01, WH = [0, 1.25, -0.36];   // (the wheel on its post, over the plane's middle and back)   // (a board dp in metres)
+const RAD = Math.PI / 180, M_DP = 0.01, WH = GOVA1 ? [0, 0.84, -0.3] : [0, 1.25, -0.36];   // (the wheel on its post, over the plane's middle and back)   // (a board dp in metres)
 const NAMES = K.NAMES;
 
 function make(m, X) {
@@ -95,7 +95,7 @@ function make(m, X) {
   const hA = box(X, Mt.y14wood, -PL / 2 + 0.02, 0.2, -0.07, -PL / 2 + 0.2, 0.46, 0.07, plane);   // (the handle at the −x end)
   const hB = box(X, Mt.y14wood, PL / 2 - 0.2, 0.2, -0.07, PL / 2 - 0.02, 0.46, 0.07, plane);     // (the handle at the +x end)
   if (OR) { for (const c of [...plane.children]) c.visible = false; plane.add(planeBody(T, PL, Mt.y14wood, Mt.y14woodD), planeHorn(T, -PL / 2 + 0.11, -1, 0.46, Mt.y14wood), planeHorn(T, PL / 2 - 0.11, 1, 0.46, Mt.y14wood)); }
-  const post = box(X, Mt.y14woodD, -0.03, 0.235, -0.21, 0.03, 1.275, -0.15, plane); post.rotation.x = -Math.atan2(WH[2] * -1, WH[1] - 0.26);   // (leaning back: the wheel ≥ 20 dp clear of both handles' targets on the screen)
+  const post = box(X, Mt.y14woodD, -0.03, 0.235, -0.21, 0.03, WH[1] + 0.025, -0.15, plane); post.rotation.x = -Math.atan2(WH[2] * -1, WH[1] - 0.26);   // (leaning back: the wheel ≥ 20 dp clear of both handles' targets on the screen)
   const wheel = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.06, 18), Mt.y14woodL); wheel.rotation.x = Math.PI / 2; wheel.position.set(0, WH[1], WH[2]); plane.add(wheel);
   const notch = box(X, Mt.y14dark, -0.02, 0, -0.035, 0.02, 0.2, 0.035, wheel); notch.position.set(0, 0.04, 0); notch.rotation.set(Math.PI / 2, 0, 0);
   const capOf = (m) => { const c = new T.Mesh(new T.SphereGeometry(0.075, 14, 10), m); c.position.y = 0.48; plane.add(c); return c; };
@@ -126,8 +126,8 @@ function make(m, X) {
   } else try { X.kohen(false); } catch (e) { /* (the board and the plane only: the hands are the player's) */ }
   // ── the view: fixed (45° over, 15° off the side), the board 300 dp: the distance that makes a metre 100 dp at this lens
   const cam0 = X.camera, fov0 = cam0.fov;
-  const D = 360 / (200 * Math.tan(HT.FOV / 2 * RAD));
-  const aim = [BX, TOP + 0.55, BZ - 0.1];   // (the board low in the frame: the wheel clear of the top bar)
+  const D = 360 / (200 * Math.tan(HT.FOV / 2 * RAD)) * (GOVA1 ? 1.22 : 1);
+  const aim = [BX, TOP + (GOVA1 ? 1.25 : 0.55), BZ - 0.1];   // (the board low in the frame: the wheel clear of the top bar)
   const eye = [aim[0] + D * Math.cos(HT.EL * RAD) * Math.sin(HT.SIDE * RAD), aim[1] + D * Math.sin(HT.EL * RAD), aim[2] + D * Math.cos(HT.EL * RAD) * Math.cos(HT.SIDE * RAD)];
   function view(d = 0.6) { lens(X, HT.FOV); X.shot(eye, aim, d); }
   // ── screen helpers: the board's axis on the screen, a point's board dp along it and across it

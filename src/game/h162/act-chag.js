@@ -250,7 +250,7 @@ export const SEFALIM_ACT = stationAct({
   frame(dt, A, D, S, X) {
     if (S.tq9) { S.b9 = (S.b9 == null ? -1.2 : S.b9) + dt; const q = D.phase === 'pour' && S.b9 > 8 && !S.p9 ? ((S.p9 = 1), (S.b9 = 0.6), seder(S.b9, 9)) : seder(Math.max(0, S.b9 + 0.6), 9); for (const e of S.tq9) if (e) { e.on = q.on; e.short = q.short; e.soon = q.soon; e.ready = !!q.up; } }   // ── leviim ──
     if (S.k) {   // ── tzevet-7 ──
-      const k = S.k; if (D.phase === 'walk') { const q = D.walked || 0, z = GOVA1 ? S.gz + 6 - 20 * q : S.gz + 3 - 15 * q; let y = FL; try { const g = A.ground(S.gx, z); if (Number.isFinite(g) && Math.abs(g - FL) < 4) y = g; } catch (e) { /* */ } k.position.set(S.gx, y, z); k.rotation.y = Math.PI; k.userData.dmutAct = A.has('walk') ? null : 'idle'; }
+      const k = S.k; if (D.phase === 'walk') { const q = D.walked || 0, z = GOVA1 ? S.gz - 5 - 11 * q : S.gz + 3 - 15 * q; let y = FL; try { const g = A.ground(S.gx, z); if (Number.isFinite(g) && Math.abs(g - FL) < 4) y = g; } catch (e) { /* */ } k.position.set(S.gx, y, z); k.rotation.y = Math.PI; k.userData.dmutAct = A.has('walk') ? null : 'idle'; }
       else { k.position.set(SF.cups.x + 0.2, SF.cups.y, SF.cups.z - 1.7); k.rotation.y = 0; k.userData.dmutAct = 'idle'; S.tr.forEach((t) => { t.visible = true; }); }
       const y = k.rotation.y, p = D.phase === 'pour' && D.cups.some((c) => c.eff > 0.02); S.fl.position.set(k.position.x + Math.sin(y) * 0.72, k.position.y + (D.phase === 'walk' ? 2.25 : 2.5), k.position.z + Math.cos(y) * 0.72); S.fl.rotation.set(p ? (OR10 ? 1.5 : 0.9) : 0, y, D.phase === 'walk' ? -0.5 * S.tilt : 0); if (S.men9) S.men9(dt, D);
     }

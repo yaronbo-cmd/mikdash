@@ -12,13 +12,13 @@ import { man } from '../dmuyot/tmuna.js'; import { OR } from '../olam/tnu-or.js'
 import { NASHIM, PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
-import { nazirMen, NAZCAM, metzoraMen, METCAM, bechorMan, sideCam, tzerufMen } from './yad161.js';   // ── bamai-3 ──
+import { nazirMen, NAZCAM, metzoraMen, METCAM, bechorMan, sideCam, tzerufMen, YI } from './yad161.js';   // ── bamai-3 ──
 import { stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
 const K5 = S5.card5;
 const pop = (A, s, bad) => A.pop(A.W / 2, 164, s, bad ? '#FFC0A0' : undefined);
 /** a row of drop targets across the bottom half; returns [{x, y, w, h, v}] */
-const shelves = (A, list) => { const w = Math.min(150, (A.W - 80) / list.length - 12); return list.map((v, i) => ({ x: A.W / 2 + (i - (list.length - 1) / 2) * (w + 12) - w / 2, y: A.H - 190, w, h: 70, v })); };
+const shelves = (A, list) => { const w = Math.min(150, (A.W - 80) / list.length - 12); return list.map((v, i) => ({ x: A.W / 2 + (i - (list.length - 1) / 2) * (w + 12) - w / 2, y: A.H < 460 ? A.H - 84 : A.H - 190, w, h: 70, v })); };
 const inR = (f, r) => f.x >= r.x && f.x <= r.x + r.w && f.y >= r.y && f.y <= r.y + r.h;
 const trayPos = (A, n) => Array.from({ length: n }, (_, i) => ({ x: A.W / 2 + (i - (n - 1) / 2) * 92, y: OR ? 184 : 150 }));
 function drawShelves(A, R, names, fill) { R.forEach((r) => { A.rr(r.x, r.y, r.w, r.h, 14, 'rgba(240,232,212,.92)', '#8A6A3A', 3); A.text(names[r.v] || r.v, r.x + r.w / 2, r.y + 16, { px: 14, c: '#3A2A10', stroke: false }); if (fill && fill[r.v]) A.text(fill[r.v], r.x + r.w / 2, r.y + 46, { px: 22, stroke: false }); }); }
@@ -182,8 +182,8 @@ export const TZERUF_ACT = stationAct({
   stand: { x: K5.nikanor.x - 3, z: K5.nikanor.z + 4 }, quiet: { x0: -20, x1: 10, z0: -12, z1: 12 },
   law: 'חטאת קודמת לעולה',
   model: (lv, n) => makeTzeruf({ lv, n }),
-  place: () => ({ x: K5.nikanor.x, y: FL + 2, z: K5.nikanor.z }),
-  cam: () => (GOVA1 ? { eye: [K5.nikanor.x - 4.6, FL + 4.2, K5.nikanor.z + 7.4], aim: [K5.nikanor.x + 0.9, FL + 1.5, K5.nikanor.z] } : K5.cam.gate),
+  place: () => ({ x: K5.nikanor.x, y: (GOVA1 ? YI : FL) + 2, z: K5.nikanor.z }),
+  cam: () => (GOVA1 ? { eye: [K5.nikanor.x - 3.4, YI + 4.9, K5.nikanor.z + 7.2], aim: [K5.nikanor.x + 1.3, YI + 3.0, K5.nikanor.z - 0.3] } : K5.cam.gate),
   build(A, D, S) { if (GOVA1) S.men9 = tzerufMen(A, S, K5.nikanor); },
   frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {

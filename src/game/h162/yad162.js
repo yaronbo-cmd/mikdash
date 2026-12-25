@@ -6,7 +6,7 @@
  * Each maker gives a function called once a frame; off with ?gova=0. */
 import { BOOK } from '../world/grid.js';
 import { FL, kohenMesh } from './kit162.js';
-import { kliMesh } from '../dmuyot/kelim.js'; import { ambientDmut } from '../dmuyot/index.js';
+import { kliMesh } from '../dmuyot/kelim.js'; import { ambientDmut } from '../dmuyot/index.js'; import { BEAST } from '../dmuyot/gova.js';
 import { share } from '../olam/tnu-ezrach.js';
 import { go, at, hands, ease } from '../h159/yad159.js';
 
@@ -29,16 +29,34 @@ export function musafsMen(A, S) {
 
 export const RCCAM = { eye: [-24.5, FL + 6.4, 55], aim: [-37.5, FL + 3, 38.5] }, RCCAM2 = { eye: [-23.5, FL + 9, 45], aim: [-38, FL + 6, 25] };
 export function musafRcMen(A, S) {
-  const T = A.T, M = [], N = 24, col = (i) => (i % 2 ? -35.9 : -40.1) + 0.35 * Math.sin(i * 2.7); let t = 0, near = false;
+  /* ── middot ── level 3 has eleven more (the ram's), and before the first load the goat, the bull and the ram themselves stand at the ramp's
+     foot at their life size, each held by a kohen (they were a bull and a goat of 70 pixels in the air, and the waiting kohanim 36 dolls over the ramp) */
+  const three = S.D9 && S.D9.loads.length > 1, NB = 24;
+  const T = A.T, M = [], N = three ? 35 : NB, COL3 = -44.2, col = (i) => (i >= NB ? COL3 + 0.3 * Math.sin(i * 2.3) : (i % 2 ? -35.9 : -40.1) + 0.35 * Math.sin(i * 2.7)); let t = 0, near = false;
   for (let i = 0; i < N; i++) {
-    const k = kohenMesh(A), H = hands(T, k), q = share(i < 20 ? i % 5 : 5 + (i % 3)); q.scale.setScalar(0.92 + 0.05 * (i % 4)); A.G.add(q); const r = i >> 1, z0 = 43.6 + r * 1.95 + 0.3 * Math.sin(i * 4.1); k.position.set(col(i), FL, z0); k.rotation.y = Math.PI; M.push({ k, H, q, z0, lag: 0.25 * Math.sin(i * 3.3), y: 1.66 + 0.16 * Math.sin(i * 1.9), wt: 0 });
+    const k = kohenMesh(A), H = hands(T, k), q = share(i < 20 ? i % 5 : 5 + (i % 3)); q.scale.setScalar(0.92 + 0.05 * (i % 4)); A.G.add(q); const r = i >> 1, z0 = i >= NB ? 44.6 + (i - NB) * 1.95 : 43.6 + r * 1.95 + 0.3 * Math.sin(i * 4.1); k.position.set(col(i), FL, z0); k.rotation.y = Math.PI; M.push({ k, H, q, z0, lag: 0.25 * Math.sin(i * 3.3), y: 1.66 + 0.16 * Math.sin(i * 1.9), wt: 0 });
   }
-  S.bull.visible = false;
+  S.bull.visible = false; const BS = [];
+  if (three) for (const [k, id, h, x, z, yaw, who, sd] of [['seir', 'sair', BEAST.sair, -39.4, 46.2, 0.95, 0, -1.25], ['par', 'par', BEAST.par, -35.6, 44.2, 0.55, 1, -1.35], ['par', 'keves', BEAST.ayil, -32.4, 42.7, 0.75, 3, 1.2]]) {
+    const g = new T.Group(); g.position.set(x, FL, z); g.rotation.y = yaw; g.userData.freeY = true; A.G.add(g); try { ambientDmut(g, id, h); } catch (e) { /* */ }
+    const rope = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1, 6), new T.MeshStandardMaterial({ color: '#9A7A4C', roughness: 0.95 })); A.G.add(rope); BS.push({ k, g, h, m: M[who], rope, x, z, yaw, sd });
+  }
+  /** the beast's (or the next waiting man's) place in the picture: { x, y0 = feet, y1 = top } */
+  const box = (x, y, z, h) => { const a = A.scr(x, y, z), b = A.scr(x, y + h, z); return { x: a.x, y0: a.y, y1: b.y, on: a.on !== false }; };
+  S.beasts9 = () => BS.map((b) => ({ k: b.k, ...box(b.x, FL, b.z, b.h) }));
+  S.wait9 = () => { const m = M[S.next9]; return m ? box(m.k.position.x, m.k.position.y, m.k.position.z, 3.5) : null; };
+  const up9 = new T.Vector3(0, 1, 0), p9 = new T.Vector3(), q9 = new T.Vector3();
   return (dt, D, X) => {
-    t += dt; const L = D.loads[0].parts, got = D.phase === 'goat' ? 0 : D.li > 0 || D.phase === 'horn' || D.phase === 'march' || D.done ? N : L.reduce((s, p) => s + p.got, 0), c = S.climb;
+    t += dt; const L = D.loads[0].parts, all = D.phase === 'horn' || D.phase === 'march' || D.done, sum = (P) => P.reduce((s, p) => s + p.got, 0), goat = D.phase === 'goat', got = goat ? 0 : D.li > 0 || all ? NB : sum(L), got2 = three ? (all ? N - NB : D.li > 0 ? sum(D.loads[1].parts) : 0) : 0, c = S.climb;
+    S.next9 = D.phase !== 'assign' ? -1 : D.li > 0 ? NB + got2 : got;
+    for (const b of BS) {   // (the three beasts and those who hold them, till the goat goes first)
+      b.g.visible = b.rope.visible = goat; if (!goat) continue; const s9 = Math.sin(b.yaw), c9 = Math.cos(b.yaw), hd = b.k === 'seir' ? 0.62 : 0.66; b.g.userData.dmutAct = Math.sin(t * 0.31 + b.x) > 0.55 ? 'alert' : null;
+      const x = b.x + s9 * b.h * 0.62 + c9 * b.sd, z = b.z + c9 * b.h * 0.62 - s9 * b.sd; go(b.m.k, x, z, b.yaw + 0.35 * Math.sin(t * 0.4 + b.x), dt, 'idle', 6); b.m.k.position.y = FL; b.m.q.visible = false; b.m.wt = 0; b.m.H.on = true; at(b.m.k, b.m.H.L, 0.55, -0.12, 1.75); at(b.m.k, b.m.H.R, 0.5, 0.16, 1.55);
+      p9.copy(b.m.H.L); q9.set(b.x + s9 * b.h * hd, FL + b.h * 0.72, b.z + c9 * b.h * hd); b.rope.position.copy(p9).add(q9).multiplyScalar(0.5); b.rope.scale.y = p9.distanceTo(q9); b.rope.quaternion.setFromUnitVectors(up9, q9.sub(p9).normalize());
+    }
     if (!near && c > 0.15) { near = true; try { X.shot(RCCAM2.eye, RCCAM2.aim, 3); } catch (e) { /* */ } }
     M.forEach((m, i) => {
-      const { k, H, q } = m, has = i < got, z = m.z0 - 27 * Math.max(0, c + (c > 0.02 && c < 0.98 ? 0.03 * m.lag : 0)), aside = has ? 0 : i % 2 ? 4.2 : -4.2; go(k, col(i) + aside, Math.min(65.6, z), has ? Math.PI : i % 2 ? -Math.PI / 2 : Math.PI / 2, dt, has ? 'idle' : i % 3 ? 'idle' : 'talk', 4.4 + m.lag * 2); k.position.y = rampY(k.position.z);
+      if (goat && BS.some((b) => b.m === m)) return; const { k, H, q } = m, has = i < NB ? i < got : i - NB < got2, z = m.z0 - 27 * Math.max(0, c + (c > 0.02 && c < 0.98 ? 0.03 * m.lag : 0)), aside = has ? 0 : i >= NB ? -3.8 : goat ? (i % 2 ? -10 : -4.2) : i % 2 ? 4.2 : -4.2; k.visible = !(S.drag9 && i === S.next9); go(k, col(i) + aside, Math.min(65.6, z), has ? Math.PI : i % 2 ? -Math.PI / 2 : Math.PI / 2, dt, has ? 'idle' : i % 3 ? 'idle' : 'talk', 4.4 + m.lag * 2); k.position.y = rampY(k.position.z);
       m.wt += ((has ? 1 : 0) - m.wt) * Math.min(1, dt * 4); q.visible = m.wt > 0.3; H.on = has; const sw = D.sway && D.phase === 'march' ? 0.12 * Math.sin(t * 5 + i) : 0, y = m.y - 0.5 * (1 - m.wt) + 0.02 * Math.sin(t * (1.1 + 0.1 * (i % 5)) + i); at(k, q.position, 0.74, sw, y); q.rotation.set(0, k.rotation.y, sw); at(k, H.R, 0.7, 0.34 + sw, y - 0.1); at(k, H.L, 0.7, -0.34 + sw, y - 0.1);
     });
   };
@@ -96,7 +114,7 @@ export function pachMan(A, S, D0) {
 const YI = 13.5;   /* the court of Israel's floor, by Nikanor's gate */
 export const REGCAM = (R) => ({ eye: [R.gate.x - 9.6, YI + 5, R.gate.z + 1.2], aim: [R.gate.x + 0.8, YI + 1.9, R.gate.z] });
 export function regelMen(A, S, R) {
-  const T = A.T, X0 = R.gate.x + 0.5, Z0 = R.gate.z, F = [['ole-regel', 0, 0, 1], ['isha-ola-regel', 1, 1.7, 1], ['yeled-kehe', -0.9, -2, 0.7], ['ole-regel-zaken', 1.6, -1, 0.97]].map(([id, dx, dz, s]) => { const k = kohenMesh(A, { robe: '#8A6A3A', id }); k.scale.multiplyScalar(s); k.position.set(X0 + 9 + dx, YI, Z0 + dz * 0.6); return { k, H: hands(T, k), dx, dz, s }; });
+  const T = A.T, X0 = R.gate.x + 0.5, Z0 = R.gate.z, F = [['ole-regel', 0, 0, 1], ['isha-ola-regel', 1, 1.7, 1], ['yeled-kehe', -0.9, -2, 1], ['ole-regel-zaken', 1.6, -1, 0.97]].map(([id, dx, dz, s]) => { const k = kohenMesh(A, { robe: '#8A6A3A', id }); k.scale.multiplyScalar(s); k.position.set(X0 + 9 + dx, YI, Z0 + dz * 0.6); return { k, H: hands(T, k), dx, dz, s }; });
   const ko = kohenMesh(A), Hk = hands(T, ko), lamb = new T.Group(), meat = share(1), rope = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1, 6), new T.MeshStandardMaterial({ color: '#9A7A4C', roughness: 0.95 })), staff = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 3.2, 8), new T.MeshStandardMaterial({ color: '#6A4A2C', roughness: 0.9 })), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), w = new T.Vector3();
   try { ambientDmut(lamb, 'keves', 1.7); } catch (e) { /* */ } A.G.add(lamb, meat, rope, staff); ko.position.set(X0 - 1, YI, Z0 + 3.4); for (const k of S.fam) k.visible = false;
   let t = 0, fi = 0, out = 0, side = 0, wx = 0, wy = 0;   /* (the share goes out, back, up and down with the child's own thumbs) */

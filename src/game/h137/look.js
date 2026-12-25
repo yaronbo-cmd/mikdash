@@ -1,4 +1,4 @@
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
+import { GOVA1 } from '../dmuyot/gova.js'; import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 import { OR } from '../olam/tnu-or.js'; import { boleTex } from '../olam/tnu-props.js';   // ── tzevet-10 ──
 /* ── build 137 ── h137/look.js — what the things of stage 14 look like (spec docs/specs/shlav-14-he.md v3, "המראה"): white stone in
  * section, dim light in the cells, the light strips of the openings passed; warm wood, black charcoal and curled chips in the yard;
@@ -63,7 +63,7 @@ export function kohenWalker(X) {
   const bR = bracelet(M.y14handR), bL = bracelet(M.y14handL);
   g.userData.walk = () => {};
   g.userData.arms = { R: bR, L: bL };
-  swapDmut(g, 'naar-kehuna', { glow: 0.55, face: '+x', height: 2.4, y: 0, keep: [bR, bL], hand: [[bR, 'R'], [bL, 'L']] });
+  swapDmut(g, 'naar-kehuna', { glow: 0.55, face: '+x', height: GOVA1 ? 3.5 : 2.4, y: 0, keep: [bR, bL], hand: [[bR, 'R'], [bL, 'L']] });
   return g;
 }
 const TEX = {};

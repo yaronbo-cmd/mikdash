@@ -1,6 +1,6 @@
 import { OR } from '../olam/tnu-or.js'; import { link } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { crownParts } from '../olam/tnu-melacha.js';   // ── tzevet-10 ──
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
+import { GOVA1 } from '../dmuyot/gova.js'; import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
 /* ── build 136 ── h136/look.js — what the things of stage 13 look like (spec docs/specs/shlav-13-he.md v4, "המראה"): white stone against
  * painted wood (the lintels "מצוירות ומכוירות", Bartenura: simple bands of colour, low-poly), cedar poles, gold chains and crowns, the
  * sky-blue and gold of the two hands. Low-poly and big.
@@ -102,7 +102,7 @@ export function kohenClimber(X) {
   g.userData.dmutAct = 'climb';
   const _hR = new T.Vector3(), _hL = new T.Vector3(), _pole = new T.Vector3();
   g.userData.dmutReach = () => { aR.userData.hd.getWorldPosition(_hR); aL.userData.hd.getWorldPosition(_hL); _pole.set(0, -1, 0); return { R: _hR, L: _hL, pole: _pole }; };
-  swapDmut(g, 'kohen-shura', { face: '-x', height: 3.96, y: -3.3, keep: [aR.userData.br, aL.userData.br] });
+  swapDmut(g, 'kohen-shura', { face: '-x', height: GOVA1 ? 3.74 : 3.96, y: GOVA1 ? -3.12 : -3.3, keep: [aR.userData.br, aL.userData.br] });
   return g;
 }
 /** a rope as a tube along a sagging curve (rebuilt only when it changes) */

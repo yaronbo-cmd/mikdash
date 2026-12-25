@@ -294,7 +294,7 @@ export function createCampWorld(o) {
   /* ── the cart: comes down the road to the bay, unloads, drives away (§1.4, §10: no figure stands idle) ── */
   const cart = new T.Group(); cart.visible = false; root.add(cart);
   if (GOVA1) {   // ── bamai-2 ── (it was an ox of seven boxes: now the game's own cart and its two oxen; the crates ride in its bed)
-    const c = kliMesh('75-agala-v4', { h: 2.6, yaw: -Math.PI / 2 }); cart.add(c); for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: 3.33 }); o.position.set(s * 1.15, 0, -3.9 - 0.12 * s); o.rotation.y = Math.PI + 0.03 * s; cart.add(o); }
+    const c = kliMesh('75-agala-v4', { h: 2.6, yaw: -Math.PI / 2 }); cart.add(c); for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: 3.33 }); o.position.set(s * 1.15, 0, -4.4 - 0.12 * s); o.rotation.y = Math.PI + 0.03 * s; cart.add(o); }
     const crates = new T.Group(); crates.position.set(0, 1.25, 0.4); crates.scale.setScalar(0.8); cart.add(crates); cart.userData.crates = crates;
   } else
   { box(2.2, 0.25, 3.6, wood2, 0, 1.1, 0, cart); box(0.12, 0.6, 3.6, wood, -1.05, 1.5, 0, cart); box(0.12, 0.6, 3.6, wood, 1.05, 1.5, 0, cart); box(2.2, 0.6, 0.12, wood, 0, 1.5, -1.75, cart);

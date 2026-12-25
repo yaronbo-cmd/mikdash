@@ -37,9 +37,9 @@ export function musafRcMen(A, S) {
     const k = kohenMesh(A), H = hands(T, k), q = share(i < 20 ? i % 5 : 5 + (i % 3)); q.scale.setScalar(0.92 + 0.05 * (i % 4)); A.G.add(q); const r = i >> 1, z0 = i >= NB ? 44.6 + (i - NB) * 1.95 : 43.6 + r * 1.95 + 0.3 * Math.sin(i * 4.1); k.position.set(col(i), FL, z0); k.rotation.y = Math.PI; M.push({ k, H, q, z0, lag: 0.25 * Math.sin(i * 3.3), y: 1.66 + 0.16 * Math.sin(i * 1.9), wt: 0 });
   }
   S.bull.visible = false; const BS = [];
-  if (three) for (const [k, id, h, x, z, yaw, who, sd] of [['seir', 'sair', BEAST.sair, -39.4, 46.2, 0.95, 0, -1.25], ['par', 'par', BEAST.par, -35.6, 44.2, 0.55, 1, -1.35], ['par', 'keves', BEAST.ayil, -32.4, 42.7, 0.75, 3, 1.2]]) {
+  if (three) for (const [k, id, h, x, z, yaw, who, sd, ah = 0.62] of [['seir', 'sair', BEAST.sair, -39.4, 46.2, 0.95, 0, -1.25], ['par', 'par', BEAST.par, -35.6, 44.2, 0.55, 1, -1.35], ['par', 'keves', BEAST.ayil, -32.9, 42.7, 0.75, 3, 1.5, 0.1]]) {
     const g = new T.Group(); g.position.set(x, FL, z); g.rotation.y = yaw; g.userData.freeY = true; A.G.add(g); try { ambientDmut(g, id, h); } catch (e) { /* */ }
-    const rope = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1, 6), new T.MeshStandardMaterial({ color: '#9A7A4C', roughness: 0.95 })); A.G.add(rope); BS.push({ k, g, h, m: M[who], rope, x, z, yaw, sd });
+    const rope = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 1, 6), new T.MeshStandardMaterial({ color: '#9A7A4C', roughness: 0.95 })); A.G.add(rope); BS.push({ k, g, h, m: M[who], rope, x, z, yaw, sd, ah });
   }
   /** the beast's (or the next waiting man's) place in the picture: { x, y0 = feet, y1 = top } */
   const box = (x, y, z, h) => { const a = A.scr(x, y, z), b = A.scr(x, y + h, z); return { x: a.x, y0: a.y, y1: b.y, on: a.on !== false }; };
@@ -51,7 +51,7 @@ export function musafRcMen(A, S) {
     S.next9 = D.phase !== 'assign' ? -1 : D.li > 0 ? NB + got2 : got;
     for (const b of BS) {   // (the three beasts and those who hold them, till the goat goes first)
       b.g.visible = b.rope.visible = goat; if (!goat) continue; const s9 = Math.sin(b.yaw), c9 = Math.cos(b.yaw), hd = b.k === 'seir' ? 0.62 : 0.66; b.g.userData.dmutAct = Math.sin(t * 0.31 + b.x) > 0.55 ? 'alert' : null;
-      const x = b.x + s9 * b.h * 0.62 + c9 * b.sd, z = b.z + c9 * b.h * 0.62 - s9 * b.sd; go(b.m.k, x, z, b.yaw + 0.35 * Math.sin(t * 0.4 + b.x), dt, 'idle', 6); b.m.k.position.y = FL; b.m.q.visible = false; b.m.wt = 0; b.m.H.on = true; at(b.m.k, b.m.H.L, 0.55, -0.12, 1.75); at(b.m.k, b.m.H.R, 0.5, 0.16, 1.55);
+      const x = b.x + s9 * b.h * b.ah + c9 * b.sd, z = b.z + c9 * b.h * b.ah - s9 * b.sd; go(b.m.k, x, z, b.yaw + 0.35 * Math.sin(t * 0.4 + b.x), dt, 'idle', 6); b.m.k.position.y = FL; b.m.q.visible = false; b.m.wt = 0; b.m.H.on = true; at(b.m.k, b.m.H.L, 0.55, -0.12, 1.75); at(b.m.k, b.m.H.R, 0.5, 0.16, 1.55);
       p9.copy(b.m.H.L); q9.set(b.x + s9 * b.h * hd, FL + b.h * 0.72, b.z + c9 * b.h * hd); b.rope.position.copy(p9).add(q9).multiplyScalar(0.5); b.rope.scale.y = p9.distanceTo(q9); b.rope.quaternion.setFromUnitVectors(up9, q9.sub(p9).normalize());
     }
     if (!near && c > 0.15) { near = true; try { X.shot(RCCAM2.eye, RCCAM2.aim, 3); } catch (e) { /* */ } }

@@ -30,7 +30,7 @@ function own5(file, h, yaw) {
   const add = (geo, c, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(geo, M5(c)); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = m.receiveShadow = true; S.add(m); return m; };
   if (file === 'c7o-agala-shvarim') {   // the cart and its two oxen before it
     const c = kliMesh('75-agala-v4', { h, yaw: Math.PI / 2 });   /* (the model's shaft points along −x) */ S.add(c); const L = [c];
-    for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: GOVA1 ? 3.33 : 3 }); o.position.set(s * 1.25, 0, 4.1); S.add(o); L.push(o); }
+    for (const s of [-1, 1]) { const o = kliMesh('22-shor-masa', { h: GOVA1 ? 3.33 : 3 }); o.position.set(s * 1.25, 0, GOVA1 ? 4.75 : 4.1); S.add(o); L.push(o); }
     G.userData.kli.ready = Promise.all(L.map((q) => q.userData.kli.ready)); return G;
   }
   if (file === 'log-arazim') { const g = new THREE.CylinderGeometry(0.34, 0.38, 11, 9); for (const [y, z] of [[0.36, -0.8], [0.36, 0], [0.36, 0.8], [1.0, -0.4], [1.0, 0.4]]) add(g, '#8A5A34', 0, y, z, 0, Math.PI / 2); return G; }

@@ -12,7 +12,8 @@ import { wicker } from '../olam/tnu-props.js';
 import { go, at, hands } from '../h159/yad159.js';
 
 const sg = (h) => [h.includes('e') ? 1 : -1, h.includes('s') ? 1 : -1];
-export const hornCam = (K4, h) => { const c = K4.corners[h], [sx, sz] = sg(h); return { eye: [c.x - sx * 6.4, K4.sovev + 3.7, c.z + sz * 7.6], aim: [c.x - sx * 1.1, K4.sovev + 2.1, c.z + sz * 0.1] }; };
+const PH = typeof innerHeight === 'number' && innerHeight < 460;   // (a phone: the bars cover the top, he stands lower in the picture)
+export const hornCam = (K4, h) => { const c = K4.corners[h], [sx, sz] = sg(h); return { eye: [c.x - sx * 6.4, K4.sovev + 3.7, c.z + sz * 7.6], aim: [c.x - sx * 1.1, K4.sovev + (PH ? 3 : 2.1), c.z + sz * 0.1] }; };
 /** the eye goes from horn to horn round the altar's outside; a straight way passed through the stone */
 export function hornWay(A, X, K4, a, b) {
   const p = hornCam(K4, a), q = hornCam(K4, b), u = K4.corners[a], v = K4.corners[b], cx = (K4.corners.nw.x + K4.corners.se.x) / 2, cz = (K4.corners.nw.z + K4.corners.se.z) / 2, mx = (u.x + v.x) / 2, mz = (u.z + v.z) / 2, side = Math.abs(u.x - v.x) < 1;

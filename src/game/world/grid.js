@@ -135,7 +135,7 @@ function placesB(S) {
   // eye 55–60° off his side and 15–20° down; they were filmed from the roofs, 8–20 % of the picture's height)
   if (GOVA1) {
     const C = (o, eye, aim) => { if (o && o.cam && o.cam.eye) Object.assign(o.cam, { eye, aim }); };
-    sB.kiyor.stand = { x: -60.4, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
+    sB.kiyor.stand = { x: -59.1, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
     C(sB.deshen, [-27.2, 29.2, -6.8], [-36, 26.3, -1.5]); C(sB.maaracha, [-21.4, 30, 1], [-31.8, 26.5, -2.8]);
     C(sB2.tapuach, [-27.9, 31, -5.1], [-38, 26.4, 0.3]); C(sB2.maaracha2, [-57.3, 29.6, 11.2], [-47.8, 26.3, 7.7]);
     C(sB2.payis, [-81, 25.4, 60.2], [-81, 17, 71.5]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);

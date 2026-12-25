@@ -17,6 +17,8 @@ import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, visitO
 import { TITLES } from './plan158.js';
 import { tableMesh, bowlMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { share } from '../olam/tnu-ezrach.js';
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bodkim ──
+import { shelMen, SHELCAM } from '../h159/yad159b.js';
 
 const CD = S2.card, GATE = CD.gate, TB = CD.table, PY = SB.maaracha;
 export const SHELAMIM_ACT = {
@@ -30,7 +32,7 @@ export const SHELAMIM_ACT = {
     const lv = m.lv | 0 || 1;
     const C = makeShelamim({ lv, n: visitOf(X, 'shelamim') });
     { const d = midGet({ X }, 'shelamim'); if (d) C.restore(d); }
-    let ev = 0, owner = null, beast = null, torch = null, tor = null, drag = null, held = null, screen = null, blood = 0, walkers = [], parts = {}, bowls = {}, phaseCam = '', wave = null, leaving = 0, family = null, board = null, busy = [];
+    let ev = 0, owner = null, beast = null, torch = null, tor = null, drag = null, held = null, screen = null, blood = 0, walkers = [], parts = {}, bowls = {}, phaseCam = '', wave = null, leaving = 0, family = null, board = null, busy = [], men9 = null; const Y9 = GOVA1 && TNUOT;
     const at0 = { x: GATE.x, z: GATE.z + 1.2 };
     const def = {
       build(A) {
@@ -47,15 +49,16 @@ export const SHELAMIM_ACT = {
         // the table with the three bowls and the parts
         const bx = { altar: -3, kohen: 0, owner: 3 };
         for (const [k, dx] of Object.entries(bx)) { const b = new A.T.Mesh(new A.T.CylinderGeometry(0.9, 0.6, 0.5, 14), A.mat(k === 'altar' ? '#C08A1A' : k === 'kohen' ? '#E9E2CF' : '#8A6A4A', { flatShading: true, metalness: k === 'altar' ? 0.5 : 0 })); b.position.set(TB.x + dx, FL + 1.25, TB.z - 1.6); if (TNUOT) { const q = bowlMesh(A.T, 0.95, 0.6, { altar: '#D9AE3E', kohen: '#D8DEE6', owner: '#8A5E36' }[k], k === 'owner' ? 0 : 0.7); q.position.set(TB.x + dx, FL + 1, TB.z - 1.6); A.G.add(q); bowls[k] = q; } else { A.G.add(b); bowls[k] = b; } }
-        if (TNUOT) { const t = tableMesh(A.T, 9, 5.4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs, three vessels of three metals, and the shares themselves: they were brown plates)
+        if (TNUOT) { const t = tableMesh(A.T, Y9 ? 9.6 : 9, Y9 ? 2.9 : 5.4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs, three vessels of three metals, and the shares themselves: they were brown plates)
         A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
         C.parts.forEach((p, i) => { const w = TNUOT ? share(p.to === 'altar' ? 5 : p.to === 'kohen' ? (i % 2 ? 4 : 0) : i % 4) : wrapMesh(A, 0.8, 0.35, 0.6, p.to === 'altar' ? '#F1E6C8' : p.to === 'kohen' ? '#E8D8C0' : '#D8C8B0'); w.position.set(TB.x - 3.4 + (i % 4) * 2.2, FL + 1.2, TB.z + 0.6 + Math.floor(i / 4) * 1.4); w.visible = false; if (TNUOT) { w.scale.setScalar(1.15); A.G.add(w); } parts[p.id] = w; });
         family = A.box(0.1, 0.1, 0.1, A.mat('#FFFFFF'), 0, 0, 0); family.visible = false;
+        if (Y9) { C.parts.forEach((p, i) => { parts[p.id].position.set(TB.x + (i - (C.parts.length - 1) / 2) * 1.16, FL + 1.2, TB.z + 0.55); parts[p.id].scale.setScalar(0.92); }); for (const b of Object.values(bowls)) b.position.z = TB.z - 0.7; men9 = shelMen(A, { C, TB, PY, TOP, parts, owner, drag: () => drag, held: () => held, wave: () => wave }); }
         A.stand = { x: GATE.x - 5, z: GATE.z };
         shapeBeast();
         quiet(true, { x0: -70, x1: 0, z0: -55, z1: 50 }, 0.15);
       },
-      cam() { const ph = C.phase; if (TNUOT && ph !== 'inspect' && ph !== 'semicha') return ph === 'place' || ph === 'blood' ? CD.court : ph === 'sort' || ph === 'wave' ? TB.cam : PY.cam; return GATE.cam ? GATE.cam : CD.cam; },
+      cam() { const ph = C.phase; if (TNUOT && ph !== 'inspect' && ph !== 'semicha') return ph === 'place' || ph === 'blood' ? CD.court : ph === 'sort' || ph === 'wave' ? (Y9 ? SHELCAM(TB) : TB.cam) : PY.cam; return GATE.cam ? GATE.cam : CD.cam; },
       ready(A) { onPhase(A, C.phase); },
       claim(f, A) {
         if (C.done) return null;
@@ -100,6 +103,8 @@ export const SHELAMIM_ACT = {
         }
         if (leaving > 0) { leaving -= dt; if (TNUOT) { owner.userData.own7 = true; const go = leaving < 1.9; owner.userData.dmutAct = go ? null : 'greet'; if (go) { owner.rotation.y += (Math.PI / 2 - owner.rotation.y) * Math.min(1, dt * 7); owner.position.x += dt * 2.4; } } else owner.position.x += dt * 4; }
         if (wave) wave.t += dt;
+        if (men9) men9(dt);
+        if (Y9 && C.phase === 'place') { const p = drag && A.onPlane(drag.x, drag.y, { x: 0, y: FL, z: 0 }), q = p ? { x: Math.max(-70, Math.min(-1, p.x)), z: Math.max(-52, Math.min(50, p.z)) } : at0, e7 = Math.min(1, dt * (p ? 7 : 2.5)), bx = beast.position.x, bz = beast.position.z; beast.position.x += (q.x - bx) * e7; beast.position.z += (q.z - bz) * e7; if (Math.hypot(q.x - bx, q.z - bz) > 0.3) owner.rotation.y = beast.rotation.y = Math.atan2(q.x - bx, q.z - bz); owner.position.set(beast.position.x + 1.4, FL, beast.position.z + 0.6); }
         camFor(A);
         for (; ev < C.events.length; ev++) {
           const e = C.events[ev];
@@ -134,12 +139,12 @@ export const SHELAMIM_ACT = {
           for (const p of C.court.places) { const busyNow = C.court.northBusy && p.area === 'north'; const s = A.scr(p.x, FL, p.z); A.disc(s.x, s.y, 20, busyNow ? 'rgba(120,120,120,.3)' : 'rgba(160,230,140,.25)', busyNow ? '#888' : '#9FD08A', 3); }
           const ow = C.owner(); if (ow) { A.rr(A.W / 2 - 150, 180, 300, 40, 16, 'rgba(250,245,230,.92)', '#8A6A4A', 2); A.text(`"${ow.say}"`, A.W / 2, 200, { px: 18, c: '#3A2A10', stroke: false }); }
           if (C.court.northBusy) { const s = A.scr(CD.board.x, FL + 3.4, CD.board.z); A.text('היום: הצפון תפוס בעולות ראייה', s.x, s.y, { px: 14, c: '#FFE9A0' }); }
-          if (drag) A.text('🧍', drag.x, drag.y, { px: 36, stroke: false });
+          if (drag) { if (Y9) A.disc(drag.x, drag.y, 30, null, '#FFE9A0', 4); else A.text('🧍', drag.x, drag.y, { px: 36, stroke: false }); }
         }
         if (bounce && A.t - bounce.t < 0.45) { const u = (A.t - bounce.t) / 0.45, e2 = 1 - (1 - u) * (1 - u), h = Math.sin(u * Math.PI) * 60; A.text(bounce.name, bounce.x0 + (bounce.x1 - bounce.x0) * e2, bounce.y0 + (bounce.y1 - bounce.y0) * e2 - h, { px: 18, c: '#FFE9A0' }); }
         if (C.phase === 'sort') { for (const [k, b] of Object.entries(bowls)) { const s = A.scr(b.position.x, FL + 2.2, b.position.z); A.text(BOWLS[k], s.x, s.y, { px: 14 }); } for (const p of C.parts) { if (p.bowl) continue; const w = parts[p.id], s = A.scr(w.position.x, FL + 1.6, w.position.z); A.text(p.name, s.x, s.y, { px: 12, c: '#FFF6E0' }); } if (drag && held) A.text(C.parts.find((q) => q.id === held).name, drag.x, drag.y, { px: 16, c: '#FFE9A0' }); }
-        if (C.phase === 'wave') { const need = C.waveNeed[C.wave.length]; const ar = { fwd: '➡', back: '⬅', up: '⬆', down: '⬇' }[need]; A.text(`שני האגודלים יחד: ${ar}`, A.W / 2, A.H / 2 + 40, { px: 26, c: '#FFE9A0' }); A.text('מוליך ומביא, מעלה ומוריד', A.W / 2, A.H / 2 + 80, { px: 15 }); A.text(`${C.wave.length} מתוך 4`, A.W / 2, 180, { px: 15 }); }
-        if (C.phase === 'burn') { const s = A.scr(PY.x, TOP + 0.6, PY.z); A.disc(s.x, s.y, 34, 'rgba(255,140,60,.18)', '#FFB050', 3); if (drag) A.text('⬜', drag.x, drag.y, { px: 34, stroke: false }); else { const R = A.right(); A.text('⬜', R.x, R.y, { px: 34, stroke: false }); A.hand(R.x, R.y); } }
+        if (C.phase === 'wave') { const need = C.waveNeed[C.wave.length]; const ar = { fwd: '➡', back: '⬅', up: '⬆', down: '⬇' }[need]; A.text(`שני האגודלים יחד: ${ar}`, A.W / 2, Y9 ? A.H - 62 : A.H / 2 + 40, { px: 26, c: '#FFE9A0' }); A.text('מוליך ומביא, מעלה ומוריד', A.W / 2, Y9 ? A.H - 26 : A.H / 2 + 80, { px: 15 }); A.text(`${C.wave.length} מתוך 4`, Y9 ? A.W * 0.2 : A.W / 2, Y9 ? A.H - 62 : 180, { px: 15 }); }
+        if (C.phase === 'burn') { const s = A.scr(PY.x, TOP + 0.6, PY.z); A.disc(s.x, s.y, 34, 'rgba(255,140,60,.18)', '#FFB050', 3); if (Y9) { if (!drag) { const R = A.right(); A.hand(R.x, R.y); } else A.disc(drag.x, drag.y, 26, null, '#FFE9A0', 3); } else if (drag) A.text('⬜', drag.x, drag.y, { px: 34, stroke: false }); else { const R = A.right(); A.text('⬜', R.x, R.y, { px: 34, stroke: false }); A.hand(R.x, R.y); } }
       },
       at() { return C.phase === 'burn' || C.phase === 'end' ? { x: PY.x, y: TOP + 2, z: PY.z } : C.phase === 'sort' || C.phase === 'wave' ? { x: TB.x, y: FL + 2, z: TB.z } : { x: at0.x, y: FL + 2, z: at0.z }; },
       dbg() { return { phase: C.phase, oi: C.oi, owner: C.owner() && C.owner().kind, pts: C.pts, max: C.max, stops: C.stops, blocks: C.blocks, done: C.done }; },
@@ -161,7 +166,7 @@ export const SHELAMIM_ACT = {
     function camFor(A) {
       const ph = C.phase === 'inspect' || C.phase === 'semicha' ? 'gate' : C.phase === 'place' || C.phase === 'blood' ? 'court' : C.phase === 'sort' || C.phase === 'wave' ? 'table' : 'pyre';
       if (ph === phaseCam) return; phaseCam = ph;
-      const c = ph === 'gate' ? GATE.cam || CD.cam : ph === 'court' ? CD.court : ph === 'table' ? TB.cam : PY.cam;
+      const c = ph === 'gate' ? GATE.cam || CD.cam : ph === 'court' ? CD.court : ph === 'table' ? (Y9 ? SHELCAM(TB) : TB.cam) : PY.cam;
       try { X.shot(c.eye, c.aim, 1.1); } catch (e) { /* */ } void A;
     }
     void family;

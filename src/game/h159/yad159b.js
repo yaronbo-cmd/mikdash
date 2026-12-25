@@ -143,3 +143,36 @@ export function kinimMan(A, S) {
     at(k, H.R, 0.62, 0.16, 1.88); at(k, H.L, 0.66, -0.12, 2.14);
   };
 }
+
+/* ── bodkim (25.12.2026) ── the shelamim: nobody stood at the sorting table, the waving was a line of text and a white square flew to the fire.
+   The kohen stands behind the table and his hands carry the share itself; at the waving the owner and the kohen face each other and the
+   breast lies on both their hands (Menachot 5:6); at the fire he throws the fat from his two hands. */
+export const SHELCAM = (TB) => ({ eye: [TB.x + 1.6, FL + 5.2, TB.z + 8.6], aim: [TB.x, FL + 2.7, TB.z - 1.6] });   // (on a phone the bars cover the upper 40 % of the picture: the heads stay under them)
+export function shelMen(A, o) {
+  const T = A.T, { C, TB, PY, TOP, parts, owner } = o, k = kohenMesh(A), H = hands(T, k), Ho = { R: new T.Vector3(), L: new T.Vector3() }, p3 = new T.Vector3(), home = {}, off = new T.Vector3();
+  const s0 = { x: TB.x, z: TB.z - 2.15 }, fire = { x: PY.x - 0.7, z: PY.z + 4.3 }, by = (to) => C.parts.filter((q) => q.to === to).map((q) => parts[q.id]); let ph = '', t = 0, thr = -1; const from = new T.Vector3();
+  k.position.set(s0.x, FL, s0.z); for (const [id, w] of Object.entries(parts)) home[id] = w.position.clone();
+  const lift = (w) => { H.R.set(w.position.x - 0.3, w.position.y - 0.02, w.position.z - 0.12); H.L.set(w.position.x + 0.3, w.position.y - 0.02, w.position.z - 0.12); };
+  return (dt) => {
+    t += dt; if (C.phase !== ph) { ph = C.phase; t = 0; } const e = Math.min(1, dt * 12), dr = o.drag();
+    k.visible = ph === 'sort' || ph === 'wave' || ph === 'burn' || ph === 'end'; H.on = k.visible; H.palm = false; if (!k.visible) return;
+    if (ph === 'sort') {
+      const id = o.held(), w = id && parts[id]; for (const q of C.parts) if (!q.bowl && q.id !== id) parts[q.id].position.lerp(home[q.id], e);
+      go(k, w ? Math.max(TB.x - 3.6, Math.min(TB.x + 3.6, w.position.x)) : k.position.x, s0.z, 0, dt, 'idle', 7);
+      if (w && dr) { const p = A.onPlane(dr.x, dr.y, { x: 0, y: FL + 1.75, z: 0 }); if (p) { p3.set(Math.max(TB.x - 4.3, Math.min(TB.x + 4.3, p.x)), FL + 1.75, Math.max(TB.z - 1.1, Math.min(TB.z + 0.9, p.z))); w.position.lerp(p3, e); } lift(w); }
+      else { H.palm = true; H.R.set(k.position.x - 0.55, FL + 1.12, TB.z - 1.15); H.L.set(k.position.x + 0.55, FL + 1.12, TB.z - 1.15); }
+      return;
+    }
+    if (ph === 'wave') {
+      const M = [by('kohen')[0], by('kohen')[1]].filter(Boolean), w = o.wave(), u = w && w.t < 0.9 ? Math.sin(Math.PI * w.t / 0.9) : 0, d = w ? { fwd: [1, 0], back: [-1, 0], up: [0, 1], down: [0, -1] }[w.dir] : [0, 0];
+      go(k, TB.x - 1.25, s0.z - 0.1, Math.PI / 2, dt, 'idle', 6); if (owner.position.distanceTo(k.position) > 14) owner.position.set(TB.x + 5.4, FL, s0.z - 0.1); go(owner, TB.x + 1.25, s0.z - 0.1, -Math.PI / 2, dt, 'idle', 6);
+      const x = TB.x + 0.5 * u * d[0], y = FL + 2.15 + 0.62 * u * d[1], z = s0.z - 0.1; M.forEach((m, i) => { p3.set(x, y + 0.16 + 0.3 * i, z); m.position.lerp(p3, Math.min(1, dt * 14)); m.scale.setScalar(0.85); });
+      H.R.set(x - 0.12, y - 0.14, z + 0.3); H.L.set(x - 0.12, y - 0.14, z - 0.3); Ho.R.set(x + 0.12, y - 0.02, z - 0.3); Ho.L.set(x + 0.12, y - 0.02, z + 0.3); owner.userData.dmutReach = () => (C.phase === 'wave' ? Ho : null); return;
+    }
+    const fat = by('altar')[0]; if (k.position.y < TOP - 1) { k.position.set(fire.x, TOP, fire.z); if (fat) { fat.visible = true; fat.scale.setScalar(0.95); } for (const m of by('kohen')) m.visible = false; }
+    k.rotation.y = Math.atan2(PY.x - fire.x, PY.z - fire.z); k.userData.dmutAct = 'idle';
+    if (ph === 'burn') { off.x += ((dr ? 0.35 : 0) - off.x) * e; at(k, from, 0.95 + off.x, 0, 1.9 + off.x * 0.7); if (fat) { fat.position.copy(from); lift(fat); } return; }
+    if (thr < 0) thr = 0; thr += dt; const u = Math.min(1, thr / 0.55); if (fat) { p3.set(PY.x, TOP + 0.9, PY.z); fat.position.lerpVectors(from, p3, u); fat.position.y += 1.3 * u * (1 - u) * 2; fat.visible = thr < 1.6; }
+    at(k, H.R, 1.2, 0.35, 2.1); at(k, H.L, 1.2, -0.35, 2.1); H.on = thr < 0.7; if (thr >= 0.9) k.userData.dmutAct = 'signal';
+  };
+}

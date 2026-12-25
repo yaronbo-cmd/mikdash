@@ -132,11 +132,12 @@ export const NEILAH_ACT = stationAct({
       const T = A.T; S.tv = tavla(T, new T.MeshStandardMaterial({ color: '#F1ECE0', roughness: 0.35 }), new T.MeshStandardMaterial({ color: '#B8863C', roughness: 0.35, metalness: 0.8 })); S.tv.g.position.set(SLAB7[0], FL + 0.04, SLAB7[1]); S.tv.g.scale.setScalar(1.25); S.tv.set(0); S.k.parent.add(S.tv.g);
       try { X.stages.subSet('lishka:slab', false); } catch (e) { /* */ }
       S.lamp7 = new T.PointLight(0xFFC080, 14, 14, 1.4); S.lamp7.position.set(SLAB7[0] + 1.6, FL + 3.4, SLAB7[1] + 1.4); S.k.parent.add(S.lamp7);
-      S.k.position.set(SLAB7[0] + 1.75, FL, SLAB7[1] - 0.1); S.k.rotation.y = Math.atan2(-1, 0);
+      S.k.position.set(SLAB7[0] + (GOVA1 ? 1.35 : 1.75), FL, SLAB7[1] - 0.1); S.k.rotation.y = Math.atan2(-1, 0);
     } if (GOVA1) S.men9 = neilahMen(A, S, NL); },
   dispose(A, D, S, X) { if (S.tv) try { X.stages.subSet('lishka:slab', true); } catch (e) { /* */ } },
   frame(dt, A, D, S, X) { if (S.men9 && D.phase !== 'tablet') { const near = S.men9(dt, D), key = near ? D.cur : ''; if (S.cam9 !== key && (S.cam9 != null || key)) { S.cam9 = key; const g = key && NL.gates.find((q) => q.k === key), c = g ? gateCam9(g) : NL.cam.night; try { X.shot(c.eye, c.aim, 1.4); } catch (e) { /* */ } } }   // ── bamai-3 ──
     if (S.tv) { const u = D.phase === 'tablet' ? Math.min(1, (S.lift || 0) / 0.7) : 1; S.lk = (S.lk || 0) + (u - (S.lk || 0)) * Math.min(1, dt * 6); S.tv.set(S.lk); if (D.phase !== 'tablet' && !S.went) { S.went = A.t; } if (S.went && !S.far && A.t - S.went > 1.3) { S.far = 1; S.tv.keys.userData.taken = 1; S.lamp7.visible = false; try { X.shot(NL.cam.night.eye, NL.cam.night.aim, 1.6); } catch (e) { /* */ } } }
+    if (S.tv && S.slab9 && D.phase === 'tablet') S.slab9(dt);
     if (D.phase === 'tablet') { if (A.has('tl') && A.has('tr')) { S.lift = (S.lift || 0) + dt; if (S.lift > 0.7) D.lift(); } else S.lift = 0; } },
   claim(f, A, D, S) {
     if (D.phase === 'tablet') return f.x < A.W / 2 ? 'tl' : 'tr';   // (the marble tablet: both thumbs lift it by its ring)

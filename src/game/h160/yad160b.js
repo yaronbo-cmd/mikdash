@@ -70,7 +70,9 @@ export function benachiyaMan(A, S, BN) {
 /** gates: { x, z }; the gate's own wall is north (z < 0), south, or Nikanor in the east (x ≥ −2) */
 export function gateCam9(g) { const e = Math.abs(g.z) < 20, n = e ? [-1, 0] : [0, -Math.sign(g.z)], s = e ? [0, 1] : [1, 0]; return { eye: [g.x + n[0] * 11.5 + s[0] * 5.5, FL + 5.2, g.z + n[1] * 11.5 + s[1] * 5.5], aim: [g.x, FL + 3.4, g.z], n, s }; }
 export function neilahMen(A, S, NL) {
-  const T = A.T, k = S.k, b = kohenMesh(A), H = [hands(T, k), hands(T, b)], bar = new T.Mesh(new T.BoxGeometry(8.4, 0.42, 0.34), new T.MeshStandardMaterial({ color: '#7A5230', roughness: 0.85 })); bar.castShadow = true; bar.visible = false; A.G.add(bar); b.visible = false; let cur = null, t = 0, sl = 0;
+  const T = A.T, k = S.k, b = kohenMesh(A), H = [hands(T, k), hands(T, b)], bar = new T.Mesh(new T.BoxGeometry(8.4, 0.42, 0.34), new T.MeshStandardMaterial({ color: '#7A5230', roughness: 0.85 })); bar.castShadow = true; bar.visible = false; A.G.add(bar); b.visible = false; let cur = null, t = 0, sl = 0; H[0].on = H[1].on = false; const rg = new T.Vector3();
+  /* ── bodkim ── at the slab: he kneels and both his hands are on its ring (they pointed at the middle of the world) */
+  S.slab9 = (dt) => { S.tv.ring.updateWorldMatrix(true, false); S.tv.ring.getWorldPosition(rg); k.userData.dmutAct = 'kneel'; H[0].on = true; H[0].R.set(rg.x, rg.y + 0.1, rg.z + 0.14); H[0].L.set(rg.x, rg.y + 0.1, rg.z - 0.14); void dt; };
   return (dt, D) => {
     t += dt; const g = D.cur && NL.gates.find((q) => q.k === D.cur); b.visible = !!g; bar.visible = false; if (!g) { H[0].on = false; cur = null; return false; }
     const C = gateCam9(g), yaw = Math.atan2(-C.n[0], -C.n[1]), shut = D.step !== 'close', pf = A.has('swipe'), d = shut ? 1.15 : 2.6 - (pf ? Math.min(1.2, Math.abs(pf.x - pf.x0) / 90) : 0); if (cur !== g.k) { cur = g.k; sl = 0; [k, b].forEach((m, i) => { m.position.set(g.x + C.n[0] * 5 + C.s[0] * (i ? -1.5 : 1.5), FL, g.z + C.n[1] * 5 + C.s[1] * (i ? -1.5 : 1.5)); m.rotation.y = yaw; }); }

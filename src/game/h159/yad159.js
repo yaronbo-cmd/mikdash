@@ -16,7 +16,7 @@ export function go(k, x, z, yaw, dt, act = 'idle', v = 4.2) {
 }
 /** a point before him: f forward, r to his right, y above his floor */
 export const at = (k, out, f, r, y) => { const s = Math.sin(k.rotation.y), c = Math.cos(k.rotation.y); return out.set(k.position.x + s * f - c * r, k.position.y + y, k.position.z + c * f + s * r); };
-export const hands = (T, k) => { const H = { R: new T.Vector3(), L: new T.Vector3(), on: true }; k.userData.own7 = true; k.userData.dmutReach = () => (H.on ? H : null); return H; };
+export const hands = (T, k) => { const H = { R: new T.Vector3(), L: new T.Vector3(), on: true }; k.userData.own7 = true; k.userData.dmutReach = () => (H.on && H.R.lengthSq() + H.L.lengthSq() > 0 ? H : null); return H; };
 
 /* ── the blood: he holds the lamb's feet, receives behind the screen, carries, throws at the corner, pours the rest on the yesod ── */
 export const DAMCAM = { ring: { eye: [-41.2, 20.8, -27.2], aim: [-46.6, 17.3, -33.3] }, ne: { eye: [-8.5, 21.8, -24.5], aim: [-23.6, 19, -18.4] }, sw: { eye: [-66.5, 22.2, 14], aim: [-52.4, 19.2, 11.4] }, yesod: { eye: [-63, 21.5, 24], aim: [-52.4, 17.4, 12.6] } };

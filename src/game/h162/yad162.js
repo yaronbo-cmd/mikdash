@@ -139,8 +139,8 @@ export function pachLamps(A, S) {
   const oil = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, 1, 8), new T.MeshStandardMaterial({ color: '#D9B23A', roughness: 0.2 })); A.G.add(q, oil); k.userData.own7 = true; k.visible = q.visible = oil.visible = false;
   return (dt, D) => {
     const on = D.phase === 'menorah'; k.visible = q.visible = on; H.on = on; if (!on) { oil.visible = false; return; }
-    const x = LM.x + (3 - S.at) * 0.4, sx = LM.stone.x - 0.55; k.position.set(sx, HF + 0.5, LM.stone.z + 0.25); k.rotation.y = -Math.PI / 2; k.userData.dmutAct = 'idle';
-    u += ((S.pour ? 1 : 0) - u) * Math.min(1, dt * 7); to.set(x + 0.32, LM.top + 0.2 + 0.12 * u, LM.z + 0.02); q.position.lerp(to, Math.min(1, dt * 6)); if (q.position.lengthSq() < 1) q.position.copy(to); q.rotation.z = 0.15 + 1.35 * u;
+    const x = LM.x + (3 - S.at) * 0.4, sx = LM.stone.x - 0.55; k.position.set(Math.max(sx, x + 0.62), HF + 0.5, LM.stone.z + 0.25); k.rotation.y = -Math.PI / 2; k.userData.dmutAct = 'idle';
+    u += ((S.pour ? 1 : 0) - u) * Math.min(1, dt * 7); to.set(x + 0.14, LM.top + 0.2 + 0.12 * u, LM.z + 0.02); q.position.lerp(to, Math.min(1, dt * 6)); if (q.position.lengthSq() < 1) q.position.copy(to); q.rotation.z = 0.15 + 1.35 * u;
     const p = q.position; H.R.set(p.x + 0.1, p.y + 0.2, p.z - 0.06); H.L.set(p.x + 0.16, p.y + 0.06, p.z + 0.12); H.palm = false;
     oil.visible = u > 0.75; if (oil.visible) { const y0 = p.y + 0.1, y1 = LM.top + 0.02; oil.position.set(x + 0.02, (y0 + y1) / 2, LM.z); oil.scale.y = Math.max(0.05, y0 - y1); }
   };

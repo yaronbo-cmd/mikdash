@@ -146,7 +146,7 @@ async function ending(X, M) {
   await beat(X, 1100);
   await slotsDrag(X, M);
   // 2. the board: all three there; the camera passes slowly over the old house, whole
-  X.line('שלושת המסמכים בלוח. והבית הישן עומד שלם', 0);
+  X.line('שלושת המסמכים בלוח. בבית הישן נוגעים רק כשהכול מוכן', 0);
   const H = BOOK.s00.oldhouse, hx = (H.x0 + H.x1) / 2, hy = W0.house ? W0.house.y0 : shownGround(X, hx, 0);
   X.shot([hx + 110, hy + 70, 60], [hx, hy + 30, 0], 1.5); await tapOr(X, 1500);   // (the review of build 140: short, the pulls are the peak)
   // 3. the plan's tab: three pulls, the leaves open over the Mount and the locked lines stretch in gold
@@ -174,7 +174,7 @@ async function endingV2(X, M) {
   const gold = new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0, depthWrite: false, depthTest: false, side: T.DoubleSide });
   for (const sg of allSegs()) groundLine(X, G, gold, { x: sg[0], z: sg[1] }, { x: sg[2], z: sg[3] }, 7, 0.7);
   const H = BOOK.s00.oldhouse, hx = (H.x0 + H.x1) / 2, hy = W0.house ? W0.house.y0 : shownGround(X, hx, 0);
-  X.line(DOCS.includes('kamut') ? 'המדידה, התוכנית והאבנים מוכנות. והבית הישן עומד שלם באמצע' : 'המדידה והתוכנית מוכנות, והעגלות כבר מועמסות. והבית הישן עומד שלם באמצע', 0);   // ── bitul 0–2 ── ── /bitul ──
+  X.line(DOCS.includes('kamut') ? 'המדידה, התוכנית והאבנים מוכנות. בבית הישן נוגעים רק כשהכול מוכן' : 'המדידה והתוכנית מוכנות, והעגלות כבר מועמסות. בבית הישן נוגעים רק כשהכול מוכן', 0);   // ── bitul 0–2 ── ── /bitul ──
   X.shot([hx + 150, hy + 120, 140], [hx, hy + 20, 0], 1.6);
   const t0 = performance.now(), fade = () => { const k = Math.min(1, (performance.now() - t0) / 1800); gold.opacity = 0.9 * k; if (k < 1) requestAnimationFrame(fade); }; requestAnimationFrame(fade);
   await tapOr(X, 1800);

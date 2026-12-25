@@ -92,7 +92,7 @@ export const TOCHNIT_ACT = {
         for (const g of S.gold) { g.material.opacity = 0.75 + 0.2 * Math.sin(A.t * 3); }
         if (S.phase === 'win') {
           S.win += dt;
-          if (S.win > 2.2 && !S.wideDone) { S.wideDone = 1; try { X.shot([0, 820, 760], [-20, 0, 40], 2.2); } catch (e) { /* */ } say('gold', 'כל הבית על ההר. הבית הישן עומד באמצע, שלם', 3400); }
+          if (S.win > 2.2 && !S.wideDone) { S.wideDone = 1; try { X.shot([0, 820, 760], [-20, 0, 40], 2.2); } catch (e) { /* */ } say('gold', 'כל הבית על ההר. בבית הישן נוגעים רק כשהכול מוכן', 3400); }
           if (S.win > 5.6 && !S.swDone) { S.swDone = 1; stakesSW(A); const c = SW_CORNER; try { X.shot([c.x + 40, A.ground(c.x + 15, c.z) + 16, c.z - 30], [c.x + 15, A.ground(c.x + 15, c.z) + 1.5, c.z - 2], 2.0); } catch (e) { /* */ } say('sw', 'כאן, בפינה הדרומית־מערבית, מתחילים לבנות', 3200); }
           if (S.win > 9.6 && !M.done) { M.done = true; const r = result(); A.finish(r, { q: r.q, errs: M.errs, lines: ['c1-c2', 'c1-p1', 'c2-p4', 'p1-p2', 'p2-p3', 'p3-p4'] }); }
         }

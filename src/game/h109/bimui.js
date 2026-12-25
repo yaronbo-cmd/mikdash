@@ -5,7 +5,7 @@ import { GOVA1 } from '../dmuyot/gova.js';
 const T = [
   // [the act's shot: eye, aim]            [taken from: eye, aim]
   [[-37, 32, 8], [34, 3, -1], [-30, 25, 4.6], [3, 16, 0.8]],                 // capstan: behind the men at the bars, the sledge beyond them through the gate
-  [[-21, 27, 0], [9, 18, 0], [-7.5, 21.8, 5.5], [9, 18.8, -0.4]],            // the great leaves shut: close behind the men who push
+  [[-21, 27, 0], [9, 18, 0], [-13.5, 22.2, 0], [9, 17.6, 0]],            // the great leaves shut: close behind the men who push
   [[-37, 47, 35], [-37, 17, -17], [-37, 36, 17], [-37, 19, -14]],            // the altar's fill
   [[-38, 60, 0], [-38, 22, -3.5], [-38, 41, 17.5], [-38, 22.5, -4]],         // the frame of planks: it was straight down on their turbans
   [[-5, 26, 34], [-38, 20, 26], [-14, 25, 33], [-36.5, 20.5, 25.6]],         // the ramp

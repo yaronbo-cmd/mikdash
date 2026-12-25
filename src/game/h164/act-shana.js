@@ -476,7 +476,7 @@ export const KUPOT_ACT = stationAct({
       for (const k of Object.keys(SLOT)) { const r = slotRect(A, k); K.place(A, k, r); D.shelf.filter((id) => SUSPECT[id] === k).forEach((id, j) => K.thingOf(A, id, r.x + 28 + j * 42, r.y + r.h / 2 + (k === 'floor' ? 12 : k === 'peg' ? 18 : 10), 19)); }
       { const b = GUF(A), g = A.g; g.fillStyle = 'rgba(20,16,30,.34)'; g.beginPath(); g.ellipse(b.x + b.h * 0.12, b.y - 4, b.h * 0.26, b.h * 0.045, -0.12, 0, 7); g.fill(); man(A, 'kohen-shura', 'idle', b.x, b.y, b.h, { ph: 1 }); }
       D.body.forEach((id, i) => { const f = A.has('item'), p = f && f.data.id === id ? f : wornAt(A, i, id); A.disc(p.x, p.y, 30, 'rgba(255,244,216,.6)', '#E9C46A', 2.5); K.thingOf(A, id, p.x, p.y, 20); });
-      if (D.phase === 'ask') { [[0.375, 0.71, 'kohen-shura'], [0.435, 0.735, 'naar-zakan-kehuna'], [0.625, 0.7, 'kohen-memune']].forEach(([x, y, id], i) => man(A, id, i < D.answers ? 'signal' : 'idle', A.W * x, A.H * y, A.H * 0.4, { ph: i * 1.7, yaw: i < 2 ? 0.5 : -0.5 })); S.ask = bigBtn(A, A.right().x, A.right().y, '❓', 'אתרום?', !D.asked); }
+      if (D.phase === 'ask') { [[0.59, 0.7, 'kohen-shura'], [0.675, 0.72, 'naar-zakan-kehuna'], [0.76, 0.7, 'kohen-memune']].forEach(([x, y, id], i) => man(A, id, i < D.answers ? 'signal' : 'idle', A.W * x, A.H * y, A.H * 0.4, { ph: i * 1.7, yaw: -0.5 - i * 0.15 })); S.ask = bigBtn(A, A.right().x, A.right().y, '❓', 'אתרום?', !D.asked); }
       return;
     }
     if (OR && TMUNA) {   // ── tzevet-10 ── (the chamber: three great boxes, three small ones with their letters, the linen, the scoop)

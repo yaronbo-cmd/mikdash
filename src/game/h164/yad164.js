@@ -86,7 +86,7 @@ export function kupotMan(A, S, KU, Y) {
 /* ── yaron 25.12.2026 ("כל החום והסל נראה גרסה אפורה ישנה. יש לנו סל יותר יפה שקנינו") ── the first fruits on a real table: our own woven basket and a gilded one,
  * seven heaps of real fruit in front of them; what the child taps goes over into the basket, layer on layer (Rambam Bikkurim 3:7). They were drawn planks,
  * a drawn basket and names in circles. */
-export const SALCAM = (P) => ({ eye: [P.x + 0.5, FL + 5.2, P.z + 13.2], aim: [P.x, FL + 2.6, P.z + 6.2] });
+export const SALCAM = (P) => ({ eye: [P.x + 0.5, FL + 5.4, P.z + 14.2], aim: [P.x, FL + 3.3, P.z + 6.2] });
 const KINDS7 = {
   seorim: { c: '#C9A24E', ear: 1 }, chitim: { c: '#D9B563', ear: 1 }, zeitim: { c: '#5C6B2C', r: 0.052, n: 26, sq: 1.3 }, tmarim: { c: '#5A2E16', r: 0.058, n: 24, sq: 1.5 },
   rimonim: { c: '#8E2A20', r: 0.13, n: 8, sq: 0.95, crown: 1 }, teenim: { c: '#3E2440', r: 0.085, n: 13, sq: 1.15, stem: 1 }, anavim: { c: '#33203E', r: 0.045, n: 34, sq: 1, vine: 1 },

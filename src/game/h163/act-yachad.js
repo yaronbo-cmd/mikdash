@@ -18,6 +18,7 @@ import { makeMadaf, makeKnafayim, makeChelki, makeMafteach, makeMaftechot, SHELF
 import { stationAct as act161, S5, S4, FL, kohenMesh, panel, bigBtn, hitBtn, circle } from '../h161/kit161.js';
 import { BOOK } from '../world/grid.js';
 import { GOVA1 } from '../dmuyot/gova.js'; import { GATECAM, gateMen } from '../h160/yad160.js';   // ── bamai-2 ──
+import { CHELKICAM, CHILCAM, chilufaMen, TAVCAM, tavlaMan } from './yad163.js';
 import { TITLES, ICONS } from './plan163.js';
 import { SYMBOLS } from './bundle163.js';
 
@@ -201,7 +202,7 @@ export const CHELKI_ACT = stationAct({
   stand: GZ.stand, quiet: { x0: -95, x1: -65, z0: 55, z1: 85 },
   model: (lv, n, X) => makeChelki({ lv, n, friend: friendOn(X) }),
   place: () => ({ x: GZ.x, y: FL + 2, z: GZ.z }),
-  cam: () => GZ.cam,
+  cam: () => (GOVA1 ? CHELKICAM(GZ) : GZ.cam),
   dispose(A, D, S) { if (S.unroof) S.unroof(); },   // ── tzevet-5 ── (the chamber's roof back)
   build(A, D, S) { if (PB) S.unroof = gazitOpen(); S.ring = []; for (let i = 0; i < D.N; i++) { const a = (i / D.N) * Math.PI * 2, k = kohenMesh(A); k.position.set(GZ.x + Math.cos(a) * (GZ.r || 4), FL, GZ.z + Math.sin(a) * (GZ.r || 4)); k.rotation.y = -a - Math.PI / 2; S.ring.push(k); } },
   claim(f, A, D, S, X) {
@@ -240,8 +241,8 @@ export const MAFTEACH_ACT = stationAct({
   stand: { x: TV.x + 2, z: TV.z + 2 }, quiet: { x0: -175, x1: -150, z0: -75, z1: -55 },
   model: (lv, n, X) => { const Y = yOf(X); return makeMafteach({ lv, n, friend: friendOn(X), syms: symsOf(Y.lastSyms || {}) }); },
   place: () => ({ x: TV.x, y: FL + 0.5, z: TV.z }),
-  cam: () => TV.cam,
-  build(A, D, S) { let g = FL; try { const q = A.ground(TV.x, TV.z); if (q > 0) g = q; } catch (e) { /* */ } S.gy = g; S.slab = A.box(1.2, 0.18, 1.2, A.mat('#E8E2D4', { flatShading: true }), TV.x, g + 0.09, TV.z); const r = A.cyl(0.18, 0.06, A.mat('#8A6A3A', { metalness: 0.4 }), S.slab); r.position.y = 0.12; },
+  cam: (A) => { if (!GOVA1) return TV.cam; let g = FL; try { const q = A.ground(TV.x, TV.z); if (q > 0) g = q; } catch (e) { /* */ } return TAVCAM(TV, g); },
+  build(A, D, S) { let g = FL; try { const q = A.ground(TV.x, TV.z); if (q > 0) g = q; } catch (e) { /* */ } S.gy = g; S.slab = A.box(1.2, 0.18, 1.2, A.mat('#E8E2D4', { flatShading: true }), TV.x, g + 0.09, TV.z); const r = A.cyl(0.18, 0.06, A.mat('#8A6A3A', { metalness: 0.4 }), S.slab); r.position.y = 0.12; if (GOVA1) S.men9 = tavlaMan(A, S, TV, g); },
   claim(f, A, D, S, X) {
     if (D.phase === 'lift') { if (f.x >= A.W / 2) return 'hR'; return 'hL'; }
     if (D.phase === 'order') { const T = trayOrder(D.rings, D.n); for (let i = 0; i < T.length; i++) { const p = trayXY(A, i, T.length); if (!D.slots.includes(T[i]) && Math.hypot(f.x - p.x, f.y - p.y) < 44) { f.data = { r: T[i] }; return 'ring'; } } return null; }
@@ -257,7 +258,7 @@ export const MAFTEACH_ACT = stationAct({
     if (f.role !== 'ring') return;
     for (let i = 0; i < D.rings.length; i++) { const p = slotXY(A, i, D.rings.length); if (Math.hypot(f.x - p.x, f.y - p.y) < 50) { const r = D.put(f.data.r, i); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'wrong') { A.buzz(30); A.pop(A.W / 2, 164, 'לא בסדר היום: מה קודם במקדש?', '#FFC0A0'); } return; } }
   },
-  frame(dt, A, D, S) { if (D.phase === 'lift') D.holdLift(!!(A.has('hL') && A.has('hR')), dt); if (S.slab) S.slab.position.y = (S.gy || FL) + 0.09 + D.lift * 0.8; },
+  frame(dt, A, D, S) { if (D.phase === 'lift') D.holdLift(!!(A.has('hL') && A.has('hR')), dt); if (S.slab) S.slab.position.y = (S.gy || FL) + 0.09 + D.lift * 0.8; if (S.men9) S.men9(dt, D); },
   on: {
     sink(e, A) { A.snd('thud'); A.pop(A.W / 2, 164, 'הטבלה שוקעת: שני האגודלים יחד', '#FFE0B0'); },
     chain(e, A, D, S, X) { A.snd('chime'); try { X.sparks(TV.x, FL + 1, TV.z, 14); } catch (er) { /* */ } },
@@ -267,7 +268,7 @@ export const MAFTEACH_ACT = stationAct({
   hint(D) { return { lift: 'החזיקו את שתי הידיות יחד: אגודל בכל צד', order: 'גררו את הטבעות לשלשלת בסדר העבודה של הבוקר', turn: 'סובבו כל טבעת לסימן שקרה במשמרת שלכם, ואז פתחו' }[D.phase] || ''; },
   draw(A, D, S, X) {
     if (D.phase === 'lift') {
-      const k = D.lift; A.rr(A.W / 2 - 120, A.H / 2 - 40 - k * 60, 240, 80, 12, 'rgba(232,226,212,.95)', '#C9A43A', 3); A.disc(A.W / 2, A.H / 2 - k * 60, 16, null, '#8A6A3A', 5);
+      const k = D.lift; if (!S.men9) { A.rr(A.W / 2 - 120, A.H / 2 - 40 - k * 60, 240, 80, 12, 'rgba(232,226,212,.95)', '#C9A43A', 3); A.disc(A.W / 2, A.H / 2 - k * 60, 16, null, '#8A6A3A', 5); }   // (the drawn slab only where nobody lifts the real one)
       for (const [x, role, who] of [[A.left().x, 'hL', friendOn(X) ? 'החבר' : 'יד שמאל'], [A.right().x, 'hR', 'יד ימין']]) { A.disc(x, A.right().y, 40, A.has(role) ? 'rgba(255,210,90,.45)' : 'rgba(40,30,20,.5)', '#E9C46A', 4); A.text('✊', x, A.right().y, { px: 28, stroke: false }); A.text(who, x, A.right().y - 56, { px: 13 }); }
       return;
     }
@@ -289,15 +290,15 @@ export const MAFTECHOT_ACT = stationAct({
   stand: { x: CH.in.x, z: CH.in.z }, quiet: { x0: -100, x1: -70, z0: -15, z1: 15 },
   model: (lv, n, X) => { const Y = yOf(X); const plates = (Y.keysIn && Y.keysIn.plates) || Y.plates || []; return makeMaftechot({ lv, n, friend: friendOn(X), style: Y.style, plates }); },
   place: () => ({ x: (CH.out.x + CH.in.x) / 2, y: FL + 2, z: 0 }),
-  cam: () => CH.cam,
-  build(A, D, S) { const gy = (x, z) => { try { const g = A.ground(x, z); return g > 0 ? g : FL; } catch (e) { return FL; } }; S.out = kohenMesh(A, { robe: '#6A5A8A' }); S.out.position.set(CH.out.x, gy(CH.out.x, CH.out.z), CH.out.z); S.out.rotation.y = Math.PI; S.in = kohenMesh(A); S.in.position.set(CH.in.x, gy(CH.in.x, CH.in.z), CH.in.z); },
+  cam: () => (GOVA1 ? CHILCAM(CH) : CH.cam),
+  build(A, D, S) { const gy = (x, z) => { try { const g = A.ground(x, z); return g > 0 ? g : FL; } catch (e) { return FL; } }; S.out = kohenMesh(A, { robe: '#6A5A8A' }); S.out.position.set(CH.out.x, gy(CH.out.x, CH.out.z), CH.out.z); S.out.rotation.y = Math.PI; S.in = kohenMesh(A); S.in.position.set(CH.in.x, gy(CH.in.x, CH.in.z), CH.in.z); if (GOVA1) S.men9 = chilufaMen(A, S, CH, gy); },
   claim(f, A, D, S, X) {
     if (D.phase === 'catch' || D.phase === 'chain') return laneClaim(f, A, X);
     if (D.phase === 'plaque') { for (const b of S.pl || []) if (hitBtn(f, b)) { D.plaque(b.s); A.snd('pop'); return null; } return null; }
     if (D.phase === 'bless') { if (hitBtn(f, S.blessB)) { D.blessed(); A.snd('bell'); } return null; }
     return null;
   },
-  frame(dt, A, D) { if (D.phase === 'catch' || D.phase === 'chain') laneFrame(A, D); D.time(dt); },
+  frame(dt, A, D, S) { if (D.phase === 'catch' || D.phase === 'chain') laneFrame(A, D); D.time(dt); if (S.men9) S.men9(dt, D); },
   on: {
     caught(e, A, D, S, X) { A.snd('starPop'); A.buzz([15, 20]); try { X.sparks(CH.in.x, FL + 2, CH.in.z, 18); } catch (er) { /* */ } A.pop(A.W / 2, 164, 'המפתחות בידיים שלכם'); },
     plaque(e, A) { A.pop(A.W / 2, 164, `תליתם את הלוחית ${e.sym} על הטבעת`); },

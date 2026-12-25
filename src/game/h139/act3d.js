@@ -159,7 +159,7 @@ export function act3d(m, X, def) {
   };
   A.hand = (x, y) => { const k = Math.sin(A.t * 5) * 8; A.text('👆', x, y + 26 + k, { px: 34, stroke: false }); };
   A.pop = (x, y, s, c = '#FFE9A0') => { if (TNUOT) for (let i = 0; i < 4 && A.pops.some((p) => p.t < 1 && Math.abs(p.x - x) < 260 && Math.abs(p.y - y) < 26); i++) y += 30; A.pops.push({ x, y, s, c, t: 0 }); };   // ── tzevet-9 ── (two lines were written one over the other)
-  function popsDraw(dt) { for (let i = A.pops.length - 1; i >= 0; i--) { const p = A.pops[i]; p.t += dt; if (p.t > 1.4) { A.pops.splice(i, 1); continue; } const g = g0(); g.save(); g.globalAlpha = Math.max(0, 1 - p.t / 1.4); A.text(p.s, p.x, p.y - p.t * 40, { px: 20, c: p.c }); g.restore(); } }
+  function popsDraw(dt) { for (let i = A.pops.length - 1; i >= 0; i--) { const p = A.pops[i]; p.t += dt; if (p.t > 1.4) { A.pops.splice(i, 1); continue; } const g = g0(); g.save(); g.globalAlpha = Math.max(0, 1 - p.t / 1.4); A.text(p.s, p.x, Math.max(p.y - p.t * 40, Math.min(p.y, 158)), { px: 20, c: p.c }); g.restore(); } }
   // ── the act ──
   let hs = null;   // ── tzevet-5 ── (tnu-beit.js)
   function begin() {

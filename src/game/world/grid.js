@@ -2490,7 +2490,7 @@ function sB() {
     },
     kiyor: { x: -63.5, z: 20, stand: { x: -57, z: 20 }, cam: { eye: [-41, 24, 31], aim: [-61, 19.5, 20] } },
     altar: { x: -38, z: -3.5, x0: -51.5, x1: -24.5, z0: -17, z1: 10 },
-    deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 25, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
+    deshen: { heap: { x: -36, z: -3.5 }, place: { x: -29.3, z: 32.5 }, stand: { x: -38, z: 14 }, cam: { eye: [-22, 36, -3.5], aim: [-36, 26.8, -3.5] }, down: { eye: [-16, 30, 30], aim: [-34, 18, 30] } },
     maaracha: { x: -29.5, z: -3.5, stand: { x: -38, z: 12 }, cam: { eye: [-14, 37, -3.5], aim: [-30, 25.5, -3.5] } },
     olah: {
       gate: { x: -12, z: 0, stand: { x: -17, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] } },   // (inside the court, before the gate house: its solid runs x −4 … 10)

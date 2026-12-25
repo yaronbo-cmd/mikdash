@@ -27,7 +27,7 @@ export function chatatMan(A, S, K4) {
   S.gift9 = (h) => { if (marks[h]) return; const p = st(h), m = new T.Mesh(new T.CircleGeometry(0.16, 12).scale(0.8, 2.1, 1), blood); m.position.set(p.horn.x, 25.25, p.horn.z + sg(h)[1] * 0.02); if (sg(h)[1] < 0) m.rotation.y = Math.PI; marks[h] = m; A.G.add(m); };
   return (dt, D) => {
     t += dt; const h = D.phase === 'horns' ? D.horn() || cur : cur; if (h !== cur) { way = [st(cur).out, st(h).out]; cur = h; }
-    const p = st(cur); let on = false; if (way.length) { if (go(k, way[0].x, way[0].z, p.yaw, dt, 'idle', 12)) way.shift(); } else on = go(k, p.x, p.z, p.yaw, dt, 'idle', 6);
+    const p = st(cur); let on = false; if (way.length) { if (go(k, way[0].x, way[0].z, p.yaw, dt, 'idle', 20)) way.shift(); } else on = go(k, p.x, p.z, p.yaw, dt, 'idle', 6);
     k.position.y = Y; at(k, v, 0.62, -0.32, 1.82); bowl.position.set(v.x, v.y - 0.05, v.z); red.position.set(v.x, v.y + 0.34, v.z); H.on = true; H.palm = false; at(k, H.L, 0.55, -0.42, 1.8);
     const f = A.has('stroke'); dn += ((f ? Math.max(0, Math.min(1, (f.y - f.y0) / 90)) : 0) - dn) * Math.min(1, dt * 12);
     if (!on || D.phase !== 'horns') { at(k, H.R, 0.55, -0.1, 1.95); return; }

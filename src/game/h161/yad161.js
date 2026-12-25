@@ -9,7 +9,7 @@ import { kliMesh } from '../dmuyot/kelim.js';
 import { tableMesh, bowlMesh, mound } from '../olam/tnu-props.js';
 import { go, at, hands, ease } from '../h159/yad159.js';
 
-export const NAZCAM = (Y) => ({ eye: [113.6, Y + 5, 42.6], aim: [120, Y + 1.7, 48.8] });
+export const NAZCAM = (Y) => ({ eye: [111, Y + 6.2, 42.4], aim: [120, Y + 3.4, 49.2] });
 export function nazirMen(A, S, Y) {
   const T = A.T, k = S.k, H = hands(T, k), b = kohenMesh(A, { robe: '#6A5A8A', id: 'ole-regel-zaken' }), Hb = hands(T, b), px = 121, pz = 50, yaw = Math.atan2(1.7, 1.6), dark = new T.MeshStandardMaterial({ color: '#4A2E18', roughness: 1 });
   const hair = new T.Group(); for (let i = 0; i < 9; i++) { const c = new T.CatmullRomCurve3([0, 1, 2, 3, 4].map((j) => new T.Vector3(0.05 * Math.sin(j * 1.9 + i) + (i % 3 - 1) * 0.035, -0.13 * j, 0.05 * Math.cos(j * 1.6 + i * 2) + (i % 4 - 1.5) * 0.02))); hair.add(new T.Mesh(new T.TubeGeometry(c, 14, 0.017, 5), dark)); } hair.visible = false; A.G.add(hair);

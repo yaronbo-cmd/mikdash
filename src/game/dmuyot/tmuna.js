@@ -90,7 +90,7 @@ function pic(id, act, yaw, reach, big) {
   const r = reach == null ? null : Math.round(reach / (Math.PI / 8)) * Math.PI / 8, key = id + '|' + act + '|' + yaw + '|' + (r == null ? '' : r.toFixed(2)) + (big ? '|b' : '');
   let P = PIC.get(key); if (P) return P;
   const n = r != null ? 1 : act.startsWith('neg:') ? 6 : FR[act] || 1; P = { f: [], n, bad: false }; PIC.set(key, P);
-  for (let k = 0; k < n; k++) JOBS.push({ id, act, yaw, reach: r, k, n, pic: P, big });
+  for (let k = 0; k < n; k++) { const J = { id, act, yaw, reach: r, k, n, pic: P, big }, i = GOVA1 && !k ? JOBS.findIndex((q) => q.k > 0) : -1; if (i >= 0) JOBS.splice(i, 0, J); else JOBS.push(J); }   // ── leviim ── (first one picture of every man, then the rest of his movement)
   if (!on) { on = true; requestAnimationFrame(loop); }
   return P;
 }

@@ -546,7 +546,7 @@ const notch = (A, x, y, s, up, c) => { const w = 90; if (TNUOT) { beam(A, x, y, 
 // the 'תקעו' button)
 const GATE = { chulda1: { x: 0.12, y: 0.8 }, chulda2: { x: 0.24, y: 0.86 }, kiponos: { x: 0.08, y: 0.5 } };
 const PH7 = OR && typeof innerHeight === 'number' && innerHeight < 460;   // (a phone: the bars take the top)
-const PASS = PH7 ? { S: { x: 0.46, y: 0.87 }, N: { x: 0.31, y: 0.62 }, E: { x: 0.79, y: 0.68 } } : OR ? { S: { x: 0.4, y: 0.87 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
+const PASS = PH7 ? { S: { x: 0.46, y: 0.87 }, N: { x: 0.31, y: 0.62 }, E: { x: 0.74, y: 0.64 } } : OR ? { S: { x: 0.4, y: 0.87 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
 const WHO = { men: '👨', women: '👩', kids: '🧒', elders: '👴' };
 const FIG = { chazan: { i: '🧑‍💼', c: 'rgba(120,120,140,.9)' }, rosh: { i: '🧓', c: 'rgba(60,60,120,.9)' }, segan: { i: '🧑', c: 'rgba(245,245,245,.95)' }, kg: { i: '🧑', c: 'rgba(30,60,160,.95)' }, king: { i: '🤴', c: 'rgba(130,20,40,.95)' } };
 const figAt = (A, i) => ({ x: A.W / 2 + (i - 2) * Math.min(150, (A.W - 120) / 5), y: A.H / 2 + 20 });

@@ -13,8 +13,8 @@ import { stationAct, S4, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from '
 const K4 = S4.card4;
 const HORN_NAME = { se: 'דרומית מזרחית', ne: 'מזרחית צפונית', nw: 'צפונית מערבית', sw: 'מערבית דרומית' };
 /** the altar from above: the four horns' screen points (north up, east right) */
-function horns(A) { const cx = GOVA1 ? A.W - 190 : A.W / 2, cy = GOVA1 ? A.H - 190 : A.H / 2 + 10, r = GOVA1 ? 78 : Math.min(150, A.H / 2 - 90); return { se: { x: cx + r, y: cy + r }, ne: { x: cx + r, y: cy - r }, nw: { x: cx - r, y: cy - r }, sw: { x: cx - r, y: cy + r }, cx, cy, r }; }
-const MIZ = (A) => ({ x: A.W - 110, y: 150, r: 46 });
+function horns(A) { const PH = GOVA1 && A.H < 460, cx = PH ? A.W - 226 : GOVA1 ? A.W - 190 : A.W / 2, cy = PH ? 250 : GOVA1 ? A.H - 190 : A.H / 2 + 10, r = PH ? 64 : GOVA1 ? 78 : Math.min(150, A.H / 2 - 90); return { se: { x: cx + r, y: cy + r }, ne: { x: cx + r, y: cy - r }, nw: { x: cx - r, y: cy - r }, sw: { x: cx - r, y: cy + r }, cx, cy, r }; }
+const MIZ = (A) => (A.H < 460 ? { x: A.W - 66, y: 236, r: 42 } : { x: A.W - 110, y: 150, r: 46 });
 
 /* ───────── חטאת יחיד ───────── */
 export const CHATAT_ACT = stationAct({
@@ -53,7 +53,7 @@ export const CHATAT_ACT = stationAct({
     if (D.phase === 'north') two(['⬆', 'צפון', () => D.north('north')], ['⬇', 'דרום', () => D.north('south')]);
     if (D.phase === 'horns' || D.phase === 'rest' || D.phase === 'eat') {
       const H = horns(A); A.rr(H.cx - H.r, H.cy - H.r, 2 * H.r, 2 * H.r, 14, 'rgba(180,170,150,.5)', '#E9C46A', 3);
-      A.text('צפון', H.cx, H.cy - H.r - 30, { px: 13 }); A.text('מזרח ⟶', H.cx + H.r + 40, H.cy, { px: 13 });
+      A.text('צפון', H.cx, H.cy - H.r - 30, { px: 13 }); A.text('מזרח ⟶', A.H < 460 ? H.cx : H.cx + H.r + 40, H.cy, { px: 13 });
       for (const h of CT.HORNS) { const p = H[h], did = D.gifts.includes(h), cur = D.phase === 'horns' && D.horn() === h && D.step === 'stroke' && (D.lv === 1 || (D.lv === 2 && !D.gifts.length));   /* (rule 67 r1: A full guidance, B only the first horn, C none: the habit is the test) */ A.disc(p.x, p.y, 34, did ? 'rgba(160,20,30,.85)' : 'rgba(230,220,200,.9)', cur ? '#FFD24A' : '#8A6A3A', cur ? 5 : 3); if (D.lv === 1 || did) A.text(did ? '✓' : String(CT.HORNS.indexOf(h) + 1), p.x, p.y, { px: 16, c: did ? '#FFF' : '#3A2A10', stroke: false }); if (cur) A.seg({ x: p.x + 44, y: p.y - 30 }, { x: p.x + 44, y: p.y + 30 + 8 * Math.sin(A.t * 6) }, '#FFD24A', 4, [6, 6]); }
       const m = MIZ(A); A.disc(m.x, m.y, m.r, 'rgba(201,162,58,.9)', D.phase === 'horns' && D.step !== 'stroke' ? '#FFD24A' : '#8A6A3A', 4); A.disc(m.x, m.y, m.r - 12, '#7A1020'); A.text(D.step === 'wipe' ? 'קנחו ⟷' : 'מזרק', m.x, m.y + m.r + 16, { px: 13 });
       const f = A.has('stroke'); if (f) A.disc(f.x, f.y, 10, '#A01020');

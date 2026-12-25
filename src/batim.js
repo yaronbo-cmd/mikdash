@@ -261,7 +261,7 @@ function stones(hq) {
     if (hq) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `
       { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float l = bT, far = 1.0 - smoothstep(40.0, 190.0, vViewPosition.z);   // the relief of the stones, out of their own light and shade
         if (far > 0.0) { float hx = dot(texture(uStones, vec3(vBU.xy + dFdx(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL, hy = dot(texture(uStones, vec3(vBU.xy + dFdy(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL;
-        vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (hx * r1 + hy * r2) * .26 * far; normal = normalize(abs(det) * normal - g); } }`);
+        vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (hx * r1 + hy * r2) * .18 * far; normal = normalize(abs(det) * normal - g); } }`);
   };
   mat.customProgramCacheKey = () => 'batim-' + (hq ? 1 : 0);
   return mat;

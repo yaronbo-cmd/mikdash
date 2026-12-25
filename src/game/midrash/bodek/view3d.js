@@ -71,7 +71,7 @@ export function createView(host, o = {}) {
   floor.rotation.x = -Math.PI / 2; scene.add(floor);
   const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 2.68, 64), new THREE.MeshBasicMaterial({ color: 0xc9b48a })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; scene.add(ring);
   const herd = createAnimals({ scene, camera });
-  const h = herd.add(o.kind || 'lamb', 0, 0, { yaw: 0.95 - Math.PI / 2 + 0.3, y: 0, calm: true, scale: 1 });
+  const h = herd.add(o.kind || 'lamb', 0, 0, { yaw: 0.95 - Math.PI / 2 + 0.3, y: 0, calm: true, scale: 1, exact: true });
   const d = h.K.d, RB = realBeast(scene, herd, h, d, o.kind || 'lamb'), spotAt = (id) => (RB && RB.spot(id)) || spotLocal(d, id);   // ── bamai-2 ──
   const R0 = Math.max(0.6, d.r);
   const target = new THREE.Vector3(0, d.bird ? d.piv[0][1] : d.piv[0][1] * 0.78, 0);

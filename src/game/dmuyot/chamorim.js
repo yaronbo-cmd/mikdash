@@ -5,12 +5,12 @@
  *                        beasts go after him nose to tail; at the road's end they go out of sight and come in again from its start
  * A beast is made only when the camera comes near (NEAR) and let go when it is far. ?chamorim=0 = the statues, as before. */
 import * as THREE from 'three';
-import { ambientDmut, dmutOn, GOVA } from './index.js';
+import { ambientDmut, dmutOn, GOVA } from './index.js'; import { GOVA1, BEAST } from './gova.js';
 import { kliMesh } from './kelim.js';
 
 export const CHAMORIM = (() => { try { return !/[?&#]chamorim=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 export const chamorimOn = () => CHAMORIM && dmutOn() && !!(globalThis.__DMUT_FILES && globalThis.__DMUT_FILES.chamor);
-const NEAR = 110, FAR = 125, H = { chamor: 2.65, gamal: 4.5 };
+const NEAR = 110, FAR = 125, H = { chamor: 2.65, gamal: 4.5 }, K9 = { chamor: GOVA1 ? BEAST.chamor / 2.65 : 1, gamal: 1 };   // ── middot ── (his back was 0.9 m high; now he and his load together, as a donkey: 1.2 m)
 const MT = new Map(), mt = (c, r = 0.95) => { if (!MT.has(c)) MT.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return MT.get(c); };
 
 /** the load on his back, in his own measures (his back at y ≈ .74 h of a donkey, .7 h of a camel) */
@@ -31,6 +31,7 @@ const SORT = { 'k12-chamor': 'none', 'k13-chamor-ritma': 'wood', 'k14-chamor-mas
 const BEASTS = new Set();
 /** a beast in a group: made when the eye is near. o: { kind, h, sort } */
 function beast(o) {
+  o.k = (o.k || 1) * K9[o.kind];
   const G = new THREE.Group(); G.name = 'chamor'; G.userData.kli = { id: 'chamor', loaded: true, err: null }; const S = { G, o, F: null, L: null, t: Math.random() * 6, next: 0 };
   S.make = () => { const h = H[o.kind] * (o.k || 1); S.F = ambientDmut(G, o.kind, h); S.L = load(o.kind, o.sort); S.L.scale.setScalar(o.k || 1); S.L.visible = false; G.add(S.L); S.F.ready.then(() => { if (S.L) S.L.visible = true; }); };
   S.drop = () => { if (S.F) { S.F.destroy(); S.F = null; } if (S.L) { G.remove(S.L); S.L = null; } };
@@ -67,7 +68,7 @@ export function startCaravans(root, floorAt) {
     const T = { pts, L, len: L[L.length - 1], st, v, s: L[L.length - 1] * ((ri * 0.37 + 0.35) % 1), men: [], beasts: [], hy: new Map(), on: false };
     let off = 0;
     who.forEach((id, i) => { const g = new THREE.Group(); g.visible = false; root.add(g); T.men.push({ g, id, off: i ? 1.4 : 0, side: i ? 1.5 : 0, F: null }); });
-    off = 3.4; train.forEach((q) => { const [k, sort] = q.split(':'), kind = k === 'c' ? 'gamal' : 'chamor', b = beast({ kind, sort, k: 0.96 + (T.beasts.length * 7 % 5) * 0.02 }); b.off = off; b.v = v; b.s = 0; off += kind === 'gamal' ? 6.4 : 4.4; b.G.visible = false; root.add(b.G); T.beasts.push(b);
+    off = 3.4; train.forEach((q) => { const [k, sort] = q.split(':'), kind = k === 'c' ? 'gamal' : 'chamor', b = beast({ kind, sort, k: 0.96 + (T.beasts.length * 7 % 5) * 0.02 }); b.off = off; b.v = v; b.s = 0; off += kind === 'gamal' ? 6.4 : 4.4 * K9.chamor; b.G.visible = false; root.add(b.G); T.beasts.push(b);
       const r = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 5), mt('#8A6B42')); r.visible = false; root.add(r); b.rope = r; });
     T.tail = off; return T;
   });
@@ -96,8 +97,8 @@ export function startCaravans(root, floorAt) {
         // the halter: from his head to the driver's hand, or to the saddle of the one before
         const r = b.rope, F = b.F, prev = i ? T.beasts[i - 1] : null; let ok = false;
         if (F && F.loaded && b.G.visible) {
-          const h = H[b.o.kind]; A.set(0, h * (b.o.kind === 'gamal' ? 0.86 : 0.84), h * (b.o.kind === 'gamal' ? 0.62 : 0.56)); b.G.localToWorld(A);
-          if (prev && prev.F && prev.G.visible) { B.set(0, H[prev.o.kind] * 0.62, -H[prev.o.kind] * 0.36); prev.G.localToWorld(B); ok = true; }
+          const h = H[b.o.kind] * K9[b.o.kind]; A.set(0, h * (b.o.kind === 'gamal' ? 0.86 : 0.84), h * (b.o.kind === 'gamal' ? 0.62 : 0.56)); b.G.localToWorld(A);
+          if (prev && prev.F && prev.G.visible) { B.set(0, H[prev.o.kind] * K9[prev.o.kind] * 0.62, -H[prev.o.kind] * K9[prev.o.kind] * 0.36); prev.G.localToWorld(B); ok = true; }
           else if (!prev && T.men[0].F && T.men[0].F.loaded && T.men[0].g.visible) { const q = T.men[0].F.hand('R'); if (q) { B.set(q.x, q.y, q.z); ok = true; } }
           if (ok) { r.position.copy(A).add(B).multiplyScalar(0.5); B.sub(A); const L = B.length(); ok = L < 9; r.scale.set(1, L, 1); r.quaternion.setFromUnitVectors(UP, B.divideScalar(L || 1)); }
         }

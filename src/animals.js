@@ -8,6 +8,7 @@
 // 1 unit = 1 amah; +x east, +z south, +y up. Every model faces +z (yaw = atan2(dx, dz)). No per-frame allocations.
 import { herdHook } from './game/dmuyot/herd.js';   // ── m168e ── near the camera: the Meshy animals and birds
 import * as THREE from 'three';
+import { GOVA1, BEAST } from './game/dmuyot/gova.js';   // ── middot ──
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ───────────────────────── shared rig helpers (also used by actors.js) ───────────────────────── */
@@ -340,6 +341,8 @@ function bird({ turtle = false } = {}) {
 /** a lamb as one static piece (all bones 0): the lamb a kohen carries in his arms (actors.js items) */
 export function lambStatic() { const g = sheep().geo; g.attributes.aBone.array.fill(0); return g; }
 
+/** ── middot ── (life size: the old shapes' heights × this = gova.js BEAST; a dove was 27 cm high) */
+const SIZE9 = GOVA1 ? { lamb: BEAST.keves / 1.95, ram: BEAST.ayil / 2.37, goat: BEAST.sair / 2.17, bull: 3.3 / 3.04, dove: 0.78, turtledove: 0.78 } : {};
 const BUILD = { lamb: () => sheep(), ram: () => sheep({ ram: true }), goat, bull: () => bovine(), calf: () => bovine({ calf: true }), dove: () => bird(), turtledove: () => bird({ turtle: true }) };
 export const ANIMAL_KINDS = Object.keys(BUILD);
 const SPEED = { lamb: 1.7, ram: 1.8, goat: 2.0, bull: 1.6, calf: 1.5, dove: 0.6, turtledove: 0.6 };
@@ -373,7 +376,7 @@ export function createAnimals(ctx) {
     if (!BUILD[kind]) return null;
     const K = getKind(kind);
     const h = {
-      kind, K, x, z, y: opts.y !== undefined ? opts.y : (opts.ground || ground)(x, z), yaw: opts.yaw !== undefined ? opts.yaw : rnd() * 6.28, s: opts.scale || (0.92 + rnd() * 0.16),
+      kind, K, x, z, y: opts.y !== undefined ? opts.y : (opts.ground || ground)(x, z), yaw: opts.yaw !== undefined ? opts.yaw : rnd() * 6.28, s: (opts.scale || (0.92 + rnd() * 0.16)) * (opts.exact ? 1 : SIZE9[kind] || 1),
       vis: opts.hidden ? 0 : 1, visT: opts.hidden ? 0 : 1, alive: true, ground: opts.ground || null, fixedY: opts.y,
       path: null, pi: 0, speed: SPEED[kind] * (0.9 + rnd() * 0.2), res: null, face: null, follow: null, followDist: 2.2,
       wander: opts.wander || null, wT: rnd() * 4, graze: !!opts.graze, calm: !!opts.calm,

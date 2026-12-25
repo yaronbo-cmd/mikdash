@@ -8,6 +8,7 @@ import { who, joy } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { BOOK } from '../world/grid.js';
 import { stand } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (feet on the floor)
 import { ambientDmut, dmutOn, GOVA } from '../dmuyot/index.js';   // ── m168 ── the kohanim and owners as Meshy figures
+import { GOVA1, BEAST } from '../dmuyot/gova.js';   // ── middot ──
 import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168 ── the lamb as the Meshy lamb
 export const SB = BOOK.sB;
 export const FL = SB.floor, TOP = SB.top;
@@ -89,7 +90,7 @@ export function lambMesh(A, o = {}) {
   if (kelimOn() && !o.old && globalThis.__DMUT_FILES && globalThis.__DMUT_FILES.keves && new URLSearchParams(location.search).get('chayot') !== '0') {
     // ── m168e ── ירון 14.12: "הפר צנום נראה יותר כמו סוס" → the bull is the heavy ox (22-shor-masa) until a new bull comes
     const old = g.children.slice(), kind = o.kind === 'par' ? 'par' : 'keves';   // ── m168f ── the new heavy bull (19-par-v4) is the bull again
-    try { const F = ambientDmut(g, kind, kind === 'par' ? 1.55 : 1.72); F.root.rotation.y = Math.PI / 2; F.ready.then((ok) => { if (ok) for (const q of old) q.visible = false; }); g.userData.dmut = kind; } catch (e) { /* */ }
+    try { const F = ambientDmut(g, kind, kind === 'par' ? (GOVA1 ? BEAST.par : 1.55) : 1.72); F.root.rotation.y = Math.PI / 2; F.ready.then((ok) => { if (ok) for (const q of old) q.visible = false; }); g.userData.dmut = kind; } catch (e) { /* */ }
   } else if (kelimOn() && !o.old) {
     const old = g.children.slice();
     const k = kliMesh(o.kind === 'par' ? 'par' : 'keves', { h: o.kind === 'par' ? 1.5 : 1.72, yaw: Math.PI / 2, onReady: () => { for (const q of old) q.visible = false; } });

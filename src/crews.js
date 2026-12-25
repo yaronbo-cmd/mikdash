@@ -38,6 +38,7 @@ import * as THREE from 'three';
 import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
 import { createActors as defActors, ACTOR_S } from './actors.js';
 import { createAnimals as defAnimals, Blobs } from './animals.js';
+import { GOVA1 } from './game/dmuyot/gova.js';   // ── middot ──
 import { BOOK as G_BOOK } from './game/world/grid.js';   // ── h130 ── (stage 05's court crews: the book's) ── /h130 ──
 
 const TAU = Math.PI * 2;
@@ -644,8 +645,8 @@ export function createCrews(ctx = {}) {
   function ensureTrainPeople(t) {
     for (const c of t.carts) {
       if (!c.oxL) {
-        c.oxL = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: 0.86 });
-        c.oxR = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: 0.88 });
+        c.oxL = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: GOVA1 ? 0.98 : 0.86 });
+        c.oxR = animals.add('bull', 0, 0, { yaw: 0, calm: true, hidden: true, scale: GOVA1 ? 1 : 0.88 });
         for (const o of [c.oxL, c.oxR]) { o.followDist = 0.05; o.tint = new THREE.Color(0.92, 0.9, 0.86); }
       }
       if (!c.drv) {

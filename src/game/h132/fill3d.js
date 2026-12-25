@@ -11,7 +11,7 @@ import { BOOK } from '../world/grid.js'; import { lump } from '../olam/tnu-even.
 import { mats, addLane } from './world.js';
 import { box } from '../h131/world.js';
 import { FILL, ZONES, band } from './fill-model.js';
-import { createAnimals } from '../../animals.js';
+import { createAnimals } from '../../animals.js'; import { GOVA1 } from '../dmuyot/gova.js';
 
 const S9 = BOOK.s09, B = S9.block, Y0 = S9.base, Y1 = S9.top, MID = S9.mid, ZC = S9.zone, R = S9.ramp;
 /** the drawing's numbers: the surface's grid (cells a side), the battens' size, the gauge's housing and tongue (amot), a unit's tongue
@@ -229,7 +229,7 @@ export function oxPair(X, root) {
       try { if (A) A.update(dt); } catch (e) { /* */ }
       ox.forEach((o, j) => { const s = j ? 1 : -1; o.x = P.x + sx * s * 1.1; o.z = P.z + sz * s * 1.1; });
       let gy = S9.floor; try { gy = X.ground(P.x, P.z); } catch (e) { /* */ }
-      yoke.position.set(P.x + fx * 1.6, gy + 2.15, P.z + fz * 1.6); yoke.rotation.y = P.yaw;
+      yoke.position.set(P.x + fx * 1.6, gy + (GOVA1 ? 2.35 : 2.15), P.z + fz * 1.6); yoke.rotation.y = P.yaw;
     },
     clear() { try { for (const o of ox) A.remove(o); if (A) A.update(0); } catch (e) { /* */ } ox.length = 0; try { if (yoke.parent) yoke.parent.remove(yoke); } catch (e) { /* */ } },
   };

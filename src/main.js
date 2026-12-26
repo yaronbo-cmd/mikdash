@@ -4,6 +4,7 @@ import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (on
 import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
 import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
 import * as THREE from 'three';
+import { createZricha } from './look/zricha.js';   // ── knisa ── (the court at sunrise)
 import { createMirror } from './game/olam/tnu-bavua.js';   // ── bamai-3 ── (?bavua=0)
 import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -102,6 +103,7 @@ controls.autoRotateSpeed = 0.35;
 controls.rotateSpeed = 0.7; controls.zoomSpeed = 1.1;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
+let zricha = null;   // ── knisa ──
 let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
@@ -179,6 +181,7 @@ scene.add(sky.dome);
 const TIMES = {
   dawn: { el: 14, az: 20, sun: '#FFC792', sunI: 3.05, hs: '#B9C4DA', hg: '#B69C78', hI: 0.45, envI: 0.45, top: '#5A84C2', hor: '#F2D2AC', bot: '#CDB38F', fog: '#E8D5BC', exp: 0.92, smoke: '#DED5CA', fire: 110, bloom: 0.22, bloomT: 1.8, night: false },   // ── world6 ── an hour after sunrise (Sukkot: the sun low in the east-south-east; was el 24, az 55): warm, long shadows, the Heichal's face lit
   noon: { el: 62, az: 100, sun: '#FFF4E4', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── world6 ── exp 0.85 → 0.8: the white marble and the pale paving kept their courses at noon   // ── world7 ── sunI 3.1 → 2.95, exp 0.8 → 0.72: the pale paving of the site no longer burns to white on a phone at noon
+  zricha: { el: 7, az: 12, sun: '#FFC68A', sunI: 4.6, hs: '#B4C2DC', hg: '#D8C4A6', hI: 0.7, envI: 0.42, top: '#3F74C4', hor: '#FFD0A0', bot: '#CDB38F', fog: '#F0D3B4', exp: 0.84, smoke: '#E6D6C6', fire: 60, bloom: 0.2, bloomT: 1.5, night: false },   // ── knisa ── (look/zricha.js only)
   dusk: { el: 12, az: 195, sun: '#FFBA6E', sunI: 2.8, hs: '#A3B0D2', hg: '#A88A6C', hI: 0.6, envI: 0.5, top: '#4A5D99', hor: '#F2B385', bot: '#B89A78', fog: '#E4B894', exp: 0.95, smoke: '#CBB9A9', fire: 160, bloom: 0.28, bloomT: 1.6, night: false },   // ── world7 ── a fuller sky fill (hI 0.5 → 0.6, envI 0.45 → 0.5) and a less pink sun: the slopes and courts turned from the sun no longer sink into maroon
   golden: { el: 6.5, az: 16, sun: '#FFA24E', sunI: 3.1, hs: '#9AADDA', hg: '#A27A58', hI: 0.36, envI: 0.4, top: '#3A70C0', hor: '#FFB266', bot: '#C8A884', fog: '#EFCB9E', exp: 0.93, smoke: '#E0CFC0', fire: 110, bloom: 0.26, bloomT: 1.7, night: false },   // ── world7 ── the golden hour: the opening vision + BEAUTY only (the real clock never selects it); the sun just over the Mount of Olives
   night: { el: 38, az: 40, sun: '#A8BEEA', sunI: 0.9, hs: '#2E4576', hg: '#27232E', hI: 0.5, envI: 0.48, top: '#081430', hor: '#23355F', bot: '#141822', fog: '#1D2A48', exp: 1.22, smoke: '#5E5A58', fire: 900, bloom: 0.6, bloomT: 1.0, night: true },   // ── world7 ── the night reads on a phone: the full moon of Sukkot, up in the south-east, lights the stone and the Ulam's face (was el 52, az 230 — from the north-west —, sunI 0.3, hI 0.35, exp 1.1)
@@ -191,6 +194,7 @@ const TIMES = {
 const GRADE = {
   dawn: { fogN: 480, fogF: 7400, sat: 1.08, gain: [1.035, 1.0, 0.955], lift: [0.004, 0.005, 0.011], vig: 0.2 },
   noon: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
+  zricha: { fogN: 420, fogF: 5200, sat: 1.24, gain: [1.03, 1.0, 0.98], lift: [0.004, 0.006, 0.016], vig: 0.22 },   // ── knisa ──
   dusk: { fogN: 520, fogF: 7800, sat: 1.12, gain: [1.05, 1.0, 0.9], lift: [0.01, 0.003, 0.016], vig: 0.24 },   // ── world7 ── gain G 0.985 → 1.0: the evening stone golden rather than salmon
   golden: { fogN: 700, fogF: 9500, sat: 1.15, gain: [1.07, 1.0, 0.91], lift: [0.004, 0.006, 0.02], vig: 0.25 },   // ── world7 ──
   night: { fogN: 420, fogF: 6800, sat: 0.95, gain: [0.95, 0.99, 1.07], lift: [0.006, 0.01, 0.022], vig: 0.26 },   // ── world7 ── (was fogN 300, fogF 5200, lift 0/.003/.01, vig .3: the far city and hills melted into black)
@@ -813,6 +817,7 @@ async function boot() {
   // the game's world is Object.create(stages), so it inherits these two
   stages.vision = runVision; stages.visionSkip = skipVision;
   // ── end world7 ──
+  zricha = createZricha({ life, renderer, scene, camera, sun, hemi, sky, setTime, getTime: () => curTime, composer: () => composer, phone: Q.level !== 'high' }); window.__ZRICHA = zricha;   // ── knisa ──
   resize();
   prog(0.9, 'מדליקים את המערכה…'); await tick();
   setTime(window.__FORCE_TIME || 'dawn');
@@ -891,6 +896,7 @@ function renderFrame(dt) {
   const o = stages && !reducedMotion ? stages.shakeOffset : null, sh = o && (o.x || o.y || o.z);
   if (sh) camera.position.add(o);
   if (TZ5) { if (nb10 == null) nb10 = sun.shadow.normalBias; sun.shadow.normalBias = nb10 + Math.max(0, Math.min(1, (camera.position.y - 70) / 160)) * 1.1; }   // ── tzevet-10 ── (from high over the Mount the House's front carried rings of its own shadow)
+  if (zricha && zricha.active) { try { zricha.pre(dt); } catch (e) { console.warn('[zricha]', e && e.message); zricha.off(); } }   // ── knisa ──
   composer.render(dt);
   if (sh) camera.position.sub(o);
   // ── h135 ── (build 135, stage 12's mukhni: the wheel stands right over the kiyor — the pit in a second window, drawn after the frame) ── /h135 ──

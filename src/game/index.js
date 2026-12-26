@@ -405,7 +405,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const B164_RANK = /[?&#]rank164\b/.test(B157_QS);
   const B164_YOM = (() => { const f = /[?&#]yom164=(chol|erevpesach|erev|shabbat|rc|omer|cholpesach|sukkot|chanukah|shavuot|bikurim|rh|taanit|yk|hoshana|shmini|pesachsheni|karoz|shulchani|truma|hakhel)\b/.exec(B157_QS); return f ? f[1] : null; })();
   const B164_CHAI = /[?&#]chai164\b/.test(B157_QS);
-  const B164_ON = !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS);
+  const B164_ON = !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS) || /[?&#]knisa\b(?!=0)/.test(B157_QS);
   const B164_KEEP = (() => { try { return !!globalThis.__B164_KEEP; } catch (e) { return false; } })();
   if (B164_ON && !B164_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /b164 ──

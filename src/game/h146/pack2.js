@@ -11,7 +11,8 @@
  *  · THE END (§3.5): the closing stone; a gold wave runs round the four sides, the full screen, the camera draws back over the whole ring
  *    (Dorfromantik's closed loop). */
 import { PLAN, TITLES, createH146, SIDES, SIDE_NAME, STRETCHES, segOf } from './site2.js';
-import { sgiraFollows } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
+import { sgiraFollows, CUT012 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── ── /bitul ──
+import { mashgiach, geshemShachar } from '../olam/tnu-siyum2.js';
 import { MENOF_ACT } from './act-menof.js';
 import { ZIZIM_ACT } from './act-zizim.js';
 import { MASHKOF_ACT } from './act-mashkof.js';
@@ -152,6 +153,8 @@ export function makePack02N(env = {}) {
     },
     /** the ring closed: the gold wave round the four sides, the full screen, the camera round the whole ring from high */
     async finale(X, M) {
+      // ── bitul 0–2 ── (26.12: the overseer's nod and the night of rain, promised when their two visits were cut)
+      if (CUT012) { const C = { near: (on) => near(X, on), tapOr: (ms) => tapOr(X, ms), env: ENV }; for (const f of [mashgiach, geshemShachar]) { try { await f(X, C); } catch (e) { console.warn('[h146] siyum', e && e.message); } } }
       for (const s of ['N', 'E', 'S', 'W']) { try { waveSide(X, s, TOP - 1); } catch (e) { /* */ } await beat(X, 260); }
       try { await X.perfectScreen('חומת העזרה נסגרה · ארבע הצלעות', 'נסגרה!'); } catch (e) { /* */ }
       try { X.stages.setWork('wall', { phase: 'done' }); } catch (e) { /* */ }

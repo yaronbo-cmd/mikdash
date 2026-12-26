@@ -121,7 +121,7 @@ export const TLIYA_ACT = {
       },
       up(f, A) {
         if (f.role === 'lift') { if (M.part === 'lift') { M.liftLet(); A.hint = 'מושכים עד שנתפס'; } }
-        else if (f.role === 'hold') { const S0 = M.sw(), dp = Math.min(DP.slider, Math.max(0, way(f))); M.release(); if (dp > 24 && S0 && S0.stands() && S0.th > 0.12 && f.data.th0 > 0.05) { M.push(dp); A.snd('swoosh'); } }   // ── bodkim ── (pulled back by its edge and let go: the leaf itself goes; the push had a place of its own on bare glass)
+        else if (f.role === 'hold') { const S0 = M.sw(), dp = Math.min(DP.slider, Math.max(0, way(f))); M.release(); if (dp > 24 && S0 && S0.stands() && (M.cur().short ? S0.th > 0.002 : S0.th > 0.12 && f.data.th0 > 0.05)) { M.push(dp); A.snd('swoosh'); } }   // ── bodkim ── (pulled back by its edge and let go: the leaf itself goes; the push had a place of its own on bare glass)
         else if (f.role === 'push') { const dp = Math.min(DP.slider, Math.max(0, way(f))); if (dp > 6) { M.push(dp); A.snd('swoosh'); } }
         else if (f.role === 'hammer') {
           const dp = Math.min(96, Math.max(0, f.y - f.y0)); if (dp < 12) return;

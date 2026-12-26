@@ -9,7 +9,7 @@
  *   · 📋 ADDITIONS TO THE BILL: a window with every material's bill (original · additions · has · lacks), the versions, and a proposal.
  *   Links: #stage=N#w156-open (tests: waves 3–4 open, lime and rope too) · #norest155 · #boq156 · #yafo156 · #sea156 · #rope156 · #lime156
  *   · #need156=<kind>:<mat>  window.__N156 = { W4, ... } */
-import { createWave4, NEED_OF, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KILN_MAX, ropeYield, yafoBonus, REASONS, ADD_MAX, MAT_N, MAT_ICO, OPEN_AT, LATER_STARS, outcome, ASHORE_WORKS } from './model.js';
+import { createWave4, NEED_OF, needFor, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KILN_MAX, ropeYield, yafoBonus, REASONS, ADD_MAX, MAT_N, MAT_ICO, OPEN_AT, LATER_STARS, outcome, ASHORE_WORKS } from './model.js';
 import { JAFFA_F, offerOf } from '../nihul155/model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
@@ -84,7 +84,7 @@ function start(g) {
     const pk = d && d.pack && d.pack.key, L = (() => { try { return d && d.openList ? d.openList() : []; } catch (e) { return []; } })();
     return (FORECAST_M[mat] || []).map((F) => { const [key, k] = F.key.split(':'); const need = NEED_OF[mat][F.key];
       let left = F.works; if (builtN(F.stage)) left = 0;
-      else if (pk === key) { const open = L.filter((q) => q.k === k); left = open.length ? Math.min(F.works, open.length) : 0; }
+      else if (pk === key) { const open = L.filter((q) => q.k === k && needFor(mat, key, q)); left = open.length ? Math.min(F.works, open.length) : 0; }
       return { n: TITLE_M[F.key], stage: F.stage, need, left }; });
   }
   function needOf(mat) {
@@ -347,7 +347,7 @@ function start(g) {
     try {
       const d = D(), pk = d && d.pack && d.pack.key, st = d && d.state && d.state(), id = st && st.mission, L = d && d.openList ? d.openList() : [];
       const m = (id && L.find((q) => q.id === id)) || null;
-      if (m) for (const mat of ['sid', 'chevel']) { const n = NEED_OF[mat][pk + ':' + m.k]; if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free + t.yard >= n) continue;   /* round 2: the yard counts for work */
+      if (m) for (const mat of ['sid', 'chevel']) { const n = needFor(mat, pk, m); if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free + t.yard >= n) continue;   /* round 2: the yard counts for work */
         chip.className = 'n156-chip m'; const kk = m.k; if (OLAM) chipAtP = mat === 'chevel' ? ROPEWALK : KILN; chipAct = mat === 'chevel' ? () => goRope(kk) : () => goQuarryKiln(kk);
         chip.innerHTML = `<i>${MAT_ICO[mat]}</i><span>${esc(TITLE_M[pk + ':' + m.k] || 'העבודה הקרובה')} צריכה ${n} ${MAT_N[mat]} · במחסן ${t.free}${t.way ? ` · בדרך ${t.way}` : ''}<small>${mat === 'chevel' ? '🪢 נגע כדי לשזור חבל בידיים (חינם) ולחזור לכאן' : '⛏ נגע כדי לחצוב אבן לכבשן (חינם) ולחזור לכאן'}</small></span>`;
         chip.style.display = ''; return; }

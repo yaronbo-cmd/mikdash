@@ -24,11 +24,14 @@ const MIN = 60000;
 export const NEED_SID = Object.freeze({ 'h133:malben': 2, 'h133:kevesh': 1 });
 export const NEED_CHEVEL = Object.freeze({ 'h128:sea': 2, 'h128:capstan': 1, 'h135:mukhni': 1 });
 export const NEED_OF = Object.freeze({ sid: NEED_SID, chevel: NEED_CHEVEL });
+/** ── bodkim ── (26.12: the sea's works are one voyage: its rope is taken aboard before the sailing, at the first; between two storms the
+ *  store's card stood over the ship at sea and sent the child to twist a rope) */
+export const needFor = (mat, key, m) => (key === 'h128' && m && m.k === 'sea' && /^sea[23]$/.test(m.id || '') ? 0 : NEED_OF[mat][`${key}:${m && m.k}`] || 0);
 export const TITLE_M = Object.freeze({ 'h133:malben': 'מילוי המלבן', 'h133:kevesh': 'מצע הסיד של הכבש', 'h128:sea': 'דלתות ניקנור מן הים', 'h128:capstan': 'הכננת', 'h135:mukhni': 'המוכני' });
 /** the stage of each station (the forecast: each work has 3 levels = 3 works) */
 export const FORECAST_M = Object.freeze({
   sid: [{ key: 'h133:malben', stage: 10, works: 3 }, { key: 'h133:kevesh', stage: 10, works: 3 }],
-  chevel: [{ key: 'h128:sea', stage: 6, works: 3 }, { key: 'h128:capstan', stage: 6, works: 1 }, { key: 'h135:mukhni', stage: 12, works: 3 }],
+  chevel: [{ key: 'h128:sea', stage: 6, works: 1 }, { key: 'h128:capstan', stage: 6, works: 1 }, { key: 'h135:mukhni', stage: 12, works: 3 }],
 });
 /** §13: a material opens with its first station — rope once stage 5 is built (stage 6), lime once stage 9 is built (stage 10) */
 export const OPEN_AT = Object.freeze({ chevel: 5, sid: 9 });
@@ -164,7 +167,7 @@ export function createWave4(o = {}) {
   function gate(m, key, test = null) {
     const n = N(), s = S(); if (!n || !m || !s || !s.store) return null;
     let mat = null, need = 0;
-    for (const mm of ['sid', 'chevel']) { const q = NEED_OF[mm][`${key}:${m.k}`]; if (q) { mat = mm; need = q; } }
+    for (const mm of ['sid', 'chevel']) { const q = needFor(mm, key, m); if (q) { mat = mm; need = q; } }
     if (!mat && test) { mat = test.mat; need = test.n; }
     if (!mat || !open()[mat]) return null;
     opening(); drain();

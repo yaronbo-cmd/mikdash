@@ -14,7 +14,7 @@ import { GOVA1, HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
 import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
 import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { makeKanaf, KN } from './m-kanaf.js';
-import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, sweepStart, sweepMove, loupe, loupeAt, board, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, frameOf, mats } from './act4.js';
+import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, sweepStart, sweepMove, loupe, loupeAt, board, rightBtn, leftBtn, near, onGlass, S, DP, FLOOR, LEAF_H, frameOf, mats } from './act4.js';
 import { W4 } from './world4.js';
 const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
@@ -45,7 +45,7 @@ export const KANAF_ACT = {
       const L = M.cur(), P = battenPts(A, M.leaf);
       if (M.part === 'batten') return P[L.batten.i] || P[0];
       if (M.part === 'fix' && L.fixing != null) return P[L.fixing];
-      return S(A, onLeaf(A.T, Q.leaves[M.leaf], 4.4, 0.5, Q.leaves[M.leaf].k * 0.9));
+      return onGlass(A, S(A, onLeaf(A.T, Q.leaves[M.leaf], 4.4, 0.5, Q.leaves[M.leaf].k * 0.9)));
     }
     const battenPts = (A, i) => { const L = Q.leaves[i]; return PEG_U.map((u) => S(A, onLeaf(A.T, L, u, BAT_Y[1], L.k * 0.5))); };
     // ── bamai-2 ── (a board eleven amot tall slid to its place alone: he stands at its free edge, both palms on it, and walks in after it; at the
@@ -131,7 +131,7 @@ export const KANAF_ACT = {
         if (!M) return;
         if (A.lv === 3) return frameFloor(dt, A);
         if (testT > 0) { testT -= dt; lift = Math.sin(Math.min(1, (1.3 - testT) / 1.3) * Math.PI) * 0.12; }   // (round 1: the lift is the moment: the leaf tips up on the lever, seen)
-        for (const e of A.drain(M)) onEvent(e, A);
+        if (tip9.t > 0) tip9.t -= dt; for (const e of A.drain(M)) onEvent(e, A);
         // the leaves: what is in is wood, the plank in work moves with the hands, the rest is the gold blueprint
         for (let i = 0; i < 2; i++) {
           const L = Q.leaves[i], Gh = Q.ghosts[i], Lf = M.leaves[i];
@@ -186,11 +186,12 @@ export const KANAF_ACT = {
     //  to the part the hands work (the seam of the plank in work, then the batten), on the court's side; the close look is a small aid)
     let camKey = '';
     function closeCam(A) {
-      const k = M.leaf + ':' + (M.part === 'join' || M.part === 'sweep' ? 'j' + M.j : 'b'); if (k === camKey) return; camKey = k;
+      const k = M.leaf + ':' + (M.part === 'join' || M.part === 'sweep' ? 'j' + M.j : M.part === 'test' ? 't' : M.part === 'fix' ? 'f' : 'b'); if (k === camKey) return; camKey = k;
       const L = Q.leaves[M.leaf], seam = k.indexOf(':j') > 0;
-      const ax = seam ? seamX(m.lv, M.j) : PEG_U[1], ay = seam ? 10.15 : BAT_Y[1];
+      const foot = k.endsWith(':t'), fix = k.endsWith(':f');   // ── bodkim ── (the lever stands at the leaf's foot: from the batten's shot it was under the picture, and all four testers stopped there)
+      const ax = seam ? seamX(m.lv, M.j) : foot ? 4.2 : PEG_U[1], ay = seam ? 10.15 : foot ? 5.2 : fix ? 9 : BAT_Y[1], far = fix ? 40 : foot ? 21 : 24;
       const aim = onLeaf(A.T, L, ax, ay, 0), ref = gateCam(gk, { d: 62, up: 14 }).eye;
-      const e1 = onLeaf(A.T, L, ax, ay + 5, 24), e2 = onLeaf(A.T, L, ax, ay + 5, -24), d = (e) => (e.x - ref[0]) ** 2 + (e.z - ref[2]) ** 2, eye = d(e1) < d(e2) ? e1 : e2;
+      const e1 = onLeaf(A.T, L, ax, ay + (foot ? 3 : 5), far), e2 = onLeaf(A.T, L, ax, ay + (foot ? 3 : 5), -far), d = (e) => (e.x - ref[0]) ** 2 + (e.z - ref[2]) ** 2, eye = d(e1) < d(e2) ? e1 : e2;
       try { X.shot([eye.x, eye.y, eye.z], [aim.x, aim.y, aim.z], 0.9); } catch (e) { /* */ }
     }
     // ── /havana ──
@@ -199,7 +200,11 @@ export const KANAF_ACT = {
     function lpK(A, at) { const P = loupeAt(A, at && at.x > A.W / 2 ? -1 : 1); return { x: P.x, y: P.y, R: Math.round(P.R * (TNU4 ? 0.55 : 0.82)) }; }   // ── havana ── (TNU4: the door is close in the world now; the look only a small aid)
     function trayPt(A, t) { const L = leftBtn(A); return { x: L.x - 40 + TRAY.indexOf(t) * 52, y: L.y + 10 }; }
     function drawTray(A) { for (const t of TRAY) { const p = trayPt(A, t); A.disc(p.x, p.y, 24, 'rgba(30,20,10,.6)', 'rgba(255,235,190,.7)', 2); A.disc(p.x, p.y, t * 1.3, '#8A5A2E', '#3A2410', 2); } }
-    function onEvent(e, A) {
+    // ── bodkim ── (25.12: what went wrong was written over within the same frame by the step's standing line, and the testers never read why)
+    const tip9 = { t: 0, s: '', p: null };
+    function onEvent(e, A) { const h0 = A.hint; A.hint = null; onEvent0(e, A); if (A.hint) { tip9.t = 2.8; tip9.s = A.hint; tip9.p = M.part; } else A.hint = h0; }
+    function hintOf(A) { if (tip9.t > 0 && tip9.p === M.part) { A.hint = tip9.s; return; } hintOf0(A); }
+    function onEvent0(e, A) {
       const k = e.k;
       if (k === 'tenon') { A.snd('tap'); A.buzz(10); }
       else if (k === 'seated') { A.snd('wood'); A.buzz(35); try { const p = A.at(); X.dust(p.x, p.y, p.z, 8, 2); X.hit(p, 'good', { text: '' }); X.shake(0.08, 0.15); } catch (er) { /* */ } A.hint = 'לאורך התפר, בתנועה אחת'; }
@@ -215,7 +220,7 @@ export const KANAF_ACT = {
       else if (k === 'plankCrack') { A.snd('crack'); A.hint = 'עבה מדי: הלוח נסדק. לוח חלופי נכנס; בוחרים יתד אחר'; }
       else if (k === 'nextLeaf') { A.say('הכנף הראשונה עומדת. עכשיו השנייה', 2200); }
     }
-    function hintOf(A) {
+    function hintOf0(A) {
       if (M.part === 'test') A.hint = 'לוחצים על מנוף הרגל';
       else if (M.part === 'batten' && m.lv === 1) A.hint = 'לאורך הבריח, על היתדות';
       else if (M.part === 'batten') { const p = M.peg(); if (M.cur().batten.stump) A.hint = 'שולפים את הגדם'; else if (p && p.kind === 'off') A.hint = 'סהר עץ קטן בחור, ומכים'; else if (p) A.hint = 'יתד מעט רחב מהעין'; }

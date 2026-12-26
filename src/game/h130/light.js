@@ -21,7 +21,7 @@
 import { WICK, wickFresh, wickStep, MEASURES, measure, minPours, CLIMB, climbFresh, climbStep, climbQuiet, pourFresh, pourStep, lightOf, grade, qOf, starsOf, lossPts, LOSS, LINES, QUICK } from './model.js';
 import { OR } from '../olam/tnu-or.js'; import { lyingCloth } from '../olam/tnu-props.js';
 import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
-import { matsL, ladderOf, bowlsOf, menorahMesh, oilDisc, flameMesh, clayBowl, jarMesh, measuresLayout, wicksLayout, brokenJar, boxAt, rod, GFLOOR, SL } from './light3d.js';
+import { matsL, ladderOf, ladderMesh, bowlsOf, menorahMesh, oilDisc, flameMesh, clayBowl, jarMesh, measuresLayout, wicksLayout, brokenJar, boxAt, rod, GFLOOR, SL } from './light3d.js';
 import { createVoices } from '../h129/sound129.js';
 import { card, esc } from '../h129/ui7.js';
 import { fingers, MOUSE } from '../h113/acts.js';
@@ -46,6 +46,7 @@ export const LIGHT_LINES = Object.freeze({
   oil: 'שלושים לוג בכד', over: 'יותר משלושים: השמן גלש. מתחילים שוב', thirty: 'שלושים לוג',
   climb: 'יד אחר יד, בקצב הכד', climbIll: 'העלייה בסולם ונשיאת הכד (המחשה)', spill: 'הכד נטה לצד היד: שמן נשפך', drop: 'הכד נפל ונשבר. יורדים לכד חדש',
   pour: 'הטו את הכד לאט אל הספל', pourClay: 'הטו את הכד לאט אל הקערה', outside: 'לאט! השמן נשפך החוצה', lay: 'הניחו את הפתילה', light: 'הדליקו',
+  handL: 'עכשיו יד שמאל: גררו אותה לשלב הבא', handR: 'עכשיו יד ימין: גררו אותה לשלב הבא', pourHold: 'גררו את הכד אל הקערה והחזיקו',
   place: 'מקום המנורה: המחשה', top: 'ראש הסולם!', others: 'שלושת הנערים האחרים עולים לידך',
 });
 
@@ -167,7 +168,7 @@ export const LIGHT = {
       cloth.position.x = cx;
       if (f.torn || !WS) return;
       const dd = d - f.d; f.d = d;
-      f.v += ((dt > 0 ? dd / dt : 0) - f.v) * clamp(dt * 12, 0, 1);
+      f.v += ((dt > 0 ? dd / dt : 0) - f.v) * clamp(dt * 6, 0, 1);   // (── bodkim ── a finger comes in jumps: smoother)
       if (dd <= 0) return;
       const e = wickStep(WS, dd, Math.max(f.v, 0));
       if (e.includes('tear')) { f.torn = 1; A.tears++; A.tearSince = (A.tearSince | 0) + 1; ev('tear'); V.cloak(); say('tear', 2600); if (strip) { const s = strip; strip = null; tween(0.6, (u) => { s.position.y = cy + 0.01 - 0.4 * u; s.rotation.z = u; }, () => root.remove(s)); } return; }
@@ -272,6 +273,13 @@ export const LIGHT = {
     const myK = lv === 1 ? 'practice' : (() => { const e = CAM[lv][0]; let bi = 0, bd = 1e9; LT.ladders.forEach(([x, z], i) => { const d = Math.hypot(x - e[0], z - e[2]); if (d < bd) { bd = d; bi = i; } }); return bi; })();
     const LD = ladderOf(myK);
     const topR = LD.n - HAND_UP;
+    // ── bodkim ── (26.12: from the work's own link the gallery does not stand yet, and he climbed the air to a bowl that hung by the wall:
+    // the ladder and a piece of the gallery's floor under the bowl are the act's own then)
+    if (lv === 1 && !(Mo.galOf && Mo.galOf('S'))) {
+      ladderMesh(X, LD, root); const [bx9, bz9] = LT.practice.bowl;
+      for (let i = 0; i < 6; i++) boxAt(X, MT.l30wood, bx9 - 2.5 + i, GFLOOR - 0.08, bz9 + 0.4, 0.96, 0.16, 3.4, root);
+      for (const dx of [-2.4, 2.4]) boxAt(X, MT.l30woodD, bx9 + dx, GFLOOR - 0.4, bz9 + 0.6, 0.35, 0.5, 3.6, root);
+    }
     const oil0 = lv === 1 ? 15 : 30;
     let S = null, jar = null;
     const hands = { L: { y: 0, p: 0 }, R: { y: 0, p: 0 } };   // (p: a lifted hand's way up to its next rung, 0 … 1)
@@ -287,6 +295,8 @@ export const LIGHT = {
       const sc = a.s, sh = feetY + 2.5 * sc;
       const pit = (y) => { const fz = 0.42, dy = y - sh; return clamp(Math.atan2(fz, -dy), 0.2, 3.05); };
       a.armT = [pit(yL), 0.06, pit(yR), 0.06]; a.arm = a.armT.slice();
+      // ── bodkim ── (his arms hung at his sides while he climbed: each hand is closed on its own rung)
+      { const g = a.g9 || (a.g9 = { R: new T.Vector3(), L: new T.Vector3() }), l = handPt('L', L, yL), r = handPt('R', L, yR); g.L.set(l[0], l[1], l[2]); g.R.set(r[0], r[1], r[2]); if (!a.dmutReach) a.dmutReach = () => a.g9; }
       if (jr) {
         const ax = new T.Vector3(L.face[0], 0, L.face[1]);
         jr.position.set(a.x + L.out[0] * 0.32, sh + 0.05, a.z + L.out[1] * 0.32);
@@ -335,7 +345,7 @@ export const LIGHT = {
     function camOf(feetY) {
       // (higher and farther than his head, looking down a little: his feet in the frame, the rungs to come above him)
       const c = LD.at(feetY), R = [-LD.left[0], -LD.left[1]], up = lv === 1 ? 4.6 : lv === 2 ? 5.4 : 6.6, D = lv === 1 ? 7.4 : lv === 2 ? 8.6 : 11.5;   // (light3 farther: the boys on the side ladders whole at u 0 and the touch's lift)
-      const side = lv === 3 ? 0.6 : 2.2;   // (light3: nearly square behind him, so the two boys on the side ladders stay whole in the frame)
+      const side = lv === 3 ? 0.6 : lv === 1 ? -1.6 : 2.2;   // (light3: nearly square behind him, so the two boys on the side ladders stay whole in the frame)
       return { p: [c[0] + LD.out[0] * D + R[0] * side, feetY + up, c[2] + LD.out[1] * D + R[1] * side], t: [c[0] + R[0] * 0.7 + LD.out[0] * 0.3, feetY + 1.9, c[2] + R[1] * 0.7 + LD.out[1] * 0.3] };
     }
     const follow = (d) => { const q = camOf(LD.y(S ? S.rung : 0)); X.track(q.p, q.t, 2.2, d || 0.9); };
@@ -431,13 +441,16 @@ export const LIGHT = {
      *  right, as far as the lens needs for his feet to the jar's mouth with a margin; from higher at the gallery (its rail before the bowl) */
     function bowlShot(d) {
       const R = [-LD.left[0], -LD.left[1]], feetY = LD.y(S ? S.rung : topR), c0 = LD.at(feetY), bx = c0[0] + LD.out[0] * 0.5, bz = c0[2] + LD.out[1] * 0.5, jh = jarHold();
-      const top = jh[1] + 1.1, bot = feetY - 0.3, c = [(bx + bowlTop[0]) / 2, (top + bot) / 2, (bz + bowlTop[2]) / 2];
+      const top = jh[1] + 1.1, bot = feetY - 0.3, c = [(bx + bowlTop[0]) / 2, (top + bot) / 2 + (lv === 1 ? 0.9 : 0.6), (bz + bowlTop[2]) / 2];
       const fov = (X.camera && X.camera.fov) || 46, D = ((top - bot) * 0.5 * 1.5) / Math.tan((fov * Math.PI) / 360), az = lv === 1 ? 1.1 : 0.5, el = lv === 1 ? 0.5 : 0.22;   // (light1: more from his right side — the gallery's bowl lies beyond him, and from behind he stood before it)
       const v = [LD.out[0] * Math.cos(az) + R[0] * Math.sin(az), LD.out[1] * Math.cos(az) + R[1] * Math.sin(az)];
       shot([c[0] + v[0] * D * Math.cos(el), c[1] + D * Math.sin(el), c[2] + v[1] * D * Math.cos(el)], c, d);
     }
     /** his pose at the top: feet on his rung, both hands up to the height he holds (the jar's, then the bowl's rim) */
-    function topPose() { if (boy && S) poseClimber(boy, LD, LD.y(S.rung), A.reach, A.reach, 0, null); }
+    function topPose() {
+      if (!boy || !S) return; poseClimber(boy, LD, LD.y(S.rung), A.reach, A.reach, 0, null);
+      if (A.phase === 'pour' && jar && jar.visible && boy.g9) for (const [k, s] of [['L', 1], ['R', -1]]) boy.g9[k].set(jar.position.x + LD.left[0] * 0.3 * s + LD.out[0] * 0.12, jar.position.y + 0.35, jar.position.z + LD.left[1] * 0.3 * s + LD.out[1] * 0.12);   // ── bodkim ── (the jar in his two hands)
+    }
     /** the jar's tilt (0 … 1) as it turns its mouth toward the bowl */
     function jarTilt(k) {
       const h = jarHold(), ax = new T.Vector3(LD.left[0], 0, LD.left[1]);
@@ -446,7 +459,8 @@ export const LIGHT = {
     const tiltDir = () => { const a = scr(jarHold()), b = scr(bowlTop), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / d, (b[1] - a[1]) / d, d]; };
     function pourFrame(dt) {
       const f = Object.values(A.fing).includes('jar');
-      A.tilt += ((f ? A.tiltT : 0) - A.tilt) * clamp(dt * 10, 0, 1);
+      if (f) A.keep9 = 0; else if (A.keep9 > 0) { A.keep9 -= dt; A.tiltT = Math.min(A.tiltT, 0.8); }
+      A.tilt += ((f || A.keep9 > 0 ? A.tiltT : 0) - A.tilt) * clamp(dt * 10, 0, 1);
       const r = pourStep(P, A.tilt, dt);
       jarTilt(A.tilt); jar.userData.fill(P.oil / 30); A.reach = jar.position.y - 0.1; topPose();
       bowlOil.userData.set(P.bowl / Math.max(1, oil0));
@@ -511,6 +525,21 @@ export const LIGHT = {
       X.end({ stars: starsOf(q), q, pts, perfect: pts >= 40, flags: { spilled, out, 'light.jar': A.drops, tears: A.tears, over: A.over, mehudar: A.mehudar ? 1 : 0, perfectRungs: A.perfect }, at: { x: bowlTop[0], y: bowlTop[1] + 0.6, z: bowlTop[2] } });
     }
 
+    // ── bodkim ── (the hand was shown once: a child who missed it stood before a silent screen. Nothing moved for 3.5 s: the hand again, from
+    // where the finger takes hold toward where it goes, and the step's line with it)
+    let idle9 = 0;
+    const nextHand = () => (S.up || (S.L <= S.R ? 'L' : 'R'));
+    const toward = (a, b, s = 1) => { const p = scr(a), q = scr(b), dx = (q[0] - p[0]) * s, dy = (q[1] - p[1]) * s, L = Math.hypot(dx, dy) || 1, k = Math.min(1, 110 / L); X.hand({ x: a[0], y: a[1], z: a[2] }, dx * k, dy * k); };
+    function idleHint(dt) {
+      if (Object.keys(A.fing).length) { idle9 = 0; return; }
+      idle9 += dt; if (idle9 < 3.5) return; idle9 = 0;
+      if (A.phase === 'wick') { const P9 = pxA(), e = edgePt(0.5); X.hand({ x: e[0], y: e[1], z: e[2] }, P9.ux * 90, P9.uy * 90); say(MOUSE ? 'wickMouse' : 'wick', 3200); }
+      else if (A.phase === 'climb' && S) { const h = nextHand(); toward(hpt(h), handPt(h, LD, handBase(h) + 1), 1.3); say(h === 'L' ? 'handL' : 'handR', 3200); }
+      else if (A.phase === 'pour') { toward(jarHold(), bowlTop); say('pourHold', 3200); }
+      else if (A.phase === 'lay' && wickM) toward(wickM.position.toArray(), bowlTop);
+      else if (A.phase === 'light' && taper) toward(taper.position.toArray(), wickTip());
+    }
+
     /* ═══ the fingers ═══ */
     const handNear = (f, h) => S && !(S.up && S.up !== h) && near(f, hpt(h), gripPx());
     /** ── build 130 review ── the mouse's one button on the ladder: a press on (or beside) his left hand, or on the ladder's left side, is
@@ -522,15 +551,17 @@ export const LIGHT = {
       if (S.up) return S.up;
       return Math.hypot(f.x - a[0], f.y - a[1]) <= Math.hypot(f.x - b[0], f.y - b[1]) ? 'L' : 'R';
     }
+    // (the garment is held from anywhere on its own side of the edge, not only from one spot)
+    const heldSide = (f) => { const e = scr(edgePt(0.5)), P9 = pxA(); return (f.x - e[0]) * P9.ux + (f.y - e[1]) * P9.uy < -gripPx(); };
     const FG = fingers(X, {
       down(f) {
         const btn = f.type === 'mouse' ? A.btn : -1;
         if (A.phase === 'wick') {
-          if (!MOUSE && near(f, holdPt(), gripPx() * 1.3) && !Object.values(A.fing).includes('cloth')) { A.fing[f.id] = 'cloth'; f.k = 'cloth'; X.hand(null); return; }
+          if (!MOUSE && (near(f, holdPt(), gripPx() * 1.3) || heldSide(f)) && !Object.values(A.fing).includes('cloth')) { A.fing[f.id] = 'cloth'; f.k = 'cloth'; X.hand(null); return; }
           // the edge: where the thumb takes it is the strip's width
           const a = scr(edgePt(0)), b = scr(edgePt(1)), vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;
           const u = ((f.x - a[0]) * vx + (f.y - a[1]) * vy) / L2, dx = f.x - (a[0] + u * vx), dy = f.y - (a[1] + u * vy);
-          if (u > -0.6 && u < 1.6 && Math.hypot(dx, dy) < gripPx()) {
+          if ((u > -0.6 && u < 1.6 && Math.hypot(dx, dy) < gripPx()) || near(f, edgePt(0.5), gripPx() * 1.25)) {
             A.fing[f.id] = 'strip'; f.k = 'strip'; f.w = widthAt(u); f.d = 0; f.v = 0; X.hand(null);
             WS = wickFresh(f.w); WS.tears = A.tearSince | 0; stripAt(0, f.w); ev('take:' + f.w);
           }
@@ -540,15 +571,15 @@ export const LIGHT = {
         if (A.phase === 'climb' && S) {
           let h = null;
           if (MOUSE) { if (btn !== 0) return; h = mouseHand(f); }   // (one button: the side of the ladder he presses on is the hand)
-          else { const dL = handNear(f, 'L') ? Math.hypot(f.x - scr(hpt('L'))[0], f.y - scr(hpt('L'))[1]) : 1e9, dR = handNear(f, 'R') ? Math.hypot(f.x - scr(hpt('R'))[0], f.y - scr(hpt('R'))[1]) : 1e9; if (dL < 1e9 || dR < 1e9) h = dL <= dR ? 'L' : 'R'; }
+          else { const dL = handNear(f, 'L') ? Math.hypot(f.x - scr(hpt('L'))[0], f.y - scr(hpt('L'))[1]) : 1e9, dR = handNear(f, 'R') ? Math.hypot(f.x - scr(hpt('R'))[0], f.y - scr(hpt('R'))[1]) : 1e9; if (dL < 1e9 || dR < 1e9) h = dL <= dR ? 'L' : 'R'; else h = mouseHand(f); }
           if (!h || Object.values(A.fing).includes(h)) return;
-          A.fing[f.id] = h; f.k = h; f.p0 = S.up === h ? hands[h].p : 0; X.hand(null);
+          A.fing[f.id] = h; f.k = h; f.at9 = A.t; f.p0 = S.up === h ? hands[h].p : 0; X.hand(null);
           if (S.up !== h) { climbEvents(climbStep(S, { h, a: 'lift' }, 0)); hands[h].p = 0; A.steps++; ev('lift:' + h); }
           return;
         }
-        if (A.phase === 'pour' && near(f, jarHold(), gripPx() * 1.2)) { A.fing[f.id] = 'jar'; f.k = 'jar'; X.hand(null); return; }
-        if (A.phase === 'lay' && near(f, wickM.position.toArray(), gripPx())) { A.fing[f.id] = 'wick'; f.k = 'wick'; X.hand(null); return; }
-        if (A.phase === 'light' && taper && near(f, taper.position.toArray(), gripPx())) { A.fing[f.id] = 'taper'; f.k = 'taper'; X.hand(null); }
+        if (A.phase === 'pour' && (near(f, jarHold(), gripPx() * 1.6) || near(f, bowlTop, gripPx()))) { A.fing[f.id] = 'jar'; f.k = 'jar'; X.hand(null); return; }
+        if (A.phase === 'lay' && near(f, wickM.position.toArray(), gripPx() * 1.5)) { A.fing[f.id] = 'wick'; f.k = 'wick'; X.hand(null); return; }
+        if (A.phase === 'light' && taper && near(f, taper.position.toArray(), gripPx() * 1.5)) { A.fing[f.id] = 'taper'; f.k = 'taper'; X.hand(null); }
       },
       move(f) {
         if (f.k === 'strip') { f.mv = 1; return; }   // (the pull is read in update(): its speed in the act's own time)
@@ -558,15 +589,18 @@ export const LIGHT = {
           const ux = (b[0] - a[0]) / px, uy = (b[1] - a[1]) / px; hands[h].p = clamp(f.p0 + ((f.x - f.x0) * ux + (f.y - f.y0) * uy) / px, 0, 1.15); return;
         }
         if (f.k === 'jar') { const [ux, uy, d] = tiltDir(); A.tiltT = clamp(((f.x - f.x0) * ux + (f.y - f.y0) * uy) / Math.max(90, Math.min(d * 1.4, 0.32 * innerHeight)), 0, 1); return; }
-        if (f.k === 'wick' || f.k === 'taper') { const o = f.k === 'wick' ? wickM : taper, home = f.k === 'wick' ? wickHome() : taperHome(); const pl = onPlane(f, home[1]); if (pl) { const dx = pl[0] - home[0], dz = pl[2] - home[2], L = Math.hypot(dx, dz), k = L > 2.5 ? 2.5 / L : 1; o.position.set(home[0] + dx * k, home[1], home[2] + dz * k); } if (f.k === 'taper' && A.phase === 'light') { const a = taper.position, b = wickTip(); if (Math.hypot(a.x - b[0], a.z - b[2]) < 0.3) lit(); } }
+        if (f.k === 'wick' || f.k === 'taper') { const o = f.k === 'wick' ? wickM : taper, home = f.k === 'wick' ? wickHome() : taperHome(); const pl = onPlane(f, home[1]); if (pl) { const dx = pl[0] - home[0], dz = pl[2] - home[2], L = Math.hypot(dx, dz), k = L > 2.5 ? 2.5 / L : 1; o.position.set(home[0] + dx * k, home[1], home[2] + dz * k); } if (f.k === 'taper' && A.phase === 'light') { const a = taper.position, b = wickTip(); if (Math.hypot(a.x - b[0], a.z - b[2]) < 0.45 || near(f, b, 30)) lit(); } }
       },
       up(f) {
         const k = f.k; delete A.fing[f.id];
         if (k === 'strip') { if (!f.done) { cloth.position.x = cx; if (!f.torn && WS && WS.len > 0) { if (strip) strip.visible = false; } WS = null; } return; }
         if (k === 'cup') { f.cup.drag = 0; cupDrop(f.cup, f); return; }
-        if (k === 'L' || k === 'R') { if (A.phase === 'climb' && S && S.up === k && hands[k].p >= 0.55) { hands[k].p = 0; climbEvents(climbStep(S, { h: k, a: 'place' }, 0)); ev('place:' + k); } return; }
-        if (k === 'jar') { A.tiltT = 0; return; }
-        if (k === 'wick' && A.phase === 'lay') { const a = wickM.position; if (Math.hypot(a.x - bowlTop[0], a.z - bowlTop[2]) < 0.45) laid(); else wickM.position.set(...wickHome()); return; }
+        if (k === 'L' || k === 'R') { if (A.phase === 'climb' && S && S.up === k && hands[k].p < 0.55 && A.t - f.at9 < 0.4 && Math.hypot(f.x - f.x0, f.y - f.y0) < 14) {   // ── bodkim ── (a tap takes the hand up by itself, slower than a drawn hand)
+            const S9 = S; tween(0.35, (u) => { if (S === S9 && S.up === k) hands[k].p = Math.max(hands[k].p, sm(u)); }, () => { if (S === S9 && A.phase === 'climb' && S.up === k && !Object.values(A.fing).includes(k)) { hands[k].p = 0; climbEvents(climbStep(S, { h: k, a: 'place' }, 0)); ev('place:' + k); } }); return;
+          }
+          if (A.phase === 'climb' && S && S.up === k && hands[k].p >= 0.55) { hands[k].p = 0; climbEvents(climbStep(S, { h: k, a: 'place' }, 0)); ev('place:' + k); } return; }
+        if (k === 'jar') { A.keep9 = A.tiltT > 0.35 ? 1.2 : 0; return; }   // ── bodkim ── (short pulls poured nothing: the jar comes back up slowly)
+        if (k === 'wick' && A.phase === 'lay') { const a = wickM.position; if (Math.hypot(a.x - bowlTop[0], a.z - bowlTop[2]) < 0.8 || near(f, bowlTop, gripPx())) laid(); else wickM.position.set(...wickHome()); return; }
         if (k === 'taper' && taper) taper.position.set(...taperHome());
       },
     });
@@ -609,6 +643,7 @@ export const LIGHT = {
           if (A.phase === 'climb' && S) climbFrame(dt);
           if (A.phase === 'pour' && P) pourFrame(dt);
           if (others.length) othersFrame(dt);
+          idleHint(dt);
           if (flame) flame.userData.tick(A.t); if (taper) taper.userData.fl.userData.tick(A.t);
           for (const B of others) if (B.flame) B.flame.userData.tick(A.t);
         } catch (e) { if (!A.errT || A.t - A.errT > 5) { A.errT = A.t; console.error('[h130] light', e && e.message, e && e.stack && e.stack.split('\n')[1]); } }
@@ -620,12 +655,12 @@ export const LIGHT = {
       wants(p) {
         if (!p) return true;
         const f = { x: p.x, y: p.y };
-        if (A.phase === 'wick') { const a = scr(edgePt(0)), b = scr(edgePt(1)); return Math.hypot(f.x - (a[0] + b[0]) / 2, f.y - (a[1] + b[1]) / 2) < gripPx() * 1.4 || near(f, holdPt(), gripPx() * 1.3); }
+        if (A.phase === 'wick') { const a = scr(edgePt(0)), b = scr(edgePt(1)); return Math.hypot(f.x - (a[0] + b[0]) / 2, f.y - (a[1] + b[1]) / 2) < gripPx() * 1.4 || near(f, holdPt(), gripPx() * 1.3) || heldSide(f); }
         if (A.phase === 'oil') return !!cupUnder(f);
-        if (A.phase === 'climb' && S) return (MOUSE ? !!mouseHand(f) : handNear(f, 'L') || handNear(f, 'R')) || !climbQuiet(S);
-        if (A.phase === 'pour') return near(f, jarHold(), gripPx() * 1.2);
-        if (A.phase === 'lay') return !!wickM && near(f, wickM.position.toArray(), gripPx());
-        if (A.phase === 'light') return !!taper && near(f, taper.position.toArray(), gripPx());
+        if (A.phase === 'climb' && S) return (MOUSE ? !!mouseHand(f) : handNear(f, 'L') || handNear(f, 'R') || !!mouseHand(f)) || !climbQuiet(S);
+        if (A.phase === 'pour') return near(f, jarHold(), gripPx() * 1.6) || near(f, bowlTop, gripPx());
+        if (A.phase === 'lay') return !!wickM && near(f, wickM.position.toArray(), gripPx() * 1.5);
+        if (A.phase === 'light') return !!taper && near(f, taper.position.toArray(), gripPx() * 1.5);
         return false;
       },
       // (build 130 review: the right mouse button is no hand any more — it stays the look's; one button climbs, see mouseHand)

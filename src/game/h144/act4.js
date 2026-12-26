@@ -90,6 +90,8 @@ export const S = (A, p) => A.scr(p.x, p.y, p.z);
 /** a press button in a corner (the right hand's action): its centre */
 export const rightBtn = (A, dy = 0) => ({ x: A.W - 24 - 64, y: A.H - 24 - 64 - dy });
 export const leftBtn = (A, dy = 0, dx = 0) => ({ x: 24 + 64 + dx, y: A.H - 24 - 64 - dy });
+/** ── bodkim ── a touch target never lies outside the picture nor under the bars: pushed in, it is drawn and touched at the same place */
+export const onGlass = (A, p, top = 178) => ({ ...p, x: Math.max(44, Math.min(A.W - 44, p.x)), y: Math.max(Math.min(top, A.H - 90), Math.min(A.H - 44, p.y)) });
 export const near = (f, p, r = DP.target / 2 + 8) => !!p && Math.hypot(f.x - p.x, f.y - p.y) <= r;
 export { LEAF_W as LW, POST_R as PR };
 void sleep;

@@ -15,7 +15,7 @@ import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { socketStone } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { makeTliya, TL } from './m-tliya.js';
 import { SW, mag } from './m-swing.js';
-import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, loupe, loupeAt, rightBtn, leftBtn, near, S, DP, FLOOR, LEAF_H, LEAF_W, frameOf, pivotOf, mats } from './act4.js';
+import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, loupe, loupeAt, rightBtn, leftBtn, near, onGlass, S, DP, FLOOR, LEAF_H, LEAF_W, frameOf, pivotOf, mats } from './act4.js';
 const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
 const WEDGE_DEG = [0, 120, 240];
@@ -121,7 +121,7 @@ export const TLIYA_ACT = {
       },
       up(f, A) {
         if (f.role === 'lift') { if (M.part === 'lift') { M.liftLet(); A.hint = 'מושכים עד שנתפס'; } }
-        else if (f.role === 'hold') M.release();
+        else if (f.role === 'hold') { const S0 = M.sw(), dp = Math.min(DP.slider, Math.max(0, way(f))); M.release(); if (dp > 24 && S0 && S0.stands() && S0.th > 0.12 && f.data.th0 > 0.05) { M.push(dp); A.snd('swoosh'); } }   // ── bodkim ── (pulled back by its edge and let go: the leaf itself goes; the push had a place of its own on bare glass)
         else if (f.role === 'push') { const dp = Math.min(DP.slider, Math.max(0, way(f))); if (dp > 6) { M.push(dp); A.snd('swoosh'); } }
         else if (f.role === 'hammer') {
           const dp = Math.min(96, Math.max(0, f.y - f.y0)); if (dp < 12) return;
@@ -132,7 +132,7 @@ export const TLIYA_ACT = {
       frame(dt, A) {
         if (!M) return;
         M.step(dt);
-        for (const e of A.drain(M)) onEvent(e, A);
+        if (tip9.t > 0) tip9.t -= dt; for (const e of A.drain(M)) onEvent(e, A);
         // the leaves: hung ones stand on their stones and turn by the model; the one in work hangs by the lever
         for (let i = 0; i < 2; i++) {
           const L = Q.leaves[i], Lf = M.leaves[i];
@@ -200,13 +200,17 @@ export const TLIYA_ACT = {
     function claimSwing(f, A) {
       const P = lp(A), R = rightBtn(A);
       if (M.part === 'wtune' && near(f, wickPt(A), 44) && !A.has('hammer')) { M.wTuned(); A.snd('wood'); return 'tap'; }
-      for (let w = 0; w < 3; w++) if (near(f, wedgePt(A, w), 26)) { wSel = w; A.snd('tap'); return 'tap'; }
+      for (let w = 0; w < 3; w++) if (near(f, wedgePt(A, w), 28)) { wSel = w; if (M.part === 'wtest') { A.snd('tap'); return 'tap'; } M.wedge(w, 54); A.snd('wedge'); A.buzz(18); return 'tap'; }   // ── bodkim ── (a touch on a wedge is a blow on it: choosing it and then pulling a hammer elsewhere was never found)
       if (near(f, edgeScr(A, M.leaf), 70)) { const S0 = M.sw(); f.data = { th0: S0 ? S0.th : 0 }; M.hold(f.data.th0); return 'hold'; }
       if (Math.hypot(f.x - P.x, f.y - P.y) < P.R + 40 && M.part !== 'wtest') return 'hammer';
       if (isLeft(f, A)) return null;
       return M.part === 'wtune' ? 'hammer' : 'push';
     }
-    function onEvent(e, A) {
+    // ── bodkim ── (25.12: what went wrong was written over within the same frame by the step's standing line, and the testers never read why)
+    const tip9 = { t: 0, s: '', p: null };
+    function onEvent(e, A) { const h0 = A.hint; A.hint = null; onEvent0(e, A); if (A.hint) { tip9.t = 2.8; tip9.s = A.hint; tip9.p = M.part; } else A.hint = h0; }
+    function hintOf(A) { if (tip9.t > 0 && tip9.p === M.part) { A.hint = tip9.s; return; } hintOf0(A); }
+    function onEvent0(e, A) {
       const k = e.k;
       if (k === 'check') A.snd('scrape');
       else if (k === 'pit') { A.hint = 'זה לא היה שחור: נשארה גומה באבן'; }
@@ -223,7 +227,7 @@ export const TLIYA_ACT = {
       else if (k === 'band') A.say('שתי הכנפיים סגורות: הביטו בפס האור שביניהן', 2600);
       else if (k === 'settled') A.say('החבק שקע מעט: טריז אחד, ודחיפה', 2400);
     }
-    function hintOf(A) {
+    function hintOf0(A) {
       const f0 = LF(), p = M.part;
       if (p === 'soot') A.hint = f0.black ? (f0.black.every(Boolean) ? 'לוחצים על השפה, צד וצד' : 'משפשפים את השחור') : 'נוגעים בציר: בדיקה';
       else if (p === 'stone') A.hint = 'הצל באמצע הגומה, ואז הטריז';
@@ -233,7 +237,7 @@ export const TLIYA_ACT = {
       else if (p === 'lower') A.hint = 'מעלים לאט, הכנף יורדת';
       else if (p === 'collar') A.hint = f0.collar ? 'נוגעים בתפס המסגרת' : 'חצי חבק, ונגיעה סוגרת';
       else if (p === 'swing' && M.sw() && M.sw().th < 0.05) A.hint = 'פותחים אותה בשפתה';
-      else if (p === 'swing') { const S0 = M.sw(); A.hint = S0 && S0.stands() ? 'מושכים לאחור ומשחררים' : 'הכנף נסחפת: טריז נגדה'; }
+      else if (p === 'swing') { const S0 = M.sw(); A.hint = S0 && S0.stands() ? 'מושכים את שפת הכנף אחורה ועוזבים' : 'הכנף נסחפת: מקישים על הטריז המסומן'; }
       else if (p === 'band') A.hint = 'טריזים עד שהפס ישר';
       else if (p === 'wicket') { const W = M.wicket; A.hint = !W.stood ? 'נוגעים בחור שבכנף' : !W.up ? 'מרימים על הפינים' : 'הפין שבצד הרחב'; }
       else if (p === 'wtune') A.hint = 'טריז, ואז נוגעים בפשפש';
@@ -287,6 +291,7 @@ export const TLIYA_ACT = {
         for (let w = 0; w < 3; w++) { const a = (WEDGE_DEG[w] * Math.PI) / 180; g.save(); g.translate(Math.cos(a) * P.R * 0.62 * (M.leaf ? -1 : 1), -Math.sin(a) * P.R * 0.62); g.rotate(-a); g.fillStyle = w === wSel ? '#E8B060' : '#8A5A2E'; g.fillRect(-10, -8, 20, 16); g.restore(); }
       });
       const e = edgeScr(A, M.leaf); A.disc(e.x, e.y, 22 + 2 * Math.sin(A.t * 4), null, 'rgba(255,235,190,.7)', 2);
+      if (M.part !== 'wtest' && !S0.stands()) { let b9 = 0, m9 = 1e9; for (let w = 0; w < 3; w++) { const a9 = ((SW.WEDGES[w] + 180) * Math.PI) / 180, m1 = Math.hypot(S0.L[0] + Math.cos(a9) * 2, S0.L[1] + Math.sin(a9) * 2); if (m1 < m9) { m9 = m1; b9 = w; } } const p9 = wedgePt(A, b9); A.disc(p9.x, p9.y, 19 + 3 * Math.sin(A.t * 6), null, '#FFD24A', 3); A.hand(p9.x, p9.y); } else if (!A.has('hold') && !A.has('push') && M.part !== 'wtune') { const k9 = (A.t * 0.7) % 1; A.text('⬇', e.x, e.y + 40, { px: 26, stroke: false }); A.hand(e.x, e.y + 60 * k9); }   // ── bodkim ──
       const h = A.has('push'); if (h) { A.seg({ x: h.x0, y: h.y0 }, h, 'rgba(255,235,190,.8)', 5); A.disc(h.x0, h.y0, 10, '#FFD24A'); }
       const hm = A.has('hammer'); if (hm) A.text('🔨', hm.x, hm.y - DP.lift * 0.5, { px: 34, stroke: false });
       if (M.part === 'wtune') { const w = wickPt(A); A.disc(w.x, w.y, 24 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('✓', w.x, w.y - 34, { px: 18 }); }

@@ -10,6 +10,7 @@
  * Not here (wave 3): the orders scroll, suppliers, wax-sealed contracts, the shipments map and the supply clocks. */
 import { FOREMAN } from '../world/ktovot.js';   // ── tzevet-5 ──
 import { createWave2, TASKS, WORKER_DINARS, SHIFT_MIN, SHIFT_MAX, quarryYield, NEED, STORE_CAP, LATER_STARS } from './model.js';
+import { n150css } from '../nihul150/flags3d.js';   // ── bodkim ──
 import { createNihul } from '../nihul150/model.js';
 import { createGang, createBeat } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
@@ -358,7 +359,7 @@ function start(g) {
     closeCard();
     const sh = W.n.shift, later = W.n.later.reduce((a, x) => a + x.n, 0), p = (() => { try { return B.model.purse(); } catch (e) { return { dinars: 0 }; } })();
     const way = (sh ? (TASKS[sh.task].mat === 'even' ? sh.units : 0) : 0) + later;
-    gateEl = document.createElement('div'); gateEl.className = 'n150-why';
+    n150css(); gateEl = document.createElement('div'); gateEl.className = 'n150-why';
     gateEl.innerHTML = `<div><h3>🪨 חסרה אבן במחסן ההר</h3>
       <ul><li class="no first"><b>✗</b>${esc(TITLE[d.pack + ':' + d.k] || 'העבודה')} צריכה ${d.need} ${d.need > 1 ? 'אבנים' : 'אבן'} · במחסן: ${d.have}<small>כל אבן שמונחת כאן נחצבה ונישאה. משהו צריך להביא אותה.</small></li>
       ${way ? `<li class="info"><b>⏳</b>בדרך: ${way} אבנים <small>מגיעות כשתסיים את העבודה הבאה</small></li>` : ''}</ul>

@@ -17,6 +17,8 @@ export const VERB = Object.freeze({ bkia: 'צא לבקוע אבן', hovala: 'צ�
 export const SHORT = Object.freeze({ bkia: 'בקע אבן', hovala: 'הבא אבן', choma: 'בנה נדבך', miluy: 'מלא' });
 const POLE = 11, CW = 5.2, CH = 3.2, SEG = [10, 5];
 
+/* (the later waves' cards wear these clothes too, and they may come up before any flag was opened: a card without them lay bare under the picture) */
+export function n150css() { if (typeof document === 'undefined' || document.getElementById('n150-css')) return; const s = document.createElement('style'); s.id = 'n150-css'; s.textContent = CSS; document.head.appendChild(s); }
 const CSS = `
 .n150-chips{position:fixed;inset:0;pointer-events:none;z-index:40;direction:rtl;font-family:Heebo,system-ui,sans-serif}
 .n150-chip{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);display:flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:14px;
@@ -63,7 +65,7 @@ export function createFlags(o = {}) {
   let lead = null, G = null, built = null, layer = null, why = null, raf = 0, t = 0, list = [], lastKey = '', mats = null;
   const objs = new Map();   // id → { g, cloth, base, seal, ring, tex, state }
 
-  function css() { if (document.getElementById('n150-css')) return; const s = document.createElement('style'); s.id = 'n150-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const css = n150css;
   function M(T) {
     if (mats) return mats;
     const std = (c, x = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.8, ...x });

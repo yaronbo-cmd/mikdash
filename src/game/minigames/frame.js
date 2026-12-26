@@ -148,7 +148,7 @@ export function runFrame(game0, ctx = {}) {
       wrap.className = 'fx-mg'; wrap.dataset.kind = game.kind;
       wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', game.n);
       const btns = (game.buttons || []).map((b) => `<button type="button" class="${b.cls || 'fx-ok'}${b.hold ? ' fx-hold' : ''}" data-b="${esc(b.id)}">${esc(b.label)}</button>`).join('');
-      wrap.innerHTML = `<div class="fx-mg-sheet"><div class="fx-mg-top"><span class="fx-mg-k">${esc(ctx.kicker || game.kicker || '')}</span><b>${esc(game.n)}</b><span class="fx-mg-lv" title="הרמה עולה כשאתה מדייק">רמה ${clamp(ctx.level | 0, 0, 4) + 1}</span><span class="fx-mg-draft">טיוטה</span></div>
+      wrap.innerHTML = `<div class="fx-mg-sheet"><div class="fx-mg-top"><span class="fx-mg-k">${esc(ctx.kicker || game.kicker || '')}</span><b>${esc(game.n)}</b><span class="fx-mg-lv" title="הרמה עולה כשאתה מדייק">רמה ${clamp(ctx.level | 0, 0, 4) + 1}</span></div>
         <p class="fx-mg-hint" aria-live="polite">${esc(ctx.hint || game.hint || '')}</p><div class="fx-mg-stage"><canvas tabindex="0" aria-label="${esc(game.n + ': ' + (ctx.hint || game.hint || ''))}"></canvas><div class="fx-mg-how" hidden><span>הקש כדי להתחיל</span></div></div>
         <div class="fx-mg-ctl">${btns}<button type="button" class="fx-skip" hidden>אפשר לדלג</button></div>
         <div class="fx-mg-res"><div class="fx-mg-stars"></div><div class="fx-mg-tier"></div><div class="fx-mg-acc"></div><div class="fx-mg-pbw"></div><p class="fx-mg-fact"></p>

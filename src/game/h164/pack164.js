@@ -377,9 +377,9 @@ function chaiLines(M) {
   const tamid = n('olah') + n('haalaa') + n('evarim'), menorah = n('nerot') + n('menorah'), shoeva = n('shoeva'), ket = n('haktara');
   const fest = YOMI8.filter((k) => n(k) > 0).map((k) => TITLES[k].split(':')[0]);
   return [
-    ['השערים שבנית', `${Math.max(1, st.shifts | 0)} משמרות שעברו בהם`],
+    ['השערים שבנית', (st.shifts | 0) > 1 ? `${st.shifts} משמרות שעברו בהם` : 'המשמרת שעברה בהם'],
     ['המזבח שבנית', tamid ? `${tamid} פעמים שהעלית עליו` : 'האש שבערה עליו בכל בוקר'],
-    ['ההיכל שבנית', ket ? `${ket} פעמים שהקטרת בו` : `${menorah || 1} נרות שהטבת בו`],
+    ['ההיכל שבנית', ket ? `${ket} פעמים שהקטרת בו` : menorah > 1 ? `${menorah} פעמים שהיטבת בו את הנרות` : 'הנרות שהיטבת בו'],
     ['עזרת הנשים שבנית', shoeva ? 'האור של בית השואבה' : 'העם שעלה לרגל'],
     ['המקדש שבנית', fest.length ? `השנה שעשית בו: ${fest.slice(0, 3).join(', ')}` : 'השנה כולה'],
   ];

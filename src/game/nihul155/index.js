@@ -16,6 +16,7 @@ import { MERCHANT } from '../world/ktovot.js';   // ── tzevet-5 ──
 import { createWave3, SUPPLIERS, PLACES, ROUTE, routeAt, NEED_E, TITLE_E, CEDAR_CAP, MAX_CLOCKS, raftYield, offerOf, SELL_STONE, FORECAST, LEGS, legOf, JAFFA_F } from './model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
+import { n150css } from '../nihul150/flags3d.js';   // ── bodkim ──
 import { BASE } from '../base141/api.js';
 import { goods } from '../olam/tnu-teva.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';   // ── nihul-olam ──
@@ -366,7 +367,7 @@ function start(g) {
     if (rafting || gateEl || performance.now() - gateT < 4000) return; gateT = performance.now();
     const t = W3.status(); if (t.free >= (d.need | 0)) return;
     const title = TITLE_E[d.key + ':' + d.k] || 'העבודה';
-    gateEl = document.createElement('div'); gateEl.className = 'n150-why n155-gate';
+    n150css(); gateEl = document.createElement('div'); gateEl.className = 'n150-why n155-gate';
     gateEl.innerHTML = `<div><h3>🌲 חסר ארז במחסן ההר</h3>
       <ul><li class="no first"><b>✗</b>${esc(title)} צריכה ${d.need} קורות ארז · במחסן: ${d.have}<small>הקורות באות מן הלבנון, ומשהו צריך להביא אותן.</small></li>
       ${t.way ? `<li class="info"><b>⏳</b>בדרך: ${t.way} קורות <small>${t.ships[0] ? (t.ships[0].resting ? 'עוגנת בשבת' : `הראשונה בעוד ${mmss(t.ships[0].left)}`) : ''}</small></li>` : ''}

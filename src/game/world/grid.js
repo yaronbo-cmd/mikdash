@@ -2760,7 +2760,7 @@ function sB8() {
     // hakhel: the wooden bima in the middle of the women's court (Rambam Chagiga 3:4; the Mishna: "בעזרה")
     hakhel: { bima: { x: 62, z: 0 }, cam: { eye: [86, 30, 26], aim: [62, 10, 0] } },
     // the closing flight "המקדש שלך חי": over the Mount from the east, low over the House
-    chai: { path: [[600, 260, 500], [200, 120, 160], [-20, 70, 60], [-140, 90, -40]], aim: [-60, 20, 0] },
+    chai: { path: [[600, 260, 500], [200, 120, 160], [-20, 70, 60], [70, 135, -190]], aim: [-60, 20, 0] },
   };
 }
 // ── /b164 ──

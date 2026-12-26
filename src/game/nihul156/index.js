@@ -13,6 +13,7 @@ import { createWave4, NEED_OF, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KI
 import { JAFFA_F, offerOf } from '../nihul155/model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
+import { n150css } from '../nihul150/flags3d.js';   // ── bodkim ──
 import { BASE } from '../base141/api.js';
 import { createYafo7, pin, ROPEWALK, KILN, YARDAT } from './yafo7.js';   // ── tzevet-11 ──
 const OLAM = (() => { try { return !/[?&#](nihulOlam|tnuot)=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();
@@ -288,7 +289,7 @@ function start(g) {
     const mat = d.mat, t = W4.status(mat); if (t.free + t.yard >= (d.need | 0)) return;
     const title = TITLE_M[d.key + ':' + d.k] || 'העבודה', L = localOf(mat), busy = W4.n.local.some((x) => x.mat === mat), fund = W3.status().fund;
     const sur = Math.max(0, (() => { try { return N154.stat().free; } catch (e) { return 0; } })() - keepStone());
-    gateEl = document.createElement('div'); gateEl.className = 'n150-why n156-gate';
+    n150css(); gateEl = document.createElement('div'); gateEl.className = 'n150-why n156-gate';
     /* round 1 fix: the FASTEST way right now is first, gold and marked ⚡; the others are white */
     const ways = mat === 'chevel'
       ? `<button class="y" data-g="rope"><span class="n156-fast">⚡ הכי מהיר עכשיו</span><br>🪢 לשזור חבל בידיים · חינם<br><small style="font-size:12px">משחקון אחד: ${ropeYield(1)}–${ropeYield(3)} חבלים מיד, ואז ישר חזרה לעבודה הזאת</small></button>`

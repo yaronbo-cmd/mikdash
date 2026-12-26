@@ -14,7 +14,7 @@
  *    kupa, HOLD right to scoop, tap rolled shekels to gather them, DRAG the mitpachat onto the big, "השאירו גלויה" for the third.
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
-import { hakhelMen, kupotMan } from './yad164.js';   // ── bamai-3 ──
+import { hakhelMen, kupotMan, courtGates } from './yad164.js';   // ── bamai-3 ──
 import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
 import { feast, nation, bima } from '../olam/tnu-simcha.js';   // ── tzevet-10 ──
@@ -547,6 +547,10 @@ const notch = (A, x, y, s, up, c) => { const w = 90; if (TNUOT) { beam(A, x, y, 
 const GATE = { chulda1: { x: 0.12, y: 0.8 }, chulda2: { x: 0.24, y: 0.86 }, kiponos: { x: 0.08, y: 0.5 } };
 const PH7 = OR && typeof innerHeight === 'number' && innerHeight < 460;   // (a phone: the bars take the top)
 const PASS = PH7 ? { S: { x: 0.46, y: 0.87 }, N: { x: 0.31, y: 0.62 }, E: { x: 0.74, y: 0.64 } } : OR ? { S: { x: 0.4, y: 0.87 }, N: { x: 0.31, y: 0.46 }, E: { x: 0.78, y: 0.64 } } : { S: { x: 0.46, y: 0.87 }, N: { x: 0.46, y: 0.5 }, E: { x: 0.7, y: 0.68 } };   // ── tzevet-10 ── (the gates stand round the platform, not on it)
+/* where a passage and a waiting group stand on the glass: at the court's real gates, seen from above, when they are there */
+const passAt = (A, S, p) => (S.pass9 ? (({ x, y }) => ({ x, y: Math.min(y, A.H - 44) }))(S.pass9(p)) : { x: A.W * PASS[p].x, y: A.H * PASS[p].y });
+const WAIT9 = [{ x: 0.075, y: 0.62 }, { x: 0.93, y: 0.44 }, { x: 0.16, y: 0.9 }, { x: 0.8, y: 0.9 }];   // (the men and the children before the southern side, the women and the elders before the northern)
+const groupAt = (A, S, D, g) => { const q = S.pass9 ? WAIT9[g] : GATE[D.groups[g].gate]; return { x: A.W * q.x + (!S.pass9 && g === 3 ? 50 : 0), y: A.H * q.y }; };
 const WHO = { men: '👨', women: '👩', kids: '🧒', elders: '👴' };
 const FIG = { chazan: { i: '🧑‍💼', c: 'rgba(120,120,140,.9)' }, rosh: { i: '🧓', c: 'rgba(60,60,120,.9)' }, segan: { i: '🧑', c: 'rgba(245,245,245,.95)' }, kg: { i: '🧑', c: 'rgba(30,60,160,.95)' }, king: { i: '🤴', c: 'rgba(130,20,40,.95)' } };
 const figAt = (A, i) => ({ x: A.W / 2 + (i - 2) * Math.min(150, (A.W - 120) / 5), y: A.H / 2 + 20 });
@@ -556,13 +560,13 @@ export const HAKHEL_ACT = stationAct({
   model: (lv, n, X) => makeHakhel({ lv, n, hakhelYear: feed164(X).hakhelYear }),
   place: () => ({ x: HK.bima.x, y: NASHIM + 3, z: HK.bima.z }),
   cam: () => HK.cam,
-  build(A, D, S) { S.n10 = nation(A); S.b10 = bima(A, HK.bima); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + (S.b10 ? 5.4 : 3), NASHIM, HK.bima.z + (S.b10 ? 3.4 : 3)); if (S.b10) S.k.rotation.y = -1.9; if (GOVA1 && S.b10) S.men9 = hakhelMen(A, S, D, HK.bima, NASHIM); },
-  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
+  build(A, D, S) { S.n10 = nation(A); S.b10 = bima(A, HK.bima); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + (S.b10 ? 5.4 : 3), NASHIM, HK.bima.z + (S.b10 ? 3.4 : 3)); if (S.b10) S.k.rotation.y = -1.9; if (GOVA1 && S.b10) { S.men9 = hakhelMen(A, S, D, HK.bima, NASHIM); if (OR && TMUNA) S.gates9 = courtGates(A, S, NASHIM); } },   // ── bodkim ── (gates in the court's own walls)
+  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); if (S.gates9) S.gates9(dt, D, X); if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
   claim(f, A, D, S) {
     if (D.phase === 'bima') { const n = D.beams.length; for (let i = 0; i < n; i++) { const p = beamAt(A, i, n); if (!D.beams[i].used && Math.abs(f.x - p.x) < 50 && Math.abs(f.y - p.y) < 30) { f.data = { i }; return 'beam'; } } return null; }
     if (D.phase === 'gather') {
       if (hitBtn(f, S.go)) { const r = D.go(); A.snd(r === 'flow' ? 'fanfare' : r === 'jam' ? 'thud' : 'ui'); return null; }
-      for (let g = 0; g < D.groups.length; g++) { const q = GATE[D.groups[g].gate], p = { x: A.W * q.x + (g === 3 ? 50 : 0), y: A.H * q.y }; if (Math.hypot(f.x - p.x, f.y - p.y) < 40) { f.data = { g }; return 'group'; } }
+      for (let g = 0; g < D.groups.length; g++) { const p = groupAt(A, S, D, g); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) { f.data = { g }; return 'group'; } }
       return null;
     }
     if (D.phase === 'handoff') { if (S.scroll && Math.hypot(f.x - S.scroll.x, f.y - S.scroll.y) < 50) return 'scroll'; return 'under'; }
@@ -571,14 +575,14 @@ export const HAKHEL_ACT = stationAct({
   },
   up(f, A, D, S) {
     if (f.role === 'beam') { const n = D.slots.length; for (let s = 0; s < n; s++) { const p = slotAt(A, s, n); if (Math.abs(f.x - p.x) < 55 && Math.abs(f.y - p.y) < 40) { const r = D.fit(f.data.i, s); A.snd(r === 'fits' ? 'crack' : 'thud'); return; } } }
-    if (f.role === 'group') { for (const p of Object.keys(PASS)) { const q = { x: A.W * PASS[p].x, y: A.H * PASS[p].y }; if (Math.hypot(f.x - q.x, f.y - q.y) < 60) { D.route(f.data.g, p, D.waves > 1 && f.y > q.y ? 2 : 1); A.snd('pop'); return; } } }
+    if (f.role === 'group') { for (const p of Object.keys(PASS)) { const q = passAt(A, S, p); if (Math.hypot(f.x - q.x, f.y - q.y) < 60) { const r9 = D.route(f.data.g, p, D.waves > 1 && f.y > q.y ? 2 : 1); A.snd(r9 ? 'pop' : 'ui'); if (!r9) A.pop(A.W / 2, 194, 'השער הזה רחוק מהם. נסו שער אחר', '#FFE9C0'); return; } } }
     if (f.role === 'scroll') { for (let i = 0; i < 5; i++) { const p = S.fig9 ? S.fig9(i) : figAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 60) { const two = [...A.F.values()].some((g) => g.role === 'under'); const r = D.give(D.stand[i], two); A.snd(r === 'ok' ? 'chime' : 'ui'); return; } } }
   },
   on: {
     wobble(e, A) { A.buzz(20); A.pop(A.W / 2, 164, 'השגמים אינם מתאימים: הקורה מתנדנדת', '#FFE9C0'); },
     fits(e, A) { A.buzz(12); },
     trumpets(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'הכהנים תוקעים בחצוצרות בכל ירושלים: הקהל את העם'); },
-    jam(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'שתי קבוצות במעבר צר אחד: עומדים צפופים. בחרו שוב', '#FFC0A0'); },
+    jam(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'שתי קבוצות בשער אחד: עומדים צפופים. בחרו שוב', '#FFC0A0'); },
     flow(e, A, D, S, X) { A.pop(A.W / 2, 164, 'האנשים והנשים והטף נכנסים, בלי פקק'); sparks(X, HK.bima, NASHIM + 3, 30); },
     scroll(e, A) { A.pop(A.W / 2, 194, 'חזן הכנסת נוטל ספר תורה'); },
     twoHands(e, A) { A.buzz(15); A.pop(A.W / 2, 164, 'הספר שוקע: אגודל שני מתחתיו', '#FFE9C0'); },
@@ -594,7 +598,7 @@ export const HAKHEL_ACT = stationAct({
   hint(D) {
     return {
       bima: 'גררו כל קורה אל המקום שהשגמים שלה מתאימים לו',
-      gather: D.waves > 1 ? 'כל קבוצה אל מעבר צר: למעלה = תקיעה ראשונה, למטה = שנייה. "תקעו"' : 'גררו כל קבוצה אל מעבר צר משלה. ואז "תקעו"',
+      gather: D.waves > 1 ? 'כל קבוצה אל שער: למעלה = תקיעה ראשונה, למטה = שנייה. "תקעו"' : 'גררו כל קבוצה אל שער משלה. ואז "תקעו"',
       handoff: 'אגודל אחד מתחת לספר, והשני גורר אותו אל הבא — לפי הבגד',
       read: 'הקישו מימין: המלך קורא',
     }[D.phase] || '';
@@ -611,9 +615,9 @@ export const HAKHEL_ACT = stationAct({
     }
     if (OR && TMUNA && D.phase === 'gather') {   // ── tzevet-10 ── (three walls' gates open on the court; the groups stand outside in their own bodies)
       const PEOPLE = { men: ['ole-regel', 'ole-regel-kehe', 'ole-regel'], women: ['isha-ola-regel', 'olat-regel', 'naara-chag'], kids: ['yalda-a', 'yeled-kehe', 'yalda-b'], elders: ['ole-regel-zaken', 'ole-regel-zaken', 'ole-regel-kehe'] };
-      for (const p of Object.keys(PASS)) { const g = { x: A.W * PASS[p].x, y: A.H * PASS[p].y }; portal(A, g.x, g.y + 44, Math.min(140, A.H * (PH7 ? 0.25 : 0.3)), D.groups.some((q) => q.p === p)); if (D.waves > 1) for (const [k, y] of [['א', -20], ['ב', 22]]) A.text(k, g.x, g.y + y, { px: 18, c: '#FFE9A0' }); }
+      for (const p of Object.keys(PASS)) { const g = passAt(A, S, p); if (!S.pass9) portal(A, g.x, g.y + 44, Math.min(140, A.H * (PH7 ? 0.25 : 0.3)), D.groups.some((q) => q.p === p)); if (D.waves > 1) for (const [k, y] of [['א', -20], ['ב', 22]]) A.text(k, g.x, g.y + y, { px: 18, c: '#FFE9A0' }); }
       const crowd = (g, x, y, k) => PEOPLE[g.id].forEach((id, j) => man(A, id, k ? 'walk' : 'idle', x + (j - 1) * 30, y + (j === 1 ? 6 : 0), g.id === 'kids' ? 64 : 88, { ph: j * 1.9 + g.id.length, yaw: k ? 0.9 : 0.3 * (j - 1) }));
-      const f = A.has('group'); D.groups.forEach((g, i) => { if (f && f.data.g === i) return; const q = GATE[g.gate], o = { x: A.W * q.x + (i === 3 ? 90 : 0), y: A.H * q.y }; if (g.p) { const t = { x: A.W * PASS[g.p].x, y: A.H * PASS[g.p].y + (D.waves > 1 ? (g.w === 1 ? -20 : 20) : 0) }; A.seg(o, t, 'rgba(255,230,150,.7)', 4, [10, 8]); crowd(g, t.x - 74, t.y + 44, 0); } else { A.disc(o.x, o.y + 4, 46, 'rgba(255,240,205,.22)', '#E9C46A', 2); crowd(g, o.x, o.y + 36, 0); } });
+      const f = A.has('group'); D.groups.forEach((g, i) => { if (f && f.data.g === i) return; const q = GATE[g.gate], o = S.pass9 ? groupAt(A, S, D, i) : { x: A.W * q.x + (i === 3 ? 90 : 0), y: A.H * q.y }; if (g.p) { const c9 = passAt(A, S, g.p), t = { x: c9.x, y: c9.y + (D.waves > 1 ? (g.w === 1 ? -20 : 20) : 0) }; A.seg(o, t, 'rgba(255,230,150,.7)', 4, [10, 8]); crowd(g, t.x - (S.pass9 ? 0 : 74), t.y + (S.pass9 ? 30 : 44), 0); } else { A.disc(o.x, o.y + 4, 46, 'rgba(255,240,205,.22)', '#E9C46A', 2); crowd(g, o.x, o.y + 36, 0); } });
       if (f) crowd(D.groups[f.data.g], f.x, f.y + 40, 1);
       S.go = bigBtn(A, A.right().x, A.right().y, '📯', 'תקעו', D.groups.every((g) => g.p)); return;
     }

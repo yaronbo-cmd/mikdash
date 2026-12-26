@@ -69,6 +69,30 @@ export function hakhelMen(A, S, D0, B, floor) {
   };
 }
 
+/* ── Hakhel, the people come in: the women's court from high over the east, its own east gate at the bottom of the picture and a gate in the
+ *   middle of its south wall and of its north wall (Josephus, War 5.5.2, gives the court a gate on each of the three; their look is המחשה).
+ *   They were three pictures of a gateway standing on the floor. The wooden gallery is put away while they enter: it hides both walls ── */
+export const GATHCAM = { eye: [204, 128, 0], aim: [46, 6, 0], t: 1.6 };
+export const GATHGATE = { S: [73, 67.3], N: [73, -67.3], E: [140, 0] };
+export function courtGates(A, S, floor) {
+  const T = A.T, G = new T.Group(), std = (o) => new T.MeshStandardMaterial(o), stone = std({ color: '#E9DDC0', roughness: 0.85 }), dark = std({ color: '#3A2C1C', roughness: 1 }), gold = std({ color: '#E2B04A', metalness: 0.75, roughness: 0.34 }), glow = new T.MeshBasicMaterial({ color: '#FFE08A', transparent: true, opacity: 0.3, depthWrite: false }), floorGlow = {};
+  const box = (g, m, w, h, d, x, y, z) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; g.add(q); return q; };
+  for (const p of ['S', 'N']) {   /* (ten wide, twenty high: Middot 2:3) */
+    const g = new T.Group(), s = p === 'S' ? 1 : -1; g.position.set(GATHGATE[p][0], floor, GATHGATE[p][1]); if (s > 0) g.rotation.y = Math.PI;
+    box(g, dark, 10, 20, 0.3, 0, 10, 0.1); for (const k of [-1, 1]) { box(g, stone, 2.6, 21.5, 2, k * 6.3, 10.75, 0.9); box(g, gold, 0.45, 19.6, 4.7, k * 4.75, 9.9, 2.6); for (const y of [3.4, 9.9, 16.4]) box(g, stone, 0.12, 0.5, 4.5, k * 4.48, y, 2.6); }
+    box(g, stone, 17, 3.2, 2.6, 0, 22, 1.1); box(g, stone, 18.4, 0.9, 3.2, 0, 24, 1.3); box(g, stone, 10, 0.3, 3, 0, 0.15, 1.4); G.add(g);
+  }
+  for (const p of ['S', 'N', 'E']) { const q = new T.Mesh(new T.PlaneGeometry(1, 1), glow.clone()); q.rotation.x = -Math.PI / 2; const [x, z] = GATHGATE[p]; if (p === 'E') { q.scale.set(26, 9, 1); q.position.set(x - 16, floor + 0.12, 0); } else { q.scale.set(9, 26, 1); q.position.set(x, floor + 0.12, z - Math.sign(z) * 15); } G.add(q); floorGlow[p] = q; }
+  G.visible = false; A.G.add(G); let gal = null, t = 0;
+  S.pass9 = (p) => { const [x, z] = GATHGATE[p]; return p === 'E' ? A.scr(x - 14, floor + 1, 0) : A.scr(x, floor + 7, z - Math.sign(z) * 4); };
+  return (dt, D, X) => {
+    t += dt; const on = D.phase === 'gather'; if (on === G.visible) { if (on) for (const p of Object.keys(floorGlow)) floorGlow[p].material.opacity = D.groups.some((g) => g.p === p) ? 0.55 : 0.2 + 0.12 * Math.sin(t * 3); return; }
+    G.visible = on; if (!gal) { gal = []; try { A.G.parent && X.scene.traverse((o) => { if (/^((stage-)?nashim-gz|nashim-gallery)$/.test(o.name || '')) gal.push(o); }); } catch (e) { /* */ } }
+    for (const o of gal) { if (on) { o.userData.was9 = o.visible; o.visible = false; } else if (o.userData.was9 != null) o.visible = o.userData.was9; }
+    if (on) { try { X.shot(GATHCAM.eye, GATHCAM.aim, GATHCAM.t); } catch (e) { /* */ } }
+  };
+}
+
 /* ── the chamber of the shekels: he comes in with his hands open before him and his sleeves shaken, so that all see they are empty
    (Shekalim 3:2); then he bends to the great box and lifts from it to the small one, both hands ── */
 export function kupotMan(A, S, KU, Y) {

@@ -237,7 +237,7 @@ export const TLIYA_ACT = {
       else if (p === 'lower') A.hint = 'מעלים לאט, הכנף יורדת';
       else if (p === 'collar') A.hint = f0.collar ? 'נוגעים בתפס המסגרת' : 'חצי חבק, ונגיעה סוגרת';
       else if (p === 'swing' && M.sw() && M.sw().th < 0.05) A.hint = 'פותחים אותה בשפתה';
-      else if (p === 'swing') { const S0 = M.sw(); A.hint = S0 && S0.stands() ? 'מושכים את שפת הכנף אחורה ועוזבים' : 'הכנף נסחפת: מקישים על הטריז המסומן'; }
+      else if (p === 'swing') { const S0 = M.sw(); A.hint = S0 && S0.stands() && !S0.held && Math.abs(S0.w) > 0.03 ? 'הכנף נסגרת לאט. מחכים' : S0 && S0.stands() ? 'מושכים את שפת הכנף אחורה ועוזבים' : 'הכנף נסחפת: מקישים על הטריז המסומן'; }
       else if (p === 'band') A.hint = 'טריזים עד שהפס ישר';
       else if (p === 'wicket') { const W = M.wicket; A.hint = !W.stood ? 'נוגעים בחור שבכנף' : !W.up ? 'מרימים על הפינים' : 'הפין שבצד הרחב'; }
       else if (p === 'wtune') A.hint = 'טריז, ואז נוגעים בפשפש';
@@ -291,7 +291,7 @@ export const TLIYA_ACT = {
         for (let w = 0; w < 3; w++) { const a = (WEDGE_DEG[w] * Math.PI) / 180; g.save(); g.translate(Math.cos(a) * P.R * 0.62 * (M.leaf ? -1 : 1), -Math.sin(a) * P.R * 0.62); g.rotate(-a); g.fillStyle = w === wSel ? '#E8B060' : '#8A5A2E'; g.fillRect(-10, -8, 20, 16); g.restore(); }
       });
       const e = edgeScr(A, M.leaf); A.disc(e.x, e.y, 22 + 2 * Math.sin(A.t * 4), null, 'rgba(255,235,190,.7)', 2);
-      if (M.part !== 'wtest' && !S0.stands()) { let b9 = 0, m9 = 1e9; for (let w = 0; w < 3; w++) { const a9 = ((SW.WEDGES[w] + 180) * Math.PI) / 180, m1 = Math.hypot(S0.L[0] + Math.cos(a9) * 2, S0.L[1] + Math.sin(a9) * 2); if (m1 < m9) { m9 = m1; b9 = w; } } const p9 = wedgePt(A, b9); A.disc(p9.x, p9.y, 19 + 3 * Math.sin(A.t * 6), null, '#FFD24A', 3); A.hand(p9.x, p9.y); } else if (!A.has('hold') && !A.has('push') && M.part !== 'wtune') { const k9 = (A.t * 0.7) % 1; A.text('⬇', e.x, e.y + 40, { px: 26, stroke: false }); A.hand(e.x, e.y + 60 * k9); }   // ── bodkim ──
+      if (M.part !== 'wtest' && !S0.stands()) { let b9 = 0, m9 = 1e9; for (let w = 0; w < 3; w++) { const a9 = ((SW.WEDGES[w] + 180) * Math.PI) / 180, m1 = Math.hypot(S0.L[0] + Math.cos(a9) * 2, S0.L[1] + Math.sin(a9) * 2); if (m1 < m9) { m9 = m1; b9 = w; } } const p9 = wedgePt(A, b9); A.disc(p9.x, p9.y, 19 + 3 * Math.sin(A.t * 6), null, '#FFD24A', 3); A.hand(p9.x, p9.y); } else if (!A.has('hold') && !A.has('push') && M.part !== 'wtune' && Math.abs(S0.w) < 0.03) { const k9 = (A.t * 0.7) % 1; A.text('⬇', e.x, e.y + 40, { px: 26, stroke: false }); A.hand(e.x, e.y + 60 * k9); }   // ── bodkim ──
       const h = A.has('push'); if (h) { A.seg({ x: h.x0, y: h.y0 }, h, 'rgba(255,235,190,.8)', 5); A.disc(h.x0, h.y0, 10, '#FFD24A'); }
       const hm = A.has('hammer'); if (hm) A.text('🔨', hm.x, hm.y - DP.lift * 0.5, { px: 34, stroke: false });
       if (M.part === 'wtune') { const w = wickPt(A); A.disc(w.x, w.y, 24 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.text('✓', w.x, w.y - 34, { px: 18 }); }

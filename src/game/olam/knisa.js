@@ -72,16 +72,16 @@ function men(G) {
   const load = (k) => { const g = new THREE.Group(); if (k === 'etz') for (const [x, y] of [[-0.12, 0], [0.12, 0.01], [0, 0.2]]) { const m = new THREE.Mesh(log, wood); m.position.set(x, y, 0); m.rotation.z = x * 3; g.add(m); g.rotation.y = 0; } else g.add(new THREE.Mesh(k === 'kad' ? kad : miz, k === 'kad' ? gold : silver)); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g; };
   const W = []; let seed = 1;
   for (const D of LOOPS) { const c = new THREE.CatmullRomCurve3(D.p.map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'centripetal'), len = c.getLength();
-    for (let i = 0; i < D.n; i++) { const g = new THREE.Group(); G.add(g); let F = null; try { F = ambientDmut(g, idFor('kohen', seed++), GOVA.kit); } catch (e) { continue; } const ld = load(D.load); ld.position.set(0, GOVA.kit * 0.56, GOVA.kit * 0.2); if (D.load === 'etz') ld.rotation.y = Math.PI / 2; g.add(ld);
+    for (let i = 0; i < D.n; i++) { const g = new THREE.Group(); G.add(g); let F = null; try { F = ambientDmut(g, idFor('kohen', seed++), GOVA.kit); } catch (e) { continue; } const ld = load(D.load); ld.position.set(0, GOVA.kit * 0.56 - (D.load === 'etz' ? 0 : D.load === 'kad' ? 0.34 : 0.26), GOVA.kit * 0.2); if (D.load === 'etz') ld.rotation.y = Math.PI / 2; g.add(ld);
       const w = { g, F, c, len, ld, on: D.on, s: ((i + 0.31 * (seed % 3)) / D.n) * len, v: 2.5 + 0.22 * (seed % 4), p: new THREE.Vector3(), q: new THREE.Vector3(), R: new THREE.Vector3(), L: new THREE.Vector3() };
-      const wide = D.load === 'etz' ? 0.5 : 0.3; g.userData.dmutReach = () => (ld.visible ? { R: g.localToWorld(w.R.set(-wide, GOVA.kit * 0.56, GOVA.kit * 0.2)), L: g.localToWorld(w.L.set(wide, GOVA.kit * 0.56, GOVA.kit * 0.2)) } : null); W.push(w); } }
+      const wide = D.load === 'etz' ? 0.5 : D.load === 'kad' ? 0.3 : 0.4; g.userData.dmutReach = () => (ld.visible ? { R: g.localToWorld(w.R.set(-wide, GOVA.kit * 0.56, GOVA.kit * 0.2)), L: g.localToWorld(w.L.set(wide, GOVA.kit * 0.56, GOVA.kit * 0.2)) } : null); W.push(w); } }
   return (dt) => { for (const w of W) { w.s = (w.s + w.v * dt) % w.len; const u = w.s / w.len; w.c.getPointAt(u, w.p); w.c.getPointAt((u + 0.006) % 1, w.q); w.g.position.set(w.p.x, floorY(w.p.x, w.p.z), w.p.z); w.g.rotation.y = Math.atan2(w.q.x - w.p.x, w.q.z - w.p.z); w.ld.visible = !!(w.F && w.F.loaded) && u >= w.on[0] && u < w.on[1]; } };
 }
 
 const CSS = `body.knisa-on>*:not(#c):not(.knisa){visibility:hidden!important}
 .knisa{position:fixed;inset:0;z-index:90;touch-action:none;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#FFF6E2;user-select:none;-webkit-user-select:none}
 .knisa .kn-b{position:absolute;inset:0;background:#0A0D18;transition:opacity 1.6s;pointer-events:none}
-.knisa .kn-t{position:absolute;left:12%;right:12%;bottom:max(14px,env(safe-area-inset-bottom));text-align:center;font-size:clamp(16px,4.6vh,26px);font-weight:700;line-height:1.35;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.75);opacity:0;transition:opacity .7s;pointer-events:none}
+.knisa .kn-t{position:absolute;left:16%;right:16%;top:max(12px,env(safe-area-inset-top));text-align:center;font-size:clamp(16px,4.6vh,26px);font-weight:700;line-height:1.35;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.75);opacity:0;transition:opacity .7s;pointer-events:none}
 .knisa .kn-t small{display:block;font-size:.66em;font-weight:500;opacity:.88}
 .knisa .kn-s{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:72px;height:48px;border-radius:24px;border:1px solid rgba(255,236,190,.55);background:rgba(20,18,30,.35);color:#FFF6E2;font:600 17px Heebo,system-ui,sans-serif}
 .knisa .kn-j{position:absolute;width:108px;height:108px;margin:-54px;border-radius:50%;border:2px solid rgba(255,240,205,.55);background:rgba(255,240,205,.08);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -105,9 +105,10 @@ export function knisa(X, o = {}) {
     el.addEventListener('pointermove', (e) => { const q = T.get(e.pointerId); if (!q) return; if (q.L) { let dx = e.clientX - q.x, dy = e.clientY - q.y; const d = Math.hypot(dx, dy) || 1, k = Math.min(1, 42 / d); dx *= k; dy *= k; nub.style.transform = `translate(${dx}px,${dy}px)`; st.up = clamp(-dy / 34, -0.6, 1); st.hand = true; st.idle = 0; } else { st.yaw = clamp(st.yaw - (e.clientX - q.lx) * 0.0042, -1.5, 1.5); st.pit = clamp(st.pit + (e.clientY - q.ly) * 0.0032, -0.35, 0.6); q.lx = e.clientX; q.ly = e.clientY; q.t = st.t; } });
     const up = (e) => { const q = T.get(e.pointerId); T.delete(e.pointerId); if (q && q.L) { joy.style.opacity = 0; nub.style.transform = ''; st.up = 0; st.hand = false; st.idle = 0; } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     let over = false; const finish = () => { if (over) return; over = true; txt.style.opacity = 0; black.style.transition = 'opacity .7s'; black.style.opacity = 1; M.end(); setTimeout(() => {
-      try { Z.off(); } catch (e) { /* */ } scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
+      try { Z.off(); } catch (e) { /* */ } field(null); scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
     $('.kn-s').addEventListener('click', finish);
     try { X.kohen && X.kohen(false); } catch (e) { /* */ }
+    const field = (r) => { try { const L = globalThis.__T.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } }; field({ x0: -44, x1: 30, z0: -57, z1: 9 });   // (the standing crowd makes room on his way)
     try { Z.on({ dawn: 0.05 }); } catch (e) { console.warn('[knisa]', e); el.remove(); document.body.classList.remove('knisa-on'); scene.remove(G); res(false); return; }
     globalThis.__KNISA = { st, finish, WAY, len, S0, S1 };
     Z.S.cam = (dt0) => {
@@ -128,11 +129,11 @@ export function knisa(X, o = {}) {
       // the eye: behind him on his own way, low over the marble; it opens wide as the House grows
       const wide = ss(0.5, 0.95, k), h = 0.52 * ss(0.36, 0.48, k) * (1 - ss(0.72, 1, k)), near = ss(2.2, 9, st.end); eyeAt(k, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);
       A.set(-76, mix(37, 43, wide), mix(0, -13, wide)); if (h > 0) { Q.set(me.position.x - E.x, 0, me.position.z - E.z).setLength(78).add(E); A.lerp(Q.setY(35), h); }
-      if (near > 0) A.lerp(Q.set(-80, 45, -6), near);
+      if (near > 0) A.lerp(Q.set(-80, 36, -13), near);
       if (!Array.from(T.values()).some((q) => !q.L)) { const r = Math.exp(-dt * 0.8); st.yaw *= r; st.pit *= r; }
       if (first) { eyeS.copy(E); aimS.copy(A); first = false; } else { const r = 1 - Math.exp(-dt * 3.2); eyeS.lerp(E, r); aimS.lerp(A, r); }
       cam.position.copy(eyeS); cam.position.y += Math.sin(st.foot / 1.75 * Math.PI) * 0.05 * Math.min(1, Math.abs(st.v) / 3); cam.lookAt(aimS); if (st.yaw || st.pit) { cam.rotateX(st.pit); cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), st.yaw); }
-      const f = mix(50, 63, ss(0.1, 0.4, k)) - 21 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
+      const f = mix(50, 63, ss(0.1, 0.4, k)) - 14 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
       if (st.end > 11.5) finish();
     };
   });

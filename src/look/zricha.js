@@ -72,7 +72,7 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     vec4 v = texture2D(uVein, c); vec4 g = texture2D(uVein, p / 2.3);
     vec3 base; float vk = v.r * 0.75 + v.g * 0.35; zVeinK = vk;
     ${mode === 'floor' ? `
-    base = mix(vec3(0.93, 0.905, 0.85), vec3(1.0, 0.985, 0.95), zId); base *= 0.95 + 0.08 * v.b; base = mix(base, vec3(0.55, 0.56, 0.58), vk * 0.5);
+    base = mix(vec3(0.97, 0.91, 0.80), vec3(1.0, 0.965, 0.875), zId); base *= 0.95 + 0.08 * v.b; base = mix(base, vec3(0.55, 0.56, 0.58), vk * 0.5);
     base = mix(base, vec3(0.72, 0.76, 0.79), step(0.88, id2) * 0.4);` : `
     // the waves of the sea ("אפיק שפה ועייל שפה"): a white course comes out, a blue one goes in; and over the whole wall a slow swell of
     // deeper and paler water, soft from stone to stone
@@ -116,8 +116,8 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     vec4 rp = uReflM * vec4(vZW, 1.0); vec2 ru = rp.xy / rp.w; vec3 V = normalize(cameraPosition - vZW); float D = length(cameraPosition - vZW);
     ru += zBev.yx * vec2(0.05, 0.03) * uReflK + (texture2D(uVein, vZW.xz / 3.1).ag - 0.45) * 0.0035;
     float fr = 0.36 + 0.54 * pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0); fr *= 1.0 - 0.35 * zVeinK;
-    vec3 rc = (textureLod(uRefl, ru, 0.0).rgb * 0.78 + textureLod(uRefl, ru + vec2(0.0, 0.004), 2.2).rgb * 0.22); rc = min(rc, vec3(6.0));
-    { float rl = dot(rc, vec3(0.33)); rc = mix(vec3(rl) * vec3(1.03, 1.0, 0.95), rc, 0.66); }
+    vec3 rc = (textureLod(uRefl, ru, 0.0).rgb * 0.78 + textureLod(uRefl, ru + vec2(0.0, 0.004), 2.2).rgb * 0.22); if (!(rc.r + rc.g + rc.b < 1000.0)) { rc = textureLod(uRefl, ru + vec2(0.0, 0.03), 0.0).rgb; if (!(rc.r + rc.g + rc.b < 1000.0)) rc = vec3(0.55, 0.5, 0.45); } rc = clamp(rc, vec3(0.0), vec3(6.0));
+    { float rl = dot(rc, vec3(0.33)); rc = mix(vec3(rl) * vec3(1.10, 1.0, 0.86), rc, 0.5); }
     { float rk = clamp(fr, 0.0, 0.86) * uReflK; outgoingLight = outgoingLight * (1.0 - 0.6 * rk) + rc * vec3(1.06, 1.02, 0.95) * rk; }` : ''}
   }
 #include <opaque_fragment>`);
@@ -198,9 +198,9 @@ function helena() {
     fragmentShader: 'uniform sampler2D tS; varying float vA; void main(){ vec4 c = texture2D(tS, gl_PointCoord); gl_FragColor = vec4(c.rgb * c.a * vA * 2.6, 1.0); }' });
   const pts = new THREE.Points(sg, sm); pts.frustumCulled = false; g.add(pts);
   // the lamp throws the sun down into the court: a few narrow rays, seen only when it burns with it
-  const bm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uK: U.uSpark, uT: U.uT }, vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main(){ vUv = uv; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec2 vUv; varying vec3 vN, vV; uniform float uK, uT; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); gl_FragColor = vec4(vec3(1.0, 0.72, 0.32) * f * uK * (0.35 + 0.65 * vUv.y) * 0.9 * (0.85 + 0.15 * sin(uT * 2.0 + vUv.y * 5.0)), 1.0); }' });
-  for (const [x, z, r0] of [[27, -13, 3.0], [27, -13, 1.5], [44, -34, 1.3]]) { const e = new THREE.Vector3(x, x < 30 ? -33.5 : -36, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
-  { const p = new THREE.Mesh(new THREE.PlaneGeometry(17, 11).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(27, -33.0, -13); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
+  const bm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uK: U.uSpark, uT: U.uT }, vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main(){ vUv = uv; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec2 vUv; varying vec3 vN, vV; uniform float uK, uT; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); gl_FragColor = vec4(vec3(1.0, 0.62, 0.20) * f * uK * (0.55 + 0.45 * vUv.y) * 1.15 * (0.85 + 0.15 * sin(uT * 2.0 + vUv.y * 5.0)), 1.0); }' });
+  for (const [x, z, r0] of [[24.5, -27, 2.6], [24.5, -27, 1.2]]) { const e = new THREE.Vector3(x, -34, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
+  { const p = new THREE.Mesh(new THREE.PlaneGeometry(22, 15).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(24.5, -33.2, -27); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
   const beams = g.userData.beams, pool = g.userData.pool, li = new THREE.PointLight('#FFC060', 0, 90, 1.3); li.position.set(6, 0, 0); g.add(li);
   g.userData = { star, li, pts, beams, pool };
   return g;
@@ -301,7 +301,7 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
       // the shade and the mirror take turns, a frame each; a phone that lags gets a smaller mirror, thinner rays and a rarer shade
       fr++; const r0 = performance.now(); if (pre0) { const d = r0 - pre0; if (d < 400) { seen++; slow += d > 42 ? 1 : 0; if (seen >= 45) { if (slow > 27 && lvl < 3) { lvl++; if (pass) pass.level(lvl); } seen = slow = 0; } } } pre0 = r0;
       if (fr % (lvl > 1 ? 4 : 2) === 0 || fr < 3) light();
-      const L = G.userData.lamp.userData, k = S.spark; U.uSpark.value = k; U.uDawn.value = S.dawn; L.star.material.opacity = Math.min(1, k * 1.3); const s = 5 + 8 * k + 2.2 * Math.sin(U.uT.value * 7) * k; L.star.scale.setScalar(s); L.star.material.rotation = U.uT.value * 0.12; L.li.intensity = 90 * k; G.userData.esh.userData.l.intensity = 170 + 30 * Math.sin(U.uT.value * 11) * Math.sin(U.uT.value * 6.3); L.pts.visible = k > 0.01; for (const b of L.beams) b.visible = k > 0.01; L.pool.material.opacity = k * 0.9; L.pool.visible = k > 0.01; L.pts.material.uniforms.uS.value = innerHeight * renderer.getPixelRatio() * 0.85;
+      const L = G.userData.lamp.userData, k = S.spark; U.uSpark.value = k; U.uDawn.value = S.dawn; L.star.material.opacity = Math.min(1, k * 1.3); const s = 5 + 8 * k + 2.2 * Math.sin(U.uT.value * 7) * k; L.star.scale.setScalar(s); L.star.material.rotation = U.uT.value * 0.12; L.li.intensity = 90 * k; G.userData.esh.userData.l.intensity = 170 + 30 * Math.sin(U.uT.value * 11) * Math.sin(U.uT.value * 6.3); L.pts.visible = k > 0.01; for (const b of L.beams) b.visible = k > 0.01; L.pool.material.opacity = k; L.pool.visible = k > 0.01; L.pts.material.uniforms.uS.value = innerHeight * renderer.getPixelRatio() * 0.85;
       if (fr % 2 === 1 || fr < 3 || !phone) mirror();
     },
     off() {

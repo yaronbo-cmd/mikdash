@@ -296,7 +296,9 @@ export function akkoStep(s, inp = {}, dt = 1 / 60) {
     const ry = ringY(s.t), hx = +inp.hx || 0, hy = Number.isFinite(inp.hy) ? inp.hy : 9;
     const near = Math.hypot(hx, hy - ry) <= AKKO.HOOK_R;
     if (near && !s.inR) { s.tries++; if (ry > 0) { s.phase = 'hoist'; s.ev.push({ e: 'hook', first: s.tries === 1 }); } else s.ev.push({ e: 'miss' }); }
-    s.inR = near ? 1 : 0;
+    // ── gal6 ── (a hook held at the ring's place takes it as it comes up out of the water: waiting there is the right thing to do)
+    else if (near && s.inR && ry > 0 && s.ryWas <= 0) { s.tries = Math.max(1, s.tries); s.phase = 'hoist'; s.ev.push({ e: 'hook', first: s.tries === 1 }); }
+    s.ryWas = ry; s.inR = near ? 1 : 0;
     return s;
   }
   if (s.phase === 'hoist') {

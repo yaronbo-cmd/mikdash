@@ -1252,17 +1252,18 @@ const S06 = {
     // Akko (sea3): the ship moored port side to the quay, in the deck's frame then. The quay's edge (z) and top (y over the deck at the
     // mast), its stretch along x; the derrick's foot and its head over the water; the place the thrown door rises under the side; the
     // door's landing place on the quay
-    quay: { edge: -8.6, top: 0.6, x: [-70, 40], derrick: { foot: [-12, -13.5], head: [-12, -7.6, 27] }, bob: [-12, -8.2], land: [-12, -18.5],
+    // ── gal6 ── (all of the quay's places moved 3.2 amot inland: her side lay against the edge, and the door's ring rose where no one could see it)
+    quay: { edge: -11.8, top: 0.6, x: [-70, 40], derrick: { foot: [-12, -16.7], head: [-12, -10.3, 27] }, bob: [-12, -10.3], land: [-12, -21.7],
       // (part 3) the hoisting rope's hauling end on the quay (where the derrick's crew and the player's thumb haul: x, z), the hook's rest
       // over the water before it is taken (x, z, y over the deck), the quay's width inland, the derrick's crew (x, z). (The derrick's
       // head was 16 over the deck in part 1; a leaf 20 long hung by its ring must clear the quay: 27.)
-      haul: [-4.5, -13.6], hookRest: [-17.5, -8.4, 5], w: 26, crew: [[-6.5, -14.6], [-3, -12.8], [-4.8, -16.2]],
+      haul: [-4.5, -16.8], hookRest: [-17.5, -10.5, 5], hookRest2: [-12, -14.6, 4.6] /* gal6: over the quay's edge, seen from aft */, w: 26, crew: [[-6.5, -17.8], [-3, -16.0], [-4.8, -19.4]],
       // (part 3, illustration) the windlass between the derrick's men (x, z), the bollards on the edge (x), the houses beyond the
       // harbour wall, where Akko's camera sees them past the quay's end ([x, z, width, depth, height])
       // (build 128 tuning T5, illustration) the quay hand by the edge, aft of the door's swing and clear of its landing place (x, z): he
       // reaches out his arms as the hung door swings toward the quay and drops them as it swings back
-      reach: [-22, -9.8],
-      windlass: [-4.8, -14.4], bollards: [-30, 12], houses: [[46, -14, 9, 7, 6], [50, -26, 7, 8, 8], [58, -38, 10, 6, 5], [30, -40, 8, 8, 7], [12, -42, 9, 7, 6]] },
+      reach: [-22, -13],
+      windlass: [-4.8, -17.6], bollards: [-30, 12], houses: [[46, -14, 9, 7, 6], [50, -26, 7, 8, 8], [58, -38, 10, 6, 5], [30, -40, 8, 8, 7], [12, -42, 9, 7, 6]] },
     // (part 3) the opening picture: Alexandria's low shore astern as the ship leaves (המחשה: its x behind the stern, its length)
     coast: { x: -420, w: 1400, h: 7 },
     // the sea's cameras in the deck's frame ([eye], [aim]): the play camera behind and above Nicanor (the doors and four ropes in frame,
@@ -1285,7 +1286,7 @@ const S06 = {
       // (the lift at u 0.2: risen and pulled back aft, the stern whole in the frame: its tiller, the helmsman, the quarter rudders)
       stern: [[-56, 19, 0], [-14, 0, 0]], throw: [[-5, 10, -23], [-12, 0, -9]] /* (B3: outboard of the port rail and above it, looking down at the water beside her side) */, hold: [[-12, 10.5, -3.6], [-12, 0.6, 3.4]],
       sorry: [[-27, 6.5, 7], [-12, 1, -3.4]], open: [[64, 22, 46], [-18, 4, 0]],
-      akko: [[-52, 15, -36], [-12, 9, -11]], akkoLift: [[-42, 52, -52], [-12, 6, -12]] },
+      akko: [[-52, 15, -38], [-12, 9, -13]], /* gal6: the hook's own close look, from aft along the gap between her side and the quay (from the quay the ring hid behind its edge) */ akkoHook: [[-31, 11, -11.2], [-12, 3.4, -10.6]], akkoLift: [[-42, 52, -52], [-12, 6, -12]] },
     // the cloud break (המחשה, build 128 sea look 2), in the sea's frame: where the bright patch of light first falls on the water
     // (far ahead, under the low sun) before it runs to the doors; the patch's radius; the torn hole's radius in the ceiling as seen
     // from the ship (radians, round the low sun)

@@ -71,7 +71,7 @@ export const KAVANA = {
 };
 
 const seen = new Set();
-let el = null, hideT = 0;
+let el = null, hideT = 0, shownAt = 0;
 function css() {
   if (document.getElementById('kavana-css')) return;
   const s = document.createElement('style'); s.id = 'kavana-css';
@@ -89,9 +89,11 @@ export function kavana(PK, m) {
   const lv = m.lv | 0 || 1, key = (PK && PK.id) + ':' + m.k + ':' + lv;
   if (seen.has(key)) return false; seen.add(key);
   css();
-  if (!el) { el = document.createElement('div'); el.className = 'kavana off'; el.addEventListener('pointerdown', (e) => { e.stopPropagation(); kavanaHide(); }); document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.className = 'kavana off'; el.addEventListener('pointerdown', (e) => { e.stopPropagation(); kavanaHide(); }); document.body.appendChild(el);
+    // ── gal6 ── (on a phone the card may lie over the very thing to be touched: once he begins to play beside it, it makes way)
+    window.addEventListener('pointerdown', () => { if (Date.now() - shownAt > 1500) kavanaHide(); }, { capture: true, passive: true }); }
   const st = STAGE[PK && PK.id] || '';
   el.innerHTML = `<div class="st">${esc(st)}</div><div class="g">${esc(T[0])}</div><div class="r"><b>מה עושים:</b> ${esc(T[1])}</div><div class="r"><b>למה זה חשוב:</b> ${esc(T[2])}</div><div class="ok">הבנתי ✓</div>`;
-  el.classList.remove('off'); clearTimeout(hideT); hideT = setTimeout(kavanaHide, 12000);
+  el.classList.remove('off'); shownAt = Date.now(); clearTimeout(hideT); hideT = setTimeout(kavanaHide, 12000);
   return true;
 }

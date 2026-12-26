@@ -80,6 +80,8 @@ export const BOLT = {
         const C = centres(), keys = Object.keys(C), taken = Object.values(A.fing);
         if (pair) { const k = onLeaf(f); if (!k || taken.includes(k)) return; A.fing[f.id] = k; f.ring = k; f.ang = Math.atan2(f.y - C[k][1], f.x - C[k][0]); return; }
         let best = null, bd = 1e9; for (const k of keys) { if (taken.includes(k)) continue; const d = Math.hypot(f.x - C[k][0], f.y - C[k][1]); if (d < bd) { bd = d; best = k; } }
+        // ── gal6 ── (the two rings are close on a phone: a thumb that lifts and goes on from the same place keeps ITS ring, even where the other ring is nearer)
+        for (const k of keys) { const u = A.left && A.left[k]; if (u && !taken.includes(k) && A.t - u.t < 4 && Math.hypot(f.x - u.x, f.y - u.y) < 26 && Math.hypot(f.x - C[k][0], f.y - C[k][1]) < Math.max(130, gripR() * 1.5)) { best = k; bd = 0; break; } }
         if (!best || bd > Math.max(130, gripR() * 1.5)) return; A.fing[f.id] = best; f.ring = best; f.ang = Math.atan2(f.y - C[best][1], f.x - C[best][0]);   // (only a finger on a ring: two elsewhere are a pinch)
       },
       move(f) {
@@ -88,7 +90,7 @@ export const BOLT = {
         if (Math.hypot(f.x - c[0], f.y - c[1]) < 14) return;
         f.ang = a; A.acc[f.ring] = (A.acc[f.ring] || 0) + da * DEG;   // (+ with the clock on the screen)
       },
-      up(f) { if (f.ring) delete A.fing[f.id]; },
+      up(f) { if (f.ring) { delete A.fing[f.id]; (A.left = A.left || {})[f.ring] = { x: f.x, y: f.y, t: A.t }; } },
     });
     const at0 = () => { const k = sides[0]; return { x: WK[k][0] - 0.6, y: WK[k][2] + WK.h * 0.6, z: WK[k][1] }; };
     /** (T3) rust dust from the dry lower bolt's foot, where it enters the sill */

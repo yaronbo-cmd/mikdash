@@ -377,7 +377,10 @@ function makeSea(m, X) {
     if (ph === 'hold' || ph === 'turn' || ph === 'calm') { const b = CM.hold; const k = clamp(u / 0.45, 0, 1); S.camDeck([b[0][0], b[0][1] + 3 * k + (ph === 'calm' ? A.calmT * 2 : 0), b[0][2] - 1 * k - (ph === 'calm' ? A.calmT * 2 : 0)], b[1], 0.3, 0.6); return; }   // (B6: the act's own lift rises less: the rings 60 px and more at u 0.22)
     if (ph === 'sorry') { S.camDeck(CM.sorry[0], CM.sorry[1], 0.3, 0.6); return; }
     if (id === 'sea3') {
-      const k = clamp(u / 0.45, 0, 1) + clamp((u - 0.45) / 0.55, 0, 1) * 0.6, a = CM.akko, b = CM.akkoLift;
+      const k = clamp(u / 0.45, 0, 1) + clamp((u - 0.45) / 0.55, 0, 1) * 0.6, a0 = CM.akko, b = CM.akkoLift;
+      // ── gal6 ── (the hook over the ring: near and from above, eased in as the ship lies at the quay and out as the door hangs)
+      const near = CM.akkoHook && (ph === 'hook' || (ph === 'arrive' && A.arT > 3)) ? 1 : 0; A.hkK = (A.hkK || 0) + (near - (A.hkK || 0)) * Math.min(1, dt * 2.6);
+      const hk = A.hkK, a = hk < 0.002 ? a0 : [0, 1].map((i) => a0[i].map((v, j) => lerp(v, CM.akkoHook[i][j], hk)));
       S.camDeck([lerp(a[0][0], b[0][0], k), lerp(a[0][1], b[0][1], k), lerp(a[0][2], b[0][2], k)], [lerp(a[1][0], b[1][0], k), lerp(a[1][1], b[1][1], k), lerp(a[1][2], b[1][2], k)], 0, 0); return;
     }
     const n = s ? nextSwell(s) : null;
@@ -647,16 +650,18 @@ function makeSea(m, X) {
   function hookScr() { return worldScr(ak3.hook); }
   function haulScr() { return worldScr(v3.set(QY.haul[0], qTop() + 1, QY.haul[1]).clone()); }
   function hookTo(f) {
-    const r = rayOf(f), d = r.direction, o = r.origin; if (Math.abs(d.z) < 1e-4) return;
+    const r = rayOf(f), d = r.direction, o = r.origin, wy = S.waterAt(BOB[0], BOB[1]);
+    // ── gal6 ── (seen from aft along the gap: the hook moves in the upright plane across it, at the ring)
+    if (CM.akkoHook) { if (Math.abs(d.x) < 1e-4) return; const t2 = (BOB[0] - o.x) / d.x; if (t2 < 0) return; ak3.hook.set(BOB[0], clamp(o.y + d.y * t2, wy - 0.8, E.headY - 3), clamp(o.z + d.z * t2, gapZ - 9, gapZ + 9)); return; }
+    if (Math.abs(d.z) < 1e-4) return;
     const tt = (gapZ - o.z) / d.z; if (tt < 0) return;
-    const wy = S.waterAt(BOB[0], BOB[1]);
     ak3.hook.set(clamp(o.x + d.x * tt, BOB[0] - 9, BOB[0] + 9), clamp(o.y + d.y * tt, wy - 0.8, E.headY - 3), gapZ);
   }
   function akkoBuild() {
     E.quay.visible = true; A.shipX = SS.t * 2.2;
     const g = door(); g.visible = true; g.userData = {}; if (g.parent !== S.scene) { S.ship.remove(g); S.scene.add(g); }
     g.rotation.set(0, 0, 0); g.quaternion.identity();
-    ak3.phi = 0; headAt(0, ak3.head); ak3.hook.set(QY.hookRest[0], E.Y0 + QY.hookRest[2], QY.hookRest[1]);
+    ak3.phi = 0; headAt(0, ak3.head); { const q = CM.akkoHook && QY.hookRest2 || QY.hookRest; ak3.hook.set(q[0], E.Y0 + q[2], q[1]); }
     // the derrick's crew on the quay, with the hauling end of the rope in their hands (they stand on the quay's top: the sea's frame)
     A.dcrew = [];
     for (const [x, z] of QY.crew) { const a = S.actors.add('worker', x, z, { y: 0, scale: 1.0, col: '#7A6046' }); if (a) { a.own128 = true; A.dcrew.push(a); } }
@@ -731,7 +736,9 @@ function makeSea(m, X) {
     const hv = Math.max(0, px) / 80 / Math.max(dt, 1e-3), ev2 = Math.max(0, -px) / 80 / Math.max(dt, 1e-3);
     const k = 1 - Math.exp(-dt / 0.15); A.haulV = lerp(A.haulV || 0, held('haul') ? hv : 0, k); A.easeV = lerp(A.easeV || 0, held('haul') ? ev2 : 0, k);
     const wy = S.waterAt(BOB[0], BOB[1]);
-    const inp = a.phase === 'hook' ? { hx: ak3.hook.x - BOB[0], hy: ak3.hook.y - wy } : a.phase === 'hoist' ? { haul: A.haulV } : a.phase === 'land' ? { ease: A.easeV } : {};
+    // ── gal6 ── (a thumb's worth of room on the screen: the hook's reach is at least 20 px of it)
+    let rk = 1; if (a.phase === 'hook') { const r0 = worldScr(ak3.ring), r1 = worldScr(_a.copy(ak3.ring).add(_b.set(0, 1, 0))), pxA = Math.hypot(r1.x - r0.x, r1.y - r0.y) || 1; rk = Math.min(1, AKKO.HOOK_R * pxA / 20); }
+    const inp = a.phase === 'hook' ? { hx: (CM.akkoHook ? ak3.hook.z - gapZ : ak3.hook.x - BOB[0]) * rk, hy: ringY(a.t) + (ak3.hook.y - wy - ringY(a.t)) * rk } : a.phase === 'hoist' ? { haul: A.haulV } : a.phase === 'land' ? { ease: A.easeV } : {};
     akkoStep(a, inp, dt);
     // (build 128 tuning T5) the derrick's block creaks with the swing: its pitch rising while the door swings toward the quay (ω > 0, the
     // time to haul), falling while it swings back; faster as it swings faster

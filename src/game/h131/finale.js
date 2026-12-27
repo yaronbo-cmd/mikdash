@@ -331,7 +331,7 @@ export const FINALE_ACT = {
     function startWhite() {
       try { if (X.lookLift) X.lookLift(0); } catch (e) { /* */ }
       // (the man kneels on the yesod with the cloth in his hands, at the grey nearest the lime: whole in the picture — clothShot)
-      inFrame(() => { show('white'); clothShot(1.3); }); X.wait(2.2).then(() => { if (A.step === 'white' && A.fl == null && !A.wiped && !A.busy) hintNext(true); }); X.line(NLINES.cloth, 5200); X.wait(5.4).then(() => { if (A.step === 'white' && cover(Fs) < 0.1) X.line(NLINES.white, 4000); }); hintNext(true);
+      inFrame(() => { show('white'); clothShot(1.3); }); X.line(NLINES.cloth, 5200); X.wait(5.4).then(() => { if (A.step === 'white' && cover(Fs) < 0.1) X.line(NLINES.white, 4000); }); hintNext(true);
     }
     function startWater() { show('water'); for (const h of holes) h.visible = true; shot(NK.WATER, cutOr(NK.WATER[0], 1.3)); X.line(NLINES.water, 4000); hintNext(true); }
     // ── the pull: grip, pull, give way, the crew carries it out
@@ -433,6 +433,8 @@ export const FINALE_ACT = {
       let n = 0; if (A.fl != null) n = clothStep(Fs, CL, dt, NK.CLOTH);
       // (the cloth stays where the man last wiped; before the first wipe it lies on the lime trough)
       if (A.fl != null) A.wiped = 1;
+      // (no finger for a while: the hand again, on the yesod)
+      A.idleT = A.fl != null || A.busy ? 0 : (A.idleT || 0) + dt; if (A.idleT > 3 && !A.whiteDone) { A.idleT = -5; hintNext(true); }
       if (A.wiped) cloth.position.set(CL.x, Y1 + 0.08, CL.z); else cloth.position.set(W8.lime[0], F + 0.6, W8.lime[1]);
       const v = Math.hypot(CL.x - px, CL.z - pz) / Math.max(1e-3, dt);
       if (A.fl != null) {

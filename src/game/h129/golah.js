@@ -154,7 +154,7 @@ export const GOLAH_ACT = {
     }
     const RG = () => Math.max(40, gripR() * 0.5);   // (the rope's band, either side: 80 px and more across)
     const ropeD = (p) => Math.min(ropeDist(p, 0).d, ropeDist(p, 1).d);
-    const onRope = (p) => s.phase !== 'rim' && A.ph === 'play' && A.view === 'shaft' && ropeD(p) < RG();
+    const onRope = (p) => s.phase !== 'rim' && A.ph === 'play' && A.view === 'shaft' && (ropeD(p) < RG() || !slNear(p));   // (27.12: in the shaft the rope is the only work: a pull anywhere on the screen pulls it, and the camera stays)
     const bucketScr = () => { const b = bodyOf(s.b); return scrOf(b.mid[0], b.mid[1], b.mid[2]); };
     const onBucket = (p) => { if (s.phase !== 'rim' || A.ph !== 'play' || s.f <= 0) return false; const q = bucketScr(); return q.on && Math.hypot(p.x - q.x, p.y - q.y) < Math.max(48, gripR() * 0.6); };
     const slAt = (k) => { const [x, z] = GL.sluice[k], h = A.sl[k]; return scrOf(x, F0 + 0.35 + h * 0.85, z - CW / 2 - 0.1); };

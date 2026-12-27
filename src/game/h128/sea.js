@@ -392,7 +392,7 @@ function makeSea(m, X) {
   /* ── the fingers ── */
   const tailScr = (k) => { const R = RP[k], c = DK.coil[k]; return deckScr(c[0] - R.pull * 1.4, 0.16 + R.pull * 0.3, c[1]); };
   const ringScr = (h) => { const hd = DK.handles.stbd[h === 'L' ? 0 : 1]; return deckScr(hd[0], P.top + 0.4, hd[1] + 0.5); };
-  function nearest(p, list) { let best = null, bd = 1e9; for (const [key, q] of list) { if (!q || !q.on) continue; const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < bd) { bd = d; best = key; } } return bd <= GRIP ? best : null; }
+  function nearest(p, list) { let best = null, bd = 1e9; for (const [key, q] of list) { if (!q || !q.on) continue; const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < bd) { bd = d; best = key; } } return bd <= GRIP || best === 'haul' ? best : null; }   // (the hauling end is the only grip of its phase: a pull anywhere hauls)
   const taken = (key) => [...A.fing.values()].includes(key);
   /** (the probe's measure of the play's frame) the ship's share of the screen's width (her deck's outline and her two ends), each
    *  coil's size on the screen (its torus across, px) and the least distance between two coils (px) */

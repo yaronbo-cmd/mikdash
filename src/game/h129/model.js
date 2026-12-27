@@ -115,6 +115,14 @@ export function stoneStep(st, finger, dt, others = []) {
     next.a = Math.atan2(e * vz / l, e * vx / l); next.x = Q[0] + e * Math.cos(next.a) * st.L / 2; next.z = Q[1] + e * Math.sin(next.a) * st.L / 2;
   }
   if (blockedPose(next, others)) {
+    // (a stone set close to its neighbours comes straight out: an end that cannot swing takes the whole stone along; a stone held by its
+    //  middle slides along what stops it. Only a push with no free way left is a bump)
+    const mx = (dx / d) * step, mz = (dz / d) * step, slides = finger.grip === 'mid' ? [[0, mz], [mx, 0]] : [[mx, mz], [0, mz], [mx, 0]];
+    for (const [ax, az] of slides) {
+      if (Math.hypot(ax, az) < step * 0.35) continue;
+      const w = { ...st, x: st.x + ax, z: st.z + az };
+      if (!blockedPose(w, others)) { st.x = w.x; st.z = w.z; return ev; }
+    }
     if (st.s > C.CRACK && !st.crack) { st.crack = 1; ev.push('crack'); } else ev.push('bump');
     st.s = 0; return ev;
   }

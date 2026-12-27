@@ -85,7 +85,8 @@ export function createUI(H, B) {
   async function countUp(el, from, to, ms = 700, tick = 'xpTick') {
     if (!el) return; if (less() || to <= from) { el.textContent = fmt(to); return; }
     const t0 = performance.now(); let last = 0;
-    await new Promise((res) => { const f = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (to - from) * e); el.textContent = fmt(v); if (t - last > 70 && k < 1) { last = t; snd(tick, { level: 1 }); } if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+    await new Promise((res) => { let over = 0; const fin = () => { if (over) return; over = 1; el.textContent = fmt(to); res(); }; setTimeout(fin, ms + 600);   // (a frame clock that lags must not leave the number at its start)
+      const f = () => { if (over) return; const t = performance.now(), k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (to - from) * e); el.textContent = fmt(v); if (t - last > 70 && k < 1) { last = t; snd(tick, { level: 1 }); } if (k < 1) requestAnimationFrame(f); else fin(); }; requestAnimationFrame(f); });
   }
   /** an icon flies in an arc to the purse (the number there jumps) */
   function flyTo(fromEl, kind = 'd') {

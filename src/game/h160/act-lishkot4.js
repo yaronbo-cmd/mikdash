@@ -32,7 +32,7 @@ function bake(A, x, y, z) {
   const horn = [-1, 1].map((s) => { const h = part(0.16, 0.4, 0.2, dough); h.visible = false; h.position.x = s * (W / 2 - 0.08); return h; });
   const cord = [-1, 1].map((s) => { const c = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, D0 + 0.8, 6), new T.MeshBasicMaterial({ color: '#C22A2A' })); c.rotation.x = Math.PI / 2; c.position.set(s * (W / 2 + 0.16), 0.08 + H * 0.6, 0); g.add(c); return c; });
   g.position.set(x, y, z); A.G.add(g);
-  return { sync(D) { const on = D.phase === 'mold'; for (const s of [0, 1]) { wall[s].scale.y = Math.max(0.12, on ? D.wall[s] : 1); horn[s].visible = on && D.lv === 3 && D.horns[s] > 0.05; horn[s].scale.y = Math.max(0.1, D.horns[s] || 0); horn[s].position.y = 0.08 + H * D.wall[s] + 0.2 * (D.horns[s] || 0); cord[s].visible = on; } g.visible = on; } };
+  return { sync(D) { const on = D.phase === 'mold'; for (const s of [0, 1]) { cord[s].material.color.set(D.wall[s] >= 0.6 ? '#FFE27A' : '#C22A2A'); wall[s].scale.y = Math.max(0.12, on ? D.wall[s] : 1); horn[s].visible = on && D.lv === 3 && D.horns[s] > 0.05; horn[s].scale.y = Math.max(0.1, D.horns[s] || 0); horn[s].position.y = 0.08 + H * D.wall[s] + 0.2 * (D.horns[s] || 0); cord[s].visible = on; } g.visible = on; } };
 }
 /** the oven's mouth, embers under it */
 function ovenMouth(g, x, y, t) {
@@ -53,27 +53,26 @@ export const LECHEM_ACT = stationAct({
   place: () => ({ x: LC.door.x, y: FL + 2, z: LC.door.z }),
   cam: () => (GOVA1 ? { eye: [LC.door.x + 4.4, FL + 4.5, LC.door.z + 9.4], aim: [LC.door.x - 0.9, FL + 1.9, LC.door.z + 1.6] } : LC.cam),
   build(A, D, S) { S.k = kohenMesh(A, { robe: '#EDE3C8' }); S.k.position.set(LC.door.x + 1.5, FL, LC.door.z + 1.5); if (TNUOT) { const t = tableMesh(A.T, 4, 2, 1.35); t.position.set(LC.door.x - 1, FL, LC.door.z + 2); A.G.add(t); S.b10 = bake(A, LC.door.x - 1, FL + 1.35, LC.door.z + 2); if (GOVA1) S.men9 = lechemMan(A, S, { x: LC.door.x - 1, y: FL + 1.35, z: LC.door.z + 2 }); } else A.box(4, 1, 2, A.mat('#8A6A4A'), LC.door.x - 1, FL + 0.5, LC.door.z + 2); },
-  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (S.b10) S.b10.sync(D); D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) D.raise(s, f.data.h0 + (f.y0 - f.y) / 220); } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
+  frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (S.b10) S.b10.sync(D); D.time(dt); for (const [r, s] of [['wl', 0], ['wr', 1]]) { const f = A.has(r); if (f) { const was = D.wall[s] >= 0.6, h = f.data.h0 + (f.y0 - f.y) / 220; D.raise(s, Math.abs(h - 0.6) < 0.07 ? 0.6 : h);   /* (bodkim 14: the wall clicks to the cord, what is seen is what is measured) */ if (!was && D.wall[s] >= 0.6) { A.snd('pop'); A.buzz(12); } } } for (const [r, s] of [['hl', 0], ['hr', 1]]) { const f = A.has(r); if (f) D.hornUp(s, f.data.h0 + (f.y0 - f.y) / 220); } },
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'mold') { const left = f.x < A.W / 2, horn = D.lv === 3 && f.y < A.H / 2; const side = left ? 0 : 1; f.data = { h0: horn ? D.horns[side] : D.wall[side] }; return (horn ? 'h' : 'w') + (left ? 'l' : 'r'); }
     if (D.phase === 'rada') { f.data = { t0: A.t }; return f.x < A.W / 2 ? 'rl' : 'rr'; }
-    if (D.phase === 'oven') { const cx = A.W / 2, cy = A.H / 2 + 20; if (D.lv > 1 && Math.abs(f.y - cy - 22) < 40 && Math.abs(f.x - cx) < 140) return 'loaf'; return 'peel'; }
+    if (D.phase === 'oven') { const cx = A.W / 2, cy = A.H / 2 + 20; if (D.lv > 1 && Math.abs(f.y - cy - 22) < 40 && Math.abs(f.x - cx) < 140) { f.data = { loaf: 1 }; return 'peel'; }; return 'peel'; }
     return null;
   },
   up(f, A, D, S) {
-    if (f.role === 'loaf' && Math.abs(f.x - f.x0) > 60) D.swap();
-    if (f.role === 'peel' && f.x - f.x0 > 80) D.takeOut();
+    if (f.role === 'peel') { const dx = f.x - f.x0; if (dx > 70) D.takeOut(); else if (f.data && f.data.loaf && (dx < -50 || Math.hypot(dx, f.y - f.y0) < 24)) D.swap(); }   // (bodkim 14: a swipe that began on a loaf changed places and never took it out)
     if (f.role === 'rl' || f.role === 'rr') { const v = Math.max(0, f.x0 - f.x) / Math.max(0.05, A.t - f.data.t0) / 600; S.rv = S.rv || {}; S.rv[f.role] = v; if (S.rv.rl != null && S.rv.rr != null) { D.rada(S.rv.rl, S.rv.rr); S.rv = null; } else A.pop(A.W / 2, 164, 'שני האגודלים יחד!'); }
   },
   on: { mold(e, A) { A.snd(e.d <= LP.TOL ? 'chime' : 'thud'); }, low(e, A) { A.pop(A.W / 2, 164, 'הקירות נמוכים מדי', '#FFC0A0'); }, swap(e, A) { A.snd('pop'); }, raw(e, A) { A.pop(A.W / 2, 164, 'עוד לא: הלחם עוד לבן'); }, baked(e, A) { A.pop(A.W / 2, 164, e.ok ? 'אפוי שווה' : 'צד אחד שחום מדי', e.ok ? '#FFE9A0' : '#FFC0A0'); }, crack(e, A) { A.snd('crack'); A.buzz(60); A.pop(A.W / 2, 164, 'האגודלים לא יחד: הלחם נסדק', '#FFC0A0'); }, whole(e, A) { A.snd('starPop'); }, table(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(LC.door.x, FL + 2, LC.door.z, 24); } catch (er) { /* */ } } },
-  hint(D) { return { mold: Math.min(...D.wall) >= 0.6 ? 'הדפנות בגובה החוט. הקישו "אפו"' : D.lv === 3 ? 'שני אגודלים מרימים יחד: למטה דפנות, למעלה קרנות' : 'שני אגודלים: הרימו את שתי הדפנות עד החוט האדום', oven: D.lv === 1 ? 'חכו עד ששני הלחמים זהובים, והחליקו ימינה' : 'צד אחד חם יותר: החליפו מקום. זהובים? החליקו ימינה', rada: 'שני אגודלים מחליקים שמאלה, יחד' }[D.phase] || ''; },
+  hint(D) { return { mold: Math.min(...D.wall) >= 0.6 ? 'הדפנות בגובה החוט. הקישו "אפו"' : D.lv === 3 ? 'שני אגודלים מרימים יחד: למטה דפנות, למעלה קרנות' : 'שני אגודלים: הרימו את שתי הדפנות עד החוט האדום', oven: D.lv === 1 ? 'חכו עד ששני הלחמים זהובים, והחליקו ימינה' : (Math.min(...D.b) >= LP.GOLD[0] ? 'זהובים! החליקו ימינה והוציאו' : 'צד אחד חם יותר: הקישו על לחם, והם יתחלפו'), rada: 'שני אגודלים מחליקים שמאלה, יחד' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
-    A.text(`זוג ${D.pi + 1} מתוך ${D.pairs}`, cx, 140, { px: 16 });
+    A.text(`זוג ${Math.min(D.pi + 1, D.pairs)} מתוך ${D.pairs}`, cx, 140, { px: 16 });
     if (D.phase === 'mold') { const h = 150; if (!S.b10) [0, 1].forEach((s) => { const x = cx + (s ? 90 : -110); A.rr(x, cy + 60 - h * D.wall[s], 20, h * D.wall[s], 6, '#C9A23A', '#8A6A2A', 2); if (D.lv === 3) A.rr(x + (s ? 0 : 10), cy + 60 - h * D.wall[s] - 40 * D.horns[s], 10, 40 * D.horns[s], 4, '#E9C46A'); }); if (!S.b10) A.rr(cx - 90, cy + 40, 180, 20, 8, '#D9B878'); if (!S.b10) A.seg({ x: cx - 130, y: cy + 60 - h * 0.6 }, { x: cx + 130, y: cy + 60 - h * 0.6 }, 'rgba(255,255,255,.4)', 2, [6, 6]); S.bt = [{ ...bigBtn(A, cx, A.H - 70, '🔥', 'אפו', Math.min(...D.wall) >= 0.6, 36), go: () => D.setMold() }]; if (Math.min(...D.wall) < 0.6) { const L = A.left(), R = A.right(); guide(A, L, { x: L.x, y: L.y - 100 }); guide(A, R, { x: R.x, y: R.y - 100 }); } else if (!A.F.size) A.hand(cx, A.H - 62); }
     if (D.phase === 'oven') {   // (rule 67 r1: no bar and no window: the colour through the oven's mouth; waiting never burns)
-      if (S.b10) { ovenMouth(A.g, cx, cy + 10, A.t); for (let i = 0; i < 2; i++) panimPic(A.g, cx + (D.at[i] ? 70 : -70), cy + 44, 104, Math.min(1, D.b[i] / 1.1), D.gold(i)); if (D.gold(0) && D.gold(1)) guide(A, { x: cx - 60, y: cy + 90 }, { x: cx + 110, y: cy + 90 }); return; }   // ── tzevet-10 ──
+      if (S.b10) { ovenMouth(A.g, cx, cy + 10, A.t); for (let i = 0; i < 2; i++) panimPic(A.g, cx + (D.at[i] ? 70 : -70), cy + 44, 104, Math.min(1, D.b[i] / 1.1), D.gold(i)); if (Math.min(...D.b) >= LP.GOLD[0]) guide(A, { x: cx - 60, y: cy + 90 }, { x: cx + 110, y: cy + 90 }); else if (D.lv > 1 && Math.abs(D.b[0] - D.b[1]) > 0.25 && D.b[D.at[0] ? 1 : 0] > D.b[D.at[0] ? 0 : 1] && !A.F.size) A.hand(cx - 70, cy + 40); return; }   // ── tzevet-10 ──
       A.rr(cx - 170, cy - 70, 340, 170, 80, '#3A2418', '#8A5A3A', 6); A.rr(cx - 150, cy - 40, 300, 120, 60, `rgba(255,${120 + 40 * Math.sin(A.t * 3) | 0},40,.35)`);
       if (D.lv > 1) A.text('🔥 חם', cx - 90, cy - 54, { px: 13 });
       for (let i = 0; i < 2; i++) { const k = Math.min(1, D.b[i] / 1.1), x = cx + (D.at[i] ? 70 : -70); A.rr(x - 55, cy, 110, 44, 16, `rgb(${235 - 25 * k | 0},${225 - 85 * k | 0},${190 - 140 * k | 0})`, D.gold(i) ? '#FFD24A' : 'rgba(80,50,20,.6)', D.gold(i) ? 4 : 2); }
@@ -97,20 +96,21 @@ export const BENACHIYA_ACT = stationAct({
     if (D.phase === 'serve') { const j = jugAt(A, D, f); if (j >= 0) { S.j = j; return 'cup'; } }
     return null;
   },
-  move(f, A, D, S) { if (f.role === 'swirl' && S.last) { const d = Math.hypot(f.x - S.last.x, f.y - S.last.y); S.last = { x: f.x, y: f.y }; D.swirlBy(d / 900); } },
+  move(f, A, D, S) { if (f.role === 'swirl' && S.last) { const d = Math.hypot(f.x - S.last.x, f.y - S.last.y); S.last = { x: f.x, y: f.y }; D.swirlBy(d / 620); } },
   up(f, A, D, S) { if (f.role === 'cup') { const q = clamp((f.y0 - f.y) / (A.H < 460 ? 150 : 200), 0, 1); const r = D.serve(S.j, q); if (r === 'bad') A.pop(A.W / 2, 164, 'מהכד הזה לא מוזגים', '#FFC0A0'); else A.snd('pop'); } },
-  on: { sign(e, A) { A.snd('chime'); }, sorted(e, A) { A.snd(e.ok ? 'starPop' : 'thud'); if (!e.ok) A.pop(A.W / 2, 164, 'הסימן אמר אחרת', '#FFC0A0'); }, serve(e, A) { A.pop(A.W / 2, 164, 'הכהנים באים: מזגו מכד טוב, עד הקו'); }, cup(e, A) { if (!e.ok) A.pop(A.W / 2, 164, 'לא בקו', '#FFC0A0'); } },
-  hint(D) { if (D.phase === 'sort') return D.sample < 0.3 ? 'גררו למעלה: מוזגים מעט לכוס' : D.sign() ? 'הסתכלו ביין: לאיזה מדף?' : 'סובבו את הכוס בעיגולים: השמרים יראו'; return 'גררו מכד טוב למעלה: הכוס מתמלאת עד הקו'; },
+  on: { sign(e, A) { A.snd('chime'); }, sorted(e, A) { A.snd(e.ok ? 'starPop' : 'thud'); if (!e.ok) A.pop(A.W / 2, 164, e.good ? 'היין צלול, והוא טוב. בחרו שוב' : 'היין עכור, והוא מזיק. בחרו שוב', '#FFC0A0'); }, serve(e, A) { A.pop(A.W / 2, 164, 'הכהנים באים: מזגו מכד טוב, עד הקו'); }, cup(e, A) { if (!e.ok) A.pop(A.W / 2, 164, 'לא בקו', '#FFC0A0'); } },
+  hint(D) { if (D.phase === 'sort') return D.sample < 0.3 ? 'גררו למעלה: מוזגים מעט לכוס' : D.sign() ? (D.lv === 1 ? 'יין צלול טוב לבטן. יין עכור מזיק. ומה כאן?' : 'הסתכלו ביין: לאיזה מדף?') : 'סובבו את הכוס בעיגולים: השמרים יראו'; return 'גררו מכד טוב למעלה: הכוס מתמלאת עד הקו'; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2;
     D.jugs.forEach((j, i) => { const p = jugPos(A, D, i), cur = D.phase === 'sort' && i === D.ji; A.rr(p.x - 20, p.y - 30, 40, 60, 12, '#8A5A3A', cur ? '#FFD24A' : j.known ? (j.good ? '#9FD08A' : '#E07A5A') : '#5A3A2A', cur ? 4 : 3); A.text(j.known ? (j.good ? '✓' : '✗') : '?', p.x, p.y, { px: 18 }); });
     const low = A.H < 460, cy9 = low ? 218 : cy; if (!low) A.text('המדף', cx, 140, { px: 14 });
     if (D.phase === 'sort') {
       const cy = cy9, s = D.sign(), r = 60; A.disc(cx, cy + 40, r, 'rgba(240,230,220,.3)', '#FFE9A0', 3); A.disc(cx, cy + 40 + r * (1 - D.sample) * 0.5, r * Math.sqrt(D.sample) * 0.9, '#7A1A3A');
+      if (D.sample >= 0.3 && !s && A.g) { A.g.save(); A.g.lineWidth = 7; A.g.lineCap = 'round'; A.g.strokeStyle = 'rgba(255,255,255,.25)'; A.g.beginPath(); A.g.arc(cx, cy + 40, r + 9, 0, 7); A.g.stroke(); A.g.strokeStyle = '#FFD24A'; A.g.beginPath(); A.g.arc(cx, cy + 40, r + 9, -1.571, -1.571 + 6.283 * D.swirl); A.g.stroke(); A.g.restore(); }   // (bodkim 14: the first slow rounds are seen to count)
       if (D.swirl > 0) A.seg({ x: cx + Math.cos(A.t * 8) * 30, y: cy + 40 + Math.sin(A.t * 8) * 30 }, { x: cx + Math.cos(A.t * 8 + 1) * 30, y: cy + 40 + Math.sin(A.t * 8 + 1) * 30 }, 'rgba(255,255,255,.4)', 3);
       if (s) { S.sAt = S.sAt == null ? A.t : S.sAt; const u = Math.min(1, (A.t - S.sAt) / 1.6);   // (rule 67 r1, Gemini: no words; the wine shows it: the lees sink in the good, swirl up in the harmful) [מח]
-        if (s === 'clear') { for (let k = 0; k < 10; k++) A.disc(cx - 40 + k * 9, cy + 40 + 10 + 40 * u - (k % 3) * 3 * (1 - u), 3, 'rgba(60,20,20,.9)'); A.disc(cx - 14, cy + 20, 8, 'rgba(255,255,255,.35)'); }
-        else { A.disc(cx, cy + 40, 50, 'rgba(190,150,140,.35)'); for (let k = 0; k < 14; k++) A.disc(cx + Math.cos(A.t * 2 + k) * (12 + k * 3), cy + 40 + Math.sin(A.t * 2.4 + k * 1.3) * 30 - 10 * u, 3, 'rgba(90,50,40,.85)'); } }
+        if (s === 'clear') { for (let k = 0; k < 10; k++) A.disc(cx - 27 + k * 6, cy + 40 + 8 + 38 * u - (k % 3) * 3 * (1 - u), 3, 'rgba(60,20,20,.9)'); A.disc(cx - 14, cy + 20, 8, 'rgba(255,255,255,.35)'); }
+        else { A.disc(cx, cy + 40, 50, 'rgba(190,150,140,.35)'); for (let k = 0; k < 14; k++) A.disc(cx + Math.cos(A.t * 2 + k) * (10 + k * 2.2), cy + 40 + Math.sin(A.t * 2.4 + k * 1.3) * 30 - 6 * u, 3, 'rgba(90,50,40,.85)'); } }
       else S.sAt = null;
       if (!s) { if (D.sample < 0.3) guide(A, { x: cx + 130, y: A.H - 70 }, { x: cx + 130, y: A.H - 170 }); else if (!A.F.size) A.hand(cx + 46 * Math.cos(A.t * 3), cy + 44 + 34 * Math.sin(A.t * 3)); }
       if (s) S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '✓', 'למדף הטוב'), go: () => D.sort(true) }, { ...bigBtn(A, A.left().x, A.left().y, '✗', 'למדף המזיק'), go: () => D.sort(false) }];

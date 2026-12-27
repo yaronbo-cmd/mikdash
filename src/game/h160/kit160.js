@@ -55,7 +55,7 @@ export function stationAct(spec) {
           hint(A);   // (27.12: every frame, so that the line never names a thing that has just changed)
           A.drain(D, () => A.at());
         },
-        draw(g, A) { if (spec.law) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); },
+        draw(g, A) { const on9 = spec.law && !(spec.lawFor && A.t > spec.lawFor); if (spec.lawFor && !spec.hintY) A.hintY = on9 ? 90 : 52;   /* (bodkim 14: a law that was read goes, the bar comes back) */ if (on9) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); },
         at() { return spec.place ? spec.place(D, S) : null; },
         dbg() { return { phase: D.phase, pts: D.pts, max: D.max, done: D.done, ...(spec.dbg ? spec.dbg(D, S) : {}) }; },
         dispose(A) { quiet(false); if (spec.dispose) try { spec.dispose(A, D, S, X); } catch (e) { /* */ } },

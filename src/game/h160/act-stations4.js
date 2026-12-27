@@ -284,7 +284,7 @@ export const MACHTA_ACT = stationAct({
     S.sil.rotation.z = f ? clamp((f.y0 - f.y) / 180, 0, 1) * 1.1 : 0; S.gold.position.z = MA.pour.z + D.aim * 0.6;
   },
   claim(f, A, D, S) {
-    if (D.phase === 'take') { if (hitBtn(f, S.as)) { D.pushAside(); A.snd('ui'); } else if (hitBtn(f, S.sc)) { const r = D.scoop(); A.snd(r === 'inner' ? 'pop' : 'thud'); if (r === 'outer') A.pop(A.W / 2, 160, 'גחלים כבויות מבחוץ: קודם הזיזו אותן', '#FFC0A0'); } return null; }
+    if (D.phase === 'take') { if (hitBtn(f, S.as)) { D.pushAside(); A.snd('ui'); } else if (hitBtn(f, S.sc)) { if (GOVA1 && D.outer < (D.lv === 1 ? 1 : 2)) { A.snd('thud'); A.buzz(25); if (S.m10) S.m10.stick(); A.pop(A.W / 2, 164, 'הכף נתקעה בגחלים הכבויות: פנו אותן', '#FFC0A0'); } else { const r = D.scoop(); A.snd(r === 'inner' ? 'pop' : 'thud'); if (r === 'outer') A.pop(A.W / 2, 160, 'גחלים כבויות מבחוץ: קודם הזיזו אותן', '#FFC0A0'); } }   /* (bodkim 14: a tap too early skipped the first work) */ return null; }
     if (D.phase === 'pour') return f.x < A.W / 2 ? 'aim' : 'tilt';
     if (D.phase === 'sweep') { const i = coalAt(A, D, f); if (i < 0) return null; f.data = { i }; return 'coal'; }
     if (D.phase === 'psachter') return 'cover';
@@ -292,7 +292,7 @@ export const MACHTA_ACT = stationAct({
   },
   move(f, A, D) { if (f.role === 'aim') D.setAim((f.x - A.left().x) / 120); },
   up(f, A, D) {
-    if (f.role === 'coal') { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 16) { if (D.tap(f.data.i)) A.snd('pop'); return; } const r = Math.abs(dx) > Math.abs(dy) ? D.push(f.data.i, -Math.sign(dx), 0) : D.push(f.data.i, 0, Math.sign(dy)); if (r === 'stuck') A.pop(A.W / 2, 164, 'הגחלת תקועה בחריץ: הקישו עליה', '#FFC0A0'); }
+    if (f.role === 'coal') { const dx = f.x - f.x0, dy = f.y - f.y0; if (Math.hypot(dx, dy) < 16) { if (D.tap(f.data.i)) A.snd('pop'); return; } const H9 = Math.abs(dx) > Math.abs(dy), n9 = GOVA1 ? Math.max(1, Math.round((H9 ? Math.abs(dx) : Math.abs(dy)) / mcOrg(A).c)) : 1; let r = null; for (let k = 0; k < n9; k++) { const q = H9 ? D.push(f.data.i, -Math.sign(dx), 0) : D.push(f.data.i, 0, Math.sign(dy)); if (!k || q === 'in') r = q; if (q !== 'ok') break; }   /* (bodkim 14: the coal goes as far as the finger) */ if (r === 'stuck') A.pop(A.W / 2, 164, 'הגחלת תקועה בחריץ: הקישו עליה', '#FFC0A0'); }
     if (f.role === 'cover') { const o = mcOrg(A); D.psachter((A.W - f.x - o.x) / o.c - 0.5, (f.y - o.y) / o.c - 0.5); }
   },
   on: { aside(e, A, D, S) { if (S.m10) S.m10.aside(e.n); }, scoop(e, A, D, S) { if (S.m10) S.m10.scoop(); }, pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
@@ -301,7 +301,7 @@ export const MACHTA_ACT = stationAct({
   draw(A, D, S) {
     const R = A.right(), L = A.left();
     if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); if (!A.F.size) { const q = D.outer < (D.lv === 1 ? 1 : 2) ? L : R; A.hand(q.x, q.y + 8); } return; }
-    if (D.phase === 'pour' && S.m10) { if (S.m10.at !== 'foot') return; const f = A.has('tilt'); A.text(`כסף ${D.silver.toFixed(1)} קב · זהב ${D.gold.toFixed(1)}/3`, A.W / 2, 150, { px: 15 }); A.button(L.x, L.y, 40, '↔', { label: 'זהב' }); A.button(R.x, R.y, 40, '⤴', { label: 'הטו' }); if (!f && D.silver > 3.99) A.hand(R.x, R.y - 60); return; }
+    if (D.phase === 'pour' && S.m10) { if (S.m10.at !== 'foot') return; const f = A.has('tilt'); A.text(`כסף ${D.silver.toFixed(1)} קב · זהב ${D.gold.toFixed(1)}/3`, A.W / 2, 150, { px: 15 }); A.button(L.x, L.y, 40, '↔', { label: 'זהב' }); A.button(R.x, R.y, 40, '⤴', { label: 'הטו' }); if (!A.F.size && D.silver > 0.05) A.hand(R.x, R.y - 60); return; }
     if (D.phase === 'pour') {
       const cx = A.W / 2, cy = A.H / 2 - 20, f = A.has('tilt'), t = f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, sx = cx + D.drift * 140, gx = cx + D.aim * 140;
       A.rr(cx - 80, cy - 90, 160, 28, 12, '#C8CCD2', '#8A8E94', 3); A.text(`כסף ${D.silver.toFixed(1)} קב`, cx, cy - 76, { px: 13, c: '#222', stroke: false });
@@ -317,7 +317,7 @@ export const MACHTA_ACT = stationAct({
     for (const g of D.grooves) if (g.stuck) A.rr(A.W - (o.x + (g.x + 1) * o.c) + 6, o.y + (g.y + 0.5) * o.c - 4, o.c - 12, 8, 4, 'rgba(60,40,20,.8)');
     D.coals.forEach((q) => { if (q.in) return; if (GOVA1 && A.g) { coalPic(A.g, A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.36, q.x * 7 + q.y * 3 + 1, A.t); return; } A.disc(A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.3, '#FF6A1A', '#FFD24A', 2); });
     if (D.phase === 'psachter') { const f = A.has('cover'); const p = f || { x: A.W / 2, y: A.H - 90 }; A.disc(p.x, p.y, o.c * MC.COVER, 'rgba(150,150,160,.55)', '#E0E0E8', 3); A.text('פסכתר', p.x, p.y, { px: 14 }); }
-    if (D.phase === 'sweep') { A.text(`דחיפות ${D.pushes} · יעד ${D.par}`, A.W / 2, A.H - (A.H < 460 ? 14 : 30), { px: 14 }); const q = D.coals.find((c) => !c.in && c.y >= 1) || D.coals.find((c) => !c.in); if (q && D.pushes < 3) { const p = { x: A.W - (o.x + (q.x + 0.5) * o.c), y: o.y + (q.y + 0.5) * o.c }; guide(A, p, { x: p.x - o.c * 2.2, y: p.y }); } }
+    if (D.phase === 'sweep') { A.text(GOVA1 ? ((q) => (q === 1 ? 'נשארה גחלת אחת' : `נשארו ${q} גחלים`))(D.coals.filter((c) => !c.in).length) : `דחיפות ${D.pushes} · יעד ${D.par}`, A.W / 2, A.H - (A.H < 460 ? 14 : 30), { px: 14 }); const q = D.coals.find((c) => !c.in && c.y >= 1) || D.coals.find((c) => !c.in); if (q && D.pushes < 3) { const p = { x: A.W - (o.x + (q.x + 0.5) * o.c), y: o.y + (q.y + 0.5) * o.c }; guide(A, p, { x: p.x - o.c * 2.2, y: p.y }); } }
   },
 });
 // (the sweep grid is drawn mirrored — x grows to the LEFT, toward the amah — so a swipe left pushes a coal toward it)
@@ -342,7 +342,7 @@ export const MAGREFA_ACT = stationAct({
   frame(dt, A, D, S, X) {
     if (S.men9) S.men9(dt, D); if (!S.show) return; S.show.t += dt; const t = S.show.t;
     if (!S.show.b2 && t > 0.7) { S.show.b2 = 1; A.snd('ui'); A.buzz(10); }
-    if (!S.show.b3 && t > 1.4) { S.show.b3 = 1; A.snd('thud'); A.buzz(30); }
+    if (!S.show.b3 && t > 1.4) { S.show.b3 = 1; A.snd('thud'); A.buzz(30); if (GOVA1) { const go9 = D.lv === 1 ? null : D.lv === 2 ? D.lit : D.target, at9 = D.lv === 2 ? D.land : D.stop, ok = go9 == null ? D.power >= 0.4 : at9 === go9; A.pop(A.W / 2, 164, go9 == null ? (ok ? 'זריקה רחוקה!' : 'זריקה קצרה. משכו חזק יותר') : ok ? 'בול על האבן המוארת!' : 'קרוב. האבן המוארת הייתה ליד', ok ? '#FFE9A0' : '#FFC0A0'); } }
     if (!S.show.v && t > 1.8) { S.show.v = 1; const loud = D.power; A.snd('fanfare'); A.buzz([40, 30, 60]); try { const h = MF.high, k = 0.45 + 0.55 * loud; X.shot([MF.from.x + (h.eye[0] - MF.from.x) * k, FL + (h.eye[1] - FL) * k, (h.eye[2]) * k], h.aim, 1.2); } catch (e) { /* */ } }
     if (!S.show.end && t > 4.6) { S.show.end = 1; D.after(); }
   },

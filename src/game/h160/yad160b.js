@@ -6,7 +6,7 @@
  *   benachiyaMan  he lifts the cup to the light and turns it; at the serving he pours from the jug
  *   neilahMen     two men shut each gate that is picked, and the eye is with them (it was one dot in the whole night court)
  * Each maker gives a function called once a frame; off with ?gova=0. */
-import { FL, kohenMesh } from './kit160.js';
+import { FL, kohenMesh, lambMesh } from './kit160.js';
 import { kliMesh } from '../dmuyot/kelim.js';
 import { wicker } from '../olam/tnu-props.js';
 import { go, at, hands } from '../h159/yad159.js';
@@ -39,10 +39,12 @@ export function chatatMan(A, S, K4) {
 const YI = 13.5;   /* (the court of Israel, by Nikanor's gate, is 2.5 below the kohanim's: Middot 2:6. Hands reckoned from the upper floor bent everybody) */
 export const NIKCAM = (K4) => ({ eye: [K4.nikanor.x - 5.4, YI + 4.4, K4.nikanor.z + 5.6], aim: [K4.nikanor.x + 0.9, YI + 2.5, K4.nikanor.z + 0.7] });
 export function yoledetMen(A, S, K4) {
-  const T = A.T, x = K4.nikanor.x, z = K4.nikanor.z, b = wicker(0.62, true), k = kohenMesh(A), H = hands(T, k), M = hands(T, S.m), v = new T.Vector3(); A.G.add(b);
+  const T = A.T, x = K4.nikanor.x, z = K4.nikanor.z, b = wicker(0.62, true), k = kohenMesh(A), H = hands(T, k), M = hands(T, S.m), v = new T.Vector3(), lamb = lambMesh(A); let bi = 0; const doves = b.children.filter((q) => q.name === 'dove'); A.G.add(b); lamb.position.set(x + 1.5, YI, z + 2.1); lamb.rotation.y = -Math.PI / 2 - 0.5;
   S.m.position.set(x + 2.1, YI, z + 0.9); S.m.rotation.y = -Math.PI / 2 + 0.2; S.f.position.set(x + 3.6, YI, z - 0.7); S.f.rotation.y = -Math.PI / 2; k.position.set(x - 0.3, YI, z + 0.5); k.rotation.y = Math.PI / 2 + 0.15; let u = 0, t = 0;
   return (dt, D) => {
-    t += dt; const his = D.phase === 'order' || D.phase === 'blood'; u += ((his ? 1 : 0) - u) * Math.min(1, dt * 3); if (D.phase === 'home') { M.on = false; H.on = false; b.visible = false; k.userData.dmutAct = 'greet'; go(S.m, x + 9, z + 1.2, Math.PI / 2, dt, 'idle', 2.4); return; }
+    t += dt; const his = D.phase === 'order' || D.phase === 'blood'; u += ((his ? 1 : 0) - u) * Math.min(1, dt * 3); const its = D.items ? D.items() : []; lamb.visible = its.includes('lamb') && D.phase !== 'home' && !D.done; doves.forEach((q, i) => { q.visible = i < its.length - (its.includes('lamb') ? 1 : 0); });   /* (bodkim 14: the basket shows what is written) */
+    if (D.bi !== bi) { bi = D.bi; if (!D.done) S.m.position.x = x + 8; }
+    if (D.phase === 'home' || D.done) { M.on = false; H.on = false; b.visible = false; k.userData.dmutAct = 'greet'; if (D.done) go(S.m, x + 9, z + 1.2, Math.PI / 2, dt, 'idle', 2.4); else go(S.m, x + 2.1, z + 0.9, -Math.PI / 2 + 0.2, dt); return; }
     b.visible = true; k.userData.dmutAct = 'idle'; go(S.m, x + 2.1, z + 0.9, -Math.PI / 2 + 0.2, dt); at(S.m, v, 0.85, 0, 1.72); const a = v.clone(); at(k, v, 0.8, 0, 1.75); a.lerp(v, u); b.position.set(a.x, a.y - 0.3 + 0.02 * Math.sin(t * 1.3), a.z); b.rotation.y = -Math.PI / 2; b.children.forEach((q, i) => { if (q.name === 'dove') q.rotation.y = (i % 2 ? 0.5 : -0.5) + 0.35 * Math.sin(t * 0.8 + i * 2.1) * (Math.sin(t * 0.37 + i) > 0 ? 1 : 0.2); }); M.on = u < 0.6; H.on = true;
     M.R.set(a.x + 0.1, a.y - 0.05, a.z - 0.34); M.L.set(a.x + 0.1, a.y - 0.05, a.z + 0.34); if (u > 0.35) { H.R.set(a.x - 0.05, a.y - 0.08, a.z + 0.34); H.L.set(a.x - 0.05, a.y - 0.08, a.z - 0.34); } else { at(k, H.R, 0.75, 0.35, 1.6); at(k, H.L, 0.75, -0.35, 1.6); }
   };
@@ -59,12 +61,12 @@ export function lechemMan(A, S, o) {
 }
 
 export function benachiyaMan(A, S, BN) {
-  const T = A.T, k = S.k, H = hands(T, k), cup = kliMesh('42-mizrak-v3', { h: 0.36, metal: 0.9 }), jug = kliMesh('52-kad-shemen-v3', { h: 0.95 }), wine = new T.Mesh(new T.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#7A1A3A', roughness: 0.2 })), v = new T.Vector3(); A.G.add(cup, jug, wine);
+  const T = A.T, k = S.k, H = hands(T, k), cup = kliMesh('42-mizrak-v3', { h: 0.36, metal: 0.4 }), jug = kliMesh('52-kad-shemen-v3', { h: 0.95 }), wine = new T.Mesh(new T.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#7A1A3A', roughness: 0.2 })), v = new T.Vector3(); A.G.add(cup, jug, wine);
   k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); k.rotation.y = 0.55; let t = 0, tl = 0, up = 0;
   return (dt, D) => {
     t += dt; const f = A.has('pour') || A.has('cup'), sw = A.has('swirl'); k.userData.dmutAct = 'idle'; tl += ((f ? 1 : 0) - tl) * Math.min(1, dt * 7); up += ((D.phase === 'sort' && D.sample >= 0.3 && !f ? 1 : 0) - up) * Math.min(1, dt * 4);
-    at(k, v, 0.82, 0.12 + 0.05 * (sw ? Math.sin(t * 8) : 0), 1.85 + 0.85 * up); cup.position.set(v.x, v.y, v.z + (sw ? 0.05 * Math.cos(t * 8) : 0)); wine.position.set(cup.position.x, v.y + 0.12 + 0.18 * Math.min(1, D.sample || 0.6), cup.position.z); at(k, H.R, 0.76, 0.3, v.y - FL + 0.12);
-    at(k, v, 0.72, -0.5 + 0.22 * tl, 1.55 + 0.75 * tl); jug.position.copy(v); jug.rotation.set(0, k.rotation.y, 0); jug.rotateZ(-1.15 * tl); at(k, H.L, 0.7, -0.62 + 0.2 * tl, 2.0 + 0.55 * tl);
+    at(k, v, 0.82, 0.12 + 0.05 * (sw ? Math.sin(t * 8) : 0), 1.75 + 0.3 * up); cup.position.set(v.x, v.y, v.z + (sw ? 0.05 * Math.cos(t * 8) : 0)); wine.position.set(cup.position.x, v.y + 0.12 + 0.18 * Math.min(1, D.sample || 0.6), cup.position.z); at(k, H.R, 0.76, 0.3, v.y - FL + 0.12);
+    at(k, v, 0.72, -0.5 + 0.22 * tl, 1.55 + 0.75 * tl); jug.position.copy(v); jug.rotation.set(0, k.rotation.y, 0); jug.rotateZ(1.15 * tl); at(k, H.L, 0.7, -0.62 + 0.2 * tl, 2.0 + 0.55 * tl);
   };
 }
 

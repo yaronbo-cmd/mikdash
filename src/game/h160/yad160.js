@@ -37,7 +37,8 @@ export function gateMen(A, k, HF, o = {}) {
 export function magrefaMan(A, S, MF) {
   const T = A.T, k = S.k, H = hands(T, k), sh = new T.Group(), kl = kliMesh('55-magrefa-v3', { len: 2.7, metal: 0.8 }); kl.rotation.z = Math.PI / 2; kl.position.x = 0.12; sh.add(kl); A.G.add(sh);
   const hx = MF.from.x, hz = MF.from.z + 1, yaw = -Math.PI / 2; k.position.set(hx, FL, hz); k.rotation.y = yaw; let back = 0; const a = new T.Vector3(), b = new T.Vector3(), g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } };
-  let fl = null;
+  let fl = null; const mark = new T.Mesh(new T.RingGeometry(0.95, 1.2, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.85, depthWrite: false })); mark.visible = false; A.G.add(mark);   // (bodkim 14: where it came to rest)
+  const top = (x, z) => Math.max(...[-0.7, 0, 0.7].flatMap((i) => [-1.3, 0, 1.3].map((j) => g(x + i, z + j))));
   return (dt, D) => {
     go(k, hx, hz, yaw, dt); const f = A.has('pull'), w = f ? clamp((f.y - f.y0) / (A.H < 460 ? 170 : 240), 0, 1) : 0;
     if (!S.show) { back += (w - back) * Math.min(1, dt * 8); at(k, sh.position, 0.62 - 0.5 * back, 0.28 + 0.3 * back, 1.75 - 0.25 * back); sh.rotation.set(0.35 * back, 0, 0.75 + 0.75 * back); H.on = true; }
@@ -45,8 +46,9 @@ export function magrefaMan(A, S, MF) {
       const t = S.show.t; if (!fl) { const u = (D.path.length ? Math.floor(D.path[0] / 5) : 1), v = Math.floor(D.stop / 5); at(k, a, 1.5, 0.1, 2.6); fl = { a: a.clone(), x1: hx - 4.2 - u * 2.1, x2: hx - 5.2 - Math.max(u, v) * 2.4, z: hz + 1.6 * (D.dir || 0) }; }
       back += (-1 - back) * Math.min(1, dt * 16); H.on = t < 0.5;
       if (t < 0.16) { const u = t / 0.16; at(k, sh.position, 0.1 + 1.4 * u, 0.5 - 0.4 * u, 1.5 + 1.1 * u); sh.rotation.z = 1.5 - 1.9 * u; }
-      else if (t < 0.72) { const u = (t - 0.16) / 0.56; b.set(fl.x1, g(fl.x1, fl.z) + 0.25, fl.z); sh.position.lerpVectors(fl.a, b, u); sh.position.y += 4.6 * u * (1 - u); sh.rotation.set(0, 0, -0.4 + 7.2 * u); }
-      else { const u = Math.min(1, (t - 0.72) / 0.7), e = 1 - (1 - u) * (1 - u), x = fl.x1 + (fl.x2 - fl.x1) * e; sh.position.set(x, g(x, fl.z) + 0.14 + 0.35 * Math.abs(Math.sin(u * 9)) * (1 - u) * (1 - u), fl.z + 0.3 * e); sh.rotation.set(0, 1.4 * e, Math.PI / 2 + 0.16 * Math.sin(u * 22) * (1 - u)); }
+      else if (t < 0.72) { const u = (t - 0.16) / 0.56; b.set(fl.x1, top(fl.x1, fl.z) + 0.4, fl.z); sh.position.lerpVectors(fl.a, b, u); sh.position.y += 4.6 * u * (1 - u); sh.rotation.set(0, 0, -0.4 + 7.2 * u); }
+      else { const u = Math.min(1, (t - 0.72) / 0.7), e = 1 - (1 - u) * (1 - u), x = fl.x1 + (fl.x2 - fl.x1) * e; { const m = u >= 1; mark.visible = m; if (m) mark.position.set(x, top(x, fl.z) + 0.06, fl.z + 0.3); }
+        sh.position.set(x, top(x, fl.z) + 0.3 + 0.35 * Math.abs(Math.sin(u * 9)) * (1 - u) * (1 - u), fl.z + 0.3 * e); sh.rotation.set(0, 1.4 * e, Math.PI / 2 + 0.16 * Math.sin(u * 22) * (1 - u)); }
     }
     if (H.on) { sh.updateMatrixWorld(); sh.localToWorld(H.R.set(0, 0.55, 0)); sh.localToWorld(H.L.set(0, -0.2, 0)); }
   };

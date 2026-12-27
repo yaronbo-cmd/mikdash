@@ -85,8 +85,8 @@ function men(G) {
 const CSS = `body.knisa-on>*:not(#c):not(.knisa){visibility:hidden!important}
 .knisa{position:fixed;inset:0;z-index:90;touch-action:none;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#FFF6E2;user-select:none;-webkit-user-select:none}
 .knisa .kn-b{position:absolute;inset:0;background:#0A0D18;transition:opacity 1.6s;pointer-events:none}
-.knisa .kn-t{position:absolute;left:16%;right:16%;top:max(12px,env(safe-area-inset-top));text-align:center;font-size:clamp(16px,4.6vh,26px);font-weight:700;line-height:1.35;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.75);opacity:0;transition:opacity .7s;pointer-events:none}
-.knisa .kn-t small{display:block;font-size:.66em;font-weight:500;opacity:.88}
+.knisa .kn-t{position:absolute;left:16%;right:16%;top:max(12px,env(safe-area-inset-top));text-align:center;font-size:clamp(16px,4.6vh,26px);font-weight:700;line-height:1.35;text-shadow:0 0 2px #1a1208,0 1px 3px #000,0 0 6px rgba(20,12,4,.9),0 0 16px rgba(20,12,4,.8);opacity:0;transition:opacity .7s;pointer-events:none}
+.knisa .kn-t small{display:block;font-size:.76em;font-weight:600}
 .knisa .kn-s{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:72px;height:48px;border-radius:24px;border:1px solid rgba(255,236,190,.55);background:rgba(20,18,30,.35);color:#FFF6E2;font:600 17px Heebo,system-ui,sans-serif}
 .knisa .kn-j{position:absolute;width:108px;height:108px;margin:-54px;border-radius:50%;border:2px solid rgba(255,240,205,.55);background:rgba(255,240,205,.08);opacity:0;transition:opacity .25s;pointer-events:none}
 .knisa .kn-j i{position:absolute;left:30px;top:30px;width:48px;height:48px;border-radius:50%;background:rgba(255,240,205,.6)}`;

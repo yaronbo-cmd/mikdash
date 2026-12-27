@@ -2,6 +2,7 @@
  * went on by itself: the share floated after the finger, the blood reached the corner with nobody there, the cut was a line in the air.
  * Here the kohen stands where the work is, walks to it on his feet, and both his hands are on the thing. Each maker gives a function that
  * act-stations3.js calls once a frame, after its own rules. Off with ?gova=0 (the old pictures stay as they were). */
+import * as THREE from 'three';
 import { FL, TOP, kohenMesh } from './kit159.js';
 import { kliMesh } from '../dmuyot/kelim.js';
 import { share } from '../olam/tnu-ezrach.js';
@@ -94,17 +95,28 @@ export function nituachMen(A, S, NI, D) {
 
 /* ── the great pyre: the share is on his two arms, he goes along the fire's rim as the finger goes, and throws it to its place ── */
 export const HAACAM = { eye: [-16.6, 34.6, 3.6], aim: [-32.4, 27.4, -3.4] };
+/** what each name of the work looks like (27.12, the testers: "the wine" was a leg of meat and "the chavitin" a jug); `laid`: what is given to the fire, without its vessel */
+export function haalaaShare(L, laid) {
+  const i = { rosh: 0, yad: 1, oketz: 2, chaze: 3, dofen: 4, kravayim: 5 }[L && L.k]; if (i != null) return share(i);
+  if (!L) return new THREE.Group();
+  if (L.k === 'solet' && !laid) return share(6);
+  const g = new THREE.Group(), put = (q, c, x, y, z, m = 0) => { const o = new THREE.Mesh(q, new THREE.MeshStandardMaterial({ color: c, roughness: m ? 0.3 : 0.9, metalness: m })); o.position.set(x, y, z); o.castShadow = true; g.add(o); };
+  if (L.k === 'solet') { put(new THREE.SphereGeometry(0.5, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.5, 1), '#F6EFDD', 0, 0, 0); return g; }
+  if (!laid) put(new THREE.CylinderGeometry(0.62, 0.5, 0.07, 24), '#D5DAE2', 0, -0.08, 0, 0.75);
+  for (let j = 0; j < 6; j++) put(new THREE.CylinderGeometry(0.2, 0.21, 0.09, 16), j % 2 ? '#C98F3E' : '#DDA850', j < 5 ? 0.34 * Math.cos(j * 1.257) : 0, j < 5 ? 0.01 : 0.09, j < 5 ? 0.34 * Math.sin(j * 1.257) : 0);
+  return g;
+}
 export function haalaaMen(A, S, HL, D) {
   const T = A.T, k = kohenMesh(A), H = hands(T, k), m = kohenMesh(A), Hm = hands(T, m), P = HL.pyre, X0 = P.x - 5.9, v = new T.Vector3(), a0 = new T.Vector3(); let li = D.li, give = 1, back = 0, fly = [], t = 0;
   k.position.set(X0, TOP, P.z); k.rotation.y = Math.PI / 2; m.position.set(X0 - 0.2, TOP, P.z + 2.1); m.rotation.y = Math.PI / 2;
   const ring = new T.Mesh(new T.RingGeometry(1.0, 1.16, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#FFE2A0', transparent: true, opacity: 0.85, depthWrite: false, depthTest: false })); ring.visible = false; S.aim = ring; A.G.add(ring); ring.position.set(P.x - 3, TOP + 1.2, P.z);
-  let next = share((D.li + 1) % 8); next.scale.setScalar(1.15); A.G.add(next);
+  let next = haalaaShare(D.loads[D.li + 1]); next.scale.setScalar(1.15); A.G.add(next);
   S.toss = (mesh, x, y, z) => { fly.push({ mesh, t: 0, a: S.load.position.clone(), b: new T.Vector3(x, y, z) }); mesh.position.copy(S.load.position); back = -1; give = -0.25; };
   return (dt) => {
     t += dt; const f = A.has('load'); ring.visible = !!f; const z = Math.max(P.z - 4.4, Math.min(P.z + 4.4, f ? ring.position.z : k.position.z));
     go(k, X0, z, Math.PI / 2, dt, 'idle', 3.6); go(m, X0 - 0.2, k.position.z + 2.1, 2.4, dt, 'idle', 3.2);
     back += ((f ? 1 : 0) - back) * Math.min(1, dt * (back < 0 ? 4 : 6));
-    if (S.li9 !== D.li) { S.li9 = D.li; if (!D.done && D.li > li) { A.G.remove(next); next = share((D.li + 1) % 8); next.scale.setScalar(1.15); A.G.add(next); } li = D.li; }
+    if (S.li9 !== D.li) { S.li9 = D.li; if (!D.done && D.li > li) { A.G.remove(next); next = haalaaShare(D.loads[D.li + 1]); next.scale.setScalar(1.15); A.G.add(next); } li = D.li; }
     if (give < 1) give = Math.min(1, give + dt / 0.7); const u = ease(give); at(m, a0, 0.62, 0, 1.62); at(k, v, 0.66 - 0.2 * Math.max(0, back), 0, 1.72 + 0.03 * Math.sin(t * 2));
     S.load.position.lerpVectors(a0, v, u); S.load.position.y += 0.3 * u * (1 - u) * 4 * 0.4; S.load.rotation.y = Math.PI / 2; next.rotation.y = 2.4; S.load.visible = !D.done && give > 0;
     next.visible = !D.done && D.li + 1 < D.loads.length && give >= 1; next.position.copy(a0);

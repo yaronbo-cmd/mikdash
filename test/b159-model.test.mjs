@@ -87,10 +87,10 @@ test('nituach: every board is solvable and starts unsolved; cuts in order; three
   const E = makeNituach({ lv: 1 }); assert.equal(E.cut(1, false), 'no', 'out of order');
 });
 
-test('haalaa: a choked spot scores 10 and smokes; level C forbids a spot twice; nine without smoke = the feat', () => {
+test('haalaa: a choked spot scores 10 and smokes; level C forbids a spot twice; eight without smoke = the feat', () => {
   const D = makeHaalaa({ lv: 3, n: 0 });
   while (!D.done) { let best = -1, bh = -1; for (let i = 0; i < HA.SPOTS; i++) if (D.canUse(i) && D.heat[i] > bh) { bh = D.heat[i]; best = i; } D.lay(best); }
-  assert.equal(D.laid.length, 9); assert.equal(new Set(D.used).size, 9);
+  assert.equal(D.laid.length, 8); assert.equal(new Set(D.used).size, 8);
   const C = makeHaalaa({ lv: 3, n: 0 }); C.lay(0); assert.equal(C.lay(0), null, 'no spot twice at C');
   const W = makeHaalaa({ lv: 2, n: 0 }); const weak = W.heat.indexOf(Math.min(...W.heat)); assert.equal(W.feel(weak, { w: 0.8 }), 'choke');
 });

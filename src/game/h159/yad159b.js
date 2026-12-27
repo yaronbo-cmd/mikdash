@@ -4,6 +4,7 @@
  *   malbishMen   the man who came with the torn garment stands in his plain shirt with his arms out, the dresser before him holds up the very
  *                garment the child chose, in both hands; when all four are on he stands there in white.
  * Each maker gives a function called once a frame. Off with ?gova=0. */
+import { kliMesh } from '../dmuyot/kelim.js';
 import { FL, kohenMesh } from './kit159.js';
 import { ambientDmut } from '../dmuyot/index.js';
 import { go, hands, at, ease } from './yad159.js'; import { wicker } from '../olam/tnu-props.js';
@@ -127,10 +128,15 @@ export function todahMen(A, S, C) {
   };
 }
 export function ashamMen(A, S, C) {
-  const T = A.T, o = S.owner, k = kohenMesh(A), Ho = hands(T, o), Hk = hands(T, k), x = C.x - 2.4, z = C.z + 0.8, silver = new T.MeshStandardMaterial({ color: '#D5DAE2', metalness: 0.75, roughness: 0.3 }), two = [0, 1].map(() => { const c = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.03, 18), silver); A.G.add(c); return c; }); let t = 0;
+  const T = A.T, o = S.owner, k = kohenMesh(A), Ho = hands(T, o), Hk = hands(T, k), x = C.x - 2.4, z = C.z + 0.8, silver = new T.MeshStandardMaterial({ color: '#D5DAE2', metalness: 0.75, roughness: 0.3 }), two = [0, 1].map(() => { const c = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.03, 18), silver); A.G.add(c); return c; }), miz = kliMesh('42-mizrak-v3', { h: 0.42, metal: 0.6 }); let t = 0; A.G.add(miz); miz.visible = false;
   S.ram.position.set(x, FL, z); S.ram.rotation.y = -Math.PI / 2; o.position.set(x + 0.9, FL, z + 1.1); k.position.set(x - 1.5, FL, z + 0.9);
   return (dt, D) => {   // the kohen feels the ram's mouth (its teeth tell its years); then the owner shows two silver sela'im on his palm (Leviticus 5:15; Keritot 6:6)
-    t += dt; const age = D.phase === 'age', val = D.phase === 'value'; go(k, age ? x - 1.55 : x - 1.6, z + (age ? 0.75 : 1.1), age ? Math.PI / 2 + 0.7 : Math.PI / 2, dt); go(o, x + (val ? 0.35 : 0.9), z + 1.15, val ? -Math.PI / 2 : Math.PI + 0.5, dt); o.position.y = k.position.y = FL;
+    t += dt; const age = D.phase === 'age', val = D.phase === 'value', bl = D.phase === 'blood'; miz.visible = bl;
+    if (bl) {   // (27.12: nobody stood at the corner: he holds the bowl by the altar's own wall)
+      const sw = D.gifts.includes('ne'), y = sw ? Math.PI / 2 : 0; k.position.set(sw ? -54.4 : -27.2, FL, sw ? 7.4 : -19.6); k.rotation.y = y; Hk.on = true; Hk.palm = true; at(k, miz.position, 0.72, 0, 1.75); at(k, Hk.R, 0.66, 0.2, 1.66); at(k, Hk.L, 0.66, -0.2, 1.66); two.forEach((c) => { c.visible = false; }); return;
+    }
+    if (k.position.z < 5) k.position.set(x - 1.6, FL, z + 1.1);
+    go(k, age ? x - 1.55 : x - 1.6, z + (age ? 0.75 : 1.1), age ? Math.PI / 2 + 0.7 : Math.PI / 2, dt); go(o, x + (val ? 0.35 : 0.9), z + 1.15, val ? -Math.PI / 2 : Math.PI + 0.5, dt); o.position.y = k.position.y = FL;
     Hk.on = age; Hk.palm = false; Hk.R.set(x - 0.98, FL + 1.28 + 0.03 * Math.sin(t * 2), z + 0.12); Hk.L.set(x - 0.85, FL + 1.62, z + 0.25); Ho.palm = val; Ho.on = age || val; if (val) { at(o, Ho.R, 0.7, 0.12, 1.92); at(o, Ho.L, 0.7, -0.1, 1.88); } else { Ho.R.set(x + 0.15, FL + 1.62, z + 0.3); Ho.L.set(x + 0.45, FL + 1.6, z + 0.35); }
     two.forEach((c, i) => { c.visible = val; c.position.set(Ho.R.x - 0.06 + 0.02 * i, Ho.R.y + 0.1 + 0.03 * i, Ho.R.z + 0.05 - 0.1 * i); });
   };
@@ -139,7 +145,7 @@ export const KINCAM = { eye: [-57.4, 20.6, 19], aim: [-49.8, 18.4, 14] };   // â
 export function kinimMan(A, S) {
   const T = A.T, k = S.k, H = hands(T, k), b = wicker(0.62, true).children.filter((q) => q.name === 'dove')[0], g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } }; b.scale.setScalar(1.25); A.G.add(b); let t = 0;
   return (dt, D) => {   // he holds it at his chest, one hand under and one over its back; it looks about; for the act itself he goes behind the linen
-    t += dt; const m = D.phase === 'melika', x = m ? -50.4 : -49.4, z = m ? 12.9 : 14.4; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m;
+    t += dt; const m = D.phase === 'melika', x = m ? -50.4 : -49.4, z = m ? 12.9 : 14.4; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m && !D.done && D.phase !== 'end'; H.on = !D.done && D.phase !== 'end';
     at(k, H.R, 0.62, 0.16, 1.88); at(k, H.L, 0.66, -0.12, 2.14);
   };
 }

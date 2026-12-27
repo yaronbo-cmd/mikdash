@@ -57,6 +57,7 @@ export function makeChotamot(o = {}) {
   /** the hand lifts: grade the vessel against its light line */
   M.stop = (v) => {
     const p = M.portion(); if (M.phase !== 'pour' || !p || p.graded[v] || p.fill[v] <= 0) return null;
+    if (p.fill[v] < M.target(v) * (1 - CH.GOLD)) return 'more';   // (27.12, the testers: a measure half empty was locked and given; one adds until the line)
     const d = Math.abs(p.fill[v] - M.target(v)) / Math.max(1, M.target(v));
     p.graded[v] = d <= CH.GOLD ? 40 : d <= CH.GOOD ? 20 : 10; M.emit({ k: 'line', v, d, g: p.graded[v] });
     if (CH.VESSELS.every((x) => p.graded[x])) {

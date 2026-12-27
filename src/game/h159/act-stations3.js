@@ -14,7 +14,7 @@
  *    three taps = terua, a swipe up = the sudar (only when the pourer bows); the song's light wave: at rest on the duchan's line = the
  *    perek's end (tekia), up in the air = a breath (nothing). */
 import { mizrakPic } from '../olam/tnu-pic.js';   // ── bamai-2 ──
-import { GOVA1 } from '../dmuyot/gova.js'; import { DAMCAM, NITCAM, HAACAM, CHAVCAM, damMen, nituachMen, haalaaMen, chavitinMen, nitX } from './yad159.js';   // ── bamai-2 ──
+import { GOVA1 } from '../dmuyot/gova.js'; import { DAMCAM, NITCAM, HAACAM, haalaaShare, CHAVCAM, damMen, nituachMen, haalaaMen, chavitinMen, nitX } from './yad159.js';   // ── bamai-2 ──
 import { kliMesh } from '../dmuyot/kelim.js'; import { boardPic, sheetPic, rollPic } from '../olam/tnu-batzek.js'; import { OR as OR3 } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-7 ──
 import { duchan } from '../olam/leviim/duchan.js';   // ── leviim ──
@@ -26,7 +26,7 @@ import { makeDam, DM } from './m-dam.js';
 import { makeNituach, JOINTS } from './m-nituach.js';
 import { makeHaalaa, HA } from './m-haalaa.js';
 import { makeNisuch, SIGNS, NS } from './m-nisuch.js';
-import { stationAct, S3, S2, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift } from './kit159.js';
+import { stationAct, S3, S2, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift, guide } from './kit159.js';
 
 const C3 = S3.chavitin, DA = S3.dam, NI = S3.nituach, HL = S3.haalaa, NS3 = S3.nisuch;
 const TEX = { grain: ['גרגרים', '#D9C9A0'], sticky: ['דביק', '#E6D4A0'], smooth: ['חלק ומבריק', '#F4E2A8'], cracks: ['סדקים', '#C9B07A'], puddle: ['שלולית', '#C8B890'] };
@@ -301,7 +301,7 @@ export const HAALAA_ACT = stationAct({
       if (OR3) for (let i = 0; i < 11; i++) { const up = i > 4, l = logMesh10(9 + 0.6 * Math.sin(i * 3), up ? 0.2 : 0.28, up ? '#3E2A1E' : '#2A1D17', i + 60); if (!up) l.rotation.y = Math.PI / 2; l.rotation.y += 0.03 * Math.sin(i * 5); l.position.set(c.x + (up ? 0 : (i - 2) * 1.9), TOP + (up ? 0.72 : 0.28), c.z + (up ? (i - 7.5) * 1.75 : 0)); A.G.add(l); } else for (let i = -2; i < 3; i++) { const l = new T.Mesh(new T.CylinderGeometry(0.26, 0.3, 9.2, 10), log); l.rotation.set(Math.PI / 2, 0, 0); l.position.set(c.x + i * 1.9, TOP + 0.28, c.z); l.castShadow = true; A.G.add(l); }
       S.cells.forEach((b, i) => { const p = fieldXZ(i), m = new T.Mesh(embers(T, i), coalLook(b.material)); m.position.set(p.x, TOP + 0.5, p.z); b.visible = false; A.G.add(m); });
       S.fl10 = S.cells.flatMap((b, i) => { const p = fieldXZ(i); return [0, 1, 2].map((k) => { const f = flameMesh(T, 0.26 - 0.04 * k, 1.5 - 0.35 * k); f.position.set(p.x + 0.62 * Math.cos(k * 2.1 + i), TOP + 0.62, p.z + 0.62 * Math.sin(k * 2.1 + i)); f.userData.c = i; f.userData.ph = i * 1.7 + k * 2.3; A.G.add(f); return f; }); });
-      S.load = share(0); S.load.scale.setScalar(1.3); S.li7 = 0; S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); A.G.add(S.load);
+      S.load = haalaaShare(D.loads[D.li]); S.load.scale.setScalar(1.3); S.li7 = 0; S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); A.G.add(S.load);
     } else S.load = A.box(1.1, 0.55, 0.9, A.mat('#E8E0CC', { flatShading: true }), HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
     S.smoke = []; if (GOVA1 && TNUOT) S.men9 = haalaaMen(A, S, HL, D);   // ── bamai-2 ──
   },
@@ -311,30 +311,34 @@ export const HAALAA_ACT = stationAct({
     if (S.fl10) for (const q of S.fl10) { const h = Math.max(0, D.heat[q.userData.c] - 0.25) / 0.75, p = q.userData.ph, t = A.t; q.visible = h > 0.05; q.scale.set(0.6 + 0.4 * h, h * (1 + 0.22 * Math.sin(t * 8.7 + p * 2) + 0.1 * Math.sin(t * 19 + p)), 0.6 + 0.4 * h); q.rotation.z = 0.09 * Math.sin(t * 5 + p); }
     const f = A.has('load');
     if (f) { const p = A.onPlane(f.x, f.y - lift(f.y), { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p), W = S.aim || S.load; const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; W.position.x += (p.x - W.position.x) * k; W.position.z += (p.z - W.position.z) * k; W.position.y = TOP + 1.2; S.over = i; } }
-    if (TNUOT && S.li7 !== D.li && !D.done) { const n = share(D.li % 8); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }
+    if (TNUOT && S.li7 !== D.li && !D.done) { const n = haalaaShare(D.loads[D.li]); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }
     S.load.visible = !D.done; if (S.men9) S.men9(dt);
   },
   claim(f, A, D) { return D.phase === 'place' ? 'load' : null; },
   up(f, A, D, S) {
     if (f.role !== 'load') return;
-    const i = spotAt((S.aim || S.load).position); if (i < 0 || !D.canUse(i)) { A.pop(A.W / 2, 220, i < 0 ? 'על המערכה' : 'כבר הנחתם שם'); return; }
+    const free = (i) => i >= 0 && D.canUse(i), at = (y) => A.onPlane(f.x, y, { x: 0, y: TOP + 1.2, z: 0 }), P = [f.y - lift(f.y), f.y].map(at).filter(Boolean);
+    let i = S.over; if (!free(i)) i = P.map(spotAt).find(free) ?? -1;   // (27.12, the testers: the finger lay on the coals and the share came back)
+    if (!free(i) && P.length) { let b = 3.4; for (let q = 0; q < HA.SPOTS; q++) if (D.canUse(q)) for (const p of P) { const c = fieldXZ(q), d = Math.hypot(p.x - c.x, p.z - c.z); if (d < b) { b = d; i = q; } } }
+    S.over = -1; if (!free(i)) { A.pop(A.W / 2, 220, 'גררו עד המערכה', '#FFC0A0'); return; }
     const r = D.lay(i); A.snd(r === 'live' ? 'chime' : r === 'mid' ? 'thud' : 'crack');
-    const p = fieldXZ(i); if (TNUOT) { const s = share((D.li - 1 + 8) % 8); s.scale.setScalar(1.25); s.rotation.y = i * 1.7; s.position.set(p.x, TOP + 0.95 + 0.4 * (D.laid.filter((q) => q.spot === i).length - 1), p.z); A.G.add(s); if (S.toss) { S.toss(s, s.position.x, s.position.y, s.position.z); return; } S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); return; }
+    const p = fieldXZ(i); if (TNUOT) { const s = haalaaShare(D.loads[D.li - 1], true); s.scale.setScalar(1.25); s.rotation.y = i * 1.7; s.position.set(p.x, TOP + 0.95 + 0.4 * (D.laid.filter((q) => q.spot === i).length - 1), p.z); A.G.add(s); if (S.toss) { S.toss(s, s.position.x, s.position.y, s.position.z); return; } S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5); return; }
     const b = A.box(1.0, 0.45, 0.8, A.mat('#E2DAC4', { flatShading: true }), p.x, TOP + 0.4 + 0.2 * D.laid.filter((q) => q.spot === i).length, p.z); void b;
     S.load.position.set(HL.pyre.x + 5, TOP + 1.5, HL.pyre.z + 5);
   },
   on: {
     laid(e, A, D, S, X) { const p = fieldXZ(e.spot); try { if (e.f === 'choke') { X.dust(p.x, TOP + 1, p.z, 10, 1.5); A.pop(A.W / 2, 220, 'חנק את האש: עשן', '#FFC0A0'); } else X.sparks(p.x, TOP + 1, p.z, e.f === 'live' ? 16 : 6); } catch (er) { /* */ } },
-    blaze(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(HL.pyre.x, TOP + 3, HL.pyre.z, 40); } catch (er) { /* */ } },
+    blaze(e, A, D, S, X) { if (D.lv > 1) A.pop(A.W / 2, 200, 'והכוהן התשיעי הולך עם היין אל הספלים'); try { X.play('fanfare'); X.sparks(HL.pyre.x, TOP + 3, HL.pyre.z, 40); } catch (er) { /* */ } },
   },
-  snapAt: ['laid'],
-  hint(D) { const L = D.load(); return L ? `${L.name}: גררו מעל המערכה אל מקום פנוי, והרימו את האצבע` : ''; },
+  snapAt: ['laid'], endMs: 3000,
+  hint(D) { const L = D.load(); return L ? `${L.name}: גררו אל האש, למקום שמאיר` : ''; },
   draw(A, D, S) {
     const L = D.load(); if (!L) return;
     A.text(`${D.li + 1} מתוך ${D.loads.length} · ${L.name}`, A.W / 2, A.H - 24, { px: 16 });
+    if (A.has('load')) for (let i = 0; i < HA.SPOTS; i++) if (i !== S.over && D.canUse(i)) { const p = fieldXZ(i), q = A.scr(p.x, TOP + 0.6, p.z); A.disc(q.x, q.y, 15, 'rgba(255,240,190,.12)', 'rgba(255,240,190,.75)', 2); }
     if (D.lv === 3) D.used.forEach((i) => { const p = fieldXZ(i), q = A.scr(p.x, TOP + 0.3, p.z); A.text('✓', q.x, q.y, { px: 18, c: '#CFF0C0' }); });
     if (S.over >= 0 && A.has('load')) { const p = fieldXZ(S.over), q = A.scr(p.x, TOP + 0.3, p.z), f = D.feel(S.over); A.disc(q.x, q.y, 30, null, f === 'live' ? '#9FD08A' : f === 'mid' ? '#FFD24A' : '#FF6A3A', 4); }
-    if (!A.has('load')) { const q = A.scr(S.load.position.x, S.load.position.y, S.load.position.z); A.hand(q.x, q.y); }
+    if (!A.has('load')) { const q = A.scr(S.load.position.x, S.load.position.y, S.load.position.z), c = fieldXZ(4); if (D.li < 2) guide(A, q, A.scr(c.x, TOP + 0.6, c.z)); else A.hand(q.x, q.y); }
   },
 });
 /** ── tzevet-7 ── a bed of coals, 2.7 amot wide: lumps of many sizes, heaped in the middle (one mesh, its glow follows the spot's heat) */
@@ -413,14 +417,15 @@ export const NISUCH_ACT = stationAct({
     ninth(e, A, D, S, X) { try { const c = NS3.cam.high; X.shot(c.eye, c.aim, 1.6); X.sparks(0, FL + 8, 0, 60); } catch (er) { /* */ } },
   },
   snapAt: ['poured'],
-  hint(D) { return { pour: 'ימין: גררו למעלה להטות את היין לספל. הרימו כשמלא עד הקו', call: 'הממונה מראה את הסימנים…', answer: 'ענו: החזיקו = תקיעה, שלוש הקשות = תרועה, החלקה למעלה = סודרין', song: 'גל השיר: כשהוא יורד ונח על הקו — תקיעה (החזיקו). באוויר — נשימה, חכו' }[D.phase] || ''; },
+  hint(D) { return { pour: 'גררו למעלה למזוג יין. עצרו כשמלא עד הקו', call: 'הממונה מראה את הסימנים…', answer: { T: 'תקיעה: החזיקו את האצבע, והרימו', R: 'תרועה: הקישו שלוש פעמים מהר', N: D.bowed ? 'הנפת הסודרין: החליקו למעלה' : 'חכו: המנסך תכף מתכופף' }[D.seq()[D.answer.length]] || '', song: 'הנקודה נחה על הקו? תקיעה: החזיקו. באוויר? חכו' }[D.phase] || ''; },
   draw(A, D, S) {
     const cx = A.W / 2;
     if (D.phase === 'pour') { const R = A.right(); A.text('↑', R.x, R.y, { px: 44 }); A.hand(R.x, R.y); A.rr(40, 170, 24, 160, 10, 'rgba(20,14,8,.6)', '#FFE9A0', 2); A.seg({ x: 36, y: 170 + 160 * (1 - 0.93) }, { x: 68, y: 170 + 160 * (1 - 0.93) }, '#FFD24A', 3); A.rr(43, 170 + 160 * (1 - Math.min(1.05, D.fill) / 1.05), 18, 160 * Math.min(1.05, D.fill) / 1.05, 8, '#7A1A3A'); }
     if (D.phase === 'call' || D.phase === 'answer') {
-      const seq = D.seq(); panel(A, cx - 170, 160, 340, 90, D.phase === 'call' ? 'הממונה מראה' : 'עכשיו אתם');
-      seq.forEach((s, i) => { const x = cx - (seq.length - 1) * 36 + i * 72, on = D.phase === 'call' ? (S.callT || 0) > i * 0.7 : i < D.answer.length; A.text(SIGN_IC[s], x, 212, { px: 32, stroke: false, c: on ? '#FFF' : 'rgba(255,255,255,.3)' }); A.text(SIGNS[s], x, 240, { px: 11 }); });
-      if (D.phase === 'answer' && D.bowed) A.text('🙇', cx + 200, 210, { px: 34, stroke: false });
+      const seq = D.seq(), y0 = A.H < 460 ? A.H - 98 : 160, cur = D.phase === 'call' ? Math.floor((S.callT || 0) / 0.7) : D.answer.length; panel(A, cx - 170, y0, 340, 90, D.phase === 'call' ? 'הממונה מראה' : 'עכשיו אתם');
+      seq.forEach((s, i) => { const x = cx + (seq.length - 1) * 38 - i * 76, did = D.phase === 'answer' && i < D.answer.length; if (i === cur) A.rr(x - 36, y0 + 27, 72, 60, 12, 'rgba(255,210,74,.3)', '#FFD24A', 3); else if (did) A.rr(x - 36, y0 + 27, 72, 60, 12, 'rgba(120,190,100,.3)', '#9FD08A', 2); A.text(SIGN_IC[s], x, y0 + 50, { px: 30, stroke: false, c: i <= cur ? '#FFF' : 'rgba(255,255,255,.35)' }); A.text(SIGNS[s], x, y0 + 77, { px: 11 }); });   // (27.12, the testers: Hebrew begins at the right)
+      if (D.phase === 'answer' && !A.F.size) { const R = A.right(), s = seq[cur], u = A.t % 1.8; if (s === 'T') { A.disc(R.x, R.y, 20 + 14 * Math.min(1, u), 'rgba(255,210,74,.25)', '#FFD24A', 3); A.hand(R.x, R.y); } else if (s === 'R') { if (u < 0.9 && u % 0.3 < 0.15) A.disc(R.x, R.y, 26, 'rgba(255,210,74,.45)', '#FFD24A', 3); A.hand(R.x, R.y); } else if (s === 'N' && D.bowed) guide(A, { x: R.x, y: R.y + 20 }, { x: R.x, y: R.y - 90 }); }
+      if (D.phase === 'answer' && D.bowed) A.text('🙇', cx + 200, y0 + 50, { px: 34, stroke: false });
     }
     if (D.phase === 'song') {
       // (rule 67 r1, Gemini: the perek's whole line seen ahead, so the drop is never a surprise; ChatGPT: at C the line paler, the ear

@@ -18,7 +18,7 @@ import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZ
 import { makeShayara, SY } from './m-shayara.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { avtinasMen, malbishMen, chotamotMan } from './yad159b.js';   // ── bamai-3 ──
-import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift } from './kit159.js';
+import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift, guide } from './kit159.js';
 
 const CT = S3.chotamot, MB = S3.malbish, AT = S3.avtinas;
 const VES = { solet: { name: 'סולת', unit: 'עשרון', top: 3, c: '#EDE3C8' }, shemen: { name: 'שמן', unit: 'לוג', top: 6, c: '#C8A43A' }, yayin: { name: 'יין', unit: 'לוג', top: 6, c: '#7A1A3A' } };
@@ -35,16 +35,16 @@ export const CHOTAMOT_ACT = stationAct({
   frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); const f = A.has('pour'); if (f && S.v) D.pour(S.v, Math.max(0, Math.min(1, (f.y0 - f.y) / 140)), dt); },
   claim(f, A, D, S) {
     if (D.phase === 'pour') { const v = vesAt(A, f); if (v && !D.portion().graded[v]) { S.v = v; return 'pour'; } return null; }
-    if (D.phase === 'table') { if (hitBtn(f, S.hek)) { res(A, D.settle('hekdesh')); return null; } if (hitBtn(f, S.yoc)) { res(A, D.settle('yochanan')); return null; } const s = tableAt(A, D, f, 'seals'); if (s) { S.line = { s, x: f.x, y: f.y }; return 'link'; } return null; }
+    if (D.phase === 'table') { if (hitBtn(f, S.hek)) { res(A, D.settle('hekdesh')); return null; } if (hitBtn(f, S.yoc)) { res(A, D.settle('yochanan')); return null; } const c = tableAt(A, D, f, 'coins'); if (c && !Object.values(D.links).includes(c.id)) { S.line = { c, x: f.x, y: f.y }; return 'link'; } const s = tableAt(A, D, f, 'seals'); if (s) { S.line = { s, x: f.x, y: f.y }; return 'link'; } return null; }
     return null;
   },
   move(f, A, D, S) { if (S.line) { S.line.x = f.x; S.line.y = f.y; } },
   up(f, A, D, S) {
-    if (f.role === 'pour') { const g = D.stop(S.v); S.v = null; if (g) A.snd(g >= 40 ? 'chime' : 'thud'); }
-    if (f.role === 'link' && S.line) { const c = tableAt(A, D, f, 'coins'); if (c) { const r = D.link(S.line.s.id, c.id); A.snd(r === 'wrong' ? 'thud' : 'pop'); if (r === 'wrong') A.pop(A.W / 2, 220, 'החותם הזה לא שווה את המטבע הזה', '#FFC0A0'); } S.line = null; }
+    if (f.role === 'pour') { const g = D.stop(S.v); S.v = null; if (g === 'more') A.pop(A.W / 2, 200, 'עוד קצת, עד הקו'); else if (g) A.snd(g >= 40 ? 'chime' : 'thud'); }
+    if (f.role === 'link' && S.line) { const own = S.line.c, s = own ? tableAt(A, D, f, 'seals') : S.line.s, c = own || tableAt(A, D, f, 'coins'); if (own && !s && (hitBtn(f, S.hek) || hitBtn(f, S.yoc))) res(A, D.settle(hitBtn(f, S.hek) ? 'hekdesh' : 'yochanan')); else if (s && c) { const r = D.link(s.id, c.id); A.snd(r === 'wrong' ? 'thud' : 'pop'); if (r === 'wrong') A.pop(A.W / 2, 220, 'החותם הזה לא שווה את המטבע הזה', '#FFC0A0'); } S.line = null; }
   },
   on: { spill(e, A) { A.pop(A.W / 2, 220, 'נשפך מעבר לקו', '#FFC0A0'); }, portion(e, A, D, S, X) { A.snd('starPop'); try { X.sparks(CT.x, FL + 2, CT.z, 10); } catch (er) { /* */ } }, evening(e, A) { A.pop(A.W / 2, 200, 'ערב: החשבון מול הקופה'); }, settled(e, A) { A.snd('fanfare'); } },
-  hint(D) { if (D.phase === 'pour') { const p = D.portion(); return `חותם ${SEALS[p.seal].name}${SEALS[p.seal].rows > 1 ? ` (מנה ${p.r + 1} מתוך 3)` : ''}: געו בכלי וגררו למעלה. מלאו עד קו האור`; } return D.phase === 'table' ? 'חברו בקו כל חותם למטבע שלו. מה שנשאר בלי זוג — לאן?' : ''; },
+  hint(D) { if (D.phase === 'pour') { const p = D.portion(); return `חותם ${SEALS[p.seal].name}${SEALS[p.seal].rows > 1 ? ` (מנה ${p.r + 1} מתוך 3)` : ''}: געו בכלי, גררו למעלה, ומלאו עד הקו`; } return D.phase === 'table' ? (Object.keys(D.links).length >= Math.min(D.table().seals.length, D.table().coins.length) ? (D.table().coins.length > D.table().seals.length ? 'נשאר מטבע מיותר. לאן הוא הולך?' : 'חסר מטבע. מי משלם?') : 'גררו כל חותם אל המטבע שלו') : ''; },
   draw(A, D, S) {
     if (D.phase === 'pour') {
       const p = D.portion(), sl = SEALS[p.seal];
@@ -55,22 +55,22 @@ export const CHOTAMOT_ACT = stationAct({
         A.rr(r.x + 4, y(fill), r.w - 8, r.y + r.h - y(fill) - 4, 8, V.c); }
         for (let q = 1; q <= V.top; q++) A.seg({ x: r.x, y: y(q) }, { x: r.x + 10, y: y(q) }, 'rgba(255,255,255,.5)', 2);
         A.seg({ x: r.x - 8, y: y(tgt) }, { x: r.x + r.w + 8, y: y(tgt) }, S.v === r.v ? '#FFF0A0' : 'rgba(255,240,160,.8)', S.v === r.v ? 7 : 4);   // (rule 67 r1, ChatGPT: a steady line, bold on the touched vessel)
-        A.text(V.name, r.x + r.w / 2, r.y + r.h + 18, { px: 14 }); if (S.v === r.v) A.text('🫗', r.x + r.w / 2, r.y - 26, { px: 28, stroke: false }); });
+        A.text(V.name, r.x + r.w / 2, r.y + r.h + 18, { px: 14 }); if (S.v === r.v) A.text('🫗', r.x + r.w / 2, r.y - 26, { px: 28, stroke: false }); }); { const r = D.pi === 0 && vessels(A).find((q) => !p.graded[q.v]); if (r) guide(A, { x: r.x + r.w / 2, y: r.y + r.h * 0.6 }, { x: r.x + r.w / 2, y: r.y - 70 }); }
     }
     if (D.phase === 'table') {
       const T = D.table(); T.seals.forEach((s) => { const p = tPos(A, D, 'seals', s.id); A.rr(p.x - 40, p.y - 26, 80, 52, 12, 'rgba(240,232,212,.95)', D.links[s.id] ? '#9FD08A' : '#8A6A3A', 3); A.text('🔖 ' + SEALS[s.seal].name, p.x, p.y, { px: 15, stroke: false, c: '#3A2A10' }); });
       T.coins.forEach((c) => { const p = tPos(A, D, 'coins', c.id); A.disc(p.x, p.y, 26, '#D8B84A', Object.values(D.links).includes(c.id) ? '#9FD08A' : '#8A6A3A', 3); A.text(c.seal ? SEALS[c.seal].name[0] : '?', p.x, p.y, { px: 16, stroke: false, c: '#3A2A10' }); });
       for (const [sid, cid] of Object.entries(D.links)) A.seg(tPos(A, D, 'seals', sid), tPos(A, D, 'coins', cid), '#9FD08A', 3);
-      if (S.line) A.seg(tPos(A, D, 'seals', S.line.s.id), S.line, '#FFD24A', 3);
+      if (S.line) A.seg(S.line.c ? tPos(A, D, 'coins', S.line.c.id) : tPos(A, D, 'seals', S.line.s.id), S.line, '#FFD24A', 3); else if (!Object.keys(D.links).length) guide(A, tPos(A, D, 'seals', 's0'), tPos(A, D, 'coins', 'c0'));
       S.hek = bigBtn(A, A.W - 90, A.H - 100, '🏛', 'לקופת ההקדש', Object.keys(D.links).length >= Math.min(T.seals.length, T.coins.length));
       S.yoc = bigBtn(A, 90, A.H - 100, '👛', 'יוחנן משלם', Object.keys(D.links).length >= Math.min(T.seals.length, T.coins.length));
     }
   },
 });
 function res(A, r) { if (r === 'notYet') A.pop(A.W / 2, 220, 'קודם חברו את כל הזוגות'); else if (r === 'wrong') A.pop(A.W / 2, 220, 'מותירות — להקדש; חסרות — יוחנן משלם מביתו', '#FFC0A0'); }
-function vessels(A) { const w = 90, h = Math.min(220, A.H - 320), y = A.H - h - 70; return CH.VESSELS.map((v, i) => ({ v, x: A.W / 2 - 160 + i * 130, y, w, h })); }
+function vessels(A) { const w = 90, h = Math.min(220, A.H - 320), y = A.H - h - 70; return CH.VESSELS.map((v, i) => ({ v, x: A.W / 2 + 100 - i * 130, y, w, h })); }
 const vesAt = (A, f) => { const r = vessels(A).find((q) => f.x >= q.x - 20 && f.x <= q.x + q.w + 20 && f.y >= q.y - 40 && f.y <= q.y + q.h + 30); return r ? r.v : null; };
-function tPos(A, D, row, id) { const T = D.table(), L = T[row], i = L.findIndex((q) => q.id === id), n = L.length; return { x: A.W / 2 - (n - 1) * 60 + i * 120, y: row === 'seals' ? 190 : A.H / 2 + 40 }; }
+function tPos(A, D, row, id) { const T = D.table(), L = T[row], i = L.findIndex((q) => q.id === id), n = L.length; return { x: A.W / 2 - (n - 1) * 60 + i * 120, y: row === 'seals' ? (A.H < 460 ? 140 : 190) : A.H < 460 ? 262 : A.H / 2 + 40 }; }
 function tableAt(A, D, f, row) { for (const q of D.table()[row]) { const p = tPos(A, D, row, q.id); if (Math.hypot(f.x - p.x, f.y - p.y) < 44) return q; } return null; }
 
 /* ───────── המלביש ───────── */

@@ -12,7 +12,7 @@ const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(),
 
 /** an old man's cloak was sewn to his forearm, and tore when the arm went up: what hangs far from the arm's bones goes with the back */
 function freeCloak(skin, far) {
-  const g = skin.geometry; if (g.userData.cloak) return; g.userData.cloak = true;
+  const g = skin.geometry; if (g.userData.cloak) { skin.geometry = g.userData.cloak; return; }
   const S = skin.skeleton, at = (n) => { const i = S.bones.findIndex((b) => b.name === 'mixamorig' + n); return [i, new THREE.Vector3().setFromMatrixPosition(S.boneInverses[i].clone().invert())]; };
   const [a, A] = at('RightArm'), [f, F] = at('RightForeArm'), [h, H] = at('RightHand'), [, T] = at('RightHandMiddle3'), [sp] = at('Spine2'), P = g.attributes.position, I = g.attributes.skinIndex, W = g.attributes.skinWeight, v = new THREE.Vector3(), q = new THREE.Vector3(), L = [new THREE.Line3(A, F), new THREE.Line3(F, H), new THREE.Line3(H, T.lerpVectors(H, T, 1.25))];
   const n = P.count, K = new Uint16Array(n * 4), V = new Float32Array(n * 4), own = new Set([a, f, h]); S.bones.forEach((b, i) => { if (/RightHand/.test(b.name)) own.add(i); });
@@ -21,7 +21,9 @@ function freeCloak(skin, far) {
     for (let j = 0; j < 4; j++) { const b = I.getComponent(i, j); let x = W.getComponent(i, j); if (own.has(b)) { w += x * k; x *= 1 - k; } K[i * 4 + j] = b; V[i * 4 + j] = x; }
     if (w > 0) { let j = 0; for (let m = 0; m < 4; m++) if (K[i * 4 + m] === sp) { j = m; break; } else if (V[i * 4 + m] < V[i * 4 + j]) j = m; if (K[i * 4 + j] !== sp) { K[i * 4 + j] = sp; V[i * 4 + j] = 0; } V[i * 4 + j] += w; const t = V[i * 4] + V[i * 4 + 1] + V[i * 4 + 2] + V[i * 4 + 3]; for (let m = 0; m < 4; m++) V[i * 4 + m] /= t; }
   }
-  g.setAttribute('skinIndex', new THREE.BufferAttribute(K, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(V, 4));
+  // (a geometry of its own: when the numbers of one already drawn are changed right after a frame with shadows, three.js never sends them, and he stands stiff)
+  const f2 = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) f2.setAttribute(k, g.attributes[k]); f2.setIndex(g.index); f2.morphAttributes = g.morphAttributes; f2.morphTargetsRelative = g.morphTargetsRelative; for (const q of g.groups) f2.addGroup(q.start, q.count, q.materialIndex); f2.boundingBox = g.boundingBox; f2.boundingSphere = g.boundingSphere;
+  f2.setAttribute('skinIndex', new THREE.BufferAttribute(K, 4)); f2.setAttribute('skinWeight', new THREE.BufferAttribute(V, 4)); g.userData.cloak = f2; f2.userData.cloak = f2; skin.geometry = f2;
 }
 
 /** for an ambient figure F of kind `id`: a function that gives, each frame, where his right hand is while it covers his eyes (dmutReach) */

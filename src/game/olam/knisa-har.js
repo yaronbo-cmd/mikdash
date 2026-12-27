@@ -11,12 +11,13 @@ import { trunkGeo } from './tnu-etz.js';
 import { loadKli } from '../dmuyot/kelim.js';
 import { spray, leaves, crown, patch, limestone, rockGeo, tuft, age, REAL } from '../../look/teva.js';
 import { groundMeshH } from '../../world.js';
+import { quarter } from '../../batim.js';
 import { starTex } from '../../look/zricha.js';
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const LAMP = new THREE.Vector3(-83.3, 52.8, 0.4), AT = [1180, -60], KID = 0.72, DOWN = new THREE.Vector3(0, -1, 0), HAZE = new THREE.Color('#CFC6CE');
 /** seconds: the flight, the rest behind them till the cut to their faces, the end */
-export const HAR = { fly: 7.2, turn: 10.6, end: 15.4 };
+export const HAR = { fly: 7.2, turn: 10.6, end: 19.0 };
 // x, z from the family's place; id; height (of a man's); what the arm does first: p = points, h = a hand on the girl's shoulder; seconds after we see their faces: the hand goes over the eyes
 const MISHPACHA = [[0, 0.4, 'ole-regel', 1, '', 0.4], [0.2, 2.0, 'yeled', KID, 'p', 1.2], [0.5, -2.5, 'isha-ola-regel', 1, 'h', 0.9], [0.1, -3.75, 'yalda-a', KID, '', 1.4], [2.0, 4.0, 'ole-regel-zaken', 1, '', 0.65]];
 
@@ -54,8 +55,12 @@ export function har(G) {
     const rn = (i) => { const q = Math.sin(i * 127.1 + 3.7) * 43758.5; return q - Math.floor(q); }, T0 = [], [tg, tt] = tuft(); for (let i = 0; i < 4200; i++) { const x = X0 - 24 + 70 * rn(i), z = Z0 - 30 + 60 * rn(i + 0.37), w = Math.sin(x * 0.42 + 1.7 * Math.sin(z * 0.23)) * Math.sin(z * 0.37 + 1.2 * Math.sin(x * 0.19)); if (w < 0.12 - 0.5 * f(i, 0.29) || x > X0 + 24 && Math.abs(z - Z0 + 2) < 2.5) continue; const near = free(x, z) ? 1 : 0.5, k = near * (0.32 + 0.5 * Math.pow(rn(i + 0.71), 2)); T0.push([x, groundMeshH(x, z), z, k * 1.7, k, k * 1.7, i]); }
     inst(tg, leaves(tt, 'esev'), T0, (i) => cc.setRGB(0.85 + 0.25 * f(i, 0.31), 0.85 + 0.2 * f(i, 0.57), 0.8));
     // the slopes of the Kidron below them: scrub and olives, seen from the air
-    const K = []; for (let i = 0; i < 1300; i++) { const x = 320 + 820 * rn(i * 1.7 + 11), z = Z0 - 330 + 660 * rn(i * 2.3 + 5), w = Math.sin(x * 0.021 + 2 * Math.sin(z * 0.013)) * Math.sin(z * 0.018 + 1); if (w < -0.1 + 0.4 * rn(i + 0.2) || x > X0 - 40 && Math.abs(z - Z0) < 40) continue; const k = i % 5 ? 0.8 + 1.5 * rn(i + 0.9) : 3 + 1.6 * rn(i + 0.9); K.push([x, groundMeshH(x, z) + 0.45 * k, z, k, k * 0.8, k, i]); }
+    const K = []; for (let i = 0; i < 1300; i++) { const x = 320 + 820 * rn(i * 1.7 + 11), z = Z0 - 330 + 660 * rn(i * 2.3 + 5), w = Math.sin(x * 0.021 + 2 * Math.sin(z * 0.013)) * Math.sin(z * 0.018 + 1); if (w < -0.1 + 0.4 * rn(i + 0.2) || x < 465 || x > X0 - 40 && Math.abs(z - Z0) < 40) continue; const k = i % 5 ? 0.8 + 1.5 * rn(i + 0.9) : 3 + 1.6 * rn(i + 0.9); K.push([x, groundMeshH(x, z) + 0.45 * k, z, k, k * 0.8, k, i]); }
     inst(crown(31, 9, 4, 0.8), lf, K, (i) => cc.setRGB(0.8 + 0.2 * f(i, 0.6), 0.85, 0.7)); }
+  // houses at the foot of the eastern wall (ירון 27.12: "בתחתית החומה חסר בתי העיר"; המחשה), rows that go down with the slope, a way left open from the gate's stairs
+  { const L = [], rn = (i) => { const q = Math.sin(i * 91.7 + 5.1) * 43758.5; return q - Math.floor(q); }, KEY = ['slope', 'two', 'court', 'one', 'tall', 'row', 'slope', 'vault', 'two', 'one']; let i = 0;
+    for (let k = 0; k < 7; k++) for (let z = -420 + 9 * rn(k); z < 470;) { i++; const w = 15 + 7 * rn(i), d = 16 + 4 * rn(i + 0.4), x = 309 + k * 23 + 4 * Math.sin(z / 47 + k) + 3 * (rn(i + 0.8) - 0.5), zz = z + w / 2, way = 82 + 14 * Math.sin(k * 0.9); z += w + (rn(i + 0.2) < 0.22 ? 7 : 0.6); if (Math.abs(zz - way) < 7 + w / 2 || rn(i + 0.6) < 0.05 + 0.05 * k) continue; L.push([x, zz, Math.PI / 2 + 0.16 * (rn(i + 0.5) - 0.5), w, d, KEY[Math.floor(rn(i + 0.3) * 10)]]); }
+    for (const m of quarter(L, 41, matchMedia('(pointer:coarse)').matches)) g0.add(m); }
   // the wall, the slopes and the houses grow old while we look from here
   const world = [], old = []; { let r = G; while (r.parent) r = r.parent; r.traverse((o) => { const m = o.isMesh && o.material; if (m && !Array.isArray(m) && m.alphaMap && m.customProgramCacheKey() === 'etz10' && !old.some((q) => q[0] === m)) old.push([m, m.map, m.alphaMap, m.color.clone()]); if (!m || Array.isArray(m) || !m.map || !m.isMeshStandardMaterial) return; if (o.geometry.attributes.position.count === 261 * 261) world.push([m, 'earth']); else if (/^even-/.test(m.name)) world.push([m, 'wall']); }); for (const [m, k] of world) age(m, k); st.fog = r.fog; st.fogC = r.fog && r.fog.color.clone(); }
   // the ray: a thin warm ribbon that always turns to the eye; it runs out from the lamp and reaches them as the eye comes to rest

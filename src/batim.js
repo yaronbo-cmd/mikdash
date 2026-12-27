@@ -370,6 +370,23 @@ export function plan(C, B = BATIM) {
   return out;
 }
 
+/** ── knisa ── a small quarter that stands in its own place and is drawn whole (no distances): rows of [x, z, turn, width, depth, house] → meshes */
+export function quarter(rows, seed, phone) {
+  const r = rng(seed), mat = stones(!phone), by = {}, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S3 = new THREE.Vector3(), out = [];
+  const TINT = [[1, 0.98, 0.94], [1.05, 1.0, 0.9], [0.9, 0.85, 0.78], [1.2, 1.18, 1.14], [1.0, 0.89, 0.77], [0.84, 0.82, 0.8], [1.14, 1.13, 1.12], [1.02, 0.87, 0.78]], W = [FIELD, WORN, ROUGH, ASH, PLAS, WORN];
+  for (const q of rows) (by[q[5]] = by[q[5]] || []).push(q);
+  for (const [key, L] of Object.entries(by)) {
+    const g = build(key, 1, phone), n = L.length, m = new THREE.InstancedMesh(g, mat, n), iK = new Float32Array(n * 4), iG = new Float32Array(n * 3), [half] = HOUSES[key]; m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
+    L.forEach(([x, z, ang, w, d], i) => {
+      const c = Math.cos(ang), s = Math.sin(ang), h = [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 1]].map(([u, v]) => ground(x + u * w / 2 * c + v * d / 2 * s, z - u * w / 2 * s + v * d / 2 * c)), y = Math.max(h[4], Math.max(h[2], h[3]) - 1.4) + 0.1, sy = 0.93 + r() * 0.2, t = TINT[Math.floor(r() * TINT.length)];
+      Q.setFromAxisAngle(UP, ang); m.setMatrixAt(i, M.compose(P.set(x, y, z), Q, S3.set(w / (2 * half), sy, d / 20))); m.instanceColor.array.set(t, i * 3); iK.set([W[Math.floor(r() * 6)], W[Math.floor(r() * 6)], r(), r()], i * 4);
+      iG.set([((h[0] + h[1] + h[2] + h[3]) / 4 - y) / sy, ((h[1] + h[2] - h[0] - h[3]) / 2) / (2 * half) / sy, ((h[2] + h[3] - h[0] - h[1]) / 2) / 20 / sy], i * 3);
+    });
+    g.setAttribute('iK', new THREE.InstancedBufferAttribute(iK, 4)); g.setAttribute('iG', new THREE.InstancedBufferAttribute(iG, 3)); m.frustumCulled = false; m.receiveShadow = false; m.castShadow = false; m.name = 'shchuna-' + key; out.push(m);
+  }
+  return out;
+}
+
 /* ───────── on the screen ───────── */
 const STATE = { atlas: false, err: null, houses: 0, seen: null };
 /** { scene, C, phone } → { lamps, smoke, courtTrees, meshes, count } (as city.js buildHouses gave) */

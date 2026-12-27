@@ -11,6 +11,7 @@ import { ambientDmut, idFor } from '../dmuyot/index.js';
 import { giborB } from '../dmuyot/gibor.js';
 import { GOVA, HERO_K } from '../dmuyot/gova.js';
 import { setRoom } from './knisa-room.js';
+import { pasuk } from './pasuk-shma.js';
 import { har, HAR } from './knisa-har.js';
 import { starTex } from '../../look/zricha.js';
 
@@ -154,7 +155,9 @@ export function knisa(X, o = {}) {
       if (st.shema === 1 && st.end > C2 + 0.7) { st.shema = 2; say('כולם רואים את הניצוצות ויודעים:<br>השמש זרחה, הגיע זמן קריאת שמע<small>יומא לז, ב</small>', 3.7); }
       if (hr && st.shema === 2 && st.end > C3 + 0.9) { st.shema = 3; say('גם מחוץ למקדש רואים את האור<small>״לשאר עמא דבירושלים״, יומא לז, ב</small>', 3.4); }
       if (st.shema === 3 && st.end > C3 + 5.6) { st.shema = 4; say('מראש ההר שממזרח רואים את פתח ההיכל<small>מידות ב, ד</small>', 4.2); }
-      if (st.shema === 4 && st.end > C4 + 0.5) { st.shema = 5; say('וגם כאן יודעים: הגיע זמן קריאת שמע', 4); }
+      if (st.shema === 4 && st.end > C4 + 0.5) { st.shema = 5; say('וגם כאן יודעים: הגיע זמן קריאת שמע', 1.9); }
+      if (st.shema === 5 && st.end > C4 + 2.6) { st.shema = 6; sayT = 0; txt.style.opacity = 0; st.ps = pasuk(el); el.insertBefore(st.ps.el, $('.kn-s')); }
+      if (st.ps) st.ps.tick(st.end - C4 - 2.6);
       Z.S.spark = sp; M.set(st.end ? Math.max(0.86, sp) : 0.05 + 0.8 * k);
       // the eye: behind him on his own way, low over the marble; it opens wide as the House grows
       const e = clamp((st.s - S0) / (SE - S0)), wide = ss(0.5, 0.95, e), h = 0.52 * ss(0.36, 0.48, e) * (1 - ss(0.72, 1, e)), near = ss(2.2, 9, st.end); eyeAt(e, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);

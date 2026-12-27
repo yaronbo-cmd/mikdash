@@ -101,7 +101,7 @@ function make(m, X) {
     if (A.finished) return null; const q = man9.q, w = at9(), set = (v, p) => v.set(p[0], p[1], p[2]);
     const tx = w ? Math.min(ZH.W + 48, w.x + 165) : ZH.W + 48; man9.x += (tx - man9.x) * 0.1;
     const p = wallPt(S.k, man9.x, 0, 0.95), side = wallPt(S.k, man9.x - (w ? 110 : 60), 0, 0), F = q.feet; q.R = q.R || man9.R9; man9.R9 = q.R; F.x = p[0]; F.z = p[2]; F.yaw = Math.atan2(side[0] - p[0], side[2] - p[2]);
-    const hy = p[1] - 2.15; if (man9.g0 == null) { X.stages.hero.lift(0); man9.g0 = X.stages.hero.position.y; } if (Math.abs(hy - man9.up) > 0.01) { man9.up = hy; X.stages.hero.lift(hy - man9.g0); }
+    const hy = p[1] - 2.15; if (man9.g0 == null) { X.stages.hero.lift(0); man9.g0 = X.stages.hero.position.y; } if (Math.abs(hy - man9.up) > 0.01) { man9.up = hy; X.stages.hero.lift(hy - man9.g0, hy); }
     if (w) set(q.R, S.phase === 'leaf' ? wallPt(S.k, w.x, ZH.H + 34, 0.2) : wallPt(S.k, w.x + 4, Math.max(0, Math.min(ZH.H, w.y)) - 16, 0.2)); else set(q.R, wallPt(S.k, man9.x - 30, 40, 0.1));
     if (maskM && A.mask) { const m = maskWorld(); set(q.L, [m[0] + nrm[0] * 0.08, m[1], m[2] + nrm[1] * 0.08]); } else set(q.L, wallPt(S.k, man9.x - 80, -20, 0.08)); q.look.copy(q.R); if (!w) { q.look.copy(q.L); q.R = null; } return q;
   }
@@ -117,7 +117,7 @@ function make(m, X) {
   const scr = (p) => { try { const r = X.scr(p[0], p[1], p[2]); return { x: r.x, y: r.y }; } catch (e) { return { x: innerWidth / 2, y: innerHeight / 2 }; } };
   function toSeg(f) {
     try {
-      const ray = X.rayAt(f.x, f.y), n = new T.Vector3(nrm[0], 0, nrm[1]), p0 = new T.Vector3(...wallPt(S.k, 0, 0, 0));
+      const q = X.rayAt(f.x, f.y), ray = q.ray || q, n = new T.Vector3(nrm[0], 0, nrm[1]), p0 = new T.Vector3(...wallPt(S.k, 0, 0, 0));
       const den = ray.direction.dot(n); if (Math.abs(den) < 1e-6) return null;
       const t = p0.clone().sub(ray.origin).dot(n) / den, h = ray.origin.clone().addScaledVector(ray.direction, t), d = h.sub(p0);
       const ax = new T.Vector3(along[0], 0, along[1]).multiplyScalar(flip);
@@ -188,14 +188,15 @@ function make(m, X) {
   function handle(e) {
     if (e.k === 'warn') { V.breath(); ev('warn'); try { X.line('המסכה לא במקום: הרטיבות נמרחת על אחר הדלתות. הזיזו אותה אל הקו', 2400); } catch (er) { /* */ } }
     else if (e.k === 'puddle') { V.breath(); ev('puddle'); pop('שלולית', '#9ED0FF'); }
-    else if (e.k === 'wet-done') { V.settle(); ev('wet-done'); pop('רטוב: לעלה', '#F6EAD2'); }
+    else if (e.k === 'wet-done') { V.settle(); ev('wet-done'); pop('רטוב: לעלה', '#F6EAD2'); X.wait(0.4).then(() => { if (!A.ended) hint(); }); }
     else if (e.k === 'lift') { V.breath(); ev('lift'); }
     else if (e.k === 'laid') { V.settle(); ev('laid:' + e.q); layLeaf(S.k, e.i, e.q, e.q === 'bad' ? e.ex : 0, e.q === 'bad' ? e.ey : 0); if (e.q !== 'bad') pop(e.q === 'gold' ? 'נמתח ונצמד' : 'נצמד', e.q === 'gold' ? '#FFD45A' : '#E8C77A', K.slotX(S.g.n, e.i), ZH.H / 2); try { X.haptic && X.haptic(10); } catch (er) { /* */ } }
     else if (e.k === 'tear') { V.tear(); ev('tear'); pop('נקרע', '#FF8A6A'); if (e.dmg) hurt(X, Mo, 'zahav.tear', at(), { lv, at: S.k }); }
     else if (e.k === 'hole' || e.k === 'wrinkle') { ev(e.k); pop(e.k === 'hole' ? 'חור' : 'קמט', '#FF8A6A'); if (e.dmg) hurt(X, Mo, 'zahav.' + e.k, at(), { lv, at: S.k }); }
     else if (e.k === 'border') { ev('border'); if (e.dmg) hurt(X, Mo, 'zahav.border', at(), { lv, at: S.k }); }
     else if (e.k === 'free') { V.knock(); ev('free:' + e.why); const t = { pull: 'ניסוי חינם: משיכה אחורה בשחרור קורעת את העלה. תנועה אחת, ושחרור', hole: 'ניסוי חינם: העלה רחוק מהמקום שלו, נשאר חור. כוונו לחפיפה הקטנה', wrinkle: 'ניסוי חינם: חפיפה גדולה מדי מקמטת. כוונו לחפיפה הקטנה', border: 'ניסוי חינם: זהב מעבר לקו, על אחר הדלתות. קודם המסכה' }[e.why]; try { X.line(t || '', 2800); } catch (er) { /* */ } }
-    else if (e.k === 'ready') { ev('ready'); }
+    else if (e.k === 'ready') { ev('ready'); if (lv === 1) hint(); }
+    else if (e.k === 'home') { V.breath(); ev('home'); hint(); }
     else if (e.k === 'carved') { ev('carved'); V.settle(); pop('מגולף: הכניסו את העלה לחריצים', '#FFD45A'); if (!A.carvedSaid) { A.carvedSaid = 1; try { X.line('תבליט: העלה מונח מעל החריצים כמו גשר. עברו במכחול הרך לאורך כל חריץ ולחצו את הזהב פנימה, ורק אז אגט', 3400); } catch (er) { /* */ } } }
     else if (e.k === 'crease') { V.tear(); ev('crease'); pop('קמט: יצאתם מהחריץ', '#FF8A6A');
       // the crease is seen on the leaf itself, where the brush left the groove (a small dark fold)
@@ -222,7 +223,17 @@ function make(m, X) {
     await X.wait(1.6);
     await finish(X, A, res, WORDS.zahav, V3(X, c[0], c[1], c[2]), { eye: [c[0] + nrm[0] * 12, c[1] + 2, c[2] + nrm[1] * 12], aim: c, secs: 1.4, after: () => { try { Mo.filmOver(); } catch (er) { /* */ } } });
   }
-  function hint() { if (resumed || A.hintOn || lv > 1) return; A.hintOn = 1; try { const p = wallPt(S.k, 30, ZH.H / 2, 0.3); X.hand({ x: p[0], y: p[1], z: p[2] }, 0, 40); } catch (e) { /* */ } }
+  /** the hand shows the next move: across the dry (or still dull) part, or from the cushion to the leaf's place */
+  function hint() {
+    if (A.finished || A.busy || lv > 2) return;
+    try {
+      const go = (x, y, x2, y2) => { const p = wallPt(S.k, x, y, 0.3), a = segScr(x, y), b = segScr(x2, y2); X.hand({ x: p[0], y: p[1], z: p[2] }, b.x - a.x, b.y - a.y); };
+      const cell = (ok) => { const c = ok.findIndex((v) => !v); return c < 0 ? null : [(c % ZH.COLS + 0.5) * ZH.W / ZH.COLS, (Math.floor(c / ZH.COLS) + 0.5) * ZH.H / ZH.ROWS]; };
+      if (S.phase === 'leaf') { if (!S.held) go(cushX, cushY, K.slotX(S.g.n, S.leaf), ZH.H / 2); return; }
+      const c = S.phase === 'wet' ? cell(S.wet) : S.phase === 'burnish' ? cell(S.burn.map((v) => v >= ZH.BURN_N)) : null;
+      if (c) go(c[0], S.phase === 'wet' ? ZH.H / 2 : c[1], Math.min(ZH.W - 10, c[0] + 130), S.phase === 'wet' ? ZH.H / 2 : c[1]);
+    } catch (e) { /* */ }
+  }
   function draw(dt) {
     paint();
     // the cushion, the tools' places (the active one glows), the leaf waiting on the cushion
@@ -280,6 +291,7 @@ function make(m, X) {
     cancel() { A.work = null; A.mask = null; A.steady = null; keep(); },
     wants(p) { if (!p) return true; if (A.work || A.mask) return true; if (onMask(p)) return true; const s = toSeg(p); return !!s && s.x > -30 && s.x < ZH.W + 30 && s.y > cushY - 40 && s.y < ZH.H + 30; },
     holds() { return !!(A.work || A.mask || A.steady); },
+    still() { return !A.finished; }, idle() { hint(); },
     lensFov: ZT.FOV,
     end() {
       A.ended = true; if (SEEN) try { X.hands(null); X.stages.hero.lift(0); } catch (e) { /* */ } FG.detach(); V.hush(); V.stop(); X.hand(null); lens(X, fov0);

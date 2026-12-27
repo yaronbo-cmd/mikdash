@@ -84,7 +84,7 @@ async function havraka(X) {
   let tAll = 0;
   const S = HVK.fresh(); let ang = 0, tip = { x: 4, y: 0, down: false };
   const scr = (p) => { try { const r = X.scr(p[0], p[1], p[2]); return { x: r.x, y: r.y }; } catch (e) { return { x: innerWidth / 2, y: innerHeight / 2 }; } };
-  const toSeam = (cx, cy) => { try { const ray = X.rayAt(cx, cy), t = (SEAM.z - ray.origin.z) / ray.direction.z, hx = ray.origin.x + ray.direction.x * t, hy = ray.origin.y + ray.direction.y * t; return { x: (SEAM.x + SEAM.len / 2 - hx) / 0.01, y: (hy - SEAM.y) / 0.01 }; } catch (e) { return null; } };
+  const toSeam = (cx, cy) => { try { const q = X.rayAt(cx, cy), ray = q.ray || q, t = (SEAM.z - ray.origin.z) / ray.direction.z, hx = ray.origin.x + ray.direction.x * t, hy = ray.origin.y + ray.direction.y * t; return { x: (SEAM.x + SEAM.len / 2 - hx) / 0.01, y: (hy - SEAM.y) / 0.01 }; } catch (e) { return null; } };
   const tailOf = () => ({ x: tip.x - AG * Math.cos(ang * Math.PI / 180), y: tip.y - AG * Math.sin(ang * Math.PI / 180) });
   const near56 = (e, p) => { const s = scr(wp(p.x, p.y, 0.1)); return Math.abs(e.clientX - s.x) <= dp(32) && Math.abs(e.clientY - s.y) <= dp(32); };
   const H = { w: null, h: null };

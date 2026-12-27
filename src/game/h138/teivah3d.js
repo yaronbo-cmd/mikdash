@@ -91,6 +91,14 @@ export function teivah3D(X, lv) {
       g.strokeStyle = `rgba(255,244,200,${0.18 + 0.12 * (1 - br) + sheen * 0.3})`; g.lineWidth = b.w * px; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.stroke();
     }
     if (sheen > 0) { g.fillStyle = `rgba(255,240,190,${0.25 * Math.sin(Math.PI * Math.min(1, sheen))})`; g.fillRect(0, 0, TEX, TEX); }
+    // level 1: the raised line itself, a lit ridge with its shadow, as high as it still stands (from level 2 it is only felt)
+    if (S.lv === 1 && S.st) for (const l of S.st.lips) {
+      if (l.fixed) continue; const h = Math.max(...l.s.map((q) => q.h)), w = (0.006 + 0.02 * h) * px;
+      for (const [o, c, k] of [[0.55, `rgba(70,38,4,${0.25 + 0.5 * h})`, 1.1], [-0.3, `rgba(255,250,220,${0.35 + 0.6 * h})`, 0.7], [0, `rgba(214,160,52,${0.5 + 0.4 * h})`, 0.6]]) {
+        g.strokeStyle = c; g.lineWidth = w * k; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); l.s.forEach((q, i) => { const p = w2t(q.x, q.y); if (i) g.lineTo(p[0], p[1] + o * w); else g.moveTo(p[0], p[1] + o * w); }); g.stroke();
+      }
+      g.lineCap = 'butt';
+    }
     for (const c of S.creases) if (c.k === S.k) { const p = w2t(c.x, c.y); g.strokeStyle = 'rgba(70,40,5,.85)'; g.lineWidth = 0.005 * px; g.beginPath(); g.arc(p[0], p[1], 0.015 * px, 0.3, 2.6); g.stroke(); }
     for (const c of S.scratches) if (c.k === S.k) { const p = w2t(c.x, c.y); g.fillStyle = 'rgba(120,100,70,.5)'; g.beginPath(); g.ellipse(p[0], p[1], 0.023 * px, 0.01 * px, -0.4, 0, 7); g.fill(); }
     for (const [key, n] of Object.entries(S.rub)) if (n >= TV.RUB) { const [cx, cy] = key.split(',').map(Number); const p = w2t(cx * TV.CELL, cy * TV.CELL); g.fillStyle = 'rgba(150,130,90,.22)'; g.beginPath(); g.arc(p[0], p[1], 0.02 * px, 0, 7); g.fill(); }
@@ -106,7 +114,7 @@ export function teivah3D(X, lv) {
   function eyeOf(S, k) {
     const o = base(k), eye = at(o, 0, 0, TV.DIST), yaw = (S.theta + S.turn) * DEG;
     const f = [-n3[0] * Math.cos(yaw) + r3[0] * Math.sin(yaw), 0, -n3[2] * Math.cos(yaw) + r3[2] * Math.sin(yaw)];
-    return { eye, aim: [eye[0] + f[0] * TV.DIST, eye[1] - 0.052, eye[2] + f[2] * TV.DIST], f };
+    return { eye, aim: [eye[0] + f[0] * TV.DIST, eye[1], eye[2] + f[2] * TV.DIST], f };
   }
   // ── the box rides the camera AS IT IS DRAWN (the game moves the camera after the acts' update, and eases it between stations): the
   // scene's onBeforeRender, chained, sets the box and the tool's rod from the render's own camera
@@ -123,13 +131,19 @@ export function teivah3D(X, lv) {
     if (typeof prevBR === 'function') prevBR.call(sc, renderer, sc, camera);
   }
   scene.onBeforeRender = ride;
+  const pv = new THREE.Vector3();
   return {
+    /** the opening as it is on the screen now (px): its centre and px per amah on the wall */
+    lay(S) {
+      cam.updateMatrixWorld(); const o = base(S.k), vc = T.viewC(S), px = (x, y) => { const p = at(o, vc.x + x, y, 0); pv.set(p[0], p[1], p[2]).project(cam); return [(pv.x + 1) / 2 * innerWidth, (1 - pv.y) / 2 * innerHeight]; };
+      const a = px(0, 0), b = px(0.1, 0); return { x: a[0], y: a[1], k: Math.hypot(b[0] - a[0], b[1] - a[1]) * 10 };
+    },
     frame(S, info = {}) {
       if (!S || !S.st) return;
       const br = info.br != null ? info.br : 1, sheen = info.sheen || 0, dt = info.dt || 1 / 60;
       if (cam.fov !== B.teivah.cam.fov || cam.near !== 0.05) { cam.fov = B.teivah.cam.fov; cam.near = 0.05; cam.far = 400; cam.updateProjectionMatrix(); }
       if (S.k !== C.k) { const first = C.k < 0; C.from = C.last || null; C.k = S.k; place(S.k); const E = eyeOf(S, S.k); X.shot(E.eye, E.aim, first ? 0.01 : 1.8); C.moveT = first ? 0.05 : 1.85; }
-      const key = S.creases.length + ':' + S.scratches.length + ':' + Object.values(S.rub).filter((n) => n >= TV.RUB).length;
+      const key = S.creases.length + ':' + S.scratches.length + ':' + Object.values(S.rub).filter((n) => n >= TV.RUB).length + (S.lv === 1 ? ':' + S.k + ':' + S.st.lips.map((l) => Math.max(...l.s.map((q) => q.h)).toFixed(2)).join() : '');
       if (Math.abs(br - C.br) > 0.02 || Math.abs(sheen - C.sheen) > 0.04 || key !== C.marks) { C.br = br; C.sheen = sheen; C.marks = key; paint(S, br, sheen); }
       const E = eyeOf(S, S.k);
       if (C.moveT > 0) C.moveT -= dt; else X.track(E.eye, E.aim, 14, 0.2);

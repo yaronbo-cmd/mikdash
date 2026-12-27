@@ -45,6 +45,7 @@ function make(m, X) {
     if (MNOF) chizuk(T, scaf).scaffold(x + 0.8 - h, z - h + 0.2, x + 0.4 + h, z + h - 0.2, S13.hallFloor, y - 0.2); }   // ── tzevet-10 ── (K1-54)
   const mark = new T.Mesh(new T.TorusGeometry(0.22, 0.05, 6, 16), Mt.y13goldLit); mark.visible = false; root.add(mark);
   const rays = new T.Group(); root.add(rays);
+  const rayM = new T.MeshBasicMaterial({ color: '#FFE7A0', transparent: true, opacity: 0.14, depthWrite: false, blending: T.AdditiveBlending });   // (a beam of light: it was two pale sheets of paper on the crown)
   const rings = { R: ring(HANDS.R, 52), L: ring(HANDS.L, 52) };
   let circle = null, band = null;
   try {
@@ -64,6 +65,14 @@ function make(m, X) {
     arrow.style.left = Math.round(dir > 0 ? x + dp(30) : x - dp(30)) + 'px'; arrow.style.transform = dir > 0 ? '' : 'scaleX(-1)';
     const c = A.flash && A.flash.t > 0 ? FLASH[A.flash.k] : 'rgba(255,240,200,.9)'; arrow.style.borderTopColor = c; arrow.userData.style.borderLeftColor = c;
   }
+  let tagEl = null;
+  try {
+    tagEl = document.createElement('div'); tagEl.className = 'h109-ui h136-crown'; tagEl.style.cssText = 'position:fixed;z-index:5;pointer-events:none;transform:translate(-50%,-50%);display:none;text-align:center;direction:rtl';
+    const r = document.createElement('div'), n = document.createElement('div'), px = Math.round(dp(96));
+    r.style.cssText = `width:${px}px;height:${px}px;margin:0 auto;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%)`;
+    n.style.cssText = 'margin-top:2px;padding:2px 10px;border-radius:12px;background:rgba(40,28,10,.72);color:#FFE9A0;font:700 15px Heebo,system-ui;white-space:nowrap';
+    tagEl.append(r, n); document.body.appendChild(tagEl);
+  } catch (e) { tagEl = null; }
   X.kohen(false);
   try { X.stages.hero.place({ x: CH.x + 1, z: CH.zc + 1.2, face: [CH.x - 5, CH.zc] }); } catch (e) { /* */ }
   // ── the camera
@@ -91,7 +100,7 @@ function make(m, X) {
     down(f) {
       if (A.finished || A.busy || S.done) return;
       const g = { id: f.id, x0: f.x, y0: f.y, x: f.x, y: f.y, role: null, k: null, nx: f.x };
-      if (S.top) { g.role = inBand(f) ? 'steady' : 'turn'; if (g.role === 'turn' && [...A.f.values()].some((o) => o.role === 'steady')) g.role = 'dead'; A.f.set(f.id, g); X.hand(null); ev(g.role); return; }
+      if (S.top) { g.role = lv > 1 && inBand(f) ? 'steady' : 'turn'; if (g.role === 'turn' && [...A.f.values()].some((o) => o.role === 'steady')) g.role = 'dead'; A.f.set(f.id, g); X.hand(null); ev(g.role); return; }
       g.k = handOf(f);
       if (S.air && g.k === S.air) return;   // (the hand in the air is the other finger's)
       g.role = S.air ? 'hold' : 'pending';
@@ -112,7 +121,7 @@ function make(m, X) {
         if (Math.abs(dx) >= dp(SR.NUDGE)) { g.nx = f.x; const out = K.nudge(S, dx < 0 ? 1 : -1, []); for (const e of out) handle(e); }
         return;
       }
-      if (g.role === 'turn') { const dx = f.x - (g.tx != null ? g.tx : g.x0); g.tx = f.x; if (!S.steady) A.turn = (A.turn || 0) + (-dx / dp(SR.TURN_DP)) * SR.TURN_DEG; }
+      if (g.role === 'turn') { const dx = f.x - (g.tx != null ? g.tx : g.x0); g.tx = f.x; if (!S.steady) A.turn = (A.turn || 0) + (dx / dp(SR.TURN_DP)) * SR.TURN_DEG; }
     },
     up(f) {
       const g = A.f.get(f.id); if (!g) return; A.f.delete(f.id);
@@ -128,13 +137,13 @@ function make(m, X) {
     else if (e.k === 'crush') { ev('crush'); hurt(X, Mo, 'sharsheret.link', V3(X, CH.x, e.y, CH.zc), { lv, at: +(+e.y).toFixed(2) }); }
     else if (e.k === 'calm' || e.k === 'pump') { ev(e.k); A.flash = { k: e.k, t: 0.5 }; if (e.k === 'calm') V.breath(); else V.spark(); const k = S.air ? K.other(S.air) : 'L'; try { X.sparks(CH.x, S.h[k] + 0.9, zOf(k) + S.s, e.k === 'pump' ? 8 : 4); } catch (er) { /* */ } }
     else if (e.k === 'miss') { ev('miss'); A.flash = { k: 'miss', t: 0.25 }; }
-    else if (e.k === 'top') { ev('top'); V.breath(); try { X.line(lv === 1 ? 'למעלה. גררו על החלל: הגוף מסתובב. מצאו את עטרת חלם בעיגול, ושקט' : 'למעלה. מצאו את העטרות. יד על הצמיד למטה מייצבת', 4200); } catch (er) { /* */ } }
+    else if (e.k === 'top') { ev('top'); X.wait(1.2).then(() => { if (!A.ended) hint(true); }); V.breath(); try { X.line(lv === 1 ? 'למעלה. גררו על החלל: הגוף מסתובב. מצאו את עטרת חלם בעיגול, ושקט' : 'למעלה. מצאו את העטרות. יד על הצמיד למטה מייצבת', 4200); } catch (er) { /* */ } }
     else if (e.k === 'glint') { ev('glint:' + e.n); V.shine(); const c = K.crownOf('hen'); try { X.sparks(c.x + 1, c.y, c.z, 8); } catch (er) { /* */ } }
     else if (e.k === 'crown') {
       ev('crown:' + e.crown); const c = K.crownOf(e.crown); V.shine();
       award(X, V3(X, c.x + 1, c.y, c.z), 'gold', lv, 'זהב');
       if (!Mo.st.crowns.includes(e.crown)) Mo.st.crowns.push(e.crown); SH13.key = ''; keep();
-      const w = S13.windows.find((x) => x.z === c.z), r = new T.Mesh(X.props.geo.box, Mt.y13ray); r.scale.set(0.3, c.y - w.y1 + 0.6, 0.8); r.position.set(c.x + 0.6, (w.y1 + c.y) / 2, c.z); r.rotation.z = 0.25; rays.add(r);
+      const w = S13.windows.find((x) => x.z === c.z), r = new T.Mesh(X.props.geo.box, rayM); r.scale.set(0.3, c.y - w.y1 + 0.6, 0.8); r.position.set(c.x + 0.6, (w.y1 + c.y) / 2, c.z); r.rotation.z = 0.25; rays.add(r);
       try { X.line(`עטרת ${c.he}`, 1800); } catch (er) { /* */ }
     } else if (e.k === 'done') { ev('done'); done(); }
   }
@@ -148,7 +157,14 @@ function make(m, X) {
     for (let i = 0; i <= 20; i++) { const k = i / 20; S.h.R = y0 + (y1 - y0) * k; S.h.L = S.h.R - 0.3; S.s *= 0.85; await X.wait(0.05); }
     await finish(X, A, res, WORDS.sharsheret, at, { eye: [CH.x + 2, 30, 26], aim: [-90, 82, -4], secs: 2.0, kohen: false, after: () => { try { Mo.filmOver(); } catch (er) { /* */ } } });
   }
-  function hint() { if (resumed || A.hintOn) return; A.hintOn = 1; try { X.hand({ x: CH.x, y: S.h[K.low(S)] + 0.9, z: zOf(K.low(S)) }, 0, -40); } catch (e) { /* */ } }
+  function hint(again) {
+    if (!again && (resumed || A.hintOn)) return; A.hintOn = 1;
+    if (S.top) {   // (at the top: the hand drags the hall so that the crown comes into the circle)
+      const k = S.crowns.find((c) => !S.seen.includes(c)); if (!k || A.busy) return;
+      const d = K.yawTo(S, k) - S.yaw, dir = d > 0 ? 1 : -1, y = S.yaw * RAD; if (Math.abs(d) < K.SH.CIRCLE) return;
+      try { X.hand({ x: CH.x - 12 * Math.cos(y), y: CH.eye - 2.5, z: CH.zc + S.s + 12 * Math.sin(y) }, dir * 110, 0); } catch (e) { /* */ } return;
+    }
+    try { X.hand({ x: CH.x, y: S.h[K.low(S)] + 0.9, z: zOf(K.low(S)) }, 0, -40); } catch (e) { /* */ } }
   function draw(dt) {
     const H = handsAt(), lo = Math.min(H.R, H.L);
     SH13.handsY = Math.min(S.h.R, S.h.L); SH13.sway = S.s;
@@ -165,7 +181,7 @@ function make(m, X) {
     } else {
       rings.R.hide(); rings.L.hide();
       if (circle) { const r = (innerHeight / 2) * Math.tan(K.SH.CIRCLE * RAD) / Math.tan((SR.EYE_FOV / 2) * RAD); circle.style.display = 'block'; circle.style.width = circle.style.height = Math.round(r * 2) + 'px'; circle.style.borderColor = S.seeT > 0 ? 'rgba(255,214,90,1)' : 'rgba(255,240,184,.85)'; }
-      if (band) { band.style.display = A.busy ? 'none' : 'block'; band.style.boxShadow = A.flash && A.flash.t > 0 ? `0 0 22px 8px ${FLASH[A.flash.k]}` : `0 0 10px ${HANDS.R}`; }
+      if (band) { band.style.display = A.busy || lv === 1 ? 'none' : 'block'; band.style.boxShadow = A.flash && A.flash.t > 0 ? `0 0 22px 8px ${FLASH[A.flash.k]}` : `0 0 10px ${HANDS.R}`; }
       // (looking west, south (+z) is the screen's left: the eyes' motion as an arrow over the bracelet)
       showArrow(innerWidth / 2, innerHeight - dp(100), -Math.sign(S.v || 0) * Math.sign(Math.cos(S.yaw * RAD)), K.swingAmp(S));
       // Hen's hint: while she is the one left, a faint glint off her crown now and then, and the circle flickers gold as the eyes near her zone
@@ -174,6 +190,17 @@ function make(m, X) {
         A.henT = (A.henT || 0) - dt; if (A.henT <= 0) { A.henT = 2.6; const c = K.crownOf('hen'); try { X.sparks(c.x + 1, c.y, c.z, 3); } catch (er) { /* */ } }
         const near = Math.abs(S.s - K.SH.GLINT_Z) <= K.SH.GLINT_R * 2.5;
         if (circle && near) circle.style.borderColor = Math.floor(A.t * 8) % 2 ? 'rgba(255,214,90,1)' : 'rgba(255,240,184,.85)';
+      }
+      // the crown he looks for (all but Hen, whose glint is her sign): a gold halo with her name on her, or an arrow at the edge she is past
+      if (tagEl) {
+        const c = nx && nx !== 'hen' && !A.busy ? K.crownOf(nx) : null; tagEl.style.display = c ? 'block' : 'none';
+        if (c) {
+          const d = K.yawTo(S, nx) - S.yaw, p = scr(c.x, c.y - 1.2, c.z), on = Math.abs(d) < 34 && p.x > 60 && p.x < innerWidth - 60;
+          tagEl.style.left = Math.round(on ? p.x : d > 0 ? 70 : innerWidth - 70) + 'px'; tagEl.style.top = Math.round(on ? Math.max(130, p.y) : innerHeight * 0.6) + 'px';
+          tagEl.firstChild.style.visibility = on ? 'visible' : 'hidden'; tagEl.lastChild.textContent = (on ? '' : d > 0 ? '◀ ' : '▶ ') + 'עטרת ' + c.he;
+          const f = Math.round(360 * Math.min(1, S.seeT / K.SH.SEE_T)), a = 0.55 + 0.35 * Math.sin(A.t * 5);
+          tagEl.firstChild.style.background = `conic-gradient(#FFD65A ${f}deg, rgba(255,214,90,${(a * 0.6).toFixed(2)}) ${f}deg)`;
+        }
       }
       if (!A.busy) eyeView();
     }
@@ -205,12 +232,12 @@ function make(m, X) {
     down(p) { FG.down(p); }, move(p) { FG.move(p); }, up(p) { FG.up(p); },
     cancel() { A.f.clear(); if (S.air) { const out = K.grab(S, []); for (const e of out) handle(e); } A.upF = null; A.airY = null; keep(); },
     // (all the screen is the act's here: the hands' halves while climbing, the hall and the bracelet at the top — no free camera)
-    wants() { return !A.finished; },
+    wants() { return !A.finished; }, still() { return !A.finished; }, idle() { if (!A.busy && !A.finished) hint(true); },
     holds() { return A.f.size > 0; },
     lensFov: SR.FOV,
     end() {
       A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0);
-      rings.R.remove(); rings.L.remove(); try { if (circle) circle.remove(); if (band) band.remove(); if (arrow) arrow.remove(); } catch (e) { /* */ }
+      rings.R.remove(); rings.L.remove(); try { if (circle) circle.remove(); if (band) band.remove(); if (arrow) arrow.remove(); if (tagEl) tagEl.remove(); } catch (e) { /* */ }
       SH13.sway = 0; SH13.handsY = 40; SH13.key = '';
       X.kohen(true);
       X.props.remove(root);

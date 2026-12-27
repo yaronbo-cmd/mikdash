@@ -41,7 +41,7 @@ export function makeScreen(cv, sink = {}) {
   }
   const resume = () => { try { const c = typeof actx === 'function' ? actx() : actx; if (c && c.state !== 'running') c.resume(); } catch (e) { /* */ } };
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { /* */ } }
-  function hand(on, x, y, t) { if (!on) return; g.save(); g.font = '30px system-ui'; g.textAlign = 'center'; g.fillText('👆', x, y + 6 * Math.sin(t * 5)); g.restore(); }
+  function hand(on, x, y, t) { if (!on) return; g.save(); g.fillStyle = '#000'; g.font = '30px system-ui'; g.textAlign = 'center'; g.fillText('👆', x, y + 6 * Math.sin(t * 5)); g.restore(); }
   // the fingers
   const F = new Map(); let claim = () => null;
   const dn = (e) => {

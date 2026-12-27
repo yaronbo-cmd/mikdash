@@ -4176,7 +4176,7 @@ export function createStages(ctx) {
       for (let k = 0.45; k <= lim + 1e-6; k += 0.45) { const g2 = groundAt(H.x + ex / el * k, H.z + ez / el * k); if (Math.abs(g2 - g0) > 1.05) { edge = true; break; } g0 = g2; }
     }
     const stepD = H.px === undefined ? 0 : Math.hypot(H.x - H.px, H.z - H.pz); H.px = H.x; H.pz = H.z;
-    const gyL = gy + TW.lift + (H120R.lift || 0);   // ── site15 ── (on the treadwheel's bottom tread: no edge there)   // ── h120 ── (+ a ladder's rung: H120R.lift) ── /h120 ──
+    const gyL = H120R.lift && H120R.at != null ? H120R.at : gy + TW.lift + (H120R.lift || 0);   // ── site15 ── (on the treadwheel's bottom tread: no edge there)   // ── h120 ── (+ a ladder's rung: H120R.lift) ── /h120 ──
     if (Math.abs(gyL - H.y) > 1.05 + 2.2 * stepD && !H.door) { H.edgeT = 0.14; if (H.edgeF > 0.5) { if (HERO_K < 1) dustBurst(H.x, gy + 0.15, H.z, 3, 1.4, 0.6, 0.45); else dustBurst(H.x, gy + 0.5, H.z, 6, 3, 2, 1); } }
     H.edgeT = Math.max(0, (H.edgeT || 0) - dt);
     H.edgeF = clamp((H.edgeF === undefined ? 1 : H.edgeF) + ((edge || H.edgeT > 0 ? 0 : 1) - (H.edgeF === undefined ? 1 : H.edgeF)) * Math.min(1, dt * 22), 0, 1);
@@ -4310,7 +4310,7 @@ export function createStages(ctx) {
     // ── h120 ── rope(target | null, reach, lean): both hands on a rope toward target, held until rope(null); → the hands' world point
     rope: (target, reach = 0.5, lean = 0) => { if (!target) { H120R.on = null; return null; } const o = H120R.on && H120R.on.tg === target ? H120R.on : { tg: target, S: planStroke('pull', target, {}) }; o.reach = clamp(+reach || 0, 0, 1); o.lean = clamp(+lean || 0, 0, 1); H120R.on = o; return H120R.hand; },
     hands: (fn) => { HNDS.fn = typeof fn === 'function' ? fn : null; HNDS.home = null; },   // ── bamai-2 ──
-    lift: (y) => { H120R.lift = Math.max(0, +y || 0); hero.y = groundAt(hero.x, hero.z) + H120R.lift; hero.edgeT = 0; hero.ring.visible = !H120R.lift; },   // (on a ladder's rung y over the floor; 0: down)
+    lift: (y, at) => { H120R.lift = Math.max(0, +y || 0); H120R.at = H120R.lift && Number.isFinite(at) ? at : null; hero.y = H120R.at != null ? H120R.at : groundAt(hero.x, hero.z) + H120R.lift; hero.edgeT = 0; hero.ring.visible = !H120R.lift; },   // (on a ladder's rung y over the floor; 0: down; at: the plank's own height — the floor under it may step, he does not)
     // ── /h120 ──
     walkTo: heroWalkTo, swing: heroSwing, place: heroPlace, show: (v) => { hero.vis = !!v; hero.mesh.visible = hero.ring.visible = !!v; if (!v) heroCancel(); },
     twinSite: (id) => { TWD.site = id || 'har'; TWD.twin = !!id; },   // ── twin18 ── ── /twin18 ── (── nav19 ── TWD.twin: two thumbs on)

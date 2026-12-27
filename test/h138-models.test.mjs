@@ -27,8 +27,8 @@ test('teivah: a slow pass along the lip flattens it; the levels differ (stations
   }
   assert.equal(S.k, 1); assert.equal(S.creases.length, 0); assert.equal(S.grades[0], 'gold');
 });
-test('teivah: crossing a raised lip fast leaves a crease (not on the free first drag)', () => {
-  const S = T.enter(T.fresh(1)); S.pole = true;
+test('teivah: crossing a raised lip fast leaves a crease (not on the free first drag; never at level 1)', () => {
+  const S = T.enter(T.fresh(2)); S.pole = true;
   T.step(S, 1 / 60, { tool: { down: true, dx: 1, dy: 0 } }); T.step(S, 1 / 60, { tool: { down: false } });   // (the free trial)
   const l = S.st.lips[0], m = l.s[l.s.length >> 1], d = l.dirs[0] + Math.PI / 2;
   S.tip = { x: m.x - Math.cos(d) * 0.06, y: m.y - Math.sin(d) * 0.06 };

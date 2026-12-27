@@ -114,16 +114,15 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     if (uSpark > 0.001) { vec3 d = vZW - uLamp; float L = length(d); d /= L; float a = atan(d.z, d.x) + uT * 0.05, h = asin(clamp(d.y, -1.0, 1.0));
       vec2 q = vec2(a * 15.0, h * 17.0 + uT * 0.12), c = floor(q), f = fract(q) - 0.5; float r = zh(c + 11.0), tw = 0.55 + 0.45 * sin(uT * (1.5 + 3.0 * r) + r * 40.0);
       vec2 o = (vec2(zh(c + 1.7), zh(c + 5.1)) - 0.5) * 0.55; float s = smoothstep(0.17, 0.03, length((f - o) * vec2(1.0, 0.55))) * step(0.52, r) * tw;
-      float face = max(0.15, dot(normalize(vZN), -d)); outgoingLight += vec3(1.0, 0.74, 0.34) * s * uSpark * face * 3.4 * smoothstep(105.0, 12.0, L); }
+      float face = max(0.15, dot(normalize(vZN), -d)); outgoingLight += vec3(1.0, 0.74, 0.34) * s * uSpark * face * 3.4 * smoothstep(190.0, 12.0, L); }
     ${mode === 'floor' ? `
     { // where the sun does come through the ridge's trees it lies on the white floor in long gold streaks (only where its light truly falls)
       vec3 dd = reflectedLight.directDiffuse; float ac = dot(vZW.xz, vec2(${Math.sin(AZ).toFixed(4)}, ${Math.cos(AZ).toFixed(4)})), al = dot(vZW.xz, vec2(${Math.cos(AZ).toFixed(4)}, ${(-Math.sin(AZ)).toFixed(4)}));
       float st = texture2D(uVein, vec2(ac / 46.0, al / 900.0 + 0.31)).b * 0.6 + texture2D(uVein, vec2(ac / 17.0 + 0.4, al / 700.0)).b * 0.4; outgoingLight += dd * vec3(1.0, 0.86, 0.60) * (0.25 + 2.2 * smoothstep(0.42, 0.62, st)) * (0.35 + 0.65 * uDawn); }
-    if (uSpark > 0.001) { // the lamp on the polished floor: its own long glint toward the eye, and the gold streaks it throws over the court to the child's feet
+    if (uSpark > 0.001) { // the lamp on the polished floor: its own long glint toward the eye, 
       vec2 lz = uLamp.xz - cameraPosition.xz, dz = vZW.xz - cameraPosition.xz; float LL = length(lz); lz /= LL; float al = dot(dz, lz), la = abs(dz.x * lz.y - dz.y * lz.x) + 1.2 * (texture2D(uVein, vZW.xz / 7.0).b - 0.5);
       float gl = exp(-pow(la / (0.5 + 0.030 * al), 2.0)) * smoothstep(4.0, 16.0, al) * smoothstep(LL - 20.0, LL - 45.0, al);
-      vec2 f2 = vZW.xz - uLamp.xz; float an2 = atan(f2.y, f2.x), r2 = length(f2), k2 = texture2D(uVein, vec2(an2 * 1.9 + 0.13, 0.37)).b * 0.55 + texture2D(uVein, vec2(an2 * 5.3, 0.71)).b * 0.45;
-      float ry = smoothstep(0.50, 0.66, k2) * smoothstep(28.0, 36.0, r2) * smoothstep(92.0, 50.0, r2); outgoingLight += vec3(1.0, 0.66, 0.26) * uSpark * (1.7 * gl + 1.3 * ry) * (0.8 + 0.2 * sin(uT * 1.7 + an2 * 9.0)); }
+      outgoingLight += vec3(1.0, 0.66, 0.26) * uSpark * 1.7 * gl * (0.8 + 0.2 * sin(uT * 1.7 + al)); }
     vec4 rp = uReflM * vec4(vZW, 1.0); vec2 ru = rp.xy / rp.w; vec3 V = normalize(cameraPosition - vZW); float D = length(cameraPosition - vZW);
     ru += zBev.yx * vec2(0.05, 0.03) * uReflK + (texture2D(uVein, vZW.xz / 3.1).ag - 0.45) * 0.0035;
     float fr = 0.36 + 0.54 * pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0); fr *= 1.0 - 0.35 * zVeinK;
@@ -190,7 +189,7 @@ class RaysPass extends Pass {
 }
 
 /* ───────── Queen Helena's lamp and its sparks ───────── */
-const starTex = (() => { let t = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.globalCompositeOperation = 'lighter';
+export const starTex = (() => { let t = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.globalCompositeOperation = 'lighter';
   const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(255,246,220,1)'); r.addColorStop(0.07, 'rgba(255,220,140,.8)'); r.addColorStop(0.25, 'rgba(255,170,70,.16)'); r.addColorStop(1, 'rgba(255,140,40,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
   for (let k = 0; k < 8; k++) { g.save(); g.translate(128, 128); g.rotate(k * Math.PI / 4 + 0.13); const L = k % 2 ? 62 : 126, q = g.createLinearGradient(0, 0, L, 0); q.addColorStop(0, 'rgba(255,238,190,.95)'); q.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(0, -2.6); g.lineTo(L, 0); g.lineTo(0, 2.6); g.fill(); g.restore(); }
   t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }; })();
@@ -206,18 +205,15 @@ function helena() {
     if (k % 2 === 0) { const dr = lathe([[0, -0.9], [0.13, -0.6], [0, 0]], 8); dr.position.set(Math.cos(a) * 2.9, -0.25, Math.sin(a) * 2.9); g.add(dr); } }
   const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false, opacity: 0 })); star.position.set(3.2, 0.6, 0.4); star.renderOrder = 30; g.add(star);
   // the sparks that fly: fixed directions, out of the opening toward the court
-  const N = 220, P = new Float32Array(N * 3), D = new Float32Array(N * 4); for (let i = 0; i < N; i++) { const a = (i * 0.61803) % 1, b = (i * 0.41421) % 1, th = (a - 0.5) * 2.5, el = (b - 0.42) * 1.5; D.set([Math.cos(th) * Math.cos(el), Math.sin(el), Math.sin(th) * Math.cos(el), (i * 0.7548) % 1], i * 4); }
+  const N = 420, P = new Float32Array(N * 3), D = new Float32Array(N * 4); for (let i = 0; i < N; i++) { const a = (i * 0.61803) % 1, b = (i * 0.41421) % 1, th = (a - 0.5) * 2.5, el = (b - 0.42) * 1.5; D.set([Math.cos(th) * Math.cos(el), Math.sin(el), Math.sin(th) * Math.cos(el), (i * 0.7548) % 1], i * 4); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(P, 3)); sg.setAttribute('aD', new THREE.BufferAttribute(D, 4));
   const sm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uT: U.uT, uK: U.uSpark, uS: { value: 400 }, tS: { value: starTex() } },
-    vertexShader: 'attribute vec4 aD; uniform float uT, uK, uS; varying float vA; void main(){ float u = fract(uT * (0.10 + 0.09 * aD.w) + aD.w * 7.0); vec3 p = aD.xyz * (3.0 + 46.0 * u); p.y -= 7.0 * u * u; vA = uK * smoothstep(0.0, 0.08, u) * (1.0 - u) * (0.55 + 0.45 * sin(uT * 9.0 + aD.w * 60.0)); vec4 m = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * m; gl_PointSize = uS * (0.5 + 0.9 * aD.w) / -m.z; }',
-    fragmentShader: 'uniform sampler2D tS; varying float vA; void main(){ vec4 c = texture2D(tS, gl_PointCoord); gl_FragColor = vec4(c.rgb * c.a * vA * 2.6, 1.0); }' });
+    vertexShader: 'attribute vec4 aD; uniform float uT, uK, uS; varying float vA; void main(){ float u = fract(uT * (0.13 + 0.09 * aD.w) + aD.w * 7.0); vec3 p = aD.xyz * (3.0 + 98.0 * u); p.y -= 30.0 * u * u; vA = uK * smoothstep(0.0, 0.08, u) * (1.0 - u) * (0.55 + 0.45 * sin(uT * 9.0 + aD.w * 60.0)); vec4 m = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * m; gl_PointSize = max(uS * (0.9 + 1.9 * aD.w * aD.w) / -m.z, 2.5); }',
+    fragmentShader: 'uniform sampler2D tS; varying float vA; void main(){ vec4 c = texture2D(tS, gl_PointCoord); gl_FragColor = vec4((c.rgb * vec3(1.0, 0.74, 0.36) + c.a * c.a * 0.5) * c.a * vA * 4.6, 1.0); }' });
   const pts = new THREE.Points(sg, sm); pts.frustumCulled = false; g.add(pts);
-  // the lamp throws the sun down into the court: a few narrow rays, seen only when it burns with it
-  const bm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uK: U.uSpark, uT: U.uT }, vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main(){ vUv = uv; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec2 vUv; varying vec3 vN, vV; uniform float uK, uT; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); gl_FragColor = vec4(vec3(1.0, 0.62, 0.20) * f * uK * (0.55 + 0.45 * vUv.y) * 1.15 * (0.85 + 0.15 * sin(uT * 2.0 + vUv.y * 5.0)), 1.0); }' });
-  for (const [x, z, r0] of [[36.6, -35.9, 3.6], [36.6, -35.9, 1.7], [36.6, -35.9, 0.8]]) { const e = new THREE.Vector3(x, -36.1, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
-  { const p = new THREE.Mesh(new THREE.PlaneGeometry(24, 17).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(36.8, -36.05, -36); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
-  const beams = g.userData.beams, pool = g.userData.pool, li = new THREE.PointLight('#FFC060', 0, 90, 1.3); li.position.set(6, 0, 0); g.add(li);
-  g.userData = { star, li, pts, beams, pool };
+  // (27.12: the one beam that fell at the child's feet is gone. The Gemara tells of sparks that all the people saw, Yoma 37b, and of no ray to a place)
+  const li = new THREE.PointLight('#FFC060', 0, 90, 1.3); li.position.set(6, 0, 0); g.add(li);
+  g.userData = { star, li, pts };
   return g;
 }
 
@@ -320,7 +316,7 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
       // the shade and the mirror take turns, a frame each; a phone that lags gets a smaller mirror, thinner rays and a rarer shade
       fr++; const r0 = performance.now(); if (pre0) { const d = r0 - pre0; if (d < 400) { seen++; slow += d > 42 ? 1 : 0; if (seen >= 45) { if (slow > 27 && lvl < 3) { lvl++; if (pass) pass.level(lvl); } seen = slow = 0; } } } pre0 = r0;
       if (fr % (lvl > 1 ? 4 : 2) === 0 || fr < 3) light();
-      const L = G.userData.lamp.userData, k = S.spark; U.uSpark.value = k; U.uDawn.value = S.dawn; L.star.material.opacity = Math.min(1, k * 1.3); const s = 5 + 8 * k + 2.2 * Math.sin(U.uT.value * 7) * k; L.star.scale.setScalar(s); L.star.material.rotation = U.uT.value * 0.12; L.li.intensity = 90 * k; G.userData.esh.userData.l.intensity = 170 + 30 * Math.sin(U.uT.value * 11) * Math.sin(U.uT.value * 6.3); L.pts.visible = k > 0.01; for (const b of L.beams) b.visible = k > 0.01; L.pool.material.opacity = k; L.pool.visible = k > 0.01; L.pts.material.uniforms.uS.value = innerHeight * renderer.getPixelRatio() * 0.85;
+      const L = G.userData.lamp.userData, k = S.spark; U.uSpark.value = k; U.uDawn.value = S.dawn; L.star.material.opacity = Math.min(1, k * 1.3); const s = 5 + 8 * k + 2.2 * Math.sin(U.uT.value * 7) * k; L.star.scale.setScalar(s); L.star.material.rotation = U.uT.value * 0.12; L.li.intensity = 90 * k; G.userData.esh.userData.l.intensity = 170 + 30 * Math.sin(U.uT.value * 11) * Math.sin(U.uT.value * 6.3); L.pts.visible = k > 0.01; L.pts.material.uniforms.uS.value = innerHeight * renderer.getPixelRatio() * 0.85;
       if (fr % 2 === 1 || fr < 3 || !phone) mirror();
     },
     off() {

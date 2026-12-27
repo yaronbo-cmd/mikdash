@@ -1,7 +1,8 @@
 /* ── knisa (26.12.2026) ── olam/knisa.js — THE CHILD WALKS INTO THE COURT AT SUNRISE (once in every shift, when the night's work is over).
  * What he does in the game does not change; this is how the morning comes. In at Nikanor's gate behind his own kohen, over the marble, past the
  * altar to its north, while the line of light comes down the House's front; when it reaches Queen Helena's lamp sparks fly from it and all know
- * that the time of the Shema has come (Yoma 37b). Left thumb walks (no thumb: he walks by himself), right thumb looks; "דלג" at any moment.
+ * that the time of the Shema has come (Yoma 37b): it is the clock of "the rest of the people of Jerusalem", so he sees them see it, point to it and
+ * cover their eyes. (How the sparks fly, the pointing and the hand on the eyes: המחשה.) Left thumb walks (no thumb: he walks by himself), right thumb looks; "דלג" at any moment.
  * The look is src/look/zricha.js; the music is played here (WebAudio, no files) and grows with every step.
  * ?knisa=0 = without it. #knisa = straight to it (index.js opens the shift). */
 import * as THREE from 'three';
@@ -9,6 +10,7 @@ import { ambientDmut, idFor } from '../dmuyot/index.js';
 import { giborB } from '../dmuyot/gibor.js';
 import { GOVA, HERO_K } from '../dmuyot/gova.js';
 import { setRoom } from './knisa-room.js';
+import { starTex } from '../../look/zricha.js';
 
 const QS = (() => { try { return location.search + location.hash; } catch (e) { return ''; } })();
 export const KNISA = !/[?&#]knisa=0\b/.test(QS), KNISA_LINK = KNISA && /[?&#]knisa\b/.test(QS);
@@ -16,6 +18,7 @@ export const KNISA = !/[?&#]knisa=0\b/.test(QS), KNISA_LINK = KNISA && /[?&#]kni
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 /** the agreed sizes (gova.js): every man 3.5 amot, the player's own kohen 3.75, half a head over them (27.12: he had stood here at 3.45) */
 const ME = Math.max(GOVA.kit, HERO_K * 4.35);
+const C1 = 5.4, C2 = 9.0;   // (seconds after his last step: the cut to the people's backs with the lamp before them, the cut to their faces)
 const XR = [-55, -56, -57, -60, -61, -62, -65, -66, -67, -70, -71, -72];   // the Ulam's steps (Middot 3:6), as temple.js lays them
 /** the floor under him: the gate 13.5, the duchan's three steps, the court 16; the altar's ramp; the Ulam's twelve steps */
 const floorY = (x, z) => { if (x > -46 && x < -30 && z > 12 && z < 43) return mix(25, 16, (z - 12.5) / 30); if (x < -54.7 && x > -77 && Math.abs(z) < 48) { let y = 16; for (const e of XR) y += 0.5 * clamp((e - x) / 0.5 + 0.5); return y; } return x > -8 ? 13.5 : x < -11 ? 16 : 13.5 + 2.5 * (Math.floor((-8 - x) / 3 * 3) + 1) / 3; };
@@ -82,9 +85,25 @@ function men(G) {
   return (dt) => { for (const w of W) { w.s = (w.s + w.v * dt) % w.len; const u = w.s / w.len; w.c.getPointAt(u, w.p); w.c.getPointAt((u + 0.006) % 1, w.q); w.g.position.set(w.p.x, floorY(w.p.x, w.p.z), w.p.z); w.g.rotation.y = Math.atan2(w.q.x - w.p.x, w.q.z - w.p.z); w.ld.visible = !!(w.F && w.F.loaded) && u >= w.on[0] && u < w.on[1]; } };
 }
 
+/* ───────── the people in Ezrat Yisrael: the sparks are for them ("לשאר עמא דבירושלים", Yoma 37b); one points, the others look up, and a hand goes over the eyes ───────── */
+const AM = [[-10.4, -31.2, 'ole-regel-kehe', 0], [-11.6, -33.6, 'yeled', 1], [-9.4, -27.6, 'ole-regel-zaken', -1], [-11.4, -36.2, 'ole-regel-zaken', -1], [-10.6, -24.2, 'ole-regel-kehe', 1], [-11.8, -28.8, 'yeled-kehe', 0], [-7.6, -29.6, 'ole-regel', 1], [-11.2, -39.2, 'ole-regel', 0], [-7.8, -24.6, 'ole-regel', 0], [-8.4, -34.4, 'ole-regel-kehe', 0]];
+// (−1: an old man in a long cloak only looks up: his cloak tears when the arm goes over the eyes)
+function people(G) {
+  const g0 = new THREE.Group(); g0.visible = false; G.add(g0); const L = [], st = { t: -1 };
+  AM.forEach(([x, z, id, pt], i) => { const g = new THREE.Group(), kid = /^yeled/.test(id), H = GOVA.kit * (kid ? 0.72 : 1), R = new THREE.Vector3(), at = 0.5 + i * 0.13, cov = 4.1 + ((i * 7) % 10) * 0.12; g.position.set(x, floorY(x, z), z); g.rotation.y = Math.atan2(-80 - x, -z) + ((i * 37) % 11 - 5) * 0.012; g0.add(g); try { ambientDmut(g, id, H); } catch (e) { return; }
+    if (pt >= 0) g.userData.dmutReach = () => { if (st.t > cov) return { R: g.localToWorld(R.set(-0.05 * H, 0.885 * H, 0.15 * H)), L: null, pole: DOWN, lean: false }; if (pt > 0 && st.t > at) return { R: g.localToWorld(R.set(-0.16 * H, 1.12 * H, 0.42 * H)), L: null, pole: DOWN, lean: false }; return null; }; L.push(g); });
+  const li = new THREE.PointLight('#FFC070', 0, 46, 1.1); li.position.set(-24, 27, -30); G.add(li);
+  // the sparks that reach them, drifting eastward over their heads
+  const N = 110, P = new Float32Array(N * 3), pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(P, 3)); const pm = new THREE.PointsMaterial({ map: starTex(), color: '#FFC565', size: 1.6, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), pts = new THREE.Points(pg, pm); pts.frustumCulled = false; g0.add(pts);
+  const drift = (t) => { for (let i = 0; i < N; i++) { const u = (t * (0.10 + 0.06 * ((i * 0.618) % 1)) + i * 0.7548) % 1, z = -14 - 34 * ((i * 0.41421) % 1); P[i * 3] = -26 + 25 * u; P[i * 3 + 1] = 27 - 10.5 * u * ((i * 0.317) % 1 + 0.35) + 0.4 * Math.sin(t * 2 + i); P[i * 3 + 2] = z + 1.2 * Math.sin(t * 0.8 + i * 2); } pg.attributes.position.needsUpdate = true; pm.size = 1.6 + 0.4 * Math.sin(t * 11); };
+  return { show(on) { g0.visible = on; st.t = on ? 0 : -1; }, tick(dt) { if (st.t >= 0) { st.t += dt; drift(st.t); } st.u = (st.u || 0) + dt; if (st.t >= 0) li.intensity = 70 * (0.75 + 0.25 * Math.sin(st.u * 8.3) * Math.sin(st.u * 5.1)); } };
+}
+const DOWN = new THREE.Vector3(0, -1, 0);
+
 const CSS = `body.knisa-on>*:not(#c):not(.knisa){visibility:hidden!important}
 .knisa{position:fixed;inset:0;z-index:90;touch-action:none;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#FFF6E2;user-select:none;-webkit-user-select:none}
 .knisa .kn-b{position:absolute;inset:0;background:#0A0D18;transition:opacity 1.6s;pointer-events:none}
+.knisa .kn-w{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#FFF6DC,#FFD992 70%,#F3B25E);opacity:0;pointer-events:none}
 .knisa .kn-t{position:absolute;left:16%;right:16%;top:max(12px,env(safe-area-inset-top));text-align:center;font-size:clamp(16px,4.6vh,26px);font-weight:700;line-height:1.35;text-shadow:0 0 2px #1a1208,0 1px 3px #000,0 0 6px rgba(20,12,4,.9),0 0 16px rgba(20,12,4,.8);opacity:0;transition:opacity .7s;pointer-events:none}
 .knisa .kn-t small{display:block;font-size:.76em;font-weight:600}
 .knisa .kn-s{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:72px;height:48px;border-radius:24px;border:1px solid rgba(255,236,190,.55);background:rgba(20,18,30,.35);color:#FFF6E2;font:600 17px Heebo,system-ui,sans-serif}
@@ -96,11 +115,11 @@ export function knisa(X, o = {}) {
   const Z = globalThis.__ZRICHA, cam = X.camera, scene = X.scene; if (!KNISA || !Z || Z.active) return Promise.resolve(false);
   return new Promise((res) => {
     if (!document.getElementById('knisa-css')) { const c = document.createElement('style'); c.id = 'knisa-css'; c.textContent = CSS; document.head.appendChild(c); }
-    const el = document.createElement('div'); el.className = 'knisa'; el.innerHTML = '<div class="kn-b"></div><div class="kn-j"><i></i></div><div class="kn-t"></div><button class="kn-s" type="button">דלג</button>'; document.body.appendChild(el); document.body.classList.add('knisa-on');
-    const $ = (q) => el.querySelector(q), black = $('.kn-b'), txt = $('.kn-t'), joy = $('.kn-j'), nub = $('.kn-j i');
+    const el = document.createElement('div'); el.className = 'knisa'; el.innerHTML = '<div class="kn-b"></div><div class="kn-w"></div><div class="kn-j"><i></i></div><div class="kn-t"></div><button class="kn-s" type="button">דלג</button>'; document.body.appendChild(el); document.body.classList.add('knisa-on');
+    const $ = (q) => el.querySelector(q), black = $('.kn-b'), white = $('.kn-w'), txt = $('.kn-t'), joy = $('.kn-j'), nub = $('.kn-j i');
     const G = new THREE.Group(); G.name = 'knisa'; scene.add(G); const me = new THREE.Group(); G.add(me); try { ambientDmut(me, giborB(), ME); } catch (e) { /* */ }
-    const crew = men(G), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
-    const st = { s: S0, v: 0, t: 0, yaw: 0, pit: 0, idle: 9, up: 0, hand: false, end: 0, done: false, said: -1, foot: 0, steps: 0 }, keep = { fov: cam.fov, near: cam.near, p: cam.position.clone(), q: cam.quaternion.clone() };
+    const crew = men(G), am = people(G), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
+    const st = { cut: 0, s: S0, v: 0, t: 0, yaw: 0, pit: 0, idle: 9, up: 0, hand: false, end: 0, done: false, said: -1, foot: 0, steps: 0 }, keep = { fov: cam.fov, near: cam.near, p: cam.position.clone(), q: cam.quaternion.clone() };
     const P = new THREE.Vector3(), Q = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3(), eyeS = new THREE.Vector3(), aimS = new THREE.Vector3(); let first = true, sayT = 0;
     const say = (h, secs = 4.6) => { txt.innerHTML = h; txt.style.opacity = 1; sayT = secs; };
     const LINES = [[0, 'הלילה נגמר, והשמש עולה מאחוריכם<small>גררו בצד אחד כדי ללכת, ובצד השני כדי להביט סביב</small>'], [0.26, 'הרצפה כולה שיש<small>רש״י, פסחים סד</small>'], [0.5, 'אבני שיש, שורה יוצאת ושורה נכנסת: כמו גלי הים<small>בבא בתרא ד</small>'], [0.76, 'עמוד העשן עולה ישר, והרוח לא מזיזה אותו<small>אבות ה, ה</small>']];
@@ -129,17 +148,23 @@ export function knisa(X, o = {}) {
       if (st.end) { st.end += dt; }
       // the light: the line comes down with him; at his last step it reaches the lamp
       Z.S.dawn = mix(0.1, 0.56, k) + 0.44 * ss(0, 5.5, st.end); const sp = ss(1.9, 3.6, st.end); if (sp > 0 && !st.lit) { st.lit = true; M.spark(); try { X.haptic && X.haptic([30, 60, 30, 60, 80]); } catch (e) { /* */ } }
-      if (st.lit && !st.shema && st.end > 3.4) { st.shema = true; say('השמש הגיעה לנברשת של הילני המלכה, וניצוצות יוצאים ממנה:<br>הגיע זמן קריאת שמע<small>יומא לז</small>', 7); }
+      if (st.lit && !st.shema && st.end > 2.6) { st.shema = 1; say('השמש הגיעה לנברשת של הילני המלכה, וניצוצות יוצאים ממנה<small>יומא לז, ב</small>', 3.9); }
+      if (st.shema === 1 && st.end > C2 + 0.7) { st.shema = 2; say('כולם רואים את הניצוצות ויודעים:<br>השמש זרחה, הגיע זמן קריאת שמע<small>יומא לז, ב</small>', 5.4); }
       Z.S.spark = sp; M.set(st.end ? Math.max(0.86, sp) : 0.05 + 0.8 * k);
       // the eye: behind him on his own way, low over the marble; it opens wide as the House grows
       const e = clamp((st.s - S0) / (SE - S0)), wide = ss(0.5, 0.95, e), h = 0.52 * ss(0.36, 0.48, e) * (1 - ss(0.72, 1, e)), near = ss(2.2, 9, st.end); eyeAt(e, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);
       A.set(-76, mix(37, 43, wide), mix(0, -13, wide)); if (h > 0) { Q.set(me.position.x - E.x, 0, me.position.z - E.z).setLength(78).add(E); A.lerp(Q.setY(35), h); }
       if (near > 0) A.lerp(Q.set(-80, 45, -12), near);
+      // a spark flies into the eye, and with it we see where the light goes: from behind the people, the lamp before them; and then their faces
+      const cut = st.end > C2 ? 2 : st.end > C1 ? 1 : 0; if (cut !== st.cut) { st.cut = cut; first = true; st.yaw = st.pit = 0; if (cut === 1) am.show(true); } am.tick(dt);
+      white.style.opacity = st.end ? Math.max(ss(0.32, 0, Math.abs(st.end - C1)), ss(0.32, 0, Math.abs(st.end - C2))) * 0.92 : 0;
+      let fv = 0; if (cut === 1) { const q = st.end - C1; E.set(-1.6 - 0.25 * q, 17.7 + 0.1 * q, -41.5 + 0.3 * q); A.set(-76, 43, -4); fv = 60; }
+      else if (cut === 2) { const q = st.end - C2; E.set(-20 + 0.25 * q, 22 + 0.06 * q, -41 + 0.3 * q); A.set(-6.8, 15.9 + 0.08 * q, -32.4 - 0.1 * q); fv = 40; }
       if (!Array.from(T.values()).some((q) => !q.L)) { const r = Math.exp(-dt * 0.8); st.yaw *= r; st.pit *= r; }
       if (first) { eyeS.copy(E); aimS.copy(A); first = false; } else { const r = 1 - Math.exp(-dt * 3.2); eyeS.lerp(E, r); aimS.lerp(A, r); }
       cam.position.copy(eyeS); cam.position.y += Math.sin(st.foot / 1.75 * Math.PI) * 0.05 * Math.min(1, Math.abs(st.v) / 3); cam.lookAt(aimS); if (st.yaw || st.pit) { cam.rotateX(st.pit); cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), st.yaw); }
-      const f = mix(50, 63, ss(0.1, 0.4, e)) - 3 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
-      if (st.end > 11.5) finish();
+      const f = fv || mix(50, 63, ss(0.1, 0.4, e)) - 3 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
+      if (st.end > C2 + 5.8) finish();
     };
   });
 }

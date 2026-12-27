@@ -6,6 +6,7 @@
 // The flock is the fat-tailed sheep of the land (white wool, tan face, the אליה — Tamid 4:3 names it among the limbs);
 // the goats are black (Song 4:1 "כעדר העזים"). Colours and breeds are an illustration choice.
 // 1 unit = 1 amah; +x east, +z south, +y up. Every model faces +z (yaw = atan2(dx, dz)). No per-frame allocations.
+import { inRoom } from './game/olam/knisa-room.js';
 import { herdHook } from './game/dmuyot/herd.js';   // ── m168e ── near the camera: the Meshy animals and birds
 import * as THREE from 'three';
 import { GOVA1, BEAST } from './game/dmuyot/gova.js';   // ── middot ──
@@ -426,10 +427,11 @@ export function createAnimals(ctx) {
     for (let i = 0; i < list.length; i++) {
       const h = list[i], d = h.K.d;
       // visibility fade (hide / show)
-      if (h.vis !== h.visT) {
-        const dir = h.visT > h.vis ? 1 : -1;
+      const vT = inRoom(h) ? 0 : h.visT; if (h.onHide && h.vis === 0 && h.visT === 0 && inRoom(h)) { const f = h.onHide; h.onHide = null; f(); }   // ── knisa ── (one who left for good while the room hid him still says so)
+      if (h.vis !== vT) {
+        const dir = vT > h.vis ? 1 : -1;
         h.vis += dir * dt / 0.4;
-        if ((dir > 0 && h.vis >= h.visT) || (dir < 0 && h.vis <= h.visT)) { h.vis = h.visT; if (h.onHide && h.vis === 0) { const f = h.onHide; h.onHide = null; f(); } }
+        if ((dir > 0 && h.vis >= vT) || (dir < 0 && h.vis <= vT)) { h.vis = vT; if (h.onHide && h.vis === 0 && h.visT === 0) { const f = h.onHide; h.onHide = null; f(); } }
       }
       if (h.vis <= 0.001) { if (HERD && h.meshy) HERD.drop(h); continue; }
       // LOD: far or out of view → neither simulated nor drawn (except when scripted, so it keeps its path)

@@ -85,7 +85,7 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     // on the blue stones the veins run along the course like foam
     float foam = texture2D(uVein, vec2(cx / 17.0 + 0.12 * zId, cy / 6.0 + 0.1 * id2)).r; float b2 = inn * smoothstep(0.1, 0.75, sw);
     base = mix(white, mix(pale, blue, smoothstep(0.15, 0.8, sw)), inn); base = mix(base, vec3(0.82, 0.86, 0.89), (1.0 - inn) * smoothstep(0.62, 1.0, sw) * 0.35);
-    base *= 0.92 + 0.13 * v.b; base = mix(base, vec3(0.86, 0.92, 0.95), inn * foam * 0.75);
+    base *= ${steps ? '0.92' : '0.88'} + 0.13 * v.b; base = mix(base, vec3(0.86, 0.92, 0.95), inn * foam * 0.75);
     if (uDawn > 0.001 && vZW.x < -77.5 && abs(vZW.z) < 60.0 && !flr) base *= vec3(0.40, 0.44, 0.52);   // (deep in the Ulam: the lamp hangs before the dark)
     base = mix(base, mix(vec3(0.55, 0.60, 0.66), vec3(0.93, 0.95, 0.96), b2), vk * mix(0.42, 0.35, b2));`}
     base *= 0.96 + 0.08 * g.a;
@@ -119,6 +119,11 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     { // where the sun does come through the ridge's trees it lies on the white floor in long gold streaks (only where its light truly falls)
       vec3 dd = reflectedLight.directDiffuse; float ac = dot(vZW.xz, vec2(${Math.sin(AZ).toFixed(4)}, ${Math.cos(AZ).toFixed(4)})), al = dot(vZW.xz, vec2(${Math.cos(AZ).toFixed(4)}, ${(-Math.sin(AZ)).toFixed(4)}));
       float st = texture2D(uVein, vec2(ac / 46.0, al / 900.0 + 0.31)).b * 0.6 + texture2D(uVein, vec2(ac / 17.0 + 0.4, al / 700.0)).b * 0.4; outgoingLight += dd * vec3(1.0, 0.86, 0.60) * (0.25 + 2.2 * smoothstep(0.42, 0.62, st)) * (0.35 + 0.65 * uDawn); }
+    if (uSpark > 0.001) { // the lamp on the polished floor: its own long glint toward the eye, and the gold streaks it throws over the court to the child's feet
+      vec2 lz = uLamp.xz - cameraPosition.xz, dz = vZW.xz - cameraPosition.xz; float LL = length(lz); lz /= LL; float al = dot(dz, lz), la = abs(dz.x * lz.y - dz.y * lz.x) + 1.2 * (texture2D(uVein, vZW.xz / 7.0).b - 0.5);
+      float gl = exp(-pow(la / (0.5 + 0.030 * al), 2.0)) * smoothstep(4.0, 16.0, al) * smoothstep(LL - 20.0, LL - 45.0, al);
+      vec2 f2 = vZW.xz - uLamp.xz; float an2 = atan(f2.y, f2.x), r2 = length(f2), k2 = texture2D(uVein, vec2(an2 * 1.9 + 0.13, 0.37)).b * 0.55 + texture2D(uVein, vec2(an2 * 5.3, 0.71)).b * 0.45;
+      float ry = smoothstep(0.50, 0.66, k2) * smoothstep(28.0, 36.0, r2) * smoothstep(92.0, 50.0, r2); outgoingLight += vec3(1.0, 0.66, 0.26) * uSpark * (1.7 * gl + 1.3 * ry) * (0.8 + 0.2 * sin(uT * 1.7 + an2 * 9.0)); }
     vec4 rp = uReflM * vec4(vZW, 1.0); vec2 ru = rp.xy / rp.w; vec3 V = normalize(cameraPosition - vZW); float D = length(cameraPosition - vZW);
     ru += zBev.yx * vec2(0.05, 0.03) * uReflK + (texture2D(uVein, vZW.xz / 3.1).ag - 0.45) * 0.0035;
     float fr = 0.36 + 0.54 * pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0); fr *= 1.0 - 0.35 * zVeinK;
@@ -134,7 +139,7 @@ vec2 zBev; float zRough, zId, zVeinK;`)
 }
 
 /** the finished front's own marble at every hour of the day (h136/world.js), the same stones as at sunrise */
-const DAY = {}; export function frontMarble(k) { const n = k || 'wall'; if (!DAY[n]) { U.uVein.value = veinTex(); const m = DAY[n] = marble('wall', null, k); m.color.set('#FFF3E0'); m.envMapIntensity = 0.55; m.name = 'chazit-' + n; } return DAY[n]; }
+const DAY = {}; export function frontMarble(k) { const n = k || 'wall'; if (!DAY[n]) { U.uVein.value = veinTex(); const m = DAY[n] = marble('wall', null, k); m.color.set(k ? '#FFF8EC' : '#F6E9D5'); m.envMapIntensity = k ? 0.8 : 0.5; m.name = 'chazit-' + n; } return DAY[n]; }
 
 /* ───────── the rays and the pillar of smoke: marched through the sun's shadow map ───────── */
 const FS_RAYS = /* glsl */`
@@ -209,8 +214,8 @@ function helena() {
   const pts = new THREE.Points(sg, sm); pts.frustumCulled = false; g.add(pts);
   // the lamp throws the sun down into the court: a few narrow rays, seen only when it burns with it
   const bm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uK: U.uSpark, uT: U.uT }, vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main(){ vUv = uv; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec2 vUv; varying vec3 vN, vV; uniform float uK, uT; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); gl_FragColor = vec4(vec3(1.0, 0.62, 0.20) * f * uK * (0.55 + 0.45 * vUv.y) * 1.15 * (0.85 + 0.15 * sin(uT * 2.0 + vUv.y * 5.0)), 1.0); }' });
-  for (const [x, z, r0] of [[46.5, -39.6, 3.4], [46.5, -39.6, 1.5]]) { const e = new THREE.Vector3(x, -36.1, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
-  { const p = new THREE.Mesh(new THREE.PlaneGeometry(24, 17).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(48.5, -36.05, -40.6); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
+  for (const [x, z, r0] of [[36.6, -35.9, 3.6], [36.6, -35.9, 1.7], [36.6, -35.9, 0.8]]) { const e = new THREE.Vector3(x, -36.1, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
+  { const p = new THREE.Mesh(new THREE.PlaneGeometry(24, 17).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(36.8, -36.05, -36); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
   const beams = g.userData.beams, pool = g.userData.pool, li = new THREE.PointLight('#FFC060', 0, 90, 1.3); li.position.set(6, 0, 0); g.add(li);
   g.userData = { star, li, pts, beams, pool };
   return g;
@@ -221,7 +226,7 @@ function fire() {
   const g = new THREE.Group(); g.position.set(PYRE.x, PYRE.y - 0.4, PYRE.z); g.name = 'zricha-esh';
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uVein: U.uVein, uT: U.uT }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; vec4 o = modelViewMatrix * vec4(0.0, position.y, 0.0, 1.0); o.x += position.x; o.z += 1.5; gl_Position = projectionMatrix * o; }',
     fragmentShader: `varying vec2 vUv; uniform sampler2D uVein; uniform float uT; void main(){ vec2 p = vec2((vUv.x - 0.5) * 2.0, vUv.y); float n = texture2D(uVein, vec2(p.x * 0.22 + 0.3, p.y * 0.2 - uT * 0.34)).b * 0.6 + texture2D(uVein, vec2(p.x * 0.5, p.y * 0.42 - uT * 0.62)).b * 0.4;
-      float t = 0.5 + 0.5 * sin(p.x * 11.0 + sin(uT * 2.1) * 1.4 + n * 4.0), h = p.y + abs(p.x) * abs(p.x) * 0.75 + (0.55 - n) * (0.35 + 1.1 * p.y) - 0.13 * t; float a = smoothstep(0.72, 0.2, h) * smoothstep(1.0, 0.72, abs(p.x)) * smoothstep(0.0, 0.04, p.y), c = smoothstep(0.42, -0.1, h);
+      float t = 0.5 + 0.5 * sin(p.x * 11.0 + sin(uT * 2.1) * 1.4 + n * 4.0), h = p.y + abs(p.x) * abs(p.x) * 0.75 + (0.55 - n) * (0.35 + 1.1 * p.y) - 0.13 * t; float a = smoothstep(0.72, 0.2, h) * smoothstep(1.0, 0.72, abs(p.x)) * smoothstep(0.0, 0.04, p.y) * smoothstep(1.0, 0.7, p.y), c = smoothstep(0.42, -0.1, h);
       gl_FragColor = vec4(mix(vec3(1.0, 0.16, 0.02), mix(vec3(1.0, 0.45, 0.07), vec3(1.0, 0.86, 0.5), c * c), a) * a * (1.2 + 2.8 * c), 1.0); }` });
   const q = new THREE.Mesh(new THREE.PlaneGeometry(14, 17, 1, 8).translate(0, 8.5, 0), m); q.frustumCulled = false; g.add(q); const l = new THREE.PointLight('#FF7A28', 170, 60, 1.6); l.position.set(0, 4, 0); g.add(l); g.userData.l = l; return g;
 }
@@ -265,7 +270,7 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
     const Mf = marble('floor'), fl = (x0, x1, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 135).rotateX(-Math.PI / 2), Mf); m.position.set((x0 + x1) / 2, y, 0); m.receiveShadow = true; m.name = 'zricha-floor'; G.add(m); return m; };
     G.userData.floors = [fl(-187, -11, FLOOR + 0.012), fl(-8, 0, 13.512)];
     { // the rings of the slaughter place (Middot 3:5), four and four in six rows: polished iron over the thin old ones
-      const rg = new THREE.InstancedMesh(new THREE.TorusGeometry(0.62, 0.085, 12, 40).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#E8A860', metalness: 1, roughness: 0.3, envMapIntensity: 1.5, emissive: '#6A3208', emissiveIntensity: 0.5 }), 24), q = new THREE.Matrix4(); let i = 0;
+      const rg = new THREE.InstancedMesh(new THREE.TorusGeometry(0.62, 0.085, 12, 40).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#C9A27A', metalness: 1, roughness: 0.34, envMapIntensity: 1.2, emissive: '#2E1C0C', emissiveIntensity: 0.5 }), 24), q = new THREE.Matrix4(); let i = 0;
       for (let k = 0; k < 6; k++) for (const x of [-47, -41, -35, -29]) rg.setMatrixAt(i++, q.makeRotationX(0.09).setPosition(x, 16.14, -29.5 - 4 * k)); rg.castShadow = rg.receiveShadow = true; rg.frustumCulled = false; rg.name = 'zricha-rings'; G.add(rg); }
     G.userData.lamp = helena(); G.add(G.userData.lamp); G.userData.esh = fire(); G.add(G.userData.esh); G.userData.ridge = ridge(); G.add(G.userData.ridge);
   }

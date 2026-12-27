@@ -7,16 +7,20 @@
 import * as THREE from 'three';
 import { ambientDmut, idFor } from '../dmuyot/index.js';
 import { giborB } from '../dmuyot/gibor.js';
-import { GOVA } from '../dmuyot/gova.js';
+import { GOVA, HERO_K } from '../dmuyot/gova.js';
+import { setRoom } from './knisa-room.js';
 
 const QS = (() => { try { return location.search + location.hash; } catch (e) { return ''; } })();
 export const KNISA = !/[?&#]knisa=0\b/.test(QS), KNISA_LINK = KNISA && /[?&#]knisa\b/.test(QS);
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+/** the agreed sizes (gova.js): every man 3.5 amot, the player's own kohen 3.75, half a head over them (27.12: he had stood here at 3.45) */
+const ME = Math.max(GOVA.kit, HERO_K * 4.35);
+const XR = [-55, -56, -57, -60, -61, -62, -65, -66, -67, -70, -71, -72];   // the Ulam's steps (Middot 3:6), as temple.js lays them
 /** the floor under him: the gate 13.5, the duchan's three steps, the court 16; the altar's ramp; the Ulam's twelve steps */
-const floorY = (x, z) => { if (x > -46 && x < -30 && z > 12 && z < 43) return mix(25, 16, (z - 12.5) / 30); if (x < -55 && x > -77 && Math.abs(z) < 48) return 16 + 6 * clamp((-55 - x) / 21); return x > -8 ? 13.5 : x < -11 ? 16 : 13.5 + 2.5 * (Math.floor((-8 - x) / 3 * 3) + 1) / 3; };
+const floorY = (x, z) => { if (x > -46 && x < -30 && z > 12 && z < 43) return mix(25, 16, (z - 12.5) / 30); if (x < -54.7 && x > -77 && Math.abs(z) < 48) { let y = 16; for (const e of XR) y += 0.5 * clamp((e - x) / 0.5 + 0.5); return y; } return x > -8 ? 13.5 : x < -11 ? 16 : 13.5 + 2.5 * (Math.floor((-8 - x) / 3 * 3) + 1) / 3; };
 /** his way (x, z): through the gate, to the altar's north, over the slaughter place's marble toward the House */
-const WAY = new THREE.CatmullRomCurve3([[36, 0], [22, 0], [10, 0], [1, -1.4], [-8.5, -5], [-15, -16], [-18, -31], [-26, -44], [-37, -41]].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
+const WAY = new THREE.CatmullRomCurve3([[36, 0], [22, 0], [10, 0], [1, -1.4], [-8.5, -5], [-15, -16], [-18, -31], [-26, -44], [-38, -42], [-51, -35.5]].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
 /** the eye's own way (his part of the way → x, z): in the gate behind him, then along Ezrat Yisrael northward, the lamp on the left and he on the right */
 const EYE = [[0, 25, 0.9], [0.14, 13, 0.4], [0.28, 4.5, -0.6], [0.4, -5.2, -1.2], [0.52, -6.5, -12], [0.67, -6, -26], [0.85, -7, -38], [1, -10, -43]];
 const eyeAt = (k, v) => { let i = 0; while (i < EYE.length - 2 && k > EYE[i + 1][0]) i++; const a = EYE[i], b = EYE[i + 1], t = clamp((k - a[0]) / (b[0] - a[0])); return v.set(mix(a[1], b[1], t), 0, mix(a[2], b[2], t)); };
@@ -62,9 +66,9 @@ const LOOPS = [
   // wood up the ramp, and down again with empty hands
   { p: [[-12, 47], [-26, 49], [-36, 45], [-36, 15], [-40, 15], [-40, 46], [-28, 55], [-12, 53]], load: 'etz', n: 4, on: [0, 0.42] },
   // from the north chambers, over the marble, up the twelve steps and back
-  { p: [[-22, -58], [-52, -57], [-58, -22], [-69, -13], [-69, -18], [-60, -28], [-56, -61], [-24, -61.5]], load: 'kad', n: 3, on: [0, 0.5] },
-  // from the gate's side to the slaughter place and to the altar's side: basins
-  { p: [[-14, 26], [-15, -10], [-20, -24], [-49, -25], [-49, -27.4], [-19, -27], [-17.5, -10], [-17, 26]], load: 'mizrak', n: 3, on: [0, 1] },
+  { p: [[-22, -58], [-52, -57], [-58, -24], [-73.5, -8], [-73.5, 5], [-70, -4], [-60, -29], [-56, -61], [-24, -61.5]], load: 'kad', n: 3, on: [0, 0.5] },
+  // round the altar's west to the slaughter place and back: basins (kept away from the eye: a man near it looks half the House's height)
+  { p: [[-57, 14], [-57.5, -12], [-55, -23], [-30, -23.5], [-27, -25], [-30, -26.5], [-56, -26], [-59, -12], [-59, 14]], load: 'mizrak', n: 3, on: [0, 1] },
 ];
 function men(G) {
   const wood = new THREE.MeshStandardMaterial({ color: '#8A5F38', roughness: 0.9 }), gold = new THREE.MeshStandardMaterial({ color: '#EDB944', metalness: 1, roughness: 0.22 }), silver = new THREE.MeshStandardMaterial({ color: '#DDE2EA', metalness: 1, roughness: 0.2 });
@@ -94,8 +98,8 @@ export function knisa(X, o = {}) {
     if (!document.getElementById('knisa-css')) { const c = document.createElement('style'); c.id = 'knisa-css'; c.textContent = CSS; document.head.appendChild(c); }
     const el = document.createElement('div'); el.className = 'knisa'; el.innerHTML = '<div class="kn-b"></div><div class="kn-j"><i></i></div><div class="kn-t"></div><button class="kn-s" type="button">דלג</button>'; document.body.appendChild(el); document.body.classList.add('knisa-on');
     const $ = (q) => el.querySelector(q), black = $('.kn-b'), txt = $('.kn-t'), joy = $('.kn-j'), nub = $('.kn-j i');
-    const G = new THREE.Group(); G.name = 'knisa'; scene.add(G); const me = new THREE.Group(); G.add(me); try { ambientDmut(me, giborB(), GOVA.kit); } catch (e) { /* */ }
-    const crew = men(G), M = music(X.sfx), len = WAY.getLength(), S0 = o.short ? 0.52 * len : 0.25 * len, S1 = 0.99 * len;
+    const G = new THREE.Group(); G.name = 'knisa'; scene.add(G); const me = new THREE.Group(); G.add(me); try { ambientDmut(me, giborB(), ME); } catch (e) { /* */ }
+    const crew = men(G), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
     const st = { s: S0, v: 0, t: 0, yaw: 0, pit: 0, idle: 9, up: 0, hand: false, end: 0, done: false, said: -1, foot: 0, steps: 0 }, keep = { fov: cam.fov, near: cam.near, p: cam.position.clone(), q: cam.quaternion.clone() };
     const P = new THREE.Vector3(), Q = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3(), eyeS = new THREE.Vector3(), aimS = new THREE.Vector3(); let first = true, sayT = 0;
     const say = (h, secs = 4.6) => { txt.innerHTML = h; txt.style.opacity = 1; sayT = secs; };
@@ -105,18 +109,18 @@ export function knisa(X, o = {}) {
     el.addEventListener('pointermove', (e) => { const q = T.get(e.pointerId); if (!q) return; if (q.L) { let dx = e.clientX - q.x, dy = e.clientY - q.y; const d = Math.hypot(dx, dy) || 1, k = Math.min(1, 42 / d); dx *= k; dy *= k; nub.style.transform = `translate(${dx}px,${dy}px)`; st.up = clamp(-dy / 34, -0.6, 1); st.hand = true; st.idle = 0; } else { st.yaw = clamp(st.yaw - (e.clientX - q.lx) * 0.0042, -1.5, 1.5); st.pit = clamp(st.pit + (e.clientY - q.ly) * 0.0032, -0.35, 0.6); q.lx = e.clientX; q.ly = e.clientY; q.t = st.t; } });
     const up = (e) => { const q = T.get(e.pointerId); T.delete(e.pointerId); if (q && q.L) { joy.style.opacity = 0; nub.style.transform = ''; st.up = 0; st.hand = false; st.idle = 0; } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     let over = false; const finish = () => { if (over) return; over = true; txt.style.opacity = 0; black.style.transition = 'opacity .7s'; black.style.opacity = 1; M.end(); setTimeout(() => {
-      try { Z.off(); } catch (e) { /* */ } field(null); globalThis.__KNISA_ROOM = null; scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
+      try { Z.off(); } catch (e) { /* */ } field(null); setRoom(null); scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
     $('.kn-s').addEventListener('click', finish);
     try { X.kohen && X.kohen(false); } catch (e) { /* */ }
     const field = (r) => { try { const L = globalThis.__T.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } }; field({ x0: -54, x1: 30, z0: -67, z1: 9 });   // (the standing crowd makes room on his way)
-    globalThis.__KNISA_ROOM = [[-62, -49.5, -20, -20], [-20, -56, 4, 8]];
-    try { Z.on({ dawn: 0.05 }); } catch (e) { globalThis.__KNISA_ROOM = null; console.warn('[knisa]', e); el.remove(); document.body.classList.remove('knisa-on'); scene.remove(G); res(false); return; }
+    setRoom([[-75, -51, -20, -19.5], [-20, -58, 4, 8]]);
+    try { Z.on({ dawn: 0.05 }); } catch (e) { setRoom(null); console.warn('[knisa]', e); el.remove(); document.body.classList.remove('knisa-on'); scene.remove(G); res(false); return; }
     globalThis.__KNISA = { st, finish, WAY, len, S0, S1 };
     Z.S.cam = (dt0) => {
       const dt = Math.min(dt0, 0.066); st.t += dt; crew(dt); if (st.t > 0.5) black.style.opacity = 0;
       const k = clamp((st.s - S0) / (S1 - S0)); st.idle += dt;
       // his pace: the thumb's, or his own when no thumb leads him
-      const want = st.end ? 0 : st.hand ? st.up * 4.6 : st.idle > 2.2 && st.t > 1.6 ? 3.3 : 0; st.v += (want - st.v) * Math.min(1, dt * 3); st.s = clamp(st.s + st.v * dt, S0, S1);
+      const want = st.end ? 0 : st.hand ? st.up * 4.6 : st.idle > 2.2 && st.t > 1.6 ? 3.9 : 0; st.v += (want - st.v) * Math.min(1, dt * 3); st.s = clamp(st.s + st.v * dt, S0, S1);
       const u = st.s / len; WAY.getPointAt(u, P); WAY.getPointAt(Math.min(1, u + 0.004), Q); me.position.set(P.x, floorY(P.x, P.z), P.z); if (u < 0.995) me.rotation.y = Math.atan2(Q.x - P.x, Q.z - P.z);
       st.foot += Math.abs(st.v) * dt; if (st.foot > 1.75) { st.foot = 0; M.step(st.steps++); }
       if (sayT > 0) { sayT -= dt; if (sayT <= 0) txt.style.opacity = 0; }
@@ -128,13 +132,13 @@ export function knisa(X, o = {}) {
       if (st.lit && !st.shema && st.end > 3.4) { st.shema = true; say('השמש הגיעה לנברשת של הילני המלכה, וניצוצות יוצאים ממנה:<br>הגיע זמן קריאת שמע<small>יומא לז</small>', 7); }
       Z.S.spark = sp; M.set(st.end ? Math.max(0.86, sp) : 0.05 + 0.8 * k);
       // the eye: behind him on his own way, low over the marble; it opens wide as the House grows
-      const wide = ss(0.5, 0.95, k), h = 0.52 * ss(0.36, 0.48, k) * (1 - ss(0.72, 1, k)), near = ss(2.2, 9, st.end); eyeAt(k, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);
+      const e = clamp((st.s - S0) / (SE - S0)), wide = ss(0.5, 0.95, e), h = 0.52 * ss(0.36, 0.48, e) * (1 - ss(0.72, 1, e)), near = ss(2.2, 9, st.end); eyeAt(e, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);
       A.set(-76, mix(37, 43, wide), mix(0, -13, wide)); if (h > 0) { Q.set(me.position.x - E.x, 0, me.position.z - E.z).setLength(78).add(E); A.lerp(Q.setY(35), h); }
       if (near > 0) A.lerp(Q.set(-80, 45, -12), near);
       if (!Array.from(T.values()).some((q) => !q.L)) { const r = Math.exp(-dt * 0.8); st.yaw *= r; st.pit *= r; }
       if (first) { eyeS.copy(E); aimS.copy(A); first = false; } else { const r = 1 - Math.exp(-dt * 3.2); eyeS.lerp(E, r); aimS.lerp(A, r); }
       cam.position.copy(eyeS); cam.position.y += Math.sin(st.foot / 1.75 * Math.PI) * 0.05 * Math.min(1, Math.abs(st.v) / 3); cam.lookAt(aimS); if (st.yaw || st.pit) { cam.rotateX(st.pit); cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), st.yaw); }
-      const f = mix(50, 63, ss(0.1, 0.4, k)) - 3 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
+      const f = mix(50, 63, ss(0.1, 0.4, e)) - 3 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
       if (st.end > 11.5) finish();
     };
   });

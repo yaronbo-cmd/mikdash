@@ -37,4 +37,8 @@ export function buildChazit(B, box) {
   bx(3.9, 94.5, 95.5); bx(4.1, 95.5, 96.7); bx(4.35, 96.7, 98.1); bx(4.7, 98.1, 98.5, 0.3); bx(3.9, 98.5, 101.3); bx(4.6, 101.3, 101.7, 0.4);
   for (let z = -43.4; z <= 43.5; z += 1.4) box('wmarble', x + 3.9, 101.7, z - 0.42, x + 5.1, 102.6, z + 0.42, -999);
   bx(4.1, 101.7, 102.6); bx(6.0, 102.6, 103.5, 1.6); bx(6.5, 103.5, 104.1, 2.1);
+  // the lip along the wall's head, under the parapet, all the front's width and a little round its corners: a shadow line a child sees from below
+  const tp = (d, y0, y1) => box('wmarble', -80, y0, -50 - d, x + d, y1, 50 + d, -999);
+  tp(0.7, 106.4, 107.4); tp(1.3, 107.4, 108.0); for (let z = -50; z <= 50.1; z += 2) box('wmarble', x, 108, z - 0.6, x + 2.3, 109.2, z + 0.6, -999);
+  tp(1.4, 108, 109.2); tp(3.0, 109.2, 110.3); tp(3.5, 110.3, 111.1);
 }

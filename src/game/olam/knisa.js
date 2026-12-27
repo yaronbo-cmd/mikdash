@@ -6,6 +6,7 @@
  * The look is src/look/zricha.js; the music is played here (WebAudio, no files) and grows with every step.
  * ?knisa=0 = without it. #knisa = straight to it (index.js opens the shift). */
 import * as THREE from 'three';
+import { overEyes } from '../dmuyot/shma.js';
 import { ambientDmut, idFor } from '../dmuyot/index.js';
 import { giborB } from '../dmuyot/gibor.js';
 import { GOVA, HERO_K } from '../dmuyot/gova.js';
@@ -87,12 +88,12 @@ function men(G) {
 }
 
 /* ───────── the people in Ezrat Yisrael: the sparks are for them ("לשאר עמא דבירושלים", Yoma 37b); one points, the others look up, and a hand goes over the eyes ───────── */
-const AM = [[-10.4, -31.2, 'ole-regel-kehe', 0], [-11.6, -33.6, 'yeled', 1], [-9.4, -27.6, 'ole-regel-zaken', -1], [-11.4, -36.2, 'ole-regel-zaken', -1], [-10.6, -24.2, 'ole-regel-kehe', 1], [-11.8, -28.8, 'yeled-kehe', 0], [-7.6, -29.6, 'ole-regel', 1], [-11.2, -39.2, 'ole-regel', 0], [-7.8, -24.6, 'ole-regel', 0], [-8.4, -34.4, 'ole-regel-kehe', 0]];
-// (−1: an old man in a long cloak only looks up: his cloak tears when the arm goes over the eyes)
+// (no old man here: his cloak is sewn to his sleeve and tears, seen from his right; he stands with the family on the hill)
+const AM = [[-10.4, -31.2, 'ole-regel-kehe', 0], [-11.6, -33.6, 'yeled', 1], [-9.4, -27.6, 'ole-regel-kehe', 0], [-11.4, -36.2, 'ole-regel-kehe', 0], [-10.6, -24.2, 'ole-regel-kehe', 1], [-11.8, -28.8, 'yeled-kehe', 0], [-7.6, -29.6, 'ole-regel', 1], [-11.2, -39.2, 'ole-regel', 0], [-7.8, -24.6, 'ole-regel', 0], [-8.4, -34.4, 'yeled-kehe', 0]];
 function people(G) {
   const g0 = new THREE.Group(); g0.visible = false; G.add(g0); const L = [], st = { t: -1 };
-  AM.forEach(([x, z, id, pt], i) => { const g = new THREE.Group(), kid = /^yeled/.test(id), H = GOVA.kit * (kid ? 0.72 : 1), R = new THREE.Vector3(), at = 0.5 + i * 0.13, cov = 4.1 + ((i * 7) % 10) * 0.12; g.position.set(x, floorY(x, z), z); g.rotation.y = Math.atan2(-80 - x, -z) + ((i * 37) % 11 - 5) * 0.012; g0.add(g); try { ambientDmut(g, id, H); } catch (e) { return; }
-    if (pt >= 0) g.userData.dmutReach = () => { if (st.t > cov) return { R: g.localToWorld(R.set(-0.05 * H, 0.885 * H, 0.15 * H)), L: null, pole: DOWN, lean: false }; if (pt > 0 && st.t > at) return { R: g.localToWorld(R.set(-0.16 * H, 1.12 * H, 0.42 * H)), L: null, pole: DOWN, lean: false }; return null; }; L.push(g); });
+  AM.forEach(([x, z, id, pt], i) => { const g = new THREE.Group(), kid = /^yeled/.test(id), H = GOVA.kit * (kid ? 0.72 : 1), R = new THREE.Vector3(), at = 0.5 + i * 0.13, cov = 4.1 + ((i * 7) % 10) * 0.12; g.position.set(x, floorY(x, z), z); g.rotation.y = Math.atan2(-80 - x, -z) + ((i * 37) % 11 - 5) * 0.012; g0.add(g); let cover; try { cover = overEyes(ambientDmut(g, id, H), id); } catch (e) { return; }
+    g.userData.dmutReach = () => { if (st.t > cov) return cover(); if (pt > 0 && st.t > at) return { R: g.localToWorld(R.set(-0.16 * H, 1.12 * H, 0.42 * H)), L: null, pole: DOWN, lean: false }; return null; }; L.push(g); });
   const li = new THREE.PointLight('#FFC070', 0, 46, 1.1); li.position.set(-24, 27, -30); G.add(li);
   // the sparks that reach them, drifting eastward over their heads
   const N = 110, P = new Float32Array(N * 3), pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(P, 3)); const pm = new THREE.PointsMaterial({ map: starTex(), color: '#FFC565', size: 1.6, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), pts = new THREE.Points(pg, pm); pts.frustumCulled = false; g0.add(pts);
@@ -119,7 +120,7 @@ export function knisa(X, o = {}) {
     const el = document.createElement('div'); el.className = 'knisa'; el.innerHTML = '<div class="kn-b"></div><div class="kn-w"></div><div class="kn-j"><i></i></div><div class="kn-t"></div><button class="kn-s" type="button">דלג</button>'; document.body.appendChild(el); document.body.classList.add('knisa-on');
     const $ = (q) => el.querySelector(q), black = $('.kn-b'), white = $('.kn-w'), txt = $('.kn-t'), joy = $('.kn-j'), nub = $('.kn-j i');
     const G = new THREE.Group(); G.name = 'knisa'; scene.add(G); const me = new THREE.Group(); G.add(me); try { ambientDmut(me, giborB(), ME); } catch (e) { /* */ }
-    const crew = men(G), am = people(G), hr = o.short ? null : har(G), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
+    const crew = men(G), am = people(G), hr = o.short ? null : (() => { const t = performance.now(), h = har(G); globalThis.__HAR_MS = performance.now() - t; return h; })(), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
     const st = { cut: 0, s: S0, v: 0, t: 0, yaw: 0, pit: 0, idle: 9, up: 0, hand: false, end: 0, done: false, said: -1, foot: 0, steps: 0 }, keep = { fov: cam.fov, near: cam.near, p: cam.position.clone(), q: cam.quaternion.clone() };
     const P = new THREE.Vector3(), Q = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3(), eyeS = new THREE.Vector3(), aimS = new THREE.Vector3(); let first = true, sayT = 0;
     const say = (h, secs = 4.6) => { txt.innerHTML = h; txt.style.opacity = 1; sayT = secs; };
@@ -129,7 +130,7 @@ export function knisa(X, o = {}) {
     el.addEventListener('pointermove', (e) => { const q = T.get(e.pointerId); if (!q) return; if (q.L) { let dx = e.clientX - q.x, dy = e.clientY - q.y; const d = Math.hypot(dx, dy) || 1, k = Math.min(1, 42 / d); dx *= k; dy *= k; nub.style.transform = `translate(${dx}px,${dy}px)`; st.up = clamp(-dy / 34, -0.6, 1); st.hand = true; st.idle = 0; } else { st.yaw = clamp(st.yaw - (e.clientX - q.lx) * 0.0042, -1.5, 1.5); st.pit = clamp(st.pit + (e.clientY - q.ly) * 0.0032, -0.35, 0.6); q.lx = e.clientX; q.ly = e.clientY; q.t = st.t; } });
     const up = (e) => { const q = T.get(e.pointerId); T.delete(e.pointerId); if (q && q.L) { joy.style.opacity = 0; nub.style.transform = ''; st.up = 0; st.hand = false; st.idle = 0; } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     let over = false; const finish = () => { if (over) return; over = true; txt.style.opacity = 0; black.style.transition = 'opacity .7s'; black.style.opacity = 1; M.end(); setTimeout(() => {
-      try { Z.off(); } catch (e) { /* */ } field(null); setRoom(null); scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
+      try { if (hr) hr.show(false); } catch (e) { /* */ } try { Z.off(); } catch (e) { /* */ } field(null); setRoom(null); scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
     $('.kn-s').addEventListener('click', finish);
     try { X.kohen && X.kohen(false); } catch (e) { /* */ }
     const field = (r) => { try { const L = globalThis.__T.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } }; field({ x0: -54, x1: 30, z0: -67, z1: 9 });   // (the standing crowd makes room on his way)

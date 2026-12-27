@@ -663,7 +663,7 @@ function perf(dt) {
 /* ───────── build ───────── */
 async function boot() {
   prog(0.04, 'חוצבים אבנים…'); await tick();
-  const { mats, T } = makeMats();
+  const { mats, T } = makeMats();   for (const k of ['ash', 'ashBig', 'ash2']) mats[k].mat.name = 'even-' + k;   // ── knisa ── (olam/knisa-har.js finds the great walls by it)
   // ── world6 ── materials up close: the marble courses read as stone, not glass; gold and bronze take more of the sky
   mats.marble.mat.roughness = 0.5; mats.marble.mat.envMapIntensity = 0.7; mats.marble.mat.normalScale.set(1, 1);   // (the courses' relief — כאדוותא דימא — kept, the colour contrast softer: white from afar, War 5.223)
   mats.gold.mat.roughness = 0.22; mats.gold.mat.envMapIntensity = 1.6; mats.gold.mat.color.set('#E2AB3A'); mats.gold.mat.emissive.set('#3A2404');   // ── world7 ── gold reads as gold: a deeper yellow, and its shaded side stays warm (not grey) under a blue sky

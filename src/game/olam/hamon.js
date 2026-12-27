@@ -286,7 +286,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
       const K = act && globalThis.__H109_KEEP, inK = (x, z) => !!K && x > K[0] && x < K[2] && z > K[1] && z < K[3] && !(NEWP && stg === '0' && [K[0] + 16, K[2] - 16].every((cx) => [K[1] + 16, K[3] - 16].every((cz) => Math.hypot(x - cx, z - cz) > 14)));   // ── tzevet-10 ── (stage 0: no stone hangs there, and the box from the child to the far stake emptied half the hill: only who stands by either goes)   // ── bitul 0–2 ── (a crew with a man in the act's ground goes for the act: nobody under the stone) ── /bitul ──
       if (G.opt && NEWP) {   // ── tzevet-4 ── G8: the act's ground takes the MAN, not his crew
         const on = want && G.st.includes(stg) && !!night === !!G.opt.night;
-        for (const a of G.men) if (!a.s1lap) a.visT = on && !(K && inK(a.x, a.z)) && !(hookStg && underHook(a.x, a.z)) ? 1 : 0;
+        for (const a of G.men) if (!a.s1lap) a.visT = on && !roomOf(a.x, a.z) && !(K && inK(a.x, a.z)) && !(hookStg && underHook(a.x, a.z)) ? 1 : 0;
         if (on && G.laps) G.laps.forEach((a, k) => { if (!a.hamonLap) road(a, G.lapPts, 1.6, k, G.laps.length, !!G.opt.one, 2); });
         for (const a of G.laps || []) a.s1off = !on;
         if (on !== G.on) { G.on = on; if (on) for (const a of G.men) if (!a.s1lap) a.y = ground(a.x, a.z); for (const i of G.stones) stoneSet(i, on); if (G.pull) { ropeOf(G); for (const m of G.ropes || []) m.visible = on && !m.userData.off; } }
@@ -305,6 +305,8 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
 
   // ── bitul 0–2 ── (the physics eye, 23.12: a pilgrim walked through the giant stone's landing while the child lowered it) the city's
   //  walkers keep 70 amot clear of a running act's ground; they come back when it ends. The crews have their own rule (s1Sync). ── /bitul ──
+  // ── knisa ── (the child's walk at sunrise, olam/knisa.js: nobody stands on his way, before the eye or in the ring of light at its end)
+  const roomOf = (x, z) => { const R = globalThis.__KNISA_ROOM; return !!R && R.some((r) => x > r[0] && z > r[1] && x < r[2] && z < r[3]); };
   let keepT = 0; const kept = new Set();
   const keepPass = () => {
     const now = performance.now(); if (now < keepT) return; keepT = now + 500;
@@ -313,7 +315,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors }) 
     const early = NEWP && /^[01]$/.test(hookStg);
     for (const a of people) {
       if (a.s1) continue; if (a.late) a.s1off = early;
-      const inK = (!!K && a.x > K[0] - m && a.x < K[2] + m && a.z > K[1] - m && a.z < K[3] + m) || (!!hookStg && underHook(a.x, a.z)) || (early && a.late);   // ── ayin-b ── (or under a crane's stone)
+      const inK = (!!K && a.x > K[0] - m && a.x < K[2] + m && a.z > K[1] - m && a.z < K[3] + m) || (!!hookStg && underHook(a.x, a.z)) || (early && a.late) || roomOf(a.x, a.z);   // ── ayin-b ── (or under a crane's stone)
       if (inK && !kept.has(a)) { kept.add(a); a.visT = 0; }
       else if (!inK && kept.has(a)) { kept.delete(a); if (!night) a.visT = 1; }
     }

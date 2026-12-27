@@ -64,6 +64,7 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     vec2 p = flr ? vZW.xz : an.x > 0.6 ? vec2(vZW.z, vZW.y - ${FLOOR.toFixed(1)}) : vec2(vZW.x, vZW.y - ${FLOOR.toFixed(1)});
     vec2 S = ${mode === 'floor' ? 'vec2(9.0, 6.0)' : 'flr ? vec2(1000.0, 7.0) : vec2(12.0, 1.5)'};
     ${mode === 'floor' ? 'vec2 q = p.yx / S;' : 'vec2 q = (flr ? p.xy : p) / S;'}
+    ${steps === 'col' ? 'p = vec2((vZW.x + vZW.z) * 0.7, vZW.y); flr = false; q = p / vec2(1000.0, 400.0);' : ''}
     float row = floor(q.y), off = zh(vec2(row, 7.0)); q.x += off; float col = floor(q.x);
     vec2 f = vec2(q.x - col, q.y - row), e = min(f, 1.0 - f) * S; zId = zh(vec2(col, row) + 3.0); float id2 = zh(vec2(row, col) + 91.0);
     vec2 px = max(fwidth(p), vec2(1e-4)); float w = max(px.x, px.y), far = smoothstep(0.25, 1.1, w);
@@ -72,28 +73,30 @@ vec2 zBev; float zRough, zId, zVeinK;`)
     vec4 v = texture2D(uVein, c); vec4 g = texture2D(uVein, p / 2.3);
     vec3 base; float vk = v.r * 0.75 + v.g * 0.35; zVeinK = vk;
     ${mode === 'floor' ? `
-    base = mix(vec3(0.97, 0.91, 0.80), vec3(1.0, 0.965, 0.875), zId); base *= 0.95 + 0.08 * v.b; base = mix(base, vec3(0.55, 0.56, 0.58), vk * 0.5);
-    base = mix(base, vec3(0.72, 0.76, 0.79), step(0.88, id2) * 0.4);` : `
-    // the waves of the sea ("אפיק שפה ועייל שפה"): a white course comes out, a blue one goes in; and over the whole wall a slow swell of
+    base = mix(vec3(1.0, 0.955, 0.86), vec3(1.0, 0.985, 0.92), zId); base *= 0.97 + 0.06 * v.b; base = mix(base, vec3(0.62, 0.62, 0.62), vk * 0.42);
+    base = mix(base, vec3(0.80, 0.82, 0.83), step(0.88, id2) * 0.3);` : `
+    // the waves of the sea ("אפיק שפה ועייל שפה"): a white course comes out, a paler-blue one goes in (27.12: a breath of blue in a white
+    // House, not stripes: the owner, "לא משנים את מה שהורדוס בנה"); and over the whole wall a slow swell of
     // deeper and paler water, soft from stone to stone
     float cx = p.x, cy = p.y; if (flr) { cx = p.y; cy = p.x * 0.3; }
     float sw = 0.5 + 0.5 * sin(cy * 0.21 + 1.25 * sin(cx * 0.075 + 0.6) + 0.55 * sin(cx * 0.19 - cy * 0.06) + (texture2D(uVein, vec2(cx, cy) / 95.0).b - 0.5) * 2.4);
     float inn = ${steps ? '0.0' : 'flr ? 0.0 : 1.0 - mod(row, 2.0)'}; ${steps ? 'sw *= 0.2;' : ''} sw = clamp(sw + (zId - 0.5) * 0.12, 0.0, 1.0);
-    vec3 white = mix(vec3(0.90, 0.88, 0.84), vec3(0.97, 0.955, 0.93), id2), pale = vec3(0.42, 0.62, 0.76), blue = mix(vec3(0.06, 0.20, 0.40), vec3(0.10, 0.32, 0.50), id2);
+    vec3 white = mix(vec3(0.90, 0.88, 0.84), vec3(0.97, 0.955, 0.93), id2), pale = vec3(0.86, 0.88, 0.89), blue = mix(vec3(0.66, 0.74, 0.81), vec3(0.74, 0.80, 0.85), id2);
     // on the blue stones the veins run along the course like foam
     float foam = texture2D(uVein, vec2(cx / 17.0 + 0.12 * zId, cy / 6.0 + 0.1 * id2)).r; float b2 = inn * smoothstep(0.1, 0.75, sw);
-    base = mix(white, mix(pale, blue, smoothstep(0.15, 0.8, sw)), inn); base = mix(base, vec3(0.62, 0.74, 0.83), (1.0 - inn) * smoothstep(0.62, 1.0, sw) * 0.5);
+    base = mix(white, mix(pale, blue, smoothstep(0.15, 0.8, sw)), inn); base = mix(base, vec3(0.82, 0.86, 0.89), (1.0 - inn) * smoothstep(0.62, 1.0, sw) * 0.35);
     base *= 0.92 + 0.13 * v.b; base = mix(base, vec3(0.86, 0.92, 0.95), inn * foam * 0.75);
-    if (vZW.x < -77.5 && abs(vZW.z) < 60.0 && !flr) base *= vec3(0.40, 0.44, 0.52);   // (deep in the Ulam: the lamp hangs before the dark)
-    base = mix(base, mix(vec3(0.44, 0.52, 0.60), vec3(0.93, 0.95, 0.96), b2), vk * mix(0.5, 0.35, b2));`}
+    if (uDawn > 0.001 && vZW.x < -77.5 && abs(vZW.z) < 60.0 && !flr) base *= vec3(0.40, 0.44, 0.52);   // (deep in the Ulam: the lamp hangs before the dark)
+    base = mix(base, mix(vec3(0.55, 0.60, 0.66), vec3(0.93, 0.95, 0.96), b2), vk * mix(0.42, 0.35, b2));`}
     base *= 0.96 + 0.08 * g.a;
     ${steps === 'sid' ? `{ // lime laid on with a cloth: soft strokes, thin places, soot under the fire, the foot worn
       vec4 l1 = texture2D(uVein, vec2(p.x * 0.055, p.y * 0.13)), l2 = texture2D(uVein, vec2(p.x * 0.21 + p.y * 0.05, p.y * 0.5)); float so = smoothstep(21.5, 26.5, vZW.y);
       base = vec3(0.95, 0.925, 0.875) * (0.80 + 0.17 * l1.b + 0.13 * l2.b) * (1.0 - 0.10 * l1.r) * (0.97 + 0.05 * g.a); base = mix(base, vec3(0.40, 0.33, 0.28), so * (0.12 + 0.4 * l1.b * l2.b)); base *= 1.0 - 0.18 * smoothstep(18.5, 16.0, vZW.y) * (0.5 + l2.b); }` : ''}
     // the joint, and the lip that catches the light
     float jw = ${mode === 'floor' ? '0.055' : '0.05'}, jn = min(e.x, e.y), j = (1.0 - smoothstep(jw, jw + max(w, 0.03), jn)) * (1.0 - 0.75 * far);
-    ${steps === 'sid' ? 'e = vec2(9.0);' : `base *= 1.0 - ${mode === 'floor' ? '0.5' : '0.4'} * j;`}
-    ${mode === 'floor' || steps ? '' : `if (!flr) { float sh = inn * smoothstep(0.62, 1.0, f.y) * 0.62 + inn * smoothstep(0.12, 0.0, f.y) * 0.25; base *= 1.0 - sh * (1.0 - 0.45 * far); base *= 1.0 + (1.0 - inn) * (smoothstep(0.86, 0.97, f.y) * 0.16 - smoothstep(0.14, 0.0, f.y) * 0.3) * (1.0 - far); }`}
+    ${steps === 'sid' ? 'e = vec2(9.0);' : `base *= 1.0 - ${mode === 'floor' ? '0.5' : '0.2'} * j;`}
+    ${mode === 'floor' || steps ? '' : `if (!flr) { float sh = inn * smoothstep(0.7, 1.0, f.y) * 0.2 + inn * smoothstep(0.12, 0.0, f.y) * 0.08; base *= 1.0 - sh * (1.0 - 0.45 * far); base *= 1.0 + (1.0 - inn) * (smoothstep(0.86, 0.97, f.y) * 0.1 - smoothstep(0.14, 0.0, f.y) * 0.14) * (1.0 - far); }`}
+    ${steps === 'col' ? 'e = vec2(9.0);' : ''}
     vec2 bv = (1.0 - smoothstep(vec2(0.0), vec2(0.2), e)) * sign(f - 0.5) * (1.0 - far); if (flr) bv *= 0.5; zBev = bv;
     zRough = v.b * 0.12 + g.a * 0.1 - 0.08;
     diffuseColor.rgb *= base;
@@ -113,18 +116,25 @@ vec2 zBev; float zRough, zId, zVeinK;`)
       vec2 o = (vec2(zh(c + 1.7), zh(c + 5.1)) - 0.5) * 0.55; float s = smoothstep(0.17, 0.03, length((f - o) * vec2(1.0, 0.55))) * step(0.52, r) * tw;
       float face = max(0.15, dot(normalize(vZN), -d)); outgoingLight += vec3(1.0, 0.74, 0.34) * s * uSpark * face * 3.4 * smoothstep(105.0, 12.0, L); }
     ${mode === 'floor' ? `
+    { // where the sun does come through the ridge's trees it lies on the white floor in long gold streaks (only where its light truly falls)
+      vec3 dd = reflectedLight.directDiffuse; float ac = dot(vZW.xz, vec2(${Math.sin(AZ).toFixed(4)}, ${Math.cos(AZ).toFixed(4)})), al = dot(vZW.xz, vec2(${Math.cos(AZ).toFixed(4)}, ${(-Math.sin(AZ)).toFixed(4)}));
+      float st = texture2D(uVein, vec2(ac / 46.0, al / 900.0 + 0.31)).b * 0.6 + texture2D(uVein, vec2(ac / 17.0 + 0.4, al / 700.0)).b * 0.4; outgoingLight += dd * vec3(1.0, 0.86, 0.60) * (0.25 + 2.2 * smoothstep(0.42, 0.62, st)) * (0.35 + 0.65 * uDawn); }
     vec4 rp = uReflM * vec4(vZW, 1.0); vec2 ru = rp.xy / rp.w; vec3 V = normalize(cameraPosition - vZW); float D = length(cameraPosition - vZW);
     ru += zBev.yx * vec2(0.05, 0.03) * uReflK + (texture2D(uVein, vZW.xz / 3.1).ag - 0.45) * 0.0035;
     float fr = 0.36 + 0.54 * pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0); fr *= 1.0 - 0.35 * zVeinK;
     vec3 rc = (textureLod(uRefl, ru, 0.0).rgb * 0.78 + textureLod(uRefl, ru + vec2(0.0, 0.004), 2.2).rgb * 0.22); if (!(rc.r + rc.g + rc.b < 1000.0)) { rc = textureLod(uRefl, ru + vec2(0.0, 0.03), 0.0).rgb; if (!(rc.r + rc.g + rc.b < 1000.0)) rc = vec3(0.55, 0.5, 0.45); } rc = clamp(rc, vec3(0.0), vec3(6.0));
-    { float rl = dot(rc, vec3(0.33)); rc = mix(vec3(rl) * vec3(1.10, 1.0, 0.86), rc, 0.5); }
-    { float rk = clamp(fr, 0.0, 0.86) * uReflK; outgoingLight = outgoingLight * (1.0 - 0.6 * rk) + rc * vec3(1.06, 1.02, 0.95) * rk; }` : ''}
+    { float rl = dot(rc, vec3(0.33)); rc = mix(vec3(rl) * vec3(1.10, 1.0, 0.86), rc, 0.62); }
+    { float rk = clamp(fr, 0.0, 0.86) * uReflK; outgoingLight = outgoingLight * (1.0 - 0.6 * rk) + rc * vec3(1.06, 1.02, 0.95) * rk;
+      outgoingLight = mix(outgoingLight, vec3(dot(outgoingLight, vec3(0.3, 0.55, 0.15))) * vec3(1.10, 1.02, 0.90), 0.55) * 1.08; }   // (white as milk, not the sky's lilac)` : ''}
   }
 #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'zricha-' + mode + (steps || '');
   return m;
 }
+
+/** the finished front's own marble at every hour of the day (h136/world.js), the same stones as at sunrise */
+const DAY = {}; export function frontMarble(k) { const n = k || 'wall'; if (!DAY[n]) { U.uVein.value = veinTex(); const m = DAY[n] = marble('wall', null, k); m.color.set('#FFF3E0'); m.envMapIntensity = 0.55; m.name = 'chazit-' + n; } return DAY[n]; }
 
 /* ───────── the rays and the pillar of smoke: marched through the sun's shadow map ───────── */
 const FS_RAYS = /* glsl */`
@@ -199,8 +209,8 @@ function helena() {
   const pts = new THREE.Points(sg, sm); pts.frustumCulled = false; g.add(pts);
   // the lamp throws the sun down into the court: a few narrow rays, seen only when it burns with it
   const bm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uK: U.uSpark, uT: U.uT }, vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main(){ vUv = uv; vec4 m = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec2 vUv; varying vec3 vN, vV; uniform float uK, uT; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); gl_FragColor = vec4(vec3(1.0, 0.62, 0.20) * f * uK * (0.55 + 0.45 * vUv.y) * 1.15 * (0.85 + 0.15 * sin(uT * 2.0 + vUv.y * 5.0)), 1.0); }' });
-  for (const [x, z, r0] of [[24.5, -27, 2.6], [24.5, -27, 1.2]]) { const e = new THREE.Vector3(x, -34, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
-  { const p = new THREE.Mesh(new THREE.PlaneGeometry(22, 15).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(24.5, -33.2, -27); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
+  for (const [x, z, r0] of [[46.5, -39.6, 3.4], [46.5, -39.6, 1.5]]) { const e = new THREE.Vector3(x, -36.1, z), l = e.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, r0, l, 20, 1, true), bm); c.position.copy(e).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), e.normalize()); c.userData.noMirror = true; c.frustumCulled = false; g.add(c); (g.userData.beams || (g.userData.beams = [])).push(c); }
+  { const p = new THREE.Mesh(new THREE.PlaneGeometry(24, 17).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: starTex(), color: '#FFC46A', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); p.position.set(48.5, -36.05, -40.6); p.rotation.z = -0.28; p.userData.noMirror = true; g.add(p); g.userData.pool = p; }
   const beams = g.userData.beams, pool = g.userData.pool, li = new THREE.PointLight('#FFC060', 0, 90, 1.3); li.position.set(6, 0, 0); g.add(li);
   g.userData = { star, li, pts, beams, pool };
   return g;
@@ -233,7 +243,7 @@ function ridge() {
 
 export function createZricha(E) {
   const life = E.life; const { renderer, scene, camera, sun, hemi, sky, setTime, getTime } = E, phone = !!E.phone;
-  const cA = new THREE.Color('#FFC27C'); const S = { on: false, dawn: 0, spark: 0, rays: 1, smoke: 1 }; let G = null, keep = null, pass = null, mrt = null, mcam = null, scan = 0, pre0 = 0; const swapped = [], cast = [], mute = []; let fr = 0, lvl = 0, slow = 0, seen = 0;
+  const cA = new THREE.Color('#FFC27C'); const S = { on: false, dawn: 0, spark: 0, rays: 1, smoke: 1 }; let G = null, keep = null, pass = null, mrt = null, mraw = null, clean = null, mcam = null, scan = 0, pre0 = 0; const swapped = [], cast = [], mute = []; let fr = 0, lvl = 0, slow = 0, seen = 0;
   const v = new THREE.Vector3(), v2 = new THREE.Vector3(), mM = new THREE.Matrix4(), pl = new THREE.Plane(), v4 = new THREE.Vector4(), q4 = new THREE.Vector4(), box = new THREE.Box3(), HERE = new THREE.Box3(new THREE.Vector3(-190, 4, -86), new THREE.Vector3(30, 130, 86)), sp = new THREE.Sphere();
   const tight = (o) => { if (!o.isMesh || !o.geometry) return false; if (o.isInstancedMesh || o.isSkinnedMesh) { if (o.isInstancedMesh && /^(davar|bayit|city|animal|pens|stage-har)/.test(o.name || '')) return false; let q = o; while (q) { if (/^(stage-har|stage-nashim|stage-gates|h131-pit|pens|city)/.test(q.name || '')) return false; q = q.parent; } if (o.isSkinnedMesh) { v.setFromMatrixPosition(o.matrixWorld); return HERE.containsPoint(v); } if (!o.boundingBox) o.computeBoundingBox(); box.copy(o.boundingBox).applyMatrix4(o.matrixWorld); return HERE.intersectsBox(box); }
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (!HERE.intersectsBox(box)) return false; box.getSize(v); return v.x < 700; };
@@ -246,6 +256,8 @@ export function createZricha(E) {
     const put = (o) => { swapped.push([o, o.material]); o.material = /^h136-(step|hallfloor)$/.test(o.name) ? Ms : Mw; };
     const Msid = marble('wall', null, 'sid'); Msid.roughness = 0.85; scene.traverse((o) => { if (!o.isMesh || !/^h13[2-4]-(block|drawn|upper|horn-done|horn-top)$/.test(o.name) || !o.material || !o.material.isMeshStandardMaterial) return; const c = o.material.color; if (!(c.r > 0.3 && c.r < c.b * 1.9)) return;
 const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 3:4: whitened with lime)
+    // the four columns, the beam over them and the crown: white marble of long veins
+    const cr = scene.getObjectByName('kodesh:chazit'), Mc = marble('wall', null, 'col'); if (cr) cr.traverse((o) => { if (o.isMesh && o.material && !(o.material.metalness > 0.2)) { swapped.push([o, o.material]); o.material = Mc; } });
     if (g0) g0.traverse((o) => { if (o.isMesh && (/^h136-(front|over|step|wing|hallfloor|course)$/.test(o.name) || (o.material && o.material.color && o.material.type === 'MeshStandardMaterial' && !o.material.map && o.material.metalness === 0 && ['e2d9c5', 'ede6d6'].includes(o.material.color.getHexString())))) put(o); });
   }
   function build() {
@@ -258,7 +270,9 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
     G.userData.lamp = helena(); G.add(G.userData.lamp); G.userData.esh = fire(); G.add(G.userData.esh); G.userData.ridge = ridge(); G.add(G.userData.ridge);
   }
   function size() { const w = Math.max(64, Math.round(innerWidth * renderer.getPixelRatio() * [phone ? 0.55 : 0.75, 0.5, 0.4, 0.3][lvl])), h = Math.max(64, Math.round(innerHeight * renderer.getPixelRatio() * [phone ? 0.55 : 0.75, 0.5, 0.4, 0.3][lvl]));
-    if (!mrt) { mrt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); mcam = new THREE.PerspectiveCamera(); mcam.layers.set(NEAR); U.uRefl.value = mrt.texture; } else if (mrt.width !== w || mrt.height !== h) mrt.setSize(w, h); }
+    if (!mrt) { mraw = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); mrt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      // (a broken number in one point of the mirror spread through its smaller copies into a grey square on the floor: cleaned first)
+      clean = new FullScreenQuad(new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: mraw.texture } }, vertexShader: VQ, fragmentShader: 'uniform sampler2D t; varying vec2 vUv; bool bad(vec3 c){ return any(isnan(c)) || any(isinf(c)) || !(c.r + c.g + c.b < 4000.0); } void main(){ ivec2 S = textureSize(t, 0), p = ivec2(gl_FragCoord.xy); vec3 c = texelFetch(t, p, 0).rgb; for (int r = 1; r < 9 && bad(c); r++) for (int k = 0; k < 4 && bad(c); k++) { ivec2 o = k == 0 ? ivec2(r, 0) : k == 1 ? ivec2(-r, 0) : k == 2 ? ivec2(0, r) : ivec2(0, -r); c = texelFetch(t, clamp(p + o, ivec2(0), S - 1), 0).rgb; } if (bad(c)) c = vec3(0.6, 0.56, 0.5); gl_FragColor = vec4(clamp(c, 0.0, 12.0), 1.0); }' })); mcam = new THREE.PerspectiveCamera(); mcam.layers.set(NEAR); U.uRefl.value = mrt.texture; } else if (mrt.width !== w || mrt.height !== h) { mrt.setSize(w, h); mraw.setSize(w, h); } }
   /** the near world seen from under the floor */
   function mirror() {
     if (camera.position.y <= FLOOR + 0.2) { U.uReflK.value = 0; return; } U.uReflK.value = 1; size(); camera.updateMatrixWorld();
@@ -269,7 +283,7 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
     pl.setFromNormalAndCoplanarPoint(n, v.set(0, FLOOR - 0.02, 0)).applyMatrix4(mcam.matrixWorldInverse); v4.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const p = mcam.projectionMatrix.elements;
     q4.set((Math.sign(v4.x) + p[8]) / p[0], (Math.sign(v4.y) + p[9]) / p[5], -1, (1 + p[10]) / p[14]); v4.multiplyScalar(2 / v4.dot(q4)); p[2] = v4.x; p[6] = v4.y; p[10] = v4.z + 1; p[14] = v4.w; mcam.projectionMatrixInverse.copy(mcam.projectionMatrix).invert();
     const T0 = renderer.getRenderTarget(), a = renderer.shadowMap.autoUpdate, nu = renderer.shadowMap.needsUpdate, dp = sky.dome.position.clone(); renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false; sky.dome.position.copy(mcam.position); sky.dome.updateMatrixWorld();
-    U.uRefl.value = null; renderer.setRenderTarget(mrt); renderer.clear(); try { renderer.render(scene, mcam); } finally { renderer.setRenderTarget(T0); renderer.shadowMap.autoUpdate = a; renderer.shadowMap.needsUpdate = nu; sky.dome.position.copy(dp); sky.dome.updateMatrixWorld(); U.uRefl.value = mrt.texture; }
+    U.uRefl.value = null; renderer.setRenderTarget(mraw); renderer.clear(); try { renderer.render(scene, mcam); renderer.setRenderTarget(mrt); clean.render(renderer); } finally { renderer.setRenderTarget(T0); renderer.shadowMap.autoUpdate = a; renderer.shadowMap.needsUpdate = nu; sky.dome.position.copy(dp); sky.dome.updateMatrixWorld(); U.uRefl.value = mrt.texture; }
   }
   /** the sun at `dawn`: the ridge's edge comes down over the front, the light warms and grows */
   function light() {
@@ -297,7 +311,7 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
     /** before every frame: the light, the mirror, the lamp */
     pre(dt) {
       if (!S.on) return; dt = dt > 0 ? Math.min(dt, 0.1) : 0; U.uT.value += dt; if (S.cam) { S.cam(dt); camera.updateMatrixWorld(); sky.dome.position.copy(camera.position); } sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.00025;
-      scan += dt; if (scan > 1.2) { scan = 0; tag(); }
+      scan += dt; if (scan > 1.2) { scan = 0; tag(); try { life.setSmokeLevel(0); life.setFireLevel(0); } catch (e) { /* */ } }   // (the shift lights the old round fire again)
       // the shade and the mirror take turns, a frame each; a phone that lags gets a smaller mirror, thinner rays and a rarer shade
       fr++; const r0 = performance.now(); if (pre0) { const d = r0 - pre0; if (d < 400) { seen++; slow += d > 42 ? 1 : 0; if (seen >= 45) { if (slow > 27 && lvl < 3) { lvl++; if (pass) pass.level(lvl); } seen = slow = 0; } } } pre0 = r0;
       if (fr % (lvl > 1 ? 4 : 2) === 0 || fr < 3) light();
@@ -305,9 +319,9 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
       if (fr % 2 === 1 || fr < 3 || !phone) mirror();
     },
     off() {
-      if (!S.on) return; S.on = false; for (const [o, m] of swapped) o.material = m; swapped.length = 0; for (const o of cast) o.castShadow = false; cast.length = 0; for (const o of mute) o.castShadow = true; mute.length = 0; scene.remove(G); const c = sun.shadow.camera; [c.left, c.right, c.top, c.bottom, c.near, c.far] = keep.c; c.updateProjectionMatrix(); sun.shadow.normalBias = keep.nb; sun.shadow.bias = keep.b; sun.target.position.copy(keep.tp); sun.target.updateMatrixWorld();
+      if (!S.on) return; S.on = false; U.uDawn.value = U.uSpark.value = 0; for (const [o, m] of swapped) o.material = m; swapped.length = 0; for (const o of cast) o.castShadow = false; cast.length = 0; for (const o of mute) o.castShadow = true; mute.length = 0; scene.remove(G); const c = sun.shadow.camera; [c.left, c.right, c.top, c.bottom, c.near, c.far] = keep.c; c.updateProjectionMatrix(); sun.shadow.normalBias = keep.nb; sun.shadow.bias = keep.b; sun.target.position.copy(keep.tp); sun.target.updateMatrixWorld();
       const C = E.composer(); if (C && pass) { C.removePass(pass); pass.dispose(); pass = null; for (const rt of [C.renderTarget1, C.renderTarget2]) if (rt.depthTexture) { const d = rt.depthTexture; rt.dispose(); rt.depthTexture = null; d.dispose(); } }
-      if (mrt) { mrt.dispose(); mrt = null; } setTime(keep.time); S.cam = null; try { life.setSmokeLevel(1); life.setFireLevel(1); } catch (e) { /* */ } renderer.shadowMap.needsUpdate = true;
+      if (mrt) { mrt.dispose(); mraw.dispose(); clean.material.dispose(); clean.dispose(); mrt = mraw = clean = null; } setTime(keep.time); S.cam = null; try { life.setSmokeLevel(1); life.setFireLevel(1); } catch (e) { /* */ } renderer.shadowMap.needsUpdate = true;
     },
   };
 }

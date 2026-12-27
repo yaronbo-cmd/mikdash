@@ -10,6 +10,7 @@ import { OR } from './game/olam/tnu-or.js';
 import { lump, logGeo } from './game/olam/tnu-even.js';
 import { salt as salt10, hides as hides10, shofarot as shofarot10 } from './game/olam/tnu-lishkot.js';   // ── tzevet-10 ──
 import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
+import { AMUDIM, buildChazit } from './game/olam/tnu-chazit.js';   // ── knisa ── (the front's four columns, ?amudim=0 = without)
 import * as THREE from 'three';
 import { rng } from './util.js';
 import { mkParts, groundAO, SHAAR } from './batch.js';
@@ -277,6 +278,8 @@ export function buildTemple(B, P) {
   // five oak lintels over the Ulam opening, 22 → 30 amot, stone courses between (Middot 3:7)
   for (let i = 0; i < 5; i++) { const hw = 11 + i, y0 = 62.3 + 2 * i; box('oak', -76, y0, -hw, -75.3, y0 + 1.1, hw, -999); }
   // four engaged columns — the façade as drawn on the Bar Kokhba tetradrachm (schematic)
+  // ── knisa ── (27.12.2026, the owner: back to the front with its columns. They leave the set 'ulam', which stage 13's own front turns off)
+  if (BEIT && AMUDIM) { S('kodesh:chazit'); buildChazit(B, box); S('ulam'); } else {
   for (const zc of [-38, -19.5, 19.5, 38]) {
     box('marble', -79, 22, zc - 3.3, -72.6, 24, zc + 3.3, -999);
     B.cyl('wmarble', -75.2, 24, zc, 2.5, 2.7, 66, 22, 22);
@@ -284,12 +287,13 @@ export function buildTemple(B, P) {
     box('wmarble', -78.8, 93, zc - 3.6, -71.6, 94.5, zc + 3.6, -999);
   }
   box('marble', -76, 94.5, -50, -72.4, 100, 50, -999);
+  }
   // ── 25.12.2026 ── the owner: the House's front was never of gold (Bava Batra 4a: the Sages told Herod to leave the marble, "like the
   // waves of the sea"). The bands and the coping, which had no source, are white marble; ?chazit=zahav = the gold bands as before.
   const HAZIT = typeof location !== 'undefined' && /[?&]chazit=zahav\b/.test(location.search) ? 'gold' : 'wmarble';
-  box(HAZIT, -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
+  if (!(BEIT && AMUDIM)) box(HAZIT, -72.4, 96.8, -50, -72.2, 97.8, 50, -999);
   // gold cornice band under the parapet (all round)
-  if (BEIT) S('kodesh:chazit');   // ── tzevet-5 ── (the crown: the band, the parapet, the spikes; the four columns wait for the owner)
+  if (BEIT) S('kodesh:chazit');   // ── tzevet-5 ── (the crown: the band, the parapet, the spikes; the four columns: tnu-chazit.js)
   box(HAZIT, -76, 109.6, -50.25, -75.75, 110.6, 50.25, -999);
   box(HAZIT, -92, 109.6, -50.25, -76, 110.6, -50, -999); box(HAZIT, -92, 109.6, 50, -76, 110.6, 50.25, -999);
   split((a, b) => { box(HAZIT, a, 109.6, -35.25, b, 110.6, -35, -999); box(HAZIT, a, 109.6, 35, b, 110.6, 35.25, -999); }, -176, -92);

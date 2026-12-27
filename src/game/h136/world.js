@@ -16,6 +16,7 @@
 import { wallWindow } from '../olam/tnu-props.js'; import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import { AMUDIM } from '../olam/tnu-chazit.js'; import { frontMarble } from '../../look/zricha.js';   // ── knisa ──
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
@@ -55,9 +56,10 @@ function bandsBuild(X, Mt, D) {
     else if (mid < MA.topCourse.y1 + 0.5) { segs.push([x0, y0, FR.z0, x1, y1, -16, k]); segs.push([x0, y0, 16, x1, y1, FR.z1, k]); }
     else segs.push([x0, y0, FR.z0, x1, y1, FR.z1, k]);
   }
-  const im = new T.InstancedMesh(X.props.geo.box, Mt.y13stone, segs.length); im.name = 'h136-front'; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
+  const fin = AMUDIM && over(X, 'ulam');   // ── knisa ── (27.12: the finished front is white marble, not bands of beige)
+  const im = new T.InstancedMesh(X.props.geo.box, fin ? frontMarble() : Mt.y13stone, segs.length); im.name = 'h136-front'; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
   const c = new T.Color();
-  segs.forEach((s, i) => { c.set(s[6] % 2 ? '#F1EADB' : '#E3DBC9'); im.setColorAt(i, c); });
+  segs.forEach((s, i) => { c.set(fin ? '#FFFFFF' : s[6] % 2 ? '#F1EADB' : '#E3DBC9'); im.setColorAt(i, c); });
   if (im.instanceColor) im.instanceColor.needsUpdate = true;
   D.add(im);
   SH13.bands = { im, segs, H: -1 };
@@ -86,7 +88,7 @@ export function bandsWave(t, k) {
   });
   B.im.instanceColor.needsUpdate = true;
 }
-export function bandsPlain() { const B = SH13.bands; if (!B || !B.im.instanceColor) return; const T = SH13.X.THREE, c = new T.Color(); B.segs.forEach((s, i) => { c.set(s[6] % 2 ? '#F1EADB' : '#E3DBC9'); B.im.setColorAt(i, c); }); B.im.instanceColor.needsUpdate = true; }
+export function bandsPlain() { const B = SH13.bands; if (!B || !B.im.instanceColor) return; const T = SH13.X.THREE, c = new T.Color(); B.segs.forEach((s, i) => { c.set(AMUDIM && over(SH13.X, 'ulam') ? '#FFFFFF' : s[6] % 2 ? '#F1EADB' : '#E3DBC9'); B.im.setColorAt(i, c); }); B.im.instanceColor.needsUpdate = true; }
 
 /* ───────── the fixed parts ───────── */
 function steps(X, Mt, D) {
@@ -100,8 +102,13 @@ function hallFloor(X, Mt, D) {
   box(X, Mt.y13stoneB, H.x0, F, H.z0, H.x1, FL, H.z1, D).name = 'h136-hallfloor';
   box(X, Mt.y13stoneB, FR.x0, F, -10, FR.face, FL, 10, D);   // (the opening's sill)
 }
+/** ── knisa ── the four columns and the crown in the wall's own marble once the House is finished; the model's material while it is built */
+function crown(X) {
+  if (!AMUDIM) return; const g = SH13.g.parent && (X.scene || X.props.root.parent || SH13.g.parent).getObjectByName('kodesh:chazit'), on = over(X, 'kodesh') && over(X, 'ulam'); if (!g) return;
+  g.traverse((o) => { if (!o.isMesh || o.material.metalness > 0.2) return; if (on && !o.userData.mat0) { o.userData.mat0 = o.material; o.material = frontMarble('col'); } else if (!on && o.userData.mat0) { o.material = o.userData.mat0; delete o.userData.mat0; } });
+}
 function wings(X, Mt, D, H) {
-  for (const w of [S13.sideWalls.n, S13.sideWalls.s]) box(X, Mt.y13stoneB, w[0], F, w[1], w[2], H, w[3], D).name = 'h136-wing';
+  for (const w of [S13.sideWalls.n, S13.sideWalls.s]) box(X, AMUDIM && over(X, 'ulam') ? frontMarble() : Mt.y13stoneB, w[0], F, w[1], w[2], H, w[3], D).name = 'h136-wing';
 }
 function heichalWall(X, Mt, D, H) {
   const HD = S13.heichalDoor, x0 = HW.x0, x1 = HW.x1;
@@ -116,7 +123,8 @@ function heichalWall(X, Mt, D, H) {
 }
 function overOpening(X, Mt, D, top) {
   // the wall behind the lintels, over the opening, up to the last course laid (x −81 … −76, z ±16)
-  if (top > S13.opening.y1 + 0.01) box(X, Mt.y13stone, FR.x0, S13.opening.y1, -16, FR.face, top, 16, D).name = 'h136-over';
+  const fin = AMUDIM && over(X, 'ulam'); if (fin) top = Math.min(top, MA.topCourse.y1 + 0.5);   // ── knisa ── (above it the courses run whole: two whites flickered there)
+  if (top > S13.opening.y1 + 0.01) box(X, fin ? frontMarble() : Mt.y13stone, FR.x0, S13.opening.y1, -16, FR.face, top, 16, D).name = 'h136-over';
 }
 /** the lintels standing and their courses; the scratches and the broken edges where they happened */
 function lintels(X, Mt, D, M) {
@@ -217,6 +225,7 @@ function sync(X, M) {
   const D = SH13.g, Mt = mats13(X); clear(D); SH13.bands = null;
   steps(X, Mt, D); hallFloor(X, Mt, D);
   bandsBuild(X, Mt, D);
+  crown(X);
   const H = SH13.H;
   wings(X, Mt, D, H); heichalWall(X, Mt, D, H);
   const L = lintels(X, Mt, D, M);

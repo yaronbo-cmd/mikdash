@@ -62,7 +62,7 @@ const LOOPS = [
   // wood up the ramp, and down again with empty hands
   { p: [[-12, 47], [-26, 49], [-36, 45], [-36, 15], [-40, 15], [-40, 46], [-28, 55], [-12, 53]], load: 'etz', n: 4, on: [0, 0.42] },
   // from the north chambers, over the marble, up the twelve steps and back
-  { p: [[-22, -58], [-52, -57], [-58, -22], [-73, -14], [-73, -19], [-60, -28], [-56, -61], [-24, -61.5]], load: 'kad', n: 3, on: [0, 0.5] },
+  { p: [[-22, -58], [-52, -57], [-58, -22], [-69, -13], [-69, -18], [-60, -28], [-56, -61], [-24, -61.5]], load: 'kad', n: 3, on: [0, 0.5] },
   // from the gate's side to the slaughter place and to the altar's side: basins
   { p: [[-14, 26], [-15, -10], [-20, -24], [-49, -25], [-49, -27.4], [-19, -27], [-17.5, -10], [-17, 26]], load: 'mizrak', n: 3, on: [0, 1] },
 ];
@@ -99,17 +99,18 @@ export function knisa(X, o = {}) {
     const st = { s: S0, v: 0, t: 0, yaw: 0, pit: 0, idle: 9, up: 0, hand: false, end: 0, done: false, said: -1, foot: 0, steps: 0 }, keep = { fov: cam.fov, near: cam.near, p: cam.position.clone(), q: cam.quaternion.clone() };
     const P = new THREE.Vector3(), Q = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3(), eyeS = new THREE.Vector3(), aimS = new THREE.Vector3(); let first = true, sayT = 0;
     const say = (h, secs = 4.6) => { txt.innerHTML = h; txt.style.opacity = 1; sayT = secs; };
-    const LINES = [[0, 'הלילה נגמר, והשמש עולה מאחוריכם<small>גררו בצד אחד כדי ללכת, ובצד השני כדי להביט סביב</small>'], [0.26, 'הרצפה כולה שיש<small>רש״י, פסחים סד</small>'], [0.5, 'שיש לבן וכחול, שורה יוצאת ושורה נכנסת: כמו גלי הים<small>בבא בתרא ד</small>'], [0.76, 'עמוד העשן עולה ישר, והרוח לא מזיזה אותו<small>אבות ה, ה</small>']];
+    const LINES = [[0, 'הלילה נגמר, והשמש עולה מאחוריכם<small>גררו בצד אחד כדי ללכת, ובצד השני כדי להביט סביב</small>'], [0.26, 'הרצפה כולה שיש<small>רש״י, פסחים סד</small>'], [0.5, 'אבני שיש, שורה יוצאת ושורה נכנסת: כמו גלי הים<small>בבא בתרא ד</small>'], [0.76, 'עמוד העשן עולה ישר, והרוח לא מזיזה אותו<small>אבות ה, ה</small>']];
     // the thumbs
     const T = new Map(); el.addEventListener('pointerdown', (e) => { if (e.target.closest('.kn-s')) return; const L = e.clientX < innerWidth * 0.45; T.set(e.pointerId, { L, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (x) { /* */ } if (L) { joy.style.left = e.clientX + 'px'; joy.style.top = e.clientY + 'px'; joy.style.opacity = 1; } });
     el.addEventListener('pointermove', (e) => { const q = T.get(e.pointerId); if (!q) return; if (q.L) { let dx = e.clientX - q.x, dy = e.clientY - q.y; const d = Math.hypot(dx, dy) || 1, k = Math.min(1, 42 / d); dx *= k; dy *= k; nub.style.transform = `translate(${dx}px,${dy}px)`; st.up = clamp(-dy / 34, -0.6, 1); st.hand = true; st.idle = 0; } else { st.yaw = clamp(st.yaw - (e.clientX - q.lx) * 0.0042, -1.5, 1.5); st.pit = clamp(st.pit + (e.clientY - q.ly) * 0.0032, -0.35, 0.6); q.lx = e.clientX; q.ly = e.clientY; q.t = st.t; } });
     const up = (e) => { const q = T.get(e.pointerId); T.delete(e.pointerId); if (q && q.L) { joy.style.opacity = 0; nub.style.transform = ''; st.up = 0; st.hand = false; st.idle = 0; } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     let over = false; const finish = () => { if (over) return; over = true; txt.style.opacity = 0; black.style.transition = 'opacity .7s'; black.style.opacity = 1; M.end(); setTimeout(() => {
-      try { Z.off(); } catch (e) { /* */ } field(null); scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
+      try { Z.off(); } catch (e) { /* */ } field(null); globalThis.__KNISA_ROOM = null; scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
     $('.kn-s').addEventListener('click', finish);
     try { X.kohen && X.kohen(false); } catch (e) { /* */ }
-    const field = (r) => { try { const L = globalThis.__T.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } }; field({ x0: -44, x1: 30, z0: -57, z1: 9 });   // (the standing crowd makes room on his way)
-    try { Z.on({ dawn: 0.05 }); } catch (e) { console.warn('[knisa]', e); el.remove(); document.body.classList.remove('knisa-on'); scene.remove(G); res(false); return; }
+    const field = (r) => { try { const L = globalThis.__T.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } }; field({ x0: -54, x1: 30, z0: -67, z1: 9 });   // (the standing crowd makes room on his way)
+    globalThis.__KNISA_ROOM = [[-62, -49.5, -20, -20], [-20, -56, 4, 8]];
+    try { Z.on({ dawn: 0.05 }); } catch (e) { globalThis.__KNISA_ROOM = null; console.warn('[knisa]', e); el.remove(); document.body.classList.remove('knisa-on'); scene.remove(G); res(false); return; }
     globalThis.__KNISA = { st, finish, WAY, len, S0, S1 };
     Z.S.cam = (dt0) => {
       const dt = Math.min(dt0, 0.066); st.t += dt; crew(dt); if (st.t > 0.5) black.style.opacity = 0;
@@ -129,11 +130,11 @@ export function knisa(X, o = {}) {
       // the eye: behind him on his own way, low over the marble; it opens wide as the House grows
       const wide = ss(0.5, 0.95, k), h = 0.52 * ss(0.36, 0.48, k) * (1 - ss(0.72, 1, k)), near = ss(2.2, 9, st.end); eyeAt(k, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);
       A.set(-76, mix(37, 43, wide), mix(0, -13, wide)); if (h > 0) { Q.set(me.position.x - E.x, 0, me.position.z - E.z).setLength(78).add(E); A.lerp(Q.setY(35), h); }
-      if (near > 0) A.lerp(Q.set(-80, 36, -13), near);
+      if (near > 0) A.lerp(Q.set(-80, 45, -12), near);
       if (!Array.from(T.values()).some((q) => !q.L)) { const r = Math.exp(-dt * 0.8); st.yaw *= r; st.pit *= r; }
       if (first) { eyeS.copy(E); aimS.copy(A); first = false; } else { const r = 1 - Math.exp(-dt * 3.2); eyeS.lerp(E, r); aimS.lerp(A, r); }
       cam.position.copy(eyeS); cam.position.y += Math.sin(st.foot / 1.75 * Math.PI) * 0.05 * Math.min(1, Math.abs(st.v) / 3); cam.lookAt(aimS); if (st.yaw || st.pit) { cam.rotateX(st.pit); cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), st.yaw); }
-      const f = mix(50, 63, ss(0.1, 0.4, k)) - 14 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
+      const f = mix(50, 63, ss(0.1, 0.4, k)) - 3 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
       if (st.end > 11.5) finish();
     };
   });

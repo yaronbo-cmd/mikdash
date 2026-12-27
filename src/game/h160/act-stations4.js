@@ -207,12 +207,9 @@ function lampPic(A, x, y, L, act, sel, line, dirty, dir = 1) {   // (dir -1 = a 
 }
 const lampAt = (A, f) => { if (TNUOT) { let b = -1, bd = 45; for (let i = 0; i < 7; i++) { const d = Math.abs(f.x - lampX(A, i)); if (d < bd && Math.abs(f.y - LY(A)) < 110) { bd = d; b = i; } } return b; } for (let i = 0; i < 7; i++) if (Math.abs(f.x - lampX(A, i)) < 40 && Math.abs(f.y - LY(A)) < 70) return i; return -1; };
 /** on a phone the seven lamps lay one on another: the lens comes nearer by `k`, and goes back when the work is over */
-function nearLens(S, X, k) {
-  const c = X.camera; if (!c || !c.isPerspectiveCamera) return; if (!S.fov0) S.fov0 = c.fov;
-  const w = k ? 2 * Math.atan(Math.tan(S.fov0 * Math.PI / 360) / k) * 180 / Math.PI : S.fov0; if (Math.abs(c.fov - w) > 0.05) { c.fov = k ? c.fov + (w - c.fov) * 0.12 : w; c.updateProjectionMatrix(); }
-}
+const nearLens = (k) => { const z = globalThis.__LENS_IN || 1; globalThis.__LENS_IN = k ? z + (k - z) * 0.12 : 0; };
 export const NEROT_ACT = stationAct({
-  dispose(A, D, S, X) { if (S.fov0) nearLens(S, X, 0); },
+  dispose() { nearLens(0); },
   k: 'nerot', walk: 'הטבת הנרות · על האבן שלפני המנורה',
   stand: NE.stand, quiet: { x0: -132, x1: -115, z0: 0, z1: 12 }, fire: 0.1,
   model: (lv, n) => makeNerot({ lv, n }),
@@ -220,8 +217,8 @@ export const NEROT_ACT = stationAct({
   cam: () => (TNUOT ? NE.front : NE.cam),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(NE.stone.x, HF + 0.5, NE.stone.z - (TNUOT ? 0 : 0.6)); S.k.rotation.y = TNUOT ? -Math.PI / 2 : Math.PI; S.cur = -1; if (TNUOT) lampHand(A, S.k, NE, () => (S.cur >= 0 ? S.cur : 2));
     if (OR && TNUOT) [['48-teni-v3', 0.62, -126.35, 8.05], ['49-kuz-v3', 0.72, -126.75, 7.2]].forEach(([id, h, x, z]) => { const v = kliMesh(id, { h, metal: 1 }); v.position.set(x, HF, z); A.G.add(v); }); },   // ── tzevet-10 ── (Tamid 3:6, 3:9: the ash basket and the jug, both of gold, before the one who kneels)
-  frame(dt, A, D, S, X) {
-    if (TNUOT && A.H < 460) nearLens(S, X, 1.62);
+  frame(dt, A, D, S) {
+    if (TNUOT && A.H < 460) nearLens(1.62);
     const f = A.has('pass'); if (!f) return;
     const i = lampAt(A, f); if (i !== S.cur) { if (S.cur >= 0) { const r = D.leave(S.cur); if (r === 'ok') A.snd('chime'); if (r === 'over') A.snd('thud'); } S.cur = i; }
     if (i >= 0) { const r = D.over(i, dt, Math.abs(f.x - lampX(A, i)) / 40); if (r === 'ring') { A.snd('starPop'); A.buzz(12); } }

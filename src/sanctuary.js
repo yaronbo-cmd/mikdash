@@ -1256,7 +1256,7 @@ export function createSanctuary(ctx) {
     }
     // (the world's lens is long; in a 20-amah room it would see one vessel at a time)
     if (S.fovK > 0.001 || S.fovSet) {
-      const f = lerp(baseFov, camera.aspect < 1 ? 64 : 50, S.fovK);
+      const f0 = lerp(baseFov, camera.aspect < 1 ? 64 : 50, S.fovK), z9 = globalThis.__LENS_IN || 1, f = z9 === 1 ? f0 : 2 * Math.atan(Math.tan(f0 * Math.PI / 360) / z9) * 180 / Math.PI;   // (__LENS_IN: a work inside brings the lens nearer, h160 nerot)
       if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); }
       S.fovSet = S.fovK > 0.001;
     }

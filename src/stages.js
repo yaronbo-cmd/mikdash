@@ -669,7 +669,7 @@ class Puffs {
       uniforms: { map: { value: tex }, color: { value: color }, scale: { value: 600 } },
       vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
         void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          float ps = size * scale / max(1.0, -mv.z); ${additive ? '' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
+          float ps = size * scale / max(1.0, -mv.z); ${additive === true ? '' : additive ? 'ps = min(ps, 0.08 * scale); /* (bodkim 16: sparks an arm from the eye were one white cloud over the lamps) */' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
       fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
         void main(){ if (vA < 0.004) discard; vec4 t = texture2D(map, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)); gl_FragColor = vec4(color * t.rgb, t.a * vA); }`,
       transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -1761,7 +1761,7 @@ export function createStages(ctx) {
 
   /* ── FX ── */
   const dustCol = new THREE.Color('#C9B58F'), goldCol = new THREE.Color(3.2, 2.2, 0.75);
-  const dust = new Puffs(260, T.puff, dustCol, false), spark = new Puffs(360, TX.texGlow(), goldCol, true);
+  const dust = new Puffs(260, T.puff, dustCol, false), spark = new Puffs(360, TX.texGlow(), goldCol, 'near');
   const chips = new Chips(220);
   scene.add(dust.points, spark.points, chips.m);
   const ringTex = canvasTex(256, (x, s) => { const g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.8, 'rgba(255,255,255,0)'); g.addColorStop(0.95, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, s, s); });

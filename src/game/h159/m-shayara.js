@@ -90,6 +90,10 @@ export function makeShayara(o = {}) {
     P.push(c.slice()); emit({ k: 'road', id, c, old: roads.has(key(c)) }); return key(c) === key(map.gate) ? 'gate' : 'ok';
   };
   M.clear = (id) => { if (M.phase !== 'plan') return; M.paths[id] = [M.paths[id][0]]; for (const w of [...M.waits]) if (w.startsWith(id + '@')) M.waits.delete(w); };
+  /** the road is taken up from one of its own cells: what came after it goes */
+  M.cut = (id, c) => { const P = M.paths[id], i = P ? P.findIndex((q) => key(q) === key(c)) : -1; if (M.phase !== 'plan' || i < 0) return false; for (const q of P.splice(i + 1)) M.waits.delete(id + '@' + key(q)); return true; };
+  /** what will happen on these roads (the act plays it first, and only then the answer is given) */
+  M.look = () => simulate(map, M.paths, M.waits);
   /** a "חכה כאן" sign on a plaza cell that is on caravan id's road */
   M.wait = (id, c) => {
     if (M.phase !== 'plan' || !map.plaza.some((p) => key(p) === key(c)) || !M.paths[id].some((q) => key(q) === key(c))) return 'no';

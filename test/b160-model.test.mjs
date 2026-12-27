@@ -51,7 +51,7 @@ test('השער: A one turn; B a pin off its depth sticks (pull back frees it); C
 test('מזבח הזהב: a slow sweep keeps the ash; fast flies it to the floor; grit untapped scratches; three dings', () => {
   const run = (v, tap) => { const M = makeZahav({ lv: 2 }); while (M.phase === 'scoop') M.scoop(); if (tap) for (const g of M.grits.slice()) M.tapGrit(g); M.setWide(false); for (let k = 0; k < 3 && !M.done; k++) for (let y = 0; y < 8 && !M.done; y++) { for (let x = 0; x < 8; x++) M.pass(x, y, v); M.pass(7, Math.min(5, Math.max(2, y)), v); M.lift(); } return M; };
   const good = run(1, true); assert.ok(good.done); assert.equal(good.scratch, 0); assert.equal(good.rang.length, 3, 'three dings');
-  const fast = run(5, true); assert.ok(fast.floor > good.floor);
+  const fast = run(12, true); assert.ok(fast.floor > good.floor);
   const rough = run(1, false); assert.ok(rough.scratch > 0);
 });
 

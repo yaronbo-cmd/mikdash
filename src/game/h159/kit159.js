@@ -52,8 +52,8 @@ export function stationAct(spec) {
             if (h) { try { h(e, A, D, S, X); } catch (er) { console.error('[h159] on', spec.k, e.k, er && er.message); } }
             if ((spec.snapAt || []).includes(e.k) && D.snapshot) midSave(A, spec.k, D.snapshot());
             if (e.k === 'done' && !ended) { ended = true; const r = D.result(); const ms = typeof spec.endMs === 'function' ? spec.endMs(D, S) : spec.endMs || 1800; setTimeout(() => finishAct(A, r, r.out, spec.word || 'מושלם!'), ms); }
-            hint(A);
           }
+          hint(A);   // (27.12: every frame, so that the line never names a thing that has just changed)
           A.drain(D, () => A.at());
         },
         draw(g, A) { if (spec.law) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); },

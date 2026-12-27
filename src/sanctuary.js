@@ -1243,6 +1243,7 @@ export function createSanctuary(ctx) {
 
   /* ───────── the eye inside: daylight dimmed, exposure up, a wider lens ───────── */
   function applyEye() {
+    { const z = globalThis.__DOOR_SOFT ? 1 : 0; if (z !== S.doorSoft) { S.doorSoft = z; doorMat.roughness = z ? 0.46 : 0.2; doorMat.normalScale.setScalar(z ? 0.4 : 1.5); doorMat.emissive.set(z ? '#5A3E0E' : '#2E1C03'); } }   // (27.12: from inside, the lamps on the hammered gold glared like lava)
     const T = ctx.getTime ? ctx.getTime() : null;
     if (T && ctx.hemi) {
       if (S.inK > 0.001 || S.lastIn) {

@@ -20,6 +20,7 @@ export function avtinasMen(A, S, M) {   // M: the mortar's middle { x, z }
   const bitsOf = (q, n0) => { const g = new T.Group(), m = new T.MeshStandardMaterial({ color: SP[q], roughness: q === 'bark' ? 0.95 : 0.45, emissive: SP[q], emissiveIntensity: 0 }); g.userData.m = m;
     for (let i = 0; i < 16; i++) { const a = i * 2.4 + n0 * 2.1, r = 0.12 + 0.44 * Math.sqrt(((i * 7 + n0 * 5) % 16) / 16), o = new T.Mesh(geo[q] || geo.resin, m); o.position.set(Math.cos(a) * r, 0.47 + 0.42 * r * r + n0 * 0.03, Math.sin(a) * r); o.rotation.set(i * 1.3, i * 2.1, i); o.castShadow = true; g.add(o); }
     g.position.set(M.x, FL, M.z); A.G.add(g); return g; };
+  const dust = new T.Mesh(new T.SphereGeometry(0.52, 22, 10, 0, 7, 0, 1.57), new T.MeshStandardMaterial({ color: '#B98A4E', roughness: 1 })); dust.position.set(M.x, FL + 0.46, M.z); dust.visible = false; dust.receiveShadow = true; A.G.add(dust); let heap = 0;
   const tip = new T.Vector3(M.x, FL + 0.55, M.z), top = new T.Vector3(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(); let hit = 1, ang = 0, r = 0.1, t = 0;
   S.pound9 = () => { hit = 0; };
   return (dt, D) => {
@@ -31,7 +32,9 @@ export function avtinasMen(A, S, M) {   // M: the mortar's middle { x, z }
     top.set(M.x + 0.62 + Math.cos(ang) * r * 0.25, tip.y + 2, M.z + 0.14 + Math.sin(ang) * r * 0.25); v.subVectors(top, tip).normalize(); rod.position.copy(tip); rod.quaternion.setFromUnitVectors(up, v);
     H.R.copy(tip).addScaledVector(v, 1.72); H.L.copy(tip).addScaledVector(v, 1.32); H.axis = v; k.userData.dmutAct = 'idle';
     const topQ = D.phase === 'grind' ? D.top() : null;
-    (D.pool || []).forEach((q, i) => { const g = bits[q] || (bits[q] = bitsOf(q, i)), n = Math.min(1, D.fine[q] || 0); g.userData.m.emissiveIntensity = q === topQ ? 0.28 + 0.14 * Math.sin(t * 5) : 0; g.children.forEach((o, j) => { o.scale.setScalar(1.15 - 0.85 * n); o.position.x += (Math.cos(ang) * 0.002 * (j % 3 - 1)) * (f ? 1 : 0); }); });
+    (D.pool || []).forEach((q, i) => { const g = bits[q] || (bits[q] = bitsOf(q, i)), n = Math.min(1, D.fine[q] || 0); g.position.y += (FL + (q === topQ ? 0.09 : -0.02) - g.position.y) * Math.min(1, dt * 6); g.userData.m.emissiveIntensity = q === topQ ? 0.28 + 0.14 * Math.sin(t * 5) : 0; g.children.forEach((o, j) => { const w = n * 16 - j, sc = w <= 0 ? 1.45 : Math.max(0, 0.62 - 0.045 * w), u = o.scale.x; o.scale.setScalar(u + (sc - u) * Math.min(1, dt * 10)); o.visible = o.scale.x > 0.03;   // (27.12: each stroke breaks a lump: lumps, crumbs, powder)
+      o.position.x += (Math.cos(ang) * 0.002 * (j % 3 - 1)) * (f ? 1 : 0); }); });
+    heap += ((D.share ? D.share() : 0) - heap) * Math.min(1, dt * 5); dust.visible = heap > 0.02; dust.scale.set(0.35 + 0.65 * Math.sqrt(heap), 0.08 + 0.42 * heap, 0.35 + 0.65 * Math.sqrt(heap));
   };
 }
 
@@ -52,16 +55,18 @@ export function malbishMen(A, S, M) {
   const shirt = new T.Group(); shirt.position.copy(k.position); shirt.rotation.y = 0.9; shirt.userData.freeY = true; A.G.add(shirt); ambientDmut(shirt, 'naar-zakan-avoda', 3.5); const Hs = hands(T, shirt);
   const b = kohenMesh(A, { id: 'kohen-memune' }), Hb = hands(T, b), g = {}; at(k, b.position, 0.95, -1.55, 0); b.rotation.y = Math.atan2(k.position.x - b.position.x, k.position.z - b.position.z);   // (at his left, half turned: the eye sees both faces; before him he hid the man he dressed)
   for (const q of ['michnasayim', 'ketonet', 'avnet', 'migbaat']) { g[q] = cloth(T, q, W, C); g[q].visible = false; A.G.add(g[q]); }
+  { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const q = cv.getContext('2d'); q.fillStyle = '#A99C82'; q.fillRect(0, 0, 256, 256); for (let i = 0; i < 26; i++) { q.fillStyle = `rgba(74,62,44,${0.12 + 0.05 * (i % 5)})`; q.beginPath(); q.ellipse((i * 97) % 256, (i * 61) % 256, 14 + (i * 7) % 26, 9 + (i * 5) % 18, i, 0, 7); q.fill(); } q.globalCompositeOperation = 'destination-out'; for (const [x, y, r] of [[52, 120, 15], [196, 168, 18], [66, 214, 11], [150, 66, 9], [214, 90, 8]]) { q.beginPath(); for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283, z = r * (i % 2 ? 0.6 : 1.25); q.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); } q.fill(); } for (let i = 0; i < 12; i++) { const x = i * 23; q.beginPath(); q.moveTo(x, 256); q.lineTo(x + 9, 256 - 12 - (i * 13) % 26); q.lineTo(x + 19, 256); q.fill(); }
+    const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; g.worn = cloth(T, 'michnasayim', new T.MeshStandardMaterial({ map: tx, alphaTest: 0.5, roughness: 1, side: T.DoubleSide }), C); g.worn.visible = false; A.G.add(g.worn); }   // (27.12: they asked where the worn garment goes, and there was none)
   let near = 0, last = null, on = -1, t = 0, put = 1, ki = 0, white = 0; const c = new T.Vector3();
   return (dt, D) => {
     t += dt; const man = D.cur(), n = man ? man.on.length : 0; if (D.ki !== ki) { ki = D.ki; white = 2.2; on = 0; put = 0; } else if (n > on) { if (on >= 0) put = 0; on = n; }
     white = D.phase === 'dress' ? Math.max(0, white - dt) : 1; put = Math.min(1, put + dt / 0.7);
     k.visible = white > 0; shirt.visible = !k.visible;   // (all four on: he stands in white for a moment, then the next man comes)
     for (const [p, h] of [[k, H], [shirt, Hs]]) { const w = 0.35 + 0.12 * Math.sin(t * 1.3); h.on = !(p === k && D.phase !== 'dress'); at(p, h.R, 0.42, 0.95, 2.0 + w * 0.3); at(p, h.L, 0.5, -0.62, 1.75 + w * 0.3); }
-    const drag = S.drag && S.drag.item, item = drag || (put < 1 ? last : null); if (drag) last = drag;
-    near += ((item ? (drag ? 0.45 : 1) : 0) - near) * Math.min(1, dt * 6);
+    const drag = S.drag && S.drag.item, wk = D.phase === 'wicks' && !(S.drag && S.drag.worn != null), item = wk ? 'worn' : drag || (put < 1 ? last : null); if (drag) last = drag;
+    near += ((item && !wk ? (drag ? 0.45 : 1) : 0) - near) * Math.min(1, dt * 6);
     for (const q in g) g[q].visible = q === item;
-    if (item) { const y = { michnasayim: 1.7, ketonet: 2.75, avnet: 1.95, migbaat: 3.0 }[item], o = g[item]; at(b, c, 0.62 + 0.45 * near, 0, y); o.position.copy(c); o.rotation.y = b.rotation.y; const w = o.userData.w; at(b, Hb.R, 0.62 + 0.45 * near, w, y); at(b, Hb.L, 0.62 + 0.45 * near, -w, y); Hb.on = true; }
+    if (item) { const y = { worn: 2.3, michnasayim: 1.7, ketonet: 2.75, avnet: 1.95, migbaat: 3.0 }[item], o = g[item]; at(b, c, 0.62 + 0.45 * near, 0, y); o.position.copy(c); o.rotation.y = b.rotation.y; if (wk) S.wornAt = { x: c.x, y: c.y - 0.6, z: c.z }; const w = o.userData.w; at(b, Hb.R, 0.62 + 0.45 * near, w, y); at(b, Hb.L, 0.62 + 0.45 * near, -w, y); Hb.on = true; }
     else { at(b, Hb.R, 0.5, 0.3, 1.75); at(b, Hb.L, 0.5, -0.3, 1.75); }
   };
 }

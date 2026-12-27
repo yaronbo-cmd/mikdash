@@ -15,7 +15,7 @@
  *    while the wind blows there loses the carried ash to the floor.
  * SCORE: 40 gold without a scratch; 40 a clean floor; 40 a tani that did not spill. */
 import { base, clamp } from './m-common.js';
-export const ZH = Object.freeze({ N: 8, FAST: 2.6, CAP: 6, SCOOPS: [2, 3, 3], WIND: 4, FLOOR_OK: 0.6, CLEAN: 0.01 });
+export const ZH = Object.freeze({ N: 8, FAST: 9, CAP: 6, SCOOPS: [2, 3, 3], WIND: 4, FLOOR_OK: 0.6, CLEAN: 0.01 });
 const idx = (x, y) => y * ZH.N + x;
 /** the surface of a cell: the horns (2 × 2 in each corner, B–C), the rim (the edge), the open middle */
 export function surfaceOf(x, y, lv) { const e = ZH.N - 1, c = (q) => q <= 1 || q >= e - 1; if (lv >= 2 && c(x) && c(y)) return 'keren'; if (x === 0 || y === 0 || x === e || y === e) return 'pina'; return 'open'; }

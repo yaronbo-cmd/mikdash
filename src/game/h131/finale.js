@@ -50,7 +50,7 @@ export const NLINES = Object.freeze({
   held: 'הקורה הדרומית מחזיקה אותה',
   empty: 'כאן אין יסוד: הרצועה נשארת ריקה',
   white: 'העבירו את המפה על היסוד',
-  cloth: 'מלבינים במפה, ולא בכף ברזל (מידות ג, ד)',
+  cloth: 'מסיידים במפה · כפיס של ברזל אסור כאן (מידות ג, ד)',
   crew: 'הצוות מלבין את השאר',
   water: 'הטו את הכד',
 });
@@ -391,16 +391,15 @@ export const FINALE_ACT = {
       } else startPull();
     }
     // ── the fingers
-    function gripHit(f) { const g = X.scr(GRIP_AT[0], Y1, GRIP_AT[1]); return Math.hypot(f.x - g.x, f.y - g.y) < (MOUSE ? NK.GRIPM : NK.GRIP); }
-    function jarHit(f) { const j = X.scr(jar.position.x, jar.position.y + 0.8, jar.position.z); return Math.hypot(f.x - j.x, f.y - j.y) < (MOUSE ? 50 : 80); }
-    function onYesod(f) { const p = onPlane(X, f.x, f.y, Y1); if (!p) return null; return p.x > FIN.X0 - 2 && p.x < FIN.X0 + FIN.NX + 2 && p.z > FIN.Z0 - 2 && p.z < FIN.Z0 + FIN.NZ + 2 ? p : null; }
+    /** the finger's place, or the yesod's nearest to it (27.12: a wipe begun on the floor beside it is a wipe too) */
+    function nearYesod(f) { const p = onPlane(X, f.x, f.y, Y1); return p ? { x: clamp(p.x, FIN.X0 + 0.4, FIN.X0 + FIN.NX - 0.4), z: clamp(p.z, FIN.Z0 + 0.4, FIN.Z0 + FIN.NZ - 0.4) } : null; }
     function pick(f) {
       if (A.busy || A.done) return null;
-      if (A.step === 'pull' && gripHit(f)) return { k: 'grip' };
+      if (A.step === 'pull') return { k: 'grip' };   // (27.12: the one work of the step, taken anywhere: nobody found where the second thumb goes)
       // (b131, PC run 6: any touch on the yesod takes the cloth — refused where its man could not kneel, the touch turned the look out
       //  and the act waited for it to come back: the whitening stood still)
-      if (A.step === 'white' && onYesod(f)) return { k: 'cloth' };
-      if (A.step === 'water' && jarHit(f)) return { k: 'jar' };
+      if (A.step === 'white' && nearYesod(f)) return { k: 'cloth' };
+      if (A.step === 'water') return { k: 'jar' };
       return null;
     }
     const FG = fingers(X, {
@@ -410,13 +409,13 @@ export const FINALE_ACT = {
         // (b131 review item 6: every touch answers at once, seen and heard — the grip: the ropes' creak and the pullers lean back;
         //  the cloth: under the finger at once, its sound and the first white; the jar: a clay knock and it tips in his hands)
         if (k.k === 'grip') { if (!A.pull) A.pull = { k: null }; ev('grip:' + FG.n); V.creak(0.35); V.rope(false); for (const w of crew) if (!w.far && w.role !== 'pull') gang.setRole(w, 'pull', { fx: w.fx, fz: w.fz }); A.ans = 'grip'; }
-        if (k.k === 'cloth') { const p = onYesod(f); CL.tx = p.x; CL.tz = p.z; if (A.fl == null) { CL.x = p.x; CL.z = p.z; } A.fl = f.id; A.wiped = 1; clothMan(true); V.cloak(); cloth.position.set(CL.x, Y1 + 0.08, CL.z); if (wipe(Fs, CL.x, CL.z)) paint(false); A.ans = 'cloth'; }
+        if (k.k === 'cloth') { const p = nearYesod(f); CL.tx = p.x; CL.tz = p.z; if (A.fl == null) { CL.x = p.x; CL.z = p.z; } A.fl = f.id; A.wiped = 1; clothMan(true); V.cloak(); cloth.position.set(CL.x, Y1 + 0.08, CL.z); if (wipe(Fs, CL.x, CL.z)) paint(false); A.ans = 'cloth'; }
         if (k.k === 'jar') { A.fl = f.id; V.knock(0.6); A.tiltT = Math.max(A.tiltT, 0.12); A.ans = 'jar'; }
       },
       move(f) {
         const w = f.w; if (!w) return;
         if (w.k === 'cloth' && A.fl === f.id) { const p = onPlane(X, f.x, f.y, Y1); if (p) { CL.tx = clamp(p.x, FIN.X0 + 0.4, FIN.X0 + FIN.NX - 0.4); CL.tz = clamp(p.z, FIN.Z0 + 0.4, FIN.Z0 + FIN.NZ - 0.4); } }
-        if (w.k === 'jar' && A.fl === f.id) A.tiltT = clamp((f.y0 - f.y) / NK.TILT, 0, 1);
+        if (w.k === 'jar' && A.fl === f.id) A.tiltT = clamp(Math.hypot(f.x - f.x0, f.y - f.y0) / NK.TILT, 0, 1);   // (any way he drags tips it)
       },
       up(f) {
         const w = f.w; if (!w) return;
@@ -434,6 +433,8 @@ export const FINALE_ACT = {
       let n = 0; if (A.fl != null) n = clothStep(Fs, CL, dt, NK.CLOTH);
       // (the cloth stays where the man last wiped; before the first wipe it lies on the lime trough)
       if (A.fl != null) A.wiped = 1;
+      // (no finger for a while: the hand again, on the yesod)
+      A.idleT = A.fl != null || A.busy ? 0 : (A.idleT || 0) + dt; if (A.idleT > 3 && !A.whiteDone) { A.idleT = -5; hintNext(true); }
       if (A.wiped) cloth.position.set(CL.x, Y1 + 0.08, CL.z); else cloth.position.set(W8.lime[0], F + 0.6, W8.lime[1]);
       const v = Math.hypot(CL.x - px, CL.z - pz) / Math.max(1e-3, dt);
       if (A.fl != null) {
@@ -476,7 +477,7 @@ export const FINALE_ACT = {
       }
       whiteAll(Fs); paint(false);
       // (his work done, the picture cuts to the whole white yesod, without him: the step no longer needs him)
-      gang.clear(); crew.length = 0; shot(NK.WHITE, 0);
+      A.q = []; gang.clear(); crew.length = 0; shot(NK.WHITE, 0);
       X.quick({ x: MID[0], y: Y1 + 1, z: MID[1] }, QUICK.white, white); X.shake(0.12, 0.2); try { if (X.haptic) X.haptic(20); } catch (e) { /* */ }
       cloth.position.set(W8.lime[0], F + 0.6, W8.lime[1]);
       A.step = 'water'; keep(); await X.wait(1.6); A.busy = 0; startWater();
@@ -528,10 +529,16 @@ export const FINALE_ACT = {
       X.end({ stars: R.stars, q: R.q, pts: R.pts, perfect: R.perfect, flags: { out: 2 }, at: { x: MID[0], y: Y1, z: MID[1] }, film: { eye: E[0].slice(), aim: E[1].slice(), secs: 2.2, own: () => crew.map((w) => w.a), after: () => { try { gang.clear(); } catch (e) { /* */ } } } });
     }
     // ── the hint hand
+    /** the place of the yesod nearest the middle of the open picture (27.12: the hand sat on the menu bar at the top) */
+    function whiteAt() {
+      let b = { x: MID[0] - 8, y: Y1, z: MID[1] }, bd = Infinity;
+      for (let x = FIN.X0 + 2; x < FIN.X0 + FIN.NX - 1; x += 3) for (let z = FIN.Z0 + 2; z < FIN.Z0 + FIN.NZ - 1; z += 3) { const q = X.scr(x, Y1, z), d = Math.hypot(q.x - innerWidth * 0.55, (q.y - innerHeight * 0.6) * 1.5); if (d < bd) { bd = d; b = { x, y: Y1, z }; } }
+      return b;
+    }
     function hintNext(force) {
       let k = '', at = null, dx = 0, dy = 0;
       if (A.step === 'pull') { const key = pullable(Fs, 'S') ? 'S' : 'E', g = pxAmah(key); k = 'pull' + key; at = { x: GRIP_AT[0], y: Y1, z: GRIP_AT[1] }; dx = g.ux * 70; dy = g.uy * 70; }
-      else if (A.step === 'white') { k = 'white'; at = { x: MID[0] - 8, y: Y1, z: MID[1] }; dx = 90; dy = 0; }
+      else if (A.step === 'white') { k = 'white'; at = whiteAt(); dx = 90; dy = 0; }
       else if (A.step === 'water') { k = 'water'; at = { x: jar.position.x, y: F + 1.2, z: jar.position.z }; dx = 0; dy = -60; }
       if (!force && k === A.hintK) return; A.hintK = k; X.hand(at, dx, dy);
     }
@@ -568,6 +575,7 @@ export const FINALE_ACT = {
       down(p) { FG.down(p); }, move(p) { FG.move(p); }, up(p) { FG.up(p); },
       cancel() { A.fl = null; A.tiltT = 0; A.pull = null; V.scrape(0); V.creak(0); },
       wants(p) { if (!p) return true; return !!pick(p); },
+      still: () => !A.busy && !A.done && ['pull', 'white', 'water'].includes(A.step),
       holds() { return A.fl != null || [...FG.L.values()].some((f) => f.w); },
       end() {
         FG.detach(); V.stop(); X.hand(null); lens(fov0);

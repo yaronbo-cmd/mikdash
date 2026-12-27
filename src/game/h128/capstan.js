@@ -17,6 +17,7 @@ import { BOOK } from '../world/grid.js';
 
 const S6 = BOOK.s06, RMP = S6.ramp, CPS = S6.capstan, GT = S6.gate, CAM = S6.cam;
 const sc = (X, x, y, z) => { const r = X.scr(x, y, z); return [Math.round(r.x), Math.round(r.y), r.on !== false]; };
+const ARM_S = 4;   // (a call for the wedge is good this long)
 const BAR_R = 3.9;   // (the men walk round at the bars' ends)
 
 export const CAPSTAN = {
@@ -68,21 +69,24 @@ export const CAPSTAN = {
     const nearDrum = (p) => { const c = drumC(); return Math.hypot(p.x - c[0], p.y - c[1]) < drumR() * 1.35; };
     const nearWedge = (p) => { const q = wedgeScr(); return !!q && Math.hypot(p.x - q[0], p.y - q[1]) < Math.max(44, gripR()); };
 
+    /** the free thumb: a touch on the right half away from the drum also calls the wedge man */
+    const callsWedge = (p) => p.x > innerWidth * 0.5 && !nearDrum(p);
+
     /* ── the fingers: round the drum (only the hauling way: clockwise on the screen), a tap on the wedge man ── */
     const FG = fingers(X, {
       down(f) {
         if (A.phase !== 'haul') return; A.downs.push([Math.round(f.x), Math.round(f.y)]); if (A.downs.length > 6) A.downs.shift();
-        if (nearWedge(f)) { f.what = 'wedge'; return; }   // (a press on the wedge man is his; if it goes round, it becomes the drum's)
+        if (nearWedge(f) || callsWedge(f)) { f.what = 'wedge'; return; }   // (a press on the wedge man is his; if it goes round, it becomes the drum's)
         if (!A.fing) { const c = drumC(); A.fing = f; f.what = 'drum'; A.fAng = Math.atan2(f.y - c[1], f.x - c[0]); }
       },
       move(f) {
-        if (f.what === 'wedge' && f.moved > 16 && !A.fing) { const c0 = drumC(); A.fing = f; f.what = 'drum'; A.fAng = Math.atan2(f.y - c0[1], f.x - c0[0]); return; }
+        if (f.what === 'wedge' && f.moved > 16 && !A.fing && nearDrum(f)) { const c0 = drumC(); A.fing = f; f.what = 'drum'; A.fAng = Math.atan2(f.y - c0[1], f.x - c0[0]); return; }
         if (f !== A.fing) return; const c = drumC(), a = Math.atan2(f.y - c[1], f.x - c[0]); let da = a - A.fAng; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU;
         if (Math.hypot(f.x - c[0], f.y - c[1]) > 18) { A.acc += da; A.fAng = a; }
       },
       up(f) {
         if (f === A.fing) { A.fing = null; return; }
-        if (f.what === 'wedge' && f.moved < 16) { A.tapQ = 1; ev('tap'); }
+        if (f.what === 'wedge' && f.moved < 24) { A.tapQ = 1; A.armT = ARM_S; X.hand(null); ev('tap'); }
       },
     });
 
@@ -131,10 +135,15 @@ export const CAPSTAN = {
       const tr = Math.max(0, A.acc) / TAU / Math.max(dt, 1e-3); A.acc = 0;
       A.turn += (tr - A.turn) * (1 - Math.exp(-dt / 0.12));
       if (!A.fing) A.turn *= Math.exp(-dt / 0.08);
-      capStep(s, { turn: A.turn, tap: A.tapQ }, dt); A.tapQ = 0;
+      // (a called wedge waits for its notch: the men brace as the tail comes over it, and it drops; the call is good for ARM_S seconds)
+      A.armT = s.wedge === -1 && s.mode === 'haul' ? Math.max(0, (A.armT || 0) - dt) : 0;
+      const armed = A.armT > 0, dn = armed ? NOTCH_D.map((nd) => nd - s.d).filter((x) => x > -0.9 && x < 0.45) : [], brace = dn.length > 0;
+      const go = brace && Math.abs(s.v) < 0.7;
+      capStep(s, { turn: brace ? 0 : A.turn, tap: go || (A.tapQ && !armed), arm: go }, dt); A.tapQ = 0;
       for (const e of s.ev) {
         ev(e.e);
-        if (e.e === 'wedge') { wedgeAt(e.notch); V.knock(1); X.play('tap'); const at = { x: RMP.notch[e.notch], y: rampY(RMP.notch[e.notch]) + 0.6, z: 0 }; X.quick(at, QUICK.wedge); X.sparks(at.x, at.y, at.z, 10); A.strikeT = 0.45; }
+        if (e.e === 'wedge') { A.fing = null; A.turn = 0;   // (the crew rests on it: a new touch at the drum hauls on)
+          wedgeAt(e.notch); V.knock(1); X.play('tap'); const at = { x: RMP.notch[e.notch], y: rampY(RMP.notch[e.notch]) + 0.6, z: 0 }; X.quick(at, QUICK.wedge); X.sparks(at.x, at.y, at.z, 10); A.strikeT = 0.45; }
         if (e.e === 'clack') V.clack();
         if (e.e === 'quiet') { const nx = RMP.notch[e.notch]; X.quick({ x: nx, y: rampY(nx) + 1.2, z: 0 }, QUICK.quiet, rope2.mesh); }
         if (e.e === 'part') {
@@ -156,7 +165,9 @@ export const CAPSTAN = {
       A.breathT -= dt; if (s.F > 0.4 && A.breathT <= 0) { A.breathT = 2.8 - 1.8 * s.F; V.breath(); }
       if (bandOf(s.ten) === 'frays' && s.wedge === -1 && ((A.t * 4) | 0) !== A.fr) { A.fr = (A.t * 4) | 0; const P = sledgeAt(s.d); X.dust(lerp(roll.x, P.h, 0.4), lerp(roll.y, P.yh, 0.4), 0, 2, 0.5); }
       // the second line, once: the wedge
-      if (!A.hint2 && s.d > NOTCH_D[0] - 2.5) { A.hint2 = 1; X.line('כשהזנב מעל שקע והמזחלת כמעט עומדת: הקישו על האיש עם הטריז', 4200); }
+      if (!A.hint2 && s.d > NOTCH_D[0] - 2.5) { A.hint2 = 1; X.line('המזחלת מתקרבת לשקע · הקישו בצד ימין, והאיש יתקע את הטריז', 4200); }
+      // (until the first wedge is in, the hand shows the man each time a notch is near)
+      if (s.lastWedge < 0 && s.wedge === -1 && A.near > 0.2 && !(A.armT > 0) && !A.handN) { A.handN = 1; X.hand({ x: wm.a.x, y: wm.a.y + 1.1, z: wm.a.z }); } else if (A.handN && (A.near < 0.05 || s.wedge !== -1)) { A.handN = 0; X.hand(null); }
     }
 
     /* ── the top: the crew stands the door up and hangs it on its hinge (the big moment), then the north leaf and the wickets ── */
@@ -215,8 +226,9 @@ export const CAPSTAN = {
       move(p) { FG.move(p); },
       up(p) { FG.up(p); },
       cancel() { A.fing = null; },
+      still: () => A.phase === 'haul',
       // (rule 66: a right-half touch is the act's only on the wedge man or round the drum; anything else on the right lifts the camera)
-      wants(p) { if (A.phase === 'bring') return true; if (A.phase !== 'haul') return false; if (!p) return true; return nearWedge(p) || nearDrum(p); },
+      wants(p) { if (A.phase === 'bring') return true; if (A.phase !== 'haul') return false; if (!p) return true; return nearWedge(p) || nearDrum(p) || callsWedge(p); },
       holds() { return false; },
       end() {
         FG.detach(); V.stop();

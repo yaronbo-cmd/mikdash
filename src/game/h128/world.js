@@ -467,13 +467,13 @@ export function frameWorld(dt, X) {
 // (build 128 visual round V2) the grains were flat flakes (a quarter as thick as wide) that lay edge-on to a level camera, small and a
 // pale brown on gold, half of them inside the leaf's own thickness: nothing was seen. Now: chunky grains, dark red-brown, a few more,
 // started a hand's breadth out of the bolt or hinge toward the camera; they drift down in about a second and lie on the floor or the
-// sill some three seconds, a small red heap
+// sill some three seconds. (27.12: big dark red grains looked like a blood stain: now fine, dusty brown, gone sooner)
 const RU = { mesh: null, p: [], N: 300, i: 0, live: 0, made: 0 };
 /** n grains of rust from (x, y, z) (spread: amot across); floorY: where they come to rest (else the floor under them, else 1.2 below) */
 export function rust(X, x, y, z, n = 10, spread = 0.3, floorY = null, big = 1, out = 0.35) {   // (big: the grains' size for a far camera; out: how far toward the lens they start)
   const T = X.THREE;
   if (!RU.mesh || !RU.mesh.parent) {
-    RU.mesh = new T.InstancedMesh(X.props.geo.box, new T.MeshBasicMaterial({ color: 0x5C2410 }), RU.N); RU.mesh.frustumCulled = false; RU.mesh.count = RU.N; RU.mesh.renderOrder = 2; X.props.root.add(RU.mesh);
+    RU.mesh = new T.InstancedMesh(X.props.geo.box, new T.MeshLambertMaterial({ color: 0xA88C66 }), RU.N); RU.mesh.frustumCulled = false; RU.mesh.count = RU.N; RU.mesh.renderOrder = 2; X.props.root.add(RU.mesh);
     RU.p = [...Array(RU.N)].map(() => ({ life: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, r: 0, s: 0.1, fy: 0 })); RU.m = new T.Matrix4(); RU.q = new T.Quaternion(); RU.e = new T.Euler(); RU.v = new T.Vector3(); RU.sc = new T.Vector3();
     for (let i = 0; i < RU.N; i++) { RU.m.makeScale(0, 0, 0); RU.mesh.setMatrixAt(i, RU.m); }
     RU.mesh.instanceMatrix.needsUpdate = true;
@@ -483,7 +483,7 @@ export function rust(X, x, y, z, n = 10, spread = 0.3, floorY = null, big = 1, o
   for (let k = 0; k < n; k++) {
     const P = RU.p[RU.i = (RU.i + 1) % RU.N], h = ((RU.i * 37 + k * 11) % 17) / 17, h2 = ((RU.i * 53 + k * 7) % 13) / 13;   // (a fixed spread: no randomness)
     const px = x + ox + (h - 0.5) * spread, pz = z + oz + (h2 - 0.5) * spread, f0 = floorY != null ? floorY : floorAt(px, pz), fy = Number.isFinite(f0) && f0 < y ? f0 + 0.03 : y - 1.2;
-    Object.assign(P, { life: 4.2 + 0.8 * h, x: px, y: y + (h2 - 0.5) * 0.15, z: pz, fy, vx: (h2 - 0.5) * 0.5, vy: 0.3 + 0.4 * h, vz: (h - 0.5) * 0.5, r: h * 6, s: (0.11 + 0.09 * h2) * big });
+    Object.assign(P, { life: 2.2 + 0.6 * h, x: px, y: y + (h2 - 0.5) * 0.15, z: pz, fy, vx: (h2 - 0.5) * 0.5, vy: 0.3 + 0.4 * h, vz: (h - 0.5) * 0.5, r: h * 6, s: (0.05 + 0.045 * h2) * Math.min(1.6, big) });
   }
   RU.made += n;
 }

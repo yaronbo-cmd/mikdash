@@ -106,10 +106,12 @@ export const KEVESH_ACT = {
     const TH = thumb({ side: true,   // (review fix 14: slab 2 sways at level 1 too, and the spec straightens it with a small side drag)
       dir() { const a = slabAt(), p = X.scr(a.x, a.y, a.z), q = X.scr(a.x, yOn(a.z - 4) + 0.3, a.z - 4); const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1; return { x: dx / L, y: dy / L }; } });
     const FG = fingers(X, {
-      down(f) { if (A.finished || A.busy || f.x > innerWidth * 0.6) return; TH.down(f); X.hand(null); },
+      down(f) { if (A.finished || A.busy) return; TH.down(f); A.dn = { t: A.t, x: f.x, y: f.y, on: nearLine() }; X.hand(null); },
       move(f) { TH.move(f); },
-      up(f) { TH.up(f); },
+      // (27.12: at the line a short touch is enough — the crew drives the bar under it and it stands; a long hold is the exact way still)
+      up(f) { TH.up(f); const d = A.dn; A.dn = null; if (d && d.on && A.t - d.t < 0.35 && Math.hypot(f.x - d.x, f.y - d.y) < 14) A.autoB = 1.6; },
     });
+    const nearLine = () => !!S.mo && S.mo.pulled && Math.abs(S.mo.s - S.mo.len) < 1.7;
     // ── drawing each frame
     function drawSlab(dt) {
       const P = slabNow(S), Mm = S.mo;
@@ -163,7 +165,8 @@ export const KEVESH_ACT = {
     function onEvents(es) {
       for (const e of es) {
         ev(e.k + (e.slab ? ':' + e.slab : ''));
-        if (e.k === 'slip') { V.groan(); }
+        if (e.k === 'beam') { V.thud(); X.shake(0.12, 0.2); }
+        else if (e.k === 'slip') { V.groan(); }
         else if (e.k === 'cracked') { V.crack(); X.dust(-38, F + 0.5, R.foot + 1, 16, 4); hurt(X, Mo, 'kevesh.cracked', V3(X, -38, F + 1, R.foot), { slab: e.slab, lv }); X.line('לוח נסדק. הצוות מביא אחר מהערימה', 2200); }
         else if (e.k === 'again') { if (e.free) X.line('הניסוי החינם: הלוח לא נסדק. עוד פעם', 2000); }
         else if (e.k === 'seated') seated(e);
@@ -202,7 +205,8 @@ export const KEVESH_ACT = {
       await finish(X, A, res, WORDS.kevesh, V3(X, -38, 22, 26), { eye: S10.cam.w3[0].slice(), aim: S10.cam.w3[1].slice(), secs: 1.6, kohen: false, own: () => (gang.list || []).map((w) => w.a), after: () => { try { Mo.filmOver(); } catch (er) { /* */ } try { gang.clear(); } catch (er) { /* */ } } });
     }
     function hint() {
-      if (resumed || !S.free || A.hintOn) return; A.hintOn = 1;
+      if (resumed || !S.free || A.hintOn) return; A.hintOn = 1; hintUp(); }
+    function hintUp() {
       const a = slabAt(), p = X.scr(a.x, a.y, a.z), q = X.scr(a.x, yOn(a.z - 6), a.z - 6);
       X.hand({ x: a.x, y: a.y, z: a.z }, Math.max(-90, Math.min(90, q.x - p.x)), Math.max(-90, Math.min(90, q.y - p.y)));
     }
@@ -219,7 +223,9 @@ export const KEVESH_ACT = {
         A.t += dt;
         try {
           V.frame(); Bt.step(dt); gang.update(dt, Bt);
-          if (!A.busy && !A.finished) { const inp = TH.read(dt); onEvents(step(S, inp, dt)); }
+          if (!A.busy && !A.finished) { const inp = TH.read(dt); if (A.autoB > 0) { A.autoB = S.mo && Math.abs(S.mo.v) < 1e-3 && S.mo.still > KM.STILL + 0.05 ? 0 : A.autoB - dt; if (!inp.pull) inp.brake = A.autoB > 0; }
+            if (nearLine() && !inp.pull && !inp.brake && A.t > (A.lnT || 0)) { A.lnT = A.t + 7; X.line('הלוח על הקו: געו בו, והצוות יתקע קורה', 3200); const a = slabAt(); X.hand({ x: a.x, y: a.y, z: a.z }, 0, 14); }
+            onEvents(step(S, inp, dt)); }
           drawSlab(dt); crewStep(dt); rollStep(dt);
           if (A.flash > 0) { A.flash -= dt; }
           if (A.t % 1 < dt) keep();
@@ -227,7 +233,9 @@ export const KEVESH_ACT = {
       },
       down(p) { FG.down(p); }, move(p) { FG.move(p); }, up(p) { FG.up(p); },
       cancel() { TH.up(null); keep(); },
-      wants(p) { if (!p) return true; return p.x < innerWidth * 0.6; },
+      wants() { return true; },
+      still: () => !A.finished,
+      idle() { if (A.busy || A.finished || !S.mo || nearLine()) return; A.hintOn = 0; hintUp(); },
       holds() { return TH.on; },
       lensFov: KA.FOV,
       end() { A.ended = true; M7.stop(); FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('ramp', false); },

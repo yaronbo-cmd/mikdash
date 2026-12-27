@@ -351,6 +351,8 @@ export const FILL_ACT = {
       // (rule 66: on the right half a touch is the act's only where it lands on a sled that may be taken; else the camera's)
       wants(p) { if (!p) return true; return !!pick(p); },
       holds() { return A.fl != null; },
+      still: () => !A.done,
+      idle() { hintNext(true); },
       end() {
         FG.detach(); M7.stop(); V.stop(); X.hand(null); lens(fov0);
         if (!A.done) { gang.clear(); ox.clear(); }

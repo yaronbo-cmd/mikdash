@@ -429,6 +429,7 @@ export const FRAME_ACT = {
       cancel() { if (S.drag) { release(S); keep(); } A.fl = null; DG.carry = null; diagRest(); V.scrape(0); V.creak(0); },
       // (rule 66: on the right half a touch is the act's only where it lands on the frame, a peg or the diagonal; else the camera's)
       wants(p) { if (!p) return true; return !!pick(p); },
+      still: () => !A.busy && !A.done,
       holds() { return A.fl != null; },
       end() {
         FG.detach(); V.stop(); X.hand(null); lens(fov0);

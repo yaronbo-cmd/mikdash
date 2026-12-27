@@ -25,19 +25,22 @@ import { OR } from '../olam/tnu-or.js';
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, R = S10.ramp, U = S10.upper, F = S10.floor, B9 = S10.block9;
-export const NA = Object.freeze({ FOV: 50, CLOSE_FOV: 7, SLOW: 3, LIFT: 0.3 });
+export const NA = Object.freeze({ FOV: 50, CLOSE_FOV: 26, MAG: 4, SLOW: 3, LIFT: 0.3 });
 /** each level's way in the world: the stone's leading edge at s (0 … len), its height there, its size and the face's close-up view */
 // (review fix 16, rule 65: the ways read the address book — BOOK.s10.nima's lanes, the faces they stop at; the lengths are the model's)
 const NB = S10.nima, LEN = { 1: WAYS[1].len, 2: WAYS[2].len, 3: WAYS[3].len };
 const FACE = { 1: U[3], 2: NB.b.to[1] - 0.5, 3: NB.c.to[1] - 0.5 };   // (the upper block's south face; the sovev's; the spur's)
 const X1 = NB.a.from[0], X2 = NB.b.from[0], X3 = NB.c.turn[0], X30 = NB.c.from[0], Z3 = NB.c.from[1], T3 = WAYS[3].turn;
+/** (27.12: the close look stood a hand above the stone, so the whole screen was grey stone; now from the end of the gap, along it: the
+ *  stone on one side, the altar on the other, the gap dark between them) */
+const sideOn = (x, y, z) => [[x + 7, y + 5, z + 2.2], [x - 0.6, y - 0.15, z + 0.12]];
 const WAY = {
   1: { at: (s) => ({ x: X1, z: FACE[1] + LEN[1] - s, y: S10.rampY(FACE[1] + LEN[1] - s) }), size: [16, 2], dir: [0, -1], face: FACE[1],
-    cam: [[X1 + 18, 31, 24], [X1, 24, 12]], close: [[X1 + 7, FACE[1] + 16.9, FACE[1] + 2.4], [X1 + 7, FACE[1] + 14.45, FACE[1]]], top: true },
+    cam: [[X1 + 18, 31, 24], [X1, 24, 12]], close: sideOn(X1 + 8, S10.rampY(FACE[1]), FACE[1]), top: true },
   2: { at: (s) => ({ x: X2, z: FACE[2] + LEN[2] - s, y: S10.ksY(FACE[2] + LEN[2] - s) }), size: [2, 1.2], dir: [0, -1], face: FACE[2],
-    cam: [[X2 + 15, 24, 26], [X2 - 1, 20, 14]], close: [[X2, FACE[2] + 12.4, FACE[2] + 2.4], [X2, FACE[2] + 10.45, FACE[2]]] },
+    cam: [[X2 + 15, 24, 26], [X2 - 1, 20, 14]], close: sideOn(X2 + 1, S10.ksY(FACE[2]), FACE[2]) },
   3: { at: (s) => (s < T3 ? { x: X30 - s, z: Z3, y: F + 1 } : { x: X3, z: Z3 - (s - T3), y: F + 1 }), size: [1, 1], dir: [-1, 0], face: FACE[3],
-    cam: [[X3 + 16.5, 24, 26], [X3 + 2.5, 17, 14]], close: [[X3, FACE[3] + 6.4, FACE[3] + 2.4], [X3, FACE[3] + 4.45, FACE[3]]] },
+    cam: [[X3 + 16.5, 24, 26], [X3 + 2.5, 17, 14]], close: sideOn(X3 + 0.5, F + 1, FACE[3]) },
 };
 void B9;
 
@@ -101,11 +104,13 @@ export const NIMA_ACT = {
     const TH = thumb({ dir() { const a = pos(), d = dirAt(), p = X.scr(a.x, a.y, a.z), q = X.scr(a.x + d[0] * 2, a.y + (lv === 1 ? 2 * 9 / 32 : 0), a.z + d[1] * 2); const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1; return { x: dx / L, y: dy / L }; } });
     const dirAt = () => (lv === 3 && S.mo.s >= 6 ? [0, -1] : W.dir);
     const FG = fingers(X, {
-      down(f) { if (A.finished || A.busy || f.x > innerWidth * 0.6) return; TH.down(f); X.hand(null); },
+      down(f) { if (A.finished || A.busy) return; TH.down(f); X.hand(null); },
       move(f) { TH.move(f); }, up(f) { TH.up(f); },
     });
     function draw(dt) {
       const a = pos(), d = dirAt(), Mm = S.mo;
+      // (in the close look the gap is drawn MAG times its size: a hair cannot be seen on a phone)
+      A.mag = (A.mag || 0) + ((A.close ? 1 : 0) - (A.mag || 0)) * (1 - Math.exp(-dt * 6)); const more = Math.max(0, Math.min(0.35, gapOf(S))) * (NA.MAG - 1) * A.mag; a.x -= d[0] * more; a.z -= d[1] * more;
       if (OR && PB && lv === 1 && men[0] && men[0].a && !S.seated) { const q = men[0], z = a.z + 3.6; q.a.z = z; q.a.fixedY = z >= R.head && z <= R.foot ? S10.rampY(z) : q.a.fixedY; q.fz = a.z; }   // ── tzevet-10 ── (he pushes the stone and goes up behind it; he stood with a log over his head)
       // the stone: its leading edge at a, its body behind it (level 1 a wedge on the slope; else a block)
       // ── tzevet-10 ── (K1-85: it ploughed through the finished slabs, its rollers inside it) on its rollers ON the slope; by the face it comes down over the edge to its bed, and once seated it settles
@@ -114,7 +119,7 @@ export const NIMA_ACT = {
       else { stone.position.set(a.x - d[0] * 0 , a.y + LF, a.z); stone.rotation.y = d[0] ? Math.PI / 2 * (d[0] < 0 ? 1 : -1) : 0; }
       rollers.forEach((c, k) => { c.visible = !S.seated; const o = 0.4 + k * (lv === 1 ? 0.6 : 0.35); const x = a.x - d[0] * o, z = a.z - d[1] * o; c.position.set(x, OR ? (lv === 3 ? F + 0.2 : (lv === 1 ? S10.rampY(z) : S10.ksY(z)) + LF - thick - 0.14) : (lv === 1 ? S10.rampY(z) : a.y) + 0.12, z); if (OR && lv === 3) c.scale.set(1.43, 1, 1.43); c.rotation.set(0, 0, 0); if (d[1]) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; });
       bar.visible = !S.seated && Mm.brake > 0.05; if (bar.visible) { const x = a.x - d[0] * (W.size[1] + 0.5), z = a.z - d[1] * (W.size[1] + 0.5); bar.position.set(x, a.y + 0.2, z); bar.rotation.set(d[1] ? -0.9 * Mm.brake : 0, d[0] ? Math.PI / 2 : 0, d[0] ? 0.9 * Mm.brake : 0); }
-      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + LF - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
+      { const g0 = gapOf(S) + more; slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + LF - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
       // the true gap's thin shadow line (seen once the picture leaves the close-up)
       const g = gapOf(S); shadow.visible = !!S.seated && g > 0;
       if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, KELIM ? 0.008 : 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
@@ -207,7 +212,8 @@ export const NIMA_ACT = {
       },
       down(p) { FG.down(p); }, move(p) { FG.move(p); }, up(p) { FG.up(p); },
       cancel() { TH.up(null); keep(); },
-      wants(p) { if (!p) return true; return p.x < innerWidth * 0.6; },
+      wants() { return true; },
+      still: () => !A.finished,
       holds() { return TH.on; },
       lensFov: NA.FOV,
       end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); if (lv === 1) own('head', false); },

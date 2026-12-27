@@ -115,6 +115,14 @@ export function stoneStep(st, finger, dt, others = []) {
     next.a = Math.atan2(e * vz / l, e * vx / l); next.x = Q[0] + e * Math.cos(next.a) * st.L / 2; next.z = Q[1] + e * Math.sin(next.a) * st.L / 2;
   }
   if (blockedPose(next, others)) {
+    // (a stone set close to its neighbours comes straight out: an end that cannot swing takes the whole stone along; a stone held by its
+    //  middle slides along what stops it. Only a push with no free way left is a bump)
+    const mx = (dx / d) * step, mz = (dz / d) * step, slides = finger.grip === 'mid' ? [[0, mz], [mx, 0]] : [[mx, mz], [0, mz], [mx, 0]];
+    for (const [ax, az] of slides) {
+      if (Math.hypot(ax, az) < step * 0.35) continue;
+      const w = { ...st, x: st.x + ax, z: st.z + az };
+      if (!blockedPose(w, others)) { st.x = w.x; st.z = w.z; return ev; }
+    }
     if (st.s > C.CRACK && !st.crack) { st.crack = 1; ev.push('crack'); } else ev.push('bump');
     st.s = 0; return ev;
   }
@@ -434,12 +442,14 @@ export const golahPts = (s) => grade(s.dmg, !s.knocks && !s.clashes);
 /* ═════════════════ station 3: the arches ═════════════════ */
 /** per work: the thrust T0 (units of the small arch's), the weight stones each shoulder needs (M; the rock leg none), the crew's pace
  *  (s per stone), the wedge pairs and their biases (+: toward the left leg), which side is rock (vaultS: the right, the south leg) */
+// (creep, 27.12: 0.35 asked a thumb for over 300 px of push, past its reach of 2: the arch always fell on a phone. Now a steady hold
+//  eases with the thrust in the first two arches; the great vault still asks to be pushed again)
 export const VAULT_LV = Object.freeze({
-  vaultN: Object.freeze({ T0: 1, M: Object.freeze({ L: 5, R: 5 }), pace: 3, pairs: 1, bias: Object.freeze([0]), rock: null }),
-  vaultS: Object.freeze({ T0: 1, M: Object.freeze({ L: 8, R: 0 }), pace: 3, pairs: 2, bias: Object.freeze([0.2, 0.15]), rock: 'R' }),
-  vaultM: Object.freeze({ T0: 3, M: Object.freeze({ L: 9, R: 9 }), pace: 1.5, pairs: 4, bias: Object.freeze([0.1, -0.15, 0.2, -0.05]), rock: null }),
+  vaultN: Object.freeze({ T0: 1, M: Object.freeze({ L: 5, R: 5 }), creep: 0.05, pace: 3, pairs: 1, bias: Object.freeze([0]), rock: null }),
+  vaultS: Object.freeze({ T0: 1, M: Object.freeze({ L: 8, R: 0 }), creep: 0.06, pace: 3, pairs: 2, bias: Object.freeze([0.2, 0.15]), rock: 'R' }),
+  vaultM: Object.freeze({ T0: 3, M: Object.freeze({ L: 9, R: 9 }), creep: 0.03, pace: 1.5, pairs: 4, bias: Object.freeze([0.1, -0.15, 0.2, -0.05]), rock: null }),
 });
-export const LEG = Object.freeze({ PMAX: 1.4, RUN: 0.15, LIFT: 0.25, HOLD: 0.6, CREEP: 0.35, RATE: 0.5, LIMIT: 0.3, REL: 0.2, SLOW: 0.5 });
+export const LEG = Object.freeze({ GRACE: 2, PMAX: 1.4, RUN: 0.15, LIFT: 0.25, HOLD: 0.6, RATE: 0.5, LIMIT: 0.3, REL: 0.2, SLOW: 0.5 });
 /** part A's state: per leg its weight stones m, its displacement x (+ outward), the grip's creep g, the net push, the timers */
 export function legFresh(id = 'vaultN') {
   const L = VAULT_LV[id], leg = (side) => ({ side, rock: L.rock === side, m: 0, x: 0, g: 0, p: 0, net: 0, over: 0, under: 0, ran: 0, lifted: 0, rel0: -1, on: 0 });
@@ -459,7 +469,7 @@ export function legStep(S, press, dt, opt = {}) {
   // (build 129: the centering holds the arch until his thumbs are on: the crew's first stone and the legs' thrust wait for every leg that
   //  needs a hand to be held at once — with a mouse the left one, the crew's prop has the right)
   if (!S.go) { if (['L', 'R'].every((k) => S[k].rock || (opt.mouse && k === 'R') || (press && press[k] != null))) S.go = 1; else return S; }
-  S.t += dt;
+  S.t += dt; S.gt = (S.gt || 0) + dt;   // (GRACE s from the moment his thumbs are on: the crew still shoulders the legs, he finds the press)
   // the crew lays a weight stone every pace seconds, the sides in turn (only where the leg needs it)
   const need = ['L', 'R'].filter((k) => !S[k].rock && V.M[k] > 0), want = Math.min(Math.floor(S.t / V.pace), need.reduce((a, k) => a + V.M[k], 0));
   while (S.laid < want) { const k = need.length === 1 ? need[0] : need[S.laid % 2]; if (S[k].m < V.M[k]) S[k].m++; else S[need.find((q) => q !== k)].m++; S.laid++; S.ev.push({ e: 'weight', side: k }); }
@@ -471,13 +481,19 @@ export function legStep(S, press, dt, opt = {}) {
     if (g.rock) { g.p = 0; g.net = 0; continue; }
     if (reach == null) { g.on = 0; g.g = 0; g.p = 0; } else {
       if (!g.on) { g.on = 1; g.g = 0; }
-      g.g += C.CREEP * thrustOf(S, k) * dt;                        // (the leg pushes the grip back under the finger: in the great vault three times as hard)
+      g.g += V.creep * thrustOf(S, k) * dt;                        // (the leg pushes the grip back under the finger: in the great vault three times as hard)
       g.p = clamp(reach - g.g, 0, C.PMAX);
     }
     g.net = T - g.p;
-    if (g.net > C.RUN) { g.over += dt; if (g.over > C.HOLD) { if (!g.ran) { g.ran = 1; S.runs++; S.ev.push({ e: 'run', side: k }); } g.x += (g.net - C.RUN) * C.RATE * dt; } } else { g.over = 0; g.ran = 0; }
+    if (g.net > C.RUN && S.gt > C.GRACE) { g.over += dt; if (g.over > C.HOLD) { if (!g.ran) { g.ran = 1; S.runs++; S.ev.push({ e: 'run', side: k }); } g.x += (g.net - C.RUN) * C.RATE * dt; } } else { g.over = 0; g.ran = 0; }
     if (g.net < -C.LIFT) { g.under += dt; if (g.under > C.HOLD) { if (!g.lifted) { g.lifted = 1; S.lifts++; S.ev.push({ e: 'lift', side: k }); } g.x -= (-g.net - C.LIFT) * C.RATE * dt; } } else { g.under = 0; g.lifted = 0; }
-    if (Math.abs(g.x) > C.LIMIT && !S.flags['vault.crack']) { S.dmg += lossPts('vault.crack', S.id); S.flags['vault.crack'] = [k]; S.ev.push({ e: 'loss', f: 'vault.crack', side: k }); }
+    if (Math.abs(g.x) > C.LIMIT) {
+      if (!S.flags['vault.crack']) { S.dmg += lossPts('vault.crack', S.id); S.flags['vault.crack'] = [k]; S.ev.push({ e: 'loss', f: 'vault.crack', side: k }); }
+      // (the arch never comes down: the crew catches the legs and sets them back on their cords; the thrust waits for his thumbs again)
+      S.ev.push({ e: 'reset', side: k }); S.go = 0; S.gt = 0;
+      for (const q of ['L', 'R']) Object.assign(S[q], { x: 0, g: 0, p: 0, net: 0, over: 0, under: 0, ran: 0, lifted: 0, on: 0, rel0: -1 });
+      return S;
+    }
     if (T > C.REL + 1e-9) both = false;
   }
   // the release: both legs light enough (T ≤ REL·T0); a press that wanes from its hold to nothing over SLOW s or more on every leg, no

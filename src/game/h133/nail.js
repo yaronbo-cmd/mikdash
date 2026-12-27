@@ -89,29 +89,32 @@ export const NAIL_ACT = {
       for (const u of E.mud) box(X, Mt.y10mud, Ex(u) - 0.06, y - 0.05, z - 0.06, Ex(u) + 0.06, y + 0.006, z + 0.006, marks).name = 'mud';
       for (const mo of E.moss) if (mo.wipes < NK.WIPES) { const k = 1 - mo.wipes / NK.WIPES; const mm = box(X, Mt.y10moss, Ex(mo.a), y - 0.09, z - 0.09, Ex(mo.b), y + 0.01, z + 0.01, marks); mm.scale.y *= 0.4 + 0.6 * k; mm.name = 'moss'; }
       if (E.marked != null) box(X, Mt.y10charcoal, Ex(E.marked) - 0.03, y + 0.004, z - 0.03, Ex(E.marked) + 0.03, y + 0.02, z + 0.004, marks).name = 'mark';
-      litBar.visible = !!E.ck && E.marked == null; litBar.material.opacity = 0.35;
+      litBar.visible = !!E.ck && E.marked == null; litBar.material.opacity = 0.35; covDraw();
     }
+    // (27.12: what the nail has passed stays lit, piece by piece: the testers could not see which part was missing)
+    const COV = []; for (let i = 0; i < NK.BINS; i++) { const c = box(X, Mt.y10glow, Ex(i / NK.BINS), NA1.H - 0.008, NA1.D / 2 - 0.02, Ex((i + 1) / NK.BINS), NA1.H + 0.01, NA1.D / 2 + 0.01, stone); c.visible = false; COV.push(c); }
+    function covDraw() { const s = cur(S), c = s && s.cov[s.e], on = !!c && !s.sorted; COV.forEach((q, i) => { q.visible = on && (!!c[i] || !!s.ck[s.e]); }); }
     // ── the kohen kneels at the station; two men raise stones, two bear the cradle
     const Bt = createBeat(X), gang = createGang(X);
     function castMen() {
       gang.clear(); const k = P(st[0], 0, st[1]);
       if (HERO_K < 1 && X.hands) {   // ── bamai-2 ── (the checker is the player's own kohen, over the stone, his two hands on its sides; he was never seen here)
-        const R = new T.Vector3(), L = new T.Vector3(), feet = { x: 0, z: 0, yaw: Math.atan2(dx, dz) }, q = { R, L, feet, axis: { x: 0, y: 1, z: 0 } }; feet.x = base[0] - dx * 1.05; feet.z = base[2] - dz * 1.05; let up = null;
+        const R = new T.Vector3(), L = new T.Vector3(), feet = { x: 0, z: 0, yaw: Math.atan2(dx, dz) }, q = { R, L, feet, axis: { x: 0, y: 1, z: 0 } }; /* (27.12: he stood before the very edge that is checked and hid it: now at the stone's end) */ feet.x = base[0] - rt[0] * 1.5; feet.z = base[2] - rt[1] * 1.5; feet.yaw = Math.atan2(rt[0], rt[1]); let up = null;
         try { X.kohen(true); X.stages.hero.place({ x: feet.x, z: feet.z, face: [base[0], base[2]] }); } catch (e) { /* */ }
         X.hands(() => {
           if (up == null) { try { X.stages.hero.lift(0); up = Math.max(0, k[1] - X.stages.hero.position.y); X.stages.hero.lift(up); } catch (e) { up = 0; } }
-          if (A.fly || !stone.visible) return null; stone.updateWorldMatrix(true, false); stone.localToWorld(R.set(NA1.W / 2 + 0.03, 0.45, 0.12)); stone.localToWorld(L.set(-NA1.W / 2 - 0.03, 0.45, 0.12)); if ((R.x - L.x) * -dz + (R.z - L.z) * dx < 0) { const t = R.clone(); R.copy(L); L.copy(t); } return q;
+          if (A.fly || !stone.visible) return null; stone.updateWorldMatrix(true, false); for (const [h, k] of [[R, -0.26], [L, 0.2]]) h.set(base[0] - rt[0] * 0.62 + dx * k, base[1] + NA1.H + 0.04, base[2] - rt[1] * 0.62 + dz * k); return q;
         });
       } else { const w = gang.add(k[0], k[2], { role: 'kneel', variant: 'kohen', fx: base[0], fz: base[2] }); if (w && w.a) w.a.fixedY = k[1]; }
       // (beside the row, left of the stone, raising the next on ropes: out of the narrow lens's line)
       for (const [o, f] of [[4.6, 1], [5.8, 1]]) { const q = P(sL[0] - rt[0] * o + dx * 0.6, 0, sL[1] - rt[1] * o + dz * 0.6); const h = gang.add(q[0], q[2], { role: 'pull', item: 'rope', crew: 2, fx: P(hole[0], 0, hole[1])[0], fz: P(hole[0], 0, hole[1])[2] }); if (h && h.a) h.a.fixedY = q[1]; void f; }
     }
     // ── the camera: low over his shoulder, the stone a third of the screen
-    const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 28 : NA1.FOV;   // ── bamai-2 ──
+    const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 19 : NA1.FOV;   // ── bamai-2 ──
     // (the camera's floor is 7 over the valley everywhere off the Mount — the director's camFloor: so the eye stands high over his shoulder and the
     //  lens is narrow, the stone a third of the screen as the spec's low shot would give it)
-    const eye = () => { if (HERO_K < 1) { const q = P(st[0] - dx * 3.8 + rt[0] * 2.1, 0, st[1] - dz * 3.8 + rt[1] * 2.1); return [q[0], base[1] + 8.8, q[2]]; } const k = P(st[0] - dx * 2.6 + rt[0] * 0.8, 0, st[1] - dz * 2.6 + rt[1] * 0.8); return [k[0], base[1] + 10.5, k[2]]; };
-    const aim = () => HERO_K < 1 ? [base[0] - dx * 0.9, base[1] + 0.5, base[2] - dz * 0.9] : [base[0] - dx * 0.5, base[1] - 0.2, base[2] - dz * 0.5];   // (the stone in the frame's middle, not its lower third)
+    const eye = () => { if (HERO_K < 1) { const q = P(st[0] - dx * 3.4 + rt[0] * 0.5, 0, st[1] - dz * 3.4 + rt[1] * 0.5); return [q[0], base[1] + 8.8, q[2]]; } const k = P(st[0] - dx * 2.6 + rt[0] * 0.8, 0, st[1] - dz * 2.6 + rt[1] * 0.8); return [k[0], base[1] + 10.5, k[2]]; };
+    const aim = () => HERO_K < 1 ? [base[0] + dx * 0.45, base[1] + 0.5, base[2] + dz * 0.45]   /* (27.12: the stone was half under the goal's bar) */ : [base[0] - dx * 0.5, base[1] - 0.2, base[2] - dz * 0.5];   // (the stone in the frame's middle, not its lower third)
     const home = (d = 0) => { lens(X, FOV9); X.shot(eye(), aim(), d); };
     // the edge on the screen: its two ends (world), u of a screen point
     const wEdge = (u) => { const v = new T.Vector3(Ex(u), NA1.H, NA1.D / 2); stone.localToWorld(v); return v; };
@@ -124,7 +127,8 @@ export const NAIL_ACT = {
       down(f) {
         if (A.finished || A.busy || A.fly || A.spin) return;
         const right = f.x > innerWidth * 0.6;
-        if (right) { if (onStone(f.x, f.y)) A.r = { id: f.id, x0: f.x, y0: f.y }; return; }
+        const e0 = uOf(f.x, f.y), onEdge = e0.d < NA1.NEAR && e0.raw > -0.08 && e0.raw < 1.08;   // (27.12: the edge is the edge on the screen's right half too)
+        if (right && !onEdge) { if (onStone(f.x, f.y)) A.r = { id: f.id, x0: f.x, y0: f.y }; return; }
         const q = uOf(f.x, f.y);
         A.f = { id: f.id, x0: f.x, y0: f.y, x: f.x, y: f.y, t: A.t, u: q.u, edge: q.d < NA1.NEAR && q.raw > -0.08 && q.raw < 1.08, last: A.t, sx: f.x, sy: f.y };
         A.stopped = false; A.stillT = 0; X.hand(null); ev('down:' + (A.f.edge ? 'edge' : 'stone'));
@@ -135,8 +139,9 @@ export const NAIL_ACT = {
         const q = uOf(f.x, f.y), v = (Math.hypot(f.x - F0.x, f.y - F0.y) / dt) * kpx();
         if (Math.hypot(f.x - F0.sx, f.y - F0.sy) > NA1.STILLPX) { F0.sx = f.x; F0.sy = f.y; A.stillT = 0; A.stopped = false; }
         if (F0.edge && q.d < NA1.NEAR * 1.6 && Math.abs(f.y - F0.y0) < 60 * (innerHeight / 420)) {
-          const r = glide(S, F0.u, q.u, v, dt);
-          A.glint = { u: q.u, k: r.glint, t: 0.18 };
+          const r = glide(S, F0.u, q.u, lv === 1 && v > 70 && v < NK.SPEED.smear ? 300 : v, dt);   // (the first level forgives the pace)
+          A.glint = { u: q.u, k: r.glint, t: 0.18 }; covDraw();
+          if (r.glint !== 'on' && !edgeOf(S).ck && Math.abs(q.u - F0.u) > 0.004) { A.offT = (A.offT || 0) + dt; if (A.offT > 0.5 && A.t > (A.sayT || 0)) { A.offT = 0; A.sayT = A.t + 4; X.line(r.glint === 'smear' ? 'לאט יותר, שהציפורן תרגיש' : 'קצת יותר מהר לאורך השפה', 1800); } } else A.offT = 0;
           for (const e of r.events) onGlide(e);
           F0.u = q.u;
         }
@@ -247,6 +252,14 @@ export const NAIL_ACT = {
       // (the right thumb on the stone turns it; elsewhere it is the director's look)
       wants(p) { if (!p) return true; if (p.x < innerWidth * 0.6) return true; return onStone(p.x, p.y); },
       holds() { return !!A.f || !!A.r; },
+      still: () => !A.finished,
+      idle() {
+        if (A.finished || A.busy || A.fly || A.spin) return;
+        if (canSort(S)) { const s = cur(S), bad = s.marked.some((v) => v != null); X.line(bad ? 'נמצא פגם: גררו את האבן למטה, לערימה' : 'האבן שלמה: גררו אותה למעלה, לסל', 4200); X.hand({ x: base[0], y: base[1] + 0.8, z: base[2] }, 0, bad ? 70 : -70); return; }
+        const s = cur(S); if (!s) return; if (s.ck[s.e]) { while (s.ck[s.e]) rotate(S); spin(); return; }
+        const i0 = Math.max(0, s.cov[s.e].findIndex((v) => !v)), u0 = Math.max(0.02, i0 / NK.BINS - 0.06), a = wEdge(u0), p = sEdge(u0), q = sEdge(Math.min(1, u0 + 0.5));
+        X.line('העבירו אצבע לאורך השפה, עד שכולה מאירה', 4200); X.hand({ x: a.x, y: a.y, z: a.z }, Math.round(q.x - p.x), Math.round(q.y - p.y));
+      },
       lensFov: FOV9,
       end() { A.ended = true; if (HERO_K < 1) try { X.hands(null); X.stages.hero.lift(0); } catch (e) { /* */ } FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); backFromPit(X); },
       at() { return V3(X, base[0], base[1] + 0.8, base[2]); },

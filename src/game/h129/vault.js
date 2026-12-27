@@ -315,6 +315,10 @@ export const VAULT = {
         if (e.e === 'run') { V.groan(); X.line('הרגל בורחת מן החוט והאבק נושר: לחצו פנימה', 2600); }
         if (e.e === 'lift') { V.groan(); X.line('לחצתם חזק מדי: הכתר עולה ואור נכנס בתפר · הרפו מעט', 2600); }
         if (e.e === 'loss') damage('vault.crack', 0, e.side);
+        if (e.e === 'reset') {
+          for (const q of ['L', 'R']) press[q] = null; A.fing = {}; V.knock(1.3);
+          setTimeout(() => { if (A.phase === 'legs' && !Object.keys(A.fing).length) { X.line('הצוות החזיר את הרגליים למקומן · שוב: לחצו על שתי התמוכות פנימה עד החוט, והחזיקו', 5200); const h = headAt(legs()[0]); X.hand({ x: h[0], y: h[1], z: h[2] }, (legs()[0] === 'L' ? 1 : -1) * gripR(), 0); } }, 900);
+        }
         if (e.e === 'holds') { X.quick(crownAt(), QUICK.holds, arch); V.thud(); }
       }
       drawA(dt);
@@ -518,6 +522,7 @@ export const VAULT = {
         return false;
       },
       holds() { return Object.keys(A.fing).length > 0; },
+      still: () => A.phase === 'legs' || A.phase === 'wedges',
       end() {
         lift(0); FG.detach(); V.stop(); X.hand(null); if (SH7.lookFn) SH7.lookFn = null;
         if (!A.film) teardown();   // (closing round: with a film, what stands in its picture goes when the film ends — res.film.after)

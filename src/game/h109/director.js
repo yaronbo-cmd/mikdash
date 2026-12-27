@@ -178,9 +178,20 @@ export function createH109Director(o) {
   const lookOff = () => LOOK.drag || LOOK.away || LOOK.back > 0 || !!LOOK.pinch;
   const lookAway = () => lookOff() && zone5(LOOK.u, LOOK.yaw) !== 'play';   // ── h120 ── (zone5) ── /h120 ──
   const lookSet = () => { LOOK.away = LOOK.u > 0.02 || Math.abs(LOOK.yaw) > 0.03; if (!LOOK.away && !LOOK.drag && !LOOK.pinch) { LOOK.yaw = 0; LOOK.u = 0; } };
+  /** an act that needs the whole screen for a while says so (act.still() true): a finger that misses its grip then neither turns the view
+   *  nor pinches it out (27.12: in five works of six the testers' missed drags threw the camera over the Mount and the work stopped) */
+  const stillNow = () => !!(act && typeof act.still === 'function' && call(act.still));
+  /** no finger on the screen for a while: the act shows him again what is next (act.idle(); 27.12: the hand came once, at the first
+   *  move of a work, and the testers stood before the second) */
+  const IDLE = { t: 0, S: 6 };
+  function idleStep(dt) {
+    if (typeof act.idle !== 'function') return;
+    IDLE.t = (typeof act.holds === 'function' && call(act.holds)) || LOOK.id != null ? 0 : IDLE.t + dt;
+    if (IDLE.t >= IDLE.S) { IDLE.t = 0; call(act.idle); }
+  }
   function lookCandidate(e) {
     if (e.pointerType === 'mouse') return e.button === 2 ? (act && typeof act.mouseRight === 'function' && call(act.mouseRight, { x: e.clientX, y: e.clientY }) ? 'act2' : 'look') : null;   // ── h130 ── (act2: an act that takes the right button where it says so — the ladder's right hand) ── /h130 ──
-    if (e.clientX < innerWidth * 0.5 || !act || typeof act.wants !== 'function') return null;
+    if (e.clientX < innerWidth * 0.5 || !act || typeof act.wants !== 'function' || stillNow()) return null;
     return call(act.wants, { x: e.clientX, y: e.clientY }) ? null : 'pend';
   }
   function lookStart(id, x, y) { LOOK.id = id; LOOK.drag = true; LOOK.pend = null; LOOK.away = false; LOOK.back = 0; LOOK.x0 = x; LOOK.y0 = y; LOOK.yaw0 = LOOK.yaw; LOOK.u0 = LOOK.u; log('look'); emit('h109look', { on: true }); }
@@ -432,7 +443,7 @@ export function createH109Director(o) {
         // past the farthest: the overview ── /h117 ──
         if (OV.pins.size === 2 && !OV.on) {
           const [a, b] = [...OV.pins.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-          if (!LOOK.pinch && !(typeof act.holds === 'function' && call(act.holds)) /* ── h120 ── (fingers on the work's own grips are never a pinch) ── /h120 ── */ && ((d < OV.pd0 * 0.88 && bothClose()) || (d > OV.pd0 * 1.14 && bothApart()))) {
+          if (!LOOK.pinch && !stillNow() && !(typeof act.holds === 'function' && call(act.holds)) /* ── h120 ── (fingers on the work's own grips are never a pinch) ── /h120 ── */ && ((d < OV.pd0 * 0.88 && bothClose()) || (d > OV.pd0 * 1.14 && bothApart()))) {
             if (ptr.down) { ptr.down = false; if (typeof act.cancel === 'function') call(act.cancel); else call(act.up, ptr); }
             LOOK.id = null; LOOK.pend = null; LOOK.drag = false; LOOK.back = 0;
             LOOK.pinch = { u0: LOOK.u, d0: d }; log('pinch');
@@ -1214,7 +1225,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (PK.sync && (phase === 'walk' || phase === 'act')) { syncT -= dt; if (syncT <= 0) { syncT = 1.5; try { PK.sync(M, S0, false, X); } catch (e) { /* */ } } }   // ── h111 ── (the world checked against the plan) ── /h111 ──
     resFor(phase === 'act' && !!act);   // ── h117 ── ("נראה לא איכותי": full sharpness while a minigame runs) ── /h117 ──
     if (phase === 'act' && act && FG && CAM.u >= 1) { try { const at = act.at ? act.at() : null; FG.step(dt, at, LOOK.u.toFixed(2)); } catch (e) { /* */ } }   // ── h128 ── (the gate, once the act's camera has settled; again when the look changes) ── /h128 ──
-    if (phase === 'act' && act && !OV.on && !lookAway()) { act.t += dt; if ((act.t | 0) !== ((act.t - dt) | 0)) try { props().marker(null); } catch (e) { /* */ }   /* (tzevet-10: the station's flag stood in the lens after the wide look) */ call(act.update, dt); try { if (S0.shadowSoon) S0.shadowSoon(); } catch (e) { /* */ } }   // ── h114 ── (the shadows follow what the act moves; the act waits while he looks from above) ── /h114 ──
+    if (phase === 'act' && act && !OV.on && !lookAway()) { act.t += dt; idleStep(dt); if ((act.t | 0) !== ((act.t - dt) | 0)) try { props().marker(null); } catch (e) { /* */ }   /* (tzevet-10: the station's flag stood in the lens after the wide look) */ call(act.update, dt); try { if (S0.shadowSoon) S0.shadowSoon(); } catch (e) { /* */ } }   // ── h114 ── (the shadows follow what the act moves; the act waits while he looks from above) ── /h114 ──
     if (OV.on) ovFrame();
     if (phase !== 'act' || OV.on) { if (LOOK.id != null || LOOK.u || LOOK.yaw || LOOK.away) lookReset(); } else lookFrame(dt);   // ── h115 ── ── /h115 ──
     if (phase === 'film' && film) { film.t += dt; if (film.t >= film.dur) { const r = film.res; film = null; CAM.on = false; r(); } }

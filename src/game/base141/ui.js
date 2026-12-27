@@ -85,7 +85,8 @@ export function createUI(H, B) {
   async function countUp(el, from, to, ms = 700, tick = 'xpTick') {
     if (!el) return; if (less() || to <= from) { el.textContent = fmt(to); return; }
     const t0 = performance.now(); let last = 0;
-    await new Promise((res) => { const f = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (to - from) * e); el.textContent = fmt(v); if (t - last > 70 && k < 1) { last = t; snd(tick, { level: 1 }); } if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+    await new Promise((res) => { let over = 0; const fin = () => { if (over) return; over = 1; el.textContent = fmt(to); res(); }; setTimeout(fin, ms + 600);   // (a frame clock that lags must not leave the number at its start)
+      const f = () => { if (over) return; const t = performance.now(), k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (to - from) * e); el.textContent = fmt(v); if (t - last > 70 && k < 1) { last = t; snd(tick, { level: 1 }); } if (k < 1) requestAnimationFrame(f); else fin(); }; requestAnimationFrame(f); });
   }
   /** an icon flies in an arc to the purse (the number there jumps) */
   function flyTo(fromEl, kind = 'd') {
@@ -413,7 +414,8 @@ export function createUI(H, B) {
       const taps = less() || ids.indexOf(id) > 0 ? 1 : it.rarity === 'basic' ? 1 : it.rarity === 'amal' ? 2 : 3;   // (several in a row: the first in full, the rest one tap)
       const el = document.createElement('div'); el.className = 'b41-cer'; el.style.setProperty('--rc', R.c);
       el.innerHTML = `<button class="b41-btn w b41-skip" data-a="skip" style="visibility:hidden">דלג ›</button><div class="flash"></div><span class="rar">${R.sym} ${R.n}</span><button class="pk" data-a="hit">${pic(it)}${ICO.lock}<span class="crk"></span></button><div class="hint b41-t">${taps > 1 ? `הקישו על המנעול! ${'●'.repeat(taps)}` : 'הקישו על המנעול!'}</div><h3 class="b41-t" style="visibility:hidden">${esc(it.n)}</h3><p style="visibility:hidden">${esc(KIND[it.kind] || '')} · הושג: ${esc(it.how || '')}</p><div class="row"></div>`;
-      (parent || scr || home || layer('b41-cerL')).appendChild(el);
+      const own = parent || scr || home ? null : layer('b41-cerL');   // ── gal6 ── (a layer of its own goes with it: it stayed, unseen, over the summary, and no button there answered)
+      (parent || scr || home || own).appendChild(el);
       setTimeout(() => { const k = el.querySelector('.b41-skip'); if (k) k.style.visibility = ''; }, less() ? 0 : 800);
       let hits = 0, skip = false, opened;
       const open = new Promise((res) => { opened = res; });
@@ -431,7 +433,7 @@ export function createUI(H, B) {
       const wearable = it.kind === 'tool' || it.kind === 'wear' || it.kind === 'look' || it.kind === 'title' || it.kind === 'pin';
       if (wearable && !skip) { el.querySelector('.row').innerHTML = `<button class="b41-btn g" data-a="yes" style="min-width:150px;height:50px;font-weight:900;font-size:17px">${it.kind === 'look' ? 'בחר עכשיו' : it.kind === 'tool' ? 'קח ביד עכשיו' : it.kind === 'title' || it.kind === 'pin' ? 'הצג בכרטיס' : 'לבש עכשיו'}</button><button class="b41-btn w" data-a="later" style="min-width:100px;height:44px;font-weight:800;font-size:14px">אחר כך</button>`; const k = el.querySelector('.b41-skip'); if (k) k.remove(); await done; }
       else if (!skip) await Promise.race([sleep(less() ? 300 : 1400), done]);
-      el.remove(); fire('unlock', id);
+      el.remove(); if (own) own.remove(); fire('unlock', id);
     }
   }
   function applyWorld() { try { if (H.applyLook) H.applyLook(B.lookNow()); } catch (e) { /* */ } if (stage) stage.set(B.lookNow()); }

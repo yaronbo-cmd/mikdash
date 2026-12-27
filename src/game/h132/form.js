@@ -54,7 +54,7 @@ export const FORM_ACT = {
     const b0 = Mo.workOf('form');
     // (a work's own pre-state whatever the save holds: only an unfinished blob of this very work, of its level, is taken up again)
     let S = b0 && b0.id === m.id ? load(b0) : null; if (S && (done(S) || S.lv !== lv)) S = null; const resumed = !!S;
-    if (!S) S = fresh(lv);
+    if (!S) S = fresh(lv); S.latch = lv === 1;   // (27.12)
     let n0 = -1; const keep = () => { if (S.n === n0) return; n0 = S.n; Mo.keep('form', save(S, m.id)); X.save(); };
     // ── the things: the rods, the stakes (waiting, or driven), the SE line, the wind's flag and cloud
     const rods = {}; for (const k of RODS) rods[k] = rodAt(rodMesh(X, k, root), k, S.rods[k]);
@@ -169,10 +169,11 @@ export const FORM_ACT = {
     // ── the hint hand (rule 25: one, in the free trial: the first rod, the first wall)
     function hint(force) {
       let k = '', at = null, dx = 0, dy = 0;
-      if (A.phase === 'stakes' && A.cur && S.n === 0) {
+      if (A.phase === 'stakes' && A.cur && (S.n === 0 || A.again)) {
         const c = A.cur;
         if (RODS.includes(c) && S.rods[c] < 1) { const R = S9.rod[c], a = X.scr(R.from[0], Y0 + 0.2, R.from[1]), b = X.scr(R.to[0], Y0 + 0.2, R.to[1]); k = 'rod' + c; at = { x: R.from[0], y: Y0 + 0.2, z: R.from[1] }; dx = clamp(b.x - a.x, -HM, HM); dy = clamp(b.y - a.y, -HM, HM); }
-      } else if (A.phase === 'walls' && S.free && S.hold == null) { const w = WALLS.find((q) => S.W[q].st !== 'lock'); if (w) { const p = wallHead(w, A.va[w] || 0); k = 'wall' + w; at = { x: p[0], y: p[1], z: p[2] }; dy = -90; } }
+        else { const s = stakeAt(c); k = 'stake' + c; at = { x: s[0], y: Y0 + 0.4, z: s[1] }; dy = 14; }
+      } else if (A.phase === 'walls' && (S.free || A.again) && S.hold == null) { const w = nearestOpen([cam0.position.x, cam0.position.z]) || WALLS.find((q) => S.W[q].st !== 'lock'); if (w) { const p = wallHead(w, A.va[w] || 0); k = 'wall' + w; at = { x: p[0], y: p[1], z: p[2] }; dy = -90; } }
       if (!force && k === A.hintK) return; A.hintK = k; X.hand(at, dx, dy);
     }
     // ── the fingers
@@ -341,6 +342,8 @@ export const FORM_ACT = {
       cancel() { release(S); A.fl = null; V.scrape(0); keep(); },
       wants(p) { if (!p) return true; return !!pick(p); },
       holds() { return A.fl != null; },
+      idle() { if (!A.busy && !A.done && S.hold == null) { A.again = 1; hint(true); A.again = 0; } },
+      still: () => A.phase === 'stakes' || S.hold != null,
       end() {
         FG.detach(); V.stop(); X.hand(null); lens(fov0);
         if (!A.done) gang.clear();

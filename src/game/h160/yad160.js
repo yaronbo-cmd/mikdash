@@ -39,7 +39,7 @@ export function magrefaMan(A, S, MF) {
   const hx = MF.from.x, hz = MF.from.z + 1, yaw = -Math.PI / 2; k.position.set(hx, FL, hz); k.rotation.y = yaw; let back = 0; const a = new T.Vector3(), b = new T.Vector3(), g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } };
   let fl = null;
   return (dt, D) => {
-    go(k, hx, hz, yaw, dt); const f = A.has('pull'), w = f ? clamp((f.y - f.y0) / 240, 0, 1) : 0;
+    go(k, hx, hz, yaw, dt); const f = A.has('pull'), w = f ? clamp((f.y - f.y0) / (A.H < 460 ? 170 : 240), 0, 1) : 0;
     if (!S.show) { back += (w - back) * Math.min(1, dt * 8); at(k, sh.position, 0.62 - 0.5 * back, 0.28 + 0.3 * back, 1.75 - 0.25 * back); sh.rotation.set(0.35 * back, 0, 0.75 + 0.75 * back); H.on = true; }
     else {
       const t = S.show.t; if (!fl) { const u = (D.path.length ? Math.floor(D.path[0] / 5) : 1), v = Math.floor(D.stop / 5); at(k, a, 1.5, 0.1, 2.6); fl = { a: a.clone(), x1: hx - 4.2 - u * 2.1, x2: hx - 5.2 - Math.max(u, v) * 2.4, z: hz + 1.6 * (D.dir || 0) }; }

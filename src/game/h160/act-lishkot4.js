@@ -12,7 +12,7 @@ import { makeLechem, makeBenachiya, makeNeilah, LP, BA, GATE_NAMES } from './m-l
 import { makeShichin, makeAma, SC, AM } from './m-mayim.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { lechemMan, benachiyaMan, neilahMen, gateCam9 } from './yad160b.js';   // ── bamai-3 ──
-import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit160.js';
+import { stationAct, S4, FL, kohenMesh, guide, panel, bigBtn, hitBtn } from './kit160.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
 import { tableMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { aqueduct, well, hillside, ditch, cistern } from '../olam/tnu-sade.js'; import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
 
@@ -67,18 +67,18 @@ export const LECHEM_ACT = stationAct({
     if (f.role === 'rl' || f.role === 'rr') { const v = Math.max(0, f.x0 - f.x) / Math.max(0.05, A.t - f.data.t0) / 600; S.rv = S.rv || {}; S.rv[f.role] = v; if (S.rv.rl != null && S.rv.rr != null) { D.rada(S.rv.rl, S.rv.rr); S.rv = null; } else A.pop(A.W / 2, 164, 'שני האגודלים יחד!'); }
   },
   on: { mold(e, A) { A.snd(e.d <= LP.TOL ? 'chime' : 'thud'); }, low(e, A) { A.pop(A.W / 2, 164, 'הקירות נמוכים מדי', '#FFC0A0'); }, swap(e, A) { A.snd('pop'); }, raw(e, A) { A.pop(A.W / 2, 164, 'עוד לא: הלחם עוד לבן'); }, baked(e, A) { A.pop(A.W / 2, 164, e.ok ? 'אפוי שווה' : 'צד אחד שחום מדי', e.ok ? '#FFE9A0' : '#FFC0A0'); }, crack(e, A) { A.snd('crack'); A.buzz(60); A.pop(A.W / 2, 164, 'האגודלים לא יחד: הלחם נסדק', '#FFC0A0'); }, whole(e, A) { A.snd('starPop'); }, table(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(LC.door.x, FL + 2, LC.door.z, 24); } catch (er) { /* */ } } },
-  hint(D) { return { mold: D.lv === 3 ? 'שני האגודלים מרימים את דפנות הטפוס (למטה) ואת הקרנות (למעלה), שווה. ואז "אפו"' : 'שני האגודלים מרימים את שתי הדפנות, שווה. ואז "אפו"', oven: D.lv === 1 ? 'הסתכלו בפתח התנור: כששני הלחמים זהובים, החליקו ימינה ורודים' : 'צד אחד של התנור חם יותר: גררו לחם למקום חברו כשצריך. כששניהם זהובים, החליקו ימינה', rada: 'רודים: שני האגודלים מחליקים שמאלה יחד, באותה מהירות' }[D.phase] || ''; },
+  hint(D) { return { mold: Math.min(...D.wall) >= 0.6 ? 'הדפנות בגובה החוט. הקישו "אפו"' : D.lv === 3 ? 'שני אגודלים מרימים יחד: למטה דפנות, למעלה קרנות' : 'שני אגודלים: הרימו את שתי הדפנות עד החוט האדום', oven: D.lv === 1 ? 'חכו עד ששני הלחמים זהובים, והחליקו ימינה' : 'צד אחד חם יותר: החליפו מקום. זהובים? החליקו ימינה', rada: 'שני אגודלים מחליקים שמאלה, יחד' }[D.phase] || ''; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
     A.text(`זוג ${D.pi + 1} מתוך ${D.pairs}`, cx, 140, { px: 16 });
-    if (D.phase === 'mold') { const h = 150; if (!S.b10) [0, 1].forEach((s) => { const x = cx + (s ? 90 : -110); A.rr(x, cy + 60 - h * D.wall[s], 20, h * D.wall[s], 6, '#C9A23A', '#8A6A2A', 2); if (D.lv === 3) A.rr(x + (s ? 0 : 10), cy + 60 - h * D.wall[s] - 40 * D.horns[s], 10, 40 * D.horns[s], 4, '#E9C46A'); }); if (!S.b10) A.rr(cx - 90, cy + 40, 180, 20, 8, '#D9B878'); if (!S.b10) A.seg({ x: cx - 130, y: cy + 60 - h * 0.6 }, { x: cx + 130, y: cy + 60 - h * 0.6 }, 'rgba(255,255,255,.4)', 2, [6, 6]); S.bt = [{ ...bigBtn(A, cx, A.H - 70, '🔥', 'אפו', Math.min(...D.wall) >= 0.6, 36), go: () => D.setMold() }]; }
+    if (D.phase === 'mold') { const h = 150; if (!S.b10) [0, 1].forEach((s) => { const x = cx + (s ? 90 : -110); A.rr(x, cy + 60 - h * D.wall[s], 20, h * D.wall[s], 6, '#C9A23A', '#8A6A2A', 2); if (D.lv === 3) A.rr(x + (s ? 0 : 10), cy + 60 - h * D.wall[s] - 40 * D.horns[s], 10, 40 * D.horns[s], 4, '#E9C46A'); }); if (!S.b10) A.rr(cx - 90, cy + 40, 180, 20, 8, '#D9B878'); if (!S.b10) A.seg({ x: cx - 130, y: cy + 60 - h * 0.6 }, { x: cx + 130, y: cy + 60 - h * 0.6 }, 'rgba(255,255,255,.4)', 2, [6, 6]); S.bt = [{ ...bigBtn(A, cx, A.H - 70, '🔥', 'אפו', Math.min(...D.wall) >= 0.6, 36), go: () => D.setMold() }]; if (Math.min(...D.wall) < 0.6) { const L = A.left(), R = A.right(); guide(A, L, { x: L.x, y: L.y - 100 }); guide(A, R, { x: R.x, y: R.y - 100 }); } else if (!A.F.size) A.hand(cx, A.H - 62); }
     if (D.phase === 'oven') {   // (rule 67 r1: no bar and no window: the colour through the oven's mouth; waiting never burns)
-      if (S.b10) { ovenMouth(A.g, cx, cy + 10, A.t); for (let i = 0; i < 2; i++) panimPic(A.g, cx + (D.at[i] ? 70 : -70), cy + 44, 104, Math.min(1, D.b[i] / 1.1), D.gold(i)); return; }   // ── tzevet-10 ──
+      if (S.b10) { ovenMouth(A.g, cx, cy + 10, A.t); for (let i = 0; i < 2; i++) panimPic(A.g, cx + (D.at[i] ? 70 : -70), cy + 44, 104, Math.min(1, D.b[i] / 1.1), D.gold(i)); if (D.gold(0) && D.gold(1)) guide(A, { x: cx - 60, y: cy + 90 }, { x: cx + 110, y: cy + 90 }); return; }   // ── tzevet-10 ──
       A.rr(cx - 170, cy - 70, 340, 170, 80, '#3A2418', '#8A5A3A', 6); A.rr(cx - 150, cy - 40, 300, 120, 60, `rgba(255,${120 + 40 * Math.sin(A.t * 3) | 0},40,.35)`);
       if (D.lv > 1) A.text('🔥 חם', cx - 90, cy - 54, { px: 13 });
       for (let i = 0; i < 2; i++) { const k = Math.min(1, D.b[i] / 1.1), x = cx + (D.at[i] ? 70 : -70); A.rr(x - 55, cy, 110, 44, 16, `rgb(${235 - 25 * k | 0},${225 - 85 * k | 0},${190 - 140 * k | 0})`, D.gold(i) ? '#FFD24A' : 'rgba(80,50,20,.6)', D.gold(i) ? 4 : 2); }
     }
-    if (D.phase === 'rada') { if (S.b10) { A.text('⟵', cx + 104, cy, { px: 44 }); A.text('⟵', cx - 104, cy, { px: 44 }); panimPic(A.g, cx, cy + 26, 120, 1); } else A.text('⟵ 🍞 ⟵', cx, cy, { px: 40, stroke: false }); A.button(A.left().x, A.left().y, 40, '👍'); A.button(A.right().x, A.right().y, 40, '👍'); }
+    if (D.phase === 'rada') { if (S.b10) { A.text('⟵', cx + 104, cy, { px: 44 }); A.text('⟵', cx - 104, cy, { px: 44 }); panimPic(A.g, cx, cy + 26, 120, 1); } else A.text('⟵ 🍞 ⟵', cx, cy, { px: 40, stroke: false }); A.button(A.left().x, A.left().y, 40, '👍'); A.button(A.right().x, A.right().y, 40, '👍'); const L = A.left(), R = A.right(); guide(A, { x: L.x + 60, y: L.y }, { x: L.x - 50, y: L.y }); guide(A, { x: R.x + 30, y: R.y }, { x: R.x - 90, y: R.y }); }
   },
 });
 
@@ -98,26 +98,27 @@ export const BENACHIYA_ACT = stationAct({
     return null;
   },
   move(f, A, D, S) { if (f.role === 'swirl' && S.last) { const d = Math.hypot(f.x - S.last.x, f.y - S.last.y); S.last = { x: f.x, y: f.y }; D.swirlBy(d / 900); } },
-  up(f, A, D, S) { if (f.role === 'cup') { const q = clamp((f.y0 - f.y) / 200, 0, 1); const r = D.serve(S.j, q); if (r === 'bad') A.pop(A.W / 2, 164, 'מהכד הזה לא מוזגים', '#FFC0A0'); else A.snd('pop'); } },
+  up(f, A, D, S) { if (f.role === 'cup') { const q = clamp((f.y0 - f.y) / (A.H < 460 ? 150 : 200), 0, 1); const r = D.serve(S.j, q); if (r === 'bad') A.pop(A.W / 2, 164, 'מהכד הזה לא מוזגים', '#FFC0A0'); else A.snd('pop'); } },
   on: { sign(e, A) { A.snd('chime'); }, sorted(e, A) { A.snd(e.ok ? 'starPop' : 'thud'); if (!e.ok) A.pop(A.W / 2, 164, 'הסימן אמר אחרת', '#FFC0A0'); }, serve(e, A) { A.pop(A.W / 2, 164, 'הכהנים באים: מזגו מכד טוב, עד הקו'); }, cup(e, A) { if (!e.ok) A.pop(A.W / 2, 164, 'לא בקו', '#FFC0A0'); } },
   hint(D) { if (D.phase === 'sort') return D.sample < 0.3 ? 'גררו למעלה: מוזגים מעט לכוס' : D.sign() ? 'הסתכלו ביין: לאיזה מדף?' : 'סובבו את הכוס בעיגולים: השמרים יראו'; return 'גררו מכד טוב למעלה: הכוס מתמלאת עד הקו'; },
   draw(A, D, S) {
     S.bt = []; const cx = A.W / 2, cy = A.H / 2;
     D.jugs.forEach((j, i) => { const p = jugPos(A, D, i), cur = D.phase === 'sort' && i === D.ji; A.rr(p.x - 20, p.y - 30, 40, 60, 12, '#8A5A3A', cur ? '#FFD24A' : j.known ? (j.good ? '#9FD08A' : '#E07A5A') : '#5A3A2A', cur ? 4 : 3); A.text(j.known ? (j.good ? '✓' : '✗') : '?', p.x, p.y, { px: 18 }); });
-    A.text('המדף', cx, 140, { px: 14 });
+    const low = A.H < 460, cy9 = low ? 218 : cy; if (!low) A.text('המדף', cx, 140, { px: 14 });
     if (D.phase === 'sort') {
-      const s = D.sign(), r = 60 + 0 * cy; A.disc(cx, cy + 40, r, 'rgba(240,230,220,.3)', '#FFE9A0', 3); A.disc(cx, cy + 40 + r * (1 - D.sample) * 0.5, r * Math.sqrt(D.sample) * 0.9, '#7A1A3A');
+      const cy = cy9, s = D.sign(), r = 60; A.disc(cx, cy + 40, r, 'rgba(240,230,220,.3)', '#FFE9A0', 3); A.disc(cx, cy + 40 + r * (1 - D.sample) * 0.5, r * Math.sqrt(D.sample) * 0.9, '#7A1A3A');
       if (D.swirl > 0) A.seg({ x: cx + Math.cos(A.t * 8) * 30, y: cy + 40 + Math.sin(A.t * 8) * 30 }, { x: cx + Math.cos(A.t * 8 + 1) * 30, y: cy + 40 + Math.sin(A.t * 8 + 1) * 30 }, 'rgba(255,255,255,.4)', 3);
       if (s) { S.sAt = S.sAt == null ? A.t : S.sAt; const u = Math.min(1, (A.t - S.sAt) / 1.6);   // (rule 67 r1, Gemini: no words; the wine shows it: the lees sink in the good, swirl up in the harmful) [מח]
         if (s === 'clear') { for (let k = 0; k < 10; k++) A.disc(cx - 40 + k * 9, cy + 40 + 10 + 40 * u - (k % 3) * 3 * (1 - u), 3, 'rgba(60,20,20,.9)'); A.disc(cx - 14, cy + 20, 8, 'rgba(255,255,255,.35)'); }
         else { A.disc(cx, cy + 40, 50, 'rgba(190,150,140,.35)'); for (let k = 0; k < 14; k++) A.disc(cx + Math.cos(A.t * 2 + k) * (12 + k * 3), cy + 40 + Math.sin(A.t * 2.4 + k * 1.3) * 30 - 10 * u, 3, 'rgba(90,50,40,.85)'); } }
       else S.sAt = null;
+      if (!s) { if (D.sample < 0.3) guide(A, { x: cx + 130, y: A.H - 70 }, { x: cx + 130, y: A.H - 170 }); else if (!A.F.size) A.hand(cx + 46 * Math.cos(A.t * 3), cy + 44 + 34 * Math.sin(A.t * 3)); }
       if (s) S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '✓', 'למדף הטוב'), go: () => D.sort(true) }, { ...bigBtn(A, A.left().x, A.left().y, '✗', 'למדף המזיק'), go: () => D.sort(false) }];
     }
-    if (D.phase === 'serve') { A.text(`כוסות ${D.served}/${D.need}`, cx, cy + 120, { px: 16 }); const f = A.has('cup'); if (f) { const q = clamp((f.y0 - f.y) / 200, 0, 1); A.rr(cx - 30, cy - 20, 60, 90, 10, 'rgba(240,230,220,.3)', '#FFE9A0', 3); A.rr(cx - 26, cy + 66 - 82 * q, 52, 82 * q, 8, '#7A1A3A'); A.seg({ x: cx - 40, y: cy + 66 - 82 * BA.LINE }, { x: cx + 40, y: cy + 66 - 82 * BA.LINE }, '#FFF', 2); } }
+    if (D.phase === 'serve') { A.text(`כוסות ${D.served}/${D.need}`, cx, low ? 132 : cy + 120, { px: 16 }); const f = A.has('cup'), g9 = D.jugs.findIndex((j) => j.good), p9 = jugPos(A, D, Math.max(0, g9)); if (!D.served) guide(A, p9, { x: p9.x, y: p9.y - 90 }); if (f) { const q = clamp((f.y0 - f.y) / (low ? 150 : 200), 0, 1), cy = low ? 170 : A.H / 2; A.rr(cx - 30, cy - 20, 60, 90, 10, 'rgba(240,230,220,.3)', '#FFE9A0', 3); A.rr(cx - 26, cy + 66 - 82 * q, 52, 82 * q, 8, '#7A1A3A'); A.seg({ x: cx - 40, y: cy + 66 - 82 * BA.LINE }, { x: cx + 40, y: cy + 66 - 82 * BA.LINE }, '#FFF', 2); } }
   },
 });
-function jugPos(A, D, i) { const n = D.jugs.length, w = Math.min(70, (A.W - 200) / n); return { x: A.W / 2 + ((n - 1) / 2 - i) * w, y: 190 }; }
+function jugPos(A, D, i) { const n = D.jugs.length, w = Math.min(70, (A.W - 200) / n); return { x: A.W / 2 + ((n - 1) / 2 - i) * w, y: A.H < 460 ? (D.phase === 'serve' ? A.H - 62 : 142) : 190 }; }
 function jugAt(A, D, f) { for (let i = 0; i < D.jugs.length; i++) { const p = jugPos(A, D, i); if (Math.abs(f.x - p.x) < 30 && Math.abs(f.y - p.y) < 40) return i; } return -1; }
 
 /* ───────── הנעילה ───────── */

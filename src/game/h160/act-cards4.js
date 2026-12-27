@@ -8,7 +8,7 @@ import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeChatat, makeYoledet, CT } from './m-cards4.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { chatatMan, hornCam, hornWay, yoledetMen, NIKCAM } from './yad160b.js';   // ── bamai-3 ──
-import { stationAct, S4, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit160.js';
+import { stationAct, S4, FL, kohenMesh, lambMesh, guide, panel, bigBtn, hitBtn } from './kit160.js';
 
 const K4 = S4.card4;
 const HORN_NAME = { se: 'דרומית מזרחית', ne: 'מזרחית צפונית', nw: 'צפונית מערבית', sw: 'מערבית דרומית' };
@@ -57,6 +57,7 @@ export const CHATAT_ACT = stationAct({
       for (const h of CT.HORNS) { const p = H[h], did = D.gifts.includes(h), cur = D.phase === 'horns' && D.horn() === h && D.step === 'stroke' && (D.lv === 1 || (D.lv === 2 && !D.gifts.length));   /* (rule 67 r1: A full guidance, B only the first horn, C none: the habit is the test) */ A.disc(p.x, p.y, 34, did ? 'rgba(160,20,30,.85)' : 'rgba(230,220,200,.9)', cur ? '#FFD24A' : '#8A6A3A', cur ? 5 : 3); if (D.lv === 1 || did) A.text(did ? '✓' : String(CT.HORNS.indexOf(h) + 1), p.x, p.y, { px: 16, c: did ? '#FFF' : '#3A2A10', stroke: false }); if (cur) A.seg({ x: p.x + 44, y: p.y - 30 }, { x: p.x + 44, y: p.y + 30 + 8 * Math.sin(A.t * 6) }, '#FFD24A', 4, [6, 6]); }
       const m = MIZ(A); A.disc(m.x, m.y, m.r, 'rgba(201,162,58,.9)', D.phase === 'horns' && D.step !== 'stroke' ? '#FFD24A' : '#8A6A3A', 4); A.disc(m.x, m.y, m.r - 12, '#7A1020'); A.text(D.step === 'wipe' ? 'קנחו ⟷' : 'מזרק', m.x, m.y + m.r + 16, { px: 13 });
       const f = A.has('stroke'); if (f) A.disc(f.x, f.y, 10, '#A01020');
+      if (D.phase === 'horns' && D.gifts.length < 2 && D.lv < 3) { if (D.step === 'dip') { if (!A.F.size) A.hand(m.x, m.y + 8); } else if (D.step === 'stroke') { const p = H[D.horn()]; guide(A, { x: p.x, y: p.y - 24 }, { x: p.x, y: p.y + 34 }); } else guide(A, { x: m.x - 34, y: m.y }, { x: m.x + 34, y: m.y }); }
     }
     if (D.phase === 'rest') two(['⬇', 'יסוד דרומי', () => D.restAt('south')], ['⬅', 'יסוד מערבי', () => D.restAt('west')]);
     if (D.phase === 'eat') two(['🏛', 'בעזרה', () => D.eatAt('azara')], ['🏠', 'בבית', () => D.eatAt('home')]);
@@ -84,11 +85,11 @@ export const YOLEDET_ACT = stationAct({
   hint(D) { return { id: D.lv === 3 ? 'מה בסל? עשירה, ענייה — או סל מעורב שמחזירים' : 'מה בסל? עשירה או ענייה', order: 'מה קודם?', blood: D.lv === 1 ? (D.birds.length ? 'דם העולה: גררו לקיר מעל החוט האדום' : 'דם החטאת: מתחת לחוט האדום') : (D.birds.length ? 'דם עולת העוף: איפה על הקיר?' : 'דם חטאת העוף: איפה על הקיר?'), home: 'הקישו: האם הולכת הביתה' }[D.phase] || ''; },
   draw(A, D, S) {
     const L = A.left(), R = A.right(); S.bt = [];
-    panel(A, 30, 150, 220, 40 + 28 * D.items().length, `סל ${D.bi + 1}/${D.baskets.length}`); D.items().forEach((it, i) => A.text(ITEM[it], 140, 192 + i * 28, { px: 18 }));
-    if (D.phase === 'id') { S.bt = [{ ...bigBtn(A, R.x, R.y, '💰', 'עשירה'), go: () => D.say('rich') }, { ...bigBtn(A, L.x + 110, L.y, '🤲', 'ענייה'), go: () => D.say('poor') }]; if (D.lv === 3) S.bt.push({ ...bigBtn(A, A.W / 2, A.H - 80, '↩', 'מחזירים', true, 36), go: () => D.say('return') }); }
-    if (D.phase === 'order') S.bt = [{ ...bigBtn(A, R.x, R.y, '☝', 'החטאת'), go: () => D.first('chatat') }, { ...bigBtn(A, L.x + 110, L.y, '🔥', 'העולה'), go: () => D.first('olah') }];
-    if (D.phase === 'blood') { const w = wall(A); A.rr(w.x, w.y, w.w, w.h, 10, 'rgba(220,210,190,.9)', '#8A6A3A', 3); A.seg({ x: w.x, y: w.y + w.h / 2 }, { x: w.x + w.w, y: w.y + w.h / 2 }, '#D02020', 5); A.text('חוט הסיקרא', w.x + w.w + 50, w.y + w.h / 2, { px: 13 }); A.text(D.birds.length ? '🕊 עולת העוף' : '🕊 חטאת העוף', w.x + w.w + 70, w.y + 30, { px: 18 }); if (D.lv === 1) { A.text('⬆ למעלה: עולה', w.x + w.w + 70, w.y + w.h / 2 - 34, { px: 12 }); A.text('⬇ למטה: חטאת', w.x + w.w + 70, w.y + w.h / 2 + 34, { px: 12 }); } }
+    const low = A.H < 460, by = low ? 128 : 150; panel(A, 30, by, 220, 40 + 28 * D.items().length, `סל ${D.bi + 1}/${D.baskets.length}`); D.items().forEach((it, i) => A.text(ITEM[it], 140, by + 42 + i * 28, { px: 18 }));
+    if (D.phase === 'id') { S.bt = [{ ...bigBtn(A, R.x, R.y, '💰', 'עשירה'), go: () => D.say('rich') }, { ...bigBtn(A, L.x + (A.H < 460 ? 0 : 110), L.y, '🤲', 'ענייה'), go: () => D.say('poor') }]; if (D.lv === 3) S.bt.push({ ...bigBtn(A, A.W / 2, A.H - 80, '↩', 'מחזירים', true, 36), go: () => D.say('return') }); }
+    if (D.phase === 'order') S.bt = [{ ...bigBtn(A, R.x, R.y, '☝', 'החטאת'), go: () => D.first('chatat') }, { ...bigBtn(A, L.x + (A.H < 460 ? 0 : 110), L.y, '🔥', 'העולה'), go: () => D.first('olah') }];
+    if (D.phase === 'blood') { const w = wall(A); A.rr(w.x, w.y, w.w, w.h, 10, 'rgba(220,210,190,.9)', '#8A6A3A', 3); A.seg({ x: w.x, y: w.y + w.h / 2 }, { x: w.x + w.w, y: w.y + w.h / 2 }, '#D02020', 5); A.text('חוט הסיקרא', w.x + w.w + 50, w.y + w.h / 2, { px: 13 }); A.text(D.birds.length ? '🕊 עולת העוף' : '🕊 חטאת העוף', w.x + w.w + 70, w.y + 30, { px: 18 }); if (D.lv === 1) { A.text('⬆ למעלה: עולה', w.x + w.w + 70, w.y + w.h / 2 - 34, { px: 12 }); A.text('⬇ למטה: חטאת', w.x + w.w + 70, w.y + w.h / 2 + 34, { px: 12 }); const ty = D.birds.length ? w.y + w.h * 0.25 : w.y + w.h * 0.75; guide(A, { x: w.x - 80, y: w.y + w.h * 0.6 }, { x: w.x + w.w / 2, y: ty }); } }
     if (D.phase === 'home') S.bt = [{ ...bigBtn(A, R.x, R.y, '🏠', 'הביתה'), go: () => D.goHome() }];
   },
 });
-function wall(A) { return { x: A.W / 2 - 120, y: 140, w: 240, h: Math.min(300, A.H - 260) }; }
+function wall(A) { return { x: A.W / 2 - 120, y: A.H < 460 ? 132 : 140, w: 240, h: Math.min(300, A.H < 460 ? A.H - 160 : A.H - 260) }; }

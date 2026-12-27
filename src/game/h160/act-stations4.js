@@ -269,14 +269,14 @@ export const NEROT_ACT = stationAct({
 });
 
 /* ───────── 17 המחתה ───────── */
-const mcOrg = (A) => { const c = Math.min(60, (A.W - 200) / (MC.GW + 1)); return { x: A.W / 2 - c * (MC.GW + 1) / 2, y: 130, c }; };
+const mcOrg = (A) => { const low = A.H < 460, c = Math.min(60, (A.W - 200) / (MC.GW + 1), low ? (A.H - 150) / MC.GH : 60); return { x: A.W / 2 - c * (MC.GW + 1) / 2, y: low ? 124 : 130, c }; };   // (27.12: its two lowest rows were below the edge of a phone)
 const coalAt = (A, D, f) => { const o = mcOrg(A); return D.coals.findIndex((q) => !q.in && Math.hypot(f.x - (A.W - (o.x + (q.x + 0.5) * o.c)), f.y - (o.y + (q.y + 0.5) * o.c)) < o.c * 0.5); };
 export const MACHTA_ACT = stationAct({
   k: 'machta', walk: 'המחתה · מראש המזבח לרגלי הכבש',
   stand: MA.stand, quiet: { x0: -60, x1: -30, z0: 0, z1: 25 },
   model: (lv, n) => makeMachta({ lv, n }),
   place: () => ({ x: MA.pour.x, y: FL + 1.5, z: MA.pour.z }),
-  cam: (A, D, S) => (S.m10 || OR ? (D.phase === 'take' ? { eye: [MA.pyre.x - 1.6, 29.6, MA.pyre.z + 7.4], aim: [MA.pyre.x + 1.1, 25.9, MA.pyre.z] } : { eye: [MA.pour.x + 2.9, FL + 4.2, MA.pour.z + 6.6], aim: [MA.pour.x - 0.5, FL + 1.75, MA.pour.z - 0.8] }) : MA.cam),
+  cam: (A, D, S) => (S.m10 || OR ? (D.phase === 'take' ? A.H < 460 ? { eye: [MA.pyre.x - 1.8, 30.2, MA.pyre.z + 9.2], aim: [MA.pyre.x + 1.1, 27.3, MA.pyre.z] } : { eye: [MA.pyre.x - 1.6, 29.6, MA.pyre.z + 7.4], aim: [MA.pyre.x + 1.1, 25.9, MA.pyre.z] } : { eye: [MA.pour.x + 2.9, FL + 4.2, MA.pour.z + 6.6], aim: [MA.pour.x - 0.5, FL + 1.75, MA.pour.z - 0.8] }) : MA.cam),
   build(A, D, S) { if (OR) { S.k = kohenMesh(A); S.g = kohenMesh(A); S.m10 = machta10(A, { pyre: MA.pyre, pour: MA.pour, FL }); S.m10.grip(S.k, S.m10.sil); S.m10.grip(S.g, S.m10.gold); if (D.phase !== 'take') S.m10.scoop(); return; } S.k = kohenMesh(A); S.k.position.set(MA.pour.x + 1.4, FL, MA.pour.z + 1.2); S.k.rotation.y = -2.4; S.sil = A.cyl(0.45, 0.12, A.mat('#C8CCD2', { metalness: 0.6 })); S.sil.position.set(MA.pour.x, FL + 1.6, MA.pour.z); S.gold = A.cyl(0.4, 0.12, A.mat('#C9A23A', { metalness: 0.6 })); S.gold.position.set(MA.pour.x - 0.3, FL + 1.0, MA.pour.z); },
   frame(dt, A, D, S) {
     const f = A.has('tilt'); if (f) { const r = D.pour(clamp((f.y0 - f.y) / 180, 0, 1), dt); if (r === 'spill' && (S.sp = (S.sp || 0) - dt) <= 0) { A.buzz(10); S.sp = 0.2; } }
@@ -297,10 +297,10 @@ export const MACHTA_ACT = stationAct({
   },
   on: { aside(e, A, D, S) { if (S.m10) S.m10.aside(e.n); }, scoop(e, A, D, S) { if (S.m10) S.m10.scoop(); }, pour(e, A) { A.pop(A.W / 2, 164, 'לרגלי הכבש: מערים מהכסף לזהב'); }, sweep(e, A) { A.pop(A.W / 2, 164, 'קב גחלים התפזר: מכבדים לאמה'); }, psachter(e, A) { A.pop(A.W / 2, 164, 'שבת: כופים עליהן פסכתר, בהנחה אחת'); }, hiss(e, A) { A.snd('chime'); }, roll(e, A) { A.snd('ui'); }, cover(e, A) { A.snd(e.out ? 'thud' : 'starPop'); } },
   snapAt: ['sweep'],
-  hint(D) { return { take: 'שמאל: הילך והילך, מזיזים את החיצוניות. ימין: חותים פעם אחת מהגחלים הפנימיות, הזוהרות', pour: 'ימין: גררו למעלה = הטיה. שמאל: הזיזו את מחתת הזהב מתחת לזרם', sweep: 'החליקו כל גחלת לאמה (משמאל). גחלת בחריץ: הקישו קודם', psachter: 'גררו את הפסכתר מעל כל הגחלים ושחררו פעם אחת' }[D.phase] || ''; },
+  hint(D) { return { take: D.outer < (D.lv === 1 ? 1 : 2) ? 'קודם מזיזים הצידה את הגחלים הכבויות' : 'עכשיו חותים מהגחלים הזוהרות שבפנים', pour: 'ימין: גררו למעלה והטו. שמאל: כוונו את הזהב', sweep: 'החליקו כל גחלת שמאלה, אל המים. תקועה? הקישו', psachter: 'גררו את הסיר מעל כל הגחלים, ושחררו' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = A.right(), L = A.left();
-    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); return; }
+    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); if (!A.F.size) { const q = D.outer < (D.lv === 1 ? 1 : 2) ? L : R; A.hand(q.x, q.y + 8); } return; }
     if (D.phase === 'pour' && S.m10) { if (S.m10.at !== 'foot') return; const f = A.has('tilt'); A.text(`כסף ${D.silver.toFixed(1)} קב · זהב ${D.gold.toFixed(1)}/3`, A.W / 2, 150, { px: 15 }); A.button(L.x, L.y, 40, '↔', { label: 'זהב' }); A.button(R.x, R.y, 40, '⤴', { label: 'הטו' }); if (!f && D.silver > 3.99) A.hand(R.x, R.y - 60); return; }
     if (D.phase === 'pour') {
       const cx = A.W / 2, cy = A.H / 2 - 20, f = A.has('tilt'), t = f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, sx = cx + D.drift * 140, gx = cx + D.aim * 140;
@@ -317,14 +317,14 @@ export const MACHTA_ACT = stationAct({
     for (const g of D.grooves) if (g.stuck) A.rr(A.W - (o.x + (g.x + 1) * o.c) + 6, o.y + (g.y + 0.5) * o.c - 4, o.c - 12, 8, 4, 'rgba(60,40,20,.8)');
     D.coals.forEach((q) => { if (q.in) return; if (GOVA1 && A.g) { coalPic(A.g, A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.36, q.x * 7 + q.y * 3 + 1, A.t); return; } A.disc(A.W - (o.x + (q.x + 0.5) * o.c), o.y + (q.y + 0.5) * o.c, o.c * 0.3, '#FF6A1A', '#FFD24A', 2); });
     if (D.phase === 'psachter') { const f = A.has('cover'); const p = f || { x: A.W / 2, y: A.H - 90 }; A.disc(p.x, p.y, o.c * MC.COVER, 'rgba(150,150,160,.55)', '#E0E0E8', 3); A.text('פסכתר', p.x, p.y, { px: 14 }); }
-    if (D.phase === 'sweep') A.text(`דחיפות ${D.pushes} · יעד ${D.par}`, A.W / 2, A.H - 30, { px: 14 });
+    if (D.phase === 'sweep') { A.text(`דחיפות ${D.pushes} · יעד ${D.par}`, A.W / 2, A.H - (A.H < 460 ? 14 : 30), { px: 14 }); const q = D.coals.find((c) => !c.in && c.y >= 1) || D.coals.find((c) => !c.in); if (q && D.pushes < 3) { const p = { x: A.W - (o.x + (q.x + 0.5) * o.c), y: o.y + (q.y + 0.5) * o.c }; guide(A, p, { x: p.x - o.c * 2.2, y: p.y }); } }
   },
 });
 // (the sweep grid is drawn mirrored — x grows to the LEFT, toward the amah — so a swipe left pushes a coal toward it)
 
 /* ───────── 18 המגרפה ───────── */
 const STONE = { whole: ['#D8D0C0'], wet: ['#7E98AC'], salt: ['#F2F0E6'], crack: ['#B8AC98'] };
-const mgOrg = (A) => { if (OR && GOVA1) { const c = Math.min(A.W * 0.4 / MG.COLS, (A.H - 330) / MG.ROWS, 100); return { x: 60, y: 172, c }; } if (OR) { const c = Math.min((A.W - 260) / MG.COLS, (A.H - 330) / MG.ROWS, 118); return { x: A.W / 2 - c * MG.COLS / 2, y: 172, c }; } const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
+const mgOrg = (A) => { if (OR && GOVA1 && A.H < 460) { const c = Math.min(A.W * 0.36 / MG.COLS, (A.H - 160) / MG.ROWS); return { x: 44, y: 128, c }; }   /* (27.12: ten pixels a stone on a phone) */ if (OR && GOVA1) { const c = Math.min(A.W * 0.4 / MG.COLS, (A.H - 330) / MG.ROWS, 100); return { x: 60, y: 172, c }; } if (OR) { const c = Math.min((A.W - 260) / MG.COLS, (A.H - 330) / MG.ROWS, 118); return { x: A.W / 2 - c * MG.COLS / 2, y: 172, c }; } const c = Math.min(70, (A.W - 240) / MG.COLS); return { x: A.W / 2 - c * MG.COLS / 2, y: 110, c }; };
 /** the stone's own look (rule 67 r1, Gemini: no names): wet = a sky streak, salt = white crystals, cracked = a dark crack, whole = smooth */
 function stoneLook(A, s, p, c) {
   if (s === 'wet') { A.seg({ x: p.x - c * 0.3, y: p.y - c * 0.2 }, { x: p.x + c * 0.15, y: p.y - c * 0.32 }, 'rgba(220,240,255,.85)', 4); A.seg({ x: p.x - c * 0.1, y: p.y + c * 0.12 }, { x: p.x + c * 0.28, y: p.y }, 'rgba(220,240,255,.5)', 3); }
@@ -337,7 +337,7 @@ export const MAGREFA_ACT = stationAct({
   stand: MF.stand, quiet: { x0: -80, x1: -50, z0: -12, z1: 12 },
   model: (lv, n) => makeMagrefa({ lv, n }),
   place: () => ({ x: -66, y: FL + 1, z: 0 }),
-  cam: () => (GOVA1 ? { eye: [-52.9, FL + 4.7, 9.6], aim: [-60, FL + 1.9, -0.6] } : MF.cam),   /* (the eye stood inside the altar and was pushed to where his head was cut) */
+  cam: () => (GOVA1 ? { eye: [-52.9, FL + 4.7, 9.6], aim: innerHeight < 460 ? [-60.4, FL + 3.1, 0.4] : [-60, FL + 1.9, -0.6] } : MF.cam),   /* (the eye stood inside the altar and was pushed to where his head was cut) */
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MF.from.x, FL, MF.from.z + 1); S.k.rotation.y = -Math.PI / 2; S.show = null; if (GOVA1) S.men9 = magrefaMan(A, S, MF); },
   frame(dt, A, D, S, X) {
     if (S.men9) S.men9(dt, D); if (!S.show) return; S.show.t += dt; const t = S.show.t;
@@ -346,18 +346,19 @@ export const MAGREFA_ACT = stationAct({
     if (!S.show.v && t > 1.8) { S.show.v = 1; const loud = D.power; A.snd('fanfare'); A.buzz([40, 30, 60]); try { const h = MF.high, k = 0.45 + 0.55 * loud; X.shot([MF.from.x + (h.eye[0] - MF.from.x) * k, FL + (h.eye[1] - FL) * k, (h.eye[2]) * k], h.aim, 1.2); } catch (e) { /* */ } }
     if (!S.show.end && t > 4.6) { S.show.end = 1; D.after(); }
   },
-  claim(f, A, D) { if (D.phase !== 'throw') return null; const R = A.right(); if (Math.hypot(f.x - R.x, f.y - R.y) > 140) return null; return 'pull'; },
-  up(f, A, D, S) { if (f.role !== 'pull') return; const dx = f.x - f.x0, dy = f.y - f.y0, p = clamp(dy / 240, 0, 1); if (p < 0.08) return; D.throw(p, clamp(dx / 160, -1, 1)); S.show = { t: 0 }; A.snd('pop'); },
+  claim(f, A, D) { if (D.phase !== 'throw') return null; const R = A.right(); if (Math.hypot(f.x - R.x, f.y - R.y) > (A.H < 460 ? 190 : 140)) return null; return 'pull'; },
+  up(f, A, D, S) { if (f.role !== 'pull') return; const dx = f.x - f.x0, dy = f.y - f.y0, p = clamp(dy / (A.H < 460 ? 170 : 240), 0, 1); if (p < 0.08) return; D.throw(p, clamp(dx / 160, -1, 1)); S.show = { t: 0 }; A.snd('pop'); },
   on: {},
-  hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה אחורה (למטה) ושחררו: זריקה אחת בין האולם ולמזבח' : D.lv === 2 ? 'זריקה אחת: נחתו על האבן המוארת. כל אבן מחליקה אחרת' : 'זריקה אחת: עצרו בדיוק על האבן המוארת שליד האולם. קראו את האבנים: ברק = מחליקה, גבישים לבנים = עוצרת, סדק = תופסת') : ''; },
+  hint(D) { return D.phase === 'throw' ? (D.lv === 1 ? 'משכו את המגרפה למטה, ושחררו: זריקה אחת!' : D.lv === 2 ? 'כוונו אל האבן המוארת. אבן רטובה מחליקה' : 'עצרו על האבן המוארת. רטובה מחליקה, מלוחה עוצרת') : ''; },
   draw(A, D, S) {
     const o = mgOrg(A), M9 = GOVA1 && OR; if (M9 && S.show && S.show.t < 2 && D.phase !== 'throw') { if (S.show.t > 0.72) A.text('1 נחיתה', 80, 160, { px: 15 }); if (S.show.t > 1.0) A.text('2 החלקה', 80, 186, { px: 15 }); if (S.show.t > 1.42) A.text('3 עצירה', 80, 212, { px: 15 }); return; }   // ── bamai-2 ── (the throw itself is seen, nothing over it)
+    if (M9 && S.show && D.phase !== 'throw') { const y0 = A.H - 118; panel(A, A.W / 2 - 230, y0, 460, 104, 'קול המגרפה'); A.text('🏃 הכהנים רצים להשתחוות', A.W / 2, y0 + 40, { px: 15 }); A.text('🎵 הלויים נכנסים לדבר בשיר', A.W / 2, y0 + 62, { px: 15 }); A.text('🚪 ראש המעמד מעמיד את הטמאים בשער המזרח', A.W / 2, y0 + 84, { px: 15 }); return; }   // (27.12: the board of stones stayed over the view)
     if (OR) { A.g.save(); A.g.shadowColor = 'rgba(0,0,0,.55)'; A.g.shadowBlur = 18; A.g.shadowOffsetY = 8; A.g.fillStyle = '#5B4F3D'; A.g.fillRect(o.x, o.y, o.c * MG.COLS, o.c * MG.ROWS); A.g.restore(); } A.text('האולם', o.x + o.c * MG.COLS / 2, o.y - 18, { px: 14 }); A.text('המזבח', o.x + o.c * MG.COLS / 2, o.y + MG.ROWS * o.c + 18, { px: 14 });
     D.stones.forEach((s, i) => { const p = mgXY(A, i), lit = i === D.lit || i === D.target; if (OR) { flagstone(A, p.x, p.y, o.c, s, lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.8)' : null, lit ? 5 + Math.sin(A.t * 6) : 3, i + 1); return; } A.rr(p.x - o.c / 2 + 2, p.y - o.c / 2 + 2, o.c - 4, o.c - 4, 8, STONE[s][0], lit ? '#FFD24A' : D.marks.includes(i) ? 'rgba(255,240,160,.6)' : 'rgba(0,0,0,.25)', lit ? 4 + Math.sin(A.t * 6) : 2); stoneLook(A, s, p, o.c); });
     if (D.phase === 'throw') {
       const R = A.right(), f = A.has('pull');
-      if (f) { const p = clamp((f.y - f.y0) / 240, 0, 1), L = D.landOf(p, clamp((f.x - f.x0) / 160, -1, 1)); const q = mgXY(A, L.r * MG.COLS + L.c); A.rr(q.x - o.c * 1.4, q.y - o.c * 0.9, o.c * 2.8, o.c * 1.8, o.c * 0.9, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.35)', 2); A.seg(R, f, '#FFD24A', 4); }   // (rule 67 r1: a wide zone, not the spot)
-      A.button(R.x, R.y, 44, '⛏', { label: 'משכו ושחררו', line: f ? '#FFD24A' : null });
+      if (f) { const p = clamp((f.y - f.y0) / (A.H < 460 ? 170 : 240), 0, 1), L = D.landOf(p, clamp((f.x - f.x0) / 160, -1, 1)); const q = mgXY(A, L.r * MG.COLS + L.c); A.rr(q.x - o.c * 1.4, q.y - o.c * 0.9, o.c * 2.8, o.c * 1.8, o.c * 0.9, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.35)', 2); A.seg(R, f, '#FFD24A', 4); }   // (rule 67 r1: a wide zone, not the spot)
+      A.button(R.x, R.y - (A.H < 460 ? 60 : 0), 44, '⛏', { label: 'משכו ושחררו', line: f ? '#FFD24A' : null }); guide(A, { x: R.x, y: R.y - (A.H < 460 ? 60 : 0) }, { x: R.x, y: R.y + 80 });
     } else if (S.show) {
       const t = S.show.t, path = D.path; let pos;
       if (t < 0.7) { const q = mgXY(A, D.land), u = t / 0.7; pos = { x: A.W / 2 + (q.x - A.W / 2) * u, y: A.H - 40 + (q.y - A.H + 40) * u - 120 * Math.sin(u * Math.PI) }; }

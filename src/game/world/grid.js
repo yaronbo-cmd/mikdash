@@ -2630,7 +2630,7 @@ function sB4() {
     // station 11: the golden altar, a cubit square and two high (places.js GOLD_ALTAR)
     zahav: { x: GA.x, z: GA.z, y: HF + GA.h, w: GA.w, stand: { x: GA.x + 2.2, z: GA.z + 1.6 }, cam: { eye: [GA.x + 2.4, HF + 4.2, GA.z + 1.6], aim: [GA.x, HF + GA.h, GA.z] }, src: 'תמיד ג, ט; ו, א' },
     // station 12: the menorah and the stone of three steps before it (places.js MENORAH, MENORAH_STONE); the lamps run east–west (Rashi Shabbat 22b)
-    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
+    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 3.65, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
     shulchan: { x: SH.x, z: SH.z },
     // station 17: the second pyre on the altar's top, the pour at the kevesh's foot, the amah south of it
     machta: { pyre: { x: -49.5, z: 6.5 }, pour: { x: -38, z: 14 }, amah: { x: -54.6, z: 12 }, stand: { x: -36, z: 17 }, cam: { eye: [-33, FL + 7, 21], aim: [-39, FL + 0.6, 13] }, src: 'תמיד ה, ה; יומא ד, ד' },

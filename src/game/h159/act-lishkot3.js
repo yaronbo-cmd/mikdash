@@ -18,7 +18,7 @@ import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZ
 import { makeShayara, SY } from './m-shayara.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { avtinasMen, malbishMen, chotamotMan } from './yad159b.js';   // ── bamai-3 ──
-import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift, guide } from './kit159.js';
+import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, lift, either, guide } from './kit159.js';
 
 const CT = S3.chotamot, MB = S3.malbish, AT = S3.avtinas;
 const VES = { solet: { name: 'סולת', unit: 'עשרון', top: 3, c: '#EDE3C8' }, shemen: { name: 'שמן', unit: 'לוג', top: 6, c: '#C8A43A' }, yayin: { name: 'יין', unit: 'לוג', top: 6, c: '#7A1A3A' } };
@@ -99,16 +99,18 @@ export const MALBISH_ACT = stationAct({
   move(f, A, D, S) { if (S.drag) { S.drag.x = f.x; S.drag.y = f.y - lift(f.y); } },
   up(f, A, D, S) {
     const d = S.drag; S.drag = null; if (!d) return;
-    if (f.role === 'garb') { const F = figBox(A); if (!(d.x > F.x - 60 && d.x < F.x + 60 + F.w && d.y > F.y - 40 && d.y < F.y + F.h + 40)) return; const r = D.dress(d.item, d.s); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'order') A.pop(A.W / 2, 220, `קודם: ${GARB_NAME[GARB[D.cur().on.length]]}`, '#FFC0A0'); if (r === 'big') A.pop(A.W / 2, 220, 'גדול מדי: נגרר', '#FFC0A0'); if (r === 'small') A.pop(A.W / 2, 220, 'קטן מדי: לא מגיע', '#FFC0A0'); }
+    if (f.role === 'garb') { const F = figBox(A); if (!either(f, (p) => p.x > F.x - 60 && p.x < F.x + 60 + F.w && p.y > F.y - 40 && p.y < F.y + F.h + 40)) { A.pop(A.W / 2, 200, 'גררו את הבגד אל הכוהן שמשמאל', '#FFC0A0'); return; } const r = D.dress(d.item, d.s); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'order') A.pop(A.W / 2, 220, `קודם: ${GARB_NAME[GARB[D.cur().on.length]]}`, '#FFC0A0'); if (r === 'big') A.pop(A.W / 2, 220, 'גדול מדי: נגרר', '#FFC0A0'); if (r === 'small') A.pop(A.W / 2, 220, 'קטן מדי: לא מגיע', '#FFC0A0'); }
     if (f.role === 'worn') { const to = d.x > A.W / 2 ? 'wicks' : 'bin'; const r = D.worn(d.worn, to); A.snd(r === 'wrong' ? 'thud' : 'pop'); if (r === 'wrong') A.pop(A.W / 2, 220, 'מבלאי בגדי כהונה עושים פתילות', '#FFC0A0'); }
   },
   on: { ready(e, A, D, S, X) { A.snd('starPop'); try { X.sparks(MB.x, FL + 2.5, MB.z, 14); } catch (er) { /* */ } } },
-  hint(D) { return D.phase === 'dress' ? 'גררו אל הכהן את הבגד שמתאים לקווים המנוקדים, לפי הסדר: מכנסיים, כתונת, אבנט, מגבעת' : D.phase === 'wicks' ? 'הבגד הבלוי: לסל הפתילות (ימין) או לפח (שמאל)?' : ''; },
+  hint(D) { return D.phase === 'dress' ? `${GARB_NAME[GARB[(D.cur() || { on: [] }).on.length]] || 'הבגד'}: גררו את המידה שמתאימה לקווים` : D.phase === 'wicks' ? 'בגד בלוי: לפח, או לפתילות?' : ''; },
   draw(A, D, S) {
     const k = D.cur();
     if (k) { A.text(`כהן ${D.ki + 1} מתוך ${D.kohanim.length}`, 145, 160, { px: 13 }); figure(A, k, D.phase === 'dress' ? GARB[k.on.length] : null); }   // (rule 67 r1) no size text: the kohen's silhouette with dotted guides, the garments as shapes
     if (D.phase === 'dress') tiles(A).forEach((t) => { if (S.drag && S.drag.item === t.item && S.drag.s === t.s) return; A.rr(t.x, t.y, t.w, t.h, 10, 'rgba(240,236,224,.9)', '#8A6A3A', 2); garbShape(A, t.item, t.s, t.x + t.w / 2, t.y + t.h / 2, 0.48); });
     if (D.phase === 'wicks') { panel(A, 40, A.H - 170, 200, 110, '🗑 לפח'); panel(A, A.W - 240, A.H - 170, 200, 110, '🪔 סל הפתילות'); }
+    if (D.phase === 'dress' && k && k.on.length === 0 && !D.ki) { const t = tiles(A).find((q) => q.item === GARB[0] && q.s === 1), F = figBox(A); guide(A, { x: t.x + t.w / 2, y: t.y + t.h / 2 }, { x: F.x + F.w / 2, y: F.y + F.h / 2 }); }
+    if (D.phase === 'wicks' && !A.F.size) A.hand(A.W / 2, A.H / 2 + 20);
     if (S.drag) { if (S.drag.item) garbShape(A, S.drag.item, S.drag.s, S.drag.x, S.drag.y, 1); else A.text('🧺 בגד בלוי', S.drag.x, S.drag.y, { px: 18 }); }
   },
 });
@@ -177,10 +179,11 @@ export const AVTINAS_ACT = stationAct({
     if (S.men9) { /* (the real mortar, the real spices) */ } else if (TNUOT) mortar(A.g, c.x, c.y, 150); else A.disc(c.x, c.y, 150, 'rgba(90,90,96,.92)', '#C9C9D0', 6);
     if (!S.men9) for (const q of D.pool) { const f = Math.min(1, D.fine[q]), n = Math.round(14 * (1 - f)) + 3; for (let i = 0; i < n; i++) { const a = i * 2.4 + q.length, r = (q === 'crystal' ? 120 : q === 'resin' ? 135 : 60) - (q === m ? 0 : 20) - i * (q === 'bark' ? 3 : 1); if (TNUOT) { crumb(A.g, q, c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 11 : 8.5) * (1 - f * 0.6), i + q.length, q === m); continue; } A.disc(c.x + Math.cos(a) * r * 0.8, c.y + Math.sin(a) * r * 0.8, (q === 'bark' ? 7 : 5) * (1 - f * 0.6), SAMC[q], q === m ? '#FFF' : null, 1); } }
     D.pool.forEach((q, i) => { const x = A.W / 2 - (D.pool.length - 1) * 80 + i * 160, f = Math.min(1, D.fine[q]); A.text(SAM[q].name, x, A.H - 70, { px: 14, c: q === m ? '#FFD24A' : '#FFF6E0' }); A.rr(x - 50, A.H - 54, 100, 10, 5, 'rgba(255,255,255,.15)'); A.rr(x - 50, A.H - 54, 100 * f, 10, 5, f >= 0.95 ? '#9FD08A' : '#FFD24A'); });
-    if (D.phase === 'grind' && D.calls && !D.answered) A.text('"הדק היטב…" — הלמו!', c.x, c.y - 180, { px: 22, c: '#FFE9A0' });   // (rule 67 r1) the call stays until answered
-    else if (D.phase === 'grind' && D.calls && D.t - D.lastCall < 2) A.text('"היטב הדק"', c.x, c.y - 180, { px: 18, c: '#CFF0C0' });
+    if (D.phase === 'grind' && D.calls && !D.answered) A.text('"הדק היטב…" הלמו!', c.x, Math.max(118, c.y - 180), { px: 22, c: '#FFE9A0' });   // (rule 67 r1) the call stays until answered
+    else if (D.phase === 'grind' && D.calls && D.t - D.lastCall < 2) A.text('"היטב הדק"', c.x, Math.max(118, c.y - 180), { px: 18, c: '#CFF0C0' });
     A.rr(A.W - 80, 170, 40, 120, 10, 'rgba(240,236,224,.15)', '#FFE9A0', 2); A.rr(A.W - 76, 170 + 116 * (1 - Math.min(12, S.jar) / 12), 32, 116 * Math.min(12, S.jar) / 12, 8, '#C8962A'); A.text('המלאי', A.W - 60, 304, { px: 12 });
     A.rr(A.W / 2 - 100, 150, 200, 8, 4, 'rgba(255,255,255,.15)'); A.rr(A.W / 2 - 100, 150, 200 * Math.min(1, D.t / AV.T), 8, 4, '#C8962A');
+    if (m && !A.F.size) { const mv = SAM[m].move, u = A.t * 3; if (mv === 'pound') { if (A.t % 0.8 < 0.25) A.disc(c.x, c.y + 20, 30, 'rgba(255,210,74,.35)', '#FFD24A', 3); A.hand(c.x, c.y + 20); } else if (mv === 'circle') A.hand(c.x + 60 * Math.cos(u), c.y + 10 + 34 * Math.sin(u)); else guide(A, { x: c.x - 80, y: c.y + 20 }, { x: c.x + 80, y: c.y + 20 }); }
   },
 });
 
@@ -212,7 +215,7 @@ export const SHAYARA_ACT = stationAct({
       const r = D.draw(S.sel, back ? c : nx); if (r === 'ok' || r === 'gate' || r === 'back') A.snd('xpTick'); else break; }
   },
   on: { stuck(e, A) { A.buzz(40); A.snd('crack'); setTimeout(() => A.pop(A.W / 2, 200, 'נפגשו במעבר הצר: החמורים נוערים. חזרו לתכנון', '#FFC0A0'), 1500); }, arrived(e, A) { A.snd('fanfare'); } },
-  hint(D, S) { return D.phase === 'plan' ? 'בחרו שיירה וציירו את דרכה עד שער ההר. במעבר הצר רק אחת בכל פעם: "חכה כאן" ברחבה' : ''; },
+  hint(D, S) { return D.phase === 'plan' ? D.ready() ? 'הדרכים מוכנות. הקישו "צאו"' : 'ציירו באצבע דרך מן החמור עד שער ההר' : ''; },
   draw(A, D, S) {
     const G = mapG(A), M = D.map, k = (x, y) => x + ',' + y;
     if (OR) land(A, G, { W: SY.W, H: SY.H, rocks: M.rocks, up: M.up, narrow: M.narrow, plaza: M.plaza, gate: M.gate, roads: D.roads, homes: D.villages.map((v) => v.at) }); else {
@@ -236,6 +239,7 @@ export const SHAYARA_ACT = stationAct({
     D.villages.forEach((v, j) => { const P = D.paths[v.id]; let i = 0; if (S.play) { const L = S.play.R.log, b = Math.min(L.length - 1, Math.floor(S.play.t)); i = (L[b] || [])[j] || 0; } else if (D.done) i = P.length - 1; const q = cellC(G, P[Math.min(i, P.length - 1)]); if (OR) { const go = S.play && !D.done, b = go ? 2 * Math.abs(Math.sin(A.t * 9 + j)) : 0; A.disc(q.x, q.y + G.s * 0.24, G.s * 0.36, 'rgba(255,250,232,.7)', VC[v.id], 3); A.text('🫏', q.x, q.y - b, { px: G.s * 0.72, stroke: false }); A.g.save(); A.g.translate(q.x - 1, q.y - G.s * 0.12 - b); for (let w = 0; w < 5; w++) { A.g.fillStyle = w % 2 ? '#8A5E34' : '#A87848'; A.g.beginPath(); A.g.roundRect(-G.s * 0.17, -w * 2.6 * G.s / 52, G.s * 0.34, 3 * G.s / 52, 1.4); A.g.fill(); } A.g.restore(); } else { A.disc(q.x, q.y, G.s * 0.32, VC[v.id], '#FFF', 2); A.text('🫏', q.x, q.y, { px: 14, stroke: false }); } });
     if (S.play && !S.play.R.ok && S.play.R.stuck && S.play.t > S.play.R.log.length - 1) { const q = cellC(G, S.play.R.stuck.cell); A.disc(q.x, q.y, G.s * 0.5, null, '#FF3A2A', 4); }
     const R = A.right(); D.villages.forEach((v, i) => { S['v' + v.id] = bigBtn(A, 70, 190 + i * 100, '🫏', v.name, v.id === S.sel, 34); A.disc(70, 190 + i * 100, 40, null, VC[v.id], 3); });
+    if (!D.done && !S.play && (D.paths[S.sel] || []).length < 2) guide(A, cellC(G, D.villages.find((v) => v.id === S.sel).at), gp);
     S.goB = bigBtn(A, R.x, R.y, '▶', 'צאו', D.ready() && !S.play);
   },
 });

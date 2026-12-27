@@ -4,7 +4,8 @@
  * finish). No randomness. */
 import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet } from '../h158/kit158.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet, guide } from '../h158/kit158.js';
+export { either } from '../h159/kit159.js';
 import { midGet, midSave, finishAct, visitOf, quiet } from '../h158/kit158.js';
 import { TITLES, ICONS } from './plan160.js';
 export const S4 = BOOK.sB4;
@@ -37,7 +38,7 @@ export function stationAct(spec) {
       let ev = 0, ended = false;
       const hint = (A) => { A.hint = D.done ? '' : (spec.hint && spec.hint(D, S, A)) || ''; };
       const def = {
-        build(A) { A.model = D; A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h160] build', spec.k, e && e.message); } },
+        build(A) { A.model = D; A.hintY = spec.hintY || (spec.law ? 90 : 52); A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); else try { document.body.classList.add('phb-act'); } catch (e) { /* */ } try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h160] build', spec.k, e && e.message); } },
         cam(A) { return spec.cam ? spec.cam(A, D, S) : null; },
         ready(A) { hint(A); spec.ready && spec.ready(A, D, S, X); },
         claim(f, A) { if (D.done) return null; const r = spec.claim ? spec.claim(f, A, D, S, X) : null; hint(A); return r; },

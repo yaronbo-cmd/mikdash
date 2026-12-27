@@ -153,10 +153,12 @@ export const NEILAH_ACT = stationAct({
   draw(A, D, S) {
     S.bt = [];
     if (!S.tv || S.far) for (const g of NL.gates) { if (!D.gates.includes(g.k)) continue; const p = A.scr(g.x, FL + 3, g.z), dn = D.locked.includes(g.k); A.disc(p.x, p.y, 26, dn ? 'rgba(120,200,120,.6)' : 'rgba(255,210,90,.25)', D.cur === g.k ? '#FFF' : '#FFD24A', 3); A.text(dn ? '🔒' : D.lv === 1 ? D.keyOf(g.k) : '🚪', p.x, p.y, { px: 18 }); A.text(GATE_NAMES[g.k].replace('שער ', ''), p.x, p.y + 38, { px: 12 }); }
-    if (D.phase === 'tablet') { const u = Math.min(1, (S.lift || 0) / 0.7); if (!S.tv) { A.rr(A.W / 2 - 120, A.H - 130 - 30 * u, 240, 70, 10, '#E8E2D4', '#8A7A60', 3); A.disc(A.W / 2, A.H - 95 - 30 * u, 12, null, '#6A5A40', 4); } A.button(A.left().x, A.left().y, 40, '👍', { line: A.has('tl') ? '#FFD24A' : null }); A.button(A.right().x, A.right().y, 40, '👍', { line: A.has('tr') ? '#FFD24A' : null }); }
+    if (D.phase === 'tablet') { const u = Math.min(1, (S.lift || 0) / 0.7); if (!S.tv) { A.rr(A.W / 2 - 120, A.H - 130 - 30 * u, 240, 70, 10, '#E8E2D4', '#8A7A60', 3); A.disc(A.W / 2, A.H - 95 - 30 * u, 12, null, '#6A5A40', 4); } A.button(A.left().x, A.left().y, 40, '👍', { line: A.has('tl') ? '#FFD24A' : null }); A.button(A.right().x, A.right().y, 40, '👍', { line: A.has('tr') ? '#FFD24A' : null }); if (!A.F.size) for (const p of [A.left(), A.right()]) A.hand(p.x, p.y + 8); }
     if (D.phase === 'chain') S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '⛓', 'תלו'), go: () => D.hang() }];
     if (D.cur && D.step === 'key') { keyhole(A, A.W / 2, A.H - 200, D.teeth(D.keyOf(D.cur))); S.bt = D.choices(D.cur).map((k, i) => { const x = A.W / 2 + (i - 1) * 140, y = A.H - 70; keyShape(A, x, y, D.teeth(k), D.lv === 1 ? k : ''); return { x, y, r: 50, go: () => D.key(k) }; }); }
     if (D.cur && D.step !== 'key') A.text(D.step === 'close' ? '⟵ 🚪 ⟶' : '⟵ ▬ ⟶', A.W / 2, A.H - 90, { px: 34 });
+    if (D.cur && D.step !== 'key') guide(A, { x: A.W / 2 - 110, y: A.H - 80 }, { x: A.W / 2 + 90, y: A.H - 80 });
+    if (D.phase === 'gates' && !D.cur && (!S.tv || S.far) && !A.F.size) { const g = NL.gates.find((q) => D.gates.includes(q.k) && !D.locked.includes(q.k) && (D.lv < 3 || q.k !== 'moked')); if (g && D.locked.length < 2) { const p = A.scr(g.x, FL + 3, g.z); A.hand(p.x, p.y + 6); } }
   },
 });
 
@@ -165,8 +167,10 @@ function keyhole(A, x, y, t) { A.rr(x - 70, y - 34, 140, 68, 12, '#2A2018', '#8A
 function keyShape(A, x, y, t, mark) { A.disc(x - 38, y, 14, null, '#C9A23A', 5); A.rr(x - 24, y - 4, 64, 8, 4, '#C9A23A'); for (let i = 0; i < 3; i++) A.rr(x - 2 + i * 14, y + 3, 9, t[i] * 6, 2, '#C9A23A'); if (mark) A.text(mark, x - 38, y, { px: 12 }); }
 
 /* ───────── השיחין ───────── */
-const SCELL = (A) => Math.min(56, (A.W - 160) / SC.W, (A.H - 230) / SC.H);
-const scOrg = (A) => { const c = SCELL(A); return { x: A.W / 2 - c * SC.W / 2, y: 130, c }; };
+const SCELL = (A) => (A.H < 460 ? Math.min(39, (A.H - 122) / SC.H) : Math.min(56, (A.W - 160) / SC.W, (A.H - 230) / SC.H));   /* (bodkim 15: a square was 22 pixels on a phone) */
+const scOrg = (A) => { const c = SCELL(A); return { x: A.W / 2 - c * SC.W / 2, y: A.H < 460 ? 112 : 130, c }; };
+/** a column with no rock and no road, for the teaching hand */
+const scCol = (D) => { for (const x of [5, 6, 4, 7, 3, 8, 2, 9, 1, 0]) if (Array.from({ length: SC.H }, (_, y) => D.cell(x, y)).every((q) => q === 's' || q === 'f')) return x; return null; };
 const scAt = (A, f) => { const o = scOrg(A), x = SC.W - 1 - Math.floor((f.x - o.x) / o.c), y = Math.floor((f.y - o.y) / o.c); return x >= 0 && y >= 0 && x < SC.W && y < SC.H ? { x, y } : null; };
 const CELLC = { s: '#A88A5A', f: '#C8A878', r: '#7A7670', v: '#8A8478', d: '#D8C8A0' };
 export const SHICHIN_ACT = stationAct({
@@ -182,7 +186,7 @@ export const SHICHIN_ACT = stationAct({
   move(f, A, D) { const c = scAt(A, f); if (!c || (c.x === f.data.c.x && c.y === f.data.c.y)) return; if (!f.data.moved) { f.data.moved = true; D.dig(f.data.c.x, f.data.c.y); } D.dig(c.x, c.y); f.data.c = c; },
   up(f, A, D) { if (f.data.moved) return; const c = f.data.c; if (A.t - f.data.t > 0.4) { const r = D.pit(c.x, c.y); A.snd(r === 'ok' ? 'pop' : 'ui'); if (r === 'max') A.pop(A.W / 2, 164, `${D.nPits} בורות לכל היותר`); } else D.dig(c.x, c.y); },
   on: { veins(e, A) { A.pop(A.W / 2, 164, 'השרברובין נראים: עד היכן הם מגיעים'); }, rock(e, A) { A.snd('thud'); }, road(e, A) { A.pop(A.W / 2, 164, 'דרך עולי הרגל: לא חופרים עליה', '#FFC0A0'); }, dig(e, A) { A.snd('ui'); }, rain(e, A, D) { A.snd('chime'); A.pop(A.W / 2, 164, `${e.full.length} מתוך ${D.nPits} מלאים${e.spring.length ? ' · מעיין מהשרברובין!' : ''}`); }, cistern(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); } },
-  hint(D) { return `גררו לחפור תעלה מלמעלה (משם הגשם). לחיצה ארוכה = בור (${D.pits.length}/${D.nPits}). ${D.lv >= 2 ? (D.read ? 'בסוף השרברובין יש מעיין: בור שם מתמלא גם מהסלע. ' : 'הקישו על סלע: נחוניא ידע לקרוא את השרברובין. ') : ''}ואז "גשם"`; },
+  hint(D) { if (!D.dug.length) return D.lv >= 2 && !D.read ? 'הקישו על סלע: נחוניא ידע למצוא בו מים' : 'גררו מלמעלה למטה: חופרים תעלה לגשם'; if (D.pits.length < D.nPits) return `לחצו לחיצה ארוכה בסוף התעלה: בור למים (${D.pits.length}/${D.nPits})`; return 'הקישו גשם, והמים ירדו אל הבור'; },
   draw(A, D, S) {
     const o = scOrg(A), w = D.rains ? D.wet() : null;
     if (OR) hillside(A, o, SC.W, SC.H, Array.from(D.field)); A.text('☁ הגשם בא מכאן ☁', A.W / 2, o.y - 16, { px: 13 });
@@ -196,11 +200,14 @@ export const SHICHIN_ACT = stationAct({
       if (D.pits.includes(i) && OR) cistern(A, sx + o.c / 2, sy + o.c / 2, o.c * 0.38, D.full.includes(i), A.t); else if (D.pits.includes(i)) A.disc(sx + o.c / 2, sy + o.c / 2, o.c * 0.36, D.full.includes(i) ? '#5AA8E8' : '#3A2818', '#E9C46A', 2);
     }
     S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🌧', `גשם (${D.rains})`, D.pits.length > 0), go: () => D.rain() }];
+    { const f = A.has('dig'); if (f && f.data && !f.data.moved) { const u = Math.min(1, (A.t - f.data.t) / 0.4); A.disc(f.x, f.y, 12 + 16 * u, null, u >= 1 ? '#7CE08A' : '#FFD24A', 4); } }
+    { const x = scCol(D), P = (cx, cy) => ({ x: o.x + (SC.W - 1 - cx + 0.5) * o.c, y: o.y + (cy + 0.5) * o.c }); if (D.lv >= 2 && !D.read && !D.dug.length) { const i = D.field.indexOf('r'); if (i >= 0 && !A.F.size) { const p = P(i % SC.W, Math.floor(i / SC.W)); A.hand(p.x, p.y); } } else if (x != null && !D.rains) { if (!D.dug.length) guide(A, P(x, 0), P(x, SC.H - 1)); else if (!D.pits.length) { const e = D.dug[D.dug.length - 1], p = P(e % SC.W, Math.floor(e / SC.W)); if (!A.F.size) { A.disc(p.x, p.y, 12 + 14 * (A.t % 1.4) / 1.4, null, '#FFD24A', 3); A.hand(p.x, p.y); } } else if (D.pits.length >= D.nPits && !A.F.size) A.hand(A.right().x, A.right().y + 8); } }
   },
 });
 
 /* ───────── אמת המים ───────── */
 const shaftX = (A, D, i) => A.W - 120 - i * ((A.W - 240) / Math.max(1, D.shafts - 1));
+const amaY = (A) => (A.H < 460 ? 226 : A.H / 2);   // (bodkim 15: the bar lay over the shafts' heads)
 export const AMA_ACT = stationAct({
   k: 'ama', walk: 'אמת המים · מעיטם אל העזרה', quiet: false,
   stand: { x: 0, z: 40 },
@@ -210,22 +217,23 @@ export const AMA_ACT = stationAct({
   claim(f, A, D, S) {
     for (const b of S.bt || []) if (hitBtn(f, b)) { b.go(); return null; }
     if (D.phase === 'fix') { S.hold = A.t; return 'fix'; }
-    if (D.phase === 'find') { const y = A.H / 2; for (let i = 0; i < D.shafts; i++) if (Math.abs(f.x - shaftX(A, D, i)) < 30 && Math.abs(f.y - (y - 50)) < 50) { const r = D.open(i); if (r) A.snd(r === 'flow' ? 'chime' : 'thud'); return null; } for (let i = 0; i < D.shafts; i++) { const mx = i + 1 < D.shafts ? (shaftX(A, D, i) + shaftX(A, D, i + 1)) / 2 : shaftX(A, D, i) - 50; if (Math.abs(f.x - mx) < 26 && Math.abs(f.y - (y + 60)) < 30) { const r = D.mark(i); if (r === 'wrong') A.pop(A.W / 2, 164, 'לא כאן', '#FFC0A0'); return null; } } }
+    if (D.phase === 'find') { const y = amaY(A); for (let i = 0; i < D.shafts; i++) if (Math.abs(f.x - shaftX(A, D, i)) < 34 && f.y > y - 130 && f.y < y + 14) { const r = D.open(i); if (r) A.snd(r === 'flow' ? 'chime' : 'thud'); return null; } for (let i = 0; i < D.shafts; i++) { const mx = i + 1 < D.shafts ? (shaftX(A, D, i) + shaftX(A, D, i + 1)) / 2 : shaftX(A, D, i) - 50; if (Math.abs(f.x - mx) < 26 && Math.abs(f.y - (y + 60)) < 30) { const r = D.mark(i); if (r === 'wrong') A.pop(A.W / 2, 164, 'לא כאן', '#FFC0A0'); return null; } } }
     return null;
   },
   frame(dt, A, D, S) { if (D.phase === 'fix' && S.hold && A.t - S.hold > 0.9) { S.hold = null; const r = D.fix('seal'); A.snd(r === 'wrong' ? 'thud' : 'pop'); } },
   move(f, A, D, S) { if (f.role === 'fix' && Math.abs(f.x - f.x0) > 30) S.hold = null; },
   up(f, A, D, S) { if (f.role !== 'fix') return; S.hold = null; if (Math.abs(f.x - f.x0) > 60) { S.sw = (S.sw | 0) + 1; A.snd('ui'); if (S.sw >= 3) { S.sw = 0; D.fix('sweep'); } } },
   on: { found(e, A) { A.snd('starPop'); A.pop(A.W / 2, 164, 'נמצא! עכשיו מתקנים בידיים'); }, flows(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); }, stillBad(e, A) { A.pop(A.W / 2, 164, 'לא זה התיקון', '#FFC0A0'); } },
-  hint(D) { return D.phase === 'find' ? `הקישו על פיר: מים = התקלה הלאה; יבש = לפני. כמה שפחות פתיחות (יעד ${D.par}). ואז הקישו על המקום ⬇ בין הפירים` : 'סתימה: גרפו בשלוש החלקות. דליפה: לחיצה ארוכה סותמת בסיד'; },
+  hint(D) { if (D.phase !== 'find') return D.lv < 3 ? 'המים סתומים! החליקו שלוש פעמים, וגרפו' : 'סתימה? החליקו שלוש פעמים. דליפה? לחצו ארוך'; const o = Object.values(D.opened); return !o.length ? 'המים נעצרו בדרך. הקישו על פיר: יש בו מים?' : o.includes('flow') && o.includes('dry') ? 'הקישו על החץ שבין פיר עם מים לפיר יבש' : o.includes('flow') ? 'יש מים: התקלה בהמשך. בדקו פיר הלאה' : 'יבש: התקלה לפני כן. בדקו פיר קודם'; },
   draw(A, D, S) {
-    S.bt = []; const y = A.H / 2;
+    S.bt = []; const y = amaY(A);
     if (OR) aqueduct(A, y, Array.from({ length: D.shafts })); else A.rr(80, y - 10, A.W - 160, 20, 10, 'rgba(120,110,90,.8)', '#5A4A30', 2); A.text('עיטם ⟵', A.W - 60, y - 30, { px: 13 }); A.text('⟵ העזרה', 80, y - 30, { px: 13 });
     if (D.kind === 'leak' && D.wetPatch() != null) { const x = shaftX(A, D, Math.min(D.shafts - 1, D.wetPatch())); A.disc(x + 20, y - 26, 16, 'rgba(80,140,200,.35)'); }
     for (let i = 0; i < D.shafts; i++) { const x = shaftX(A, D, i), o = D.opened[i]; if (OR) { well(A, x, y, !!o, o === 'flow', A.t); if (!o) A.text(String(i + 1), x, y - 128, { px: 17 }); } else { A.rr(x - 16, y - 90, 32, 80, 8, o ? 'rgba(40,30,20,.9)' : 'rgba(160,150,130,.9)', '#E9C46A', 2); A.text(o === 'flow' ? '💧' : o === 'dry' ? '—' : String(i + 1), x, y - 50, { px: 18 }); } if (D.phase === 'find' && i < D.shafts) { const mx = i + 1 < D.shafts ? (x + shaftX(A, D, i + 1)) / 2 : x - 50; A.text('⬇', mx, y + 60, { px: 18, c: '#FFE9A0' }); } }
-    A.text(`פתיחות ${D.opens}`, A.W / 2, y + 110, { px: 14 });
+    if (D.phase === 'find') A.text(`פתיחות ${D.opens} · יעד ${D.par}`, A.W / 2, y + 110, { px: 14 });
+    if (D.phase === 'find' && D.lv === 1 && !A.F.size) { const fl = Object.keys(D.opened).filter((k) => D.opened[k] === 'flow').map(Number), dr = Object.keys(D.opened).filter((k) => D.opened[k] === 'dry').map(Number), a = fl.length ? Math.max(...fl) : -1, b = dr.length ? Math.min(...dr) : D.shafts; if (b - a > 1) { const i = Math.floor((a + b) / 2); A.hand(shaftX(A, D, i), y - 40); } else if (a >= 0) A.hand(a + 1 < D.shafts ? (shaftX(A, D, a) + shaftX(A, D, a + 1)) / 2 : shaftX(A, D, a) - 50, y + 66); }
     if (D.phase === 'fix') {   // (the fix by hand: the blockage swept in three swipes, the leak sealed by a long press with lime)
       const sp = shaftX(A, D, Math.min(D.shafts - 1, Math.floor(D.fault))) - 40; A.disc(sp, y, 30 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3);
-      A.text(`🧹 החלקות ${S.sw | 0}/3   ·   🧱 לחיצה ארוכה`, A.W / 2, y + 150, { px: 15 }); if (S.hold) A.disc(sp, y, 34 * Math.min(1, (A.t - S.hold) / 0.9), 'rgba(230,230,220,.6)'); }
+      A.text(`🧹 החלקות ${S.sw | 0}/3${D.lv === 3 ? '   ·   🧱 לחיצה ארוכה' : ''}`, A.W / 2, Math.min(y + 150, A.H - 14), { px: 15 }); if (D.kind === 'block') guide(A, { x: sp - 60, y: y + 6 }, { x: sp + 70, y: y + 6 }); if (S.hold) A.disc(sp, y, 34 * Math.min(1, (A.t - S.hold) / 0.9), 'rgba(230,230,220,.6)'); }
   },
 });

@@ -5,7 +5,7 @@ import { mumPic } from '../olam/tnu-mum.js';   // ── tzevet-10 ──
 import { TNUOT as TN8 } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { bundleMesh } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, midSave, midGet, finishAct, LIFT, lift, tag } from '../h157/kit157.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, midSave, midGet, finishAct, LIFT, lift, tag, guide } from '../h157/kit157.js';
 import { quiet as quiet157 } from '../h157/kit157.js';
 import { OR } from '../olam/tnu-or.js'; import { logMesh10 } from '../olam/tnu-even.js'; let N10 = 0;
 export const S2 = BOOK.sB2;

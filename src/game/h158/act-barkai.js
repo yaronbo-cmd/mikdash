@@ -74,7 +74,7 @@ export const BARKAI_ACT = {
       },
       move(f, A) {
         if (f.role === 'look') D.view(f.data.yaw + (f.x - f.x0) * 0.22 / D.zoom);
-        if (f.role === 'zoom') D.view(D.yaw, f.data.zoom - (f.y - f.y0) / (DP.slider / 2));
+        if (f.role === 'zoom') D.view(D.yaw, f.data.zoom + (f.y - f.y0) / (DP.slider / 2));
         if (f.role === 'turn') lambs[cur].rotation.y = f.data.y0 + (f.x - f.x0) / 70;
         if (f.role === 'torch') tor = { x: f.x, y: f.y };
         if (f.role === 'cup') cupAt = { x: f.x, y: f.y };
@@ -90,7 +90,8 @@ export const BARKAI_ACT = {
           if (fireM.visible) fireM.scale.setScalar(1 + 0.3 * Math.sin(A.t * 13));
           if (!E) clouds.forEach((c, i) => { const u = ((D.clock / BK.CLOUD) + i * 0.25) % 1; const d = dirOf(BK.HEBRON - 40 + 80 * u); c.position.set(B.eye[0] + d.x * B.far * 0.85, 70 + i * 6, B.eye[2] + d.z * B.far * 0.85); c.visible = D.hidden() || Math.abs(u - 0.5) > 0.3; });
         } else if (camPh !== D.phase) {
-          camPh = D.phase; restoreFov(); if (E) { zmanHold(null); E.g.visible = false; for (const k of look2) k.visible = false; }
+          camPh = D.phase; restoreFov(); if (E) { zmanHold('dawn');   // (27.12: the day stays: with the hold let go the night came back at once)
+            E.g.visible = false; for (const k of look2) k.visible = false; }
           if (D.phase === 'blast') { memune.visible = true; X.shot(SH.cam.eye, SH.cam.aim, 1.2); } else X.shot(TL.cam.eye, TL.cam.aim, 1.4);
           hintFor(A);
         }
@@ -116,7 +117,7 @@ export const BARKAI_ACT = {
         if (D.phase === 'barkai') {
           const b = callBtn(A); A.button(b.x, b.y, 50, '🌄', { label: 'ברקאי!', fill: D.dawn >= 1 ? 'rgba(192,138,26,.85)' : 'rgba(30,20,10,.6)' });
           const L = A.left(); A.vslider(L.x, L.y - 150, (D.zoom - 1) / 2, { icon: '🔭', label: 'משקפת' });
-          const d7 = dirOf(BK.HEBRON), h = E ? A.scr(B.eye[0] + d7.x * 900, B.eye[1] + 118, B.eye[2] + d7.z * 900) : A.scr(H.x, 80, H.z); if (h.on !== false && D.dawn > 0.6) A.text('חברון', h.x, h.y - 30, { px: 13, c: '#FFE9A0' });
+          const d7 = dirOf(BK.HEBRON), h = E ? A.scr(B.eye[0] + d7.x * 900, B.eye[1] + 118, B.eye[2] + d7.z * 900) : A.scr(H.x, 80, H.z); if (h.on !== false && D.dawn > 0.6) A.text('חברון', h.x, Math.max(142, h.y - 30), { px: 13, c: '#FFE9A0' });
           A.text(D.dawn < 0.2 ? 'חושך. הביטו מזרחה' : D.dawn < 1 ? 'המזרח מתבהר…' : 'האור הגיע. איפה חברון?', A.W / 2, 106, { px: 15 });
         }
         if (D.phase === 'lamb') {
@@ -139,7 +140,7 @@ export const BARKAI_ACT = {
     function aimOf() { const d = dirOf(D.yaw); return [B.eye[0] + d.x * 120, B.eye[1] - 14 + (E ? 20 * Math.min(1, (D.zoom - 1) / 0.6) : 0), B.eye[2] + d.z * 120]; }   // (nearer: the gaze rises to the hills)
     function hintFor(A) { A.hint = D.phase === 'barkai' ? 'ימין: הזיזו את המבט לאורך האופק. שמאל: משקפת. קראו "ברקאי" כשהאור מגיע לחברון' : D.phase === 'lamb' ? 'ימין: האבוקה על הטלה. שמאל: לסובב. בחרו את התמים' : D.phase === 'cup' ? 'שמאל: החזיקו את כוס הזהב בטבעת שליד פי הטלה' : D.phase === 'blast' ? 'שלוש תקיעות לפתיחת השערים: הקישו כשהממונה מסמן' : ''; }
     function callBtn(A) { const R = A.right(); return { x: R.x, y: R.y - 10 }; }
-    function pickBtn(A, i) { const l = lambs[i]; if (!l) return null; const s = A.scr(l.position.x, FL - 0.4, l.position.z); return { x: s.x, y: s.y + 26 }; }
+    function pickBtn(A, i) { const l = lambs[i]; if (!l) return null; const s = A.scr(l.position.x, FL - 0.4, l.position.z); return { x: Math.max(50, Math.min(A.W - 50, s.x)), y: Math.min(A.H - 52, s.y + 26) }; }
     function lambAt(A, x, y) { let best = -1, bd = 90; lambs.forEach((l, i) => { const s = A.scr(l.position.x, FL + 1, l.position.z), d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = i; } }); return best; }
     function worldSpot(i, s) { const l = lambs[i], [lx, ly, lz] = SPOTL[s], a = l.rotation.y; const c = Math.cos(a), si = Math.sin(a); return { x: l.position.x + lx * c + lz * si, y: FL + ly, z: l.position.z - lx * si + lz * c }; }
     function spotAt(A, i, p) { let best = null, bd = 40; for (const s of Object.keys(SPOTL)) { const w = worldSpot(i, s), q = A.scr(w.x, w.y, w.z), d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = s; } } return best; }

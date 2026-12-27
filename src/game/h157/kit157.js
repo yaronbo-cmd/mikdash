@@ -122,6 +122,13 @@ export const LIFT = 72;
 export const lift = (y) => { const H = globalThis.innerHeight || 360; return LIFT * Math.max(0, Math.min(1, (H - 14 - y) / 110)); };
 /** a finger that starts anywhere: the first takes the nearer side, the second the other (two thumbs, or two fingers of one hand) */
 export const sideOf = (A, f, mid, a, b) => (A.has(a) ? (A.has(b) ? null : b) : A.has(b) ? a : f.x < mid ? a : b);
+/** the teaching hand: while no finger is on the screen it shows the drag itself, from a to b (27.12: in five works of six the testers of
+ *  wave 10 saw no hand at all and guessed) */
+export function guide(A, a, b) {
+  if (A.F.size) { A.guide0 = A.t; return; }
+  const t = A.t - (A.guide0 || 0) - 1; if (t < 0) return;
+  const u = Math.min(1, (t % 2.4) / 1.5), e = u * u * (3 - 2 * u); A.hand(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e);
+}
 /** the caption's line in a station of the shift, right under the hint (the picture's work begins below it) */
 export const CAP = 106;
 /** the world quiet for an act (rule: no idle figures; the altar's smoke column was a white wall over the altar's top at night): the

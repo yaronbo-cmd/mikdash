@@ -29,7 +29,7 @@ export const TAPUACH_ACT = {
     const cellXZ = (x, y) => ({ x: P.x + (x - half) * C, z: P.z + (y - half) * C });
     const sideXZ = (x, y) => ({ x: P.sides.x + (y - (D.SH - 1) / 2) * 1.2, z: P.sides.z + (x - (D.SW - 1) / 2) * 1.2 });
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = D; THREE9 = A.T;
         for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const p = cellXZ(x, y), b = A.box(C * 0.96, 1, C * 0.96, A.mat('#CFC8BC', { flatShading: true }), p.x, TOP, p.z); cols.push(b); if (TNUOT) A.G.remove(b); }
         if (TNUOT) { ash = ashField(A.T, G, C); ash.position.set(P.x, TOP + 0.02, P.z); A.G.add(ash); raker = kohenMesh(A); raker.userData.own7 = true; raker.position.set(P.x - 4, TOP, P.z - half * C - 1.6); A.G.add(raker); }   // ── tzevet-8 ── (one soft heap that is raked and grows: they were grey cubes)
@@ -95,11 +95,11 @@ export const TAPUACH_ACT = {
           A.button(b.turn.x, b.turn.y, 40, '⟳', { label: 'סיבוב' }); A.button(b.sovev.x, b.sovev.y, 36, '↷', { label: 'לסובב' });
           if (drag && hold != null) { const at = drop(A); const pc = D.pieces[hold]; const cells = D.cellsOf(pc); const ok = at && D.canPut(hold, at.ax, at.ay); if (at) for (const [x, y] of cells) { const p = sideXZ(x + at.ax, y + at.ay); const q = A.scr(p.x, TOP + 0.1, p.z); A.disc(q.x, q.y, 12, ok ? 'rgba(255,210,90,.7)' : 'rgba(230,70,50,.6)'); } A.text('⬛', drag.x, drag.y, { px: 30, stroke: false }); }
           const q = pieces[sel] && A.scr(pieces[sel].position.x, TOP + 1.2, pieces[sel].position.z); if (q && !drag) A.disc(q.x, q.y, 30, null, '#FFD24A', 3);
-          A.text(`בצדדים: ${D.pieces.filter((p) => p.at).length} · לסובב: ${D.pieces.filter((p) => p.sovev).length}`, A.W / 2, 150, { px: 15 });
+          A.text(`בצדדים: ${D.pieces.filter((p) => p.at).length} · לסובב: ${D.pieces.filter((p) => p.sovev).length}`, A.W / 2, 106, { px: 15 });
         }
         if (D.phase === 'cone') {
           const f = A.has('swipe'); if (f && f.data.pts.length > 1) { const a = f.data.pts[0], b = f.data.pts[f.data.pts.length - 1]; A.seg({ x: a[0], y: a[1] }, { x: b[0], y: b[1] }, 'rgba(230,225,215,.75)', 10); }
-          A.text(lv === 3 ? 'תפוח גבוה ויפה — נוי למזבח' : 'ערמו את האפר לחרוט באמצע. מקומות המערכות נשארים נקיים', A.W / 2, 150, { px: 15 });
+          A.text(lv === 3 ? 'תפוח גבוה ויפה — נוי למזבח' : 'ערמו את האפר לחרוט באמצע. מקומות המערכות נשארים נקיים', A.W / 2, 106, { px: 15 });
         }
       },
       at() { return { x: P.x, y: TOP + 2, z: P.z }; },

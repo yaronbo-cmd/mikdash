@@ -35,7 +35,7 @@ export const SHELAMIM_ACT = {
     let ev = 0, owner = null, beast = null, torch = null, tor = null, drag = null, held = null, screen = null, blood = 0, walkers = [], parts = {}, bowls = {}, phaseCam = '', wave = null, leaving = 0, family = null, board = null, busy = [], men9 = null; const Y9 = GOVA1 && TNUOT;
     const at0 = { x: GATE.x, z: GATE.z + 1.2 };
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = C;
         // the court seen from high at night: a moon-and-torches light over it while the owner is led (the probe: a black court)
         courtLight = new A.T.PointLight('#E8DCC8', 0, 110, 1.4); courtLight.position.set(-28, FL + 34, 2); A.G.add(courtLight);
@@ -131,7 +131,7 @@ export const SHELAMIM_ACT = {
       draw(g, A) {
         const step = ['inspect', 'semicha', 'place', 'blood', 'sort', 'wave', 'burn', 'end'].indexOf(C.phase) + 1;
         // (the card's name rides on the step line: the top strip belongs to the game's own bar)
-        A.rr(A.W / 2 - 150, 134, 300, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text(`שלמים: בכל העזרה · שלב ${Math.min(7, step)} מתוך 7`, A.W / 2, 150, { px: 15, c: '#FFE9A0' });
+        A.rr(A.W / 2 - 150, 134, 300, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text(`שלמים: בכל העזרה · שלב ${Math.min(7, step)} מתוך 7`, A.W / 2, 106, { px: 15, c: '#FFE9A0' });
         if (C.phase === 'inspect') { const b = btns(A); A.button(b.tamim.x, b.tamim.y, 40, '✓', { label: 'תמים' }); A.button(b.mum.x, b.mum.y, 40, '✗', { label: 'בעל מום' }); if (tor) { A.disc(tor.x, tor.y, 46, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); if (earNear(A, tor)) lens(A, tor.x, tor.y, '👂', !!C.mum, C.mum ? 'נפגמה אזנו מן הסחוס' : '', true); } }
         if (C.phase === 'semicha') { const H = A.scr(beast.position.x - 1.05, FL + 1.4, beast.position.z); for (const [s, dx] of [['L', -40], ['R', 40]]) A.disc(H.x + dx, H.y, SH.LOCK, C.lock[s] ? 'rgba(255,210,90,.4)' : 'rgba(255,233,160,.12)', '#FFD24A', 3); }
         if (C.phase === 'place') {

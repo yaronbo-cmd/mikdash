@@ -33,7 +33,7 @@ export const EVARIM_ACT = {
     let ev = 0, kohen = null, part = null, placed = [], drag = null, salt = [], keveshSalt = [], rain = [], last = null, row = 0;
     const walkZ = (pos) => E.zFoot + 6 - (E.zFoot + 6 - zOfU(0.1)) * (pos / D.total());
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = D;
         kohen = kohenMesh(A); kohen.position.set(E.x0 + 4, FL, E.zFoot + 6);
         part = TNUOT ? share((D.li | 0) % 5) : wrapMesh(A, 1.0, 0.5, 0.8); kohen.add(part); part.position.set(0, TNUOT ? 1.95 : 1.7, 0.6);
@@ -97,17 +97,17 @@ export const EVARIM_ACT = {
         A.drain(D, () => A.at());
       },
       draw(g, A) {
-        if (D.phase === 'kevesh') { A.text('גשם (לוח היום): קודם זורים מלח על הכבש שלא יחליקו', A.W / 2, 150, { px: 15 }); }
+        if (D.phase === 'kevesh') { A.text('גשם (לוח היום): קודם זורים מלח על הכבש שלא יחליקו', A.W / 2, 106, { px: 15 }); }
         if (D.phase === 'walk') {
           const L = LOADS[D.loadK()], b = stepBtn(A), beat = (A.t % L.beat) / L.beat;
           A.button(b.x, b.y, 46 + 8 * (1 - beat), '👣', { label: L.name });
           const c = A.left(), k = A.scr(kohen.position.x, kohen.position.y + 3.6, kohen.position.z);
           A.disc(k.x, k.y, 50, 'rgba(30,20,10,.35)', D.wobble ? '#FF8A4A' : '#FFE9A0', 3); A.disc(k.x, k.y, 18, 'rgba(255,210,90,.18)', '#FFD24A', 2); A.disc(k.x + Math.max(-1.6, Math.min(1.6, D.cog / 1.25)) * 50, k.y, 11, D.wobble ? '#FF8A4A' : '#FFD24A');
           A.text('⇆ כובד', c.x, c.y, { px: 16 });
-          A.text(`${L.name} · ${D.li + 1} מתוך ${D.list.length}`, A.W / 2, 150, { px: 15 });
+          A.text(`${L.name} · ${D.li + 1} מתוך ${D.list.length}`, A.W / 2, 106, { px: 15 });
         }
-        if (D.phase === 'place') { const z = zOfU(PLACES[D.loadK()]); if (lv === 1) { const s = A.scr(E.west, yAt(z), z); A.disc(s.x, s.y, 26, null, '#FFD24A', 3); } if (drag) A.text('⬜', drag.x, drag.y, { px: 36, stroke: false }); else { const R = A.right(); A.text('⬜', R.x, R.y, { px: 36, stroke: false }); A.hand(R.x, R.y); } A.text('מחצי כבש ולמטה, במערבו', A.W / 2, 150, { px: 15 }); }
-        if (D.phase === 'salt') { const pm = placed[placed.length - 1]; if (pm) { for (let i = 0; i < EV.CELLS; i++) { const q = cellScr(A, i); const v = D.salt[i]; A.disc(q.x, q.y, 10, v > EV.HI ? 'rgba(255,255,255,.95)' : v >= EV.LO ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.15)', v > EV.HI ? '#FF8A4A' : null, 2); } } A.text('שכבה דקה ושווה — לא מעט מדי ולא הרבה מדי', A.W / 2, 150, { px: 15 }); }
+        if (D.phase === 'place') { const z = zOfU(PLACES[D.loadK()]); if (lv === 1) { const s = A.scr(E.west, yAt(z), z); A.disc(s.x, s.y, 26, null, '#FFD24A', 3); } if (drag) A.text('⬜', drag.x, drag.y, { px: 36, stroke: false }); else { const R = A.right(); A.text('⬜', R.x, R.y, { px: 36, stroke: false }); A.hand(R.x, R.y); } A.text('מחצי כבש ולמטה, במערבו', A.W / 2, 106, { px: 15 }); }
+        if (D.phase === 'salt') { const pm = placed[placed.length - 1]; if (pm) { for (let i = 0; i < EV.CELLS; i++) { const q = cellScr(A, i); const v = D.salt[i]; A.disc(q.x, q.y, 10, v > EV.HI ? 'rgba(255,255,255,.95)' : v >= EV.LO ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.15)', v > EV.HI ? '#FF8A4A' : null, 2); } } A.text('שכבה דקה ושווה — לא מעט מדי ולא הרבה מדי', A.W / 2, 106, { px: 15 }); }
       },
       at() { return { x: E.west, y: FL + 6, z: zOfU(0.4) }; },
       dbg() { return { phase: D.phase, li: D.li, pos: D.pos, cog: +D.cog.toFixed(2), wobble: D.wobble, pts: D.pts, done: D.done }; },

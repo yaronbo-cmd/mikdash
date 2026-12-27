@@ -30,7 +30,7 @@ export const MINCHA_ACT = {
     let ev = 0, vessel = null, flour = null, drag = null, held = null, phaseCam = '', smoke = 0, kohanim = [], owner = null, lastTone = -1, tray = null, men9 = null, grainsLeft = MN.GRAINS;
     const V = C.V;
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = C; const T = A.T;
         if (TNUOT) { const t = tableMesh(T, GOVA1 ? 6.8 : 7.4, GOVA1 ? 2.9 : 4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs; Shekalim 6:4)
         A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
@@ -93,7 +93,7 @@ export const MINCHA_ACT = {
         A.drain(C, () => A.at());
       },
       draw(g, A) {
-        if (C.phase === 'which' || C.phase === 'pour') { A.rr(A.W / 2 - 110, 134, 220, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text('מנחה: אין דם — קמיצה', A.W / 2, 150, { px: 15, c: '#FFE9A0' }); }
+        if (C.phase === 'which' || C.phase === 'pour') { A.rr(A.W / 2 - 110, 134, 220, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text('מנחה: אין דם — קמיצה', A.W / 2, 106, { px: 15, c: '#FFE9A0' }); }
         if (C.phase === 'which') {
           const v = { x: A.W - 130, y: 330 }; A.disc(v.x, v.y - 120, 52, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.text(C.kind === 'marcheshet' ? '🍲' : C.kind === 'machavat' ? '🍳' : C.kind === 'solet' ? '🥣' : '🫓', v.x, v.y - 122, { px: 40, stroke: false }); A.text(`${V.vessel} · ${V.look}`, v.x, v.y - 186, { px: 14, c: '#FFE9A0' });
           MKEYS.forEach((k, i) => { const b = whichXY(A, i); A.rr(b.x - 62, b.y - 22, 124, 44, 14, 'rgba(30,20,10,.7)', '#FFE9A0', 2); A.text(MINCHOT[k].name, b.x, b.y, { px: 13 }); });
@@ -110,7 +110,7 @@ export const MINCHA_ACT = {
           for (const [u, lbl] of [[MN.MID - MN.BAND, 'חסר'], [MN.MID, 'קומץ'], [MN.MID + MN.BAND, 'יתר']]) { const on = lbl === 'קומץ' && C.zone() === 'kometz'; A.seg({ x: L.x - 46, y: lineY(u) }, { x: L.x + 46, y: lineY(u) }, on ? '#FFD24A' : 'rgba(80,60,30,.8)', on ? 4 : 2); A.text(lbl, L.x + 66, lineY(u), { px: 12, c: on ? '#FFE9A0' : '#FFF6E0' }); }
           if (C.phase === 'wipe') { A.text('⇆ החליקו מעל הכף: מוחקים', L.x, L.y + 110, { px: 16, c: '#FFE9A0' }); for (let i = 0; i < 4; i++) A.disc(L.x + (i % 2 ? 48 : -48), lineY(1) + 10 + i * 12 + (A.t * 40 % 30), 4, '#FFF2CC'); }
           const R2 = A.right(); if (men9) { /* (his own hand) */ } else if (TNUOT) palm(A, R2.x, R2.y + d * 120 - 60, 24, 1, { turn: Math.PI }); else A.text('✋', R2.x, R2.y + d * 120 - 60, { px: 40, stroke: false }); if (C.phase === 'kemitza' && d === 0) A.hand(R2.x, R2.y - 60);
-          A.text(V.vessel + (lv >= 2 ? ' · העומק לפי הכלי' : ''), A.W / 2, 150, { px: 15 });
+          A.text(V.vessel + (lv >= 2 ? ' · העומק לפי הכלי' : ''), A.W / 2, 106, { px: 15 });
         }
         if (C.phase === 'gather') { const L = lensXY(A); A.disc(L.x, L.y, 60, 'rgba(240,236,220,.9)', '#FFD24A', 3); A.text(`קומץ · לבונה ${C.grains} מתוך ${MN.GRAINS}`, L.x, L.y + 80, { px: 14 }); for (let i = 0; i < grainsLeft; i++) { const p = { x: A.W - 120 - (i % 3) * 34, y: A.H - 160 + Math.floor(i / 3) * 34 }; A.text('⚪', p.x, p.y, { px: 22, stroke: false }); } if (drag) A.text('⚪', drag.x, drag.y, { px: 26, stroke: false }); }
         if (C.phase === 'burn') { const s = A.scr(PY.x, TOP + 0.6, PY.z); A.disc(s.x, s.y, 34, 'rgba(255,140,60,.18)', '#FFB050', 3); if (drag) A.text('🥄', drag.x, drag.y, { px: 34, stroke: false }); else { const R = A.right(); A.text('🥄', R.x, R.y, { px: 34, stroke: false }); A.hand(R.x, R.y); } }

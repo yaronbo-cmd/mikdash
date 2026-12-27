@@ -33,7 +33,7 @@ export const MAARACHA2_ACT = {
     { const d = midGet({ X }, 'maaracha2'); if (d) D.restore(d); }
     let ev = 0, logs = {}, cap = null, fill = null, line = null, spill = null, flame = null, big = null, drag = null, held = null, lensOn = null, coal = 0, flick = 0, bigLogs = 0, pr = null;
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = D;
         D.heap.forEach((q, i) => { const g = logMesh(A, q.w, q.thick, 2.6, q.crack); g.rotation.y = Math.PI / 2; g.position.set(H.x + (i % 3) * 1.1, TOP + 0.3 + Math.floor(i / 3) * 0.5, H.z - 1 + Math.floor(i / 3) * 0.3); logs[q.id] = g; g.userData.home = g.position.clone(); });
         // the se'ah: a wooden measure, its gold line at the target, the coals inside rising
@@ -111,7 +111,7 @@ export const MAARACHA2_ACT = {
       },
       draw(g, A) {
         if (D.phase === 'build') {
-          A.text(`בסאה: ${D.fill()} מתוך ${D.target}`, A.W / 2, 150, { px: 16, c: D.fill() > D.target ? '#FFC0A0' : '#FFE9A0' });
+          A.text(`בסאה: ${D.fill()} מתוך ${D.target}`, A.W / 2, 106, { px: 16, c: D.fill() > D.target ? '#FFC0A0' : '#FFE9A0' });
           if (lensOn && held) { const q = D.heap.find((x) => x.id === held); lens(A, lensOn.x, lensOn.y, q.w === 'teena' ? '🪵' : q.w === 'zayit' ? '🫒' : q.w === 'gefen' ? '🍇' : '🪵', q.crack || q.w !== 'teena', q.crack ? 'סדק בקליפה' : `${WOODS[q.w] ? WOODS[q.w].name : q.w}: ${WOODS[q.w] ? WOODS[q.w].look : ''}`, true); A.text(`עובי ${q.thick} · ${q.thick} סאין`, lensOn.x, lensOn.y - 30, { px: 13 }); }
           if (drag && !pr) A.text('🪵', drag.x, drag.y, { px: 36, stroke: false });
           const s = A.scr(SE.x, TOP + 2.8, SE.z); A.text('הסאה', s.x, s.y, { px: 13 });
@@ -120,7 +120,7 @@ export const MAARACHA2_ACT = {
         if (D.phase === 'light') {
           const L = A.left(); A.hslider(L.x - 80, L.y, (D.tilt + 1) / 2, { label: 'הטיית הלהבה' });
           if (D.wait) { const w = D.gapWay(D.at), q = A.scr(flame.position.x, TOP + 1.8, flame.position.z); A.text(w > 0 ? '➡' : w < 0 ? '⬅' : '⬆', q.x + (w || 0) * 30, q.y - 20 + 4 * Math.sin(A.t * 8), { px: 30, c: '#FFB050' }); }
-          A.text(`הלהבה עברה ${D.at} מתוך ${D.laid.length} גזרים`, A.W / 2, 150, { px: 15 });
+          A.text(`הלהבה עברה ${D.at} מתוך ${D.laid.length} גזרים`, A.W / 2, 106, { px: 15 });
         }
       },
       at() { return { x: P.x, y: TOP + 2, z: P.z }; },

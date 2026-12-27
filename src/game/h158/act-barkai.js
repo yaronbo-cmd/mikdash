@@ -35,7 +35,7 @@ export const BARKAI_ACT = {
     let ev = 0, dawnM = null, hebronM = null, moonM = null, fireM = null, clouds = [], lambs = [], cur = 1, tor = null, cupAt = null, waves = [], camPh = '', fov0 = null, memune = null, E = null, men9 = null, look2 = [];
     const H = (() => { const d = dirOf(BK.HEBRON); return { x: B.eye[0] + d.x * B.far, z: B.eye[2] + d.z * B.far }; })();
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = D; const T = A.T;
         // the east's light: a wide band low over the eastern horizon; Hebron's hilltop; the moon; the shepherds' fire; clouds
         dawnM = new T.Mesh(new T.SphereGeometry(B.far * 1.1, 24, 8, -Math.PI / 2.2, Math.PI / 1.1, Math.PI / 2 - 0.06, 0.2), new T.MeshBasicMaterial({ color: '#2A2A55', side: T.BackSide, transparent: true, opacity: 0.0 }));
@@ -117,18 +117,18 @@ export const BARKAI_ACT = {
           const b = callBtn(A); A.button(b.x, b.y, 50, '🌄', { label: 'ברקאי!', fill: D.dawn >= 1 ? 'rgba(192,138,26,.85)' : 'rgba(30,20,10,.6)' });
           const L = A.left(); A.vslider(L.x, L.y - 150, (D.zoom - 1) / 2, { icon: '🔭', label: 'משקפת' });
           const d7 = dirOf(BK.HEBRON), h = E ? A.scr(B.eye[0] + d7.x * 900, B.eye[1] + 118, B.eye[2] + d7.z * 900) : A.scr(H.x, 80, H.z); if (h.on !== false && D.dawn > 0.6) A.text('חברון', h.x, h.y - 30, { px: 13, c: '#FFE9A0' });
-          A.text(D.dawn < 0.2 ? 'חושך. הביטו מזרחה' : D.dawn < 1 ? 'המזרח מתבהר…' : 'האור הגיע. איפה חברון?', A.W / 2, 150, { px: 15 });
+          A.text(D.dawn < 0.2 ? 'חושך. הביטו מזרחה' : D.dawn < 1 ? 'המזרח מתבהר…' : 'האור הגיע. איפה חברון?', A.W / 2, 106, { px: 15 });
         }
         if (D.phase === 'lamb') {
           for (let i = 0; i < lambs.length; i++) { const p = pickBtn(A, i); if (!p) continue; if (D.lambs[i].pre) A.text('נבדק בלשכה: מום', p.x, p.y, { px: 13, c: '#DDE6FF' }); else A.button(p.x, p.y, 30, '✓', { label: 'תמים', px: 20, line: i === cur ? '#FFD24A' : undefined }); }
           if (tor) { A.disc(tor.x, tor.y, 40, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); const s = spotAt(A, cur, tor); if (s) { const r = D.lens(cur, s, sideOf(cur)); const nb = cur === 0 ? 1 : cur - 1; const r2 = D.lambs[nb] && !D.lambs[nb].pre ? D.lens(nb, s, sideOf(nb)) : null; { const w = worldSpot(cur, s), fq = A.scr(w.x, w.y, w.z); pairLens(A, tor.x, tor.y, ICON[s], !!r.mum, r.mum ? BMUM[r.mum].name : 'השוו: זה מול השכן', !!(r2 && r2.mum), fq); } } }
-          A.text(lv === 3 ? 'יש מום שרואים רק מצד אחד: סובבו (שמאל)' : 'מי מהם תמים? השוו פרט מול פרט', A.W / 2, 150, { px: 15 });
+          A.text(lv === 3 ? 'יש מום שרואים רק מצד אחד: סובבו (שמאל)' : 'מי מהם תמים? השוו פרט מול פרט', A.W / 2, 106, { px: 15 });
         }
-        if (D.phase === 'cup') { const r = ringAt(A); A.disc(r.x, r.y, 48, D.cupIn ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.1)', '#FFD24A', 3); if (!men9) A.text('🏆', cupAt ? cupAt.x : r.x - 90, cupAt ? cupAt.y : r.y + 60, { px: 34, stroke: false }); A.rr(A.W / 2 - 80, 170, 160, 10, 5, 'rgba(30,20,10,.5)'); A.rr(A.W / 2 - 80, 170, 160 * Math.min(1, D.hold / BK.HOLD), 10, 5, '#FFD24A'); A.text('הטלה שותה רק כשהכוס יציבה', A.W / 2, 150, { px: 15 }); }
+        if (D.phase === 'cup') { const r = ringAt(A); A.disc(r.x, r.y, 48, D.cupIn ? 'rgba(255,210,90,.35)' : 'rgba(255,233,160,.1)', '#FFD24A', 3); if (!men9) A.text('🏆', cupAt ? cupAt.x : r.x - 90, cupAt ? cupAt.y : r.y + 60, { px: 34, stroke: false }); A.rr(A.W / 2 - 80, 170, 160, 10, 5, 'rgba(30,20,10,.5)'); A.rr(A.W / 2 - 80, 170, 160 * Math.min(1, D.hold / BK.HOLD), 10, 5, '#FFD24A'); A.text('הטלה שותה רק כשהכוס יציבה', A.W / 2, 106, { px: 15 }); }
         if (D.phase === 'blast') {
           const s = A.scr(memune.position.x, FL + 3.4, memune.position.z); if (D.sign) { A.disc(s.x, s.y, 30 + 6 * Math.sin(A.t * 10), 'rgba(255,210,90,.3)', '#FFD24A', 4); A.text('תקעו!', s.x, s.y - 44, { px: 18, c: '#FFE9A0' }); }
           for (const w of waves) if (w.t < 2) A.disc(A.W / 2, A.H / 2, 40 + w.t * 260, null, `rgba(255,233,160,${Math.max(0, 0.8 - w.t * 0.4)})`, 4);
-          A.text(`תקיעות: ${D.blasts} מתוך 3`, A.W / 2, 150, { px: 15 }); const R = A.right(); A.button(R.x, R.y, 44, '📯');
+          A.text(`תקיעות: ${D.blasts} מתוך 3`, A.W / 2, 106, { px: 15 }); const R = A.right(); A.button(R.x, R.y, 44, '📯');
         }
       },
       at() { return D.phase === 'blast' || D.phase === 'end' ? { x: SH.x, y: FL + 3, z: SH.z } : { x: TL.x, y: FL + 2, z: TL.z }; },

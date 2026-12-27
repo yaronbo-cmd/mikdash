@@ -102,7 +102,7 @@ test('finale whitening: wipes at fixed places reach cover 1 at dt 1/144, 1/60 an
 });
 test('finale whitening: any touch on the yesod takes the cloth (a refused touch turned the look out and the act waited)', () => {
   const src = readFileSync(new URL('../src/game/h131/finale.js', import.meta.url), 'utf8');
-  assert.match(src, /A\.step === 'white' && onYesod\(f\)\) return \{ k: 'cloth' \}/);
+  assert.match(src, /A\.step === 'white' && nearYesod\(f\)\) return \{ k: 'cloth' \}/);
   assert.ok(!/q\.y < H - 100 && manPlace/.test(src), 'the grey a finger can wipe is not narrowed by the man\'s place');
 });
 // ── b131 review item 6: the timber is heavy — held at the full pull GIVE s before it gives, the screen shaken SHAKE s, a heavy wood

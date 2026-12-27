@@ -391,13 +391,14 @@ export const FINALE_ACT = {
       } else startPull();
     }
     // ── the fingers
-    function onYesod(f) { const p = onPlane(X, f.x, f.y, Y1); if (!p) return null; return p.x > FIN.X0 - 2 && p.x < FIN.X0 + FIN.NX + 2 && p.z > FIN.Z0 - 2 && p.z < FIN.Z0 + FIN.NZ + 2 ? p : null; }
+    /** the finger's place, or the yesod's nearest to it (27.12: a wipe begun on the floor beside it is a wipe too) */
+    function nearYesod(f) { const p = onPlane(X, f.x, f.y, Y1); return p ? { x: clamp(p.x, FIN.X0 + 0.4, FIN.X0 + FIN.NX - 0.4), z: clamp(p.z, FIN.Z0 + 0.4, FIN.Z0 + FIN.NZ - 0.4) } : null; }
     function pick(f) {
       if (A.busy || A.done) return null;
       if (A.step === 'pull') return { k: 'grip' };   // (27.12: the one work of the step, taken anywhere: nobody found where the second thumb goes)
       // (b131, PC run 6: any touch on the yesod takes the cloth — refused where its man could not kneel, the touch turned the look out
       //  and the act waited for it to come back: the whitening stood still)
-      if (A.step === 'white' && onYesod(f)) return { k: 'cloth' };
+      if (A.step === 'white' && nearYesod(f)) return { k: 'cloth' };
       if (A.step === 'water') return { k: 'jar' };
       return null;
     }
@@ -408,7 +409,7 @@ export const FINALE_ACT = {
         // (b131 review item 6: every touch answers at once, seen and heard — the grip: the ropes' creak and the pullers lean back;
         //  the cloth: under the finger at once, its sound and the first white; the jar: a clay knock and it tips in his hands)
         if (k.k === 'grip') { if (!A.pull) A.pull = { k: null }; ev('grip:' + FG.n); V.creak(0.35); V.rope(false); for (const w of crew) if (!w.far && w.role !== 'pull') gang.setRole(w, 'pull', { fx: w.fx, fz: w.fz }); A.ans = 'grip'; }
-        if (k.k === 'cloth') { const p = onYesod(f); CL.tx = p.x; CL.tz = p.z; if (A.fl == null) { CL.x = p.x; CL.z = p.z; } A.fl = f.id; A.wiped = 1; clothMan(true); V.cloak(); cloth.position.set(CL.x, Y1 + 0.08, CL.z); if (wipe(Fs, CL.x, CL.z)) paint(false); A.ans = 'cloth'; }
+        if (k.k === 'cloth') { const p = nearYesod(f); CL.tx = p.x; CL.tz = p.z; if (A.fl == null) { CL.x = p.x; CL.z = p.z; } A.fl = f.id; A.wiped = 1; clothMan(true); V.cloak(); cloth.position.set(CL.x, Y1 + 0.08, CL.z); if (wipe(Fs, CL.x, CL.z)) paint(false); A.ans = 'cloth'; }
         if (k.k === 'jar') { A.fl = f.id; V.knock(0.6); A.tiltT = Math.max(A.tiltT, 0.12); A.ans = 'jar'; }
       },
       move(f) {

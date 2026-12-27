@@ -2136,7 +2136,7 @@ function s12(S10, S7) {
   const stations = ST.map(([x, z], i) => ({ id: `station:${i + 1}`, i, x, z, yaw: r4(Math.atan2(K.x - x, K.z - z)), h: { 1: HT[1][i], 2: HT[2][i], 3: HT[3][i] } }));
   const slab = { w: 1.5, d: 1.3, hands: { r: 0.24, rL1: 0.32, side: 0.27, fwd: 0.3 }, feet: { w: 0.26, l: 0.7, side: 0.27, fwd: -0.05 } };
   const rack = { at: [K.x - 4, K.z], r: 0.95, y: F + 1.1 };   // (west of the kiyor, out of the pit's rim: twelve knobs on a half circle — המחשה)
-  const basket = [-55.5, 26];
+  const basket = [-59, 27];   // (27.12: it stood under the picture's edge: nobody of the four testers found it)
   const dadimStand = [-62.5, 28.6];   // (the kohen in work 1: west of the camera's line, so that the stations stay clear — b135 probe)
   // the mukhni (spec v8): the posts on the rim, the axle along z at y 28.6, the drum over the kiyor, the vertical wheel beyond the south post,
   // the double arm, the two copper chains to the rim; the brake's lever east of the wheel, its shoe on the rim from outside, its handle
@@ -2181,7 +2181,7 @@ function s12(S10, S7) {
     finale: { start: M.stand.slice(), jericho: [-20, 60, 20] },
     cam: {
       open: [[-38, 40, 52], [K.x + 1, F + 3, K.z + 6]],
-      dadim: [[-55.6, 25.8, 33.2], [-61.2, 19.4, 20]],
+      dadim: [[-50.5, 27.5, 22.5], [-60, 20.9, 21.6]],
       mukhni: [[-56.3, 31.3, 38.5], [-63.2, 27.4, 21.5]],   // (spec v8: from the south-east, ~20° up: the wheel at the left, the chains, the kiyor and the pit at the right)
       pip: [[-57.2, 24.5, 21.5], [K.x - 0.5, 13, K.z]],   // (from over the pit's east lip, down into it: the water, the kiyor's rim; the kohen out of it)
       geshem: [[-42, 46, 42.5], [-64.5, F, 42.5]],

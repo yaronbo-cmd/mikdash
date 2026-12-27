@@ -213,6 +213,8 @@ function make(m, X) {
     cancel() { A.dig = null; A.packs.clear(); H.lift(S); },
     wants(p) { if (!p) return true; if (A.dig) return true; return onField(gp(p)); },
     holds() { return !!(A.dig || A.packs.size); },
+    still: () => !A.finished,
+    idle() { if (A.busy || A.finished) return; A.hintOn = 0; hint(); },
     lensFov: HA.FOV,
     end() {
       A.ended = true; FG.detach(); V.hiss(0); V.hush(); X.hand(null); lens(X, fov0);

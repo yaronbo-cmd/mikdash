@@ -135,7 +135,7 @@ function make(m, X) {
       if (A.finished || A.busy) return;
       if (A.aim && lv > 1 && !A.knob) { const k = knobScr(A.aim.n); A.knob = { id: f.id, onKnob: near(f, k, g2() * 1.6) }; A.live[A.aim.n] = true; A.aim.knobbed = true; V.plug(); ev('knob'); return; }
       const n = onSpigot(f); if (n != null && !A.aim) { startAim(f, n); return; }
-      if (onBasket(f) && !A.drag) { const k = S.seats.find((q) => !S.sp[q].placed); if (k != null) { A.drag = { id: f.id, n: k, x: f.x, y: f.y }; X.hand(null); ev('drag'); } return; }
+      if (!A.drag && !A.aim && (onBasket(f) || (lv === 1 && S.basket > 0 && !S.seats.some((q) => S.sp[q].placed && !S.sp[q].locked)))) { const k = S.seats.find((q) => !S.sp[q].placed); if (k != null) { A.drag = { id: f.id, n: k, x: f.x, y: f.y }; X.hand(null); ev('drag'); } return; }
       // (a knob of a spigot not held: the knob is live only for the spigot in the work hand — the others stay locked to touch)
     },
     move(f) {
@@ -198,7 +198,7 @@ function make(m, X) {
     await finish(X, A, res, WORDS.dadim, at, { eye: [K.x + 9, K.y0 + 6, K.z + 7], aim: [K.x + 2.5, F + 1, K.z], secs: 1.4, kohen: true, after: () => { try { Mo.filmOver(); } catch (er) { /* */ } } });
   }
   function hintAim(n) { if (resumed) return; const q = D.mouthOf(S, n); X.hand({ x: q.x, y: q.y, z: q.z }, 0, 40); }
-  function hint() { if (resumed || A.hintOn) return; A.hintOn = 1; X.hand({ x: bx, y: BY, z: bz }, 0, 40); }
+  function hint() { if (resumed || A.hintOn) return; A.hintOn = 1; const n = S.seats.find((q) => !S.sp[q].placed), a = basketScr(), b = n != null ? seatScr(n) : a; X.hand({ x: bx, y: BY, z: bz }, Math.round(b.x - a.x), Math.round(b.y - a.y) || 40); }
   const curve = (n, when) => {
     const L = D.arc(S, n, { when }).land, q = D.mouthOf(S, n), v = D.speedOf(S, S12.seats[n].row, when), t = L.t;
     return { p0: [q.x, q.y, q.z], p1: [q.x + q.dx * v * t / 2, q.y + q.dy * v * t / 2, q.z + q.dz * v * t / 2], p2: [L.x, L.y, L.z], L };
@@ -260,6 +260,8 @@ function make(m, X) {
     cancel() { if (A.aim) A.live[A.aim.n] = false; A.drag = null; A.aim = null; A.knob = null; keep(); },
     wants(p) { if (!p) return true; if (A.drag || A.aim) return true; return onBasket(p) || onSpigot(p) != null; },
     holds() { return !!(A.drag || A.aim || A.knob); },
+    still: () => !A.finished,
+    idle() { if (A.busy || A.finished) return; if (S.basket > 0) { const n = S.seats.find((q) => !S.sp[q].placed); if (n != null) { const a = basketScr(), b = seatScr(n); X.line('גררו דד מהסל אל הכיור', 3000); X.hand({ x: bx, y: BY, z: bz }, Math.round(b.x - a.x), Math.round(b.y - a.y)); return; } } const n = S.seats.find((q) => S.sp[q].placed && !S.sp[q].locked); if (n != null) { X.line('גררו את הדד: הקשת צריכה ליפול על הכפות המאירות', 3400); const q = D.mouthOf(S, n); X.hand({ x: q.x, y: q.y, z: q.z }, 0, 40); } },
     lensFov: DA.FOV,
     end() { A.ended = true; if (HERO_K < 1) { try { X.stages.hero.lift(0); } catch (e) { /* */ } } FG.detach(); V.hiss(0); V.hush(); X.hand(null); lens(X, fov0); try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } X.props.remove(root); SH12.hold = false; SH12.own.spigotsSkip = null; own('stations', false); if (SH12.refs && SH12.refs.knobs) SH12.refs.knobs.forEach((k) => { if (k.userData.x0 != null) k.position.x = k.userData.x0; k.material = Mt.y12woodL; }); },
     at() { return V3(X, K.x + 2.5, K.y0 + 1, K.z); },

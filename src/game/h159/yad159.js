@@ -93,7 +93,7 @@ export function nituachMen(A, S, NI, D) {
 }
 
 /* ── the great pyre: the share is on his two arms, he goes along the fire's rim as the finger goes, and throws it to its place ── */
-export const HAACAM = { eye: [-17.2, 34, 4.4], aim: [-30.6, 25.4, -3.4] };
+export const HAACAM = { eye: [-16.6, 34.6, 3.6], aim: [-32.4, 27.4, -3.4] };
 export function haalaaMen(A, S, HL, D) {
   const T = A.T, k = kohenMesh(A), H = hands(T, k), m = kohenMesh(A), Hm = hands(T, m), P = HL.pyre, X0 = P.x - 5.9, v = new T.Vector3(), a0 = new T.Vector3(); let li = D.li, give = 1, back = 0, fly = [], t = 0;
   k.position.set(X0, TOP, P.z); k.rotation.y = Math.PI / 2; m.position.set(X0 - 0.2, TOP, P.z + 2.1); m.rotation.y = Math.PI / 2;

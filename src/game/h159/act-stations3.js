@@ -290,7 +290,7 @@ function jointRects(A, D) { if (GOVA1 && TNUOT) return Array.from({ length: D.nC
 const fieldXZ = (i) => ({ x: HL.pyre.x - 3 + (i % HA.COLS) * 3, z: HL.pyre.z - 3 + Math.floor(i / HA.COLS) * 3 });
 export const HAALAA_ACT = stationAct({
   k: 'haalaa', walk: 'האברים למזבח · מן הכבש אל המערכה הגדולה',
-  stand: { x: HL.pyre.x + 6, z: HL.pyre.z + 6 }, quiet: { x0: -50, x1: -10, z0: -20, z1: 40 }, fire: 0.6,
+  stand: { x: HL.pyre.x + 6, z: HL.pyre.z + 6 }, quiet: { x0: -50, x1: -10, z0: -20, z1: 40 }, fire: 0.2,   // (27.12: the old fire hid the field and the men)
   model: (lv, n, X) => { let spots = null; try { const s = X.M.shift(); spots = s && s.link && s.link.spots; } catch (e) { /* */ } return makeHaalaa({ lv, n, spots }); },
   place: (D) => { const l = D.laid[D.laid.length - 1]; const p = l ? fieldXZ(l.spot) : HL.pyre; return { x: p.x, y: TOP + 1, z: p.z }; },
   cam: () => (GOVA1 && TNUOT ? HAACAM : HL.cam),
@@ -328,10 +328,10 @@ export const HAALAA_ACT = stationAct({
     blaze(e, A, D, S, X) { try { X.play('fanfare'); X.sparks(HL.pyre.x, TOP + 3, HL.pyre.z, 40); } catch (er) { /* */ } },
   },
   snapAt: ['laid'],
-  hint(D) { const L = D.load(); return L ? `${L.name}: גררו מעל המערכה — במקום חנוק המשא נגרר אחרי האצבע. הרימו להניח` : ''; },
+  hint(D) { const L = D.load(); return L ? `${L.name}: גררו מעל המערכה אל מקום פנוי, והרימו את האצבע` : ''; },
   draw(A, D, S) {
     const L = D.load(); if (!L) return;
-    A.text(`${D.li + 1} מתוך ${D.loads.length} · ${L.name}`, A.W / 2, 160, { px: 16 });
+    A.text(`${D.li + 1} מתוך ${D.loads.length} · ${L.name}`, A.W / 2, A.H - 24, { px: 16 });
     if (D.lv === 3) D.used.forEach((i) => { const p = fieldXZ(i), q = A.scr(p.x, TOP + 0.3, p.z); A.text('✓', q.x, q.y, { px: 18, c: '#CFF0C0' }); });
     if (S.over >= 0 && A.has('load')) { const p = fieldXZ(S.over), q = A.scr(p.x, TOP + 0.3, p.z), f = D.feel(S.over); A.disc(q.x, q.y, 30, null, f === 'live' ? '#9FD08A' : f === 'mid' ? '#FFD24A' : '#FF6A3A', 4); }
     if (!A.has('load')) { const q = A.scr(S.load.position.x, S.load.position.y, S.load.position.z); A.hand(q.x, q.y); }
@@ -359,7 +359,7 @@ function nesech(A, S) {
   S.ns = (D, dt) => { const f = A.has('tilt'), w = D.phase === 'pour' && f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 140)) : 0; k += (w - k) * Math.min(1, dt * 7); jug.position.copy(K.position).addScaledVector(d, 0.74 + 0.1 * k); jug.position.y = TOP + 1.72 + (GOVA1 ? -0.5 : 0.1) * k; jug.quaternion.setFromAxisAngle(ax, 0.1 + 1.45 * k);
     const u = Math.min(1, D.fill || 0), on = k > 0.3 && D.phase === 'pour'; lvl.visible = u > 0.03; lvl.scale.setScalar(0.1 + 0.12 * u); lvl.position.set(C.x, TOP + 0.3 + 0.34 * u, C.z); run.visible = on; if (on) { const y1 = GOVA1 ? jug.position.y + 0.02 : TOP + 1.62, y0 = TOP + 0.34 + 0.3 * u; run.scale.set(0.7 + k, y1 - y0, 0.7 + k); run.position.set(C.x - d.x * 0.04, (y1 + y0) / 2, C.z - d.z * 0.04); } };
 }
-const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 26.2, 9.7] }, song: { eye: [-19.6, 19.1, 7.4], aim: [-10.4, 17.7, -1.2] } };   // ── bamai-2 ──
+const NISCAM = { pour: { eye: [-55.5, 29.4, 14.6], aim: [-48.6, 27.3, 9.7] }, song: { eye: [-19.6, 19.1, 7.4], aim: [-10.4, 17.7, -1.2] } };   // ── bamai-2 ──
 export const NISUCH_ACT = stationAct({
   k: 'nisuch', walk: 'הניסוך והשיר · הספלים בקרן מערבית־דרומית, הלויים על הדוכן',
   stand: { x: NS3.cups.x + 4, z: NS3.cups.z + 6 }, quiet: { x0: -60, x1: 0, z0: -30, z1: 30 },

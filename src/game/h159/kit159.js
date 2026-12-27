@@ -36,7 +36,7 @@ export function stationAct(spec) {
       let ev = 0, ended = false;
       const hint = (A) => { A.hint = D.done ? '' : (spec.hint && spec.hint(D, S, A)) || ''; };
       const def = {
-        build(A) { A.model = D; A.hintY = spec.hintY || 52; A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h159] build', spec.k, e && e.message); } },
+        build(A) { A.model = D; A.hintY = spec.hintY || (spec.law ? 90 : 52); A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h159] build', spec.k, e && e.message); } },
         cam(A) { return spec.cam ? spec.cam(A, D, S) : null; },
         ready(A) { hint(A); spec.ready && spec.ready(A, D, S, X); },
         claim(f, A) { if (D.done) return null; const r = spec.claim ? spec.claim(f, A, D, S, X) : null; hint(A); return r; },

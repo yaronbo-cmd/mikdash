@@ -378,8 +378,17 @@ export const STRIP_ACT = {
       if (A.hintOn || S.taps || resumed) return; A.hintOn = 1;
       const p = PARTS[lv].find((q) => facing(q) && S.left[q]); if (!p) return; const q = mid(p); X.hand({ x: q[0], y: q[1], z: q[2] }, 0, 14);
     }
+    /** the next part to take: the hand on it; when all that is left is round the corner, the picture goes round to it (27.12) */
+    function nextUp() {
+      if (A.done || A.fl != null || A.ease) return;
+      const open = PARTS[lv].filter((q) => S.left[q] && !A.fallK[q]); if (!open.length) return;
+      const show = () => { const p = open.find((q) => facing(q)); if (!p) return false; const q = mid(p); X.hand({ x: q[0], y: q[1], z: q[2] }, 0, 14); return true; };
+      if (show()) return;
+      A.th += Math.PI / 2; view(A.th, 1.4); X.wait(1.6).then(() => { if (!A.done) show(); });
+    }
     return {
       close: true,
+      idle: nextUp,
       begin() {
         hold('strip', true); homeWalls(); dress(X); smats(X);
         try { X.kohen(false); } catch (e) { /* */ }

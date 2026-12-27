@@ -18,6 +18,7 @@
  *   KM · SLAB · motion(o) · mstep(Mo, input, dt) · seatOf(Mo) · fresh(lv) · slabNow(S) · step(S, input, dt) · result(S) · save · load
  */
 export const KM = Object.freeze({
+  END: 1.6,              // (27.12: past the line a thick beam across the kevesh stops the slab: it ran on over the altar, its men walking on air)
   START: 1,              // (each slab's upper edge starts one amah south of the foot: it is on the ground at the foot, on its rollers)
   PULL: 6.5, VMAX: 7.5, BACK: 0.6, STILL: 0.3, LIP: 0.15, TEF: 1 / 6,
   BRAKE: Object.freeze({ 1: 4.2, 2: 7, 3: 7 }), RAMP: 0.5,
@@ -62,6 +63,7 @@ export function mstep(Mo, input = {}, dt = 1 / 60) {
   // the near end (work 4's slow motion): the crew's last pull is slow
   if (Mo.slow && Mo.v > Mo.slow.v && Mo.s > Mo.len - Mo.slow.d) Mo.v = Math.max(Mo.slow.v, Mo.v - Mo.slow.b * dt);
   Mo.s += Mo.v * dt;
+  if (Mo.end != null && Mo.s > Mo.end) { Mo.s = Mo.end; if (Mo.v > 0.3) ev.push({ k: 'beam', v: Mo.v }); Mo.v = Math.min(0, Mo.v); }
   if (Math.abs(Mo.v) < 1e-3) Mo.still += dt; else Mo.still = 0;
   // the slab out of line (its tail swung aside, amot): the sway while it moves (slabs 2, 6), the side weight as it slows (4, 6); a
   // small side drag straightens it (input.side, + toward the line)
@@ -86,6 +88,7 @@ export function wayOf(i) { return 42.5 + KM.START - (42.5 - i * 5); }   // (slab
 function start(S) {
   const P = SLAB[S.lv][S.k]; if (!P) { S.mo = null; return; }
   S.mo = motion({ len: wayOf(P.i), mass: P.mass, g: P.g, still: P.still, brake: KM.BRAKE[S.lv], sway: S.lv >= 2 || P.i === 2 ? P.sway : 0, yaw: S.lv >= 2 ? P.yaw : 0, yaw0: S.lv >= 3 ? P.yaw0 : 0 });
+  S.mo.end = S.mo.len + KM.END;
   S.tSlab = 0;
 }
 export const slabNow = (S) => (S.k < S.list.length ? S.list[S.k] : null);
@@ -98,6 +101,7 @@ export function step(S, input, dt) {
   const e0 = mstep(S.mo, input, dt);
   for (const e of e0) {
     if (e.k === 'slip') ev.push({ k: 'slip' });
+    if (e.k === 'beam') ev.push(e);
     if (e.k === 'seat') ev.push(...seat(S));
   }
   // slid back to the foot: cracked (the free trial's first slab: not cracked); the crew brings another

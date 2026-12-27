@@ -161,6 +161,8 @@ export function step(S, dt) {
       if (w.swayA <= W9.STILL && !gust) { w.swayA = 0; out.push(evt(S, { k: 'still', wall: k })); }
       else if (w.swayA < W9.STILL) w.swayA = W9.STILL;   // (the gust still blows: it keeps a breath of sway until it passes)
     }
+    // (the act's `latch`, the first level: the four men catch it at the corner's teeth — a pull too many never throws down a wall that stands)
+    if (S.latch && w.a > 91) { w.a = 91; w.v = 0; S.pend = 0; if (held) S.hold = null; }
     // past 97: it falls outward (the free lift: the crew catches it)
     if (shown(S, k) > FK.BACK) { out.push(fall(S, k)); continue; }
     // at rest: judged

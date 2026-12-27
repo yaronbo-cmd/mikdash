@@ -102,6 +102,18 @@ controls.autoRotateSpeed = 0.35;
 controls.rotateSpeed = 0.7; controls.zoomSpeed = 1.1;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
+// (27.12: the phone took the picture's memory back — another app, a call — and the world was gone or came back dark: when it returns the sky's
+//  light is made again; when it does not, a touch opens the game again where he stood, all is saved)
+let lostT = 0;
+canvas.addEventListener('webglcontextlost', () => {
+  clearTimeout(lostT); lostT = setTimeout(() => {
+    if (!renderer.getContext().isContextLost() || document.getElementById('gl-lost')) return;
+    const b = document.createElement('button'); b.id = 'gl-lost'; b.dir = 'rtl'; b.textContent = 'התמונה נעצרה. געו כדי להמשיך מאותו מקום';
+    b.style.cssText = 'position:fixed;inset:0;margin:auto;width:min(80vw,420px);height:96px;z-index:99999;border:0;border-radius:18px;background:#2b2118;color:#fff;font:700 20px/1.4 inherit;font-family:inherit';
+    b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
+  }, 2500);
+});
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); const b = document.getElementById('gl-lost'); if (b) b.remove(); envRT = null; setTime(curTime); });
 let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };

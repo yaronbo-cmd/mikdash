@@ -15,7 +15,7 @@ import { TNUOT } from '../dmuyot/tnuot.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeSiyur, SIY, PLACE_NAME } from './m-siyur.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, tag, quiet } from './kit157.js';
+import { SB, FL, kohenMesh, torchMesh, flick, visitN, midSave, midGet, finishAct, tag, CAP, quiet } from './kit157.js';
 import { TITLES } from './plan157.js';
 
 const THINGS = { ring: '#C0C6CF', clink: '#9C8A5A', smoke: '#8A8A8A', drip: '#4E9A3A', wood: '#A87A4A', creak: '#6B5A3A', glint: '#DCE6F0' };
@@ -34,10 +34,10 @@ export const SIYUR_ACT = {
     const M = makeSiyur({ lv, n: visitN(X, m), route: SB.route, routeW: SB.routeW, places: SB.places, short });
     M.restore(midGet({ X }, 'siyur'));
     let kE = null, kW = null, tE = null, tW = null, light = null, second = null, mend = null, ev = 0, endBtn = false;
-    const things = new Map(), rings = new Map(), trem = new Map(), checkedT = new Map(), reveal = new Map(); let hotT = 0;
+    let lead = null; const things = new Map(), rings = new Map(), trem = new Map(), checkedT = new Map(), reveal = new Map(); let hotT = 0;
     const y0 = (A, x, z) => { const g = A.ground(x, z); return Number.isFinite(g) ? (PB ? g : Math.max(g, FL - 0.2)) : FL; };
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = M;
         kE = kohenMesh(A); tE = torchMesh(A, { i: 14, dist: 12 });
         if (lv === 3) { kW = kohenMesh(A); tW = torchMesh(A, { i: 14, dist: 12 }); }
@@ -59,23 +59,24 @@ export const SIYUR_ACT = {
       cam() { const k = M.kohen(); return { eye: [k.x - 9, FL + 12, k.z + 9], aim: [k.x + 3, FL + 1, k.z] }; },
       ready(A) {
         A.hint = lv === 3 ? 'שמאל: הקבוצה המזרחית הולכת. ימין: הקבוצה המערבית. להגיע יחד למקום המפגש' : 'שמאל: גררו למעלה = הולכים. ימין: האבוקה מאירה. עוצרים את האור על כל מקום עד הניצוץ';
-        try { X.line(M.finds.length ? `${TITLES.siyur}: משהו אחד לא שלום הלילה. מצאו אותו באור` : TITLES.siyur, 0); } catch (e) { /* */ }
+        try { X.line(M.finds.length ? 'משהו אחד לא שלום הלילה. מצאו אותו באור' : TITLES.siyur, 4500); } catch (e) { /* */ }
       },
       claim(f, A) {
         if (M.done) return null;
         if (endBtn) { const b = endPos(A); if (Math.hypot(f.x - b.x, f.y - b.y) < 90) return 'end'; }
         if (lv !== 3) { const R = A.right(); if (Math.hypot(f.x - R.x, f.y - R.y) < DP.target) return 'pulse'; }
         if (lv === 3) return f.x < A.W / 2 ? 'walkE' : 'walkW';
+        if (ringNear(A, f.x, f.y, 62)) return 'aim';   // (a place's ring under the walk's half: the finger on it is the light)
         return f.x < A.W * 0.42 ? 'walk' : 'aim';
       },
       move(f, A) { if (f.role === 'aim') aim(f, A); },
       up(f, A) {
-        if (f.role === 'pulse') { const hit = M.pulse(); A.snd(hit.length ? 'chime' : 'ui'); A.buzz(10); return; }
+        if (f.role === 'pulse') { const hit = M.pulse(lv); if (!hit.length && lv < 3) { const w = M.finds.find((q) => !q.found); if (w) lead = { x: w.x, z: w.z, t: 4 }; } A.snd(hit.length ? 'chime' : 'ui'); A.buzz(10); return; }
         if (f.role === 'end') { M.finishRoute(); return; }
-        if (f.role === 'aim') {
+        if (f.role === 'aim' || f.role === 'walk') {
           const tap = A.t - f.t0 < 0.3 && Math.hypot(f.x - f.x0, f.y - f.y0) < 14;
           if (tap) { const p = A.onPlane(f.x, f.y, { x: 0, y: FL, z: 0 }); if (p) { M.aimAt(p.x, p.z); const r = M.report(p.x, p.z); if (!r) { A.pop(f.x, f.y - 30, lv >= 2 ? 'כאן הכל שלום (−10)' : 'כאן הכל שלום', '#DDE6FF'); A.snd('ui'); } } }
-          else M.aimOff();
+          else if (f.role === 'aim') M.aimOff();
         }
       },
       frame(dt, A) {
@@ -113,7 +114,7 @@ export const SIYUR_ACT = {
         // the model's events
         for (; ev < M.events.length; ev++) {
           const e = M.events[ev];
-          if (e.k === 'checked') { checkedT.set(e.id, A.t); A.snd('tap'); try { X.sparks(e.x, FL + 1.2, e.z, 6); } catch (er) { /* */ } midSave(A, 'siyur', M.snapshot()); }
+          if (e.k === 'checked') { const w = M.finds.find((q) => q.at === e.id && !q.found && M.visible(q)); if (w) { reveal.set(w.i, 8); trem.set(w.i, 1.6); A.hint = 'משהו כאן לא שלום! געו בו'; } checkedT.set(e.id, A.t); A.snd('tap'); try { X.sparks(e.x, FL + 1.2, e.z, 6); } catch (er) { /* */ } midSave(A, 'siyur', M.snapshot()); }
           if (e.k === 'tremble') { trem.set(e.i, 1.2); reveal.set(e.i, 1.6); const q = A.scr(e.x, FL + 1, e.z); A.pop(q.x, q.y - 20, q.x < A.W / 2 ? '◀ ♪' : '♪ ▶', '#FFE9A0'); }
           if (e.k === 'found') { mend = { x: e.x, z: e.z, t: 3 }; const q = A.scr(e.x, FL + 2, e.z); A.pop(q.x, q.y, 'לא שלום! ' + e.what, '#FFD24A'); setTimeout(() => { try { X.line('הכהן השני: ' + (e.fix || 'תוקן'), 2500); } catch (er) { /* */ } }, 600); A.buzz(18); midSave(A, 'siyur', M.snapshot()); }
           if (e.k === 'wrong') { A.snd('ui'); }
@@ -130,15 +131,26 @@ export const SIYUR_ACT = {
       },
       draw(g, A) {
         for (const p of M.places) { const t = checkedT.get(p.id); if (t != null && A.t - t < 1.6) tag(A, p, FL + 3, 'נבדק ✓', '#FFFFFF'); else if (!p.checked && Math.hypot(p.x - M.kohen().x, p.z - M.kohen().z) < 14) tag(A, p, FL + 3, p.name, 'rgba(255,233,160,.8)'); }
-        if (lv !== 3) { const R = A.right(); A.button(R.x, R.y, 40, '🔥', { label: 'פעימת אור' }); const L = A.left(); A.vslider(L.x, L.y - 90, 0.5 - Math.max(-0.5, Math.min(0.5, walkK(A) / 2)), { icon: '🚶', label: 'הליכה' }); }
+        if (lv !== 3) { const R = A.right(); A.button(R.x, R.y, 40, '🔥', { label: 'פעימת אור' }); const L = A.left(); A.vslider(L.x, L.y - 110, 0.5 - Math.max(-0.5, Math.min(0.5, walkK(A) / 2)), { icon: '🚶', label: 'הליכה' }); }
+        if (lead) { lead.t -= 0.016; toward(A, lead, 'משם נשמע משהו'); if (lead.t <= 0) lead = null; }
+        else if (endBtn && !M.done) { const w = M.places.find((p) => !p.checked) || (() => { const q = M.finds.find((r) => !r.found); return q && M.places.find((p) => p.id === q.at); })(); if (w) toward(A, w, w.name); }
         if (endBtn && !M.done) { const b = endPos(A); A.rr(b.x - 120, b.y - 26, 240, 52, 26, 'rgba(192,138,26,.92)', '#FFF6E0', 3); A.text('סיימנו: שלום, הכל שלום', b.x, b.y + 1, { px: 17 }); }
-        const nC = M.places.filter((p) => p.checked).length; A.text(`נבדקו ${nC} מתוך ${M.places.length} מקומות · נמצאו ${M.finds.filter((f) => f.found).length} מתוך ${M.finds.length}`, A.W / 2, 150, { px: 15 });
+        const nC = M.places.filter((p) => p.checked).length; A.text(`נבדקו ${nC} מתוך ${M.places.length} מקומות · נמצאו ${M.finds.filter((f) => f.found).length} מתוך ${M.finds.length}`, A.W / 2, CAP, { px: 15 });
       },
       at() { const k = M.kohen(); return { x: k.x, y: FL + 3, z: k.z }; },
       dispose() { quiet(false); },
       dbg() { return { s: +M.s.toFixed(1), len: +M.R.len.toFixed(1), checked: M.places.filter((p) => p.checked).length, of: M.places.length, found: M.finds.filter((f) => f.found).length, finds: M.finds.map((f) => ({ at: f.at, x: f.x, z: f.z, s: +f.s.toFixed(1), vis: f.vis })), pts: M.pts, done: M.done }; },
     };
-    function aim(f, A) { const p = A.onPlane(f.x, f.y - 20, { x: 0, y: FL, z: 0 }); if (p) M.aimAt(p.x, p.z); }
+    /** a ring of a place not yet checked under the finger (px) */
+    function ringNear(A, x, y, r) { let b = null, bd = r; for (const p of M.places) { if (p.checked || Math.hypot(p.x - M.kohen().x, p.z - M.kohen().z) > SIY.REACH + SIY.NEAR) continue; const q = A.scr(p.x, y0(A, p.x, p.z), p.z), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; b = p; } } return b; }
+    function aim(f, A) { const r = lv === 1 && ringNear(A, f.x, f.y, 70), p = r || A.onPlane(f.x, f.y - 20, { x: 0, y: FL, z: 0 }); if (p) M.aimAt(p.x, p.z); }   // (level 1: the light sticks to a ring the finger is near, also while the picture moves)
+    /** an arrow at the picture's edge to what is still waiting */
+    function toward(A, p, s) {
+      const q = A.scr(p.x, FL + 1.5, p.z), k = M.kohen(), far = Math.hypot(p.x - k.x, p.z - k.z); if (q.on !== false && far < 16) return;
+      const dx = p.x - k.x, dz = p.z - k.z, L = Math.hypot(dx, dz) || 1, o = A.scr(k.x, FL + 1.5, k.z), e = A.scr(k.x + dx / L * 3, FL + 1.5, k.z + dz / L * 3); let ux = e.x - o.x, uy = e.y - o.y; const n = Math.hypot(ux, uy) || 1; ux /= n; uy /= n;
+      const x = Math.max(170, Math.min(A.W - 170, A.W / 2 + ux * 230)), y = Math.max(150, Math.min(A.H - 60, A.H * 0.6 + uy * 110)), b = 6 * Math.sin(A.t * 5), g = A.g;
+      g.save(); g.translate(x + ux * b, y + uy * b); g.rotate(Math.atan2(uy, ux)); g.beginPath(); g.moveTo(26, 0); g.lineTo(-10, -18); g.lineTo(-3, 0); g.lineTo(-10, 18); g.closePath(); g.fillStyle = '#FFD24A'; g.strokeStyle = 'rgba(40,20,4,.8)'; g.lineWidth = 3; g.fill(); g.stroke(); g.restore(); A.text(s, x, y + 34, { px: 14, c: '#FFE9A0' });
+    }
     function walkK(A) { for (const f of A.F.values()) if (f.role === 'walk') return Math.max(-1, Math.min(1, -(f.y - f.y0) / DP.slider)); return 0; }
     function endPos(A) { return { x: A.W / 2, y: A.H - 70 }; }
     const act = act3d(m, X, def);

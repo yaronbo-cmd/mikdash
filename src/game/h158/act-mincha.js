@@ -9,7 +9,7 @@
  *  5. THE REMAINDER: drag the tray to the kohanim in the court. */
 import { makeMincha, MINCHOT, MKEYS, MN } from './m-mincha.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, SB, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
+import { S2, SB, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, lift } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { minchaMen } from '../h159/yad159b.js';   // ── bamai-3 ──
@@ -52,14 +52,14 @@ export const MINCHA_ACT = {
       claim(f, A) {
         if (C.done) return null;
         if (C.phase === 'which') { const i = whichAt(A, f.x, f.y); if (i >= 0) { const r = C.which(MKEYS[i]); A.snd(r === 'ok' ? 'chime' : 'ui'); } return null; }
-        if (C.phase === 'oil') { const it = jugAt(A, f.x, f.y); if (!it) return null; held = it; drag = { x: f.x, y: f.y - LIFT }; return 'jug'; }
+        if (C.phase === 'oil') { const it = jugAt(A, f.x, f.y); if (!it) return null; held = it; drag = { x: f.x, y: f.y - lift(f.y) }; return 'jug'; }
         if (C.phase === 'kemitza') { f.data = { y0: f.y }; return 'hand'; }
         if (C.phase === 'wipe') { f.data = { x0: f.x }; return 'wipe'; }
-        if (C.phase === 'gather' || C.phase === 'burn' || C.phase === 'rest') { drag = { x: f.x, y: f.y - LIFT }; return 'drag'; }
+        if (C.phase === 'gather' || C.phase === 'burn' || C.phase === 'rest') { drag = { x: f.x, y: f.y - lift(f.y) }; return 'drag'; }
         return null;
       },
       move(f, A) {
-        if (f.role === 'jug' || f.role === 'drag') drag = { x: f.x, y: f.y - LIFT };
+        if (f.role === 'jug' || f.role === 'drag') drag = { x: f.x, y: f.y - lift(f.y) };
         if (f.role === 'hand') {
           const d = C.dig(Math.max(0, f.y - f.data.y0));
           const step = Math.floor(d * 20); if (step !== lastTone) { lastTone = step; try { X.play('xpTick', { n: Math.min(12, step) }); } catch (e) { /* */ } A.buzz(Math.max(2, Math.round(10 - Math.abs(d - MN.MID) * 30))); }

@@ -12,7 +12,7 @@ import { GOVA1 } from '../dmuyot/gova.js'; import { kliMesh } from '../dmuyot/ke
 import { makeEtzim, makeTlaim, makeKelim, LK, TMUM, VESSELS } from './m-lishkot.js';
 import { WOODS } from '../h157/m-maaracha.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, lambMesh, kohenMesh, visitOf, finishAct, quiet, LIFT, logMesh, lens , pairLens } from './kit158.js';
+import { S2, lambMesh, kohenMesh, visitOf, finishAct, quiet, lift, logMesh, lens , pairLens } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { cradle, stand as stand8 } from '../olam/tnu-props.js';
@@ -47,7 +47,7 @@ export const ETZIM_ACT = {
       cam() { return ET.cam; },
       ready(A) { A.hint = 'החזיקו עץ: עדשה. תולעת = פסול לצד. גררו לשורה: שורה מלאה ממין אחד נדלקת בזהב'; X.line(`זמן עצי הכהנים: ${D.family} (תענית ד, ה)`, 3000); },
       claim(f, A) { if (D.done) return null; const q = D.next(); const id = logAt(A, f.x, f.y); if (!id) return null; held = id; lensOn = { x: f.x, y: f.y }; drag = null; void q; return 'log'; },
-      move(f, A) { if (f.role === 'log' && Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - LIFT }; } },
+      move(f, A) { if (f.role === 'log' && Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - lift(f.y) }; } },
       up(f, A) {
         if (f.role !== 'log') return; const id = held; held = null; lensOn = null; const at = drag; drag = null; if (!at) return;
         const p = A.onPlane(at.x, at.y, { x: 0, y: FL, z: 0 }); if (!p) return;
@@ -171,10 +171,10 @@ export const KELIM_ACT = {
         if (D.phase === 'arrange') { if (!s) return null; const q = D.list.find((x) => !x.slot); if (q && D.free(s)) { D.place(q.id, s); A.snd('thud'); A.buzz(6); } return null; }
         if (!s) return null;
         if (D.slots[s] && D.blocked(s)) { A.pop(f.x, f.y - 70, 'חסום: הזיזו הצידה את הכלי שלפניו', '#DDE6FF'); blockCue = { s: 'f' + s.slice(1), t: A.t }; A.snd('ui'); A.buzz(12); return null; }   // (rule 67 round 1, both tools: the blocker pulses, an arrow shows it slides aside)
-        if (D.slots[s]) { held = s; drag = { x: f.x, y: f.y - LIFT }; return 'v'; }
+        if (D.slots[s]) { held = s; drag = { x: f.x, y: f.y - lift(f.y) }; return 'v'; }
         return null;
       },
-      move(f) { if (f.role === 'v') drag = { x: f.x, y: f.y - LIFT }; },
+      move(f) { if (f.role === 'v') drag = { x: f.x, y: f.y - lift(f.y) }; },
       up(f, A) {
         if (f.role !== 'v') return; const at = drag; drag = null; const s0 = held; held = null; if (!at) return;
         const moved = Math.hypot(f.x - f.x0, f.y - f.y0) > 30;

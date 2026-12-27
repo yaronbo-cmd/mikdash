@@ -18,7 +18,7 @@ import { makeChotamot, makeMalbish, makeAvtinas, SEALS, CH, GARB, GARB_NAME, SIZ
 import { makeShayara, SY } from './m-shayara.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { avtinasMen, malbishMen, chotamotMan } from './yad159b.js';   // ── bamai-3 ──
-import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
+import { stationAct, S3, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift } from './kit159.js';
 
 const CT = S3.chotamot, MB = S3.malbish, AT = S3.avtinas;
 const VES = { solet: { name: 'סולת', unit: 'עשרון', top: 3, c: '#EDE3C8' }, shemen: { name: 'שמן', unit: 'לוג', top: 6, c: '#C8A43A' }, yayin: { name: 'יין', unit: 'לוג', top: 6, c: '#7A1A3A' } };
@@ -92,11 +92,11 @@ export const MALBISH_ACT = stationAct({
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(MB.x, FL, MB.z); if (TNUOT) { wardrobe(A, MB.x - 1.8, MB.z); if (GOVA1) { S.men9 = malbishMen(A, S, { x: MB.x, z: MB.z }); return; } S.k.rotation.y = 1.5; return; } S.post = A.box(0.2, 3.4, 0.2, A.mat('#8A6A3A'), MB.x + 1.4, FL + 1.7, MB.z); },
   frame(dt, A, D, S) { if (S.men9) { S.men9(dt, D); return; } const k = D.cur(); if (k && TNUOT) { S.k.scale.setScalar(0.88 + 0.12 * k.h); } else if (k) { S.k.scale.set(0.85 + 0.12 * k.g, 0.85 + 0.12 * k.h, 0.85 + 0.12 * k.g); } },
   claim(f, A, D, S) {
-    if (D.phase === 'dress') { const t = tileAt(A, f); if (t) { S.drag = { ...t, x: f.x, y: f.y - LIFT }; return 'garb'; } return null; }
-    if (D.phase === 'wicks') { const i = D.kohanim.findIndex((k) => !k.worn); if (i >= 0) { S.drag = { worn: i, x: f.x, y: f.y - LIFT }; return 'worn'; } }
+    if (D.phase === 'dress') { const t = tileAt(A, f); if (t) { S.drag = { ...t, x: f.x, y: f.y - lift(f.y) }; return 'garb'; } return null; }
+    if (D.phase === 'wicks') { const i = D.kohanim.findIndex((k) => !k.worn); if (i >= 0) { S.drag = { worn: i, x: f.x, y: f.y - lift(f.y) }; return 'worn'; } }
     return null;
   },
-  move(f, A, D, S) { if (S.drag) { S.drag.x = f.x; S.drag.y = f.y - LIFT; } },
+  move(f, A, D, S) { if (S.drag) { S.drag.x = f.x; S.drag.y = f.y - lift(f.y); } },
   up(f, A, D, S) {
     const d = S.drag; S.drag = null; if (!d) return;
     if (f.role === 'garb') { const F = figBox(A); if (!(d.x > F.x - 60 && d.x < F.x + 60 + F.w && d.y > F.y - 40 && d.y < F.y + F.h + 40)) return; const r = D.dress(d.item, d.s); A.snd(r === 'ok' ? 'pop' : 'thud'); if (r === 'order') A.pop(A.W / 2, 220, `קודם: ${GARB_NAME[GARB[D.cur().on.length]]}`, '#FFC0A0'); if (r === 'big') A.pop(A.W / 2, 220, 'גדול מדי: נגרר', '#FFC0A0'); if (r === 'small') A.pop(A.W / 2, 220, 'קטן מדי: לא מגיע', '#FFC0A0'); }

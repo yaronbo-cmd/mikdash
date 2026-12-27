@@ -135,10 +135,11 @@ function placesB(S) {
   // eye 55–60° off his side and 15–20° down; they were filmed from the roofs, 8–20 % of the picture's height)
   if (GOVA1) {
     const C = (o, eye, aim) => { if (o && o.cam && o.cam.eye) Object.assign(o.cam, { eye, aim }); };
+    C({ cam: sB.olah.salt.cam }, [-30.5, 23.4, 38.6], [-38, 20.7, 34]);   // (the salting: the four shares in the picture's middle)
     sB.kiyor.stand = { x: -59.1, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
     C(sB.deshen, [-27.2, 29.2, -6.8], [-36, 26.3, -1.5]); C(sB.maaracha, [-21.4, 30, 1], [-31.8, 26.5, -2.8]);
     C(sB2.tapuach, [-27.9, 31, -5.1], [-38, 26.4, 0.3]); C(sB2.maaracha2, [-57.3, 29.6, 11.2], [-47.8, 26.3, 7.7]);
-    C(sB2.payis, [-81, 25.4, 60.2], [-81, 17, 71.5]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);
+    C(sB2.payis, [-81, 26.4, 59.4], [-81, 18.6, 71]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);
     C(sB2.etzim, [126.5, 10.4, -36.5], [118.9, 7.8, -43.6]); C(sB2.kelim, [-12.6, 20.4, -54.2], [-19.8, 18, -61.8]); C(sB2.tlaim, [-17.4, 19.8, -51.2], [-24.5, 17, -57.5]);
     C(sB3.chotamot, [-57.4, 21.2, 47.2], [-63.5, 17.9, 53.9]); C(sB2.taleh, [-16.9, 20.2, -50.6], [-23.6, 17, -57.4]);
     C(sB3.nituach, [-32, 20.6, -49.6], [-37.1, 17.9, -57]); C(sB3.haalaa, [-21.1, 30, 3.1], [-32, 26.4, -0.3]);

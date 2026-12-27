@@ -26,7 +26,7 @@ import { makeDam, DM } from './m-dam.js';
 import { makeNituach, JOINTS } from './m-nituach.js';
 import { makeHaalaa, HA } from './m-haalaa.js';
 import { makeNisuch, SIGNS, NS } from './m-nisuch.js';
-import { stationAct, S3, S2, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
+import { stationAct, S3, S2, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift } from './kit159.js';
 
 const C3 = S3.chavitin, DA = S3.dam, NI = S3.nituach, HL = S3.haalaa, NS3 = S3.nisuch;
 const TEX = { grain: ['גרגרים', '#D9C9A0'], sticky: ['דביק', '#E6D4A0'], smooth: ['חלק ומבריק', '#F4E2A8'], cracks: ['סדקים', '#C9B07A'], puddle: ['שלולית', '#C8B890'] };
@@ -295,7 +295,7 @@ export const HAALAA_ACT = stationAct({
     else S.cells.forEach((b, i) => { const h = D.heat[i]; b.material.color.setRGB(0.25 + 0.6 * h, 0.12 + 0.3 * h * h, 0.08); b.material.emissive.setRGB(1, 0.25 + 0.35 * h, 0); b.material.emissiveIntensity = 0.05 + 0.9 * h * h * (0.85 + 0.15 * Math.sin(A.t * 6 + i)); });
     if (S.fl10) for (const q of S.fl10) { const h = Math.max(0, D.heat[q.userData.c] - 0.25) / 0.75, p = q.userData.ph, t = A.t; q.visible = h > 0.05; q.scale.set(0.6 + 0.4 * h, h * (1 + 0.22 * Math.sin(t * 8.7 + p * 2) + 0.1 * Math.sin(t * 19 + p)), 0.6 + 0.4 * h); q.rotation.z = 0.09 * Math.sin(t * 5 + p); }
     const f = A.has('load');
-    if (f) { const p = A.onPlane(f.x, f.y - LIFT, { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p), W = S.aim || S.load; const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; W.position.x += (p.x - W.position.x) * k; W.position.z += (p.z - W.position.z) * k; W.position.y = TOP + 1.2; S.over = i; } }
+    if (f) { const p = A.onPlane(f.x, f.y - lift(f.y), { x: 0, y: TOP + 1.2, z: 0 }); if (p) { const i = spotAt(p), W = S.aim || S.load; const k = i >= 0 && D.feel(i) === 'choke' ? 0.06 : i >= 0 && D.feel(i) === 'mid' ? 0.25 : 0.6; W.position.x += (p.x - W.position.x) * k; W.position.z += (p.z - W.position.z) * k; W.position.y = TOP + 1.2; S.over = i; } }
     if (TNUOT && S.li7 !== D.li && !D.done) { const n = share(D.li % 8); n.scale.setScalar(1.3); n.position.copy(S.load.position); A.G.remove(S.load); A.G.add(n); S.load = n; S.li7 = D.li; }
     S.load.visible = !D.done; if (S.men9) S.men9(dt);
   },

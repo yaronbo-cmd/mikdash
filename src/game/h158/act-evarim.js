@@ -13,7 +13,7 @@ import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { share } from '../olam/tnu-ezrach.js';   // ── tzevet-6 ──
 import { makeEvarim, EV, LOADS, PLACES } from './m-evarim.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { S2, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh } from './kit158.js';
+import { S2, FL, TOP, kohenMesh, visitOf, midSave, midGet, finishAct, quiet, lift, wrapMesh } from './kit158.js';
 import { TITLES } from './plan158.js';
 
 const E = S2.evarim;
@@ -54,12 +54,12 @@ export const EVARIM_ACT = {
           const b = stepBtn(A); if (Math.hypot(f.x - b.x, f.y - b.y) < 56) { const r = D.step(); A.snd(r === 'slide' ? 'crack' : 'thud'); A.buzz(r === 'slide' ? 22 : 6); if (r === 'slide') A.pop(b.x, b.y - 80, 'מהר מדי למשא כבד: החליק', '#FFC0A0'); return null; }
           f.data = { c0: D.cog }; return 'hold';
         }
-        if (D.phase === 'place') { drag = { x: f.x, y: f.y - LIFT }; return 'part'; }
+        if (D.phase === 'place') { drag = { x: f.x, y: f.y - lift(f.y) }; return 'part'; }
         if (D.phase === 'salt') { last = null; return 'shake'; }
         return null;
       },
       move(f, A) {
-        if (f.role === 'part') drag = { x: f.x, y: f.y - LIFT };
+        if (f.role === 'part') drag = { x: f.x, y: f.y - lift(f.y) };
         if (f.role === 'shake' || f.role === 'rub') { const d = last ? Math.hypot(f.x - last.x, f.y - last.y) : 0; last = { x: f.x, y: f.y }; if (f.role === 'shake') { const i = cellAt(A, f.x, f.y); if (i >= 0) D.shake(i, d / 220); } else { const p = A.onPlane(f.x, f.y, { x: 0, y: FL + 8, z: 0 }); if (p) { const i = Math.floor((p.z - E.zTop - 2) / 3.6); D.saltKevesh(i, d / 260); } } }
       },
       up(f, A) {

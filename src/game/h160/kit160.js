@@ -4,7 +4,7 @@
  * finish). No randomness. */
 import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet } from '../h158/kit158.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet } from '../h158/kit158.js';
 import { midGet, midSave, finishAct, visitOf, quiet } from '../h158/kit158.js';
 import { TITLES, ICONS } from './plan160.js';
 export const S4 = BOOK.sB4;

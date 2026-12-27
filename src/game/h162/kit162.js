@@ -6,7 +6,7 @@ import { loafPic } from '../olam/tnu-batzek.js';
 import { OR } from '../olam/tnu-or.js';
 import { stationAct as act160 } from '../h160/kit160.js';
 import { TITLES, ICONS } from './plan162.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
 export const S6 = BOOK.sB6;
 export const S5 = BOOK.sB5;
 export function stationAct(spec) { const a = act160(spec); a.icon = ICONS[spec.k]; a.title = TITLES[spec.k]; a.walkLine = () => spec.walk || TITLES[spec.k]; return a; }

@@ -10,7 +10,7 @@
 import { makeMaaracha2, M2, isGood } from './m-maaracha2.js';
 import { WOODS } from '../h157/m-maaracha.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT, logMesh, lens } from './kit158.js';
+import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, lift, logMesh, lens } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { OR } from '../olam/tnu-or.js';
@@ -57,13 +57,13 @@ export const MAARACHA2_ACT = {
       claim(f, A) {
         if (D.done) return null;
         if (D.phase === 'build') { const id = logAt(A, f.x, f.y); if (!id) return null; held = id; drag = null; lensOn = { x: f.x, y: f.y }; return 'log'; }
-        if (D.phase === 'two') { drag = { x: f.x, y: f.y - LIFT }; return 'big'; }
+        if (D.phase === 'two') { drag = { x: f.x, y: f.y - lift(f.y) }; return 'big'; }
         if (D.phase === 'light') return 'lean';
         return null;
       },
       move(f, A) {
-        if (f.role === 'log') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - LIFT }; } }
-        if (f.role === 'big') drag = { x: f.x, y: f.y - LIFT };
+        if (f.role === 'log') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - lift(f.y) }; } }
+        if (f.role === 'big') drag = { x: f.x, y: f.y - lift(f.y) };
       },
       up(f, A) {
         if (f.role === 'log') {

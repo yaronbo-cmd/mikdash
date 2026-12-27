@@ -3,7 +3,7 @@
 import { BOOK } from '../world/grid.js';
 import { stationAct as act160 } from '../h160/kit160.js';
 import { TITLES, ICONS } from './plan161.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
 export const S5 = BOOK.sB5;
 export function stationAct(spec) { const a = act160(spec); a.icon = ICONS[spec.k]; a.title = TITLES[spec.k]; a.walkLine = () => spec.walk || TITLES[spec.k]; return a; }
 /** a soft "glow": the colour of a coal bed cell by its thickness h (relative to the mean) and heat — the material is the interface */

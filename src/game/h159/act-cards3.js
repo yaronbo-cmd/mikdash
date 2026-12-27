@@ -11,7 +11,7 @@
 import { PB } from '../olam/tnu-pb.js'; import { OR } from '../olam/tnu-or.js'; import { linenScreen } from '../olam/tnu-props.js'; import { altarWall } from '../olam/tnu-sade.js';   // ── tzevet-5 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { SCALECAM, KINCAM, todahMen, ashamMen, kinimMan } from './yad159b.js';   // ── bamai-3 ──
 import { makeTodah, makeAsham, makeKinim, LECHEM, LK4, AS, KN } from './m-cards3.js';
-import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT } from './kit159.js';
+import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, LIFT, lift } from './kit159.js';
 
 const K3 = S3.card3;
 const LC = { chala: '#D9B878', rakik: '#EAD9A8', revucha: '#E8C070', chametz: '#C89858' };
@@ -27,7 +27,7 @@ export const TODAH_ACT = stationAct({
   build(A, D, S) { S.owner = kohenMesh(A, { robe: '#8A6A4A' }); S.owner.position.set(K3.scale.x - 2, FL, K3.scale.z + 1); S.lamb = lambMesh(A); S.lamb.position.set(K3.scale.x - 4, FL, K3.scale.z + 2); if (GOVA1) S.men9 = todahMen(A, S, K3.scale); },
   frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); },
   claim(f, A, D, S) {
-    if (D.phase === 'sort') { if (hitBtn(f, S.back)) { const r = D.giveBack(); if (r === 'wrong') A.pop(A.W / 2, 220, 'עוד יש לחמים בסל'); return null; } const q = clusterAt(A, D, f); if (q) { f.data = { id: q.id }; S.drag = { x: f.x, y: f.y - LIFT, q }; return 'cluster'; } return null; }
+    if (D.phase === 'sort') { if (hitBtn(f, S.back)) { const r = D.giveBack(); if (r === 'wrong') A.pop(A.W / 2, 220, 'עוד יש לחמים בסל'); return null; } const q = clusterAt(A, D, f); if (q) { f.data = { id: q.id }; S.drag = { x: f.x, y: f.y - lift(f.y), q }; return 'cluster'; } return null; }
     if (D.phase === 'teruma') { const t = trayAt(A, f); if (t) D.lift(t); return null; }
     if (D.phase === 'wave') return 'wave';
     if (D.phase === 'strip') { const s = stripAt(A, f); if (s) { S.drag = { x: f.x, y: f.y, s }; return 'strip'; } return null; }
@@ -99,7 +99,7 @@ export const ASHAM_ACT = stationAct({
       panel(A, 30, 160, 230, 150, 'ספר החוקים · המחשה');
       A.text('בן שנה', 90, 200, { px: 13 }); teethRow(A, 90, 240, 2, 0.7); A.text('2 שיניים רחבות', 90, 280, { px: 11 });
       A.text('בן שתיים', 200, 200, { px: 13 }); teethRow(A, 200, 240, 4, 0.7); A.text('4 שיניים רחבות', 200, 280, { px: 11 });
-      const f = A.has('lens'), lx = f ? f.x : cx, ly = f ? f.y - LIFT : A.H / 2;
+      const f = A.has('lens'), lx = f ? f.x : cx, ly = f ? f.y - lift(f.y) : A.H / 2;
       A.disc(lx, ly, 56, 'rgba(240,226,200,.95)', '#FFD24A', 4); A.rr(lx - 46, ly - 26, 92, 14, 6, '#B05A5A', null, 0); teethRow(A, lx, ly + 2, D.teeth ? D.teeth() : (D.ram.age === 2 ? 4 : 2), 1, D.lv >= 3); A.text('השיניים הקדמיות', lx, ly + 40, { px: 10 });
       S.b1 = bigBtn(A, A.W - 200, A.H - 110, '🐏', 'איל'); S.b2 = bigBtn(A, A.W - 90, A.H - 110, '🐑', 'כבש');
     }
@@ -109,7 +109,7 @@ export const ASHAM_ACT = stationAct({
       A.seg({ x: cx - 140, y: y - 60 + t * 30 }, { x: cx + 140, y: y - 60 - t * 30 }, '#C9A43A', 5);
       A.disc(cx - 140, y - 30 + t * 30, 40, 'rgba(200,200,210,.6)', '#FFF', 2); A.text('🪙🪙', cx - 140, y - 30 + t * 30, { px: 22, stroke: false }); A.text('הכסף', cx - 140, y + 22 + t * 30, { px: 12 });
       A.disc(cx + 140, y - 30 - t * 30, 40, 'rgba(120,120,130,.6)', '#FFF', 2); A.text('⚖⚖', cx + 140, y - 30 - t * 30, { px: 22, stroke: false }); A.text('שתי סלעים', cx + 140, y + 22 - t * 30, { px: 12 });
-      const f = A.has('lens'); if (f) { A.disc(f.x, f.y - LIFT, 46, 'rgba(240,226,200,.9)', '#FFD24A', 4); A.seg({ x: f.x - 30, y: f.y - LIFT + t * 18 }, { x: f.x + 30, y: f.y - LIFT - t * 18 }, '#3A2A10', 3); A.seg({ x: f.x, y: f.y - LIFT - 30 }, { x: f.x + t * 22, y: f.y - LIFT + 10 }, '#B0202A', 3); }
+      const f = A.has('lens'); if (f) { A.disc(f.x, f.y - lift(f.y), 46, 'rgba(240,226,200,.9)', '#FFD24A', 4); A.seg({ x: f.x - 30, y: f.y - lift(f.y) + t * 18 }, { x: f.x + 30, y: f.y - lift(f.y) - t * 18 }, '#3A2A10', 3); A.seg({ x: f.x, y: f.y - lift(f.y) - 30 }, { x: f.x + t * 22, y: f.y - lift(f.y) + 10 }, '#B0202A', 3); }
       S.b1 = bigBtn(A, A.W - 200, A.H - 110, '✓', 'שווה'); S.b2 = bigBtn(A, A.W - 90, A.H - 110, '✗', 'לא שווה');
     }
     if (D.phase === 'place') { const R = A.right(); A.text('🐏', R.x, R.y, { px: 40, stroke: false }); A.hand(R.x, R.y); }
@@ -136,7 +136,7 @@ export const KINIM_ACT = stationAct({
     if (D.phase === 'blood' || D.phase === 'end') { if (b && !b.bloodDone === (D.phase === 'blood')) { S.drag = { b, x: f.x, y: f.y, act: f.x < 0 ? null : null }; return 'bird'; } return null; }
     return null;
   },
-  move(f, A, D, S) { if (S.drag) { S.drag.x = f.x; S.drag.y = f.y - LIFT; } },
+  move(f, A, D, S) { if (S.drag) { S.drag.x = f.x; S.drag.y = f.y - lift(f.y); } },
   up(f, A, D, S) {
     const d = S.drag; S.drag = null; if (!d) return;
     if (D.phase === 'sortOwners') { const o = d.x < A.W / 2 ? 0 : 1; const r = D.toOwner(d.b.id, o); A.snd(r === 'wrong' ? 'thud' : 'pop'); if (r === 'wrong') A.pop(A.W / 2, 220, 'הסימן של הבעלים בעדשה', '#FFC0A0'); return; }

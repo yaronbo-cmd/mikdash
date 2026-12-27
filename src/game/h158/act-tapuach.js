@@ -9,7 +9,7 @@
 import { GOVA1 } from '../dmuyot/gova.js'; import { ashRake } from '../olam/tnu-props.js';   // ── bamai-2 ──
 import { makeTapuach, TAP, SPOTS } from './m-tapuach.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, kohenMesh, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT } from './kit158.js';
+import { S2, kohenMesh, TOP, visitOf, midSave, midGet, finishAct, quiet, lift } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { ashField, charred } from '../olam/tnu-props.js';
@@ -49,12 +49,12 @@ export const TAPUACH_ACT = {
           const b = btns(A);
           if (Math.hypot(f.x - b.turn.x, f.y - b.turn.y) < 44) { if (D.turn(sel) != null) { shapePiece(A, sel); A.snd('ui'); } return null; }
           if (Math.hypot(f.x - b.sovev.x, f.y - b.sovev.y) < 44) { const r = D.sovev(sel); if (r) { pieces[sel].visible = false; A.snd('thud'); nextSel(); } return null; }
-          const i = pieceAt(A, f.x, f.y); if (i < 0) return null; sel = i; hold = i; drag = { x: f.x, y: f.y - LIFT }; return 'piece';
+          const i = pieceAt(A, f.x, f.y); if (i < 0) return null; sel = i; hold = i; drag = { x: f.x, y: f.y - lift(f.y) }; return 'piece';
         }
         if (D.phase === 'cone') { f.data = { pts: [[f.x, f.y]] }; return 'swipe'; }
         return null;
       },
-      move(f, A) { if (f.role === 'piece') drag = { x: f.x, y: f.y - LIFT }; if (f.role === 'swipe') f.data.pts.push([f.x, f.y]); },
+      move(f, A) { if (f.role === 'piece') drag = { x: f.x, y: f.y - lift(f.y) }; if (f.role === 'swipe') f.data.pts.push([f.x, f.y]); },
       up(f, A) {
         if (f.role === 'piece') {
           const at = drop(A); drag = null; const i = hold; hold = null; if (!at) return;

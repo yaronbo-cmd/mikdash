@@ -13,7 +13,7 @@
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-7 ──
 import { makeShelamim, BOWLS, SH } from './m-shelamim.js';
 import { act3d } from '../h139/act3d.js';
-import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, visitOf, midSave, midGet, finishAct, quiet, LIFT, wrapMesh, lens } from './kit158.js';
+import { S2, SB, FL, TOP, kohenMesh, lambMesh, torchMesh, onStand, flick, visitOf, midSave, midGet, finishAct, quiet, lift, wrapMesh, lens } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { tableMesh, bowlMesh } from '../olam/tnu-props.js';   // ── tzevet-8 ──
 import { share } from '../olam/tnu-ezrach.js';
@@ -64,15 +64,15 @@ export const SHELAMIM_ACT = {
         if (C.done) return null;
         if (C.phase === 'inspect') { const b = btns(A); if (Math.hypot(f.x - b.tamim.x, f.y - b.tamim.y) < 48) { verdict(A, 'tamim'); return null; } if (Math.hypot(f.x - b.mum.x, f.y - b.mum.y) < 48) { verdict(A, 'mum'); return null; } tor = { x: f.x, y: f.y }; return 'torch'; }
         if (C.phase === 'semicha') return 'th' + (f.x < A.W / 2 ? 'L' : 'R');
-        if (C.phase === 'place' || C.phase === 'burn') { drag = { x: f.x, y: f.y - LIFT }; return 'drag'; }
-        if (C.phase === 'sort') { const id = partAt(A, f.x, f.y); if (!id) return null; held = id; drag = { x: f.x, y: f.y - LIFT }; return 'part'; }
+        if (C.phase === 'place' || C.phase === 'burn') { drag = { x: f.x, y: f.y - lift(f.y) }; return 'drag'; }
+        if (C.phase === 'sort') { const id = partAt(A, f.x, f.y); if (!id) return null; held = id; drag = { x: f.x, y: f.y - lift(f.y) }; return 'part'; }
         if (C.phase === 'wave') { f.data = { x0: f.x, y0: f.y }; return 'wave'; }
         return null;
       },
       move(f, A) {
         if (f.role === 'torch') tor = { x: f.x, y: f.y };
         if (f.role === 'thL' || f.role === 'thR') semi(f, A, true);
-        if (f.role === 'drag' || f.role === 'part') drag = { x: f.x, y: f.y - LIFT };
+        if (f.role === 'drag' || f.role === 'part') drag = { x: f.x, y: f.y - lift(f.y) };
         if (f.role === 'wave') {
           const fs = [...A.F.values()].filter((q) => q.role === 'wave'); if (fs.length < 2) return;
           const dx = fs.reduce((a, q) => a + (q.x - q.data.x0), 0) / fs.length, dy = fs.reduce((a, q) => a + (q.y - q.data.y0), 0) / fs.length;

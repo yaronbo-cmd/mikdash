@@ -178,9 +178,12 @@ export function createH109Director(o) {
   const lookOff = () => LOOK.drag || LOOK.away || LOOK.back > 0 || !!LOOK.pinch;
   const lookAway = () => lookOff() && zone5(LOOK.u, LOOK.yaw) !== 'play';   // ── h120 ── (zone5) ── /h120 ──
   const lookSet = () => { LOOK.away = LOOK.u > 0.02 || Math.abs(LOOK.yaw) > 0.03; if (!LOOK.away && !LOOK.drag && !LOOK.pinch) { LOOK.yaw = 0; LOOK.u = 0; } };
+  /** an act that needs the whole screen for a while says so (act.still() true): a finger that misses its grip then neither turns the view
+   *  nor pinches it out (27.12: in five works of six the testers' missed drags threw the camera over the Mount and the work stopped) */
+  const stillNow = () => !!(act && typeof act.still === 'function' && call(act.still));
   function lookCandidate(e) {
     if (e.pointerType === 'mouse') return e.button === 2 ? (act && typeof act.mouseRight === 'function' && call(act.mouseRight, { x: e.clientX, y: e.clientY }) ? 'act2' : 'look') : null;   // ── h130 ── (act2: an act that takes the right button where it says so — the ladder's right hand) ── /h130 ──
-    if (e.clientX < innerWidth * 0.5 || !act || typeof act.wants !== 'function') return null;
+    if (e.clientX < innerWidth * 0.5 || !act || typeof act.wants !== 'function' || stillNow()) return null;
     return call(act.wants, { x: e.clientX, y: e.clientY }) ? null : 'pend';
   }
   function lookStart(id, x, y) { LOOK.id = id; LOOK.drag = true; LOOK.pend = null; LOOK.away = false; LOOK.back = 0; LOOK.x0 = x; LOOK.y0 = y; LOOK.yaw0 = LOOK.yaw; LOOK.u0 = LOOK.u; log('look'); emit('h109look', { on: true }); }
@@ -432,7 +435,7 @@ export function createH109Director(o) {
         // past the farthest: the overview ── /h117 ──
         if (OV.pins.size === 2 && !OV.on) {
           const [a, b] = [...OV.pins.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-          if (!LOOK.pinch && !(typeof act.holds === 'function' && call(act.holds)) /* ── h120 ── (fingers on the work's own grips are never a pinch) ── /h120 ── */ && ((d < OV.pd0 * 0.88 && bothClose()) || (d > OV.pd0 * 1.14 && bothApart()))) {
+          if (!LOOK.pinch && !stillNow() && !(typeof act.holds === 'function' && call(act.holds)) /* ── h120 ── (fingers on the work's own grips are never a pinch) ── /h120 ── */ && ((d < OV.pd0 * 0.88 && bothClose()) || (d > OV.pd0 * 1.14 && bothApart()))) {
             if (ptr.down) { ptr.down = false; if (typeof act.cancel === 'function') call(act.cancel); else call(act.up, ptr); }
             LOOK.id = null; LOOK.pend = null; LOOK.drag = false; LOOK.back = 0;
             LOOK.pinch = { u0: LOOK.u, d0: d }; log('pinch');

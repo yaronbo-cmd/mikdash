@@ -484,6 +484,7 @@ export const RING = {
         if (A.phase === 'key') { const a = barScr(barA), b = barScr(barB); return [a, b].some((q) => q && Math.hypot(p.x - q[0], p.y - q[1]) < Math.max(160, gripR() * 1.6)); }
         return A.phase === 'moment';
       },
+      still: () => ['tpl', 'row', 'key'].includes(A.phase),
       holds() { return A.phase === 'key' && Object.keys(A.fing).length > 0; },
       end() {
         camLift(0);

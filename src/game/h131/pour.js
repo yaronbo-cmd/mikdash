@@ -529,6 +529,8 @@ export const POUR_ACT = {
       if (A8.frames.length % 30 === 0) for (const s of A8.seals) if (s.on && sim.hollowCells === 0) s.on = false;
       if (pourPhase) {
         if (++A8.tick % 8 === 0) checkTargets();
+        // (nothing poured for a while and the section not full: a ring and the hand on the place still low)
+        if (!sim.isFull() && !A8.grab && !A8.reedFix && !(sim.cauldron.swapping > 0) && sim.noPourTime > 5) { if (!(A8.missT > A8.t)) { A8.missT = A8.t + 6; const q = sim.missingAt(); if (q) { V.ring(q.x, V.surfaceAt(q.x, q.z) + 0.3, q.z, 1.1, 0); X.hand(wpt(q.x, 0.6, q.z), 0, HAND_UP); X.line('כאן עוד חסר · גררו למעלה כדי לשפוך, ולצדדים כדי לכוון', 4200); ev('miss'); } } }
         const settled = sim.stillTime > 1.0;
         const done = (sim.isFull() && sim.noPourTime > 1.5) || settled && (sim.noPourTime > 4 && sim.hollowCells > 0 || sim.exhausted) || (sim.exhausted && sim.noPourTime > 6);
         sim.setting = done || (sim.setting && sim.spout.q <= 0 && !A8.grab);
@@ -592,6 +594,7 @@ export const POUR_ACT = {
         if (A8.phase === 'prep' && A8.prep) { const q = A8.prep.step === 'joint' ? [jointAt()] : [0, 1].filter((k) => !A8.prep.reeds[k]).map(reedAt); return q.some((w) => { const s = scr(w); return s && Math.hypot(s.x - p.x, s.y - p.y) < gripPx(); }); }
         return false;
       },
+      still: () => ['prep', 'stones', 'pour'].includes(A8.phase),
       holds() { return !!A8.grab; },
       at() { return new THREE.Vector3(...toWorld(lv, 0, 1, 0)); },
       figs() { try { return V.figs(); } catch (e) { return []; } },   // (b131 D1: the view's own men, for the words)

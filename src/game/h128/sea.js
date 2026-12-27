@@ -919,6 +919,7 @@ function makeSea(m, X) {
     // (rule 66: a right-half touch is the act's only on one of its grips — a rope's tail, a ring, the hook, the hauling end — or to skip
     //  a film; any other right-half drag lifts the camera)
     wants(p) { if (['open', 'caravan', 'sorry'].includes(A.phase)) return true; if (!p || !S) return false; return !!nearest(p, gripsNow()); },
+    still: () => ['ropes', 'hold', 'hook', 'hoist', 'land'].includes(A.phase),
     holds() { return A.fing.size > 0; },
     end() {
       FG.detach(); V.stop(); X.line('', 0);

@@ -59,7 +59,7 @@ test('finale: the water is poured on the yesod and runs to the south-west corner
 test('finale act: the stand south of the frame (the book\'s), its words short, the ending from the book\'s camera; no iron', () => {
   const s = FINALE_ACT.stand(); assert.deepEqual([s.x, s.z], S8.stand.south.slice(0, 2));
   for (const [k, t] of Object.entries(NLINES)) { if (k === 'cloth') continue; assert.ok(t.split(/\s+/).length <= 6, k + ': ' + t); }
-  assert.match(NLINES.cloth, /במפה, ולא בכף ברזל \(מידות ג, ד\)$/);
+  assert.match(NLINES.cloth, /כפיס של ברזל אסור כאן \(מידות ג, ד\)$/);
   const spec = readFileSync(new URL('../docs/specs/shlav-08-he.md', import.meta.url), 'utf8'); assert.ok(spec.includes('במפה, ולא בכף ברזל (מידות ג, ד)'));
   const src = readFileSync(new URL('../src/game/h131/finale.js', import.meta.url), 'utf8');
   assert.match(src, /W8\.cam\.rise/); assert.ok(NK.RISE[0][1] > S8.floor + 20 && NK.RISE[0][1] > NK.DOWN[0][1] + 10, 'the end rises high over the whole yesod'); assert.doesNotMatch(src, /\.play\('(strike|chisel|tool|wedge|clang|anvil)'/); assert.doesNotMatch(src, /'hammer'|'pick'|'saw'|חוט הסיקרא/);

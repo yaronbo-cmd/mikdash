@@ -226,6 +226,7 @@ export const CAPSTAN = {
       move(p) { FG.move(p); },
       up(p) { FG.up(p); },
       cancel() { A.fing = null; },
+      still: () => A.phase === 'haul',
       // (rule 66: a right-half touch is the act's only on the wedge man or round the drum; anything else on the right lifts the camera)
       wants(p) { if (A.phase === 'bring') return true; if (A.phase !== 'haul') return false; if (!p) return true; return nearWedge(p) || nearDrum(p) || callsWedge(p); },
       holds() { return false; },

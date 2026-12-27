@@ -79,7 +79,7 @@ export const MAARACHA2_ACT = {
             else if (r && r !== 'full') { const l = D.laid.find((q) => q.id === id); put(id, l.slot); A.snd('thud'); A.buzz(10); syncFill(); if (r === 'exact') { A.snd('chime'); try { X.sparks(SE.x, TOP + 2.2, SE.z, 16); } catch (e) { /* */ } } if (r === 'over') A.pop(A.W / 2, 220, 'הגחלים עולות מעל הקו: הורידו גזר', '#FFC0A0'); }
           } else if (laidNow) { D.take(id); const g = logs[id]; g.position.copy(g.userData.home); g.rotation.set(0, Math.PI / 2, Math.PI / 2); syncFill(); }
         }
-        if (f.role === 'big') { const at = drag; drag = null; if (!at) return; const p = A.onPlane(at.x, at.y, { x: 0, y: TOP, z: 0 }); if (p && Math.hypot(p.x - GR.x, p.z - GR.z) < 4) { D.two(); bigLogs++; const g = logMesh(A, 'teena', 2, 3); g.position.set(GR.x, TOP + 0.9 + bigLogs * 0.35, GR.z + (bigLogs - 1.5) * 0.9); if (pr) pr.land(g, 0); try { X.sparks(GR.x, TOP + 1.4, GR.z, 18); X.play('light'); } catch (e) { /* */ } } }
+        if (f.role === 'big') { const at = drag; drag = null; if (!at) return; const p = A.onPlane(at.x, at.y, { x: 0, y: TOP, z: 0 }), c = A.scr(GR.x, TOP + 0.6, GR.z), on = (q) => Math.hypot(q.x - c.x, q.y - c.y) < 70; if (on(f) || on(at) || (p && Math.hypot(p.x - GR.x, p.z - GR.z) < 4)) { D.two(); bigLogs++; const g = logMesh(A, 'teena', 2, 3); g.position.set(GR.x, TOP + 0.9 + bigLogs * 0.35, GR.z + (bigLogs - 1.5) * 0.9); if (pr) pr.land(g, 0); try { X.sparks(GR.x, TOP + 1.4, GR.z, 18); X.play('light'); } catch (e) { /* */ } } }
       },
       frame(dt, A) { if (pr) {
           let w = null; const p = drag && (held || D.phase === 'two') ? A.onPlane(drag.x, drag.y, { x: 0, y: TOP + 1.2, z: 0 }) : null;
@@ -103,9 +103,9 @@ export const MAARACHA2_ACT = {
           const e = D.events[ev];
           if (e.k === 'laid' && logs[e.id]) { put(e.id, e.slot); syncFill(); }   // (idempotent with the drag's own put: a laid log always stands in its slot)
           if (e.k === 'exact') { A.hint = 'בדיוק חמש! עכשיו שני גזרים על המערכה הגדולה, "להרבות האש"'.replace('חמש', D.target === 3 ? 'שלוש' : D.target === 8 ? 'שמונה' : 'חמש'); midSave(A, 'maaracha2', D.snapshot()); wide(); }
-          if (e.k === 'lightStart') { A.hint = hintLight(); }
+          if (e.k === 'lightStart') { A.hint = hintLight(); try { const c = P.cam; X.shot([c.eye[0] - 4.5, c.eye[1], c.eye[2]], [c.aim[0] - 4.5, c.aim[1], c.aim[2]], 1.2); } catch (er) { /* */ } }   // (27.12: the flame he leans was at the picture's edge)
           if (e.k === 'jump') { A.snd('light'); A.snd('chime'); A.buzz(8); const l = D.laid[e.gap]; if (l) { const g = logs[l.id]; g.material = A.mat('#C85A2A', { emissive: '#FF4A00', emissiveIntensity: 0.7 }); } }
-          if (e.k === 'both') { ket(true); big.visible = true; flame.scale.set(2, 2.4, 2); try { X.sparks(P.x, TOP + 2, P.z, 30); X.sparks(GR.x, TOP + 3, GR.z, 30); X.play('fanfare'); X.line('הקול הראשון של היום מן ההר: שתי הלהבות עולות', 2600); } catch (er) { /* */ } coal = 2; }
+          if (e.k === 'both') { wide(); ket(true); big.visible = true; flame.scale.set(2, 2.4, 2); try { X.sparks(P.x, TOP + 2, P.z, 30); X.sparks(GR.x, TOP + 3, GR.z, 30); X.play('fanfare'); X.line('הקול הראשון של היום מן ההר: שתי הלהבות עולות', 2600); } catch (er) { /* */ } coal = 2; }
           if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'שתי האשים בוערות'), 1800); }
         }
         A.drain(D, () => A.at());

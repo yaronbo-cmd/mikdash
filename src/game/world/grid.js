@@ -2528,7 +2528,7 @@ function sB2() {
     // half the kevesh down (z 26.5 … 42.5); the three stability stones on the way
     evarim: { x0: -46, x1: -30, zTop: 10.5, zFoot: 42.5, west: -42.5, start: { x: -38, z: 50 }, stones: [46, 40, 34, 28], cam: { eye: [-14, 30, 48], aim: [-40, 19, 34] }, src: 'תמיד ד, ג; עירובין י, יד' },
     // the cards: Nikanor's gate (the olah's), the court's places for the shelamim, the bowls' table, the pyre; the mincha's table
-    card: { gate: { x: -12, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
+    card: { gate: { x: -12, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] }, court: { eye: [-37, 58, -2], aim: [-7, 16, -2] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
     // the chambers (rank 2): their doors in the court (המחשה) — the wood chamber in the women's court's NE corner (Middot 2:5),
     // the lambs' chamber of Beit HaMoked (Middot 1:6) at its door, the vessels' chamber by the north passage
     etzim: { x: 118, z: -44, floor: 6, cam: { eye: [128, 20, -30], aim: [116, 7, -44] }, src: 'מידות ב, ה; תענית ד, ה' },

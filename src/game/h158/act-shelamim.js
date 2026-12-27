@@ -44,14 +44,14 @@ export const SHELAMIM_ACT = {
         torch = torchMesh(A, { i: 22, dist: 9 }); torch.position.set(at0.x - 1.6, FL, at0.z - 1); onStand(A, torch);
         screen = A.box(4, 3, 0.1, A.mat('#F2EEE2', { transparent: true, opacity: 0.92 }), -30, FL + 1.5, -6); screen.visible = false;
         C.court.ways.forEach(() => { const k = kohenMesh(A); k.visible = false; walkers.push(k); });
-        if (C.court.northBusy) { for (let i = 0; i < 4; i++) { const k = kohenMesh(A, { robe: '#8A6A4A' }); k.position.set(-46 + i * 4, FL, -36 - (i % 2) * 4); k.visible = false; busy.push(k); const l = lambMesh(A); l.position.set(-45 + i * 4, FL, -34 - (i % 2) * 4); l.visible = false; busy.push(l); } }
+        if (C.court.northBusy) { for (let i = 0; i < 4; i++) { const k = kohenMesh(A, { robe: '#8A6A4A' }); k.position.set(-22 + i * 4, FL, -34 - (i % 2) * 4); k.visible = false; busy.push(k); const l = lambMesh(A); l.position.set(-21 + i * 4, FL, -32 - (i % 2) * 4); l.visible = false; busy.push(l); } }
         if (C.court.northBusy) { board = A.box(2.2, 1.4, 0.15, A.mat('#3A2E1A', { emissive: '#C08A1A', emissiveIntensity: 0.3 }), CD.board.x, FL + 2.2, CD.board.z); }
         // the table with the three bowls and the parts
         const bx = { altar: -3, kohen: 0, owner: 3 };
         for (const [k, dx] of Object.entries(bx)) { const b = new A.T.Mesh(new A.T.CylinderGeometry(0.9, 0.6, 0.5, 14), A.mat(k === 'altar' ? '#C08A1A' : k === 'kohen' ? '#E9E2CF' : '#8A6A4A', { flatShading: true, metalness: k === 'altar' ? 0.5 : 0 })); b.position.set(TB.x + dx, FL + 1.25, TB.z - 1.6); if (TNUOT) { const q = bowlMesh(A.T, 0.95, 0.6, { altar: '#D9AE3E', kohen: '#D8DEE6', owner: '#8A5E36' }[k], k === 'owner' ? 0 : 0.7); q.position.set(TB.x + dx, FL + 1, TB.z - 1.6); A.G.add(q); bowls[k] = q; } else { A.G.add(b); bowls[k] = b; } }
         if (TNUOT) { const t = tableMesh(A.T, Y9 ? 9.6 : 9, Y9 ? 2.9 : 5.4, 1.0, true); t.position.set(TB.x, FL, TB.z); A.G.add(t); } else   // ── tzevet-8 ── (a marble table on its legs, three vessels of three metals, and the shares themselves: they were brown plates)
         A.box(9, 0.2, 5, A.mat('#7A5A3A'), TB.x, FL + 0.9, TB.z);
-        C.parts.forEach((p, i) => { const w = TNUOT ? share(p.to === 'altar' ? 5 : p.to === 'kohen' ? (i % 2 ? 4 : 0) : i % 4) : wrapMesh(A, 0.8, 0.35, 0.6, p.to === 'altar' ? '#F1E6C8' : p.to === 'kohen' ? '#E8D8C0' : '#D8C8B0'); w.position.set(TB.x - 3.4 + (i % 4) * 2.2, FL + 1.2, TB.z + 0.6 + Math.floor(i / 4) * 1.4); w.visible = false; if (TNUOT) { w.scale.setScalar(1.15); A.G.add(w); } parts[p.id] = w; });
+        C.parts.forEach((p, i) => { const w = TNUOT ? share(p.to === 'altar' ? 5 : p.to === 'kohen' ? (p.id === 'chaze' ? 4 : 0) : i % 4) : wrapMesh(A, 0.8, 0.35, 0.6, p.to === 'altar' ? '#F1E6C8' : p.to === 'kohen' ? '#E8D8C0' : '#D8C8B0'); w.position.set(TB.x - 3.4 + (i % 4) * 2.2, FL + 1.2, TB.z + 0.6 + Math.floor(i / 4) * 1.4); w.visible = false; if (TNUOT) { w.scale.setScalar(1.15); A.G.add(w); } parts[p.id] = w; });
         family = A.box(0.1, 0.1, 0.1, A.mat('#FFFFFF'), 0, 0, 0); family.visible = false;
         if (Y9) { C.parts.forEach((p, i) => { parts[p.id].position.set(TB.x + (i - (C.parts.length - 1) / 2) * 1.16, FL + 1.2, TB.z + 0.55); parts[p.id].scale.setScalar(0.92); }); for (const b of Object.values(bowls)) b.position.z = TB.z - 0.7; men9 = shelMen(A, { C, TB, PY, TOP, parts, owner, drag: () => drag, held: () => held, wave: () => wave }); }
         A.stand = { x: GATE.x - 5, z: GATE.z };
@@ -112,7 +112,7 @@ export const SHELAMIM_ACT = {
           if (e.k === 'owner-back') { X.line('בעל מום. בעל הקרבן מביא אחר', 2400); shapeBeast(); }
           if (e.k === 'again') A.pop(A.W / 2, 220, 'בדקו שוב: אין כאן מום', '#DDE6FF');
           if (e.k === 'show') X.line('הממונה עוצר: נפגמה אזנו מן הסחוס', 2400);
-          if (e.k === 'say') { X.line(`בעל הקרבן: "${e.say}"`, 0); }
+          if (e.k === 'say') { X.line(`בעל הקרבן: "${e.say}"`, 2600); }
           if (e.k === 'block') A.pop(A.W / 2, 240, 'חסמתם את הדרך של כהן: הוא עוצר ומחכה', '#FFC0A0');
           if (e.k === 'led') { owner.position.set(e.x + 1, FL, e.z + 1); beast.position.set(e.x, FL, e.z); try { X.dust(e.x, FL + 0.5, e.z, 6, 1); } catch (er) { /* */ } }
           if (e.k === 'sortStop') {
@@ -131,13 +131,13 @@ export const SHELAMIM_ACT = {
       draw(g, A) {
         const step = ['inspect', 'semicha', 'place', 'blood', 'sort', 'wave', 'burn', 'end'].indexOf(C.phase) + 1;
         // (the card's name rides on the step line: the top strip belongs to the game's own bar)
-        A.rr(A.W / 2 - 150, 134, 300, 32, 12, 'rgba(60,40,10,.75)', '#FFD24A', 2); A.text(`שלמים: בכל העזרה · שלב ${Math.min(7, step)} מתוך 7`, A.W / 2, 106, { px: 15, c: '#FFE9A0' });
+        A.text(`שלמים: בכל העזרה · שלב ${Math.min(7, step)} מתוך 7`, A.W / 2, 106, { px: 15, c: '#FFE9A0' });
         if (C.phase === 'inspect') { const b = btns(A); A.button(b.tamim.x, b.tamim.y, 40, '✓', { label: 'תמים' }); A.button(b.mum.x, b.mum.y, 40, '✗', { label: 'בעל מום' }); if (tor) { A.disc(tor.x, tor.y, 46, 'rgba(255,220,150,.16)', 'rgba(255,233,160,.9)', 3); if (earNear(A, tor)) lens(A, tor.x, tor.y, '👂', !!C.mum, C.mum ? 'נפגמה אזנו מן הסחוס' : '', true); } }
         if (C.phase === 'semicha') { const H = A.scr(beast.position.x - 1.05, FL + 1.4, beast.position.z); for (const [s, dx] of [['L', -40], ['R', 40]]) A.disc(H.x + dx, H.y, SH.LOCK, C.lock[s] ? 'rgba(255,210,90,.4)' : 'rgba(255,233,160,.12)', '#FFD24A', 3); }
         if (C.phase === 'place') {
           for (const w of C.court.ways) { const a = A.scr(w[0][0], FL, w[0][1]), b = A.scr(w[1][0], FL, w[1][1]); A.seg(a, b, 'rgba(255,210,90,.7)', 4, [10, 8]); }
           for (const p of C.court.places) { const busyNow = C.court.northBusy && p.area === 'north'; const s = A.scr(p.x, FL, p.z); A.disc(s.x, s.y, 20, busyNow ? 'rgba(120,120,120,.3)' : 'rgba(160,230,140,.25)', busyNow ? '#888' : '#9FD08A', 3); }
-          const ow = C.owner(); if (ow) { A.rr(A.W / 2 - 150, 180, 300, 40, 16, 'rgba(250,245,230,.92)', '#8A6A4A', 2); A.text(`"${ow.say}"`, A.W / 2, 200, { px: 18, c: '#3A2A10', stroke: false }); }
+          const ow = C.owner(); if (ow) { A.rr(A.W / 2 - 150, A.H - 46, 300, 36, 16, 'rgba(250,245,230,.92)', '#8A6A4A', 2); A.text(`"${ow.say}"`, A.W / 2, A.H - 28, { px: 18, c: '#3A2A10', stroke: false }); }
           if (C.court.northBusy) { const s = A.scr(CD.board.x, FL + 3.4, CD.board.z); A.text('היום: הצפון תפוס בעולות ראייה', s.x, s.y, { px: 14, c: '#FFE9A0' }); }
           if (drag) { if (Y9) A.disc(drag.x, drag.y, 30, null, '#FFE9A0', 4); else A.text('🧍', drag.x, drag.y, { px: 36, stroke: false }); }
         }
@@ -159,7 +159,7 @@ export const SHELAMIM_ACT = {
     function bowlAt(A, x, y) { let best = null, bd = 70; for (const [k, b] of Object.entries(bowls)) { const s = A.scr(b.position.x, FL + 1.3, b.position.z), d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = k; } } return best; }
     function onPhase(A, ph) {
       A.hint = ph === 'inspect' ? 'האבוקה על האוזן: עדשה. תמים או בעל מום?' : ph === 'semicha' ? 'סמיכה: שני האגודלים על הראש' : ph === 'place' ? (lv >= 2 ? 'הקשיבו למשפט: עולה בצפון, שלמים בכל העזרה. גררו למקום פנוי בלי לחסום כהן' : 'שלמים נשחטים בכל העזרה: גררו למקום פנוי, בלי לחסום את הדרך של כהן') : ph === 'blood' ? 'עוזר ההר עושה את עבודת הדם מאחורי מסך הפשתן' : ph === 'sort' ? 'רק האימורים עולים למזבח. מיינו לשלוש הקערות' : ph === 'wave' ? 'תנופה: שני אגודלים מתחת לחזה ולשוק, ויחד' : ph === 'burn' ? 'האימורים אל המערכה שלכם' : '';
-      if (ph === 'blood') { blood = 3; beast.visible = false; }
+      if (ph === 'blood') { blood = 4.5; beast.visible = false; }
       if (ph === 'sort') { for (const w of Object.values(parts)) w.visible = true; midSave(A, 'shelamim', C.snapshot()); }
       if (ph === 'burn') midSave(A, 'shelamim', C.snapshot());
     }

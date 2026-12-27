@@ -94,7 +94,7 @@ export function minchaMen(A, o) {
     else { H.R.set(o.tray.position.x - 0.7, o.tray.position.y + 0.35, o.tray.position.z - 0.35); H.L.set(TB.x + 0.8, FL + 1.12, TB.z - 1.1); if (ph !== 'rest') H.on = false; }
     fist.position.copy(H.R); fist.position.y -= 0.05;
     drops.forEach((d, i) => { const u = (t * 1.6 + i / 9) % 1; d.position.set(H.R.x + 0.1 * Math.sin(i * 5), H.R.y - 0.1 - u * u * Math.max(0.05, H.R.y - yTop), H.R.z + 0.08 * Math.cos(i * 7)); });
-    if (ph === 'rest' || ph === 'done') o.kohanim.forEach((q, i) => { q.visible = true; go(q, TB.x + 1.2 + i * 1.7 - 2.6, TB.z + 2.6 + (i === 1 ? 0.5 : 0), Math.PI - 0.25 * (i - 1), dt, i === 1 ? 'signal' : 'idle', 3.6); });
+    if (ph === 'rest' || ph === 'done') o.kohanim.forEach((q, i) => { q.visible = true; go(q, TB.x + 1.5 + i * 1.25, TB.z - 2.3 - (i === 1 ? 0 : 0.3), 0.25, dt, i === 1 ? 'signal' : 'idle', 3.6); });
   };
 }
 

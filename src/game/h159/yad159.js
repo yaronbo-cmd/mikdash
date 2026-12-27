@@ -19,7 +19,7 @@ export const at = (k, out, f, r, y) => { const s = Math.sin(k.rotation.y), c = M
 export const hands = (T, k) => { const H = { R: new T.Vector3(), L: new T.Vector3(), on: true }; k.userData.own7 = true; k.userData.dmutReach = () => (H.on && H.R.lengthSq() + H.L.lengthSq() > 0 ? H : null); return H; };
 
 /* ── the blood: he holds the lamb's feet, receives behind the screen, carries, throws at the corner, pours the rest on the yesod ── */
-export const DAMCAM = { ring: { eye: [-41.2, 20.8, -27.2], aim: [-46.6, 17.3, -33.3] }, ne: { eye: [-8.5, 21.8, -24.5], aim: [-23.6, 19, -18.4] }, sw: { eye: [-66.5, 22.2, 14], aim: [-52.4, 19.2, 11.4] }, yesod: { eye: [-63, 21.5, 24], aim: [-52.4, 17.4, 12.6] } };
+export const DAMCAM = { ring: { eye: [-41.2, 20.8, -27.2], aim: [-46.6, 17.3, -33.3] }, ne: { eye: [-8.5, 21.8, -24.5], aim: [-23.6, 19, -18.4] }, sw: { eye: [-66.5, 22.2, 14], aim: [-52.4, 19.2, 11.4] }, yesod: { eye: [-61.6, 21.4, 15.4], aim: [-52.6, 17.8, 13.4] } };
 export function damMen(A, S, DA) {
   const T = A.T, k = S.k, H = hands(T, k), cup = S.cup, v = new T.Vector3(), v2 = new T.Vector3();
   const blood = new T.MeshStandardMaterial({ color: '#5E1016', roughness: 0.35 });

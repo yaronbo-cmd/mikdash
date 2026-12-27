@@ -38,6 +38,7 @@ export function makeMaaracha2(o = {}) {
   M.fill = () => M.laid.reduce((a, q) => a + q.thick, 0);
   M.free = () => { const used = new Set(M.laid.map((q) => q.slot)); return Array.from({ length: M2.SLOTS }, (_, i) => i).filter((i) => !used.has(i)); };
   /** lay log `id` into slot s of the small pyre */
+  const full = () => { emit({ k: 'exact' }); add(M.pasul + M.over === 0 ? 40 : M.pasul + M.over === 1 ? 20 : 10, 'seah'); M.phase = 'two'; };
   M.lay = (id, s) => {
     if (M.phase !== 'build') return null;
     const q = M.heap.find((h) => h.id === id); if (!q || q.used) return null;
@@ -48,10 +49,10 @@ export function makeMaaracha2(o = {}) {
     const f = M.fill();
     emit({ k: 'laid', id, slot: s, fill: f, over: f > M.target });
     if (f > M.target) { M.over++; emit({ k: 'overflow', fill: f }); }
-    if (f === M.target) { emit({ k: 'exact' }); add(M.pasul + M.over === 0 ? 40 : M.pasul + M.over === 1 ? 20 : 10, 'seah'); M.phase = 'two'; }
+    if (f === M.target) full();
     return f === M.target ? 'exact' : f > M.target ? 'over' : 'ok';
   };
-  M.take = (id) => { if (M.phase !== 'build') return null; const i = M.laid.findIndex((l) => l.id === id); if (i < 0) return null; const [l] = M.laid.splice(i, 1); const q = M.heap.find((h) => h.id === l.id); if (q) q.used = false; emit({ k: 'taken', id, fill: M.fill() }); return 'taken'; };
+  M.take = (id) => { if (M.phase !== 'build') return null; const i = M.laid.findIndex((l) => l.id === id); if (i < 0) return null; const [l] = M.laid.splice(i, 1); const q = M.heap.find((h) => h.id === l.id); if (q) q.used = false; emit({ k: 'taken', id, fill: M.fill() }); if (M.fill() === M.target) full(); return 'taken'; };   // (27.12: taking the one too many away is also "exactly")
   /** the two logs on the great pyre */
   M.two = () => { if (M.phase !== 'two') return null; M.big++; emit({ k: 'big', n: M.big }); if (M.big >= 2) { add(40, 'two'); M.phase = 'light'; M.path = M.laid.map((l) => l.slot); M.at = 0; emit({ k: 'lightStart' }); } return M.big; };
   /** the way the flame must lean at gap i (between log i and i+1; the last gap = east, to the great pyre) */

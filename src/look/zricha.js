@@ -244,7 +244,7 @@ function ridge() {
 
 export function createZricha(E) {
   const life = E.life; const { renderer, scene, camera, sun, hemi, sky, setTime, getTime } = E, phone = !!E.phone;
-  const cA = new THREE.Color('#FFC27C'); const S = { on: false, dawn: 0, spark: 0, rays: 1, smoke: 1 }; let G = null, keep = null, pass = null, mrt = null, mraw = null, clean = null, mcam = null, scan = 0, pre0 = 0; const swapped = [], cast = [], mute = []; let fr = 0, lvl = 0, slow = 0, seen = 0;
+  const cA = new THREE.Color('#FFC27C'); const S = { on: false, dawn: 0, spark: 0, rays: 1, smoke: 1, far: 0 }; let G = null, keep = null, pass = null, mrt = null, mraw = null, clean = null, mcam = null, scan = 0, pre0 = 0; const swapped = [], cast = [], mute = []; let fr = 0, lvl = 0, slow = 0, seen = 0;
   const v = new THREE.Vector3(), v2 = new THREE.Vector3(), mM = new THREE.Matrix4(), pl = new THREE.Plane(), v4 = new THREE.Vector4(), q4 = new THREE.Vector4(), box = new THREE.Box3(), HERE = new THREE.Box3(new THREE.Vector3(-190, 4, -86), new THREE.Vector3(30, 130, 86)), sp = new THREE.Sphere();
   const tight = (o) => { if (!o.isMesh || !o.geometry) return false; if (o.isInstancedMesh || o.isSkinnedMesh) { if (o.isInstancedMesh && /^(davar|bayit|city|animal|pens|stage-har)/.test(o.name || '')) return false; let q = o; while (q) { if (/^(stage-har|stage-nashim|stage-gates|h131-pit|pens|city)/.test(q.name || '')) return false; q = q.parent; } if (o.isSkinnedMesh) { v.setFromMatrixPosition(o.matrixWorld); return HERE.containsPoint(v); } if (!o.boundingBox) o.computeBoundingBox(); box.copy(o.boundingBox).applyMatrix4(o.matrixWorld); return HERE.intersectsBox(box); }
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (!HERE.intersectsBox(box)) return false; box.getSize(v); return v.x < 700; };
@@ -305,7 +305,7 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
   return {
     S, get active() { return S.on; }, get group() { return G; }, LAMP, FLOOR,
     on(o = {}) {
-      if (S.on) return; S.on = true; Object.assign(S, { dawn: 0, spark: 0, rays: 1, smoke: 1 }, o);
+      if (S.on) return; S.on = true; Object.assign(S, { dawn: 0, spark: 0, rays: 1, smoke: 1, far: 0 }, o);
       const c = sun.shadow.camera; keep = { time: getTime(), tp: sun.target.position.clone(), c: [c.left, c.right, c.top, c.bottom, c.near, c.far], nb: sun.shadow.normalBias, b: sun.shadow.bias, near: camera.near };
       if (!G) build(); scene.add(G); setTime('zricha'); try { life.setSmokeLevel(0); life.setFireLevel(0); } catch (e) { /* */ } dress(); composerOn(); light(); scene.updateMatrixWorld(); tag(); scan = 0; fr = 0; pre0 = 0;
     },
@@ -316,11 +316,11 @@ const m = Msid; swapped.push([o, o.material]); o.material = m; });   // (Middot 
       // the shade and the mirror take turns, a frame each; a phone that lags gets a smaller mirror, thinner rays and a rarer shade
       fr++; const r0 = performance.now(); if (pre0) { const d = r0 - pre0; if (d < 400) { seen++; slow += d > 42 ? 1 : 0; if (seen >= 45) { if (slow > 27 && lvl < 3) { lvl++; if (pass) pass.level(lvl); } seen = slow = 0; } } } pre0 = r0;
       if (fr % (lvl > 1 ? 4 : 2) === 0 || fr < 3) light();
-      const L = G.userData.lamp.userData, k = S.spark; U.uSpark.value = k; U.uDawn.value = S.dawn; L.star.material.opacity = Math.min(1, k * 1.3); const s = 5 + 8 * k + 2.2 * Math.sin(U.uT.value * 7) * k; L.star.scale.setScalar(s); L.star.material.rotation = U.uT.value * 0.12; L.li.intensity = 90 * k; G.userData.esh.userData.l.intensity = 170 + 30 * Math.sin(U.uT.value * 11) * Math.sin(U.uT.value * 6.3); L.pts.visible = k > 0.01; L.pts.material.uniforms.uS.value = innerHeight * renderer.getPixelRatio() * 0.85;
-      if (fr % 2 === 1 || fr < 3 || !phone) mirror();
+      const L = G.userData.lamp.userData, k = S.spark; U.uSpark.value = k; U.uDawn.value = S.dawn; L.star.material.opacity = Math.min(1, k * 1.3); const s = 5 + 8 * k + 2.2 * Math.sin(U.uT.value * 7) * k; L.star.scale.setScalar(s * (1 + 5 * S.far)); L.star.material.rotation = U.uT.value * 0.12; L.li.intensity = 90 * k; G.userData.esh.userData.l.intensity = 170 + 30 * Math.sin(U.uT.value * 11) * Math.sin(U.uT.value * 6.3); L.pts.visible = k > 0.01; L.pts.material.uniforms.uS.value = innerHeight * renderer.getPixelRatio() * 0.85;
+      if (fr % 2 === 1 || fr < 3 || !phone) { if (S.far < 0.2) mirror(); }   // (from the far hill nobody sees the floor's mirror)
     },
     off() {
-      if (!S.on) return; S.on = false; U.uDawn.value = U.uSpark.value = 0; for (const [o, m] of swapped) o.material = m; swapped.length = 0; for (const o of cast) o.castShadow = false; cast.length = 0; for (const o of mute) o.castShadow = true; mute.length = 0; scene.remove(G); const c = sun.shadow.camera; [c.left, c.right, c.top, c.bottom, c.near, c.far] = keep.c; c.updateProjectionMatrix(); sun.shadow.normalBias = keep.nb; sun.shadow.bias = keep.b; sun.target.position.copy(keep.tp); sun.target.updateMatrixWorld();
+      if (!S.on) return; S.on = false; S.far = 0; U.uDawn.value = U.uSpark.value = 0; for (const [o, m] of swapped) o.material = m; swapped.length = 0; for (const o of cast) o.castShadow = false; cast.length = 0; for (const o of mute) o.castShadow = true; mute.length = 0; scene.remove(G); const c = sun.shadow.camera; [c.left, c.right, c.top, c.bottom, c.near, c.far] = keep.c; c.updateProjectionMatrix(); sun.shadow.normalBias = keep.nb; sun.shadow.bias = keep.b; sun.target.position.copy(keep.tp); sun.target.updateMatrixWorld();
       const C = E.composer(); if (C && pass) { C.removePass(pass); pass.dispose(); pass = null; for (const rt of [C.renderTarget1, C.renderTarget2]) if (rt.depthTexture) { const d = rt.depthTexture; rt.dispose(); rt.depthTexture = null; d.dispose(); } }
       if (mrt) { mrt.dispose(); mraw.dispose(); clean.material.dispose(); clean.dispose(); mrt = mraw = clean = null; } setTime(keep.time); S.cam = null; try { life.setSmokeLevel(1); life.setFireLevel(1); } catch (e) { /* */ } renderer.shadowMap.needsUpdate = true;
     },

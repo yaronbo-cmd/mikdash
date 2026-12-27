@@ -10,6 +10,7 @@ import { ambientDmut, idFor } from '../dmuyot/index.js';
 import { giborB } from '../dmuyot/gibor.js';
 import { GOVA, HERO_K } from '../dmuyot/gova.js';
 import { setRoom } from './knisa-room.js';
+import { har, HAR } from './knisa-har.js';
 import { starTex } from '../../look/zricha.js';
 
 const QS = (() => { try { return location.search + location.hash; } catch (e) { return ''; } })();
@@ -18,7 +19,7 @@ export const KNISA = !/[?&#]knisa=0\b/.test(QS), KNISA_LINK = KNISA && /[?&#]kni
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 /** the agreed sizes (gova.js): every man 3.5 amot, the player's own kohen 3.75, half a head over them (27.12: he had stood here at 3.45) */
 const ME = Math.max(GOVA.kit, HERO_K * 4.35);
-const C1 = 5.4, C2 = 9.0;   // (seconds after his last step: the cut to the people's backs with the lamp before them, the cut to their faces)
+const C1 = 5.4, C2 = 9.0, C3 = 13.6, C4 = C3 + HAR.turn;   // (seconds after his last step: the people's backs with the lamp before them; their faces; the flight to the far hill; the family's faces)
 const XR = [-55, -56, -57, -60, -61, -62, -65, -66, -67, -70, -71, -72];   // the Ulam's steps (Middot 3:6), as temple.js lays them
 /** the floor under him: the gate 13.5, the duchan's three steps, the court 16; the altar's ramp; the Ulam's twelve steps */
 const floorY = (x, z) => { if (x > -46 && x < -30 && z > 12 && z < 43) return mix(25, 16, (z - 12.5) / 30); if (x < -54.7 && x > -77 && Math.abs(z) < 48) { let y = 16; for (const e of XR) y += 0.5 * clamp((e - x) / 0.5 + 0.5); return y; } return x > -8 ? 13.5 : x < -11 ? 16 : 13.5 + 2.5 * (Math.floor((-8 - x) / 3 * 3) + 1) / 3; };
@@ -118,7 +119,7 @@ export function knisa(X, o = {}) {
     const el = document.createElement('div'); el.className = 'knisa'; el.innerHTML = '<div class="kn-b"></div><div class="kn-w"></div><div class="kn-j"><i></i></div><div class="kn-t"></div><button class="kn-s" type="button">דלג</button>'; document.body.appendChild(el); document.body.classList.add('knisa-on');
     const $ = (q) => el.querySelector(q), black = $('.kn-b'), white = $('.kn-w'), txt = $('.kn-t'), joy = $('.kn-j'), nub = $('.kn-j i');
     const G = new THREE.Group(); G.name = 'knisa'; scene.add(G); const me = new THREE.Group(); G.add(me); try { ambientDmut(me, giborB(), ME); } catch (e) { /* */ }
-    const crew = men(G), am = people(G), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
+    const crew = men(G), am = people(G), hr = o.short ? null : har(G), M = music(X.sfx), len = WAY.getLength(), SA = 0.212 * len, SE = 0.84 * len, S0 = o.short ? 0.45 * len : SA, S1 = 0.99 * len;   // (SA…SE: the eye goes with him; from there he goes on alone to the foot of the steps, and grows small before the House)
     const st = { cut: 0, s: S0, v: 0, t: 0, yaw: 0, pit: 0, idle: 9, up: 0, hand: false, end: 0, done: false, said: -1, foot: 0, steps: 0 }, keep = { fov: cam.fov, near: cam.near, p: cam.position.clone(), q: cam.quaternion.clone() };
     const P = new THREE.Vector3(), Q = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3(), eyeS = new THREE.Vector3(), aimS = new THREE.Vector3(); let first = true, sayT = 0;
     const say = (h, secs = 4.6) => { txt.innerHTML = h; txt.style.opacity = 1; sayT = secs; };
@@ -149,22 +150,26 @@ export function knisa(X, o = {}) {
       // the light: the line comes down with him; at his last step it reaches the lamp
       Z.S.dawn = mix(0.1, 0.56, k) + 0.44 * ss(0, 5.5, st.end); const sp = ss(1.9, 3.6, st.end); if (sp > 0 && !st.lit) { st.lit = true; M.spark(); try { X.haptic && X.haptic([30, 60, 30, 60, 80]); } catch (e) { /* */ } }
       if (st.lit && !st.shema && st.end > 2.6) { st.shema = 1; say('השמש הגיעה לנברשת של הילני המלכה, וניצוצות יוצאים ממנה<small>יומא לז, ב</small>', 3.9); }
-      if (st.shema === 1 && st.end > C2 + 0.7) { st.shema = 2; say('כולם רואים את הניצוצות ויודעים:<br>השמש זרחה, הגיע זמן קריאת שמע<small>יומא לז, ב</small>', 5.4); }
+      if (st.shema === 1 && st.end > C2 + 0.7) { st.shema = 2; say('כולם רואים את הניצוצות ויודעים:<br>השמש זרחה, הגיע זמן קריאת שמע<small>יומא לז, ב</small>', 3.7); }
+      if (hr && st.shema === 2 && st.end > C3 + 0.9) { st.shema = 3; say('גם מחוץ למקדש רואים את האור<small>״לשאר עמא דבירושלים״, יומא לז, ב</small>', 3.4); }
+      if (st.shema === 3 && st.end > C3 + 5.6) { st.shema = 4; say('מראש ההר שממזרח רואים את פתח ההיכל<small>מידות ב, ד</small>', 4.2); }
+      if (st.shema === 4 && st.end > C4 + 0.5) { st.shema = 5; say('וגם כאן יודעים: הגיע זמן קריאת שמע', 4); }
       Z.S.spark = sp; M.set(st.end ? Math.max(0.86, sp) : 0.05 + 0.8 * k);
       // the eye: behind him on his own way, low over the marble; it opens wide as the House grows
       const e = clamp((st.s - S0) / (SE - S0)), wide = ss(0.5, 0.95, e), h = 0.52 * ss(0.36, 0.48, e) * (1 - ss(0.72, 1, e)), near = ss(2.2, 9, st.end); eyeAt(e, E); E.y = mix(16.7, 19.1, ss(4, -3, E.x)) - 0.3 * wide + 1.6 * ss(0, 7, st.end);
       A.set(-76, mix(37, 43, wide), mix(0, -13, wide)); if (h > 0) { Q.set(me.position.x - E.x, 0, me.position.z - E.z).setLength(78).add(E); A.lerp(Q.setY(35), h); }
       if (near > 0) A.lerp(Q.set(-80, 45, -12), near);
       // a spark flies into the eye, and with it we see where the light goes: from behind the people, the lamp before them; and then their faces
-      const cut = st.end > C2 ? 2 : st.end > C1 ? 1 : 0; if (cut !== st.cut) { st.cut = cut; first = true; st.yaw = st.pit = 0; if (cut === 1) am.show(true); } am.tick(dt);
-      white.style.opacity = st.end ? Math.max(ss(0.32, 0, Math.abs(st.end - C1)), ss(0.32, 0, Math.abs(st.end - C2))) * 0.92 : 0;
+      const cut = hr && st.end > C4 ? 4 : hr && st.end > C3 ? 3 : st.end > C2 ? 2 : st.end > C1 ? 1 : 0; if (cut !== st.cut) { st.cut = cut; first = true; st.yaw = st.pit = 0; if (cut === 1) am.show(true); if (cut === 3) hr.show(true); } am.tick(dt);
+      white.style.opacity = st.end ? Math.max(ss(0.32, 0, Math.abs(st.end - C1)), ss(0.32, 0, Math.abs(st.end - C2)), hr ? ss(0.32, 0, Math.abs(st.end - C3)) : 0, hr ? ss(0.32, 0, Math.abs(st.end - C4)) : 0) * 0.92 : 0;
       let fv = 0; if (cut === 1) { const q = st.end - C1; E.set(-1.6 - 0.25 * q, 17.7 + 0.1 * q, -41.5 + 0.3 * q); A.set(-76, 43, -4); fv = 60; }
       else if (cut === 2) { const q = st.end - C2; E.set(-20 + 0.25 * q, 22 + 0.06 * q, -41 + 0.3 * q); A.set(-6.8, 15.9 + 0.08 * q, -32.4 - 0.1 * q); fv = 40; }
+      else if (cut > 2) { const v = hr.tick(dt, E, A); fv = v.fov; Z.S.far = v.far; first = true; }
       if (!Array.from(T.values()).some((q) => !q.L)) { const r = Math.exp(-dt * 0.8); st.yaw *= r; st.pit *= r; }
       if (first) { eyeS.copy(E); aimS.copy(A); first = false; } else { const r = 1 - Math.exp(-dt * 3.2); eyeS.lerp(E, r); aimS.lerp(A, r); }
       cam.position.copy(eyeS); cam.position.y += Math.sin(st.foot / 1.75 * Math.PI) * 0.05 * Math.min(1, Math.abs(st.v) / 3); cam.lookAt(aimS); if (st.yaw || st.pit) { cam.rotateX(st.pit); cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), st.yaw); }
       const f = fv || mix(50, 63, ss(0.1, 0.4, e)) - 3 * near; if (Math.abs(cam.fov - f) > 0.02 || cam.near !== 0.8) { cam.fov = f; cam.near = 0.8; cam.updateProjectionMatrix(); }
-      if (st.end > C2 + 5.8) finish();
+      if (st.end > (hr ? C3 + HAR.end : C2 + 5.8)) finish();
     };
   });
 }

@@ -139,7 +139,7 @@ function placesB(S) {
     sB.kiyor.stand = { x: -59.1, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
     C(sB.deshen, [-27.2, 29.2, -6.8], [-36, 26.3, -1.5]); C(sB.maaracha, [-21.4, 30, 1], [-31.8, 26.5, -2.8]);
     C(sB2.tapuach, [-42.4, 38, 9.7], [-42.4, 26.5, -3.4]);   // (27.12, the testers: the remains, the sides and the heap's middle all in one picture)
-    C(sB2.maaracha2, [-57.3, 29.6, 11.2], [-47.8, 26.3, 7.7]);
+    C(sB2.maaracha2, [-46.4, 34.5, 16.2], [-46.4, 26.2, 5]);   // (27.12: the heap of logs, the lines and the se'ah side by side; the heap was outside the picture)
     C(sB2.payis, [-81, 26.4, 59.4], [-81, 18.6, 71]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);
     C(sB2.etzim, [121.9, 16.4, -34], [121.9, 8.4, -44.6]); C(sB2.kelim, [-17.6, 25, -49.8], [-17.6, 18.4, -62.4]); sB2.tlaim.x = sB2.taleh.x = -19.4; C(sB2.tlaim, [-19.4, 20.8, -48.2], [-19.4, 18, -58]);   // (27.12, the testers: the log, the 12th stand and the third lamb's buttons were outside the picture)
     C(sB3.chotamot, [-57.4, 21.2, 47.2], [-63.5, 17.9, 53.9]); C(sB2.taleh, [-19.4, 20.8, -48.2], [-19.4, 18, -58]);
@@ -2518,7 +2518,7 @@ function sB2() {
     // station 6: the altar's top — the ash field round the תפוח, the sides strip on the west edge, the sovev's ledge
     tapuach: { x: -38, z: -3.5, cell: 1.5, sides: { x: -49.5, z: -3.5 }, sovev: { x: -53, z: 8 }, cam: { eye: [-20, 41, 9], aim: [-39, 25, -3.5] }, src: 'תמיד ב, א–ב' },
     // station 8: the second pyre (SW corner of the top, 4 amot north of the corner), the se'ah by it, the heap of logs
-    maaracha2: { x: -49.5, z: 6.5, seah: { x: -45.5, z: 8.5 }, heap: { x: -44, z: 3 }, great: { x: -29.5, z: -3.5 }, cam: { eye: [-34, 37, 24], aim: [-47, 25, 4.5] }, src: 'תמיד ב, ה' },
+    maaracha2: { x: -49.5, z: 6.5, seah: { x: -43, z: 7.6 }, heap: { x: -44, z: 3 }, great: { x: -29.5, z: -3.5 }, cam: { eye: [-34, 37, 24], aim: [-47, 25, 4.5] }, src: 'תמיד ב, ה' },
     // station 9: barkai on the Heichal's roof, looking east; Hebron SSE of east (yaw +28°), the moon in the west, the shepherds' fire;
     // the lamb in the court before the chamber's door, the gold cup, the upper gate for the three blasts
     barkai: { eye: [-95, 98, -20], far: 900, hebron: { x: 760, z: 400, y: 30 }, fire: { x: 330, z: 640, y: 60 }, moon: { x: -800, z: -60, y: 260 } },

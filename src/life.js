@@ -316,7 +316,7 @@ export function buildLife(scene, tex) {
     showN(people, full ? st.length : S.pilgrims ? FEW : 0);
     showN(walkers, !walkersOn ? 0 : full ? W.length : S.pilgrims ? WFEW : 0);
     animals.setEnabled(full);
-    smoke.points.visible = S.fire && LV.smoke > 0.01; flames[0].points.visible = S.fire && LV.fire > 0.01; flames[1].points.visible = S.fire;
+    smoke.points.visible = S.fire && LV.smoke > 0.01; flames[0].points.visible = S.fire && LV.fire > 0.01; flames[1].points.visible = S.fire && !LV.ketOff;
     // (the light stays in the scene with zero intensity: toggling visibility would change the light count and recompile every material)
     flames[2].points.visible = full;
     nightG.visible = S.night && full;
@@ -361,6 +361,7 @@ export function buildLife(scene, tex) {
     addUpdater(fn) { if (typeof fn === 'function' && !updaters.includes(fn)) updaters.push(fn); },
     setCamera(c) { animals.setCamera(c); cast.setCamera(c); fireK.cam = c; setCam(c); },   // ── fable27 ── ── /fable27 ── ── light28 ── (setCam) ── /light28 ──
     setFireLevel(k) { LV.fire = Math.max(0, Math.min(3, Number(k) || 0)); flames[0].points.visible = S.fire && LV.fire > 0.01; },
+    setKetoret(on) { LV.ketOff = !on; flames[1].points.visible = S.fire && !!on; },   // (27.12: the second pyre is out while the child builds it)
     setSmokeLevel(k) { LV.smoke = Math.max(0, Math.min(3, Number(k) || 0)); smoke.points.visible = S.fire && LV.smoke > 0.01; },
     setBow(k) { LV.bow = Math.max(0, Math.min(1, Number(k) || 0)); },
     // ── world12 ── the festival lamps: n hung (0…all), on = lit even by day (the celebration); all lit and the great night

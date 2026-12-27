@@ -72,10 +72,10 @@ export function goldMan(A, S, K, HF, N, kind) {
   const pan = kliMesh('43-machta-v3', { len: 1.25, metal: 1 }); pan.visible = false; const inc = new T.MeshStandardMaterial({ color: '#8A5426', roughness: 1 }), grain = Array.from({ length: 26 }, (_, i) => { const g = new T.Mesh(new T.IcosahedronGeometry(0.012 + 0.006 * (i % 3), 0), inc); A.G.add(g); g.visible = false; return g; }), heap = new T.Mesh(new T.SphereGeometry(0.14, 14, 8).scale(1, 0.45, 0.8), inc);
   heap.visible = false; A.G.add(rake, pan, heap); k.position.set(X0, HF, Z0); k.rotation.y = yaw; const p = new T.Vector3(K.x + 0.1, 0, K.z + 0.1); let t = 0, px = K.x;
   return (dt, D) => {
-    t += dt; if (D.phase === 'withdraw') return; go(k, X0, Z0, yaw, dt); k.position.y = HF; H.on = true; H.palm = false; const q = Math.min(1, dt * 11);
+    t += dt; if (D.phase === 'withdraw') return; if (D.done) { rake.visible = pan.visible = heap.visible = false; grain.forEach((g) => { g.visible = false; }); H.on = false; k.userData.own7 = true; if (S.bow9 || go(k, X0 + 0.7, Z0 + 0.6, yaw, dt, 'idle', 2.5)) { S.bow9 = 1; k.userData.dmutAct = 'bow'; } k.position.y = HF; return; }   /* (bodkim 15: he bows and is seen bowing) */ go(k, X0, Z0, yaw, dt); k.position.y = HF; H.on = true; H.palm = false; const q = Math.min(1, dt * 11);
     if (kind === 'tzvira') {
       const f = A.has('rake'), c = f && f.data && f.data.c, pour = D.phase === 'pour'; rake.visible = !pour; pan.visible = pour;
-      if (pour) { const s = 0.04 * Math.sin(t * 1.4); pan.position.set(K.x + 0.38, K.y + 0.62 + s, K.z + 0.42); pan.rotation.set(0, yaw + Math.PI / 2, 0.5); H.R.set(K.x + 0.66, K.y + 0.72 + s, K.z + 0.5); H.L.set(K.x + 0.42, K.y + 0.66 + s, K.z + 0.72); return; }
+      if (pour) { const s = 0.04 * Math.sin(t * 1.4); pan.position.set(K.x + 0.38, K.y + 0.62 + s, K.z + 0.42); pan.rotation.set(0, yaw - Math.PI / 2, -0.5); H.R.set(K.x + 0.66, K.y + 0.72 + s, K.z + 0.5); H.L.set(K.x + 0.42, K.y + 0.66 + s, K.z + 0.72); return; }
       const tx = c ? K.x + ((c.y + 0.5) / N - 0.5) * W : K.x + 0.12 + 0.05 * Math.sin(t), tz = c ? K.z - ((c.x + 0.5) / N - 0.5) * W : K.z + 0.12 + 0.05 * Math.cos(t * 0.8); p.x += (tx - p.x) * q; p.z += (tz - p.z) * q;
       H.R.set(p.x + 0.36, K.y + 0.78, p.z + 0.3); w.set(p.x, K.y + 0.09, p.z); rake.position.copy(w); v.copy(H.R).sub(w).normalize(); rake.quaternion.setFromUnitVectors(up, v); H.L.set(K.x + 0.4, K.y + 0.12, K.z + 0.47); return;
     }

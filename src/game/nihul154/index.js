@@ -22,7 +22,7 @@ const flagAt = (id) => { const f = (BOOK.nihul && BOOK.nihul.flags || []).find((
 // ── nihul-olam ── (ירון 24.12.2026 approved: the crews screen leaves the menu; the crews' foreman stands in the world by the quarry,
 //  a tap on him opens the same choice on a card over the world, and the workers WALK from his place to their work). #nihulOlam=0 = old.
 const OLAM = (() => { try { return !/[?&#]nihulOlam=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();
-const KIND_N = { opp: 'הזדמנות', field: 'החלטת שטח', look: 'מראה' };
+const KIND_N = { opp: '', field: 'החלטת שטח', look: 'מראה' };
 
 const CSS = `
 .n154-pill{position:fixed;left:12px;bottom:84px;z-index:42;direction:rtl;font-family:Heebo,system-ui,sans-serif;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:16px;border:3px solid #1B1340;box-shadow:0 4px 0 #1B1340;background:linear-gradient(#C99B5E,#8E6436);color:#fff;font:800 13.5px Heebo,system-ui;cursor:pointer;max-width:min(360px,70vw)}
@@ -62,7 +62,7 @@ body.h109-act .n154-need,body.h109-act .n154-bub{display:none}
 @keyframes n154bob{50%{transform:translateY(-5px)}}
 .n154-chain{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:800 13px Heebo,system-ui;margin:4px 0 8px}.n154-chain span{background:rgba(6,12,36,.45);border:2px solid var(--ink);border-radius:10px;padding:2px 8px}.n154-chain span.on{background:#FFB21C;color:var(--ink)}
 .n154-after{text-align:center;font:900 15px Heebo,system-ui;margin:2px 0 8px}
-.mini9 span{display:none!important}.mini9.mini9{padding:5px 8px;gap:3px}
+.mini9 span{display:none!important}.mini9.mini9{animation:none;padding:5px 8px;gap:3px}
 .n154-boss{right:auto;bottom:auto;transform:translate(-50%,-100%);border-radius:22px 22px 22px 6px}
 .n154-bc{position:fixed;inset:0;z-index:86;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;background:rgba(6,10,30,.25)}
 .n154-bc>div{width:min(640px,96vw);max-height:78vh;overflow:auto;border-radius:18px;border:3px solid #1B1340;background:linear-gradient(#2B3FA8,#1B2670);box-shadow:0 6px 0 #1B1340;padding:8px 12px 12px;animation:n154up .35s cubic-bezier(.3,1.5,.5,1)}
@@ -272,12 +272,17 @@ function start(g) {
     gg.setRole(m, 'walk'); const p = m.a; gg.walkTo(m, p.x + (p.x > 0 ? 1 : -1) * 24, p.z + 18, 3.4).then(() => gg.remove(m));
   }
   /** what he offered comes on foot: his friends carry the stones to the child's feet, lay them down and go */
-  function stonesIn(n) {
+  function stonesIn(n, item = 'stone') {
     const gg = gangOf(), h = heroXZ(); if (!gg || !h || !(n > 0)) return;
-    const a = Math.atan2(h.z, h.x) + 0.6;
+    let a = Math.atan2(h.z, h.x) + 0.6; try { const c = D().X.camera.position; a = Math.atan2(h.z - c.z, h.x - c.x) + 0.75; } catch (e) { /* */ }   // (from ahead of the child, inside the picture)
     for (let i = 0; i < Math.min(3, n); i++) {
-      const sx = h.x + Math.cos(a) * (15 + i * 2.6), sz = h.z + Math.sin(a) * (15 + i * 2.6), w = gg.add(sx, sz, { variant: 'pilgrim', role: 'walk', item: 'stone', crew: 1 }); if (!w) continue;
-      gg.walkTo(w, h.x + Math.cos(a) * (3.4 + i * 1.8), h.z + Math.sin(a) * (3.4 + i * 1.8), 4).then(() => { try { K.snd('stone', { level: 1 }); gg.setRole(w, 'walk', { item: null }); gg.walkTo(w, sx, sz, 3.6).then(() => gg.remove(w)); } catch (e) { /* */ } });
+      const sx = h.x + Math.cos(a) * (15 + i * 2.6), sz = h.z + Math.sin(a) * (15 + i * 2.6), w = gg.add(sx, sz, { variant: 'pilgrim', role: 'walk', item, crew: 1 }); if (!w) continue;
+      const lx = h.x + Math.cos(a) * (3.4 + i * 1.8), lz = h.z + Math.sin(a) * (3.4 + i * 1.8), AC = D().X.actors();
+      gg.walkTo(w, lx, lz, 2.4).then(() => setTimeout(() => { try {
+        K.snd('stone', { level: 1 }); AC.setItem(w.a, null);
+        const lay = AC.prop(item, lx - Math.cos(a) * 1.4, (w.a.y || 0) + (item === 'stone' ? 0.3 : 0.1), lz - Math.sin(a) * 1.4, a); setTimeout(() => { try { AC.unprop(lay); } catch (e) { /* */ } }, 9000);   // (it lies before the child for a while, then the store has it)
+        setTimeout(() => { try { gg.walkTo(w, sx, sz, 2.8).then(() => gg.remove(w)); } catch (e) { /* */ } }, 900);
+      } catch (e) { /* */ } }, 700));
     }
   }
   function showCard(E) {
@@ -309,7 +314,7 @@ function start(g) {
     const E = W.current(), show = !!E && !card && !gateEl && phase() === 'walk' && !U.isHomeOpen();
     if (!show) { bub.style.display = 'none'; return; }
     if (!msgMan) messengerIn();
-    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '📜'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] || ''} · נגע לשמוע</small></span>`;
+    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '📜'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] ? KIND_N[E.kind] + ' · ' : ''}נגע לשמוע</small></span>`;
     bub.style.display = '';
   }
   function tryMessenger(force) {
@@ -413,5 +418,5 @@ function start(g) {
     if (!OLAM && /#crews154/.test(h)) U.screen('crews');
     if (/#msg154/.test(h)) { W.n.works = Math.max(1, W.n.works); W.n.lastWork = -1; tryMessenger(true); }
   }, 2600);
-  try { globalThis.__N154 = { W, crewSync, openBoss: OLAM ? openBoss : null, /* ── nihul-olam ── */ tryMessenger, showCard, /* ── b155 ── (wave 3 reads them) ── /b155 ── */ stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
+  try { globalThis.__N154 = { W, crewSync, openBoss: OLAM ? openBoss : null, /* ── nihul-olam ── */ tryMessenger, showCard, carryIn: stonesIn, /* ── b155 ── (wave 3 reads them) ── /b155 ── */ stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }
 }

@@ -201,7 +201,7 @@ function start(g) {
     return `${top}<div class="n155-note">הכמויות שקבעת בשלב 0 והעבודות שעוד לפניך. <b>המקורי נשמר לעולם</b>; תוספת נכנסת כגרסה חדשה. ＋ = להוסיף (עד ${ADD_MAX} לכל חומר).</div>
       <table class="n156-tbl"><tr><th></th><th>מקורי</th><th>תוספות</th><th>יש</th><th>חסר</th><th></th></tr>${rows}</table>
       <details class="n155-ship n156-det"><summary><b>📜 הגרסאות (${W4.version()})</b></summary><div class="n156-ver">גרסה 1: המקורית${H.map((a) => `<br>${a.on ? '' : '<s>'}+${a.n} ${MAT_ICO[a.mat]} ${esc((REASONS.find((r) => r.id === a.why) || {}).n || '')} · קולות ${a.votes}${a.on ? '' : '</s> (הוסרה)'}${a.on ? ` <button class="n155-btn w" style="min-height:28px;font-size:11.5px;padding:0 8px" data-s="addoff" data-k="${a.id}">להסיר</button>` : ''}`).join('')}<br><b>עכשיו: גרסה ${W4.version()}</b></div></details>
-      <div class="n155-note">בהר אישי הקול שלך הוא כל הרוב (1/1). בהר משותף תוספת תצטרך רוב של החברים הרשומים, וזה יגיע עם השרת.</div>`;
+      `;
   }
   function vAdd(mat) {
     mat = MATS.includes(mat) ? mat : 'erez'; if (addForm.mat !== mat) addForm = { mat, n: 1, why: '' };
@@ -387,14 +387,14 @@ function start(g) {
   function manOut() { const gg = gangOf(); const m = man; man = null; if (!gg || !m) return; gg.setRole(m, 'walk'); const p = m.a; gg.walkTo(m, p.x + (p.x > 0 ? -1 : 1) * 24, p.z - 18, 3.4).then(() => gg.remove(m)); }
   const bub = document.createElement('div'); bub.className = 'n154-bub n156-bub'; bub.style.display = 'none'; document.body.appendChild(bub);
   bub.addEventListener('click', () => { const E = W4.current(); if (!E) { bub.style.display = 'none'; return; } snd('tap'); bub.style.display = 'none'; showCard(E); });
-  const KIND_N = { opp: 'הזדמנות', field: 'החלטת שטח', look: 'מראה' };
+  const KIND_N = { opp: '', field: 'החלטת שטח', look: 'מראה' };
   const surplus = () => Math.max(0, (() => { try { return N154.stat().free; } catch (e) { return 0; } })() - keepStone());
   function showCard(E) {
     closeCard(); bub.style.display = 'none';
     card = document.createElement('div'); card.className = 'n154-msg';
     const sh = E.ev && E.ev.ship ? W3.status().ships.find((x) => x.op === E.ev.ship) : null;
     card.innerHTML = `<div><div class="hd">⚓ ${esc(E.from)} <b>${KIND_N[E.kind] || ''}</b></div><h3>${esc(E.t)}</h3>${sh ? `<div class="src">הרפסודה: עוד ${mmss(sh.left)} עד ההר</div>` : ''}<div class="src">${esc(E.src)}</div>
-      <div class="row">${E.a.map((A, i) => { const why = W4.reqWhy(A, { surplus: surplus() }); const oc = outcome(A); return `<button data-i="${i}" ${why ? 'class="off" style="opacity:.5"' : ''}>${esc(A.n)}${oc ? `<br><small class="n156-oc">${esc(oc)}</small>` : ''}${why ? `<br><small style="font-size:11px">${esc(why)}</small>` : ''}</button>`; }).join('')}<button class="no" data-i="-1">לא עכשיו<br><small class="n156-oc">${E.kind === 'opp' && !(E.ev && E.ev.back) ? 'ההצעה תחזור פעם אחת בסבב הבא' : 'בלי קנס'}</small></button></div></div>`;
+      <div class="row">${E.a.map((A, i) => { const why = W4.reqWhy(A, { surplus: surplus() }); const oc = outcome(A); return `<button data-i="${i}" ${why ? 'class="off" style="opacity:.5"' : ''}>${esc(A.n)}${oc ? `<br><small class="n156-oc">${esc(oc)}</small>` : ''}${why ? `<br><small style="font-size:11px">${esc(why)}</small>` : ''}</button>`; }).join('')}<button class="no" data-i="-1">לא עכשיו</button></div></div>`;
     document.body.appendChild(card);
     card.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-i]'); if (!b) return;
@@ -402,6 +402,7 @@ function start(g) {
       if (i < 0) { snd('tap'); closeCard(); bubSync(); return; }
       const r = W4.answer(i, { surplus: surplus() }); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; }
       closeCard(); manOut(); persist(); snd('coin', 2); bars();
+      try { const q = r.got.find((x) => x.k === 'land'); if (q && N154.carryIn) N154.carryIn(q.n, q.mat === 'erez' ? 'log' : q.mat === 'even' ? 'stone' : q.mat === 'chevel' ? 'rope' : 'basket'); } catch (e2) { /* the store has it anyway */ }
       const L = r.got.filter((x) => x.k === 'land'), later = r.got.find((x) => x.k === 'later'), sp = r.got.find((x) => x.k === 'split'), dl = r.got.find((x) => x.k === 'delay'), bet = r.got.find((x) => x.k === 'bet'), look = r.got.find((x) => x.k === 'look');
       toast(L.length ? L.map((x) => `+${x.n + (x.y | 0)} ${MAT_ICO[x.mat]}`).join(' · ') + ' למחסן ההר' : sp ? `⚓ הרפסודה ממשיכה בזמן · ${sp.n} 🌲 רטובות מגיעות אחרי העבודה הבאה` : later ? `${later.n} ${MAT_ICO[later.mat]} אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)} ומעלה` : dl ? `⚓ הרפסודה עוגנת: +${dl.min} דקות, הכול בטוח` : bet ? `🌊 ממשיכים! עבודה של ★★ ומעלה שומרת על כל הקורות` : look ? '✨ הדגל החדש יתנופף על הרפסודות' : '✓');
     });
@@ -411,7 +412,7 @@ function start(g) {
     const E = W4.current(), show = !!E && !card && !gateEl && !playing && phase() === 'walk' && !U.isHomeOpen();
     if (!show) { bub.style.display = 'none'; return; }
     if (!man) manIn();
-    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '⚓'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] || ''} · נגע לשמוע</small></span>`;
+    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '⚓'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] ? KIND_N[E.kind] + ' · ' : ''}נגע לשמוע</small></span>`;
     bub.style.display = '';
   }
   function seaShip() { const s = W3.status().ships.find((x) => x.f < JAFFA_F && x.left > 0); return s ? s.op : null; }

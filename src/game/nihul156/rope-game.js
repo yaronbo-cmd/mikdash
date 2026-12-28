@@ -37,16 +37,16 @@ function model({ level = 0 } = {}) {
       if (this.rate > 0.04) {
         /* round 1 fix (rule 67): a different feel for too tight and too loose — on entering the zone (not every frame) */
         const z = this.rate > hi ? 'hi' : this.rate < lo ? 'lo' : 'ok'; this.zT = (this.zT || 0) + dt;
-        if (z !== this.zone) { if (this.zone && this.zT > 0.5) { if (z === 'hi') this.fx.push({ sfx: 'creak', haptic: [45, 25, 45], pop: { t: '🔴 מתוח מדי!', x: 0.42, y: 0.8, kind: 'bad' } });
-          else if (z === 'lo') this.fx.push({ sfx: 'tap', haptic: [8], pop: { t: '🔵 רפוי מדי!', x: 0.42, y: 0.8, kind: 'bad' } });
-          else this.fx.push({ sfx: 'pop', haptic: [6], pop: { t: '✓ בדיוק', x: 0.42, y: 0.8, kind: 'good' } }); }
+        if (z !== this.zone) { if (this.zone && this.zT > 0.5) { if (z === 'hi') this.fx.push({ sfx: 'creak', haptic: [45, 25, 45] });
+          else if (z === 'lo') this.fx.push({ sfx: 'tap', haptic: [8] });
+          else this.fx.push({ sfx: 'pop', haptic: [6] }); }
           this.zone = z; this.zT = 0; }
         this.tot += dt; const ok = this.rate >= lo && this.rate <= hi; if (ok) this.inB += dt;
         this.twist += this.rate * dt * 6;
         this.len = clamp(this.len + grow * dt * (ok ? 1.25 : this.rate > hi ? 0.5 : 0.7), 0, need);
         if (this.rate > hi) { this.kinkT += dt; if (this.kinkT > 0.7) { this.kinkT = 0; this.kinks++; this.rate *= 0.55; this.fx.push({ sfx: 'creak', shake: 0.25, haptic: [20, 20, 20], pop: { t: 'מהר מדי: החבל מסתלסל', x: 0.42, y: 0.8, kind: 'bad' } }); } }
         else this.kinkT = Math.max(0, this.kinkT - dt);
-        if (this.rate < lo) { this.slackT += dt; if (this.slackT > 1.4) { this.slackT = 0; this.fx.push({ sfx: 'tap', pop: { t: 'לאט מדי: הגדילים רפויים', x: 0.42, y: 0.8, kind: 'bad' } }); } }
+        if (this.rate < lo) { this.slackT += dt; if (this.slackT > 1.4) { this.slackT = 0; this.fx.push({ sfx: 'tap' }); } }
         else this.slackT = 0;
       }
       const pr = Math.floor(this.len * 20); if (pr > this.progress) { this.progress = pr; if (pr % 5 === 0) this.fx.push({ sfx: 'rope', pop: { t: pr >= 20 ? '' : `${pr * 5}%`, x: 0.12 + this.len * 0.55, y: 0.4, kind: 'good' } }); }
@@ -73,7 +73,7 @@ function draw(g, M, W, H) {
   const top = { x: W * (0.12 + 0.55 * (1 - M.len)) * 0 + W * 0.12, y: H * 0.55 };
   const endX = W * 0.12 + (cx - cr - W * 0.12) * (1 - M.len * 0) ; // the strands always run hook → top
   // the walker at the top (he walks from the post to the wheel: the finished rope grows behind him)
-  const wx = W * (0.19 + 0.36 * M.len), wy = H * 0.55;
+  const wx = W * (0.19 + 0.46 * M.len), wy = H * 0.55;
   const mh = H * 0.5, seen = OR && (ropePost(g, W * 0.1, H * 0.55 + 6, H * 0.8), ropeMan(g, M.t, wx - mh * 0.1, wy + mh * 0.52, mh));   // ── tzevet-10 ── (object 68)
   if (!seen) { g.fillStyle = '#6A4A2A'; g.fillRect(wx - 7, wy - 4, 14, 34); g.fillStyle = '#D9A77B'; g.beginPath(); g.arc(wx, wy - 12, 9, 0, 6.2832); g.fill(); }
   g.fillStyle = '#8A6A3A'; g.beginPath(); g.moveTo(wx - 10, wy + 2); g.lineTo(wx + 12, wy - 6); g.lineTo(wx + 12, wy + 10); g.fill();   // the top (the cone)

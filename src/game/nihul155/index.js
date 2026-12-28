@@ -72,7 +72,8 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-letter{background:#FBF1D6;border:2px solid #A07A3A;border-radius:6px;padding:14px 16px;font:500 16px/1.65 'Frank Ruhl Libre',serif;color:#2A1A06;box-shadow:inset 0 0 30px rgba(160,122,58,.35)}
 .n155-letter b{color:#7A1A10;font-weight:900}.n155-letter .src{font:700 11.5px Heebo;opacity:.7;margin-top:8px}
 .n155-sealw{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;user-select:none;-webkit-user-select:none}
-.n155-seal{position:relative;width:110px;height:110px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 60%,#2a0a0a);box-shadow:0 5px 0 #1B1340,inset 0 -6px 12px rgba(0,0,0,.35);color:#FFE9C2;font:900 30px 'Frank Ruhl Libre',serif;touch-action:none}
+.n155-seal{position:relative;width:110px;height:110px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 60%,#2a0a0a);box-shadow:0 5px 0 #1B1340,inset 0 -6px 12px rgba(0,0,0,.35);color:#FFE9C2;font:900 30px 'Frank Ruhl Libre',serif;touch-action:pan-y}
+@media (max-height:480px){.n155-sealw{position:sticky;bottom:0;flex-direction:row;justify-content:center;z-index:2;background:linear-gradient(transparent,#E9D6A8 35%);padding:10px 0 6px}.n155-seal.n155-seal{width:84px;height:84px;font-size:24px}.n155-seal.n155-seal svg{width:100px;height:100px}}
 .n155-seal{border-radius:47% 53% 45% 55%/54% 46% 56% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55) 0 5%,transparent 13%),radial-gradient(circle at 50% 52%,transparent 0 47%,rgba(0,0,0,.34) 49% 53%,rgba(255,255,255,.2) 55% 57%,transparent 60%),radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 62%,#2a0a0a);text-shadow:0 1px 0 rgba(255,255,255,.25),0 -2px 2px rgba(0,0,0,.6);box-shadow:0 4px 9px rgba(40,14,8,.5),inset 0 -7px 10px rgba(0,0,0,.32),inset 0 3px 5px rgba(255,255,255,.18)}   /* tzevet-10 (object 48): poured wax, its edge run, a pressed ring */
 .n155-seal svg{position:absolute;inset:-8px;width:126px;height:126px;transform:rotate(-90deg);pointer-events:none}
 .n155-seal svg circle{fill:none;stroke:#FFE266;stroke-width:7;stroke-linecap:round;stroke-dasharray:364;stroke-dashoffset:364}
@@ -168,7 +169,7 @@ function start(g) {
       sideEl = document.createElement('div'); sideEl.className = 'n155-side'; document.body.appendChild(sideEl);
       requestAnimationFrame(() => sideEl && sideEl.classList.add('on'));
       sideEl.addEventListener('click', onSideClick);
-      sideEl.addEventListener('pointerdown', onSealDown); sideEl.addEventListener('pointerup', onSealUp); sideEl.addEventListener('pointercancel', onSealUp); sideEl.addEventListener('pointerleave', onSealUp);
+      sideEl.addEventListener('pointerdown', onSealDown); sideEl.addEventListener('pointermove', onSealMove); sideEl.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-seal]')) e.preventDefault(); }); sideEl.addEventListener('pointerup', onSealUp); sideEl.addEventListener('pointercancel', onSealUp); sideEl.addEventListener('pointerleave', onSealUp);
     }
     view = { kind, arg }; draw();
     clearInterval(tickIv); tickIv = setInterval(() => { if (view && (view.kind === 'orders')) draw(true); }, 1000);
@@ -274,13 +275,14 @@ function start(g) {
     if (k === 'full') { snd('swoosh'); if (view) { view.full = true; draw(); } return; }
     if (k === 'rafts') { closeSide(); goRafts(null); return; }
     if (k === 'hear') { const E = W2.current(); closeSide(); if (E) setTimeout(() => { try { N154.showCard(E); } catch (e2) { /* */ } }, 300); return; }
-    if (k === 'sell') { const n = +b.dataset.k || 0; if (n < 1) { snd('creak'); return; } const r = W3.sell('sell' + Date.now().toString(36), n, keepStone()); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; } persist(); snd('coin', 2); buzz(25); toast(`🧔 +${r.p} 🏺 לקופת הלשכה`); barsUpdate(); draw(); }
+    if (k === 'sell') { const n = +b.dataset.k || 0; if (n < 1) { snd('creak'); toast('אין עכשיו אבן מיותרת. חוצבים עוד, ואז הסוחר קונה', '#FFE9B0'); return; } const r = W3.sell('sell' + Date.now().toString(36), n, keepStone()); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; } persist(); snd('coin', 2); buzz(25); toast(`🧔 +${r.p} 🏺 לקופת הלשכה`); barsUpdate(); draw(); }
   }
   /* the wax seal: a LONG press signs (a short tap does nothing but show the ring start) */
-  let sealT = 0, sealB = null;
+  let sealT = 0, sealB = null, sealXY = [0, 0];   // (a finger that moves is scrolling, not signing)
+  const onSealMove = (e) => { if (sealB && Math.hypot(e.clientX - sealXY[0], e.clientY - sealXY[1]) > 12) onSealUp(); };
   function onSealDown(e) {
     const b = e.target.closest('[data-seal]'); if (!b) return;
-    e.preventDefault(); sealB = b; b.classList.add('hold'); snd('tap'); buzz(8);
+    sealXY = [e.clientX, e.clientY]; sealB = b; b.classList.add('hold'); snd('tap'); buzz(8);
     clearTimeout(sealT); sealT = setTimeout(() => { const bb = sealB; sealB = null; if (!bb) return; const [sid, oid] = bb.dataset.seal.split(':'); const r = W3.sign('c' + Date.now().toString(36), sid, oid);
       if (!r.ok) { bb.classList.remove('hold'); snd('creak'); toast(r.why || 'לא נחתם', '#FFA23A'); return; }
       persist(); bb.classList.remove('hold'); bb.classList.add('done'); bb.textContent = '✓'; snd('coin', 3); buzz(60);

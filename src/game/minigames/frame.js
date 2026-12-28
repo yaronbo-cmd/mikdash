@@ -197,7 +197,7 @@ export function runFrame(game0, ctx = {}) {
         if (ctx.fast) return;
         hintEl.textContent = text; hintEl.classList.add('how');                     // the line: the sheet's own hint, lit
         howEl.classList.toggle('low', game.howAt === 'bottom' && M.progress < 1); howEl.classList.toggle('nopill', !!game.buttons || firstMove());   // (games14: a drag game's hand plays over the live scene, no pill)
-        howEl.hidden = false; how = 1; howT = auto ? 1.4 : 0;
+        howEl.hidden = false; how = 1; howT = auto ? 1.4 : game.howGo || 0;
         guideTo = Math.max(guideTo, (M.progress | 0) + (g2 || 1));
       };
       const hideHow = () => { if (!how) return; how = 0; M.hold = false; howEl.hidden = true; hintEl.classList.remove('how'); idle = 0; if (!auto) markHowto(game.kind); };   // a demo's how-to never uses up a player's
@@ -272,14 +272,15 @@ export function runFrame(game0, ctx = {}) {
       /* tests and bots read what a player sees (the cue, the progress) and answer with real touches */
       wrap.__mg = { cue: () => (typeof M.cue === 'function' && !M.done ? M.cue() : null), state: () => ({ how: !!how, auto, done: !!M.done, progress: M.progress | 0, taps, drag: isDrag(), kind: game.kind }), peek: () => { try { return M.result(); } catch (e) { return null; } } };   // (games14: drag, kind; peek = the model's running result, for tests)
 
-      let prev = performance.now(), shown = false;
+      let prev = performance.now(), shown = false, bad = 0;
       const frame = (now) => {
         if (finished) return;
         const rdt = Math.max(0, (now - prev) / 1000), dt = Math.min(0.05, rdt) * T; prev = now;
+        if (doc.querySelector('.gm-sheet.on')) { raf = requestAnimationFrame(frame); return; }   // (the ☰ menu over the game: the game waits)
         try {
           M.rdt = Math.min(1, rdt);           // ── games14 ── the real time between frames (a slow phone's hand moves at its true speed) ── /games14 ──
           M.patient = !auto;                  // (wave 8B) a player's game never plays itself: the crew's help is only a hint
-          if (how && auto && (howT -= dt / T) <= 0) hideHow();
+          if (how && (auto || game.howGo) && (howT -= dt / T) <= 0) hideHow();
           M.hold = !!how;                      // under the how-to the scene lives (the stone swings, the hand shows the moment); nothing scores
           if (!M.done) {
             if (auto && !how) { const a = M.auto(); if (a === true) M.tap(0.5, 0.5); else if (typeof a === 'string' && M.press) M.press(a); else if (a) { track(a); feed(M, a); } }   // (games14: {x, y, p})
@@ -296,7 +297,8 @@ export function runFrame(game0, ctx = {}) {
           game.draw(g, M, W, H, fx);
           drawFx(g, fx, W, H);
           placeHand();
-        } catch (e) { finish(calm(game.kind, Date.now() - t0)); return; }
+          bad = 0;
+        } catch (e) { globalThis.__FXERR = String(e && e.stack); M.fx.length = 0; if (++bad > 20) { finish(calm(game.kind, Date.now() - t0)); return; } }   // (one bad frame never closes the game)
         if (M.done && !shown) {
           shown = true;
           if (ctx.quick) { const q = M.result(); setTimeout(() => finish({ ok: true, kind: game.kind, quality: +q.quality.toFixed(3), perfect: !!q.perfect, ms: Date.now() - t0, score: q.score | 0, skipped: false, tier: tierOf(q.quality), stars: starsOf(q.quality), best: Math.max(+ctx.best || 0, q.score | 0), isPB: false, tries: 1 }), ctx.fast ? 30 : 650); }

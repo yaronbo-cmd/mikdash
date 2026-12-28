@@ -26,7 +26,7 @@ import { nagan, ish, seder } from '../olam/leviim/nagan.js';   // ── leviim 
 import { ALTAR } from '../olam/simanim.js';   // ── tzevet-4 ──
 import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from './m-chag.js';
 import { person, hands, hen, hallel, splash } from './voice162.js';
-import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, bazich, flame, dirOf, clamp, feed162 } from './kit162.js';
+import { guide, lost, stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, bazich, flame, dirOf, clamp, feed162 } from './kit162.js';
 
 const KI = S6.kitot, SF = S6.sefalim, PC = S6.pach;
 
@@ -76,24 +76,25 @@ export const KITOT_ACT = stationAct({
     if (f.role === 'aim') { const aim = (f.x - A.W / 2) / (A.W * 0.3); if (f.y0 - f.y > 60) { const r = D.throwAt(aim, A.t); A.snd(r === 'miss' ? 'ui' : 'splash'); } }
   },
   on: {
-    fullFirst(e, A) { A.buzz(25); A.pop(A.W / 2, 164, 'הכהן שלידך עומד עם בזיך מלא: מקבלים את המלא, ואז מחזירים את הריקן', '#FFC0A0'); },
-    mix(e, A) { A.buzz(25); A.pop(A.W / 2, 164, `שורה שכולה ${e.want === 'gold' ? 'זהב' : 'כסף'}: לא מערבים`, '#FFC0A0'); },
+    fullFirst(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הכהן שלידך עומד עם בזיך מלא: מקבלים את המלא, ואז מחזירים את הריקן', '#FFC0A0'); },
+    mix(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, `שורה שכולה ${e.want === 'gold' ? 'זהב' : 'כסף'}: לא מערבים`, '#FFC0A0'); },
     voices(e, A, D, S, X) { hallel(X, e.n); S.passT = A.t; },   /* r1: the Hallel's note belongs to the kohen's pass: each bazich passed sings one more */
-    miss(e, A) { A.pop(A.W / 2, 164, 'כנגד היסוד: זריקה אחת', '#FFE9C0'); },
-    kat(e, A) { A.pop(A.W / 2, 194, ['', 'כת שנייה: שתי שורות, כסף וזהב', 'כת שלישית: אתם הקרוב אצל המזבח'][e.ki] || ''); },
-    gate(e, A) { A.pop(A.W / 2, 164, 'הכת יוצאת. נעלו את דלתות העזרה'); },
+    miss(e, A) { A.pop(A.W / 2, A.H - 84, 'כנגד היסוד: זריקה אחת', '#FFE9C0'); },
+    kat(e, A) { A.pop(A.W / 2, A.H - 54, ['', 'כת שנייה: שתי שורות, כסף וזהב', 'כת שלישית: אתם הקרוב אצל המזבח'][e.ki] || ''); },
+    gate(e, A) { A.pop(A.W / 2, A.H - 84, 'הכת יוצאת. נעלו את דלתות העזרה'); },
     tekiot(e, A) { A.snd('fanfare'); A.buzz([30, 20, 10, 10, 10, 20, 30]); },   // (תקעו, הריעו ותקעו: heard and felt, no words over the next kat's)
     hallelFull(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(KI.yesod.x, FL + 2, KI.yesod.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['katDone'],
   hint(D) { if (D.phase === 'gate') return D.gateShut ? 'הקישו: תקיעה, תרועה, תקיעה' : 'נעלו את השער'; if (D.phase === 'throw') return 'גררו למעלה אל היסוד ושחררו: זריקה אחת'; return D.full ? (D.kat.rows === 2 ? 'החליקו שמאלה: כסף — למעלה, זהב — למטה' : 'החליקו שמאלה, אל המזבח') : D.empty && !D.offered ? 'הקישו משמאל: החזירו את הריקן' : 'הקישו מימין: קבלו את המלא'; },
-  law: 'מקבל את המלא ומחזיר את הריקן (פסחים ה, ו)',
+  law: 'מקבל את המלא ומחזיר את הריקן (פסחים ה, ו)', lawFor: 8,
   draw(A, D, S) {
     const y = A.H / 2 + 20;
     for (let v = 0; v < D.voices; v++) A.text('♪', 60 + v * 22, 110 + 4 * Math.sin(A.t * 4 + v), { px: 18, c: '#E0D4FF' });
     if (D.phase === 'gate') { A.rr(A.W / 2 - 80, y - 90, 160, 180, 10, D.gateShut ? '#6A4A2A' : 'rgba(106,74,42,.4)', '#E9C46A', 4); S.g = bigBtn(A, A.right().x, A.right().y, D.gateShut ? '📯' : '🚪', D.gateShut ? 'תקעו' : 'נעלו'); return; }
     if (D.phase === 'throw') { A.rr(A.W / 2 - 160, 120, 320, 40, 8, 'rgba(150,140,120,.9)', '#E9C46A', 3); A.text('היסוד', A.W / 2, 140, { px: 15 }); const col = D.color(); bazich(A, A.W / 2, A.H - 130, 26, { silver: col === 'silver', blood: true }); const f = A.has('aim'); if (f) A.seg({ x: A.W / 2, y: A.H - 130 }, f, 'rgba(160,20,20,.6)', 4); return; }
     A.text(`${ALTAR} המזבח`, 60, y - 80, { px: 16 });
+    if (lost(A, D)) { if (D.full) guide(A, { x: A.W * 0.52, y: y + 20 }, { x: A.W * 0.32, y: y + 20 }); else if (D.offered) guide(A, { x: A.W * 0.8 - 30, y: y + 40 }, { x: A.W * 0.8, y: y - 6 }); else if (D.empty) guide(A, { x: A.W * 0.2 + 30, y: y + 40 }, { x: A.W * 0.2, y: y - 6 }); }
     const sway = Math.sin(A.t * 3) * 6, fp = A.has('pass'), pass = S.passT != null && A.t - S.passT < 0.5;
     /* r1: the row is people: the right one holds the full bazich out to you, you (the middle) take and pass it, the left one reaches back
        for the empty; after a pass the next kohen leftward swings his arms on */
@@ -186,13 +187,13 @@ export const OMER_ACT = stationAct({
   frame(dt, A, D, S) { D.time(dt); if (S.f3) S.f3.frame(dt, D); if (D.phase === 'roast') { D.turn(!!A.has('turn')); if (A.has('turn')) S.rot = (S.rot || 0) + dt * 6; } },
   on: {
     hen(e, A, D, S, X) { A.buzz([20, 20, 40]); hen(X); },   /* r1: a crowd's voice, not a word */
-    clash(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'ההמון עוד עונה: חכו לסוף ה"הן!"', '#FFC0A0'); },
-    ktzor(e, A) { A.pop(A.W / 2, 164, '"קצור!" — שלוש הנפות מגל'); },
-    burnt(e, A) { A.snd('crack'); A.pop(A.W / 2, 164, 'הגרגרים השחירו: אבוב חדש', '#FFC0A0'); },
-    pale(e, A) { A.pop(A.W / 2, 164, 'עוד לבנבן: עוד סיבוב על האש', '#FFE9C0'); },
+    clash(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'ההמון עוד עונה: חכו לסוף ה"הן!"', '#FFC0A0'); },
+    ktzor(e, A) { A.pop(A.W / 2, A.H - 84, '"קצור!" — שלוש הנפות מגל'); },
+    burnt(e, A) { A.snd('crack'); A.pop(A.W / 2, A.H - 84, 'הגרגרים השחירו: אבוב חדש', '#FFC0A0'); },
+    pale(e, A) { A.pop(A.W / 2, A.H - 84, 'עוד לבנבן: עוד סיבוב על האש', '#FFE9C0'); },
     gold(e, A) { A.snd('starPop'); },
     dust(e, A) { A.buzz(15); },
-    issaron(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'עשרון אחד, צח כשלג'); },
+    issaron(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'עשרון אחד, צח כשלג'); },
   },
   snapAt: ['ktzor', 'gold', 'issaron'],
   hint(D) { return { call: `שאלו: "${D.callText()}" — וחכו ל"הן!"`, reap: 'החליקו למטה: הנפת מגל', roast: 'החזיקו: מסובבים את האבוב על האש. זהוב? הורידו', grind: 'סובבו את הרחיים באצבע', sieve: 'מה הקמח עושה? גושים — הקשה בשוליים · נתקע בצד — סיבוב · זורם — ניעור', tnufa: 'מוליך ⟵, מביא ⟶, מעלה ⇡, מוריד ⇣' }[D.phase] || ''; },
@@ -260,12 +261,12 @@ export const SEFALIM_ACT = stationAct({
   },
   on: {
     drip(e, A) { A.buzz(4); },
-    gate(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'בשער המים: תקעו, הריעו ותקעו. עולים בכבש ופונים לשמאל'); try { { const c = TNUOT ? (GOVA1 ? SEFCAM(SF.cups) : SF7.pour) : SF.cam; X.shot(c.eye, c.aim, TNUOT ? 0.1 : 1.6); } } catch (er) { /* */ } },
-    over(e, A) { A.buzz(20); A.pop(A.W / 2, 164, 'הספל עולה על גדותיו: לאט יותר', '#FFC0A0'); },
-    murmur(e, A) { A.snd('ui'); A.pop(A.W / 2, 194, '"הגבה ידך!"', '#FFE9C0'); },
-    etrog(e, A) { A.snd('pop'); A.pop(A.W / 2, 194, '🍋 אתרוג עף! (צחוק בהמון) — הרימו את הידיים', '#FFE9C0'); },
-    together(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); A.pop(A.W / 2, 164, 'שני הזרמים נגמרו בבת אחת'); },
-    apart(e, A) { A.pop(A.W / 2, 164, 'אחד הספלים התרוקן לפני חברו', '#FFE9C0'); },
+    gate(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'בשער המים: תקעו, הריעו ותקעו. עולים בכבש ופונים לשמאל'); try { { const c = TNUOT ? (GOVA1 ? SEFCAM(SF.cups) : SF7.pour) : SF.cam; X.shot(c.eye, c.aim, TNUOT ? 0.1 : 1.6); } } catch (er) { /* */ } },
+    over(e, A) { A.buzz(20); A.pop(A.W / 2, A.H - 84, 'הספל עולה על גדותיו: לאט יותר', '#FFC0A0'); },
+    murmur(e, A) { A.snd('ui'); A.pop(A.W / 2, A.H - 54, '"הגבה ידך!"', '#FFE9C0'); },
+    etrog(e, A) { A.snd('pop'); A.pop(A.W / 2, A.H - 54, '🍋 אתרוג עף! (צחוק בהמון) — הרימו את הידיים', '#FFE9C0'); },
+    together(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); A.pop(A.W / 2, A.H - 84, 'שני הזרמים נגמרו בבת אחת'); },
+    apart(e, A) { A.pop(A.W / 2, A.H - 84, 'אחד הספלים התרוקן לפני חברו', '#FFE9C0'); },
     shitin(e, A, D, S, X) { try { X.sparks(SF.cups.x, SF.cups.y, SF.cups.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['gate'],
@@ -332,16 +333,16 @@ export const PACH_ACT = stationAct({
     if (S.lamp9) S.lamp9(dt, D);
   },
   on: {
-    wax(e, A) { A.pop(A.W / 2, 164, e.wax === 'whole' ? 'השעווה שלמה' : 'השעווה פרוצה', e.wax === 'whole' ? '#CFF0C0' : '#FFC0A0'); },
-    seal(e, A) { A.pop(A.W / 2, 194, { kg: 'בעדשה: חותמו של כהן גדול', other: 'בעדשה: חותם אחר', none: 'בעדשה: אין חותם' }[e.seal], e.seal === 'kg' ? '#CFF0C0' : '#FFE9C0'); },
-    tamei(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'הפך הזה נגעו בו: הניחו אותו', '#FFC0A0'); },
-    found(e, A, D, S, X) { A.pop(A.W / 2, 164, 'פך אחד של שמן, מונח בחותמו של כהן גדול'); try { X.sparks(PC.lishka.x, FL + 2, PC.lishka.z, 24); X.shot(LM.front.eye, LM.front.aim, 0.05); } catch (er) { /* */ } },   // (to the menorah: the camera follows the jug)
-    dry(e, A) { A.pop(A.W / 2, 164, 'הפתילה יבשה: קודם שמן', '#FFE9C0'); },
+    wax(e, A) { A.pop(A.W / 2, A.H - 84, e.wax === 'whole' ? 'השעווה שלמה' : 'השעווה פרוצה', e.wax === 'whole' ? '#CFF0C0' : '#FFC0A0'); },
+    seal(e, A) { A.pop(A.W / 2, A.H - 54, { kg: 'בעדשה: חותמו של כהן גדול', other: 'בעדשה: חותם אחר', none: 'בעדשה: אין חותם' }[e.seal], e.seal === 'kg' ? '#CFF0C0' : '#FFE9C0'); },
+    tamei(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הפך הזה נגעו בו: הניחו אותו', '#FFC0A0'); },
+    found(e, A, D, S, X) { A.pop(A.W / 2, A.H - 84, 'פך אחד של שמן, מונח בחותמו של כהן גדול'); try { X.sparks(PC.lishka.x, FL + 2, PC.lishka.z, 24); X.shot(LM.front.eye, LM.front.aim, 0.05); } catch (er) { /* */ } },   // (to the menorah: the camera follows the jug)
+    dry(e, A) { A.pop(A.W / 2, A.H - 84, 'הפתילה יבשה: קודם שמן', '#FFE9C0'); },
     spill(e, A) { A.buzz(10); },
-    lightOut(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'האור יוצא מן ההיכל ונופל על המזבח'); try { X.sparks(PC.menorah.x, S6.hfloor + 3, PC.menorah.z, 30); setTimeout(() => { try { X.shot(PC.cam.altar.eye, PC.cam.altar.aim, 1.6); } catch (er) { /* */ } }, 1200); } catch (er) { /* */ } },
-    geniza(e, A) { A.pop(A.W / 2, 164, 'בה גנזו בני חשמונאי את אבני המזבח (מידות א, ו)'); },
-    flawed(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'אבן פגומה: נשארת בצד', '#FFC0A0'); },
-    course(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, `נדבך ${e.n} של המזבח החדש`); try { X.sparks(PC.altar.x, FL + 4, PC.altar.z, 30); } catch (er) { /* */ } },
+    lightOut(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'האור יוצא מן ההיכל ונופל על המזבח'); try { X.sparks(PC.menorah.x, S6.hfloor + 3, PC.menorah.z, 30); setTimeout(() => { try { X.shot(PC.cam.altar.eye, PC.cam.altar.aim, 1.6); } catch (er) { /* */ } }, 1200); } catch (er) { /* */ } },
+    geniza(e, A) { A.pop(A.W / 2, A.H - 84, 'בה גנזו בני חשמונאי את אבני המזבח (מידות א, ו)'); },
+    flawed(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'אבן פגומה: נשארת בצד', '#FFC0A0'); },
+    course(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, `נדבך ${e.n} של המזבח החדש`); try { X.sparks(PC.altar.x, FL + 4, PC.altar.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['found', 'lightOut'],
   hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: החזיקו אצבע על כל נר, השמן נמזג והנר נדלק' : 'החזיקו אצבע על כל אחד משבעת נרות המנורה: השמן נמזג, והנר נדלק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה למעלה, אל הנדבך' }[D.phase] || ''; },

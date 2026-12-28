@@ -15,7 +15,7 @@ import { makeRegel, makeRegLuach, BEAST, TILE } from './m-regel.js';
 import { person, hands } from './voice162.js';
 import { altarPanel, homePanel, homeTable, homeSeat, plate } from '../olam/tnu-panel.js'; import { OR } from '../olam/tnu-or.js'; import * as MSU from '../olam/tnu-masua.js';   // ── tzevet-10 ──
 import { TNUOT as TN10 } from '../dmuyot/tnuot.js';
-import { stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill as hill0 } from './kit162.js';
+import { guide, lost, stationAct, S6, FL, kohenMesh, lambMesh, bigBtn, hitBtn, inRect, flame, purse, dirOf, clamp, bazich, hill as hill0 } from './kit162.js';
 import { GOVA1 } from '../dmuyot/gova.js'; import { musafRcMen, RCCAM, regelMen, REGCAM } from './yad162.js';   // ── bamai-3 ──
 
 const PR = S6.par, RG = S6.regel;
@@ -30,7 +30,7 @@ export const MUSAFRC_ACT = stationAct({
   cam: () => (GOVA1 ? RCCAM : PR.cam),
   build(A, D, S) { S.bull = lambMesh(A, { kind: 'par' }); if (!GOVA1) S.bull.scale.set(1.8, 1.6, 1.6); S.bull.position.set(PR.foot.x - 3, FL, PR.foot.z); S.row = []; S.climb = 0; S.D9 = D; if (GOVA1) { S.men9 = musafRcMen(A, S); A.tekia9 = () => ({ on: !!A.has('horn'), soon: D.phase === 'horn' && !A.has('horn'), ready: D.phase === 'horn' }); } },
   claim(f, A, D, S) {
-    if (D.phase === 'goat') { const B9 = S.beasts9 ? S.beasts9() : [], h9 = B9.filter((b) => Math.abs(f.x - b.x) < 0.8 * (b.y0 - b.y1) && f.y < b.y0 + 30 && f.y > b.y1 - 60).sort((a, b) => Math.abs(f.x - a.x) - Math.abs(f.x - b.x))[0]; if (B9.length && !h9) return null; const r = h9 ? D.first(h9.k) : f.x < A.W / 2 ? D.first('seir') : D.first('par'); A.snd(r === 'ok' ? 'starPop' : 'thud'); if (r === 'wait') A.pop(A.W / 2, 164, 'החטאת קודמת לעולה: השעיר קודם', '#FFC0A0'); return null; }
+    if (D.phase === 'goat') { const B9 = S.beasts9 ? S.beasts9() : [], h9 = B9.filter((b) => Math.abs(f.x - b.x) < 0.8 * (b.y0 - b.y1) && f.y < b.y0 + 30 && f.y > b.y1 - 60).sort((a, b) => Math.abs(f.x - a.x) - Math.abs(f.x - b.x))[0]; if (B9.length && !h9) return null; const r = h9 ? D.first(h9.k) : f.x < A.W / 2 ? D.first('seir') : D.first('par'); A.snd(r === 'ok' ? 'starPop' : 'thud'); if (r === 'wait') A.pop(A.W / 2, A.H - 84, 'החטאת קודמת לעולה: השעיר קודם', '#FFC0A0'); return null; }
     if (D.phase === 'assign') {
       if (f.y > A.H - 150) return 'carrier';
       { const w9 = S.wait9 && S.wait9(); if (w9 && Math.abs(f.x - w9.x) < 90 && f.y < w9.y0 + 40 && f.y > w9.y1 - 40) return 'carrier'; }   // ── middot ── (he himself, where he stands)
@@ -49,10 +49,10 @@ export const MUSAFRC_ACT = stationAct({
   frame(dt, A, D, S, X) { S.drag9 = !!A.has('carrier'); if (S.men9) S.men9(dt, D, X); if (A.has('horn')) D.horn(dt); if (D.phase === 'march' || D.done) S.climb += (D.steps / 8 - S.climb) * Math.min(1, dt * 3); },
   on: {
     click(e, A) { A.snd('starPop'); A.buzz(15); },
-    extra(e, A) { A.pop(A.W / 2, 164, 'כהן מיותר חוזר לשורה', '#FFE9C0'); },
-    loadReady(e, A) { if (e.load === 'par') A.pop(A.W / 2, 164, 'הפר מוכן: עשרים וארבעה'); },
-    row(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, `${e.n} כהנים בשורה למרגלות הכבש`); },
-    trumpet(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, '"ובראשי חודשיכם ותקעתם בחצוצרות על עולותיכם"'); },
+    extra(e, A) { A.pop(A.W / 2, A.H - 84, 'כהן מיותר חוזר לשורה', '#FFE9C0'); },
+    loadReady(e, A) { if (e.load === 'par') A.pop(A.W / 2, A.H - 84, 'הפר מוכן: עשרים וארבעה'); },
+    row(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, `${e.n} כהנים בשורה למרגלות הכבש`); },
+    trumpet(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, '"ובראשי חודשיכם ותקעתם בחצוצרות על עולותיכם"'); },
     shortHorn(e, A) { A.buzz(10); },
     sway(e, A) { A.buzz(20); },
     top(e, A, D, S, X) { try { X.sparks(PR.top.x, S6.top + 1, PR.top.z, 30); } catch (er) { /* */ } },
@@ -83,6 +83,7 @@ export const MUSAFRC_ACT = stationAct({
     if (!S.men9) for (let i = 0; i < n; i++) { const u = clamp(S.climb * 0.5 + (i / n) * 0.5, 0, 1), sw = D.sway ? Math.sin(A.t * 8 + i) * Math.min(3, D.sway) * 2 : 0; person(A, rx + (ex - rx) * u + sw, ry + (ey - ry) * u, 0.5, { arms: 'up', ph: i }); }   /* (each carries his part up the ramp) */
     if (D.phase === 'horn') bigBtn(A, A.right().x, A.right().y, '🎺', 'החזיקו', true);
     if (D.phase === 'march') bigBtn(A, A.left().x, A.left().y, '👣', 'צעד', true);
+    if (lost(A, D) && !A.F.size) { if (D.phase === 'march') A.hand(A.left().x + 6, A.left().y + 26 + 10 * Math.sin(A.t * 7)); if (D.phase === 'horn') guide(A, { x: A.right().x - 24, y: A.right().y + 44 }, { x: A.right().x, y: A.right().y + 14 }); }
   },
 });
 
@@ -125,7 +126,7 @@ export const MASUOT_ACT = stationAct({
   draw(A, D, S) {
     const N10 = TN10 && A.g; if (N10) MSU.sky(A.g, A.W, A.H, A.t); else A.rr(0, 0, A.W, A.H, 0, 'rgba(5,8,25,.72)');
     A.disc(A.W * 0.86, 70, 14, '#F6F2E6'); A.disc(A.W * 0.86 + 6, 66, 13, N10 ? '#0C1130' : 'rgba(5,8,25,1)');   // (the thin crescent, in the west at dusk)
-    if (D.phase === 'wrap') { if (N10) { MSU.summit(A.g, A.W * 0.1, A.W * 0.9, A.H * 0.62, A.H, 0, 0); person(A, A.W / 2 - 250, A.H * 0.66, 1.9, { arms: { x: A.W / 2 - 200, y: A.H / 2 - 30 } }); person(A, A.W / 2 + 60, A.H * 0.67, 1.9, { arms: { x: A.W / 2 + 90, y: A.H / 2 - 40 }, ph: 3 }); MSU.pole(A.g, A.W / 2 - 230, A.H / 2 + 30, A.W / 2 + 230, A.H / 2 + 14, 20, ['erez', ...D.wraps]); } else { A.text('🪵', A.W / 2, A.H / 2 - 40, { px: 60 }); } if (!N10) A.text(D.wraps.map((w) => WRAP.find((q) => q[0] === w)[1]).join(' '), A.W / 2, A.H / 2 + 30, { px: 26 }); WRAP.forEach((w, i) => { const r = wrapRect(A, i), used = D.wraps.includes(w[0]); A.rr(r.x, r.y, r.w, r.h, 14, used ? 'rgba(60,60,60,.4)' : 'rgba(70,50,30,.9)', '#E9C46A', 2); A.text(w[1], r.x + r.w / 2, r.y + 34, { px: 30 }); A.text(w[2], r.x + r.w / 2, r.y + 72, { px: 12 }); }); const f = A.has('wrap'); if (f) A.text(WRAP.find((q) => q[0] === f.data.w)[1], f.x, f.y, { px: 36 }); return; }
+    if (D.phase === 'wrap') { if (N10) { MSU.summit(A.g, A.W * 0.1, A.W * 0.9, A.H * 0.62, A.H, 0, 0); person(A, A.W / 2 - 250, A.H * 0.66, 1.9, { arms: { x: A.W / 2 - 200, y: A.H / 2 - 30 } }); person(A, A.W / 2 + 60, A.H * 0.67, 1.9, { arms: { x: A.W / 2 + 90, y: A.H / 2 - 40 }, ph: 3 }); MSU.pole(A.g, A.W / 2 - 230, A.H / 2 + 30, A.W / 2 + 230, A.H / 2 + 14, 20, ['erez', ...D.wraps]); } else { A.text('🪵', A.W / 2, A.H / 2 - 40, { px: 60 }); } if (!N10) A.text(D.wraps.map((w) => WRAP.find((q) => q[0] === w)[1]).join(' '), A.W / 2, A.H / 2 + 30, { px: 26 }); WRAP.forEach((w, i) => { const r = wrapRect(A, i), used = D.wraps.includes(w[0]); A.rr(r.x, r.y, r.w, r.h, 14, used ? 'rgba(60,60,60,.4)' : 'rgba(70,50,30,.9)', '#E9C46A', 2); A.text(w[1], r.x + r.w / 2, r.y + 34, { px: 30 }); A.text(w[2], r.x + r.w / 2, r.y + 72, { px: 12 }); }); const w9 = WRAP.findIndex((w) => !D.wraps.includes(w[0])); if (lost(A, D) && w9 >= 0) { const r9 = wrapRect(A, w9); guide(A, { x: r9.x + r9.w / 2, y: r9.y + 50 }, { x: A.W / 2, y: A.H / 2 + 20 }); } const f = A.has('wrap'); if (f) A.text(WRAP.find((q) => q[0] === f.data.w)[1], f.x, f.y, { px: 36 }); return; }
     const L = D.link(); if (!L) return;
     const top = A.H * 0.62, g = S.gaze * 120; const hill = N10 ? (_a, x, y, w, h, c, rim) => MSU.ridge(A.g, x, y, w * 0.62, h, c, rim, w < 200 ? y + h * 1.3 : A.H * 0.8, Math.round(w)) : hill0;
     // the far ridge line, the next peak, the fog / the shoulder / the middle hill (the material: what hides what)
@@ -147,6 +148,7 @@ export const MASUOT_ACT = stationAct({
     flame(A, px, top - ph, D.flame); }
     A.text(HILLS[L.from], px, top + 50, { px: 14 });
     S.lt = bigBtn(A, A.right().x - 110, A.right().y, '🔥', 'הדליקו', D.flame >= 0.7);
+    if (lost(A, D) && !A.F.size) { if (D.flame >= 0.7 && S.lt) guide(A, { x: S.lt.x - 30, y: S.lt.y + 40 }, S.lt); else A.hand(A.W * 0.9, A.H * 0.6 + 60 * Math.sin(A.t * 2.4)); }
   },
 });
 
@@ -183,14 +185,14 @@ export const REGEL_ACT = stationAct({
   },
   frame(dt, A, D, S) { if (S.men9) S.men9(dt, D); if (D.phase === 'lift') { const a = A.has('lift'), b = A.has('lift2'); if (a && b) D.lift(clamp(((a.y0 - a.y) + (b.y0 - b.y)) / 2 / 160, 0, 1)); } },
   on: {
-    bounce(e, A) { A.buzz(25); A.pop(A.W / 2, 164, { purse: 'הצרור נקרע: אין די מעות', noOlah: 'עולת ראייה: לפחות בהמה אחת למזבח', noChagiga: 'חגיגה: לפחות בהמה אחת לשולחן', emptyPlate: 'סבתא עם צלחת ריקה: חסר בשר לשמחה', maaser: 'ראייה וחגיגה באות מן החולין, לא מן המעשר' }[e.why] || '', '#FFC0A0'); },
-    brow(e, A) { A.pop(A.W / 2, 194, 'הממונה מרים גבה: הצרור עדיין תפוח', '#FFE9C0'); },
-    enter(e, A) { A.pop(A.W / 2, 164, 'בעל הקרבן סומך את ידיו. עכשיו אתם'); },
-    ownerLeans(e, A) { A.pop(A.W / 2, 164, 'הכהן אינו סומך: הבעלים סומכים', '#FFC0A0'); },
+    bounce(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, { purse: 'הצרור נקרע: אין די מעות', noOlah: 'עולת ראייה: לפחות בהמה אחת למזבח', noChagiga: 'חגיגה: לפחות בהמה אחת לשולחן', emptyPlate: 'סבתא עם צלחת ריקה: חסר בשר לשמחה', maaser: 'ראייה וחגיגה באות מן החולין, לא מן המעשר' }[e.why] || '', '#FFC0A0'); },
+    brow(e, A) { A.pop(A.W / 2, A.H - 54, 'הממונה מרים גבה: הצרור עדיין תפוח', '#FFE9C0'); },
+    enter(e, A) { A.pop(A.W / 2, A.H - 84, 'בעל הקרבן סומך את ידיו. עכשיו אתם'); },
+    ownerLeans(e, A) { A.pop(A.W / 2, A.H - 84, 'הכהן אינו סומך: הבעלים סומכים', '#FFC0A0'); },
     wave(e, A) { if (!e.ok) A.buzz(15); },
-    familyOut(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'המשפחה יוצאת עם הבשר לשמחה'); try { X.sparks(RG.gate.x, FL + 2, RG.gate.z, 16); } catch (er) { /* */ } },
-    liftTable(e, A) { A.pop(A.W / 2, 164, 'שני האגודלים: הגביהו את השולחן לעולי הרגל'); },
-    chibah(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, '"ראו חיבתכם לפני המקום": הלחם חם כביום שסודר'); },
+    familyOut(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'המשפחה יוצאת עם הבשר לשמחה'); try { X.sparks(RG.gate.x, FL + 2, RG.gate.z, 16); } catch (er) { /* */ } },
+    liftTable(e, A) { A.pop(A.W / 2, A.H - 84, 'שני האגודלים: הגביהו את השולחן לעולי הרגל'); },
+    chibah(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, '"ראו חיבתכם לפני המקום": הלחם חם כביום שסודר'); },
   },
   snapAt: ['familyOut'],
   hint(D) { if (D.phase === 'choose') return `גררו בהמות: 🔥 למזבח או 🍽 לשולחן המשפחה.${D.lv >= 3 ? ' הקשה על בהמה בשולחן: מאיזה צרור' : ''} ואז "שלחו"`; if (D.phase === 'kohen') return D.view().tables ? 'שני אגודלים יחד, תחת ידי האב: מוליך ⟵, מביא ⟶, מעלה ⇡, מוריד ⇣' : 'הקישו: הזריקה'; if (D.phase === 'lift') return 'שני האגודלים יחד, למעלה'; return ''; },
@@ -253,9 +255,9 @@ export const REGLUACH_ACT = stationAct({
   up(f, A, D) { if (f.role !== 'tile') return; for (let d = 0; d < D.days.length; d++) if (inRect(f, stone(A, D, d))) { const r = D.drop(f.data.id, d); A.snd(r === 'ok' || r === 'done' ? 'pop' : r === 'hungry' ? 'ui' : 'thud'); if (r === 'shabbat') A.buzz(20); return; } },
   frame(dt, A, D, S) { const f = A.has('tile'); if (!f) return; for (let d = 0; d < D.days.length; d++) if (inRect(f, stone(A, D, d))) { const pv = D.preview(f.data.id, d); if (pv === 'open' && Math.floor(A.t * 4) % 4 === 0) A.buzz(3); if (pv === 'covered' && S.pv !== d) A.buzz([2, 40, 2]); S.pv = pv === 'covered' ? d : null; } },
   on: {
-    slide(e, A) { A.pop(A.W / 2, 164, 'האבן חלקה וקרירה: לא בשבת. חוגג את כל הרגל', '#FFE9C0'); },
-    order(e, A) { A.pop(A.W / 2, 164, 'באותו יום: חטאת, עולה, שלמים — מלמעלה למטה', '#FFC0A0'); },
-    hungry(e, A) { A.pop(A.W / 2, 164, 'יש יום בלי בשר שמחה: הזיזו אריח', '#FFE9C0'); },
+    slide(e, A) { A.pop(A.W / 2, A.H - 84, 'האבן חלקה וקרירה: לא בשבת. חוגג את כל הרגל', '#FFE9C0'); },
+    order(e, A) { A.pop(A.W / 2, A.H - 84, 'באותו יום: חטאת, עולה, שלמים — מלמעלה למטה', '#FFC0A0'); },
+    hungry(e, A) { A.pop(A.W / 2, A.H - 84, 'יש יום בלי בשר שמחה: הזיזו אריח', '#FFE9C0'); },
     feast(e, A) { A.snd('fanfare'); },
   },
   snapAt: ['set'],

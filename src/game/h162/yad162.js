@@ -14,7 +14,7 @@ import { go, at, hands, ease } from '../h159/yad159.js';
 export const rampY = (z) => FL + 9 * Math.max(0, Math.min(1, (42.5 - z) / 32));
 
 /* (the eye is on the altar's edge and looks south, down on both: their faces and what they lift; from behind they hid it with their backs) */
-export const MUSCAM = { eye: [-48.4, 28.4, 10.6], aim: [-48.2, 19.6, 25.6] };
+export const MUSCAM = { eye: [-48.4, 28.4, 10.6], aim: [-48.2, 20.8, 25.6] };
 export function musafsMen(A, S) {
   const T = A.T, a = S.ka, b = S.kb, Ha = hands(T, a), Hb = hands(T, b), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 })), limb = share(0), v = new T.Vector3(), up = [0, 0]; let t = 0;
   A.G.add(bowl, red, limb); a.position.set(-53.4, FL, 42); b.position.set(-42.6, rampY(41), 41); a.rotation.y = b.rotation.y = Math.PI;

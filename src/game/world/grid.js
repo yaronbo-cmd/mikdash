@@ -2667,7 +2667,7 @@ function sB6() {
     luach: { x: -158.5, z: -64.5, y: FL, cam: { eye: [-151, FL + 4.5, -58], aim: [-158.5, FL + 2.2, -64.5] } },
     // Shabbat: the table in the Heichal (north side), the two tables in the Ulam (marble for the new, gold for the old: Menachot 11:7)
     panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
-      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, near: { eye: [SH.x + 5.8, HF + 4.6, SH.z + 0.3], aim: [SH.x, HF + 1.9, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
+      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, near: { eye: [SH.x + 6.4, HF + 4.6, SH.z + 0.3], aim: [SH.x, HF + 2.5, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
     // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
     chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, near: { eye: [-78.6, HF + 6, 7.4], aim: [-89.5, HF + 1.6, 7] }, src: 'סוכה ה, ז–ח' },
     // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
@@ -2679,7 +2679,7 @@ function sB6() {
     par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
     // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court
     kitot: { rows: [{ x: -44, z0: -30, z1: -20 }, { x: -32, z0: -30, z1: -20 }], yesod: { x: -38, z: -19.5 }, gate: { x: 3, z: 0 },
-      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, near: { eye: [-30.6, 20.8, -33.4], aim: [-38, 17.9, -26.3] }, src: 'פסחים ה, ה–י' },
+      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, near: { eye: [-28.6, 21.4, -35.3], aim: [-38, 18.3, -26.3] }, src: 'פסחים ה, ה–י' },
     // Sukkot: the Water Gate (the court's south side), the cups on the SW corner (the world's own, stage 09)
     sefalim: { gate: { x: B160_GATES.mayim.x, z: B160_GATES.mayim.z }, cups: { x: -49.1, z: 9.3, y: TOP }, cam: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, walk: { eye: [-40, 40, 110], aim: [-50, 16, 60] }, src: 'סוכה ד, ט' },
     // Chanukah: the oil chamber of the women's court (stage 05's), the menorah, the defiled stones' chamber in בית המוקד (NE room: Middot 1:6)

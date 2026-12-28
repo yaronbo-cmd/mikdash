@@ -464,7 +464,7 @@ export function hallCss() {
 .u142 .u-card{position:relative;flex:0 0 calc((100vw - 32px - 28px*var(--k)) / 3.15);max-height:100%;scroll-snap-align:start;border-radius:calc(18px*var(--k));padding:calc(8px*var(--k));display:flex;flex-direction:column;gap:calc(4px*var(--k));cursor:pointer;
   background:linear-gradient(180deg,var(--t1),var(--t2));border:3px solid rgba(255,240,200,.85);box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6);animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both;transition:transform .12s}
 @keyframes u-cardin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-.u142 .u-card.u-press{transform:scale(.96)}
+.u142 .u-card.u-press{scale:.96}
 .u142 .u-art{flex:1;min-height:0;border-radius:calc(12px*var(--k));overflow:hidden;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);position:relative}
 .u142 .u-art canvas{width:100%!important;height:100%!important;display:block}
 .u142 .u-cname{font:900 calc(19px*var(--k))/1.15 "Frank Ruhl Libre","Heebo",serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 8px rgba(0,0,0,.3);text-align:center}

@@ -73,6 +73,7 @@ export function run(root, o = {}) {
     if (busy || first.get(q.id) === true && gs.classList.contains('lock')) return;
     if (gs.classList.contains('lock')) return;
     pick.set(q.id, k);
+    if (tries) S.msg('');
     for (const b of gs.children) b.classList.toggle('in', +b.dataset.k === k);
     const go = S.main.querySelector('.mz-go');
     go.classList.toggle('off', pick.size < T[ti].length);
@@ -143,7 +144,7 @@ export const SHEARIM_CSS = `
 .mz-card{position:relative;display:flex;align-items:center;gap:8px;min-height:56px;flex:none;padding:6px 10px 6px 40px;border-radius:14px;background:linear-gradient(#FFF6DE,#EED9A6);box-shadow:0 3px 0 #B89A60;font-size:14px;font-weight:900;line-height:1.25}
 .mz-card.hinted::after{content:'רמז';position:absolute;top:-8px;inset-inline-start:8px;background:#8A6A40;color:#fff;font-size:10px;border-radius:7px;padding:0 6px;line-height:15px}
 .mz-tok{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,var(--tc) 60%);box-shadow:0 2px 0 #0004;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.mz-book{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#FFF9EC;box-shadow:0 2px 0 #B89A60;font-size:16px;padding:0}
+.mz-book{position:absolute;left:4px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border:0;background:#FFF9EC;box-shadow:0 2px 0 #B89A60;font-size:16px;padding:0}
 .mz-gates{flex:1;display:flex;flex-direction:row;gap:5px;min-height:0;align-items:stretch}
 .mz-gate{flex:1 1 0;min-width:0;min-height:60px;position:relative;border:0;border-radius:40px 40px 6px 6px;padding:14px 5px 6px;font:inherit;font-size:13px;font-weight:800;line-height:1.2;color:#3A2A18;background:linear-gradient(#EDE3CF,#D4C3A0);box-shadow:inset 0 0 0 3px #B39A6C,0 3px 0 #8A7448;display:flex;align-items:center;justify-content:center;text-align:center}
 .mz-gate span{position:relative;z-index:1}

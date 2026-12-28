@@ -78,6 +78,7 @@ export const CSS = `
 .mch .m-burst{position:absolute;pointer-events:none;font-size:22px;transform:translate(-50%,-50%);animation:mchBurst .8s ease-out forwards}
 @keyframes mchBurst{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
 .mch .b.m-crate{position:absolute;transform:translate(-50%,-100%);flex-direction:column;gap:0;font-size:30px;min-width:64px;min-height:64px;background:linear-gradient(#FFE07A,#F5B82E);box-shadow:0 3px 0 #B07A12,0 0 0 4px rgba(255,255,255,.7),0 6px 16px rgba(0,0,0,.35);animation:mchBob .8s ease-in-out infinite alternate}
+.mch .b.m-crate:active{transform:translate(-50%,calc(-100% + 2px))}
 .mch .b.m-crate small{font:900 12px Heebo}
 .mch .b small{font:800 11px Heebo}
 .mch .m-sheet.m-side{inset:62px auto 10px max(10px,env(safe-area-inset-left));width:min(320px,42vw)}

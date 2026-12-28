@@ -830,6 +830,7 @@ async function boot() {
   stages.vision = runVision; stages.visionSkip = skipVision;
   // ── end world7 ──
   zricha = createZricha({ life, renderer, scene, camera, sun, hemi, sky, setTime, getTime: () => curTime, composer: () => composer, phone: Q.level !== 'high' }); window.__ZRICHA = zricha;   // ── knisa ──
+  window.__OR = { sun, hemi, setTime, getTime: () => curTime };   // ── maavar ── (olam/maavar.js: the films between the stages)
   resize();
   prog(0.9, 'מדליקים את המערכה…'); await tick();
   setTime(window.__FORCE_TIME || 'dawn');
@@ -909,6 +910,7 @@ function renderFrame(dt) {
   if (sh) camera.position.add(o);
   if (TZ5) { if (nb10 == null) nb10 = sun.shadow.normalBias; sun.shadow.normalBias = nb10 + Math.max(0, Math.min(1, (camera.position.y - 70) / 160)) * 1.1; }   // ── tzevet-10 ── (from high over the Mount the House's front carried rings of its own shadow)
   if (zricha && zricha.active) { try { zricha.pre(dt); } catch (e) { console.warn('[zricha]', e && e.message); zricha.off(); } }   // ── knisa ──
+  if (globalThis.__SERET) { try { globalThis.__SERET.pre(dt); } catch (e) { console.warn('[maavar]', e && e.message); globalThis.__SERET = null; } }   // ── maavar ──
   composer.render(dt);
   if (sh) camera.position.sub(o);
   // ── h135 ── (build 135, stage 12's mukhni: the wheel stands right over the kiyor — the pit in a second window, drawn after the frame) ── /h135 ──

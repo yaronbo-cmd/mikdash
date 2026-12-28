@@ -70,6 +70,7 @@ export function makePack08(env = {}) {
       if (m || st.intro) return null;
       return (async () => {
         st.intro = 1; X.save(); near(X, true);
+        { const { maavarYesod } = await import('../olam/maavar-yesod.js'); if (await maavarYesod(X)) { near(X, false); return; } }   // ── maavar ── (the film from the chambers to the altar's place, in the opening's place; ?maavar=0 = the old opening)
         const acting = () => { try { return !!(X.acting && X.acting()); } catch (e) { return false; } };
         X.line(LINES.stage, 0);
         for (let i = 0; i < CAM.open.length; i++) {

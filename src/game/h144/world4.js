@@ -150,7 +150,7 @@ function ensure(X) {
   { const [sx, sz] = W4.slab; let gy = FLOOR; try { gy = X.ground(sx, sz); } catch (e) { /* */ } if (TNUOT) { const V = tavla(T, Ms.marble, Ms.bronze); V.g.position.set(sx, gy, sz); V.set(0); SH.slab.add(V.g); } else { box(T, 2.4, 0.3, 2.4, Ms.marble, sx, gy + 0.15, sz, SH.slab); const r = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 12), Ms.bronze); r.rotation.x = Math.PI / 2; r.position.set(sx, gy + 0.34, sz); SH.slab.add(r); } }
   // Nikanor's doors, still missing (stage 6): a gold blueprint, shown after the ending
   SH.nik = new T.Group(); SH.root.add(SH.nik); SH.nik.visible = false;
-  { const [nx, nz] = BOOK.s04.nikanor; let gy = FLOOR; try { gy = X.ground(nx - 4, nz); } catch (e) { /* */ } for (const s of [-1, 1]) box(T, 0.4, 20, 5, Ms.gold, nx, gy + 10, nz + s * 2.55, SH.nik); }
+  { const [nx, nz] = BOOK.s04.nikanor; let gy = FLOOR; try { gy = X.ground(nx - 4, nz); } catch (e) { /* */ } for (const s of [-1, 1]) box(T, 0.4, 20, 5, Ms.gold, nx, gy + 10, nz + s * 2.55, SH.nik).name = 'h144-nik'; }
   return true;
 }
 /* ── tzevet-4 ── (R55, ?shaar=0) after stage 4's own evening the court's gates are shut by night only, and stand open all the day */

@@ -11,6 +11,7 @@ import { ambientDmut, idFor } from '../dmuyot/index.js';
 import { giborB } from '../dmuyot/gibor.js';
 import { GOVA, HERO_K } from '../dmuyot/gova.js';
 import { setRoom } from './knisa-room.js';
+import { free } from './pinui.js';   // ── maavar ──
 import { pasuk } from './pasuk-shma.js';
 import { har, HAR } from './knisa-har.js';
 import { starTex } from '../../look/zricha.js';
@@ -32,8 +33,8 @@ const EYE = [[0, 25, 0.9], [0.14, 13, 0.4], [0.28, 4.5, -0.6], [0.4, -5.2, -1.2]
 const eyeAt = (k, v) => { let i = 0; while (i < EYE.length - 2 && k > EYE[i + 1][0]) i++; const a = EYE[i], b = EYE[i + 1], t = clamp((k - a[0]) / (b[0] - a[0])); return v.set(mix(a[1], b[1], t), 0, mix(a[2], b[2], t)); };
 
 /* ───────── the music: a drone, a kinnor, strings, a choir of men — one layer comes in after another as he walks ───────── */
-function music(sfx) {
-  let C = null; try { C = sfx && sfx.context; } catch (e) { C = null; } if (!C || !C.createGain) return { set() {}, step() {}, spark() {}, end() {} };
+export function music(sfx) {
+  let C = null; try { C = sfx && sfx.context; } catch (e) { C = null; } if (!C || !C.createGain) return { set() {}, step() {}, spark() {}, end() {}, groan() {} };
   try { C.resume && C.resume(); } catch (e) { /* */ }
   const muted = () => { try { return !!(sfx.muted === true || (typeof sfx.muted === 'function' && sfx.muted())); } catch (e) { return false; } };
   const out = C.createGain(); out.gain.value = 0; out.connect(C.__bhOut || C.destination); const wet = C.createGain(); wet.gain.value = 0.55;
@@ -63,6 +64,8 @@ function music(sfx) {
     set(k) { level = k; const t = C.currentTime, g = (n, v, s = 0.9) => n.gain.setTargetAtTime(v, t, s); g(out, muted() ? 0 : 0.62, 0.4); g(B.drone, 0.5 + 0.3 * k); g(B.harp, 0.55 * ss(0.04, 0.3, k) + 0.15); g(B.str, 0.9 * ss(0.18, 0.7, k)); g(B.choir, 0.9 * ss(0.55, 1, k)); strFl.frequency.setTargetAtTime(700 + 3600 * k * k, t, 1.2); },
     step(k) { const t = C.currentTime, n = C.createBufferSource(), b = C.createBuffer(1, 2200, C.sampleRate), d = b.getChannelData(0); for (let i = 0; i < 2200; i++) d[i] = Math.sin(i * 12.9898 * (1 + (k % 3) * 0.1)) * 43758.5453 % 1 * Math.pow(1 - i / 2200, 5); n.buffer = b; const f = C.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + (k % 2) * 160; f.Q.value = 1.1; const v = C.createGain(); v.gain.value = 0.22; n.connect(f); f.connect(v); v.connect(B.fx); n.start(t); },
     spark() { sparked = true; bar = 0; next = C.currentTime + 0.05; const t = C.currentTime; for (let i = 0; i < 22; i++) { const m = [74, 78, 81, 86, 90, 93, 98][(i * 3) % 7] + (i > 14 ? 12 : 0); osc('sine', hz(m), B.fx, t + i * 0.085, t + i * 0.085 + 1.8, 0.05, 0.004, 1.7); osc('sine', hz(m) * 2.76, B.fx, t + i * 0.085, t + i * 0.085 + 0.5, 0.012, 0.003, 0.45); } tick(); },
+    /** ── maavar ── a great bronze leaf on its stone socket: a low rub with a slow shiver, s seconds */
+    groan(s = 3) { const t = C.currentTime + 0.03; for (const [f, g, d] of [[52, 0.5, 0], [78, 0.26, 9], [131, 0.13, -7], [197, 0.05, 4]]) { const o = osc('sawtooth', f, B.fx, t, t + s, g * 0.5, 0.35, s * 0.4, d), l = C.createOscillator(), lg = C.createGain(); o.frequency.linearRampToValueAtTime(f * 1.16, t + s); l.type = 'triangle'; l.frequency.setValueAtTime(7, t); l.frequency.linearRampToValueAtTime(3, t + s); lg.gain.value = 55; l.connect(lg); lg.connect(o.detune); l.start(t); l.stop(t + s); } osc('sine', 41, B.fx, t + s * 0.94, t + s + 1.2, 0.55, 0.01, 1.1); },
     end() { dead = true; clearInterval(timer); const t = C.currentTime; out.gain.setTargetAtTime(0, t, 0.6); setTimeout(() => { for (const o of live) try { o.stop(); } catch (e) { /* */ } try { out.disconnect(); wet.disconnect(); } catch (e) { /* */ } }, 3600); },
   };
 }
@@ -131,7 +134,7 @@ export function knisa(X, o = {}) {
     el.addEventListener('pointermove', (e) => { const q = T.get(e.pointerId); if (!q) return; if (q.L) { let dx = e.clientX - q.x, dy = e.clientY - q.y; const d = Math.hypot(dx, dy) || 1, k = Math.min(1, 42 / d); dx *= k; dy *= k; nub.style.transform = `translate(${dx}px,${dy}px)`; st.up = clamp(-dy / 34, -0.6, 1); st.hand = true; st.idle = 0; } else { st.yaw = clamp(st.yaw - (e.clientX - q.lx) * 0.0042, -1.5, 1.5); st.pit = clamp(st.pit + (e.clientY - q.ly) * 0.0032, -0.35, 0.6); q.lx = e.clientX; q.ly = e.clientY; q.t = st.t; } });
     const up = (e) => { const q = T.get(e.pointerId); T.delete(e.pointerId); if (q && q.L) { joy.style.opacity = 0; nub.style.transform = ''; st.up = 0; st.hand = false; st.idle = 0; } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     let over = false; const finish = () => { if (over) return; over = true; txt.style.opacity = 0; black.style.transition = 'opacity .7s'; black.style.opacity = 1; M.end(); setTimeout(() => {
-      try { if (hr) hr.show(false); } catch (e) { /* */ } try { Z.off(); } catch (e) { /* */ } field(null); setRoom(null); scene.remove(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
+      try { if (hr) hr.show(false); } catch (e) { /* */ } try { Z.off(); } catch (e) { /* */ } field(null); setRoom(null); scene.remove(G); free(G); cam.fov = keep.fov; cam.near = keep.near; cam.position.copy(keep.p); cam.quaternion.copy(keep.q); cam.updateProjectionMatrix(); document.body.classList.remove('knisa-on'); try { X.kohen && X.kohen(true); } catch (e) { /* */ } res(true); setTimeout(() => { black.style.opacity = 0; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), 800); }, 250); }, 750); };
     $('.kn-s').addEventListener('click', finish);
     try { X.kohen && X.kohen(false); } catch (e) { /* */ }
     const field = (r) => { try { const L = globalThis.__T.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } }; field({ x0: -54, x1: 30, z0: -67, z1: 9 });   // (the standing crowd makes room on his way)

@@ -184,7 +184,7 @@ export const SHTEI_ACT = stationAct({
   lawFor: 8, law: (D) => (D.phase === 'tnufa' ? 'מניח שתי הלחם על גבי שני כבשים... מוליך ומביא, מעלה ומוריד (מנחות ה, ו)' : 'ארכן שבעה ורחבן ארבעה, וקרנותיהן ארבע אצבעות (מנחות יא, ד)'),
   draw(A, D, S) {
     const u = boardPx(A);
-    if (D.phase === 'rise' && S.tr9) { if (D.li === 1 && D.loaves[0]) loaf(A, A.W - 125, 195, 130, 38); S.take = bigBtn(A, A.right().x, A.right().y, '🍞', 'ללוח'); return; }   // ── bamai-2 ──
+   if (D.phase === 'rise' && S.tr9) { if (D.li === 1 && D.loaves[0]) { const L = D.loaves[0]; doughSheet(A, 96, 150, L.len, L.wid, 15, L.horns, { fill: '#D9A05B', line: '#7A4A18' }); } S.take = bigBtn(A, A.right().x, A.right().y, '🍞', D.h >= SH.RIPE ? 'תפח! ללוח' : 'עוד תופח', D.h >= SH.RIPE); return; }   // ── bamai-2 ──
     if (D.phase === 'rise') {
       const ox = OVEN_X(A), oy = A.H / 2; if (OR && A.g) ovenPic(A.g, ox - 10, oy + 96, 190, A.t); else { A.disc(ox - 20, oy, 90, '#3A1A0A', '#8A4A1A', 6); for (let i = 0; i < 5; i++) flame(A, ox - 70 + i * 16, oy + 30, 0.6, { ph: i }); }
       const tx = ox + 120 + S.dist * A.W * 0.45, ty = A.H / 2 + 60, hd = 30 + 70 * clamp(D.h, 0, 1.1);
@@ -212,7 +212,8 @@ export const SHTEI_ACT = stationAct({
     for (let k = 1; k < 6; k++) A.seg({ x: cx - (SH.BL * u) / 2 + 6, y: cy - (SH.BW * u) / 2 + k * (SH.BW * u) / 6 }, { x: cx + (SH.BL * u) / 2 - 6, y: cy - (SH.BW * u) / 2 + k * (SH.BW * u) / 6 }, 'rgba(90,58,26,.25)', 1);   // (the wood's grain)
     }
     if (D.phase !== 'bake') doughSheet(A, cx, cy, D.len, D.wid, u, D.phase === 'horns' ? D.horns : null);
-    else loaf(A, cx, cy, D.len * u, D.wid * u * 0.6);
+    else doughSheet(A, cx, cy, D.len, D.wid, u, D.horns, D.loaves.length > D.li || D.done ? { fill: '#D9A05B', line: '#7A4A18' } : {});   /* (pale and with its four horns until the oven) */
+    if (D.phase === 'horns' && A.g) for (let i = 0; i < 4; i++) if (D.horns[i] == null) { const c = cornerAt(A, D, i), k = (u / 4) * 0.7 * SH.HORN / Math.SQRT2, g = A.g; g.save(); g.strokeStyle = 'rgba(255,240,190,.9)'; g.lineWidth = 2.5; g.setLineDash([5, 5]); g.beginPath(); g.arc(c.x + c.sx * k, c.y + c.sy * k, 9 + Math.sin(A.t * 4), 0, 7); g.stroke(); g.restore(); }   /* (how far a horn goes: its tip lands in the ring) */
     const hf = A.has('horn'); if (hf && OR && A.g) { A.seg(hf.data.c, hf, '#A8854C', 17); A.seg(hf.data.c, hf, '#F1DDAE', 13); } else if (hf) A.seg(hf.data.c, hf, '#E8CC94', 12);
     if (D.loaves[0] && D.li === 1) { const L = D.loaves[0]; doughSheet(A, 130, A.H / 2 + 20, L.len, L.wid, u * 0.35, L.horns, { fill: '#D9A05B', line: '#7A4A18' }); }
     if (D.phase === 'shape') S.lay = bigBtn(A, A.W - 90, A.H / 2 - 40, '✋', 'הנחתי', true, 36);

@@ -56,7 +56,7 @@ export function stationAct(spec) {
           hint(A);   // (27.12: every frame, so that the line never names a thing that has just changed)
           A.drain(D, () => A.at());
         },
-        draw(g, A) { const on9 = spec.law && !(spec.lawFor && A.t > spec.lawFor); if (spec.lawFor && !spec.hintY) A.hintY = on9 ? 90 : 52;   /* (bodkim 14: a law that was read goes, the bar comes back) */ if (on9) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); if (spec.teach && lost(A, D) && !D.done && !A.F.size) { const q = spec.teach(A, D, S); if (q) guide(A, q[0], q[1]); } },   /* (bodkim 19: teach → [from, to], the hand that shows the next move) */
+        draw(g, A) { const on9 = spec.law && !(spec.lawFor && A.t > spec.lawFor); if (spec.lawFor && !spec.hintY) A.hintY = on9 ? 90 : 52;   /* (bodkim 14: a law that was read goes, the bar comes back) */ if (on9) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); if (spec.teach) { if (S.ph9 !== D.phase) { S.ph9 = D.phase; S.at9p = A.t; S.try9 = false; } if (A.F.size) S.try9 = true; const l9 = lost(A, D); if ((l9 || (!S.try9 && A.t - S.at9p > 2)) && !D.done && !A.F.size) { const q = spec.teach(A, D, S); if (q) { guide(A, q[0], q[1]); if (q[2]) guide(A, q[2], q[3]); } } } },   /* (bodkim 19: teach → [from, to], the hand that shows the next move) */
         at() { return spec.place ? spec.place(D, S) : null; },
         dbg() { return { phase: D.phase, pts: D.pts, max: D.max, done: D.done, ...(spec.dbg ? spec.dbg(D, S) : {}) }; },
         dispose(A) { quiet(false); if (spec.dispose) try { spec.dispose(A, D, S, X); } catch (e) { /* */ } },

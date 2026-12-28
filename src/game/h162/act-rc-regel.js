@@ -152,10 +152,20 @@ export const MASUOT_ACT = stationAct({
   },
 });
 
+/** the golden table with the twelve loaves, lifted before the pilgrims (Chagigah 26b); y = its feet */
+function goldTable(g, cx, y, t) {
+  const c = g.createLinearGradient(cx - 150, 0, cx + 150, 0); [[0, '#8A5A14'], [0.3, '#FFE79A'], [0.6, '#D7A53A'], [1, '#8A5A14']].forEach(([u, v]) => c.addColorStop(u, v)); g.save(); g.strokeStyle = '#5E3C0C'; g.lineWidth = 2;
+  g.fillStyle = c; for (const x of [-132, -106, 94, 120]) { g.beginPath(); g.roundRect(cx + x, y - 78, 13, 78, 4); g.fill(); g.stroke(); } g.beginPath(); g.roundRect(cx - 128, y - 34, 256, 9, 4); g.fill(); g.stroke();
+  for (const s of [-66, 66]) for (let i = 0; i < 6; i++) { const yy = y - 92 - i * 15; g.fillStyle = i % 2 ? '#C98A48' : '#D69A56'; g.beginPath(); g.moveTo(cx + s - 52, yy - 20); g.lineTo(cx + s - 42, yy - 20); g.lineTo(cx + s - 40, yy - 11); g.lineTo(cx + s + 40, yy - 11); g.lineTo(cx + s + 42, yy - 20); g.lineTo(cx + s + 52, yy - 20); g.lineTo(cx + s + 50, yy); g.lineTo(cx + s - 50, yy); g.closePath(); g.fill(); g.strokeStyle = 'rgba(90,50,16,.7)'; g.stroke(); }
+  g.strokeStyle = '#5E3C0C'; g.fillStyle = c; g.beginPath(); g.roundRect(cx - 142, y - 92, 284, 17, 5); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,244,190,.8)'; g.fillRect(cx - 136, y - 89, 272, 2.5);
+  g.lineCap = 'round'; for (let i = 0; i < 8; i++) { const u = (t * 0.35 + i / 8) % 1, x = cx - 105 + i * 30; g.strokeStyle = `rgba(255,255,255,${0.5 * Math.sin(Math.PI * u)})`; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y - 192 - 26 * u); g.quadraticCurveTo(x + 8 * Math.sin(t * 2 + i), y - 204 - 26 * u, x + 2, y - 214 - 26 * u); g.stroke(); } g.restore();
+}
 /* ───────── ח תור הרגל ───────── */
 const PH9 = (A) => A.H < 480;   /* (bodkim 19: on a phone the two panels were ten pixels high) */
 const ZONES = (A) => { if (PH9(A)) { const w = A.W * 0.24, h = 132; return { altar: { x: 24, y: 88, w, h }, table: { x: A.W - w - 24, y: 88, w, h } }; } const w = GOVA1 ? 0.24 : 0.3, h = A.H - (GOVA1 ? 350 : 290); return { altar: { x: 30, y: 120, w: A.W * w, h }, table: { x: A.W * (1 - w) - 30, y: 120, w: A.W * w, h } }; };   // (narrower: the living family stands between them)
-const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j]; const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => q === w).length; if (OR && w === 'olah') return { x: Z.altar.x + Z.altar.w * 0.14 + (idx % 4) * Z.altar.w * 0.2, y: Z.altar.y + Z.altar.h * 0.9 - Math.floor(idx / 4) * 62 }; if (OR && (w === 'chagiga' || w === 'simcha')) return { x: Z.table.x + Z.table.w * 0.12 + (idx % 5) * Z.table.w * 0.19, y: Z.table.y + Z.table.h - 26 - Math.floor(idx / 5) * 50 }; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * (OR ? 46 : 34) + j * (OR ? 92 : 68), y: A.H - (PH9(A) ? 50 : 110) }; };
+const beastHome = (A, D, j) => ({ x: A.W / 2 - (D.fam().beasts.length - 1) * 46 + j * 92, y: A.H - (PH9(A) ? 50 : 110) });
+const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j], t9 = (q) => (q === 'simcha' ? 'chagiga' : q); const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => t9(q) === t9(w)).length;   /* (what is on the table shares one row: a chagigah and a simchah lay on each other) */
+  if (OR && w === 'olah') return { x: Z.altar.x + Z.altar.w * 0.14 + (idx % 4) * Z.altar.w * 0.2, y: Z.altar.y + Z.altar.h * 0.9 - Math.floor(idx / 4) * 62 }; if (OR && (w === 'chagiga' || w === 'simcha')) return { x: Z.table.x + Z.table.w * 0.12 + (idx % 5) * Z.table.w * 0.19, y: Z.table.y + Z.table.h - 26 - Math.floor(idx / 5) * 50 }; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * (OR ? 46 : 34) + j * (OR ? 92 : 68), y: A.H - (PH9(A) ? 50 : 110) }; };
 export const REGEL_ACT = stationAct({
   k: 'regel', walk: 'שער ניקנור · עולי הרגל',
   stand: { x: RG.gate.x - 3, z: RG.gate.z }, quiet: { x0: -12, x1: 8, z0: -10, z1: 10 },
@@ -166,7 +176,7 @@ export const REGEL_ACT = stationAct({
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
       if (hitBtn(f, S.send)) { const r = D.send(); A.snd(r === 'enter' ? 'starPop' : 'thud'); return null; }
-      const F = D.fam(); for (let j = 0; j < F.beasts.length; j++) { const p = beastPos(A, D, j); if (Math.hypot(f.x - p.x, f.y - p.y) < 30) { f.data = { j, tap: true }; return 'beast'; } }
+      const F = D.fam(); let b9 = -1, d9 = 36; for (let j = 0; j < F.beasts.length; j++) { const p = beastPos(A, D, j), d = Math.hypot(f.x - p.x, f.y - p.y); if (d < d9) { d9 = d; b9 = j; } } if (b9 >= 0) { f.data = { j: b9, tap: true }; return 'beast'; }
       return null;
     }
     if (D.phase === 'kohen') { if (D.view().tables === 0) { D.act('zerika'); A.snd('starPop'); return null; } return A.has('tn') ? 'tn2' : 'tn'; }
@@ -199,8 +209,12 @@ export const REGEL_ACT = stationAct({
   teach(A, D, S) {
     const c = { x: A.W / 2, y: A.H * 0.62 };
     if (D.phase === 'choose') {
-      const Z = ZONES(A), mid = (z) => ({ x: z.x + z.w / 2, y: z.y + z.h * 0.6 }), has = (w) => D.put.includes(w), j = D.put.findIndex((w) => !w || w === 'home');
-      if (j >= 0 && !has('olah')) return [beastPos(A, D, j), mid(Z.altar)]; if (j >= 0 && !has('chagiga')) return [beastPos(A, D, j), mid(Z.table)];
+      const Z = ZONES(A), mid = (z) => ({ x: z.x + z.w / 2, y: z.y + z.h * 0.6 }), v = D.view(), F = D.fam(), can = (w) => D.put.findIndex((q, i) => { if (q !== 'home') return false; D.put[i] = w; const u = D.view(); D.put[i] = 'home'; return u.chulin >= 0; });
+      if (v.chulin < 0) { let j = -1; D.put.forEach((w, i) => { if (w !== 'home' && (j < 0 || F.beasts[i] === 'par')) j = i; }); if (j >= 0) return [beastPos(A, D, j), beastHome(A, D, j)]; }   /* (a torn purse: one goes back) */
+      const cheap = (w) => { const k = D.put.findIndex((q, i) => q === 'home' && F.beasts[i] === 'keves'); return k >= 0 && can(w) >= 0 ? k : can(w); };
+      if (!v.olot) { const j = cheap('olah'); if (j >= 0) return [beastPos(A, D, j), mid(Z.altar)]; }
+      if (!v.tables || v.empty > 0) { const j = v.empty > 4 && can('chagiga') >= 0 ? can('chagiga') : cheap('chagiga'); if (j >= 0) return [beastPos(A, D, j), mid(Z.table)]; }
+      if (!v.olot || !v.tables || v.empty > 0) { const j = D.put.findIndex((w) => w !== 'home'); return j >= 0 ? [beastPos(A, D, j), beastHome(A, D, j)] : null; }
       return S.send ? [{ x: S.send.x - 30, y: S.send.y + 50 }, { x: S.send.x, y: S.send.y }] : null;
     }
     if (D.phase === 'kohen') { if (!D.view().tables) return [{ x: c.x, y: c.y + 50 }, c]; return [[{ x: c.x + 60, y: c.y }, { x: c.x - 60, y: c.y }], [{ x: c.x - 60, y: c.y }, { x: c.x + 60, y: c.y }], [{ x: c.x, y: c.y + 60 }, { x: c.x, y: c.y - 40 }], [{ x: c.x, y: c.y - 40 }, { x: c.x, y: c.y + 60 }]][D.kohen.length] || null; }
@@ -208,6 +222,7 @@ export const REGEL_ACT = stationAct({
   },
   hint(D) { if (D.phase === 'choose') return `גררו בהמות: 🔥 למזבח או 🍽 לשולחן המשפחה.${D.lv >= 3 ? ' הקשה על בהמה בשולחן: מאיזה צרור' : ''} ואז "שלחו"`; if (D.phase === 'kohen') return D.view().tables ? 'שני אגודלים יחד, תחת ידי האב: מוליך ⟵, מביא ⟶, מעלה ⇡, מוריד ⇣' : 'הקישו: הזריקה'; if (D.phase === 'lift') return 'שני האגודלים יחד, למעלה'; return ''; },
   draw(A, D, S) {
+    if ((D.phase === 'lift' || D.done) && A.g) { const a = A.has('lift'), b = A.has('lift2'), u = D.done ? 1 : a && b ? clamp(((a.y0 - a.y) + (b.y0 - b.y)) / 2 / 160, 0, 1) : 0; goldTable(A.g, A.W / 2, A.H - 14 - 60 * u, A.t); return; }
     if (D.phase === 'lift' || D.done) { A.rr(A.W / 2 - 160, A.H / 2 - 40, 320, 90, 16, '#C9A23A', '#FFE27A', 4); for (let i = 0; i < 6; i++) A.disc(A.W / 2 - 120 + i * 48, A.H / 2 - 50 - 8 * Math.sin(A.t * 3 + i), 8, 'rgba(250,250,250,.5)'); return; }
     const F = D.fam(), v = D.view(), Z = ZONES(A);
     if (OR) { altarPanel(A, Z.altar); homePanel(A, Z.table, F.eaters > 4 ? 2 : 1); } else { A.rr(Z.altar.x, Z.altar.y, Z.altar.w, Z.altar.h, 20, 'rgba(120,60,30,.45)', '#FF9A40', 3); A.rr(Z.table.x, Z.table.y, Z.table.w, Z.table.h, 20, 'rgba(90,70,40,.45)', '#E9C46A', 3); }
@@ -247,8 +262,22 @@ export const REGEL_ACT = stationAct({
 });
 
 /* ───────── ט לוח הרגל של המשפחה ───────── */
-const stone = (A, D, d) => { const n = D.days.length, w = Math.min(150, (A.W - 80) / n - 10); const x0 = A.W / 2 - (n * (w + 10)) / 2; return { x: x0 + d * (w + 10), y: PH9(A) ? 104 : A.H * 0.3, w, h: PH9(A) ? 160 : 180 }; };
-const trayPos = (A, D, id) => { const free = D.tiles.filter((t) => t.day == null), i = free.findIndex((t) => t.id === id), n = free.length; return { x: A.W / 2 - (n - 1) * (PH9(A) ? 74 : 60) + i * (PH9(A) ? 148 : 120), y: A.H - (PH9(A) ? 46 : 90) }; };
+const stone = (A, D, d) => { const n = D.days.length, w = Math.min(150, (A.W - 80) / n - 10); const x0 = A.W / 2 - (n * (w + 10)) / 2; return { x: x0 + (n - 1 - d) * (w + 10), y: PH9(A) ? 104 : A.H * 0.3, w, h: PH9(A) ? 160 : 180 }; };
+const trayPos = (A, D, id) => { const i = D.tiles.findIndex((t) => t.id === id), n = D.tiles.length, st = PH9(A) ? Math.min(148, (A.W - 130) / Math.max(1, n - 1)) : 120; if (PH9(A)) return { x: A.W / 2 + ((n - 1) * st) / 2 - i * st, y: A.H - 46 };   /* (each tile keeps its place: they jumped after every move) */ return { x: A.W / 2 - (n - 1) * (PH9(A) ? 74 : 60) + i * (PH9(A) ? 148 : 120), y: A.H - (PH9(A) ? 46 : 90) }; };
+/** the hand never leads into a mistake: a full plan is searched that keeps what is already placed; when there is none, a tile goes back */
+function nextMove(D) {
+  const key = D.tiles.map((t) => t.day).join(); if (D.nm9 && D.nm9.key === key) return D.nm9.m;
+  const n = D.tiles.length, L = D.days.length, plan = (a0) => {
+    const a = a0.slice(), free = []; for (let i = 0; i < n; i++) if (a[i] == null) free.push(i);
+    const ok = () => { const c = D.days.map(() => false); a.forEach((d, i) => { for (let q = 0; q < TILE[D.tiles[i].k].len; q++) if (d + q < L) c[d + q] = true; }); return c.every(Boolean); };
+    const rec = (j) => { if (j === free.length) return ok(); const i = free[j]; for (let d = 0; d < L; d++) { if (D.days[d] === 'shabbat' || a0.some((q, z) => q === d && TILE[D.tiles[z].k].order > TILE[D.tiles[i].k].order)) continue; a[i] = d; if (rec(j + 1)) return true; } a[i] = null; return false; };
+    return rec(0) ? a : null;
+  };
+  const cur = D.tiles.map((t) => t.day), full = plan(cur); let m = null;
+  if (full) { const f = D.tiles.filter((t) => t.day == null).sort((a, b) => TILE[a.k].order - TILE[b.k].order)[0]; if (f) m = { id: f.id, d: full[f.id] }; }
+  else for (let i = 0; i < n && !m; i++) if (cur[i] != null) { const c = cur.slice(); c[i] = null; if (plan(c)) m = { id: i, back: true }; }
+  D.nm9 = { key, m }; return m;
+}
 const DAY_HE = { yt: 'יום טוב', ch: 'חול המועד', shabbat: 'שבת' };
 const TILE_IC = { reiyah: '🔥', chagiga: '🍖', simcha: '🍖', todah: '🍞', kinim: '🕊' };
 export const REGLUACH_ACT = stationAct({
@@ -274,9 +303,9 @@ export const REGLUACH_ACT = stationAct({
   },
   snapAt: ['set'],
   teach(A, D) {
-    const t = D.tiles.find((q) => q.day == null); if (!t) return null; let d = D.days.findIndex((_k, i) => D.preview(t.id, i) === 'open'); if (d < 0) d = D.days.findIndex((k) => k !== 'shabbat'); const r = stone(A, D, d); return [trayPos(A, D, t.id), { x: r.x + r.w / 2, y: r.y + r.h * 0.45 }];
+    const m = nextMove(D); if (!m) return null; const mid = (d) => { const r = stone(A, D, d); return { x: r.x + r.w / 2, y: r.y + r.h * 0.45 }; }; return m.back ? [mid(D.tiles[m.id].day), trayPos(A, D, m.id)] : [trayPos(A, D, m.id), mid(m.d)];
   },
-  hint(D) { return 'גררו כל אריח אל יום. שלמים מאכילים יומיים ולילה, תודה יום ולילה. שבת אינה מקבלת'; },
+  hint(D) { return `גררו כל קרבן אל יום. בשר השלמים מספיק ליומיים${D.tiles.some((t) => t.k === 'todah') ? ', ושל תודה ליום אחד' : ''}${D.days.includes('shabbat') ? '. בשבת לא מקריבים' : ''}`; },
   draw(A, D) {
     const cov = D.covered(), f = A.has('tile');
     D.days.forEach((dk, d) => {

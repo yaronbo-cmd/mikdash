@@ -28,7 +28,7 @@ import { makeKitot, makeOmer, makeSefalim, makePach, CALLS, sieveState } from '.
 import { person, hands, hen, hallel, splash } from './voice162.js';
 import { guide, lost, stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, bazich, flame, dirOf, clamp, feed162 } from './kit162.js';
 
-const KI = S6.kitot, SF = S6.sefalim, PC = S6.pach;
+const KI = S6.kitot, SF = GOVA1 ? { ...S6.sefalim, cups: { ...S6.sefalim.cups, z: 10.9 } } : S6.sefalim, PC = S6.pach;
 
 /** ── tzevet-9 ── a bowl of the blood, true size: our own mizrak, silver or gold, full or empty */
 function bowl3(A) {
@@ -154,9 +154,9 @@ function reaper9(A, W, D, dt, cx, cz, gy) {
   }
   if (D.swings > S.n) { S.n = D.swings; S.t = 0; } S.t = Math.min(1, S.t + dt / 0.6);
   const reap = D.phase === 'reap', x = reap ? cx - 3 + 3 * Math.min(2, S.t < 0.7 ? Math.max(0, S.n - 1) : S.n) : cx, p = k.position, d = x - p.x, m = Math.abs(d) > 0.1; p.x += Math.sign(d) * Math.min(Math.abs(d), dt * 2.6); p.y = gy(p.x, p.z);
-  k.rotation.y = m ? Math.sign(d) * Math.PI / 2 : Math.PI; k.userData.dmutAct = m ? null : !reap && D.busy > 0.15 ? 'signal' : 'idle'; S.on = !m && (reap || !(D.busy > 0.15)); S.g.visible = S.sh.visible = true; S.sh.scale.setScalar(S.n ? 1 : 0.001);
+  k.rotation.y = m ? Math.sign(d) * Math.PI / 2 : Math.PI; k.userData.dmutAct = m ? null : 'idle'; S.on = !m; S.up = (S.up || 0) + (((!reap && D.busy > 0.15) ? 1 : 0) - (S.up || 0)) * Math.min(1, dt * 9); S.g.visible = S.sh.visible = true; S.sh.scale.setScalar(S.n ? 1 : 0.001);
   const f = A.has('sickle'), w = f ? Math.min(1, Math.max(0, (f.y - f.y0) / 120)) : 0, s = S.t < 1 ? Math.sin(Math.PI * S.t) : 0, u = reap ? -0.55 * w + 1.15 * s : 0;   // (drawn back with the finger, through the stalks when it lets go)
-  const X = p.x, Z = p.z, y = p.y, low = reap ? 0.95 : 2.0; if (m) { const c = Math.sign(d); S.g.position.set(X, y + 1.5, Z + 0.42 * c); S.sh.position.set(X, y + 1.6, Z - 0.42 * c); return; }
+  const X = p.x, Z = p.z, y = p.y, low = reap ? 0.95 : 2.0 + 0.95 * S.up; if (m) { const c = Math.sign(d); S.g.position.set(X, y + 1.5, Z + 0.42 * c); S.sh.position.set(X, y + 1.6, Z - 0.42 * c); return; }
   S.g.position.set(X + 0.5 - 0.85 * Math.max(0, u) - 0.6 * Math.min(0, u), y + low + 0.1 * Math.abs(u), Z - 0.85 + 0.35 * Math.min(0, u)); S.g.rotation.set(0.05, Math.PI - 0.5 + 1.3 * u, 0); S.R.set(S.g.position.x + 0.1, S.g.position.y + 0.02, S.g.position.z + 0.2); S.L.set(X - 0.38, y + low + 0.3, Z - 0.92); S.sh.position.copy(S.L);
 }
 
@@ -166,7 +166,7 @@ export const OMER_ACT = stationAct({
   stand: { x: 40, z: 40 }, quiet: false,
   model: (lv, n) => makeOmer({ lv, n }),
   place: () => ({ x: 0, y: 30, z: 0 }),
-  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } if (OR10) globalThis.__EYE10 = { k: 'omer', y: Math.max(y, A.ground(OF7[0] + 7, OF7[1] + 18)) + 3 }; return GOVA1 ? { eye: [OF7[0] + 10.5, y + 6, OF7[1] + 6], aim: [OF7[0] - 1.5, y + 2.1, OF7[1] - 0.2] } : { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
+  cam: (A) => { if (!TNUOT) return S6.map.cam; let y = 0; try { y = A.ground(OF7[0], OF7[1]); } catch (e) { /* */ } if (OR10) globalThis.__EYE10 = { k: 'omer', y: Math.max(y, A.ground(OF7[0] + 7, OF7[1] + 18)) + 3 }; return GOVA1 ? { eye: [OF7[0] + 11.5, y + 5.6, OF7[1] + 7.4], aim: [OF7[0] - 1.5, y + 3.7, OF7[1] - 0.2] } : { eye: [OF7[0] + 7, y + 9.5, OF7[1] + 18], aim: [OF7[0], y + 1.6, OF7[1] - 4] }; },
   build(A, D, S) { S.sw = 0; if (TNUOT) S.f3 = field3(A); },
   claim(f, A, D, S) {
     if (D.phase === 'call') { if (hitBtn(f, S.ask)) { const r = D.ask(); A.snd(r === 'hen' ? 'fanfare' : 'thud'); } return null; }
@@ -217,6 +217,12 @@ export const OMER_ACT = stationAct({
     if (D.phase === 'reap') { for (let i = 0; i < 9; i++) A.text('🌾', A.W / 2 - 160 + i * 40, A.H / 2 + (i < D.swings * 3 ? 40 : 0), { px: 34 }); for (let i = 0; i < 3; i++) A.text(i < D.swings ? '🧺' : '◯', A.W / 2 - 60 + i * 60, A.H - 90, { px: 30 }); return; }
     if (D.phase === 'roast') { const c = D.color, r = Math.round(240 - 80 * c), g = Math.round(220 - 140 * c), b = Math.round(150 - 130 * c); if (TNUOT && A.g) roast(A.g, A.W / 2, A.H / 2 - 30, S.rot || 0, c, A.t); else { A.rr(A.W / 2 - 150, A.H / 2 - 24, 300, 48, 24, 'rgba(60,40,20,.9)', '#5A3A1A', 4); for (let i = 0; i < 22; i++) { const a = (S.rot || 0) + i * 1.7; A.disc(A.W / 2 - 135 + (i * 13) % 270, A.H / 2 + 12 * Math.sin(a), 6, `rgb(${r},${g},${Math.max(10, b)})`); }   /* the grains in the perforated tube, tumbling as it turns: their colour is the measure */ for (let i = 0; i < 8; i++) flame(A, A.W / 2 - 120 + i * 34, A.H / 2 + 70, 0.4, { ph: i }); } S.off = bigBtn(A, A.left().x, A.left().y, '🤚', 'הורידו', c >= 0.55); return; }
     if (D.phase === 'grind') { if (TNUOT && A.g) { mill(A.g, A.W / 2, A.H / 2, 125, D.grind * Math.PI * 2, clamp(D.grind / 4, 0, 1)); return; } A.disc(A.W / 2, A.H / 2, 110, '#8A8070', '#5A5040', 6); A.disc(A.W / 2 + 80 * Math.cos(D.grind * Math.PI * 2), A.H / 2 + 80 * Math.sin(D.grind * Math.PI * 2), 14, '#5A3A1A'); return; }
+    if (D.phase === 'tnufa' && A.g) {   /* (bodkim 19: he waved an empty sieve; the fine flour is waved in its vessel) */
+      const g = A.g, f = A.has('wave'), x = A.W / 2 + (f ? clamp(f.x - f.x0, -120, 120) : 0), y = A.H * 0.62 + (f ? clamp(f.y - f.y0, -70, 50) : 5 * Math.sin(A.t * 2)); g.save();
+      g.fillStyle = '#FFFDF4'; g.strokeStyle = 'rgba(150,130,90,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 92, y - 18); g.quadraticCurveTo(x, y - 78, x + 92, y - 18); g.closePath(); g.fill(); g.stroke();
+      const c = g.createLinearGradient(x - 110, 0, x + 110, 0); c.addColorStop(0, '#9A6A1C'); c.addColorStop(0.35, '#FFE79A'); c.addColorStop(0.7, '#D7A53A'); c.addColorStop(1, '#8A5A14'); g.fillStyle = c; g.strokeStyle = '#6A4410'; g.beginPath(); g.moveTo(x - 110, y - 20); g.lineTo(x + 110, y - 20); g.bezierCurveTo(x + 100, y + 34, x + 50, y + 44, x + 34, y + 46); g.lineTo(x - 34, y + 46); g.bezierCurveTo(x - 50, y + 44, x - 100, y + 34, x - 110, y - 20); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#FFFFFF'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(x - 60 + i * 15, y - 30 - 12 * Math.sin(i * 0.4 + 0.2), 2, 0, 7); g.fill(); } g.restore(); return;
+    }
     if (D.phase === 'sieve' || D.phase === 'tnufa') {
       const st = D.phase === 'sieve' ? D.state() : null, w = D.sieve / 13;
       const cy = A.H * 0.6;
@@ -227,7 +233,7 @@ export const OMER_ACT = stationAct({
       if (st === 'lumps') for (let i = 0; i < 6; i++) { const lx = A.W / 2 - 75 + i * 30, ly = y0 - 8 - (i % 2) * 5; A.disc(lx + 3, ly + 4, 13, 'rgba(60,40,20,.35)'); A.disc(lx, ly, 13, fc, '#7A5A2A', 2); A.disc(lx - 4, ly - 4, 4, 'rgba(255,255,255,.5)'); }
       if (st === 'edge') for (const sd of [-1, 1]) { const g = A.g; if (g) { g.save(); g.fillStyle = fc; g.strokeStyle = '#7A5A2A'; g.lineWidth = 2; g.beginPath(); g.ellipse(A.W / 2 + sd * 118, y0 - 4, 22, 16, 0, sd < 0 ? Math.PI * 0.5 : -Math.PI * 0.5, sd < 0 ? Math.PI * 1.5 : Math.PI * 0.5, sd > 0); g.fill(); g.stroke(); g.restore(); } }
       if (st === 'flow') { for (let i = 0; i < 26; i++) A.disc(A.W / 2 - 100 + i * 8, y0 + 18 + ((A.t * (50 - 20 * w) + i * 13) % 50), 1.2 + 1.2 * (1 - w), fc); A.rr(A.W / 2 - 110, y0 + 60, 220, 16, 8, 'rgba(255,250,235,.25)'); }
-      A.disc(A.W * 0.8, A.H - 60, 16 + 24 * w, fc);   // (the white flour heaping up)
+      if (A.g) { const g = A.g, x = A.W * 0.8, y = A.H - 40, r = 22 + 30 * w; g.save(); g.fillStyle = fc; g.strokeStyle = 'rgba(120,96,60,.6)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - r * 1.3, y); g.quadraticCurveTo(x - r * 0.4, y - r * 0.2, x, y - r); g.quadraticCurveTo(x + r * 0.4, y - r * 0.2, x + r * 1.3, y); g.closePath(); g.fill(); g.stroke(); g.restore(); } else A.disc(A.W * 0.8, A.H - 60, 16 + 24 * w, fc);   // (the white flour heaping up)
     }
   },
 });
@@ -270,13 +276,13 @@ export const SEFALIM_ACT = stationAct({
     }
     if (D.phase === 'walk') { const w = A.has('walk'), b = A.has('bal'); const v = w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0; S.d += v * dt; const sway = Math.sin(S.d * 5) * 0.6; const hand = b ? clamp((b.x - b.x0) / 120, -1, 1) : 0; S.tilt = sway + hand; D.walk(v, S.tilt, dt); return; }
     if (D.phase === 'pour') { S.sp = (S.sp || 0) + dt; if (S.sp > 0.22) { S.sp = 0; const e = Math.max(...D.cups.map((c) => (c.src > 0 ? c.eff : 0))); if (e > 0.02) splash(X, e); }
-      const m = A.has('mayim'), y = A.has('yayin'); const rate = (f) => (f ? clamp((f.y0 - f.y) / 140, 0, 1) : 0); const fs = [m, y].filter(Boolean); const h = fs.length ? clamp(1 - fs.reduce((a, f) => a + f.y, 0) / fs.length / A.H, 0, 1) * 1.3 : 1; D.pour([rate(m), rate(y)], h, dt); }
+      const m = A.has('mayim'), y = A.has('yayin'); const rate = (f) => (f ? clamp(0.34 + (f.y0 - f.y) / 140, 0, 1) : 0);   /* (a thumb held still pours gently; higher = more, lower = less) */ const fs = [m, y].filter(Boolean); const h = fs.length ? clamp(1 - fs.reduce((a, f) => a + f.y, 0) / fs.length / A.H, 0, 1) * 1.3 : 1; D.pour([rate(m), rate(y)], h, dt); }
   },
   on: {
     drip(e, A) { A.buzz(4); },
     gate(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'בשער המים: תקעו, הריעו ותקעו. עולים בכבש ופונים לשמאל'); try { { const c = TNUOT ? (GOVA1 ? SEFCAM(SF.cups) : SF7.pour) : SF.cam; X.shot(c.eye, c.aim, TNUOT ? 0.1 : 1.6); } } catch (er) { /* */ } },
     over(e, A) { A.buzz(20); A.pop(A.W / 2, A.H - 84, 'הספל עולה על גדותיו: לאט יותר', '#FFC0A0'); },
-    murmur(e, A) { A.snd('ui'); A.pop(A.W / 2, A.H - 54, '"הגבה ידך!"', '#FFE9C0'); },
+    murmur(e, A, D, S) { A.snd('ui'); if (!S.men9) A.pop(A.W / 2, A.H - 54, '"הגבה ידך!"', '#FFE9C0'); },
     etrog(e, A) { A.snd('pop'); A.pop(A.W / 2, A.H - 54, '🍋 אתרוג עף! (צחוק בהמון) — הרימו את הידיים', '#FFE9C0'); },
     together(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); A.pop(A.W / 2, A.H - 84, 'שני הזרמים נגמרו בבת אחת'); },
     apart(e, A) { A.pop(A.W / 2, A.H - 84, 'אחד הספלים התרוקן לפני חברו', '#FFE9C0'); },
@@ -285,10 +291,10 @@ export const SEFALIM_ACT = stationAct({
   snapAt: ['gate'],
   teach(A, D) {
     const L = A.W * 0.22, y = A.H * 0.72; if (D.phase === 'walk') return [{ x: L, y }, { x: L, y: y - 110 }];
-    if (D.phase === 'pour') { const c = D.cups.find((q) => q.src > 0 && q.eff < 0.02); if (!c) return null; const x = c.k === 'mayim' ? L : A.W * 0.78; return [{ x, y }, { x, y: y - 80 }]; }
+    if (D.phase === 'pour') { const R = A.W * 0.78, q = [{ x: L, y }, { x: L, y: y - 40 }]; return D.cups.length > 1 ? [...q, { x: R, y }, { x: R, y: y - 40 }] : q; }
     return null;
   },
-  hint(D) { return D.phase === 'walk' ? 'שמאל למעלה: הולכים. ימין לצדדים: מאזנים את הצלוחית' : D.lv === 1 ? 'שמאל: מוזגים מים לספל. שלא יעלה על גדותיו' : `שמאל — מים, ימין — יין. שיתרוקנו בבת אחת${D.lv === 3 ? '. אגודלים גבוהים במסך = ידיים גבוהות' : ''}`; },
+  hint(D) { return D.phase === 'walk' ? 'שמאל למעלה: הולכים. ימין לצדדים: מאזנים את הצלוחית' : D.lv === 1 ? 'החזיקו משמאל: המים נמזגים. שלא יעלו על גדותיו' : `החזיקו: שמאל מים, ימין יין. למעלה = יותר. שיתרוקנו בבת אחת${D.lv === 3 ? '. אגודלים גבוהים במסך = ידיים גבוהות' : ''}`; },
   law: 'אחד מעובה ואחד דק, כדי שיהו שניהם כלין בבת אחת (סוכה ד, ט)', lawFor: 8,
   draw(A, D, S) {
     if (D.phase === 'walk') { if (TNUOT && S.k) { if (Math.abs(S.tilt) > 0.3) { const p = A.scr(S.fl.position.x, S.fl.position.y, S.fl.position.z); for (let i = 0; i < 4; i++) A.disc(p.x - Math.sign(S.tilt) * (10 + 3 * i), p.y + ((A.t * 120 + i * 17) % 60), 3, '#A0D0FF'); } return; } A.text('🏺', A.W / 2, A.H / 2, { px: 70 }); A.seg({ x: A.W / 2 - 50, y: A.H / 2 - 50 }, { x: A.W / 2 + 50 * Math.cos(S.tilt), y: A.H / 2 - 50 + 50 * Math.sin(S.tilt) }, 'rgba(160,210,255,.8)', 4); if (Math.abs(S.tilt) > 0.3) for (let i = 0; i < 3; i++) A.disc(A.W / 2 + Math.sign(S.tilt) * 50, A.H / 2 - 30 + ((A.t * 120 + i * 20) % 60), 3, '#A0D0FF'); return; }
@@ -318,18 +324,21 @@ const jugAt = (A, D, i) => { const n = D.jugs.length, cols = Math.min(6, n), w =
 /* ── yaron 25.12.2026 ── "להעיף את החנוכיה הזו מהמשחק, למחוק מהקוד לחלוטין. יש מנורה אחת, רק היא נדלקת": the drawn stand is deleted; the seven lamps are
  * the House's own menorah's, 0 = the easternmost (on the right of the screen). */
 const LM = BOOK.sB4.nerot, lampAt = (A, i) => { const p = A.scr(LM.x + (3 - i) * 0.4, LM.top + 0.04, LM.z); return { x: p.x, y: p.y }; };
-const stoneAt = (A, D, i) => { const n = D.stones.length, w = Math.min(110, (A.W - 80) / Math.min(n, 7)); return { x: A.W / 2 - ((Math.min(n, 7) - 1) * w) / 2 + (i % 7) * w, y: A.H - 150 + Math.floor(i / 7) * 80 }; };
+const STK = (A) => ({ x: A.W / 2 - 180, y: A.H < 480 ? 78 : 120, w: 360, h: A.H < 480 ? 210 : 220, top: A.H < 480 ? 92 : 140 });   /* (bodkim 19: on a phone the new course lay under the stones, and a stone was taken only at the very top of the screen) */
+const stoneAt = (A, D, i) => { if (A.H < 480) { const m = D.stones.length; if (m <= 7) return { x: A.W / 2 - ((m - 1) * 104) / 2 + i * 104, y: A.H - 40 }; const L = i % 2, k = i >> 1; return { x: (L ? A.W - 60 : 60) + (L ? -1 : 1) * 98 * (k % 2), y: 130 + 78 * (k >> 1) }; } const n = D.stones.length, w = Math.min(110, (A.W - 80) / Math.min(n, 7)); return { x: A.W / 2 - ((Math.min(n, 7) - 1) * w) / 2 + (i % 7) * w, y: A.H - 150 + Math.floor(i / 7) * 80 }; };
 export const PACH_ACT = stationAct({
   k: 'pach', walk: 'לשכת השמנים · חנוכה',
   stand: { x: PC.lishka.x + 3, z: PC.lishka.z - 3 },
+  fire: 0,   // (the altar was put aside: no fire burns on it)
   model: (lv, n, X) => { const f = feed162(X); return makePach({ lv, n, course: f.course, again: f.again }); },
   place: (D) => (D.phase === 'search' ? { x: PC.lishka.x, y: FL + 2, z: PC.lishka.z } : D.phase === 'menorah' ? { x: PC.menorah.x, y: S6.hfloor + 2, z: PC.menorah.z } : { x: PC.altar.x, y: FL + 3, z: PC.altar.z }),
   cam: (A, D) => (D.phase === 'search' ? (GOVA1 ? PACHCAM(A) : PC.cam.lishka) : D.phase === 'menorah' ? LM.front : PC.cam.altar),
-  build(A, D, S) { S.oil = 0; S.at = 3; if (GOVA1 && D.phase === 'search') S.men9 = pachMan(A, S, D); S.lamp9 = pachLamps(A, S); },
+  build(A, D, S) { S.oil = 0; S.at = 0; if (GOVA1 && D.phase === 'search') S.men9 = pachMan(A, S, D); S.lamp9 = pachLamps(A, S); },
   claim(f, A, D, S) {
     if (D.phase === 'search') {
       if (hitBtn(f, S.take) && S.sel != null) { const r = D.take(S.sel); A.snd(r === 'found' ? 'fanfare' : 'thud'); S.sel = null; return null; }
-      for (let i = 0; i < D.jugs.length; i++) { const p = S.jp ? S.jp(i) : jugAt(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) { const j = D.jugs[i]; if (!j.up) { D.lift(i); A.snd('ui'); } else if (!j.lens) { D.lens(i); A.snd('pop'); } S.sel = i; return null; } }
+      const near = D.jugs.map((_j, i) => { const p = S.jp ? S.jp(i) : jugAt(A, D, i); return { i, d: Math.hypot(f.x - p.x, f.y - p.y) - (i === S.sel ? 14 : 0) }; }).filter((q) => q.d < 40).sort((a, b) => a.d - b.d);   /* (the one in his hand first, then the nearest) */
+      if (near.length) { const i = near[0].i; { const j = D.jugs[i]; if (!j.up) { D.lift(i); A.snd('ui'); } else if (!j.lens) { D.lens(i); A.snd('pop'); } S.sel = i; return null; } }
       return null;
     }
     if (D.phase === 'menorah') return 'oil';   // (the jug is in his hand: a finger over a lamp pours, and a full lamp takes the flame)
@@ -342,7 +351,7 @@ export const PACH_ACT = stationAct({
   },
   up(f, A, D) {
     if (f.role === 'stoneOut' && f.x < A.W * 0.25) { D.carryOne(); A.snd('thud'); }
-    if (f.role === 'stone' && f.data.moved > 120) { const r = D.lay(f.data.i); A.snd(r === 'flawed' ? 'thud' : 'starPop'); }
+    if (f.role === 'stone' && (inRect(f, STK(A)) || f.data.moved > 120)) { const r = D.lay(f.data.i); A.snd(r === 'flawed' ? 'thud' : 'starPop'); }
   },
   frame(dt, A, D, S) {
     if (S.men9) S.men9(dt, D); const f = A.has('oil'); S.pour = false;
@@ -368,10 +377,10 @@ export const PACH_ACT = stationAct({
       const i = S.sel != null && D.jugs[S.sel].up && !D.jugs[S.sel].lens ? S.sel : D.jugs.findIndex((j) => !j.up); if (i < 0) return null; const p = S.jp ? S.jp(i) : jugAt(A, D, i); return [{ x: p.x - 20, y: p.y + 56 }, { x: p.x, y: p.y + 8 }]; }
     if (D.phase === 'menorah') { for (let i = 0; i < 7; i++) if (!D.lit.includes(i)) { const p = lampAt(A, i); return [{ x: p.x - 16, y: p.y + 50 }, { x: p.x, y: p.y + 6 }]; } return null; }
     if (D.phase === 'carry') return [{ x: A.W * 0.62 + 30, y: A.H - 128 }, { x: 70, y: A.H / 2 }];
-    if (D.phase === 'stones') { const i = D.stones.findIndex((s) => !s.used && s.flaw == null); if (i < 0) return null; const p = stoneAt(A, D, i); return [p, { x: A.W / 2, y: 170 }]; }
+    if (D.phase === 'stones') { const i = D.stones.findIndex((s) => !s.used && s.flaw == null); if (i < 0) return null; const p = stoneAt(A, D, i), q = STK(A); return [p, { x: A.W / 2 + clamp(p.x - A.W / 2, -90, 90), y: q.top + 11 + 22 * (7 - Math.min(7, D.course)) }]; }
     return null;
   },
-  hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: החזיקו אצבע על כל נר, השמן נמזג והנר נדלק' : 'החזיקו אצבע על כל אחד משבעת נרות המנורה: השמן נמזג, והנר נדלק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה למעלה, אל הנדבך' }[D.phase] || ''; },
+  hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: החזיקו אצבע על כל נר, השמן נמזג והנר נדלק' : 'החזיקו אצבע על כל אחד משבעת נרות המנורה: השמן נמזג, והנר נדלק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה אל המסגרת שבמזבח' }[D.phase] || ''; },
   draw(A, D, S) {
     if (D.phase === 'search' && S.men9) {   /* ── bamai-3 ── (the shelf and the jars are real; under the lens, the wax of the one in his hand) */
       const j = S.sel != null ? D.jugs[S.sel] : null; if (j && j.lens) { const p = S.jp(S.sel), g = A.g, x = Math.min(A.W - 90, p.x + 120), y = Math.max(130, p.y - 50); g.save(); g.strokeStyle = 'rgba(255,230,170,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x + 6, p.y - 18); g.lineTo(x - 40, y + 14); g.stroke(); g.fillStyle = 'rgba(30,18,10,.92)'; g.beginPath(); g.arc(x, y, 48, 0, 7); g.fill(); g.strokeStyle = '#D9B24A'; g.lineWidth = 5; g.stroke(); g.restore(); waxPic(A.g, x, y, 36, j.wax === 'whole', j.seal === 'kg' ? 'kg' : j.seal === 'other' ? 'other' : null, S.sel + 2); }
@@ -396,7 +405,7 @@ else { A.rr(p.x - 24, p.y - 32, 48, 34, 10, 'rgba(205,205,195,.55)'); for (let d
     }
     // the altar: its courses (the new ones whole), the chamber's door on the left
     if (OR10 && A.g) {   // ── tzevet-10 ── (olam/tnu-pach.js)
-      const g = A.g; altarStack(g, A.W / 2, 140, D.course, A.t);
+      const g = A.g; g.save(); g.fillStyle = D.phase === 'carry' ? 'rgba(24,16,10,.25)' : 'rgba(24,16,10,.55)'; g.fillRect(0, 0, A.W, A.H); g.restore(); if (D.phase !== 'carry') { altarStack(g, A.W / 2, STK(A).top, D.course, A.t); const L9 = D.stones.filter((s) => s.used && s.flaw == null), w9 = (280 - D.course * 8) / Math.max(1, D.need); L9.forEach((s, k) => rockPic(g, A.W / 2 - (280 - D.course * 8) / 2 + w9 * (k + 0.5), STK(A).top + (7 - Math.min(7, D.course)) * 22 + 11, w9 - 2, 24, s.i * 3 + 2)); }   /* (a laid stone stays in its course) */
       if (D.phase === 'carry') { doorPic(g, 24, A.H / 2 - 60, 84, 128); A.text('הלשכה', 66, A.H / 2 + 90, { px: 14 }); for (let i = D.carried + (A.has('stoneOut') ? 1 : 0); i < D.carry; i++) rockPic(g, A.W * 0.62 + (i % 2) * 70 + 30, A.H - 150 + Math.floor(i / 2) * 60 + 22, 64, 46, i + 5, 1); const f = A.has('stoneOut'); if (f) rockPic(g, f.x, f.y, 66, 48, D.carried + 5, 1); return; }
       D.stones.forEach((s, i) => { if (s.used) return; const p = stoneAt(A, D, i), f = A.has('stone'), drag = f && f.data.i === i && f.data.moved > 30, q = drag ? f : p; g.save(); g.fillStyle = `rgba(0,0,0,${drag ? 0.2 : 0.4})`; g.beginPath(); g.ellipse(q.x + 3, q.y + (drag ? 44 : 25), 38, 8, 0, 0, 7); g.fill(); g.restore(); rockPic(g, q.x, q.y, 84, 54, i * 3 + 2); if (s.flaw != null) { const dx = q.x - 40 + 80 * s.flaw; g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(92,78,58,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(dx - 1, q.y - 15); g.lineTo(dx - 4, q.y - 3); g.lineTo(dx, q.y + 3); g.lineTo(dx - 3, q.y + 13); g.stroke(); g.strokeStyle = 'rgba(255,255,248,.75)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(dx + 2, q.y - 14); g.lineTo(dx - 1, q.y - 3); g.lineTo(dx + 3, q.y + 3); g.lineTo(dx, q.y + 13); g.stroke(); g.restore(); } });
       return;

@@ -73,6 +73,7 @@ export function workFlag(ids, src) {
   return { id: null, asked: null };
 }
 import { lvNote } from '../h151/lvnotes.js';   // ── h151 ── (rule 67 r2: what is new at this level, from each stage's spec) ── /h151 ──
+import { MATARA, mataraHide, hintAlpha } from '../olam/matara.js';   // ── matara ── (28.12: the goal in the top row, the instruction only as long as it is read; ?matara=0 = as before)
 import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 export function createH109Director(o) {
   const PK = o.pack || PACK01, ACTS = PK.ACTS, PLAN = PK.PLAN;   // ── h111 ── ── /h111 ──
@@ -588,7 +589,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     const sc = top.querySelector('.gm-sc'); const host = (sc && sc.parentNode) || top;
     if (UI.chip.parentNode !== host) { if (sc && sc.nextSibling) host.insertBefore(UI.chip, sc.nextSibling); else host.appendChild(UI.chip); }
   }
-  let lineT = 0;
+  let lineT = 0; const LH = {};   // ── matara ──
   function line(text, ms = 0) { uiMount(); if (!text) { UI.line.classList.add('off'); return; } UI.line.textContent = text; UI.line.classList.remove('off'); lineT = ms ? performance.now() + ms : 0; }
   const HINT = { on: false, x: 0, y: 0, z: 0, dx: 0, dy: 10, shown: 0, seen: false };
   /** the hand over a world point (null: off); dx, dy: the gesture it shows (px) */
@@ -601,6 +602,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (UI.ovt) UI.ovt.style.opacity = OV.on ? '1' : '0';
     if (UI.lkb) { const lk = phase === 'act' && !!act && !OV.on && (LOOK.u > 0.02 || Math.abs(LOOK.yaw) > 0.03) && !LOOK.back; UI.lkb.classList.toggle('on', lk); UI.wait.classList.toggle('on', lk && zone5(LOOK.u, LOOK.yaw) !== 'play'); }   // ── h117 ── ── /h117 ──   // ── h120 ── (zone5) ── /h120 ──
     if (lineT && performance.now() > lineT) { lineT = 0; UI.line.classList.add('off'); }
+    if (MATARA && phase === 'act' && UI.line.textContent) UI.line.style.opacity = UI.line.classList.contains('off') ? '' : String(hintAlpha(LH, UI.line.textContent)); else if (UI.line.style.opacity) UI.line.style.opacity = '';   // ── matara ──
     if (HINT.on) { const q = scr(HINT.x, HINT.y, HINT.z); UI.hand.style.left = q.x + 'px'; UI.hand.style.top = q.y + 'px'; }
     UI.rot.classList.toggle('want', owns());
     placeChip();
@@ -1103,7 +1105,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (KOH.off) X.kohen(true);   // ── h129 ── ── /h129 ──   // ── h129 ── (closing round: what an act left standing for its film — the court seated, the Levite in the door — goes when the film ends) ── /h129 ──
     if (repUp) { try { if (J && J.big) J.big(REP.champNow ? 'stage' : 'course', REP.champNow ? { title: '🏅 חותם שלמות!', sub: `${PK.name || ''} · כל המשחקונים ברמה ג` } : { title: `עלית לרמה ${'אבג'[repRec(m.k).lv - 1]}!`, sub: (ACTS[m.k] && ACTS[m.k].title) || '' }); } catch (e) { /* */ } REP.champNow = false; }   // ── h151 ── ── /h151 ──
     try { if (J && J.flushUps) J.flushUps('עלית רמה בזכות העבודה המדויקת במשחקון', PK.upStrip ? { strip: true } : undefined); }   /* ── h132 ── (P5: a pack may ask for the strip) ── /h132 ── */ catch (e) { /* */ }   // ── h114 ── ── /h114 ──
-    document.body.classList.remove('h109-act');
+    document.body.classList.remove('h109-act'); mataraHide();
     try { if (view.closeCam) view.closeCam(false, 'h109'); } catch (e) { /* */ }
     // ── b141 ── (build 141, nihul v8 §10: the summary after every minigame, after the full-screen perfect and the film; its three buttons) ── /b141 ──
     let sumChoice = null;

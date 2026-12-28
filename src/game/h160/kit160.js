@@ -4,6 +4,7 @@
  * finish). No randomness. */
 import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
+import { guide, lost } from '../h157/kit157.js';
 export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet, guide, lost } from '../h158/kit158.js';
 export { either } from '../h159/kit159.js';
 import { midGet, midSave, finishAct, visitOf, quiet } from '../h158/kit158.js';
@@ -55,7 +56,7 @@ export function stationAct(spec) {
           hint(A);   // (27.12: every frame, so that the line never names a thing that has just changed)
           A.drain(D, () => A.at());
         },
-        draw(g, A) { const on9 = spec.law && !(spec.lawFor && A.t > spec.lawFor); if (spec.lawFor && !spec.hintY) A.hintY = on9 ? 90 : 52;   /* (bodkim 14: a law that was read goes, the bar comes back) */ if (on9) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); },
+        draw(g, A) { const on9 = spec.law && !(spec.lawFor && A.t > spec.lawFor); if (spec.lawFor && !spec.hintY) A.hintY = on9 ? 90 : 52;   /* (bodkim 14: a law that was read goes, the bar comes back) */ if (on9) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); if (spec.teach && lost(A, D) && !D.done && !A.F.size) { const q = spec.teach(A, D, S); if (q) guide(A, q[0], q[1]); } },   /* (bodkim 19: teach → [from, to], the hand that shows the next move) */
         at() { return spec.place ? spec.place(D, S) : null; },
         dbg() { return { phase: D.phase, pts: D.pts, max: D.max, done: D.done, ...(spec.dbg ? spec.dbg(D, S) : {}) }; },
         dispose(A) { quiet(false); if (spec.dispose) try { spec.dispose(A, D, S, X); } catch (e) { /* */ } },

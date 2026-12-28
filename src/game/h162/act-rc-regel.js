@@ -153,8 +153,9 @@ export const MASUOT_ACT = stationAct({
 });
 
 /* ───────── ח תור הרגל ───────── */
-const ZONES = (A) => { const w = GOVA1 ? 0.24 : 0.3, h = A.H - (GOVA1 ? 350 : 290); return { altar: { x: 30, y: 120, w: A.W * w, h }, table: { x: A.W * (1 - w) - 30, y: 120, w: A.W * w, h } }; };   // (narrower: the living family stands between them)
-const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j]; const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => q === w).length; if (OR && w === 'olah') return { x: Z.altar.x + Z.altar.w * 0.14 + (idx % 4) * Z.altar.w * 0.2, y: Z.altar.y + Z.altar.h * 0.9 - Math.floor(idx / 4) * 62 }; if (OR && (w === 'chagiga' || w === 'simcha')) return { x: Z.table.x + Z.table.w * 0.12 + (idx % 5) * Z.table.w * 0.19, y: Z.table.y + Z.table.h - 26 - Math.floor(idx / 5) * 50 }; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * (OR ? 46 : 34) + j * (OR ? 92 : 68), y: A.H - 110 }; };
+const PH9 = (A) => A.H < 480;   /* (bodkim 19: on a phone the two panels were ten pixels high) */
+const ZONES = (A) => { if (PH9(A)) { const w = A.W * 0.24, h = 132; return { altar: { x: 24, y: 88, w, h }, table: { x: A.W - w - 24, y: 88, w, h } }; } const w = GOVA1 ? 0.24 : 0.3, h = A.H - (GOVA1 ? 350 : 290); return { altar: { x: 30, y: 120, w: A.W * w, h }, table: { x: A.W * (1 - w) - 30, y: 120, w: A.W * w, h } }; };   // (narrower: the living family stands between them)
+const beastPos = (A, D, j) => { const F = D.fam(), n = F.beasts.length, w = D.put[j]; const Z = ZONES(A); const idx = D.put.slice(0, j).filter((q) => q === w).length; if (OR && w === 'olah') return { x: Z.altar.x + Z.altar.w * 0.14 + (idx % 4) * Z.altar.w * 0.2, y: Z.altar.y + Z.altar.h * 0.9 - Math.floor(idx / 4) * 62 }; if (OR && (w === 'chagiga' || w === 'simcha')) return { x: Z.table.x + Z.table.w * 0.12 + (idx % 5) * Z.table.w * 0.19, y: Z.table.y + Z.table.h - 26 - Math.floor(idx / 5) * 50 }; if (w === 'olah') return { x: Z.altar.x + 50 + (idx % 3) * 70, y: Z.altar.y + 120 + Math.floor(idx / 3) * 60 }; if (w === 'chagiga' || w === 'simcha') return { x: Z.table.x + 50 + (idx % 3) * 70, y: Z.table.y + 150 + Math.floor(idx / 3) * 60 }; return { x: A.W / 2 - (n - 1) * (OR ? 46 : 34) + j * (OR ? 92 : 68), y: A.H - (PH9(A) ? 50 : 110) }; };
 export const REGEL_ACT = stationAct({
   k: 'regel', walk: 'שער ניקנור · עולי הרגל',
   stand: { x: RG.gate.x - 3, z: RG.gate.z }, quiet: { x0: -12, x1: 8, z0: -10, z1: 10 },
@@ -195,6 +196,16 @@ export const REGEL_ACT = stationAct({
     chibah(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, '"ראו חיבתכם לפני המקום": הלחם חם כביום שסודר'); },
   },
   snapAt: ['familyOut'],
+  teach(A, D, S) {
+    const c = { x: A.W / 2, y: A.H * 0.62 };
+    if (D.phase === 'choose') {
+      const Z = ZONES(A), mid = (z) => ({ x: z.x + z.w / 2, y: z.y + z.h * 0.6 }), has = (w) => D.put.includes(w), j = D.put.findIndex((w) => !w || w === 'home');
+      if (j >= 0 && !has('olah')) return [beastPos(A, D, j), mid(Z.altar)]; if (j >= 0 && !has('chagiga')) return [beastPos(A, D, j), mid(Z.table)];
+      return S.send ? [{ x: S.send.x - 30, y: S.send.y + 50 }, { x: S.send.x, y: S.send.y }] : null;
+    }
+    if (D.phase === 'kohen') { if (!D.view().tables) return [{ x: c.x, y: c.y + 50 }, c]; return [[{ x: c.x + 60, y: c.y }, { x: c.x - 60, y: c.y }], [{ x: c.x - 60, y: c.y }, { x: c.x + 60, y: c.y }], [{ x: c.x, y: c.y + 60 }, { x: c.x, y: c.y - 40 }], [{ x: c.x, y: c.y - 40 }, { x: c.x, y: c.y + 60 }]][D.kohen.length] || null; }
+    return D.phase === 'lift' ? [{ x: A.W * 0.3, y: A.H * 0.75 }, { x: A.W * 0.3, y: A.H * 0.4 }] : null;
+  },
   hint(D) { if (D.phase === 'choose') return `גררו בהמות: 🔥 למזבח או 🍽 לשולחן המשפחה.${D.lv >= 3 ? ' הקשה על בהמה בשולחן: מאיזה צרור' : ''} ואז "שלחו"`; if (D.phase === 'kohen') return D.view().tables ? 'שני אגודלים יחד, תחת ידי האב: מוליך ⟵, מביא ⟶, מעלה ⇡, מוריד ⇣' : 'הקישו: הזריקה'; if (D.phase === 'lift') return 'שני האגודלים יחד, למעלה'; return ''; },
   draw(A, D, S) {
     if (D.phase === 'lift' || D.done) { A.rr(A.W / 2 - 160, A.H / 2 - 40, 320, 90, 16, '#C9A23A', '#FFE27A', 4); for (let i = 0; i < 6; i++) A.disc(A.W / 2 - 120 + i * 48, A.H / 2 - 50 - 8 * Math.sin(A.t * 3 + i), 8, 'rgba(250,250,250,.5)'); return; }
@@ -224,19 +235,20 @@ export const REGEL_ACT = stationAct({
       if (willEmpty) A.disc(x, py, 20, 'rgba(255,230,140,.3)');
       A.disc(x, py, 11, full ? '#C8904A' : 'rgba(250,250,250,.95)', '#8A6A3A', 2); if (full) A.disc(x - 2, py - 3, 5, '#8A4A2A');
     }
-    if (torn) A.disc(D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, 50, 'rgba(255,90,60,.25)');
-    purse(A, D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, 230, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, A.W / 2 + 46, 230, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });
-    A.text(F.he, A.W / 2, 150, { px: 16 });
+    const ux = PH9(A) ? (D.lv >= 3 ? 52 : 76) : D.lv >= 3 ? A.W / 2 - 46 : A.W / 2, uy = PH9(A) ? 296 : 230;
+    if (torn) A.disc(ux, uy, 50, 'rgba(255,90,60,.25)');
+    purse(A, ux, uy, v.chulin, F.purse, { icon: '👝' }); if (D.lv >= 3) purse(A, ux + 92, uy, v.maaser, F.maaser, { icon: '🟢', fill: '#2E6A3A' });
+    A.text(F.he, A.W / 2, PH9(A) ? 98 : 150, { px: 16 });
     F.beasts.forEach((b, j) => { const p = beastPos(A, D, j); const f = A.has('beast'); const drag = f && f.data.j === j && !f.data.tap; const q = drag ? f : p; A.text(b === 'par' ? '🐂' : '🐑', q.x, q.y, { px: OR ? (b === 'par' ? 74 : 50) : b === 'par' ? 40 : 30 }); if (D.lv >= 3 && (D.put[j] === 'chagiga' || D.put[j] === 'simcha')) A.disc(q.x + 18, q.y + 16, 7, D.pay[j] === 'maaser' ? '#3AA05A' : '#8A5A24'); });
-    if (D.phase === 'choose') S.send = bigBtn(A, A.right().x, A.right().y - 20, '🚪', 'שלחו');
+    if (D.phase === 'choose') S.send = bigBtn(A, A.right().x, A.right().y + (PH9(A) ? 12 : -20), '🚪', 'שלחו');
     if (D.phase === 'kohen' && v.tables && !S.men9) { const n = D.kohen.length; A.text('🤲', A.W / 2 + [0, -40, 0, 0, 0][n] , A.H / 2 - [0, 0, 0, 40, 0][n], { px: 60 }); A.text('✋✋', A.W / 2, A.H / 2 + 50, { px: 30 }); }
     if (D.phase === 'kohen' && !v.tables) bazich(A, A.W / 2, A.H / 2, 26, { blood: true });
   },
 });
 
 /* ───────── ט לוח הרגל של המשפחה ───────── */
-const stone = (A, D, d) => { const n = D.days.length, w = Math.min(150, (A.W - 80) / n - 10); const x0 = A.W / 2 - (n * (w + 10)) / 2; return { x: x0 + d * (w + 10), y: A.H * 0.3, w, h: 180 }; };
-const trayPos = (A, D, id) => { const free = D.tiles.filter((t) => t.day == null), i = free.findIndex((t) => t.id === id), n = free.length; return { x: A.W / 2 - (n - 1) * 60 + i * 120, y: A.H - 90 }; };
+const stone = (A, D, d) => { const n = D.days.length, w = Math.min(150, (A.W - 80) / n - 10); const x0 = A.W / 2 - (n * (w + 10)) / 2; return { x: x0 + d * (w + 10), y: PH9(A) ? 104 : A.H * 0.3, w, h: PH9(A) ? 160 : 180 }; };
+const trayPos = (A, D, id) => { const free = D.tiles.filter((t) => t.day == null), i = free.findIndex((t) => t.id === id), n = free.length; return { x: A.W / 2 - (n - 1) * (PH9(A) ? 74 : 60) + i * (PH9(A) ? 148 : 120), y: A.H - (PH9(A) ? 46 : 90) }; };
 const DAY_HE = { yt: 'יום טוב', ch: 'חול המועד', shabbat: 'שבת' };
 const TILE_IC = { reiyah: '🔥', chagiga: '🍖', simcha: '🍖', todah: '🍞', kinim: '🕊' };
 export const REGLUACH_ACT = stationAct({
@@ -261,6 +273,9 @@ export const REGLUACH_ACT = stationAct({
     feast(e, A) { A.snd('fanfare'); },
   },
   snapAt: ['set'],
+  teach(A, D) {
+    const t = D.tiles.find((q) => q.day == null); if (!t) return null; let d = D.days.findIndex((_k, i) => D.preview(t.id, i) === 'open'); if (d < 0) d = D.days.findIndex((k) => k !== 'shabbat'); const r = stone(A, D, d); return [trayPos(A, D, t.id), { x: r.x + r.w / 2, y: r.y + r.h * 0.45 }];
+  },
   hint(D) { return 'גררו כל אריח אל יום. שלמים מאכילים יומיים ולילה, תודה יום ולילה. שבת אינה מקבלת'; },
   draw(A, D) {
     const cov = D.covered(), f = A.has('tile');

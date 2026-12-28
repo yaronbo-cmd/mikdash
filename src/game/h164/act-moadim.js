@@ -82,7 +82,7 @@ const DIRS = { out: 'מוליך', in: 'מביא', up: 'מעלה', down: 'מור�
 
 /* ───────── ג שתי הלחם ───────── */
 const OVEN_X = (A) => 110;
-const boardPx = (A) => Math.min((A.W - 260) / 9, (A.H - 260) / 6);   // (px per tefach; the board itself is the measure)
+const boardPx = (A) => Math.min((A.W - 260) / 9, (A.H - (A.H < 480 ? 165 : 260)) / 6);   // (px per tefach; the board itself is the measure)
 const cornerAt = (A, D, i) => { const u = boardPx(A), cx = A.W / 2, cy = A.H / 2 + 20, hw = (D.len * u) / 2, hh = (D.wid * u) / 2; return { x: cx + (i % 2 ? hw : -hw), y: cy + (i < 2 ? -hh : hh), sx: i % 2 ? 1 : -1, sy: i < 2 ? -1 : 1 }; };
 function doughSheet(A, cx, cy, len, wid, u, horns, o = {}) {
   const w = len * u, h = wid * u;
@@ -155,26 +155,33 @@ export const SHTEI_ACT = stationAct({
   frame(dt, A, D, S) { if (GOVA1) frame9(dt, A, D, S); if (D.phase === 'rise') { D.rise(S.dist, dt); if (D.h > SH.FIZZ - 0.03 && Math.floor(A.t * 8) % 2) A.buzz(5); } },
   on: {
     fizz(e, A) { A.snd('crack'); A.buzz([10, 30, 10, 30, 10]); },
-    fall(e, A) { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, 164, 'הבצק קרס. לשים שוב, ולקרוא אותו מוקדם יותר', '#FFC0A0'); },
-    young(e, A) { A.pop(A.W / 2, 164, 'הבצק עוד דחוס: הוא ייאפה שטוח', '#FFE9C0'); },
-    board(e, A) { A.pop(A.W / 2, 164, 'על הלוח: מעצבים ביד, בלי דפוס'); },
-    over(e, A) { A.buzz(20); A.pop(A.W / 2, 164, 'הבצק גולש מעבר לשפת הלוח', '#FFC0A0'); },
-    short(e, A) { A.pop(A.W / 2, 164, 'הלוח עוד נראה חשוף בשוליים', '#FFE9C0'); },
-    hornBad(e, A) { A.buzz(15); A.pop(A.W / 2, 164, e.len < SH.HORN ? 'הקרן קצרה: משכו עוד' : 'הקרן נקרעה: עדינות', '#FFE9C0'); },
-    toOven(e, A) { A.pop(A.W / 2, 164, 'ארבע קרנות. לתנור'); },
+    fall(e, A) { A.snd('thud'); A.buzz(40); A.pop(A.W / 2, A.H - 84, 'הבצק קרס. לשים שוב, ולקרוא אותו מוקדם יותר', '#FFC0A0'); },
+    young(e, A) { A.pop(A.W / 2, A.H - 84, 'הבצק עוד דחוס: הוא ייאפה שטוח', '#FFE9C0'); },
+    board(e, A) { A.pop(A.W / 2, A.H - 84, 'על הלוח: מעצבים ביד, בלי דפוס'); },
+    over(e, A) { A.buzz(20); A.pop(A.W / 2, A.H - 84, 'הבצק גולש מעבר לשפת הלוח', '#FFC0A0'); },
+    short(e, A) { A.pop(A.W / 2, A.H - 84, 'הלוח עוד נראה חשוף בשוליים', '#FFE9C0'); },
+    hornBad(e, A) { A.buzz(15); A.pop(A.W / 2, A.H - 84, e.len < SH.HORN ? 'הקרן קצרה: משכו עוד' : 'הקרן נקרעה: עדינות', '#FFE9C0'); },
+    toOven(e, A) { A.pop(A.W / 2, A.H - 84, 'ארבע קרנות. לתנור'); },
     baked(e, A, D, S, X) { spark(X, { x: SHT.tanur.x, z: SHT.tanur.z }); },
-    second(e, A) { A.pop(A.W / 2, 164, 'ועכשיו השנייה, לבדה: שתצא כמו הראשונה'); },
-    twins(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); A.pop(A.W / 2, 164, 'שתיים שוות'); },
-    unlike(e, A) { A.pop(A.W / 2, 164, 'הביטו: הן אינן שוות לגמרי', '#FFE9C0'); },
-    lambs(e, A) { A.pop(A.W / 2, 164, 'על גבי שני כבשים חיים'); },
-    slide(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'הלחם החליק על גב הכבש: היד תחת מרכז הכובד', '#FFC0A0'); },
-    order(e, A) { A.pop(A.W / 2, 164, `עכשיו: ${DIRS[e.want]}`, '#FFE9C0'); },
+    second(e, A) { A.pop(A.W / 2, A.H - 84, 'ועכשיו השנייה, לבדה: שתצא כמו הראשונה'); },
+    twins(e, A) { A.snd('fanfare'); A.buzz([30, 30, 60]); A.pop(A.W / 2, A.H - 84, 'שתיים שוות'); },
+    unlike(e, A) { A.pop(A.W / 2, A.H - 84, 'הביטו: הן אינן שוות לגמרי', '#FFE9C0'); },
+    lambs(e, A) { A.pop(A.W / 2, A.H - 84, 'על גבי שני כבשים חיים'); },
+    slide(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הלחם החליק על גב הכבש: היד תחת מרכז הכובד', '#FFC0A0'); },
+    order(e, A) { A.pop(A.W / 2, A.H - 84, `עכשיו: ${DIRS[e.want]}`, '#FFE9C0'); },
     look(e, A) { A.snd('pop'); A.pop(A.W * 0.72, 220, '🐑 הכבש מביט לאחור', '#FFF6E0'); },
     waved(e, A) { A.buzz(12); },
   },
   snapAt: ['baked', 'twins', 'unlike'],
+  teach(A, D, S) {
+    const to = (b) => (b ? [{ x: b.x - 30, y: b.y + 50 }, { x: b.x, y: b.y }] : null), cx = A.W / 2, cy = A.H / 2 + 20, u = boardPx(A);
+    if (D.phase === 'rise') return D.h >= SH.RIPE ? to(S.take) : S.dist > 0.25 ? [{ x: A.W * 0.45, y: A.H * 0.7 }, { x: A.W * 0.24, y: A.H * 0.7 }] : null;
+    if (D.phase === 'shape') return D.len < SH.BL - SH.TOL ? [{ x: cx - (D.len * u) / 2, y: cy }, { x: cx - (D.len * u) / 2 - 80, y: cy }] : D.wid < SH.BW - SH.TOL ? [{ x: cx + 40, y: cy + (D.wid * u) / 2 }, { x: cx + 40, y: cy + (D.wid * u) / 2 + 60 }] : to(S.lay);
+    if (D.phase === 'horns') { const i = [0, 1, 2, 3].find((k) => D.horns[k] == null); if (i == null) return null; const c = cornerAt(A, D, i), k = (boardPx(A) / 4) * 0.7 * SH.HORN / Math.SQRT2; return [c, { x: c.x + c.sx * k, y: c.y + c.sy * k }]; }
+    return D.phase === 'bake' ? to(S.bake) : null;
+  },
   hint(D) { return { rise: 'שמאל: קרבו את העריבה לפי התנור או הרחיקו. תפח? ימין: ללוח', shape: 'שמאל: אורך, ימין: רוחב. כמו הלוח, ואז "הנחתי"', horns: 'משכו כל פינה החוצה: ארבע קרנות', bake: 'ימין: לתנור', tnufa: 'אגודל תחת מרכז כובדו של כל לחם. החליקו: מוליך, מביא, מעלה, מוריד' }[D.phase] || ''; },
-  law: (D) => (D.phase === 'tnufa' ? 'מניח שתי הלחם על גבי שני כבשים... מוליך ומביא, מעלה ומוריד (מנחות ה, ו)' : 'ארכן שבעה ורחבן ארבעה, וקרנותיהן ארבע אצבעות (מנחות יא, ד)'),
+  lawFor: 8, law: (D) => (D.phase === 'tnufa' ? 'מניח שתי הלחם על גבי שני כבשים... מוליך ומביא, מעלה ומוריד (מנחות ה, ו)' : 'ארכן שבעה ורחבן ארבעה, וקרנותיהן ארבע אצבעות (מנחות יא, ד)'),
   draw(A, D, S) {
     const u = boardPx(A);
     if (D.phase === 'rise' && S.tr9) { if (D.li === 1 && D.loaves[0]) loaf(A, A.W - 125, 195, 130, 38); S.take = bigBtn(A, A.right().x, A.right().y, '🍞', 'ללוח'); return; }   // ── bamai-2 ──

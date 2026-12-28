@@ -199,6 +199,16 @@ export const OMER_ACT = stationAct({
     issaron(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'עשרון אחד, צח כשלג'); },
   },
   snapAt: ['ktzor', 'gold', 'issaron'],
+  teach(A, D, S) {
+    const m = { x: A.W / 2, y: A.H / 2 }, to = (b) => (b ? [{ x: b.x - 30, y: b.y + 50 }, { x: b.x, y: b.y }] : null);
+    if (D.phase === 'call') return D.busy > 0 ? null : to(S.ask);
+    if (D.phase === 'reap') return [{ x: m.x + 60, y: 130 }, { x: m.x + 60, y: 270 }];
+    if (D.phase === 'roast') return D.color >= 0.6 ? to(S.off) : [{ x: m.x, y: m.y + 20 }, { x: m.x, y: m.y - 24 }];
+    if (D.phase === 'grind') return [{ x: m.x - 80, y: m.y + 40 }, { x: m.x + 80, y: m.y + 40 }];
+    if (D.phase === 'sieve') { const s = D.state(), y = A.H * 0.6; return s === 'lumps' ? [{ x: m.x + 120, y: y + 40 }, { x: m.x + 120, y }] : [{ x: m.x - 70, y: y + (s === 'edge' ? 30 : 0) }, { x: m.x + 70, y: y - (s === 'edge' ? 30 : 0) }]; }
+    if (D.phase === 'tnufa') { const y = m.y + 20; return [[{ x: m.x + 60, y }, { x: m.x - 60, y }], [{ x: m.x - 60, y }, { x: m.x + 60, y }], [{ x: m.x, y: y + 60 }, { x: m.x, y: y - 40 }], [{ x: m.x, y: y - 40 }, { x: m.x, y: y + 60 }]][D.wave.length] || null; }
+    return null;
+  },
   hint(D) { return { call: `שאלו: "${D.callText()}" — וחכו ל"הן!"`, reap: 'החליקו למטה: הנפת מגל', roast: 'החזיקו: מסובבים את האבוב על האש. זהוב? הורידו', grind: 'סובבו את הרחיים באצבע', sieve: 'מה הקמח עושה? גושים — הקשה בשוליים · נתקע בצד — סיבוב · זורם — ניעור', tnufa: 'מוליך ⟵, מביא ⟶, מעלה ⇡, מוריד ⇣' }[D.phase] || ''; },
   draw(A, D, S) {
     if (!(S.f3 && (D.phase === 'call' || D.phase === 'reap'))) A.rr(0, 0, A.W, A.H, 0, 'rgba(8,10,24,.6)');
@@ -273,8 +283,13 @@ export const SEFALIM_ACT = stationAct({
     shitin(e, A, D, S, X) { try { X.sparks(SF.cups.x, SF.cups.y, SF.cups.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['gate'],
+  teach(A, D) {
+    const L = A.W * 0.22, y = A.H * 0.72; if (D.phase === 'walk') return [{ x: L, y }, { x: L, y: y - 110 }];
+    if (D.phase === 'pour') { const c = D.cups.find((q) => q.src > 0 && q.eff < 0.02); if (!c) return null; const x = c.k === 'mayim' ? L : A.W * 0.78; return [{ x, y }, { x, y: y - 80 }]; }
+    return null;
+  },
   hint(D) { return D.phase === 'walk' ? 'שמאל למעלה: הולכים. ימין לצדדים: מאזנים את הצלוחית' : D.lv === 1 ? 'שמאל: מוזגים מים לספל. שלא יעלה על גדותיו' : `שמאל — מים, ימין — יין. שיתרוקנו בבת אחת${D.lv === 3 ? '. אגודלים גבוהים במסך = ידיים גבוהות' : ''}`; },
-  law: 'אחד מעובה ואחד דק, כדי שיהו שניהם כלין בבת אחת (סוכה ד, ט)',
+  law: 'אחד מעובה ואחד דק, כדי שיהו שניהם כלין בבת אחת (סוכה ד, ט)', lawFor: 8,
   draw(A, D, S) {
     if (D.phase === 'walk') { if (TNUOT && S.k) { if (Math.abs(S.tilt) > 0.3) { const p = A.scr(S.fl.position.x, S.fl.position.y, S.fl.position.z); for (let i = 0; i < 4; i++) A.disc(p.x - Math.sign(S.tilt) * (10 + 3 * i), p.y + ((A.t * 120 + i * 17) % 60), 3, '#A0D0FF'); } return; } A.text('🏺', A.W / 2, A.H / 2, { px: 70 }); A.seg({ x: A.W / 2 - 50, y: A.H / 2 - 50 }, { x: A.W / 2 + 50 * Math.cos(S.tilt), y: A.H / 2 - 50 + 50 * Math.sin(S.tilt) }, 'rgba(160,210,255,.8)', 4); if (Math.abs(S.tilt) > 0.3) for (let i = 0; i < 3; i++) A.disc(A.W / 2 + Math.sign(S.tilt) * 50, A.H / 2 - 30 + ((A.t * 120 + i * 20) % 60), 3, '#A0D0FF'); return; }
     if (S.men9) { if (D.murmur) A.text('הגבה ידך!', A.W / 2, A.H - 60, { px: 24 }); return; }   /* ── bamai-3 ── (the bowls, the flasks and the streams are real, in his hands) */
@@ -348,6 +363,14 @@ export const PACH_ACT = stationAct({
     course(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, `נדבך ${e.n} של המזבח החדש`); try { X.sparks(PC.altar.x, FL + 4, PC.altar.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['found', 'lightOut'],
+  teach(A, D, S) {
+    if (D.phase === 'search') { if (S.take && S.sel != null) { const j = D.jugs[S.sel]; if (j.dust === 'whole' && j.wax === 'whole' && j.seal === 'kg') return [{ x: S.take.x - 30, y: S.take.y + 50 }, { x: S.take.x, y: S.take.y }]; }
+      const i = S.sel != null && D.jugs[S.sel].up && !D.jugs[S.sel].lens ? S.sel : D.jugs.findIndex((j) => !j.up); if (i < 0) return null; const p = S.jp ? S.jp(i) : jugAt(A, D, i); return [{ x: p.x - 20, y: p.y + 56 }, { x: p.x, y: p.y + 8 }]; }
+    if (D.phase === 'menorah') { for (let i = 0; i < 7; i++) if (!D.lit.includes(i)) { const p = lampAt(A, i); return [{ x: p.x - 16, y: p.y + 50 }, { x: p.x, y: p.y + 6 }]; } return null; }
+    if (D.phase === 'carry') return [{ x: A.W * 0.62 + 30, y: A.H - 128 }, { x: 70, y: A.H / 2 }];
+    if (D.phase === 'stones') { const i = D.stones.findIndex((s) => !s.used && s.flaw == null); if (i < 0) return null; const p = stoneAt(A, D, i); return [p, { x: A.W / 2, y: 170 }]; }
+    return null;
+  },
   hint(D) { return { search: 'הביטו באבק. הקישו על כד: מרימים, ושוב: העדשה על החותם. ואז "זה הפך"', menorah: D.again ? 'הפך עדיין כבד: החזיקו אצבע על כל נר, השמן נמזג והנר נדלק' : 'החזיקו אצבע על כל אחד משבעת נרות המנורה: השמן נמזג, והנר נדלק', carry: 'גררו את אבני המזבח שחולל אל הלשכה (שמאלה)', stones: 'העבירו אצבע על אבן: פגם רוטט. גררו אבן שלמה למעלה, אל הנדבך' }[D.phase] || ''; },
   draw(A, D, S) {
     if (D.phase === 'search' && S.men9) {   /* ── bamai-3 ── (the shelf and the jars are real; under the lens, the wax of the one in his hand) */

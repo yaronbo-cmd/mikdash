@@ -63,7 +63,7 @@ export function musafRcMen(A, S) {
 }
 
 /* ── the water and the wine: he stands on the altar behind two real silver bowls, a flask in each hand; the streams fall into the bowls ── */
-export const SEFCAM = (C) => ({ eye: [C.x + 1.5, C.y + 4.5, C.z + 6.4], aim: [C.x + 0.1, C.y + 1.55, C.z - 1.1] });
+export const SEFCAM = (C) => ({ eye: [C.x + 1.5, C.y + 4.5, C.z + 6.4], aim: [C.x + 0.1, C.y + 2.05, C.z - 1.1] });
 export function sefalimMan(A, S, SF) {
   const T = A.T, k = S.k, old = k.userData.dmutReach, C = SF.cups, two = S.two, H = hands(T, k), v = new T.Vector3(), M = [], z = C.z - 0.35;
   const water = new T.MeshStandardMaterial({ color: '#9CCBEF', roughness: 0.08, transparent: true, opacity: 0.82 }), wine = new T.MeshStandardMaterial({ color: '#5E1230', roughness: 0.15 });

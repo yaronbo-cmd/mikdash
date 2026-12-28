@@ -3,6 +3,7 @@
 import { GOVA1 } from './game/dmuyot/gova.js'; import { leviId, DU } from './game/olam/leviim/duchan.js';   // ── leviim ──
 import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
+import { flock } from './game/olam/yona-karov.js';
 import { rng } from './util.js';
 import { MENOROT } from './temple.js';
 import { createAnimals, Blobs } from './animals.js';
@@ -167,7 +168,8 @@ export function buildLife(scene, tex) {
     for (let k = 0; k < 5; k++) { const a7 = (k - 2) * 0.17, b7 = (k - 1) * 0.17 - 0.03, o7 = [0, 0.05, -0.75], e = (q7, R7) => [Math.sin(q7) * R7, 0.05 - Math.abs(q7) * 0.05, -0.75 - Math.cos(q7) * R7]; tri(o7, e(a7 - 0.09, 0.85), e(b7 - 0.09, 0.85), dB, dT, dT); }
     dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); dg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(C), 3)); dg.computeVertexNormals();
   }
-  const doves = new THREE.InstancedMesh(dg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), 16);
+  const yashan = /[?&]yonim=yashan\b/.test(globalThis.location ? location.search : ''), birds = yashan ? null : flock(16);   // ── maavar ── ירון 28.12 ("כן. תחליף"): the feathered doves (olam/yona-karov.js) here too
+  const doves = birds ? birds.mesh : new THREE.InstancedMesh(dg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), 16);
   const D = [...Array(16)].map(() => ({ cx: -110 + (r() - 0.5) * 120, cz: (r() - 0.5) * 140, R: 90 + r() * 170, y: 122 + r() * 50, w: (0.07 + r() * 0.07) * (r() < 0.5 ? -1 : 1), a: r() * 6.28, f: r() * 6.28 }));
   doves.frustumCulled = false; scene.add(doves); let dvEye = null; if (OR) doves.onBeforeRender = (R7, S7, c7) => { if (c7.isPerspectiveCamera) dvEye = new THREE.Vector3().setFromMatrixPosition(c7.matrixWorld); };
 
@@ -290,9 +292,10 @@ export function buildLife(scene, tex) {
       s3.set(1.4, 0.35 + Math.abs(Math.sin(T * 9 + d.f)) * 1.3, 1.4);
       p.set(x, d.y + Math.sin(T * 0.7 + d.f) * 3, z);
       if (OR && dvEye) { const n7 = Math.hypot(p.x - dvEye.x, p.y - dvEye.y, p.z - dvEye.z); s3.multiplyScalar(n7 < 45 ? 0 : n7 < 75 ? (n7 - 45) / 30 : 1); }
+      if (birds) { const s = d.w > 0 ? 1 : -1, k = s3.x / 1.4, gl = Math.max(0, Math.min(1, (Math.sin(T * 0.5 + d.f * 3) - 0.35) * 3)); d.ph = (d.ph ?? d.f) + dt * 30 * (1 - 0.75 * gl); birds.set(i, k > 0.01 ? { p, yaw: Math.atan2(-Math.sin(d.a) * s, Math.cos(d.a) * s), pitch: 0.06, roll: s * 0.16, ph: d.ph, beat: 1 - 0.95 * gl, grey: i % 3 === 1, tail: 0.25, size: 2.4 * k } : null); return; }
       M.compose(p, q, s3); doves.setMatrixAt(i, M);
     });
-    doves.instanceMatrix.needsUpdate = true;
+    if (birds) birds.done(); else doves.instanceMatrix.needsUpdate = true;
     for (const e of particles) if (e.points.visible && (e.points.parent === scene || nightG.visible)) e.update(dt, T);
     if (festG.visible) { festFl.update(dt, T); if (glow.points.visible) glow.update(dt, T); }   // ── world12 ──
     fireLight.intensity = S.fire ? fireLight.userData.base * LV.fire * (0.85 + 0.15 * Math.sin(T * 13) * Math.sin(T * 7.3)) : 0;

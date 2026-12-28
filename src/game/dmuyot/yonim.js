@@ -8,6 +8,7 @@
  * startYonim(scene) once; ?yonim=0: none. The loop is its own (requestAnimationFrame), it stops when the flock leaves the scene. */
 import * as THREE from 'three';
 import { BOOK } from '../world/grid.js';
+import { flock } from '../olam/yona-karov.js';   // ── maavar ── ירון 28.12 ("כן. תחליף"): the feathered doves of the film fly over the court too; ?yonim=yashan = the old ones
 
 export function yonimOn() { try { return new URLSearchParams(location.search).get('yonim') !== '0'; } catch (e) { return true; } }
 
@@ -63,11 +64,13 @@ let STARTED = null;
 export function startYonim(scene, o = {}) {
   if (!yonimOn() || !scene || STARTED) return STARTED;
   const Y = BOOK.yonim, N = o.n || 22, S = o.size || 1.1;   // a dove ≈ ½ amah long, its span ≈ 1¼ amot
-  const geo = doveGeo(), mat = flockMaterial();
-  const mesh = new THREE.InstancedMesh(geo, mat, N); mesh.name = 'yonim'; mesh.frustumCulled = false; mesh.castShadow = false;
+  let yashan = false; try { yashan = new URLSearchParams(location.search).get('yonim') === 'yashan'; } catch (e) { /* */ }
+  const F = yashan ? null : flock(N);
+  const geo = F ? null : doveGeo(), mat = F ? null : flockMaterial();
+  const mesh = F ? F.mesh : new THREE.InstancedMesh(geo, mat, N); mesh.name = 'yonim'; mesh.frustumCulled = false; mesh.castShadow = false;
   const iPh = new THREE.InstancedBufferAttribute(new Float32Array(N), 1), iFl = new THREE.InstancedBufferAttribute(new Float32Array(N), 1);
   iPh.setUsage(THREE.DynamicDrawUsage); iFl.setUsage(THREE.DynamicDrawUsage);
-  geo.setAttribute('iPh', iPh); geo.setAttribute('iFl', iFl);
+  if (geo) { geo.setAttribute('iPh', iPh); geo.setAttribute('iFl', iFl); }
   scene.add(mesh);
   const D = [...Array(N)].map((_, i) => ({ o: new THREE.Vector3((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 14), ph: Math.random() * 6.28, f: 4.6 + Math.random() * 1.4, lag: Math.random() * 0.8, sd: Math.random() * 100,
     p: new THREE.Vector3(), prev: new THREE.Vector3(), yaw: 0, roll: 0, pitch: 0, fl: 1, first: true }));
@@ -95,9 +98,11 @@ export function startYonim(scene, o = {}) {
       const want = Math.max(0.06, 1 - glide * 0.94 + (V.y > 0.02 ? 0.2 : 0));
       d.fl += (Math.min(1, want) - d.fl) * Math.min(1, dt * 2.5);
       d.ph += dt * d.f * Math.PI * 2 * (0.4 + 0.6 * d.fl);
+      if (F) { F.set(i, { p: d.p, yaw: d.yaw, pitch: -d.pitch + 0.08, roll: d.roll, ph: d.ph, beat: d.fl, grey: i % 5 === 2, tail: 0.2 + 0.5 * Math.min(1, Math.abs(d.roll) * 2), size: S }); continue; }
       E.set(d.pitch, d.yaw, d.roll); Q.setFromEuler(E); M.compose(d.p, Q, Sc); mesh.setMatrixAt(i, M);
       iPh.array[i] = d.ph; iFl.array[i] = d.fl;
     }
+    if (F) { F.done(); requestAnimationFrame(step); return; }
     mesh.instanceMatrix.needsUpdate = true; iPh.needsUpdate = true; iFl.needsUpdate = true;
     requestAnimationFrame(step);
   }

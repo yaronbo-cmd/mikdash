@@ -16,7 +16,7 @@
 import { wallWindow } from '../olam/tnu-props.js'; import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
-import { AMUDIM } from '../olam/tnu-chazit.js'; import { frontMarble } from '../../look/zricha.js';   // ── knisa ──
+import { AMUDIM } from '../olam/tnu-chazit.js'; import { frontMarble, nivreshet } from '../../look/zricha.js';   // ── knisa ──
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
@@ -104,18 +104,30 @@ function hallFloor(X, Mt, D) {
 }
 /** the front is finished: from the end of stage 13 on, in every stage after it (ירון 28.12: "את ההיכל צריך לשנות לחזית של הורדוס. כמו בסרטון") */
 const fin13 = (X) => AMUDIM && (over(X, 'ulam') || !!SH13.front);
+/** the front's gold mirrors the sky alone: with the walls round the eye in it, half the band went black at dawn (tnu-bavua.js) */
+const sky = (m) => { if (m && !m.userData.sky) { m.userData.sky = true; if (m.envMap) { m.envMap = null; m.needsUpdate = true; } } return m; };
 /** the columns, the band and the crest stand in the last stage's set, whose stones are drawn only when it is done: until then their shapes are
  *  drawn here, with the gold of a stage that stands. While he builds the front again (an act owns a piece of it) they step aside. */
 function early(X, g, D) {
   if (!fin13(X) || over(X, 'kodesh') || SH13.H < FR.roof - 0.1 || Object.keys(SH13.own).length) return;
-  const ST = X.stages._dbg.ST, st = ['ulam', 'gates', 'nikanor'].map((k) => ST[k]).find((s) => s && s.status === 'done' && s.cache.gold), gold = st ? st.cache.gold : mats13(X).y13gold, out = new X.THREE.Group(); out.name = 'h136-chazit';
+  const ST = X.stages._dbg.ST, st = ['ulam', 'gates', 'nikanor'].map((k) => ST[k]).find((s) => s && s.status === 'done' && s.cache.gold), gold = st ? sky(st.cache.gold) : mats13(X).y13gold, out = new X.THREE.Group(); out.name = 'h136-chazit';
   g.traverse((o) => { if (!o.isMesh) return; o.geometry.userData.keep = true; const m = new X.THREE.Mesh(o.geometry, o.material.metalness > 0.2 ? gold : frontMarble('col')); m.castShadow = m.receiveShadow = true; out.add(m); });
   D.add(out);
+}
+/** Queen Helena's golden lamp over the Heichal's opening (Yoma 3:10), hung from the hall's ceiling as soon as the Ulam is finished; its form: המחשה.
+ *  In stage 13's own works it steps aside, like the columns */
+let NIV = null;
+function lamp(X, Mt, D) {
+  if (!fin13(X) || SH13.H < CH.top || (!over(X, 'kodesh') && Object.keys(SH13.own).length)) return;
+  if (!NIV) { NIV = nivreshet(); NIV.name = 'h136-nivreshet'; sky(NIV.material); NIV.geometry.userData.keep = true; }
+  D.add(NIV); const y = NIV.position.y + 8.9, T = X.THREE, g = linkGeo(T), n = Math.floor((CH.top - y) / CH.link), im = new T.InstancedMesh(g, Mt.y13gold, n), m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), one = new T.Vector3(1, 1, 1);
+  for (let k = 0; k < n; k++) { e.set(0, k % 2 ? Math.PI / 2 : 0, 0); q.setFromEuler(e); m.compose(new T.Vector3(NIV.position.x, CH.top - (k + 0.5) * CH.link, NIV.position.z), q, one); im.setMatrixAt(k, m); }
+  im.frustumCulled = false; im.name = 'h136-nivreshet-chain'; D.add(im);
 }
 /** ── knisa ── the four columns and the crown in the wall's own marble once the House is finished; the model's material while it is built */
 function crown(X) {
   if (!AMUDIM) return; const g = SH13.g.parent && (X.scene || X.props.root.parent || SH13.g.parent).getObjectByName('kodesh:chazit'), on = over(X, 'kodesh') && over(X, 'ulam'); if (!g) return;
-  g.traverse((o) => { if (!o.isMesh || o.material.metalness > 0.2) return; if (on && !o.userData.mat0) { o.userData.mat0 = o.material; o.material = frontMarble('col'); } else if (!on && o.userData.mat0) { o.material = o.userData.mat0; delete o.userData.mat0; } });
+  g.traverse((o) => { if (!o.isMesh) return; if (o.material.metalness > 0.2) { sky(o.material); return; } if (on && !o.userData.mat0) { o.userData.mat0 = o.material; o.material = frontMarble('col'); } else if (!on && o.userData.mat0) { o.material = o.userData.mat0; delete o.userData.mat0; } });
   early(X, g, SH13.g);
 }
 function wings(X, Mt, D, H) {
@@ -244,6 +256,7 @@ function sync(X, M) {
   const P = poles(X, Mt, D, M, H);
   const C = chainsAndCrowns(X, Mt, D, M, H);
   roof(X, Mt, D, H);
+  lamp(X, Mt, D);
   const cr = own.crane || built || SH13.front ? null : crane(X, Mt, D);
   if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
   SH13.refs = { L, P, C, crane: cr };

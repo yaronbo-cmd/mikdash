@@ -79,6 +79,7 @@ async function dawn(X) {
     X.track([FN.rail.x, FN.rail.y, C.z], [FN.look[0], FN.look[1], C.z * 0.4], 6, 0.4);
     if (C.touched && !C.drag && Math.abs(C.z) < 4) C.still += dt; else C.still = 0;
     if (C.t % 4 < dt) V.wind();
+    if (C.t > 2 && C.t % 0.5 < dt) try { X.sparks(-83.4, 53, (Math.floor(C.t * 2) % 5 - 2) * 0.9, 5); } catch (e) { /* */ }   // (the sun reaches the queen's lamp and sparks fly from it: Yoma 37b)
     return C.t > 15 || C.still > 1.5 || globalThis.__H136_AUTO_FINALE;
   });
   removeEventListener('pointerdown', dn, true); removeEventListener('pointermove', mv, true); removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true);

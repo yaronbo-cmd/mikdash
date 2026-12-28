@@ -270,8 +270,8 @@ export function buildTemple(B, P) {
   box('cedar', -91.55, 22, -10.25, -91.2, 46.8, -9.75, -999); box('cedar', -91.55, 22, 9.75, -91.2, 46.8, 10.25, -999);
   box('cedar', -91.55, 46.45, -10.25, -91.2, 46.9, 10.25, -999);
   // Queen Helena's golden candelabrum over the opening (Yoma 3:10)
-  B.cyl('gold', -86.5, 53.6, 0, 1.7, 1.0, 0.55, 18, -999);
-  box('gold', -86.56, 54.2, -0.06, -86.44, 95, 0.06, -999);
+  // (28.12, ירון: she hangs from the end of stage 13 on, in the shape of the sunrise film: h136/world.js)
+  if (!(BEIT && AMUDIM)) { B.cyl('gold', -86.5, 53.6, 0, 1.7, 1.0, 0.55, 18, -999); box('gold', -86.56, 54.2, -0.06, -86.44, 95, 0.06, -999); }
   S(BEIT ? 'kodesh:kli' : 'ulam');
   buildUlamItems(B, box);
   S('ulam');

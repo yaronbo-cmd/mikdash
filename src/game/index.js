@@ -312,8 +312,8 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h138 ── stage 15 "קודש הקדשים" (build 138): its own page (window.__H138_FULL, or ?stage=15 / #stage=15: a fresh game with stages
   // 01–14 done, the crews'), each work's own page (#teivah1 … #parochot3), the finale's (#neshima, #hatzafa); __H138_KEEP keeps the save.
   const H138_ONLY = KINDS15.includes(H9_ONLY);
-  // (the finale's pages: #neshima — the last breath and the wave; #hatzafa — the wave alone, three stars: a stage-15 page that opens on it)
-  try { const f = /[?&#](neshima|hatzafa)\b/.exec(H135_QS); if (f && !globalThis.__H138_FIN) globalThis.__H138_FIN = f[1]; } catch (e) { /* */ }
+  // (the finale's pages: #neshima — the last breath and the wave; #hatzafa — the wave alone, three stars: a stage-15 page that opens on it; #orot — the film after it, olam/maavar-orot.js)
+  try { const f = /[?&#](neshima|hatzafa|orot)\b/.exec(H135_QS); if (f && !globalThis.__H138_FIN) globalThis.__H138_FIN = f[1]; } catch (e) { /* */ }
   const H138_FULL = (() => { try { return !!globalThis.__H138_FULL || !!globalThis.__H138_FIN || /[?&#]stage=15\b/.test(H135_QS); } catch (e) { return false; } })();
   const H138_KEEP = (() => { try { return !!globalThis.__H138_KEEP; } catch (e) { return false; } })();
   const H138_ON = H138_FULL || H138_ONLY || H138_KEEP;

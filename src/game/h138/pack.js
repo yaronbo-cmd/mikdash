@@ -14,6 +14,8 @@ import { runFinale } from './finale.js';
 
 const B = BOOK.s15;
 const near = (X, on) => { try { if (X.view && X.view.closeCam) X.view.closeCam(!!on, 'h138-film'); } catch (e) { /* */ } };
+/** the film "twenty-four lights" (olam/maavar-orot.js), its camera freed after it */
+async function orot(X) { near(X, true); try { const { maavarOrot } = await import('../olam/maavar-orot.js'); await maavarOrot(X); } catch (e) { console.warn('[h138] orot', e && e.message); } near(X, false); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const beat = (X, ms) => (X && X.wait ? X.wait(ms / 1000) : sleep(ms));
 function tapOr(X, ms) {
@@ -91,7 +93,7 @@ export function makePack15(env = {}) {
       try { globalThis.__H138_X = X; } catch (e) { /* (the probes) */ }
       const st = M.st;
       // the finale's own pages (#neshima: the last breath and the wave; #hatzafa: the wave alone, three stars)
-      const only = globalThis.__H138_FIN; if (only && !m && !SH15.finRan) { SH15.finRan = 1; st.intro = 1; return fin(X, M, only).catch((e) => console.warn('[h138] finale', e && e.message)); }
+      const only = globalThis.__H138_FIN; if (only && !m && !SH15.finRan) { SH15.finRan = 1; st.intro = 1; if (only === 'orot') return orot(X); return fin(X, M, only).catch((e) => console.warn('[h138] finale', e && e.message)); }
       if (m || st.intro) return null;
       return (async () => {
         st.intro = 1; X.save(); near(X, true);
@@ -110,6 +112,7 @@ export function makePack15(env = {}) {
       const low = await resultCard(M);
       if (!M.st.finale) {
         try { await fin(X, M); } catch (e) { console.warn('[h138] finale', e && e.message); }
+        await orot(X);   // ── maavar ── (the film from the finished House to the first night's watch; ?maavar=0 = without)
         M.st.finale = 1; X.save(); P.film = []; P.endTitle = '';   // (review 29.11: no title after the flood)
       }
       if (low) { P.again = low; try { X.line(`שוב, לשיפור: ${TITLES[low]}. הולכים אל העבודה`, 4000); } catch (e) { /* */ } }

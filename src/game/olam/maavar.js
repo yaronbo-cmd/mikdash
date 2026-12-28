@@ -1,6 +1,6 @@
 /* ── maavar (28.12.2026) ── olam/maavar.js — A SHORT FILM BETWEEN TWO STAGES (ירון 27.12: "כמה סרטונים כאלה במהלך המשחק… שלא יכביד"; 28.12: "כן
  * תתחיל"). The runner for all of them: drawn live by the game's own engine, once, in the place of the stage's old opening; "דלג" at any moment.
- *   maavar({ name, len, time, room, field, lines: [[from, to, html]], cuts: [s…], build(E) → { tick(t, dt, eye, aim) → fov, dispose() } }) → Promise
+ *   maavar({ name, len, time, score (its own music: (sfx) → { end() }), room, field, lines: [[from, to, html]], cuts: [s…], build(E) → { tick(t, dt, eye, aim) → fov, dispose() } }) → Promise
  * E = { G (all that the film adds; taken out and freed at the end), scene, camera, sun, hemi, sunAt(elevation°, azimuth°, target, half) }.
  * At the end the camera, the lens, the sun, the hour and everything hidden are as they were, and what the film sent to the graphics card is freed.
  * window.__MAAVAR = { st, finish } while one runs. main.js calls __SERET.pre(dt) right before every picture. */
@@ -41,7 +41,7 @@ export function maavar(F) {
     };
     const finish = () => { if (over) return; over = true; st.out = 0.001; };
     $('.mv-s').addEventListener('click', finish);
-    try { D.setTime(F.time || 'dawn'); if (F.field) field(F.field); if (F.room) setRoom(F.room); film = F.build(E); M = E.M = music(F.sfx); } catch (e) { console.warn('[maavar]', e); restore(); el.remove(); res(false); return; }
+    try { D.setTime(F.time || 'dawn'); if (F.field) field(F.field); if (F.room) setRoom(F.room); film = F.build(E); M = E.M = F.score ? F.score(F.sfx) : music(F.sfx); } catch (e) { console.warn('[maavar]', e); restore(); el.remove(); res(false); return; }
     globalThis.__MAAVAR = { st, finish, len: F.len };
     globalThis.__SERET = { pre(dt0) {
       const dt = clamp(dt0 || 0, 0, 0.12), t = st.t += dt; if (st.out) st.out += dt; if (t > F.len - 0.6) finish();

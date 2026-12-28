@@ -15,6 +15,7 @@
  *  · WINTER (level 3): the kohanim's three posts are up (בעלייה): a line reaches one only from its stair post, and the stairs are slow.
  */
 import { POSTS, POST, TUNNEL, LEVELS, levelOf } from './levels.js';
+import { way, along } from './derech.js';
 
 export const W = 200, H = 112, DT = 1 / 30;
 export const CFG = { bearer: 19, man: 30, manR: 11, doze: 0.45, stairK: 1.7, tunnelK: 0.2, fastK: 1.8, circleR: 4.5, linkMax: 120 };
@@ -49,7 +50,15 @@ export function makeShomrim(o = {}) {
   M.nightT = L.watchT * 3;
   const emit = (e) => M.ev.push(e);
   M.drain = () => { const e = M.ev; M.ev = []; return e; };
-  const segLen = (a, b) => { const A = posts[a], B = posts[b]; let l = Math.hypot(A.x - B.x, A.y - B.y); if (M.tunnel && isTunnel(a, b)) l *= CFG.tunnelK; if (A.high || B.high) l *= CFG.stairK; return l; };
+  /** the stretch on foot between two posts: round the walls or through a gate; the tunnel and the winter stairs are straight */
+  const wayOf = (a, b) => {
+    const A = posts[a], B = posts[b];
+    if ((M.tunnel && isTunnel(a, b)) || A.high || B.high) return { pts: [[A.x, A.y], [B.x, B.y]], len: Math.hypot(A.x - B.x, A.y - B.y) };
+    return a < b ? way(A.x, A.y, B.x, B.y) : back(way(B.x, B.y, A.x, A.y));
+  };
+  const back = (w) => ({ pts: w.pts.slice().reverse(), len: w.len });
+  M.wayOf = wayOf;
+  const segLen = (a, b) => { const A = posts[a], B = posts[b]; let l = wayOf(a, b).len; if (M.tunnel && isTunnel(a, b)) l *= CFG.tunnelK; if (A.high || B.high) l *= CFG.stairK; return l; };
   M.segLen = segLen;
   /** a line's stations' distances along it (effective units) */
   const dists = (ln) => { const d = [0]; for (let i = 1; i < ln.posts.length; i++) d.push(d[i - 1] + segLen(ln.posts[i - 1], ln.posts[i])); return d; };
@@ -118,17 +127,17 @@ export function makeShomrim(o = {}) {
     for (let i = 1; i < ps.length; i++) {
       const l = segLen(ps[i - 1], ps[i]);
       if (d <= acc + l || i === ps.length - 1) {
-        const f = l > 0 ? Math.max(0, Math.min(1, (d - acc) / l)) : 0, A = posts[ps[i - 1]], B = posts[ps[i]];
-        return { x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f, seg: i - 1, f, under: M.tunnel && isTunnel(ps[i - 1], ps[i]) && f > 0.06 && f < 0.94 };
+        const f = l > 0 ? Math.max(0, Math.min(1, (d - acc) / l)) : 0, q = along(wayOf(ps[i - 1], ps[i]), f);
+        return { x: q.x, y: q.y, an: q.an, seg: i - 1, f, under: M.tunnel && isTunnel(ps[i - 1], ps[i]) && f > 0.06 && f < 0.94 };
       }
       acc += l;
     }
-    const A = posts[ps[0]]; return { x: A.x, y: A.y, seg: 0, f: 0, under: false };
+    const A = posts[ps[0]]; return { x: A.x, y: A.y, an: 0, seg: 0, f: 0, under: false };
   };
   // ── איש הר הבית ──
   M.send = (id) => {
     const p = posts[id]; if (!p || !p.on || M.phase !== 'play') return false;
-    M.man.target = id; M.man.phase = 'walk'; emit({ k: 'send', id });
+    M.man.target = id; M.man.phase = 'walk'; M.man.way = way(M.man.x, M.man.y, p.x, p.y); M.man.gone = 0; emit({ k: 'send', id });
     return true;
   };
   function wake(p, by) {
@@ -166,9 +175,9 @@ export function makeShomrim(o = {}) {
     if (m.target) {
       const p = posts[m.target];
       if (m.phase === 'walk') {
-        const dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy), v = CFG.man * dt;
-        if (d <= v + CFG.circleR) { m.phase = 'stay'; m.ang = Math.atan2(m.y - p.y, m.x - p.x); }
-        else { m.x += (dx / d) * v; m.y += (dy / d) * v; }
+        m.gone += CFG.man * dt;
+        const q = along(m.way, m.gone / Math.max(1e-6, m.way.len)); m.x = q.x; m.y = q.y; m.an = q.an;
+        if (m.way.len - m.gone <= CFG.circleR) { m.phase = 'stay'; m.ang = Math.atan2(m.y - p.y, m.x - p.x) || 0; }
       }
       if (m.phase === 'stay') { m.ang += (CFG.man * 0.25 / CFG.circleR) * dt; m.x = p.x + Math.cos(m.ang) * CFG.circleR; m.y = p.y + Math.sin(m.ang) * CFG.circleR; }
     }

@@ -25,15 +25,15 @@ function stillHerd(T, id, h, n, G) {
 }
 
 function tabletTex(T) {
-  const c = document.createElement('canvas'); c.width = 192; c.height = 124; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+  const c = document.createElement('canvas'); c.width = 192; c.height = 160; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
   return { t, paint(name, grooves, line) {
-    const g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 192, 124); q.addColorStop(0, '#F3EAD2'); q.addColorStop(1, '#DCCDA8'); g.fillStyle = q; g.fillRect(0, 0, 192, 124); g.strokeStyle = line || '#A8905E'; g.lineWidth = line ? 13 : 5; g.strokeRect(5, 5, 182, 114);
-    g.fillStyle = '#3A2A14'; g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 50; do { g.font = `700 ${px}px "Frank Ruhl Libre", "David Libre", serif`; px -= 2; } while (g.measureText(name).width > 160 && px > 20); g.fillText(name, 96, 50);
-    g.strokeStyle = '#6A4A22'; g.lineWidth = 6; g.lineCap = 'round'; for (let i = 0; i < grooves; i++) { g.beginPath(); g.moveTo(96 + (i - (grooves - 1) / 2) * 20, 86); g.lineTo(96 + (i - (grooves - 1) / 2) * 20, 106); g.stroke(); } t.needsUpdate = true;
+    const g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 192, 160); q.addColorStop(0, '#F3EAD2'); q.addColorStop(1, '#DCCDA8'); g.fillStyle = q; g.fillRect(0, 0, 192, 160); g.strokeStyle = line || '#A8905E'; g.lineWidth = line ? 13 : 5; g.strokeRect(5, 5, 182, 150);
+    g.fillStyle = '#3A2A14'; g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 78; do { g.font = `700 ${px}px "Frank Ruhl Libre", "David Libre", serif`; px -= 2; } while (g.measureText(name).width > 170 && px > 20); g.fillText(name, 96, 64);
+    g.strokeStyle = '#6A4A22'; g.lineWidth = 6; g.lineCap = 'round'; for (let i = 0; i < grooves; i++) { g.beginPath(); g.moveTo(96 + (i - (grooves - 1) / 2) * 20, 116); g.lineTo(96 + (i - (grooves - 1) / 2) * 20, 138); g.stroke(); } t.needsUpdate = true;
   } };
 }
 
-export const PARCAM = (P) => (typeof innerHeight === 'number' && innerHeight < 480 ? { eye: [P.x, FL + 11.9, P.z + 7.9], aim: [P.x, FL + 1.5, P.z - 1.15] } : { eye: [P.x, FL + 9.9, P.z + 6.9], aim: [P.x, FL + 1.5, P.z - 0.62] });
+export const PARCAM = (P) => (typeof innerHeight === 'number' && innerHeight < 480 ? { eye: [P.x, FL + 12.1, P.z + 8.0], aim: [P.x, FL + 1.5, P.z - 0.62] } : { eye: [P.x, FL + 9.9, P.z + 6.9], aim: [P.x, FL + 1.5, P.z - 0.62] });
 
 export function parimTable(A, S, P) {
   const T = A.T, G = new T.Group(), Y = FL + YT; G.position.set(P.x, 0, P.z); A.G.add(G);
@@ -42,7 +42,7 @@ export function parimTable(A, S, P) {
   for (let i = 0; i < 9; i++) { const w = (2 * R0) / 9, x0 = -R0 + i * w, x1 = x0 + w - 0.018, sh = new T.Shape(), z = (x) => Math.sqrt(Math.max(0, R0 * R0 - x * x)), n = 6; sh.moveTo(x0, -z(x0)); for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * (k / n); sh.lineTo(x, -z(x)); } for (let k = n; k >= 0; k--) { const x = x0 + (x1 - x0) * (k / n); sh.lineTo(x, z(x)); } const g = new T.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: false }); g.rotateX(Math.PI / 2); add(g, W[i % 3], Y); }
   add(new T.TorusGeometry(R0, 0.085, 10, 72).rotateX(Math.PI / 2), dark, Y - 0.05); add(new T.TorusGeometry(RT - 0.46, 0.018, 6, 72).rotateX(Math.PI / 2), mat('#D9B25A', 0.4), Y + 0.004, false);
   add(new T.LatheGeometry([[0.95, 0], [0.95, 0.14], [0.5, 0.26], [0.34, 0.5], [0.46, 0.8], [0.3, 1.05], [0.62, 1.3], [1.3, 1.38]].map((p) => new T.Vector2(...p)), 28), dark, FL);
-  const box = new T.BoxGeometry(0.72, 0.09, 0.47), side = mat('#D8C8A0'), tabs = [];
+  const box = new T.BoxGeometry(0.75, 0.09, 0.62), side = mat('#D8C8A0'), tabs = [];
   for (let i = 0; i < N; i++) { const x = tabletTex(T), top = new T.MeshStandardMaterial({ map: x.t, roughness: 0.5, emissive: '#FFC850', emissiveIntensity: 0 }), m = new T.Mesh(box, [side, side, top, side, side, side]); m.position.set(RT * Math.cos(ang(i)), Y + 0.06, RT * Math.sin(ang(i))); m.rotation.x = 0.1; m.castShadow = true; G.add(m); tabs.push({ m, x, top, key: '' }); }
   const flag = new T.Group(); { const p = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.9, 8), dark); p.position.y = 0.45; const c = new T.Mesh(new T.PlaneGeometry(0.42, 0.26, 6, 1), new T.MeshStandardMaterial({ color: '#B0242E', roughness: 0.9, side: T.DoubleSide })); c.position.set(0.21, 0.75, 0); flag.add(p, c); flag.visible = false; G.add(flag); }
   const H9 = { bull: stillHerd(T, 'par', 0.46, 14, G), ram: stillHerd(T, 'keves', 0.4, 2, G), goat: stillHerd(T, 'sair', 0.36, 2, G), lamb: stillHerd(T, 'keves', 0.3, 15, G) }, POS = { bull: [], ram: [], goat: [], lamb: [] };
@@ -62,7 +62,7 @@ export function parimTable(A, S, P) {
     for (const q in H9) { H9[q].tick(); const m = H9[q].m; if (!m) continue; const w = want[q], n = Math.min(w.length, m.instanceMatrix.count); m.count = n; for (let j = 0; j < n; j++) { const c = POS[q][j] || (POS[q][j] = [...w[j], 0]), d = Math.hypot(w[j][0] - c[0], w[j][1] - c[1]), e = Math.min(1, dt * 7); c[0] += (w[j][0] - c[0]) * e; c[1] += (w[j][1] - c[1]) * e; c[2] = w[j][2]; o.position.set(c[0], Y + 0.01 + Math.min(0.35, d * 0.5), c[1]); o.rotation.y = c[2]; o.updateMatrix(); m.setMatrixAt(j, o.matrix); } m.instanceMatrix.needsUpdate = true; }
     flag.visible = D.mine != null; if (flag.visible) { const a = ang(D.mine), r = RT + 0.36; flag.position.set(r * Math.cos(a), Y, r * Math.sin(a)); flag.rotation.y = 0.12 * Math.sin(A.t * 1.3); }
     // he goes round the table with the played tablet, and lays his hand on it
-    const cur = D.phase === 'sow' ? D.cur : D.phase === 'lambs' ? D.lambAt() : -1; if (cur >= 0 && cur < N) hand = cur; const a = hand >= 0 ? ang(hand) : -Math.PI * 0.62, r = R0 + 0.62, x = P.x + r * Math.cos(a), z = P.z + r * Math.sin(a); go(k, x, z, Math.atan2(-Math.cos(a), -Math.sin(a)), dt, 'idle', 5.5); k.position.y = FL; const near = Math.hypot(k.position.x - x, k.position.z - z) < 0.5; H.on = near; H.palm = true;
+    const cur = D.phase === 'sow' ? D.cur : D.phase === 'lambs' ? D.lambAt() : -1; if (cur >= 0 && cur < N) hand = cur; const a = hand >= 0 ? ang(hand) : -Math.PI * 0.62, r = R0 + 0.62, ca = Math.atan2(k.position.z - P.z, k.position.x - P.x), wd = Math.atan2(Math.sin(a - ca), Math.cos(a - ca)), na = Math.abs(wd) > 0.3 ? ca + Math.sign(wd) * 0.3 : a, x = P.x + r * Math.cos(na), z = P.z + r * Math.sin(na); /* (bodkim 20: round the table, never through it) */ go(k, x, z, Math.atan2(-Math.cos(a), -Math.sin(a)), dt, 'idle', 5.5); k.position.y = FL; const near = Math.abs(wd) < 0.3 && Math.hypot(k.position.x - x, k.position.z - z) < 0.5; H.on = near; H.palm = true;
     if (near) { const hx = P.x + (RT + 0.1) * Math.cos(a), hz = P.z + (RT + 0.1) * Math.sin(a), sx = -Math.sin(a), sz = Math.cos(a), dn = hand >= 0 ? 0.13 + 0.05 * Math.abs(Math.sin(A.t * 3)) : 0.1; H.R.set(hx - sx * 0.3, Y + dn, hz - sz * 0.3); H.L.set(hx + sx * 0.3, Y + 0.1, hz + sz * 0.3); }
   };
 }

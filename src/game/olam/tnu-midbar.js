@@ -4,7 +4,7 @@
 import { man } from '../dmuyot/tmuna.js';
 const rnd = (i, k = 0) => { const v = Math.sin(i * 127.1 + k * 311.7 + 2.3) * 43758.5453; return v - Math.floor(v); };
 let KEY = '', PIC = null;
-export const peakY = (A, i) => A.H * (0.4 + [0.05, 0, 0.035, -0.012, 0.045][i % 5]);
+export const peakY = (A, i) => A.H * ((A.H < 480 ? 0.49 : 0.4) + [0.05, 0, 0.035, -0.012, 0.045][i % 5]);
 function booth(g, x, y, s, seed = 0) {   // posts, a floor of planks, a roof of branches
   const W = 44 * s, H = 60 * s, post = (dx, h, w = 3.4) => { const q = g.createLinearGradient(x + dx - w * s / 2, 0, x + dx + w * s / 2, 0); q.addColorStop(0, '#9A6E42'); q.addColorStop(1, '#55371C'); g.fillStyle = q; g.fillRect(x + dx - w * s / 2, y - h, w * s, h); };
   g.fillStyle = 'rgba(50,34,16,.32)'; g.beginPath(); g.ellipse(x + 10 * s, y + 1 * s, W * 1.05, 7 * s, 0, 0, 7); g.fill(); post(-W * 0.72, H + 3 * s, 2.6); post(W * 0.72, H + 3 * s, 2.6);

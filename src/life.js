@@ -206,7 +206,7 @@ export function buildLife(scene, tex) {
   ];
   const nightFlames = [];
   for (const [x, z] of MENOROT) for (const [dx, dz] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) nightFlames.push([x + dx, 55.4, z + dz]);
-  const menFl = new Emitter(nightFlames.length * 4, fm, (e, i) => { const P = nightFlames[Math.floor(i / 4)], off = i >= 16 && i < 32 && performance.now() - (globalThis.__CUP20 || -1e9) < 1500;   /* (bodkim 20: the menorah whose bowls are being filled is not lit yet) */ e.pos.set([P[0] + (r() - 0.5) * 1.2, off ? -60 : P[1], P[2] + (r() - 0.5) * 1.2], i * 3); e.life[i] = 0.6 + r() * 0.5; e.seed[i] = 0.8 + r() * 0.6; }, OR ? flameStep(3, 2.1) : flameStep(4, 4.2));   // (tzevet-10: four flames in four bowls; they ran into one white cloud)
+  const menFl = new Emitter(nightFlames.length * 4, fm, (e, i) => { const P = nightFlames[Math.floor(i / 4)], off = performance.now() - (globalThis.__CUP20 || -1e9) < 15000;   /* (bodkim 20: the menorot whose bowls are being filled are not lit yet) */ e.pos.set([P[0] + (r() - 0.5) * 1.2, off ? -60 : P[1], P[2] + (r() - 0.5) * 1.2], i * 3); e.life[i] = 0.6 + r() * 0.5; e.seed[i] = 0.8 + r() * 0.6; }, OR ? flameStep(3, 2.1) : flameStep(4, 4.2));   // (tzevet-10: four flames in four bowls; they ran into one white cloud)
   const torchPos = [[-95, 27, -78.8], [-38, 27, -78.8], [-160, 27, 78.8], [-118, 27, 78.8], [-38, 27, 78.8], [10.9, 34.5, -6], [10.9, 34.5, 6], [150.9, 27, -6], [150.9, 27, 6], [-160, 25, -83.8], [285.9, 21, -7], [285.9, 21, 7]];
   const torches = new Emitter(torchPos.length * 3, fm, (e, i) => { const P = torchPos[Math.floor(i / 3)]; e.pos.set([P[0] + (r() - 0.5) * 0.4, P[1], P[2] + (r() - 0.5) * 0.4], i * 3); e.life[i] = 0.5 + r() * 0.4; e.seed[i] = 0.7 + r() * 0.5; }, flameStep(2.4, 2.4));
   for (const e of [smoke, ...flames]) scene.add(e.points);
@@ -263,7 +263,7 @@ export function buildLife(scene, tex) {
   }
   // ── /fable27 ──
   function update(dt) {
-    T += dt; { const off = performance.now() - (globalThis.__CUP20 || -1e9) < 1500, L = menLights[1]; if (off) { if (L.userData.was20 == null) L.userData.was20 = L.intensity; L.intensity = L.userData.was20 * 0.1; } else if (L.userData.was20 != null) { L.intensity = L.userData.was20; L.userData.was20 = null; } }   /* (bodkim 20) */
+    T += dt; { const off = performance.now() - (globalThis.__CUP20 || -1e9) < 15000; menFl.points.visible = !off; for (const L of menLights) if (off) { if (L.userData.was20 == null) L.userData.was20 = L.intensity; L.intensity = L.userData.was20 * 0.03; } else if (L.userData.was20 != null) { L.intensity = L.userData.was20; L.userData.was20 = null; } }   /* (bodkim 20) */
     fireNear();   // ── fable27 ── ── /fable27 ──
     // walkers (their figures walk: wk stays up, the yaw follows the way)
     for (let i = 0; i < W.length; i++) {

@@ -1141,6 +1141,12 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     return goTo();
   }
   /** spec ש7: the camera rises over what was just done and the crews round it, then the follow camera takes him again */
+  function roofed(c, ux, uz, el) {
+    try {
+      const L = [], see = (o) => { if (!o.visible) return; if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.geometry && o.material && !(o.material.transparent && o.material.opacity < 0.5)) L.push(o); for (const k of o.children) see(k); }; see(scene);
+      const R = new THREE.Raycaster(new THREE.Vector3(c.x + ux * 1.5, c.y + 2.5, c.z + uz * 1.5), new THREE.Vector3(ux * Math.cos(el), Math.sin(el), uz * Math.cos(el)).normalize(), 0.5, 40); return R.intersectObjects(L, false).length > 0;
+    } catch (e) { return false; }
+  }
   function pullBack(at, secs, F) {
     return new Promise((res) => {
       // ── h129 ── (an act's own film: one view { eye, aim }, or pictures cut one after another { shots: [[eye, aim, secs]…] }) ── /h129 ──
@@ -1149,6 +1155,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
       const h = heroAt(), c = at || { x: h.x, y: h.y, z: h.z };
       view.camNow(cq); const dx = cq.px - cq.tx, dz = cq.pz - cq.tz, L = Math.hypot(dx, dz) || 1;
       const d = 46, el = 0.72;
+      // ── bodkim 20 ── (inside a chamber the pull-back went up through its ceiling, and the child saw only roof tiles: under a roof the picture stays where the work was)
+      if (roofed(c, dx / L, dz / L, el)) { shot([cq.px, cq.py, cq.pz], [cq.tx, cq.ty, cq.tz], 0.01); film = { t: 0, dur: secs, res }; return; }
       shot([c.x + (dx / L) * d * Math.cos(el), c.y + d * Math.sin(el), c.z + (dz / L) * d * Math.cos(el)], [c.x, c.y, c.z], 1.1);
       film = { t: 0, dur: secs, res };
     });

@@ -52,17 +52,38 @@ function cloth(girl, { front, back, c, c2, tall = 0, ribs = false }) {
 }
 const std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.75, ...o });
 
+/** the skin's tone and the hair's colour of the look he chose, on his own picture (all the faces were one boy) → a function that takes it off */
+const SKIN0 = new T.Color('#EDC29C');
+function gavan(m, skin, hair) {
+  if (!m.material || !m.material.map) return () => {};
+  const old = m.material, q = old.clone(), prev = old.onBeforeCompile, key = old.customProgramCacheKey ? old.customProgramCacheKey() : '';
+  const S = new T.Color(1, 1, 1), H = new T.Color(hair || '#3A2618'); if (skin) { S.set(skin); S.r /= SKIN0.r; S.g /= SKIN0.g; S.b /= SKIN0.b; }
+  q.onBeforeCompile = function (s, r) {
+    if (prev) prev.call(this, s, r); s.uniforms.uGS = { value: S }; s.uniforms.uGH = { value: H };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGav;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vGav = (bindMatrix * vec4(position, 1.0)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGav; uniform vec3 uGS; uniform vec3 uGH;').replace('#include <color_fragment>', `#include <color_fragment>
+ { vec3 d = diffuseColor.rgb; float hi = max(d.r, max(d.g, d.b));
+   float sk = smoothstep(1.18, 1.45, d.r / max(d.g, 0.001)) * smoothstep(1.4, 1.9, d.r / max(d.b, 0.001)) * smoothstep(0.1, 0.22, d.r) * step(-0.93, vGav.y);
+   float hr = step(0.7, vGav.y) * step(vGav.y, 1.05) * (1.0 - smoothstep(mix(0.07, 0.24, step(0.842, vGav.y)), mix(0.17, 0.42, step(0.842, vGav.y)), hi)) * (1.0 - step(0.08, vGav.z) * step(vGav.y, 0.835));
+   diffuseColor.rgb = mix(mix(d, d * uGS, sk), uGH * clamp(hi / 0.09, 0.55, 2.4), hr); }`);
+  };
+  q.customProgramCacheKey = () => key + 'gavan'; m.material = q;
+  return () => { if (m.material === q) m.material = old; q.dispose(); };
+}
 export function dressDmut(F, look, o = {}) {
   const out = []; if (!OR || !F || !F.loaded || !F.model) return () => {};
   let m = null; F.model.traverse((n) => { if (n.isSkinnedMesh && n.name !== 'levush' && !m) m = n; }); if (!m) return () => {};
   const add = (x) => { if (x) out.push(x); }, O = look.outfit || {}, fin = (id) => (look.fin && look.fin[id]) || 'ragil';
   const girl = /yalda/.test(F.id || ''), waist = F.id === 'yalda-b' ? 0.2 : 0.12;   // (the girls: a long robe and long sleeves; the boys: to the knee)
-  if (o.robe) add(shell(m, girl ? B.robe : B.short, { off: 0.008, color: o.robe, keep: girl ? 'p.y > -0.86 && p.y < 0.6 && !(abs(p.x) > 0.3 && p.y < 0.05)' : 'p.y > -0.4 && p.y < 0.6 && !(abs(p.x) > 0.2 && p.y > 0.0 && p.y < 0.335)' }));
-  const K = look.look, hair = F.id === 'yeled' ? '#6B4A2A' : '#1C1614';   // the look he chose: a young beard, side locks (straight or curled)
-  if (K && K.style === 'beard' && !girl) add(shell(m, B.head, { off: 0.006, color: hair, color2: F.id === 'yeled' ? '#7E5A34' : '#2C2420', rough: 1, keep: 'p.z > -0.05 && p.y < 0.752 + 0.008 * sin(p.x * 190.0 + p.z * 150.0) - 0.075 * smoothstep(0.075, 0.03, abs(p.x)) * step(0.04, p.z) && p.y > 0.645', band: 'sin(p.x * 420.0 + sin(p.y * 160.0) * 2.0 + p.z * 380.0) > 0.35' }));
+  if (o.robe) add(shell(m, girl ? B.robe : B.short, { off: 0.008, color: o.robe, color2: o.hem || o.robe, band: o.hem ? (girl ? 'p.y < -0.8' : 'p.y < -0.335') : 'false', keep: girl ? 'p.y > -0.86 && p.y < 0.6 && !(abs(p.x) > 0.3 && p.y < 0.05)' : 'p.y > -0.4 && p.y < 0.6 && !(abs(p.x) > 0.2 && p.y > 0.0 && p.y < 0.335)' }));
+  const K = look.look, hair = (K && K.hair) || (F.id === 'yeled' ? '#6B4A2A' : '#1C1614');
+  if (K) { const back = gavan(m, /^(yeled|yalda-a)$/.test(F.id || '') ? K.skin : null, K.hair); out.push({ parent: null, traverse() { back(); } }); }
+  /* the head of hair round the cap: curls close to the head, a mane that stands away from it */
+  if (K && !girl && (K.style === 'curls' || K.style === 'volume')) { const v = K.style === 'volume'; for (const off of v ? [0.02, 0.034, 0.048] : [0.012, 0.024]) add(shell(m, B.head, { off, color: hair, color2: '#' + new T.Color(hair).multiplyScalar(2.1).getHexString(), rough: 1, keep: `p.y < 0.885 && p.y > ${v ? '0.715' : '0.765'} && p.z < 0.045 && sin(p.x * ${v ? '95.0' : '130.0'} + p.y * 40.0) * sin(p.y * ${v ? '90.0' : '125.0'} + p.z * 60.0) * sin(p.z * ${v ? '95.0' : '130.0'} + 1.0) > ${(off * 6 - 0.35).toFixed(3)}`, band: 'sin(p.x * 260.0 + p.y * 150.0) * sin(p.z * 240.0) > 0.25' })); }   // the look he chose: a young beard, side locks (straight or curled)
+  if (K && K.style === 'beard' && !girl) add(shell(m, B.head, { off: 0.006, color: hair, color2: '#' + new T.Color(hair).multiplyScalar(1.5).getHexString(), rough: 1, keep: 'p.z > -0.05 && p.y < 0.752 + 0.008 * sin(p.x * 190.0 + p.z * 150.0) - 0.075 * smoothstep(0.075, 0.03, abs(p.x)) * step(0.04, p.z) && p.y > 0.645', band: 'sin(p.x * 420.0 + sin(p.y * 160.0) * 2.0 + p.z * 380.0) > 0.35' }));
   if (K && /^peot/.test(K.style) && !girl) for (const s of [-1, 1]) {
-    const c = K.style === 'peotCurl', P = []; for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * Math.PI * (c ? 9 : 2), r = (c ? 0.0105 : 0.004) * Math.min(1, t * 6); P.push(new T.Vector3(s * (0.112 + 0.02 * t) + Math.cos(a) * r, 0.825 - t * (c ? 0.17 : 0.2), 0.008 + t * 0.03 + Math.sin(a) * r)); }
-    const q = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P), 80, c ? 0.0062 : 0.009, 7), std(hair, { roughness: 1 })); const g = new T.Group(); g.add(q); add(tie(m, /Head$/, g));
+    const c = K.style === 'peotCurl', P = []; for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * Math.PI * (c ? 9 : 2), r = (c ? 0.0115 : 0.006) * Math.min(1, t * 6); P.push(new T.Vector3(s * (0.112 + 0.02 * t) + Math.cos(a) * r, 0.835 - t * (c ? 0.16 : 0.155), 0.008 + t * 0.03 + Math.sin(a) * r)); }
+    const q = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P), 80, c ? 0.0085 : 0.0145, 9), std(hair, { roughness: 1 })); const g = new T.Group(); g.add(q); add(tie(m, /Head$/, g));
   }
   for (const id of Object.values(O)) {
     if (!id) continue; const C = COL[fin(id)] || COL.ragil, c2 = C.band || C.leather;

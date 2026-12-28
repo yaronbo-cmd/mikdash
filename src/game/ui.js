@@ -202,6 +202,16 @@ export function createUI({ root, ctx }) {
       sc: q('.gm-sc'), scFg: q('.gm-sc .fg'), scN: q('.gm-sc-n .gm-num'), scC: q('.gm-sc-r b'),   // ── hook19 ── ── /hook19 ──
       xp: q('.gm-xp'), xpIc: q('.gm-xp-ic'), xpN: q('.gm-xp-tx b'), xpLv: q('.gm-xp-tx small'), xpFill: q('.gm-xp-bar i'), xpNum: q('.gm-xp-bar em'),   // ── hud18 ── ── /hud18 ──
     });
+    /* the picture of a work covers the whole screen and took the touch of the menu button that is seen through it: the button answers at the press, and the click that follows is spent */
+    let spent = -1e9;
+    const onMenu = (e) => {
+      const b = E.menuBtn; if (!b || !doc.querySelector('canvas.h109-ui') || !e.target || !(b.contains(e.target) || (e.target.tagName === 'CANVAS' && e.target.classList.contains('h109-ui')))) return false;
+      const r = b.getBoundingClientRect(); if (!r.width || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return false;
+      for (let n = b; n && n !== doc.body; n = n.parentElement) { const c = getComputedStyle(n); if (+c.opacity < 0.3 || c.visibility === 'hidden') return false; }
+      return true;
+    };
+    doc.addEventListener('pointerdown', (e) => { if (!onMenu(e)) return; e.stopPropagation(); spent = -1e9; E.menuBtn.click(); spent = performance.now(); }, true);
+    doc.addEventListener('click', (e) => { if (performance.now() - spent > 700) return; spent = -1e9; e.stopPropagation(); e.preventDefault(); }, true);
     E.cine.addEventListener('click', (e) => { e.stopPropagation(); const f = cineSkip; cineSkip = null; if (f) f(); });
     for (let k = 0; k < FLOATS; k++) { const f = doc.createElement('div'); f.className = 'gm-anchor gm-float'; rootEl.appendChild(f); floats.push({ el: f, t0: -1, dur: 1, x: 0, y: 0 }); }
     rootEl.addEventListener('click', onClick);

@@ -114,6 +114,9 @@ body.gm-demo-on .gm-toasts{top:calc(env(safe-area-inset-top,0px) + 152px)}   /* 
   .gm.sheet-open .gm-toasts{left:416px}
 }
 @media (min-width:760px) and (max-width:1199px) and (min-height:600px){ .gm-sheet{max-height:calc(100vh - 230px)} }
+.gm:has(.gm-sheet.on){z-index:70}
+body:has(.gm-sheet.on) .h109-ui,body:has(.gm-sheet.on) .kavana{visibility:hidden!important}
+.gm-sh-h .gm-draft{display:none}
 .gm-draft{display:inline-block;font:700 10.5px/1.5 "Heebo",sans-serif;color:var(--gm-blue);border:1px solid currentColor;border-radius:999px;padding:0 7px;letter-spacing:.3px;vertical-align:2px;flex:0 0 auto}
 .gm-sec{margin:14px 0 6px;font:700 12px/1 "Heebo",sans-serif;letter-spacing:.5px;color:var(--gm-soft)}
 .gm-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gm-line)}

@@ -94,7 +94,7 @@ export function createBase141(o = {}) {
       booted = true;
       const g = G(), s0 = g && g.h139 && g.h139.s0;
       const only = typeof location !== 'undefined' && /#(seker|gram|kamut|ishur|bkia|hovala|choma|miluy)\d/.test(location.hash || '');
-      if (!only && ((o.isNew && !o.isNew() && s0 && s0.intro) || /#(home|bayit)\b/.test((typeof location !== 'undefined' && location.hash) || ''))) setTimeout(() => U.openHome(), 600);
+      if (!only && ((o.isNew && !o.isNew() && s0 && s0.intro) || /#(home|bayit)\b/.test((typeof location !== 'undefined' && location.hash) || ''))) setTimeout(() => { if (!U.homeSeen()) U.openHome(); }, 600);
     }
     const h = o.hero ? o.hero() : globalThis.__HERO35;
     if (h && h.loaded && heroDressed !== h) { heroDressed = h; try { applyToHero(h, B.lookNow()); } catch (e) { /* */ } }

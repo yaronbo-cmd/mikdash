@@ -170,7 +170,7 @@ test('the direct links: (ulam|otzar|gazit|chevel|chafira|kela|migdal|daily|shir|
 test('the catalog "כל המשחקים": 16 tiles, 10 built in ORDER + 6 "בקרוב": "10 באולם · 6 בבניות הבאות"', () => {
   // ── u153 ── build 153 builds three of the six (ספר האוסף as ספר המקדש, מרוץ המעלות, ארבע בנדבך): 13 + 3, "13 באולם · 3 בבניות הבאות"
   assert.equal(HALL.ORDER.length, 13);
-  assert.deepEqual([...HALL.FUTURE], ['Wordle של המקדש', 'שותפים', 'אתגרי צוות']);
+  assert.deepEqual([...HALL.FUTURE], ['מילה מן המקדש', 'שותפים', 'אתגרי צוות']);
   assert.equal(HALL.ORDER.length + HALL.FUTURE.length, 16);
   assert.equal(HALL.catalogLine(), '13 באולם · 3 בבניות הבאות');
   for (const x of ['שיר הלויים', 'עולה הרגל', 'שיירת הגמלים']) assert.ok(!HALL.FUTURE.includes(x));

@@ -55,7 +55,7 @@ test('§1.1 the road at 700 / 800: the same prize with an extra label; claiming 
 });
 
 test('§1.1 the catalog: 13 built + 3 "בקרוב" = 16, "13 באולם · 3 בבניות הבאות"; the strip names arba, then maalot', () => {
-  assert.deepEqual([...HALL.FUTURE], ['Wordle של המקדש', 'שותפים', 'אתגרי צוות']);
+  assert.deepEqual([...HALL.FUTURE], ['מילה מן המקדש', 'שותפים', 'אתגרי צוות']);
   assert.equal(HALL.ORDER.length + HALL.FUTURE.length, 16);
   assert.equal(HALL.catalogLine(), '13 באולם · 3 בבניות הבאות');
   for (const g of W4) assert.ok(!HALL.FUTURE.includes(M.GAME_HE[g]));

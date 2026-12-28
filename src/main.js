@@ -78,6 +78,10 @@ const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-r
 // game mode (default): the Phase A game drives the construction layer; the whole-Temple view is visual only
 let game = null, wholeView = false;
 
+/* (bodkim 22: one glossy thing — the water in the levelling trough — gave a few pixels that are "not a number"; the bloom spread them over the whole
+ *  picture and the world was gone, only the buttons stood on a plain ground. Every lit thing now falls back to its own colour there) */
+const NUMOK = (v, d) => `if ( isnan( ${v}.r + ${v}.g + ${v}.b ) || isinf( ${v}.r + ${v}.g + ${v}.b ) ) ${v}.rgb = ${d};`;
+if (!/isnan/.test(THREE.ShaderChunk.opaque_fragment)) THREE.ShaderChunk.opaque_fragment += '\n' + NUMOK('gl_FragColor', 'diffuseColor.rgb') + '\n';
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
 renderer.setPixelRatio(FAST ? 0.5 : Math.min(devicePixelRatio || 1, Q.level === 'high' ? 2 : 1.5));
 renderer.setSize(innerWidth, innerHeight, false);
@@ -261,6 +265,7 @@ function makeComposer(fxObjs) {
     composer.addPass(aoWrap);
   }
   bloom = new UnrealBloomPass(new THREE.Vector2(w, h), TIMES[curTime].bloom, 0.45, TIMES[curTime].bloomT);
+  { const m = bloom.materialHighPassFilter, a = 'vec4 texel = texture2D( tDiffuse, vUv );'; if (m && m.fragmentShader.includes(a)) m.fragmentShader = m.fragmentShader.replace(a, a + '\n' + NUMOK('texel', 'vec3( 0.0 )')); }   /* (bodkim 22) */
   composer.addPass(bloom);
   if (FAST) bloom.enabled = false;   // (the probe's fast mode: the OutputPass stays — it tone-maps and grades — the bloom goes)
   // ── world6 ── the colour grade, folded into the OutputPass (no extra pass): saturation, split toning, a soft vignette
@@ -268,6 +273,7 @@ function makeComposer(fxObjs) {
   grade = { uSat: { value: 1 }, uGain: { value: new THREE.Vector3(1, 1, 1) }, uLift: { value: new THREE.Vector3() }, uVig: { value: 0 } };
   Object.assign(out.uniforms, grade);
   out.material.fragmentShader = out.material.fragmentShader
+    .replace('gl_FragColor = texture2D( tDiffuse, vUv );', 'gl_FragColor = texture2D( tDiffuse, vUv ); { float s = gl_FragColor.r + gl_FragColor.g + gl_FragColor.b; if ( !( s >= -1.0e6 && s <= 1.0e6 ) ) gl_FragColor.rgb = vec3( 0.0 ); } gl_FragColor.a = 1.0;')   /* (bodkim 22; this one is a raw GLSL 1 shader, it has no isnan) */
     .replace('varying vec2 vUv;', 'varying vec2 vUv;\nuniform float uSat, uVig; uniform vec3 uGain, uLift;')
     .replace('// color space', `{ vec3 g = gl_FragColor.rgb; float l = dot(g, vec3(0.2126, 0.7152, 0.0722));
         g = max(mix(vec3(l), g, uSat), 0.0); g = g * uGain + uLift * (1.0 - clamp(g, 0.0, 1.0));

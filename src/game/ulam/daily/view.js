@@ -56,7 +56,7 @@ export function dailyCard(ctx = {}) {
   // ── u148 review 1 ── "היום: 1/3 ✓" at the top; a tasting step (its game still locked for this child) wears a gold "טעימה: <game>"
   const open = (g) => (typeof ctx.open === 'function' ? !!ctx.open(g) : true);
   const box = el('div', 'd-card', `<div class="d-chead">${DAILY_ART}<span class="d-cdate">${esc(dateHe(key))}</span>${todayBadge(done)}</div>
-    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}${open(s.game) ? '' : ' is-taste'}">${gic(s.game)}<span>${open(s.game) ? `<b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b>` : `<em class="d-ctaste"><span class="d-cfull">טעימה: ${esc(GAME_HE[s.game])}</span><span class="d-cshort">טעימה: ${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</span></em>`}<i class="d-clv"> · ${esc(lvLabel(s.game, s.level))}</i></span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
+    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}${open(s.game) ? '' : ' is-taste'}">${gic(s.game)}<span>${open(s.game) ? `<b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b>` : `<em class="d-ctaste"><span class="d-cfull">טעימה: ${esc(GAME_HE[s.game])}</span><span class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</span></em>`}<i class="d-clv"> · ${esc(lvLabel(s.game, s.level))}</i></span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
     <div class="d-cfoot">${stars(done)}<small>${done >= 3 ? 'הושלם היום!' : `${done} מתוך 3`}</small></div>`);
   host.appendChild(box);
   return { destroy() { box.remove(); } };
@@ -270,7 +270,7 @@ export function dailyCss() {
 .u142 .d-crows li{display:flex;align-items:center;gap:calc(5px*var(--k));padding:calc(2px*var(--k)) calc(5px*var(--k));border-radius:9px;background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(233,216,180,.95));color:#2A1A08;font-size:max(13px,calc(12px*var(--k)));line-height:1.15;box-shadow:0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-crows li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u142 .d-crows .d-cshort{display:none}
-@media (max-width:760px){.u142 .d-crows .d-cfull{display:none}.u142 .d-crows .d-cshort{display:inline}}
+@media (max-width:900px){.u142 .d-crows .d-cfull{display:none}.u142 .d-crows .d-cshort{display:inline}}
 .u142 .d-crows li.is-lock{opacity:.72}.u142 .d-crows li.is-done{background:linear-gradient(180deg,#E9FFD8,#B8E89A)}
 .u142 .d-crows li.is-next{box-shadow:0 0 0 2px #FFD45A,0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-cst{flex:none;font-style:normal;font-weight:900;font-size:calc(13px*var(--k));display:grid;place-items:center;width:calc(18px*var(--k))}

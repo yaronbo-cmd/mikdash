@@ -116,7 +116,7 @@ export async function openHall(opts = {}) {
   B.hold(true);
   direct = opts.direct || null;
   if (opts.game && HAYEI_ORDER.includes(opts.game)) setHallTab('hayei');   // ── u164 ── (a link to a "חיי המקדש" game: back lands on its tab)
-  const u = ulam();
+  const u = ulam(); if (M.giftPick(u)) B.persist();
   B.flushOwed(u);
   hallTop = push(hallScreen(H));
   // the building's crowns: what was built since the last visit (an old save: all at once, one ceremony)

@@ -492,7 +492,7 @@ export function createUI(H, B) {
       if (B.b.choice === 'p50') await choosePair(el);
       // the buttons
       const bt = el.querySelector('.btns');
-      bt.innerHTML = `${o.noNext ? '' : `<button class="b41-btn y big2" data-a="next">${esc(o.next || 'לעבודה הבאה')} ›</button>`}${o.noAgain ? '' : '<button class="b41-btn w" data-a="again">↻ נסה שוב</button>'}<button class="b41-btn sm" data-a="home">${ICO.home}${esc(o.homeLabel || 'חזור להר')}</button>`;
+      bt.innerHTML = `${o.noNext ? '' : `<button class="b41-btn y big2" data-a="next">${esc(o.next || 'לעבודה הבאה')} ›</button>`}${o.noAgain ? '' : `<button class="b41-btn ${o.noNext ? 'y big2' : 'w'}" data-a="again">↻ נסה שוב</button>`}<button class="b41-btn sm" data-a="home">${ICO.home}${esc(o.homeLabel || 'חזור להר')}</button>`;
       if ((o.stars | 0) >= 3 && !o.perfect) fireworks(el.querySelector('.res'), 16);   // (after the full-screen "מושלם!" the summary is about what I earned, not a second party)
       const choice = await new Promise((res) => wire(el, { again: () => res('again'), next: () => res('next'), home: () => res('home') }));
       st.dispose(); el.style.transition = 'opacity .18s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 200);

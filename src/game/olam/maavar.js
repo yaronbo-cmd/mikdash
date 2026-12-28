@@ -29,11 +29,12 @@ export function maavar(F) {
     const el = document.createElement('div'); el.className = 'maavar'; el.innerHTML = '<div class="mv-b"></div><div class="mv-w"></div><div class="mv-t"></div><button class="mv-s" type="button">דלג</button>'; document.body.appendChild(el); document.body.classList.add('maavar-on');
     const $ = (q) => el.querySelector(q), black = $('.mv-b'), white = $('.mv-w'), txt = $('.mv-t'), sc = sun.shadow.camera;
     const keep = { time: D.getTime(), fov: camera.fov, near: camera.near, p: camera.position.clone(), q: camera.quaternion.clone(), sp: sun.position.clone(), tp: sun.target.position.clone(), c: [sc.left, sc.right, sc.top, sc.bottom, sc.near, sc.far], b: sun.shadow.bias, nb: sun.shadow.normalBias };
-    const hid = [], G = new THREE.Group(); G.name = 'maavar-' + F.name; scene.add(G);
+    let hour = F.time || 'dawn'; const hid = [], G = new THREE.Group(); G.name = 'maavar-' + F.name; scene.add(G);
     const dir = new THREE.Vector3(), eye = new THREE.Vector3(), aim = new THREE.Vector3(), st = { t: 0, out: 0, said: null, name: F.name }, field = (r) => { try { const L = R.life; (typeof L === 'function' ? L() : L).clearField(r); } catch (e) { /* */ } };
-    const E = { G, scene, camera, sun, hemi, hide(o) { if (o && o.visible) { o.visible = false; hid.push(o); } }, shade() { renderer.shadowMap.needsUpdate = true; },
+    let film = null;
+    const E = { G, scene, camera, sun, hemi, hide(o) { if (o && o.visible) { o.visible = false; hid.push(o); } }, hour(k) { if (k === hour) return; hour = k; D.setTime(k); if (film && film.light) film.light(); }, shade() { renderer.shadowMap.needsUpdate = true; },
       sunAt(el, az, at, half) { const e = el * Math.PI / 180, a = az * Math.PI / 180; dir.set(Math.cos(e) * Math.cos(a), Math.sin(e), Math.cos(e) * Math.sin(a)); sun.target.position.copy(at); sun.target.updateMatrixWorld(); sun.position.copy(at).addScaledVector(dir, 900); sun.updateMatrixWorld(); sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 200; sc.far = 1400; sc.updateProjectionMatrix(); sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.12; renderer.shadowMap.needsUpdate = true; return dir; } };
-    let film = null, over = false, M = null; 
+    let over = false, M = null;
     const restore = () => {
       globalThis.__SERET = globalThis.__MAAVAR = null; if (M) M.end(); try { film && film.dispose && film.dispose(); } catch (e) { console.warn('[maavar]', e); }
       for (const o of hid) o.visible = true; field(null); setRoom(null); scene.remove(G); free(G); [sc.left, sc.right, sc.top, sc.bottom, sc.near, sc.far] = keep.c; sc.updateProjectionMatrix(); sun.shadow.bias = keep.b; sun.shadow.normalBias = keep.nb; sun.target.position.copy(keep.tp); sun.target.updateMatrixWorld();
@@ -41,10 +42,11 @@ export function maavar(F) {
     };
     const finish = () => { if (over) return; over = true; st.out = 0.001; };
     $('.mv-s').addEventListener('click', finish);
-    try { D.setTime(F.time || 'dawn'); if (F.field) field(F.field); if (F.room) setRoom(F.room); film = F.build(E); M = E.M = F.score ? F.score(F.sfx) : music(F.sfx); } catch (e) { console.warn('[maavar]', e); restore(); el.remove(); res(false); return; }
+    try { D.setTime(hour); if (F.field) field(F.field); if (F.room) setRoom(F.room); film = F.build(E); M = E.M = F.score ? F.score(F.sfx) : music(F.sfx); } catch (e) { console.warn('[maavar]', e); restore(); el.remove(); res(false); return; }
     globalThis.__MAAVAR = { st, finish, len: F.len };
     globalThis.__SERET = { pre(dt0) {
       const dt = clamp(dt0 || 0, 0, 0.12), t = st.t += dt; if (st.out) st.out += dt; if (t > F.len - 0.6) finish();
+      if (D.getTime() !== hour) { keep.time = D.getTime(); D.setTime(hour); if (film.light) film.light(); }   // (the game's clock moved its hand meanwhile: the film keeps its own hour, and gives the new one back)
       if (F.level) M.set(st.out ? 0.05 : F.level(t)); const fov = film.tick(t, dt, eye, aim); camera.position.copy(eye); camera.up.set(0, 1, 0); camera.lookAt(aim); if (Math.abs(camera.fov - fov) > 0.01 || camera.near !== 0.6) { camera.fov = fov; camera.near = 0.6; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(); if (R.sky) R.sky.dome.position.copy(eye);
       let op = 0; for (const [a, b, h] of F.lines) if (t > a && t < b) { if (st.said !== h) { st.said = h; txt.innerHTML = h; } op = ss(a, a + 0.5, t) * ss(b, b - 0.4, t); } txt.style.opacity = op.toFixed(3);
       white.style.opacity = Math.max(st.out ? ss(0, 0.5, st.out) : 0, ...(F.cuts || []).map((c) => ss(0.3, 0, Math.abs(t - c)) * 0.9)).toFixed(3); black.style.opacity = ss(0.7, 0, t).toFixed(3);   // (out through light, never through dark)

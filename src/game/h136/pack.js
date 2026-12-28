@@ -164,6 +164,7 @@ export function makePack13(env = {}) {
       if (m || st.intro) { if (st.intro) SH13.H = Math.max(SH13.H, SH13.HT); return null; }
       return (async () => {
         st.intro = 1; X.save(); near(X, true);
+        { const { maavarRei } = await import('../olam/maavar-rei.js'); if (await maavarRei(X)) { try { X.stages.hero.place({ x: S13.start[0], z: S13.start[1], face: [S13.front.face, 0] }); } catch (e) { /* */ } near(X, false); return; } }   // ── maavar ── (the mirror: from the laver to the Ulam; ?maavar=0 = the old opening)
         const acting = () => { try { return !!(X.acting && X.acting()); } catch (e) { return false; } };
         X.line(LINES.stage, 0);
         X.shot(CAM.open[0].slice(), CAM.open[1].slice(), 0.01);

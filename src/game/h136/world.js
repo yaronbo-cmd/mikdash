@@ -56,7 +56,7 @@ function bandsBuild(X, Mt, D) {
     else if (mid < MA.topCourse.y1 + 0.5) { segs.push([x0, y0, FR.z0, x1, y1, -16, k]); segs.push([x0, y0, 16, x1, y1, FR.z1, k]); }
     else segs.push([x0, y0, FR.z0, x1, y1, FR.z1, k]);
   }
-  const fin = AMUDIM && over(X, 'ulam');   // ── knisa ── (27.12: the finished front is white marble, not bands of beige)
+  const fin = fin13(X);   // ── knisa ── (27.12: the finished front is white marble, not bands of beige)
   const im = new T.InstancedMesh(X.props.geo.box, fin ? frontMarble() : Mt.y13stone, segs.length); im.name = 'h136-front'; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
   const c = new T.Color();
   segs.forEach((s, i) => { c.set(fin ? '#FFFFFF' : s[6] % 2 ? '#F1EADB' : '#E3DBC9'); im.setColorAt(i, c); });
@@ -88,7 +88,7 @@ export function bandsWave(t, k) {
   });
   B.im.instanceColor.needsUpdate = true;
 }
-export function bandsPlain() { const B = SH13.bands; if (!B || !B.im.instanceColor) return; const T = SH13.X.THREE, c = new T.Color(); B.segs.forEach((s, i) => { c.set(AMUDIM && over(SH13.X, 'ulam') ? '#FFFFFF' : s[6] % 2 ? '#F1EADB' : '#E3DBC9'); B.im.setColorAt(i, c); }); B.im.instanceColor.needsUpdate = true; }
+export function bandsPlain() { const B = SH13.bands; if (!B || !B.im.instanceColor) return; const T = SH13.X.THREE, c = new T.Color(); B.segs.forEach((s, i) => { c.set(fin13(SH13.X) ? '#FFFFFF' : s[6] % 2 ? '#F1EADB' : '#E3DBC9'); B.im.setColorAt(i, c); }); B.im.instanceColor.needsUpdate = true; }
 
 /* ───────── the fixed parts ───────── */
 function steps(X, Mt, D) {
@@ -102,13 +102,24 @@ function hallFloor(X, Mt, D) {
   box(X, Mt.y13stoneB, H.x0, F, H.z0, H.x1, FL, H.z1, D).name = 'h136-hallfloor';
   box(X, Mt.y13stoneB, FR.x0, F, -10, FR.face, FL, 10, D);   // (the opening's sill)
 }
+/** the front is finished: from the end of stage 13 on, in every stage after it (ירון 28.12: "את ההיכל צריך לשנות לחזית של הורדוס. כמו בסרטון") */
+const fin13 = (X) => AMUDIM && (over(X, 'ulam') || !!SH13.front);
+/** the columns, the band and the crest stand in the last stage's set, whose stones are drawn only when it is done: until then their shapes are
+ *  drawn here, with the gold of a stage that stands. While he builds the front again (an act owns a piece of it) they step aside. */
+function early(X, g, D) {
+  if (!fin13(X) || over(X, 'kodesh') || SH13.H < FR.roof - 0.1 || Object.keys(SH13.own).length) return;
+  const ST = X.stages._dbg.ST, st = ['ulam', 'gates', 'nikanor'].map((k) => ST[k]).find((s) => s && s.status === 'done' && s.cache.gold), gold = st ? st.cache.gold : mats13(X).y13gold, out = new X.THREE.Group(); out.name = 'h136-chazit';
+  g.traverse((o) => { if (!o.isMesh) return; o.geometry.userData.keep = true; const m = new X.THREE.Mesh(o.geometry, o.material.metalness > 0.2 ? gold : frontMarble('col')); m.castShadow = m.receiveShadow = true; out.add(m); });
+  D.add(out);
+}
 /** ── knisa ── the four columns and the crown in the wall's own marble once the House is finished; the model's material while it is built */
 function crown(X) {
   if (!AMUDIM) return; const g = SH13.g.parent && (X.scene || X.props.root.parent || SH13.g.parent).getObjectByName('kodesh:chazit'), on = over(X, 'kodesh') && over(X, 'ulam'); if (!g) return;
   g.traverse((o) => { if (!o.isMesh || o.material.metalness > 0.2) return; if (on && !o.userData.mat0) { o.userData.mat0 = o.material; o.material = frontMarble('col'); } else if (!on && o.userData.mat0) { o.material = o.userData.mat0; delete o.userData.mat0; } });
+  early(X, g, SH13.g);
 }
 function wings(X, Mt, D, H) {
-  for (const w of [S13.sideWalls.n, S13.sideWalls.s]) box(X, AMUDIM && over(X, 'ulam') ? frontMarble() : Mt.y13stoneB, w[0], F, w[1], w[2], H, w[3], D).name = 'h136-wing';
+  for (const w of [S13.sideWalls.n, S13.sideWalls.s]) box(X, fin13(X) ? frontMarble() : Mt.y13stoneB, w[0], F, w[1], w[2], H, w[3], D).name = 'h136-wing';
 }
 function heichalWall(X, Mt, D, H) {
   const HD = S13.heichalDoor, x0 = HW.x0, x1 = HW.x1;
@@ -123,7 +134,7 @@ function heichalWall(X, Mt, D, H) {
 }
 function overOpening(X, Mt, D, top) {
   // the wall behind the lintels, over the opening, up to the last course laid (x −81 … −76, z ±16)
-  const fin = AMUDIM && over(X, 'ulam'); if (fin) top = Math.min(top, MA.topCourse.y1 + 0.5);   // ── knisa ── (above it the courses run whole: two whites flickered there)
+  const fin = fin13(X); if (fin) top = Math.min(top, MA.topCourse.y1 + 0.5);   // ── knisa ── (above it the courses run whole: two whites flickered there)
   if (top > S13.opening.y1 + 0.01) box(X, fin ? frontMarble() : Mt.y13stone, FR.x0, S13.opening.y1, -16, FR.face, top, 16, D).name = 'h136-over';
 }
 /** the lintels standing and their courses; the scratches and the broken edges where they happened */
@@ -219,7 +230,7 @@ function sync(X, M) {
   const st = M.st, own = SH13.own;
   const Hk = Math.round(SH13.H * 2) / 2;
   const built = KELIM && (() => { try { return X.stages._dbg.ST.ulam.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-61: the crane stood on the Ulam's steps for ever, also on the holidays)
-  const key = JSON.stringify([over(X, 'kodesh'), built, st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
+  const key = JSON.stringify([over(X, 'kodesh'), fin13(X), built, st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
   if (key === SH13.key) { bandsAt(SH13.H); return; }
   SH13.key = key;
   const D = SH13.g, Mt = mats13(X); clear(D); SH13.bands = null;
@@ -233,7 +244,7 @@ function sync(X, M) {
   const P = poles(X, Mt, D, M, H);
   const C = chainsAndCrowns(X, Mt, D, M, H);
   roof(X, Mt, D, H);
-  const cr = own.crane || built ? null : crane(X, Mt, D);
+  const cr = own.crane || built || SH13.front ? null : crane(X, Mt, D);
   if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
   SH13.refs = { L, P, C, crane: cr };
 }

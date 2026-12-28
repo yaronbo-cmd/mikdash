@@ -2270,7 +2270,7 @@ function s13(S12) {
   const crowns = CR.map(([k, he, z]) => ({ id: `crown:${k}`, k, he, x: -91.8, y0: 86, y1: 89, y: 87.5, z }));
   const glint = { x: chains.x, y: chains.eye, z: r4(chains.zc + 0.6), r: 0.25 };
   const scaffolds = [72, 62, 42].map((y) => ({ y, x: chains.x, z: chains.zc, half: 1.6 }));
-  const finale = { rail: { x: -38, y: 46, z0: -40, z1: 40 }, look: [-78, 58, 0], sun: [60, 14, 6] };   // (build 136's stills: from x −55 only the opening filled the frame)
+  const finale = { rail: { x: 40, y: 66, z0: -40, z1: 40 }, look: [-78, 80, 0], sun: [60, 14, 6] };   // (28.12: far enough for the whole front with its four columns; from x −38 only the opening filled the frame)
   const steps = { x0: ST.x0, x1: ST.x1, z0: ST.z0, z1: ST.z1, xr: [-55, -56, -57, -60, -61, -62, -65, -66, -67, -70, -71, -72], rise: 0.5 };
   const S13 = {
     stage: 13, name: 'האולם', floor: F, hallFloor: FL, hall, front, opening, heichalWall, heichalDoor: { x0: HD.x0, x1: HD.x1, z0: HD.z0, z1: HD.z1, y0: HD.y0, y1: HD.y1 },

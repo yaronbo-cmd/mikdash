@@ -178,7 +178,7 @@ export function makePack13(env = {}) {
     },
     /** the dawn (once, no points); then the result card */
     async finale(X) {
-      const M = X.M, st = M.st; finalWorld(X);
+      const M = X.M, st = M.st; SH13.front = true; finalWorld(X);   // (the dawn finds the front whole, with its columns)
       near(X, true);
       let figsBack = null; try { figsBack = filmFigs({}); } catch (e) { figsBack = null; }   // (no idle figures: only the kohen)
       if (!st.finale) {

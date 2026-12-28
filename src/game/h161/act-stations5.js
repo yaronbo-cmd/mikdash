@@ -20,7 +20,7 @@ import { makeGazit } from './m-gazit.js';
 import { makeTzvira, makeHaktara, KT } from './m-ketoret.js';
 import { makeBirkat } from './m-birkat.js';
 import { makeMenorah, ORDER } from './m-menorah.js';
-import { stationAct, S5, S4, FL, kohenMesh, guide, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
+import { stationAct, S5, S4, FL, kohenMesh, guide, lost, panel, bigBtn, hitBtn, coalColor, circle } from './kit161.js';
 import { TITLES } from './plan161.js';
 import { OR } from '../olam/tnu-or.js'; import { flameMesh, bowlMesh } from '../olam/tnu-props.js';
 import { lampHand } from '../h160/act-stations4.js'; import { at, hands } from '../h159/yad159.js';   // ── tzevet-10 ──
@@ -272,7 +272,7 @@ export const BIRKAT_ACT = stationAct({
       if (!TNUOT && D.phase === 'bless' && A.has('upL') && A.has('upR')) A.seg({ x: q.x, y: q.y - 80 }, { x: q.x, y: q.y - 140 - 10 * Math.sin(A.t * 5 + i) }, 'rgba(255,240,180,.7)', 6);
     });
     if (D.phase === 'vessels') D.vs.forEach((v, i) => { if (D.given[v] != null) return; const q = T[i], f = A.has('vessel'), drag = f && f.data && f.data.v === v, B = S.bounce, age = B && B.v === v ? (A.t - B.t) / 0.45 : 9; const p = drag ? f : age < 1 ? { x: R[B.p].x + (q.x - R[B.p].x) * age, y: R[B.p].y - 40 + (q.y - R[B.p].y + 40) * age - 30 * Math.sin(age * Math.PI) } : q; A.disc(p.x, p.y, 34, OR ? 'rgba(44,30,18,.82)' : 'rgba(201,162,58,.95)', '#FFE27A', 3); VT(A, v, p.x, p.y, { px: OR ? 40 : 26, stroke: false }); if (D.lv < 3 && !drag) { A.text(SIGN[v], p.x + 24, p.y - 24, { px: 14, stroke: false }); A.text(VNAME[v], p.x, p.y + 46, { px: 12 }); } });
-    if (D.lv === 1 && D.phase === 'vessels') { const v = D.vs.find((x) => D.given[x] == null); if (v) guide(A, T[D.vs.indexOf(v)], R[D.owner[v]]); }
+    if (lost(A, D) && D.phase === 'vessels') { const v = D.vs.find((x) => D.given[x] == null); if (v) guide(A, T[D.vs.indexOf(v)], R[D.owner[v]]); }
     if (D.phase === 'stand') { const h = D.hide.find((q) => !q.fixed); if (h && R[h.who]) guide(A, R[h.who], { x: R[h.who].x + (R[h.who].x > A.W / 2 ? -80 : 80), y: R[h.who].y }); }
     if (D.phase === 'bless') { if (!TNUOT || !A.has('upL')) bigBtn(A, A.left().x, A.left().y, '🙌', 'למעלה', !A.has('upL')); if (!TNUOT || !A.has('upR')) bigBtn(A, A.right().x, A.right().y, '🙌', 'למעלה', !A.has('upR')); if (TNUOT && D.held > 0) { const x = A.W / 2, y = A.H - 34; A.disc(x, y, 20, 'rgba(30,20,10,.5)'); A.g.save(); A.g.lineWidth = 6; A.g.strokeStyle = '#FFE27A'; A.g.beginPath(); A.g.arc(x, y, 20, -1.571, -1.571 + 6.283 * Math.min(1, D.held / 3)); A.g.stroke(); A.g.restore(); } }
   },
@@ -314,7 +314,7 @@ export const MENORAH_ACT = stationAct({
       if (!TNUOT) A.seg({ x: cx, y: base + 60 }, { x: cx, y: P[3].y }, '#C9A23A', 8);
       for (let i = 0; !TNUOT && i < 3; i++) { const a = P[i], b = P[6 - i]; A.seg({ x: a.x, y: a.y }, { x: a.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: b.x, y: b.y }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); A.seg({ x: a.x, y: base - 20 + i * 10 }, { x: b.x, y: base - 20 + i * 10 }, '#C9A23A', 6); }
       if (D.lv > 1 && Math.abs(D.lean) > 0.4 && !A.has('palm')) A.hand(130 + Math.sign(D.lean) * 50 * ((A.t * 1.2) % 1), A.H - 70);
-      if (D.lv === 1) guide(A, { x: A.W * 0.62, y: A.H - 70 }, { x: A.W * 0.62 + 130, y: A.H - 70 });
+      if (lost(A, D)) guide(A, { x: A.W * 0.62, y: A.H - 70 }, { x: A.W * 0.62 + 130, y: A.H - 70 });
       P.forEach((p, i) => { const L = D.lamps[i]; if (TNUOT) { if (i === D.target()) { A.disc(p.x, p.y - 6, 20 + 2 * Math.sin(A.t * 5), null, 'rgba(255,226,122,.55)', 3); const g = A.g; g.save(); g.lineWidth = 5; g.strokeStyle = '#FFE27A'; g.beginPath(); g.arc(p.x, p.y - 6, 21, -1.571, -1.571 + 6.283 * D.s); g.stroke(); g.restore(); } return; } A.disc(p.x, p.y, 14, L.soot && !L.lit ? '#3A2A20' : '#C9A23A', i === D.target() ? '#FFE27A' : '#8A6A3A', i === D.target() ? 4 : 2); if (L.lit) A.disc(p.x, p.y - 20 + 2 * Math.sin(A.t * 11 + i), 8, 'rgba(255,180,60,.95)'); });
       const from = D.k === 0 ? P[1] : P[ORDER[D.k - 1]], to = P[D.target()] || from;
       S.flame = { x: from.x + (to.x - from.x) * D.s, y: from.y - 26 + (to.y - from.y) * D.s };

@@ -25,7 +25,7 @@ import { makeZahav, ZH, surfaceOf } from './m-zahav.js';
 import { makeNerot, NR, markOf } from './m-nerot.js';
 import { makeMachta, MC } from './m-machta.js';
 import { makeMagrefa, MG } from './m-magrefa.js';
-import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, guide } from './kit160.js';
+import { stationAct, S4, FL, kohenMesh, panel, bigBtn, hitBtn, inRect, guide, lost } from './kit160.js';
 
 const SR = S4.shaar, ZA = S4.zahav, NE = S4.nerot, MA = S4.machta, MF = S4.magrefa, HF = S4.hfloor;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -300,7 +300,7 @@ export const MACHTA_ACT = stationAct({
   hint(D) { return { take: D.outer < (D.lv === 1 ? 1 : 2) ? 'קודם מזיזים הצידה את הגחלים הכבויות' : 'עכשיו חותים מהגחלים הזוהרות שבפנים', pour: 'ימין: גררו למעלה והטו. שמאל: כוונו את הזהב', sweep: 'החליקו כל גחלת שמאלה, אל המים. תקועה? הקישו', psachter: 'גררו את הסיר מעל כל הגחלים, ושחררו' }[D.phase] || ''; },
   draw(A, D, S) {
     const R = A.right(), L = A.left();
-    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (D.lv === 1 ? 1 : 2)); if (!A.F.size) { const q = D.outer < (D.lv === 1 ? 1 : 2) ? L : R; A.hand(q.x, q.y + 8); } return; }
+    if (D.phase === 'take') { S.as = bigBtn(A, L.x, L.y, '↔', `אילך ואילך ${D.outer}/2`, D.outer < 2); S.sc = bigBtn(A, R.x, R.y, '🔥', 'חותים מהפנימיות', D.outer >= (lost(A, D) ? 1 : 2)); if (!A.F.size) { const q = D.outer < (D.lv === 1 ? 1 : 2) ? L : R; A.hand(q.x, q.y + 8); } return; }
     if (D.phase === 'pour' && S.m10) { if (S.m10.at !== 'foot') return; const f = A.has('tilt'); A.text(`כסף ${D.silver.toFixed(1)} קב · זהב ${D.gold.toFixed(1)}/3`, A.W / 2, 150, { px: 15 }); A.button(L.x, L.y, 40, '↔', { label: 'זהב' }); A.button(R.x, R.y, 40, '⤴', { label: 'הטו' }); if (!A.F.size && D.silver > 0.05) A.hand(R.x, R.y - 60); return; }
     if (D.phase === 'pour') {
       const cx = A.W / 2, cy = A.H / 2 - 20, f = A.has('tilt'), t = f ? clamp((f.y0 - f.y) / 180, 0, 1) : 0, sx = cx + D.drift * 140, gx = cx + D.aim * 140;

@@ -33,7 +33,7 @@ import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
 import { boardPic, sheetPic, troughPic, ovenPic } from '../olam/tnu-batzek.js';
-import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
+import { lost, stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
 /* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
 let MC0 = null;
@@ -367,16 +367,16 @@ export const TEKIOTRH_ACT = stationAct({
   on: {
     voice(e, A) { A.snd(e.hand === 'R' ? 'fanfare' : 'bell'); },
     yevava(e, A) { A.snd('pop'); A.buzz(10); },
-    alone(e, A, D) { A.pop(A.W / 2, 164, e.missing === 'sides' ? 'שני קולות: גם הכלים שבצדדים' : 'שני קולות: גם הכלי שבאמצע', '#FFE9C0'); },
-    apart(e, A) { A.pop(A.W / 2, 164, 'נכנסים יחד, באותו רגע', '#FFE9C0'); },
-    sidesLong(e, A, D) { A.buzz(20); A.pop(A.W / 2, 164, D.taanit ? 'השופרות מקצרים, והחצוצרות מאריכות' : 'החצוצרות מקצרות, והשופר מאריך', '#FFC0A0'); },
-    tooShort(e, A) { A.pop(A.W / 2, 164, 'קצרה מדי: תקיעה כשלוש תרועות', '#FFC0A0'); },
-    tooLong(e, A) { A.pop(A.W / 2, 164, 'ארוכה מאוד. כשרה, אבל לא בשיעורה', '#FFE9C0'); },
-    notYevava(e, A) { A.pop(A.W / 2, 164, 'יבבה קצרה: הקשה, לא החזקה', '#FFE9C0'); },
+    alone(e, A, D) { A.pop(A.W / 2, A.H - 40, e.missing === 'sides' ? 'שני קולות: גם הכלים שבצדדים' : 'שני קולות: גם הכלי שבאמצע', '#FFE9C0'); },
+    apart(e, A) { A.pop(A.W / 2, A.H - 40, 'נכנסים יחד, באותו רגע', '#FFE9C0'); },
+    sidesLong(e, A, D) { A.buzz(20); A.pop(A.W / 2, A.H - 40, D.taanit ? 'השופרות מקצרים, והחצוצרות מאריכות' : 'החצוצרות מקצרות, והשופר מאריך', '#FFC0A0'); },
+    tooShort(e, A) { A.pop(A.W / 2, A.H - 40, 'קצרה מדי: תקיעה כשלוש תרועות', '#FFC0A0'); },
+    tooLong(e, A) { A.pop(A.W / 2, A.H - 40, 'ארוכה מאוד. כשרה, אבל לא בשיעורה', '#FFE9C0'); },
+    notYevava(e, A) { A.pop(A.W / 2, A.H - 40, 'יבבה קצרה: הקשה, לא החזקה', '#FFE9C0'); },
     solo(e, A) { A.buzz([20, 20, 40]); },
     setDone(e, A) { A.snd('chime'); },
-    yourTurn(e, A) { A.pop(A.W / 2, 164, 'שמעתם. עכשיו אתם, באוזן בלבד'); },
-    silence(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, D.taanit ? 'החצוצרות לבדן, ואחר כך ההמון' : 'השופר לבדו, ואחר כך ההמון'); spark(X, { x: TQ.x, z: TQ.z, y: FL + 4 }, 30); },
+    yourTurn(e, A) { A.pop(A.W / 2, A.H - 40, 'שמעתם. עכשיו אתם, באוזן בלבד'); },
+    silence(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 40, D.taanit ? 'החצוצרות לבדן, ואחר כך ההמון' : 'השופר לבדו, ואחר כך ההמון'); spark(X, { x: TQ.x, z: TQ.z, y: FL + 4 }, 30); },
   },
   snapAt: ['setDone'],
   hint(D) { if (D.phase === 'listen') return 'הקשיבו לסדר אחד, פעם אחת'; return D.blast() === 'terua' ? 'תרועה: שלוש הקשות קצרות בימין' : D.lv === 1 ? 'החזיקו שני אגודלים יחד. שמאל מרים ראשון, ימין נשאר' : 'תקיעה: שני אגודלים יחד, שמאל ראשון, ימין כשלוש תרועות'; },
@@ -391,7 +391,7 @@ export const TEKIOTRH_ACT = stationAct({
     else { instr(A, A.W / 2 - 150, cy, 'shofarot', Lon, -1); instr(A, A.W / 2 + 150, cy, 'shofarot', Lon, 1); }
     }
     if (D.guide && D.R && D.R.t1 == null) { const n = D.echoes(A.t - D.R.t0); for (let k = 0; k < n; k++) { A.seg({ x: 40 + k * 70, y: 170 }, { x: 70 + k * 70, y: 140 }, 'rgba(200,180,140,.8)', 5); A.seg({ x: 70 + k * 70, y: 140 }, { x: 100 + k * 70, y: 170 }, 'rgba(200,180,140,.8)', 5); A.disc(70 + k * 70, 140, 16 + 8 * Math.sin(A.t * 8), null, 'rgba(255,240,200,.6)', 2); } }   // (the hills answer, one by one)
-    if (D.phase === 'blow' && D.lv === 1 && !A.F.size) { const u = (A.t % 3) / 3, w = 14 * Math.max(0, Math.sin(u * 6.283)); if (D.blast() !== 'terua') { if (u < 0.75) A.hand(A.left().x, A.left().y + 30 - w); A.hand(A.right().x, A.right().y + 30 - w); } else A.hand(A.right().x, A.right().y + 20 + 10 * Math.sin(A.t * 9)); }
+    if (D.phase === 'blow' && lost(A, D) && !A.F.size) { const u = (A.t % 3) / 3, w = 14 * Math.max(0, Math.sin(u * 6.283)); if (D.blast() !== 'terua') { if (u < 0.75) A.hand(A.left().x, A.left().y + 30 - w); A.hand(A.right().x, A.right().y + 30 - w); } else A.hand(A.right().x, A.right().y + 20 + 10 * Math.sin(A.t * 9)); }
     A.disc(A.left().x, A.left().y, 50, D.L && D.L.t1 == null ? 'rgba(200,200,220,.4)' : 'rgba(30,20,10,.4)', '#C9CED6', 3);
     A.disc(A.right().x, A.right().y, 50, Ron ? 'rgba(255,220,120,.4)' : 'rgba(30,20,10,.4)', '#FFD24A', 3);
   },

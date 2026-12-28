@@ -13,7 +13,7 @@
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
 import { phrase, chant, person, hands as reachOut } from './voice162.js';
-import { guide, stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
+import { guide, lost, stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-9 ──
 import { panim3, chaluka3 } from '../olam/tnu-lechem.js';   // ── tzevet-9 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { musafsMen, MUSCAM } from './yad162.js';   // ── bamai-3 ──
@@ -23,7 +23,7 @@ import { PEREK_NAME } from './cal162.js';
 const TQ = S6.tekiot, PN = S6.panim, MS = S6.musafs, CHL = S6.chaluka, HF = S6.hfloor;
 
 /* ───────── ד שש התקיעות ───────── */
-const ZONE = { fields: { x: 0.18, icon: '🌾', he: 'השדות' }, market: { x: 0.5, icon: '🏪', he: 'השוק' }, houses: { x: 0.82, icon: '🏠', he: 'הבתים' } };
+const ZONE = { fields: { x: 0.18, y: 0.36, icon: '🌾', he: 'השדות' }, market: { x: 0.56, y: 0.6, icon: '🏪', he: 'השוק' }, houses: { x: 0.82, y: 0.6, icon: '🏠', he: 'הבתים' } };
 // ── tzevet-9 ── the blower stands ON the corner's walk (the old point hung a little outside the wall, in the air), a silver trumpet at his mouth
 const TK7 = { x: -291, y: 34, z: 398.4 };
 /** how high above his feet this man's mouth is now (the head bone's foot is about 0.17 under the lips); null until his body has loaded */
@@ -57,10 +57,10 @@ export const TEKIOT_ACT = stationAct({
     if (f) { const s = clamp((f.y0 - f.y) / 170, 0, 1); D.blow(s, dt); if (Math.floor(A.t * 6) % 2 && D.ring > 0) A.buzz(4); } S.w = (S.w || 0) + dt; },
   up(f, A, D) { if (f.role === 'blow') { const r = D.lift(); if (r === 'short') A.snd('thud'); } },
   on: {
-    reach(e, A, D, S, X) { A.snd(e.cracked || e.torn ? 'crack' : 'fanfare'); S.done.push(e.to || 'all'); const z = ZONE[e.to]; A.pop(A.W / 2, 164, z ? ({ fields: 'העובדים בשדות פונים הביתה', market: 'התריסים בשוק נסגרים, חנות אחר חנות', houses: 'חלון אחרי חלון: נר דולק' })[e.to] : 'התקיעה עברה על פני כל העיר'); try { X.sparks(TQ.x, TQ.y + 3, TQ.z, 14); } catch (er) { /* */ } },
-    short(e, A) { A.pop(A.W / 2, 164, 'הטבעת נשברה מעל הגגות: עוד נשיפה, ארוכה', '#FFC0A0'); },
-    off(e, A) { A.pop(A.W / 2, 164, 'הקול הלך לצד אחר של העיר: כוונו שוב', '#FFC0A0'); },
-    fish(e, A) { A.snd('chime'); A.pop(A.W / 2, 164, 'כדי לצלות דג קטן... ריח דג צלוי עולה מן הבתים'); },
+    reach(e, A, D, S, X) { A.snd(e.cracked || e.torn ? 'crack' : 'fanfare'); S.done.push(e.to || 'all'); const z = ZONE[e.to]; A.pop(A.W / 2, A.H - 96, z ? ({ fields: 'העובדים בשדות פונים הביתה', market: 'התריסים בשוק נסגרים, חנות אחר חנות', houses: 'חלון אחרי חלון: נר דולק' })[e.to] : 'התקיעה עברה על פני כל העיר'); try { X.sparks(TQ.x, TQ.y + 3, TQ.z, 14); } catch (er) { /* */ } },
+    short(e, A) { A.pop(A.W / 2, A.H - 96, 'הטבעת נשברה מעל הגגות: עוד נשיפה, ארוכה', '#FFC0A0'); },
+    off(e, A) { A.pop(A.W / 2, A.H - 96, 'הקול הלך לצד אחר של העיר: כוונו שוב', '#FFC0A0'); },
+    fish(e, A) { A.snd('chime'); A.pop(A.W / 2, A.H - 96, 'כדי לצלות דג קטן... ריח דג צלוי עולה מן הבתים'); },
     teruah(e, A) { A.snd(e.even ? 'starPop' : 'pop'); },
   },
   snapAt: ['reach'],
@@ -68,13 +68,17 @@ export const TEKIOT_ACT = stationAct({
   draw(A, D, S) {
     const b = D.blast(); const hy = A.H * 0.36;
     if (D.wind) { for (let i = 0; i < 3; i++) { const x = A.W * (0.25 + i * 0.25); A.seg({ x, y: hy - 70 }, { x, y: hy - 30 }, '#5A3A1A', 3); A.rr(x + (D.wind > 0 ? 0 : -34), hy - 70, 34, 16, 3, i % 2 ? '#D02A2A' : '#3A7BD5'); A.disc(x + D.wind * 140, hy - 90 - i * 6, 8, 'rgba(200,200,200,.5)'); } }
-    for (const [k, z] of Object.entries(ZONE)) { const lit = S.done.includes(k) || S.done.includes('all'); A.text(z.icon, A.W * z.x, hy, { px: 30 }); if (lit && k === 'houses') for (let i = 0; i < 8; i++) A.disc(A.W * z.x - 50 + (i % 4) * 32, hy + 26 + Math.floor(i / 4) * 16, 4, '#FFD24A'); if (lit && k === 'market') A.rr(A.W * z.x - 40, hy + 22, 80, 8, 3, '#5A3A1A'); if (lit && k === 'fields') A.text('🚶🚶', A.W * z.x, hy + 30, { px: 16 }); }
+    for (const [k, z] of Object.entries(ZONE)) { const lit = S.done.includes(k) || S.done.includes('all'), zy = A.H * z.y;
+      /* (bodkim 17: the candles were dots in the sky and the shutter a bar over the trumpet: the city's own windows light up, all over the roofs; the stall is gone when it is shut) */
+      if (!(lit && k === 'market')) { A.text(z.icon, A.W * z.x, zy, { px: 34 }); A.text(z.he, A.W * z.x, zy + 26, { px: 13 }); }
+      if (lit && k === 'houses') { S.lit9 = S.lit9 || A.t; const n9 = Math.min(90, (A.t - S.lit9) * 40); for (let i = 0; i < n9; i++) { const u = (i * 0.7549 + 0.4) % 1, v = (i * 0.5698 + 0.13) % 1, x = A.W * (0.5 + 0.49 * u), y = A.H * (0.57 + 0.37 * v), q = 2.4 + 2.8 * v; A.disc(x, y, q * 4, 'rgba(255,190,80,.3)'); A.g.fillStyle = '#FFD978'; A.g.fillRect(x - q * 0.6, y - q, q * 1.2, q * 2); } }
+      if (lit && k === 'fields') A.text('🚶🚶', A.W * z.x + 34, zy + 8, { px: 16 }); }
     // the ring of sound: from the horn (bottom right) toward where the left thumb aims; thin → thick → round
-    const ax = A.W * (0.5 + 0.5 * (D.aim + D.wind)), r = D.ring, hx = A.W * 0.72, hy2 = A.H - 120;
-    if (b && b.k === 'long' && (A.has('blow') || r > 0)) { const x = hx + (ax - hx) * r, y = hy2 + (hy + 40 - hy2) * r, cracked = D.peakEarly > 0.55; A.disc(x, y, 18 + 60 * r, null, cracked ? 'rgba(255,200,160,.8)' : 'rgba(255,240,200,.9)', 2 + 10 * r * (cracked ? 0.5 : 1)); if (cracked) A.seg({ x: x - 20, y: y - 30 }, { x: x + 8, y: y + 10 }, 'rgba(255,190,150,.9)', 2); }
-    if (b && D.lv === 1) { if (b.k === 'teruah') { if (!A.F.size) A.hand(A.W * 0.72, A.H - 60 + 10 * Math.sin(A.t * 9)); } else if (offT(D)) { const s = Math.sign(D.target() - D.aim); guide(A, { x: A.W * 0.25 - s * 60, y: A.H - 60 }, { x: A.W * 0.25 + s * 60, y: A.H - 60 }); } else guide(A, { x: A.W * 0.78, y: A.H - 40 }, { x: A.W * 0.78, y: A.H - 170 }); }
-    A.text('📯', hx, hy2, { px: 40 });
-    A.disc(ax, hy + 52, 10, null, 'rgba(255,230,140,.7)', 3);
+    const ax = A.W * (0.5 + 0.5 * (D.aim + D.wind) + 0.06 * Math.max(0, 1 - Math.abs(D.aim + D.wind) / 0.6)), r = D.ring, hx = A.W * (GOVA1 && TNUOT ? 0.55 : 0.72), hy2 = GOVA1 && TNUOT ? A.H * 0.31 : A.H - 120, ty = b && b.to ? A.H * ZONE[b.to].y + 6 : A.H * 0.6;
+    if (b && b.k === 'long' && (A.has('blow') || r > 0)) { const x = hx + (ax - hx) * r, y = hy2 + (ty - hy2) * r, cracked = D.peakEarly > 0.55; A.disc(x, y, 18 + 60 * r, null, cracked ? 'rgba(255,200,160,.8)' : 'rgba(255,240,200,.9)', 2 + 10 * r * (cracked ? 0.5 : 1)); if (cracked) A.seg({ x: x - 20, y: y - 30 }, { x: x + 8, y: y + 10 }, 'rgba(255,190,150,.9)', 2); }
+    if (b && lost(A, D)) { if (b.k === 'teruah') { if (!A.F.size) A.hand(A.W * 0.72, A.H - 60 + 10 * Math.sin(A.t * 9)); } else if (offT(D)) { const s = Math.sign(D.target() - D.aim); guide(A, { x: A.W * 0.25 - s * 60, y: A.H - 60 }, { x: A.W * 0.25 + s * 60, y: A.H - 60 }); } else guide(A, { x: A.W * 0.78, y: A.H - 40 }, { x: A.W * 0.78, y: A.H - 170 }); }
+    if (!(GOVA1 && TNUOT)) A.text('📯', hx, hy2, { px: 40 });   /* (his own silver trumpet sounds) */
+    A.disc(ax, ty, 24, null, 'rgba(255,230,140,.8)', 3);
     if (b && b.k === 'teruah') for (let i = 0; i < 9; i++) A.disc(A.W / 2 - 120 + i * 30, A.H - 60, 8, i < D.taps.length ? '#FFD24A' : 'rgba(255,240,200,.25)');
   },
 });

@@ -95,10 +95,13 @@ export function makeDrachim(o = {}) {
     if (M.lime <= 0) { M.emit({ k: 'noLime' }); return 'none'; }
     M.lime--; s.lime = true;
     if (!s.g) { M.limeErr++; M.emit({ k: 'stones', i }); } else M.emit({ k: 'ring', i });
-    if (M.spots.filter((x) => x.g).every((x) => x.lime) || M.lime <= 0) M.closeGraves();
+    if (M.spots.filter((x) => x.g).every((x) => x.lime)) M.closeGraves(); else if (M.lime <= 0) { M.lime = 1; M.emit({ k: 'moreLime' }); }   /* (bodkim 17: the lime ran out with a grave unmarked, and the round went on) */
     return s.g ? 'ok' : 'wrong';
   };
   M.closeGraves = () => { if (M.phase !== 'graves') return null; M.missed = M.spots.filter((x) => x.g && !x.lime).length; M.add(by(M.limeErr + M.missed * 2, 1), 'graves'); M.phase = 'pit'; M.emit({ k: 'pit' }); return 'ok'; };
+  /** the first grave still without lime (−1: all are marked), and is the patch fit for a cart */
+  M.unmarked = () => M.spots.findIndex((x) => x.g && !x.lime);
+  M.fit = () => Math.abs(M.level) <= 0.15;
   /** the pit: pour (`a` of gravel), then tamp — each tamp settles the top */
   M.pour = (a) => { if (M.phase !== 'pit') return null; M.level = clamp(M.level + a, -1, 0.6); M.gravel++; return M.level; };
   M.tamp = () => { if (M.phase !== 'pit' || M.level < -0.6) return null; M.level -= 0.06 * Math.max(0, M.level + 0.6); M.tamps++; M.emit({ k: 'thump' }); return M.level; };
@@ -107,7 +110,7 @@ export function makeDrachim(o = {}) {
   return M;
 }
 
-export const TZ = Object.freeze({ FAST: 0.75, TIGHT: 0.45 });
+export const TZ = Object.freeze({ FAST: 0.78, TIGHT: 0.45 });
 export function makeTzon(o = {}) {
   const lv = o.lv | 0 || 1;
   const N = lv === 1 ? 6 : lv === 2 ? 12 : 20;
@@ -122,10 +125,10 @@ export function makeTzon(o = {}) {
     if (M.caravan === 'coming' && M.at >= 0.7) { M.caravan = 'crossing'; M.cross = 0; M.emit({ k: 'caravan' }); }
     if (M.caravan === 'crossing') { M.cross += dt; if (push > 0.15 && M.at >= 0.72) { M.waited = false; M.lose('caravan'); } if (M.cross >= 3) { M.caravan = 'gone'; M.emit({ k: 'passed' }); } if (M.at >= 0.72) return 'wait'; }
     M.spread = clamp(M.spread + (push > 0.5 ? 0.25 : -0.3) * dt + (dog ? -0.15 * dt : 0.05 * dt), 0.15, 1);
-    if (push > TZ.FAST) { M.hold += dt; if (M.hold > 0.6) { M.hold = 0; M.lose('rocks'); } } else M.hold = 0;
+    if (push > TZ.FAST) { M.hold += dt; if (M.hold > 1) { M.hold = 0; M.lose('rocks'); } } else M.hold = 0;
     if (z === 'field' && dog !== 1) { M.wander += dt; if (M.wander > 1.2) { M.wander = 0; M.emit({ k: 'grain' }); M.fieldSlip = (M.fieldSlip | 0) + 1; return 'grain'; } }
     if (z === 'bridge' && M.spread > TZ.TIGHT && push > 0.2 && M.bridgeHit < 3) { M.bridgeHit++; M.emit({ k: 'jam' }); M.at = 0.55; M.spread = TZ.TIGHT - 0.15; return 'jam'; }
-    M.at = clamp(M.at + push * dt * 0.06, 0, 1);
+    M.at = clamp(M.at + push * dt * 0.09, 0, 1);
     if (M.at >= 1) return M.gate();
     return 'walk';
   };

@@ -13,7 +13,7 @@ import { NASHIM, PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { at } from '../h159/yad159.js'; import { nazirMen, NAZCAM, metzoraMen, METCAM, bechorMan, sideCam, tzerufMen, YI } from './yad161.js';   // ── bamai-3 ──
-import { guide, stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
+import { guide, lost, stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
 const K5 = S5.card5;
 const pop = (A, s, bad) => A.pop(A.W / 2, 164, s, bad ? '#FFC0A0' : undefined);
@@ -146,7 +146,7 @@ export const METZORA_ACT = stationAct({
   draw(A, D, S) {
     S.bt = [];
     if (D.phase === 'id') { panel(A, A.W / 2 - 160, 130, 320, 90, 'הביא'); A.text(D.rich ? '🐑 🐑 🐑 · 🫙 לוג שמן' : '🐑 · 🕊 🕊 · 🫙 לוג שמן', A.W / 2, 180, { px: 22 }); S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '💰', 'עשיר'), go: () => D.say('rich') }, { ...bigBtn(A, A.left().x, A.left().y, '🤲', 'עני'), go: () => D.say('poor') }]; }
-    if (D.lv === 1 && D.phase === 'wave') guide(A, { x: A.W * 0.62, y: A.H - 40 }, { x: A.W * 0.62, y: A.H - 150 });
+    if (lost(A, D) && D.phase === 'wave') guide(A, { x: A.W * 0.62, y: A.H - 40 }, { x: A.W * 0.62, y: A.H - 150 });
     if (D.phase === 'wave') A.text(`🐑 🫙  ⇡⇣  ${D.waves}/2`, A.W / 2, A.H / 2 + (OR ? 110 : 0) + (GOVA1 && A.has('wave') ? Math.max(-90, Math.min(20, A.has('wave').y - A.has('wave').y0)) : 0), { px: OR ? 46 : 28 });
     if (['blood', 'sprinkle', 'oil', 'head'].includes(D.phase)) {
       if (D.done) return; const P = LPW(A, S), s = P.s;
@@ -156,7 +156,7 @@ export const METZORA_ACT = stationAct({
       else {
       A.disc(P.head.x, P.head.y, 40 * s, 'rgba(232,200,160,.95)', '#8A6A3A', 3); A.rr(P.cx - 60 * s, P.cy - 100 * s, 120 * s, 220 * s, 30 * s, 'rgba(240,236,224,.9)', '#B0A080', 2);
       for (const part of ['ear', 'thumb', 'toe']) for (const sd of ['L', 'R']) { const q = P[part][sd], done = sd === 'R' && (D.blood.includes(part) || D.oil.includes(part)); A.disc(q.x, q.y, 16, done ? (D.oil.includes(part) ? 'rgba(220,190,80,.95)' : 'rgba(160,20,30,.9)') : 'rgba(232,200,160,.9)', '#8A6A3A', 2); } }
-      if (D.lv === 1 && (D.phase === 'blood' || D.phase === 'oil')) { A.text('ימינו', P.thumb.R.x - 60, P.thumb.R.y + 34, { px: 16 }); const m = ['ear', 'thumb', 'toe'].find((q) => !D[D.phase].includes(q)); if (m) { const q = P[m].R; guide(A, { x: q.x - 34, y: q.y + 26 }, q); } }
+      if (lost(A, D) && (D.phase === 'blood' || D.phase === 'oil')) { A.text('ימינו', P.thumb.R.x - 60, P.thumb.R.y + 34, { px: 16 }); const m = ['ear', 'thumb', 'toe'].find((q) => !D[D.phase].includes(q)); if (m) { const q = P[m].R; guide(A, { x: q.x - 34, y: q.y + 26 }, q); } }
       if (D.phase === 'sprinkle') { S.bt = [{ ...bigBtn(A, A.left().x, A.left().y, '🫙', 'מן הכף ⇡', true), go: () => {} }]; for (let i = 0; i < 7; i++) { const x = A.W / 2 - 100 + i * 26, y = A.H - 26, on = i < D.sprinkles; A.disc(x, y, 9, on ? '#E8C24A' : 'rgba(30,20,10,.45)', on ? '#FFF3B0' : '#B89A50', 2); }   /* (oil is golden; these were blue drops of water) */ if (D.sprinkles < 2) guide(A, A.left(), { x: A.left().x + 20, y: A.left().y - 130 }); A.text('⇡ קודש הקדשים', A.W - 110, 200, { px: 14 }); const fd = A.has('drop'), B0 = S.bt[0]; if (fd && B0 && Math.hypot(fd.x0 - B0.x, fd.y0 - B0.y) < 80) { A.seg({ x: B0.x, y: B0.y }, fd, 'rgba(230,200,90,.5)', 4); A.disc(fd.x, fd.y, 9, 'rgba(240,205,80,.95)', '#FFF3B0', 2); }   /* (rule 67 r2 ChatGPT: the finger visibly dipped in the palm's oil for each sprinkle) */ }
     }
   },
@@ -195,7 +195,7 @@ export const BECHOR_ACT = stationAct({
       A.text('🧍', at.x + (S.shake != null && A.t - S.shake < 0.4 ? 6 * Math.sin(A.t * 60) : 0), at.y, { px: 30, stroke: false });
       S.bt = [{ ...bigBtn(A, R.x, R.y, '🩸', 'מתן אחת'), go: () => { if (GOVA1 && S.here9 && !S.here9()) { pop(A, 'רגע, הוא הולך לשם'); return; } if (S.give9) S.give9(); const r = D.give(); A.snd(r === 'ok' ? 'chime' : 'thud'); } }];
     }
-    if (D.phase === 'blood' && D.lv === 1 && S.here9 && S.here9()) guide(A, { x: R.x - 40, y: R.y + 44 }, R);
+    if (D.phase === 'blood' && lost(A, D) && S.here9 && S.here9()) guide(A, { x: R.x - 40, y: R.y + 44 }, R);
     if (D.phase === 'eat') S.bt = [{ ...bigBtn(A, R.x, R.y, '👨‍🦲', 'הכהנים'), go: () => D.eatBy('kohen') }, { ...bigBtn(A, L.x, L.y, '👪', 'הבעלים'), go: () => D.eatBy('owner') }];
   },
 });

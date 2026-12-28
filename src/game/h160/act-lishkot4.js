@@ -12,7 +12,7 @@ import { makeLechem, makeBenachiya, makeNeilah, LP, BA, GATE_NAMES } from './m-l
 import { makeShichin, makeAma, SC, AM } from './m-mayim.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { lechemMan, benachiyaMan, neilahMen, gateCam9 } from './yad160b.js';   // ── bamai-3 ──
-import { stationAct, S4, FL, kohenMesh, guide, panel, bigBtn, hitBtn } from './kit160.js';
+import { stationAct, S4, FL, kohenMesh, guide, lost, panel, bigBtn, hitBtn } from './kit160.js';
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-8 ──
 import { tableMesh } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { aqueduct, well, hillside, ditch, cistern } from '../olam/tnu-sade.js'; import { tavla } from '../olam/tnu-tavla.js';   // ── tzevet-10 ──
 
@@ -246,7 +246,7 @@ export const AMA_ACT = stationAct({
     if (D.kind === 'leak' && D.wetPatch() != null) { const x = shaftX(A, D, Math.min(D.shafts - 1, D.wetPatch())); A.disc(x + 20, y - 26, 16, 'rgba(80,140,200,.35)'); }
     for (let i = 0; i < D.shafts; i++) { const x = shaftX(A, D, i), o = D.opened[i]; if (OR) { well(A, x, y, !!o, o === 'flow', A.t); if (!o) A.text(String(i + 1), x, y - 128, { px: 17 }); } else { A.rr(x - 16, y - 90, 32, 80, 8, o ? 'rgba(40,30,20,.9)' : 'rgba(160,150,130,.9)', '#E9C46A', 2); A.text(o === 'flow' ? '💧' : o === 'dry' ? '—' : String(i + 1), x, y - 50, { px: 18 }); } if (D.phase === 'find' && i < D.shafts) { const mx = i + 1 < D.shafts ? (x + shaftX(A, D, i + 1)) / 2 : x - 50; A.text('⬇', mx, y + 60, { px: 18, c: '#FFE9A0' }); } }
     if (D.phase === 'find') A.text(`פתיחות ${D.opens} · יעד ${D.par}`, A.W / 2, y + 110, { px: 14 });
-    if (D.phase === 'find' && D.lv === 1 && !A.F.size) { const { a, b } = span(D); if (b - a > 1) { const i = Math.floor((a + b) / 2); A.hand(shaftX(A, D, i), y - 40); } else A.hand(a + 1 < D.shafts ? (shaftX(A, D, a) + shaftX(A, D, a + 1)) / 2 : shaftX(A, D, a) - 50, y + 66); }
+    if (D.phase === 'find' && lost(A, D) && !A.F.size) { const { a, b } = span(D); if (b - a > 1) { const i = Math.floor((a + b) / 2); A.hand(shaftX(A, D, i), y - 40); } else A.hand(a + 1 < D.shafts ? (shaftX(A, D, a) + shaftX(A, D, a + 1)) / 2 : shaftX(A, D, a) - 50, y + 66); }
     if (D.phase === 'fix' && !D.done) {   // (the fix by hand: the blockage swept in three swipes, the leak sealed by a long press with lime)
       const sp = shaftX(A, D, Math.min(D.shafts - 1, Math.floor(D.fault))) - 40; A.disc(sp, y, 30 + 3 * Math.sin(A.t * 5), null, '#FFD24A', 3);
       A.text(`🧹 החלקות ${S.sw | 0}/3${D.lv === 3 ? '   ·   🧱 לחיצה ארוכה' : ''}`, A.W / 2, Math.min(y + 150, A.H - 14), { px: 15 }); if (D.kind === 'block') guide(A, { x: sp - 60, y: y + 6 }, { x: sp + 70, y: y + 6 }); if (S.hold) A.disc(sp, y, 34 * Math.min(1, (A.t - S.hold) / 0.9), 'rgba(230,230,220,.6)'); }

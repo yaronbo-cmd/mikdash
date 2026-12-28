@@ -129,6 +129,9 @@ export function guide(A, a, b) {
   const t = A.t - (A.guide0 || 0) - 1; if (t < 0) return;
   const u = Math.min(1, (t % 2.4) / 1.5), e = u * u * (3 - 2 * u); A.hand(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e);
 }
+/** is it time for the teaching hand: always in round 1, and in every other round after `s` seconds without a finger (bodkim 17: from round 2 on it
+ *  never came back to a child who was stuck) */
+export function lost(A, D, s = 7) { if (A.F.size || A.lost0 == null) A.lost0 = A.t; return D.lv === 1 || A.t - A.lost0 > s; }
 /** the caption's line in a station of the shift, right under the hint (the picture's work begins below it) */
 export const CAP = 106;
 /** the world quiet for an act (rule: no idle figures; the altar's smoke column was a white wall over the altar's top at night): the

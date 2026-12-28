@@ -56,7 +56,8 @@ function popQueue(A) {
 const stationAct = (spec) => {
   const L = spec.law, out = { ...spec };
   const fr0 = spec.frame; out.frame = (dt, A, D, S, X) => { popQueue(A); A.q8tick(); if (fr0) fr0(dt, A, D, S, X); };
-  if (L) { out.law = null; out.draw = (A, D, S, X) => { lawFit(A, typeof L === 'function' ? L(D, S) : L); if (spec.draw) spec.draw(A, D, S, X); }; }
+  /* (bodkim 17: with spec.lawFor the law stays that many seconds, the hint waits under it and then takes its place) */
+  if (L) { out.law = null; out.lawFor = 0; out.draw = (A, D, S, X) => { const on9 = !spec.lawFor || A.t < spec.lawFor; if (spec.lawFor) A.hintY = on9 ? 90 : 52; if (on9) lawFit(A, typeof L === 'function' ? L(D, S) : L); if (spec.draw) spec.draw(A, D, S, X); }; }
   if (typeof spec.cam === 'function') {
     out.frame0 = out.frame;
     out.cam = (A, D, S) => { const c = spec.cam(A, D, S); S.camK = camKey(c); return c; };
@@ -354,7 +355,7 @@ export const TEKIOTRH_ACT = stationAct({
   stand: { x: TQ.x + 4, z: TQ.z + 3 }, quiet: { x0: TQ.x - 8, x1: TQ.x + 8, z0: TQ.z - 8, z1: TQ.z + 8 },
   model: (lv, n, X) => makeTekiot({ lv, n, taanit: !!feed164(X).taanit }),
   place: () => ({ x: TQ.x, y: (TQ.y || FL) + 3, z: TQ.z }),
-  cam: () => (GOVA1 && TNUOT ? { eye: [TQ.x + 7.4, FL + 3.3, TQ.z + 5.2], aim: [TQ.x + 0.5, FL + 2.0, TQ.z + 0.25] } : TNUOT ? { eye: [TQ.x + 8.6, FL + 3.7, TQ.z + 3.4], aim: [TQ.x, FL + 2.7, TQ.z] } : TQ.cam),   // ── tzevet-7 ── (their faces, and the horns at their mouths)
+  cam: () => (GOVA1 && TNUOT ? { eye: [TQ.x + 8.9, FL + 3.5, TQ.z + 6.2], aim: [TQ.x + 0.5, FL + 2.75, TQ.z + 0.25] } : TNUOT ? { eye: [TQ.x + 8.6, FL + 3.7, TQ.z + 3.4], aim: [TQ.x, FL + 2.7, TQ.z] } : TQ.cam),   // ── tzevet-7 ── (their faces, and the horns at their mouths)
   build(A, D, S) { S.demo = D.phase === 'listen' ? 0 : null; if (GOVA1 && TNUOT) { toke9(A, D, S); return; } try { for (let i = -1; i <= 1; i++) { const k = kohenMesh(A); k.position.set(TQ.x, FL, TQ.z + i * (TNUOT ? 2.5 : 1.6)); if (PB) k.rotation.y = Math.PI / 2; if (TNUOT) (S.m7 = S.m7 || []).push(k); } if (TNUOT) horns7(A, D, S); } catch (e) { /* */ } },
   claim(f, A, D) { if (D.phase !== 'blow') return null; const hand = f.x < A.W / 2 ? 'L' : 'R'; D.press(hand, A.t); return hand; },
   up(f, A, D) { if (f.role === 'L' || f.role === 'R') { const r = D.release(f.role, A.t); if (r === 'again') A.snd('thud'); } },
@@ -379,7 +380,7 @@ export const TEKIOTRH_ACT = stationAct({
   },
   snapAt: ['setDone'],
   hint(D) { if (D.phase === 'listen') return 'הקשיבו לסדר אחד, פעם אחת'; return D.blast() === 'terua' ? 'תרועה: שלוש הקשות קצרות בימין' : D.lv === 1 ? 'החזיקו שני אגודלים יחד. שמאל מרים ראשון, ימין נשאר' : 'תקיעה: שני אגודלים יחד, שמאל ראשון, ימין כשלוש תרועות'; },
-  law: (D) => (D.taanit ? 'שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות (ראש השנה ג, ד)' : 'שופר מאריך וחצוצרות מקצרות, שמצות היום בשופר (ראש השנה ג, ג)'),
+  law: (D) => (D.taanit ? 'שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות (ראש השנה ג, ד)' : 'שופר מאריך וחצוצרות מקצרות, שמצות היום בשופר (ראש השנה ג, ג)'), lawFor: 8,
   draw(A, D, S) {
     const cy = A.H / 2 + 10, mid = D.mid, side = D.sides;
     let Lon = !!(D.L && D.L.t1 == null), Ron = !!(D.R && D.R.t1 == null) || (D.blast() === 'terua' && D.taps.some((y) => y.t1 == null));
@@ -390,6 +391,7 @@ export const TEKIOTRH_ACT = stationAct({
     else { instr(A, A.W / 2 - 150, cy, 'shofarot', Lon, -1); instr(A, A.W / 2 + 150, cy, 'shofarot', Lon, 1); }
     }
     if (D.guide && D.R && D.R.t1 == null) { const n = D.echoes(A.t - D.R.t0); for (let k = 0; k < n; k++) { A.seg({ x: 40 + k * 70, y: 170 }, { x: 70 + k * 70, y: 140 }, 'rgba(200,180,140,.8)', 5); A.seg({ x: 70 + k * 70, y: 140 }, { x: 100 + k * 70, y: 170 }, 'rgba(200,180,140,.8)', 5); A.disc(70 + k * 70, 140, 16 + 8 * Math.sin(A.t * 8), null, 'rgba(255,240,200,.6)', 2); } }   // (the hills answer, one by one)
+    if (D.phase === 'blow' && D.lv === 1 && !A.F.size) { const u = (A.t % 3) / 3, w = 14 * Math.max(0, Math.sin(u * 6.283)); if (D.blast() !== 'terua') { if (u < 0.75) A.hand(A.left().x, A.left().y + 30 - w); A.hand(A.right().x, A.right().y + 30 - w); } else A.hand(A.right().x, A.right().y + 20 + 10 * Math.sin(A.t * 9)); }
     A.disc(A.left().x, A.left().y, 50, D.L && D.L.t1 == null ? 'rgba(200,200,220,.4)' : 'rgba(30,20,10,.4)', '#C9CED6', 3);
     A.disc(A.right().x, A.right().y, 50, Ron ? 'rgba(255,220,120,.4)' : 'rgba(30,20,10,.4)', '#FFD24A', 3);
   },

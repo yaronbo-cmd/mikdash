@@ -13,7 +13,7 @@
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeTekiot, makePanim, makeMusafs, makeChaluka, AIMS, ORDER_DAY } from './m-shabbat.js';
 import { phrase, chant, person, hands as reachOut } from './voice162.js';
-import { stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
+import { guide, stationAct, S6, FL, kohenMesh, bigBtn, hitBtn, inRect, loaf, bazich, clamp, feed162 } from './kit162.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-9 ──
 import { panim3, chaluka3 } from '../olam/tnu-lechem.js';   // ── tzevet-9 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { musafsMen, MUSCAM } from './yad162.js';   // ── bamai-3 ──
@@ -36,12 +36,14 @@ export function trumpet7(A, k) {
   g.castShadow = true; A.G.add(g); const y = k.rotation.y, d = new T.Vector3(Math.sin(y) * 0.985, 0.17, Math.cos(y) * 0.985), o = new T.Vector3(k.position.x + Math.sin(y) * 0.42, k.position.y + 2.55, k.position.z + Math.cos(y) * 0.42);
   g.position.copy(o); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); k.userData.own7 = true; k.userData.dmutAct = null; const at = (s) => ({ x: o.x + d.x * s, y: o.y + d.y * s - 0.04, z: o.z + d.z * s }), H = { R: new T.Vector3().copy(at(0.3)), L: new T.Vector3().copy(at(0.75)) }; k.userData.dmutReach = () => { const y = mouthY(A, k); if (y != null) { const e = k.position.y + y - o.y; o.y += e; g.position.y += e; H.R.y += e; H.L.y += e; } return H; };
 }
+/** is the sound aimed away from the part of the city it is meant for */
+const offT = (D) => { const t = D.target(); return t != null && Math.abs(D.aim - t) > 0.15; };
 export const TEKIOT_ACT = stationAct({
   k: 'tekiot', walk: 'בית התקיעה · פינת הר הבית',
   stand: { x: TQ.x + 2, z: TQ.z - 2 }, quiet: false,
   model: (lv, n) => makeTekiot({ lv, n }),
   place: () => ({ x: TQ.x, y: TQ.y + 2, z: TQ.z }),
-  cam: () => GOVA1 && TNUOT ? { eye: [TK7.x - 4.1, TK7.y + 3.3, TK7.z - 4.4], aim: [TK7.x - 0.9, TK7.y + 2.25, TK7.z + 0.4] } : TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
+  cam: () => GOVA1 && TNUOT ? { eye: [TK7.x - 4.1, TK7.y + 3.3, TK7.z - 4.4], aim: [TK7.x - 0.9, TK7.y + 2.95, TK7.z + 0.4] } : TNUOT ? { eye: [TK7.x + 8.5, TK7.y + 6.6, TK7.z - 4], aim: [TK7.x + 8.5 - 95, TK7.y + 6.6 - 30, TK7.z - 4 + 72] } : TQ.cam,   // ── tzevet-9 ── (over his shoulder: nobody was seen blowing)
   build(A, D, S) { if (GOVA1 && TNUOT) { S.k = ish(A, 'kohen-shura', TK7.x, TK7.y, TK7.z, -0.95); S.q9 = nagan(S.k, 'chatzotzra', { seed: 4 }); S.ring = []; S.done = []; return; }   // ── leviim ──
     S.k = kohenMesh(A); S.k.position.set(TQ.x, TQ.y, TQ.z); S.k.rotation.y = TNUOT ? -0.95 : 0.8; if (TNUOT) { S.k.position.set(TK7.x, TK7.y, TK7.z); trumpet7(A, S.k); } S.ring = []; S.done = []; },
   claim(f, A, D, S) {
@@ -62,7 +64,7 @@ export const TEKIOT_ACT = stationAct({
     teruah(e, A) { A.snd(e.even ? 'starPop' : 'pop'); },
   },
   snapAt: ['reach'],
-  hint(D) { const b = D.blast(); if (!b) return ''; if (b.k === 'teruah') return 'תרועה: תשע הקשות קצרות, בקצב אחד'; return `${b.to ? `כוונו בשמאל אל ${ZONE[b.to].he}. ` : ''}ימין: החליקו למעלה לאט, החזיקו, והורידו לסיום`; },
+  hint(D) { const b = D.blast(); if (!b) return ''; if (b.k === 'teruah') return 'תרועה: תשע הקשות קצרות, בקצב אחד'; if (b.to && D.lv === 1 && !D.ring) return offT(D) ? `שמאל: גררו את העיגול אל ${ZONE[b.to].he}` : 'ימין: החליקו למעלה לאט, והחזיקו'; return `${b.to ? `כוונו בשמאל אל ${ZONE[b.to].he}. ` : ''}ימין: החליקו למעלה לאט, החזיקו, והורידו לסיום`; },
   draw(A, D, S) {
     const b = D.blast(); const hy = A.H * 0.36;
     if (D.wind) { for (let i = 0; i < 3; i++) { const x = A.W * (0.25 + i * 0.25); A.seg({ x, y: hy - 70 }, { x, y: hy - 30 }, '#5A3A1A', 3); A.rr(x + (D.wind > 0 ? 0 : -34), hy - 70, 34, 16, 3, i % 2 ? '#D02A2A' : '#3A7BD5'); A.disc(x + D.wind * 140, hy - 90 - i * 6, 8, 'rgba(200,200,200,.5)'); } }
@@ -70,6 +72,7 @@ export const TEKIOT_ACT = stationAct({
     // the ring of sound: from the horn (bottom right) toward where the left thumb aims; thin → thick → round
     const ax = A.W * (0.5 + 0.5 * (D.aim + D.wind)), r = D.ring, hx = A.W * 0.72, hy2 = A.H - 120;
     if (b && b.k === 'long' && (A.has('blow') || r > 0)) { const x = hx + (ax - hx) * r, y = hy2 + (hy + 40 - hy2) * r, cracked = D.peakEarly > 0.55; A.disc(x, y, 18 + 60 * r, null, cracked ? 'rgba(255,200,160,.8)' : 'rgba(255,240,200,.9)', 2 + 10 * r * (cracked ? 0.5 : 1)); if (cracked) A.seg({ x: x - 20, y: y - 30 }, { x: x + 8, y: y + 10 }, 'rgba(255,190,150,.9)', 2); }
+    if (b && D.lv === 1) { if (b.k === 'teruah') { if (!A.F.size) A.hand(A.W * 0.72, A.H - 60 + 10 * Math.sin(A.t * 9)); } else if (offT(D)) { const s = Math.sign(D.target() - D.aim); guide(A, { x: A.W * 0.25 - s * 60, y: A.H - 60 }, { x: A.W * 0.25 + s * 60, y: A.H - 60 }); } else guide(A, { x: A.W * 0.78, y: A.H - 40 }, { x: A.W * 0.78, y: A.H - 170 }); }
     A.text('📯', hx, hy2, { px: 40 });
     A.disc(ax, hy + 52, 10, null, 'rgba(255,230,140,.7)', 3);
     if (b && b.k === 'teruah') for (let i = 0; i < 9; i++) A.disc(A.W / 2 - 120 + i * 30, A.H - 60, 8, i < D.taps.length ? '#FFD24A' : 'rgba(255,240,200,.25)');

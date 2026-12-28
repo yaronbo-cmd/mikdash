@@ -16,7 +16,7 @@ import { OR } from '../olam/tnu-or.js'; import { land, pothole } from '../olam/t
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { KEVER } from '../olam/simanim.js';   // ── tzevet-4 ── (a heap of stones whitened with lime, not an urn)
 import { makeParochet, makeKaroz, makeDrachim, makeTzon, GROUPS, PR } from './m-lishkot5.js';
-import { stationAct, S5, FL, kohenMesh, panel, bigBtn, hitBtn } from './kit161.js';
+import { stationAct, S5, FL, kohenMesh, guide, panel, bigBtn, hitBtn } from './kit161.js';
 
 const PC = S5.parochet, KZ = S5.karoz, MP = S5.map, HF = S5.hfloor;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -48,14 +48,16 @@ export const PAROCHET_ACT = stationAct({
     S.bt = []; const cx = A.W / 2, cy = A.H / 2 + 20;
     // the curtain's piece: rows of the weave in four colours; the tear in the middle
     const cw = Math.min(460, A.W - 260), ch = Math.min(280, A.H - 220), x0 = cx - cw / 2, y0 = cy - ch / 2;
-    const W2 = GOVA1 && A.g; if (W2) clothPatch(A.g, x0, y0, cw, ch, D.phase === 'weave' ? Math.max(0, 1 - D.r / D.rows.length) : 0.75 + 0.4 * D.tear, A.t); else A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);   // ── bamai-2 ──
+    const W2 = GOVA1 && A.g; if (W2) clothPatch(A.g, x0, y0, cw, ch, D.phase !== 'pull' && D.phase !== 'twist' && D.phase !== 'thread' ? Math.max(0, 1 - D.r / D.rows.length) : 0.75 + 0.4 * D.tear, A.t); else A.rr(x0, y0, cw, ch, 10, 'rgba(70,40,110,.92)', '#E9C46A', 3);   // ── bamai-2 ──
     if (!W2) for (let r = 0; r < 12; r++) A.seg({ x: x0 + 6, y: y0 + 12 + r * (ch - 24) / 11 }, { x: x0 + cw - 6, y: y0 + 12 + r * (ch - 24) / 11 }, KINDS4[r % 4], 3);
     if (D.phase === 'pull') { const len = D.pulled / D.target(); if (W2) { const q = 8 * Math.sin(A.t * 3); woolThread(A.g, [[cx - 6, cy - 6], [cx + 5, cy + 16], [cx - q * 0.5, cy + 40 + len * 90], [cx + q, cy + 46 + len * 180]], 6); } else { A.rr(cx - 30 - 8 * D.tear, cy - 40, 60 + 16 * D.tear, 80, 20, 'rgba(20,10,30,.95)'); A.seg({ x: cx, y: cy }, { x: cx + 8 * Math.sin(A.t * 3), y: cy + 40 + len * 180 }, '#C8B8E8', 4); } }
     if (D.phase === 'twist') { if (!W2) A.rr(cx - 30, cy - 40, 60, 80, 20, 'rgba(20,10,30,.95)'); const n = D.strands; if (W2) { woolThread(A.g, [[cx, cy], [cx + 3 * Math.sin(A.t * 4), cy + 60], [cx, cy + 112]], 3 + n * 0.36); for (let i = n; i < 24; i++) { const a = (i / 24) * 6.2832 + D.turns * 2; woolThread(A.g, [[cx, cy + 112], [cx + 22 * Math.cos(a + 0.5), cy + 118 + 18 * Math.sin(a + 0.5)], [cx + 50 * Math.cos(a), cy + 124 + 40 * Math.sin(a)]], 2, [KINDS4[i % 4]]); } } else for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + D.turns * 2, rr = i < n ? 10 + (24 - n) * 0.3 : 46; A.seg({ x: cx, y: cy }, { x: cx + rr * Math.cos(a), y: cy + 120 + rr * Math.sin(a) }, KINDS4[i % 4], i < n ? 3 : 1.5); } S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪡', 'השחילו', n >= 18), go: () => D.startWeave() }]; }
+    if (D.lv === 1 && D.phase === 'pull') guide(A, { x: cx + 30, y: cy - 10 }, { x: cx + 30, y: cy + 110 });
+    if (D.lv === 1 && D.phase === 'twist' && !A.F.size) { if (D.strands >= 18) guide(A, { x: A.right().x - 30, y: A.right().y + 40 }, A.right()); else { const a = A.t * 2.2; A.hand(cx + 70 * Math.cos(a), cy + 70 * Math.sin(a)); } }
     if (D.phase === 'weave') {
       const rows = D.rows, cs = Math.min(36, (cw - 40) / rows[0].length);
       rows.forEach((row, r) => row.forEach((ou, c) => { const x = x0 + 20 + c * cs, y = cy - 50 + r * 44; const done = r < D.r || (r === D.r && c < D.c); const ref = D.lv > 1 && r !== D.r; if (W2) { const g = A.g, on = ou === 'o' && (done || ref || D.lv === 1); g.save(); g.fillStyle = 'rgba(14,8,20,.55)'; g.fillRect(x - 2, y - 7, cs, 44); const V = () => { g.fillStyle = '#5C2A6E'; g.beginPath(); g.roundRect(x + cs * 0.28, y - 7, cs * 0.4, 44, 5); g.fill(); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + cs * 0.36, y - 7, 3, 44); }, H = (al) => { g.globalAlpha = al; g.fillStyle = KINDS4[(r + 3) % 4]; g.beginPath(); g.roundRect(x - 2, y + 5, cs, 19, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1.4; for (let k = 3; k < cs; k += 7) { g.beginPath(); g.moveTo(x + k - 5, y + 23); g.lineTo(x + k, y + 6); g.stroke(); } g.globalAlpha = 1; }; if (on) { V(); H(done || ref ? 1 : 0.5); } else { if (done || ref || D.lv === 1) H(done || ref ? 0.9 : 0.35); V(); } if (r === D.r && c === D.c) { g.strokeStyle = '#FFD24A'; g.lineWidth = 3; g.beginPath(); g.roundRect(x - 3, y - 9, cs + 2, 48, 8); g.stroke(); } g.restore(); return; } A.rr(x, y, cs - 4, 30, 6, ou === 'o' && (done || ref || D.lv === 1) ? '#E9D8A8' : 'rgba(30,20,40,.8)', r === D.r && c === D.c ? '#FFD24A' : '#5A4A6A', r === D.r && c === D.c ? 3 : 1); }));
-      S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '⬆', 'מעל'), go: () => D.pass('o') }, { ...bigBtn(A, A.left().x, A.left().y, '⬇', 'מתחת'), go: () => D.pass('u') }];
+      S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '⬆', 'מעל'), go: () => D.pass('o') }, { ...bigBtn(A, A.left().x, A.left().y, '⬇', 'מתחת'), go: () => D.pass('u') }]; if (D.lv === 1 && D.c < 3) { const b = D.want() === 'o' ? A.right() : A.left(); guide(A, { x: b.x - 26, y: b.y + 40 }, b); }
     }
   },
 });
@@ -100,6 +102,7 @@ export const KAROZ_ACT = stationAct({
   on: { order(e, A) { pop(A, `קודם: ${G_NM[e.want]}`, 1); A.buzz(30); }, part(e, A, D, S) { S.ans[e.g] = 0; pop(A, 'רק חלק זז: מישהו חסר בקבוצה', 1); }, answer(e, A, D, S) { S.ans[e.g] = 0; A.buzz(15); }, join(e, A) { A.snd('ui'); }, fever(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(-20, FL + 4, 0, 40); } catch (er) { /* */ } pop(A, 'שלוש קריאות — וכל העזרה מסתדרת!'); } },
   hint(D) { return `החזיקו על: ${G_NM[D.now()] || ''}${D.lv >= 2 ? ' · חסר מישהו? הקישו עליו' : ''}`; },
   draw(A, D, S) {
+    if (D.lv === 1 && D.now() && !A.F.size) { const b = kzBox(A, D).find((q) => q.g === D.now()); if (b) guide(A, { x: b.x + b.w / 2 - 24, y: b.y + b.h }, { x: b.x + b.w / 2, y: b.y + b.h - 14 }); }
     kzBox(A, D).forEach((b) => {
       const done = D.calls.indexOf(b.g) < D.ci, a = S.ans[b.g] == null ? 0 : S.ans[b.g], hold = A.has('call');
       A.rr(b.x, b.y, b.w, b.h, 16, done ? 'rgba(60,90,60,.75)' : 'rgba(40,30,60,.75)', hold && hold.data && hold.data.g === b.g ? '#FFD24A' : '#8A7A9A', 3);
@@ -131,10 +134,11 @@ export const DRACHIM_ACT = stationAct({
     S.bt = [];
     if (OR && D.phase === 'choose') land(A, 'dr3', (h) => { h.meadow(3); for (let i = 0; i < 3; i++) { const y = 150 + i * 70; h.road([[-20, y + 6], [A.W * 0.25, y - 5], [A.W * 0.5, y + 5], [A.W * 0.75, y - 5], [A.W + 20, y + 4]], 42, i * 40); } });
     if (D.phase === 'choose') D.loads.forEach((l, i) => { const y = 150 + i * 70; if (!OR) A.rr(120, y - 20, A.W - 240, 40, 20, 'rgba(180,160,120,.8)', '#8A6A3A', 2); for (let j = 0; j < l; j++) A.text('🚶', 150 + ((j * 47 + A.t * 30) % (A.W - 300)), y, { px: 16, stroke: false }); });
-    if (D.phase === 'graves') { if (OR) land(A, 'dr4', (h) => { h.meadow(8); h.road([[-20, A.H * 0.84], [A.W * 0.3, A.H * 0.8], [A.W * 0.6, A.H * 0.86], [A.W + 20, A.H * 0.8]], 74, 5); }); else A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? KEVER : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
+    if (D.phase === 'graves') { if (OR) land(A, 'dr4', (h) => { h.meadow(8); h.road([[-20, A.H * 0.84], [A.W * 0.3, A.H * 0.8], [A.W * 0.6, A.H * 0.86], [A.W + 20, A.H * 0.8]], 74, 5); }); else A.rr(60, 150, A.W - 120, A.H - 300, 20, 'rgba(90,130,70,.55)', '#6A8A4A', 2); drSpots(A, D).forEach((p, i) => { const s = D.spots[i]; A.text(s.g ? (s.seen ? KEVER : '🌿') : (s.seen ? '🪨' : '🌿'), p.x + (s.seen ? 0 : 3 * Math.sin(A.t * 2 + i)), p.y, { px: 34, stroke: false }); if (s.seen) A.text(s.sign, p.x, p.y + 40, { px: 12 }); if (s.lime) A.disc(p.x, p.y, 40, 'rgba(0,0,0,0)', '#FFFFFF', 5); }); if (D.lv === 1) { const i = D.spots.findIndex((s) => !s.lime), p = drSpots(A, D)[i]; if (p) guide(A, { x: p.x - 30, y: p.y + 44 }, p); } A.text(`סיד: ${'⚪'.repeat(D.lime)}`, A.W - 140, 130, { px: 14 }); S.bt = [{ ...bigBtn(A, A.W / 2, A.H - 80, '✔', 'סיימתי', true, 34), go: () => D.closeGraves() }]; }
     if (D.phase === 'pit') {
       const y = A.H / 2; if (OR) land(A, 'dr5', (h) => h.cut(y - 10)); else A.rr(80, y - 10, A.W - 160, 20, 6, 'rgba(160,140,110,.9)'); const dep = Math.abs(D.level) * 60 + 2;
       if (OR) pothole(A, A.W / 2, y - 6, 190, D.level); else if (D.level < 0) A.rr(A.W / 2 - 80, y - 10, 160, dep + 10, 6, 'rgba(40,30,20,.9)'); else A.rr(A.W / 2 - 80, y - 10 - dep, 160, dep + 10, 6, 'rgba(150,130,100,.95)');
+      if (D.lv === 1) { const b = Math.abs(D.level) < 0.08 ? { x: A.W / 2, y: A.H - 80 } : D.level < 0 ? A.right() : A.left(); guide(A, { x: b.x - 26, y: b.y + 40 }, b); }
       S.bt = [{ ...bigBtn(A, A.right().x, A.right().y, '🪨', 'חצץ'), go: () => D.pour(0.12) }, { ...bigBtn(A, A.left().x, A.left().y, '👊', 'הדקו'), go: () => D.tamp() }, { ...bigBtn(A, A.W / 2, A.H - 80, '🛒', 'העגלה', Math.abs(D.level) < 0.08, 34), go: () => D.cart() }];
     }
   },
@@ -152,12 +156,13 @@ export const TZON_ACT = stationAct({
   on: { bolt(e, A) { A.snd('thud'); A.buzz(40); pop(A, 'מהר מדי: העדר התפזר. הכלב מחזיר את הטלה', 1); }, grain(e, A) { pop(A, 'הטלאים אוכלים מן השדה: הכלב — לצד הזה', 1); }, jam(e, A) { pop(A, 'על הגשר בשניים: העדר צריך להיות צפוף', 1); }, caravan(e, A) { A.snd('bell'); pop(A, 'השיירה שלכם חוצה את הצומת: חכו'); }, passed(e, A) { pop(A, 'השיירה עברה'); }, gate(e, A, D, S, X) { A.snd('fanfare'); pop(A, `${e.n} טלאים בשער הצאן`); } },
   hint(D) { const z = D.zone(); return z === 'field' ? 'שדה תבואה: שמאל למעלה — הכלב לצד הזה' : z === 'bridge' ? 'הגשר: לאט, והעדר צפוף' : D.caravan === 'crossing' ? 'השיירה חוצה: עצרו' : 'ימין גורר שמאלה: דוחפים. לאט = כולם יחד'; },
   draw(A, D, S) {
-    const x0 = A.W - 100, x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
+    const x0 = A.W - (OR ? 190 : 100), x1 = 100, y = A.H / 2 + 20, X = (u) => x0 + (x1 - x0) * u;
     if (OR) land(A, 'tz' + D.lv, (h) => { h.meadow(12); if (D.lv >= 2) h.wadi((X(0.55) + X(0.65)) / 2, Math.abs(X(0.65) - X(0.55)) * 0.62); if (D.lv === 3) h.roadV(X(0.76), -20, A.H + 20, 50); h.road([[-20, y + 3], [A.W * 0.3, y - 3], [A.W * 0.6, y + 3], [A.W + 20, y]], 128, 3); h.terrace(A.W * 0.14, y - 180, A.W * 0.35, y - 190, 8, 1); h.terrace(A.W * 0.48, y - 176, A.W * 0.7, y - 190, 8, 3); h.terrace(A.W * 0.52, y + 168, A.W + 10, y + 150, 8, 5); const OL = [[0.24, -210, 30], [0.34, -236, 34], [0.5, -226, 30], [0.62, 232, 34], [0.76, 214, 30], [0.9, 240, 36], [0.32, 236, 32], [0.2, 170, 27], [0.86, -196, 33], [0.97, -236, 30], [0.72, -250, 31], [0.5, 290, 33]]; h.trees = () => OL.map(([u, d, q], k) => [u * A.W, y + d, q * 1.4, k]).filter(([a, b]) => b > 0 && b < A.H + 60).sort((p, q) => p[1] - q[1]).forEach((o) => h.olive(...o)); if (D.lv >= 2) { h.wheat(Math.min(X(0.3), X(0.45)), y - 150, Math.abs(X(0.45) - X(0.3)), 96); h.bridge(Math.min(X(0.55), X(0.65)), y - 68, Math.abs(X(0.65) - X(0.55)), 136); } h.trees(); h.cityGate(66, y, 128); });
     else A.seg({ x: x0, y }, { x: x1, y }, 'rgba(190,170,130,.9)', 60);
     if (D.lv >= 2 && OR) A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 64, { px: 12 });
     if (D.lv >= 2 && !OR) { A.rr(X(0.3), y - 110, X(0.45) - X(0.3), 70, 10, 'rgba(220,190,80,.7)'); A.text('🌾', (X(0.3) + X(0.45)) / 2, y - 76, { px: 24, stroke: false }); A.rr(X(0.55), y - 32, X(0.65) - X(0.55), 64, 6, 'rgba(120,90,60,.95)', '#5A4030', 2); A.text('גשר', (X(0.55) + X(0.65)) / 2, y + 48, { px: 12 }); }
     if (D.lv === 3) { if (!OR) A.seg({ x: X(0.76), y: y - 140 }, { x: X(0.76), y: y + 140 }, 'rgba(170,150,110,.9)', 40); if (D.caravan === 'crossing' || D.caravan === 'coming') { const cy = D.caravan === 'crossing' ? y - 140 + 280 * Math.min(1, D.cross / 3) : y - 150; A.text('🫏🪵', X(0.76), cy, { px: 24, stroke: false }); } }
+    if (D.lv === 1 && D.at < 0.25) guide(A, { x: A.W - 90, y: A.H - 40 }, { x: A.W - 190, y: A.H - 40 });
     if (OR) A.text('שער הצאן', x1 + 26, y - 160, { px: 15 }); else A.text('🚪 שער הצאן', x1, y - 50, { px: 14 });
     const cx = X(D.at), sp = 18 + 50 * D.spread;
     if (OR) {   // ── tzevet-10 ── (a flock the size of an ant on a bare green sheet)

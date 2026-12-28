@@ -29,11 +29,11 @@ export function bikurimMen(A, S, D0, P) {
     const tb = tab(dt, D); if (tb) {   /* he stands behind the table, his hands on the basket he chose; the kohen looks on from its end */
       k.visible = true; b.visible = false; k.position.y = c.position.y = FL; go(k, tb.x + 0.05, tb.table - 1.75, 0, dt, 'idle', 3); go(c, P.x + 4.6, tb.table - 0.9, -1.2, dt, 'talk', 6); C.on = false; H.on = true; H.palm = false; const q = 0.03 * Math.sin(t * 1.7); H.R.set(tb.x - 0.42, tb.y + 0.62 + q, tb.z - 0.12); H.L.set(tb.x + 0.42, tb.y + 0.62 - q, tb.z - 0.12); return; }
     if (road) {
-      const x = 62 - 36 * D.walked; go(k, x, 0, -Math.PI / 2, dt, 'idle', 5); k.position.y = gy(A, k.position.x, 0); at(k, w, 0.12, 0.42, 3.05); b.position.copy(w); b.rotation.set(0.5 * D.lean, 0, 0); at(k, H.R, 0.3, 0.62, 3.1); at(k, H.L, 0.32, 0.2, 3.3); H.on = true;
+      const x = 62 - 36 * D.walked; if (!S.rd20) { S.rd20 = true; k.position.set(x, 6, 0); ox.position.set(x - 7.4, 6, 1.5); flt.position.set(x - 3.6, 6, -1.9); for (const q of pals) q.m.position.set(x + q.dx, 6, q.z); }   /* (bodkim 20: they walked for twenty seconds from the altar to the road's beginning, and the road was empty) */ go(k, x, 0, -Math.PI / 2, dt, 'idle', 5); k.position.y = gy(A, k.position.x, 0); at(k, w, 0.12, 0.42, 3.05); b.position.copy(w); b.rotation.set(0.5 * D.lean, 0, 0); at(k, H.R, 0.3, 0.62, 3.1); at(k, H.L, 0.32, 0.2, 3.3); H.on = true;
       for (const q of pals) { go(q.m, x + q.dx, q.z, -Math.PI / 2, dt, 'idle', 5); q.m.position.y = gy(A, q.m.position.x, q.z); const s = q.i ? 1 : -1; at(q.m, q.b.position, 0.1, 0.4 * s, 2.95); at(q.m, q.Hm.R, 0.3, s > 0 ? 0.6 : 0.1, 3.05); at(q.m, q.Hm.L, 0.3, s > 0 ? 0.15 : -0.6, 3.05); q.Hm.on = true; }
       go(ox, x - 7.4, 1.5, -Math.PI / 2, dt, 'idle', 5); ox.position.y = gy(A, ox.position.x, 1.5); go(flt, x - 3.6, -1.9, -Math.PI / 2, dt, 'idle', 5); flt.position.y = gy(A, flt.position.x, -1.9);
       at(flt, w, 0.34, 0, 2.86); at(flt, o, 1.05, 0.04, 2.35 + 0.04 * Math.sin(t * 3)); reed.position.lerpVectors(w, o, 0.5); reed.quaternion.setFromUnitVectors(up, v.subVectors(o, w).normalize()); Hf.R.lerpVectors(w, o, 0.72); Hf.L.lerpVectors(w, o, 0.42); Hf.on = true;
-      camT -= dt; if (camT <= 0) { camT = 0.25; const y = k.position.y; try { X.track([x - 8.6, y + 4.4, 10.2], [x - 1.6, y + 1.9, 0], 2.2, 0.6); } catch (e) { /* */ } } return;
+      camT -= dt; if (camT <= 0) { camT = 0.25; const y = k.position.y; try { X.track([x - 8.6, y + 4.4, 10.2], [x - 1.6, y + (A.H < 480 ? 2.95 : 1.9), 0], 2.2, 0.6); } catch (e) { /* */ } } return;
     }
     if (!near) return; if (!shot && D.lv >= 2) { shot = true; try { X.shot(cam.eye, cam.aim, 0.1); } catch (e) { /* */ } }
     k.position.y = c.position.y = FL; go(k, P.x + 1.35, P.z + 1.9, -Math.PI / 2, dt, 'idle', 30); go(c, P.x - 1.05, P.z + 1.9, Math.PI / 2, dt, 'idle', 30);
@@ -110,7 +110,7 @@ export function kupotMan(A, S, KU, Y) {
 /* ── yaron 25.12.2026 ("כל החום והסל נראה גרסה אפורה ישנה. יש לנו סל יותר יפה שקנינו") ── the first fruits on a real table: our own woven basket and a gilded one,
  * seven heaps of real fruit in front of them; what the child taps goes over into the basket, layer on layer (Rambam Bikkurim 3:7). They were drawn planks,
  * a drawn basket and names in circles. */
-export const SALCAM = (P) => ({ eye: [P.x + 0.5, FL + 5.4, P.z + 14.2], aim: [P.x, FL + 3.3, P.z + 6.2] });
+export const SALCAM = (P) => (typeof innerHeight === 'number' && innerHeight < 480 ? { eye: [P.x + 0.5, FL + 5.9, P.z + 14.6], aim: [P.x, FL + 3.0, P.z + 6.2] } : { eye: [P.x + 0.5, FL + 5.4, P.z + 14.2], aim: [P.x, FL + 3.3, P.z + 6.2] });
 const KINDS7 = {
   seorim: { c: '#C9A24E', ear: 1 }, chitim: { c: '#D9B563', ear: 1 }, zeitim: { c: '#5C6B2C', r: 0.052, n: 26, sq: 1.3 }, tmarim: { c: '#5A2E16', r: 0.058, n: 24, sq: 1.5 },
   rimonim: { c: '#8E2A20', r: 0.13, n: 8, sq: 0.95, crown: 1 }, teenim: { c: '#3E2440', r: 0.085, n: 13, sq: 1.15, stem: 1 }, anavim: { c: '#33203E', r: 0.045, n: 34, sq: 1, vine: 1 },

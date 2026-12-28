@@ -548,6 +548,7 @@ export function createH109Director(o) {
 .h109-wait{left:50%;top:calc(112px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(28,20,10,.78);color:#FFF6DA;font:800 15px/1.2 Heebo,system-ui;padding:7px 16px;border-radius:12px;opacity:0;transition:opacity .2s;white-space:nowrap}
 .h109-wait.on{opacity:1}
 body.h109-act .gm .tw-zone{opacity:0!important}
+body.phb-act .gm .gm-goal{visibility:hidden!important}
 body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-aim,body.h109-quiet.h109-film .gm .tw-pad,body.h131-card .gm .tw-pad,body.h131-card .gm .tw-mk{visibility:hidden!important}
 .h109-pf{left:0;top:0;right:0;bottom:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:auto;overflow:hidden;opacity:0;transition:opacity .25s;background:radial-gradient(circle at 50% 46%,rgba(255,236,160,.96) 0,rgba(255,196,64,.9) 26%,rgba(178,96,8,.88) 62%,rgba(58,28,2,.93) 100%)}
 .h109-pf.on{opacity:1}

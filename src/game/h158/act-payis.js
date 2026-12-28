@@ -24,10 +24,10 @@ export const PAYIS_ACT = {
     const lv = m.lv | 0 || 1;
     const D = makePayis({ lv, n: visitOf(X, 'payis') });
     { const d = midGet({ X }, 'payis'); if (d) D.restore(d); }
-    let hb = -9, unroof = () => {}, ev = 0, men = [], memune = null, slide = null, count = null, lit = -1, stepOut = 0, outMan = null;
+    const fing = []; let hb = -9, unroof = () => {}, ev = 0, men = [], memune = null, slide = null, count = null, lit = -1, stepOut = 0, outMan = null;
     const posOf = (i, N) => { const a = (i / N) * Math.PI * 2 - Math.PI / 2, r = P.r * (N > 16 ? 1.25 : N > 8 ? 1.05 : 0.85); return { x: P.x + Math.cos(a) * r, z: P.z + Math.sin(a) * r }; };
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = D;
         memune = kohenMesh(A, { robe: '#E9E2CF' }); memune.position.set(P.x, FL, P.z);
         // ── bamai-2 ── (every man puts his hand forward with his fingers, Yoma 2:1; the memune turns to the one he counts and points at him)
@@ -84,17 +84,18 @@ export const PAYIS_ACT = {
       draw(g, A) {
         if (A.t - hb < 0.3 && lit >= 0 && men[lit]) { const p = men[lit].position, q = A.scr(p.x, FL + 3, p.z), k = 1 - (A.t - hb) / 0.3; A.disc(q.x, q.y, 22 + 30 * (1 - k), null, `rgba(255,210,90,${k.toFixed(2)})`, 4); }
         const N = D.ring.length, live = slide != null ? slide : 0;
-        if (D.Know() != null) A.text(`הממונה אמר: ${D.Know()}${D.lots > 1 ? ` · פיס ${D.lot + 1} מתוך ${D.lots}` : ''}`, A.W / 2, 150, { px: 17, c: '#FFE9A0' });
+        if (D.Know() != null) A.text(`הממונה אמר: ${D.Know()}${D.lots > 1 ? ` · פיס ${D.lot + 1} מתוך ${D.lots}` : ''}`, A.W / 2, 106, { px: 17, c: '#FFE9A0' });
         // the fingers over each head, lit when counted; a running number on the floor stone
         let run = D.skips * D.lap();
         for (let j = 0; j < N; j++) {
           const i = (D.start + j) % N, man = men[i]; if (!man) continue;
-          const h9 = GOVA1 ? 1.2 / Math.max(1, Math.hypot(P.x - man.position.x, P.z - man.position.z)) : 0, q = A.scr(man.position.x + (P.x - man.position.x) * h9, FL + (GOVA1 ? 2.85 : 3.6), man.position.z + (P.z - man.position.z) * h9), counted = !count && j < live;
+          const h9 = GOVA1 ? 1.2 / Math.max(1, Math.hypot(P.x - man.position.x, P.z - man.position.z)) : 0, q = A.scr(man.position.x + (P.x - man.position.x) * h9, FL + (GOVA1 ? 2.85 : 3.6), man.position.z + (P.z - man.position.z) * h9), counted = !count && j < live; fing[i] = q;
           if (counted) run += D.ring[i].f;
           A.text('☝'.repeat(D.ring[i].f), q.x, q.y, { px: 18, stroke: true, c: counted || lit === i ? '#FFD24A' : '#FFFFFF' });
-          if (counted) { const s = A.scr(man.position.x, FL + 0.1, man.position.z); A.text(String(run), s.x, s.y + 16, { px: 13, c: '#FFE9A0' }); }
+          if (counted) A.text(String(run), q.x + 22, q.y - 4, { px: 17, c: '#FFD24A' });   // (the number by the man's own fingers: on the floor it stood under his neighbour)
           if (j === 0) { const s = A.scr(man.position.x, FL + 0.1, man.position.z); A.text('בלי מצנפת', s.x, s.y + 32, { px: 12, c: '#DDE6FF' }); }
         }
+        if (!count && D.phase === 'look' && N > 1 && live === 0) { const a = A.scr(men[D.start].position.x, FL + 1.2, men[D.start].position.z), n = men[(D.start + 1) % N], b = A.scr(n.position.x, FL + 1.2, n.position.z), g = A.g, w = Math.atan2(b.y - a.y, b.x - a.x), u = 0.45 + 0.12 * Math.sin(A.t * 5); g.save(); g.translate(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u); g.rotate(w); g.beginPath(); g.moveTo(20, 0); g.lineTo(-8, -14); g.lineTo(-2, 0); g.lineTo(-8, 14); g.closePath(); g.fillStyle = '#FFD24A'; g.strokeStyle = 'rgba(40,20,4,.8)'; g.lineWidth = 3; g.fill(); g.stroke(); g.restore(); }   // (which way they count)
         if (D.lapSeen) { const c = A.scr(P.x, FL + 0.1, P.z); A.disc(c.x, c.y + 40, 34, 'rgba(255,210,90,.22)', '#FFD24A', 3); A.text(`סיבוב = ${D.lapSum}`, c.x, c.y + 40, { px: 15, c: '#FFE9A0' }); if (lv >= 3) A.text(D.skips ? `דילגתם ${D.skips} סיבובים (${D.skips * D.lap()})` : 'נגיעה כאן = דילוג על סיבוב שלם', c.x, c.y + 86, { px: 12 }); }
         if (count) { A.text(String(count.sum), A.W / 2, A.H - 90, { px: 44, c: '#FFE9A0' }); }
         if (A.chosenSign && A.t - A.chosenSign.t < 3 && men[A.chosenSign.i]) { const p = men[A.chosenSign.i].position, q = A.scr(p.x, FL + 4.6, p.z); A.disc(q.x, q.y, 24, 'rgba(255,210,90,.5)', '#FFD24A', 3); A.text(A.chosenSign.sign, q.x, q.y + 1, { px: 24, stroke: false }); }
@@ -113,7 +114,7 @@ export const PAYIS_ACT = {
         const tur = k.children[3]; if (tur) tur.visible = false; } }
       slide = null; lit = -1;
     }
-    function manAt(A, x, y) { let best = -1, bd = 46; men.forEach((k, i) => { const q = A.scr(k.position.x, FL + 1.6, k.position.z), d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; best = i; } }); return best; }
+    function manAt(A, x, y) { let best = -1, bd = 60; men.forEach((k, i) => { const q = A.scr(k.position.x, FL + 1.6, k.position.z), d = Math.min(Math.hypot(q.x - x, q.y - y), fing[i] ? Math.hypot(fing[i].x - x, fing[i].y - y) : 999); if (d < bd) { bd = d; best = i; } }); return best; }
     /** how many kohanim the slide has passed from the starter, going round in the counting direction */
     function slideCount(A, f) {
       const c = A.scr(P.x, FL + 1.6, P.z), N = D.ring.length;
@@ -123,6 +124,7 @@ export const PAYIS_ACT = {
       // the counting direction on the screen: from the starter to the next one
       const s1 = men[(D.start + 1) % N], q1 = A.scr(s1.position.x, FL + 1.6, s1.position.z), dir = Math.sign(Math.atan2(Math.sin(Math.atan2(q1.y - c.y, q1.x - c.x) - a0), Math.cos(Math.atan2(q1.y - c.y, q1.x - c.x) - a0))) || 1;
       const startOff = Math.atan2(Math.sin(Math.atan2(f.y0 - c.y, f.x0 - c.x) - a0), Math.cos(Math.atan2(f.y0 - c.y, f.x0 - c.x) - a0)) * dir;
+      if (f.data.acc * dir < -0.55 && !f.data.told) { f.data.told = 1; A.pop(A.W / 2, 200, 'סופרים לכיוון החץ', '#DDE6FF'); }
       const turns = (f.data.acc * dir + Math.max(0, startOff)) / (Math.PI * 2);
       return Math.max(0, Math.min(N, Math.round(turns * N + 0.5)));
     }

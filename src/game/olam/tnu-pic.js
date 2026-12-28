@@ -71,7 +71,8 @@ export function palm(A, x, y, r, d, o = {}) {
 }
 
 /** a bed of coals over a quad grid: at(x, y) = the screen point of the grid's corner; col(x, y) = its colour, dead = ash, not yet lit */
-export function coals(A, n, at, col, m = n) {
+/** high(x, y): how high the bed is there against its mean (0 bare … 2 a heap): fewer lumps where it is thin, the heap rises */
+export function coals(A, n, at, col, m = n, high = null) {
   const g = A.g; g.save();
   for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) {
     const a = at(x, y), b = at(x + 1, y), c = at(x + 1, y + 1), d = at(x, y + 1), k = col(x, y); if (!k) continue;
@@ -80,6 +81,7 @@ export function coals(A, n, at, col, m = n) {
     if (OR) {
       const m0 = P(0.5, 0.5); g.globalAlpha = 0.5; g.fillStyle = k; g.beginPath(); g.ellipse(m0.x, m0.y, R * 0.72, R * 0.6, 0, 0, 7); g.fill(); g.globalAlpha = 1;
       for (let j = 0; j < 7; j++) { const s = y * 97 + x * 13 + j * 5, p = P(-0.08 + 1.16 * rnd(s + 0.3), -0.08 + 1.16 * ((j + rnd(s + 0.6)) / 7)), r = R * (0.15 + 0.13 * rnd(s + 2)), t0 = rnd(s + 4) * 6, V = []; for (let i = 0; i < 9; i++) { const q = t0 + i * 0.698, rr = r * (0.74 + 0.44 * rnd(s + i * 3)); V.push([rr * Math.cos(q) * 1.12, rr * 0.84 * Math.sin(q)]); }
+        if (high) { const hh = high(x, y); if (j + 0.6 > hh * 9) continue; p.y -= Math.max(0, Math.min(3.2, hh) - 1) * R * 0.3 * (0.6 + 0.4 * rnd(s + 5)); }
         const poly = (z, dx, dy) => { g.beginPath(); V.forEach(([a1, b1], i) => { const [a2, b2] = V[(i + 1) % 9], mx = p.x + dx + z * (a1 + a2) / 2, my = p.y + dy + z * (b1 + b2) / 2; if (!i) g.moveTo(mx, my); else g.quadraticCurveTo(p.x + dx + z * a1, p.y + dy + z * b1, mx, my); }); g.quadraticCurveTo(p.x + dx + z * V[0][0], p.y + dy + z * V[0][1], p.x + dx + z * (V[0][0] + V[1][0]) / 2, p.y + dy + z * (V[0][1] + V[1][1]) / 2); g.closePath(); };
         g.fillStyle = 'rgba(24,8,2,.55)'; poly(1.1, r * 0.08, r * 0.2); g.fill(); g.fillStyle = rnd(s + 9) > 0.7 ? '#4A2A1C' : '#2C1812'; poly(1, 0, 0); g.fill(); g.fillStyle = k; g.globalAlpha = 0.5 + 0.5 * rnd(s + 6); poly(0.78, r * 0.05, r * 0.08); g.fill(); g.globalAlpha = 0.55; g.fillStyle = '#FFE3A0'; poly(0.36 + 0.2 * rnd(s + 8), r * 0.02, r * 0.14); g.fill();
         g.globalAlpha = 0.5; g.strokeStyle = 'rgba(34,12,4,.9)'; g.lineWidth = Math.max(0.8, r * 0.09); g.beginPath(); g.moveTo(p.x + V[1][0] * 0.8, p.y + V[1][1] * 0.8); g.lineTo(p.x + r * 0.12 * (rnd(s) - 0.5), p.y); g.lineTo(p.x + V[(5 + (s % 2)) % 9][0] * 0.8, p.y + V[(5 + (s % 2)) % 9][1] * 0.8); g.stroke(); g.fillStyle = 'rgba(196,186,176,.75)'; g.globalAlpha = 0.55 * rnd(s + 12); g.beginPath(); g.ellipse(p.x - r * 0.2, p.y - r * 0.5, r * 0.5, r * 0.16, -0.2, 0, 7); g.fill(); g.globalAlpha = 1; }

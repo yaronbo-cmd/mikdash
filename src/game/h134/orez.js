@@ -32,7 +32,7 @@ import { fingers } from '../h113/acts.js';
 import { createGang, createBeat, onPlane } from '../h109/kit.js';
 
 const S11 = BOOK.s11, Y = S11.top;
-export const OA = Object.freeze({ FOV: 16, DIST: 4.6, TILT: 18, LIFT_SHOW: 0.25, HOVER: 0.14, TRAY_U: [-1.34, -0.62], TRAY_V: [-0.6, 0.34], POT: [0.86, 0.42], PAN: 0.45, TAP_T: 0.25, TAP_D: 12 });
+export const OA = Object.freeze({ FOV: 16, DIST: 4.8, VSH: 0.12, TILT: 18, LIFT_SHOW: 0.25, HOVER: 0.14, TRAY_U: [-1.34, -0.62], TRAY_V: [-0.6, 0.34], POT: [0.86, 0.42], PAN: 0.45, TAP_T: 0.25, TAP_D: 12 });
 const MOUSE = typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches;
 
 function stand(m) { const c = m.corner || CORNER_OF(m.k), h = S11.horns[c]; return { x: h.stand[0], z: h.stand[1], face: h.core.slice() }; }
@@ -69,6 +69,8 @@ function makeOrez(m, X, mode) {
   if (PB) {   // ── tzevet-5 ── (F9-40: the pot and the two men stood on nothing outside the altar's edge: a board on posts from the sovev under them)
     const a = V3c(0.5, -0.5, Y), b = V3c(1.95, 1.4, Y), x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), z0 = Math.min(a.z, b.z), z1 = Math.max(a.z, b.z);
     box(X, Mt.y11wood, x0, Y - 0.14, z0, x1, Y - 0.005, z1, root);
+    // (27.12: and under the packer himself, who stands now on the horn's outer side: from the walk he hid the pebbles)
+    { const p = V3c(-0.75, 0.6, Y), q = V3c(0.5, 1.4, Y), X0 = Math.min(p.x, q.x), X1 = Math.max(p.x, q.x), Z0 = Math.min(p.z, q.z), Z1 = Math.max(p.z, q.z); box(X, Mt.y11wood, X0, Y - 0.14, Z0, X1, Y - 0.005, Z1, root); }
     for (const [x, z] of [[x0, z0], [x1 - 0.18, z0], [x0, z1 - 0.18], [x1 - 0.18, z1 - 0.18]]) box(X, Mt.y11woodD, x, Y - 3, z, x + 0.18, Y - 0.14, z + 0.18, root);
   }
   const pot = new T.Group(); root.add(pot); pot.position.copy(potAt);
@@ -122,14 +124,14 @@ function makeOrez(m, X, mode) {
   const cam0 = X.camera, fov0 = cam0.fov;
   // ── bamai-2 ── the pebbles flew into the frame by themselves. He bends over the basket's side of the horn, out of the picture but for his
   // arms: the right hand carries the pebble that the finger drags, the left rests on the frame's edge
-  const man9 = (() => { const p = V3c(-1.62, -0.42, Y); return { feet: { x: p.x, z: p.z, yaw: Math.atan2(h.core[0] - p.x, h.core[1] - p.z) }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: VW.f[0], y: 0, z: VW.f[1] }, look: new T.Vector3(h.core[0], Y + 0.4, h.core[1]) } }; })();
+  const man9 = (() => { const p = V3c(-0.12, 1.02, Y); return { feet: { x: p.x, z: p.z, yaw: Math.atan2(h.core[0] - p.x, h.core[1] - p.z) }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: VW.r[0], y: 0, z: VW.r[1] }, look: new T.Vector3(h.core[0], Y + 0.4, h.core[1]) } }; })();
   function hands9() {
     if (A.chain || A.finished || (A.salt && A.salt.on)) return null; const q = man9.q, mm = A.w && A.w.i >= 0 ? MESH[A.w.i] : null;
-    if (mm && mm.visible) { q.R.copy(mm.position); q.R.y += 0.12; } else q.R.copy(V3c(-0.6, -0.28, base() + 0.62)); q.L.copy(V3c(-0.6, 0.36, base() + 0.62)); q.feet = man9.feet; return q;
+    if (mm && mm.visible) { q.R.copy(mm.position); q.R.y += 0.12; const F = man9.feet, dx = q.R.x - F.x, dz = q.R.z - F.z, L = Math.hypot(dx, dz), k = L > 1.3 ? 1.3 / L : 1; q.R.x = F.x + dx * k; q.R.z = F.z + dz * k; if (k < 1) q.R.y += 0.3; } else q.R.copy(V3c(-0.42, 0.56, base() + 0.62)); q.L.copy(V3c(0.28, 0.56, base() + 0.62)); q.feet = man9.feet; return q;
   }
   function home(d = 0) {
     lens(X, OA.FOV);
-    const [pu, pv] = A.panUV, t = V3c(pu, pv, Y + 0.3), a = (OA.TILT * Math.PI) / 180;
+    const [pu, pv] = A.panUV, t = V3c(pu, pv + OA.VSH, Y + 0.3), a = (OA.TILT * Math.PI) / 180;
     X.shot([t.x - VW.f[0] * OA.DIST * Math.sin(a), t.y + OA.DIST * Math.cos(a), t.z - VW.f[1] * OA.DIST * Math.sin(a)], [t.x, t.y, t.z], d);
   }
   // ── picking: the top face that holds the point first, else the nearest edge within the grip
@@ -174,7 +176,7 @@ function makeOrez(m, X, mode) {
       if (onPot(f)) { A.w = { id: f.id, pot: true, x0: f.x, y0: f.y, t0: A.t }; return; }
       const i = pick(f);
       if (i >= 0 && lift(S, i)) { const p = S.P[i]; A.w = { id: f.id, i, o: p.at ? p.at.o : (TRAY[i] && TRAY[i].o) || 0, t0: A.t, x: f.x, y: f.y, from: p.at ? { ...p.at } : null, lifted: false }; p.wasLoose = p.loose; p.at = null; p.loose = false; X.hand(null); ev('lift:' + p.id); return; }
-      A.pan = { id: f.id, x0: f.x, y0: f.y, uv0: A.panUV.slice() };   // (nothing under it: the camera's)
+      if (lv > 1) A.pan = { id: f.id, x0: f.x, y0: f.y, uv0: A.panUV.slice() };   // (nothing under it: the camera's)
     },
     move(f) {
       if (A.salt && A.salt.on) { A.salt.move(f); return; }
@@ -200,7 +202,7 @@ function makeOrez(m, X, mode) {
         if (W.pot) { if (Math.hypot(f.x - W.x0, f.y - W.y0) < 20 && onPot(f)) tryClose(); return; }
         letGo(W, f); return;
       }
-      if (A.pan && f.id === A.pan.id) A.pan = null;
+      if (A.pan && f.id === A.pan.id) { A.pan = null; A.panUV = [0, 0]; home(0.6); }   // (27.12: the look comes back by itself)
     },
   });
   const heldScr = () => { const mm = A.w && A.w.i >= 0 ? MESH[A.w.i] : null; return mm ? scrOf(mm.position) : { x: innerWidth / 2, y: innerHeight / 2 }; };
@@ -213,7 +215,15 @@ function makeOrez(m, X, mode) {
     if (!W.lifted) { /* (a touch shorter than the lift's lag: it seats where it was, or goes back) */ }
     const q = poseOf(i, f, W.o);
     if (!q) { S.held = -1; p.at = null; p.loose = false; keep(); return; }   // (no ground under the finger: back to the basket)
-    // (its middle in grid cells: the side it lands on — inward the priests' walk, outward the sovev)
+    // (27.12: a pebble let go near its place clicks into it — level 1 from four cells off its gold ghost; at every level the nearest free fit
+    //  within a cell or two; at level 1 one that fits nowhere goes back to the heap before his eyes and never stays red)
+    if (sideOf(S, q.mx, q.mz, h.in) === 'in') {
+      const near = (x, z, r) => Math.max(Math.abs(x - q.x), Math.abs(z - q.z)) <= r, sol = p.sol; let to = null;
+      if (lv === 1 && sol && near(sol.x, sol.z, 4) && fits(S, i, sol.o, sol.x, sol.z)) to = sol;
+      else if (!fits(S, i, q.o, q.x, q.z)) { let bd = 9; const R = lv === 1 ? 2 : 1; for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) { const d = Math.hypot(a, b); if (d < bd && fits(S, i, q.o, q.x + a, q.z + b)) { bd = d; to = { o: q.o, x: q.x + a, z: q.z + b }; } } }
+      if (to) { q.o = to.o; q.x = to.x; q.z = to.z; }
+      else if (lv === 1 && !fits(S, i, q.o, q.x, q.z)) { S.held = -1; p.at = null; p.loose = false; V.bump(); try { X.line('החלוק לא נכנס שם. הוא חזר לערימה', 1600); } catch (e) { /* */ } ev('back:' + p.id); keep(); return; }
+    }
     const r = drop(S, q.o, q.x, q.z, q.mx, q.mz, h.in);
     after(r, i, q);
   }
@@ -368,6 +378,14 @@ function makeOrez(m, X, mode) {
     const a = scrOf(mm.position), b = scrOf(V3(X, h.core[0], Y, h.core[1]));
     X.hand({ x: mm.position.x, y: mm.position.y, z: mm.position.z }, Math.round((b.x - a.x) * 0.6), Math.round((b.y - a.y) * 0.6));
   }
+  /** the hand again, for the next pebble: at level 1 straight to its gold place; when enough is covered, the pot */
+  function nextHint() {
+    if (canClose(S)) { const q = potAt; X.line('השכבה מלאה: געו בסיר הזפת', 3000); X.hand({ x: q.x, y: q.y + 0.2, z: q.z }, 0, 12); return; }
+    const L = S.P.findIndex((p) => p.at && p.loose), i = L >= 0 ? L : S.P.findIndex((p, j) => !p.at && !(p.back > 0 || p.spare > 0) && (lv > 1 || (p.sol && fits(S, j, p.sol.o, p.sol.x, p.sol.z)))), j = i >= 0 ? i : S.P.findIndex((p) => !p.at);
+    if (j < 0 || !MESH[j]) return; const p = S.P[j], mm = MESH[j], a = scrOf(mm.position); let to = V3(X, h.core[0], Y, h.core[1]);
+    if (lv === 1 && p.sol) { const [mx, mz] = midOf(p, p.sol.o, p.sol.x, p.sol.z); to = new T.Vector3(mx, base(), mz); }
+    const b = scrOf(to); X.hand({ x: mm.position.x, y: mm.position.y, z: mm.position.z }, Math.round(b.x - a.x), Math.round(b.y - a.y));
+  }
   return {
     close: true, kohenWorks: HERO_K < 1,
     begin() {
@@ -397,6 +415,8 @@ function makeOrez(m, X, mode) {
     /** a touch is the act's when it lands on a work thing (a pebble, the pot, the salt), or a work hand already holds */
     wants(p) { if (!p) return true; if (A.chain) return A.chain.wants(p); if (A.salt && A.salt.on) return true; if (A.w) return true; return onPot(p) || pick(p) >= 0; },
     holds() { return !!A.w || !!(A.chain && A.chain.holds()); },
+    still: () => !A.finished,
+    idle() { if (A.chain) { if (A.chain.idle) A.chain.idle(); return; } if (A.busy || A.finished || (A.salt && A.salt.on)) return; nextHint(); },
     lensFov: OA.FOV,
     end() {
       A.ended = true; try { if (X.hands) X.hands(null); } catch (e) { /* */ } FG.detach(); V.hush(); X.hand(null); lens(X, fov0);

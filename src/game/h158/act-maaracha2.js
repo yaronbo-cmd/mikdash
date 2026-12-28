@@ -10,7 +10,7 @@
 import { makeMaaracha2, M2, isGood } from './m-maaracha2.js';
 import { WOODS } from '../h157/m-maaracha.js';
 import { act3d, DP } from '../h139/act3d.js';
-import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, LIFT, logMesh, lens } from './kit158.js';
+import { S2, TOP, visitOf, midSave, midGet, finishAct, quiet, lift, guide, logMesh, lens } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
 import { OR } from '../olam/tnu-or.js';
@@ -21,6 +21,7 @@ import { GOVA1 } from '../dmuyot/gova.js';
 
 const P = S2.maaracha2, SE = P.seah, H = P.heap, GR = P.great;
 const slotXZ = (s) => ({ x: P.x - 1.6 + s * 0.8, z: P.z });
+const WIDE = { eye: [-40, 37.5, 19.5], aim: [-40, 26.4, 1.6] };
 export const MAARACHA2_ACT = {
   icon: '🔥', title: TITLES.maaracha2,
   walkLine: () => `${TITLES.maaracha2} · מערכה לקטורת, בקרן מערבית דרומית`,
@@ -33,7 +34,7 @@ export const MAARACHA2_ACT = {
     { const d = midGet({ X }, 'maaracha2'); if (d) D.restore(d); }
     let ev = 0, logs = {}, cap = null, fill = null, line = null, spill = null, flame = null, big = null, drag = null, held = null, lensOn = null, coal = 0, flick = 0, bigLogs = 0, pr = null;
     const def = {
-      build(A) {
+      build(A) { A.hintY = 52;
         A.model = D;
         D.heap.forEach((q, i) => { const g = logMesh(A, q.w, q.thick, 2.6, q.crack); g.rotation.y = Math.PI / 2; g.position.set(H.x + (i % 3) * 1.1, TOP + 0.3 + Math.floor(i / 3) * 0.5, H.z - 1 + Math.floor(i / 3) * 0.3); logs[q.id] = g; g.userData.home = g.position.clone(); });
         // the se'ah: a wooden measure, its gold line at the target, the coals inside rising
@@ -45,25 +46,25 @@ export const MAARACHA2_ACT = {
         spill = new T.Mesh(new T.ConeGeometry(1.3, 0.4, 12), A.mat('#FF7A2A', { emissive: '#FF4A00', emissiveIntensity: 0.8 })); if (TNUOT) spill.geometry = lumps(T, 2.2, 4, 40); spill.position.set(SE.x, TOP + (TNUOT ? 2.25 : 2.5), SE.z); spill.visible = false; A.G.add(spill);
         flame = new T.Mesh(new T.ConeGeometry(0.35, 0.9, 8), new T.MeshBasicMaterial({ color: '#FFB050' })); if (TNUOT) flame = flameMesh(T, 0.32, 1); flame.visible = false; A.G.add(flame);
         big = new T.Mesh(new T.ConeGeometry(1.1, 2.4, 8), new T.MeshBasicMaterial({ color: '#FFB050', transparent: true, opacity: 0.85 })); if (TNUOT) big = flameMesh(T, 0.95, 2.6); big.position.set(GR.x, TOP + (TNUOT ? 0.4 : 1.6), GR.z); big.visible = false; A.G.add(big);
-        for (let s = 0; s < M2.SLOTS; s++) { const p = slotXZ(s); if (TNUOT) { const l = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(0.6, 2.4)), new T.LineBasicMaterial({ color: '#8A7A5C' })); l.rotation.x = -Math.PI / 2; l.position.set(p.x, TOP + 0.04, p.z); A.G.add(l); } else A.box(0.6, 0.04, 2.4, A.mat('#3A332C', { transparent: true, opacity: 0.7 }), p.x, TOP + 0.02, p.z); }
+        for (let s = 0; s < M2.SLOTS; s++) { const p = slotXZ(s); if (TNUOT) { const l = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(0.6, 2.4)), new T.LineBasicMaterial({ color: '#8A7A5C' })); l.rotation.x = -Math.PI / 2; l.position.set(p.x, TOP + 0.04, p.z); A.G.add(l); l.add(new T.Mesh(new T.PlaneGeometry(0.5, 2.3), new T.MeshBasicMaterial({ color: '#FFCF5A', transparent: true, opacity: 0.35 }))); } else A.box(0.6, 0.04, 2.4, A.mat('#3A332C', { transparent: true, opacity: 0.7 }), p.x, TOP + 0.02, p.z); }
         for (const l of D.laid) put(l.id, l.slot);
         A.stand = { x: P.x, z: P.z };
-        quiet(true, { x0: -60, x1: -15, z0: -25, z1: 30 }, 0.15);
+        quiet(true, { x0: -60, x1: -15, z0: -25, z1: 30 }, 0.15); ket(false);
         syncFill();
-        if (GOVA1 && TNUOT) pr = zug(A, [kohenMesh(A), kohenMesh(A)], { len: 2.6, top: TOP, home: { x: H.x - 1.5, z: H.z, y: TOP + 0.6, a: Math.PI / 2 } });   // ── bamai-2 ── (each log carried by two)
+        if (GOVA1 && TNUOT) pr = zug(A, [kohenMesh(A), kohenMesh(A)], { len: 2.6, top: TOP, home: { x: H.x + 4.4, z: H.z, y: TOP + 0.6, a: Math.PI / 2 } });   // ── bamai-2 ── (each log carried by two)
       },
-      cam() { return P.cam; },
-      ready(A) { A.hint = D.phase === 'build' ? `החזיקו גזר: עדשה. רק תאנה יפה, בלי סדק. גררו למערכה עד שהסאה מתמלאת בדיוק לקו (${D.target} סאין)` : D.phase === 'two' ? 'שני גזרים על המערכה הגדולה "להרבות האש": גררו מזרחה' : hintLight(); if (lv === 3) X.line('לוח היום: שבת — שמונה סאין, עליהן בזיכי הלבונה', 3000); },
+      cam() { return D.phase === 'build' ? P.cam : WIDE; },
+      ready(A) { A.hint = D.phase === 'build' ? 'החזיקו גזר ובדקו: רק תאנה בלי סדק. גררו אל הקווים עד שהסאה מתמלאת לקו' : D.phase === 'two' ? 'שני גזרים על המערכה הגדולה "להרבות האש": גררו מזרחה' : hintLight(); if (lv === 3) X.line('לוח היום: שבת — שמונה סאין, עליהן בזיכי הלבונה', 3000); },
       claim(f, A) {
         if (D.done) return null;
         if (D.phase === 'build') { const id = logAt(A, f.x, f.y); if (!id) return null; held = id; drag = null; lensOn = { x: f.x, y: f.y }; return 'log'; }
-        if (D.phase === 'two') { drag = { x: f.x, y: f.y - LIFT }; return 'big'; }
+        if (D.phase === 'two') { drag = { x: f.x, y: f.y - lift(f.y) }; return 'big'; }
         if (D.phase === 'light') return 'lean';
         return null;
       },
       move(f, A) {
-        if (f.role === 'log') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - LIFT }; } }
-        if (f.role === 'big') drag = { x: f.x, y: f.y - LIFT };
+        if (f.role === 'log') { if (Math.hypot(f.x - f.x0, f.y - f.y0) > 18) { lensOn = null; drag = { x: f.x, y: f.y - lift(f.y) }; } }
+        if (f.role === 'big') drag = { x: f.x, y: f.y - lift(f.y) };
       },
       up(f, A) {
         if (f.role === 'log') {
@@ -78,7 +79,7 @@ export const MAARACHA2_ACT = {
             else if (r && r !== 'full') { const l = D.laid.find((q) => q.id === id); put(id, l.slot); A.snd('thud'); A.buzz(10); syncFill(); if (r === 'exact') { A.snd('chime'); try { X.sparks(SE.x, TOP + 2.2, SE.z, 16); } catch (e) { /* */ } } if (r === 'over') A.pop(A.W / 2, 220, 'הגחלים עולות מעל הקו: הורידו גזר', '#FFC0A0'); }
           } else if (laidNow) { D.take(id); const g = logs[id]; g.position.copy(g.userData.home); g.rotation.set(0, Math.PI / 2, Math.PI / 2); syncFill(); }
         }
-        if (f.role === 'big') { const at = drag; drag = null; if (!at) return; const p = A.onPlane(at.x, at.y, { x: 0, y: TOP, z: 0 }); if (p && Math.hypot(p.x - GR.x, p.z - GR.z) < 4) { D.two(); bigLogs++; const g = logMesh(A, 'teena', 2, 3); g.position.set(GR.x, TOP + 0.9 + bigLogs * 0.35, GR.z + (bigLogs - 1.5) * 0.9); if (pr) pr.land(g, 0); try { X.sparks(GR.x, TOP + 1.4, GR.z, 18); X.play('light'); } catch (e) { /* */ } } }
+        if (f.role === 'big') { const at = drag; drag = null; if (!at) return; const p = A.onPlane(at.x, at.y, { x: 0, y: TOP, z: 0 }), c = A.scr(GR.x, TOP + 0.6, GR.z), on = (q) => Math.hypot(q.x - c.x, q.y - c.y) < 70; if (on(f) || on(at) || (p && Math.hypot(p.x - GR.x, p.z - GR.z) < 4)) { D.two(); bigLogs++; const g = logMesh(A, 'teena', 2, 3); g.position.set(GR.x, TOP + 0.9 + bigLogs * 0.35, GR.z + (bigLogs - 1.5) * 0.9); if (pr) pr.land(g, 0); try { X.sparks(GR.x, TOP + 1.4, GR.z, 18); X.play('light'); } catch (e) { /* */ } } }
       },
       frame(dt, A) { if (pr) {
           let w = null; const p = drag && (held || D.phase === 'two') ? A.onPlane(drag.x, drag.y, { x: 0, y: TOP + 1.2, z: 0 }) : null;
@@ -101,32 +102,36 @@ export const MAARACHA2_ACT = {
         for (; ev < D.events.length; ev++) {
           const e = D.events[ev];
           if (e.k === 'laid' && logs[e.id]) { put(e.id, e.slot); syncFill(); }   // (idempotent with the drag's own put: a laid log always stands in its slot)
-          if (e.k === 'exact') { A.hint = 'בדיוק חמש! עכשיו שני גזרים על המערכה הגדולה, "להרבות האש"'.replace('חמש', D.target === 3 ? 'שלוש' : D.target === 8 ? 'שמונה' : 'חמש'); midSave(A, 'maaracha2', D.snapshot()); }
-          if (e.k === 'lightStart') { A.hint = hintLight(); }
+          if (e.k === 'exact') { A.hint = 'בדיוק חמש! עכשיו שני גזרים על המערכה הגדולה, "להרבות האש"'.replace('חמש', D.target === 3 ? 'שלוש' : D.target === 8 ? 'שמונה' : 'חמש'); midSave(A, 'maaracha2', D.snapshot()); wide(); }
+          if (e.k === 'lightStart') { A.hint = hintLight(); try { const c = P.cam; X.shot([c.eye[0] - 4.5, c.eye[1], c.eye[2]], [c.aim[0] - 4.5, c.aim[1], c.aim[2]], 1.2); } catch (er) { /* */ } }   // (27.12: the flame he leans was at the picture's edge)
           if (e.k === 'jump') { A.snd('light'); A.snd('chime'); A.buzz(8); const l = D.laid[e.gap]; if (l) { const g = logs[l.id]; g.material = A.mat('#C85A2A', { emissive: '#FF4A00', emissiveIntensity: 0.7 }); } }
-          if (e.k === 'both') { big.visible = true; flame.scale.set(2, 2.4, 2); try { X.sparks(P.x, TOP + 2, P.z, 30); X.sparks(GR.x, TOP + 3, GR.z, 30); X.play('fanfare'); X.line('הקול הראשון של היום מן ההר: שתי הלהבות עולות', 2600); } catch (er) { /* */ } coal = 2; }
+          if (e.k === 'both') { wide(); ket(true); big.visible = true; flame.scale.set(2, 2.4, 2); try { X.sparks(P.x, TOP + 2, P.z, 30); X.sparks(GR.x, TOP + 3, GR.z, 30); X.play('fanfare'); X.line('הקול הראשון של היום מן ההר: שתי הלהבות עולות', 2600); } catch (er) { /* */ } coal = 2; }
           if (e.k === 'done') { const r = D.result(); setTimeout(() => finishAct(A, r, r.out, 'שתי האשים בוערות'), 1800); }
         }
         A.drain(D, () => A.at());
       },
       draw(g, A) {
         if (D.phase === 'build') {
-          A.text(`בסאה: ${D.fill()} מתוך ${D.target}`, A.W / 2, 150, { px: 16, c: D.fill() > D.target ? '#FFC0A0' : '#FFE9A0' });
+          A.text(`בסאה: ${D.fill()} מתוך ${D.target}`, A.W / 2, 106, { px: 16, c: D.fill() > D.target ? '#FFC0A0' : '#FFE9A0' });
           if (lensOn && held) { const q = D.heap.find((x) => x.id === held); lens(A, lensOn.x, lensOn.y, q.w === 'teena' ? '🪵' : q.w === 'zayit' ? '🫒' : q.w === 'gefen' ? '🍇' : '🪵', q.crack || q.w !== 'teena', q.crack ? 'סדק בקליפה' : `${WOODS[q.w] ? WOODS[q.w].name : q.w}: ${WOODS[q.w] ? WOODS[q.w].look : ''}`, true); A.text(`עובי ${q.thick} · ${q.thick} סאין`, lensOn.x, lensOn.y - 30, { px: 13 }); }
           if (drag && !pr) A.text('🪵', drag.x, drag.y, { px: 36, stroke: false });
-          const s = A.scr(SE.x, TOP + 2.8, SE.z); A.text('הסאה', s.x, s.y, { px: 13 });
+          const s = A.scr(SE.x, TOP + 2.8, SE.z); A.text('הסאה', s.x, s.y, { px: 13 }); if (!D.laid.length) { const q = D.heap.find((x) => x.w === 'teena' && !x.crack && !x.out), h = q && logs[q.id].position; if (h) guide(A, A.scr(h.x, h.y, h.z), A.scr(P.x, TOP + 0.3, P.z)); }
         }
         if (D.phase === 'two') { const s = A.scr(GR.x, TOP + 0.5, GR.z); A.disc(s.x, s.y, 34, 'rgba(255,140,60,.18)', '#FFB050', 3); A.text(`המערכה הגדולה · ${D.big} מתוך 2`, s.x, s.y + 48, { px: 13 }); if (drag) { if (!pr) A.text('🪵', drag.x, drag.y, { px: 36, stroke: false }); } else { const R = A.right(); A.text('🪵', R.x, R.y, { px: 36, stroke: false }); A.hand(R.x, R.y); } }
         if (D.phase === 'light') {
           const L = A.left(); A.hslider(L.x - 80, L.y, (D.tilt + 1) / 2, { label: 'הטיית הלהבה' });
           if (D.wait) { const w = D.gapWay(D.at), q = A.scr(flame.position.x, TOP + 1.8, flame.position.z); A.text(w > 0 ? '➡' : w < 0 ? '⬅' : '⬆', q.x + (w || 0) * 30, q.y - 20 + 4 * Math.sin(A.t * 8), { px: 30, c: '#FFB050' }); }
-          A.text(`הלהבה עברה ${D.at} מתוך ${D.laid.length} גזרים`, A.W / 2, 150, { px: 15 });
+          A.text(`הלהבה עברה ${D.at} מתוך ${D.laid.length} גזרים`, A.W / 2, 106, { px: 15 });
         }
       },
       at() { return { x: P.x, y: TOP + 2, z: P.z }; },
       dbg() { return { phase: D.phase, fill: D.fill(), target: D.target, laid: D.laid.length, at: D.at, wait: D.wait, pts: D.pts, done: D.done }; },
-      dispose() { quiet(false); },
+      dispose() { quiet(false); ket(true); },
     };
+    /* the world's own second pyre burns only when he has lit it */
+    function ket(on) { try { globalThis.__T.life.setKetoret(on); } catch (e) { /* */ } }
+    /* both fires in one picture for what comes after the measure */
+    function wide() { try { X.shot(WIDE.eye, WIDE.aim, 1.4); } catch (e) { /* */ } }
     function hintLight() { return 'שמאל: הטו את הלהבה לכיוון הגזר הבא. היא מחכה עד שההטיה נכונה'; }
     function put(id, slot) { const g = logs[id], p = slotXZ(slot); g.rotation.set(0, 0, Math.PI / 2); g.rotation.y = 0; g.position.set(p.x, TOP + 0.35, p.z); g.rotation.set(Math.PI / 2, 0, 0); }
     function syncFill() { const f = Math.min(D.fill(), D.target + 1) / D.target; fill.scale.y = Math.max(0.01, f * 1.6); fill.position.y = TOP + 0.2 + fill.scale.y / 2; spill.visible = D.fill() > D.target; }

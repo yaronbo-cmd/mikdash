@@ -84,7 +84,7 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export function kavanaHide() { if (el) el.classList.add('off'); clearTimeout(hideT); }
 /** the card for this work (once per kind and level in a visit) */
 export function kavana(PK, m) {
-  if (!ON || !m || typeof document === 'undefined') return false;
+  if (!ON || !m || (PK && PK.id === 'mishmar') || typeof document === 'undefined') return false;
   const T = KAVANA[m.id] || KAVANA[m.k]; if (!T) return false;
   const lv = m.lv | 0 || 1, key = (PK && PK.id) + ':' + m.k + ':' + lv;
   if (seen.has(key)) return false; seen.add(key);

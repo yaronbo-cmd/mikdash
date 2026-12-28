@@ -493,6 +493,7 @@ export function createActors(ctx) {
     let perchN = 0;
     const PERCH = TNU_PERCH && !/noperch/.test(location.hash) ? [[6, 0], [-6, 0], [0, 6], [0, -6]] : null;   // ── ayin ── ── /ayin ──
     const HOOKS = globalThis.__HAMON_HOOKS && globalThis.__HAMON_HOOKS.length ? globalThis.__HAMON_HOOKS : null;   // ── ayin-b ──
+    const FREE = globalThis.__FREE10 && performance.now() - globalThis.__FREE10.t < 600 ? globalThis.__FREE10.box : null;   // ── bodkim ──
     let KEEP = null; try { const K = globalThis.__H109_KEEP, H9 = globalThis.__T && __T.game && __T.game.h109; if (K && H9 && H9.acting && H9.acting()) KEEP = [K[0] - 70, K[1] - 70, K[2] + 70, K[3] + 70]; } catch (e) { /* */ }   // ── bitul 0–2 ── ── /bitul ──
     if (SEP) { const nowS = performance.now(); if (nowS - SEP_LAST.t > 200) { SEP_LAST.t = nowS; separate(); } }   // ── ayin 9–15 ── ── /ayin ──
     let ni = 0;
@@ -507,6 +508,7 @@ export function createActors(ctx) {
       a.keepOff = !!KEEP && (a.variant === 'pilgrim' || a.variant === 'woman') && !a.gang && !a.cast && a.x > KEEP[0] && a.x < KEEP[2] && a.z > KEEP[1] && a.z < KEEP[3];   // ── bitul 0–2 ── (a passer-by is not drawn inside a running act's ground, 70 amot round it: the physics eye saw a pilgrim standing in the giant's landing) ── /bitul ──
       if (ONLY !== null && older(a)) a.keepOff = true;
       if (KEEP && !a.keepOff && (a.ambient || (!a.gang && !a.cast)) && a.x > KEEP[0] + 82 && a.x < KEEP[2] - 82 && a.z > KEEP[1] + 82 && a.z < KEEP[3] - 82) a.keepOff = true;   // ── bodkim ── (within 4 amot of the act's own place nobody of the world stands: a washer of the court stood in the player's body at the laver)
+      if (KEEP && FREE && !a.gang && a.x > FREE[0] && a.x < FREE[2] && a.z > FREE[1] && a.z < FREE[3]) a.keepOff = true;   // ── bodkim ── (an act says each frame which ground is its own: the row of limb-bearers on the ramp stood in the musaf's picture)
       if (a.neg && globalThis.__NEGOFF && globalThis.__NEGOFF(a.neg)) a.keepOff = true;   // ── leviim ── (an act's own Levites stand on that platform now)
       if (PERCH && !a.keepOff && !a.cast && !a.gang && a.fixedY === undefined && !a.path) {   // ── ayin ── (the physics eye 24.12: workers standing on the tops of high walls, a
         //  ledge no one could climb to: a world figure whose floor stands 5+ amot above the floor 6 amot round it is not drawn; read again when he moves) ── /ayin ──

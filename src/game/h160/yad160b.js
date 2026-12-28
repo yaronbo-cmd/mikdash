@@ -6,10 +6,11 @@
  *   benachiyaMan  he lifts the cup to the light and turns it; at the serving he pours from the jug
  *   neilahMen     two men shut each gate that is picked, and the eye is with them (it was one dot in the whole night court)
  * Each maker gives a function called once a frame; off with ?gova=0. */
-import { FL, kohenMesh } from './kit160.js';
+import { FL, kohenMesh, lambMesh } from './kit160.js';
 import { kliMesh } from '../dmuyot/kelim.js';
 import { wicker } from '../olam/tnu-props.js';
 import { go, at, hands } from '../h159/yad159.js';
+import { gateOf } from '../h144/world4.js';
 
 const sg = (h) => [h.includes('e') ? 1 : -1, h.includes('s') ? 1 : -1];
 const PH = typeof innerHeight === 'number' && innerHeight < 460;   // (a phone: the bars cover the top, he stands lower in the picture)
@@ -39,10 +40,12 @@ export function chatatMan(A, S, K4) {
 const YI = 13.5;   /* (the court of Israel, by Nikanor's gate, is 2.5 below the kohanim's: Middot 2:6. Hands reckoned from the upper floor bent everybody) */
 export const NIKCAM = (K4) => ({ eye: [K4.nikanor.x - 5.4, YI + 4.4, K4.nikanor.z + 5.6], aim: [K4.nikanor.x + 0.9, YI + 2.5, K4.nikanor.z + 0.7] });
 export function yoledetMen(A, S, K4) {
-  const T = A.T, x = K4.nikanor.x, z = K4.nikanor.z, b = wicker(0.62, true), k = kohenMesh(A), H = hands(T, k), M = hands(T, S.m), v = new T.Vector3(); A.G.add(b);
+  const T = A.T, x = K4.nikanor.x, z = K4.nikanor.z, b = wicker(0.62, true), k = kohenMesh(A), H = hands(T, k), M = hands(T, S.m), v = new T.Vector3(), lamb = lambMesh(A); let bi = 0; const doves = b.children.filter((q) => q.name === 'dove'); A.G.add(b); lamb.position.set(x + 1.5, YI, z + 2.1); lamb.rotation.y = -Math.PI / 2 - 0.5;
   S.m.position.set(x + 2.1, YI, z + 0.9); S.m.rotation.y = -Math.PI / 2 + 0.2; S.f.position.set(x + 3.6, YI, z - 0.7); S.f.rotation.y = -Math.PI / 2; k.position.set(x - 0.3, YI, z + 0.5); k.rotation.y = Math.PI / 2 + 0.15; let u = 0, t = 0;
   return (dt, D) => {
-    t += dt; const his = D.phase === 'order' || D.phase === 'blood'; u += ((his ? 1 : 0) - u) * Math.min(1, dt * 3); if (D.phase === 'home') { M.on = false; H.on = false; b.visible = false; k.userData.dmutAct = 'greet'; go(S.m, x + 9, z + 1.2, Math.PI / 2, dt, 'idle', 2.4); return; }
+    t += dt; const his = D.phase === 'order' || D.phase === 'blood'; u += ((his ? 1 : 0) - u) * Math.min(1, dt * 3); const its = D.items ? D.items() : []; lamb.visible = its.includes('lamb') && D.phase !== 'home' && !D.done; doves.forEach((q, i) => { q.visible = i < its.length - (its.includes('lamb') ? 1 : 0); });   /* (bodkim 14: the basket shows what is written) */
+    if (D.bi !== bi) { bi = D.bi; if (!D.done) S.m.position.x = x + 8; }
+    if (D.phase === 'home' || D.done) { M.on = false; H.on = false; b.visible = false; k.userData.dmutAct = 'greet'; if (D.done) go(S.m, x + 9, z + 1.2, Math.PI / 2, dt, 'idle', 2.4); else go(S.m, x + 2.1, z + 0.9, -Math.PI / 2 + 0.2, dt); return; }
     b.visible = true; k.userData.dmutAct = 'idle'; go(S.m, x + 2.1, z + 0.9, -Math.PI / 2 + 0.2, dt); at(S.m, v, 0.85, 0, 1.72); const a = v.clone(); at(k, v, 0.8, 0, 1.75); a.lerp(v, u); b.position.set(a.x, a.y - 0.3 + 0.02 * Math.sin(t * 1.3), a.z); b.rotation.y = -Math.PI / 2; b.children.forEach((q, i) => { if (q.name === 'dove') q.rotation.y = (i % 2 ? 0.5 : -0.5) + 0.35 * Math.sin(t * 0.8 + i * 2.1) * (Math.sin(t * 0.37 + i) > 0 ? 1 : 0.2); }); M.on = u < 0.6; H.on = true;
     M.R.set(a.x + 0.1, a.y - 0.05, a.z - 0.34); M.L.set(a.x + 0.1, a.y - 0.05, a.z + 0.34); if (u > 0.35) { H.R.set(a.x - 0.05, a.y - 0.08, a.z + 0.34); H.L.set(a.x - 0.05, a.y - 0.08, a.z - 0.34); } else { at(k, H.R, 0.75, 0.35, 1.6); at(k, H.L, 0.75, -0.35, 1.6); }
   };
@@ -59,25 +62,37 @@ export function lechemMan(A, S, o) {
 }
 
 export function benachiyaMan(A, S, BN) {
-  const T = A.T, k = S.k, H = hands(T, k), cup = kliMesh('42-mizrak-v3', { h: 0.36, metal: 0.9 }), jug = kliMesh('52-kad-shemen-v3', { h: 0.95 }), wine = new T.Mesh(new T.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#7A1A3A', roughness: 0.2 })), v = new T.Vector3(); A.G.add(cup, jug, wine);
+  const T = A.T, k = S.k, H = hands(T, k), cup = kliMesh('42-mizrak-v3', { h: 0.36, metal: 0.4 }), jug = kliMesh('52-kad-shemen-v3', { h: 0.95 }), wine = new T.Mesh(new T.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#7A1A3A', roughness: 0.2 })), v = new T.Vector3(); A.G.add(cup, jug, wine);
   k.position.set(BN.door.x + 1.5, FL, BN.door.z + 1.5); k.rotation.y = 0.55; let t = 0, tl = 0, up = 0;
   return (dt, D) => {
     t += dt; const f = A.has('pour') || A.has('cup'), sw = A.has('swirl'); k.userData.dmutAct = 'idle'; tl += ((f ? 1 : 0) - tl) * Math.min(1, dt * 7); up += ((D.phase === 'sort' && D.sample >= 0.3 && !f ? 1 : 0) - up) * Math.min(1, dt * 4);
-    at(k, v, 0.82, 0.12 + 0.05 * (sw ? Math.sin(t * 8) : 0), 1.85 + 0.85 * up); cup.position.set(v.x, v.y, v.z + (sw ? 0.05 * Math.cos(t * 8) : 0)); wine.position.set(cup.position.x, v.y + 0.12 + 0.18 * Math.min(1, D.sample || 0.6), cup.position.z); at(k, H.R, 0.76, 0.3, v.y - FL + 0.12);
-    at(k, v, 0.72, -0.5 + 0.22 * tl, 1.55 + 0.75 * tl); jug.position.copy(v); jug.rotation.set(0, k.rotation.y, 0); jug.rotateZ(-1.15 * tl); at(k, H.L, 0.7, -0.62 + 0.2 * tl, 2.0 + 0.55 * tl);
+    at(k, v, 0.82, 0.12 + 0.05 * (sw ? Math.sin(t * 8) : 0), 1.75 + 0.3 * up); cup.position.set(v.x, v.y, v.z + (sw ? 0.05 * Math.cos(t * 8) : 0)); wine.position.set(cup.position.x, v.y + 0.12 + 0.18 * Math.min(1, D.sample || 0.6), cup.position.z); at(k, H.R, 0.76, 0.3, v.y - FL + 0.12);
+    at(k, v, 0.72, -0.5 + 0.22 * tl, 1.55 + 0.75 * tl); jug.position.copy(v); jug.rotation.set(0, k.rotation.y, 0); jug.rotateZ(1.15 * tl); at(k, H.L, 0.7, -0.62 + 0.2 * tl, 2.0 + 0.55 * tl);
   };
 }
 
 /** gates: { x, z }; the gate's own wall is north (z < 0), south, or Nikanor in the east (x ≥ −2) */
-export function gateCam9(g) { const e = Math.abs(g.z) < 20, n = e ? [-1, 0] : [0, -Math.sign(g.z)], s = e ? [0, 1] : [1, 0]; return { eye: [g.x + n[0] * 11.5 + s[0] * 5.5, FL + 5.2, g.z + n[1] * 11.5 + s[1] * 5.5], aim: [g.x, FL + 3.4, g.z], n, s }; }
+export function gateCam9(g0) { const e = Math.abs(g0.z) < 20, g = e ? g0 : { x: g0.x, z: Math.sign(g0.z) * 63.4 };   /* (bodkim 15: the side gates' leaves hang on the court's face of the wall, the men stood behind them) */ const n = e ? [-1, 0] : [0, -Math.sign(g.z)], s = e ? [0, 1] : [1, 0]; return { eye: [g.x + n[0] * 11.5 + s[0] * 5.5, FL + 5.2, g.z + n[1] * 11.5 + s[1] * 5.5], aim: [g.x, FL + 3.4, g.z], n, s, g }; }
+/** ── bodkim 15 ── THE LEAVES of the gate he is at: open when he comes, they turn with the finger and meet, then the bolt goes in. The five side
+ * gates: stage 4's own leaves; Nikanor (its leaves are one mesh with the wall, standing open in the passage): two bronze ones drawn here */
+function gateLeaves(A, NL) {
+  const T = A.T, OPEN = 1.4, th = {}, st = {}, nk = NL.gates.find((q) => q.k === 'nikanor'), m = new T.MeshStandardMaterial({ color: '#B0753A', metalness: 0.7, roughness: 0.42 }), d = new T.MeshStandardMaterial({ color: '#8A5828', metalness: 0.7, roughness: 0.5 }), H = 19.6;
+  const own = [-1, 1].map((s) => { const h = new T.Group(); h.position.set(nk.x + 0.25, 13.6, nk.z + s * 5); const put = (w, hh, t, mt, z, y, x = 0) => { const q = new T.Mesh(new T.BoxGeometry(t, hh, w), mt); q.position.set(x, y, -s * z); q.castShadow = q.receiveShadow = true; h.add(q); }; put(4.96, H, 0.3, m, 2.5, H / 2); for (let r = 0; r < 5; r++) for (const c of [1.35, 3.65]) { put(1.9, 3.3, 0.1, d, c, 2.1 + r * 3.85, -0.18); put(1.3, 2.7, 0.1, m, c, 2.1 + r * 3.85, -0.24); } const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.07, 10, 26).rotateY(Math.PI / 2), d); ring.position.set(-0.36, 5, -s * 4.3); h.add(ring); A.G.add(h); return { h, s }; });
+  const set = (k, a) => { th[k] = a; if (k === 'nikanor') { for (const { h, s } of own) h.rotation.y = -s * a; return; } const Q = gateOf(k); if (!Q) return; for (const L of Q.leaves) L.setTheta(a); };
+  const bolt = (k, on) => { const Q = k !== 'nikanor' && gateOf(k); if (Q && Q.beamNight) Q.beamNight.visible = on; };
+  for (const g of NL.gates) { const Q = g.k !== 'nikanor' && gateOf(g.k); if (Q) st[g.k] = { b: Q.beamNight && Q.beamNight.visible }; set(g.k, OPEN); bolt(g.k, false); }
+  return { set, bolt, OPEN, th, own: (k) => k === 'nikanor' || !gateOf(k) || !gateOf(k).beamNight, back() { for (const k of Object.keys(st)) { const Q = gateOf(k); if (!Q) continue; for (const L of Q.leaves) L.setTheta(0); if (Q.beamNight) Q.beamNight.visible = st[k].b; } } };
+}
 export function neilahMen(A, S, NL) {
+  let LV = null; try { LV = gateLeaves(A, NL); S.leaves9 = LV; } catch (e) { console.error('[h160] leaves', e && e.message); }
   const T = A.T, k = S.k, b = kohenMesh(A), H = [hands(T, k), hands(T, b)], bar = new T.Mesh(new T.BoxGeometry(8.4, 0.42, 0.34), new T.MeshStandardMaterial({ color: '#7A5230', roughness: 0.85 })); bar.castShadow = true; bar.visible = false; A.G.add(bar); b.visible = false; let cur = null, t = 0, sl = 0; H[0].on = H[1].on = false; const rg = new T.Vector3();
   /* ── bodkim ── at the slab: he kneels and both his hands are on its ring (they pointed at the middle of the world) */
   S.slab9 = (dt) => { S.tv.ring.updateWorldMatrix(true, false); S.tv.ring.getWorldPosition(rg); k.userData.dmutAct = 'kneel'; H[0].on = true; H[0].R.set(rg.x, rg.y + 0.1, rg.z + 0.14); H[0].L.set(rg.x, rg.y + 0.1, rg.z - 0.14); void dt; };
   return (dt, D) => {
-    t += dt; const g = D.cur && NL.gates.find((q) => q.k === D.cur); b.visible = !!g; bar.visible = false; if (!g) { H[0].on = false; cur = null; return false; }
-    const C = gateCam9(g), yaw = Math.atan2(-C.n[0], -C.n[1]), shut = D.step !== 'close', pf = A.has('swipe'), d = shut ? 1.15 : 2.6 - (pf ? Math.min(1.2, Math.abs(pf.x - pf.x0) / 90) : 0); if (cur !== g.k) { cur = g.k; sl = 0; [k, b].forEach((m, i) => { m.position.set(g.x + C.n[0] * 5 + C.s[0] * (i ? -1.5 : 1.5), FL, g.z + C.n[1] * 5 + C.s[1] * (i ? -1.5 : 1.5)); m.rotation.y = yaw; }); }
-    if (D.step === 'key') { bar.visible = true; sl = 1; } else if (D.step !== 'close') { bar.visible = true; sl = pf ? Math.min(1, Math.abs(pf.x - pf.x0) / 160) : 0; }
+    t += dt; const g0 = D.cur && NL.gates.find((q) => q.k === D.cur), g = g0 && gateCam9(g0).g; b.visible = !!g;
+    if (LV) for (const q of D.gates) { const f = q === D.cur && D.step === 'close' ? A.has('swipe') : null, want = D.locked.includes(q) || (q === D.cur && D.step !== 'close') ? 0 : LV.OPEN * (1 - (f ? Math.min(0.92, Math.abs(f.x - f.x0) / 170) : 0)); if (Math.abs(want - LV.th[q]) > 0.002) LV.set(q, LV.th[q] + (want - LV.th[q]) * Math.min(1, dt * 7)); LV.bolt(q, D.locked.includes(q) || (q === D.cur && D.step === 'key')); } bar.visible = false; if (!g) { H[0].on = false; cur = null; return false; }
+    const C = gateCam9(g0), yaw = Math.atan2(-C.n[0], -C.n[1]), shut = D.step !== 'close', pf = A.has('swipe'), d = shut ? 1.15 : 2.6 - (pf ? Math.min(1.2, Math.abs(pf.x - pf.x0) / 90) : 0); if (cur !== g0.k) { cur = g0.k; sl = 0; [k, b].forEach((m, i) => { m.position.set(g.x + C.n[0] * 5 + C.s[0] * (i ? -1.5 : 1.5), FL, g.z + C.n[1] * 5 + C.s[1] * (i ? -1.5 : 1.5)); m.rotation.y = yaw; }); }
+    if (D.step === 'key') { bar.visible = !LV || LV.own(g0.k); sl = 1; } else if (D.step !== 'close') { bar.visible = true; sl = pf ? Math.min(1, Math.abs(pf.x - pf.x0) / 160) : 0; }
     const off = (1 - sl) * 4.4; bar.position.set(g.x + C.n[0] * 0.55 + C.s[0] * off, FL + 2.15, g.z + C.n[1] * 0.55 + C.s[1] * off); bar.rotation.y = C.s[0] ? 0 : Math.PI / 2;
     [k, b].forEach((m, i) => {
       const s = (i ? -1.5 : 1.5) + (D.step !== 'close' && D.step !== 'key' ? off * 0.5 : 0), on = go(m, g.x + C.n[0] * d + C.s[0] * s, g.z + C.n[1] * d + C.s[1] * s, yaw, dt, D.step === 'close' && pf ? 'push' : 'idle', 4.5), h = H[i]; h.on = on || D.step !== 'close'; h.palm = D.step === 'close';

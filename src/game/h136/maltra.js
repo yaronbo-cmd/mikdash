@@ -93,12 +93,13 @@ function make(m, X) {
   const FG = fingers(X, {
     down(f) {
       if (A.finished || A.busy) return;
+      if (lv === 1 && S.glow) A.glowTap = f.id;   // (27.12: the ropes glow and no finger is down: any touch, let go, lowers the beam)
       const h = whichHandle(f); if (h < 0) return;
       for (const g of F.values()) if (g.h === h) return;
       F.set(f.id, { h, y0: f.y, t0: A.t, moved: 0 }); X.hand(null); ev('h' + h);
     },
     move(f) { const g = F.get(f.id); if (!g) return; g.moved = Math.max(g.moved, Math.abs(f.y - g.y0)); g.y = f.y; },
-    up(f) { const g = F.get(f.id); if (!g) return; F.delete(f.id); if (A.t - g.t0 < MT.TAP_T && g.moved < dp(MT.TAP_D)) A.tap = true; },
+    up(f) { if (A.glowTap === f.id) { A.glowTap = null; if (S.glow) A.tap = true; } const g = F.get(f.id); if (!g) return; F.delete(f.id); if (A.t - g.t0 < MT.TAP_T && g.moved < dp(MT.TAP_D)) A.tap = true; },
   });
   // mouse: a right button pressed alone works the right handle (the director gives only the left); both pressed draw both lines
   const onMouse = (e) => {
@@ -120,7 +121,7 @@ function make(m, X) {
   function handle(e) {
     const at = beamAt();
     if (e.k === 'hang') { ev('hang'); }
-    else if (e.k === 'glow') { V.glow(); ev('glow'); }
+    else if (e.k === 'glow') { V.glow(); ev('glow'); if (lv === 1 && !F.size) hint(true); }
     else if (e.k === 'shove') {
       // the late release, explained by sight and sound: the end let go too early gets a knock, a burst at that end, a short line
       V.knock(2.4); V.rim(); ev('shove');
@@ -151,7 +152,7 @@ function make(m, X) {
     if (lv === 3 || Object.keys(Mo.st.beams).length >= 5) { try { V.chord(); } catch (e) { /* */ } }
     await finish(X, A, res, WORDS.maltra, at, { eye: [-36, 58, 14], aim: [-77, 60, 0], secs: 1.8, kohen: true, after: () => { try { Mo.filmOver(); } catch (er) { /* */ } } });
   }
-  function hint() { if (resumed || A.hintOn || lv > 1) return; A.hintOn = 1; try { const b = A.hb || [-60, 58, 4]; X.hand({ x: b[0], y: b[1], z: b[2] }, 0, 40); } catch (e) { /* */ } }
+  function hint(again) { if (!again && (resumed || A.hintOn || lv > 1)) return; A.hintOn = 1; if (S.phase !== 'hang') return; try { const b = A.hb || [-60, 58, 4]; X.hand({ x: b[0], y: b[1], z: b[2] }, 0, S.glow ? 6 : 40); } catch (e) { /* */ } }
   /** draw what moves */
   function draw(dt) {
     const i = S.b.i, be = MA.beams[i], R = MA.rest(i), Ln = S.b.L;
@@ -218,6 +219,7 @@ function make(m, X) {
     cancel() { F.clear(); A.mouse = null; keep(); },
     wants(p) { if (!p) return true; if (F.size || A.mouse) return true; return whichHandle(p) >= 0; },
     holds() { return !!(F.size || A.mouse); },
+    still() { return !A.finished; }, idle() { if (!A.busy && !A.finished) hint(true); },
     lensFov: MT.FOV,
     end() {
       A.ended = true; if (HERO_K < 1) { try { X.stages.hero.lift(0); } catch (e) { /* */ } try { if (RM.gang) RM.gang.clear(); } catch (e) { /* */ } } FG.detach(); V.hush(); X.hand(null); lens(X, fov0);

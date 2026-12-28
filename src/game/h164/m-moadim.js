@@ -58,7 +58,7 @@ export function makeShtei(o = {}) {
     M.risen = M.h; M.add(g3(M.riseErr), 'rise'); M.phase = 'shape'; M.len = 2; M.wid = 1.5; M.emit({ k: 'board' }); return 'board';
   };
   /** spread the dough by hand on the board: length (left thumb) and width (right thumb), in tefachim */
-  M.stretch = (len, wid) => { if (M.phase !== 'shape') return null; M.len = clamp(len, 0, 9); M.wid = clamp(wid, 0, 6); return [M.len, M.wid]; };
+  M.stretch = (len, wid) => { if (M.phase !== 'shape') return null; M.len = clamp(len, 1.5, 9); M.wid = clamp(wid, 1.2, 6); return [M.len, M.wid]; };
   M.lay = () => {
     if (M.phase !== 'shape') return null;
     if (M.len > SH.BL + SH.TOL || M.wid > SH.BW + SH.TOL) { M.shapeErr++; M.emit({ k: 'over' }); return 'over'; }   // (it hangs off the board's edge)

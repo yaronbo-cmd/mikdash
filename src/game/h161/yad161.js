@@ -31,26 +31,27 @@ export function metzoraMen(A, S, N) {
   const T = A.T, m = S.m, M = hands(T, m), k = kohenMesh(A), H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.36, metal: 1 }), log = kliMesh('50-tzlochit-v3', { h: 0.5 }); A.G.add(bowl, log); const mx = N.x + 1.5, mz = N.z; m.position.set(mx, YI, mz); m.rotation.y = -Math.PI / 2; k.position.set(mx - 1.75, YI, mz - 0.1); k.rotation.y = Math.PI / 2; let t = 0; const v = new T.Vector3();
   return (dt, D) => {
     t += dt; const ph = D.phase, L = ph === 'blood' ? D.blood : ph === 'oil' ? D.oil : null, next = L ? ['ear', 'thumb', 'toe'][L.length] : null, oil = ph === 'oil' || ph === 'sprinkle' || ph === 'head'; let yaw = Math.PI / 2, x = mx - 1.75;
+    if (D.done) { H.on = M.on = false; bowl.visible = log.visible = false; go(k, mx + 0.4, mz - 2, Math.PI / 2, dt, 'idle', 3); if (t > (S.go9 = S.go9 || t + 0.7)) go(m, mx - 8, mz + 6.5, -Math.PI / 2, dt, 'idle', 3); else m.userData.dmutAct = 'cheer'; k.position.y = m.position.y = YI; return; }   /* (bodkim 16: 'pure: he comes in', and he stood where he was) */
     if (ph === 'sprinkle') { yaw = -Math.PI / 2; x = mx - 2.2; } go(k, x, mz - 0.1, yaw, dt, next === 'toe' ? 'kneel' : 'idle', 3); H.on = true; H.palm = false; M.on = false; bowl.visible = !oil && ph !== 'id' && ph !== 'wave'; log.visible = ph === 'id' || ph === 'wave';
     at(k, H.L, 0.55, -0.4, next === 'toe' ? 1.25 : 1.75); bowl.position.set(H.L.x, H.L.y + 0.02, H.L.z); at(k, bowl.position, 0.62, -0.26, (next === 'toe' ? 1.25 : 1.75)); H.palm = oil;
     if (ph === 'id') { M.on = true; at(m, M.R, 0.8, 0.12, 1.75); at(m, M.L, 0.8, -0.12, 1.62); at(m, log.position, 0.85, 0, 1.5); at(k, H.R, 0.45, 0.4, 1.5); at(k, H.L, 0.45, -0.4, 1.5); return; }
     if (ph === 'wave') { const f = A.has('wave'), u = f ? Math.max(-0.5, Math.min(0.5, (f.x - f.x0) / 160)) : 0, w = f ? Math.max(-0.4, Math.min(0.6, (f.y0 - f.y) / 160)) : 0; at(k, log.position, 0.8, -u, 1.75 + w); at(k, H.R, 0.78, 0.16 - u, 1.98 + w); at(k, H.L, 0.78, -0.16 - u, 1.88 + w); return; }
     if (ph === 'sprinkle') { const f = A.has('drop'), w = f ? Math.max(0, Math.min(1, (f.y0 - f.y) / 120)) : 0; at(k, H.R, 0.6 + 0.6 * w, 0.05 + 0.25 * w, 1.85 + 1.0 * w); return; }
-    const jit = 0.02 * Math.sin(t * 4);
-    if (next === 'ear') at(m, H.R, 0.1, 0.33, 3.12 + jit); else if (next === 'thumb') { M.on = true; at(m, M.R, 0.78, 0.4, 2.1); at(m, M.L, 0.1, -0.5, 1.5); at(m, H.R, 0.86, 0.36, 2.14 + jit); } else if (next === 'toe') at(m, H.R, 0.5, 0.2, 0.22 + jit); else if (ph === 'head') at(m, H.R, 0.12, 0, 3.6 + jit); else at(k, H.R, 0.5, 0.35, 1.7);
+    const jit = 0.02 * Math.sin(t * 4); M.on = true; at(m, M.R, 0.72, 0.52, 1.95); at(m, M.L, 0.72, -0.52, 1.95);
+    if (next === 'ear') at(m, H.R, 0.1, 0.33, 3.12 + jit); else if (next === 'thumb') at(m, H.R, 0.8, 0.5, 2.05 + jit); else if (next === 'toe') at(m, H.R, 0.5, 0.2, 0.22 + jit); else if (ph === 'head') at(m, H.R, 0.12, 0, 3.6 + jit); else at(k, H.R, 0.5, 0.35, 1.7);
   };
 }
 
-const SIDE = { n: [[-38, -20.6], 0], w: [[-55.4, -3.5], Math.PI / 2], s: [[-49.5, 13.6], Math.PI], se: [[-21.2, 13], -2.4] }, ORD = ['se', 'e', 'ne', 'n', 'nw', 'w', 'sw', 's'], VIA = { ne: [-21, -20.5], nw: [-55.2, -20.5], sw: [-55.2, 13.6], e: [-21, -3.5] };
+const SIDE = { n: [[-38, -20.6], 0], w: [[-55.4, -3.5], Math.PI / 2], s: [[-52.4, 14.1], Math.PI], se: [[-21.2, 13], -2.4] }, ORD = ['se', 'e', 'ne', 'n', 'nw', 'w', 'sw', 's'], VIA = { ne: [-21, -20.5], nw: [-55.2, -20.5], sw: [-55.2, 13.6], e: [-21, -3.5] };
 export const sideCam = (s) => { const [[x, z], a] = SIDE[s] || SIDE.se, dx = Math.sin(a), dz = Math.cos(a); return { eye: [x - dx * 3.4 + dz * 8.4, FL + 4.6, z - dz * 3.4 - dx * 8.4], aim: [x + dx * 1.4, FL + 2.8, z + dz * 1.4] }; };
 export function bechorMan(A, S) {
   const T = A.T, k = S.k, H = hands(T, k), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), blood = new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 }), arc = new T.Mesh(new T.BufferGeometry(), blood); arc.frustumCulled = false; arc.visible = false; A.G.add(bowl, arc); let cur = 'se', way = [], pour = -1, hop = 0; const v = new T.Vector3();
-  k.position.set(SIDE.se[0][0], FL, SIDE.se[0][1]); k.rotation.y = SIDE.se[1]; S.give9 = () => { pour = 0; };
+  k.position.set(SIDE.se[0][0], FL, SIDE.se[0][1]); k.rotation.y = SIDE.se[1]; S.give9 = () => { pour = 0; }; let here = false; S.here9 = () => here;
   return (dt, D, X) => {
     const s = D.phase === 'blood' && SIDE[D.at] ? D.at : cur;
     if (s !== cur) { const n = ORD.length, a = ORD.indexOf(cur), b = ORD.indexOf(s), up = (b - a + n) % n, dir = cur === 'se' && s === 's' || s === 'se' && cur === 's' ? (cur === 'se' ? 1 : -1) : up <= n / 2 ? 1 : -1; way = []; for (let i = (a + dir + n) % n; i !== b; i = (i + dir + n) % n) if (VIA[ORD[i]]) way.push(VIA[ORD[i]]); cur = s; if (way.length > 1) hop = 0.7; const c = sideCam(s); try { X.shot(c.eye, c.aim, 1.6); } catch (e) { /* */ } }
     if (hop > 0 && (hop -= dt) <= 0 && way.length) { const [vx, vz] = way[way.length - 1]; k.position.set(vx, FL, vz); way = []; }   /* (the eye has left: he comes in round the last corner) */
-    const [[x, z], yaw] = SIDE[cur]; let on = false; if (way.length) { if (go(k, way[0][0], way[0][1], yaw, dt, 'idle', 16)) way.shift(); } else on = go(k, x, z, yaw, dt, 'idle', 9);
+    const [[x, z], yaw] = SIDE[cur]; let on = false; if (way.length) { if (go(k, way[0][0], way[0][1], yaw, dt, 'idle', 16)) way.shift(); } else on = go(k, x, z, yaw, dt, 'idle', 14); here = on;
     if (pour >= 0) { pour += dt; if (pour > 1.1) pour = -1; } const u = pour < 0 ? 0 : pour < 0.3 ? ease(pour / 0.3) : 1 - ease((pour - 0.6) / 0.5); at(k, bowl.position, 0.8 + 0.35 * u, 0, 1.62 - 0.25 * u); const c = Math.cos(k.rotation.y), n = Math.sin(k.rotation.y); bowl.rotation.set(1.1 * u * c, 0, -1.1 * u * n); at(k, H.R, 0.78 + 0.35 * u, 0.3, 1.8 - 0.2 * u); at(k, H.L, 0.78 + 0.35 * u, -0.3, 1.8 - 0.2 * u); H.on = true;
     arc.visible = on && pour > 0.18 && pour < 0.7; if (arc.visible) { const Q = []; for (let i = 0; i < 6; i++) { const w = i / 5; at(k, v, 1.45 + 1.0 * w, 0, 1.6 + 0.12 * w - 1.1 * w * w); Q.push(v.clone()); } arc.geometry.dispose(); arc.geometry = new T.TubeGeometry(new T.CatmullRomCurve3(Q), 14, 0.075, 6); }
   };
@@ -72,10 +73,10 @@ export function goldMan(A, S, K, HF, N, kind) {
   const pan = kliMesh('43-machta-v3', { len: 1.25, metal: 1 }); pan.visible = false; const inc = new T.MeshStandardMaterial({ color: '#8A5426', roughness: 1 }), grain = Array.from({ length: 26 }, (_, i) => { const g = new T.Mesh(new T.IcosahedronGeometry(0.012 + 0.006 * (i % 3), 0), inc); A.G.add(g); g.visible = false; return g; }), heap = new T.Mesh(new T.SphereGeometry(0.14, 14, 8).scale(1, 0.45, 0.8), inc);
   heap.visible = false; A.G.add(rake, pan, heap); k.position.set(X0, HF, Z0); k.rotation.y = yaw; const p = new T.Vector3(K.x + 0.1, 0, K.z + 0.1); let t = 0, px = K.x;
   return (dt, D) => {
-    t += dt; if (D.phase === 'withdraw') return; go(k, X0, Z0, yaw, dt); k.position.y = HF; H.on = true; H.palm = false; const q = Math.min(1, dt * 11);
+    t += dt; if (D.phase === 'withdraw') return; if (D.done) { rake.visible = pan.visible = heap.visible = false; grain.forEach((g) => { g.visible = false; }); H.on = false; k.userData.own7 = true; if (S.bow9 || go(k, X0 + 0.7, Z0 + 0.6, yaw, dt, 'idle', 2.5)) { S.bow9 = 1; k.userData.dmutAct = 'bow'; } k.position.y = HF; return; }   /* (bodkim 15: he bows and is seen bowing) */ go(k, X0, Z0, yaw, dt); k.position.y = HF; H.on = true; H.palm = false; const q = Math.min(1, dt * 11);
     if (kind === 'tzvira') {
       const f = A.has('rake'), c = f && f.data && f.data.c, pour = D.phase === 'pour'; rake.visible = !pour; pan.visible = pour;
-      if (pour) { const s = 0.04 * Math.sin(t * 1.4); pan.position.set(K.x + 0.38, K.y + 0.62 + s, K.z + 0.42); pan.rotation.set(0, yaw + Math.PI / 2, 0.5); H.R.set(K.x + 0.66, K.y + 0.72 + s, K.z + 0.5); H.L.set(K.x + 0.42, K.y + 0.66 + s, K.z + 0.72); return; }
+      if (pour) { const s = 0.04 * Math.sin(t * 1.4); pan.position.set(K.x + 0.38, K.y + 0.62 + s, K.z + 0.42); pan.rotation.set(0, yaw - Math.PI / 2, -0.5); H.R.set(K.x + 0.66, K.y + 0.72 + s, K.z + 0.5); H.L.set(K.x + 0.42, K.y + 0.66 + s, K.z + 0.72); return; }
       const tx = c ? K.x + ((c.y + 0.5) / N - 0.5) * W : K.x + 0.12 + 0.05 * Math.sin(t), tz = c ? K.z - ((c.x + 0.5) / N - 0.5) * W : K.z + 0.12 + 0.05 * Math.cos(t * 0.8); p.x += (tx - p.x) * q; p.z += (tz - p.z) * q;
       H.R.set(p.x + 0.36, K.y + 0.78, p.z + 0.3); w.set(p.x, K.y + 0.09, p.z); rake.position.copy(w); v.copy(H.R).sub(w).normalize(); rake.quaternion.setFromUnitVectors(up, v); H.L.set(K.x + 0.4, K.y + 0.12, K.z + 0.47); return;
     }

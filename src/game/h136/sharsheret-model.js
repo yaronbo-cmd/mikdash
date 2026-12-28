@@ -55,8 +55,9 @@ export const other = (k) => (k === 'R' ? 'L' : 'R');
 /** the highest link a hand may take now (the other hand's height + the range), and a want snapped to a link */
 export function reach(S, k) { return S.h[other(k)] + (SH.RANGE[S.lv] || 2.5); }
 export function snap(S, k, want) {
-  const R = reach(S, k), top = Math.min(R, SH.TOP), y = Math.round(want / SH.LINK) * SH.LINK;
-  if (want > R + SH.LINK * 0.5) return null;   // (too far: no ring)
+  const R = reach(S, k), top = Math.min(R, SH.TOP); if (S.lv === 1) want = Math.min(want, R);   // (level 1: a long drag takes the highest link in reach)
+  const y = Math.round(want / SH.LINK) * SH.LINK;
+  if (want > R + SH.LINK * 0.5 && S.lv > 1) return null;   // (too far: no ring)
   if (y <= S.h[k] + SH.LINK * 0.5) return null;  // (not higher: no ring)
   return Math.min(top, y);
 }
@@ -129,8 +130,9 @@ export function step(S, dt, inp = {}) {
     if (S.hen.n >= 2) see(S, 'hen', ev);
     return ev;
   }
-  const dy = S.yaw - yawTo(S, next), hid = next === 'tuviah' && dy >= SH.HIDE[0] && dy <= SH.HIDE[1];
-  if (Math.abs(dy) <= SH.CIRCLE && !hid && A <= SH.STEADY[next]) { S.seeT += dt; if (S.seeT >= SH.SEE_T) see(S, next, ev); }
+  if (S.lv === 1) S.v *= Math.max(0, 1 - dt * 1.5);   // (level 1: up there he holds on and the chains calm by themselves)
+  const dy = S.yaw - yawTo(S, next), easy = S.lv === 1, hid = next === 'tuviah' && dy >= SH.HIDE[0] && dy <= SH.HIDE[1];
+  if (Math.abs(dy) <= SH.CIRCLE * (easy ? 1.5 : 1) && !hid && (easy || A <= SH.STEADY[next])) { S.seeT += dt; if (S.seeT >= SH.SEE_T) see(S, next, ev); }
   else S.seeT = Math.max(0, S.seeT - dt * 2);
   return ev;
 }

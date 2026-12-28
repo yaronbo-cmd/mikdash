@@ -4,7 +4,9 @@
  * finish). No randomness. */
 import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet } from '../h158/kit158.js';
+import { guide, lost } from '../h157/kit157.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet, guide, lost } from '../h158/kit158.js';
+export { either } from '../h159/kit159.js';
 import { midGet, midSave, finishAct, visitOf, quiet } from '../h158/kit158.js';
 import { TITLES, ICONS } from './plan160.js';
 export const S4 = BOOK.sB4;
@@ -37,7 +39,7 @@ export function stationAct(spec) {
       let ev = 0, ended = false;
       const hint = (A) => { A.hint = D.done ? '' : (spec.hint && spec.hint(D, S, A)) || ''; };
       const def = {
-        build(A) { A.model = D; A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h160] build', spec.k, e && e.message); } },
+        build(A) { A.model = D; A.hintY = spec.hintY || (spec.law ? 90 : 52); A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); else try { document.body.classList.add('phb-act'); } catch (e) { /* */ } try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h160] build', spec.k, e && e.message); } },
         cam(A) { return spec.cam ? spec.cam(A, D, S) : null; },
         ready(A) { hint(A); spec.ready && spec.ready(A, D, S, X); },
         claim(f, A) { if (D.done) return null; const r = spec.claim ? spec.claim(f, A, D, S, X) : null; hint(A); return r; },
@@ -50,11 +52,11 @@ export function stationAct(spec) {
             if (h) { try { h(e, A, D, S, X); } catch (er) { console.error('[h160] on', spec.k, e.k, er && er.message); } }
             if ((spec.snapAt || []).includes(e.k) && D.snapshot) midSave(A, spec.k, D.snapshot());
             if (e.k === 'done' && !ended) { ended = true; const r = D.result(); const ms = typeof spec.endMs === 'function' ? spec.endMs(D, S) : spec.endMs || 1800; setTimeout(() => finishAct(A, r, r.out, spec.word || 'מושלם!'), ms); }
-            hint(A);
           }
+          hint(A);   // (27.12: every frame, so that the line never names a thing that has just changed)
           A.drain(D, () => A.at());
         },
-        draw(g, A) { if (spec.law) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); },
+        draw(g, A) { const on9 = spec.law && !(spec.lawFor && A.t > spec.lawFor); if (spec.lawFor && !spec.hintY) A.hintY = on9 ? 90 : 52;   /* (bodkim 14: a law that was read goes, the bar comes back) */ if (on9) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); if (spec.teach) { if (S.ph9 !== D.phase) { S.ph9 = D.phase; S.at9p = A.t; S.try9 = false; } if (A.F.size) S.try9 = true; const l9 = lost(A, D); if ((l9 || (!S.try9 && A.t - S.at9p > 2)) && !D.done && !A.F.size) { const q = spec.teach(A, D, S); if (q) { guide(A, q[0], q[1]); if (q[2]) guide(A, q[2], q[3]); } } } },   /* (bodkim 19: teach → [from, to], the hand that shows the next move) */
         at() { return spec.place ? spec.place(D, S) : null; },
         dbg() { return { phase: D.phase, pts: D.pts, max: D.max, done: D.done, ...(spec.dbg ? spec.dbg(D, S) : {}) }; },
         dispose(A) { quiet(false); if (spec.dispose) try { spec.dispose(A, D, S, X); } catch (e) { /* */ } },

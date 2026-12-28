@@ -134,7 +134,7 @@ export const CASES = Object.freeze({
 });
 export function makeTzeruf(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
-  const key = ['metzoraAni', 'nazirTamei', 'shnayim'][n % 3], C = CASES[key];
+  const key = ['metzoraAni', 'nazirTamei', 'shnayim'][n % 3 === 2 || lv === 1 ? n % 3 : (n + lv - 1) % 3], C = CASES[key];
   const items = C.items.map((it, j) => ({ it, as: C.as[j] }));
   if (lv === 3) items.push({ it: key === 'nazirTamei' ? 'ayil' : 'log2', as: null });   // (C: one thing too many: back to him)
   const M = base(o, { phase: 'sort', key, C, items, placed: {}, back: [], sortErr: 0, row: [], orderErr: 0, acts: 0, actErr: 0 });
@@ -142,6 +142,7 @@ export function makeTzeruf(o = {}) {
   M.sort = (j, shelf) => {
     if (M.phase !== 'sort' || M.placed[j] || M.back.includes(j)) return null;
     const x = M.items[j]; if (!x) return null;
+    if (shelf !== 'back' && x.as && x.as !== shelf) { const y = M.items.find((q, i) => i !== j && !M.placed[i] && !M.back.includes(i) && q.it === x.it && q.as === shelf); if (y) { y.as = x.as; x.as = shelf; } }   // (bodkim 16: two birds of one kind: he may take either for either)
     if (shelf === 'back') { if (x.as) { M.sortErr++; M.emit({ k: 'keep' }); return 'wrong'; } M.back.push(j); M.emit({ k: 'returned' }); }
     else { if (x.as !== shelf) { M.sortErr++; M.emit({ k: 'shelf' }); return 'wrong'; } M.placed[j] = shelf; M.emit({ k: 'placed', shelf }); }
     if (Object.keys(M.placed).length + M.back.length === M.items.length) { M.add(by(M.sortErr, 1), 'sort'); M.phase = 'order'; M.emit({ k: 'order' }); }

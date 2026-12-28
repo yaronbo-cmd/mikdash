@@ -4,6 +4,7 @@
  *   malbishMen   the man who came with the torn garment stands in his plain shirt with his arms out, the dresser before him holds up the very
  *                garment the child chose, in both hands; when all four are on he stands there in white.
  * Each maker gives a function called once a frame. Off with ?gova=0. */
+import { kliMesh } from '../dmuyot/kelim.js';
 import { FL, kohenMesh } from './kit159.js';
 import { ambientDmut } from '../dmuyot/index.js';
 import { go, hands, at, ease } from './yad159.js'; import { wicker } from '../olam/tnu-props.js';
@@ -19,6 +20,7 @@ export function avtinasMen(A, S, M) {   // M: the mortar's middle { x, z }
   const bitsOf = (q, n0) => { const g = new T.Group(), m = new T.MeshStandardMaterial({ color: SP[q], roughness: q === 'bark' ? 0.95 : 0.45, emissive: SP[q], emissiveIntensity: 0 }); g.userData.m = m;
     for (let i = 0; i < 16; i++) { const a = i * 2.4 + n0 * 2.1, r = 0.12 + 0.44 * Math.sqrt(((i * 7 + n0 * 5) % 16) / 16), o = new T.Mesh(geo[q] || geo.resin, m); o.position.set(Math.cos(a) * r, 0.47 + 0.42 * r * r + n0 * 0.03, Math.sin(a) * r); o.rotation.set(i * 1.3, i * 2.1, i); o.castShadow = true; g.add(o); }
     g.position.set(M.x, FL, M.z); A.G.add(g); return g; };
+  const dust = new T.Mesh(new T.SphereGeometry(0.52, 22, 10, 0, 7, 0, 1.57), new T.MeshStandardMaterial({ color: '#B98A4E', roughness: 1 })); dust.position.set(M.x, FL + 0.46, M.z); dust.visible = false; dust.receiveShadow = true; A.G.add(dust); let heap = 0;
   const tip = new T.Vector3(M.x, FL + 0.55, M.z), top = new T.Vector3(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(); let hit = 1, ang = 0, r = 0.1, t = 0;
   S.pound9 = () => { hit = 0; };
   return (dt, D) => {
@@ -30,7 +32,9 @@ export function avtinasMen(A, S, M) {   // M: the mortar's middle { x, z }
     top.set(M.x + 0.62 + Math.cos(ang) * r * 0.25, tip.y + 2, M.z + 0.14 + Math.sin(ang) * r * 0.25); v.subVectors(top, tip).normalize(); rod.position.copy(tip); rod.quaternion.setFromUnitVectors(up, v);
     H.R.copy(tip).addScaledVector(v, 1.72); H.L.copy(tip).addScaledVector(v, 1.32); H.axis = v; k.userData.dmutAct = 'idle';
     const topQ = D.phase === 'grind' ? D.top() : null;
-    (D.pool || []).forEach((q, i) => { const g = bits[q] || (bits[q] = bitsOf(q, i)), n = Math.min(1, D.fine[q] || 0); g.userData.m.emissiveIntensity = q === topQ ? 0.28 + 0.14 * Math.sin(t * 5) : 0; g.children.forEach((o, j) => { o.scale.setScalar(1.15 - 0.85 * n); o.position.x += (Math.cos(ang) * 0.002 * (j % 3 - 1)) * (f ? 1 : 0); }); });
+    (D.pool || []).forEach((q, i) => { const g = bits[q] || (bits[q] = bitsOf(q, i)), n = Math.min(1, D.fine[q] || 0); g.position.y += (FL + (q === topQ ? 0.09 : -0.02) - g.position.y) * Math.min(1, dt * 6); g.userData.m.emissiveIntensity = q === topQ ? 0.28 + 0.14 * Math.sin(t * 5) : 0; g.children.forEach((o, j) => { const w = n * 16 - j, sc = w <= 0 ? 1.45 : Math.max(0, 0.62 - 0.045 * w), u = o.scale.x; o.scale.setScalar(u + (sc - u) * Math.min(1, dt * 10)); o.visible = o.scale.x > 0.03;   // (27.12: each stroke breaks a lump: lumps, crumbs, powder)
+      o.position.x += (Math.cos(ang) * 0.002 * (j % 3 - 1)) * (f ? 1 : 0); }); });
+    heap += ((D.share ? D.share() : 0) - heap) * Math.min(1, dt * 5); dust.visible = heap > 0.02; dust.scale.set(0.35 + 0.65 * Math.sqrt(heap), 0.08 + 0.42 * heap, 0.35 + 0.65 * Math.sqrt(heap));
   };
 }
 
@@ -51,16 +55,18 @@ export function malbishMen(A, S, M) {
   const shirt = new T.Group(); shirt.position.copy(k.position); shirt.rotation.y = 0.9; shirt.userData.freeY = true; A.G.add(shirt); ambientDmut(shirt, 'naar-zakan-avoda', 3.5); const Hs = hands(T, shirt);
   const b = kohenMesh(A, { id: 'kohen-memune' }), Hb = hands(T, b), g = {}; at(k, b.position, 0.95, -1.55, 0); b.rotation.y = Math.atan2(k.position.x - b.position.x, k.position.z - b.position.z);   // (at his left, half turned: the eye sees both faces; before him he hid the man he dressed)
   for (const q of ['michnasayim', 'ketonet', 'avnet', 'migbaat']) { g[q] = cloth(T, q, W, C); g[q].visible = false; A.G.add(g[q]); }
+  { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const q = cv.getContext('2d'); q.fillStyle = '#A99C82'; q.fillRect(0, 0, 256, 256); for (let i = 0; i < 26; i++) { q.fillStyle = `rgba(74,62,44,${0.12 + 0.05 * (i % 5)})`; q.beginPath(); q.ellipse((i * 97) % 256, (i * 61) % 256, 14 + (i * 7) % 26, 9 + (i * 5) % 18, i, 0, 7); q.fill(); } q.globalCompositeOperation = 'destination-out'; for (const [x, y, r] of [[52, 120, 15], [196, 168, 18], [66, 214, 11], [150, 66, 9], [214, 90, 8]]) { q.beginPath(); for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283, z = r * (i % 2 ? 0.6 : 1.25); q.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); } q.fill(); } for (let i = 0; i < 12; i++) { const x = i * 23; q.beginPath(); q.moveTo(x, 256); q.lineTo(x + 9, 256 - 12 - (i * 13) % 26); q.lineTo(x + 19, 256); q.fill(); }
+    const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; g.worn = cloth(T, 'michnasayim', new T.MeshStandardMaterial({ map: tx, alphaTest: 0.5, roughness: 1, side: T.DoubleSide }), C); g.worn.visible = false; A.G.add(g.worn); }   // (27.12: they asked where the worn garment goes, and there was none)
   let near = 0, last = null, on = -1, t = 0, put = 1, ki = 0, white = 0; const c = new T.Vector3();
   return (dt, D) => {
     t += dt; const man = D.cur(), n = man ? man.on.length : 0; if (D.ki !== ki) { ki = D.ki; white = 2.2; on = 0; put = 0; } else if (n > on) { if (on >= 0) put = 0; on = n; }
     white = D.phase === 'dress' ? Math.max(0, white - dt) : 1; put = Math.min(1, put + dt / 0.7);
     k.visible = white > 0; shirt.visible = !k.visible;   // (all four on: he stands in white for a moment, then the next man comes)
     for (const [p, h] of [[k, H], [shirt, Hs]]) { const w = 0.35 + 0.12 * Math.sin(t * 1.3); h.on = !(p === k && D.phase !== 'dress'); at(p, h.R, 0.42, 0.95, 2.0 + w * 0.3); at(p, h.L, 0.5, -0.62, 1.75 + w * 0.3); }
-    const drag = S.drag && S.drag.item, item = drag || (put < 1 ? last : null); if (drag) last = drag;
-    near += ((item ? (drag ? 0.45 : 1) : 0) - near) * Math.min(1, dt * 6);
+    const drag = S.drag && S.drag.item, wk = D.phase === 'wicks' && !(S.drag && S.drag.worn != null), item = wk ? 'worn' : drag || (put < 1 ? last : null); if (drag) last = drag;
+    near += ((item && !wk ? (drag ? 0.45 : 1) : 0) - near) * Math.min(1, dt * 6);
     for (const q in g) g[q].visible = q === item;
-    if (item) { const y = { michnasayim: 1.7, ketonet: 2.75, avnet: 1.95, migbaat: 3.0 }[item], o = g[item]; at(b, c, 0.62 + 0.45 * near, 0, y); o.position.copy(c); o.rotation.y = b.rotation.y; const w = o.userData.w; at(b, Hb.R, 0.62 + 0.45 * near, w, y); at(b, Hb.L, 0.62 + 0.45 * near, -w, y); Hb.on = true; }
+    if (item) { const y = { worn: 2.3, michnasayim: 1.7, ketonet: 2.75, avnet: 1.95, migbaat: 3.0 }[item], o = g[item]; at(b, c, 0.62 + 0.45 * near, 0, y); o.position.copy(c); o.rotation.y = b.rotation.y; if (wk) S.wornAt = { x: c.x, y: c.y - 0.6, z: c.z }; const w = o.userData.w; at(b, Hb.R, 0.62 + 0.45 * near, w, y); at(b, Hb.L, 0.62 + 0.45 * near, -w, y); Hb.on = true; }
     else { at(b, Hb.R, 0.5, 0.3, 1.75); at(b, Hb.L, 0.5, -0.3, 1.75); }
   };
 }
@@ -94,7 +100,7 @@ export function minchaMen(A, o) {
     else { H.R.set(o.tray.position.x - 0.7, o.tray.position.y + 0.35, o.tray.position.z - 0.35); H.L.set(TB.x + 0.8, FL + 1.12, TB.z - 1.1); if (ph !== 'rest') H.on = false; }
     fist.position.copy(H.R); fist.position.y -= 0.05;
     drops.forEach((d, i) => { const u = (t * 1.6 + i / 9) % 1; d.position.set(H.R.x + 0.1 * Math.sin(i * 5), H.R.y - 0.1 - u * u * Math.max(0.05, H.R.y - yTop), H.R.z + 0.08 * Math.cos(i * 7)); });
-    if (ph === 'rest' || ph === 'done') o.kohanim.forEach((q, i) => { q.visible = true; go(q, TB.x + 1.2 + i * 1.7 - 2.6, TB.z + 2.6 + (i === 1 ? 0.5 : 0), Math.PI - 0.25 * (i - 1), dt, i === 1 ? 'signal' : 'idle', 3.6); });
+    if (ph === 'rest' || ph === 'done') o.kohanim.forEach((q, i) => { q.visible = true; go(q, TB.x + 1.5 + i * 1.25, TB.z - 2.3 - (i === 1 ? 0 : 0.3), 0.25, dt, i === 1 ? 'signal' : 'idle', 3.6); });
   };
 }
 
@@ -127,10 +133,15 @@ export function todahMen(A, S, C) {
   };
 }
 export function ashamMen(A, S, C) {
-  const T = A.T, o = S.owner, k = kohenMesh(A), Ho = hands(T, o), Hk = hands(T, k), x = C.x - 2.4, z = C.z + 0.8, silver = new T.MeshStandardMaterial({ color: '#D5DAE2', metalness: 0.75, roughness: 0.3 }), two = [0, 1].map(() => { const c = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.03, 18), silver); A.G.add(c); return c; }); let t = 0;
+  const T = A.T, o = S.owner, k = kohenMesh(A), Ho = hands(T, o), Hk = hands(T, k), x = C.x - 2.4, z = C.z + 0.8, silver = new T.MeshStandardMaterial({ color: '#D5DAE2', metalness: 0.75, roughness: 0.3 }), two = [0, 1].map(() => { const c = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.03, 18), silver); A.G.add(c); return c; }), miz = kliMesh('42-mizrak-v3', { h: 0.42, metal: 0.6 }); let t = 0; A.G.add(miz); miz.visible = false;
   S.ram.position.set(x, FL, z); S.ram.rotation.y = -Math.PI / 2; o.position.set(x + 0.9, FL, z + 1.1); k.position.set(x - 1.5, FL, z + 0.9);
   return (dt, D) => {   // the kohen feels the ram's mouth (its teeth tell its years); then the owner shows two silver sela'im on his palm (Leviticus 5:15; Keritot 6:6)
-    t += dt; const age = D.phase === 'age', val = D.phase === 'value'; go(k, age ? x - 1.55 : x - 1.6, z + (age ? 0.75 : 1.1), age ? Math.PI / 2 + 0.7 : Math.PI / 2, dt); go(o, x + (val ? 0.35 : 0.9), z + 1.15, val ? -Math.PI / 2 : Math.PI + 0.5, dt); o.position.y = k.position.y = FL;
+    t += dt; const age = D.phase === 'age', val = D.phase === 'value', bl = D.phase === 'blood'; miz.visible = bl;
+    if (bl) {   // (27.12: nobody stood at the corner: he holds the bowl by the altar's own wall)
+      const sw = D.gifts.includes('ne'), y = sw ? Math.PI / 2 : 0; k.position.set(sw ? -54.4 : -27.2, FL, sw ? 7.4 : -19.6); k.rotation.y = y; Hk.on = true; Hk.palm = true; at(k, miz.position, 0.72, 0, 1.75); at(k, Hk.R, 0.66, 0.2, 1.66); at(k, Hk.L, 0.66, -0.2, 1.66); two.forEach((c) => { c.visible = false; }); return;
+    }
+    if (k.position.z < 5) k.position.set(x - 1.6, FL, z + 1.1);
+    go(k, age ? x - 1.55 : x - 1.6, z + (age ? 0.75 : 1.1), age ? Math.PI / 2 + 0.7 : Math.PI / 2, dt); go(o, x + (val ? 0.35 : 0.9), z + 1.15, val ? -Math.PI / 2 : Math.PI + 0.5, dt); o.position.y = k.position.y = FL;
     Hk.on = age; Hk.palm = false; Hk.R.set(x - 0.98, FL + 1.28 + 0.03 * Math.sin(t * 2), z + 0.12); Hk.L.set(x - 0.85, FL + 1.62, z + 0.25); Ho.palm = val; Ho.on = age || val; if (val) { at(o, Ho.R, 0.7, 0.12, 1.92); at(o, Ho.L, 0.7, -0.1, 1.88); } else { Ho.R.set(x + 0.15, FL + 1.62, z + 0.3); Ho.L.set(x + 0.45, FL + 1.6, z + 0.35); }
     two.forEach((c, i) => { c.visible = val; c.position.set(Ho.R.x - 0.06 + 0.02 * i, Ho.R.y + 0.1 + 0.03 * i, Ho.R.z + 0.05 - 0.1 * i); });
   };
@@ -139,7 +150,7 @@ export const KINCAM = { eye: [-57.4, 20.6, 19], aim: [-49.8, 18.4, 14] };   // â
 export function kinimMan(A, S) {
   const T = A.T, k = S.k, H = hands(T, k), b = wicker(0.62, true).children.filter((q) => q.name === 'dove')[0], g = (x, z) => { try { const y = A.ground(x, z); return Number.isFinite(y) ? y : FL; } catch (e) { return FL; } }; b.scale.setScalar(1.25); A.G.add(b); let t = 0;
   return (dt, D) => {   // he holds it at his chest, one hand under and one over its back; it looks about; for the act itself he goes behind the linen
-    t += dt; const m = D.phase === 'melika', x = m ? -50.4 : -49.4, z = m ? 12.9 : 14.4; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m;
+    t += dt; const m = D.phase === 'melika', x = m ? -50.4 : -49.4, z = m ? 12.9 : 14.4; go(k, x, z, m ? 0 : -Math.PI / 2 + 0.5, dt, 'idle', 5); k.position.y = g(k.position.x, k.position.z); H.on = true; H.palm = false; at(k, b.position, 0.62, 0.02, 2.02 + 0.015 * Math.sin(t * 2)); b.rotation.y = k.rotation.y + Math.PI / 2 + 0.25 * Math.sin(t * 0.9) * (Math.sin(t * 0.31) > 0 ? 1 : 0.3); b.visible = !m && !D.done && D.phase !== 'end'; H.on = !D.done && D.phase !== 'end';
     at(k, H.R, 0.62, 0.16, 1.88); at(k, H.L, 0.66, -0.12, 2.14);
   };
 }

@@ -4,8 +4,8 @@
  * finish). No randomness. */
 import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet } from '../h158/kit158.js';
-import { midGet, midSave, finishAct, visitOf, quiet } from '../h158/kit158.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, wrapMesh, dragIcon, ring, onY, near2, quiet, guide, lost } from '../h158/kit158.js';
+import { midGet, midSave, finishAct, visitOf, quiet, lift } from '../h158/kit158.js';
 import { TITLES, ICONS } from './plan159.js';
 export const S3 = BOOK.sB3;
 export const S2 = BOOK.sB2;
@@ -19,6 +19,9 @@ export const inRect = (f, r) => f.x >= r.x && f.x <= r.x + r.w && f.y >= r.y && 
 export function law(A, s) { const w = Math.min(A.W - 40, 560); A.rr(A.W / 2 - w / 2, 46, w, 40, 20, 'rgba(120,80,10,.85)', '#FFD24A', 3); A.text(s, A.W / 2, 66, { px: 18, c: '#FFF6E0' }); }
 /** a big round button, pulsing when it is the next thing to touch */
 export function bigBtn(A, x, y, icon, label, live = true, r = 44) { A.button(x, y, r + (live ? 4 * Math.sin(A.t * 6) : 0), icon, { label, line: live ? '#FFD24A' : 'rgba(255,235,190,.5)', px: 30 }); return { x, y, r }; }
+/** where the hand means: the finger itself, or the thing drawn above it. `ok(p)` tells if a point is on the target; the first that is, wins
+ *  (27.12, the testers: a loaf over its tray and a bird on its spot were refused, only the point 72 dp above the finger counted) */
+export const either = (f, ok) => { for (const y of [f.y, f.y - lift(f.y)]) { const r = ok({ x: f.x, y }); if (r != null && r !== false) return r; } return null; };
 export const hitBtn = (f, b) => b && Math.hypot(f.x - b.x, f.y - b.y) < b.r + 10;
 
 /** the act skeleton. spec: { k, model(lv, n, X), place(D) → {x, y, z}, quiet rect, build(A, D, S, X), cam(A, D, S), claim(f, A, D, S),
@@ -36,7 +39,7 @@ export function stationAct(spec) {
       let ev = 0, ended = false;
       const hint = (A) => { A.hint = D.done ? '' : (spec.hint && spec.hint(D, S, A)) || ''; };
       const def = {
-        build(A) { A.model = D; A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h159] build', spec.k, e && e.message); } },
+        build(A) { A.model = D; A.hintY = spec.hintY || (spec.law ? 90 : 52); A.stand = spec.stand; if (spec.quiet !== false) quiet(true, spec.quiet || null, spec.fire == null ? 0.3 : spec.fire); else try { document.body.classList.add('phb-act'); } catch (e) { /* */ } try { spec.build && spec.build(A, D, S, X); } catch (e) { console.error('[h159] build', spec.k, e && e.message); } },
         cam(A) { return spec.cam ? spec.cam(A, D, S) : null; },
         ready(A) { hint(A); spec.ready && spec.ready(A, D, S, X); },
         claim(f, A) { if (D.done) return null; const r = spec.claim ? spec.claim(f, A, D, S, X) : null; hint(A); return r; },
@@ -49,8 +52,8 @@ export function stationAct(spec) {
             if (h) { try { h(e, A, D, S, X); } catch (er) { console.error('[h159] on', spec.k, e.k, er && er.message); } }
             if ((spec.snapAt || []).includes(e.k) && D.snapshot) midSave(A, spec.k, D.snapshot());
             if (e.k === 'done' && !ended) { ended = true; const r = D.result(); const ms = typeof spec.endMs === 'function' ? spec.endMs(D, S) : spec.endMs || 1800; setTimeout(() => finishAct(A, r, r.out, spec.word || 'מושלם!'), ms); }
-            hint(A);
           }
+          hint(A);   // (27.12: every frame, so that the line never names a thing that has just changed)
           A.drain(D, () => A.at());
         },
         draw(g, A) { if (spec.law) law(A, typeof spec.law === 'function' ? spec.law(D, S) : spec.law); if (spec.draw) spec.draw(A, D, S, X); },

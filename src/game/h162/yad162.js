@@ -14,7 +14,7 @@ import { go, at, hands, ease } from '../h159/yad159.js';
 export const rampY = (z) => FL + 9 * Math.max(0, Math.min(1, (42.5 - z) / 32));
 
 /* (the eye is on the altar's edge and looks south, down on both: their faces and what they lift; from behind they hid it with their backs) */
-export const MUSCAM = { eye: [-48.4, 28.4, 10.6], aim: [-48.2, 19.6, 25.6] };
+export const MUSCAM = { eye: [-48.4, 28.4, 10.6], aim: [-48.2, 20.8, 25.6] };
 export function musafsMen(A, S) {
   const T = A.T, a = S.ka, b = S.kb, Ha = hands(T, a), Hb = hands(T, b), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 })), limb = share(0), v = new T.Vector3(), up = [0, 0]; let t = 0;
   A.G.add(bowl, red, limb); a.position.set(-53.4, FL, 42); b.position.set(-42.6, rampY(41), 41); a.rotation.y = b.rotation.y = Math.PI;
@@ -56,20 +56,20 @@ export function musafRcMen(A, S) {
     }
     if (!near && c > 0.15) { near = true; try { X.shot(RCCAM2.eye, RCCAM2.aim, 3); } catch (e) { /* */ } }
     M.forEach((m, i) => {
-      if (goat && BS.some((b) => b.m === m)) return; const { k, H, q } = m, has = i < NB ? i < got : i - NB < got2, z = m.z0 - 27 * Math.max(0, c + (c > 0.02 && c < 0.98 ? 0.03 * m.lag : 0)), aside = has ? 0 : i >= NB ? -3.8 : goat ? (i % 2 ? -10 : -4.2) : i % 2 ? 4.2 : -4.2; k.visible = !(S.drag9 && i === S.next9); go(k, col(i) + aside, Math.min(65.6, z), has ? Math.PI : i % 2 ? -Math.PI / 2 : Math.PI / 2, dt, has ? 'idle' : i % 3 ? 'idle' : 'talk', 4.4 + m.lag * 2); k.position.y = rampY(k.position.z);
+      if (goat && BS.some((b) => b.m === m)) return; const { k, H, q } = m, has = i < NB ? i < got : i - NB < got2, z = m.z0 - 32.5 * Math.max(0, c + (c > 0.02 && c < 0.98 ? 0.03 * m.lag : 0)), aside = has ? 0 : i >= NB ? -3.8 : goat ? (i % 2 ? -10 : -4.2) : i % 2 ? 4.2 : -4.2; k.visible = !(S.drag9 && i === S.next9); go(k, col(i) + aside, Math.min(65.6, z), has ? Math.PI : i % 2 ? -Math.PI / 2 : Math.PI / 2, dt, has ? 'idle' : i % 3 ? 'idle' : 'talk', 4.4 + m.lag * 2); k.position.y = rampY(k.position.z);
       m.wt += ((has ? 1 : 0) - m.wt) * Math.min(1, dt * 4); q.visible = m.wt > 0.3; H.on = has; const sw = D.sway && D.phase === 'march' ? 0.12 * Math.sin(t * 5 + i) : 0, y = m.y - 0.5 * (1 - m.wt) + 0.02 * Math.sin(t * (1.1 + 0.1 * (i % 5)) + i); at(k, q.position, 0.74, sw, y); q.rotation.set(0, k.rotation.y, sw); at(k, H.R, 0.7, 0.34 + sw, y - 0.1); at(k, H.L, 0.7, -0.34 + sw, y - 0.1);
     });
   };
 }
 
 /* ── the water and the wine: he stands on the altar behind two real silver bowls, a flask in each hand; the streams fall into the bowls ── */
-export const SEFCAM = (C) => ({ eye: [C.x + 1.5, C.y + 4.5, C.z + 6.4], aim: [C.x + 0.1, C.y + 1.55, C.z - 1.1] });
+export const SEFCAM = (C) => ({ eye: [C.x + 4.4, C.y + 4.8, C.z + 6.4], aim: [C.x + 0.3, C.y + 2.35, C.z - 1.1] });
 export function sefalimMan(A, S, SF) {
   const T = A.T, k = S.k, old = k.userData.dmutReach, C = SF.cups, two = S.two, H = hands(T, k), v = new T.Vector3(), M = [], z = C.z - 0.35;
   const water = new T.MeshStandardMaterial({ color: '#9CCBEF', roughness: 0.08, transparent: true, opacity: 0.82 }), wine = new T.MeshStandardMaterial({ color: '#5E1230', roughness: 0.15 });
   (two ? [-0.62, 0.62] : [0]).forEach((dx, i) => {
     const bowl = kliMesh('51-sefel-v3', { h: 0.72, metal: 1 }), f = new T.Group(), q = kliMesh('50-tzlochit-v3', { h: 0.86, metal: 0.9 }), top = new T.Mesh(new T.CircleGeometry(0.3, 28).rotateX(-Math.PI / 2), i ? wine : water), st = new T.Mesh(new T.CylinderGeometry(0.03, 0.02, 1, 9), i ? wine : water);
-    { const c = bowl.userData.kli; c.ready && c.ready.then(() => c.mats.forEach((m) => { m.map = null; m.color.set('#D3D9E2'); m.metalness = 0.62; m.roughness = 0.34; m.needsUpdate = true; })); if (i) { const c2 = q.userData.kli; c2.ready && c2.ready.then(() => c2.mats.forEach((m) => m.color.set('#DCE2EA'))); } } bowl.position.set(C.x + dx, C.y + 0.16, z); { const st9 = new T.Mesh(new T.CylinderGeometry(0.3, 0.36, 0.4, 20), new T.MeshStandardMaterial({ color: '#E4DED0', roughness: 0.85 })); st9.position.set(C.x + dx, C.y + 0.2, z); st9.castShadow = st9.receiveShadow = true; A.G.add(st9); }   /* (its nose stands in a stone ring: on its nose alone it hung in the air) */
+    { const c = bowl.userData.kli; c.ready && c.ready.then(() => c.mats.forEach((m) => { m.map = null; m.color.set('#D3D9E2'); m.metalness = 0.62; m.roughness = 0.34; m.needsUpdate = true; })); if (i) { const c2 = q.userData.kli; c2.ready && c2.ready.then(() => c2.mats.forEach((m) => { m.map = null; m.color.set('#D3D9E2'); m.metalness = 0.62; m.roughness = 0.34; m.needsUpdate = true; })); } } bowl.position.set(C.x + dx, C.y + 0.16, z); { const st9 = new T.Mesh(new T.CylinderGeometry(0.3, 0.36, 0.4, 20), new T.MeshStandardMaterial({ color: '#E4DED0', roughness: 0.85 })); st9.position.set(C.x + dx, C.y + 0.2, z); st9.castShadow = st9.receiveShadow = true; A.G.add(st9); }   /* (its nose stands in a stone ring: on its nose alone it hung in the air) */
     q.position.y = -0.43; f.add(q); A.G.add(bowl, f, top, st); bowl.visible = top.visible = st.visible = f.visible = false; M.push({ bowl, f, top, st, x: C.x + dx, tip: 0, s: i ? -1 : 1 });
   });
   let up = 0.4, t = 0; const reach0 = k.userData.dmutReach;
@@ -121,7 +121,8 @@ export function regelMen(A, S, R) {
   return (dt, D) => {
     t += dt; if (D.fi !== fi) { fi = D.fi; out = 1.6; } out = Math.max(0, out - dt); const wave = D.phase === 'kohen', shift = out > 0.8 ? 9 : 0;
     const f = A.has('beast'), to = f ? Math.max(-1, Math.min(1, (f.x - A.W / 2) / (A.W * 0.3))) : 0; side += (to - side) * Math.min(1, dt * 5);
-    F.forEach((m, i) => { const fa = i === 0 && wave, x = X0 + m.dx + shift, z = Z0 + (fa ? -0.72 : m.dz); go(m.k, x, z, fa ? 0 : -Math.PI / 2 + 0.12 * Math.sin(t * 0.5 + i * 2), dt, i === 1 && !wave ? 'talk' : 'idle', shift ? 9 : 4.5); m.k.position.y = YI; m.H.on = i !== 1; });
+    F.forEach((m, i) => { const fa = i === 0 && wave, x = X0 + m.dx + shift, z = Z0 + (fa ? -0.72 : m.dz); go(m.k, x, z, fa ? 0 : -Math.PI / 2 + 0.12 * Math.sin(t * 0.5 + i * 2), dt, i === 1 && !wave ? 'talk' : 'idle', shift ? 9 : 4.5); m.k.position.y = YI; m.H.on = i !== 1; const two9 = (D.fam() || {}).eaters === 2 && !(shift && out > 1.2); m.k.visible = !(two9 && i > 1); });   /* (a merchant and his wife came with a boy and a grandfather) */
+    { const b9 = F[2].k.visible; rope.visible = b9; staff.visible = F[3].k.visible; }
     go(ko, X0, wave ? Z0 + 0.82 : Z0 + 3.4, wave ? Math.PI : -Math.PI / 2 - 0.5, dt, 'idle', 5); ko.position.y = YI; Hk.on = wave;
     const nk = wave ? D.kohen.length : 0; wx += ((nk === 1 ? -0.34 : nk === 2 ? 0.2 : 0) - wx) * Math.min(1, dt * 6); wy += ((nk === 3 ? 0.45 : nk === 4 ? -0.3 : 0) - wy) * Math.min(1, dt * 6); const mx = wx + 0.03 * Math.sin(t * 1.7), my = 2 + wy + 0.03 * Math.sin(t * 1.3), fa = F[0], b = F[2], g = F[3]; meat.visible = wave;
     if (wave) { meat.position.set(X0 + mx, YI + my, Z0 + 0.05); fa.H.palm = Hk.palm = true; fa.H.R.set(X0 - 0.42 + mx, YI + my - 0.08, Z0 - 0.1); fa.H.L.set(X0 + 0.42 + mx, YI + my - 0.08, Z0 - 0.1); Hk.R.set(X0 + 0.36 + mx, YI + my - 0.14, Z0 + 0.2); Hk.L.set(X0 - 0.36 + mx, YI + my - 0.14, Z0 + 0.2); }
@@ -135,13 +136,13 @@ export function regelMen(A, S, R) {
 /* ── yaron 25.12.2026 ── the jug's oil goes into the one menorah of the House: he stands on its stone, the sealed jug in his hands over the lamp he pours into ── */
 const LM = BOOK.sB4.nerot;
 export function pachLamps(A, S) {
-  const T = A.T, k = kohenMesh(A), H = hands(T, k), q = kliMesh('50-tzlochit-v3', { h: 0.5, yaw: 0 }), HF = BOOK.sB4.hfloor, to = new T.Vector3(); let u = 0;
+  const T = A.T, k = kohenMesh(A, { id: 'kohen-shura' }), H = hands(T, k), q = kliMesh('50-tzlochit-v3', { h: 0.5, yaw: 0 }), HF = BOOK.sB4.hfloor, to = new T.Vector3(); let u = 0;
   const oil = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, 1, 8), new T.MeshStandardMaterial({ color: '#D9B23A', roughness: 0.2 })); A.G.add(q, oil); k.userData.own7 = true; k.visible = q.visible = oil.visible = false;
   return (dt, D) => {
     const on = D.phase === 'menorah'; k.visible = q.visible = on; H.on = on; if (!on) { oil.visible = false; return; }
-    const x = LM.x + (3 - S.at) * 0.4, sx = LM.stone.x - 0.55; k.position.set(Math.max(sx, x + 0.62), HF + 0.5, LM.stone.z + 0.25); k.rotation.y = -Math.PI / 2; k.userData.dmutAct = 'idle';
-    u += ((S.pour ? 1 : 0) - u) * Math.min(1, dt * 7); to.set(x + 0.14, LM.top + 0.2 + 0.12 * u, LM.z + 0.02); q.position.lerp(to, Math.min(1, dt * 6)); if (q.position.lengthSq() < 1) q.position.copy(to); q.rotation.z = 0.15 + 1.35 * u;
-    const p = q.position; H.R.set(p.x + 0.1, p.y + 0.2, p.z - 0.06); H.L.set(p.x + 0.16, p.y + 0.06, p.z + 0.12); H.palm = false;
+    const x = LM.x + (3 - S.at) * 0.4, sx = LM.stone.x - 0.55; const far = S.at > 0, kx = far ? x - 0.74 : Math.max(sx, x + 0.9), kz = far ? LM.z + 1.08 : LM.stone.z + 0.3; if (!S.on9m) { S.on9m = true; k.position.set(kx, HF + 0.5, kz); } go(k, kx, kz, far ? Math.PI - 0.55 : -Math.PI / 2, dt, 'idle', 3.2); k.position.y = HF + (k.position.x > sx - 0.15 ? 0.5 : 0);   /* (the first lamp from the stone; for the others he steps down and stands behind the branches: from the stone the jug floated away from his hands) */
+    u += ((S.pour ? 1 : 0) - u) * Math.min(1, dt * 7); to.set(x + (S.at > 0 ? -0.14 : 0.14), LM.top + 0.2 + 0.12 * u, LM.z + 0.02); q.position.lerp(to, Math.min(1, dt * 6)); if (q.position.lengthSq() < 1) q.position.copy(to); q.rotation.z = (S.at > 0 ? -1 : 1) * (0.15 + 1.35 * u);
+    const p = q.position; if (far) { H.R.set(p.x - 0.12, p.y + 0.2, p.z + 0.08); H.L.set(p.x - 0.06, p.y + 0.06, p.z + 0.16); } else { H.R.set(p.x + 0.1, p.y + 0.2, p.z - 0.06); H.L.set(p.x + 0.16, p.y + 0.06, p.z + 0.12); } H.palm = false;
     oil.visible = u > 0.75; if (oil.visible) { const y0 = p.y + 0.1, y1 = LM.top + 0.02; oil.position.set(x + 0.02, (y0 + y1) / 2, LM.z); oil.scale.y = Math.max(0.05, y0 - y1); }
   };
 }

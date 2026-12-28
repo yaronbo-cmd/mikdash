@@ -112,19 +112,23 @@ export function step(S, dt, inp = {}) {
     let hs = H.hist; const cut = hs.findIndex((h) => S.t - h.t <= ZH.ROLL_T);
     if (cut > 0) { const p0 = hs[Math.max(0, cut - 2)], p1 = hs[cut - 1], dtv = Math.max(1e-3, p1.t - p0.t), sp = Math.hypot(p1.x - p0.x, p1.y - p0.y) / dtv; if (sp < ZH.ROLL_V || cut - 1 === 0) hs = hs.slice(0, cut); }
     const last = hs[hs.length - 1] || { x: H.x, y: H.y };
+    // level 1 (27.12, the testers): a leaf let go near its cushion lies back on it, a wavering finger does not tear it, and near its
+    // place it finds the place by itself
+    const easy = S.lv === 1, PULL = easy ? ZH.PULL * 4 : ZH.PULL, GOLD = easy ? ZH.GOLD * 2 : ZH.GOLD, SNAP = easy ? ZH.SNAP * 2.5 : ZH.SNAP;
+    if (easy && Math.hypot(last.x - H.x0, last.y - H.y0) < 45) { ev(S, { k: 'home' }); return S.ev; }
     const b = { x: last.x, y: last.y }, dx = tx - H.x0, dy = ty - H.y0, L = Math.hypot(dx, dy) || 1;
     // the pull: how far the finger came back from its furthest reach toward the slot, within the window
     const proj = (h) => ((h.x - H.x0) * dx + (h.y - H.y0) * dy) / L, back = Math.max(...hs.map(proj), proj(b)) - proj(b);
     const fl = S.lv === 1 && H.steady < 0.15 ? ZH.FLUTTER * Math.sin(S.t * 7) : 0;
     const ex = last.x - tx, ey = last.y + fl - ty, steadied = S.lv === 1 && H.steady >= 0.15;
     if (steadied) S.steady++;
-    if (back > ZH.PULL) { const dmg = damage(S, 'zahav.tear', 'pull'); ev(S, { k: 'tear', dmg }); if (dmg) S.patch = true; return S.ev; }   // (the leaf torn: another leaf for the same slot)
+    if (back > PULL) { const dmg = damage(S, 'zahav.tear', 'pull'); ev(S, { k: 'tear', dmg }); if (dmg) S.patch = true; return S.ev; }   // (the leaf torn: another leaf for the same slot)
     if (S.g.border && !masked(S)) { const dmg = damage(S, 'zahav.border', 'border'); ev(S, { k: 'border', dmg }); if (dmg) S.border = true; }
     let q = 'gold';
-    if (Math.abs(ex) <= ZH.GOLD && Math.abs(ey) <= ZH.GOLD) q = 'gold';
-    else if (Math.abs(ex) <= ZH.SNAP && Math.abs(ey) <= ZH.SNAP) { q = 'good'; S.borderline = true; }
+    if (Math.abs(ex) <= GOLD && Math.abs(ey) <= GOLD) q = 'gold';
+    else if (Math.abs(ex) <= SNAP && Math.abs(ey) <= SNAP) { q = 'good'; S.borderline = true; }
     else {
-      const why = ex > ZH.SNAP || Math.abs(ey) > ZH.SNAP ? 'hole' : 'wrinkle';
+      const why = ex > SNAP || Math.abs(ey) > SNAP ? 'hole' : 'wrinkle';
       const dmg = damage(S, why === 'hole' ? 'zahav.hole' : 'zahav.wrinkle', why); ev(S, { k: why, dmg, ex: +ex.toFixed(1), ey: +ey.toFixed(1) }); if (dmg) S.patch = true;
       q = 'bad';
     }
@@ -157,7 +161,7 @@ export function step(S, dt, inp = {}) {
       const steps = Math.max(1, Math.ceil(d / 6));
       for (let i = 1; i <= steps; i++) {
         const x = A.x + (w.x - A.x) * i / steps, y = A.y + (w.y - A.y) * i / steps, c = cellOf(x, y);
-        if (c >= 0 && c !== A.last) { S.burn[c]++; if (v > ZH.BURN_V) { S.burnFast[c]++; if (S.burnFast[c] >= ZH.BURN_FAST && !S.wrinkle) { S.wrinkle = true; ev(S, { k: 'small-wrinkle', c }); } } A.last = c; for (const cc of cellsNear(x, y, ZH.AGATE * 0.6)) if (cc !== c) S.burn[cc] += 0.5; }
+        if (c >= 0 && c !== A.last) { S.burn[c]++; if (v > ZH.BURN_V) { S.burnFast[c]++; if (S.burnFast[c] >= ZH.BURN_FAST && !S.wrinkle) { S.wrinkle = true; ev(S, { k: 'small-wrinkle', c }); } } A.last = c; for (const cc of cellsNear(x, y, ZH.AGATE * (S.lv === 1 ? 1.1 : 0.6))) if (cc !== c) S.burn[cc] += 0.5; }
       }
       A.x = w.x; A.y = w.y;
       if (burnDone(S)) segDone(S);

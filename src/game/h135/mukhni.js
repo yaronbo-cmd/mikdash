@@ -167,6 +167,8 @@ function make(m, X) {
     cancel() { A.wh = null; A.br = null; keep(); },
     wants(p) { if (!p) return true; if (A.wh || A.br) return true; return onRim(p) || (lv > 1 && onHandle(p)); },
     holds() { return !!(A.wh || A.br); },
+    still: () => !A.finished,
+    idle() { if (A.busy || A.finished) return; A.idN = (A.idN | 0) + 1; if (lv > 1 && A.idN % 2) { X.hand({ x: MK.brake.handle[0], y: MK.brake.handle[1], z: MK.brake.z }, 0, 14); X.line('אגודל שני על ידית הבלם', 2800); return; } X.hand({ x: MK.x + MK.wheel.r, y: MK.axle.y, z: MK.wheel.z }, 0, 40); },
     lensFov: MA.FOV,
     end() { A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); try { if (globalThis.__H135_PIP === pipDraw) globalThis.__H135_PIP = null; } catch (e) { /* */ } try { if (pipEl) pipEl.remove(); } catch (e) { /* */ } try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } X.props.remove(root); SH12.hold = false; SH12.sway = 0; SH12.slack = 0; own('kiyorWater', false); SH12.own.kiyorFull = false; void frame; },
     at() { return V3(X, MK.x, MK.axle.y, MK.wheel.z); },

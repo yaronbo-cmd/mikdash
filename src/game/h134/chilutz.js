@@ -52,12 +52,12 @@ export function makeExtract(X, o) {
   // (build 134, the review: at levels 2 and 3 the strip shows only from its side and a child searched the whole circle blind — a dark bead
   // of the pitch that still holds sits on the lip at each caught point, seen from every side; it goes when the point lets go)
   const beads = S.pts.map((p) => {
-    const d = DIRS[p.d], q = box(X, Mt.y11pitch, -0.035, 0, -0.035, 0.035, 0.03, 0.035, root);
-    q.position.set(h.core[0] + d[0] * (hf + 0.03), Y + HH - 0.005, h.core[1] + d[1] * (hf + 0.03)); q.name = 'h134-bead'; return q;
+    const d = DIRS[p.d], w9 = lv === 1 ? 0.13 : 0.075, q = box(X, Mt.y11pitch, -w9, 0, -w9, w9, lv === 1 ? 0.2 : 0.05, w9, root);   // (27.12: nobody of the four saw the bead: a real lump of pitch)
+    q.position.set(h.core[0] + d[0] * (hf + 0.13), Y + HH - 0.005, h.core[1] + d[1] * (hf + 0.13)); q.name = 'h134-bead'; return q;
   });
   const dust = new T.Group(); root.add(dust);
   // ── the camera: low over the lip, round the core (the helping hand turns it)
-  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 38 : CA.FOV;
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? (lv === 1 ? 27 : 32) : CA.FOV;
   // ── bamai-2 ── the body came out of the horn by itself, with nobody there. He stands on the altar's top on the horn's inner side, over
   // against the eye, his two hands on the head (to tilt it) or in the rope's loop (to draw it up)
   const man9 = { a: null, feet: { x: h.core[0] + h.in[0], z: h.core[1] + h.in[1], yaw: 0 }, q: { R: new T.Vector3(), L: new T.Vector3(), axis: { x: 1, y: 0, z: 0 }, look: new T.Vector3() } };
@@ -69,11 +69,11 @@ export function makeExtract(X, o) {
     if (A.lift || A.dive || A.finished || (A.salt && A.salt.on)) return null; const dx = Math.sin(man9.feet.yaw), dz = Math.cos(man9.feet.yaw), rx = -dz, rz = dx, q = man9.q, pull = A.w ? A.w.k === 'pull' : S.rise > 0.05, g = pull ? 0.07 : hf + 0.03, y = pull ? CH + CA.LOOP + 0.06 : CH - 0.03;
     core.updateWorldMatrix(true, false); core.localToWorld(q.R.set(0, y, 0)); q.L.copy(q.R); q.look.copy(q.R); q.R.x += rx * g; q.R.z += rz * g; q.L.x -= rx * g; q.L.z -= rz * g; q.axis = pull ? { x: rx, y: 0, z: rz } : { x: dx, y: 0, z: dz }; q.feet = man9.feet; return q;
   }
-  { const v = viewOf(c), d0 = lv === 1 ? DIRS[S.pts[0].d] : [v.f[0], v.f[1]]; A.yaw = Math.atan2(-d0[1], -d0[0]); }   // (level 1: from opposite its point: the strip shows from the first view)
+  { const v = viewOf(c), d0 = lv === 1 ? DIRS[S.pts[0].d] : [v.f[0], v.f[1]]; A.yaw = Math.atan2(-d0[1], -d0[0]) + (lv === 1 ? -0.85 : 0); }   // (level 1: from opposite its point: the strip shows from the first view)
   function home(d = 0) {
     lens(X, FOV9);
     const R = HERO_K < 1 ? 4.7 : CA.R, ex = h.core[0] + Math.cos(A.yaw) * R, ez = h.core[1] + Math.sin(A.yaw) * R;
-    if (HERO_K < 1) X.shot([ex, Y + HH + 2.0, ez], [h.core[0], Y + HH + 1.0, h.core[1]], d); else X.shot([ex, Y + HH + CA.UP, ez], [h.core[0], Y + HH + 0.25, h.core[1]], d);
+    if (HERO_K < 1) X.shot([ex, Y + HH + 2.0, ez], [h.core[0], Y + HH + (lv === 1 ? 0.55 : 0.8), h.core[1]], d); else X.shot([ex, Y + HH + CA.UP, ez], [h.core[0], Y + HH + 0.25, h.core[1]], d);
   }
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const headScr = () => scrOf(new T.Vector3(h.core[0], Y + CH * 0.95 + S.rise * CK.TEF, h.core[1]));
@@ -86,6 +86,7 @@ export function makeExtract(X, o) {
       if (A.finished || A.busy) { if (A.dive && !A.dive.out && A.dive.t > 0.4) A.dive.tap = true; return; }
       if (A.salt && A.salt.on) { if (!A.salt.down(f)) A.salt.helperDown(f); return; }
       if (A.w) { if (!A.hp) { A.hp = { id: f.id, x: f.x, y0: f.y, yaw0: A.yaw }; ev('help'); } return; }
+      if (lv === 1) { const k = allFree(S) ? 'pull' : 'tilt'; A.w = k === 'pull' ? { id: f.id, k, x0: f.x, y0: f.y, y: f.y, last: f.y } : { id: f.id, k, x0: f.x, y0: f.y, B: basis(X) }; ev(k === 'pull' ? 'loop' : 'head'); X.hand(null); return; }   // (27.12: at level 1 any touch is the right one: tilt while it is caught, then pull)
       if (onLoop(f)) { A.w = { id: f.id, k: 'pull', x0: f.x, y0: f.y, y: f.y, last: f.y }; ev('loop'); X.hand(null); return; }
       if (onHead(f)) { A.w = { id: f.id, k: 'tilt', x0: f.x, y0: f.y, B: basis(X) }; ev('head'); X.hand(null); return; }
     },
@@ -96,7 +97,7 @@ export function makeExtract(X, o) {
       if (A.w.k === 'tilt') {
         const dx = f.x - A.w.x0, dy = f.y - A.w.y0, B = A.w.B, wx = B.r[0] * dx + B.f[0] * -dy, wz = B.r[1] * dx + B.f[1] * -dy;
         const k = Math.hypot(dx, dy) / (CK.DRAG * Math.max(1, innerHeight));
-        tiltTo(S, [wx, wz], k);
+        tiltTo(S, [wx, wz], lv === 1 ? Math.min(k, CK.OVER * 0.97) : k);
       } else A.w.y = f.y;
     },
     up(f) {
@@ -110,7 +111,7 @@ export function makeExtract(X, o) {
   function onEv(e) {
     ev(e.k + (e.d ? ':' + e.d : ''));
     const side = e.d ? DIRS[e.d] : [0, 0], at = V3(X, h.core[0] + side[0] * 0.3, Y + HH, h.core[1] + side[1] * 0.3);
-    if (e.k === 'free') { V.tick(); buzz(25); award(X, at, e.scuff ? 'good' : 'gold', lv, 'חולצים'); core.position.y = Y + 0.01; setTimeout(() => { core.position.y = Y; }, 90); }
+    if (e.k === 'free') { V.tick(); buzz(25); award(X, at, e.scuff ? 'good' : 'gold', lv, 'חולצים'); if (allFree(S)) { X.line('השתחרר! עכשיו משכו למעלה, לאט', 4000); A.w = null; tiltEnd(S); pullHint(); } }
     else if (e.k === 'scuff') { V.scrape(0.8); setTimeout(() => V.scrape(0), 260); buzz([20, 40, 20]); hurt(X, Mo, 'chilutz.scuff', at, { corner: c, lv, side: e.d }); }
     else if (e.k === 'break') { V.crack(); buzz([40, 30, 60]); hurt(X, Mo, 'chilutz.break', at, { corner: c, lv }); saltNow(V3(X, h.core[0] - 0.3, Y + HH, h.core[1])); }
     else if (e.k === 'out') out();
@@ -156,7 +157,8 @@ export function makeExtract(X, o) {
     if (pv > CK.CREAK && A.t % 0.25 < dt) { try { X.dust(h.core[0], Y + HH, h.core[1], 3, 0.05); } catch (e) { /* */ } }
     if (A.dive) { A.dive.t += dt; dust.children.forEach((p, i) => { p.position.y += Math.sin(A.t * 0.7 + i) * 0.0008; }); }
   }
-  function hint() { if (resumed || A.hintOn || o.chained && lv > 1) return; A.hintOn = 1; const d = DIRS[S.pts[0].d]; const B = basis(X); const sx = -(d[0] * B.r[0] + d[1] * B.r[1]), sy = (d[0] * B.f[0] + d[1] * B.f[1]); X.hand({ x: h.core[0], y: Y + CH, z: h.core[1] }, Math.round(sx * 50), Math.round(sy * 50)); }
+  function pullHint() { X.hand({ x: h.core[0], y: Y + CH + CA.LOOP + S.rise * CK.TEF, z: h.core[1] }, 0, -70); }
+  function hint() { if (resumed && !A.again || A.hintOn || o.chained && lv > 1) return; A.hintOn = 1; const d = DIRS[S.pts[0].d]; const B = basis(X); const sx = -(d[0] * B.r[0] + d[1] * B.r[1]), sy = (d[0] * B.f[0] + d[1] * B.f[1]); X.hand({ x: h.core[0], y: Y + CH, z: h.core[1] }, Math.round(sx * 50), Math.round(sy * 50)); }
   const act = {
     close: true, kohenWorks: HERO_K < 1,
     begin() {
@@ -175,7 +177,7 @@ export function makeExtract(X, o) {
         if (A.salt) A.salt.update(dt);
         if (!A.busy) {
           for (const e of step(S, dt)) onEv(e);
-          if (A.w && A.w.k === 'pull') { const dy = A.w.last - A.w.y; A.w.last = A.w.y; const dR = (dy / Math.max(1, innerHeight)) * CK.PULL_SCREEN; for (const e of pullBy(S, dR, dt)) onEv(e); }
+          if (A.w && A.w.k === 'pull') { const dy = A.w.last - A.w.y; A.w.last = A.w.y; let dR = (dy / Math.max(1, innerHeight)) * CK.PULL_SCREEN; if (lv === 1) { A.due = Math.min(1.2, (A.due || 0) + Math.max(0, dR)); dR = Math.min(A.due, CK.SPEED * 0.75 * dt); A.due -= dR; } for (const e of pullBy(S, dR, dt)) onEv(e); }
           else if (!A.w) pullBy(S, 0, dt);
         }
         draw(dt); if (HERO_K < 1) stand9(dt);
@@ -186,6 +188,8 @@ export function makeExtract(X, o) {
     cancel() { if (A.w) { if (A.w.k === 'tilt') tiltEnd(S); else pullEnd(S); } A.w = null; A.hp = null; keep(); },
     wants(p) { if (!p) return true; if (A.salt && A.salt.on) return true; if (A.w) return true; if (A.dive) return true; return onLoop(p) || onHead(p); },
     holds() { return !!A.w; },
+    still: () => !A.finished,
+    idle() { if (A.busy || A.finished || (A.salt && A.salt.on)) return; if (allFree(S)) { X.line('משכו את החבל למעלה, לאט', 3000); pullHint(); return; } A.again = 1; A.hintOn = 0; hint(); X.line(lv === 1 ? 'הטו את הגוש אל הצד שמול הזפת השחורה, והחזיקו' : 'הטו הרחק מגוש הזפת השחור, והחזיקו', 3200); },
     lensFov: FOV9,
     end() {
       A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); if (A.salt) A.salt.end();

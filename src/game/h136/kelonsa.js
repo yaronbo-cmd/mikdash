@@ -164,12 +164,13 @@ function make(m, X) {
     else if (e.k === 'free') { V.rim(); ev('free'); try { X.line('ניסוי חינם: הכלונס נטוי מדי. הורידו את הטבעת עד שהוא ישר', 2400); } catch (er) { /* */ } }
     else if (e.k === 'jam') { V.rim(); ev('jam'); hurt(X, Mo, 'kelonsa.rim', V3(X, HW.x1, KS.y, S.cur), { lv, at: S.cur }); }
     else if (e.k === 'knock') { V.knock(2.2); ev('knock'); }
-    else if (e.k === 'deep') { V.seat(); ev('deep'); }
+    else if (e.k === 'deep') { V.seat(); ev('deep'); if (lv === 1 && !A.sl) hint(); }
     else if (e.k === 'out') { ev('out'); }
     else if (e.k === 'seat') { V.seat(); ev('seat'); }
     else if (e.k === 'crack') { V.crack(); ev('crack:' + e.sec); const zs = (K.KL.SECT[lv] || K.KL.SECT[1])[e.sec]; hurt(X, Mo, 'kelonsa.crack', V3(X, FR.x0, KS.y, (zs[0] + zs[1]) / 2), { lv, at: e.sec }); try { X.dust(FR.x0 - 0.3, KS.y + 3, (zs[0] + zs[1]) / 2, 5, 3); } catch (er) { /* */ } }
     else if (e.k === 'lock') {
       ev('lock:' + e.z + ':' + e.grade); V.tok(); try { X.shake(0.12, 0.22); X.dust(FR.x0 - 0.2, KS.y, e.z, 4, 2); } catch (er) { /* */ }
+      ghost.visible = false; try { X.line(''); } catch (er) { /* */ }   // (the pole itself is seen now, not its green place; no old word stays up)
       award(X, at, e.grade, lv, 'ארז');
       Mo.st.poles[e.z] = { d: e.d, bw: e.bw, be: e.be }; keep();
       { const si = K.secOf(lv, e.z); waveT[si] = 1; for (const j of [si - 1, si + 1]) if (j >= 0 && j < waveT.length && !S.frozen[j]) { waveT[j] = 0.8; const zz = SE0[j]; try { X.dust(FR.x0 - 0.3, KS.y - 1, (zz[0] + zz[1]) / 2, 3, 2); } catch (er) { /* */ } } }
@@ -186,7 +187,16 @@ function make(m, X) {
     rail.visible = false; trolley.visible = false; rope.visible = false; poleG.visible = false; SH13.scaf = null;
     await finish(X, A, res, WORDS.kelonsa, at, { eye: [-86.5, 40, 34], aim: [-86.5, 70, -4], secs: 1.8, kohen: true, after: () => { try { Mo.filmOver(); } catch (er) { /* */ } } });
   }
-  function hint() { if (resumed || A.hintOn || S.cur == null) return; A.hintOn = 1; try { X.hand({ x: S.px, y: KS.y, z: S.cur }, 0, 40); } catch (e) { /* */ } }
+  /** the hand on the strap: west into the deep pocket, then back east to the seat (or the pole to choose) */
+  function hint() {
+    if (A.finished || A.busy) return;
+    try {
+      if (choosing()) { const z = K.leftPoles(S)[0]; if (z != null) X.hand({ x: -86.5, y: KS.y - 4, z }, 0, 8); return; }
+      if (S.cur == null || S.phase !== 'hang') return;
+      if (Math.abs(S.phi) > S.th && lv > 1) { const c = (KS.half - 0.4), p = S.phi * RAD; X.hand({ x: S.px + c * Math.cos(p), y: KS.y + c * Math.sin(p), z: S.cur }, 0, Math.sign(S.phi) * 40); return; }
+      const a = strapScr(), b = scr(S.px + (S.deep ? 1 : -1), KS.y, S.cur), L = Math.hypot(b.x - a.x, b.y - a.y) || 1; X.hand({ x: S.px, y: KS.y, z: S.cur }, (b.x - a.x) / L * 90, (b.y - a.y) / L * 90);
+    } catch (e) { /* */ }
+  }
   function draw() {
     if (S.cur != null) {
       A.lastZ = S.cur;
@@ -198,7 +208,7 @@ function make(m, X) {
       if (A.sl) rings.sl.show(sp.x, sp.y, 1); else rings.sl.show(sp.x, sp.y, 0);
       if (lv > 1 || A.tl) rings.tl.show(rp.x, rp.y, A.tl ? 1 : 0); else rings.tl.hide();
       ringM.material = A.tl ? Mt.y13goldLit : Mt.y13goldDark;
-      if (S.phase === 'hang' && (lv > 1 || A.tl || Math.abs(S.phi) > S.th)) gauge.show(rp.x, Math.max(30, rp.y - dp(46)), S.phi, S.th); else gauge.hide();
+      if (S.phase === 'hang' && (lv > 1 || A.tl || Math.abs(S.phi) > S.th)) gauge.show(rp.x, Math.min(innerHeight - 30, rp.y + dp(56)), S.phi, S.th); else gauge.hide();
     } else { rings.sl.hide(); rings.tl.hide(); gauge.hide(); }
     // the sections: the one nearest the crack (still moving, the most lean) pulses toward red; a frozen one goes calm; a lock's wave
     if (lv > 1) {
@@ -254,6 +264,7 @@ function make(m, X) {
       return near(p, strapScr(), dp(48)) || near(p, ringScr());
     },
     holds() { return !!(A.sl || A.tl); },
+    still() { return !A.finished; }, idle() { if (!A.busy) hint(); },
     lensFov: KT.FOV,
     end() {
       A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0);

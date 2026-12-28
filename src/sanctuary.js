@@ -1243,6 +1243,7 @@ export function createSanctuary(ctx) {
 
   /* ───────── the eye inside: daylight dimmed, exposure up, a wider lens ───────── */
   function applyEye() {
+    { const z = globalThis.__DOOR_SOFT ? 1 : 0; if (z !== S.doorSoft) { S.doorSoft = z; doorMat.roughness = z ? 0.46 : 0.2; doorMat.normalScale.setScalar(z ? 0.4 : 1.5); doorMat.emissive.set(z ? '#5A3E0E' : '#2E1C03'); } }   // (27.12: from inside, the lamps on the hammered gold glared like lava)
     const T = ctx.getTime ? ctx.getTime() : null;
     if (T && ctx.hemi) {
       if (S.inK > 0.001 || S.lastIn) {
@@ -1256,7 +1257,7 @@ export function createSanctuary(ctx) {
     }
     // (the world's lens is long; in a 20-amah room it would see one vessel at a time)
     if (S.fovK > 0.001 || S.fovSet) {
-      const f = lerp(baseFov, camera.aspect < 1 ? 64 : 50, S.fovK);
+      const f0 = lerp(baseFov, camera.aspect < 1 ? 64 : 50, S.fovK), z9 = globalThis.__LENS_IN || 1, f = z9 === 1 ? f0 : 2 * Math.atan(Math.tan(f0 * Math.PI / 360) / z9) * 180 / Math.PI;   // (__LENS_IN: a work inside brings the lens nearer, h160 nerot)
       if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); }
       S.fovSet = S.fovK > 0.001;
     }

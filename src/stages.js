@@ -669,7 +669,7 @@ class Puffs {
       uniforms: { map: { value: tex }, color: { value: color }, scale: { value: 600 } },
       vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
         void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          float ps = size * scale / max(1.0, -mv.z); ${additive ? '' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
+          float ps = size * scale / max(1.0, -mv.z); ${additive === true ? '' : additive ? 'ps = min(ps, 0.08 * scale); /* (bodkim 16: sparks an arm from the eye were one white cloud over the lamps) */' : `float pm = 0.3 * scale; if (ps > pm) { vA *= pm / ps * clamp(1.6 - ps / (3.2 * pm), 0.0, 1.0); ps = pm; }`} gl_PointSize = ps; /* a puff close to the eye was a veil over the whole picture */ vec4 cp = projectionMatrix * mv, np = projectionMatrix * (mv + vec4(0.0, 0.0, min(ps * max(1.0, -mv.z) / scale * 0.6, -mv.z * 0.5), 0.0)); cp.z = np.z / np.w * cp.w; gl_Position = cp; /* (its whole ball stands before the ground: it was cut there in straight lines) */ }`,
       fragmentShader: `uniform sampler2D map; uniform vec3 color; varying float vA;
         void main(){ if (vA < 0.004) discard; vec4 t = texture2D(map, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y)); gl_FragColor = vec4(color * t.rgb, t.a * vA); }`,
       transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -1761,7 +1761,7 @@ export function createStages(ctx) {
 
   /* ── FX ── */
   const dustCol = new THREE.Color('#C9B58F'), goldCol = new THREE.Color(3.2, 2.2, 0.75);
-  const dust = new Puffs(260, T.puff, dustCol, false), spark = new Puffs(360, TX.texGlow(), goldCol, true);
+  const dust = new Puffs(260, T.puff, dustCol, false), spark = new Puffs(360, TX.texGlow(), goldCol, 'near');
   const chips = new Chips(220);
   scene.add(dust.points, spark.points, chips.m);
   const ringTex = canvasTex(256, (x, s) => { const g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.8, 'rgba(255,255,255,0)'); g.addColorStop(0.95, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, s, s); });
@@ -4176,7 +4176,7 @@ export function createStages(ctx) {
       for (let k = 0.45; k <= lim + 1e-6; k += 0.45) { const g2 = groundAt(H.x + ex / el * k, H.z + ez / el * k); if (Math.abs(g2 - g0) > 1.05) { edge = true; break; } g0 = g2; }
     }
     const stepD = H.px === undefined ? 0 : Math.hypot(H.x - H.px, H.z - H.pz); H.px = H.x; H.pz = H.z;
-    const gyL = gy + TW.lift + (H120R.lift || 0);   // ── site15 ── (on the treadwheel's bottom tread: no edge there)   // ── h120 ── (+ a ladder's rung: H120R.lift) ── /h120 ──
+    const gyL = H120R.lift && H120R.at != null ? H120R.at : gy + TW.lift + (H120R.lift || 0);   // ── site15 ── (on the treadwheel's bottom tread: no edge there)   // ── h120 ── (+ a ladder's rung: H120R.lift) ── /h120 ──
     if (Math.abs(gyL - H.y) > 1.05 + 2.2 * stepD && !H.door) { H.edgeT = 0.14; if (H.edgeF > 0.5) { if (HERO_K < 1) dustBurst(H.x, gy + 0.15, H.z, 3, 1.4, 0.6, 0.45); else dustBurst(H.x, gy + 0.5, H.z, 6, 3, 2, 1); } }
     H.edgeT = Math.max(0, (H.edgeT || 0) - dt);
     H.edgeF = clamp((H.edgeF === undefined ? 1 : H.edgeF) + ((edge || H.edgeT > 0 ? 0 : 1) - (H.edgeF === undefined ? 1 : H.edgeF)) * Math.min(1, dt * 22), 0, 1);
@@ -4310,7 +4310,7 @@ export function createStages(ctx) {
     // ── h120 ── rope(target | null, reach, lean): both hands on a rope toward target, held until rope(null); → the hands' world point
     rope: (target, reach = 0.5, lean = 0) => { if (!target) { H120R.on = null; return null; } const o = H120R.on && H120R.on.tg === target ? H120R.on : { tg: target, S: planStroke('pull', target, {}) }; o.reach = clamp(+reach || 0, 0, 1); o.lean = clamp(+lean || 0, 0, 1); H120R.on = o; return H120R.hand; },
     hands: (fn) => { HNDS.fn = typeof fn === 'function' ? fn : null; HNDS.home = null; },   // ── bamai-2 ──
-    lift: (y) => { H120R.lift = Math.max(0, +y || 0); hero.y = groundAt(hero.x, hero.z) + H120R.lift; hero.edgeT = 0; hero.ring.visible = !H120R.lift; },   // (on a ladder's rung y over the floor; 0: down)
+    lift: (y, at) => { H120R.lift = Math.max(0, +y || 0); H120R.at = H120R.lift && Number.isFinite(at) ? at : null; hero.y = H120R.at != null ? H120R.at : groundAt(hero.x, hero.z) + H120R.lift; hero.edgeT = 0; hero.ring.visible = !H120R.lift; },   // (on a ladder's rung y over the floor; 0: down; at: the plank's own height — the floor under it may step, he does not)
     // ── /h120 ──
     walkTo: heroWalkTo, swing: heroSwing, place: heroPlace, show: (v) => { hero.vis = !!v; hero.mesh.visible = hero.ring.visible = !!v; if (!v) heroCancel(); },
     twinSite: (id) => { TWD.site = id || 'har'; TWD.twin = !!id; },   // ── twin18 ── ── /twin18 ── (── nav19 ── TWD.twin: two thumbs on)

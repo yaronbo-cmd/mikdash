@@ -135,12 +135,14 @@ function placesB(S) {
   // eye 55–60° off his side and 15–20° down; they were filmed from the roofs, 8–20 % of the picture's height)
   if (GOVA1) {
     const C = (o, eye, aim) => { if (o && o.cam && o.cam.eye) Object.assign(o.cam, { eye, aim }); };
+    C({ cam: sB.olah.salt.cam }, [-30.5, 23.4, 38.6], [-38, 20.7, 34]);   // (the salting: the four shares in the picture's middle)
     sB.kiyor.stand = { x: -59.1, z: 20 }; C(sB.kiyor, [-65.5, 21.7, 28.8], [-60.9, 18.6, 20]);
     C(sB.deshen, [-27.2, 29.2, -6.8], [-36, 26.3, -1.5]); C(sB.maaracha, [-21.4, 30, 1], [-31.8, 26.5, -2.8]);
-    C(sB2.tapuach, [-27.9, 31, -5.1], [-38, 26.4, 0.3]); C(sB2.maaracha2, [-57.3, 29.6, 11.2], [-47.8, 26.3, 7.7]);
-    C(sB2.payis, [-81, 25.4, 60.2], [-81, 17, 71.5]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);
-    C(sB2.etzim, [126.5, 10.4, -36.5], [118.9, 7.8, -43.6]); C(sB2.kelim, [-12.6, 20.4, -54.2], [-19.8, 18, -61.8]); C(sB2.tlaim, [-17.4, 19.8, -51.2], [-24.5, 17, -57.5]);
-    C(sB3.chotamot, [-57.4, 21.2, 47.2], [-63.5, 17.9, 53.9]); C(sB2.taleh, [-16.9, 20.2, -50.6], [-23.6, 17, -57.4]);
+    C(sB2.tapuach, [-42.4, 38, 9.7], [-42.4, 26.5, -3.4]);   // (27.12, the testers: the remains, the sides and the heap's middle all in one picture)
+    C(sB2.maaracha2, [-46.4, 34.5, 16.2], [-46.4, 26.2, 5]);   // (27.12: the heap of logs, the lines and the se'ah side by side; the heap was outside the picture)
+    C(sB2.payis, [-81, 26.4, 59.4], [-81, 18.6, 71]); C(sB5.gazit, [-81, 25.4, 60.2], [-81, 17, 71.5]);
+    C(sB2.etzim, [121.9, 16.4, -34], [121.9, 8.4, -44.6]); C(sB2.kelim, [-17.6, 25, -49.8], [-17.6, 18.4, -62.4]); sB2.tlaim.x = sB2.taleh.x = -19.4; C(sB2.tlaim, [-19.4, 20.8, -48.2], [-19.4, 18, -58]);   // (27.12, the testers: the log, the 12th stand and the third lamb's buttons were outside the picture)
+    C(sB3.chotamot, [-57.4, 21.2, 47.2], [-63.5, 17.9, 53.9]); C(sB2.taleh, [-19.4, 20.8, -48.2], [-19.4, 18, -58]);
     C(sB3.nituach, [-32, 20.6, -49.6], [-37.1, 17.9, -57]); C(sB3.haalaa, [-21.1, 30, 3.1], [-32, 26.4, -0.3]);
     C(sB3.malbish, [-65.3, 19.8, 59.7], [-70.5, 18.2, 53]); C(sB3.chavitin, [-11.4, 20.4, 23.3], [-11.7, 17.7, 13.8]);
     C(sB4.magrefa, [-63.7, 20.6, 9.6], [-58.5, 17.4, 0]);
@@ -2136,7 +2138,7 @@ function s12(S10, S7) {
   const stations = ST.map(([x, z], i) => ({ id: `station:${i + 1}`, i, x, z, yaw: r4(Math.atan2(K.x - x, K.z - z)), h: { 1: HT[1][i], 2: HT[2][i], 3: HT[3][i] } }));
   const slab = { w: 1.5, d: 1.3, hands: { r: 0.24, rL1: 0.32, side: 0.27, fwd: 0.3 }, feet: { w: 0.26, l: 0.7, side: 0.27, fwd: -0.05 } };
   const rack = { at: [K.x - 4, K.z], r: 0.95, y: F + 1.1 };   // (west of the kiyor, out of the pit's rim: twelve knobs on a half circle — המחשה)
-  const basket = [-55.5, 26];
+  const basket = [-59, 27];   // (27.12: it stood under the picture's edge: nobody of the four testers found it)
   const dadimStand = [-62.5, 28.6];   // (the kohen in work 1: west of the camera's line, so that the stations stay clear — b135 probe)
   // the mukhni (spec v8): the posts on the rim, the axle along z at y 28.6, the drum over the kiyor, the vertical wheel beyond the south post,
   // the double arm, the two copper chains to the rim; the brake's lever east of the wheel, its shoe on the rim from outside, its handle
@@ -2181,7 +2183,7 @@ function s12(S10, S7) {
     finale: { start: M.stand.slice(), jericho: [-20, 60, 20] },
     cam: {
       open: [[-38, 40, 52], [K.x + 1, F + 3, K.z + 6]],
-      dadim: [[-55.6, 25.8, 33.2], [-61.2, 19.4, 20]],
+      dadim: [[-50.5, 27.5, 22.5], [-60, 20.9, 21.6]],
       mukhni: [[-56.3, 31.3, 38.5], [-63.2, 27.4, 21.5]],   // (spec v8: from the south-east, ~20° up: the wheel at the left, the chains, the kiyor and the pit at the right)
       pip: [[-57.2, 24.5, 21.5], [K.x - 0.5, 13, K.z]],   // (from over the pit's east lip, down into it: the water, the kiyor's rim; the kohen out of it)
       geshem: [[-42, 46, 42.5], [-64.5, F, 42.5]],
@@ -2516,7 +2518,7 @@ function sB2() {
     // station 6: the altar's top — the ash field round the תפוח, the sides strip on the west edge, the sovev's ledge
     tapuach: { x: -38, z: -3.5, cell: 1.5, sides: { x: -49.5, z: -3.5 }, sovev: { x: -53, z: 8 }, cam: { eye: [-20, 41, 9], aim: [-39, 25, -3.5] }, src: 'תמיד ב, א–ב' },
     // station 8: the second pyre (SW corner of the top, 4 amot north of the corner), the se'ah by it, the heap of logs
-    maaracha2: { x: -49.5, z: 6.5, seah: { x: -45.5, z: 8.5 }, heap: { x: -44, z: 3 }, great: { x: -29.5, z: -3.5 }, cam: { eye: [-34, 37, 24], aim: [-47, 25, 4.5] }, src: 'תמיד ב, ה' },
+    maaracha2: { x: -49.5, z: 6.5, seah: { x: -43, z: 7.6 }, heap: { x: -44, z: 3 }, great: { x: -29.5, z: -3.5 }, cam: { eye: [-34, 37, 24], aim: [-47, 25, 4.5] }, src: 'תמיד ב, ה' },
     // station 9: barkai on the Heichal's roof, looking east; Hebron SSE of east (yaw +28°), the moon in the west, the shepherds' fire;
     // the lamb in the court before the chamber's door, the gold cup, the upper gate for the three blasts
     barkai: { eye: [-95, 98, -20], far: 900, hebron: { x: 760, z: 400, y: 30 }, fire: { x: 330, z: 640, y: 60 }, moon: { x: -800, z: -60, y: 260 } },
@@ -2526,7 +2528,7 @@ function sB2() {
     // half the kevesh down (z 26.5 … 42.5); the three stability stones on the way
     evarim: { x0: -46, x1: -30, zTop: 10.5, zFoot: 42.5, west: -42.5, start: { x: -38, z: 50 }, stones: [46, 40, 34, 28], cam: { eye: [-14, 30, 48], aim: [-40, 19, 34] }, src: 'תמיד ד, ג; עירובין י, יד' },
     // the cards: Nikanor's gate (the olah's), the court's places for the shelamim, the bowls' table, the pyre; the mincha's table
-    card: { gate: { x: -12, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] }, court: { eye: [8, 62, 20], aim: [-32, 16, -6] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
+    card: { gate: { x: -12, z: 0 }, cam: { eye: [-20.2, 21.8, 11], aim: [-11.4, 17, 0.5] }, court: { eye: [-37, 58, -2], aim: [-7, 16, -2] }, table: { x: -18, z: 16, cam: { eye: [-8, 23, 24], aim: [-18, 17, 16] } }, board: { x: -6, z: 6 } },
     // the chambers (rank 2): their doors in the court (המחשה) — the wood chamber in the women's court's NE corner (Middot 2:5),
     // the lambs' chamber of Beit HaMoked (Middot 1:6) at its door, the vessels' chamber by the north passage
     etzim: { x: 118, z: -44, floor: 6, cam: { eye: [128, 20, -30], aim: [116, 7, -44] }, src: 'מידות ב, ה; תענית ד, ה' },
@@ -2628,7 +2630,7 @@ function sB4() {
     // station 11: the golden altar, a cubit square and two high (places.js GOLD_ALTAR)
     zahav: { x: GA.x, z: GA.z, y: HF + GA.h, w: GA.w, stand: { x: GA.x + 2.2, z: GA.z + 1.6 }, cam: { eye: [GA.x + 2.4, HF + 4.2, GA.z + 1.6], aim: [GA.x, HF + GA.h, GA.z] }, src: 'תמיד ג, ט; ו, א' },
     // station 12: the menorah and the stone of three steps before it (places.js MENORAH, MENORAH_STONE); the lamps run east–west (Rashi Shabbat 22b)
-    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 2.5, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
+    nerot: { x: MN.x, z: MN.z, top: HF + MN.h, stone: { x: ST.x, z: ST.z }, stand: { x: ST.x + 1.2, z: ST.z - 1.5 }, cam: { eye: [MN.x + 3.2, HF + 4.4, MN.z - 2.6], aim: [MN.x, HF + MN.h - 0.1, MN.z] }, front: { eye: [MN.x + 0.3, HF + 4.3, MN.z - 4.9], aim: [MN.x + 0.3, HF + 3.65, MN.z] }, src: 'תמיד ג, ט; רמב"ם תמידין ג, יב–יד; ו, ג–ד' },
     shulchan: { x: SH.x, z: SH.z },
     // station 17: the second pyre on the altar's top, the pour at the kevesh's foot, the amah south of it
     machta: { pyre: { x: -49.5, z: 6.5 }, pour: { x: -38, z: 14 }, amah: { x: -54.6, z: 12 }, stand: { x: -36, z: 17 }, cam: { eye: [-33, FL + 7, 21], aim: [-39, FL + 0.6, 13] }, src: 'תמיד ה, ה; יומא ד, ד' },
@@ -2665,7 +2667,7 @@ function sB6() {
     luach: { x: -158.5, z: -64.5, y: FL, cam: { eye: [-151, FL + 4.5, -58], aim: [-158.5, FL + 2.2, -64.5] } },
     // Shabbat: the table in the Heichal (north side), the two tables in the Ulam (marble for the new, gold for the old: Menachot 11:7)
     panim: { table: { x: SH.x, z: SH.z, y: HF + 1.4 }, marble: { x: -89.5, z: -7 }, gold: { x: -89.5, z: 7 }, north: { x: SH.x, z: SH.z - 2.2 }, south: { x: SH.x, z: SH.z + 2.2 },
-      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, near: { eye: [SH.x + 5.8, HF + 4.6, SH.z + 0.3], aim: [SH.x, HF + 1.9, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
+      cam: { eye: [SH.x + 3.6, HF + 4.6, SH.z + 0.2], aim: [SH.x, HF + 1.2, SH.z] }, near: { eye: [SH.x + 6.4, HF + 4.6, SH.z + 0.3], aim: [SH.x, HF + 2.5, SH.z] }, src: 'מנחות יא, ז; יומא לג, ב' },
     // the bread's division: the incoming mishmar in the north, the outgoing in the south (Sukkah 5:8), on the Ulam's floor [מח]
     chaluka: { table: { x: -89.5, z: 7 }, north: { x: -84, z: -9 }, south: { x: -84, z: 9 }, cam: { eye: [-80, FL + 12, 12], aim: [-89.5, FL + 6.5, 7] }, near: { eye: [-78.6, HF + 6, 7.4], aim: [-89.5, HF + 1.6, 7] }, src: 'סוכה ה, ז–ח' },
     // the Shabbat musaf: two lanes — the north rings to the NE corner, the kevesh to the top — the Levites on the duchan
@@ -2677,7 +2679,7 @@ function sB6() {
     par: { foot: { x: -38, z: 46 }, top: { x: -38, z: 12 }, cam: { eye: [-12, 30, 64], aim: [-38, 18, 34] }, src: 'יומא ב, ז; במדבר כח, יא–טו; י, י' },
     // Pesach: the rows of kohanim from the slaughter rings (north) to the altar's north base; the doors of the court
     kitot: { rows: [{ x: -44, z0: -30, z1: -20 }, { x: -32, z0: -30, z1: -20 }], yesod: { x: -38, z: -19.5 }, gate: { x: 3, z: 0 },
-      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, near: { eye: [-30.6, 20.8, -33.4], aim: [-38, 17.9, -26.3] }, src: 'פסחים ה, ה–י' },
+      cam: { eye: [-14, 32, -48], aim: [-38, 17, -25] }, near: { eye: [-28.6, 21.4, -35.3], aim: [-38, 18.3, -26.3] }, src: 'פסחים ה, ה–י' },
     // Sukkot: the Water Gate (the court's south side), the cups on the SW corner (the world's own, stage 09)
     sefalim: { gate: { x: B160_GATES.mayim.x, z: B160_GATES.mayim.z }, cups: { x: -49.1, z: 9.3, y: TOP }, cam: { eye: [-60, 33, 24], aim: [-49.1, 25, 9.3] }, walk: { eye: [-40, 40, 110], aim: [-50, 16, 60] }, src: 'סוכה ד, ט' },
     // Chanukah: the oil chamber of the women's court (stage 05's), the menorah, the defiled stones' chamber in בית המוקד (NE room: Middot 1:6)

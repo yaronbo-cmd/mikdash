@@ -117,9 +117,27 @@ export function finishAct(A, r, out, word) {
 export function tag(A, p, y, s, c) { const q = A.scr(p.x, y, p.z); if (q.on === false) return; A.text(s, q.x, q.y, { px: 14, c: c || '#FFE9A0' }); }
 /** the fixed hand rule (§ח): a dragged thing drawn 72 dp above the finger */
 export const LIFT = 72;
+/** the lift at this height of the screen: near the bottom edge it shrinks to nothing, or what is dragged could never reach a low target
+ *  (the wave-9 testers: the right foot at the kiyor stood 20 dp above the edge) */
+export const lift = (y) => { const H = globalThis.innerHeight || 360; return LIFT * Math.max(0, Math.min(1, (H - 14 - y) / 110)); };
+/** a finger that starts anywhere: the first takes the nearer side, the second the other (two thumbs, or two fingers of one hand) */
+export const sideOf = (A, f, mid, a, b) => (A.has(a) ? (A.has(b) ? null : b) : A.has(b) ? a : f.x < mid ? a : b);
+/** the teaching hand: while no finger is on the screen it shows the drag itself, from a to b (27.12: in five works of six the testers of
+ *  wave 10 saw no hand at all and guessed) */
+export function guide(A, a, b) {
+  if (A.F.size) { A.guide0 = A.t; return; }
+  const t = A.t - (A.guide0 || 0) - 1; if (t < 0) return;
+  const u = Math.min(1, (t % 2.4) / 1.5), e = u * u * (3 - 2 * u); A.hand(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e);
+}
+/** is it time for the teaching hand: always in round 1, and in every other round after `s` seconds without a finger (bodkim 17: from round 2 on it
+ *  never came back to a child who was stuck) */
+export function lost(A, D, s = 7) { if (A.F.size || A.lost0 == null) A.lost0 = A.t; return D.lv === 1 || A.t - A.lost0 > s; }
+/** the caption's line in a station of the shift, right under the hint (the picture's work begins below it) */
+export const CAP = 106;
 /** the world quiet for an act (rule: no idle figures; the altar's smoke column was a white wall over the altar's top at night): the
  *  people in the act's rect out, the altar's smoke out and its old fire low (the child's own pyre burns instead); back at the act's end */
 export function quiet(on, rect, fire = 0.25) {
+  try { document.body.classList.toggle('phb-act', !!on); } catch (e) { /* */ }   // ("the next stage is being built" has no place over the service: ui.css phb-act)
   let L = null; try { L = globalThis.__T && globalThis.__T.life; } catch (e) { L = null; }
   if (!L) return;
   try { if (on) { if (L.setSmokeLevel) L.setSmokeLevel(0); if (L.setFireLevel) L.setFireLevel(fire); if (rect && L.clearField) L.clearField(rect); } else { if (L.setSmokeLevel) L.setSmokeLevel(1); if (L.setFireLevel) L.setFireLevel(1); if (L.clearField) L.clearField(null); } } catch (e) { /* */ }

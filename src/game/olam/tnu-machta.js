@@ -27,21 +27,25 @@ export function machta10(A, o) {
   const V = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new T.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
   // his own hands: on the handle's end and its middle
   const grip = (k, p) => { k.userData.own7 = true; k.userData.dmutAct = 'idle'; const R = new T.Vector3(), L = new T.Vector3(); k.userData.dmutReach = () => { R.copy(V(p.t, -p.L * 0.44, 0.02, 0)); L.copy(V(p.t, -p.L * 0.2, 0.02, 0)); return { R, L }; }; };
-  let at = 'top', push = 0, sc = -1, wait = 0, acc = 0, nf = 0;
+  let at = 'top', jam = 0, push = 0, sc = -1, wait = 0, acc = 0, nf = 0;
   const S = { x: 0 };
   return {
     G, grip, sil, gold,
     aside(n) { const g = half[(n - 1) % 2]; g.userData.on = true; push = 1; S.x = g.userData.s; },
     scoop() { sc = 0; },
+    /** the pan sticks in the dull coals (a scoop before they were cleared) */
+    stick() { jam = 1; },
     /** where he stands and the camera's place now */
     get at() { return at; },
     frame(dt, D, tilt, k, g) {
-      push = Math.max(0, push - dt * 1.1); for (const h of half) if (h.userData.on && h.userData.u < 1) { h.userData.u = Math.min(1, h.userData.u + dt * 1.6); const e = ease(h.userData.u); h.position.set(h.userData.s * 0.95 * e, -0.16 * e, 0); }
+      jam = Math.max(0, jam - dt * 1.6); push = Math.max(0, push - dt * 1.1);
+      /* what fell on the floor is swept with the coals of the board */
+      if (down.length && D.phase !== 'pour' && D.coals && D.coals.length) { const keep = Math.ceil(down.length * D.coals.filter((q) => !q.in).length / D.coals.length); down.forEach((c, i) => { if (i < keep || !c.visible) return; c.userData.off = (c.userData.off || 0) + dt; c.position.x -= dt * 5; c.rotation.z += dt * 9; if (c.userData.off > 0.9) c.visible = false; }); } for (const h of half) if (h.userData.on && h.userData.u < 1) { h.userData.u = Math.min(1, h.userData.u + dt * 1.6); const e = ease(h.userData.u); h.position.set(h.userData.s * 0.95 * e, -0.16 * e, 0); }
       if (sc >= 0 && sc < 1) sc = Math.min(1, sc + dt * 0.95);
       if (at === 'top') {
         k.position.set(P.x + 3.15, TOP, P.z + 0.2); k.rotation.y = -Math.PI / 2; g.visible = false; gold.y.visible = false;
         const sway = Math.sin(push * Math.PI) * 0.75 * S.x, s = sc < 0 ? 0 : sc < 0.45 ? ease(sc / 0.45) : 1, up = sc < 0.45 ? 0 : ease((sc - 0.45) / 0.55);
-        sil.y.position.set(P.x + 1.95 - 0.72 * s + 0.5 * up + sway * 0.7, TOP + 0.98 - 0.22 * s + 0.85 * up, P.z + 0.2); sil.y.rotation.y = Math.PI + 0.12 * Math.sin(A.t * 0.9); sil.t.rotation.z = -0.62 + 0.24 * s + 0.36 * up;
+        sil.y.position.set(P.x + 1.95 - 0.72 * s + 0.5 * up + sway * 0.7 - 0.5 * Math.sin(jam * Math.PI) + 0.05 * Math.sin(jam * 40) * jam, TOP + 0.98 - 0.22 * s + 0.85 * up, P.z + 0.2); sil.y.rotation.y = Math.PI + 0.12 * Math.sin(A.t * 0.9); sil.t.rotation.z = -0.62 + 0.24 * s + 0.36 * up;
         sil.heap.children.forEach((c) => { c.visible = sc > 0.4; }); if (sc >= 1) { wait += dt; if (wait > 0.5) { at = 'foot'; return 'foot'; } }
         return null;
       }

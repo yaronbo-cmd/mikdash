@@ -73,8 +73,8 @@ function make(m, X) {
     for (const dx of [-0.45, 0.45]) { const w = gang.add(TZ.stand[0] + (HERO_K < 1 ? dx * 1.2 - 1.9 : dx), TZ.stand[1] - (HERO_K < 1 ? 1.5 : 0.8), { role: 'hold', item: 'jar', crew: 3, fx: TZ.stand[0], fz: TZ.stand[1] }); if (w && w.a) w.a.fixedY = NY; crew.push(w); }
   }
   // ── the camera: the bench from the south, the cups big (each about a quarter of the screen's width)
-  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 32 : DA.FOV;   // ── bamai-2 ──
-  const home = (d = 0) => { lens(X, FOV9); if (HERO_K < 1) X.shot([TZ.stand[0] + 1.6, NY + 2.55, TZ.stand[1] + 5.6], [TZ.stand[0] + 0.05, TOP + 0.8, TZ.stand[1] - 0.2], d); else X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
+  const cam0 = X.camera, fov0 = cam0.fov, FOV9 = HERO_K < 1 ? 13.5 : DA.FOV;   // ── bamai-2 ──
+  const home = (d = 0) => { lens(X, FOV9); if (HERO_K < 1) X.shot([TZ.stand[0] + 1.6, NY + 2.55, TZ.stand[1] + 5.6], [TZ.stand[0] + 0.1, TOP + 0.4, TZ.stand[1]], d); else X.shot(S11.cam.tz[0].slice(), [TZ.stand[0] + 0.1, TOP + 0.34, TZ.stand[1]], d); };   // (build 134, the 640 × 360 still: the drill's head and the handle were off the screen at 13°)
   const scrOf = (v) => { const r = X.scr(v.x, v.y, v.z); return { x: r.x, y: r.y }; };
   const g2 = () => Math.max(MIN_GRIP * px360(), 26);
   const headScr = () => scrOf(head.getWorldPosition(new T.Vector3()));
@@ -118,18 +118,32 @@ function make(m, X) {
   });
   // (the mouse: the left button on the bow; the space bar held is the pressure)
   const onKey = (e) => { if (e.code !== 'Space') return; try { e.preventDefault(); } catch (er) { /* */ } if (e.type === 'keydown') { if (!A.sp) A.sp = { t0: A.t }; } else A.sp = null; };
-  const pressure = () => { if (A.pr) return press(A.pr.k); if (A.sp) { const h = A.t - A.sp.t0; return h > DA.SPACE[1] ? 3 : h > DA.SPACE[0] ? 2 : 1; } return 0; };
+  // (27.12: at the first level a thumb that rests on the head is the right pressure; nobody pressed it down, and the bit only skidded)
+  const pressure = () => { if (A.pr && lv === 1) return S.c[S.sel].open ? Math.max(2, press(A.pr.k)) : 2; if (A.pr) return press(A.pr.k); if (A.sp) { const h = A.t - A.sp.t0; return h > DA.SPACE[1] ? 3 : h > DA.SPACE[0] ? 2 : 1; } return 0; };
   function strokeNow() {
     const side = S.sel, C = S.c[side]; if (C.torn || C.wide) return;
-    const pr = pressure(), r = stroke(S, side, pr); if (!r) return;
+    const pr = pressure();
+    if (lv === 1 && !pr) { if (A.t > (A.sayT || 0)) { A.sayT = A.t + 4; X.line('החזיקו גם את ראש המקדח באגודל השני', 2200); const p = head.getWorldPosition(new T.Vector3()); X.hand({ x: p.x, y: p.y, z: p.z }, 0, 14); } return; }
+    if (lv === 1 && C.open && C.d >= right(S, side) - 1e-6) { sideReady(side); return; }   // (the first level never drills past the gold ring)
+    if (lv === 1 && !C.open) stroke(S, side, pr);
+    let r = stroke(S, side, pr); if (!r && C.open) r = { k: 'through' }; if (!r) return; if (lv === 1 && r.k === 'wider') for (let i = 0; i < 1 && C.d < right(S, side) - 1e-6; i++) stroke(S, side, 2);
+    if (lv === 1 && C.d > right(S, side)) C.d = right(S, side);
     ev(r.k + ':' + side + ':' + pr);
     const at = V3(X, CX[side], TOP + 0.05, TZ.stand[1]);
     if (r.k === 'skid') { V.scrape(0.5); setTimeout(() => V.scrape(0), 200); hurt(X, Mo, 'chotem.scratch', at, { lv, side }); }
     else if (r.k === 'tear') { V.crack(); hurt(X, Mo, 'chotem.tear', at, { lv, side }); A.tear[side] = 1.2; }
     else if (r.k === 'through') { V.harp(440); try { X.sparks(at.x, at.y, at.z, 14); X.line('פרץ! מעכשיו כל משיכה מרחיבה את הנקב', 1800); } catch (e) { /* */ } }
     else { V.rope(true); }
-    keep();
+    if (r.k === 'cut' || r.k === 'wider') { A.kick = 0.25; try { X.dust(CX[side] + (S.c[side].strokes % 2 ? 0.05 : -0.05), TOP + DA.CUP_R * 0.6, TZ.stand[1] + 0.05, 5, 0.05); } catch (e) { /* */ } }
+    keep(); if (lv === 1 && C.open && C.d >= right(S, side) - 1e-6) sideReady(side);
   }
+  /** level 1: this bore fills its gold ring: the other cup, then the test's handle */
+  function sideReady(side) {
+    const o = side === 'water' ? 'wine' : 'water', ok = (s) => S.c[s].open && S.c[s].d >= right(S, s) - 1e-6;
+    if (!ok(o)) { if (S.sel !== o) { S.sel = o; V.harp(520); X.line(o === 'wine' ? 'בול! עכשיו ספל היין, הנקב שלו רחב יותר' : 'בול! עכשיו ספל המים', 3200); ev('ready:' + side); keep(); } return; }
+    if (A.t > (A.rdT || 0)) { A.rdT = A.t + 4; X.line('שני הנקבים מוכנים! משכו את הידית למטה ובדקו', 3600); knobHint(); }
+  }
+  function knobHint() { const p = knob.getWorldPosition(new T.Vector3()); X.hand({ x: p.x, y: p.y, z: p.z }, 0, 50); }
   async function runTest() {
     if (A.busy || A.tear.water > 0 || A.tear.wine > 0) return;
     A.busy = 1; ev('test');
@@ -171,7 +185,7 @@ function make(m, X) {
     gauge.forEach((q, j) => { const n = j + 1, bad = wouldTear(S, side, n), on = pr >= n; const mt = bad ? (on ? redS : Mt.y11bad) : on ? Mt.y11glow : Mt.y11woodD; if (q.material !== mt) q.material = mt; });
     for (const s of SIDES) {
       const Cs = S.c[s], g = cups[s]; if (!g) continue;
-      const hr = g.userData.hole; hr.visible = Cs.open; if (Cs.open) { const r = Math.max(0.01, DA.RING * Cs.d * 0.5); hr.scale.set(r, r, r); }
+      const hr = g.userData.hole; hr.visible = Cs.open || Cs.seal > 0; if (hr.visible) { const r = Math.max(0.01, DA.RING * (Cs.open ? Cs.d : 0.4 * Cs.seal / DK.SEAL) * 0.5);   /* (27.12: the scratch grows into a hole before his eyes) */ hr.scale.set(r, r, r); }
       g.position.y = TOP; g.rotation.z = Cs.torn ? 0.15 : 0;
       if (A.tear[s] > 0) { A.tear[s] -= dt; if (A.tear[s] <= 0) { A.tear[s] = 0; replace(S, s); Mo.st.cups.shelf = (Mo.st.cups.shelf | 0) + 1; SH11.key = ''; castCup(s); X.save(); keep(); ev('new:' + s); } }
     }
@@ -214,6 +228,8 @@ function make(m, X) {
     cancel() { A.pr = null; A.bow = null; A.hd = null; keep(); },
     wants(p) { if (!p) return true; if (A.pr || A.bow) return true; return onHead(p) || onBow(p) || onKnob(p) || !!onCup(p); },
     holds() { return !!(A.pr || A.bow || A.hd); },
+    still: () => !A.finished,
+    idle() { if (A.busy || A.finished) return; const ok = (s) => S.c[s].open && S.c[s].d >= right(S, s) - 1e-6; if (ok('water') && ok('wine')) { X.line('משכו את הידית למטה ובדקו', 3000); knobHint(); return; } const n = A.idN = (A.idN | 0) + 1, p = head.getWorldPosition(new T.Vector3()); if (n % 2) { X.line('אגודל אחד מחזיק את ראש המקדח', 3000); X.hand({ x: p.x, y: p.y, z: p.z }, 0, 14); } else { X.line('האגודל השני מושך את הקשת, ימינה ושמאלה', 3000); X.hand({ x: drill.position.x, y: drill.position.y + 0.24, z: drill.position.z }, 70, 0); } },
     lensFov: FOV9,
     end() { A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('cupsWork', false); },
     at() { return V3(X, TZ.stand[0], TOP, TZ.stand[1]); },

@@ -93,9 +93,11 @@ export function makePack15(env = {}) {
       try { globalThis.__H138_X = X; } catch (e) { /* (the probes) */ }
       const st = M.st;
       // the finale's own pages (#neshima: the last breath and the wave; #hatzafa: the wave alone, three stars)
-      const only = globalThis.__H138_FIN; if (only && !m && !SH15.finRan) { SH15.finRan = 1; st.intro = 1; if (only === 'orot') return orot(X); return fin(X, M, only).catch((e) => console.warn('[h138] finale', e && e.message)); }
-      if (m || st.intro) return null;
+      const only = globalThis.__H138_FIN; const film = only === 'orot' && !m && !SH15.finRan; if (film) SH15.finRan = 1;   // (#orot: the film, and then the stage's own opening, which sets him in his place)
+      if (only && !m && !SH15.finRan) { SH15.finRan = 1; st.intro = 1; return fin(X, M, only).catch((e) => console.warn('[h138] finale', e && e.message)); }
+      if (m || (st.intro && !film)) return null;
       return (async () => {
+        if (film) await orot(X);
         st.intro = 1; X.save(); near(X, true);
         X.line(LINES.stage, 0);
         X.shot([-100, 30, 0], [-145, 32, 0], 0.01);

@@ -113,7 +113,9 @@ canvas.addEventListener('webglcontextlost', () => {
     b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
   }, 2500);
 });
-canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); const b = document.getElementById('gl-lost'); if (b) b.remove(); envRT = null; setTime(curTime); });
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); const b = document.getElementById('gl-lost'); if (b) b.remove(); envRT = null;
+  try { if (composer && fxKeep) { const old = composer; makeComposer(fxKeep); for (const q of old.passes) if (q.dispose) q.dispose(); old.dispose(); } } catch (e) { console.warn('[gl] composer', e); }   /* (bodkim 21: the picture came back empty: the world was gone and only the buttons stood on a plain ground) */
+  setTime(curTime); });
 let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
@@ -242,7 +244,9 @@ class HideDuring extends Pass {
   dispose() { this.inner.dispose(); }
 }
 
+let fxKeep = null;
 function makeComposer(fxObjs) {
+  fxKeep = fxObjs;
   const w = innerWidth, h = innerHeight, pr = renderer.getPixelRatio();
   const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: FAST ? 0 : Q.level === 'high' ? 4 : 2 });
   composer = new EffectComposer(renderer, rt);

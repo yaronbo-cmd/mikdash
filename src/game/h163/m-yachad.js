@@ -195,8 +195,8 @@ export const ASK = Object.freeze({ saw: { ic: '👁', name: 'מה ראית?' }, 
  *  the clues are split so that neither side alone can finish (checked). Level C adds the decoy: "he held the machta" — the machta is
  *  not the ketoret (two different lots, Tamid 5:4–5 ✓), so it rules out nobody. */
 export function chelkiOf(lv, n) {
-  const N = lv === 1 ? 6 : 8, a = ((n | 0) * 5 + 3) % N;
-  const K = Array.from({ length: N }, (_, i) => ({ i, sign: (i + (n | 0)) % 3, today: TODAY[(i * 3 + (n | 0)) % 4] }));
+  const N = lv === 1 ? 6 : 8, a = ((n | 0) * 5 + 3 + (lv - 1) * 3) % N;   /* (bodkim 21: the same place won in every level) */
+  const K = Array.from({ length: N }, (_, i) => ({ i, sign: (i + (n | 0) + lv - 1) % 3, today: TODAY[(i * 3 + (n | 0) + (lv - 1) * 2) % 4] }));
   const ans = K[a], clues = [];
   const s0 = [0, 1, 2].find((s) => s !== ans.sign && K.some((k) => k.sign === s));
   clues.push({ t: 'sign', v: s0 });
@@ -246,6 +246,8 @@ export function makeChelki(o = {}) {
 /** the rings in the day's order (Rambam Temidin 6:3–4 ✓); level C adds the blood first */
 export const RINGS = Object.freeze({ dam: { ic: '🏺', name: 'זריקת דם התמיד' }, five: { ic: '🕎', name: 'הטבת חמש הנרות' }, ketoret: { ic: '💨', name: 'הקטורת' }, two: { ic: '🕯', name: 'הטבת שתי הנרות' } });
 export const ORDER = Object.freeze(['dam', 'five', 'ketoret', 'two']);
+/** (bodkim 21) the other opinion, Abba Shaul as Abaye set it out (Yoma 33a) and as the prayer book says it: an order with a source is not called a mistake */
+export const ORDER2 = Object.freeze(['five', 'dam', 'two', 'ketoret']);
 /** each ring's symbols [מח]: what can have happened in a shift */
 export const SYMS = Object.freeze({ dam: ['🥣', '🏺', '⚱'], five: ['0', '1', '2', '3', '4', '5'], ketoret: ['⬆', '↗', '〰'], two: ['🔥', '💨'] });
 /** the symbols this shift produced (from the shift's results; a station עוזר ההר did gives his — always the same, he tells it) */
@@ -255,7 +257,7 @@ export function symsOf(sh = {}) {
 export function makeMafteach(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0, friend = !!o.friend;
   const rings = lv === 3 ? ORDER.slice() : ORDER.slice(1);
-  const truth = o.syms || symsOf();
+  const rings2 = ORDER2.filter((r) => rings.includes(r)), truth = o.syms || symsOf();
   // who holds which symbol: A all mine; B one ring the partner holds; C two (one each way — the partner tells one, the book one)
   const theirs = lv === 1 ? [] : lv === 2 ? [rings[(n | 0) % rings.length]] : [rings[(n | 0) % rings.length], rings[((n | 0) + 2) % rings.length]];
   const M = base(o, { phase: 'lift', friend, rings, truth, theirs, told: [], lift: 0, drops: 0, slots: rings.map(() => null), errs: 0, sym: Object.fromEntries(rings.map((r) => [r, 0])), symErr: 0 });
@@ -270,9 +272,9 @@ export function makeMafteach(o = {}) {
   /** put ring r into slot i: the slots fill left to right in the day's order */
   M.put = (r, i) => {
     if (M.phase !== 'order' || M.slots[i] != null || M.slots.includes(r)) return null;
-    const want = rings[i];
-    if (r !== want) { M.errs++; M.emit({ k: 'clack', r, i }); return 'wrong'; }
-    M.slots[i] = r; M.emit({ k: 'seat', r, i });
+    const next = M.slots.slice(); next[i] = r; const fits = (O) => next.every((q, j) => q == null || q === O[j]);
+    if (!fits(rings) && !fits(rings2)) { M.errs++; M.emit({ k: 'clack', r, i }); return 'wrong'; }
+    M.slots[i] = r; M.alt = !fits(rings); M.emit({ k: 'seat', r, i });
     if (M.slots.every(Boolean)) { M.add(by(M.errs, 1), 'order'); M.phase = 'turn'; M.emit({ k: 'turn' }); }
     return 'ok';
   };

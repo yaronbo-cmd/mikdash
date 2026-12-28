@@ -9,14 +9,15 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
  * his own leaf. He draws it to him by its edge, goes round the edge with it, and leans it to the wall with his palms. ── */
 export const GATECAM = (HF) => ({ key: { eye: [-105.4, HF + 4.6, -5.6], aim: [-98.6, HF + 2.6, -0.4] }, gate: { eye: [-113.5, HF + 5.4, 1.6], aim: [-98.6, HF + 3.3, 0] } });
 export function gateMen(A, k, HF, o = {}) {
-  const T = A.T, HX = -98.2, HZ = 4.82, W = 4.7, m = kohenMesh(A), men = [k, m], Hs = men.map((q) => hands(T, q)); let show = 0;
+  const T = A.T, HX = -98.2, HZ = 4.82, W = 4.7, m = kohenMesh(A), men = [k, m], Hs = men.map((q) => hands(T, q)), sh9 = [0, 0]; let show = 0;
   k.position.set(-99.6, HF, -0.9); m.position.set(-101.8, HF, 1.7); k.rotation.y = m.rotation.y = Math.PI / 2;
   const bar = new T.Group(), wood = new T.MeshStandardMaterial({ color: '#6E4526', roughness: 0.75 }), gold = new T.MeshStandardMaterial({ color: '#D9A93A', roughness: 0.3, metalness: 1 }); A.G.add(bar);
   { const b = new T.Mesh(new T.CylinderGeometry(0.17, 0.17, 5.2, 14).rotateX(Math.PI / 2), wood); bar.add(b); for (const z of [-2.6, 2.6]) { const c = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.34, 14).rotateX(Math.PI / 2), gold); c.position.z = z; bar.add(c); } bar.traverse((q) => { q.castShadow = true; }); bar.position.set(HX - 0.42, HF + 2.15, 0); }
   const rings = []; for (const z of [-3.3, -1.4, 1.4, 3.3]) { const r = new T.Mesh(new T.TorusGeometry(0.27, 0.055, 8, 20), gold); r.position.set(HX - 0.42, HF + 2.15, z); A.G.add(r); rings.push(r); }
   bar.visible = !o.noBar; rings.forEach((r) => { r.visible = !o.noBar; });
-  return (dt, phase, v, barU = 1) => {
-    show += clamp(v - show, -dt / 1.8, dt / 1.8); const t = ease(clamp(show * 1.25 - 0.25, 0, 1));
+  return (dt, phase, v0, barU = 1) => {
+    const two = Array.isArray(v0), v = two ? (v0[0] + v0[1]) / 2 : v0; if (two) v0.forEach((q, i) => { sh9[i] += clamp(q - sh9[i], -dt / 1.4, dt / 1.4); });
+    show += clamp(v - show, -dt / 1.8, dt / 1.8); const tt = ease(clamp(show * 1.25 - 0.25, 0, 1));
     if (phase === 'key' || phase === 'bar') {
       const z = phase === 'bar' ? 1.9 * barU : 0; bar.position.z = z; const s = phase === 'bar' ? z * 0.75 : 0; go(k, -99.75, -0.95 + s, Math.PI / 2, dt); Hs[0].palm = false;
       if (phase === 'bar') { Hs[0].R.set(HX - 0.5, HF + 2.3, -0.5 + s); Hs[0].L.set(HX - 0.5, HF + 2.3, -1.45 + s); } else { Hs[0].R.set(HX - 0.28, HF + 2.62, -0.6); Hs[0].L.set(HX - 0.22, HF + 2.5, -1.5); }
@@ -24,7 +25,7 @@ export function gateMen(A, k, HF, o = {}) {
     }
     if (bar.visible && show > 0.05) { bar.visible = false; rings.forEach((r) => { r.visible = false; }); }
     men.forEach((q, i) => {
-      const sg = i ? 1 : -1, th = (i ? 1 : -1) * (Math.PI / 2 + Math.PI * t), dx = Math.cos(th), dz = -Math.sin(th), c = Math.cos(Math.PI * t), s = Math.sin(Math.PI * t);
+      const t = two ? ease(clamp(sh9[i] * 1.25 - 0.25, 0, 1)) : tt, sg = i ? 1 : -1, th = (i ? 1 : -1) * (Math.PI / 2 + Math.PI * t), dx = Math.cos(th), dz = -Math.sin(th), c = Math.cos(Math.PI * t), s = Math.sin(Math.PI * t);
       const nx = -dz * -sg, nz = dx * -sg;   // the way the leaf goes: at the start into the house (−x)
       const r = 4.0 + 1.45 * s, off = 0.98 * c, hx = HX, hz = sg * HZ, lx = hx + dx * (W - 0.3), lz = hz + dz * (W - 0.3), sgn = off >= 0 ? 1 : -1, X = hx + dx * r + nx * off, Z = hz + dz * r + nz * off;
       go(q, X, Z, Math.atan2(lx - X, lz - Z), dt, 'idle', 5); const H = Hs[i]; H.on = true; H.palm = off < 0;

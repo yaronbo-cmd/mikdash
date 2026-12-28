@@ -121,11 +121,12 @@ export function run(root, o = {}) {
     if (wrong <= (free >= 4 ? 2 : 1) && !c.nearUsed) { c.nearUsed = true; msg(free >= 4 ? 'קרוב: שתיים או פחות שגויות. לא נאמר אילו.' : 'קרוב: רק אחת שגויה. לא נאמר איזו.', 'near'); }
     else msg('לא נכון. בדוק שוב את הזירה ואת הכרטיס', 'bad');
     if (c.tries >= 3) {
-      const b = btn('mt-reveal', 'הראה את הפתרון', () => { for (const x of T.card(c.a)) c.fill[x.slot] = x.right; c.solved = true; msg(`זה ${c.a}. (${SP.srcOf(c.a)})`, 'info'); drawCard(); }, { sfx });
+      const b = btn('mt-reveal', 'הראה את הפתרון', () => { for (const x of T.card(c.a)) c.fill[x.slot] = x.right; c.solved = true; drawCard(); msg(`זה ${c.a}. (${SP.srcOf(c.a)})`, 'info'); }, { sfx });
       scr.querySelector('.mt-acts').appendChild(b);
     }
   }
-  function msg(t, kind) { const m = scr.querySelector('.mt-msg'); m.hidden = !t; m.className = 'mt-msg ' + (kind || ''); m.textContent = t; clearTimeout(msg.t); msg.t = setTimeout(() => { m.hidden = true; }, 3200); }
+  /* the message stands beside the button and stays until the card is changed (it covered the button and left after 3 seconds) */
+  function msg(t, kind) { const A = scr.querySelector('.mt-acts'); A.querySelector('.mt-say')?.remove(); if (t) A.insertBefore(el('div', 'mt-say ' + (kind || ''), esc(t)), A.firstChild); }
   function finish(quit) { scr.remove(); if (done) done(quit ? null : { cards }); }
   draw();
   return new Promise((res) => { done = res; });
@@ -149,7 +150,7 @@ export const TIK_CSS = `
 .mt-pcard h3{margin:0 0 6px;font-size:22px;font-weight:900;color:#3E2A50}.mt-pcard ul{list-style:none;margin:0 0 6px;padding:0;text-align:right}
 .mt-pcard li{background:#F3ECDD;border-radius:10px;padding:5px 8px;margin-bottom:4px;font-size:14px;line-height:1.35}.mt-pcard li small{color:#7A5A30}.mt-pcard li span{display:block;font-weight:700}.mt-pcard li .no{color:#A8202A}.mt-pcard li .yes{color:#2E8A3A}
 .mt-psrc{margin:0 0 8px;font-size:12px;color:#7A5A30}.mt-pst{position:absolute;top:8px;inset-inline-end:12px;font-size:20px;font-weight:900;color:#2E8A3A;border:4px solid #2E8A3A;border-radius:8px;padding:0 10px;transform:rotate(-10deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
-.mt-pgo{min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
+.mt-pgo{position:sticky;bottom:0;min-height:46px;padding:0 30px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mt-clue small{display:block;font-weight:600;font-size:11px;color:#7A5A30;margin-top:3px}
 .mt-pmore{margin:6px 0 0;font-size:13px;color:#2E2014;background:#FFF3C8;border-radius:8px;padding:5px 8px}.mt-adv{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:9px;background:#5B3FA0;color:#fff;font-style:normal;font-size:11px;font-weight:900;vertical-align:middle}
 .mt-card{display:flex;flex-direction:column;gap:8px;min-height:0}
@@ -157,10 +158,10 @@ export const TIK_CSS = `
 .mt-sent{font-size:18px;font-weight:700;line-height:2.4}
 .mt-slot{display:inline-block;min-width:96px;min-height:40px;padding:2px 10px;border-radius:10px;border:2px dashed #A88A50;background:#FFF8E6;font:inherit;font-size:16px;font-weight:900;color:#3E2A50;vertical-align:middle;line-height:1.3}
 .mt-slot.given{display:inline-flex;align-items:center;justify-content:center;border-style:solid;border-color:#7FA86A;background:#E6F2DC;color:#2E5020}
-.mt-slot em{font-style:normal;font-weight:600;font-size:12px;color:#A88A50}.mt-slot.full{border-style:solid;background:#EDE4FF}.mt-slot.sel{outline:4px solid #FFB020;outline-offset:2px;transform:scale(1.08);box-shadow:0 0 0 7px #FFB02033;animation:mt-sel 1.2s ease-in-out infinite}@keyframes mt-sel{50%{box-shadow:0 0 0 11px #FFB02018}}
+.mt-slot em{font-style:normal;font-weight:600;font-size:12px;color:#A88A50}.mt-slot.full{border-style:solid;background:#EDE4FF}.mt-slot.sel{border-color:#FFB020!important;border-style:solid;margin:0 3px;box-shadow:0 0 0 2px #FFB020;animation:mt-sel 1.2s ease-in-out infinite}@keyframes mt-sel{50%{box-shadow:0 0 0 4px #FFB020aa}}
 .mt-bank{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;min-height:0}
 .mt-w{border:0;border-radius:12px;background:#fff;padding:6px 14px;font:inherit;font-weight:800;font-size:15px;min-height:44px;box-shadow:0 2px 0 #C9B48A}.mt-w.used{opacity:.3}
-.mt-acts{display:flex;gap:8px;justify-content:center}.mt-acts .u-btn{min-height:52px;padding:0 26px;border-radius:26px;border:3px solid #FFF6DE;font:inherit;font-weight:900;font-size:17px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 5px 0 #8A5208}
+.mt-acts{display:flex;gap:8px;justify-content:center;align-items:center}.mt-say{flex:1;max-width:280px;padding:6px 10px;border-radius:12px;background:#2E2014;color:#fff;font-size:13px;font-weight:800;line-height:1.3}.mt-say.bad{background:#C8321E}.mt-say.near{background:#A85F00}.mt-say.info{background:#1B4E7A}.mt-acts .u-btn{min-height:52px;padding:0 26px;border-radius:26px;border:3px solid #FFF6DE;font:inherit;font-weight:900;font-size:17px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 5px 0 #8A5208}
 .mt-slot.wait{opacity:.45;border-style:dotted}.mt-go.off{background:#CFC6B4;color:#6A6050;box-shadow:none;font-size:14px}.mt-reveal{background:#fff!important;font-size:14px!important}
 .mt-msg{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:#2E2014e8;color:#fff;font-weight:800;z-index:5}
 .mt-msg.good{background:#2E8A3Ae8}.mt-msg.bad{background:#C8321Ee8}.mt-msg.near{background:#E08A10f0}.mt-msg.info{background:#1B4E7Ae8}

@@ -30,8 +30,8 @@ export function planSVG(o = {}) {
     ${R(-176, -35, 89, 70, '#D9C08A', '#6A4A20', 'stroke-width="2"')}${R(-87, -50, 11, 100, '#D2B67A', '#6A4A20', 'stroke-width="2"')}
     ${R(-136, -10, 40, 20, '#E8D29E', '#8A6A40', 'stroke-width=".6"')}${R(-157, -10, 20, 20, '#C8A860', '#8A6A40', 'stroke-width=".6"')}
     ${R(-54, -19.5, 32, 32, '#F4F1EA', '#6A5A40', 'stroke-width="1.5"')}${R(-50, -15.5, 24, 24, '#ECE6D8', '#9A8A70', 'stroke-width=".6"')}
-    ${o.noRamp ? '' : R(-42, 12.5, 8, 32, '#ECE6D8', '#6A5A40', 'stroke-width="1" class="mm-ramp"')}
-    <circle cx="-65" cy="19" r="3" fill="#B87333" stroke="#6A3A10"/>
+    ${o.noRamp ? '' : R(-46, 12.5, 16, 32, '#ECE6D8', '#6A5A40', 'stroke-width="1" class="mm-ramp"')}
+    <circle cx="-60" cy="19" r="3" fill="#B87333" stroke="#6A3A10"/>
     ${[[-160, -70.5], [-95, -70.5], [-38, -70.5], [-160, 70.5], [-118, 70.5], [-38, 70.5]].map(([x, z]) => R(x - 5, z - 2.5, 10, 5, '#8A6A40', 'none')).join('')}
     ${R(1, -6, 5, 12, '#C9A030', '#6A4A10', 'stroke-width=".8"')}
     ${R(136, -6, 8, 12, '#8A6A40', 'none')}
@@ -110,7 +110,7 @@ export function run(root, o = {}) {
       S.msg('');   // review r2: the red miss line never stays under a success
       const s = SPOT.get(t.opts[k]);
       const vw = VIEWS[t.view] || VIEWS.azara, bx = svg.getBoundingClientRect(), vf = Math.max(vw[2], (13 * 26) / (Math.min(bx.width / vw[2], bx.height / vw[3]) || 1));
-      svg.querySelector('.mm-fx').innerHTML = `${asksRamp(Q) ? '<rect x="-42" y="12.5" width="8" height="32" fill="#ECE6D8" stroke="#6A5A40"/>' : ''}<text class="mm-lab" x="${cen(s)[0]}" y="${cen(s)[1]}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 26}">${esc(s.he)}</text>${s.illus ? `<text class="mm-ill" x="${cen(s)[0]}" y="${cen(s)[1] + vf / 22}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 34}">המחשה: המקור לא קובע את המקום המדויק</text>` : ''}`;
+      svg.querySelector('.mm-fx').innerHTML = `${asksRamp(Q) ? '<rect x="-46" y="12.5" width="16" height="32" fill="#ECE6D8" stroke="#6A5A40"/>' : ''}<text class="mm-lab" x="${cen(s)[0]}" y="${cen(s)[1]}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 26}">${esc(s.he)}</text>${s.illus ? `<text class="mm-ill" x="${cen(s)[0]}" y="${cen(s)[1] + vf / 22}" text-anchor="middle" dominant-baseline="middle" font-size="${vf / 34}">המחשה: המקור לא קובע את המקום המדויק</text>` : ''}`;
       prog();
       await sleep(500);
       await proof(S.scr, { head: first.get(t.q) ? 'נכון בניסיון ראשון' : 'נמצא', sfx, go: ti + 1 < tasks.length ? 'לשאלה הבאה' : 'סיום',

@@ -56,7 +56,7 @@ export const GAMES_CSS = `
 .mg-pcard{background:#FFF9EC;border-radius:18px;padding:12px 16px;max-width:86%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center}
 .mg-pcard:has(>ul){display:flex;flex-direction:column;align-items:center;overflow:hidden}.mg-pcard>ul{overflow:auto;min-height:0;width:100%}.mg-pcard>.mg-pgo{flex:none}
 /* the message lies over the question banner on a phone: it never pushes the board (testers, 28.12) */
-@media (max-height:480px){.mg-scr.mz>.mg-msg,.mg-scr.ms>.mg-msg,.mg-scr.mq>.mg-msg{position:absolute;left:12px;right:12px;top:52px;min-height:50px;margin:0;z-index:4;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0004}.mg-scr>.mg-msg[hidden]{display:none!important}}
+@media (max-height:480px){.mg-scr.mz>.mg-msg,.mg-scr.me>.mg-msg,.mg-scr.ms>.mg-msg,.mg-scr.mq>.mg-msg{position:absolute;left:12px;right:12px;top:52px;min-height:50px;margin:0;z-index:4;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0004}.mg-scr>.mg-msg[hidden]{display:none!important}}
 .mg-pcard h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#6A4420}.mg-pcard ul{list-style:none;margin:0 0 8px;padding:0;text-align:right}
 .mg-pcard li{padding:6px 10px;border-radius:10px;margin-bottom:5px;font-size:14px;line-height:1.4}.mg-pcard li b{display:block;font-size:14px}.mg-pcard li span{display:block}.mg-pcard li small{display:block;color:#8A6A40;font-size:12px}
 .mg-pcard li.k{background:#E6F6E2}.mg-pcard li.p{background:#FCE6E0}

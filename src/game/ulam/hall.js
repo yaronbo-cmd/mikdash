@@ -356,7 +356,7 @@ export function gameScreen(H, id, opts = {}) {
         const pr = rows.find((x) => String(x.id) === 'practice');
         if (pr) side.appendChild(btn('u-tek u-play', 'אימון', () => H.play(id, pr.id), { sfx: H.sfx, id: 'practice' }));
       } else {
-        side.appendChild(btn('u-yellow u-play', need ? `שחק <small>(${PICK(16)} מכוש אחד)</small>` : 'שחק', () => H.play(id, L.id), { sfx: H.sfx, id: 'play' }));
+        side.appendChild(btn('u-yellow u-play', need ? `שחק <small>(${PICK(16)} מכוש אחד)</small>` : L.play || 'שחק', () => H.play(id, L.id), { sfx: H.sfx, id: 'play' }));
       }
       side.classList.remove('u-pop'); void side.offsetWidth; side.classList.add('u-pop');
     }

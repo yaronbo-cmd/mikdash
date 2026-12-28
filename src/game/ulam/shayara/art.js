@@ -120,7 +120,21 @@ export function drawGlow(g, x, y, ang, t = 0) {
   g.strokeStyle = '#FFD24A'; g.lineWidth = 0.09; g.beginPath(); g.ellipse(0.04, 0, 0.6, 0.34, 0, 0, TAU); g.stroke();
   g.restore();
 }
+let TINT = null;
+/** a camel that was hit: its own shape painted red (on a small canvas of its own), never a square over it */
+function tinted(g, x, y, ang, o) {
+  if (typeof document === 'undefined') return false;
+  const N = 192, k = N / 1.6;
+  if (!TINT) { TINT = document.createElement('canvas'); TINT.width = TINT.height = N; }
+  const q = TINT.getContext('2d');
+  q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, N, N);
+  q.translate(N / 2, N / 2); q.scale(k, k); drawCamel(q, 0, 0, ang, { ...o, flash: 0, alpha: null });
+  q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = `rgba(230,40,30,${0.6 * o.flash})`; q.fillRect(0, 0, N, N);
+  g.save(); if (o.alpha != null) g.globalAlpha *= o.alpha; g.drawImage(TINT, x - 0.8, y - 0.8, 1.6, 1.6); g.restore();
+  return true;
+}
 export function drawCamel(g, x, y, ang, o = {}) {
+  if (o.flash && tinted(g, x, y, ang, o)) return;
   const sc = o.big ? 1.12 : 1, cloth = o.cloth || '#C8553D', step = o.step || 0;
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(sc, sc);
   if (o.alpha != null) g.globalAlpha *= o.alpha;
@@ -161,7 +175,6 @@ export function drawCamel(g, x, y, ang, o = {}) {
     g.strokeStyle = o.me ? '#FFD24A' : cloth; g.lineWidth = o.me ? 0.045 : 0.03; g.beginPath(); g.arc(0.0, 0, 0.09, 0, TAU); g.stroke();
     if (o.big) { g.fillStyle = '#F2C230'; g.beginPath(); for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + (k * TAU) / 5; g.lineTo(Math.cos(a) * 0.08, Math.sin(a) * 0.08); g.lineTo(Math.cos(a + TAU / 10) * 0.035, Math.sin(a + TAU / 10) * 0.035); } g.fill(); }
   }
-  if (o.flash) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(230,40,30,${0.55 * o.flash})`; g.fillRect(-0.6, -0.4, 1.2, 0.8); }
   g.restore();
 }
 

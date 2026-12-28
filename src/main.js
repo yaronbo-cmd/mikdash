@@ -873,6 +873,9 @@ async function boot() {
     if (sanct) sanct.update(dt);   // ── sanctuary ──
     stepViewOffset(dt);
     if (PROF.on) { const t = PROF.t(); PROF.add('world', t - p0); p0 = t; }   // ── shift30 ── ── /shift30 ──
+    // the camp has the last word on the camera: a building task's director (stages.update) used to pull it off the plot, and no stone
+    // could be placed (testers, 28.12)
+    if (mchCam) { try { mchCam(0); } catch (e) { /* the camp's */ } }
     const pc0 = PROF.on && renderer.info.programs ? renderer.info.programs.length : 0;   // ── shift30 ── (a new shader program this frame: a compile — the hitch a first look costs) ── /shift30 ──
     renderFrame(dt);
     if (PROF.on) { const t = PROF.t(); PROF.add('render', t - p0); PROF.add('compiles', (renderer.info.programs ? renderer.info.programs.length : 0) - pc0); p0 = t; }   // ── shift30 ── ── /shift30 ──
@@ -1194,7 +1197,7 @@ window.__T = {
   // sanctuary's walks — and only then do the people, animals and crews cull themselves against it (life.update), so a shot
   // taken right after a camera move no longer shows the actors culled against the previous view
   render: () => { const r0 = PROF.on ? PROF.t() : 0, pc0 = PROF.on && renderer.info.programs ? renderer.info.programs.length : 0; try { window.__T.render0(); } finally { if (PROF.on) PROF.rendered(PROF.t() - r0, (renderer.info.programs ? renderer.info.programs.length : 0) - pc0); } },   // ── shift30 ── (a test's render, timed) ── /shift30 ──
-  render0: () => { measureSafeArea(); stepViewOffset(1); stepFly(performance.now()); controls.update(); if (view.guard) view.guard(0.016); /* ── cam28 ── */ stages.update(0.016); if (sanct) sanct.update(0.016); life.update(0.016); sky.dome.position.copy(camera.position); worldTick(0.016); renderFrame(0.016); },   // ── world6 ── (+ worldTick)
+  render0: () => { measureSafeArea(); stepViewOffset(1); stepFly(performance.now()); controls.update(); if (view.guard) view.guard(0.016); /* ── cam28 ── */ stages.update(0.016); if (sanct) sanct.update(0.016); life.update(0.016); sky.dome.position.copy(camera.position); worldTick(0.016); if (mchCam) { try { mchCam(0); } catch (e) { /* the camp's */ } } renderFrame(0.016); },   // ── world6 ── (+ worldTick)
   // ── end world ──
   // advance the simulation (construction, crowd, flights) without rendering
   step: (sec = 1, dt = 1 / 30) => { for (let t = 0; t < sec; t += dt) { life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); } },
@@ -1207,7 +1210,7 @@ window.__T = {
     // (__HUD_HOLD: the HUD anchors stay on the frame last rendered, while a screenshot is taken)
     if (on) window.__simT = setInterval(() => {
       if (PROF.on) { PROF.frame(performance.now()); let t = PROF.t(), t1; life.update(dt); PROF.add('light', (t1 = PROF.t()) - t); t = t1; stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); PROF.add('world', (t1 = PROF.t()) - t); t = t1; if (game && !window.__HUD_HOLD) game.frame(performance.now()); PROF.add('game', (t1 = PROF.t()) - t); t = t1; if (view.guard && !window.__HUD_HOLD) view.guard(dt); PROF.add('guard', PROF.t() - t); PROF.camAt(camera.position.x, camera.position.y, camera.position.z); return; }   // ── shift30 ── (the frame-time log in the tests' simulated loop: every part but the render) ── /shift30 ──
-      life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); if (game && !window.__HUD_HOLD) game.frame(performance.now()); if (view.guard && !window.__HUD_HOLD) view.guard(dt); /* ── cam28 ── (after the game's frame: the pose a render would show) */ }, dt * 1000);
+      life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); if (game && !window.__HUD_HOLD) game.frame(performance.now()); if (view.guard && !window.__HUD_HOLD) view.guard(dt); /* ── cam28 ── (after the game's frame: the pose a render would show) */ if (mchCam) { try { mchCam(dt); } catch (e) { /* the camp's */ } } }, dt * 1000);
   },
   view,
   // test mode: every stage locked, the Mount available, hill + boulders + the builder on the hill

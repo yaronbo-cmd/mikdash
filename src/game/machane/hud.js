@@ -46,7 +46,7 @@ export const CSS = `
 .mch .m-sheet{position:absolute;inset:8% 10%;background:#FFF6E2;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.45);pointer-events:auto;display:flex;flex-direction:column;overflow:hidden}
 .mch .m-sheet h2{margin:0;padding:12px 16px;font:900 22px "Frank Ruhl Libre",Heebo,serif;background:#F5E3BC;display:flex;align-items:center;gap:10px}
 .mch .m-sheet h2 .m-sp{flex:1}
-.mch .m-sheet .m-body{overflow:auto;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.mch .m-sheet .m-body{overflow:auto;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:max-content;gap:10px;flex:1;min-height:0;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .mch .m-card{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 6px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:4px;border:0;text-align:right;font:600 14px Heebo;color:#2A1E10;min-height:48px;cursor:pointer;position:relative}
 .mch .m-card b{font:900 16px Heebo}
 .mch .m-card.m-lock{filter:grayscale(1);opacity:.6}
@@ -81,6 +81,9 @@ export const CSS = `
 .mch .b.m-crate:active{transform:translate(-50%,calc(-100% + 2px))}
 .mch .b.m-crate small{font:900 12px Heebo}
 .mch .b small{font:800 11px Heebo}
+/* a phone on its side: the tools stay under the top row, the materials between the stick and the shapes (testers, 28.12) */
+@media (max-height:430px){.mch .m-right.m-grid{bottom:66px;gap:5px}.mch .m-right.m-grid .b{min-height:46px;height:46px}
+.mch .m-bar{left:calc(max(18px,env(safe-area-inset-left)) + 138px);right:calc(max(10px,env(safe-area-inset-right)) + 240px);transform:none;max-width:none;gap:5px;justify-content:center}.mch .m-slot{flex:0 1 58px;min-width:0;height:62px}.mch .m-slot b{font-size:12px}.mch .m-slot small{font-size:9px}}
 .mch .m-sheet.m-side{inset:62px auto 10px max(10px,env(safe-area-inset-left));width:min(320px,42vw)}
 .mch .m-sheet.m-side .m-body{display:flex;flex-direction:column;gap:8px}
 .mch .m-starsb{flex:none;font:900 30px Heebo;color:#E9A92A;text-align:center}

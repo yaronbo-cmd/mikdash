@@ -224,7 +224,7 @@ export function mountMachane(host) {
     tick++;
     if (K) { K.update(dt); }
     walk(dt);
-    if (tick % 2 === 0) placeLabels();
+    if (tick % 2 === 0) { placeLabels(); placeHand(); }
     if (st.hl && st.mode === 'dagam') { const blink = 0.75 + 0.25 * Math.sin(performance.now() / 160); for (const g of W.root.children) if (g.userData && g.userData.m && g.visible) g.userData.m.material.opacity = 0.35 + 0.35 * blink; }
     else if (st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet') { if (!drag && !st.cam.fly) aimGhost(innerWidth / 2, innerHeight * (st.mode === 'build' ? 0.36 : 0.5), true); }   // (in build mode a little over his head: the ground in front of him, not under him)
   }
@@ -609,13 +609,31 @@ export function mountMachane(host) {
   }
 
   /* ───────── the modes ───────── */
+  /** the first stones: he stands at the edge of his own square, so that the ground in front of him is ground he may build on */
+  function firstStand() {
+    if (plot.count() > 0) return;
+    const x = P1.x0 + plot.lo() + plot.area + 1.5, z = P1.z0 + plot.lo() + plot.area / 2;
+    if (walkable(x, z)) { st.kohen.x = x; st.kohen.z = z; st.kohen.h = 0; st.kohen.yaw = -Math.PI / 2; st.kohen.y = groundY(x, z); }
+  }
+  /** the teaching hand lies on a real free square of his plot, in the open part of the screen */
+  const hv = new T.Vector3();
+  function placeHand() {
+    if (!hud.hand || st.cam.fly) return;
+    const O = org(), a = plot.lo(), wx = innerWidth * 0.4, wy = innerHeight * 0.5; let best = null, bd = 1e9;
+    for (let x = a; x < a + plot.area; x++) for (let z = a; z < a + plot.area; z++) {
+      if (plot.why(x, 0, z, 'full', 'even')) continue;
+      hv.set(O.x0 + x + 0.5, O.y, O.z0 + z + 0.5).project(viewCam); if (hv.z > 1) continue;
+      const X = (hv.x + 1) / 2 * innerWidth, Y = (1 - hv.y) / 2 * innerHeight, d = Math.hypot(X - wx, Y - wy); if (d < bd) { bd = d; best = [X, Y]; }
+    }
+    if (best) { hud.hand.style.left = `${best[0].toFixed(0)}px`; hud.hand.style.top = `${best[1].toFixed(0)}px`; hud.hand.style.visibility = ''; }
+  }
   function setMode(m) {
     if (m === st.mode) { refreshHud(); return; }
     const prev = st.mode; st.mode = m; closeSheets();
     if (st.hl) clearHl(); st.pick = false;
     if (prev === 'keshet') showStand();
     if (m === 'walk') { W.showGhosts([]); W.setScaffold(false); st.kohen.h = 0; st.kohen.scaf = false; st.kohen.y = groundY(st.kohen.x, st.kohen.z); st.cam.dist = 17; }
-    if (m === 'build') { st.cam.dist = Math.max(14, Math.min(st.cam.dist, 20)); st.cam.over = false; if ((S.tut | 0) < 3 && !hud.hand) { hud.hand = el('div', 'm-hand', '👆'); hud.hand.style.left = '50%'; hud.hand.style.top = '55%'; root.appendChild(hud.hand); toast('נגיעה = בלוק', '👆'); } }
+    if (m === 'build') { st.cam.dist = Math.max(14, Math.min(st.cam.dist, 20)); st.cam.over = false; if ((S.tut | 0) < 3 && !hud.hand) { firstStand(); hud.hand = el('div', 'm-hand', '👆'); hud.hand.style.visibility = 'hidden'; root.appendChild(hud.hand); toast('נגיעה = בלוק', '👆'); } }
     if (m === 'dagam') { st.cam.dist = 3.6; st.cam.pitch = 0.75; st.cam.over = false; }
     if (m === 'keshet') { st.cam.dist = 16; st.cam.pitch = 0.32; st.cam.over = false; st.cam.yaw = -Math.PI / 2; }
     if (m !== 'build' && hud.hand) { hud.hand.remove(); hud.hand = null; }
@@ -633,17 +651,17 @@ export function mountMachane(host) {
     // a side panel (build 149 review): the model stays in view; each rule a row; a touch on a rule lights ITS stones on the model
     const sh = el('div', 'm-sheet m-side'); const head = el('h2', '', `🏛 ${esc(D.he)}<span class="m-sp"></span>`); head.appendChild(btn('', '✕', 'סגור', () => { sh.remove(); clearHl(); })); sh.appendChild(head);
     const body = el('div', 'm-body m-rulesb');
-    const C = { green: '#3FAE4A', red: '#E03A2A', grey: '#9A9A9A' }, W2 = { green: 'תואם', red: 'סותר', grey: 'לא מוכרע במקור' };
+    const C = { green: '#3FAE4A', red: '#E03A2A', grey: '#9A9A9A' }, W2 = { green: 'תואם', red: 'סותר', grey: 'לא מוכרע במקור' }, EMPTY = !model.count();
     body.appendChild(el('div', 'm-starsb', `${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}`));
     const rows = [], prev = st.lastCheck && st.lastCheck.slot === modelSlot ? st.lastCheck.v : {};
     let fixed = 0;
     for (const x of r.rules) {
       const was = prev[x.id], nowFixed = was === 'red' && x.v === 'green'; if (nowFixed) fixed++;
-      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${C[x.v]}"></i><span><b>${W2[x.v]}${nowFixed ? ' <u class="m-fixed">✓ תוקן!</u>' : ''}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
+      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${EMPTY ? C.grey : C[x.v]}"></i><span><b>${EMPTY && x.v === 'red' ? 'עוד לא נבנה' : W2[x.v]}${nowFixed ? ' <u class="m-fixed">✓ תוקן!</u>' : ''}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
       row.addEventListener('pointerdown', (e) => e.stopPropagation());
       row.addEventListener('click', (e) => { e.stopPropagation(); rows.forEach((q) => q.classList.remove('m-sel')); row.classList.add('m-sel'); showHl(x); sfx('tap'); });
       // a red rule: straight back to the model with its stones still blinking (review round 2)
-      if (x.v === 'red') { const back = btn('m-back', '✏ לתקן', 'חזרה לבנייה', () => { sh.remove(); showHl(x); st.hl.keep = performance.now() + 4000; }); row.appendChild(back); }
+      if (x.v === 'red' && !EMPTY) { const back = btn('m-back', '✏ לתקן', 'חזרה לבנייה', () => { sh.remove(); showHl(x); st.hl.keep = performance.now() + 4000; }); row.appendChild(back); }
       body.appendChild(row); rows.push(row);
     }
     st.lastCheck = { slot: modelSlot, v: Object.fromEntries(r.rules.map((x) => [x.id, x.v])) };
@@ -652,7 +670,7 @@ export function mountMachane(host) {
     if (r.stars === 3) body.appendChild(btn('y m-wide2', '📐 לבנות במגרש שלי', 'שרטוט הדגם במגרש', () => { sh.remove(); clearHl(); modelToPlot(); }));
     body.appendChild(el('small', '', 'נגיעה בכלל מאירה את האבנים שלו על הדגם. הכוכבים לפי הירוקים מתוך הירוקים והאדומים; האפורים לא נספרים.'));
     sh.appendChild(body); root.appendChild(sh);
-    const firstRed = r.rules.findIndex((x) => x.v === 'red');
+    const firstRed = EMPTY ? -1 : r.rules.findIndex((x) => x.v === 'red');
     if (firstRed >= 0) { rows[firstRed].classList.add('m-sel'); showHl(r.rules[firstRed]); }
     const pts = M.payModel(S, id, r.stars);
     if (pts) { persist(); try { BASE.addPoints(pts, 'machane:dagam'); } catch (e) { /* */ } sfx('fanfare', { level: 2 }); await party(root, { title: `${'★'.repeat(r.stars)} ${D.he}`, sub: r.stars === 3 ? 'הדגם שלך תואם למקור בכל הכללים!' : 'הדגם שלך השתפר', pts, ms: 2000 }); }

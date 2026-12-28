@@ -5,6 +5,7 @@
  * readiness (pick and balance the stones of the first course in a cart; two men pull it). The approvals board is out.
  * Shared here: the switch, the plan's geometry, the player's own figure for the victory motions, small sequences for the crew.
  * ?s0new=0 (or ?slice1=0): stage 0 as build 174 had it (the four documents). ── /s0v2 ── */
+import { giborA } from '../dmuyot/gibor.js';
 export { s0v2On } from './on.js';
 export const DOCS_V2 = Object.freeze(['seker', 'gram', 'kamut']);
 export const TITLES_V2 = Object.freeze({ seker: 'מדידת ההר', gram: 'תוכנית הבית', kamut: 'מוכנים לבנייה' });
@@ -30,7 +31,11 @@ export const allSegs = () => Object.values(PARTS).flat();
 export const SW_CORNER = { x: MOUNT.x0, z: MOUNT.z1 };   // (= BOOK.s00.points.sw.c2)
 
 /** the player's own figure in an act (the hero is hidden while his hands work): idle beside the work, and a real victory motion */
-export function twin(CW, id = 'naar-kehuna') { return CW.man('me', id, 'idle'); }
+export function twin(CW, id = giborA()) {   // (the very child of the home screen, in work clothes: a boy in the priestly sash stood here)
+  const F = CW.man('me', id, 'idle');
+  if (F) F.ready.then(() => { try { globalThis.__BASE141 && globalThis.__BASE141.dressFig(F); } catch (e) { /* */ } }).catch(() => {});
+  return F;
+}
 /** run a sequence on one of the crew: [[act, secs], …], the last one held */
 export function seq(CW, key, steps) { const F = CW.men[key]; if (!F) return; F.__seq = steps.slice(); F.__seqT = 0; F.__seqI = -1; }
 export function tick(CW, dt) {

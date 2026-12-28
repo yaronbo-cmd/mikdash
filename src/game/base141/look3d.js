@@ -186,6 +186,8 @@ export function dressWorld(look) {
   const key = F.id + JSON.stringify([look.look && look.look.id, look.outfit, look.tool, look.fin, look.vars]); if (gModel === F.model && gKey === key) return true;
   if (gUndress) gUndress(); gModel = F.model; gKey = key; gUndress = /^(yeled|yalda)/.test(F.id) ? dressDmut(F, look, lvOpts(look, 'belt')) : null; return true;
 }
+/** the same child standing in an act */
+export function dressFig(F, look) { return F && F.model && look && /^(yeled|yalda)/.test(F.id || '') ? dressDmut(F, look, lvOpts(look, 'belt')) : null; }
 /** the world's kohen (hero35) in the chosen look: his face and hair, the work outfit; the priestly cap and sash off while building (§7) */
 let heroUndress = null;
 export function applyToHero(api, look) {

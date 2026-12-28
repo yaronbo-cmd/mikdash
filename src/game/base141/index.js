@@ -6,7 +6,7 @@
 import { createBaseModel } from './model.js';
 import { createUI } from './ui.js';
 import { attachBase } from './api.js';
-import { applyToHero, dressWorld } from './look3d.js';
+import { applyToHero, dressWorld, dressFig } from './look3d.js';
 import * as C from './catalog.js';
 import { NEED, ON_REGIONS } from '../h139/site.js';
 import { BOOK } from '../world/grid.js';
@@ -81,6 +81,7 @@ export function createBase141(o = {}) {
     },
     spend: (op, n) => { const r = B.spend(op, n | 0, 'dinar'); if (r && r.ok && !r.again) { persist(); U.barsUpdate('d'); } return r; },
     purse: () => B.purse(),
+    dressFig: (F) => { try { dressFig(F, B.lookNow()); } catch (e) { /* */ } },
     dress: (api) => { try { if (api) applyToHero(api, B.lookNow()); } catch (e) { /* */ } },
     // ── /m149 ──
   });

@@ -246,6 +246,7 @@ export function createUI({ root, ctx }) {
     if (ctx.sfx && a !== 'mute') { const ti = b.classList.contains('gm-db') && ctx.sfx.has && ctx.sfx.has('tab') ? [...b.parentNode.children].indexOf(b) : -1; if (ti >= 0) ctx.sfx.play('tab', { i: ti }); else ctx.sfx.play('ui'); }   // ── hud18 ── (MUSIC18's `tab` { i: 0…4 } when it exists) ── /hud18 ──
     switch (a) {
       case 'sheet': toggleSheet(d.k, d.arg); break;
+      case 'home141': closeSheet(); try { globalThis.__BASE141 && globalThis.__BASE141.openHome(); } catch (e) { /* */ } break;
       case 'close': closeSheet(); break;
       case 'goal': act.goal(); break;
       case 'kingsOffer': if (act.kingsOffer) act.kingsOffer(d.p, d.o); break;
@@ -1103,7 +1104,7 @@ export function createUI({ root, ctx }) {
     const s = ctx.settings();
     const tg = (k, label, note, on) => `<div class="gm-toggle"><span>${label}${note ? `<small>${note}</small>` : ''}</span><button class="gm-sw" role="switch" aria-checked="${on ? 'true' : 'false'}" data-a="${k === 'demo' ? 'demo' : 'set'}" data-k="${k}" aria-label="${esc(label)}"></button></div>`;
     // ── land17 ── the two choices (cam, popups); ── hud18 ── the dock's five tabs are in the landscape top bar now, not in the menu
-    let h = '';
+    let h = globalThis.__BASE141 ? `<div class="gm-btn-row" style="margin:4px 0 8px"><button class="gm-btn gm-btn-gold" data-a="home141">הביתה</button><button class="gm-btn" data-a="close">להמשיך</button></div>` : '';
     const sg = (k, label, opts, cur) => `<div class="gm-toggle gm-choice"><span>${label}</span><div class="gm-seg" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" data-a="setv" data-k="${k}" data-v="${v}" aria-pressed="${cur === v ? 'true' : 'false'}">${t}</button>`).join('')}</div></div>`;
     // ── /hud18 ── ── /land17 ──
     h += tg('rhythm', T.rhythm, T.rhythmNote, s.rhythm !== false);

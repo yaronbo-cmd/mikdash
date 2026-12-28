@@ -8,6 +8,7 @@
  * curtain, behind the House, and the three of the priests: Avtinas, the Spark, the Hearth. The front is as it stands in the game and only lit.
  * המחשה: the leap of the light, its lines, the places to the amah, the House that lights itself, the wave over the city (compare Sukkah 5:3).
  * No roll, no flicker, no flash over the whole picture: every light comes up softly and stays. Its score: orot-kol.js. */
+import { curl } from '../dmuyot/yad.js';
 import * as THREE from 'three';
 import { ambientDmut } from '../dmuyot/index.js';
 import { GOVA } from '../dmuyot/gova.js';
@@ -30,6 +31,23 @@ function ribbon(lines, frag) {
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...GLOW, uniforms: { h: { value: 0 }, t: { value: 0 }, o: { value: 1 }, w: { value: 2.4 }, px: { value: 0.004 } },
     vertexShader: 'attribute vec3 tn, a; uniform float w, px; varying vec3 v; void main(){ v = a; vec4 q = viewMatrix * vec4(position, 1.); vec3 d = (viewMatrix * vec4(tn, 0.)).xyz; vec2 n = normalize(vec2(-d.y, d.x) + 1e-5); q.xy += n * a.y * max(min(w, -q.z * .035), -q.z * px); gl_Position = projectionMatrix * q; }', fragmentShader: frag }));
   m.frustumCulled = false; m.renderOrder = 27; return m;
+}
+
+/* ── the hand on the torch (ירון 28.12: "הכהן לא מחזיק את הלפיד") ── the torch hangs on the bone of his right hand, through the closed fist, and the wrist is
+ * turned so that the thumb is up and the palm is on the wood. The palm's own frame is read from his finger bones, as in dmuyot/shma.js. */
+const LOW = 0.72, LEN = 2.3, FIST = 0.74;   // (amot of wood under the fist; the whole torch; how far the fingers close round it)
+function holdUp(man, tor) {
+  const V = () => new THREE.Vector3(), M = new THREE.Matrix4(), X = V(), Y = V(), Z = V(), q0 = new THREE.Quaternion(), qR = new THREE.Quaternion(), qT = new THREE.Quaternion(), pole = V(); let on = false;
+  const frame = () => { X.crossVectors(Y, Z).normalize(); Z.crossVectors(X, Y).normalize(); return M.makeBasis(X, Y, Z); };
+  const mount = () => {
+    const F = man.F, hb = F && F.loaded && F.bone('handR'); if (!hb || !F.bone('mixamorigRightHandIndex1')) return; on = true; man.g.updateWorldMatrix(true, true);
+    const at = (n, v) => hb.worldToLocal(F.bone('mixamorigRightHand' + n).getWorldPosition(v)); at('Index1', X).sub(at('Pinky1', Z)); at('Middle1', Y).normalize(); Z.crossVectors(X, Y).normalize(); q0.setFromRotationMatrix(frame());
+    if (!tor) return; const s = 1 / hb.getWorldScale(V()).y; tor.scale.setScalar(s); tor.quaternion.copy(q0).multiply(new THREE.Quaternion().setFromAxisAngle(V().set(0, 0, 1), -Math.PI / 2)); tor.position.set(-LOW, 0.18, 0.025).multiplyScalar(s).applyQuaternion(q0); hb.add(tor); };
+  const o = { R: man.R, L: null, qR, pole, lean: false };
+  return {
+    reach: () => { if (!on) mount(); man.g.localToWorld(man.R.set(-0.66, 2.5, 0.72)); if (on) { Y.set(-0.3, 0.12, 0.95).normalize(); Z.set(1, 0, 0.3).normalize(); qT.setFromRotationMatrix(frame()).multiply(q0.clone().invert()); man.g.getWorldQuaternion(qR).multiply(qT); pole.set(-0.5, -1, -0.1).applyQuaternion(man.g.quaternion); curl(man.F, 'R', FIST); o.qR = qR; } else o.qR = null; return o; },
+    top: (v) => { if (on && tor) { tor.updateWorldMatrix(true, false); return tor.localToWorld(v.set(0, LEN, 0)); } return man.g.localToWorld(v.set(-0.66, 4.1, 0.9)); },
+  };
 }
 
 export const maavarOrot = (X) => maavar({
@@ -98,9 +116,9 @@ export const maavarOrot = (X) => maavar({
     { const p = [], r = [], C = city && city.geometry.attributes.position; for (let i = 0; i < NM; i++) { if (C && i % 9) { const j = Math.floor(rnd() * C.count); p.push(C.getX(j), C.getY(j) + 6, C.getZ(j)); } else { const a = rnd() * 6.2832, d = 60 + rnd() * 220; p.push(Math.cos(a) * d - 30, 4, Math.sin(a) * d * 1.3); } r.push(rnd(), rnd(), rnd()); } mote.geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); mote.geometry.setAttribute('r', new THREE.Float32BufferAttribute(r, 3)); mote.frustumCulled = false; mote.renderOrder = 30; mote.visible = false; G.add(mote); }
 
     // ── the people of the first moments
-    const ppl = new THREE.Group(); G.add(ppl); const man = (id) => { const g = new THREE.Group(); ppl.add(g); try { ambientDmut(g, id, GOVA.adam); } catch (e) { /* */ } return { g, R: new THREE.Vector3() }; };
-    const boy = man('levi-tzair'), ish = man('menahel-avoda'), guard = man('levi-shoer'), flame = new THREE.Vector3(); let tor = null; try { tor = kliMesh('64-avuka-v3', { len: 2.3 }); ppl.add(tor); } catch (e) { /* */ }
-    boy.g.userData.dmutReach = () => ({ R: boy.g.localToWorld(boy.R.set(-0.42, 3.05, 0.85)), L: null, lean: false }); guard.p = 0; guard.g.userData.dmutReach = () => (guard.p > 0 ? { R: guard.g.localToWorld(guard.R.set(-0.6, mix(1.7, 3.35, guard.p), 0.75)), L: null, lean: false } : null);
+    const ppl = new THREE.Group(); G.add(ppl); const man = (id) => { const g = new THREE.Group(); ppl.add(g); let F = null; try { F = ambientDmut(g, id, GOVA.adam); } catch (e) { /* */ } return { g, F: F && F.bone ? F : g.userData.dmut, R: new THREE.Vector3() }; };
+    const boy = man('levi-tzair'), ish = man('menahel-avoda'), guard = man('levi-shoer'), flame = new THREE.Vector3(); let tor = null; try { tor = kliMesh('64-avuka-v3', { len: 2.3, w: 0.14 }); ppl.add(tor); } catch (e) { /* */ }
+    const grip = holdUp(boy, tor); boy.g.userData.dmutReach = grip.reach; guard.p = 0; guard.g.userData.dmutReach = () => (guard.p > 0 ? { R: guard.g.localToWorld(guard.R.set(-0.6, mix(1.7, 3.35, guard.p), 0.75)), L: null, lean: false } : null);
     const fire = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 2.4).translate(0, 0.67, 0), new THREE.ShaderMaterial({ ...GLOW, uniforms: { t: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v = uv; vec4 q = modelViewMatrix * vec4(0., 0., 0., 1.); q.xy += position.xy; gl_Position = projectionMatrix * q; }',
       fragmentShader: 'uniform float t; varying vec2 v; float h(vec2 q){ return fract(sin(dot(q, vec2(12.99, 78.23))) * 43758.5); } float n(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); } void main(){ vec2 p = vec2((v.x - .5) * 2.6, v.y * 3.6 - .8); float y = clamp(p.y / 2.3, 0., 1.), w = n(vec2(p.x * 2.2, p.y * 1.7 - t * 4.2)) - .5, x = p.x + w * .75 * y, b = .36 * (1. - y) * smoothstep(-.35, .25, p.y) * (.8 + .5 * n(vec2(x * 3., p.y * 2.4 - t * 6.))) + .001, f = (1. - smoothstep(b * .2, b, abs(x))) * smoothstep(-.33, -.1, p.y) * (1. - smoothstep(.7, 1., y)); gl_FragColor = vec4(mix(vec3(1., .3, .05), vec3(1., .8, .36), f * (1. - y * .7)) * f * 1.35 + vec3(1., .5, .16) * max(exp(-length(p - vec2(0., .5)) * 2.6) - .02, 0.) * .4 * smoothstep(1.3, .9, abs(p.x)) * smoothstep(-.8, -.2, p.y), 1.); }' })); fire.renderOrder = 28; ppl.add(fire);
     const POOL = halo(new THREE.Vector3(), 14, '#FF9C42'), pm = G.children[G.children.length - 1];
@@ -124,7 +142,7 @@ export const maavarOrot = (X) => maavar({
         // the three of them: the boy with the torch before, the man of the Mount after him; the guard stands and greets
         ppl.visible = t < 9; pm.visible = ppl.visible; if (ppl.visible) { const go = Math.min(t * 3.1, 11.4), wz = 299.5 + go, set = (g, x, z, a) => { g.position.set(x, 0, z); g.rotation.y = a; }, e = ss(9.5, 11.4, t * 3.1);
           set(boy.g, 36.2 - 1.6 * go / 11.4, wz, mix(-0.13, -0.75, e)); set(ish.g, 37.2 - 1.2 * go / 11.4, wz - 4.6, mix(-0.1, -0.4, e)); set(guard.g, 30.6, 314.2, Math.atan2(4, -3.4)); guard.p = ss(T.POST[0] - 1.1, T.POST[0] - 0.4, t);
-          flame.copy(boy.g.localToWorld(boy.R.set(-0.42, 3.05, 0.85))); if (tor) { tor.position.copy(flame); tor.position.y -= 1.1; } fire.position.copy(flame); fire.position.y += 1.1; fire.material.uniforms.t.value = t; pm.position.copy(fire.position); POOL.value = 0.38; }
+          grip.top(flame); fire.position.copy(flame); fire.material.uniforms.t.value = t; pm.position.copy(fire.position); POOL.value = 0.38; }
         // the light that is a light: in the torch, and from the first beat on in the altar's fire
         const lvl = 0.35 + 0.65 * into + 2.6 * ss(T.HIT - 0.1, T.HIT + 0.35, t) - 1.1 * ss(T.HIT + 1, T.OUT + 2, t); try { life.setFireLevel(Math.min(3, 0.5 + 0.8 * lvl)); } catch (e) { /* */ }
         if (torchL) { torchL.visible = true; const f = 0.92 + 0.08 * Math.sin(t * 9.1) * Math.sin(t * 5.3); if (t < 6.2) { torchL.position.copy(fire.position); torchL.position.y += 1.6; torchL.position.z += 1.5; torchL.intensity = 62 * f * ss(6.2, 5.2, t); } else { torchL.position.set(-34, 37, -3.5); torchL.intensity = 1000 * lvl * f * ss(6.2, 7.2, t); } }

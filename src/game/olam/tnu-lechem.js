@@ -21,6 +21,9 @@ export function panim3(A, D, S, PN, HF, kohenMesh) {
   if (sn) { P.was = sn.state ? sn.state.bread : 'full'; sn.setBread('empty'); sn.setBezichin(false); }
   P.south = kohenMesh(A); P.north = kohenMesh(A); P.south.rotation.y = Math.PI; P.north.rotation.y = 0;
   for (const k of [P.south, P.north]) k.position.set(sx, HF, sz + (k === P.south ? 2.1 : -2.1));
+  /* (bodkim 18: the old bread vanished and left the kohen with empty hands: two who take it carry it out toward the Ulam) */
+  P.take = [0, 1].map((i) => { const k = kohenMesh(A), T = new THREE.Vector3(); k.position.set(sx + (i ? 1.5 : -1.5), HF, sz + 4.2); k.rotation.y = Math.PI; hold(k, () => T.y && T); return { k, T, t: 0 }; });
+  P.plate = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.05, 1.04), new THREE.MeshStandardMaterial({ color: '#FFC93A', emissive: '#C98A10', emissiveIntensity: 0.5, metalness: 0.55, roughness: 0.3 })); P.plate.position.set(sx, HF + 1.53, sz); A.G.add(P.plate);
   hold(P.south, () => P.T.S.y && P.T.S); hold(P.north, () => P.T.N.y && P.T.N);
   P.frame = (dt) => {
     const items = D.items || [], it = D.item && D.item(), seen = { row: 0, bazich: 0 }, lean = (D.lean || 0) * 0.22, at = [null, null], cup = [null, null];
@@ -30,6 +33,8 @@ export function panim3(A, D, S, PN, HF, kohenMesh) {
       O.position.z = sz + p * W; N.position.z = sz - (1 - q) * W; O.visible = p < 1; N.visible = q > 0 || Array.isArray(v);
       O.rotation.x = Array.isArray(v) && k === 's' ? lean : 0; N.rotation.x = Array.isArray(v) && k === 's' ? -lean : 0;
     }
+    P.plate.material.emissiveIntensity = 0.5 + (D.gap && D.gap() > 0.05 ? 0.7 + 0.4 * Math.sin(A.t * 9) : 0);
+    for (const i of [0, 1]) { const K = P.take[i], v = at[i], out = v === 1 || (!it && v != null); K.t = out ? K.t + dt : 0; if (!out) { K.T.y = 0; continue; } const O = P.old[i].s, c = P.old[i].c, u = Math.min(1, K.t / 2.6), z = sz + W + 3.4 * u, x = sx + (i ? 0.9 : -0.9) * u; O.visible = true; O.position.set(x, HF, z); O.rotation.x = 0; if (c.visible === false && cup[i] === 1) c.visible = true; if (cup[i] === 1 || cup[i] == null) c.position.set(x, HF, z); K.T.set(x + (i ? 0.58 : -0.58), HF + 2.2, z + 0.45); K.k.position.x += (K.T.x - K.k.position.x) * Math.min(1, dt * 5); K.k.position.z += (K.T.z + 0.75 - K.k.position.z) * Math.min(1, dt * 5); }
     if (!it) { P.T.S.y = P.T.N.y = 0; return; }
     const cx = it.k === 'block' ? sx : sx + (((it.k === 'row' ? items.slice(0, D.ii).filter((q) => q.k === 'row').length : items.slice(0, D.ii).filter((q) => q.k === 'bazich').length) % 2) ? 0.58 : -0.58), hy = HF + (it.k === 'bazich' ? 3.2 : 2.2), r = it.k === 'bazich' ? 0.12 : 0.5;
     P.T.S.set(cx, hy, sz + D.p * W + r); P.T.N.set(cx, hy, sz - (1 - D.q) * W - r);

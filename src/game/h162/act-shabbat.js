@@ -149,7 +149,7 @@ export const MUSAFS_ACT = stationAct({
     return null;
   },
   frame(dt, A, D, S, X) {
-    if (S.men9) S.men9(dt, D, X);
+    if (S.men9) { S.men9(dt, D, X); globalThis.__FREE10 = { t: performance.now(), box: [-64, 8, -26, 52] }; }   // (the ramp's foot is the two carriers' alone)
     if (D.phase !== 'lanes') return;
     D.time(dt);
     const ph = Math.floor(D.t / 3.2); if (ph !== S.ph) { S.ph = ph; if (ph > 0) phrase(X, ph, D.voices); }   /* r1: the phrase closes with the song's own motif, not a chime */
@@ -163,6 +163,7 @@ export const MUSAFS_ACT = stationAct({
     peak(e, A) { A.snd('pop'); },
     voice(e, A, D, S, X) { chant(X, 4, D.voices); A.pop((e.i === 1) !== GOVA1 ? A.W * 0.75 : A.W * 0.25, 164, 'קול נוסף מצטרף למקהלה'); try { X.sparks(MS.duchan.x, FL + 3, MS.duchan.z, 10); } catch (er) { /* */ } },
     late(e, A) { A.pop((e.i === 1) !== GOVA1 ? A.W * 0.75 : A.W * 0.25, 164, 'השיר ממשיך', '#FFE9C0'); },
+    early(e, A) { A.snd('ui'); A.pop((e.i === 1) !== GOVA1 ? A.W * 0.75 : A.W * 0.25, 164, 'עוד רגע: כשהכלי למעלה', '#FFE9C0'); },
     helper(e, A) { A.pop(A.W * (GOVA1 ? 0.25 : 0.75), 164, 'עוזר ההר מעלה את האברים'); },
     order(e, A) { A.snd('ui'); },
     bazichim(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'שני הבזיכים שהוצאתם מן השולחן: למערכה'); },
@@ -192,6 +193,10 @@ const TILE_AT = { tamid: 2, musaf: 0, bazichin: 3, erev: 1 };   // (shuffled on 
 function tiles(A) { const w = 170, h = 64, x0 = A.W / 2 - (w * 4 + 30) / 2; return ORDER_DAY.map((k) => ({ k, he: TILE_HE[k], r: { x: x0 + TILE_AT[k] * (w + 10), y: A.H / 2 + 60, w, h } })); }
 
 /* ───────── ה חלוקת הלחם לפי הלוח ───────── */
+/** the House's keys on their ring (the letter-picture was a dark smudge in a dark circle) */
+function keysPic(g, x, y, a) {
+  g.save(); g.translate(x - 16, y - 24); g.rotate(-0.75 + a); g.lineCap = 'round'; g.strokeStyle = '#F6D47A'; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 11, 0, 7); g.moveTo(0, 11); g.lineTo(0, 54); g.moveTo(0, 52); g.lineTo(14, 52); g.moveTo(0, 39); g.lineTo(11, 39); g.stroke(); g.restore();   /* one large key reads at once */
+}
 const SIT = { regular: 'שבת רגילה: הנכנס נוטל שש והיוצא נוטל שש', regel: 'שבת של רגל: כל המשמרות שוות בלחם הפנים', gap: 'יום אחד מפסיק: זמנו קבוע — עשר, המתעכב — שתיים' };
 const SIT_SHORT = { regular: 'שבת רגילה', regel: 'שבת בתוך הרגל', gap: 'יום טוב · יום אחד · שבת' };
 const BELTS = ['#3A7BD5', '#D02A2A', '#2E8A4A', '#8A2A8A'];
@@ -206,7 +211,7 @@ export const CHALUKA_ACT = stationAct({
   claim(f, A, D, S) {
     if (D.phase === 'keys') { if (hitBtn(f, S.key)) { D.keys(); A.snd('fanfare'); } return null; }
     const T = { x: A.W / 2 - 110, y: A.H / 2 - 20, w: 220, h: 110 }; if (A.c7) { const q = A.c7.table(); T.x = q.x - 90; T.y = q.y - 80; T.w = 180; T.h = 150; }
-    if (S.pos && D.hand) { if (Math.hypot(f.x - S.pos.x, f.y - S.pos.y) < 70) { S.last = { x: f.x, y: f.y, t: A.t }; return 'carry'; } return 'steady'; }
+    if (S.pos && D.hand) { if (Math.hypot(f.x - S.pos.x, f.y - S.pos.y) < 70 || inRect(f, T)) { S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t }; return 'carry'; } return 'steady'; }
     if (inRect(f, T) && !D.hand) { const n = D.pick(); if (n) { A.snd('pop'); S.pos = { x: f.x, y: f.y }; S.last = { x: f.x, y: f.y, t: A.t }; S.dir = null; return 'carry'; } }
     return D.hand ? 'steady' : null;
   },
@@ -219,7 +224,8 @@ export const CHALUKA_ACT = stationAct({
   frame(dt, A, D, S) { if (A.c7) A.c7.frame(dt); if (D.phase === 'carry' && D.hand && A.has('carry')) { const r = D.walk(S.v, S.turn, !!A.has('steady'), dt); if (r === 'slip') { S.pos = null; } S.turn = Math.max(0, S.turn - dt * 3); S.v *= 0.85; } },
   up(f, A, D, S) {
     if (f.role !== 'carry' || !D.hand) return;
-    for (let i = 0; i < D.groups.length; i++) { const p = grpPos(A, D, i); if (Math.hypot(f.x - p.x, f.y - p.y) < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (r === 'noHands') { S.back = { x: f.x, y: f.y, t: A.t }; S.pos = A.c7 ? A.c7.table() : { x: A.W / 2, y: A.H / 2 - 44 }; } if (!D.hand) S.pos = null; return; } }
+    const near9 = D.groups.map((g, i) => { const p = grpPos(A, D, i); return { i, p, d: Math.min(Math.hypot(f.x - p.x, f.y - p.y), Math.hypot(f.x - p.x, f.y - p.y - 104)) }; }).sort((a, b) => a.d - b.d);   /* (bodkim 18: two groups stand on one side, and the first in the list took the bread meant for the other) */
+    for (const { i, p } of near9.slice(0, 1)) { if (near9[0].d < p.r + 30) { const r = D.put(i); A.snd(r === 'ok' ? 'starPop' : 'ui'); if (r === 'noHands') { S.back = { x: f.x, y: f.y, t: A.t }; S.pos = A.c7 ? A.c7.table() : { x: A.W / 2, y: A.H / 2 - 44 }; } if (!D.hand) S.pos = null; else if (r === 'ok' && A.c7) { const q = A.c7.table(); S.pos = { x: q.x, y: q.y + 34 }; }   /* (the loaf left over waits at the table, in sight) */ return; } }
   },
   on: {
     slip(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, A.H - 84, 'החלה העליונה החליקה: לאט יותר, והאגודל השני מלמעלה', '#FFC0A0'); },
@@ -234,7 +240,7 @@ export const CHALUKA_ACT = stationAct({
     if (A.c7) {   // ── tzevet-9 ── (the table, the loaves and the people are the world's own: only the mishmar's colour and what is still owed)
       D.groups.forEach((g, i) => { const p = grpPos(A, D, i), full = g.got >= g.want; A.disc(p.x, p.y + 104, 15, BELTS[(g.side === 'north' ? 0 : 2) + (i % 2)], full ? '#9BE08A' : '#FFF3D0', 3); A.text(full ? '✓' : String(g.got), p.x, p.y + 104, { px: 15, stroke: false }); if (D.hand && !full) A.disc(p.x, p.y, p.r - 8 + 3 * Math.sin(A.t * 4 + i), 'rgba(255,240,190,.08)', 'rgba(255,220,120,.75)', 3); });
       if (D.phase === 'carry' && !D.hand && D.table) { const q = A.c7.table(); A.disc(q.x, q.y, 52 + 4 * Math.sin(A.t * 4), 'rgba(255,240,190,.06)', 'rgba(255,220,120,.8)', 3); }
-      if (D.phase === 'keys') S.key = bigBtn(A, A.right().x, A.right().y, '🗝', 'למשמר הנכנס');
+      if (D.phase === 'keys') { S.key = bigBtn(A, A.right().x, A.right().y, '', 'למשמר הנכנס'); keysPic(A.g, A.right().x, A.right().y, 0.1 * Math.sin(A.t * 5)); if (!A.F.size) guide(A, { x: A.right().x - 30, y: A.right().y + 50 }, { x: A.right().x, y: A.right().y + 12 }); }
       if (lost(A, D) && D.phase === 'carry' && D.table) { const i9 = D.groups.findIndex((g) => g.got < g.want); if (i9 >= 0) guide(A, D.hand && S.pos ? S.pos : A.c7.table(), grpPos(A, D, i9)); }
       return;
     }

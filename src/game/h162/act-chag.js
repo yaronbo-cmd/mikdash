@@ -33,8 +33,8 @@ const KI = S6.kitot, SF = S6.sefalim, PC = S6.pach;
 /** ── tzevet-9 ── a bowl of the blood, true size: our own mizrak, silver or gold, full or empty */
 function bowl3(A) {
   const g = new THREE.Group(), red = new THREE.Mesh(new THREE.CircleGeometry(0.36, 16).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#7A0C10', roughness: 0.25 })), M = []; red.position.y = 0.36; g.add(red); g.visible = false; A.G.add(g);
-  loadKli('42-mizrak-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), s = 0.95 / Math.max(0.01, b.max.x - b.min.x); o.scale.setScalar(s); o.position.y = -b.min.y * s; red.position.y = (b.max.y - b.min.y) * s * 0.86; o.traverse((q) => { if (q.isMesh) { q.material = q.material.clone(); M.push(q.material); } }); g.add(o); }).catch(() => {});
-  return { g, set(p, silver, full) { g.visible = !!p; if (!p) return; g.position.copy(p); g.position.y -= 0.18; red.visible = full; for (const m of M) m.color.set(silver ? '#E6ECF6' : '#FFD070'); } };
+  loadKli('42-mizrak-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), s = 0.82 / Math.max(0.01, b.max.x - b.min.x); o.scale.setScalar(s); o.position.y = -b.min.y * s; red.position.y = (b.max.y - b.min.y) * s * 0.86; o.traverse((q) => { if (q.isMesh) { q.material = q.material.clone(); M.push(q.material); } }); g.add(o); }).catch(() => {});
+  return { g, set(p, silver, full) { g.visible = !!p; if (!p) return; g.position.copy(p); g.position.y -= 0.18; red.visible = full; if (g.userData.s9 === silver && g.userData.n9 === M.length) return; g.userData.s9 = silver; g.userData.n9 = M.length; for (const m of M) { m.map = null; m.color.set(silver ? '#DDE4EE' : '#F0B820'); m.metalness = 0.45; m.roughness = 0.34; if (m.emissive) { m.emissive.set(silver ? '#7C8AA2' : '#8A5A00'); m.emissiveIntensity = 0.55; m.emissiveMap = null; } m.needsUpdate = true; } } /* (bodkim 18: both looked copper in the evening light, and the children sorted by guess) */ };
 }
 /** the living row: five kohanim on the court's floor under the places the picture had, and three bowls that go from hand to hand */
 function row3(A, D, S, y) {
@@ -42,14 +42,16 @@ function row3(A, D, S, y) {
     if (!A.landed) return true; S.r3 = { m: [], b: [bowl3(A), bowl3(A), bowl3(A)], t: [] };
     for (let i = 0; i < 5; i++) { const p = A.onPlane(A.W * (0.1 + i * 0.2), y + 110, { x: 0, y: FL, z: 0 }), k = S.row[i]; if (!p || !k) { S.r3 = null; return false; } k.position.set(p.x, FL, p.z); const R = new THREE.Vector3(), L = new THREE.Vector3(); S.r3.t[i] = null; k.userData.dmutReach = () => { const q = S.r3 && S.r3.t[i]; if (!q) return null; const v = k.position, dx = q.x - v.x, dz = q.z - v.z, l = Math.hypot(dx, dz) || 1; R.set(q.x - dz / l * 0.42, q.y, q.z + dx / l * 0.42); L.set(q.x + dz / l * 0.42, q.y, q.z - dx / l * 0.42); return { R, L }; }; S.r3.m.push(k); }
   }
-  const { m, b, t } = S.r3, f = A.has('pass'), pass = S.passT != null && A.t - S.passT < 0.5, cam = A.X.camera.position;
-  const hand = (i, j, k = 0.5) => { const a = m[i].position, c = m[j].position; return new THREE.Vector3(a.x + (c.x - a.x) * k * 0.55, FL + 2.05 + 0.05 * Math.sin(A.t * 2 + i), a.z + (c.z - a.z) * k * 0.55); }, front = (i) => { const a = m[i].position, dx = cam.x - a.x, dz = cam.z - a.z, l = Math.hypot(dx, dz) || 1; return new THREE.Vector3(a.x + dx / l * 0.75, FL + 1.95, a.z + dz / l * 0.75); };
+  const { m, b, t } = S.r3, f = A.has('pass'), pass = S.passT != null && A.t - S.passT < 1.1, back = S.retT != null && A.t - S.retT < 0.9, cam = A.X.camera.position;
+  const hand = (i, j, k = 0.5) => { const a = m[i].position, c = m[j].position; return new THREE.Vector3(a.x + (c.x - a.x) * k * 0.55, FL + 1.9 + 0.05 * Math.sin(A.t * 2 + i), a.z + (c.z - a.z) * k * 0.55); }, front = (i) => { const a = m[i].position, dx = cam.x - a.x, dz = cam.z - a.z, l = Math.hypot(dx, dz) || 1; return new THREE.Vector3(a.x + dx / l * 0.75, FL + 1.8, a.z + dz / l * 0.75); };
   t.fill(null); let face = [1, 2, 3, 4, 3];
   b[0].set(null); b[1].set(null); b[2].set(null);
   if (D.offered && !D.full) { const p = hand(4, 3, 0.55); t[4] = p; face[4] = 2; b[0].set(p, D.color() === 'silver', true); }
   if (D.full) { const u = f ? clamp((f.x0 - f.x) / (A.W * 0.2), 0, 1) : 0, p = front(2).lerp(hand(1, 2, 0.6), u); t[2] = p; if (u > 0.5) t[1] = p; face[2] = u > 0.1 ? 1 : 3; b[1].set(p, D.full === 'silver', true); }
   if (D.empty) { const p = hand(0, 1, 0.6); t[0] = p; b[2].set(p, true, false); }
-  if (pass) { const u = (A.t - S.passT) / 0.5, p = hand(1, 0, 0.2 + u); t[1] = p; face[1] = 0; if (!D.empty) b[2].set(p, D.color() !== 'silver', true); }
+  /* (bodkim 18: the full bowl goes through every man's hands to the altar's side, and the empty one comes back the same way) */
+  if (pass) { const u = (A.t - S.passT) / 1.1, w = u < 0.5 ? u * 2 : u * 2 - 1, p = u < 0.5 ? front(2).lerp(hand(1, 2, 0.6), w) : hand(1, 2, 0.6).lerp(hand(0, 1, 0.5), w); if (u < 0.5) t[2] = t[1] = p; else t[1] = t[0] = p; face[u < 0.5 ? 2 : 1] = u < 0.5 ? 1 : 0; b[2].set(p, S.passC === 'silver', true); }
+  else if (back) { const u = (A.t - S.retT) / 0.9, i = Math.min(3, Math.floor(u * 4)), p = hand(i, i + 1, 0.4).lerp(hand(i + 1, i, 0.4), u * 4 - i); t[i] = t[i + 1] = p; b[2].set(p, true, false); }
   if (GOVA1) for (let i = 0; i < 5; i++) if (!t[i]) t[i] = hand(i, face[i], 0.42).add(new THREE.Vector3(0, -0.45 + 0.08 * Math.sin(A.t * (1.1 + 0.13 * i) + i * 2), 0));   /* (whoever waits holds his hands ready toward the next man; hanging arms made the row look asleep) */
   m.forEach((k, i) => { const q = m[face[i]].position, yaw = Math.atan2(q.x - k.position.x, q.z - k.position.z); let e = yaw - k.rotation.y; e = Math.atan2(Math.sin(e), Math.cos(e)); k.rotation.y += e * 0.12; });
   return true;
@@ -77,8 +79,9 @@ export const KITOT_ACT = stationAct({
   },
   on: {
     fullFirst(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הכהן שלידך עומד עם בזיך מלא: מקבלים את המלא, ואז מחזירים את הריקן', '#FFC0A0'); },
-    mix(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, `שורה שכולה ${e.want === 'gold' ? 'זהב' : 'כסף'}: לא מערבים`, '#FFC0A0'); },
-    voices(e, A, D, S, X) { hallel(X, e.n); S.passT = A.t; },   /* r1: the Hallel's note belongs to the kohen's pass: each bazich passed sings one more */
+    mix(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 40, `שורה שכולה ${e.want === 'gold' ? 'זהב' : 'כסף'}: לא מערבים`, '#FFC0A0'); },
+    passed(e, A, D, S) { S.passT = A.t; S.passC = e.color; }, returned(e, A, D, S) { S.retT = A.t; A.buzz(8); },
+    voices(e, A, D, S, X) { hallel(X, e.n); },   /* r1: the Hallel's note belongs to the kohen's pass: each bazich passed sings one more */
     miss(e, A) { A.pop(A.W / 2, A.H - 84, 'כנגד היסוד: זריקה אחת', '#FFE9C0'); },
     kat(e, A) { A.pop(A.W / 2, A.H - 54, ['', 'כת שנייה: שתי שורות, כסף וזהב', 'כת שלישית: אתם הקרוב אצל המזבח'][e.ki] || ''); },
     gate(e, A) { A.pop(A.W / 2, A.H - 84, 'הכת יוצאת. נעלו את דלתות העזרה'); },
@@ -86,7 +89,7 @@ export const KITOT_ACT = stationAct({
     hallelFull(e, A, D, S, X) { A.snd('fanfare'); try { X.sparks(KI.yesod.x, FL + 2, KI.yesod.z, 30); } catch (er) { /* */ } },
   },
   snapAt: ['katDone'],
-  hint(D) { if (D.phase === 'gate') return D.gateShut ? 'הקישו: תקיעה, תרועה, תקיעה' : 'נעלו את השער'; if (D.phase === 'throw') return 'גררו למעלה אל היסוד ושחררו: זריקה אחת'; return D.full ? (D.kat.rows === 2 ? 'החליקו שמאלה: כסף — למעלה, זהב — למטה' : 'החליקו שמאלה, אל המזבח') : D.empty && !D.offered ? 'הקישו משמאל: החזירו את הריקן' : 'הקישו מימין: קבלו את המלא'; },
+  hint(D) { if (D.phase === 'gate') return D.gateShut ? 'הקישו: תקיעה, תרועה, תקיעה' : 'נעלו את השער'; if (D.phase === 'throw') return 'גררו למעלה אל היסוד ושחררו: זריקה אחת'; return D.full && D.empty ? 'הקישו משמאל: החזירו את הריקן. ואז העבירו את המלא' : D.full ? (D.kat.rows === 2 ? 'החליקו שמאלה: כסף — למעלה, זהב — למטה' : 'החליקו שמאלה, אל המזבח') : D.empty && !D.offered ? 'הקישו משמאל: החזירו את הריקן' : 'הקישו מימין: קבלו את המלא'; },
   law: 'מקבל את המלא ומחזיר את הריקן (פסחים ה, ו)', lawFor: 8,
   draw(A, D, S) {
     const y = A.H / 2 + 20;
@@ -94,7 +97,7 @@ export const KITOT_ACT = stationAct({
     if (D.phase === 'gate') { A.rr(A.W / 2 - 80, y - 90, 160, 180, 10, D.gateShut ? '#6A4A2A' : 'rgba(106,74,42,.4)', '#E9C46A', 4); S.g = bigBtn(A, A.right().x, A.right().y, D.gateShut ? '📯' : '🚪', D.gateShut ? 'תקעו' : 'נעלו'); return; }
     if (D.phase === 'throw') { A.rr(A.W / 2 - 160, 120, 320, 40, 8, 'rgba(150,140,120,.9)', '#E9C46A', 3); A.text('היסוד', A.W / 2, 140, { px: 15 }); const col = D.color(); bazich(A, A.W / 2, A.H - 130, 26, { silver: col === 'silver', blood: true }); const f = A.has('aim'); if (f) A.seg({ x: A.W / 2, y: A.H - 130 }, f, 'rgba(160,20,20,.6)', 4); return; }
     A.text(`${ALTAR} המזבח`, 60, y - 80, { px: 16 });
-    if (lost(A, D)) { if (D.full) guide(A, { x: A.W * 0.52, y: y + 20 }, { x: A.W * 0.32, y: y + 20 }); else if (D.offered) guide(A, { x: A.W * 0.8 - 30, y: y + 40 }, { x: A.W * 0.8, y: y - 6 }); else if (D.empty) guide(A, { x: A.W * 0.2 + 30, y: y + 40 }, { x: A.W * 0.2, y: y - 6 }); }
+    if (lost(A, D)) { if (D.full && D.empty) guide(A, { x: A.W * 0.2 + 30, y: y + 40 }, { x: A.W * 0.2, y: y - 6 }); else if (D.full) guide(A, { x: A.W * 0.52, y: y + 20 }, { x: A.W * 0.32, y: y + 20 }); else if (D.offered) guide(A, { x: A.W * 0.8 - 30, y: y + 40 }, { x: A.W * 0.8, y: y - 6 }); else if (D.empty) guide(A, { x: A.W * 0.2 + 30, y: y + 40 }, { x: A.W * 0.2, y: y - 6 }); }
     const sway = Math.sin(A.t * 3) * 6, fp = A.has('pass'), pass = S.passT != null && A.t - S.passT < 0.5;
     /* r1: the row is people: the right one holds the full bazich out to you, you (the middle) take and pass it, the left one reaches back
        for the empty; after a pass the next kohen leftward swings his arms on */

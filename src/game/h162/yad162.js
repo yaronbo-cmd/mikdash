@@ -56,7 +56,7 @@ export function musafRcMen(A, S) {
     }
     if (!near && c > 0.15) { near = true; try { X.shot(RCCAM2.eye, RCCAM2.aim, 3); } catch (e) { /* */ } }
     M.forEach((m, i) => {
-      if (goat && BS.some((b) => b.m === m)) return; const { k, H, q } = m, has = i < NB ? i < got : i - NB < got2, z = m.z0 - 27 * Math.max(0, c + (c > 0.02 && c < 0.98 ? 0.03 * m.lag : 0)), aside = has ? 0 : i >= NB ? -3.8 : goat ? (i % 2 ? -10 : -4.2) : i % 2 ? 4.2 : -4.2; k.visible = !(S.drag9 && i === S.next9); go(k, col(i) + aside, Math.min(65.6, z), has ? Math.PI : i % 2 ? -Math.PI / 2 : Math.PI / 2, dt, has ? 'idle' : i % 3 ? 'idle' : 'talk', 4.4 + m.lag * 2); k.position.y = rampY(k.position.z);
+      if (goat && BS.some((b) => b.m === m)) return; const { k, H, q } = m, has = i < NB ? i < got : i - NB < got2, z = m.z0 - 32.5 * Math.max(0, c + (c > 0.02 && c < 0.98 ? 0.03 * m.lag : 0)), aside = has ? 0 : i >= NB ? -3.8 : goat ? (i % 2 ? -10 : -4.2) : i % 2 ? 4.2 : -4.2; k.visible = !(S.drag9 && i === S.next9); go(k, col(i) + aside, Math.min(65.6, z), has ? Math.PI : i % 2 ? -Math.PI / 2 : Math.PI / 2, dt, has ? 'idle' : i % 3 ? 'idle' : 'talk', 4.4 + m.lag * 2); k.position.y = rampY(k.position.z);
       m.wt += ((has ? 1 : 0) - m.wt) * Math.min(1, dt * 4); q.visible = m.wt > 0.3; H.on = has; const sw = D.sway && D.phase === 'march' ? 0.12 * Math.sin(t * 5 + i) : 0, y = m.y - 0.5 * (1 - m.wt) + 0.02 * Math.sin(t * (1.1 + 0.1 * (i % 5)) + i); at(k, q.position, 0.74, sw, y); q.rotation.set(0, k.rotation.y, sw); at(k, H.R, 0.7, 0.34 + sw, y - 0.1); at(k, H.L, 0.7, -0.34 + sw, y - 0.1);
     });
   };

@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { ambientDmut } from '../dmuyot/index.js';
 import { giborA } from '../dmuyot/gibor.js';
 import { GOVA, HERO_K } from '../dmuyot/gova.js';
+import { flock } from './yona-karov.js';
 import { BOOK } from '../world/grid.js';
 import { maavar, ss, mix } from './maavar.js';
 
@@ -30,7 +31,7 @@ export const maavarYesod = (X) => maavar({
     // ── Nikanor's two leaves, as they are built, taken off their open place and hung on their hinges
     const nik = E.scene.getObjectByName('stage-nikanor'), old = nik && nik.children.find((m) => m.isMesh && m.name === 'bronze'), doors = [];
     { const g = []; E.scene.traverse((o) => { if (o.name === 'h144-nik') g.push(o); }); g.forEach(E.hide); }
-    const loads = []; E.scene.traverse((o) => { if (o.name === 'items') loads.push(o); });    // (what the crowd carries: its bearers are out of the way, and the loads would hang in the air. The crowd shows them again each frame, so tick() hides them each frame)   // (stage 04's pale outline of the leaves stands across the gate and stops the sun)
+    E.hide(E.scene.getObjectByName('yonim')); const loads = []; E.scene.traverse((o) => { if (o.name === 'items') loads.push(o); });    // (what the crowd carries: its bearers are out of the way, and the loads would hang in the air. The crowd shows them again each frame, so tick() hides them each frame)   // (stage 04's pale outline of the leaves stands across the gate and stops the sun)
     if (old) { E.hide(old); const g = old.geometry.index ? old.geometry.toNonIndexed() : old.geometry, P = g.attributes.position;
       for (const s of [-1, 1]) { const idx = []; for (let i = 0; i < P.count; i += 3) if (Math.sign(P.getZ(i) + P.getZ(i + 1) + P.getZ(i + 2)) === s) idx.push(i, i + 1, i + 2);
         const q = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) { const a = g.attributes[k], n = a.itemSize, A = new a.array.constructor(idx.length * n); idx.forEach((i, j) => { for (let c = 0; c < n; c++) A[j * n + c] = a.array[i * n + c]; }); q.setAttribute(k, new THREE.BufferAttribute(A, n, a.normalized)); } q.translate(-HX, 0, -s * HZ);
@@ -72,13 +73,17 @@ export const maavarYesod = (X) => maavar({
       vertexShader: 'attribute vec3 r; uniform float q, u, px; varying float a; void main(){ float l = fract(r.x + q * (.12 + .1 * r.y)); vec3 p = position; p.y += l * (9. + 7. * r.z) + u * u * (6. + 12. * r.y); p.x += sin(q * 1.3 + r.y * 40.) * (.5 + 3. * u); p.z += cos(q * 1.1 + r.z * 40.) * (.5 + 3. * u); a = smoothstep(0., .8, q) * sin(l * 3.1416) * (1. - u) * (.5 + .5 * sin(q * 9. + r.x * 60.)); vec4 m = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * m; gl_PointSize = px * (.32 + .3 * r.z) / -m.z; }',
       fragmentShader: 'varying float a; void main(){ float d = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(vec3(1., .74, .34) * (exp(-d * d * 5.) - .007) * 1.7 * a, 1.); }' }));
     { const P = [], r = []; for (let i = 0; i < NS; i++) { const s = rnd() * 4, k = Math.floor(s), f = s - k, a = K[k], b = K[(k + 1) % 4], inn = i % 3 ? 0 : rnd(); P.push(mix(mix(a[0], b[0], f), MID[0], inn), F0 + 0.2, mix(mix(a[1], b[1], f), MID[1], inn)); r.push(rnd(), rnd(), rnd()); } dust.geometry.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); dust.geometry.setAttribute('r', new THREE.Float32BufferAttribute(r, 3)); dust.frustumCulled = false; dust.renderOrder = 27; G.add(dust); }
-    // ── doves: off the wall over the gate, down through the sun, and up over the eye
-    const ND = 24, dove = new THREE.InstancedMesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { t: { value: 0 } }, vertexShader: 'attribute float w; attribute vec3 c; uniform float t; varying vec3 v; void main(){ float ph = float(gl_InstanceID) * 1.7, f = sin(t * (15. + mod(ph, 4.)) + ph); vec3 p = position; p.y += abs(w) * f * .62; p.x *= 1. - abs(w) * .22 * abs(f); v = c * (.86 + .14 * f * abs(w)); gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(p, 1.); }', fragmentShader: 'varying vec3 v; void main(){ gl_FragColor = vec4(v, 1.); }' }), ND), D = [];
-    { const P = [], w = [], c = [], tri = (a, wa, col) => { a.forEach((q, i) => { P.push(...q); w.push(wa[i]); c.push(...col); }); }, W1 = [0.96, 0.9, 0.8], W2 = [0.8, 0.72, 0.64]; for (const s of [-1, 1]) { tri([[0, 0.06, 0.32], [0, 0.06, -0.22], [s * 0.62, 0.06, 0.12]], [0, 0, 1], W1); tri([[0, 0.06, -0.22], [s * 0.62, 0.06, 0.12], [s * 0.95, 0.06, -0.24]], [0, 1, 1.4], W1); tri([[0, 0.12, 0.62], [s * 0.13, 0, 0.1], [0, 0, -0.5]], [0, 0, 0], W2); tri([[0, 0.02, -0.4], [s * 0.2, 0.02, -0.8], [0, 0.02, -0.76]], [0, 0, 0], W1); }
-      dove.geometry.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); dove.geometry.setAttribute('w', new THREE.Float32BufferAttribute(w, 1)); dove.geometry.setAttribute('c', new THREE.Float32BufferAttribute(c, 3)); dove.frustumCulled = false; G.add(dove);
-      for (let i = 0; i < ND; i++) { const s = i % 2 ? 1 : -1; D.push({ t: rnd() * 1.1, v: 0.2 + rnd() * 0.05, c: new THREE.CatmullRomCurve3([[-3 - rnd() * 2, 17 + rnd() * 3, s * (5 + rnd() * 9)], [-9 - rnd() * 4, 20 + rnd() * 4, s * (1 + rnd() * 3)], [-19 - rnd() * 6, 25 + rnd() * 4, -s * rnd() * 5], [-36 - rnd() * 8, 33 + rnd() * 9, -s * (5 + rnd() * 9)], [-70 - rnd() * 20, 56 + rnd() * 16, -s * (18 + rnd() * 20)]].map((q) => new THREE.Vector3(...q))) }); } }
-    const O3 = new THREE.Object3D(), va = new THREE.Vector3(), vb = new THREE.Vector3();
-    const flock = (t) => { dove.visible = t > 0 && t < 7; if (!dove.visible) return; D.forEach((d, i) => { const u = (t - d.t) * d.v; if (u <= 0 || u >= 1) { O3.scale.setScalar(0); O3.position.set(0, -50, 0); } else { d.c.getPoint(u, va); d.c.getPoint(Math.min(1, u + 0.02), vb); O3.scale.setScalar(0.95); O3.position.copy(va); O3.lookAt(vb); } O3.updateMatrix(); dove.setMatrixAt(i, O3.matrix); }); dove.instanceMatrix.needsUpdate = true; dove.material.uniforms.t.value = t; };
+    // ── doves (yona-karov.js), in through the gate with the sun, over the builders' heads: each on a road and a beat of its own, a glide now and then; a few pass right by the eye
+    const ND = 21, birds = flock(ND), D = []; G.add(birds.mesh);
+    for (let i = 0; i < ND; i++) { const s = rnd() < 0.5 ? 1 : -1, gz = (rnd() - 0.5) * 6.4, near = i < 5, dz = near ? [-3.6, 2.4, 4.2, -6.2, 0.6][i] : s * (7 + rnd() * 22), up = near ? [19.6, 21.4, 19.2, 22, 23.6][i] : 27 + rnd() * 16;
+      const c = new THREE.CatmullRomCurve3([[40 + rnd() * 8, 21 + rnd() * 9, (rnd() - 0.5) * 16], [17, 22.5 + rnd() * 6, gz * 1.1], [3, 22.5 + rnd() * 7, gz], [-9, 21.5 + rnd() * 8, mix(gz, dz, 0.2) + (rnd() - 0.5) * 2], [-26 - rnd() * 3, mix(22 + rnd() * 3, up, 0.6), mix(gz, dz, 0.6)], [-43 - rnd() * 5, up, dz], [-66 - rnd() * 12, up + 9 + rnd() * 12, dz * 1.7], [-110, up + 22, dz * 3]].map((q) => new THREE.Vector3(...q)), false, 'centripetal');
+      D.push({ t: near ? 0.3 + i * 0.36 : rnd() * 2.3, c, len: c.getLength(), sp: 12 + rnd() * 3.5, ph: rnd() * 6.28, hz: 5.2 + rnd() * 1.1, gl: 1.6 + rnd() * 1.6, grey: i % 4 === 1, size: 1.06 + rnd() * 0.16, p: new THREE.Vector3(), roll: 0 }); }
+    const va = new THREE.Vector3(), vb = new THREE.Vector3(); let seen = -1;
+    const fly = (t) => { birds.mesh.visible = t > -0.2 && t < 11; if (!birds.mesh.visible) return; const dt = seen < 0 ? 0 : Math.max(0, t - seen); seen = t;
+      D.forEach((d, i) => { const q = t - d.t; if (q <= 0) { birds.set(i, null); return; } const u = d.sp * q / d.len; if (u >= 0.99) { birds.set(i, null); return; }
+        d.c.getPointAt(u, d.p); d.c.getTangentAt(u, va); d.c.getTangentAt(Math.min(1, u + 0.03), vb); const yaw = Math.atan2(va.x, va.z), turn = Math.atan2(va.z * vb.x - va.x * vb.z, va.x * vb.x + va.z * vb.z), air = ss(0.2, 1.5, q); d.roll += (Math.max(-0.75, Math.min(0.75, -turn * 5)) * air - d.roll) * Math.min(1, dt * 5);
+        const glide = ss(0.55, 0.95, Math.sin((q - 1) * 6.283 / d.gl + d.ph)) * ss(1.8, 2.6, q), beat = 1 - 0.95 * glide; d.ph += dt * d.hz * 6.283 * (0.25 + 0.75 * beat);
+        birds.set(i, { p: d.p, yaw, pitch: Math.asin(va.y) * 0.75 + 0.1, roll: d.roll, ph: d.ph, beat, grey: d.grey, tail: 0.25 + 0.5 * Math.min(1, Math.abs(d.roll) * 2), size: d.size }); }); birds.done(); };
     // ── the light in the air: marched inside the gate's own prism of sun
     const beam = new THREE.Mesh(new THREE.BoxGeometry(51, 18, 10).translate(-29.5, 25, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: { w: { value: 0 }, k: { value: 0 }, t: { value: 0 } },
       vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -102,7 +107,7 @@ export const maavarYesod = (X) => maavar({
     return {
       tick(t, dt, eye, aim) {
         const k = open(t), U = beam.material.uniforms, gone = ss(LEN - 2.3, LEN - 0.9, t); if (at(t, dt, 3.4)) E.M.groan(2.6); if (at(t, dt, T1 + 0.1)) E.M.groan(3.3); if (at(t, dt, RISE)) E.M.spark();
-        for (const o of loads) o.visible = false; swing(k); people(t); flock(t - T1 - 2.4); hemi.intensity = 0.62 + 0.2 * ss(T1 - 0.05, T1 + 0.05, t) * ss(T2 + 2, T2, t); if ((shade += dt) > 0.09) { shade = 0; E.shade(); }
+        for (const o of loads) o.visible = false; swing(k); people(t); fly(t < T1 ? -1 : t - T1 + 1.1); hemi.intensity = 0.62 + 0.2 * ss(T1 - 0.05, T1 + 0.05, t) * ss(T2 + 2, T2, t); if ((shade += dt) > 0.09) { shade = 0; E.shade(); }
         beam.visible = t > T1; U.t.value = t; U.w.value = 5 * Math.max(0.03, 1 - Math.sin((1 - k) * Math.PI / 2)); U.k.value = mix(1.1, 0.7, ss(TOP, LOW, t));
         line.visible = t > LINE; line.material.uniforms.k.value = 1.02 * ss(LINE, RISE - 0.1, t); line.material.uniforms.t.value = t; line.material.uniforms.o.value = 1 - 0.4 * gone;
         vis.visible = t > RISE; vis.material.uniforms.y.value = mix(16, 26.6, ss(RISE - 0.4, RISE + 3.2, t)) + 6 * ss(RISE + 2.8, RISE + 4.2, t); vis.material.uniforms.t.value = t; vis.material.uniforms.o.value = 1 - gone;
@@ -110,7 +115,7 @@ export const maavarYesod = (X) => maavar({
         if (t < T1) { const q = t / T1; eye.set(mix(41, 34.5, q), mix(10.6, 12.6, q), mix(8.5, 5.5, q)); aim.set(8, mix(19.5, 21.5, q), 0); return mix(46, 42, q); }
         eye.set(spline(t, 1), spline(t, 2), spline(t, 3)); aim.set(spline(t, 4), spline(t, 5), spline(t, 6)); return spline(t, 7);
       },
-      dispose() { for (const o of loads) o.visible = true; },
+      dispose() { birds.dispose(); for (const o of loads) o.visible = true; },
     };
   },
 });

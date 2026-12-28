@@ -33,7 +33,7 @@ function tabletTex(T) {
   } };
 }
 
-export const PARCAM = (P) => ({ eye: [P.x, FL + 9.9, P.z + 6.9], aim: [P.x, FL + 1.5, P.z - 0.62] });
+export const PARCAM = (P) => (typeof innerHeight === 'number' && innerHeight < 480 ? { eye: [P.x, FL + 11.9, P.z + 7.9], aim: [P.x, FL + 1.5, P.z - 1.15] } : { eye: [P.x, FL + 9.9, P.z + 6.9], aim: [P.x, FL + 1.5, P.z - 0.62] });
 
 export function parimTable(A, S, P) {
   const T = A.T, G = new T.Group(), Y = FL + YT; G.position.set(P.x, 0, P.z); A.G.add(G);

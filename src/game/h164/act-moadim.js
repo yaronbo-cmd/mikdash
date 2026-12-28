@@ -31,9 +31,9 @@ import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { nagan, ish } from '../olam/leviim/nagan.js';   // ── leviim ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
-import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen } from './m-moadim.js';
+import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen, gripFor } from './m-moadim.js';
 import { boardPic, sheetPic, troughPic, ovenPic } from '../olam/tnu-batzek.js';
-import { lost, stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
+import { guide, lost, stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
 /* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
 let MC0 = null;
@@ -77,6 +77,9 @@ const SHT = { ...S8.shtei, tanur: { x: -46, z: -34, y: FL }, cam: { eye: [-34, F
 const BKR = { ...S8.bikurim, cam: { eye: [-36, FL + 14, 50], aim: [-52, FL + 1, 20] } };   // (from the south-east: west of the altar stands the Ulam's crane)
 const YKP = { ...S8.yk, cam: { eye: [-8, FL + 12, 26], aim: [-70, FL + 10, 0] } };
 const TQ = S8.tokea, ARV = { ...S8.arava, cam: { eye: [-12, FL + 14, 34], aim: [-38, FL + 6, 0] } };   // (and the willows' eye: the book's stood by the Ulam's crane, its boom across half the screen)
+/* (bodkim 20: how long no finger touched the screen: the hand first shows the move, and the answer itself only to one who waits) */
+const idle = (A) => A.t - (A.lost0 == null ? A.t : A.lost0);
+const upL = (A) => [{ x: A.W * 0.2, y: A.H - 50 }, { x: A.W * 0.2, y: A.H - 170 }];
 const spark = (X, p, n = 24) => { try { X.sparks(p.x, (p.y == null ? FL + 2 : p.y), p.z, n); } catch (e) { /* */ } };
 const DIRS = { out: 'מוליך', in: 'מביא', up: 'מעלה', down: 'מוריד' };
 
@@ -244,7 +247,18 @@ function basketPic(A, D, cx, cy, o = {}) {
   if ((o.list || D.basketIn).includes('anavim')) for (let j = 0; j < 6; j++) A.text('🍇', cx - w / 2 - 6 + (j % 2) * (w + 12), cy - 40 + Math.floor(j / 2) * 40, { px: 24, stroke: false });
   if (D.decor) A.text(DEC_IC[D.decor], cx, cy - h / 2 + 6, { px: 26, stroke: false });
 }
+const decAt = (A, i) => (A.H < 480 ? { x: 62, y: 128 + i * 60 } : { x: A.W / 2 + (i - 1.5) * 80, y: A.H - 80 });   // (bodkim 20: on a phone they lay on the baskets themselves)
 export const BIKURIM_ACT = stationAct({
+  lawFor: 6,
+  teach(A, D, S) {
+    const c = { x: A.W / 2, y: A.H * 0.62 };
+    if (D.phase === 'choose') { const p = !D.basket ? (S.sal ? S.sal.basket('nitzarim') : { x: A.W * 0.3, y: BY(A) }) : !D.decor ? decAt(A, 1) : { x: A.right().x, y: A.right().y - 60 }; return [p, p]; }
+    if (D.phase === 'arrange') { if (D.basketIn.length && idle(A) < 9) return null; const k = D.want(), p = S.sal ? S.sal.at(k) : matAt(A, D.mat.indexOf(k)); return [p, p]; }
+    if (D.phase === 'carry') { const s = Math.sign(D.lean) || 1, r = { x: A.W * 0.8, y: A.H - 70 }; return [...upL(A), r, { x: r.x + 80 * s, y: r.y }]; }
+    if (D.phase === 'read') { if (S.say && A.t < S.say.t0 + S.say.len) return null; const p = D.heard ? A.right() : A.left(); return [p, p]; }
+    if (D.phase === 'wave') { const v = { out: [-1, 0], in: [1, 0], up: [0, -1], down: [0, 1] }[D.kohenDir()] || [0, 0]; return [{ x: c.x - 50 * v[0], y: c.y - 50 * v[1] }, { x: c.x + 70 * v[0], y: c.y + 70 * v[1] }]; }
+    return null;
+  },
   k: 'bikurim', walk: 'הר הבית · מביאי הביכורים',
   stand: { x: BKR.gate.x + 4, z: BKR.gate.z + 3 }, quiet: false,
   model: (lv, n) => makeBikurim({ lv, n }),
@@ -256,7 +270,7 @@ export const BIKURIM_ACT = stationAct({
       if (S.sal) for (const b of ['nitzarim', 'zahav']) { const p = S.sal.basket(b); if (Math.hypot(f.x - p.x, f.y - p.y) < 85) { D.choose(b); A.snd(b === 'zahav' ? 'chime' : 'wood'); return null; } }
       if (!S.sal && Math.hypot(f.x - A.W * 0.3, f.y - BY(A)) < 90) { D.choose('nitzarim'); A.snd('wood'); return null; }
       if (!S.sal && Math.hypot(f.x - A.W * 0.7, f.y - BY(A)) < 90) { D.choose('zahav'); A.snd('chime'); return null; }
-      for (let i = 0; i < DECOR.length; i++) if (Math.hypot(f.x - (A.W / 2 + (i - 1.5) * 80), f.y - (A.H - 80)) < 34) { D.decorate(DECOR[i]); A.snd('pop'); return null; }
+      for (let i = 0; i < DECOR.length; i++) if (((p) => Math.hypot(f.x - p.x, f.y - p.y))(decAt(A, i)) < 32) { D.decorate(DECOR[i]); A.snd('pop'); return null; }
       if (hitBtn(f, S.go)) { D.ready(); A.snd('fanfare'); }
       return null;
     }
@@ -276,22 +290,22 @@ export const BIKURIM_ACT = stationAct({
   },
   on: {
     click(e, A) { A.buzz(8); },
-    crush(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'התאנה נמעכת תחת מה שיבוא עליה', '#FFC0A0'); },
-    press(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'האשכול נלחץ בפנים: הענבים מקיפים מבחוץ', '#FFC0A0'); },
-    tilt(e, A) { A.buzz(20); A.pop(A.W / 2, 164, 'הסל אינו יושב: השכבה שמתחת עוד חסרה', '#FFE9C0'); },
-    full(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'הסל יושב. הגוזלות נקשרות בצדו'); },
-    road(e, A) { A.pop(A.W / 2, 164, 'השור הולך לפניכם, והחליל מכה'); },
-    shift(e, A) { A.buzz(25); A.pop(A.W / 2, 164, 'התאנים שלמעלה זזו', '#FFE9C0'); },
-    har(e, A) { A.snd('chime'); A.pop(A.W / 2, 164, 'בהר הבית: גם אגריפס המלך נוטל סל על כתפו'); },
-    compare(e, A) { A.pop(A.W / 2, 164, e.shifted ? 'הביטו: הסל שהגיע אינו כמו הסל שיצא' : 'כפי שיצא, כך הגיע', e.shifted ? '#FFE9C0' : '#CFF0C0'); },
+    crush(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'התאנה נמעכת תחת מה שיבוא עליה', '#FFC0A0'); },
+    press(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'האשכול נלחץ בפנים: הענבים מקיפים מבחוץ', '#FFC0A0'); },
+    tilt(e, A) { A.buzz(20); A.pop(A.W / 2, A.H - 84, 'הסל אינו יושב: השכבה שמתחת עוד חסרה', '#FFE9C0'); },
+    full(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'הסל יושב. הגוזלות נקשרות בצדו'); },
+    road(e, A) { A.pop(A.W / 2, A.H - 84, 'השור הולך לפניכם, והחליל מכה'); },
+    shift(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'התאנים שלמעלה זזו', '#FFE9C0'); },
+    har(e, A) { A.snd('chime'); A.pop(A.W / 2, A.H - 84, 'בהר הבית: גם אגריפס המלך נוטל סל על כתפו'); },
+    compare(e, A) { A.pop(A.W / 2, A.H - 84, e.shifted ? 'הביטו: הסל שהגיע אינו כמו הסל שיצא' : 'כפי שיצא, כך הגיע', e.shifted ? '#FFE9C0' : '#CFF0C0'); },
     levites(e, A) { A.snd('chime'); },
     makri(e, A) { A.buzz(6); },
-    again(e, A) { A.pop(A.W / 2, 164, e.short ? 'קצר מדי: הקשיבו שוב, וחזרו כמותו' : 'ארוך מדי: הקשיבו שוב', '#FFE9C0'); },
-    listenFirst(e, A) { A.pop(A.W / 2, 164, 'קודם מקשיבים למקריא', '#FFE9C0'); },
-    kohen(e, A) { A.pop(A.W / 2, 164, 'אוחזים בשפת הסל. הכהן מניח ידו תחתיו'); },
-    against(e, A) { A.buzz(25); A.pop(A.W / 2, 164, 'הסל נמשך בין ארבע ידיים: לכו עם יד הכהן', '#FFC0A0'); },
-    arami(e, A) { A.pop(A.W / 2, 164, '"ארמי אובד אבי"'); },
-    nach(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'ומניחו בצד המזבח'); spark(X, { x: BKR.mizbe.x, z: BKR.mizbe.z }); },
+    again(e, A) { A.pop(A.W / 2, A.H - 84, e.short ? 'קצר מדי: הקשיבו שוב, וחזרו כמותו' : 'ארוך מדי: הקשיבו שוב', '#FFE9C0'); },
+    listenFirst(e, A) { A.pop(A.W / 2, A.H - 84, 'קודם מקשיבים למקריא', '#FFE9C0'); },
+    kohen(e, A) { A.pop(A.W / 2, A.H - 84, 'אוחזים בשפת הסל. הכהן מניח ידו תחתיו'); },
+    against(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הסל נמשך בין ארבע ידיים: לכו עם יד הכהן', '#FFC0A0'); },
+    arami(e, A) { A.pop(A.W / 2, A.H - 84, '"ארמי אובד אבי"'); },
+    nach(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'ומניחו בצד המזבח'); spark(X, { x: BKR.mizbe.x, z: BKR.mizbe.z }); },
   },
   snapAt: ['full', 'compare'],
   hint(D) { return { choose: 'בחרו סל ועיטור משלכם, ויוצאים', arrange: 'הקישו על המינים, מלמטה למעלה', carry: 'שמאל למעלה: הולכים. ימין לצדדים: שומרים על הסל', read: 'שמאל: הקשיבו למקריא. ימין: החזיקו וחזרו כמותו', wave: 'החליקו יחד עם יד הכהן' }[D.phase] || ''; },
@@ -304,7 +318,7 @@ export const BIKURIM_ACT = stationAct({
       basketPic(A, b0, A.W * 0.3, BY(A), { list: [] }); basketPic(A, b1, A.W * 0.7, BY(A), { list: [] });
       if (D.basket) A.rr(A.W * (D.basket === 'zahav' ? 0.7 : 0.3) - 114, BY(A) - 89, 228, 178, 36, null, '#FFD24A', 4);
       }
-      DECOR.forEach((d, i) => { const x = A.W / 2 + (i - 1.5) * 80, y = A.H - 80; A.disc(x, y, 30, 'rgba(40,30,20,.6)', D.decor === d ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(DEC_IC[d], x, y, { px: 28, stroke: false }); });
+      DECOR.forEach((d, i) => { const { x, y } = decAt(A, i); A.disc(x, y, A.H < 480 ? 26 : 30, 'rgba(40,30,20,.6)', D.decor === d ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(DEC_IC[d], x, y, { px: 28, stroke: false }); });
       S.go = D.basket ? bigBtn(A, A.right().x, A.right().y - 60, '🧺', 'יוצאים') : null; return;
     }
     if (D.phase === 'carry' && S.men9) return;   // ── bamai-3 ──
@@ -408,11 +422,20 @@ export const TEKIOTRH_ACT = stationAct({
 /* ───────── ו יום הכיפורים: הייתי שם ───────── */
 const CHILD_X = (A) => A.W * 0.7;
 export const YK_ACT = stationAct({
+  lawFor: 6,
+  teach(A, D, S) {
+    const p = (x, y) => [{ x, y }, { x, y }], cx = A.W / 2;
+    if (D.phase === 'bow') return D.bowed ? [{ x: cx, y: A.H - 60 }, { x: cx, y: A.H - 170 }] : [{ x: cx, y: A.H - 170 }, { x: cx, y: A.H - 60 }];
+    if (D.phase === 'darkiyot') { if (D.found) return p(A.right().x, A.right().y); return idle(A) > 8 ? p(D.hills[D.prev].x * A.W, OR ? peakY(A, D.prev) - 24 : A.H * 0.42) : null; }
+    if (D.phase === 'lashon') return D.spot ? (D.dist > 0.1 ? upL(A) : null) : p(cx, A.H - 70);
+    if (D.phase === 'tahalucha') return D.place ? upL(A) : p(A.W * 0.35, A.H / 2);
+    return null;
+  },
   k: 'yk', walk: 'עזרת ישראל · יום הכיפורים', word: 'הייתי שם', endMs: 2600,
   stand: { x: YKP.am.x, z: YKP.am.z }, quiet: false,
   model: (lv, n) => makeYk({ lv, n }),
   place: (D) => (D.phase === 'darkiyot' ? { x: YKP.darkiyot[0][0], y: 30, z: YKP.darkiyot[0][1] } : { x: YKP.am.x, y: FL + 2, z: YKP.am.z }),
-  cam: (A, D) => (D.phase === 'darkiyot' ? YKP.map : TNUOT && D.phase === 'bow' ? { eye: [-18.5, FL + 8.5, 33], aim: [-5, FL - 1, 2] } : YKP.cam),
+  cam: (A, D) => (D.phase === 'darkiyot' ? YKP.map : TNUOT && D.phase === 'bow' ? (A.H < 480 ? { eye: [-19, FL + 7, 15], aim: [-7, FL + 0.6, 0] } : { eye: [-18.5, FL + 8.5, 33], aim: [-5, FL - 1, 2] }) : YKP.cam),
   build(A, D, S) {
     S.dist = 1; S.walkV = 0;
     // ── tzevet-9 ── the people themselves in the court of Israel (Yoma 6:2), each bows in his own moment as the wave comes to him; rows of little pictures hung over the altar
@@ -431,17 +454,17 @@ export const YK_ACT = stationAct({
   frame(dt, A, D, S) { D.time(dt); if (S.am) for (const q of S.am) { q.k.visible = D.phase === 'bow'; const want = q.me ? !!D.bowed : q.u < D.crowd; if (want !== q.d) { q.t += dt; if (q.me || q.t > q.w) { q.d = want; q.t = 0; } } else q.t = 0; q.k.userData.dmutAct = q.d ? 'bow' : 'idle'; } if (D.phase === 'tahalucha') { const w = A.has('walk'); D.walkOn(w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0, dt); } },
   on: {
     near(e, A) { A.buzz(6); },
-    rewach(e, A) { A.snd('settle'); A.pop(A.W / 2, 164, 'עומדים צפופים, ומשתחווים רווחים'); },
-    bama(e, A) { A.pop(A.W / 2, 164, 'אתם על אחת הבמות שבדרך למדבר'); },
+    rewach(e, A) { A.snd('settle'); A.pop(A.W / 2, A.H - 84, 'עומדים צפופים, ומשתחווים רווחים'); },
+    bama(e, A) { A.pop(A.W / 2, A.H - 84, 'אתם על אחת הבמות שבדרך למדבר'); },
     seen(e, A) { A.snd('chime'); A.buzz([12, 40, 12]); },   // (rule 67 r1, Gemini: a soft double pulse when the eye lands on the waving station)
     relay(e, A) { A.snd('swoosh'); },
-    midbar(e, A) { A.pop(A.W / 2, 164, 'ויודעין שהגיע שעיר למדבר'); },
+    midbar(e, A) { A.pop(A.W / 2, A.H - 84, 'ויודעין שהגיע שעיר למדבר'); },
     see(e, A) { A.buzz(10); },
-    lavan(e, A) { A.snd('chime'); A.pop(A.W / 2, 164, 'הלשון הלבין'); },
+    lavan(e, A) { A.snd('chime'); A.pop(A.W / 2, A.H - 84, 'הלשון הלבין'); },
     avuka(e, A) { A.snd('light'); },
-    home(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'ויום טוב היה עושה לאוהביו'); spark(X, { x: YKP.am.x, z: YKP.am.z }, 30); },
+    home(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'ויום טוב היה עושה לאוהביו'); spark(X, { x: YKP.am.x, z: YKP.am.z }, 30); },
   },
-  hint(D) { return { bow: D.bowed ? 'החליקו למעלה: קמים' : 'הקשיבו להמון', darkiyot: 'מצאו בעין את הבמה הקודמת, והניפו', lashon: 'בחרו היכן לעמוד, והתקרבו (שמאל למעלה)', tahalucha: D.place ? 'שמאל למעלה: הולכים עם האבוקה' : 'בחרו מקום בתהלוכה' }[D.phase] || ''; },
+  hint(D) { return { bow: D.bowed ? 'החליקו למעלה: קמים' : 'ההמון משתחווה בגל. כשהוא מגיע אליכם: החליקו למטה', darkiyot: 'מצאו בעין את הבמה הקודמת, והניפו', lashon: 'בחרו היכן לעמוד, והתקרבו (שמאל למעלה)', tahalucha: D.place ? 'שמאל למעלה: הולכים עם האבוקה' : 'בחרו מקום בתהלוכה' }[D.phase] || ''; },
   law: 'דרכיות (תנא קמא), חישוב (ר\' יהודה), לשון של זהורית (ר\' ישמעאל): יומא ו, ח',
   draw(A, D, S) {
     if (OR && TMUNA && D.phase === 'bow') warm(A, D, S, OLIM);
@@ -489,7 +512,8 @@ const AM = (A) => Math.min((YES(A) - 150) / 12.6, A.W / 22);
 // floor by it ARE the wall and the ground of the measure; u = the pixels of an amah at that side
 /* ── middot ── (from (-17.6, 44) the row of the Levites stood ten amot before the lens: heads twice the size of the man at the altar. From farther, a little
    to the west and higher the row begins far off, and the altar's whole east face, its ramp and its fire are over the man with the willow) */
-const AC = GOVA1 ? { eye: [-23.6, FL + 9.4, 52], aim: [-23.6, FL + 9.4, 14] } : { eye: [-17.6, FL + 8.6, 44], aim: [-17.6, FL + 8.6, 14] }, AF = (A) => { const a = A.scr(-23, FL + 1, 14.5), b = A.scr(-23, FL + 11, 14.5); return { wall: a.x, yes: a.y, u: Math.max(6, (a.y - b.y) / 10) }; };
+const PH9 = typeof innerHeight === 'number' && innerHeight < 480;   // (bodkim 20: on a phone an amah was 12 px, and the hand had to stop within 4 of them)
+const AC = GOVA1 && PH9 ? { eye: [-20.6, FL + 8.8, 46], aim: [-20.6, FL + 8.8, 14] } : GOVA1 ? { eye: [-23.6, FL + 9.4, 52], aim: [-23.6, FL + 9.4, 14] } : { eye: [-17.6, FL + 8.6, 44], aim: [-17.6, FL + 8.6, 14] }, AF = (A) => { const a = A.scr(-23, FL + 1, 14.5), b = A.scr(-23, FL + 11, 14.5); return { wall: a.x, yes: a.y, u: Math.max(6, (a.y - b.y) / 10) }; };
 function willowPic(A, x0, y0, ang, len, u, o = {}) {   // a long rod with a leafy head; ang from the vertical toward the altar (left)
   const s = o.s == null ? len : o.s, ex = x0 - Math.sin(ang) * s * u, ey = y0 - Math.cos(ang) * s * u;
   const o2 = (len - s) * u, bend = (o.bend || 0) * u, hx = ex - Math.sin(ang) * o2, hy = ey - Math.cos(ang) * o2 + bend;
@@ -512,7 +536,17 @@ function ringAt(k, off = 0) {
   const R = [[-19 + off, -19 - off], [-56, -19 - off], [-56, 51 + off], [-19 + off, 51 + off]], L = R.map((p, i) => Math.hypot(R[(i + 1) % 4][0] - p[0], R[(i + 1) % 4][1] - p[1])), T = L.reduce((a, b) => a + b, 0); let s = (((k % 1) + 1) % 1) * T;
   for (let i = 0; i < 4; i++) { if (s <= L[i]) { const a = R[i], b = R[(i + 1) % 4], q = s / L[i]; return { x: a[0] + (b[0] - a[0]) * q, z: a[1] + (b[1] - a[1]) * q, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) }; } s -= L[i]; } return { x: R[0][0], z: R[0][1], yaw: 0 };
 }
+const gripPt = (A, S, D, g) => { const a = Math.atan2(S.b, AR.H), r = g * D.L; return A.scr(-23 + S.b - Math.sin(a) * r, FL + 1 + Math.cos(a) * r, 14.4); };
 export const ARAVOT_ACT = stationAct({
+  lawFor: 6,
+  teach(A, D, S) {
+    if (D.phase === 'motza') { if (idle(A) < 9) return null; const p = { x: A.W * 0.3 + 2 * A.W * 0.13, y: A.H * 0.6 }; return [p, p]; }
+    if (D.phase === 'gate') { const r = { x: A.W * 0.8, y: A.H * 0.4 }; return [...upL(A), r, { x: r.x, y: r.y + 120 }]; }
+    if (D.phase === 'stand' && S.kh) { const a = gripPt(A, S, D, S.g), b = gripPt(A, S, D, gripFor(D.L, S.b)), dx = Math.min(0, A.W * 0.44 - a.x); return [{ x: a.x + dx, y: a.y + 20 }, { x: a.x + dx + (b.x - a.x) * 2.5, y: a.y + 20 + (b.y - a.y) * 2.5 }]; }
+    if (D.phase === 'hakafa') return upL(A);
+    if (D.phase === 'chibut') return [{ x: A.W / 2, y: A.H - 170 }, { x: A.W / 2, y: A.H - 60 }];
+    return null;
+  },
   k: 'aravot', walk: 'המזבח · הושענא',
   stand: { x: ARV.x + 6, z: ARV.z + 10 }, quiet: { x0: ARV.x - 6, x1: ARV.x + 34, z0: -14, z1: 14 },
   model: (lv, n, X) => makeAravot({ lv, n, day: feed164(X).day }),
@@ -528,7 +562,7 @@ export const ARAVOT_ACT = stationAct({
   claim(f, A, D, S) {
     if (D.phase === 'motza') { for (let i = 0; i < AR.MOTZA.length; i++) if (Math.abs(f.x - (A.W * 0.3 + i * A.W * 0.13)) < 40 && f.y > 80) { const r = D.cut(i); A.snd(r === 'gate' ? 'crack' : 'thud'); return null; } return null; }
     if (D.phase === 'gate') return f.x < A.W / 2 ? 'walk' : 'tilt';
-    if (D.phase === 'stand') { if (f.x < A.W / 2) { f.data = { moved: false }; return 'grip'; } f.data = { b0: S.b }; return 'base'; }
+    if (D.phase === 'stand') { if (f.x < A.W / 2) { f.data = { moved: false, g0: S.g }; return 'grip'; } f.data = { b0: S.b }; return 'base'; }
     if (D.phase === 'hakafa') return f.x < A.W / 2 ? 'walk' : null;
     if (D.phase === 'chibut') return 'beat';
     return null;
@@ -536,13 +570,14 @@ export const ARAVOT_ACT = stationAct({
   move(f, A, D, S) {
     const F7 = TNUOT ? AF(A) : null, u = F7 ? F7.u : AM(A), wall = F7 ? F7.wall : A.W * 0.42, yes = F7 ? F7.yes : YES(A);
     if (f.role === 'base') S.b = clamp(f.data.b0 + (f.x - f.x0) / u, 0, 5);
-    if (f.role === 'grip') { const ang = Math.atan2(S.b, AR.H), along = ((wall + S.b * u - f.x) * Math.sin(ang) + (yes - f.y) * Math.cos(ang)) / u; S.g = clamp(along / D.L, 0.3, 1); f.data.moved = true; }
+    if (f.role === 'grip' && PH9) { const a = Math.atan2(S.b, AR.H), d = ((f.y0 - f.y) * Math.cos(a) - (f.x - f.x0) * Math.sin(a)) / u; S.g = clamp(f.data.g0 + d * 0.4 / D.L, 0.3, 1); f.data.moved = true; } else if (f.role === 'grip') { const ang = Math.atan2(S.b, AR.H), along = ((wall + S.b * u - f.x) * Math.sin(ang) + (yes - f.y) * Math.cos(ang)) / u; S.g = clamp(along / D.L, 0.3, 1); f.data.moved = true; }
   },
   up(f, A, D, S) {
     if (f.role === 'grip' && f.data.moved) { const r = D.release(S.g, S.b); A.snd(r === 'settle' ? 'settle' : 'crack'); }
     if (f.role === 'beat') { if (dirOf(f) === 'down') { D.beatOne(); A.snd('strike'); } }
   },
   frame(dt, A, D, S) {
+    if (PH9 && (D.phase === 'stand' || D.phase === 'settle')) globalThis.__FREE10 = { t: performance.now(), box: [-30, 15.5, -4, 52] };
     if (S.kh) {   // (the willow in his hands is a real one, eleven amot, the same that stays standing by the altar)
       const on = D.phase === 'stand' || D.phase === 'settle'; if (on && S.wl !== D.L) { if (S.wil) A.G.remove(S.wil); S.wl = D.L; S.wil = new A.T.Group(); const w = willowBranch(A.T, D.L, 3 + (D.wi | 0)); w.rotation.y = Math.PI; S.wil.add(w); A.G.add(S.wil); }
       if (S.wil) { S.wil.visible = on; S.wil.position.set(-23 + S.b, FL + 1, 14.4); S.wil.rotation.z = Math.atan2(S.b, AR.H) + (D.phase === 'settle' ? (D.sway - D.eq) * 0.08 : 0); }
@@ -553,27 +588,27 @@ export const ARAVOT_ACT = stationAct({
     if (D.phase === 'hakafa') { const w = A.has('walk'); D.walkRound(w ? clamp((w.y0 - w.y) / 140, 0, 1) : 0, dt); }
   },
   on: {
-    tooShort(e, A) { A.pop(A.W / 2, 164, 'קצרה: לא תגחן על המזבח', '#FFE9C0'); },
-    tooHeavy(e, A) { A.pop(A.W / 2, 164, 'ארוכה וכבדה מדי לשאת', '#FFE9C0'); },
-    cut(e, A) { A.pop(A.W / 2, 164, 'מורבייה של ערבה, ממוצא'); },
-    lintel(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, 164, 'הראש נתקע במשקוף: צעד אחורה, והטו', '#FFC0A0'); },
-    yesod(e, A) { A.pop(A.W / 2, 164, 'אל היסוד, בצד המזבח'); },
-    short(e, A) { A.buzz(25); A.pop(A.W / 2, 164, 'הבסיס אינו מגיע ליסוד: הענף גולש', '#FFC0A0'); },
-    slip(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'הבסיס החליק החוצה', '#FFC0A0'); },
-    flop(e, A) { A.buzz(30); A.pop(A.W / 2, 164, 'הראש צנח פנימה: אחזתם נמוך מדי', '#FFC0A0'); },
-    upright(e, A) { A.buzz(15); A.pop(A.W / 2, 164, 'הענף עומד זקוף ואינו גוחן', '#FFE9C0'); },
+    tooShort(e, A) { A.pop(A.W / 2, A.H - 84, 'קצרה: לא תגחן על המזבח', '#FFE9C0'); },
+    tooHeavy(e, A) { A.pop(A.W / 2, A.H - 84, 'ארוכה וכבדה מדי לשאת', '#FFE9C0'); },
+    cut(e, A) { A.pop(A.W / 2, A.H - 84, 'מורבייה של ערבה, ממוצא'); },
+    lintel(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הראש נתקע במשקוף: צעד אחורה, והטו', '#FFC0A0'); },
+    yesod(e, A) { A.pop(A.W / 2, A.H - 84, 'אל היסוד, בצד המזבח'); },
+    short(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הבסיס אינו מגיע ליסוד: הענף גולש', '#FFC0A0'); },
+    slip(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הבסיס החליק החוצה', '#FFC0A0'); },
+    flop(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הראש צנח פנימה: אחזתם נמוך מדי', '#FFC0A0'); },
+    upright(e, A) { A.buzz(15); A.pop(A.W / 2, A.H - 84, 'הענף עומד זקוף ואינו גוחן', '#FFE9C0'); },
     lean(e, A) { A.buzz(8); },
     rest(e, A, D, S, X) {
       A.snd('settle'); A.buzz([10, 20, 10]);
       try { const s = ARV.side[e.i % ARV.side.length], m = GOVA1 ? willowBranch(A.T, 11, e.i) : A.cyl(0.12, 11, A.mat('#6A9A3A')); if (GOVA1) { A.G.add(m); m.rotation.y = Math.atan2(-(ARV.z != null ? ARV.z - s[1] : 0), ARV.x - s[0]); m.position.set(s[0], (ARV.y || FL), s[1]); return; } m.position.set(s[0], (ARV.y || FL) + 5, s[1]); m.rotation.z = (s[0] < ARV.x + 10 ? -1 : 1) * 0.25; } catch (er) { /* */ }   // (what the child stood stays standing)
     },
-    hakafa(e, A) { A.snd('fanfare'); A.pop(A.W / 2, 164, e.rounds === 7 ? 'היום מקיפין שבע פעמים' : 'מקיפין את המזבח פעם אחת'); },
+    hakafa(e, A) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, e.rounds === 7 ? 'היום מקיפין שבע פעמים' : 'מקיפין את המזבח פעם אחת'); },
     round(e, A) { A.snd('chime'); },
-    chibutNow(e, A) { A.pop(A.W / 2, 164, 'חבטו ערבה אחת'); },
-    yofi(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, 164, 'יופי לך מזבח! יופי לך מזבח!'); spark(X, { x: ARV.x + 14, z: ARV.z, y: FL + 6 }, 40); },
+    chibutNow(e, A) { A.pop(A.W / 2, A.H - 84, 'חבטו ערבה אחת'); },
+    yofi(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'יופי לך מזבח! יופי לך מזבח!'); spark(X, { x: ARV.x + 14, z: ARV.z, y: FL + 6 }, 40); },
   },
   snapAt: ['cut', 'yesod', 'rest'],
-  hint(D) { return { motza: 'בחרו ערבה ארוכה דיה, מול מוט המידה', gate: 'שמאל למעלה: הולכים. ימין למטה: מטים את הראש לפני השער', stand: 'ימין: היכן הבסיס על היסוד. שמאל: היכן אוחזים. הרימו את השמאל', settle: '', hakafa: 'שמאל למעלה: מקיפים עם ההמון', chibut: 'החליקו למטה: חובטים' }[D.phase] || ''; },
+  hint(D) { return { motza: 'בחרו ערבה ארוכה דיה, מול מוט המידה', gate: 'שמאל למעלה: הולכים. ימין למטה: מטים את הראש לפני השער', stand: 'שמאל: הביאו את הטבעת אל הנקודה שבראש המזבח, ועזבו. ימין: מזיזים את הבסיס', settle: '', hakafa: 'שמאל למעלה: מקיפים עם ההמון', chibut: 'החליקו למטה: חובטים' }[D.phase] || ''; },
   law: (D) => (D.phase === 'hakafa' || D.phase === 'chibut' ? 'בכל יום מקיפין את המזבח פעם אחת, ואותו היום שבע פעמים (סוכה ד, ה)' : 'וזוקפין אותן בצדי המזבח, וראשיהן כפופין על גבי המזבח (סוכה ד, ה)'),
   draw(A, D, S) {
     const FG = GOVA1 && TNUOT && (D.phase === 'motza' || D.phase === 'gate') ? AF(A) : null, F7 = !FG && TNUOT && D.phase !== 'motza' && D.phase !== 'gate' ? AF(A) : null, u = FG ? FG.u : F7 ? F7.u : AM(A), wall = F7 ? F7.wall : A.W * 0.42, yes = FG ? FG.yes + FG.u : F7 ? F7.yes : YES(A), top = yes - AR.H * u;
@@ -598,7 +633,7 @@ export const ARAVOT_ACT = stationAct({
       for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + D.circ * Math.PI * 2; A.text('🌿', wall - AR.H * u * 0.45 + Math.cos(a) * AR.H * u * 0.7, top + AR.H * u * 0.4 + Math.sin(a) * 40, { px: 24, stroke: false }); }
       if (D.phase === 'chibut') A.text('🌿', A.W * 0.75, A.H / 2 + 10 * Math.sin(A.t * 4), { px: 60, stroke: false }); return;
     }
-    if (S.kh) { if (D.phase !== 'stand') return; const g = Math.atan2(S.b, AR.H), r = S.g * D.L, p = A.scr(-23 + S.b - Math.sin(g) * r, FL + 1 + Math.cos(g) * r, 14.4); A.disc(p.x, p.y, 13 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.disc(wall, top, 5, '#FFF6E0'); return; }
+    if (S.kh) { if (D.phase !== 'stand') return; const g = Math.atan2(S.b, AR.H), r = S.g * D.L, p = A.scr(-23 + S.b - Math.sin(g) * r, FL + 1 + Math.cos(g) * r, 14.4); A.disc(p.x, p.y, 13 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.disc(wall, top, PH9 ? 7 : 5, '#FFF6E0', '#B0242E', 2); return; }
     D.stood.forEach((r, i) => { const x = wall + 3 * u + i * 0.5 * u; willowPic(A, x, yes, Math.atan2(3, AR.H), 11, u, { s: Math.hypot(3, AR.H), bend: 0.6 }); });
     const x0 = wall + S.b * u, ang = Math.atan2(S.b, AR.H);
     if (D.phase === 'settle') { const w = D.last; willowPic(A, x0, yes, ang, D.L, u, { s: w.s, bend: 0.4 + (D.sway - D.eq) }); return; }

@@ -74,6 +74,7 @@ const CSS = `
 .fx-mg [hidden]{display:none!important}
 .fx-mg-top{display:flex;align-items:center;gap:8px;min-height:28px}
 .fx-mg-top b{font-size:18px}.fx-mg-k{font-size:12px;color:#E8C77A}.fx-mg-draft{margin-inline-start:auto;font-size:11px;color:#1C140A;background:#E8C77A;border-radius:6px;padding:1px 6px}
+.fx-mg .fx-x{min-width:44px;min-height:44px;padding:0;margin:-6px 0 -6px;margin-inline-start:auto;border-radius:12px;background:#5A3A22;color:#FFF6DA;font-size:20px}
 .fx-mg-hint{margin:4px 0 8px;font-size:15px;min-height:20px;color:#F3E6C4}
 .fx-mg canvas{display:block;width:100%;border-radius:12px;background:#2A1F12;touch-action:none;cursor:pointer}
 .fx-mg-ctl{display:flex;gap:10px;margin-top:10px;justify-content:center}
@@ -148,7 +149,7 @@ export function runFrame(game0, ctx = {}) {
       wrap.className = 'fx-mg'; wrap.dataset.kind = game.kind;
       wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', game.n);
       const btns = (game.buttons || []).map((b) => `<button type="button" class="${b.cls || 'fx-ok'}${b.hold ? ' fx-hold' : ''}" data-b="${esc(b.id)}">${esc(b.label)}</button>`).join('');
-      wrap.innerHTML = `<div class="fx-mg-sheet"><div class="fx-mg-top"><span class="fx-mg-k">${esc(ctx.kicker || game.kicker || '')}</span><b>${esc(game.n)}</b><span class="fx-mg-lv" title="הרמה עולה כשאתה מדייק">רמה ${clamp(ctx.level | 0, 0, 4) + 1}</span></div>
+      wrap.innerHTML = `<div class="fx-mg-sheet"><div class="fx-mg-top"><span class="fx-mg-k">${esc(ctx.kicker || game.kicker || '')}</span><b>${esc(game.n)}</b><span class="fx-mg-lv" title="הרמה עולה כשאתה מדייק">רמה ${clamp(ctx.level | 0, 0, 4) + 1}</span>${ctx.leave ? '<button type="button" class="fx-x" aria-label="סגור">✕</button>' : ''}</div>
         <p class="fx-mg-hint" aria-live="polite">${esc(ctx.hint || game.hint || '')}</p><div class="fx-mg-stage"><canvas tabindex="0" aria-label="${esc(game.n + ': ' + (ctx.hint || game.hint || ''))}"></canvas><div class="fx-mg-how" hidden><span>הקש כדי להתחיל</span></div></div>
         <div class="fx-mg-ctl">${btns}<button type="button" class="fx-skip" hidden>אפשר לדלג</button></div>
         <div class="fx-mg-res"><div class="fx-mg-stars"></div><div class="fx-mg-tier"></div><div class="fx-mg-acc"></div><div class="fx-mg-pbw"></div><p class="fx-mg-fact"></p>
@@ -156,6 +157,7 @@ export function runFrame(game0, ctx = {}) {
       const hand = doc.createElement('div'); hand.className = 'fx-mg-hand'; hand.innerHTML = HAND; wrap.appendChild(hand);
       (ctx.root || doc.body).appendChild(wrap);
       const cv = wrap.querySelector('canvas'), g = cv.getContext('2d');
+      { const x = wrap.querySelector('.fx-x'); if (x) x.addEventListener('click', (e) => { e.stopPropagation(); finish(calm(game.kind)); }); }   // (a game entered by choice can be left)
       const howEl = wrap.querySelector('.fx-mg-how');
       const hintEl = wrap.querySelector('.fx-mg-hint'), skipEl = wrap.querySelector('.fx-skip');
       const dpr = Math.min(2, globalThis.devicePixelRatio || 1);

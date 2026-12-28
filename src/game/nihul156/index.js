@@ -242,7 +242,7 @@ function start(g) {
     for (let i = 0; i < 16 && (phase() !== 'walk' || document.body.classList.contains('n155-busy')); i++) await new Promise((r) => setTimeout(r, 400));
     if (phase() !== 'walk') { toast('נסה שוב בעוד רגע', '#FFE9B0'); return null; }
     playing = true; document.body.classList.add('n155-busy'); snd('swoosh', 2);
-    let r = null; try { r = await R(kind, { root: document.body, level: lv | 0, seed: 1560 + Date.now() % 997, kicker, onEvent: () => {} }); } catch (e) { r = null; }
+    let r = null; try { r = await R(kind, { root: document.body, level: lv | 0, seed: 1560 + Date.now() % 997, kicker, leave: true, onEvent: () => {} }); } catch (e) { r = null; }
     playing = false; document.body.classList.remove('n155-busy');
     if (!r || r.skipped) return null;
     const stars = r.stars || (r.quality >= 0.9 ? 3 : r.quality >= 0.7 ? 2 : 1);
@@ -443,10 +443,11 @@ function start(g) {
     } catch (e) { if (!loopErr) { loopErr = 1; console.warn('[n156] loop', e && e.message); } }
   }, 1000);
 
-  setTimeout(() => {
+  setTimeout(function links(n) {
     const h = (typeof location !== 'undefined' && location.hash) || '';
+    if (/#(boq|yafo|rope|lime|sea)156/.test(h) && phase() !== 'walk' && (n | 0) < 80) { setTimeout(links, 500, (n | 0) + 1); return; }   // (the opening film closed the window again)
     if (/#boq156/.test(h)) N155.side('boq');
-    if (/#yafo156/.test(h)) goYafo(null);
+    if (/#yafo156/.test(h)) { if (W4.atJaffa(JAFFA_F).length) goYafo(null); else sheet('yafo', W4.n.yafoLv, 'נמל יפו · בודקים את הקורות'); }
     if (/#rope156/.test(h)) goRope(null);
     if (/#lime156/.test(h)) N155.side('store');
     if (/#sea156/.test(h)) tryMessenger(true);

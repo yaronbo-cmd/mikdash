@@ -214,7 +214,7 @@ export function createNihul(o = {}) {
         const R = st.regions[r] || {}, done = M.wallDone(r);
         f.conds = [
           { ok: open, txt: open ? 'האזור פתוח' : lockWhy(M, r) },
-          ...(NEED[r].rock ? [{ ok: M.rockDone(r), txt: M.rockDone(r) ? 'הסלע נבקע' : 'הסלע עוד לא נבקע', fix: 'bkia', fixN: 'מבקעים את הסלע' }] : []),
+          ...(NEED[r].rock ? [{ ok: M.rockDone(r), txt: M.rockDone(r) ? 'הסלע נבקע' : 'הסלע עוד לא נבקע', fix: 'bkia', fixN: 'מותחים חבל לסימון, ואז מבקעים את הסלע' }] : []),
           { ok: (R.pile | 0) > 0, txt: (R.pile | 0) > 0 ? `יש ${R.pile} אבנים בערימה` : 'אין אבן בערימה ליד החומה', fix: (st.blocks | 0) > 0 ? 'hovala' : 'bkia', fixN: (st.blocks | 0) > 0 ? 'מביאים אבן מהמחצבה' : 'בוקעים אבן במחצבה' },
           { ok: true, txt: `נבנו ${R.courses | 0} מתוך ${NEED[r].courses} נדבכים`, info: 1 },
         ];

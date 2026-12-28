@@ -67,7 +67,7 @@ body.h109-act .n154-need,body.h109-act .n154-bub{display:none}
 .n154-bc{position:fixed;inset:0;z-index:86;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;background:rgba(6,10,30,.25)}
 .n154-bc>div{width:min(640px,96vw);max-height:78vh;overflow:auto;border-radius:18px;border:3px solid #1B1340;background:linear-gradient(#2B3FA8,#1B2670);box-shadow:0 6px 0 #1B1340;padding:8px 12px 12px;animation:n154up .35s cubic-bezier(.3,1.5,.5,1)}
 .n154-bc .hd{display:flex;align-items:center;gap:8px;font:900 15px Heebo,system-ui}.n154-bc .hd b{background:#FFE266;color:#1B1340;border-radius:8px;padding:1px 10px}.n154-bc .hd span{opacity:.8;font-size:12.5px;flex:1}
-.n154-bc .x{border:0;background:#fff;color:#1B1340;border-radius:10px;font:900 16px Heebo;width:34px;height:34px;cursor:pointer}
+.n154-bc .x{position:relative;top:auto;left:auto;border:0;background:#fff;color:#1B1340;border-radius:10px;font:900 16px Heebo;width:34px;height:34px;cursor:pointer}
 body.h109-act .n154-boss,body.h109-act .n154-bc{display:none}
 .n154-hist{font-weight:700;font-size:12.5px;opacity:.9;line-height:1.7;margin-top:8px}
 `;
@@ -177,10 +177,11 @@ function start(g) {
       ${plan()}${chain}<div class="n154-tk">${Object.entries(TASKS).map(([k, T]) => { const c = W.canTask(k); return `<button class="b41-btn${pick.task === k ? ' on' : ''}${c.ok ? '' : ' off'}" data-a="task" data-k="${k}"><b>${k === 'chatziva' ? '⛏' : '🪨'} ${esc(T.n)}</b><small>${esc(c.ok ? T.why : c.why)}</small></button>`; }).join('')}</div>
       <div class="n154-sz">${[2, 3, 4, 5].map((n) => `<button class="b41-btn${pick.size === n ? ' on' : ''}" data-a="size" data-k="${n}">${n}<small>${W.shiftCost(n)} 🪙</small></button>`).join('')}</div>
       <div class="n154-men">${'👷'.repeat(pick.size)}</div>${can.ok ? after : ''}
-      <div class="n154-go"><button class="b41-btn ${rich && can.ok && !rest() ? 'y' : 'w'}" data-a="fund">${rest() ? 'שבת: ההר שובת' : !can.ok ? esc(can.why) : rich ? `ממן משמרת · ${cost} 🪙` : `חסרים ${cost - p.dinars} דינרים`}</button></div>
+      <div class="n154-go"><button class="b41-btn ${can.ok && !rest() ? 'y' : 'w'}" data-a="${!rich && can.ok && !rest() ? 'earn' : 'fund'}">${rest() ? 'שבת: ההר שובת' : !can.ok ? esc(can.why) : rich ? `ממן משמרת · ${cost} 🪙` : `חסרים ${cost - p.dinars} דינרים · לעבודה שמביאה נקודות ›`}</button></div>
       <div class="b41-note" style="margin-top:8px;font-size:12.5px">אין לכם דינרים? בונים הכול בידיים: כל עבודה מביאה נקודות, וכל 1,000 נקודות הן דינר.</div>${hist()}`;
     map.task = (k) => { pick.task = k; K.snd('tap', { level: 1 }); drawCrews(s, body, map); };
     map.size = (k) => { pick.size = Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, +k || 3)); K.snd('tap', { level: 1 }); drawCrews(s, body, map); };
+    map.earn = () => { try { U.closeHome(); } catch (e) { /* */ } setTimeout(() => { try { D().goTo(); } catch (e) { /* */ } }, 300); };
     map.fund = () => {
       const r = W.fund('f' + Date.now().toString(36), pick.size, pick.task);
       if (!r.ok) { K.snd('creak', { level: 1 }); toast(r.why || 'לא אפשרי עכשיו', '#FFA23A'); return; }
@@ -223,7 +224,7 @@ function start(g) {
       if (e.target === bossCard) { closeBoss(); return; }
       const b = e.target.closest('[data-a]'); if (!b) return; e.stopPropagation();
       if (b.dataset.a === 'x') { closeBoss(); return; }
-      const f = map[b.dataset.a]; if (typeof f === 'function') { f(b.dataset.k); if (b.dataset.a === 'work' || b.dataset.a === 'fund' && W.n.shift) setTimeout(closeBoss, 900); }
+      const f = map[b.dataset.a]; if (typeof f === 'function') { f(b.dataset.k); if (b.dataset.a === 'earn') closeBoss(); else if (b.dataset.a === 'work' || b.dataset.a === 'fund' && W.n.shift) setTimeout(closeBoss, 900); }
     });
     draw();
   }
@@ -244,7 +245,7 @@ function start(g) {
       let x = P.x, yy = P.y, edge = 0; if (P.z > 1) { x = -x; yy = -Math.abs(yy) - 1; }
       if (P.z > 1 || Math.abs(x) > 0.9 || yy < -0.85 || yy > 0.9) { const k = Math.max(Math.abs(x) / 0.84, Math.abs(yy) / 0.74, 1); x /= k; yy /= k; edge = x < 0 ? -1 : 1; }
       bossChip.style.left = ((x * 0.5 + 0.5) * innerWidth) + 'px'; bossChip.style.top = ((-yy * 0.5 + 0.5) * innerHeight) + 'px';
-      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; bossChip.classList.toggle('mini9', mini); if (mini) { bossChip.style.left = (edge < 0 ? 44 : innerWidth - 44) + 'px'; bossChip.style.top = '150px'; } else if (ph) bossChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
+      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; bossChip.classList.toggle('mini9', mini); if (mini) { bossChip.style.left = (edge < 0 ? 138 : innerWidth - 138) + 'px'; bossChip.style.top = '136px'; } else if (ph) bossChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
       bossChip.dataset.edge = edge;
       const sh = W.n.shift;
       bossChip.innerHTML = `${bossChip.dataset.edge === '-1' ? '<b>◀</b>' : ''}<i>👷</i><span>רב הפועלים<small>${sh ? `${sh.size} פועלים ${esc(TASKS[sh.task].verb)}` : 'צריך ידיים? שלח צוות'}</small></span>${bossChip.dataset.edge === '1' ? '<b>▶</b>' : ''}`;
@@ -270,6 +271,15 @@ function start(g) {
     const gg = gangOf(); const m = msgMan; msgMan = null; if (!gg || !m) return;
     gg.setRole(m, 'walk'); const p = m.a; gg.walkTo(m, p.x + (p.x > 0 ? 1 : -1) * 24, p.z + 18, 3.4).then(() => gg.remove(m));
   }
+  /** what he offered comes on foot: his friends carry the stones to the child's feet, lay them down and go */
+  function stonesIn(n) {
+    const gg = gangOf(), h = heroXZ(); if (!gg || !h || !(n > 0)) return;
+    const a = Math.atan2(h.z, h.x) + 0.6;
+    for (let i = 0; i < Math.min(3, n); i++) {
+      const sx = h.x + Math.cos(a) * (15 + i * 2.6), sz = h.z + Math.sin(a) * (15 + i * 2.6), w = gg.add(sx, sz, { variant: 'pilgrim', role: 'walk', item: 'stone', crew: 1 }); if (!w) continue;
+      gg.walkTo(w, h.x + Math.cos(a) * (3.4 + i * 1.8), h.z + Math.sin(a) * (3.4 + i * 1.8), 4).then(() => { try { K.snd('stone', { level: 1 }); gg.setRole(w, 'walk', { item: null }); gg.walkTo(w, sx, sz, 3.6).then(() => gg.remove(w)); } catch (e) { /* */ } });
+    }
+  }
   function showCard(E) {
     closeCard(); try { bub.style.display = 'none'; need.style.display = 'none'; } catch (e) { /* */ }
     card = document.createElement('div'); card.className = 'n154-msg';
@@ -284,6 +294,7 @@ function start(g) {
       if (!r.ok) return;
       K.snd('coin', { level: 2 });
       const now = r.got.filter((x) => x.k === 'store').reduce((a, x) => a + x.n, 0), later = r.got.filter((x) => x.k === 'later').reduce((a, x) => a + x.n, 0), look = r.got.find((x) => x.k === 'look');
+      stonesIn(now);
       const yy = r.got.reduce((a, x) => a + (x.y | 0), 0);
       toast(now || yy ? `+${now} 🪨 למחסן ההר${yy ? ` · ${yy} בחצר` : ''}` : later ? `${later} 🪨 אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)} ומעלה` : look ? (look.kind === 'sash' ? '✨ פועלי ההר יחגרו את החגורה במשמרת הבאה' : `✨ ${look.v} הסימן של צוות ההר`) : '✓');
       try { U.barsUpdate(); } catch (e) { /* */ }
@@ -396,9 +407,10 @@ function start(g) {
   });
   setInterval(() => { try { if (W.opening()) persist(); crewSync(); pillSync(); needSync(); backSync(); if (!card && !gateEl) { if (!W.current()) tryMessenger(false); bubSync(); } else if (phase() !== 'walk') closeCard(); if (!W.current() && msgMan) messengerOut(); } catch (e) { /* */ } }, 1500);
 
-  setTimeout(() => {
+  setTimeout(function links(n) {
     const h = (typeof location !== 'undefined' && location.hash) || '';
-    if (/#crews154/.test(h)) U.screen('crews');
+    if (/#msg154/.test(h) && phase() !== 'walk' && (n | 0) < 80) { setTimeout(links, 500, (n | 0) + 1); return; }
+    if (!OLAM && /#crews154/.test(h)) U.screen('crews');
     if (/#msg154/.test(h)) { W.n.works = Math.max(1, W.n.works); W.n.lastWork = -1; tryMessenger(true); }
   }, 2600);
   try { globalThis.__N154 = { W, crewSync, openBoss: OLAM ? openBoss : null, /* ── nihul-olam ── */ tryMessenger, showCard, /* ── b155 ── (wave 3 reads them) ── /b155 ── */ stones, stat, needNow, bub: () => bub.style.display !== 'none', backTo: () => backTo, n150: () => (globalThis.__N150 && globalThis.__N150.model) || N150 }; } catch (e) { /* */ }

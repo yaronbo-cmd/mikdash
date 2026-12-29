@@ -784,7 +784,7 @@ export function createWater(ctx = {}) {
   const landedPt = (s) => (s.open ? s.age >= s.tl : s.cage < s.tl);
   function writeKiyor() {
     // the basin's surface, moving gently (the batch's flat disc lies under it)
-    disc(KIND.SURF, KX, K.rim - 0.13 - kiyorSt.lower, KZ, 2.2, 0.3, C_BASIN, 1);
+    if (OLD) disc(KIND.SURF, KX, K.rim - 0.13 - kiyorSt.lower, KZ, 2.2, 0.3, C_BASIN, 1);
     // wet paving where the streams fall, drying slowly
     for (const sp of spig) if (sp.wet > 0.01) { const r = 2.37 + 0.35 + 0.6 * sp.flow, x = KX + sp.c * r, z = KZ + sp.s0 * r; disc(KIND.WET, x, ground(x, z) + 0.006, z, 0.55 + 0.35 * sp.wet, sp.k * 0.37, C_WATER, sp.wet); }
     // splashes: foam and droplets where each stream lands (on the paving, or on the hands)

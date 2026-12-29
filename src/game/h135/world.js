@@ -97,7 +97,7 @@ const SEATG = (T) => SEATG0 || (SEATG0 = (() => { const g = new T.CylinderGeomet
 const HOLEG = (T) => HOLEG0 || (HOLEG0 = (() => { const g = new T.CircleGeometry(0.065, 12); g.rotateY(Math.PI / 2); return g; })());
 function kiyor(X, Mt, st) {
   const T = X.THREE, g = new T.Group(); g.name = 'h135-kiyor';
-  const good = kiyor12(() => { SH12.key = ''; }), R1 = good ? RIM : K.r1; if (good) g.add(SH12.rest ? finished(good) : good.bowl());
+  const good = kiyor12(() => { SH12.key = ''; jT = 0; }), R1 = good ? RIM : K.r1; if (good) g.add(SH12.rest ? finished(good) : good.bowl());
   if (!good) {
   const geo = kiyorGeo(T), out = new T.Mesh(geo, Mt.y12copper), inn = new T.Mesh(geo, Mt.y12copperIn);
   out.castShadow = true; g.add(out); g.add(inn);
@@ -337,18 +337,18 @@ export function initWorld(X) {
 }
 let jT = 0;
 export function frameWorld(dt, X, loop) {
-  if (!SH12.X) return; SH12.M = X.M;
+  if (!SH12.X) return; const M = SH12.rest ? SH12.M : X.M; SH12.M = M;   // ── maavar ── (at rest X.M is another stage's, or none: the laver was never drawn again when its model came)
   const now = performance.now(); if (loop && now - (SH12.lastF || 0) < 80) return; if (!loop) SH12.lastF = now;
-  jT -= dt; if (jT <= 0) { jT = 0.4; modelHide(X); floorSet(X); wallsSet(X); sync(X, X.M); }
+  jT -= dt; if (jT <= 0) { jT = 0.4; modelHide(X); floorSet(X); wallsSet(X); sync(X, M); }
   // (no act holds the machine: the kiyor rises back slowly after a descent, or stays down while it is sunk for the night)
   if (!SH12.hold) {
-    const st = X.M && X.M.st, want = st && st.sunk && !SH12.rest ? K.travel : 0;   // (sunk until the morning: in the stages after it, it is up again)
+    const st = M && M.st, want = st && st.sunk && !SH12.rest ? K.travel : 0;   // (sunk until the morning: in the stages after it, it is up again)
     if (Math.abs(SH12.d - want) > 1e-3) { const v = 0.6 * dt, dd = Math.max(-v, Math.min(v, want - SH12.d)); SH12.d += dd; SH12.ang += dd * Math.PI * 2; }
     SH12.brake = Math.max(0, SH12.brake - dt * 2);
   }
   if (SH12.W) SH12.W.tick(dt);
   pose();
 }
-export function restWorld(X, M) { mats12(X); SH12.X = X; SH12.M = M; SH12.rest = true; modelHide(X); floorSet(X); wallsSet(X); if (!SH12.g) build(X); SH12.d = 0; SH12.key = ''; sync(X, M); try { if (!SH12.tick) { SH12.tick = true; const go = () => { try { frameWorld(1 / 60, SH12.X, true); } catch (e) { /* */ } if (SH12.restLoop) requestAnimationFrame(go); }; SH12.restLoop = true; requestAnimationFrame(go); } } catch (e) { /* */ } }
+export function restWorld(X, M) { mats12(X); SH12.X = X; SH12.M = M; SH12.rest = true; try { window.__H135_SH = SH12; } catch (e) { /* */ } modelHide(X); floorSet(X); wallsSet(X); if (!SH12.g) build(X); SH12.d = 0; SH12.key = ''; sync(X, M); try { if (!SH12.tick) { SH12.tick = true; const go = () => { try { frameWorld(1 / 60, SH12.X, true); } catch (e) { /* */ } if (SH12.restLoop) requestAnimationFrame(go); }; SH12.restLoop = true; requestAnimationFrame(go); } } catch (e) { /* */ } }
 export function finalWorld(X) { if (!SH12.X) return; SH12.key = ''; sync(X, X.M); }
 export { pose };

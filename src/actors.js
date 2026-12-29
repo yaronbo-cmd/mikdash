@@ -24,6 +24,8 @@ import { inRoom } from './game/olam/knisa-room.js';
 import { lump } from './game/olam/tnu-even.js';
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
+import { kliMesh } from './game/dmuyot/kelim.js';   // ── kelim29 ──
+import { kelim29 } from './game/olam/kelim-olam.js';   // ── kelim29 ──
 import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
 
 import { rigPart, rigMaterial, rigMesh, rigWrite, rigEnd, merge, sph, cyl, rod, box, tube, lathe, lambStatic } from './animals.js';
@@ -262,6 +264,7 @@ const ITEM_POSE = `
     R = mat3(1.0); T = vec3(0.0);
     float aItem = floor((aBone + 0.5) / 8.0), bn = aBone - aItem * 8.0;
     if (abs(aItem - iA.x) > 0.5 || (bn > 0.5 && bn < 1.5 && iA.z < 0.5)) { R = mat3(0.0); return; }
+    if (iA.w < -0.5 && bn < 0.5) { R = mat3(0.0); return; }   // ── kelim29 ── (the vessel's body is our model: only its blood, coals or flame here)
     if (bn > 1.5 && bn < 2.5) { float f = 1.0 + 0.18 * sin(iB.x * 17.0) * sin(iB.x * 7.3); R = mat3(f, 0.0, 0.0, 0.0, f, 0.0, 0.0, 0.0, f); T = vec3(0.0, 0.95, 0.1) * (1.0 - f); }
     if (bn > 2.5 && bn < 3.5) T.x += iA.w;
     if (bn > 3.5) T.x -= iA.w;
@@ -298,6 +301,33 @@ export function createActors(ctx) {
   const itemMat = rigMaterial('item', ITEM_POSE);
   const items = rigMesh(merge(itemParts), itemMat, MAXI); items.name = 'items'; scene.add(items);
   const ITEM_ID = {}; ITEMS.forEach((k, i) => { ITEM_ID[k] = i; });
+  // ── kelim29 (29.12.2026) ── ירון: "צריך להחליף את כל הכלים הישנים". A held vessel we own a model of is drawn by that model, in the very box
+  //  the old one filled (its longest side, its floor, its middle; [file, metal, inner turn]); the old instance keeps only its contents (the
+  //  blood, the coals). ?kelim29=0 or ?kelim=0 = the old vessels.
+  const KLI29 = { mizrak: ['42-mizrak-v3', 1], kaf: ['46-kaf-v4', 1], bazach: ['47-bazach-v3', 1], teni: ['48-teni-v3', 1], kuz: ['49-kuz-v3', 1],
+    kalpi: ['57-kalpi-v3', 0], machta: ['43-machta-v3', 1, -Math.PI / 2], machtaGold: ['43-machta-v3', 1, -Math.PI / 2] };
+  const K29 = { on: kelim29(), box: {}, pool: new Map(), seen: new Set(), g: null }; try { (globalThis.__K29 = globalThis.__K29 || []).push(K29); } catch (e) { /* */ }
+  function box29(id) {
+    if (K29.box[id]) return K29.box[id];
+    const b = new THREE.Box3(), v = new THREE.Vector3();
+    for (const q of ITEM_DEF[id].build()) { const P = q.attributes.position, B = q.attributes.aBone; for (let k = 0; k < P.count; k++) if (B.getX(k) < 0.5) b.expandByPoint(v.fromBufferAttribute(P, k)); }
+    const z = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+    return (K29.box[id] = { len: Math.max(z.x, z.y, z.z), x: c.x, y: b.min.y, z: c.z });
+  }
+  function kli29(key, id, x, y, z, yaw, tilt, sc) {
+    const K = K29.on && KLI29[id]; if (!K) return false;
+    let e = K29.pool.get(key);
+    if (!e || e.id !== id) {
+      if (e) e.w.removeFromParent();
+      if (!K29.g) { K29.g = new THREE.Group(); K29.g.name = 'kelim29-held'; scene.add(K29.g); }
+      const bx = box29(id), w = new THREE.Group(), k = kliMesh(K[0], { len: bx.len, metal: K[1], yaw: K[2] || 0 });
+      k.position.set(bx.x, bx.y, bx.z); w.add(k); w.rotation.order = 'YXZ'; K29.g.add(w); e = { id, w }; K29.pool.set(key, e);
+    }
+    e.w.visible = true; e.w.position.set(x, y, z); e.w.rotation.set(tilt || 0, yaw || 0, 0); e.w.scale.setScalar(sc); K29.seen.add(key);
+    return true;
+  }
+  function end29() { if (!K29.g) return; for (const [key, e] of K29.pool) if (!K29.seen.has(key)) { if (key.alive === false || (key.visT !== undefined && props.indexOf(key) < 0)) { e.w.removeFromParent(); K29.pool.delete(key); } else e.w.visible = false; } K29.seen.clear(); }
+  // ── /kelim29 ──
   items.userData.n = 0;
 
   const list = [];
@@ -538,10 +568,10 @@ export function createActors(ctx) {
       if (p.vis !== p.visT) { const dir = p.visT > p.vis ? 1 : -1; p.vis += dir * dt / 0.35; if ((dir > 0 && p.vis >= p.visT) || (dir < 0 && p.vis <= p.visT)) p.vis = p.visT; }
       if (p.vis <= 0.001 || (ONLY !== null && older(p))) continue;
       if (camera) { sp.center.set(p.x, p.y, p.z); sp.radius = 1.5; if (!fr.intersectsSphere(sp)) continue; }
-      IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = 0; IB[0] = T;
+      IA[0] = ITEM_ID[p.item]; IA[1] = p.tilt || 0; IA[2] = p.fill || 0; IA[3] = kli29(p, p.item, p.x, p.y, p.z, p.yaw || 0, p.tilt || 0, (p.s || ACTOR_S) * p.vis) ? -1 : 0; IB[0] = T;   // ── kelim29 ──
       rigWrite(items, ni++, p.x, p.y, p.z, p.yaw || 0, (p.s || ACTOR_S) * p.vis, null, IA, IB, IC, null);
     }
-    rigEnd(items, ni);
+    rigEnd(items, ni); end29();   // ── kelim29 ──
     // ── m168 ── (the held item and the lead rope, as before: moved into a function so a person drawn as a Meshy figure keeps them)
     function drawItem(a, i) {
       const sc = a.s * (a.vis < 1 ? Math.max(0.001, a.vis) : 1);
@@ -554,7 +584,7 @@ export function createActors(ctx) {
         if (a.hand7) V.set(a.hand7[0], a.hand7[1], a.hand7[2]);   // ── tzevet-7 ──
         V.y += (def.y || 0) * a.s + (a.hold === 'two' || a.hold === 'arms' ? 0.12 * a.s : 0);
         IA[0] = ITEM_ID[a.item]; IA[1] = a.tilt + (a.hold === 'blow' ? -0.45 - a.bow : 0); IA[2] = a.fill; IA[3] = a.hold === 'cymbals' ? Math.max(0, a.handL.distanceTo(a.handR) / a.s * 0.5 - 0.06) : 0;
-        IB[0] = T + i * 1.7;
+        IB[0] = T + i * 1.7; if (kli29(a, a.item, V.x, V.y, V.z, a.yaw, IA[1], sc)) IA[3] = -1;   // ── kelim29 ──
         rigWrite(items, ni++, V.x, V.y, V.z, a.yaw, sc, null, IA, IB, IC, null);
         a.hand.copy(V);
       } else if (!a.item) { armLocal(a, -1, HANDR, SHR, _e); toWorld(a, _e, a.hand); }

@@ -9,7 +9,8 @@ import { lampPillar, lampArm, lampBowl } from './game/olam/tnu-etz.js';
 import { OR } from './game/olam/tnu-or.js';
 import { lump, logGeo } from './game/olam/tnu-even.js';
 import { salt as salt10, hides as hides10, shofarot as shofarot10 } from './game/olam/tnu-lishkot.js';   // ── tzevet-10 ──
-import { BEIT } from './game/olam/tnu-beit.js';   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
+import { BEIT } from './game/olam/tnu-beit.js';
+import { kelim29, OLAM29 } from './game/olam/kelim-olam.js';   // ── kelim29 ──   // ── tzevet-5 ── (batch 3, ?beit=0 = as before)
 import { AMUDIM, ZAHAV, buildChazit } from './game/olam/tnu-chazit.js';   // ── knisa ── (the front's four columns, ?amudim=0 = without)
 import * as THREE from 'three';
 import { rng } from './util.js';
@@ -39,6 +40,7 @@ export function carve(out, b, holes) {
 }
 
 export function buildTemple(B, P) {
+  const K29 = BEIT && kelim29();   // ── kelim29 ── (29.12: the vessels that were boxes, drawn by our models)
   const { box, cornice, wall, door, gate } = mkParts(B);
   const S = (id) => B.stage(id);
 
@@ -200,7 +202,9 @@ export function buildTemple(B, P) {
   for (let k = 0; k < 8; k++) { const x = -52 + 4 * k; box('wmarble', x - 0.4, 16, -60.4, x + 0.4, 19.6, -59.6, 16); }
   box('cedar', -52.6, 19.6, -60.45, -23.4, 20.5, -59.55, -999);
   for (let k = 0; k < 8; k++) for (let q = 0; q < 3; q++) { const x = -52.9 + 4 * k + q * 0.9; box('iron', x - 0.06, 18.8, -60.02, x + 0.06, 19.6, -59.98, -999); }
-  for (let k = 0; k < 7; k++) { const x = -50 + 4 * k; box('wmarble', x - 0.35, 16, -56.3, x + 0.35, 17.2, -55.7, 16); box('wmarble', x - 1.3, 17.2, -56.8, x + 1.3, 17.5, -55.2, -999); }
+  for (let k = 0; k < 7; k++) { const x = -50 + 4 * k;
+    if (K29) { OLAM29.push({ id: '71-shulchan-shayish-v3', stage: 'lishka', x, y: 16, z: -56, o: { h: 1.5, w: 2.6, d: 1.6, rough: 0.35 } }); continue; }   // ── kelim29 ── (the marble table we own, olam/kelim-olam.js; ?kelim29=0 = the two boxes)
+    box('wmarble', x - 0.35, 16, -56.3, x + 0.35, 17.2, -55.7, 16); box('wmarble', x - 1.3, 17.2, -56.8, x + 1.3, 17.5, -55.2, -999); }
   P('slaughter', -54, 16, -62, -22, 21, -27);
 
   /* ───────── The Kiyor, between the Ulam and the altar, drawn to the south (Middot 3:6) ───────── */

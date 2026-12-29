@@ -635,7 +635,9 @@ function buildAltarService(B, box, S) {
 
 function buildUlamItems(B, box) {
   // the two tables at the entrance of the house, marble and gold (Menachot 11:7); which is north: illustration
+  const K29 = kelim29(), ST29 = BEIT ? 'kodesh:kli' : 'ulam';   // ── kelim29 ── (the table we own, in marble and in gold; ?kelim29=0 = the boxes)
   const table = (k, x, z) => {
+    if (K29) { OLAM29.push({ id: '71-shulchan-shayish-v3', stage: ST29, x, y: 22, z, o: k === 'gold' ? { h: 1.5, w: 2.1, d: 1.1, yaw: Math.PI / 2, metal: 1 } : { h: 1.5, w: 2.1, d: 1.1, yaw: Math.PI / 2, rough: 0.35 } }); return; }
     box(k, x - 0.55, 23.38, z - 1.05, x + 0.55, 23.5, z + 1.05, -999);
     box(k, x - 0.5, 23.2, z - 1, x + 0.5, 23.38, z + 1, -999);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(k, x + sx * 0.42 - 0.07, 22, z + sz * 0.92 - 0.07, x + sx * 0.42 + 0.07, 23.2, z + sz * 0.92 + 0.07);

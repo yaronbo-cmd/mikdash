@@ -70,7 +70,10 @@ function nightPit(X, Mt, D) {
   cav(box(X, Mt.y12pitWall, x0 - t, F - 0.01, z0 - t, x0, top(x0) - 0.002, z1 + t, g)); cav(box(X, Mt.y12pitWall, x1, F - 0.01, z0 - t, x1 + t, top(x1) - 0.002, z1 + t, g));
   g.visible = false; D.add(g); return g;
 }
-const stepsOver = (X) => { let y = false; X.props.root.traverse((o) => { if (!y && o.name === 'h136-step') { y = true; for (let p = o; p; p = p.parent) if (!p.visible) y = false; } }); return y; };
+let STEP = null, stepWait = 0;
+/** do the Ulam's steps stand over the pit now? (asked each time: they are built after the laver, under their own stage's root) */
+const stepsOver = (X) => { let root = X.props.root; while (root.parent) root = root.parent; const live = () => { let p = STEP; while (p && p !== root) { if (!p.visible) return false; p = p.parent; } return !!p; };
+  if (STEP && live()) return true; if (stepWait-- > 0) return false; stepWait = 20; STEP = null; root.traverseVisible((o) => { if (!STEP && o.name === 'h136-step') STEP = o; }); return !!STEP; };
 function pit(X, Mt, D, st) {
   hole(X, D, P.box, P.floor, Mt.y12pitWall, Mt.y12pitFloor);
   // the low stone rim round it (a wall for him)
@@ -285,7 +288,7 @@ function pose() {
   const d = SH12.d;
   if (R.knobs && kiyor12()) for (const k of R.knobs) if (k.userData.rod) k.userData.rod.visible = d < 0.05;
   if (SH12.stone) SH12.stone.visible = d < 0.05;
-  if (SH12.night) { const on = d >= 0.05; if (on && !SH12.night.userData.on) SH12.night.userData.over = stepsOver(SH12.X); SH12.night.userData.on = on; SH12.night.visible = on && SH12.night.userData.over; }
+  if (SH12.night) SH12.night.visible = d >= 0.05 && stepsOver(SH12.X);
   if (R.kiyor) { R.kiyor.position.y = K.y0 - d; R.kiyor.rotation.z = SH12.sway || 0; }
   if (R.axle) R.axle.rotation.z = -SH12.ang;
   const nW = 2 + 9 * Math.max(0, 1 - d / K.travel);   // (the coils still wound, continuous)

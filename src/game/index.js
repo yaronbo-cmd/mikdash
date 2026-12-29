@@ -208,6 +208,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h111 ── the whole of stage 02 on its own page (window.__H111_FULL, or ?stage=2 / #stage=2): a fresh game with the Mount done
   const H11_FULL = (() => { try { return !!globalThis.__H111_FULL || /[?&#]stage=2\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')); } catch (e) { return false; } })();
   if (H11_FULL && !H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
+  try { if (H11_FULL && /[?&#]shava\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''))) globalThis.__SHAVA = true; } catch (e) { /* */ }   // ── maavar ── (#stage=2#shava: the film before stage 02, olam/maavar-shava.js)
   // ── h112 ── a stage-03 minigame's own page, and the whole of stage 03 on its own page (window.__H112_FULL, or ?stage=3 / #stage=3):
   // a fresh game with the Mount and the courts' wall done
   const H12_ONLY = ['posts', 'slab', 'warn', 'steps', 'close'].includes(H9_ONLY);

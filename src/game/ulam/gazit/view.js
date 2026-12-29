@@ -12,6 +12,8 @@ import { makeGame, N, EMPTY, STONE, MARKED, ROCK, CRACKED, LOG, endlessBars } fr
 import { gazitArt, lin, rad, GOLD, hueOf } from './art.js';
 
 export const LIFT = 66;
+/** (bodkim 22) how high the stone floats over the finger: near the bottom of the screen it comes down to the finger, or a single stone never reached the lowest row */
+export const liftAt = (y, H) => LIFT * Math.max(0, Math.min(1, (H - 8 - y) / (LIFT + 14)));
 const OLD_GHOST = false;
 const OLD_HUD = false;   // ── u142 review round 1 ── the small goal rows are replaced by drawGoal142 (a big number and the three marks)   // ── u142 review round 1 ── the flat gold ghost is replaced by the stone's own art + a gold outline   // a finger and a half above the touch (a finger ≈ 44 dp)
 const now = () => (globalThis.performance ? performance.now() : Date.now());
@@ -112,7 +114,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
     const shapeOf = (slot) => SHAPES[game.tray[slot]];
     function dropCell(d) {
       const sh = shapeOf(d.slot);
-      const left = d.x - (sh.w * cs) / 2, top = d.y - LIFT - (sh.h * cs) / 2;
+      const left = d.x - (sh.w * cs) / 2, top = d.y - liftAt(d.y, H) - (sh.h * cs) / 2;
       return { r: Math.round((top - by) / cs), c: Math.round((left - bx) / cs) };
     }
 
@@ -226,14 +228,14 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       const p = pt(e); drag.x = p.x; drag.y = p.y;
       const d = drag; drag = null;
       const { r, c } = dropCell(d);
-      if (!game.fits(d.slot, r, c) || !onDrop(d.slot, r, c)) { backs.push({ slot: d.slot, x: d.x, y: d.y - LIFT, t0: now() }); sfx('gazit-back'); }
+      if (!game.fits(d.slot, r, c) || !onDrop(d.slot, r, c)) { backs.push({ slot: d.slot, x: d.x, y: d.y - liftAt(d.y, H), t0: now() }); sfx('gazit-back'); }
     }
     const backs = [];
     const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     cv.addEventListener('pointerdown', onDown);
     cv.addEventListener('pointermove', onMove);
     cv.addEventListener('pointerup', onUp);
-    cv.addEventListener('pointercancel', (e) => { if (drag && e.pointerId === drag.id) { backs.push({ slot: drag.slot, x: drag.x, y: drag.y - LIFT, t0: now() }); drag = null; } });
+    cv.addEventListener('pointercancel', (e) => { if (drag && e.pointerId === drag.id) { backs.push({ slot: drag.slot, x: drag.x, y: drag.y - liftAt(drag.y, H), t0: now() }); drag = null; } });
     pauseBtn.addEventListener('click', () => { if (over) return; paused = true; ov.classList.add('on'); sfx('gazit-pause'); });
     ov.addEventListener('click', (e) => {
       const a = e.target && e.target.getAttribute && e.target.getAttribute('data-a');
@@ -581,7 +583,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       }
       if (drag) {
         const sh = shapeOf(drag.slot), grow = ease((t - drag.t0) / 120), s = tcs + (cs - tcs) * grow;
-        const x = drag.x - (sh.w * s) / 2, y = drag.y - LIFT * grow - (sh.h * s) / 2;
+        const x = drag.x - (sh.w * s) / 2, y = drag.y - liftAt(drag.y, H) * grow - (sh.h * s) / 2;
         g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 18; g.shadowOffsetY = 12;
         drawShape(sh, x, y, s, hueOf(sh.key), drag.ok ? 0.62 : 1);   // ── u142 review round 1 ── see-through over a legal place, so the ghost shows
         g.restore();
@@ -669,7 +671,7 @@ export function playGazit({ root, def, title = '', intro = '', sfx = () => {}, h
       layout: () => ({ W, H, bx, by, cs, B, slots: slots.map((s) => ({ ...s })), hud: { ...hud } }),
       /** where to press for a tray slot, and where to let go so that the slot's stone lands with its top-left at (r, c) */
       grab: (slot) => ({ x: slots[slot].x + slots[slot].w / 2, y: slots[slot].y + slots[slot].h / 2 }),
-      dropAt: (slot, r, c) => { const sh = shapeOf(slot); return { x: bx + c * cs + (sh.w * cs) / 2, y: by + r * cs + (sh.h * cs) / 2 + LIFT }; },
+      dropAt: (slot, r, c) => { const sh = shapeOf(slot), t = by + r * cs + (sh.h * cs) / 2; let y = t + LIFT; for (let k = 0; k < 40; k++) y += (t - (y - liftAt(y, H))) * 0.5; return { x: bx + c * cs + (sh.w * cs) / 2, y }; },
       get over() { return over; },
     };
   });

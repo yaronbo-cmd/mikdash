@@ -40,7 +40,7 @@ function css() {
   if (document.getElementById('m147-css')) return;
   const s = document.createElement('style'); s.id = 'm147-css';
   s.textContent = `.m147{position:fixed;inset:0;z-index:9000;direction:rtl;font-family:"Heebo",sans-serif}
-.m147 .u-btn{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}.m147 .u-btn.u-press{transform:scale(.94)}
+.m147 .u-btn{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}.m147 .u-btn.u-press{scale:.94}
 .mh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#5A3E22,#24160A);color:#FFF4D8;display:flex;flex-direction:column}
 .mh-top{display:flex;align-items:center;gap:12px;padding:8px 14px}.mh-top h2{margin:0;font-size:22px;font-weight:900}.mh-top small{opacity:.7}.mh-purse{margin-inline-start:auto;min-width:120px}
 .mh-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 16px 16px;min-height:0}

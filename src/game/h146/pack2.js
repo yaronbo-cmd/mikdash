@@ -137,7 +137,8 @@ export function makePack02N(env = {}) {
       return (async () => {
         st.intro = 1; X.save();
         try { initWorld(X); } catch (e) { /* */ }
-        if (!globalThis.__NO_OPENING || globalThis.__H146_OPEN) {
+        let film = false; if (!globalThis.__NO_OPENING || globalThis.__H146_OPEN || globalThis.__SHAVA) try { near(X, true); const { maavarShava } = await import('../olam/maavar-shava.js'); film = await maavarShava(X); } catch (e) { console.warn('[h146] shava', e && e.message); } finally { near(X, false); }   // ── maavar ── (the light of each one: those who came up to build; ?maavar=0 = without)
+        if (!film && (!globalThis.__NO_OPENING || globalThis.__H146_OPEN)) {
           near(X, true);
           const [I0, I1] = BOOK.s02.cam.intro;
           X.line('חומת העזרה: השרטוט הזהוב של ארבע הצלעות נדלק על ההר. כל אבן שתורידו תחליף בו זהב באבן', 0);

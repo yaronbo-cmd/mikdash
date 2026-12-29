@@ -46,14 +46,19 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
     const fingerFor = (x, y) => (y + OFF <= Hh - 2 - OFF ? { x, y: y + OFF } : { x, y: Math.min(Hh - 1, (y + Hh - 2) / 2) });
 
     // ── input ──
-    const drag = { id: null, sx: 0, sy: 0, x: 0, y: 0, moved: false, t0: 0, post: null, seg: null, line: null, end: null, tip: null };
+    const drag = { id: null, sx: 0, sy: 0, x: 0, y: 0, moved: false, t0: 0, post: null, seg: null, line: null, end: null, tip: null, no: null, bad: false };
+    /** a line that was not taken: { x0, y0, x1, y1, t } — it turns red and springs back to its post */
+    let spring = null;
     const postAt = (wx, wy, r) => { let best = null, bd = r * r; for (const p of Object.values(M.posts)) { if (!p.on) continue; const d = (p.x - wx) ** 2 + (p.y - wy) ** 2; if (d < bd) { bd = d; best = p.id; } } return best; };
     const segAt = (wx, wy, r) => {
       let best = null, bd = r;
       for (const ln of M.activeLines()) for (let i = 1; i < ln.posts.length; i++) {
-        const A = M.posts[ln.posts[i - 1]], B = M.posts[ln.posts[i]], dx = B.x - A.x, dy = B.y - A.y, l2 = dx * dx + dy * dy;
-        const t = Math.max(0.12, Math.min(0.88, ((wx - A.x) * dx + (wy - A.y) * dy) / l2)), d = Math.hypot(A.x + dx * t - wx, A.y + dy * t - wy);
-        if (d < bd) { bd = d; best = { line: ln.id, seg: i - 1 }; }
+        const P = M.wayOf(ln.posts[i - 1], ln.posts[i]).pts;
+        for (let j = 1; j < P.length; j++) {
+          const [ax, ay] = P[j - 1], dx = P[j][0] - ax, dy = P[j][1] - ay, l2 = dx * dx + dy * dy || 1;
+          const t = Math.max(j === 1 ? 0.12 : 0, Math.min(j === P.length - 1 ? 0.88 : 1, ((wx - ax) * dx + (wy - ay) * dy) / l2)), d = Math.hypot(ax + dx * t - wx, ay + dy * t - wy);
+          if (d < bd) { bd = d; best = { line: ln.id, seg: i - 1 }; }
+        }
       }
       return best;
     };
@@ -62,7 +67,7 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
       if (ended || !running || scene || M.phase !== 'play' && !paused) return;
       if (drag.id != null) return;
       const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, w = toW(x, y);
-      Object.assign(drag, { id: e.pointerId, sx: x, sy: y, x, y, moved: false, t0: now, post: postAt(w.x, w.y, tapR()), seg: null, line: null, end: null, tip: null });
+      Object.assign(drag, { id: e.pointerId, sx: x, sy: y, x, y, moved: false, t0: now, post: postAt(w.x, w.y, tapR()), seg: null, line: null, end: null, tip: null, no: null, bad: false });
       if (!drag.post) drag.seg = segAt(w.x, w.y, Math.max(4, 16 / sc));
       try { cv.setPointerCapture(e.pointerId); } catch (er) { /* fine */ }
     }
@@ -71,14 +76,22 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
       const r = box.getBoundingClientRect(); drag.x = e.clientX - r.left; drag.y = e.clientY - r.top;
       if (!drag.moved && Math.hypot(drag.x - drag.sx, drag.y - drag.sy) > 10) {
         drag.moved = true;
-        if (drag.post) { const st = M.startAt(drag.post); if (st) { drag.line = st.line; drag.end = st.end; S('rope'); H(6); } else { S('stuck'); drag.post = null; } }
+        if (drag.post) { const st = M.startAt(drag.post); if (st) { drag.line = st.line; drag.end = st.end; S('rope'); H(6); } else { S('stuck'); H(20); drag.no = drag.post; needLine = now; drag.post = null; } }
       }
       if (!drag.moved) return;
-      const w = toW(drag.x, drag.y - offAt(drag.y)); drag.tip = w;
-      if (drag.line != null) {
-        const id = postAt(w.x, w.y, snapR());
-        if (id) { const res = M.drag(drag.line, drag.end, id); if (res === 'add') { S('place'); H(8); pop(id); } else if (res === 'back') { S('pop'); } }
-      }
+      // a quick finger skips over posts between two reports: every place on its way is looked at
+      const w = toW(drag.x, drag.y - offAt(drag.y)), w0 = drag.tip || w, n = Math.min(40, Math.max(1, Math.ceil(Math.hypot(w.x - w0.x, w.y - w0.y) / 4)));
+      drag.tip = w;
+      for (let i = 1; i <= n && drag.line != null; i++) pull(w0.x + ((w.x - w0.x) * i) / n, w0.y + ((w.y - w0.y) * i) / n);
+    }
+    function pull(x, y) {
+      const id = postAt(x, y, snapR());
+      if (!id) { drag.bad = false; drag.over = null; return; }
+      if (id === drag.over) return;
+      drag.over = id;
+      const ln = M.lineOf(drag.line), tip = ln ? (drag.end === 'head' ? ln.posts[0] : ln.posts[ln.posts.length - 1]) : null;
+      const res = M.drag(drag.line, drag.end, id);
+      if (res === 'add') { S('place'); H(8); pop(id); drag.bad = false; } else if (res === 'back') { S('pop'); drag.bad = false; } else if (id !== tip) { drag.bad = true; S('stuck'); H(14); }
     }
     function onUp(e) {
       if (e.pointerId !== drag.id) return;
@@ -88,8 +101,12 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
         const id = postAt(drag.tip.x, drag.tip.y, snapR());
         if (id && M.insert(drag.seg.line, drag.seg.seg, id)) { S('place'); H(10); pop(id); }
       }
+      if (drag.tip) {
+        const ln = drag.line != null ? M.lineOf(drag.line) : null, id = drag.no || (ln && (drag.bad || ln.posts.length < 2) ? (drag.end === 'head' ? ln.posts[0] : ln.posts[ln.posts.length - 1]) : null);
+        if (id) spring = { x0: M.posts[id].x, y0: M.posts[id].y, x1: drag.tip.x, y1: drag.tip.y, t: now };
+      }
       if (drag.line != null) M.endDrag(drag.line);
-      drag.id = null; drag.line = null; drag.post = null; drag.seg = null; drag.tip = null; drag.moved = false;
+      drag.id = null; drag.line = null; drag.post = null; drag.seg = null; drag.tip = null; drag.moved = false; drag.no = null; drag.bad = false; drag.over = null;
     }
     cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
     cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
@@ -225,15 +242,17 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
           g.strokeStyle = c; g.globalAlpha = a; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
           g.beginPath();
           for (let i = 1; i < ln.posts.length; i++) {
-            const a0 = ln.posts[i - 1], b0 = ln.posts[i], A = M.posts[a0], B = M.posts[b0], k = [a0, b0].sort().join('|'), o = off[ln.id + ':' + k] || 0;
-            const len = Math.hypot(B.x - A.x, B.y - A.y) || 1, nx = -(B.y - A.y) / len * o * (a0 < b0 ? 1 : -1), ny = (B.x - A.x) / len * o * (a0 < b0 ? 1 : -1);
-            if (M.tunnel && TUNNEL.includes(a0) && TUNNEL.includes(b0)) { g.moveTo(B.x + nx, B.y + ny); continue; }
-            if (i === 1) g.moveTo(A.x + nx, A.y + ny); else g.lineTo(A.x + nx, A.y + ny);
-            g.lineTo(B.x + nx, B.y + ny);
+            const a0 = ln.posts[i - 1], b0 = ln.posts[i], k = [a0, b0].sort().join('|'), o = off[ln.id + ':' + k] || 0, P = M.wayOf(a0, b0).pts;
+            for (let j = 1; j < P.length; j++) {
+              const [ax, ay] = P[j - 1], [bx, by] = P[j], len = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / len * o * (a0 < b0 ? 1 : -1), ny = (bx - ax) / len * o * (a0 < b0 ? 1 : -1);
+              if (M.tunnel && TUNNEL.includes(a0) && TUNNEL.includes(b0)) { g.moveTo(bx + nx, by + ny); continue; }
+              if (i === 1 && j === 1) g.moveTo(ax + nx, ay + ny); else g.lineTo(ax + nx, ay + ny);
+              g.lineTo(bx + nx, by + ny);
+            }
           }
           g.stroke();
         }
-        if (ln.fast) { g.strokeStyle = '#FFF2B0'; g.lineWidth = 0.5; g.setLineDash([1.2, 2]); g.lineDashOffset = -now * 18; g.beginPath(); ln.posts.forEach((id, i) => { const P = M.posts[id]; if (i) g.lineTo(P.x, P.y); else g.moveTo(P.x, P.y); }); g.stroke(); g.setLineDash([]); }
+        if (ln.fast) { g.strokeStyle = '#FFF2B0'; g.lineWidth = 0.5; g.setLineDash([1.2, 2]); g.lineDashOffset = -now * 18; g.beginPath(); for (let i = 1; i < ln.posts.length; i++) M.wayOf(ln.posts[i - 1], ln.posts[i]).pts.forEach(([x, y], j) => { if (i > 1 || j) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); g.setLineDash([]); }
         g.globalAlpha = 1;
       }
     }
@@ -290,7 +309,7 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
         const col = lineCol(ln);
         for (const b of ln.bearers) {
           const q = M.posOn(ln, b.d); if (q.under) continue;
-          const A = M.posts[ln.posts[q.seg]], B = M.posts[ln.posts[q.seg + 1]], an = Math.atan2(B.y - A.y, B.x - A.x) + (b.dir < 0 ? Math.PI : 0);
+          const an = q.an + (b.dir < 0 ? Math.PI : 0);
           const bob = Math.sin(now * 12 + b.d) * 0.2;
           person(g, q.x, q.y + bob, { r: 2.2, a: an, robe: '#E9E0CC', head: '#C08A5A', edge: '#2A2430' });
           g.strokeStyle = col; g.lineWidth = 0.9; g.beginPath(); g.arc(q.x, q.y + bob, 1.7, an + 1, an + 2.6); g.stroke();
@@ -300,8 +319,8 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
     }
     function drawMan() {
       const x = manDraw.x, y = manDraw.y, tp = M.man.target ? M.posts[M.man.target] : null;
-      const an = tp && M.man.phase === 'walk' ? Math.atan2(tp.y - y, tp.x - x) : (M.man.phase === 'stay' ? M.man.ang + Math.PI / 2 : -Math.PI / 2);
-      if (tp && M.man.phase === 'walk') { g.strokeStyle = 'rgba(255,230,170,.35)'; g.lineWidth = 0.5; g.setLineDash([0.8, 1.4]); g.beginPath(); g.moveTo(x, y); g.lineTo(tp.x, tp.y); g.stroke(); g.setLineDash([]); }
+      const an = tp && M.man.phase === 'walk' ? (M.man.an || 0) : (M.man.phase === 'stay' ? M.man.ang + Math.PI / 2 : -Math.PI / 2);
+      if (tp && M.man.phase === 'walk') { g.strokeStyle = 'rgba(255,230,170,.35)'; g.lineWidth = 0.5; g.setLineDash([0.8, 1.4]); g.beginPath(); M.man.way.pts.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.stroke(); g.setLineDash([]); }
       person(g, x, y, { r: 2.7, a: an, robe: '#4A3A5A', head: '#B07A50', cover: '#2A1E36', edge: '#120E18' });
       // the stick, and in the first scene the tap
       const hit = scene && scene.hit ? Math.max(0, 1 - (now - scene.t - 1) / 0.4) : 0;
@@ -330,12 +349,31 @@ export function playShomrim({ root, level = 1, sfx, haptic, best = null }) {
         g.restore();
       }
     }
+    let needLine = -9;
+    /** the patrol lines of the night, outside the wall: a rolled line = still free, a pale ring = already on the ground */
+    function drawLeft() {
+      const n = M.maxLines, used = M.lines.length, ask = now - needLine < 0.9;
+      for (let i = 0; i < n; i++) {
+        const x = 99.5 + (i - (n - 1) / 2) * 8, y = 108.2, on = i >= used, k = ask ? 1 + 0.3 * Math.abs(Math.sin((now - needLine) * 9)) : 1;
+        g.lineWidth = 1; g.fillStyle = 'rgba(12,10,26,.75)'; g.beginPath(); g.arc(x, y, 3.4 * k, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = on ? '#FFD27A' : ask ? '#E0484A' : 'rgba(200,200,225,.45)';
+        for (const q of on ? [2.4, 1.1] : [2.4]) { g.beginPath(); g.arc(x, y, q * k, 0, Math.PI * 2); g.stroke(); }
+      }
+    }
+    function dashRed(x0, y0, x1, y1) {
+      g.strokeStyle = '#FF4A3A'; g.lineWidth = 2.2; g.lineCap = 'round'; g.setLineDash([2, 1.4]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.setLineDash([]);
+      g.lineWidth = 1; g.beginPath(); g.moveTo(x1 - 2, y1 - 2); g.lineTo(x1 + 2, y1 + 2); g.moveTo(x1 + 2, y1 - 2); g.lineTo(x1 - 2, y1 + 2); g.stroke();
+    }
     function drawDrag() {
+      drawLeft();
+      if (spring) { const k = (now - spring.t) / 0.28; if (k >= 1) spring = null; else { const q = 1 - k * k; dashRed(spring.x0, spring.y0, spring.x0 + (spring.x1 - spring.x0) * q, spring.y0 + (spring.y1 - spring.y0) * q); } }
+      if (drag.moved && drag.no && drag.tip) { const P = M.posts[drag.no]; dashRed(P.x, P.y, drag.tip.x, drag.tip.y); return; }
       if (!drag.moved || !drag.tip) return;
       const w = drag.tip;
       if (drag.line != null) {
         const ln = M.lineOf(drag.line); if (!ln) return;
         const tip = drag.end === 'head' ? ln.posts[0] : ln.posts[ln.posts.length - 1], P = M.posts[tip];
+        if (drag.bad) { dashRed(P.x, P.y, w.x, w.y); return; }
         g.strokeStyle = lineCol(ln); g.globalAlpha = 0.7; g.lineWidth = 2.2; g.lineCap = 'round'; g.setLineDash([2, 1.4]);
         g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(w.x, w.y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
         g.fillStyle = lineCol(ln); g.beginPath(); g.arc(w.x, w.y, 1.6, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#FFF'; g.lineWidth = 0.4; g.stroke();

@@ -48,7 +48,7 @@ export const SEFER = {
   id: 'sefer', title: 'ספר המקדש', kind: 'levels',
   levels(ctx = {}) {
     let s; try { s = stateOf(ctx); } catch (e) { s = local; }
-    const rows = [{ id: 'book', title: 'הספר', short: 'ספר', book: true, goals: { ok: 'מציבים את הקלפים שהושגו', good: '', perfect: '' }, locked: false, pending: pendingCount(s) }];
+    const rows = [{ id: 'book', title: 'הספר', short: 'ספר', book: true, play: 'פתחו את הספר', goals: { ok: 'מציבים את הקלפים שהושגו', good: '', perfect: '' }, locked: false, pending: pendingCount(s) }];
     for (const n of LIVE_PAGES) { const i = pageInfo(s, n); rows.push({ id: n, title: `עמוד ${n}: ${pageOf(n).he}`, short: String(n), goals: GOALS, locked: !i.complete, placed: i.placed, total: i.total, gold: !!s.gold[n] }); }
     return rows;
   },
@@ -62,6 +62,8 @@ export const SEFER = {
     try {
       if (!root || typeof document === 'undefined') return base;
       if (ctx.ulam && ctx.bniya) { try { sweep(ctx.ulam, ctx.bniya); S = seferOf(ctx.ulam); } catch (e) { /* */ } }
+      // a new book is never empty: the first card (the altar) waits to be placed, a gift
+      if (!Object.keys(S.got).length && !S.wild) { S.got['azara-altar'] = 'wait'; S.from['azara-altar'] = 'wild'; safe(ctx.save)(S); }
       let viewer3d = null; try { viewer3d = await try3d(); } catch (e) { viewer3d = null; }
       const r = await playSefer({ root, S, level, sfx: safe(ctx.sfx), haptic: safe(ctx.haptic), save: safe(ctx.save), viewer3d });
       try { root.replaceChildren(); } catch (e) { /* */ }

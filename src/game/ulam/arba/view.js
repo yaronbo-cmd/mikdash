@@ -130,7 +130,7 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
     function syncButtons() {
       const showHint = game && game.kind !== 'duel';
       hintBtn.style.display = showHint ? '' : 'none';
-      hintBtn.innerHTML = `רמז<small>${hintsLeft}</small>`;
+      hintBtn.innerHTML = `רמז ${hintsLeft}<small>עד ★</small>`;   // with a hint the win is one star: said on the button
       hintBtn.classList.toggle('off', !hintsLeft || phase !== 'human');
       popBtn.style.display = pop ? '' : 'none';
       popBtn.classList.toggle('on', popArmed);
@@ -381,7 +381,7 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
         if (r >= 0 && res.winner == null) res2 = await doMove(r, HIM);
         if (res2.winner === HIM) { loseGlow = { cells: res2.cells, t0: now() }; sfx('fail'); haptic(40); showBanner('הבנאי השלים נדבך', '#FFD9B0'); }
         else { sfx('no'); showBanner(kind === 'block' ? 'הבנאי עדיין מאיים' : 'לא תספיק', '#FFE7A0'); }
-        await wait(REDUCED ? 500 : 1700);
+        await wait(REDUCED ? 1600 : 3200);   // long enough to see the builder's answer
         if (stale()) return;
         triesP++; stats.tries++;
         showBanner('נסו שוב', '#FFFFFF');
@@ -448,12 +448,14 @@ export function playArba({ root, S = null, mode = 'match', title = '', sfx = () 
       try { fx.rays(true); for (let k = 0; k < (REDUCED ? 2 : 6); k++) setTimeout(() => { if (alive && fx) fx.burst(Wd * (0.15 + 0.14 * k), Hd * (0.25 + 0.2 * hash(k, 3)), { n: 34 }); }, k * 160); setTimeout(() => { if (fx) fx.rays(false); }, 2600); } catch (e) { /* the celebration never breaks the game */ }
       showBanner('מושלם!', GOLD, 46);
     }
+    /** why a star is missing after a hint */
+    const hintNote = (g0) => (!hintUsed ? '' : ` · השתמשתם ברמז, ולכן כוכב אחד${g0 === 'perfect' ? '. בלי רמז זה מושלם!' : g0 === 'good' ? '. בלי רמז זה טוב!' : ''}`);
     function finishCard(grade, info) {
       const head = { perfect: 'מושלם!', good: 'טוב!', ok: 'ניצחת!' }[grade] || '';
       let sub = '';
-      if (info.kind === 'match') sub = `ניצחתם ב־${info.moves} מהלכים · היעד: ${game.target}${hintUsed ? ' · עם רמז' : ''}`;
+      if (info.kind === 'match') sub = `ניצחתם ב־${info.moves} מהלכים · היעד: ${game.target}${hintNote(gradeMatch({ won: true, moves: info.moves, target: game.target }))}`;
       else if (info.kind === 'boss') sub = `ניצחתם בסדרה ${LTR(`${info.w} : ${info.l}`)}`;
-      else sub = `${triesP > 1 ? `פתרתם בניסיון ה־${triesP}` : 'פתרתם בניסיון הראשון'}${hintUsed ? ' · עם רמז' : ''}`;
+      else sub = `${triesP > 1 ? `פתרתם בניסיון ה־${triesP}` : 'פתרתם בניסיון הראשון'}${hintNote(gradePuzzle({ solved: true, tries: triesP }))}`;
       const F = FACTS[((fact % FACTS.length) + FACTS.length) % FACTS.length];
       stats.fact = F.id;
       openCard('win', `<h2>${head}</h2><p>${esc(sub)}</p><div class="ar-fact">${esc(F.he)}<i>${esc(F.ref)}</i></div><button type="button" class="ar-btn go" data-a="go">המשך</button>`, { go: () => finish('win', grade) });

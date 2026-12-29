@@ -20,7 +20,7 @@ import { goalLines } from './otzar.js';
 // ── u148 ── wave 3 (spec gal-3 §1.1): אתגר היום · לוח האוצר · קלע המחצבה · נדבכי גזית · חבל המידה · שיר הלויים · מגדל הנדבכים ·
 // עולה הרגל · שיירת הגמלים · החפירה; the catalog: these 10 built + 6 "בקרוב" ("13 באולם · 3 בבניות הבאות")
 export const ORDER = M.GAMES.slice();
-export const FUTURE = ['Wordle של המקדש', 'שותפים', 'אתגרי צוות'];   // ── u153 ── gal-4 §1.1: 13 built, 3 soon
+export const FUTURE = ['מילה מן המקדש', 'שותפים', 'אתגרי צוות'];   // ── u153 ── gal-4 §1.1: 13 built, 3 soon
 // ── u164 ── the second tab "חיי המקדש": its cards, in this order (the first tab's ORDER is untouched)
 export const HAYEI_ORDER = ['shearim', 'shomrim'];
 /** the hall's open tab ('ulam' | 'hayei'), kept across the hall's rebuilds (a run, the back button) */
@@ -356,7 +356,7 @@ export function gameScreen(H, id, opts = {}) {
         const pr = rows.find((x) => String(x.id) === 'practice');
         if (pr) side.appendChild(btn('u-tek u-play', 'אימון', () => H.play(id, pr.id), { sfx: H.sfx, id: 'practice' }));
       } else {
-        side.appendChild(btn('u-yellow u-play', need ? `שחק <small>(${PICK(16)} מכוש אחד)</small>` : 'שחק', () => H.play(id, L.id), { sfx: H.sfx, id: 'play' }));
+        side.appendChild(btn('u-yellow u-play', need ? `שחק <small>(${PICK(16)} מכוש אחד)</small>` : L.play || 'שחק', () => H.play(id, L.id), { sfx: H.sfx, id: 'play' }));
       }
       side.classList.remove('u-pop'); void side.offsetWidth; side.classList.add('u-pop');
     }
@@ -464,7 +464,7 @@ export function hallCss() {
 .u142 .u-card{position:relative;flex:0 0 calc((100vw - 32px - 28px*var(--k)) / 3.15);max-height:100%;scroll-snap-align:start;border-radius:calc(18px*var(--k));padding:calc(8px*var(--k));display:flex;flex-direction:column;gap:calc(4px*var(--k));cursor:pointer;
   background:linear-gradient(180deg,var(--t1),var(--t2));border:3px solid rgba(255,240,200,.85);box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6);animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both;transition:transform .12s}
 @keyframes u-cardin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-.u142 .u-card.u-press{transform:scale(.96)}
+.u142 .u-card.u-press{scale:.96}
 .u142 .u-art{flex:1;min-height:0;border-radius:calc(12px*var(--k));overflow:hidden;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);position:relative}
 .u142 .u-art canvas{width:100%!important;height:100%!important;display:block}
 .u142 .u-cname{font:900 calc(19px*var(--k))/1.15 "Frank Ruhl Libre","Heebo",serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 8px rgba(0,0,0,.3);text-align:center}
@@ -701,7 +701,7 @@ export function hallCss() {
 .u142 .u-tnew{position:absolute;top:-7px;left:-5px;z-index:2;padding:1px 8px;border-radius:9px;background:linear-gradient(180deg,#C8FF9A,#3AA02A);color:#fff;font-weight:900;font-size:max(12px,calc(13px*var(--k)));text-shadow:0 1px 1px rgba(0,60,0,.6);box-shadow:0 2px 5px rgba(0,0,0,.5),0 0 10px rgba(160,255,110,.8);transform:rotate(-8deg)}
 @media (max-height:380px){.u142 .u-tile{min-height:calc(128px*var(--k))}}
 /* (a phone held sideways: the play button always stands whole at the panel's foot, the star rows on one line) */
-@media (max-height:420px){.u142 .u-side .u-play,.u142 .u-otzside .u-play{position:sticky;bottom:0;flex:none;z-index:1}.u142 .u-otzside .u-sttl{display:none}.u142 .u-otzside .u-srow{padding-top:3px;padding-bottom:3px;min-height:0;row-gap:0}}
+@media (max-height:420px){.u142 .u-side .u-play,.u142 .u-otzside .u-play{position:sticky;bottom:0;flex:none;z-index:1}.u142 .u-otzside .u-sttl{display:none}.u142 .u-otzside .u-srow{padding-top:1px;padding-bottom:1px;min-height:0;row-gap:0;grid-template-columns:auto auto 1fr;grid-template-rows:auto;font-size:13px}.u142 .u-otzside .u-srow .u-sreq{grid-column:3;white-space:nowrap}.u142 .u-otzside .u-sgoal2{display:none}.u142 .u-otzside .u-sst em{font-size:13px}.u142 .u-otzside .u-play{min-height:48px}}   /* (bodkim 22: the button hid the three-star goal) */
 /* ── u153 r1 ── the hall's cards: a new game glows and its ribbon is big; a locked card's lock in a round badge */
 .u142 .u-card.fresh{border-color:#C8FF9A;animation:u-cardin .36s cubic-bezier(.2,1.3,.4,1) both,u-freshcard 1.8s ease-in-out .4s infinite}
 @keyframes u-freshcard{0%,100%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 8px rgba(160,255,110,.45),inset 0 2px 0 rgba(255,255,255,.6)}50%{box-shadow:0 calc(6px*var(--k)) 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45),0 0 0 3px rgba(160,255,110,.6),0 0 26px rgba(160,255,110,.85),inset 0 2px 0 rgba(255,255,255,.6)}}

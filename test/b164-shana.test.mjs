@@ -160,10 +160,10 @@ test('יא kupot: overflow is a sign (no penalty), a covered big refuses, a wron
   const M = makeKupot({ lv: 2, perek: 1, open: 2 });
   assert.equal(M.strip('tefillin', 'floor'), 'bounce'); strip(M);
   M.ask(); assert.equal(M.ask(), 'clash'); for (let i = 0; i < 10 && M.phase === 'ask'; i++) M.time(0.25);
-  M.pick(0); fill(M); assert.equal(M.cover(), 'noSpread');                     // (the first is from the uncovered one: 2)
-  M.pick(2); M.pour(0.5); assert.equal(M.cover(), null); M.pour(0.7); assert.ok(M.floor > 0); assert.equal(M.cover(), null);
+  assert.equal(M.pick(0), 'notThis');                     // (the first is from the uncovered one: 2)
+  M.pick(2); M.pour(0.5); assert.equal(M.cover(), null); M.pour(0.7); assert.ok(M.floor > 0 && M.floor <= KP.SPILL); assert.equal(M.cover(), null);
   while (M.floor) M.gather(); assert.equal(M.cover(), 'covered'); assert.equal(M.pick(2), 'covered');
-  M.pick(0); fill(M); M.cover(); M.pick(1); fill(M); assert.equal(M.cover(), 'leaveIt'); M.pick(1); fill(M); M.leave();
+  assert.equal(M.pick(1), 'notThis'); M.pick(0); fill(M); M.cover(); M.pick(1); fill(M); M.leave();
   const r = M.result(); assert.ok(M.done); assert.equal(r.out.open, 1); assert.deepEqual(r.out.from, [2, 0, 1]);
   assert.equal(M.events.filter((e) => e.k === 'score' && e.why === 'order')[0].n, 30);
   assert.ok(r.pts > 0 && r.pts < M.max);

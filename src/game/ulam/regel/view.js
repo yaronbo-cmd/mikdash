@@ -378,11 +378,14 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       if (typeof n === 'number' && n <= 8 && o.lane === R.lane && (o.t === 'low' || o.t === 'high' || o.t === 'cart')) kind = o.t === 'low' ? 'up' : o.t === 'high' ? 'down' : 'x';
       if (n === 9 && o.t === 'mover') kind = 'x';
       if (n === 11 && o.t === 'sheep' && !ex.gone) kind = 'sheep';
-      if (!kind) return;
-      const top = o.t === 'high' ? 2.6 : o.t === 'sheep' ? 0.9 : o.t === 'low' ? 0.9 : 2.0;
+      if (!kind || (kind === 'x') !== cartPass) return;
+      const top = kind === 'x' ? 0.35 : o.t === 'high' ? 2.6 : o.t === 'sheep' ? 0.9 : o.t === 'low' ? 0.9 : 2.0;
       const p = proj(ex.x, top + 0.75, Math.max(ex.z0, zCam() + 1)); if (!p) return;
       signAt(p.x, p.y, signR(p.s), kind, o.dir, dz);
     }
+    /** a cart's red mark sits on the cart's own back, and is drawn with it (the runner is in front of it, never under it) */
+    function drawCartSign(o) { cartPass = true; drawSign(o); cartPass = false; }
+    let cartPass = false;
     /** the marker's size: its disc is ≥ 28 px across at 640×360 (r·1.1 ≥ 28), growing as the obstacle nears */
     const signR = (s) => Math.max(SIGN_MIN * U, Math.min(46 * U, s * 0.9));
     function signAt(x, y, r, kind, dir, dz = 99) {
@@ -430,7 +433,7 @@ export function playRegel({ root, def, title = '', sfx = () => {}, haptic = () =
       list.sort((a, b) => b.key - a.key);
       for (const e of list) {
         if (e.runner) drawRunnerNow();
-        else if (e.o) drawObstacle(e.o);
+        else if (e.o) { drawObstacle(e.o); if (!finale) drawCartSign(e.o); }
         else if (e.fr) {
           const p = proj(e.fr.X, e.fr.Y, e.fr.z); if (!p) continue;
           g.save(); g.globalAlpha = fadeOf(p.dz); shadowAt(e.fr.X, e.fr.z, 0.3, e.fr.Y > 2.0 ? 2.0 : 0);

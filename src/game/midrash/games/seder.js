@@ -14,7 +14,7 @@ export function rightGap(placed, k) { let g = 0; while (g < placed.length && pla
 
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
-  const S = shell(root, { title: o.title || 'סדר העבודה', sub: o.sub || '', purseBar: o.purseBar, sfx });
+  const S = shell(root, { title: o.title || 'סדר העבודה', sub: o.sub || '', purseBar: o.purseBar, sfx, cls: 'mq' });
   const chains = o.units || [];
   const first = new Map(), given = new Set();
   const allIds = chains.flatMap((ch) => ch.steps.map((_, k) => cardId(ch, k)));
@@ -46,7 +46,7 @@ export function run(root, o = {}) {
     // RTL: the chain reads right → left, "from" on the right
     // review r1: the direction is a labelled arrow from "from" (right) to "to" (left)
     w.appendChild(el('div', 'mq-ends', `<span>${esc(ch.from || '')}</span><i></i><span>${esc(ch.to || '')}</span>`));
-    const row = el('div', 'mq-row');
+    const row = el('div', 'mq-row' + (placed.length > 5 ? ' many' : ''));
     for (let g = 0; g <= placed.length; g++) {
       const gap = btn('mq-gap' + (hot === g ? ' hot' : ''), '+', () => put(g), { sfx, label: 'רווח ' + (g + 1) });
       gap.dataset.gap = g; row.appendChild(gap);
@@ -75,13 +75,11 @@ export function run(root, o = {}) {
       busy = true;
       sfx('no'); haptic(40);
       const d = S.main.querySelector('.mq-draw'); if (d) { d.classList.remove('no'); void d.offsetWidth; d.classList.add('no'); }
-      S.msg('לא שם. הקלף חוזר לתחתית החפיסה, והרווח הנכון מהבהב.', 'no');
+      S.msg('לא שם. הרווח הנכון מהבהב: שימו שם את אותו קלף.', 'no');
       prog();
       await sleep(350);
-      draw(want);
-      await sleep(1200);
-      deck.push(deck.shift());
-      draw(); busy = false;
+      // testers 28.12: the same card stays in the hand and its gap glows until it is placed (the hint used to outlive its card)
+      draw(want); busy = false;
     }
   }
   async function chainDone() {
@@ -90,7 +88,7 @@ export function run(root, o = {}) {
     if (clean) { try { S.fx && S.fx.rays(true); } catch (e) { /* */ } sfx('perfect'); }
     await proof(S.scr, { head: clean ? 'השרשרת שלמה, בלי טעות!' : 'השרשרת שלמה', sfx, go: ci + 1 < chains.length ? 'לשרשרת הבאה' : 'סיום',
       // review r1: not only the chain and the source: the sentence that sets the order and what the source proves
-      rows: [{ ok: clean, title: `${ch.title}: ${ch.steps.join(' ← ')}`, text: it ? `${it.he}${it.proves ? ` · מה המקור מוכיח: ${it.proves}` : ''}` : '', source: ch.source }] });
+      rows: [{ ok: true, title: `${ch.title}: ${ch.steps.join(' ← ')}`, text: (clean ? '' : `התבלבלו כאן: ${ch.steps.filter((_, k) => !first.get(cardId(ch, k))).join(', ')} · `) + (it ? `${it.he}${it.proves ? ` · מה המקור מוכיח: ${it.proves}` : ''}` : ''), source: ch.source }] });
     try { S.fx && S.fx.rays(false); } catch (e) { /* */ }
     ci++; placed0 = new Set(); lastNew = -1; busy = false;
     if (ci < chains.length) return start();

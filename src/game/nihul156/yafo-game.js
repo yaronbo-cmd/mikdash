@@ -61,7 +61,7 @@ function model({ level = 0, rng = Math.random } = {}) {
       if (!this.patient && !this.hold && this.quiet > 3) { const a = this.auto(); if (a && a.p === 'tap') { this.tap(a.x, a.y); this.crew = 1; } }
     },
     next() { return beams.filter((b) => !b.gone && !b.rej && b.worm && b.x > 0.05 && b.x < 0.62).sort((a, b) => b.x - a.x)[0] || null; },
-    cue() { const b = this.next() || beams.find((q) => !q.gone && !q.rej && q.x > 0); return b ? { x: clamp(b.x + 0.15, 0.05, 0.95), y: ROW[b.row] } : null; },
+    cue() { const b = this.next(); return b ? { x: clamp(b.x + 0.15, 0.05, 0.95), y: ROW[b.row] } : null; },
     auto() { const b = this.next(); return b && b.x > 0.3 ? { x: b.x + 0.15, y: ROW[b.row], p: 'tap' } : null; },
     result() {
       const tot = Math.max(1, beams.length);
@@ -111,7 +111,7 @@ function draw(g, M, W, H) {
 }
 
 export const yafo = {
-  kind: 'yafo', topic: 'cedar', n: 'בדיקת הקורות ביפו', kicker: 'נמל יפו · הסבלים מחכים', step: 'craft', secs: [20, 40], fact: FACT, guide: 6, model, draw,
+  kind: 'yafo', topic: 'cedar', n: 'בדיקת הקורות ביפו', kicker: 'נמל יפו · הסבלים מחכים', step: 'craft', secs: [20, 40], fact: FACT, guide: 1, howGo: 5, model, draw,
   hint: 'נגע בקורה עם חורי תולעת: היא נפסלת. קורה טובה (גם עם קשר בעץ) תן לה לעבור לסבלים',
   howto: 'נגע בקורה עם חורים ותולעת לבנה לפני שהיא מגיעה לסבלים. קשר כהה עם טבעות הוא לא תולעת. בלי טעות = ★★★ · טעות אחת = ★★ · יותר = ★',
 };

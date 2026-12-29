@@ -23,11 +23,17 @@ export const trayOf = (qs, lv = 1) => {
   if (lv >= 3) return big ? [100, 10] : [10];
   return big ? [100, 10, 1] : [10, 1];
 };
+const amount = (n, u) => (n === 1 && ONE[u] ? ONE[u] : `${n} ${u}`);
 /** the message of a miss: how many are missing or extra, and the arrow */
 export function missText(built, need, unit) {
   const d = need - built;
+  if (Math.abs(d) === 1 && ONE[unit]) return d > 0 ? `חסר: ${ONE[unit]} ↑` : `${ONE[unit]} יותר מדי ↓`;
   return d > 0 ? `חסרים ${d} ${unit} ↑` : `יש ${-d} ${unit} יותר מדי ↓`;
 }
+
+const ONE = { אמות: 'אמה אחת', טפחים: 'טפח אחד', אצבעות: 'אצבע אחת', מעלות: 'מעלה אחת', דלתות: 'דלת אחת', תאים: 'תא אחד', נרות: 'נר אחד', דדים: 'דד אחד', גביעים: 'גביע אחד', כלים: 'כלי אחד', כבשים: 'כבש אחד', טלאים: 'טלה אחד', פרים: 'פר אחד', לויים: 'לוי אחד', כהנים: 'כהן אחד', שנים: 'שנה אחת', ימים: 'יום אחד', פעמים: 'פעם אחת', תקיעות: 'תקיעה אחת', חלות: 'חלה אחת', משמרות: 'משמרת אחת', ממונים: 'ממונה אחד', מומים: 'מום אחד', סממנים: 'סממן אחד', כינורות: 'כינור אחד', צלצלים: 'צלצל אחד', מזמורים: 'מזמור אחד', לוגים: 'לוג אחד', סאים: 'סאה אחת', קבים: 'קב אחד', עשרונים: 'עשרון אחד', בגדים: 'בגד אחד', אבנים: 'אבן אחת', שמות: 'שם אחד', פעמונים: 'פעמון אחד', חוטים: 'חוט אחד', טורים: 'טור אחד', אותיות: 'אות אחת', חלונות: 'חלון אחד', מקומות: 'מקום אחד', סוגים: 'סוג אחד', סוכות: 'סוכה אחת', ברכות: 'ברכה אחת', בהמות: 'בהמה אחת', רגלים: 'רגל אחד', חטאות: 'חטאת אחת', עולות: 'עולה אחת', כיתות: 'כת אחת', הזאות: 'הזאה אחת', מתנות: 'מתנה אחת', נפות: 'נפה אחת', פרצות: 'פרצה אחת', יחידות: 'יחידה אחת', לוג: 'לוג אחד', קב: 'קב אחד', עשרון: 'עשרון אחד' };
+/** what one block stands for, in right Hebrew ("טפח אחד", never "1 טפחים") */
+export const oneOf = (u) => ONE[u] || 'אחד';
 
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
@@ -50,8 +56,8 @@ export function run(root, o = {}) {
   function draw() {
     const q = qs[qi]; setVal(0); tries = 0;
     S.q(lv >= 3
-      ? `${esc(q.q)}<small>פירוק והרכבה: במגש אין קוביות. בנו ממוטות${tray.includes(100) ? ' ולוחות' : ''}, נגיעה במוט מפרקת אותו ל-10 קוביות, ונגיעה בקובייה מורידה אותה · כל קובייה = 1 ${esc(unit())}</small>`
-      : `${esc(q.q)}<small>בנו את הכמות: נגיעה בבלוק במגש מוסיפה אותו, נגיעה בקובייה במגדל מורידה אותה · כל קובייה = 1 ${esc(unit())} · נגיעה במוט מפרקת אותו ל-10 קוביות</small>`);
+      ? `${esc(q.q)}<small>פירוק והרכבה: במגש אין קוביות. בנו ממוטות${tray.includes(100) ? ' ולוחות' : ''}, נגיעה במוט מפרקת אותו ל-10 קוביות, ונגיעה בקובייה מורידה אותה · כל קובייה = ${esc(oneOf(unit()))}</small>`
+      : `${esc(q.q)}<small>בנו את הכמות: נגיעה בבלוק במגש מוסיפה אותו, נגיעה בקובייה במגדל מורידה אותה · כל קובייה = ${esc(oneOf(unit()))} · נגיעה במוט מפרקת אותו ל-10 קוביות</small>`);
     S.msg('');
     const m = S.main; m.innerHTML = '';
     const wrap = el('div', 'md-wrap');
@@ -101,7 +107,7 @@ export function run(root, o = {}) {
     for (let i = 0; i < ones; i++) g.appendChild(btn('md-blk md-cb', '', () => cut(1), { sfx, label: 'הורדת קובייה' }));
     if (grew && g.lastChild) g.lastChild.classList.add('new');
     $tower.appendChild(g);
-    $count.innerHTML = `<b>${val}</b><span>${esc(unit())}</span>`;
+    $count.innerHTML = `<b>${val}</b><span>${esc(val === 1 ? oneOf(unit()).split(' ')[0] : unit())}</span>`;
     // the ruler: the build and (after a miss) the required line, on one scale
     $ruler.innerHTML = '';
     const top = Math.max(10, val, need || 0) * 1.15;
@@ -118,8 +124,8 @@ export function run(root, o = {}) {
     if (tries === 1) first.set(q.id, ok);
     if (ok) {
       $tower.classList.add('done'); S.burst($tower, { n: 30 }); sfx('lock'); haptic(20);
-      $tower.parentNode.appendChild(el('div', 'md-stamp', `✓ ${need} ${esc(unit())}`));
-      S.msg(`${need} ${esc(unit())}: נכון! <small>${esc(q.source || '')}</small>`, 'ok');
+      $tower.parentNode.appendChild(el('div', 'md-stamp', `✓ ${amount(need, esc(unit()))}`));
+      S.msg(`${amount(need, esc(unit()))}: נכון! <small>${esc(q.source || '')}</small>`, 'ok');
       prog();
       await sleep(1300);
       busy = false; qi++;

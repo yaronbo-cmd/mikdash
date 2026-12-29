@@ -60,6 +60,20 @@ function hole(X, D, bx, y0, mat, matF) {
   cav(box(X, matF || mat, x0, y0 - 0.2, z0, x1, y0, z1, D));
   const T = X.THREE, mk = new T.Mesh(new T.PlaneGeometry(x1 - x0, z1 - z0), Mt.y12mask); mk.rotation.x = -Math.PI / 2; mk.position.set((x0 + x1) / 2, F + 0.001, (z0 + z1) / 2); mk.renderOrder = MASK; mk.name = 'h135-cut'; D.add(mk);
 }
+/** the pit at night in the finished House: the Ulam's steps run over it, so its mouth is cut through their treads (the stone by day covers it; המחשה) */
+function nightPit(X, Mt, D) {
+  const T = X.THREE, g = new T.Group(), [x0, z0, x1, z1] = P.box, t = 0.3, xr = BOOK.s13.steps.xr, top = (x) => F + 0.5 * xr.filter((r) => x <= r).length, cuts = [x1, ...xr.filter((r) => r > x0 && r < x1).sort((a, b) => b - a), x0]; g.name = 'h135-night';
+  const mask = (w, h, x, y, z, up) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), Mt.y12mask); if (up) m.rotation.x = -Math.PI / 2; else m.rotation.y = Math.PI / 2; m.position.set(x, y, z); m.renderOrder = MASK; g.add(m); };
+  for (let i = 0; i < cuts.length - 1; i++) { const b = cuts[i], a = cuts[i + 1], y = top((a + b) / 2), w = b - a; if (w < 0.01) continue;
+    mask(w + 0.12, z1 - z0, (a + b) / 2, y + 0.03, (z0 + z1) / 2, true); if (i) mask(z1 - z0, y - top(b + 0.01) + 0.1, b + 0.04, (y + top(b + 0.01)) / 2, (z0 + z1) / 2, false);
+    cav(box(X, Mt.y12pitWall, a, F - 0.01, z0 - t, b, y - 0.002, z0, g)); cav(box(X, Mt.y12pitWall, a, F - 0.01, z1, b, y - 0.002, z1 + t, g)); }
+  cav(box(X, Mt.y12pitWall, x0 - t, F - 0.01, z0 - t, x0, top(x0) - 0.002, z1 + t, g)); cav(box(X, Mt.y12pitWall, x1, F - 0.01, z0 - t, x1 + t, top(x1) - 0.002, z1 + t, g));
+  g.visible = false; D.add(g); return g;
+}
+let STEP = null, stepWait = 0;
+/** do the Ulam's steps stand over the pit now? (asked each time: they are built after the laver, under their own stage's root) */
+const stepsOver = (X) => { let root = X.props.root; while (root.parent) root = root.parent; const live = () => { let p = STEP; while (p && p !== root) { if (!p.visible) return false; p = p.parent; } return !!p; };
+  if (STEP && live()) return true; if (stepWait-- > 0) return false; stepWait = 20; STEP = null; root.traverseVisible((o) => { if (!STEP && o.name === 'h136-step') STEP = o; }); return !!STEP; };
 function pit(X, Mt, D, st) {
   hole(X, D, P.box, P.floor, Mt.y12pitWall, Mt.y12pitFloor);
   // the low stone rim round it (a wall for him)
@@ -254,7 +268,7 @@ function sync(X, M) {
   if (!SH12.W) SH12.W = createWater(X.THREE);
   pit(X, Mt, D, st);
   const kg = kiyor(X, Mt, st); D.add(kg); if (kg.children[0].isMesh) cav(kg.children[0], 3);   // (an order on a group is another thing: the floor would be drawn over it)
-  if (SH12.rest && kiyor12()) { const s = new X.THREE.Group(); kan(X.THREE, s, K.x, K.z, F, K.y0, K.r0, P.box, stone); s.name = 'h135-stone'; D.add(s); SH12.stone = s; } else SH12.stone = null;   // (by day it stands: planks over its pit, and a stone)
+  if (SH12.rest && kiyor12()) { const s = new X.THREE.Group(); kan(X.THREE, s, K.x, K.z, F, K.y0, K.r0, P.box, stone); s.name = 'h135-stone'; D.add(s); SH12.stone = s; SH12.night = nightPit(X, Mt, D); } else SH12.stone = SH12.night = null;   // (by day it stands: planks over its pit, and a stone)
   kg.traverse((o) => { if (o.isMesh && o.renderOrder === 0) o.renderOrder = CAV + 0.03; });
   inCut(kg.userData.water, 2);
   if (!own.spigots && !(SH12.rest && kiyor12())) spigots(X, Mt, kg, st, own.spigotsSkip);
@@ -274,6 +288,7 @@ function pose() {
   const d = SH12.d;
   if (R.knobs && kiyor12()) for (const k of R.knobs) if (k.userData.rod) k.userData.rod.visible = d < 0.05;
   if (SH12.stone) SH12.stone.visible = d < 0.05;
+  if (SH12.night) SH12.night.visible = d >= 0.05 && stepsOver(SH12.X);
   if (R.kiyor) { R.kiyor.position.y = K.y0 - d; R.kiyor.rotation.z = SH12.sway || 0; }
   if (R.axle) R.axle.rotation.z = -SH12.ang;
   const nW = 2 + 9 * Math.max(0, 1 - d / K.travel);   // (the coils still wound, continuous)
@@ -323,7 +338,9 @@ export function wallsAt12(x, z, x0, z0) {
   return false;
 }
 function wallsSet(X) { try { const h = X.stages && X.stages.hero; if (h && h.twinExtra) h.twinExtra(wallsAt12); } catch (e) { /* */ } }
-function modelHide(X) { try { if (X.stages.stageOwn) X.stages.stageOwn('kiyor', true); } catch (e) { /* */ } }
+/** nobody walks into the pit: the crews go round it (crews.js borOut) */
+function borOut(X) { try { if (X.stages.borOut) X.stages.borOut({ x: K.x, z: K.z, r: 4.3 }); } catch (e) { /* */ } }
+function modelHide(X) { borOut(X); try { if (X.stages.stageOwn) X.stages.stageOwn('kiyor', true); } catch (e) { /* */ } }
 function build(X) { const g = new X.THREE.Group(); g.name = 'h135-site'; X.props.root.add(g); SH12.g = g; }
 
 export function initWorld(X) {
@@ -336,12 +353,17 @@ export function initWorld(X) {
   SH12.key = ''; sync(X, X.M);
 }
 let jT = 0;
+/** how far down the water's wheel has let the laver, 0 up … 1 in the pit (water.js mukhni); null = no such wheel here */
+function nightDown() { try { const s = globalThis.__T.water.state; return s.attached && Number.isFinite(s.lower) ? Math.max(0, Math.min(1, s.lower / 2.05)) : null; } catch (e) { return null; } }
 export function frameWorld(dt, X, loop) {
   if (!SH12.X) return; const M = SH12.rest ? SH12.M : X.M; SH12.M = M;   // ── maavar ── (at rest X.M is another stage's, or none: the laver was never drawn again when its model came)
   const now = performance.now(); if (loop && now - (SH12.lastF || 0) < 80) return; if (!loop) SH12.lastF = now;
   jT -= dt; if (jT <= 0) { jT = 0.4; modelHide(X); floorSet(X); wallsSet(X); sync(X, M); }
   // (no act holds the machine: the kiyor rises back slowly after a descent, or stays down while it is sunk for the night)
-  if (!SH12.hold) {
+  // ── kiyor-bor ── (at rest the good laver goes with the water's own wheel: in its pit at night, raised before the first washing — Yoma 37a, Tamid 1:4)
+  const wl = SH12.rest && !SH12.hold && kiyor12() ? nightDown() : null;
+  if (wl !== null) { const d = wl * K.travel; SH12.ang += (d - SH12.d) * Math.PI * 2; SH12.d = d; }
+  else if (!SH12.hold) {
     const st = M && M.st, want = st && st.sunk && !SH12.rest ? K.travel : 0;   // (sunk until the morning: in the stages after it, it is up again)
     if (Math.abs(SH12.d - want) > 1e-3) { const v = 0.6 * dt, dd = Math.max(-v, Math.min(v, want - SH12.d)); SH12.d += dd; SH12.ang += dd * Math.PI * 2; }
     SH12.brake = Math.max(0, SH12.brake - dt * 2);

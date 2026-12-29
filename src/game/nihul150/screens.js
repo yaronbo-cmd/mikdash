@@ -127,7 +127,7 @@ export function createScreens(o) {
       const members = [{ n: me(), role: 'מייסד', doing: (() => { const nw = (P().open || [])[0]; return nw ? 'עכשיו: ' + (titleOf(nw.k)) : 'בונה את ההר'; })(), av: '🧑', me: true, val: w ? w.n : 0 }];
       if (D) members.push(...DEMO_FRIENDS);
       body.innerHTML = `<div class="n150-club"><span class="n150-badge">⛰️</span><div><h3 class="b41-t">${esc(hill())}${D ? '<span class="n150-demo">הדגמה</span>' : ''}</h3><small>${D ? 'הר משותף · 6 מתוך 10' : 'הר אישי · נשמר תמיד, גם בלי רשת'}</small><small>${esc(P().stageName || '')}</small></div>
-        <div class="n150-stats"><div><b>${w ? w.n : 0}</b>השבוע</div><div><b>${c.hands + c.supply}</b>נבנה בסך הכול</div>${D ? `<div><b>${members.length}/10</b>חברים</div>` : ''}</div></div>
+        <div class="n150-stats"><div><b>${(w ? w.n : 0) + (D ? DEMO_FRIENDS.reduce((a, f) => a + f.val, 0) : 0)}</b>השבוע</div><div><b>${c.hands + c.supply + (D ? DEMO_FRIENDS.reduce((a, f) => a + f.val, 0) : 0)}</b>נבנה בסך הכול</div>${D ? `<div><b>${members.length}/10</b>חברים</div>` : ''}</div></div>
         ${goalHtml()}${tabs(D ? [['members', 'חברים'], ['give', 'תרומות'], ['class', 'הכיתה']] : [['members', 'חברים'], ['give', 'התרומות שלי']], tab)}<div class="n150-tb"></div>`;
       const tb = body.querySelector('.n150-tb');
       if (tab === 'members') {
@@ -274,7 +274,7 @@ export function createScreens(o) {
 /* the review page's sample (#team150-demo): how the screens look with a shared hill — marked "הדגמה" on every screen, never saved */
 const DEMO_FRIENDS = [
   { n: 'נועה', role: 'סגנית', doing: 'עכשיו: חומת הענקים · דרום', av: '👧', val: 11 },
-  { n: 'איתי', role: 'חבר', doing: 'מבקש עזרה במשיכה', av: '👦', val: 8 },
+  { n: 'איתי', role: 'חבר', doing: 'עכשיו: מושך אבן גדולה', av: '👦', val: 8 },
   { n: 'שירה', role: 'חברה', doing: 'עכשיו: מהמחצבה לאתר', av: '👧', val: 6 },
   { n: 'אורי', role: 'חבר', doing: 'לא מחובר', av: '👦', val: 3 },
   { n: 'מיכאל', role: 'חבר', doing: 'לא מחובר', av: '👦', val: 0 },

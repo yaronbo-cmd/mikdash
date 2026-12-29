@@ -65,11 +65,11 @@ const CSS = `
  *  when walking up; `lead.x` also carries the push away from the thumb (view: the side the joystick is on). The floor may slide
  *  3.5 units past the screen's side (and 3 below the plaza) so the priest at a floor's edge is never under a thumb. */
 export const CAM_UP = 0.9;
-export function cameraOf(W, Wd, Hd, lead = { x: 0, y: 0 }) {
+export function cameraOf(W, Wd, Hd, lead = { x: 0, y: 0 }, topPx = 0) {   // topPx: the board; on the last stairs the gate stays below it
   const s = Math.min(Wd / 20, Hd / 11), Wv = Wd / s, Hv = Hd / s, me = W.me;
   let cx = me.x + lead.x, cy = me.y + CAM_UP + lead.y;
   cx = Wv >= WID + 2 ? WID / 2 : Math.max(Wv / 2 - 3.5, Math.min(WID + 3.5 - Wv / 2, cx));
-  cy = Math.max(-3 + Hv / 2, Math.min(W.H + 3 - Hv / 2, cy));
+  cy = Math.max(-3 - topPx / s + Hv / 2, Math.min(W.H + 3 - Hv / 2, cy));
   return { cx, cy, s, Wv, Hv };
 }
 /** the rivals whose priest is off screen → [{ p, x, y, a }] edge arrows (CSS px), with their stone count */
@@ -454,7 +454,7 @@ export function playMaalot({ root, L, title = '', sfx = () => {}, haptic = () =>
       const me = W.me, away = joy ? (joy.bx < Wd / 2 ? -1.6 : 1.6) : 0;
       const tl = me.dir != null ? { x: Math.cos(me.dir) * 2.2 + away, y: Math.sin(me.dir) * 1.6 } : { x: away, y: 0 };
       lead = { x: lead.x + (tl.x - lead.x) * 0.04, y: lead.y + (tl.y - lead.y) * 0.04 };
-      const c = cameraOf(W, Wd, Hd, lead);
+      const c = cameraOf(W, Wd, Hd, lead, (BOARD_H + 10) * U);
       if (!cam) cam = c; else { const k = 0.14; cam = { ...c, cx: cam.cx + (c.cx - cam.cx) * k, cy: cam.cy + (c.cy - cam.cy) * k }; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const sa = shake.a * Math.max(0, 1 - (t - shake.t) / 300);

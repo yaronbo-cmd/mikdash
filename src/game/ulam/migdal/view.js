@@ -617,7 +617,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], lege
       finale = { kind, why, grade, t0: t + (kind === 'won' ? 500 : 700) };
       if (kind === 'won') {
         const tx = mode === 'race' ? 'הדגל!' : 'המגדל עומד!';
-        setTimeout(() => { if (!alive) return; banner(tx, { size: Math.min(64, H * 0.16), dur: 1700, y: H * 0.34 }); rays = now(); sfx('fanfare'); haptic(60); for (let k = 0; k < 30; k++) setTimeout(() => alive && sparks(fx0 + (Math.random() - 0.5) * 300 * s, Y(-game.height * CELL) + Math.random() * 60, 6), k * 30); }, 150);
+        setTimeout(() => { if (!alive) return; banner(tx, { size: Math.min(64, H * 0.16), dur: 1650, y: H * 0.34 }); rays = now(); sfx('fanfare'); haptic(60); for (let k = 0; k < 30; k++) setTimeout(() => alive && sparks(fx0 + (Math.random() - 0.5) * 300 * s, Y(-game.height * CELL) + Math.random() * 60, 6), k * 30); }, 150);
         if (grade === 'perfect') setTimeout(() => { if (!alive) return; perfectFx = now(); flash = now(); sfx('win3'); haptic(120); }, 1400);
       } else { sfx('thud'); haptic(80); shake = { t, a: 7 }; }
       setTimeout(() => { if (alive) finale.ready = true; }, kind === 'won' ? (grade === 'perfect' ? 3300 : 2400) : 2200);
@@ -777,7 +777,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], lege
       const want = head + body + 4 * u + mh + 10 * u + 3 * line + 14 * u;
       const maxH = H - rotTop() - 10 - top;
       const showReq = want <= maxH;
-      const h = Math.min(maxH, showReq ? want : want - 3 * line - 4 * u);
+      const h = Math.min(maxH, showReq ? want + 16 * u : want - 3 * line - 4 * u);   // + the air under the last row ("מושלם" was cut)
       panel(x, top, w, h);
       let y = top + 16 * u;
       text(title, R, y, Math.round(15 * u), '#FFE7A8', 900, 'right', SERIF); y += 22 * u;
@@ -912,7 +912,7 @@ export function playMigdal({ root, def, title = '', intro = '', cards = [], lege
       }
       if (finale && t >= finale.t0 && !perfectFx) {
         const q = Math.min(1, (t - finale.t0) / 400), won = finale.kind === 'won';
-        if (!won || t - finale.t0 > 1400) {
+        if (!won || t - finale.t0 > 1450) {   // after the first title (הדגל!) is gone
           g.save(); g.globalAlpha = q * 0.5; g.fillStyle = won ? 'rgba(60,30,0,1)' : 'rgba(16,10,34,1)'; g.fillRect(0, 0, W, H); g.restore();
           const sz = Math.min(W * 0.07, H * 0.13) * (0.7 + 0.3 * ease(q));
           const WHY = { line: 'המגדל חצה את קו האור', lives: 'נגמרו הלבבות', stones: 'נגמרו האבנים' };

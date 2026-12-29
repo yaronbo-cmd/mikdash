@@ -56,6 +56,10 @@ export const CSS = `
 .b41-tile{width:100px;height:68px;flex-direction:column;gap:1px;font:900 13px/1.05 Heebo,system-ui;border-radius:16px;white-space:nowrap}
 .b41-tile .b41-ico{width:32px;height:32px}
 .b41-tile.lock{background:linear-gradient(#7C86A6,#4A5374)!important}
+.b41-dlg h3 svg,.b41-dlg .b41-lk{width:26px;height:26px;vertical-align:-5px;display:inline-block}
+@media (max-height:480px){body .b41-home{top:64px;right:9px}.b41-top .n150-m~.n150-m{display:none}.b41-top .b41-menu,.b41-top .b41-card{flex:none}.b41-top .b41-pb{min-width:0;overflow:hidden}}
+.b41-osef .stg .prev{z-index:2;text-align:right;pointer-events:none}
+@media (max-height:480px){.b41-osef .stg canvas{top:44px;height:calc(100% - 98px)}.b41-osef .stg .prev{top:4px;text-align:center}.b41-osef .stg .prev br+small{display:none}.b41-homeL .b41-name{bottom:auto;top:58px}.b41-homeL .b41-name b{font-size:16px;display:inline;margin-inline-end:8px}.b41-homeL .b41-stage{top:76px!important;height:calc(100% - 84px)}}
 .b41-tile .b41-lk{position:absolute;bottom:-7px;right:-6px;width:22px;height:22px}
 .b41-name{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);text-align:center;pointer-events:none}
 .b41-name b{font-size:20px;display:block}.b41-name small{font-size:13px;font-weight:800;color:var(--gold)}

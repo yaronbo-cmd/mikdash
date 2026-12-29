@@ -17,7 +17,7 @@ const lamps = (H, f) => { const v = [0, 1, 2, 3, 4, 5, 6].map(f); H.setLamps([v[
 /** station → what its model's state does to the real vessel, every frame */
 const VES = {
   shaar: (D, H) => H.setDoors(mean(D.leaves.map((l) => l.a))),
-  knafayim: (D, H) => H.setDoors(mean(D.a)),
+  knafayim: (D, H) => H.setDoors(D.a[1], D.a[0]),   /* (his own leaf is the south one, on his right; both opened by the partner's push alone) */
   nerot: (D, H) => lamps(H, (i) => { if (TNUOT && !D.done) return 0; const L = D.lamps[i], act = D.phase === 'late' ? D.late.includes(i) : i >= 2; return L.oilDone || (L.lit && (D.phase === 'plan' || !act)) ? 1 : 0; }),
   pach: (D, H) => { if (D.phase === 'search') H.setLamps(0); else lamps(H, (i) => (D.lit.includes(i) ? 1 : 0)); },
   menorah: (D, H) => lamps(H, (i) => (D.lamps[i].lit ? 1 : 0)),

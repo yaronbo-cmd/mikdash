@@ -4,6 +4,7 @@
  * of the page, again on a new level. Texts: short, plain Hebrew for a 10-year-old; a source only where checked (מידות, יומא).
  * ?tnufa=0 (or #tnufa=0) = no card.  kavana(PK, mission)
  */
+import { MATARA, BINYAN, AVODA, mataraShow } from './matara.js';   // ── matara ──
 const ON = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
 
 // stage by the pack's id (the site) — the place in the whole story
@@ -12,14 +13,14 @@ const STAGE = { har: 'שלבים 0–1: ההר', wall: 'שלב 2: חומת הע�
 /** k → [goal, what you do, context] */
 export const KAVANA = {
   // stage 0 (the planning: V2 acts under the old keys)
-  seker: ['למדוד את ההר לפני שבונים', 'יואב מראה איך מים מראים ישר; אתה מסמן יתדות: כאן חופרים, כאן ממלאים', 'בלי מדידה הבית ייבנה עקום. אחרי שתסמן, החופרים יוצאים לעבודה'],
+  seker: ['למצוא איפה ההר גבוה ואיפה נמוך', 'המים בקורה תמיד ישרים, וממנה יוצא קו זהב. מזיזים את הטבעת שעל המוט עד הקו, ותוקעים יתד', 'לפי היתדות יודעים איפה לחפור ואיפה למלא. בלי זה הבית ייבנה עקום'],
   gram: ['לשרטט את תוכנית המקדש על ההר', 'משלימים את השרטוט על הלוח בחבל מדידה, והוא נפרש בזהב על ההר', 'זו המפה של כל מה שנבנה מכאן והלאה. היתד הראשונה היא התחלת שלב 1'],
   kamut: ['להכין את העגלה הראשונה לדרך', 'בוחרים כלים ואבנים ומאזנים את העגלה, ושני פועלים מושכים', 'עגלה לא מאוזנת נוטה ונופלת. מכאן יוצאת אבן הבנייה הראשונה'],
   ishur: ['לאשר שהכול מוכן', 'עוברים על מה שהוכן ומאשרים', 'אחרי האישור מתחילה הבנייה עצמה'],
   // stage 1
   bkia: ['לחצוב אבן בנייה מהסלע', 'מכים בפטיש על הטריזים בקו, עד שהאבן נבקעת', 'כל אבן בחומות המקדש התחילה כך, במחצבה'],
   hovala: ['להביא את האבן מהמחצבה לאתר', 'מושכים בחבל ומניחים גלילים מתחת לאבן לאורך הדרך', 'בלי הובלה אין אבנים באתר. הדרך נגמרת בתוך הבניין'],
-  choma: ['להניח את האבנים בחומה', 'המנוף מוריד אבן, ואתה מניח אותה כך שהתפרים לא יהיו זה מעל זה', 'חומה שהתפרים שלה מתחלפים עומדת אלפי שנים'],
+  choma: ['להניח את האבנים בחומה', 'בוחרים אבן, והמנוף מוריד אותה. החוק: חיבור בין שתי אבנים לא יושב מעל חיבור בשורה שמתחת. חיבור מעל חיבור הוא סדק, ושלושה סדקים זה מעל זה מפילים את השורה', 'חומה שהתפרים שלה מתחלפים עומדת אלפי שנים'],
   miluy: ['למלא את השטח בתוך החומות', 'מכוונים את העגלות ומפזרים את המילוי בשכבות', 'על המילוי הזה תעמוד רצפת הר הבית'],
   // stage 2
   menof: ['"מורידים את הענק": להניח אבן ענקית בחומת העזרה', 'מורידים את האבן במנוף לאט, עד שהיא יושבת בדיוק במקום', 'אלה האבנים הגדולות של חומת העזרה, מסותתות בסגנון אבני הכותל (המחשה)'],
@@ -75,25 +76,29 @@ let el = null, hideT = 0, shownAt = 0;
 function css() {
   if (document.getElementById('kavana-css')) return;
   const s = document.createElement('style'); s.id = 'kavana-css';
-  s.textContent = `.kavana{position:fixed;top:96px;right:14px;z-index:60;max-width:min(400px,46vw);direction:rtl;background:rgba(32,24,14,.88);color:#F6EBD2;border:1px solid #C9A45A;border-radius:12px;padding:10px 14px 9px;font:15px/1.45 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .4s;pointer-events:auto}
+  s.textContent = `.kavana{position:fixed;top:${MATARA ? 58 : 96}px;right:14px;z-index:60;max-width:min(400px,46vw);direction:rtl;background:rgba(32,24,14,.88);color:#F6EBD2;border:1px solid #C9A45A;border-radius:12px;padding:10px 14px 9px;font:15px/1.45 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .4s;pointer-events:auto}
 .kavana.off{opacity:0;pointer-events:none}.kavana .st{font-size:11px;color:#C9A45A}.kavana .g{font-weight:700;font-size:18px;margin:1px 0 4px}
 .kavana .r{margin:2px 0}.kavana .r b{color:#E8C878;font-weight:600}.kavana .ok{margin-top:6px;font-size:12px;color:#C9A45A;text-align:left}`;
   document.head.appendChild(s);
 }
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export function kavanaHide() { if (el) el.classList.add('off'); clearTimeout(hideT); }
+export function kavanaHide() { if (el) el.classList.add('off'); if (typeof document !== 'undefined' && document.body) document.body.classList.remove('kavana-on'); clearTimeout(hideT); }
 /** the card for this work (once per kind and level in a visit) */
 export function kavana(PK, m) {
-  if (!ON || !m || (PK && PK.id === 'mishmar') || typeof document === 'undefined') return false;
-  const T = KAVANA[m.id] || KAVANA[m.k]; if (!T) return false;
+  if (!ON || !m || typeof document === 'undefined') return false;
+  const mish = PK && PK.id === 'mishmar'; if (mish && !MATARA) return false;
+  const T = mish ? AVODA[m.k] : KAVANA[m.id] || KAVANA[m.k] || (MATARA ? BINYAN[m.k] : null); if (!T) return false;
+  mataraShow(T[0].replace(/^"[^"]*": /, ''), () => show(PK, T));   // ── matara ── (the goal in the top row; a tap = this card again)
   const lv = m.lv | 0 || 1, key = (PK && PK.id) + ':' + m.k + ':' + lv;
   if (seen.has(key)) return false; seen.add(key);
+  show(PK, T); return true;
+}
+function show(PK, T) {
   css();
   if (!el) { el = document.createElement('div'); el.className = 'kavana off'; el.addEventListener('pointerdown', (e) => { e.stopPropagation(); kavanaHide(); }); document.body.appendChild(el);
     // ── gal6 ── (on a phone the card may lie over the very thing to be touched: once he begins to play beside it, it makes way)
     window.addEventListener('pointerdown', () => { if (Date.now() - shownAt > 1500) kavanaHide(); }, { capture: true, passive: true }); }
   const st = STAGE[PK && PK.id] || '';
   el.innerHTML = `<div class="st">${esc(st)}</div><div class="g">${esc(T[0])}</div><div class="r"><b>מה עושים:</b> ${esc(T[1])}</div><div class="r"><b>למה זה חשוב:</b> ${esc(T[2])}</div><div class="ok">הבנתי ✓</div>`;
-  el.classList.remove('off'); shownAt = Date.now(); clearTimeout(hideT); hideT = setTimeout(kavanaHide, 12000);
-  return true;
+  el.classList.remove('off'); if (MATARA) document.body.classList.add('kavana-on'); shownAt = Date.now(); clearTimeout(hideT); hideT = setTimeout(kavanaHide, 12000);
 }

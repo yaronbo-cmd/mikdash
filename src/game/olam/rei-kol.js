@@ -3,7 +3,7 @@
 import { kelim, mix, nagan } from './kol-kelim.js';
 
 const BEAT = 0.625;
-const O = ({ BEAT, DROP: 2.5, JET: Array.from({ length: 12 }, (_, i) => 2.5 + i * BEAT), RUN: 10, STILL: 15, DIVE: 17.3, CROSS: 18.75, STEP: Array.from({ length: 12 }, (_, i) => 18.95 + i * 0.0875), GROUP: [20, 21.25, 22.5, 23.75, 25, 26.25], BEAM: [27.5, 28.125, 28.75, 29.375, 30], ALL: 30.2, SUN: 32.5, BACK: 35, STONE: 36.4, LEN: 39.4 });   // (the score's own clock)
+const O = ({ BEAT, DROP: 2.5, JET: Array.from({ length: 12 }, (_, i) => 2.5 + i * BEAT), RUN: 10, STILL: 15, DIVE: 17.3, CROSS: 18.75, STEP: Array.from({ length: 12 }, (_, i) => 18.95 + i * 0.0875), GROUP: [20, 21.25, 22.5, 23.75, 25, 26.25], BEAM: [27.5, 28.125, 28.75, 29.375, 30], ALL: 30.2, SUN: 32.5, BACK: 35, STONE: 36.875, WORD: [38.75, 40, 41.25, 42.5, 43.75, 45], PEAK: 45, CALL: 48.125, LEN: 52.2 });   // (the score's own clock)
 export const SLOW = 5 * BEAT, sh = (t) => t + SLOW;   // (29.12: the drop's blow on the water has five beats of its own, and everything after it moves on)
 export const T = Object.freeze(Object.fromEntries(Object.entries(O).map(([k, v]) => [k, k === 'BEAT' || k === 'DROP' ? v : Array.isArray(v) ? v.map(sh) : sh(v)])));
 
@@ -47,8 +47,18 @@ export function events(C, out) {
   for (let i = 1; i < 16; i++) on(O.SUN + i * B / 4, (a) => { pluck(a, 74 + [0, 4, 7, 12, 16, 12, 7, 4][i & 7], 0.12 * (1 - i / 22), 0.9); if (i % 4 === 0) drum(a, 0.7, 70, 0.4); else tap(a, 0.22 * (1 - i / 18)); });
   // ── back in the court: water, a high thread, a breath
   on(O.BACK, (a) => { drop(a, 86, 0.3, 1.2); strings(a, a + 1.38, [81, 86], 0.006, 0.02, 3200, 0.4, 0.03); water(a, a + 1.6, 0.012, 0.012, 1200); }); on(O.BACK + 0.625, (a) => drop(a, 81, 0.16, 1)); on(O.STONE - 0.75, (a) => rise(a, a + 0.74, 0.7)); for (let i = 0; i < 10; i++) on(O.STONE - 0.6 + i * 0.058, (a) => drum(a, 0.08 + 0.05 * i, 64, 0.16));
-  // ── the first stone
-  on(O.STONE, (a) => { boom(a, 1.7, 3.6); boom(a + 0.015, 0.9, 2); knock(a, 0.9, 130); strings(a, a + 2.9, [26, 38, 50, 57, 62, 66, 69, 74], 0.075, 0.06, 5200, 0.02, 2.4); strings(a, a + 2.9, [86, 81], 0.06, 0.05, 5600, 0.05, 2.4); voices(a, a + 3, [62, 66, 69, 74, 78, 81], 0.05, 0.05, 0.06, 2.4); [62, 66, 69, 74, 78, 81, 86, 90].forEach((m, i) => pluck(a + 0.1 + i * 0.09, m, 0.16, 2.4)); });
+  // ── the first stone, and it lies there alone
+  on(O.STONE, (a) => { boom(a, 1.7, 3); boom(a + 0.015, 0.9, 2); knock(a, 0.9, 130); strings(a, a + 1.95, [26, 38, 45, 50], 0.05, 0.03, 1400, 0.02, 0.2); });
+  // ── the call (Haggai 1:8; ירון 29.12: "חלש מדי.. הקודם היה בו איזה קריאה לבניה"): six words, six blows, each on a higher step, and the drums fill the room between them
+  const W = [[38, 50, 57, 62, 65], [41, 53, 57, 60, 65], [43, 55, 58, 62, 67], [46, 58, 62, 65, 70], [45, 57, 61, 64, 69]], TOP = [69, 72, 74, 77, 81];
+  W.forEach((c, i) => { const k = i / 4, t = O.WORD[i], e = 1.25; on(t, (a) => { boom(a, mix(0.9, 1.35, k), 1.7); knock(a, 0.6, 180); strings(a, a + e + 0.04, c, mix(0.035, 0.06, k), mix(0.045, 0.085, k), mix(1500, 5200, k), 0.03, 0.06); voices(a, a + e + 0.04, c.slice(2).map((m) => m + 12), mix(0.02, 0.045, k), mix(0.028, 0.06, k), 0.05, 0.06); strings(a, a + e, [TOP[i], TOP[i] - 12], mix(0.03, 0.06, k), mix(0.035, 0.07, k), 5400, 0.04, 0.06); });
+    const div = [2, 4, 4, 8, 8][i], n = 2 * div; for (let j = 1; j < n; j++) on(t + j * B / div, (a) => { if (j % div === 0) drum(a, mix(0.5, 0.85, k), 76, 0.4); else tap(a, mix(0.1, 0.24, k)); if (j % 2 === 0 || i > 2) drum(a, mix(0.16, 0.5, k) * (0.6 + 0.4 * j / n), 92 + (j % 3) * 14, 0.18); pluck(a, c[1 + (j % 4)] + (j % 3 ? 12 : 24), mix(0.08, 0.14, k), 0.6); }); });
+  on(O.WORD[4] + 0.02, (a) => rise(a, a + 1.2, 1.1));
+  // ── "the House": it stands. D major, wide open; then once more on the call itself
+  on(O.PEAK, (a) => { boom(a, 1.7, 3.4); boom(a + 0.02, 1, 2.4); strings(a, a + 1.9, [38, 50, 57, 62, 66], 0.075, 0.07, 5600, 0.02, 0.1); strings(a, a + 1.9, [78, 66, 81], 0.08, 0.07, 6000, 0.03, 0.1); voices(a, a + 1.95, [62, 66, 69, 74, 78, 81], 0.06, 0.06, 0.04, 0.1); });
+  on(O.PEAK + 1.875, (a) => { boom(a, 1, 1.8); strings(a, a + 1.27, [43, 55, 59, 62, 67], 0.055, 0.075, 5200, 0.03, 0.05); strings(a, a + 1.27, [83, 71], 0.06, 0.08, 5600, 0.03, 0.05); voices(a, a + 1.27, [62, 67, 71, 74, 79], 0.045, 0.06, 0.05, 0.05); });
+  for (let i = 1; i < 20; i++) on(O.PEAK + i * B / 4, (a) => { pluck(a, 74 + [0, 4, 7, 12, 16, 19, 16, 12][i & 7], 0.13, 0.9); if (i % 4 === 0) drum(a, 0.75, 70, 0.4); else tap(a, 0.2); if (i > 11) drum(a, 0.2 + (i - 11) * 0.06, 80 + (i % 3) * 14, 0.2); });
+  on(O.CALL, (a) => { boom(a, 1.8, 3.6); knock(a, 0.9, 130); strings(a, a + 3.3, [26, 38, 50, 57, 62, 66, 69, 74], 0.08, 0.055, 5600, 0.02, 2.2); strings(a, a + 3.3, [86, 81, 78], 0.065, 0.05, 6000, 0.04, 2.2); voices(a, a + 3.3, [62, 66, 69, 74, 78, 81, 86], 0.055, 0.05, 0.05, 2.2); [62, 66, 69, 74, 78, 81, 86, 90].forEach((m, i) => pluck(a + 0.08 + i * 0.08, m, 0.17, 2.6)); }); for (const q of [2, 3, 4]) on(O.CALL + q * B / 2, (a) => drum(a, 0.8 - q * 0.12, 66, 0.5));
   return L.sort((a, b) => a.t - b.t);
 }
 export const score = nagan(events);

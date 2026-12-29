@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { VESSELS as OLD } from './vessels.js';
 import { loadKli, kelimOn } from '../../dmuyot/kelim.js';
 import { OR } from '../../olam/tnu-or.js';
+import { kiyor12, finished, OLD as POT } from '../../olam/kiyor12.js';   // ── maavar ── (the good laver, as in the court)
 import { flameMesh, mound, lumps, coalLook } from '../../olam/tnu-props.js'; import { logMesh10 } from '../../olam/tnu-even.js'; import { GOVA1 } from '../../dmuyot/gova.js';   // ── bamai-2 ──
 
 const BAKED = new Map();
@@ -70,6 +71,16 @@ function foot(M) {
   for (const [r, y] of [[0.42, 0.62], [0.4, 0.98]]) put(g, new THREE.TorusGeometry(r, 0.035, 10, 48), br, 0, y, 0).rotation.x = Math.PI / 2;
   return g;
 }
+/** ── maavar ── the good laver in its parts: 'agan' = the bowl with its water, 'basis' = the foot, 'dadim' = the twelve spouts */
+function laver(part, M) {
+  const g = new THREE.Group(), S = 0.55, go = (p) => {
+    const all = finished(p), inn = new THREE.Group(); inn.scale.setScalar(S); g.add(inn); const mat = p.mat.clone(); mat.onBeforeCompile = p.mat.onBeforeCompile; mat.customProgramCacheKey = p.mat.customProgramCacheKey; mat.side = THREE.DoubleSide;
+    const kids = all.children.slice(), body = kids[0]; if (part === 'dadim') { for (const k of kids.slice(1)) { k.children[0].material = mat; inn.add(k); } return; }
+    const o = body.children[0]; o.updateMatrix(); const P = o.geometry.attributes.position, I = o.geometry.index, v = new THREE.Vector3(), a = []; for (let i = 0; i < I.count; i += 3) { let y = 0; for (let j = 0; j < 3; j++) y += v.fromBufferAttribute(P, I.getX(i + j)).applyMatrix4(o.matrix).y / 3; if ((y > 1.75) === (part === 'agan')) a.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)); }
+    const q = new THREE.BufferGeometry(); for (const k of Object.keys(o.geometry.attributes)) q.setAttribute(k, o.geometry.attributes[k]); q.setIndex(a); o.geometry = q; o.material = mat; inn.add(body);
+  }; if (part === 'agan') { const w = put(g, new THREE.CircleGeometry(2.2 * S, 56), smooth(M, 'water', { opacity: 0.82 }), 0, 3.6 * S, 0); w.rotation.x = -Math.PI / 2; }
+  const p = kiyor12(go); if (p) go(p); return g;
+}
 function winch(M) {   // the wheel that lets the laver down into the water (kl-4-07; the shape is an illustration)
   const g = new THREE.Group(), w = smooth(M, 'wood'), d = smooth(M, 'wood', { color: new THREE.Color(0x6a4220) }), rope = smooth(M, 'wood', { color: new THREE.Color(0xcdb07a), roughness: 1 });
   for (const z of [-0.62, 0.62]) { put(g, new THREE.BoxGeometry(0.16, 1.5, 0.16), d, 0, 0.75, z); put(g, new THREE.BoxGeometry(0.8, 0.12, 0.2), d, 0, 0.06, z); for (const s of [-1, 1]) { const b = put(g, new THREE.BoxGeometry(0.08, 0.72, 0.08), d, s * 0.2, 0.38, z); b.rotation.z = s * 0.52; } }
@@ -122,7 +133,7 @@ function build(v) {
     maaravi: { make: (T, M) => { const g = new THREE.Group(); flame(g, M, 0, MH + 0.07, 0.05, 1.35); return g; } }, even: { make: (T, M) => stepStone(M) },
   }, { shitot: v.shitot.map((s) => (s.id === 'rashi' ? { ...s, parts: { kanim: (T, M) => straight(M) } } : { ...s, parts: null })) });
   if (v.id === 'altar' && GOVA1) return outerAltar(v);   // ── bamai-2 ──
-  if (v.id === 'kiyor') return swap(v, { agan: { make: (T, M) => basin(M) }, dadim: { at: [1.41, 1.6, 0], make: (T, M) => spouts(M) }, basis: { make: (T, M) => foot(M) }, mochani: { at: [2.1, 1.3, 0.95], make: (T, M) => winch(M) } }, { fit: 5 });
+  if (v.id === 'kiyor') return swap(v, !POT ? { agan: { at: [0.9, 1.9, 0.9], make: (T, M) => laver('agan', M) }, dadim: { at: [1.36, 1.55, 0.3], make: (T, M) => laver('dadim', M) }, basis: { make: (T, M) => laver('basis', M) }, mochani: { at: [2.3, 1.3, 0.95], make: (T, M) => { const g = winch(M); g.position.x = 2.3; return g; } } } : { agan: { make: (T, M) => basin(M) }, dadim: { at: [1.41, 1.6, 0], make: (T, M) => spouts(M) }, basis: { make: (T, M) => foot(M) }, mochani: { at: [2.1, 1.3, 0.95], make: (T, M) => winch(M) } }, { fit: 5 });
   if (v.id === 'zahav') return swap(v, { guf: { make: () => cut('69-mizbach-zahav-v3', 2, (x, y) => y < 1.77) }, keranot: { make: () => cut('69-mizbach-zahav-v3', 2, (x, y) => y >= 1.77) }, makom: { make: (T, M) => { const g = new THREE.Group(); for (let i = 0; i < 30; i++) { const o = put(g, new THREE.IcosahedronGeometry(0.028 + 0.012 * ((i * 7) % 3), 0), i % 3 ? M.fire : M.red, Math.cos(i * 2.4) * 0.05 * Math.sqrt(i), 1.84, Math.sin(i * 2.4) * 0.05 * Math.sqrt(i)); o.scale.y = 0.7; } return g; } } });
   if (v.id === 'table') {
     const top = () => cut('68-shulchan-v3', TS, (x, y) => y >= 0.85), legs = () => cut('68-shulchan-v3', TS, (x, y) => y < 0.85), s = [10 / 12, 1, 10 / 12];

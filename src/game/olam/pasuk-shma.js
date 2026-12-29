@@ -10,15 +10,17 @@ const CSS = `.pasuk{position:absolute;left:0;right:0;top:max(6px,env(safe-area-i
 .pasuk .ps-m{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;color:#FFE9B0;font:600 clamp(13px,3.6vh,20px) Heebo,system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 8px rgba(30,14,4,.9)}
 .pasuk .ps-m i{height:2px;width:20vw;background:linear-gradient(90deg,transparent,#FFD86E)}.pasuk .ps-m i:last-child{transform:scaleX(-1)}`;
 export const PASUK = { word: 0.46, all: 6 * 0.46 + 0.5 };
-export function pasuk(el) {
+/** o: another verse { W, D, say, src, at: [the second of each word], id } */
+export function pasuk(el, o = null) {
+  const A = o || { W, D, say: 'שמע ישראל, ה׳ אלוקינו, ה׳ אחד. דברים ו, ד', src: 'דברים ו, ד' }, when = (i) => (o ? o.at[i] : 0.15 + i * PASUK.word), end = o ? o.at[o.at.length - 1] : PASUK.all, au = o ? 'ps-au2' : 'ps-au';
   if (!document.getElementById('pasuk-css')) { const c = document.createElement('style'); c.id = 'pasuk-css'; c.textContent = CSS; document.head.appendChild(c); }
-  const b = document.createElement('div'); b.className = 'pasuk'; b.setAttribute('aria-label', 'שמע ישראל, ה׳ אלוקינו, ה׳ אחד. דברים ו, ד');
-  b.innerHTML = `<div class="ps-g"></div><div class="ps-r"></div><svg viewBox="0 ${-U * 1.02} ${W} ${U * 1.42}"><defs><linearGradient id="ps-au" gradientUnits="userSpaceOnUse" x1="0" y1="${-U * 0.85}" x2="0" y2="${U * 0.25}"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".3" stop-color="#FFE07A"/><stop offset=".56" stop-color="#E9A92E"/><stop offset=".62" stop-color="#FFF0B4"/><stop offset="1" stop-color="#D8922A"/></linearGradient></defs>`
-    + D.map((d) => `<g opacity="0"><path d="${d}" fill="none" stroke="#3A1A08" stroke-opacity=".5" stroke-width="70" stroke-linejoin="round"/><path d="${d}" fill="url(#ps-au)" stroke="#5A2E08" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/><path class="ps-w" d="${d}" fill="#FFFDF2" stroke="#FFE9A8" stroke-width="40" stroke-linejoin="round"/></g>`).join('')
-    + '</svg><div class="ps-m"><i></i>דברים ו, ד<i></i></div>'; el.appendChild(b);
+  const b = document.createElement('div'); b.className = 'pasuk'; b.setAttribute('aria-label', A.say);
+  b.innerHTML = `<div class="ps-g"></div><div class="ps-r"></div><svg viewBox="0 ${-U * 1.02} ${A.W} ${U * 1.42}"><defs><linearGradient id="${au}" gradientUnits="userSpaceOnUse" x1="0" y1="${-U * 0.85}" x2="0" y2="${U * 0.25}"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".3" stop-color="#FFE07A"/><stop offset=".56" stop-color="#E9A92E"/><stop offset=".62" stop-color="#FFF0B4"/><stop offset="1" stop-color="#D8922A"/></linearGradient></defs>`
+    + A.D.map((d) => `<g opacity="0"><path d="${d}" fill="none" stroke="#3A1A08" stroke-opacity=".5" stroke-width="70" stroke-linejoin="round"/><path d="${d}" fill="url(#${au})" stroke="#5A2E08" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/><path class="ps-w" d="${d}" fill="#FFFDF2" stroke="#FFE9A8" stroke-width="40" stroke-linejoin="round"/></g>`).join('')
+    + `</svg><div class="ps-m"><i></i>${A.src}<i></i></div>`; el.appendChild(b);
   const G = [...b.querySelectorAll('g')], F = [...b.querySelectorAll('.ps-w')], ray = b.querySelector('.ps-r'), dim = b.querySelector('.ps-g'), src = b.querySelector('.ps-m');
   return { el: b, tick(t) {
-    b.style.opacity = t > 0 ? 1 : 0; if (t <= 0) return; dim.style.opacity = ss(0, 0.8, t); const all = ss(PASUK.all - 0.7, PASUK.all + 0.6, t);
-    G.forEach((g, i) => { const u = t - 0.15 - i * PASUK.word; g.setAttribute('opacity', ss(0, 0.45, u).toFixed(3)); g.setAttribute('transform', `translate(0 ${(-U * 0.10 * (1 - ss(0, 0.6, u))).toFixed(1)})`); F[i].setAttribute('opacity', (ss(0, 0.2, u) * (1 - ss(0.2, 1.1, u)) + 0.45 * ss(0, 0.35, t - PASUK.all) * (1 - ss(0.35, 1.3, t - PASUK.all))).toFixed(3)); });
+    b.style.opacity = t > 0 ? 1 : 0; if (t <= 0) return; dim.style.opacity = ss(0, 0.8, t); const all = ss(end - 0.7, end + 0.6, t);
+    G.forEach((g, i) => { const u = t - when(i); g.setAttribute('opacity', ss(0, 0.45, u).toFixed(3)); g.setAttribute('transform', `translate(0 ${(-U * 0.10 * (1 - ss(0, 0.6, u))).toFixed(1)})`); F[i].setAttribute('opacity', (ss(0, 0.2, u) * (1 - ss(0.2, 1.1, u)) + 0.45 * ss(0, 0.35, t - end) * (1 - ss(0.35, 1.3, t - end))).toFixed(3)); });
     ray.style.opacity = (0.25 * ss(0, 1.2, t) + 0.75 * all).toFixed(3); ray.style.transform = `translate(-50%,-50%) rotate(${(t * 1.6).toFixed(2)}deg)`; src.style.opacity = all; } };
 }

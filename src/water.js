@@ -26,15 +26,16 @@
 import * as THREE from 'three';
 import * as PL from './places.js';
 import { groundY } from './avodah3d.js';
+import { OLD } from './game/olam/kiyor12.js';
 import { BLOOD, amahTint, gameMin, nextDawn } from './avodah/works/blood.js';   // ── blooda25 ── (the thread's colour; the amah's hue by x)
 
 const G = 20.4;                                   // gravity in amot/s² (9.81 m/s² ÷ 0.48 m)
 const K = PL.KIYOR, KX = K.x, KZ = K.z;
 // the outer tip of each of Ben Katin's spouts (temple.js buildKiyor: r 2.08, tilted 20° down, 0.62 long)
-const SPIG = [];
+const SPIG = [], TIPR = OLD ? 2.37 : 2.44;   // ── maavar ── (the good laver's mouths: olam/kiyor12.js)
 for (let k = 0; k < 12; k++) {
   const a = k / 12 * Math.PI * 2 + Math.PI / 12, c = Math.cos(a), s = Math.sin(a);
-  SPIG.push({ k, a, c, s, x: KX + c * 2.37, y: K.rim - 1.186, z: KZ + s * 2.37 });
+  SPIG.push({ k, a, c, s, x: KX + c * TIPR, y: K.rim - 1.186, z: KZ + s * TIPR });
 }
 const ORDER = [0, 11, 1, 10, 2, 9, 3, 8, 4, 7, 5, 6];   // east half first (the steps rise to the west)
 const WASH_R = 3.3;                                     // where a kohen stands (avodah3d kohen().wash)

@@ -203,7 +203,7 @@ function rack(X, Mt, D) {
     const s = S12.seats[i], A = new T.Vector3(kx, y + 0.12, kz), B = new T.Vector3(s.x, s.y + 0.12, s.z), mid = A.clone().lerp(B, 0.5); mid.y = Math.max(A.y, B.y) + 0.3;
     // (along the wall to its spout, not through the bowl)
     const good = kiyor12(); let c = null; if (good) { const b = SH12.rest ? spoutBear((i + 6) % 12) : s.bear, a = ((b % 360) + 360) % 360, h = SH12.rest ? SPOUT.y + 0.24 : s.y - K.y0 + 0.24, r = wallR(h) + 0.05, p = [A, new T.Vector3(K.x - 2.75, K.y0 + h - 0.3, K.z + (kz - rz) * 0.5)], y = K.y0 + h + (i % 6) * 0.03; for (let q = 0; q <= 8; q++) { const t = (180 + (a - 180) * q / 8) * RAD; p.push(new T.Vector3(K.x + Math.cos(t) * r, y, K.z + Math.sin(t) * r)); } c = new T.CatmullRomCurve3(p); }
-    c = c || new T.QuadraticBezierCurve3(A, mid, B); const rod = new T.Mesh(new T.TubeGeometry(c, good ? 28 : 10, 0.012, 4, false), Mt.y12woodL); rod.name = 'h135-rod'; D.add(rod); knobs[i].userData.rod = rod;
+    c = c || new T.QuadraticBezierCurve3(A, mid, B); const rod = new T.Mesh(new T.TubeGeometry(c, good ? 28 : 10, 0.012, 4, false), good ? Mt.y12woodD : Mt.y12woodL); rod.name = 'h135-rod'; D.add(rod); knobs[i].userData.rod = rod;
   }
   return knobs;
 }

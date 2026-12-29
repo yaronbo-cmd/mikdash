@@ -74,7 +74,7 @@ function foot(M) {
 /** ── maavar ── the good laver in its parts: 'agan' = the bowl with its water, 'basis' = the foot, 'dadim' = the twelve spouts */
 function laver(part, M) {
   const g = new THREE.Group(), S = 0.55, go = (p) => {
-    const all = finished(p), inn = new THREE.Group(); inn.scale.setScalar(S); g.add(inn); const mat = p.mat.clone(); mat.onBeforeCompile = p.mat.onBeforeCompile; mat.customProgramCacheKey = p.mat.customProgramCacheKey; mat.side = THREE.DoubleSide;
+    const all = finished(p), inn = new THREE.Group(); inn.scale.setScalar(S); g.add(inn); const mat = p.mat.clone(); mat.onBeforeCompile = p.mat.onBeforeCompile; mat.customProgramCacheKey = p.mat.customProgramCacheKey; mat.metalness = 0.55; mat.side = THREE.DoubleSide;
     const kids = all.children.slice(), body = kids[0]; if (part === 'dadim') { for (const k of kids.slice(1)) { k.children[0].material = mat; inn.add(k); } return; }
     const o = body.children[0]; o.updateMatrix(); const P = o.geometry.attributes.position, I = o.geometry.index, v = new THREE.Vector3(), a = []; for (let i = 0; i < I.count; i += 3) { let y = 0; for (let j = 0; j < 3; j++) y += v.fromBufferAttribute(P, I.getX(i + j)).applyMatrix4(o.matrix).y / 3; if ((y > 1.75) === (part === 'agan')) a.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)); }
     const q = new THREE.BufferGeometry(); for (const k of Object.keys(o.geometry.attributes)) q.setAttribute(k, o.geometry.attributes[k]); q.setIndex(a); o.geometry = q; o.material = mat; inn.add(body);

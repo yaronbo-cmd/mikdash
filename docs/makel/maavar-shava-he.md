@@ -22,3 +22,6 @@
 
 ## 29.12, אחרי הסרטון: הכיור בלילה
 - הכיור החדש יורד לבור בלילה עם water.js mukhni ועולה לפני הרחיצה (h135/world.js nightDown, nightPit). הפועלים עוקפים את הבור (crews.js borOut).
+
+## 29.12, הכננת (המוכני) של הכיור
+- olam/kanenet.js: הגלגל נחתך מכננת של קהילת Meshy (kehila-29, CC0) ב-tools/kanenet.mjs; הקורות, החישוקים והשרשראות נבנו אצלנו, לפי BOOK.s12.mukhni. מרקם העץ: tools/etz.py. הישן: ?kanenet=yashan.

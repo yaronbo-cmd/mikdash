@@ -26,6 +26,7 @@ import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one s
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { wallsAt11 } from '../h134/world.js';
+import { kanenet, mukhniEtz, rackEtz } from '../olam/kanenet.js';   // ── kanenet ──
 import { mats12, kiyorGeo, spigotMesh, wheelMesh, slabMesh } from './look.js';
 import { mounts } from './dadim-model.js';
 import { kiyor12, wallR, innerR, finished, stone, spoutBear, SPOUT, RIM } from '../olam/kiyor12.js';   // ── maavar ── (ירון 29.12: the old laver is replaced; ?kiyor=yashan = the old)
@@ -154,6 +155,7 @@ function spigots(X, Mt, g, st, skip) {
 
 /* ───────── the mukhni ───────── */
 function mukhni(X, Mt, D) {
+  const etz = kanenet(() => { SH12.key = ''; jT = 0; }); if (etz) return mukhniEtz(etz, D, MK, F);   // ── kanenet ── (the real wheel, timbers and chains; without them or with ?kanenet=yashan, the drawn ones below)
   const T = X.THREE, R = {}, x = MK.x, [pz0, pz1] = MK.posts, w = MK.postW / 2, AX = MK.axle.y, WZ = MK.wheel.z;
   // the two posts on the pit's stone rim, a little over the axle; the double arm: two pairs of diagonal beams from each post to the axle
   for (const z of [pz0, pz1]) box(X, Mt.y12wood, x - w, F, z - w, x + w, AX + 0.6, z + w, D).name = 'h135-post';
@@ -208,8 +210,8 @@ function mukhni(X, Mt, D) {
 }
 function rack(X, Mt, D) {
   const T = X.THREE, [rx, rz] = S12.rack.at, y = S12.rack.y, r = S12.rack.r, knobs = [];
-  box(X, Mt.y12wood, rx - 0.12, F, rz - 0.12, rx + 0.12, y, rz + 0.12, D).name = 'h135-rack';
-  box(X, Mt.y12wood, rx - 0.15, y - 0.08, rz - r - 0.15, rx + 0.15, y + 0.06, rz + r + 0.15, D);
+  const etz = kanenet(); if (etz) rackEtz(etz, D, rx, rz, y, r, F); else box(X, Mt.y12wood, rx - 0.12, F, rz - 0.12, rx + 0.12, y, rz + 0.12, D).name = 'h135-rack';
+  if (!etz) box(X, Mt.y12wood, rx - 0.15, y - 0.08, rz - r - 0.15, rx + 0.15, y + 0.06, rz + r + 0.15, D);
   for (let i = 0; i < 12; i++) {
     const a = Math.PI * (0.05 + (0.9 * i) / 11), kx = rx - Math.sin(a) * 0.12, kz = rz - Math.cos(a) * r;
     const k = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.12, 10), Mt.y12woodL); k.position.set(kx, y + 0.12, kz); k.castShadow = true; D.add(k); knobs.push(k);
@@ -272,7 +274,7 @@ function sync(X, M) {
   kg.traverse((o) => { if (o.isMesh && o.renderOrder === 0) o.renderOrder = CAV + 0.03; });
   inCut(kg.userData.water, 2);
   if (!own.spigots && !(SH12.rest && kiyor12())) spigots(X, Mt, kg, st, own.spigotsSkip);
-  const R = mukhni(X, Mt, D); R.kiyor = kg;
+  const R = mukhni(X, Mt, D); R.kiyor = kg; for (const l of R.links || []) cav(l.o, 3); for (const c of R.chains || []) for (const m of [c.a, c.b, c.c]) cav(m, 3);   // ── kanenet ── (the chains go down into the pit with it: they ended at the floor)
   R.knobs = own.rack ? [] : rack(X, Mt, D);
   R.stations = own.stations ? [] : stations(X, Mt, D, lvShown(M));
   if (!own.basket && HERO_K < 1) { const [bx, bz] = S12.basket, b = wickerBasket(X.THREE, 0.46, 0.42), m = mound(X.THREE, 0.4, 0.14, '#B9B0A0', 2); m.position.y = 0.3; b.add(m); b.position.set(bx, F, bz); b.name = 'h135-basket'; D.add(b); } else if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
@@ -296,11 +298,12 @@ function pose() {
   if (R.shoe) R.shoe.position.x = R.shoe.userData.x0 - 0.12 * SH12.brake;
   // (the chain: from its groove's side of the drum down to its lug; two links of the drawing so that a slack chain bows out — spec v8:
   // the chains go taut and slack and the kiyor trembles a little as the load changes)
-  if (R.chains && R.kiyor) for (const c of R.chains) {
+  if ((R.chains || R.links) && R.kiyor) for (const c of R.chains || R.links) {
     const T = SH12.X.THREE, sd = c.userData.side, top = new T.Vector3(MK.x, MK.axle.y - MK.drum.rDraw, MK.chains.grooves[sd < 0 ? 0 : 1][0] + MK.chains.pitch * (nW - 0.5));
     const sw = SH12.sway || 0, hl = K.h + 0.16, bot = new T.Vector3(MK.x - hl * Math.sin(sw), K.y0 - d + hl * Math.cos(sw), c.userData.cz);
     const gd = new T.Vector3(MK.x, MK.chains.guideY, c.userData.cz);
     const sl = Math.max(0, Math.min(1, SH12.slack || 0)), mid = gd.clone().lerp(bot, 0.5); mid.x += sd * sl * 0.45; mid.z += sd * sl * 0.2; mid.y -= sl * 0.25;
+    if (R.links) { R.chain(c, [bot, mid, gd, top]); continue; }
     const put = (m, p, q) => { m.position.copy(p).lerp(q, 0.5); m.scale.set(1, Math.max(0.01, p.distanceTo(q)), 1); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), p.clone().sub(q).normalize()); };
     put(c.a, top, gd); put(c.b, gd, mid); put(c.c, mid, bot);
   }

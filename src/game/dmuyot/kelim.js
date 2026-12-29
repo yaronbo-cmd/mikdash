@@ -15,7 +15,7 @@ import { dmutOn } from './gova.js';
 
 /** the ids the game asks for → the packed file's id (the Meshy shopping-list number) */
 export const KELIM = Object.freeze({
-  menora: '67-menora', shulchan: '68-shulchan', 'mizbach-zahav': '69-mizbach-zahav', kiyor: '70-kiyor',
+  menora: '67-menora', shulchan: '68-shulchan', 'mizbach-zahav': '69-mizbach-zahav', kiyor: '70-kiyor', 'kiyor-12': '70-kiyor-12',
   keves: '18-keves', par: '19-par', 'ben-yona': '21b-ben-yona', 'shor-masa': '22-shor-masa',
   lechem: '80-lechem-hapanim',   // ── m168f ──
 });

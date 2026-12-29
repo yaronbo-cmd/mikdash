@@ -44,6 +44,7 @@ import K0 from '../../../assets/kelim/67-menora-v3.glb';   // ── m168d ─�
 import K1 from '../../../assets/kelim/68-shulchan-v3.glb';   // ── m168d ── v3 (legs, rings, the four posts; old 68-shulchan.glb kept)
 import K2 from '../../../assets/kelim/69-mizbach-zahav-v3.glb';   // ── m168d ── v3 (horns, crown, rings; old file kept)
 import K3 from '../../../assets/kelim/70-kiyor.glb';
+import K3B from '../../../assets/kelim/70-kiyor-12.glb';   // ── maavar ── (the good laver, twelve spouts, for close pictures: tools/kiyor12.mjs)
 import K4 from '../../../assets/kelim/18-keves.glb';
 import K5 from '../../../assets/kelim/19-par.glb';
 import K6 from '../../../assets/kelim/21b-ben-yona.glb';
@@ -172,7 +173,7 @@ globalThis.__KELIM_FILES = {
   '67-menora': K0,
   '68-shulchan': K1,
   '69-mizbach-zahav': K2,
-  '70-kiyor': K3,
+  '70-kiyor': K3, '70-kiyor-12': K3B,
   '18-keves': K4,
   '19-par': K5,
   '21b-ben-yona': K6,

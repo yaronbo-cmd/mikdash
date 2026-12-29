@@ -51,7 +51,7 @@ export function playShearim({ root, level = 1, sfx, haptic, best = null }) {
 
     // ── input: drag = pull rope; tap on a stretch = roll it back ──
     const drag = { id: null, path: [], sx: 0, sy: 0, x: 0, y: 0, moved: false, t0: 0, tip: null };
-    const nodeAt = (wx, wy, r) => { let best = null, bd = r * r; for (const n of Object.values(M.nodes)) { if (n.kind === 'gate' && !n.entry) continue; const d = (n.x - wx) ** 2 + (n.y - wy) ** 2; if (d < bd) { bd = d; best = n.id; } } return best; };
+    const nodeAt = (wx, wy, r) => { let best = null, bd = r * r; for (const n of Object.values(M.nodes)) { if ((n.kind === 'gate' && !n.entry) || (n.kind === 'dest' && !M.active().includes(n.dest))) continue; const d = (n.x - wx) ** 2 + (n.y - wy) ** 2; if (d < bd) { bd = d; best = n.id; } } return best; };
     const usedNode = (id) => { for (const k of M.built) { const [a, b] = k.split('|'); if (a === id || b === id) return true; } return false; };
     const edgeAt = (wx, wy, r) => {
       let best = null, bd = r;
@@ -69,7 +69,7 @@ export function playShearim({ root, level = 1, sfx, haptic, best = null }) {
       const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if (M.phase === 'place') { placeAt(x, y); return; }
       if (drag.id != null) return;
-      drag.id = e.pointerId; drag.sx = x; drag.sy = y; drag.x = x; drag.y = y; drag.moved = false; drag.t0 = now; drag.path = []; drag.tip = null;
+      drag.id = e.pointerId; drag.sx = x; drag.sy = y; drag.x = x; drag.y = y; drag.moved = false; drag.t0 = now; drag.path = []; drag.tip = null; drag.over = null; drag.bad = false;
       try { cv.setPointerCapture(e.pointerId); } catch (er) { /* fine */ }
     }
     function onMove(e) {
@@ -82,20 +82,34 @@ export function playShearim({ root, level = 1, sfx, haptic, best = null }) {
         if (n0) { drag.path = [n0]; S('rope'); H(6); }
       }
       if (!drag.moved) return;
-      const w = toW(drag.x, drag.y - offAt(drag.y)); drag.tip = w;
+      // a quick finger skips over points between two reports: every place on its way is looked at
+      const w = toW(drag.x, drag.y - offAt(drag.y)), w0 = drag.tip || w, k = Math.min(40, Math.max(1, Math.ceil(Math.hypot(w.x - w0.x, w.y - w0.y) / 5)));
+      drag.tip = w;
+      for (let i = 1; i <= k; i++) pull({ x: w0.x + ((w.x - w0.x) * i) / k, y: w0.y + ((w.y - w0.y) * i) / k });
+    }
+    function pull(w) {
       if (!drag.path.length) { const n0 = nodeAt(w.x, w.y, snapR()); if (n0) { drag.path = [n0]; S('rope'); } return; }
-      const last = drag.path[drag.path.length - 1];
       const n = nodeAt(w.x, w.y, snapR());
-      if (!n || n === last) return;
+      if (!n) { drag.over = null; return; }
+      if (n === drag.over) return;
+      drag.over = n;
+      if (n === drag.path[drag.path.length - 1]) { drag.bad = false; return; }
+      // a chamber is an end and not a way through: its rope stays, and the pull goes on from the point before it
+      if (drag.path.length > 1 && M.nodes[drag.path[drag.path.length - 1]].kind === 'dest') { drag.path.pop(); if (n === drag.path[drag.path.length - 1]) return; }
+      const last = drag.path[drag.path.length - 1];
       if (drag.path.length > 1 && n === drag.path[drag.path.length - 2]) {   // back over the last point: roll that stretch back
         if (M.cut(last, n)) { S('pop'); drag.path.pop(); }
         return;
       }
-      if (!M.canLink(last, n)) return;
-      const res = M.link(last, n);
-      if (res === 'ok') { S('place'); H(8); coilFly(last, n); drag.path.push(n); }
-      else if (res === 'have') drag.path.push(n);
-      else if (res === 'empty') { emptyShake(); }
+      const way = M.canLink(last, n) ? [n] : M.bridge(last, n);
+      drag.bad = !way;
+      if (!way) return;
+      for (const q of way) {
+        const at = drag.path[drag.path.length - 1], res = M.link(at, q);
+        if (res === 'ok') { S('place'); H(8); coilFly(at, q); drag.path.push(q); }
+        else if (res === 'have') drag.path.push(q);
+        else { drag.bad = true; drag.over = null; if (res === 'empty') emptyShake(); return; }
+      }
     }
     function onUp(e) {
       if (e.pointerId !== drag.id) return;
@@ -103,7 +117,7 @@ export function playShearim({ root, level = 1, sfx, haptic, best = null }) {
         const w = toW(drag.sx, drag.sy), ed = edgeAt(w.x, w.y, Math.max(4, 16 / sc));
         if (ed && M.cut(ed[0], ed[1])) { S('pop'); H(10); rollBack(ed); }
       }
-      drag.id = null; drag.path = []; drag.tip = null; drag.moved = false;
+      drag.id = null; drag.path = []; drag.tip = null; drag.moved = false; drag.over = null; drag.bad = false;
     }
     cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
     cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
@@ -291,7 +305,7 @@ export function playShearim({ root, level = 1, sfx, haptic, best = null }) {
       if (last) {
         // where the rope may go next: the neighbouring points, faint, only while pulling
         for (const id of M.net.nbr[last.id]) { const n = M.nodes[id]; if (n.kind === 'gate' && !n.entry) continue; g.fillStyle = 'rgba(255,250,230,.55)'; g.beginPath(); g.arc(n.x, n.y, 0.8, 0, Math.PI * 2); g.fill(); }
-        g.strokeStyle = '#8A5A22'; g.lineWidth = 1.2; g.setLineDash([1.2, 0.8]); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(drag.tip.x, drag.tip.y); g.stroke(); g.setLineDash([]);
+        g.strokeStyle = drag.bad ? '#E0342A' : '#8A5A22'; g.lineWidth = drag.bad ? 1.8 : 1.2; g.setLineDash([1.2, 0.8]); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(drag.tip.x, drag.tip.y); g.stroke(); g.setLineDash([]);
       }
       g.fillStyle = '#6A421A'; g.beginPath(); g.arc(drag.tip.x, drag.tip.y, 1.6, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#F3E6C6'; g.lineWidth = 0.5; g.stroke();

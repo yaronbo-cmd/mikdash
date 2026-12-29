@@ -67,15 +67,16 @@ const CSS = `
 /** the colour of a caravan's tag for a child at level `my` (§4.2: green = it can join you, red = bigger, grey = equal) */
 export const tagColour = (lvl, my) => (lvl < my ? TAG.green : lvl > my ? TAG.red : TAG.grey);
 /** the camera (§4.2, §4.11 יג): centre = head + 3·dir, visible width Wv, scale by the width only */
-export function cameraOf(W, Wd, Hd) {
+export function cameraOf(W, Wd, Hd, topPx = 0) {
   const me = W.me, Wv = Math.min(26, 20 + 0.5 * Math.max(0, me.len - 4));
-  return clampCam(W, { cx: me.x + Math.cos(me.ang) * 3, cy: me.y + Math.sin(me.ang) * 3, Wv, s: Wd / Wv }, Wd, Hd);
+  return clampCam(W, { cx: me.x + Math.cos(me.ang) * 3, cy: me.y + Math.sin(me.ang) * 3, Wv, s: Wd / Wv }, Wd, Hd, topPx);
 }
-/** review round 1: the view never shows the outside of the arena by a wall (an arena smaller than the view is centred) */
-export function clampCam(W, cam, Wd, Hd) {
+/** topPx: the height of the board, the hearts and the map. By the north cliff the view goes that much past it, so the caravan is
+ *  never under them. review round 1: the view never shows the outside of the arena by a wall (an arena smaller than the view is centred) */
+export function clampCam(W, cam, Wd, Hd, topPx = 0) {
   const [aw, ah] = W.arena, hw = Wd / cam.s / 2, hh = (Hd || Wd) / cam.s / 2;
   const cl = (v, h, a) => (2 * h >= a ? a / 2 : Math.max(h, Math.min(a - h, v)));
-  return { ...cam, cx: cl(cam.cx, hw, aw), cy: cl(cam.cy, hh, ah) };
+  return { ...cam, cx: cl(cam.cx, hw, aw), cy: topPx ? Math.max(hh - topPx / cam.s, Math.min(Math.max(ah - hh, hh - topPx / cam.s), cam.cy)) : cl(cam.cy, hh, ah) };
 }
 /** review round 2 (a caravan to manage, not only to dodge): the one nearest caravan you can join (the boss too once you are
  *  bigger) and the one nearest danger (a bigger caravan with a part within its R_see of your head; a hunter on its way first).
@@ -533,8 +534,8 @@ export function playShayara({ root, L, title = '', sfx = () => {}, haptic = () =
         while (acc >= DT && n < 4) { acc -= DT; n++; steer(); for (const ev of stepWorld(W)) onEvent(ev); if (W.over) break; }
         if (n >= 4) acc = 0;
       }
-      const c = cameraOf(W, Wd, Hd);
-      if (!cam) cam = c; else { const k = 0.12; cam = { cx: cam.cx + (c.cx - cam.cx) * k, cy: cam.cy + (c.cy - cam.cy) * k, Wv: cam.Wv + (c.Wv - cam.Wv) * 0.05, s: 0 }; cam.s = Wd / cam.Wv; cam = clampCam(W, cam, Wd, Hd); }
+      const topPx = 104 * U, c = cameraOf(W, Wd, Hd, topPx);
+      if (!cam) cam = c; else { const k = 0.12; cam = { cx: cam.cx + (c.cx - cam.cx) * k, cy: cam.cy + (c.cy - cam.cy) * k, Wv: cam.Wv + (c.Wv - cam.Wv) * 0.05, s: 0 }; cam.s = Wd / cam.Wv; cam = clampCam(W, cam, Wd, Hd, topPx); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const sa = shake.a * Math.max(0, 1 - (t - shake.t) / 300);
       g.save(); if (sa > 0.05 && !REDUCED) g.translate((Math.random() - 0.5) * sa, (Math.random() - 0.5) * sa);

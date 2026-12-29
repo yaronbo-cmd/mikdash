@@ -15,6 +15,7 @@
  *  · יב הקהל: drag a beam to the slot its notches fit; drag a group onto a passage (C: the upper lane = the first call, the lower = the
  *    second), "תקעו"; drag the scroll to the next one by his clothes, a second thumb under it; RIGHT tap = the next passage. */
 import { hakhelMen, kupotMan, courtGates } from './yad164.js';   // ── bamai-3 ──
+import { kupotBoxes, BOXCAM } from './kupot9.js';   // ── bodkim 20 ──
 import { flameMesh } from '../olam/tnu-props.js';
 import * as K from '../olam/tnu-kupa.js';   // ── tzevet-10 ──
 import { go } from '../olam/tnu-mesi.js';
@@ -74,7 +75,7 @@ const sparks = (X, p, y, n = 24) => { try { X.sparks(p.x, y, p.z, n); } catch (e
 /* ───────── ח שמחת בית השואבה ───────── */
 /** (bodkim 20) what is still drawn on the glass at the bowl: the worn garment, the strip that is torn from it, the drops that run over, the buttons */
 function cupUi(A, D, S) {
-  if (D.phase === 'pour') { if (D.overs && D.cup >= 1) { const q = A.scr(60.1, 55.2, 26.5); for (let i = 0; i < 4; i++) A.disc(q.x + i * 3, q.y + ((A.t * 60 + i * 14) % 60), 3, '#E0C060'); } S.lift = bigBtn(A, A.left().x, A.left().y, '🤚', 'הורידו', D.cup > 0.5); return; }
+  if (D.phase === 'pour') { if (D.overs && D.cup >= 1) { const q = A.scr(60.1, 55.2, 26.5); for (let i = 0; i < 4; i++) A.disc(q.x + i * 3, q.y + ((A.t * 60 + i * 14) % 60), 3, '#E0C060'); } S.lift = bigBtn(A, A.left().x, A.left().y, '🤚', 'הורידו', D.cup >= SH.BRIM[D.lv]); return; }
   if (D.phase === 'wick') { const w = A.W * 0.26, x = 24 + w / 2, y = A.H / 2 + 20; K.cloth(A, x, y, w, 130); A.text('בלאי מכנסי כהנים', x, A.H - 34, { px: 15 }); const [a, b] = SH.WICK[D.lv], f = A.has('strip'), x0 = f ? f.x0 : A.W * 0.14, y0 = f ? f.y0 : A.H * 0.6;
     if (D.lv < 3 || f) A.rr(x0 + a * A.W * 0.5, y0 - 15, (b - a) * A.W * 0.5, 30, 15, 'rgba(255,214,90,.16)', 'rgba(255,214,90,.85)', 2);   /* (from the bowl's lip down into the oil: so long) */
     if (f) { const x1 = Math.max(f.x0, f.x), g = A.g; g.save(); g.lineCap = 'round'; g.strokeStyle = '#CDBF9F'; g.lineWidth = 13; g.beginPath(); g.moveTo(f.x0, y0 + 2); g.lineTo(x1, y0 + 2); g.stroke(); g.strokeStyle = '#FBF6E8'; g.lineWidth = 9; g.beginPath(); g.moveTo(f.x0, y0); g.lineTo(x1, y0); g.stroke(); g.restore(); } return; }
@@ -84,10 +85,10 @@ const cupAt = (A) => ({ x: A.W / 2, y: 215 });   // (under the hint bar, the jar
 /** ── tzevet-9 ── the line at the gate walks up */
 const THIS7 = (S, D) => {
     if (!S.q7) return; const g = P2.gate, gate = D.phase === 'gate'; S.k.rotation.y = Math.atan2(4.6, -1);
-    for (const q of S.q7) { const n = q.i - D.gi, k = q.root; if (n < 0 || !gate) { const u = go(k.r7 || (k.r7 = { root: k }), g.x - 6 - q.i, NASHIM, g.z - 9, Math.PI); k.visible = !(n < 0 && u); } else go(k.r7 || (k.r7 = { root: k }), g.x + 5.2 + n * 2.9, NASHIM, g.z + 1 - n * 1.7, Math.atan2(-3.2, 1 + n * 1.7)); }
+    for (const q of S.q7) { const n = q.i - D.gi, k = q.root; if (n < 0 || !gate) { const u = go(k.r7 || (k.r7 = { root: k }), g.x - 6 - q.i, NASHIM, g.z - 9, Math.PI); k.visible = !(n < 0 && u); } else go(k.r7 || (k.r7 = { root: k }), g.x + 5.2 + n * 2.9, NASHIM, g.z + 1 - n * 1.7, S.thg9 && !n ? Math.atan2(-3.2, 3.4) : Math.atan2(-3.2, 1 + n * 1.7)); }
 };
 const MACAM = { eye: [29.5, 12.6, 6.2], aim: [14.5, 12.6, -0.6] };   // ── leviim ── (the singers on the fifteen steps)
-const jugCam = () => (GOVA1 && TNUOT ? { eye: [SV.menorah.x + 4.4, NASHIM + 4.4, SV.menorah.z + 12], aim: [SV.menorah.x + 2, NASHIM + 2.9, SV.menorah.z + 2] } : SV.cam);
+const jugCam = () => (GOVA1 && TNUOT ? { eye: [SV.menorah.x + 3.8, NASHIM + 4.2, SV.menorah.z + 12.6], aim: [SV.menorah.x + 2, NASHIM + 2.95, SV.menorah.z + 2] } : SV.cam);
 const SV9 = (() => { const y = NASHIM + 46.9; return { x: 58 + 6.6 - Math.tan(0.12) * (y - 30) + 0.62, y, z: 26 }; })();   // (where he stands at the ladder's head)
 /** (bodkim 20) the menorah's own golden bowl: the oil rising in it, the wick and its flame: it was a yellow plate drawn over a dark screen */
 function goldCup(A) {
@@ -96,7 +97,21 @@ function goldCup(A) {
   const wick = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 0.62, 8), new T.MeshStandardMaterial({ color: '#F4EEDD', roughness: 0.95 })); wick.position.set(0.72, 0.02, 0.45); wick.rotation.z = -0.5; g.add(wick);
   const fire = flameMesh(T, 0.3, 1.0); fire.position.set(0.88, 0.24, 0.45); g.add(fire); const run = new T.Mesh(new T.CylinderGeometry(0.05, 0.035, 1, 8), oil.material); g.add(run); g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   g.position.set(61, 55.3, 26); A.G.add(g);   /* the menorah's own east bowl (temple.js lampBowl) */
-  return (D, tilt) => { const on = D.phase !== 'climb' && D.phase !== 'juggle'; g.visible = on; if (!on) return; const l = D.phase === 'pour' ? clamp(D.cup, 0, 1) : 1, y = -0.41 + 0.36 * l; if (!D.lit) globalThis.__CUP20 = performance.now(); oil.visible = l > 0.01; oil.position.y = y; oil.scale.setScalar(0.42 + 0.52 * l); wick.visible = D.phase === 'light' || D.lit; fire.visible = !!D.lit; run.visible = tilt > 0.75 && D.phase === 'pour'; if (run.visible) { const top = 0.95; run.scale.y = top - y; run.position.set(0.5, (top + y) / 2, 0); } };
+  return (D, tilt) => { globalThis.__CUP20 = !D.lit && D.phase !== 'juggle' ? performance.now() : 0; const on = D.phase !== 'climb' && D.phase !== 'juggle'; g.visible = on; if (!on) return; const l = D.phase === 'pour' ? clamp(D.cup, 0, 1) : 1, y = -0.41 + 0.36 * l; oil.visible = l > 0.01; oil.position.y = y; oil.scale.setScalar(0.42 + 0.52 * l); wick.visible = D.phase === 'light' || D.lit; fire.visible = !!D.lit; run.visible = tilt > 0.75 && D.phase === 'pour'; if (run.visible) { const top = 0.42; run.scale.y = top - y; run.position.set(0.22, (top + y) / 2, 0); } };
+}
+/** (bodkim 20) real torches: bound rods with a living flame, in his fists, in the air between them, and on the floor before him. They were two circles and a drawn stick */
+function avukot(A, S) {
+  const T = THREE7, wood = new T.MeshStandardMaterial({ color: '#6B4422', roughness: 0.9 }), head = new T.MeshStandardMaterial({ color: '#2A1A10', roughness: 1 }), bind = new T.MeshStandardMaterial({ color: '#C9AE78', roughness: 0.95 }), v = new T.Vector3(), L = [];
+  for (let i = 0; i < 9; i++) { const g = new T.Group(), a = new T.Mesh(new T.CylinderGeometry(0.05, 0.035, 0.95, 8), wood), b = new T.Mesh(new T.CylinderGeometry(0.085, 0.06, 0.22, 10), head), f = flameMesh(T, 0.17, 0.62); a.position.y = 0.2; b.position.y = 0.74; f.position.y = 0.82; g.add(a, b, f); for (const y of [0.62, 0.68]) { const q = new T.Mesh(new T.TorusGeometry(0.07, 0.014, 6, 12).rotateX(Math.PI / 2), bind); q.position.y = y; g.add(q); } g.visible = false; A.G.add(g); L.push(g); }
+  return (D, c) => {
+    const on = D.phase === 'juggle'; let n = 0; const put = (x, y, z, rz, rx = 0) => { const g = L[n++]; if (!g) return; g.visible = true; g.position.set(x, y, z); g.rotation.set(rx, 0, rz); };
+    if (on) {
+      const P = { L: c.R, R: c.L };   /* (he faces the child: his right hand is on the screen's left) */ A.hx9 = {}; for (const h of ['L', 'R']) { const p = P[h]; A.hx9[h] = A.scr(p.x, p.y, p.z); for (let i = 0; i < D.hands[h]; i++) put(p.x + 0.05 * i, p.y - 0.05, p.z + 0.05, (h === 'L' ? 0.22 : -0.22) + (i - (D.hands[h] - 1) / 2) * -0.4); }
+      for (const a of D.air) { const q = a.t / a.T, s = P[a.from], e = P[a.to]; put(s.x + (e.x - s.x) * q, s.y + 4 * q * (1 - q) * (0.5 + 1.6 * a.h), s.z + 0.12, q * Math.PI * 4 * (a.from === 'L' ? -1 : 1)); }
+      for (let i = 0; i < D.floor; i++) put(S.k.position.x - 0.7 + i * 0.7, S.k.position.y + 0.12, S.k.position.z + 1.5, Math.PI / 2 - 0.2);
+    }
+    for (; n < L.length; n++) L[n].visible = false; void v;
+  };
 }
 export const SHOEVA_ACT = stationAct({
   teach(A, D, S) {
@@ -104,7 +119,7 @@ export const SHOEVA_ACT = stationAct({
     if (D.phase === 'pour') return D.cup > 0.8 ? one(A.left()) : pt(A.W * 0.8, A.H - 100);
     if (D.phase === 'wick') return [{ x: A.W * 0.14, y: A.H * 0.6 }, { x: A.W * 0.14 + A.W * 0.5 * (SH.WICK[D.lv][0] + SH.WICK[D.lv][1]) / 2, y: A.H * 0.6 }];
     if (D.phase === 'light') return one(A.right());
-    if (D.phase === 'juggle') { if (S.more && D.best >= D.torches && D.torches < D.cap) return pt(A.W - 90, 200); if (D.floor) return pt(A.W / 2, A.H - 60); const L = D.hands.L >= D.hands.R, x = A.W * (L ? 0.3 : 0.7); return [{ x, y: A.H - 110 }, { x: x + (L ? 90 : -90), y: A.H - 250 }]; }
+    if (D.phase === 'juggle') { if (S.more && D.best >= D.torches && D.torches < D.cap) return pt(A.W - 90, 200); if (D.floor) return pt(A.W / 2, A.H - 60); const L = D.hands.L >= D.hands.R, q9 = A.hx9 && A.hx9[L ? 'L' : 'R']; if (q9) return [q9, { x: q9.x + (L ? 90 : -90), y: q9.y - 130 }]; const x = A.W * (L ? 0.3 : 0.7); return [{ x, y: A.H - 110 }, { x: x + (L ? 90 : -90), y: A.H - 250 }]; }
     return null;
   },
   k: 'shoeva', walk: 'עזרת הנשים · מוצאי יום טוב',
@@ -112,11 +127,11 @@ export const SHOEVA_ACT = stationAct({
   model: (lv, n, X) => makeShoeva({ lv, n, day: feed164(X).day }),
   place: () => ({ x: SV.menorah.x, y: 30, z: SV.menorah.z }),
   /* ── tzevet-9 ── the young kohen climbs the menorah's own ladder (temple.js LAD7), and the camera climbs with him */
-  cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? (GOVA1 ? { eye: [p.x + 4.5, p.y + 5.2, p.z + 11.5], aim: [p.x - 0.6, p.y + 2.2, p.z] } : { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] }) : D.phase === 'juggle' ? jugCam() : S.cup9 ? { eye: [SV9.x - 0.6, SV9.y + 5.6, SV9.z + 7.6], aim: [SV9.x - 0.8, SV9.y + 2.7, SV9.z] } : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
+  cam: (A, D, S) => { if (!TNUOT || !S || !S.k) return SV.cam; const p = S.k.position; return D.phase === 'climb' ? (GOVA1 ? S.cam20 || (S.cam20 = { eye: [p.x + 4.4, p.y + 4.9, p.z + 12], aim: [p.x - 0.5, p.y + 2.5, p.z] }) : { eye: [p.x + 12.5, p.y + 6.5, p.z + 12], aim: [p.x - 1.5, p.y + 1.6, p.z] }) : D.phase === 'juggle' ? jugCam() : S.cup9 ? { eye: [SV9.x - 0.6, SV9.y + 5.6, SV9.z + 7.6], aim: [SV9.x - 0.8, SV9.y + 2.7, SV9.z] } : { eye: [p.x + 7, p.y + 6, p.z + 9], aim: [p.x - 3, p.y + 1.6, p.z - 1] }; },
   build(A, D, S) {
     S.f10 = feast(A); if (GOVA1 && TNUOT) S.ma9 = maalot(A);   // ── leviim ──
     S.k = kohenMesh(A, { id: TNUOT ? 'naar-kehuna' : undefined }); S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2);
-    if (GOVA1 && TNUOT) S.cup9 = goldCup(A);
+    if (GOVA1 && TNUOT) { S.cup9 = goldCup(A); S.avu9 = avukot(A, S); }
     if (TNUOT) { S.k.userData.freeY = true; S.y7 = 0; S.at7 = (u) => { const y = NASHIM + 0.9 + u * (GOVA1 ? 46 : 45); S.k.position.set(58 + 6.6 - Math.tan(0.12) * (y - 30) + 0.62, y, 26); S.k.rotation.y = -Math.PI / 2; }; S.at7(0); S.jar7 = new THREE7.Group(); A.G.add(S.jar7);
       loadKli('52-kad-shemen-v3').then((src) => { const o = src.clone(true); o.updateMatrixWorld(true); const b = new THREE7.Box3().setFromObject(o), s = 1.5 / Math.max(0.01, b.max.y - b.min.y); o.scale.setScalar(s); o.position.y = -b.max.y * s; S.jar7.add(o); }).catch(() => {}); }
   },
@@ -141,8 +156,9 @@ export const SHOEVA_ACT = stationAct({
       const r = D.toss(hand, up / (A.H * 0.6), to); if (r) A.snd(r === 'touch' ? 'thud' : 'pop');
     }
   },
-  frame(dt, A, D, S) {
+  frame(dt, A, D, S, X) {
     if (S.f10) S.f10.frame(dt);
+    if (S.cup9 && D.phase === 'climb') { const p = S.k.position; try { X.track([p.x + 4.4, p.y + 4.9, p.z + 12], [p.x - 0.5, p.y + 2.5, p.z], 3, 0.8); } catch (e) { /* */ } }   /* (bodkim 20: every rung began a new shot, and he climbed out of the picture) */
     if (S.at7) {
       const on = D.phase !== 'juggle', want = D.phase === 'climb' ? D.rung / D.rungs : 1, d = want - S.y7; S.y7 += Math.sign(d) * Math.min(Math.abs(d), dt * 0.09 * Math.max(1, Math.abs(d) * 9));
       if (on) { S.at7(S.y7); S.k.userData.dmutAct = Math.abs(d) > 0.002 ? 'climb' : 'idle'; } else { S.k.position.set(SV.menorah.x + 2, NASHIM, SV.menorah.z + 2); S.k.rotation.y = S.cup9 ? 0.2 : 0.8; }
@@ -151,8 +167,9 @@ export const SHOEVA_ACT = stationAct({
       if (GOVA1) {   // ── bamai-2 ── (he went up with both arms hanging and the jar floated at his hip: it is on his left shoulder, the left hand on it, the right goes from rung to rung; at the top both hands tip it)
         const c = S.h9 || (S.h9 = { R: new THREE7.Vector3(), L: new THREE7.Vector3(), y: p.y + 2.9, k: 0 }); if (!S.k.userData.dmutReach) S.k.userData.dmutReach = () => (S.jar7.visible || D.phase === 'juggle' ? c : null); S.jar7.scale.setScalar(0.72);
         if (D.phase === 'climb') { const w = 0.16 * Math.sin(D.sw), ry = Math.ceil((p.y + 2.35) / 0.9) * 0.9; c.y += (ry - c.y) * Math.min(1, dt * 7); S.jar7.position.set(p.x + 0.12, p.y + 3.92, p.z + 0.62 + w); S.jar7.rotation.set(w * 1.6, 0, 0); c.R.set(p.x - 0.6, c.y, p.z - 0.3); c.L.set(p.x - 0.12, p.y + 3.42, p.z + 0.78 + w); }
-        else if (D.phase === 'juggle') { const q = (h, s) => (A.has(h) ? 0.35 : 0) + 0.12 * Math.sin(A.t * 5 + s); c.R.set(p.x - 1.05, p.y + 2.2 + q('hL', 0), p.z + 0.75); c.L.set(p.x + 1.05, p.y + 2.2 + q('hR', 2), p.z + 0.75); }
-        else { c.k += ((A.has('tilt') ? 1 : 0) - c.k) * Math.min(1, dt * 5); S.jar7.position.set(p.x - 0.78 - 0.1 * c.k, p.y + 3.2 + 0.1 * c.k, p.z); S.jar7.rotation.set(0, 0, 0.15 + 1.35 * c.k); S.jar7.updateMatrixWorld(); S.jar7.localToWorld(c.R.set(0, -0.5, -0.42)); S.jar7.localToWorld(c.L.set(0, -0.7, 0.42)); }
+        else if (D.phase === 'juggle') { const q = (h, s) => (A.has(h) ? 0.35 : 0) + 0.12 * Math.sin(A.t * 5 + s); c.R.set(p.x - 0.95, p.y + 1.9 + q('hL', 0), p.z + 0.8); c.L.set(p.x + 0.95, p.y + 1.9 + q('hR', 2), p.z + 0.8); }
+        if (S.avu9) S.avu9(D, c);
+        if (D.phase !== 'climb' && D.phase !== 'juggle') { c.k += ((A.has('tilt') ? 1 : 0) - c.k) * Math.min(1, dt * 5); S.jar7.scale.setScalar(0.68); S.jar7.position.set(p.x - 1.12 - 0.2 * c.k, p.y + 3.72 - 0.78 * c.k, p.z + 0.34); S.jar7.rotation.set(0, 0, 0.1 + 1.3 * c.k);   /* (bodkim 20: before his chest and over the bowl; it lay through his head) */ S.jar7.updateMatrixWorld(); S.jar7.localToWorld(c.R.set(0, -0.5, -0.42)); S.jar7.localToWorld(c.L.set(0, -0.7, 0.42)); }
       }
     }
     if (D.phase === 'climb') D.time(dt, { hold: !!(A.has('gripL') && A.has('gripR')) });
@@ -230,6 +247,7 @@ export const SHOEVA_ACT = stationAct({
       if (D.lit) flame(A, c.x, c.y - 40, 0.9); else S.wick = bigBtn(A, A.right().x, A.right().y, '🔥', 'הדליקו');
     }
     if (D.phase === 'juggle') {
+      if (S.avu9) { for (const h of ['L', 'R']) { const q = A.hx9 && A.hx9[h]; if (q) A.disc(q.x, q.y, 34, null, A.has('h' + h) ? '#FFD24A' : 'rgba(255,235,190,.35)', A.has('h' + h) ? 4 : 2); } S.more = D.best >= D.torches && D.torches < D.cap && !D.floor ? bigBtn(A, A.W - 90, 200, '🔥', 'עוד אבוקה', true, 34) : null; S.enough = bigBtn(A, 90, 200, '🎶', 'דיה', false, 30); return; }
       const hx = { L: A.W * (S.cup9 ? 0.3 : 0.22), R: A.W * (S.cup9 ? 0.7 : 0.78) }, hy = A.H - 120;
       for (const h of ['L', 'R']) { A.disc(hx[h], hy, 46, A.has('h' + h) ? 'rgba(255,220,150,.35)' : 'rgba(255,255,255,.08)', 'rgba(255,235,190,.6)', 2); for (let i = 0; i < D.hands[h]; i++) { const x = hx[h] - 12 + i * 12; A.seg({ x, y: hy + 26 }, { x, y: hy - 14 }, '#5A3A1E', 6); flame(A, x, hy - 20, 0.4, { ph: i }); } }
       for (const a of D.air) { const q = a.t / a.T, x = hx[a.from] + (hx[a.to] - hx[a.from]) * q, y = hy - 4 * q * (1 - q) * (50 + a.h * (hy - 200)); /* (the highest throw peaks under the hint bar) */ flame(A, x, y, 0.5, { ph: q * 9 }); A.seg({ x, y }, { x, y: y + 26 }, '#6A4A2A', 4); }
@@ -310,6 +328,7 @@ export const PARIM_ACT = stationAct({
     if (D.phase === 'pais' || D.phase === 'one') { A.rr(0, 0, A.W, A.H, 0, 'rgba(10,10,20,.35)'); for (let i = 0; i < 12; i++) A.text('☝', cx - 220 + i * 40, cy, { px: 26, c: D.chosen === ((i * 2) % 24) ? '#FFD24A' : '#FFF6E0' }); if (D.phase === 'one') A.text('🐂', cx, cy - 90, { px: 60 }); return; }
     if (A.tab3) {   // (the table, its tablets and its figures stand in the world itself: parim9.js)
       const f = A.has('sow'); if (f) A.disc(f.x, f.y, 22, null, 'rgba(255,226,140,.9)', 4);
+      { const i = D.phase === 'sow' ? D.cur : D.phase === 'lambs' ? D.lambAt() : -1; if (i >= 0 && MISHMAROT[i]) { const y0 = D.phase === 'sow' ? cy + ry * 0.42 : cy + ry * 0.42; A.rr(cx - 74, y0 - 19, 148, 38, 14, i === D.mine ? 'rgba(200,134,10,.95)' : 'rgba(30,20,10,.86)', '#E9C46A', 2); A.text(MISHMAROT[i], cx, y0, { px: 24 }); } }   /* (bodkim 20: the watch whose turn it is, large; the names on the tablets are small) */
       if (D.phase === 'flag') for (let d = D.day; d <= 8; d++) { A.disc(dayX(A, d), cy, 28, 'rgba(120,90,50,.95)', '#E9C46A', 3); A.text(d === 8 ? '—' : 'אבגדהוז'[d - 1], dayX(A, d), cy, { px: 20 }); }
       return;
     }
@@ -334,11 +353,31 @@ export const PARIM_ACT = stationAct({
 
 /* ───────── י פסח שני ───────── */
 const S72 = PH9 && TNUOT;
-const thing9 = (A, S) => { const q = S72 && S && S.q7 && S.q7[0] ? A.scr(P2.gate.x + 3.7, NASHIM + 2.15, 1.8) : null; return q || { x: A.W / 2 + 70, y: A.H / 2 + 34 }; };   // (bodkim 20: between the two men, where he holds it out; it lay on his face)
+const thing9 = (A, S) => { const q = S72 && S && S.q7 && S.q7[0] ? (S.thg9 ? S.thg9.at() : A.scr(P2.gate.x + 3.7, NASHIM + 2.15, 1.8)) : null; return q || { x: A.W / 2 + 70, y: A.H / 2 + 34 }; };   // (bodkim 20: between the two men, where he holds it out; it lay on his face)
 const THING = { dust: '📜', sprinkled: '💧', knot: '🪢', splint: '🦯', third: '💧', mikveh: '🌊' };
-const LENS = { dust: 'חותם שומר הדרך במודיעים: עבר שם בזריחה של י"ד [מח]. האבק — רק מן הדרך', sprinkled: 'הוזה בשלישי ובשביעי', knot: 'על חגורתו: תווית החבורה ועליה שמו — אכל עמם את הפסח הראשון [מח]', splint: 'רגל חבושה: נאנס', third: 'הוזה רק בשלישי: עדיין טמא', mikveh: 'טבל לפני ימים אחדים' };
+const LENS = { dust: 'אבק הדרך וחותם: בזריחה עמד מעבר למודיעים', sprinkled: 'הוזה בשלישי ובשביעי', knot: 'תווית חבורה: כבר אכל את הפסח הראשון', splint: 'רגל חבושה: נאנס', third: 'הוזה רק בשלישי: עדיין טמא', mikveh: 'טבל לפני ימים אחדים' };
+const say9 = (A, S, text, bad) => { S.msg9 = { text, bad, t: A.t }; };   // (bodkim 20: one short line on a dark band, and it stays till he goes on)
 /** (bodkim 20) the one company in the court: four kohanim in a row to the altar, the golden bowl goes from hand to hand, and the man of the far road with his lamb
  *  at the row's end. They were four little pictures standing beside real people twice their size. */
+/** (bodkim 20) what the man at the gate carries is on him: the sealed sherd in his hand, the company's tag on his belt, the bound leg and the staff, the ash-water flask, the wet cloth */
+function things9(A, S, D0) {
+  const T = THREE7, std = (c, r = 0.9, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), M = {}, w = new T.Vector3(), H = { R: new T.Vector3(), L: new T.Vector3() }; let kind = null;
+  const add = (g, geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; }, grp = (k, f) => { const g = new T.Group(); f(g); if (k !== 'splint') g.scale.setScalar(k === 'knot' ? 1.7 : 1.35); g.visible = false; A.G.add(g); M[k] = g; };
+  grp('dust', (g) => { add(g, new T.CylinderGeometry(0.3, 0.27, 0.05, 9).rotateX(Math.PI / 2), std('#B87A4A')); add(g, new T.CylinderGeometry(0.13, 0.13, 0.05, 16).rotateX(Math.PI / 2), std('#7A2A1E', 0.6), 0, 0, 0.04); add(g, new T.TorusGeometry(0.09, 0.015, 6, 18), std('#C8553A', 0.6), 0, 0, 0.07); });
+  grp('knot', (g) => { add(g, new T.BoxGeometry(0.42, 0.28, 0.04), std('#E6D3A2')); for (const y of [0.05, -0.05]) add(g, new T.BoxGeometry(0.28, 0.025, 0.012), std('#4A2A12'), 0, y, 0.025); add(g, new T.TorusGeometry(0.06, 0.015, 6, 14), std('#8A5A2A'), 0, 0.18, 0); });
+  grp('splint', (g) => { for (let i = 0; i < 6; i++) add(g, new T.CylinderGeometry(0.2 - i * 0.004, 0.2, 0.12, 14), std(i % 2 ? '#F4EEDD' : '#DCD2BA'), 0, 0.35 + i * 0.13, 0); for (const s of [-1, 1]) add(g, new T.BoxGeometry(0.06, 0.95, 0.05), std('#8A5A30'), s * 0.21, 0.68, 0); });
+  for (const k of ['sprinkled', 'third']) grp(k, (g) => { add(g, new T.LatheGeometry([[0, -0.26], [0.16, -0.24], [0.2, -0.05], [0.1, 0.12], [0.07, 0.22], [0.1, 0.27]].map((p) => new T.Vector2(...p)), 18), std('#A8683C')); for (let i = 0; i < 6; i++) { const s = add(g, new T.CylinderGeometry(0.012, 0.012, 0.42, 5), std('#6E7B3A'), 0.02 * (i - 2.5), 0.42, 0.02 * (i % 3 - 1)); s.rotation.z = 0.1 * (2.5 - i); } });
+  grp('mikveh', (g) => { for (let i = 0; i < 4; i++) add(g, new T.BoxGeometry(0.56 - i * 0.02, 0.07, 0.34), std(i % 2 ? '#F6F1E4' : '#DDE6EC'), 0, i * 0.07 - 0.1, 0); });
+  const staff = new T.Mesh(new T.CylinderGeometry(0.035, 0.045, 3.1, 8), std('#6E4A26')); staff.castShadow = true; staff.visible = false; A.G.add(staff);
+  const at = (k, f, r, y) => { const s = Math.sin(k.rotation.y), c = Math.cos(k.rotation.y); return w.set(k.position.x + s * f - c * r, k.position.y + y, k.position.z + c * f + s * r); };
+  const F = (dt, D) => {
+    const q = D.phase === 'gate' ? S.q7.find((o) => o.i === D.gi) : null, t = q ? D.who().thing : null; for (const k in M) M[k].visible = k === t; staff.visible = t === 'splint'; kind = t; for (const o of S.q7) if (o !== q) o.root.userData.dmutReach = null; if (!q) return; const k = q.root, g = M[t], hold = t !== 'knot' && t !== 'splint';
+    k.userData.dmutReach = () => (t === 'knot' ? null : H); if (hold) { at(k, 0.72, -0.05, 2.05 + 0.03 * Math.sin(A.t * 2)); g.position.copy(w); g.rotation.set(0, k.rotation.y - 0.5, 0); at(k, 0.6, 0.24, 1.96); H.R.copy(w); at(k, 0.6, -0.3, 1.96); H.L.copy(w); }
+    else if (t === 'knot') { at(k, 0.5, -0.12, 1.78); g.position.copy(w); g.rotation.set(0.1, k.rotation.y - 0.35, 0.06 * Math.sin(A.t * 2)); }
+    else { at(k, 0.16, -0.26, 0); g.position.copy(w); g.rotation.set(0, k.rotation.y, 0); at(k, 0.5, 0.42, 1.5); staff.position.copy(w); at(k, 0.46, 0.4, 2.2); H.R.copy(w); at(k, 0.44, 0.3, 1.95); H.L.copy(w); }
+  };
+  F.at = () => { const g = M[kind]; return g ? A.scr(g.position.x, g.position.y + (kind === 'splint' ? 0.7 : 0), g.position.z) : A.scr(P2.gate.x + 3.7, NASHIM + 2.15, 1.8); }; return F;
+}
 const KAT = { x: -14, z: 17 }, KATCAM = { eye: [KAT.x - 0.6, FL + 5.2, KAT.z + 14.5], aim: [KAT.x + 0.2, FL + 2.4, KAT.z] };
 function katMen(A) {
   const T = THREE7, G = new T.Group(); A.G.add(G); const M7 = [0, 1, 2, 3].map((i) => { const k = kohenMesh(A, { id: ['kohen-shura', 'kohen-tzair-kehe', 'kohen-memune', 'kohen-shura'][i] }), H = { R: new T.Vector3(), L: new T.Vector3(), on: false }; k.position.set(KAT.x + 1.6 - i * 2.1, FL, KAT.z); k.userData.own7 = true; k.userData.dmutAct = 'idle'; k.userData.dmutReach = () => (H.on ? H : null); return { k, H }; });
@@ -353,7 +392,7 @@ const SPOT = { tzli: '🍖', chametz: '🍞', matza: '🫓', hallel: '🎶', mar
 const spotAt = (A, i) => ({ x: A.W * 0.56 + (i % 4) * A.W * 0.1, y: A.H / 2 - 5 + Math.floor(i / 4) * 80 });
 export const PESACH2_ACT = stationAct({
   teach(A, D, S) {
-    if (D.phase === 'gate') { if (!D.looked.includes(D.line[D.gi])) return one(thing9(A, S)); if (idle(A) < 10) return null; const v = D.who().v; return v === 'in' ? one(A.right()) : v === 'out' ? one(A.left()) : pt(A.W / 2, A.H - 70); }
+    if (D.phase === 'gate') { if (!D.looked.includes(D.line[D.gi])) return one(thing9(A, S)); if (!(S.err9 && idle(A) > 3) && idle(A) < 40) return null; const v = D.who().v; return v === 'in' ? one(A.right()) : v === 'out' ? one(A.left()) : S72 ? pt(A.left().x, 148) : pt(A.W / 2, A.H - 70); }
     if (D.phase === 'houses') { if (idle(A) < 8) return null; const i = D.spots.findIndex((s) => s.kind === 'diff' && !s.found); return i < 0 ? null : one(spotAt(A, i)); }
     if (D.phase === 'kat') return pt(A.W * 0.75, A.H - 90);
     return null;
@@ -367,7 +406,7 @@ export const PESACH2_ACT = stationAct({
   build(A, D, S) {
     S.k = kohenMesh(A); S.k.position.set(P2.gate.x + 2, NASHIM, P2.gate.z + 2); if (GOVA1 && TNUOT) S.kat9 = katMen(A);
     // ── tzevet-9 ── the line of those who were far away, themselves: the first one before the kohen, the rest behind him; who was judged walks off, and the next comes up
-    if (TNUOT) { const IDS = ['ole-regel', 'ole-regel-zaken', 'ole-regel-kehe']; S.q7 = (D.line || []).map((id, i) => { const k = kohenMesh(A, { robe: '#8A6A3A', id: IDS[i % 3] }); k.position.set(P2.gate.x + 6 + i * 3, NASHIM, P2.gate.z - 1 + i * 1.3); return { root: k, i }; }); }
+    if (TNUOT) { const IDS = ['ole-regel', 'ole-regel-zaken', 'ole-regel-kehe']; S.q7 = (D.line || []).map((id, i) => { const k = kohenMesh(A, { robe: '#8A6A3A', id: IDS[i % 3] }); k.position.set(P2.gate.x + 6 + i * 3, NASHIM, P2.gate.z - 1 + i * 1.3); return { root: k, i }; }); if (S72) S.thg9 = things9(A, S, D); }
   },
   claim(f, A, D, S) {
     if (D.phase === 'gate') {
@@ -380,14 +419,14 @@ export const PESACH2_ACT = stationAct({
     if (D.phase === 'kat') { if (f.x > A.W / 2) { D.pass(); A.snd('pop'); } return null; }
     return null;
   },
-  frame(dt, A, D, S) { if (S.kat9) S.kat9(dt, D); if (PH9 && (D.phase === 'kat' || D.done)) globalThis.__FREE10 = { t: performance.now(), box: [KAT.x - 9, KAT.z - 14, KAT.x + 12, KAT.z + 16] }; },
+  frame(dt, A, D, S) { if (S.thg9) S.thg9(dt, D); if (S.kat9) S.kat9(dt, D); if (PH9 && (D.phase === 'kat' || D.done)) globalThis.__FREE10 = { t: performance.now(), box: [KAT.x - 9, KAT.z - 14, KAT.x + 12, KAT.z + 16] }; },
   on: {
-    thing(e, A) { A.pop(A.W / 2 + (S72 ? 0 : 90), S72 ? A.H - 44 : A.H / 2 + 110, LENS[e.thing]); },
-    cross(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, `הסיפור והחפץ: ${LENS[e.thing]}`, '#FFC0A0'); },
+    thing(e, A, D, S) { say9(A, S, LENS[e.thing]); },
+    cross(e, A, D, S) { A.buzz(25); S.err9 = true; say9(A, S, `עוד לא. ${LENS[e.thing]}`, true); },
     machloket(e, A) { A.buzz(15); A.pop(A.W / 2, A.H - 84, 'רבי: עושה שני · רבי נתן: פטור. הממונה מכריע', '#FFE9C0'); },
     decided(e, A) { A.pop(A.W / 2, A.H - 84, 'הממונה: יעשה פסח שני (שתי הדעות בספר המקדש)'); },
-    admit(e, A) { A.buzz(10); },
-    back(e, A) { A.pop(A.W / 2, A.H - 84, 'לא היום'); },
+    admit(e, A, D, S) { A.buzz(10); S.msg9 = null; S.err9 = false; },
+    back(e, A, D, S) { S.msg9 = null; S.err9 = false; A.pop(A.W / 2, A.H - 84, 'לא היום'); },
     houses(e, A) { A.pop(A.W / 2, A.H - 84, 'מה בין ראשון לשני? מצאו בבית השני'); },
     both(e, A) { A.pop(A.W / 2, A.H - 84, 'זה וזה נאכלין צלי על מצה ומרורים', '#FFE9C0'); },
     notMishna(e, A) { A.pop(A.W / 2, A.H - 84, 'שונה למראה, אבל לא במשנה', '#FFE9C0'); },
@@ -407,10 +446,11 @@ export const PESACH2_ACT = stationAct({
       const t = D.who(), id = D.line[D.gi];
       if (S72) { const x = A.W / 2 + 40, y = 112, m = A.scr(P2.gate.x + 5.2, NASHIM + 3.7, 1), g = A.g; g.save(); g.fillStyle = 'rgba(250,240,220,.95)'; g.beginPath(); g.moveTo(m.x - 12, y + 16); g.lineTo(m.x + 12, y + 16); g.lineTo(m.x + 2, y + 34); g.fill(); g.restore(); A.rr(x - 190, y - 20, 380, 40, 18, 'rgba(250,240,220,.95)', '#8A6A3A', 2); A.text(t.story, x, y, { px: 17, c: '#3A2A10', stroke: false }); } else { A.rr(A.W / 2 - 200, 146, 400, 52, 20, 'rgba(250,240,220,.9)', '#8A6A3A', 2); A.text(t.story, A.W / 2, 172, { px: 18, c: '#3A2A10', stroke: false }); }
       if (!S.q7) A.text('🧔', A.W / 2 - 30, A.H / 2 + 44, { px: 80 }); if (!S.q7) if (t.thing === 'dust' || id === 'knot') A.disc(A.W / 2 - 30, A.H / 2 + 94, 40, 'rgba(180,150,100,.35)');
-      { const p = thing9(A, S), r = S72 ? 30 : 40; A.disc(p.x, p.y, r, D.looked.includes(id) ? 'rgba(255,240,200,.85)' : 'rgba(255,255,255,.5)', '#E9C46A', 3); A.text(THING[t.thing], p.x, p.y, { px: r - 2, stroke: false }); }
+      if (S.msg9) { const w = Math.min(A.W - 260, 60 + S.msg9.text.length * 10.5), y = A.H - 30; A.rr(A.W / 2 - w / 2, y - 20, w, 40, 14, S.msg9.bad ? 'rgba(96,26,12,.94)' : 'rgba(24,18,12,.92)', '#E9C46A', 2); A.text(S.msg9.text, A.W / 2, y, { px: 18, c: '#FFF3D6' }); }
+      if (S.thg9) { const p = thing9(A, S); A.disc(p.x, p.y, 27 + 3 * Math.sin(A.t * 4), D.looked.includes(id) ? null : 'rgba(255,240,190,.18)', D.looked.includes(id) ? 'rgba(233,196,106,.5)' : '#FFD24A', 3); } else { const p = thing9(A, S), r = S72 ? 30 : 40; A.disc(p.x, p.y, r, D.looked.includes(id) ? 'rgba(255,240,200,.85)' : 'rgba(255,255,255,.5)', '#E9C46A', 3); A.text(THING[t.thing], p.x, p.y, { px: r - 2, stroke: false }); }
       if (!S.q7) A.text(`${D.line.length - D.gi - 1 > 0 ? '🧍'.repeat(D.line.length - D.gi - 1) : ''}`, A.W / 2 + 200, A.H / 2 + 74, { px: 26, stroke: false });
       S.out = bigBtn(A, A.left().x, A.left().y, '✋', 'לא היום'); S.in = bigBtn(A, A.right().x, A.right().y, '🐑', 'היכנס');
-      S.ask = D.lv === 3 ? bigBtn(A, A.W / 2, A.H - 70, '⚖', 'לממונה', false, 32) : null;
+      S.ask = D.lv === 3 ? bigBtn(A, S72 ? A.left().x : A.W / 2, S72 ? 148 : A.H - 70, '⚖', 'לממונה', false, 32) : null;
       return;
     }
     if (D.phase === 'houses' && OR && TMUNA) {   // ── tzevet-10 ── (two rooms, their lamps, their tables; olam/tnu-kupa.js)
@@ -438,10 +478,11 @@ export const PESACH2_ACT = stationAct({
 });
 
 /* ───────── יא שלוש הקופות ───────── */
-const bigAt = (A, b) => ({ x: A.W / 2 + (b - 1) * Math.min(220, A.W * 0.26), y: A.H < 480 ? 152 : 230 });
-const smallAt = (A, k) => ({ x: A.W / 2 + (k - 1) * Math.min(150, A.W * 0.18), y: A.H < 480 ? A.H - 64 : A.H - 140 });
+const bigAt = (A, b) => (A.box9 ? A.box9.big(b) : { x: A.W / 2 + (b - 1) * Math.min(220, A.W * 0.26), y: A.H < 480 ? 152 : 230 });
+const smallAt = (A, k) => (A.box9 ? A.box9.small(k) : { x: A.W / 2 + (k - 1) * Math.min(150, A.W * 0.18), y: A.H < 480 ? A.H - 64 : A.H - 140 });
 const SLOT = typeof innerHeight === 'number' && innerHeight < 480 && GOVA1 && OR && TMUNA ? { floor: { x: 0.68, y: 0.84 }, niche: { x: 0.84, y: 0.47 }, peg: { x: 0.62, y: 0.47 } } : { floor: { x: 0.72, y: 0.78 }, niche: { x: 0.72, y: 0.43 }, peg: OR && TMUNA ? { x: 0.555, y: 0.35 } : { x: 0.9, y: 0.5 } };   // ── tzevet-10 ── (the peg hung before the pilgrims' faces: now on the bare wall)
 const slotRect = (A, k) => ({ x: A.W * SLOT[k].x - 60, y: A.H * SLOT[k].y - 40, w: 120, h: 80 });
+const rollAt = (A, i) => (A.box9 ? A.box9.roll(Math.min(4, i)) : { x: 60 + i * 26, y: A.H - 40 });
 const itemAt = (A, i) => ({ x: A.W * 0.28 + (i % 2 ? 36 : -36), y: 170 + Math.floor(i / 2) * Math.min(70, (A.H - 230) / 3) });   // (two by two on the body: one above the other they lay on each other)
 // ── tzevet-10 ── he stands on the chamber's floor, as tall as the men beside him, and each thing is where a man wears it
 const GUF = (A) => ({ x: A.W * 0.28, y: A.H < 480 ? A.H * 0.95 : A.H * 0.9, h: A.H < 480 ? 236 : Math.max(270, A.H * 0.6) }), ON = { tefillin: [-0.05, -0.95], amulet: [0.05, -0.74], tunic: [-0.1, -0.56], hem: [0.1, -0.34], shoe: [-0.07, -0.05], sandal: [0.07, -0.05] };
@@ -462,15 +503,15 @@ export const KUPOT_ACT = stationAct({
     if (D.phase === 'ask') return D.asked ? null : one(A.right());
     if (D.phase === 'rsg') return pt(A.W * 0.75, A.H - 100);
     if (D.phase === 'pick') return D.lv === 1 || D.perek === 0 || idle(A) > 10 ? one(bigAt(A, D.order[D.ki])) : null;
-    if (D.phase === 'fill') { if (D.floor) return pt(60, A.H - 40); if (D.lvl < KP.BRIM) return pt(A.W * 0.86, A.H - 110); return D.ki < 2 ? [{ x: 70, y: 150 }, bigAt(A, D.src)] : one(A.left()); }
+    if (D.phase === 'fill') { if (D.floor) return [rollAt(A, 0), rollAt(A, 4)]; if (D.lvl < KP.BRIM) return pt(A.W * 0.86, A.H - 110); return D.ki < 2 ? [{ x: 70, y: 150 }, bigAt(A, D.src)] : one(A.left()); }
     return null;
   },
   k: 'kupot', walk: 'לשכת התרומה',
   stand: { x: KU.lishka.x + 4, z: KU.lishka.z + 4 },
   model: (lv, n, X) => { const f = feed164(X); return makeKupot({ lv, n, mode: f.mode, perek: f.perek, open: f.open }); },
   place: (D) => (D.mode === 'shulchani' ? { x: KU.shulchani.x, y: NASHIM + 2, z: KU.shulchani.z } : { x: KU.lishka.x, y: NASHIM + 2, z: KU.lishka.z }),
-  cam: (A, D, S) => (PH9 && S && S.men9 && (D.phase === 'strip' || D.phase === 'ask') ? TOR9(S.y9) : KU.cam),
-  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KU.lishka.x + 2, NASHIM, KU.lishka.z + 2); S.wait = 0; A.tor9 = PH9 && GOVA1 && D.mode === 'truma' ? S.k : null; if (GOVA1 && D.mode !== 'shulchani') S.men9 = kupotMan(A, S, KU, S.y9 = floor9(A, KU)); },
+  cam: (A, D, S) => (PH9 && S && S.men9 && (D.phase === 'strip' || D.phase === 'ask') ? TOR9(S.y9) : S && S.box9 && (D.phase === 'pick' || D.phase === 'fill' || D.phase === 'rsg') ? BOXCAM(KU, S.y9) : KU.cam),
+  build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(KU.lishka.x + 2, NASHIM, KU.lishka.z + 2); S.wait = 0; A.tor9 = PH9 && GOVA1 && D.mode === 'truma' ? S.k : null; if (GOVA1 && D.mode !== 'shulchani') { const m9 = kupotMan(A, S, KU, S.y9 = floor9(A, KU)); if (D.mode === 'truma') S.box9 = kupotBoxes(A, S, KU, S.y9); S.men9 = S.box9 ? (dt, Q) => { const b = S.box9(dt, Q); m9(dt, Q, b); } : m9; } },
   claim(f, A, D, S) {
     if (D.phase === 'karoz') return 'road';
     if (D.phase === 'table') {
@@ -484,10 +525,10 @@ export const KUPOT_ACT = stationAct({
     if (D.phase === 'rsg') { if (f.x > A.W / 2) { const r = D.push(); if (r) A.snd(r === 'pushed' ? 'starPop' : 'thud'); } return null; }
     if (D.phase === 'pick') { for (let b = 0; b < 3; b++) { const p = bigAt(A, b); if (Math.hypot(f.x - p.x, f.y - p.y) < 70) { const r = D.pick(b); A.snd(r === 'ok' ? 'pop' : 'ui'); return null; } } return null; }
     if (D.phase === 'fill') {
-      if (D.floor) for (let i = 0; i < D.floor; i++) if (Math.hypot(f.x - (60 + i * 26), f.y - (A.H - 40)) < 24) { D.gather(); A.snd('ui'); return null; }
+      if (D.floor) for (let i = 0; i < D.floor; i++) { const p = rollAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 34) return 'gather'; }
       if (hitBtn(f, S.leave)) { const r = D.leave(); if (r) A.snd(r === 'done' ? 'fanfare' : 'thud'); return null; }
       if (Math.hypot(f.x - 70, f.y - 150) < 50) return 'cloth';
-      if (f.x > A.W / 2) return 'scoop';
+      if (f.x > A.W / 2) { S.over = D.lvl >= 1; return 'scoop'; }
     }
     return null;
   },
@@ -497,8 +538,9 @@ export const KUPOT_ACT = stationAct({
     if (f.role === 'cloth' && D.src != null) { const p = bigAt(A, D.src); if (Math.hypot(f.x - p.x, f.y - p.y) < 90) { const r = D.cover(); if (r) A.snd(r === 'covered' || r === 'done' ? 'chime' : 'thud'); } }
   },
   frame(dt, A, D, S) {
-    D.time(dt); if (S.men9) S.men9(dt, D); if (A.tor9 && (D.phase === 'strip' || D.phase === 'ask')) globalThis.__FREE10 = { t: performance.now(), box: [KU.lishka.x + 3.6, KU.lishka.z - 9, KU.lishka.x + 14, KU.lishka.z + 13] };
-    if (D.phase === 'fill' && A.has('scoop')) D.pour(dt * 0.45);
+    D.time(dt); if (S.men9) S.men9(dt, D); if (A.tor9 && (D.phase === 'strip' || D.phase === 'ask' || S.box9)) globalThis.__FREE10 = { t: performance.now(), box: [KU.lishka.x + (S.box9 && D.phase !== 'strip' && D.phase !== 'ask' ? -4 : 3.6), KU.lishka.z - 9, KU.lishka.x + 14, KU.lishka.z + 13] };
+    if (D.phase === 'fill' && A.has('scoop')) { const was = D.lvl; if (S.over) D.pour(dt * 0.45); else if (was < 1) { D.pour(Math.min(dt * 0.4, 1 - was)); if (D.lvl >= 1) { A.snd('chime'); A.buzz(20); A.pop(A.W / 2, A.H - 84, D.ki < 2 ? 'מלאה עד הקו! עכשיו המטפחת' : 'מלאה עד הקו! השאירו אותה גלויה'); } } }   /* (bodkim 20: the scooping stops by itself at the line) */
+    if (D.floor && A.has('gather')) { D.gather(); A.snd('ui'); }
     if (D.phase === 'rsg' && !D.rsg) { S.wait += dt; if (S.wait > 1.2) { S.wait = 0; D.rsgThrow(); } }
   },
   on: {
@@ -508,13 +550,14 @@ export const KUPOT_ACT = stationAct({
     even(e, A) { A.snd('chime'); A.pop(A.W / 2, A.H - 84, 'הקורה שווה: מחצית השקל'); },
     stays(e, A) { A.pop(A.W / 2, A.H - 84, 'חלוק בלא שפה אינו חשוד: נשאר עליו', '#FFE9C0'); },
     bounce(e, A) { A.buzz(15); A.pop(A.W / 2, A.H - 84, 'לא זה מקומו', '#FFE9C0'); },
-    enter(e, A) { A.pop(A.W / 2, A.H - 84, 'נכנס בלי פרגוד חפות, בלי מנעל, בלי סנדל, בלי תפילין ובלי קמיע'); },
+    enter(e, A) { A.pop(A.W / 2, A.H - 84, 'כך לא יאמרו: מתרומת הלשכה העשיר'); },
     etrom(e, A) { A.pop(A.W / 2, A.H - 84, '"אתרום?"'); },
     trom(e, A) { A.buzz(15); A.snd('pop'); A.pop(A.W / 2, A.H - 58 + e.n * 24, '"תרום!"'); },
     clash(e, A) { A.pop(A.W / 2, A.H - 84, 'הם עוד עונים', '#FFE9C0'); },
     flies(e, A) { A.snd('ui'); },
     fell(e, A) { A.snd('thud'); A.pop(A.W / 2, A.H - 84, 'השקל צלצל על הרצפה: הוא זורק שוב', '#FFE9C0'); },
     pushed(e, A) { A.buzz([20, 20, 40]); A.pop(A.W / 2, A.H - 84, 'התורם מתכוון ודוחפו לקופה'); },
+    notThis(e, A, D) { A.buzz(20); A.pop(A.W / 2, A.H - 84, D.ki === 0 ? 'לא מכאן: מתחילים מן התיבה שנשארה גלויה' : 'לא מכאן: התורמים הולכים כסדר, אל התיבה הבאה', '#FFC0A0'); },
     covered(e, A) { A.buzz(15); A.pop(A.W / 2, A.H - 84, 'מטפחת עליה: ממנה כבר תרמו', '#FFE9C0'); },
     roll(e, A) { A.snd('crack'); A.pop(A.W / 2, A.H - 84, 'גדוש: שקלים מתגלגלים. אספו אותם', '#FFE9C0'); },
     rim(e, A) { A.pop(A.W / 2, A.H - 84, 'השפה עוד נראית: עוד מעט', '#FFE9C0'); },
@@ -558,11 +601,11 @@ export const KUPOT_ACT = stationAct({
       return;
     }
     if (OR && TMUNA) {   // ── tzevet-10 ── (the chamber: three great boxes, three small ones with their letters, the linen, the scoop)
-      const bg = D.bigs(), g = A.g, b0 = bigAt(A, 0), b2 = bigAt(A, 2); shelf(A, Math.min(b0.x, b2.x) - 110, Math.max(b0.x, b2.x) + 110, b0.y + 68); for (let b = 0; b < 3; b++) { const p = bigAt(A, b); K.box(A, p.x, p.y, 150, 134, bg[b], { lit: D.src === b, cloth: D.covered[b] }); }
-      for (let k = 0; k < 3; k++) { const p = smallAt(A, k); K.box(A, p.x, p.y, 96, 96, clamp(k < D.ki ? 1 : k === D.ki && D.phase === 'fill' ? D.lvl : 0, 0, 1), { lit: k === D.ki, letter: 'אבג'[k] }); }
-      for (let i = 0; i < D.floor; i++) K.coin(g, 60 + i * 26, A.H - 40, 12, i);
+      const bg = D.bigs(), g = A.g, b0 = bigAt(A, 0), b2 = bigAt(A, 2); if (!S.box9) shelf(A, Math.min(b0.x, b2.x) - 110, Math.max(b0.x, b2.x) + 110, b0.y + 68); if (!S.box9) for (let b = 0; b < 3; b++) { const p = bigAt(A, b); K.box(A, p.x, p.y, 150, 134, bg[b], { lit: D.src === b, cloth: D.covered[b] }); }
+      if (!S.box9) for (let k = 0; k < 3; k++) { const p = smallAt(A, k); K.box(A, p.x, p.y, 96, 96, clamp(k < D.ki ? 1 : k === D.ki && D.phase === 'fill' ? D.lvl : 0, 0, 1), { lit: k === D.ki, letter: 'אבג'[k] }); }
+      if (!S.box9) for (let i = 0; i < D.floor; i++) K.coin(g, 60 + i * 26, A.H - 40, 12, i);
       if (D.phase === 'rsg') { man(A, 'socher', 'signal', A.W * 0.08, 330, 190, { yaw: 0.9 }); if (D.rsg) { const q = D.rsg.t / KP.RSG_T; K.coin(g, A.W * 0.1 + q * A.W * 0.8, 180 + 120 * Math.sin(q * Math.PI), 13, Math.floor(A.t * 9)); } A.rr(A.W * 0.55, 170, A.W * 0.24, 200, 20, null, 'rgba(255,230,150,.35)', 2); }
-      if (D.phase === 'fill') { if (D.ki < 2) { const f = A.has('cloth'); if (f) K.cloth(A, f.x, f.y, 150, 70); else K.folded(A, 70, 150); } S.leave = bigBtn(A, A.left().x, A.left().y, '👁', 'השאירו גלויה', D.ki === 2 && D.lvl >= KP.BRIM && !D.floor, 34); if (A.has('scoop') && D.src != null) K.scoop(A, bigAt(A, D.src), smallAt(A, D.ki), A.t); }
+      if (D.phase === 'fill') { if (D.ki < 2) { const f = A.has('cloth'); if (f) K.cloth(A, f.x, f.y, 150, 70); else K.folded(A, 70, 150); } S.leave = bigBtn(A, A.left().x, A.left().y, '👁', 'השאירו גלויה', D.ki === 2 && D.lvl >= KP.BRIM && !D.floor, 34); if (!S.box9 && A.has('scoop') && D.src != null) K.scoop(A, bigAt(A, D.src), smallAt(A, D.ki), A.t); }
       return;
     }
     if (D.phase === 'karoz') {
@@ -632,6 +675,14 @@ const groupAt = (A, S, D, g) => { const q = S.pass9 ? WAIT9[g] : GATE[D.groups[g
 const WHO = { men: '👨', women: '👩', kids: '🧒', elders: '👴' };
 const FIG = { chazan: { i: '🧑‍💼', c: 'rgba(120,120,140,.9)' }, rosh: { i: '🧓', c: 'rgba(60,60,120,.9)' }, segan: { i: '🧑', c: 'rgba(245,245,245,.95)' }, kg: { i: '🧑', c: 'rgba(30,60,160,.95)' }, king: { i: '🤴', c: 'rgba(130,20,40,.95)' } };
 const figAt = (A, i) => ({ x: A.W / 2 + (i - 2) * Math.min(150, (A.W - 120) / 5), y: A.H / 2 + 20 });
+/** (bodkim 20) whichever thumb came first: the one that travels carries the scroll, the other one is under it; near the hands of him whose turn it is it passes by itself */
+const near9 = (A, S, D, f) => { let b = -1, d = 1e9; const n = D.stand.length, w = S.fig9 ? Math.abs(S.fig9(n - 1).x - S.fig9(0).x) / (n - 1) : 150; for (let i = 0; i < n; i++) { const p = S.fig9 ? S.fig9(i) : figAt(A, i), e = Math.abs(f.x - p.x); if (e < d) { d = e; b = i; } } return d < w * 0.6 ? b : -1; };
+function scroll9(dt, A, D, S) {
+  if (D.phase !== 'handoff') return; const L = [...A.F.values()].filter((f) => f.role === 'scroll' || f.role === 'under'); if (L.length > 1) S.two9 = A.t; if (!L.length) { S.near9 = 0; return; }
+  const c = L.reduce((a, f) => (Math.abs(f.x - f.x0) > Math.abs(a.x - a.x0) + 6 ? f : a), L.find((f) => f.role === 'scroll') || L[0]); if (Math.abs(c.x - c.x0) > 14) for (const f of L) f.role = f === c ? 'scroll' : 'under';
+  const i = near9(A, S, D, c), next = CHAIN[D.hold + 1]; S.near9 = c.role === 'scroll' && L.length > 1 && i >= 0 && D.stand[i] === next ? (S.near9 || 0) + dt : 0;
+  if (S.near9 > 0.3) { S.near9 = 0; c.gave = true; if (D.give(next, true) === 'ok') A.snd('chime'); }
+}
 export const HAKHEL_ACT = stationAct({
   teach(A, D, S) {
     if (D.phase === 'bima') { const s = D.slots.findIndex((q) => q.beam == null); if (s < 0 || (s && idle(A) < 8)) return null; const i = D.beams.findIndex((b) => !b.used && b.s.join() === D.slots[s].s.join()); return i < 0 ? null : [beamAt(A, i, D.beams.length), slotAt(A, s, D.slots.length)]; }
@@ -646,7 +697,7 @@ export const HAKHEL_ACT = stationAct({
   place: () => ({ x: HK.bima.x, y: NASHIM + 3, z: HK.bima.z }),
   cam: () => HK.cam,
   build(A, D, S) { S.n10 = nation(A); S.b10 = bima(A, HK.bima); S.k = kohenMesh(A); S.k.position.set(HK.bima.x + (S.b10 ? 5.4 : 3), NASHIM, HK.bima.z + (S.b10 ? 3.4 : 3)); if (S.b10) S.k.rotation.y = -1.9; if (GOVA1 && S.b10) { S.men9 = hakhelMen(A, S, D, HK.bima, NASHIM); if (OR && TMUNA) S.gates9 = courtGates(A, S, NASHIM); } },   // ── bodkim ── (gates in the court's own walls)
-  frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); if (S.gates9) S.gates9(dt, D, X); if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
+  frame(dt, A, D, S, X) { scroll9(dt, A, D, S); if (S.men9) S.men9(dt, D, X); if (S.gates9) S.gates9(dt, D, X); if (S.n10) S.n10.frame(dt, D); if (S.b10) S.b10.set(D.phase === 'bima' ? D.slots.filter((x) => x.beam != null).length / D.slots.length : 1); },
   claim(f, A, D, S) {
     if (D.phase === 'bima') { const n = D.beams.length; for (let i = 0; i < n; i++) { const p = beamAt(A, i, n); if (!D.beams[i].used && Math.abs(f.x - p.x) < 50 && Math.abs(f.y - p.y) < 30) { f.data = { i }; return 'beam'; } } return null; }
     if (D.phase === 'gather') {
@@ -654,14 +705,14 @@ export const HAKHEL_ACT = stationAct({
       for (let g = 0; g < D.groups.length; g++) { const p = groupAt(A, S, D, g); if (Math.hypot(f.x - p.x, f.y - p.y) < 40) { f.data = { g }; return 'group'; } }
       return null;
     }
-    if (D.phase === 'handoff') { if (S.scroll && Math.hypot(f.x - S.scroll.x, f.y - S.scroll.y) < 50) return 'scroll'; return 'under'; }
+    if (D.phase === 'handoff') { if (S.scroll && Math.hypot(f.x - S.scroll.x, f.y - S.scroll.y) < 64 && !A.has('scroll')) return 'scroll'; return 'under'; }
     if (D.phase === 'read') { if (f.x > A.W / 2) { D.next(); A.snd('ui'); } return null; }
     return null;
   },
   up(f, A, D, S) {
     if (f.role === 'beam') { const n = D.slots.length; for (let s = 0; s < n; s++) { const p = slotAt(A, s, n); if (Math.abs(f.x - p.x) < 55 && Math.abs(f.y - p.y) < 40) { const r = D.fit(f.data.i, s); A.snd(r === 'fits' ? 'crack' : 'thud'); return; } } }
     if (f.role === 'group') { for (const p of Object.keys(PASS)) { const q = passAt(A, S, p); if (Math.hypot(f.x - q.x, f.y - q.y) < 60) { const r9 = D.route(f.data.g, p, D.waves > 1 && f.y > q.y ? 2 : 1); A.snd(r9 ? 'pop' : 'ui'); if (!r9) A.pop(A.W / 2, A.H - 58, 'השער הזה רחוק מהם. נסו שער אחר', '#FFE9C0'); return; } } }
-    if (f.role === 'scroll') { for (let i = 0; i < 5; i++) { const p = S.fig9 ? S.fig9(i) : figAt(A, i); if (Math.hypot(f.x - p.x, f.y - p.y) < 60) { const two = [...A.F.values()].some((g) => g.role === 'under'); const r = D.give(D.stand[i], two); A.snd(r === 'ok' ? 'chime' : 'ui'); return; } } }
+    if (f.role === 'scroll') { const i = near9(A, S, D, f); if (i < 0 || D.stand[i] === D.holder()) return; const r = D.give(D.stand[i], [...A.F.values()].some((g) => g !== f) || A.t - (S.two9 == null ? -9 : S.two9) < 0.8); A.snd(r === 'ok' ? 'chime' : 'ui'); }
   },
   on: {
     wobble(e, A) { A.buzz(20); A.pop(A.W / 2, A.H - 84, 'השגמים אינם מתאימים: הקורה מתנדנדת', '#FFE9C0'); },

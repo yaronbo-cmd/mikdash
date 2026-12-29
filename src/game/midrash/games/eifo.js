@@ -16,20 +16,23 @@ import { planSVG } from './mapa.js';
 /** the places: x, z (amot), the first look (yaw, 0 = north, π/2 = east), and the source of the place. Review gal3 r1 (Gemini): every first
  *  look holds two anchors at least (altar / ramp / heichal / a gate), so the frozen picture can be solved, never a blank wall */
 export const LOCS = [
-  { id: 'bein', he: 'בין האולם ולמזבח', x: -66, z: -6, yaw: 0.35, src: 'משנה מדות ג, ו' },
+  { id: 'bein', he: 'בין האולם ולמזבח', x: -62, z: -6, yaw: 0.35, src: 'משנה מדות ג, ו' },
   { id: 'kevesh', he: 'על הכבש, באמצעו', x: -38, z: 30, yaw: -0.6, y: 4.5, src: 'משנה מדות ג, ג' },
   { id: 'mitbach', he: 'בית המטבחיים, בצפון המזבח', x: -38, z: -41, zone: [-62, -56, 48, 30], yaw: Math.PI, src: 'משנה מדות ג, ה' },
-  { id: 'kiyor', he: 'ליד הכיור', x: -64, z: 28, yaw: 0.4, src: 'משנה מדות ג, ו', illus: 1 },
+  { id: 'kiyor', he: 'ליד הכיור', x: -62, z: 36, yaw: 0.35, src: 'משנה מדות ג, ו', illus: 1 },
   { id: 'nikanor', he: 'בשער ניקנור', x: 3, z: 0, yaw: -Math.PI / 2, src: 'משנה מדות א, ד; ב, ו' },
   { id: 'nashim', he: 'באמצע עזרת הנשים', x: 73, z: 0, yaw: -Math.PI / 2, src: 'משנה מדות ב, ה' },
   { id: 'darom', he: 'בדרום העזרה, ליד שער המים', x: -38, z: 58, yaw: 0, src: 'משנה מדות א, ד' },
   { id: 'tzafon', he: 'בצפון העזרה, מול ההיכל', x: -80, z: -58, yaw: 2.5, src: 'משנה מדות ה, א' },
-  { id: 'kohanim', he: 'בעזרת הכהנים, ממזרח למזבח', x: 0, z: -40, yaw: -Math.PI / 2, src: 'משנה מדות ב, ו' },
+  { id: 'kohanim', he: 'בעזרת הכהנים, ממזרח למזבח', x: -17, z: 16, yaw: -1.35, src: 'משנה מדות ב, ו' },
 ];
 export const MODES = { move: { he: 'מותר לזוז', move: 1, look: 1 }, look: { he: 'רק לסובב', move: 0, look: 1 }, frozen: { he: 'תמונה קפואה', move: 0, look: 0 } };
+/* (testers, 28.12) the priests' court is the 11 amot between Israel's court and the altar (Middot 2:6): the place stood on the east wall */
 /** review gal3 r1 (ChatGPT): no two places closer than 2 × NEAR, so two right circles never overlap (a test checks)
  *  right = the pin within this many amot of the truth (the azara is 187 × 135; a lishka is ~30) */
 export const NEAR = 12;
+/** the eyes of a man of 3.5 amot */
+const EYE = 3.2;
 export const ROUND = 5;
 const rng = (seed) => { let s = (seed >>> 0) || 1; return () => { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }; };
 export function pickRound(seed) { const r = rng(seed * 31 + 5), a = [...LOCS]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, ROUND); }
@@ -59,14 +62,14 @@ function build(T) {
   // the altar: 32 × 32; the red line in its middle; four horns (Middot 3:1)
   box(stone, -54, -19.5, 32, 32, 9); box(red, -54.05, -19.55, 32.1, 32.1, 0.3, 4.4);
   for (const [x, z] of [[-54, -19.5], [-23, -19.5], [-54, 11.5], [-23, 11.5]]) box(stone, x, z, 1, 1, 1, 9);
-  // the ramp on the south, 32 long, up to the altar's top (Middot 3:3)
-  { const s = new T.Shape(); s.moveTo(0, 0); s.lineTo(32, 0); s.lineTo(0, 9); s.lineTo(0, 0); const o = new T.Mesh(new T.ExtrudeGeometry(s, { depth: 8, bevelEnabled: false }), stone2); o.rotation.y = -Math.PI / 2; o.position.set(-34, 0, 12.5); g.add(o); }
+  // the ramp on the south, 32 long and 16 wide, up to the altar's top (Middot 3:3)
+  { const s = new T.Shape(); s.moveTo(0, 0); s.lineTo(32, 0); s.lineTo(0, 9); s.lineTo(0, 0); const o = new T.Mesh(new T.ExtrudeGeometry(s, { depth: 16, bevelEnabled: false }), stone2); o.rotation.y = -Math.PI / 2; o.position.set(-30, 0, 12.5); g.add(o); }
   // the heichal: 100 high (Middot 4:6); the ulam wider in front (illustration of the plan), a gold door
   box(stone, -176, -35, 89, 70, 100); box(stone, -87, -50, 11, 100, 100); box(gold, -76.2, -10, 0.4, 20, 40);
   // the 12 steps between the ulam and the altar (Middot 3:6): a low wide stair
   for (let i = 0; i < 12; i++) box(stone2, -76 + i * 1, -30, 1, 60, 6 - i * 0.5);
-  // the kiyor
-  { const o = new T.Mesh(new T.CylinderGeometry(3, 2.2, 3, 18), bronze); o.position.set(-65, 3, 19); g.add(o); const p = new T.Mesh(new T.CylinderGeometry(0.8, 1.4, 1.5, 12), bronze); p.position.set(-65, 0.75, 19); g.add(p); }
+  // the kiyor: on the floor between the steps and the altar, drawn to the south (Middot 3:6)
+  { const o = new T.Mesh(new T.CylinderGeometry(3, 2.2, 3, 18), bronze); o.position.set(-60, 3, 19); g.add(o); const p = new T.Mesh(new T.CylinderGeometry(0.8, 1.4, 1.5, 12), bronze); p.position.set(-60, 0.75, 19); g.add(p); }
   // lishkot and the beit hamoked (illustration of size; their side is the source's)
   box(roof, -180, -96, 40, 28, 14); box(roof, -100, 62, 38, 26, 12); box(roof, -128, -90, 30, 20, 10); box(roof, -96, -90, 30, 20, 10); box(roof, -142, 62, 30, 26, 10);
   // the slaughter place north of the altar: low pillars and rings (Middot 3:5)
@@ -102,7 +105,7 @@ export function run(root, o = {}) {
   // a frozen picture = the place is found by its shapes and the big anchors (altar, ramp, heichal), what levels 1–3 taught
   if (MODE.move) for (const [t, x, y, z] of [['שער ניקנור', 1, 17, 0], ['ההיכל', -75, 46, 0], ['בית המוקד', -160, 17, -68], ['לשכת הגזית', -81, 15, 61], ['לשכת המלח', -113, 13, -69], ['לשכת המדיחים', -81, 13, -69], ['לשכת העץ', -127, 13, 61], ['שער המים', -40, 13, 69]]) scene.add(sign(THREE, t, x, y, z));
   const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 900);
-  let yaw = 0, pitch = 0, px = 0, pz = 0, py = 1.6, sx = 0, sz = 0;
+  let yaw = 0, pitch = 0, px = 0, pz = 0, py = EYE, sx = 0, sz = 0;
   const resize = () => { const r = view.getBoundingClientRect(); renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false); camera.aspect = Math.max(1, r.width) / Math.max(1, r.height); camera.updateProjectionMatrix(); };
   const ro = new ResizeObserver(resize); ro.observe(view); resize();
   let alive = true, raf = 0;
@@ -126,10 +129,10 @@ export function run(root, o = {}) {
   const done = new Promise((r) => { resolve = r; });
   const end = (v) => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* */ } S.destroy(); resolve(v); };
   S.left.then(() => end(null));
-  try { globalThis.__M147W_EIFO = { locs, allLocs: LOCS, get li() { return li; }, guess: (x, z) => { pin = [x, z]; drawPin(); acts.querySelector('.me-go').classList.remove('off'); }, go: () => guess(), view: (L) => { px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + 1.6; yaw = L.yaw; pitch = L.pitch || 0; } }; } catch (e) { /* robots */ }
+  try { globalThis.__M147W_EIFO = { locs, allLocs: LOCS, get li() { return li; }, guess: (x, z) => { pin = [x, z]; drawPin(); acts.querySelector('.me-go').classList.remove('off'); }, go: () => guess(), view: (L) => { px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + EYE; yaw = L.yaw; pitch = L.pitch || 0; } }; } catch (e) { /* robots */ }
   function load() {
     const L = locs[li]; locked = false; pin = null;
-    px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + 1.6; yaw = L.yaw; pitch = L.pitch || 0;
+    px = sx = L.x; pz = sz = L.z; py = (L.y || 0) + EYE; yaw = L.yaw; pitch = L.pitch || 0;
     plan(); drawPin();
     S.q(`איפה אתה עומד? ${MODE.look ? 'הסתכל סביב (גרור), ' : 'הסתכל היטב, '}וגע במפה במקום שלך<small>מקום ${li + 1} מתוך ${locs.length} · צפון למעלה, מזרח מימין · ${locs[li].zone ? 'מקום שהוא שטח: סימון בתוך השטח = נכון' : `קרוב עד ${NEAR} אמה = נכון`}</small>`);
     S.prog(locs.map((l, i) => (results[i] ? (results[i].ok ? 'k' : 'p') : i === li ? 'now' : '')));
@@ -143,6 +146,8 @@ export function run(root, o = {}) {
     const L = locs[li], d = missOf(L, pin), ok = isRight(L, pin);
     results.push({ id: 'eifo-' + L.id, ok, d });
     svg.querySelector('.me-fx').innerHTML = `<path d="M${pin[0]} ${pin[1]} L${L.x} ${L.z}" stroke="#C8321E" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${pin[0]}" cy="${pin[1]}" r="4" fill="#C8321E" stroke="#fff" stroke-width="1.5"/>${L.zone ? `<rect class="me-true" x="${L.zone[0]}" y="${L.zone[1]}" width="${L.zone[2]}" height="${L.zone[3]}" rx="3" fill="#FFD45A55" stroke="#E08A10" stroke-width="2"/>` : `<circle class="me-true" cx="${L.x}" cy="${L.z}" r="${NEAR}" fill="#FFD45A55" stroke="#E08A10" stroke-width="2"/><circle cx="${L.x}" cy="${L.z}" r="3.5" fill="#E08A10"/>`}<text x="${L.x}" y="${(L.zone ? L.zone[1] : L.z - NEAR) - 3}" text-anchor="middle" font-size="9" class="mm-lab">${esc(L.he)}</text>`;
+    /* the names near the answer leave, so its own name is read */
+    for (const n of svg.querySelectorAll('.me-names text')) if (Math.abs(+n.getAttribute('x') - L.x) < 75 && Math.abs(+n.getAttribute('y') - L.z) < 26) n.remove();
     if (ok) { sfx('win3'); haptic(30); S.burst(svg); } else { sfx('no'); haptic(15); }
     S.msg(`${ok ? 'נכון!' : 'לא כאן.'} עמדת ${esc(L.he)}. ${d ? `הסימון שלך ${d} אמה משם.` : 'הסימון שלך בתוך השטח.'}${L.zone && !ok ? ' (כל השטח המסומן נחשב נכון.)' : ''}${L.illus ? ' (המקור קובע את הצד, לא את הנקודה: המקום במפה הוא המחשה.)' : ''} <small>${esc(L.src)}</small>`, ok ? 'ok' : 'no');
     acts.innerHTML = ''; acts.appendChild(btn('me-go', li + 1 < locs.length ? 'למקום הבא' : 'סיום', () => next(), { sfx, id: 'me-next' }));

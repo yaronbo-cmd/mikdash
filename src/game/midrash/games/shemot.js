@@ -34,7 +34,7 @@ export function decoys(qs, rnd = Math.random, level = qs) {
 
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
-  const S = shell(root, { title: o.title || 'שמות', sub: o.sub || '', purseBar: o.purseBar, sfx });
+  const S = shell(root, { title: o.title || 'שמות', sub: o.sub || '', purseBar: o.purseBar, sfx, cls: 'ms' });
   const B = boards(o.units || []);
   const all = B.flat();
   const first = new Map();            // q.id → true/false (the first decision on it)
@@ -68,6 +68,7 @@ export function run(root, o = {}) {
   }
   function tap(b) {
     if (b.classList.contains('gone') || b.classList.contains('ok')) return;
+    S.msg('');
     if (!sel) { sel = b; b.classList.add('sel'); return; }
     if (sel === b) { b.classList.remove('sel'); sel = null; return; }
     if (sel.dataset.side === b.dataset.side) { sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
@@ -84,7 +85,7 @@ export function run(root, o = {}) {
       prog();
       if (left === 0) setTimeout(next, 600);
     } else {
-      for (const id of [qc._q.id, ac._q && ac._q.id]) if (id && !first.has(id)) first.set(id, false);
+      if (!first.has(qc._q.id)) first.set(qc._q.id, false);   // only the question the child tried (testers, 28.12)
       for (const x of [qc, ac]) { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }
       sfx('no'); haptic(40);
       S.msg('לא זוג. נסו שוב: הכרטיסים נשארים במקומם.', 'no');

@@ -138,7 +138,7 @@ export function createView(host, o = {}) {
     target.x += ((inT && h.path ? h.x * 0.6 : 0) - target.x) * k;
     camera.position.set(target.x + Math.sin(cam.th) * Math.cos(cam.ph) * cam.dist, target.y + Math.sin(cam.ph) * cam.dist, target.z + Math.cos(cam.th) * Math.cos(cam.ph) * cam.dist);
     camera.lookAt(target);
-    herd.update(dt); if (RB) RB.step();
+    herd.update(dt); if (RB) { RB.step(); if (RB.B) h.K.mesh.visible = false; }   /* the flock's update shows its old body again: one beast, not two */
     renderer.render(scene, camera);
     // the dots follow the body (hidden on the far side and while it walks in)
     const cy = Math.cos(h.yaw), sy = Math.sin(h.yaw);

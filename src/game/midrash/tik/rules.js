@@ -5,14 +5,14 @@
  * the tests check that exactly one korban fits every clue of every scene (unique()).
  * ──────────────────────────────────────────────────────────────────────────── */
 export const K = {
-  'חטאת': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '4k', line: 'up', karet: true, fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט; ה, ז–ט' },
-  'אשם': { sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', line: 'down', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
+  'חטאת': { bread: false, sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', dam: '4k', line: 'up', karet: true, fem: true, onlyRams: false, src: 'משנה זבחים ה, ג; רמב״ם מעשה הקרבנות א, ט; ה, ז–ט' },
+  'אשם': { bread: false, sh: 'tz', toKohen: true, eat: 'kz', where: 'az', until: 'yl', line: 'down', dam: '24', fem: false, onlyRams: true, src: 'משנה זבחים ה, ה; רמב״ם מעשה הקרבנות א, י' },
   'שלמים': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', dam: '24', line: 'down', fem: true, onlyRams: false, murem: true, src: 'משנה זבחים ה, ז' },
-  'תודה': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', line: 'down', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
-  'בכור': { sh: 'km', eat: 'k', where: 'ir', until: '2y', line: 'down', dam: '1', toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
-  'מעשר': { sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', line: 'down', dam: '1', src: 'משנה זבחים ה, ח' },
-  'פסח': { sh: 'km', toKohen: false, eat: 'mn', until: 'll', line: 'down', dam: '1', src: 'משנה זבחים ה, ח' },
-  'עולה': { sh: 'tz', eat: 'no', until: 'none', dam: '24', line: 'down', fem: false, onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
+  'תודה': { fem: true, sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: 'yl', line: 'down', dam: '24', bread: true, murem: true, src: 'משנה זבחים ה, ו; רמב״ם מעשה הקרבנות א, ו' },
+  'בכור': { bread: false, fem: false, sh: 'km', eat: 'k', where: 'ir', until: '2y', line: 'down', dam: '1', toKohen: true, src: 'משנה זבחים ה, ח; רמב״ם בכורות א, א' },
+  'מעשר': { bread: false, fem: true, sh: 'km', toKohen: false, eat: 'ka', where: 'ir', until: '2y', line: 'down', dam: '1', src: 'משנה זבחים ה, ח' },
+  'פסח': { bread: false, fem: false, sh: 'km', toKohen: false, eat: 'mn', until: 'll', line: 'down', dam: '1', src: 'משנה זבחים ה, ח' },
+  'עולה': { bread: false, sh: 'tz', eat: 'no', until: 'none', dam: '24', line: 'down', fem: false, onlyRams: false, src: 'משנה זבחים ה, ד; רמב״ם מעשה הקרבנות א, ח' },
 };
 export const NAMES = Object.keys(K);
 /** the words of the card's blanks (value → Hebrew) */
@@ -57,6 +57,7 @@ export const SCENES = [
 /** review gal3 r2 (ChatGPT): every animal korban but the חטאת has its blood below the line (Zevachim 8:9), so the fact table says so
  *  for all of them (no clue reads it now: "above the line" would decide alone). The עולה is never eaten (until 'none', Zevachim 5:4) and comes only from males when from animals (sk-1-04), so the
  *  proof never leaves it "possible" after "בא גם מנקבה" or "נאכל ליום ולילה" */
+/** bread: the shelamim stay "possible" (the nazir's ram comes with bread); a bechor and a pesach are males only */
 /** does korban k fit clue id? true / false / null (unknown: the facts we hold do not say) */
 export function fits(k, id) {
   const [p, v] = CLUE[id], x = K[k][p];

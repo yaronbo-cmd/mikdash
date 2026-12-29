@@ -49,7 +49,7 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-side .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid rgba(27,19,64,.25)}
 .n155-side .hd h2{margin:0;font:900 21px 'Frank Ruhl Libre',Heebo,serif;flex:1;cursor:default}
 .n155-side .hd h2.tap{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:5px}
-.n155-side .x{position:static;flex:none;width:44px;height:44px;border-radius:12px;border:3px solid #1B1340;background:#fff;font:900 20px Heebo;box-shadow:0 3px 0 #1B1340;cursor:pointer}
+.n155-side .x{position:relative;top:auto;left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:3px solid #1B1340;background:#fff;font:900 20px Heebo;box-shadow:0 3px 0 #1B1340;cursor:pointer}
 .n155-side .bd{flex:1;overflow:auto;padding:10px 12px 18px;display:flex;flex-direction:column;gap:10px}
 .n155-scrim{position:fixed;inset:0;z-index:83;background:rgba(6,10,30,.25)}
 .n155-fund{display:flex;align-items:center;gap:10px;background:#1B1340;color:#FFE266;border-radius:14px;padding:8px 12px;font:900 17px Heebo}
@@ -72,7 +72,8 @@ body.n155-dockon .h109-line{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .n155-letter{background:#FBF1D6;border:2px solid #A07A3A;border-radius:6px;padding:14px 16px;font:500 16px/1.65 'Frank Ruhl Libre',serif;color:#2A1A06;box-shadow:inset 0 0 30px rgba(160,122,58,.35)}
 .n155-letter b{color:#7A1A10;font-weight:900}.n155-letter .src{font:700 11.5px Heebo;opacity:.7;margin-top:8px}
 .n155-sealw{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;user-select:none;-webkit-user-select:none}
-.n155-seal{position:relative;width:110px;height:110px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 60%,#2a0a0a);box-shadow:0 5px 0 #1B1340,inset 0 -6px 12px rgba(0,0,0,.35);color:#FFE9C2;font:900 30px 'Frank Ruhl Libre',serif;touch-action:none}
+.n155-seal{position:relative;width:110px;height:110px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 60%,#2a0a0a);box-shadow:0 5px 0 #1B1340,inset 0 -6px 12px rgba(0,0,0,.35);color:#FFE9C2;font:900 30px 'Frank Ruhl Libre',serif;touch-action:pan-y}
+@media (max-height:480px){.n155-sealw{position:sticky;bottom:0;flex-direction:row;justify-content:center;z-index:2;background:linear-gradient(transparent,#E9D6A8 35%);padding:10px 0 6px}.n155-seal.n155-seal{width:84px;height:84px;font-size:24px}.n155-seal.n155-seal svg{width:100px;height:100px}}
 .n155-seal{border-radius:47% 53% 45% 55%/54% 46% 56% 44%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55) 0 5%,transparent 13%),radial-gradient(circle at 50% 52%,transparent 0 47%,rgba(0,0,0,.34) 49% 53%,rgba(255,255,255,.2) 55% 57%,transparent 60%),radial-gradient(circle at 40% 35%,var(--sc2),var(--sc) 62%,#2a0a0a);text-shadow:0 1px 0 rgba(255,255,255,.25),0 -2px 2px rgba(0,0,0,.6);box-shadow:0 4px 9px rgba(40,14,8,.5),inset 0 -7px 10px rgba(0,0,0,.32),inset 0 3px 5px rgba(255,255,255,.18)}   /* tzevet-10 (object 48): poured wax, its edge run, a pressed ring */
 .n155-seal svg{position:absolute;inset:-8px;width:126px;height:126px;transform:rotate(-90deg);pointer-events:none}
 .n155-seal svg circle{fill:none;stroke:#FFE266;stroke-width:7;stroke-linecap:round;stroke-dasharray:364;stroke-dashoffset:364}
@@ -168,7 +169,7 @@ function start(g) {
       sideEl = document.createElement('div'); sideEl.className = 'n155-side'; document.body.appendChild(sideEl);
       requestAnimationFrame(() => sideEl && sideEl.classList.add('on'));
       sideEl.addEventListener('click', onSideClick);
-      sideEl.addEventListener('pointerdown', onSealDown); sideEl.addEventListener('pointerup', onSealUp); sideEl.addEventListener('pointercancel', onSealUp); sideEl.addEventListener('pointerleave', onSealUp);
+      sideEl.addEventListener('pointerdown', onSealDown); sideEl.addEventListener('pointermove', onSealMove); sideEl.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-seal]')) e.preventDefault(); }); sideEl.addEventListener('pointerup', onSealUp); sideEl.addEventListener('pointercancel', onSealUp); sideEl.addEventListener('pointerleave', onSealUp);
     }
     view = { kind, arg }; draw();
     clearInterval(tickIv); tickIv = setInterval(() => { if (view && (view.kind === 'orders')) draw(true); }, 1000);
@@ -237,7 +238,7 @@ function start(g) {
   function vMsg() {
     const op = W2.open(), E = W2.current();
     const cur = E ? `<div class="n155-ship"><b>📜 ${esc(E.from)} מחכה לך</b><small>${esc(E.t)}</small><div class="n155-row" style="margin-top:6px"><button class="n155-btn" data-s="hear">לשמוע ›</button></div></div>` : '<div class="n155-note">אין שליח שמחכה עכשיו. שליח מגיע אחרי עבודה שגמרת, כשאתה הולך בעולם, אף פעם לא באמצע משחקון.</div>';
-    return `${cur}<div class="n155-mat"><div>📯 שליחים<b>${op.messengers}</b><small>${op.messengers < 2 ? 'השליח השני מגיע אחרי שלב 4' : 'שני שליחים פעילים'}</small></div><div>⚠️ החלטות שטח<b>${op.field ? '✓' : '🔒'}</b><small>${op.field ? 'פתוחות' : 'נפתחות אחרי שלב 4'}</small></div></div>
+    return `${cur}<div class="n155-mat"><div>📯 שליחים<b>${op.messengers}</b><small>${op.messengers < 2 ? 'השליח השני מצטרף אחרי שלב 4' : 'אחד מן השער ואחד מן הים'}</small></div><div>⚠️ החלטות שטח<b>${op.field ? '✓' : '🔒'}</b><small>${op.field ? 'פתוחות' : 'נפתחות אחרי שלב 4'}</small></div></div>
       ${W2.n.hist.length ? `<div class="n155-note">${W2.n.hist.slice(0, 6).map((h) => '· ' + esc(h.txt)).join('<br>')}</div>` : ''}`;
   }
   /** the cedar demand (rule-67 round 1): every cedar work, how many are left, by stage */
@@ -274,13 +275,14 @@ function start(g) {
     if (k === 'full') { snd('swoosh'); if (view) { view.full = true; draw(); } return; }
     if (k === 'rafts') { closeSide(); goRafts(null); return; }
     if (k === 'hear') { const E = W2.current(); closeSide(); if (E) setTimeout(() => { try { N154.showCard(E); } catch (e2) { /* */ } }, 300); return; }
-    if (k === 'sell') { const n = +b.dataset.k || 0; if (n < 1) { snd('creak'); return; } const r = W3.sell('sell' + Date.now().toString(36), n, keepStone()); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; } persist(); snd('coin', 2); buzz(25); toast(`🧔 +${r.p} 🏺 לקופת הלשכה`); barsUpdate(); draw(); }
+    if (k === 'sell') { const n = +b.dataset.k || 0; if (n < 1) { snd('creak'); toast('אין עכשיו אבן מיותרת. חוצבים עוד, ואז הסוחר קונה', '#FFE9B0'); return; } const r = W3.sell('sell' + Date.now().toString(36), n, keepStone()); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; } persist(); snd('coin', 2); buzz(25); toast(`🧔 +${r.p} 🏺 לקופת הלשכה`); barsUpdate(); draw(); }
   }
   /* the wax seal: a LONG press signs (a short tap does nothing but show the ring start) */
-  let sealT = 0, sealB = null;
+  let sealT = 0, sealB = null, sealXY = [0, 0];   // (a finger that moves is scrolling, not signing)
+  const onSealMove = (e) => { if (sealB && Math.hypot(e.clientX - sealXY[0], e.clientY - sealXY[1]) > 12) onSealUp(); };
   function onSealDown(e) {
     const b = e.target.closest('[data-seal]'); if (!b) return;
-    e.preventDefault(); sealB = b; b.classList.add('hold'); snd('tap'); buzz(8);
+    sealXY = [e.clientX, e.clientY]; sealB = b; b.classList.add('hold'); snd('tap'); buzz(8);
     clearTimeout(sealT); sealT = setTimeout(() => { const bb = sealB; sealB = null; if (!bb) return; const [sid, oid] = bb.dataset.seal.split(':'); const r = W3.sign('c' + Date.now().toString(36), sid, oid);
       if (!r.ok) { bb.classList.remove('hold'); snd('creak'); toast(r.why || 'לא נחתם', '#FFA23A'); return; }
       persist(); bb.classList.remove('hold'); bb.classList.add('done'); bb.textContent = '✓'; snd('coin', 3); buzz(60);
@@ -309,7 +311,7 @@ function start(g) {
       <line x1="${PLACES.beitkerem.x}" y1="${PLACES.beitkerem.y}" x2="${PLACES.yerushalayim.x}" y2="${PLACES.yerushalayim.y}" stroke="#6A6A6A" stroke-width=".7" stroke-dasharray=".8 .8"/>
       <text x="${PLACES.beitkerem.x - 18}" y="${PLACES.beitkerem.y + 5}" font-size="2.6" fill="#555" font-family="Heebo" font-weight="800">אבני המזבח, לא ארז</text>
       <text x="30" y="47" font-size="2.6" fill="#1F5F8A" font-family="Heebo" font-weight="800" transform="rotate(-62 30 47)">בים: רפסודות</text>
-      <text x="35" y="73.5" font-size="2.6" fill="#7A1A10" font-family="Heebo" font-weight="800">ביבשה: סבלים</text>
+      <text x="35" y="73.5" font-size="2.6" fill="#7A1A10" font-family="Heebo" font-weight="800" dy="-5.5">ביבשה: סבלים</text>
       ${Object.entries(PLACES).map(([k, P]) => `<g class="pl" data-p="${k}"><circle cx="${P.x}" cy="${P.y}" r="${k === 'yerushalayim' ? 2.6 : 1.7}" fill="${k === 'yerushalayim' ? '#FFCF33' : '#7A1A10'}" stroke="#1B1340" stroke-width=".5"/><circle cx="${P.x}" cy="${P.y}" r="5" fill="transparent"/><text x="${P.x + 3}" y="${P.y + 1.2}" font-size="${k === 'yerushalayim' ? 4.2 : 3.4}" font-weight="900" fill="#2A1A06" font-family="Frank Ruhl Libre,serif" text-anchor="start">${esc(P.n)}</text></g>`).join('')}
       <g class="ships"></g></g></svg><span class="tt">🗺 מפת המשלוחים</span><div class="legs"></div><button class="x" aria-label="סגור">✕</button></div>`;
     document.body.appendChild(mapEl); busyOn('map');
@@ -485,7 +487,7 @@ function start(g) {
       let x = P.x, yy = P.y, edge = 0; if (P.z > 1) { x = -x; yy = -Math.abs(yy) - 1; }
       if (P.z > 1 || Math.abs(x) > 0.9 || yy < -0.85 || yy > 0.9) { const k = Math.max(Math.abs(x) / 0.84, Math.abs(yy) / 0.66, 1); x /= k; yy /= k; edge = x < 0 ? -1 : 1; }
       mChip.style.left = ((x * 0.5 + 0.5) * innerWidth) + 'px'; mChip.style.top = ((-yy * 0.5 + 0.5) * innerHeight) + 'px';
-      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; mChip.classList.toggle('mini9', mini); if (mini) { mChip.style.left = (edge < 0 ? 44 : innerWidth - 44) + 'px'; mChip.style.top = '208px'; } else if (ph) mChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
+      { const ph = OLAM && innerHeight < 460, mini = ph && edge !== 0; mChip.classList.toggle('mini9', mini); if (mini) { mChip.style.left = (edge < 0 ? 138 : innerWidth - 138) + 'px'; mChip.style.top = '208px'; } else if (ph) mChip.style.top = Math.max(152, Math.min(innerHeight - 70, (-yy * 0.5 + 0.5) * innerHeight)) + 'px'; }   // ── bodkim ── (a phone: the chips lay on the bars and on the instruction; off the frame only the icon waits at the edge)
       const t = (() => { try { return globalThis.__N154.stat(); } catch (e) { return { free: 0 }; } })(), ce = (() => { try { return W3.open().erez ? W3.status() : null; } catch (e) { return null; } })();
       mChip.innerHTML = `${edge < 0 ? '<b>◀</b>' : ''}<i>🧺</i><span>הסוחר<small>🪨 ${t.free | 0}${ce ? ` · 🌲 ${ce.free | 0}${ce.way ? ` (+${ce.way} בדרך)` : ''}` : ''} · ${W3.open().scroll ? 'להזמין' : 'המחסן'}</small></span>${edge > 0 ? '<b>▶</b>' : ''}`;
       mChip.style.display = '';
@@ -494,8 +496,9 @@ function start(g) {
   (function mLoop() { try { merchSync(); } catch (e) { /* */ } requestAnimationFrame(mLoop); })();
   // ── /nihul-olam ──
 
-  setTimeout(() => {
+  setTimeout(function links(n) {
     const h = (typeof location !== 'undefined' && location.hash) || '';
+    if (/#(orders|lib|letter|map|store)155/.test(h) && phase() !== 'walk' && (n | 0) < 80) { setTimeout(links, 500, (n | 0) + 1); return; }   // (the opening film closed the window again)
     if (/#orders155/.test(h)) side('orders');
     if (/#lib155/.test(h)) side('lib');
     if (/#letter155/.test(h)) side('letter', 'tzidon:raft');

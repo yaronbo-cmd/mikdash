@@ -9,11 +9,14 @@ import { OR } from '../../olam/tnu-or.js';
 import { kiyor12, finished, OLD as POT } from '../../olam/kiyor12.js';   // ── maavar ── (the good laver, as in the court)
 import { flameMesh, mound, lumps, coalLook } from '../../olam/tnu-props.js'; import { logMesh10 } from '../../olam/tnu-even.js'; import { GOVA1 } from '../../dmuyot/gova.js';   // ── bamai-2 ──
 
+import { breadParts } from '../../../sanctuary.js';
 const BAKED = new Map();
+/** the model, also when the viewer opened before the models' files came in (a link opens it at once: the vessel stayed empty for good) */
+const whenIn = (id, n = 0) => loadKli(id).catch((e) => { if (n > 60) throw e; return new Promise((r) => setTimeout(r, 250)).then(() => whenIn(id, n + 1)); });
 /** a model baked into the vessel's own units (its foot on 0, its middle on the axis): [{ geo, mat, mid: Float32Array of triangle middles }] */
 function baked(id, h) {
   const k = id + h; if (BAKED.has(k)) return BAKED.get(k);
-  const p = loadKli(id).then((src) => {
+  const p = whenIn(id).then((src) => {
     const m = src.clone(true); m.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(m), s = h / (b.max.y - b.min.y), c = b.getCenter(new THREE.Vector3()), out = [];
     const W = new THREE.Matrix4().makeScale(s, s, s).multiply(new THREE.Matrix4().makeTranslation(-c.x, -b.min.y, -c.z));
     m.traverse((n) => { if (!n.isMesh) return; const g = n.geometry.clone(); for (const a of ['position', 'normal']) { const A = g.attributes[a]; if (!A) continue; const f = new Float32Array(A.count * 3); for (let i = 0; i < A.count; i++) { f[i * 3] = A.getX(i); f[i * 3 + 1] = A.getY(i); f[i * 3 + 2] = A.getZ(i); } g.setAttribute(a, new THREE.BufferAttribute(f, 3)); }
@@ -124,20 +127,23 @@ function outerAltar(v) {
 }
 const swap = (v, makes, extra = {}) => ({ ...v, ...extra, parts: v.parts.map((p) => (makes[p.id] ? { ...p, ...makes[p.id] } : p)) });
 const TS = 2.48;   // (the table's own top is 0.39 of its height and 2 amot long at this scale: 12 tefachim, kl-4-06)
+/** the showbread on the table: two stacks of six loaves and the two bowls of frankincense (Leviticus 24:5–7; Menachot 11:5), the House's own */
+function showbread() { const g = new THREE.Group(), B = breadParts(); for (const i of [0, 1]) g.add(B.stack(i), B.cup(i)); g.position.y = TS * 0.39 - 1.5; return g; }
+const LECHEM = { id: 'lechem', he: 'לחם הפנים ושני הבזיכים', at: [0.4, 2.2, 0.5], ex: [0, 1.6, 0], note: 'שתי מערכות, שש חלות בכל אחת, ושני בזיכים של לבונה. כל שבת מחליפים (ויקרא כד, ה–ח; משנה מנחות יא, ה–ז).', make: showbread };
 const wrap = (o, s) => { const g = new THREE.Group(); g.scale.set(...s); g.add(o); return g; };
 function build(v) {
   if (v.id === 'menorah') return swap(v, {
-    kane: { make: () => cut('67-menora-v3', MH, PICK.kane) }, gviim: { make: () => cut('67-menora-v3', MH, PICK.gviim) },
-    kanim: { illus: 'קנים מעוגלים, כמו בתבליט שנמצא ברומא. יש שיטות שהקנים ישרים באלכסון; המקור כאן קובע רק שיש שישה קנים ושבעה נרות.', make: () => cut('67-menora-v3', MH, PICK.kanim) },
-    nerot: { make: (T, M) => cut('67-menora-v3', MH, PICK.nerot, (g) => lamps(g, M)) },
+    kane: { make: () => cut('67-menora', MH, PICK.kane) }, gviim: { make: () => cut('67-menora', MH, PICK.gviim) },
+    kanim: { illus: 'קנים מעוגלים, כמו בתבליט שנמצא ברומא. יש שיטות שהקנים ישרים באלכסון; המקור כאן קובע רק שיש שישה קנים ושבעה נרות.', make: () => cut('67-menora', MH, PICK.kanim) },
+    nerot: { make: (T, M) => cut('67-menora', MH, PICK.nerot, (g) => lamps(g, M)) },
     maaravi: { make: (T, M) => { const g = new THREE.Group(); flame(g, M, 0, MH + 0.07, 0.05, 1.35); return g; } }, even: { make: (T, M) => stepStone(M) },
   }, { shitot: v.shitot.map((s) => (s.id === 'rashi' ? { ...s, parts: { kanim: (T, M) => straight(M) } } : { ...s, parts: null })) });
   if (v.id === 'altar' && GOVA1) return outerAltar(v);   // ── bamai-2 ──
   if (v.id === 'kiyor') return swap(v, !POT ? { agan: { at: [0.9, 1.9, 0.9], make: (T, M) => laver('agan', M) }, dadim: { at: [1.36, 1.55, 0.3], make: (T, M) => laver('dadim', M) }, basis: { make: (T, M) => laver('basis', M) }, mochani: { at: [2.3, 1.3, 0.95], make: (T, M) => { const g = winch(M); g.position.x = 2.3; return g; } } } : { agan: { make: (T, M) => basin(M) }, dadim: { at: [1.41, 1.6, 0], make: (T, M) => spouts(M) }, basis: { make: (T, M) => foot(M) }, mochani: { at: [2.1, 1.3, 0.95], make: (T, M) => winch(M) } }, { fit: 5 });
-  if (v.id === 'zahav') return swap(v, { guf: { make: () => cut('69-mizbach-zahav-v3', 2, (x, y) => y < 1.77) }, keranot: { make: () => cut('69-mizbach-zahav-v3', 2, (x, y) => y >= 1.77) }, makom: { make: (T, M) => { const g = new THREE.Group(); for (let i = 0; i < 30; i++) { const o = put(g, new THREE.IcosahedronGeometry(0.028 + 0.012 * ((i * 7) % 3), 0), i % 3 ? M.fire : M.red, Math.cos(i * 2.4) * 0.05 * Math.sqrt(i), 1.84, Math.sin(i * 2.4) * 0.05 * Math.sqrt(i)); o.scale.y = 0.7; } return g; } } });
+  if (v.id === 'zahav') return swap(v, { guf: { make: () => cut('69-mizbach-zahav', 2, (x, y) => y < 1.77) }, keranot: { make: () => cut('69-mizbach-zahav', 2, (x, y) => y >= 1.77) }, makom: { make: (T, M) => { const g = new THREE.Group(); for (let i = 0; i < 30; i++) { const o = put(g, new THREE.IcosahedronGeometry(0.028 + 0.012 * ((i * 7) % 3), 0), i % 3 ? M.fire : M.red, Math.cos(i * 2.4) * 0.05 * Math.sqrt(i), 1.84, Math.sin(i * 2.4) * 0.05 * Math.sqrt(i)); o.scale.y = 0.7; } return g; } } });
   if (v.id === 'table') {
-    const top = () => cut('68-shulchan-v3', TS, (x, y) => y >= 0.85), legs = () => cut('68-shulchan-v3', TS, (x, y) => y < 0.85), s = [10 / 12, 1, 10 / 12];
-    return swap(v, { tavla: { make: top }, raglaim: { make: legs } }, { shitot: v.shitot.map((q) => (q.id === 'ry' ? { ...q, parts: { tavla: () => wrap(top(), s), raglaim: () => wrap(legs(), s) } } : q)), look: [0, 1.1, 0], fit: 4 });
+    const top = () => cut('68-shulchan', TS, (x, y) => y >= 0.85), legs = () => cut('68-shulchan', TS, (x, y) => y < 0.85), s = [10 / 12, 1, 10 / 12];
+    return swap({ ...v, parts: [...v.parts, LECHEM] }, { tavla: { make: top }, raglaim: { make: legs } }, { shitot: v.shitot.map((q) => (q.id === 'ry' ? { ...q, parts: { tavla: () => wrap(top(), s), raglaim: () => wrap(legs(), s), lechem: () => wrap(showbread(), s) } } : q)), look: [0, 1.5, 0], fit: 4.8 });
   }
   return v;
 }

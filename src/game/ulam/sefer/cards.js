@@ -393,14 +393,16 @@ const GRADE_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
 const RANK_HE = { bronze: 'ארד', silver: 'כסף', gold: 'זהב', diamond: 'יהלום', master: 'מופת' };
 const STAGE_HE = { s00: 'התכנון', har: 'שיטוח ההר', wall: 'חומת העזרה', gates: 'שערי העזרה', nashim: 'עזרת הנשים', sorag: 'הסורג והחיל', nikanor: 'שער ניקנור וט״ו המעלות', lishka: 'הלשכות', yesod: 'יסוד המזבח', sovev: 'הסובב', guf: 'גוף המזבח והכבש', karnot: 'הקרנות', kiyor: 'הכיור', ulam: 'האולם', heichal: 'ההיכל', kodesh: 'קודש הקדשים' };
 const OTZAR_HE = { quarry: 'המחצבה', forest: 'יער הלבנון', gold: 'מכרה הזהב' };
+/** ב + a name: "בחפירה", not "בהחפירה" */
+const inHe = (n) => 'ב' + (/^ה(מחצבה|חפירה)/.test(n) ? n.slice(1) : n);
 /** the line written on the silhouette (§4.3): "טוב בשלב 10 של נדבכי גזית", "סיום 'יסוד המזבח' בבנייה" */
 export function achText(id) {
   const a = parseAch(id); if (!a) return '';
   if (a.kind === 'stage') return `סיום "${STAGE_HE[a.stage] || a.stage}" בבנייה`;
   const g = GAME_HE[a.game] || a.game;
-  if (a.kind === 'rank') return `דרגת ${RANK_HE[a.rank]} ב${g}`;
+  if (a.kind === 'rank') return `דרגת ${RANK_HE[a.rank]} ${inHe(g)}`;
   let lv = `שלב ${a.level}`;
-  const o = /^otzar:(\w+):(\d+)$/.exec(a.level); if (o) lv = `שלב ${o[2]} ב${OTZAR_HE[o[1]] || o[1]}`;
+  const o = /^otzar:(\w+):(\d+)$/.exec(a.level); if (o) lv = `שלב ${o[2]} ${inHe(OTZAR_HE[o[1]] || o[1])}`;
   const c = /^s(\d+)$/.exec(a.level); if (a.game === 'chafira' && c) lv = `אתר ${c[1]}`;
   return `${GRADE_HE[a.grade]} ב${lv} של ${g}`;
 }

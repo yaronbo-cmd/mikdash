@@ -99,7 +99,7 @@ test('ו yk: scoreless, nothing fails, always finishes with "הייתי שם"', 
     M.rise(); assert.equal(M.phase, 'darkiyot');
     assert.equal(M.wave(), 'air'); const other = (M.prev + 1) % M.hills.length; assert.equal(M.look(other), 'hill'); assert.equal(M.look(M.prev), 'seen'); M.wave();
     M.stand('ulam'); M.approach(0.9); for (let i = 0; i < 200 && M.phase === 'lashon'; i++) M.time(0.1);
-    assert.equal(M.phase, 'lashon'); M.approach(0.1); assert.equal(M.phase, 'tahalucha');
+    assert.equal(M.phase, 'lashon'); M.approach(0.1); assert.ok(M.white < 0.1); for (let i = 0; i < 90 && M.phase === 'lashon'; i++) M.time(0.1); assert.equal(M.white, 1); assert.equal(M.phase, 'tahalucha');
     assert.equal(M.walkOn(1, 1), null); M.choosePlace('kg'); while (!M.done) M.walkOn(1, 0.5);
     assert.equal(M.pts, 0); assert.equal(M.result().stars, 3); assert.ok(M.result().out.feat); assert.ok(M.result().out.hayiti);
     assert.ok(!M.events.some((e) => e.k === 'score'));

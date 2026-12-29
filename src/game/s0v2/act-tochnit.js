@@ -8,6 +8,7 @@
  *  · the ending: the child's own figure pulls the last rope and cheers; the camera rises over the whole gold plan; then down to the
  *    south-west corner, where real stakes go in and the masons hammer: here stage 1 begins.
  * Coordinates: kit.js PARTS (the world's own addresses). ── /s0v2 ── */
+import { MATARA } from '../olam/matara.js';   // ── matara ──
 import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
@@ -41,7 +42,7 @@ export const TOCHNIT_ACT = {
     const drawn = Object.keys(PARTS).filter((k) => !asked.includes(k)).flatMap(segsOf);
     const findWant = (p, q) => want.find((w) => !w.done && ((w.a === p && w.b === q) || (w.a === q && w.b === p)));
     // the board on the canvas (north up, east right)
-    const board = (A) => { const hh = Math.min(A.H * 0.8, (A.W * 0.52) * 800 / 573), ww = hh * 573 / 800, x0 = 28, y0 = (A.H - hh) / 2 + 10; return { x0, y0, ww, hh }; };
+    const board = (A) => { const hh = MATARA ? Math.min(A.H - 112, (A.W * 0.52) * 800 / 573) : Math.min(A.H * 0.8, (A.W * 0.52) * 800 / 573), ww = hh * 573 / 800, x0 = MATARA ? 150 : 28, y0 = MATARA ? 68 : (A.H - hh) / 2 + 10;   /* ── matara ── (under the top row, beside the score) */ return { x0, y0, ww, hh }; };
     const toScr = (A, p) => { const B = board(A), m = 0.07; return { x: B.x0 + B.ww * (m + (1 - 2 * m) * (p.x - MOUNT.x0) / (MOUNT.x1 - MOUNT.x0)), y: B.y0 + B.hh * (m + (1 - 2 * m) * (p.z - MOUNT.z0) / (MOUNT.z1 - MOUNT.z0)) }; };
     const pegNear = (A, f) => { let best = null, bd = SNAP; for (const p of pegs) { const q = toScr(A, p), d = Math.hypot(q.x - f.x, q.y - f.y); if (d < bd) { bd = d; best = p; } } return best; };
     let D = null, mGold = null, mPale = null;
@@ -61,7 +62,7 @@ export const TOCHNIT_ACT = {
       ready(A) {
         S.phase = 'draw'; S.t = 0;
         A.hint = lv === 1 ? 'גררו את החבל מיתד ליתד לאורך הקווים המקווקווים' : lv === 2 ? 'השלימו את העזרות, שער ניקנור וההיכל' : 'בלי קווים מנחים: קראו את התמונה הקטנה';
-        A.hintY = 22;
+        A.hintY = MATARA ? null : 22;
         say('start', 'זה הבית שנבנה. השלם את השרטוט, וכל קו יופיע על ההר', 3800);
         A.bot = { want: () => want.filter((w) => !w.done).map((w) => [toScr(A, w.a), toScr(A, w.b)]) };
       },
@@ -108,7 +109,7 @@ export const TOCHNIT_ACT = {
         for (const s of drawn) ln(s.a, s.b, '#5A4028', 3);
         // the old house in the middle (it stands: drawn as a small block)
         const H = BOOK.s00.oldhouse, h0 = toScr(A, { x: H.x0, z: H.z0 }), h1 = toScr(A, { x: H.x1, z: H.z1 });
-        A.rr(h0.x, h0.y, h1.x - h0.x, h1.y - h0.y, 2, 'rgba(120,100,80,.55)'); A.text('הבית הישן', (h0.x + h1.x) / 2, h1.y + 10, { px: 10, c: '#5A4028', stroke: false });
+        A.rr(h0.x, h0.y, h1.x - h0.x, h1.y - h0.y, 2, 'rgba(120,100,80,.55)'); if (!MATARA) A.text('הבית הישן', (h0.x + h1.x) / 2, h1.y + 10, { px: 10, c: '#5A4028', stroke: false });
         for (const w of want) {
           if (w.done) ln(w.a, w.b, '#C89A1A', 5);
           else if (lv === 1) ln(w.a, w.b, 'rgba(90,64,40,.55)', 2, [7, 7]);

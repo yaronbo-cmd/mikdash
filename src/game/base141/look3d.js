@@ -11,7 +11,7 @@ import { createDmut } from '../dmuyot/index.js';   // ── m168p ── (the s
 import { giborA } from '../dmuyot/gibor.js';
 import * as C from './catalog.js';
 import { dressDmut } from '../olam/tnu-levush.js';   // ── tzevet-10 ── (what he bought is seen on him)
-const lvOpts = (look, where) => { const v = VARC(look, 'base-band'), it = look.tool && C.byId(look.tool); return { robe: robeOf(look), band: v ? v.c : null, tool: it ? where : null, toolMesh: it ? toolMesh(it.shape, (look.fin && look.fin[look.tool]) || 'ragil') : null }; };
+const lvOpts = (look, where) => { const v = VARC(look, 'base-band'), it = look.tool && C.byId(look.tool); return { robe: robeOf(look), hem: (VARC(look, 'base-tunic') || {}).hem || null, band: v ? v.c : null, tool: it ? where : null, toolMesh: it ? toolMesh(it.shape, (look.fin && look.fin[look.tool]) || 'ragil') : null }; };
 
 /* ───────── the texture: the skin tone and the hair, per mesh (the atlas is shared; each look gets its own copy) ───────── */
 const hex = (h) => { const c = new THREE.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; };
@@ -183,9 +183,11 @@ export function createStage(canvas, o = {}) {
 let gUndress = null, gModel = null, gKey = '';
 export function dressWorld(look) {
   const F = globalThis.__GIBOR; if (!F || !F.loaded || !F.model || !look) return false;
-  const key = F.id + JSON.stringify([look.outfit, look.tool, look.fin, look.vars]); if (gModel === F.model && gKey === key) return true;
+  const key = F.id + JSON.stringify([look.look && look.look.id, look.outfit, look.tool, look.fin, look.vars]); if (gModel === F.model && gKey === key) return true;
   if (gUndress) gUndress(); gModel = F.model; gKey = key; gUndress = /^(yeled|yalda)/.test(F.id) ? dressDmut(F, look, lvOpts(look, 'belt')) : null; return true;
 }
+/** the same child standing in an act */
+export function dressFig(F, look) { return F && F.model && look && /^(yeled|yalda)/.test(F.id || '') ? dressDmut(F, look, lvOpts(look, 'belt')) : null; }
 /** the world's kohen (hero35) in the chosen look: his face and hair, the work outfit; the priestly cap and sash off while building (§7) */
 let heroUndress = null;
 export function applyToHero(api, look) {

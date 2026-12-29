@@ -203,4 +203,20 @@
   </div>
 </div>
 
+<script>
+/* A device that cannot draw the world gets a clear word, never a loading screen that stays for ever. Old syntax on purpose: it must run
+ * in an old browser, where the game's own script may not even parse. */
+(function () {
+  var box = document.getElementById('load'), lt = document.getElementById('lt'), bar = box && box.querySelector('.bar'), told = false;
+  function tell(t) { if (told || !box || !lt) return; told = true; if (bar) bar.style.display = 'none'; lt.setAttribute('role', 'alert'); lt.style.cssText = 'font-size:17px;line-height:1.5;font-weight:700;color:#3A2208;max-width:420px;margin:16px auto 0'; lt.textContent = t; }
+  var ok = false;
+  try { var g = document.createElement('canvas').getContext('webgl2'); ok = !!g; if (g) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { ok = false; }
+  if (!ok) { tell('המכשיר או הדפדפן הזה לא יכול להציג את עולם המשחק. נסו לעדכן את הדפדפן, או לפתוח את המשחק במכשיר חדש יותר.'); return; }
+  var first = 0;
+  window.addEventListener('error', function (e) {
+    if (first || !e || !e.message) return; first = 1;
+    setTimeout(function () { var st = box && box.isConnected !== false && getComputedStyle(box); if (st && st.display !== 'none' && st.visibility !== 'hidden' && +st.opacity > 0.5) tell('המשחק לא הצליח להיפתח. רעננו את הדף, ואם זה חוזר, נסו דפדפן מעודכן.'); }, 20000);
+  });
+})();
+</script>
 <script>/*__APP__*/</script>

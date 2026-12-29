@@ -116,7 +116,7 @@ export async function openHall(opts = {}) {
   B.hold(true);
   direct = opts.direct || null;
   if (opts.game && HAYEI_ORDER.includes(opts.game)) setHallTab('hayei');   // ── u164 ── (a link to a "חיי המקדש" game: back lands on its tab)
-  const u = ulam();
+  const u = ulam(); if (M.giftPick(u)) B.persist();
   B.flushOwed(u);
   hallTop = push(hallScreen(H));
   // the building's crowns: what was built since the last visit (an old save: all at once, one ceremony)
@@ -295,7 +295,7 @@ export function mountUlam(o = {}) {
 .u142w .u-worldbtn{position:relative;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);border:3px solid #FFF6DE;box-shadow:0 5px 0 #8A5208,0 8px 16px rgba(0,0,0,.45);transition:transform .12s cubic-bezier(.3,1.6,.5,1);font-family:"Heebo",sans-serif}
 .u142w .u-worldbtn span{font-size:11px;font-weight:900;color:#3A2304;margin-top:-4px}
-.u142w .u-worldbtn.u-press{transform:scale(.94)}.u142w .u-worldbtn.u-pop{animation:u-pop .26s}
+.u142w .u-worldbtn.u-press{scale:.94}.u142w .u-worldbtn.u-pop{animation:u-pop .26s}
 .u142w .u-wdot{position:absolute;top:-3px;left:-3px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A7A,#E0241A 60%,#9A0F08);border:2px solid #fff;animation:u-beat 1.6s ease-in-out infinite}
 .u142w[hidden]{display:none}`;
   document.head.appendChild(st);

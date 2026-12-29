@@ -22,6 +22,8 @@ const LS = (() => { try { return globalThis.localStorage || null; } catch (e) { 
 const SS = (() => { try { return globalThis.sessionStorage || null; } catch (e) { return null; } })();
 const memStore = { m: {}, getItem(k) { return this.m[k] || null; }, setItem(k, v) { this.m[k] = v; } };
 
+/** a small stone arch, for the buttons (a modern steel bridge stood there) */
+const ARCH = '<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px" aria-hidden="true"><path d="M2 22V12a10 10 0 0 1 20 0v10h-5V12a5 5 0 0 0-10 0v10z" fill="#D8C49A" stroke="#5A4526" stroke-width="1.5"/><path d="M12 2v5M4.5 5.5l4 3.5M19.500 5.500l-4 3.500M2 14h5M17 14h5" stroke="#5A4526" stroke-width="1.200"/></svg>';
 export function mountMachane(host) {
   const T = host.THREE, camera = host.camera, controls = host.controls;
   const gameOf = () => { try { return host.game ? host.game() : null; } catch (e) { return null; } };
@@ -172,7 +174,7 @@ export function mountMachane(host) {
     if (c.over) { const t = V(CAMP.centre.x, world().plotY(1), CAMP.centre.z + 10); return { t, p: t.clone().add(V(Math.cos(c.yaw) * 70, 120, Math.sin(c.yaw) * 70)) }; }
     let t;
     if (st.mode === 'dagam') { const o = tableOrg(); t = V(o.x0 + 10 * o.s, o.y + 0.4, o.z0 + 10 * o.s); }
-    else if (st.mode === 'keshet') { const o = archOrg(); t = V(o.x0 + 3.5, o.y + 2, o.z0 + 0.5); }
+    else if (st.mode === 'keshet') { const o = archOrg(); const w = (archB.w || 5) / 2, side = c.dist * 0.27; t = V(o.x0 + w + Math.sin(c.yaw) * side, o.y + 1.2, o.z0 + 0.5 - Math.cos(c.yaw) * side); }   /* (the arch stands in the free left half: the buttons lay on its right side) */
     else t = V(st.kohen.x, st.kohen.y + 1.8, st.kohen.z);
     const d = c.dist, cp = Math.cos(c.pitch);
     return { t, p: t.clone().add(V(Math.cos(c.yaw) * cp * d, Math.sin(c.pitch) * d, Math.sin(c.yaw) * cp * d)) };
@@ -219,19 +221,19 @@ export function mountMachane(host) {
     const now = performance.now(), dt = Math.min(0.12, (now - (last || now)) / 1000); last = now;   // (a slow phone's frame still moves the cart and the kohen at their real pace)
     if (!W) { if (isOpen() || TEST) tryWorld(); return; }
     W.update(dt);
-    if (plotRev !== plot.rev) redraw();
+    if (plotRev !== plot.rev || modelRev !== model.rev) redraw();   /* (the table's stones too: they were counted and never drawn) */
     if (!st.on) return;
     tick++;
     if (K) { K.update(dt); }
     walk(dt);
-    if (tick % 2 === 0) placeLabels();
+    if (tick % 2 === 0) { placeLabels(); placeHand(); }
     if (st.hl && st.mode === 'dagam') { const blink = 0.75 + 0.25 * Math.sin(performance.now() / 160); for (const g of W.root.children) if (g.userData && g.userData.m && g.visible) g.userData.m.material.opacity = 0.35 + 0.35 * blink; }
-    else if (st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet') { if (!drag && !st.cam.fly) aimGhost(innerWidth / 2, innerHeight * (st.mode === 'build' ? 0.36 : 0.5), true); }   // (in build mode a little over his head: the ground in front of him, not under him)
+    else if (st.mode === 'build' || st.mode === 'dagam' || st.mode === 'keshet') { if (!drag && !st.cam.fly) aimGhost(innerWidth * (st.mode === 'keshet' ? 0.27 : 0.5), innerHeight * (st.mode === 'build' ? 0.36 : 0.5), true); }   // (in build mode a little over his head: the ground in front of him, not under him)
   }
   function tryWorld() { const g = gameOf(); if (!g) return; try { world(); redraw(); } catch (e) { console.warn('[machane] world', e && e.message); } }
-  let plotRev = -1;
+  let plotRev = -1, modelRev = -1;
   function redraw() {
-    plotRev = plot.rev; const O = org();
+    plotRev = plot.rev; modelRev = model.rev; const O = org();
     W.drawBoard('plot', plot, O);
     if (st.mode === 'dagam' || st.on) { const t = tableOrg(); const D = W.drawBoard('model', model, t); D.grp.scale.setScalar(t.s); }
     if (st.mode === 'keshet' || standing) W.drawBoard('arch', archB, archOrg()); else W.hideBoard('arch');
@@ -424,7 +426,7 @@ export function mountMachane(host) {
     if (r.ok && st.lifted && st.sel.kind !== 'block') { B.groupMove(); st.lifted = false; }   // (a move is one step: ↶ puts it back)
     if (r.ok) {
       sfx(st.sel.kind === 'block' ? PLACE_SFX[st.sel.mat] || 'thud' : 'pop', { level: 1 }); buzz(10); dust(x, y);
-      if (B === plot) { st.tutBlocks++; if ((S.tut | 0) < 3) { S.tut = (S.tut | 0) + 1; if (S.tut >= 3 && hud.hand) { hud.hand.remove(); hud.hand = null; } } planTick([[g.x, g.y, g.z]]); persist(); }
+      if (B === plot) { st.tutBlocks++; if ((S.tut | 0) < 3) { S.tut = (S.tut | 0) + 1; if (S.tut >= 3) { if (hud.hand) { hud.hand.remove(); hud.hand = null; } toast('לחיצה ארוכה על אבן מורידה אותה', '✋'); } } planTick([[g.x, g.y, g.z]]); persist(); }
       else saveModel();
       refreshHud();
     } else { sfx('m3bad'); toast(WHY[r.why] || 'אי אפשר כאן', r.why === 'mat' ? '🛒' : '⛔'); }
@@ -464,7 +466,7 @@ export function mountMachane(host) {
     const A1 = vert ? (n[0] !== 0 ? 'z' : 'x') : 'x', A2 = vert ? 'y' : 'z';
     const a1 = along(A1), a2 = along(A2);
     // a thin drag stays a row: the side the finger hardly moved along is 1
-    let n1 = a1.n, n2 = a2.n; if (a1.q < 0.6) n1 = 1; if (a2.q < 0.6) n2 = 1;
+    let n1 = a1.n, n2 = a2.n; if (a1.q < 0.6 || a1.q < a2.q * 0.45) n1 = 1; if (a2.q < 0.6 || a2.q < a1.q * 0.45) n2 = 1;
     const cells = B.rectCells(g.x, g.y, g.z, A1, a1.sg, n1, A2, a2.sg, n2, g.shape || st.sel.shape, st.sel.mat);
     D.cells = cells; D.shape = g.shape || st.sel.shape;
     W.showGhosts(cells.map((c) => ({ x: O.x0 + (c.x + 0.5) * s, y: O.y + (c.y + 0.5) * s, z: O.z0 + (c.z + 0.5) * s, ok: c.ok, shape: D.shape, rot: st.sel.rot })));
@@ -483,7 +485,7 @@ export function mountMachane(host) {
       // the notes climb with the stones (Minecraft's juice, build 149 review): one tick a stone, up the scale, then the thud
       for (let i = 0; i < Math.min(n, 9); i++) setTimeout(() => sfx('xpTick', { n: i + 1 }), i * 45);
       setTimeout(() => sfx(PLACE_SFX[st.sel.mat] || 'thud', { level: 1 }), Math.min(n, 9) * 45);
-      buzz([10, 20, 10]); if (B === plot) { if ((S.tut | 0) < 3) S.tut = 3; planTick(ok.slice(0, n).map((c) => [c.x, c.y, c.z])); persist(); } else saveModel(); refreshHud();
+      buzz([10, 20, 10]); if (B === plot) { if ((S.tut | 0) < 3) S.tut = 3; if (hud.hand) { hud.hand.remove(); hud.hand = null; toast('לחיצה ארוכה על אבן מורידה אותה', '✋'); } planTick(ok.slice(0, n).map((c) => [c.x, c.y, c.z])); persist(); } else saveModel(); refreshHud();
     }
     else { sfx('m3bad'); toast('אין כאן מקום לשורה', '⛔'); }
   }
@@ -609,13 +611,31 @@ export function mountMachane(host) {
   }
 
   /* ───────── the modes ───────── */
+  /** the first stones: he stands at the edge of his own square, so that the ground in front of him is ground he may build on */
+  function firstStand() {
+    if (plot.count() > 0) return;
+    const x = P1.x0 + plot.lo() + plot.area + 1.5, z = P1.z0 + plot.lo() + plot.area / 2;
+    if (walkable(x, z)) { st.kohen.x = x; st.kohen.z = z; st.kohen.h = 0; st.kohen.yaw = -Math.PI / 2; st.kohen.y = groundY(x, z); }
+  }
+  /** the teaching hand lies on a real free square of his plot, in the open part of the screen */
+  const hv = new T.Vector3();
+  function placeHand() {
+    if (!hud.hand || st.cam.fly) return;
+    const O = org(), a = plot.lo(), wx = innerWidth * 0.4, wy = innerHeight * 0.5; let best = null, bd = 1e9;
+    for (let x = a; x < a + plot.area; x++) for (let z = a; z < a + plot.area; z++) {
+      if (plot.why(x, 0, z, 'full', 'even')) continue;
+      hv.set(O.x0 + x + 0.5, O.y, O.z0 + z + 0.5).project(viewCam); if (hv.z > 1) continue;
+      const X = (hv.x + 1) / 2 * innerWidth, Y = (1 - hv.y) / 2 * innerHeight, d = Math.hypot(X - wx, Y - wy); if (d < bd) { bd = d; best = [X, Y]; }
+    }
+    if (best) { hud.hand.style.left = `${best[0].toFixed(0)}px`; hud.hand.style.top = `${best[1].toFixed(0)}px`; hud.hand.style.visibility = ''; }
+  }
   function setMode(m) {
     if (m === st.mode) { refreshHud(); return; }
     const prev = st.mode; st.mode = m; closeSheets();
     if (st.hl) clearHl(); st.pick = false;
     if (prev === 'keshet') showStand();
     if (m === 'walk') { W.showGhosts([]); W.setScaffold(false); st.kohen.h = 0; st.kohen.scaf = false; st.kohen.y = groundY(st.kohen.x, st.kohen.z); st.cam.dist = 17; }
-    if (m === 'build') { st.cam.dist = Math.max(14, Math.min(st.cam.dist, 20)); st.cam.over = false; if ((S.tut | 0) < 3 && !hud.hand) { hud.hand = el('div', 'm-hand', '👆'); hud.hand.style.left = '50%'; hud.hand.style.top = '55%'; root.appendChild(hud.hand); toast('נגיעה = בלוק', '👆'); } }
+    if (m === 'build') { st.cam.dist = Math.max(14, Math.min(st.cam.dist, 20)); st.cam.over = false; if ((S.tut | 0) < 3 && !hud.hand) { firstStand(); hud.hand = el('div', 'm-hand', '👆'); hud.hand.style.visibility = 'hidden'; root.appendChild(hud.hand); toast('נגיעה = בלוק', '👆'); } }
     if (m === 'dagam') { st.cam.dist = 3.6; st.cam.pitch = 0.75; st.cam.over = false; }
     if (m === 'keshet') { st.cam.dist = 16; st.cam.pitch = 0.32; st.cam.over = false; st.cam.yaw = -Math.PI / 2; }
     if (m !== 'build' && hud.hand) { hud.hand.remove(); hud.hand = null; }
@@ -633,17 +653,17 @@ export function mountMachane(host) {
     // a side panel (build 149 review): the model stays in view; each rule a row; a touch on a rule lights ITS stones on the model
     const sh = el('div', 'm-sheet m-side'); const head = el('h2', '', `🏛 ${esc(D.he)}<span class="m-sp"></span>`); head.appendChild(btn('', '✕', 'סגור', () => { sh.remove(); clearHl(); })); sh.appendChild(head);
     const body = el('div', 'm-body m-rulesb');
-    const C = { green: '#3FAE4A', red: '#E03A2A', grey: '#9A9A9A' }, W2 = { green: 'תואם', red: 'סותר', grey: 'לא מוכרע במקור' };
+    const C = { green: '#3FAE4A', red: '#E03A2A', grey: '#9A9A9A' }, W2 = { green: 'תואם', red: 'סותר', grey: 'לא מוכרע במקור' }, EMPTY = !model.count();
     body.appendChild(el('div', 'm-starsb', `${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}`));
     const rows = [], prev = st.lastCheck && st.lastCheck.slot === modelSlot ? st.lastCheck.v : {};
     let fixed = 0;
     for (const x of r.rules) {
       const was = prev[x.id], nowFixed = was === 'red' && x.v === 'green'; if (nowFixed) fixed++;
-      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${C[x.v]}"></i><span><b>${W2[x.v]}${nowFixed ? ' <u class="m-fixed">✓ תוקן!</u>' : ''}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
+      const row = el('button', 'm-rule m-' + x.v, `<i style="background:${EMPTY ? C.grey : C[x.v]}"></i><span><b>${EMPTY && x.v === 'red' ? 'עוד לא נבנה' : W2[x.v]}${nowFixed ? ' <u class="m-fixed">✓ תוקן!</u>' : ''}</b> · ${esc(x.he)}${x.hint && x.v !== 'green' ? `<em>${esc(x.hint)}</em>` : ''}${x.src ? `<small>${esc(x.src)}</small>` : ''}</span>`);
       row.addEventListener('pointerdown', (e) => e.stopPropagation());
       row.addEventListener('click', (e) => { e.stopPropagation(); rows.forEach((q) => q.classList.remove('m-sel')); row.classList.add('m-sel'); showHl(x); sfx('tap'); });
       // a red rule: straight back to the model with its stones still blinking (review round 2)
-      if (x.v === 'red') { const back = btn('m-back', '✏ לתקן', 'חזרה לבנייה', () => { sh.remove(); showHl(x); st.hl.keep = performance.now() + 4000; }); row.appendChild(back); }
+      if (x.v === 'red' && !EMPTY) { const back = btn('m-back', '✏ לתקן', 'חזרה לבנייה', () => { sh.remove(); showHl(x); st.hl.keep = performance.now() + 4000; }); row.appendChild(back); }
       body.appendChild(row); rows.push(row);
     }
     st.lastCheck = { slot: modelSlot, v: Object.fromEntries(r.rules.map((x) => [x.id, x.v])) };
@@ -652,7 +672,7 @@ export function mountMachane(host) {
     if (r.stars === 3) body.appendChild(btn('y m-wide2', '📐 לבנות במגרש שלי', 'שרטוט הדגם במגרש', () => { sh.remove(); clearHl(); modelToPlot(); }));
     body.appendChild(el('small', '', 'נגיעה בכלל מאירה את האבנים שלו על הדגם. הכוכבים לפי הירוקים מתוך הירוקים והאדומים; האפורים לא נספרים.'));
     sh.appendChild(body); root.appendChild(sh);
-    const firstRed = r.rules.findIndex((x) => x.v === 'red');
+    const firstRed = EMPTY ? -1 : r.rules.findIndex((x) => x.v === 'red');
     if (firstRed >= 0) { rows[firstRed].classList.add('m-sel'); showHl(r.rules[firstRed]); }
     const pts = M.payModel(S, id, r.stars);
     if (pts) { persist(); try { BASE.addPoints(pts, 'machane:dagam'); } catch (e) { /* */ } sfx('fanfare', { level: 2 }); await party(root, { title: `${'★'.repeat(r.stars)} ${D.he}`, sub: r.stars === 3 ? 'הדגם שלך תואם למקור בכל הכללים!' : 'הדגם שלך השתפר', pts, ms: 2000 }); }
@@ -726,7 +746,7 @@ export function mountMachane(host) {
     if (why) { toast(why === 'key' ? 'אבן הראשה היא האחרונה שמניחים' : why === 'keyset' ? 'אבן הראשה כבר בפנים, והיא האחרונה. ↶ אבן מוריד אותה כדי לתקן' : why === 'full' ? 'קשת היא 5 עד 9 אבנים' : 'כאן אי אפשר', '⛔'); sfx('m3bad'); return; }
     archB.cells.set(`${g.x},${g.y},0`, { s: 'wedge', r: 0, m: 'gazit' }); archB.rev++; archOrder.push([g.x, g.y]);
     sfx('thud', { level: 1 }); buzz(10); redraw(); clearArchColors();
-    archLive();
+    archLive(); refreshHud();
   }
   /** after every stone (build 149 review): the colours at once and the gold line of the load through the stones; the lock by itself */
   function archLive() {
@@ -738,7 +758,7 @@ export function mountMachane(host) {
     else if (keyLast) { sfx('creak'); toast('אבן הראשה בפנים, אבל לא כל האבנים ירוקות. ↶ אבן מוריד אותה, תקנו ונסו שוב', '🟨'); }
     else if (r.reached) {
       sfx('xpTick', { n: Math.min(9, r.colors.filter((c) => c === 'green').length) });
-      if (!st.archReached) { st.archReached = true; sfx('chime', { level: 1 }); toast(r.keyIn ? 'הקשת מגיעה מעמוד לעמוד! עכשיו כל האבנים ירוקות' : 'הקשת מגיעה מעמוד לעמוד! חסרה רק אבן הראשה', '🌉'); }
+      if (!st.archReached) { st.archReached = true; sfx('chime', { level: 1 }); toast(r.keyIn ? 'הקשת מגיעה מעמוד לעמוד! עכשיו כל האבנים ירוקות' : 'הקשת מגיעה מעמוד לעמוד! חסרה רק אבן הראשה', ARCH); }
     } else st.archReached = false;
   }
   function archExplain(i, j) {
@@ -751,7 +771,7 @@ export function mountMachane(host) {
   function paintArch(r, stones) {
     clearArchColors();
     const C = { green: '#4CE06A', yellow: '#F5D02E', red: '#F04A3A' };
-    stones.forEach(([i, j], n) => { const m = new T.Mesh(new T.BoxGeometry(1.06, 1.06, 1.06), new T.MeshBasicMaterial({ color: C[r.colors[n]], transparent: true, opacity: 0.45, depthWrite: false })); m.position.set(i + 0.5, j + 0.5, 0.5); W.arch.add(m); archCol.push(m); });
+    stones.forEach(([i, j], n) => { if (!r.reached && !r.keyIn) return; const m = new T.Mesh(new T.BoxGeometry(1.06, 1.06, 1.06), new T.MeshBasicMaterial({ color: C[r.colors[n]], transparent: true, opacity: 0.45, depthWrite: false })); m.position.set(i + 0.5, j + 0.5, 0.5); W.arch.add(m); archCol.push(m); });
     // the line of the load: pillar → stones → pillar, gold where it holds
     if (r.chain && r.chain.length > 1) {
       const pts = r.chain.map(([i, j]) => V(i + 0.5, j + 0.5, -0.1));
@@ -761,9 +781,11 @@ export function mountMachane(host) {
   }
   async function archCheckNow() {
     const fr = st.archFr, stones = archOrder.slice(), r = M.archCheck(fr, stones);
+    if (!stones.length) { sfx('m3bad'); toast('עוד אין אבנים. נוגעים במשבצת שמעל אחד העמודים', '👆'); return; }
     paintArch(r, stones);
     const keyLast = stones.length && M.keyCells(fr).some(([i, j]) => i === stones[stones.length - 1][0] && j === stones[stones.length - 1][1]);
     if (r.locked && keyLast) await archLock();
+    else if (!r.reached && !r.keyIn) { sfx('m3bad'); toast('הקשת עוד לא מגיעה מעמוד לעמוד. מוסיפים אבנים', '👆'); }
     else if (!r.keyIn) toast('עוד חסרה אבן הראשה, העליונה שבאמצע. היא האחרונה.', '🔑');
     else { sfx('creak'); toast('האבנים הצהובות והאדומות: נגיעה באבן מסבירה מה חסר', '🟨'); }
   }
@@ -820,12 +842,12 @@ export function mountMachane(host) {
     const bk = btn('', '📜', 'ספר המתכונים', () => { closeSheets(); recipeBook(root, { open: openR, paid: S.recipes, seen: S.seenRecipes }); S.seenRecipes = openR.slice(); persist(); refreshHud(); });
     if (newR) bk.appendChild(el('span', 'm-dot', String(newR))); top.appendChild(bk);
     if (m !== 'dagam') top.appendChild(btn('', '🧱 שולחן הדגמים', 'שולחן הדגמים', () => openModel()));
-    if ((M.keshetOpen(done()) || S.test === 'c') && m !== 'keshet') top.appendChild(btn('', '🌉 קשת', 'אתגר הקשת', () => openArch()));
+    if ((M.keshetOpen(done()) || S.test === 'c') && m !== 'keshet') top.appendChild(btn('', `${ARCH} קשת`, 'אתגר הקשת', () => openArch()));
     if (m === 'build') top.appendChild(btn(st.plan ? 'm-on' : '', '📐', 'שרטוט חדר', () => togglePlan()));
     top.appendChild(btn('', '📷', 'צילום המחנה', () => photo()));
     top.appendChild(el('span', 'm-sp'));
     const T2 = M.TIERS[tier()];
-    top.appendChild(el('span', 'm-pill', m === 'dagam' ? `🧱 דגם ${modelSlot + 1}/3 · חומר בלי הגבלה` : m === 'keshet' ? `🌉 קשת · ${archOrder.length} אבנים (5–9)` : `🏕 המגרש שלי · ${T2.area}×${T2.area} · גובה ${T2.h} · ${plot.count()}/${M.MAX_BLOCKS}`));
+    top.appendChild(el('span', 'm-pill', m === 'dagam' ? `🧱 דגם ${modelSlot + 1}/3 · חומר בלי הגבלה` : m === 'keshet' ? `${ARCH} קשת · ${archOrder.length} אבנים (5–9)` : `🏕 המגרש שלי · ${T2.area}×${T2.area} · גובה ${T2.h} · ${plot.count()}/${M.MAX_BLOCKS}`));
     // right: rotate, up / down, row, undo, redo — or the table's and the arch's own
     const R = hud.right; R.innerHTML = ''; R.classList.toggle('m-grid', building && m !== 'keshet');
     if (building && m !== 'keshet') {
@@ -862,7 +884,7 @@ export function mountMachane(host) {
     }
     if (m === 'keshet') {
       const r1 = el('div', 'm-row2');
-      for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות ${({ 3: '🚪', 4: '💧', 5: '🌉' })[g]}${S.keshet.gaps && S.keshet.gaps[g] ? ' ✓' : ''}`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
+      for (const g of [3, 4, 5]) r1.appendChild(btn(archGap === g ? 'm-on' : '', `${g} אמות ${({ 3: '🚪', 4: '💧', 5: ARCH })[g]}${S.keshet.gaps && S.keshet.gaps[g] ? ' ✓' : ''}`, `מרחק ${g}`, () => { archGap = g; resetArch(); refreshHud(); }));
       R.appendChild(r1);
       const r2 = el('div', 'm-row2');
       r2.appendChild(btn(archOrder.length || (archPrev && archPrev.gap === archGap) ? '' : 'm-dim', '↶ אבן', 'להוריד את האבן האחרונה', () => { if (!archOrder.length && archPrev && archPrev.gap === archGap) { for (const [i, j] of archPrev.stones) { archB.cells.set(`${i},${j},0`, { s: 'wedge', r: 0, m: 'gazit' }); archOrder.push([i, j]); } archPrev = null; archB.rev++; redraw(); archLive(); sfx('page'); toast('הקשת חזרה', '↶'); refreshHud(); return; } const l = archOrder.pop(); if (!l) return; archB.remove(l[0], l[1], 0, { noUndo: true }); clearArchColors(); redraw(); archLive(); sfx('pop'); refreshHud(); }));

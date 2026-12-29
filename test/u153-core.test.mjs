@@ -55,7 +55,7 @@ test('§1.1 the road at 700 / 800: the same prize with an extra label; claiming 
 });
 
 test('§1.1 the catalog: 13 built + 3 "בקרוב" = 16, "13 באולם · 3 בבניות הבאות"; the strip names arba, then maalot', () => {
-  assert.deepEqual([...HALL.FUTURE], ['Wordle של המקדש', 'שותפים', 'אתגרי צוות']);
+  assert.deepEqual([...HALL.FUTURE], ['מילה מן המקדש', 'שותפים', 'אתגרי צוות']);
   assert.equal(HALL.ORDER.length + HALL.FUTURE.length, 16);
   assert.equal(HALL.catalogLine(), '13 באולם · 3 בבניות הבאות');
   for (const g of W4) assert.ok(!HALL.FUTURE.includes(M.GAME_HE[g]));
@@ -134,14 +134,16 @@ test('§1.4 before SWITCH4 tasksOf = the archive formula (tasks6 / tasks9), from
     assert.equal(fmt(T.tasksOf(key)), fmt(i < T.iS ? T.tasks6(key) : T.tasks9(key)), String(key));
   }
   assert.equal(fmt(T.tasksOf(20261203)), fmt(T.tasks9(20261203)));
-  for (let j = 0; j <= 430; j++) { const key = T.addDays(T.SWITCH4, j); assert.equal(fmt(T.tasksOf(key)), fmt(T.tasks11(key)), String(key)); }
+  for (let j = 0; j <= 430; j++) { const key = T.addDays(T.SWITCH4, j); assert.equal(fmt(T.tasksOf(key)), fmt(+key < T.SWITCH5 ? T.tasks11(key) : T.tasks11(key).map((s) => T.daySong(key, s))), String(key)); }
+  // from SWITCH5 on a weekday's song is given only on its own weekday (תמיד ז, ד)
+  for (let j = 0; j <= 430; j++) { const key = T.addDays(T.SWITCH5, j); for (const s of T.tasksOf(key)) if (s.game === 'shir' && T.DAY_SONG.includes(s.level)) assert.equal(s.level, T.DAY_SONG[T.weekday(key)], String(key)); }
   assert.notEqual(fmt(T.tasksOf(20261204)), fmt(T.tasks9(20261204)));
 });
 
 test('§1.4 every j = 0…400 from SWITCH4: three different games by the formula; no task and no triple repeats in any 30 days; cycle 55', () => {
   const days = [];
   for (let j = 0; j <= 430; j++) {
-    const key = T.addDays(T.SWITCH4, j), st = T.tasksOf(key);
+    const key = T.addDays(T.SWITCH4, j), st = T.tasks11(key);
     assert.equal(T.dayIndex(key) - T.iS4, j);
     assert.equal(new Set(st.map((s) => s.game)).size, 3, 'day ' + j);
     st.forEach((s, k) => {

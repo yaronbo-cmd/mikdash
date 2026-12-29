@@ -10,6 +10,8 @@ import * as D from './data.js';
 import * as RK from './ranks.js';
 import { el, btn, esc, rankBadge, LOCK } from '../ulam/kit.js';
 
+/** the names of the grid's small cards: two lines at most */
+const SHORT = { 1: 'מקומות ומידות', 6: 'מהשחיטה להקטרה', 11: 'המועדים ויום הכיפורים', 12: 'הכוהנים והממונים' };
 const ST_COL = { none: '#D8CBB0', intro: '#F2B620', baki1: 'linear-gradient(90deg,#5ABF6A 50%,#E8F6EA 50%)', baki: '#5ABF6A', shalet: '#2E8BD8', closed: '#00000014' };
 const ST_LEG = { none: 'טרם נלמד', intro: 'בהיכרות', baki1: 'בקיא במשחק אחד', baki: 'בקיא', shalet: 'שולט', closed: 'בקרוב' };
 /** round-1 review: the four dots explained (both tools): one row, under the grid, the sheet and the meters */
@@ -83,7 +85,7 @@ function play(body, m, o) {
   for (let g = 1; g <= 12; g++) {
     const live = D.WAVE.includes(g) && D.liveGroups().includes(g);
     const dots = live ? D.dots(m, g) : ['closed', 'closed', 'closed', 'closed'];
-    const t = btn('mx-g' + (live ? '' : ' off'), `${gicon(g, 28)}<div class="mx-gt"><b>${esc(D.GROUP_HE[g])}</b><span class="mx-dots">${dots.map((s) => `<i style="background:${ST_COL[s]}"></i>`).join('')}</span></div>${live ? '' : '<em>בקרוב</em>'}`, () => live && sheet(body.parentNode, m, o, g), { sfx: o.sfx });
+    const t = btn('mx-g' + (live ? '' : ' off'), `${gicon(g, 28)}<div class="mx-gt"><b>${esc(SHORT[g] || D.GROUP_HE[g])}</b><span class="mx-dots">${dots.map((s) => `<i style="background:${ST_COL[s]}"></i>`).join('')}</span></div>${live ? '' : '<em>בקרוב</em>'}`, () => live && sheet(body.parentNode, m, o, g), { sfx: o.sfx });
     t.dataset.g = g; grid.appendChild(t);
   }
   main.appendChild(grid);

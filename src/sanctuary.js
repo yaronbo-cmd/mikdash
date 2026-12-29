@@ -695,9 +695,9 @@ export function createSanctuary(ctx) {
   function applyDoors() {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0);
     const v = S.doorsShow, vo = clamp(v * 1.25, 0, 1), vi = clamp(v * 1.25 - 0.25, 0, 1);   // the outer pair leads a little
-    const ease = (t) => t * t * (3 - 2 * t);
+    const ease = (t) => t * t * (3 - 2 * t), L2 = S.lrShow;   /* (bodkim 21: two men, a leaf each: [north, south] when each leaf goes by its own pusher) */
     LEAVES.forEach(([hx, hz, a0, a1], i) => {
-      const t = ease(i < 2 ? vo : vi);
+      const u = L2 ? L2[hz < 0 ? 0 : 1] : 0, t = ease(L2 ? clamp(u * 1.25 - (i < 2 ? 0 : 0.25), 0, 1) : i < 2 ? vo : vi);
       q.setFromAxisAngle(Y, lerp(a0, a1, t)); p.set(hx, FLOOR + 0.05, hz);
       m.compose(p, q, s); doors.setMatrixAt(i, m);
     });
@@ -1273,7 +1273,8 @@ export function createSanctuary(ctx) {
     for (let i = 0; i < 7; i++) S.lampShow[i] = ap(S.lampShow[i], S.lamps[i], 3.5);
     const c0 = S.coalsShow; S.coalsShow = ap(S.coalsShow, S.coals, 2); if (c0 !== S.coalsShow) applyVessels();
     const d0 = S.doorsShow; if (S.doorsShow !== S.doors) { const d = S.doors - S.doorsShow; S.doorsShow = Math.abs(d) < 0.002 ? S.doors : S.doorsShow + Math.sign(d) * Math.min(Math.abs(d), dt / 1.8); }
-    if (d0 !== S.doorsShow) applyDoors();
+    let lr = false; if (S.lr) for (let i = 0; i < 2; i++) { const d = S.lr[i] - S.lrShow[i]; if (d) { lr = true; S.lrShow[i] = Math.abs(d) < 0.002 ? S.lr[i] : S.lrShow[i] + Math.sign(d) * Math.min(Math.abs(d), dt / 1.4); } }
+    if (d0 !== S.doorsShow || lr) applyDoors();
     let pc = false;
     for (const k of ['outer', 'inner']) { const t0 = S.parShow[k]; if (t0 !== S.par[k]) { const d = S.par[k] - t0; S.parShow[k] = Math.abs(d) < 0.002 ? S.par[k] : t0 + Math.sign(d) * Math.min(Math.abs(d), dt / 2.2); pc = true; } }
     if (pc) applyParochot();
@@ -1318,7 +1319,7 @@ export function createSanctuary(ctx) {
     setLamps(levels) { if (!Array.isArray(levels)) levels = new Array(7).fill(+levels || 0); for (let i = 0; i < 7; i++) S.lamps[i] = clamp(+levels[i] || 0, 0, 1); },
     setGoldAltar({ coals, smoke: s } = {}) { if (coals !== undefined) S.coals = coals ? (coals === true ? 1 : clamp(+coals, 0, 1)) : 0; if (s !== undefined) S.smoke = clamp(+s || 0, 0, 1); },
     setParochot({ outer, inner: inn } = {}) { if (outer !== undefined) S.par.outer = clamp(+outer || 0, 0, 1); if (inn !== undefined) S.par.inner = clamp(+inn || 0, 0, 1); },
-    setDoors(v) { S.doors = clamp(+v || 0, 0, 1); },
+    setDoors(v, w) { if (w == null) { S.lr = S.lrShow = null; S.doors = clamp(+v || 0, 0, 1); return; } const a = clamp(+v || 0, 0, 1), b = clamp(+w || 0, 0, 1); if (!S.lr) S.lrShow = [S.doorsShow, S.doorsShow]; S.lr = [a, b]; S.doors = (a + b) / 2; },
     setBread(state) { S.bread = state === 'empty' ? 'empty' : 'full'; applyVessels(); },
     setBezichin(on) { S.bez = !!on; applyVessels(); },
     highlight, focus, pick, update,

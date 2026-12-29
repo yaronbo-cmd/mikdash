@@ -25,13 +25,14 @@ import { ambientDmut } from '../dmuyot/index.js'; import { GOVA1 } from '../dmuy
 import { TNUOT } from '../dmuyot/tnuot.js';   // ── tzevet-9 ──
 import { TMUNA, man, OLIM } from '../dmuyot/tmuna.js';   // ── tzevet-9 ──
 import { desert, peakY, warm } from '../olam/tnu-midbar.js';
+import { portal9, fire9, wall9 } from './tziyur9.js';   // ── bodkim 20 ──
 import { basketBack, basketFront, rod, leaves, tongueDoor, street, planks } from '../olam/tnu-pic.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-7 ──
 import { bikurimMen, NACHCAM, SALCAM } from './yad164.js';   // ── bamai-3 ──
 import { trumpet7, mouthY } from '../h162/act-shabbat.js';
 import { nagan, ish } from '../olam/leviim/nagan.js';   // ── leviim ──
 import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
-import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen, gripFor } from './m-moadim.js';
+import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen, gripFor, baseFor } from './m-moadim.js';
 import { boardPic, sheetPic, troughPic, ovenPic } from '../olam/tnu-batzek.js';
 import { guide, lost, stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
@@ -263,7 +264,7 @@ export const BIKURIM_ACT = stationAct({
   stand: { x: BKR.gate.x + 4, z: BKR.gate.z + 3 }, quiet: false,
   model: (lv, n) => makeBikurim({ lv, n }),
   place: (D) => (D.phase === 'carry' ? { x: BKR.gate.x, y: FL + 2, z: BKR.gate.z } : { x: BKR.mizbe.x, y: FL + 2, z: BKR.mizbe.z }),
-  cam: (A, D) => (D.phase === 'carry' ? (GOVA1 ? { eye: [53.4, 11, 10.2], aim: [60.4, 8, 0] } : BKR.road) : GOVA1 && (D.phase === 'read' || D.phase === 'wave' || D.done) ? NACHCAM(BKR.mizbe) : GOVA1 ? SALCAM(BKR.mizbe) : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
+  cam: (A, D) => (D.phase === 'carry' ? (GOVA1 ? { eye: [44.6, 10.2, 9.6], aim: [55.4, A.H < 480 ? 9.2 : 8.4, 0.6] } : BKR.road) : GOVA1 && (D.phase === 'read' || D.phase === 'wave' || D.done) ? NACHCAM(BKR.mizbe) : GOVA1 ? SALCAM(BKR.mizbe) : TNUOT ? { eye: [-48.6, FL + 7.5, 33], aim: [-50.4, FL + 2.2, 13] } : BKR.cam),
   build(A, D, S) { S.hand = 0; try { const k = kohenMesh(A); k.position.set(BKR.mizbe.x + 3, FL, BKR.mizbe.z + 2); S.k9 = k; if (GOVA1) S.men9 = bikurimMen(A, S, D, BKR.mizbe); } catch (e) { /* */ } },
   claim(f, A, D, S) {
     if (D.phase === 'choose') {
@@ -303,12 +304,12 @@ export const BIKURIM_ACT = stationAct({
     again(e, A) { A.pop(A.W / 2, A.H - 84, e.short ? 'קצר מדי: הקשיבו שוב, וחזרו כמותו' : 'ארוך מדי: הקשיבו שוב', '#FFE9C0'); },
     listenFirst(e, A) { A.pop(A.W / 2, A.H - 84, 'קודם מקשיבים למקריא', '#FFE9C0'); },
     kohen(e, A) { A.pop(A.W / 2, A.H - 84, 'אוחזים בשפת הסל. הכהן מניח ידו תחתיו'); },
-    against(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הסל נמשך בין ארבע ידיים: לכו עם יד הכהן', '#FFC0A0'); },
+    against(e, A) { A.lost0 = A.t - 8; A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הסל נמשך בין ארבע ידיים: לכו עם יד הכהן', '#FFC0A0'); },
     arami(e, A) { A.pop(A.W / 2, A.H - 84, '"ארמי אובד אבי"'); },
     nach(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'ומניחו בצד המזבח'); spark(X, { x: BKR.mizbe.x, z: BKR.mizbe.z }); },
   },
   snapAt: ['full', 'compare'],
-  hint(D) { return { choose: 'בחרו סל ועיטור משלכם, ויוצאים', arrange: 'הקישו על המינים, מלמטה למעלה', carry: 'שמאל למעלה: הולכים. ימין לצדדים: שומרים על הסל', read: 'שמאל: הקשיבו למקריא. ימין: החזיקו וחזרו כמותו', wave: 'החליקו יחד עם יד הכהן' }[D.phase] || ''; },
+  hint(D) { return { choose: 'בחרו סל ועיטור משלכם, ויוצאים', arrange: 'הקישו על המינים, מלמטה למעלה', carry: 'שמאל למעלה: הולכים. ימין לצדדים: שומרים על הסל', read: 'שמאל: הקשיבו למקריא. ימין: החזיקו וחזרו כמותו', wave: 'החליקו לצד החץ המאיר: כך הכהן מניף' }[D.phase] || ''; },
   law: (D) => (D.phase === 'wave' ? 'ואוחזו בשפתותיו, וכהן מניח ידו תחתיו ומניפו (ביכורים ג, ו)' : D.phase === 'read' ? 'בראשונה כל מי שיודע לקרות קורא, ומי שאינו יודע מקרין אותו (ביכורים ג, ז)' : 'שעורים למטה... ותאנים למעלה מכולן, ואשכולות מבחוץ (רמב"ם ביכורים ג, ז)'),
   draw(A, D, S) {
     if (D.phase === 'choose') {
@@ -341,6 +342,7 @@ export const BIKURIM_ACT = stationAct({
       A.disc(A.right().x, A.right().y, 50, f ? 'rgba(120,200,120,.5)' : 'rgba(30,20,10,.5)', '#E9C46A', 3); A.text('🗣', A.right().x, A.right().y, { px: 30, stroke: false });
       return;
     }
+    if (D.phase === 'wave' && S.men9 && S.bsk9) { const p = S.bsk9(), V = [[-1, 0], [1, 0], [0, -1], [0, 1]], g = A.g; V.forEach(([vx, vy], i) => { const on = i === D.step, ok = i < D.step, r = 82 + (on ? 7 * Math.sin(A.t * 5) : 0), x = p.x + vx * r * 1.15, y = p.y + vy * r * 0.82; A.disc(x, y, on ? 22 : 16, ok ? 'rgba(70,150,60,.92)' : on ? 'rgba(255,210,74,.95)' : 'rgba(20,16,10,.5)', on || ok ? '#FFF3D6' : 'rgba(255,240,210,.5)', 2); g.save(); g.translate(x, y); g.lineWidth = on ? 5 : 3.5; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = on ? '#4A2A08' : '#FFF3D6'; g.beginPath(); if (ok) { g.moveTo(-7, 0); g.lineTo(-2, 6); g.lineTo(8, -6); } else { g.rotate(Math.atan2(vy, vx)); g.moveTo(-9, 0); g.lineTo(9, 0); g.moveTo(2, -7); g.lineTo(9, 0); g.lineTo(2, 7); } g.stroke(); g.restore(); }); }   /* (bodkim 20: which way now, and what is done already) */
     if (D.phase === 'wave' && !S.men9) { const d = D.kohenDir(), ph = (A.t * 1.2) % 1, v = { out: [-1, 0], in: [1, 0], up: [0, -1], down: [0, 1] }[d] || [0, 0]; A.text('✋', A.W * 0.72 + v[0] * 40 * ph, A.H / 2 + 90 + v[1] * 40 * ph, { px: 44, stroke: false }); }
   },
 });
@@ -421,13 +423,14 @@ export const TEKIOTRH_ACT = stationAct({
 
 /* ───────── ו יום הכיפורים: הייתי שם ───────── */
 const CHILD_X = (A) => A.W * 0.7;
+const makom9 = (A, i) => (A.H < 480 ? { x: A.W - 62, y: 128 + i * 76 } : { x: A.W * 0.35 + i * A.W * 0.15, y: A.H - 70 });   // (bodkim 20: on a phone beside the door, which may then fill the picture)
 export const YK_ACT = stationAct({
   lawFor: 6,
   teach(A, D, S) {
     const p = (x, y) => [{ x, y }, { x, y }], cx = A.W / 2;
     if (D.phase === 'bow') return D.bowed ? [{ x: cx, y: A.H - 60 }, { x: cx, y: A.H - 170 }] : [{ x: cx, y: A.H - 170 }, { x: cx, y: A.H - 60 }];
     if (D.phase === 'darkiyot') { if (D.found) return p(A.right().x, A.right().y); return idle(A) > 8 ? p(D.hills[D.prev].x * A.W, OR ? peakY(A, D.prev) - 24 : A.H * 0.42) : null; }
-    if (D.phase === 'lashon') return D.spot ? (D.dist > 0.1 ? upL(A) : null) : p(cx, A.H - 70);
+    if (D.phase === 'lashon') return D.spot ? (D.dist > 0.1 ? upL(A) : null) : p(makom9(A, 1).x, makom9(A, 1).y);
     if (D.phase === 'tahalucha') return D.place ? upL(A) : p(A.W * 0.35, A.H / 2);
     return null;
   },
@@ -445,7 +448,7 @@ export const YK_ACT = stationAct({
   claim(f, A, D, S) {
     if (D.phase === 'bow') return 'body';
     if (D.phase === 'darkiyot') { if (hitBtn(f, S.wave)) { const r = D.wave(); S.waved = A.t; A.snd(r === 'lashon' ? 'chime' : 'swoosh'); return null; } for (let i = 0; i < D.hills.length; i++) { const h = D.hills[i]; if (Math.hypot(f.x - h.x * A.W, f.y - (OR ? peakY(A, i) - 24 : A.H * 0.42)) < (OR ? 64 : 50)) { D.look(i); S.lens = i; A.snd('ui'); return null; } } return null; }
-    if (D.phase === 'lashon') { for (let i = 0; i < 3; i++) if (Math.hypot(f.x - (A.W * 0.35 + i * A.W * 0.15), f.y - (A.H - 70)) < 36) { D.stand(['mizbe', 'ulam', 'shaar'][i]); A.snd('pop'); return null; } if (f.x < A.W / 2) { f.data = { d0: S.dist }; return 'near'; } return null; }
+    if (D.phase === 'lashon') { for (let i = 0; i < 3; i++) if (((p) => Math.hypot(f.x - p.x, f.y - p.y))(makom9(A, i)) < 36) { D.stand(['mizbe', 'ulam', 'shaar'][i]); A.snd('pop'); return null; } if (f.x < A.W / 2) { f.data = { d0: S.dist }; return 'near'; } return null; }
     if (D.phase === 'tahalucha') { if (!D.place) { if (Math.hypot(f.x - A.W * 0.35, f.y - A.H / 2) < 70) D.choosePlace('rosh'); else if (Math.hypot(f.x - A.W * 0.65, f.y - A.H / 2) < 70) D.choosePlace('kg'); return null; } return f.x < A.W / 2 ? 'walk' : null; }
     return null;
   },
@@ -485,18 +488,18 @@ export const YK_ACT = stationAct({
     }
     if (D.phase === 'lashon') {
       const k = 1 - S.dist, top = 146, w = ((A.H - 112 - top) / 1.6) * (0.45 + 0.55 * k), y = top + w * 0.9;   // (the door grows as you come near; its top stays under the hint bar, its foot above the places)
-      if (OR) tongueDoor(A, A.W / 2, y - w * 0.9 + 12, w, w * 1.6 - 12, D.white, k); else {
+      if (OR && A.H < 480) { const h = (A.H - 96) * (0.55 + 0.45 * k); wall9(A, k); tongueDoor(A, A.W / 2, 88, h / 1.45, h, D.white, 0.5 + 0.9 * k); if (TMUNA) [['ole-regel', 0.16], ['ole-regel-zaken', 0.25], ['kohen-shura', 0.74]].forEach(([id, x], i) => man(A, id, D.white > 0.8 ? 'cheer' : 'idle', A.W * x, A.H - 6 + (i % 2) * 6, 118 + 26 * k, { ph: i * 1.9, yaw: x < 0.5 ? 0.7 : -0.7 })); } else if (OR) tongueDoor(A, A.W / 2, y - w * 0.9 + 12, w, w * 1.6 - 12, D.white, k); else {
         A.rr(A.W / 2 - w / 2, y - w * 0.9, w, w * 1.6, 6, 'rgba(60,40,20,.8)', '#E9C46A', 3);
       const col = `rgb(${Math.round(170 + 85 * D.white)},${Math.round(20 + 235 * D.white)},${Math.round(30 + 225 * D.white)})`; A.seg({ x: A.W / 2, y: y - w * 0.9 }, { x: A.W / 2 + 2, y: y - w * 0.9 + 8 + 30 * k }, col, 2 + 6 * k);   // (the tongue, small far off)
       }
-      ['🔥', '🏛', '🚪'].forEach((ic, i) => { const x = A.W * 0.35 + i * A.W * 0.15; A.disc(x, A.H - 70, 30, 'rgba(40,30,20,.6)', D.spot === ['mizbe', 'ulam', 'shaar'][i] ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(ic, x, A.H - 70, { px: 26, stroke: false }); });
+      ['🔥', '🏛', '🚪'].forEach((ic, i) => { const { x, y: y9 } = makom9(A, i); A.disc(x, y9, 30, 'rgba(40,30,20,.6)', D.spot === ['mizbe', 'ulam', 'shaar'][i] ? '#FFD24A' : 'rgba(255,235,190,.5)', 3); A.text(ic, x, y9, { px: 26, stroke: false }); });
       return;
     }
-    A.rr(0, 0, A.W, A.H, 0, 'rgba(8,10,24,.5)');
+    { const g = A.g, q = g.createLinearGradient(0, 0, 0, A.H); for (const [k, c] of [[0, '#141C3C'], [0.45, '#3E3A5C'], [0.66, '#B0704A'], [0.72, '#4A3A2A'], [1, '#2A2018']]) q.addColorStop(k, c); g.fillStyle = q; g.fillRect(0, 0, A.W, A.H); }   /* (bodkim 20: the evening's own sky and road; the altar and its kohanim were seen through the houses) */
     if (!D.place) { A.text('🚶🔥', A.W * 0.35, A.H / 2, { px: 50, stroke: false }); A.text('👳🔥', A.W * 0.65, A.H / 2, { px: 50, stroke: false }); A.disc(A.W * 0.35, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); A.disc(A.W * 0.65, A.H / 2, 64, null, 'rgba(255,235,190,.5)', 3); return; }
     if (OR && TMUNA) {   // (the elders of the people and the torches walk him home through the lit street)
-      street(A, A.H * 0.56, D.walk * 700, 0.25 + 0.75 * D.walk); const go = A.has('walk') ? 'walk' : 'idle', y = A.H * 0.72, kg = D.place === 'kg', row = kg ? [['ole-regel-zaken', 0], ['naar-kehuna', 62], ['kohen-shura', -70], ['ole-regel', -140], ['ole-regel-kehe', 132], ['naar-zakan-kehuna', 200]] : [['naar-kehuna', 40], ['ole-regel', 110], ['ole-regel-zaken', -60], ['kohen-shura', -130], ['ole-regel-kehe', -200]];
-      row.forEach(([id, dx], i) => { const x = A.W / 2 + dx, me = id === 'naar-kehuna', q = me || i > 2, h = me ? 100 : 108, k = h / 108, yy = y + (i % 2 ? 12 : 0); if (q) { rod(A, { x: x + 19 * k, y: yy - 96 * k }, { x: x + 25 * k, y: yy - 146 * k }, 4, 6); flame(A, x + 26 * k, yy - 152 * k, 0.55, { ph: i }); } man(A, id, go, x, yy, h, { ph: i * 1.7, yaw: 1.2, reach: q ? -0.9 : undefined }); }); return;
+      const P9 = A.H < 480; street(A, A.H * (P9 ? 0.76 : 0.56), D.walk * 700, 0.25 + 0.75 * D.walk); const go = A.has('walk') ? 'walk' : 'idle', y = A.H * (P9 ? 0.92 : 0.72), kg = D.place === 'kg', row = kg ? [['ole-regel-zaken', 0], ['naar-kehuna', 62], ['kohen-shura', -70], ['ole-regel', -140], ['ole-regel-kehe', 132], ['naar-zakan-kehuna', 200]] : [['naar-kehuna', 40], ['ole-regel', 110], ['ole-regel-zaken', -60], ['kohen-shura', -130], ['ole-regel-kehe', -200]];
+      row.forEach(([id, dx], i) => { const x = A.W / 2 + dx, me = id === 'naar-kehuna', q = me || i > 2, h = me ? 100 : 108, k = h / 108, yy = y + (i % 2 ? 12 : 0); if (q) { rod(A, { x: x + 19 * k, y: yy - 88 * k }, { x: x + 25 * k, y: yy - 134 * k }, 2.2, 3.4); rod(A, { x: x + 24.4 * k, y: yy - 128 * k }, { x: x + 25.4 * k, y: yy - 137 * k }, 5, 5.5); fire9(A, x + 25.5 * k, yy - 134 * k, 34, i); } man(A, id, go, x, yy, h, { ph: i * 1.7, yaw: 1.2, reach: q ? -0.9 : undefined }); }); return;
     }
     for (let i = 0; i < 14; i++) { const x = ((i * 90 - D.walk * 600) % (A.W + 90) + A.W + 90) % (A.W + 90) - 45; A.text('🏠', x, A.H * 0.4, { px: 30, stroke: false }); flame(A, x + 10, A.H * 0.4 - 20, 0.2 + 0.6 * D.walk, { ph: i }); }
     A.text(D.place === 'kg' ? '👳 🧒' : '🧒', A.W / 2, A.H * 0.6, { px: 46, stroke: false }); flame(A, A.W / 2 + 30, A.H * 0.6 - 30, 0.5);
@@ -542,6 +545,7 @@ export const ARAVOT_ACT = stationAct({
   teach(A, D, S) {
     if (D.phase === 'motza') { if (idle(A) < 9) return null; const p = { x: A.W * 0.3 + 2 * A.W * 0.13, y: A.H * 0.6 }; return [p, p]; }
     if (D.phase === 'gate') { const r = { x: A.W * 0.8, y: A.H * 0.4 }; return [...upL(A), r, { x: r.x, y: r.y + 120 }]; }
+    if (D.phase === 'stand' && S.kh && Math.abs(S.b - baseFor(D.L)) > 0.55) { const q = { x: A.W * 0.72, y: A.H - 90 }; return [q, { x: q.x + (baseFor(D.L) - S.b) * AF(A).u, y: q.y }]; }
     if (D.phase === 'stand' && S.kh) { const a = gripPt(A, S, D, S.g), b = gripPt(A, S, D, gripFor(D.L, S.b)), dx = Math.min(0, A.W * 0.44 - a.x); return [{ x: a.x + dx, y: a.y + 20 }, { x: a.x + dx + (b.x - a.x) * 2.5, y: a.y + 20 + (b.y - a.y) * 2.5 }]; }
     if (D.phase === 'hakafa') return upL(A);
     if (D.phase === 'chibut') return [{ x: A.W / 2, y: A.H - 170 }, { x: A.W / 2, y: A.H - 60 }];
@@ -573,11 +577,12 @@ export const ARAVOT_ACT = stationAct({
     if (f.role === 'grip' && PH9) { const a = Math.atan2(S.b, AR.H), d = ((f.y0 - f.y) * Math.cos(a) - (f.x - f.x0) * Math.sin(a)) / u; S.g = clamp(f.data.g0 + d * 0.4 / D.L, 0.3, 1); f.data.moved = true; } else if (f.role === 'grip') { const ang = Math.atan2(S.b, AR.H), along = ((wall + S.b * u - f.x) * Math.sin(ang) + (yes - f.y) * Math.cos(ang)) / u; S.g = clamp(along / D.L, 0.3, 1); f.data.moved = true; }
   },
   up(f, A, D, S) {
-    if (f.role === 'grip' && f.data.moved) { const r = D.release(S.g, S.b); A.snd(r === 'settle' ? 'settle' : 'crack'); }
+    if (f.role === 'base') { const b = baseFor(D.L); if (Math.abs(S.b - b) < 0.7) { S.b = b; A.snd('settle'); A.buzz(8); } }
+    if (f.role === 'grip' && f.data.moved) { const g9 = gripFor(D.L, S.b); if (Math.abs(S.g - g9) * D.L < (PH9 ? 0.9 : 0.5)) S.g = g9;   /* (bodkim 20: near the mark it lies on the mark) */ const r = D.release(S.g, S.b); A.snd(r === 'settle' ? 'settle' : 'crack'); }
     if (f.role === 'beat') { if (dirOf(f) === 'down') { D.beatOne(); A.snd('strike'); } }
   },
   frame(dt, A, D, S) {
-    if (PH9 && (D.phase === 'stand' || D.phase === 'settle')) globalThis.__FREE10 = { t: performance.now(), box: [-30, 15.5, -4, 52] };
+    if (D.phase !== 'hakafa' && D.phase !== 'chibut' && !D.done) globalThis.__FREE10 = { t: performance.now(), box: [-54, -20, -4, 52] };
     if (S.kh) {   // (the willow in his hands is a real one, eleven amot, the same that stays standing by the altar)
       const on = D.phase === 'stand' || D.phase === 'settle'; if (on && S.wl !== D.L) { if (S.wil) A.G.remove(S.wil); S.wl = D.L; S.wil = new A.T.Group(); const w = willowBranch(A.T, D.L, 3 + (D.wi | 0)); w.rotation.y = Math.PI; S.wil.add(w); A.G.add(S.wil); }
       if (S.wil) { S.wil.visible = on; S.wil.position.set(-23 + S.b, FL + 1, 14.4); S.wil.rotation.z = Math.atan2(S.b, AR.H) + (D.phase === 'settle' ? (D.sway - D.eq) * 0.08 : 0); }
@@ -591,9 +596,9 @@ export const ARAVOT_ACT = stationAct({
     tooShort(e, A) { A.pop(A.W / 2, A.H - 84, 'קצרה: לא תגחן על המזבח', '#FFE9C0'); },
     tooHeavy(e, A) { A.pop(A.W / 2, A.H - 84, 'ארוכה וכבדה מדי לשאת', '#FFE9C0'); },
     cut(e, A) { A.pop(A.W / 2, A.H - 84, 'מורבייה של ערבה, ממוצא'); },
-    lintel(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הראש נתקע במשקוף: צעד אחורה, והטו', '#FFC0A0'); },
+    lintel(e, A) { A.snd('thud'); A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הראש נתקע במשקוף: עמדו, והטו את הענף', '#FFC0A0'); },
     yesod(e, A) { A.pop(A.W / 2, A.H - 84, 'אל היסוד, בצד המזבח'); },
-    short(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הבסיס אינו מגיע ליסוד: הענף גולש', '#FFC0A0'); },
+    short(e, A) { A.buzz(25); A.pop(A.W / 2, A.H - 84, 'הטבעת נמוכה מן הנקודה: קצת למעלה', '#FFC0A0'); },
     slip(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הבסיס החליק החוצה', '#FFC0A0'); },
     flop(e, A) { A.buzz(30); A.pop(A.W / 2, A.H - 84, 'הראש צנח פנימה: אחזתם נמוך מדי', '#FFC0A0'); },
     upright(e, A) { A.buzz(15); A.pop(A.W / 2, A.H - 84, 'הענף עומד זקוף ואינו גוחן', '#FFE9C0'); },
@@ -608,7 +613,7 @@ export const ARAVOT_ACT = stationAct({
     yofi(e, A, D, S, X) { A.snd('fanfare'); A.pop(A.W / 2, A.H - 84, 'יופי לך מזבח! יופי לך מזבח!'); spark(X, { x: ARV.x + 14, z: ARV.z, y: FL + 6 }, 40); },
   },
   snapAt: ['cut', 'yesod', 'rest'],
-  hint(D) { return { motza: 'בחרו ערבה ארוכה דיה, מול מוט המידה', gate: 'שמאל למעלה: הולכים. ימין למטה: מטים את הראש לפני השער', stand: 'שמאל: הביאו את הטבעת אל הנקודה שבראש המזבח, ועזבו. ימין: מזיזים את הבסיס', settle: '', hakafa: 'שמאל למעלה: מקיפים עם ההמון', chibut: 'החליקו למטה: חובטים' }[D.phase] || ''; },
+  hint(D) { return { motza: 'בחרו ערבה ארוכה דיה, מול מוט המידה', gate: 'שמאל למעלה: הולכים. ימין למטה: מטים את הראש לפני השער', stand: 'שמאל: הטבעת אל הנקודה האדומה. ימין: הבסיס אל הכתם המאיר', settle: '', hakafa: 'שמאל למעלה: מקיפים עם ההמון', chibut: 'החליקו למטה: חובטים' }[D.phase] || ''; },
   law: (D) => (D.phase === 'hakafa' || D.phase === 'chibut' ? 'בכל יום מקיפין את המזבח פעם אחת, ואותו היום שבע פעמים (סוכה ד, ה)' : 'וזוקפין אותן בצדי המזבח, וראשיהן כפופין על גבי המזבח (סוכה ד, ה)'),
   draw(A, D, S) {
     const FG = GOVA1 && TNUOT && (D.phase === 'motza' || D.phase === 'gate') ? AF(A) : null, F7 = !FG && TNUOT && D.phase !== 'motza' && D.phase !== 'gate' ? AF(A) : null, u = FG ? FG.u : F7 ? F7.u : AM(A), wall = F7 ? F7.wall : A.W * 0.42, yes = FG ? FG.yes + FG.u : F7 ? F7.yes : YES(A), top = yes - AR.H * u;
@@ -620,9 +625,9 @@ export const ARAVOT_ACT = stationAct({
       A.text('🏞 מוצא', A.W - 90, 170, { px: 18 }); return;
     }
     if (D.phase === 'gate') {
-      const gx = A.W * (1.3 - D.p * 1.2); if (FG) { const y1 = yes - 11.2 * u; A.rr(gx - 8, y1, 16, yes - y1, 3, '#8A7A60'); A.rr(gx - 1.6 * u, y1 - 0.8 * u, 3.2 * u, 0.8 * u, 3, '#9A8A70', '#5A4A30', 2); } else { A.rr(gx - 10, 170, 20, yes - 170, 4, '#8A7A60'); A.rr(gx - 70, 146, 140, 24, 4, '#9A8A70', '#5A4A30', 2); }   // (the gate and its lintel come toward you)
+      const gx = A.W * (1.3 - D.p * 1.2); if (FG) { portal9(A, gx, yes, u, 0); } else { A.rr(gx - 10, 170, 20, yes - 170, 4, '#8A7A60'); A.rr(gx - 70, 146, 140, 24, 4, '#9A8A70', '#5A4A30', 2); }   // (the gate and its lintel come toward you)
       const t = A.has('tilt'), tl = t ? clamp((t.y - t.y0) / 140, 0, 1) : D.tilt;
-      if (GOVA1 && man(A, 'kohen-shura', A.has('walk') ? 'walk' : 'idle', A.W * 0.3, yes, 3.5 * u, { yaw: 0.9, reach: 0 })) { willowPic(A, A.W * 0.3 + 0.55 * u, yes - 1.2 * u, -(0.12 + tl * 1.1), D.L, u); return; }   // ── middot ── (he and his willow by one measure: 3.5 amot and eleven)
+      if (GOVA1 && man(A, 'kohen-shura', A.has('walk') ? 'walk' : 'idle', A.W * 0.3, yes, 3.5 * u, { yaw: 0.9, reach: 0 })) { willowPic(A, A.W * 0.3 + 0.55 * u, yes - 1.2 * u, -(0.12 + tl * 1.1), D.L, u); if (FG) portal9(A, gx, yes, u, 1); return; }   // ── middot ── (he and his willow by one measure: 3.5 amot and eleven)
       A.text('🧒', A.W * 0.3, yes - 20, { px: 46, stroke: false });
       willowPic(A, A.W * 0.3 + 10, yes - 40, -(0.2 + tl * 1.1), D.L, u * 0.8); return;
     }
@@ -633,6 +638,7 @@ export const ARAVOT_ACT = stationAct({
       for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + D.circ * Math.PI * 2; A.text('🌿', wall - AR.H * u * 0.45 + Math.cos(a) * AR.H * u * 0.7, top + AR.H * u * 0.4 + Math.sin(a) * 40, { px: 24, stroke: false }); }
       if (D.phase === 'chibut') A.text('🌿', A.W * 0.75, A.H / 2 + 10 * Math.sin(A.t * 4), { px: 60, stroke: false }); return;
     }
+    if (S.kh && D.phase === 'stand') { const b9 = baseFor(D.L), p = A.scr(-23 + b9, FL + 1, 14.4), ok = Math.abs(S.b - b9) < 0.1, r = 17 + 2 * Math.sin(A.t * 4), q = A.g; q.save(); q.fillStyle = ok ? 'rgba(124,224,90,.45)' : 'rgba(255,214,90,.5)'; q.strokeStyle = ok ? '#7CE05A' : '#FFD24A'; q.lineWidth = 3; q.beginPath(); q.ellipse(p.x, p.y, r, r * 0.38, 0, 0, 7); q.fill(); q.stroke(); q.restore(); }
     if (S.kh) { if (D.phase !== 'stand') return; const g = Math.atan2(S.b, AR.H), r = S.g * D.L, p = A.scr(-23 + S.b - Math.sin(g) * r, FL + 1 + Math.cos(g) * r, 14.4); A.disc(p.x, p.y, 13 + 2 * Math.sin(A.t * 5), null, '#FFD24A', 3); A.disc(wall, top, PH9 ? 7 : 5, '#FFF6E0', '#B0242E', 2); return; }
     D.stood.forEach((r, i) => { const x = wall + 3 * u + i * 0.5 * u; willowPic(A, x, yes, Math.atan2(3, AR.H), 11, u, { s: Math.hypot(3, AR.H), bend: 0.6 }); });
     const x0 = wall + S.b * u, ang = Math.atan2(S.b, AR.H);

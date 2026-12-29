@@ -79,6 +79,10 @@ const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-r
 // game mode (default): the Phase A game drives the construction layer; the whole-Temple view is visual only
 let game = null, wholeView = false;
 
+/* (bodkim 22: one glossy thing — the water in the levelling trough — gave a few pixels that are "not a number"; the bloom spread them over the whole
+ *  picture and the world was gone, only the buttons stood on a plain ground. Every lit thing now falls back to its own colour there) */
+const NUMOK = (v, d) => `if ( isnan( ${v}.r + ${v}.g + ${v}.b ) || isinf( ${v}.r + ${v}.g + ${v}.b ) ) ${v}.rgb = ${d};`;
+if (!/isnan/.test(THREE.ShaderChunk.opaque_fragment)) THREE.ShaderChunk.opaque_fragment += '\n' + NUMOK('gl_FragColor', 'diffuseColor.rgb') + '\n';
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
 renderer.setPixelRatio(FAST ? 0.5 : Math.min(devicePixelRatio || 1, Q.level === 'high' ? 2 : 1.5));
 renderer.setSize(innerWidth, innerHeight, false);
@@ -115,7 +119,9 @@ canvas.addEventListener('webglcontextlost', () => {
     b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
   }, 2500);
 });
-canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); const b = document.getElementById('gl-lost'); if (b) b.remove(); envRT = null; setTime(curTime); });
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); const b = document.getElementById('gl-lost'); if (b) b.remove(); envRT = null;
+  try { if (composer && fxKeep) { const old = composer; makeComposer(fxKeep); for (const q of old.passes) if (q.dispose) q.dispose(); old.dispose(); } } catch (e) { console.warn('[gl] composer', e); }   /* (bodkim 21: the picture came back empty: the world was gone and only the buttons stood on a plain ground) */
+  setTime(curTime); });
 let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
@@ -246,7 +252,9 @@ class HideDuring extends Pass {
   dispose() { this.inner.dispose(); }
 }
 
+let fxKeep = null;
 function makeComposer(fxObjs) {
+  fxKeep = fxObjs;
   const w = innerWidth, h = innerHeight, pr = renderer.getPixelRatio();
   const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: FAST ? 0 : Q.level === 'high' ? 4 : 2 });
   composer = new EffectComposer(renderer, rt);
@@ -261,6 +269,7 @@ function makeComposer(fxObjs) {
     composer.addPass(aoWrap);
   }
   bloom = new UnrealBloomPass(new THREE.Vector2(w, h), TIMES[curTime].bloom, 0.45, TIMES[curTime].bloomT);
+  { const m = bloom.materialHighPassFilter, a = 'vec4 texel = texture2D( tDiffuse, vUv );'; if (m && m.fragmentShader.includes(a)) m.fragmentShader = m.fragmentShader.replace(a, a + '\n' + NUMOK('texel', 'vec3( 0.0 )')); }   /* (bodkim 22) */
   composer.addPass(bloom);
   if (FAST) bloom.enabled = false;   // (the probe's fast mode: the OutputPass stays — it tone-maps and grades — the bloom goes)
   // ── world6 ── the colour grade, folded into the OutputPass (no extra pass): saturation, split toning, a soft vignette
@@ -268,6 +277,7 @@ function makeComposer(fxObjs) {
   grade = { uSat: { value: 1 }, uGain: { value: new THREE.Vector3(1, 1, 1) }, uLift: { value: new THREE.Vector3() }, uVig: { value: 0 } };
   Object.assign(out.uniforms, grade);
   out.material.fragmentShader = out.material.fragmentShader
+    .replace('gl_FragColor = texture2D( tDiffuse, vUv );', 'gl_FragColor = texture2D( tDiffuse, vUv ); { float s = gl_FragColor.r + gl_FragColor.g + gl_FragColor.b; if ( !( s >= -1.0e6 && s <= 1.0e6 ) ) gl_FragColor.rgb = vec3( 0.0 ); } gl_FragColor.a = 1.0;')   /* (bodkim 22; this one is a raw GLSL 1 shader, it has no isnan) */
     .replace('varying vec2 vUv;', 'varying vec2 vUv;\nuniform float uSat, uVig; uniform vec3 uGain, uLift;')
     .replace('// color space', `{ vec3 g = gl_FragColor.rgb; float l = dot(g, vec3(0.2126, 0.7152, 0.0722));
         g = max(mix(vec3(l), g, uSat), 0.0); g = g * uGain + uLift * (1.0 - clamp(g, 0.0, 1.0));
@@ -869,6 +879,9 @@ async function boot() {
     if (sanct) sanct.update(dt);   // ── sanctuary ──
     stepViewOffset(dt);
     if (PROF.on) { const t = PROF.t(); PROF.add('world', t - p0); p0 = t; }   // ── shift30 ── ── /shift30 ──
+    // the camp has the last word on the camera: a building task's director (stages.update) used to pull it off the plot, and no stone
+    // could be placed (testers, 28.12)
+    if (mchCam) { try { mchCam(0); } catch (e) { /* the camp's */ } }
     const pc0 = PROF.on && renderer.info.programs ? renderer.info.programs.length : 0;   // ── shift30 ── (a new shader program this frame: a compile — the hitch a first look costs) ── /shift30 ──
     renderFrame(dt);
     if (PROF.on) { const t = PROF.t(); PROF.add('render', t - p0); PROF.add('compiles', (renderer.info.programs ? renderer.info.programs.length : 0) - pc0); p0 = t; }   // ── shift30 ── ── /shift30 ──
@@ -1192,7 +1205,7 @@ window.__T = {
   // sanctuary's walks — and only then do the people, animals and crews cull themselves against it (life.update), so a shot
   // taken right after a camera move no longer shows the actors culled against the previous view
   render: () => { const r0 = PROF.on ? PROF.t() : 0, pc0 = PROF.on && renderer.info.programs ? renderer.info.programs.length : 0; try { window.__T.render0(); } finally { if (PROF.on) PROF.rendered(PROF.t() - r0, (renderer.info.programs ? renderer.info.programs.length : 0) - pc0); } },   // ── shift30 ── (a test's render, timed) ── /shift30 ──
-  render0: () => { measureSafeArea(); stepViewOffset(1); stepFly(performance.now()); controls.update(); if (view.guard) view.guard(0.016); /* ── cam28 ── */ stages.update(0.016); if (sanct) sanct.update(0.016); life.update(0.016); sky.dome.position.copy(camera.position); worldTick(0.016); renderFrame(0.016); },   // ── world6 ── (+ worldTick)
+  render0: () => { measureSafeArea(); stepViewOffset(1); stepFly(performance.now()); controls.update(); if (view.guard) view.guard(0.016); /* ── cam28 ── */ stages.update(0.016); if (sanct) sanct.update(0.016); life.update(0.016); sky.dome.position.copy(camera.position); worldTick(0.016); if (mchCam) { try { mchCam(0); } catch (e) { /* the camp's */ } } renderFrame(0.016); },   // ── world6 ── (+ worldTick)
   // ── end world ──
   // advance the simulation (construction, crowd, flights) without rendering
   step: (sec = 1, dt = 1 / 30) => { for (let t = 0; t < sec; t += dt) { life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); } },
@@ -1205,7 +1218,7 @@ window.__T = {
     // (__HUD_HOLD: the HUD anchors stay on the frame last rendered, while a screenshot is taken)
     if (on) window.__simT = setInterval(() => {
       if (PROF.on) { PROF.frame(performance.now()); let t = PROF.t(), t1; life.update(dt); PROF.add('light', (t1 = PROF.t()) - t); t = t1; stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); PROF.add('world', (t1 = PROF.t()) - t); t = t1; if (game && !window.__HUD_HOLD) game.frame(performance.now()); PROF.add('game', (t1 = PROF.t()) - t); t = t1; if (view.guard && !window.__HUD_HOLD) view.guard(dt); PROF.add('guard', PROF.t() - t); PROF.camAt(camera.position.x, camera.position.y, camera.position.z); return; }   // ── shift30 ── (the frame-time log in the tests' simulated loop: every part but the render) ── /shift30 ──
-      life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); if (game && !window.__HUD_HOLD) game.frame(performance.now()); if (view.guard && !window.__HUD_HOLD) view.guard(dt); /* ── cam28 ── (after the game's frame: the pose a render would show) */ }, dt * 1000);
+      life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); if (game && !window.__HUD_HOLD) game.frame(performance.now()); if (view.guard && !window.__HUD_HOLD) view.guard(dt); /* ── cam28 ── (after the game's frame: the pose a render would show) */ if (mchCam) { try { mchCam(dt); } catch (e) { /* the camp's */ } } }, dt * 1000);
   },
   view,
   // test mode: every stage locked, the Mount available, hill + boulders + the builder on the hill

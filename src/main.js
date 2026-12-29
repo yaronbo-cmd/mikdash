@@ -753,7 +753,7 @@ async function boot() {
   {
     const crews = createCrews({ scene, camera, life, stages, terrainH });
     life.addUpdater(crews.update);
-    Object.assign(stages, { keepOut: crews.keepOut, setCrews: crews.setCrews, setQuarry: crews.setQuarry, caravan: crews.caravan, trainees: crews.trainees, crewsCheer: crews.cheer });
+    Object.assign(stages, { keepOut: crews.keepOut, borOut: crews.borOut, setCrews: crews.setCrews, setQuarry: crews.setQuarry, caravan: crews.caravan, trainees: crews.trainees, crewsCheer: crews.cheer });
     // ── h109 ── (build 109, stage 01 in the old world) the acts' own crews and oxen are old actors.js / animals.js figures: the crews' instances
     Object.assign(stages, { crewActors: crews._actors, crewAnimals: crews._animals, scene, camera });
     // ── /h109 ──

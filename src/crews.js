@@ -1083,6 +1083,14 @@ export function createCrews(ctx = {}) {
     }
   }
   let KDT = 0;
+  // ── kiyor-bor (29.12.2026) ── a round place in the ground no man walks into (the laver's pit): he goes round its edge. It stays through every act.
+  let BOR = null;
+  function borOut(o) { BOR = o && [o.x, o.z, o.r].every(Number.isFinite) ? { x: o.x, z: o.z, r: o.r } : null; }
+  function borClear(w) {
+    const a = w.a; if (!a) return; const dx = a.x - BOR.x, dz = a.z - BOR.z, d = Math.hypot(dx, dz); if (d >= BOR.r) return;
+    const v = Math.min(BOR.r - d, 4 * KDT + 0.05), nx = d > 0.01 ? dx / d : 1, nz = d > 0.01 ? dz / d : 0;
+    a.x += (nx - nz * 0.35) * v; a.z += (nz + nx * 0.35) * v;   // (out, and a little along the edge: who comes straight at it does not stand there)
+  }
   function walkOut(w, m, k) {
     const a = w.a, nx = k === 0 ? -1 : k === 1 ? 1 : 0, nz = k === 2 ? -1 : k === 3 ? 1 : 0;
     if (!OFF.on) { const v = Math.min(m, 3.2 * KDT + 0.04); a.x += nx * v; a.z += nz * v; return true; }   // (his own way goes on; he is led out beside it)
@@ -1185,6 +1193,7 @@ export function createCrews(ctx = {}) {
     try { keyCartUpdate(dt); } catch (e) { warn(e); }   // ── site9 ── the key stone's cart
     if (ownBlobs) blobs.begin();
     actors.update(dt);
+    if (BOR) for (const w of people) if (!w.gone) borClear(w);
     if (KEEP.length) for (const w of people) if (!w.gone) keepClear(w);   // ── h112 ── (after their steps: a way through the frame ends at its edge) ── /h112 ──
     // ── h131 ── (rule 19: the stone a mason dresses is not left lying in an act's ground while he is kept out of it — stage 08's
     // ambient altar masons stand where the pour's segment is; it comes back when the act ends) ── /h131 ──
@@ -1716,7 +1725,7 @@ export function createCrews(ctx = {}) {
   }
 
   const api = {
-    setCrews, setQuarry, caravan, trainees, cheer, update, reset, keepOut,
+    setCrews, setQuarry, caravan, trainees, cheer, update, reset, keepOut, borOut,
     lifeCount, lifeList, pickPerson, setLife(v) { LIFE.on = !!v; LIFE.key = ''; },   // ── site16 ── the life layer and the tap card
     setEnabled(v) { enabled = !!v; },
     setGangOnly(v) { gangOnly = !!v; actors.setGangOnly(gangOnly); },

@@ -2130,8 +2130,10 @@ function s12(S10, S7) {
   // the twelve seats on the kiyor's east half: six upper (morning), six lower (evening), each pair on one bearing (deg from east, toward south)
   const BEAR = [-62.5, -37.5, -12.5, 12.5, 37.5, 62.5];
   const seats = [];
-  for (const [row, y] of [['up', 21.9], ['down', 20.2]]) BEAR.forEach((b, i) => { const a = (b * Math.PI) / 180, k = (y - y0) / H, r = R0 + (R1 - R0) * k + 0.08; seats.push({ id: `seat:${row}${i + 1}`, row, i, n: seats.length, bear: b, x: r4(K.x + Math.cos(a) * r), z: r4(K.z + Math.sin(a) * r), y }); });
-  const rings = { sun: 22.6, moon: 21.2 };   // (the morning's full level over the upper row, the evening's between the rows — המחשה)
+  // ── maavar ── (29.12: the good laver, olam/kiyor12.js: its bowl is round and high on its foot, so both rows are on the bowl; r = its wall there)
+  const old = (() => { try { return /[?&]kiyor=yashan\b/.test(location.search); } catch (e) { return false; } })();
+  for (const [row, y, rw] of old ? [['up', 21.9], ['down', 20.2]] : [['up', 22.15, 2.25], ['down', 21.4, 1.87]]) BEAR.forEach((b, i) => { const a = (b * Math.PI) / 180, k = (y - y0) / H, r = rw || R0 + (R1 - R0) * k + 0.08; seats.push({ id: `seat:${row}${i + 1}`, row, i, n: seats.length, bear: b, x: r4(K.x + Math.cos(a) * r), z: r4(K.z + Math.sin(a) * r), y }); });
+  const rings = { sun: 22.6, moon: old ? 21.2 : 21.8 };   // (the morning's full level over the upper row, the evening's between the rows — המחשה)
   // the six stone stations east of the kiyor (spec v6): their places; each faces the kiyor; its low step's height by level
   const ST = [[-59.5, 15], [-58.5, 17], [-58, 19], [-58, 21], [-58.5, 23], [-59.5, 25]];
   const HT = { 1: [0, 0.25, 0, 0.25, 0, 0.25], 2: [0, 0.25, 0, 0.25, 0, 0.25], 3: [0.1, 0.5, 0.15, 0.6, 0.3, 0.1] };

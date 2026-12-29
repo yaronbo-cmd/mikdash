@@ -16,7 +16,7 @@
  *   fresh(lv, S12) · arc(S, seat, o) → { pts, land } · place(S, seat) · aim(S, seat, dyaw, dpitch) · lock(S, seat) → { grade | wet } ·
  *   test(S, 'morning' | 'evening') → { dry: [stations], fix: [seats] } · result(S) · save / load
  */
-export const DK = Object.freeze({ RANGE: 30, FORCE_T: 0.5, G: 9.8, V: { up: 3.8, down: 4.0, eve3: 3.6 }, TIP: 0.28, SLAB_T: 0.14 });
+export const DK = Object.freeze({ RANGE: 30, FORCE_T: 0.5, G: 9.8, V: { up: 3.8, down: 4.4, eve3: 4.0 }, TIP: 0.28, SLAB_T: 0.14 });
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const RAD = Math.PI / 180;
 

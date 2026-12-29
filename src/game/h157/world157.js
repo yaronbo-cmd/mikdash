@@ -4,6 +4,7 @@
 import { machta29 } from '../olam/kelim-olam.js';   // ── kelim29 ── (the silver pan we own)
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-10 ──
 import * as NISH from '../olam/tnu-nish.js';
+import { OLD } from '../olam/kiyor12.js';   // ── maavar ──
 import { panMesh } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
 import { ownPyre } from '../olam/tnu-beit.js';
@@ -32,7 +33,7 @@ export function sync(X, M) {
   if (key === W7.key) return; W7.key = key;
   while (g.children.length) g.remove(g.children[0]);
   const helped = (s && s.helped) || [];
-  if (TNUOT) try { const K = BOOK.s12 && BOOK.s12.kiyor; if (K) { let y = X.ground(K.x, K.z); if (!Number.isFinite(y) || y > K.y0) y = FL; NISH.kan(T, g, K.x, K.z, y, K.y0, K.r0, BOOK.s12.pit && BOOK.s12.pit.box); } } catch (e) { /* */ }
+  if (TNUOT && OLD) try { const K = BOOK.s12 && BOOK.s12.kiyor; if (K) { let y = X.ground(K.x, K.z); if (!Number.isFinite(y) || y > K.y0) y = FL; NISH.kan(T, g, K.x, K.z, y, K.y0, K.r0, BOOK.s12.pit && BOOK.s12.pit.box); /* ── maavar ── the good laver brings its own stone: h135/world.js */ } } catch (e) { /* */ }
   // the ash east of the kevesh (the child's, or the helper's)
   const ash7 = !!res.deshen || helped.includes('deshen');
   if (!TNUOT && ash7) { const a = new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); a.position.set(SB.deshen.place.x, FL + 0.25, SB.deshen.place.z); g.add(a); }

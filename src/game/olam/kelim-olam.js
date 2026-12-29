@@ -20,3 +20,10 @@ export function placeKelimOlam(scene) {
   try { globalThis.__KELIM29 = { n, list: OLAM29 }; } catch (e) { /* */ }
   return n;
 }
+
+/** a pan we own in place of a drawn one (43-machta-v3: the pan at +x, its handle at −x of the model): its pan's middle at the group's origin, the
+ *  handle along −x; silver = the pan of the ashes (Tamid 1:4 "מחתת כסף"), else gold (Yoma 4:4). Null when this round is off. */
+export function machta29(len = 1.6, silver = false) {
+  if (!kelim29()) return null;
+  return kliMesh('43-machta-v3', { len, metal: 1, onReady: (g) => { const m = g.children[0] && g.children[0].children[0]; if (m) m.position.x -= len * 0.34; if (silver) for (const q of g.userData.kli.mats) q.color.setRGB(1.08, 1.12, 1.18); } });
+}

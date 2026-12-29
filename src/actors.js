@@ -304,15 +304,17 @@ export function createActors(ctx) {
   // ── kelim29 (29.12.2026) ── ירון: "צריך להחליף את כל הכלים הישנים". A held vessel we own a model of is drawn by that model, in the very box
   //  the old one filled (its longest side, its floor, its middle; [file, metal, inner turn]); the old instance keeps only its contents (the
   //  blood, the coals). ?kelim29=0 or ?kelim=0 = the old vessels.
+  //  [file, metal, turn about y, turn about z]: the turn lays the model's long side along the old one's (a chisel's blade down, a pan forward)
   const KLI29 = { mizrak: ['42-mizrak-v3', 1], kaf: ['46-kaf-v4', 1], bazach: ['47-bazach-v3', 1], teni: ['48-teni-v3', 1], kuz: ['49-kuz-v3', 1],
-    kalpi: ['57-kalpi-v3', 0], machta: ['43-machta-v3', 1, -Math.PI / 2], machtaGold: ['43-machta-v3', 1, -Math.PI / 2] };
+    kalpi: ['57-kalpi-v3', 0], machta: ['43-machta-v3', 1, -Math.PI / 2], machtaGold: ['43-machta-v3', 1, -Math.PI / 2],
+    chisel: ['25-izmel-v4', 0, 0, -Math.PI / 2], torch: ['64-avuka-v3', 0], jar: ['35-kad-mayim-v4', 0], basket: ['k09-sal-netzarim', 0] };
   const K29 = { on: kelim29(), box: {}, pool: new Map(), seen: new Set(), g: null }; try { (globalThis.__K29 = globalThis.__K29 || []).push(K29); } catch (e) { /* */ }
   function box29(id) {
     if (K29.box[id]) return K29.box[id];
     const b = new THREE.Box3(), v = new THREE.Vector3();
     for (const q of ITEM_DEF[id].build()) { const P = q.attributes.position, B = q.attributes.aBone; for (let k = 0; k < P.count; k++) if (B.getX(k) < 0.5) b.expandByPoint(v.fromBufferAttribute(P, k)); }
     const z = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-    return (K29.box[id] = { len: Math.max(z.x, z.y, z.z), x: c.x, y: b.min.y, z: c.z });
+    return (K29.box[id] = { len: Math.max(z.x, z.y, z.z), x: c.x, y: c.y, z: c.z });
   }
   function kli29(key, id, x, y, z, yaw, tilt, sc) {
     const K = K29.on && KLI29[id]; if (!K) return false;
@@ -320,8 +322,8 @@ export function createActors(ctx) {
     if (!e || e.id !== id) {
       if (e) e.w.removeFromParent();
       if (!K29.g) { K29.g = new THREE.Group(); K29.g.name = 'kelim29-held'; scene.add(K29.g); }
-      const bx = box29(id), w = new THREE.Group(), k = kliMesh(K[0], { len: bx.len, metal: K[1], yaw: K[2] || 0 });
-      k.position.set(bx.x, bx.y, bx.z); w.add(k); w.rotation.order = 'YXZ'; K29.g.add(w); e = { id, w }; K29.pool.set(key, e);
+      const bx = box29(id), w = new THREE.Group(), r = new THREE.Group(), k = kliMesh(K[0], { len: bx.len, metal: K[1], onReady: (q) => { q.position.set(0, 0, 0); q.updateWorldMatrix(true, true); const c = new THREE.Box3().setFromObject(q.children[0]).applyMatrix4(q.matrixWorld.clone().invert()).getCenter(new THREE.Vector3()); q.position.copy(c).negate(); } });
+      r.position.set(bx.x, bx.y, bx.z); r.rotation.set(0, K[2] || 0, K[3] || 0); r.add(k); w.add(r); w.rotation.order = 'YXZ'; K29.g.add(w); e = { id, w }; K29.pool.set(key, e);   // (the model's middle on the old one's middle)
     }
     e.w.visible = true; e.w.position.set(x, y, z); e.w.rotation.set(tilt || 0, yaw || 0, 0); e.w.scale.setScalar(sc); K29.seen.add(key);
     return true;

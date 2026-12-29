@@ -1,6 +1,7 @@
 /* ── build 157 ── h157/world157.js — what the shift leaves in the world (§1.1 "links between the stations are physical"): the ash the
  * child set east of the kevesh, the pyre he built on the altar's east (the card's parts burn on it), the altar's fire, the moon's night.
  * Drawn from the shift's save (M.link(), M.shift().res) on every sync; a new shift starts clean. Not an act: its own group in the props. */
+import { machta29 } from '../olam/kelim-olam.js';   // ── kelim29 ── (the silver pan we own)
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-10 ──
 import * as NISH from '../olam/tnu-nish.js';
 import { panMesh } from '../olam/tnu-props.js';
@@ -74,7 +75,7 @@ export async function helperLive(X, M, h, wait) {
   try {
     if (h === 'deshen') {
       const D = SB.deshen, path = [[D.heap.x, TOP, D.heap.z], [D.heap.x - 2, TOP, 10], [D.heap.x - 2, FL, 40], [D.place.x, FL, D.place.z]];
-      const pan = TNUOT ? new T.Group().add(panMesh(T, 0.4, 0.2, '#B9BEC6', 0.7), NISH.coals(T, 0.7, 2, 18)) : new T.Mesh(new T.BoxGeometry(0.7, 0.12, 0.5), mat(T, '#B88A4A', { metalness: 0.6, emissive: '#FF6A20', emissiveIntensity: 0.25 })); pan.position.set(0.7, 1.4, 0); k.add(pan);
+      const pan = TNUOT ? new T.Group().add(machta29(1.6, true) || panMesh(T, 0.4, 0.2, '#B9BEC6', 0.7), NISH.coals(T, 0.7, 2, 18)) : new T.Mesh(new T.BoxGeometry(0.7, 0.12, 0.5), mat(T, '#B88A4A', { metalness: 0.6, emissive: '#FF6A20', emissiveIntensity: 0.25 })); pan.position.set(0.7, 1.4, 0); k.add(pan);
       const ash = TNUOT ? NISH.ashHeap(T, 0.95, 0.42, 3) : new T.Mesh(new T.ConeGeometry(0.8, 0.5, 9), mat(T, '#CFC8BC')); ash.position.set(D.place.x, FL + (TNUOT ? 0 : 0.25), D.place.z); ash.scale.setScalar(0.01); g.add(ash);
       X.shot(D.down.eye, D.down.aim, 0.6);
       for (let i = 0; i <= N; i++) {

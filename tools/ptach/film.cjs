@@ -1,0 +1,12 @@
+// node pf.cjs mode seconds endAt part parts   (film frames of one opening, stepped clock)
+const {chromium}=require('playwright'),fs=require('fs');let H=fs.readFileSync('/home/user/mikdash/dist/test.html','utf8');const i=H.indexOf('<script id="app">');H=H.slice(0,i)+`<script id="app"></script></body>`;
+const [,,M,SEC,E,K,KS]=process.argv,FPS=24,e=+E,dir=`/tmp/w/pf${M}/`;fs.mkdirSync(dir,{recursive:true});
+const T=[[.0,'הבונים מתאספים…'],[.30,'חוצבים אבנים…'],[.42,'מיישרים את הר הבית…'],[.54,'בונים את העזרות ואת ההיכל…'],[.66,'שותלים זיתים בהר המשחה…'],[.76,'עולי הרגל מגיעים…'],[.86,'מדליקים את המערכה…'],[.999,'ברוך הבא לירושלים']];
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:592}});p.on('pageerror',x=>console.log(x.message));
+await p.addInitScript(()=>{window.Worker=undefined;let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>ms>3000?0:st(f,ms,...a);const q=[];window.requestAnimationFrame=f=>q.push(f);window.STEP=t=>{const l=q.splice(0);for(const f of l)f(t)}});
+await p.route('**/x*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:H}));await p.goto('http://localhost/x?ptach='+M);await p.waitForTimeout(2500);
+await p.addStyleTag({content:'.load.or .inner{transition:none!important}'});
+await p.evaluate(m=>{const d=document.createElement('div');d.id='pl';d.textContent=['כניסה ראשונה','כניסה שנייה','כניסה שלישית'][m];d.style.cssText='position:fixed;z-index:99999;left:26px;top:20px;font:600 17px Heebo,sans-serif;color:#FFE9B8;text-shadow:0 1px 6px #000,0 0 2px #000;direction:rtl';document.body.appendChild(d)},+M);
+const N=Math.round(+SEC*FPS);for(let f=0;f<N;f++){const t=f/FPS,q=t>=e?1:.95*Math.min(1,Math.max(0,(t-1)/(e-1.3)));const own=f%+KS===+K;
+await p.evaluate(([t,q,T,e,own])=>{__TEINA(q*2-1);let x='';for(const a of T)if(q>=a[0])x=a[1];document.getElementById('lt').textContent=x;document.querySelector('.load .inner').style.opacity=t>e+.35?Math.max(0,1-(t-e-.35)/.45):1;document.getElementById('pl').style.opacity=Math.max(0,Math.min(1,(2.8-t)*2));const cv=document.querySelector('canvas');STEP(1000+t*1000)},[t,q,T,e,own]);
+if(own&&!(process.env.EV&&f%process.env.EV))await p.screenshot({path:dir+String(f).padStart(4,'0')+'.jpg',type:'jpeg',quality:94})}await b.close()})()

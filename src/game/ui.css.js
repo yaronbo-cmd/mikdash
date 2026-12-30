@@ -558,6 +558,7 @@ button.gm-row{min-height:44px}
 @keyframes gm-lvup{25%{transform:scale(1.6);color:var(--gm-gold-hi)}}
 .gm-xp:not(.gm-hidden) ~ .gm-name{display:none}
 .gm-modal,.gm-mo{z-index:8}   /* above the twin's thumbs (z 3–5) */
+.gm.modal-open{z-index:92}   /* (30.12: a card is above a work's own canvas, z 55–72: its button answers) */
 @media (orientation: landscape) and (min-width: 640px){
   .gm{--hud-tab:50px;--hud-tw:calc(var(--hud-tab) * 5 + 14px);--hud-mw:50px;--hud-pr:calc(env(safe-area-inset-right,0px) + 12px)}
   .gm-top,.gm-top.gm-tight,.gm-top.gm-tighter{padding:calc(env(safe-area-inset-top,0px) + 6px) var(--hud-pr) 0 calc(env(safe-area-inset-left,0px) + 10px);gap:6px;align-items:center}

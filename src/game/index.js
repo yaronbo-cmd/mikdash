@@ -566,14 +566,14 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── hook20 ── ("המסביב", docs/WAVE20-BRIEF.md) the tabs' real badges (G.seen), today's work and the days, the end chain after a course / a stage,
   // the daily riddle's payment, the slots' key. The rules: hooks/around.js · riddle.js · endchain.js; the DOM: around-ui.js · riddle-ui.js.
   let EC = null;
-  const dayNow20 = () => AR20.dayOf(now());
+  const nightNow20 = () => AR20.dayOf(now());
   const doneN20 = () => STAGES.filter((x) => S.isDone(G, x.id)).length;
   function around20(type, d) {
     if (!G || G.demo) return;
     AR20.ensure(G);
-    if (type === 'sheet') { if (d === 'daily' || d === 'crews' || d === 'book' || d === 'store') { AR20.opened(G, d, { riddleDay: dayNow20() }); persist(); try { ui.refresh(); } catch (e) { /* the HUD's */ } } return; }
+    if (type === 'sheet') { if (d === 'daily' || d === 'crews' || d === 'book' || d === 'store') { AR20.opened(G, d, { riddleDay: nightNow20() }); persist(); try { ui.refresh(); } catch (e) { /* the HUD's */ } } return; }
     let craft = 'סתתים'; try { craft = (JU && JU.xp && JU.xp.cur().craft) || craft; } catch (e) { /* juice's */ }
-    AR20.event(G, type, d || {}, { day: dayNow20(), craft });
+    AR20.event(G, type, d || {}, { day: nightNow20(), craft });
     if (type === 'jobDone' || type === 'course' || type === 'dinar' || type === 'riddleSolved') { try { ui.refresh(); } catch (e) { /* the HUD's */ } }
     if (!EC || G.ftue < 99) return;
     if (type === 'course' && d && d.by !== 'crew' && !d.away) {
@@ -598,8 +598,8 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
       score: () => SCR.get(), golds: () => SCR.stats().gold, act,
       music: () => globalThis.__BH_MUSIC,
       mishmar: () => (G.mishmar ? MISHMAROT[G.mishmar - 1] : ''),
-      tomorrow: () => { const rs = RD20.tomorrow(dayNow20(), doneN20()); return AR20.tomorrowLine(G, rs); },
-      tomorrowTitle: () => RD20.tomorrow(dayNow20(), doneN20()),   // ── board21 ── (the locked silhouette's title)
+      tomorrow: () => { const rs = RD20.tomorrow(nightNow20(), doneN20()); return AR20.tomorrowLine(G, rs); },
+      tomorrowTitle: () => RD20.tomorrow(nightNow20(), doneN20()),   // ── board21 ── (the locked silhouette's title)
       emit: (t, d) => emit(t, d),
       // (the world's own craft may stand armed and waiting for the first touch — a key stone, a job — so a running job is not a reason to wait;
       //  a modal, a card, a coin, the course's camera beat and a touch in the last 1.2 s are. A stage waits 6 s for its own cards to open first)
@@ -1033,6 +1033,10 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   function wageToast(d) { ui.toast({ icon: 'silver', title: `${T.wage} · ${T.streak(d.streak)}`, body: Object.entries(d.wage).map(([k, v]) => `${isoNum(v, true)} ${RES[k].n}`).join(' · '), ms: 5200 }); ui.flashRes(Object.keys(d.wage)); }
 
   /* ───────── the real clock: time of day, rain at night (Ta'anit 23a) ───────── */
+  let wetNow = false, nightNow = false;
+  /** the rain and the night's sounds, unless a work holds its own daylight (olam/tnu-zman.js zmanHold: the fence is built in the morning) */
+  function sky() { const own = !!globalThis.__ZHOLD; W.rain(wetNow && !own); sfx.ambience(S.allDone(G) ? 'crowd' : own ? null : wetNow ? 'rain' : nightNow ? 'night' : null); }
+  globalThis.__SKYSYNC = () => { if (b157Hold || opt.fixedTime || !tod) return; if (!globalThis.__ZHOLD) W.setTimeOfDay(tod); sky(); };
   let endHold = false;   // ── h129 ── ── /h129 ──
   function syncTime() {
     const h = new Date(now()).getHours();
@@ -1049,8 +1053,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     // from Pesach to after Shemini Atzeret, about a third of winter's nights; each night decided by its date (src/weather.js), the
     // same for every player and every reload. A dry night: the moon at its phase and the stars (main.js world12), a quiet bed
     const nt = night ? nightOf(now()) : null, wet = !!(nt && nt.rain);
-    W.rain(wet);
-    sfx.ambience(S.allDone(G) ? 'crowd' : wet ? 'rain' : night ? 'night' : null);
+    wetNow = wet; nightNow = night; sky();
     if (wet && !G.story.rain) storyWait = 'rain';   // told once, on the first rainy night, at the next calm moment
     // ── /world12 ──
     emit('timeOfDay', k);
@@ -1058,7 +1061,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   /* A story that is not urgent waits until nothing is open and the player has not struck for a few seconds. */
   let storyWait = null;
   function calmStory() {
-    if (!storyWait || G.ftue < 99 || whole || momentBusy || ui.busy || tNow() - hero.lastImpact < 6 * F) return;
+    if (!storyWait || G.ftue < 99 || whole || momentBusy || ui.busy || (H9 && H9.acting()) /* (30.12: the rain's card opened over a work, under its canvas: it could not be closed) */ || tNow() - hero.lastImpact < 6 * F) return;
     const k = storyWait; storyWait = null;
     if (k === 'rain' && !G.story.rain) { G.story.rain = 1; persist(); ui.storyCard(STORY.rain, 'פרט אמיתי'); }
     if (k && k.plan) { const d = stageById(k.plan), P = PROJ[k.plan]; ui.storyCard({ t: `התוכנית · ${d.n}`, q: d.card.q, ref: d.card.ref, d: `${d.card.d} בתוכנית: ${P.C} נדבכים, ${P.C * P.P} אבנים${P.fin.length ? `, ואחריהם ${P.fin.map((f) => f.n).join(', ')}` : ''}.` }, 'המידות הן התוכנית'); }

@@ -12,6 +12,7 @@ import { act3d } from '../h139/act3d.js';
 import { stepOf, mats3 } from './world3.js';
 import { B3 } from './ring.js';
 import { makeCrew } from '../h146/slice2.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { zmanHold } from '../olam/tnu-zman.js';   // (30.12: the steps are laid in the morning too; on the real night nothing was seen)
 import { lowEye, floorAt, ringBand } from './cam.js';
 
 const TOL = HERO_K < 1 ? 14 : 20;   // (bamai-2: the eye stands farther, the men are whole; the same slack in the world)
@@ -80,7 +81,7 @@ export const MAALOT_ACT = {
     }
     const BTN = () => ({ x: A0.W - 92, y: A0.H - 92, r: 46 });
     const def = {
-      build(A) { A0 = A; S.unlow = lowEye(X, ringBand); const sp = MAALOT_ACT.stand(); A.stand = { x: sp.x, z: sp.z }; },
+      build(A) { A0 = A; zmanHold('boker'); S.unlow = lowEye(X, ringBand); const sp = MAALOT_ACT.stand(); A.stand = { x: sp.x, z: sp.z }; },
       cam() { const sp = MAALOT_ACT.stand(); return { eye: [sp.x + 6, base + 6, sp.z + 6], aim: [Sx.x1 - 3, base + 1, zc] }; },
       ready() { stoneStart(); },
       claim(f, A) {
@@ -104,7 +105,7 @@ export const MAALOT_ACT = {
         A.seg({ x: w.x, y: w.y - 24 }, { x: w.x, y: w.y + 24 }, ok ? '#7CFF8A' : '#FFE27A', 3);
       },
       at() { const s = stepOf(ks[Math.min(1, S.i)]); return { x: s.face, y: base + s.top + 0.5, z: zc }; },
-      dispose() { try { if (S.crew) S.crew.dispose(); } catch (e) { /* */ } try { lens(S.fov0); } catch (e) { /* */ } try { if (S.unlow) S.unlow(); } catch (e) { /* */ } for (const t of S.timers) clearTimeout(t); },
+      dispose() { zmanHold(null); try { if (S.crew) S.crew.dispose(); } catch (e) { /* */ } try { lens(S.fov0); } catch (e) { /* */ } try { if (S.unlow) S.unlow(); } catch (e) { /* */ } for (const t of S.timers) clearTimeout(t); },
       dbg: () => ({ step: S.step, i: S.i, pts: S.pts, gap: S.cur && S.step === 'align' ? +gap().toFixed(1) : null, log: S.log.slice(-4) }),
     };
     const act = act3d(m, X, def);

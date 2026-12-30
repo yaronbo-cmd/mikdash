@@ -154,6 +154,9 @@
   .load.or .inner { position: relative; text-shadow: 0 1px 3px rgba(8, 10, 30, 0.85), 0 0 18px rgba(8, 10, 30, 0.6); }
   .load.or .k { color: #FFD684; } .load.or .m, .load.or .lt { color: #F0DDBD; }
   .load.or .lt { margin-top: 14px; }
+  /* ── uvdot ── the true facts of the loading page; room for the longest one, so that the page does not jump when they change */
+  .load.or .fx-boot { margin: 16px auto 0; max-width: min(86vw, 440px); min-height: 10.2em; font: 500 16px/1.55 "Heebo", system-ui, sans-serif; transition: opacity 0.4s; }
+  .load.or .fx-boot b { display: block; font-size: 12px; letter-spacing: 0.4px; color: #FFD684; margin-bottom: 4px; } .load.or .fx-boot small { display: block; margin-top: 6px; font-size: 12px; opacity: 0.8; }
   @media (min-aspect-ratio: 105/100) { .load.or { justify-items: start; } .load.or .inner { width: 44vw; margin-inline-start: 3vw; padding: 0; } .load.or .t { font-size: clamp(30px, 5.2vw, 72px); } }
   @media (max-aspect-ratio: 105/100) { .load.or { align-items: end; } .load.or .inner { padding-bottom: 9vh; } }
 

@@ -80,5 +80,24 @@
     if (!document.getElementById('load')) { clearInterval(iv); removeEventListener('resize', size); if (wk) wk.terminate(); if (url) URL.revokeObjectURL(url); }
   }, 150);
   window.__TEINA = function (p) { tell(0.5 + 0.5 * p); };
+  /* ── uvdot (30.12.2026) ── true facts, already while the game is on its way. ירון 30.12: "אני צריך מאות כאלה טקסטי מידע מאומתים שיהיה מעניין ולא יחזור על עצמו".
+   * All of content/facts.json (tools/uvdot.py). What was shown is kept in this browser under one name for every build and link (SEEN, also read by the game's own
+   * facts, src/game/facts.js): nothing comes twice until all of them were seen. */
+  var FX = '__UVDOT__', SEEN = 'mikdash_uvdot';
+  try { FX = JSON.parse(FX); } catch (e) { FX = []; }
+  function fact() {
+    var el = document.getElementById('load'), i, a, seen = [], has = {}, left = []; if (!el || !FX.length || /\bgone\b/.test(el.className)) return;
+    try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]'); if (!Array.isArray(seen)) seen = []; } catch (e) { seen = fact.mem || []; }
+    for (i = 0; i < seen.length; i++) has[seen[i]] = 1;
+    for (i = 0; i < FX.length; i++) if (!has[FX[i][0]]) left.push(FX[i]);
+    if (!left.length) { seen = seen.slice(-60); has = {}; for (i = 0; i < seen.length; i++) has[seen[i]] = 1; for (i = 0; i < FX.length; i++) if (!has[FX[i][0]]) left.push(FX[i]); if (!left.length) left = FX; }   // (all were seen: over again, the last ones last)
+    a = left[Math.floor(Math.random() * left.length)]; seen.push(a[0]); fact.mem = seen; try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch (e) { /* storage */ }
+    window.__UVDA = { id: a[0], he: a[1], ref: a[2] };
+    var inn = el.querySelector('.inner'), b = inn.querySelector('.fx-boot'), first = !b; if (first) { b = document.createElement('div'); b.className = 'fx-boot'; inn.appendChild(b); }
+    function put() { b.textContent = ''; [['b', 'פרט אמיתי · טיוטה'], ['span', a[1]], ['small', a[2]]].forEach(function (k) { var e = document.createElement(k[0]); e.textContent = k[1]; b.appendChild(e); }); b.style.opacity = 1; }
+    if (first) put(); else { b.style.opacity = 0; setTimeout(put, 450); }
+    setTimeout(fact, 5000 + 380 * a[1].split(' ').length);   // (time to read it, for a child)
+  }
+  fact();
   box.className += ' or'; var lt = document.getElementById('lt'); if (lt) lt.textContent = 'הבונים מתאספים…';
 })();

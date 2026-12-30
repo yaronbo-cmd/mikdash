@@ -8,6 +8,8 @@
  *   metziltayim() a pair of bronze cymbals { a, b }: each a dish whose hollow looks along +z, a leather loop behind · chalil() two reed pipes, lips at 0, along +z.
  * Everything round, nothing bought. Pure geometry, one copy of each kept and cloned. */
 import * as THREE from 'three';
+import { kliMesh } from '../../dmuyot/kelim.js';   // ── kelim29 ──
+import { kelim29 } from '../kelim-olam.js';
 const V2 = (P) => P.map(([x, y]) => new THREE.Vector2(x, y)), M = {};
 const mat = (k, o) => M[k] || (M[k] = new THREE.MeshStandardMaterial(o));
 function grain(k, a, b, n = 34) {   // wood: long fibres, a knot or two
@@ -49,7 +51,7 @@ const ayil = once('ayil', () => {   // a ram's horn, bent
   g.userData.hold = [0.22, 0.5]; g.userData.lift = [-0.03, -0.035]; g.userData.r = 0.045; return g;
 });
 const strings = (g, n, f, r = 0.0055) => { const up = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(); for (let i = 0; i < n; i++) { const [a, b] = f(i / (n - 1)), A = new THREE.Vector3(...a), B = new THREE.Vector3(...b); d.subVectors(B, A); const o = put(g, new THREE.CylinderGeometry(r * (1.15 - 0.5 * i / n), r * (1.15 - 0.5 * i / n), d.length(), 6), gut()); o.position.copy(A).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(up, d.clone().normalize()); o.castShadow = false; } };
-export const kinor = once('kinor', () => {
+const kinor0 = once('kinor', () => {
   const g = new THREE.Group(), w = grain('cypress', '#B4703A', '#5E3012'), w2 = grain('olivewood', '#7E4A24', '#3A1E0C');
   const s = new THREE.Shape(); s.moveTo(-0.33, 0.13); s.quadraticCurveTo(0, 0.2, 0.33, 0.13); s.bezierCurveTo(0.42, -0.06, 0.3, -0.24, 0, -0.25); s.bezierCurveTo(-0.3, -0.24, -0.42, -0.06, -0.33, 0.13);
   const b = new THREE.ExtrudeGeometry(s, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.032, bevelSegments: 5, curveSegments: 22 }); b.translate(0, 0, -0.045); { const u = b.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getY(i) * 1.2, u.getX(i) * 1.2); } put(g, b, w);
@@ -60,7 +62,7 @@ export const kinor = once('kinor', () => {
   strings(g, 10, (t) => [[X(t, 0.27), -0.09, 0.106], [X(t, 0.5), 0.74 - X(t, 0.5) * -0.04, 0.038]]); for (let i = 0; i < 10; i++) { const x = X(i / 9, 0.5); put(g, new THREE.TorusGeometry(0.027, 0.009, 6, 14), leather(), [x, 0.74 + x * 0.04, 0.012], [0, Math.PI / 2, 0]); }
   g.userData.top = 0.74; return g;
 });
-export const nevel = once('nevel', () => {
+const nevel0 = once('nevel', () => {
   const g = new THREE.Group(), w = grain('algum', '#8A4A2A', '#3E1C0C'), w2 = grain('olivewood', '#7E4A24', '#3A1E0C'), skin = mat('skin', { color: '#D9B27C', roughness: 0.7 });
   const body = put(g, new THREE.SphereGeometry(1, 34, 24), w); body.scale.set(0.4, 0.36, 0.2); put(g, new THREE.CircleGeometry(1, 40).scale(0.355, 0.315, 1), skin, [0, 0, 0.098]); put(g, new THREE.CircleGeometry(0.06, 28), mat('hole', { color: '#1E0F06', roughness: 1 }), [0, 0.1, 0.0995]); put(g, new THREE.TorusGeometry(0.062, 0.009, 8, 30), w2, [0, 0.1, 0.099]); for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; put(g, new THREE.SphereGeometry(0.0105, 8, 6), leather(), [0.338 * Math.cos(a), 0.298 * Math.sin(a), 0.1]).castShadow = false; } const rim = put(g, new THREE.TorusGeometry(1, 0.045, 10, 48).scale(0.365, 0.325, 0.5), w2, [0, 0, 0.094]); rim.castShadow = false; body.scale.z = 0.2;
   { const P = body.geometry.attributes.position; for (let i = 0; i < P.count; i++) if (P.getZ(i) > 0.46) P.setZ(i, 0.46); body.geometry.computeVertexNormals(); }
@@ -70,14 +72,37 @@ export const nevel = once('nevel', () => {
   strings(g, 12, (t) => [[X(t, 0.34), -0.13, 0.136], [X(t, 0.58), 1.04 + X(t, 0.58) * 0.06, 0.042]]); for (let i = 0; i < 12; i++) { const x = X(i / 11, 0.58); put(g, new THREE.TorusGeometry(0.031, 0.009, 6, 14), leather(), [x, 1.04 + x * 0.06, 0.012], [0, Math.PI / 2, 0]); }
   g.userData.top = 1.04; return g;
 });
-export function metziltayim() {
+function metziltayim0() {
   const one = once('cym', () => { const g = new THREE.Group(), P = [[0, -0.075], [0.045, -0.072], [0.075, -0.052], [0.095, -0.028], [0.13, -0.022], [0.2, -0.014], [0.27, -0.003], [0.285, 0.004]]; put(g, new THREE.LatheGeometry(V2(P), 48), bronze(), null, [Math.PI / 2, 0, 0]); for (const r of [0.15, 0.205, 0.25]) put(g, new THREE.TorusGeometry(r, 0.0035, 6, 44), bronze(), [0, 0, -0.018 + (r - 0.15) * 0.13]); put(g, new THREE.TorusGeometry(0.05, 0.011, 8, 20, Math.PI), leather(), [0, 0, -0.07], [-Math.PI / 2, 0, 0]); return g; });
   return { a: one(), b: one() };
 }
-export const chalil = once('chalil', () => {
+const chalil0 = once('chalil', () => {
   const g = new THREE.Group(), reed = mat('reed', { color: '#D9B46C', roughness: 0.5 }), dark = mat('hole', { color: '#1E0F06', roughness: 1 }), th = mat('thread', { color: '#8E3F2E', roughness: 0.9 });
   for (const k of [-1, 1]) { const p = new THREE.Group(); p.rotation.y = k * 0.1; p.position.x = k * 0.012; g.add(p); put(p, new THREE.LatheGeometry(V2([[0.008, 0], [0.012, 0.01], [0.013, 0.09], [0.022, 0.1], [0.024, 0.13], [0.021, 0.15], [0.022, 0.8], [0.03, 0.86], [0.032, 0.88], [0.02, 0.875]]), 20), reed, null, [Math.PI / 2, 0, 0]); for (const z of [0.12, 0.34, 0.6]) put(p, new THREE.TorusGeometry(0.0235, 0.006, 6, 18), th, [0, 0, z]); for (let i = 0; i < 5; i++) put(p, new THREE.CircleGeometry(0.008, 12), dark, [0, 0.0228, 0.4 + i * 0.075], [-Math.PI / 2, 0, 0]); }
   g.userData.hold = [0.44, 0.5]; g.userData.r = 0.025; return g;
 });
 /** the plectrum in the kinor player's fingers */
 export const makash = once('makash', () => { const g = new THREE.Group(); put(g, new THREE.SphereGeometry(1, 14, 10).scale(0.026, 0.07, 0.008), mat('bone', { color: '#F1E4C4', roughness: 0.4 })); return g; });
+
+/* ── kelim29 (29.12.2026) ── ירון: "צריך להחליף את כל הכלים הישנים". The lyre, the harp, the cymbals and the pipes are drawn by the models we
+ * own (assets/kelim/60–63, packed by tools/meshy-pack.mjs), each laid into the very frame of the drawn one above, so that nagan.js puts it at the
+ * same lips and hands: the lyre and the harp fill the drawn one's box (its longest side, its floor, its middle); a cymbal's hollow looks along +z
+ * with its loop behind; the aulos is two of our pipes, the mouth at 0, away along +z, as the drawn pair. A model is a fresh copy each call (an
+ * empty group must not be cloned before its model is parsed). ?kelim29=0 or ?kelim=0 = the drawn ones. */
+const BOX29 = {};
+function inBox(id, proc, key) {
+  const g0 = proc(); if (!kelim29()) return g0;
+  let B = BOX29[key]; if (!B) { const b = new THREE.Box3().setFromObject(g0), z = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); B = BOX29[key] = { len: Math.max(z.x, z.y, z.z), x: c.x, y: b.min.y, z: c.z }; }
+  const g = new THREE.Group(), k = kliMesh(id, { len: B.len }); k.position.set(B.x, B.y, B.z); g.add(k); g.userData = { ...g0.userData, kelim29: id };
+  return g;
+}
+export const kinor = () => inBox('60-kinor-v3', kinor0, 'kinor');
+export const nevel = () => inBox('61-nevel-v3', nevel0, 'nevel');
+function cym29() { const g = new THREE.Group(), r = new THREE.Group(); r.rotation.x = -Math.PI / 2; g.add(r); r.add(kliMesh('62-metziltayim-v3', { len: 0.57, metal: 0.8 })); return g; }   // (the drawn one: 0.285 round, its rim at z 0)
+export function metziltayim() { return kelim29() ? { a: cym29(), b: cym29() } : metziltayim0(); }
+export function chalil() {
+  const g0 = chalil0(); if (!kelim29()) return g0;
+  const g = new THREE.Group();
+  for (const k of [-1, 1]) { const p = new THREE.Group(); p.rotation.y = k * 0.1; p.position.x = k * 0.012; g.add(p); const q = kliMesh('63-chalil-v3', { len: 0.88, yaw: Math.PI / 2 }); q.position.set(0, -0.026, 0.44); p.add(q); }   // (its mouthpiece end, +x of the model, turned to the lips; 0.88 long as the drawn reeds)
+  g.userData = { ...g0.userData, kelim29: '63-chalil-v3' }; return g;
+}

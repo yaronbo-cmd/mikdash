@@ -1,4 +1,5 @@
 import { soilTex, marbleTex } from './game/olam/tnu-props.js'; import { endMat } from './game/olam/tnu-even.js';   // ── tzevet-10 ──
+import { placeKelimOlam } from './game/olam/kelim-olam.js';   // ── kelim29 ──
 import { OR } from './game/olam/tnu-or.js';
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
@@ -724,6 +725,7 @@ async function boot() {
     requestShadow: () => { renderer.shadowMap.needsUpdate = true; },
     setPhase: (ph) => { phase = ph; life.setPhase(ph); if (nightG) nightG.visible = TIMES[curTime].night && ph === 'complete'; },
   });
+  try { placeKelimOlam(scene); } catch (e) { console.warn('[kelim29]', e && e.message); }   // ── kelim29 ── (the world's vessels that were boxes: olam/kelim-olam.js)
   // ── avodah3d ── (Life agent) world.avodah, PROJECT.md §12: kohanim, Levites, pilgrims, animals, pens and the service.
   // It is advanced inside life.update (so the loop, __T.step and __T.render all move it); its transparent helpers join
   // life.fx (hidden during the AO pass). Exposed as stages.avodah (the game reaches it through the world) and __T.avodah.

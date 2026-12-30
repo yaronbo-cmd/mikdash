@@ -195,3 +195,9 @@ globalThis.__KELIM_FILES = {
   '27-masor-v4': V27, '28-garzen-v4': V28, '29-kne-mida-v4': V29, '35-kad-mayim-v4': V35, '36-sulam-v4': V36, '37-alunka-v4': V37, '38-galgelet-v4': V38, '39-kaf-tayachim-v4': V39, '40-et-v4': V40, '41-megila-v4': V41, '42-mizrak-v3': V42, '43-machta-v3': V43, '44-mazleg-v4': V44, '45-mafteach-v3': V45, '46-kaf-v4': V46, '47-bazach-v3': V47, '48-teni-v3': V48, '49-kuz-v3': V49, '50-tzlochit-v3': V50, '51-sefel-v3': V51, '52-kad-shemen-v3': V52, '54-psachter-v3': V54, '55-magrefa-v3': V55, '56-sakin-v3': V56, '57-kalpi-v3': V57, '58-chatzotzra-v3': V58, '59-shofar-v4': V59, '64-avuka-v3': V64, '65-lulav-v3': V65, '71-shulchan-shayish-v3': V71, '76-shofar-nedava-v3': V76, '81-dfus-lechem-hapanim-v1': V81, '82-tanur-v1': V82,   // ── tzevet-9 ──
   '74-manof-galgal-v4': B74, '75-agala-v4': B75, '77-chatzuvat-harama-v3': B77, '78-kanenet-v3': B78, '79-mizchelet-avanim-v3': B79,   // ── m168g ── the big tools
 };
+// ── kelim29 (29.12.2026) ── the Levites' instruments we own (olam/leviim/kelei-shir.js draws them in place of the drawn ones; ?kelim29=0 = as before)
+import V60 from '../../../assets/kelim/60-kinor-v3.glb';
+import V61 from '../../../assets/kelim/61-nevel-v3.glb';
+import V62 from '../../../assets/kelim/62-metziltayim-v3.glb';
+import V63 from '../../../assets/kelim/63-chalil-v3.glb';
+Object.assign(globalThis.__KELIM_FILES, { '60-kinor-v3': V60, '61-nevel-v3': V61, '62-metziltayim-v3': V62, '63-chalil-v3': V63 });

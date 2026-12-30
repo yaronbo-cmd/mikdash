@@ -4,6 +4,7 @@
 import { mound, flameMesh, lumps, coalLook, panMesh, bowlMesh, tableMesh, charred } from './tnu-props.js';
 import { share } from './tnu-ezrach.js';
 import { kliMesh } from '../dmuyot/kelim.js';
+import { machta29 } from './kelim-olam.js';   // ── kelim29 ──
 import { ambientDmut } from '../dmuyot/index.js';
 
 const WOOD = { teena: '#8F887C', egoz: '#6B4A2E', shemen: '#7E6A44' };
@@ -62,7 +63,7 @@ export function w9(T, g, { did, link, st, S3, TOP, FL }) {
   if (link.caravan) for (let i = 0; i < 12; i++) put(g, logOf(T, 2.6, 0.22, ['teena', 'egoz', 'shemen'][i % 3], 0, i + 9), -27, FL + 0.22 + Math.floor(i / 4) * 0.4, 44 + (i % 4) * 0.46, 0.03 * Math.sin(i * 3));
 }
 export function w10(T, g, { did, st, S4, HF, FL }) {   // (the menorah's flames are the House's own: tnu-beit sets the lamps)
-  if (did('machta')) { const P = S4.machta.pour; put(g, panMesh(T, 0.48, 0.24, '#C9A23A', 0.75), P.x, FL, P.z); put(g, coals(T, 0.85, 3, 22), P.x, FL + 0.06, P.z); }
+  if (did('machta')) { const P = S4.machta.pour; put(g, machta29(1.8) || panMesh(T, 0.48, 0.24, '#C9A23A', 0.75), P.x, FL, P.z); put(g, coals(T, 0.85, 3, 22), P.x, FL + 0.06, P.z); }   // ── kelim29 ── (the gold pan we own)
   // (the shewbread is the House's own, on its table)
   const n = Math.min(10, Object.keys(st.shelf || {}).length), B = S4.benachiya.door; for (let i = 0; i < n; i++) put(g, vessel('52-kad-shemen-v3', 0.62, {}), B.x - 1.2 + (i % 5) * 0.62, FL, B.z + 0.7 + Math.floor(i / 5) * 0.7, i);
 }

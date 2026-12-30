@@ -1,18 +1,40 @@
-# the loading page's House of light: 9,000 of the points of assets/or/bayit.bin (the game's own walls) that are seen from the front -> assets/or/teina.bin
-# each point 4 bytes: x, y, z ten bits each over the box, two bits of class (0 stone in light, 1 gold, 2 stone in shade, 3 the lamp's fire within)
+# The loading page's pictures and points (src/teina.js). In: two pictures of the game itself from one eye, sunrise, with the House and without it (tools/teina/im.jpg, bli.jpg;
+# eye 300,96,30 looks at -80,60,-66, fov 35, 1920x1200). Out: assets/or/teina-yom.webp (Jerusalem at sunrise, no House), teina-layla.webp (the same at night),
+# teina-bayit.webp (the House alone), teina.bin (its points, from the ground up: x 11 bits, y 11 bits, kind 2 bits; then the lamps of the city's windows, kind 3).
 import numpy as np
-R='/home/user/mikdash/assets/or/';b=np.fromfile(R+'bayit.bin',np.uint8);n=len(b)//10;rng=np.random.default_rng(37)
-P=b[:n*6].view('<u2').reshape(-1,3)/65535*np.array([600.,200.,900.])+np.array([-310.,-60.,-490.]);q=b[n*6:].reshape(-1,4);N=q[:,:3].view(np.int8)/127;K=q[:,3]&3;E=q[:,3]>>2
-m=(P[:,0]>-180)&(P[:,0]<-52)&(abs(P[:,2])<57)&(P[:,1]>15.5);P,N,K,E=P[m],N[m],K[m],E[m]
-def seen(az,el,s=1.3):
-    a,e=np.radians(az),np.radians(el);d=np.array([np.cos(e)*np.cos(a),np.sin(e),np.cos(e)*np.sin(a)]);r=np.cross([0,1,0],d);r/=np.linalg.norm(r);u=np.cross(d,r)
-    i=np.floor(P@r/s).astype(int)+200;j=np.floor(P@u/s).astype(int)+200;Z=P@d;D=np.full((400,400),-1e9);np.maximum.at(D,(i,j),Z);D=np.max([np.roll(D,(a,c),(0,1)) for a in(-1,0,1) for c in(-1,0,1)],0)
-    return (Z>D[i,j]-5)&((N@d>-.05)|(E>0))
-v=seen(-20,9)&seen(-32,9);x,y,z=P.T
-w=np.where(x>-82,1.,.42)*np.where(E>0,1.9,.8)*np.where(K==1,1.5,1);w[(y<23)&(x>-76)]*=2.2;w[y>104]*=1.5;w[~v]=0
-i=rng.choice(len(P),9000,False,p=w/w.sum());P,N,K=P[i],N[i],K[i];L=N@np.array([.72,.42,-.55]);c=np.where(K==1,1,np.where(L>.3,0,2));
-# the open doorway: an even warm light within (the few points of what is seen through it made no shape)
-k=(abs(P[:,2])<10.5)&(P[:,1]<62)&(P[:,1]>22.5)&(P[:,0]<-79);P,c=P[~k],c[~k];m=9000-len(P);u=rng.random((m,2));P=np.r_[P,np.c_[np.full(m,-84.),22.5+39*u[:,0],-9.6+19.2*u[:,1]]];c=np.r_[c,np.full(m,3)]
-i=np.argsort(P[:,1]+rng.normal(0,7,len(P)));P,c=P[i],c[i]   # (from the ground up: the order they come in)
-lo=np.array([-180.,15.5,-57.]);sz=np.array([128.,101.5,114.]);t=np.round((P-lo)/sz*1023).clip(0,1023).astype(np.uint32)
-(t[:,0]|t[:,1]<<10|t[:,2]<<20|c.astype(np.uint32)<<30).astype('<u4').tofile(R+'teina.bin');print(np.bincount(c),P.max(0))
+from PIL import Image, ImageFilter
+A=np.asarray(Image.open('tools/teina/im.jpg').convert('RGB')).astype(float)/255; B=np.asarray(Image.open('tools/teina/bli.jpg').convert('RGB')).astype(float)/255; H,W,_=B.shape; rng=np.random.default_rng(5)
+blur=lambda a,r: np.asarray(Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(r))).astype(float)/255
+# the golden chamber that stayed when the House was taken away: covered with the city beside it
+B=B.copy(); B0=B.copy(); B[540:712,562:680]=B0[540:712,700:818]; B[640:762,562:594]=B0[640:762,784:816]
+# the House alone: where the two pictures differ, one whole shape
+D=np.abs(A-B0).max(2); y,x=np.mgrid[:H,:W]; box=(x>352)&(x<900)&(y>300)&(y<775); m=((D>0.06)&box).astype(float)
+P=Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.MinFilter(13)); m=np.asarray(P)>127
+for r in range(H):   # (inside its outline nothing is missing)
+    k=np.flatnonzero(m[r]);
+    if len(k)>60: m[r,k[0]:k[-1]+1]=True
+gate=(x>583)&(x<782)&(y>708); same=(D<0.035)&(y>690); m&=~(gate|same&(y>735)); m=np.asarray(Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.MedianFilter(7)))>127
+al=blur(m.astype(float),1.0); C=np.dstack([A,al]); x0,x1,y0,y1=340,912,300,780
+def grade(a,k=1.22,s=1.12): l=a.mean(2,keepdims=True); a=l+(a-l)*s; return np.clip((a-0.62)*k+0.55,0,1)
+YOM=grade(B,1.22,1.0); YOM*=1-0.10*np.clip((y-700)/500,0,1)[...,None]; C[...,:3]=np.clip(grade(A,1.05,1.12)+1.1*(blur(A,1)-blur(A,26)),0,1)
+# the sky: from the top down to the first thing that is not sky
+L=blur(B,1.2).mean(2); g=np.abs(np.diff(L,axis=0,prepend=L[:1])); sky=np.zeros((H,W),bool)
+for c in range(W): k=np.flatnonzero((g[330:,c]>0.022)); e=330+(k[0] if len(k) else 100); sky[:min(e,446),c]=True
+sk=blur(sky.astype(float),1.6)[...,None]; t=(y/440.)[...,None].clip(0,1)
+l=grade(B,1.35,1).mean(2,keepdims=True); hi=np.clip((l-blur(l[...,0],40)[...,None])*3,-0.2,1)
+N=(l**1.5)*np.array([0.17,0.25,0.46])+np.array([0.010,0.018,0.045]); N*=0.72+0.5*(1-y/H)[...,None]
+NS=np.array([0.012,0.026,0.085])*(1-t)+np.array([0.075,0.125,0.27])*t+hi*np.array([0.05,0.07,0.13])
+N=N*(1-sk)+NS*sk; N+=np.array([0.05,0.085,0.19])*np.clip(1-np.abs(y-440)/np.where(y<440,40.,150.),0,1)[...,None]**1.6*(1-sk*0.0)*0.8   # (haze over the far houses)
+# lamps: the dark little openings of the houses
+E=blur(B,1.0).mean(2)-blur(B,7).mean(2); city=(y>455)&(y<625)&~sky; q=np.argwhere(city&(E<-0.10)); rng.shuffle(q); lamps=[]
+for yy,xx in q:
+    if m[yy,xx]: continue
+    if all((yy-b)**2+(xx-a)**2>13**2 for a,b in lamps): lamps.append((xx,yy))
+    if len(lamps)>=420: break
+save=lambda a,n,q: Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).save('assets/or/'+n,'WEBP',quality=q,method=6)
+save(YOM,'teina-yom.webp',74); save(N,'teina-layla.webp',72); save(C[y0:y1,x0:x1],'teina-bayit.webp',84)
+# the points: more where the House has edges and gold
+G=blur(A,0.8); l=G.mean(2); ed=np.hypot(*np.gradient(l)); gold=(G[...,0]-G[...,2]>0.42)&m; w=(0.012+np.minimum(ed,0.12)+0.05*gold)*m; w=w.ravel()/w.sum(); i=rng.choice(H*W,8000,replace=False,p=w); py,px=i//W,i%W
+kind=np.where(gold.ravel()[i],1,np.where(l.ravel()[i]<np.median(l[m])-0.1,2,0)); o=np.argsort(-(py+rng.normal(0,9,len(py)))); X=np.r_[px[o],[a for a,_ in lamps]]; Y=np.r_[py[o],[b for _,b in lamps]]; K=np.r_[kind[o],np.full(len(lamps),3)]
+(X.astype('u4')|Y.astype('u4')<<11|K.astype('u4')<<22).astype('<u4').tofile('assets/or/teina.bin'); print(np.bincount(K),len(lamps))
+if __import__('sys').argv[1:]: Image.fromarray(np.vstack([np.hstack([(np.clip(a,0,1)*255).astype('uint8') for a in p]) for p in ([YOM,N],[YOM*(1-al[...,None])+C[...,:3]*al[...,None],np.dstack([al]*3)])])).resize((1920,1200)).save('/tmp/w/prev.jpg')

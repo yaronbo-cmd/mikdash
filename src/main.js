@@ -851,7 +851,7 @@ async function boot() {
   // game mode: compile the construction shaders behind the loader, not on the first tap
   if (!window.__NO_GAME) { prog(0.96, 'מכינים את אתר הבנייה…'); await tick(); try { await stages.prewarm(); } catch (e) { /* compiled on demand */ } }
   prog(1, 'ברוך הבא לירושלים'); await tick();
-  const ld = $('load'); if (ld) { ld.classList.add('gone'); setTimeout(() => ld.remove(), window.__TEINA ? 1400 : 900); }
+  const ld = $('load'); if (ld) { ld.classList.add('gone'); setTimeout(() => ld.remove(), window.__TEINA ? 1900 : 900); }
   flyTo('olives', 3600);
   if (window.__NO_GAME) { $('hint').classList.add('on'); setTimeout(() => $('hint').classList.remove('on'), 7000); }
   else startGame();

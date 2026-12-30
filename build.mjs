@@ -80,7 +80,7 @@ if (fs.existsSync(FILM_SRC)) {
   fs.copyFileSync(FILM_SRC, 'dist/sbh-film-v3-small.mp4');
   if (process.env.FILM === '1') filmJs = 'window.__SBH_FILM="data:video/mp4;base64,' + fs.readFileSync(FILM_SRC).toString('base64') + '";\n';
 } else console.warn('build: the film is missing (' + FILM_SRC + '): stage 05 skips it');
-const teina = fs.readFileSync('src/teina.js', 'utf8').replace('__LEN__', String((filmJs + js).length)).replace('__OR__', fs.readFileSync('assets/or/teina.bin').toString('base64'));   // ── teina ── (the loading page's House of light, before the game's script)
+const teina = fs.readFileSync('src/teina.js', 'utf8').replace('__LEN__', String((filmJs + js).length)).replace('__OR__', fs.readFileSync('assets/or/teina.bin').toString('base64')).replace(/__(YOM|LAYLA|BAYIT)__/g, (_, k) => fs.readFileSync(`assets/or/teina-${k.toLowerCase()}.webp`).toString('base64'));   // ── teina ── (the loading page's House of light, before the game's script)
 const html = fs.readFileSync('src/page.html', 'utf8').replace('/*__TEINA__*/', () => teina).replace('/*__APP__*/', () => filmJs + js);
 fs.writeFileSync('dist/temple3d.html', html);
 // ── play ── a page of its own for a phone (the owner, 6.10): the game alone, full screen from the home screen

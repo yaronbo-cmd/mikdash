@@ -9,7 +9,7 @@
 import { BOOK } from '../world/grid.js';
 import { withGhost, ghostFence, goldMat } from '../olam/ghost.js';   // ── havana ── ── /havana ──
 import { PLAN3, create3 } from './plan3.js';
-import { GVUL_ACT } from './act-gvul.js';
+import { GVUL_ACT } from './act-gvul.js'; import { GADER_ACT } from './act-gader.js';   // ── gader ──
 import { OT_ACT } from './act-ot.js';
 import { MAALOT_ACT } from './act-maalot.js';
 import { HISH_ACT } from './act-hish.js';
@@ -20,8 +20,10 @@ let syncT = 0;
 // ── havana ── (ירון 23.12: understand from the world what is built: the whole soreg round the Mount as a low gold outline, 10 tefachim
 // high (Middot 2:3), while the boundary work runs: each beam he aims is a piece of THIS ring) ── /havana ──
 const soregGhost = (X) => { const T = X.THREE, [x0, z0, x1, z1] = BOOK.s03.ring; let y = 0; try { y = +X.ground((x0 + x1) / 2, z1) || 0; } catch (e) { y = 0; } return ghostFence(T, goldMat(T, 0.35), x0, z0, x1, z1, y, y + 10 / 6, 0.6); };
+const OLD_GVUL = withGhost(GVUL_ACT, soregGhost), isG = (m) => !!m && m.kind === 'gad';
 const ACTS3 = {
-  gvul: withGhost(GVUL_ACT, soregGhost), ot: OT_ACT, maalot: MAALOT_ACT, hish: HISH_ACT,
+  gvul: { ...OLD_GVUL, walkLine: (m) => (isG(m) ? GADER_ACT : OLD_GVUL).walkLine(m), stand: (m) => (isG(m) ? GADER_ACT : OLD_GVUL).stand(m), make: (m, X) => (isG(m) ? GADER_ACT : OLD_GVUL).make(m, X) },   // ── gader ── (no golden shadow over the real fence: he saw the beams behind it)
+  ot: OT_ACT, maalot: MAALOT_ACT, hish: HISH_ACT,
   __init(X) { initWorld3(X); try { if (X.M) syncWorld3(X, X.M.st); } catch (e) { /* */ } },
   __frame(dt, X) {
     frameWorld3(dt, X);
@@ -74,6 +76,7 @@ export function makePack3() {
     /** a finished stage 03 after a reload, or under a later stage's page: the ring drawn from the save (G.h145), the old soreg cut */
     rest(X, M) { keepRing3(X, M.st); },
     unitEnd(m, M) {
+      if (m.kind === 'gad' && m.part === 3) return { title: 'הגדר עומדת', sub: 'סורג גבוה עשרה טפחים (מידות ב, ג)', bonus: 'הגדר' };
       if (m.kind === 'close') return { title: 'הטבעת נסגרה', sub: 'הסורג שלם סביב העזרות', bonus: 'הטבעת נסגרה' };
       if (m.kind === 'pair' && m.pair === 5) return { title: 'שתים עשרה המעלות', sub: 'רום מעלה חצי אמה ושלחה חצי אמה', bonus: 'המעלות' };
       void M; return null;

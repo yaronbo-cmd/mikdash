@@ -1,0 +1,287 @@
+/* ── gader (30.12.2026) ── h145/act-gader.js — THE FENCE BUILT AS A FENCE IS BUILT, in three short visits (ירון 29–30.12; the page of the seven steps, all
+ * approved). The child builds ONE bay with his own hands, each step a few seconds; the friends build the long fence before his eyes.
+ *   visit 1: the string pulled tight between two stakes · the rail itself as the ruler of the posts' places · a square socket cut with mallet and chisel
+ *   visit 2: the post into its socket, plumbed and wedged · two rails into the post · the next post raised onto them
+ *   visit 3: four slats, two each way (the rest fall in after them) · the push test · the friends go on along the whole side
+ * One finger, taken up anywhere on the picture: the piece moves with it. The figures hold what moves: his hands are on the piece itself, the mallet moves
+ * only when the finger strikes. No timer; a miss costs nothing but another try. Pieces: gader-kit.js; what is left between visits: world3.js. */
+import * as THREE from 'three';
+import { act3d } from '../h139/act3d.js';
+import { makeCrew } from '../h146/slice2.js';
+import { twin } from '../s0v2/kit.js';
+import { gaderClips } from '../dmuyot/index.js';
+import { gripTool, curl } from '../dmuyot/yad.js';
+import { kliMesh } from '../dmuyot/kelim.js';
+import { zmanHold } from '../olam/tnu-zman.js';
+import { OUT, layPlace } from './ring.js';
+import { hide3, rebuild3, groupMesh, W3 } from './world3.js';
+import { lowEye, floorAt, ringBand } from './cam.js';
+import * as K from './gader-kit.js';
+
+const { SP, PW, HT, RAIL_Y, STR } = K, V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ez = (u) => u * u * (3 - 2 * u);
+const NAMES = { 1: 'הגדר: חוט ושקע', 2: 'הגדר: עמוד וקורות', 3: 'הגדר: סריג ודחיפה' };
+const STEPS = { 1: ['hut', 'siman', 'sheka'], 2: ['amud', 'peles', 'triz', 'kora', 'kora2', 'amud2'], 3: ['sarig', 'dchifa'] };
+const DOTS = { hut: 0, siman: 1, sheka: 2, amud: 3, peles: 3, triz: 3, kora: 4, kora2: 4, amud2: 4, sarig: 5, dchifa: 6 };
+// each step's picture: the eye, what it looks at, the lens (the section's own frame, z toward the camera)
+const CAM = {
+  hut: [[1.9, 3.4, 11.2], [1.9, 2.15, 0], 36], siman: [[1.5, 3.9, 8.2], [1.5, 1.35, 0], 38], sheka: [[1.5, 3.3, 6.6], [1.35, 1.5, 0], 38],
+  amud: [[0.3, 3.2, 8.4], [0.2, 2.35, 0], 38], peles: [[0.3, 2.5, 6.8], [0.15, 1.9, 0], 38], triz: [[0.3, 2.5, 6.2], [0.05, 1.5, 0], 38],
+  kora: [[1.6, 3.2, 8.6], [1.5, 2.3, 0], 38], amud2: [[2.2, 3.2, 8.6], [2.1, 2.3, 0], 38], sarig: [[1.6, 2.9, 7.6], [1.6, 1.95, 0], 38], dchifa: [[3.9, 3.2, 7.8], [1.5, 2.05, 0], 38],
+};
+export const GADER_ACT = {
+  icon: '▦', title: 'בונים את הגדר',
+  walkLine: (m) => (m ? NAMES[m.part] : ''),
+  stand(m) { const r = layPlace('E', null)[0], o = OUT.E, d = r.nom; void m; return { x: r.start[0] + d[0] * 1.5 + o[0] * 4, z: r.start[1] + d[1] * 1.5 + o[1] * 4, face: [r.start[0] + d[0] * 1.5, r.start[1] + d[1] * 1.5] }; },
+  prepare() {},
+  make: (m, X) => {
+    const st = X.M.st, part = m.part, row = layPlace('E', null)[0], S = { step: '', t: 0, st: 0, sc: [], timers: [], fov0: X.camera.fov, log: [], falls: [], took: 0 };
+    let A = null, G = null, C = null, L = null;   // L = the section's frame in the world
+    const later = (ms, fn) => { S.timers.push(setTimeout(() => { if (!A.finished) fn(); }, ms)); };
+    const w = (x, y, z) => L.localToWorld(V(x, y, z)), o3 = (v) => ({ x: v.x, y: v.y, z: v.z });
+    const put = (key, x, z, lx, lz) => C.put(key, o3(w(x, 0, z)), o3(w(lx, 0, lz)));
+    const sfx = (n) => A.snd(n);
+    const near = (a, b, r) => Math.hypot(a[0] - b[0], a[1] - b[1]) < r;
+    const scr = (x, y, z) => { const p = w(x, y, z); return A.scr(p.x, p.y, p.z); };
+    /** the finger on the section's own upright plane at depth z (local x, y) */
+    const fin = (f, z = 0) => { const p = w(0, 0, z), n = w(0, 0, z + 1).sub(p), h = A.onPlane(f.x, f.y, p, [n.x, n.y, n.z]); if (!h) return null; const q = L.worldToLocal(V(h.x, h.y, h.z)); return [q.x, q.y]; };
+    function shot(k, t = 0.8) { const c = CAM[k]; if (!c) return; X.camera.fov = c[2]; X.camera.updateProjectionMatrix(); const e = w(...c[0]), a = w(...c[1]); X.shot([e.x, e.y, e.z], [a.x, a.y, a.z], t); }
+    function grade(sc, x, y, quiet) {   // 40 exact, 20 good, 10 done
+      S.sc.push(sc); A.buzz(sc === 40 ? 30 : 15); const p = w(x, y, 0.2);
+      try { X.hit(o3(p), quiet || sc < 40 ? 'good' : 'gold', { text: '', dust: 0.35 }); X.sparks(p.x, p.y, p.z, 6); } catch (e) { /* */ }   // (one gold burst a step, the slats quiet: the work itself must be seen)
+    }
+    const chips = (x, n = 9) => { for (let i = 0; i < n; i++) { const o = K.box(0.05 + Math.random() * 0.06, 0.04, 0.05, S.stone, x, 0.05, 0.1, L); S.falls.push({ o, v: [(Math.random() - 0.5) * 3.4, 1.6 + Math.random() * 2, Math.random() * 1.8], r: Math.random() * 9 }); } };
+    const hold = (key, fn) => C.hold(key, fn);
+    /** both hands on a bar that lies along x, taken from behind (z−) */
+/** both hands closed over a bar that lies along the row, turned by `a`: the palms on its top, the fingers down its far side */
+    const gE = new THREE.Euler(), gQ = new THREE.Quaternion(), gB = new THREE.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, 1), V(0, -1, 0)), gA = V(0, 0, 1);
+    const grasp = (x, y, z, half, a = 0) => {
+      const q = new THREE.Quaternion().setFromAxisAngle(gA, a).multiply(gQ.setFromEuler(gE.set(0.45, 0, 0))).multiply(gQ.clone().setFromRotationMatrix(gB)); L.getWorldQuaternion(LQ); q.premultiply(LQ);
+      const c = Math.cos(a), n = Math.sin(a), up = 0.17, at = (h) => w(x + c * h - n * up, y + n * h + c * up, z - 0.24); return { R: at(-half), L: at(half), qR: q, qL: q };
+    };
+    const onBar = (g, half = 0.5) => () => { const l = L.worldToLocal(g.getWorldPosition(V(0, 0, 0))); return grasp(l.x, l.y, l.z, half); };
+    const go = (k) => { S.step = k; S.st = 0; S.free = 0; S.busy = false; A.hint = ''; const F = RUN[k]; if (F) F(); };
+    const next = (ms = 700) => { S.busy = true; const L2 = STEPS[part], i = L2.indexOf(S.step); later(ms, () => (i + 1 < L2.length ? go(L2[i + 1]) : finish())); };
+
+    /** a blow of the mallet, straight down on (cx, top): the wrist and its turn, so that the FACE of the mallet meets what it strikes. side +1 = he
+     *  sits on the start's side and looks along the fence, −1 = the other way. k: 0 = raised, 1 = on it. */
+    const qB = new THREE.Matrix4(), LQ = new THREE.Quaternion();
+    const blow = (cx, top, side, k) => { const a = (1 - k) * 1.25, c = Math.cos(a), n = Math.sin(a), hx = V(side * c, n, 0), hy = V(side * n, -c, 0), hz = V(0, 0, 0).crossVectors(hx, hy);
+      const q = new THREE.Quaternion().setFromRotationMatrix(qB.makeBasis(hx, hy, hz)); L.getWorldQuaternion(LQ); q.premultiply(LQ); return { R: w(cx - side * (0.53 - (1 - k) * 0.1), top + 0.48 + (1 - k) * 0.42, side * (0.08 + (1 - k) * 0.42)), qR: q }; };
+    const sw01 = (s) => { if (s <= 0) return 0; const u = 1 - s; return u < 0.45 ? ez(u / 0.45) : 1 - ez((u - 0.45) / 0.55); };
+    const chisel = (x) => { const g = new THREE.Group(), c = kliMesh('25-izmel-v4', { len: 0.62 }); c.position.set(-0.055, 0.31, 0); c.rotation.z = -Math.PI / 2; g.add(c); g.position.set(x, 0, 0); L.add(g); return g; };   // (it lies along x in its file, the edge at +x: stood on its edge)
+    /** kneeling at a socket: the left hand round the chisel, the mallet in the right */
+    const carve = (key, g, side, sw) => hold(key, () => { const p = g.position, t = blow(p.x, p.y + 0.62, side, sw01(sw())); return { L: w(p.x + side * 0.03, p.y + 0.38, p.z - side * 0.02), R: t.R, qR: t.qR }; });
+    const mallet = (key) => { const F = C.men[key]; if (F) { F.__tool = '24-makevet-v4'; F.__toolN = 1; later(200, () => { try { curl(F, 'L', 0.9); } catch (e) { /* */ } }); } };
+
+    const RUN = {
+      /* 1 ── the string */
+      hut() {
+        shot('hut', 1); A.hint = 'משכו את החוט עד היתד השני, ואז עוד קצת';
+        S.ex = 0.3; S.tight = 0; put('uman', STR.x0 - 1.0, 0.1, 4, 0.2); C.act('uman', 'kneel'); hold('uman', () => ({ R: w(STR.x0 - 0.05, 0.75, STR.z), L: w(STR.x0 - 0.1, 0.45, STR.z), palm: true }));
+        S.moveBoy = () => { const x = S.ex + (S.tight > 0 ? 0.95 + S.tight * 0.25 : 0.75); put('me', x, 0.15, S.tight > 0 ? x - 4 : x + 4, 0.15); };
+        S.moveBoy(); hold('me', () => (S.tight > 0 || S.ex >= STR.x1 ? { R: w(S.ex + 0.45, 0.95, STR.z), L: w(S.ex + 0.75, 1.15, STR.z), palm: true } : { R: w(S.ex, STR.y + 0.45, STR.z), palm: true }));
+        S.tail.visible = true;
+      },
+      /* 2 ── the rail as the ruler */
+      siman() {
+        shot('siman'); A.hint = 'הקורה היא הסרגל: שימו את הקצה שלה על הסימן האדום'; hold('me', null); hold('uman', null); S.tail.visible = false;
+        S.ruler = K.rail(); S.rx = 1.15; S.ruler.scale.set(SP / (SP - PW + 0.24), 1, 1); L.add(S.ruler); S.m0.visible = true;
+        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'gchisel'); hold('me', onBar(S.ruler, 0.42)); close('me'); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
+      },
+      /* 3 ── the socket */
+      sheka() {
+        shot('sheka'); A.hint = 'כל נגיעה היא מכה על האזמל'; if (S.ruler) { K.dropGroup(S.ruler); S.ruler = null; }
+        S.n = 0; S.hits = 7; S.s0.visible = true; S.s0.userData.deep(0.01); S.s1.visible = true; S.s1.userData.deep(0.01);
+        S.chP = chisel(0); S.ch2 = chisel(SP); S.sw = 0; S.sw2 = 0;
+        put('me', -1.12, 0.2, 2, 0.2); C.act('me', 'gchisel'); mallet('me'); carve('me', S.chP, 1, () => S.sw);
+        put('uman', SP + 1.25, -0.2, 0, -0.2); C.act('uman', 'gchisel'); mallet('uman'); carve('uman', S.ch2, -1, () => S.sw2); posChisel();
+      },
+      /* 4 ── the post */
+      amud() {
+        shot('amud', 1); A.hint = 'גררו את העמוד אל השקע'; S.px = -1.75; S.py = K.DEEP; S.p0.visible = true; S.tilt = 0;
+        put('uman', 1.35, -0.55, 0, 0); C.act('uman', 'idle');
+      },
+      peles() {
+        shot('peles'); A.hint = 'ישרו את העמוד לפי חוט האנך'; S.tilt = (Math.random() < 0.5 ? -1 : 1) * (0.13 + Math.random() * 0.05); sfx('wood');
+        S.anach = kliMesh('30-anach-v4', { len: 0.34 }); L.add(S.anach); S.acord = K.cord(1); L.add(S.acord);
+        put('uman', 0.95, -0.35, 0.1, 0.3); C.act('uman', 'kneel'); hold('uman', () => ({ R: w(...S.top), palm: false }));
+      },
+      triz() { shot('triz'); A.hint = 'נעצו את שני הטריזים: נגיעה בכל אחד'; hold('uman', null); if (S.anach) { L.remove(S.anach); K.dropGroup(S.acord); S.anach = null; } S.wd = [0, 0]; S.w0.visible = true; S.w0.children.forEach((o) => { o.position.y = 0.42; }); S.sw = S.sw2 = 0; put('me', -1.05, 0.12, 1, 0.12); C.act('me', 'gchisel'); mallet('me'); hold('me', () => { const t = blow(-0.3, S.wd[0] ? 0.3 : 0.55, 1, sw01(S.sw)); t.L = w(-0.55, 0.5, -0.28); return t; });
+        put('uman', 1.3, -0.12, -1, -0.12); C.act('uman', 'gchisel'); mallet('uman'); hold('uman', () => { const t = blow(0.3, S.wd[1] ? 0.3 : 0.55, -1, sw01(S.sw2)); t.L = w(0.55, 0.5, 0.28); return t; }); },
+      /* 5 ── the rails and the next post */
+      kora() { shot('kora'); unTool('me'); unTool('uman'); A.hint = 'הכניסו את הקורה אל החור שבעמוד'; railIn(0); },
+      kora2() { A.hint = 'ועכשיו הקורה העליונה'; railIn(1); },
+      amud2() {
+        shot('amud2'); A.hint = 'דחפו את העמוד אל הקורות'; S.p1.visible = true; S.s1.visible = true; S.lean = 0.42; hold('uman', () => grasp(SP - 0.95, RAIL_Y[1], 0, 0.4)); close('uman'); put('uman', SP - 0.95, -0.72, SP - 0.95, 3); C.act('uman', 'idle');
+        S.boy2 = () => { const tx = SP + Math.sin(S.lean) * 1.3; put('me', tx + 0.98, 0.02, tx - 3, 0.02); }; S.boy2(); hold('me', () => { const a = S.lean, at = (h) => w(SP + PW / 2 + Math.sin(a) * h + 0.02, Math.cos(a) * h, 0); return { R: at(1.55).add(V(0, 0, 0)), L: at(1.2), palm: true }; });
+      },
+      /* 6 ── the slats */
+      sarig() { shot('sarig', 1); A.hint = 'הניחו את הפס על הקו הזוהר'; put('uman', -0.75, -0.6, 1, 0); C.act('uman', 'kneel'); S.k = 0; slatIn(); },
+      /* 7 ── the push */
+      dchifa() { shot('dchifa', 1); A.hint = 'דחפו את הגדר חזק. היא עומדת?'; S.push = 0; unTool('me'); put('me', SP * 0.5, 0.95, SP * 0.5, -3); C.act('me', 'gpush'); hold('me', () => (S.push > 0 ? { R: w(SP * 0.5 + 0.32, RAIL_Y[1], 0.1), L: w(SP * 0.5 - 0.32, RAIL_Y[1], 0.1), palm: true } : null)); put('uman', SP + 1.3, 0.4, SP * 0.5, 0); C.act('uman', 'idle'); },
+    };
+    const unTool = (k) => { const F = C.men[k]; if (F) { try { gripTool(F, null); curl(F, 'R', 0.35); curl(F, 'L', 0.35); } catch (e) { /* */ } } };
+    const close = (...ks) => { for (const k of ks) for (const h of 'RL') { try { curl(C.men[k], h, 0.85); } catch (e) { /* (his hands stay open) */ } } };   // (the fingers round the wood)
+    function posChisel() { const a = S.n * 1.6, r = 0.1; S.chP.position.set(Math.cos(a) * r, 0.03 - Math.min(0.12, S.n * 0.02), Math.sin(a) * r * 0.6); S.chP.rotation.y = a; S.ch2.position.set(SP - S.chP.position.x, S.chP.position.y, -S.chP.position.z); S.ch2.rotation.y = -a; }
+    function railIn(i) {
+      const r = S.rail[i]; r.visible = true; S.r = r; S.ri = i; S.rp = [SP / 2 + 1.5, i ? 1.88 : 1.1]; r.position.set(S.rp[0], S.rp[1], 0);
+      // (the low rail is set kneeling, both hands on it: nobody reaches an amah's height from his feet)
+      let low = null; const pose = () => { const l = r.position.y < (low ? 1.05 : 0.92); if (l === low) return; low = l; for (const k of ['me', 'uman']) C.act(k, l ? 'gchisel' : 'idle'); };
+      S.railBoy = () => { put('me', r.position.x - 0.35, -0.72, r.position.x - 0.35, 3); pose(); }; S.railBoy(); hold('me', onBar({ getWorldPosition: () => w(r.position.x - 0.35, r.position.y, 0) }, 0.34));
+      put('uman', r.position.x + 1.05, -0.72, r.position.x + 1.05, 3); hold('uman', onBar({ getWorldPosition: () => w(r.position.x + 1.02, r.position.y, 0) }, 0.38)); close('me', 'uman');
+    }
+    const SL = K.slatsOf(), PLUS = SL.filter((s) => s.dir > 0 && s.len > 1.6), MINUS = SL.filter((s) => s.dir < 0 && s.len > 1.6), MINE = [PLUS[1], PLUS[Math.min(3, PLUS.length - 1)], MINUS[1], MINUS[Math.min(3, MINUS.length - 1)]];
+    function slatIn() {
+      const s = MINE[S.k]; S.slat = K.slat(s); L.add(S.slat); S.tgt = K.slatAt(s); S.sp = [SP + 0.7, 1.95]; S.slat.position.set(S.sp[0], S.sp[1], 0.2);
+      if (S.ghost) K.dropGroup(S.ghost); S.ghost = K.slat(s, K.mt().ghost); S.ghost.scale.set(1, 1.25, 1.3); S.ghost.castShadow = false; S.ghost.position.set(...S.tgt); L.add(S.ghost);
+      const g = S.slat; S.slatBoy = () => { const x = clamp(g.position.x + 0.2, 0.9, SP + 1.1); put('me', x, -0.72, x, 3); }; S.slatBoy(); C.act('me', 'gslat');
+      hold('me', () => grasp(g.position.x, g.position.y, g.position.z, 0.32, g.rotation.z)); close('me');
+    }
+    function slatDone(d) {
+      const s = MINE[S.k]; S.slat.position.set(...S.tgt); K.dropGroup(S.ghost); S.ghost = null; sfx('joint'); grade(d < 0.12 ? 40 : 20, S.tgt[0], S.tgt[1], S.k < 3); s.done = true; S.k++; S.busy = true;
+      if (S.k < MINE.length) { if (S.k === 2) A.hint = 'ועכשיו לכיוון השני'; later(420, () => { S.busy = false; slatIn(); }); return; }
+      hold('me', null); hold('uman', null); A.hint = 'החברים משלימים את שאר הפסים'; C.act('uman', 'bent');
+      const rest = SL.filter((q) => !q.done); rest.forEach((q, i) => later(250 + i * 150, () => { const o = K.slat(q), a = K.slatAt(q); L.add(o); o.position.set(a[0], a[1] + 0.9, a[2]); S.falls.push({ o, drop: a, t: 0 }); }));
+      next(250 + rest.length * 150 + 600);
+    }
+
+    /* ── the friends go on along the whole side ── */
+    function wave() {
+      S.step = 'gal'; A.hint = 'החברים ממשיכים את הגדר לאורך כל הצד'; hold('me', null); C.act('me', 'cheer'); hold('uman', null); put('uman', 4.6, -1.3, 12, -1.3); C.act('uman', 'signal');
+      const g = X.M.gv('E'); Object.assign(g, { ang: [0, 0, 0], built: 3, layers: [2, 2, 2], lv: 2, weak: [] });
+      const rows = layPlace('E', st), H = rows.map((r) => { const h = groupMesh(X, r, { side: 'E', layers: 2 }); A.G.add(h.g); h.reveal(0); return h; });
+      H[0].reveal(1); L.visible = false; S.H = H; S.w = { t: 0, i: 1, n: H.reduce((a, h) => a + h.n, 0) }; sfx('thud');
+      const ids = ['naar-avoda', 'banai-chason', 'banai-tzair', 'naar-zakan-avoda']; ids.forEach((id, i) => { C.man('h' + i, id, 'carry'); put('h' + i, 10 + i * 2, i % 2 ? 1.5 : -1.5, 30, 0); });
+      const e0 = w(6, 4.6, 12), a0 = w(9, 1.4, 0); X.camera.fov = 40; X.camera.updateProjectionMatrix(); X.shot([e0.x, e0.y, e0.z], [a0.x, a0.y, a0.z], 1.4);
+      later(1700, () => { const e = w(30, 9, 19), a = w(20, 0.6, 0); X.shot([e.x, e.y, e.z], [a.x, a.y, a.z], 4.6); });
+    }
+    function waveFrame(dt) {
+      const W = S.w; W.t += dt; const x = Math.min(39, 6 + W.t * 5.4);
+      for (let i = 0; i < 4; i++) { const px = Math.min(38.5, x + 2 + i * 1.3); put('h' + i, px, i % 2 ? 1.3 : -1.3, px + 3, i % 2 ? 1 : -1); C.act('h' + i, i % 2 ? 'hammer' : 'carry'); }
+      while (W.i < W.n && W.t > W.i * 1.15) { W.i++; let k = W.i; for (const h of S.H) { h.reveal(Math.min(h.n, k)); k -= h.n; if (k <= 0) break; } sfx(W.i === W.n ? 'thud' : 'wood'); }
+      if (W.i >= W.n && W.t > W.n * 1.15 + 1.2 && !W.done) { W.done = 1; C.cheer(); later(1500, end); }
+    }
+    function finish() { if (part === 3) { wave(); return; } S.step = 'sof'; hold('me', null); hold('uman', null); unTool('me'); unTool('uman'); C.act('me', 'cheer'); C.act('uman', 'signal'); A.hint = part === 1 ? 'השקעים מוכנים. העמודים בדרך' : 'השלד עומד. חסר רק הסריג'; later(1700, end); }
+    function end() {
+      const pts = S.sc.reduce((a, b) => a + b, 0), share = pts / (40 * Math.max(1, S.sc.length)); const g = X.M.gv('E'); g.part = part;
+      hide3('E', false); rebuild3(X, st, 'E'); S.done = true; S.time = S.t;
+      A.finish({ stars: share >= 0.75 ? 3 : share >= 0.45 ? 2 : 1, share, pts, perfect: share >= 0.99 });
+    }
+    function strike() { S.sw = 1; S.swHit = false; if (S.step === 'sheka') later(210, () => { S.sw2 = 1; S.sw2h = false; }); }   // (his friend strikes in between)
+    function hitNow(i) {
+      sfx('chisel'); A.buzz(20); const p = w(0, 0.1, 0.1);
+      if (S.step === 'triz') { if (S.wd[i]) return; S.wd[i] = 1; sfx('wood'); S.w0.children[i].position.y = 0.12; try { X.dust(p.x, p.y, p.z, 4, 1); } catch (e) { /* */ } if (S.wd[0] && S.wd[1]) { grade(40, 0, 0.8); next(650); } return; }
+      S.n++; S.m0.visible = S.m1.visible = false; chips(0); try { X.dust(p.x, p.y, p.z, 5, 2); } catch (e) { /* */ }
+      const k = S.n / S.hits; S.s0.userData.deep(K.DEEP * k); S.s1.userData.deep(K.DEEP * Math.min(1, k * 1.05)); posChisel();
+      if (S.n >= S.hits) { grade(40, 0, 0.5); A.hint = 'שקע מרובע: כאן יעמוד העמוד'; later(350, () => { L.remove(S.chP); L.remove(S.ch2); hold('me', null); hold('uman', null); }); next(1500); }
+    }
+
+    const def = {
+      build(a) {
+        A = a; globalThis.__GADER = go; globalThis.__GADER_S = S; zmanHold('boker'); S.unlow = lowEye(X, ringBand); S.stone = A.mat('#D6C8AA'); G = A.G; L = new THREE.Group(); const y = floorAt(X, row.start[0], row.start[1]);
+        L.position.set(row.start[0], y, row.start[1]); L.rotation.y = Math.atan2(-row.nom[1], row.nom[0]); G.add(L); L.updateMatrixWorld(true);
+        const sp = GADER_ACT.stand(m); A.stand = { x: sp.x, z: sp.z }; hide3('E', true); if (W3.gold) { S.gold = W3.gold; S.gold.visible = false; }
+        // what is here already, and what this visit adds
+        S.s0 = K.socket(0); S.s1 = K.socket(SP); S.m0 = K.mark(0); S.m1 = K.mark(SP); for (const o of [S.s0, S.s1, S.m0, S.m1]) { L.add(o); o.visible = part === 2 && o !== S.m0 && o !== S.m1; }
+        if (part <= 2) { S.k0 = K.stake(STR.x0); S.k1 = K.stake(STR.x1); S.cord = K.cord(); L.add(S.k0, S.k1, S.cord); S.cord.userData.set([STR.x0, STR.y, STR.z], part === 1 ? [0.3, STR.y, STR.z] : [STR.x1, STR.y, STR.z], part === 1 ? 0.2 : 0); }
+        S.tail = K.cord(3); S.tail.visible = false; L.add(S.tail);
+        S.p0 = K.post(); S.p1 = K.post(); S.p1.position.x = SP; S.w0 = K.wedges(0); S.w1 = K.wedges(SP); S.rail = [K.rail(), K.rail()]; L.add(S.p0, S.p1, S.w0, S.w1, ...S.rail); S.rail.forEach((r, i) => r.position.set(SP / 2, RAIL_Y[i], 0));
+        for (const o of [S.p0, S.p1, S.w0, S.w1, ...S.rail]) o.visible = part === 3;
+        if (part > 1) { const n = part === 2 ? 4 : 5; for (let i = 0; i < n; i++) { const r = K.rail(); r.position.set(4.6 + (i % 3) * 0.05, 0.1 + (i > 2 ? 0.18 : 0), -2.1 - (i % 3) * 0.24); L.add(r); } }
+        C = makeCrew(A, X); twin(C); C.man('uman', 'uman-bniya', 'idle'); globalThis.__GADER_C = C;
+        gaderClips([C.men.me && C.men.me.id, 'uman-bniya'].filter(Boolean)).then(() => { S.clips = true; for (const k of ['me', 'uman']) { const F = C.men[k], a = F && F.act; if (a && a[0] === 'g' && a !== 'greet' && a !== 'grind') F.play(a, { restart: true }); } }).catch((e) => console.warn('[gader]', e)); put('me', 3.4, 0.5, 0, 0); put('uman', -1.6, -0.2, 2, 0); S.top = [0, 0, 0];
+        if (part === 2) { S.px = -1.75; S.py = K.DEEP; S.p0.position.set(S.px, S.py, 0); S.p0.visible = true; S.tilt = 0; }
+      },
+      cam() { const c = CAM[STEPS[part][0]], e = w(...c[0]), a = w(...c[1]); X.camera.fov = c[2]; X.camera.updateProjectionMatrix(); return { eye: [e.x, e.y, e.z], aim: [a.x, a.y, a.z] }; },
+      ready() { go(STEPS[part][0]); },
+      at: () => o3(w(1.5, 1, 0)),
+      claim(f) {
+        S.took = S.t; const k = S.step; if (S.busy || k === 'gal' || k === 'sof' || f.y < 52) return null;
+        if (k === 'sheka' || k === 'triz') {
+          if (S.sw > 0.25 && k === 'sheka') return 'tap';
+          if (k === 'triz') { const a = [0, 1].map((i) => { const q = scr(i ? 0.17 : -0.17, 0.35, 0.05); return S.wd[i] ? 1e9 : Math.hypot(q.x - f.x, q.y - f.y); }); const i = a[0] < a[1] ? 0 : 1; if (a[i] > 150) return 'tap'; S.wi = i; }
+          else { const q = scr(0, 0.3, 0); if (Math.hypot(q.x - f.x, q.y - f.y) > 190) return 'tap'; }
+          if (k === 'triz' && S.wi === 1) { S.sw2 = 1; S.sw2h = false; } else strike(); return 'tap';
+        }
+        if (k === 'siman' && S.marked === 0) { S.marked = 1; S.m1.visible = true; sfx('tap'); grade(S.rsc, SP, 0.3); next(900); return 'tap'; }
+        const p = fin(f); if (!p) return null;
+        f.data = { p, a: k === 'hut' ? [S.ex, S.tight] : k === 'siman' ? S.rx : k === 'amud' ? S.px : k === 'peles' ? S.tilt : k === 'amud2' ? S.lean : k === 'sarig' ? S.sp.slice() : k.startsWith('kora') ? S.rp.slice() : 0 }; return 'drag';
+      },
+      move(f) {
+        if (f.role !== 'drag' || S.busy) return; const p = fin(f); if (!p) return; const dx = p[0] - f.data.p[0], dy = p[1] - f.data.p[1], a = f.data.a, k = S.step;
+        if (k === 'hut') { const x = a[0] + a[1] * 1.1 + dx; S.ex = clamp(x, 0.3, STR.x1); S.tight = clamp((x - STR.x1) / 1.1, 0, 1); }
+        else if (k === 'siman' && S.marked == null) S.rx = clamp(a + dx, -0.9, 1.6);
+        else if (k === 'amud') { S.px = clamp(a + dx, -2, 1.2); if (Math.abs(S.px) < 0.07) amudIn(0); }
+        else if (k === 'peles') S.tilt = clamp(a + dx * 0.22, -0.24, 0.24);
+        else if (k === 'amud2') { S.lean = clamp(a + dx * 0.42, 0, 0.5); if (S.lean < 0.025) amud2In(); }
+        else if (k === 'kora' || k === 'kora2') { S.rp = [clamp(a[0] + dx, SP / 2, SP / 2 + 1.9), clamp(a[1] + dy, 0.2, 2.6)]; const y = RAIL_Y[S.ri]; if (Math.abs(S.rp[1] - y) > 0.24) S.rp[0] = Math.max(S.rp[0], SP / 2 + 0.28); if (near(S.rp, [SP / 2, y], 0.12)) railDone(40); }
+        else if (k === 'sarig') { S.sp = [clamp(a[0] + dx, 0.2, SP + 1.2), clamp(a[1] + dy, 0.3, 2.6)]; if (near(S.sp, S.tgt, 0.07)) slatDone(0); }
+        else if (k === 'dchifa') { S.push = clamp((f.y0 - f.y) / 90, Math.min(1, Math.abs(f.x - f.x0) / 140), 1);  if (S.push >= 1) { S.busy = true; S.shake = 1; sfx('creak'); later(350, () => { sfx('thud'); grade(40, SP / 2, 1.4); A.hint = 'היא לא זזה! הגדר עומדת בתוך הרצפה'; }); later(1500, () => { S.push = 0; finish(); }); } }
+      },
+      up(f) {
+        if (f.role !== 'drag' || S.busy) return; const k = S.step;
+        if (k === 'hut') { if (S.tight > 0.8) { S.tight = 1; sfx('rope'); grade(40, STR.x1, 1); A.hint = 'חוט מתוח: הגדר תצא ישרה'; next(900); } else S.tight = 0; }
+        else if (k === 'siman' && S.marked == null) { const d = Math.abs(S.rx); if (d < 0.32) { S.rsc = d < 0.11 ? 40 : 20; S.rx = 0; S.marked = 0; sfx('wood'); A.hint = 'עכשיו נגיעה אחת מסמנת את השקע הבא'; } else sfx('soft'); }
+        else if (k === 'amud') { if (Math.abs(S.px) < 0.3) amudIn(1); }
+        else if (k === 'peles') { const d = Math.abs(S.tilt); if (d < 0.045) { S.tilt = 0; sfx('joint'); grade(d < 0.02 ? 40 : 20, 0, 1.6); A.hint = 'ישר כמו החוט'; next(800); } else sfx('soft'); }
+        else if (k === 'amud2') { if (S.lean < 0.07) amud2In(); }
+        else if (k === 'kora' || k === 'kora2') { if (near(S.rp, [SP / 2, RAIL_Y[S.ri]], 0.36)) railDone(20); }
+        else if (k === 'sarig') { const d = Math.hypot(S.sp[0] - S.tgt[0], S.sp[1] - S.tgt[1]); if (d < 0.36) slatDone(d); }
+        else if (k === 'dchifa') { S.push = 0; }
+      },
+      frame(dt) {
+        S.t += dt; S.st += dt; if (A.F.size) S.took = S.t; const k = S.step;
+        if (S.sw > 0) { S.sw = Math.max(0, S.sw - dt / 0.42); if (!S.swHit && S.sw < 0.58) { S.swHit = true; hitNow(0); } }
+        if (S.sw2 > 0) { S.sw2 = Math.max(0, S.sw2 - dt / 0.42); if (!S.sw2h && S.sw2 < 0.58) { S.sw2h = true; if (k === 'triz') hitNow(1); else if (k === 'sheka') chips(SP, 6); } }
+        if (k === 'hut' || (part === 1 && S.cord && k)) { const T2 = S.tight; S.cord.userData.set([STR.x0, STR.y, STR.z], [S.ex, STR.y + (S.ex < STR.x1 - 0.02 ? 0.45 : 0), STR.z], k === 'hut' ? (1 - T2) * 0.34 : 0); if (k === 'hut') { S.moveBoy(); if (S.tail.visible) S.tail.userData.set([S.ex, STR.y + (S.ex < STR.x1 - 0.02 ? 0.45 : 0), STR.z], [S.ex + 0.8, S.ex < STR.x1 - 0.02 ? 0.05 : 1.2, STR.z], S.ex < STR.x1 - 0.02 ? 0.12 : 0.02); C.act('me', S.tight > 0.05 ? 'pull' : 'idle'); } }
+        if (S.ruler) { S.ruler.position.set(S.rx + SP / 2, 0.12, 0.3); if (k === 'siman') put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); }
+        if (k === 'amud' || k === 'peles') {
+          const drop = S.inn ? 0 : K.DEEP; S.py += (drop - S.py) * (1 - Math.exp(-dt * 14)); S.p0.position.set(S.px, S.py, 0); S.p0.rotation.z = -S.tilt;
+          const at = (h) => w(S.px - PW / 2 + Math.sin(S.tilt) * h, S.py + Math.cos(S.tilt) * h, 0); if (!S.b0) { S.b0 = true; hold('me', () => ({ R: at(1.25), L: at(0.85), palm: true })); }
+          put('me', S.px - 0.95, 0.02, S.px + 3, 0.02); C.act('me', 'idle');
+          if (S.anach) { const z = PW / 2 + 0.05, tx = Math.sin(S.tilt) * HT; S.top = [tx, HT + 0.16, z]; S.acord.userData.set([tx, HT + 0.16, z], [tx, 0.42, z], 0); S.anach.position.set(tx, 0.12, z); }
+        }
+        if (k === 'amud2' || (part === 2 && S.p1.visible)) { S.p1.position.set(SP, 0, 0); S.p1.rotation.z = -(S.lean || 0); if (k === 'amud2') S.boy2(); }
+        if (S.r && (k === 'kora' || k === 'kora2') && !S.busy) { S.r.position.set(S.rp[0], S.rp[1], 0); S.railBoy(); put('uman', S.rp[0] + 1.05, -0.72, S.rp[0] + 1.05, 3); }
+        if (S.slat && k === 'sarig' && !S.busy) { S.slat.position.set(S.sp[0], S.sp[1], 0.12); S.slatBoy(); }
+        if (S.shake > 0) { S.shake = Math.max(0, S.shake - dt * 1.4); L.rotation.x = 0; for (const o of [...S.rail, S.p0, S.p1]) o.position.z = -Math.sin(S.shake * 22) * 0.012 * S.shake; }
+        for (let i = S.falls.length - 1; i >= 0; i--) { const q = S.falls[i]; if (q.drop) { q.t += dt * 4; const u = Math.min(1, q.t); q.o.position.y = q.drop[1] + 0.9 * (1 - u * u); if (u >= 1) { sfx('tap'); S.falls.splice(i, 1); } } else { q.v[1] -= 9 * dt; q.o.position.x += q.v[0] * dt; q.o.position.y += q.v[1] * dt; q.o.position.z += q.v[2] * dt; q.o.rotation.x += q.r * dt; if (q.o.position.y < 0.03) { q.o.position.y = 0.03; S.falls.splice(i, 1); } } }
+        // the body goes with the work: he leans into the push as far as the finger pushes; his arms rise with the slat
+        if (k === 'dchifa' && C.men.me && C.men.me.act === 'gpush') { S.pu = (S.pu || 0) + (S.push - (S.pu || 0)) * (1 - Math.exp(-dt * 10)); C.men.me.scrub(0.03 + 0.42 * S.pu); }
+        if (k === 'sarig' && C.men.me && C.men.me.act === 'gslat') C.men.me.scrub(0.42);
+        if (S.w) waveFrame(dt); C.frame(dt);
+      },
+      draw(g) {
+        const k = S.step; if (!k || k === 'gal' || k === 'sof') return;
+        // the seven steps as small dots: what is done, what is now
+        const n = 7, x0 = A.W / 2 + ((n - 1) * 22) / 2; for (let i = 0; i < n; i++) { const d = DOTS[k]; A.disc(x0 - i * 22, A.H - 18, i === d ? 8 : 6, i < d ? '#FFD36A' : i === d ? '#FFF6E0' : 'rgba(30,20,10,.55)', 'rgba(60,40,10,.8)', 2); }
+        if (S.busy) return;
+        // the hand shows the next move while nobody touches
+        const idle = S.t - S.took > 1.6 || S.st < 0.1; if (!idle) return;
+        const line = (a, b) => { const u = (S.t % 1.7) / 1.7, e = ez(Math.min(1, u * 1.25)); A.seg(a, b, 'rgba(255,226,122,.75)', 5, [10, 9]); g.save(); A.text('👆', a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e + 20, { px: 34, stroke: false }); g.restore(); };
+        const tap = (q) => A.hand(q.x, q.y);
+        if (k === 'hut') line(scr(S.ex, STR.y + 0.3, STR.z), scr(STR.x1 + 1.1, STR.y + 0.3, STR.z));
+        else if (k === 'siman') { if (S.marked === 0) tap(scr(SP, 0.1, 0)); else line(scr(S.rx + 0.9, 0.2, 0.3), scr(0.9, 0.2, 0.3)); }
+        else if (k === 'sheka') tap(scr(0, 0.5, 0)); else if (k === 'triz') tap(scr(S.wd[0] ? 0.17 : -0.17, 0.4, 0));
+        else if (k === 'amud') line(scr(S.px, 1.2, 0), scr(0, 1.2, 0));
+        else if (k === 'peles') { const h = 1.3; line(scr(Math.sin(S.tilt) * h, h, 0), scr(Math.sin(S.tilt) * h - Math.sign(S.tilt) * 0.7, h, 0)); }
+        else if (k === 'kora' || k === 'kora2') line(scr(S.rp[0] - 0.9, S.rp[1], 0), scr(SP / 2 - 0.9, RAIL_Y[S.ri], 0));
+        else if (k === 'amud2') line(scr(SP + Math.sin(S.lean) * 1.4, 1.35, 0), scr(SP, 1.35, 0));
+        else if (k === 'sarig') line(scr(S.sp[0], S.sp[1], 0), scr(S.tgt[0], S.tgt[1], 0));
+        else if (k === 'dchifa') line(scr(SP / 2, 0.6, 0.3), scr(SP / 2, 1.9, 0.3));
+      },
+      dbg: () => ({ step: S.step, busy: S.busy, t: +S.t.toFixed(1), sc: S.sc.slice(), k: S.k, n: S.n, q: S.dq ? S.dq() : null, done: !!S.done }),
+      dispose() { for (const t of S.timers) clearTimeout(t); try { C && C.dispose(); } catch (e) { /* */ } try { S.unlow && S.unlow(); } catch (e) { /* */ } zmanHold(null); X.camera.fov = S.fov0; X.camera.updateProjectionMatrix(); hide3('E', false); if (S.gold) S.gold.visible = true; if (S.H) for (const h of S.H) h.dispose(); },
+    };
+    /** where the finger must go now, on the screen: [from, to] (the robot plays by it) */
+    S.dq = () => { const k = S.step, r = (a) => [Math.round(a.x), Math.round(a.y)], P = (a, b) => [r(a), r(b)];
+      if (k === 'hut') return P(scr(S.ex, STR.y, STR.z), scr(STR.x1 + 1.3, STR.y, STR.z)); if (k === 'siman') return S.marked === 0 ? P(scr(SP, 0.1, 0), scr(SP, 0.1, 0)) : P(scr(S.rx + 1, 0.2, 0), scr(1, 0.2, 0));
+      if (k === 'sheka') return P(scr(0, 0.2, 0), scr(0, 0.2, 0)); if (k === 'triz') { const i = S.wd[0] ? 0.17 : -0.17; return P(scr(i, 0.35, 0), scr(i, 0.35, 0)); } if (k === 'amud') return P(scr(S.px, 1, 0), scr(0, 1, 0));
+      if (k === 'peles') return P(scr(0, 1.2, 0), scr(-S.tilt / 0.22, 1.2, 0)); if (k === 'kora' || k === 'kora2') return P(scr(S.rp[0], S.rp[1], 0), scr(SP / 2, RAIL_Y[S.ri], 0)); if (k === 'amud2') return P(scr(SP + 0.4, 1.3, 0), scr(SP + 0.4 - S.lean / 0.42 - 0.1, 1.3, 0));
+      if (k === 'sarig') return P(scr(S.sp[0], S.sp[1], 0), scr(S.tgt[0], S.tgt[1], 0)); if (k === 'dchifa') return [[400, 280], [400, 160]]; return null; };
+    function amudIn(snap) { S.inn = true; S.psc = snap ? 20 : 40; S.px = 0; S.busy = true; sfx('thud'); later(260, () => { const p = w(0, 0.1, 0); try { X.dust(p.x, p.y, p.z, 8, 2); X.shake(0.15, 0.12); } catch (e) { /* */ } A.pop(A.W / 2, A.H * 0.36, 'נכנס!', '#FFE27A'); }); next(800); }
+    function railDone(sc) { const y = RAIL_Y[S.ri]; S.rp = [SP / 2, y]; S.r.position.set(SP / 2, y, 0); S.busy = true; sfx('joint'); grade(sc, SP / 2, y + 0.3); next(600); }
+    function amud2In() { S.lean = 0; S.busy = true; sfx('thud'); grade(40, SP, 1.4); S.w1.visible = true; A.hint = 'שני עמודים, שתי קורות: שלד של גדר'; next(1300); }
+    return act3d(m, X, def);
+  },
+};

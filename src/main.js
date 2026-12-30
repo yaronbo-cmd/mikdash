@@ -6,7 +6,7 @@ import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs inst
 import * as THREE from 'three';
 import { createZricha } from './look/zricha.js';   // ── knisa ── (the court at sunrise)
 import { createMirror } from './game/olam/tnu-bavua.js';   // ── bamai-3 ── (?bavua=0)
-import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
+import './game/dmuyot/files.js'; import './gader-files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -198,6 +198,7 @@ scene.add(sky.dome);
 
 const TIMES = {
   dawn: { el: 14, az: 20, sun: '#FFC792', sunI: 3.05, hs: '#B9C4DA', hg: '#B69C78', hI: 0.45, envI: 0.45, top: '#5A84C2', hor: '#F2D2AC', bot: '#CDB38F', fog: '#E8D5BC', exp: 0.92, smoke: '#DED5CA', fire: 110, bloom: 0.22, bloomT: 1.8, night: false },   // ── world6 ── an hour after sunrise (Sukkot: the sun low in the east-south-east; was el 24, az 55): warm, long shadows, the Heichal's face lit
+  boker: { el: 44, az: 34, sun: '#FFEBCF', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── gader ── mid-morning: the sun over the porticoes and still in the east, so the faces of the eastern steps are lit (stage 3's fence)
   noon: { el: 62, az: 100, sun: '#FFF4E4', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── world6 ── exp 0.85 → 0.8: the white marble and the pale paving kept their courses at noon   // ── world7 ── sunI 3.1 → 2.95, exp 0.8 → 0.72: the pale paving of the site no longer burns to white on a phone at noon
   zricha: { el: 7, az: 12, sun: '#FFC68A', sunI: 4.6, hs: '#B4C2DC', hg: '#D8C4A6', hI: 0.7, envI: 0.42, top: '#3F74C4', hor: '#FFD0A0', bot: '#CDB38F', fog: '#F0D3B4', exp: 0.84, smoke: '#E6D6C6', fire: 60, bloom: 0.2, bloomT: 1.5, night: false },   // ── knisa ── (look/zricha.js only)
   dusk: { el: 12, az: 195, sun: '#FFBA6E', sunI: 2.8, hs: '#A3B0D2', hg: '#A88A6C', hI: 0.6, envI: 0.5, top: '#4A5D99', hor: '#F2B385', bot: '#B89A78', fog: '#E4B894', exp: 0.95, smoke: '#CBB9A9', fire: 160, bloom: 0.28, bloomT: 1.6, night: false },   // ── world7 ── a fuller sky fill (hI 0.5 → 0.6, envI 0.45 → 0.5) and a less pink sun: the slopes and courts turned from the sun no longer sink into maroon
@@ -211,6 +212,7 @@ const TIMES = {
 // into the OutputPass (after ACES, linear): sat = saturation, gain = highlights' tint, lift = shadows' tint, vig = vignette
 const GRADE = {
   dawn: { fogN: 480, fogF: 7400, sat: 1.08, gain: [1.035, 1.0, 0.955], lift: [0.004, 0.005, 0.011], vig: 0.2 },
+  boker: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
   noon: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
   zricha: { fogN: 420, fogF: 5200, sat: 1.24, gain: [1.03, 1.0, 0.98], lift: [0.004, 0.006, 0.016], vig: 0.22 },   // ── knisa ──
   dusk: { fogN: 520, fogF: 7800, sat: 1.12, gain: [1.05, 1.0, 0.9], lift: [0.01, 0.003, 0.016], vig: 0.24 },   // ── world7 ── gain G 0.985 → 1.0: the evening stone golden rather than salmon

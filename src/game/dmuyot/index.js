@@ -93,6 +93,7 @@ export const ACTS = Object.freeze({
   push: ['Push_and_Walk_Forward'],
   cheer: ['Victory_Cheer'],
   kneel: ['Kneel_Both_Knees', 'Male_Bend_Over_Pick_Up', 'Female_Bend_Over_Pick_Up_Inspect'],
+  gchisel: ['Kneel_Chisel', 'Kneel_Both_Knees'], gpush: ['Push_Standing', 'Push_and_Walk_Forward'], gslat: ['Place_Slat', 'Idle'],   // ── gader ── (made for the fence: gaderClips)
   bow: ['Full_Prostration', 'Kneel_Both_Knees', 'Male_Bend_Over_Pick_Up', 'Female_Bend_Over_Pick_Up_Inspect'],
 });
 /** the acts that play once and hold their last frame (the rest loop) */
@@ -246,6 +247,14 @@ export function loadDmut(id) {
   });
   CACHE.set(id, p);
   return p;
+}
+
+/** ── gader (30.12.2026) ── the three motions of the fence (a file of clips only, on the young builder's body) given to these figures → Promise */
+let GCLIPS = null;
+export function gaderClips(ids) {
+  const url = globalThis.__GADER_FILES && globalThis.__GADER_FILES.tnuot; if (!url) return Promise.resolve(false);
+  if (!GCLIPS) GCLIPS = loadDmut('banai-tzair').then(() => new Promise((res, rej) => LOADER.parse(b64ToBuf(url), '', (g) => { const c = {}; for (const a of g.animations) { pinRoot(a); c[a.name] = a; } res(c); }, rej)));
+  return Promise.all([GCLIPS, ...ids.map((id) => loadDmut(id))]).then(([c, ...D]) => { for (const d of D) lend(c, d.clips); return true; });
 }
 
 /** ── yaron 25.12.2026 ── the acts of one figure on another of the same skeleton. Both have the walk, made by the same hand for each body: at every
@@ -488,6 +497,8 @@ export function createDmut(id, o = {}) {
     /** the figure's height in world units (amot); its model is 1.9 Meshy units tall */
     setHeight(h) { st.height = h; if (st.model) st.model.scale.setScalar(bodyH(DMUT[id], h, o.noScale) * (st.varyH || 1) / st.h); if (st.blob) st.blob.scale.setScalar(h / 1.9 * 1.0); return api; },
     get height() { return st.height; },
+    /** ── gader ── the act stands at this moment of its clip (0…1): the body goes down with the mallet and not by itself */
+    scrub(u) { if (st.cur && !st.brk) { st.cur.setEffectiveTimeScale(0); st.cur.time = Math.max(0, Math.min(0.999, u)) * st.cur.getClip().duration; } },
     follow(fn) { st.follow = fn; return api; },
     /** his hands on a thing: fn() → { R, L, pole, palm } each frame, or null */
     hold(fn) { st.holdFn = true; st.hold = typeof fn === 'function' ? fn : null; return api; }, holdNow, get holding() { return !!st.hw; },   // ── bamai-8 ──

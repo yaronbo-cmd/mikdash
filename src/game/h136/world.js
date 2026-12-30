@@ -214,7 +214,7 @@ function chainsAndCrowns(X, Mt, D, M, H) {
 function roof(X, Mt, D, H) {
   if (H < CH.top) return;
   const T = X.THREE, c = box(X, Mt.y13stoneB, S13.hall.x0, CH.top, S13.hall.z0, S13.hall.x1, CH.top + 1, S13.hall.z1, D); c.castShadow = false; c.name = 'h136-ceiling';
-  if (H >= FR.roof - 0.1) { const r = box(X, Mt.y13stoneB, HW.x0, CH.top + 1, FR.z0, FR.x0, FR.roof, FR.z1, D); r.castShadow = false; r.name = 'h136-roof'; void T; }
+  if (H >= FR.roof - 0.1) { const r = box(X, fin13(X) ? frontMarble() : Mt.y13stoneB, HW.x0, CH.top + 1, FR.z0, FR.x0, FR.roof, FR.z1, D); r.castShadow = false; r.name = 'h136-roof'; void T; }
 }
 function crane(X, Mt, D) {
   const C = MA.crane, y0 = F + 0.5 * S13.steps.xr.length, top = 78, T = X.THREE, g = new T.Group(); g.name = 'h136-crane';

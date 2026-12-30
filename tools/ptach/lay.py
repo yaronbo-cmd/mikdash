@@ -24,19 +24,26 @@ def wins(k):
             for l in list(m.node_tree.links):
                 if l.to_socket==b.inputs['Emission Strength']: l.from_node.inputs[1].default_value=k
         else: b.inputs['Emission Strength'].default_value=0
+if 'wet' in sys.argv[7:]:
+    for m in bpy.data.materials:
+        b=m.node_tree.nodes.get('Principled BSDF') if m.node_tree else None
+        if b and b.inputs['Metallic'].default_value<.3: b.inputs['Roughness'].default_value=min(b.inputs['Roughness'].default_value,.2)
 FIRE=(-36,29,-3)
 cfg=json.load(open('/tmp/w/lights.json'))
 for L in ls:
     for o in [o for o in bpy.data.objects if o.name.startswith('L')]: bpy.data.objects.remove(o)
-    nh=L.endswith('0');k=L.rstrip('0');wins(0);sky((0,0,0),(0,0,0),0)
+    nh=L.endswith('0');n1=L.endswith('1');k=L.rstrip('01');wins(0);sky((0,0,0),(0,0,0),0)
     for o in bpy.data.objects:
         if o.name.endswith('_h'): o.hide_render=nh
+        if o.name.endswith('_u'): o.hide_render=nh or n1
     if k=='sky': sky((.35,.5,1),(1,.93,.85),1)
     if k=='east': sun((-.93,-.22,-.30),3)
     if k=='west': sun((.88,-.17,.45),3)
     if k=='moon': sun((-.55,-.62,-.55),3,.02)
     if k=='fire':
         for p in cfg['fire']: pt(p[:3],p[3],(1,1,1),1.6)
+    if k=='win': wins(9);pt(cfg['lamps'][4][:3],1500,(1,1,1),.8)
+    if k[:2]=='la' and k!='lamps': p=cfg['lamps']['abcd'.index(k[2])];pt(p[:3],p[3],(1,1,1),.8)
     if k=='lamps':
         wins(9)
         for p in cfg['lamps']: pt(p[:3],p[3],(1,1,1),.8)
@@ -45,7 +52,8 @@ if 'pos' in sys.argv[7:]:
     m=bpy.data.materials.new('POS');nt=m.node_tree;nt.nodes.clear();g=nt.nodes.new('ShaderNodeNewGeometry');e=nt.nodes.new('ShaderNodeEmission');o=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(g.outputs['Position'],e.inputs[0]);nt.links.new(e.outputs[0],o.inputs[0])
     va=nt.nodes.new('ShaderNodeVectorMath');va.operation='ADD';va.inputs[1].default_value=(3000,3000,3000);nt.links.new(g.outputs['Position'],va.inputs[0]);nt.links.new(va.outputs[0],e.inputs[0])
     s.view_layers[0].material_override=m;s.cycles.samples=1;s.cycles.use_denoising=False;s.cycles.pixel_filter_type='BOX';s.cycles.filter_width=.01;s.render.image_settings.color_depth='32'
-    for t in('','0'):
+    for t in('','0','1'):
         for o in bpy.data.objects:
             if o.name.endswith('_h'): o.hide_render=t=='0'
+            if o.name.endswith('_u'): o.hide_render=t!=''
         s.render.filepath=f'{out}_pos{t}.exr';bpy.ops.render.render(write_still=True)

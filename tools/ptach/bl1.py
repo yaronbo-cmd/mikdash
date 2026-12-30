@@ -21,13 +21,16 @@ for o in L:
     bad=np.linalg.norm(N,axis=2)<.5;N=np.where(bad[...,None],fn[:,None],N)
     c=P.mean(1);far=np.hypot(c[:,0],c[:,1])>1500;ok&=~far
     city=p.startswith('bayit')
-    hs=(c[:,0]<-66)&(c[:,0]>-190)&(abs(c[:,1])<57)&(c[:,2]>22.15)&(not city)
-    for tag,sel in (('',ok&~hs),('_h',ok&hs)):
+    hs=(c[:,0]<-68.8)&(c[:,0]>-190)&(abs(c[:,1])<57)&(c[:,2]>22.15)&(not city)
+    ul=hs&~((abs(c[:,1])<=35.4)&(c[:,0]<-91))   # (the Ulam, apart from the Heichal behind it)
+    if nm=='chazit-wall': ul|=hs&((np.abs(P[...,1]).max(1)>36)|((P[...,0].max(1)>-83)&(P[...,0].min(1)<-97)))
+    for tag,sel in (('',ok&~hs),('_h',ok&hs&~ul),('_u',ok&ul)):
         k=int(sel.sum())
         if not k: continue
         tot+=k;n3=k*3;me=bpy.data.meshes.new(f"{o['id']}{tag}");me.vertices.add(n3)
         Q=P[sel]+np.array([.009,.007,.011])*(o['id']%29)
-        if o['id'] in(231,232,233,230,229,234): Q=Q+(fn[sel]*(np.arange(k)//2%5*.012)[:,None])[:,None]
+        if ('h136-site' in p or 'h135-site' in p) and o['n']<8000: Q=Q+(fn[sel]*(np.arange(k)//2%5*.012)[:,None])[:,None]
+        if p.startswith('stage-') and k<60000: Q=Q+(np.arange(k)//12%9)[:,None,None]*np.array([.013,.011,.012])
         me.vertices.foreach_set('co',Q.astype(np.float32).ravel());me.loops.add(n3);me.loops.foreach_set('vertex_index',np.arange(n3,dtype=np.int32));me.polygons.add(k);me.polygons.foreach_set('loop_start',np.arange(0,n3,3,dtype=np.int32))
         uv=me.uv_layers.new(name='uv')
         if city:   # along the wall, and up it
@@ -67,6 +70,10 @@ for o in L:
                 if bump: b2=node(nt,'Bump');b2.inputs['Strength'].default_value=.6;b2.inputs['Distance'].default_value=.15;nt.links.new(bump,b2.inputs['Height']);nt.links.new(b2.outputs[0],bp.inputs['Normal'])
                 nt.links.new(bp.outputs[0],b.inputs['Normal'])
                 if 'pave' in p+nm: ro=.24
+            if nm=='chazit-wall':   # the front's own courses (in the game a shader draws them): 1.5 amah high, every stone its own white
+                sp=node(nt,'SeparateXYZ');nt.links.new(ge.outputs['Position'],sp.inputs[0]);ad=node(nt,'Math',operation='ADD');nt.links.new(sp.outputs[0],ad.inputs[0]);nt.links.new(sp.outputs[1],ad.inputs[1]);cb=node(nt,'CombineXYZ');nt.links.new(ad.outputs[0],cb.inputs[0]);az=node(nt,'Math',operation='SUBTRACT');az.inputs[1].default_value=16;nt.links.new(sp.outputs[2],az.inputs[0]);nt.links.new(az.outputs[0],cb.inputs[1])
+                bt=node(nt,'TexBrick');bt.offset=.5;bt.inputs['Scale'].default_value=1;bt.inputs['Brick Width'].default_value=6.2;bt.inputs['Row Height'].default_value=3.0;bt.inputs['Mortar Size'].default_value=.075;bt.inputs['Mortar Smooth'].default_value=.3;bt.inputs['Color1'].default_value=(1,.985,.95,1);bt.inputs['Color2'].default_value=(.80,.80,.80,1);bt.inputs['Mortar'].default_value=(.42,.36,.30,1);nt.links.new(cb.outputs[0],bt.inputs['Vector']);out=mul(nt,out,bt.outputs['Color'])
+                b3=node(nt,'Bump');b3.inputs['Strength'].default_value=.7;b3.inputs['Distance'].default_value=.18;b3.invert=True;nt.links.new(bt.outputs['Fac'],b3.inputs['Height']);nt.links.new(bp.outputs[0],b3.inputs['Normal']);nt.links.new(b3.outputs[0],b.inputs['Normal']);ro=.42
             nt.links.new(out,b.inputs['Base Color']);b.inputs['Metallic'].default_value=me_;b.inputs['Roughness'].default_value=ro
         me.materials.append(m)
     if 'maaracha/log9' in p or 'maaracha2/log' in p: print('FIRE',p,P.reshape(-1,3).min(0),P.reshape(-1,3).max(0))

@@ -18,6 +18,7 @@
 import { shavings } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';
 import { BEIT } from '../olam/tnu-beit.js';
 import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import { GUF, gufOf } from '../olam/guf.js';   // ── guf ──
 import { BOOK } from '../world/grid.js';
 import { box } from './look.js';
 import { mats14 } from './look.js';
@@ -50,7 +51,14 @@ function wing(X, Mt, D, Ht) {
   box(X, Mt.y14stoneB, W.x0, F, NS[1], W.x1, top, W.s.z1, D).name = 'h137-wing';
   box(X, Mt.y14stoneB, W.x0, F, -NS[1], WEST[0], top, NS[1], D).name = 'h137-wing';
 }
-function ceilings(X, Mt, D, M) {
+// ── guf ── (olam/guf.js: the finished House's body behind the Ulam)
+function guf(X, D) {
+  if (!GUF || !over(X, 'heichal')) return false;
+  let top = X.props.root; while (top.parent) top = top.parent;
+  const g = gufOf(X.THREE, top, X.props.geo.box); if (!g) return false;
+  D.add(g); return true;
+}
+function ceilings(X, Mt, D, M, body) {
   if (!roofed(M) || SH14.H < TK.two[TK.two.length - 1] - 0.5) return;
   const x0 = KD.x0, x1 = H.x1, z0 = H.z0, z1 = H.z1;
   const fin5 = over(X, 'heichal');   // ── tzevet-5 ── (R17, O10-07: the House's own gold ceiling and beams lie just above this flat board)
@@ -63,6 +71,7 @@ function ceilings(X, Mt, D, M) {
   // his boards in the lower ceiling: one plank per board he planed, the scarred ones darker (seen from inside)
   const pl = (M.st.planks || []).slice(-12), T = X.THREE;
   if (!fin5) pl.forEach((p, i) => { const z = z0 + 0.8 + i * 1.5; if (z > z1 - 0.8) return; const m = box(X, p.scars && p.scars.length ? Mt.y14woodD : Mt.y14woodL, x0 + 2, TK.one[2] - 0.05, z - 0.6, x1 - 2, TK.one[2], z + 0.6, D); m.castShadow = false; void T; });
+  if (body) return;   // ── guf ── (the finished House has the roof, the parapet and the spikes of its body)
   // the roof, the parapet and its spikes
   box(X, Mt.y14stoneB, WEST[0], RF.y, -NS[1], H.x1, RF.y + 0.6, NS[1], D).name = 'h137-roof';
   const p = (x0_, z0_, x1_, z1_) => box(X, Mt.y14stone, x0_, RF.y, z0_, x1_, RF.parapet, z1_, D);
@@ -116,9 +125,9 @@ function sync(X, M) {
   if (key === SH14.key) return;
   SH14.key = key;
   const D = SH14.g, Mt = mats14(X); clear(D);
-  floorAndShell(X, Mt, D, SH14.H); wing(X, Mt, D, SH14.H);
+  floorAndShell(X, Mt, D, SH14.H); const body = guf(X, D); if (!body) wing(X, Mt, D, SH14.H);
   const fin5 = over(X, 'heichal');   // ── tzevet-5 ── (R17: the finished House has its own doors and gold: two walls in one plane flickered)
-  ceilings(X, Mt, D, M); if (!fin5) doors(X, Mt, D, M);
+  ceilings(X, Mt, D, M, body); if (!fin5) doors(X, Mt, D, M);
   const G = fin5 ? [] : gold(X, Mt, D, M);
   yard(X, Mt, D, M);
   champion(X, Mt, D, !!st.champion);

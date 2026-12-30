@@ -80,7 +80,8 @@ if (fs.existsSync(FILM_SRC)) {
   fs.copyFileSync(FILM_SRC, 'dist/sbh-film-v3-small.mp4');
   if (process.env.FILM === '1') filmJs = 'window.__SBH_FILM="data:video/mp4;base64,' + fs.readFileSync(FILM_SRC).toString('base64') + '";\n';
 } else console.warn('build: the film is missing (' + FILM_SRC + '): stage 05 skips it');
-const html = fs.readFileSync('src/page.html', 'utf8').replace('/*__APP__*/', () => filmJs + js);
+const teina = fs.readFileSync('src/teina.js', 'utf8').replace('__LEN__', String((filmJs + js).length)).replace('__OR__', fs.readFileSync('assets/or/teina.bin').toString('base64'));   // ── teina ── (the loading page's House of light, before the game's script)
+const html = fs.readFileSync('src/page.html', 'utf8').replace('/*__TEINA__*/', () => teina).replace('/*__APP__*/', () => filmJs + js);
 fs.writeFileSync('dist/temple3d.html', html);
 // ── play ── a page of its own for a phone (the owner, 6.10): the game alone, full screen from the home screen
 fs.writeFileSync('dist/play.html', "<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><meta name='apple-mobile-web-app-title' content='בית המקדש'><meta name='theme-color' content='#2A2016'>" + MANIFEST_HEAD + "<style>html,body{margin:0;height:100%;overflow:hidden;background:#2A2016}</style></head><body>" + html + '</body></html>');

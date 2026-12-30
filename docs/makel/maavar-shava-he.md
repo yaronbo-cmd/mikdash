@@ -25,3 +25,6 @@
 
 ## 29.12, הכננת (המוכני) של הכיור
 - olam/kanenet.js: הגלגל נחתך מכננת של קהילת Meshy (kehila-29, CC0) ב-tools/kanenet.mjs; הקורות, החישוקים והשרשראות נבנו אצלנו, לפי BOOK.s12.mukhni. מרקם העץ: tools/etz.py. הישן: ?kanenet=yashan.
+
+## 30.12, דף הטעינה
+- src/teina.js (מוזרק ל-page.html לפני סקריפט המשחק): במקום הפס, ההיכל נבנה מ-9,000 נקודות אור. החצי הראשון = כמה מהקובץ כבר ירד (אורך הסקריפט #app שגדל), החצי השני = prog() של main.js. מצויר ב-worker, ובלי worker בדף עצמו. הנקודות: tools/or-teina.py. הישן: ?teina=yashan.

@@ -124,7 +124,7 @@ canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); con
   setTime(curTime); });
 let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
-const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
+const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (window.__TEINA) window.__TEINA(p);   /* ── teina ── */ if (txt && t) t.textContent = txt; };
 
 /* ───────── materials ───────── */
 function makeMats() {
@@ -849,7 +849,7 @@ async function boot() {
   // game mode: compile the construction shaders behind the loader, not on the first tap
   if (!window.__NO_GAME) { prog(0.96, 'מכינים את אתר הבנייה…'); await tick(); try { await stages.prewarm(); } catch (e) { /* compiled on demand */ } }
   prog(1, 'ברוך הבא לירושלים'); await tick();
-  const ld = $('load'); if (ld) { ld.classList.add('gone'); setTimeout(() => ld.remove(), 900); }
+  const ld = $('load'); if (ld) { ld.classList.add('gone'); setTimeout(() => ld.remove(), window.__TEINA ? 1400 : 900); }
   flyTo('olives', 3600);
   if (window.__NO_GAME) { $('hint').classList.add('on'); setTimeout(() => $('hint').classList.remove('on'), 7000); }
   else startGame();

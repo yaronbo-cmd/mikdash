@@ -14,7 +14,7 @@ import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
 import { paintTablet } from './tablet3.js';
 import { floorAt } from './cam.js';
-import { GADER } from './gader-on.js'; import { standing, dropGroup, SP, PW, RAIL_Y, RAIL_H, RAIL_D } from './gader-kit.js';   // ── gader ──
+import { GADER } from './gader-on.js'; import { standing, dropGroup, grain, mt, SP, PW, RAIL_Y, RAIL_H, RAIL_D } from './gader-kit.js';   // ── gader ──
 
 export const TF = 1 / 6;
 export const W3 = { X: null, G: null, groups: {}, keys: {}, masts: {}, pillars: {}, steps: null, marks: null, pole: null, hidden: new Set(), mats: null, tex: null, t: 0, live: 0 };
@@ -29,7 +29,9 @@ function latticeTile(T) {
   g.lineCap = 'butt';
   if (GADER) {   // ── gader ── (three slats to a tile, light wood, no rails of its own: the rails are real)
     for (let s = -3; s <= 3; s++) { const x = (s * S) / 3 + 7; g.strokeStyle = '#E0B27A'; g.lineWidth = px * 0.6; strip(x); g.strokeStyle = 'rgba(60,34,12,.6)'; g.lineWidth = 2; strip(x + px * 0.42); }
-    const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.anisotropy = 8; return tx;
+    const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.anisotropy = 8;
+    const F = globalThis.__GADER_FILES; if (F) { const im = new Image(); im.onload = () => { g.clearRect(0, 0, S, S); for (let s = -3; s <= 3; s++) { g.save(); g.translate((s * S) / 3 + 7, S); g.rotate(-Math.PI / 4); g.drawImage(im, 0, 40 + (s + 3) * 20, 1024, 60, -20, -px * 0.3, S * 1.5, px * 0.6); g.fillStyle = 'rgba(60,34,12,.55)'; g.fillRect(-20, px * 0.27, S * 1.5, 2.5); g.restore(); } tx.needsUpdate = true; }; im.src = F.bahir; }
+    return tx;
   }
   for (let s = -8; s <= 8; s += 2) { g.strokeStyle = '#A0703F'; g.lineWidth = px * 0.42; strip(s * px); g.strokeStyle = 'rgba(40,24,10,.55)'; g.lineWidth = 2; strip(s * px + px * 0.2); }
   g.fillStyle = '#7A5230'; g.fillRect(0, S - px * 0.62, S, px * 0.25); g.fillRect(0, px * 0.38, S, px * 0.25);
@@ -41,6 +43,7 @@ export function mats3(X) {
   W3.tex = tile;
   W3.mats = {
     wood: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true }),
+    gad: GADER ? new T.MeshStandardMaterial({ vertexColors: true, map: mt().bahir, roughness: 0.88 }) : null,
     lat: new T.MeshStandardMaterial({ map: tile, transparent: true, alphaTest: 0.35, side: T.DoubleSide, roughness: 0.9 }),
     gold: new T.MeshBasicMaterial({ color: '#E8B84A', transparent: true, opacity: 0.8, depthWrite: false }),
     stone: new T.MeshStandardMaterial({ color: '#D9CBB0', roughness: 0.85, flatShading: true }),
@@ -67,7 +70,7 @@ function pushQuad(B, s0, s1, y0, y1, z, flip) {
   for (const i of [0, 1, 2, 0, 2, 3]) { const v = V[i]; B.p.push(v[0], v[1], v[2]); B.n.push(0, 0, z > 0 ? 1 : -1); B.uv.push(v[3], v[4]); }
 }
 /** ── gader ── the same group as a real fence (gader-kit.js): posts standing in sockets of the paving, two rails through them, slats both ways */
-const G_POST = [0.40, 0.17, 0.05], G_RAIL = [0.53, 0.26, 0.09], G_WEDGE = [0.80, 0.52, 0.24], G_PIT = [0.13, 0.1, 0.07];
+const G_POST = [0.62, 0.54, 0.48], G_RAIL = [1, 1, 1], G_WEDGE = [1.1, 1.05, 0.95], G_PIT = [0.1, 0.09, 0.08];
 function gaderGeo(T, row, o = {}) {
   const ms = modsOf(row), Bw = { p: [], n: [], c: [] }, Bl = { p: [], n: [], uv: [] }, endW = [], endL = [], layers = o.layers || 1, dy = o.dy || (() => 0), weak = o.weak || [], h = PW / 2, oz = o.outZ || 1;
   const post = (s, y) => { pushBox(Bw, s - 0.17, y + 0.02, -0.17, s + 0.17, y + 0.035, 0.17, G_PIT); pushBox(Bw, s - h, y, -h, s + h, y + 10 * TF, h, G_POST); for (const k of [-1, 1]) pushBox(Bw, Math.min(s + k * h, s + k * (h + 0.06)), y, -0.075, Math.max(s + k * h, s + k * (h + 0.06)), y + 0.22, 0.075, G_WEDGE); };
@@ -80,7 +83,7 @@ function gaderGeo(T, row, o = {}) {
     if (layers >= 2) { const e = wk && wk.k === 'loose' ? 0.3 : 0; pushQuad(Bl, m.s0 + e, m.s1 + e, y + TF, y + 9 * TF, -oz * (wk && wk.k === 'bent' ? 0.17 : 0.03), true); }
     endL.push(Bl.p.length / 3);
   });
-  const gw = new T.BufferGeometry(); gw.setAttribute('position', new T.Float32BufferAttribute(Bw.p, 3)); gw.setAttribute('normal', new T.Float32BufferAttribute(Bw.n, 3)); gw.setAttribute('color', new T.Float32BufferAttribute(Bw.c, 3));
+  const gw = new T.BufferGeometry(); gw.setAttribute('position', new T.Float32BufferAttribute(Bw.p, 3)); gw.setAttribute('normal', new T.Float32BufferAttribute(Bw.n, 3)); gw.setAttribute('color', new T.Float32BufferAttribute(Bw.c, 3)); grain(gw, 36);
   const gl = new T.BufferGeometry(); gl.setAttribute('position', new T.Float32BufferAttribute(Bl.p, 3)); gl.setAttribute('normal', new T.Float32BufferAttribute(Bl.n, 3)); gl.setAttribute('uv', new T.Float32BufferAttribute(Bl.uv, 2));
   return { gw, gl, endW, endL, n: ms.length, ms };
 }
@@ -121,7 +124,7 @@ export function groupMesh(X, row, o = {}) {
   const y0 = floorAt(X, row.start[0], row.start[1]);
   const dy = (s) => floorAt(X, row.start[0] + row.dir[0] * s, row.start[1] + row.dir[1] * s) - y0;
   const G = groupGeo(T, row, { ...o, outZ, dy });
-  const wood = new T.Mesh(G.gw, M.wood), lat = new T.Mesh(G.gl, M.lat);
+  const wood = new T.Mesh(G.gw, M.gad || M.wood), lat = new T.Mesh(G.gl, M.lat);
   wood.castShadow = true; wood.receiveShadow = true;
   const g = new T.Group(); g.position.set(row.start[0], y0, row.start[1]); g.rotation.y = ang; g.add(wood); g.add(lat);
   const H = { g, wood, lat, n: G.n, ms: G.ms, row, outZ, y0,

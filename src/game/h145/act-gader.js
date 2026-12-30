@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { act3d } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
 import { twin } from '../s0v2/kit.js';
+import { gaderClips } from '../dmuyot/index.js';
 import { gripTool, curl } from '../dmuyot/yad.js';
 import { kliMesh } from '../dmuyot/kelim.js';
 import { zmanHold } from '../olam/tnu-zman.js';
@@ -24,8 +25,8 @@ const DOTS = { hut: 0, siman: 1, sheka: 2, amud: 3, peles: 3, triz: 3, kora: 4, 
 // each step's picture: the eye, what it looks at, the lens (the section's own frame, z toward the camera)
 const CAM = {
   hut: [[1.9, 3.4, 11.2], [1.9, 2.15, 0], 36], siman: [[1.5, 3.9, 8.2], [1.5, 1.35, 0], 38], sheka: [[1.5, 3.3, 6.6], [1.35, 1.5, 0], 38],
-  amud: [[0.3, 2.9, 8.4], [0.2, 1.9, 0], 38], peles: [[0.3, 2.3, 6.8], [0.15, 1.85, 0], 38], triz: [[0.3, 2.5, 6.2], [0.05, 1.5, 0], 38],
-  kora: [[1.6, 2.9, 8.6], [1.5, 1.8, 0], 38], amud2: [[2.2, 2.9, 8.8], [2.1, 1.85, 0], 38], sarig: [[1.6, 2.6, 7.8], [1.6, 1.8, 0], 38], dchifa: [[3.9, 3.0, 8.2], [1.4, 1.8, 0], 38],
+  amud: [[0.3, 3.2, 8.4], [0.2, 2.35, 0], 38], peles: [[0.3, 2.5, 6.8], [0.15, 1.9, 0], 38], triz: [[0.3, 2.5, 6.2], [0.05, 1.5, 0], 38],
+  kora: [[1.6, 3.2, 8.6], [1.5, 2.3, 0], 38], amud2: [[2.2, 3.2, 8.6], [2.1, 2.3, 0], 38], sarig: [[1.6, 2.9, 7.6], [1.6, 1.95, 0], 38], dchifa: [[3.9, 3.2, 7.8], [1.5, 2.05, 0], 38],
 };
 export const GADER_ACT = {
   icon: '▦', title: 'בונים את הגדר',
@@ -59,11 +60,11 @@ export const GADER_ACT = {
      *  sits on the start's side and looks along the fence, −1 = the other way. k: 0 = raised, 1 = on it. */
     const qB = new THREE.Matrix4(), LQ = new THREE.Quaternion();
     const blow = (cx, top, side, k) => { const a = (1 - k) * 1.25, c = Math.cos(a), n = Math.sin(a), hx = V(side * c, n, 0), hy = V(side * n, -c, 0), hz = V(0, 0, 0).crossVectors(hx, hy);
-      const q = new THREE.Quaternion().setFromRotationMatrix(qB.makeBasis(hx, hy, hz)); L.getWorldQuaternion(LQ); q.premultiply(LQ); return { R: w(cx - side * 0.53, top + 0.48 + (1 - k) * 0.25, side * 0.08), qR: q }; };
+      const q = new THREE.Quaternion().setFromRotationMatrix(qB.makeBasis(hx, hy, hz)); L.getWorldQuaternion(LQ); q.premultiply(LQ); return { R: w(cx - side * (0.53 - (1 - k) * 0.1), top + 0.48 + (1 - k) * 0.42, side * (0.08 + (1 - k) * 0.42)), qR: q }; };
     const sw01 = (s) => { if (s <= 0) return 0; const u = 1 - s; return u < 0.45 ? ez(u / 0.45) : 1 - ez((u - 0.45) / 0.55); };
     const chisel = (x) => { const g = new THREE.Group(), c = kliMesh('25-izmel-v4', { len: 0.62 }); c.position.set(-0.055, 0.31, 0); c.rotation.z = -Math.PI / 2; g.add(c); g.position.set(x, 0, 0); L.add(g); return g; };   // (it lies along x in its file, the edge at +x: stood on its edge)
     /** kneeling at a socket: the left hand round the chisel, the mallet in the right */
-    const carve = (key, g, side, sw) => hold(key, () => { const p = g.position, t = blow(p.x, p.y + 0.62, side, sw01(sw())); return { L: w(p.x - side * 0.03, p.y + 0.36, p.z - side * 0.03), R: t.R, qR: t.qR }; });
+    const carve = (key, g, side, sw) => hold(key, () => { const p = g.position, t = blow(p.x, p.y + 0.62, side, sw01(sw())); return { L: w(p.x + side * 0.03, p.y + 0.38, p.z - side * 0.02), R: t.R, qR: t.qR }; });
     const mallet = (key) => { const F = C.men[key]; if (F) { F.__tool = '24-makevet-v4'; F.__toolN = 1; later(200, () => { try { curl(F, 'L', 0.9); } catch (e) { /* */ } }); } };
 
     const RUN = {
@@ -79,15 +80,15 @@ export const GADER_ACT = {
       siman() {
         shot('siman'); A.hint = 'הקורה היא הסרגל: שימו את הקצה שלה על הסימן האדום'; hold('me', null); hold('uman', null); S.tail.visible = false;
         S.ruler = K.rail(); S.rx = 1.15; S.ruler.scale.set(SP / (SP - PW + 0.24), 1, 1); L.add(S.ruler); S.m0.visible = true;
-        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'kneel'); hold('me', onBar(S.ruler, 0.42)); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
+        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'gchisel'); hold('me', onBar(S.ruler, 0.42)); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
       },
       /* 3 ── the socket */
       sheka() {
         shot('sheka'); A.hint = 'כל נגיעה היא מכה על האזמל'; if (S.ruler) { K.dropGroup(S.ruler); S.ruler = null; }
         S.n = 0; S.hits = 7; S.s0.visible = true; S.s0.userData.deep(0.01); S.s1.visible = true; S.s1.userData.deep(0.01);
         S.chP = chisel(0); S.ch2 = chisel(SP); S.sw = 0; S.sw2 = 0;
-        put('me', -0.92, 0.12, 2, 0.12); C.act('me', 'kneel'); mallet('me'); carve('me', S.chP, 1, () => S.sw);
-        put('uman', SP + 0.92, -0.12, 0, -0.12); C.act('uman', 'kneel'); mallet('uman'); carve('uman', S.ch2, -1, () => S.sw2); posChisel();
+        put('me', -1.12, 0.2, 2, 0.2); C.act('me', 'gchisel'); mallet('me'); carve('me', S.chP, 1, () => S.sw);
+        put('uman', SP + 1.25, -0.2, 0, -0.2); C.act('uman', 'gchisel'); mallet('uman'); carve('uman', S.ch2, -1, () => S.sw2); posChisel();
       },
       /* 4 ── the post */
       amud() {
@@ -97,10 +98,10 @@ export const GADER_ACT = {
       peles() {
         shot('peles'); A.hint = 'ישרו את העמוד לפי חוט האנך'; S.tilt = (Math.random() < 0.5 ? -1 : 1) * (0.13 + Math.random() * 0.05); sfx('wood');
         S.anach = kliMesh('30-anach-v4', { len: 0.34 }); L.add(S.anach); S.acord = K.cord(1); L.add(S.acord);
-        put('uman', 0.95, -0.5, 0.2, 0.4); C.act('uman', 'idle'); hold('uman', () => ({ R: w(...S.top), palm: false }));
+        put('uman', 0.95, -0.35, 0.1, 0.3); C.act('uman', 'kneel'); hold('uman', () => ({ R: w(...S.top), palm: false }));
       },
-      triz() { shot('triz'); A.hint = 'נעצו את שני הטריזים: נגיעה בכל אחד'; hold('uman', null); if (S.anach) { L.remove(S.anach); K.dropGroup(S.acord); S.anach = null; } S.wd = [0, 0]; S.w0.visible = true; S.w0.children.forEach((o) => { o.position.y = 0.42; }); S.sw = S.sw2 = 0; put('me', -1.0, 0.12, 1, 0.12); C.act('me', 'kneel'); mallet('me'); hold('me', () => { const t = blow(-0.3, S.wd[0] ? 0.3 : 0.55, 1, sw01(S.sw)); t.L = w(-0.55, 0.5, -0.28); return t; });
-        put('uman', 1.0, -0.12, -1, -0.12); C.act('uman', 'kneel'); mallet('uman'); hold('uman', () => { const t = blow(0.3, S.wd[1] ? 0.3 : 0.55, -1, sw01(S.sw2)); t.L = w(0.55, 0.5, 0.28); return t; }); },
+      triz() { shot('triz'); A.hint = 'נעצו את שני הטריזים: נגיעה בכל אחד'; hold('uman', null); if (S.anach) { L.remove(S.anach); K.dropGroup(S.acord); S.anach = null; } S.wd = [0, 0]; S.w0.visible = true; S.w0.children.forEach((o) => { o.position.y = 0.42; }); S.sw = S.sw2 = 0; put('me', -1.05, 0.12, 1, 0.12); C.act('me', 'gchisel'); mallet('me'); hold('me', () => { const t = blow(-0.3, S.wd[0] ? 0.3 : 0.55, 1, sw01(S.sw)); t.L = w(-0.55, 0.5, -0.28); return t; });
+        put('uman', 1.3, -0.12, -1, -0.12); C.act('uman', 'gchisel'); mallet('uman'); hold('uman', () => { const t = blow(0.3, S.wd[1] ? 0.3 : 0.55, -1, sw01(S.sw2)); t.L = w(0.55, 0.5, 0.28); return t; }); },
       /* 5 ── the rails and the next post */
       kora() { shot('kora'); unTool('me'); unTool('uman'); A.hint = 'הכניסו את הקורה אל החור שבעמוד'; railIn(0); },
       kora2() { A.hint = 'ועכשיו הקורה העליונה'; railIn(1); },
@@ -111,7 +112,7 @@ export const GADER_ACT = {
       /* 6 ── the slats */
       sarig() { shot('sarig', 1); A.hint = 'הניחו את הפס על הקו הזוהר'; put('uman', -0.75, -0.6, 1, 0); C.act('uman', 'kneel'); S.k = 0; slatIn(); },
       /* 7 ── the push */
-      dchifa() { shot('dchifa', 1); A.hint = 'דחפו את הגדר חזק. היא עומדת?'; S.push = 0; put('me', SP * 0.5, 1.05, SP * 0.5, -3); C.act('me', 'idle'); hold('me', () => (S.push > 0 ? { R: w(SP * 0.5 + 0.32, RAIL_Y[1], 0.1), L: w(SP * 0.5 - 0.32, RAIL_Y[1], 0.1), palm: true } : null)); put('uman', SP + 1.3, 0.4, SP * 0.5, 0); C.act('uman', 'idle'); },
+      dchifa() { shot('dchifa', 1); A.hint = 'דחפו את הגדר חזק. היא עומדת?'; S.push = 0; put('me', SP * 0.5, 0.95, SP * 0.5, -3); C.act('me', 'gpush'); hold('me', () => (S.push > 0 ? { R: w(SP * 0.5 + 0.32, RAIL_Y[1], 0.1), L: w(SP * 0.5 - 0.32, RAIL_Y[1], 0.1), palm: true } : null)); put('uman', SP + 1.3, 0.4, SP * 0.5, 0); C.act('uman', 'idle'); },
     };
     const unTool = (k) => { const F = C.men[k]; if (F) { try { gripTool(F, null); curl(F, 'R', 0.35); curl(F, 'L', 0.35); } catch (e) { /* */ } } };
     function posChisel() { const a = S.n * 1.6, r = 0.1; S.chP.position.set(Math.cos(a) * r, 0.03 - Math.min(0.12, S.n * 0.02), Math.sin(a) * r * 0.6); S.chP.rotation.y = a; S.ch2.position.set(SP - S.chP.position.x, S.chP.position.y, -S.chP.position.z); S.ch2.rotation.y = -a; }
@@ -124,7 +125,7 @@ export const GADER_ACT = {
     function slatIn() {
       const s = MINE[S.k]; S.slat = K.slat(s); L.add(S.slat); S.tgt = K.slatAt(s); S.sp = [SP + 0.7, 1.95]; S.slat.position.set(S.sp[0], S.sp[1], 0.2);
       if (S.ghost) K.dropGroup(S.ghost); S.ghost = K.slat(s, K.mt().ghost); S.ghost.scale.set(1, 1.25, 1.3); S.ghost.castShadow = false; S.ghost.position.set(...S.tgt); L.add(S.ghost);
-      const g = S.slat; S.slatBoy = () => { const x = clamp(g.position.x + 0.2, 0.9, SP + 1.1); put('me', x, -0.72, x, 3); }; S.slatBoy(); C.act('me', 'idle');
+      const g = S.slat; S.slatBoy = () => { const x = clamp(g.position.x + 0.2, 0.9, SP + 1.1); put('me', x, -0.72, x, 3); }; S.slatBoy(); C.act('me', 'gslat');
       hold('me', () => { const a = g.rotation.z, h = 0.3, p = g.position; return { R: w(p.x - Math.cos(a) * h, p.y - Math.sin(a) * h, p.z - 0.05), L: w(p.x + Math.cos(a) * h, p.y + Math.sin(a) * h, p.z - 0.05), palm: true }; });
     }
     function slatDone(d) {
@@ -161,24 +162,25 @@ export const GADER_ACT = {
     function hitNow(i) {
       sfx('chisel'); A.buzz(20); const p = w(0, 0.1, 0.1);
       if (S.step === 'triz') { if (S.wd[i]) return; S.wd[i] = 1; sfx('wood'); S.w0.children[i].position.y = 0.12; try { X.dust(p.x, p.y, p.z, 4, 1); } catch (e) { /* */ } if (S.wd[0] && S.wd[1]) { grade(40, 0, 0.8); next(650); } return; }
-      S.n++; chips(0); try { X.dust(p.x, p.y, p.z, 5, 2); } catch (e) { /* */ }
+      S.n++; S.m0.visible = S.m1.visible = false; chips(0); try { X.dust(p.x, p.y, p.z, 5, 2); } catch (e) { /* */ }
       const k = S.n / S.hits; S.s0.userData.deep(K.DEEP * k); S.s1.userData.deep(K.DEEP * Math.min(1, k * 1.05)); posChisel();
       if (S.n >= S.hits) { grade(40, 0, 0.5); A.hint = 'שקע מרובע: כאן יעמוד העמוד'; later(350, () => { L.remove(S.chP); L.remove(S.ch2); hold('me', null); hold('uman', null); }); next(1500); }
     }
 
     const def = {
       build(a) {
-        A = a; globalThis.__GADER = go; zmanHold('noon'); S.unlow = lowEye(X, ringBand); S.stone = A.mat('#D6C8AA'); G = A.G; L = new THREE.Group(); const y = floorAt(X, row.start[0], row.start[1]);
+        A = a; globalThis.__GADER = go; globalThis.__GADER_S = S; zmanHold('noon'); S.unlow = lowEye(X, ringBand); S.stone = A.mat('#D6C8AA'); G = A.G; L = new THREE.Group(); const y = floorAt(X, row.start[0], row.start[1]);
         L.position.set(row.start[0], y, row.start[1]); L.rotation.y = Math.atan2(-row.nom[1], row.nom[0]); G.add(L); L.updateMatrixWorld(true);
         const sp = GADER_ACT.stand(m); A.stand = { x: sp.x, z: sp.z }; hide3('E', true); if (W3.gold) { S.gold = W3.gold; S.gold.visible = false; }
         // what is here already, and what this visit adds
-        S.s0 = K.socket(0); S.s1 = K.socket(SP); S.m0 = K.mark(0); S.m1 = K.mark(SP); for (const o of [S.s0, S.s1, S.m0, S.m1]) { L.add(o); o.visible = part === 2; }
+        S.s0 = K.socket(0); S.s1 = K.socket(SP); S.m0 = K.mark(0); S.m1 = K.mark(SP); for (const o of [S.s0, S.s1, S.m0, S.m1]) { L.add(o); o.visible = part === 2 && o !== S.m0 && o !== S.m1; }
         if (part <= 2) { S.k0 = K.stake(STR.x0); S.k1 = K.stake(STR.x1); S.cord = K.cord(); L.add(S.k0, S.k1, S.cord); S.cord.userData.set([STR.x0, STR.y, STR.z], part === 1 ? [0.3, STR.y, STR.z] : [STR.x1, STR.y, STR.z], part === 1 ? 0.2 : 0); }
         S.tail = K.cord(3); S.tail.visible = false; L.add(S.tail);
         S.p0 = K.post(); S.p1 = K.post(); S.p1.position.x = SP; S.w0 = K.wedges(0); S.w1 = K.wedges(SP); S.rail = [K.rail(), K.rail()]; L.add(S.p0, S.p1, S.w0, S.w1, ...S.rail); S.rail.forEach((r, i) => r.position.set(SP / 2, RAIL_Y[i], 0));
         for (const o of [S.p0, S.p1, S.w0, S.w1, ...S.rail]) o.visible = part === 3;
         if (part > 1) { const n = part === 2 ? 4 : 5; for (let i = 0; i < n; i++) { const r = K.rail(); r.position.set(4.6 + (i % 3) * 0.05, 0.1 + (i > 2 ? 0.18 : 0), -2.1 - (i % 3) * 0.24); L.add(r); } }
-        C = makeCrew(A, X); twin(C); C.man('uman', 'uman-bniya', 'idle'); put('me', 3.4, 0.5, 0, 0); put('uman', -1.6, -0.2, 2, 0); S.top = [0, 0, 0];
+        C = makeCrew(A, X); twin(C); C.man('uman', 'uman-bniya', 'idle'); globalThis.__GADER_C = C;
+        gaderClips([C.men.me && C.men.me.id, 'uman-bniya'].filter(Boolean)).then(() => { S.clips = true; for (const k of ['me', 'uman']) { const F = C.men[k], a = F && F.act; if (a && a[0] === 'g' && a !== 'greet' && a !== 'grind') F.play(a, { restart: true }); } }).catch((e) => console.warn('[gader]', e)); put('me', 3.4, 0.5, 0, 0); put('uman', -1.6, -0.2, 2, 0); S.top = [0, 0, 0];
         if (part === 2) { S.px = -1.75; S.py = K.DEEP; S.p0.position.set(S.px, S.py, 0); S.p0.visible = true; S.tilt = 0; }
       },
       cam() { const c = CAM[STEPS[part][0]], e = w(...c[0]), a = w(...c[1]); X.camera.fov = c[2]; X.camera.updateProjectionMatrix(); return { eye: [e.x, e.y, e.z], aim: [a.x, a.y, a.z] }; },
@@ -205,7 +207,7 @@ export const GADER_ACT = {
         else if (k === 'amud2') { S.lean = clamp(a + dx * 0.42, 0, 0.5); if (S.lean < 0.025) amud2In(); }
         else if (k === 'kora' || k === 'kora2') { S.rp = [clamp(a[0] + dx, SP / 2, SP / 2 + 1.9), clamp(a[1] + dy, 0.2, 2.6)]; const y = RAIL_Y[S.ri]; if (Math.abs(S.rp[1] - y) > 0.24) S.rp[0] = Math.max(S.rp[0], SP / 2 + 0.28); if (near(S.rp, [SP / 2, y], 0.12)) railDone(40); }
         else if (k === 'sarig') { S.sp = [clamp(a[0] + dx, 0.2, SP + 1.2), clamp(a[1] + dy, 0.3, 2.6)]; if (near(S.sp, S.tgt, 0.07)) slatDone(0); }
-        else if (k === 'dchifa') { S.push = clamp((f.y0 - f.y) / 90, Math.min(1, Math.abs(f.x - f.x0) / 140), 1); C.act('me', S.push > 0.1 ? 'push' : 'idle'); if (S.push >= 1) { S.busy = true; S.shake = 1; sfx('creak'); later(350, () => { sfx('thud'); grade(40, SP / 2, 1.4); A.hint = 'היא לא זזה! הגדר עומדת בתוך הרצפה'; }); later(1500, () => { S.push = 0; finish(); }); } }
+        else if (k === 'dchifa') { S.push = clamp((f.y0 - f.y) / 90, Math.min(1, Math.abs(f.x - f.x0) / 140), 1);  if (S.push >= 1) { S.busy = true; S.shake = 1; sfx('creak'); later(350, () => { sfx('thud'); grade(40, SP / 2, 1.4); A.hint = 'היא לא זזה! הגדר עומדת בתוך הרצפה'; }); later(1500, () => { S.push = 0; finish(); }); } }
       },
       up(f) {
         if (f.role !== 'drag' || S.busy) return; const k = S.step;
@@ -216,7 +218,7 @@ export const GADER_ACT = {
         else if (k === 'amud2') { if (S.lean < 0.07) amud2In(); }
         else if (k === 'kora' || k === 'kora2') { if (near(S.rp, [SP / 2, RAIL_Y[S.ri]], 0.36)) railDone(20); }
         else if (k === 'sarig') { const d = Math.hypot(S.sp[0] - S.tgt[0], S.sp[1] - S.tgt[1]); if (d < 0.36) slatDone(d); }
-        else if (k === 'dchifa') { S.push = 0; C.act('me', 'idle'); }
+        else if (k === 'dchifa') { S.push = 0; }
       },
       frame(dt) {
         S.t += dt; S.st += dt; if (A.F.size) S.took = S.t; const k = S.step;
@@ -235,6 +237,9 @@ export const GADER_ACT = {
         if (S.slat && k === 'sarig' && !S.busy) { S.slat.position.set(S.sp[0], S.sp[1], 0.12); S.slatBoy(); }
         if (S.shake > 0) { S.shake = Math.max(0, S.shake - dt * 1.4); L.rotation.x = 0; for (const o of [...S.rail, S.p0, S.p1]) o.position.z = -Math.sin(S.shake * 22) * 0.012 * S.shake; }
         for (let i = S.falls.length - 1; i >= 0; i--) { const q = S.falls[i]; if (q.drop) { q.t += dt * 4; const u = Math.min(1, q.t); q.o.position.y = q.drop[1] + 0.9 * (1 - u * u); if (u >= 1) { sfx('tap'); S.falls.splice(i, 1); } } else { q.v[1] -= 9 * dt; q.o.position.x += q.v[0] * dt; q.o.position.y += q.v[1] * dt; q.o.position.z += q.v[2] * dt; q.o.rotation.x += q.r * dt; if (q.o.position.y < 0.03) { q.o.position.y = 0.03; S.falls.splice(i, 1); } } }
+        // the body goes with the work: he leans into the push as far as the finger pushes; his arms rise with the slat
+        if (k === 'dchifa' && C.men.me && C.men.me.act === 'gpush') { S.pu = (S.pu || 0) + (S.push - (S.pu || 0)) * (1 - Math.exp(-dt * 10)); C.men.me.scrub(0.03 + 0.42 * S.pu); }
+        if (k === 'sarig' && C.men.me && C.men.me.act === 'gslat') C.men.me.scrub(0.42);
         if (S.w) waveFrame(dt); C.frame(dt);
       },
       draw(g) {

@@ -2,7 +2,8 @@
  * he leaves is what stands there: square sockets in the paving, a post in each with two wedges, two rails whose tenons enter the posts, slats at a
  * slant both ways (Bartenura on Middot 2:3), ten tefachim high. Local frame of a section: x along the fence from its start, y up, z across. */
 import * as T from 'three';
-export const TF = 1 / 6, SP = 8.95 / 3, HT = 10 * TF, PW = 0.26, RAIL_Y = [1.5 * TF, 9.1 * TF], RAIL_H = 0.17, RAIL_D = 0.13, Q = 0.17, DEEP = 0.5, STEP = (8 * TF) / 3, Y0 = RAIL_Y[0], LH = RAIL_Y[1] - RAIL_Y[0];
+import { kliMesh } from '../dmuyot/kelim.js';
+export const TF = 1 / 6, SP = 8.95 / 3, HT = 10 * TF, PW = 0.26, RAIL_Y = [1.5 * TF, 9.1 * TF], RAIL_H = 0.17, RAIL_D = 0.13, Q = 0.19, DEEP = 0.5, STEP = (8 * TF) / 3, Y0 = RAIL_Y[0], LH = RAIL_Y[1] - RAIL_Y[0];
 export const STR = { x0: -1.3, x1: 5.1, y: 0.62, z: 0.2 };   // (the string runs along the posts' near face)
 const M = {};
 export function mt() {
@@ -11,14 +12,27 @@ export function mt() {
   let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(90,55,20,${0.08 + r() * 0.2})`; g.beginPath(); const y = r() * 64; g.moveTo(0, y); g.bezierCurveTo(80, y + r() * 6 - 3, 170, y + r() * 6 - 3, 256, y); g.stroke(); }
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4;
-  const w = (color) => new T.MeshStandardMaterial({ map: t, color, roughness: 0.85 });
-  M.wood = w('#DDB07A'); M.post = w('#CB9A66'); M.light = w('#F2D3A2'); M.slat = w('#E3B47C');
+  const F = globalThis.__GADER_FILES, pic = (k) => { if (!F || !F[k]) return t; const x = new T.TextureLoader().load(F[k]); x.colorSpace = T.SRGBColorSpace; x.wrapS = x.wrapT = T.MirroredRepeatWrapping; x.anisotropy = 8; return x; };
+  M.bahir = pic('bahir'); M.kehe = pic('kehe'); M.real = !!F;
+  const w = (color, map = M.bahir) => new T.MeshStandardMaterial({ map, color, roughness: 0.85 });
+  M.wood = w('#FFFFFF'); M.post = w('#FFFFFF', M.kehe); M.light = w('#FFF4E0'); M.slat = w('#F3DDBC');
   M.dark = new T.MeshStandardMaterial({ color: '#24140a', roughness: 1 }); M.rope = new T.MeshStandardMaterial({ color: '#F6E6BD', roughness: 0.9 });
   M.red = new T.MeshBasicMaterial({ color: '#C4281E' }); M.gold = new T.MeshBasicMaterial({ color: '#FFD36A' });
   M.ghost = new T.MeshBasicMaterial({ color: '#FFD36A', transparent: true, opacity: 0.45, depthWrite: false });
   return M;
 }
-export const box = (w, h, d, m, x = 0, y = 0, z = 0, p = null) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; if (p) p.add(o); return o; };
+/** the grain runs along the plank: u by its long side (3.2 amot of wood to a strip), v by the other two, each piece from another place in the strip.
+ *  Positions in runs of `run` vertices, a box each */
+export function grain(geo, run) {
+  const p = geo.getAttribute('position'), n = p.count, uv = new Float32Array(n * 2); run = run || n;
+  for (let s = 0; s < n; s += run) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = s; i < s + run; i++) for (let k = 0; k < 3; k++) { const v = p.array[i * 3 + k]; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; }
+    const L = [0, 1, 2].map((k) => hi[k] - lo[k]), a = L.indexOf(Math.max(...L)), b = (a + 1) % 3, c = (a + 2) % 3, o = Math.abs(Math.sin(lo[0] * 12.9 + lo[1] * 7.7 + L[a] * 3.1)) * 5;
+    for (let i = s; i < s + run; i++) { uv[i * 2] = (p.array[i * 3 + a] - lo[a]) / 3.2 + o; uv[i * 2 + 1] = (p.array[i * 3 + b] - lo[b] + p.array[i * 3 + c] - lo[c]) / 0.42 + o * 0.37; } }
+  geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); return geo;
+}
+/** one of the two hewn models from Meshy at an exact size, its middle at the group's origin; null when the files are not in the page */
+function hewn(id, w, h, d) { if (!mt().real) return null; const g = new T.Group(), k = kliMesh(id, { w, h, d }); k.position.y = -h / 2; g.add(k); return g; }
+export const box = (w, h, d, m, x = 0, y = 0, z = 0, p = null) => { const o = new T.Mesh(grain(new T.BoxGeometry(w, h, d)), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; if (p) p.add(o); return o; };
 /** a square socket in the paving: one flat square whose own shader looks into the pit (its four walls and its floor), so the paving needs no hole */
 export function socket(x, deep = DEEP) {
   const mat = new T.ShaderMaterial({
@@ -27,7 +41,7 @@ export function socket(x, deep = DEEP) {
     fragmentShader: `varying vec3 vP;uniform float uD,uQ,uL;uniform vec3 uC;
       void main(){vec3 d=normalize(vP-uC);float tx=(sign(d.x)*uQ-vP.x)/(abs(d.x)<1e-4?1e-4:d.x),tz=(sign(d.z)*uQ-vP.z)/(abs(d.z)<1e-4?1e-4:d.z),ty=-uD/min(d.y,-1e-4);
       float t=min(ty,min(tx,tz));vec3 h=vP+d*t;vec3 c=t==ty?vec3(.10,.075,.05):(t==tx?vec3(.42,.34,.24):vec3(.30,.235,.16));
-      c*=mix(1.,.45,clamp(-h.y/.5,0.,1.))*uL;gl_FragColor=vec4(c,1.);
+      c*=mix(1.,.12,clamp(-h.y/.3,0.,1.))*uL;float e=max(abs(vP.x),abs(vP.z))/uQ;c=mix(c,vec3(.55,.48,.38),smoothstep(.93,.97,e)*.6);gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }`,
@@ -46,13 +60,13 @@ export function mark(x) {
 }
 /** a post (its origin at the paving's level; its foot goes DEEP under it) with the two holes for the rails on each side */
 export function post() {
-  const g = new T.Group(), m = mt(); box(PW, HT + DEEP, PW, m.post, 0, (HT - DEEP) / 2, 0, g);
+  const g = new T.Group(), m = mt(), r = hewn('amud-etz', PW, HT + DEEP, PW); if (r) { r.position.y = (HT - DEEP) / 2; g.add(r); } else box(PW, HT + DEEP, PW, m.post, 0, (HT - DEEP) / 2, 0, g);
   for (const y of RAIL_Y) for (const s of [-1, 1]) { const o = box(0.012, RAIL_H, 0.1, m.dark, (s * PW) / 2, y, 0, g); o.castShadow = false; }
   return g;
 }
 export function wedges(x, k = 1) { const g = new T.Group(); g.position.set(x, 0, 0); for (const s of [-1, 1]) { const w = box(0.06, 0.26, 0.15, mt().light, s * (PW / 2 + 0.02), 0.12 + (1 - k) * 0.22, 0, g); w.rotation.z = s * 0.12; } return g; }
 /** a rail between two posts: its tenons are lighter; origin at its middle */
-export function rail() { const g = new T.Group(), L = SP - PW, m = mt(); box(L, RAIL_H, RAIL_D, m.wood, 0, 0, 0, g); for (const s of [-1, 1]) box(0.14, RAIL_H * 0.75, 0.09, m.light, s * (L / 2 + 0.05), 0, 0, g); return g; }
+export function rail() { const g = new T.Group(), L = SP - PW, m = mt(); g.add(hewn('kora-etz', L, RAIL_H, RAIL_D) || box(L, RAIL_H, RAIL_D, m.wood)); for (const s of [-1, 1]) box(0.14, RAIL_H * 0.75, 0.09, m.light, s * (L / 2 + 0.05), 0, 0, g); return g; }
 /** the slats of one bay, both ways: { dir, x0, y0, x1, y1 } in the bay's own x (0 … SP) */
 export function slatsOf() {
   const out = []; for (const dir of [1, -1]) for (let j = -2; j * STEP < SP; j++) {
@@ -74,7 +88,7 @@ export const stake = (x) => { const g = new T.Group(); g.position.set(x, 0, STR.
 /** what stands after a visit: 1 = the string and two sockets, 2 = two posts and their rails */
 export function standing(part) {
   const g = new T.Group(); if (part < 1) return g;
-  if (part === 1) { g.add(stake(STR.x0), stake(STR.x1)); const c = cord(); c.userData.set([STR.x0, STR.y, STR.z], [STR.x1, STR.y, STR.z], 0); g.add(c); for (const x of [0, SP]) g.add(mark(x), socket(x)); return g; }
+  if (part === 1) { g.add(stake(STR.x0), stake(STR.x1)); const c = cord(); c.userData.set([STR.x0, STR.y, STR.z], [STR.x1, STR.y, STR.z], 0); g.add(c); for (const x of [0, SP]) g.add(socket(x)); return g; }
   for (const x of [0, SP]) { const p = post(); p.position.x = x; g.add(p, wedges(x)); }
   for (const y of RAIL_Y) { const r = rail(); r.position.set(SP / 2, y, 0); g.add(r); }
   return g;

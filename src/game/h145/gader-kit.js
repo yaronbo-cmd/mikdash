@@ -12,7 +12,7 @@ export function mt() {
   for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(90,55,20,${0.08 + r() * 0.2})`; g.beginPath(); const y = r() * 64; g.moveTo(0, y); g.bezierCurveTo(80, y + r() * 6 - 3, 170, y + r() * 6 - 3, 256, y); g.stroke(); }
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4;
   const w = (color) => new T.MeshStandardMaterial({ map: t, color, roughness: 0.85 });
-  M.wood = w('#C08B55'); M.post = w('#A8713F'); M.light = w('#E8BE86'); M.slat = w('#D29A5E');
+  M.wood = w('#DDB07A'); M.post = w('#CB9A66'); M.light = w('#F2D3A2'); M.slat = w('#E3B47C');
   M.dark = new T.MeshStandardMaterial({ color: '#24140a', roughness: 1 }); M.rope = new T.MeshStandardMaterial({ color: '#F6E6BD', roughness: 0.9 });
   M.red = new T.MeshBasicMaterial({ color: '#C4281E' }); M.gold = new T.MeshBasicMaterial({ color: '#FFD36A' });
   M.ghost = new T.MeshBasicMaterial({ color: '#FFD36A', transparent: true, opacity: 0.45, depthWrite: false });
@@ -26,7 +26,7 @@ export function socket(x, deep = DEEP) {
     vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `varying vec3 vP;uniform float uD,uQ,uL;uniform vec3 uC;
       void main(){vec3 d=normalize(vP-uC);float tx=(sign(d.x)*uQ-vP.x)/(abs(d.x)<1e-4?1e-4:d.x),tz=(sign(d.z)*uQ-vP.z)/(abs(d.z)<1e-4?1e-4:d.z),ty=-uD/min(d.y,-1e-4);
-      float t=min(ty,min(tx,tz));vec3 h=vP+d*t;vec3 c=t==ty?vec3(.33,.28,.21):(t==tx?vec3(.62,.54,.42):vec3(.5,.43,.33));
+      float t=min(ty,min(tx,tz));vec3 h=vP+d*t;vec3 c=t==ty?vec3(.10,.075,.05):(t==tx?vec3(.42,.34,.24):vec3(.30,.235,.16));
       c*=mix(1.,.45,clamp(-h.y/.5,0.,1.))*uL;gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

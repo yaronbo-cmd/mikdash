@@ -47,12 +47,18 @@ export const GADER_ACT = {
     function shot(k, t = 0.8) { const c = CAM[k]; if (!c) return; X.camera.fov = c[2]; X.camera.updateProjectionMatrix(); const e = w(...c[0]), a = w(...c[1]); X.shot([e.x, e.y, e.z], [a.x, a.y, a.z], t); }
     function grade(sc, x, y, quiet) {   // 40 exact, 20 good, 10 done
       S.sc.push(sc); A.buzz(sc === 40 ? 30 : 15); const p = w(x, y, 0.2);
-      try { X.hit(o3(p), quiet || sc < 40 ? 'good' : 'gold', { text: '' }); X.sparks(p.x, p.y, p.z, 6); } catch (e) { /* */ }   // (one gold burst a step, the slats quiet: the work itself must be seen)
+      try { X.hit(o3(p), quiet || sc < 40 ? 'good' : 'gold', { text: '', dust: 0.35 }); X.sparks(p.x, p.y, p.z, 6); } catch (e) { /* */ }   // (one gold burst a step, the slats quiet: the work itself must be seen)
     }
     const chips = (x, n = 9) => { for (let i = 0; i < n; i++) { const o = K.box(0.05 + Math.random() * 0.06, 0.04, 0.05, S.stone, x, 0.05, 0.1, L); S.falls.push({ o, v: [(Math.random() - 0.5) * 3.4, 1.6 + Math.random() * 2, Math.random() * 1.8], r: Math.random() * 9 }); } };
     const hold = (key, fn) => C.hold(key, fn);
     /** both hands on a bar that lies along x, taken from behind (z−) */
-    const onBar = (g, half = 0.5) => () => { const q = g.getWorldPosition(V(0, 0, 0)), l = L.worldToLocal(q); return { R: w(l.x - half, l.y, l.z - 0.06), L: w(l.x + half, l.y, l.z - 0.06), palm: true }; };
+/** both hands closed over a bar that lies along the row, turned by `a`: the palms on its top, the fingers down its far side */
+    const gE = new THREE.Euler(), gQ = new THREE.Quaternion(), gB = new THREE.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, 1), V(0, -1, 0)), gA = V(0, 0, 1);
+    const grasp = (x, y, z, half, a = 0) => {
+      const q = new THREE.Quaternion().setFromAxisAngle(gA, a).multiply(gQ.setFromEuler(gE.set(0.45, 0, 0))).multiply(gQ.clone().setFromRotationMatrix(gB)); L.getWorldQuaternion(LQ); q.premultiply(LQ);
+      const c = Math.cos(a), n = Math.sin(a), up = 0.17, at = (h) => w(x + c * h - n * up, y + n * h + c * up, z - 0.24); return { R: at(-half), L: at(half), qR: q, qL: q };
+    };
+    const onBar = (g, half = 0.5) => () => { const l = L.worldToLocal(g.getWorldPosition(V(0, 0, 0))); return grasp(l.x, l.y, l.z, half); };
     const go = (k) => { S.step = k; S.st = 0; S.free = 0; S.busy = false; A.hint = ''; const F = RUN[k]; if (F) F(); };
     const next = (ms = 700) => { S.busy = true; const L2 = STEPS[part], i = L2.indexOf(S.step); later(ms, () => (i + 1 < L2.length ? go(L2[i + 1]) : finish())); };
 
@@ -80,7 +86,7 @@ export const GADER_ACT = {
       siman() {
         shot('siman'); A.hint = 'הקורה היא הסרגל: שימו את הקצה שלה על הסימן האדום'; hold('me', null); hold('uman', null); S.tail.visible = false;
         S.ruler = K.rail(); S.rx = 1.15; S.ruler.scale.set(SP / (SP - PW + 0.24), 1, 1); L.add(S.ruler); S.m0.visible = true;
-        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'gchisel'); hold('me', onBar(S.ruler, 0.42)); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
+        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'gchisel'); hold('me', onBar(S.ruler, 0.42)); close('me'); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
       },
       /* 3 ── the socket */
       sheka() {
@@ -106,27 +112,30 @@ export const GADER_ACT = {
       kora() { shot('kora'); unTool('me'); unTool('uman'); A.hint = 'הכניסו את הקורה אל החור שבעמוד'; railIn(0); },
       kora2() { A.hint = 'ועכשיו הקורה העליונה'; railIn(1); },
       amud2() {
-        shot('amud2'); A.hint = 'דחפו את העמוד אל הקורות'; S.p1.visible = true; S.s1.visible = true; S.lean = 0.42; hold('uman', () => ({ R: w(SP - 0.75, RAIL_Y[1], -0.05), L: w(SP - 1.15, RAIL_Y[1], -0.05), palm: true })); put('uman', SP - 0.95, -0.72, SP - 0.95, 3); C.act('uman', 'idle');
+        shot('amud2'); A.hint = 'דחפו את העמוד אל הקורות'; S.p1.visible = true; S.s1.visible = true; S.lean = 0.42; hold('uman', () => grasp(SP - 0.95, RAIL_Y[1], 0, 0.4)); close('uman'); put('uman', SP - 0.95, -0.72, SP - 0.95, 3); C.act('uman', 'idle');
         S.boy2 = () => { const tx = SP + Math.sin(S.lean) * 1.3; put('me', tx + 0.98, 0.02, tx - 3, 0.02); }; S.boy2(); hold('me', () => { const a = S.lean, at = (h) => w(SP + PW / 2 + Math.sin(a) * h + 0.02, Math.cos(a) * h, 0); return { R: at(1.55).add(V(0, 0, 0)), L: at(1.2), palm: true }; });
       },
       /* 6 ── the slats */
       sarig() { shot('sarig', 1); A.hint = 'הניחו את הפס על הקו הזוהר'; put('uman', -0.75, -0.6, 1, 0); C.act('uman', 'kneel'); S.k = 0; slatIn(); },
       /* 7 ── the push */
-      dchifa() { shot('dchifa', 1); A.hint = 'דחפו את הגדר חזק. היא עומדת?'; S.push = 0; put('me', SP * 0.5, 0.95, SP * 0.5, -3); C.act('me', 'gpush'); hold('me', () => (S.push > 0 ? { R: w(SP * 0.5 + 0.32, RAIL_Y[1], 0.1), L: w(SP * 0.5 - 0.32, RAIL_Y[1], 0.1), palm: true } : null)); put('uman', SP + 1.3, 0.4, SP * 0.5, 0); C.act('uman', 'idle'); },
+      dchifa() { shot('dchifa', 1); A.hint = 'דחפו את הגדר חזק. היא עומדת?'; S.push = 0; unTool('me'); put('me', SP * 0.5, 0.95, SP * 0.5, -3); C.act('me', 'gpush'); hold('me', () => (S.push > 0 ? { R: w(SP * 0.5 + 0.32, RAIL_Y[1], 0.1), L: w(SP * 0.5 - 0.32, RAIL_Y[1], 0.1), palm: true } : null)); put('uman', SP + 1.3, 0.4, SP * 0.5, 0); C.act('uman', 'idle'); },
     };
     const unTool = (k) => { const F = C.men[k]; if (F) { try { gripTool(F, null); curl(F, 'R', 0.35); curl(F, 'L', 0.35); } catch (e) { /* */ } } };
+    const close = (...ks) => { for (const k of ks) for (const h of 'RL') { try { curl(C.men[k], h, 0.85); } catch (e) { /* (his hands stay open) */ } } };   // (the fingers round the wood)
     function posChisel() { const a = S.n * 1.6, r = 0.1; S.chP.position.set(Math.cos(a) * r, 0.03 - Math.min(0.12, S.n * 0.02), Math.sin(a) * r * 0.6); S.chP.rotation.y = a; S.ch2.position.set(SP - S.chP.position.x, S.chP.position.y, -S.chP.position.z); S.ch2.rotation.y = -a; }
     function railIn(i) {
-      const r = S.rail[i]; r.visible = true; S.r = r; S.ri = i; S.rp = [SP / 2 + 1.5, i ? 2.15 : 1.1]; r.position.set(S.rp[0], S.rp[1], 0);
-      S.railBoy = () => put('me', r.position.x - 0.35, -0.72, r.position.x - 0.35, 3); S.railBoy(); C.act('me', 'idle'); hold('me', onBar({ getWorldPosition: () => w(r.position.x - 0.35, r.position.y, 0) }, 0.34));
-      put('uman', r.position.x + 1.05, -0.72, r.position.x + 1.05, 3); C.act('uman', 'idle'); hold('uman', onBar({ getWorldPosition: () => w(r.position.x + 1.02, r.position.y, 0) }, 0.2));
+      const r = S.rail[i]; r.visible = true; S.r = r; S.ri = i; S.rp = [SP / 2 + 1.5, i ? 1.88 : 1.1]; r.position.set(S.rp[0], S.rp[1], 0);
+      // (the low rail is set kneeling, both hands on it: nobody reaches an amah's height from his feet)
+      let low = null; const pose = () => { const l = r.position.y < (low ? 1.05 : 0.92); if (l === low) return; low = l; for (const k of ['me', 'uman']) C.act(k, l ? 'gchisel' : 'idle'); };
+      S.railBoy = () => { put('me', r.position.x - 0.35, -0.72, r.position.x - 0.35, 3); pose(); }; S.railBoy(); hold('me', onBar({ getWorldPosition: () => w(r.position.x - 0.35, r.position.y, 0) }, 0.34));
+      put('uman', r.position.x + 1.05, -0.72, r.position.x + 1.05, 3); hold('uman', onBar({ getWorldPosition: () => w(r.position.x + 1.02, r.position.y, 0) }, 0.38)); close('me', 'uman');
     }
     const SL = K.slatsOf(), PLUS = SL.filter((s) => s.dir > 0 && s.len > 1.6), MINUS = SL.filter((s) => s.dir < 0 && s.len > 1.6), MINE = [PLUS[1], PLUS[Math.min(3, PLUS.length - 1)], MINUS[1], MINUS[Math.min(3, MINUS.length - 1)]];
     function slatIn() {
       const s = MINE[S.k]; S.slat = K.slat(s); L.add(S.slat); S.tgt = K.slatAt(s); S.sp = [SP + 0.7, 1.95]; S.slat.position.set(S.sp[0], S.sp[1], 0.2);
       if (S.ghost) K.dropGroup(S.ghost); S.ghost = K.slat(s, K.mt().ghost); S.ghost.scale.set(1, 1.25, 1.3); S.ghost.castShadow = false; S.ghost.position.set(...S.tgt); L.add(S.ghost);
       const g = S.slat; S.slatBoy = () => { const x = clamp(g.position.x + 0.2, 0.9, SP + 1.1); put('me', x, -0.72, x, 3); }; S.slatBoy(); C.act('me', 'gslat');
-      hold('me', () => { const a = g.rotation.z, h = 0.3, p = g.position; return { R: w(p.x - Math.cos(a) * h, p.y - Math.sin(a) * h, p.z - 0.05), L: w(p.x + Math.cos(a) * h, p.y + Math.sin(a) * h, p.z - 0.05), palm: true }; });
+      hold('me', () => grasp(g.position.x, g.position.y, g.position.z, 0.32, g.rotation.z)); close('me');
     }
     function slatDone(d) {
       const s = MINE[S.k]; S.slat.position.set(...S.tgt); K.dropGroup(S.ghost); S.ghost = null; sfx('joint'); grade(d < 0.12 ? 40 : 20, S.tgt[0], S.tgt[1], S.k < 3); s.done = true; S.k++; S.busy = true;
@@ -169,7 +178,7 @@ export const GADER_ACT = {
 
     const def = {
       build(a) {
-        A = a; globalThis.__GADER = go; globalThis.__GADER_S = S; zmanHold('noon'); S.unlow = lowEye(X, ringBand); S.stone = A.mat('#D6C8AA'); G = A.G; L = new THREE.Group(); const y = floorAt(X, row.start[0], row.start[1]);
+        A = a; globalThis.__GADER = go; globalThis.__GADER_S = S; zmanHold('boker'); S.unlow = lowEye(X, ringBand); S.stone = A.mat('#D6C8AA'); G = A.G; L = new THREE.Group(); const y = floorAt(X, row.start[0], row.start[1]);
         L.position.set(row.start[0], y, row.start[1]); L.rotation.y = Math.atan2(-row.nom[1], row.nom[0]); G.add(L); L.updateMatrixWorld(true);
         const sp = GADER_ACT.stand(m); A.stand = { x: sp.x, z: sp.z }; hide3('E', true); if (W3.gold) { S.gold = W3.gold; S.gold.visible = false; }
         // what is here already, and what this visit adds

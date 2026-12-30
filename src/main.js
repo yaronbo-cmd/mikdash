@@ -196,6 +196,7 @@ scene.add(sky.dome);
 
 const TIMES = {
   dawn: { el: 14, az: 20, sun: '#FFC792', sunI: 3.05, hs: '#B9C4DA', hg: '#B69C78', hI: 0.45, envI: 0.45, top: '#5A84C2', hor: '#F2D2AC', bot: '#CDB38F', fog: '#E8D5BC', exp: 0.92, smoke: '#DED5CA', fire: 110, bloom: 0.22, bloomT: 1.8, night: false },   // ── world6 ── an hour after sunrise (Sukkot: the sun low in the east-south-east; was el 24, az 55): warm, long shadows, the Heichal's face lit
+  boker: { el: 44, az: 34, sun: '#FFEBCF', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── gader ── mid-morning: the sun over the porticoes and still in the east, so the faces of the eastern steps are lit (stage 3's fence)
   noon: { el: 62, az: 100, sun: '#FFF4E4', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── world6 ── exp 0.85 → 0.8: the white marble and the pale paving kept their courses at noon   // ── world7 ── sunI 3.1 → 2.95, exp 0.8 → 0.72: the pale paving of the site no longer burns to white on a phone at noon
   dusk: { el: 12, az: 195, sun: '#FFBA6E', sunI: 2.8, hs: '#A3B0D2', hg: '#A88A6C', hI: 0.6, envI: 0.5, top: '#4A5D99', hor: '#F2B385', bot: '#B89A78', fog: '#E4B894', exp: 0.95, smoke: '#CBB9A9', fire: 160, bloom: 0.28, bloomT: 1.6, night: false },   // ── world7 ── a fuller sky fill (hI 0.5 → 0.6, envI 0.45 → 0.5) and a less pink sun: the slopes and courts turned from the sun no longer sink into maroon
   golden: { el: 6.5, az: 16, sun: '#FFA24E', sunI: 3.1, hs: '#9AADDA', hg: '#A27A58', hI: 0.36, envI: 0.4, top: '#3A70C0', hor: '#FFB266', bot: '#C8A884', fog: '#EFCB9E', exp: 0.93, smoke: '#E0CFC0', fire: 110, bloom: 0.26, bloomT: 1.7, night: false },   // ── world7 ── the golden hour: the opening vision + BEAUTY only (the real clock never selects it); the sun just over the Mount of Olives
@@ -208,6 +209,7 @@ const TIMES = {
 // into the OutputPass (after ACES, linear): sat = saturation, gain = highlights' tint, lift = shadows' tint, vig = vignette
 const GRADE = {
   dawn: { fogN: 480, fogF: 7400, sat: 1.08, gain: [1.035, 1.0, 0.955], lift: [0.004, 0.005, 0.011], vig: 0.2 },
+  boker: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
   noon: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
   dusk: { fogN: 520, fogF: 7800, sat: 1.12, gain: [1.05, 1.0, 0.9], lift: [0.01, 0.003, 0.016], vig: 0.24 },   // ── world7 ── gain G 0.985 → 1.0: the evening stone golden rather than salmon
   golden: { fogN: 700, fogF: 9500, sat: 1.15, gain: [1.07, 1.0, 0.91], lift: [0.004, 0.006, 0.02], vig: 0.25 },   // ── world7 ──

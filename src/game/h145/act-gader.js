@@ -59,7 +59,7 @@ export const GADER_ACT = {
       const c = Math.cos(a), n = Math.sin(a), up = 0.17, at = (h) => w(x + c * h - n * up, y + n * h + c * up, z - 0.24); return { R: at(-half), L: at(half), qR: q, qL: q };
     };
     const onBar = (g, half = 0.5) => () => { const l = L.worldToLocal(g.getWorldPosition(V(0, 0, 0))); return grasp(l.x, l.y, l.z, half); };
-    const go = (k) => { S.step = k; S.st = 0; S.free = 0; S.busy = false; A.hint = ''; const F = RUN[k]; if (F) F(); };
+    const go = (k) => { S.step = k; S.gen = (S.gen | 0) + 1; S.st = 0; S.free = 0; S.busy = false; A.hint = ''; const F = RUN[k]; if (F) F(); };
     const next = (ms = 700) => { S.busy = true; const L2 = STEPS[part], i = L2.indexOf(S.step); later(ms, () => (i + 1 < L2.length ? go(L2[i + 1]) : finish())); };
 
     /** a blow of the mallet, straight down on (cx, top): the wrist and its turn, so that the FACE of the mallet meets what it strikes. side +1 = he
@@ -132,6 +132,7 @@ export const GADER_ACT = {
     }
     const SL = K.slatsOf(), PLUS = SL.filter((s) => s.dir > 0 && s.len > 1.6), MINUS = SL.filter((s) => s.dir < 0 && s.len > 1.6), MINE = [PLUS[1], PLUS[Math.min(3, PLUS.length - 1)], MINUS[1], MINUS[Math.min(3, MINUS.length - 1)]];
     function slatIn() {
+      S.gen = (S.gen | 0) + 1;
       const s = MINE[S.k]; S.slat = K.slat(s); L.add(S.slat); S.tgt = K.slatAt(s); S.sp = [SP + 0.7, 1.95]; S.slat.position.set(S.sp[0], S.sp[1], 0.2);
       if (S.ghost) K.dropGroup(S.ghost); S.ghost = K.slat(s, K.mt().ghost); S.ghost.scale.set(1, 1.25, 1.3); S.ghost.castShadow = false; S.ghost.position.set(...S.tgt); L.add(S.ghost);
       const g = S.slat; S.slatBoy = () => { const x = clamp(g.position.x + 0.2, 0.9, SP + 1.1); put('me', x, -0.72, x, 3); }; S.slatBoy(); C.act('me', 'gslat');
@@ -176,6 +177,8 @@ export const GADER_ACT = {
       if (S.n >= S.hits) { grade(40, 0, 0.5); A.hint = 'שקע מרובע: כאן יעמוד העמוד'; later(350, () => { L.remove(S.chP); L.remove(S.ch2); hold('me', null); hold('uman', null); }); next(1500); }
     }
 
+    /** what the finger takes hold of now: the number (or place) that its way is added to */
+    const start = () => { const k = S.step; return k === 'hut' ? [S.ex, S.tight] : k === 'siman' ? S.rx : k === 'amud' ? S.px : k === 'peles' ? S.tilt : k === 'amud2' ? S.lean : k === 'sarig' ? S.sp.slice() : k.startsWith('kora') ? S.rp.slice() : 0; };
     const def = {
       build(a) {
         A = a; globalThis.__GADER = go; globalThis.__GADER_S = S; zmanHold('boker'); S.unlow = lowEye(X, ringBand); S.stone = A.mat('#D6C8AA'); G = A.G; L = new THREE.Group(); const y = floorAt(X, row.start[0], row.start[1]);
@@ -205,10 +208,12 @@ export const GADER_ACT = {
         }
         if (k === 'siman' && S.marked === 0) { S.marked = 1; S.m1.visible = true; sfx('tap'); grade(S.rsc, SP, 0.3); next(900); return 'tap'; }
         const p = fin(f); if (!p) return null;
-        f.data = { p, a: k === 'hut' ? [S.ex, S.tight] : k === 'siman' ? S.rx : k === 'amud' ? S.px : k === 'peles' ? S.tilt : k === 'amud2' ? S.lean : k === 'sarig' ? S.sp.slice() : k.startsWith('kora') ? S.rp.slice() : 0 }; return 'drag';
+        f.data = { p, gen: S.gen, a: start() }; return 'drag';
       },
       move(f) {
-        if (f.role !== 'drag' || S.busy) return; const p = fin(f); if (!p) return; const dx = p[0] - f.data.p[0], dy = p[1] - f.data.p[1], a = f.data.a, k = S.step;
+        // (30.12, ירון: he still held the mouse when the rail went in; the old step's numbers broke the next one: no boy, a post without a push, nothing answered.
+        //  A finger that stays down now simply goes on with the new step, from where it is)
+        if (f.role !== 'drag' || S.busy) return; const p = fin(f); if (!p) return; if (!f.data || f.data.gen !== S.gen) { S.took = S.t; f.data = { p, gen: S.gen, a: start() }; f.x0 = f.x; f.y0 = f.y; return; } const dx = p[0] - f.data.p[0], dy = p[1] - f.data.p[1], a = f.data.a, k = S.step;
         if (k === 'hut') { const x = a[0] + a[1] * 1.1 + dx; S.ex = clamp(x, 0.3, STR.x1); S.tight = clamp((x - STR.x1) / 1.1, 0, 1); }
         else if (k === 'siman' && S.marked == null) S.rx = clamp(a + dx, -0.9, 1.6);
         else if (k === 'amud') { S.px = clamp(a + dx, -2, 1.2); if (Math.abs(S.px) < 0.07) amudIn(0); }
@@ -219,7 +224,7 @@ export const GADER_ACT = {
         else if (k === 'dchifa') { S.push = clamp((f.y0 - f.y) / 90, Math.min(1, Math.abs(f.x - f.x0) / 140), 1);  if (S.push >= 1) { S.busy = true; S.shake = 1; sfx('creak'); later(350, () => { sfx('thud'); grade(40, SP / 2, 1.4); A.hint = 'היא לא זזה! הגדר עומדת בתוך הרצפה'; }); later(1500, () => { S.push = 0; finish(); }); } }
       },
       up(f) {
-        if (f.role !== 'drag' || S.busy) return; const k = S.step;
+        if (f.role !== 'drag' || S.busy || !f.data || f.data.gen !== S.gen) return; const k = S.step;
         if (k === 'hut') { if (S.tight > 0.8) { S.tight = 1; sfx('rope'); grade(40, STR.x1, 1); A.hint = 'חוט מתוח: הגדר תצא ישרה'; next(900); } else S.tight = 0; }
         else if (k === 'siman' && S.marked == null) { const d = Math.abs(S.rx); if (d < 0.32) { S.rsc = d < 0.11 ? 40 : 20; S.rx = 0; S.marked = 0; sfx('wood'); A.hint = 'עכשיו נגיעה אחת מסמנת את השקע הבא'; } else sfx('soft'); }
         else if (k === 'amud') { if (Math.abs(S.px) < 0.3) amudIn(1); }

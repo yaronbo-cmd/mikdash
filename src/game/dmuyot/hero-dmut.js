@@ -13,6 +13,7 @@
  * sizes both together — the ONE place stays where it was.
  *   attachHeroDmut({ HB, id }) → { ready, update(), on, setOn(bool), state(), setId(id) }
  * ── /m168 ── */
+import { YAD, curl as curlHand } from './yad.js';   // ── yadayim2 ──
 import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { addLife } from './life.js';   // ── m168c ──
 import * as THREE from 'three';
@@ -209,7 +210,10 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
     // the palm, which faces down in the Meshy A-pose)
     const g = grip ? !!grip() : false;
     st.curl += ((g ? 1.15 : 0.35) - st.curl) * 0.25;
-    for (const F of st.fingers) F.b.quaternion.copy(F.q0).multiply(_q.setFromAxisAngle(F.ax, st.curl * F.k * st.curlSign));
+    if (YAD) {   // ── yadayim2 (31.12) ── the same fist as everyone's (yad.js: where each bone points), the stub fingers drawn out
+      const k = Math.round((0.35 + (st.curl - 0.35) / 0.8 * 0.65) * 25) / 25; if (!st.yad || st.yad.model !== st.model) st.yad = { model: st.model, loaded: true, bone: (n) => st.B[n === 'handL' ? 'mixamorigLeftHand' : n === 'handR' ? 'mixamorigRightHand' : n] };
+      curlHand(st.yad, 'R', k); curlHand(st.yad, 'L', k);
+    } else for (const F of st.fingers) F.b.quaternion.copy(F.q0).multiply(_q.setFromAxisAngle(F.ax, st.curl * F.k * st.curlSign));
     if (st.life) { const now = performance.now(), dt = st.lastT ? Math.min(0.1, (now - st.lastT) / 1000) : 0.016; st.lastT = now; st.life.post(dt, 'idle'); }
   }
   try { globalThis.__GIBOR = { get id() { return st.id; }, get loaded() { return st.loaded; }, get model() { return st.model; } }; } catch (e) { /* */ }   // ── tzevet-10 ── (what he bought is put on this very hero)

@@ -20,7 +20,7 @@ import * as SU from 'three/addons/utils/SkeletonUtils.js';
 import { GOVA, dmutOn, bodyH, VARY } from './gova.js';
 import { arbaClips } from './arba.js';
 import { TNUOT, cutActs, CUT, LEAN, FIST } from './tnuot.js';   // ── tzevet-7 ── (the acts cut from our own clips)
-import { YAD, curl } from './yad.js';   // ── tzevet-7 ──
+import { YAD, curl, gripAt } from './yad.js';   // ── tzevet-7 ──
 import { giborA } from './gibor.js';   // ── m168h ── the player's own figure never walks in the crowd
 
 export { GOVA, dmutOn };
@@ -428,7 +428,7 @@ export function createDmut(id, o = {}) {
     if (CREW) breather();
     if (TNUOT && st.model) {   // ── tzevet-7 ── (the whole man leans back on his rope; his fingers close on what he holds)
       const L = st.brk ? 0 : LEAN[st.act] || 0; if (L || st.lean) { st.lean = (st.lean || 0) + (L - (st.lean || 0)) * Math.min(1, dt * 4); if (Math.abs(st.lean) < 0.002) st.lean = 0; st.model.rotation.x = st.lean; }
-      if (YAD && !(DMUT[id] || {}).animal) { const Q = api.fist || (api.guf && api.guf.fist) || FIST[st.act]; curl(api, 'R', api.tool && !api.fist ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
+      if (YAD && !(DMUT[id] || {}).animal) { const Q = api.fist || (api.guf && api.guf.fist) || (st.hold && (HW.gR || HW.gL) ? [HW.gR ? 1 : 0.35, HW.gL ? 1 : 0.35] : null) || FIST[st.act]; curl(api, 'R', api.tool && !api.fist ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
     }
     if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }   // ── bamai-8 ── (the clip's own pose back first: the mixer writes only what changed)
     if (api.guf) api.guf.pre();   // ── leviim ── (what was put on last comes off first)
@@ -448,9 +448,10 @@ export function createDmut(id, o = {}) {
     if (r && r.pole) HW.pole.copy(r.pole);
     for (const s of ['R', 'L']) {
       const T = r && r[s], on = T && Number.isFinite(T.x), t = s === 'R' ? HW.tR : HW.tL; HW[s] += ((on ? 1 : 0) - HW[s]) * k; if (HW[s] < 0.01 && !on) HW[s] = 0; if (HW[s] > 0.985 && on) HW[s] = 1;
-      if (!on) continue; t.set(T.x, T.y, T.z);
+      if (!on) { if (!HW[s]) HW['g' + s] = null; continue; } t.set(T.x, T.y, T.z);
       const up = api.bone('arm' + s), lo = api.bone('fore' + s), hd = api.bone('hand' + s); if (!up || !lo || !hd) continue;
       up.getWorldPosition(HW.s); lo.getWorldPosition(HW.e); hd.getWorldPosition(HW.a); const L = (HW.s.distanceTo(HW.e) + HW.e.distanceTo(HW.a));
+      if (YAD && r.axis && r.fist !== false && !r.palm && !r['q' + s]) { const g = gripAt(api, s, t, r.axis); if (g) { t.copy(g.p); HW['g' + s] = g.q; } } else HW['g' + s] = null;   // ── yadayim2 ── (a bar in the fist: the palm goes round it, the way that turns the wrist least)
       if (r.palm) { HW.a.copy(t).sub(HW.s); const d = HW.a.length() || 1; t.addScaledVector(HW.a, -Math.min(0.05 * st.height, d * 0.3) / d); }
       const miss = t.distanceTo(HW.s) - L * 0.98; if (miss > 0) lean = Math.max(lean, Math.min(LM, miss / L * 0.9 + HW.b)); else lean = Math.max(lean, HW.b + miss / L * 0.4);
     }
@@ -465,7 +466,7 @@ export function createDmut(id, o = {}) {
       keepQ(up); keepQ(lo); HW.q1.copy(up.quaternion); HW.q2.copy(lo.quaternion);
       reachArms(api, s === 'R' ? HW.tR : null, s === 'L' ? HW.tL : null, (r && r['pole' + s]) || HW.pole);
       if (w < 1) { const e = w * w * (3 - 2 * w); up.quaternion.copy(HW.q1.slerp(up.quaternion, e)); lo.quaternion.copy(HW.q2.slerp(lo.quaternion, e)); up.updateMatrixWorld(true); }
-      if (r && r['q' + s]) { const hd = api.bone('hand' + s); if (hd) { keepQ(hd); lo.getWorldQuaternion(HW.q2).invert(); HW.q2.multiply(r['q' + s]); if (w < 1) hd.quaternion.slerp(HW.q2, w); else hd.quaternion.copy(HW.q2); hd.updateMatrixWorld(true); } }   // ── leviim ── (the palm itself turned to what it holds)
+      const gq = (r && r['q' + s]) || HW['g' + s]; if (gq) { const hd = api.bone('hand' + s); if (hd) { keepQ(hd); lo.getWorldQuaternion(HW.q2).invert(); HW.q2.multiply(gq); if (w < 1) hd.quaternion.slerp(HW.q2, w); else hd.quaternion.copy(HW.q2); hd.updateMatrixWorld(true); } }   // ── leviim ── (the palm itself turned to what it holds)
     }
     st.hw = HW.R + HW.L + HW.b;
   }

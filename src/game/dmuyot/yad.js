@@ -32,7 +32,8 @@ export function curl(F, side, k) {
     for (let j = 0; j < 3; j++) { const b = F.bone(pre + f + (j + 1)); if (!b) break; _r.multiply(b.userData.q0);
       const kid = b.children.find((c) => c.isBone); if (kid) _d.copy(kid.position).normalize(); else _d.copy(b.position).normalize().applyQuaternion(_q2.copy(b.userData.q0).invert()); _d.applyQuaternion(_r);   // (where it points at rest)
       if (f === 'Thumb') { _t.copy(TH[j]); if (side === 'L') _t.x *= -1; } else _t.set(0, Math.cos(ANG[j] * D), Math.sin(ANG[j] * D));
-      _q.setFromUnitVectors(_d, _t); _q2.identity().slerp(_q, k); _g.copy(_q2).multiply(_r); b.quaternion.copy(_l.copy(_n).invert()).multiply(_g); _n.copy(_g); } }
+      _q.setFromUnitVectors(_d, _t); _q2.identity().slerp(_q, k); if (f !== 'Thumb' && k < 1) { _t.copy(_d).applyQuaternion(_q2); _d.copy(_t); _t.x *= 0.4; _t.normalize(); _q2.premultiply(_q.setFromUnitVectors(_d, _t)); }   // (a hand at rest: the fingers lie side by side, not fanned out)
+       _g.copy(_q2).multiply(_r); b.quaternion.copy(_l.copy(_n).invert()).multiply(_g); _n.copy(_g); } }
 }
 /** a hand that closes round a bar: P = the point of the bar that lies in the fist, d = the bar's direction on the THUMB's side, r = its half thickness
  *  (amot). The palm comes from where the forearm comes from, so the wrist is not broken → { p: the wrist, q: the hand's turn } (world) */
@@ -45,6 +46,14 @@ export function gripOn(F, side, P, d, r = 0.05, from = null) {
   y.addScaledVector(d, -y.dot(d)); if (y.lengthSq() < 0.02) y.set(0, -1, 0).addScaledVector(d, d.y); y.normalize();
   x.copy(d).multiplyScalar(side === 'L' ? -1 : 1); z.crossVectors(x, y);
   return { p: P.clone().addScaledVector(y, -L * 0.82).addScaledVector(z, -(r + 0.045)), q: new THREE.Quaternion().setFromRotationMatrix(G3.m.makeBasis(x, y, z)) };
+}
+/** the same for a bar whose ends do not matter (a rope, a pole): of the two ways round it, the one that turns his wrist least; a way once taken is kept
+ *  while it is not much worse */
+const _w = new THREE.Quaternion(), _ax = new THREE.Vector3();
+export function gripAt(F, side, P, axis, r = 0.05) {
+  const h = F && F.bone('hand' + side); if (!h) return null; h.getWorldQuaternion(_w); let best = null, bd = 9; const W = F.way || (F.way = {});
+  for (const m of [1, -1]) { _ax.set(axis.x * m, axis.y * m, axis.z * m).normalize(); const g = gripOn(F, side, P, _ax, r); if (!g) return null; const a = g.q.angleTo(_w) - (W[side] === m ? 0.5 : 0); if (a < bd) { bd = a; best = g; best.m = m; } }
+  W[side] = best.m; return best;
 }
 try { globalThis.__YAD = { ANG, TH }; } catch (e) { /* */ }   // (the robots' close-ups)
 /** how far from the wrist a handle lies in his fist (amot), and how much it lies aslant there */

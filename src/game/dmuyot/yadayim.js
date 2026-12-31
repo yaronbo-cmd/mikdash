@@ -20,8 +20,8 @@ export function rimHands(o) {
 }
 /** o: { at: () => the middle of the grip, axis: unit vector (or a function), gap, look, stay, rightFirst } — R is the end along +axis */
 export function barHands(o) {
-  const R = v(0, 0, 0), L = v(0, 0, 0), g = (o.gap == null ? 0.9 : o.gap) / 2;
-  return () => { const p = o.at(); if (!p) return null; const a = typeof o.axis === 'function' ? o.axis() : o.axis; R.x = p.x + a.x * g; R.y = p.y + a.y * g; R.z = p.z + a.z * g; L.x = p.x - a.x * g; L.y = p.y - a.y * g; L.z = p.z - a.z * g; return { R, L, axis: a, look: o.look ? o.look() : null, stay: !!o.stay }; };
+  const R = v(0, 0, 0), L = v(0, 0, 0), g = (o.gap == null ? 0.9 : o.gap) / 2;   // (o.fist false = a thing too thick to close a hand on: the palms lie on it)
+  return () => { const p = o.at(); if (!p) return null; const a = typeof o.axis === 'function' ? o.axis() : o.axis; R.x = p.x + a.x * g; R.y = p.y + a.y * g; R.z = p.z + a.z * g; L.x = p.x - a.x * g; L.y = p.y - a.y * g; L.z = p.z - a.z * g; return { R, L, axis: a, fist: o.fist, look: o.look ? o.look() : null, stay: !!o.stay }; };
 }
 /** o: { at: () => the middle of the two palms on the face, side: the unit vector along the face to his right hand, gap, stay } */
-export function pushHands(o) { const f = barHands({ gap: 0.9, ...o, axis: o.side }); return () => { const q = f(); if (q) q.axis = o.up || { x: 0, y: 1, z: 0 }; return q; }; }
+export function pushHands(o) { const f = barHands({ gap: 0.9, fist: false, ...o, axis: o.side }); return () => { const q = f(); if (q) q.axis = o.up || { x: 0, y: 1, z: 0 }; return q; }; }

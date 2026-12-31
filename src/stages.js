@@ -3075,7 +3075,7 @@ export function createStages(ctx) {
   scene.add(hero.mesh, hero.ring);
   // ── m168 ── the Meshy body (dmuyot/hero-dmut.js): it follows the pose below every frame; `?dmut=0` keeps the old body.
   // While building he wears the work clothes, not the priestly garments (osef-he.md §7, approved 30.11): the Meshy 'naar-avoda'
-  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke || hero.gripping) }) : null;
+  const HD = dmutOn() ? attachHeroDmut({ HB, id: giborA(), grip: () => !!(hero.toolIn || hero.stroke || hero.gripping || (HNDS.bar && HNDS.w[0] + HNDS.w[1] > 0.5)) }) : null;
   try { globalThis.__HERO_DMUT = HD; } catch (e) { /* */ }
   try { if (HD) globalThis.__HERO_KLEI = attachHeroKlei({ HB, HD }); } catch (e) { /* */ }   // ── m168j ── (?klei=0: the old code tools)
   // ── /m168 ──
@@ -3910,7 +3910,7 @@ export function createStages(ctx) {
   // not move } each frame. The arms ease in and out; he bends and lowers himself to a far or a low point, and only then steps to it.
   const HNDS = { fn: null, w: [0, 0], P: [new THREE.Vector3(), new THREE.Vector3()], Q: [new THREE.Quaternion(), new THREE.Quaternion()], bow: 0, drop: 0, sh: new THREE.Vector3(), d: new THREE.Vector3(), y: new THREE.Vector3(), ax: new THREE.Vector3(), look: new THREE.Vector3(), home: null };
   function handsHold(dt, moving) {
-    let q = null; if (HNDS.fn && !moving) { try { q = HNDS.fn(); } catch (e) { q = null; } }
+    let q = null; if (HNDS.fn && !moving) { try { q = HNDS.fn(); } catch (e) { q = null; } } if (q) HNDS.bar = !!q.axis && q.fist !== false;   // ── yadayim2 ── (a bar, a rope, a rim: the fists close on it)
     const arm = HL.up + HL.fore + HL.palm - 0.06, c = Math.cos(hero.yaw), s = Math.sin(hero.yaw); let bow = 0, drop = 0, mx = 0, mz = 0, n = 0, low = false, dm = 0.42;
     for (let i = 0; i < 2; i++) {
       const tg = q ? (i ? q.L : q.R) : null, on = !!(tg && Number.isFinite(tg.x));

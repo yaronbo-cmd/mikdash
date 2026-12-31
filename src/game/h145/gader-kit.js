@@ -4,7 +4,8 @@
 import * as T from 'three';
 import { kliMesh } from '../dmuyot/kelim.js';
 export const TF = 1 / 6, SP = 8.95 / 3, HT = 10 * TF, PW = 0.26, RAIL_Y = [1.5 * TF, 9.1 * TF], RAIL_H = 0.17, RAIL_D = 0.13, Q = 0.19, DEEP = 0.5, STEP = (8 * TF) / 3, Y0 = RAIL_Y[0], LH = RAIL_Y[1] - RAIL_Y[0];
-export const STR = { x0: -1.3, x1: 5.1, y: 0.62, z: 0.2 };   // (the string runs along the posts' near face)
+export const CAP = 0.05, PEG = 0.065;
+export const STR = { x0: -1.3, x1: 5.1, y: 0.62, z: -0.36 };   // (the string runs behind the row, a hand off it, so that who works at the posts is not in its way)
 const M = {};
 export function mt() {
   if (M.wood) return M;
@@ -15,7 +16,7 @@ export function mt() {
   const F = globalThis.__GADER_FILES, pic = (k) => { if (!F || !F[k]) return t; const x = new T.TextureLoader().load(F[k]); x.colorSpace = T.SRGBColorSpace; x.wrapS = x.wrapT = T.MirroredRepeatWrapping; x.anisotropy = 8; return x; };
   M.bahir = pic('bahir'); M.kehe = pic('kehe'); M.real = !!F;
   const w = (color, map = M.bahir) => new T.MeshStandardMaterial({ map, color, roughness: 0.85 });
-  M.wood = w('#FFFFFF'); M.post = w('#FFFFFF', M.kehe); M.light = w('#FFF4E0'); M.slat = w('#F3DDBC');
+  M.wood = w('#FFFFFF'); M.post = w('#FFFFFF', M.kehe); M.light = w('#FFF4E0'); M.light.color.setRGB(1.75, 1.6, 1.35); M.slat = w('#F3DDBC'); M.slat.color.setRGB(1.35, 1.16, 0.9);   // (the lattice pale against the dark posts, one way lighter than the other, so that the crossing is seen)
   M.dark = new T.MeshStandardMaterial({ color: '#24140a', roughness: 1 }); M.rope = new T.MeshStandardMaterial({ color: '#F6E6BD', roughness: 0.9 });
   M.red = new T.MeshBasicMaterial({ color: '#C4281E' }); M.gold = new T.MeshBasicMaterial({ color: '#FFD36A' });
   M.ghost = new T.MeshBasicMaterial({ color: '#FFD36A', transparent: true, opacity: 0.45, depthWrite: false });
@@ -62,6 +63,8 @@ export function mark(x) {
 export function post() {
   const g = new T.Group(), m = mt(), r = hewn('amud-etz', PW, HT + DEEP, PW); if (r) { r.position.y = (HT - DEEP) / 2; g.add(r); } else box(PW, HT + DEEP, PW, m.post, 0, (HT - DEEP) / 2, 0, g);
   for (const y of RAIL_Y) for (const s of [-1, 1]) { const o = box(0.012, RAIL_H, 0.1, m.dark, (s * PW) / 2, y, 0, g); o.castShadow = false; }
+  box(PW + CAP * 2, 0.06, PW + CAP * 2, m.light, 0, HT - 0.03, 0, g);   // a cap that sheds the rain, and a peg through each joint
+  for (const y of RAIL_Y) box(PEG, PEG, PW + 0.05, m.light, 0, y, 0, g);
   return g;
 }
 export function wedges(x, k = 1) { const g = new T.Group(); g.position.set(x, 0, 0); for (const s of [-1, 1]) { const w = box(0.06, 0.26, 0.15, mt().light, s * (PW / 2 + 0.02), 0.12 + (1 - k) * 0.22, 0, g); w.rotation.z = s * 0.12; } return g; }
@@ -74,7 +77,7 @@ export function slatsOf() {
     let x0 = a, x1 = b; const y0 = Y0 + (a - s), y1 = Y0 + (b - s); if (dir < 0) { x0 = SP - a; x1 = SP - b; } out.push({ dir, x0, y0, x1, y1, len: Math.hypot(x1 - x0, y1 - y0) });
   } return out;
 }
-export function slat(s, mat) { const o = box(s.len, 0.1, 0.035, mat || (s.dir > 0 ? mt().light : mt().slat)); o.rotation.z = Math.atan2(s.y1 - s.y0, s.x1 - s.x0); return o; }
+export function slat(s, mat) { const o = box(s.len, 0.12, 0.04, mat || (s.dir > 0 ? mt().light : mt().slat)); o.rotation.z = Math.atan2(s.y1 - s.y0, s.x1 - s.x0); return o; }
 export const slatAt = (s) => [(s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2, s.dir > 0 ? 0.045 : -0.0];
 /** the measuring string: a cord of short pieces that can hang (sag) or stand tight */
 export function cord(n = 16) {
@@ -85,12 +88,12 @@ export function cord(n = 16) {
   return g;
 }
 export const stake = (x) => { const g = new T.Group(); g.position.set(x, 0, STR.z); box(0.11, 0.95, 0.11, mt().light, 0, 0.47, 0, g); return g; };
-/** what stands after a visit: 1 = the string and two sockets, 2 = two posts and their rails */
+/** what stands after a visit, three sections of it: 1 = the string and the sockets, 2 = the posts and their rails */
 export function standing(part) {
-  const g = new T.Group(); if (part < 1) return g;
-  if (part === 1) { g.add(stake(STR.x0), stake(STR.x1)); const c = cord(); c.userData.set([STR.x0, STR.y, STR.z], [STR.x1, STR.y, STR.z], 0); g.add(c); for (const x of [0, SP]) g.add(socket(x)); return g; }
-  for (const x of [0, SP]) { const p = post(); p.position.x = x; g.add(p, wedges(x)); }
-  for (const y of RAIL_Y) { const r = rail(); r.position.set(SP / 2, y, 0); g.add(r); }
+  const g = new T.Group(); if (part < 1) return g; const X = [0, SP, 2 * SP, 3 * SP];
+  if (part === 1) { g.add(stake(STR.x0)); X.slice(0, 3).forEach((x, i) => { const c = cord(), e = STR.x1 + x; c.userData.set([i ? e - SP : STR.x0, STR.y, STR.z], [e, STR.y, STR.z], 0); g.add(c, stake(e)); }); for (const x of X) g.add(socket(x)); return g; }
+  for (const x of X) { const p = post(); p.position.x = x; g.add(p, wedges(x)); }
+  for (const x of X.slice(0, 3)) for (const y of RAIL_Y) { const r = rail(); r.position.set(x + SP / 2, y, 0); g.add(r); }
   return g;
 }
 export function dropGroup(g) { try { if (g.parent) g.parent.remove(g); g.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); } catch (e) { /* */ } }

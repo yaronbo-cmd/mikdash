@@ -14,7 +14,7 @@ import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
 import { paintTablet } from './tablet3.js';
 import { floorAt } from './cam.js';
-import { GADER } from './gader-on.js'; import { standing, dropGroup, grain, mt, SP, PW, RAIL_Y, RAIL_H, RAIL_D } from './gader-kit.js';   // ── gader ──
+import { GADER } from './gader-on.js'; import { standing, dropGroup, grain, mt, SP, PW, RAIL_Y, RAIL_H, RAIL_D, CAP, PEG } from './gader-kit.js';   // ── gader ──
 
 export const TF = 1 / 6;
 export const W3 = { X: null, G: null, groups: {}, keys: {}, masts: {}, pillars: {}, steps: null, marks: null, pole: null, hidden: new Set(), mats: null, tex: null, t: 0, live: 0 };
@@ -73,7 +73,7 @@ function pushQuad(B, s0, s1, y0, y1, z, flip) {
 const G_POST = [0.62, 0.54, 0.48], G_RAIL = [1, 1, 1], G_WEDGE = [1.1, 1.05, 0.95], G_PIT = [0.1, 0.09, 0.08];
 function gaderGeo(T, row, o = {}) {
   const ms = modsOf(row), Bw = { p: [], n: [], c: [] }, Bl = { p: [], n: [], uv: [] }, endW = [], endL = [], layers = o.layers || 1, dy = o.dy || (() => 0), weak = o.weak || [], h = PW / 2, oz = o.outZ || 1;
-  const post = (s, y) => { pushBox(Bw, s - 0.17, y + 0.02, -0.17, s + 0.17, y + 0.035, 0.17, G_PIT); pushBox(Bw, s - h, y, -h, s + h, y + 10 * TF, h, G_POST); for (const k of [-1, 1]) pushBox(Bw, Math.min(s + k * h, s + k * (h + 0.06)), y, -0.075, Math.max(s + k * h, s + k * (h + 0.06)), y + 0.22, 0.075, G_WEDGE); };
+  const post = (s, y) => { pushBox(Bw, s - 0.17, y + 0.02, -0.17, s + 0.17, y + 0.035, 0.17, G_PIT); pushBox(Bw, s - h, y, -h, s + h, y + 10 * TF, h, G_POST); for (const k of [-1, 1]) pushBox(Bw, Math.min(s + k * h, s + k * (h + 0.06)), y, -0.075, Math.max(s + k * h, s + k * (h + 0.06)), y + 0.22, 0.075, G_WEDGE); pushBox(Bw, s - h - CAP, y + 10 * TF - 0.06, -h - CAP, s + h + CAP, y + 10 * TF, h + CAP, G_WEDGE); for (const ry of RAIL_Y) pushBox(Bw, s - PEG / 2, y + ry - PEG / 2, -h - 0.025, s + PEG / 2, y + ry + PEG / 2, h + 0.025, G_WEDGE); };
   ms.forEach((m, i) => {
     const y = dy((m.s0 + m.s1) / 2), n = Math.max(1, Math.round(m.L / SP)), last = i === ms.length - 1;
     for (let k = 0; k < n; k++) post(m.s0 + (k * m.L) / n, y); if (last) post(m.s1, y);

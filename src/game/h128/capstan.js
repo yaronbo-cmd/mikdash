@@ -98,7 +98,7 @@ export const CAPSTAN = {
         if (w === wm) continue;
         // (bamai-2: they walked round against the turn of the drum, a pace off the bars: now each is behind his bar, his hands on it)
         const b7 = A.rot + w.k0 * Math.PI / 2, a = HERO_K < 1 ? b7 - 0.24 : -A.rot + w.k0 * Math.PI / 2 + 0.3, x = CPS[0] + Math.cos(a) * BAR_R, z = CPS[1] + Math.sin(a) * BAR_R, a2 = HERO_K < 1 ? a + 0.25 : a - 0.25;
-        if (HERO_K < 1) { w.b7 = b7; if (!w.a.dmutReach) { const q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 1, y: 0, z: 0 }, palm: true }; w.a.dmutReach = () => { const c = Math.cos(w.b7), n = Math.sin(w.b7), y = S6.capstan[2] + 1.72; q.axis.x = c; q.axis.z = n; const rr = BAR_R - 0.38, rl = BAR_R + 0.38; q.L.x = CPS[0] + c * rl; q.L.z = CPS[1] + n * rl; q.R.x = CPS[0] + c * rr; q.R.z = CPS[1] + n * rr; q.L.y = q.R.y = y; return q; }; } }
+        if (HERO_K < 1) { w.b7 = b7; if (!w.a.dmutReach) { const q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 1, y: 0, z: 0 }, rad: 0.08 }; w.a.dmutReach = () => { const c = Math.cos(w.b7), n = Math.sin(w.b7), y = S6.capstan[2] + 1.6; q.axis.x = c; q.axis.z = n; const rr = BAR_R - 0.72, rl = BAR_R - 0.02; q.L.x = CPS[0] + c * rl; q.L.z = CPS[1] + n * rl; q.R.x = CPS[0] + c * rr; q.R.z = CPS[1] + n * rr; q.L.y = q.R.y = y; return q; }; } }
         const v = Math.abs(s.u / CAP.TURN) * TAU * BAR_R;
         if (v > 0.05) { w.a.path = [[CPS[0] + Math.cos(a2) * BAR_R, CPS[1] + Math.sin(a2) * BAR_R]]; w.a.pi = 0; w.a.speed = v * (1 - 0.35 * s.F); w.a.walkT0 = undefined; }
         else { w.a.path = null; w.a.x = lerp(w.a.x, x, 0.2); w.a.z = lerp(w.a.z, z, 0.2); w.fx = CPS[0] + Math.cos(a2) * BAR_R; w.fz = CPS[1] + Math.sin(a2) * BAR_R; }

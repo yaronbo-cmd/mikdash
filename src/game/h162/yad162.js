@@ -16,7 +16,7 @@ export const rampY = (z) => FL + 9 * Math.max(0, Math.min(1, (42.5 - z) / 32));
 /* (the eye is on the altar's edge and looks south, down on both: their faces and what they lift; from behind they hid it with their backs) */
 export const MUSCAM = { eye: [-48.4, 28.4, 10.6], aim: [-48.2, 20.8, 25.6] };
 export function musafsMen(A, S) {
-  const T = A.T, a = S.ka, b = S.kb, Ha = hands(T, a), Hb = hands(T, b), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 })), limb = share(0), v = new T.Vector3(), up = [0, 0]; let t = 0;
+  const T = A.T, a = S.ka, b = S.kb, Ha = hands(T, a), Hb = hands(T, b), bowl = kliMesh('42-mizrak-v3', { h: 0.5, metal: 1 }), red = new T.Mesh(new T.CircleGeometry(0.2, 16).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6A161B', roughness: 0.6 })), limb = share(0), v = new T.Vector3(), up = [0, 0]; let t = 0; Ha.wrap = 0.24; Hb.wrap = 0.26;
   A.G.add(bowl, red, limb); a.position.set(-53.4, FL, 42); b.position.set(-42.6, rampY(41), 41); a.rotation.y = b.rotation.y = Math.PI;
   return (dt, D) => {
     t += dt; for (const i of [0, 1]) { const w = D.phase !== 'lanes' || D.lanes[i].done ? 0.12 : ease((D.soon(i) - 0.25) / 0.75); up[i] += (w - up[i]) * Math.min(1, dt * 7); }
@@ -129,7 +129,7 @@ export function regelMen(A, S, R) {
     else { const p = fa.k; fa.H.palm = false; at(p, fa.H.R, 0.55, 0.5, 1.7); at(p, fa.H.L, 0.55, -0.5, 1.7); if (Math.abs(side) > 0.05) { const q = side < 0 ? 'L' : 'R', s = side < 0 ? -1 : 1; void s; fa.H[q].set(p.position.x - 0.55, YI + 2.75, p.position.z + side * 1.25); } else at(p, fa.H.R, 0.85, 0.3, 2.1 + 0.12 * Math.sin(t * 1.6)); }
     lamb.position.set(b.k.position.x - 0.7, YI, b.k.position.z - 1.35); lamb.rotation.y = -Math.PI / 2 + 0.5 + 0.1 * Math.sin(t * 0.7);
     at(b.k, b.H.R, 0.5, -0.05, 1.25); at(b.k, b.H.L, 0.55, -0.3, 1.2); v.copy(b.H.L); w.set(lamb.position.x - 0.45, YI + 1.25, lamb.position.z + 0.3); rope.position.copy(v).add(w).multiplyScalar(0.5); rope.scale.y = v.distanceTo(w); rope.quaternion.setFromUnitVectors(up, w.sub(v).normalize());
-    at(g.k, g.H.R, 0.6, 0.42, 1.95); at(g.k, g.H.L, 0.4, -0.3, 1.45); staff.position.set(g.H.R.x, YI + 1.6, g.H.R.z);
+    g.H.axisR = up; b.H.axisL = rope.up9 || (rope.up9 = new T.Vector3(0, 1, 0)); rope.up9.copy(w); at(g.k, g.H.R, 0.6, 0.42, 1.95); at(g.k, g.H.L, 0.4, -0.3, 1.45); staff.position.set(g.H.R.x, YI + 1.6, g.H.R.z);
   };
 }
 

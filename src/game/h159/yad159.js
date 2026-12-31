@@ -2,6 +2,7 @@
  * went on by itself: the share floated after the finger, the blood reached the corner with nobody there, the cut was a line in the air.
  * Here the kohen stands where the work is, walks to it on his feet, and both his hands are on the thing. Each maker gives a function that
  * act-stations3.js calls once a frame, after its own rules. Off with ?gova=0 (the old pictures stay as they were). */
+import { wrapPalms, flatPalms } from '../dmuyot/yadayim.js';
 import * as THREE from 'three';
 import { FL, TOP, kohenMesh } from './kit159.js';
 import { kliMesh } from '../dmuyot/kelim.js';
@@ -17,7 +18,8 @@ export function go(k, x, z, yaw, dt, act = 'idle', v = 4.2) {
 }
 /** a point before him: f forward, r to his right, y above his floor */
 export const at = (k, out, f, r, y) => { const s = Math.sin(k.rotation.y), c = Math.cos(k.rotation.y); return out.set(k.position.x + s * f - c * r, k.position.y + y, k.position.z + c * f + s * r); };
-export const hands = (T, k) => { const H = { R: new T.Vector3(), L: new T.Vector3(), on: true }; k.userData.own7 = true; k.userData.dmutReach = () => (H.on && H.R.lengthSq() + H.L.lengthSq() > 0 ? H : null); return H; };
+const UP = { x: 0, y: 1, z: 0 }, onFace = (H) => { const o = H.o4 || (H.o4 = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 } }); for (const s of ['R', 'L']) { o[s].x = H[s].x; o[s].y = H[s].y; o[s].z = H[s].z; } return flatPalms(o, UP, H.face); };   // (H.face = the way into a door's leaf: both palms open on it)
+export const hands = (T, k) => { const H = { R: new T.Vector3(), L: new T.Vector3(), on: true }; k.userData.own7 = true; k.userData.dmutReach = () => (H.on && H.R.lengthSq() + H.L.lengthSq() > 0 ? (H.face ? onFace(H) : H.wrap ? wrapPalms(H, H.wrap) : H) : null); return H; };   // (H.wrap = a round thing of that half width between his palms; H.axisR, H.axisL = a rod or a rope in the fist)
 
 /* ── the blood: he holds the lamb's feet, receives behind the screen, carries, throws at the corner, pours the rest on the yesod ── */
 export const DAMCAM = { ring: { eye: [-41.2, 20.8, -27.2], aim: [-46.6, 17.3, -33.3] }, ne: { eye: [-8.5, 21.8, -24.5], aim: [-23.6, 19, -18.4] }, sw: { eye: [-66.5, 22.2, 14], aim: [-52.4, 19.2, 11.4] }, yesod: { eye: [-61.6, 21.4, 15.4], aim: [-52.6, 17.8, 13.4] } };

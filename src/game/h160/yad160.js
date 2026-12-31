@@ -19,7 +19,7 @@ export function gateMen(A, k, HF, o = {}) {
     const two = Array.isArray(v0), v = two ? (v0[0] + v0[1]) / 2 : v0; if (two) v0.forEach((q, i) => { sh9[i] += clamp(q - sh9[i], -dt / 1.4, dt / 1.4); });
     show += clamp(v - show, -dt / 1.8, dt / 1.8); const tt = ease(clamp(show * 1.25 - 0.25, 0, 1));
     if (phase === 'key' || phase === 'bar') {
-      const z = phase === 'bar' ? 1.9 * barU : 0; bar.position.z = z; const s = phase === 'bar' ? z * 0.75 : 0; go(k, -99.75, -0.95 + s, Math.PI / 2, dt); Hs[0].palm = false;
+      const z = phase === 'bar' ? 1.9 * barU : 0; bar.position.z = z; const s = phase === 'bar' ? z * 0.75 : 0; go(k, -99.75, -0.95 + s, Math.PI / 2, dt); Hs[0].palm = false; Hs[0].face = null;
       if (phase === 'bar') { Hs[0].R.set(HX - 0.5, HF + 2.3, -0.5 + s); Hs[0].L.set(HX - 0.5, HF + 2.3, -1.45 + s); } else { Hs[0].R.set(HX - 0.28, HF + 2.62, -0.6); Hs[0].L.set(HX - 0.22, HF + 2.5, -1.5); }
       go(m, -101.6, 1.9, Math.PI / 2, dt); Hs[1].on = false; return;
     }
@@ -30,6 +30,7 @@ export function gateMen(A, k, HF, o = {}) {
       const r = 4.0 + 1.45 * s, off = 0.98 * c, hx = HX, hz = sg * HZ, lx = hx + dx * (W - 0.3), lz = hz + dz * (W - 0.3), sgn = off >= 0 ? 1 : -1, X = hx + dx * r + nx * off, Z = hz + dz * r + nz * off;
       go(q, X, Z, Math.atan2(lx - X, lz - Z), dt, 'idle', 5); const H = Hs[i]; H.on = true; H.palm = off < 0;
       const a = q.rotation.y, rx = -Math.cos(a), rz = Math.sin(a), gx = lx + nx * 0.09 * sgn, gz = lz + nz * 0.09 * sgn, e = 1 - s; H.R.set(gx + rx * 0.3 * e, HF + 2.45, gz + rz * 0.3 * e); H.L.set(gx - rx * 0.3 * e, HF + 2.45 - 0.45 * s, gz - rz * 0.3 * e);
+      H.face = null; if (Math.abs(c) > 0.55) { const F = H.f9 || (H.f9 = { x: 0, y: 0, z: 0 }); F.x = -nx * sgn; F.z = -nz * sgn; H.face = F; for (const P of [H.R, H.L]) { P.x += -dx * 0.45 + nx * 0.06 * sgn; P.z += -dz * 0.45 + nz * 0.06 * sgn; } }   // ── yadayim3 ── (his fingers went through the leaf)
     });
   };
 }

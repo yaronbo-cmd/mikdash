@@ -428,7 +428,7 @@ export function createDmut(id, o = {}) {
     if (CREW) breather();
     if (TNUOT && st.model) {   // ── tzevet-7 ── (the whole man leans back on his rope; his fingers close on what he holds)
       const L = st.brk ? 0 : LEAN[st.act] || 0; if (L || st.lean) { st.lean = (st.lean || 0) + (L - (st.lean || 0)) * Math.min(1, dt * 4); if (Math.abs(st.lean) < 0.002) st.lean = 0; st.model.rotation.x = st.lean; }
-      if (YAD && !(DMUT[id] || {}).animal) { const Q = api.fist || (api.guf && api.guf.fist) || (st.hold && (HW.gR || HW.gL) ? [HW.gR ? 1 : 0.35, HW.gL ? 1 : 0.35] : null) || FIST[st.act]; curl(api, 'R', api.tool && !api.fist ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
+      if (YAD && !(DMUT[id] || {}).animal) { const Q = api.fist || (api.flat ? (api.flat === true ? [0, 0] : [api.flat, api.flat]) : null) || (api.guf && api.guf.fist) || ((HW.gR || HW.gL) ? [HW.gR ? 1 : 0.35, HW.gL ? 1 : 0.35] : null) || FIST[st.act]; curl(api, 'R', api.tool && !api.fist ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
     }
     if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }   // ── bamai-8 ── (the clip's own pose back first: the mixer writes only what changed)
     if (api.guf) api.guf.pre();   // ── leviim ── (what was put on last comes off first)
@@ -443,7 +443,7 @@ export function createDmut(id, o = {}) {
   const HW = { n: 0, u: [], R: 0, L: 0, b: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), pole: new THREE.Vector3(0, -1, 0), q1: new THREE.Quaternion(), q2: new THREE.Quaternion(), s: new THREE.Vector3(), e: new THREE.Vector3(), a: new THREE.Vector3(), q: new THREE.Quaternion(), p: new THREE.Quaternion() };
   const keepQ = (b) => { const o = HW.u[HW.n] || (HW.u[HW.n] = { b: null, q: new THREE.Quaternion() }); o.b = b; o.q.copy(b.quaternion); HW.n++; };
   function holdNow(r, dt) {
-    if (!st.model) return; if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }
+    api.flat = (r && r.flat) || false; if (!st.model) return; if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }
     const k = 1 - Math.exp(-dt * 11); let lean = 0; const LM = (r && r.leanMax) || 0.6; st.model.updateMatrixWorld(true);
     if (r && r.pole) HW.pole.copy(r.pole);
     for (const s of ['R', 'L']) {
@@ -451,7 +451,8 @@ export function createDmut(id, o = {}) {
       if (!on) { if (!HW[s]) HW['g' + s] = null; continue; } t.set(T.x, T.y, T.z);
       const up = api.bone('arm' + s), lo = api.bone('fore' + s), hd = api.bone('hand' + s); if (!up || !lo || !hd) continue;
       up.getWorldPosition(HW.s); lo.getWorldPosition(HW.e); hd.getWorldPosition(HW.a); const L = (HW.s.distanceTo(HW.e) + HW.e.distanceTo(HW.a));
-      if (YAD && r.axis && r.fist !== false && !r.palm && !r['q' + s]) { const g = gripAt(api, s, t, r.axis); if (g) { t.copy(g.p); HW['g' + s] = g.q; } } else HW['g' + s] = null;   // ── yadayim2 ── (a bar in the fist: the palm goes round it, the way that turns the wrist least)
+      const AX = r['axis' + s] || r.axis;
+      if (YAD && AX && r.fist !== false && !r.palm && !r['q' + s]) { const g = gripAt(api, s, t, AX, r.rad || 0.05); if (g) { t.copy(g.p); HW['g' + s] = g.q; } } else HW['g' + s] = null;   // ── yadayim2 ── (a bar in the fist: the palm goes round it, the way that turns the wrist least)
       if (r.palm) { HW.a.copy(t).sub(HW.s); const d = HW.a.length() || 1; t.addScaledVector(HW.a, -Math.min(0.05 * st.height, d * 0.3) / d); }
       const miss = t.distanceTo(HW.s) - L * 0.98; if (miss > 0) lean = Math.max(lean, Math.min(LM, miss / L * 0.9 + HW.b)); else lean = Math.max(lean, HW.b + miss / L * 0.4);
     }

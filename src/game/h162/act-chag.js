@@ -12,6 +12,7 @@
  *  · יג הפך: the overturned oil chamber — tap a jug to lift it (the wax shows), tap again for the lens (the seal), "זה הפך". Then drag oil
  *    from the jug to each of the menorah's seven lamps. Then drag the defiled stones to the chamber's door, rub a finger over
  *    each new stone (a flaw buzzes), and drag the whole ones onto the course. */
+import { wrapPalms } from '../dmuyot/yadayim.js';
 import { GOVA1 } from '../dmuyot/gova.js'; import { sefalimMan, SEFCAM, pachMan, PACHCAM, pachLamps } from './yad162.js';   // ── bamai-2, bamai-3 ──
 import { torchMesh, onStand } from '../h157/kit157.js';
 import * as THREE from 'three';
@@ -40,7 +41,7 @@ function bowl3(A) {
 function row3(A, D, S, y) {
   if (!S.r3) {
     if (!A.landed) return true; S.r3 = { m: [], b: [bowl3(A), bowl3(A), bowl3(A)], t: [] };
-    for (let i = 0; i < 5; i++) { const p = A.onPlane(A.W * (0.1 + i * 0.2), y + 110, { x: 0, y: FL, z: 0 }), k = S.row[i]; if (!p || !k) { S.r3 = null; return false; } k.position.set(p.x, FL, p.z); const R = new THREE.Vector3(), L = new THREE.Vector3(); S.r3.t[i] = null; k.userData.dmutReach = () => { const q = S.r3 && S.r3.t[i]; if (!q) return null; const v = k.position, dx = q.x - v.x, dz = q.z - v.z, l = Math.hypot(dx, dz) || 1; R.set(q.x - dz / l * 0.42, q.y, q.z + dx / l * 0.42); L.set(q.x + dz / l * 0.42, q.y, q.z - dx / l * 0.42); return { R, L }; }; S.r3.m.push(k); }
+    for (let i = 0; i < 5; i++) { const p = A.onPlane(A.W * (0.1 + i * 0.2), y + 110, { x: 0, y: FL, z: 0 }), k = S.row[i]; if (!p || !k) { S.r3 = null; return false; } k.position.set(p.x, FL, p.z); const R = new THREE.Vector3(), L = new THREE.Vector3(), H3 = {}; S.r3.t[i] = null; k.userData.dmutReach = () => { const q = S.r3 && S.r3.t[i]; if (!q) return null; const v = k.position, dx = q.x - v.x, dz = q.z - v.z, l = Math.hypot(dx, dz) || 1; R.set(q.x - dz / l * 0.42, q.y, q.z + dx / l * 0.42); L.set(q.x + dz / l * 0.42, q.y, q.z - dx / l * 0.42); R.y += 0.12; L.y += 0.12; H3.R = R; H3.L = L; return wrapPalms(H3, 0.3); }; S.r3.m.push(k); }
   }
   const { m, b, t } = S.r3, f = A.has('pass'), pass = S.passT != null && A.t - S.passT < 1.1, back = S.retT != null && A.t - S.retT < 0.9, cam = A.X.camera.position;
   const hand = (i, j, k = 0.5) => { const a = m[i].position, c = m[j].position; return new THREE.Vector3(a.x + (c.x - a.x) * k * 0.55, FL + 1.9 + 0.05 * Math.sin(A.t * 2 + i), a.z + (c.z - a.z) * k * 0.55); }, front = (i) => { const a = m[i].position, dx = cam.x - a.x, dz = cam.z - a.z, l = Math.hypot(dx, dz) || 1; return new THREE.Vector3(a.x + dx / l * 0.75, FL + 1.8, a.z + dz / l * 0.75); };

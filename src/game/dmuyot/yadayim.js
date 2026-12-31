@@ -4,6 +4,7 @@
  *   rimHands   a wheel turned: hand over hand along the rim, one hand always holding
  *   barHands   a bar, a pole, a rope: both hands on it, `gap` apart, about a point that moves with it
  *   pushHands  a face pushed (a leaf of a door, a block): both palms on it */
+import * as THREE from 'three';
 const v = (x, y, z) => ({ x, y, z });
 
 /** o: { c: () => centre, u, w: the wheel's plane (two unit vectors), r, ang: () => its turn (radians, u toward w), at: the angle before him,
@@ -25,3 +26,25 @@ export function barHands(o) {
 }
 /** o: { at: () => the middle of the two palms on the face, side: the unit vector along the face to his right hand, gap, stay } */
 export function pushHands(o) { const f = barHands({ gap: 0.9, fist: false, ...o, axis: o.side }); return () => { const q = f(); if (q) q.axis = o.up || { x: 0, y: 1, z: 0 }; return q; }; }
+
+/** ── yadayim3 (31.12) ── OPEN PALMS laid on a face, for a man of the crowd (actor.dmutReach): q.R, q.L come in as the points of the face under the two
+ *  palms, y = where the fingers point, z = into the face; they go out as the wrists, with the hands' turn (qR, qL). The fingers stay straight (flat) */
+const F3 = { x: new THREE.Vector3(), y: new THREE.Vector3(), z: new THREE.Vector3(), m: new THREE.Matrix4() };
+export function flatPalms(q, y, z, off = 0.08) {
+  F3.z.set(z.x, z.y, z.z).normalize(); F3.y.set(y.x, y.y, y.z); F3.y.addScaledVector(F3.z, -F3.z.dot(F3.y)).normalize(); F3.x.crossVectors(F3.y, F3.z);
+  const Q = q.qR || (q.qR = new THREE.Quaternion()); q.qL = Q; Q.setFromRotationMatrix(F3.m.makeBasis(F3.x, F3.y, F3.z));
+  for (const s of ['R', 'L']) { const P = q[s]; P.x -= F3.y.x * 0.2 + F3.z.x * off; P.y -= F3.y.y * 0.2 + F3.z.y * off; P.z -= F3.y.z * 0.2 + F3.z.z * off; }
+  q.flat = true; q.palm = false; return q;
+}
+/** two palms that hold a round thing from its two sides (a bowl, a jar, a limb): q.R, q.L say where its sides are, r = its half width there; the palms
+ *  turn to it, the fingers go round its front → a grip of its own (q is not touched) */
+export function wrapPalms(q, r, up = 0.35, bend = 0.3) {
+  if (!q || !q.R || !q.L) return q; const o = q.o3 || (q.o3 = { R: v(0, 0, 0), L: v(0, 0, 0), qR: new THREE.Quaternion(), qL: new THREE.Quaternion(), flat: bend });
+  const cx = (q.R.x + q.L.x) / 2, cy = (q.R.y + q.L.y) / 2, cz = (q.R.z + q.L.z) / 2, ax = q.R.x - q.L.x, az = q.R.z - q.L.z, l = Math.hypot(ax, az); if (l < 0.02) return q;
+  const x = ax / l, z = az / l;
+  for (const [s, m] of [['R', 1], ['L', -1]]) {
+    F3.z.set(-x * m, 0, -z * m); F3.y.set(z, up, -x).normalize(); F3.x.crossVectors(F3.y, F3.z).normalize(); F3.y.crossVectors(F3.z, F3.x); o['q' + s].setFromRotationMatrix(F3.m.makeBasis(F3.x, F3.y, F3.z));
+    o[s].x = cx + x * m * (r + 0.06) - F3.y.x * 0.2; o[s].y = cy - F3.y.y * 0.2; o[s].z = cz + z * m * (r + 0.06) - F3.y.z * 0.2;
+  }
+  return o;
+}

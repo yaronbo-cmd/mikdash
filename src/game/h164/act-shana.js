@@ -89,6 +89,7 @@ const THIS7 = (S, D) => {
 };
 const MACAM = { eye: [29.5, 12.6, 6.2], aim: [14.5, 12.6, -0.6] };   // ── leviim ── (the singers on the fifteen steps)
 const jugCam = () => (GOVA1 && TNUOT ? { eye: [SV.menorah.x + 3.8, NASHIM + 4.2, SV.menorah.z + 12.6], aim: [SV.menorah.x + 2, NASHIM + 2.95, SV.menorah.z + 2] } : SV.cam);
+const AX9 = { x: 0, y: 0, z: 1 };   // (a rung's line)
 const SV9 = (() => { const y = NASHIM + 46.9; return { x: 58 + 6.6 - Math.tan(0.12) * (y - 30) + 0.62, y, z: 26 }; })();   // (where he stands at the ladder's head)
 /** (bodkim 20) the menorah's own golden bowl: the oil rising in it, the wick and its flame: it was a yellow plate drawn over a dark screen */
 function goldCup(A) {
@@ -166,8 +167,8 @@ export const SHOEVA_ACT = stationAct({
       S.jar7.visible = D.phase === 'climb' || D.phase === 'pour'; const p = S.k.position; S.jar7.position.set(p.x + 0.35, p.y + 2.1, p.z + 1.05); S.jar7.rotation.x = D.phase === 'climb' ? 0.7 * Math.sin(D.sw) : 0;
       if (GOVA1) {   // ── bamai-2 ── (he went up with both arms hanging and the jar floated at his hip: it is on his left shoulder, the left hand on it, the right goes from rung to rung; at the top both hands tip it)
         const c = S.h9 || (S.h9 = { R: new THREE7.Vector3(), L: new THREE7.Vector3(), y: p.y + 2.9, k: 0 }); if (!S.k.userData.dmutReach) S.k.userData.dmutReach = () => (S.jar7.visible || D.phase === 'juggle' ? c : null); S.jar7.scale.setScalar(0.72);
-        if (D.phase === 'climb') { const w = 0.16 * Math.sin(D.sw), ry = Math.ceil((p.y + 2.35) / 0.9) * 0.9; c.y += (ry - c.y) * Math.min(1, dt * 7); S.jar7.position.set(p.x + 0.12, p.y + 3.92, p.z + 0.62 + w); S.jar7.rotation.set(w * 1.6, 0, 0); c.R.set(p.x - 0.6, c.y, p.z - 0.3); c.L.set(p.x - 0.12, p.y + 3.42, p.z + 0.78 + w); }
-        else if (D.phase === 'juggle') { const q = (h, s) => (A.has(h) ? 0.35 : 0) + 0.12 * Math.sin(A.t * 5 + s); c.R.set(p.x - 0.95, p.y + 1.9 + q('hL', 0), p.z + 0.8); c.L.set(p.x + 0.95, p.y + 1.9 + q('hR', 2), p.z + 0.8); }
+        if (D.phase === 'climb') { const w = 0.16 * Math.sin(D.sw), ry = 6.9 + Math.ceil((p.y + 1.95 - 6.9) / 1.2) * 1.2; c.y += (ry - c.y) * Math.min(1, dt * 7); S.jar7.position.set(p.x + 0.12, p.y + 3.92, p.z + 0.62 + w); S.jar7.rotation.set(w * 1.6, 0, 0); c.R.set(64.6 - Math.tan(0.12) * (c.y - 30), c.y, p.z - 0.25); c.axisR = AX9; c.rad = 0.05; c.lean = false; c.L.set(p.x - 0.12, p.y + 3.42, p.z + 0.78 + w); } else { c.axisR = null; c.lean = true; }
+        if (D.phase === 'climb') { /* (his fist is on the rung itself, yadayim3) */ } else if (D.phase === 'juggle') { const q = (h, s) => (A.has(h) ? 0.35 : 0) + 0.12 * Math.sin(A.t * 5 + s); c.R.set(p.x - 0.95, p.y + 1.9 + q('hL', 0), p.z + 0.8); c.L.set(p.x + 0.95, p.y + 1.9 + q('hR', 2), p.z + 0.8); }
         if (S.avu9) S.avu9(D, c);
         if (D.phase !== 'climb' && D.phase !== 'juggle') { c.k += ((A.has('tilt') ? 1 : 0) - c.k) * Math.min(1, dt * 5); S.jar7.scale.setScalar(0.68); S.jar7.position.set(p.x - 1.12 - 0.2 * c.k, p.y + 3.72 - 0.78 * c.k, p.z + 0.34); S.jar7.rotation.set(0, 0, 0.1 + 1.3 * c.k);   /* (bodkim 20: before his chest and over the bowl; it lay through his head) */ S.jar7.updateMatrixWorld(); S.jar7.localToWorld(c.R.set(0, -0.5, -0.42)); S.jar7.localToWorld(c.L.set(0, -0.7, 0.42)); }
       }

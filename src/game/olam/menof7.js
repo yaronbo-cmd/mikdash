@@ -71,3 +71,4 @@ export function menof7(G, x = 0, z = 0) {
   tick(0, null); men.forEach((m) => { m.g.visible = false; });
   return { tick };
 }
+try { globalThis.__MENOF7 = { menof7, THREE, ambientDmut, loadKli }; } catch (e) { /* */ }   // (the robots' pictures)

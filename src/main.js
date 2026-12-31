@@ -296,6 +296,8 @@ function applyGrade() {
 // ── end world6 ──
 
 try { globalThis.__SETTIME = (k) => { if (TIMES[k] && k !== curTime) setTime(k); }; } catch (e) { /* */ }   // ── tzevet-10 ── (olam/tnu-zman.js: an act that opens in the dark)
+// ── gader ── the same clear light with the sun on the side he works at: the north in a summer morning, the west after noon, the north-west in a summer afternoon
+for (const [k, az, el] of [['bokerN', -26, 32], ['erevD', 142, 42], ['erevN', 206, 32]]) { TIMES[k] = { ...TIMES.boker, az, el, hI: 0.62 }; GRADE[k] = GRADE.boker; }
 function setTime(k) {
   const t = TIMES[k]; curTime = k;
   const el = THREE.MathUtils.degToRad(t.el), az = THREE.MathUtils.degToRad(t.az);

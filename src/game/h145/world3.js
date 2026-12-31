@@ -137,14 +137,17 @@ export function groupMesh(X, row, o = {}) {
 export function cornerSill(X, id, off = [0, 0]) {
   const T = X.THREE, M = mats3(X), C = CORNERS[id], c = [C.c[0] + off[0], C.c[1] + off[1]], B = { p: [], n: [], c: [] };
   const y0 = floorAt(X, c[0], c[1]), g = new T.Group(); g.position.set(c[0], y0, c[1]);
-  for (const a of C.arms) {
+  if (GADER) {   // ── gader ── (the corner's own post, with a short pair of rails to each side)
+    const h = PW / 2; pushBox(B, -h, 0, -h, h, 10 * TF, h, G_POST); pushBox(B, -h - CAP, 10 * TF - 0.06, -h - CAP, h + CAP, 10 * TF, h + CAP, G_WEDGE);
+    for (const a of C.arms) { const u = [Math.sign(a.start[0] - C.c[0]), Math.sign(a.start[1] - C.c[1])], r = RAIL_D / 2; for (const y of RAIL_Y) pushBox(B, u[0] ? Math.min(0, u[0]) : -r, y - RAIL_H / 2, u[1] ? Math.min(0, u[1]) : -r, u[0] ? Math.max(0, u[0]) : r, y + RAIL_H / 2, u[1] ? Math.max(0, u[1]) : r, G_RAIL); }
+  } else for (const a of C.arms) {
     const d = [a.start[0] - C.c[0], a.start[1] - C.c[1]], L = Math.hypot(d[0], d[1]) || 1, u = [d[0] / L, d[1] / L];
     const x0 = Math.min(0, u[0]) - TF * Math.abs(u[1]), x1 = Math.max(0, u[0]) + TF * Math.abs(u[1]), z0 = Math.min(0, u[1]) - TF * Math.abs(u[0]), z1 = Math.max(0, u[1]) + TF * Math.abs(u[0]);
     pushBox(B, x0, 0, z0, x1, TF, z1, C_SILL);
   }
-  pushBox(B, -TF / 2, TF, -TF / 2, TF / 2, 9 * TF, TF / 2, C_TRANS);
+  if (!GADER) pushBox(B, -TF / 2, TF, -TF / 2, TF / 2, 9 * TF, TF / 2, C_TRANS);
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(B.p, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(B.n, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(B.c, 3));
-  const m = new T.Mesh(geo, M.wood); m.castShadow = true; g.add(m);
+  if (GADER) grain(geo, 36); const m = new T.Mesh(geo, M.gad || M.wood); m.castShadow = true; g.add(m);
   return { g, c, dispose() { try { g.parent && g.parent.remove(g); geo.dispose(); } catch (e) { /* */ } } };
 }
 

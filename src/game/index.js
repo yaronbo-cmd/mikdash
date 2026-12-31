@@ -23,6 +23,7 @@
  *   (a camera flight) · dist(x, y, z) (camera distance, for "too far to work on").
  * hooks: { enterWhole(), exitWhole(), setAutoRotate(bool) } whole-Temple view (main.js owns the camera UI).
  * ──────────────────────────────────────────────────────────────────────────── */
+import { createMaga } from './olam/tnu-maga.js';   // ── maga ──
 import { h131Card } from './h131/card.js';
 import {
   STAGES, SIDX, stageById, RES, T, RHYTHM, MOMENTS, STORY, ROUTES, RIDX, TRAIN, BOULDERS, RATE, DEMO_SPEED,
@@ -626,6 +627,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
     return { fact: first() || undefined, nextFact: (t) => { if (!handed && (!t || t === topic)) { handed = true; return first(); } return nextFact(t || topic); } };
   }
   const haptic = (ms) => { if (settings.haptics !== false && typeof navigator !== 'undefined' && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { /* unsupported */ } } };
+  createMaga({ haptic, busy: (e) => (H9 && H9.state().phase === 'act') || !!(e.target && e.target.closest && (e.target.closest('.u142,.u142-run') || (document.body.classList.contains('mch-on') && e.target.tagName === 'CANVAS'))) });   // ── maga ── (31.12: every touch in a work or a game of the hall is answered)
 
   /* ───────── actions (called by the HUD) ───────── */
   const act = {

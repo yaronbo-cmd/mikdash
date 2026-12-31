@@ -47,13 +47,18 @@ const RAW = [
  * אחרת ואחכ לחזור למשימה של הגדר מהשלב בו הסתיימה"): string and sockets · a pair of steps · post and rails · a pair of steps · slats, and the friends
  * go on. The whole place stands with both ways of slats, so its later completion (hashE) is part of the third visit. */
 if (GADER) {
-  const cut = (id) => RAW.splice(RAW.findIndex((m) => m.id === id), 1)[0]; cut('gvul1'); cut('hashE'); const a = cut('maalot'), b = cut('maalot2'), g = (part) => P('gader' + part, 'gvul', { kind: 'gad', place: 'E', part, visit: 1 });
-  RAW.unshift(g(1), a, g(2), b, g(3));
+  const by = (id) => RAW.find((m) => m.id === id), g = (part) => P('gader' + part, 'gvul', { kind: 'gad', place: 'E', part, visit: 1 }), f = (id, gad) => ({ ...by(id), gad });
+  /* THE WHOLE LENGTH (ירון 31.12: "צריך לתת לילד לבנות את הגדר לכל אורכה, בוודאי עם משלבים עם משחקון מקביל אחר"): every side, every corner and the closing is
+   * built by him as this same fence, one short visit each, and between any two of them there is another work. gad = which of the short visits (act-gader.js SEQ);
+   * the completion of the north (hashN) goes: his fence has both ways of slats at once. */
+  const all = [g(1), by('maalot'), g(2), by('maalot2'), g(3), by('maalot3'), f('gvulN', 'a'), by('ot1'), f('gvul2', 'b'), by('maalot4'), f('gvulS', 'a'), by('otS1'), f('gvulW', 'b'), by('ot2'), f('gvul3', 'c'), by('otS2'),
+    f('pinaSE', 'c'), by('maalot5'), f('pinaNW', 'c'), by('ot3'), f('pinaSW', 'c'), by('otE2'), f('sgira', 'z'), by('maalot6'), by('hishtachavaya')];
+  RAW.splice(0, RAW.length, ...all);
 }
 export const PLAN3 = Object.freeze(RAW.map((m, i) => Object.freeze({ ...m, n: i, lv: 1, work: m.k })));
 const byId = (id) => PLAN3.find((m) => m.id === id) || null;
 /** the pairs open after these visits (§1.3) */
-export const PAIR_AT = Object.freeze(GADER ? [1, 2, 11, 14, 16, 18] : [3, 6, 9, 12, 14, 16]);
+export const PAIR_AT = Object.freeze(GADER ? [1, 2, 3, 6, 13, 18] : [3, 6, 9, 12, 14, 16]);
 /** which places stand beside which on the ring (a built place opens these; §6 "מקטע שנבנה") */
 export const NEXT_TO = Object.freeze({ E: ['E2', 'N'], E2: ['E', 'S'], N: ['E', 'W'], S: ['E2', 'W'], W: ['N', 'S'] });
 export const CORNER_SIDES = Object.freeze({ NE: ['E', 'N'], SE: ['E2', 'S'], NW: ['N', 'W'], SW: ['S', 'W'] });
@@ -89,9 +94,10 @@ export function create3(save, o = {}) {
     st.done = st.done.filter((id) => id !== 'gvul1' && id !== 'hashE'); for (const k of [1, 2, 3]) if (!isDone('gader' + k)) st.done.push('gader' + k);
     const g = st.gv.E || (st.gv.E = {}); Object.assign(g, { done: 1, part: 3, built: 3, lv: 2, layers: [2, 2, 2], ang: g.ang || [0, 0, 0] }); st.gvB = Math.max(1, st.gvB | 0); st.visits = Math.max(3, st.visits | 0);
   }
+  if (GADER) { for (const p of SEGS) { const g = st.gv[p]; if (g && g.done && (g.lv | 0) < 2) Object.assign(g, { lv: 2, hashed: 1, layers: [2, 2, 2] }); } if (st.pend && st.pend.k === 'gvul') st.pend = null; }   // (a save from the days of the completions: both ways of slats stand)
   const built = (p) => !!(st.gv[p] && st.gv[p].done);
   /** the level a straight place plays at (its own if built; else by how many straight places stand: two at A, then B) */
-  const segLv = (p) => (st.gv[p] && st.gv[p].lv) || (GADER ? (p === 'N' ? 1 : 2) : st.gvA < 2 ? 1 : 2);   // (gader: the north alone is left for its completion, hashN)
+  const segLv = (p) => (st.gv[p] && st.gv[p].lv) || (GADER ? 2 : st.gvA < 2 ? 1 : 2);
   const M = {
     st,
     get plan() { return PLAN3; },
@@ -185,7 +191,7 @@ export function create3(save, o = {}) {
       const force = globalThis.__H145_EV;
       const go = force === 'off' ? false : force ? true : E.since >= 4 || rnd() < 1 / 3;
       if (!go) { E.since++; return null; }
-      const isG = m.k === 'gvul', kinds = isG ? (m.kind === 'seg' ? ['night', 'world'] : ['night']) : ['night'];
+      const isG = m.k === 'gvul'; if (isG && GADER) { E.since++; return null; } const kinds = isG ? (m.kind === 'seg' ? ['night', 'world'] : ['night']) : ['night'];
       const ev = typeof force === 'string' && kinds.includes(force) ? force : kinds[Math.floor(rnd() * kinds.length)] || 'night';
       st.pend = { k: isG ? 'gvul' : 'ot', ev, place: m.place, lv: M.levelOf(m) };
       E.last = 1; E.since = 0; E.n++;
@@ -214,7 +220,7 @@ export function create3(save, o = {}) {
 }
 /** the target masts a work aims at (driven in at its first visit) */
 export function mastsOf(m) {
-  if (!m) return [];
+  if (!m || m.gad) return [];   // (his fence goes by a string, not by far masts)
   if (m.kind === 'seg' || m.kind === 'close') return [RUNS3[m.kind === 'close' ? 'C' : m.place].target];
   if (m.kind === 'corner') return CORNERS[m.place].arms.map((a) => a.target);
   return [];

@@ -74,6 +74,7 @@ export const SKY = {
   nightd: { zen: '#050B1E', horA: '#16213F', horS: '#1B2646', fog: '#121B33', belt: '#000000', sun: '#B7C6F0', glow: 0.14, disc: 0, skyI: 0.95, cov: 0.22, cLit: '#4A5878', cShd: '#0C1224', cA: 0.6, cum: 0.03, cumLit: '#34405E', cumShd: '#0C1224', mtn: '#0E1528', moab: '#151D36', moon: 1, star: 1.15, moonAz: 45, moonEl: 30 },
   // ── /polish23 ──
 };
+SKY.bokerN = SKY.erevD = SKY.erevN = SKY.boker;   // ── gader ── (main.js TIMES)
 // the overcast of the building's night rain (and a grey day, should a preset ever ask for one)
 const RAIN = { zen: '#565D68', horA: '#8C939B', horS: '#979EA6', fog: '#8A9098', belt: '#000000', glow: 0.1, disc: 0, cov: 0.98, cLit: '#8F969F', cShd: '#474C55', cA: 1, cum: 0.0, cumLit: '#8A9098', cumShd: '#4A4F57', mtn: '#6E747C', moab: '#6E747C', moon: 0, star: 0 };
 

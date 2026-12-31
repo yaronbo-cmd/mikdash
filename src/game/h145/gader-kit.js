@@ -91,7 +91,11 @@ export const stake = (x) => { const g = new T.Group(); g.position.set(x, 0, STR.
 /** what stands after a visit, three sections of it: 1 = the string and the sockets, 2 = the posts and their rails */
 export function standing(part) {
   const g = new T.Group(); if (part < 1) return g; const X = [0, SP, 2 * SP, 3 * SP];
-  if (part === 1) { g.add(stake(STR.x0)); X.slice(0, 3).forEach((x, i) => { const c = cord(), e = STR.x1 + x; c.userData.set([i ? e - SP : STR.x0, STR.y, STR.z], [e, STR.y, STR.z], 0); g.add(c, stake(e)); }); for (const x of X) g.add(socket(x)); return g; }
+  if (part === 1) {   // (the first section one bay, the others two: in each the child cuts a socket and the master another)
+    let a = STR.x0; g.add(stake(a)); for (const e of [STR.x1, STR.x1 + 2 * SP, STR.x1 + 4 * SP]) { const c = cord(); c.userData.set([a, STR.y, STR.z], [e, STR.y, STR.z], 0); g.add(c, stake(e)); a = e; }
+    for (let i = 0; i < 6; i++) g.add(socket(i * SP)); return g;
+  }
+  for (const x of [4 * SP, 5 * SP]) if (part === 2) g.add(socket(x));   // (the next two wait, cut and empty)
   for (const x of X) { const p = post(); p.position.x = x; g.add(p, wedges(x)); }
   for (const x of X.slice(0, 3)) for (const y of RAIL_Y) { const r = rail(); r.position.set(x + SP / 2, y, 0); g.add(r); }
   return g;

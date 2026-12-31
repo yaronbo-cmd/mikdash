@@ -428,7 +428,7 @@ export function createDmut(id, o = {}) {
     if (CREW) breather();
     if (TNUOT && st.model) {   // ── tzevet-7 ── (the whole man leans back on his rope; his fingers close on what he holds)
       const L = st.brk ? 0 : LEAN[st.act] || 0; if (L || st.lean) { st.lean = (st.lean || 0) + (L - (st.lean || 0)) * Math.min(1, dt * 4); if (Math.abs(st.lean) < 0.002) st.lean = 0; st.model.rotation.x = st.lean; }
-      if (YAD && !(DMUT[id] || {}).animal) { const Q = (api.guf && api.guf.fist) || FIST[st.act]; curl(api, 'R', api.tool ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
+      if (YAD && !(DMUT[id] || {}).animal) { const Q = api.fist || (api.guf && api.guf.fist) || FIST[st.act]; curl(api, 'R', api.tool && !api.fist ? 1 : Q ? Q[0] : 0.35); curl(api, 'L', Q ? Q[1] : 0.35); }
     }
     if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }   // ── bamai-8 ── (the clip's own pose back first: the mixer writes only what changed)
     if (api.guf) api.guf.pre();   // ── leviim ── (what was put on last comes off first)
@@ -444,7 +444,7 @@ export function createDmut(id, o = {}) {
   const keepQ = (b) => { const o = HW.u[HW.n] || (HW.u[HW.n] = { b: null, q: new THREE.Quaternion() }); o.b = b; o.q.copy(b.quaternion); HW.n++; };
   function holdNow(r, dt) {
     if (!st.model) return; if (HW.n) { for (let i = 0; i < HW.n; i++) HW.u[i].b.quaternion.copy(HW.u[i].q); HW.n = 0; }
-    const k = 1 - Math.exp(-dt * 11); let lean = 0; st.model.updateMatrixWorld(true);
+    const k = 1 - Math.exp(-dt * 11); let lean = 0; const LM = (r && r.leanMax) || 0.6; st.model.updateMatrixWorld(true);
     if (r && r.pole) HW.pole.copy(r.pole);
     for (const s of ['R', 'L']) {
       const T = r && r[s], on = T && Number.isFinite(T.x), t = s === 'R' ? HW.tR : HW.tL; HW[s] += ((on ? 1 : 0) - HW[s]) * k; if (HW[s] < 0.01 && !on) HW[s] = 0; if (HW[s] > 0.985 && on) HW[s] = 1;
@@ -452,11 +452,12 @@ export function createDmut(id, o = {}) {
       const up = api.bone('arm' + s), lo = api.bone('fore' + s), hd = api.bone('hand' + s); if (!up || !lo || !hd) continue;
       up.getWorldPosition(HW.s); lo.getWorldPosition(HW.e); hd.getWorldPosition(HW.a); const L = (HW.s.distanceTo(HW.e) + HW.e.distanceTo(HW.a));
       if (r.palm) { HW.a.copy(t).sub(HW.s); const d = HW.a.length() || 1; t.addScaledVector(HW.a, -Math.min(0.05 * st.height, d * 0.3) / d); }
-      const miss = t.distanceTo(HW.s) - L * 0.98; if (miss > 0) lean = Math.max(lean, Math.min(0.6, miss / L * 0.9 + HW.b)); else lean = Math.max(lean, HW.b + miss / L * 0.4);
+      const miss = t.distanceTo(HW.s) - L * 0.98; if (miss > 0) lean = Math.max(lean, Math.min(LM, miss / L * 0.9 + HW.b)); else lean = Math.max(lean, HW.b + miss / L * 0.4);
     }
-    HW.b += (Math.max(0, Math.min(0.6, lean)) - HW.b) * (1 - Math.exp(-dt * 6)); if (HW.b < 0.004) HW.b = 0;
-    if (HW.b > 0 && !(r && r.lean === false)) {   // (his back bends at two places, toward his own front)
-      root.getWorldQuaternion(HW.p); HW.a.set(1, 0, 0).applyQuaternion(HW.p); HW.q.setFromAxisAngle(HW.a, HW.b / 2);
+    HW.b += (Math.max(0, Math.min(LM, lean)) - HW.b) * (1 - Math.exp(-dt * 6)); if (HW.b < 0.004) HW.b = 0;
+    HW.up = (HW.up || 0) + (((r && r.rise) || 0) - (HW.up || 0)) * (1 - Math.exp(-dt * 6)); const bend = (r && r.lean === false ? 0 : HW.b) - (HW.up > 0.004 ? HW.up : 0);   // ── yadayim2 ── (rise: a clip that bows too deep, straightened by so much)
+    if (bend) {   // (his back bends at two places, toward his own front)
+      root.getWorldQuaternion(HW.p); HW.a.set(1, 0, 0).applyQuaternion(HW.p); HW.q.setFromAxisAngle(HW.a, bend / 2);
       for (const n of ['spine', 'spine1']) { const b = api.bone(n); if (!b) continue; keepQ(b); b.getWorldQuaternion(HW.q1).premultiply(HW.q); b.parent.getWorldQuaternion(HW.q2).invert(); b.quaternion.copy(HW.q2.multiply(HW.q1)); b.updateMatrixWorld(true); }
     }
     for (const s of ['R', 'L']) {

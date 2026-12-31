@@ -10,7 +10,7 @@ import { act3d } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
 import { twin } from '../s0v2/kit.js';
 import { gaderClips } from '../dmuyot/index.js';
-import { gripTool, curl } from '../dmuyot/yad.js';
+import { gripTool, gripOn, fistY, TILT } from '../dmuyot/yad.js';
 import { kliMesh } from '../dmuyot/kelim.js';
 import { zmanHold } from '../olam/tnu-zman.js';
 import { OUT, layPlace } from './ring.js';
@@ -51,27 +51,31 @@ export const GADER_ACT = {
     }
     const chips = (x, n = 9) => { for (let i = 0; i < n; i++) { const o = K.box(0.05 + Math.random() * 0.06, 0.04, 0.05, S.stone, x, 0.05, 0.1, L); S.falls.push({ o, v: [(Math.random() - 0.5) * 3.4, 1.6 + Math.random() * 2, Math.random() * 1.8], r: Math.random() * 9 }); } };
     const hold = (key, fn) => C.hold(key, fn);
-    /** both hands on a bar that lies along x, taken from behind (z−) */
-/** both hands closed over a bar that lies along the row, turned by `a`: the palms on its top, the fingers down its far side */
-    const gE = new THREE.Euler(), gQ = new THREE.Quaternion(), gB = new THREE.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, 1), V(0, -1, 0)), gA = V(0, 0, 1);
-    const grasp = (x, y, z, half, a = 0) => {
-      const q = new THREE.Quaternion().setFromAxisAngle(gA, a).multiply(gQ.setFromEuler(gE.set(0.45, 0, 0))).multiply(gQ.clone().setFromRotationMatrix(gB)); L.getWorldQuaternion(LQ); q.premultiply(LQ);
-      const c = Math.cos(a), n = Math.sin(a), up = 0.17, at = (h) => w(x + c * h - n * up, y + n * h + c * up, z - 0.24); return { R: at(-half), L: at(half), qR: q, qL: q };
+    /** how far his fingers close [right, left]; null = as his motion has it */
+    const fist = (key, R, l = R) => { const F = C.men[key]; if (F) F.fist = R == null ? null : [R, l]; };
+    /** one hand closed round something: P its point in the fist, d its direction on the thumb's side (the section's own axes) */
+    const dirW = (d) => { L.getWorldQuaternion(LQ); return d.clone().applyQuaternion(LQ); };
+    const one = (key, side, x, y, z, d, r, from) => gripOn(C.men[key], side, w(x, y, z), dirW(d), r, from ? dirW(from) : null);
+    /** both hands closed over a bar that lies along the row, turned by `a` */
+    const grasp = (key, x, y, z, half, a = 0) => {
+      const b = V(Math.cos(a), Math.sin(a), 0), R = one(key, 'R', x - b.x * half, y - b.y * half, z, b, 0.075), l = one(key, 'L', x + b.x * half, y + b.y * half, z, b.clone().negate(), 0.075);
+      return R && l ? { R: R.p, L: l.p, qR: R.q, qL: l.q } : null;
     };
-    const onBar = (g, half = 0.5) => () => { const l = L.worldToLocal(g.getWorldPosition(V(0, 0, 0))); return grasp(l.x, l.y, l.z, half); };
+    const onBar = (key, g, half = 0.5) => () => { const l = L.worldToLocal(g.getWorldPosition(V(0, 0, 0))); return grasp(key, l.x, l.y, l.z, half); };
     const go = (k) => { S.step = k; S.gen = (S.gen | 0) + 1; S.st = 0; S.free = 0; S.busy = false; A.hint = ''; const F = RUN[k]; if (F) F(); };
     const next = (ms = 700) => { S.busy = true; const L2 = STEPS[part], i = L2.indexOf(S.step); later(ms, () => (i + 1 < L2.length ? go(L2[i + 1]) : finish())); };
 
     /** a blow of the mallet, straight down on (cx, top): the wrist and its turn, so that the FACE of the mallet meets what it strikes. side +1 = he
      *  sits on the start's side and looks along the fence, −1 = the other way. k: 0 = raised, 1 = on it. */
-    const qB = new THREE.Matrix4(), LQ = new THREE.Quaternion();
-    const blow = (cx, top, side, k) => { const a = (1 - k) * 1.25, c = Math.cos(a), n = Math.sin(a), hx = V(side * c, n, 0), hy = V(side * n, -c, 0), hz = V(0, 0, 0).crossVectors(hx, hy);
-      const q = new THREE.Quaternion().setFromRotationMatrix(qB.makeBasis(hx, hy, hz)); L.getWorldQuaternion(LQ); q.premultiply(LQ); return { R: w(cx - side * (0.53 - (1 - k) * 0.1), top + 0.48 + (1 - k) * 0.42, side * (0.08 + (1 - k) * 0.42)), qR: q }; };
+    const W = (globalThis.__GW = { a: 1.15, back: 0.06, up: 0.44, out: 0.6, px: 1, py: -0.4 }), MK = 0.68, qB = new THREE.Matrix4(), LQ = new THREE.Quaternion();
+    const blow = (key, cx, top, side, k) => { const u = 1 - k, a = u * W.a - TILT, c = Math.cos(a), n = Math.sin(a), hx = V(side * c, n, 0), hy = V(side * n, -c, 0), hz = V(0, 0, 0).crossVectors(hx, hy), Y = fistY(C.men[key]);   // (the hand's own turn: the handle lies aslant in it)
+      const q = new THREE.Quaternion().setFromRotationMatrix(qB.makeBasis(hx, hy, hz)); L.getWorldQuaternion(LQ); q.premultiply(LQ);
+      const p = V(cx - side * (0.53 * MK + u * W.back), top + 0.275 * MK + u * W.up, side * u * W.out).addScaledVector(hy, -Y).addScaledVector(hz, -0.06); return { R: w(p.x, p.y, p.z), qR: q, poleR: dirW(V(-side * W.px, W.py, side)) }; };
     const sw01 = (s) => { if (s <= 0) return 0; const u = 1 - s; return u < 0.45 ? ez(u / 0.45) : 1 - ez((u - 0.45) / 0.55); };
-    const chisel = (x) => { const g = new THREE.Group(), c = kliMesh('25-izmel-v4', { len: 0.62 }); c.position.set(-0.055, 0.31, 0); c.rotation.z = -Math.PI / 2; g.add(c); g.position.set(x, 0, 0); L.add(g); return g; };   // (it lies along x in its file, the edge at +x: stood on its edge)
+    const chisel = (x) => { const g = new THREE.Group(), c = kliMesh('25-izmel-v4', { len: 0.62 }); c.scale.set(1, 0.72, 0.72); c.position.set(-0.055, 0.31, 0); c.rotation.z = -Math.PI / 2; g.add(c); g.position.set(x, 0, 0); L.add(g); return g; };   // (it lies along x in its file, the edge at +x: stood on its edge)
     /** kneeling at a socket: the left hand round the chisel, the mallet in the right */
-    const carve = (key, g, side, sw) => hold(key, () => { const p = g.position, t = blow(p.x, p.y + 0.62, side, sw01(sw())); return { L: w(p.x + side * 0.03, p.y + 0.38, p.z - side * 0.02), R: t.R, qR: t.qR }; });
-    const mallet = (key) => { const F = C.men[key]; if (F) { F.__tool = '24-makevet-v4'; F.__toolN = 1; later(200, () => { try { curl(F, 'L', 0.9); } catch (e) { /* */ } }); } };
+    const carve = (key, g, side, sw) => { fist(key, 1, 0.92); hold(key, () => { const p = g.position, t = blow(key, p.x, p.y + 0.62, side, sw01(sw())), l = one(key, 'L', p.x, p.y + 0.4, p.z, V(0, 1, 0), 0.03); if (l) { t.L = l.p; t.qL = l.q; } t.leanMax = 1; return t; }); };
+    const mallet = (key) => { const F = C.men[key]; if (F) { F.__tool = '24-makevet-v4'; F.__toolN = 1; F.toolK = MK; fist(key, 1, 0.35); } };
 
     const RUN = {
       /* 1 ── the string */
@@ -86,15 +90,15 @@ export const GADER_ACT = {
       siman() {
         shot('siman'); A.hint = 'הקורה היא הסרגל: שימו את הקצה שלה על הסימן האדום'; hold('me', null); hold('uman', null); S.tail.visible = false;
         S.ruler = K.rail(); S.rx = 1.15; S.ruler.scale.set(SP / (SP - PW + 0.24), 1, 1); L.add(S.ruler); S.m0.visible = true;
-        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'gchisel'); hold('me', onBar(S.ruler, 0.42)); close('me'); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
+        put('me', S.rx + SP * 0.55, -0.62, S.rx + SP * 0.55, 3); C.act('me', 'gchisel'); hold('me', onBar('me', S.ruler, 0.42)); close('me'); put('uman', -1.35, -0.5, 1, 0.3); C.act('uman', 'kneel');
       },
       /* 3 ── the socket */
       sheka() {
         shot('sheka'); A.hint = 'כל נגיעה היא מכה על האזמל'; if (S.ruler) { K.dropGroup(S.ruler); S.ruler = null; }
         S.n = 0; S.hits = 7; S.s0.visible = true; S.s0.userData.deep(0.01); S.s1.visible = true; S.s1.userData.deep(0.01);
         S.chP = chisel(0); S.ch2 = chisel(SP); S.sw = 0; S.sw2 = 0;
-        put('me', -1.12, 0.2, 2, 0.2); C.act('me', 'gchisel'); mallet('me'); carve('me', S.chP, 1, () => S.sw);
-        put('uman', SP + 1.25, -0.2, 0, -0.2); C.act('uman', 'gchisel'); mallet('uman'); carve('uman', S.ch2, -1, () => S.sw2); posChisel();
+        put('me', -0.62, 0.12, 2, 0.12); C.act('me', 'kneel'); mallet('me'); carve('me', S.chP, 1, () => S.sw);
+        put('uman', SP + 0.8, -0.16, 0, -0.16); C.act('uman', 'kneel'); mallet('uman'); carve('uman', S.ch2, -1, () => S.sw2); posChisel();
       },
       /* 4 ── the post */
       amud() {
@@ -107,12 +111,12 @@ export const GADER_ACT = {
         put('uman', 0.95, -0.35, 0.1, 0.3); C.act('uman', 'kneel'); hold('uman', () => ({ R: w(...S.top), palm: false }));
       },
       triz() { shot('triz'); A.hint = 'נעצו את שני הטריזים: נגיעה בכל אחד'; hold('uman', null); if (S.anach) { L.remove(S.anach); K.dropGroup(S.acord); S.anach = null; } S.wd = [0, 0]; S.w0.visible = true; S.w0.children.forEach((o) => { o.position.y = 0.42; }); S.sw = S.sw2 = 0; put('me', -1.05, 0.12, 1, 0.12); C.act('me', 'gchisel'); mallet('me'); hold('me', () => { const t = blow(-0.3, S.wd[0] ? 0.3 : 0.55, 1, sw01(S.sw)); t.L = w(-0.55, 0.5, -0.28); return t; });
-        put('uman', 1.3, -0.12, -1, -0.12); C.act('uman', 'gchisel'); mallet('uman'); hold('uman', () => { const t = blow(0.3, S.wd[1] ? 0.3 : 0.55, -1, sw01(S.sw2)); t.L = w(0.55, 0.5, 0.28); return t; }); },
+        put('uman', 1.12, -0.14, -1, -0.14); C.act('uman', 'kneel'); mallet('uman'); hold('uman', () => { const t = blow('uman', 0.3, S.wd[1] ? 0.3 : 0.55, -1, sw01(S.sw2)); t.L = w(0.55, 0.5, 0.28); t.leanMax = 1; return t; }); },
       /* 5 ── the rails and the next post */
       kora() { shot('kora'); unTool('me'); unTool('uman'); A.hint = 'הכניסו את הקורה אל החור שבעמוד'; railIn(0); },
       kora2() { A.hint = 'ועכשיו הקורה העליונה'; railIn(1); },
       amud2() {
-        shot('amud2'); A.hint = 'דחפו את העמוד אל הקורות'; S.p1.visible = true; S.s1.visible = true; S.lean = 0.42; hold('uman', () => grasp(SP - 0.95, RAIL_Y[1], 0, 0.4)); close('uman'); put('uman', SP - 0.95, -0.72, SP - 0.95, 3); C.act('uman', 'idle');
+        shot('amud2'); A.hint = 'דחפו את העמוד אל הקורות'; S.p1.visible = true; S.s1.visible = true; S.lean = 0.42; hold('uman', () => grasp('uman', SP - 0.95, RAIL_Y[1], 0, 0.4)); close('uman'); put('uman', SP - 0.95, -0.72, SP - 0.95, 3); C.act('uman', 'idle');
         S.boy2 = () => { const tx = SP + Math.sin(S.lean) * 1.3; put('me', tx + 0.98, 0.02, tx - 3, 0.02); }; S.boy2(); hold('me', () => { const a = S.lean, at = (h) => w(SP + PW / 2 + Math.sin(a) * h + 0.02, Math.cos(a) * h, 0); return { R: at(1.55).add(V(0, 0, 0)), L: at(1.2), palm: true }; });
       },
       /* 6 ── the slats */
@@ -120,15 +124,15 @@ export const GADER_ACT = {
       /* 7 ── the push */
       dchifa() { shot('dchifa', 1); A.hint = 'דחפו את הגדר חזק. היא עומדת?'; S.push = 0; unTool('me'); put('me', SP * 0.5, 0.95, SP * 0.5, -3); C.act('me', 'gpush'); hold('me', () => (S.push > 0 ? { R: w(SP * 0.5 + 0.32, RAIL_Y[1], 0.1), L: w(SP * 0.5 - 0.32, RAIL_Y[1], 0.1), palm: true } : null)); put('uman', SP + 1.3, 0.4, SP * 0.5, 0); C.act('uman', 'idle'); },
     };
-    const unTool = (k) => { const F = C.men[k]; if (F) { try { gripTool(F, null); curl(F, 'R', 0.35); curl(F, 'L', 0.35); } catch (e) { /* */ } } };
-    const close = (...ks) => { for (const k of ks) for (const h of 'RL') { try { curl(C.men[k], h, 0.85); } catch (e) { /* (his hands stay open) */ } } };   // (the fingers round the wood)
+    const unTool = (k) => { const F = C.men[k]; if (F) { try { gripTool(F, null); F.fist = null; } catch (e) { /* */ } } };
+    const close = (...ks) => { for (const k of ks) fist(k, 0.62); };   // (the fingers round the wood)
     function posChisel() { const a = S.n * 1.6, r = 0.1; S.chP.position.set(Math.cos(a) * r, 0.03 - Math.min(0.12, S.n * 0.02), Math.sin(a) * r * 0.6); S.chP.rotation.y = a; S.ch2.position.set(SP - S.chP.position.x, S.chP.position.y, -S.chP.position.z); S.ch2.rotation.y = -a; }
     function railIn(i) {
       const r = S.rail[i]; r.visible = true; S.r = r; S.ri = i; S.rp = [SP / 2 + 1.5, i ? 1.88 : 1.1]; r.position.set(S.rp[0], S.rp[1], 0);
       // (the low rail is set kneeling, both hands on it: nobody reaches an amah's height from his feet)
       let low = null; const pose = () => { const l = r.position.y < (low ? 1.05 : 0.92); if (l === low) return; low = l; for (const k of ['me', 'uman']) C.act(k, l ? 'gchisel' : 'idle'); };
-      S.railBoy = () => { put('me', r.position.x - 0.35, -0.72, r.position.x - 0.35, 3); pose(); }; S.railBoy(); hold('me', onBar({ getWorldPosition: () => w(r.position.x - 0.35, r.position.y, 0) }, 0.34));
-      put('uman', r.position.x + 1.05, -0.72, r.position.x + 1.05, 3); hold('uman', onBar({ getWorldPosition: () => w(r.position.x + 1.02, r.position.y, 0) }, 0.38)); close('me', 'uman');
+      S.railBoy = () => { put('me', r.position.x - 0.35, -0.72, r.position.x - 0.35, 3); pose(); }; S.railBoy(); hold('me', onBar('me', { getWorldPosition: () => w(r.position.x - 0.35, r.position.y, 0) }, 0.34));
+      put('uman', r.position.x + 1.05, -0.72, r.position.x + 1.05, 3); hold('uman', onBar('uman', { getWorldPosition: () => w(r.position.x + 1.02, r.position.y, 0) }, 0.38)); close('me', 'uman');
     }
     const SL = K.slatsOf(), PLUS = SL.filter((s) => s.dir > 0 && s.len > 1.6), MINUS = SL.filter((s) => s.dir < 0 && s.len > 1.6), MINE = [PLUS[1], PLUS[Math.min(3, PLUS.length - 1)], MINUS[1], MINUS[Math.min(3, MINUS.length - 1)]];
     function slatIn() {
@@ -136,7 +140,7 @@ export const GADER_ACT = {
       const s = MINE[S.k]; S.slat = K.slat(s); L.add(S.slat); S.tgt = K.slatAt(s); S.sp = [SP + 0.7, 1.95]; S.slat.position.set(S.sp[0], S.sp[1], 0.2);
       if (S.ghost) K.dropGroup(S.ghost); S.ghost = K.slat(s, K.mt().ghost); S.ghost.scale.set(1, 1.25, 1.3); S.ghost.castShadow = false; S.ghost.position.set(...S.tgt); L.add(S.ghost);
       const g = S.slat; S.slatBoy = () => { const x = clamp(g.position.x + 0.2, 0.9, SP + 1.1); put('me', x, -0.72, x, 3); }; S.slatBoy(); C.act('me', 'gslat');
-      hold('me', () => grasp(g.position.x, g.position.y, g.position.z, 0.32, g.rotation.z)); close('me');
+      hold('me', () => grasp('me', g.position.x, g.position.y, g.position.z, 0.32, g.rotation.z)); close('me');
     }
     function slatDone(d) {
       const s = MINE[S.k]; S.slat.position.set(...S.tgt); K.dropGroup(S.ghost); S.ghost = null; sfx('joint'); grade(d < 0.12 ? 40 : 20, S.tgt[0], S.tgt[1], S.k < 3); s.done = true; S.k++; S.busy = true;

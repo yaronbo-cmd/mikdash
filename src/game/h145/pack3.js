@@ -11,7 +11,7 @@ import { withGhost, ghostFence, goldMat } from '../olam/ghost.js';   // ── h
 import { PLAN3, create3 } from './plan3.js'; import { GADER } from './gader-on.js';
 import { GVUL_ACT } from './act-gvul.js'; import { GADER_ACT } from './act-gader.js';   // ── gader ──
 import { OT_ACT } from './act-ot.js';
-import { MAALOT_ACT } from './act-maalot.js';
+import { MAALOT_ACT } from './act-maalot.js'; import { MADREGOT_ACT } from './act-madregot.js'; import { MADREGOT } from './madregot-on.js';   // ── madregot ──
 import { HISH_ACT } from './act-hish.js';
 import { initWorld3, syncWorld3, frameWorld3, holesSync, keepRing3, W3 } from './world3.js';
 import { B3 } from './ring.js';
@@ -23,7 +23,7 @@ const soregGhost = (X) => { const T = X.THREE, [x0, z0, x1, z1] = BOOK.s03.ring;
 const OLD_GVUL = withGhost(GVUL_ACT, soregGhost), isG = (m) => !!m && (m.kind === 'gad' || (!!m.gad && m.kind !== 'ev'));
 const ACTS3 = {
   gvul: { ...OLD_GVUL, ...(GADER ? { title: 'בונים את גדר הסורג' } : {}), walkLine: (m) => (isG(m) ? GADER_ACT : OLD_GVUL).walkLine(m), stand: (m) => (isG(m) ? GADER_ACT : OLD_GVUL).stand(m), make: (m, X) => (isG(m) ? GADER_ACT : OLD_GVUL).make(m, X) },   // ── gader ── (no golden shadow over the real fence: he saw the beams behind it)
-  ot: OT_ACT, maalot: MAALOT_ACT, hish: HISH_ACT,
+  ot: OT_ACT, maalot: MADREGOT ? MADREGOT_ACT : MAALOT_ACT, hish: HISH_ACT,
   __init(X) { initWorld3(X); try { if (X.M) syncWorld3(X, X.M.st); } catch (e) { /* */ } },
   __frame(dt, X) {
     frameWorld3(dt, X);

@@ -8,11 +8,11 @@ import { loadKli, kelimOn } from '../dmuyot/kelim.js';
 import { ambientDmut, dmutOn } from '../dmuyot/index.js';
 
 export const MNOF = (() => { try { return !/[?&#]mnof=0\b/.test(String(location.search) + String(location.hash)) && kelimOn() && dmutOn(); } catch (e) { return false; } })();
-const S = 13.65, HUB = [0.32, 5.98, -3.54], R = 4.7, UP = 25, HOLD = 6, LIFT = 5, PER = 2 * (UP + HOLD);
+export const S = 13.65, HUB = [0.32, 5.98, -3.54], R = 4.7, UP = 25, HOLD = 6, LIFT = 5, PER = 2 * (UP + HOLD);
 const lam = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 });
 let WOOD, WOOD2, ROPE, PARTS = null;
 /** the model's triangles in three lists: what stands, the stone with its hook, and what is thrown away */
-function parts() {
+export function parts() {
   if (PARTS) return PARTS;
   return (PARTS = loadKli('74-manof-galgal-v4').then((src) => {
     let m = null; src.traverse((o) => { if (o.isMesh && !m) m = o; });
@@ -34,7 +34,7 @@ function parts() {
     return { stay: cut(stay), load: cut(load), mat: m.material, mx };
   }));
 }
-function bar(G, a, b, w, m) {
+export function bar(G, a, b, w, m) {
   const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = d.length(), o = new THREE.Mesh(new THREE.BoxGeometry(w * 2, L, w * 2), m);
   o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); o.castShadow = true; G.add(o); return o;
 }

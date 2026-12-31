@@ -9,6 +9,7 @@
  *    open for the steps the child lays (stages.floorHook: he walks up them).
  * One group = two meshes (wood with vertex colours; both lattice layers on one tiling texture), its modules in order in the buffers,
  * so the WAVE (§2) reveals it module by module by the draw range. */
+import { MADREGOT, stonesOf } from './madregot-on.js';
 import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-10 ──
 import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
@@ -189,11 +190,16 @@ function stepsBuild(X, st) {
   for (let k = 1; k <= 12; k++) {
     const s = stepOf(k), laid = k <= n;
     // the prepared seat (§3.3: a stepped bed, ready like a scaffold): its top half an amah under the step's top, set back a hand
+    if (MADREGOT) {   // ── madregot ── (the bed stands half an amah behind the riser: the stone of step k reaches under the one above it; two stones to a step, their joints broken)
+      if (k < 12) { const b = new T.Mesh(new T.BoxGeometry(0.5, s.top - 0.5 || 0.02, W - 0.04), M.seat); b.position.set(s.face - 0.75, (s.top - 0.5) / 2, zc); b.receiveShadow = true; G.add(b); }
+      if (laid) for (const [z, L] of stonesOf(k)) { const o = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, L, 0.012) : new T.BoxGeometry(s.D, 0.5, L), M.step); o.position.set(s.face - s.D / 2, s.top - 0.25, zc + z); o.castShadow = o.receiveShadow = true; G.add(o); }
+      continue;
+    }
     const seat = new T.Mesh(new T.BoxGeometry(s.D, s.top - (laid ? 0.5 : 0.45), W - 0.04), M.seat); seat.position.set(s.face - s.D / 2, (s.top - (laid ? 0.5 : 0.45)) / 2, zc); seat.receiveShadow = true; G.add(seat);
     if (laid) { const e = err[k - 1] || 0, m = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, W - 0.06, 0.02) : new T.BoxGeometry(s.D, 0.5, W - 0.06), M.step); m.position.set(s.face - s.D / 2 + e, s.top - 0.25, zc); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   }
   // the podium's own core behind the flight (the opening is keyed half an amah into it)
-  const c = new T.Mesh(new T.BoxGeometry(S.podium - S.x0, n >= 12 ? 6 : 5.5, W - 0.02), M.stone); c.position.set((S.x0 + S.podium) / 2, (n >= 12 ? 6 : 5.5) / 2, zc); G.add(c);
+  const ch = n >= 12 ? 6 : MADREGOT && n < 11 ? 5 : 5.5, c = new T.Mesh(new T.BoxGeometry(S.podium - S.x0, ch, W - 0.02), M.stone); c.position.set((S.x0 + S.podium) / 2, ch / 2, zc); G.add(c);
   W3.stepsN = n;
 }
 /** the floor of the flight as laid (stages.floorHook): the stones and seats; null outside it */

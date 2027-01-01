@@ -1245,6 +1245,7 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
     if (phase === 'walk' && !mission && FREE()) freeWalk(dt);   // ── h114 ── ── /h114 ──
     if (PK.look && PK.look.walk && (WL.on || WL.id != null || phase === 'walk')) wl5Frame(dt);   // ── h120 ── (build 124) ── /h120 ──
     if (phase === 'walk' && mission) {
+      if (started && !mission.__dir && tPhase > 0.2 && ACTS[mission.k] && ACTS[mission.k].direct) { mission.__dir = 1; const sp = standOf(mission); if (sp) try { hero.setPos(sp.x, sp.z, 0); } catch (e) { /* */ } }   // ── madregot ── (one part of a work, played by itself: no walk)
       const sp = standOf(mission), h = heroAt();
       if (sp && h && Number.isFinite(h.x)) {
         const d = Math.hypot(h.x - sp.x, h.z - sp.z);

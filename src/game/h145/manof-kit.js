@@ -89,3 +89,15 @@ export function amah() {
   for (let i = 0; i <= 6; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(i % 3 ? 0.08 : 0.135, 0.018, 0.075), d); m.position.set(0, i / 6, 0.002); G.add(m); } return G;
 }
 export function drop(o) { try { if (o.parent) o.parent.remove(o); o.traverse((q) => { if (q.geometry && !q.userData.kli) q.geometry.dispose(); }); } catch (e) { /* */ } }
+/** the builders' height post (the corner walls of Meidum: a red line at every height, a small triangle standing on its point upon it): plastered brick; its foot = the height of nothing.
+ *  userData.sign(i, on): the lines — 0 the level, 1 half an amah */
+export function amud() {
+  const G = new THREE.Group(), w = lam('#CDB187'), r = new THREE.MeshBasicMaterial({ color: '#B3201A' }), b = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.3, 0.5), w); b.position.y = 0.65; b.castShadow = b.receiveShadow = true; G.add(b);
+  const T = new THREE.Shape(); T.moveTo(0, 0); T.lineTo(0.06, 0.1); T.lineTo(-0.06, 0.1); T.closePath(); const S = [0.012, 0.5].map((y) => { const g = new THREE.Group(), l = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.024, 0.515), r), t = new THREE.Mesh(new THREE.ShapeGeometry(T), r); t.rotation.y = Math.PI / 2; t.position.set(0.126, 0.014, 0); g.add(l, t); g.position.y = y; g.visible = false; G.add(g); return g; });
+  G.userData.sign = (i, on) => { S[i].visible = on; }; return G;
+}
+/** a cord between two points, hanging by sag at its middle */
+export function hut(G) {
+  const m = new THREE.MeshBasicMaterial({ color: '#C4281E' }), N = 10, L = Array.from({ length: N }, () => link(0.022, m, G)), at = (a, b, s, u) => V(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u - s * 4 * u * (1 - u), a.z + (b.z - a.z) * u);
+  return { set: (a, b, s) => L.forEach((q, i) => { q.visible = true; q.userData.set(at(a, b, s, i / N), at(a, b, s, (i + 1) / N)); }), hide: () => L.forEach((q) => { q.visible = false; }), gold: (on) => m.color.set(on ? '#FFD84A' : '#C4281E') };
+}

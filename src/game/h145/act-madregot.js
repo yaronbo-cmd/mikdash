@@ -45,7 +45,7 @@ export const MADREGOT_ACT = {
 
     /* ── 1 ── the measure, at the bed of the first step of the pair */
     let bed = PL[0], by = bed.y - 0.5; const EYE1 = [[bed.x + 4.7, by + 2.2, ZC + 0.1], [bed.x - 0.1, by + 0.9, ZC - 0.1], 42];
-    const PX = () => bed.face + 0.26, PZ = (s) => ZC + s * B3.maalot.post, kOf = (q) => q.k - k0, mk = (s, h = 0.5) => V(PX() + 0.03, by + h, PZ(s) - s * 0.2);
+    const PX = () => bed.face + 0.26, kOf = (q) => q.k - k0, PZ = (s, k = kOf(bed)) => ZC + s * B3.maalot[k ? 'post2' : 'post'], mk = (s, h = 0.5) => V(PX() + 0.03, by + h, PZ(s) - s * 0.2);
     const START = {
       amah() {
         S.sd = S.sd || 1; if (S.sd > 0) for (const q of S.posts) if (q.userData.k === kOf(bed)) q.userData.sign(1, false); const z = PZ(S.sd); cam([PX() + 4.3, by + 1.35, z - S.sd * 0.7], [PX(), by + 0.8, z - S.sd * 0.25], 40); A.hint = S.sd > 0 ? 'כאן תהיה מדרגה בגובה חצי אמה. גררו את הצבע האדום לסימן השלישי במקל' : 'עכשיו אותו גובה בצד השני';
@@ -179,7 +179,8 @@ export const MADREGOT_ACT = {
         // the measure's things
         S.am = K.amah(); S.am.rotation.y = Math.PI / 2; S.am.visible = false; G.add(S.am);
         S.kv = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.34), new THREE.MeshBasicMaterial({ color: '#C4281E' })); S.kv.visible = false; G.add(S.kv);
-        S.posts = [0, 1].flatMap((k) => [1, -1].map((s) => { const g = K.amud(), q = PL[k * 2]; g.position.set(q.face + 0.14, q.y - 0.5, PZ(s)); g.userData.k = k; g.userData.s = s; g.userData.sign(1, SHLAV !== 1); G.add(g); return g; }));
+        S.posts = [0, 1].flatMap((k) => [1, -1].map((s) => { const g = K.amud(), q = PL[k * 2]; g.position.set(q.face + 0.14, q.y - 0.5, PZ(s, k));   // (the second post stands beside the first, not behind it: ירון 1.1 "העמוד מסתיר")
+          g.userData.k = k; g.userData.s = s; g.userData.sign(1, SHLAV !== 1); G.add(g); return g; }));
         S.cords = [0, 1].map(() => K.hut(G)); S.tied = SHLAV === 1 ? [0, 0] : [0, 1];   // (the cord stays where it was tied, to the end: ירון 1.1)
         C = makeCrew(A, X); twin(C); C.man('uman', 'uman-bniya', 'idle'); for (const [k, id] of [['h1', 'banai-chason'], ['h2', 'uman-bniya'], ['h3', 'banai-chason']]) C.man(k, id, 'climb');
         S.onK = (e) => { const d = e.type === 'keydown'; if (!/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Space)$/.test(e.code)) return; e.preventDefault(); e.stopPropagation(); if (d && !S.keys[e.code] && S.step === 'galgal' && !S.stopping && !S.busy) { if (/Left|KeyA/.test(e.code)) foot(1); if (/Right|KeyD/.test(e.code)) foot(2); } S.keys[e.code] = d; }; addEventListener('keydown', S.onK, true); addEventListener('keyup', S.onK, true);
@@ -240,7 +241,7 @@ export const MADREGOT_ACT = {
     };
     function cordFrame() {
       const k = S.step; for (const q of S.posts) q.visible = SHLAV !== 1 || q.userData.k <= S.rnd;
-      for (const i of [0, 1]) { const c = S.cords[i], x = PL[i * 2].face + 0.29, y = PL[i * 2].y, a = V(x, y, PZ(1) - 0.2), b = V(x, y, PZ(-1) + 0.2);
+      for (const i of [0, 1]) { const c = S.cords[i], x = PL[i * 2].face + 0.29, y = PL[i * 2].y, a = V(x, y, PZ(1, i) - 0.2), b = V(x, y, PZ(-1, i) + 0.2);
         if ((S.tied[i] && (SHLAV === 1 || i <= kOf(bed))) || ((SHLAV > 1 || m.pair >= 0) && k && k !== 'amah' && k !== 'hevel')) c.set(a, b, 0); else if (k === 'hevel' && i === kOf(bed) && S.he) c.set(a, S.he, Math.min(0.42, 0.06 + clamp(S.he.distanceTo(mk(-1)) / 8, 0, 1) * 0.5)); else c.hide(); }
     }
     /* ── who stands where ── */

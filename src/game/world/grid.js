@@ -646,7 +646,7 @@ const S03N = {
   steps: { x0: 156.5, x1: 163.2, z0: -4, z1: 4, podium: 157, rise: 0.5, tread: 0.5, n: 12 },
   // the steps' work (1.1.2027, h145/act-madregot.js): the crane's mast (at least this x, and always `reach` east of the step in work), the ox
   // cart, the raw rock (its line x + y, its east edge), the two measuring posts' side, the stand; the figures stand by these
-  maalot: { crane: [170.6, 0], reach: 10.1, cart: [172.6, -10.4], rock: [161.5, 161.75], post: 4.3, stand: [166.4, 5.5] },
+  maalot: { crane: [170.6, 0], reach: 10.1, cart: [172.6, -10.4], rock: [161.5, 161.75], post: 4.3, post2: 4.95, stand: [166.4, 5.5] },
   // the four places where the stands are kept off the ring (the kohen beside each work: on the Mount's side of the line, 2.4 amot out)
   out: 2.4,
 };
@@ -667,6 +667,7 @@ function s03n() {
   E.push(ent('maalot:cart', 'cart', Q.cart[0], Q.cart[1], 'עגלת האבנים של המעלות', ILL));
   E.push(ent('maalot:post:s', 'post', foot, Q.post, 'עמוד המדידה הדרומי', ILL));
   E.push(ent('maalot:post:n', 'post', foot, -Q.post, 'עמוד המדידה הצפוני', ILL));
+  for (const s of [1, -1]) E.push(ent('maalot:post2:' + (s > 0 ? 's' : 'n'), 'post', foot - S03N.steps.tread, s * Q.post2, 'עמוד המדידה של המדרגה השנייה', ILL));
   E.push(ent('maalot:stand', 'stand', Q.stand[0], Q.stand[1], 'הנער והאומן לרגלי המעלות', ILL));
   return { stage: 3, name: 'הסורג והחיל', ...S03N, entries: E };
 }

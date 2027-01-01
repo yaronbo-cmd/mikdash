@@ -1,0 +1,198 @@
+{
+  "row": "midrash:tik",
+  "reviewer": "A",
+  "itemType": "quiz",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/midrash/tik/index.js:40 (מסך DOM של חידון; הכרטיס עצמו הוא משטח העבודה)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls: חורים 80-121x40, ✕ 40x40, רמזים 245x40, מילים 55-68x44; gaps 4-6px" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/midrash/tik/index.js:74-92 (הקשה-הקשה, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, moved=0" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/09-miss.jpg (הודעת השגיאה מכסה את כפתור ההגשה 3.2 שניות)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז שנעלמת", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:46 (רק שאלה 'מה ידוע על קרבן הבהמה שבתיק?' 6 מילים; אין יד־רמז בקובץ)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js (אין הדגמה: לא של הקשה על חור ואז מילה, ולא של הקשה על מילה כדי להחזיר אותה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:phone/01-open.jpg (החור 'הקרבן' מהבהב, המאגר מסומן 'הקרבן:', שאר החורים נעולים, הכפתור כתוב 'מלא את כל החורים')" },
+        { "test_he": "אין חומת טקסט", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (3 רמזים ארוכים, משפט עם 6 חורים ומאגר בבת אחת)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/01-open.jpg ('כנגד היסוד', 'זכרי כהונה', 'המורם', 'שתי מתנות שהן ארבע' בלי תמונה)" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "na", "evidence": "code:src/game/midrash/tik/index.js (אין רמז)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:119-122; still:phone/09-miss.jpg ('לא נכון. בדוק שוב' בלי לסמן איזה חור)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "still:phone/10-miss-2s.jpg (הכרטיס נשאר מלא, אפשר לשנות ולהגיש)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:101 (רק ההגשה הראשונה נספרת, אין טיימר ואין הורדה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:123-126 (אחרי 3 ניסיונות 'הראה את הפתרון')" },
+        { "test_he": "רגע הכישלון מלמד (תוספת חידון)", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:124 (הפתרון מוצג בהודעה של 3.2 שניות, בלי כרטיס 'למה' שמופיע רק בהצלחה)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד; מידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.texts: רמזים ומילים במאגר 13px, תוויות חורים 12px (code:src/game/midrash/tik/index.js:168 מקטין בגובה עד 420px)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/01-open.jpg ('נשחט' נקטע ל'שחט'); still:phone/06-hit.jpg ('דמו נית'); still:pc/09-play-mid.jpg" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/01-open.jpg (חורים נעולים בשקיפות 45% עם טקסט 12px בצבע פסטל; code:src/game/midrash/tik/index.js:164)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/06-hit.jpg (לכל חור שם כתוב, לרמז אייקון)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:167 (הבזק אחד 0.8 שניות בהצלחה)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/11-end-budget.jpg (הטון מכבד, אבל לשון משנה כמו 'שתי מתנות שהן ארבע' לא מובנת לבן 8 בלי הסבר)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/midrash/tik/index.js:12-18 (רק 5 אייקונים כלליים; אין תמונה של יסוד, קרנות, צפון העזרה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js (אין <a>, המקורות טקסט בלבד)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/midrash/tik/index.js:121-122" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה של איך משחקים: לא יד־רמז, לא שורת הוראה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/tik/index.js:42-61" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "ילד בן 9 רואה מסך מלא מילים. הוא לא יודע שצריך לקרוא את הרמזים ולהסיק, לא יודע שאפשר להקיש על מילה שמילא כדי להחזיר אותה, ולא מבין למה חלק מהחורים כבר מלאים בירוק (ההסבר רק ב-title שאין לו במגע).",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/midrash/index.js (מסכי בית המדרש בונים הדרכה משלהם, בלי יד הבמאי)",
+      "fix_he": "בכרטיס הראשון: יד שמקישה על החור, ואז על מילה, ואז על מילה מלאה שחוזרת. שורה: 'קרא רמזים, מלא חורים'. תווית קטנה 'ידוע' על חור ירוק.",
+      "retest_he": "צילום פתיחה בטלפון: יד ושורה עד 5 מילים; נעלמות אחרי הקשה נכונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים קשים בלי שום תמונה",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-hit.jpg" }, { "type": "code", "ref": "src/game/midrash/tik/rules.js:189-212" } ],
+      "child_impact_he": "'כנגד היסוד', 'שתי מתנות שהן ארבע', 'זכרי כהונה', 'המורם': ילד שלא זוכר את הרמה הקודמת מנחש לפי צורת המילים ולא לפי הבנה.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "אייקון או ציור קטן למילים במאגר (מזבח עם 4 קרנות, יסוד, צפון העזרה), והקשה ארוכה שמראה תמונה.",
+      "retest_he": "כל מילה במאגר עם המחשה בצילום הטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטעות לא רואים איזה חור שגוי",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/09-miss.jpg" }, { "type": "code", "ref": "src/game/midrash/tik/index.js:119-122" } ],
+      "child_impact_he": "הילד מקבל 'לא נכון. בדוק שוב' והכרטיס לא משתנה. עם 4-6 חורים הוא מנחש מה להחליף. 'קרוב' מופיע פעם אחת בלבד. לבני 9-10 זה מתסכל; זה בחירה מכוונת (Golden Idol) אבל היא נכשלת במבחן הפרוטוקול.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה הראשונה לסמן את החורים השגויים (או להראות כמה שגויים בכל ניסיון); את 'לא נאמר אילו' לשמור לרמות הבאות.",
+      "retest_he": "הגשה שגויה: מופיע סימון או מספר שגויים, וילד יודע מה לבדוק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'הראה את הפתרון' לא מסביר למה",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/tik/index.js:124" } ],
+      "child_impact_he": "דווקא הילד שנכשל 3 פעמים מקבל רק 'זה X' בהודעה של 3 שניות. כרטיס 'פוענח' עם הסבר למה כל רמז שולל קרבנות מופיע רק למי שהצליח.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אחרי חשיפת הפתרון להציג את אותו כרטיס הוכחה (שורות 106-115), עם הדגשה של החורים שהיו שגויים.",
+      "retest_he": "שלוש הגשות שגויות ואז חשיפה: כרטיס ההסבר מופיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'הראה את הפתרון' מתכפל בכל הגשה שגויה",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/11-end-budget.jpg" }, { "type": "code", "ref": "src/game/midrash/tik/index.js:123-126" } ],
+      "child_impact_he": "אחרי 5 טעויות יש 3 כפתורים זהים, הטקסט נשבר ל-3 שורות וכפתור ההגשה נדחס. נראה שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להוסיף את הכפתור רק אם הוא עוד לא קיים (או לצייר אותו בתוך drawCard).",
+      "retest_he": "5 הגשות שגויות: כפתור חשיפה אחד בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים וצפופים בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.controls: mt-slot 40px גובה, mb-x 40x40, mt-clue 40px, mt-w 44px; gaps 4-6px" } ],
+      "child_impact_he": "החורים 'למי' ו'איפה' צמודים (4px). אצבע של ילד פוגעת בחור הלא נכון, ומילה נכנסת למקום אחר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/kit.js:127 (min 44px)",
+      "fix_he": "מינימום 48px ומרווח 8px לחורים, למילים ולכפתור היציאה, גם בגובה 360.",
+      "retest_he": "meta בטלפון: smallTargets=0 ו-tightGaps=0 במסך התיק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן בטלפון (12-13px)",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.texts: mt-clue 13px, mt-w 13px, תוויות חורים 12px" }, { "type": "code", "ref": "src/game/midrash/tik/index.js:168" } ],
+      "child_impact_he": "הרמזים הם כל המשחק, והם בגודל 13px. ילד צריך לקרב את הטלפון לפנים.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/midrash/tik/index.js:168 (@media max-height:420px מקטין)",
+      "fix_he": "רמזים ומילים 16px ומעלה בנייד; לפנות מקום בהקטנת ריווח, לא גופן.",
+      "retest_he": "meta בטלפון: smallEssentialTexts=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החור הנבחר גדל ומסתיר מילים במשפט",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "still", "ref": "phone/06-hit.jpg" }, { "type": "still", "ref": "pc/09-play-mid.jpg" }, { "type": "code", "ref": "src/game/midrash/tik/index.js:160" } ],
+      "child_impact_he": "'נשחט' נקרא 'שחט', 'דמו ניתן' נקרא 'דמו נית'. המשפט שהילד צריך להבין נקטע.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לבטל את scale(1.08) ואת ה-outline החיצוני; לסמן בחירה בצבע רקע ובקו בתוך החור.",
+      "retest_he": "צילום פתיחה בטלפון ובמחשב: כל מילה במשפט שלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "✕ יוצא מיד ומוחק את כל הסבב",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/tik/index.js:50" }, { "type": "code", "ref": "src/game/midrash/tik/index.js:129" }, { "type": "code", "ref": "src/game/midrash/index.js:138" } ],
+      "child_impact_he": "הקשה בטעות על ה-✕ בפינה (40px) אחרי 4 כרטיסים מחזירה לבית המדרש בלי שאלה, והכרטיסים שנפתרו אבדו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/kit.js:19 (btn), mb-x בכל מסכי בית המדרש",
+      "fix_he": "אישור 'לצאת? הכרטיסים שפתרת לא יישמרו', או שמירת הסבב.",
+      "retest_he": "הקשה על ✕ באמצע סבב: מופיעה שאלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת השגיאה מכסה את כפתור ההגשה",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/09-miss.jpg" }, { "type": "code", "ref": "src/game/midrash/tik/index.js:165" } ],
+      "child_impact_he": "3.2 שניות חצי מהכפתור מוסתר, והקשה על החלק המכוסה לא עושה כלום.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להעלות את ההודעה מעל הכרטיס או pointer-events:none.",
+      "retest_he": "צילום טעות: כפתור ההגשה גלוי כולו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגשה ראשונה חפוזה נחשבת לנצח, בלי אזהרה",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/tik/index.js:101" } ],
+      "child_impact_he": "ילד שמגיש לפני שבדק מפסיד את הכרטיס בציון, ולא יודע שרק הניסיון הראשון נספר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שורה קטנה ליד הכפתור: 'רק ההגשה הראשונה נספרת'.",
+      "retest_he": "צילום כרטיס מלא לפני הגשה: ההערה גלויה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הזרימה בתוך הכרטיס: החור הנבחר מהבהב, המאגר מציג רק את המילים של אותו חור, ושאר החורים נעולים עד שבוחרים קרבן (still:phone/05-play-early.jpg).",
+    "worst": "רגע הכישלון: 'לא נכון' בלי לדעת איזה חור, ואחרי 3 ניסיונות כפתורי חשיפה מתכפלים ופתרון בלי הסבר.",
+    "prototype": "במחשב הכול תופס שליש עליון של מסך 1600x900 ושני שלישים ריקים (still:pc/07-play-early.jpg); בטלפון כפתורים מתכפלים (still:phone/11-end-budget.jpg). אין שום תמונה, רק טקסט.",
+    "needs_live": [
+      "האם ילד בן 9-10 מבין בלי הסבר שצריך להסיק מהרמזים",
+      "האם ילד מגלה לבד שהקשה על מילה מלאה מחזירה אותה",
+      "תסכול אחרי 2-3 הגשות שגויות בלי לדעת מה שגוי",
+      "כרטיס 'פוענח' ומסך הסיום לא צולמו (הרובוט לא פתר כרטיס)",
+      "#tik2 ו-#tik3 לא צולמו (levels skipped)",
+      "ב-640x360 לא צולם"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הרמז 'בא רק מזכרי כבשים' לאשם: רוב האשמות באים מאילים, ורק אשם נזיר ומצורע מכבשים. ילד עלול להבין 'כבש צעיר בלבד'.",
+      "rule_or_source": "רמב״ם מעשה הקרבנות א, י (כפי שמובא בקוד src/game/midrash/tik/rules.js:210); כלל 37 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידון הסקה מסודר עם זרימה טובה בתוך הכרטיס, אבל בלי הדגמה, בלי תמונות למונחים קשים, וטקסט קטן ומקוטע בטלפון. ברגע הכישלון הילד לא יודע מה שגוי, ואחרי 3 טעויות כפתורי החשיפה מתכפלים והפתרון ניתן בלי הסבר. לא מאושר."
+}

@@ -1,0 +1,175 @@
+{
+  "row": "s6:stage=6only=close",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h128/close.js:72-87 (fingers על קנבס העולם, חצי שמאל/ימין = כנף) | still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h128/close.js:75,138 (כל חצי מסך מתחת ל-22% העליונים הוא יעד) ; שבבי HUD 34px גובה measure:profiles.phone.hud.smallTargets (לא בשימוש במשחקון)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h128/close.js:83-84 (רק דחיפה אחת לכל נגיעה; גרירה ארוכה או 'שאיבה' למעלה-למטה לא עושות כלום; הקשה לא עושה כלום) | measure:profiles.phone.eventLog.inputs[*].firstFeedback=null" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/h128/close.js:82,139 | measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, zoomOut=true" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 ; edge.cases[cancel-mid-drag] ; code:src/game/h128/close.js:86,136" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h128/close.js:138 (גרירה בכל מקום ב-78% התחתונים) | still:phone/02-ready.jpg" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורת ההוראה מכסה את פס האגודלים התחתון 6 שניות, היד-רמז מכסה את אנשי הכנף הימנית; האנשים והכנפיים עצמם גלויים)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h128/close.js:126-127 ; code:src/game/h128/model.js:67 (5.2 שניות ראשונות: ציטוט ביבליוגרפי של יוסף בן מתתיהו; אחריו הוראה של 17 מילים בשתי שורות) | still:phone/02-ready.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h128/close.js:132 + src/game/h109/director.js:183,575 (היד נעלמת בכל נגיעה, גם שגויה, ולא חוזרת)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h128/close.js:128 (X.hand על כנף אחת, החלקה למעלה בלבד; אין הדגמה של שני אגודלים, של הבלימה ושל התזמון 'כשהאנשים נשענים') | still:phone/05-play-close.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h128/close.js:127 (ההוראה מוצגת פעם אחת ל-6 שניות) | still:phone/06-play-early.jpg (אין שורה; אין שום סימן על המסך מתי 'חלון הנשענים' פתוח)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h128/close.js:101-103 (החלקה: אבק; קפיצה: הכנף חוזרת ל-12° ורעידה; חבטה: שקע בנחושת שנשמר) ; אין צילום של רגע כישלון: measure:edge.miss.found=false" },
+        { "test_he": "ברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h128/close.js:101-102 (שורות 'דחפו כשהאנשים נשענים' ו'עצרו מעט (משיכה למטה)'); אבל שורת ההחלקה מוצגת פעם אחת בלבד (A.slipLine)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h128/model.js:814-815 (אחרי קפיצה ממשיכים לדחוף מ-12°)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h128/close.js (אין טיימר) | still:phone/09-end-budget.jpg" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h128/close.js:103 + src/game/h128/model.js:82 (X.loss −40 'כנף השער נחבטה') ; src/game/h109/director.js:959" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.pointersStillDown=0, nextTapTaken=true ; code:src/game/h128/model.js:813-818 (כנף שהגיעה לבד מחכה ב-3°, השנייה פוגשת אותה)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg ; still:pc/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות סרגל 10.5px, 'המטרה' 11px; ב-640: 10px) – HUD משותף" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט לבן על גלולה כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h128/close.js:58,65-66,92 (חלון הדחיפה = תנוחת האנשים + טיק קולי, לא צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:pc/12-burst-end-1.jpg (מסך קרני זהב מלא בסוף; קצב ההבהוב לא נמדד)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h128/model.js:67 (השורה הראשונה היא ציטוט עם הפניה 'מלחמת היהודים ו, 293' והסתייגות מחקרית – לא מובן לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h128/close.js:127 ('כנף', 'בולמת', 'בקצב של הכנף', 'נשענים' בלי המחשה; היד-רמז מראה רק החלקה למעלה)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg ; code:src/game/h128/close.js" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "10 השניות הראשונות: ציטוט ביבליוגרפי ואחריו הוראה של 17 מילים שמופיעה פעם אחת ל-6 שניות",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/model.js:67" }, { "type": "code", "ref": "src/game/h128/close.js:126-127" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/06-play-early.jpg" }, { "type": "measure", "ref": "edge.cases[reload-mid-play].after.line" } ],
+      "child_impact_he": "ילד בן 9 רואה קודם 'יוסף בן מתתיהו, מלחמת היהודים ו, 293', ואז שתי שורות על כנפיים, בלימה ותזמון. הוא לא קורא, ההוראה נעלמת, ונשארת רק יד שמראה החלקה אחת. הוא לא יודע שצריך שני אגודלים, לחכות שהאנשים יישענו ולבלום בסוף.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה ראשונה: 'דחפו את שתי הדלתות' (עד 5 מילים). הציטוט עובר לכרטיס הסיום. התזמון והבלימה נלמדים בשלבים: קודם דחיפה, אחרי הצלחה ראשונה 'עכשיו – כשהם נשענים', ולפני הסף 'משכו למטה לעצור'.",
+      "retest_he": "צילום 2 ו-6 שניות מהפתיחה בטלפון: שורה של עד 5 מילים; ספירת מילים בכל שורת הוראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "היד-רמז מדגימה רק דחיפה אחת בכנף אחת ונעלמת בכל נגיעה, גם שגויה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:128,132" }, { "type": "code", "ref": "src/game/h109/director.js:183" }, { "type": "code", "ref": "src/game/h109/director.js:575" }, { "type": "still", "ref": "phone/05-play-close.jpg" } ],
+      "child_impact_he": "הילד נוגע במקום הלא נכון או מקיש, היד נעלמת לתמיד, ואין שום דבר שמראה לו איך לבלום או מתי לדחוף.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:575",
+      "fix_he": "היד נעלמת רק אחרי דחיפה מוצלחת (heave בחלון) וחוזרת אחרי 2 החלקות או 5 שניות בלי פעולה. שתי ידיים, אחת לכל כנף; לפני הסף יד שמושכת למטה ומחזיקה.",
+      "retest_he": "הקשה שגויה ואז צילום: היד עדיין שם. 5 שניות בלי מגע: היד חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין רמז מסך לקצב: 'כשהאנשים נשענים' נראה רק בשינוי תנוחה קטן של דמויות זעירות ובטיק של 25 מ\"ש",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:58,65-66,92" }, { "type": "code", "ref": "src/game/h128/sound128.js:94" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "בטלפון האנשים בגובה בערך 50 פיקסלים, וההבדל בין 'צועד' ל'נשען' (במיוחד בכנף הדרומית) דק. הילד דוחף מתי שבא לו, מקבל שליש כוח ולא מבין למה הדלת כמעט לא זזה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "סימן בעולם לחלון: האנשים קוראים 'הֵידָד!' בבועה קטנה מעליהם / הבזק על ידיהם על הנחושת, ורטט קצר בכל פתיחת חלון.",
+      "retest_he": "רצף פריימים בטלפון סביב פתיחת החלון: רואים סימן ברור; בדיקה חיה עם ילד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשות ו'שאיבה' באגודל נבלעות בשקט",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:83-84" }, { "type": "measure", "ref": "profiles.phone.eventLog.inputs[0..4].firstFeedback=null" }, { "type": "measure", "ref": "edge.cases[rapid-taps].delta (הכול 0)" }, { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" } ],
+      "child_impact_he": "ילד בן 9 מקיש על הדלת או מחזיק אגודל ומזיז למעלה-למטה כמו משאבה. נספרת רק דחיפה אחת לכל נגיעה, הקשה לא עושה כלום, ואין שום תגובה. נראה שבור.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "כל הקשה על כנף: האנשים מתכוננים וקול 'הופ' חלש + השורה 'החליקו למעלה'. בשאיבה: כל החלקה למעלה מעל 28px נספרת כדחיפה חדשה בלי להרים את האצבע.",
+      "retest_he": "יומן אירועים: לכל הקשה firstFeedback לא ריק; שאיבה של 3 תנועות = 3 דחיפות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חבטה בשער מורידה 40 נקודות (ניקוד שלילי)",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:103" }, { "type": "code", "ref": "src/game/h128/model.js:82" }, { "type": "code", "ref": "src/game/h109/director.js:959" } ],
+      "child_impact_he": "הילד רואה −40 עף מהשער ומרגיש שנענש, בנוסף לשקע שנשאר בנחושת. הפרוטוקול דורש בלי ניקוד שלילי; התוצאה צריכה להיות בעולם ובציון של העבודה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "במקום חיסור: העבודה מקבלת פחות (כשר/נכשל לפי כלל 31), והשקע נשאר עד שסוגרים שוב נקי.",
+      "retest_he": "חבטה מכוונת: הניקוד לא יורד מתחת לערכו לפני המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלקה (דחיפה בזמן לא נכון) מוסברת רק בפעם הראשונה, ואחר כך רק ענן אבק קטן",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:101" }, { "type": "measure", "ref": "edge.miss.found=false (אין צילום של רגע הכישלון)" } ],
+      "child_impact_he": "הטעות המרכזית של המשחקון. אחרי הפעם הראשונה הילד מקבל שליש כוח בשקט ולא יודע שטעה בתזמון.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בכל החלקה: הרגל מחליקה בבירור, צליל חיכוך, ומילה קצרה 'מוקדם!' מעל האנשים; השורה המלאה חוזרת אחרי 3 החלקות ברצף.",
+      "retest_he": "רצף פריימים סביב החלקה שנייה ושלישית: יש סימן נראה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תוויות HUD זעירות בנייד (10–11px) ושבבים בגובה 34px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px, 'המטרה' 11px)" }, { "type": "measure", "ref": "profiles.phone640.hud.smallEssentialText (10px)" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-chip 34px)" } ],
+      "child_impact_he": "ילד לא קורא את שמות הכפתורים העליונים ומפספס אותם באצבע.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px לפחות, שבבים 48px או אזור מגע מורחב.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה והיד-רמז מכסות את אזור האגודלים ואת אנשי הכנף הימנית בטלפון",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone640/02-ready.jpg" } ],
+      "child_impact_he": "בדיוק כשצריך להתחיל לדחוף, הגלולה הכהה יושבת מתחת לאגודלים והיד מסתירה את האנשים שאמורים להראות מתי לדחוף.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "שורת הוראה קצרה למעלה, היד-רמז לצד האנשים ולא עליהם.",
+      "retest_he": "צילום מוכן בטלפון: האנשים ופס האגודלים פנויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'כנף', 'בולמת', 'בקצב של הכנף', וציטוט מחקרי",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/close.js:127" }, { "type": "code", "ref": "src/game/h128/model.js:67" } ],
+      "child_impact_he": "בן 8–9 לא יודע ש'כנף' היא דלת השער, ו'בולמת' ו'בקצב של הכנף' לא אומרים לו מה לעשות באגודל.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'דלת' במקום 'כנף' בהוראה, 'לעצור' במקום 'לבלום', ההמחשה בתנועת יד ולא במילים.",
+      "retest_he": "קריאת כל השורות: אין מונח שלא מודגם ביד-רמז או בעולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המגע עצמו נכון: נוגעים בעולם, כל אגודל דלת, צביטה לזום עובדת בלי לשבור את המשחקון, ושחרור או ביטול באמצע לא משאירים שום דבר תקוע. קפיצת הדלת והשורה 'עצרו מעט (משיכה למטה)' מסבירות טעות.",
+    "worst": "ההבנה: הפתיחה היא ציטוט ביבליוגרפי, ההוראה 17 מילים ל-6 שניות, היד מדגימה רק דחיפה אחת, והקצב ('כשהאנשים נשענים') כמעט לא נראה בטלפון. הקשות ושאיבה באגודל נבלעות בלי תגובה.",
+    "prototype": "הסבר המכניקה בטקסט במקום בהדגמה, אנשים בודדים במקום 'עשרים איש', ומשוב החלקה שמופיע רק פעם אחת.",
+    "needs_live": [
+      "האם ילד בן 9 מזהה בטלפון את רגע 'הנשענים' לפי תנוחת הדמויות",
+      "האם הטיק של חלון הדחיפה (25 מ\"ש, 4200Hz) נשמע",
+      "נוחות שני אגודלים בהחלקות קצרות חוזרות, ומה ילד עושה כשהדלת לא זזה",
+      "כמה זמן לוקחת סגירה ראשונה לילד בלי הסבר (רובוט הטלפון לא סיים בתוך 69 שניות)",
+      "מסך הזהב בסוף: קצב הבהוב ועוצמה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחקון נקרא 'שער ניקנור' ושורת הפתיחה מצטטת את יוסף בן מתתיהו על שער נחושת שעשרים איש סגרוהו, ומודה שהזיהוי עם שער ניקנור אינו ודאי. הצגת זיהוי לא ודאי כשם המשחקון.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה או טיוטה'; model.js:67",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המגע בסגירת השער בנוי טוב (עולם, שני אגודלים, צביטה, בלי תקיעות), אבל ילד בן 9 בטלפון לא יבין את המשחק: ציטוט מחקרי בפתיחה, הוראה ארוכה שנעלמת, יד שמדגימה רק דחיפה, וקצב שלא רואים. הקשות נבלעות בשקט, טעות התזמון מוסברת רק פעם אחת, וחבטה מורידה ניקוד. לא מאושר."
+}

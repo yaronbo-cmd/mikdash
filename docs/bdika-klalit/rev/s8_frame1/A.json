@@ -1,0 +1,233 @@
+{
+  "row": "s8:frame1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h131/frame.js:219 (גרירת פינה על הקנבס, אין כפתורי צד)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls (שבבי HUD בגובה 34px, כפתורי gm-db ברוחב 50 עם מרווח 2px); פינה: code:src/game/h131/frame.js:35 PICK=48 עובר" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h131/frame-model.js:117 (עוקב באיחור מכוון FOLLOW 3.2; תחושה דורשת בדיקה חיה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change moved=6.63 distRatio=0.9 zoomOut=false (הצביטה הזיזה את המצלמה הצידה במקום זום החוצה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h131/frame.js:429 cancel(); measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/12-burst-hit-5.jpg (הפינה הבאה ויד-הרמז מתחת לשבב 365); measure:edge.workPoint.at=[441,74] בתוך כפתור המטרה [271,58,259,38]" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h131/frame.js:408 (6 שניות ראשונות: ציטוט רש\"י של 13 מילים עם ראשי תיבות); still:phone/02-ready.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h109/director.js:575 hintSeen; still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/12-burst-hit-5.jpg (היד מצביעה על שבב HUD); code:src/game/h131/frame.js:335-341 (ברמה 3 אין יד בכלל, הקשה על יתד לא מודגמת)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/09-hit.jpg (\"סובבו סביב היתד\" והפינה שצריך לסובב מחוץ לפריים); still:phone/34-exploit-after.jpg (\"התקרבו כדי להמשיך\" בלי הדגמה)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h131/frame.js:159-161 (טבעת אדומה פועמת בפינה, עובר) אבל code:src/game/h131/frame.js:294 + :58 (ההודעה נותנת שם רוח: 'הצפונית מערבית', ילד לא יודע איפה זה במסך)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h131/frame.js:248,300 (הקשה מרימה את האלכסון בחזרה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h131/frame.js:305-311 (גרירה על אלכסון תקוע = קרש נסדק, X.loss −20, סימן קבוע בעולם)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].errors ריקים; code:src/game/h131/frame-model.js:192 (מגנט ברמה 1)" },
+        { "test_he": "רגע הכישלון נבדק בצילום", "result": "unknown", "evidence": "measure:edge.miss.found=false (הרובוט לא הצליח לייצר טעות; אין צילום של אלכסון תקוע)" }
+      ]
+    },
+    "13": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-hit.jpg, still:phone/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות HUD 10.5px, 'המטרה' 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-hit.jpg (שורת הוראה 17px לבן על כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h131/frame.js:159-161,292 (טבעת אדומה + קפיצה בגודל + אלכסון מוטה + טקסט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h131/frame.js:161 (פעימה כ-1.4 הרץ, לא הבהוב)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg (ציטוט עם ראשי תיבות 'ל\"ב', 'נד ע\"א' כהוראה הראשונה)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h131/frame.js:58,294 (פינות בשמות רוחות); code:src/game/h131/frame.js:56,324 ('העד' ו'המחשה' בכרטיס הסיום, העד לא נראה בצילום הקרוב: frame.js:97). 'יתד' כן מומחש: still:phone/02-ready.jpg" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h131/frame.js:44-57" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הפינה הבאה ויד-הרמז נמצאות מתחת לפס העליון",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/12-burst-hit-5.jpg" },
+        { "type": "still", "ref": "phone/09-burst-hit-2.jpg" },
+        { "type": "measure", "ref": "edge.workPoint.at=[441,74] בתוך כפתור המטרה box [271,58,259,38]" },
+        { "type": "still", "ref": "phone/30-edge-release-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:583" }
+      ],
+      "child_impact_he": "אחרי הפינה הראשונה היד מצביעה על שבב 365. הילד לוחץ שם ופותח תפריט או את כרטיס 'התוכנית' באמצע העבודה, במקום לגרור את הפינה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:583",
+      "fix_he": "לשמור את אזור העבודה מתחת ל-100px העליונים: להרחיק את המצלמה או להנמיך את המבט כך שכל פינה בתוך האזור הפנוי, ולהצמיד את יד-הרמז לשוליים הפנויים כשהנקודה מתחת ל-HUD.",
+      "retest_he": "800x360 ו-640x360: אחרי הנחת הפינה הראשונה, אף פינה ויד-רמז לא בתוך תיבה של כפתור HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון צביטה לא עושה זום החוצה, היא מזיזה את המצלמה הצידה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].change moved=6.63 distRatio=0.9" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "הילד מנסה לראות את כל המסגרת מלמעלה, כמו שהאיפיון מבטיח, והתמונה רק זזה. אין דרך מוכרת לצאת למבט על.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לבדוק למה שתי אצבעות על הקנבס נלקחות בידי fingers() של המשחקון ולא מגיעות לצביטה של הבמאי.",
+      "retest_he": "צביטה 300→60px במשחקון: מרחק המצלמה גדל פי 2 לפחות, והמשחקון חוזר במצבו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "6 השניות הראשונות: ציטוט מרש\"י במקום הוראה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame.js:408" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/05-play-frame1.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה שורה ארוכה עם ראשי תיבות ויד על פינה, ולא יודע מה לעשות. ההוראה 'גררו את המסגרת אל היתדות' מגיעה רק אחרי 6 שניות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להתחיל מיד ב'גררו את המסגרת אל היתדות'. את הציטוט להעביר לכרטיס הסיום או לספר המידות.",
+      "retest_he": "צילום ב-1 שנייה ובשנייה 3 מהתחלת המשחקון: השורה היא ההוראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'סובבו סביב היתד': הפינה שצריך לסובב לא נראית או מוסתרת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "pc/12-burst-hit-3.jpg" },
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/h131/frame.js:261,349" }
+      ],
+      "child_impact_he": "במחשב הצילום הקרוב מראה פינה אחת בלבד, והמשפט מבקש לסובב משהו שלא רואים. בטלפון הפינה למעלה מתחת ל-HUD. ילד לא מבין שמסובבים על ידי גרירת פינה אחרת.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "אחרי הפינה הראשונה לעבור לצילום שרואה את היתד והפינה שצריך לגרור, ושיד-הרמז תצייר קשת סביב היתד.",
+      "retest_he": "צילום מיד אחרי 'במקום!' במחשב ובטלפון: היתד הקבועה, הפינה הבאה והיד שלושתם בפריים ומחוץ ל-HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: אין יד-רמז, וההקשה על יתד לא מודגמת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame.js:335-341" },
+        { "type": "code", "ref": "src/game/h131/frame.js:242,50" },
+        { "type": "measure", "ref": "levels[1].skipped='row time budget' (לא צולם)" }
+      ],
+      "child_impact_he": "השאלה 'איזו יתד לשחרר?' בלי שום הדגמה. ילד שגורר את הפינה שומע 'תקוע' ולא יודע שצריך הקשה על יתד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "יד שמדגימה הקשה על יתד בפעם הראשונה, ונעלמת אחרי ההקשה הראשונה.",
+      "retest_he": "צילום #frame3 ב-3 שניות: יד מקישה על יתד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת הכישלון נותנת שם רוח: 'חסר בפינה הצפונית מערבית'",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame.js:58" },
+        { "type": "code", "ref": "src/game/h131/frame.js:294" }
+      ],
+      "child_impact_he": "ילד לא יודע איפה צפון במסך. הטבעת האדומה עוזרת, אבל המילים מבלבלות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "'האלכסון נתקע: תקנו את הפינה האדומה', וחץ או יד אל הפינה.",
+      "retest_he": "להוריד אלכסון כשהמסגרת לא רבועה: צילום עם טבעת אדומה, שורה בלי שם רוח ויד שמצביעה עליה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התנועה הטבעית על אלכסון תקוע (גרירה) שוברת קרש ומורידה 20",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame.js:236" },
+        { "type": "code", "ref": "src/game/h131/frame.js:295" },
+        { "type": "code", "ref": "src/game/h131/frame.js:305-311" }
+      ],
+      "child_impact_he": "ילד שגרר את האלכסון גורר אותו שוב. אחרי 19px הקרש נסדק, יורדות 20 נקודות, והקרש בצבע אחר לתמיד. ההוראה 'הקישו עליו להרים' מגיעה רק אחרי 4.4 שניות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להציג מיד 'הקישו להרים' עם יד מקישה. בפעם הראשונה הגרירה רק מזיזה ומזהירה, ורק בפעם השנייה נסדק.",
+      "retest_he": "אלכסון תקוע, גרירה אחת: אין −20 בפעם הראשונה, ויש הדגמה של ההקשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'המשחק ממתין · התקרבו כדי להמשיך' בלי להראות איך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/34-exploit-after.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:560,581" }
+      ],
+      "child_impact_he": "המצלמה כבר קרובה לקרקע, והמילה 'התקרבו' לא אומרת מה לעשות. היד באותו צילום מצביעה על כפתור המטרה. כפתור חזרה לא נראה בצילום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:560",
+      "fix_he": "כפתור גדול 'חזרה לעבודה' צמוד להודעה, והחזרה אוטומטית אחרי כמה שניות בלי מגע.",
+      "retest_he": "גלגלת או גרירה החוצה באמצע גרירה: יש כפתור חזרה של 48px לפחות בפריים, והמשחקון חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות ה-HUD בגופן 10.5px וכפתורים צפופים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: gm-db 10.5px, gm-k 11px; tightGaps gap=2px" }
+      ],
+      "child_impact_he": "בטלפון התוויות קטנות מדי לקריאה, והכפתורים צפופים כך שקל ללחוץ על הלא נכון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "12px לפחות לתוויות, 8px בין כפתורים, או להסתיר את פס הכפתורים בזמן משחקון.",
+      "retest_he": "meta.hud.smallText ריק ב-800x360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הסיום מדבר על 'העד' ועל 'המחשה' שהילד לא ראה",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame.js:324" },
+        { "type": "code", "ref": "src/game/h131/frame.js:97" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "העד מופיע רק בצילום הרחב, והעבודה כולה בצילום הקרוב. 'המחשה' היא מילה של מבוגרים.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות את העד מצביע בפתיחה, ולכתוב 'העד מראה את המקום' בלי '(המחשה)' על המסך.",
+      "retest_he": "צילום הפתיחה מראה את העד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רמה 1 סלחנית באמת: מגנט מושיב את הפינה, אין דרך להיתקע, ושתי גרירות מספיקות (meta.play.scriptLog). המסגרת ענקית וקל לגעת בה.",
+    "worst": "בטלפון, אחרי הפינה הראשונה, הפינה הבאה ויד-הרמז מתחת לפס העליון, ונגיעה שם פותחת תפריט. וגם ההוראה הראשונה היא ציטוט מרש\"י.",
+    "prototype": "פס ה-HUD של המשחק כולו (10.5px, 34px) מעל משחקון שהעבודה שלו מגיעה עד ראש המסך. רמות 2 ו-3 לא צולמו, ורמה 3 בלי יד-רמז.",
+    "needs_live": [
+      "האם האיחור של המסגרת הכבדה מרגיש כמו משקל או כמו שיהוי",
+      "האם ילד בן 9 מבין 'סובבו סביב היתד' בלי עזרה",
+      "רגע האלכסון התקוע: האם הטבעת האדומה נראית בטלפון ומה הילד עושה",
+      "נוחות אגודל בגרירת פינה שנמצאת למעלה",
+      "רמות 2 ו-3 (לא צולמו)",
+      "צליל הנקישה והחבטה ועוצמתם"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ציטוט רש\"י 'דפוס מרובע עשוי מארבע קרשים, וכל אחת ארוכה ל\"ב' מוצג כהוראה; לא בדקתי את הנוסח במקור",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (docs/specs/klalim-he.md); src/game/h131/model.js:41",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של רמה 1 ברורה ונוחה, אבל בטלפון הפינה הבאה והיד מסתתרות מתחת ל-HUD, והצביטה לא עושה זום. ההוראה הראשונה היא ציטוט, הכישלון מוסבר בשמות רוחות, והגרירה הטבעית על אלכסון תקוע נענשת ב-20. לא מאושר."
+}

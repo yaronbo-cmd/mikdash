@@ -4,6 +4,7 @@
  * information). Bottom left: the pole (drag up = pressed to the wall, it stays; down = off; at the corner, drag sideways = turn the
  * box). Level 3: the shutter's tab on the opening's left edge (drag right = shut, left = open). The rope along the top: hold 1 s =
  * rise early. The model: teivah-model.js. Used by the game's act (teivah.js) and by the lab's prototype. */
+import { OR } from '../olam/tnu-or.js'; import { timber, lashing } from '../olam/tnu-pic.js';
 import * as T from './teivah-model.js';
 
 const MUL = [1, 1, 2, 4];
@@ -11,8 +12,8 @@ export function teivahView(SC, lv, opt = {}) {
   const { g, hit, loss, bonus, pop, snd, buzz, hand, F } = SC;
   const take = (r) => SC.take(r), sweep = () => SC.sweep();
 
-  const O = { x: 320, y: 148, r: 108 };                // the opening (centre, half size: 216 dp)
-  const SLOT = { x: 320, y: 272, w: 96 };
+  const O = { x: 320, y: opt.three ? 180 : 148, r: 108 };                // the opening (centre, half size: 216 dp)
+  const SLOT = { x: 320, y: O.y + 124, w: 96 };
   const HANDLE = { x0: 420, x1: 628, y: 316, zone: { x0: 400, x1: 640, y0: 262, y1: 360 } };
   const POLE = { zone: { x0: 0, x1: 210, y0: 262, y1: 360 } };
   const SHUT = { x: O.x - O.r - 10, y: O.y };
@@ -26,6 +27,7 @@ export function teivahView(SC, lv, opt = {}) {
     if (f.y < ROPE.y1) return 'rope';
     if (f.button === 2) { if (lv === 3 && Math.hypot(f.x - SHUT.x - shutV * O.r * 2, f.y - SHUT.y) < 44) return 'shutter'; return 'pole'; }
     if (!work && inZone(f, HANDLE.zone)) return 'tool';
+    if (!work && lv === 1) { const q = goldAt(f.x, f.y); if (Math.abs(q.x) < 0.2 && Math.abs(q.y) < 0.2) { f.gold = true; return 'tool'; } }   // (level 1: on the gold itself)
     if (!help && lv === 3 && Math.hypot(f.x - (SHUT.x + shutV * O.r * 2), f.y - SHUT.y) < 44) return 'shutter';
     if (!help && inZone(f, POLE.zone)) return 'pole';
     return null;
@@ -85,7 +87,7 @@ export function teivahView(SC, lv, opt = {}) {
   function drawHandle() {
     // the handle: a wooden bar; along it the ENGRAVED straight line, and the tool's light body beside it, bending over a lip
     const { x0, x1, y } = HANDLE, L = x1 - x0;
-    g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 - 10, y - 20, L + 20, 40, 14); g.fill(); g.stroke();
+    if (OR) timber(g, x0 - 10, y, x1 + 10, y, 40, { r: 12, hi: '#8A6238', mid: '#6B4A2A', lo: '#5A3C20', dk: '#2E1C0C' }); else { g.fillStyle = '#6B4A2A'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 - 10, y - 20, L + 20, 40, 14); g.fill(); g.stroke(); }
     const sep = (S.bend / T.TV.BEND) * 24 * (lv === 1 ? 1.6 : lv === 2 ? 1.25 : 1);   // dp between the arc and the line (≤ 24 at 12°; review 29.11: generous at level 1, finer after, never gone)
     const snapped = S.bend < T.TV.SNAP * 0.5;
     // the body (light wood), an arc
@@ -101,17 +103,33 @@ export function teivahView(SC, lv, opt = {}) {
   function drawPole() {
     // the pole: from the box's left side to the wall; pressed = its pad flat on the wall
     const p = S.pole, ex = 214, ey = p ? 228 : 262;
+    if (OR) {   // (a round pole with its grain, a cloth pad lashed on its end: it was one flat stroke)
+      const a = Math.atan2(ey - 342, ex - 40); g.fillStyle = p ? '#D9C7A2' : '#B9A680'; g.strokeStyle = '#5A4A2E'; g.lineWidth = 1; g.save(); g.translate(ex + 5, ey - 3); g.rotate(a); g.beginPath(); g.roundRect(-7, -11, p ? 9 : 14, 22, 5); g.fill(); g.stroke(); g.strokeStyle = 'rgba(90,70,40,.4)'; for (const y of [-6, -1, 4]) { g.beginPath(); g.moveTo(-5, y); g.lineTo(p ? 1 : 6, y + 1.5); g.stroke(); } g.restore();
+      timber(g, 40, 342, ex, ey, 14); lashing(g, ex - 9 * Math.cos(a), ey - 9 * Math.sin(a), a, 15, 5);
+    } else {
     g.strokeStyle = '#8A6A44'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(40, 342); g.lineTo(ex, ey); g.stroke(); g.lineCap = 'butt';
-    g.fillStyle = p ? '#C9A46A' : '#6B5234'; g.beginPath(); g.ellipse(ex + 4, ey - 4, 12, p ? 5 : 8, -0.6, 0, 7); g.fill();
+    g.fillStyle = p ? '#C9A46A' : '#6B5234'; g.beginPath(); g.ellipse(ex + 4, ey - 4, 12, p ? 5 : 8, -0.6, 0, 7); g.fill(); }
     if (S.st.corner) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(30, 352, 160, 4); g.fillStyle = '#9EE8FF'; g.fillRect(30 + 160 * (S.turn / T.TV.TURN) - 4, 348, 8, 12); }
     const f = [...F.values()].find((o) => o.role === 'pole' || o.role === 'shutter'); if (f) { g.strokeStyle = '#7FD8FF'; g.lineWidth = 3; g.beginPath(); g.arc(f.x, f.y, 26, 0, 7); g.stroke(); }
     if (lv === 3) { const x = SHUT.x + shutV * O.r * 2; g.fillStyle = '#7A5634'; g.strokeStyle = '#2E1C0C'; g.lineWidth = 2; g.beginPath(); g.roundRect(x - 12, SHUT.y - 26, 24, 52, 8); g.fill(); g.stroke(); }
+  }
+  let idleT = 0, told = 0;
+  /** a screen point (dp) ↔ the tool's place in the opening (amah from its centre) */
+  const lay = () => { const d = { x: O.x, y: O.y, k: T.TV.K }; if (!opt.three || !opt.three.lay) return d; try { const L = opt.three.lay(S), p = SC.toDp(L.x, L.y); return L.k > 50 ? { x: p.x, y: p.y, k: L.k / SC.V.s } : d; } catch (e) { return d; } };
+  function goldAt(x, y) { const L = lay(); return { x: (x - L.x) / L.k, y: -(y - L.y) / L.k }; }
+  /** level 1: the hand runs along the raised line until the first pass took, and again after a while without a finger */
+  function showWay() {
+    const l = S.st && S.st.lips.find((q) => !q.fixed); if (!l || F.size || (told && idleT < 4)) return;
+    const vc = T.viewC(S), n = l.s.length - 1, k = Math.min(1, ((t * 0.5) % 1) * 1.3), q = l.s[Math.round(n * k)], L = lay(), p = { x: L.x + (q.x - vc.x) * L.k, y: L.y - (q.y - vc.y) * L.k };
+    hand(true, p.x, p.y + 26, 0);
   }
   function frame(dt) {
     dt = Math.min(0.05, dt); t += dt;
     if (S && !ended) {
       const inp = {};
-      const tf = take('tool'); inp.tool = tf && !tf.up ? { down: true, dx: tf.dx, dy: tf.dy } : { down: false };
+      const tf = take('tool'); inp.tool = tf && !tf.up ? { down: true, dx: tf.dx, dy: tf.dy } : { down: false }; idleT = tf ? 0 : idleT + dt;
+      if (inp.tool.down && tf.gold && !S.drag) { inp.tool.at = goldAt(tf.x, tf.y); inp.tool.dx = inp.tool.dy = 0; }
+      else if (inp.tool.down && tf.gold) { const r = T.TV.K / lay().k; inp.tool.dx *= r; inp.tool.dy *= r; }   // (the tool stays under the finger)
       const pf = take('pole');
       if (pf) {
         {
@@ -128,6 +146,7 @@ export function teivahView(SC, lv, opt = {}) {
       { const band = Math.floor((S.bend || 0) / 2.5); if (band > (S.bandWas | 0)) snd('tick'); S.bandWas = band; }
       for (const e of E) {
         if (e.e === 'tick') { snd('tick'); buzz(8); }
+        if (e.e === 'pass' && lv === 1) { told = 1; snd('catch'); buzz(12); const l = S.st.lips[e.lip]; if (l && !l.fixed) pop(O.x, O.y - 40, 'יורד! עוד פעם', '#FFF2CF'); }
         if (e.e === 'pole') { snd('snap'); buzz(12); }
         if (e.e === 'pole-off') snd('cloth');
         if (e.e === 'crease') { snd('crease'); buzz(60); loss(O.x, O.y, 20 * MUL[lv], 'קמט בריקוע'); }
@@ -147,7 +166,8 @@ export function teivahView(SC, lv, opt = {}) {
     SC.frameDp(); g.clearRect(-1000, -1000, 3000, 3000);
     if (opt.three && S) { try { opt.three.frame(S, { br: sheen > 0 ? 0 : remaining(), sheen, dt }); } catch (e) { console.error('[h138] teivah3d', e && e.message); } }
     drawBox(); if (S) { const vc = T.viewC(S); if (!opt.three) drawOpening(vc); drawHandle(); drawPole(); }
-    if (S && S.nDrags === 0) hand(true, (HANDLE.x0 + HANDLE.x1) / 2, HANDLE.y - 46, t);
+    if (S && lv === 1 && !ended && !rise && sheen === 0 && !(opt.three && opt.three.moving)) showWay();
+    else if (S && S.nDrags === 0) hand(true, (HANDLE.x0 + HANDLE.x1) / 2, HANDLE.y - 46, t);
     if (fade > 0 || rise > 0) { g.fillStyle = rise > 0 ? `rgba(255,248,228,${Math.min(1, rise)})` : `rgba(0,0,0,${fade})`; g.fillRect(-1000, -1000, 3000, 3000); }
     try { globalThis.__T138 = S; } catch (e) { /* */ }
   }

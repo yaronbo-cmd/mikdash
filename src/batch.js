@@ -84,7 +84,33 @@ float bcThOf(float fi) { int i = int(fi + 0.5); vec4 t = uBcTh[i / 4]; int k = i
 // ── site13 ── two more reveals: a finish-only material with a cut of its own (uBcJ.z; uBcJ.w 1 = a height, 2 = laid along +x:
 // the House's finish step by step, the Ezrat Nashim's cedar gallery) and a cut per footprint rect (uBcC.w < 0 rects, the cut in
 // uBcRK[i].x: the Ezrat Nashim's corner chambers rising one at a time); bcCutY is the height the glowing line follows.
-function patchShader(sh, gao, bc) {
+// ── bamai-2 (24.12.2026) ── GOLD LAID IN PLATES: every plate stands a hair out of true and is rounded at its edges, so each one holds another
+// piece of the sky and the sun runs from plate to plate as one walks (a flat gold wall was one even yellow). Flat faces only; it fades
+// out far away. ?luach=0 = as before.
+const LUACH = (() => { try { return !/[?&#](or|luach)=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return false; } })();
+function platesCode(vs, fs, P) {
+  vs = vs.replace('#include <common>', '#include <common>\nvarying vec3 vLuW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvLuW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  fs = fs.replace('#include <common>', `#include <common>
+varying vec3 vLuW;
+vec2 luH(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }`)
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 wn = normalize(inverseTransformDirection(normal, viewMatrix)), an = abs(wn); float mx = max(an.x, max(an.y, an.z));
+  if (mx > 0.96) {
+    vec3 tU = an.x == mx ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0), tV = an.y == mx ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+    vec2 q = vec2(dot(vLuW, tU), dot(vLuW, tV)) / ${P.toFixed(2)}, c = floor(q), f = q - c, wd = fwidth(q) * ${P.toFixed(2)};
+    float nrK = 1.0 - smoothstep(0.12, 0.6, max(wd.x, wd.y));
+    vec2 e = (0.5 - abs(f - 0.5)) * ${P.toFixed(2)}, bv = (1.0 - smoothstep(0.0, 0.26, e)) * sign(f - 0.5) * 0.2 * nrK, j = (luH(c + floor(dot(vLuW, abs(cross(tU, tV))) / 6.0 + 0.37) * 17.0) - 0.5) * 0.035;
+    wn = normalize(wn + tU * (j.x + bv.x) + tV * (j.y + bv.y));
+    normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
+    diffuseColor.rgb *= 1.0 - 0.45 * nrK * (1.0 - smoothstep(0.02, 0.07, min(e.x, e.y)));
+  } }`);
+  return [vs, fs];
+}
+export function goldPlates(mat, P = 4) {
+  if (!LUACH) return mat; mat.userData.luach = P;
+  mat.onBeforeCompile = (sh) => patchShader(sh, null, null, P); mat.customProgramCacheKey = () => 'luach' + P; return mat;
+}
+function patchShader(sh, gao, bc, lu = 0) {
   if (bc) {
     const U = bc.U;
     sh.uniforms.uBuildY = U.uY;
@@ -281,6 +307,7 @@ ${BC_FRONT_GLSL}
   // ── twin18 ── the see-through (every patched building material)
   { const x = xrayCode(vs, fs, sh); vs = x.vs; fs = x.fs; }
   // ── /twin18 ──
+  if (lu) [vs, fs] = platesCode(vs, fs, lu);   // ── bamai-2 ──
   sh.vertexShader = vs; sh.fragmentShader = fs;
 }
 
@@ -314,8 +341,9 @@ export function buildMaterial(src, U, tile = 10, per = null) {
   const pj = per || jointUniforms();
   const bc = { U, tile, J: pj.J, E: pj.E };
   m.userData.bcJ = pj;
-  m.onBeforeCompile = (sh) => patchShader(sh, gao, bc);
-  m.customProgramCacheKey = () => gaoKey(gao);
+  const lu = src.userData.luach || 0;   // ── bamai-2 ──
+  m.onBeforeCompile = (sh) => patchShader(sh, gao, bc, lu);
+  m.customProgramCacheKey = () => gaoKey(gao) + (lu ? 'luach' + lu : '');
   if (src.side === THREE.FrontSide) m.shadowSide = THREE.BackSide;   // same shadow pass whether FrontSide or DoubleSide (reveal)
   m.userData.bcSide = src.side;
   m.userData.bcCap = src.side !== THREE.DoubleSide && !src.transparent && !src.alphaTest;
@@ -362,9 +390,10 @@ export class Batch {
   add(key, geo, base, opt = {}) {
     const m = this.mats[key];
     if (!m) throw new Error('unknown material ' + key);
+    const own = geo.userData && geo.userData.uv10 && geo.attributes.uv;   // ── tzevet-10 ── (a log's sawn end brings its own rings)
     let g = geo.index ? geo.toNonIndexed() : geo;
     if (!g.attributes.normal) g.computeVertexNormals();
-    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal') g.deleteAttribute(a);
+    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal' && !(own && a === 'uv')) g.deleteAttribute(a);
     const pos = g.attributes.position.array, nor = g.attributes.normal.array, n = pos.length / 3, tile = m.tile || 10;
     let b = base;
     if (b === undefined) { b = Infinity; for (let i = 1; i < pos.length; i += 3) if (pos[i] < b) b = pos[i]; }
@@ -381,7 +410,7 @@ export class Batch {
       else { u = nz > 0 ? x : -x; v = y; }
       uv[2 * i] = u / tile + uo; uv[2 * i + 1] = v / tile + vo;
     }
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (!own) g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.setAttribute('aBase', new THREE.BufferAttribute(ab, 1));
     g.clearGroups();
     (this.lists[key] || (this.lists[key] = [])).push(g);
@@ -449,6 +478,8 @@ export class Batch {
   }
 }
 
+const GATE_REL = (() => { try { return !/[?&]or=0\b/.test(location.search); } catch (e) { return true; } })();   // ── tzevet-10 ──
+export const SHAAR = !(() => { try { return /[?&#]shaar=0\b/.test(location.search + location.hash); } catch (e) { return false; } })();
 export function mkParts(B) {
   const box = (k, ...a) => B.box(k, ...a);
   const cornice = (x0, z0, x1, z1, y, o = 0.5, k = 'ash') => box(k, x0 - o, y - 1.3, z0 - o, x1 + o, y + 0.25, z1 + o, -999);
@@ -475,6 +506,38 @@ export function mkParts(B) {
     }
   };
   const gate = (face, x0, z0, x1, z1, y0, yT, c, w, dy0, dy1, mat) => {
+    // ── tzevet-4 ── (R55, ?shaar=0 = as before: the gate was a solid block with a door painted on its outer face: from the court there
+    //  was no gate and people walked through stone) now an opening goes right through the block, the two leaves stand open along its sides
+    if (SHAAR) {
+      const ns = face === 'N' || face === 'S', a0 = c - w / 2, a1 = c + w / 2, X0 = ns ? x0 : z0, X1 = ns ? x1 : z1, D0 = ns ? z0 : x0, D1 = ns ? z1 : x1;
+      const b3 = (k, u0, v0, d0, u1, v1, d1, ...r) => (ns ? box(k, u0, v0, d0, u1, v1, d1, ...r) : box(k, d0, v0, u0, d1, v1, u1, ...r));
+      b3('ash', X0, y0, D0, a0, yT, D1); b3('ash', a1, y0, D0, X1, yT, D1); b3('ash', a0, dy1, D0, a1, yT, D1);
+      if (dy0 > y0) b3('ash', a0, y0, D0, a1, dy0, D1);
+      cornice(x0, z0, x1, z1, yT, 0.5);
+      const f = face === 'N' ? z0 : face === 'S' ? z1 : face === 'E' ? x1 : x0, g = ns ? (face === 'N' ? z1 : z0) : (face === 'E' ? x0 : x1);
+      const back = { N: 'S', S: 'N', E: 'W', W: 'E' }[face], jw = 1.3;
+      for (const [F, p] of [[face, f], [back, g]]) {
+        fbox('ash', F, p, a0 - jw, a0, dy0, dy1, 0, 0.7); fbox('ash', F, p, a1, a1 + jw, dy0, dy1, 0, 0.7); fbox('ash', F, p, a0 - jw, a1 + jw, dy1, dy1 + 1.8, 0, 0.8);
+      }
+      if (ns) return;   // (the five court gates: their leaves are stage 4's own, hung on the court's side)
+      // the leaves: hung at the outer end, turned in against the sides, half the opening long each
+      const sg = f === D1 ? -1 : 1, e0 = f + sg * 1.2, e1 = f + sg * (1.2 + w / 2), lo = Math.min(e0, e1), hi = Math.max(e0, e1);
+      for (const [u, q] of [[a0, 1], [a1, -1]]) {
+        const s0 = u + q * 0.06, s1 = u + q * 0.4, s2 = u + q * 0.54;
+        b3(mat, Math.min(s0, s1), dy0 + 0.08, lo, Math.max(s0, s1), dy1 - 0.15, hi, -999);
+        for (const t of [0.28, 0.6]) { const yy = dy0 + (dy1 - dy0) * t; b3(mat, Math.min(s1, s2), yy, lo + 0.3, Math.max(s1, s2), yy + 0.45, hi - 0.3, -999); }
+        if (GATE_REL) {   // ── tzevet-10 ── (a leaf of bronze was one bare sheet: a beaten rim, panels in steps with a boss in each, a ring to draw it by)
+          const Y0 = dy0 + 0.08, Y1 = dy1 - 0.15, H7 = Y1 - Y0, L7 = hi - lo, out = (k) => s1 + q * k, bx = (y0, n0, y1, n1, k) => b3(mat, Math.min(s1, out(k)), y0, n0, Math.max(s1, out(k)), y1, n1, -999);
+          bx(Y0, lo, Y0 + 0.4, hi, 0.1); bx(Y1 - 0.4, lo, Y1, hi, 0.1); bx(Y0, lo, Y1, lo + 0.32, 0.1); bx(Y0, hi - 0.32, Y1, hi, 0.1);
+          const zone = [[0.02, 0.28], [0.303, 0.6], [0.623, 0.98]], ball = (y, n, r, k = 0.8) => { const o = new THREE.SphereGeometry(r, 16, 10); o.scale(ns ? k : 1, 1, ns ? 1 : k); if (!ns) o.scale(1, 1, 1); o.translate(ns ? out(0.12) : n, y, ns ? n : out(0.12)); B.geo(mat, o, -999); };
+          for (const [t0, t1] of zone) { const n9 = Math.max(1, Math.round((t1 - t0) * H7 / 3.2)), h9 = (t1 - t0) * H7 / n9; for (let j = 0; j < n9; j++) for (let i = 0; i < 2; i++) { const a = lo + 0.42 + i * (L7 - 0.84) / 2, w9 = (L7 - 0.84) / 2, y = Y0 + t0 * H7 + j * h9; bx(y + 0.16, a + 0.12, y + h9 - 0.16, a + w9 - 0.12, 0.05); bx(y + 0.34, a + 0.3, y + h9 - 0.34, a + w9 - 0.3, 0.1); ball(y + h9 / 2, a + w9 / 2, Math.min(w9, h9) * 0.2); } }
+          for (const t of [0.28, 0.6]) for (let i = 0; i < 6; i++) { const o = new THREE.SphereGeometry(0.11, 10, 8); const n = lo + 0.62 + i * (L7 - 1.24) / 5, y = dy0 + (dy1 - dy0) * t + 0.225; o.translate(ns ? s2 : n, y, ns ? n : s2); B.geo(mat, o, -999); }
+          { const e = sg > 0 ? hi - 0.75 : lo + 0.75, o = new THREE.TorusGeometry(0.42, 0.07, 10, 26); if (ns) o.rotateY(Math.PI / 2); o.translate(ns ? s2 + q * 0.06 : e, dy0 + 5.1, ns ? e : s2 + q * 0.06); B.geo(mat, o, -999); }
+        }
+      }
+      return;
+    }
+    // ── /tzevet-4 ──
     wall(x0, z0, x1, z1, y0, yT);
     const f = face === 'N' ? z0 : face === 'S' ? z1 : face === 'E' ? x1 : x0;
     door(face, f, c, w, dy0, dy1, mat);

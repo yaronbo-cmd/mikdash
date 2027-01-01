@@ -6,6 +6,7 @@
  * each other and slower than ω_soft ("יחד!"); faster bounces back 12°; twice that dents the bronze (−40). The model: leafStep.
  *   CLOSE = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { flatPalms } from '../dmuyot/yadayim.js';
 import { LEAF, leafFresh, leafStep, leafPts, inWindow, LINES, QUICK, LOSS, qOf, starsOf } from './model.js';
 import { SH6, leafHung, own, setBusy, rust, rustInfo, clamp, VIS } from './world.js';
 import { createVoices } from './sound128.js';
@@ -39,7 +40,7 @@ export const CLOSE = {
     // (the open leaf stands at 67.5°: a man nearer the hinge than PUSH.u[last] would stand in the wall). The rest of the twenty are not drawn.
     // Each man is set on his place on the leaf every frame (no lag behind it, so none ever passes through the bronze or another man);
     // the N and S men at the meeting edge are 2 × (leafW − u0) apart when the leaves meet.
-    const PUSH = { u: [GT.leafW - 0.6, GT.leafW - 1.7], off: 1.0, aside: 2.5 };   // (V5: a step off the leaf face, so its edge never hides them)
+    const PUSH = { u: [GT.leafW - 0.6, GT.leafW - 1.7], off: 1.45, aside: 2.5 };   // (V5: a step off the leaf face, so its edge never hides them)
     const men = { S: [], N: [] };
     for (const k of KS) PUSH.u.forEach((u, j) => { const w = SH6.crew.add(GT.x[0] + 2, 0, { role: 'push', crew: 1 + (j % 3) }); if (w) { w.j = j; w.u = u; w.ua = u; men[k].push(w); } });
     LIVE = { leaves: [], men: [...men.S, ...men.N] }; const live = () => { if (LIVE) LIVE.leaves = [leaf.S, leaf.N]; }; live();
@@ -57,6 +58,9 @@ export const CLOSE = {
           if (A.aside) w.ua = Math.max(w.u - PUSH.aside, w.ua - dt * 1.2);
           const off = PUSH.off + (lean ? -0.08 : 0.1 * (1 - step)), [x, z, lx, lz] = ptOf(k, w.ua, off, phi);
           w.a.path = null; w.a.x = x; w.a.z = z; w.fx = lx; w.fz = lz;
+          // ── yadayim3 ── (31.12: their fists went through the bronze) both palms lie open on the leaf's face, a little below the shoulder
+          { const d = Math.hypot(lx - x, lz - z) || 1; w.n3 = [(lx - x) / d, (lz - z) / d]; w.p3 = [lx, lz];
+            if (!w.a.dmutReach) { const q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 } }; w.a.dmutReach = () => { if (A.phase === 'done') return null; const [nx, nz] = w.n3, t = GT.leafT / 2 + 0.1, y = w.a.y + (k === 'N' ? 2.0 : 2.3); for (const [h, m] of [[q.R, -0.36], [q.L, 0.36]]) { h.x = w.p3[0] - nx * t + nz * m; h.z = w.p3[1] - nz * t - nx * m; h.y = y; } return flatPalms(q, { x: 0, y: 1, z: 0 }, { x: nx, y: 0, z: nz }); }; } }
           // (build 128 tuning T7) the stiff north hinge's ten lean lower and strain (a small shudder while their leaf moves); the free
           // south hinge's men stand easier and walk it round
           const mv = clamp(Math.abs(s.w[i]) / 2, 0, 1);

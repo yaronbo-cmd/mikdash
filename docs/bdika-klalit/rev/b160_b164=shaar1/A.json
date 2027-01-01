@@ -1,0 +1,242 @@
+{
+  "row": "b160:b164=shaar1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:82,94,100 (כפתור 'סובבו' בפינה, פס נגר דו־ממדי, כפתורי 'דחפו' בפינות); still:phone/05-play-early.jpg; still:phone/06-hit.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה במשחקון", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (bigBtn r=44, קוטר 88px ומעלה); code:src/game/h160/act-stations4.js:100 (r=46)" },
+        { "test_he": "HUD בלי יעדים קטנים וצפופים", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12, tightOrOverlapping=15 (צוותים חופף 'מסך הבית')" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:58 (הנגר מתמלא לפי Math.abs של התנועה: ימינה או שמאלה, ובכל אצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:52 (בשלב הנגר כל אצבע נתפסת כ'bar', צביטה מזיזה את הנגר); code:src/game/h109/director.js:348 (מגע על .h109-ui לא מגיע לצביטת המצלמה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js (pointerup/pointercancel מוחקים את האצבע; הדחיפה נעצרת)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js (A.left/A.right: 104px מהפינות התחתונות); still:phone/05-play-early.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:74-76 (מפתח רמה 1: 6 מילים; דלתות: 10 מילים; רמה 2: כ-22 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:27-61 (אין קריאה ל-A.hand); still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:76 ('גרירה למעלה = כוח' בלי הדגמה; הכוח מצטבר לפי זמן החזקה, m-shaar.js:47)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg (השער לא בפריים, השורה לא אומרת ללכת); still:phone/06-hit.jpg (בשלב הנגר כן ברור: חצים ⟵ ⟶)" }
+      ]
+    },
+    "9": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:64 (טריקה: מילה ל-1.4 שניות וצליל, בלי סימן בעולם); code:src/game/h160/m-shaar.js:60 (אחריה +20 'good' עם צליל הצלחה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h160/m-shaar.js:47,55 (דלת שנטרקה נשארת בקיר: אין תיקון בתוך המשחקון); דלת שנעצרה קצר: 'דחפו שוב' (act-stations4.js:100) עובר" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-shaar.js:24-64 (אין טיימר; רק תוספות 40/20)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h160/m-shaar.js:29,38-39 (רמות 2-3: סיבוב בעומק 0 עד 0.08 נתקע לתמיד)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js (A.text: g.direction='rtl'); still:phone/06-hit.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.smallFonts=20 (תוויות HUD ב-10.5-11px); code:src/game/h139/act3d.js (תוויות כפתור 13px: 'סובבו', 'דחפו שוב'; השורה מתכווצת עד 11px); code:src/game/h160/act-stations4.js:90 ('אמת השחי' 12px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg; still:phone/07-burst-hit-1.jpg (טקסט בהיר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:46-47,86 (פס, רטט וצליל); :100 (✓ ו'בקיר' לצד שינוי הצבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/h109/director.js:861 (הבזק זהב אחד של 220ms); צריך בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:67 (שורת יריחו בלשון משנה עם ציון מקור, ל-2.6 שניות); :74 ('המפתח הפותח כיוון')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:33-38 (בעולם נבנים רק דלתות וכוהן: אין מפתח, אין נגר, אין יד ואין פין); still:phone/01-open.jpg ('בית המוקד')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:27-103" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:60-77" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מפתח שנתקע לתמיד ברמות 2-3: סיבוב בעומק קטן",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-shaar.js:29 (משחרר רק כש-depth < stuck - 0.08, ו-depth לא יורד מתחת ל-0)" },
+        { "type": "code", "ref": "src/game/h160/m-shaar.js:38-39 (turn חוסם כל עוד stuck אמת)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:51 (נגיעה קלה בחצי השמאלי משנה עומק; כל הקשה על 'סובבו' בזמן תקיעה רק משמיעה thud)" }
+      ],
+      "child_impact_he": "ילד שנגע בטעות בצד שמאל (למשל בכפתור 'יד') ואז הקיש 'סובבו' נתקע. ההודעה אומרת 'משכו מעט אחורה', אבל אי אפשר למשוך עוד אחורה. כל הקשה נותנת חבטה, ואין דרך להמשיך.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לשחרר גם כש-depth מגיע ל-0, או לחשב את השחרור לפי Math.max(0, stuck - FREE).",
+      "retest_he": "ברמה 2: לגרור 10px למטה בשמאל, להקיש 'סובבו', למשוך למעלה עד הסוף ולוודא שהמפתח משתחרר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא נוגעים בשער: הנגר, המפתח והמנעול לא קיימים בעולם, רק כפתורים ופס שטוח",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:33-38 (build: רק שתי קופסאות זהב לדלתות וכוהן)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:94 (הנגר הוא מלבן מעוגל על הקנבס)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:82,100 (כפתורי פינה 'סובבו' ו'דחפו')" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה קיר זהב ענק ולוחץ על כפתורים בצד. הנגר הוא פס חום על המסך, לא בריח על השער. אין מפתח ביד ואין חור מנעול. לא מרגיש שפותחים שער.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22 (bigBtn בפינות, אותו דפוס בכל תחנות גל 4)",
+      "fix_he": "לבנות בעולם נגר, מנעול ומפתח, ולתפוס את האצבע עליהם: גוררים את הנגר עצמו, מסובבים את המפתח בחור, דוחפים את הדלת עצמה.",
+      "retest_he": "בצילום הטלפון רואים נגר ומפתח בתלת־ממד, והנגיעה בהם מזיזה אותם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום וצביטה בתוך המשחקון בטלפון; בשלב הנגר הצביטה מזיזה את הנגר",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:348 (מגע על .h109-ui לא מגיע לצביטה ולמבט)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (begin: קנבס מסך מלא בשם h109-ui h139-act)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:52,58" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[*].before.st.act=null (הצביטה נבדקה רק בהליכה, לא במשחקון)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את השער מרחוק לא מקבל זום. בשלב הנגר שתי האצבעות פשוט פותחות את הנגר בלי כוונה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "להעביר צביטה ומשיכה ביד ימין מהקנבס של המשחקון למצלמה, ולא לתת לשתי אצבעות לתפוס את הנגר.",
+      "retest_he": "במשחקון בטלפון: צביטה פנימה פותחת מבט על, וחזרה לעבודה; צביטה בשלב הנגר לא מזיזה אותו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הנגר מתמלא מכל תנועה לכל כיוון, לא עוקב אחרי האצבע",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:58 (d = Math.abs(dx)/420)" }
+      ],
+      "child_impact_he": "שפשוף קדימה ואחורה פותח את הנגר. הפס לא זז עם האצבע, ולכן אין תחושה של בריח כבד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "רק תנועה לכיוון הפתיחה מזיזה, והנגר עצמו נצמד לאצבע עם מעט איחור של משקל.",
+      "retest_he": "גרירה הפוכה או שפשוף לא מתקדמים; גרירה אחת לכיוון הנכון פותחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; ההוראות ארוכות ומתכווצות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:27-61 (אין A.hand)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:74-76" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (השורה מתכווצת עד 11px כשהיא ארוכה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בשער: 'כל אגודל דוחף דלת: גרירה למעלה = כוח. לא חזק מדי'. ילד בן 9 לא יודע כמה זה 'כוח'. ברמה 2 יש כ-22 מילים בשורה קטנה, וילד לא יקרא אותן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38 (הרמז הוא רק טקסט, בכל תחנות גל 4 ומעלה)",
+      "fix_he": "יד מונפשת שמדגימה כל מחווה (הקשה, גרירה לצד, דחיפה למעלה), ושורה של עד 5 מילים לכל צעד.",
+      "retest_he": "בכל שלב רואים יד שמדגימה ונעלמת אחרי צעד נכון; אף שורה לא עוברת 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דחיפת הדלת: החלקה מהירה כמעט לא מזיזה, והחזקה ארוכה טורקת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-shaar.js:47 (v += s*1.6*dt כל עוד האצבע למטה)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:43 (s = מרחק למעלה/160)" },
+        { "type": "guess", "ref": "החלקה של 0.15 שנייה נותנת מהירות של כ-0.24, והחזקה מלאה של כ-0.7 שנייה עוברת את סף הטריקה 0.95" }
+      ],
+      "child_impact_he": "ילד 'דוחף' בהחלקה קצרה והדלת כמעט לא זזה. כשהוא מחזיק ומושך חזק הדלת נטרקת. הוא לא מבין מה קובע את הכוח.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לתת לדחיפה לפעול לפי מהירות ההחלקה, ולהראות על הדלת עצמה כמה חזק דחפו.",
+      "retest_he": "ילד בלי הסבר פותח דלת בלי טריקה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברגע הכישלון (טריקה) ההודעות סותרות ואין תיקון",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:64 (מילה 'חזק מדי' וצליל crack)" },
+        { "type": "code", "ref": "src/game/h160/m-shaar.js:55,60 (הדלת נשארת בקיר; אחר כך +20 בציון 'good')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (drain: ציון good מפעיל X.hit וצליל הצלחה)" }
+      ],
+      "child_impact_he": "הדלת נטרקה, מופיעה 'חזק מדי' לשנייה, ומיד אחר כך +20 עם צליל הצלחה. הילד לא יודע אם הצליח או נכשל, ואין לו אפשרות לנסות שוב את הדלת.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "טריקה תיראה בעולם (רעד, אבק, הדלת קופצת חזרה חצי דרך), ואפשר יהיה לדחוף אותה שוב. בלי חגיגת good על אותו רגע.",
+      "retest_he": "טורקים דלת: רואים מה קרה, הדלת חוזרת, ודוחפים שוב עד הצלחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: מסך כהה, השער לא בפריים, ולא כתוב ללכת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.state.phase=walk, act=null אחרי 90 שניות" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:28 (שורת ההליכה: 'השער הגדול · עם שני המפתחות מבית המוקד')" }
+      ],
+      "child_impact_he": "הילד רואה כוהן בעיגול על רצפה כהה ושורה על מפתחות. לא כתוב 'לכו אל השער', והשער לא נראה. רק אייקון 🗝 קטן בפינה רומז על הכיוון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:738 (שורת ההליכה היא walkLine של התחנה)",
+      "fix_he": "בפתיחה: מבט קצר על השער, ושורה 'לכו אל השער ←' עם חץ בעולם.",
+      "retest_he": "בצילום הפתיחה רואים את השער או חץ ברור אליו, והשורה אומרת מה לעשות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: פותח כיוון, נגר, אמת השחי, פין, בית המוקד",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:28,74-75,90" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:33-38 (אף אחד מהם לא נבנה בעולם)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 קורא 'המפתח הפותח כיוון' ו'הנגר זז' בלי לראות מפתח או נגר. המילים נשמעות כמו שפה זרה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כל מונח מופיע כחפץ בעולם ברגע שהוא נאמר: מפתח בחור, נגר על השער, יד שיורדת עד בית השחי.",
+      "retest_he": "בכל צילום שבו מופיע מונח רואים את החפץ שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מדי בנייד: HUD ב-10.5px, תוויות חיוניות ב-13px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.smallFonts=20; smallEssentialTexts=12 (צוותים, מלכים, ספר מידות, היום, הפרויקט ב-10.5px)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (A.button label px 13)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:90 ('אמת השחי' 12px)" }
+      ],
+      "child_impact_he": "'סובבו' ו'דחפו שוב' כתובים קטן מתחת לכפתור. על טלפון קטן ילד בקושי קורא אותם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js (A.button); src/game/ui.js (gm-db)",
+      "fix_he": "תוויות פעולה ב-16px, וכל טקסט HUD ב-12px ומעלה.",
+      "retest_he": "מדידת DOM וקנבס ב-800×360: אין טקסט חיוני מתחת ל-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD המלא והשורה 'עד כאן בנוי המשחק' נשארים מעל השער במשחקון",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg (+40 עולה על השורה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "שלוש שורות טקסט וכפתורים בחלק העליון של המסך, מעל ראש השער. ה-+40 מתערבב עם השורה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "להסתיר את שורת 'השלב הבא' ואת לשוניות התפריט בזמן משחקון.",
+      "retest_he": "בצילום משחקון בטלפון רואים רק ציון, רצף ושורת הוראה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שלוש דרכים שונות אומרות לילד שהוא על הפין ברמות 2-3: פס זהב, רטט וצליל (act-stations4.js:46-47,86). ויש 'דחפו שוב' לדלת שנעצרה קצר.",
+    "worst": "ברמות 2-3 המפתח יכול להיתקע לתמיד (m-shaar.js:29). וברמה 1 הילד לא נוגע בשער: לוחץ על כפתור פינה וגורר פס על המסך, ובטריקה מקבל 'חזק מדי' ומיד +20 עם צליל הצלחה.",
+    "prototype": "הנגר הוא פס HUD, אין מפתח ואין מנעול בעולם, השער מלמעלה מצויר כקווים על הקנבס (act-stations4.js:97-99), ואין יד־רמז.",
+    "needs_live": [
+      "האם ילד בן 9 מבין 'גרירה למעלה = כוח' ופותח דלת בלי טריקה",
+      "נוחות שני האגודלים בדלתות וברמה 2 (יד שמאל ויד ימין יחד)",
+      "רמה 3, 'קול אחד': האם אפשר לתזמן את שתי הדלתות בטלפון, ובעכבר אחד במחשב",
+      "האם הרמזים ברמה 2 עובדים כשהטלפון מושתק ובלי רטט",
+      "האם המילה 'מדויק!' נראית בטלפון (בצילומי ההתפרצות בטלפון היא לא נראתה; ייתכן שזה עיתוי של הרובוט)",
+      "הצביטה והמבט ביד ימין בתוך המשחקון במכשיר אמיתי",
+      "רמות 2 ו-3 לא צולמו (meta: skipped row time budget)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שלושת הפינים ו'קול אחד' כשהדלתות נפגשות יחד הם המחשה לפי הקוד עצמו, אבל במסך הם מוצגים בלי סימון 'המחשה'. שורת יריחו מוצגת כאילו היא תוצאה של מפגש הדלתות.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; m-shaar.js:5,12 ('[מח: the source says only \"יורד עד אמת השחי\"]')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ברמה 1 הילד לוחץ על כפתור פינה, גורר פס שטוח ודוחף דלתות בגרירה למעלה. הוא לא נוגע בשער עצמו, אין יד־רמז, והמונחים לא מומחשים. ברמות 2-3 יש מצב תקוע (S0), ובטריקה ההודעות סותרות ואין תיקון. לא מאושר."
+}

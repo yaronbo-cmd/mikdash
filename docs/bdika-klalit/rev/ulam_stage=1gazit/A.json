@@ -1,0 +1,249 @@
+{
+  "row": "ulam:stage=1gazit",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:211-230 (גוררים אבן מהמגש אל הלוח; הכפתור היחיד בצד הוא השהיה)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[u-back]=44x44 (small-target); profiles.phone.hud.tightGaps level buttons gap=7.4; משבצות המגש 160x106 תקינות" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:14,74,115-116 — האבן מרחפת 66px מעל האצבע; בטלפון 360px גובה אבן בגובה משבצת אחת לא מגיעה לשורה התחתונה (האצבע צריכה להיות ב-y>=369)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:212 (אצבע שנייה מתעלמת כשיש גרירה); :21 touch-action:none" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:219,229,236 (pointer capture; שחרור מחוץ ללוח או pointercancel מחזירים למגש)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: המגש בעמודה הימנית (x≈707) והטור השמאלי של הלוח ב-x≈113: גרירה של כ-600px באגודל אחד בטלפון לרוחב; דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הלוח, לוח היעד והמגש בשלוש עמודות נפרדות)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:663 + levels.js goalText — באנר 'לנקות 3 נדבכים' ל-2.2 שניות" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js (אין יד, אין הדגמת גרירה בכל הקובץ); still:phone/05-play-early.jpg (אין רמז על המסך)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/gazit/index.js:101-103 — ציור הכרטיס באולם מראה אבן שנופלת מלמעלה (כמו טטריס), לא גרירה מהמגש" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('נדבכים 0/3' בלי הסבר מה זה נדבך); code:view.js:537-538 (מקרא רגיל/טוב/מושלם לא מוצג בטלפון, כן במחשב: still:pc/08-play-mid.jpg)" },
+        { "test_he": "בזמן גרירה רואים מה יקרה", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:294-340 (צל האבן במקום הנחיתה, ושורה/טור שיושלמו מהבהבים בזהב)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:229,297 — מקום אסור לא מסומן בכלל (אין אדום, אין סיבה); האבן חוזרת למגש עם אותו צליל 'ui' של הרמה: code:src/game/ulam/base.js ALIAS + measure:profiles.phone.eventLog.sounds (pick=ui)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:229 (הנחה שגויה: האבן חוזרת וממשיכים); chain.js:100 (אחרי תקיעה: כפתור 'שוב!')" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js (אין טיימר; הניקוד רק עולה; חריגה מ-13 אבנים רק מכבה את 'טוב/מושלם' :452-453)" },
+        { "test_he": "ברגע הכישלון רואים מה קרה", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:573 — בסוף ('over') האבנים שלא נכנסו חוזרות לאטימות מלאה, כך שלא רואים איזו אבן לא נכנסה; :635 'אין מקום לאבן' ל-2.1 שניות" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:153-156,196 (תקיעה מסיימת את הסיבוב ועוברת למסך הסיכום)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:phone/05-play-early.jpg (עברית מימין לשמאל, מספרי שלבים מסודרים מימין)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'אינסופי' font=10.2, 'עוד 200 לכסף' font=10.2; code:view.js:413 'היעד' 11px" },
+        { "test_he": "טקסט הוראה חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts יעדי השלב ('לנקות 3 נדבכים בתוך 13 אבנים...') font=12" },
+        { "test_he": "אין טקסט חתוך", "result": "fail", "evidence": "still:phone/01-open.jpg + measure:profiles.phone.dom.controls שלבים 29, 30, ∞ off-screen (חתוכים בתחתית)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (לבן/זהב על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:468-469 (רגיל/טוב/מושלם עם מילים, ו'אבד' עם קו חוצה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js:335 (פעימה sin(t/70) ≈ 2.3 הבהובים בשנייה, מתחת ל-3)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/05-play-early.jpg (מראה נקי, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('נדבכים', 'קומבו', 'חצר נקייה' בלי המחשה); code:levels.js goalsOf" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/gazit/view.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "fail", "evidence": "code:src/game/ulam/gazit/view.js:635 'נסו שוב: זה בחינם' ו-chain.js:115 'ניסיון נוסף תמיד בחינם' — מסגור כספי לילד (קל)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון אי אפשר להניח אבן נמוכה בשורה התחתונה",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:14 (LIFT=66)" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:68-74,115-116 (בגובה 360: cs=41, by=16; לשורה 7 עם אבן בגובה 1 האצבע צריכה y>=369)" },
+        { "type": "measure", "ref": "profiles.phone.viewport=800x360" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (הלוח מגיע עד תחתית המסך)" }
+      ],
+      "child_impact_he": "הילד גורר אבן שוכבת לשורה התחתונה, והיא נוחתת שורה אחת מעל או חוזרת. הוא לא מבין למה. אבן בגובה 2 דורשת אצבע ב-11 הפיקסלים האחרונים של המסך, איפה שאנדרואיד תופס את מחוות המערכת. שלבים 26–30 עם קורה בשורה 7 נעשים כמעט בלתי אפשריים.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "להקטין את ההרמה כשהאצבע קרובה לתחתית (למשל min(LIFT, H - y - 8)), או להצמיד את הלוח למעלה ולהשאיר מתחתיו רצועה של כגובה ההרמה.",
+      "retest_he": "800x360 ו-640x360 במגע: להניח D1 ו-I4 שוכב בשורה 7 בכל הטורים; לנקות שורה 7.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה של הגרירה: אין יד־רמז, רק באנר של 2 שניות",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:663 (הבאנר היחיד, 2.2 שניות)" },
+        { "type": "code", "ref": "src/game/ulam/gazit/index.js:101-103 (כרטיס האולם מראה אבן שנופלת מלמעלה, לא גרירה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 שלא שיחק Block Blast רואה לוח ריק ושלוש אבנים קטנות, ואין שום דבר שאומר לו לגרור. אם הוא מקיש על אבן, היא רק קופצת חזרה. הכרטיס באולם אפילו מלמד מכניקה אחרת (נפילה).",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/* (משחקי האולם מצוירים בקנבס, בלי יד הרמז של director.js:574)",
+      "fix_he": "יד מונפשת שגוררת אבן מהמגש ללוח בפעם הראשונה, ונעלמת אחרי ההנחה הראשונה. כרטיס האולם יראה גרירה מהמגש.",
+      "retest_he": "שמירה חדשה, טלפון: הכניסה הראשונה מציגה יד; אחרי הנחה אחת היא לא חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המונחים נדבך, קומבו וחצר נקייה בלי המחשה",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('נדבכים 0/3')" },
+        { "type": "code", "ref": "src/game/ulam/gazit/levels.js goalsOf" }
+      ],
+      "child_impact_he": "היעד הוא 'לנקות 3 נדבכים', אבל ילד לא יודע שנדבך הוא שורה או טור מלאים. מושלם דורש 'קומבו' או 'חצר נקייה', והם לא מוסברים.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/ulam/hall.js:350 (פאנל היעדים של כל משחקי האולם)",
+      "fix_he": "סמל קטן של שורה מלאה שמבהיקה ליד המילה 'נדבך'; ב'קומבו' ציור של שתי שורות יחד.",
+      "retest_he": "צילום מסך השלב ומסך המשחק: כל מונח עם ציור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחה אסורה לא מסבירה מה קרה",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:229 (חוזרת למגש עם 'gazit-back')" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:296-297 (מקום אסור לא מציג כלום)" },
+        { "type": "code", "ref": "src/game/ulam/base.js ALIAS (back → ui, כמו pick)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.sounds (ui בהרמה)" }
+      ],
+      "child_impact_he": "האבן פשוט חוזרת למגש עם אותו צליל של הרמה. הילד לא יודע אם היה תפוס, אם יצא מהלוח או אם פספס.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בזמן גרירה מעל מקום תפוס: מסגרת אדומה־חומה על המשבצות שמתנגשות; צליל 'לא' קצר שונה מהרמה.",
+      "retest_he": "גרירה למקום תפוס ולמחוץ ללוח: רואים ושומעים הבדל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברגע התקיעה לא רואים איזו אבן לא נכנסה",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:573 (ok || over → אטימות מלאה בסוף)" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:635 ('אין מקום לאבן', 2.1 שניות)" }
+      ],
+      "child_impact_he": "במהלך המשחק אבן שלא נכנסת מוחלשת, אבל בדיוק כשהמשחק נגמר היא חוזרת להיראות רגילה. הילד לא לומד למה נתקע.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בסוף: להשאיר את האבנים שלא נכנסות מוחלשות ולהניע אותן; לסמן על הלוח את החורים הקטנים מדי.",
+      "retest_he": "שלב שנתקע: צילום הסיום מראה איזו אבן לא נכנסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון חסר המקרא של רגיל/טוב/מושלם שקיים במחשב",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (מקרא בתחתית)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (בלי מקרא)" },
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:537-538 (מוצג רק כשיש מקום)" }
+      ],
+      "child_impact_he": "בטלפון הילד רואה 'אבנים 1/13' ושלוש מדרגות, אבל לא כתוב שטוב = עד 13 אבנים ומושלם = גם קומבו.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לקצר את הפאנל בטלפון ולהציג שורה אחת: 'טוב: עד 13 · מושלם: + קומבו'.",
+      "retest_he": "800x360: המקרא נראה במסך המשחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסטים קטנים וחתוכים במסך בחירת השלב בטלפון",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts: יעדי השלב font=12, 'אינסופי' font=10.2, 'עוד 200 לכסף' font=10.2" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls: 29, 30, ∞ off-screen" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "היעדים, שהם ההוראה היחידה, בגופן 12. 'אינסופי' בגופן 10. השורה האחרונה של השלבים חתוכה ולא ברור שאפשר לגלול.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:523-534 (u-levels, u-lv small 11px*k, u-side)",
+      "fix_he": "יעדים ב-16px לפחות בטלפון; 'אינסופי' ב-12 לפחות; רשת שלבים שנכנסת או חץ גלילה ברור.",
+      "retest_he": "800x360 ו-640x360: אין טקסט מתחת ל-12, יעדים 16 ומעלה, אין כפתור חתוך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור החזרה קטן ומרווחים צפופים בין כפתורי השלבים",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls u-back box=44x44 small-target" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps level buttons gap=7.4" }
+      ],
+      "child_impact_he": "יציאה מהמסך דורשת הקשה מדויקת; בין שלבים קל ללחוץ על השכן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:453 (u-back 48px*k) ו-:523 (gap 8px*k)",
+      "fix_he": "גודל מינימלי 48px ומרווח 8px בלי תלות ב-k.",
+      "retest_he": "מדידת DOM בטלפון: אין small-target ואין tight-gap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המגש רחוק מהלוח: גרירה ארוכה באגודל אחד",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "guess", "ref": "המגש ב-x≈627-787 והלוח ב-x≈93-421 (view.js:69-78); גרירה של עד כ-600px בטלפון לרוחב" }
+      ],
+      "child_impact_he": "ייתכן שאגודל ימין לא מגיע לטורים השמאליים של הלוח, והילד צריך להחליף יד.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם קשה, לקרב את המגש ללוח (הפאנל משמאל ללוח או מעל המגש).",
+      "retest_he": "ילד בן 9 בטלפון: הנחה בטור השמאלי בלי להחליף יד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'נסו שוב: זה בחינם' — מסגור של כסף לילד",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/gazit/view.js:635" },
+        { "type": "code", "ref": "src/game/ulam/chain.js:115" }
+      ],
+      "child_impact_he": "המילה 'בחינם' רומזת שבמקום אחר משלמים. מיותר במשחק לילדים.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/ulam/chain.js:115",
+      "fix_he": "'עוד ניסיון!' או 'נסו שוב'.",
+      "retest_he": "חיפוש 'בחינם' במחרוזות של האולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בזמן גרירה רואים בדיוק איפה האבן תנחת, והשורות שיושלמו מהבהבות בזהב מראש (view.js:294-340). זה מלמד תוך כדי משחק.",
+    "worst": "בטלפון האבן מרחפת 66px מעל האצבע ולכן אי אפשר להניח אבן נמוכה בשורה התחתונה. ואין שום הדגמה של הגרירה.",
+    "prototype": "הדרכה של באנר אחד ל-2 שניות; כישלון בלי הסבר (אין סימון אדום, אותו צליל של הרמה); בטלפון חסר המקרא שיש במחשב.",
+    "needs_live": [
+      "האם ילד בן 9 שלא מכיר את Block Blast מבין לגרור בלי עזרה",
+      "גרירה ליד תחתית המסך מול מחוות המערכת של אנדרואיד",
+      "טווח האגודל מהמגש הימני לטורים השמאליים בטלפון לרוחב",
+      "תחושת הרטט והחבטה בהנחה",
+      "האם ילד ירצה שלב נוסף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק אולם דו־ממדי שהמכניקה שלו ברורה למי שמכיר Block Blast, עם תצוגת נחיתה טובה בזמן גרירה. בטלפון השורה התחתונה לא נגישה לאבנים נמוכות (S1), ואין הדגמה של הגרירה (S1). טעויות ותקיעה לא מוסברות, והטקסטים במסך השלבים קטנים מדי. לא מאושר."
+}

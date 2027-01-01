@@ -1,0 +1,196 @@
+{
+  "row": "c:stage=6w156-opennorest155lime156",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר צפויה (כפתורי החלון מגיבים לקליק)", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..1] (צליל creak/tap תוך 9ms/1ms בזמן קיר)"},
+        {"test_he": "גלגלת מזיזה זום (בעולם שמאחורי החלון)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; still:pc/03-wheel-out.jpg"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true; still:pc/04-right-drag.jpg"},
+        {"test_he": "מקלדת לפעולות בסיס (Esc סוגר את החלון)", "result": "fail", "evidence": "code:src/game/nihul155/index.js (אין keydown/Escape בקובץ, גם לא ב-nihul156/index.js)"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-miss.jpg (מגירת צד של 440px עם טפסים וכפתורים, בלי כבשן בעולם)"},
+        {"test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors 'phone640 skipped'; רק 1600x900 ו-800x360 צולמו"}
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM בלי מצלמה משלו (shared.md §2: ל-nihulC אין מצלמה). המבחנים נבדקו רק על מצב ההליכה שמאחורי החלון, ונרשמו כממצא מערכת.",
+      "tests": [
+        {"test_he": "זום החוצה בגלגלת (מצב הליכה מאחורי החלון)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false"},
+        {"test_he": "חזרה לעמדה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.cameraReturned=true, stateLost=false"},
+        {"test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "guess: אין יחידת עבודה במסך הזה"}
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אי אפשר לקבל סיד בלי לבצע את הפעולה (שריפת אבן או ביקור במחצבה)", "result": "pass", "evidence": "code:src/game/nihul156/model.js:198-210 (k<1 נדחה, אבנים נצרכות מהמחסן)"},
+        {"test_he": "אין שריפה כפולה בהקשות חוזרות", "result": "pass", "evidence": "code:src/game/nihul156/model.js:203 (n.kiln busy) + :201 (op חד־פעמי)"},
+        {"test_he": "המרת אבן לסיד במסלול המחצבה עקבית (אבן נצרכת = סיד שנוסף)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:341-342 (reserve ו-consume עם שני Date.now() שונים, ו-Math.min(k, free) בעוד שהסיד ניתן תמיד k*2)"},
+        {"test_he": "התנגשויות, ריחוף, משקל", "result": "na", "evidence": "guess: אין עצמים פיזיים במסך"}
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:docs/specs/nihul-gal-4-he.md:42 (הכבשן מחוץ להר במכוון; נפתח מכפתור 🏛 מחסן בעולם) ; still:pc/09-miss.jpg"},
+        {"test_he": "מה שנעשה נשמר (כבשן בוער נשמר ונוחת אחרי עבודה)", "result": "pass", "evidence": "code:src/game/nihul156/index.js:139 (persist אחרי burn) ; code:src/game/nihul156/model.js:294"},
+        {"test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=false (80→0), progressKept=true ; code:src/game/nihul156/index.js:261 (kilnNext לא נשמר)"},
+        {"test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "guess: לא נבנה דבר במסך הזה ואין כלים בעולם; stills pc/11-end.jpg, pc/12-after-end.jpg מראים מצב הליכה רגיל"},
+        {"test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul156/model.js:201,203"},
+        {"test_he": "אין הבהוב/מסך ריק במעבר; הקישור פותח את המסך", "result": "fail", "evidence": "measure:profiles.pc.play.linkClosed='the link opened nothing that stayed' ; code:src/game/nihul156/index.js:423-429"}
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; profiles.pc.consoleErrors=[] pageErrors=[]"},
+        {"test_he": "הקשות מהירות לא שוברות ולא מכפילות", "result": "pass", "evidence": "code:src/game/nihul156/model.js:203 ; measure:edge.cases[rapid-taps].stuck.pointersStillDown=0 (נבדק בעולם, לא על החלון)"},
+        {"test_he": "רענון לא שובר מצב", "result": "fail", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=false"},
+        {"test_he": "כניסה חוזרת דרך הקישור", "result": "fail", "evidence": "measure:profiles.pc.play.opener='internal: window.__N155.side(store)'"},
+        {"test_he": "ניסיון ניצול נבדק", "result": "unknown", "evidence": "measure:exploit.attempts=[] skipped 'row time budget'"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור #lime156 לא פותח את המסך: הטיימר של 3.6 שניות נורה בזמן סרט הפתיחה והחלון נסגר מיד",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.play.linkClosed / profiles.phone.play.linkClosed"},
+        {"type": "code", "ref": "src/game/nihul156/index.js:423-429"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:429 (סוגר חלון כשלא במצב הליכה)"}
+      ],
+      "child_impact_he": "מי שנכנס מהקישור רואה סרט ואז עולם בלי החלון. ילד לא נפגע ישירות, אבל כל בדיקה והדגמה של המסך נכשלת.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/nihul155/index.js:429",
+      "fix_he": "לפתוח את המסך מהקישור רק כשמצב ההליכה מתחיל (המתנה ל-phase()==='walk' כמו ב-sheet()), לא בטיימר קבוע.",
+      "retest_he": "לטעון #stage=6#w156-open#norest155#lime156 ולוודא שהמחסן פתוח 5 שניות אחרי סוף הסרט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הגלגלת לא עושה כלום בעולם שמאחורי החלון (אין זום החוצה במצב הליכה)",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (dist 30→30)"},
+        {"type": "still", "ref": "pc/03-wheel-out.jpg"}
+      ],
+      "child_impact_he": "ילד בן 12 מגלגל כדי לראות את ההר ולא קורה כלום. בטלפון הצביטה כן עובדת.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js בלי wheel; main.js:509)",
+      "fix_he": "להוסיף לגלגלת במצב הליכה את אותו זום של הצביטה ב-twin.js.",
+      "retest_he": "גלגלת 3 נקישות במצב הליכה: dist גדל, וגלגול חזרה מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מאפס את הניקוד (80 ל-0)",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "edge.cases[reload-mid-play].scoreKept=false, before.score=80, after.score=0"}
+      ],
+      "child_impact_he": "ילד שרענן את הדף רואה שהכוכבים שצבר נעלמו. ההתקדמות בעבודות נשמרה.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/score.js:32",
+      "fix_he": "לשמור את הניקוד בשמירה ולטעון אותו מחדש.",
+      "retest_he": "לצבור ניקוד, לרענן, לוודא שהמונה זהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסלול 'לחצוב אבן לכבשן': נותן סיד גם כשלא נצרכה אבן, ועלול לנעול אבן לתמיד",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul156/index.js:341 (reserve('kq156:'+Date.now()) ואז consume('kq156:'+Date.now()) — שני ערכים שעלולים להיות שונים; reserve נכשל כש-free=0 אבל הסיד k*2 ניתן בשורה 342)"},
+        {"type": "code", "ref": "src/game/nihul150/model.js:123-129 (consume בלי אותו op מחזיר none והשמירה held נשארת)"}
+      ],
+      "child_impact_he": "לרוב לא מורגש. במקרה נדיר אבן 'תקועה' במחסן ולא זמינה, או סיד נוסף בלי שאבן ירדה.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "לחשב op אחד פעם אחת, לבדוק r.ok לפני מתן הסיד, ולתת סיד רק לפי האבנים שנצרכו בפועל.",
+      "retest_he": "בדיקת יחידה: free=0 ו-quarried+2 → אין סיד; free≥k → בדיוק k אבנים יורדות ו-2k סיד עולה, held ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "kilnNext לא נשמר ונמחק רק בסוף משחקון המחצבה: יציאה מהמחצבה בדרך אחרת משאירה את 'החזרה לעבודה' כבויה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul156/index.js:261-268, 339"},
+        {"type": "guess", "ref": "לא נבדק אם h109end נורה כשעוזבים את המחצבה מהתפריט"}
+      ],
+      "child_impact_he": "אם ילד עוזב את המחצבה באמצע, ייתכן שהמשחק לא יחזיר אותו לעבודה שחיכתה לסיד.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "לאפס kilnNext גם ב-h109act של חבילה אחרת וגם בטעינה.",
+      "retest_he": "ללחוץ על הצ'יפ 'לחצוב אבן לכבשן', לצאת מהמחצבה בלי לסיים, לוודא שהחזרה לעבודה עדיין פועלת בפעם הבאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת לחלון: Esc לא סוגר את מחסן ההר",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul155/index.js (אין keydown/Escape), src/game/nihul156/index.js"}
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc ולא קורה כלום; צריך לכוון לכפתור ✕ קטן בפינה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/nihul155/index.js:152 closeSide",
+      "fix_he": "Esc סוגר כל חלון צד של nihul.",
+      "retest_he": "לפתוח מחסן ולהקיש Esc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור כבוי 'למכור אבן אחת' משמיע חריקה בלי שום הסבר",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.play.screen.disabled.change='no visible text change'"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:263 (n<1 → creak בלבד)"}
+      ],
+      "child_impact_he": "ילד לוחץ, שומע צליל שגיאה ולא יודע למה. כפתור הכבשן הכבוי דווקא מסביר (model.js:205).",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להוסיף toast עם הסיבה, כמו בכפתור השריפה.",
+      "retest_he": "קליק על כפתור כבוי: מופיעה שורה שמסבירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב כפתור 'צוותים' בסרגל העליון חופף ל'מסך הבית'",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.hud.tightGaps[צוותים/מסך הבית].overlap=true"}
+      ],
+      "child_impact_he": "קליק בקצה עלול לפתוח את מסך הבית במקום הצוותים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "רווח 8px בין כפתורי הסרגל.",
+      "retest_he": "מדידת HUD: אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 1.26 מיליון משולשים ו-181 קריאות ציור בטלפון (מעל תקציב 500 אלף, בתוך פי 2 מהחציון)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.load[0].triangles=1258720, calls=181; pc: 2532566 / 338"},
+        {"type": "measure", "ref": "חציון טלפון בכל הצילומים: 1014462 משולשים, 146 קריאות"}
+      ],
+      "child_impact_he": "לא ידוע בלי מכשיר. העומס הוא של העולם שמאחורי החלון, לא של המסך.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אנדרואיד אמיתי; לשקול להוריד איכות כשחלון ניהול פתוח.",
+      "retest_he": "FPS במכשיר אמיתי עם המחסן פתוח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הלוגיקה של הכבשן מוגנת היטב: אין שריפה כפולה, אבנים דרושות לא נשרפות, והסיד מגיע אחרי כל עבודה כך שאין מבוי סתום (model.js:198-210, 290-294).",
+    "worst": "הכבשן הוא רק שורת טקסט וכפתור במגירת צד: אין שום דבר לשחק או לראות, והקישור שלו לא פותח אותו בכלל.",
+    "prototype": "מגירת DOM עם שני כפתורים ('לשרוף 0 אבנים' כבוי בתחילת הדרך) בלי כבשן, אש או אבן בעולם; עם 4 אבנים במחסן הילד רואה 0 עודפות ולא מבין למה.",
+    "needs_live": ["FPS בטלפון עם 1.26 מיליון משולשים", "האם ילד מבין את ההבדל בין 'אבנים במחסן' ל'אבנים עודפות'", "עוצמת הצלילים creak/coin", "הזרימה המלאה: צ'יפ → מחצבה → סיד → חזרה לעבודה"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול קטן בתוך מחסן ההר: הלוגיקה של הכבשן תקינה ומוגנת מכפילות, אבל הקישור שלו לא פותח את המסך, אין מקלדת, ובמסלול המחצבה יש באג קטן בהמרת אבן לסיד. במחשב הגלגלת לא עושה כלום בעולם, ורענון מאפס את הניקוד. לא מאושר."
+}

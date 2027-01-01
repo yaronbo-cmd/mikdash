@@ -1,0 +1,248 @@
+{
+  "row": "b161:b164=tzeruf1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:163-185 (אין build: אין שום חפץ תלת־ממדי; הכול עיגולים ומלבנים מצוירים על קנבס שטוח) | still:phone/05-play-early.jpg"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:17,173 (מדף 150×70, עיגול פריט ברדיוס 34 ותפיסה ברדיוס 40)"},
+        {"test_he": "מרווח 8px ובלי חפיפה בין יעדים", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:17,19 (פריטים ב-y=150 ועד 184, מדפים מ-H-190=170 בטלפון: חפיפה של 14px) | still:phone/05-play-early.jpg"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:182 (הפריט נצייר במקום האצבע בזמן גרירה)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h109/director.js:348,416 (מגע על קנבס h109-ui לא נספר לצביטה); הרובוט לא בדק צביטה בתוך המשחקון (measure:profiles.phone.controls.probes[0].before.st.act=null)"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:154 (pointercancel → up; פריט שלא נפל על מדף חוזר למגש)"},
+        {"test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (המגש והמדפים במרכז, בגובה נוח)"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (באנר החוק, שורת הרמז, שורת המקור ופס 'עד כאן בנוי המשחק' נערמים זה על זה מעל המגש; הפריטים מכסים את שמות המדפים)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg (ארבע שורות טקסט בבת אחת: 'חטאת קודמת לעולה', 'מצורע עני: כל דבר למדף שלו', 'מצורע עני · ויקרא יד, כא–כב', 'עד כאן בנוי המשחק / השלב הבא...')"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:163-185 (אין קריאה ל-A.hand) | map.json notes: 'no 👆 hand from wave 4 on'"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:178 (הרמז 'כל דבר למדף שלו' לא אומר לגרור; אין הדגמה. הקשה על פריט לא עושה כלום)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:178 (שלב הסדר: 'הקישו על המדפים לפי הסדר שבמקור' — הסדר לא מוצג בשום מקום; הבאנר 'חטאת קודמת לעולה' סותר את הצעד הראשון במצורע עני, שבו האשם ראשון, m-cards5.js:131)"},
+        {"test_he": "אין רמז שחוזר אחרי שהילד יודע", "result": "pass", "evidence": "code:src/game/h160/kit160.js:38 (הרמז משתנה לפי שלב ונעלם בסוף)"}
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:15,176 (טעות = מילים 'לא המדף הזה' באמצע המסך ל-1.4 שניות, הפריט קופץ חזרה למגש; אין שום שינוי בעולם)"},
+        {"test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:176 ('לא המדף הזה' בלי לומר איזה כן); m-cards5.js:146 (שתי תורים זהות לגמרי, ורק אחת מהן 'נכונה' לחטאת)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:143-146 (הפריט נשאר במגש ואפשר לגרור שוב)"},
+        {"test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:135-169 (אין טיימר)"},
+        {"test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (40/20/10, אין הפחתה)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:147,156 (המיון עובר לסדר, הסדר מסיים; שלב 'act' לא מושג ולכן לא תוקע)"},
+        {"test_he": "הכישלון הוגן (תלוי במיומנות ולא במזל)", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js:131-132,146 (התור האמצעית חייבת לחטאת והימנית לעולה; טעות בניחוש מורידה את ה'מושלם')"}
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:164 (g.direction='rtl') | still:phone/05-play-early.jpg"},
+        {"test_he": "גופן 12px ומעלה; מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:20 (שמות המדפים — המידע החיוני — ב-14px); :181 (שורת המקור 15px)"},
+        {"test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת 'מצורע עני · ויקרא יד' מצוירת ב-y=104 מתחת לפס הרמז ב-y=96 ונקראת כרפאים; 'עד כאן בנוי המשחק' נראה דרך באנר החוק; התורים מכסות את המילים 'חטאת' ו'עולה')"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אימוג'י התור 🕊 לבן על עיגול שמנת, כמעט לא נראה); still:pc/08-play-mid.jpg (הכבש הקטן במדף האשם בקושי נראה)"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/05-play-early.jpg (המדפים מזוהים במילים)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:163-185 (אין הבהוב)"}
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg (טון מכבד, אבל 'מצורע עני', 'ויקרא יד, כא–כב', 'שני קרבנות לאיש אחד', 'נזיר שנטמא' לא מובנים לבן 8)"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:162 (אשם, חטאת, עולה הם מילים על מדף בלבד; אין תמונה או הסבר מה ההבדל); m-cards5.js:133 (שעירה לחטאת וכבש לעולה — אין רמז חזותי)"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:163-185"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/05-play-early.jpg"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שתי תורים זהות, ורק אחת 'נכונה' לחטאת: טעות במזל",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/m-cards5.js:131-132 (items tor,tor → as chatat,olah)"},
+        {"type": "code", "ref": "src/game/h161/m-cards5.js:146 (x.as !== shelf → 'shelf' wrong לפי מספר הפריט ולא לפי סוגו)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg (שתי התורים נראות זהות)"}
+      ],
+      "child_impact_he": "הילד גורר תור אל 'חטאת' ושומע 'לא המדף הזה', ואז גורר תור זהה לגמרי ומצליח. הוא לא מבין מה עשה לא נכון, ומאבד את ה'מושלם' במזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "כל תור מתאימה לכל אחד משני המדפים; הראשונה שמונחת קובעת. או לסמן את התורים בבירור (תווית על התור) כבר במגש.",
+      "retest_he": "במצורע עני ובנזיר שנטמא: לגרור קודם את התור הימנית לחטאת. אין 'לא המדף הזה' והניקוד 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הפריטים יושבים על המדפים ומכסים את שמם; הקשה על חצי הפריט התחתון ממיינת אותו",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:17 (מדפים ב-y=H-190, כלומר 170 בגובה 360)"},
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:19 (מגש ב-y=150, רדיוס 34 → עד 184)"},
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:175 (בשחרור, נקודת האצבע בתוך מדף = מיון, גם בלי גרירה)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "הילד לא רואה על איזה מדף כתוב 'חטאת' ועל איזה 'עולה', כי התורים מכסות את המילים. הקשה סתמית על הכבש (שיושב מעל 'חטאת') נספרת כמיון שגוי ומבהילה 'לא המדף הזה'. במחשב המרחק גדול (מגש למעלה, מדפים למטה): חוסר עקביות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h161/act-cards5.js:17-19 (משותף לנזיר ולצירופים)",
+      "fix_he": "פריסה לפי גובה המסך: מגש ומדפים עם מרווח קבוע, ושם המדף מעל המדף ולא בתוכו. מיון רק אחרי גרירה של יותר מ-20px.",
+      "retest_he": "ב-800×360 וב-640×360: אין חפיפה בין עיגולי המגש למדפים; הקשה על פריט לא ממיינת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ארבע שכבות טקסט נערמות בראש המסך וחלקן קוראות זו על זו",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:181 (שורת המקור ב-y=104)"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:178 (פס הרמז ב-y=96 עד 134 מעליה)"},
+        {"type": "code", "ref": "src/game/h160/kit160.js:20 (באנר החוק ב-y=46 שקוף למחצה, מעל פס 'עד כאן בנוי המשחק')"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"}
+      ],
+      "child_impact_he": "ילד בן 9 רואה כותרת זהב, מתחתיה שורה כהה, ומתחתיה טקסט רפאים חצי מוסתר, ועוד פס 'השלב הבא: חנוכת הבית' שמבצבץ. הוא לא יודע מה לקרוא ומדלג על הכול.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:20; src/game/h139/act3d.js:178",
+      "fix_he": "בתוך משחקון: להסתיר את פס 'עד כאן בנוי המשחק'; לאחד את החוק ואת הרמז לשורה אחת; להוריד את הפניית המקור מהמשחק (או לשים אותה בסוף).",
+      "retest_he": "צילום טלפון בתחילת המשחקון: שורת טקסט אחת קריאה, בלי טקסט מתחתיה ובלי פס מבצבץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; הרמז לא אומר 'גררו'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:178 (hint: 'מצורע עני: כל דבר למדף שלו')"},
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:163-185 (אין A.hand)"},
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:175 (הקשה בלי גרירה לא עושה כלום ולא מגיבה)"}
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד מקיש על הכבש וכלום לא קורה, בלי צליל ובלי תזוזה. בנזיר באותו קובץ כתוב 'גררו', כאן לא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:27 (שלד stationAct בלי יד־רמז לגלים 4–8)",
+      "fix_he": "יד שגוררת את הפריט הראשון למדף שלו עד הגרירה הראשונה; הרמז 'גררו כל אחד למדף שלו'; הקשה על פריט מקפיצה אותו קלות.",
+      "retest_he": "פתיחה ראשונה בטלפון: רואים יד זזה מהמגש למדף; אחרי גרירה נכונה היא נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הסדר: 'לפי הסדר שבמקור' בלי להראות את הסדר, והבאנר מוביל לטעות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:178 (order: 'הקישו על המדפים לפי הסדר שבמקור')"},
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:166 (law קבוע 'חטאת קודמת לעולה')"},
+        {"type": "code", "ref": "src/game/h161/m-cards5.js:131 (מצורע עני: אשם ראשון)"}
+      ],
+      "child_impact_he": "הילד קורא 'חטאת קודמת לעולה', מקיש על חטאת, ומקבל 'קודם: אשם'. הוא מרגיש שהמשחק רימה אותו. הסדר נלמד רק מניסוי וטעייה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "החוק בבאנר לפי המקרה (במצורע עני: 'אשם, חטאת, עולה'), או ברמה 1 מספרים קטנים על המדפים שנעלמים ברמה 2.",
+      "retest_he": "במצורע עני ברמה 1: ילד שקורא רק את הבאנר מקיש נכון בפעם הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות לא נראית בעולם ולא אומרת לאן לתקן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:15,176 (פופ במרכז המסך y=164, 1.4 שניות, 'לא המדף הזה')"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:198 (popsDraw: נעלם תוך 1.4 שניות)"}
+      ],
+      "child_impact_he": "הפריט קופץ בחזרה למגש, ומילים קטנות עולות ונעלמות מעל אותו מגש. הילד לא יודע אם טעה במדף, בפריט או בגרירה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "המדף השגוי רועד באדום רך והפריט חוזר בתנועה; אחרי טעות שנייה המדף הנכון זוהר. ההודעה ליד המדף, לא באמצע.",
+      "retest_he": "גרירה למדף שגוי: רואים איזה מדף נדחה, ובטעות השנייה רואים את המדף הנכון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה: אשם, חטאת, עולה, מצורע עני, נזיר שנטמא, הפניה לפסוק",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:162,181"},
+        {"type": "code", "ref": "src/game/h161/m-cards5.js:131-133"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "ילד בן 9–10 לא יודע מה ההבדל בין אשם לעולה ולמה השעירה לחטאת. בלי תמונה או משפט קצר הוא מנחש, וזה לא 'הארד פאן' אלא זיכרון של מילים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ברמה 1: כרטיס קטן לכל מדף עם ציור (חטאת: דם על הקרנות למעלה; עולה: כולה על המזבח) ורמז 'שעירה → חטאת'. הפניית המקור רק בסיכום.",
+      "retest_he": "ילד שלא למד את הנושא מצליח במיון ברמה 1 עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון כולו כרטיס שטוח על רקע קיר מטושטש: לא נוגעים בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:163-185 (אין build, אין דמות ואין חפץ תלת־ממדי)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"}
+      ],
+      "child_impact_he": "'שולחן הסדר' לא נראה; אין האיש שהביא את הקרבנות ואין בעלי חיים בעולם. הילד ממיין אימוג'ים בתוך טופס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:27 (כרטיסי stationAct רבים מציירים על הקנבס בלבד)",
+      "fix_he": "שולחן אמיתי בעולם עם מדפים ובעלי החיים כדמויות; הגרירה על החפצים עצמם, והבעלים עומד בצד ומקבל את מה שחוזר.",
+      "retest_he": "צילום טלפון: רואים שולחן, בעלי חיים ואת הבעלים; הגרירה על החפצים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה ומבט באגודל ימין לא עובדים בתוך המשחקון (חוק 53, 66)",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h109/director.js:348 (hudEl כולל .h109-ui)"},
+        {"type": "code", "ref": "src/game/h109/director.js:416 (צביטה נספרת רק אם !hudEl(e.target))"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:153 (קנבס המשחקון במסך מלא עם המחלקה h109-ui)"},
+        {"type": "measure", "ref": "profiles.phone.controls.probes[*].before.st.act=null (הבדיקה נעשתה בהליכה, לא בתוך המשחקון)"}
+      ],
+      "child_impact_he": "ילד שרוצה לראות איפה הוא בעולם צובט ולא קורה כלום; אין לו דרך לצאת למבט על מתוך המשחקון בטלפון.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348,416; src/game/h139/act3d.js:153",
+      "fix_he": "לספור לצביטה גם מגע על קנבס המשחקון כשהאצבע לא נתפסה על ידי claim.",
+      "retest_he": "בתוך המשחקון בטלפון: צביטה פנימה מעלה למבט על, ו'חזרה לעבודה' מחזירה בלי לאבד מיון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אימוג'י התור לבן על עיגול שמנת כמעט לא נראה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/05-play-early.jpg"},
+        {"type": "code", "ref": "src/game/h161/act-cards5.js:182 (רקע rgba(250,245,235), טקסט בלי קו מתאר)"}
+      ],
+      "child_impact_he": "הילד לא בטוח מה מצויר בשני העיגולים הימניים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "רקע כהה יותר לעיגול או קו מתאר לאימוג'י; עדיף ציור של תור.",
+      "retest_he": "צילום טלפון: התור מזוהה בבירור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמות המדפים ב-14px",
+      "dim": 13, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h161/act-cards5.js:20 (px:14)"}],
+      "child_impact_he": "המילה שקובעת לאן לגרור קטנה מדי בטלפון, ומוסתרת חלקית.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h161/act-cards5.js:20 (drawShelves משותף לנזיר)",
+      "fix_he": "18px לפחות, מעל המדף.",
+      "retest_he": "מדידת הגופן בצילום טלפון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין טיימר ואין ניקוד שלילי; טעות מחזירה את הפריט למגש ואפשר לנסות מיד, והמדפים גדולים ונוחים לאגודל.",
+    "worst": "שתי תורים זהות שרק אחת מהן 'נכונה' לחטאת: הילד נענש על ניחוש ולא מבין למה. ובטלפון הפריטים מכסים את שמות המדפים.",
+    "prototype": "כל המשחקון הוא טופס דו־ממדי של אימוג'ים ומדפים על רקע קיר מטושטש, עם טקסטים שנערמים זה על זה בראש המסך.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר שצריך לגרור",
+      "רגע הכישלון: האם 'לא המדף הזה' נקלט לפני שהוא נעלם",
+      "האם ילד מבין את שלב הסדר בלי לנחש",
+      "צביטה בתוך המשחקון במכשיר אמיתי",
+      "רמות 2 ו-3 לא צולמו (מגבלת זמן של הרובוט)",
+      "נוחות הגרירה הקצרה מעל המדפים בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "במקור שתי התורים שוות ונקבעות בקריאת שם; המשחק קובע מראש שתור מסוימת היא החטאת ופוסל את האחרת.",
+      "rule_or_source": "ויקרא יד, כב: 'והיה אחד חטאת והאחד עולה'",
+      "verified": false
+    },
+    {
+      "claim_he": "הבאנר 'חטאת קודמת לעולה' מוצג גם במקרה מצורע עני, שבו האשם קודם לשניהם; ייתכן שילד יבין שהחטאת ראשונה.",
+      "rule_or_source": "זבחים י, ב (כפי שמצוטט בקוד m-cards5.js:22)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת מיון ודירוג שעובדת בלי טיימר ובלי עונש, אבל בטלפון הפריטים יושבים על המדפים, ארבע שורות טקסט נערמות בראש המסך, ואין יד־רמז או הדגמה. הכשל הקשה: שתי תורים זהות שרק אחת מהן 'נכונה', כך שהילד נכשל במזל ולא מבין למה. לא מאושר."
+}

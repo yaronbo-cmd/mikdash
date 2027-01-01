@@ -39,7 +39,8 @@ test('hakzaa: the bot planes every level flat within its passes; deep and fast t
 });
 test('zahav: every level gilded by the bot; off the slot = a hole; pulled back = a tear; no mask = gold behind the doors', () => {
   for (const lv of [1, 2, 3]) { const S = Z.fresh(lv); run(Z, S, {}); assert.ok(S.done); assert.equal(Z.result(S).stars, 3, `lv ${lv}`); }
-  for (const o of [{ err: 20 }, { pull: true }]) { const S = Z.fresh(1); run(Z, S, o); assert.ok(S.flaws.length > 0, JSON.stringify(o)); }
+  for (const o of [{ err: 20 }, { pull: true }]) { const S = Z.fresh(2); run(Z, S, o); assert.ok(S.flaws.length > 0, JSON.stringify(o)); }
+  for (const o of [{ err: 20 }, { pull: true }]) { const S = Z.fresh(1); run(Z, S, o); assert.ok(S.done && !S.flaws.length, 'level 1 forgives ' + JSON.stringify(o)); }
   const S = Z.fresh(2); run(Z, S, { noMask: true }); assert.ok(S.flaws.some((f) => f.f === 'zahav.border'));
 });
 test('havraka: one clean stroke = 40; a stray or a wrong turn = 20', () => {

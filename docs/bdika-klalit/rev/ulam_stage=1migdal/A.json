@@ -1,0 +1,162 @@
+{
+  "row": "ulam:stage=1migdal",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו: גרירה בכל מקום במשטח מזיזה את האבן", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:646-661" },
+        { "test_he": "בלי כפתורים בצד המסך: ההנחה נעשית בכפתור 'הנח' בפינה; ההחלקה למטה קיימת אבל לא מוסברת", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/ulam/migdal/view.js:659 | code:src/game/ulam/migdal/index.js:20" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:151-153 (השהיה 48*0.923=44px ב-800x360; 'הנח' 81px עובר) | measure:profiles.phone.dom.controls[u-back].box=44x44" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:660 (גרירה יחסית 1:1 בקפיצות חצי תא)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:641-659 (אצבע שנייה מחליפה את pd ומזיזה או מפילה את האבן)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:665-670,690" },
+        { "test_he": "הכול בטווח האגודלים ו-HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד-רמז שנעלמת", "result": "fail", "evidence": "code:src/game/ulam/migdal/index.js:20 (כרטיס של שלושה משפטים, כ-20 מילים) | code:src/game/ulam/migdal/view.js:991-998 (שורת פתיחה של 6 מילים, אין יד-רמז בכל view.js)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:727 (ציור הכרטיס סטטי: אבנים וקו דגל, בלי הדגמת גרירה או הנחה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:pc/11-end-budget.jpg (צל ירוק, פס תמיכה ותוויות נתמך/קרוב לקצה/באוויר) | code:src/game/ulam/migdal/view.js:941 ('הנח' פועם לפני האבן הראשונה)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('6 תאים') | code:src/game/ulam/migdal/index.js:20 ('האבנים לא ננעלות')" }
+      ]
+    },
+    "9": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:596-601 (האבן נופלת, רעד, צליל סדק, 'אבן נפלה')" },
+        { "test_he": "ברור לאן לתקן", "result": "pass", "evidence": "still:pc/10-miss.jpg (פס התמיכה אדום בקצוות לפני ההנחה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/ulam/chain.js:100 ('שוב!' כפתור צהוב גדול) | code:src/game/ulam/migdal/view.js:919 ('נסו שוב: זה בחינם')" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/migdal/model.js:81,154-160 (אין טיימר, במרוץ נפילה לא מורידה ניקוד)" },
+        { "test_he": "אובדן 'טוב' או 'מושלם' מורגש בזמן שהוא קורה", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:758-764,808-816 (הסימון רק מתעמעם בלוח, בלי צליל ובלי מילה)" },
+        { "test_he": "רגע הכישלון בטלפון נראה בצילום", "result": "unknown", "evidence": "measure:profiles.phone.play.timedOut=true, אבנים 0/30 בכל צילומי הטלפון" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg | still:phone/01-open.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:145-146,816,824 (ב-800x360 התוויות רגיל/טוב/מושלם והדרישות 9.7px; 'אבנים: 0/30' 12px) | measure:profiles.phone640.dom.texts (יעדי השלב 9.9px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/ulam/migdal/view.js:238,243 (מספרי הסרגל 9-12px בשקיפות 0.55 על חול) | still:phone/05-play-early.jpg" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:pc/11-end-budget.jpg (סימני ✓ ו-! ומילים ליד הצבעים)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:888 (קרניים מכבדות reduced-motion) | guess: ההבזק הוא פעם אחת" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/01-open.jpg (שלבים 29-30 חתוכים בתחתית, בלי סימן גלילה) | measure:profiles.phone.dom.controls[29,30].flags=off-screen" }
+      ]
+    },
+    "15": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/ulam/migdal/index.js:20-30 | code:src/game/ulam/migdal/view.js:919" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/ulam/migdal/index.js:20 ('ננעלות') | still:phone/05-play-early.jpg ('תאים', 'נדבכים' בכותרת בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "code:src/game/ulam/migdal/view.js:919 ('נסו שוב: זה בחינם')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה של הגרירה וההנחה: כרטיס טקסט ארוך ובלי יד-רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/migdal/index.js:20" }, { "type": "code", "ref": "src/game/ulam/migdal/view.js:712-735,991-998" } ],
+      "child_impact_he": "ילד בן 9 מקבל כרטיס של שלושה משפטים וציור עומד. הוא לא רואה אצבע שגוררת. רבים ילחצו על האבן ויחכו, או ילחצו 'הנח' מיד בלי לכוון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "יד מונפשת על המשטח: גוררת את האבן לצד ואז לוחצת 'הנח' (או מחליקה למטה). נעלמת אחרי הגרירה הראשונה. בכרטיס שורה אחת: 'גררו את האבן, ולחצו הנח'.",
+      "retest_he": "ילד חדש בטלפון: הגרירה הראשונה מתחילה תוך 5 שניות, בלי לקרוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אצבע שנייה משתלטת על האבן: צביטה מזיזה אותה ויכולה להפיל",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/migdal/view.js:641-659" } ],
+      "child_impact_he": "בשאר המשחק צביטה היא זום החוצה. ילד שמנסה לצבוט כאן מזיז את האבן, ואם האצבע השנייה יורדת 60px היא נופלת לבד. זו אבן מבוזבזת ו'מושלם' שאבד בלי שעשה כלום.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "ב-onDown להתעלם מאצבע נוספת כשכבר יש גרירה. כששתי אצבעות על המסך, לבטל את הגרירה ואת ההחלקה למטה.",
+      "retest_he": "שתי אצבעות נפתחות וננסגרות על המשטח: האבן לא זזה ולא נופלת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההנחה היא כפתור בצד, וההחלקה למטה לא מוסברת",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/ulam/migdal/view.js:8,659" } ],
+      "child_impact_he": "הילד גורר באגודל ימין ואז צריך להזיז את אותו אגודל לפינה כדי ללחוץ 'הנח'. מחוות ההפלה בעולם קיימת אבל אף אחד לא מראה אותה, אז ילדים לא ימצאו אותה. כלל 20 של בעל המשחק אוסר כפתורים בצד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "ללמד את ההחלקה למטה ביד-הרמז כפעולה הראשית, ולהשאיר את 'הנח' רק כגיבוי.",
+      "retest_he": "ב-3 הנחות ראשונות של ילד חדש: לפחות אחת בהחלקה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לוח היעד בטלפון כתוב בגופן זעיר (9.7px) ומספרי הסרגל חיוורים",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/migdal/view.js:145-146,816,824" }, { "type": "code", "ref": "src/game/ulam/migdal/view.js:238,243" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "בטלפון לרוחב 'רגיל/טוב/מושלם' ו'עד 4 אבנים' קטנים מדי לקריאה. הילד לא יודע כמה אבנים יש לו ל'מושלם'. מספרי הגובה בסרגל כמעט לא נראים על החול.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "רצפה של 12px לכל טקסט בלוח ו-16px ל'אבנים' ול'לדגל'. ב-800x360 להשאיר בלוח רק את הסימון הבא שעוד אפשר להשיג. סרגל כהה יותר, 12px לפחות.",
+      "retest_he": "מדידת הטקסט בקנבס ב-800x360 וב-640x360: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך השלבים של האולם: טקסט קטן ושלבים 29-30 חתוכים בלי סימן גלילה",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "measure", "ref": "profiles.phone640.dom.texts: יעדים 9.9px, 'עוד 200 לכסף' 8.3px; profiles.phone.dom.controls 29/30 off-screen" } ],
+      "child_impact_he": "ב-640 רוחב הילד לא קורא את היעדים לפני 'שחק'. ב-800 השלבים האחרונים נראים חתוכים, כאילו המסך שבור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:523,532",
+      "fix_he": "רצפה של 12px ליעדים ב-u-side. לשורת השלבים האחרונה צל דהייה או חץ גלילה.",
+      "retest_he": "צילום 640x360 ו-800x360: אין טקסט מתחת ל-12px, ויש סימן גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ההשהיה 44px, פחות מ-48",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/migdal/view.js:151-153" } ],
+      "child_impact_he": "קשה קצת לפגוע בהשהיה בפינה. זו לא פעולה מרכזית.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "גודל מינימלי של 48px לכל כפתור, בלי קשר ל-k.",
+      "retest_he": "מדידת הכפתור ב-800x360 וב-640x360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'טוב' ו'מושלם' נמחקים בשקט",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/migdal/view.js:758-764,808-816" } ],
+      "child_impact_he": "באבן הרביעית 'מושלם' כבר אבד, אבל זה קורה רק בפס זעיר בלוח. הילד מגלה את זה רק בסוף ולא מבין למה לא קיבל מושלם.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "כשסימון אובד: צליל קצר ותווית קטנה ליד המגדל ('מושלם: עד 3 אבנים'), פעם אחת.",
+      "retest_he": "לשחק 4 אבנים בשלב 1 ולראות בצילום רציף שהאובדן מוצג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'תאים', 'ננעלות', 'נדבכים'",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/ulam/migdal/index.js:20" } ],
+      "child_impact_he": "'6 תאים' לא אומר כלום לבן 9 עד שהוא מחבר אותו לסרגל. 'האבנים לא ננעלות' מכוון לילדים שמכירים טטריס. 'נדבך' לא מוסבר בשום מקום.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'עוד 6 קומות לדגל' עם חץ לסרגל. במקום 'לא ננעלות': 'אבן שלא נתמכת נופלת'. משפט קצר על נדבך בכרטיס הראשון.",
+      "retest_he": "קריאת הכרטיס והלוח מול רשימת מילים של כיתה ג.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הגרירה היחסית בכל המשטח, והצל הירוק עם פס התמיכה ותוויות 'נתמך / קרוב לקצה / באוויר'. הילד רואה לפני ההנחה אם האבן תחזיק (pc/11-end-budget.jpg).",
+    "worst": "10 השניות הראשונות: כרטיס טקסט בלי הדגמה. בנוסף, צביטה שמזיזה או מפילה את האבן, ולוח יעד שלא קריא בטלפון.",
+    "prototype": "ציור הכרטיס 'חדש!' סטטי, וגופני הלוח מותאמים למסך 844x390 ונופלים מתחת לרצפה ב-800x360 ו-640x360.",
+    "needs_live": [
+      "האם ילד חדש מוצא את הגרירה ואת ההנחה בלי עזרה",
+      "האם אגודל אחד נוח לגרירה וגם ל'הנח' בפינה",
+      "הפלה בטעות בהחלקה למטה תוך כדי כיוון",
+      "צביטה על המשטח במכשיר אנדרואיד אמיתי",
+      "ריצת הטלפון לא הניחה אף אבן (0/30, timedOut): צריך לוודא במכשיר שמגע מזיז ומפיל",
+      "איך מרגישה ההמתנה 'המגדל נרגע…' בין אבנים",
+      "עוצמת הצלילים והרטט"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקת המגדל ברורה כשמבינים אותה. פס התמיכה הוא כלי מצוין לתיקון לפני טעות. אבל אין הדגמה של הגרירה וההנחה, צביטה מזיזה ומפילה את האבן, וטקסט הלוח בטלפון קטן מ-12px. לא מאושר עד יד-רמז, טיפול באצבע שנייה וגופנים."
+}

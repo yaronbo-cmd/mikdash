@@ -1,0 +1,225 @@
+{
+  "row": "b159:b164=haalaa1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/m-haalaa.js:21 (ברמה 1 כל תשע המשבצות בחום 0.85, כל הנחה = 'live' = 40) | code:src/game/h159/act-stations3.js:274 (עיגול ירוק/צהוב/אדום מראה את התוצאה לפני השחרור)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/08-play-mid.jpg (קופסה ותשעה אריחים; שורת רמז של 14 מילים) — דורש ילד אמיתי" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-haalaa.js:39-44 (אין דיוק של יד: רק באיזו משבצת משחררים; ברמה 1 אי אפשר לטעות; ברמה 3 מושלם בלתי אפשרי, ראו ממצא)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (לא צולם מסך סיום; הרובוט לא סיים את המשחקון: measure:profiles.phone.play.ended=false)" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h159/m-haalaa.js:30 (ברמות 2–3 אותה גרירה 9 פעמים, אותה קופסה) | code:src/game/h159/kit159.js:51 (1.8 שניות המתנה בסוף)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h159/act-stations3.js:259 (הקופסה נמשכת אל האצבע בכל פריים, אבל אין צליל או רטט בתפיסה) — דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:262 (claim פתוח כל עוד phase='place')" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:266 (צליל chime/thud/crack) + code:src/game/h139/act3d.js:80 (X.hit +40, X.quick 'מדויק!') + still:phone/06-hit.jpg (+40)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (quick רק על gold; good = 20 בלי מילה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h158/kit158.js:79 (X.perfect רק אם r.perfect ו-3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:phone/07-burst-hit-1.jpg..14-burst-hit-8.jpg (הקופסה נראית בכל שמונת הפריימים)" },
+        { "test_he": "התגובה בעולם מסבירה מה קרה (האש מגיבה)", "result": "fail", "evidence": "code:src/game/h159/m-haalaa.js:48-49 (משא כבד מוריד את החום ב-0.22, כך שאחרי הנחה מושלמת האריח מתעמעם) | still:phone/08-burst-hit-2.jpg (אין ניצוצות או להבה נראים, רק +40)" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:252 (S.load = A.box 1.1×0.55×0.9 flatShading) | still:pc/08-play-mid.jpg (קובייה חומה)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/07-play-early.jpg (המערכה = 9 אריחים שטוחים, אין עצים, אין להבות) | code:src/game/h159/act-stations3.js:251" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:251,252,267 (אריחים, משא ומה שהונח: BoxGeometry) | code:src/game/h159/world159.js:21 (התוצאה בעולם: 4 קופסאות וחרוט)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-hit.jpg (קובייה; 'הראש והרגל', 'שתי הידיים', 'הקרביים', 'היין' נראים זהים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:166 (X.kohen(false)) + code:src/game/h159/act-stations3.js:249-254 (אין kohenMesh במשחקון הזה, בניגוד ל-chavitin/nisuch) | still:pc/08-play-mid.jpg (אין אף דמות)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h159/m-haalaa.js:23-26,30,40 (רמה 2: מפת חום משתנה ו-9 משאות; רמה 3: אש דו־צדדית ואסור אותה משבצת פעמיים)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:274-275 (העיגול הצבעוני שמראה את התוצאה לפני השחרור, והיד 👆, קיימים בכל הרמות)" },
+        { "test_he": "אין קיר קושי / היעד ניתן להשגה", "result": "fail", "evidence": "code:src/game/h159/m-haalaa.js:25,39 (ברמה 3 שלוש משבצות בחום 0.30–0.35; אפילו היין צריך 0.44 כדי להיות 'live', לכן pts=max בלתי אפשרי ומסך 'מושלם' לא יגיע לעולם)" },
+        { "test_he": "רמה 1 סלחנית", "result": "pass", "evidence": "code:src/game/h159/m-haalaa.js:21 (סלחנית עד כדי שאין בה החלטה בכלל)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:262 (claim בלי A.snd ובלי buzz)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:266 (chime ל-live, thud ל-mid) + code:src/game/h139/act3d.js:80 ('good')" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:885 (quick → 'perfect' עולה ברצף) | measure:profiles.phone.eventLog.soundsByMoment.perfect=[ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:266 ('crack' על משבצת חנוקה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:271 (fanfare ב-blaze)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:886 (quick מוגבל לרבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" },
+        { "test_he": "צליל ייחודי לפעולה (חריכה לפי האיפיון)", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:266 (chime/thud/crack גנריים; אין צליל חריכה או להבה, שהאיפיון שם במרכז: docs/specs/haalaat-evarim-he.md:44)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי ביקורים", "result": "pass", "evidence": "code:src/game/h158/kit158.js:8 (visitOf) + code:src/game/h159/m-haalaa.js:23,26 (מפה מתחלפת לפי n)" },
+        { "test_he": "קשר לתחנה אחרת שמשנה את המשחק", "result": "pass", "evidence": "code:src/game/h159/m-haalaa.js:22 + code:src/game/h159/plan159.js:162 (החום בא מהמערכה שהילד סידר בתחנה 7)" },
+        { "test_he": "שיא אישי / אתגר", "result": "pass", "evidence": "code:src/game/h159/plan159.js:49 ('תשעה בלי עשן'), :149 (best לפי כוכבים)" },
+        { "test_he": "תוצאה שנשארת בעולם ורואים שיפור", "result": "fail", "evidence": "code:src/game/h159/world159.js:21 (אותן 4 קופסאות וחרוט בכל מקרה; האיכות לא נראית)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האיברים הם קובייה אחת, והמערכה היא תשעה אריחים שטוחים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:252 (S.load = A.box, flatShading)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:251 (9 אריחי BoxGeometry בגובה 0.15)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:267 (מה שהונח: עוד קופסה)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "הילד גורר קובייה חומה אל לוח אריחים צהובים. אין בשר, אין עצים ואין אש. 'הראש והרגל' ו'היין' נראים אותו דבר. זה לא מרגיש כמו להעלות קרבן למזבח.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54 (A.box הוא כלי הבנייה היחיד של תחנות שלב ב)",
+      "fix_he": "דגמים אמיתיים לכל נתח (ראש, רגל, חזה, דפנות, קרביים בכלי), מערכה של בולי עצים עם גחלים ולהבות חיות במקום אריחים. אפשר להשתמש ב-logMesh מ-kit158 לעצים.",
+      "retest_he": "צילום 800×360 בזמן גרירה: הנתח מזוהה בלי לקרוא את הכיתוב, והמערכה נראית כעצים בוערים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רשת 3×3 גלויה על המזבח, בניגוד לכלל 57",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:238 (fieldXZ: משבצות במרווח 3)" }
+      ],
+      "child_impact_he": "הילד רואה לוח משחק ולא אש. התחושה היא של 'איקס עיגול', לא של מזבח.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "להשאיר את מפת החום, אבל לצייר אותה כגחלים בעוצמות שונות לאורך מערכה רציפה, בלי גבולות בין משבצות.",
+      "retest_he": "מבט על במשחקון: אין קווים ואין אריחים נפרדים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין כוהן שעובד: הדמות מוסתרת ולא נבנית אחרת",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:166 (X.kohen(false))" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:249-254 (build בלי kohenMesh, אף שחביתין וניסוך באותו קובץ בונים כוהן)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "קופסה מרחפת לבד מעל האש. אין מי שנושא את המשא, ולכן אין תחושת משקל.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:166",
+      "fix_he": "כוהן מהסט החדש שמחזיק את הנתח בידיים, נע איתו לאורך המערכה ומשליך אותו בשחרור.",
+      "retest_he": "צילום אמצע: הכוהן בתנוחת נשיאה ליד המערכה, לא מסתיר אותה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה היא 'שחרר על המשבצת הירוקה': אין כישור",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:21 (רמה 1: כל המשבצות 0.85, כל הנחה מושלמת)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:274 (עיגול בצבע התוצאה מופיע לפני השחרור, בכל הרמות)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:262 (כל נגיעה במסך תופסת את המשא)" }
+      ],
+      "child_impact_he": "ברמה 1 כל שחרור על הלוח מקבל 'מדויק!'. ברמה 2 הילד פשוט גורר עד שהעיגול ירוק ומשחרר. אין משהו לשפר ביד, ואחרי פעם אחת זה משעמם.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להחזיר את מה שבאיפיון: הרמה בגרירה למעלה עם התנגדות לפי המשקל, וזריקה לאש שבה הכוח והכיוון קובעים את מקום הנחיתה. את מצב האש להראות רק בעולם (להבה/עשן), בלי עיגול שמגלה את התשובה. ברמה 1 מפת חום לא אחידה עם צל יעד.",
+      "retest_he": "בקוד: יש לפחות משתנה אחד של היד (כוח/כיוון) שמשנה את הציון; ברמה 1 אפשר לקבל גם 20.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 3 'מושלם' בלתי אפשרי מתמטית",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:25 (שלוש משבצות 0.30–0.35)" },
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:39 (live דורש h ≥ 0.35+0.45w; ליין 0.44)" },
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:40 (אסור אותה משבצת פעמיים, 9 משאות ל-9 משבצות)" }
+      ],
+      "child_impact_he": "ילד טוב משחק בדיוק ובכל זאת לא מקבל מסך זהב לעולם. הוא לא יודע למה, ומרגיש שרימו אותו.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחשב את max לפי המפה (המיטב האפשרי), או לתת לאור משא קל להגביר משבצת חלשה כך שתכנון נכון מגיע ל-100%.",
+      "retest_he": "סקריפט שמחפש את סדר ההנחה הטוב ביותר ברמה 3 בשתי המפות: מגיע ל-pts=max.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות, ורמות 2–3 לא צולמו",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:274-275 (עיגול התוצאה והיד 👆 בכל רמה)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "גם בדרגת 'ותיק' המשחק אומר לילד את התשובה לפני שהוא מחליט.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 2 העיגול רק אחרי השהייה, ברמה 3 בלי עיגול: קוראים את האש מהלהבה ומהעשן.",
+      "retest_he": "צילומי רמה 2 ו-3 בזמן גרירה: הרמז קטן או נעלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחה מוצלחת מעמעמת את האש: הפידבק בעולם הפוך",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:48-49 (משא כבד: חום −0.22 (+0.05 ב-live))" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:257 (צבע וזוהר האריח לפי החום)" },
+        { "type": "still", "ref": "phone/08-burst-hit-2.jpg (אין ניצוצות נראים; רק +40 למעלה)" }
+      ],
+      "child_impact_he": "הילד מניח את הראש בדיוק, ומה שהוא רואה הוא שהמשבצת נעשית כהה יותר. האיפיון מבטיח שהאש תקפוץ ותזהיב.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "ברגע ההנחה: התלקחות קצרה וזהובה, גצים גדולים ועמוד עשן, ורק אחר כך שקיעת החום. לחבר רטט חבטה (A.buzz) לכל הנחה, חזק יותר למשא כבד.",
+      "retest_he": "רצף 8 פריימים אחרי הנחה: להבה וגצים בולטים ב-100–300ms הראשונים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין צליל ואין רטט בתפיסת המשא; אין צליל חריכה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:262 (claim שקט)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:266 (chime/thud/crack בלבד)" },
+        { "type": "code", "ref": "docs/specs/haalaat-evarim-he.md:44 (Heavy Meat Sizzle SFX)" }
+      ],
+      "child_impact_he": "הרגע הכי חזק שהאיפיון מבטיח, הצריבה באש, נשמע כמו פעמון.",
+      "systemic": false, "layer": "sound", "shared_code": "src/game/audio.js:52",
+      "fix_he": "צליל הרמה כבד בתפיסה, וצליל חריכה (רעש מסונן עם דעיכה) בכל הנחה, עמוק יותר למשא כבד.",
+      "retest_he": "יומן הצלילים: לכל תפיסה ולכל הנחה שם צליל משלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התוצאה בעולם זהה לכל איכות",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/world159.js:21 (4 קופסאות וחרוט MeshBasic בכל מקרה)" }
+      ],
+      "child_impact_he": "אין הבדל בעולם בין 'תשעה בלי עשן' לבין משחק עם עשן, אז אין למה לחזור לשפר.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "המערכה בעולם בוערת לפי התוצאה: להבה גבוהה וזהובה אחרי משחק נקי, עשן אחרי חנק.",
+      "retest_he": "שני משחקים, נקי ומעושן: צילום העולם אחרי כל אחד שונה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון שהמשא 'נגרר מאחור' מעל מקום חנוק (act-stations3.js:259) והקשר לאש שהילד סידר בתחנה 7 (m-haalaa.js:22) הם רעיונות מכניים טובים. ברמה 3 יש פאזל קטן אמיתי: לשמור את הצד החלש למשאות הקלים.",
+    "worst": "אין כאן מזבח ואין קרבן: קובייה נגררת אל לוח אריחים, בלי כוהן ובלי אש. העיגול הצבעוני מגלה את התשובה, ורמה 1 לא מאפשרת טעות.",
+    "prototype": "כל המשחקון: המשא, האריחים, מה שהונח והתוצאה בעולם הם BoxGeometry וחרוט. שלב ההרמה והזריקה מהאיפיון לא נבנה.",
+    "needs_live": ["תחושת הגרירה המאחרת מעל מקום חנוק (lerp 0.06)", "האם 'מדויק!' והגצים נראים בזמן ההנחה (נעצרו בצילום)", "עוצמת הצלילים והרטט", "האם ילד ירצה לשחק שוב"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "היין, הסולת והחביתין נגררים ומונחים על האש כ'משאות' של הפיס הרביעי. היין מתנסך ולא מונח על המערכה, והסולת, החביתין והיין שייכים לפייסות אחרים.",
+      "rule_or_source": "יומא ב, ג: \"השביעי בסולת, והשמיני בחביתין, והתשיעי ביין\"; m-haalaa.js:17",
+      "verified": false
+    },
+    {
+      "claim_he": "הקוד מייחס את נוסח הפיס הרביעי לתמיד ה, ב; הנוסח באיפיון מובא מיומא ב, ד.",
+      "rule_or_source": "src/game/h159/m-haalaa.js:2 מול docs/specs/haalaat-evarim-he.md:51",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה היא גרירת קובייה אל לוח 3×3 ושחרור על המשבצת שהעיגול צובע בירוק. ברמה 1 אי אפשר לטעות, וברמה 3 אי אפשר להגיע למושלם. אין כוהן, אין נתחים ואין אש אמיתית, ולכן המשחקון הוא אבטיפוס ולא מאושר."
+}

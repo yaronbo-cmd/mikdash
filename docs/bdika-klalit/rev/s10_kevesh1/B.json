@@ -1,0 +1,283 @@
+{
+  "row": "s10:kevesh1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר צפויה: גרירה שמאלית מושכת, החזקה בולמת, שחרור מושיב", "result": "pass", "evidence": "code:src/game/h133/kit10.js:51-72 | code:src/game/h133/kevesh.js:103-107"},
+        {"test_he": "הגלגלת מזיזה זום וחוזרת בדיוק לעמדה", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; wheel-back.backToStart.moved=0"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (turnDeg 32.5) | still:pc/04-right-drag.jpg"},
+        {"test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false, moved=0"},
+        {"test_he": "קליקים לא אובדים וגרירה לא מתנתקת", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:104 (f.x > innerWidth*0.6 נזרק גם בעכבר) | measure:left-drag-right-side moved=0"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "measure:profiles.pc.hud smallText 10.5px, tightGaps 2px | still:pc/23-end.jpg"},
+        {"test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess: אין צילום במחשב בגודל חלון אחר"}
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.probes.wheel-out distRatio=3.62"},
+        {"test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved=0)"},
+        {"test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:wheel-back.backToStart.moved=0, stateKept=true"},
+        {"test_he": "אחרי זום המטרה בפריים ולא קיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רק קיר החצר, הכבש מוסתר) | code:src/game/h109/director.js:143-147"},
+        {"test_he": "אחרי סיבוב המטרה בפריים", "result": "pass", "evidence": "still:pc/04-right-drag.jpg"},
+        {"test_he": "החפץ הפעיל לפחות 30% מרוחב המסך", "result": "fail", "evidence": "still:pc/02-ready.jpg (הלוח על הגלילים כ-330 מתוך 1600 פיקסל, כ-21%)"},
+        {"test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:205 (X.kohen(false)) | still:pc/02-ready.jpg"},
+        {"test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:98,207 (shot קבוע בזמן המשיכה)"},
+        {"test_he": "משיכה לאחור בסוף היחידה", "result": "fail", "evidence": "still:pc/14-burst-hit-1.jpg (חלק! על רצפה ריקה) | still:pc/22-play-world.jpg (חוזר לאותה זווית עבודה) | code:src/game/h133/kevesh.js:148,195"}
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h133/kevesh-model.js:43-73 (הלוח נע על מסלול קבוע, אין מה להתנגש)"},
+        {"test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:67,71,116 (הלוח הנע בגובה פני השיפוע +0.4 ותחתיתו 0.1 מתחת לפני הלוחות המונחים; הגלילים צפים מעל גוף הכבש) - guess חזותי"},
+        {"test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h133/kevesh-model.js:31-33,48-61 (מסה, שיפוע, בלם) - התחושה דורשת בדיקה חיה"},
+        {"test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h133/kevesh-model.js:114-119 (אין שער מרחק) | measure:profiles.pc.play.scriptLog seated 1,2,3 תוך 12.9 שניות, 30 נקודות, העבודה נספרה | measure:exploit.spam-taps gained=true score+80"}
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg | code:src/game/h133/kevesh.js:24,34"},
+        {"test_he": "מה שנבנה נשאר ונראה", "result": "pass", "evidence": "still:pc/22-play-world.jpg | code:src/game/h133/world.js:110-115,147-156"},
+        {"test_he": "נשאר אחרי טעינה", "result": "unknown", "evidence": "measure:edge.reload-mid-play restartedClean=true - קישור #kevesh1 מוחק שמירה בכוונה, לכן לא ניתן לדעת"},
+        {"test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h133/world.js:113 (פיגום רק לפני שנבנה) | code:src/game/h133/kevesh.js:226 (root עם גלילים, בלם, חבל ופיגום יוצא) | still:pc/22-play-world.jpg (אין מעקות)"},
+        {"test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:44,218 | code:src/game/h133/kevesh-model.js:141-151"},
+        {"test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/23-end.jpg (מסך סיכום כחול מלא, בלי עולם) | code:src/game/base141/ui.js:440-458"},
+        {"test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry scoreKept=false (קישור מוחק שמירה)"}
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; phone זהה"},
+        {"test_he": "הקשות מהירות לא שוברות", "result": "unknown", "evidence": "measure:edge.cases.rapid-taps before.phase=film act=null (נבדק אחרי סוף המשחקון, לא בתוכו)"},
+        {"test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:222 | measure:exploit.cancel-mid-action phase=act, no stuck"},
+        {"test_he": "שיבוש מערכת לא מעניש", "result": "fail", "evidence": "measure:exploit.cancel-mid-action score -20, misses +1"},
+        {"test_he": "אין ניקוד בלי מיומנות בהקשות", "result": "fail", "evidence": "measure:exploit.spam-taps score +80 hits +2 stepCompleted=true"},
+        {"test_he": "רענון וכניסה חוזרת לא שוברים", "result": "unknown", "evidence": "measure:edge.reload-mid-play, edge.reentry (הקישור מאפס שמירה)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון צביטה לא מרחיקה את המצלמה כשאצבע נוגעת באזור העבודה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; pinch-zoom-out moved=0"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:224 holds() מחזיר TH.on, כלומר כל אצבע ב-60% השמאליים"},
+        {"type": "code", "ref": "src/game/h109/director.js:426 הצביטה נחסמת כש-act.holds() אמת"}
+      ],
+      "child_impact_he": "ילד צובט כדי לראות את ההר וכלום לא קורה. גרוע מזה: שתי האצבעות נקלטות כאגודל העבודה, ועזיבה אחרי החזקה עלולה להושיב את הלוח באמצע הדרך.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:426",
+      "fix_he": "holds() יחזיר אמת רק כשהאצבע באמת אוחזת או מושכת לוח. הבמאי יזהה צביטה לפני שהמשחקון מקבל את האצבע השנייה.",
+      "retest_he": "צביטה במרכז מסך 800x360 בזמן משחקון: המצלמה מתרחקת והלוח לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום בגלגלת נכנס לתוך קיר החצר ומראה רק קיר",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        {"type": "still", "ref": "pc/03-wheel-out.jpg"},
+        {"type": "measure", "ref": "profiles.pc.controls.probes.wheel-out after.pos=[81.7,39.1,55.0] dist=124.7"},
+        {"type": "code", "ref": "src/game/h109/director.js:143-147 (המצלמה נמשכת לאחור בקו ישר בלי בדיקת חסימה כשאין PK.look)"}
+      ],
+      "child_impact_he": "ילד במחשב מגלגל אחורה כדי לראות את הכבש בעולם ורואה קיר אבנים ויד־רמז שמרחפת עליו. הוא לא מבין איפה הוא.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:143",
+      "fix_he": "בדיקת חסימה במסלול הזום (כמו frameBlocked ב-lk5Step) לכל החבילות, או הרמה וסיבוב אוטומטיים כשקיר בין המצלמה לעבודה.",
+      "retest_he": "5 חריצי גלגלת החוצה: הכבש והמזבח בפריים, אין קיר מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלוח מושב בכל מקום ונראה מושלם בעולם: אפשר לסיים בלי לעצור על הקו",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/kevesh-model.js:114-119 (רק s>=0.5; כל מרחק נותן לפחות ok ו-10 נקודות)"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:169 drawSeated מצייר את הלוח במקומו המדויק בלי קשר לשגיאה"},
+        {"type": "measure", "ref": "profiles.pc.play.scriptLog seated:1@3.6 seated:2@7.4 done@12.9, pts 30, q 0.21, stars 1"},
+        {"type": "measure", "ref": "exploit.spam-taps gained=true score +80 stepCompleted=true"}
+      ],
+      "child_impact_he": "ילד שמשחרר מהר בכל מקום מקבל נקודות, העבודה נספרת והכבש בעולם נראה מושלם. אין סיבה ללמוד לעצור על הקו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רחוק מהקו = 0 נקודות ופגם שנראה בעולם (רווח מלא סיד, לוח עקום). ניסיון שני לפני שהלוח נספר. בדיקה למה 30 הקשות אקראיות נתנו 80 נקודות.",
+      "retest_he": "שחרור מיד אחרי משיכה קצרה: 0 נקודות, פגם נראה בעולם. 30 הקשות אקראיות: 0 נקודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעבר מבלימה למשיכה או תיקון לצד מושיב את הלוח מיד",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/kevesh-model.js:47,71 (כל מעבר held מאמת לשקר שולח seat)"},
+        {"type": "code", "ref": "src/game/h133/kit10.js:69-71 (תנועה מעל 96 פיקסלים מתוקנים לשנייה, לכל כיוון, מבטלת את הבלם)"}
+      ],
+      "child_impact_he": "ילד שבולם רגע ואז ממשיך למשוך, או מיישר את הלוח לצד בזמן הבלימה, מגלה שהלוח כבר הונח קצר. זה נראה לו כמו באג ולא כמו טעות שלו.",
+      "systemic": false, "layer": "input",
+      "shared_code": "src/game/h133/kit10.js:51",
+      "fix_he": "הושבה רק בהרמת האצבע או העכבר. מעבר מבלם למשיכה ממשיך את התנועה.",
+      "retest_he": "החזקה של שנייה ואז גרירה קדימה בלי להרים: הלוח ממשיך לעלות ולא מושב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב, לחיצה ב-40% הימניים של המסך נזרקת, גם על הלוח עצמו",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/kevesh.js:104 (down חוזר אם f.x > innerWidth*0.6, גם בעכבר)"},
+        {"type": "measure", "ref": "profiles.pc.controls.probes.left-drag-right-side moved=0, אין תגובה"},
+        {"type": "still", "ref": "pc/02-ready.jpg (ראש הכבש והקו של הלוחות העליונים בחצי הימני)"}
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על הלוח כשהוא כבר גבוה על הכבש, בצד ימין, ולא קורה כלום. זה מרגיש כמו קליק שאבד.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h133/nail.js, nima.js, malben.js, h136/maltra.js (אותו חיתוך 0.6)",
+      "fix_he": "בעכבר: כל המסך הוא יד העבודה בכפתור שמאלי, והמבט רק בכפתור ימני. החיתוך ל-60% רק במגע.",
+      "retest_he": "לחיצה וגרירה שמאלית בנקודה x=1300 בזמן משחקון: הלוח זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [{"type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd/space/escape reacted=false"}],
+      "child_impact_he": "שחקן מחשב שמנסה רווח לבלימה או חצים למצלמה לא מקבל תגובה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399 (רק Escape ורק בתצפית)",
+      "fix_he": "רווח = בלם, חצים = מבט, Escape = חזרה לעבודה, בכל המשחקונים דרך הבמאי.",
+      "retest_he": "החזקת רווח בזמן שהלוח עולה: הבלם מופיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוף המשחקון במסך כחול מנותק מהעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/23-end.jpg"},
+        {"type": "still", "ref": "pc/24-after-end.jpg"},
+        {"type": "code", "ref": "src/game/base141/ui.js:440-458 summary() מלא מסך"}
+      ],
+      "child_impact_he": "אחרי שהכבש נבנה הילד לא רואה אותו. הוא רואה דמות על במה על רקע כחול. זה מנוגד לכלל 1 ולכלל 19 (סוף בעולם, כרטיס קטן והבניין מאחוריו).",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "סיכום ככרטיס קטן בצד, והעולם עם הכבש הבנוי מאחוריו.",
+      "retest_he": "צילום הסיום: הכבש והמזבח נראים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע התגמול 'חלק!' מצולם על רצפה ריקה, ואין משיכה לאחור אמיתית",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/14-burst-hit-1.jpg"},
+        {"type": "still", "ref": "pc/16-burst-hit-3.jpg"},
+        {"type": "still", "ref": "pc/22-play-world.jpg"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:148 (המצלמה רודפת אחרי הכדור אל מעבר לרגל הכבש)"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:195 (הסרט חוזר לזווית העבודה S10.cam.w3, לא מתרחק)"}
+      ],
+      "child_impact_he": "ברגע ה'חלק!' הילד רואה רצפה וסל, לא את הכבש שבנה. אחר כך המבט צמוד לכבש ולא מראה אותו בעולם.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לעצור את המצלמה ברגל הכבש עם הכבש כולו בפריים, ואז למשוך לאחור למבט רחב על המזבח והכבש.",
+      "retest_he": "רצף הפריימים של הפגיעה: הכבש בפריים בכל פריים, והסוף מבט רחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח שהמערכת מבטלת באמצע משיכה מתגלגל לאחור, נסדק ומוריד 20",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "exploit.cancel-mid-action score -20, misses +1"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:222 cancel() = TH.up, הלוח נשאר חופשי בלי בלם"},
+        {"type": "code", "ref": "src/game/h133/kevesh-model.js:104-106 (נסדק, הפגם נשמר בעולם)"}
+      ],
+      "child_impact_he": "הודעה קופצת או כף יד שנוגעת במסך, והלוח שלו נסדק והנקודות יורדות בלי שעשה טעות.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "בביטול מערכת הצוות בולם ומחזיק את הלוח במקומו עד הנגיעה הבאה.",
+      "retest_he": "touchcancel באמצע משיכה: הלוח עוצר, אין סדק ואין הורדת נקודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלוח הפעיל קטן מהכלל של 30% מרוחב המסך",
+      "dim": 6, "severity": "S3",
+      "evidence": [{"type": "still", "ref": "pc/02-ready.jpg (כ-21%)"}],
+      "child_impact_he": "קשה לראות את קו העצירה ואת נקודות הפחם בדיוק של טפח, וזו כל המיומנות.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מקרו קצר על קו העצירה כשהלוח מתקרב אליו (כלל 16).",
+      "retest_he": "בצילום כשהלוח במרחק 2 אמות מהקו: הלוח והקו יחד מעל 30% מהרוחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלוח הנע שוקע מעט בלוחות שכבר הונחו והגלילים צפים מעל גוף הכבש",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h133/kevesh.js:67,71 (הלוח בין פני השיפוע +0.4 לפני השיפוע -0.1)"},
+        {"type": "code", "ref": "src/game/h133/kevesh.js:116 (מרכז הגליל בפני השיפוע -0.08; גוף הכבש בפני השיפוע -0.5, world.js:137)"},
+        {"type": "guess", "ref": "לא אומת בצילום קרוב"}
+      ],
+      "child_impact_he": "במבט קרוב הלוח עובר דרך הלוחות שמתחתיו והגלילים לא נוגעים בקרקע.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "גובה הלוח הנע לפי מה שמתחתיו: גוף הכבש או לוח מונח, והגלילים יושבים עליו.",
+      "retest_he": "צילום מצד הכבש כשהלוח השני עובר על הראשון: אין חדירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גאומטריה לא משוחררת בכל הושבה ובכל קו עצירה",
+      "dim": 16, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h133/kevesh.js:53,79,133 (remove בלי dispose)"}],
+      "child_impact_he": "דליפה קטנה בכל משחק חוזר. בטלפון חלש היא מצטברת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "dispose לגאומטריות של הקבוצה שמוסרת, או שימוש חוזר בגאומטריה אחת.",
+      "retest_he": "renderer.info.memory.geometries לפני ואחרי 5 משחקים: לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: פי 3.5 מתקציב קריאות הציור במחשב ופי 2 בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.load ready calls=1048 triangles=2013494"},
+        {"type": "measure", "ref": "profiles.phone.load ready calls=552 triangles=1046068; play-mid calls=309 triangles=885746"}
+      ],
+      "child_impact_he": "בטלפון ילד זול המשחק עלול לגמגם. זה לא הוכח בלי מכשיר אמיתי.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "איחוד גאומטריות של העולם ו-instancing לאבני החומות.",
+      "retest_he": "מדידה בטלפון אנדרואיד אמיתי: FPS יציב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גליל עץ נשאר ליד רגל הכבש על כל רמה שהושלמה",
+      "dim": 12, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h133/world.js:201 (h133-keep-kevesh)"}],
+      "child_impact_he": "כלי עבודה נשאר בעולם. זה בכוונה, כמזכרת לכל רמה, אבל זה עלול להתנגש בכלל 69 שבסוף נשאר רק מה שנבנה.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h133/world.js:197",
+      "fix_he": "לשאול את בעל המשחק אם המזכרות הן חריגה מותרת מכלל 69.",
+      "retest_he": "אחרי שלוש רמות: רק מה שבעל המשחק אישר נשאר ליד הכבש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנגנון של משיכה, שחרור ובלם עם מסה ושיפוע לכל לוח, ונעילת הלוח הנע ששומרת את מקומו בשמירה. הגלגלת והכפתור הימני עובדים וחוזרים בדיוק לעמדה.",
+    "worst": "אפשר לסיים בלי לעצור על הקו: הבוט הושיב שלושה לוחות תוך 13 שניות, והכבש בעולם נראה מושלם. בנוסף, בטלפון הצביטה לא עובדת, והגלגלת מסתיימת מול קיר.",
+    "prototype": "קופסאות לבנות ופסים חומים במקום אבן מסותתת, סיום במסך כחול מנותק, ורגע ה'חלק!' מצולם על רצפה ריקה.",
+    "needs_live": [
+      "תחושת המשקל והבלימה בעכבר ובאגודל",
+      "האם ילד מבין שמעבר מבלימה למשיכה מושיב את הלוח",
+      "FPS בטלפון אנדרואיד עם 1M משולשים",
+      "רענון באמצע משחק בלי קישור עם hash (האם הלוח והנקודות נשמרים)",
+      "הקשות מהירות ועזיבה באמצע גרירה בתוך המשחקון. הרובוט בדק אותן בשלב הסרט, אחרי הסוף",
+      "האם 30 הקשות אקראיות באמת נותנות 80 נקודות, ואיך"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה של משיכה ובלם מעניינת, אבל המשחקון לא אמין. אפשר להושיב לוחות בכל מקום ולקבל נקודות, ומעבר מבלימה למשיכה מושיב את הלוח בלי כוונה. במצלמה הצביטה בטלפון חסומה, והזום בגלגלת נגמר מול קיר. הסיום הוא מסך כחול מנותק מהעולם. לא מאושר."
+}

@@ -1,0 +1,190 @@
+{
+  "row": "s4:neila",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה ואפשר לסיים בעכבר", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[11..15] x=-40,y=830 target=html; profiles.pc.play.scriptLog 'stuck at nitzotz:boltIn'; profiles.pc.play.ended=false; still:pc/19-end-noresult.jpg" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=4.96, zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0, lookAroundWorks=false (התפריט כן נחסם: code:src/game/h139/act3d.js:158)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false, feedbackEvents=0" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:pc/19-end-noresult.jpg (הנגר מחוץ למסך ב-16:9) מול still:phone/15-play-mid.jpg (בפינה ב-800×360); code:src/game/h144/act-neila.js:30" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg — הקשות על עיגול צהוב בלבד, אין ריחוף/הדגשה לעכבר; code:src/game/h144/act-neila.js:69" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved=0)" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא תקועה", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמזהה את נקודת המגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg, still:pc/17-play-end.jpg; code:src/game/h139/act3d.js:163 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:88 + :31 (המעוף לשער הבא מתחיל רק בהקשה על כנף שלו); measure:profiles.pc.eventLog.inputs[2] x=183683, inputs[8] x=3568 (יעד מחוץ למסך בזמן מעוף)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:94 (slabCam אחרי השער האחרון); still:phone/17-end.jpg" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:54-57 (כל שחרור = צעד), :90 (הציון נקבע מהתלייה השמורה ולא מהדחיפה), :104 (stars:3 קבוע); measure:edge.cases[miss-on-purpose].driverLog pts=280 (מקסימום) עם 'יד שגויה'" },
+        { "test_he": "משקל מורגש וחוקי תנועה אמיתיים", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:64 (הכנף נסגרת בהחלקה מתוסרטת, מודל m-swing לא מופעל), :65 (הנגר קופץ למקומו ב-position.set ולא מחליק)" },
+        { "test_he": "אין ריחוף, שקיעה או חפץ כפול", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שתי טבלאות: של המשחקון ושל העולם); code:src/game/h144/act-neila.js:41-42, src/game/h144/world4.js:168" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "guess: אין התנגשויות במכניקה" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg; code:src/game/h144/act-neila.js:17,35 (W4.slab, שערי העזרה)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h144/plan4.js:117 (st.neila=1), src/game/h144/world4.js:158,163 (כנפיים סגורות, בריח לילה); לא צולמה טעינה אחרי סיום" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (A.G מוסר), src/game/h144/act4.js:74 (השער של העולם חוזר); still:phone/18-after-end.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] restartedClean=true, progress 0.955 נשמר (ניקוד המשחקון 120→0)" },
+        { "test_he": "אין הבהוב/כפילות במעבר", "result": "fail", "evidence": "still:phone/05-play-early.jpg (טבלה כפולה)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false" }
+      ]
+    },
+    "16": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "measure:profiles.pc.play.scriptLog 'stuck at nitzotz:boltIn' x5; still:pc/19-end-noresult.jpg" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "fail", "evidence": "measure:edge.cases[rapid-taps] delta.score=80, hits=2, stepCompleted=true — הקשות סתמיות מקדמות צעדים ונותנות נקודות" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] doubled=false, restartedClean=true" },
+        { "test_he": "שחרור/ביטול באמצע גרירה לא תוקע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag] pointersStillDown=0" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שאינו קיים" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב המשחקון נתקע: הנגר של שער הניצוץ מחוץ למסך",
+      "dim": 16, "severity": "S0",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[11..15] x=-40,y=830 target=html; profiles.pc.play.scriptLog 'stuck at nitzotz:boltIn'; play.ended=false" },
+        { "type": "still", "ref": "pc/19-end-noresult.jpg" },
+        { "type": "still", "ref": "phone/15-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h144/act-neila.js:30 (הנגר מונח ב-F.c-12.8), :80 (נקודת המגע = מרכז הנגר), :48 (רדיוס 60)" }
+      ],
+      "child_impact_he": "בשער השני הילד רואה 'הנגר מחליק פנימה' ואין עיגול על המסך. רק קצה של קורה בפינה. לחיצה עליו לא עושה כלום. אי אפשר לסיים את הסיום של השלב.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לשים את הנגר בתוך הפריים בכל יחס מסך, ולקבע את נקודת המגע לתוך המסך (clamp). לבדוק כל שער בנפרד.",
+      "retest_he": "1600×900, 1280×1024 ו-800×360: שישה שערים עד הסוף בעכבר ובמגע, בלי צעד שנקודת המגע שלו מחוץ למסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מיומנות: כל צעד הוא הקשה, והציון והכוכבים קבועים מראש",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-neila.js:54-57, :90, :104 (stars:3, perfect לפי share)" },
+        { "type": "code", "ref": "src/game/h144/act-neila.js:64 (הכנף נסגרת בהחלקה מתוסרטת; m-swing לא מופעל למרות ההערה)" },
+        { "type": "measure", "ref": "edge.cases[miss-on-purpose].driverLog pts=280 (המקסימום) עם יד שגויה; edge.cases[rapid-taps] delta.score=80" }
+      ],
+      "child_impact_he": "בן 12 מבין אחרי שער אחד שצריך רק ללחוץ על העיגול. אין מה לשפר, תמיד 'מושלם' ושלושה כוכבים. 32 הקשות זהות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפעיל את מודל הדחיפה של m-swing (pushBy לפי משיכה) על כל כנף, לחשב כוכבים מהתוצאה, ולתת לנגר ולמפתח מחווה שאפשר לטעות בה.",
+      "retest_he": "ריצה עם 'יד שגויה' מקבלת פחות מ-3 כוכבים; הקשות מהירות לא מקדמות צעד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטבלה, המפתחות והנגר הם קופסאות חשופות, והמפתחות לא מופיעים בשער",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-neila.js:41-42 (A.box לטבלה ולמפתחות), :30 (A.box לנגר), :95 (המפתחות מוסתרים ולא חוזרים עד הסוף)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "'נוטלים את המפתחות' — אבל אין מפתח. רואים רק פס חום בתוך לוח ורוד. בשער 'המפתח למעלה' בלי מפתח ביד.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box)",
+      "fix_he": "מודל טבלת שיש עם טבעת, צרור מפתחות על שלשלת, ומפתח שנראה בבית הפינים בכל שער; נגר עם חומר עץ ואנימציית החלקה.",
+      "retest_he": "צילום 800×360 של כל צעד: מפתח נראה ומזוהה; קוד בלי BoxGeometry לחפצים שהשחקן פועל עליהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טבלה כפולה: הטבלה של העולם נשארת והטבלה של המשחקון עולה מעליה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h144/world4.js:168 (SH.slab גלוי), src/game/h144/act-neila.js:41" }
+      ],
+      "child_impact_he": "מרימים טבלה ורואים מתחתיה עוד טבלה זהה. נראה כמו באג.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להסתיר את SH.slab בזמן המשחקון (כמו hideGate) ולהחזיר בסוף.",
+      "retest_he": "צילום אחרי הרמת הטבעת: טבלה אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה עוברת לשער הבא רק כשהילד נוגע, והעיגול מצויר על השער הקודם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-neila.js:79 (btn לפי Q של השער הקודם), :88 (goGate רק בתוך step), :31 (X.shot 0.7 שנ')" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[2] x=183683,y=-15934; inputs[8] x=3568 (נקודת מגע מחוץ למסך בזמן מעוף)" }
+      ],
+      "child_impact_he": "אחרי שער נעול העיגול עדיין על הכנף של אותו שער. לוחצים, והמצלמה עפה מתחת לאצבע לשער אחר והכנף שם נסגרת לבד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לעבור לשער הבא מיד אחרי 'המפתח החוצה', ולא לקבל מגע עד שהמצלמה נחתה.",
+      "retest_he": "רצף פריימים בין שער לשער: העיגול על הכנף של השער שבפריים בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מבט סביב בכפתור ימני ואין צביטה לזום בנייד",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (canvas מסוג h109-ui שחוסם את onPtr של הבמאי)" }
+      ],
+      "child_impact_he": "במחשב גרירה בימני לא עושה כלום. בטלפון אין זום החוצה בכלל.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "להעביר למאי את המגעים שהמשחקון לא תפס (claim=null) ואת כפתור ימני.",
+      "retest_he": "גרירה בימני וצביטה במשחקון: המצלמה זזה וחוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" } ],
+      "child_impact_he": "שחקן מחשב מנסה רווח או חיצים ושום דבר לא קורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "רווח/Enter לצעד הבא כשהוא הקשה, Esc לחזרה מהזום.",
+      "retest_he": "בדיקת המקשים במשחקון: reacted=true.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את הנקודות שנצברו במשחקון ומתחיל מהטבלה",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[reload-mid-play] score 120→0, restartedClean=true" } ],
+      "child_impact_he": "מי שנעל שלושה שערים ונפל לו הדף מתחיל שוב משער ראשון.",
+      "systemic": true, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור את הצעד האחרון (i) של הנעילה ולהמשיך ממנו.",
+      "retest_he": "רענון אחרי שער שני: ממשיכים משער שלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.73 מיליון משולשים במחשב, 0.87 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[play-mid].triangles=1734050, calls=217; profiles.phone.load[play-mid].triangles=868550, calls=117" } ],
+      "child_impact_he": "אולי האטה בטלפון ישן. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה בעולם תורם את המשולשים (דמויות, חומות) ולהוריד LOD.",
+      "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת במחשב עובד וחוזר בדיוק לעמדה (backToStart moved=0), והשערים הנעולים נשארים בעולם בלילה אחרי הסוף.",
+    "worst": "במחשב אי אפשר לסיים: הנגר של שער הניצוץ מחוץ למסך. וגם כשאפשר — זו שרשרת של 32 הקשות בלי מיומנות.",
+    "prototype": "טבלה, מפתחות ונגר הם קופסאות; המפתח לא מופיע בשער; הנגר קופץ ולא מחליק; טבלה כפולה.",
+    "needs_live": ["תחושת המשקל בהרמת הטבעת", "קצב המעבר בין שערים", "האם ילד נהנה מ-32 הקשות", "FPS בטלפון עם 0.87 מיליון משולשים", "עוצמת הצלילים"]
+  },
+  "sources_flags": [
+    { "claim_he": "רצף 'המפתח למעלה, הנגר פנימה, המפתח החוצה, הפינים נופלים' בכל שער — לא ברור שיש לו מקור; צריך לסמן המחשה", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "במחשב 16:9 המשחקון נתקע בשער השני כי נקודת המגע של הנגר מחוץ למסך (S0). גם כשהוא עובד אין מיומנות: הקשות בלבד, כוכבים וציון קבועים, וחפצים שהם קופסאות. הזום בגלגלת והשמירה בעולם עובדים."
+}

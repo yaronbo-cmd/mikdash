@@ -1,0 +1,314 @@
+{
+  "row": "s0:seker1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:154 (מחוון רגל בפינה), :165 (כפתור חותם), :156 (כפתור מכסה), :160 (כפתור כד); still:phone/01-open.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:91 (חותם רדיוס 36 = 72px), :96 (אזור רגל 112px רוחב); חריג: שבבי HUD קטנים measure:profiles.phone.hud.smallTargets (40: 62x34)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:108-109 (סיבוב לפי תזוזת האצבע, רגל לפי dy)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, moved=0 (אבל גם לא מזיזה מצלמה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; cancel-mid-drag זהה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/01-open.jpg (כיוון בחצי שמאל, רגל וחותם בפינה ימנית תחתונה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/15-L2-play-mid.jpg (מכסה התעלה מתחת לפס ההוראה); still:phone640/02-ready.jpg (פס ההוראה על ראש המחוון, מד האנך על המגילה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:85 (11 מילים), :136 (16 מילים), :131" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:153 (היד חוזרת בכל הרמת אצבע עד הכיוון, ובכל תחנה מחדש)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/01-open.jpg (היד מתנדנדת על המגילה, לא על הכורובטס); code:src/game/h140/act-seker.js:131 מול :160 (\"החזיקו את הכד מעל הנקודה\" אבל זו לחיצה על כפתור קבוע בפינה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:199 + still:phone/38-edge-rapid-taps.jpg (לפני כיוון ההוראה אומרת 'עוד לא מפולס')" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:151 (נקודת האנך זזה מול הסימן), :132 (חבל מתפתל/אנך תלוי), :216 (מוט אדום/צהוב בלולאה); אבל ברמה 1 חציית הסימן מורידה נקודות בשקט (m-seker.js:66)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h140/m-seker.js:57,97 (רגל וחבל ניתנים לתיקון לפני החותם); טעות עומק וניקוז אחרי חותם סופיות (m-seker.js:81,89) — מכוון לפי כלל 31" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:134,215 (מסלול המים מוצג 3 שניות ונעלם בדיוק כשצריך לגרור את סימן הניקוז)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h140/m-seker.js:82,108 → src/game/h139/act3d.js:87-89 → src/game/h109/director.js:959-961 (−20 / −40 מהניקוד)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases (rapid-taps, release-mid-drag, cancel-mid-drag: nextTapTaken=true, אין שגיאות); code:src/game/h140/m-seker.js:112 (מדידה חוזרת בלולאה)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:phone/07-hit.jpg (עברית תקינה, סוגריים ואימוג'י במקום)" },
+        { "test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText ('המטרה' 11px); smallEssentialText (13.5px); code:src/game/h139/act3d.js:88,93 (תוויות כפתור 13px, מחוון 14px), שורת ההוראה מתכווצת עד 11px (act3d.js בלולאת update, Math.max(11,...))" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/07-hit.jpg (המילה 'מפולס!' נחתכת מאחורי פס ההוראה ומתערבבת עם האבק)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:151 (מיקום הנקודה מול הסימן + צבע); הלולאה: צבע מוט + שורת הוראה (:136)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:phone/27-burst-end-1.jpg (קרני זהב במסך מושלם) — קצב ההבהוב דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/01-open.jpg ('כורובטס', 'אנכים', 'חותם המגילה'); code:src/game/h140/act-seker.js:131-136 ('קשרים', 'ניקוז', 'המעגל לא נסגר')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:85 (אין תווית או המחשה שמחברת 'כורובטס' לשולחן העץ, ולא 'אנכים' לנקודות הירוקות); still:phone/01-open.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/11-play-end.jpg, still:phone/43-exploit-after.jpg (סיכום והישג, אין קישור חיצוני)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "צביטה וגרירת אגודל ימין לא מזיזות מצלמה בטלפון בזמן המשחקון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, moved=0" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[drag-right-half].change.lookAround=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לראות את ההר ואיפה הוא נמצא. במחשב הגלגלת עובדת, בטלפון לא.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js (canvas class h109-ui) + src/game/h109/director.js:413",
+      "fix_he": "לתת לצביטה של שתי אצבעות ולגרירה ימנית שלא נתפסה במשחקון לעבור לבמאי גם מעל משטח act3d.",
+      "retest_he": "צביטה החוצה וגרירה בחצי הימני בטלפון בזמן משחקון: המצלמה עולה וחוזרת, המצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות הוראה ארוכות (11 עד 16 מילים)",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:85" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:131" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:136" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא משפט של 11 מילים בזמן שהיד שלו כבר על המסך. הוא ינחש.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js (A.hint בלי מגבלת אורך)",
+      "fix_he": "לקצר כל הוראה ל-5 מילים לכל היותר ('סובבו אל הדגל', 'משכו את הרגל', 'הקישו על החותם'), ולהעביר את ההסבר לתמונה.",
+      "retest_he": "ספירת מילים בכל A.hint; ילד תמים מצליח צעד ראשון עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה: כורובטס, אנכים, קשרים, ניקוז",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:85,108,131-136" }
+      ],
+      "child_impact_he": "המילה הראשונה שהילד פוגש היא 'כורובטס'. אין שום דבר על המסך שאומר שזה שולחן העץ, או שהאנכים הם הנקודות הירוקות.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "תווית קצרה על החפץ בפעם הראשונה ('כורובטס = שולחן פילוס'), חץ מהמילה 'אנך' אל המשקולת, או להשתמש במילים פשוטות בהוראה.",
+      "retest_he": "צילום פתיחה: כל מונח בהוראה מחובר לחפץ על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שליטה בכפתורי צד ובמחוון בפינה, לא בעולם",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:154,156,160,165" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:62-63" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "הילד מזיז מחוון בשם 'רגל' בפינה ולוחץ על כפתורים, במקום למשוך את הרגל של השולחן עצמו. זה מרגיש כמו טופס, לא כמו עבודה (כלל 20).",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:62-63 (A.left/A.right פינות)",
+      "fix_he": "גרירה על רגל הכורובטס עצמה כדי להרים או להוריד; הקשה על המגילה עצמה כחותם; הקשה על התעלה עצמה למים.",
+      "retest_he": "בכל שלב, האצבע נוגעת בחפץ התלת־ממדי שהיא משנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התנגשויות פריסה: כפתור 'מכסה התעלה' מתחת לפס ההוראה, וב-640 הפס מכסה את ראש המחוון",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/15-L2-play-mid.jpg" },
+        { "type": "still", "ref": "phone640/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:197 (מכסה ב-y=H-234 = 126 ב-360) מול פס ההוראה ב-y 96..134 (act3d.js)" }
+      ],
+      "child_impact_he": "ברמה 2 הכפתור החשוב ביותר (המים) חצי מוסתר מאחורי הטקסט. ב-640 אייקון הרגל נעלם ומד האנך השמאלי יושב על המגילה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js (hintY=96 קבוע)",
+      "fix_he": "למקם את מכסה התעלה על התעלה בעולם, או להוריד אותו מתחת לפס; לבדוק פריסה ב-640x360.",
+      "retest_he": "צילומי רמה 2 ב-800x360 וב-640x360: אין חפיפה בין פס ההוראה לבין כפתור או מחוון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על החותם לפני הכיוון נותנת הוראה שגויה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:199" },
+        { "type": "still", "ref": "phone/38-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "ילד שלוחץ על החותם מוקדם מקבל 'עוד לא מפולס: שני האנכים על הסימנים', אבל הצעד שהוא צריך הוא לסובב אל הדגל. המחוון אפור והוא לא מבין למה הוא לא זז.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "ב-seal(): אם התחנה עוד לא מכוונת, להחזיר את הוראת הכיוון ולהזיז את היד אל אזור הכיוון.",
+      "retest_he": "הקשה על החותם בתחנה לא מכוונת: ההוראה אומרת לסובב אל הדגל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי ברמות 2 ו-3 (−20 על קשר שגוי, −40 על לולאה שלא נסגרה)",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-seker.js:82,108" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:87-89" },
+        { "type": "code", "ref": "src/game/h109/director.js:959-961" }
+      ],
+      "child_impact_he": "הילד רואה את הניקוד יורד ושומע סדק. מבחן ממד 9 אוסר ניקוד שלילי; עדיף שהטעות תעלה בנקודות שלא הרוויח.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "לא להוריד מהניקוד; להשאיר את הטעות בגיליון (קו אדום) ולתת פחות נקודות על הצעד.",
+      "retest_he": "קשר שגוי ברמה 2: הניקוד לא יורד, הטעות נראית בגיליון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 מסלול המים מוצג 3 שניות ונעלם כשצריך לגרור את סימן הניקוז",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:134" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:215" }
+      ],
+      "child_impact_he": "ילד שקרא את ההוראה הארוכה בזמן שהמים זרמו מפספס את התשובה ונאלץ לנחש. זה מבחן זיכרון עם שעון, לא מבחן שיפוט.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "להשאיר את קו המים גלוי עד שהסימן נחתם, או לאפשר עוד מזיגה מהכד.",
+      "retest_he": "רמה 3: קו המים נראה כל זמן שגוררים את הסימן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן: תוויות כפתור 13px, מחוון 14px, ההוראה מתכווצת עד 11px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (13.5px), smallText ('המטרה' 11px)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:88,93 (תוויות 14/13px) ושורת ההוראה Math.max(11,...)" }
+      ],
+      "child_impact_he": "בטלפון בגודל אמיתי 'חותם המגילה' ו'רגל' קטנים, וההוראה הארוכה של הלולאה תתכווץ ותהיה קשה לקריאה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:88,93",
+      "fix_he": "תוויות 16px; לקצר את ההוראות במקום לכווץ אותן; מינימום 16px לשורת ההוראה בנייד.",
+      "retest_he": "מדידת HUD בטלפון: אין טקסט חיוני מתחת ל-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מפולס!' נחתך מאחורי פס ההוראה, והאבק מכסה את השולחן",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:167 (y=H*0.36)" }
+      ],
+      "child_impact_he": "רגע ההצלחה קורה, אבל המילה חצי מוסתרת והענן מסתיר את האנכים שהוא בדיוק יישר.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להוריד את המילה מתחת לפס, ולהקטין או להזיז את האבק כך שלא יכסה את החפץ יותר מחצי שנייה.",
+      "retest_he": "רצף הפגיעה: המילה קריאה כולה, השולחן נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 חציית הסימן מורידה נקודות בשקט",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-seker.js:64,66 (40/20/10 לפי מספר חציות)" }
+      ],
+      "child_impact_he": "הילד מקבל +20 במקום +40 ולא יודע למה. אין סימן שהוא 'עבר את הסימן' ולכן אין במה להשתפר.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "הבהוב קטן על המד ומילה ('עברת!') בכל חצייה, והסבר קצר בציון.",
+      "retest_he": "יישור עם שתי חציות: רואים מה קרה ברגע החצייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז חוזרת בכל הרמת אצבע ובכל תחנה",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:153,166" },
+        { "type": "still", "ref": "phone/09-play-sealed.jpg" }
+      ],
+      "child_impact_he": "אחרי שהילד כבר כיוון פעם אחת, היד חוזרת לנדנד על המגילה בכל תחנה. זה מרגיש מתנשא.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js A.hand",
+      "fix_he": "להראות את היד רק עד הפעם הראשונה שהפעולה הצליחה, ולהחזיר אותה רק אחרי כמה שניות בלי תנועה.",
+      "retest_he": "תחנה 2: אין יד אם הכיוון הצליח בתחנה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה של הכד לא תואמת את המחווה",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:131 ('החזיקו את הכד מעל הנקודה המסומנת')" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:160,198 (כפתור קבוע בפינה, לחיצה ארוכה 1.5 שניות)" }
+      ],
+      "child_impact_he": "הילד ינסה לגרור את הכד אל הנקודה, ושום דבר לא יקרה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "או שגוררים את הכד אל הנקודה בעולם, או שההוראה אומרת 'לחצו והחזיקו על הכד'.",
+      "retest_he": "רמה 3: ילד תמים מזרים מים בניסיון הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מרווח צר בין החותם לבין מחוון הרגל, ושבבי HUD מתחת ל-48px",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:196 (חותם x=R.x-96, רדיוס 36) מול :96 (רגל |dx|<=56): מרווח 4px" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (40: 62x34), tightGaps (5-6px)" }
+      ],
+      "child_impact_he": "אגודל גדול שמנסה לתפוס את המחוון יכול ללחוץ על החותם, ולהפך.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:63",
+      "fix_he": "להרחיק את החותם לפחות 8px מאזור המחוון; להגדיל את שבבי HUD או לא לעשות אותם לחיצים.",
+      "retest_he": "מדידת אזורי המגע: מרווח 8px לפחות.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המדים של שני האנכים (נקודה ירוקה מול קו צהוב) ברורים בטלפון, ואין מצב תקוע: שחרור אצבע והקשות מהירות לא שוברים כלום (edge).",
+    "worst": "10 השניות הראשונות: משפט של 11 מילים עם המילה 'כורובטס', יד שמתנדנדת על המגילה, ומחוון ריק בפינה. ילד בן 9 לא יודע מה החפץ ומה לגרור.",
+    "prototype": "השליטה דרך כפתורים ומחוון בפינות על משטח דו־ממדי, מגילה ריקה וגדולה בשמאל, וכפתור מים שמתנגש בפס ההוראה ברמה 2: זה נראה כמו כלי פיתוח, לא כמו עבודה בעולם.",
+    "needs_live": [
+      "האם ילד מבין את הקשר בין מחוון 'רגל' לבין תנועת האנכים בלי הסבר",
+      "האם הנדנוד של הרוח ברמה 2 מתסכל לפני שהוא מגלה את המים",
+      "נוחות האגודל במחוון האנכי בטלפון אמיתי",
+      "קריאות טקסט של 11-14px על מסך טלפון אמיתי",
+      "קצב ההבהוב של מסך 'מושלם!'",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכורובטס (כלי פילוס רומי לפי ויטרוביוס) מוצג ככלי סקר ההר בתכנון המקדש, בלי סימון 'המחשה' במשחק. גם מדידת העומק בחבל מסומנת בקוד כ'הרחבה של המשחק'.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; src/game/h140/m-seker.js:3-4",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון עובד ולא נתקע, אבל ילד בן 9 בטלפון נתקל מיד במשפט ארוך עם מילה לא מוכרת ובשליטה דרך מחוון וכפתורים בפינות. ברמות 2-3 יש ניקוד שלילי, מסלול מים שנעלם אחרי 3 שניות וכפתור שמוסתר בפס ההוראה, ובטלפון אין צביטה למבט על. לא מאושר."
+}

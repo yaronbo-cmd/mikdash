@@ -1,0 +1,122 @@
+{
+  "row": "s9:sikra1", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h132/sikra.js:297-298 (הגובה נמדד יחסית לנקודת הנגיעה, h=0 הוא תמיד הגובה הנכון); code:src/game/h132/sikra-model.js:198. הקצב (חלון הפינה) והרטיבות (חלון האדום) הם משתנים אמיתיים, אבל הגובה, המדד הראשי באפיון, מושג בהחזקת אצבע במקום" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/02-ready.jpg (יד־רמז על מוט דק בפינה, בלי שורה); אפיון: אין טקסט הסבר. דורש בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "measure:profiles.phone.play.scriptLog = 'stars 3 … perfect screen … הקפה אחת!' — בוט שמחזיק אגודל קבוע ונוגע פעם אחת בקערה קיבל מושלם ברמה 1" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "still:phone/27-reentry.jpg (כניסה חוזרת פותחת שוב את המדידה)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h132/sikra.js:135-141 (380+900 מ״ש נעילה אחרי כל יתד) ו-sikra-model.js:80-85 (המדידה לא יכולה להיכשל: גרירה ונגיעה בלי דיוק)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstStateChange.dWallMs=115 (הערכה בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h132/sikra.js:133-141 (A.busy כ-1.3 שניות אחרי כל יתד)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h132/sikra.js:225,227 (X.hit + X.quick + צליל + רטט); still:phone/08-hit.jpg (+40)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h132/sikra.js:225 (40: gold + quick; 20: good בלבד)" },
+        { "test_he": "תגובת ההצלחה בזמן (כלל 64: בתוך עשירית שנייה)", "result": "fail", "evidence": "code:src/game/h132/sikra.js:39 RW_WAIT 0.9, :38 CALM 3, :217-219 (כל פרס מחכה 0.9 שנייה, ופרס בתוך 3 שניות מהפסד נזרק בשקט)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h132/sikra.js:370; code:src/game/h109/director.js:1022-1024; measure:profiles.phone.play.events 'perfect screen … הקפה אחת!'" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/11-burst-hit-1.jpg … pc/18-burst-hit-8.jpg (כתמי הזהב יושבים על הקו שמאחור, הקשת והקערה גלויות לאורך 700 מ״ש)" }
+      ] },
+    "3": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h132/sikra3d.js:203-205,210-211,225-228 (מוט = גליל 6 פאות, קשת = חצי טורוס 5×10, סולם = קופסאות); still:pc/10-hit.jpg (הקשת נראית כקו כהה דק)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/10-hit.jpg, still:pc/20-miss-2s.jpg (פאת הגוש לבנה וחלקה כמו פלסטיק, בלי טיח או אבן; העץ והקערה כן נבדלים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "unknown", "evidence": "code:src/game/h132/sikra3d.js:220-251 (כלים פרוצדורליים קטנים; לא מוכח placeholder בגודל העבודה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/02-ready.jpg (מוט המדידה ושישה החריצים לא קריאים: מקל דק בפינה); הקערה והקשת קריאות ב-still:phone/08-hit.jpg" },
+        { "test_he": "דמויות מהסט החדש", "result": "pass", "evidence": "still:phone/08-hit.jpg; code:src/game/h132/sikra.js:155-157 (gang, variant kohen)" },
+        { "test_he": "בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/10-hit.jpg, still:pc/20-miss-2s.jpg (העובד הולך וידיו לצדי הגוף, המוט עומד לידו ולא בידיו); code:src/game/h132/sikra.js:312 (זוויות ידיים קבועות), :318 (בסיס המוט צעד לפניו). העוזר על הסולם עם פטיש: still:pc/09-play-mid.jpg — עובר" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h132/sikra-model.js:55,58,60,93,102 (רמה 2: ארבעה קירות, שלוש פינות, סגירה, פגמים במערב, נקודות דלילות); :184 (רמה 3: ייבוש בשמש)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h132/sikra3d.js:255-260 (נקודות דלילות בצפון), אבל code:src/game/h132/sikra.js:297-298 — הגובה יחסי לנגיעה, ולכן הנקודות לא עוזרות ולא חסרות" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h132/sikra-model.js:55,58 (מ-31 אמות ופינה אחת ל-120 אמות, 3 פינות, סגירה ופגמים בבת אחת); רמה 3 רק מוסיפה קצב ייבוש SK.SUN=0.012 (:47)" }
+      ] },
+    "11": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h132/sikra3d.js:279-280 (knock, clay); :293 hum לפי הקצב" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:870 ('perfect' עולה עם הרצף); code:src/game/h132/sikra.js:227,237 (pluck לפינה ולסגירה); :247 wet בטבילה בזמן" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h132/sikra3d.js:281,286 (drop, snap); X.loss crack (shared.md §6)" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/h132/sikra.js:370 (X.perfect fanfare רק בסיום מושלם); סיום לא מושלם: דרך J.result של הבמאי, לא נבדק" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:870-871 (מילה פעם ברבע שנייה); hum אחד" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h132/sikra3d.js:265,274 (muted())" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h132/sikra.js:61-62 (רמה לכל ביקור); code:src/game/h109/director.js:1040 (★★★ נספר · X מתוך 3)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "still:pc/21-end.jpg, still:phone/25-end.jpg (הקו האדום על הגוש); code:src/game/h132/sikra3d.js:301-325 (הקו והפגמים נשמרים ומצוירים אחרי טעינה)" },
+        { "test_he": "שיא אישי ורואים שיפור", "result": "unknown", "evidence": "still:pc/19-miss.jpg ('שיא 4' בצ'יפ הרצף); still:phone/26-after-end.jpg מציג '0 נקודות' עם 3 כוכבים — כנראה ספירה שהוקפאה בצילום" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h132/sikra.js:297-298 — ברמה 1 אין כמעט מה לשפר: החזקה קבועה נותנת מושלם (measure:profiles.phone.play.scriptLog)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הגובה, המדד הראשי, מושג בהחזקת אצבע במקום", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/sikra.js:297-298" }, { "type": "code", "ref": "src/game/h132/sikra-model.js:198" }, { "type": "measure", "ref": "profiles.phone.play.scriptLog: 'stars 3 … perfectCorners 1', events 'perfect screen … הקפה אחת!'" } ],
+      "child_impact_he": "הגובה הנכון הוא תמיד הגובה שבו נגעת. ילד שמחזיק את האגודל יציב מקבל 40 על כל קטע ומסך מושלם בלי להסתכל על הקו או על נקודות הפחם. הנקודות הן קישוט. בעכבר זה עוד יותר קל: העכבר עומד במקום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחבר את הגובה לעולם ולא לנגיעה: נגיעה חוזרת ממשיכה מגובה הקשת הנוכחי ולא מאפס; להוסיף נדנוד של המוט לפי הקצב ושיפוע קל של רצפת ההליכה שצריך לתקן; הנקודות על הקיר הן היעד האמיתי.",
+      "retest_he": "בוט שמחזיק אגודל קבוע לא מקבל יותר מ-2 כוכבים ברמה 1; ילד שעוקב אחרי הנקודות מקבל יותר.", "needs_live": false },
+    { "title_he": "שלב המדידה בלי כישור ובלי כישלון", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/sikra.js:452 (המוט נתפס מ-80% גרירה)" }, { "type": "code", "ref": "src/game/h132/sikra.js:451 (נגיעה בטווח 64px)" }, { "type": "code", "ref": "src/game/h132/sikra-model.js:80-85 (אין מצב טעות)" } ],
+      "child_impact_he": "גוררים מקל ונוגעים בו, ומקבלים +10. אין מה לפספס ואין מה לשפר. זה כ-15 שניות מתוך משחקון קצר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת למדידה משתנה אמיתי: לעצור את המוט בדיוק על השפה (מהר מדי: הוא מחליק), או לספור שישה חריצים ולבחור את השישי; יתד עקומה נראית ועוברת לגובה הקו.",
+      "retest_he": "יש ציון שונה למדידה מדויקת ולמדידה מרושלת, ורואים את ההבדל ביתד.", "needs_live": false },
+    { "title_he": "הפרס מחכה 0.9 שנייה, ואחרי הפסד נזרק בשקט", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/sikra.js:38-39 (CALM 3, RW_WAIT 0.9)" }, { "type": "code", "ref": "src/game/h132/sikra.js:217-219" } ],
+      "child_impact_he": "קטע מושלם מקבל 'מושלם!' כמעט שנייה אחרי שעבר. קטע מושלם בתוך 3 שניות מטעות לא מקבל שום תגובה, והילד לא יודע שהצליח.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להראות את הפרס מיד (כלל 64), ובמקרה של הפסד קרוב להציג את שניהם בצדדים שונים או לסמן את הקטע בזהב על הקיר בלי מילה.",
+      "retest_he": "ברצף הפריימים: הבזק ומילה תוך 100 מ״ש מסוף הקטע; קטע טוב אחרי טעות עדיין מסומן.", "needs_live": false },
+    { "title_he": "העובד לא מחזיק את המוט, העוזר לא מחזיק את המטלית", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/10-hit.jpg" }, { "type": "still", "ref": "pc/20-miss-2s.jpg" }, { "type": "code", "ref": "src/game/h132/sikra.js:312,318,335" } ],
+      "child_impact_he": "הכוהן הולך וידיו לצדי הגוף, והמוט עם הקשת צף לידו. נראה שהקו מצטייר לבד.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h109/kit.js (createGang, תנוחות קבועות)",
+      "fix_he": "לחבר את המוט לעצם היד של הדמות (או IK פשוט לשתי הידיים), והקשת זזה עם הידיים כשמשנים גובה; המטלית ביד העוזר.",
+      "retest_he": "בצילום הליכה: שתי הידיים על המוט; בגובה שונה הידיים זזות.", "needs_live": false },
+    { "title_he": "הכלים והגוש נראים כאבטיפוס", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/sikra3d.js:203-205,210-211,225-228" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "pc/10-hit.jpg" } ],
+      "child_impact_he": "הקשת היא חצי טבעת דקה, המוט והסולם מקופסאות וגלילים, ומוט המדידה עם שישה החריצים לא נראה בטלפון. פאת הגוש לבנה וחלקה כמו פלסטיק, כך שהקו האדום לא מרגיש מודפס על אבן.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h132/sikra3d.js:200-251",
+      "fix_he": "קשת צבע עם עץ מעוקל וחוט עבה רווי, מוט מדידה עבה עם חריצים בולטים ומקרו קצר בזמן המדידה, טקסטורת טיח או אבן לפאה שהקו נספג בה.",
+      "retest_he": "ב-800×360: מזהים את הקשת, את החריצים ואת חומר הקיר בלי הסבר.", "needs_live": false },
+    { "title_he": "קפיצה גדולה מרמה 1 לרמה 2, ורמה 3 רק מספר", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/sikra-model.js:55,58,93,102" }, { "type": "code", "ref": "src/game/h132/sikra-model.js:47,184" }, { "type": "measure", "ref": "levels[*].skipped='row time budget'" } ],
+      "child_impact_he": "רמה 1: קיר אחד ופינה אחת, כ-10 שניות קו. רמה 2: פי ארבעה אורך, שלוש פינות, סגירה, פגמים ונקודות דלילות בבת אחת. רמה 3 רק מייבשת מהר יותר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לפרוס: רמה 2 שני קירות ופינה אחת עם פגם אחד; רמה 3 הסיבוב המלא עם סגירה וייבוש. או להוסיף לרמה 3 כלל חדש ולא רק קצב.",
+      "retest_he": "צילומי רמות 2 ו-3 (חסרים כעת); ילד שעבר רמה 1 מקבל 2 כוכבים ומעלה ברמה 2.", "needs_live": true },
+    { "title_he": "בהחטאה בפינה לא נראית מילת ההפסד, וזוהר הפרס הקודם עוד על המסך", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/19-miss.jpg" }, { "type": "still", "ref": "pc/20-miss-2s.jpg" }, { "type": "code", "ref": "src/game/h132/sikra.js:204 (hushRewards מסתיר רק .jx-n,.jx-f)" } ],
+      "child_impact_he": "ברגע הרווח בפינה רואים כתמי זהב של פרס, ולא את 'רווח בקו'. אחרי 2 שניות הרווח נראה בקיר אבל בלי מילה.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:959 (X.loss)",
+      "fix_he": "בהפסד לכבות גם את כתמי הזהב, ולהראות את המילה ליד הקשת מיד.",
+      "retest_he": "רצף פריימים סביב הפסד בפינה: אין זהב, יש מילה תוך 100 מ״ש.", "needs_live": true },
+    { "title_he": "צורות שקופות כמו רפאים על הקיר", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/09-play-mid.jpg" }, { "type": "still", "ref": "pc/20-miss-2s.jpg" }, { "type": "guess", "ref": "כנראה דמויות או פיגומים בדעיכה של שער הדמויות" } ],
+      "child_impact_he": "רואים צלליות חצי שקופות של עצים ודמויות דרך הקיר. נראה כמו תקלה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "להסתיר מיד במקום לדעוך, או לדעוך רק מחוץ לפריים העבודה.",
+      "retest_he": "צילומי הליכה וסוף פינה בלי צורות שקופות.", "needs_live": false },
+    { "title_he": "מסך הסיכום מציג 0 נקודות עם 3 כוכבים", "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/26-after-end.jpg" }, { "type": "still", "ref": "pc/22-after-end.jpg" }, { "type": "code", "ref": "src/game/base141/ui.js:458 (מתחיל מ-0)" } ],
+      "child_impact_he": "אם הספירה באמת לא עולה, ילד שקיבל מושלם רואה 0 נקודות. כנראה ספירה שהוקפאה בצילום.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "לבדוק בחי; אם זה אמיתי, להראות את מספר הנקודות של המשחקון.",
+      "retest_he": "צילום 3 שניות אחרי פתיחת הסיכום: המספר שווה לנקודות שנצברו.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "חלון הצבע: החוט מחליף צבע מכהה לאדום מנצנץ לוורוד, עם צליל ורטט, וטבילה מוקדמת מטפטפת. זו החלטת תזמון אמיתית בעולם, יחד עם הבלימה לפני פינה. והקו נשאר על הגוש לתמיד.",
+    "worst": "הגובה נמדד ממקום הנגיעה, ולכן החזקת אצבע במקום נותנת מושלם. הבוט קיבל 3 כוכבים ומסך 'הקפה אחת!' ברמה 1.",
+    "prototype": "המדידה (גרירה ונגיעה בלי סיכון), הכוהן שהולך בידיים ריקות ליד מוט צף, קשת מחצי טבעת, ופאת גוש לבנה חלקה.",
+    "needs_live": [ "האם ילד ירצה לשחק שוב", "תחושת הקצב בגרירה ימינה וכיול 110/160 פיקסלים", "שתי אגודלים יחד בטלפון: נוחות ונגיעה בקערה תוך כדי הליכה", "עוצמת הצלילים וה-hum", "מילת 'מושלם!' באמת מופיעה (בצילומים האנימציה מוקפאת)", "ספירת הנקודות במסך הסיכום", "רמות 2 ו-3 (לא צולמו)", "האם הקפיצה לרמה 2 היא קיר קושי" ]
+  },
+  "sources_flags": [
+    { "claim_he": "הקשת, נקודות הפחם והקערה מסומנות המחשה באפיון; ממה עשויה הסיקרא מסומן 'לא נבדק'. כדאי לוודא שהמשחק לא מציג אותם כעובדה.", "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן המחשה או טיוטה'; shlav-09-he.md:511", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "על הנייר המכניקה טובה: קצב, בלימה בפינה ותזמון צבע. אבל הגובה, המדד הראשי, מושג בהחזקת אצבע במקום, והמדידה בלי סיכון. המראה של הכלים והתנוחה של הכוהן עוד אבטיפוס, ורמות 2 ו-3 לא צולמו. לא מאושר."
+}

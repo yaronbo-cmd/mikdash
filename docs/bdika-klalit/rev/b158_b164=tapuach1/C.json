@@ -1,0 +1,266 @@
+{
+  "row": "b158:b164=tapuach1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מיקום, סיבוב, כיוון ואורך החלקה)", "result": "pass", "evidence": "code:src/game/h158/m-tapuach.js:94 (swipe לפי כיוון ואורך) ; code:src/game/h158/act-tapuach.js:64-68 (k לפי אורך ההחלקה) ; code:src/game/h158/m-tapuach.js:61 (put/canPut)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת הוראה של כ-15 מילים; משבצות הצדדים לא נראות בפריים) ; code:src/game/h158/act-tapuach.js:90 (שני כפתורי חץ סיבוב: 'סיבוב' ו'לסובב')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-tapuach.js:74,134-136 (שליחת כל השרידים לסובב = 10+120=130/160=0.81 → 3 כוכבים) ; code:src/game/h158/m-tapuach.js:121 (תנאי החרוט נסתר: גובה מרכז וחלק 0.86)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:28-103 (אין כפתור/מחווה להתחלה מחדש או לביטול הנחה; שריד שהונח לא מורם שוב: act-tapuach.js:109 מדלג על p.at)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h158/m-tapuach.js:94 + הרצת המודל הטהור בנוד (לא המשחק): רמה 1 צריכה כ-94 עד 154 החלקות של משבצת, רמה 3 כ-290 בהחלקות קצרות" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות, אין קלט אמיתי) ; code:src/game/h158/act-tapuach.js:96 (קו ההחלקה מצויר מיד)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:42-52 (claim בלי נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:59 (thud + רטט 12 + אבק בהנחה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב' בכל צעד", "result": "fail", "evidence": "code:src/game/h158/m-tapuach.js:72-76,127-130 (ציון רק בסוף כל חלק; אין דירוג להחלקה או להנחה) ; code:src/game/h139/act3d.js:75 (המילה 'מדויק!' רק על gold בסוף)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק כש-perfect ו-3 כוכבים) ; code:src/game/h158/act-tapuach.js:82" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" },
+        { "test_he": "המצב לא משתנה בשקט", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:111 (העמודות קופצות לגובה החדש בלי אנימציה) ; code:src/game/h158/act-tapuach.js:58,79,80 (הנחה שגויה, שפיכה ונגיעה במקום המערכה: בלי צליל)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ פעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:31 (האפר = 81 קופסאות BoxGeometry בצבע אחד) ; code:src/game/h158/act-tapuach.js:106 (השרידים = קוביות עם לוחית אפורה) ; still:pc/08-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (האפר והאבן של ראש המזבח כמעט באותו צבע; השרידים נראים כארגזי עץ חומים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:31,33,34,106 ; code:src/game/h158/world158.js:19 (התוצאה בעולם = ConeGeometry חשוף) ; code:src/game/h158/act-tapuach.js:91 (השריד הנגרר מצויר כאמוג'י ⬛)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (רואים רצפת אריחים וקוביות; לא אפר ולא שרידים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:166 (X.kohen(false)) ; still:pc/08-play-mid.jpg (אין אף דמות במשחקון)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h158/m-tapuach.js:104 (מפולת בדחיפה כבדה מרמה 2) ; code:src/game/h158/m-tapuach.js:19-21 (4 שרידים ומילוי מדויק של 7×2)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h158/m-tapuach.js:19-21 (אותה ערכת שרידים כמו רמה 2) ; code:src/game/h158/m-tapuach.js:13 (רק יעד גובה 3.6 במקום 2.8 ויותר אפר)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:91 (תצוגת המשבצות זהב/אדום זהה בכל הרמות) ; code:src/game/h158/act-tapuach.js:104 (אותו סוג רמז)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/h158/m-tapuach.js:121 + הרצת המודל בנוד: ברמה 3 החלקות באורך בינוני נתקעות בגובה 3.2 מתחת ליעד 3.6 גם אחרי אלפי החלקות; רק החלקות קצרות מגיעות. דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:48 (הרמת שריד בלי צליל; רק כפתור הסיבוב משמיע ui בשורה 46)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:59 (thud) ; code:src/game/h158/act-tapuach.js:69 (whoosh להחלקה)" },
+        { "test_he": "צליל ייחודי למושלם (שונה מטוב)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:75 (gold ו-good מקבלים אותו צליל 'good'; למשחקון אין VOICE משלו act3d.js:30)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:58 (bounce בלי צליל) ; :80 (אפר על מקום המערכה בלי צליל) ; :47 (שליחה לסובב = אותו thud של הנחה מוצלחת). רק מפולת מקבלת crack (:69)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:81 (chime) ; code:src/game/h157/kit157.js:79 (X.perfect עם fanfare למושלם)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h158/m-tapuach.js:127-130 (שלושה אירועי ניקוד באותו פריים → שלושה 'good' + ting + chime) ; code:src/game/h139/act3d.js:71-76" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h158/plan158.js:143 (3 כוכבים פותחים את הרמה הבאה)" },
+        { "test_he": "שיא אישי / רואים שיפור", "result": "unknown", "evidence": "code:src/game/h158/plan158.js:139 (best נשמר בכוכבים בלבד; לא נמצא בקוד המשחקון מקום שמציג גובה חרוט קודם)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h158/world158.js:19 (חרוט על המזבח בגובה לפי out.cone) ; code:src/game/h158/plan158.js:153" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "pass", "evidence": "code:src/game/h158/m-tapuach.js:20-21,33 (סדר השרידים ופיזור האפר משתנים לפי מספר הביקור)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האפר הוא רשת של 81 קופסאות שטוחות: נראה כמו רצפת אריחים, לא אפר",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:31" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:111" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/10-edge-release-mid-drag.jpg" } ],
+      "child_impact_he": "הילד רואה לוח משבצות בצבע של אבן, לא ערמת אפר. החרוט שהוא בונה יהיה מדרגות של עמודים מרובעים. אין תחושה של אבקה שזורמת.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box הוא כלי הבנייה של כל המשחקונים בגל הזה)",
+      "fix_he": "רשת גובה אחת (PlaneGeometry מעוותת ומוחלקת) עם חומר אפר אפור-לבן מגורען, גחלים קטנות, וחלקיקי אבק כשהאפר זז. בלי קווי משבצות.",
+      "retest_he": "צילום 800×360 באמצע שלב החרוט: ילד מזהה 'ערמת אפר' בלי הסבר; אין קווי רשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השרידים הם קוביות עם לוחית אפורה, והשריד הנגרר מצויר כאמוג'י ⬛",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:106" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:91" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "החפצים שגוררים נראים כמו ארגזי קרטון חומים. בזמן הגרירה מופיע ריבוע שחור במקום הצורה עצמה, כך שקשה לדעת איך השריד מסובב.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "מודל לכל צורה (גוש שרוף ומפויח מכוסה אפר, בלי בשר), והשריד עצמו בתלת־ממד נגרר מעל האצבע במקום האמוג'י.",
+      "retest_he": "צילום רגע גרירה: רואים את צורת השריד המסובב מעל האצבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון משבצות הצדדים (יעד ההנחה) מוסתרות מתחת לשורת ההוראה והפס העליון",
+      "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/world/grid.js:2299 (cam קבוע)" } ],
+      "child_impact_he": "במחשב רואים את 12 המשבצות הכהות למעלה משמאל. בטלפון הן לא נראות בכלל: הילד מתבקש לגרור 'אל צדי המזבח' ולא רואה לאן.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:164 (X.shot עם eye/aim קבועים, בלי התאמה ליחס המסך)",
+      "fix_he": "לכוון את המצלמה כך שהשדה והצדדים יחד בתוך האזור הפנוי מתחת ל-HUD בכל יחס מסך, או להזיז את השורה (A.hintY).",
+      "retest_he": "צילום 800×360 ו-640×360 בשלב ההנחה: כל משבצות הצדדים גלויות ולא מתחת לשום פס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'סיבוב' ו'לסובב': שני כפתורי חץ כמעט זהים, והשני מעלים את השריד ומוריד ניקוד",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:90" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:47" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד קורא 'לסובב' כמו 'לסובב את החלק', לוחץ, והשריד נעלם לתמיד (נשלח לסובב) עם פחות נקודות. אין ביטול.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לשלוח לסובב בגרירה בעולם אל הסובב (מקום אמיתי), עם שם 'אל הסובב' ותמונה שלו, ולא כפתור חץ. אפשרות ביטול.",
+      "retest_he": "ילד בלי הסבר: לא שולח שריד לסובב בטעות בשלושה ניסיונות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מד לחרוט: התנאי לסיום נסתר (גובה מרכז וחלק 86% באמצע)",
+      "dim": 2, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-tapuach.js:121" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:97" } ],
+      "child_impact_he": "הילד מחליק ומחליק ולא יודע כמה חסר ולמה זה לא נגמר. אם 86% לא מתקיים בגלל אפר בפינה, אין שום סימן איפה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "סימן גובה יעד בעולם (טבעת או מוט מעל המרכז), וזוהר עדין על משבצות אפר שעוד רחוקות מהמרכז.",
+      "retest_he": "ברצף צילומים של שלב החרוט רואים את ההתקדמות לעבר היעד ואת האפר שעוד חסר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב החרוט הוא אותה החלקה עשרות פעמים",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-tapuach.js:94" }, { "type": "guess", "ref": "הרצת המודל הטהור בנוד (לא המשחק): 94–154 החלקות משבצת ברמה 1, כ-290 ברמה 3; ההחלקה במשחק רחבה 3 משבצות, אז אולי שליש מזה" } ],
+      "child_impact_he": "אחרי ההנחה, דקות של אותה תנועה בלי אירוע חדש. אין מתח, רוגע ושיא (כלל 35).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "פחות משבצות ויותר חומר בכל דחיפה, או כלי (מגרפה) שאוסף ושופך; אירוע באמצע (גחלת שצריך לעקוף).",
+      "retest_he": "ספירת החלקות בהרצה חיה: עד כ-15 לרמה 1.",
+      "needs_live": true
+    },
+    {
+      "title_he": "האפר קופץ לגובה החדש בלי גל: ההחלקה מורגשת רק בצליל",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:111" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:69" } ],
+      "child_impact_he": "האיפיון מבטיח 'גל אפר'. בפועל העמודות משנות גובה בבת אחת. אין אבק, אין זרימה, אין משקל.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אנימציית מעבר של 200–300 מ\"ש לאורך כיוון ההחלקה, אבק בקצה הגל, ודחיפה כבדה זזה באיחור.",
+      "retest_he": "רצף 8 פריימים סביב החלקה: רואים את הגל עובר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעויות שקטות: הנחה שלא נכנסת, אפר על מקום המערכה ושפיכה בלי צליל; שליחה לסובב נשמעת כמו הצלחה",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:58" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:79-80" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:47" } ],
+      "child_impact_he": "באוזן אין הבדל בין טוב לרע. הטקסט הקטן שעף נעלם תוך 1.4 שניות.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל דחייה רך ל-bounce, צליל אזהרה לאפר על מקום המערכה, צליל נפילה לשפיכה, וצליל אחר לסובב.",
+      "retest_he": "יומן הצלילים מראה שם שונה לכל אחד מהמצבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' לצעד: כל הניקוד והחגיגות נורים יחד בסוף",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-tapuach.js:72-76" }, { "type": "code", "ref": "src/game/h158/m-tapuach.js:127-130" }, { "type": "code", "ref": "src/game/h139/act3d.js:71-76" } ],
+      "child_impact_he": "הנחה מדויקת או החלקה טובה לא מקבלות דירוג. בסוף מגיעים שלושה ניקודים, שלושה צלילים ומילה באותו רגע, ואי אפשר להבין על מה כל אחד.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:75 (drain מפעיל quick רק על gold)",
+      "fix_he": "ציון לכל שריד שהונח (בלי סיבוב מיותר = זהב), ופרסים בסוף אחד אחרי השני עם הסבר קצר.",
+      "retest_he": "צעד מושלם מראה בתוך 100 מ\"ש הבזק, צליל, 'מושלם!' ורצף עולה (כלל 64).",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושה כוכבים בלי לפתור את הפאזל: הכול לסובב עדיין נותן 81%",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-tapuach.js:74" }, { "type": "code", "ref": "src/game/h158/m-tapuach.js:134-136" }, { "type": "code", "ref": "src/game/h158/plan158.js:143" }, { "type": "guess", "ref": "הרצת המודל בנוד: 10+40+40+40=130/160, stars=3" } ],
+      "child_impact_he": "ילד שמגלה שהכפתור מעלים שרידים מדלג על כל חלק ההנחה, מקבל 3 כוכבים ועולה רמה. ברמה 1 גם ציון 'החרוט' (בלי מפולות) ניתן תמיד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "3 כוכבים רק אם לכל היותר שריד אחד לסובב; ציון החרוט לפי דיוק הצורה ולא רק היעדר מפולת.",
+      "retest_he": "הרצת מודל: כל השרידים לסובב → לכל היותר 2 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 לא מוסיפה כלל: אותם שרידים כמו רמה 2, רק חרוט גבוה יותר; העזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-tapuach.js:13,19-21" }, { "type": "code", "ref": "src/game/h158/act-tapuach.js:91" }, { "type": "measure", "ref": "levels[*].skipped='row time budget'" } ],
+      "child_impact_he": "ברמה 3 עושים אותו דבר עם מספר גדול יותר. סימון הנחיתה בזהב ואדום נשאר בכל הרמות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 3: כלל חדש מהמקורות (למשל אפר חם שאסור לגעת בו בגחלים, או שריד שלא נכנס וחייב סובב), ובלי צל הנחיתה.",
+      "retest_he": "צילומי רמה 2 ו-3 נבדלים ויש כלל חדש בקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 עלולה להיתקע: בהחלקות בינוניות החרוט נעצר מתחת ליעד, ואין מד שמראה את זה",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-tapuach.js:83-90 (relax מחזיר אפר במדרון 1.15)" }, { "type": "guess", "ref": "הרצת המודל בנוד: k=0.5 נעצר בגובה 3.20 מתוך 3.6 אחרי 6500 החלקות; k=0.35 מצליח" } ],
+      "child_impact_he": "ילד ממשיך להחליק והחרוט לא עולה, בלי לדעת שצריך החלקות קצרות יותר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "מד גובה, ומשוב בעולם כשהאפר גולש חזרה ('קצר יותר').",
+      "retest_he": "שלושה ילדים מסיימים רמה 3 בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סימני אתר צהובים ורשת גלויה: מקומות המערכות הם לוחות צהובים, והצדדים משבצות אפורות",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:33-34" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "המסך נראה כמו לוח משחק, לא כמו ראש מזבח. סותר כלל 9 (בלי סימונים צהובים) וכלל 57 (בלי רשת).",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "מקום המערכה: אבנים מושחרות ועצים מוכנים; הצדדים: שוליים אמיתיים של המזבח, היעד מוצג רק בזמן גרירה.",
+      "retest_he": "מבט בשלב ההנחה: אין משבצות ואין לוחות צהובים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה שנשארת בעולם היא חרוט פרימיטיבי חלק",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/world158.js:19" } ],
+      "child_impact_he": "מה שבנה נשאר, וזה טוב, אבל נראה כמו קונוס פלסטיק אפור עם 12 פאות, לא תפוח אפר.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h158/world158.js:18-24",
+      "fix_he": "לשמור את רשת הגובה שהילד בנה ולהציג אותה בעולם באותו חומר אפר.",
+      "retest_he": "אחרי סיום וטעינה: מבט מלמעלה מראה את הערמה כפי שנבנתה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין אף דמות שעובדת: האפר זז מעצמו",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:166" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "אין כהן עם מגרפה. יד בלתי נראית מזיזה קוביות.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:166 (X.kohen(false) לכל משחקוני act3d)",
+      "fix_he": "כהן בצד השדה (שליש שמאלי) עם מגרפה, שמבצע את ההחלקה באנימציה קצרה.",
+      "retest_he": "צילום אמצע: דמות בתנוחת עבודה ליד האפר, לא מסתירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ערמת עצים צולבת עומדת בדיוק במרכז, במקום שבו צריך לבנות את החרוט",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "guess", "ref": "המקור שלה לא נמצא בקוד המשחקון; כנראה חפץ עולם" } ],
+      "child_impact_he": "הילד מתבקש לערום אפר באמצע ורואה שם עצים: מבלבל.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להסתיר את החפץ בזמן המשחקון (quiet) או להזיז אותו.",
+      "retest_he": "צילום שלב החרוט: מרכז השדה פנוי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון בשני חלקים טוב: פאזל הנחה קטן ואמיתי (רמות 2–3 מילוי מדויק של 7×2, m-tapuach.js:19-21), ואחריו חומר שמתנהג לפי זווית מנוחה ומפולת בדחיפה כבדה (m-tapuach.js:104). והתוצאה נשארת על המזבח (world158.js:19).",
+    "worst": "שלב החרוט: עשרות החלקות זהות על לוח קופסאות, בלי מד ובלי לדעת מתי זה ייגמר; ובטלפון היעד של שלב ההנחה בכלל לא נראה.",
+    "prototype": "כל מה שבתוך המשחקון: אפר מ-81 קופסאות, שרידים מקוביות, לוחות צהובים, אמוג'י ⬛ בגרירה, חרוט פרימיטיבי בעולם, אין דמות.",
+    "needs_live": [
+      "כמה החלקות צריך באמת ברמה 1 ו-3 עם אצבע (ההחלקה רחבה 3 משבצות)",
+      "האם ההחלקה מרגישה כמו דחיפת חומר או כמו הקשה",
+      "האם ילד מבין 'לסובב' ומבדיל אותו מ'סיבוב'",
+      "עוצמת הצלילים והצטברותם בסוף",
+      "קצב הפריימים עם 81 עמודות וחלקיקי הזוהר",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "רמה 3 בונה 'תפוח גבוה ויפה, נוי למזבח' כאילו בערב רגל עושים תפוח גבוה במיוחד. במשנה הנוי הוא שלא מסלקים את האפר מהתפוח ברגלים, ולא שבונים אותו גבוה בפעולה אחת.",
+      "rule_or_source": "תמיד ב, ב: \"וברגלים לא היו מדשנין אותו, מפני שהוא נוי למזבח\" (מצוטט ב-src/game/h158/m-tapuach.js:3)",
+      "verified": false
+    },
+    {
+      "claim_he": "במשנה האפר מועלה על התפוח ('מעלין באפר'), כנראה בכלים; ההחלקה ביד היא המחשה ולא מסומנת כך.",
+      "rule_or_source": "תמיד ב, א: \"התחילו מעלין באפר על גבי התפוח\"; כלל 37 (מה שאין לו מקור מסומן 'המחשה')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון טוב, אבל הביצוע הוא אבטיפוס: האפר והשרידים הם קופסאות חשופות, אין דמות, ואין מד שמראה כמה חסר לחרוט. שלב החרוט הוא עשרות החלקות זהות, אפשר לקבל 3 כוכבים בלי לפתור את הפאזל, ורמה 3 לא מוסיפה כלל. בטלפון יעד ההנחה מוסתר, והכפתור 'לסובב' מבלבל ומעלים שרידים."
+}

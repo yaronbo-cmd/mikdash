@@ -1,0 +1,255 @@
+{
+  "row": "machane:machane=a",
+  "reviewer": "C",
+  "itemType": "base",
+  "itemType_note_he": "ארגז חול לבנייה חופשית בבלוקים (בהשראת מיינקראפט/DQB2), עם שלושה אתגרים בתוכו: חדרים לפי מתכון, שולחן הדגמים, הקשת. אין לו ציון מיומנות ראשי. ציינתי את כל הממדים שלי כי לכל אחד יש מה לבדוק.",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום, חומר, צורה, סיבוב) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/machane/index.js:418-430 (place with shape/rot/mat); src/game/machane/model.js:420 findRooms" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הקוביה המסמנת אדומה, היד מצביעה על הכוהן שעומד ברחוב); code:src/game/machane/index.js:618 (יד ב-55% גובה) + :229 (סימון ב-36%) + src/game/machane/scene.js:67-71 (השטח הפעיל 12×12 במרכז מגרש של 28, הרצועה הקרובה נעולה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/machane/index.js:543-548 (נקודות רק בחדר הראשון של כל מתכון; הנחת בלוק לא מנוקדת). עובר רק באתגרים: model.js:523-548 (כוכבי דגם), index.js:768-790 (נעילת קשת)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/machane/index.js:367-379 (לחיצה ארוכה מסירה, גרירה מוחקת, ↶ מחזיר)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/machane/index.js:456-489 (גרירה בונה שורה או מלבן עד 12×12)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/machane/index.js:426 (צליל, רטט ונצנוץ מופעלים בעזיבת האצבע); measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא הניח בלוק, אין מדידה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/machane/index.js:349 (נעילה רק בזמן מעוף המצלמה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/machane/index.js:426 (צליל לפי חומר + רטט 10ms + ✨ במסך); במחשב אין רטט, כך שנשארים צליל ונצנוץ DOM" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/machane/index.js:744-756 (קשת: 'מגיעה' עם צליל chime, 'ננעלה' עם joint ומסיבה); model 3★ מול פחות" },
+        { "test_he": "מסך מלא רק בסוף מושלם, לא על צעד ביניים", "result": "fail", "evidence": "code:src/game/machane/index.js:658 (מסיבה על מסך מלא גם על כוכב אחד בדגם: 'הדגם שלך השתפר'); :548 (מסיבה על כל חדר ראשון)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "code:src/game/machane/hud.js:188-197 (המסיבה מכסה את כל המסך 2.0-2.4 שניות, גם על הדגם שעובדים עליו)" },
+        { "test_he": "הבלוק עצמו מגיב בעולם (לא רק מספר או מצב שמתחלף)", "result": "fail", "evidence": "code:src/game/machane/scene.js:150-175 (הבלוק מופיע מיד במטריצת מופע, בלי נפילה, אבק או הבזק); index.js:490 (הנצנוץ הוא אימוג׳י DOM בנקודת האצבע)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "unknown", "evidence": "code:src/game/machane/scene.js:16-37 (קוביות עם טקסטורת קנבס לכל חומר); אין אף צילום עם בלוק או פריט מונח (measure:profiles.pc.play.arrive.blocks=0)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "code:src/game/machane/scene.js:22-33 (טקסטורה וצבע לכל חומר, נחושת עם metalness 0.55); still:phone/06-play-mid.jpg (אריחי החומרים בסרגל)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/machane/scene.js:296 (השור של העגלה: שלוש קופסאות וארבע רגלי קופסה); scene.js:189-214 (כל הפריטים מקופסאות וגלילים, ברירת מחדל קופסה 0.6)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (הכוהן מזוהה)" },
+        { "test_he": "דמויות מהסט החדש, בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/machane/index.js:94 (הכוהן הוא דמות Meshy, טוב); אבל index.js:515 (אנימציית Interact רק בתחנת חדר); still:pc/08-play-mid.jpg (הכוהן עומד ברחוב בזמן הבנייה, אין צוותים במחנה)" },
+        { "test_he": "בלי רשת וסימונים מלאכותיים בעולם (כלל 57)", "result": "fail", "evidence": "code:src/game/machane/scene.js:72-73 (קווי רשת על אדמת המגרש); still:pc/08-play-mid.jpg, still:phone/06-play-mid.jpg" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "דרגות ב׳ וג׳ מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/machane/model.js:96 (הדרגות משנות רק שטח וגובה: 12/6, 20/8, 28/10); measure:levels[*].skipped='row time budget' (אין צילומים של ב׳ וג׳)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/machane/index.js:618 (היד וההוראה בשלוש ההנחות הראשונות בלבד, אין עזרה מדורגת לפי דרגה)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/machane/model.js:74-83 (מתכוני חדרים נפתחים לפי שלבים, בלי דרישת מיומנות)" },
+        { "test_he": "אתגר עולה בתוך המחנה", "result": "fail", "evidence": "code:src/game/machane/model.js:511-521 (בשולחן הדגמים יש מבנה אחד בלבד, 'הר הבית'); הקשת: 3 מרחקים (model.js:473) היא ההתקדמות היחידה" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע/הנחה", "result": "pass", "evidence": "code:src/game/machane/index.js:415 PLACE_SFX (צליל שונה לכל חומר: thud, chisel, wood, brush, bell)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/machane/index.js:547 fanfare (חדר), :556 levelUp (רמת חדר), :468-470 עולה עם כל אבן בשורה" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/machane/index.js:768 joint (נעילת קשת)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/machane/index.js:430 m3bad + הודעה עם סיבה" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/machane/index.js:149-166 (ביציאה רק מעוף מצלמה, לא נמצא צליל סיום)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/machane/index.js:468 (עד 9 טיקים), :445 (מחיקה פעם ב-70ms)" },
+        { "test_he": "יש השתקה", "result": "fail", "evidence": "measure:profiles.pc.play.hudWalk (אין כפתור צליל בממשק המחנה); code:src/game/audio.js:609 (השתקה כללית קיימת, לא נגישה מהמחנה)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה שנשארת)", "result": "pass", "evidence": "code:src/game/machane/index.js:1007-1016 (כוכבים במקדש מביאים עגלת חומר); index.js:137-140 (המגרש גדל עם השלבים); index.js:682-695 (הקשת נשארת ליד השער)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/machane/index.js:551-560 (רמת חדר ★★/★★★), model.js:550 (הדגם שומר את הטוב ביותר)" },
+        { "test_he": "התוצאה נראית בעולם אחרי טעינה", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget' (לא צולם); בדרגת בדיקה השמירה רק לסשן (index.js:33-36)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנגיעה הראשונה נכשלת: היד והקוביה המסמנת נמצאות על אדמה נעולה",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/machane/index.js:618 (יד-רמז במרכז, 55% גובה, על הכוהן)" },
+        { "type": "code", "ref": "src/game/machane/index.js:229 (הקוביה המסמנת ב-36% גובה)" },
+        { "type": "code", "ref": "src/game/machane/scene.js:67-71 + model.js:96 (בדרגה א׳ השטח הפעיל 12×12 במרכז מגרש 28×28, כך שרצועה נעולה של 8 אמות מפרידה בין הכוהן לשטח)" },
+        { "type": "code", "ref": "src/game/machane/index.js:333 (lock = 'נפתח אחרי שלב 4')" }
+      ],
+      "child_impact_he": "הילד נכנס, רואה קוביה אדומה ויד שמצביעה על הכוהן. הוא נוגע איפה שהיד מראה ומקבל 'נפתח אחרי שלב 4' במקום בלוק. הרגע הראשון במשחק הוא כישלון, ולא ברור איפה כן מותר לבנות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בכניסה לבנייה להעמיד את הכוהן על שפת השטח הפעיל ולכוון את המצלמה אליו. לשים את היד על משבצת ירוקה בתוך השטח, ולהצמיד את הקוביה המסמנת לשטח הפעיל עד ההנחה הראשונה.",
+      "retest_he": "כניסה טרייה ל-#machane=a בטלפון ובמחשב: הקוביה המסמנת ירוקה בפריים הראשון, ונגיעה במקום היד מניחה בלוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לולאת הבנייה המרכזית בלי אתגר: הנחת בלוק לא נמדדת ולא מנוקדת",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:543-548 (נקודות רק בחדר הראשון מכל מתכון)" },
+        { "type": "code", "ref": "src/game/machane/model.js:511-521 (מבנה דגם אחד בלבד)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (בכותרת '0/3000': זו התקרה, ונראה כמו יעד)" },
+        { "type": "code", "ref": "src/game/machane/model.js:94 MAX_BLOCKS=3000" }
+      ],
+      "child_impact_he": "רוב הזמן הילד מניח קוביות בלי שום אתגר. האתגר האמיתי, כלומר כללי הדגם ועומס הקשת, מוסתר מאחורי כפתורים. '0/3000' נראה כמו משימה ענקית ומשעממת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להציג בכניסה משימה ראשונה קצרה בעולם, למשל שרטוט כחול של סדנת הסתת (📐 קיים). להסתיר את המונה 3000 או להחליף אותו ביעד החדר הבא.",
+      "retest_he": "בכניסה ראשונה רואים משימה אחת ברורה ושרטוט על המגרש. המונה לא מוצג כיעד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הבלוק לא מגיב בעולם: מופיע מיד, והנצנוץ הוא אימוג׳י על המסך",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/scene.js:150-175 (שינוי מטריצת מופע בלי אנימציה)" },
+        { "type": "code", "ref": "src/game/machane/index.js:490 (dust = ✨ ב-DOM בנקודת האצבע, 450ms)" },
+        { "type": "code", "ref": "src/game/machane/index.js:426" }
+      ],
+      "child_impact_he": "האבן לא נוחתת, לא מעלה אבק ולא מהבהבת. היא פשוט מופיעה. בטלפון יש עוד רטט קצר, ובמחשב רק צליל וכוכבית שטוחה. אין תחושת משקל של אבן.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/machane/index.js:490 (המחנה לא משתמש ב-X.dust/sparks של הבמאי, shared.md §6)",
+      "fix_he": "בלוק נופל ממרחק קצר, נמעך מעט ומתיישב (120-180ms), עם אבק בצבע החומר על הבלוק עצמו והבזק קצר על המשטח שלו.",
+      "retest_he": "רצף 8 פריימים סביב הנחה: בלוק נע ומתיישב, ואבק נראה על הבלוק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חגיגה על מסך מלא גם על תוצאה חלקית",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:658 (מסיבה גם על ★ אחד בדגם: 'הדגם שלך השתפר')" },
+        { "type": "code", "ref": "src/game/machane/hud.js:188-197 (מכסה הכול 2-2.4 שניות)" }
+      ],
+      "child_impact_he": "דגם עם כלל אחד נכון מקבל את אותו מסך זהב כמו דגם מושלם. החגיגה מאבדת ערך והמסך מכסה את הדגם שצריך לתקן.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "מסך מלא רק ל-3★ בדגם, לנעילת קשת ולחדר חדש. לשיפור חלקי: הודעה קטנה וצליל.",
+      "retest_he": "בדיקת דגם עם ★ אחד לא מציגה מסך מלא. עם 3★ כן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פריטים והשור של העגלה בנויים מקופסאות וגלילים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/scene.js:296 (שור = 3 קופסאות + 4 רגלי קופסה)" },
+        { "type": "code", "ref": "src/game/machane/scene.js:189-214 (20 פריטים מ-BoxGeometry/CylinderGeometry, ברירת מחדל קופסה)" },
+        { "type": "guess", "ref": "אין צילום של פריט מונח או של העגלה, ולכן S2 ולא S1" }
+      ],
+      "child_impact_he": "שולחן הסתת, הסדן והתנור, שהם הפריטים שהילד בוחר ומניח, נראים כמו צעצועי קופסה. השור הוא שתי קופסאות, ליד כוהן Meshy מפורט. הפער באיכות בולט.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/dmuyot/kelim.js:49 (kliMesh: כלי GLB קיימים שאפשר לחבר); shared.md §8",
+      "fix_he": "להחליף את 8 הפריטים של המתכונים הפתוחים ואת השור במודלי GLB מסט הכלים והחיות של המשחק.",
+      "retest_he": "צילום קרוב של כל פריט ושל העגלה ב-800×360: חומר וצורה מזוהים, אין קופסה חשופה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קווי רשת על אדמת המגרש, בניגוד לכלל 57",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/scene.js:72-73" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "המגרש נראה כמו דף משבצות ולא כמו אדמה בעולם. בעל המשחק קבע במפורש שאין רשת בתוך המשחק.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את הקווים. להראות את היחידה רק סביב הקוביה המסמנת (טביעה רכה על הקרקע), ולסמן את גבול השטח בחבל ויתדות שכבר קיימים.",
+      "retest_he": "צילום מבט-על של המגרש: אין קווים, הגבול נראה בחבל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בצד בזמן הבנייה ואין צוותים במחנה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/machane/index.js:515 (אנימציית Interact רק בתחנת חדר, לא בהנחה)" }
+      ],
+      "child_impact_he": "הבלוקים מופיעים מעצמם בזמן שהכוהן עומד ברחוב. זה סותר את כללים 5 ו-62: דמות שלא עובדת מסתכלת בלבד.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "על כל הנחה: הכוהן פונה למקום ומפעיל תנועת הנחה קצרה. להוסיף 2-3 בונים שעובדים במגרשים הסמוכים.",
+      "retest_he": "רצף פריימים סביב הנחה: הכוהן מבצע תנועה. בצילום המחנה יש דמויות שעובדות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הדרגות שונות רק בגודל המגרש",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/model.js:96-97" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "בדרגה ב׳ וג׳ יש רק מקום גדול יותר, בלי כלל חדש ובלי אתגר קשה יותר. ההתקדמות האמיתית היא רק מתכונים חדשים לפי שלבים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לכל דרגה להוסיף אתגר אחד מהמקורות: מבנה דגם נוסף (למשל העזרה, ההיכל), דרישת חומר נכון לחדר, ועומס בקשת הרחבה.",
+      "retest_he": "צילום של #machane=b ו-#machane=c: יש משימה או כלל שלא היה בדרגה א׳.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין השתקה בתוך המחנה; לנחושת צליל פעמון ארוך",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.hudWalk (אין כפתור צליל)" },
+        { "type": "code", "ref": "src/game/audio.js:352 (bell = 'a ship's bell: it arrived', שני צלצולים)" },
+        { "type": "code", "ref": "src/game/machane/index.js:415 PLACE_SFX.nechoshet='bell'" }
+      ],
+      "child_impact_he": "אין דרך להשתיק בלי לצאת מהמחנה. שורת נחושת מנגנת פעמון כפול על כל הנחה.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:609",
+      "fix_he": "כפתור 🔊 בממשק המחנה שמחובר ל-sfx.muted. לנחושת צליל קצר של מתכת.",
+      "retest_he": "בממשק המחנה יש השתקה. הנחת נחושת נשמעת קצרה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הקשת: אחרי כל אבן רואים בעולם את קו העומס ואת הצבע של כל אבן, ואבן הראשה אחרונה. זו מכניקה אמיתית עם הסבר בעולם (index.js:744-790). גם שולחן הדגמים מאיר את האבנים של הכלל שנכשל (index.js:665).",
+    "worst": "הכניסה הראשונה: קוביה אדומה ויד שמצביעה על אדמה נעולה. הנגיעה הראשונה נותנת 'נפתח אחרי שלב 4' (pc/08, phone/06). בטלפון הממשק מכסה כמעט חצי מסך (phone/06).",
+    "prototype": "הפריטים והשור מקופסאות, אדמה עם רשת, בלוק שמופיע בלי נחיתה, וכוהן שעומד בזמן שהבלוקים מופיעים.",
+    "needs_live": [
+      "האם ילד נהנה לבנות כאן יותר מכמה דקות",
+      "תחושת ההנחה (צליל לפי חומר, רטט) ועוצמת הצלילים",
+      "השהיה בפועל בין נגיעה לבלוק",
+      "צילומי הנחה, שורה, חדר, דגם וקשת: הרובוט לא הניח אף בלוק (eventLog.inputCount=0)",
+      "דרגות ב׳ וג׳ ומצבי קצה (טעינה מחדש): לא צולמו",
+      "בצילומים 02-07 רואים את פעולת seker1 של שלב 0 מתחת לממשק המחנה (ready.state.act=seker1). צריך לבדוק במכשיר אם זה ארטיפקט של הרובוט או מעבר שבור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "כלל הדגם 'חומה סוגרת מכל ארבעת הצדדים' מסתמך על מדות ב, א. המשנה שם מתארת מידות (500×500) ולא חומה מכל הצדדים. החומה והשערים מופיעים במקום אחר.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; src/game/machane/model.js:516",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ארגז חול לבנייה עם שני אתגרים טובים (קשת ודגם), אבל הלולאה המרכזית היא הנחת קוביות בלי אתגר ובלי תגובה בעולם. הכניסה הראשונה מובילה את הילד לאדמה נעולה, והנגיעה הראשונה נכשלת. הפריטים והשור מקופסאות, יש רשת על הקרקע, והדרגות שונות רק בגודל."
+}

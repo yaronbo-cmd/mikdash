@@ -1,0 +1,268 @@
+{
+  "row": "b157:b164=maaracha1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:54 (הגזר מצויר ונופל 72 פיקסלים מעל הסמן, גם בעכבר); code:src/game/h157/act-maaracha.js:59 (השכבה נבחרת לפי מרחק מהמרכז, גזר תחתון יכול להפוך לגשר)"},
+        {"test_he": "רמות 2 ו-3 ניתנות לסיום בעכבר", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:47 (סיבוב רק באצבע שנייה בזמן אחיזה); code:src/game/h157/m-maaracha.js:70 (rot מתחיל 0.6); code:src/game/h157/m-maaracha.js:78 (מעל 0.35 הגזר גולש)"},
+        {"test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה ליד התחנה); בתוך המשחקון הגלגלת אמורה לעבוד לפי code:src/game/h109/director.js:390 אך לא נבדקה בצילום"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:153 (קנבס h109-ui מכסה הכול, director.js:348 מדלג עליו); code:src/game/h139/act3d.js:159 (התפריט נחסם, אבל לחיצה ימנית על הערימה מרימה גזר)"},
+        {"test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (חצים, WASD, רווח, Esc: moved=0, reacted=false); אין keydown במשחקון"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (ערימת הגזרים היא כפתורי גלולה שטוחים בפינה, משטח אפור ריק)"}
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (גלגלת בתוך משחקון → מבט על); measure:profiles.pc.controls.zoomOutWorks=false נמדד רק במצב הליכה; צביטה בתוך המשחקון חסומה בשכבת הקנבס (shared.md §2)"},
+        {"test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא נתקעת", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes (כל הבדיקות רצו כש-act=null, אין בדיקה בתוך המשחקון)"},
+        {"test_he": "החפץ הפעיל גדול מספיק (כ-30% מהרוחב)", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (משטח המערכה כ-350 מתוך 1600 = 22%); still:phone/06-play-mid.jpg (כ-17%)"},
+        {"test_he": "הכוהן לא מסתיר ולא עומד סתם", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (כוהן עומד בצד בלי עבודה); still:phone/06-play-mid.jpg (הכוהן מוסתר חלקית מאחורי שורת הרמז); code:src/game/h157/act-maaracha.js:35"},
+        {"test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:43 (שוט קבוע אחד, אין תנועת מצלמה בזמן גרירה)"},
+        {"test_he": "משיכה לאחור בסוף יחידה ורואים את העולם", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (המשחקון לא הגיע לסוף בצילום); בפריים המשחק רואים רק משטח אפור בלי הר ובלי אופק: still:pc/07-play-early.jpg"}
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:79 (גשר נבדק רק לפי מספר הגזרים בשכבה התחתונה, לא לפי מיקום); code:src/game/h157/m-maaracha.js:81 (x עד 0.5..7.5 בעוד הגזר התחתון מכסה רק ±1.65 יחידות)"},
+        {"test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:101-102 (גשר ב-x=0.5 ממוקם 1.925 יחידות מהמרכז, מעבר לקצה הגזרים התחתונים שאורכם 3.3; ושני גזרים תחתונים בקצוות לא נוגעים בגשר: הגשר מרחף ב-TOP+0.74)"},
+        {"test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:85 (הגזר המוחזק הוא מלבן דו-ממדי שעוקב מיד אחרי הסמן; גלגול חזרה הוא רק כיתוב, act-maaracha.js:66)"},
+        {"test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:55 ו-:103 (הניקוד הוא 'הטוב ביותר אי פעם' לכל גזר ולא יורד); code:src/game/h157/m-maaracha.js:123 (perfect לפי pts בלבד): אפשר להשיג 40 לכל גזר בזוגות ואז להרים ולסדר מערכה חנוקה ועדיין לקבל 'מושלם'"}
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2277 (SB.maaracha בספר הכתובות); אבל בפריים לא רואים מזבח, הר או אופק: still:pc/08-play-mid.jpg"},
+        {"test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h157/world157.js:32 (המערכה נשמרת בעולם רק אחרי סיום, דרך link.pyre); code:src/game/h157/world157.js:3 ('a new shift starts clean' – במשמרת הבאה המערכה נעלמת); מערכה חלקית לא מוצגת בהליכה: still:phone/11-edge-reload.jpg"},
+        {"test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:192 (קבוצת המשחקון, כולל הכוהן והתבנית, מוסרת); code:src/game/h157/kit157.js:91 (quiet(false) מחזיר את העולם); אין במשחקון כלי עבודה, מנוף או פיגום. אין צילום סיום (play.ended=false)"},
+        {"test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h157/act-maaracha.js:66 (midSave אחרי כל גזר) ו-:28 (midGet בכניסה); measure:edge.cases[3].progressKept=false אבל קישור #b164 מוחק את השמירה בכל טעינה (src/game/index.js:409), כך שהבדיקה לא מייצגת מסלול אמיתי"},
+        {"test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h157/m-maaracha.js:54-55 (best לכל גזר, הנחה חוזרת לא מוסיפה); code:src/game/h157/m-maaracha.js:127 (restore מחזיר pts ו-best)"}
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; measure:profiles.pc.pageErrors=[] ; measure:edge.cases[*].errors ריקים"},
+        {"test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[0].delta.score=0, stuck.pointersStillDown=0 (נבדק על נקודת המרכז, לא על הערימה)"},
+        {"test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "fail", "evidence": "measure:edge.cases[1..2] pointersStillDown=0 (לא נתפס גזר); code:src/game/h139/act3d.js:157 (pointercancel קורא ל-up) + code:src/game/h157/act-maaracha.js:56-61 (ביטול מגע מניח את הגזר במקום שבו האצבע הייתה)"},
+        {"test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:edge.cases[3] (חזר להליכה, score 10→0, בלי שגיאה); הקישור מוחק שמירה (src/game/index.js:409)"},
+        {"test_he": "ניסיון ניצול", "result": "fail", "evidence": "measure:exploit.skipped='row time budget'; ניצול מהקוד: code:src/game/h157/m-maaracha.js:55,103,123 (ניקוד מקסימלי ומושלם בלי מערכה נכונה בסוף)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמות 2 ו-3 לא ניתנות לסיום בעכבר: אין דרך לסובב את הגזר",
+      "dim": 5, "severity": "S0",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:47"},
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:70"},
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:78"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:106"}
+      ],
+      "child_impact_he": "ברמה 2 כל גזר נלקח מסובב (0.6). כדי ליישר אותו צריך אצבע שנייה בצד שמאל בזמן שהראשונה מחזיקה. לעכבר יש מצביע אחד, אז כל גזר כשר 'גולש' וחוזר. הילד במחשב תקוע ולא יכול לסיים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "בעכבר: גלגלת או מקש Q/E או לחיצה ימנית בזמן אחיזה מסובבים את הגזר; לחלופין ברמות 2-3 בעכבר הגזר נלקח ישר. לבדוק את כל המשחקונים שמשתמשים בשליטה של 'אצבע שמאל בזמן אחיזה' (למשל act-olah.js:54).",
+      "retest_he": "לשחק #b164=maaracha2 ו-maaracha3 בעכבר בלבד עד סוף המערכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מבט סביב ואין מקלדת; הגלגלת מתה במצב הליכה ליד התחנה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false"},
+        {"type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false"},
+        {"type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:153"},
+        {"type": "code", "ref": "src/game/h109/director.js:348"}
+      ],
+      "child_impact_he": "ילד במחשב מגלגל ולא קורה כלום בדרך אל המזבח; גרירה ימנית בתוך המשחקון לא מזיזה מצלמה, ולחיצה ימנית על הערימה דווקא מרימה גזר. חצים ו-WASD לא עושים כלום. מרגיש כמו אפליקציית טלפון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לתת לקנבס act3d להעביר לחיצה ימנית וצביטה לבמאי; להוסיף גלגלת במצב הליכה (twin.js); להוסיף מקלדת להליכה.",
+      "retest_he": "גלגלת, גרירה ימנית ומקשים גם בהליכה וגם בתוך המשחקון: המצלמה זזה וחוזרת לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגזר נופל 72 פיקסלים מעל הסמן גם בעכבר, ואין צל תלת-ממדי של מקום הנחיתה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:54"},
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:57"},
+        {"type": "code", "ref": "src/game/h157/kit157.js:85"}
+      ],
+      "child_impact_he": "בעכבר אין אצבע שמסתירה, אז ההיסט רק מבלבל: הילד מכוון עם החץ על קו הזהב והגזר נוחת במקום אחר. מרווחים של חלקי גזר הם כל המשחק, אז זה הורס את הדיוק.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h157/kit157.js:85",
+      "fix_he": "LIFT=0 כש-pointerType הוא mouse; להראות גזר שקוף תלת-ממדי במקום שבו ינחת.",
+      "retest_he": "בעכבר: שחרור על קו זהב מניח את הגזר בדיוק עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחירת השכבה לפי מרחק מהמרכז: גזר תחתון הופך לגשר בלי כוונה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:59"}
+      ],
+      "child_impact_he": "אחרי שני גזרים תחתונים, שחרור יותר מ-1.15 יחידות מהמרכז לאורך הגזר (עדיין על הגזר עצמו) הופך אותו לגשר. הילד רואה גזר בשכבה הלא נכונה ולא מבין למה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבחור שכבה לפי השלב (קודם כל התחתונה) או לפי הגובה/הקו שהסמן מעליו, עם הדגשה של הקו לפני השחרור.",
+      "retest_he": "עם 2-4 גזרים תחתונים: שחרור ליד קצה קו תחתון תמיד מוסיף גזר תחתון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גשרים מרחפים באוויר: המודל לא בודק שהגשר באמת נח על גזרים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:79"},
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:81"},
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:101-102"}
+      ],
+      "child_impact_he": "גשר בקצה המזבח (x=0.5 או 7.5) עומד מעבר לקצה הגזרים התחתונים, באוויר. גם שני גזרים תחתונים בקצוות לא נוגעים בגשר שאורכו 3.3. הכלל 'גשר צריך שני גזרים מתחתיו' נאכף רק כספירה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבדוק שהגשר נמצא בטווח אורך הגזרים התחתונים ושלפחות שניים מהם בטווח אורכו; אחרת הגזר מתגלגל.",
+      "retest_he": "הנחת גשר בקצה המשטח, ושני גזרים תחתונים בקצוות ואז גשר: הגשר מתגלגל חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד 'הטוב ביותר אי פעם': מערכה חנוקה בסוף יכולה לקבל מושלם",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:55"},
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:94"},
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:103"},
+        {"type": "code", "ref": "src/game/h157/m-maaracha.js:123"}
+      ],
+      "child_impact_he": "כל גזר שומר את הניקוד הגבוה שקיבל פעם. אפשר להניח זוגות במרווח נכון, לקבל 40 לכל אחד, ואז להרים ולסדר צפוף. הכוכבים וה'מושלם' לא משקפים את המערכה שבוערת בסוף. ילד בן 13 יגלה את זה מהר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחשב את הניקוד והכוכבים מהמערכה הסופית בלבד (מרווחים בפועל ברגע ההצתה), ולתת את הפידבק לכל גזר כרגע ולא כצבירה.",
+      "retest_he": "מבחן מודל: 40 לכל גזר ואז סידור מחדש לצפוף → result().perfect=false והכוכבים יורדים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ערימת הגזרים והגזר המוחזק הם מלבנים דו-ממדיים על המסך; הגזרים המונחים גלילים בני 7 פאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:81"},
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:83"},
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:99"},
+        {"type": "still", "ref": "pc/08-play-mid.jpg"}
+      ],
+      "child_impact_he": "החפץ שהילד מרים הוא גלולה צבעונית בפינה, לא עץ. אין קליפה, אין נפח, אין ערימה בעולם ליד הכוהן. התבנית היא פסים צהובים שטוחים והגחלת קופסה אדומה. נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54",
+      "fix_he": "ערימת גזרים תלת-ממדית בעולם ליד הכוהן, גזרים עם קליפה וטקסטורה לכל סוג עץ, והגזר המוחזק כאובייקט תלת-ממדי שנע מעל המזבח.",
+      "retest_he": "צילום 800×360 ו-1600×900: מזהים כל סוג עץ בערימה בעולם, בלי גלולות על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מצלמת המשחקון: משטח אפור ריק, המערכה קטנה, הכוהן עומד בצד",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/08-play-mid.jpg"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg"},
+        {"type": "code", "ref": "src/game/world/grid.js:2277"},
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:35"}
+      ],
+      "child_impact_he": "המערכה תופסת כ-22% מהרוחב במחשב וכ-17% בטלפון. מסביב רק אפור, בלי שפת מזבח, הר או אופק, אז לא ברור שעומדים על המזבח. הכוהן עומד ולא עובד, ובטלפון מוסתר חלקית מאחורי הרמז.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה קרובה ונמוכה יותר כך שהמערכה תתפוס לפחות 30%, עם שפת המזבח והקרן ברקע; הכוהן מניח את הגזרים או יורד (כלל 62).",
+      "retest_he": "מדידה בצילומי המשחק: רוחב המערכה מעל 30%, שפת המזבח בפריים, הכוהן לא מוסתר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע (pointercancel) מניח את הגזר כאילו שוחרר",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:157"},
+        {"type": "code", "ref": "src/game/h157/act-maaracha.js:56-61"}
+      ],
+      "child_impact_he": "שיחה נכנסת או מחוות מערכת באמצע גרירה מניחות את הגזר במקום מקרי, ויכולות לסמן פסול או גלישה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "ב-pointercancel להחזיר את הגזר לערימה בלי place.",
+      "retest_he": "גרירה מהערימה ואז touchCancel: הגזר חוזר לערימה, אין אירוע settle/slide/wobble.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המערכה החלקית לא נראית בעולם, והמערכה הגמורה נעלמת במשמרת הבאה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h157/world157.js:32"},
+        {"type": "code", "ref": "src/game/h157/world157.js:3"},
+        {"type": "still", "ref": "phone/11-edge-reload.jpg"}
+      ],
+      "child_impact_he": "ילד שיצא באמצע ורואה את המזבח מלמעלה לא רואה את הגזרים שהניח. אחרי משמרת חדשה המערכה שבנה נעלמת (כלל 55: ההתקדמות נשארת בהר).",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/world157.js:21",
+      "fix_he": "לצייר בעולם גם את ה-mid של המערכה; בסוף משמרת להשאיר סימן קבוע (אפר, גחלים, מערכה בוערת) במקום למחוק.",
+      "retest_he": "להניח 3 גזרים, לצאת למבט על: הם במקום. משמרת חדשה: נשאר סימן לעבודה הקודמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: פי 2-4 מתקציב המשולשים, קריאות ציור מעל התקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.load[1]: calls=602, triangles=1904616"},
+        {"type": "measure", "ref": "profiles.phone.load[1]: calls=360, triangles=954528, pixelRatio=2"}
+      ],
+      "child_impact_he": "בטלפון זול המשחקון עלול להיות איטי. משחקון של 8 גלילים לא צריך כמעט מיליון משולשים; העומס מגיע מהעולם סביב.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את העולם שמחוץ לפריים בזמן משחקון (culling/LOD), לבדוק צללים כפולים (sceneCalls כמחצית מה-calls).",
+      "retest_he": "renderer.info בתוך המשחקון בטלפון: עד 300 קריאות ועד 500 אלף משולשים, ובדיקת FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הרובוט לא שיחק את המשחקון וגם רמות 2-3 וניסיונות הניצול לא צולמו",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.play.drivenBy=none, ended=false"},
+        {"type": "measure", "ref": "levels[*].skipped='row time budget'"},
+        {"type": "measure", "ref": "exploit.skipped='row time budget'"}
+      ],
+      "child_impact_he": "אין ראיה מצולמת לסוף, למושלם, לכלל 69 ולרמות 2-3. הממצאים שם נשענים על קוד בלבד.",
+      "systemic": true, "layer": "other",
+      "shared_code": null,
+      "fix_he": "להריץ שוב את הצילום עם דרייבר שמשחק את maaracha עד ההצתה, ברמות 1-3, עם בדיקות בקרה בתוך המשחקון.",
+      "retest_he": "meta.json עם play.ended=true, צילום סיום, ובדיקות גלגלת/ימני כש-act=maaracha1.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ודטרמיניסטי: שמירה אחרי כל גזר, אין ניקוד כפול מהנחה חוזרת, ואין שגיאות קונסול (meta.json errors ריקים).",
+    "worst": "במחשב רמות 2 ו-3 לא ניתנות לסיום: הסיבוב דורש אצבע שנייה, והגזר מתחיל מסובב ולכן תמיד גולש.",
+    "prototype": "ערימה של גלולות דו-ממדיות בפינה, פסי תבנית צהובים, גחלת קופסה אדומה, גלילים בני 7 פאות על משטח אפור ריק.",
+    "needs_live": [
+      "האם הגלגלת בתוך המשחקון באמת יוצאת למבט על וחוזרת (לא נבדק כש-act פעיל)",
+      "תחושת הגרירה וההנחה בעכבר, כולל היסט 72 פיקסלים",
+      "אנימציית האש בסוף, המושלם במסך מלא, והמשיכה לאחור",
+      "FPS בטלפון אמיתי עם כמיליון משולשים",
+      "האם ילד 12-13 ינצל את ניקוד 'הטוב ביותר'"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האיפיון של הבעלים מתאר שלב מיון, שלוש שכבות לפי עובי, והצתה באבוקה; הקוד בונה שתי שכבות בלי מיון ובלי הצתה של השחקן. זה לא טעות מקור אבל סטייה מהאיפיון המאושר.",
+      "rule_or_source": "docs/specs/maaracha-he.md (שלב 1 מיון, שכבה 1/2/3, שלב 3 הצתה) מול src/game/h157/m-maaracha.js:5-6",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם מודל נקי, אבל במחשב רמות 2-3 חסומות כי אין דרך לסובב גזר בעכבר (S0), ואין מבט סביב, מקלדת וזום בהליכה. המכניקה מאפשרת גשרים מרחפים ו'מושלם' על מערכה חנוקה, והחפצים הם גלולות דו-ממדיות וגלילים פשוטים. לא מאושר."
+}

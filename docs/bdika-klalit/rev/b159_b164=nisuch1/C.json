@@ -1,0 +1,122 @@
+{
+  "row": "b159:b164=nisuch1", "reviewer": "C", "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:38-47 (רק במזיגה: גובה הגרירה ורגע ההרמה). ברצף הסימנים כל הרצף מוצג על המסך כל הזמן (act-stations3.js:341-343), ובשיר מספיק לחכות לכיתוב 'נח על הקו: תקיעה!' (act-stations3.js:358) כי המנוחה מחכה בלי גבול (m-nisuch.js:57,73)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (הוראה ארוכה של 10 מילים; הספל קטן ולא מזוהה). השלב של השיר לא צולם" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:45,68,74 (שלוש דרגות בלבד 40/20; בשיר האסטרטגיה הדומיננטית היא לא לגעת עד שמופיע הכיתוב, ואז תמיד 40)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (סוף המשחקון לא צולם; finishAct דרך h157/kit157.js:77)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:304 (נעילה של 0.7 ש' לסימן בזמן ההדגמה) ו-m-nisuch.js:19,91 (כל משפט בשיר 2.2 ש' המתנה בלי פעולה)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (chime, craft:perfect, vibrate, perfect באותו tGame 37113 של סוף המזיגה); לגבי המצב החי: needs_live" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:313-317 (נעילה רק בזמן ההדגמה של הממונה, שזה חלק מהמכניקה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good] + vibrate [12,30,18]" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:328 (chime מול thud) ו-kit159.js:54 (A.drain → quick רק על זהב)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 ו-kit159.js:51" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-burst-hit-1.jpg..pc/15-burst-hit-5.jpg (בועות אור ליד הכוהן 500ms; הספל ממילא מוסתר בזוהר האש)" },
+        { "test_he": "אין 'מצב משתנה בשקט' ואין אותה חגיגה לכל דבר", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:329,332,336 (גלישה, טעות, 'נשימה' – רק טקסט בלי צליל ובלי שינוי בעולם); 'bell' גם לתקיעה וגם למנוחה, 'xpTick' גם לתרועה וגם לנשימה (:331,:334,:335)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:291 (הספל = A.cyl גליל חשוף 12 צלעות); אין כד/מזרק בכלל; היין = פס דו־ממדי על הקנבס (:340); החצוצרות והסודר = אימוג'י 📯 🏳 על לוח (:282,:341-343); still:pc/14-end-budget.jpg" },
+        { "test_he": "אבן, מתכת, זהב, מים/יין נבדלים", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הספל הכסוף נראה כגליל כתום בזוהר האש; אין יין נראה בעולם)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:291,340-343; code:src/game/h159/world159.js:22 (היין שנשאר = דיסק גליל שטוח)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הספל כ-45px, לא ניתן לזהות שזה ספל כסף)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:20 (ambientDmut = תנועת סביבה, לא מזיגה); act-stations3.js:292 (המנסך עומד בלי כלי ביד); :306 (הלויים רק קופצים למעלה ולמטה כגוש); אין סגן, אין שני כוהנים עם חצוצרות, אין בן ארזא; still:pc/07-play-early.jpg" }
+      ] },
+    "8": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:22-27 (רק עוד סימנים ועוד 'נשימות'); המזיגה זהה בכל הרמות (:38-47); השינוי ברצף בין פרקים ברמה 3 הוא קוד מת: M.seq בודק phase==='perek' שאף פעם לא קורה (:49 מול :88). רמות 2-3 לא צולמו (meta.levels skipped)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:358 (הכיתוב 'נח על הקו: תקיעה!' בכל הרמות, ולכן 'הגל החיוור' של רמה 3 ב-:347 לא מוריד עזרה); :341-343 (הרצף מוצג גם בזמן התשובה בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-nisuch.js:57,73 (אין חלון זמן, המנוחה מחכה בלי גבול)" }
+      ] },
+    "11": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:303 (בזמן המזיגה אין צליל מזיגה, אף שקיים 'pour' ב-src/game/audio.js:359)" },
+        { "test_he": "צליל ייחודי להצלחה ולמושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:329,332,336 (גלישה, טעות ברצף ותקיעה בזמן משפט – שקט)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:333 (fanfare בתקיעה), kit157.js:79 (X.perfect)" },
+        { "test_he": "צלילי הליבה של התחנה: חצוצרות ושיר הלויים", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:331 (תקיעה = 'bell', תרועה = 'xpTick'); אין שום צליל שירה; grep 'trump|song|levi' ב-src/game/audio.js – אין" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess (השתקה כללית במשחק; עוצמה והצטברות: needs_live)" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h159/plan159.js:49 (הישג 'כל העזרה איתך'); m-nisuch.js:22-27 (שלוש רמות)" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h159/world159.js:22 (רק דיסק יין שטוח קטן על הספל); אין שיא אישי לסנכרון/דיוק" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:25 (רק ברמה 3 מתחלף סדר ברצף לפי מספר הביקור; ברמות 1-2 כל ביקור זהה)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "השיר עצמו הוא המתנה: מחכים לכיתוב ואז לוחצים", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-nisuch.js:57,73-84" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:358" } ],
+      "child_impact_he": "הילד לומד מהר שאם לא נוגעים כלום, הנקודה נחה והמסך כותב 'תקיעה!'. אין מה להקשיב ואין דרך לשחק טוב יותר. החלק שאמור להיות שיא התחנה הוא זמן מת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת משתנה אמיתי: חלון קצר אחרי המנוחה (עם רמה 1 סלחנית), או זיהוי לפי צליל בלבד ברמות 2-3 בלי הכיתוב, או ניצוח של קצב השירה עצמו.",
+      "retest_he": "שחקן שמחכה עד הכיתוב בכל פרק לא מקבל 40 ברמה 3; מי שמקשיב מקבל.", "needs_live": false },
+    { "title_he": "רצף הסימנים נשאר מוצג בזמן התשובה: העתקה, לא זיכרון", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:341-343" }, { "type": "still", "ref": "phone/11-play-mid.jpg" } ],
+      "child_impact_he": "הילד רואה את כל האייקונים בזמן שהוא עונה, אז 'הממונה מראה' לא דורש לזכור כלום. רצף ארוך יותר ברמה 2-3 לא קשה יותר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להסתיר את האייקונים בזמן התשובה מרמה 2, ולהשאיר רק נקודות ריקות שמתמלאות.",
+      "retest_he": "צילום של שלב 'עכשיו אתם' ברמה 2: אין אייקונים של הרצף.", "needs_live": false },
+    { "title_he": "אין כד ואין יין בעולם: המזיגה היא פס דו־ממדי בקצה המסך", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:291,340" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הילד גורר למעלה בצד ימין, ומשהו מתמלא בפס בצד שמאל. הכוהן לא מטה כלום, אין זרם יין, הספל לא מתמלא. אין תחושה של מזיגה בכלל.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:13-21 (panel/bigBtn: ממשק קנבס במקום חפצים)",
+      "fix_he": "מזרק זהב בידי הכוהן שמוטה לפי הגרירה, זרם יין, ספל כסף מעוצב (שפה, נקב) שהיין עולה בו עד קו, וגלישה שנראית על המזבח.",
+      "retest_he": "צילום בטלפון באמצע המזיגה: רואים כלי מוטה, זרם וספל שמתמלא.", "needs_live": false },
+    { "title_he": "הספל הוא גליל חשוף זעיר ונבלע בזוהר האש", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:291" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/09-burst-hit-1.jpg" } ],
+      "child_impact_he": "החפץ היחיד שפועלים עליו הוא כ-3% מרוחב המסך, כתום ולא כסוף, ליד כתם אור לבן ענק. ילד לא יודע איפה הספל.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "מודל ספל כסף אמיתי, מצלמת תקריב על הספלים (עד 30% מהרוחב), והנמכת זוהר האש בזמן התחנה.",
+      "retest_he": "צילום 800×360 בשלב המזיגה: הספל מזוהה ותופס לפחות רבע מהרוחב.", "needs_live": false },
+    { "title_he": "החצוצרות, הסודר והממונה הם אימוג'י על לוח; אין סגן, חצוצרנים או בן ארזא", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:282,341-344" }, { "type": "still", "ref": "pc/14-end-budget.jpg" } ],
+      "child_impact_he": "התחנה נקראת 'החצוצרות והשיר', אבל לא רואים חצוצרה, דגל או אדם שתוקע. הילד לוחץ על לוח עם אימוג'י בזמן שהעולם מאחור לא מגיב.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:13 (panel)",
+      "fix_he": "שני כוהנים עם חצוצרות כסף שמרימים ותוקעים, סגן על הקרן עם סודר שמתנופף, ממונה שמדגים בידיים. הלוח רק כרמז קטן.",
+      "retest_he": "צילום ברגע תקיעה: כוהן עם חצוצרה מורמת בפריים.", "needs_live": false },
+    { "title_he": "הלויים קופצים כגוש, קטנים בקצה הפריים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:306" }, { "type": "still", "ref": "pc/14-end-budget.jpg" } ],
+      "child_impact_he": "המקהלה היא שורת דמויות קטנות בשוליים שמרחפות למעלה ולמטה. לא נראה כמו שירה ולא כמו נגינה, ונראה כמו ריחוף.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "אנימציית שירה/נגינה (כינורות, נבלים), מצלמת השיר שמראה את הדוכן במרכז, בלי הזזת הגוף כולו.",
+      "retest_he": "צילום בשלב השיר: הלויים בתוך הפריים, על הרגליים, עם כלים.", "needs_live": false },
+    { "title_he": "אין צליל חצוצרה ואין שירה; טעויות שקטות; אותו צליל לדברים שונים", "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:328-337" }, { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment" } ],
+      "child_impact_he": "תקיעה נשמעת כמו פעמון, תרועה כמו טיק של נקודות, ו'השיר' בלי מוזיקה. הילד לא שומע את מה שהוא מנצח עליו, וטעות לא נשמעת.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/audio.js:53-57 (אין צלילי חצוצרה/שירה בסט)",
+      "fix_he": "צליל חצוצרה לתקיעה ולתרועה, מנגינה של לויים עם עלייה בנשימה וירידה בסוף פרק, צליל מזיגה (קיים 'pour'), צליל רך לטעות ולגלישה.",
+      "retest_he": "יומן הצלילים בתחנה: שמות שונים לתקיעה, תרועה, נשימה, מנוחה, טעות.", "needs_live": true },
+    { "title_he": "רמות לא מוסיפות מיומנות; שינוי הרצף ברמה 3 לא עובד", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-nisuch.js:26,49,88" }, { "type": "measure", "ref": "levels[*].skipped='row time budget'" } ],
+      "child_impact_he": "ברמה 3 מבטיחים רצף שמשתנה בין פרקים, אבל הקוד לא מגיע אליו. המזיגה זהה בכל רמה, והכיתוב 'תקיעה!' נשאר גם כשהגל מחוויר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתקן את M.seq (שלב 'perek' לא קיים), להוסיף רצף תשובה באמצע פרק ברמה 3, להוריד את הכיתוב מרמה 2, ולהקשות את המזיגה (קו צר יותר, או שני ספלים בסוכות כמו באפיון).",
+      "retest_he": "צילום רמה 3 בפרק השלישי: לוח עם רצף חדש; רמה 2 בלי כיתוב המנוחה.", "needs_live": false },
+    { "title_he": "אפיון הבעלים (פאזל סנכרון ההתרוקנות) הוחלף במשחק ניצוח", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-nisuch.js:1-18" }, { "type": "guess", "ref": "docs/specs/nisuch-hayayin-he.md (הסנכרון בשני אגודלים אושר לסוכות בלבד; לא מצאתי מסמך שמאשר את מכניקת הניצוח)" } ],
+      "child_impact_he": "החלק עם פיזיקה אמיתית (נקב רחב וצר, התרוקנות יחד) לא קיים. מה שנשאר הוא מילוי עד קו.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לבדוק מול בעל המשחק אם מכניקת הניצוח אושרה, ולפחות להוסיף את ההתרוקנות דרך הנקב לשיטין כאתגר המזיגה.",
+      "retest_he": "יש אישור כתוב, או מזיגה עם ספל שמתרוקן.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "המזיגה הראשונה נותנת משוב מושלם מלא: צליל, רטט, הבזק והמילה, באותו רגע (meta eventLog).",
+    "worst": "שלב השיר הוא המתנה לכיתוב, והחצוצרות, הסודר והיין קיימים רק כאימוג'י ופס על המסך.",
+    "prototype": "ספל = גליל חשוף זעיר, אין כד, אין חצוצרנים וסגן, לוח 'הממונה מראה' עם אימוג'י, לויים שקופצים כגוש, אין צליל חצוצרה או שירה.",
+    "needs_live": [ "האם השיר עם הגל מובן לילד בלי הכיתוב", "תחושת המזיגה בגרירה של 140px", "עוצמה וייחודיות של fanfare/bell", "האם ילד ירצה שוב", "שלב השיר ורמות 2-3 לא צולמו בכלל" ]
+  },
+  "sources_flags": [
+    { "claim_he": "במשחק המזיגה נגמרת לפני התקיעות והסודר, אבל במקור הסודר מונף כשהכוהן שוחה לנסך, כלומר בזמן המזיגה ולא אחריה.", "rule_or_source": "תמיד ז, ג: \"שחה לנסך, והניף הסגן בסודרין\" (וכן הערת המקורות באפיון, סעיף 2)", "verified": false },
+    { "claim_he": "ברמה 1 הרצף הוא תקיעה וסודר בלבד, בלי 'תקעו והריעו ותקעו'.", "rule_or_source": "תמיד ז, ג: \"תקעו והריעו ותקעו\"", "verified": false },
+    { "claim_he": "הלויים בנויים מדמויות כוהנים (kohenMesh עם גלימה בהירה בוחר מודלי kohen-shura/naar-kehuna).", "rule_or_source": "src/game/h157/kit157.js:18-19; act-stations3.js:293", "verified": false },
+    { "claim_he": "'תשע תקיעות' מצוטט מסוכה ה, ה בקוד; לא נבדק מה המשחק עושה עם זה.", "rule_or_source": "src/game/h159/m-nisuch.js:3", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה רדודה: מזיגה עד קו, העתקת אייקונים שמוצגים כל הזמן, ושיר שבו מנצחים אם מחכים לכיתוב. ההצגה אבטיפוסית: ספל גליל זעיר, אין כד, וחצוצרות וסודר כאימוג'י. שלב השיר ורמות 2-3 לא צולמו, ולכן חלק מהציונים נשענים על הקוד בלבד."
+}

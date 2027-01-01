@@ -18,14 +18,14 @@ export const TEIVAH_ACT = {
   walkLine: () => 'האומן בתיבה: אל הלול שבעלייה, מעל קודש הקדשים',
   stand() { return { x: B.stand.heichal.x + 2, z: 0, face: [-150, 0] }; },
   prepare() {},
-  make: (m, X) => overlayAct(m, X, teivahView, { three: teivah3D, film: { eye: [-120, 34, 8], aim: [-138.5, 30, 0], secs: 2.6 }, flawOf: flaw({ 'קמט': 'teivah.crease', 'שריטה': 'teivah.scratch' }) }),
+  make: (m, X) => overlayAct(m, X, teivahView, { line: m.lv === 1 ? 'פס אחד בזהב התרומם. העבירו עליו אצבע לאורכו, שוב ושוב, עד שהוא שטוח' : '',  three: teivah3D, film: { eye: [-120, 34, 8], aim: [-138.5, 30, 0], secs: 2.6 }, flawOf: flaw({ 'קמט': 'teivah.crease', 'שריטה': 'teivah.scratch' }) }),
 };
 export const PAROCHOT_ACT = {
   icon: '🧵', title: 'להשתיק שתי פרוכות',
   walkLine: () => 'שתי הפרוכות: אל הכותל הדרומי, מול הפרוכת החיצונה',
   stand() { return { x: B.stand.heichal.x, z: B.stand.heichal.z, face: [-150, B.stand.heichal.z] }; },
   prepare() {},
-  make: (m, X) => overlayAct(m, X, parochotView, { three: parochot3D, film: { eye: [-120, 34, 8], aim: [-138.5, 30, 0], secs: 2.6 }, flawOf: flaw({ 'קרע': 'parochot.tear' }) }),
+  make: (m, X) => overlayAct(m, X, parochotView, { line: m.lv === 1 ? 'גררו את פינת הפרוכת אל קרס הזהב, והרפו' : '',  three: parochot3D, film: { eye: [-120, 34, 8], aim: [-138.5, 30, 0], secs: 2.6 }, flawOf: flaw({ 'קרע': 'parochot.tear' }) }),
 };
 export const ACTS = {
   teivah: TEIVAH_ACT,

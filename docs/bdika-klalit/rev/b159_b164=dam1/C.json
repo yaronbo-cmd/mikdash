@@ -1,0 +1,176 @@
+{
+  "row": "b159:b164=dam1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/m-dam.js:93-94 | code:src/game/h159/act-stations3.js:171" },
+        { "test_he": "בקבלה: מקום הכלי מול זרם זז משנה את הניקוד", "result": "pass", "evidence": "code:src/game/h159/m-dam.js:39-48" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (שורת רמז ברורה בעקדה; את הזריקה הרובוט לא הגיע לצלם)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-dam.js:93-94 (הזריקה: רק 40 או 20, לפי רוחב המשיכה בלבד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (לא נמדד; measure:v2.errors=edge cases skipped)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h159/m-dam.js:37 (2 שניות המתנה מאחורי המסך) | still:pc/09-end-budget.jpg" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שלח קלט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:122 (נעילה רק אחרי פסול, 1.6 שניות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit + צליל + מדויק!) | code:src/game/h159/act-stations3.js:146" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב: X.quick) | code:src/game/h159/act-stations3.js:146 (starPop מול ui)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-79" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:157-163 (המשיכה לא משאירה דם על הקיר ולא קו אצבע) | code:src/game/h159/m-dam.js:8 (מה שלא נתפס לא נראה)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח וחומר תלת־ממדי", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:155 (הכלי מלבן דו־ממדי, הזרם קו אדום) | still:phone/07-end-budget.jpg" },
+        { "test_he": "החומרים נבדלים (זהב, דם, אבן המזבח)", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:113 (המזרק גליל זהב חשוף) | code:src/game/h159/act-stations3.js:159 (חוט הסיקרא קו על המסך ולא חוט על המזבח)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:phone/07-end-budget.jpg | code:src/game/h159/act-stations3.js:111 (מסך הפשתן קופסה שקופה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הכבש מוסתר מאחורי הכהן) | still:phone/05-play-early.jpg" },
+        { "test_he": "הדמויות מהסט החדש", "result": "pass", "evidence": "code:src/game/h157/kit157.js:13-24 | still:pc/07-play-early.jpg" },
+        { "test_he": "הדמות בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg | still:pc/09-end-budget.jpg (הכהן עומד, ידיים למטה) | code:src/game/h159/act-stations3.js:112" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h159/m-dam.js:24,30,50,83 (הולכה, קרן שנייה, שיריים, פסול)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h159/m-dam.js:28,75 (רוח = תוספת קבועה 0.16 לגובה, בלי השפעה על משיכה נמוכה; 'אור נמוך' לא קיים בקוד)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:151,155 (אותו רמז ואותה יד בכל הרמות)" },
+        { "test_he": "הרמות נבדלות במראה", "result": "unknown", "evidence": "measure:levels[0].skipped=row time budget (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-dam.js:88 (אחרי פסול חוזרים לתחילת הזריקה עם כלי מלא)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:126-129 (thud לרגל ולצעד; אין צליל לתפיסת הזרם ולמשיכה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (good)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:146 (starPop) | code:src/game/h139/act3d.js:80 (X.quick)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:141-147 (אותו crack להתעוררות החוט ולפסול; שפיכה, 'הממונה תפס' וניתוז בלי צליל)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:148 (fanfare)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h159/m-dam.js:24-30 (שלוש רמות)" },
+        { "test_he": "כל ביקור חוזר שונה וקשה יותר", "result": "fail", "evidence": "code:src/game/h159/m-dam.js:39 (הביקור משנה רק את הפאזה של הסינוס)" },
+        { "test_he": "שיא אישי או תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:159 (קו זהב ל-1.2 שניות ואז כלום; שום סימן נשאר על המזבח)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess (כוכבים בלבד, לא נצפה מסך סיום)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בקבלת הדם הכלי והזרם הם ציור דו־ממדי על המסך: מלבן צהוב וקו אדום",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:155" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "הילד מזיז מדבקה צהובה מתחת לפס אדום, מעל העולם. אין מזרק זהב ביד הכהן ואין דם שנשפך לתוכו. נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/act-stations3.js:77-95 (גם החביתין מצוירים כך)",
+      "fix_he": "מזרק זהב תלת־ממדי ביד הכהן שזז לפי האגודל, וזרם דם תלת־ממדי שנכנס אליו ומתמלא בתוכו.",
+      "retest_he": "צילום בשלב הקבלה בטלפון: רואים מזרק בעולם ולא מלבן על המסך.", "needs_live": false
+    },
+    {
+      "title_he": "הזריקה לא משאירה כלום: אין דם על דופן המזבח, אין קו אצבע, אין צורת גמא",
+      "dim": 2, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:157-163" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:169-173" }, { "type": "code", "ref": "src/game/h159/m-dam.js:98" } ],
+      "child_impact_he": "הילד מושך אצבע סביב הקרן ולא רואה מה עשה. אחרי ההרמה מופיע רק ✓ קטן וניצוצות. הוא לא יודע אם כיסה שתי דפנות או אחת, ולכן לא יודע איך להשתפר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לצייר את הדם על הקיר בעולם בזמן המשיכה (פס כהה על שתי הדפנות), ובמושלם התזה בצורת גמא שנשארת. דופן חסרה נשארת ריקה ונראית.",
+      "retest_he": "רצף פריימים סביב המשיכה: הדם מופיע על הקיר תוך 100ms ונשאר עד סוף המתנה.", "needs_live": false
+    },
+    {
+      "title_he": "הזריקה לא דורשת כישור: כל משיכה רחבה ונמוכה מקבלת זהב",
+      "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-dam.js:93-94" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:171" } ],
+      "child_impact_he": "מספיק להעביר אצבע לרוחב בתחתית המסך. אין כיוון לפינה, אין עוצמה, אין שחרור. המיומנות שעל שמה המשחקון נקרא נגמרת בחצי שנייה בלי אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת משתנה אמיתי: למשל מתיחה ושחרור עם קו מסלול כמו באיפיון, ציון לפי מרחק הפגיעה משיא הפינה, ומעבר החוט כקנס.",
+      "retest_he": "משיכה אופקית נמוכה בכל המסך לא מקבלת 40; פגיעה מדויקת בפינה כן.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 קצרה ומרופדת: שני כפתורי צד, 2 שניות המתנה, ומשיכה אחת. אין הולכה למרות השם",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-dam.js:24,30,33,37" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:126,154" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/09-end-budget.jpg" } ],
+      "child_impact_he": "העקדה היא החזקה של שני כפתורים ברגע, אחריה המתנה מול מסך, כעשר שניות מעקב, ומשיכה אחת. עבודה של כ-20 שניות בלי תחושת סיום. השם 'קבלה, הולכה וזריקה' מבטיח הולכה שאין.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת בעקדה פעולה בעולם (גרירת הרגליים על הכבש), לקצר את ההמתנה, ולהכניס הולכה קלה גם ברמה 1.",
+      "retest_he": "ספירת פעולות ומשך ברמה 1; אין קטע של יותר משנייה בלי קלט.", "needs_live": true
+    },
+    {
+      "title_he": "המכניקות של האיפיון חסרות: ניעור נגד קרישה, כיוון ושחרור, הליכה בין הקרנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-dam.js:64-69" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:156" }, { "type": "code", "ref": "docs/specs/zerikat-dam-he.md:22-34" } ],
+      "child_impact_he": "במקום ללכת אל המזבח ולנער את הדם, הילד מקיש 8 פעמים על כפתור 👣 בפינה. המצלמה קופצת לקרן במקום שהכהן ילך אליה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לממש את ההליכה בעולם עם ניעור מעגלי (מד קרישה), ואת המעבר לקרן השנייה בהליכה.",
+      "retest_he": "ברמה 2: הכהן הולך בעולם אל הקרן, ואין כפתור צעד בפינה.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 זהה כמעט לרמה 2: הרוח לא משפיעה, 'אור נמוך' לא קיים",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-dam.js:21,28,75" }, { "type": "measure", "ref": "levels[1].skipped=row time budget" } ],
+      "child_impact_he": "הרוח רק מוסיפה גובה קבוע. מי שמושך נמוך לא מרגיש אותה בכלל. הילד משחק את אותו משחק פעם שלישית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רוח שמשתנה ונראית בעולם (עשן, בד) ומזיזה את הסילון לצד, כך שצריך לפצות בכיוון; ורמז שנעלם ברמה 3.",
+      "retest_he": "אותה משיכה ברמה 2 וברמה 3 נותנת תוצאה שונה; צילומי רמה 2 ו-3.", "needs_live": false
+    },
+    {
+      "title_he": "הכהן עומד בלי עבודה ומסתיר את הכבש; המזרק גליל חשוף ומסך הפשתן קופסה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/09-end-budget.jpg" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:110-113" } ],
+      "child_impact_he": "בעקדה רואים גב של כהן וקרניים מאחוריו. הילד לא רואה את הרגליים שהוא 'כופת'. הכהן לא זז.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:13 (kohenMesh בלי אנימציית עבודה)",
+      "fix_he": "להעמיד את הכהן בצד, כורע ליד הכבש עם אנימציית כפיתה; מזרק זהב מעוצב; מסך בד עם קפלים.",
+      "retest_he": "צילום עקדה: הכבש ורגליו גלויים, הכהן בתנועת עבודה.", "needs_live": false
+    },
+    {
+      "title_he": "שפת הצליל חסרה: אותו צליל לאזהרה ולפסול, ושפיכה, ניתוז ו'הממונה תפס' שקטים",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:139-148" } ],
+      "child_impact_he": "כשהדם נתפס בכלי אין צליל, וכשהוא נשפך יש רק רטט. הילד לא שומע את ההבדל בין 'כמעט' ל'פסול'.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל זרימה בזמן תפיסה, צליל שפיכה, צליל נפרד להתעוררות החוט ולפסול.",
+      "retest_he": "יומן הצלילים: שם שונה לכל אירוע.", "needs_live": true
+    },
+    {
+      "title_he": "אין סיבה לחזור: שום תוצאה לא נשארת על המזבח, והביקור החוזר רק מזיז את הזרם",
+      "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-dam.js:39" }, { "type": "code", "ref": "src/game/h159/act-stations3.js:159" } ],
+      "child_impact_he": "אחרי הסיום אין סימן בעולם למה שעשה, ואין שיא לשבור.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "סימני הדם נשארים על הקרנות עד סוף המשמרת; שיא אישי של כיסוי הפינה.",
+      "retest_he": "יציאה מהתחנה וזום החוצה: רואים את המתנות על המזבח.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הקבלה: מעקב אחרי זרם שזז, עם ניקוד לפי מה שנתפס (m-dam.js:39-48), ומבנה רמות 2 שמוסיף הולכה, קרן שנייה ושיריים.",
+    "worst": "הזריקה עצמה: משיכה בלי מטרה מדויקת, בלי דם על הקיר ובלי משוב שמסביר מה קרה.",
+    "prototype": "הכלי והזרם בקבלה מצוירים כמלבן וקו על המסך; כפתורי צד לעקדה ולצעדים; חוט הסיקרא קו על המסך.",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "תחושת המעקב אחרי הזרם בטלפון", "עוצמת הצלילים והצטברות", "משך האפקטים על החפץ", "שיהוי בין מגע לתגובה", "שלב הזריקה כולו: הרובוט לא הגיע אליו (measure:profiles.pc.play.timedOut=true)"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק כותב 'מעל החוט: פסול. מביאים כבש אחר', אף שבהערות האיפיון נכתב שהדין לא אומת ושאין לכתוב 'פסול'.",
+      "rule_or_source": "docs/specs/zerikat-dam-he.md:61 ('המילה \"פסול\" על זריקה מעל החוט — עוד לא מאומתת... בלי המילה \"פסול\"'); code: src/game/h159/act-stations3.js:144",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הקבלה היא מכניקה סבירה, אבל הזריקה, הלב של המשחקון, לא דורשת כישור ולא מראה דם על המזבח. החפצים שהילד פועל עליהם בקבלה הם ציור דו־ממדי, ורמה 3 כמעט זהה לרמה 2. לא מאושר."
+}

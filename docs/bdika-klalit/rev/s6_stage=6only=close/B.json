@@ -1,0 +1,168 @@
+{
+  "row": "s6:stage=6only=close",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה למעלה דוחפת, למטה בולמת, חצי מסך בוחר כנף)", "result": "pass", "evidence": "measure:profiles.pc.play.events=end close stars 3 + perfect screen; code:src/game/h128/close.js:73-86" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=3.86, zoomOut=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=31.6, modal=null; still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/h128/close.js (אין שום מאזין מקשים)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/09-play-close-start.jpg (עולם מלא, HUD עליון דק); measure:profiles.pc.hud.smallText 10.5px בכפתורי הסרגל" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess: נבדק רק 1600×900 במחשב" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (אחרי 31.6° קיר בית השער ממלא את רוב המסך, הכנפיים והדוחפים מוסתרים, והמשחקון ממשיך: look.play=true)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/09-play-close-start.jpg (פתח השער כ-39% מהרוחב); code:src/game/h128/close.js:31 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h128/close.js:35 (lookLift כבוי בעכבר), :125 shot קבוע" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "measure:profiles.pc.stills cam.dist 31.3→43.7; still:pc/19-burst-end-8.jpg" },
+        { "test_he": "דרך חזרה מהמבט הצדדי גלויה", "result": "unknown", "evidence": "code:src/game/h109/director.js:558 כפתור '↩ מבט רגיל' קיים; still:pc/04-right-drag.jpg לא מראה אותו (ייתכן ארטיפקט של עצירת CSS); measure:controls.cameraReturned=false, backToWork=null" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (כנף בסף, מפגש כנפיים)", "result": "pass", "evidence": "code:src/game/h128/model.js:809-817" },
+        { "test_he": "אין ריחוף ושקיעה; הדוחפים צמודים לכנף בכל פריים", "result": "pass", "evidence": "code:src/game/h128/close.js:51-59; still:pc/11-play-close-mid.jpg" },
+        { "test_he": "משקל מורגש (התחלה איטית, עצירה איטית, ציר צפוני קשה)", "result": "pass", "evidence": "code:src/game/h128/model.js:780-786 (KICK 2.6, חיכוך 0.10/0.17)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h128/model.js:802,822 (דחיפה מחוץ לחלון ההישענות נותנת שליש כוח, ו-leafPts לא סופר slips: מתעלמים מהקצב ומקבלים מושלם)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg; still:pc/03-wheel-out.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h128/world.js:377,395-397 (closedGate מהשמירה → כנפיים סגורות); still:pc/20-end-budget.jpg. טעינה אחרי סיום לא צולמה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף ורק מה שנבנה נשאר (כלל 69)", "result": "fail", "evidence": "code:src/game/h128/close.js:140-146 (הדוחפים והעותקים יורדים) אבל still:pc/20-end-budget.jpg: התיבה הצהובה השקופה נשארת על הרצפה אחרי הסיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, restartedClean=true" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; measure:exploit.anyGain=false" },
+        { "test_he": "אין הבהוב או ריק במעבר", "result": "unknown", "evidence": "code:src/game/h128/close.js:143 מוריד את הכנפיים מיד, והעולם מצייר אותן רק בבנייה מחדש כל 0.5 שניות (world.js:451): עד חצי שנייה של פתח ריק" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].nextTapTaken=true; code:src/game/h128/close.js:86,136" },
+        { "test_he": "רענון באמצע לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "code:src/game/h109/director.js:1066-1068 (בעמוד only: מוחק שמירה וטוען מחדש); בעולם החופשי לא צולם" },
+        { "test_he": "אין מצב תקוע (שתי כנפיים ממתינות)", "result": "pass", "evidence": "code:src/game/h128/model.js:809 (כנף שמגיעה לאט ל-5° נפגשת עם הממתינה)" },
+        { "test_he": "סיום מלא בטלפון", "result": "unknown", "evidence": "measure:profiles.phone.play.events=[] (הרובוט לא שיחק בטלפון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקצב לא נחוץ: דחיפות מחוץ לזמן ההישענות לא עולות כלום בציון",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:802" },
+        { "type": "code", "ref": "src/game/h128/model.js:822" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שאפשר לנפנף בעכבר למעלה בלי לחכות לאנשים. כל נפנוף מזיז שליש, הכנף זזה לאט ובטוח, ומקבלים מושלם. המיומנות המרכזית (לדחוף בקצב) הופכת לרשות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להוריד ניקוד על החלקות (למשל מעל 3 החלקות לכנף אין מהודר), או לתת לדחיפה מחוץ לחלון כוח אפס ובלימה קטנה.",
+      "retest_he": "לשחק רק בנפנופים מהירים בלי קצב: אסור לקבל 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט בכפתור ימני מסתיר את כל העבודה מאחורי קיר, והמשחקון ממשיך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].after.look.play=true, turnDeg=31.6" },
+        { "type": "measure", "ref": "profiles.pc.controls.cameraReturned=false" }
+      ],
+      "child_impact_he": "גרירה קצרה בכפתור ימני, וכל מה שרואים הוא קיר אבן. הכנפיים והאנשים נעלמים, אבל המשחק עדיין מקבל דחיפות. הילד דוחף בעיוורון או לא מבין איך לחזור.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:248",
+      "fix_he": "להגביל את הסיבוב במעבר צר (yaw מקסימלי לפי המשחקון), או להסתיר את קירות בית השער כשהם חוסמים, או לעבור ל'ממתין' כשהחפץ מחוץ לתמונה.",
+      "retest_he": "גרירה ימנית של 30° ו-60° בשני הכיוונים: הכנפיים תמיד בפריים או המשחק ממתין עם כפתור חזרה גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h128/close.js" }
+      ],
+      "child_impact_he": "שחקן מחשב מצפה ל-W/S או חצים לדחיפה ובלימה, או ל-Esc לחזרה. שום מקש לא עושה כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h113/acts.js:17",
+      "fix_he": "חצים למעלה/למטה לכנף הימנית, W/S לשמאלית (דחיפה ובלימה), Esc מחזיר מבט רגיל.",
+      "retest_he": "בדיקת מקשים ברובוט: reacted=true לחצים, WASD ו-Esc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תיבה צהובה שקופה עומדת בשער לפני, בזמן ואחרי העבודה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-close-start.jpg" },
+        { "type": "still", "ref": "pc/20-end-budget.jpg" }
+      ],
+      "child_impact_he": "נפח צהוב בוהק עוטף את הכנפיים והאנשים ונשאר על הרצפה גם אחרי שהשער נסגר. זה נראה כמו סימון של עורך, לא כמו מקדש, ונוגד את כלל 9 (בלי סימונים צהובים) ואת כלל 69 (רק מה שנבנה נשאר).",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "למצוא את המקור (לא נמצא ב-h128/close.js; כנראה סימון אזור עבודה של העולם או הבמאי) ולהסיר אותו, או להחליף בסימון אתר אמיתי שיורד בסוף.",
+      "retest_he": "צילום אחרי הסיום מאותה נקודה: אין שום נפח צהוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עד חצי שנייה של פתח ריק בסוף: הכנפיים של המשחקון יורדות לפני שהעולם מצייר את שלו",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/close.js:143" },
+        { "type": "code", "ref": "src/game/h128/world.js:451" }
+      ],
+      "child_impact_he": "ברגע הסיום השער עלול להיעלם לרגע ולחזור: הבהוב בדיוק ברגע התגמול.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/world.js:441",
+      "fix_he": "לקרוא rebuild(X, true) מיד אחרי own('leaves', 0) ואחרי M.done, או להשאיר את כנפי המשחקון עד שהעולם צייר את שלו.",
+      "retest_he": "רצף פריימים של 100ms סביב call(a.end): הכנפיים בכל פריים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סגירה חוזרת נקייה מוחקת את השקע מהעולם",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/close.js:110" }
+      ],
+      "child_impact_he": "מי שפגע בנחושת בפעם הראשונה ואז סגר יפה בפעם השנייה, רואה את השקע נעלם. הנזק לא נשאר בעולם, וזה לא עקבי עם 'ההפסד מוביל לתוצאה'.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור st.close.dent כאיחוד של הישן והחדש (dent0 OR s.dent), או להחליט במפורש שתיקון הוא חלק מהתגמול ולהראות אותו.",
+      "retest_he": "סגירה עם שקע, סגירה חוזרת נקייה, טעינה: השקע עדיין שם (או מוצג תיקון).",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.3 מיליון משולשים ו-365 קריאות ציור במחשב, מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[end].triangles=2307336, calls=334-365" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1007956, calls=230" }
+      ],
+      "child_impact_he": "בטלפון זול של ילד זה פי 2 מהתקציב במשולשים, ועלול לגרום לגמגום בדיוק כשצריך לתזמן דחיפות בקצב.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה: LOD לדמויות ולבית השער, הסתרת מבנים מחוץ למעבר בזמן המשחקון.",
+      "retest_he": "FPS במכשיר אנדרואיד בינוני בזמן הדחיפה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל הפיזיקלי של הכנפיים: משקל, חיכוך שונה לכל ציר, קפיצה לאחור ושקע כשמגיעים מהר. הקלט בעכבר צפוי, והגלגלת יוצאת וחוזרת בדיוק לעמדה.",
+    "worst": "הקצב, שהוא לב הרעיון, לא נמדד בציון: אפשר לנפנף בלי קצב ולקבל מושלם. ובמבט הימני קיר מסתיר את כל העבודה.",
+    "prototype": "התיבה הצהובה השקופה סביב השער, שנשארת גם בסוף. וגם 'עשרים איש' כשבפועל מצוירים ארבעה.",
+    "needs_live": ["האם תזמון הדחיפה מורגש בעכבר (60fps)", "משך המשחקון בפועל (כ-45 שניות לרובוט) והאם הוא מתיש", "הבהוב אפשרי ברגע הסיום", "ביצועים בטלפון אמיתי", "האם כפתור 'מבט רגיל' מופיע אחרי גרירה ימנית"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "סגירת השער עובדת במחשב מהתחלה ועד הסוף, בלי שגיאות. הזום, המבט הימני והשמירה תקינים, והשער הסגור נשאר בעולם. אבל אפשר לקבל מושלם בלי לדחוף בקצב, המבט הימני נתקע מול קיר, אין מקלדת, ותיבה צהובה של סימון נשארת בשער אחרי הסיום."
+}

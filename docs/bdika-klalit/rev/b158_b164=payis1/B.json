@@ -1,0 +1,246 @@
+{
+  "row": "b158:b164=payis1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק שמאלי על כהן = ניחוש, גרירה סביב המעגל = ספירה", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:39-49" },
+        { "test_he": "גלגלת מזיזה זום (בתוך המשחקון)", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 (קיים בקוד); measure:profiles.pc.controls.probes[wheel-out].st.phase=walk (הרובוט בדק רק בהליכה, לא בתוך המשחקון)" },
+        { "test_he": "גלגלת מזיזה זום (בהליכה אל התחנה)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106-112 (הכפתור לא נבדק, ימני נתפס כאצבע); code:src/game/h158/act-payis.js:39-48; measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153-166 (אין keydown במשחקון); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "fail", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture, טוב); code:src/game/h158/act-payis.js:48,108 (קליק על הרצפה רחוק מ-46px מכהן נבלע בלי תגובה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/07-play-early.jpg" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בתוך המשחקון (גלגלת) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-387,390-399,1179 (המשחקון ממתין, כפתור חזרה ו-Esc); לא צולם בתוך משחקון" },
+        { "test_he": "במבט העל אפשר לסובב ולקרב את העולם בעכבר", "result": "fail", "evidence": "code:src/game/h139/act3d.js:155 (קנבס המשחקון מכסה את כל המסך עם pointer-events גם במבט העל); code:src/main.js:89 (OrbitControls על הקנבס של העולם); code:src/game/h109/director.js:394" },
+        { "test_he": "המטרה בפריים והמצלמה לא תקועה ולא חותכת גאומטריה", "result": "pass", "evidence": "still:pc/07-play-early.jpg; code:src/game/world/grid.js:2297; code:src/game/h158/kit158.js:268-275 (הגג והקיר הצפוני יורדים)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/07-play-early.jpg (המעגל כ-25% מהרוחב, כל כהן כ-50px)" },
+        { "test_he": "הכוהן של השחקן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:163 (X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:37 (מצלמה קבועה)" },
+        { "test_he": "מבט צד ביד ימין / כפתור ימני בתוך המשחקון", "result": "fail", "evidence": "code:src/game/h109/director.js:348 (.h109-ui חוסם); code:src/game/h139/act3d.js:154" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1020 (endAt: ה-pull-back בנקודת עולם)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/07-play-early.jpg; code:src/game/h158/act-payis.js:105 (כולם על FL)" },
+        { "test_he": "התנגשויות לפי הצורה (בחירת כהן לפי מקומו במסך)", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:71,108 + src/game/h158/m-payis.js:210 (1.3 שניות שבהן רשימת הכהנים במסך לא תואמת את המעגל החדש)" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "fail", "evidence": "code:src/game/h158/kit158.js:233 + src/game/h164/plan164.js:137 (אותו מעגל אחרי רענון או יציאה באמצע); code:src/game/h158/m-payis.js:193 (ניחוש עיוור 1 מ-8 ברמה 1)" },
+        { "test_he": "מצב המשחק מוצג בעולם (הכהן בלי המצנפת)", "result": "fail", "evidence": "code:src/game/h158/act-payis.js:105 + src/game/h157/kit157.js:24-26 (children[3] ריק); still:pc/07-play-early.jpg" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "אין חפץ פיזי: ספירה וניחוש" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם (לשכת הגזית)", "result": "pass", "evidence": "code:src/game/world/grid.js:2297; still:pc/07-play-early.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "תחנת משמרת, לא נבנה דבר; התוצאה נשמרת כקישור s.link.payis (code:src/game/h164/plan164.js:152)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם הכהנים, הלפידים והאור יוצא); code:src/game/h158/act-payis.js:99 (הגג והקהל חוזרים)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:23,71 (midSave בין שני הפיסות)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h158/kit158.js:233 (רענון לפני הסוף נותן את אותה חידה, אחרי שראו את התשובה)" },
+        { "test_he": "אין מסך ריק או הבהוב במעבר", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין צילום של העולם אחרי סוף המשחקון)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "fail", "evidence": "measure:profiles.pc.consoleErrors=[] (אין שגיאות קונסול); still:pc/09-hit.jpg ('הממונה אמר: undefined' על המסך)" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h158/act-payis.js:40 + src/game/h158/m-payis.js:189,194 (ניחוש אחד לכל פיס)" },
+        { "test_he": "רענון לא שובר ולא נותן תגמול", "result": "fail", "evidence": "code:src/game/h158/kit158.js:233; code:src/game/h164/plan164.js:137; measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/plan164.js:137-138 (plays עולה, best = מקסימום, מעגל חדש)" },
+        { "test_he": "שחרור/ביטול מצביע באמצע", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel → up → נחשב כנגיעה וניחוש אם האצבע על כהן)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכפתור הימני של העכבר הוא קליק של משחק: לחיצה ימנית על כהן היא ניחוש סופי, וגרירה ימנית מפעילה ספירה במקום מבט סביב",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-112 (fingerOf שומר button אבל claim לא בודק אותו)" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:39-48 (claim מחזיר 'touch' לכל כפתור; up בלי גרירה = D.predict)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (.h109-ui חוסם את מבט הכפתור הימני של הבמאי)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 12 לוחץ ימני כדי להסתכל סביב (כמו בכל משחק, וכלל 61), והמשחק בוחר בשבילו כהן. הניחוש לא חוזר, והוא מקבל 10 במקום 40 ומאבד את הכוכבים בלי שעשה דבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "ב-act3d: כפתור עכבר שאינו 0 לא עובר ל-claim של המשחקון אלא למבט הבמאי (כמו h139/kit.js:100 ו-director lookCandidate). אז כפתור ימני מסתכל סביב בכל משחקוני act3d.",
+      "retest_he": "במחשב, בכל אחת משלוש הרמות: לחיצה ימנית על כהן לא מנחשת; גרירה ימנית מסובבת מצלמה; לחיצה שמאלית עדיין מנחשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל, ובהליכה אל התחנה גם הגלגלת והחיצים לא עשו דבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; keys arrows/wasd/space/escape reacted=false, moved=0" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-166 (אין keydown במשחקון)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/06-after-keys.jpg (זהים ל-02)" }
+      ],
+      "child_impact_he": "במחשב אין קיצור לאף פעולה (לדלג על סיבוב, לחזור, לאשר), ובדרך לתחנה הגלגלת לא מרחיקה. המשחק מרגיש כמו אפליקציית טלפון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js:11 / src/main.js:509 (אין גלגלת בהליכה כש-twin פעיל)",
+      "fix_he": "גלגלת בהליכה למצלמת התאום; במשחקון: מקש רווח = דילוג על סיבוב (רמה 3), חיצים להזזת הספירה, Esc לחזרה.",
+      "retest_he": "גלגלת וחיצים בהליכה מזיזים מצלמה/כהן; בתוך המשחקון כל פעולה אפשרית גם במקלדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט העל קנבס המשחקון נשאר מעל העולם: אי אפשר לסובב או לקרב בעכבר, הציור קפוא, וקליק שם עדיין מגיע למשחקון",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:155,157 (קנבס מלא מסך, pointer-events:auto, לא מוסתר במבט העל)" },
+        { "type": "code", "ref": "src/main.js:89 (OrbitControls מאזין לקנבס העולם שמתחת)" },
+        { "type": "code", "ref": "src/game/h109/director.js:394 (הגלגלת לא עושה דבר כש-OV.on), :437 (קליק עובר הלאה), :1179 (update לא רץ, הקנבס לא מתנקה)" }
+      ],
+      "child_impact_he": "הילד מגלגל החוצה כדי לראות את ההר, ואז העולם לא זז בעכבר והגלגלת קדימה לא מחזירה; על המסך נשארים מספרים ואצבעות קפואים במקום הישן. קליק ליד המעגל הקטן יכול לנחש כהן בלי כוונה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "במבט העל: לקנבס של act3d pointer-events:none והסתרה (או ניקוי), ו-dn מתעלם כשהבמאי במבט על.",
+      "retest_he": "במשחקון: גלגלת החוצה עד מבט העל, גרירה וגלגלת מזיזות את העולם, גלגלת קדימה מחזירה, קליק לא מנחש, אין ציור קפוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "\"הממונה אמר: undefined\" על המסך בסוף הפיס",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg, pc/10-burst-hit-1.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:81 (D.Know() בכל פריים)" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:172,203 (lot עולה מעבר ל-K.length ו-K[lot] ריק)" }
+      ],
+      "child_impact_he": "ברגע השיא, בדיוק כשהוא ניחש נכון, מופיעה מילה באנגלית שבורה מעל המעגל. נראה כמו באג, לא כמו מוצר.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "ב-draw: כשהמודל done להציג את המספר האחרון (K[lots-1]) או להסתיר את השורה.",
+      "retest_he": "רמות 1, 2, 3 עד הסוף: אין undefined בשום צילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון או יציאה באמצע נותנים את אותה חידה בדיוק, אחרי שהספירה כבר הראתה את התשובה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:233 (מספר הביקור = plays)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:137 (plays עולה רק ב-done בסוף המשחקון)" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:141-153 (המעגל, המספר וההתחלה נקבעים לפי n בלבד)" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:71 (שמירה רק אחרי שהפיס הראשון נסגר)" }
+      ],
+      "child_impact_he": "ילד שניחש לא נכון רואה את הספירה נעצרת על הכהן הנכון, לוחץ F5 או יוצא לבית, חוזר ולוחץ על אותו כהן: 40 נקודות, 3 כוכבים ו'מושלם' בלי לספור. בן 13 יגלה את זה מהר.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h158/kit158.js:233",
+      "fix_he": "לשמור את הניחוש ואת תוצאתו מיד ב-midSave (או לקדם את מספר הביקור בתחילת המשחקון), כך שחזרה ממשיכה מהניחוש שכבר נעשה.",
+      "retest_he": "ניחוש שגוי, רענון בזמן הספירה, חזרה לתחנה: הניחוש השגוי נשמר או שהמעגל חדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 2-3: במשך 1.3 שניות אחרי שהכהן יוצא, הקליקים נבדקים מול רשימת כהנים ישנה, והניחוש נשפט על כהן אחר",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:71 (layout נדחה ב-setTimeout 1300)" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:210-214 (המעגל מתקצר ו-phase חוזר ל-look מיד)" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:40,48,108 (claim פתוח, manAt סופר במערך men הישן)" }
+      ],
+      "child_impact_he": "שחקן מהיר שכבר חישב לוחץ על הכהן הנכון מיד, ומקבל 'נראה מה הספירה אומרת' כי האינדקס זז באחד. הוא יחשוב שטעה בספירה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחסום claim עד ש-layout רץ (או לבנות את המעגל מיד ולהשהות רק את האנימציה); לזהות כהן לפי id ולא לפי אינדקס.",
+      "retest_he": "רמה 2: קליק על כהן במהלך 1.3 השניות אחרי יציאת הכהן הראשון לא נשפט, או נשפט על הכהן שנלחץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן 'בלי המצנפת' לא נראה בלי מצנפת: הקוד מסתיר חלק ריק, ורק תווית 12px מסמנת את נקודת ההתחלה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:105 (children[3].visible=false)" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:24-26 (children[3] הוא Object3D ריק אחרי מחיקת הדמויות הישנות)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (לכהן התחתון אותו ראש כמו לשאר, והיד-רמז מכסה את התווית)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'מהכהן בלי המצנפת', אבל כל הכהנים נראים אותו דבר. מי שמתחיל לספור מכהן אחר טועה בכל החידה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:26",
+      "fix_he": "להסתיר את המצנפת בתוך דמות ה-Meshy עצמה (או להחליף לדמות בלי כיסוי ראש), ולתת לממונה מצנפת ביד. לבדוק את כל המשחקונים שפונים ל-children[3].",
+      "retest_he": "צילום 800×360: כהן ההתחלה מזוהה בלי לקרוא את התווית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: כ-2 מיליון משולשים במחשב וכ-1.2 מיליון בטלפון, ו-41 שיידרים חדשים בתחילת המשחקון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: triangles 2317216 (ready) / 1984918 (play-mid), calls 255/264, programs 254→295" },
+        { "type": "measure", "ref": "profiles.phone.load: triangles 1179374 / 1172654, calls 146/186" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:34-35 (4 לפידים עם PointLight ועוד אור: מספר האורות משתנה ושיידרים נבנים מחדש)" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום בכניסה למשחקון וקצב נמוך. אי אפשר לדעת בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:36",
+      "fix_he": "אורות הלפידים כ-emissive בלי PointLight, או מספר אורות קבוע בעולם; להוריד משולשים בעולם (LOD).",
+      "retest_he": "renderer.info.programs לא עולה בכניסה; בדיקת FPS בטלפון אנדרואיד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3: אזור הדילוג לא תואם את העיגול המצויר, והכיתוב 'נגיעה כאן' מחוץ לאזור",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:41 (hit ברדיוס 60 סביב המרכז)" },
+        { "type": "code", "ref": "src/game/h158/act-payis.js:92 (העיגול מצויר 40px מתחת, הכיתוב ב-86px)" }
+      ],
+      "child_impact_he": "לחיצה על החלק התחתון של העיגול או על הכיתוב לא מדלגת, בלי שום תגובה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבדוק את הפגיעה סביב המקום שבו העיגול מצויר.",
+      "retest_he": "רמה 3: קליק בכל נקודה בתוך העיגול ועל הכיתוב מדלג סיבוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק על הרצפה נבלע בשקט, והגרירה סביב המעגל לא משמיעה קליק לכל אצבע",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-payis.js:48,108 (רחוק מ-46px מכהן = כלום)" },
+        { "type": "code", "ref": "src/game/h158/m-payis.js:180 (אירוע tick) מול act-payis.js:61-75 (אין טיפול ב-tick)" }
+      ],
+      "child_impact_he": "קליק ליד כהן ולא עליו לא עושה כלום, והילד לא יודע אם המשחק קלט אותו. כלי הספירה שותק.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "הבלטת הכהן מתחת לסמן (hover) במחשב; צליל xpTick קצר על כל tick.",
+      "retest_he": "hover מדגיש כהן; גרירה מקליקה על כל אצבע.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המצלמה הקבועה מלמעלה עם הגג פתוח נותנת מעגל ברור, בלי כוהן מסתיר, והכלים יורדים בסוף (A.G יוצא והגג חוזר).",
+    "worst": "במחשב הכפתור הימני מנחש במקום להסתכל, ורענון אחרי ניחוש שגוי נותן את אותה חידה: 'מושלם' בלי לספור.",
+    "prototype": "'הממונה אמר: undefined' על המסך, כהן 'בלי מצנפת' שנראה כמו כולם, אצבעות כאימוג'י מעל הראשים, ומבט העל שבו העולם לא זז בעכבר.",
+    "needs_live": [
+      "גלגלת, מבט על וחזרה לעבודה בתוך המשחקון (הרובוט בדק שליטה רק בהליכה)",
+      "רמות 2 ו-3 לא צולמו (חלון 1.3 השניות, הדילוג ברמה 3)",
+      "רענון באמצע משמרת אמיתית: האם חוזרים לאותה תחנה עם אותו מעגל",
+      "גמגום בכניסה למשחקון (בניית שיידרים) ו-FPS בטלפון",
+      "משך הספירה האוטומטית ברמה 3 (עד כ-8 שניות המתנה)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 יש כהנים שמוציאים שלוש אצבעות, אבל המשנה שהקוד עצמו מצטט אומרת אחת או שתיים",
+      "rule_or_source": "משנה יומא ב, א: \"ומוציאין אחת או שתים\"; הקוד: src/game/h158/m-payis.js:143 (R() < 0.12 ? 3)",
+      "verified": false
+    },
+    {
+      "claim_he": "הממונה אמור להחזיק את המצנפת של כהן ההתחלה ביד; בקוד אין מצנפת ביד ואין כהן בלי מצנפת",
+      "rule_or_source": "יומא כב, א (כפי שמצוטט בקוד m-payis.js, כותרת)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "החידה עובדת ונמצאת במקומה בעולם, אבל במחשב השליטה שבורה: כפתור ימני מנחש במקום להסתכל, אין מקלדת, ומבט העל לא זז בעכבר. אפשר לקבל 'מושלם' בלי לספור דרך רענון, ויש באג 'undefined' על המסך בסוף. רמות 2-3 והשליטה בתוך המשחקון לא צולמו."
+}

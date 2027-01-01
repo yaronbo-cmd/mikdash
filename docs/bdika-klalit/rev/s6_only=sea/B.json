@@ -1,0 +1,223 @@
+{
+  "row": "s6:only=sea",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת קצה חבל אליך/הלאה מותחת ומשחררת", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog (4 גלים נקיים בעכבר, stars 3) | code:src/game/h128/sea.js:418-437" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true, look.u 0→0.6 | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=32.8, stateKept=true | code:src/game/h109/director.js:338 (contextmenu preventDefault) | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false, feedbackEvents=0) | code:src/game/h109/director.js:399 (Esc רק בתוך מבט על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציית מגע מוגדלת", "result": "fail", "evidence": "code:src/game/h128/sea.js:873 (שורת ההוראה במחשב: 'אגודל ימין: הגל הבא', בלי ענף MOUSE כמו ב-:582)" },
+        { "test_he": "אין גרירה מתנתקת או קליקים אובדים", "result": "unknown", "evidence": "guess: מקרי הקצה הורצו רק בטלפון; ב-fingers() אין טיפול ב-blur/lostpointercapture (src/game/h113/acts.js:36-45)" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true | still:pc/03-wheel-out.jpg ('המשחק ממתין · התקרבו כדי להמשיך')" },
+        { "test_he": "בזום החוצה רואים את העולם", "result": "fail", "evidence": "code:src/game/h128/sea.js:2-3,367-369 (הים מצויר במקום ההר; מבט העל מראה רק את הספינה והים) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "אחרי סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg (הדלתות והחבלים בפריים, look.play=true)" },
+        { "test_he": "החפץ הפעיל גדול (30% רוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/12-hit.jpg (שתי הדלתות כ-45% מהרוחב; הכוהן מוסתר X.kohen(false) sea.js:878)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h128/sea.js:70,476-477 (SS.shake מזיז את מיקום המצלמה בכל שיא גל ונחטף, בזמן שהיד מחזיקה חבל)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h128/sea.js:857 (end: 1.2 ש' ואז end1, בלי תנועת מצלמה) | still:pc/30-end.jpg (אותו צילום סיפון)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h128/model.js:146,172,193,234-240,88,87 (בלי שום נגיעה: החבל יורד מ-0.45 ל-0.28 עד הגל הראשון = 'רפוי', עומס 0.83 < 1.0 בלי נזק → 20 נקודות → q 0.75 → 2 כוכבים והעבודה נספרת)" },
+        { "test_he": "הקשות סתמיות לא מתקדמות", "result": "pass", "evidence": "measure:exploit.attempts[spam-taps].gained=false, drag-outside.gained=false" },
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/12-hit.jpg, pc/30-end.jpg (מלחים וניקנור על הסיפון, הדלתות על הסיפון)" },
+        { "test_he": "משקל מורגש (החבל עוקב באיחור, הדלת מחליקה כשהחבל רפוי)", "result": "unknown", "evidence": "code:src/game/h128/model.js:32 (LAG 0.12) ו-sea.js:477,281-287; התחושה דורשת בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/h128/sea.js:2-3 (סצנת ים נפרדת שמצוירת במקום ההר) | still:pc/02-ready.jpg — מוצדק עלילתית (המסע מאלכסנדריה), אבל זה מסך נפרד לפי כלל 1" },
+        { "test_he": "מה שנבנה נשאר (סימני נזק נשמרים מיד)", "result": "pass", "evidence": "code:src/game/h128/sea.js:483,505 (seaCarry + X.save) | still:pc/30-end.jpg ('1 מתוך 11 עבודות')" },
+        { "test_he": "נראה אחרי טעינה מחדש", "result": "unknown", "evidence": "measure:edge.reentry.progressKept=false — אבל #only= מוחק את השמירה בכוונה (shared.md §1); המסלול האמיתי לא נבדק" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "still:pc/30-end.jpg (אין מנוף או פיגום בעבודה הזו; נשארים הדלתות והחבלים, וזה נכון)" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/31-after-end.jpg (מסך סיכום כחול מלא, בלי העולם מאחור) | code:src/game/base141/ui.js:440-470" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.replay.delta.score=0 | code:src/game/base141/model.js:71-76 (קצבה פעם ביום)" }
+      ]
+    },
+    "16": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.nextTapTaken=true" },
+        { "test_he": "רענון באמצע לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false | still:phone/36-edge-reload.jpg" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.replay.delta.score=0" },
+        { "test_he": "מקרי קצה בעכבר (שחרור מחוץ לחלון, מעבר חלון)", "result": "unknown", "evidence": "guess: לא הורצו במחשב; src/game/h113/acts.js:36-48 בלי blur" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מנצחים בלי לגעת: מחכים והעבודה נגמרת עם 2 כוכבים",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:146 (sea1: D 0.30, drift 0.012, גל ראשון ב-14 ש')" },
+        { "type": "code", "ref": "src/game/h128/model.js:172,193 (מתחילים ב-0.45 ויורדים לבד)" },
+        { "type": "code", "ref": "src/game/h128/model.js:234-240 (רפוי = רק 'לא נקי', טבעת נתלשת רק מעל 1.0)" },
+        { "type": "code", "ref": "src/game/h128/model.js:87-88 + src/game/h128/sea.js:840-842 (0 נזק → 20 נק' → q 0.75 → 2 כוכבים, X.end)" },
+        { "type": "measure", "ref": "edge.miss.found=false (הרובוט לא מצא דרך להיכשל)" }
+      ],
+      "child_impact_he": "ילד שלא הבין או שמשאיר את העכבר מקבל אחרי דקה 'כל הכבוד' עם 2 כוכבים, והעבודה נספרת ב-1 מתוך 11. אין סיבה ללמוד את החבלים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "חבל רפוי בשיא גל צריך לעלות נזק (הדלת זזה ונחבטת: X.loss), או שהציון יספור רק גלים נקיים; בלי אף גל נקי: כוכב אחד לכל היותר ועבודה שלא נספרת.",
+      "retest_he": "להריץ את sea1 בלי שום קלט עד הסוף: צריך לראות נזק בעולם ולא יותר מכוכב אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החבלים והסלילים שהשחקן תופס הם צינורות וטבעות בלי חומר",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:90-97 (TorusGeometry 6×16 וגלילים, MeshLambertMaterial לבן בלי מרקם)" },
+        { "type": "still", "ref": "pc/12-hit.jpg (הסלילים נראים כמו גלגלי הצלה לבנים, החבלים מוטות חלקים)" }
+      ],
+      "child_impact_he": "מה שהילד תופס ביד נראה כמו סופגניה לבנה ולא כמו חבל מגולגל. ליד דלתות הנחושת והספינה המפורטות זה בולט.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "docs/bdika-klalit/shared.md §8 (גאומטריה פרוצדורלית בכל המשחקונים)",
+      "fix_he": "חבל עם פיתול (מרקם או גאומטריה שזורה) וסליל שנראה כחבל מגולגל על הסיפון.",
+      "retest_he": "צילום 800×360 של הסיפון: הסליל מזוהה כחבל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור בסוף העבודה, ואז קפיצה למסך סיכום כחול",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:857 (end אחרי 1.2 ש' בלי שינוי מצלמה)" },
+        { "type": "still", "ref": "pc/30-end.jpg" },
+        { "type": "still", "ref": "pc/31-after-end.jpg" }
+      ],
+      "child_impact_he": "אחרי ארבעה גלים אין רגע שרואים את הספינה שעברה את הסערה; המסך נשאר על הסיפון ואז מתחלף לכחול.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בשלב end: הרמת המצלמה אל הספינה כולה והים הנרגע (כמו lookPose עם u≈0.8) לפני הסיכום.",
+      "retest_he": "רצף פריימים של הסיום: המצלמה מתרחקת לפני כרטיס הסיכום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיכום מנותק מהעולם (רקע כחול מלא)",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/31-after-end.jpg" },
+        { "type": "still", "ref": "phone/29-after-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:440-458" }
+      ],
+      "child_impact_he": "הסיום יוצא מהים ומהספינה אל מסך אפליקציה כחול; לא רואים את מה שעשית. נוגד את כלל 19 (כרטיס קטן והעולם מאחור).",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן ושקוף למחצה מעל העולם החי.",
+      "retest_he": "צילום אחרי הסיום: העולם נראה מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה מראה רק ים וספינה, לא את העולם",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:2-3,367-369" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "גלגלת החוצה לא מראה איפה אני בעולם; רק ספינה באמצע ים. מוצדק בסיפור, אבל כללים 1 ו-53 מבקשים לראות את העולם.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "החלטה של בעל המשחק: לאשר חריגה לתחנת הים, או במבט העל להראות מפה/חוף עם כיוון ירושלים.",
+      "retest_he": "גלגלת עד מבט על בזמן sea1: מה רואים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה מדברת על 'אגודל ימין', ואין שום מקש",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:873" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: reacted=false בכל הקבוצות" }
+      ],
+      "child_impact_he": "בן 13 עם עכבר קורא 'אגודל ימין: הגל הבא' ולא יודע שזה כפתור ימני. אין מקש לשום דבר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h113/acts.js:17 (MOUSE קיים אבל לא בשימוש בשורה הזו)",
+      "fix_he": "ענף MOUSE בשורה: 'כפתור ימני: הגל הבא'; מקש רווח או Q/E להרמת המבט.",
+      "retest_he": "צילום ההוראה ב-1600×900 עם עכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה רועדת בשיא הגל בזמן שהיד על החבל",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:70,476-477" }
+      ],
+      "child_impact_he": "ברגע הכי חשוב (השיא) הסליל זז קצת מתחת לסמן; אפשר שזה דווקא מוסיף תחושה, צריך לראות חי.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לרעוד בעולם (הספינה) ולא במצלמה, או להקטין את הרעד כשיש אצבע על חבל.",
+      "retest_he": "וידאו של שיא גל עם יד על חבל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.77–2.13 מיליון משולשים, 251 קריאות ציור בסוף",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=1768566, calls=140" },
+        { "type": "measure", "ref": "profiles.pc.load[end].triangles=2131648, calls=251" }
+      ],
+      "child_impact_he": "פי 3.5–4 מתקציב המשולשים לנייד. אולי יגמגם בטלפון זול; לא הוכח.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": "src/game/h128/sea3d.js",
+      "fix_he": "לבדוק בטלפון אמיתי; אם יש בעיה: LOD לים ולספינה.",
+      "retest_he": "FPS במכשיר אנדרואיד בינוני.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין טיפול ביציאת סמן מהחלון באמצע גרירה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "guess", "ref": "src/game/h113/acts.js:36-48 (אין blur או lostpointercapture)" }
+      ],
+      "child_impact_he": "אם עוברים חלון באמצע משיכה, החבל עלול להישאר 'מוחזק' והמלח לא קושר אותו.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h113/acts.js:31",
+      "fix_he": "ב-blur לשחרר את כל האצבעות (h.up לכל f).",
+      "retest_he": "גרירת חבל, Alt+Tab, חזרה: החבל נקשר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המצלמה במחשב: גלגלת החוצה עוצרת את המשחק עם הודעה ברורה וחוזרת בדיוק לאותה נקודה; כפתור ימני מסתכל סביב בלי תפריט; אין שגיאות ואין תקיעות במקרי הקצה.",
+    "worst": "אפשר לא לעשות כלום ולקבל 2 כוכבים ועבודה שנספרת: חבל רפוי לא עולה שום נזק.",
+    "prototype": "הסלילים והחבלים: טבעות וצינורות לבנים בלי חומר. ומסך הסיכום הכחול שמנתק מהעולם.",
+    "needs_live": ["תחושת המשקל של החבל (LAG) בעכבר", "האם רעד המצלמה בשיא מפריע", "FPS בטלפון עם 2 מיליון משולשים", "האם עכבר אחד (חבל אחד בכל פעם) הוגן מול שני אגודלים", "האם ילד מבין בלי הסבר מה זה 'החבל שר'"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "השליטה במצלמה במחשב טובה ויציבה, ואין שגיאות. אבל אפשר לסיים את העבודה עם 2 כוכבים בלי לגעת, החבלים שתופסים הם פרימיטיבים בלי חומר, ואין משיכה לאחור בסוף אלא קפיצה למסך כחול. לא מאושר."
+}

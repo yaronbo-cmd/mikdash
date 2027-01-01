@@ -64,6 +64,7 @@ export function makeDeshen(o = {}) {
     return checkTwo(cleared ? 'push' : 'miss');
   };
   function checkTwo(r) {
+    if (M.swipes >= 2 && !M.isOpen() && lv === 1 && r !== 'cover') { M.swipes = 1; return r === 'miss' ? 'same' : r; }   // (level 1: what was swept stays swept; the other side still waits)
     if (M.swipes >= 2 && !M.isOpen()) { M.retries++; cover(); emit({ k: 'settle' }); return 'settle'; }
     return r;
   }

@@ -1,0 +1,204 @@
+{
+  "row": "b161:b164=parochet1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:43-53 (חתיכת הפרוכת היא כרטיס דו־ממדי A.rr + קווים על קנבס השכבה); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets = 12 (שבבי ה-HUD בגובה 34px); כפתורי המשחקון עצמם r=44 עוברים (code:src/game/h160/kit160.js bigBtn)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:47 (קצה החוט מצויר לפי pulled מצטבר, לא במקום האצבע); בסיבוב שום חפץ לא נע עם האצבע" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:31 (בשלב המשיכה כל אצבע נתפסת כ-pull); shared.md §2: הצביטה לעולם חסומה על קנבס act3d" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:35-36 (התפקיד נקבע בכל נגיעה מחדש, אין מצב פתוח אחרי up)" },
+        { "test_he": "הכול בטווח האגודלים, בלי כפתורי צד", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:52 (שלב האריגה = שני כפתורי פינה מעל/מתחת, וכפתור 'השחילו' בפינה); still:pc/15-burst-hit-6.jpg" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורות HUD, הכרזת 'עד כאן בנוי המשחק' והרמז תופסים כ-130 מתוך 360 פיקסלים; הכרטיס מכווץ לגובה 140)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:40 ('גררו למטה, לאט: החוט הרופף יוצא מן הקרע' = 8 מילים; רמז הסיבוב 6 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js (stationAct בלי A.hand); shared.md §5: גל 4 ואילך בלי יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:36 מול :48 (מרכז הסיבוב בקלט הוא הקרע, cy+20, אבל צרור החוטים מצויר סביב cy+120); אין הדגמה בכלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:25-28 (ברמה 2 השורה הסמוכה מוזזת בעמודה, 'העתיקו את השורה שלידה' מוביל לטעות); code:act-lishkot5.js:48 (כפתור 'השחילו' פועם ב-18 חוטים = 3 סיבובים, אבל פחות מ-3.4 סיבובים = רפוי)" },
+        { "test_he": "10 השניות הראשונות: ברור לאן ללכת", "result": "unknown", "evidence": "still:phone/01-open.jpg (אין לשכה בפריים, רק מצפן 🧵 ו'גררו כאן כדי ללכת'); measure:profiles.phone.ready.signal=timeout אחרי 75 שניות במצב הליכה" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:38 (jump באריגה = רק thud ורטט, אין סימון בתא ואין מילה); הקריעה במשיכה כן נראית (הקרע מתרחב + 'מהר מדי')" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js (pass שגוי לא מקדם את התא, אפשר ללחוץ שוב)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:30-60 (אין טיימר במודל)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (by: מינימום 10 לשלב)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:36 (רק סיבוב עם כיוון השעון נספר; נגד כיוון השעון או סיבוב סביב הצרור המצויר לא מזיזים דבר, בלי שום תגובה)" },
+        { "test_he": "עונש פרופורציונלי לטעות אחת", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:39 (כל אירוע pointermove מהיר מוסיף קרע; החלקה מהירה אחת = כמה קרעים, כמה צלילי קריעה וכמה הודעות)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות 10.5px בסרגל העליון, 'עד כאן בנוי המשחק' 11px); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (רמז לבן על פס כהה); חריג: טקסט צף על זוהר זהוב ב-still:pc/15-burst-hit-6.jpg" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:51 (מעל/מתחת = תא בהיר מול כהה, לא רק גוון)" },
+        { "test_he": "בלי טקסט חתוך או חופף", "result": "fail", "evidence": "still:pc/15-burst-hit-6.jpg (שתי הודעות צפות זו על זו, לא קריאות; ייתכן שזה קצב הרובוט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: מסך הזהב והפעימות דורשים וידאו" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:38-40 ('עשרים וארבעה חוטין', 'לסירוגין', 'רופף', 'השחילו', 'מתעבה')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('הפרוכת נקרעה' בלי תמונה של פרוכת); הארבעה צבעים (תכלת, ארגמן, תולעת שני, שש) רק בקוד, בלי שם על המסך" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/05-play-early.jpg; code:src/game/h161/act-lishkot5.js" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הסיבוב לא עובד במקום שבו הילד רואה את החוטים",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:36 (מרכז הקלט cy+20)" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:48 (צרור החוטים מצויר סביב cy+120)" }, { "type": "still", "ref": "pc/09-hit.jpg" } ],
+      "child_impact_he": "הילד מסובב את האצבע סביב צרור החוטים שהוא רואה למטה, והזווית סביב הקרע רק מתנדנדת. החוט לא מתעבה, אין שום תגובה, והילד חושב שהמשחק שבור. בטלפון הצרור גם יוצא מתחתית המסך.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "למרכז את קלט הסיבוב על הצרור המצויר (או לצייר את הצרור סביב מרכז הקלט), להגדיל את רדיוס הקבלה, ולהראות טבעת מסלול שהאצבע הולכת עליה.",
+      "retest_he": "בטלפון 800×360: סיבוב קטן סביב הצרור המצויר מעלה את מספר החוטים מ-0 ל-24.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סיבוב נגד כיוון השעון לא עושה כלום ולא אומר כלום",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:36 (if (da > 0) בלבד)" } ],
+      "child_impact_he": "ילד שמסובב לכיוון השני (בעיקר שמאלי) לא מקבל תגובה בכלל ולא יודע שצריך להפוך כיוון. זה גם נגד כלל 23 (360 מעלות לשני הכיוונים).",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לקבל את שני הכיוונים (ערך מוחלט), או לפחות להראות חץ כיוון ורטט קטן כשמסובבים הפוך.",
+      "retest_he": "סיבוב נגד כיוון השעון מתעבה את החוט או מציג חץ כיוון תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 2 הרמז 'העתיקו את השורה שלידה' מוביל לטעות",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-lishkot5.js:25-28 (patternFor)" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:40 (רמז רמה 2-3)" }, { "type": "measure", "ref": "patternFor(2,0): שורה 0 oouoouoouo, שורה 1 ouoouoouoo (מוזזת בעמודה; העתקה מילולית = 6 טעויות מ-10)" } ],
+      "child_impact_he": "ילד בן 9 מעתיק בדיוק את השורה שמתחת, שומע 'טראח' שוב ושוב, ולא מבין למה. הוא מגיע לסוף רק בניחוש בין שני כפתורים, כך שהמיומנות לא נבדקת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "או לשנות את הרמז ('המשיכו את האלכסון') עם המחשה של תא אחד מוזז, או לבנות דוגמה שבה השורה הסמוכה זהה באמת. ברמה 3 לסמן את 'הצורה' שבשורה האמצעית.",
+      "retest_he": "ילד שמעתיק לפי הרמז מסיים את רמה 2 בלי טעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות באריגה לא נראית: רק צליל ורטט",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:38 (jump: A.buzz + thud, בלי pop ובלי ציור)" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:50-51 (התא הנוכחי מצויר באותו אופן אחרי טעות)" } ],
+      "child_impact_he": "במחשב אין רטט, ובטלפון מושתק אין צליל: הלחיצה השגויה פשוט 'לא עושה כלום'. הילד לא רואה שהמחט קפצה ולא יודע מה נכון.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h160/kit160.js (stationAct: אירועי on בלי ברירת מחדל חזותית לטעות)",
+      "fix_he": "בטעות: החוט קופץ החוצה מעל התא, התא מהבהב באדום־חום רגע, ומילה קצרה 'מתחת!' או 'מעל!' שמראה את התשובה.",
+      "retest_he": "צילום מיד אחרי לחיצה שגויה מראה סימון על התא הנוכחי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'השחילו' פועם ברגע שנותן את התוצאה הגרועה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:48 (live כש-n >= 18 = 3 סיבובים)" }, { "type": "code", "ref": "src/game/h161/m-lishkot5.js:47 (רפוי מתחת ל-3.4 סיבובים, מלא מ-4)" } ],
+      "child_impact_he": "הכפתור מתחיל לפעום ואומר 'עכשיו', הילד לוחץ, ומקבל 'החוט רפוי' ו-10 נקודות. המשחק מלמד אותו לטעות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להדליק את הכפתור רק כשהחוט מלא (24 חוטים), ולהראות מד עובי פשוט על החוט עצמו.",
+      "retest_he": "לחיצה ברגע שהכפתור מתחיל לפעום נותנת 'החוט עבה ומלא'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלקה מהירה אחת = כמה קרעים, כמה צלילים וכמה הודעות",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-lishkot5.js:39 (tear++ בכל אירוע תנועה מהיר)" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:35 (המהירות נמדדת לכל pointermove, סף 704 פיקסלים בשנייה)" } ],
+      "child_impact_he": "ילד שמושך באצבע כמו שמושכים בטלפון מקבל מטח של 'מהר מדי', הקרע גדל בלי גבול, והשלב נעול על הציון הנמוך. עונש גדול לטעות אחת, ואין הדגמה של מה זה 'לאט'.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "קרע אחד לכל החלקה (עד שהאצבע עוזבת), ספי מהירות יחסיים לגובה המסך, וחוט שנמתח ומאדים לפני שהוא קורע כאזהרה.",
+      "retest_he": "בטלפון אמיתי: החלקה מהירה אחת מוסיפה קרע אחד בלבד; משיכה איטית רגילה לא קורעת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתורי צד במקום נגיעה בבד (מעל / מתחת / השחילו)",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:48, :52" }, { "type": "still", "ref": "pc/15-burst-hit-6.jpg" } ],
+      "child_impact_he": "האריגה הופכת ללחיצות על שני כפתורים בפינות, רחוק מהבד. זו לא תנועת מחט, וזה נגד כלל 20 (אין כפתורים בצד המסך).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js (bigBtn בפינות A.left/A.right, act3d.js A.left/A.right)",
+      "fix_he": "מחווה על הבד: גרירת המחט ימינה, מעל החוט = החלקה על פניו, מתחת = לחיצה ושקיעה, או גרירה למעלה/למטה בתא.",
+      "retest_he": "אין כפתור צד במצב האריגה; צעד נכון נעשה במגע על התא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה לאף אחת משלוש המחוות",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/kit160.js (stationAct בלי A.hand)" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "שלוש מחוות שונות (משיכה איטית, סיבוב, מעל/מתחת) עם משפט ארוך בלבד. ילד שלא קורא לא יודע מה זה 'לאט' או איך לסובב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js stationAct",
+      "fix_he": "יד מונפשת לכל שלב שמראה את התנועה במהירות הנכונה ונעלמת אחרי צעד נכון, ורמז קצר עד 5 מילים.",
+      "retest_he": "בכל שלב חדש מופיעה יד שמדגימה ונעלמת אחרי הצעד הנכון הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מילים קשות בלי המחשה",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:38-40" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "'לסירוגין', 'רופף', 'חוטין', 'השחילו', 'פרוכת' לא מוכרות לבן 9. הוא לא יודע מה נקרע ולמה זה חשוב.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מילים פשוטות ('אחד מעל, אחד מתחת'), ותמונה של הפרוכת השלמה בכניסה עם הקרע מסומן.",
+      "retest_he": "קריאת כל הטקסטים מול רשימת מילים לבני 8 עד 10.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט זעיר ב-HUD בטלפון ושורות עליונות שתופסות שליש מהמסך",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px, 11px)" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets = 12" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "בטלפון התוויות העליונות לא קריאות, השבבים קטנים מאצבע, והכרטיס של העבודה מכווץ לגובה 140 פיקסלים מתחת להכרזות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top, .gm-db)",
+      "fix_he": "בזמן משחקון להסתיר את סרגל הכפתורים העליון ואת הכרזת 'עד כאן בנוי המשחק', ולהגדיל תוויות ל-12px ומעלה.",
+      "retest_he": "מדידת HUD בטלפון בזמן משחקון: אין טקסט מתחת ל-12px, הכרטיס גבוה לפחות 50% מהמסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעות צפות נערמות זו על זו ולא קריאות",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/15-burst-hit-6.jpg" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:18 (כל pop באותה נקודה, y=164)" } ],
+      "child_impact_he": "כששתי הודעות קופצות קרוב, הן נכתבות באותו מקום ונהיות כתם. ייתכן שבצילום זה בגלל הקצב המהיר של הרובוט.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:150 (A.pop בלי ערימה)",
+      "fix_he": "הודעה חדשה מחליפה את הקודמת או נדחפת מתחתיה.",
+      "retest_he": "שתי הודעות ברצף מהיר נקראות שתיהן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חתיכת הפרוכת היא כרטיס דו־ממדי שטוח, והפרוכת בעולם היא קופסה",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:27 (A.box(0.2, 8, 9) = הפרוכת בעולם)" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:43-53 (הבד, הקרע והחוט = מלבנים וקווים על קנבס)" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הילד לא נוגע בבד אלא בכרטיס סגול עם פסים, שמרחף מעל קיר סגול. לא רואים אריג, חוט עבה או מחט. זה נראה כמו טופס, לא כמו תיקון פרוכת.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js (A.rr/A.seg: כל גל 4+ מצייר על קנבס השכבה)",
+      "fix_he": "בד תלת־ממדי עם טקסטורת אריג ורשת חוטים אמיתית, קרע שנפתח בבד, חוט ומחט כמודלים, והמצלמה קרובה לבד.",
+      "retest_he": "צילום בטלפון: רואים בד עם נפח וחוטים, והאצבע נוגעת בבד עצמו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "יש רעיון אמיתי של שלוש מחוות שונות ברצף (משיכה איטית, סיבוב, מעל/מתחת), ואין טיימר וניקוד שלילי.",
+    "worst": "רגע הכישלון: הסיבוב לא מגיב במקום שבו רואים את החוטים, טעות באריגה לא נראית, וברמה 2 הרמז עצמו מוביל לטעות.",
+    "prototype": "כל העבודה היא כרטיס דו־ממדי עם קווים ושני כפתורי פינה, מעל קופסה סגולה בעולם.",
+    "needs_live": [
+      "האם משיכה רגילה של ילד בטלפון עוברת את סף 'מהר מדי' (704 פיקסלים בשנייה)",
+      "האם ילד מוצא לבד את המרכז הנכון לסיבוב",
+      "כמה זמן לוקח ללכת מנקודת הפתיחה ללשכה, והאם ילד מבין את מצפן 🧵",
+      "נוחות סיבוב באגודל בטלפון לרוחב",
+      "האם ילד רוצה לשחק שוב",
+      "רמות 2 ו-3 לא צולמו (תקציב זמן), וגם אין צילומי טלפון של המשחק עצמו אחרי המשיכה"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "'עשרים וארבעה חוטין' מוצג כמשפט בפי השחקן; לבדוק את נוסח שקלים ח, ה ואת הצירוף לארבעת המינים פי שש (יומא עא ע\"ב).", "rule_or_source": "כלל 37: כל טענה עם מקור ובדיקת הלשון במקור עצמו", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם שלוש מחוות טובות על הנייר, אבל בטלפון הילד עובד על כרטיס דו־ממדי עם כפתורי פינה, בלי יד־רמז, עם משפטים ארוכים ומילים קשות. ברגע הכישלון: הסיבוב לא מגיב במקום שרואים, טעות באריגה לא נראית, וברמה 2 הרמז מטעה. לא מאושר."
+}

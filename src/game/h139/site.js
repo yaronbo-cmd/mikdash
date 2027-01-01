@@ -13,6 +13,7 @@
  *   { v, cur, lv: {kind: 1..3}, wins: {kind: n}, plays, res, best, intro, opened, blocks, regions: { sw: {...}, s: {...} }, done: [] }.
  * Nothing random. */
 import { BOOK } from '../world/grid.js';
+import { cut1 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── (the fill to the crews; #tnufa=0 = the old) ── /bitul ──
 
 export const KINDS = Object.freeze(['bkia', 'hovala', 'choma', 'miluy']);
 export const LEVELS = Object.freeze([1, 2, 3]);
@@ -133,5 +134,5 @@ export function createH139(save) {
     streak(n) { if (n > st.best) st.best = n; return st.best; },
     flaw(f, o = {}) { st.flaws.push({ f, at: o.at || null, region: (st.where && st.where.region) || null }); return 0; },
   };
-  return M;
+  return cut1(M);   // ── bitul 0–2 ── ── /bitul ──
 }

@@ -1,0 +1,229 @@
+{
+  "row": "b159:b164=avtinas1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-113 (dn בלי בדיקת כפתור) + code:src/game/h159/act-lishkot3.js:141,148 — גם לחיצה ימנית נחשבת הלימה בעלי, ולחיצה בכל מקום במסך (לא על המכתש) נספרת" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (בתוך המשחקון הגלגלת אמורה לעבוד); measure:profiles.pc.controls.zoomOutWorks=false — אבל הבדיקה נעשתה במצב הליכה (st.act=null), לא בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348,457 (hudEl חוסם כל יעד עם h109-ui) + code:src/game/h139/act3d.js:154 (קנבס המשחקון מסומן h109-ui). התפריט נחסם (act3d.js:158) אבל המבט לא מתחיל, והכפתור הימני טוחן" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h159/act-lishkot3.js:133-160 אין מקש בכלל במשחקון" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — העבודה היא עיגול אפור דו־ממדי עם נקודות במרכז המסך, מעל קיר" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:416 (צביטה נרשמת רק כשהיעד אינו h109-ui) + code:src/game/h139/act3d.js:154 — בטלפון אין צביטה בתוך המשחקון. בגלגלת: director.js:390 ו-:1179 (המשחקון נעצר במבט מלמעלה) — לא נבדק חי" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא נתקעת", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes — כל הבדיקות במצב הליכה, אין בדיקה בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (המכתש התלת־ממדי לא נראה, רק עיגול 2D ברוחב 300px = 19% מהמסך; הכוהן פונה לקיר); still:phone/06-play-mid.jpg (העיגול מכסה את הכוהן ואת העולם)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:138 (מצלמה קבועה AT.cam); measure:profiles.pc.stills 07-09 cam.pos זהה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false — אין צילום סיום" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h159/act-lishkot3.js:141-148 — אין פיזיקה; הכול מחווה על המסך" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הכוהן עומד על הרצפה); code:src/game/h159/act-lishkot3.js:139 (המכתש ב-FL+0.4 בגובה 0.8)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:139-153 — אין עלי, אין תנועה בעולם בהלימה; רק נקודות 2D קטנות וצליל" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:167-174 (מחווה שגויה נותנת 15% בלי עונש) + code:src/game/h159/act-lishkot3.js:142-146 (אין הגבלת קצב). קשקוש מהיר בעכבר (כ-11 משיכות בשנייה) ממלא כל חומר ל-95% בלי לקרוא מה למעלה" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:135-138 (ליד דלת S3.avtinas); still:pc/08-play-mid.jpg (קיר העזרה ורצפה סביב)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h159/world159.js:25 (כד המלאי בעולם גדל עם st.stock); code:src/game/h161/plan161.js:207 — אין צילום סיום או טעינה (measure:v2.errors 'edge cases skipped')" },
+        { "test_he": "הכלים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם המכתש והכוהן של המשחקון מוסר; X.kohen(true)) — בקוד בלבד, אין צילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h159/kit159.js:41-42 — אין snapAt/restore לאבטינס: הטחינה מתחילה מחדש, אבל שום דבר שנצבר לא נמחק" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h161/plan161.js:207 (כל סיום מוסיף כד אחד, גם בלי לגעת) + code:src/game/h109/director.js:1026 (כוכב אחד = 50 נקודות בונוס 'כשר')" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:148 — כל הקשה = הלימה, בלי קצב מקסימלי; הקשות מהירות הן האסטרטגיה הטובה" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "אין תגמול בלי משחק", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:163,176-179 — אחרי 25 שניות המשחקון נגמר לבד: 10 נקודות לכל חומר, כוכב אחד, בונוס 50 וכד מלאי, גם בלי שום קלט" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "קשקוש מהיר בעכבר מנצח: אין צורך לקרוא מה למעלה במכתש",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:167-174 (מחווה שגויה: k=0.15, בלי עונש)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:142-148 (כל 70px של גרירה = גירוד, כל 1.2 רדיאן = סיבוב, כל הקשה = הלימה; אין הגבלת קצב, אין בדיקה שהאצבע על המכתש)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:156 (קצב לפי 70% מזמן החומר) — חישוב: מחווה שגויה בקצב 11 בשנייה מגיעה ל-0.95 בכל רמה" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שמספיק לשפשף את העכבר מהר בכל מקום במסך. הוא מקבל 'מהודר' ומסך מושלם בלי להסתכל על שרף, קליפה או גביש. המיומנות נעלמת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "מחווה שגויה מקלקלת (האבקה מתפזרת או חוזרת אחורה), קצב משיכות מוגבל (משיכה נספרת רק באורך ובמהירות סבירים), והמגע חייב להתחיל על המכתש.",
+      "retest_he": "קשקוש מהיר 25 שניות בלי לקרוא את ההוראה: התוצאה חייבת להיות כוכב אחד לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העבודה היא עיגול אפור דו־ממדי; המכתש בעולם הוא גליל אפור חשוף בלי עלי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:139 (A.cyl גליל 12 צלעות, flatShading, אפור)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:153-154 (A.disc עיגול על קנבס 2D, החומרים = נקודות צבעוניות)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה מכתש, עלי או קטורת. הוא מקיש על מדבקה עגולה עם נקודות. הכוהן עומד עם הפנים לקיר ולא עובד.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:122 (A.disc — דפוס של כל תחנות שלב ב בקנבס)",
+      "fix_he": "מכתש אבן תלת־ממדי עם עלי ביד הכוהן, החומרים כגושים בתוך המכתש, והלימה שמזיזה את העלי בעולם. הכוהן פונה אל המכתש.",
+      "retest_he": "צילום אמצע ב-800×360: מכתש ועלי מזוהים, בלי עיגול 2D.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אין צביטה לזום בתוך המשחקון",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:416 (pointerdown נרשם לצביטה רק אם !hudEl)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl כולל .h109-ui)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (קנבס המשחקון: class 'h109-ui h139-act' על כל המסך)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes — הצביטה נבדקה רק במצב הליכה (act=null)" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לצבוט ולראות איפה הוא בעולם בזמן הטחינה; שתי אצבעות פשוט נספרות כשתי הלימות.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לא לפסול את קנבס המשחקון ב-hudEl (לבדוק רק כפתורי DOM), או שהקנבס יעביר שתי אצבעות שנסגרות לבמאי.",
+      "retest_he": "בתוך המשחקון בטלפון: צביטה פנימה → מבט מלמעלה, 'חזרה לעבודה', המצב נשמר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור ימני במחשב טוחן במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 (dn לא בודק e.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:457 (hudEl → return לפני lookCandidate)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ובמקום זה העלי מכה. אין דרך להסתכל סביב בזמן העבודה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d להעביר את הכפתור הימני לבמאי (מבט), ולקבל רק כפתור שמאלי כעבודה.",
+      "retest_he": "גרירה ימנית בתוך המשחקון: המצלמה מסתובבת, הניקוד לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "\"הדק היטב\" בלי קצב: כל הקשה מתי שהוא עונה לממונה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:143 (AV.WIN=0.7 מוגדר ולא בשימוש)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:170 (pound כש-!answered = כפול, בלי חלון זמן)" }
+      ],
+      "child_impact_he": "ההוראה מבטיחה 'הלמו בקצב שלו', אבל כל הקשה, גם אחרי 4 שניות, נותנת הלימה כפולה. אין מה ללמוד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "חלון של 0.7 שנייה אחרי הקריאה (AV.WIN), ובחוץ: הלימה רגילה ומילה 'מוקדם/מאוחר'.",
+      "retest_he": "הקשה 2 שניות אחרי הקריאה: אין 'הולם כפול'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי 25 שניות המשחקון נגמר לבד ומתגמל גם בלי שום נגיעה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:163 (M.t >= AV.T → finish)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:176-179 (10 נקודות מינימום לכל חומר)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1026 (כוכב אחד = בונוס 50, תווית 'כשר')" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:207 (כד מלאי +1)" }
+      ],
+      "child_impact_he": "ילד שמניח את העכבר ומחכה מקבל 'כשר', 50 נקודות וקטורת בכד. זה גם טיימר, בניגוד ל'אין טיימר' שבתשתית (act3d.js:12).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הטחינה מתקדמת רק במגע; אין סיום בזמן. בלי עבודה: אין כוכב, אין כד.",
+      "retest_he": "כניסה למשחקון בלי קלט 60 שניות: לא נגמר, אין ניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, מחוץ למשחקון, הגלגלת לא עושה כלום",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out: distRatio=1, st.phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "ליד התחנה הילד מגלגל כדי לראות את העולם, ושום דבר לא זז.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:434-439 (twinCam מכבה זום של OrbitControls) — shared.md §2",
+      "fix_he": "גלגלת בהליכה מרחיקה את מצלמת המעקב (כמו הצביטה ב-twin.js).",
+      "retest_he": "גלגלת במצב הליכה ב-1600×900: dist גדל, וחוזר בגלגול הפוך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה הקבועה מראה בעיקר קיר; המכתש בעולם מוסתר מתחת לעיגול",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:152-153 (העיגול במרכז המסך, לא על מיקום המכתש)" }
+      ],
+      "child_impact_he": "חצי מסך קיר אבן. בטלפון העיגול מכסה את הכוהן, ושורת 'הדק היטב' נכתבת מתחת לסרגל העליון.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "זווית מלמעלה־מהצד על המכתש והכוהן, המכתש 30% מהרוחב, בלי שכבת 2D מעליו.",
+      "retest_he": "צילום אמצע בשני הפרופילים: מכתש גדול, הכוהן בשליש השמאלי ונראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בתוך המשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:133-160" }
+      ],
+      "child_impact_he": "שחקן מחשב לא יכול להלום ברווח או לצאת ב-Esc.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153-166",
+      "fix_he": "רווח = הלימה, Esc = מבט מלמעלה וחזרה.",
+      "retest_he": "רווח בזמן קליפה: הלימה נספרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כד המלאי גדל באותה מידה בכל ביקור, בלי קשר לכמות הקטורת",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/plan161.js:207 (stock +1 תמיד; out.ketoret לא בשימוש)" }
+      ],
+      "child_impact_he": "טחינה גרועה ומושלמת ממלאות את הכד אותו דבר. העולם לא מראה את האיכות.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "להוסיף לכד לפי out.ketoret.",
+      "retest_he": "ביקור גרוע מול מושלם: הכד בעולם גדל בשיעור שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס משולשים בטלפון כפול מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[0].triangles=1190132, load[1].triangles=947394 (תקציב 500 אלף); calls=142/117" },
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=2387228, calls=261" }
+      ],
+      "child_impact_he": "אינדיקציה בלבד: בטלפון חלש ייתכן גמגום. קריאות הציור בתקציב.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD לעולם ולדמויות כשהמצלמה קבועה בתחנה.",
+      "retest_he": "מדידת FPS במכשיר אנדרואיד אמיתי בתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "התחנה במקום שלה בעולם, המשחקון נעצר כשמסתכלים מלמעלה (director.js:1179), ובסוף הכלים של המשחקון יורדים (act3d.js:183). אין שגיאות קונסול.",
+    "worst": "אפשר להצליח בשפשוף עכבר מהיר בלי לקרוא מה במכתש, ואפשר גם לא לגעת ולקבל 'כשר' אחרי 25 שניות.",
+    "prototype": "העבודה כולה היא עיגול 2D עם נקודות מעל גליל אפור; אין עלי, אין תנועה בעולם; הכוהן פונה לקיר.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון במחשב: מבט מלמעלה וחזרה לעבודה",
+      "צביטה בתוך המשחקון בטלפון",
+      "קצב קשקוש אמיתי של ילד מול סף 11 משיכות בשנייה",
+      "FPS בטלפון אנדרואיד בתחנה",
+      "משיכה לאחור וכד המלאי בסוף המשחקון ואחרי טעינה",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנה בעולם בלי שגיאות, אבל המכניקה נשברת: שפשוף מהיר מנצח בלי מיומנות, והמתנה של 25 שניות מתגמלת. במחשב הכפתור הימני טוחן במקום להסתכל, בטלפון אין צביטה בתוך המשחקון, והעבודה עצמה היא עיגול 2D מעל גליל אפור. לא מאושר."
+}

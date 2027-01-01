@@ -1,0 +1,181 @@
+{
+  "row": "b157:test164",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": null,
+      "na_reason_he": "זה לא משחקון אלא תפריט בדיקה למפתח (נפתח רק מ-#test164): כרטיס עם 67 כפתורים שמפנים למשחקוני גל 8 ברמות א-ב-ג. אין כאן מכניקה משלו. הכיף של כל משחקון נבדק בשורה שלו (b164:*).",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי", "result": "na", "evidence": "code:src/game/h164/pack164.js:162-171" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/index.js:404" }
+      ]
+    },
+    "2": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "fail", "evidence": "measure:profiles.pc.play.unpressable[0].pointerEvents=none, topElement=CANVAS; profiles.pc.eventLog.inputs[0].takenByGame=false, firstFeedback=null" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h109/director.js:491 (.h109-ui{pointer-events:none}) + src/game/h164/pack164.js:53 (הכרטיס מקבל את המחלקה h109-ui)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (לחיצה על כפתור)", "result": "fail", "evidence": "code:src/game/h164/pack164.js:56 (onclick רק מסיר את הכרטיס: אין צליל, אין מצב לחוץ)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "na", "evidence": "code:src/game/h164/pack164.js:162-171" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "na", "evidence": "code:src/game/h164/pack164.js:162-171" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "na", "evidence": "guess" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר", "result": "na", "evidence": "still:pc/02-ready.jpg (כרטיס DOM בלבד)" },
+        { "test_he": "אפס נכסי placeholder / מסך מוצר ולא כלי מפתח", "result": "fail", "evidence": "still:pc/02-ready.jpg (מחרוזות #yom164=truma ו-#chai164 על המסך, חומה של 67 כפתורים)" },
+        { "test_he": "קריא ב-800×360", "result": "fail", "evidence": "still:phone/02-ready.jpg (רק 4 שורות נראות, השאר בגלילה; הגלולה 'עד כאן בנוי המשחק' חופפת לשורה הראשונה: measure:profiles.pc.hud.tightGaps overlap=true)" },
+        { "test_he": "התחנה שאליה מגיעים קריאה בעין", "result": "fail", "evidence": "still:pc/11-shift-station-1.jpg (מסך כמעט שחור בתחנת הסיור)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "unknown", "evidence": "still:pc/09-play-mid.jpg (דמויות אמיתיות, אבל כהות מאוד בלילה; תנועה דורשת וידאו)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "התפריט רק פותח רמות א-ב-ג; איכות הרמות נבדקת בשורת כל משחקון. מהקוד נראה שרמות ב-ג מוסיפות שלב או כלל (למשל m-moadim.js:83-85, 141, 166, 181, 270, 292), אבל הצילומים לא הגיעו לאף משחקון גל 8 (meta.levels ריק).",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:175-181" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[]" }
+      ]
+    },
+    "11": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע (לחיצה על כפתור בכרטיס)", "result": "fail", "evidence": "code:src/game/h164/pack164.js:56; measure:profiles.pc.eventLog.sounds = whoosh, stamp, tap בלבד" },
+        { "test_he": "צליל להצלחה/מושלם/טעות/סיום", "result": "na", "evidence": "guess (אין מכניקה בתפריט)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess" }
+      ]
+    },
+    "14": {
+      "score": null,
+      "na_reason_he": "כלי בדיקה למפתח: כל טעינה מוחקת את השמירה (index.js:404), אין בו התקדמות או סיבה לחזור. לא מיועד לילד.",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "na", "evidence": "code:src/game/index.js:404" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אי אפשר ללחוץ על אף כפתור בכרטיסי שלב ב: הכרטיס יורש pointer-events:none",
+      "dim": 2,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:53-56 (card(): className 'h109-ui …', אין pointer-events:auto לא לכרטיס ולא לכפתורים)" },
+        { "type": "measure", "ref": "profiles.pc.play.unpressable[0] = {pointerEvents:'none', topElement:'CANVAS.'}; הרובוט נאלץ ללחוץ ב-click() פנימי" },
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0] = {pointerEvents:'none', topElement:'BUTTON.gm-pill attn jobs'}" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls: כל כפתורי הכרטיס flags=covered, coveredBy=canvas" },
+        { "type": "still", "ref": "phone/07-end.jpg (הנגיעה עברה דרך הכרטיס ופתחה 'עד כאן בנוי המשחק')" },
+        { "type": "code", "ref": "tools/p157-shift.cjs:17 (הבדיקה של הפרויקט לוחצת ב-b.click(), ולכן לא תפסה את זה)" }
+      ],
+      "child_impact_he": "הילד לוחץ על כפתור בכרטיס ושום דבר לא קורה. בטלפון הנגיעה עוברת לגלולה שמאחור ופותחת 'עד כאן בנוי המשחק', כאילו המשחק נגמר. אין לכרטיס טיימר, ולכן המשמרת תקועה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491; אותה פונקציית card() מועתקת ב-h157/pack157.js:41, h158/pack158.js, h159/pack159.js, h160/pack160.js, h161/pack161.js, h162/pack162.js, h164/pack164.js:53 (לוח התפקידים, כרטיס 'יוצאים לעבודה', תפריט הבדיקה)",
+      "fix_he": "להוסיף pointer-events:auto לשורש הכרטיס (או לכפתורים) ב-card(), ובמקום שבע העתקות להשתמש בפונקציית כרטיס אחת משותפת. לשנות את הרובוטים כך שילחצו בלחיצה אמיתית ולא ב-click().",
+      "retest_he": "בלחיצת עכבר אמיתית ובנגיעה אמיתית (לא click()): כפתור בתפריט הבדיקה, בלוח התפקידים וב'יוצאים לעבודה' נלחץ ומקדם; elementFromPoint במרכז הכפתור מחזיר את הכפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגלולה 'עד כאן בנוי המשחק' חופפת לשורה הראשונה של הכרטיס",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.hud.tightGaps: 'עד כאן בנוי המשחק…' מול '⭐ משמרת שלמה של היום' overlap=true" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הכפתור הזהב הראשון מוסתר חלקית, ונגיעה בו פותחת חלון אחר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:53 (z-index 70) מול הגלולה .gm-pill.jobs",
+      "fix_he": "להסתיר את גלולת 'עד כאן בנוי המשחק' כשכרטיס פתוח, או להוריד את הכרטיס מתחת לשורת ה-HUD.",
+      "retest_he": "ב-800×360 ו-1600×900: אין חפיפה בין הגלולה לכפתור כלשהו בכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לכפתורי הכרטיס אין תגובה: אין צליל, אין מצב לחוץ",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:56 (x.onclick = () => { el.remove(); res(b.v); })" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0].firstFeedback=null" }
+      ],
+      "child_impact_he": "הכרטיס פשוט נעלם. אין 'קליק' ואין הבזק, כך שלא ברור שהבחירה נקלטה.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "card() בכל חבילות שלב ב (h157–h164)",
+      "fix_he": "בפונקציית כרטיס משותפת: צליל ui, מצב :active מוגדל, ויציאה מונפשת של הכרטיס.",
+      "retest_he": "ביומן האירועים: לחיצה על כפתור בכרטיס מפעילה צליל תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תפריט מפתח עם מחרוזות קוד ו-67 כפתורים, לא מסך מוצר",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:165-167" }
+      ],
+      "child_impact_he": "ילד לא יגיע לכאן (רק דרך #test164). אם המסך ייחשף, הוא יראה קוד (#yom164=truma) וקיר של כפתורים.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "להשאיר מאחורי הקישור בלבד ולא לקשר אליו מתוך המשחק. אפשר לקבץ לפי חג עם בורר רמה.",
+      "retest_he": "אין נתיב מתוך הממשק אל #test164.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור הזהב 'משמרת שלמה' במצב בדיקה של גל 8 לא בודק אף משחקון של גל 8 ביום חול",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.shift.seq = siyur, payis, kiyor, deshen, tapuach, maaracha, maaracha2, barkai, chavitin, shaar, dam, zahav, nerot, nituach" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:168" }
+      ],
+      "child_impact_he": "לילד אין השפעה. לבודק: הכפתור הראשון בתפריט שאמור לבדוק את גל 8 מוביל לתחנות של גלים 1-5 (הסיור באבוקות).",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בכפתור הזה לקבוע יום שיש בו תחנת גל 8, או לכתוב בתווית שהוא משמרת רגילה.",
+      "retest_he": "משמרת שלמה ממצב הבדיקה כוללת לפחות תחנה אחת מ-YOMI8.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התחנה שנפתחה (הסיור באבוקות, לילה) כמעט שחורה במחשב",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/11-shift-station-1.jpg" },
+        { "type": "still", "ref": "pc/12-end-budget.jpg" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg (קריא יותר, אבל עדיין חשוך)" }
+      ],
+      "child_impact_he": "הילד רואה מסך כהה עם שורות טקסט ולא מבין איפה הוא ומה לבדוק. 'נמצאו 0 מתוך 0' נראה כמו תקלה.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:37 (night())",
+      "fix_he": "להוסיף אור מקומי מהאבוקה ומילוי חלש על הרצפה ברדיוס סביב הכוהן, ולבדוק במשחק עצמו שהמקומות לבדיקה נראים.",
+      "retest_he": "צילום בתחנת הסיור במחשב: הרצפה, הכוהן והמקום הבא לבדיקה קריאים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הקוד מאחורי התפריט מסודר: כל משחקון של גל 8 בכל רמה בלחיצה אחת. ברמות ב-ג יש שלבים נוספים בקוד (m-moadim.js).",
+    "worst": "אי אפשר ללחוץ על אף כפתור בכרטיס: הכרטיס יורש pointer-events:none מ-.h109-ui. זה חוזר בכל כרטיסי שלב ב, כולל לוח התפקידים ו'יוצאים לעבודה', ולכן ילד אמיתי נתקע. בטלפון הנגיעה פותחת 'עד כאן בנוי המשחק'.",
+    "prototype": "התפריט עצמו הוא כלי מפתח: מחרוזות קוד על המסך ו-67 כפתורים בלי צליל ובלי מצב לחוץ.",
+    "needs_live": [
+      "לחיצה אמיתית בעכבר ובאצבע על כפתור בכרטיס (לאשר את התקיעה)",
+      "תאורת הלילה בתחנת הסיור במכשיר עם כרטיס מסך",
+      "צליל הלחיצה ועוצמתו"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תפריט בדיקה למפתח ולא משחקון, ולכן רוב הממדים שלי לא חלים. ממצא חוסם ממערכת משותפת: כרטיסי שלב ב יורשים pointer-events:none, ואי אפשר ללחוץ על הכפתורים בעכבר או במגע (הרובוט נאלץ להשתמש ב-click()). זה כנראה תוקע גם משמרת אמיתית בלוח התפקידים, ובטלפון הנגיעה פותחת 'עד כאן בנוי המשחק'."
+}

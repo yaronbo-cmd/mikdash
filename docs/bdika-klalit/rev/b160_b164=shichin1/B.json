@@ -1,0 +1,278 @@
+{
+  "row": "b160:b164=shichin1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה (גרירה לחפירה, לחיצה ארוכה לבור, קליק על גשם)", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:141 — כל תא שהגרירה עוברת בו מתהפך (חפור↔לא חפור); גרירה שמתחילה בקצה תעלה קיימת או חוצה אותה מוחקת תאים" },
+        { "test_he": "גלגלת מזיזה זום בזמן המשחקון", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (נבדק במצב הליכה, act=null, לא בתוך המשחקון); בקוד הגלגלת של הבמאי פעילה במשחקון: src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106-113 — pointerdown לא בודק e.button, כך שכפתור ימני על הלוח חופר/מניח בור; התפריט חסום (act3d.js:158) אבל אין הסתכלות: הקנבס מסומן h109-ui (act3d.js:153) והבמאי מדלג עליו (shared.md §2)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:131-158 — אין שום מקש (גם לא רווח/Enter ל'גשם'); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — לוח 10×6 של ריבועים שטוחים מצוירים על קנבס מעל העולם, כפתור עגול 'גשם' בפינה, תוויות HUD של 10.5px" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת וצביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153 (קנבס מסך מלא עם class h109-ui) + src/game/h109/director.js:413 — צביטה לא מתחילה בתוך משחקון shiftB; גלגלת לפי הקוד כן (director.js:390). measure:profiles.phone.controls.zoomOutWorks=true נמדד רק במצב הליכה" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:phone/16-end-budget.jpg — 1.3 שניות אחרי הסוף המצלמה צוללת אל ההיכל (meta cam.dist 1215→116) ונגמרת בקיר אבן שממלא את כל המסך" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — הלוח כ-560px מתוך 1600 (כ-35%), תא 56px; אין כוהן במשחקון" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills[07..09].cam.pos=[420,900,700] קבוע; הלוח הוא שכבת מסך ולא תלוי במצלמה" },
+        { "test_he": "משיכה לאחור בסוף יחידה (רואים מה שבנית בעולם)", "result": "fail", "evidence": "still:phone/10-burst-end-3.jpg..phone/16-end-budget.jpg — בסוף המצלמה מתקרבת (לא מתרחקת), הלוח נעלם ואין שום תעלה או בור בעולם לראות" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (לחפור תעלה)", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:39 — wet() מתחיל מכל תא בשורה העליונה שהוא חפור או בור; בור בשורה העליונה מתמלא בלי תעלה. רמה 1: לחיצה ארוכה אחת על השורה העליונה + 'גשם' = 80/80, שלושה כוכבים ומסך 'מושלם!'. רמות 2–3: m-mayim.js:46 — בור על תא 'v' נחשב מלא תמיד; שני בורות על השרברובין ובור אחד בשורה העליונה = ניקוד מלא בלי לחפור אף תא" },
+        { "test_he": "חוקי המים לפי הצורה (מדרון: המים יורדים מלמעלה)", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:40 — החיפוש עובר לארבעה שכנים כולל למעלה (dy=-1): מים עולים במעלה המדרון; אין 'מדרון' בפועל, רק קישוריות" },
+        { "test_he": "אין ריחוף ושקיעה; חפצים לא קופצים", "result": "na", "evidence": "code:src/game/h160/act-lishkot4.js:145-158 — אין חפצים תלת־ממדיים במשחקון; הכול ציור דו־ממדי על קנבס" },
+        { "test_he": "פעולה לא נמחקת בטעות (חפירה יציבה)", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:34 + act-lishkot4.js:141 — dig הוא מתג; הקשה או גרירה על תא חפור ממלאת אותו בחזרה בלי שום סימן" }
+      ]
+    },
+    "12": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "המשחקון במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/08-play-mid.jpg + code:src/game/world/grid.js:2428 (cam eye [420,900,700] aim [0,0,0]) — 'מפת המים סביב ירושלים' היא לוח שטוח שמודבק מעל ההיכל בהר הבית; אין מדרון, אין דרך עולי רגל, אין בור אמיתי בשטח" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:175 — התעלות נשמרות ב-st.channels אבל אף קובץ לא קורא אותן לציור (grep '.channels' בכל src/game); still:phone/10-burst-end-3.jpg — הלוח נעלם ולא נשאר כלום. בנוסף ההודעה 'התעלות שלכם נשארות על המפה' (pack164.js:352) טוענת דבר שלא קורה (כלל 55)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף ורק מה שנבנה נשאר (כלל 69)", "result": "na", "evidence": "code:src/game/h160/act-lishkot4.js:131-158 — אין build: לא נבנים כלים, פיגומים או עגורנים; אבל גם לא נשאר שום תוצר (ראו המבחן הקודם)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:51 — שמירת ביניים רק באירועי snapAt; ל-SHICHIN_ACT אין snapAt (act-lishkot4.js:131-158), כך שרענון באמצע מוחק את כל התעלות והבורות" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "guess — מקרי הקצה (כניסה חוזרת, רענון) לא צולמו: meta.v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h160/kit160.js:43 (claim מחזיר null אחרי done) + m-mayim.js:44 (rain רק בשלב dig) — אחרי הסיום אין עוד גשם/ניקוד" },
+        { "test_he": "ביטול מגע או עזיבת אצבע לא מבצעים פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 — pointercancel מחובר ל-up; ב-act-lishkot4.js:142 up בלי תזוזה = חפירה, ואחרי 0.4 שניות = בור. מגע שהדפדפן מבטל (מחווה, התראה) מניח בור או חופר" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; רמות 2 ו-3 לא צולמו (levels[*].skipped)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ניקוד מלא ו'מושלם!' בלי לחפור תעלה אחת",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:39" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:46" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:48-50" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה תוך דקה: לוחצים לחיצה ארוכה על השורה העליונה, לוחצים 'גשם', ומקבלים שלושה כוכבים ומסך זהב. ברמות 2–3: שני בורות על השרברובין ואחד למעלה. החפירה, שהיא כל המשחק, מיותרת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "המים מתחילים רק מתאים חפורים שיורדים מהשורה העליונה; בור נחשב מלא רק אם הוא מחובר בתעלה באורך מינימלי או נמוך מהמקור; בור על השרברובין מקבל רק חלק מהמים ודורש גם תעלה; הגבלת בורות בשורה העליונה.",
+      "retest_he": "בכל רמה: בור בשורה העליונה + גשם → לא מלא; בורות על השרברובין בלי תעלה → לא ניקוד מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה מוחקת תעלות קיימות (החפירה היא מתג)",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:34" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:141" }
+      ],
+      "child_impact_he": "ממשיכים תעלה מהקצה שלה — והתא הראשון נמחק. חוצים תעלה אחרת — נוצר בה חור. אין סימן שמשהו נמחק, והגשם פשוט לא מגיע. הילד לא מבין למה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "גרירה רק חופרת (לא מוחקת); מחיקה בפעולה נפרדת וברורה (הקשה על תא חפור עם אנימציית מילוי, או כלי 'מילוי').",
+      "retest_he": "לחפור תעלה, להתחיל גרירה מהקצה שלה ולחצות אותה: כל התאים נשארים חפורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המים זורמים גם במעלה המדרון",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-mayim.js:40" } ],
+      "child_impact_he": "תעלה שיורדת ואז עולה בחזרה עדיין ממלאת בור למעלה. זה לא מרגיש כמו מים אמיתיים, ואין מה ללמוד על שיפוע.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לכל תא גובה (מדרון) ולהזרים מים רק לשכן נמוך או שווה.",
+      "retest_he": "תעלה בצורת U הפוכה לא ממלאת בור שמעל נקודת השפל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התעלות לא נשארות בעולם, וההודעה בסוף טוענת שהן נשארות",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:175" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:352" },
+        { "type": "still", "ref": "phone/10-burst-end-3.jpg" },
+        { "type": "still", "ref": "phone/15-burst-end-8.jpg" }
+      ],
+      "child_impact_he": "אחרי 'מושלם!' הלוח נעלם ואין שום תעלה או בור בשום מקום, אבל המשחק כותב 'התעלות שלכם נשארות על המפה'. גם בביקור הבא הלוח נקי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h161/plan161.js:209 (אותו דפוס: st.channels/st.roads נשמרים ולא מוצגים)",
+      "fix_he": "לצייר את st.channels כתעלות ובורות תלת־ממדיים בשטח האמיתי מחוץ לחומה, ולהציג אותם גם בכניסה הבאה; עד אז להסיר את הטענה מההודעה.",
+      "retest_he": "לסיים, לטעון מחדש, לעשות זום החוצה: התעלות במקום. לפתוח שוב את המשחקון: התעלות הקודמות מופיעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון לא במקומו: לוח שטוח מודבק מעל ההיכל",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2428" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:127-129" }
+      ],
+      "child_impact_he": "כתוב 'מפת המים סביב ירושלים', אבל רואים לוח ריבועים חום שמכסה את ההיכל באמצע הר הבית. אין מדרון, אין דרך ואין גשם בעולם. זה נראה כמו משחק לוח שהונח על המשחק.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h139/act3d.js:150-160 (כל משחקוני kit160 מציירים על קנבס מסך)",
+      "fix_he": "להעביר את השטח לכתובת אמיתית בספר הכתובות מחוץ לעיר (מדרון ליד דרך עולי רגל), לחפור בקרקע התלת־ממדית עצמה, ולהראות גשם ומים זורמים בעולם.",
+      "retest_he": "צילום המשחקון מראה מדרון אמיתי בעולם עם תעלות בקרקע, וההיכל לא מוסתר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את כל החפירה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:51" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:131-158" }
+      ],
+      "child_impact_he": "ילד שחפר חצי מפה והטלפון נסגר חוזר ללוח ריק.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:51",
+      "fix_he": "להוסיף snapAt: ['dig','pit','rain'] ל-SHICHIN_ACT (או שמירת ביניים כללית בכל אירוע בשלד).",
+      "retest_he": "לחפור 5 תאים, לרענן, לחזור: 5 התאים חפורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: אין מקלדת, הכפתור הימני חופר במקום להסתכל",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל סביב (כלל 61) — ובמקום זה נחפר תא או מונח בור. אין קיצור מקלדת ל'גשם' או לביטול. 'לחיצה ארוכה' בעכבר לא מוכרת לשחקני מחשב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106 (dn לא בודק e.button; כל משחקוני act3d)",
+      "fix_he": "ב-act3d: כפתור ימני לא נלקח על ידי המשחקון ומועבר להסתכלות של הבמאי; במחשב: קליק ימני או Shift+קליק = בור, רווח = גשם, Ctrl+Z = ביטול.",
+      "retest_he": "במחשב בתוך המשחקון: גרירה ימנית מסובבת מבט ולא משנה את הלוח; רווח מפעיל גשם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון אין צביטה החוצה והסתכלות סביב",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153" },
+        { "type": "code", "ref": "src/game/h109/director.js:413" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].st.act=null (הבדיקה רצה לפני שהמשחקון התחיל)" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לצבוט החוצה כדי לראות את העולם בזמן החפירה (כלל 53, 66), כי הקנבס של המשחקון מכסה את כל המסך והבמאי מדלג עליו. במחשב רק הגלגלת עובדת לפי הקוד.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413 (דילוג על .h109-ui) + src/game/h139/act3d.js:153",
+      "fix_he": "לתת לבמאי לקבל שתי אצבעות וכפתור ימני גם מעל קנבס act3d (לבדוק צביטה לפני claim).",
+      "retest_he": "רובוט: צביטה וגרירה ימנית אחרי שהמשחקון התחיל (state.act לא null), המצלמה זזה והמצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף המצלמה צוללת לתוך קיר",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.phone.stills[15].cam.dist=116.52 (מ-1215 בזמן המשחקון)" }
+      ],
+      "child_impact_he": "רגע אחרי 'מושלם!' המסך מתמלא באבני קיר קרובות. אין משיכה לאחור לראות מה נבנה, והילד לא יודע איפה הוא.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h164/pack164.js:352 (DELIV cam = S4.mayim.cam) / director end flight",
+      "fix_he": "בסוף: משיכה לאחור אל מבט על השטח שנחפר; בדיקת התנגשות מצלמה עם המבנים במעוף החזרה.",
+      "retest_he": "רצף פריימים 2 שניות אחרי הסוף: אין פריים שבו קיר מכסה יותר מחצי המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע מבצע פעולה (pointercancel = שחרור)",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:142" }
+      ],
+      "child_impact_he": "כשהדפדפן מבטל מגע (התראה, מחווה של המערכת) המשחק חושב שהאצבע הורמה ומניח בור או חופר תא שלא התכוונו אליו.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel רק משחרר את האצבע בלי לקרוא ל-def.up (או עם דגל cancel שהמשחקונים מכבדים).",
+      "retest_he": "לשלוח pointerdown, להמתין 0.5 ש', pointercancel: מספר הבורות לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ הפעיל הוא ריבועים שטוחים דו־ממדיים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:150-155" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "האדמה, הסלע, התעלה והבור הם ריבועים ועיגולים צבעוניים מצוירים על המסך. אין אדמה שנחפרת, אין מים, אין סלע. זה נראה כמו טבלה ולא כמו עבודה בשטח.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:120-125 (A.rr/A.disc על קנבס; כל משחקוני kit160)",
+      "fix_he": "קרקע תלת־ממדית עם תעלות שנחתכות בה, סלע עם עורקים, בורות עם מים שעולים.",
+      "retest_he": "צילום 800×360: התעלה נראית כחריץ באדמה והבור כבור עם מים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה למשחק לוח דו־ממדי",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=1388, triangles=1141018" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=2757, triangles=2278794 (ready: 261 calls)" }
+      ],
+      "child_impact_he": "המצלמה של המשחקון רחוקה ורואה את כל העיר: בטלפון 1388 קריאות ציור (פי 4.6 מהתקציב 300) ו-1.14 מיליון משולשים (פי 2.3), בשביל לוח שמצויר על קנבס. בטלפון זול זה עלול לגמגם.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/world/grid.js:2428 (מצלמת mayim/מבט על)",
+      "fix_he": "במבטי על: LOD/איחוד גאומטריה לעיר, או מצלמה קרובה לשטח העבודה.",
+      "retest_he": "renderer.info בזמן המשחקון בטלפון: עד 300 קריאות ו-500 אלף משולשים, ובדיקת FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "יציב: אפס שגיאות קונסול בשני הפרופילים, ואחרי הסיום אי אפשר לצבור עוד ניקוד (kit160.js:43, m-mayim.js:44).",
+    "worst": "אפשר לקבל ניקוד מלא ו'מושלם!' בלי לחפור תעלה: בור בשורה העליונה (ובורות על השרברובין ברמות 2–3) מתמלא מעצמו. וגם: גרירה מוחקת תעלות קיימות.",
+    "prototype": "כל המשחקון הוא לוח ריבועים דו־ממדי על קנבס מעל ההיכל, עם כפתור 'גשם' בפינה. התעלות לא נשארות בעולם, למרות שההודעה אומרת שכן.",
+    "needs_live": [
+      "האם הגלגלת באמת מוציאה למבט על בתוך המשחקון וחוזרת בלי לאבד את התעלות (הבדיקה רצה רק במצב הליכה)",
+      "כמה נוחה 'לחיצה ארוכה' בעכבר ומה סף 0.4 שניות מרגיש",
+      "FPS בטלפון אמיתי עם 1388 קריאות ציור",
+      "רמות 2 ו-3 ומקרי הקצה (רענון, כניסה חוזרת) לא צולמו",
+      "במחשב הרובוט לא הצליח לשחק את המשחקון בכלל (play.events ריק, ended=false)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השיחין של נחוניה מוצגים על הר הבית מעל ההיכל, אבל לפי המקור הם בורות לעולי הרגל בדרכים ובשטח, לא בתוך המקדש; גם הטקסט במשחק עצמו אומר 'סביב ירושלים'.",
+      "rule_or_source": "שקלים ה, א: \"נחוניא חופר שיחין\"; כלל 56 (מקום פיזי קבוע ומדויק)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק לוח דו־ממדי על קנבס מעל ההיכל, לא חפירה בעולם. אפשר להשיג ניקוד מלא בלי לחפור תעלה, גרירה מוחקת תעלות, התעלות לא נשארות בעולם למרות ההודעה, ובמחשב אין מקלדת והכפתור הימני חופר. לא מאושר."
+}

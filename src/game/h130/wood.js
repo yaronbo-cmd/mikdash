@@ -19,6 +19,7 @@
  * place: BOOK.s05.wood; the drawing: wood3d.js.
  */
 import { LINES, QUICK, LOSS, LOGS, WOOD, logFresh, wormy, rollStep, seenHoles, tapAt, peelAt, decide, cutAt, endBad, bestCut, piecesOf, woodPts, qOf, starsOf } from './model.js';
+import { GOVA1 } from '../dmuyot/gova.js';
 import { WD, AX, woodSave, woodWorld, logPiece, logSkin, splitHalves, pileSpot, logY, trestle } from './wood3d.js';
 import { createVoices } from '../h129/sound129.js';
 import { card, cite } from '../h129/ui7.js';
@@ -46,11 +47,12 @@ const SHOTS = Object.freeze({
   wide: Object.freeze({ D: 14, EL: 18, FOV: 46, AIM: Object.freeze([0.86, -0.59, 2.6]), SIDE: 0 }),
 });
 /** the second kohen's own log: beside his place (offsets from it), lying across the room */
-const OWN = Object.freeze({ dx: 1.7, dz: 0 });
+const OWN = Object.freeze({ dx: 2.6, dz: 0 });   // (his blow bends him low: nearer, his head went into the log)
 /** where the next logs wait: well behind the trestles (away from the camera), in the log's own frame (amot); the crew man who rolls
  *  each onto the trestles waits beside it (ROLLER: his place from the stack's middle; he walks the log in at its right end, END past it,
  *  his staff on it, and lets it go at LET of the way — the last push rolls it on, he stays back, whole in the frame at u 0 and 0.3;
  *  D: the roll's seconds) */
+const SKID = 3.2;   // ── bamai-2 ── (the skids' reach behind the trestles)
 const STACK = Object.freeze({ back: 7, side: -0.5 });
 const ROLLER = Object.freeze({ side: 2.8, back: 0.3, END: 0.65, D: 2.4, LET: 0.62 });
 /** the words (instructions carry "(המחשה)": how wood was checked is not in the sources) */
@@ -110,6 +112,12 @@ export const WOOD_ACT = {
     const orient = (g, roll) => { g.rotation.order = 'YXZ'; g.rotation.set(roll, YAW, 0); };
     // ── the figures: the kohen with his mallet; the second kohen checking a log of his own (a mallet, on the beat); level 3's sawyers
     try { X.kohen(true); if (X.hero && X.hero.setTool) X.hero.setTool('wood'); } catch (e) { /* */ }
+    // ── bamai-2 ── (his hands on the log: both of them roll it and carry it, and between taps the left one rests on the bark)
+    X.hands(() => {
+      if (typeof A === 'undefined' || !log || !X.hero || !X.hero.mesh) return null; const h = X.hero.mesh.position, u = U, s0 = clamp((h.x - tx) * u[0] + (h.z - tz) * u[1] + log.L / 2 - A.off, 0.5, log.L - 0.5), w = A.w7, both = w && (w.mode === 'roll' || w.mode === 'carry'), a = atS(s0 + (both ? -0.42 : -0.3)), b = atS(s0 + 0.42);
+      const side = (h.x - a.x) * -u[1] + (h.z - a.z) * u[0] > 0 ? 1 : -1; const o7 = { L: side > 0 ? a : both ? b : a, R: both ? (side > 0 ? b : a) : null, axis: { x: u[0], y: 0, z: u[1] } };
+      if (GOVA1 && A.phase !== 'arrive') { const f = atS(0.55), d = log.r + 0.62; o7.feet = { x: f.x + DIR[0] * d, z: f.z + DIR[1] * d, yaw: Math.atan2(-DIR[0], -DIR[1]) }; }   // (behind the log, his face to us)
+      return o7; });
     const B = createBeat(X), gang = createGang(X);
     const sec = W5.second, ownAt = [sec[0] + OWN.dx, sec[1] + OWN.dz];
     const ownG = new T.Group(); root.add(ownG);
@@ -123,6 +131,11 @@ export const WOOD_ACT = {
     // ── the green marks on the piles (rule 59: where to bring it), shown while the log is carried
     const ringG = new T.RingGeometry(1.15, 1.45, 28), greens = {};
     for (const [k, p] of [['clean', W5.clean], ['out', W5.out]]) { const r = new T.Mesh(ringG, X.props.M.w5green); r.rotation.x = -Math.PI / 2; r.position.set(p[0], F + 0.04, p[1]); r.visible = false; r.renderOrder = 5; root.add(r); greens[k] = r; }
+    // ── bamai-2 ── (two skids lean on the trestles: the next log is rolled up them)
+    if (GOVA1) for (const e of [-1, 1]) {
+      const len = Math.hypot(SKID, WD.TH), g = new T.Mesh(X.props.geo.box, X.props.M.w5trestle || X.props.M.wood); g.scale.set(0.2, 0.12, len + 0.2); g.castShadow = g.receiveShadow = true;
+      g.position.set(tx + U[0] * e * 0.8 + DIR[0] * SKID / 2, F + WD.TH / 2 - 0.07, tz + U[1] * e * 0.8 + DIR[1] * SKID / 2); g.rotation.order = 'YXZ'; g.rotation.set(Math.atan2(WD.TH, SKID), Math.atan2(DIR[0], DIR[1]), 0); root.add(g);
+    }
     // ── the waiting logs (the ones not checked yet), a small stack behind the trestles
     const stackG = new T.Group(); root.add(stackG);
     // (place 0 is the front of the stack — the next log's, where the crew man takes it from; the rest lie behind it, a second row on top)
@@ -183,7 +196,7 @@ export const WOOD_ACT = {
       down(f) {
         if (A.busy || A.phase !== 'look' || A.fl) return;
         const k = pick(f); if (!k) return;
-        A.fl = f.id; f.w = { s: k.s, band: k.band, ax: k.ax, ay: k.ay, len: k.len, mode: null, rot0: S.rot, peeled: 0 };
+        A.fl = f.id; f.w = { s: k.s, band: k.band, ax: k.ax, ay: k.ay, len: k.len, mode: null, rot0: S.rot, peeled: 0 }; A.w7 = f.w;
         X.hand(null);
       },
       move(f) {
@@ -201,7 +214,7 @@ export const WOOD_ACT = {
         else if (w.mode === 'chalk' && !w.peeled && Math.abs(ac) > 34) { w.peeled = 1; chalk(w.s); }
       },
       up(f) {
-        const w = f.w; if (!w || A.fl !== f.id) return; A.fl = null; V.scrape(0);
+        const w = f.w; if (!w || A.fl !== f.id) return; A.fl = null; A.w7 = null; V.scrape(0);
         if (!w.mode && f.moved <= K.TAP) { tap(w.s); return; }
         if (w.mode === 'carry') {
           A.carry = 0; greens.clean.visible = greens.out.visible = false;
@@ -352,7 +365,7 @@ export const WOOD_ACT = {
         if (tw.k === 'arrive') {
           // (rolled along the floor, then the last stretch lifted onto the trestles; the crew man behind it, his staff on it)
           const to = [xOf(log.L / 2), yL(), zOf(log.L / 2)], kh = Math.min(1, u / 0.8), kr = ease(kh), lift = ease(clamp((u - 0.7) / 0.3, 0, 1));
-          const x = lerp(tw.from[0], to[0], kr), z = lerp(tw.from[2], to[2], kr), y = lerp(tw.from[1], to[1], lift) + Math.sin(lift * Math.PI) * 0.25;
+          const x = lerp(tw.from[0], to[0], kr), z = lerp(tw.from[2], to[2], kr), D9 = Math.hypot(to[0] - tw.from[0], to[2] - tw.from[2]), y = GOVA1 ? lerp(tw.from[1], to[1], clamp((kr - (1 - SKID / D9)) / (SKID / D9), 0, 1)) : lerp(tw.from[1], to[1], lift) + Math.sin(lift * Math.PI) * 0.25;   // ── bamai-2 ── (up the two skids: it flew onto the trestles)
           piece.position.set(x, y, z); const dist = Math.hypot(to[0] - tw.from[0], to[2] - tw.from[2]);
           orient(piece, alpha + S.rot * D2R - (1 - kr) * dist / log.r);
           if (roller && roller.a && kr < ROLLER.LET) { const e = log.L / 2 + ROLLER.END; roller.a.x = x + U[0] * e; roller.a.z = z + U[1] * e; roller.fx = x + U[0] * log.L / 2; roller.fz = z + U[1] * log.L / 2; roller.stride = 1; }

@@ -1,0 +1,310 @@
+{
+  "row": "b160:b164=lechem1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:26 (בעולם נבנים רק כוהן וקופסה) + :45-51 (הדפנות, התנור, הלחם והאגודלים מצוירים על קנבס דו־ממדי) + still:phone/06-hit.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:45 (כפתור 'אפו' r=36, אזור פגיעה r+10=46, kit160.js:23) ; צ'יפים של ה-HUD בגובה 34px (measure:profiles.phone.hud.smallTargets) הם מערכתיים ולא חלק מהמשחקון" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:27,45 (הדופן עולה לפי תזוזה אנכית יחסית, אבל מצוירת קרוב למרכז ב-cx±100 ולא מתחת לאגודל שבקצה המסך)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:30 (בשלב הטפוס רק תזוזה אנכית נחשבת; צביטה אופקית לא מזיזה דופן) ; shared.md §2: צביטה לא מגיעה לבמאי מעל הקנבס" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:158 (pointercancel → up) ; act-lishkot4.js:37 (ברדייה אגודל אחד מחכה לשני עם 'שני האגודלים יחד!')" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:32 (ברמות 2–3 החלפת לחם רק בפס צר במרכז המסך) + :45 (כפתור 'אפו' באמצע למטה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (ה-HUD ופס ההוראה תופסים 0–134px מתוך 360) + code:src/game/h139/act3d.js:177 (פס ההוראה ב-y=96–134) מול act-lishkot4.js:45 (ראש דופן מלאה ב-y=110, מתחת לפס)" },
+        { "test_he": "אין מחוות מתנגשות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:32,35-36 (ברמות 2–3 החלקה שמתחילה על הלחם היא 'החלפה' ולא 'הוצאה')" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:41 (9–14 מילים לכל שלב) + still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין יד) ; shared.md §5 (אין יד בגלים 4–8)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אין הדגמה; הדפנות בגובה 0 ולא נראות בכלל, רק פס בז' וקו מקווקו)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:46-49 (בתנור אין סימן מתי להוציא חוץ מצבע) ; :41 (בתנור 'ימינה', ברדייה 'שמאלה') ; כפתור 'אפו' פועם כשהוא פעיל: kit160.js:22 (טוב)" },
+        { "test_he": "אין חומת טקסט ואין רמז שחוזר", "result": "fail", "evidence": "measure:הערכה מכיול הצילום phone/05 (389px ל-50 תווים): רמז התנור ברמה 2 (81 תווים) מתכווץ לכ-12px, רמת 3 בטפוס לכ-13px (act3d.js:177) - guess מבוססת מדידה" },
+        { "test_he": "עקביות בין טלפון למחשב", "result": "fail", "evidence": "still:pc/07-play-early.jpg (במחשב כתוב 'שני האגודלים' לעכבר)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:40 (דפנות לא שוות: רק צליל thud, בלי מילה ובלי סימון איזו דופן) ; crack: רק טקסט, אין לחם סדוק" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:45-51 (אחרי סדק עוברים לזוג הבא או מסיימים; ברמה 1 יש זוג אחד בלבד) ; טפוס נמוך כן מאפשר תיקון: act-lishkot4.js:40 'הקירות נמוכים מדי'" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:16 (GOLD 0.85–1.35, MAX 1.6) + :33 (קצב dt/4): ברמה 1 חלון הזהב בערך 3.4–5.4 שניות, ואחר כך הלחם נשאר 'שחום מדי' לתמיד, בניגוד להערה באותו קובץ ש'המתנה לא שורפת'" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-common.js:7 + m-lishkot4.js:48 (מינימום +10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:37,40 (רדייה מחכה לאגודל השני עם הודעה; טפוס נמוך מחזיר הודעה)" },
+        { "test_he": "רגע הכישלון צולם", "result": "unknown", "evidence": "measure:profiles.phone.play.events (אין אירוע טעות; edge skipped: row time budget)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, still:phone/06-hit.jpg (העברית נקראת נכון, בלי אותיות הפוכות)" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (כפתורי HUD 10.5px, 'עד כאן בנוי המשחק' 11px) ; code:src/game/h139/act3d.js:132 (תווית 'אפו' 13px) ; רמזי רמה 2–3 מתכווצים לכ-12–13px (הערכה)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/06-hit.jpg (טקסט לבן על פס כהה; 'זוג 1 מתוך 1' עם קו מתאר)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:49 (צבע הלחם נעצר ב-b=1.1, כך שלחם 'שחום מדי' (1.35–1.6) נראה זהה ללחם זהוב; ההבדל רק במסגרת צהובה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:47 (פעימת אור בתנור sin(t*3), איטית) ; kit160.js:22 (פעימת כפתור sin(t*6))" },
+        { "test_he": "טקסט לא חתוך ולא מוסתר", "result": "fail", "evidence": "still:phone/06-hit.jpg (ה-'+40' נכתב על פס 'השלב הבא') ; measure:profiles.phone.dom.gaps (צוותים/מסך הבית חופפים)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:40-41 (משפטים ענייניים, בלי שפת תינוקות)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:41 ('דפנות', 'טפוס', 'קרנות', 'רודים', 'בית גרמו' בלי שום תמונה; הטפוס הוא שני מלבנים צהובים) + still:phone/05-play-early.jpg" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:40 (הודעות כישלון רכות)" },
+        { "test_he": "אין הודעות פיתוח מול הילד", "result": "fail", "evidence": "still:phone/05-play-early.jpg + code:src/game/h128/page.js:47 ('עד כאן בנוי המשחק · השלב הבא… (בבנייה)' מוצג כל הזמן במשחק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הטפוס, התנור והלחם הם ציורים שטוחים על המסך, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:26 (build: רק kohenMesh וקופסה אחת)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:45-51 (A.rr מלבנים מעוגלים, '⟵ 🍞 ⟵' אימוג'י)" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "הילד אופה לחם הפנים על שני מלבנים בהירים בתוך אליפסה חומה שמרחפת מעל הרצפה. אין לחם, אין תנור, אין טפוס. זה נראה כמו אפליקציה ולא כמו מקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "לבנות טפוס, תנור ושני לחמים תלת־ממדיים ליד דלת הלשכה, והקנבס רק לרמזים.",
+      "retest_he": "צילום טלפון של כל שלב: לחם ותנור עם נפח וחומר, צללית מזוהה ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הטפוס עובר בלי מיומנות: מושכים את שני האגודלים עד הסוף ותמיד 'שווה'",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:22 (clamp(h,0,1))" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:26-28 (d<=TOL → 40)" }
+      ],
+      "child_impact_he": "ילד מגלה מהר שגרירה חזקה למעלה של שני האגודלים נותנת תמיד 'מושלם'. אין מה להשתפר, והאתגר נעלם. ברמה 3 גם הקרנות נעצרות ב-1 ולכן אותו טריק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "יעד גובה במקום 'הכי גבוה' (למשל קו שמשתנה בכל זוג), או עונש על גובה יתר; תקרה שאינה היעד.",
+      "retest_he": "גרירה מלאה של שני האגודלים לא נותנת 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: לא רואים מה להרים, ואין יד שמראה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:45 (דפנות בגובה 0 לא מצוירות)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38 (רמז טקסט בלבד)" }
+      ],
+      "child_impact_he": "בן 9 רואה פס בז', קו מקווקו וכפתור אש. כתוב 'שני האגודלים מרימים את שתי הדפנות'. הוא לא יודע מה זה דפנות, איפה הן, ואיפה לשים את האגודלים. סביר שילחץ 'אפו' ויקבל 'הקירות נמוכים מדי'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "דפנות נמוכות שנראות מההתחלה, שני חיצים או שתי ידיים מונפשות שדוחפות למעלה בצדי המסך, ושורה 'הרימו את שני הקירות'.",
+      "retest_he": "צילום הפתיחה בטלפון: רואים שתי דפנות ויד שמראה גרירה למעלה; היד נעלמת אחרי גרירה נכונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התנור: חלון זהב נסתר של כ-2 שניות, ואחריו 'שחום מדי' שלא רואים",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:16 (GOLD 0.85–1.35, MAX 1.6)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:33 (קצב dt/4)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:49 (k=min(1,b/1.1): הצבע נעצר לפני שהלחם 'שחום מדי')" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:40 ('צד אחד שחום מדי' גם כששניהם)" }
+      ],
+      "child_impact_he": "הילד קורא הוראה ארוכה של 9 מילים (לבן 9 זה כ-4 שניות), ובינתיים חלון הזהב נסגר. הלחם לא משנה צבע, אבל הוא מקבל 'צד אחד שחום מדי' ו-10 נקודות. הוא לא מבין מה עשה לא נכון.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "או באמת 'המתנה לא שורפת' (MAX בתוך טווח הזהב) כמו שההערה בקוד אומרת, או שהלחם יכהה בבירור ויעלה עשן לפני השריפה; הודעה שתואמת למה שקרה.",
+      "retest_he": "רצף פריימים בתנור עד 8 שניות: שינוי צבע נראה בין זהוב לשחום, וההודעה מתאימה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "דפנות לא שוות: אין הסבר, רק צליל ומספר קטן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:40 (on.mold: רק chime/thud)" }
+      ],
+      "child_impact_he": "הילד מקבל +10 או +20 במקום +40 ולא יודע למה. אין סימון איזו דופן גבוהה, ואין 'לא שווה'.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אחרי 'אפו' עם הפרש: הדופן הגבוהה מהבהבת באדום־כתום, קו ישר בין הראשים, והמילה 'לא שווה'.",
+      "retest_he": "צעד שגוי מצולם: רואים איזו דופן שגויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחם נסדק: אין לחם סדוק, אין ניסיון חוזר, ועוד מקבלים +10",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:47-51" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:40 (crack: טקסט, צליל, רטט)" }
+      ],
+      "child_impact_he": "ברמה 1 יש זוג אחד: סדק אחד והמשחקון נגמר. מספר '+10' עף כאילו הצליח. אין רגע של 'אוי, נשבר' שרואים.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לחם שנסדק נראה סדוק על השולחן, ואפשר לנסות שוב את הרדייה; בלי מספר חיובי עף בכישלון.",
+      "retest_he": "צילום ברדייה עם מהירויות שונות: רואים סדק וניסיון חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 2–3: החלקה על הלחם מחליפה מקום במקום להוציא",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:32 (אזור 'loaf' סביב הלחמים)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:35-36" }
+      ],
+      "child_impact_he": "ילד שרוצה להוציא את הלחם יגע בלחם ויחליק. במקום להוציא, הלחמים מתחלפים. נראה לו שהמשחק לא שומע.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "מחוות שונות: גרירת לחם אחד אל מקום השני להחלפה, ומרדה (כלי) שמחליקים להוצאה.",
+      "retest_he": "רמה 2: החלקה ימינה על הלחם הזהוב מוציאה אותו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון כולו על שכבת מסך עם כפתור באמצע ו-👍 בפינות, לא נגיעה בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:45 (bigBtn 'אפו')" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:51 (A.button בפינות)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-157 (קנבס מלא מעל העולם)" }
+      ],
+      "child_impact_he": "הילד לא נוגע בבצק ולא בתנור. הוא מחליק על אוויר ולוחץ כפתור. הכוהן עומד בצד ולא עושה כלום.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "קרן מהאצבע אל החפץ התלת־ממדי (A.onPlane קיים) כך שנוגעים בדופן, בלחם ובפתח התנור עצמם.",
+      "retest_he": "גרירה על הדופן בעולם מזיזה אותה, וגרירה בשטח ריק לא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD ופס ההוראה מכסים שליש עליון, וראש הדופן המלאה נעלם מתחתם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס ב-y=96–134)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:45 (ראש דופן ב-260−150=110)" }
+      ],
+      "child_impact_he": "בטלפון, כשהילד מרים דופן עד הסוף, הראש שלה מתחבא מאחורי שורת ההוראה. בדיוק שם הוא צריך להשוות גובה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להוריד את ה-HUD למצב מינימלי במשחקון (A.hintY קיים), ולמקם את הטפוס במרכז האזור הפנוי.",
+      "retest_he": "צילום טלפון 800×360 עם דפנות מלאות: שני הראשים גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות של 9–14 מילים, ורמות 2–3 מתכווצות לכ-12px",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:41" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (כיווץ עד 11px)" },
+        { "type": "measure", "ref": "הערכה מכיול phone/05-play-early.jpg: 50 תווים = 389px ב-16px; רמז 81 תווים ≈ 630px → כ-12px" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא משפט של 14 מילים באותיות קטנות בזמן שהתנור כבר אופה.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "שורה של עד 5 מילים לכל שלב ('הרימו שני קירות', 'הוציאו כשזהוב', 'שני אגודלים יחד'), והשאר בהדגמה.",
+      "retest_he": "כל רמז ≤5 מילים ובגופן 16px בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה מדברת על 'שני האגודלים'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:41 (אין התאמה לעכבר; בתיקיות h160–h164 10 קבצי act עם 'אגודל')" }
+      ],
+      "child_impact_he": "ילד עם עכבר לא יודע שאפשר להרים דופן אחת ואחר כך את השנייה, או לגרור פעמיים ברדייה.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "רמז נפרד לעכבר (כמו MOUSE ב-h113/acts.js:17): 'גררו כל קיר למעלה'.",
+      "retest_he": "צילום מחשב: אין 'אגודל' בטקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי תמונה: טפוס, דפנות, קרנות, רודים, בית גרמו",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:21,41" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "'רודים' ו'טפוס' הם מילים שבן 9 לא מכיר. בלי תמונה של לחם בתוך טפוס, הוא לא מבין מה הוא עושה ולמה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "טפוס תלת־ממדי בצורת הלחם, ותווית קטנה ליד החפץ בפעם הראשונה ('טפוס = תבנית').",
+      "retest_he": "כל מונח מופיע ליד חפץ שרואים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'עד כאן בנוי המשחק… (בבנייה)' מופיע כל הזמן בזמן המשחק",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h128/page.js:47" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts 'עד כאן בנוי המשחק' font 11" }
+      ],
+      "child_impact_he": "הילד קורא שהמשחק לא גמור. זה מוריד את תחושת המוצר ותופס מקום במסך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h128/page.js:47",
+      "fix_he": "להסתיר בזמן משחקון, ולנסח כ'בקרוב' רק במסך הבית.",
+      "retest_he": "צילום משחקון: הפס לא מופיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "HUD עליון בטלפון: כפתורים 34–44px, גופן 10.5px וחפיפה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts smallTargets=12, smallEssentialText=12" },
+        { "type": "measure", "ref": "profiles.phone.dom.gaps צוותים/מסך הבית overlap=true" }
+      ],
+      "child_impact_he": "אצבע של ילד פוגעת בכפתור הלא נכון בשורה העליונה, והתוויות קטנות לקריאה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "פחות כפתורים בשורה בטלפון, 48px ומרווח 8px, תווית 12px ומעלה.",
+      "retest_he": "מדידת HUD בטלפון בלי small-target ובלי overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'אפו' באמצע למטה תופס אגודל שמתחיל קרוב למרכז",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:29 (בדיקת כפתורים לפני דפנות) + :45 (כפתור ב-(W/2,H−70), אזור 46px)" }
+      ],
+      "child_impact_he": "ילד שמתקן דופן ומתחיל ליד המרכז יכול 'לאפות' בטעות לפני שסיים.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "'אפו' כנגיעה בתנור עצמו, או רק אחרי שתי האצבעות עוזבות.",
+      "retest_he": "גרירה מ-(410,300) מזיזה דופן ולא אופה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "ההגדרה עצמה טובה לשני אגודלים: כל אגודל בחצי שלו, בלי לחפש ידיות, ואם הקירות נמוכים יש הודעה ומתקנים (act-lishkot4.js:30,40). כפתור 'אפו' פועם רק כשהוא פעיל.",
+    "worst": "ילד בן 9 בטלפון לא מבין מה להרים (הדפנות לא נראות, אין יד), ובתנור מפספס חלון זהב נסתר של כ-2 שניות ומקבל 'שחום מדי' בלי שינוי שרואים.",
+    "prototype": "כל המשחקון הוא מלבנים ואימוג'י על קנבס מעל העולם; אין לחם, טפוס או תנור תלת־ממדיים, הכוהן עומד בצד, וההודעה 'עד כאן בנוי המשחק' על המסך.",
+    "needs_live": [
+      "האם ילד בן 9–10 מבין בלי עזרה מה לעשות בטפוס, עד הניסיון השלישי",
+      "נוחות שני אגודלים בטלפון אמיתי ונגיעה בטעות בכפתור 'אפו'",
+      "האם ילד מזהה 'זהוב' בתנור בזמן, ומה הוא מרגיש כשמקבל 'שחום מדי'",
+      "רמות 2 ו-3 לא צולמו (row time budget): החלפת לחמים, קרנות וגודל הרמז",
+      "רגע כישלון אמיתי (סדק, דפנות לא שוות) לא צולם",
+      "צביטה ומבט ימני בתוך המשחקון לא נבדקו (הבדיקות נעשו במצב הליכה)",
+      "רטט ועוצמת צלילים ב-crack ובהצלחה",
+      "האם ילד רוצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מפרש 'קרנות' בטפוס כחלק שמרימים. כדאי לוודא שהקרנות שבמשנה הן של הלחם עצמו ולא של הטפוס, ושהשיעור 'שבע אצבעות' מוצג נכון.",
+      "rule_or_source": "כלל 37 (כל טענה עם מקור, בדיקת הלשון במקור); מנחות יא, ד כפי שמצוטט ב-src/game/h160/m-lishkot4.js:3",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "לחם הפנים ברמה 1 הוא שלושה צעדים יפים על הנייר (טפוס, תנור, רדייה), אבל בפועל הכול ציור שטוח על המסך, הצעד הראשון לא מובן לבן 9 בלי יד ובלי דפנות שנראות, והטפוס עובר בלי מיומנות. רגע הכישלון לא מוסבר: חלון זהב נסתר בתנור, דפנות לא שוות בלי הסבר, וסדק בלי ניסיון חוזר. לא מאושר."
+}

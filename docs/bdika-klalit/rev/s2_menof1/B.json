@@ -1,0 +1,338 @@
+{
+  "row": "s2:menof1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 4.06, stateKept=true); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:107-112 (אין בדיקת כפתור); code:src/game/h146/act-menof.js:73 (כל לחיצה נתפסת כידית או כחבל). תפריט הדפדפן חסום: act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows, wasd, space, escape: reacted=false); אין מאזין מקשים ב-act-menof.js" },
+        { "test_he": "כל פעולה בעכבר בצורה צפויה, בלי קליקים שאובדים", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h139-act (תפריט, שבבים, מטרה מכוסים); code:src/game/h146/act-menof.js:73" },
+        { "test_he": "גרירה לא מתנתקת", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:105,156,173 (fit בכל שינוי גודל; הפקדים לפי A.W/A.H)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (מחווני מגע בפינות, הוראה 'ימין/שמאל' לאגודלים); code:src/game/h146/act-menof.js:102-131,171" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out distRatio=1)" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (לוח כהה חותך את הפינה הימנית העליונה; קירות השרטוט הזהוב לרוחב המסך)" },
+        { "test_he": "החפץ הפעיל לפחות 30% מרוחב המסך", "result": "pass", "evidence": "still:pc/02-ready.jpg (האבן בערך x 380-1047 מתוך 1600 = 42%)" },
+        { "test_he": "הכוהן לא מסתיר את העבודה", "result": "pass", "evidence": "still:pc/02-ready.jpg; code:src/game/h139/act3d.js:163 (X.kohen(false))" },
+        { "test_he": "שום קיר לא מסתיר", "result": "fail", "evidence": "still:pc/02-ready.jpg (קירות שרטוט זהובים שקופים מכסים בערך שליש ימני של מבט העבודה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:53 (X.shot לכל אבן חדשה), code:src/game/h146/m-menof.js:55,120-125 (החבל המוחזק עובר לאבן הבאה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h109/director.js:1050 + src/game/h146/pack2.js:124-129 (ease 0.01 = חיתוך); still:pc/23-burst-end-1.jpg -> pc/24-burst-end-2.jpg; still:pc/13-end.jpg (רק פני החומה, בלי עולם ואופק)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "משקל מורגש", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:80-85 (מטוטלת אמיתית עם נקודת תלייה זזה). הירידה האנכית בלי אינרציה (m-menof.js:56,91-92); התחושה דורשת בדיקה חיה" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "still:pc/10-play-near2.jpg, still:pc/09-play-near1.jpg (האבן יורדת לתוך עגלות השוורים שעל המושב); code:src/game/h146/m-menof.js:96 (ההתנגשות היחידה היא דגל 'שפשוף' ברמה 3)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "still:pc/10-play-near2.jpg (גלגלי העגלות בתוך האבן היורדת)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h146/m-menof.js:23,46,111-112 (רמה 1: 40 נק' בלי לגעת בידית, רק המתנה וירידה איטית); code:src/game/h146/m-menof.js:101-106 (פעימה נמדדת רק לפי זמן, לא לפי כיוון וגודל)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (העזרה, הסטווים, הצוותים והמכונות); code:src/game/h146/act-menof.js:158 (mainFrame(place))" },
+        { "test_he": "מה שנבנה נשאר ונראה", "result": "pass", "evidence": "code:src/game/h146/site2.js:109-112 (st.crane נשמר); code:src/game/h146/world2.js:84-92 (הקטע מצויר אבן לפי השמירה); still:pc/13-end.jpg" },
+        { "test_he": "נשאר אחרי טעינה", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true — כתובת #menof1 מוחקת את השמירה בכל טעינה, אז הראיה לא בודקת זאת" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף", "result": "fail", "evidence": "still:pc/13-end.jpg, still:pc/14-after-end.jpg (פיגום עץ נשאר על החומה); code:src/game/h146/world2.js:109,152-158. העגורן והציוד כן יורדים: act-menof.js:30, act3d.js:183" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "fail", "evidence": "still:pc/24-burst-end-2.jpg (החומה שנבנתה נעלמת, נשאר רק הצל); code:src/game/h146/act-menof.js:183 + src/game/h109/director.js:1027 לפני :1037" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h146/site2.js:100-112 (נשמר רק ב-done בסוף); code:src/game/h146/world2.js:161 (setLive רק לתצוגה)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h146/site2.js:109-111 (רק שיפור נספר); measure:edge.reentry.rewardAgain='the replay paid 10 (the first play paid 170)'" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]; measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0; measure:exploit.anyGain=false" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag] ו-[cancel-mid-drag] pointersStillDown=0, nextTapTaken=true; code:src/game/h139/act3d.js:157 (pointercancel -> up -> M.rope(null))" },
+        { "test_he": "רענון לא שובר מצב ולא מכפיל", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, restartedClean=true — אבל ה-hash מוחק את השמירה, אז לא נבדקה טעינה אמיתית" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry (replay delta progress=0, score 10); code:src/game/h146/site2.js:109-111" },
+        { "test_he": "איבוד פוקוס בזמן החזקה לא משאיר פעולה תקועה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (אין מאזין blur או lostpointercapture) — השערה מהקוד, לא נבדק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון אין זום בצביטה ואין מבט סביב בזמן המשחקון",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false (pinch distRatio=1)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (בד המשחקון עם המחלקה h109-ui, והבמאי מדלג על מגע עליו)" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לראות את ההר מסביב בזמן הורדת האבן. צביטה בשתי אצבעות נתפסת כידית וכחבל ומזיזה את העגורן.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לתת לבמאי לזהות שתי אצבעות גם על בד ה-act3d לפני שהמשחקון תופס אותן, כמו בשלבים 5-14.",
+      "retest_he": "צביטה החוצה ופנימה בטלפון ב-#menof1: המצלמה מתרחקת, חוזרת, והאבן לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני בעכבר מזיז את העגורן במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false (right-drag moved=0)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:73" }
+      ],
+      "child_impact_he": "שחקן מחשב שגורר בכפתור ימני כדי להסתכל, מוריד בטעות את האבן או מזיז את הזרוע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-dn של act3d: כפתור 2 לא נתפס בידי המשחקון ועובר למבט של הבמאי.",
+      "retest_he": "גרירה בכפתור ימני במחשב: המצלמה זזה, מצב האבן לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js (אין keydown)" }
+      ],
+      "child_impact_he": "ילד במחשב לא יכול להוריד את האבן בחץ למטה או לכוון בחצים. הכול בגרירת עכבר על מחוונים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להוסיף ל-act3d מיפוי מקשים כללי לשני הפקדים (חצים ימינה-שמאלה לידית, למעלה-למטה לחבל), ו-Esc לחזרה למבט רגיל.",
+      "retest_he": "חצים ורווח בזמן #menof1: האבן זזה ויורדת; Esc מחזיר מבט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן המשחקון כל ה-HUD מכוסה: לחיצה על התפריט תופסת את החבל",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy='canvas.h109-ui.h139-act' (תפריט, שבבים, שורת המטרה)" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:73 (claim מחזיר תמיד תפקיד: חצי שמאל ידית, חצי ימין חבל)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (אין כפתור '↩ מבט רגיל' שנראה)" }
+      ],
+      "child_impact_he": "ילד שלוחץ על התפריט או על השבבים למעלה לא מקבל כלום, ובמקום זה החבל או הידית נתפסים. כפתור החזרה למבט רגיל לא נראה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "המשחקון יתפוס רק אזורי פקדים (או לפחות לא את רצועת ה-HUD העליונה), ו-HUD וכפתורי המבט מעל הבד ב-z-index.",
+      "retest_he": "במחשב בזמן #menof1: לחיצה על התפריט פותחת אותו; אחרי גלגלת החוצה רואים ולוחצים '↩ מבט רגיל'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הפקדים הם מחווני מגע לשני אגודלים; עכבר אחד לא יכול לכוון ולהוריד יחד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:102-131,171" }
+      ],
+      "child_impact_he": "בן 13 במחשב רואה אפליקציית טלפון מוגדלת: 'ימין/שמאל' לאגודלים. ברמות 2-3 הוא צריך לייצב תנודה ולרדת ישר, ועם עכבר אחד הוא חייב להחליף ידיים בכל פעם.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:70-71",
+      "fix_he": "במצב עכבר: הורדה בגלגלת או בכפתור ימני/מקשים, וכיוון בתנועת עכבר; הוראה נפרדת למחשב (כמו h131/pour.js).",
+      "retest_he": "רמה 3 במחשב: אפשר להוריד ולתקן תנודה באותו זמן, וההוראה מדברת על עכבר ומקלדת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המצלמה בעבודה מכוסה בקירות זהב שקופים, ובזום החוצה חותכת גוף כהה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (שליש ימני מכוסה בלוחות זהב שקופים)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (לוח כהה גדול חותך את הפינה הימנית העליונה)" }
+      ],
+      "child_impact_he": "חלק מהמסך צהוב ומטושטש בזמן העבודה, ובזום החוצה נראה גוש כהה שחותך את התמונה כמו באג.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להסתיר את השרטוט הזהוב של קטעים אחרים כשהוא בין המצלמה לעבודה, ולבדוק מה נחתך במבט u=0.6 (כנראה קורת העגורן) ולהגביל את המצלמה.",
+      "retest_he": "צילום מוכן וזום החוצה ב-#menof1/2/3: בלי לוחות צהובים לפני העבודה ובלי גוף חתוך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף העבודה המצלמה קופצת בחיתוך למבט קרוב על פני החומה, בלי העולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/pack2.js:124-129 + src/game/h109/director.js:1050 (ease 0.01)" },
+        { "type": "still", "ref": "pc/23-burst-end-1.jpg -> pc/24-burst-end-2.jpg (חיתוך בתוך 100ms)" },
+        { "type": "still", "ref": "pc/13-end.jpg (החומה ממלאת את המסך, אין אופק או הר)" }
+      ],
+      "child_impact_he": "אין רגע של 'תראה מה בנית בעולם'. המסך פשוט מתחלף לקיר.",
+      "systemic": false, "layer": "camera",
+      "shared_code": "src/game/h146/pack2.js:124",
+      "fix_he": "משיכה רציפה (ease כמו 1.1) ונקודת מבט רחוקה וגבוהה יותר, כך שהקטע, הצלע וההר נראים יחד.",
+      "retest_he": "רצף הסיום: 8 פריימים עם תנועה רציפה, והפריים האחרון מראה את הקטע בתוך העזרה עם אופק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה עוברת לאבן הבאה מעצמה, גם כשהאצבע עוד מחזיקה את החבל",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:53 (X.shot בתחילת כל אבן)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:55,120-125 (ropeDy נשאר ועובר לאבן הבאה)" }
+      ],
+      "child_impact_he": "מי שממשיך להחזיק את החבל אחרי ההנחה רואה את המצלמה זזה מתחתיו, והאבן הבאה מתחילה לרדת לבד.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לאפס את החבל בתחילת אבן חדשה ולחכות לעזיבת האצבע לפני מעבר המצלמה.",
+      "retest_he": "להחזיק את החבל דרך הנחת האבן: האבן הבאה לא יורדת עד מגע חדש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 1: 'מהודר' בלי לגעת בידית, רק מחזיקים את החבל בעדינות ומחכים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-menof.js:23 (ריסון 15% למחזור), :46 (תנודה 10-15 ס\"מ, ההוק במרכז), :111-112 (ברמה 1 אין דרישת פעימות)" },
+        { "type": "guess", "ref": "חישוב: ירידה ב-0.09 אמה לשנייה מ-3.2 אמות = בערך 35 שניות = 15 מחזורים; 15 ס\"מ * 0.85^15 = פחות מ-1 ס\"מ -> 40 נקודות" }
+      ],
+      "child_impact_he": "הידית השמאלית ('מכוונים מעל סימן הזהב') מיותרת: ההמתנה מכוונת לבד. הילד לומד שמספיק לחכות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להתחיל עם ההוק או האבן מוסטים מהסימן (או רוח קלה) כך שבלי כיוון אין מהודר.",
+      "retest_he": "רובוט שלא נוגע בידית ומוריד לאט ברמה 1: לא מקבל 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'פעימה' נמדדת רק לפי הזמן: כל הזזה של 4 ס\"מ כמעט תמיד מזהב, ועם המתנה זה 40",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-menof.js:101-106 (beat/grade: בלי כיוון ובלי גודל)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:111-113 (שתי פעימות זהב מספיקות; M.wait לא נבדק)" },
+        { "type": "guess", "ref": "חישוב: חלון 0.4 שנ' לפני ואחרי כל קצה; ב-T=2.3 בערך 70% מהזמנים מזהב, ב-T=1.7 בערך 94%" }
+      ],
+      "child_impact_he": "ברמות 2-3 הטריק של שתי פעימות לא נדרש באמת: שתי נגיעות סתמיות ואחר כך המתנה ארוכה נותנות ציון מלא. ההערה בקוד 'המתנה נותנת לכל היותר 20' לא מתקיימת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לדרג פעימה גם לפי הכיוון (לכיוון האבן) והגודל (קרוב לחצי התנודה), ולבדוק שהתנודה באמת ירדה אחריה.",
+      "retest_he": "רובוט שמזיז 4 ס\"מ בכיוון ההפוך בקצה: לא מקבל פעימת זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן יורדת לתוך עגלות שוורים שחונות על המושב",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg, pc/09-play-near1.jpg, pc/10-play-near2.jpg" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:91-97 (אין שום בדיקת מגע עם העולם)" }
+      ],
+      "child_impact_he": "גלגלי העגלות מבצבצים מתחת לאבן של 2 טון. נראה שבור, וגם מסתיר את סימן הזהב.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "לפנות את אזור המושב מצוותי העולם בזמן המשחקון (figGate או keepOut לכל השטח שמתחת לאבן).",
+      "retest_he": "צילומי מוכן ואמצע: המושב ריק מעגלות ובעלי חיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: כלל 'נדבך מוסג לאחור' לא קיים בקוד; והאבן קופצת לסימן אחרי הנחה עקומה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-menof.js:41,100 (markOf ו-markX מחזירים 0 בשני הענפים)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:120 (M.x = markX אחרי הנגיעה)" }
+      ],
+      "child_impact_he": "הכלל החדש של רמה 3 שמתואר בקוד לא קיים. אבן שהונחה 20 ס\"מ מהסימן נראית בעולם במקום המדויק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לממש את ההסגה (setback 4 ס\"מ) בסימן ובחישוב; להשאיר את האבן בעולם במקום שבו הונחה.",
+      "retest_he": "רמה 3 אבן ראשונה: סימן הזהב מוזז; אבן שהונחה עקום נשארת עקומה עד תיקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף המשחקון החומה שנבנתה נעלמת לרגע ונשאר רק הצל",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/24-burst-end-2.jpg (אין חומה, רק צל ומסגרת שרטוט); pc/25-burst-end-3.jpg (צל של רגלי העגורן שכבר הוסר)" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:183 (dispose -> setLive(null))" },
+        { "type": "code", "ref": "src/game/h109/director.js:1027 (a.end) לפני :1037 (M.done שרושם st.crane)" },
+        { "type": "code", "ref": "src/game/h146/world2.js:84,161 (בלי live ובלי c.done הקטע מצויר כזהב)" }
+      ],
+      "child_impact_he": "ברגע הסיפוק, האבנים שהורדת נעלמות והופכות לשרטוט ואז חוזרות: הבהוב שנראה כמו באג.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h109/director.js:1027",
+      "fix_he": "לרשום את התוצאה (M.done) לפני a.end, או ש-dispose לא ינקה את live עד שהשמירה התעדכנה.",
+      "retest_he": "רצף סיום של 8 פריימים: החומה נראית בכל פריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פיגום העץ נשאר על החומה אחרי שהעבודה נגמרה (כלל 69)",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/13-end.jpg, pc/14-after-end.jpg" },
+        { "type": "code", "ref": "src/game/h146/world2.js:109,152-158 (פיגום כל עוד c.done ועוד לא סותתו הזיזים)" }
+      ],
+      "child_impact_he": "בסוף העבודה רואים קורות עץ על הבניין, לא רק את מה שנבנה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את הפיגום בסוף משחקון העגורן (או להחליט עם בעל המשחק שהוא שייך לעבודת הזיזים ולהציג אותו רק בה).",
+      "retest_he": "צילום סיום ואחרי סיום: אין פיגום על הקטע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יציאה או רענון באמצע מוחקים את האבנים שכבר הונחו באותו ביקור",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:100-112 (נשמר רק בסוף)" },
+        { "type": "code", "ref": "src/game/h146/world2.js:161 (setLive לתצוגה בלבד)" },
+        { "type": "measure", "ref": "edge.cases[reload-mid-play].progressKept=false (אבל ה-hash מוחק שמירה)" }
+      ],
+      "child_impact_he": "ילד שהניח שתי אבנים ויצא מוצא אותן שוב זהב.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור כל אבן ב-st.crane ברגע ההנחה.",
+      "retest_he": "להניח אבן אחת, לרענן בלי hash מוחק: השליש התחתון אבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החבל יכול להיתקע למטה כשהחלון מאבד פוקוס",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (אין blur ואין lostpointercapture)" },
+        { "type": "guess", "ref": "Alt+Tab או התראה בזמן החזקת החבל: אין pointerup, האבן ממשיכה לרדת ונסדקת" }
+      ],
+      "child_impact_he": "ילד שעובר חלון באמצע ההורדה חוזר לאבן סדוקה ו-20 נקודות פחות.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "ב-blur, visibilitychange ו-lostpointercapture לשחרר את כל האצבעות (up לכל f).",
+      "retest_he": "להחזיק חבל ולהעביר פוקוס: האבן נעצרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.9 עד 2.3 מיליון משולשים במחשב, 344 קריאות ציור בסיום",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: ready calls 193 / triangles 1944614; end calls 344 / triangles 2267980" },
+        { "type": "measure", "ref": "profiles.phone.load: triangles 977204-1138250, calls 110-187" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:47-52 (גאומטריה חדשה לכל אבן וסימן בלי dispose עד סוף המשחקון)" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכנו קפיצות. הרוב מגיע מהעולם, לא מהמשחקון.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; לצמצם משולשים בעולם (LOD לדמויות ולמכונות).",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד באמצע המשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל המטוטלת אמיתי (נקודת תלייה זזה, ריסון לפי רמה), הגלגלת במחשב מוציאה וחוזרת בלי לאבד מצב, ואין שגיאות ואין ניצול בהקשות.",
+    "worst": "במחשב השליטה היא אפליקציית טלפון: כפתור ימני מוריד אבן, אין מקלדת, ה-HUD מת בזמן המשחקון. ובמכניקה: ברמה 1 מספיק לחכות, וברמות 2-3 הפעימה נמדדת רק לפי זמן.",
+    "prototype": "האבן קופסה בהירה, עגלות חונות בתוך המושב, קירות זהב שקופים מול המצלמה, פיגום שנשאר, וחומה שנעלמת לרגע בסיום.",
+    "needs_live": [
+      "תחושת המשקל בתנודה ובירידה (הירידה בלי אינרציה)",
+      "האם עכבר אחד מספיק לרמה 3",
+      "FPS בטלפון עם 1-2 מיליון משולשים",
+      "שחרור החבל במעבר חלון",
+      "שיהוי הפידבק בהנחה (אין מדידה עם כרטיס מסך)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מייחס לריטמייר שעגורן עם גלגל דריכה הוריד את האבנים למקומן בבניין הורדוס; לא נבדק במקור",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (src/game/h146/crane3d.js:1)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה בנויה על מטוטלת אמיתית, והזום בגלגלת עובד, אבל השליטה במחשב היא שליטת מגע מוגדלת: כפתור ימני מזיז את העגורן, אין מקלדת, וה-HUD מכוסה. בטלפון אין צביטה. ברמה 1 אפשר לקבל 'מהודר' רק בהמתנה, והפעימות ברמות 2-3 נמדדות רק לפי זמן. בסיום החומה מהבהבת, הפיגום נשאר והמצלמה קופצת."
+}

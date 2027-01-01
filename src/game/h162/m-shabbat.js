@@ -79,6 +79,7 @@ export function makeMusafs(o = {}) {
   /** the child's tap on lane i */
   M.tap = (i) => {
     if (M.phase !== 'lanes') return null; const L = M.lanes[i]; if (!L || L.done || L.auto) return null;
+    if (L.waitFrom == null && L.at - M.t < 0.6) L.waitFrom = M.t;   /* (bodkim 18: the vessel is up already to the eye: a tap then is a good tap) */
     if (L.waitFrom == null) { M.emit({ k: 'early', i }); return 'early'; }   // (no penalty: the lane is not there yet)
     const late = M.t - L.waitFrom; L.done = true;
     if (late <= MS.CATCH) { M.voices++; M.add(40, L.k); M.emit({ k: 'voice', i, n: M.voices }); } else { M.add(20, L.k); M.emit({ k: 'late', i }); }

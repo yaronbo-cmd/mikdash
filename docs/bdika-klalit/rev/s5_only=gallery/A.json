@@ -1,0 +1,291 @@
+{
+  "row": "s5:only=gallery",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (עמודים, נושא האבוקה, הרצפה), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h130/gallery.js:139-149" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px, מרווחים 2-6px; חזרה לעבודה 158x42)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h130/gallery.js:33 (LAG 0.35 שנ׳ בכוונה, כמו משקל) - דורש בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[0].stateKept=true" },
+        { "test_he": "שחרור אצבע או ביטול לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1..2].stuck.pointersStillDown=0; code:src/game/h130/gallery.js:716-720" },
+        { "test_he": "הכול בטווח האגודלים ובלי HUD שמכסה את העבודה", "result": "fail", "evidence": "still:phone640/02-ready.jpg (יד הרמז על כפתור המטרה); still:phone/05-play-gal1.jpg (יד הרמז בחצי הימני)" },
+        { "test_he": "אין מחוות שמתנגשות", "result": "fail", "evidence": "code:src/game/h130/gallery.js:721-724 + src/game/h109/director.js:172-175 (בשלב הציור wants מחזיר false, גרירה בחצי הימני הופכת למבט מצלמה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h130/gallery.js:36-48 (14, 12 ו-19 מילים); still:phone/05-play-gal1.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h130/gallery.js:165, 651 (X.hand(null) בתפיסה ובסוף הציור)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h130/gallery.js:172, 650 (כל גרירה בכל מקום ממלאת את הקו בסדר קבוע; היד מדגימה מסלול מסוים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/13-end-budget.jpg, still:phone/11-edge-release-mid-drag.jpg (הטבעת הצהובה על הכוהן, נושא האבוקה קטן ולא מסומן; חוק המרווח 12/14 אמה לא מוצג לפני המבחן)" },
+        { "test_he": "מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h130/gallery.js:36 (מזחלת, נושא האבוקה), :63 (גזוזטרא) בלי המחשה" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h130/gallery.js:314 (עמוד מסתיר מהבהב - טוב); אבל code:src/game/h130/world.js:43-47,150-151 (קורות הרפאים כמעט באותו צבע, ישרות, בלי שקיעה) ו-code:src/game/h130/gallery.js:43 (crackWarn מוגדר ולא בשימוש)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h130/gallery.js:319-323 (מבחן מלמטה: חוזרים לחידה מיד - עובר); code:src/game/h130/gallery.js:340-343 (מבחן מלמעלה נכשל: המשחקון נגמר בלי תיקון)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h130/model.js:63 (applyLoss לא יורד מאפס); אין טיימר בקוד" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h130/gallery.js:194 (עמוד שלא הונח על הקו חוזר למזחלת), :265 (מבחן בלי עמודים: שורה מסבירה)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-gal1.jpg, still:phone/11-edge-release-mid-drag.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות HUD 10.5px, ב-640: 10px; המטרה 11px). שורת ההוראה 17px עוברת" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-gal1.jpg (שורה בהירה על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h130/world.js:43-47 (ישרה/שוקעת/נסדקת נבדלות רק בגוון בז׳ קרוב ובשקיפות)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "fail", "evidence": "code:src/game/h130/gallery.js:236 (אדום כל 0.15 שנ׳, כ-3.3 הבזקים בשנייה, 1.8 שנ׳)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "measure:profiles.phone.dom.texts h130-ill [12,64,77,26] על gm-sc [10,58,117,40]; still:phone/05-play-gal1.jpg" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:pc/12-play-gal1-puzzle0.jpg (ציטוט משנה של 20 מילים בלשון חז״ל על המסך); code:src/game/h130/model.js:33" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h130/gallery.js:36,63 (גזוזטרא, מזחלת, נושא האבוקה, אמה). פתיחת הקהל מדגימה את בעיית הערבוב - טוב (still:pc/11-play-gal1-crowd.jpg)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg..13; code:src/game/h130/gallery.js (אין קישור חיצוני)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בפתיחה, יד הרמז מתחילה על ה-HUD ובחצי הימני, ושם הגרירה מזיזה את המצלמה ולא מציירת",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (היד על שבב ה-HUD למעלה)" },
+        { "type": "still", "ref": "phone640/02-ready.jpg (היד על כפתור המטרה)" },
+        { "type": "still", "ref": "phone/05-play-gal1.jpg (היד ב-x בערך 445 מתוך 800)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:649 (העוגן GB.ring[0] בלי בדיקה שהוא מחוץ ל-HUD)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:721-724 + src/game/h109/director.js:172-175 (wants=false מחוץ לחידה, גרירה בחצי הימני הופכת למבט)" }
+      ],
+      "child_impact_he": "ילד בן 9 עושה בדיוק מה שהיד מראה: נוגע במקום שלה. בטלפון קטן הוא פותח כרטיס המטרה. בטלפון רגיל המצלמה מסתובבת והקו לא מצטייר. בעשר השניות הראשונות הוא חושב שהמשחק לא עובד.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:172",
+      "fix_he": "בשלב הציור wants יחזיר true לכל נגיעה על הרצפה; עוגן היד ייבחר בתוך אזור פנוי בחצי השמאלי, מתחת ל-HUD.",
+      "retest_he": "טלפון 800x360 ו-640x360: היד בחצי השמאלי ומחוץ ל-HUD; גרירה מהיד מציירת את הקו בפועל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוק המרווח (12/14 אמה) לא נראה לפני המבחן, והסדק עולה 20- בלי אזהרה",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/world.js:43-47 (שלושה גווני בז׳ קרובים, שקיפות 0.38-0.46)" },
+        { "type": "code", "ref": "src/game/h130/world.js:151 (קורת רפאים ישרה, השקיעה רק במבחן)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:210-217 (אותו צליל stamp לכל מקום, בלי מושלם)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:43 (crackWarn מוגדר ולא בשימוש)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:252-259 (סדק: 20- מיד במבחן)" }
+      ],
+      "child_impact_he": "הילד מניח עמודים, הכול נראה אותו דבר, מקיש על נושא האבוקה והקורה נסדקת עם 20-. הוא לא יודע שיש חוק מרווח, ולא מבין מה עשה לא נכון. הוא לומד את החוק רק מהעונש.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "קורת רפאים שבאמת נראית שוקעת או סדוקה (צורה, לא רק צבע), הבזק זהב ו-מושלם על מקום טוב כמו באיפיון, ואזהרה (crackWarn) לפני מבחן עם קורה שתיסדק.",
+      "retest_he": "צילום של שלושה מרווחים (10, 13, 16 אמה) ב-800x360: ההבדל נראה בלי צבע; הקשה ראשונה עם מרווח ארוך מציגה אזהרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קהל ההמחשה בנוי מגלילים וכדורים חשופים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:587-596 (CylinderGeometry + SphereGeometry לכל אדם)" },
+        { "type": "still", "ref": "pc/11-play-gal1-crowd.jpg" }
+      ],
+      "child_impact_he": "הילד רואה כלי משחק במקום אנשים. זה נראה כמו אבטיפוס, דווקא ברגע שמסביר את כל הסיבה לגזוזטרא.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:292",
+      "fix_he": "קהל מהדמויות של המשחק (createDmut / ambientDmut) בשני צבעי בגד, או ציור המחשה שטוח שמוצג במפורש ככרטיס. לשים לב: האיפיון ביקש קהל מצויר פשוט, וכלל 8 של בעל המשחק אוסר גלילים: צריך הכרעה.",
+      "retest_he": "צילום רגע הקהל: אין גליל או כדור חשופים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות הוראה ארוכות פי 2-4 מהכלל, ו-ביד שמאל גם במחשב",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:36-48 (draw 14 מילים, puzzle 12, again 19)" },
+        { "type": "still", "ref": "pc/07-play-gal1.jpg (אותה שורה עם יד שמאל במחשב)" }
+      ],
+      "child_impact_he": "בן 9 לא קורא שורה של 14 מילים באמצע משחק. במחשב אין יד שמאל, והמשפט מבלבל.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שורה אחת עד 5 מילים לכל צעד (למשל: ציירו קו על הרצפה; גררו עמוד אל הקו; הקישו על נושא האבוקה), ונוסח עכבר לפי MOUSE.",
+      "retest_he": "ספירת מילים בכל GLINES; צילום PC בלי יד שמאל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הציור בפתיחה לא באמת ציור: כל שרבוט בכל מקום ממלא את הקו",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:172 (A.draw לפי אורך הגרירה בלבד)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:650 (הקו מתגלה בסדר קבוע סביב הטבעת)" }
+      ],
+      "child_impact_he": "הילד מצייר בפינה אחת והקו מופיע במקום אחר. הוא לומד שהמשחק לא מקשיב לאצבע שלו.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "הקו מתגלה מהנקודה הקרובה לאצבע ולאורך המסלול שלה, או שהאצבע עוקבת אחרי הקו המקווקו.",
+      "retest_he": "גרירה לאורך חצי הטבעת: רק החצי הזה מצויר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קשה לזהות את נושא האבוקה; הטבעת הצהובה מסמנת את הכוהן",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-edge-release-mid-drag.jpg (נושא האבוקה כ-30px גובה, האבוקה זוהר קטן)" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg (הטבעת הצהובה סביב הכוהן הירוק)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:106 (נושא האבוקה בבגד בהיר בלי סימון)" }
+      ],
+      "child_impact_he": "השורה אומרת הקישו על נושא האבוקה. הילד מקיש על מי שיש סביבו טבעת, כלומר על הכוהן, ולא קורה כלום.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להבה גדולה וברורה ביד נושא האבוקה, וסימון עבודה (טבעת או יד רמז) עליו אחרי שהונח העמוד הראשון.",
+      "retest_he": "צילום טלפון אחרי הנחת עמוד: נושא האבוקה מסומן והלהבה נראית.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כישלון במבחן מלמעלה סוגר את המשחקון בלי אפשרות לתקן",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:340-343 (cut: שורה ו-finish מיד)" }
+      ],
+      "child_impact_he": "הילד רואה שהמעקה חותך את האבוקה, ולפני שהבין איזו קורה אשמה המשחקון נגמר. אין לו הזדמנות לתקן את מה שראה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לסמן בעולם את הקורה ששקעה, ולהציע תיקון לפני הסיום (גם אם הניקוד יורד), או לפחות להראות לה חץ בסיכום.",
+      "retest_he": "מבחן עם מרווח 13 אמה: הקורה מסומנת ויש ניסיון נוסף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשות מהירות ליד קו העבודה נתנו 40+ ופתחו כרטיס תוכנית",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[0].delta.score=40, hits=1, progress=0 (20 הקשות בנקודת העבודה)" },
+        { "type": "measure", "ref": "edge.cases[1].stuck.state.modal=המידות הן התוכנית" },
+        { "type": "still", "ref": "phone/12-edge-cancel-mid-drag.jpg" },
+        { "type": "measure", "ref": "edge.workPoint.at=[344,101] (3px מתחת לכפתור המטרה [269,58,261,38])" }
+      ],
+      "child_impact_he": "ילד שמקיש מהר מקבל נקודות בלי להניח עמוד, ואז קופץ לו כרטיס טקסט שמסתיר את העבודה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:598",
+      "fix_he": "לבדוק מה נתן את ה-40+ (לא אמור להיות ניקוד בלי הנחה); להרחיק את קו העבודה או את כפתור המטרה זה מזה.",
+      "retest_he": "20 הקשות על הקו: ניקוד 0, בלי כרטיס.",
+      "needs_live": true
+    },
+    {
+      "title_he": "HUD בנייד: תוויות 10-10.5px, שבבים בגובה 34px עם מרווח 2-6px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts: smallTargets=13, tightOrOverlapping=12, smallEssentialText=8" },
+        { "type": "measure", "ref": "profiles.phone640.hud.tightGaps gap=2" }
+      ],
+      "child_impact_he": "הילד לא קורא את שמות הכפתורים ונוגע בטעות בשבב הסמוך.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px לפחות, יעדים 48px, מרווח 8px; לקבץ שבבים או לקפל לתפריט בנייד.",
+      "retest_he": "meta.hud ב-800x360 וב-640x360: אפס smallTargets ו-smallFont.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תג (המחשה) יושב על קפסולת הניקוד",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts h130-ill box [12,64,77,26] בתוך gm-sc [10,58,117,40]" },
+        { "type": "still", "ref": "phone/05-play-gal1.jpg" }
+      ],
+      "child_impact_he": "הניקוד מוסתר בכל הפתיחה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להעביר את התג מתחת לשורת ההוראה או ליד כפתור המטרה.",
+      "retest_he": "אין חפיפה בין h130-ill ל-gm-sc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עמוד מסתיר מהבהב באדום בקצב של כ-3.3 בשנייה",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:236 (החלפה כל 0.15 שנ׳ במשך 1.8 שנ׳)" }
+      ],
+      "child_impact_he": "הבהוב מהיר באדום רווי מעל הסף המקובל (3 בשנייה). לא נעים ועלול להפריע לילדים רגישים.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "פעימה רכה (2 בשנייה לכל היותר) או קו מתאר קבוע.",
+      "retest_he": "קריאת הקוד: מחזור 0.5 שנ׳ ומעלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ציטוטי מקור ארוכים בלשון חז״ל על המסך באמצע החידה",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-play-gal1-puzzle0.jpg" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:675 (middot25, 7 שנ׳)" }
+      ],
+      "child_impact_he": "בן 9 לא מבין את המשפט ולא מספיק לקרוא אותו. הוא מתחרה בשורת ההוראה על תשומת הלב.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להציג את המקור בכרטיס קצר בסוף או בהקשה, ובזמן החידה רק מראה מקום (מידות ב, ה).",
+      "retest_he": "צילום החידה: רק שורת הוראה אחת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון הפתיחה טוב: הקהל נכנס, מתערבב בשער, מתהפך, ואז הכוהן מסתכל למעלה. זו הדגמה אמיתית של הבעיה לפני החידה (pc/11-play-gal1-crowd.jpg). בדיקת המבחן מלמטה מראה את הטעות בעולם: העמוד המסתיר מהבהב וחוזרים לתקן בלי עונש.",
+    "worst": "עשר השניות הראשונות בטלפון: יד הרמז מתחילה על ה-HUD ובחצי הימני, ושם גרירה מסובבת את המצלמה. אחר כך חוק המרווח לא נראה, והילד לומד אותו רק מ-20-.",
+    "prototype": "קהל של גלילים וכדורים; קורות רפאים שנבדלות רק בגוון בז׳; שורות הוראה ארוכות; אותו צליל לכל הנחה.",
+    "needs_live": [
+      "האם ילד בן 9 מצליח לצייר את הקו בטלפון בלי עזרה",
+      "תחושת הגרירה עם השיהוי (LAG 0.35)",
+      "האם ילד מזהה את נושא האבוקה ומקיש עליו",
+      "מה נתן 40+ בהקשות המהירות",
+      "נוחות האגודל לגרירה אל קו בחלק העליון של המסך",
+      "רגישות להבהוב האדום",
+      "הטלפון לא עבר את שלב הציור בהרצה: החידה והמבחן בנייד לא צולמו בכלל"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הציטוט ממשנה מידות ב, ה כתוב והקיפוה כצוצרה; בנוסח הנדפס: והקיפוה גזוזטרא, שיהו הנשים רואות מלמעלן",
+      "rule_or_source": "כלל 37: כל טענה עם מקור ובדיקת הלשון במקור עצמו; src/game/h130/model.js:33",
+      "verified": false
+    },
+    {
+      "claim_he": "הטקסטים במרכאות מסוכה נא ע״ב (נשים מבפנים ואנשים מבחוץ; נשים יושבות מלמעלה ואנשים מלמטה) מוצגים כציטוט; בגמרא הנוסח בארמית (מעיקרא הוו נשי מגואי וגברי מאבראי), ורק השני הוא לשון הגמרא",
+      "rule_or_source": "כלל 37; src/game/h130/model.js:34-35",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידה עם רעיון טוב ומבחן מלמטה שמראה את הטעות בעולם, אבל בטלפון הפתיחה נשברת: יד הרמז על ה-HUD ובחצי הימני, וגרירה שם מזיזה מצלמה. חוק המרווח לא נראה לפני המבחן, השורות ארוכות פי 3, והמונחים (מזחלת, נושא האבוקה) לא מומחשים. לא מאושר."
+}

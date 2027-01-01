@@ -1,0 +1,226 @@
+{
+  "row": "b161:b164=drachim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:92-99 — ההקשה הראשונה חושפת חינם אם זה קבר (⚱) או אבנים (🪨); אין החלטה אמיתית. בבור: כמות הקשות בלבד, m-lishkot5.js:103-106"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/08-play-mid.jpg — שורת רמז אחת, אבל מלבן ירוק עם עלה אחד בלי הקשר של דרך או שדה; דורש בדיקה חיה"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:86-88 — ברמה 1 נקודה אחת, סיד רזרבי: אי אפשר לטעות. בבור 8 הקשות 'חצץ' נותנות -0.04 = 40 נקודות בלי הידוק (m-lishkot5.js:103,106)"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false — הרובוט לא שיחק עד הסוף; לא נראה מסך סיום"},
+        {"test_he": "אין חזרות מיותרות / אין זמן מת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 — סיום אחרי 1.8 שניות; המשחקון קצר מאוד"}
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא הקיש; אין מדידה"},
+        {"test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:95-99 — כל הקשה מטופלת מיד, אין נעילה"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:110 + m-lishkot5.js:103 — שפיכת חצץ בלי צליל ובלי אירוע (רק מלבן גדל); הידוק = רטט בלבד (act-lishkot5.js:101 thump), במחשב אין רטט = שקט. סימון סיד: chime + עיגול לבן + רטט (עובר)"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — gold מוסיף 'מדויק!'; מסך מושלם רק בסוף מושלם (h157/kit157.js:79)"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים. נקודת הפגיעה (X.hit) היא מרכז הר הבית (place=0,FL,0, act-lishkot5.js:93) כשהמצלמה במרחק 1215 (measure:profiles.pc.stills[6].cam.dist=1215.07): האבק כנראה זעיר ולא ליד העלה שהוקש (guess)"}
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:89-112 — אין build בכלל; הכול אימוג'י (🌿 ⚱ 🪨 🚶 🛒) ומלבנים מעוגלים על קנבס דו־ממדי; still:pc/08-play-mid.jpg"},
+        {"test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:108-109 — הבור, החצץ והכביש הם מלבנים בצבעי חום (rgba) בלי חומר"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-play-mid.jpg, still:phone/06-play-mid.jpg — מלבן ירוק שקוף על כל המקדש + אימוג'י אחד"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — העלה 🌿 בגודל 34px על פס ירוק בגובה 60px (A.H-300, act-lishkot5.js:106); לא ברור שזה שדה או דרך"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:89-94 — אין kohenMesh ואין דמויות במשחקון (שלא כמו הפרוכות, act-lishkot5.js:27); still:pc/08-play-mid.jpg — אין אף דמות עובדת בפריים"}
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:86 — רמה 2 מוסיפה ערימת אבנים מטעה, רמה 3 בחירת דרך; אבל ההטעיה נחשפת בהקשה הראשונה, ובחירת הדרך קבועה: loads=[3,9,5] תמיד האמצעית (m-lishkot5.js:88,91). הבור זהה בכל הרמות. measure:levels[0..1].skipped='row time budget' — אין צילומי רמה 2-3"},
+        {"test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:102,106 — אותו רמז ואותה חשיפה (שם הסימן מתחת לנקודה) בכל הרמות"},
+        {"test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:86-106 — אין שום שלב קשה; הבעיה הפוכה"}
+      ]
+    },
+    "11": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:101 — עשב: 'ui' כללי; חצץ: אין צליל (act-lishkot5.js:110); הידוק: אין צליל, רטט בלבד"},
+        {"test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30,80 — אין VOICE ל-drachim, ולכן 'good' כללי; סיד: 'chime' כללי"},
+        {"test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:101 — 'fanfare' לעגלה חלקה; X.perfect בסוף (h157/kit157.js:79)"},
+        {"test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:98,101 — 'thud' לסיד על אבנים; עגלה קופצת (bump) ונגמר הסיד: טקסט בלבד, בלי צליל"},
+        {"test_he": "צליל לסיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false; סיום דרך finishAct המשותף"},
+        {"test_he": "אין הצטברות / יש השתקה", "result": "unknown", "evidence": "guess — השתקה בשכבה המשותפת, לא נבדקה כאן"}
+      ]
+    },
+    "14": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h161/plan161.js:211 — st.graves נשמר אבל אף קוד לא מציג אותו (world161.js מציג רק טלאים, שורה 22); בעולם לא נשאר עיגול סיד ולא דרך מתוקנת"},
+        {"test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:87 — ביקור חוזר (n) מחליף רק את שם הסימן; אין שיא אישי"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין שום חפץ תלת־ממדי: המשחקון כולו אימוג'י ומלבנים על קנבס שטוח",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:103-111"},
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:89-94 (אין build, אין דמות)"},
+        {"type": "still", "ref": "pc/08-play-mid.jpg"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg"}
+      ],
+      "child_impact_he": "הילד רואה מלבן ירוק שקוף מעל המקדש ועלה של אימוג'י. אין דרך, אין קבר, אין בור, אין עגלה ואין כהן. זה נראה כמו שרטוט ולא כמו משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס act3d; אותה תבנית בפרוכות, בכרוז ובצאן: act-lishkot5.js:126-135)",
+      "fix_he": "לבנות את המשחקון בעולם: קטע דרך תלת־ממדי מחוץ לחומה, עשב שזז באמת, גולל שקוע, דלי סיד ומברשת, בור עם חצץ, עגלה עם שור, ודמות כהן/פועל בתנוחת עבודה.",
+      "retest_he": "צילום 800×360 של שלב הקברות ושל הבור: כל חפץ שנוגעים בו הוא מודל עם חומר, ויש דמות עובדת ליד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חיפוש הקבר אינו חיפוש: ההקשה הראשונה מגלה בחינם מה יש, וברמה 1 אי אפשר לטעות",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/m-lishkot5.js:86-99"},
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:106 (⚱ מול 🪨 ושם הסימן נכתבים אחרי הקשה)"},
+        {"type": "still", "ref": "pc/08-play-mid.jpg (עלה אחד במרכז, בלי שום דבר להסתיר)"}
+      ],
+      "child_impact_he": "הילד מקיש על העלה היחיד, רואה כד, מקיש שוב וזהו. אין מה לחפש ואין מה להחליט. גם ברמה 2 האבנים מסומנות באייקון אחר, אז ההטעיה לא מטעה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את הקבר לחיפוש אמיתי: הרבה צמחייה בעולם, הסימנים (גולל שקוע, עשב אחר, סיד ישן) עדינים ונראים רק במבט קרוב, וההקשה לבדיקה עולה משהו (זמן הליכה או סיד). אבנים וקבר נראים דומים, וההבחנה לפי הסימן עצמו.",
+      "retest_he": "בודק תמים ברמה 2 טועה לפחות פעם אחת בניסיון הראשון ומצליח בשלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבור נפתר בספירת הקשות על כפתור צד; 'הידוק בשני האגודלים' מיותר",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/m-lishkot5.js:103-106 (מ-‎-1, שמונה הקשות של 0.12 = ‎-0.04 ≤ 0.06 = 40 נקודות בלי הידוק)"},
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:110 (כפתורי 🪨 ו-👊 בפינות המסך)"}
+      ],
+      "child_impact_he": "הילד לוחץ שמונה פעמים על כפתור ומקבל ציון מלא. אין תנועה של שפיכה או הידוק, ואין משקל. זו לא מיומנות אלא מונה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:22 bigBtn + src/game/h139/act3d.js:70-71 פינות שמאל/ימין (כפתורי צד במקום מגע בעולם, נגד כלל 20)",
+      "fix_he": "שפיכה בגרירה מהעגלה אל הבור (כמות לפי משך), הידוק בהקשות קצובות של שני אגודלים על החצץ עצמו, והחצץ שוקע לפי הקצב; הציון לפי פני השטח בכמה נקודות ולא מספר אחד.",
+      "retest_he": "רצף 8 הקשות על אותו מקום לא נותן ציון מלא; צריך גם הידוק בקצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שינויי מצב בשקט: חצץ בלי צליל, הידוק רק ברטט, נקודת הפגיעה רחוקה מהיד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/m-lishkot5.js:103 (pour בלי emit)"},
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:101 (thump → buzz בלבד; bump/noLime טקסט בלבד)"},
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:93 (place = מרכז הר הבית)"},
+        {"type": "measure", "ref": "profiles.pc.stills[6].cam.dist=1215.07"}
+      ],
+      "child_impact_he": "במחשב, הקשה על 'הדקו' לא עושה כלום שאפשר לשמוע או להרגיש, רק מלבן משתנה בכמה פיקסלים. האבק של הניקוד נופל באמצע המקדש, רחוק מהמקום שהקיש.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:76-80 (X.hit בנקודת A.at ולא בנקודת המגע)",
+      "fix_he": "לכל פעולה צליל ותנועה משלה (רשרוש חצץ, חבטה, ענן אבק קטן בנקודה); אפקט הניקוד בנקודה שהוקשה.",
+      "retest_he": "יומן אירועים: כל קלט בשלב הבור מוציא צליל ואפקט חזותי בנקודת המגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות שונות רק בכמות; בחירת הדרך תמיד אותה תשובה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/m-lishkot5.js:86,88,91 (loads=[3,9,5] קבוע; הבור זהה)"},
+        {"type": "measure", "ref": "levels[0].skipped='row time budget', levels[1].skipped='row time budget'"}
+      ],
+      "child_impact_he": "ברמה 3 הדרך העמוסה היא תמיד האמצעית. מי ששיחק פעם אחת יודע. הבור לא נעשה קשה יותר והעזרה לא יורדת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "עומס משתנה בכל ביקור ושיקול נוסף (מרחק, מקוואות); בור עמוק יותר עם שכבות ברמות 2-3; להסיר את שם הסימן ואת האייקון החושף ברמה 3.",
+      "retest_he": "צילומי רמה 2 ו-3: כלל חדש נראה בפריים, ושני ביקורים ברמה 3 נותנים תשובה נכונה שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין קול משלו: צלילים כלליים, ופעולות מרכזיות בלי צליל",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:30 (VOICE בלי drachim)"},
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:98,101,110"}
+      ],
+      "child_impact_he": "אותו 'ui' ואותו 'good' כמו בכל מקום; חצץ והידוק בלי צליל, עגלה קופצת בלי צליל.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "צלילים ייחודיים: רשרוש עשב, משיכת מברשת סיד, שפיכת חצץ, חבטת הידוק, גלגלי עגלה (חלק/קופץ).",
+      "retest_he": "יומן הצלילים בהפעלה מלאה: לכל רגע (מגע, הצלחה, טעות, מושלם, סיום) שם צליל שונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם: הקברות המצוינים והדרך המתוקנת נשמרים ולא מוצגים",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/plan161.js:211 (st.graves נשמר)"},
+        {"type": "code", "ref": "src/game/h161/world161.js:22 (העולם מציג רק טלאים; אין שימוש ב-graves)"}
+      ],
+      "child_impact_he": "אחרי שסיים, הילד לא רואה בעולם קבר מסויד או דרך חלקה. אין סיבה לחזור חוץ מהמשימה.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h161/world161.js",
+      "fix_he": "להציג בעולם את עיגולי הסיד ואת הטלאי בדרך, ועולי רגל שהולכים בדרך המתוקנת; שיא אישי לבור (הכי ישר).",
+      "retest_he": "זום החוצה אחרי סיום ואחרי טעינה: הסימנים בעולם נראים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המקום שגוי: 'הדרכים סביב ירושלים' מוצגות כמלבן ירוק שמכסה את העזרה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/08-play-mid.jpg"},
+        {"type": "code", "ref": "src/game/world/grid.js:2395 (map.cam aim [0,0,0] = מרכז הר הבית)"}
+      ],
+      "child_impact_he": "הילד מסמן קבר בדיוק מעל המקדש. אין דרך, אין עולי רגל, ואין שדה מחוץ לעיר.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעביר את המשחקון לדרך עולי הרגל מחוץ לחומות (למשל ליד שער בעולם), עם מצלמת עבודה קרובה.",
+      "retest_he": "צילום הפתיחה מראה דרך מחוץ לחומה, ולא את העזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון שדה הקברות הוא פס בגובה 60 פיקסלים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h161/act-lishkot5.js:106 (rr(60,150,W-120,H-300) → 60px ב-360)"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg"}
+      ],
+      "child_impact_he": "בטלפון ה'תמונה החיה' היא פס דק, והנקודות ברמה 2-3 (y=H/2+30) יוצאות מהפס.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לבטל את הפריסה במסך ולהציב את הנקודות בעולם; עד אז לחשב את השדה מגובה המסך.",
+      "retest_he": "צילום 800×360 ו-640×360 ברמה 3: כל הנקודות בתוך השדה וגדולות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אייקון הקבר הוא כד אפר (⚱)",
+      "dim": 3, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h161/act-lishkot5.js:106"}],
+      "child_impact_he": "כד אפר הוא סמל של שריפת מתים, לא של קבר יהודי עם גולל.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "גולל או אבן קבר שקועה, במודל.",
+      "retest_he": "מבט על הצילום של קבר שנחשף.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: שני חלקים במשימה אחת (סימון קברות ותיקון בור) עם ניקוד לפי ישרות פני הדרך ועגלה שעוברת חלק או קופצת (m-lishkot5.js:106).",
+    "worst": "אין מה לעשות: הקשה חושפת את התשובה, והבור נפתר בשמונה לחיצות על כפתור צד. ואין שום חפץ תלת־ממדי.",
+    "prototype": "כל המשחקון: אימוג'י, מלבנים מעוגלים ופס ירוק שקוף מעל המקדש, בלי דמויות ובלי מקום אמיתי.",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "תחושת השפיכה וההידוק בטלפון אמיתי", "עוצמת הצלילים והרטט", "תגובה ראשונית ל-100ms (הרובוט לא הקיש)", "מסך הסיום והמושלם (הרובוט לא סיים)", "רמות 2 ו-3 (לא צולמו)"]
+  },
+  "sources_flags": [
+    {"claim_he": "ציון הקברות מוצג מעל העזרה; לפי המשנה מציינים קברות בדרכים ובשדות כדי שעולי הרגל לא ייטמאו, לא בתוך המקדש", "rule_or_source": "מעשר שני ה, א: \"ומציינין את הקברות\"; שקלים א, א: \"מתקנין את הדרכים ואת הרחובות... ומציינין את הקברות\"", "verified": false},
+    {"claim_he": "כד אפר (⚱) מייצג קבר; קבורה יהודית היא בקרקע עם גולל ודופק", "rule_or_source": "כלל 37 (כל טענה עם מקור); אהלות ב, ד (גולל ודופק)", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "המשחקון כולו אימוג'י ומלבנים על קנבס שטוח, מעל העזרה, בלי דמויות ובלי חפץ תלת־ממדי. המכניקה ריקה: הקשה חושפת את התשובה, והבור נפתר בספירת לחיצות על כפתור צד. הרמות שונות רק בכמות, ושום דבר לא נשאר בעולם."
+}

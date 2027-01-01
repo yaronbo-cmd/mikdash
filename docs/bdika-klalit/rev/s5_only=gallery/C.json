@@ -1,0 +1,269 @@
+{
+  "row": "s5:only=gallery",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום העמוד על הקו) והתוצאה משתנה (קורה ישרה/שוקעת/נסדקת, אבוקה נראית או נעלמת)", "result": "pass", "evidence": "code:src/game/h130/model.js:99-161" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h130/gallery.js:31 (פתיחה של כ-12 שניות לפני החידה) + still:pc/12-play-gal1-puzzle0.jpg (שורת הוראה של 12 מילים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h130/model.js:68,164 (רק 40/20/10) + measure:edge.cases[rapid-taps].delta.score=40 (ניקוד בלי לגעת בעמוד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h130/gallery.js:319-323 (חוזרים לחידה עם העמודים במקומם)" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:src/game/h130/gallery.js:293-317 (המבחן החי כולו חוזר בכל ניסיון)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dGameMs=424 (שלב הציור; מדידת רובוט בלי GPU) ; code:src/game/h130/gallery.js:165 (צליל גרירה מיידי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h130/gallery.js:268 (A.busy לכל המבחן, עשרות שניות ברמה 2, בלי דילוג)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h130/gallery.js:210-217 (הנחת עמוד: רק צליל stamp, בלי הבזק ובלי מילה)" },
+        { "test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "fail", "evidence": "code:src/game/h130/gallery.js:215 (אותו stamp לכל מקום, טוב או רע) ; QUICK.place 'במקום!' מוגדר ולא בשימוש: code:src/game/h130/model.js:49" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h130/gallery.js:572,579 ; code:src/game/h109/director.js:614" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h130/gallery.js:90-94 + code:src/game/h130/world.js:31,80-82 (גליל חלק בצבע אחד, כותרת קופסה, מזחלת קופסה) ; still:pc/13-end-budget.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:pc/13-end-budget.jpg (שיש לבן מול מזחלת ארז חומה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h130/gallery.js:587-594 (48 דמויות גליל+כדור) ; still:pc/11-play-gal1-crowd.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/10-edge-rapid-taps.jpg (העמודים נקראים כצינורות לבנים על קרשים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h130/gallery.js:106,225,240 (נושא אבוקה, צופים וצוות מהסט) אבל code:src/game/h130/gallery.js:587-594 (קהל הפתיחה גלילים) ; still:pc/13-end-budget.jpg (הכוהן עומד בלי עבודה ליד המזחלות)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/world/grid.js:614-616 (רמה 2: 3 צופים × 3 עצירות; רמה 3: הרמה בחבלים) ; code:src/game/h130/gallery.js:272-274" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true (הרובוט לא הגיע לרמה 2 או 3)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h130/gallery.js:671-680 (אותה יד-רמז, אותה טבעת ירוקה ואותן קורות רפאים בכל רמה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (רמה 3 בחידה עצמה כמעט טריוויאלית: 2 עמודים בקטעים של 14.5 אמה; grid.js:593,616)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h130/gallery.js:165 (scrape)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h130/gallery.js:215 (stamp זהה למקום טוב ולמקום שייסדק)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:src/game/h130/gallery.js:325,341 → code:src/game/h109/director.js:893 (perfect ting עולה)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/h130/gallery.js:255 (crack), :314,:340 (creak, צליל חבל מושאל)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:614 (מסך הסיום של הבמאי, שכבה משותפת)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h109/director.js:895 (quick מוגבל לרבע שנייה); עוצמה דורשת בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h109/director.js:646-699 (ביקורים חוזרים, 3 מתוך 4 ביקורי ★★★ מעלים רמה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h130/gallery.js:566 (st.gal[side] נשמר ומצויר ע\"י world.js)" },
+        { "test_he": "שיא אישי או שיפור נראה", "result": "fail", "evidence": "code:src/game/h130/model.js:68,164 (רק שלוש דרגות; אין שיא, אין מספר עמודים/ניסיונות מוצג)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/world/grid.js:614-616 (אותם צופים, אותן עצירות ואותו פתרון בכל ביקור באותה רמה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנחת עמוד לא מספרת כלום: אותו צליל לכל מקום, בלי הבזק זהב ובלי 'במקום!', וקורות הרפאים כמעט באותו צבע",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:210-217 (feel: X.play('stamp') לכל הנחה; ההערה מודה שזה 'אותו חותם לכל מקום')" },
+        { "type": "code", "ref": "src/game/h130/world.js:43,46,47 (רפאים: #E8C890 / #EABB7E / #E6A47A בשקיפות 0.38-0.46: ישרה, שוקעת ונסדקת כמעט זהות)" },
+        { "type": "code", "ref": "src/game/h130/model.js:49 (QUICK.place 'במקום!' ו-straight 'קורה ישרה!' לא נקראים בשום מקום)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:43 (GLINES.crackWarn מוגדר ולא בשימוש: אין אזהרה לפני 20-)" },
+        { "type": "still", "ref": "pc/12-play-gal1-puzzle0.jpg (קורת הרפאים היחידה: פס ורדרד דהוי על הקיר)" }
+      ],
+      "child_impact_he": "הילד מניח ארבעה עמודים ושומע ארבע פעמים אותו 'טוק'. הוא לא יודע אם המרווח טוב. רק אחרי מבחן ארוך הקורה נסדקת ויורדות 20 נקודות, בלי שהזהירו אותו. זה מרגיש כמו עונש מהפתעה ולא כמו חידה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:890 (quick קיים ומוכן לשימוש)",
+      "fix_he": "לפי האיפיון וכלל 64: בכל הנחה, X.quick על העמוד עם 'במקום!' כשכל הקורות שלידו ישרות; קורת רפאים בצבע ברור לכל סוג (ישרה בהירה, שוקעת עם שקיעה נראית, נסדקת עם סדק וצליל חריקה); להפעיל את crackWarn לפני מבחן עם קורה נסדקת.",
+      "retest_he": "רצף פריימים סביב הנחת עמוד במרווח 10, 13 ו-15 אמה: שלוש תגובות שונות תוך 100ms, ו'במקום!' רק בראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העמודים, המזחלות והקורות הם גליל וקופסאות בצבע אחד: נראים כמו צינורות לבנים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:90-94 (מזחלת = box אחד, פיר = CylinderGeometry 18 צלעות, כותרת = box)" },
+        { "type": "code", "ref": "src/game/h130/world.js:31,80-82 (n5marble = צבע אחיד #EDE6D6 בלי טקסטורה; אותה בנייה לעמוד העומד)" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "החפץ המרכזי של המשחקון, העמוד שגוררים, נראה כמו צינור פלסטיק. אין בסיס, אין כותרת, אין גידים של אבן. ילד בן 12 יראה 'משחק בבנייה'.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "docs/bdika-klalit/shared.md §8 (כל החפצים במשחקונים פרוצדורליים: Box/Cylinder)",
+      "fix_he": "דגם עמוד אמיתי (בסיס, פיר עם טקסטורת שיש/גיר וקצת אי-סדירות, כותרת מעוצבת), מזחלת עם קורות וחבלים, קורות ארז עם טקסטורת עץ. דגם אחד משותף לכל שלבי העמודים.",
+      "retest_he": "צילום 800×360 של המזחלות ושל הגזוזטרא העומדת: עמוד מזוהה כעמוד אבן גם בגודל קטן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קהל הפתיחה: 48 'בובות' של גליל וכדור",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:587-594 (CylinderGeometry + SphereGeometry, שני צבעים)" },
+        { "type": "still", "ref": "pc/11-play-gal1-crowd.jpg" }
+      ],
+      "child_impact_he": "הרגע שמסביר למה בונים את הגזוזטרא נראה כמו כלי לוח. זה סותר את כלל 8 של בעל המשחק ('אין גלילים'), גם אם האיפיון אומר 'קהל מצויר'.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:409 (ambientDmut: דמויות הסט)",
+      "fix_he": "להחליט עם בעל המשחק: או דמויות הסט בתנועה פשוטה, או המחשה מצוירת באמת (צלליות שטוחות על הרצפה בסגנון ציור) שמסומנת 'המחשה'. לא גלילים.",
+      "retest_he": "צילום רגע ההיפוך בפתיחה: אין גליל או כדור חשוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המבחן החי חוזר כולו בכל ניסיון: עשרות שניות של צפייה בלי שליטה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:293-317 (לכל צופה ולכל עצירה: הליכה d/14+1 שנ', בדיקת פריים 0.6+ שנ', המתנה 0.9-1.8 שנ')" },
+        { "type": "code", "ref": "src/game/world/grid.js:615 (רמה 2: 3 צופים × 3 עצירות = 9 מבטים)" },
+        { "type": "guess", "ref": "הערכה מהקוד: רמה 2 כ-25 עד 40 שניות לכל מבחן, כולל אחרי תיקון של עמוד אחד" }
+      ],
+      "child_impact_he": "הילד מזיז עמוד אחד ושוב רואה את כל הסרט מההתחלה. אחרי פעמיים הוא מפסיק להסתכל ומתחיל ללחוץ.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בניסיון חוזר להראות רק את המבטים שנכשלו ואת אלה שהעמוד שהוזז משפיע עליהם; הקשה מאיצה את המבט הנוכחי; הליכת נושא האבוקה מהירה יותר.",
+      "retest_he": "רמה 2: כישלון, הזזת עמוד אחד, מבחן שני: משך המבחן השני קצר בחצי לפחות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שניים משלושת הכללים המתנגשים נפתרים לבד: העמוד מחליק מעצמו מרגל הסולם וממעבר השער",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:176-179 (placeOk מזיז את העמוד למקום החוקי הקרוב)" },
+        { "type": "code", "ref": "src/game/h130/model.js:120-129 (blockedAt/placeOk: end, gate, ladder, near)" }
+      ],
+      "child_impact_he": "האיפיון מבטיח 'שלושה דברים מתנגשים', אבל מעבר וסולם אי אפשר לטעות בהם: העמוד קופץ הצידה עם שורה קצרה. ברמה 3 הכלל החדש 'מעבר השער נשאר פנוי' לא דורש שום החלטה. נשארים רק מרווח וקו ראייה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת להניח עמוד גם במקום חסום ולהראות את ההתנגשות במבחן (הצופים נתקעים בעמוד שבמעבר, הסולם לא נכנס), או לפחות להראות לפני ההנחה את האזורים החסומים כסימוני אתר בעולם, כדי שההחלטה תהיה של הילד.",
+      "retest_he": "רמה 3: גרירת עמוד אל תוך מעבר השער: יש תוצאה שהילד רואה ומתקן, ולא קפיצה אוטומטית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 קלה יותר מרמה 1 בחידה עצמה, והעזרה לא יורדת",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:593,616 (שני קטעים של 14.5 אמה, עמוד אחד לכל קטע, 2 צופים)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:102,135,680 (אותה טבעת ירוקה, רפאים ויד-רמז בכל הרמות)" }
+      ],
+      "child_impact_he": "ברמה 3 כמעט כל מקום באמצע הקטע עובד. כל הקושי עובר להרמה בחבלים. החידה לא נעשית קשה יותר מרמה 2 לרמה 3.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 3 להוסיף אילוץ אמיתי לחידה (צופה שלישי מול השער, עצירה נוספת של האבוקה, מלאי צמוד), ולהוריד עזרה: בלי קורות רפאים ברמה 3, רק טבעת.",
+      "retest_he": "פותר הרמות (model.js solve) מראה פחות פתרונות חוקיים ברמה 3 מאשר ברמה 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד בלי מיומנות: 20 הקשות אקראיות בזמן החידה נתנו 40+",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[rapid-taps].delta.score=40, hits=1 (בלי שהונח עמוד)" },
+        { "type": "measure", "ref": "edge.cases[release-mid-drag].delta.score=10" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg (שבב 'הסתת רמה 1 1/10' ו-40 בקופסת הניקוד)" },
+        { "type": "guess", "ref": "המקור כנראה עבודה חופשית של העולם (הסתת) שלוקחת הקשות בזמן משחקון" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי לחשוב מקבל אותו ניקוד כמו גזוזטרא מהודרת. הניקוד מפסיק לספר לו אם הוא טוב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בזמן משחקון פעיל, עבודה חופשית של העולם לא לוקחת הקשות ולא נותנת ניקוד; לבדוק מאיפה בא ה-hit.",
+      "retest_he": "20 הקשות מהירות בזמן החידה: הניקוד לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביקור חוזר הוא אותה חידה עם אותו פתרון",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:614-616 (צופים ועצירות קבועים לכל רמה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:646-699 (ביקור חוזר משחק את אותה רמה שוב)" }
+      ],
+      "child_impact_he": "מי שפתר פעם אחת זוכר את התשובה. בביקור החוזר הוא רק חוזר על אותן גרירות כדי לאסוף כוכבים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": "src/game/h109/director.js:646",
+      "fix_he": "לרשום בספר הכתובות כמה מערכים קבועים לכל רמה (צופים ועצירות שונים, עדיין כתובות קבועות לפי כלל 56) ולהחליף ביניהם בכל ביקור; להציג שיא: הכי מעט עמודים והכי מעט ניסיונות.",
+      "retest_he": "שני ביקורים חוזרים באותה רמה: הפתרון של הראשון נכשל בשני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת הצליל חלשה: טעות של אבוקה שנעלמה משתמשת בחריקת חבל",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:314,340 (creak לאבוקה שנעלמה ולמעקה שחותך)" },
+        { "type": "code", "ref": "src/game/audio.js:204 (creak = 'rope over the treadwheel pulley')" }
+      ],
+      "child_impact_he": "שתי הטעויות החשובות של החידה נשמעות כמו גלגלת, לא כמו 'לא רואים'. קשה לקשר בין הצליל לטעות.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:66",
+      "fix_he": "צליל משלו ל'האבוקה נעלמה' (המהום קהל מאוכזב קצר או צליל יורד רך), ונפרד ממנו צליל לקורה ששקעה.",
+      "retest_he": "יומן הצלילים במבחן שנכשל: שם צליל ייחודי לכל סוג טעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקו המסומן כמעט לא נראה, ומעל נושא האבוקה ריבוע כהה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-play-gal1-puzzle0.jpg (קו הגיר נבלע ליד חבלי הגדר והפס הכהה שליד הקיר)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:80-83 (קו ברוחב 0.09 אמה)" },
+        { "type": "still", "ref": "pc/13-end-budget.jpg (ריבוע כהה מאחורי ראש הדמות עם האבוקה)" },
+        { "type": "guess", "ref": "הריבוע הוא כנראה ספרייט הלהבה (gallery.js:107-111) שמצויר בלי GPU; דורש בדיקה חיה" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'אל הקו המסומן' אבל הילד לא רואה קו. האבוקה, שהיא בכל החידה, לא נראית כמו אש.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "קו סיד עבה עם יתדות בקצוות (סימון אתר אמיתי), ולהבה אמיתית (מקור אור קטן וחלקיקים) שבודקים במכשיר.",
+      "retest_he": "צילום 800×360 בתחילת החידה: הקו והאבוקה מזוהים בלי הסבר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: חידת אילוצים אמיתית (מרווח מול קו ראייה), שבודקים 'בעיני הצופה' ובסופה הגזוזטרא נשארת בעולם כפי שבנית (gallery.js:566).",
+    "worst": "בזמן ההנחה אין שום משוב, ואז מבחן ארוך שחוזר כולו בכל ניסיון. הילד לומד מהפתעות ולא מהידיים שלו.",
+    "prototype": "העמודים, המזחלות והקורות (גליל וקופסאות בצבע אחד), קהל הפתיחה מגלילים וכדורים, קורות רפאים כמעט שקופות.",
+    "needs_live": [
+      "האם החידה ברמה 1 ו-2 מעניינת ילד, או שהוא מנחש ומחכה למבחן",
+      "משך המבחן החי בפועל בכל רמה והאם ילד צופה בו עד הסוף",
+      "האם הלהבה והקו המסומן נראים במכשיר עם GPU",
+      "תחושת הגרירה (LAG 0.35) של עמוד כבד",
+      "עוצמת הצלילים ואיזון stamp/crack/creak",
+      "רמה 3 והרמת העמוד בחבלים: לא צולמו כלל (הרובוט לא הגיע)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "חוקי הקורה (עד 12 אמה ישרה, 12-14 שוקעת, מעל 14 נסדקת) וחוק 'עמוד על קו הראייה מסתיר' מוצגים בחידה בלי סימון 'המחשה'; התגית '(המחשה)' מוצגת רק בפתיחה ונמחקת בסופה.",
+      "rule_or_source": "כלל 37: \"כל טענה עם מקור... מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\" ; code:src/game/h130/gallery.js:639 (illTag.set(''))",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "החידה עצמה טובה בבסיס: מרווח מול קו ראייה, ובדיקה בעיני הצופה. אבל בזמן ההנחה אין משוב (אותו צליל לכל מקום, בלי הבזק זהב, קורות רפאים כמעט זהות), שניים משלושת הכללים נפתרים לבד, והמבחן הארוך חוזר כולו בכל ניסיון. העמודים והקהל נראים כמו פרימיטיבים, ולא ראינו בצילומים את ההנחה, המבחן או רמות 2-3."
+}

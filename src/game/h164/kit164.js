@@ -5,7 +5,7 @@
 import { BOOK } from '../world/grid.js';
 import { stationAct as act160 } from '../h160/kit160.js';
 import { TITLES, ICONS } from './plan164.js';
-export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, visitOf, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
+export { SB, FL, TOP, kohenMesh, lambMesh, midSave, midGet, finishAct, LIFT, lift, visitOf, either, guide, lost, quiet, panel, inRect, law, bigBtn, hitBtn, S4, S3, S2 } from '../h160/kit160.js';
 export { loaf, bazich, flame, purse, dirOf, clamp, S6, S5 } from '../h162/kit162.js';
 export const S8 = BOOK.sB8;
 export function stationAct(spec) { const a = act160(spec); a.icon = ICONS[spec.k]; a.title = TITLES[spec.k]; a.walkLine = () => spec.walk || TITLES[spec.k]; return a; }

@@ -195,7 +195,8 @@ export const HOVALA_ACT = {
       // lies off the road a moment and is hauled back on (the play goes on from there)
       if (S.fall) { const k = Math.min(1, S.fall.t / 1.4); off = S.fall.sign * (HOV.drift.edge + k * (S.fall.east ? 7 : 2.4)); drop = S.fall.east ? k * k * 14 : Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 0.6; if (!S.fall.east && S.fall.t > 2.2) { const kb = Math.min(1, (S.fall.t - 2.2) / 1.8), back = 1 - kb * kb * (3 - 2 * kb); off *= back; drop *= back; if (kb >= 1) { S.fall = null; A.hint = 'האבן חזרה לדרך. נגיעה בבלם משחררת: לאט בעיקול'; } } }
       A.stone.visible = !(S.fall && S.fall.east && S.fall.t > 1.6);
-      { const sx = p.x + nX * off, sz = p.z + nZ * off, yo = S.fall && S.fall.east ? y : Math.max(y, A.ground(sx, sz)); A.stone.position.set(sx, yo + 0.35 - drop, sz); }   // (off the road: on the ground that is there — the hill beside it rose over the road's level) A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
+      { const sx = p.x + nX * off, sz = p.z + nZ * off, yo = S.fall && S.fall.east ? y : Math.max(y, A.ground(sx, sz)); A.stone.position.set(sx, yo + 0.35 - drop, sz); }   // (off the road: on the ground that is there — the hill beside it rose over the road's level) ── tzevet-5: a line break (R16) ──
+        A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
       A.stone.rotateX(-Math.atan2(yb - y, 1.5) * 0.8);
       if (M.balOff > HOV.bal.warn && M.P.pairs) A.stone.rotateZ(0.08 * Math.sin(M.t * 9));
       if (M.zone() === 'warn' || M.zone() === 'over') { A.stone.position.y += 0.09 * Math.abs(Math.sin(M.t * 22)); S.dustT = (S.dustT || 0) + 1 / 60; if (S.dustT > 0.35) { S.dustT = 0; try { X.dust(A.stone.position.x, y + 0.2, A.stone.position.z, 4, 1.4); } catch (e) { /* */ } } }   // (build 152, ג3: the stone bounces, dust)

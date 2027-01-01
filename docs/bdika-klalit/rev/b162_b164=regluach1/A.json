@@ -1,0 +1,212 @@
+{
+  "row": "b162:b164=regluach1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:236-245 (הלוח והאריחים מצוירים בקנבס דו־ממדי מעל קיר); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:211 (אזור תפיסת אריח 110×80, אבן יום 150×180 בטלפון)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:245 (האריח הנגרר מצויר במקום האצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel קורא ל-up ומפיל את האריח במקום האצבע; אצבע שנייה יכולה לתפוס אריח שני) - לא נבדק בצילום" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:198-199 (שורת האריחים y=270 נמצאת בתוך מלבן אבני הימים 108-288 בטלפון: הקשה בלי גרירה מניחה את האריח על היום שמעליו, ושחרור בשורה לא מחזיר)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה מכסה את שמות הימים); code:src/game/h139/act3d.js:177 (hy=96) מול act-rc-regel.js:198 (y=H*0.3=108)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הלוח במרכז-תחתית המסך)" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:233 (15 מילים, שלושה כללים במשפט אחד); still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:220-246 (אין קריאה ל-A.hand); map.json notes: אין יד מגל 4" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:220-246 (אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (80 שניות בעמדה, שלב walk, בלי חפץ או סימן התחלה); measure:profiles.phone.ready.signal=timeout, state.phase=walk; code:act-rc-regel.js:226 (איסוף אריח מונח בהקשה לא מוסבר)" },
+        { "test_he": "אין רמז שחוזר אחרי שהילד יודע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:233 (אותו משפט קבוע בכל הרמות ובכל השלבים, נמחק רק בסוף)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:229-231,243 (שבת/סדר: האריח קופץ חזרה לשורה בלי אנימציה, משפט 1.4 שניות; 'רעב': היום לא מוחשך, ההודעה לא אומרת איזה יום)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:116-119 (השלב נשאר plan; אפשר להרים אריח ולהזיז)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:120 (אין טיימר; טעויות רק מורידות בונוס 40→20→10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:212 (הקשה על אבן מרימה את האריח התחתון)" },
+        { "test_he": "הטעות היא טעות אמיתית ולא טעות של הממשק", "result": "fail", "evidence": "code:src/game/h162/m-regel.js:100,110-111 (המשבצת ממיינת לבד לפי סדר, ובכל זאת הנחת עולה על יום שכבר יש בו חגיגה נדחית ונספרת כטעות)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg; still:pc/08-play-mid.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (והוראה 16px)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (ההוראה מתכווצת עד 11px כדי להיכנס לפס 520); code:act-rc-regel.js:242-243 (שמות ימים 13px, אריחים 12px); measure:profiles.phone.hud.smallEssentialText (תוויות HUD 10.5px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שמות הימים מתחת לפס ההוראה השקוף-למחצה, כהה על כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:act-rc-regel.js:241-243 (שבת גם בשם; יום מכוסה גם באייקון 🍽)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:act-rc-regel.js:236-246 (אין הבהוב; רק הרמה של האבן בזמן גרירה)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "code:act-rc-regel.js:233 (המשפט נגמר ב'שבת אינה מקבלת' בלי מושא; נקרא כחתוך); still:phone/05-play-early.jpg" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:act-rc-regel.js:233 (משפט דחוס של מונחי הלכה: 'שלמים מאכילים יומיים ולילה, תודה יום ולילה')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:act-rc-regel.js:217 (עולת ראייה, חגיגה, שלמי שמחה, חול המועד = אימוג'י 🔥/🍖 בלבד; לא נאמר שחגיגה ושלמי שמחה הם 'שלמים'); code:act-rc-regel.js:230 ('חטאת' בהודעה, ואין חטאת ברמה 1)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:act-rc-regel.js:228-232" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה: 15 מילים, שלושה כללים, בלי יד ובלי הדגמה, ולא נעלמת",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:233" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "ילד בן 9 רואה משפט ארוך בגופן קטן, מדלג עליו, ולא יודע שאריח שלמים מכסה שני ימים. ברמה 1 המשפט מדבר על שבת ועל תודה שאינן במסך.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "שורה של עד 5 מילים ('גררו אריח אל יום'), יד שמדגימה גרירה אחת ונעלמת; הכלל של יומיים מוצג בתמונה (אריח שמאיר שני ימים) ולא במילים; ההוראה לפי רמה.",
+      "retest_he": "צילום רמה 1 בטלפון: הוראה עד 5 מילים, יד בגרירה הראשונה, שנעלמת אחרי הנחה נכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלל המרכזי (שלמים = יומיים) נשען על ידע שהילד לא קיבל",
+      "dim": 15, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-regel.js:87" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:217,245" } ],
+      "child_impact_he": "האריחים כתובים 'חגיגה' ו'שלמי שמחה'; ההוראה אומרת 'שלמים'. ילד לא יודע שחגיגה היא שלמים. הרמז היחיד: אריח רחב יותר בשורה, שלא נשמר אחרי ההנחה. הוא ינחש, ייכשל ב'יש יום בלי בשר' ולא יבין למה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "אריח שלמים נראה כשני חלקים (יום + לילה + יום), ובזמן גרירה מאירים שני הימים שהוא יכסה; תווית קטנה 'שלמים' על חגיגה ועל שלמי שמחה.",
+      "retest_he": "גרירת חגיגה מעל יום א: רואים ששני ימים נדלקים לפני השחרור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הלוח הוא כרטיסים שטוחים מצוירים מעל קיר, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:236-246 (A.rr/A.text בקנבס; build() ריק)" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "הילד רואה טופס בז' על קיר אבן, בלי משפחה, בלי מזבח ובלי כוהן. זה מרגיש כמו דף עבודה ולא כמו משחק במקדש. המשפחה מופיעה רק כאימוג'י בסוף.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:152-157",
+      "fix_he": "לוח אבן או עץ תלת־ממדי בעמדה, אריחים כלוחות עם צלמית קרבן, והמשפחה כדמויות שיושבות ליד שולחן שמתמלא.",
+      "retest_he": "צילום טלפון באמצע משחק: האריחים והלוח עם נפח וחומר, ודמויות המשפחה בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון פס ההוראה מכסה את שמות הימים",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/h139/act3d.js:177 (hy=96, גובה 38)" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:198,242 (אבן ב-y=108, שם היום ב-y=126)" } ],
+      "child_impact_he": "'יום טוב' ו'חול המועד' חצי מוסתרים מאחורי פס כהה. הילד לא רואה לאיזה יום הוא גורר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "A.hintY מעל הלוח או מתחתיו; בתשתית: למקם את ההוראה כך שלא תחפוף את אזור המשחק.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: שמות כל הימים גלויים במלואם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הקשה על אריח מניחה אותו מיד על היום שמעליו",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:198-199 (שורה ב-H-90=270, אבנים 108-288)" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:214" }, { "type": "code", "ref": "src/game/h139/act3d.js:116,157 (גם pointercancel מפיל)" } ],
+      "child_impact_he": "ילד שנוגע באריח כדי לראות מה הוא, או מתחרט ומחזיר אותו למקום, מגלה שהאריח 'קפץ' ליום. במחשב זה לא קורה (השורה רחוקה), כלומר שתי התנהגויות שונות.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להוריד את השורה מתחת לאבנים בכל גודל מסך, ולהניח רק אחרי גרירה של לפחות 20px; שחרור באזור השורה מחזיר.",
+      "retest_he": "בטלפון: הקשה בלי תזוזה על כל אריח, האריח נשאר בשורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות 'סדר' נגד ילד שלא טעה",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-regel.js:100,110-111" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:230" } ],
+      "child_impact_he": "שם חגיגה ביום טוב, אחר כך עולה באותו יום: נדחה, 'חטאת, עולה, שלמים' (אין חטאת ברמה), ונספרת טעות. המשבצת ממילא ממיינת לבד. הילד לומד שהמשחק שרירותי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לקבל את ההנחה ולסדר את האריחים באנימציה (העולה מחליקה למעלה), או לבקש מהילד לגרור למקום הנכון בתוך היום. בלי מילה 'חטאת' כשאין חטאת.",
+      "retest_he": "רמה 1: חגיגה ואז עולה על אותו יום, אין דחייה ואין טעות בניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'יש יום בלי בשר' לא מראה איזה יום",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:231,243" }, { "type": "code", "ref": "src/game/h162/m-regel.js:116-119 (ההערה מבטיחה 'יום חשוך', הציור לא מחשיך)" } ],
+      "child_impact_he": "הכול מונח, עולה משפט ל-1.4 שניות ונעלם. ההבדל היחיד: אין 🍽 קטן (22px) בתחתית יום אחד. הילד לא יודע מה להזיז, ולא נאמר לו שהקשה על אריח מונח מרימה אותו.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "היום הרעב מחשיך עם צלחת ריקה גדולה ובני המשפחה שמחכים; האריח שאפשר להזיז רועד; יד שמראה הרמה.",
+      "retest_he": "רמה 1: הנחה שגויה מכוונת, היום הרעב בולט בצילום אחרי 2 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעות טעות של 8 עד 10 מילים נעלמות תוך 1.4 שניות",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:151 (pop: 20px, נעלם ב-1.4 שניות)" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:229-231" } ],
+      "child_impact_he": "ילד בן 9 קורא לאט; ההסבר ('האבן חלקה וקרירה: לא בשבת. חוגג את כל הרגל') נעלם לפני שסיים, ואז נשאר בלי הסבר.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150-151",
+      "fix_he": "הודעת טעות של עד 4 מילים שנשארת עד הפעולה הבאה, והסבר בתמונה בעולם.",
+      "retest_he": "רצף פריימים אחרי טעות: ההודעה עדיין גלויה אחרי 2 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: עומדים בעמדה ולא קורה כלום",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk, act=null אחרי 80 שניות" } ],
+      "child_impact_he": "הכוהן בטבעת, כתוב 'לוח הרגל של המשפחה', אבל אין לוח, משפחה או חץ. לא ברור אם צריך ללכת, להקיש או לחכות.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "חפץ העמדה נראה בעולם עם סימן 'הקישו כדי להתחיל' או כניסה אוטומטית כשהכוהן בטבעת.",
+      "retest_he": "פתיחת #b164=regluach1 בטלפון: תוך 10 שניות ברור מה עושים (צילום).",
+      "needs_live": true
+    },
+    {
+      "title_he": "אריחים בשורה חופפים זה את זה",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:199,245 (רוחב 140 במרווח 120)" } ],
+      "child_impact_he": "שני אריחים נראים דבוקים; ליד הקצה יש פס שנראה כמו אריח אבל לא מגיב.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מרווח לפי רוחב האריח הרחב ביותר + 12px.",
+      "retest_he": "צילום רמה 3 בטלפון (6 אריחים): אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הלוח קטן מאוד והטקסט 12-13px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:198 (רוחב אבן עד 150px גם ב-1600)" } ],
+      "child_impact_he": "במסך גדול הלוח תופס פחות משליש, וההוראה בגופן זעיר; נראה כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "קנה מידה לפי גודל המסך (אבנים וגופנים גדלים במחשב).",
+      "retest_he": "צילום 1600×900: הלוח לפחות 50% מהרוחב, טקסט 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות ה-HUD העליון 10.5px בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (צוותים/מלכים/ספר מידות/היום/הפרויקט font=10.5)" } ],
+      "child_impact_he": "קשה לקרוא את שמות הכפתורים העליונים בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "12px לפחות, או אייקון בלבד עם תווית ארוכה בלחיצה.",
+      "retest_he": "מדידת DOM בטלפון: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המשוב בזמן גרירה: יום פנוי עולה ומזהיב, יום מכוסה שוקע ומראה שולחן, שבת כחלחלה, עם רטט שונה. זה הסבר בלי מילים (act-rc-regel.js:239-241, 216).",
+    "worst": "הילד צריך לקרוא משפט של 15 מילים ולדעת שחגיגה היא שלמים כדי להבין את הפאזל. כשהוא טועה, משפט נעלם תוך 1.4 שניות ולא מראה איזה יום רעב.",
+    "prototype": "לוח בז' עם כרטיסים מצוירים על קיר, אימוג'י במקום קרבנות ומשפחה, build() ריק: נראה כמו דף עבודה ולא כמו עמדה במקדש.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי עזרה שאריח שלמים מכסה שני ימים",
+      "איך מתחילים את המשחקון מהעמדה (הרובוט נשאר בשלב הליכה 80 שניות)",
+      "צביטה או אצבע שנייה באמצע גרירת אריח",
+      "רמות 2 ו-3 בטלפון: לא צולמו (נגמר זמן השורה), 5-6 ימים ו-4-6 אריחים במסך 800×360",
+      "רגע הכישלון (שבת, סדר, רעב) ומסך הסיום: לא צולמו",
+      "תחושת הרטט בזמן גרירה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'שבת אינה מקבלת' כל אריח, כולל שלמי שמחה ותודה; ההערה בקוד אומרת שהכלל 'כפי שהכלים קבעו' ולא מצטטת מקור לשלמי שמחה",
+      "rule_or_source": "src/game/h162/m-regel.js:13-15; כלל 37: כל טענה עם מקור",
+      "verified": false
+    },
+    {
+      "claim_he": "הודעת הסדר 'חטאת, עולה, שלמים — מלמעלה למטה' הופכת דין קדימה בהקרבה לכלל מיקום על לוח ימים",
+      "rule_or_source": "src/game/h162/m-regel.js:18 (זבחים י, ב); כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "פאזל תכנון ימים עם רעיון טוב (שלמים מכסים יומיים) ומשוב גרירה נעים, אבל בפועל: הוראה של 15 מילים שמכסה את הלוח, מונחים בלי המחשה, וכרטיסים שטוחים על קיר. בטלפון הקשה מניחה אריח בטעות, והטעויות מוסברות במשפט שנעלם תוך 1.4 שניות בלי להראות איפה לתקן. רמות 2-3, הכישלון והסיום לא צולמו."
+}

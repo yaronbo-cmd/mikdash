@@ -1,0 +1,225 @@
+{
+  "row": "midrash:shemot-10-1",
+  "reviewer": "A",
+  "itemType": "quiz",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בחפץ עצמו (כאן: בכרטיסים), אין כפתורי צד", "result": "pass", "evidence": "still:phone/05-hit.jpg | code:src/game/midrash/games/shemot.js:64" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls ms-c 50px גובה (עובר), אבל mg-x '✕' box=[12,8,40,40] small-target" },
+        { "test_he": "מרווח 8px בין יעדים, בלי חפיפה", "result": "fail", "evidence": "measure:profiles.phone.hud.tightGaps gap=7 בין כל הכרטיסים" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js:69 (נגיעה-נגיעה, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, אין שינוי בלוח (still:phone/03-pinch-zoom-out.jpg)" },
+        { "test_he": "שחרור אצבע באמצע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "measure:edge.cases release-mid-drag/cancel-mid-drag רצו על מסך בית המדרש ולא על הלוח (still:phone/14-edge-release-mid-drag.jpg)" },
+        { "test_he": "HUD לא מכסה את העבודה והכול בתוך המסך ובטווח האגודלים", "result": "fail", "evidence": "measure:profiles.phone.dom.overflow 'מאיפה האש לקטורת?' box=[409,329,379,50] יוצא 19px מתחת למסך; mg-q bottom=119 מול כרטיס ראשון top=101 (still:phone/01-open.jpg)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורת הוראה אחת עד 5 מילים", "result": "pass", "evidence": "still:phone/01-open.jpg 'חברו כל שאלה לתשובה שלה'" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:49-63 (אין יד, אין הדגמה); grep ללא hint/hand ב-games/common.js" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:51 ההסבר על המחווה ('נגיעה בשאלה ואז בתשובה') רק בשורה משנית 12px; אין הדגמה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg שורת המחווה מוסתרת מתחת לכרטיס הראשון; still:phone/07-miss.jpg הודעת הטעות מוסתרת. מצד שני כרטיס נבחר מקבל תג '✓ נבחר' (code:src/game/midrash/games/common.js:72)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית (בלוח)", "result": "pass", "evidence": "still:phone/07-miss.jpg שני הכרטיסים רועדים ונצבעים ורוד; code:src/game/midrash/games/shemot.js:88-90" },
+        { "test_he": "ברור מה קרה ולאן לתקן", "result": "fail", "evidence": "still:phone/07-miss.jpg ההודעה נקראת רק '...טיסים נשארים במקומם.'; still:phone/11-play-proof.jpg ✗ על שאלה שהילד ענה עליה נכון; code:src/game/midrash/games/shemot.js:87" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:86-92 הכרטיסים נשארים, אין נעילה" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:1-5 'No clock'; אין טיימר בקוד" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:87 טעות אחת מסמנת שני פריטים שגויים, כך שעם 5 פריטים טעות אחת מורידה ל-60% ומונעת 'טוב' (code:src/game/midrash/model.js:28-34)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:70-73 ביטול בחירה בנגיעה חוזרת; measure:profiles.phone.play.scriptLog הסיבוב הושלם עד 'proof true'" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg; code:src/game/midrash/games/common.js:45 direction:rtl" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה חיונית 16px", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'לוח 1 מתוך 1 · נגיעה בשאלה ואז בתשובה' font=12 (הוראת המחווה היחידה)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg טקסט כהה על קרם" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "still:phone/07-miss.jpg נקודות ההתקדמות ירוק/אדום/זהב בלבד, 11px; code:src/game/midrash/games/common.js:48" },
+        { "test_he": "בלי טקסט חתוך", "result": "fail", "evidence": "still:phone/07-miss.jpg הודעת הטעות חתוכה; still:phone/01-open.jpg שורת ההוראה מוסתרת; measure:profiles.phone.dom.overflow" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:99 קרני זהב 900ms רק בלוח נקי" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/11-play-proof.jpg כרטיס 'מה למדנו' עם הסבר ומקור" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg 'סממנים', 'בית אבטינס', 'לבונה', 'שוחקים דק' בלי איור; האפיון דורש ברמה 1 'איור ↔ שם' (docs/specs/beit-midrash-he.md §3.1)" },
+        { "test_he": "בלי ז'רגון מערכת", "result": "fail", "evidence": "still:phone/01-open.jpg בכותרת 'סיבוב קצר (5)'" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js (אין קישורים); still:phone/11-play-proof.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הלוח גולש: עמודת 5 השאלות מכסה את שורת ההוראה, מסתירה את הודעת הטעות, והשאלה החמישית חתוכה מחוץ למסך",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.overflow: 'מאיפה האש לקטורת?' box=[409,329,379,50] (תחתית 379 > 360)" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts mg-q box=[12,64,776,55] מול כרטיס ראשון top=101: חפיפה של 18px" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:66 (.ms-col justify-content:center בלי גלילה או הקטנה)" }
+      ],
+      "child_impact_he": "בשניות הראשונות הילד לא רואה איך משחקים (השורה 'נגיעה בשאלה ואז בתשובה' מוסתרת). כשהוא טועה הוא רואה רק 'טיסים נשארים במקומם' ולא מבין מה קרה. השאלה האחרונה חצי בחוץ.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:52-53,65-69",
+      "fix_he": "לבנות את הלוח כך שייכנס ב-360px גובה: כרטיסי שאלה בשתי עמודות או גובה 44px, שורת הודעה מעל הלוח או כבועה על הכרטיס שנכשל, ולא מתחת לעמודה.",
+      "retest_he": "צילום ב-800×360 וב-640×360 של לוח עם 5 שאלות ו-5 תשובות: אין רכיב שחורג מהמסך, שורת ההוראה והודעת הטעות נקראות במלואן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה ואין יד־רמז: המחווה 'נגיעה ואז נגיעה' מוסברת רק בשורה משנית של 12px",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:49-63" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts שורת המחווה font=12" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "המילה 'חברו' מזמינה גרירה או קו. ילד בן 9 שגורר כרטיס לא מקבל שום תגובה (הקליק לא נורה) ולא יודע למה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:7-31 (shell בלי שכבת הדרכה)",
+      "fix_he": "בפעם הראשונה: יד מונפשת שנוגעת בשאלה ואז בתשובה הנכונה של זוג אחד, ונעלמת אחרי הזוג הראשון. לחלופין לקבל גם גרירה מכרטיס לכרטיס.",
+      "retest_he": "שמירה חדשה, פתיחת #shemot-10-1: היד מופיעה לפני הנגיעה הראשונה ונעלמת אחרי זוג נכון; גרירה מכרטיס לכרטיס עובדת או מראה את היד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעות אחת נספרת פעמיים: גם השאלה שהילד לא ניסה מסומנת ✗ ב'מה למדנו' ובנקודות",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:87" },
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog: טעות אחת 'מאיפה האש ↔ לבונה', אחר כך 'איזה סממן נזכר בתורה ↔ לבונה' נכון" },
+        { "type": "still", "ref": "phone/11-play-proof.jpg (✗ על 'איזה סממן נזכר בתורה? ← לבונה')" },
+        { "type": "still", "ref": "phone/07-miss.jpg (שתי נקודות אדומות אחרי טעות אחת)" }
+      ],
+      "child_impact_he": "הילד טעה פעם אחת ורואה שתי נקודות אדומות, ובסוף כתוב לו שטעה בשאלה שענה עליה נכון. בסיבוב של 5 טעות אחת מורידה אותו ל-60% (כוכב אחד). זה מרגיש לא הוגן ולא מלמד מה קרה.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/midrash/games/shemot.js:87",
+      "fix_he": "לסמן רק את השאלה שהילד בחר (או את הצד שבו התחיל), ולא את בעלת התשובה. אם נשארים בכלל של האפיון, להסביר בכרטיס הסיום 'בחרת לבונה לשאלה אחרת'.",
+      "retest_he": "זוג שגוי אחד ואז כל השאר נכון: נקודה אדומה אחת, 'מה למדנו' מציג שורה אחת, ציון 80%.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זוגות שגויים שאפשר להגן עליהם: שאלות שנכתבו לבחירה מתוך 3 עוברות ללוח התאמה עם תשובות של שאלות אחרות",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/content.js q-kt-1-04-1 'איזה סממן נזכר בתורה?' a=[לבונה,קנמון,כרכום]; q-kt-1-08-1 'מה מוסיפים לקטורת?' ex='ממלח טהור קדש' (שמות ל, לה)" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:26-33 (רשימת veto רק למסיחים, לא לתשובות הנכונות של שאלות אחרות)" },
+        { "type": "still", "ref": "phone/01-open.jpg (מלח ולבונה באותו לוח)" }
+      ],
+      "child_impact_he": "ילד שמחבר 'איזה סממן נזכר בתורה?' עם 'מלח' (המלח כן נזכר בתורה) או 'מה מוסיפים לקטורת?' עם 'לבונה' נענש פעמיים על תשובה סבירה.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/games/shemot.js:14-22",
+      "fix_he": "לבדוק לכל לוח שאף תשובה נכונה של שאלה אחת אינה תשובה סבירה לשאלה אחרת באותו לוח (להרחיב את רשימת ה-veto לזוגות), או לנסח את השאלות חד־משמעית ('איזה סממן נזכר בתורה ונכנס לקטורת בנוסף לנטף, שחלת וחלבנה?').",
+      "retest_he": "סקירה ידנית של כל לוחות 'שמות' בקבוצה 10 רמה 1: אין זוג חוצה שאפשר להצדיק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי שום תמונה, אף שהאפיון ברמה 1 הוא 'איור ↔ שם'",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:56-58 (כרטיסי טקסט בלבד)" },
+        { "type": "code", "ref": "docs/specs/beit-midrash-he.md:36 '**ר1:** ... איור ↔ שם'" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'סממנים', 'לבונה' או 'בית אבטינס'. הוא מנחש לפי מילים דומות ולא לומד לזהות דבר.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/games/shemot.js:64-68",
+      "fix_he": "ברמה 1 לשים איור על כרטיס (גרגרי לבונה, מכתש ועלי, מלח, מזבח עם גחלים), כמו שהאפיון קובע. לפחות לשים איור קטן בכרטיס 'מה למדנו'.",
+      "retest_he": "צילום הלוח ברמה 1: לכל כרטיס תשובה יש איור מזוהה ב-800×360.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס שנכשל נשאר ורוד עד סוף הלוח, גם כשהוא תשובה נכונה לשאלה אחרת",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/common.js:73 (.ms-c.no background) ו-src/game/midrash/games/shemot.js:88 (המחלקה לא מוסרת)" },
+        { "type": "still", "ref": "phone/10-play-mid.jpg (לבונה ורוד אחרי 3 צעדים)" },
+        { "type": "still", "ref": "pc/12-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד חושב שלבונה 'פסולה' ולא מנסה אותה במקום הנכון.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/games/common.js:73",
+      "fix_he": "להסיר את הצבע אחרי הרעידה (animationend), ולהשאיר רק את הרעידה ואת ההודעה.",
+      "retest_he": "זוג שגוי: אחרי שנייה שני הכרטיסים חוזרים לצבע הרגיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור היציאה 40px ומרווחי כרטיסים 7px, מתחת לסף",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets '✕' box=[12,8,40,40]" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps gap=7" }
+      ],
+      "child_impact_he": "פספוס קטן ליד הקצה; כפתור יציאה קטן קשה לאגודל.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:49,66-67",
+      "fix_he": "mg-x 48×48 ו-gap 8px.",
+      "retest_he": "meta.json: אין small-target ואין tight-gap במסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודות ההתקדמות: צבע בלבד, 11px, ולא קשורות לכרטיס מסוים",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/common.js:48" },
+        { "type": "still", "ref": "pc/09-miss.jpg (סדר הנקודות לא תואם את סדר הכרטיסים)" }
+      ],
+      "child_impact_he": "ילד עם קושי בהבחנת צבעים לא מבחין בין ירוק לאדום; אף ילד לא יודע איזו נקודה היא איזו שאלה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:48",
+      "fix_he": "סימן ✓/✗ בתוך הנקודה, גודל 14px לפחות.",
+      "retest_he": "צילום אחרי טעות: הנקודה השגויה נבדלת גם בצורה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "כרטיס 'מה למדנו' בסוף: התשובה הנכונה, משפט הסבר ומקור, בגודל קריא (phone/11-play-proof.jpg). בלי טיימר, ואפשר לנסות שוב מיד.",
+    "worst": "בטלפון, ברגע הכישלון הילד לא רואה את הודעת הטעות (מוסתרת מתחת לעמודת השאלות), ומקבל שתי נקודות אדומות על טעות אחת. בפתיחה שורת המחווה מוסתרת ואין הדגמה.",
+    "prototype": "מסך DOM של כרטיסי טקסט בלבד, בלי איורים שהאפיון מבטיח ובלי שכבת הדרכה; הפריסה לא נבדקה ב-360px גובה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין 'נגיעה ואז נגיעה' בלי הדגמה, או מנסה לגרור",
+      "צליל lock מול no: האם נבדלים ונעימים",
+      "תחושת הרטט (15ms נכון, 40ms טעות) בטלפון אמיתי",
+      "פריסה ב-640×360 (דולגה ברובוט) ובגופנים של אנדרואיד אמיתי",
+      "מצבי קצה על הלוח עצמו (הקשות מהירות, ביטול מגע): הרובוט הריץ אותם על מסך בית המדרש",
+      "האם ילד ירצה סיבוב נוסף"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השאלה 'איזה סממן נזכר בתורה?' עם תשובה יחידה 'לבונה' דו־משמעית: ההסבר עצמו מונה ארבעה סממנים מהתורה, ובלוח ההתאמה גם 'מלח' נזכר בתורה ('ממלח טהור קדש').",
+      "rule_or_source": "שמות ל, לד–לה: 'קח לך סמים נטף ושחלת וחלבנה סמים ולבונה זכה... ממלח טהור קדש'; כלל 37 בklalim-he.md (כל טענה עם מקור ובדיקת הלשון)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חידון התאמה פשוט ובלי לחץ זמן, עם כרטיס סיום שמלמד ומביא מקור. בטלפון 800×360 הלוח גולש: שורת המחווה מוסתרת בפתיחה, הודעת הטעות מוסתרת, והשאלה החמישית חתוכה. אין הדגמה, אין איורים, וטעות אחת נספרת פעמיים, כך שהמשחקון לא מאושר."
+}

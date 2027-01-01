@@ -1,0 +1,262 @@
+{
+  "row": "b164:b164=kupot1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת חפץ אל המדף, הקשה על קופה, החזקה לגריפה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:139-147 (עכבר = אצבע אחת, pointer capture); code:src/game/h164/act-shana.js:343-347" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (ליד התחנה, לפני המשחקון). בתוך המשחקון יש זום בגלגלת רק לפי הקוד: code:src/game/h109/director.js:390-398" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:154 (שכבת canvas מסוג h109-ui חוסמת את ה-look) + :196 wants:()=>false; התפריט חסום: act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd moved=0 reacted=false; code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (אימוג'י ומלבנים חומים על קיר); measure:profiles.pc.dom.texts 'גררו כאן כדי ללכת' (רמז מגע במחשב)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:316-317 (גובה קבוע 230 ו-H-140: בחלון נמוך מ-490 הקופות הקטנות נערמות על הגדולות); still:phone/16-end-budget.jpg" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה)", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (גלגלת בזמן משחקון: כן, סטטי); הצביטה נחסמת בשכבת ה-canvas: code:src/game/h109/director.js:348 + h139/act3d.js:154. בדיקות הרובוט רצו רק בהליכה: measure:profiles.pc.controls.probes[*].before.st.act=null" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "code:src/game/h109/director.js:554-555 (כפתור), :399 (Esc), :1179 (המשחקון ממתין ולא מתאפס)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-play-mid.jpg (המצלמה מכוונת לפינת קירות, אין אופק ואין לשכה); code:src/game/world/grid.js:2542 (cam eye [18,22,-52] aim [10,17.5,-63])" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "fail", "evidence": "still:phone/16-end-budget.jpg (הכוהן מוסתר מאחורי הקופות); still:pc/08-play-mid.jpg (הכוהן במרכז בין 'התורם' למדף, לא בשליש השמאלי)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:330 (cam קבוע KU.cam) + :32-45 (מצלמה זזה רק בשינוי מפתח)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (המשחקון לא הגיע לסוף בצילום)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:343-347 (מעגלי פגיעה ומלבנים על canvas דו-ממדי, אין חפץ בעולם)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (סנדל, קמיע ותפילין מרחפים כאימוג'י על קיר האבן; 'מדף' הוא מלבן חום על הקיר)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:417-421 (החפץ מצויר במקום האצבע, בלי איחור ובלי משקל)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:344-347 (גלישה מעל השפה אינה טעות, אין קנס) + :357 (רק סף 0.97) => מחזיקים עד שגולש ואוספים; code:src/game/h164/m-shana.js:318-329 (שלב 'אתרום?': הקשה אחת והמתנה = 40)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2542 (לשכה בנ.צ קבוע); still:pc/02-ready.jpg (התחנה 'לשכת התרומה' בעולם)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:331 (build יוצר רק כוהן); אין רכיב עולם לקופות: grep kupot ב-src/game/h162/world162.js ו-h164/pack164.js מחזיר רק את הרישום :32. נשמר רק st.kupotOpen: code:src/game/h164/plan164.js:163" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:184-191 (קבוצת המשחקון A.G מוסרת ב-end); אין במשחקון כלים או פיגומים כלל" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h160/kit160.js (snapAt → midSave; make → midGet/restore); code:src/game/h164/act-shana.js:395 snapAt ['enter','pushed','mitpachat']; תלוי במשמרת פעילה: code:src/game/h164/plan164.js:122" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:133-139 (כל סיום מוסיף כוכבים ל-st.stars, גם בחזרה על רמה 1 שכבר הושלמה; אם זה מכוון — לא כפול)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:profiles.phone.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:327-329 (הקשה כפולה ב'אתרום?' = clash, לא ניקוד); code:src/game/h160/kit160.js (claim מחזיר null כש-D.done); code:src/game/h157/kit157.js:78 (finishAct פעם אחת)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'; code:src/game/h164/plan164.js:140 (mid נמחק בסיום)" },
+        { "test_he": "שיבוש: מבט על באמצע משחקון", "result": "fail", "evidence": "guess (סטטי): code:src/game/h109/director.js:1179 עוצר את act.update, כך שה-canvas לא מנוקה והציור האחרון קופא מעל מבט ההר; ה-canvas (act3d.js:155, pointer-events:auto, z 55) ממשיך לקבל לחיצות שמשנות את המודל, וחוסם את סיבוב OrbitControls במבט העל" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון מצויר כאימוג'י ומלבנים שטוחים על המסך, לא בעולם",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:322 (ITEM = 🩴 👞 📦 🧿 🧥 👕)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:417-438 (התורם = אימוג'י 🧍 בגודל 120, מדף = rr חום, קופות = rr חום, שקלים = עיגולים)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה אימוג'י טלפון (קופסה במקום תפילין, עין כחולה במקום קמיע, איש כתום) ומלבנים חומים מודבקים על קיר. זה נראה כמו טיוטה, לא כמו לשכה במקדש.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:170-178 (ערכת הציור הדו-ממדית) ; src/game/h164/act-shana.js (כל חמשת המשחקונים בקובץ)",
+      "fix_he": "לבנות בלשכה בעולם: שלוש קופות גדולות ושלוש קטנות כמודלים, מדף אמיתי בכותל, דמות תורם מהסט החדש עם החפצים עליו. הגרירה תהיה בעולם (onPlane), לא על canvas.",
+      "retest_he": "צילום pc ו-phone בשלב strip וב-pick: אין אף אימוג'י או מלבן שטוח בחפצים שפועלים עליהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה של המשחקון מביטה בפינת קיר ריקה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2542" }
+      ],
+      "child_impact_he": "העולם שמאחורי המשחק הוא שני קירות אבן וכוהן שעומד. אין אופק, אין לשכה, אין קופות. לא ברור איפה אני במקדש.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את נקודת המצלמה כך שרואים את הלשכה ואת הקופות מזווית של שלושה רבעים, ומעט אופק; הכוהן בשליש השמאלי.",
+      "retest_he": "צילום play-early: הלשכה וחפציה בפריים, לפחות 30% מהרוחב, הכוהן לא במרכז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מבט סביב בכפתור ימני ואין מקלדת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 + :196 (wants:()=>false)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני וגורר כדי להסתכל, או לוחץ חיצים ללכת אל התחנה, ושום דבר לא קורה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "בשכבת act3d להעביר כפתור ימני (button 2) אל ה-look של הבמאי; להוסיף WASD/חיצים להליכה בתאום, ו-Space/Enter לכפתור הפעיל במשחקון.",
+      "retest_he": "בדיקות הרובוט בתוך המשחקון (act לא null): right-drag lookAround=true, מקשים מזיזים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא עושה כלום ליד התחנה (בהליכה)",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (st.phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:391 (הגלגלת פועלת רק בזמן act)" }
+      ],
+      "child_impact_he": "לפני שנכנסים ללשכה, הגלגלת לא מרחיקה את המצלמה, אז אי אפשר לראות איפה הלשכה ביחס להר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:509 ; twin.js (אין wheel handler, לפי shared.md §2)",
+      "fix_he": "להוסיף ל-twin טיפול בגלגלת (זום של מצלמת המעקב) במחשב.",
+      "retest_he": "בדיקת wheel-out במצב walk: distRatio>1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מילוי הקופה בלי מיומנות: אין קנס על גלישה",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:344-347 (roll: 'a sign, not a fault')" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:357 (ready = רק lvl>=0.97 ואין שקלים על הרצפה)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:371 (ניקוד הסוף תלוי רק בסדר)" }
+      ],
+      "child_impact_he": "מחזיקים את הכפתור עד שהקופה גולשת, אוספים את השקלים ומקבלים ניקוד מלא. אין סיבה לעצור בדיוק בשפה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת ציון לדיוק המילוי (עצירה בין 0.97 ל-1.0 = מושלם, גלישה = טוב בלבד), או להפוך את איסוף השקלים לעלות שמורידה דרגה.",
+      "retest_he": "לשחק בגלישה מכוונת: הציון נמוך מעצירה מדויקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 'אתרום?' נותן ניקוד מלא על הקשה אחת והמתנה",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:318-329" },
+        { "type": "still", "ref": "phone/07-burst-hit-1.jpg" }
+      ],
+      "child_impact_he": "לוחצים פעם אחת ומחכים 1.8 שניות. 40 נקודות ו'מדויק!' על המתנה, בלי כישור.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לשלב פעולה אמיתית בתשובות (למשל להקיש בקצב בכל 'תרום!'), או לא לתת עליו ניקוד מושלם.",
+      "retest_he": "ביומן האירועים: אין score gold בשלב ask בלי קלט מדוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט על באמצע המשחקון ה-canvas קופא ונשאר לחיץ",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא רץ כש-OV.on)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (canvas מלא מסך, pointer-events:auto, z-index 55)" },
+        { "type": "code", "ref": "src/game/h109/director.js:354-372 (ovEnter לא מסתיר את ה-canvas)" },
+        { "type": "guess", "ref": "לא צולם: הרובוט לא בדק זום בתוך המשחקון" }
+      ],
+      "child_impact_he": "הילד מגלגל החוצה ורואה את ההר, אבל הקופות והאימוג'י נשארים תלויים מעליו. גרירת עכבר לא מסובבת את העולם, ולחיצה עלולה לשנות את המשחק בלי שרואים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "ב-ovEnter להסתיר את ה-canvas של act3d ולכבות לו pointer-events; להחזיר ב-ovLeave.",
+      "retest_he": "צילום בתוך המשחקון אחרי גלגלת עד מבט על: אין שכבת משחקון, גרירה מסובבת את ההר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שום דבר מהעבודה לא נשאר בעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:331" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:163 (נשמר רק st.kupotOpen)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "אחרי שמילא שלוש קופות, הלשכה בעולם נראית בדיוק כמו קודם. אין קופות מלאות, אין מטפחת על הגדולה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h162/world162.js (אין שם רכיב לגל 8)",
+      "fix_he": "להוסיף לעולם את הקופות של הלשכה, עם מטפחת על שתיים והשלישית גלויה לפי kupotOpen, שנראות מהזום ואחרי טעינה.",
+      "retest_he": "לשחק עד הסוף, לטעון מחדש ולהסתכל מלמעלה: מצב הקופות נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחלון נמוך הקופות הקטנות נערמות על הגדולות",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:316-317" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "בחלון דפדפן נמוך (מתחת ל-490 פיקסלים) לא רואים איזו קופה היא איזו, והכוהן נעלם מאחוריהן.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "למקם את הקופות לפי יחס לגובה ולא בפיקסלים קבועים.",
+      "retest_he": "צילום 800×360 ו-1600×900 בשלב pick: אין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 2.4 מיליון משולשים במחשב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2392744 calls=265; load[play-mid].triangles=1894838 calls=178" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1190132 calls=142; load[play-mid].triangles=1003064" }
+      ],
+      "child_impact_he": "פי 2 עד 5 מתקציב 500 אלף משולשים. בטלפון חלש זה עלול להאט. צריך מכשיר אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק LOD ו-culling לעולם בזמן משחקון; המשחקון עצמו לא מוסיף גאומטריה.",
+      "retest_he": "renderer.info במשחקון, ו-FPS במכשיר אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הקלט עצמו יציב: עכבר כמו אצבע, אין שגיאות, הקשה כפולה לא נותנת ניקוד כפול, ושמירת אמצע נמחקת בסיום.",
+    "worst": "המשחקון כולו שכבה שטוחה של אימוג'י מעל פינת קיר. אין חפץ בעולם, אין פיזיקה, ושני שלבים (מילוי, 'אתרום?') מצליחים בלי כישור.",
+    "prototype": "כל החפצים: התורם (🧍), החפצים (📦 🧿 🩴), המדף, הקופות והשקלים הם צורות canvas. המצלמה לא מראה את הלשכה.",
+    "needs_live": [
+      "זום בגלגלת ומבט על בתוך המשחקון (הרובוט בדק רק בהליכה)",
+      "רענון באמצע וכניסה חוזרת (דולגו בצילום)",
+      "משיכה לאחור בסוף המשחקון",
+      "תחושת הגרירה ושיהוי",
+      "FPS במכשיר אמיתי מול 1.2–2.4 מיליון משולשים",
+      "רמות 2 ו-3 לא צולמו"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקמיע מוצג כ'עין כחולה' 🧿 והתפילין כקופסת קרטון 📦: הצגה לא נאמנה של החפצים במשנה",
+      "rule_or_source": "שקלים ג, ב: 'אין התורם נכנס לא בפרגוד חפות ולא במנעל ולא בסנדל ולא בתפילין ולא בקמיע'",
+      "verified": false
+    },
+    {
+      "claim_he": "המטפחת מכסה את הקופה הגדולה שממנה תרמו; צריך לבדוק במקור על מה מחפים",
+      "rule_or_source": "שקלים ג, ד ('תרם את הראשונה ומחפה...'); רמב\"ם שקלים ב, ה כפי שמצוטט במשחק",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה כל המשחק הוא ציור שטוח של אימוג'י ומלבנים מעל פינת קיר, בלי שום חפץ בעולם ובלי שמשהו נשאר בלשכה. במחשב אין מבט בכפתור ימני ואין מקלדת, והגלגלת לא עובדת ליד התחנה. המילוי ו'אתרום?' נותנים ניקוד מלא בלי כישור. לא מאושר."
+}

@@ -1,0 +1,225 @@
+{
+  "row": "ulam:stage=1shearim",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מסלול החבל, כמה חבלים, דרך איזה שער צר) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/shearim/model.js:151-190 (link/cut, Dijkstra על החבלים, חוק הימין, תור בשערים צרים)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-intro.jpg (כרטיס פתיחה עם 4 שורות טקסט; במשחק עצמו אין יד-רמז ואין שורה) — guess: הילד מבין רק אם קרא" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/ulam/levels.js:13 (רמה 1: שער אחד, 11 קבוצות, 15 חבלים, יום 75 שנ׳) + model.js:103,258 (אחרון מגיע עד ש׳ 57, טבעת רק אחרי 24 שנ׳ המתנה) — חשבון מהקוד: כל רשת מחוברת נותנת כמעט 100%" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:157 (כפתור 'שוב' בכרטיס הסיום, restart בלי יציאה)" },
+        { "test_he": "אין זמן מת / הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/ulam/shearim/model.js:345 (תוכנית רמה 1 = 10 חבלים בשלוש גרירות) מול dayT 75 שנ׳ — אחרי ~10 שניות של בנייה הילד צופה כ-60 שניות" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:82,96 (צליל rope + רטט בתחילת גרירה; thud + רטט + סליל עף בכל חוליה) — measure:profiles.phone.eventLog.inputs[2].firstFeedback.dWallMs=553 הוא תזמון רובוט (דרוש מעבר 10px)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:68 (קלט נחסם רק בכרטיס סוף יום/בחירת שדרוג)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:165 (הגעה: ניצוצות + chime + רטט + פריט נערם בלשכה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:181 (מושלם: מסך מלא celebrate; אחרת רק תווית ציון בכרטיס)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:181 (celebrate רק כש-grade=perfect ו-reason=done)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.phone.bursts={} (אין רצף פריימים); מהקוד הניצוצות קטנים והסרט עליון — guess: עובר" },
+        { "test_he": "לא 'אותה חגיגה לכל דבר' ולא 'רק מספר שמתחלף'", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:165 (כל הגעה מקבלת בדיוק אותם 10 ניצוצות ו-chime, בלי מספר, בלי רצף, בלי מונה ביחס ליעד; view.js:7 'No meters, no labels')" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:209-234 (ציור קנבס דו־ממדי מלמעלה; אין three.js בכל ulam לפי shared.md §4); still:phone/08-end-budget.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (הבית = מלבן לבן עם קו זהב, המזבח = ריבוע אפור, הכיור = נקודה כחולה, גגות הלשכות = מלבנים חומים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:566-581 (ההיכל והמזבח = fillRect חשופים) + still:phone/08-end-budget.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/08-end-budget.jpg (הפריטים — כד, נזיר, סל — מזוהים; העולים עצמם עיגולים בקוטר כ-9px לוגיים, hayei.js:168 person r=1.45 × sc≈3.2)" },
+        { "test_he": "הדמויות מהסט של המשחק, בתנוחת עבודה, עם אנימציה", "result": "fail", "evidence": "code:src/game/ulam/hayei.js:168-176 (דמות = עיגול גלימה + עיגול ראש; לא מהסט של dmuyot/crews) — יש הליכה מתנדנדת והשתחוויה בקוד view.js:359,366" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/ulam/shearim/levels.js:13-20 (רמה 2: שער שני, אבלים שהולכים שמאלה, 3 ימים ושדרוגים; רמה 3: שער קיפונוס ופקקים בשערים הצרים; רמה 4: יום רגל צפוף ופחות חבלים)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2–4)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/ulam/shearim/model.js:316 (M.suggest קיים 'לעין של ילד תקוע' אבל לא נקרא ב-view.js); אין צל-יעד ברמה 1 (כלל 34), כך שאין עזרה שיורדת — רק מרווח החבלים קטן (22→19)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: רמה 1 כמעט בלי אפשרות כישלון ורמה 2 מוסיפה בבת אחת אבלים, שלושה ימים ושדרוגים — קפיצה; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:82 + src/game/audio.js:266 (rope = חריקה); measure:profiles.phone.eventLog.sounds 'rope@14038'" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:165 (chime בהגעה)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:src/game/ulam/hayei.js:133 (fanfare + perfect); וגם spiral = m3cascade + fanfare view.js:169" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:96,168 + src/game/ulam/base.js:82 ('place' ממופה ל-thud, והפקק בשער הצר גם thud: בנייה טובה ופקק נשמעים אותו דבר); measure:profiles.phone.eventLog.sounds = שש פעמים thud אחרי rope" },
+        { "test_he": "צליל לסיום", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:177-184 (סיום רגיל/טוב ביום האחרון: אין צליל; רק מושלם או שלוש טבעות). גם 'build' בהצבת שדרוג לא ממופה ב-ALIAS (base.js:82) — שקט" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: גרירה מהירה על נקודות רבות מנגנת thud לכל חוליה; audio.js:147 מגוון גוונים — דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "code:src/game/audio.js:34 (השתקה כללית bh_mute) אבל ברצועת ההשהיה (hayei.js:142-158) אין כפתור השתקה" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (רמה עולה, שיא אישי)", "result": "pass", "evidence": "code:src/game/ulam/index.js:200-203 (שיא לכל רמה ושיא 'עולים ביום אחד' נשמרים) + shearim/index.js:28-33 (רמה נפתחת רק אחרי 'רגיל')" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:147,156 ('שיא!' ו'שיא חדש!' בכרטיסים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:412-421 (בסיום הכול נהרס; החבלים לא נשמרים, אין קשר להר התלת־ממדי)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/ulam/shearim/model.js:100-124 (לוח ההגעות קבוע לפי seed: כל חזרה על רמה = אותו יום בדיוק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמה 1 בלי החלטה אמיתית: גרירה אחת ואז דקה של צפייה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/levels.js:13" },
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:103,258,345" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד מושך חבל אחד מהשער ללשכות בעשר השניות הראשונות, ואז יושב ומסתכל כ-60 שניות על עיגולים שהולכים. אין דרישה חדשה, אין לחץ, וכמעט כל רשת מחוברת נותנת 'מושלם'. הוא לא מרגיש שהיה לו מה לפתור.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקצר את רמה 1 ל-35–40 שניות, ולפתוח באמצע היום יעד שני או גל צפוף שגורם לפקק בשער הדרומי של עזרת הנשים, כך שהילד חייב לפצל דרך השער המזרחי. ב-Mini Motorways הביקוש משתנה כל הזמן ומכריח לתכנן מחדש; כאן הוא קבוע.",
+      "retest_he": "לשחק את רמה 1 עם הרשת של PLANS[1]: אם יוצא 'מושלם' בלי לגעת אחרי השנייה ה-15, הממצא פתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מונה בזמן המשחק: הילד לא יודע כמה עלו, מה היעד ומתי היום נגמר",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:5-8" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:165" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg" }
+      ],
+      "child_impact_he": "כל קבוצה שמגיעה מקבלת אותם ניצוצות קטנים ואותו צלצול. אין מספר שעף, אין רצף, ואין 'עלו 17 מתוך 23'. הילד מגלה אם הצליח רק בכרטיס הסוף. השעה מוצגת רק בצל ובגוון, שילד לא יקרא כשעון.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "מונה קטן ליד ערימת הסלילים: עולים / יעד עם שלושת הסימנים (רגיל, טוב, מושלם), '+5' שעף מהלשכה אל המונה, וקשת דקה של היום. Mini Motorways מציג מונה נסיעות רץ באותה פעולה בדיוק.",
+      "retest_he": "צילום באמצע רמה 1: רואים מספר עולים ויעד; רצף של 6 פריימים סביב הגעה: המספר עף ועולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מראה של תרשים דו־ממדי: עולי הרגל הם עיגולים של 9 פיקסלים, ההיכל והמזבח מלבנים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hayei.js:168-176" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:566-581" }
+      ],
+      "child_impact_he": "המסך נקי ונעים ושפת הפריטים (כד, סל, נזיר) קריאה. אבל זה לוח משחק ולא הר הבית: אין נפח, אין הדמויות של המשחק, וההיכל הוא מלבן לבן. אחרי העולם התלת־ממדי זה מרגיש כמו מסך מנותק.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/ulam/hayei.js:168 (person) ; shared.md §8: ulam = 2D procedural art",
+      "fix_he": "החלטה של בעל המשחק אם משחקי האולם פטורים מהכלל התלת־ממדי. אם לא: מבט על של ההר האמיתי במצלמה מלמעלה עם הדמויות של המשחק. אם כן: לפחות דמויות גדולות פי 2 עם צורה של אדם, וההיכל והמזבח עם הצללה ופרטים.",
+      "retest_he": "צילום 800×360 באמצע יום: אפשר לזהות אדם ולא עיגול, ולהבדיל אבן, זהב ומים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת הצליל מתמוטטת: בנייה טובה ופקק נשמעים אותו דבר, וסיום רגיל שקט",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/base.js:82" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:96,111,167,168,118,177-184" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.sounds = rope, thud×6" }
+      ],
+      "child_impact_he": "כל חוליית חבל משמיעה thud, וגם פקק בשער הצר משמיע thud. נגמר החבל ונעלמה קבוצה: שניהם m3fail. הצבת שדרוג שקטה, וסיום ביום האחרון בציון רגיל או טוב בלי צליל. הילד לא יכול לשמוע שמשהו השתבש.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82 (ALIAS: place→thud, stuck→m3fail, build חסר)",
+      "fix_he": "צליל משלו לכל אירוע: חוליה (קליק חבל קצר), פקק (המולת קהל), טבעת (אנחה), חבל נגמר (חבטה ריקה), שדרוג (build), וסיום (win3 לכל ציון שאינו כישלון).",
+      "retest_he": "יומן הצלילים במשחק עם פקק, הצבת שדרוג וסיום 'טוב': ארבעה שמות שונים, ואף אחד לא חסר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין עזרה ברמה 1 ולכן אין עזרה שיורדת; פונקציית הרמז קיימת ולא בשימוש",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:314-335" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:288-298" },
+        { "type": "measure", "ref": "levels=[]" }
+      ],
+      "child_impact_he": "ילד שקבוצה שלו עומדת ולא מבין למה (חבל נגד הזרם) רואה רק טבעת קהל שגדלה. אין צל של המסלול הנכון כמו בכלל 34. רמות 2–4 לא צולמו, אז אי אפשר לראות שהן נבדלות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1: כשקבוצה עומדת 6 שניות, להראות את M.suggest כחבל שקוף. ברמה 2 אחרי 12 שניות, ברמה 3 ומעלה בלי. ולצלם את רמות 2–4.",
+      "retest_he": "ברמה 1 משאירים קבוצה בלי דרך: אחרי כמה שניות מופיע מסלול שקוף. ברמה 3 הוא לא מופיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל חזרה על רמה היא אותו יום בדיוק, ושום דבר לא נשאר בהר",
+      "dim": 14,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:100-124" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:412-421" }
+      ],
+      "child_impact_he": "בפעם השנייה הקבוצות מגיעות באותם שערים ובאותן שניות. זה טוב לשיפור תוכנית, אבל אחרי 'מושלם' אין סיבה לחזור לרמה. והרשת שבנה נעלמת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "אחרי 'מושלם' לפתוח מצב 'יום חופשי' עם seed משתנה ושיא נפרד. ולהשאיר את החבלים של הריצה הטובה כמפה שמוצגת בכרטיס הרמה.",
+      "retest_he": "שתי ריצות של מצב חופשי נותנות לוח הגעות שונה; כרטיס רמה מראה את הרשת הטובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נגמר החבל' מסומן בקצה המסך הימני, רחוק מהאצבע",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:98,111,283-286" }
+      ],
+      "child_impact_he": "הילד גורר וכלום לא קורה מתחת לאצבע. הרעד היחיד הוא בערימת הסלילים בקצה הימני, ששם הוא לא מסתכל.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "גם קצה החבל שמתחת לאצבע נמתח ונקרע קצת לאחור, ובנוסף רעד הערימה.",
+      "retest_he": "גרירה עם 0 חבלים: רואים תגובה בקצה החבל תוך 100ms.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה טובה: חוק הימין ממסכת מידות הופך לחוק תנועה אמיתי, הפריט שהקבוצה נושאת הוא היעד שלה, טבעת הקהל שנסגרת אדם אחר אדם מראה בעולם שמשהו תקוע, ובחירת שדרוג בסוף יום (מדרגות רחבות או לוי בצומת) היא החלטה אמיתית.",
+    "worst": "רמה 1 בלי אתגר ועם דקה של צפייה, ובלי מונה בזמן המשחק. הילד לא יודע אם הוא מצליח עד הכרטיס האחרון.",
+    "prototype": "הגרפיקה: עיגולים במקום אנשים, ההיכל והמזבח מלבנים, ושפת צליל שבה בנייה ופקק נשמעים אותו דבר.",
+    "needs_live": [
+      "האם ילד מבין את חוק הימין מהקהל השקוף שהולך על החבל",
+      "האם קצה החבל 30px מעל האצבע מרגיש טבעי בטלפון",
+      "כמה משעממות 60 השניות של הצפייה ברמה 1",
+      "תדירות הפקקים והטבעות ברמות 2–4 והאם יש קיר קושי במעבר לרמה 2",
+      "עוצמת הצלילים והאם thud חוזר מצטבר בגרירה מהירה",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השער המזרחי מצויר תמיד סגור לעולי רגל",
+      "rule_or_source": "משנה מידות א, ג (חמשה שערים היו להר הבית... שער המזרחי)",
+      "verified": false
+    },
+    {
+      "claim_he": "הסרט 'עומדים צפופים ומשתחווים רווחים' מופיע כשרחבת הר הבית זורמת, אבל הנס נאמר על העזרה",
+      "rule_or_source": "משנה אבות ה, ה ('עומדים צפופים ומשתחווים רווחים') — view.js:169",
+      "verified": false
+    },
+    {
+      "claim_he": "מצורעים מביאים ציפורים ללשכת המצורעים; ציפורי הטהרה לא הובאו לשם",
+      "rule_or_source": "משנה מידות ב, ה (לשכת המצורעים: ששם מצורעים טובלין); ויקרא יד, ד-ז — view.js:500",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקת תכנון מסלולים אמיתית ומעוגנת במקור (חוק הימין), עם שפה חזותית חכמה של 'הפריט הוא היעד' וכישלון שנראה בעולם. אבל רמה 1 נפתרת בגרירה אחת ואז צפייה, אין מונה בזמן המשחק, הגרפיקה היא תרשים דו־ממדי עם עיגולים, ושפת הצליל לא מבחינה בין הצלחה לתקלה. לא מאושר."
+}

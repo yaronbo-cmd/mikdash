@@ -57,6 +57,7 @@ export function makeChotamot(o = {}) {
   /** the hand lifts: grade the vessel against its light line */
   M.stop = (v) => {
     const p = M.portion(); if (M.phase !== 'pour' || !p || p.graded[v] || p.fill[v] <= 0) return null;
+    if (p.fill[v] < M.target(v) * (1 - CH.GOLD)) return 'more';   // (27.12, the testers: a measure half empty was locked and given; one adds until the line)
     const d = Math.abs(p.fill[v] - M.target(v)) / Math.max(1, M.target(v));
     p.graded[v] = d <= CH.GOLD ? 40 : d <= CH.GOOD ? 20 : 10; M.emit({ k: 'line', v, d, g: p.graded[v] });
     if (CH.VESSELS.every((x) => p.graded[x])) {
@@ -140,7 +141,7 @@ export function makeMalbish(o = {}) {
 
 /* ───────── בית אבטינס ───────── */
 export const SAM = Object.freeze({ resin: { name: 'שרף', move: 'scrape' }, bark: { name: 'קליפה', move: 'pound' }, crystal: { name: 'גביש', move: 'circle' } });
-export const AV = Object.freeze({ T: 25, SEG: { 1: 6.2, 2: 4.2, 3: 3.1 }, GAIN: 0.06, CALL: 5, WIN: 0.7, FINE: 1 });
+export const AV = Object.freeze({ T: 25, SEG: { 1: 6.2, 2: 4.2, 3: 3.1 }, STROKES: 5 });
 /** which material is on top in the mortar along the grind (fixed by level and visit) */
 export function grindFor(lv, n) {
   const pool = lv === 1 ? ['bark', 'resin'] : ['resin', 'bark', 'crystal'];
@@ -148,34 +149,33 @@ export function grindFor(lv, n) {
   for (let i = 0; i < count; i++) seq.push(pool[(i * (lv === 3 ? 2 : 1) + n) % pool.length]);
   return { seg, seq, pool };
 }
+/** (27.12, the four testers: the grinding ended by the clock, also with no hand on it) NO CLOCK: each material comes to the top for a turn,
+ * and the turn passes only when its own strokes were made. The end = all of it is fine. */
 export function makeAvtinas(o = {}) {
-  const lv = o.lv | 0 || 1, n = o.n | 0, G = grindFor(lv, n);
-  const need = Object.fromEntries(G.pool.map((m) => [m, G.seq.filter((x) => x === m).length * G.seg]));
-  const M = base(o, { phase: 'grind', t: 0, seg: G.seg, seq: G.seq, pool: G.pool, fine: Object.fromEntries(G.pool.map((m) => [m, 0])), echoes: 0, calls: 0, lastCall: -9, answered: true });
-  // each material needs about 70% of its own time worked with the right move to turn to powder
-  M.rate = Object.fromEntries(G.pool.map((m) => [m, 1 / (need[m] * 0.7)]));
+  const lv = o.lv | 0 || 1, n = o.n | 0, G = grindFor(lv, n), zero = () => Object.fromEntries(G.pool.map((m) => [m, 0]));
+  const turns = Object.fromEntries(G.pool.map((m) => [m, G.seq.filter((x) => x === m).length]));
+  const M = base(o, { phase: 'grind', t: 0, seq: G.seq, pool: G.pool, fine: zero(), slips: zero(), ti: 0, work: 0, echoes: 0, calls: 0, lastCall: -9, answered: true });
   M.max = o.scoreless ? 0 : 40 * G.pool.length;
-  M.top = () => M.seq[Math.min(M.seq.length - 1, Math.floor(M.t / M.seg))];
-  M.tick = (dt) => {
-    if (M.phase !== 'grind') return null;
-    M.t += dt;
-    if (M.answered && M.t - M.lastCall >= AV.CALL && M.t < AV.T - 1) { M.lastCall = M.t; M.calls++; M.answered = false; M.emit({ k: 'call', t: M.t }); }   // (rule 67 r1, ChatGPT: the call waits for the answer, no hidden window)
-    if (M.t >= AV.T) return finish();
-    return M.top();
-  };
+  M.top = () => M.seq[Math.min(M.seq.length - 1, M.ti)];
+  /** the call is for pounding only (one word at a time) */
+  const call = () => { if (SAM[M.top()].move !== 'pound') { M.answered = true; return; } M.lastCall = M.t; M.calls++; M.answered = false; M.emit({ k: 'call', t: M.t }); };
+  M.tick = (dt) => { if (M.phase !== 'grind') return null; if (!M.t) call(); M.t += dt; return M.top(); };
+  /** how much of the whole work is done, 0..1 */
+  M.share = () => (M.done ? 1 : (M.ti + Math.min(1, M.work)) / M.seq.length);
   /** a stroke of the pestle: move = scrape | pound | circle, w = how much (1 per stroke) */
   M.stroke = (move, w = 1) => {
     if (M.phase !== 'grind') return null;
     const m = M.top(), right = SAM[m].move === move;
-    let k = w * (right ? 1 : 0.15);
-    if (move === 'pound' && !M.answered) { M.answered = true; M.echoes++; k *= 2; M.emit({ k: 'echo' }); }
-    M.fine[m] = Math.min(1.2, M.fine[m] + k * M.rate[m] * 0.4);
-    if (!right) M.emit({ k: 'slide', m, move });
+    let k = right ? w : 0;
+    if (move === 'pound' && right && !M.answered) { M.answered = true; M.lastCall = M.t; M.echoes++; k *= 2; M.emit({ k: 'echo' }); }
+    if (!right) { M.slips[m]++; M.emit({ k: 'slide', m, move }); return M.fine[m]; }
+    const was = Math.min(1, M.work); M.work += k / AV.STROKES; M.fine[m] = Math.min(1, M.fine[m] + (Math.min(1, M.work) - was) / turns[m]);
+    if (M.work >= 0.999) { M.work = 0; M.ti++; if (M.ti >= M.seq.length) return finish(); M.emit({ k: 'turn', m: M.top() }); call(); }
     return M.fine[m];
   };
   function finish() {
     M.phase = 'done'; M.done = true;
-    for (const m of M.pool) { const f = M.fine[m]; M.add(f >= 0.95 ? 40 : f >= 0.65 ? 20 : 10, m); }
+    for (const m of M.pool) { const e = M.slips[m]; M.fine[m] = 1; M.add(e <= 2 ? 40 : e <= 5 ? 20 : 10, m); }
     M.emit({ k: 'powder', amount: M.amount() }); M.emit({ k: 'done' }); return 'done';
   }
   M.amount = () => +(M.pool.reduce((s, m) => s + Math.min(1, M.fine[m]), 0) / M.pool.length).toFixed(2);

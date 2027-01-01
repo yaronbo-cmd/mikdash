@@ -225,6 +225,7 @@ function mapScreen(ctx) {
 export function goalLines(G, best) {
   const box = el('div', 'u-goals');
   for (const [k, cls] of [['ok', 'silver'], ['good', 'gold'], ['perfect', 'perf']]) {
+    if (!G[k]) continue;   // a row with nothing to say is no row (the book)
     const got = gi(best) >= gi(k);
     // ── u148 r4 ── a module's goals with `big` (shayara) set the perfect line larger, line by line ('\n': "בלי לאבד לב" / "36 נקודות · ציד משולש")
     box.appendChild(el('div', `u-gl ${cls}${got ? ' got' : ''}${G.big && k === 'perfect' ? ' two' : ''}`, `<b>${GRADE_HE[k]}${k === 'perfect' ? '!' : ''}</b><span>${esc(G[k] || '')}</span>${got ? '<i>✓</i>' : ''}`));

@@ -1,0 +1,221 @@
+{
+  "row": "s9:fill1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי (לאן להניח כל מטען) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h132/fill-model.js:132-166 (הזרימה, ההתמוטטות ולשונות המד תלויות באזור שנבחר)"},
+        {"test_he": "יש החלטה אמיתית ברמה 1, שהיא הרמה שכל ילד משחק בסבב הראשון", "result": "fail", "evidence": "code:src/game/h132/fill.js:285 (יד הרמז מוצגת לכל מטען ברמה 1, עם המהלך הטוב ביותר מ-advise) + code:src/game/h132/model.js:11 (סבב 1 הוא fill1) + measure:profiles.pc.play.events (הרובוט קיבל 'מושלם!' על כל מטען ו-3 כוכבים)"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg (שורה 'גררו מזחלת אל אזור' ויד שמצביעה על המזחלת)"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "guess: סימולציה של המודל הטהור (fill-model.js) מחוץ למשחק: הנחה אקראית לגמרי נותנת בממוצע 688 מתוך 1000 ברמה 1 ו-610 ברמה 2; לשים הכול במרכז נותן 530 וכוכב אחד. מינימום 10 נקודות למטען (fill-model.js:38) דוחס את הסולם"},
+        {"test_he": "מצב המשחק קריא לעין: גובה האזורים ולשונות המד", "result": "fail", "evidence": "still:phone/18-end-budget.jpg (אחרי 10 מטענים פני המילוי משטח כהה אחיד, הלשונות זעירות) + code:src/game/h132/fill3d.js:28-37 (אותו חומר ללשון בכל המצבים, ההבדל רק באורך)"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: לפי האיפיון ניסיון חוזר מהקישור של העבודה; לא צולם"},
+        {"test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h132/fill.js:181-198 (אותה מחוות גרירה אחת 20 פעמים; כלל 22 דורש 2-3 מחוות שונות)"},
+        {"test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "code:src/game/h132/fill.js:168,215-221 (pick חסום בזמן הנחיתה: עד כ-1.9 שניות לסל גדול, כפול 20 מטענים)"}
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט מיד", "result": "pass", "evidence": "code:src/game/h132/fill.js:184 (בלחיצה המזחלת עוברת לגרירה וצליל גירוד) + code:fill.js:190 (האזור מואר בירוק בזמן הגרירה)"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h132/fill.js:168 (אין הרמה של המזחלת הבאה עד שהפורקים גמרו, fall+0.3+0.5 שניות)"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h132/fill.js:243-254 (צליל לפי סוג המטען, אבק, רעידה, +40 והמילה) + still:pc/09-hit.jpg"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "measure:profiles.pc.play.events (20 קריאות 'quick מושלם!' ברצף, אחת לכל מטען) + code:src/game/h132/fill.js:254. 'מושלם' הוא הציון הרגיל ולא רגע נדיר; השכבה הישרה, ההישג האמיתי, מקבלת מילה דומה"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h132/fill.js:298 + still:pc/20-burst-end-1.jpg"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/10-burst-hit-1.jpg עד pc/17-burst-hit-8.jpg (ענן הזוהר מכסה את הסל והאזור לאורך כל 0.8 שניות הרצף, זמן משחק)"},
+        {"test_he": "לשון מד בסכנה מקבלת אזהרה לפני הנזק", "result": "pass", "evidence": "code:src/game/h132/fill.js:334-335 (חריקה מתגברת באזהרה ובסכנה) + code:fill.js:62-63 (נקישה בכל צעד של הלשון)"}
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h132/fill3d.js:180-200 (מזחלת מקופסאות, סל וגיגית מגליל פתוח בן 12 צלעות, אבנים מדודקהדרון בלי חלוקה) + still:pc/02-ready.jpg (המזחלת כ-40 פיקסלים ומוסתרת חלקית)"},
+        {"test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:phone/18-end-budget.jpg (המילוי משטח אפור־סגול חלק בלי מרקם אבן או תערובת) + code:src/game/h132/fill3d.js:34 (y9fTop צבע אחד חלק)"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h132/fill3d.js:174 (הרמפה קופסה אחת) + code:fill3d.js:127-134 (לשונות המד קופסאות) + still:pc/09-hit.jpg"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/18-end-budget.jpg (המזחלות ברמפה ולשונות המד כמה פיקסלים; אי אפשר להבחין בין סל גדול, קטן וגיגית)"},
+        {"test_he": "דמויות מהסט החדש ליד החפץ, עם אנימציית עבודה בקוד", "result": "pass", "evidence": "code:src/game/h132/fill.js:107,115,120 (הטיית הפורקים, משיכה במגרפה) + still:pc/09-hit.jpg"},
+        {"test_he": "הדמויות לא עומדות בלי עבודה", "result": "fail", "evidence": "still:phone/18-end-budget.jpg (שלושת המיישרים עומדים בתנוחת hold) + code:src/game/h132/fill.js:112,331 (חוזרים ל-hold אחרי 1.3 שניות של גריפה)"}
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h132/fill-model.js:53-57 (רמה 2 סדר מעורבב, רמה 3 פותחת בגיגית) + code:fill-model.js:124-128,194-200 (רמה 3: בחירה בין שתי מזחלות ושיירה)"},
+        {"test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (אין צילומים של רמה 2 ו-3)"},
+        {"test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h132/fill.js:285 (יד הרמז רק בניסיון החינם וברמה 1) + code:fill-model.js:34 (ספים סלחניים רק ברמה 1)"},
+        {"test_he": "רמה 2 מוסיפה מיומנות ולא רק מספר", "result": "fail", "evidence": "code:src/game/h132/fill-model.js:55 (רמה 2 היא רק סדר אחר באותם 4 מטענים; הכלל זהה)"},
+        {"test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: ברמה 1 היד מראה כל מהלך, ברמה 2 אין יד בכלל ומצב הגובה לא קריא לעין. סימולציה של המודל: הנחה אקראית ברמה 2 נותנת כוכב אחד ב-93% מהמקרים. קפיצה חדה צפויה, דורש בדיקה חיה"}
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h132/fill.js:184,190 (V.scrape)"},
+        {"test_he": "צליל להצלחה לפי החומר", "result": "pass", "evidence": "code:src/game/h132/fill.js:243 (חבטה לסל גדול, נקישה לסל קטן, שפיכה לגיגית)"},
+        {"test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h132/fill.js:254 (X.quick, צליל עולה לפי shared.md) + code:fill.js:267 (V.lock לשכבה ישרה)"},
+        {"test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h132/fill.js:255-256,324 (חריקה, אנקה בהתמוטטות, סדק בלוח מתנפח)"},
+        {"test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/h132/fill.js:298 (רק בסוף מושלם דרך X.perfect); בסוף לא מושלם לא נמצא צליל משלו בקוד העבודה"},
+        {"test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h129/sound129.js:40,47 (גירוד וחריקה הם לולאה אחת שמכוונים לה עוצמה); 20 'מושלם!' עם צליל עולה ברצף דורשים האזנה"},
+        {"test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:15,56"}
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h132/model.js:10-15 (רמה לכל ביקור, nextLevel)"},
+        {"test_he": "שיא אישי נשמר", "result": "pass", "evidence": "code:src/game/h132/model.js:248-251 (bestOf לכל רמה)"},
+        {"test_he": "התוצאה נשארת בעולם", "result": "pass", "evidence": "still:pc/24-burst-end-5.jpg (הגוש מלא) + code:src/game/h132/model.js:125-128 (לוחות מתנפחים וקנים נשמרים כפגמים בעולם)"},
+        {"test_he": "רואים שיפור", "result": "fail", "evidence": "still:pc/28-end.jpg, pc/29-after-end.jpg (כרטיס הסיום במסך כחול ריק מחוץ לעולם, '0 נקודות' בשני הצילומים אחרי ריצה מושלמת, 2 כוכבים כשהאירוע אמר 3)"},
+        {"test_he": "החוויה בביקור חוזר שונה", "result": "unknown", "evidence": "measure:levels[*].skipped (רמות 2 ו-3 לא צולמו)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ברמה 1 יד הרמז מראה כל אחד מ-20 המהלכים: אין פאזל בסבב הראשון",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/fill.js:283-291 (hintNext: S.free || lv === 1, היד מראה את המזחלת והאזור הכי טובים לכל מטען)"},
+        {"type": "code", "ref": "src/game/h132/model.js:11 (סבב 1, המסלול הראשי, משוחק ברמה 1)"},
+        {"type": "measure", "ref": "profiles.pc.play.events: 20 פעמים 'מושלם!' ו-5 שכבות ישרות; freezes: 'end fill1 stars 3'"}
+      ],
+      "child_impact_he": "הילד גורר לאן שהיד מצביעה, 20 פעמים, ומקבל 'מושלם!' על הכול. הוא לא מחליט כלום ולא לומד את חוק האיזון. זה מילוי טופס, לא הארד פאן.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 יד רק לשני המטענים הראשונים, ואחר כך רק צל יעד אחרי שגיאה (למשל לשון באזהרה). השאר החלטה של הילד.",
+      "retest_he": "רובוט שלא קורא את advise ברמה 1 מקבל פחות מ-3 כוכבים בהנחה אקראית; היד לא מופיעה אחרי המטען השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מצב המשחק לא קריא: גובה האזורים כמעט לא נראה, ולשונות המד זעירות ובאותו צבע בכל מצב",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/18-end-budget.jpg"},
+        {"type": "still", "ref": "pc/09-hit.jpg"},
+        {"type": "code", "ref": "src/game/h132/fill3d.js:34 (משטח חלק בצבע אחד)"},
+        {"type": "code", "ref": "src/game/h132/fill3d.js:36-37 (אותו חומר לקצה הלשון בטוב, באזהרה ובסכנה)"}
+      ],
+      "child_impact_he": "ברמה 2 ו-3, בלי יד, הילד לא רואה איזה אזור נמוך ואיזו דופן בלחץ. הוא מנחש. סף 'שכבה ישרה' של רבע יחידה בלתי נראה בכלל מגובה המצלמה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "קווי מפלס (חריצים) על הדפנות הפנימיות ליד כל אזור, צל או קו מים שמראה שקע וגבשושית, לשון גדולה פי 2 בטלפון שמתעקמת או נסדקת לעין בסכנה (לא צבע צהוב, אלא צורה).",
+      "retest_he": "בצילום טלפון 800×360 באמצע שכבה אפשר לומר איזה אזור הכי נמוך ואיזו לשון בסכנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותה גרירה אחת 20 פעמים ברצף",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/fill.js:181-198 (מחווה אחת: גרירת מזחלת לאזור)"}
+      ],
+      "child_impact_he": "אחרי שכבה אחת הילד עושה את אותה תנועה עוד 16 פעמים. כ-85 שניות של אותה פעולת יד, בלי צעד שני (כלל 22).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "צעד שני במחווה אחרת: למשל משיכה כלפי מטה להטיית הגיגית (כמה לשפוך), או גריפה בהחלקה של אזור גבוה לפני סגירת השכבה.",
+      "retest_he": "בקוד ובצילום: לפחות שתי מחוות שונות בכל שכבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד דחוס: הנחה אקראית מקבלת 60-70% מהנקודות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/fill-model.js:38 (מינימום 10 למטען גם בסכנה)"},
+        {"type": "guess", "ref": "סימולציה של fill-model.js בלבד: אקראי 688/1000 ברמה 1, 610 ברמה 2; הכול במרכז 530 וכוכב אחד"}
+      ],
+      "child_impact_he": "ילד שזורק מטענים בלי לחשוב מקבל ניקוד דומה לילד שמתכנן. ההבדל נראה רק בכוכבים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "10 בסכנה ל-0, ו-20 באזהרה ל-10; משקל גדול יותר לבונוס שכבה.",
+      "retest_he": "סימולציה: אקראי מתחת ל-40% מהמקסימום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מושלם!' על כל מטען טוב: החגיגה לא אומרת כלום",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.play.events: 20 קריאות 'quick מושלם!'"},
+        {"type": "code", "ref": "src/game/h132/fill.js:254"}
+      ],
+      "child_impact_he": "'מושלם!' קופץ 20 פעמים. ברגע האמיתי, שכבה ישרה, המילה כבר שחוקה.",
+      "systemic": true, "layer": "feedback", "shared_code": "director.js quick() :850-903 (לפי shared.md)",
+      "fix_he": "על מטען 40 רק +40 וצליל; 'מושלם!' שמור לשכבה ישרה, עם הבזק שמטפס על הדפנות.",
+      "retest_he": "ביומן האירועים מספר ה'מושלם!' שווה למספר השכבות הישרות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ענן הזוהר מכסה את הסל ואת האזור כמעט שנייה",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "pc/10-burst-hit-1.jpg … pc/17-burst-hit-8.jpg"},
+        {"type": "still", "ref": "phone/08-burst-hit-1.jpg … phone/15-burst-hit-8.jpg"}
+      ],
+      "child_impact_he": "בדיוק כשהמטען נוחת והחומר זורם, הילד לא רואה את הזרימה, שהיא המידע שהוא צריך להחלטה הבאה.",
+      "systemic": true, "layer": "feedback", "shared_code": "director.js hit()/quick() (לפי shared.md)",
+      "fix_he": "להעביר את הזוהר לשפת האזור או מעליו, ולקצר לפחות מ-0.4 שניות.",
+      "retest_he": "ברצף הפריימים הזרימה נראית מהפריים השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהשחקן פועל עליהם בנויים מפרימיטיבים גסים, והמילוי משטח חלק בלי חומר",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/fill3d.js:180-200 (מזחלת קופסאות, גליל 12 צלעות, אבנים מדודקהדרון)"},
+        {"type": "code", "ref": "src/game/h132/fill3d.js:172-176 (רמפה קופסה)"},
+        {"type": "still", "ref": "pc/02-ready.jpg"},
+        {"type": "still", "ref": "phone/18-end-budget.jpg"}
+      ],
+      "child_impact_he": "הסל והגיגית נראים ככתם צהוב קטן; אי אפשר לדעת מראש אם מגיע סל כבד או גיגית רטובה. הגוש עצמו נראה כמו רצפה אפורה ולא כמו אבנים ותערובת.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "סל קלוע עם מרקם, גיגית חישוקים עם תערובת מבריקה, אבנים מעוגלות; מרקם אבנים ותערובת על פני המילוי שמשתנה לפי מה שנכנס לכל אזור. להגדיל את המזחלת הראשונה על הרמפה.",
+      "retest_he": "בצילום טלפון אפשר להבחין בין שלושת סוגי המטען ובין אזור של אבנים לאזור של תערובת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המיישרים עומדים רוב הזמן",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/18-end-budget.jpg"},
+        {"type": "code", "ref": "src/game/h132/fill.js:112,331"}
+      ],
+      "child_impact_he": "שלושה אנשים עם מגרפות עומדים על הגוש ומסתכלים (כלל 5).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "גריפה איטית ומתמדת של האזורים שהשתנו, לא רק 1.3 שניות אחרי גיגית.",
+      "retest_he": "בכל צילום באמצע עבודה לפחות שני מיישרים בתנוחת גריפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הסיום במסך כחול מנותק, עם '0 נקודות' אחרי ריצה מושלמת",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/28-end.jpg"},
+        {"type": "still", "ref": "pc/29-after-end.jpg"},
+        {"type": "measure", "ref": "profiles.pc.freezes[1].why='end fill1 stars 3'"}
+      ],
+      "child_impact_he": "אחרי הגוש המלא הילד מועבר לחדר כחול ריק, רואה 0 נקודות ו-2 כוכבים. התגמול נעלם (כללים 1 ו-19).",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "כרטיס קטן מעל הגוש בעולם; לוודא שספירת הנקודות מגיעה לערך האמיתי.",
+      "retest_he": "צילום הסיום מראה את הגוש מאחורי הכרטיס, ואת הנקודות והכוכבים האמיתיים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "חוקי האיזון עצמם טובים: זרימת התערובת, לשון מד לכל דופן, כיס חלש ובחירה בין שתי מזחלות ברמה 3 יוצרים פאזל אמיתי עם תכנון (fill-model.js).",
+    "worst": "בסבב הראשון, ברמה 1, היד מראה כל מהלך, ומצב הגובה לא קריא לעין. הילד גורר 20 פעמים לאן שמראים לו ושומע 'מושלם!' 20 פעמים.",
+    "prototype": "מזחלות, סלים, גיגיות, רמפה ולשונות מד מקופסאות וגלילים גסים; המילוי משטח אפור חלק; כרטיס סיום בחדר כחול.",
+    "needs_live": [
+      "האם ילד מבין מהלשונות לבד ברמה 2 (בלי יד)",
+      "תחושת המשקל של הסל הגדול מול הקל",
+      "עוצמת החריקה וההצטברות של 20 צלילי 'מושלם'",
+      "האם המתנה של כ-1.5 שניות אחרי כל מטען מרגישה כזמן מת",
+      "האם כרטיס הסיום באמת מראה 0 נקודות בזמן אמת",
+      "רמות 2 ו-3 לא צולמו בכלל"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "החוקים מאחורי המשחקון טובים ויש בהם פאזל אמיתי, אבל בסבב הראשון יד הרמז מראה כל מהלך, והגובה והלשונות לא קריאים לעין, כך שאין החלטה. 'מושלם!' על כל מטען, גרירה אחת 20 פעמים, וחפצים מפרימיטיבים גסים. לא מאושר."
+}

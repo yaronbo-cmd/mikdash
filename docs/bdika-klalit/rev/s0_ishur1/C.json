@@ -1,0 +1,260 @@
+{
+  "row": "s0:ishur1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מקום הסמכים, יתדות, עומס)", "result": "pass", "evidence": "code:src/game/h140/m-ishur.js:20-26 (הקיבולת לפי מקום הסמכים והיתדות) ; still:pc/10-miss.jpg (סמכים ב-1 ו-3: האבן נסדקת)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h140/act-ishur.js:77 (שורת הוראה של 13 מילים); still:phone/02-ready.jpg ; למה דווקא 70 ומה הניסוי מוכיח לא מוסבר (m-ishur.js:6 'the target 70 (an illustration)')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h140/act-ishur.js:167 (יד־הרמז מובילה את הסמכים בדיוק למקומות 2 ו-4, הפתרון הנכון) ; code:src/game/h140/m-ishur.js:25 (יתד רק מעלה קיבולת, אין לה מחיר: תמיד תוקעים) ; code:src/game/h140/m-ishur.js:85 (הצבע תלוי רק בסידור, לא בדיוק המשיכה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h140/m-ishur.js:77-83 (סדק = ניסיון חוזר חינם, הסידור נשאר) ; still:pc/18-miss-2s.jpg" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h140/m-ishur.js:43 (רמה 1: ניסוי אחד בלבד) ; measure:profiles.phone.play.scriptLog (placed → loaded → end)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה, אין זמן מת", "result": "pass", "evidence": "code:src/game/h140/m-ishur.js:72-75 (המתנה של 0.8 שנ' בפס היעד היא חלק מהמכניקה)" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[7].firstStateChange.dGameMs=48 (מחוון) ; inputs[0] ~1063ms הוא משך הגרירה של הרובוט, לא שיהוי ; בלי כרטיס מסך" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h140/act-ishur.js:89 (הסמכים נעולים רק כשיש עומס על האבן, וזה חלק מהניסוי)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h140/act-ishur.js:140 (טקסט 'מחזיקה! ירוק', צליל tier, רטט, ניצוצות) + code:src/game/h139/act3d.js:80 (X.hit, X.quick)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h140/m-ishur.js:52 (ירוק=gold 40, צהוב=good 20, אדום=ok 10) ; code:src/game/h140/act-ishur.js:140 (רק ירוק מקבל ניצוצות ו-tier)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:phone/09-play-after-load2.jpg (מסך 'מושלם!' אחרי הניסוי האחרון, בסוף המשחקון) ; measure:profiles.phone.play.events (perfect screen עם end)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/14-hit.jpg (כדורי אור מכסים את מרכז האבן) ; burst-hit-pc.jpg: המעבר לסוף מגיע מיד, ורצף הפריימים מושפע מזמן קיר" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h140/act-ishur.js:43-66 (האבן, הסמכים, היתדות, המשקל, החבל: כולם A.box בצבע אחיד) ; still:pc/13-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת וזהב נבדלים", "result": "fail", "evidence": "still:phone/14-L2-ready.jpg (חצי ה'זהב' נראה כקרש צהוב-חום) ; code:src/game/h140/act-ishur.js:41 (חומרים שונים רק בצבע, בלי טקסטורה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h140/act-ishur.js:168 (סימון יתד = אימוג'י 📌 / ◯ על הקנבס) ; :173 (דלי סיד = אימוג'י 🪣) ; :226 (השמש = קובייה זוהרת) ; :68 (הסדק = ארבעה מקלות מרחפים) ; still:phone/14-L2-ready.jpg (ריבוע צהוב בשמיים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg (האבן, הסמכים והמסגרת קריאים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "na", "evidence": "code:src/game/h140/act-ishur.js:69 (X.kohen(false): הכוהן יוצא לפי כלל 62; אין צוות ליד המתקן, המשקל יורד לבד)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "pass", "evidence": "still:phone/14-L2-ready.jpg (קיר מסתובב) ; still:phone/17-L3-ready.jpg (אבן עליונה, תפר, שקעי קשירה, שני ניסויים) ; code:src/game/h140/m-ishur.js:9-16" },
+        { "test_he": "העזרה יורדת ברמות הבאות", "result": "fail", "evidence": "code:src/game/h140/act-ishur.js:167 (רמה 1: היד מראה את הפתרון) ; :169 (רמה 3: היד גוררת את האבן בדיוק אל התפר, שהוא הפתרון) ; :126 (אחרי התפר הטקסט אומר מה הצעד הבא)" },
+        { "test_he": "הקושי עולה מרמה לרמה", "result": "fail", "evidence": "code:src/game/h140/m-ishur.js:12,106 (רמה 2: 'Always exact', אין אפשרות להיכשל; חלון סיבוב רחב ±10° מתוך 0–90) ; measure:levels[0].play.scriptLog (רמה 2 הסתיימה בלי טעות)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h140/m-ishur.js:28-33 (ברמה 3: תפר + שתי יתדות = 110 בשני הניסויים, ירוק תמיד) ; measure:levels[1].play.scriptLog (ירוק, ירוק)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/h140/act-ishur.js:116,119,139,140,143 (stone, swoosh, crack, tier, fanfare) ; code:src/game/audio.js:446 (stone), :185 (crack), :287 (tier)" },
+        { "test_he": "צליל לא חוזר על עצמו לכל דבר", "result": "fail", "evidence": "code:src/game/h140/act-ishur.js:116,119,123,126,140 (אותו 'stone' להנחת סמך, ליתד, ליתד קשירה, לאבן עליונה ולמעבר בצהוב/אדום)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:80 + code:src/game/h140/act-ishur.js:140 (במעבר ירוק: good + צליל quick + tier + צליל X.hit באותו פריים) ; דורש שמיעה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:609-615 (muted נשמר ב-bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h140/m-ishur.js:20-26,28-33 (הפתרון קבוע ואחד, בלי הגרלה ובלי מדד דיוק) ; measure:profiles.phone.play.scriptLog (40 מתוך 40 בניסיון הראשון)" },
+        { "test_he": "רואים שיפור / תוצאה נשארת בעולם", "result": "pass", "evidence": "still:phone/11-play-end.jpg (האבן עם פס ירוק נשארת על המתקן בעולם) ; code:src/game/h140/act-ishur.js:15" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יד־הרמז מראה את הפתרון עצמו: הפאזל נעלם",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:167 (היד גוררת את סמך 0 למקום 2 ואת סמך 1 למקום 4, הסידור היחיד שנותן ירוק)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:169 (ברמה 3 היד גוררת את האבן אל התפר, הפתרון)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:119,126 (הטקסט אומר לתקוע יתדות; יתד אף פעם לא מזיקה, m-ishur.js:25)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מעתיק את מה שהיד עושה ומקבל ירוק בלי לחשוב. ההחלטה היחידה במשחקון (איפה לשים סמכים) ניתנת לו מראש. אין רגע של 'הבנתי!'.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "היד מדגימה רק את המחווה (גרירה למקום כלשהו, למשל 1), לא את התשובה. ליתד לתת מחיר (מספר יתדות מוגבל, או יתד שמונעת הזזה) כדי שתהיה החלטה. ברמה 3 היד מדגימה גרירה בלי יעד.",
+      "retest_he": "ילד חדש ברמה 1: כמה ניסיונות עד ירוק; ביומן: האם הסידור הראשון הוא 2-4 עם יתדות בגלל היד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל החפצים שהשחקן נוגע בהם הם קופסאות חשופות בצבע אחיד",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:43-66 (אבן, סמכים, יתדות, משקל, חבל, מסגרת: A.box)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:217-226 (קיר הדוגמה, חצי הזהב, הסיד, השמש: A.box)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:54 (A.box = BoxGeometry + MeshStandardMaterial חלק)" },
+        { "type": "still", "ref": "pc/13-play-mid.jpg" },
+        { "type": "still", "ref": "phone/17-L3-ready.jpg" }
+      ],
+      "child_impact_he": "האבן נראית כמו לבנת פלסטיק, הסמכים כמו קוביות עץ של צעצוע. אין תחושה של אבן כבדה שמחזיקה משקל, ולכן גם הסדק לא מפחיד.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54",
+      "fix_he": "אבן מסותתת עם שוליים וטקסטורה (כמו באבני העולם), סמכי עץ עם סיבים וקצוות חתוכים, משקל = אבן אמיתית בחבל עם גלגלת. להוסיף ל-act3d ערכת חפצים משותפת (אבן, קורה, יתד) שכל משחקוני השלב משתמשים בה.",
+      "retest_he": "צילום pc/13 ו-phone/02 חדשים: אבן וסמכים עם חומר מזוהה במרחק העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימנים דו־ממדיים במקום חפצים: אימוג'י 📌 ליתד, 🪣 לסיד, שמש מקובייה, סדק ממקלות",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:168 (📌 / ◯ מצוירים מתחת לסמך)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:173 (🪣)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:226 (השמש = קובייה 0.9)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:68 (הסדק = 4 מקלות כהים מול האבן)" },
+        { "type": "still", "ref": "pc/10-miss.jpg (הסדק נראה כסימן 'ʌʌ' שמרחף מול אבן שלמה)" },
+        { "type": "still", "ref": "phone/14-L2-ready.jpg (ריבוע צהוב בשמיים)" }
+      ],
+      "child_impact_he": "נעץ משרדי אדום במקום יתד עץ, ודלי אימוג'י על קיר אבן. הסדק לא נראה בתוך האבן אלא כמו סימן שצויר עליה, אז הכישלון לא מרגיש אמיתי.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "יתד עץ תלת־ממדית שנכנסת לבסיס (קיימת כבר ב-S.pegs, להסיר את האימוג'י). כף סיד ממשית ביד. שמש = כיוון אור וצל, לא קובייה. סדק = קו שבור על פני האבן (decal או חלוקת האבן לשניים לרגע).",
+      "retest_he": "צילום אחרי יתד ואחרי סדק: אין אימוג'י, הסדק על פני האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעט מדי עבודה: רמה 1 היא חמש פעולות וניסוי אחד",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-ishur.js:43 (רמה 1: tests=['top'], ניסוי יחיד)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs: 5 קלטים מהתחלה ועד 'מושלם!'" },
+        { "type": "measure", "ref": "profiles.phone.play.events: hit ב-13198ms, end ב-15470ms" }
+      ],
+      "child_impact_he": "שתי גרירות, שתי הקשות ומשיכה אחת, ונגמר. אין תחושה שבנית או בדקת משהו; לפני שהבנת מה קורה כבר מסך הסיום. מעבר בצהוב או באדום מסיים את המשחקון בלי אפשרות לשפר בתוך אותו ניסיון.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כמה אבנים בסדרה (יחידה שלמה, כלל 28) עם אורך ומשקל שונים, כך שהסידור הנכון משתנה. אחרי מעבר לא ירוק: להציע 'נסו לחזק' לפני הסיום.",
+      "retest_he": "ספירת פעולות ומשך משחקון ברמה 1 ביומן האירועים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשיכה במחוון היא לא מיומנות: הצבע תלוי רק בסידור, והמחוון יושב בצד המסך",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-ishur.js:73,85 (עוברים בכל עומס בטווח 65–75, והצבע = עומס/קיבולת, כלומר רק הסידור קובע)" },
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:87,163 (מחוון אנכי בפינה הימנית)" },
+        { "type": "still", "ref": "pc/13-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד מושך פס בצד עד קו זהוב ומחכה. זה לא מרגיש כמו להוריד משקל כבד, ואין שום הבדל בין משיכה זהירה למשיכה גסה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:22 (DP.slider, מחוון פינתי של act3d)",
+      "fix_he": "לגרור את החבל או את המשקל עצמו בעולם, עם איחור של משקל (כלל 21). לתת ציון גם לאופן ההורדה: הורדה חלקה = מהודר, קפיצה מעל הקיבולת לרגע = סדק קטן.",
+      "retest_he": "צילום רגע ההורדה: האצבע על החבל או המשקל, לא על פס בצד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקושי לא עולה: רמה 2 בלי כישלון, וברמה 3 התשובה מובנת מאליה",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-ishur.js:12,106 (רמה 2 'Always exact')" },
+        { "type": "code", "ref": "src/game/h140/m-ishur.js:28-33 (רמה 3: תפר + שתי יתדות = 110 בשני הניסויים)" },
+        { "type": "measure", "ref": "levels[1].play.scriptLog (ירוק, ירוק, בלי סדק)" },
+        { "type": "still", "ref": "phone/15-L2-play-mid.jpg (רמה 2 הסתיימה בתוך 26 שניות)" }
+      ],
+      "child_impact_he": "רמה 2 קלה יותר מרמה 1: מסובבים עד 60–80 מעלות, מושכים, מקישים. ברמה 3 הניסוי השני הוא אותה משיכה בדיוק. אין רגע שבו הילד מרגיש שהשתפר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 2: חלון אור צר שתלוי בשעה (השמש זזה), ולקיחת סיד בכמות מוגבלת. ברמה 3: מספר יתדות מוגבל, כך שצריך לבחור בין הדחיפה לעומס המוסט. להוריד את יד־הרמז ברמות 2–3.",
+      "retest_he": "יומן רמות 2 ו-3 עם ילד: לפחות כישלון אחד ושיפור בניסיון הבא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין סיבה לחזור: פתרון אחד קבוע, ניקוד מלא כבר בפעם הראשונה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-ishur.js:20-26 (טבלת קיבולת קבועה, בלי הגרלה ובלי שינוי בין ביקורים)" },
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog (pts 40 מתוך max 40 בניסיון הראשון)" }
+      ],
+      "child_impact_he": "מי שפתר פעם אחת יודע את התשובה לתמיד. ביקור שני הוא אותה פעולה בדיוק בלי שום אתגר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "אבן אחרת בכל ביקור (אורך, משקל, אבן סדוקה), ומדד שיא אישי (למשל הכי מעט יתדות לירוק).",
+      "retest_he": "שני ביקורים רצופים: הפתרון הנכון שונה ביניהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה בצעד מושלם היא 'מדויק!' ולא 'מושלם!'",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.quick(at, 'מדויק!'))" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 'quick מדויק! 1'" }
+      ],
+      "child_impact_he": "שתי מילים שונות להצלחה מושלמת במשחקונים שונים. הילד לא לומד ש'מושלם!' הוא הפרס.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "להחליט על מילה אחת לפי כלל 64 ולהשתמש בה בכל act3d.",
+      "retest_he": "יומן: quick עם אותה מילה בכל המשחקונים של act3d.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל 'stone' לחמש פעולות שונות, וערימת צלילים ברגע הירוק",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-ishur.js:116,119,123,126,140" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (good + quick באותו פריים של tier)" }
+      ],
+      "child_impact_he": "תקיעת יתד, הנחת סמך ומעבר באדום נשמעים אותו דבר. ברגע ההצלחה כמה צלילים יחד עלולים להישמע כמו רעש.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "צליל עץ להנחת סמך, דפיקת פטיש ליתד, חריקה למעבר באדום. ברגע הירוק צליל אחד מוביל.",
+      "retest_he": "האזנה חיה לרצף ההצלחה ברמה 1.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של ניסוי עומס (כמו ריצת המבחן ב-Poly Bridge: מציבים תמיכות ואז מעמיסים) נותן משתנה אמיתי, והטעות נראית: האבן מתנדנדת, נסדקת, וחוזרים חינם עם הסידור. הפס הירוק נשאר על האבן בעולם.",
+    "worst": "הפאזל ניתן מראש: יד־הרמז גוררת את הסמכים בדיוק למקומות הנכונים ויתדות תמיד עוזרות. אחרי חמש פעולות זה נגמר, ורמה 2 בכלל לא יכולה להיכשל.",
+    "prototype": "הכול קופסאות בצבע אחיד: אבן, סמכים, משקל, קיר הדוגמה. נעץ 📌 ודלי 🪣 כאימוג'י, שמש מקובייה, סדק מארבעה מקלות. מחוון בפינה במקום חבל ומשקל.",
+    "needs_live": [
+      "האם ילד בלי הסבר מבין מה הניסוי בודק ולמה 70",
+      "תחושת המשקל בהורדה במחוון והאם ההמתנה של 0.8 שניות מורגשת",
+      "ערימת הצלילים ברגע הירוק ועוצמתם",
+      "האם ילד ירצה לשחק שוב אחרי שפתר",
+      "קריאות הרעד של האבן באדום (תנודה של 0.03) בתנועה אמיתית"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "רמז המשחק מייחס לחכמים שעל הזהב החלק הסיד מחליק ונופל. בגמרא (בבא בתרא ד ע\"א) החכמים אמרו להורדוס לא לצפות בזהב כי כך יפה יותר, ואין שם עניין של סיד.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ומה שאין לו מקור מסומן 'המחשה'. הקוד: src/game/h140/act-ishur.js:131",
+      "verified": false
+    },
+    {
+      "claim_he": "הכתובת 'שבקיה, דהכי שפיר טפי' וגם 'כגלי ים' הן מסוגיית בניין הורדוס. צריך לוודא שהשלב הוא בניין הורדוס ושאין ערבוב עם שיבת ציון.",
+      "rule_or_source": "כלל 40: בניין הורדוס, ולא לערבב פסוקים משיבת ציון. הקוד: src/game/h140/act-ishur.js:11,132,143",
+      "verified": false
+    },
+    {
+      "claim_he": "ערכי הקיבולת, יעד 70 וחלון האור 70±10 מעלות הם המחשה ולא מקור, אבל לא מסומנים כך לילד.",
+      "rule_or_source": "כלל 37; הקוד: src/game/h140/m-ishur.js:5-10 ('the target 70 (an illustration)')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "יש כאן רעיון טוב של ניסוי עומס עם משתנה אמיתי וטעות שנראית. אבל יד־הרמז נותנת את הפתרון, היתדות תמיד עוזרות, ורמה 1 נגמרת אחרי חמש פעולות; רמה 2 לא יכולה להיכשל. כל החפצים הם קופסאות בצבע אחיד ואימוג'י, וזה נראה כמו אב טיפוס."
+}

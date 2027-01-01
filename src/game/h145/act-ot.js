@@ -12,7 +12,9 @@
  *    line (the entrance pair), reads, and goes back. Five seconds.
  *  · THE NIGHT (§3.4) at a finished tablet: the rain spreads a dry stain into a longer streak — the rubbing stone, three rubs (a fix, 20);
  *    nothing to fix → "יבש" (40). */
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { paintBowl, seaSponge, rubStone, reedBrush } from '../olam/tnu-melacha.js';   // ── tzevet-10 ──
+import { OR } from '../olam/tnu-or.js';
+import { swapDmut, GOVA } from '../dmuyot/index.js';   // ── m168d ──
 import { act3d } from '../h139/act3d.js';
 import { makeWord, along, BRUSH } from './m-ot.js';
 import { TABLETS, tabletAt, B3 } from './ring.js';
@@ -145,6 +147,9 @@ export const OT_ACT = {
       }
       for (const L of W.letters) {
         for (const [node, n] of Object.entries(L.pools)) { if (!n) continue; const q = L.G.nodes[node] || L.G.nodes[(node.split(':')[1] && (L.segs.find((s) => s.id === node.split(':')[1]) || {}).a) || 't']; if (!q) continue; g.beginPath(); g.arc(L.x0 + q[0], L.y0 + q[1], 4 + n * 2.5, 0, Math.PI * 2); g.fillStyle = '#A80F14'; g.fill(); }
+        // ── bodkim ── (what is still missing in a letter he began blinks, when no paint runs)
+        if (!L.done && !L.flowing && S.step === 'paint' && L.segs.some((s) => s.wet.some((w) => w))) for (const s of L.segs) for (let c = 0; c < s.n; c++) if (!s.wet[c]) { const a = along(s.pts, c / s.n), b = along(s.pts, (c + 1) / s.n); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineWidth = gw * 0.9; g.strokeStyle = `rgba(255,214,90,${0.45 + 0.4 * Math.sin(S.t * 5)})`; g.stroke(); }
+        if (L.done && L.score < 40) { const a = Math.max(0, 1 - (S.t - (L.shineT || 0)) / 1.2); if (a > 0) { g.fillStyle = `rgba(255,220,120,${0.35 * a})`; g.fillRect(L.x0 - 6, L.y0 - 6, L.w + 12, 132); } }
         if (L.done && L.score === 40) { const a = Math.max(0, 1 - (S.t - (L.shineT || 0)) / 1.2); g.fillStyle = `rgba(255,220,120,${0.12 + 0.3 * a})`; g.fillRect(L.x0 - 6, L.y0 - 6, L.w + 12, 132); }
       }
       if (S.done) { const a = 0.25 + 0.2 * Math.sin(S.t * 4); g.fillStyle = `rgba(255,200,90,${a})`; g.fillRect(-10, -10, W.W + 20, W.H + 20); }
@@ -260,7 +265,7 @@ export const OT_ACT = {
     /* ═════════ 3. the border works: the foreigner (5 s) ═════════ */
     function figure(mat) {
       const g = new T.Group(); const body = new T.Object3D(); body.position.y = 0.85; g.add(body);   // ── m168o ── (old cylinder body deleted: only the pivots the act moves; the Meshy person below)
-      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: 2.2, y: 0 }); return g;   // ── m168d ── a Meshy person
+      const head = new T.Object3D(); head.position.y = 1.95; g.add(head); g.userData.head = head; g.userData.body = body; add(g); swapDmut(g, FIG_IDS[(FN++) % FIG_IDS.length], { height: GOVA.adam, y: 0 }); return g;   // ── m168d ── a Meshy person
     }
     function nakhriRun() {
       plane.position.set(...W3P(0, 0.505, 1.0));
@@ -401,18 +406,24 @@ export const OT_ACT = {
         if (S.rowShine && S.t - S.rowShine < 1.2) A.text('✦ חצי הדרך ✦', A.W / 2, 118, { px: 18 });
         // the shelf: the bowl, the sponge, the rubbing stone
         const TL = toolsAt(); A.rr(10, A.H - 100, 280, 92, 16, 'rgba(60,44,26,.55)');
+        if (OR) { paintBowl(A.g, TL.bowl.x, TL.bowl.y, TL.bowl.r); seaSponge(A.g, TL.sponge.x, TL.sponge.y, TL.sponge.r, S.brush.tool === 'sponge'); rubStone(A.g, TL.stone.x, TL.stone.y, 56, S.brush.tool === 'stone'); }   // ── tzevet-10 ──
+        else {
         A.disc(TL.bowl.x, TL.bowl.y, TL.bowl.r, '#6B4A2E', '#2A1A0E', 3); A.disc(TL.bowl.x, TL.bowl.y - 4, TL.bowl.r - 9, '#B5121A');
         A.disc(TL.sponge.x, TL.sponge.y, TL.sponge.r, S.brush.tool === 'sponge' ? '#F3E29A' : '#D9C67A', '#5A4A1A', S.brush.tool === 'sponge' ? 5 : 2);
         A.rr(TL.stone.x - 26, TL.stone.y - 18, 52, 36, 8, S.brush.tool === 'stone' ? '#E8E2D4' : '#BDB6A6', '#4A443A', S.brush.tool === 'stone' ? 5 : 2);
+        }
         // the brush at its place; its tip pales with three drops left; a waiting drop swells during the fill
         const b = S.brush; let bx = b.x, by = b.y;
         if (S.bowlAnim > 0) { const k = Math.sin((1 - S.bowlAnim / 0.5) * Math.PI); bx += (TL.bowl.x - bx) * k; by += (TL.bowl.y - by) * k; }
         if (b.tool === 'brush') {
+          if (OR) reedBrush(A.g, bx, by, b.n > 3 ? 1 : b.n > 0 ? 0.2 : 0); else {
           A.seg({ x: bx + 6, y: by - 70 }, { x: bx, y: by - 14 }, '#7A5230', 7); A.seg({ x: bx, y: by - 16 }, { x: bx, y: by - 2 }, '#3A2A1A', 9);
           const red = b.n > 3 ? '#C0161C' : b.n > 0 ? '#D9888A' : '#CFC4B0'; A.disc(bx, by, 6 + Math.min(4, b.n / 3), red, '#4A1010', 1.5);
+          }
           if (S.queued > 0 || (S.stream.on && S.stream.t > 0.3)) A.disc(bx, by + 8, 3 + Math.min(3, S.queued + 1), '#D0181E');
           if (S.kohen > 0) { const k = Math.sin(Math.min(1, S.kohen / 0.9) * Math.PI); A.disc(bx + 34, by - 18 + (1 - k) * 30, 16, '#6B4A2E', '#2A1A0E', 2); A.seg({ x: bx + 50, y: by - 10 + (1 - k) * 30 }, { x: bx + 86, y: by + 40 }, '#F4F1E8', 10); }
-        } else if (b.tool === 'sponge') A.disc(bx, by, 16, '#F3E29A', '#5A4A1A', 2);
+        } else if (OR && b.tool === 'sponge') seaSponge(A.g, bx, by, 18, false); else if (OR) rubStone(A.g, bx, by, 38, false);
+        else if (b.tool === 'sponge') A.disc(bx, by, 16, '#F3E29A', '#5A4A1A', 2);
         else A.rr(bx - 16, by - 11, 32, 22, 6, '#E8E2D4', '#4A443A', 2);
         if (S.stream.on) A.text('זרם · נגיעה סוגרת', A.W - 110, A.H - 40, { px: 14 });
       },

@@ -1,0 +1,176 @@
+{
+  "row": "midrash:shemot-8-1",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על שאלה ואז על תשובה (או להפך) עובד, כל קליק נקלט", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs (4 קליקים, לכל אחד צליל ui תוך 2-37ms) | code:src/game/midrash/games/shemot.js:69-93" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg זהה בבתים (52087) ל-pc/02-ready.jpg; measure:profiles.pc.controls.probes[wheel-out].after.look.u=0.6 — הגלגלת הזיזה את מצלמת העולם המוסתרת, לא משהו שהילד רואה" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0 | code: אין מאזין contextmenu ב-src/game/midrash ולא ב-src/game/ulam/kit.js:19-31 — קליק ימני על הקלף פותח את תפריט הדפדפן" },
+        { "test_he": "מקלדת לפעולות בסיס (בחירה, יציאה ב-Esc)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false) | code:src/game/midrash/games/common.js:17 (יציאה רק בכפתור ✕); רק Tab+Enter של הדפדפן עובד כי הקלפים הם <button> (kit.js:20)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-miss.jpg — קלפי שאלה ברוחב 779px וגובה 50px, רצועה ריקה של כ-280px מעל הלוח, אין hover | measure:profiles.pc.dom.controls (ms-c q box [809,399,779,50])" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess: צולם רק 1600×900 במחשב; בטלפון 800×360 ו-640×360 הלוח נראה שלם (sheet-phone.jpg)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "חידון DOM על קלף קלף, בלי מצלמה ובלי עולם תלת-ממדי. אין מה לזום אליו. הערה: הגלגלת כן מזיזה את מצלמת העולם שמתחת למסך (ממצא נפרד).",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב", "result": "na", "evidence": "code:src/game/midrash/index.js:57 (שכבת DOM במסך מלא, z-index 9000, העולם מוקפא מאחור)" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה / אין ריחוף ושקיעה / משקל מורגש", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js — לוח קלפים דו-ממדי, אין פיזיקה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות: ניחוש אקראי לא נספר", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:78,87 (רק ההכרעה הראשונה על פריט קובעת) | code:src/game/midrash/model.js:88 (10 נקודות פעם אחת לפריט) | code:src/game/midrash/model.js:98-99 (בונוס רק כהפרש מעל מה ששולם)" },
+        { "test_he": "אין פריט שנפתר מעצמו בשיטת האלימינציה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:32 — מסיחים רק עד 5 קלפי תשובה: בלוח של 4 שאלות יש מסיח אחד, ובלוח של 5 (סיבוב מלא של 10) אין מסיח בכלל, כך שהזוג האחרון נכון בלי ידע" },
+        { "test_he": "הכרעה נכונה אינה נענשת על פריט שלא נוגע בו", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:87 — זוג שגוי מסמן גם את השאלה שהתשובה שייכת לה כשגויה; still:pc/09-miss.jpg (שתי נקודות אדומות אחרי טעות אחת)" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "na", "evidence": "code:docs/specs/beit-midrash-he.md §1 — בית המדרש נכנס מכפתור במסך הבית לפי איפיון מאושר; לא תחנה בעולם" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "חידון; לא בונה דבר בעולם" },
+        { "test_he": "כלל 69: כלים, מנופים ופיגומים יורדים בסוף", "result": "na", "evidence": "אין כלים או פיגומים; still:pc/13-end-budget.jpg מסך קלפים בלבד" },
+        { "test_he": "ההתקדמות נשמרת (שליטה, פריטים, חזרות)", "result": "pass", "evidence": "code:src/game/midrash/index.js:211-216 (scoreRound ואז B.persist)" },
+        { "test_he": "ההתקדמות נשמרת אחרי טעינה מחדש", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "יציאה באמצע לא מוחקת מצב קודם", "result": "pass", "evidence": "code:src/game/midrash/index.js:200 (יציאה מחזירה null לפני scoreRound; המצב הקודם לא נוגע). הסיבוב עצמו אובד כולו" },
+        { "test_he": "אין תגמול כפול בסיבוב חוזר", "result": "pass", "evidence": "code:src/game/midrash/model.js:88 (it.paid) ו-:98 (bonus כהפרש)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/01-open.jpg (הלוח כבר מוצג 4 שניות אחרי האתחול)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ו-pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:70 (קלף ok/gone לא מגיב), :72-73 (נגיעה כפולה מבטלת בחירה), :85 (next נקרא פעם אחת כש-left=0)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "סיום סיבוב, מסך 'מה למדנו' וסיכום נבדקו", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false (גם בטלפון) — הרובוט לא סיים סיבוב" },
+        { "test_he": "יציאה בזמן המעבר בין לוחות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:47,94-105 — אחרי ✕ הפונקציה next() ממשיכה לרוץ על מסך מנותק; proof() ממתין לנצח (דליפה שקטה, בלי נזק גלוי)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אין שליטה של משחק: אין מקלדת, Esc לא יוצא, אין hover, קליק ימני פותח תפריט דפדפן",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/ulam/kit.js:19-31 (רק click; אין contextmenu, אין מקשים)" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:17 (יציאה רק ב-✕)" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב רק מקליק. אין רחף שמראה על איזה קלף הוא עומד, Esc לא עושה כלום, וקליק ימני מקפיץ תפריט של הדפדפן. מרגיש כמו טופס, לא כמו משחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/kit.js:19",
+      "fix_he": "ב-kit: מצב hover לקלפים, מניעת contextmenu בשכבת m147, Esc = יציאה עם אישור, ומקשי מספר/חצים לבחירת קלף.",
+      "retest_he": "במחשב: רחף על קלף מדגיש אותו, קליק ימני בלי תפריט, Esc יוצא, משחק לוח שלם במקלדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגלגלת נבלעת בידי הבמאי של העולם מתחת למסך ומזיזה מצלמה שלא רואים",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out]: dist 27.26→104.02, look.u 0→0.6, play=false, away=true" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready, 52087 בתים)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-398 (wheel ב-capture על window, preventDefault + stopImmediatePropagation כל עוד phase='act')" }
+      ],
+      "child_impact_he": "הגלגלת לא עושה כלום על הלוח, ואם כרטיס 'מה למדנו' או לשונית בבית המדרש ארוכים, אי אפשר לגלול אותם בגלגלת. כשיוצאים לעולם, המצלמה כבר מורחקת והעבודה ממתינה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "הבמאי לא יטפל בגלגלת (ובמחוות) כשיש שכבת DOM במסך מלא (m147, ulam) או כשהעולם מוחזק (overlayOn hold).",
+      "retest_he": "לפתוח #shemot-8-1 בזמן עבודה, לגלגל: מצלמת העולם לא זזה, ורשימה ארוכה ב'מה למדנו' נגללת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במסך מחשב הלוח נראה כמו אפליקציית טלפון מוגדלת",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-miss.jpg" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls: ms-c q box [809,399,779,50]" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:65-69 (grid של שתי עמודות 1fr, min-height 50px, בלי max-width)" }
+      ],
+      "child_impact_he": "קלפים דקים וארוכים מאוד באמצע מסך ריק, חצי מהמסך שטח בז' ריק. נראה זול לעומת משחקי מחשב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:65",
+      "fix_he": "רוחב מרבי ללוח במחשב (למשל 1100px), קלפים גבוהים יותר עם גופן גדול יותר, ומילוי הרקע (ספר, שולחן לימוד).",
+      "retest_he": "צילום 1600×900 ו-1366×768: הלוח במרכז, קלפים פרופורציונליים, בלי רצועות ריקות גדולות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזוג האחרון בלוח נפתר באלימינציה: מעט מסיחים, ובסיבוב מלא אין בכלל",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:32 (slice(0, 5 - qs.length))" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:14-16 (סיבוב של 10 = שני לוחות של 5 → 0 מסיחים)" }
+      ],
+      "child_impact_he": "כאן (7 פריטים) בלוח הראשון נשארות שתי תשובות לשאלה האחרונה. בסיבוב מלא של 10 השאלה האחרונה בכל לוח נכונה בלי לדעת כלום, כך שעד 20% מהציון חינם.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shemot.js:32",
+      "fix_he": "תמיד לפחות 2 מסיחים, גם בלוח של 5 זוגות (כלומר עד 7 קלפי תשובה).",
+      "retest_he": "סיבוב של 10 פריטים: בכל רגע יש לשאלה האחרונה לפחות 3 תשובות אפשריות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות אחת מסמנת שתי שאלות כשגויות, גם שאלה שהילד לא ענה עליה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:87" },
+        { "type": "still", "ref": "pc/09-miss.jpg (זוג שגוי אחד: שתי נקודות אדומות; 'שעורים' שייך ל'ממה באה מנחת העומר?' שלא נבחרה)" }
+      ],
+      "child_impact_he": "הילד חיבר שאלה לתשובה הלא נכונה, ומקבל אדום גם על שאלה שלא נגע בה. ילד בן 13 ירגיש שזה לא הוגן.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לסמן כשגויה רק את השאלה שנבחרה (או להסביר בבירור בכרטיס 'מה למדנו' למה השנייה נספרה).",
+      "retest_he": "זוג שגוי אחד: נקודה אדומה אחת בלבד, והשאלה השנייה עדיין פתוחה לניסיון ראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יציאה ב-✕ בזמן המעבר בין לוחות משאירה את הלוגיקה רצה על מסך מנותק",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:47 (S.left → destroy + resolve(null))" },
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:94-105 (next() לא בודק אם יצאו; draw/proof על scr שהוסר)" }
+      ],
+      "child_impact_he": "אין נזק גלוי היום (ההבטחה כבר נפתרה ב-null), אבל זו דליפה שקטה, וכל שינוי עתידי שישמור תוצאות ב-next יגרום לתגמול אחרי יציאה.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "דגל 'gone' שנבדק בתחילת next() ואחרי כל sleep.",
+      "retest_he": "לסיים לוח ולהקיש ✕ תוך חצי שנייה: אין קריאות draw/proof נוספות, אין שמירה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הלוגיקה נקייה וקשה לניצול: רק ניסיון ראשון נספר, נקודות פעם אחת לפריט, בונוס רק כהפרש. הקשות מהירות לא שוברות כלום, ואין שגיאות קונסול.",
+    "worst": "במחשב זה טופס קליקים: אין מקלדת, אין hover, Esc לא עובד, והגלגלת נבלעת על ידי העולם המוסתר. הזוג האחרון בלוח נפתר באלימינציה.",
+    "prototype": "פריסת המחשב: קלפים ארוכים ודקים במסך ריק למחצה, בלי איורים (האיפיון §3.1 ר1 מדבר על איור ↔ שם).",
+    "needs_live": [
+      "סיום סיבוב מלא במחשב: 'מה למדנו', מסך הסיכום ו'סיבוב נוסף' (הרובוט לא הספיק)",
+      "רענון באמצע וכניסה חוזרת: האם המצב נשמר ואין תגמול כפול",
+      "האם המצלמה בעולם אחרי יציאה מבית המדרש נשארת מורחקת אחרי שגלגלו",
+      "עומס: נמדדו 1.68 מיליון משולשים ו-136 קריאות ציור, אבל אלה של העולם המוקפא מאחור (index.js:2413 pauseRender). לבדוק במכשיר שהעולם באמת לא מצויר מתחת לחידון"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חידון התאמה תקין ויציב, וקשה לרמות בו בניקוד. במחשב השליטה דלה (רק קליק, בלי מקלדת, hover או Esc), הגלגלת מזיזה את מצלמת העולם המוסתרת, והזוג האחרון נפתר באלימינציה. הרובוט לא סיים סיבוב, ולכן הסיום, השמירה והרענון לא אומתו."
+}

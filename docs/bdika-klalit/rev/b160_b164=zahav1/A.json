@@ -1,0 +1,233 @@
+{
+  "row": "b160:b164=zahav1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:118 (שלב החפינה = כפתור 🤲 בפינה); code:src/game/h160/act-stations4.js:145-151 (הגריפה על ריבוע דו־ממדי מצויר על שכבת הקנבס, לא על המזבח); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:106 ZCELL=min(44,(H-250)/8) => בטלפון 360px: תא 13.75px, כל המשטח 110×110px; גרגר ◆ שצריך להקיש עליו בגודל תא אחד" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:127 + src/game/h160/m-zahav.js:18 FAST=2.6 תאים לשנייה => בטלפון 36px לשנייה בלבד; כל תנועה רגילה נספרת ״מהר מדי״ והאפר עף" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:125 (כל אצבע על המשטח פותחת גריפה משלה עם אותו carry); code:src/game/h139/act3d.js:154 (שכבת h109-ui חוסמת את צביטת הבמאי, shared.md §2)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel → up) + src/game/h160/m-zahav.js:68-79 (lift מאפס carry ומשאיר ערימה שאפשר לאסוף אחר כך)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71 (כפתורים 104px מהפינות התחתונות); still:phone/05-play-early.jpg (כפתור 🤲 בפינה ימנית תחתונה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "unknown", "evidence": "guess: אין צילום של שלב הגריפה (הרובוט נעצר בשלב החפינה, meta play.timedOut=true); בקוד ההודעות קופצות ב-y=164 על המשטח (act-stations4.js:130-133)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:138 (רמה 1 בגריפה: 10 מילים; רמות 2-3 עד כ-20 מילים, והפס מקטין את הגופן עד 11px: src/game/h139/act3d.js:177)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין A.hand); shared.md §5 (אין יד בגלים 4-8); still:phone/05-play-early.jpg (אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:118-127 (אין הדגמה של גריפה איטית, של שחרור על הטני או של הקשה על גרגר)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (״חופנים״ ו״טני״ בלי הסבר; הטני בעולם הוא גליל כהה בלי תווית); code:src/game/h160/act-stations4.js:158 (רשימת ״קרנות/שוליים/אמצע״ גם ברמה 1 שאין בה קרנות, m-zahav.js:29)" },
+        { "test_he": "בלי מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:138,156 (חופנים, טני, רחב/צר, קרנות, צפון/דרום כחצי מסך עליון/תחתון)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:130-133 (רק מילה קופצת ל-1.4 שניות; אפר על הרצפה ושריטה בזהב לא מצוירים בשום מקום, draw בשורות 140-159)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:130 (״מהר מדי״ בלי מד מהירות; בטלפון הסף 36px לשנייה ולכן הילד לא יודע כמה לאט)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h160/m-zahav.js:60,74 (ערימה שנעצרה נשארת ונאספת במשיכה הבאה)" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h160/m-zahav.js:43 (רמה 3: הרוח מחליפה צד כל 4 שניות, לחץ זמן סמוי); רמות 1-2 בלי טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-zahav.js:91-95 (מינימום 10 לכל רכיב, אין הפחתה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h160/m-zahav.js:78 (סיום ב-1% אפר או בכל הצלצולים; ערימות תמיד נאספות)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים/מלכים/היום/הפרויקט), gm-k font=11 ״עד כאן בנוי המשחק״ שנשאר גם בזמן המשחקון (still:phone/05-play-early.jpg); code:src/game/h139/act3d.js:177 (רמז ארוך מוקטן עד 11px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:147-148 (כמות האפר מוצגת רק בגוון אפור מול זהב; רק אפר דביק מקבל עיגול)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 ו-act-stations4.js:150 (פעימה של כ-1 הרץ)" },
+        { "test_he": "טקסט לא חתוך", "result": "unknown", "evidence": "guess: אין צילום של שלב הגריפה; גם ב-640×360 לא צולם (v2.errors: phone640 skipped)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:130-135 (משפטים עניניים, לא ילדותיים)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (״חופנים״, ״טני״); still:phone/01-open.jpg (״מזבח הזהב · בהיכל, עם הטני״); code:src/game/h160/act-stations4.js:158 (קרנות)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:105-160 (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:130-135" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון משטח הגריפה זעיר: 110×110 פיקסלים, תא של 13.75px",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:106 ZCELL=min(44,(A.H-250)/8)" },
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog act H=360 => תא 13.75px; profiles.pc H=900 => תא 44px" }
+      ],
+      "child_impact_he": "אצבע של ילד מכסה שלושה תאים. אי אפשר לגרוף שורה, לעקוף גרגר או להקיש עליו בלי לשרוט. במחשב המשטח גדול פי 3, אז בטלפון זה משחק אחר וקשה בהרבה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לחשב את גודל התא מהשטח הפנוי בפועל (לפחות 36-44px בטלפון), או לגרוף על מכסה המזבח בעולם עם מצלמה קרובה.",
+      "retest_he": "בטלפון 800×360 ו-640×360: גודל תא 36px ומעלה, וגרגר אחד נלחץ בלי לשרוט את השכן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סף ״מהר מדי״ נמדד בתאים לשנייה: בטלפון 36 פיקסלים לשנייה",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-zahav.js:18 FAST=2.6" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:127 v = תאים / זמן בין מעברי תא" }
+      ],
+      "child_impact_he": "ילד גורר באצבע בקצב רגיל, והמשחק צועק ״מהר מדי: האפר עף לרצפה״ כמעט בכל משיכה. הוא לא מבין מה לעשות אחרת ומאבד ניקוד על הרצפה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "למדוד מהירות בפיקסלים לוגיים (dp) ולא בתאים, ולהציג סימן מהירות ליד האצבע (ירוק / אדום).",
+      "retest_he": "גרירה של 300 dp בשנייה אחת עוברת בלי ״מהר מדי״ בטלפון ובמחשב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הדגמה: ״חופנים״, ״טני״, גריפה לאט, שחרור על הטני — הכול בטקסט בלבד",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38 (רק A.hint, אין יד)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:138" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה מזבח, גליל כהה וכפתור 🤲 עם ״חופנים 1״. הוא לא יודע מה זה טני ולמה לוחצים. אחר כך מופיע ריבוע צהוב עם ארבעה כללים בכתב (לאט, לפני האצבע, לשחרר על הטני, להקיש על גרגר) בלי יד שמראה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד־רמז שמבצעת משיכה איטית אחת עד הטני ונעלמת אחרי משיכה נכונה; תווית ״טני״ על הכלי בעולם; הקשה על גרגר מודגמת בפעם הראשונה שגרגר מופיע.",
+      "retest_he": "צילום של שלב הגריפה ברמה 1: יד מראה משיכה, נעלמת אחרי משיכה מוצלחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפינה היא לחיצה על כפתור בצד, בלי פעולה על המזבח",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:118,141" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "שתי לחיצות על אותו כפתור עגול. רק המספר מתחלף (״חופנים 1״→״חופנים 2״) והצבע של המזבח משתנה מעט. זה נגד הכלל ״נוגעים בעולם עצמו״.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22 bigBtn (גם במחתה act-stations4.js:242)",
+      "fix_he": "חפינה בגרירה מהמזבח אל הטני (שתי ידיים מלאות אפר שעוברות בעולם).",
+      "retest_he": "בצילום החפינה: האצבע על המזבח, האפר נראה עובר לטני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי אצבעות על המשטח הן שתי גריפות עם אותה ערימה; צביטה למבט על חסומה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:125-127" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (class h109-ui)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את ההיכל מקבל במקום זה גריפה מהירה, ״מהר מדי״ ואפר על הרצפה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "אצבע שנייה על המשטח מבטלת את הגריפה ומעבירה את שתיהן לזום של הבמאי.",
+      "retest_he": "צביטה בתוך שלב הגריפה: אין אירוע fly, המצלמה מתרחקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטעות לא נראית בעולם: אפר על הרצפה ושריטה לא מצוירים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:130-133 (רק A.pop)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:140-159 (draw בלי floor ובלי scratch)" }
+      ],
+      "child_impact_he": "מילה אדומה קופצת לשנייה וחצי ונעלמת. אין שריטה על הזהב ואין אפר על הרצפה, אז אחרי רגע הילד לא זוכר מה קרה, ובסוף מקבל ניקוד נמוך בלי להבין למה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לצייר את השריטה על התא ואת האפר שעף על הרצפה ליד המזבח בעולם, ולהשאיר אותם עד הסוף.",
+      "retest_he": "צעד שגוי מצולם: שריטה ואפר נראים גם 3 שניות אחרי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמז של הגריפה ארוך (10 עד 20 מילים) ומתכווץ עד 11px",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:138" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (px עד 11)" }
+      ],
+      "child_impact_he": "ברמה 2-3 פס אחד צפוף של כמה משפטים בגופן קטן. ילד בטלפון לא יקרא אותו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "שורה של עד 5 מילים לכל רגע (״גררו לאט אל הטני״), ושאר הכללים כהדגמה במקום שבו הם קורים.",
+      "retest_he": "כל רמז עד 5 מילים ו-16px בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסטים קטנים מ-12px בטלפון, גם בזמן המשחקון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5; texts gm-k font=11" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "תוויות הסרגל העליון והפס ״עד כאן בנוי המשחק״ קטנים, והפס תופס מקום מעל העבודה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "גופן 12px לפחות לתוויות, ולהסתיר את פס ״השלב הבא״ בזמן משחקון.",
+      "retest_he": "meta.dom בטלפון: אין דגל small-font בזמן משחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: הרוח מחליפה צד כל 4 שניות, וצפון/דרום הם למעלה/למטה במסך",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-zahav.js:18 WIND=4, :43" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:157" },
+        { "type": "guess", "ref": "רמה 3 לא צולמה (levels skipped)" }
+      ],
+      "child_impact_he": "זה טיימר סמוי: הילד צריך ללחוץ צפון/דרום כל 4 שניות תוך כדי גריפה איטית. ילד בן 9 לא יודע איזה צד במסך הוא צפון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הרוח מתחלפת רק אחרי משיכה, ומגן הגוף נבחר בגרירת הכוהן לצד ולא בכפתורי צפון/דרום.",
+      "retest_he": "ברמה 3 אין החלפה באמצע משיכה; צילום שמראה את הרוח בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המילה הקופצת מכסה את משטח העבודה בטלפון",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:130-135 (y=164) מול 107 (המשטח מ-y=150 עד 260 בטלפון)" }
+      ],
+      "child_impact_he": "דווקא ברגע הטעות הטקסט עולה מעל השורות העליונות של המשטח, בזמן שהאצבע עוד גוררת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להעלות את ההודעה מעל המשטח או לצד שלו.",
+      "retest_he": "צילום רגע ״מהר מדי״ בטלפון: המשטח פנוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 מופיעה ״קרנות״ ברשימת המשימות, אבל אין קרנות ברמה הזו",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:158" },
+        { "type": "code", "ref": "src/game/h160/m-zahav.js:29" }
+      ],
+      "child_impact_he": "הילד מחפש קרנות לנקות, והמשחק נגמר בלי שהן קיבלו ✓.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להציג רק את המשטחים של הרמה (D.surfaces()).",
+      "retest_he": "ברמה 1 הרשימה היא אמצע ושוליים בלבד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של ערימה שנאספת לפני האצבע וזהב שמתגלה מאחוריה (בסגנון PowerWash) טוב, ואין מצב תקוע: ערימה שנעצרה נשארת ונאספת אחר כך (m-zahav.js:60).",
+    "worst": "בטלפון שלב הגריפה כמעט לא בר־משחק: משטח של 110 פיקסלים עם תאים של 13.75px, וסף מהירות של 36 פיקסלים לשנייה, בלי שום הדגמה למה זה ״לאט״.",
+    "prototype": "החפינה היא כפתור צדדי עם מונה; הגריפה היא ריבוע דו־ממדי מצויר מעל המזבח ולא המזבח עצמו; הטני בעולם הוא גליל כהה בלי תווית.",
+    "needs_live": [
+      "שלב הגריפה לא צולם כלל (הרובוט נעצר בחפינה, play.timedOut=true), וגם לא רמות 2-3 ו-640×360: צריך צילום של הגריפה בטלפון ובמחשב",
+      "האם ילד מצליח לגרוף לאט מספיק בטלפון אמיתי",
+      "האם ילד מבין את ״חופנים״ ו״טני״ בלי הסבר (3 ילדים, בלי הדרכה)",
+      "נוחות האגודל עם כפתור רחב/צר בשמאל וגריפה ביד ימין",
+      "קצב הרוח ברמה 3"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "רמה 3: ״הרוח מהשער שנפתח לוקחת את האפר״ — אין לזה מקור בקוד או באיפיון; צריך לסמן כהמחשה",
+      "rule_or_source": "klalim-he.md כלל 37: ״כל טענה עם מקור... מה שאין לו מקור מסומן ׳המחשה׳ או ׳טיוטה׳״; m-zahav.js:13",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון שלב הגריפה זעיר (תאים של 13.75px) וסף ״מהר מדי״ נמוך מאוד, אז ילד ייכשל שוב ושוב בלי להבין למה. אין יד־רמז ואין המחשה ל״חופנים״ ול״טני״, החפינה היא כפתור צדדי, והטעויות לא נשארות בעולם. שלב הגריפה ורמות 2-3 לא צולמו, אז חלק מהקביעות מבוססות על קוד בלבד."
+}

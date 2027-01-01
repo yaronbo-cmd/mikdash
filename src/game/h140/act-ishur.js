@@ -14,6 +14,8 @@
  *    a third of the wall (the second). A crack in either: back to the arrangement, from the first test.
  *  · the kohen out of the picture while his hands work; what holds stays in the world (world0.js: the rig's stone with its stripe, the
  *    wall's carving). */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa0 ──
+import { makeCrew } from '../h146/slice2.js';   // ── prusa0 ── stage 0 inside the living world: יואב and a crew beside the child (?slice1=0: as 140) ── /prusa0 ──
 import { BOOK } from '../world/grid.js';
 import { makeIshur, ISHUR } from './m-ishur.js';
 import { act3d, DP } from '../h139/act3d.js';
@@ -234,6 +236,22 @@ export const ISHUR_ACT = {
     function limeScr(A, w) { const x0 = w === 'gold' ? -2.35 : 0.15, x1 = w === 'gold' ? -0.15 : 2.35; const r = (x) => { const a = (S.disp != null ? S.disp : M.turn) * Math.PI / 180; return A.scr(C.x + x * Math.cos(a) - 0.6 * Math.sin(a), C.y + 0.85 + 2.6, C.z + x * Math.sin(a) + 0.6 * Math.cos(a)); }; return { from: r(x0), to: r(x1) }; }
     function carveScr(A) { return { x: A.W * 0.78, y: A.H * 0.42 }; }
     function dropLime(A) { for (let i = 0; i < 12; i++) { const m2 = A.box(0.14, 0.1, 0.1, A.mat('#F4F1E8'), C.x - 2.2 + i * 0.18, C.y + 3 + (i % 3) * 0.6, C.z + 0.8); S.drops.push({ m: m2, v: 0 }); } }
+    // ── prusa0 ── (ירון 22.12: stage 0 the same way as stages 1–2) the crew, wrapped around the act's own frame/dispose
+    let CW = null;
+    { const f0 = def.frame, d0 = def.dispose;
+      def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!CW && slice1On() && M) { CW = makeCrew(A, X); crewMake(A); } if (CW) { crewFrame(dt, A); if (M && M.done && !CW.fin) { CW.fin = 1; CW.cheer(); CW.say('end', END, 3200); } CW.frame(dt); } } catch (e) { /* */ } return r; };
+      def.dispose = function (...a) { try { CW && CW.dispose(); } catch (e) { /* */ } return d0 ? d0.apply(this, a) : undefined; }; }
+    const g0 = (A, x, z) => ({ x, y: A.ground(x, z), z });
+    const every = (k, act, secs) => { const F = CW.men[k]; if (!F) return; F.__t = (F.__t || 0) + 1 / 60; if (F.__t > secs) { F.__t = 0; try { F.play(act, { restart: true, once: true }); } catch (e) { /* */ } } };
+    const END = 'עבר את הבדיקה. עכשיו מותר לבנות באמת';
+    function crewMake() { CW.man('yoav', 'banai-chason'); CW.man('p1', 'uman-bniya', 'pull'); CW.man('p2', 'naar-avoda', 'pull');
+      CW.say('start', 'בודקים פה אם זה מחזיק, לפני שבונים בהר. תוסיף משקל ותסתכל טוב', 4200); }
+    function crewFrame(dt, A) {
+      CW.put('yoav', { x: C.x + 5.6, y: C.y, z: C.z - 0.8 }, C); CW.put('p1', { x: C.x - 6.2, y: C.y, z: C.z - 1.2 }, C); CW.put('p2', { x: C.x - 7.8, y: C.y, z: C.z - 0.4 }, C);
+      if (S.flash !== CW.lf) { CW.lf = S.flash; if (S.flash) CW.cheer(['yoav']); }
+      if (S.crackT > 0 && !CW.cr) { CW.cr = 1; CW.say('crack', 'נסדק! טוב שגילינו את זה פה ולא בבית עצמו', 3000); } else if (!(S.crackT > 0)) CW.cr = 0;
+    }
+    // ── /prusa0 ──
     return act3d(m, X, def);
   },
 };

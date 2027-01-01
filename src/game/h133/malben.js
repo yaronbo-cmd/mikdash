@@ -12,6 +12,7 @@
  * (−20, a crack stays). The right thumb is the camera.
  *   MALBEN_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import { fresh, load, save, pull, turn, step, moving, margins, green, land, crackCorner, result, can, MK } from './malben-model.js';
@@ -21,6 +22,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, U = S10.upper, B9 = S10.block9, F = S10.floor, Y0 = S10.base, Y1 = S10.top, MID = S10.mid;
 export const MA = Object.freeze({ FOV: 62, HANG: 2.6, PICK: 0.5, TAP: 14, MIDR: 80, FILL: 4.2 });
@@ -61,6 +63,11 @@ export const MALBEN_ACT = {
     const ropes = {}; for (const k of SIDES) { ropes[k] = box(X, Mt.y10rope, -0.04, -0.04, 0, 0.04, 0.04, 1, root); }
     // the crews' short scaffolds (drawn by the world before the block stands; here again on a later visit)
     if (upperBefore) for (const k of SIDES) { const [x, z] = S10.crew[k], wide = k === 'N' || k === 'S', hx = wide ? 2 : 1, hz = wide ? 1 : 2, y0 = k === 'W' ? F + 0.5 : F; for (const [dx, dz] of [[-hx, -hz], [hx, -hz], [-hx, hz], [hx, hz]]) box(X, Mt.y10woodD, x + dx - 0.12, y0, z + dz - 0.12, x + dx + 0.12, y0 + 3, z + dz + 0.12, root); box(X, Mt.y10wood, x - hx, y0 + 2.8, z - hz, x + hx, y0 + 3, z + hz, root); }
+    // ── tzevet-10 ── (K1-48: the frame floated, its ropes ran DOWN to the men) on every scaffold a braced post with an arm and a pulley: the rope goes from the frame up, over it, down to their hands
+    const post = {}, haul = {};
+    if (MNOF) { const Z = chizuk(T, root), top = Y0 + MA.HANG + 3.2; for (const k of SIDES) { const [x, z] = S10.crew[k], ux = Math.sign(k === 'E' ? 1 : k === 'W' ? -1 : 0), uz = Math.sign(k === 'S' ? 1 : k === 'N' ? -1 : 0), y0 = k === 'W' ? F + 0.5 : F, px = x + ux * 1.4, pz = z + uz * 1.4, q = [x - ux * 1.2, top - 0.4, z - uz * 1.2];
+      Z.rod([px, y0, pz], [px, top + 0.4, pz], 0.5); Z.rod([px + ux * 0.6, top, pz + uz * 0.6], [x - ux * 1.6, top, z - uz * 1.6], 0.4); Z.rod([px, top - 2.6, pz], [x - ux * 0.4, top, z - uz * 0.4], 0.26, 'dark'); for (const s of [-1, 1]) Z.rod([px + uz * s * 4, y0, pz + ux * s * 4], [px, top - 4, pz], 0.26, 'dark'); Z.stay([px, top, pz], [px + ux * 9, F, pz + uz * 9]);
+      Z.pulley(q).rotation.set(ux ? Math.PI / 2 : 0, 0, ux ? 0 : Math.PI / 2); post[k] = q; haul[k] = box(X, Mt.y10rope, -0.04, -0.04, 0, 0.04, 0.04, 1, root); } }
     // the fill (the first time): a white body rising inside the frame; the four lines of light; the top's places in light
     const fillB = box(X, Mt.y10white, U[0], Y0, U[1], U[2], Y0 + 0.01, U[3], root); fillB.visible = false;
     // ── the crews: two men on each scaffold, the rope in hand
@@ -92,7 +99,7 @@ export const MALBEN_ACT = {
       move() {},
       up(f) {
         const P = A.f; A.f = null; if (!P || P.id !== f.id || S.landed) return;
-        const dx = (f.x - P.x0) * kpx(), dy = (f.y - P.y0) * kpx(), L = Math.hypot(dx, dy); if (L < MA.TAP) return;
+        const dx = (f.x - P.x0) * kpx(), dy = (f.y - P.y0) * kpx(), L = Math.hypot(dx, dy); if (L < MA.TAP) { if (ready()) lower(); return; }
         const c = midScr(), p = sideScr(P.side), ox = p.x - c.x, oy = p.y - c.y, OL = Math.hypot(ox, oy) || 1, ux = ox / OL, uy = oy / OL;
         const along = dx * ux + dy * uy, across = -dx * uy + dy * ux;
         if (Math.abs(along) >= Math.abs(across)) {
@@ -104,6 +111,8 @@ export const MALBEN_ACT = {
     });
     // (review fix 13: one touch radius everywhere, in the screen's own pixels — the 420-px design scaled to this screen)
     const midR = () => MA.MIDR / kpx();
+    /** all four lines green and the frame at rest: a touch anywhere brings it down (27.12: nobody found the hold on the middle) */
+    const ready = () => { const G = green(S); return !S.landed && !A.busy && !moving(S) && SIDES.every((k) => G[k]); };
     const nearMid = (f) => { const c = midScr(); return Math.hypot(f.x - c.x, f.y - c.y) < midR(); };
     function tug(k) { V.rope && V.rope(true); for (const w of crew[k] || []) if (w) { gang.setRole(w, 'pull'); setTimeout(() => { if (A.ended) return; try { gang.setRole(w, 'hold'); } catch (e) { /* */ } }, 900); /* (review fix 15: not after the act ended) */ } }
     // ── each frame
@@ -112,12 +121,14 @@ export const MALBEN_ACT = {
       frame.position.set(MID[0] + S.dx, y, MID[1] + S.dz); frame.rotation.y = (S.a * Math.PI) / 180;
       for (const k of SIDES) {
         const [x, z] = toW(...SM[k]), w = crew[k] && crew[k][0], a = [x, y, z], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.3, w.a.z] : [...S10.crew[k].slice(0, 1), (F + 4), S10.crew[k][1]];
-        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(1, 1, L); r.lookAt(b[0], b[1], b[2]);
+        if (post[k]) { const h = haul[k], q = post[k], l = Math.hypot(b[0] - q[0], b[1] - q[1], b[2] - q[2]); h.visible = !A.fill; h.position.set((q[0] + b[0]) / 2, (q[1] + b[1]) / 2, (q[2] + b[2]) / 2); h.scale.set(0.08, 0.08, l); h.lookAt(b[0], b[1], b[2]); b[0] = q[0]; b[1] = q[1]; b[2] = q[2]; }
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(KELIM ? 0.08 : 1, KELIM ? 0.08 : 1, L); r.lookAt(b[0], b[1], b[2]);
       }
       const G = green(S); for (const k of SIDES) lines[k].userData.glow.visible = !!G[k] && !S.landed;
+      if (ready()) { if (!A.rdy) { A.rdy = 1; X.line('הכול ירוק! לחצו והחזיקו, והצוות יוריד את המלבן', 5200); X.hand({ x: MID[0] + S.dx, y, z: MID[1] + S.dz }, 0, 14); V.harp && V.harp(392); } frame.position.y += Math.sin(A.t * 9) * 0.05; } else A.rdy = 0;
       V.creak(Math.min(1, Math.hypot(S.vx, S.vz) * 0.8 + Math.abs(S.va) * 0.2));
       // the hold on the middle: half a second lowers it
-      const P = A.f; if (P && P.mid && !S.landed && A.t - P.t0 >= MK.HOLD) { const fl = FG.L.get(P.id); const mv = fl ? Math.hypot(fl.x - P.x0, fl.y - P.y0) : 0; if (mv < MA.TAP * 1.5) { A.f = null; lower(); } }
+      const P = A.f; if (P && (P.mid || ready()) && !S.landed && A.t - P.t0 >= MK.HOLD) { const fl = FG.L.get(P.id); const mv = fl ? Math.hypot(fl.x - P.x0, fl.y - P.y0) : 0; if (mv < MA.TAP * 1.5) { A.f = null; lower(); } }
       if (A.drop) { A.drop.u = Math.min(1, A.drop.u + dt / 0.7); if (A.drop.u >= 1 && !A.drop.done) { A.drop.done = 1; A.drop.res(); } }
       if (A.fill) { const Fl = A.fill; Fl.t += dt; const u = Math.min(1, Fl.t / MA.FILL); fillB.visible = true; fillB.scale.y = Math.max(0.01, 3 * u); fillB.position.y = Y0 + 1.5 * u; if (Fl.t > 0.5 && Fl.t % 0.5 < dt) X.dust(MID[0] + Math.sin(Fl.t * 3) * 8, Y0 + 3 * u, MID[1] + Math.cos(Fl.t * 2) * 8, 5, 3); if (u >= 1 && !Fl.done) { Fl.done = 1; Fl.res(); } }
       if (A.lights) { const Lg = A.lights; Lg.t += dt; const u = Math.min(1, Lg.t / 1.0); Lg.g.children.forEach((c) => { c.scale.x = Math.max(0.001, u); }); if (Lg.t > 1.4) Lg.g.children.forEach((c) => { c.material.opacity = Math.max(0, 0.95 - (Lg.t - 1.4)); }); if (Lg.t > 2.4 && !Lg.done) { Lg.done = 1; root.remove(Lg.g); Lg.res(); } }
@@ -165,9 +176,9 @@ export const MALBEN_ACT = {
         V.harp(392); A.lights = { t: 0, g, res };
       });
     }
-    function hint() {
-      if (resumed || A.hintOn) return; A.hintOn = 1;
-      const k = S.dx > 0 ? 'W' : 'E', p = sideScr(k), c = midScr(), dx = p.x - c.x, dy = p.y - c.y, L = Math.hypot(dx, dy) || 1;
+    function hint() { if (resumed || A.hintOn) return; A.hintOn = 1; pullHint(S.dx > 0 ? 'W' : 'E'); }
+    function pullHint(k) {
+      const p = sideScr(k), c = midScr(), dx = p.x - c.x, dy = p.y - c.y, L = Math.hypot(dx, dy) || 1;
       const [x, z] = toW(...SM[k]); X.hand({ x, y: FY(), z }, Math.round((dx / L) * 70), Math.round((dy / L) * 70));
     }
     return {
@@ -191,6 +202,8 @@ export const MALBEN_ACT = {
       cancel() { A.f = null; keep(); },
       wants(p) { if (!p) return true; if (p.x < innerWidth * 0.6) return true; const c = midScr(); if (Math.hypot(p.x - c.x, p.y - c.y) < midR()) return true; return SIDES.some((k) => { const q = sideScr(k); return Math.hypot(p.x - q.x, p.y - q.y) < midR() * 1.2; }); },   // (a crew's side on the right of the screen is still the left thumb's: the frame fills the middle)
       holds() { return !!A.f; },
+      still: () => !A.finished,
+      idle() { if (A.finished || A.busy || S.landed || moving(S)) return; if (ready()) { A.rdy = 0; return; } const G = green(S), k = S.dx > 0.02 && can(S, 'W') ? 'W' : S.dx < -0.02 && can(S, 'E') ? 'E' : S.dz > 0 && can(S, 'N') ? 'N' : 'S'; void G; pullHint(k); },
       lensFov: MA.FOV,
       end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); if (!upperBefore) own('upper', false); },
       at() { return V3(X, MID[0] + S.dx, FY(), MID[1] + S.dz); },

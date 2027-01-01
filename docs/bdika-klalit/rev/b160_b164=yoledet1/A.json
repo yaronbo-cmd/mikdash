@@ -1,0 +1,221 @@
+{
+  "row": "b160:b164=yoledet1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "itemType_note_he": "תחנת משמרת מסוג כרטיס: בפועל חידון של 3–4 החלטות בכפתורים על שכבת קנבס דו־ממדית מעל העולם.",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:83 | still:phone/05-play-early.jpg — שני כפתורי צד עגולים (עשירה/ענייה, החטאת/העולה), הסל הוא פאנל דו־ממדי עם אימוג'י; אין סל, כבש או ציפורים בעולם" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22-23 — רדיוס 44 (קוטר 88 dp), אזור פגיעה r+10; כפתור 'מחזירים' ברמה 3 רדיוס 36 (72 dp)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:77,85 — בשלב הדם אין move ואין ציור של טיפה או ציפור מתחת לאצבע; רק נקודת השחרור נמדדת, ובלי בדיקת x" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:74 — בשלב הדם כל אצבע מקבלת תפקיד 'blood', כך שכל אצבע של צביטה שנעזבת בגובה הקיר נספרת כהזזת דם (וטעות מגדילה את errs); גם גרירת מבט באגודל ימין נבלעת" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:116,157 — up ו-pointercancel מוחקים את האצבע; אבל הכפתורים מופעלים כבר בנגיעה (claim ב-pointerdown, act-cards4.js:73) בלי אפשרות להחליק החוצה ולבטל" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71, act-cards4.js:83 — כפתורים בפינות התחתונות (214,256) ו-(696,256) ב-800×360; still:phone/05-play-early.jpg" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — באנר החוק מונח על כמוסת 'השלב הבא' (טקסט כפול שקוף), וכפתור 'ענייה' חותך את פאנל הסל; code:src/game/h160/kit160.js:20 (y=46 קבוע), act-cards4.js:82-83" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שלוש שכבות טקסט בבת אחת: באנר חוק (7 מילים), שורת רמז, פאנל; code:src/game/h160/act-cards4.js:79 — רמז הדם ברמה 1 'דם העולה: גררו לקיר מעל החוט האדום' (7 מילים), רמה 3: 8 מילים" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (hint טקסט בלבד) | docs/bdika-klalit/shared.md §5 — אין יד בגלים 4–8" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:77,79 — ההוראה אומרת 'גררו לקיר' אבל אין מה לגרור; הקשה בגובה הנכון מספיקה, בכל מקום לרוחב המסך. אין הדגמה כלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 — הכפתור הפעיל פועם; still:phone/06-play-mid.jpg 'מה קודם?' עם שני כפתורים" },
+        { "test_he": "10 השניות הראשונות: ברור לאן ללכת", "result": "fail", "evidence": "still:phone/02-ready.jpg — מבט מלמעלה כהה, הכוהן בטבעת רחוק מהשער, השורה 'כרטיס יולדת · בשער ניקנור' לא אומרת מה לעשות; רק סמל 👶 קטן עם חץ; measure:profiles.phone.ready.signal=timeout אחרי 91 שניות במצב walk" },
+        { "test_he": "מונח לא מוכר עם המחשה", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:63,84,85 — 'יולדת', 'עולה', 'חטאת', 'תור', 'בן יונה', 'חוט הסיקרא' (13px) מוסברים רק באימוג'י או לא בכלל; ☝ לחטאת שרירותי" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "unknown", "evidence": "code:src/game/h160/act-cards4.js:79 — הרמז קבוע לכל שלב; ברמה 2–3 הוא מתקצר, לא נבדק בצילום (רמות 2–3 דולגו: measure:levels[].skipped='row time budget')" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:78 — טעות = מילה צפה 20px שדועכת תוך 1.4 שניות (act3d.js:151) ורטט; בעולם לא קורה כלום; בשלב הדם לא נשאר סימן דם על הקיר גם בהצלחה" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:78 — בטעות זיהוי: 'הסתכלו שוב בסל' בלי לומר למה; בסדר ובדם המילה אומרת את התשובה (עובר חלקית)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h160/m-cards4.js:63,67,72 — השלב לא מתחלף בטעות, אפשר ללחוץ שוב מיד" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 — אין טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-cards4.js:78 — טעויות מורידות את הציון הסופי 40/20/10, לא מתחת לאפס" },
+        { "test_he": "אין מצב תקוע / טעות לא נעלמת", "result": "fail", "evidence": "code:src/game/h160/m-cards4.js:62 — ברמה 3, סל מעורב שזוהה לא נכון עובר מיד לסל הבא; אין תיקון" },
+        { "test_he": "לכל טעות ערוץ שמע/מגע עקבי", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:78 — טעות זיהוי: רטט בלי צליל; טעות סדר: לא צליל ולא רטט; טעות דם: thud + רטט. במחשב טעות זיהוי או סדר שקטה לגמרי" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 direction=rtl | still:phone/06-play-mid.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "pass", "evidence": "code:src/game/h160/act-cards4.js:85 — המינימום בקנבס 12px ('⬆ למעלה: עולה'), תוויות כפתורים 13px (act3d.js:146)" },
+        { "test_he": "טקסט הוראה ומידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h139/act3d.js:146 — שם התשובה מתחת לכפתור (עשירה/ענייה/החטאת/העולה) 13px; act-cards4.js:85 תוויות הקיר 12–13px; measure:profiles.phone.hud.smallEssentialText — 'עד כאן בנוי המשחק' 11px, כפתורי HUD 10.5px" },
+        { "test_he": "ניגודיות וטקסט לא חתוך/לא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg — באנר החוק על כמוסת 'השלב הבא' שנקראת דרכו; still:phone/07-hit.jpg — 'והכבש עולה לעולה' ו'האם חוזרת לביתה טהורה' חופפות (y=170 ו-y=164, act-cards4.js:78); הסצנה כהה מאוד (still:phone/02-ready.jpg)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h160/act-cards4.js:85 — קו אדום עם תווית טקסט; טעויות בטקסט ולא רק בצבע" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:phone/09-burst-hit-2.jpg — הבזק זהב אחד במסך המושלם, לא מהבהב" },
+        { "test_he": "מונים נכונים", "result": "fail", "evidence": "still:phone/07-hit.jpg — בסוף מוצג 'סל 2/1'; code:src/game/h160/act-cards4.js:82 + m-cards4.js:79 (bi עולה מעבר לאורך)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h160/act-cards4.js:79 — משפטים עניינים, לא ילדותיים" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — אין יולדת, אין סל, אין כבש וציפורים בעולם, רק אימוג'י בפאנל; 'האם חוזרת לביתה טהורה' כשעל המסך עומדת דמות גבר מזוקן (still:pc/07-play-early.jpg, act-cards4.js:71); 'חוט הסיקרא' בלי המחשה" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h160/act-cards4.js — אין קישורים" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-cards4.js:78 — אין עונש מפחיד; 'ענייה' מוצגת בכבוד (🤲)" },
+        { "test_he": "נושא רגיש (לידה, טומאה) מוסבר בגובה ילד", "result": "fail", "evidence": "code:src/game/h160/act-cards4.js:63-79 — לא מוסבר למה האם מביאה קרבן ומה פירוש 'טהורה'; ילד בן 9 נשאר עם מילים בלבד" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החידון מתנהל בכפתורי צד על קנבס, לא בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:82-86" } ],
+      "child_impact_he": "הילד לוחץ על עיגול עם אימוג'י ולא נוגע בסל, בכבש או בציפור. זה מרגיש כמו מבחן אמריקאי מעל רקע כהה, לא כמו עבודה במקדש.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "להעמיד בעולם סל אמיתי עם כבש וציפורים ליד שער ניקנור. הזיהוי: גרירת הסל אל צד 'עשירה' או 'ענייה'. הסדר: הקשה על הציפור שקודמת.",
+      "retest_he": "צילום טלפון בשלב הזיהוי: אין כפתורי צד, האצבע נוגעת בחפץ תלת־ממדי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב הדם כל נגיעה נספרת, גם צביטה או גרירת מבט, ואין מה לגרור",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-cards4.js:74" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:77" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:79" } ],
+      "child_impact_he": "ההוראה אומרת 'גררו', אבל שום טיפה לא נעה עם האצבע. ילד שמנסה להסתכל סביב באגודל ימין, או מצביט, מקבל 'טעות' ומאבד ציון בלי שהבין מה עשה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצייר מזרק או ציפור שהאצבע לוקחת ונגררת אל הקיר. לקבל רק נגיעה שהתחילה על החפץ ובתוך רוחב הקיר. להשאיר סימן דם במקום שהונח.",
+      "retest_he": "צביטה וגרירה בצד ימין בשלב הדם לא משנות את errs. גרירה מהחפץ משאירה כתם על הקיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתורים נלחצים כבר בנגיעה, בלי ביטול",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-cards4.js:73" }, { "type": "code", "ref": "src/game/h139/act3d.js:107-110" } ],
+      "child_impact_he": "אגודל שנח על המסך או החליק מקבל תשובה מיד. טעות שהילד לא התכוון אליה נספרת נגדו.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:43",
+      "fix_he": "להפעיל כפתור בשחרור, רק אם האצבע עדיין עליו.",
+      "retest_he": "נגיעה בכפתור וגרירה החוצה לא עונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "באנר החוק מכסה את ה-HUD וכפתור 'ענייה' חותך את פאנל הסל",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h160/kit160.js:20" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:82-83" } ],
+      "child_impact_he": "בראש המסך שני משפטים זה על זה, אחד שקוף מאחורי השני. הילד לא יודע מה לקרוא. העיגול על הפאנל נראה כמו חלק מהסל.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "בזמן משחקון להסתיר את כמוסת 'השלב הבא' או למקם את החוק מתחתיה. להזיז את הכפתור השמאלי מתחת לפאנל.",
+      "retest_he": "צילום 800×360 ו-640×360: אין חפיפה בין טקסטים, אין חפיפה בין כפתור לפאנל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמות התשובות ותוויות הקיר קטנים מ-16px",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:146" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:85" }, { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (11px, 10.5px)" } ],
+      "child_impact_he": "ההבדל בין 'החטאת' ל'העולה' כתוב באותיות 13px מתחת לאימוג'י. ילד בן 9 בטלפון קורא את האימוג'י ומנחש.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:146",
+      "fix_he": "תווית כפתור 16px לפחות; תוויות הקיר 16px.",
+      "retest_he": "מדידת גופני הקנבס בנייד: כל תווית תשובה 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי מילים צפות חופפות בסוף, והמונה מראה 'סל 2/1'",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/07-hit.jpg" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:78" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:82" } ],
+      "child_impact_he": "רגע השיא (האם הולכת הביתה) קשה לקריאה, ומספר שגוי בפאנל.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לפזר את המילים בזמן או בגובה; להגביל את המונה לאורך הרשימה או להסתיר את הפאנל בסיום.",
+      "retest_he": "צילום רגע הסיום: מילה אחת קריאה, מונה תקין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; שלוש שכבות טקסט",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/kit160.js:38" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:79" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הילד צריך לקרוא חוק, שאלה ופאנל ולהסיק לבד. מי שלא קורא טוב לוחץ באקראי. שום דבר לא מראה איך לשים דם על הקיר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד אחת שמדגימה את הפעולה הראשונה של כל שלב ונעלמת בהצלחה הראשונה; שורת רמז אחת עד 5 מילים; החוק מוצג כתמונה (סל עם כבש וציפור מול סל עם שתי ציפורים).",
+      "retest_he": "צילום פתיחה בכל שלב: יד אחת, שורה אחת עד 5 מילים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הפתיחה כהה ולא אומרת לאן ללכת",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk" } ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד רואה רצפה כהה, כוהן בטבעת וכותרת. הוא לא יודע שצריך ללכת לשער ניקנור או לאן הוא.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "חץ או שביל אור אל התחנה, ושורה 'לכו אל שער ניקנור'; תאורה שמראה את השער.",
+      "retest_he": "צילום פתיחה בטלפון: כיוון התחנה נראה בלי לקרוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה; האם לא מופיעה בכלל",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:71" }, { "type": "code", "ref": "src/game/h160/act-cards4.js:78" } ],
+      "child_impact_he": "כתוב 'האם חוזרת לביתה טהורה', אבל על המסך עומד גבר מזוקן. 'יולדת', 'חוט הסיקרא', 'תור' לא מוסברים. ילד בן 8–10 לא יודע במה מדובר.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "דמות אם עם סל ליד השער, שהולכת בסוף; חוט אדום על קיר המזבח בעולם; הסבר בשורה אחת מה זו יולדת.",
+      "retest_he": "צילום: האם, הסל והחוט נראים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות לא נראית בעולם, ולפעמים שקטה לגמרי",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-cards4.js:78" }, { "type": "code", "ref": "src/game/h139/act3d.js:151" } ],
+      "child_impact_he": "טעות זיהוי או סדר במחשב היא מילה קטנה שנעלמת אחרי שנייה. 'הסתכלו שוב בסל' לא אומר מה לא נכון. הילד לא מבין אם בכלל טעה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:48-53",
+      "fix_he": "צליל טעות אחיד לכל טעות; בעולם: הכוהן מניד ראש או הסל חוזר; מילה שאומרת למה ('יש כבש: עשירה').",
+      "retest_he": "כל סוג טעות: צליל, מילה מסבירה, תגובה בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 3 טעות בסל המעורב עוברת בלי תיקון",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-cards4.js:62" } ],
+      "child_impact_he": "הילד טועה, רואה מילה וכבר יש סל חדש. הוא לא מתרגל את הדבר שטעה בו.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להשאיר את הסל עד ש'מחזירים', עם ציון מופחת.",
+      "retest_he": "רמה 3: טעות בסל המעורב משאירה את הסל.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין לחץ זמן ואין ניקוד שלילי; טעות בסדר או בדם אומרת את התשובה הנכונה ומאפשרת לנסות שוב מיד. הכפתורים גדולים (88 dp) ופועמים.",
+    "worst": "זה חידון כתוב בכפתורי צד מעל רקע כהה: אין אם, אין סל ואין ציפורים בעולם, ובשלב הדם כל נגיעה (גם צביטה) נספרת בלי שום חפץ שזז עם האצבע.",
+    "prototype": "פאנל אימוג'י במקום סל, קיר מלבני מצויר על קנבס במקום קיר המזבח, באנר שחופף ל-HUD, מונה 'סל 2/1', מילים צפות חופפות.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר את ההבדל עשירה/ענייה ואת 'מה קודם'",
+      "נוחות האגודל ונגיעות בטעות כשהכפתור מופעל בנגיעה",
+      "צביטה וגרירת מבט בשלב הדם במכשיר אמיתי",
+      "שמע ורטט של טעות במכשיר",
+      "קריאות הסצנה הכהה באור יום בטלפון",
+      "רמות 2 ו-3 ו-640×360 לא צולמו (דולגו בתקציב הזמן)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 זוג 'תור ובן יונה' מוחזר לבעלים. הקוד מסתמך על 'שתי תרים או שני בני יונה' בלבד; צריך מקור מפורש שזוג מעורב פסול לקן של יולדת.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' | src/game/h160/m-cards4.js:57 (Lev. 12:8)",
+      "verified": false
+    },
+    {
+      "claim_he": "בסל עשירה השאלה 'מה קודם' היא חטאת העוף מול עולת הכבש; ההנמקה בקוד היא כלל חטאת העוף לפני עולת העוף. צריך לבדוק את דין הקדימה בין חטאת העוף לעולת בהמה ביולדת.",
+      "rule_or_source": "src/game/h160/m-cards4.js:11 (Zevachim 10:4) | כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון זה חידון של 3–4 לחיצות בכפתורי צד מעל עולם כהה, בלי יד־רמז, בלי אם, סל או ציפורים בעולם, ובלי חפץ שזז עם האצבע בשלב הדם. אין לחץ זמן ואין עונש, אבל טעות לא נראית בעולם, והטקסטים חופפים ל-HUD וקטנים מ-16px. לא מאושר."
+}

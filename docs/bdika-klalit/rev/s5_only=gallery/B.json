@@ -1,0 +1,217 @@
+{
+  "row": "s5:only=gallery",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (ציור הקו, הקשת היפוך, גרירת עמוד, הקשה על נושא האבוקה)", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0..4].takenByGame=stopped (ציור והיפוך נקלטו); גרירת עמוד בעכבר לא צולמה: הרובוט לא הניח עמוד אחד ב-166 שניות (profiles.pc.play.scriptLog)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true, distRatio=1.46; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (yaw 0→0.576); code:src/game/h109/director.js:338 (contextmenu preventDefault בזמן משחקון); still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/h130/gallery.js:38 (\"גררו ביד שמאל על הרצפה\" גם בעכבר, בלי נוסח MOUSE); measure:profiles.pc.hud.smallText font 10.5 בכפתורי הסרגל העליון" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; measure:profiles.phone.controls pinch-zoom-out zoomOut=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg (המזחלות והקו בפריים); still:pc/03-wheel-out.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/13-end-budget.jpg (המזחלות כ-20% מהרוחב, הקו לאורך כל הקיר, הכוהן בצד)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h130/gallery.js:690 (home() רק בפתיחת החידה ובמבחן, לא בזמן גרירה)" },
+        { "test_he": "המשחקון באמת ממתין כשהמצלמה בחוץ", "result": "fail", "evidence": "code:src/game/h109/director.js:1169 (X.wait נספר תמיד) מול :1179 (רק update נעצר); code:src/game/h130/gallery.js:225 (המבחן החי רץ על wait)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h130/gallery.js:564 (finish: home(0.5) ואז X.end); אין צילום סיום: profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h130/gallery.js:704 (העמוד הנגרר זז ישר אל המטרה בלי בדיקת התנגשות בדמויות ובמזחלות; יש רק MINGAP בין עמודים על הקו) — guess למראה" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "אין צילום של גרירה, העמדה או מבחן" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h130/gallery.js:26 (LAG 0.35: העמוד מגיע באיחור); התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h130/gallery.js:172 (קו הפתיחה מתמלא מכל תנועת עכבר בכל מקום, לא לאורך הקו); measure:edge.cases[rapid-taps].delta.score=40 בלי צעד" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/12-play-gal1-puzzle0.jpg, still:pc/03-wheel-out.jpg (עזרת הנשים בתוך הר הבית)" },
+        { "test_he": "מה שנבנה נשאר, נראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h130/gallery.js:566 (st.gal[side]) + src/game/h130/world.js:207 galSync; לא צולם: אף עמוד לא הונח" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף", "result": "fail", "evidence": "code:src/game/h130/gallery.js:734 (המזחלות, הטבעת והגיר יורדים — טוב); code:src/game/h130/world.js:226 siteBuild: פיגומי האתר והבנאים לא מוסרים ב-finalWorld (:261), רק נעלמים אחרי טעינה" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h130/gallery.js:200-208 (galWip נשמר בכל הנחה ומשוחזר); measure:edge.cases[reload-mid-play] לא מוכיח: דף #only מוחק את השמירה (src/game/index.js:182)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:exploit.skipped=row time budget; כניסה חוזרת לא נבדקה" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד", "result": "fail", "evidence": "measure:edge.cases[rapid-taps].delta.score=40, hits=1, progress=0; still:phone/10-edge-rapid-taps.jpg (ניקוד 40 ו\"הסתת 1/10\")" },
+        { "test_he": "עזיבת אצבע באמצע גרירה לא משאירה מצב שבור", "result": "fail", "evidence": "measure:edge.cases[release-mid-drag].delta.score=10 ונפתח כרטיס \"המידות הן התוכנית\"; still:phone/11-edge-release-mid-drag.jpg" },
+        { "test_he": "ביטול מגע באמצע", "result": "pass", "evidence": "measure:edge.cases[cancel-mid-drag].delta.score=0, pointersStillDown=0" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true אבל #only מוחק שמירה; reentry לא נבדק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשות מעל העבודה נותנות נקודות של מלאכה אחרת",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[rapid-taps]: score 0→40, hits 1, progress 0, stepCompleted=true בלי צעד" },
+        { "type": "measure", "ref": "edge.cases[release-mid-drag]: score +10, נפתח כרטיס ספר המידות" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" },
+        { "type": "guess", "ref": "המקור כנראה המכה הישנה של הסתת (src/game/index.js:1763 caImpact → J.hit) שמקבלת מגע שהמשחקון לא לקח" }
+      ],
+      "child_impact_he": "ילד שמקיש סתם על הקיר מקבל 40 נקודות ו\"הסתת\" עולה, בלי להזיז עמוד. הניקוד מפסיק לספר מה הוא עשה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/index.js:1763",
+      "fix_he": "בזמן משחקון, מגע שהמשחקון לא לקח לא מגיע למכה של העולם ולא לכפתורי HUD בגרירה.",
+      "retest_he": "20 הקשות על נקודת act.at ושחרור באמצע גרירה: הניקוד וה-XP לא משתנים ואין כרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המבחן החי ממשיך לרוץ כשהשחקן במבט החוצה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1169 (WAITS יורדים בכל פריים)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (רק act.update נעצר כש-lookAway או מבט על)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:225 (wait של המבחן = X.wait), :250 standAll, :281-330 צופים ואבוקה" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.play=false (מוצג \"המשחק ממתין\")" }
+      ],
+      "child_impact_he": "ילד שגולל החוצה באמצע המבחן מפספס את הרגע שהאבוקה נעלמת, את הקורה שנסדקת ואפילו את הסיום, למרות שכתוב לו שהמשחק ממתין.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:947",
+      "fix_he": "X.wait יעצור כמו update כשהמצלמה מחוץ לאזור המשחק או במבט על.",
+      "retest_he": "באמצע המבחן מלמטה לגלול 6 פעמים החוצה ל-10 שניות ולחזור: המבחן ממשיך מאותה נקודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מקש מקלדת במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 לוחץ רווח או Esc ולא קורה כלום. אין דרך מקלדת לבדוק, לבטל או לחזור לעבודה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "רווח/Enter = הקשה על נושא האבוקה, Esc = ביטול גרירה או חזרה לעבודה, חיצים = הסתכלות.",
+      "retest_he": "בדיקת המקשים של הרובוט: לפחות רווח ו-Esc מגיבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות של מגע בעכבר: \"גררו ביד שמאל\"",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:38 (GLINES.draw בלי נוסח MOUSE, למרות ש-MOUSE מיובא בשורה 22)" },
+        { "type": "still", "ref": "pc/07-play-gal1.jpg" }
+      ],
+      "child_impact_he": "במחשב אין \"יד שמאל\". הילד לא יודע אם ללחוץ על הכפתור השמאלי או לגרור.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "נוסח עכבר: \"גררו בעכבר על הרצפה\".",
+      "retest_he": "צילום pc בשלב הציור: אין \"יד שמאל\".",
+      "needs_live": false
+    },
+    {
+      "title_he": "ציור קו הפתיחה מתמלא מכל תנועה, לא לאורך הקו",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:172 (A.draw גדל לפי מרחק התנועה בכל מקום)" }
+      ],
+      "child_impact_he": "מספיק לקשקש על המסך והקו \"מצויר\". הפעולה לא מלמדת כלום ולא בודקת כלום.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "לספור רק תנועה קרובה לקו המקווקו ובכיוון שלו.",
+      "retest_he": "קשקוש בפינת המסך לא מתקדם; גרירה לאורך הקו מתקדמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פיגומי האתר והבנאים לא יורדים בסוף השלב",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/world.js:226-240 (siteBuild בונה פיגומים, בנאים וערימות)" },
+        { "type": "code", "ref": "src/game/h130/world.js:261 (finalWorld לא מוריד את SH130.site); :260 restWorld לא בונה אותם — אחרי טעינה הם נעלמים" }
+      ],
+      "child_impact_he": "בסוף השלב העולם לא נראה גמור: הפיגומים נשארים עד רענון, ואחרי רענון נעלמים בבת אחת.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "בסוף השלב (finale) להוריד את הפיגומים בתנועה, ולשמור את זה.",
+      "retest_he": "לסיים את שלב 5 ולצלם מאותה נקודה לפני רענון ואחריו: אותה תמונה, בלי פיגומים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העמוד הנגרר עובר דרך דמויות ומזחלות",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:704-708 (r.pos נע אל r.tgt בלי בדיקת התנגשות)" },
+        { "type": "guess", "ref": "לא צולמה גרירה" }
+      ],
+      "child_impact_he": "עמוד שיש בו אחת-עשרה אמות עובר דרך הכוהן ונושא האבוקה. זה הורס את תחושת המשקל.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "להזיז את הדמויות מהדרך או לעקוף אותן.",
+      "retest_he": "רצף פריימים של גרירה ליד הכוהן: אין חפיפה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה, ועוד בדיקות כבדות בזמן המבחן",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: calls 688, triangles 2,130,526" },
+        { "type": "measure", "ref": "profiles.phone.load: calls 384, triangles 1,071,342 (תקציב 300 / 500 אלף)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:449 (gl.readPixels עד 24 פעמים לכל ניסיון, עד 15 ניסיונות לכל מבט)" },
+        { "type": "code", "ref": "src/game/h130/gallery.js:374, :407, :426, :490 (מעבר על כל הסצנה וקרני פגיעה לכל מבט אפשרי)" }
+      ],
+      "child_impact_he": "בטלפון עלולות להיות קפיצות ועצירות בדיוק ברגע המבחן, הרגע הכי חשוב.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לחשב את נקודות המבט מראש מספר הכתובות, ולא לקרוא פיקסלים בזמן משחק.",
+      "retest_he": "מדידת זמן פריים במכשיר אנדרואיד אמיתי במבחן מלמטה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקהל בפתיחה עשוי מגלילים וכדורים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/gallery.js:587 (CylinderGeometry 8 צלעות + SphereGeometry לראש, 48 דמויות)" },
+        { "type": "still", "ref": "pc/11-play-gal1-crowd.jpg" }
+      ],
+      "child_impact_he": "הילד מקיש על הקהל כדי להפוך אותו, ורואה יתדות צבעוניות ולא אנשים. זה נראה כמו אבטיפוס.",
+      "systemic": false, "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:292",
+      "fix_he": "להשתמש בדמויות האמיתיות של המשחק (createDmut / crew.add), גם בפשטות.",
+      "retest_he": "צילום הקהל בפתיחה: אין גלילים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת והחזרה ממנו מדויקים (חוזר בדיוק לאותה עמדה), והכפתור הימני מסתכל סביב בלי תפריט. ההתקדמות נשמרת בכל הנחה.",
+    "worst": "מגע שהמשחקון לא לוקח נותן נקודות של מלאכה אחרת, והמבחן החי ממשיך לרוץ כשהמצלמה בחוץ למרות שכתוב \"המשחק ממתין\".",
+    "prototype": "הקהל מגלילים בפתיחה, ציור קו שמתמלא מכל קשקוש, אין מקלדת, והוראות של \"יד שמאל\" במחשב.",
+    "needs_live": [
+      "גרירת עמוד בעכבר מהמזחלת אל הקו: לא צולמה בשום פרופיל",
+      "המבחן החי מלמטה ומלמעלה, וצילומי סיום (המצלמה, הקורות, הכלים שיורדים)",
+      "תחושת המשקל של העמוד (LAG)",
+      "קצב פריימים בטלפון במבחן (readPixels וקרני פגיעה)",
+      "רענון באמצע במשחק רגיל (לא #only) וכניסה חוזרת אחרי סיום: האם יש תגמול כפול",
+      "גלגול החוצה באמצע המבחן: מה הילד רואה כשהוא חוזר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "\"קורה ארוכה מ־14 אמה תיסדק\" מוצג ככלל, בלי מקור ובלי סימון המחשה",
+      "rule_or_source": "klalim-he.md כלל 37: \"כל טענה עם מקור... מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המצלמה במחשב עובדת: גלגלת, כפתור ימני וחזרה מדויקת. אבל מגע מחוץ למשחקון נותן נקודות של מלאכה אחרת, המבחן החי לא באמת ממתין כשמסתכלים החוצה, ואין מקלדת. הלב של המשחקון (גרירת עמודים, המבחן והסיום) לא צולם בכלל, אז רוב בדיקות הסיום והשמירה עדיין לא ידועות."
+}

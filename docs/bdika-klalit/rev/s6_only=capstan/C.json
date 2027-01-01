@@ -1,0 +1,229 @@
+{
+  "row": "s6:only=capstan",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מהירות הסיבוב קובעת את מתח החבל, ומחליטים איפה לנוח בטריז)", "result": "pass", "evidence": "code:src/game/h128/model.js:380-417" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (הדלת והסף רחוקים בקצה הכבש ולא מזוהים; רואים רק כננת ואנשים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h128/model.js:424 (שלוש דרגות בלבד לכל העבודה: 40/20/10; טריז טוב לא נותן נקודות, director.js:850 'adds no points')" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (הרובוט לא סיים: meta play.timedOut=true)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h128/model.js:405-408 (עצירה בלי טריז מעייפת פי 3, ואחרי כ-18 שניות הצוות מוריד את המזחלת: still:phone/11-edge-release-mid-drag.jpg); code:src/game/h128/capstan.js:170-186 (כ-14 שניות קולנוע בסוף, החלק השני ניתן לדילוג)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dWallMs=109, firstFeedback=null (בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h128/model.js:373-378 (רק בזמן גלישה לאחור או הורדה, וזה חלק מההפסד)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h128/capstan.js:134 (נקישה, צליל, 'טריז!', ניצוצות, רטט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h128/model.js:414-416 (טריז הוא כן/לא; כל טריז מקבל אותה חגיגה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h128/capstan.js:191 (perfect רק כש-pts>=40, דרך director perfectScreen)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/12-burst-hit-1.jpg (המילה כבר לא בפריים; צילום בלי כרטיס מסך)" },
+        { "test_he": "אין מצב שמשתנה בשקט (קלט שגוי מקבל תגובה)", "result": "fail", "evidence": "code:src/game/h128/model.js:380 + capstan.js:128 (סיבוב נגד השעון לא עושה כלום ואין שום תגובה); capstan.js:135 (הקשה בזמן לא נכון: רק צליל clack, בלי מראה ובלי הסבר)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h128/world.js:184-193 (הכננת: גלילים של 14 פאות וקופסאות למוטות); still:pc/11-hit.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "pass", "evidence": "still:pc/02-ready.jpg (עץ חום מול אבן בהירה); code:src/game/h128/world.js:150 (הדלת היא דגם Meshy מנחושת)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (לוח זהוב שקוף ענק בתוך מעבר השער, מקורו לא ברור: guess); code:src/game/h128/capstan.js:42 (הטריז קופסה כהה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-early.jpg (הכננת מזוהה; הדלת על המזחלת והאיש עם הטריז זעירים בקצה המעבר)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "still:pc/02-ready.jpg, pc/11-hit.jpg, phone/11-edge-release-mid-drag.jpg (אנשי המוטות שוכבים על הרצפה על הבטן מתחת למוטות)" },
+        { "test_he": "הקוד מפעיל לדמויות אנימציית עבודה", "result": "pass", "evidence": "code:src/game/h128/capstan.js:92-99, src/game/h109/kit.js:100-104 (הולכים סביב, נטייה לפי העייפות; תנועה רציפה טעונה וידאו)" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h128/capstan.js:1-233 (אין טבלת רמות; meta levels=[]); האיפיון עצמו הוריד לרמה אחת: docs/specs/shlav-06-he.md:14" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h128/capstan.js:110-122 (הזוהר על השקע, המקבת המורמת והתקתוק תמיד פועלים)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (קורות מחוספסות מצרות את הטווח השקט; דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/h128/sound128.js:79-103 (זמזום החבל לפי המתח, תקתוק הכננת, נקישת טריז, clack, חריקה, נשימה, גונג בתלייה); capstan.js:134-149" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (תקתוק כל 30 מעלות וזמזום רציף; דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "fail", "evidence": "code:src/game/h128/capstan.js (רמה אחת; חזרה זהה)" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/h128/model.js:893 (התוצאה נדרסת בכל משחק, לא נשמר הטוב ביותר)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h128/capstan.js:162,190 (קורות שבורות והדלת התלויה נשמרים ב-st.cap)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אנשי הכננת שוכבים על הרצפה במקום לדחוף את המוטות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/11-hit.jpg" },
+        { "type": "still", "ref": "phone/11-edge-release-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/h109/kit.js:102-104 (bow = 0.45..0.6 + lean)" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:98 (lean = 0.15 + 0.45*F)" }
+      ],
+      "child_impact_he": "במרכז המסך, ליד החפץ שהילד מסובב, ארבעה אנשים זוחלים על הבטן. נראה שבור ומצחיק, לא כמו צוות שמושך דלת כבדה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h109/kit.js:100-104",
+      "fix_he": "להגביל את הכיפוף בתפקיד push לדמויות Meshy (סכום bow עד כ-0.5), ולתת להם ידיים על קצה המוט. לבדוק בכל שלב שמשתמש ב-push.",
+      "retest_he": "צילום באמצע סיבוב ובעייפות מלאה: כל ארבעת האנשים עומדים, רגליים על הרצפה, ידיים על המוטות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדלת, הכבש והשקעים רחוקים מדי: מה שקוראים בו נמצא בקצה המסך",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:197 (המצלמה על הכננת בלבד)" }
+      ],
+      "child_impact_he": "הילד לא רואה את הדלת שהוא מעלה, ולא רואה מתי הזנב מעל שקע. האיש עם הטריז קטן מאוד בטלפון. ההחלטה המרכזית (איפה לעצור) נעשית כמעט בעיוורון.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה שמראה גם את הכננת וגם את המזחלת (מבט מהצד על הכבש), או מעבר אוטומטי קצר אל השקע כשהזנב מתקרב. להגדיל את הדלת על המזחלת בפריים.",
+      "retest_he": "בצילום 800×360 בזמן התקרבות לשקע: המזחלת, השקע והאיש עם הטריז ברורים ובגובה 40px לפחות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד גס: טריז טוב או קטע שקט לא מוסיפים נקודות, רק ציון אחד בסוף",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:424" },
+        { "type": "code", "ref": "src/game/h109/director.js:853 (quick adds no points)" }
+      ],
+      "child_impact_he": "הילד מקבל 'טריז!' אבל המונה לא זז. אין תחושה שעבודה מדויקת יותר שווה יותר, ואין מה לשפר מעבר ל'בלי טעות'.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "נקודות לכל טריז לפי הדיוק (מהירות ומרחק מהשקע) ולכל קטע שקט, ורצף שעולה. כלל 51.",
+      "retest_he": "טריז מדויק ולא מדויק נותנים מספר שונה שעף אל הקפסולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיבוב הפוך והקשה בזמן לא נכון כמעט בלי תגובה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:380" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:128" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:135" }
+      ],
+      "child_impact_he": "ילד שמסובב נגד השעון לא רואה ולא שומע כלום וחושב שהמשחק תקוע. הקשה מוקדמת על האיש נותנת רק צליל עמום בלי לומר אם מהר מדי או לא מעל השקע.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בסיבוב הפוך: הכננת נעצרת בנקישת מחגר והצוות מתנגד (או מאפשרים הורדה איטית, לפי כלל 23). בהקשה מוקדמת: האיש מנופף 'מהר מדי' או מצביע על השקע.",
+      "retest_he": "סיבוב הפוך והקשה מוקדמת: תגובה נראית ונשמעת תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלל 23: הכננת מסתובבת רק לכיוון אחד",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/capstan.js:70 (only the hauling way)" } ],
+      "child_impact_he": "אין דרך להוריד מעט את המזחלת כדי לכוון לשקע, ולכן החמצה קטנה מחייבת לחכות לגלישה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "סיבוב לאחור משחרר חבל לאט (הורדה מבוקרת אל השקע הקודם).",
+      "retest_he": "סיבוב נגד השעון מוריד את המזחלת בשליטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עצירה בלי טריז מעייפת פי 3 ומורידה את המזחלת: לחץ זמן סמוי",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:405-408" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "ילד שעוצר להסתכל למעלה ביד ימין (מה שהאיפיון מבקש) מאבד את הדרך אחרי כ-18 שניות. מרגיש כמו טיימר נסתר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סימן עייפות ברור (נשימה, הטיה, צבע) לפני ההורדה, ועצירת העייפות כשהמצלמה מורמת.",
+      "retest_he": "עצירה של 20 שניות בהרמת מצלמה: אין הורדה, או שיש אזהרה ברורה לפני.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכננת והכבש בנויים מגלילים וקופסאות פשוטים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/world.js:184-193" },
+        { "type": "code", "ref": "src/game/h128/world.js:113-136" },
+        { "type": "still", "ref": "pc/11-hit.jpg" }
+      ],
+      "child_impact_he": "החפץ המרכזי נראה כמו צעצוע: גליל חלק בצבע אחיד ומוטות מרובעים, בלי סיבי עץ, חישוקים או מחגר. ליד הדלת של Meshy זה בולט.",
+      "systemic": true, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "דגם כננת אמיתי (GLB) עם תוף מחורץ, מחגר וחבל שמתלפף; טקסטורת עץ לכבש.",
+      "retest_he": "צילום קרוב של הכננת: נראית מכונת עץ אמיתית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח זהוב שקוף ענק בתוך מעבר השער",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "guess", "ref": "מקור הלוח לא נמצא בקבצי הפריט" }
+      ],
+      "child_impact_he": "קופסה צהובה שקופה עומדת על הכבש ומסתירה חלק ממנו. נראה כמו סימון של עורך, לא כמו עולם.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לזהות את הרשת (כנראה רוח רפאים של הכנף או סימון יעד) ולהחליף בסימון אתר אמיתי או להסתיר בזמן העבודה.",
+      "retest_he": "צילום הפתיחה: אין קופסה שקופה במעבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה אחת בלבד, בלי עזרה שיורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/capstan.js:1-233" },
+        { "type": "measure", "ref": "levels=[]" }
+      ],
+      "child_impact_he": "ביקור שני זהה לראשון. האיפיון אישר רמה אחת, אבל זה נגד כלל 29 ומבחני ממד 8.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: יותר קורות מחוספסות ובלי זוהר על השקע; רמה 3: חבל שחוק ומשקל כפול. או לסמן במפורש שהעבודה מחוץ לכלל ברשות בעל המשחק.",
+      "retest_he": "שלוש כניסות: כל אחת עם כלל חדש שנראה בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה נדרסת בכל משחק: אין שיא אישי",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/model.js:893" } ],
+      "child_impact_he": "ילד שחוזר ומשחק פחות טוב מאבד את הכוכבים שהשיג.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h128/model.js:893",
+      "fix_he": "לשמור את התוצאה הטובה ביותר ולהראות אותה בכניסה.",
+      "retest_he": "משחק מושלם ואז משחק חלש: הכוכבים נשארים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה טובה: מהירות הסיבוב קובעת את מתח החבל, והחבל הוא המד (שקיעה, זמזום, נימים). העייפות מכריחה לתכנן איפה לנוח. הסאונד עשיר ומחובר למצב.",
+    "worst": "אנשי הכננת שוכבים על הרצפה, ומה שצריך לקרוא (המזחלת, השקע, האיש עם הטריז) רחוק וזעיר, במיוחד בטלפון.",
+    "prototype": "כננת מגלילים וקופסאות, טריז שהוא קופסה, לוח זהוב שקוף במעבר, ניקוד של ציון אחד בסוף ורמה אחת.",
+    "needs_live": [
+      "האם תחושת המשקל והאיחור של המזחלת מורגשים",
+      "האם ילד מצליח לעצור מעל שקע בניסיון הראשון עד השלישי",
+      "עוצמת הזמזום והתקתוק והאם הם מצטברים",
+      "זמן התגובה לסיבוב והאם המילה 'טריז!' מכסה את המזחלת",
+      "האם לחץ העייפות מרגיש כמו טיימר",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה מעניינת של תכנון וקריאת חבל, אבל היא נראית ומרגישה כמו אבטיפוס: הצוות שוכב על הרצפה, המטרה רחוקה וזעירה, הכננת מפרימיטיבים, והניקוד לא מתגמל דיוק. רמה אחת בלבד. לא מאושר."
+}

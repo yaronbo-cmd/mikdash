@@ -33,7 +33,7 @@ test('seven games in GAMES, in the hall\'s card order; their names; OPEN_AT (a n
   const fut = JSON.parse(/export const FUTURE = (\[[^\]]*\])/.exec(hall)[1].replace(/'/g, '"'));
   // build 148: shir, regel, shayara left "בקרוב" for the hall; the rest as in 143
   // ── u153 ── "ספר האוסף" was built as "ספר המקדש" (gal-4 §4.1), so it leaves the "בקרוב" list under its new name
-  assert.deepEqual(fut, ['ספר האוסף', 'שיר הלויים', 'Wordle של המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'].filter((x) => !Object.values(M.GAME_HE).includes(x) && !(x === 'ספר האוסף' && M.GAME_HE.sefer)));
+  assert.deepEqual(fut, ['ספר האוסף', 'שיר הלויים', 'מילה מן המקדש', 'מרוץ המעלות', 'עולה הרגל', 'שיירת הגמלים', 'ארבע בנדבך', 'שותפים', 'אתגרי צוות'].filter((x) => !Object.values(M.GAME_HE).includes(x) && !(x === 'ספר האוסף' && M.GAME_HE.sefer)));
   assert.equal(order.length + fut.length, 16);
   assert.match(hall, /\$\{ORDER\.length\} באולם · \$\{FUTURE\.length\} בבניות הבאות/);
 });

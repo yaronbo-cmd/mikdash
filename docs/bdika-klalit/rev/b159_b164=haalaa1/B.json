@@ -1,0 +1,255 @@
+{
+  "row": "b159:b164=haalaa1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:257 (claim מחזיר 'load' לכל לחיצה, בלי לבדוק איזה כפתור) | code:src/game/h159/act-stations3.js:258-264 (שחרור = הנחה)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בהליכה אל התחנה) | code:src/game/h109/director.js:390-397 (בתוך המשחקון הגלגלת כן מושכת אחורה; לא נמדד בתוך המשחקון)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:347 (hudEl חוסם על בד .h109-ui) | code:src/game/h139/act3d.js:154-158 (התפריט נחסם, אבל הכפתור הימני הולך ל-claim) | measure:profiles.pc.controls.probes[right-drag].change.lookAround=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false | code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "measure:profiles.pc.hud.counts.smallText=24, tightOrOverlapping=13 (תוויות 10.5px, 'צוותים' חופף ל'מסך הבית') | still:pc/07-play-early.jpg" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397,374-382,1179 (גלגלת ומבט על עם עצירת המשחקון: יש) | code:src/game/h109/director.js:347 + src/game/h139/act3d.js:155 (צביטה בתוך המשחקון חסומה על הבד העליון) | measure:profiles.pc.controls.probes[wheel-out].zoomOut=false (בהליכה)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:155 (בד מלא מסך, pointer-events:auto, נשאר גם במבט העל) | code:src/main.js:89 (OrbitControls מאזין רק ל-#c) | code:src/game/h109/director.js:437 => במבט העל אי אפשר לסובב או לגלול; יציאה רק בכפתור או Esc (סטטי)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע; הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg (שדה 3×3 כ-44% מהרוחב) | still:phone/06-hit.jpg (כ-36%) | code:src/game/h159/act-stations3.js:246-250 (אין כוהן במשחקון)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:245 (cam קבוע HL.cam) | code:src/game/world/grid.js:2343" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h159/act-stations3.js:267 (blaze: רק ניצוצות ותרועה, אין X.shot) | הרובוט לא הגיע לסוף (play.timedOut=true)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:279 (spotAt: ריבוע ±1.5 סביב כל משבצת, שדה רציף)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:262 (משא מונח בגובה TOP+0.4, תחתיתו בדיוק על המשבצת; ערימה על אותה משבצת חודרת מעט, ליטוש)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:254 (ההתנגדות היא lerp קבוע לכל פריים 0.06/0.25/0.6 בלי dt: תלויה בקצב הפריימים) | code:src/game/h159/m-haalaa.js:21 (ברמה 1 כל המשבצות 0.85: אין אף נקודה חנוקה, ההתנגדות לא מופיעה בכלל)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/m-haalaa.js:21,39 (רמה 1: כל שלוש ההנחות על משבצות שונות הן 'live' = 40, כלומר כל גרירה לשדה = מושלם) | measure:profiles.phone.play.events (שני 'מדויק!' ברצף בלי בחירה) | code:src/game/h159/act-stations3.js:275 (בכל רמה הטבעת צובעת ירוק/צהוב/אדום לפני ההנחה)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2343 (המערכה על המזבח בספר הכתובות) | still:pc/07-play-early.jpg (ראש המזבח והעולם סביב)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:183 (כל המשאות שהילד הניח נמחקים בסוף) | code:src/game/h159/world159.js:21 (במקומם 4 קופסאות קבועות בשורה וחרוט שקוף, לא מה שהילד הניח ולא במשבצות שבחר)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:255 (המשא מוסתר כשנגמר) | code:src/game/h139/act3d.js:183 (קבוצת המשחקון יורדת) | code:src/game/h159/kit159.js:59 (quiet(false) מחזיר אנשים ואש). אין צילום סוף: הרובוט לא סיים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h159/kit159.js:35,50 + src/game/h159/m-haalaa.js:60-61 (שמירת אמצע אחרי כל הנחה; אבל המשאות שהונחו לא נבנים מחדש בתמונה, ראו ממצא)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h159/m-haalaa.js:42 (lay רק בשלב place) | code:src/game/h159/kit159.js:42,51 (claim חסום אחרי done; finish פעם אחת) | code:src/game/h164/plan164.js:148 (mid נמחק בסיום)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess: לא צולם מעבר כניסה/יציאה במחשב; צילומי ready היו במצב walk" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:260 (הקשה קצרה משאירה את המשא מחוץ לשדה -> 'על המערכה', בלי ניקוד) | code:src/game/h159/m-haalaa.js:42" },
+        { "test_he": "ביטול מגע / יציאה באמצע גרירה לא מבצעים פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel = up) + src/game/h159/act-stations3.js:258-262 (up מניח) | code:src/game/h109/director.js:355-356,437,1179 (במבט על הבד של המשחקון עדיין מקבל לחיצות; שחרור מניח את המשא בלי לראות)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:246-250 (build לא בונה מחדש את המשאות שב-D.laid: המונה אומר 2 מתוך 3 והמערכה ריקה) | measure:v2.errors='edge cases skipped' (לא נבדק חי)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשא שהשחקן גורר הוא קופסה חומה פשוטה, לא אברים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:248 (S.load = A.box 1.1×0.55×0.9)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:262 (גם המשא המונח הוא A.box)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:247 (המערכה = 9 לוחות שטוחים)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/09-end-budget.jpg, phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "הילד מעלה 'הראש והרגל' ורואה קובייה. אין שום דבר שמראה בשר, משקל או אש אמיתית. המערכה נראית כמו לוח משחק איקס-עיגול.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54 (A.box) ; src/game/h159/world159.js:21",
+      "fix_he": "מודל תלת־ממדי לכל נתח (ראש, רגל, ידיים וכו') ומערכת עצים בוערת אמיתית במקום לוחות.",
+      "retest_he": "צילום pc/07 ו-phone/06: הנתח מזוהה בצללית ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, כפתור ימני גורר ומניח את המשא במקום להסתכל סביב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:257 (claim בלי בדיקת f.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347 (hudEl: לחיצה על בד .h109-ui לא מגיעה למבט)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-158" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false (נמדד בהליכה)" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב עם הכפתור הימני מזיז את הנתח, ובשחרור הנתח מונח איפה שנעצר. הנחה שאי אפשר לבטל, ואולי על משבצת חנוקה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:347",
+      "fix_he": "ב-claim להחזיר null לכפתור שאינו שמאלי, ולתת לבמאי את הכפתור הימני גם מעל בד act3d (מבט סביב).",
+      "retest_he": "גרירה בכפתור ימני בזמן המשחקון: המצלמה מסתובבת, המשא לא זז ולא מונח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט העל המצלמה קפואה: הבד של המשחקון מכסה את העולם",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (בד מלא מסך, pointer-events:auto, לא מוסתר במבט העל)" },
+        { "type": "code", "ref": "src/main.js:89 (OrbitControls על #c בלבד)" },
+        { "type": "code", "ref": "src/game/h109/director.js:394,437 (הבמאי מוותר על גלגלת ולחיצות במבט העל ומשאיר אותן לעולם)" },
+        { "type": "code", "ref": "src/game/h109/director.js:556 (הטקסט מבטיח 'סובבו וגללו לראות את העולם')" }
+      ],
+      "child_impact_he": "הילד גולל החוצה, רואה את ההר מלמעלה, ומנסה לסובב או לגלול: שום דבר לא זז. גרירה דווקא תופסת את הנתח, ושחרור יכול להניח אותו בלי לראות. יוצאים רק בכפתור 'חזרה לעבודה' או Esc.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "במבט העל: pointer-events:none לבד של act3d (או להסתיר אותו), ולבטל את כל האצבעות שב-A.F בכניסה למבט העל.",
+      "retest_he": "בכל משחקון act3d: גלגלת עד מבט על, גרירה מסובבת את העולם, גלגלת פנימה מחזירה לעבודה, והמשא לא הונח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת, ובדרך אל התחנה הגלגלת לא עושה זום במחשב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1 (phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב מנסה חצים, WASD או גלגלת ליד התחנה, ושום דבר לא קורה. בטלפון הצביטה כן עובדת (phone/03).",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/twin.js (אין wheel), src/main.js:509 (shared.md §2)",
+      "fix_he": "גלגלת לזום גם במצב הליכה כש-twin פעיל; WASD וחצים להליכה; ובתוך המשחקון מקש לאיפוס מבט.",
+      "retest_he": "בדיקות השליטה של הרובוט: zoomOut=true בגלגלת, reacted=true לחצים ו-WASD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 כל גרירה לשדה היא 'מושלם': אין מיומנות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:21 (רמה 1: חום 0.85 בכל 9 המשבצות)" },
+        { "type": "code", "ref": "src/game/h159/m-haalaa.js:39 (סף live הגבוה ביותר 0.71 לראש והרגל: תמיד עובר)" },
+        { "type": "measure", "ref": "profiles.phone.play.events: 'quick מדויק! 1', 'quick מדויק! 2' ברצף" }
+      ],
+      "child_impact_he": "ברמה הראשונה הילד לא יכול לטעות: כל משבצת נותנת זהב, ההתנגדות של מקום חנוק לא מופיעה אף פעם. שלוש גרירות וסיום מושלם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה 1 לפחות משבצת חנוקה אחת עם צל־יעד שמראה את הטובה (סלחנות בהדרכה, לא בתוצאה).",
+      "retest_he": "סימולציה: הנחה של 3 משאות על משבצות אקראיות ברמה 1 לא תמיד נותנת 160 מ-160.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחושת המשקל תלויה בקצב הפריימים של המכשיר",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:254 (S.load += (p - S.load) * k, k=0.06/0.25/0.6 לכל פריים, בלי dt)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:171 (frame נקרא פעם לכל פריים מצויר)" }
+      ],
+      "child_impact_he": "במסך מחשב 144Hz הנתח כמעט לא 'נגרר' מעל מקום חנוק; בטלפון איטי הוא זוחל. המכניקה המרכזית (מקום חנוק מתנגד) מרגישה אחרת בכל מכשיר, וגם המקום שבו הנתח מונח בשחרור שונה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "k = 1 - Math.exp(-rate * dt) עם rate לכל מצב.",
+      "retest_he": "בדיקה חיה ב-60 וב-144Hz: אותו זמן הגעה מעל משבצת חנוקה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מה שנשאר בעולם אחרי המשחקון הוא תפאורה קבועה, לא מה שהילד הניח",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:183 (קבוצת המשחקון, כולל המשאות שהונחו, נמחקת)" },
+        { "type": "code", "ref": "src/game/h159/world159.js:21 (did('haalaa') -> 4 קופסאות בשורה + ConeGeometry שקוף MeshBasicMaterial)" }
+      ],
+      "child_impact_he": "הילד הניח 3 (או 9) נתחים במקומות שבחר; בזום החוצה הוא רואה ארבע קופסאות בשורה וחרוט כתום. לא רואים את הבחירה שלו.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h159/world159.js:12-27",
+      "fix_he": "לשמור ב-res את D.laid (משבצת וסוג) ולבנות מהם את הנתחים הבוערים בעולם; אש אמיתית במקום חרוט.",
+      "retest_he": "לשחק, לזום החוצה ולרענן: הנתחים במשבצות שנבחרו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע או רענון באמצע: הנחה שלא התכוונו אליה, ומערכה ריקה אחרי טעינה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel נקרא כמו up)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:258-262 (up מניח במקום הנוכחי של המשא)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:246-250 + src/game/h159/m-haalaa.js:61 (restore מחזיר laid, אבל build לא מצייר אותם)" }
+      ],
+      "child_impact_he": "מעבר לשונית או התראה בטלפון באמצע גרירה מניחים את הנתח איפה שהוא. אחרי רענון כתוב '3 מתוך 3' אבל על המערכה אין את מה שכבר הונח.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel = החזרת המשא למקומו בלי הנחה; ב-build לצייר את D.laid.",
+      "retest_he": "מצבי הקצה של הרובוט (רענון באמצע, ביטול מגע) שלא רצו הפעם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות HUD זעירות וצפופות במחשב",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.hud.smallText: 24 טקסטים 10.5–11px; tightGaps: 'צוותים' חופף ל'מסך הבית' (overlap=true)" }
+      ],
+      "child_impact_he": "במסך 1600 התפריט העליון נראה כמו אפליקציית טלפון מוקטנת; כפתור אחד מכסה חלקית את השכן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "פריסת HUD למחשב: 13px ומעלה, מרווח 8px, בלי חפיפה.",
+      "retest_he": "hud.counts.smallText=0, tightOrOverlapping=0 ב-1600×900.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה (העולם, לא המשחקון)",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: ready calls=263 triangles=2,353,224; play-mid calls=403 triangles=1,953,286" },
+        { "type": "measure", "ref": "profiles.phone.load: play-mid calls=231 triangles=981,180 (pixelRatio 2)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:65 (onPlane יוצר שני Vector3 חדשים בכל פריים של גרירה)" }
+      ],
+      "child_impact_he": "פי 2 עד 4 מתקציב המשולשים לנייד; במחשב יותר מ-300 קריאות ציור. אולי גמגום בטלפון חלש; לא הוכח.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "LOD וצמצום משולשים בעולם; Vector3 קבועים ב-onPlane.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי בתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי ובטוח מניצול: אין ניקוד כפול, שמירה באמצע אחרי כל הנחה, שגיאות קונסול אפס, והמכניקה של רמה 2–3 (מפת חום שמשתנה אחרי כל הנחה) היא החלטה אמיתית.",
+    "worst": "במחשב: הכפתור הימני מניח נתחים, אין מקלדת, ובמבט העל המצלמה קפואה. ברמה 1 אין אפשרות לטעות, והנתח הוא קופסה.",
+    "prototype": "קופסה במקום נתח, 9 לוחות שטוחים במקום מערכה, ובעולם אחרי הסיום 4 קופסאות וחרוט שקוף.",
+    "needs_live": [
+      "הרובוט לא שיחק במחשב בכלל (inputCount=0, events ריק) ולא הגיע לסוף: צריך משחק מלא בעכבר עד מסך הסיום",
+      "בדיקות השליטה רצו במצב הליכה ולא בתוך המשחקון: גלגלת, כפתור ימני ומבט על בתוך המשחקון",
+      "תחושת ההתנגדות מעל משבצת חנוקה ב-60Hz וב-144Hz ובטלפון",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "רענון באמצע, כניסה חוזרת ו-640×360 לא רצו",
+      "FPS בטלפון אמיתי עם 1–2.3 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמות 2–3 'היין', 'הסולת' ו'החביתין' הם משאות שמניחים על המערכה בתחנת העלאת האברים. היין מתנסך בספלים ולא מונח על האש, והפיס הרביעי הוא העלאת אברים בלבד.",
+      "rule_or_source": "יומא ב, ד: 'מי מעלה אברים מן הכבש ולמזבח'; תמיד ד, ג (התשעה מביאים לכבש, 'התשיעי, ביין'); תמיד ז, ג (ניסוך היין). קוד: src/game/h159/m-haalaa.js:17",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנה חכמה בלוגיקה (חום משתנה, אין ניקוד כפול), אבל במחשב השליטה שבורה: כפתור ימני מניח נתח, אין מקלדת, ובמבט העל אי אפשר לסובב את העולם. ברמה 1 אין שום אתגר, תחושת המשקל תלויה בקצב הפריימים, והנתח והעולם שנשאר הם קופסאות. לא מאושר."
+}

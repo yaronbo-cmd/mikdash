@@ -1,0 +1,266 @@
+{
+  "row": "s13:maltra1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא בכפתורים או ידיות בצד המסך)", "result": "fail", "evidence": "still:phone/02-ready.jpg | code:src/game/h136/maltra.js:56" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h136/maltra.js:57-62 (אזור תפיסה: 40% מהרוחב × 55% מהגובה לכל ידית); code:src/game/h136/kit13.js:63 (טבעת 56px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h136/maltra.js:95-99 (עומק הגרירה = מתח החבל, הטבעת מתמלאת; הקורה מגיבה דרך פיזיקה, לא ישירות). תחושה דורשת בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (צביטה 300→60px לא הזיזה מצלמה); code:src/game/h136/maltra.js:57-62,200 (wants תופס כל אצבע בחצי התחתון מחוץ לרצועה האמצעית)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h136/maltra.js:83 (up מוחק את האצבע), :199 (cancel מנקה הכול). בדיקות הקצה של הרובוט רצו אחרי סוף המשחקון (phase film) ולכן אינן ראיה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "measure:play.scriptLog handles=[[112,302],[688,302]] ב-800×360; still:phone/02-ready.jpg" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורת ההוראה בין הידיות, מתחת לקורה); ב-640 שורת ההוראה עולה על הטבעת השמאלית: still:phone640/02-ready.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h136/maltra.js:180 (12 מילים ברמה 1, 15 ברמה 2, 10 ברמה 3); measure:profiles.phone.dom.line" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h136/maltra.js:80 (X.hand(null) בנגיעה ראשונה בידית); still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h136/maltra.js:136 (היד מקפצת 40px למטה על הידית השמאלית בלבד: לא מראה את ההרפיה ולא את המטרה, קורה מקבילה לקיר); ברמות 2–3 אין יד כלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js:163-166 (הזוהר = הקורה שקטה, לא מיושרת) מול code:src/game/h136/maltra.js:180,115 (ההוראה: 'כשהחבלים זוהרים, הרפו')" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h136/world.js:133-134 (שריטה ושבר נשארים בבניין); code:src/game/h136/maltra.js:116-118 (אבק, רעד, צליל, הקורה עולה)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h136/maltra.js:116-118 (בפגיעה אין שורת הסבר, רק '−20' ותווית); :115 (בניסוי החינם: 'כוונו עד שהחבלים זוהרים', שוב האות המטעה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:177-179,214 (הקורה עולה תוך 1.6 שניות וחוזרת לתליה)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:134-139 (משבים קבועים עם אזהרת דגל, אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h136/kit13.js:16-18 → src/game/h109/director.js:959-961 (SCo.sub 20 נקודות על שריטה או שבר)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "code:src/game/h136/maltra-model.js:200-205 (אין גבול לניסיונות, נראה שאין תקיעה); measure:edge.miss.found=false (דילוג, אין צילום של כישלון)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/21-lock-probe.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (כפתורי gm-db בגודל 10.5px, 'המטרה' 11px)" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (שורת ההוראה 17px עוברת; גלולת המטרה 13.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על רקע כהה 0.84)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h136/kit13.js:63-77 (הידיות נבדלות גם במיקום; מצב 'מתוח' גם במילוי וגם בצורת החבל)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "fail", "evidence": "code:src/game/h136/kit13.js:74 (מסגרת הטבעת מתחלפת לבן/צבע כל 110ms, בערך 4.5 פעמים בשנייה)" },
+        { "test_he": "אין טקסט חתוך", "result": "unknown", "evidence": "guess: code:src/game/h109/director.js:492 (white-space:nowrap); שורת רמה 2 ארוכה ב-27% משורת רמה 1 (504px) ולכן כנראה גולשת ברוחב 640. אין צילום של רמה 2" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h136/maltra.js:110,115,180 (לשון ישירה, לא ילדותית)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h136/maltra.js:221 ('מלתראות' בכותרת ובשורת ההליכה בלי הסבר); :180 ('נדנוד בפעימות', 'משב')" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/h136/maltra.js (אין קישורים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האות 'החבלים זוהרים' מטעה: הוא אומר 'הקורה שקטה', לא 'הקורה ישרה'",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra-model.js:163-166" },
+        { "type": "code", "ref": "src/game/h136/maltra-model.js:78-83,200-205" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:115,180" },
+        { "type": "measure", "ref": "play.scriptLog leg 0: glow=true בזמן par=0.44" }
+      ],
+      "child_impact_he": "הילד עושה בדיוק מה שנאמר: מחכה לזוהר ומרפה. אבל הזוהר מופיע גם כשהקורה עצרה עקומה. התוצאה: שריטה ו-20 נקודות פחות. אחרי הניסוי החינם נאמר לו שוב 'כוונו עד שהחבלים זוהרים'. הוא לא מבין מה עשה לא נכון.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הזוהר רק כשהקורה גם שקטה וגם מקבילה (או זוהר בשני צבעים: 'שקט' ו'ישר'). המטרה צריכה להופיע כתמונה: הקורה מכסה את הצל הירוק.",
+      "retest_he": "לעצור את הקורה בזווית 8 מעלות: אסור שיופיע זוהר. ילד ללא הסבר מצליח עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון צביטה לא מרחיקה את המצלמה: הידיות תופסות את האצבעות",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:57-62,200" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=true (גלגלת עובדת במחשב: חוסר עקביות)" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות את כל המבנה בשתי אצבעות מותח בטעות את החבלים, והמצלמה לא זזה. במחשב זה עובד, בטלפון לא.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:413 (onPtr צביטה) מול act.wants",
+      "fix_he": "שתי אצבעות שנעות זו לעבר זו מתפרשות כצביטה גם באזור הידיות. לחלופין להקטין את אזור התפיסה של הידיות לסביבת הטבעת.",
+      "retest_he": "צביטה במרכז המסך ובחצי התחתון: zoomOutWorks=true, ואף חבל לא נמתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת הוראה ארוכה (10–15 מילים); ברמות 2 ו-3 אין יד־רמז לכלל החדש",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:180" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:136 (lv > 1 → אין יד)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא 12 מילים ב-5 שניות. השורה נעלמת אחרי 5.2 שניות ולא חוזרת. ברמה 2 הוא צריך לעבוד בשתי ידיים ולשחרר יחד בלי שום הדגמה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שורה קצרה: 'משכו למטה. ישר? עזבו'. יד מונפשת שמראה גרירה, עצירה והרפיה. ברמה 2 שתי ידיים שמשחררות יחד.",
+      "retest_he": "ספירת מילים 5 ומטה בכל רמה; יד מופיעה ברמות 2 ו-3 בפעם הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ידיות בפינות המסך במקום לגעת בעולם",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:56" }
+      ],
+      "child_impact_he": "הילד מושך טבעת צבעונית ולא את החבל עצמו. החבל אמנם יורד אל הטבעת, וזה עוזר, אבל זה נראה כמו ג'ויסטיק ולא כמו ידיים על חבל.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "קצה החבל עצמו בעולם (כולל ידי עוזר או טבעת חבל תלת־ממדית) הוא מה שגוררים, באותו מקום בערך.",
+      "retest_he": "צילום: הנקודה שנוגעים בה היא חלק מהחבל בעולם, לא עיגול על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטעות שנייה אין הסבר מה קרה ולאן לתקן",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:116-118" },
+        { "type": "measure", "ref": "edge.miss.found=false (אין צילום של כישלון)" }
+      ],
+      "child_impact_he": "הקורה נוחתת, יש רעש ו'−20', והיא עולה שוב. הילד לא יודע אם הבעיה הייתה הזווית (שריטה) או הצד (שבר).",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בטעות: להראות את הקצה שפגע (הבזק בקצה) וחץ קטן לכיוון התיקון, ושורה קצרה 'הקצה הזה נגע בקיר'.",
+      "retest_he": "צילום רגע השריטה ורגע השבר: רואים איזה קצה ולאן לתקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי על טעות (−20)",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kit13.js:16-18" },
+        { "type": "code", "ref": "src/game/h109/director.js:959-961" },
+        { "type": "code", "ref": "src/game/h136/model.js:32-33" }
+      ],
+      "child_impact_he": "הילד רואה את הניקוד שלו יורד. לפי הפרוטוקול אין ניקוד שלילי, ולפי כלל 31 'נכשל = אפס'.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959 (X.loss)",
+      "fix_he": "הטעות משאירה סימן בעולם ומגבילה את הדרגה (כבר קיים: cap 20), בלי להוריד נקודות מהיתרה.",
+      "retest_he": "שריטה מכוונת: הניקוד לא יורד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המונח 'מלתראות' לא מוסבר",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:221" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זו מלתרא. גם 'משב' ו'נדנוד בפעימות' לא מומחשים.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בפתיחה תמונה של הקורה מעל הפתח עם המילה 'מלתרא = קורה מעל הפתח'. ברמה 3 הדגל והמשב מודגמים פעם אחת.",
+      "retest_he": "בפתיחה רואים הסבר בתמונה למונח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן ב-HUD העליון (10.5–13.5px) ומרווחים של 2px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts: smallText=11, smallTargets=12, tightOrOverlapping=9" }
+      ],
+      "child_impact_he": "תוויות 'צוותים', 'מלכים', 'היום' קשות לקריאה בטלפון, ולחיצה עלולה לפגוע בכפתור השכן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-top, .gm-db)",
+      "fix_he": "בטלפון: תוויות 12px ומעלה, כפתורים 48px עם 8px מרווח, או לקפל לתפריט.",
+      "retest_he": "מדידת hud ב-800×360 וב-640×360: אפס smallText ו-tightGaps.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטבעת מהבהבת לבן-צבע כ-4.5 פעמים בשנייה",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kit13.js:74" }
+      ],
+      "child_impact_he": "ברגע הלחוץ של השחרור יש הבהוב מהיר. השטח קטן, אבל זה מסיח ועלול להפריע לילדים רגישים.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "פעימה רכה (גודל או בהירות) בקצב של 2 פעמים בשנייה לכל היותר.",
+      "retest_he": "קריאת קוד: מחזור ההבהוב 500ms ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ב-640×360 שורת ההוראה עולה על הידית השמאלית, והיד מסתירה את המילה 'הרפו'",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone640/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone640.dom.texts h109-line box=[68,307,504,39] מול ידית ב-x≈90,y≈302" },
+        { "type": "guess", "ref": "שורת רמה 2 ארוכה יותר ועם nowrap (director.js:492), כנראה נחתכת ב-640" }
+      ],
+      "child_impact_he": "המילה החשובה ביותר בהוראה מוסתרת, והטבעת נראית מתחת לשורה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:492",
+      "fix_he": "שורה קצרה יותר, או להעלות אותה מעל הידיות כשיש ידיות בפינות.",
+      "retest_he": "צילום 640×360 ברמות 1–3: השורה שלמה ולא עולה על טבעת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דרכי השחרור והכפתור הימני בעכבר לא נאמרים",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:14,85-92" },
+        { "type": "code", "ref": "src/game/h136/maltra-model.js:168" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "במחשב אותה שורה 'גררו ידית למטה'. שחקן לא יודע שכפתור ימני מושך את החבל הימני, ושהקשה על ידית משחררת כשהכול רפוי.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בפעם הראשונה במחשב: איור קטן של עכבר עם שני הכפתורים.",
+      "retest_he": "צילום מחשב: ההדרכה מראה את שני הכפתורים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "החבל יורד מהקורה עד הטבעת שמתחת לאגודל, והטבעת מתמלאת לפי עומק המשיכה. ילד רואה את הקשר בין האצבע לחבל (phone/04-drag-right-half.jpg). הטעות נשארת בבניין.",
+    "worst": "ההוראה אומרת 'כשהחבלים זוהרים, הרפו', אבל הזוהר מופיע גם כשהקורה עקומה. ילד צייתן נענש ב-−20 ולא מבין למה. בנוסף, בטלפון צביטה לא מרחיקה את המצלמה.",
+    "prototype": "ידיות עיגול בפינות המסך במקום חבל בעולם; שורת הוראה ארוכה שנעלמת; ברמות 2–3 אין הדגמה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר שהמטרה היא קורה מקבילה לקיר",
+      "תחושת המשקל והשיהוי של הקורה בעת משיכה",
+      "נוחות האגודלים בגרירה של 60dp בטלפון אמיתי",
+      "חלון שחרור של 0.65 שניות לשני אגודלים יחד ברמה 2: האם ילד מצליח",
+      "רגע הכישלון (שריטה או שבר) לא צולם",
+      "רמות 2 ו-3 לא צולמו",
+      "מקרי הקצה (שחרור באמצע גרירה, ביטול) רצו אחרי סוף המשחקון וצריך לחזור עליהם בזמן המשחק",
+      "עוצמת הצלילים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה (שני חבלים שמכוונים קורה תלויה) מקורית, והחיבור בין האגודל לחבל נראה טוב. אבל אות ה'זוהר' שההוראה מבקשת לחכות לו לא אומר שהקורה ישרה, כך שילד שעושה בדיוק מה שנאמר נענש ולא מבין למה. בטלפון הצביטה לא עובדת, ההוראות ארוכות ואין הדגמה ברמות 2–3. לא מאושר."
+}

@@ -1,0 +1,219 @@
+{
+  "row": "b159:b164=avtinas1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:153 (המכתש הוא עיגול דו־ממדי על קנבס שקוף; המכתש התלת־ממדי בשורה 139 מוסתר מאחוריו) | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:141 (כל אצבע בכל מקום במסך נתפסת כעלי). ה-HUD עצמו: measure:profiles.phone.hud.counts.smallTargets=12 (מערכתי)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:151-160 (אין עלי מצויר במקום האצבע, אין שום סימן למגע) " },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:141-146 (כל אצבע, גם השנייה, מקבלת 'pestle'; תנועה ישרה של 70px היא 'גירוד')" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointerup ו-pointercancel מסירים את האצבע)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הסיבוב והגירוד סביב מרכז המסך, רחוק מהאגודלים בטלפון לרוחב; דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg, phone/07-end-budget.jpg (העיגול בקוטר 300px במסך בגובה 360 עולה על השורה העליונה, על הפס 'עד כאן בנוי המשחק' ועל שורת הרמז; הכוהן מוסתר)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:150 ('קליפה למעלה: הלמו בהקשות' = 4 מילים) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:133-161 (אין קריאה ל-A.hand במשחקון) | still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:150 (אין הדגמה בכלל: לא של הקשה, לא של גירוד ארוך ולא של סיבוב)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:143 (החומר 'למעלה' מתחלף כל 6.2 שניות ברמה 1, ומודיעים על זה רק בשינוי טקסט ובצבע של תווית) | still:phone/05-play-early.jpg ('למעלה' אבל הנקודות החומות במרכז העיגול)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:173 (תנועה שגויה שולחת 'slide') + code:src/game/h159/act-lishkot3.js:149 (אין מטפל ל-slide: אין מילה, אין צליל, אין סימן)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "guess: אחרי 25 שניות המשחקון נגמר תמיד; לא צולם מה קורה אחרי הסיום (הרובוט לא נגע: measure:profiles.phone.play.drivenBy=none)" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:143,163 (AV.T=25 שניות ואז finish) + code:src/game/h159/act-lishkot3.js:159 (פס זמן גלוי) | still:phone/07-end-budget.jpg" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:177-179 (לכל חומר לפחות 10 נקודות; אין loss)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:163 (השעון תמיד מסיים); הקריאה 'הדק היטב' מחכה לתשובה אבל לא חוסמת" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הרמז והתוויות נקראים נכון) | code:src/game/h139/act3d.js A.text direction rtl" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (כפתורי HUD 10.5px, 'עד כאן בנוי המשחק' 11px; מערכתי). במשחקון עצמו המינימום 12px ('המלאי')" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:155 (שמות החומרים 'קליפה'/'שרף' 14px)" },
+        { "test_he": "ניגודיות וטקסט לא חתוך", "result": "fail", "evidence": "still:phone/05-play-early.jpg (קריאת הממונה '\"הדק היטב…\" — הלמו!' מצוירת בגובה 20px ונחתכת על ידי שבבי ה-HUD) | code:src/game/h159/act-lishkot3.js:156" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:117-118 SAMC ו-154 (החומרים נבדלים רק בצבע ובגודל הנקודה; החומר הפעיל מסומן רק בצבע צהוב של התווית)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:151-160 (אין הבהוב בציור)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg ('בית אבטינס · פיטום הקטורת'), code:src/game/h159/act-lishkot3.js:149 ('הולם כפול'): הטון מכבד אבל לא מובן לבן 8" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:150,155 (קליפה, שרף, גביש הם נקודות צבע; 'פיטום', 'אבטינס', 'המלאי', 'הדק היטב' בלי המחשה; הממונה שקורא לא נראה)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "still:phone/05-play-early.jpg, phone/07-end-budget.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הילד לא מבין את חוק המשחקון: 'מה שלמעלה קובע את התנועה' לא מודגם אף פעם",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:150 (הרמז היחיד הוא טקסט; אין A.hand)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:143-148 (החומר מתחלף כל 6.2 שניות ברמה 1, 4.2 ו-3.1 ברמות 2-3)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 קורא 'קליפה למעלה: הלמו בהקשות'. הוא לא יודע מה זו קליפה, ו'למעלה' נשמע לו כמו למעלה במסך, אבל הנקודות החומות באמצע. אחרי 6 שניות הכתוב מתחלף ל'שרף... גרדו במשיכה ארוכה' בלי שום סימן חוץ מהטקסט. רוב הילדים יקישו סתם עד שהזמן ייגמר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h159/kit159.js:34 (stationAct: רמז טקסט בלבד, בלי יד)",
+      "fix_he": "יד־רמז מונפשת שמדגימה כל תנועה (הקשה, משיכה, סיבוב) בפעם הראשונה שהחומר עולה, ונעלמת אחרי תנועה נכונה. מעבר חומר מודגש בעולם: החומר החדש עולה למעלה במכתש עם צליל וקפיצה.",
+      "retest_he": "צילום רצף ברגע החלפת החומר: רואים יד מדגימה ושינוי במכתש, לא רק טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכתש הוא עיגול שטוח עם נקודות צבע, והמכתש התלת־ממדי הוא גליל אפור חשוף",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:153-154 (A.disc: עיגול ונקודות על קנבס דו־ממדי)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:139 (A.cyl 0.7×0.8, צבע #7A7A80, flatShading, 12 צלעות)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא שוחק קטורת, הוא מקיש על עיגול אפור עם נקודות. אין עלי, אין אבקה שעולה, אין חומר שמתפורר. זה נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:155 (שכבת הקנבס השקופה שכל משחקוני השלב משתמשים בה)",
+      "fix_he": "מכתש ועלי תלת־ממדיים אמיתיים בעולם (אבן או נחושת), חומרים כגושים שמתפוררים לאבקה, והעלי בידי הכוהן זז לפי האצבע.",
+      "retest_he": "צילום בטלפון ובמחשב באמצע שחיקה: רואים מכתש תלת־ממדי, עלי וחומר שמשתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון העיגול גדול מהמסך: מכסה את ה-HUD, את הרמז ואת הכוהן, וקריאת הממונה נחתכת",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:153 (רדיוס 150px קבוע, מרכז ב-H/2+20 = 200 במסך של 360)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:156 (הקריאה בגובה c.y-180 = 20px, בתוך שורת השבבים)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הכיתוב הכי חשוב, '\"הדק היטב…\" — הלמו!', נבלע מאחורי מספרי ה-HUD. הכוהן לא נראה בכלל. הטבעת העליונה של המכתש מוסתרת מתחת לפס הרמז.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (פס הרמז בגובה קבוע 96px, בלי התחשבות בגובה המסך ובשבבי ה-HUD)",
+      "fix_he": "גודל העיגול לפי גובה המסך (למשל 35% מהגובה), אזור בטוח מתחת ל-HUD, קריאת הממונה ליד הממונה בעולם ולא בראש המסך. להסתיר את פס 'עד כאן בנוי המשחק' בזמן משחקון.",
+      "retest_he": "צילום ב-800×360 וב-640×360: שום טקסט של המשחקון לא חופף ל-HUD, הכוהן נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא נוגעים בעולם: כל אצבע בכל מקום היא מכת עלי, בלי עלי מתחת לאצבע",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:141 (claim מחזיר 'pestle' לכל מגע, בלי בדיקת מקום)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:148 (כל שחרור בפחות מ-14px הוא 'pound')" },
+        { "type": "measure", "ref": "profiles.phone.controls.canvasOverlay=[] ; shared.md סעיף 2: הקנבס של act3d חוסם צביטה ומבט" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות מסביב מקבל מהלומות וגירודים במקום. הקשה לא מכוונת (למשל ניסיון ללחוץ על כפתור למעלה) נספרת כמכה. הילד לא רואה עלי ולא מרגיש שהוא מחזיק משהו.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155 (קנבס מסך מלא, pointer-events auto, touch-action none)",
+      "fix_he": "לתפוס רק מגע בתוך המכתש; אצבע שנייה מבטלת את הראשונה ועוברת לצביטה; לצייר עלי שעוקב אחרי האצבע.",
+      "retest_he": "צביטה באמצע שחיקה: המצלמה מתרחקת ואין התקדמות בחומר. הקשה מחוץ למכתש לא נספרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תנועה שגויה שקטה לגמרי",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:173 (emit 'slide')" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:149 (on: רק call, echo, powder; אין slide)" }
+      ],
+      "child_impact_he": "ילד מקיש על שרף במקום לגרד. שומע את אותו 'טאד' של הקשה נכונה, ופס ההתקדמות כמעט לא זז. הוא לא יודע שטעה ולא יודע מה לשנות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "על 'slide': החומר מחליק במכתש (אנימציה), צליל אחר, ומילה קצרה ליד המכתש ('השרף נדבק: גרדו!') עם הדגמת יד.",
+      "retest_he": "רצף פריימים אחרי תנועה שגויה: רואים ושומעים תגובה שונה מתנועה נכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טיימר של 25 שניות עם פס זמן, והציון לפי מה שהספקת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:143 (AV.T=25)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:163 (finish כשנגמר הזמן)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:159 (פס זמן על המסך)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד שעוד מנסה להבין מה זו קליפה מאבד את רוב הזמן, והמשחקון נגמר לו מתחת לידיים עם ציון נמוך. זה הפוך מכלל 'בלי לחץ זמן' ומההבטחה של act3d 'no timer'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "השחיקה נמשכת עד שכל חומר הפך לאבקה; הקצב (קריאות הממונה) נותן בונוס, לא מגבלה. פס האבקה במקום פס הזמן.",
+      "retest_he": "לחכות 40 שניות בלי לגעת: המשחקון לא נגמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תנועות הגירוד והסיבוב באמצע המסך, רחוק מהאגודלים, וקל לבלבל ביניהן",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:142-146 (סיבוב = 1.2 רדיאן סביב מרכז המסך; גירוד = 70px עם פחות מ-0.5 רדיאן)" },
+        { "type": "guess", "ref": "בטלפון לרוחב האגודל לא מגיע בנוחות למרכז; משיכה 'ישרה' שעוברת ליד המרכז מסובבת את הזווית ונספרת כסיבוב" }
+      ],
+      "child_impact_he": "הילד מגרד, אבל המשחק סופר סיבוב, או להפך. הוא לא יודע למה זה לא עובד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לזהות גירוד לפי כיוון התנועה ביחס לדופן המכתש, ולהראות קו של התנועה שנספרה.",
+      "retest_he": "בדיקה חיה בטלפון: 10 גירודים ו-10 סיבובים, כמה מזוהים נכון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החומרים נבדלים רק בצבע, ושמותיהם בגופן 14px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:154-155 (נקודות בצבע SAMC; תווית 14px, החומר הפעיל רק בצבע צהוב)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: כפתורי HUD 10.5px, 'עד כאן בנוי המשחק' 11px" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים לא מבדיל בין קליפה לשרף. גם ילד רגיל צריך לחפש איזו תווית צהובה בתחתית.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "צורה שונה לכל חומר (שבבים, טיפות, גבישים), סמל ליד השם, השם 16px ומעלה.",
+      "retest_he": "צילום בגווני אפור: אפשר לזהות כל חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: פיטום, אבטינס, שרף, הולם כפול, והממונה שקורא לא נראה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg ('בית אבטינס · פיטום הקטורת')" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:149 ('\"היטב הדק!\" — הולם כפול')" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:139 (רק כוהן אחד נבנה, אין ממונה)" }
+      ],
+      "child_impact_he": "הקריאה 'הדק היטב' מגיעה משום מקום. הילד לא יודע שמישהו קורא לו, ולא מבין שהוא צריך 'לענות' בהקשה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "דמות ממונה ליד המכתש שאומרת את הקריאה בבועה ובקול, ותמונה קטנה לכל חומר בכניסה.",
+      "retest_he": "צילום רגע הקריאה: רואים את הממונה ואת הבועה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: שורת הליכה במונח קשה, ופס 'עד כאן בנוי המשחק' תמיד מול העיניים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk" }
+      ],
+      "child_impact_he": "הילד נוחת רחוק, רואה 'גררו כאן כדי ללכת' ופס על חנוכת הבית שבבנייה. לא ברור לו שהמשימה היא ללכת לדלת מסוימת ולשחוק קטורת.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "חץ או שביל בעולם אל דלת הלשכה, והסתרת פס 'עד כאן בנוי המשחק' בזמן משימה.",
+      "retest_he": "צילום 5 שניות אחרי הפתיחה: רואים לאן ללכת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של 'קריאה ותשובה' עם הממונה ('הדק היטב') והחוק שהחומר קובע את התנועה הם ליבה טובה, והמלאי שמתמלא מביקור לביקור נותן סיבה לחזור.",
+    "worst": "ילד בטלפון לא מבין מה לעשות: אין הדגמה, החומר מתחלף כל 6 שניות רק בטקסט, טעות שקטה, ושעון של 25 שניות גומר לו את המשחק.",
+    "prototype": "העיגול האפור עם נקודות הצבע על קנבס שטוח, והגליל האפור החשוף בעולם במקום מכתש ועלי.",
+    "needs_live": ["נוחות הגירוד והסיבוב באגודל בטלפון לרוחב", "האם ילד מזהה את רגע החלפת החומר", "עוצמת הפעמון והטאד וההבדל ביניהם", "האם ילד מגיב לקריאת הממונה בזמן", "רמות 2 ו-3 לא צולמו (נגמר זמן הרובוט)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון בנוי על קנבס שטוח עם עיגול ונקודות, בלי מגע בעולם, בלי הדגמה ובלי תגובה לטעות. בטלפון העיגול מכסה את ה-HUD, את הרמז ואת הכוהן. יש גם שעון של 25 שניות. לא מאושר."
+}

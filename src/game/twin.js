@@ -19,6 +19,7 @@
  * Every touch on material answers at once four ways (dust, a float, a shake and a buzz, a sound): T.feedback.
  * No allocation per frame: the markers are a pool, the vectors are numbers.
  */
+import { HERO_K } from './dmuyot/gova.js';   // ── bamai ──
 const CSS = `
 .gm .tw-zone,.gm .tw-pad,.gm .tw-mk,.gm .tw-aim,.gm .tw-flash{display:none}
 .gm.tw-on .tw-zone.tw-nostick{display:none!important}
@@ -114,7 +115,8 @@ const CSS_CA = `
 // ── /crafta19 ──
 const R = 60, DEAD = 8, SPEED = 11, PIPS = 3, PIP_MS = 330, PIP_WAIT = 300;   // ── crafta19 ── (PIP_WAIT 700 → 300: at the rhythm's ≈ 1 act a second the pips never run dry — a touch that does nothing is the bug; a mash still dries them) ── /crafta19 ──   // ── twin18 ── (PIP_WAIT 380 → 700: the pips really run dry under a quick thumb) ── /twin18 ──
 const CA19 = true;   // ── crafta19 ── FUN19 §2's rule under two thumbs (one switch for a bisect) ── /crafta19 ──
-const CAM = { az: 0.42, el: 0.995, d: 30, lead: 0.32 };   // (az from +x toward +z, el 57°, 30 amot: him ≈ 80 px at 390 tall)
+const CAM = HERO_K < 1 ? { az: 0.42, el: 0.45, d: 19, lead: 0.32 } : { az: 0.42, el: 0.995, d: 30, lead: 0.32 };   // ── bamai-12 ── (57° down showed a cap; now from behind his shoulder, 26°; ?gova=0 = before)
+//   // (az from +x toward +z, el 57°, 30 amot: him ≈ 80 px at 390 tall)
 const isLand = () => typeof innerWidth === 'number' && innerWidth > innerHeight && innerWidth >= 640;
 const noTwin = () => { try { return /[?&]twin=0\b/.test(location.search || ''); } catch (e) { return false; } };
 
@@ -227,7 +229,7 @@ export function createTwin(o = {}) {
     call('emit', 'twin', { on });
   }
   const camMode = () => { const s = call('settings'); return s && s.cam === 'director' ? 'director' : 'follow'; };
-  function setCam(on) { if (on === st.camOn) return; st.camOn = on; if (o.view && typeof o.view.twinCam === 'function') o.view.twinCam(on); if (on) st.cam0 = true; }
+  function setCam(on) { if (on === st.camOn) return; st.camOn = on; if (o.view && typeof o.view.twinCam === 'function') o.view.twinCam(on); if (HERO_K < 1 && o.view && typeof o.view.closeCam === 'function') { try { o.view.closeCam(on, 'walk'); } catch (e) { /* */ } } if (on) st.cam0 = true; }
 
   /* ── the left thumb ── */
   const stick = { id: null, bx: 0, by: 0, dx: 0, dy: 0, on: false, t0: 0, walked: 0 };

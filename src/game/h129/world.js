@@ -12,12 +12,14 @@
  * round the three sites while the player is elsewhere. The floors (stages.floorHook) and the rooms open to the left thumb
  * (stages.twinOpen). Every place is the book's (BOOK.s07); every size a size.
  */
+import { crackGeo, benchBlock } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { row0, corners, H129, matSeats, VAULT_LV } from './model.js';
 import { createBeat, createGang, clamp, lerp, ease } from '../h109/kit.js';
 import { golahInWorld, golahWorldNow } from './golah3d.js';   // (build 129 G5: the Golah's own things in the world)
 import { mokedGateGone } from '../h113/world.js';
 import { framesGoneIn } from '../h111/world.js';   // (round 5: stage 02's frame in the hall goes with it)   // (round 4: stage 04's gate:moked pieces go with the hall)
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S7 = BOOK.s07, GZ = S7.gazit, GL = S7.golah, V = S7.vault, N7 = S7.night, F16 = S7.floors.azara, F6 = S7.floors.nashim;
 const TAU = Math.PI * 2;
@@ -65,10 +67,11 @@ export function holyLine(X, parent) {
 export function benchStone(X, s, o = {}) {
   const M = mats7(X), T = X.THREE, g = new T.Group(), H = GZ.row0.H;
   const st = new T.Mesh(X.props.geo.box, o.mat || M.h7stone); st.scale.set(s.L, H, s.D); st.position.y = H / 2; st.castShadow = true; st.receiveShadow = true; g.add(st);
+  if (OR) { st.visible = false; g.add(benchBlock(T, s.L, H, s.D, o.mat || M.h7stone, o.mat || M.h7stone)); }   // ── tzevet-10 ──
   // the seat's dressed band along its inner edge (the judges' side) — the eye reads which way it faces
-  const band = new T.Mesh(X.props.geo.box, M.h7shade); band.scale.set(s.L - 0.1, 0.06, 0.28); band.position.set(0, H + 0.01, -s.D / 2 + 0.16); g.add(band);
+  const band = new T.Mesh(X.props.geo.box, M.h7shade); band.scale.set(s.L - 0.1, OR ? 0.022 : 0.06, OR ? 0.09 : 0.28); band.position.set(0, H + 0.01, -s.D / 2 + 0.16); g.add(band);
   if (s.crack || o.crack) {
-    const c = new T.Mesh(X.props.geo.box, M.h7crack); c.scale.set(0.04, 0.02, s.D * 0.8); c.position.set(s.L / 2 - 0.55, H + 0.012, 0.05); c.rotation.y = 0.5; g.add(c);
+    const c = new T.Mesh(OR ? crackGeo(T, 'z', 'x') : X.props.geo.box, M.h7crack); c.scale.set(0.04, 0.02, s.D * 0.8); c.position.set(s.L / 2 - 0.55, H + 0.012, 0.05); c.rotation.y = 0.5; g.add(c);
     const chip = new T.Mesh(X.props.geo.box, M.h7dark); chip.scale.set(0.3, 0.3, 0.3); chip.position.set(s.L / 2 - 0.12, H - 0.12, s.D / 2 - 0.12); g.add(chip);
   }
   g.position.set(s.x, F16, s.z); g.rotation.y = -s.a; (o.parent || X.props.root).add(g);
@@ -113,7 +116,7 @@ export function gazitLayout(st) {
 /** a beam (box) from p0 to p1 in the plane x = const (points [z, y]), width w (in that plane) and depth d (along x) from x0 */
 function zyBeam(X, mat, x0, d, p0, p1, w, parent) {
   const m = new X.THREE.Mesh(X.props.geo.box, mat), dz = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dz, dy);
-  m.scale.set(d, L, w); m.position.set(x0 + d / 2, (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2); m.rotation.x = -Math.atan2(dz, dy); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+  m.scale.set(d, L, w); m.position.set(x0 + d / 2, (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2); m.rotation.x = (KELIM ? 1 : -1) * Math.atan2(dz, dy); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
 /** a small arch's timber centering under its opening (build 129 round 2, as the great vault's): in each of the face's two planes a curved
  *  rib, a tie beam, a king post and two struts; lagging boards across the two ribs under the stones; a bearer under the tie beams; open

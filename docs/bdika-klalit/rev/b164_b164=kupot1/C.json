@@ -1,0 +1,239 @@
+{
+  "row": "b164:b164=kupot1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:345-349 — המילוי (החזקה) בלי השלכה על הניקוד: גדוש רק מוסיף הקשות איסוף; הסדר בין הקופות הוא המשתנה האמיתי היחיד, ובפרק הראשון הוא שרירותי (m-shana.js:276-277, 371-372)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — שלושה מלבנים חומים ריקים בלי שם; 'גררו כל דבר חשוד אל מקומו על המדף' אבל אין סימן איזה מלבן הוא רצפה, גומחה או יתד (act-shana.js:317-318, 446)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:291,315,331 — הניקוד (err3) סופר טעויות ניחוש ועוד הקשה כפולה בזמן ההמתנה; אין דיוק של יד" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — סוף המשחקון לא צולם (play.ended=false בשני הפרופילים)" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:323-335 — שלב 'אתרום?': מקישים ומחכים 1.8 שניות; הקשה נוספת = עונש (clash). מיומנות של 'לא לגעת'" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:398 — ברמה 1 ובפרק 0 הרמז 'הקישו על הגדולה שממנה תורמים' לא אומר איזו; רק קופה 0 נכונה (m-shana.js:277, 372)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputCount=0 — הרובוט קרא למודל ישירות, אין קלט אמיתי למדידה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:331 — בזמן שלוש התשובות כל הקשה נענשת; וגם act-shana.js:379: מצב rsg מחכה 1.2 שניות בין זריקות" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — X.hit + X.quick('מדויק!') + צליל; measure:profiles.phone.eventLog.sounds = ui, perfect, good ברגע ההצלחה" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — רק ציון זהב מפעיל quick; m-shana.js:291 err3 נותן 40/20/10" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 — finishAct רק על done" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:phone/16-end-budget.jpg — '\"אתרום?\"' ו-'\"תרום!\"' מהשלב הקודם יושבים על הקופה ב; still:phone/07..14 — 'נכנס בלי פרגוד...' מונח על תשע הדמויות לאורך כל רצף הפגיעה" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:430-447 — הקופות הגדולות והקטנות הן A.rr (מלבן מעוגל דו־ממדי), השקלים A.disc, המטפחת מלבן; still:phone/16-end-budget.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב נבדלים", "result": "fail", "evidence": "still:phone/16-end-budget.jpg — קופות = מלבנים חומים שטוחים, שקלים = עיגולים אפורים" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:318 — ITEM = אימוג'י 🩴 👞 📦 🧿 🧥 👕; :413 התורם הוא אימוג'י 🧍; :417 תשעת העונים 🧑/🗣; still:pc/08-play-mid.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/16-end-budget.jpg — הקטנות מצוירות בתוך הגדולות, אי אפשר להבחין מה גדולה ומה קטנה; 📦 לא נקרא כתפילין" },
+        { "test_he": "הדמויות מהסט החדש, בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:13-21 — kohenMesh = ambientDmut (תנועת סרק); still:pc/08-play-mid.jpg — הכהן עומד באמצע מול קיר, והתורם עצמו הוא אימוג'י כתום" },
+        { "test_he": "החפץ בעולם, לא על שכבה", "result": "fail", "evidence": "code:src/game/world/grid.js:2542 — המצלמה מכוונת לפינת קיר; בעולם אין קופות (grep kupot ב-world162 ריק); הכול מצויר על קנבס השכבה (act3d.js:153)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות (צילום וקוד)", "result": "unknown", "evidence": "code:src/game/h164/m-shana.js:268,362 — רמה 2: 5 חפצים במקום 3 ושלוש הקטנות בסדר מעגלי; measure:levels[0].skipped='row time budget' — אין צילום" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות (צילום וקוד)", "result": "unknown", "evidence": "code:src/game/h164/m-shana.js:268,326-342 — רמה 3: חלוק שנשאר (מלכודת), שקל עף בתזמון (RSG_A..B); measure:levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:362 — ברמה 1 אנשי הממונה ממלאים את ב ו-ג; act-shana.js:398 — בפרק 1-2 הרמז הופך ל'זכרו את הלשכה'" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — שלב הזיכרון תלוי בפרק לפי תאריך אמיתי (cal164.js:98), לא ברמה; ילד ברמה 2 בפרק 1 צריך לזכור ביקור קודם בלי שום סימן בעולם" },
+        { "test_he": "רמות לא זהות למראה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:404-447 — אותו ציור דו־ממדי בכל הרמות; רק מספר האימוג'י משתנה" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:336 — הרמת חפץ (claim 'item') בלי צליל; 'ui' משמש גם לאיסוף, גם לקופה מכוסה, גם לזריקה (:342,:345,:370)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:353 pop/chime; measure:profiles.phone.eventLog.sounds 'good'" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.phone.eventLog.sounds 'perfect' ב-tGame 32285" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:337,353 thud; :377 crack לגדוש" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:388 fanfare ב-full3" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.sounds — שלושה pop ו-perfect באותו tGame 33985 (קריאות הרובוט); בחיים דורש בדיקה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess — השתקה כללית בתפריט; לא נבדק במשחקון" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h164/plan164.js:166 — הקופה שנשארה גלויה נשמרת (kupotOpen) ומשם מתחילים בפרק הבא; FEATS 'מכל אחת ואחת' (plan164.js:26)" },
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:268 — 3 רמות עם תוספות" },
+        { "test_he": "תוצאה שנשארת בעולם ורואים שיפור", "result": "fail", "evidence": "code:src/game/world/grid.js:2542 + act-shana.js:430 — הקופות קיימות רק על השכבה; אחרי המשחקון אין בעולם שום קופה, מטפחת או שקל" },
+        { "test_he": "החוויה לא זהה בכל ביקור", "result": "unknown", "evidence": "code:src/game/h164/cal164.js:98 — המצב (כרוז / שולחני / תרומה) והפרק נקבעים מתאריך אמיתי, לא מבחירת הילד; לא צולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל החפצים במשחקון הם ציור דו־ממדי: קופות מלבנים, שקלים עיגולים, חפצים אימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:430-447" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:318" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה קיר אבן ועליו ריבועים חומים ועיגולים. אין לשכה, אין קופות של 9 סאה, אין שקלים שנשפכים. זה נראה כמו טופס, לא כמו משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס השכבה של act3d, src/game/h139/act3d.js:153)",
+      "fix_he": "לבנות בעולם את לשכת התרומה: שלוש קופות גדולות ושלוש קטנות בתלת־ממד (עץ/נחושת), שקלי כסף אמיתיים, מטפחת בד. הקלט נשאר, אבל נוגעים בחפצים בעולם.",
+      "retest_he": "צילום טלפון בשלב המילוי: הקופות נראות כחפצים עם נפח וחומר, בלי מלבן A.rr אחד",
+      "needs_live": false
+    },
+    {
+      "title_he": "התורם ותשעת העונים הם אימוג'י, והכהן האמיתי עומד בטל באמצע",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:413,417" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "מפשיטים איש כתום מצויר, בזמן שהכהן התלת־ממדי עומד מאחור בלי לעשות כלום. הדמות של המשחק לא משתתפת בעבודה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h164/act-shana.js:305-310 (גם פסח שני והקהל מציירים אנשים באימוג'י)",
+      "fix_he": "התורם = הכהן מהסט החדש; החפצים יורדים ממנו בעולם; העונים = דמויות מהסט שעונות 'תרום' עם תנועה.",
+      "retest_he": "בכל צילום של שלב ההפשטה והשאלה: אין אימוג'י של אדם",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הקופות הקטנות מצוירות בתוך הגדולות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:315-316 (גדולה y=230, קטנה y=H-140=220 ב-360)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "בטלפון הילד לא יודע מה הגדולה ומה הקטנה; המטבעות של הגדולה בתחתית, והקטנה נראית כמו חלון בתוכה. כל המכניקה של 'מאיזו גדולה לאיזו קטנה' לא נקראת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "פריסה לפי גובה המסך (או, עדיף, בעולם): הגדולות בשורה אחת והקטנות לפניהן בלי חפיפה.",
+      "retest_he": "צילום 800×360 ו-640×360 בשלב הבחירה: אין חפיפה בין מסגרות",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב ההפשטה הוא ניחוש: שלושה מלבנים בלי שם",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:317-318,446" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:264,308" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד צריך לדעת שסנדל הולך ל'רצפה', תפילין ל'גומחה' ושפה ל'יתד', אבל המדפים הם ריבועים חומים זהים. טעות אומרת רק 'לא זה מקומו' ומורידה ניקוד.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מקומות שנראים כמו מה שהם: רצפה ליד הדלת, גומחה בקיר, יתד תלייה. ואז הבחירה היא הבנה ולא ניחוש. הודעת הטעות מראה לאן.",
+      "retest_he": "ילד תמים מניח נכון בניסיון הראשון או השני; צילום שבו כל מקום מזוהה",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפרק הראשון רק סדר אחד נכון, והמשחק לא אומר איזה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:276-277 (start=0 בפרק 0)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:371-372 (noSpread)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:398" }
+      ],
+      "child_impact_he": "'הקישו על הגדולה שממנה תורמים' — שלוש גדולות זהות. בוחר אחת, והמטפחת 'לא נפרשת'. זה מזל, לא חשיבה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בפרק הראשון כל גדולה טובה לקטנה א, והכלל נאכף רק מהשנייה ('מגדולה אחרת'); או סימון בעולם של הגדולה שנשארה גלויה.",
+      "retest_he": "בפרק 0 כל בחירה ראשונה מתקבלת; שגיאה רק כשחוזרים לגדולה מכוסה",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילוי עד השפה בלי השלכה, ושלב 'אתרום?' הוא המתנה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:345-349" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:323-335" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:378" }
+      ],
+      "child_impact_he": "מחזיקים אצבע 2 שניות, ואם גלש — מקישים על עיגולים לאסוף. אין 'מהודר' או 'כשר' למילוי. ב'אתרום?' המיומנות היא לא לגעת 1.8 שניות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת למילוי ציון לפי דיוק השפה (מהודר/כשר), ולהפוך את השאלה לרגע עם תוכן (למשל לשמוע ולענות לכל אחד), או לקצר אותה לאנימציה בלי עונש.",
+      "retest_he": "יומן אירועים: למילוי יש score עם grade; אין clash",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 קצרה מדי: קופה קטנה אחת ואנשי הממונה עושים את השאר",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:362" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:268" }
+      ],
+      "child_impact_he": "שלושה גרירות, הקשה, המתנה, הקשה, החזקה וגרירה — וזה נגמר. אין 'יחידה שלמה' ואין רגע של שלוש קופות מלאות שהילד מילא.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 לתרום לשלוש הקטנות, עם צל שמראה את הגדולה הנכונה; העזרה יורדת ברמות הבאות.",
+      "retest_he": "רמה 1 מסתיימת אחרי שלוש קטנות מלאות",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעות קופצות נשארות ונערמות על השלב הבא",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:24-31 (popQueue), :384,:386 (y=164 קבוע)" }
+      ],
+      "child_impact_he": "הטקסט 'נכנס בלי פרגוד חפות...' עומד על תשעת העונים, ו'אתרום?' 'תרום!' יושבים על הקופות כשכבר צריך לבחור. הפידבק מסתיר את העבודה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h164/act-shana.js:24-31 (כל חמשת משחקוני השנה)",
+      "fix_he": "לנקות הודעות בכל מעבר שלב, ולמקם אותן ליד החפץ ולא בשורה קבועה מתחת לשורת הרמז.",
+      "retest_he": "רצף פריימים במעבר לבחירת קופה: אין טקסט מהשלב הקודם אחרי חצי שנייה",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצלחה = טקסט וצליל; שום דבר לא משתנה בעולם",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:388 (ניצוצות רק בסוף)" },
+        { "type": "still", "ref": "phone/07-burst-hit-1.jpg" }
+      ],
+      "child_impact_he": "בהצלחה עולה '+40' ו'מדויק!' בנקודה של הלשכה מאחורי השכבה, אבל אין שקלים שנשפכים לקופה, אין מטפחת שנפרשת בעולם.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "כל צעד מוצלח משנה חפץ בעולם: השקלים נשפכים, המטפחת נפרשת, התורם יוצא; האפקט יוצא מהחפץ.",
+      "retest_he": "רצף פריימים סביב הצלחה: חפץ בעולם משתנה",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל 'ui' אחד לכמה דברים שונים, ואין צליל להרמת חפץ",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:336,342,345,370" }
+      ],
+      "child_impact_he": "קופה מכוסה (טעות), איסוף שקל וזריקת שקל נשמעים אותו דבר.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל מתכת לשקל, צליל בד למטפחת, צליל טעות רך לקופה מכוסה, צליל הרמה בגרירה.",
+      "retest_he": "יומן הצלילים: לכל אירוע שם אחר",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שהילד עשה לא נשאר בעולם, והמצב נקבע מהתאריך האמיתי",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:128" },
+        { "type": "code", "ref": "src/game/h164/cal164.js:98" }
+      ],
+      "child_impact_he": "הזיכרון 'מאיזו גדולה התחלתי' הוא רעיון יפה, אבל אין בעולם קופה גלויה לראות; ומה שמשחקים (כרוז, שולחני, תרומה) תלוי ביום בלוח השנה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "הקופות במקומן בלשכה, הגלויה נראית מכל ביקור; אפשר לבחור את חלק השנה אחרי שנפתח.",
+      "retest_he": "ביקור שני: הגדולה שנשארה גלויה נראית בעולם",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: סדר מעגלי של שלוש קופות שזוכרים מביקור לביקור (kupotOpen נשמר). זו מכניקת זיכרון אמיתית מהמקור.",
+    "worst": "אין משחק בעולם: הכול ריבועים ואימוג'י על קיר, ובטלפון הקופות הקטנות בתוך הגדולות. השלבים הם ניחוש (מדפים בלי שם, סדר שרירותי) או המתנה.",
+    "prototype": "כל המשחקון: קנבס דו־ממדי של אבטיפוס על מצלמה שמכוונת לפינת קיר; התורם והעונים אימוג'י; כוהן אמיתי שעומד בטל.",
+    "needs_live": ["תחושת ההחזקה במילוי והאם החלון 0.97–1.03 מורגש", "האם ילד מבין לבד את המדפים ואת הסדר", "תזמון השקל העף ברמה 3", "עוצמת הצלילים והצטברות", "האם ילד ירצה לחזור", "רמות 2 ו-3 לא צולמו"]
+  },
+  "sources_flags": [
+    { "claim_he": "בפרק הראשון הקוד מחייב להתחיל מקופה גדולה מסוימת (0); המקור לא קובע מאיזו מתחילים בפעם הראשונה", "rule_or_source": "רמב\"ם שקלים ב, ה: 'השלישית אינו מחפה, כדי שתהיה ניכרת שבה סיים, ויתחיל ממנה בתחילה בפעם שנייה'", "verified": false },
+    { "claim_he": "התפילין מוצגות כאימוג'י 📦 (קופסת קרטון)", "rule_or_source": "שקלים ג, ב: 'ולא בתפילין'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "יש כאן רעיון טוב מהמקור (סדר מעגלי של הקופות שזוכרים מביקור לביקור), אבל המשחקון כולו הוא ציור דו־ממדי של ריבועים ואימוג'י מעל קיר, בלי קופות בעולם. הצעדים הם ניחוש או המתנה, ובטלפון הקופות חופפות. לא מאושר."
+}

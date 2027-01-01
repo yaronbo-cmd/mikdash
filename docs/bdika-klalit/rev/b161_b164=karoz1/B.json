@@ -1,0 +1,207 @@
+{
+  "row": "b161:b164=karoz1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה ארוכה על כרטיס קבוצה = קריאה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:71-74 (frame: החזקה 0.45 שנ׳ שולחת קריאה פעם אחת) | still:pc/08-hit.jpg" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (מאזין capture על החלון, אמור לעבוד מעל הקנבס); measure:profiles.pc.controls.zoomOutWorks=false — אבל הבדיקה נעשתה במצב הליכה (st.phase=walk, act=null), לא בתוך המשחקון" },
+        { "test_he": "גלגלת במצב הליכה ליד התחנה", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1 | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (בהליכה) | code:src/game/h139/act3d.js:107-113 (בתוך המשחקון הקנבס בולע כל כפתור; claim לא בודק f.button) | code:src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows|wasd|space].reacted=false, moved=0 | code:src/game/h109/director.js:399 (רק Esc ביציאה ממבט על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-hit.jpg (שלושה כרטיסים סגולים עם אימוג׳י על קיר) | still:pc/01-open.jpg (מקל הליכה 'גררו כאן כדי ללכת' גם במחשב)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:59 (kzBox לפי A.W/A.H) | still:phone/05-play-early.jpg (אותה פריסה ב-800×360)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (גלגלת בתוך משחקון, סטטי); צביטה חסומה על קנבס act3d: docs/bdika-klalit/shared.md §9.1; measure:profiles.phone.controls.zoomOutWorks=false (נבדק במצב הליכה בלבד)" },
+        { "test_he": "המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/08-hit.jpg (המסך כולו קיר אבן; הכרוז לא נראה) | code:src/game/world/grid.js:2393 (cam eye [26,54,46] aim [-30,16,0]); הטלה מחושבת של מקום הכרוז (-10,16,0) נופלת על ~(1092,600) ב-pc, ושם יש קיר; הבזק 'מדויק!' ב-pc/08-hit.jpg בנקודה ~(1100,545) נוחת על פני הקיר" },
+        { "test_he": "החפץ הפעיל גדול ונקודת המגע מזוהה", "result": "pass", "evidence": "still:pc/08-hit.jpg (הכרטיסים כ-37% מהרוחב) — אבל זה HUD דו־ממדי, לא עולם" },
+        { "test_he": "הכוהן (הכרוז) נראה ולא מוסתר", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-hit.jpg, phone/05-play-early.jpg (אין דמות) | code:src/game/h161/act-lishkot5.js:68 (kohenMesh בנוי ב-KZ.at)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills[07..17].cam זהה [26,54,46] לאורך כל המשחק" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true (אין צילום סיום); code:src/game/h164/pack164.js:356 (שוט הסיום חוזר לאותה מצלמה KZ.cam — אותו קיר)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה; אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:79-86 (אין פיזיקה: אימוג׳י על קנבס)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:71 (החזקה של 0.45 שנ׳ בלבד, אין משקל)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:63 (סדר הקריאות קבוע = סדר הכרטיסים משמאל לימין) | code:src/game/h161/act-lishkot5.js:76 (השורה אומרת בדיוק על מה להחזיק) | still:pc/08-hit.jpg" },
+        { "test_he": "טעות לא מתוגמלת", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:73-76 (fever נשאר true גם אחרי טעויות סדר; רק 'part' מאפס אותו) — חגיגת 'שלוש קריאות' גם אחרי טעויות" },
+        { "test_he": "החסר נראה כחסר", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:82-84 (תמיד 6 אימוג׳י בכרטיס, והחסר מצויר כשביעי בחוץ: הקבוצה נראית מלאה)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2392 (kohanim/leviim/israel מוגדרים בספר הכתובות) אבל grep: אף קובץ לא בונה אותם בעולם; still:pc/08-hit.jpg (כרטיסים על קיר, לא העזרה והדוכן)" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h161/plan161.js:110 (נשמר רק called:1) | code:src/game/h161/world161.js (אין אביזר כרוז) | code:src/game/h164/pack164.js:356 (שורת הסיום 'כולם במקומם...' על שוט שמראה קיר)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (A.G, כולל דמות הכרוז, מוסר ב-end); אין כלים או פיגומים במשחקון. אין צילום סיום: play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:61-87 (אין snapAt לכרוז, לכן midSave לא נקרא: code:src/game/h160/kit160.js:44); חוזרים מאפס. השפעה קטנה כי זה שלוש קריאות" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess: לא צולם מעבר כניסה/יציאה מלא" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:71 (f.data.sent מונע שליחה כפולה); code:src/game/h161/m-lishkot5.js:72 (קריאה לקבוצה שכבר נקראה = טעות, לא ניקוד)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped' ; profiles.pc.play.ended=false" },
+        { "test_he": "המשחקון מגיע לסוף", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false, drivenBy=none; phone: 2 קריאות מתוך 3 בלבד" },
+        { "test_he": "שחרור באמצע החזקה לא תוקע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:116,157 (pointerup/pointercancel מוחקים את האצבע; A.has('call') מתאפס)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המצלמה מסתכלת על קיר: הכרוז והעזרה לא נראים",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2393" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:68" }
+      ],
+      "child_impact_he": "הילד רואה רק קיר אבן ועליו שלושה כרטיסים. הוא לא רואה את הכרוז שהוא משחק, לא את הדוכן ולא את הכהנים. אין תחושה שהוא עומד בעזרה וקורא.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את מצלמת הכרוז (KZ.cam) כך שתראה את מעלת הדוכן, את הכרוז ואת שלוש הקבוצות. לבדוק בהטלה שאין קיר בין המצלמה לכרוז.",
+      "retest_he": "צילום pc ו-phone של המשחקון: הכרוז שלם בפריים, והבזק 'מדויק!' נוחת עליו ולא על קיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקבוצות קיימות רק כאימוג׳י על כרטיסים, לא בעולם",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:79-86" },
+        { "type": "code", "ref": "src/game/world/grid.js:2392" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הכהנים 'רצים' והלויים 'עולים' כאימוג׳י שזזים בתוך מלבן סגול. הכתובות של שלוש הקבוצות קיימות בספר, אבל אף אחד לא בונה שם דמויות. זה מסך מנותק מהעולם, וההתקדמות לא נראית אחר כך בעזרה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:14 (panel) — כל ה-stationAct של גלים 4–8 מציירים על הקנבס",
+      "fix_he": "לבנות את שלוש הקבוצות כדמויות Meshy במקומות שבספר (kohanim, leviim, israel) ולהזיז אותן באמת בקריאה. הכרטיסים יהיו לכל היותר תווית קטנה.",
+      "retest_he": "צילום אמצע: דמויות בעולם זזות לפי הקריאה; זום החוצה אחרי הסיום מראה אותן במקומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מיומנות: הרמז אומר על מה ללחוץ, והסדר תמיד משמאל לימין",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-lishkot5.js:63" },
+        { "type": "code", "ref": "src/game/h161/act-lishkot5.js:76" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "ילד בן 12 מבין אחרי שנייה: מחזיקים על הכרטיס השמאלי, האמצעי, הימני. שלוש לחיצות, 40 נקודות כל אחת, 'מושלם'. אין מה לשפר ואין סיבה לנסות שוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לערבב את מקומות הקבוצות בכל ביקור, להסיר את שם הקבוצה מהרמז אחרי הפעם הראשונה, ולהפוך את הקריאה למשהו שדורש דיוק (תזמון, עוצמה או זיהוי מי חסר בתוך הקהל).",
+      "retest_he": "בקוד: אותה סדרת לחיצות לא מצליחה בשני ביקורים רצופים; צילום: הרמז ברמה 2 לא מגלה את התשובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חגיגת 'שלוש קריאות' גם אחרי טעויות סדר",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-lishkot5.js:66,72-76" } ],
+      "child_impact_he": "ילד שלחץ על הקבוצה הלא נכונה עדיין מקבל פנפרה, ניצוצות ו'וכל העזרה מסתדרת!'. החגיגה לא אומרת לו כלום על איכות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לאפס את fever גם בטעות סדר (orderErr), לא רק בקבוצה חלקית.",
+      "retest_he": "בדיקת מודל: קריאה שגויה ואז שלוש נכונות — אין אירוע fever.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החסר מצויר כשביעי בחוץ, והקבוצה נשארת מלאה",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:82-84" } ],
+      "child_impact_he": "ברמה 2 ו-3 בכל כרטיס עדיין שש דמויות, והחסר צף בפינה מחוץ לכרטיס. לא צריך 'לסרוק', רק ללחוץ על הדבר הקופץ.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לצייר חמש בכרטיס ולהחביא את השישי בתוך הקהל.",
+      "retest_he": "צילום רמה 2: חמש דמויות בקבוצה, החסר לא מסומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: כפתור ימני לא מסתכל סביב, והוא נספר כקריאה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113,158" },
+        { "type": "code", "ref": "src/game/h109/director.js:413" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר בכפתור ימני כדי להסתכל, ובמקום זה מפעיל קריאה (ואולי טעות סדר). מחוץ לכרטיסים — שום דבר לא קורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107 + src/game/h109/director.js:413 (קנבס .h109-ui בולע מבט ימני וצביטה בכל משחקוני act3d ושלב ב)",
+      "fix_he": "בקנבס act3d: כפתור 2 לא נתפס ע״י claim אלא מועבר למבט של הבמאי (lookCandidate). אותו דבר לצביטה בשתי אצבעות.",
+      "retest_he": "גרירה בכפתור ימני על כרטיס ועל שטח פנוי בתוך המשחקון: המצלמה מסתובבת, אין קריאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מקלדת ואין גלגלת במצב הליכה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd,space].reacted=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false" },
+        { "type": "still", "ref": "pc/01-open.jpg" }
+      ],
+      "child_impact_he": "בן 13 במחשב לוחץ WASD וגלגלת ליד התחנה — כלום לא זז. הליכה רק בגרירת מקל עגול על המסך, כמו בטלפון.",
+      "systemic": true, "layer": "input", "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js פעיל בכל מחשב; אין wheel handler)",
+      "fix_he": "WASD/חצים להליכה וגלגלת לזום במצב הליכה כש-(pointer:fine).",
+      "retest_he": "בדיקת השליטה של הרובוט במצב הליכה: moved>0 במקלדת, zoomOut=true בגלגלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת הסיום טוענת 'כולם במקומם' על צילום של קיר",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:356" },
+        { "type": "code", "ref": "src/game/world/grid.js:2393" }
+      ],
+      "child_impact_he": "בסוף נאמר לו שהכהנים בעבודתם והלויים על הדוכן, אבל המצלמה חוזרת לאותו קיר ואין שם אף אחד. התגמול לא נראה (כלל 55: תווית לא טוענת מה שלא נראה).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "שוט הסיום יראה את הקבוצות בעולם במקומן; עד אז לשנות את השורה.",
+      "retest_he": "צילום מסך הסיום: רואים את מה שהשורה אומרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס ציור גבוה בזמן המשחקון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=1233, triangles=2304160" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=630, triangles=1153910, pixelRatio=2" }
+      ],
+      "child_impact_he": "בטלפון זה פי 2 מתקציב 300 קריאות ופי 2.3 מ-500 אלף משולשים, על מסך של קיר ושלושה כרטיסים. ייתכן גמגום בטלפון זול.",
+      "systemic": true, "layer": "world", "shared_code": "src/main.js:446 (workRes מעלה pixelRatio במשחקון)",
+      "fix_he": "לבדוק במכשיר אמיתי; אם יורד — לצמצם את העולם מאחורי המצלמה בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי במשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "יציב: אין שגיאות קונסול, והחזקה של 0.45 שנ׳ לא נשלחת פעמיים ולא נתקעת בשחרור.",
+    "worst": "המצלמה מסתכלת על קיר, והמשחק כולו הוא שלוש לחיצות ארוכות על כרטיסי אימוג׳י בסדר קבוע שהרמז מגלה.",
+    "prototype": "כל המשחקון: כרטיסים דו־ממדיים עם אימוג׳י במקום כהנים, לויים וישראל בעולם; הכתובות שלהם בספר לא בשימוש.",
+    "needs_live": [
+      "האם גלגלת בתוך המשחקון באמת מוציאה למבט על ומחזירה בלי לאבד מצב",
+      "מסך הסיום והשוט שאחריו (הרובוט לא הגיע לסוף)",
+      "רענון באמצע וכניסה חוזרת",
+      "FPS בטלפון עם 630 קריאות ציור ו-1.15 מיליון משולשים",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכרוז במשחק הוא כהן (kohenMesh בבגד לבן/כחול) ועומד על מעלת הדוכן; כדאי לוודא שזה מבוסס במקור ולא המחשה",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; בקוד: src/game/world/grid.js:2393 src 'שקלים ה, א; יומא כ, ב; תמיד ג, ח'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שהיא בפועל שלושה כרטיסי אימוג׳י על קיר: המצלמה לא מראה את הכרוז או את העזרה, והקבוצות לא קיימות בעולם. הסדר קבוע והרמז נותן את התשובה, כך שאין מיומנות לבצע. במחשב אין מקלדת, הכפתור הימני מפעיל קריאה במקום מבט, והרובוט לא הגיע לסוף ולא בדק מצבי קצה."
+}

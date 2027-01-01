@@ -1,0 +1,274 @@
+{
+  "row": "s3:hishtachavaya",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה והחזקה בחצי הימני מפעילה השתחוויה, בחצי השמאלי עלייה במעלות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..4].takenByGame=stopped; code:src/game/h145/act-hish.js:102" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 5.83); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h145/act-hish.js:103 (claim לא בודק f.button: כפתור ימני בחצי הימני מתחיל השתחוויה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/h139/act3d.js:157 (רק אירועי pointer)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (הוראת מגע 'ימין: מחליקים למטה ומחזיקים' ויד 👆 גם בעכבר); measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h139-act" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:156,173 (fit על resize ובכל פריים)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "אחרי זום או מעבר המטרה בפריים, המצלמה לא נתקעת ולא חותכת", "result": "fail", "evidence": "still:pc/19-play-mid.jpg (קיר ורצפה בלבד, בלי כוהן ובלי סורג, כשההוראה פעילה); still:pc/21-play-rise-12.jpg (רצפה בלבד)" },
+        { "test_he": "החפץ הפעיל בגודל מזוהה והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg, still:pc/09-hit.jpg (הכוהן גדול ובמרכז; פס הסימון עצמו זעיר: 0.9×0.05 אמה, code:src/game/h145/world3.js:227)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:69-71,50-52 (700ms אחרי סימן המצלמה גולשת לסימן הבא כשהעכבר עדיין לחוץ, והשלב 'mark' פתוח כבר בתחילת הגלישה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:76,94; measure:profiles.pc.bursts.end (dist 9.5→28.7 ב-700ms)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h145/act-hish.js (אין חפץ שזז או מתנגש; רק תנוחת הכוהן)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/20-play-mark-12.jpg; measure:pc/22-burst-end-1 cam.y 9.15 = track y+3.2 → הכוהן בגובה 5.95 על ראש המעלות; code:src/game/h145/world3.js:169 flightFloor" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:108 (גרירה 40px ואז רק החזקה), :112 (החזקה בצד שמאל מעלה לבד 0.14 לשנייה), :95 (stars: 3 קבוע); measure:edge.miss.found=false" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg, still:pc/03-wheel-out.jpg (הסורג, העזרה, הסטווים)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h145/world3.js:221-227 (הסימנים נבנים מהשמירה); אין צילום זום אחרי הסיום ואין צילום אחרי טעינה של מצב גמור" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h145/world3.js:208,212 (תרני המטרה ומוט הסגירה יורדים כש-st.ended); code:src/game/h139/act3d.js:183 (קבוצת המשחקון מוסרת). בצילום הסיום אין עולם לאמת: still:pc/30-end.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=false (40→0), progressKept=false" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:exploit.anyGain=false; measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/30-end.jpg, still:pc/31-after-end.jpg (מסך כחול אטום, בלי העולם); code:src/game/base141/css.js:10 (.b41-bg)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], edge.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag], [cancel-mid-drag] nextTapTaken=true; code:src/game/h139/act3d.js:157 (pointercancel→up)" },
+        { "test_he": "רענון באמצע לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שלא קיים; code:src/game/h145/plan3.js:112 (canDo=false למשימה גמורה, חוץ מקישור)" },
+        { "test_he": "אין מצב שבור אחרי הסוף", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:109 (גרירה שנמשכת אחרי top() קוראת climbPose → X.track ודורסת את משיכת המצלמה של הסוף)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון אין זום החוצה בצביטה בתוך המשחקון",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (קנבס h109-ui על כל המסך)" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לצאת למבט על הסורג ולראות את כל העולם. כלל 53 נשבר.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לתת לצביטה ולגרירת אגודל ימין לעבור גם מעל קנבס act3d (לא לדלג על .h109-ui כשזו האצבע השנייה).",
+      "retest_he": "צביטה 300→60 בזמן סימן: המצלמה יוצאת ומחזירה בלי לאבד את הסימן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב, ובחצי הימני הוא מתחיל השתחוויה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:103 (claim לא בודק f.button)" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתובב בכפתור ימני מקבל השתחוויה במקום מבט. כלל 61 נשבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור 2 הולך תמיד למבט של הבמאי; ב-claim של המשחקון לקבל רק כפתור 0.",
+      "retest_he": "גרירה בכפתור ימני בחצי הימני: המצלמה מסתובבת, prog נשאר 0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל: לא רווח להשתחוות, לא חצים, לא Esc",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" }
+      ],
+      "child_impact_he": "בן 13 במחשב מצפה ללחוץ רווח או חץ. הוא מגלה שרק עכבר עובד.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "מיפוי מקשים ב-act3d: רווח או חץ למטה = החזקה של יד ימין, חץ למעלה או W = יד שמאל.",
+      "retest_he": "החזקת רווח מסיימת סימן; החזקת W מעלה את הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקנבס של המשחקון מכסה את כל כפתורי ה-HUD: אין תפריט ואין יציאה בזמן המשחקון",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[תפריט].coveredBy=canvas.h109-ui.h139-act (וכל 16 הכפתורים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (z-index:55, pointer-events:auto, inset:0)" }
+      ],
+      "child_impact_he": "לחיצה על תפריט או על הקוביות למעלה לא עושה כלום. הדרך היחידה לצאת היא לרענן.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להוריד את הקנבס מתחת ל-.gm-top, או pointer-events:none והאזנה על window.",
+      "retest_he": "בזמן סימן: לחיצה על תפריט פותחת אותו, והסימן נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצלחה בהחזקה בלבד: אין משתנה, אין כישלון, שלושה כוכבים קבועים, העלייה הולכת לבד",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:108 (גרירה 40px ואז רק זמן)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:112 (החזקה בצד שמאל מעלה 0.14 לשנייה בלי תנועה)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:95 (stars: 3 קבוע)" },
+        { "type": "measure", "ref": "edge.miss.found=false (גם יד שגויה מסיימת ב-280)" }
+      ],
+      "child_impact_he": "בן 12 מבין אחרי סימן אחד שצריך רק להחזיק. 13 פעמים אותה החזקה של 2.4 שניות, בלי דרך לעשות טוב יותר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להכניס משתנה אמיתי (קצב ירידה שמתואם לתנועת הכוהן, עצירה במקום הנכון), עם איכות מהודר או כשר וכוכבים לפי הביצוע.",
+      "retest_he": "ריצה ביד שגויה מקבלת פחות מ-3 כוכבים ורואים למה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסוף עובר למסך כחול אטום במקום לעולם, ומשיכת המצלמה מעל הסורג לא נראית",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/30-end.jpg" },
+        { "type": "still", "ref": "pc/31-after-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/css.js:10 (.b41-bg אטום)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:94 (X.shot מעל הטבעת שמתכסה)" }
+      ],
+      "child_impact_he": "רגע השיא של כל שלב 3, הסורג השלם, לא נראה. הילד מקבל במקומו מסך תפריט כחול. כלל 19 ('סוף שלב בעולם') נשבר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "סיכום ככרטיס קטן ושקוף בצד, והמצלמה מעל הסורג מאחוריו.",
+      "retest_he": "צילום סיום: הסורג והחיל נראים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן הגלישה בין סימנים יש פריימים של קיר או רצפה בלבד",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/19-play-mid.jpg (ההוראה 'סימן 13' פעילה ואין כוהן ואין סורג)" },
+        { "type": "still", "ref": "pc/21-play-rise-12.jpg (רצפה בלבד)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:50 (X.shot קו ישר, גובה 3.2 בלבד)" }
+      ],
+      "child_impact_he": "הילד רואה לרגע קיר צמוד ולא יודע איפה הוא. ייתכן שחלק מזה בא מקפיצת הרובוט בין סימן 2 לסימן 13.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "גלישה בקשת גבוהה מעל הסורג, או חיתוך רך, ולא קו ישר בגובה העיניים לאורך הקיר.",
+      "retest_he": "סרט של 13 סימנים ברצף: בכל פריים רואים את הסורג או את הכוהן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המצלמה זזה לסימן הבא כשהעכבר עדיין לחוץ",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:69-71 (700ms ואז markGo)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:52 (step='mark' כבר בתחילת הגלישה)" }
+      ],
+      "child_impact_he": "הילד מחזיק, הכוהן קם, והעולם נוסע מתחת ליד. הוא צריך לשחרר וללחוץ שוב בלי שנאמר לו.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לחכות לשחרור לפני הגלישה, או לפתוח את הסימן הבא רק אחרי שהמצלמה נחתה.",
+      "retest_he": "החזקה רציפה אחרי סימן: המצלמה לא זזה עד שחרור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה שנמשכת אחרי ראש המעלות דורסת את משיכת המצלמה של הסוף",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:109 (move של climb קורא climbPose→X.track בלי לבדוק S.step)" }
+      ],
+      "child_impact_he": "מי שממשיך לגרור בשמאל אחרי ההגעה למעלה מקבל מצלמה שנצמדת שוב לכוהן במקום מבט על הטבעת.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "ב-move: לפעול רק כש-S.step==='climb'.",
+      "retest_he": "גרירה רציפה עד הסוף: המצלמה נמשכת לאחור כמתוכנן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע: 40 הנקודות שכבר הוצגו נעלמות, וחוזרים לסימן 1",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[reload-mid-play].scoreKept=false (40→0), progressKept=false" },
+        { "type": "still", "ref": "phone/33-edge-reload.jpg" }
+      ],
+      "child_impact_he": "ילד שיצא באמצע רואה שהנקודות שקיבל נעלמו.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "לשמור את מספר הסימנים בשמירה ולהמשיך ממנו, או לא להציג ניקוד שעוד לא נשמר.",
+      "retest_he": "רענון אחרי 3 סימנים: ממשיכים מסימן 4 עם אותו ניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה הודעת 'המשחק ממתין' עולה על שורת ההוראה, והיד עדיין אומרת להחזיק",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].backWayShown=null" }
+      ],
+      "child_impact_he": "שני טקסטים חופפים ואין כפתור חזרה גלוי. צריך לנחש שגלגלת פנימה מחזירה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:560",
+      "fix_he": "להזיז את הודעת ההמתנה מתחת לשורת act3d, להסתיר את היד כשהמשחק ממתין, ולהציג 'חזרה לעבודה'.",
+      "retest_he": "גלגלת החוצה: טקסט אחד קריא וכפתור חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראות במחשב מנוסחות למגע",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg ('ימין: מחליקים למטה ומחזיקים', יד 👆)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:53,83" }
+      ],
+      "child_impact_he": "שחקן מחשב לא יודע ש'ימין' הוא חצי המסך ושצריך לגרור בעכבר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h113/acts.js:17 (MOUSE)",
+      "fix_he": "נוסח עכבר כש-MOUSE: 'לחצו בצד ימין ומשכו למטה'.",
+      "retest_he": "צילום מחשב: הוראה בלשון עכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: בטלפון כ-978 אלף משולשים, בערך פי 2 מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=977866, calls=166" },
+        { "type": "measure", "ref": "profiles.pc.load[end].triangles=2107804, calls=298" }
+      ],
+      "child_impact_he": "לא ידוע. ייתכן שיש גמגום בטלפון זול. דורש מכשיר אמיתי.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "למדוד במכשיר. אם יש פגיעה: LOD לדמויות ולטבעת הסורג.",
+      "retest_he": "FPS באנדרואיד בינוני בזמן הגלישה בין סימנים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת עובד וחוזר בדיוק לאותו מקום בלי לאבד את הסימן, ואין שגיאות או ניקוד כפול בשום ניסיון שבירה.",
+    "worst": "אין כאן מיומנות: מחזיקים 13 פעמים 2.4 שניות ומקבלים תמיד שלושה כוכבים. בנוסף, שיא שלב 3 נגמר במסך כחול אטום ולא בסורג השלם בעולם.",
+    "prototype": "בקרות מגע מתורגמות לעכבר בלי התאמה: בלי מקלדת, בלי מבט בכפתור ימני, וה-HUD נעול מתחת לקנבס.",
+    "needs_live": ["תחושת המשקל של ההשתחוויה והקצב של 13 סימנים", "חלקות הגלישה בין סימנים והאם יש פריימים של קיר", "האם ה-0 נקודות במסך הסיכום הוא ספירה שנעצרה בצילום או באג", "FPS בטלפון אמיתי", "האם המשחקון ממשיך להתקדם כשהמצלמה בחוץ ועדיין מחזיקים"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בעל המשחק קבע שמשחקון ההשתחוויות יוצא כי אינו קשור לבנייה. כאן הוא נשאר, עם תוספת של 'סימני זיכרון' שהומצאו.",
+      "rule_or_source": "klalim-he.md כלל 36: \"משחקון שלא קשור לבנייה יוצא (כמו מיון העצים וההשתחוויות)\"",
+      "verified": false
+    },
+    {
+      "claim_he": "מקומות 13 הסימנים ופסי העץ על הסף הם המחשה בלבד. במשחק הם לא מסומנים כך לילד.",
+      "rule_or_source": "klalim-he.md כלל 37: \"מה שאין לו מקור מסומן 'המחשה'\"; act-hish.js:5 'the places themselves are unknown: an illustration'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "החזקה בלי מיומנות: 13 סימנים זהים, אי אפשר להיכשל, והכוכבים קבועים. במחשב הגלגלת עובדת, אבל אין מבט בכפתור ימני, אין מקלדת וה-HUD נעול. בטלפון אין צביטה לזום (S1, מחלת מערכת). הסוף מוחלף במסך כחול אטום במקום הסורג השלם בעולם."
+}

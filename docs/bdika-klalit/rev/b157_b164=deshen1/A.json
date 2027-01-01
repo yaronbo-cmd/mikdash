@@ -1,0 +1,313 @@
+{
+  "row": "b157:b164=deshen1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (מטאטאים על הערימה, מקישים על העמודה, גוררים את המחתה)", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js:43-66" },
+        { "test_he": "בלי כפתורים או ידיות בצד: הטיית המחתה היא סרגל בפינה השמאלית", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:46,96" },
+        { "test_he": "יעדי מגע 48px ומעלה: עמודה בערימה ברוחב כ-33px בטלפון, וצריך לפגוע בדיוק באמצעית", "result": "fail", "evidence": "still:phone/05-play-early.jpg (11 עמודות על כ-360px CSS)" },
+        { "test_he": "החפץ עוקב אחרי האצבע (קו המטאטא, המחתה 72px מעל האצבע)", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js:97,111" },
+        { "test_he": "צביטה לא מתפרשת כמהלך: כל אצבע על הערימה נתפסת כמטאטא", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:45 + src/game/h109/director.js:348" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה (pointercancel = up)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157" },
+        { "test_he": "הכול בטווח האגודלים (שמאל מטה + הקשה במרכז המסך)", "result": "unknown", "evidence": "guess: הרובוט בטלפון לא שיחק (measure:profiles.phone.play.drivenBy=none)" },
+        { "test_he": "ה-HUD לא מכסה את העבודה: מונה התנועות יושב על ראש הערימה", "result": "fail", "evidence": "still:phone/05-play-early.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים: ההוראה הראשונה 10 מילים, ההוראות הבאות 8 עד 12", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:42,82,117" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון: אין יד בשלב הטאטוא, החתייה והירידה; רק בהנחה", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:111" },
+        { "test_he": "ההדגמה זהה למכניקה: אין הדגמה לכלל 'מאותה נקודה לשני הצדדים'", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:57-64 + act-deshen.js:60" },
+        { "test_he": "תמיד ברור מה הצעד הבא: ההוראה בירידה סותרת את המכניקה ('ימין = הקצב')", "result": "fail", "evidence": "still:pc/08-hit.jpg + code:src/game/h157/act-deshen.js:82 מול :47" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן: גחלת בוערת במחתה בלי להראות שהמחתה רחבה משלוש עמודות", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:83-89" },
+        { "test_he": "ניסיון חוזר מיד (הגחלים חוזרים, חותים שוב)", "result": "pass", "evidence": "code:src/game/h157/m-deshen.js:66-68,89" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h157/m-deshen.js:19 ('No timer')" },
+        { "test_he": "בלי ניקוד שלילי: גחלת בוערת מורידה 20", "result": "fail", "evidence": "code:src/game/h139/act3d.js:88 + src/game/h109/director.js:959-961" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js:65 (הנחה שלא נקלטה אפשר לחזור)" },
+        { "test_he": "הודעת הכישלון נקראת: משפט ארוך שנעלם אחרי 1.4 שניות", "result": "fail", "evidence": "code:src/game/h139/act3d.js:151 + act-deshen.js:60,61,81" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד: תוויות הסרגל העליון 10.5px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[gm-db].font=10.5" },
+        { "test_he": "מידע חיוני 16px: מונה התנועות 15px, תווית הסרגל 14px", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:98 + src/game/h139/act3d.js:133" },
+        { "test_he": "ניגודיות ההוראה (פס כהה, טקסט בהיר)", "result": "pass", "evidence": "still:phone/05-play-early.jpg" },
+        { "test_he": "לא רק צבע: בוערת/כבויה רק כתום/שחור, אבל האפר מתגלה כשהקופסה נעלמת", "result": "unknown", "evidence": "code:src/game/h157/act-deshen.js:121-123" },
+        { "test_he": "בלי הבהוב מהיר (מסך מושלם עם קרניים, דורש וידאו)", "result": "unknown", "evidence": "still:pc/17-burst-end-1.jpg" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:98 ('חותים מן המעוכלות הפנימיות')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה: הילך והילך, מעוכלות, כבש, אמות, דשן, מחתה", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:20,42,86,98" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js (אין)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:pc/08-hit.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה בשלב הראשון: ילד לא יודע מאיפה להתחיל לטאטא",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:111 (A.hand רק בשלב ההנחה)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:42 (הוראה של 10 מילים)" },
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:57-64 (צריך להתחיל בתוך החלון, ולשני הצדדים)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה שורת קופסאות ומשפט ארוך עם 'הילך והילך'. אין יד שמראה איפה לשים את האצבע ולאן לגרור. הוא מטאטא מהצד, נכשל פעמיים, ורק אז שומע שצריך 'מאותה נקודה'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד מונפשת שמתחילה באמצע הפס הלבן וגוררת ימינה ואז שמאלה, ונעלמת אחרי טאטוא נכון. הוראה: 'טאטאו מהאמצע לשני הצדדים'.",
+      "retest_he": "צילום טלפון של 3 השניות הראשונות במשחקון: רואים יד שגוררת מהאמצע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הקישו על האפר הלבן' מוביל לעונש: המחתה לוקחת שלוש עמודות",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:117" },
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:83-89 (under = c±1; גחלת בוערת = נזק)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:81" }
+      ],
+      "child_impact_he": "הילד עושה בדיוק מה שכתוב, מקיש על עמודה לבנה בקצה, ומקבל 'גחלת בוערת במחתה!' ו-20 נקודות פחות. הוא לא רואה שהמחתה תפסה גם את העמודה השכנה, ולא מבין מה עשה לא נכון.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לצייר את רוחב המחתה מעל הערימה כשהאצבע נוגעת (צל בגודל שלוש עמודות), ולהראות בכישלון איזו גחלת נכנסה. ההוראה: 'כל המחתה על הלבן'.",
+      "retest_he": "הקשה על עמודה לבנה בקצה: רואים מראש את הצל חורג לגחלת, ואחרי הכישלון הגחלת מסומנת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 2 החלון ברוחב שתי עמודות: מחתה נקייה בלתי אפשרית בחלק מהביקורים",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:24 (רמה 2: [3,4], [5,6])" },
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:83-90 (המחתה תמיד שלוש עמודות)" }
+      ],
+      "child_impact_he": "בביקור 1 ו-4 של רמה 2 כל הקשה מכניסה גחלת או פחם. הילד מקבל נזק או 10 נקודות שוב ושוב, ואין דרך להגיע ל'מושלם'. זה נראה לו כמו משחק לא הוגן.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "חלון ברמה 2 לפחות ברוחב המחתה, או מחתה צרה יותר ברמה 2 שמוצגת לילד.",
+      "retest_he": "בדיקת מודל: לכל חלון בכל רמה קיימת הקשה שנותנת 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המחתה היא מלבן אפור מצויר ואימוג'י 🥄, והגחלים הן קופסאות צבועות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:102-106 (המחתה = A.rr על הקנבס)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:111 (המחתה בהנחה = '🥄')" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:32 (A.box לכל עמודה)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "מחתה של כסף שהיא כפית מהמקלדת ופס אפור. הגחלים נראות כמו קוביות לגו כתומות ושחורות. ילד בן 10 מזהה מיד שזה לא אמיתי.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54",
+      "fix_he": "מחתה תלת־ממדית מכסף ביד הכהן בכל השלבים; ערימת גחלים אמיתית עם חלקיקים.",
+      "retest_he": "צילום טלפון בכל שלב: המחתה נראית כחפץ מכסף בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בירידה ההוראה סותרת את המשחק: 'ימין = הקצב' אבל הרגליים הולכות לבד",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:82 מול :47 ו-:69" }
+      ],
+      "child_impact_he": "הילד מנסה לשלוט בקצב ביד ימין, ובפועל כל גרירה מטה את המחתה. הוא מאבד גחלים ולא מבין למה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להחליף לשורה אחת: 'גררו נגד הנדנוד'.",
+      "retest_he": "צילום בשלב הירידה: ההוראה תואמת את המכניקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה על הערימה נספרת כשתי תנועות מטאטא",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:45 (כל אצבע מימין ל-30% = swipe)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (הצביטה לא מתחילה על .h109-ui)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות את העולם בצביטה מבזבז את שתי התנועות, הגחלים חוזרים, ולפעמים גם מכסה אפר שכבר נחשף.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "באצבע שנייה: לבטל את המהלך של הראשונה ולהעביר את שתיהן למצלמה.",
+      "retest_he": "צביטה על הערימה: מונה התנועות נשאר 0 והמצלמה יוצאת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עמודה בערימה צרה מ-48px, וחייבים לפגוע דווקא באמצעית",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (11 עמודות בכ-360px CSS, כ-33px לעמודה)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:130" }
+      ],
+      "child_impact_he": "באגודל של ילד בטלפון ההקשה נופלת על העמודה השכנה, וזה נזק. זה כישלון של דיוק אצבע, לא של הבנה.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה קרובה יותר בשלב החתייה, או הצמדה של המחתה למרכז החלון כשנוגעים בתוכו.",
+      "retest_he": "מדידה בטלפון 800×360: עמודה 48px ומעלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הודעות הכישלון ארוכות ונעלמות אחרי 1.4 שניות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (pop נעלם אחרי 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:60 ('הגחלים התגלגלו בחזרה. עוד פעם, מאותה נקודה לשני הצדדים')" }
+      ],
+      "child_impact_he": "בן 9 לא מספיק לקרוא 9 מילים שעולות ונמוגות. ההסבר היחיד לכלל החשוב נעלם לפני שנקרא.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:150-151",
+      "fix_he": "להראות את התיקון בעולם (יד או חץ מהאמצע לשני הצדדים) ולהשאיר מילה אחת עד הניסיון הבא.",
+      "retest_he": "כישלון מכוון: ההסבר נשאר עד הנגיעה הבאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי על גחלת בוערת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:88 (X.loss(20))" },
+        { "type": "code", "ref": "src/game/h109/director.js:959-961 (SCo.sub)" }
+      ],
+      "child_impact_he": "הילד רואה '−20' אדום־כתום ומרגיש שנענש, אחרי שעשה מה שההוראה אמרה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "בתחנות משמרת: פחות נקודות על המחתה, בלי הורדה מהקופה.",
+      "retest_he": "כישלון בחתייה: הניקוד לא יורד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: הילך והילך, המעוכלות הפנימיות, כבש, אמות, דשן",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:42,86,98" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "'חותים מן המעוכלות הפנימיות' לא אומר כלום לילד בן 9. 'כעשר אמות' בלי סימון ברצפה הוא ניחוש.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "מילים פשוטות במשחק ('לוקחים מהאפר הלבן שבפנים'), והציטוט מהמשנה רק בכרטיס אחרי ההצלחה. ברמה 2 לסמן אמה אחת על הרצפה.",
+      "retest_he": "קריאה של כל שורות המשחקון: אין מונח בלי תמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפס הלבן שמסמן את החלון כמעט לא נראה בטלפון",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:34 (פס ברוחב 0.08)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (קווקוו דק)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (לא נראה)" }
+      ],
+      "child_impact_he": "הרמז היחיד לאן לטאטא לא נראה. הילד לא יודע שיש 'חלון' בכלל.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "סדק זוהר רחב וברור מעל עמודות החלון ברמה 1.",
+      "retest_he": "צילום טלפון בתחילת הטאטוא: רואים את מקום החלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD העליון קטן מדי בטלפון וחופף",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5, box 50×44" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps צוותים/מסך הבית overlap=true" }
+      ],
+      "child_impact_he": "תוויות של 10.5px קשות לקריאה, ולחיצה על 'צוותים' יכולה ליפול על 'מסך הבית' ולצאת מהמשחקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "סרגל עליון מצומצם בזמן משחקון, עם יעדים של 48px וגופן 12px לפחות.",
+      "retest_he": "מדידה ב-800×360 וב-640×360: אין small-font ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונה התנועות ותווית הסרגל קטנים מ-16px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:98,108 (px 15)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:133 (px 14)" }
+      ],
+      "child_impact_he": "המידע 'כמה תנועות נשארו' קטן ויושב על ראש הערימה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:133",
+      "fix_he": "16px לפחות, ולהזיז מעל הערימה.",
+      "retest_he": "צילום טלפון: המונה לא נוגע בערימה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס 'עד כאן בנוי המשחק… (בבנייה)' מופיע באמצע המשחקון",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill attn jobs" }
+      ],
+      "child_impact_he": "הילד קורא באמצע העבודה שהמשחק לא גמור. זה שובר את התחושה של משחק אמיתי.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסתיר את הפס בזמן משחקון.",
+      "retest_he": "צילום בזמן משחקון: אין את הפס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלק השמאלי של המסך מתעלם מטאטוא בלי שום תגובה",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:45 (f.x > W*0.3)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (העמודה השמאלית מתחילה בערך ב-220px מתוך 800)" }
+      ],
+      "child_impact_he": "טאטוא שמתחיל בעמודה השמאלית לא קורה כלום, והילד חושב שהמשחק תקוע.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לקבל כל נגיעה על הערימה, או להזיז את הערימה ימינה.",
+      "retest_he": "טאטוא מהעמודה השמאלית: נספר.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין טיימר ואין מצב תקוע: כישלון בטאטוא מחזיר את הגחלים ומיד מנסים שוב, והמשחקון שומר אחרי שהמחתה מלאה (m-deshen.js:66-68, 126).",
+    "worst": "רגע החתייה: ההוראה אומרת להקיש על הלבן, והקשה על לבן בקצה נותנת גחלת בוערת ו-20 נקודות פחות, בלי להראות למה. ברמה 2 אין בכלל הקשה נקייה בחלק מהביקורים.",
+    "prototype": "המחתה היא פס אפור מצויר ו-🥄, הגחלים קופסאות צבועות, אין יד־רמז בשלושה מתוך ארבעה שלבים, וההוראות הן משפטים ארוכים בלשון משנה.",
+    "needs_live": [
+      "האם בן 9 מבין בלי עזרה שצריך לטאטא מהאמצע לשני הצדדים",
+      "נוחות האגודלים: הטיה ביד שמאל והקשה במרכז המסך",
+      "דיוק ההקשה על עמודה של כ-33px בטלפון אמיתי",
+      "קושי האיזון בירידה ותחושת הרטט בכל מדרגה",
+      "האם רואים את הפס הלבן ואת הגחלת שנופלת על הכבש בטלפון",
+      "קריאות הודעות הכישלון בזמן שהן מוצגות",
+      "שלבי החתייה, הירידה וההנחה בטלפון: הרובוט בטלפון לא שיחק (play.drivenBy=none)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 2 ההוראה 'מניחים את הדשן במזרח הכבש, כעשר אמות ממנו'. במשנה עשר האמות הן ההליכה לאורך הכבש, והערימה עצמה רחוקה מהכבש שלושה טפחים.",
+      "rule_or_source": "תמיד א, ד: \"הלך למזרחו של כבש כעשר אמות... רחוק מן הכבש שלשה טפחים\" (מצוטט גם בקוד m-deshen.js:2-3)",
+      "verified": false
+    },
+    {
+      "claim_he": "הקוד כותב 'המעוכלות הפנימיות', והאיפיון כותב 'המאוכלות'. צריך לבדוק את הנוסח במשנה.",
+      "rule_or_source": "כלל 37 (בדיקת הלשון במקור); act-deshen.js:98 מול docs/specs/trumat-hadeshen-he.md:110",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון שומר על סדר העבודה ואין בו טיימר, אבל לילד בן 9 בטלפון אין הדגמה, וההוראות ארוכות ובלשון משנה. רגע הכישלון המרכזי מעניש על ביצוע מילולי של ההוראה (המחתה לוקחת שלוש עמודות) ולא מראה למה, וברמה 2 לפעמים אין בכלל פתרון נקי. המחתה עצמה היא ציור שטוח ואימוג'י."
+}

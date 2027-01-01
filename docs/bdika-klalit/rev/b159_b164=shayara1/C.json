@@ -1,0 +1,123 @@
+{
+  "row": "b159:b164=shayara1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מסלול, סדר, שלט המתנה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:41-71 (simulate) + הרצה שלי של המודל: המסלולים הקצרים הנאיביים נתקעים במעבר בכל 3 הרמות (stuck ב-[7,3]); ברמה 2-3 אין פתרון בלי שלט 'חכה כאן'" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/06-play-mid.jpg (לוח ריק, שורת הוראה ארוכה של 17 מילים, אין יד רמז); אין צילום של ציור דרך" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:96-97 (40 רק אם אין עצירה בניסיון הראשון). חוקי הזמן (מעבר צר = 3 פעימות, עלייה = 2) לא מוצגים לילד, כך שהצלחה בניסיון ראשון היא ניחוש או שימוש בשלט ולא חישוב" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:93-95 (אחרי תקיעה phase נשאר plan והדרכים נשמרות)" },
+        { "test_he": "אין זמן מת / חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:166,172 (צפייה בהשמעה 4 פעימות בשנייה + 1.4 שנ' עד הסיום, והתוצאה כבר הוכרזה בתחילתה)" }
+      ] },
+    "2": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:188 (xpTick בכל משבצת), :176 (ui בבחירת שיירה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:174 (נעילה רק בזמן ההשמעה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות, בזמן הנכון", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:96-99 + act-lishkot3.js:190 + act3d.js:80: הניקוד, 'מדויק!' והפנפרה נורים ברגע הלחיצה על 'צאו', לפני שהשיירות זזו" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80 (X.perfect רק כש-perfect) + act3d.js:80 (gold מול good)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79; shared.md §6 perfectScreen" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל ונראה במקום הפעולה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:169 (place = 0,FL+2,0: מרכז העולם) מול still:pc/07-play-early.jpg (לוח אטום 92% מכסה את מרכז המסך) — הניצוצות והמספר יוצאים מאחורי הלוח, לא מהשיירה (השערה חזקה מהקוד)" }
+      ] },
+    "3": { "score": 1, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:171 (build לא בונה שום עצם תלת־ממדי), :192-213 (מלבנים, עיגולים ואימוג'י על קנבס); still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת ומים נבדלים", "result": "fail", "evidence": "still:pc/07-play-early.jpg — משבצות ירוקות, סלע = מלבן חום, אין עצים, אין חמורים, אין דרך" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:199,201,203,206,210 (⛰ 🌉 ⛩ 🏘 🫏 כאימוג'י); still:phone/06-play-mid.jpg (גשר תלוי מודרני בלילה כ'מעבר צר')" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — החמור בתוך עיגול של כ-18px, העלייה מוצגת כמשולש ▲, אי אפשר לזהות כפר" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:171 (אין kohenMesh ואין דמות); still:pc/08-play-mid.jpg" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:19 (כפר שלישי) + הרצה שלי: ברמה 1 יש פתרונות קצרים בלי שלט (עקיפה של משבצת), ברמה 2 אפס פתרונות בלי שלט — השלט הופך לחובה" },
+        { "test_he": "רמה 3 מוסיפה כלל ממשי", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:15-17 + הרצה שלי: הרכס השני משאיר מעבר רגיל ב-(3,1), אורכי הדרך הקצרה זהים בשלוש הרמות (13/12/8), והמעבר הצר השני נמצא רק בדרכה של שיירה אחת — כמעט לא יוצר התנגשות" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:191 (אותה שורת רמז בכל הרמות; אין צל/הדגמה ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' — רמות 2-3 לא צולמו; חוקי הפעימות הנסתרים עלולים להפוך את רמה 2 לניסוי וטעייה" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:188 (xpTick לכל משבצת)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:190 (fanfare), h139/act3d.js:80 (good), h157/kit157.js:79 (X.perfect)" },
+        { "test_he": "צליל לטעות שמתאים לרגע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:190 — 'crack' נשמע ברגע הלחיצה על 'צאו', לפני שהשיירות נפגשו; הטקסט מבטיח 'החמורים נוערים' ואין נעירה" },
+        { "test_he": "צלילים נבדלים לפעולות שונות", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:176,180 (אותו 'ui' לבחירת שיירה ולהצבת/הסרת שלט); אין צליל להשמעת הצעדים" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — גרירה מהירה ממלאת עד 20 משבצות בפריים אחד (act-lishkot3.js:185) ומשמיעה xpTick לכל אחת; דורש בדיקה חיה" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור (רמה עולה)", "result": "pass", "evidence": "code:src/game/h159/m-shayara.js:15-19 (שלוש רמות), map.json hashes shayara1-3" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h159/plan159.js:176 (st.roads נשמר) מול act-lishkot3.js:198 — הדרכים הישנות רק צובעות משבצות בלוח הדו־ממדי; לא בעולם התלת־ממדי ולא משפיעות על המשחק (הדגל old ב-m-shayara.js:80 לא נקרא)" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:103 (ציון 0-80 בלבד, אין שיא, אין מונה פעימות שמוצג)" },
+        { "test_he": "ביקור חוזר שונה", "result": "fail", "evidence": "code:src/game/h159/m-shayara.js:20 (n רק הופך את סדר הכפרים); האיפיון בהערת הקובץ (:10-11) מבטיח רשת דרכים שגדלה — לא מומש" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "המשחקון כולו לוח דו־ממדי של משבצות ואימוג'י מעל העולם: אין חמורים, עצים, דרכים או דמות בתלת־ממד", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:171" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:192-213" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "הילד רואה טבלת משבצות ירוקה כמו דף עבודה. אין שיירה, אין חמור שנושא עצים, אין גשר. זה מרגיש כמו מבחן ולא כמו משחק בעולם של המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:26 (stationAct מעודד ציור על קנבס act3d)",
+      "fix_he": "לבנות את המפה בעולם: שבילים על הקרקע מחוץ לחומה, רכס וגשר עץ אמיתיים, חמורים (lambMesh/Meshy) עם חבילות עצים שהולכים על הדרך שצוירה, ואיש ישראל לצידם. הציור באצבע על הקרקע דרך A.onPlane.",
+      "retest_he": "צילום אמצע משחק בטלפון: רואים חמור תלת־ממדי, עצים, וגשר; אין מלבן מלא שמכסה את העולם.", "needs_live": false },
+    { "title_he": "אימוג'י לא מתאימים: ⛩ (שער מקדש שינטו) כ'שער ההר', 🌉 גשר תלוי מודרני בלילה כמעבר הצר", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:201" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:203" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "שער ההר מסומן בשער יפני, והמעבר הצר הוא גשר עם אורות עיר. ילד בן 12 יצחק; זה שובר את האמינות של כל העולם.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "להחליף בשער אבן ובגשר עץ או נקיק מצוירים/תלת־ממדיים. לסרוק את כל ה-acts אחרי אימוג'י שמייצגים חפצים.",
+      "retest_he": "grep לאימוג'י בקובץ; צילום טלפון של הלוח.", "needs_live": false },
+    { "title_he": "התוצאה מוכרזת לפני שהשיירות זזות: הניקוד, 'מדויק!', הפנפרה או צליל הסדק נורים ברגע 'צאו'", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:90-99" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:175,190" }, { "type": "code", "ref": "src/game/h139/act3d.js:80" } ],
+      "child_impact_he": "הרגע הכי מותח — לראות אם השיירות עוברות — נהרס: הילד כבר שמע הצלחה או סדק, ואז צופה 3-6 שניות בתוצאה ידועה. הסדק בא לפני הפגישה במעבר, אז לא ברור מה גרם לו.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להחזיק את האירועים בתור ולשחרר אותם לפי פעימות ההשמעה: נעירה וסדק כשהשתיים נכנסות למעבר, ניקוד ו'מדויק!' כשהשיירה האחרונה בשער.",
+      "retest_he": "יומן אירועים: זמן crack = זמן הפעימה של התקיעה; זמן fanfare = הפעימה האחרונה.", "needs_live": false },
+    { "title_he": "הפידבק מעוגן למרכז העולם ונופל מאחורי הלוח, לא על השיירה", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:169" }, { "type": "code", "ref": "src/game/h139/act3d.js:79-80" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "הניצוצות והמספר שעף לא יוצאים מהחמור שהגיע לשער; הם כנראה מוסתרים מתחת ללוח הירוק. ההצלחה מרגישה כמו מספר שהתחלף.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:75 (A.drain משתמש ב-A.at() של העצם)",
+      "fix_he": "להעביר atOf שמחזיר את נקודת השער/השיירה במסך, ולהציג פרץ על הלוח עצמו בנוסף לעולם.",
+      "retest_he": "רצף פריימים סביב ההגעה: ניצוצות ו'מדויק!' ליד השער.", "needs_live": true },
+    { "title_he": "חוקי הזמן נסתרים: מעבר צר = 3 פעימות, עלייה = 2 — הילד לא יכול לתכנן, רק לנחש", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:12" }, { "type": "code", "ref": "src/game/h159/m-shayara.js:62-66" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:191,199" } ],
+      "child_impact_he": "פאזל תכנון טוב (כמו ב-Railbound: מציירים מסלול ולוחצים 'צא') דורש שהשחקן יוכל לחשב. כאן אין מונה פעימות ואין הסבר לסימן ▲, אז 'מושלם' בניסיון הראשון הוא מזל, או שימוש אוטומטי בשלט.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להציג על כל דרך מספר פעימות (או שעון חול קטן ליד כל שיירה), להראות מתי כל שיירה מגיעה למעבר כבר בזמן הציור, ולהמחיש עלייה בחמור שמאט.",
+      "retest_he": "ילד תמים: מצליח ברמה 2 בלי עצירה עד הניסיון השלישי.", "needs_live": true },
+    { "title_he": "רמה 3 כמעט לא מוסיפה אתגר: המעבר הצר השני בדרכה של שיירה אחת בלבד, ויש מעבר פתוח לידו", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:15-17" }, { "type": "guess", "ref": "הרצת המודל שלי: אורכי הדרך הקצרה 13/12/8 זהים ברמות 2 ו-3; 198 מתוך 432 צירופים קצרים נפתרים בשלט אחד" } ],
+      "child_impact_he": "ברמה 3 הילד מקבל מפה עם עוד קיר, אבל אותו פתרון בדיוק עובד. אין תחושה של רמה חדשה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 3 לסגור את (3,1) או להכריח שתי שיירות לעבור במעבר השני; להוסיף כלל חדש (שיירה כבדה איטית, יום קבוע של משפחה), ולהוריד עזרה.",
+      "retest_he": "הרצת המודל: ברמה 3 הפתרון של רמה 2 נכשל.", "needs_live": false },
+    { "title_he": "רשת הדרכים שנשמרת היא צבע בלבד; 'כפר מצטרף לרשת הקיימת' לא מומש", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:9-11" }, { "type": "code", "ref": "src/game/h159/m-shayara.js:80" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:198" } ],
+      "child_impact_he": "הילד לא רואה את הדרך שלו בעולם וגם לא נהנה ממנה בביקור הבא. אין סיבה לחזור חוץ מהרמה.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשרטט את הדרכים שנבנו כשבילים בעולם (נראים בזום החוצה), ולתת לדרך ישנה בונוס (ללא עלייה) כדי שהרשת תשנה החלטות.",
+      "retest_he": "שני ביקורים: אחרי טעינה רואים את השביל מלמעלה, והפתרון השני קצר יותר בזכותו.", "needs_live": false },
+    { "title_he": "בטלפון משבצת הלוח כ-28 פיקסלים — ציור דרך באצבע על יעד קטן בהרבה מ-48", "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:216 (s = min((800-300)/10, (360-190)/6) = 28.3)" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "אצבע של ילד מכסה משבצת וחצי; הדרך תקפוץ למשבצת הלא נכונה, והפאזל הופך למאבק בשליטה במקום בתכנון. הגדלת המשבצות ל-10×6 לפי ChatGPT לא הגיעה לטלפון כי 300 פיקסלים שמורים לכפתורי הצד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להגדיל את הלוח לכל גובה המסך (להסתיר את שורות ה-HUD בזמן תכנון), לצמצם ל-8×5, או לצייר על הקרקע בעולם עם זום.",
+      "retest_he": "מדידה ב-800×360 וב-640×360: משבצת 44px ומעלה; ציור דרך במגע אמיתי בלי טעויות.", "needs_live": true },
+    { "title_he": "סשן קצר: פאזל אחד בכל כניסה, ואז נגמר", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-shayara.js:98" } ],
+      "child_impact_he": "ברגע שהבין את השלט, הוא גומר תוך דקה בלי תחושת יחידה שלמה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שלוש מפות ברצף באותה כניסה (בוקר, צהריים, ערב) בקושי עולה.",
+      "retest_he": "ספירת מפות בכניסה אחת.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה אמיתית: מציירים מסלול, מציבים שלט 'חכה כאן' ולוחצים 'צאו'. בדקתי את המודל: הדרך הקצרה הנאיבית נתקעת בכל הרמות, וברמה 2 אין פתרון בלי השלט. בלי עונש ובלי שעון.",
+    "worst": "זה לא משחק בעולם אלא טבלת משבצות ירוקה עם אימוג'י (כולל שער שינטו), והתוצאה מוכרזת ברגע 'צאו' לפני שהשיירות זזות. בטלפון המשבצות קטנות מדי לציור.",
+    "prototype": "כל הצד החזותי: מלבנים, ▲ במקום עלייה, 🫏 בעיגול, 🌉 ו-⛩; אין דמות, אין חמור ואין עצים בתלת־ממד; הצעדים קופצים ממשבצת למשבצת בלי אנימציה.",
+    "needs_live": [ "הרובוט לא שיחק בכלל (inputCount=0, events ריקים): אין צילומים של ציור, השמעה, תקיעה או הצלחה", "רמות 2 ו-3 לא צולמו (row time budget)", "האם ילד מבין את השלט ואת ▲ בלי הסבר", "דיוק ציור באצבע על משבצות של 28px", "האם הניצוצות והמספר נראים או מוסתרים מאחורי הלוח", "הצטברות xpTick בגרירה מהירה ועוצמת הצלילים", "האם 🫏 (Unicode 15) מוצג בטלפוני אנדרואיד ישנים" ]
+  },
+  "sources_flags": [
+    { "claim_he": "שער ההר מסומן באימוג'י ⛩, שער של מקדש שינטו (עבודה זרה), בהקשר של הר הבית", "rule_or_source": "Unicode U+26E9 SHINTO SHRINE; src/game/h159/act-lishkot3.js:203", "verified": false },
+    { "claim_he": "המשחק מביא עצים לפי כפרים (ענתות, בית לחם, מצפה); המשנה מונה משפחות בזמנים קבועים, לא כפרים, ופגישה במעבר צר היא המחשה ולא מסומנת כך", "rule_or_source": "משנה תענית ד, ה: \"זמן עצי כהנים והעם תשעה\"; כלל 37 ברשימת הכללים", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "פאזל תכנון אמיתי ומעניין (מסלול + שלט המתנה; הדרך הנאיבית נכשלת), אבל חוקי הזמן נסתרים ורמה 3 כמעט לא מוסיפה כלום. המראה הוא לוח דו־ממדי של משבצות ואימוג'י מעל העולם, בלי שיירה, חמור או דמות, והפידבק מגלה את התוצאה לפני שהשיירות זזות. לא מאושר."
+}

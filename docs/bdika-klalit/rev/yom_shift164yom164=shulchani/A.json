@@ -1,0 +1,217 @@
+{
+  "row": "yom:shift164yom164=shulchani",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו: בפתיחה מקישים על הפשפש בעולם (טבעת ויד), אבל בתחנת השולחנים הכול על שכבת ציור דו־ממדית: אזורי מסך לצרור ולכף, וכפתור 'שקלו' בפינה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:337-339 | code:src/game/h164/act-shana.js:420 | still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה: כפתור הכרטיס 56px וכפתור 'שקלו' בקוטר 88px עוברים; קוביות ה-HUD למעלה 34px גובה ורווח 2–6px נכשלות", "result": "fail", "evidence": "measure:profiles.phone.dom.smallTargets=12, tightOrOverlapping=11 | code:src/game/h164/pack164.js:57 | code:src/game/h160/kit160.js:22" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h164/act-shana.js:334-340 (בשולחנים רק הקשות, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך / יד ימין מסתכלת סביב: גרירה בחצי הימני לא הזיזה כלום; צביטה בזמן הסרט סובבה ולא הרחיקה. בתוך התחנה השכבה חוסמת צביטה (מחלת מערכת)", "result": "fail", "evidence": "measure:profiles.phone.controls.lookAroundWorks=false, zoomOutWorks=false | code:src/game/h109/director.js:348" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "guess: מכניקת הקשה בלבד, לא נבדק חי" },
+        { "test_he": "הכול בטווח האגודלים: הצרור משמאל, 'שקלו' בימין למטה; אבל החזרת מטבע עובדת רק במרכז המסך ליד עמוד המאזניים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:323-324 | code:src/game/h164/act-shana.js:337" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים: שורת הפתיחה 9 מילים, ההוראה בתחנה 11 מילים ('מטבעות מן הצרור אל הכף, עד שהקורה שווה. ואז שקלו')", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:393 | still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שמדגימה את המכניקה: יש טבעת ויד על הפשפש, אבל בתחנת השולחנים אין יד בכלל", "result": "fail", "evidence": "code:src/game/h164/act-shana.js (אין A.hand בקובץ) | still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:389-399 (רק טקסט, אין הדגמה של הנחת מטבע ושל החזרתו)" },
+        { "test_he": "תמיד ברור מה הצעד הבא: הלוח מבטיח 'השולחנים יושבים', אבל משמרת הלימוד הראשונה היא האש, הכיור והעולה, בלי השולחנים; אחר כך מסך כמעט שחור", "result": "fail", "evidence": "measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah] | still:phone/07-shift-card.jpg | still:phone/05-play-early.jpg | code:src/game/h164/plan164.js:49" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן: הקורה נוטה לפי המשקל, אבל לכיוון ההפוך מהאמת (הכף הכבדה עולה), והמילים 'הכף כבדה מדי' סותרות את מה שרואים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:410-411 | code:src/game/h164/act-shana.js:361" },
+        { "test_he": "ניסיון חוזר מיד: 'שקלו' לא מאפס את הכף, אפשר לתקן ולשקול שוב", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:302-307" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי: אין טיימר; טעויות רק מורידות מהבונוס", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:304-306" },
+        { "test_he": "אין מצב תקוע: מי ששם יותר מדי מטבעות מנסה להקיש עליהם בכף ולא קורה כלום; ההחזרה עובדת רק ליד עמוד המאזניים, ולא נאמר בשום מקום", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:337 | code:src/game/h164/act-shana.js:411-415" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg | still:phone/08-end-budget.jpg | code:src/game/h164/pack164.js:54" },
+        { "test_he": "גופן 12px ומעלה בנייד: תוויות הלשוניות למעלה 10.5px, 'עד כאן בנוי המשחק' 11px", "result": "fail", "evidence": "measure:profiles.phone.dom.smallFonts=12 (gm-db font 10.5)" },
+        { "test_he": "ניגודיות: הטקסטים על פסים כהים קריאים; אבל העולם כמעט שחור בין הפשפש לכרטיס", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg | still:phone/05-play-early.jpg" },
+        { "test_he": "לא רק צבע: דינר ומעה נבדלים גם בגודל", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:417-418" },
+        { "test_he": "טקסט לא חתוך: כרטיס 'בית המוקד' נפתח מאחורי כרטיס המשמרת ושורותיו חתוכות", "result": "fail", "evidence": "still:phone/08-end-budget.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (פעימה איטית של הכפתור)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8: הטון מכבד, אבל לשון המשנה ('שולחנות היו יושבין במדינה') קשה לבן 8", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:401" },
+        { "test_he": "כל מונח לא מוכר מומחש: 'השולחנים יושבים', 'טבל', 'ממונה', 'דינר', 'מעה', 'מחצית השקל' בלי תמונה או הסבר; לוח היום מוצג 2 שניות בלבד", "result": "fail", "evidence": "code:src/game/h164/cal164.js:29 | code:src/game/h164/pack164.js:173-176 | still:phone/05-play-early.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg | still:phone/08-end-budget.jpg" },
+        { "test_he": "בלי טקסט של מפתחים מול הילד: 'עד כאן בנוי המשחק… (בבנייה)' קבוע במסך", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-pill 'עד כאן בנוי המשחק השלב הבא: חנוכת הבית (בבנייה)'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור 'השולחנים' לא מגיע לשולחנים: בשמירה חדשה משמרת הלימוד היא האש, הכיור והעולה, ותחנת הקופות לא נכנסת",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת לפני שמוסיפים את פריטי היום)" },
+        { "type": "measure", "ref": "profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156 (שורת 📅 בכרטיס רק אם יש פריט יום ברצף)" }
+      ],
+      "child_impact_he": "הלוח אומר 'היום: השולחנים יושבים', והילד לא רואה שולחן ולא מטבע. הוא לא מבין מה מיוחד ביום הזה ולמה נבחר.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:45-54",
+      "fix_he": "ביום מאולץ (או בכל יום מיוחד) להכניס את תחנת היום גם למשמרת הלימוד, או לפתוח את המשמרת בתחנת היום.",
+      "retest_he": "פותחים #shift164#yom164=shulchani בשמירה נקייה: כרטיס המשמרת מציג 🪙 ושורת 📅, ומגיעים למאזניים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המאזניים נוטים הפוך: הכף עם המטבעות עולה כשהיא כבדה ויורדת כשהיא ריקה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:410-411 (tilt חיובי כשהמשקל גדול, l.y = p.y-70-110·sin(tilt): הכף השמאלית עולה במסך)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:361 ('הכף כבדה מדי')" }
+      ],
+      "child_impact_he": "ילד יודע שהצד הכבד יורד. כאן הכף הריקה למטה והמשקולת למעלה, והמילים 'כבדה מדי' מופיעות כשהכף שלו למעלה. הוא מוסיף מטבעות כשצריך להוריד.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להפוך את סימן ההטיה (הכף הכבדה יורדת), ולבדוק שהמילים תואמות את התמונה.",
+      "retest_he": "כף ריקה: צד המשקולת למטה. שלושה דינרים: צד המטבעות למטה ו'הכף כבדה מדי'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אי אפשר להחזיר מטבע בהקשה עליו: אזור ההחזרה הוא עמוד המאזניים ולא הכף שבה המטבעות מצוירים",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:337 (רדיוס 90 סביב panAt, מרכז העמוד; חצי עליון = דינר, תחתון = מעה)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:411-416 (המטבעות מצוירים בכף השמאלית, כ-110px מהמרכז, מחוץ לרדיוס ומחוץ לאזור הצרור x<0.42W)" }
+      ],
+      "child_impact_he": "ילד ששם מטבע אחד יותר מדי מקיש עליו ושום דבר לא קורה. 'שקלו' רק נוטה שוב. הוא תקוע או מנחש להקיש באמצע, בלי שאיש אמר לו.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הקשה על מטבע בכף מחזירה אותו לצרור (מטבע מתחת לאצבע), עם צליל ותנועה חזרה; לציין זאת ביד־רמז אחרי טעות ראשונה.",
+      "retest_he": "שמים 3 דינרים, מקישים על דינר בכף: הוא חוזר לצרור והקורה זזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין יד־רמז בתחנה, וההוראה 11 מילים עם מונחים לא מוסברים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:393" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js (אין A.hand)" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה צרור, כף, קורה. אין יד שמראה 'מכאן לכאן'. הוא יקיש באקראי.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js (stationAct, גלים 4–8 בלי יד)",
+      "fix_he": "יד שמזיזה מטבע מהצרור לכף ואז מקישה על 'שקלו', ונעלמת אחרי הנחה נכונה; שורה קצרה: 'מטבעות לכף עד שהיא ישרה'.",
+      "retest_he": "ברמה 1 יד מופיעה לפני המגע הראשון ונעלמת אחרי מטבע ראשון בכף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'השולחנים יושבים', טבל, ממונה, דינר, מעה, מחצית השקל",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/cal164.js:29" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:173-176 (לוח היום 2 שניות)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "'השולחנים יושבים' נשמע לילד כמו שולחנות שיושבים. הוא לא יודע שדינר שווה 6 מעות ולא מה זה מחצית השקל.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h164/cal164.js:17-33",
+      "fix_he": "בלוח היום: תמונה של שולחני עם מטבעות ומשפט אחד פשוט ('היום אוספים מחצית השקל'). בתחנה: תווית קטנה 'דינר = 6 מעות' ליד הצרור ברמה 1.",
+      "retest_he": "ילד בן 9 מסביר במילים שלו מה עושים היום אחרי לוח היום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ה-HUD בנייד: תוויות 10.5px, קוביות 34px עם רווח 2–6px, וטקסט מפתחים 'עד כאן בנוי המשחק'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.smallFonts=12, smallTargets=12, gaps gm-db 2px" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "שתי שורות של קוביות ותוויות זעירות תופסות רבע מסך; אצבע של ילד פוגעת בלשונית הלא נכונה; 'בבנייה' שובר את הקסם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (gm-top, gm-db, gm-pill)",
+      "fix_he": "תוויות 12px לפחות, יעדים 48px ורווח 8px, להסתיר את פס 'עד כאן בנוי המשחק' בזמן משמרת.",
+      "retest_he": "מדידת dom בטלפון 800×360: smallFonts=0, smallTargets=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התחנה לא בעולם: אזורי מסך וכפתור צד 'שקלו', וצביטה ומבט ביד ימין חסומים על השכבה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:334-340" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 (שכבה על כל המסך, h109-ui)" },
+        { "type": "measure", "ref": "profiles.phone.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "הילד לא נוגע במאזניים ובמטבעות בעולם אלא בציור שטוח מעליו, ולא יכול להרים את המבט כדי לראות איפה הוא.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לחבר את ההקשות לחפצים בעולם (raycast על מטבעות וכף), ולתת לצביטה ולגרירה בימין לעבור דרך השכבה.",
+      "retest_he": "בתוך התחנה: צביטה מרחיקה, גרירה בימין מסובבת, והמשחק ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על 'יוצאים לעבודה' בטלפון לא נקלטה והכרטיס נשאר",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[1]: target=canvas, takenByGame=false, firstFeedback=null at [400,233]" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg (הכרטיס עדיין פתוח 9 שניות משחק אחרי ההקשה)" }
+      ],
+      "child_impact_he": "אם זה קורה גם במכשיר, הילד לוחץ על הכפתור הגדול ולא קורה כלום: תקוע בפתח המשמרת. ייתכן שזה ממצא של הרובוט ולא של המשחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h164/pack164.js:51-60",
+      "fix_he": "לבדוק מה מכסה את הכרטיס (z-index מעל 70) בזמן ההקשה, ולוודא שהכפתור מקבל pointerdown.",
+      "retest_he": "בטלפון אמיתי: הקשה אחת על 'יוצאים לעבודה' סוגרת את הכרטיס.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שני כרטיסים זה על זה: כרטיס 'בית המוקד' נפתח מאחורי כרטיס המשמרת וטקסטו חתוך",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/08-end-budget.jpg" } ],
+      "child_impact_he": "שני חלונות עם טקסט, אחד חתוך מאחורי השני. הילד לא יודע במה לגעת.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "לא לפתוח כרטיס מידע בזמן שכרטיס משמרת פתוח; תור של כרטיסים.",
+      "retest_he": "צילום כרטיס המשמרת: אין כרטיס נוסף מאחוריו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך כמעט שחור בין הפשפש לכרטיס, ובתחנה ההודעה על טעות קופצת על הכף",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:361 (pop ב-y=164 במרכז, מעל אזור הכף השמאלית)" }
+      ],
+      "child_impact_he": "בטלפון ביום שמש הילד רואה מסך שחור ולא יודע אם המשחק נתקע; ברגע הטעות המילים מכסות את המטבעות שצריך לתקן.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "אור לפידים חזק יותר על הכהנים היוצאים; להעלות את הודעות הטעות מעל המאזניים או לצד.",
+      "retest_he": "צילומי 03–06 בטלפון: רואים דמויות ודרך; ברגע הטעות הכף גלויה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "בפתיחה יש הדגמה אמיתית: טבעת ויד על הפשפש בעולם, והקשה עליו נותנת חריקה ורטט מיד. כפתורי הכרטיס גדולים (56px). אין טיימר ואין ניקוד שלילי.",
+    "worst": "הקישור 'השולחנים' לא מגיע לשולחנים בשמירה חדשה; וכשמגיעים, המאזניים נוטים הפוך ואי אפשר להחזיר מטבע בהקשה עליו.",
+    "prototype": "תחנת המאזניים כולה עיגולים מצוירים על שכבה שטוחה, עם אזורי מסך במקום חפצים, בלי יד־רמז.",
+    "needs_live": [
+      "האם ילד בן 9 מבין 'השולחנים יושבים' ומה צריך לעשות",
+      "האם כפתור 'יוצאים לעבודה' נקלט בטלפון אמיתי",
+      "האם ילד מוצא איך להחזיר מטבע מהכף",
+      "קריאות המסך הכהה בטלפון באור יום",
+      "נוחות האגודלים בתחנה ורטט בטעות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "התחנה מציגה שקילת מטבעות במאזניים מול משקולת של מחצית השקל; המשנה מתארת שולחנות שגובים את השקלים, לא שקילה במאזניים. אם זו המחשה, היא לא מסומנת כך.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; שקלים א, ג: 'בחמישה עשר בו שולחנות היו יושבין במדינה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בשמירה חדשה הקישור מוביל למשמרת לימוד בלי תחנת השולחנים, והרובוט לא הגיע אליה בכלל. בקוד התחנה המאזניים נוטים הפוך, ואי אפשר להחזיר מטבע בהקשה עליו. אין יד־רמז, והמונחים לא מוסברים. לא מאושר."
+}

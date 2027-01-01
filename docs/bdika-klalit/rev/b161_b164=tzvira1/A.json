@@ -1,0 +1,492 @@
+{
+ "row": "b161:b164=tzvira1",
+ "reviewer": "A",
+ "itemType": "shift",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg (לוח 6×6 מצויר על שכבת קנבס, צף מעל המזבח ולא עליו) | code:src/game/h161/act-stations5.js:85,120-126"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:85 c=min(52,(H-230)/6) → בטלפון 360px גובה: תא 21.7px; גוש: עיגול ברדיוס 0.32 תא ≈7px (שורה 125) | still:phone/06-play-mid.jpg"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:103-108 (גרירה מזיזה ערך בין תאים; אין שולי מחתה שזזים עם האצבע, רק נקודה בצבע) | still:phone/06-play-mid.jpg"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "unknown",
+     "evidence": "code:src/game/h139/act3d.js:107-113 (כל אצבע שנוחתת על הלוח נתפסת כ-rake, גם אצבע שנייה); לא נבדק בריצה"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:116 (up מוחק את האצבע; אין מצב החזקה במשחקון)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:85 (הלוח במרכז המסך, y=128) — בטלפון לרוחב שני האגודלים בצדדים והלוח באמצע; רק כפתור ההשתחוויה בפינה ימין | still:phone/06-play-mid.jpg"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (פס ההוראה מכסה את השורה העליונה של הלוח) | code:src/game/h139/act3d.js:177 hintY=96, גובה 38 מול לוח שמתחיל ב-y=114/128"
+    }
+   ]
+  },
+  "7": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:117 — שלב הפיזור: 'גררו מגחלת עבה אל דקה · גוש: הקישו · נושם יחד? הקישו השתחוו' (13 מילים, שלוש הוראות) | still:phone/06-play-mid.jpg"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h160/kit160.js:30 (רק טקסט A.hint; אין A.hand במשחקון) | measure:map.json notes 'no 👆 hand from wave 4 on' | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:95-117 (אין הדגמה בכלל: לא של שפיכה, לא של גרירה בין תאים, לא של שבירת גוש)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "still:phone/02-ready.jpg (לילה, מבט מלמעלה, המזבח לא בפריים, השורה 'צבירת הגחלים · על מזבח הזהב' בלי פועל) | code:src/game/h161/act-stations5.js:88 | measure:profiles.phone.stills[1].cam.pos=[152.66,26.76,-82.66] מול מזבח בסביבת x=-118"
+    },
+    {
+     "test_he": "מונח לא מוכר מומחש",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:117 'המחתה', 'גחלת עבה/דקה', 'גוש', 'נושם יחד' — אין מחתה בתמונה ואין הסבר שכהה = עבה | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "רמז לא חוזר אחרי שהילד יודע",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:30 (הרמז משתנה לפי שלב ונעלם בסוף)"
+    }
+   ]
+  },
+  "9": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:40-42 — גרירה על תא שווה ('flat') ודחיפה מהקצה ברמה 1 ('edge') לא מחזירות שום תגובה; פגיעה בגוש = רטט 20ms בלבד (act-stations5.js:107), אין סימן על המסך, ובמחשב אין כלום"
+    },
+    {
+     "test_he": "ברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:53-59 + act-stations5.js:96 — השתחוויה מוקדמת נותנת 10 נקודות וסוגרת את המשחקון; לא נאמר איזה אזור לא אחיד; רק צבע התאים (kit161.js:9-14)"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:53-59 (bow → finish; אין ביטול ואין 'נסו שוב' בתוך המשחקון; הערמה שנשפכה לא ניתנת לשפיכה מחדש, שורה 26)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:12 'no timer' | code:src/game/h161/m-ketoret.js:56-58 (מינימום 10, אין הפחתה)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:96,127 (כפתור ההשתחוויה פעיל תמיד בשלב הפיזור, גם כשהוא כבוי)"
+    },
+    {
+     "test_he": "טעות הזר נראית (רמה 2–3)",
+     "result": "unknown",
+     "evidence": "code:src/game/h161/act-stations5.js:113,121 (פיח על השפה + מילה) — רמות 2–3 לא צולמו: measure:levels[*].skipped='row time budget'"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/06-play-mid.jpg (הוראה ו-HUD בעברית תקינה) | code:src/game/h139/act3d.js:121 direction='rtl'"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.texts — 'צוותים','מלכים','ספר מידות','היום','הפרויקט' 10.5px; 'עד כאן בנוי המשחק' 11px | code:src/game/h139/act3d.js:177 (הרמז יכול להתכווץ עד 11px)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/06-play-mid.jpg (טקסט בהיר על פס כהה)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "fail",
+     "evidence": "code:src/game/h161/kit161.js:9-14 (עובי הגחלים מוצג רק בצבע ובשקיפות; אין גובה, מספר או צורה) | still:phone/06-play-mid.jpg"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "unknown",
+     "evidence": "code:src/game/h161/kit161.js:10 (פעימה sin(t*4) ≈0.64Hz, ותאים דקים מהבהבים בשקיפות 0.35–0.75) — איטי, אבל דורש בדיקה חיה"
+    },
+    {
+     "test_he": "טקסט לא חתוך",
+     "result": "pass",
+     "evidence": "still:phone/06-play-mid.jpg"
+    }
+   ]
+  },
+  "15": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:117 (טון ענייני, לא ילדותי)"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg — 'מחתה' בהוראה ואין מחתה במסך; 'זר' ברמה 2 רק כמילה בפופ (act-stations5.js:113)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:84-129"
+    },
+    {
+     "test_he": "אין מסר מבלבל על המשחק",
+     "result": "fail",
+     "evidence": "still:phone/06-play-mid.jpg — הפס 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' נשאר באמצע המסך כל המשחקון | measure:profiles.phone.dom.controls gm-pill attn jobs box=[231,58,338,38]"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "תאי הלוח בטלפון 22 פיקסלים, הגושים 7 פיקסלים",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:85"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:125"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "כל הלוח רק 130 פיקסלים רוחב. כל נגיעה מכסה 2–3 תאים, גרירה 'לתא השכן' נופלת לתא אחר, וקשה לפגוע בגוש. הילד ייכשל בגלל האצבע, לא בגלל השיפוט.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לחשב את גודל התא לפי השטח הפנוי (רוחב וגובה פחות פס ההוראה וה-HUD), מינימום 48px; אם אין מקום ל-6×6, להקטין את המטריצה בטלפון או לזום את הלוח; גוש = כל התא.",
+   "retest_he": "800×360 ו-640×360: גודל תא ≥48px במדידה, ופגיעה בגוש בניסיון ראשון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההוראה ארוכה (13 מילים), בלי יד־רמז ובלי הדגמה",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:117"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:30"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "אחרי השפיכה הילד מקבל שלוש הוראות בשורה אחת עם 'עבה', 'דקה', 'גוש', 'נושם יחד'. הוא לא יודע מה זה גחלת עבה, שצריך לגרור מתא לתא, או מתי לסיים. רוב הילדים ינסו להקיש על תאים ואז ילחצו 'השתחוו' מוקדם.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h160/kit160.js:30 (stationAct: רק A.hint טקסטואלי, אין A.hand לגלים 4 ומעלה)",
+   "fix_he": "לפצל לצעדים: 'הזיזו מהכהה לבהיר' עם יד מונפשת שגוררת מתא כהה לבהיר; רק אחרי גרירה מוצלחת – 'גוש? הקישו'; 'השתחוו' רק כשהכפתור מאיר. להחזיר את יד־הרמז לכל משחקוני stationAct.",
+   "retest_he": "שורת הוראה ≤5 מילים בכל שלב; יד־רמז מופיעה ונעלמת אחרי הגרירה הראשונה; צילום של כל שלב.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שלב השפיכה: 'הקישו היכן הערמה נופלת' בלי מחתה ובלי סיבה לבחור מקום",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:25-32"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:98,124"
+    }
+   ],
+   "child_impact_he": "הילד רואה 36 ריבועים אפורים וזהו. אין מחתה, אין ערמה, אין רמז שמיקום באמצע עדיף. כל הקשה מצליחה, אז הוא לא מבין שהבחירה משנה – והצעד הראשון מרגיש סתמי.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "להראות מחתה מעל הלוח שעוקבת אחרי האצבע עם צל הערמה במקום הנחיתה; ברמה 1 צל באמצע כיעד מומלץ.",
+   "retest_he": "צילום שלב השפיכה בטלפון: מחתה וצל נראים לפני הנגיעה הראשונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "10 השניות הראשונות: לילה, מבט מלמעלה, המזבח לא בפריים, אין פועל",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.stills[1].cam.pos=[152.66,26.76,-82.66]"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:88"
+    }
+   ],
+   "child_impact_he": "הילד רואה כהן בטבעת זהב על רצפה כהה, ושורה 'צבירת הגחלים · על מזבח הזהב'. אין 'לכו אל…', אין מזבח במסך. הוא לא יודע לאן ללכת או מה ללחוץ.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h161/kit161.js:7 (walkLine = spec.walk; במשחקונים אחרים, למשל h157/act-kiyor.js:18, יש פועל)",
+   "fix_he": "שורת הליכה עם פועל ('לכו אל מזבח הזהב בהיכל'), חץ/מצפן שמצביע אל ההיכל, ומעוף קצר אל המזבח בפתיחה.",
+   "retest_he": "צילום 'מוכן' בטלפון: המזבח או חץ אליו בפריים, ושורה עם פועל.",
+   "needs_live": false
+  },
+  {
+   "title_he": "השתחוויה מוקדמת סוגרת את המשחקון בלי הסבר ובלי ניסיון חוזר",
+   "dim": 9,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:53-59"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:96,127"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הכפתור הגדול 'השתחוו' בפינה ימין, בדיוק מתחת לאגודל, ופעיל תמיד. נגיעה בטעות או לחיצה מוקדמת נותנת 10 נקודות וכוכב אחד, והמשחקון נגמר. הילד לא יודע מה היה לא אחיד ולא יכול לתקן.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "השתחוויה כשהמצע לא אחיד: לא לסיים אלא להבהיר את התאים הלא אחידים ולומר 'עוד לא אחיד – הנה כאן'; ברמה 1 לחסום עד שהכפתור מאיר, או לבקש אישור.",
+   "retest_he": "הקשה על 'השתחוו' מיד אחרי השפיכה: המשחקון לא נגמר, והתאים הבעייתיים מסומנים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "פעולות שלא עשו כלום שקטות לגמרי",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:40-42"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:107"
+    }
+   ],
+   "child_impact_he": "גרירה בין שני תאים שווים, או החוצה מהלוח ברמה 1, לא עושה כלום – בלי צליל ובלי סימן. גרירה על גוש = רק רטט (במחשב ובאייפון אין). הילד חושב שהמשחק לא עובד.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "לכל גרירה: פס קצר של שולי מחתה שנע עם האצבע; 'שווה' = הבזק אפור קטן; גוש = הגוש קופץ ומאדים + צליל.",
+   "retest_he": "רצף פריימים של גרירה על תא שווה ועל גוש: תגובה נראית בתוך 100ms.",
+   "needs_live": true
+  },
+  {
+   "title_he": "הלוח הוא שכבת קנבס דו־ממדית שצפה מעל המזבח, לא נוגעים בגחלים",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:93,118-126"
+    }
+   ],
+   "child_impact_he": "הילד רואה לוח משבצות ורוד מעל המזבח, והמזבח עצמו (עם הגחלים כקופסה שטוחה) מתחת. זה מרגיש כמו משחק טלפון של ריבועים, לא כמו פיזור גחלים עם מחתה. סותר את כלל 20 'נוגעים בעולם עצמו' ואת הכותרת בקוד עצמו 'no grids drawn as grids'.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:153-157 (קנבס-על לכל משחקוני stationAct, ציור מסך במקום הקרנה על החפץ)",
+   "fix_he": "להקרין את התאים על משטח המזבח (A.scr), לבנות את המצע כגחלים בתלת־ממד שגובהן משתנה, ולגרור את המחתה עצמה.",
+   "retest_he": "צילום מחשב וטלפון: הגחלים על המזבח, ונקודת המגע נמצאת על הגחלים בעולם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "פס ההוראה מכסה את השורה העליונה של הלוח",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:85"
+    }
+   ],
+   "child_impact_he": "שש התאים העליונים חצי מכוסים בפס כהה. הילד לא רואה את הצבע שלהם ולא יודע אם שם אחיד.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177 (hintY ברירת מחדל 96; משחקון שלא קובע A.hintY מתנגש)",
+   "fix_he": "לקבוע A.hintY מעל הלוח או להוריד את הלוח מתחת ל-140; בדיקה כללית: אין חפיפה בין פס ההוראה לאזור המשחק.",
+   "retest_he": "צילום בטלפון ובמחשב: אין חפיפה בין הפס לתאים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עובי הגחלים מוצג רק בצבע, וכהה = עבה הפוך לאינטואיציה",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/kit161.js:9-14"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "תאים כהים נראים לילד 'כבויים' או 'שרופים', והבהירים 'בוערים'. הוא ידחוף לכיוון הלא נכון. ילד עם עיוורון צבעים חלקי לא יבחין בין הגוונים בכלל.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "להוסיף ערוץ שני: גובה הערמה בתלת־ממד או צל/נקודות לפי עובי; ובפתיחה להמחיש 'כאן הרבה – כאן מעט'.",
+   "retest_he": "צילום בגווני אפור: עדיין רואים איפה עבה ואיפה דק.",
+   "needs_live": true
+  },
+  {
+   "title_he": "טקסטים ב-HUD של הטלפון 10.5–11 פיקסלים",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.texts: gm-db labels font=10.5, gm-k 'עד כאן בנוי המשחק' font=11"
+    }
+   ],
+   "child_impact_he": "התוויות של הכפתורים העליונים קטנות מדי לקריאה בטלפון.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js (.gm-db / .gm-k)",
+   "fix_he": "מינימום 12px לכל תווית, או אייקון בלבד בטלפון.",
+   "retest_he": "מדידת meta.json בטלפון: אין טקסט מתחת ל-12px.",
+   "needs_live": false
+  },
+  {
+   "title_he": "'עד כאן בנוי המשחק · השלב הבא בבנייה' באמצע המסך בזמן המשחקון",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls gm-pill attn jobs box=[231,58,338,38]"
+    }
+   ],
+   "child_impact_he": "באמצע העבודה יושב פס שאומר לילד שהמשחק נגמר כאן ושהבא 'בבנייה'. זה שובר את החוויה ונראה כמו מוצר לא גמור.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js (gm-pill jobs)",
+   "fix_he": "להסתיר את הפס בזמן משחקון, ולהציג אותו רק במסך הבסיס.",
+   "retest_he": "צילום באמצע משחקון: אין הפס.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צ'יפים עליונים 34 פיקסלים וצפופים",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallTargets (gm-chip 53–71×34, רווח 6px; 'צוותים' חופף ל'מסך הבית')"
+    }
+   ],
+   "child_impact_he": "לחיצה בטעות על צ'יפ במקום לגרור ליד הקצה העליון.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js",
+   "fix_he": "להסתיר את הצ'יפים או להגדיל ל-48px בזמן משחקון.",
+   "retest_he": "מדידה: כל יעד ≥48px עם רווח 8px.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון שהצבע הוא הממשק וכפתור 'השתחוו' שמאיר רק כשהמצע אחיד (act-stations5.js:127) – סימן ברור לסיום, בלי טיימר ובלי ניקוד שלילי.",
+  "worst": "בטלפון הלוח זעיר (תאים 22px), ההוראה 13 מילים בלי יד והדגמה, והשתחוויה בטעות סוגרת את המשחקון בלי הסבר. ילד בן 9 לא יבין מה לעשות ולא יצליח לעשות זאת באגודל.",
+  "prototype": "לוח משבצות דו־ממדי צף מעל המזבח במקום גחלים ומחתה בעולם; אין מחתה כלל; פס 'עד כאן בנוי המשחק' באמצע המסך.",
+  "needs_live": [
+   "האם ילד מבין שכהה = עבה בלי הסבר",
+   "דיוק גרירה מתא לתא באגודל בטלפון אמיתי",
+   "קריאות הפעימה 'נושם יחד' בתנועה",
+   "צליל ורטט בפועל",
+   "רמות 2 ו-3 (לא צולמו)",
+   "10 השניות הראשונות: האם ילד מוצא את מזבח הזהב בהליכה"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "תחנת משמרת עם רעיון טוב (הצבע מראה אחידות), אבל בטלפון הלוח זעיר, ההוראה ארוכה ולא מומחשת, ואין יד־רמז. טעות לא נראית, והשתחוויה מוקדמת מסיימת בלי הסבר. לא מאושר."
+}

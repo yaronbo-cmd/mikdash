@@ -1,0 +1,221 @@
+{
+  "row": "s14:stage=14",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בתוך העבודה)", "result": "pass", "evidence": "code:src/game/h137/taim.js:188 (גרירה מהאגן של הכהן בעולם)" },
+        { "test_he": "אין כפתורי צד במצב ההליכה של השלב", "result": "fail", "evidence": "still:phone/02-ready.jpg (ארבעה כפתורים בתחתית: הזמנות, צוותים, מחסן, שליחים, וכפתור משחקים בצד)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px ובלי חפיפה", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12, tightOrOverlapping=13; כפתור הבית חופף את 'צוותים' (overlap=true)" },
+        { "test_he": "יעד המגע של העבודה עצמה (האגן) מספיק גדול", "result": "pass", "evidence": "code:src/game/h137/taim.js:180 (חלון ±34 על ±38 dp סביב האגן)" },
+        { "test_he": "החפץ (הכהן) עוקב אחרי האצבע", "result": "unknown", "evidence": "still:phone/05-stage-20s.jpg (הכהן לא נראה בפריים; הרובוט לא גרר)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h137/taim.js:192 ו-:330 (up ו-cancel מנקים את היד)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (נקודת ההתחלה של הגרירה באמצע המסך, הרחוק ביותר משני האגודלים)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[0] (נבדק רק בהליכה, לא בתוך העבודה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg (אזור המרכז פנוי; פס עליון כ-28% מהגובה)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h137/taim.js:321 (רמה 1: 12 מילים; רמה 2: 22 מילים); still:phone/05-stage-20s.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h137/taim.js:188 (X.hand(null) בנגיעה באגן)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h137/taim.js:300 (היד זזה 40px ישר למטה, לא לכיוון הפתח המואר)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg עד phone/08-stage-90s.jpg (אין כהן, אין מבוך, אין פתח מואר בפריים; רק קיר כהה וטבעת)" },
+        { "test_he": "המטרה מובנת ב-10 השניות הראשונות", "result": "fail", "evidence": "still:phone/02-ready.jpg (שני סימני דלת, 'הפשפש הצפוני שבכותל ההיכל' בלי המחשה)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h137/taim.js:270-275 (סדק, אבק, רעידה, שבר שנשאר בפינה)" },
+        { "test_he": "ברור לאן לתקן", "result": "unknown", "evidence": "code:src/game/h137/taim.js:276 (בניסיון החינם יש שורה 'היכנסו ישר לפתח'; בשבר עצמו רק תווית הנזק)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h137/taim-model.js:12 (הצעד ממשיך אחרי שבר)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h137/taim-model.js (אין טיימר בצעד)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h137/kit14.js:26-28 ו-model.js:30-38 (מינוס 20 כפול רמה, עד מינוס 80)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h137/taim.js:281 (מבוי סתום מחזיר לתחילת הצעד עם הסבר)" },
+        { "test_he": "רגע הכישלון נראה בצילום", "result": "unknown", "evidence": "measure:edge.skipped, exploit.skipped; eventLog.inputCount=0" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/05-stage-20s.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (סרגל עליון 10.5px, כפתורי תחתית 10.5px, 'המטרה' 11px, 'משחקים' 11px)" },
+        { "test_he": "טקסט הוראה 16px ומעלה", "result": "pass", "evidence": "measure:profiles.phone.dom.texts (h109-line 17px)" },
+        { "test_he": "אין טקסט חתוך או מוסתר", "result": "fail", "evidence": "measure:profiles.phone.dom.controls 'צוותים' coveredBy svg; still:phone/02-ready.jpg (כפתור הבית מכסה את 'צוותים')" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg (שורת הוראה בהירה על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h137/taim.js:145 (בתכנית של רמה 3 התא שאליו הולכים מסומן רק בצבע כתום)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:276, zahav.js:245 (משפטים ארוכים עם מונחי מקצוע)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h137/taim.js:321 ('אגן'), model.js:31 ('מזוזה' במובן משקוף), hakzaa.js:276 ('מקצוע', 'סיבים'), zahav.js:245 ('הרטבה', 'כרית', 'מקטע', 'אגט'); still:phone/02-ready.jpg ('פשפש', 'כותל')" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h137/pack.js:183-194 (כרטיס סיכום עם 'שוב, לשיפור' ו'להמשיך' בלבד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בתחילת העבודה הראשונה הילד לא רואה את הכהן, את המבוך ולא את הפתח המואר",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg, phone/06-stage-45s.jpg, phone/07-stage-70s.jpg, phone/08-stage-90s.jpg" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg עד pc/10-stage-90s.jpg" },
+        { "type": "measure", "ref": "profiles.phone.stills[4].cam: dist 16, fov 50 (באיפיון tcam fov 40, src/game/world/grid.js:2160)" },
+        { "type": "code", "ref": "src/game/h137/taim.js:321 (ההוראה מדברת על 'האגן של הכהן' ו'הפתח המואר')" }
+      ],
+      "child_impact_he": "הילד רואה משטח כהה ענק, טבעת כחולה ויד. ההוראה אומרת לגרור מהכהן אל פתח מואר, ואף אחד מהם לא על המסך. הוא לא יודע במה לגעת ועוזב.",
+      "systemic": false, "layer": "camera", "shared_code": "src/game/h137/taim.js:154",
+      "fix_he": "לוודא שבתחילת כל רמה הכהן, הפתח המואר והמבוך בחתך נראים בפריים, והקיר בצד המצלמה שקוף כמו באיפיון.",
+      "retest_he": "צילום טלפון 800×360 שנייה אחרי תחילת taim1: הכהן שלם, הטבעת סביבו והפתח המואר נראים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שורות ההוראה ארוכות פי 2 עד 4 מהכלל ונעלמות אחרי 5 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:321 (12, 22 ו-19 מילים)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:276, src/game/h137/zahav.js:245" },
+        { "type": "code", "ref": "src/game/h137/acts.js:16 (CSS שמאפשר לשורה להתפרס על כמה שורות)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא מספיק לקרוא 22 מילים ב-5 שניות, ואחרי זה השורה נעלמת. הוא נשאר בלי הוראה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "שורה אחת עד 5 מילים לכל צעד (למשל 'גררו את הכהן לאור'), ושאר הכללים מוצגים בהדגמה בעולם בזמן שהם רלוונטיים.",
+      "retest_he": "לספור מילים בכל X.line של שלב 14; אף אחת מעל 5 בהוראה הראשית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד הרמז מדגימה תנועה קבועה למטה ולא את הגרירה האמיתית",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:300 (X.hand(..., 0, 40))" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:209, src/game/h137/pack.js:103 (אותו וקטור 0,40)" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" }
+      ],
+      "child_impact_he": "הילד מחקה את היד וגורר למטה. הכהן הולך למקום הלא נכון, ואין שום דבר שמראה לו לאן באמת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "יד שנעה מהאגן אל הפתח המואר בפועל (כיוון מחושב מהמסך), ובהקצעה ובהזהבה לאורך הלוח או הקיר.",
+      "retest_he": "רצף פריימים של הרמז: היד מסתיימת על הפתח המואר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים שילד לא מכיר בלי המחשה, ו'מזוזה' שתתפרש כקלף שבפתח",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/model.js:31 ('שבר בפינת אבן של מזוזה')" },
+        { "type": "code", "ref": "src/game/h137/taim.js:321 ('אגן'), hakzaa.js:276 ('מקצוע', 'סיבים', 'פחם'), zahav.js:245 ('הרטבה', 'כרית', 'מקטע')" },
+        { "type": "still", "ref": "phone/02-ready.jpg ('הפשפש הצפוני שבכותל ההיכל')" }
+      ],
+      "child_impact_he": "'מקצוע' נשמע כמו עבודה ולא כמו כלי. 'מזוזה' נשמעת כמו הקלף על הדלת. 'אגן' ו'פשפש' לא ברורים. הילד לא מבין במה לגעת ומה נשבר.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "מילים פשוטות בהוראה (מקצועה, משקוף, דלת קטנה, צפון עם חץ), ותמונה קטנה או הבזק על החפץ בפעם הראשונה שמונח מופיע.",
+      "retest_he": "קריאה של כל השורות בשלב: כל מונח מקצועי מופיע עם החפץ מודגש בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון: כפתור הבית מכסה את 'צוותים', וכפתורים קטנים וצפופים עם גופן 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: 'צוותים' box [679,9,50,44] coveredBy svg, overlap עם 'מסך הבית' [684,8,50,50]" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: font 10.5–11px; tightGaps 2px בסרגל העליון; chips גובה 34px" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על 'צוותים' ומגיע למסך הבית. התוויות זעירות ובקושי קריאות, ובסרגל יש 2px בין כפתור לכפתור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "להזיז את כפתור הבית מחוץ לסרגל, גובה 48px ומרווח 8px, ותוויות 12px לפחות (או סמל בלבד עם תווית גדולה בלחיצה ארוכה).",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: smallTargets=0, אין overlap, אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודת הגרירה באמצע המסך, ומרמה 2 צריך שני אגודלים צמודים על הכהן",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg (הטבעת והיד במרכז)" },
+        { "type": "code", "ref": "src/game/h137/taim.js:26 (TT: PELVIS 28, RING_IN 46, GAP 20 dp) ו-:321 (רמה 2: 'אגודל אחד גורר, השני מסובב את הטבעת')" }
+      ],
+      "child_impact_he": "בטלפון לרוחב האגודלים בצדדים. כדי לגרור מהמרכז הילד מכסה את הכהן ביד, ומרמה 2 שתי אצבעות בתוך כ-100 dp אחת מהשנייה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לאפשר להתחיל את הגרירה מכל מקום בחצי השמאלי (מקל וירטואלי שנולד באצבע), ואת הסיבוב באגודל ימין בכל מקום בחצי הימני.",
+      "retest_he": "טלפון אמיתי: ילד בן 9 מסיים צעד ברמה 2 בלי שהאצבעות מסתירות את הכהן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טעות מורידה נקודות (עד מינוס 80), ובשבר אין שורה שאומרת מה לעשות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/kit14.js:26-28 (X.loss)" },
+        { "type": "code", "ref": "src/game/h137/model.js:30-38 (20 נקודות כפול MUL 1/2/4)" },
+        { "type": "code", "ref": "src/game/h137/taim.js:270-276 (בשבר: תווית בלבד; ההסבר 'היכנסו ישר לפתח' רק בניסיון החינם)" }
+      ],
+      "child_impact_he": "הילד רואה '−80' קופץ ברמה 3 ולא יודע למה. אחרי הפעם הראשונה כבר אין משפט שמסביר שצריך להיכנס ישר ולאט.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "החלטה של בעל המשחק: הפרוטוקול אוסר ניקוד שלילי, כלל 31 מבקש שהנזק ייראה בניקוד. הצעה: הצעד שווה פחות (כשר במקום מהודר) במקום מינוס, ובכל שבר הבזק על הפינה ושורה קצרה 'לאט וישר'.",
+      "retest_he": "שבר בכל רמה: אין מספר שלילי, ומופיעה שורה של עד 5 מילים שמראה איך לתקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במסך ההליכה המטרה לא ברורה: שני סימני דלת, ושם מקום שילד לא מכיר",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (סימן דלת אחד בלי שם ליד הכהן, סימן שני עם 'מבוך התאים והמסיבה')" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts: 'מבוך התאים: אל הפשפש הצפוני שבכותל ההיכל' 17px; 'גררו כאן כדי ללכת' 13px" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד רואה שתי דלתות וארבעה כפתורים, ולא יודע לאיזו דלת ללכת.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "סימן יעד אחד בולט עם חץ על הקרקע, ושורה קצרה 'לכו לדלת המוארת'.",
+      "retest_he": "צילום ready בטלפון: סימן יעד אחד בלבד, ושורה עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התכנית של רמה 3: גופן 11–13px והיעד מסומן רק בצבע",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:139-149 (font 13px ו-11px; היעד בצבע #F2B43A בלי סמל)" }
+      ],
+      "child_impact_he": "ילד עיוור צבעים או בטלפון קטן לא מוצא בתכנית לאיזה תא ללכת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "סמל (כוכב או דגל) בתא היעד, וגופן 14px לפחות.",
+      "retest_he": "צילום רמה 3 בטלפון: היעד מזוהה בשחור-לבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הסיכום נסגר לבד אחרי 25 שניות",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/pack.js:193 (setTimeout close אחרי 25000ms)" }
+      ],
+      "child_impact_he": "ילד שקורא לאט מאבד את הכפתור 'שוב, לשיפור' בלי שבחר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לא לסגור לבד, או לסגור רק אחרי שהילד נגע במסך.",
+      "retest_he": "להשאיר את הכרטיס דקה: הוא נשאר פתוח.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בקוד יש מנגנון כישלון הוגן: ניסיון חינם ראשון עם הסבר, שבר שנשאר בפינה, ומבוי סתום שמחזיר לתחילת הצעד עם הסבר (taim.js:276-281).",
+    "worst": "ב-10 השניות הראשונות של העבודה הילד לא רואה את הכהן ולא את הפתח המואר, וההוראה של 12 מילים מדברת על דברים שאינם על המסך.",
+    "prototype": "הוראות ארוכות כמו בגרסת מפתחים, יד רמז שתמיד זזה למטה, ו-HUD בטלפון עם כפתורים חופפים וגופן 10.5px.",
+    "needs_live": [
+      "האם הכהן והמבוך באמת לא נראים בתחילת taim1 במכשיר עם כרטיס מסך, או שזה תוצר של הצילום",
+      "גרירה מהאגן בטלפון: האם הכהן עוקב אחרי האצבע והאם היד מסתירה אותו",
+      "שני אגודלים ברמה 2 על טלפון אמיתי",
+      "רגע השבר: האם ילד מבין מה קרה ואיך לתקן",
+      "הבהובים ורעידות במסך",
+      "האם ילד בן 9 מבין את המטרה בלי הסבר"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "בתחילת העבודה הראשונה, בטלפון ובמחשב, אין כהן, אין מבוך ואין פתח מואר בפריים, וההוראה ארוכה ומלאה מונחים. ה-HUD בטלפון קטן וחופף, יד הרמז לא מדגימה את הגרירה האמיתית, וטעות מורידה נקודות. לא מאושר."
+}

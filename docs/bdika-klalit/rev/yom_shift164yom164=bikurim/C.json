@@ -1,0 +1,123 @@
+{
+  "row": "yom:shift164yom164=bikurim",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:126 — ברמה 1 רק סדר הקשות על 7 מינים ו-4 החלקות שמעתיקות כיוון של יד מצוירת (m-moadim.js:159, WAVE4 קבוע :41). משתנה רציף אמיתי (איזון הסל) רק ברמה 2 (m-moadim.js:136)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "measure:profiles.pc.play.stations=[] — הרובוט לא הגיע לתחנה; אין צילום" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:227 — שורת ההלכה מדלגת ב'...' על סדר החיטים, הזיתים, התמרים והרימונים, וטעות אומרת רק 'השכבה שמתחת עוד חסרה' (:212). בפעם הראשונה הניחוש קובע, ואחר כך הסדר קבוע ונזכר בעל פה" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — לא נראה בצילומים" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:120 — 2 עד 4 חלקים קצרים לפי רמה" },
+        { "test_he": "התחנה נגישה לילד מהקישור שלה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah] — משמרת לימוד לא מקבלת את פריט היום" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs — אין קלט בתחנה עצמה; בקוד כל הקשה מנגנת צליל מיד (act-moadim.js:193)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:186-203 — אין נעילה, רק המתנה ל'שוב' בקריאה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:193,206 — צליל settle + רטט 8ms + המין מופיע בסל" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — זהב מקבל X.quick 'מדויק!', טוב רק X.hit" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 finishAct בסוף בלבד" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:211 — כל ההודעות קופצות ב-y=164, כלומר על שפת הסל העליונה (BY=H/2+5, גובה 150) ב-800×360" },
+        { "test_he": "הפידבק יושב על מה שהילד עשה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:182 — הניקוד והניצוצות עולים מנקודה בעולם ליד המזבח, אבל הסל מצויר דו־ממדי במרכז המסך; המין 'קופץ' לסל בלי תנועת נחיתה" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:169-176 — הסל הוא מלבן מעוגל עם 6 קווים על קנבס שקוף; המינים, השור, החליל ויד הכהן הם אימוג'י (:165, :237, :253)" },
+        { "test_he": "חומרים נבדלים (נצרים מול זהב)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:171 — רק צבע מילוי שונה של אותו מלבן" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:165 — שעורים וחיטים אותו 🌾, רימון 🔴 עיגול אדום, תאנה 🟣 עיגול סגול" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "measure:profiles.phone.play.stations=[] — אין צילום של התחנה" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:183 — כוהן אחד (kohenMesh) מוצב ליד המזבח; מביא הביכורים עצמו לא מוצג, אין אנימציית עבודה בקוד" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:120,129,141 — רמה 2 מוסיפה נשיאה באיזון והשוואת הסל, רמה 3 קריאה בהקשבה וחזרה" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] — לא צולמו רמות" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:226-227 — אותה שורת רמז ואותה שורת הלכה בסידור בכל הרמות; סדר המינים קבוע (m-moadim.js:108)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:7 — טעות היא ניסיון חוזר חינם וציון נמוך, לא כישלון" }
+      ] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:187-201 — wood/chime/pop בבחירה, settle להצלחה, thud לטעות, swoosh להנפה, fanfare לסיום; act3d.js:80 צליל זהב" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:193 + :211 — כשהסל מתמלא מנוגן fanfare מההקשה ושוב fanfare מאירוע full באותו פריים, ועוד צליל הניקוד" },
+        { "test_he": "לכל טעות צליל טעות", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:200 — טעות בקריאה מנגנת 'ui', אותו צליל של כפתור 'שוב'; תזוזת התאנים בנשיאה רק רטט (:213)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 bh_mute" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142 — 3 כוכבים מעלים רמה" },
+        { "test_he": "תוצאה שנשארת בעולם או בשמירה ונראית", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:181 — makeBikurim({lv,n}) בלי decor; העיטור נשמר (plan164.js:167) ונחשף ב-feed164 (:128) אבל לא חוזר לסל" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess — אין שיא אישי מוצג בקוד התחנה" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הקישור של היום לא מביא לתחנת הביכורים", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/plan164.js:49" }, { "type": "code", "ref": "src/game/h161/plan161.js:115" }, { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}, stations=[]" }, { "type": "still", "ref": "pc/08-shift-card.jpg" } ],
+      "child_impact_he": "ילד חדש ביום ביכורים מקבל משמרת לימוד עם אש, כיור וכבש. הוא רואה רק שורה 'סל הביכורים עולה מן הכפר', ואין סל לסדר.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "להוסיף את תחנת היום גם למשמרת לימוד, או לפתוח את הקישור במשמרת רגילה.",
+      "retest_he": "פרופיל נקי, #shift164#yom164=bikurim: התחנה מופיעה בכרטיס המשמרת ונפתחת.", "needs_live": false },
+    { "title_he": "כל התחנה מצוירת: מלבן ואימוג'י במקום סל, פירות ושור", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:165" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:169-176" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:237" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:253" } ],
+      "child_impact_he": "העולם תלת־ממדי, ופתאום מופיע עליו ציור שטוח של קופסה עם סמלי טלפון. זה נראה כמו טיוטה, לא כמו סל ביכורים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js (קנבס השכבה) + ערכות גלים 4–8 (h160–h164)",
+      "fix_he": "סל תלת־ממדי בעולם (נצרים קלופים, קלתות זהב), שבעה מינים כמודלים, שור וחליל כדמויות, והמינים יורדים לסל בתנועה.",
+      "retest_he": "צילום של שלב הסידור ב-800×360: הסל והמינים בנפח ובחומר. (אין עדיין צילום: הרובוט לא הגיע לתחנה.)", "needs_live": false },
+    { "title_he": "שעורים וחיטים אותו סמל, רימון ותאנה עיגולים צבעוניים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:165" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:244" } ],
+      "child_impact_he": "כל הפאזל הוא להבדיל בין המינים, אבל שעורה וחיטה נראות אותו דבר. הילד חייב לקרוא תווית קטנה מתחת.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "מודל נפרד לכל מין: שיבולת שעורה עם זיפים ארוכים, חיטה עבה, רימון עם כתר, תאנה.",
+      "retest_he": "ילד מזהה כל מין בלי התווית.", "needs_live": false },
+    { "title_he": "הסידור הוא ניחוש בפעם הראשונה ושינון בפעם השנייה", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:227" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:128" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:108" } ],
+      "child_impact_he": "שורת ההלכה מדלגת ב'...' על ארבעה מינים באמצע. הילד מקיש עד שזה עובד. בביקור הבא הוא כבר יודע את הסדר, ואין כאן מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפוך את הסידור למשהו פיזי: מינים כבדים למטה, תאנה רכה נמעכת אם משהו מונח עליה, אשכולות שצריך לתלות מסביב בלי למעוך. טעות נראית בסל עצמו.",
+      "retest_he": "ילד שלא קרא מגיע לסדר נכון מתוך מה שקורה לפירות בסל.", "needs_live": true },
+    { "title_he": "ההנפה היא העתקה של יד מצוירת", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:253" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:41" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:159" } ],
+      "child_impact_he": "יד ✋ זזה לכיוון, הילד מחליק לאותו כיוון, ארבע פעמים, תמיד באותו סדר. אין כאן מה לשפר.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "הנפה עם משקל: הסל נוטה לפי מהירות ההחלקה, יד הכהן מתחת מובילה בקצב, וצריך ללכת איתה בלי שהפירות יזוזו.",
+      "retest_he": "בקוד: ציון ההנפה תלוי במשתנה רציף, לא רק בכיוון.", "needs_live": true },
+    { "title_he": "העזרה לא יורדת ברמות, הסידור זהה בכל הרמות", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:226-227" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:108" } ],
+      "child_impact_he": "ברמה 3 הסידור קל בדיוק כמו ברמה 1, עם אותם רמזים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 2 ו-3 להסיר את שורת הסדר, להוסיף גוזלות לקשירה או סל של שכן לסדר.",
+      "retest_he": "צילומי רמה 1, 2, 3 בשלב הסידור שונים.", "needs_live": false },
+    { "title_he": "העיטור שהילד בחר נשמר, אבל לא חוזר לסל", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:181" }, { "type": "code", "ref": "src/game/h164/plan164.js:128" }, { "type": "code", "ref": "src/game/h164/plan164.js:167" } ],
+      "child_impact_he": "ההבטחה 'העיטור שלך נשמר משנה לשנה' לא מתקיימת: בביקור הבא הסל ריק שוב.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "להעביר ל-makeBikurim את decor (וסוג הסל) מ-feed164(X).",
+      "retest_he": "ביקור שני: העיטור מהביקור הראשון כבר על הסל.", "needs_live": false },
+    { "title_he": "הניקוד והניצוצות עולים מהמזבח, לא מהסל", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:182" }, { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:211" } ],
+      "child_impact_he": "הילד מקיש על סל במרכז המסך, וה-+40 מופיע במקום אחר בעולם. ההודעות קופצות על שפת הסל.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "לעגן את הפידבק בחפץ הפעיל, ולהעביר את ההודעות מעל הסל.",
+      "retest_he": "רצף פריימים בהקשה מוצלחת: הניקוד יוצא מהסל.", "needs_live": false },
+    { "title_he": "שתי תרועות בבת אחת כשהסל מתמלא; טעות בקריאה בלי צליל טעות", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:193" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:211" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:200" } ],
+      "child_impact_he": "רגע השיא נשמע מבולגן; בקריאה הילד לא שומע שטעה.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל אחד לסל מלא; צליל טעות רך בקריאה.",
+      "retest_he": "יומן צלילים: fanfare אחד ברגע המילוי.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "רמה 2: נשיאת הסל עם איזון באגודל ימין, והשוואה בין הסל שיצא לסל שהגיע. זו מכניקה רציפה אמיתית עם תוצאה גלויה.",
+    "worst": "ילד חדש לא מגיע לתחנה בכלל מהקישור. ומי שמגיע מקבל ציור שטוח של קופסה ואימוג'י במקום סל ופירות.",
+    "prototype": "כל הגרפיקה של התחנה: הסל, שבעת המינים, השור והחליל, יד הכהן. גם ההנפה, שהיא העתקת כיוון.",
+    "needs_live": ["התחנה עצמה לא צולמה: הרובוט נעצר בכרטיס המשמרת", "האם הקשה על 'יוצאים לעבודה' באמת סוגרת את הכרטיס (ברובוט היא לא נסגרה)", "תחושת האיזון בנשיאה בטלפון", "האם המטרה מובנת תוך 5 שניות", "עוצמת הצלילים", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [
+    { "claim_he": "'הסל יושב. הגוזלות נקשרות בצדו' — במשנה הגוזלות 'על גבי הסלים'", "rule_or_source": "ביכורים ג, ה: \"הגוזלות שעל גבי הסלים היו עולות\"", "verified": false },
+    { "claim_he": "סדר המינים בסל (שעורים, חיטים, זיתים, תמרים, רימונים, תאנים, ואשכולות מבחוץ) מיוחס לרמב\"ם ביכורים ג, ז", "rule_or_source": "הקוד מצטט 'רמב\"ם ביכורים ג, ז'; צריך לבדוק את מספור ההלכה ואת הסדר המלא במקור", "verified": false },
+    { "claim_he": "ביכורים מובאים בימי שני וחמישי בלבד (ימי השוק)", "rule_or_source": "src/game/h164/cal164.js:6 — אין מקור מצוטט לקביעה", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הרובוט לא הגיע לתחנה: משמרת לימוד של ילד חדש לא כוללת את פריט היום, ולכן אין צילום אחד של הביכורים. לפי הקוד, ברמה 1 המכניקה היא סידור לפי ניחוש או זיכרון והעתקת כיוון, ורק ברמה 2 יש מיומנות אמיתית. הכול מצויר שטוח באימוג'י ובמלבנים, וזה placeholder ברור."
+}

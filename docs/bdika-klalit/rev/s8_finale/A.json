@@ -1,0 +1,196 @@
+{
+  "row": "s8:finale",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (קצה הקורה, היסוד, הכד), אין כפתורי צד לפעולה", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h131/finale.js:393-401" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h131/finale.js:390-391 (אחיזה ברדיוס 110px, כד 80px: עובר) | measure:profiles.phone.hud.smallTargets = שבבי ה-HUD בגובה 34px, כפתורי gm-db עם מרווח 2px" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h131/finale.js:341-363 (הקורה זזה לפי הגרירה), :414 + :430 (המפה הולכת אחרי האצבע באיחור)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך (שני אגודלים על הקורה אינם צביטה)", "result": "pass", "evidence": "code:src/game/h109/director.js:426 (act.holds חוסם צביטה) | code:src/game/h131/finale.js:567" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases.release-mid-drag.stuck.pointersStillDown=0 | measure:edge.cases.cancel-mid-drag.stuck.pointersStillDown=0 | code:src/game/h131/finale.js:417-422,565" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[0..1] x=416/420 (שני האגודלים צריכים להיפגש באמצע המסך, ברדיוס 110px מנקודה אחת) | guess: באמצע טלפון לרוחב, ידיים של ילד בן 9 — דורש בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg (פס עליון וגלולת מטרה עד כ-100px מתוך 360) | code:src/game/h131/finale.js:171 (בהלבנה רק תאים בין y=120 ל-H-100 נחשבים: בטלפון פס של 140px בלבד)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h131/finale.js:44 (משיכה: 4 מילים, עובר) | code:src/game/h131/finale.js:50,331 (פתיחת ההלבנה: 'מלבינים במפה, ולא בכף ברזל (מידות ג, ד)' 5.2 שניות לפני ההוראה האמיתית) | code:src/game/h131/model.js:45-46 (שורות של 8 מילים ומעלה עם מראי מקום)" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h109/director.js:473-475 + :575 (היד נעלמת בכל נגיעה ראשונה, גם שגויה, ולא חוזרת עד הצעד הבא) | still:phone/24-exploit-after.jpg (אחרי טעות: אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/02-ready.jpg (יד אחת, אצבע אחת, להוראה 'שני אגודלים') | code:src/game/h131/finale.js:529,350" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h131/finale.js:326 (השורה נעלמת אחרי 4.2 שניות) | still:phone/16-play-mid.jpg + still:phone/07-hit.jpg (אין שורה ואין יד על המסך)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "still:phone/24-exploit-after.jpg ('הקורה הדרומית מחזיקה אותה' — כיוון מצפן בלי סימון על הקורה) | code:src/game/h131/finale.js:349-350 (אגודל אחד: שורה פעם אחת בלבד, saidTwo) | code:src/game/h131/finale.js:358 (שחרור מוקדם: הקורה חוזרת בשקט)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "measure:edge.lock.lockMs=0 | code:src/game/h131/finale.js:421" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h131/finale.js (אין טיימר ואין X.loss בקובץ)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases.reload-mid-play.restartedClean=true, progressKept=true | measure:edge.cases.rapid-taps.stuck.pointersStillDown=0" },
+        { "test_he": "לכישלון יש תוצאה (קשור לכלל 31)", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:330 (finResult מחזיר תמיד perfect:true) | measure:edge.miss.found=false" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg | still:phone/24-exploit-after.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות gm-db 10.5px, 'המטרה' 11px, גלולת המטרה 13.5px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/02-ready.jpg (הקורה בצבע בורדו כהה על יסוד סגול כהה: קשה להבחין איזו קורה היא החפץ) | שורת ההוראה עצמה עוברת" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/02-ready.jpg (יד ושורה)" },
+        { "test_he": "בלי טקסט חתוך או חופף", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg (שורת 'מבט על' יושבת על גלולת המטרה) | still:phone640/02-ready.jpg (שבב שמאלי נחתך)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:pc/19-burst-end-1.jpg (מסך מלא, הבזק אחד) | code:src/game/h131/finale.js:371 (רעידה 0.35 שניות) — דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h131/finale.js:47-50 | code:src/game/h131/model.js:45-46 (מראי מקום 'מידות ג, ד' בשורת ההוראה, 'הקרן המערבית דרומית')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h131/finale.js:47-50 ('מפה' — ילד יקרא 'מפה של מקום'; 'יסוד', 'קורה', 'כף ברזל', 'נקבים', 'קרן' בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h131/finale.js:42-53" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההדגמה לא מראה שני אגודלים",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/h131/finale.js:529" }, { "type": "code", "ref": "src/game/h131/finale.js:350" } ],
+      "child_impact_he": "הילד רואה יד אחת עם אצבע אחת וגורר באצבע אחת. הקורה רק חורקת, ואז מופיעה פעם אחת 'בשני אגודלים יחד'. ילד בן 9 לא מבין למה זה לא עבד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "יד-רמז כפולה (שתי ידיים שגוררות יחד) במחוות של שני אצבעות; אצלנו הקוד יודע שזה מגע.",
+      "retest_he": "צילום טלפון בצעד המשיכה: רואים שתי ידיים שזזות יחד לכיוון המשיכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "היד והשורה נעלמות, ואחרי טעות לא נשאר כלום על המסך",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:473" }, { "type": "code", "ref": "src/game/h109/director.js:575" }, { "type": "code", "ref": "src/game/h131/finale.js:326" }, { "type": "still", "ref": "phone/16-play-mid.jpg" } ],
+      "child_impact_he": "נגיעה ראשונה, גם במקום הלא נכון, מעלימה את היד. אחרי 4 שניות גם השורה נעלמת. ילד שטעה נשאר מול קורה ושלושה אנשים בלי לדעת מה לעשות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:575",
+      "fix_he": "להעלים את היד רק אחרי התחלה נכונה (כשה-act מאשר אחיזה), ולהחזיר אותה ואת השורה אחרי 4 שניות בלי התקדמות.",
+      "retest_he": "נגיעה במקום שגוי ואז המתנה 5 שניות: היד והשורה חוזרות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת הטעות בכיווני מצפן: 'הקורה הדרומית מחזיקה אותה'",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/24-exploit-after.jpg" }, { "type": "code", "ref": "src/game/h131/finale.js:47" }, { "type": "code", "ref": "src/game/h131/finale.js:349" } ],
+      "child_impact_he": "ילד שמשך לכיוון הלא נכון לא יודע איזו קורה היא 'הדרומית'. אין מצפן ואין סימון על הקורה, ולכן הוא לא יודע לאן לתקן.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להאיר את הקורה הנכונה בעולם ולהראות יד שגוררת לאורכה; שורה כמו 'קודם את הקורה הזאת'.",
+      "retest_he": "גרירה לכיוון הקורה המזרחית: הקורה הנכונה מסומנת והיד מראה את הכיוון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור מוקדם: הקורה חוזרת בשקט, בלי הסבר",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/finale.js:358" }, { "type": "code", "ref": "src/game/h131/finale.js:421" } ],
+      "child_impact_he": "ילד שמשך קצת ועזב רואה את הקורה חוזרת. הוא לא יודע שהיה צריך להחזיק עוד רגע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "שורה קצרה 'משכו חזק ועד הסוף' אחרי שחרור מוקדם, ופס מתיחה ליד הקורה.",
+      "retest_he": "משיכה חלקית ושחרור: מופיע הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין כישלון אמיתי: התוצאה תמיד 'מושלם!'",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/frame-model.js:330" }, { "type": "measure", "ref": "edge.miss.found=false" }, { "type": "still", "ref": "pc/19-burst-end-1.jpg" } ],
+      "child_impact_he": "כל ילד מקבל מסך זהב מלא, גם אם נאבק וטעה. ה'מושלם' מאבד ערך, ואין מה לתקן.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "למדוד משהו אמיתי (טעויות במשיכה, אחידות ההלבנה, כמה מים נשפכו מחוץ) ולתת מסך מלא רק לביצוע נקי.",
+      "retest_he": "משחק עם טעויות: אין מסך זהב מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההלבנה הראשונה היא מראה מקום ולא הוראה, ו'מפה' נקראת כמפה של מקום",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/finale.js:50" }, { "type": "code", "ref": "src/game/h131/finale.js:331" } ],
+      "child_impact_he": "5 שניות הילד קורא 'מלבינים במפה, ולא בכף ברזל (מידות ג, ד)'. הוא מחפש מפה של מקום, לא יודע מה זה כף ברזל, ולא יודע שצריך לגרור על היסוד.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "קודם הוראה של עד 5 מילים ויד שגוררת על היסוד ('נגבו את היסוד בבד'), ואת הכלל על הברזל אחרי, או בספר המידות. במקום 'מפה' לכתוב 'בד' או 'מטלית'.",
+      "retest_he": "צילום טלפון בתחילת ההלבנה: הוראה קצרה ויד בתנועת ניגוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: יסוד, קורה, נקבים, קרן מערבית דרומית",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/model.js:45-46" }, { "type": "code", "ref": "src/game/h131/finale.js:47-48" } ],
+      "child_impact_he": "ילד בן 9 קורא 'קרן' ומדמיין קרן של חיה. הוא לא מבין למה הרצועה 'נשארת ריקה'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להצביע בעולם על הדבר שהמילה מתארת (חץ או הארה על הנקבים, על הרצועה הריקה), ולהוריד את מראי המקום משורות המשחק.",
+      "retest_he": "בכל שורה עם מונח: רואים בעולם על מה מדובר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן ויעדים צפופים ב-HUD של הטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px–13.5px)" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets (שבבים 34px, מרווח 2px)" } ],
+      "child_impact_he": "התוויות למעלה קטנות מדי לקריאה, והכפתורים צמודים, אז אצבע של ילד לוחצת על הכפתור הלא נכון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בטלפון: תוויות 12px ומעלה, שבבים 48px, מרווח 8px, או לקבץ את הכפתורים לתפריט.",
+      "retest_he": "מדידת HUD ב-800×360 ו-640×360: אין smallTargets ואין smallEssentialText.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט העל השורה יושבת על גלולת המטרה; ובטלפון כתוב 'גללו'",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" } ],
+      "child_impact_he": "טקסט על טקסט קשה לקריאה, ו'גללו' היא מילה של עכבר ולא של מגע.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "להסתיר את גלולת המטרה במבט העל או להזיז את השורה; בטלפון 'צבטו' במקום 'גללו'.",
+      "retest_he": "צילום מבט על בטלפון: שורה אחת קריאה, בלי חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקורה כמעט לא נבדלת מהיסוד",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/24-exploit-after.jpg" } ],
+      "child_impact_he": "שני משטחים כהים באותו גוון: הילד לא רואה איפה נגמר היסוד ואיפה מתחילה הקורה שצריך לשלוף.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "עץ בהיר עם סיבים, וקצה הקורה מודגש באור כשאפשר לאחוז בו.",
+      "retest_he": "צילום טלפון 800×360: הקורה מזוהה במבט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס הניגוב בטלפון צר: רק 140 פיקסלים באמצע",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/finale.js:171" }, { "type": "guess", "ref": "ההלבנה והכד לא צולמו בטלפון" } ],
+      "child_impact_he": "ההשערה: ילד שמנגב ליד ה-HUD או ליד השורה לא רואה התקדמות, והמצלמה קופצת לתא האפור הבא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "להקטין את ה-HUD בזמן משחקון בטלפון, או לכוון את המצלמה כך שהיסוד יהיה בפס הפנוי.",
+      "retest_he": "ריצת טלפון שמגיעה להלבנה ולכד, עם צילומים ומדידת כיסוי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הנגיעה היא בעולם עצמו: אוחזים בקצה הקורה, מנגבים על היסוד ומטים את הכד. יש רדיוסי אחיזה נדיבים (110px), צביטה לא מתנגשת בשני האגודלים, ושחרור באמצע לא משאיר כלום תקוע.",
+    "worst": "רגע הטעות: היד נעלמת בנגיעה הראשונה, השורה נעלמת אחרי 4 שניות, וההודעה היחידה אומרת 'הקורה הדרומית' בלי להראות איזו. ההדגמה מראה אצבע אחת לפעולה של שני אגודלים.",
+    "prototype": "שורות ההוראה הן מראי מקום ('מידות ג, ד') ולא הוראות לילד. התוצאה תמיד 'מושלם!'. הקורות הן קופסאות כהות בגוון היסוד. בקוד, הרטט של שחרור הקורה נמצא בתוך הערה ולא רץ (finale.js:371).",
+    "needs_live": [
+      "האם ילד בן 9 מצליח לשים שני אגודלים על אותה נקודה באמצע הטלפון ולגרור יחד",
+      "שלבי ההלבנה והכד בטלפון לא צולמו: נוחות הניגוב בפס הצר והטיית הכד בגרירה למעלה",
+      "האם ילד מבין 'מפה' כבד ולא כמפה של מקום",
+      "תחושת המשקל של הקורה (השהיה, רעידה, צליל)",
+      "האם ההבזק והרעידה בסוף נעימים ולא מבהילים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בשורת המשחק כתוב 'שהברזל נברא לקצר ימיו של אדם, והמזבח נברא להאריך' עם המקור 'מידות ג, ד'. כדאי לבדוק את הנוסח המדויק מול המשנה, לפי כלל 37.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (src/game/h131/model.js:45)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון נותן נגיעה ישירה בעולם ושום דבר לא נתקע, אבל ילד בן 9–10 בטלפון נשאר לבד ברגע הטעות. ההדגמה לא תואמת (אצבע אחת ולא שני אגודלים), היד והשורה נעלמות, וההודעות מדברות בכיווני מצפן ובמראי מקום. אין כישלון אמיתי (תמיד 'מושלם!'), וההלבנה והכד לא נבדקו בטלפון."
+}

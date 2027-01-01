@@ -1,0 +1,292 @@
+{
+  "row": "b161:b164=menorah1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מהירות הגרירה, צד כף היד) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h161/m-menorah.js:29-38 (נטיית הלהבה לפי מהירות היד, כיסוי כף היד בצד הנטייה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg (הוראה של שתי ידיים על מנורה דו־ממדית שלא יושבת על המנורה התלת־ממדית; הנר היעד מסומן רק בטבעת דקה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-menorah.js:52 (40 לכל נר אם הלהבה לא כבתה, אחרת 20: אין הבדל בין הובלה מדויקת לרשלנית שלא כיבתה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:250 (כפתור 'מדליקים שוב' על המסך, חזרה לנר האחרון)" },
+        { "test_he": "אין הקשה סתמית שמתקדמת / הצלחה בלי מיומנות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:245 (ההתקדמות לפי Math.abs(dx): שפשוף הלוך־חזור מקדם את הלהבה, כיוון היד לא משנה)" },
+        { "test_he": "אין זמן מת / חזרות מיותרות", "result": "unknown", "evidence": "guess (6 הובלות זהות ברמה 1, בלי פיח ובלי רוח בכניסה מקישור; דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs=[] (הרובוט לא שלח קלט; הלהבה מצוירת כל פריים לפי האצבע: code:src/game/h161/act-stations5.js:268-270)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:242-249 (אין נעילה, רק כיבוי הלהבה עוצר עד הדלקה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (chime + vibrate 10 + juice craft:perfect + quick מדויק! באותו tGame 37183)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h161/m-menorah.js:52 + src/game/h139/act3d.js:80 (40=זהב עם 'מדויק!', 20=טוב בלי מילה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:46 + src/game/h157/kit157.js:79" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-hit.jpg, still:pc/11-end-budget.jpg (ההילה הלבנה־זהובה מכסה את חצי המנורה בשני הצילומים; רצף הפריימים חסר: measure:profiles.pc.bursts.hit.steps=[100ms,null...])" },
+        { "test_he": "המצב לא משתנה בשקט (הדלקת נר נראית בעולם)", "result": "fail", "evidence": "still:pc/07-play-early.jpg (במנורה התלת־ממדית כבר דולקים 6 נרות לפני שהודלק אחד) + code:src/game/h161/act-stations5.js:241 (להבות המשחקון: גלילים ברדיוס 0.04)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:264-266 (הקנים, הנרות והלהבה מצוירים כקווים ועיגולים על קנבס שטוח) + still:pc/07-play-early.jpg" },
+        { "test_he": "חומרים נבדלים (זהב)", "result": "pass", "evidence": "still:pc/07-play-early.jpg (המנורה התלת־ממדית ברקע: זהב עם כפתורים ופרחים, src/sanctuary.js:666)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:241 (להבות = גליל חשוף), :270 (כף היד = מלבן מעוגל), :256-261 (רמה 3: קו עם תוויות 'היכל/אולם/המזבח')" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (שכבת הקנים השטוחה גדולה מהמנורה האמיתית וחותכת אותה; הנרות יושבים על שורת ההוראה)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:phone/05-play-early.jpg (אין כוהן ואין יד בפריים; kohenMesh מוצב בעמדה בלי אנימציה: code:src/game/h161/act-stations5.js:241)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h161/m-menorah.js:27 (רמה 2: רוח סינוסית; רמה 3: הנר המערבי כבה ומביאים אש מהמזבח)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "הרוח נראית בעולם (וילון, אבק) כפי שהאיפיון מבקש", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js (אין שום שימוש ב-wind בציור; הרוח מורגשת רק דרך נטיית הלהבה)" },
+        { "test_he": "העזרה יורדת ברמות הבאות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:253,265 (אותה הוראה ואותה טבעת יעד בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (רוח 0.55 מול כף יד 3.2: נראה סביר, דורש משחק חי)" },
+        { "test_he": "רמה 1 בלי פיח ובלי רוח: יש בה אתגר", "result": "fail", "evidence": "code:src/game/h161/m-menorah.js:15-18,27 (בכניסה מקישור morning=null ⇒ אין פיח; wind=0 ⇒ כף היד מיותרת אם גוררים לאט)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:245-250 (אין צליל בזמן הובלת הלהבה, בנטייה מסוכנת או בהחזקה על פתילה מפויחת)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:251 (lit → chime) + measure:profiles.pc.eventLog.sounds (chime, perfect, good)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:251 (out → thud + buzz 30; צליל כללי של אבן ולא כיבוי להבה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:251 (seven → fanfare)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds (ארבעה צלילים באותו tGame 37183: chime, ui, perfect, good; העוצמה דורשת בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h161/m-menorah.js:27 + map.json hashes menorah1..3" },
+        { "test_he": "שיא אישי / שיפור נראה", "result": "fail", "evidence": "code:src/game/h161/m-menorah.js:52 (ניקוד בינארי לכל נר; אין מדד שמשתפר מעבר ל'לא כבתה')" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h161/world161.js:21 (מוסיף להבות אחרי המשחקון) מול still:pc/07-play-early.jpg (המנורה דולקת ממילא לפני המשחקון: אין הבדל נראה)" },
+        { "test_he": "החוויה לא זהה בכל ביקור", "result": "fail", "evidence": "code:src/game/h161/m-menorah.js:23 (n משנה רק את שלב הרוח t=n*1.3; אין גיוון אחר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המנורה שמשחקים בה היא ציור שטוח של קווים ישרים מעל המנורה האמיתית, ולא יושב עליה",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:233-234,264-266" }
+      ],
+      "child_impact_he": "הילד רואה מנורת זהב יפה, אבל נוגע בשרטוט צהוב של קנים מרובעים שנמצא במקום אחר. לא ברור איזה מהשניים הוא המשחק, והלהבה עוברת בין עיגולים ולא בין נרות המנורה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס השכבה של כל תחנות שלב ב); src/game/h160/kit160.js:56 (draw של stationAct)",
+      "fix_he": "לבטל את ציור הקנים. לחשב את מקום כל נר מהמנורה התלת־ממדית (נקודות הלהבות ב-sanctuary.js FP) ולהקרין למסך עם A.scr; הלהבה הנישאת והטבעת על הנר היעד יושבים על הנר האמיתי.",
+      "retest_he": "צילום מחשב וטלפון באמצע משחק: אין קווים צהובים, הטבעת והלהבה על גביעי המנורה התלת־ממדית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדלקת נר לא משנה כלום בעולם: כל נרות המנורה כבר דולקים מההתחלה",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:15-18 (ברמה 1 רק הנר המערבי דולק)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:241 (להבות המשחקון: גלילים זעירים ברדיוס 0.04 בתוך להבות העולם)" },
+        { "type": "code", "ref": "src/sanctuary.js:596-603 (להבות ההיכל דולקות תמיד)" }
+      ],
+      "child_impact_he": "הילד מתבקש להדליק שישה נרות, אבל רואה מנורה דולקת כבר. ההדלקה, שהיא כל התגמול של התחנה, לא נראית.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/sanctuary.js:596-603",
+      "fix_he": "בזמן המשחקון לכבות את להבות ההיכל חוץ מהנר המערבי, ולהדליק כל נר בעולם (חלקיקי הלהבה של ההיכל) ברגע ה-lit, עם הבזק אור על הקיר.",
+      "retest_he": "צילום בתחילת רמה 1: נר אחד דולק; צילום אחרי נר: שניים דולקים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הנרות של השרטוט יושבים על שורת ההוראה ומתחת ל-HUD",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:233-234 (y = H-240 ⇒ 120px ב-360)" }
+      ],
+      "child_impact_he": "בטלפון הנר היעד והלהבה מוסתרים בתוך הגלולה של ההוראה ובפס העליון. הילד לא רואה לאן להוביל את הלהבה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (גלולת הרמז של act3d)",
+      "fix_he": "מיקום הנרות מהעולם (ראו הממצא הקודם) ואזור משחק שלא נכנס ל-100px העליונים בטלפון.",
+      "retest_he": "צילום ב-800×360 וב-640×360: אף נר ואף להבה לא חופפים טקסט או כפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "היד לא מובילה את הלהבה: כל תנועה, לכל כיוון, מקדמת אותה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:245 (ds = Math.abs(dx)/150)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:267-268 (הלהבה זזה מנר לנר לפי D.s, לא לפי מקום האצבע)" }
+      ],
+      "child_impact_he": "גוררים ימינה והלהבה זזה שמאלה; שפשוף הלוך־חזור באותו מקום גם עובד. הפעולה לא מרגישה כמו לשאת אש, אלא כמו לסובב ידית.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "הלהבה עוקבת אחרי האצבע לאורך הקנה (הקרנת האצבע על הקטע בין הנרות), התקדמות רק לכיוון הנר הבא, ותזוזה הפוכה מחזירה אחורה.",
+      "retest_he": "גרירה הלוך־חזור במקום: הלהבה לא מגיעה לנר. גרירה לכיוון הנר: הלהבה מתחת לאצבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 כף היד השמאלית מיותרת והניקוד בינארי",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:27 (wind=0 ברמה 1)" },
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:33-36 (נטייה יציבה = 2v/0.9; כבה רק מעל ~270px לשנייה)" },
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:52 (40 או 20)" }
+      ],
+      "child_impact_he": "ההוראה מבקשת שתי ידיים, אבל מי שגורר לאט עם יד אחת מקבל 'מדויק!' על כל נר. אין מה ללמוד ואין במה להשתפר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה 1 משב קל וצפוי שמחייב את כף היד, וניקוד לפי זמן הנטייה המסוכנת (|lean|>0.6) בדרך, לא רק לפי כיבוי.",
+      "retest_he": "סימולציה של גרירה איטית בלי יד שמאל: לא מקבלת 40 על כל הנרות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין אזהרה כשהלהבה נוטה, והיא נוטה לכיוון התנועה ולא נגררת אחריה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:38 (מצב 'lean' מוחזר)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:247 (התוצאה של D.step לא נקראת: אין צליל, רטט או צבע)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:270 (קצה הלהבה ב-x + 26*sin(lean), לכיוון התנועה)" }
+      ],
+      "child_impact_he": "הלהבה כבה בלי סימן מקדים חוץ מקו כתום שנוטה מעט. והנטייה הפוכה ממה שילד מכיר מנר אמיתי.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "ב-'lean': הבהוב, להבה שמצטמקת, רחש וויברציה קלה; להפוך את כיוון הנטייה (הלהבה נגררת מאחור).",
+      "retest_he": "רצף פריימים בהובלה מהירה: רואים את הלהבה מצטמקת לפני הכיבוי ושומעים אזהרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הדמות ויד המגן חסרות: כף היד היא מלבן מעוגל",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:270 (A.rr כצבע עור)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:241 (kohenMesh בעמדה, מחוץ לפריים, בלי אנימציה)" }
+      ],
+      "child_impact_he": "אין כוהן שמדליק ואין יד אמיתית שמגינה על האש. כל הפעולה היא קווים וכתמים על המסך.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh)",
+      "fix_he": "ידיים תלת־ממדיות (או כוהן מהסט החדש בתנוחת הדלקה) שמחזיקות פתילה דולקת ליד המנורה; כף היד היא יד מודל, לא מלבן.",
+      "retest_he": "צילום באמצע: יד או כוהן ליד הנר הפעיל, ואין מלבנים על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 ו-3 נבדלות רק במספרים ובשרטוט: הרוח לא נראית, הדרך למזבח היא קו",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:27" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:256-261 (רמה 3: קו אפור עם התוויות היכל/אולם/המזבח ומלבן 'החומה שבניתם')" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 2 הלהבה נוטה בלי סיבה נראית. ברמה 3, החלק הדרמטי של הבאת אש מהמזבח, הילד גורר נקודה על קו במקום ללכת בעולם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רוח שנראית בפרוכת ובאבק לפני שהיא מגיעה ללהבה. ברמה 3 הכוהן הולך בעולם עם המחתה דרך האולם והמדרגות, והחומה שנבנתה באמת מגינה. העזרה (טבעת היעד) נעלמת ברמה 3.",
+      "retest_he": "צילומי רמה 2 ו-3: הרוח נראית; רמה 3 מצולמת בעולם, לא בשרטוט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הילת ה'מושלם' מלבינה חצי מסך ומכסה את המנורה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "pc/11-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.pc.bursts.hit.steps=[{dGameMs:100},null,null,null,null,null,null]" }
+      ],
+      "child_impact_he": "אחרי כל נר מושלם המנורה נבלעת בערפל לבן, בדיוק כשצריך להוביל לנר הבא.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/juice.js:55 (J.hit perfect vignette)",
+      "fix_he": "ההילה בשולי המסך בלבד ולא על החפץ הפעיל, וקצרה מחצי שנייה.",
+      "retest_he": "רצף 8 פריימים אחרי פגיעה: מ-500ms המנורה נקייה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההיכל בערב מואר כמו צהריים",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h161/pack161.js:35 ('dusk')" }
+      ],
+      "child_impact_he": "קיר כתום שטוח ובהיר; אין את רגע החושך שבו האש היא הדבר היחיד שמאיר, שהוא כל הדרמה של 'בין הערביים'.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "בזמן המשחקון להחשיך את ההיכל, וכל נר שנדלק מוסיף אור לקיר.",
+      "retest_he": "צילום התחלה כהה, צילום סוף מואר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילים כלליים: אין צליל הדלקה, אין צליל נשיאה",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:251 (thud לכיבוי, chime להדלקה)" },
+        { "type": "code", "ref": "docs/specs/heichal-he.md:8 ('בכל מעבר אש מנר לנר צליל הדלקה עמוק')" }
+      ],
+      "child_impact_he": "כיבוי להבה נשמע כמו אבן שנופלת; ההובלה עצמה שקטה.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:53",
+      "fix_he": "צליל הצתה רך לכל נר, לחישת אש בזמן נשיאה שמתחזקת בנטייה, ו'פוף' עשן לכיבוי.",
+      "retest_he": "יומן צלילים: שלושה שמות שונים להובלה, להדלקה ולכיבוי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון הליבה טוב: לשאת אש ביד אחת ולהגן עליה ביד השנייה, עם מודל נטייה ושיכוך אמיתי (m-menorah.js:29-38). והמנורה התלת־ממדית ברקע יפה.",
+    "worst": "משחקים בשרטוט צהוב שטוח שלא יושב על המנורה, ונרות העולם דולקים ממילא, כך שההדלקה לא נראית. בטלפון השרטוט נבלע ב-HUD.",
+    "prototype": "כל שכבת המשחק: קנים מקווים ישרים, עיגולים במקום נרות, מלבן במקום כף יד, גלילים במקום להבות, ורמה 3 כקו עם תוויות.",
+    "needs_live": [
+      "האם ההובלה ושתי הידיים מרגישות כמו שמירה על אש",
+      "תגובת הלהבה לאצבע (שיהוי) בטלפון",
+      "משך ההילה הלבנה אחרי נר מושלם",
+      "עוצמת הצלילים וחפיפת ארבעת הצלילים ברגע המושלם",
+      "קושי הרוח ברמה 2 ובדרך למזבח ברמה 3",
+      "האם ילד רוצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שכבת המשחק מציירת מנורה עם קנים ישרים ומרובעים, בניגוד לאיפיון בעל המשחק",
+      "rule_or_source": "docs/specs/heichal-he.md:6 — \"איסור מוחלט: אין ליצור מנורה בעלת קנים אלכסוניים וישרים\"",
+      "verified": true
+    },
+    {
+      "claim_he": "סדר ההדלקה מהנר המערבי החוצה מסומן בקוד כ'שלנו' (המחשה), ומוצג לילד כסדר מחייב",
+      "rule_or_source": "src/game/h161/m-menorah.js:21 \"the order is ours [מח]\"; כלל 37 ב-klalim-he.md (מה שאין לו מקור מסומן המחשה)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון (לשאת להבה ולהגן עליה בכף היד) מעניין, אבל המימוש הוא שרטוט דו־ממדי של קנים ישרים מעל מנורה תלת־ממדית שכבר דולקת, כך שהפעולה וההדלקה לא נראות בעולם. ההתקדמות לא תלויה בכיוון היד, ברמה 1 יד אחת מספיקה, ורמות 2–3 נבדלות במספרים ובשרטוט. לא מאושר."
+}

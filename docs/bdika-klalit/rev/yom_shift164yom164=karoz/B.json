@@ -1,0 +1,234 @@
+{
+  "row": "yom:shift164yom164=karoz",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:333 (בשלב הכרוז claim מחזיר 'road' לכל לחיצה, בכל כפתור ובכל מקום במסך, גם כפתור ימני)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בפתיחה ובכרטיס; בתוך התחנה הקוד של הבמאי קיים, director.js:390, אבל לא נבדק)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true בסרט הפתיחה בלבד; בתוך התחנה שכבת act3d חוסמת (shared.md §2) ובשלב הכרוז הכפתור הימני נבלע כהחלקת כרוז: code:src/game/h164/act-shana.js:333" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false); code:src/game/h139/act3d.js:157 (אין keydown בתחנה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (כרטיס DOM על מסך כהה); code:src/game/h164/act-shana.js:403-406 (עיר ודרכים מאימוג'י 2D על שכבת קנבס)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=false" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (אחרי גרירה ימנית: קיר אבן כהה ממלא את המסך, centerHitRatio=0.45)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "unknown", "evidence": "התחנה לא צולמה (play.stations=[]); בקוד המצלמה קבועה על לשכת התרומה (KU.cam) והפעולה מצוירת בשכבה 2D: code:src/game/h164/act-shana.js:330,403" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h164/act-shana.js:42-48 (המצלמה מחליפה זווית לפי שלב; בכרוז יש שלב אחד) — guess: לא זזה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "התחנה לא הושלמה ברובוט; noSum מחליף סיכום בשורה: code:src/game/h164/pack164.js:404-409" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "אין גוף פיזי: החלקה על שכבת 2D, code:src/game/h164/act-shana.js:353" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "התחנה לא צולמה" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "אין חפץ נגרר; רק כיוון החלקה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:333,353 (כל החלקה של 50px בכיוון ראשי, מכל מקום במסך, נספרת; לא צריך להתחיל מהעיר); code:src/game/h164/m-shana.js:279,295 (רמה 1 = שתי דרכים; שתי החלקות = 40 נקודות מלאות)" }
+      ]
+    },
+    "12": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:330,403-406 (המצלמה על לשכת התרומה, והכרוז עצמו הוא 🏙 ו-🏘 וקווים על קנבס 2D, לא העיר והדרכים בעולם)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:290-296 (הכרוז לא משאיר שום דבר בעולם; רק ניקוד); code:src/game/h164/plan164.js:166 (רק kupotOpen נשמר, למצב התרומה)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין כלים, מנופים או פיגומים בתחנה; act3d מסיר את הקבוצה שלו בסוף: code:src/game/h139/act3d.js:182-185" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "edge cases skipped (v2.errors); snapAt של התחנה לא כולל את שלב הכרוז: code:src/game/h164/act-shana.js:387" },
+        { "test_he": "המשחקון מגיע לשחקן מהקישור שלו", "result": "fail", "evidence": "measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah], stations=[]; code:src/game/index.js:409 (הקישור מוחק את השמירה); code:src/game/h164/plan164.js:51 (משמרת לימוד חוזרת לפני שמוסיפים את פריטי היום); still:pc/09-end-budget.jpg" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:293 (דרך שכבר נשלחה: 'already' ומוריד ניקוד, לא מוסיף)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "edge cases skipped" },
+        { "test_he": "ביטול מגע לא נספר כפעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel הולך ל-up) + code:src/game/h164/act-shana.js:353 (up שולח כרוז אם עבר 50px)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכרוז לא מופיע בכלל: הקישור פותח משמרת לימוד בלי משחקון היום",
+      "dim": 12,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}, stations=[]" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/index.js:409" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:51" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:115" }
+      ],
+      "child_impact_he": "הילד פותח את 'הכרוז', רואה שורה 'היום: א׳ באדר. משמיעין על השקלים', ואז מקבל משמרת לימוד של השומר (כבש, כיור, אש). אין כרוז ואין קופה. הוא יפגוש אותו רק במשמרת השלישית, ורק אם היום באמת א׳ באדר.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:51",
+      "fix_he": "במשמרת לימוד להוסיף את פריט היום בסוף הרצף כשהיום כפוי (yom164), או שהקישור של שורות היום יכלול #rank164 או יפתח ישר את התחנה (#b164=kupot#yom164=karoz).",
+      "retest_he": "לפתוח #shift164#yom164=karoz בשמירה נקייה: בכרטיס המשמרת מופיע 🪙 ושורת 'א׳ באדר', והתחנה נפתחת בשלב הכרוז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרוז הוא החלקה בכל מקום במסך: שתי החלקות = ציון מלא",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:333" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:353" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:279" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:289-296" }
+      ],
+      "child_impact_he": "בן 12 מגלה תוך שנייה שלא צריך לגעת בעיר: החלקה קצרה למעלה ולמטה בכל מקום, ונגמר עם 40 נקודות. אין מה לכוון ואין במה להשתפר; הטעות היחידה היא לשלוח פעמיים לאותה דרך.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לדרוש שהאצבע תתחיל בעיר ותלך לאורך הדרך עד הכפר (מסלול, לא כיוון); ברמות 2 ו-3 להוסיף משהו שבאמת דורש מיומנות (דרכים מתעקלות, סדר, תזמון).",
+      "retest_he": "החלקה שמתחילה רחוק מהעיר לא שולחת כרוז; החלקה שסוטה מהדרך לא נספרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני בתוך הכרוז שולח כרוז במקום להסתכל סביב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:333" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתובב בגרירה ימנית שולח בטעות כרוז לדרך, ואם כבר שלח לשם, מאבד נקודות. המצלמה לא זזה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "ב-act3d להעביר את כפתור 2 תמיד למבט של הבמאי ולא ל-claim של התחנה; בתחנות לבדוק f.button.",
+      "retest_he": "גרירה ימנית בתוך התחנה: המצלמה מסתובבת, ואף כרוז לא נשלח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה בגלגלת או בצביטה בפתיחה ובכרטיס המשמרת",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "הילד מגלגל ולא קורה כלום; לא רואה איפה הוא על ההר. בתוך התחנה עצמה הגלגלת אמורה לעבוד לפי הקוד, אבל זה לא הוכח בצילום.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "לחבר את הגלגלת והצביטה למבט העל גם בזמן סרטים, כרטיסים והליכה (twin.js), לא רק בתוך act.",
+      "retest_he": "גלגלת וצביטה בפתיחה, בכרטיס ובתחנת הכרוז: מבט על ההר, ו'חזרה לעבודה' מחזיר לאותו מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט ימני וצביטה חסומים בתוך התחנה (שכבת act3d)",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-158" },
+        { "type": "guess", "ref": "shared.md §2 ו-§9.1: onPtr של הבמאי מדלג על .h109-ui" }
+      ],
+      "child_impact_he": "בתוך הכרוז אי אפשר להרים את המצלמה ולראות את העיר והדרכים בעולם; רואים רק את האימוג'י.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לתת לבמאי לקבל צביטה וכפתור ימני גם מעל קנבס act3d.",
+      "retest_he": "בתוך התחנה: צביטה פותחת מבט על, כפתור ימני מסובב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרוז מצויר כאימוג'י על שכבה שטוחה, לא בעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:403-406" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:330" }
+      ],
+      "child_impact_he": "המצלמה מראה את לשכת התרומה, ועליה מצוירים 🏙, 🏘 ו-📯 עם קווים חומים. הכרוז לא יוצא בעולם ולא נשאר ממנו כלום אחרי הסיום.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לצלם את ירושלים מלמעלה (יש כבר מפה ודרכים בספר הכתובות, S5.map), ולהוציא דמות כרוז אמיתית בכל דרך; להשאיר סימן בעולם לאותו יום.",
+      "retest_he": "צילום התחנה: העיר והדרכים בתלת־ממד, כרוז הולך בדרך; אחרי הסיום רואים אותו מהזום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בתחנה",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" }
+      ],
+      "child_impact_he": "שחקן מחשב היה מצפה שחיצים ישלחו כרוז לכל כיוון; כלום לא קורה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "חיצים = שליחת כרוז לדרך באותו כיוון; Esc = מבט על.",
+      "retest_he": "לחיצה על חץ שולחת כרוז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע (pointercancel) נספר כהחלקה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:353" }
+      ],
+      "child_impact_he": "אם הדפדפן מבטל את המגע באמצע (התראה, מחוות מערכת), כרוז יכול לצאת לבד, או לדרך שכבר יצא אליה ולהוריד נקודות.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel ימחק את האצבע בלי לקרוא ל-up.",
+      "retest_he": "ביטול מגע באמצע החלקה: לא נשלח כרוז.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.6 מיליון משולשים ו-610 קריאות ציור במחשב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=610, triangles=2615324, geometries=1114" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=365, triangles=1302870" }
+      ],
+      "child_impact_he": "בטלפון זול זה פי 2.6 מתקציב המשולשים ומעל תקציב הקריאות; ייתכן גמגום. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם נפגע, LOD או instancing לקהל ולבתים בעולם בלילה.",
+      "retest_he": "renderer.info בתחנה מתחת ל-300 קריאות ו-500 אלף משולשים בטלפון, או FPS יציב במכשיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין שגיאות קונסול, ושליחה כפולה לאותה דרך לא נותנת ניקוד כפול (m-shana.js:293).",
+    "worst": "הקישור לא מביא את הכרוז בכלל: שמירה נקייה = משמרת לימוד בלי משחקון היום. ומי שמגיע אליו מקבל ציון מלא בשתי החלקות בכל מקום במסך.",
+    "prototype": "העיר, הדרכים והשופר הם אימוג'י וקווים על קנבס 2D מעל לשכת התרומה; שום דבר לא קורה בעולם ושום דבר לא נשאר.",
+    "needs_live": [
+      "האם הגלגלת בתוך התחנה באמת פותחת מבט על וחוזרת",
+      "תחושת ההחלקה במחשב ובטלפון",
+      "FPS בטלפון עם 1.3 מיליון משולשים",
+      "רענון באמצע וכניסה חוזרת (הרובוט דילג)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'החליקו מן העיר החוצה, בכל דרך: כרוז יוצא' — המשנה אומרת רק 'משמיעין על השקלים ועל הכלאים'; יציאת כרוזים בדרכים היא המחשה ולא מסומנת כך",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ומה שאין לו מקור מסומן 'המחשה'; שקלים א, א",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הקישור לא מגיע לכרוז: הוא מוחק את השמירה, והמשחק נותן משמרת לימוד שלא מוסיפה את משחקון היום, ולכן הרובוט לא ראה את התחנה בכלל. לפי הקוד, הכרוז עצמו הוא החלקה בכל מקום על שכבת אימוג'י: שתי החלקות = ציון מלא, והכפתור הימני נבלע כהחלקה. אין זום החוצה בפתיחה, ואין מקלדת. לא מאושר."
+}

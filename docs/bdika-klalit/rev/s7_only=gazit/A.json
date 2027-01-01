@@ -1,0 +1,244 @@
+{
+  "row": "s7:only=gazit",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h129/gazit.js:204-233 (גוררים את האבן עצמה בעולם; אין כפתור פעולה)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "still:phone/07-play-gazit1-arrange.jpg (כל אבן כ-60×15 פיקסלים לוגיים, אזור האמצע כ-24 פיקסלים, והאבנים צמודות קצה לקצה: code:src/game/world/grid.js:1154 row0 xs כל 4 אמות ו-L=4); measure:profiles.phone.hud.smallTargets=13 (שבבי ה-HUD בגובה 34)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h129/gazit.js:220 ו-363-379 (האבן נמשכת אל נקודת האצבע באיחור מכוון; התחושה דורשת בדיקה חיה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; code:src/game/h129/gazit.js:411 cancel()" },
+        { "test_he": "ה-HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-play-gazit1-arrange.jpg ו-pc/09-play-gazit1-arrange.jpg: שורת ההוראה בתחתית יושבת על הדיינים הממתינים, כולל ראש הסנהדרין שצריך להקיש עליו (code:src/game/h109/director.js:492 bottom:14px; gazit.js:238)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/02-ready.jpg: הספסל כולו ברצועה העליונה של המסך (y≈115-145 מתוך 360), באמצע, הכי רחוק מהאגודלים בטלפון לרוחב" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/07-play-gazit1-arrange.jpg (13 מילים); still:pc/09-play-gazit1-arrange.jpg (20 מילים בשתי שורות); code:src/game/h129/gazit.js:281, :390 (שורת gazit2 ארוכה עוד יותר)" },
+        { "test_he": "יד-רמז שמדגימה את המחווה ונעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h129/gazit.js:238 (ב-gazit1 היד מופיעה רק אחרי שהוזזו 2 אבנים, ומצביעה על ראש הסנהדרין; אין יד שמדגימה גרירה מהאמצע או סיבוב מהקצה); still:phone/07-play-gazit1-arrange.jpg בלי יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h129/gazit.js:281 (הסיבוב 'סביב הקצה השני' מוסבר רק במילים; אין הדגמה)" },
+        { "test_he": "המטרה מובנת, ויש צל שמראה את היעד ברמה 1", "result": "fail", "evidence": "code:src/game/h129/gazit.js:34-39 solvedArc משמש רק לבוט ולשמירה, לא מצויר כצל; code:gazit.js:275 המטרה רק במילים 'כחצי גורן עגולה'; still:phone/19-end-budget.jpg ההסבר עם המשנה מגיע רק אחרי ההצלחה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "unknown", "evidence": "code:src/game/h129/gazit.js:237-238 (אחרי 2 אבנים מופיעה הנחיה להקיש על הראש); ב-gazit3 nextWalker() :328-334 מסמן יד על האיש הבא: טוב. חסר סימון אילו אבנים עוד לא 'רואות'" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h129/gazit.js:255-265 (דיינים מתכופפים לחפש את מי שמרים יד); :375 סדק, רעידה וצליל; :195 גיר אדום בדרך שגויה ב-gazit3" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h129/gazit.js:270-279 (הסיבה במילים 'הדיין השלישי (ממערב) אינו רואה את השישי' ל-5.2 שניות, ואז הדיינים קמים וחוזרים לעמוד; שום סימון לא נשאר על האבנים הבעייתיות); code:gazit.js:375 על סדק אין הסבר שהגרירה הייתה מהירה מדי" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h129/gazit.js:276-280 (חזרה לסידור אחרי כ-2.4 שניות והליכה; בלי ניווט)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h129/gazit.js (אין טיימר; lockMs=0 ב-measure:edge.lock.lockMs=0)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h129/gazit.js:373-375 ו-306-307 X.loss מוריד 20 נקודות על סדק או דיו (code:src/game/h129/model.js:53); הסדק נשמר לצמיתות" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.pointersStillDown=0; measure:exploit.anyGain=false; code:gazit.js:323 אחרי 2 החטאות ב-gazit3 מוצגת דרך" },
+        { "test_he": "רגע הכישלון נצפה בצילום", "result": "unknown", "evidence": "measure:edge.cases[miss-on-purpose] ללא משוב; שורת הסיבה בכישלון הפתיחה לא צולמה בין phone/06 ל-phone/07" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-play-gazit1-arrange.jpg; still:phone/19-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות HUD 'צוותים','מלכים','היום' 10.5px, 'המטרה' 11px); שורת ההוראה 17px והכרטיס 17px תקינים" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-play-gazit1-arrange.jpg (טקסט בהיר על רקע כהה); still:phone/19-end-budget.jpg" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h129/gazit.js:107,115 (ב-gazit2 מחצלת במקום טוב רק משנה מסגרת מצהוב לירוק, בלי סימן נוסף עד 'יש מקום!'); :153 קו אדום ב-gazit3" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:pc/21-burst-end-1.jpg (מסך זהב יחיד בסוף); אין הבהוב בקוד המשחקון" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/19-end-budget.jpg (לשון משנה: 'המזכין', 'המחייבין', 'גרן עגולה' בלי ביאור); code:src/game/h129/gazit.js:322,395 ('היו צריכין לסמוך')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h129/gazit.js:273 'קו הקודש', :275 'כחצי גורן עגולה', :238 'ראש הסנהדרין', :395 'לסמוך', 'ממערב' — אף אחד לא מומחש לפני שצריך אותו" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/19-end-budget.jpg; code:src/game/h129/gazit.js (אין קישור)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המטרה (קשת שבה כולם רואים) נאמרת רק במילים, בלי צל יעד ובלי הדגמה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:34-39 (solvedArc לא מצויר כצל)" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:275" },
+        { "type": "still", "ref": "phone/07-play-gazit1-arrange.jpg" },
+        { "type": "still", "ref": "phone/19-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 שומע 'כחצי גורן עגולה' ולא יודע מה זה גורן. הוא רואה שורה ישרה ולא יודע לאיזו צורה לסדר. התמונה של הקשת מגיעה רק בכרטיס של הסוף.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 לצייר על הרצפה צל חלש של הקשת (שבעה מקומות) שנעלם כשאבן נכנסת אליו. לפני המשימה להראות את הקשת לרגע מלמעלה.",
+      "retest_he": "ילד שלא קרא הוראות מסדר קשת עד הניסיון השלישי; צילום ההתחלה מראה את צל היעד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד שמדגימה גרירה מהאמצע וסיבוב מהקצה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:238 (היד היחידה ב-gazit1 מצביעה על ראש הסנהדרין, ורק אחרי 2 אבנים)" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:281" },
+        { "type": "still", "ref": "phone/07-play-gazit1-arrange.jpg" }
+      ],
+      "child_impact_he": "שתי מחוות שונות על אותה אבן קטנה (אמצע = הזזה, קצה = סיבוב סביב הקצה השני) מוסברות רק במשפט ארוך. ילד ינסה למשוך את האבן מהקצה, יראה אותה מסתובבת בצורה מוזרה, ולא יבין למה.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h109/director.js:574 hand()",
+      "fix_he": "יד-רמז מונפשת: קודם גוררת אבן מהעיגול שבאמצע, אחר כך מסובבת מהפס שבקצה. השורה מתקצרת ל'גררו אבנים לקשת'.",
+      "retest_he": "צילום אחרי הכישלון של הפתיחה מראה יד שזזה על האבן; היד נעלמת אחרי הזזה נכונה ראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה ארוכה פי 3-4 מהכלל",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-gazit1-arrange.jpg" },
+        { "type": "still", "ref": "pc/09-play-gazit1-arrange.jpg" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:281, :390, :332" }
+      ],
+      "child_impact_he": "13 מילים בטלפון, 20 מילים בשתי שורות במחשב. ילד בן 9 לא יקרא עד הסוף, ובמיוחד לא את 'הקשה על אבן: המבט ממנה'.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571 line()",
+      "fix_he": "עד 5 מילים לשורה, והשאר להעביר ליד-הרמז ולעולם.",
+      "retest_he": "ספירת מילים בכל שורה ב-gazit1-3 בשני המכשירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מכסה את ראש הסנהדרין שצריך להקיש עליו",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-gazit1-arrange.jpg" },
+        { "type": "still", "ref": "pc/09-play-gazit1-arrange.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:492 (.h109-line bottom:14px)" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:75, :238" }
+      ],
+      "child_impact_he": "הדיינים מחכים בתחתית המסך, בדיוק מתחת לשורת הטקסט. הרמז אומר 'הקישו על ראש הסנהדרין', ובאותו רגע השורה (4.2 שניות) יושבת עליו. הילד מקיש על הטקסט ולא קורה כלום.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:492",
+      "fix_he": "להזיז את מקום ההמתנה של הדיינים, או להעלות את השורה כשהיעד בתחתית (הבמאי יודע איפה היעד מהיד).",
+      "retest_he": "בצילום של שלב ההקשה על הראש, הראש והמטה גלויים כולם ושום HUD לא נוגע בהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבנים קטנות וצמודות בטלפון; האמצע והקצה צמודים מדי לאצבע",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-gazit1-arrange.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:1154 (xs כל 4 אמות, L=4: אבנים נוגעות)" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:137 (אמצע = 40% מאורך האבן, כ-24px לוגיים)" }
+      ],
+      "child_impact_he": "כל אבן היא כ-60×15 פיקסלים בטלפון, בפס העליון של המסך. אצבע של ילד מכסה את האמצע ואת הקצה יחד, ובמקום שבו שתי אבנים נוגעות היא יכולה לתפוס את השכנה. יוצא שהאבן מסתובבת כשרצה להזיז, או זזה האבן הלא נכונה.",
+      "systemic": false, "layer": "camera", "shared_code": "src/game/h109/grips.js:15 gripR",
+      "fix_he": "בטלפון מצלמה קרובה יותר או נטויה, כך שהספסל ימלא את אמצע המסך; ידית סיבוב גדולה שבולטת מחוץ לאבן; רווח קטן בין האבנים בשורת הפתיחה.",
+      "retest_he": "בצילום הטלפון כל ידית לפחות 48px ושתי ידיות של אבנים שכנות לא בתוך 48px זו מזו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשה מהוססת על אבן מקפיצה את המצלמה ונועלת את המגע ל-2.2 שניות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:227 (שחרור תוך 0.4 שנייה ופחות מ-10px = seatView)" },
+        { "type": "code", "ref": "src/game/h129/gazit.js:206, :241-245 (A.viewT=2.2 חוסם down)" },
+        { "type": "measure", "ref": "edge.cases[release-mid-drag].before.line='המבט מן המושב הזה'" }
+      ],
+      "child_impact_he": "ילד שנוגע באבן ומרים את האצבע כדי לנסות שוב מקבל פתאום מבט מתוך מושב, ובמשך שתי שניות שום מגע לא עובד. זה מרגיש כמו באג.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להפעיל את המבט מהמושב רק בהקשה כפולה או בלחיצה על הדיין היושב, ולא לנעול קלט בזמנו (מגע מחזיר מיד את המצלמה).",
+      "retest_he": "הקשה בודדת על אבן לא מזיזה את המצלמה; הקשה מהירה של הרובוט לא נותנת שורת 'המבט מן המושב'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בכישלון הבדיקה לא נשאר סימן על האבן הבעייתית; הסיבה נאמרת ב'ממערב' ובמספר סידורי",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:270-280" },
+        { "type": "guess", "ref": "השורה מופיעה 5.2 שניות, הדיינים חוזרים לעמוד, ושום דבר על הרצפה לא מסמן איזו אבן חסומה; ילד לא יודע איפה מערב במסך" }
+      ],
+      "child_impact_he": "הילד רואה דיינים מתכופפים (טוב), אבל אז כולם קמים והולכים. נשארת רק המילה 'הדיין השלישי (ממערב) אינו רואה את השישי'. הוא לא יודע לספור ממערב, ולא יודע איזו אבן להזיז.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אחרי הבדיקה להשאיר על הרצפה קו מקווקו אדום בין שני הדיינים שלא רואים זה את זה, ולסמן את האבן שחוסמת. בלי כיוונים גאוגרפיים בטקסט.",
+      "retest_he": "צילום 3 שניות אחרי בדיקה שנכשלה: רואים סימן על האבן שצריך להזיז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סדק מגרירה מהירה מוריד 20 נקודות בלי להסביר שזה בגלל המהירות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:372-376" },
+        { "type": "code", "ref": "src/game/h129/model.js:24 (CRACK 1.5 מתוך VMAX 3), :53 (−20)" }
+      ],
+      "child_impact_he": "ילד גורר מהר, כמו בכל משחק טלפון, והאבן נסדקת לתמיד ומורדות 20 נקודות. כתוב 'אבן ספסל סדוקה', אבל לא כתוב שצריך לגרור לאט. נראה כמו עונש מקרי.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959 X.loss",
+      "fix_he": "התרעה לפני הסדק (חריקה ורעד כשהמהירות מתקרבת לסף), והמילה 'לאט!' בסדק הראשון. ברמה 1 בלי הורדת נקודות.",
+      "retest_he": "גרירה מהירה ברמה 1: מופיעה התרעה לפני הסדק, ובסדק כתוב מה לעשות אחרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה: קו הקודש, גורן, סמיכה, המזכין/המחייבין",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:273, :275, :395, :352" },
+        { "type": "still", "ref": "phone/19-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 נתקל ב-5 מונחים חדשים בשתי דקות, בלשון משנה. 'קו הקודש' הוא פס כהה ברצפה שאף אחד לא הציג. הכרטיס בסוף הוא ציטוט בלי ביאור.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h129/ui7.js:15 card()",
+      "fix_he": "לפני השימוש במונח להמחיש בעולם (הפס זוהר כשנאמר 'קו הקודש'), ובכרטיס שורת ביאור פשוטה מעל לשון המשנה.",
+      "retest_he": "כל מונח בשורות gazit1-3 מופיע יחד עם המחשה בעולם; הכרטיס כולל ביאור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות HUD בגודל 10.5px ושבבים בגובה 34px בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.smallFonts=11, smallTargets=13, tightOrOverlapping=12" }
+      ],
+      "child_impact_he": "שמות הכפתורים העליונים קטנים מדי לקריאה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-db, .gm-chip)",
+      "fix_he": "תוויות 12px לפחות, שבבים 44-48px, או להסתיר את רוב השבבים בזמן משחקון.",
+      "retest_he": "smallFonts=0 ו-smallTargets=0 בצילום הטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ב-gazit2 מחצלת במקום הנכון מסומנת רק בשינוי צבע",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/gazit.js:107, :115" }
+      ],
+      "child_impact_he": "ילד עיוור צבעים לא יבחין בין צהוב לירוק במסגרת דקה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להוסיף צליל ו'קליק' קטן או סימן ✓ כשמחצלת נכנסת למקום.",
+      "retest_he": "צילום gazit2 בגווני אפור: אפשר לדעת איזו מחצלת במקום.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הפתיחה מראה את הבעיה בעולם: הדיינים יושבים על השורה הישרה, אחד מרים יד והאחרים מתכופפים לחפש אותו (gazit.js:255-265). ב-gazit3 הקו האדום בזמן הציור והדרך שמוצגת אחרי שתי החטאות (gazit.js:193, :323) עוזרים לתקן.",
+    "worst": "ילד בטלפון לא יודע לאיזו צורה לסדר ואיך לסובב: אין צל יעד ואין יד שמדגימה. האבנים קטנות בפס העליון, שורת הטקסט ארוכה ומכסה את ראש הסנהדרין, והקשה מהוססת מקפיצה את המצלמה.",
+    "prototype": "ההדרכה כולה טקסט; הידיות הן עיגול ופסים צהובים שטוחים על האבן (gazit.js:68-69); הכרטיס בסוף הוא ציטוט בלי ביאור.",
+    "needs_live": [
+      "האם ילד בן 9-10 מבין בלי עזרה שצריך קשת ומצליח עד הניסיון השלישי",
+      "נוחות האגודל בגרירת אבן קטנה בפס העליון של טלפון אמיתי",
+      "האם ההבדל בין אחיזה באמצע לאחיזה בקצה מורגש באצבע",
+      "תחושת האיחור של האבן (משקל) מול תחושה של 'לא מגיב'",
+      "האם הסדק בגרירה מהירה מובן או נחווה כעונש מקרי",
+      "ציור דרך באצבע ב-gazit3 על דמויות קטנות",
+      "gazit2 ו-gazit3 לא צולמו בכלל (levels=[])"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכרטיס מצטט 'סנהדרין היתה כחצי גרן עגולה... ושני סופרי הדינין' ומציין (סנהדרין ד, ג); כדאי לוודא את הלשון מול המשנה",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    },
+    {
+      "claim_he": "'קו הקודש' בתוך לשכת הגזית מסומן בספר הכתובות 'מקומו המחשה'; כדאי לבדוק שהמשחק לא מציג אותו כעובדה",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן המחשה'; grid.js:1363 מצטט יומא כה ע\"א",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה ב-gazit1 טובה: דיינים שצריכים לראות זה את זה. אבל ילד בטלפון לא מקבל הדגמה: אין צל יעד, אין יד שמראה גרירה וסיבוב, והשורה ארוכה ומכסה את מי שצריך להקיש עליו. ברגע הכישלון הסיבה נאמרת במילים ('ממערב', 'קו הקודש') ולא נשאר סימן בעולם. gazit2-3 לא צולמו ונבדקו רק מהקוד."
+}

@@ -54,6 +54,9 @@ export const GAMES_CSS = `
 .mg-msg.ok{background:#E6F6E2;color:#1E6A2A}.mg-msg.no{background:#FCE6E0;color:#8A1E10}.mg-msg.info{background:#FFF3CF;color:#5A3E10}
 .mg-proof{position:absolute;inset:0;z-index:8;background:#2E2014aa;display:flex;align-items:center;justify-content:center;animation:mg-pop .25s}
 .mg-pcard{background:#FFF9EC;border-radius:18px;padding:12px 16px;max-width:86%;max-height:92%;overflow:auto;box-shadow:0 10px 30px #0008;text-align:center}
+.mg-pcard:has(>ul){display:flex;flex-direction:column;align-items:center;overflow:hidden}.mg-pcard>ul{overflow:auto;min-height:0;width:100%}.mg-pcard>.mg-pgo{flex:none}
+/* the message lies over the question banner on a phone: it never pushes the board (testers, 28.12) */
+@media (max-height:480px){.mg-scr.mz>.mg-msg,.mg-scr.me>.mg-msg,.mg-scr.ms>.mg-msg,.mg-scr.mq>.mg-msg{position:absolute;left:12px;right:12px;top:52px;min-height:50px;margin:0;z-index:4;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0004}.mg-scr>.mg-msg[hidden]{display:none!important}}
 .mg-pcard h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#6A4420}.mg-pcard ul{list-style:none;margin:0 0 8px;padding:0;text-align:right}
 .mg-pcard li{padding:6px 10px;border-radius:10px;margin-bottom:5px;font-size:14px;line-height:1.4}.mg-pcard li b{display:block;font-size:14px}.mg-pcard li span{display:block}.mg-pcard li small{display:block;color:#8A6A40;font-size:12px}
 .mg-pcard li.k{background:#E6F6E2}.mg-pcard li.p{background:#FCE6E0}
@@ -65,6 +68,7 @@ export const GAMES_CSS = `
 .ms-board{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;height:100%}
 .ms-col{display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0}
 .ms-col.two{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:7px}
+@media (max-height:480px){.ms-col{justify-content:safe center;gap:5px}.ms-col:has(>.ms-c:nth-child(5)):not(.two)>.ms-c{min-height:38px;padding:3px 12px;font-size:14px;line-height:1.15}}
 .ms-col h5{margin:0;font-size:12px;color:#8A6A40;text-align:center}
 .ms-c{min-height:50px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:800;line-height:1.25;padding:6px 12px;color:#2E2014;background:linear-gradient(#FFFDF4,#F1E2BE);box-shadow:0 3px 0 #B89A60,0 5px 10px #0002;text-align:center}
 .ms-c.q{background:linear-gradient(#FFF6DE,#EED9A6);text-align:right}
@@ -81,7 +85,8 @@ export const GAMES_CSS = `
 .mq-card{flex:0 1 112px;min-width:58px;min-height:78px;border-radius:12px;background:linear-gradient(#FFFDF4,#F1E2BE);box-shadow:0 3px 0 #B89A60,0 5px 10px #0002;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:14px;font-weight:800;line-height:1.2}
 .mq-card.new{animation:mg-pop .3s}.mq-card.anchor{background:linear-gradient(#FFF1C0,#F2D27A)}
 .mq-gap{flex:0 0 36px;align-self:stretch;margin:0 3px;border-radius:10px;border:2px dashed #C9A86A;background:#FFF9EC80;display:flex;align-items:center;justify-content:center;color:#B08A50;font-size:20px;font-weight:900;min-height:78px}
-.mq-gap.hot{animation:mg-glow .6s 2;border-color:#E08A10;background:#FFE9A8}
+.mq-row.many .mq-gap{flex-basis:27px;margin:0 1px}.mq-row.many .mq-card{padding:4px 2px;font-size:12px}
+.mq-gap.hot{animation:mg-glow .9s infinite;border-color:#E08A10;background:#FFE9A8}
 .mq-deck{display:flex;align-items:center;justify-content:center;gap:12px}
 .mq-draw{min-width:190px;min-height:64px;border-radius:14px;background:linear-gradient(#FFF6C8,#FFD45A);box-shadow:0 4px 0 #A8650A,0 8px 16px #0003;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;padding:6px 16px;text-align:center}
 .mq-draw.no{animation:mg-shake .35s}
@@ -94,6 +99,7 @@ export const GAMES_CSS = `
 .mm-ill{font-weight:800;fill:#8A1E10;paint-order:stroke;stroke:#FFF9EC;stroke-width:3px;pointer-events:none;font-style:italic}
 .mm-r.ok{fill:#FFD45ACC;stroke:#C77A0A;stroke-dasharray:none;stroke-width:3}
 .mm-r.no{fill:#E0503A88;stroke:#8A1E10;stroke-dasharray:none}
+.mm-hit{fill:transparent;cursor:pointer}
 .mm-ref{fill:none;stroke:#C77A0A;stroke-width:3;vector-effect:non-scaling-stroke}
 .mm-wl{font-weight:900;fill:#6A4A20;paint-order:stroke;stroke:#F6EDD6;stroke-width:3px;pointer-events:none;letter-spacing:.5px}.mm-wl.az{fill:#8A5A20}
 .mm-lab{font-weight:900;fill:#2E2014;paint-order:stroke;stroke:#FFF9EC;stroke-width:3px;pointer-events:none}

@@ -1,0 +1,253 @@
+{
+  "row": "b162:b164=musafs1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:80-84 — המשתנה היחיד הוא רגע ההקשה, ויש רק שתי תוצאות: 40 (עד 0.7 שנ') או 20" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg — שורת הוראה של 9 מילים, בלי יד־רמז; צריך ילד אמיתי" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:82 — הקשה מוקדמת לא עולה כלום, אז הקשה רצופה תמיד מקבלת 40; חלון 0.7 שנ' קבוע בכל הרמות (MS.CATCH, :62)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — הסיום עובר ב-finishAct (h160/kit160.js:52); הרובוט לא הגיע לסיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "אין זמן מת ואין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:62,66 — ברמה 1 הנתיב השני אוטומטי (auto: lv===1) והשיא הראשון מגיע אחרי 6.4 שנ': כל המשחקון הוא המתנה והקשה אחת" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:116 — הקשה מוקדמת מקבלת רק A.buzz(8): בלי צליל ובלי שינוי מראה; במחשב אין רטט, כלומר אין שום תגובה. זמן אמיתי: measure:profiles.pc.eventLog.inputCount=0 (לא נמדד)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:80-86 — אין נעילה; הנתיב מחכה לילד בלי הגבלה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:131 + src/game/h139/act3d.js:79 — מקהלה (chant), X.hit, X.quick עם הבזק, טקסט 'קול נוסף מצטרף', ניצוצות, ♪ נוסף בראש המסך" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:131-132 — בזמן: קול מצטרף + 'מדויק!'; מאוחר: 'השיר ממשיך' בלבד" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 — finishAct רק באירוע done" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "still:pc/09-end-budget.jpg + code:src/game/h162/voice162.js:59 — הכוהן, הבזיך והאברים מצוירים בדו־ממד על קנבס בתוך מלבן אפור שקוף; האברים הם אימוג'י 🦴 (act-shabbat.js:149)" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, מתכת, זהב)", "result": "fail", "evidence": "still:pc/07-play-early.jpg — המזבח קופסה לבנה חלקה; הבזיך עיגול צהוב עם עיגול אדום" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:148-150 — person() דו־ממדי, אימוג'י 🦴, disc" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/07-end-budget.jpg — הדמות המצוירת והכלי המורם ברורים" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:114 יוצר שני kohenMesh ב-laneA/laneB (world/grid.js:2454), אבל still:pc/07-play-early.jpg ו-still:phone/06-play-mid.jpg לא מראים אף אחד מהם; מה שרואים הוא דמות קנבס" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:62,66 — רמה 2 רק מבטלת את העוזר: עוד הקשה אחת, 3.2 שנ' אחרי הראשונה, אף פעם לא בו בזמן; רמה 3 מוסיפה חידון סדר של 4 אריחים במקום קבוע (act-shabbat.js:157) ושתי לחיצות על כפתור צד (:153)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:62 — CATCH, PHRASE, הרמת הכלי והרטט זהים בכל הרמות (act-shabbat.js:125,147)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:82,92 — אין עונש על מוקדם; אריח שגוי רק קופץ חזרה" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget' — לא צולמו רמות 2 ו-3" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:116 — הקשה מוקדמת בלי צליל" },
+        { "test_he": "צליל להצלחה ולמושלם, נבדלים", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:131 (chant מקהלה שגדלה עם מספר הקולות) מול :132 (רק צליל good של X.hit)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:117 — 'thud' לאריח שגוי (רמה 3); ברמות 1–2 אין טעות" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 finishAct" },
+        { "test_he": "צליל השיא ייחודי", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:130 'pop' גנרי, אותו pop של אריח נכון (:117); measure:profiles.pc.eventLog.sounds — pop ב-tGame 39296 ו-42614" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "unknown", "evidence": "guess — phrase (4 תווים, 0.8 שנ') ו-chant יכולים לחפוף; השתקה כללית לא נבדקה כאן" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:64-66 — makeMusafs מתעלם מ-n (מספר הביקור); הזמנים קבועים והאריחים באותו מקום (act-shabbat.js:157). רק שם הפרק בשיר משתנה לפי השבוע (:141)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:98 — הפלט רק voices; אין שיא אישי ואין תוצאה שנשארת בעולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשה רצופה מנצחת: אין מחיר להקשה מוקדמת",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:82 — if (L.waitFrom == null) { emit early; return 'early' } בלי שינוי מצב" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:116 — כל נגיעה בחצי המסך היא הקשה על הנתיב" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי הפסקה על שני הצדדים מקבל 'מדויק!' בכל נתיב ומסך זהב מלא, בלי להקשיב לשיר ובלי להסתכל על הכוהן.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הקשה מוקדמת צריכה מחיר שנראה: הכלי יורד והקול מתלכלך, והנתיב נועל את ה'זהב' עד המשפט הבא; או שהזהב ניתן רק להקשה ראשונה בתוך החלון.",
+      "retest_he": "הקשה כל 100ms על שני הצדדים מההתחלה: התוצאה לא 3 כוכבים ולא 'מושלם'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהילד פועל עליהם הם ציורים דו־ממדיים ואימוג'י, לא העולם",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:146-150 — מלבן אפור, person() קנבס, bazich() עיגולים, אימוג'י 🦴" },
+        { "type": "code", "ref": "src/game/h162/voice162.js:59 — person() ציור וקטורי" }
+      ],
+      "child_impact_he": "הילד רואה שני כרטיסים אפורים עם בובת נייר מעל מזבח תלת־ממדי. הכבשים, הדם והאברים לא קיימים בעולם, והכוהנים האמיתיים לא נראים. זה נראה כמו אבטיפוס.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h162/voice162.js:59 (person), src/game/h162/kit162.js:23 (bazich) — אותו דפוס קנבס בכל תחנות גל 6",
+      "fix_he": "להעביר את הפעולה לעולם: שני כוהני Meshy אמיתיים בשני צדי המזבח בפריים, כבש, מזרק עם דם, אברים על הכבש. מסגרת הזהב על הכוהן עצמו (הבזק/הילה), לא כרטיס.",
+      "retest_he": "צילום play-mid בטלפון ובמחשב: שני כוהנים תלת־ממדיים ומה שבידיהם נראים, בלי מלבנים מצוירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא המתנה של 6 שניות והקשה אחת",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:62 (A: 2 משפטים × 3.2 שנ'), :66 (נתיב ב auto ברמה 1)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds — שני 'pop' של שיא ב-tGame 39296 ו-42614, בלי שום קלט אחר נדרש" }
+      ],
+      "child_impact_he": "הילד מסתכל על כרטיס כמעט 7 שניות, מקיש פעם אחת, וזה נגמר. אין החלטה, אין סיכון ואין מה לשפר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה 1 שני נתיבים, ובכל נתיב כמה רגעים לאורך השיר (דם, הפשט, אברים, נסכים), כך שיש קצב ולא המתנה; חלון שמתכווץ ככל שהשיר מתקדם.",
+      "retest_he": "ספירת קלטים ברמה 1: לפחות 6 החלטות, ואין פער של יותר מ-2 שניות בלי מה לעשות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הרמות לא מוסיפות מיומנות והעזרה לא יורדת",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:62 — 'they never peak together': רמה 2 היא שתי הקשות בנפרד" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:157 — אריחי סדר היום תמיד באותו מקום ובאותו סדר" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:153 — הקטרת הבזיכים בכפתור צד, פעמיים" }
+      ],
+      "child_impact_he": "ברמה 2 עושים אותו דבר פעמיים. ברמה 3 עונים על חידון שזוכרים בעל פה אחרי פעם אחת, ולוחצים על כפתור. אין רגע שבו זה נהיה קשה באמת.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: שני שיאים חופפים או קרובים (צריך לעקוב אחרי שני הצדדים); רמה 3: בלי הרמת הכלי המוקדמת ובלי רטט, רק השיר; חלון שמתכווץ. הבזיכים בנגיעה בעולם, לא בכפתור.",
+      "retest_he": "טבלת רמות: כל רמה משנה פרמטר של המכניקה (CATCH, חפיפה, רמזים). צילומי רמה 2 ו-3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל ביקור זהה לגמרי",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:111 — n מועבר, אבל makeMusafs (m-shabbat.js:64-66) לא משתמש בו" }
+      ],
+      "child_impact_he": "בפעם השנייה הילד כבר יודע בדיוק מתי להקיש ומה הסדר. אין סיבה לחזור.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להשתמש ב-n: אורך משפטים שונה לפי פרק השיר של השבוע, סדר שיאים שונה, שיא אישי של 'קולות במקהלה'.",
+      "retest_he": "שני ביקורים רצופים: הזמנים או הסדר שונים, והשיא הקודם מוצג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה מוקדמת שקטה לגמרי במחשב",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:116 — רק A.buzz(8)" }
+      ],
+      "child_impact_he": "במחשב הילד לוחץ ולא קורה כלום. הוא לא יודע אם הלחיצה נקלטה, אם הוא מוקדם או אם המשחק תקוע.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "תגובה בעולם להקשה מוקדמת: הכוהן מסמן 'עוד לא', תו עמום, והכלי רועד מעט.",
+      "retest_he": "הקשה לפני השיא במחשב: יש תגובה נראית ושמיעה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המזבח והקרבן לא נראים כעבודה: קופסה לבנה ושני כתמי אור",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "guess", "ref": "המזבח הוא נכס עולם משותף; לא נבדק הקוד שלו" }
+      ],
+      "child_impact_he": "מוסף שבת הוא שני כבשים על המזבח, אבל על המזבח יש רק ערמת עצים קטנה. לא רואים את מה שהשיר מלווה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "כשהנתיב מגיע לשיא, הדם נזרק על קיר המזבח והאברים עולים למערכה בעולם, עם אש אמיתית.",
+      "retest_he": "צילום אחרי כל שיא: שינוי נראה על המזבח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל השיא הוא pop גנרי",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:130, :117" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.other=['whoosh','stamp','pop']" }
+      ],
+      "child_impact_he": "רגע השיא, הרגע החשוב במשחקון, נשמע כמו כל לחיצה אחרת.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "לסמן את השיא בצליל של כלי (מצלתיים או חצוצרה) שמתאים לשיר, לא pop.",
+      "retest_he": "יומן צלילים: לשיא שם צליל משלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה בצעד מושלם היא 'מדויק!' ולא 'מושלם!'",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:79 — X.quick(at, 'מדויק!')" }
+      ],
+      "child_impact_he": "כלל 64 מבקש את 'מושלם!' בכל צעד מושלם; כאן הילד מקבל מילה אחרת מזו שבשאר המשחק.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:79",
+      "fix_he": "לאחד את המילה בשכבת act3d.",
+      "retest_he": "צעד זהב בכל תחנת act3d: 'מושלם!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניצוצות בעולם רחוקים מהמקום שבו הילד מסתכל",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:131 — X.sparks ב-MS.duchan (x -8.5, z 0), לא ליד הנתיב" }
+      ],
+      "child_impact_he": "ההצלחה קורית בכרטיס, והחגיגה בעולם קורית במקום אחר, אולי מחוץ לפריים.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "הבזק וניצוצות על הכוהן ועל הכלי של הנתיב שנתפס.",
+      "retest_he": "רצף פריימים סביב הקשה בזמן: האפקט על הנתיב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון שהשיר הוא החוט: המשפט נסגר, הכוהן מרים את הכלי, ותפיסה בזמן מוסיפה קול למקהלה. שלושה ערוצים לאותו רגע (act-shabbat.js:124-131).",
+    "worst": "אפשר לנצח בהקשה רצופה בלי לשמוע ובלי להסתכל, ובכל מקרה ברמה 1 יש רק הקשה אחת אחרי 6 שניות המתנה.",
+    "prototype": "שני כרטיסים אפורים עם בובות נייר ואימוג'י 🦴 מעל מזבח קופסה; הכוהנים התלת־ממדיים לא בפריים; חידון אריחים וכפתור צד ברמה 3.",
+    "needs_live": [
+      "האם ילד שומע את סוף המשפט ומזהה אותו בלי לראות",
+      "עוצמה ושילוב של המקהלה הסינתטית וסוף המשפט, האם הם נערמים",
+      "זמן תגובה אמיתי בין הקשה ל'מדויק!'",
+      "האם ילד ירצה לשחק שוב",
+      "רמות 2 ו-3 לא צולמו"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השיר של הלויים מקושר לזריקת הדם ולהעלאת האברים, אבל לפי המשנה הלויים אומרים שירה בשעת ניסוך היין.",
+      "rule_or_source": "משנה תמיד ז, ג: 'שחה לנסך... ודברו הלוים בשיר'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה המכניקה דקה מדי: מחכים לשיא ומקישים, בלי מחיר על הקשה מוקדמת, כך שהקשה רצופה תמיד זוכה. הפעולה מצוירת בכרטיסים דו־ממדיים ולא בעולם, הרמות לא מוסיפות מיומנות, וכל ביקור זהה. הרעיון של השיר כחוט טוב, אבל זה עדיין אבטיפוס."
+}

@@ -1,0 +1,580 @@
+{
+ "row": "b159:b164=dam1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה: העקדה דורשת שתי לחיצות מוחזקות בבת אחת, ועכבר הוא אצבע אחת. לחיצה שמאל ואז ימין לא כופתת אף פעם",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:33 | code:src/game/h159/act-stations3.js:126,137 | code:src/game/h139/act3d.js:106-117"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום בתוך המשחקון",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:390-398 (לא נבדק ברובוט: הבדיקות נעשו בהליכה, act=null)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום מחוץ למשחקון, בהליכה לתחנה",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (st.phase=walk)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "code:src/game/h109/director.js:348,458 (הקנבס של act3d מסומן h109-ui ולכן המבט לא מתחיל) | code:src/game/h139/act3d.js:107-110 (הכפתור הימני נלקח כמגע עבודה) | measure:profiles.pc.controls.lookAroundWorks=false"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false | code:src/game/h109/director.js:399 (רק Esc בתוך מבט העל)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (שני כפתורי אגודל 'החזיקו' בפינות והוראה 'שני האגודלים' במחשב)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture)"
+    },
+    {
+     "test_he": "ממשק לא נשבר בגודל חלון אחר",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:105,156,173 (fit על resize)"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בגלגלת בתוך המשחקון וחזרה לעבודה בלי לאבד מצב",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:354-383,390-399 (ovEnter/ovLeave, כפתור '↩ חזרה לעבודה', Esc). לא הוכח בצילום"
+    },
+    {
+     "test_he": "זום החוצה בצביטה בתוך המשחקון",
+     "result": "fail",
+     "evidence": "code:src/game/h109/director.js:417 (hudEl חוסם צביטה על קנבס act3d) | code:src/game/h139/act3d.js:154"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה",
+     "result": "unknown",
+     "evidence": "guess: הרובוט לא בדק שליטה בתוך המשחקון; כל הבדיקות ב-walk"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר את החפץ הפעיל",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg | still:pc/08-play-mid.jpg | code:src/game/h159/act-stations3.js:112 + src/game/world/grid.js:2337 (הכוהן ב-(-45,-31.5) על הקו מהמצלמה (-40,-27) אל הכבש (-47,-33.5))"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (הכבש כמעט כולו מוסתר; הקבלה והזריקה מצוירות כקווים דו־ממדיים על הקנבס, act-stations3.js:155,158-164)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h159/act-stations3.js:118-119 (שינוי שוט רק במעבר שלב, אחרי שחרור)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:1021 (endAt pull-back); אין צילום סיום: measure:profiles.pc.play.ended=false"
+    }
+   ]
+  },
+  "10": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (עקדה)",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:137 (השחרור מתיר את הרגל לפי מקום השחרור, לא לפי מקום הלחיצה: אצבע אחת כופתת את שתיהן)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (הולכה)",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:64-68 + בדיקת המודל: 8 הקשות מהירות (0.05–0.1 ש') = 0 שפיכות ו-40 נקודות בלי יישור; צעדים 'זהירים' כל 0.2–1 ש' שופכים"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (זריקה)",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:169-172 + m-dam.js:73-80,93 (גרירה אופקית מתחת לבסיס הקרן נותנת h=0: 40 נקודות בכל רמה, גם עם הרוח של רמה 3; בדיקת המודל: gift=40, woke=false)"
+    },
+    {
+     "test_he": "אין תגמול על כישלון",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:83,88 + act-stations3.js:122 (כל פסול נותן +10 בלי גבול; 10 פסולים = 100 נקודות, חצי מהמקסימום ברמה 2)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה, התנגשויות לפי הצורה",
+     "result": "unknown",
+     "evidence": "guess: אין צילום של ההולכה והזריקה; הכוס היא גליל (act-stations3.js:113)"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "unknown",
+     "evidence": "needs_live"
+    }
+   ]
+  },
+  "12": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/world/grid.js:2334-2339 (כתובת בספר: טבעות בצפון המזבח) | still:pc/07-play-early.jpg (אבל בפריים רק רצפה חשוכה, בלי המזבח)"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:180-186 (כל קבוצת המשחקון, כולל הכבש, המסך, המזרק והכוהן, יוצאת מהסצנה). לא הוכח בצילום: measure:profiles.pc.play.ended=false"
+    },
+    {
+     "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/h159/act-stations3.js:159 (החוט מוזהב רק על הקנבס הדו־ממדי) | code:src/game/h159/world159.js:35 (רק סרטון קצר); אין סימן בעולם לזריקות"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:120 (שמירת ביניים רק בשלב הזריקה; עקדה, קבלה והולכה מתחילים מחדש)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:88 (חוות פסול) | code:src/game/h159/m-dam.js:121 (שחזור שוכח את הפסול)"
+    }
+   ]
+  },
+  "16": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] , pageErrors=[] ; profiles.phone.pageErrors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות ולא נותנות יתרון",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:64-68 (הקשות מהירות בהולכה הן הדרך הבטוחה)"
+    },
+    {
+     "test_he": "רענון וכניסה חוזרת לא נותנים תגמול כפול",
+     "result": "fail",
+     "evidence": "code:src/game/h159/m-dam.js:117-121 + kit159.js:35 + act-stations3.js:150 (השחזור לא שומר pasul ו-feat: אחרי פסול ויציאה/רענון מקבלים 3 כוכבים, עליית רמה והישג)"
+    },
+    {
+     "test_he": "כניסה חוזרת אחרי סיום",
+     "result": "pass",
+     "evidence": "code:src/game/h164/plan164.js:148 (delete s.mid[k] בסוף)"
+    },
+    {
+     "test_he": "מצבי קצה נבדקו ברובוט",
+     "result": "unknown",
+     "evidence": "measure:v2.errors=['edge cases skipped: row time budget'] ; levels[רמה 2,3].skipped"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "במחשב אי אפשר לעבור את העקדה בדרך הרגילה: צריך להחזיק שני צדדים בבת אחת, ועכבר הוא אצבע אחת",
+   "dim": 5,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:33"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:126,137,154"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106-117"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.internalCalls=true, drivenBy=none (הרובוט עבר את העקדה רק בקריאה פנימית)"
+    }
+   ],
+   "child_impact_he": "ילד במחשב לוחץ שמאל, ואז ימין. בכל לחיצה הרגל השנייה משתחררת. המשחקון לא מתחיל אף פעם, וההוראה מדברת על 'שני האגודלים'.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:106-117",
+   "fix_he": "במחשב: לחיצה על רגל כופתת אותה עד שכופתים גם את השנייה (מצב 'דביק' לעכבר), או מקש לכל רגל. לבדוק כל משחקון בשלב ב שדורש שתי החזקות בבת אחת.",
+   "retest_he": "בעכבר בלבד, בלי קריאות פנימיות: לחיצה שמאל, שחרור, לחיצה ימין: מגיעים למסך הפשתן.",
+   "needs_live": true
+  },
+  {
+   "title_he": "העקדה נעקפת באצבע אחת: לוחצים בצד שמאל, גוררים לצד ימין ומשחררים, והרגל השמאלית נשארת כפותה",
+   "dim": 10,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:137 (foldLeg לפי f.x בשחרור)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:33"
+    }
+   ],
+   "child_impact_he": "המיומנות 'שתי ידיים יחד' לא נדרשת. בטלפון, אגודל שגולש מעבר לאמצע משאיר רגל 'כפותה' בלי שמחזיקים אותה.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לשמור בתפקיד האצבע את הרגל שנלקחה בלחיצה (f.data.leg) ולשחרר אותה בדיוק.",
+   "retest_he": "לחיצה בשמאל, גרירה לימין, שחרור, הקשה בימין: העקדה לא נגמרת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הזריקה נעקפת: משיכה אופקית בתחתית המסך, מתחת לקרן, נותנת 40 בכל רמה, והחוט והרוח לא משנים כלום",
+   "dim": 10,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:169-172"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:73-80,93"
+    },
+    {
+     "type": "code",
+     "ref": "בדיקת המודל: strokeAt(u,0) מ-1- עד 1 ברמה 3 → strokeEnd()=40, woke=false"
+    }
+   ],
+   "child_impact_he": "השחקן הבוגר מגלה מהר שאין סיכון: מושכים קו ישר נמוך וזהו. האתגר המרכזי (מתחת לחוט, נגד הרוח) נעלם, ואין צורך להתקרב לקיר המזבח.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לדרוש שהמשיכה תעבור על דופן המזבח בין היסוד לחוט (גובה מינימלי), ולמדוד את הקשת סביב הקרן ולא רק הרחבה לשני הצדדים.",
+   "retest_he": "משיכה אופקית מתחת לבסיס הקרן: 'לא על הדופן', 0 או 10 נקודות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכוהן של המשחקון עומד בדיוק בין המצלמה לכבש ומסתיר אותו בעקדה ובקבלה",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:112"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js:2337 (cam.ring)"
+    }
+   ],
+   "child_impact_he": "הילד רואה גב של כוהן ואת הקרניים של הכבש מאחוריו. את הרגליים שהוא כופת הוא לא רואה. זה שובר את כלל 13 של בעל המשחק.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "להזיז את הכוהן לשליש השמאלי של הפריים (או לסובב את השוט) כך שהכבש והמסך פנויים.",
+   "retest_he": "צילום העקדה והקבלה במחשב ובטלפון: הכבש כולו גלוי.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור ימני בתוך המשחקון לא מסתכל סביב; הוא נלקח כמגע עבודה (כופת רגל, מתחיל משיכה)",
+   "dim": 5,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:348,458"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107-110,154,158"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.lookAroundWorks=false"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב בכפתור ימני מבצע פעולה בלי כוונה, למשל משיכה בזריקה שמסתיימת בפסול.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107",
+   "fix_he": "ב-act3d להתעלם מ-button!=0 בעכבר ולהעביר אותו למבט של הבמאי, או להוציא את קנבס act3d מהבדיקה hudEl. זה פער 1 ב-shared.md.",
+   "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מסובבת מבט ולא משנה את מצב המשחקון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בהולכה הקשות מהירות הן הדרך הבטוחה: הנדנוד מתבטל, אין צורך ליישר, ו'צעד זהיר' דווקא שופך",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:55-57,64-68"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:128"
+    },
+    {
+     "type": "code",
+     "ref": "בדיקת המודל ברמה 2: מרווח 0.05/0.1 ש' → lost=0, 40 נק'; מרווח 0.2/0.3/1.0 ש' → lost=1"
+    }
+   ],
+   "child_impact_he": "ילד במחשב, שבלאו הכי לא יכול להחזיק יישור ולצעוד בבת אחת, לומד ללחוץ 8 פעמים מהר. המיומנות של ההליכה הזהירה מתהפכת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לחייב מרווח מינימלי בין צעדים (צעד מהיר מדי לא נספר), ולחשב שפיכה גם אחרי הצעד האחרון עד שהכלי נרגע.",
+   "retest_he": "8 הקשות מהירות: לפחות שפיכה אחת או צעדים שלא נספרים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "חוות פסול: כל חציית חוט ברמות 2–3 נותנת +10 לניקוד הכללי, בלי גבול",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:83,88"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:122"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:80 (X.hit על כל אירוע score)"
+    },
+    {
+     "type": "code",
+     "ref": "בדיקת המודל: 10 פסולים → pts=100 מתוך max=200"
+    }
+   ],
+   "child_impact_he": "ילד בן 13 מגלה שטעות משלמת: חוצה את החוט שוב ושוב ומקבל נקודות כל שתי שניות.",
+   "systemic": false,
+   "layer": "other",
+   "shared_code": null,
+   "fix_he": "פסול לא נותן נקודות (או רק בפעם הראשונה), והניקוד של המשחקון חסום ב-max.",
+   "retest_he": "5 פסולים ברצף: הניקוד הכללי לא עולה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "השחזור אחרי יציאה או רענון שוכח את הפסול ואת הכשל בהישג: אחרי פסול מקבלים 3 כוכבים, עליית רמה והישג",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:117-121"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/kit159.js:35"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:150"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:142,145"
+    }
+   ],
+   "child_impact_he": "מי שקיבל פסול יוצא אחרי הקרן הראשונה וחוזר, והמשחק שוכח את הטעות. יחד עם חוות הפסול אפשר להגיע למסך 'מושלם!' המלא.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "לשמור בתמונת הביניים גם pasul, feat, record ו-lost, ולשחזר אותם.",
+   "retest_he": "פסול, סיום קרן, רענון, סיום: 2 כוכבים לכל היותר ובלי הישג.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אין מקלדת בתוך המשחקון, והממשק במחשב הוא כפתורי אגודל של טלפון",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:399"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לא מוצא קיצור אחד, ורואה 'החזיקו' ו'שני האגודלים'. זה מרגיש כמו אפליקציה מוגדלת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:153-158",
+   "fix_he": "שכבת מקלדת ב-act3d (למשל A/D לשתי ידיים, רווח לצעד) וטקסט הוראה לעכבר כשהמכשיר הוא מחשב.",
+   "retest_he": "במחשב: ההוראה מדברת על עכבר, ומקשים מבצעים את הפעולות הבסיסיות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בדרך לתחנה במחשב הגלגלת, הכפתור הימני והמקשים לא מזיזים את המצלמה; בתוך המשחקון הזום קיים רק בקוד ולא נבדק",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, st=walk|dam1|null"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:390-398"
+    }
+   ],
+   "child_impact_he": "בדרך לתחנה ילד מגלגל ולא קורה כלום. אנחנו לא יודעים בוודאות שהזום בתוך המשחקון באמת עובד.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/main.js:434-439 / twin.js (פער 2 ב-shared.md)",
+   "fix_he": "גלגלת ב-twin בהליכה; וברובוט: לבצע את בדיקות השליטה אחרי שהמשחקון נוחת (act!=null).",
+   "retest_he": "גלגלת בהליכה ובתוך המשחקון: dist גדל ויש 'חזרה לעבודה'.",
+   "needs_live": true
+  },
+  {
+   "title_he": "עומס סטטי גבוה: במחשב 2.34 מיליון משולשים ו-259 קריאות ציור, בטלפון 1.17 מיליון משולשים",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[0]: calls=259, triangles=2335220; load[1]: 247 / 2040486"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[0]: calls=144, triangles=1170372"
+    }
+   ],
+   "child_impact_he": "בטלפון זול זה עלול לגמגם. בלי בדיקה במכשיר אמיתי זו רק אינדיקציה.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לבדוק במכשיר; אם יש פגיעה, להוריד דמויות ובניינים רחוקים בזמן משחקון (LOD).",
+   "retest_he": "FPS בטלפון אנדרואיד אמיתי בזמן הקבלה וההולכה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שום עקבה של העבודה לא נשארת בעולם: החוט המוזהב מצויר רק על הקנבס, ובסוף הכול יורד",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/act-stations3.js:159"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:180-186"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h159/world159.js:35"
+    }
+   ],
+   "child_impact_he": "אחרי המשחקון ילד שמסתכל על המזבח לא רואה את מה שעשה על הקרנות.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "סימן עדין שנשאר על הקרן (הדם כחומר כהה, לפי DAM25 באיפיון) עד סוף המשמרת.",
+   "retest_he": "זום החוצה אחרי הסיום: רואים את הקרנות שנזרקו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "יציאה באמצע לפני הזריקה מוחקת את העקדה, הקבלה וההולכה, ואם הניקוד שלהן כבר נשמר אפשר לקבל אותו שוב",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h159/m-dam.js:120"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:80"
+    },
+    {
+     "type": "guess",
+     "ref": "לא ידוע מתי הניקוד הכללי נשמר"
+    }
+   ],
+   "child_impact_he": "ילד שיוצא באמצע ההולכה חוזר לעקדה. ייתכן שיקבל את נקודות הקבלה פעמיים.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "תמונת ביניים גם אחרי 'received', או לא לזכות בנקודות עד סוף המשחקון.",
+   "retest_he": "יציאה באמצע ההולכה ורענון: הניקוד הכללי לא כולל את הקבלה פעמיים.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "המודל נקי ודטרמיניסטי: אין מזל, אין טיימר, הזרם נע בסינוס קבוע, ויש מבט על עם 'חזרה לעבודה' בגלגלת (director.js:390).",
+  "worst": "במחשב המשחקון נתקע בצעד הראשון: העקדה דורשת שתי החזקות בבת אחת, ובעכבר אי אפשר. גם שלושת השלבים האחרים נעקפים: הקשות מהירות בהולכה, קו נמוך בזריקה, ופסול שמשלם נקודות.",
+  "prototype": "הקבלה והזריקה הן קווים ומלבנים על קנבס דו־ממדי מעל רצפה חשוכה. הכוהן מסתיר את הכבש, ואין מקלדת ואין מבט בכפתור ימני.",
+  "needs_live": [
+   "האם הגלגלת בתוך המשחקון באמת מוציאה לזום ומחזירה (הרובוט בדק רק בהליכה)",
+   "העקדה בעכבר אמיתי ובמסך מגע אמיתי",
+   "תחושת המשקל וההולכה",
+   "FPS בטלפון עם 1.17 מיליון משולשים",
+   "רמות 2 ו-3 (הרובוט דילג)",
+   "מצבי קצה: רענון, יציאה וכניסה (הרובוט דילג)",
+   "צילומי סיום וכלל 69 בפועל"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "ברמה 1 יש רק מתנה אחת (קרן מזרחית־צפונית) והמשחקון נגמר בלי הקרן השנייה ובלי השיריים, ואילו המקור הוא שתי מתנות שהן ארבע ושיריים על יסוד דרומי",
+   "rule_or_source": "זבחים ה, ד: 'שתי מתנות שהן ארבע'; תמיד ד, א (מצוטט ב-m-dam.js:2-3); קוד: m-dam.js:24",
+   "verified": false
+  },
+  {
+   "claim_he": "זריקה מתחת לבסיס הקרן, שלא נוגעת בדופן המזבח, נחשבת מתנה כשרה",
+   "rule_or_source": "מידות ג, א (חוט הסיקרא מבדיל בין דמים עליונים לתחתונים); קוד: act-stations3.js:171",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "במחשב המשחקון חסום כבר בעקדה, כי צריך שתי החזקות בבת אחת ועכבר הוא אצבע אחת. כל אחד מהשלבים נעקף בלי המיומנות: גרירה אחת בעקדה, הקשות מהירות בהולכה, קו נמוך בזריקה, ופסול שנותן נקודות. השחזור גם שוכח את הפסול. הכוהן מסתיר את הכבש, ואין מבט בכפתור ימני ואין מקלדת. לא מאושר."
+}

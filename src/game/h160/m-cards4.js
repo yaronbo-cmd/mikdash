@@ -33,7 +33,7 @@ export function makeChatat(o = {}) {
     if (what === 'dip') { if (M.step !== 'dip') return 'wait'; if (!M.wiped) M.unwiped++; M.step = 'stroke'; M.emit({ k: 'dip' }); return 'ok'; }
     if (what === 'stroke') {
       if (M.step !== 'stroke') return 'wait';
-      if (horn !== M.horn()) { M.wrongHorn++; M.emit({ k: 'shake', horn }); return 'wrong'; }
+      if (horn !== M.horn()) { M.wrongHorn++; M.feat = false; M.emit({ k: 'shake', horn }); return 'wrong'; }
       M.gifts.push(horn); M.step = 'wipe'; M.wiped = false; M.emit({ k: 'gift', horn, n: M.gifts.length });
       return 'ok';
     }

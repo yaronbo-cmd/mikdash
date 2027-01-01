@@ -1,0 +1,266 @@
+{
+  "row": "b160:b164=ama1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על פיר פותח אותו, קליק על חץ מסמן, החלקה וגרירה ארוכה מתקנות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:169-177 — הקליק עובד, אבל כפתור ימני עושה בדיוק את מה שעושה השמאלי (claim לא בודק את f.button), והתיקון נקלט בכל מקום במסך" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בעמדה, במצב הליכה). בתוך המשחקון הגלגלת מחוברת בקוד (code:src/game/h109/director.js:390-397), אבל הרובוט לא בדק אותה בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:155-158 — שכבת הקנבס של המשחקון בולעת את הכפתור הימני (התפריט נחסם, אבל אין מבט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חיצים, WASD, רווח, Esc); אין שום מאזין מקלדת במשחקון (code:src/game/h160/act-lishkot4.js:163-190)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — פס אפור דו־ממדי עם 4 מלבנים ממוספרים מעל צילום אוויר, ושורת הוראה ארוכה שמתכווצת לגופן זעיר" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:101 (fit בכל resize) ו-src/game/h160/act-lishkot4.js:162 (מיקום הפירים מחושב מרוחב המסך)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 הגלגלת מחוברת; הצביטה חסומה על שכבת הקנבס (shared.md §2); בזמן ההמתנה או במבט העל הקנבס עדיין מקבל קליקים (code:src/game/h139/act3d.js:107-108 מול director.js:1179). הרובוט לא בדק זום בתוך המשחקון" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h109/director.js:146 — המצלמה כבר במרחק 1215 (grid.js:2428), כל שלב בגלגלת מרחיק אותה עד ~3000 ומנמיך אותה לאופק, ומבט העל (director.js:358-362) קרוב יותר מהעמדה. הפס הדו־ממדי נשאר באותו מקום על המסך ואינו קשור לעולם (guess לגבי המראה)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — הפס תופס כ-90% מהרוחב והפירים ברורים (אבל הוא ציור דו־ממדי, לא חפץ בעולם)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:162 (X.kohen(false)); still:pc/08-play-mid.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:168 — זווית קבועה אחת לכל המשחקון" },
+        { "test_he": "משיכה לאחור בסוף יחידה ורואים מה נבנה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:353 ו-:430-434 — הסיום חוזר לאותה זווית אוויר בדיוק; אין אמה בעולם לראות (grep: אין רשת/מודל של אמה מחוץ למשחקונים הישנים)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה, משקל מורגש", "result": "na", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 — אין למשחקון אף חפץ תלת־ממדי (אין build), הכל מצויר על קנבס" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (חיפוש בינארי ותיקון)", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:72-76 — סימון שגוי לא עולה כלום מלבד ניקוד; אפשר להקיש על כל החיצים בלי לפתוח אף פיר ולסיים ב-2 כוכבים; ניחוש ראשון מוצלח בלי פתיחות = 'מדויק!' ומשחקון מושלם" },
+        { "test_he": "התיקון דורש פעולה במקום התקלה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:171,175-177 — לחיצה ארוכה או 3 החלקות בכל מקום במסך; ברמות 1-2 התקלה תמיד סתימה (m-mayim.js:63) אז תמיד מחליקים" },
+        { "test_he": "הרמז לא פותר את החידה במקום הילד", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:62-63,69 — ברמה 3 בדליפה (n אי־זוגי) הכתם הרטוב מסמן בדיוק את הקטע התקול: סימון מיידי בלי פתיחות" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/08-play-mid.jpg; code:src/game/world/grid.js:2428 — מבט אוויר קבוע על הר הבית ופס מצויר מעליו; האמה מעיטם לא קיימת בעולם, והכיוון 'עיטם ⟵ / ⟵ העזרה' הוא כיוון מסך ולא דרך אמיתית" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 (אין build ואין out); src/game/h164/pack164.js:353 — שורת הסיום 'המים זורמים באמה' על צילום שאין בו אמה ולא מים" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 — המשחקון לא יוצר שום כלי, עגורן או פיגום (וגם שום דבר שנשאר); act3d מסיר את קבוצת המשחקון בסוף (src/game/h139/act3d.js:184-191)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:56 — אין snapAt למשחקון הזה, אז רענון מתחיל מחדש (הפסד קטן, משחקון קצר)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:67,72-78 — open מתעלם מפיר פתוח, mark ו-fix עובדים רק בשלב שלהם, finish פעם אחת (kit160.js:57)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess — אין רצף פריימים (bursts ריק)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone.consoleErrors=[] pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:67 (פיר פתוח לא נפתח שוב) — בדיקת הקצה של הרובוט דולגה (meta.v2.errors: edge cases skipped)" },
+        { "test_he": "רענון באמצע לא שובר מצב ולא נותן יתרון", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:62 + src/game/h158/kit158.js:8 — מקום התקלה תלוי רק במספר המשחקים שהסתיימו; רענון אחרי פתיחת פירים מחזיר אותה תקלה: מסמנים ישר ומקבלים מושלם" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget'; v2.errors — reentry ו-edge לא צולמו" },
+        { "test_he": "קלט בזמן שהמשחקון ממתין (מבט על / המתנה) לא משנה מצב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-108 (dn בודק רק landed/finished) מול src/game/h109/director.js:1179 (update לא רץ בהמתנה) — קליק על פיר בזמן ההמתנה פותח אותו בלי שהציור מתעדכן" }
+      ]
+    },
+    "1": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "2": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "3": { "score": null, "na_reason_he": "לא בתחום של בודק ב (דיווחתי ממצא S1 אחד עם ראיה)", "tests": [] },
+    "4": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "7": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "8": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "9": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "11": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "13": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "14": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] },
+    "15": { "score": null, "na_reason_he": "לא בתחום של בודק ב", "tests": [] }
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לסיים בלי חיפוש: מנחשים את המקום, ניחוש מוצלח = מושלם",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:72-76" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:172" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שלא צריך לפתוח פירים: מקישים על החיצים אחד אחרי השני עד שיוצא 'נמצא!'. אין עונש מלבד ניקוד, והמשחקון נגמר ב-2 כוכבים בלי לחשוב. ניחוש ראשון מוצלח (1 מ-4 ברמה 1, 1 מ-8 ברמות 2-3) נותן 'מדויק!' ומסך מושלם במזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לנעול את הסימון עד שהשחקן פתח מספיק פירים כדי לדעת (פיר זורם ופיר יבש סמוכים), או שסימון שגוי עולה 'פתיחה' ומראה בעולם את המים נעצרים. בלי פתיחות אין זהב.",
+      "retest_he": "סימון בלי אף פתיחה: לא מתקבל או לא מעבר ל'טוב'. 8 סימונים שגויים ברצף: אין סיום ב-2 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האמה והפירים הם ציור שטוח על המסך, אין שום חפץ תלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:182,184 (A.rr מלבנים על קנבס; אין build למשחקון)" }
+      ],
+      "child_impact_he": "הילד רואה פס אפור ו-4 מלבנים ממוספרים מרחפים מעל צילום אוויר של הר הבית. אין תעלה, אין אבן, אין מים, אין כוהן. זה נראה כמו תרשים ולא כמו עבודה בעולם.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:62 (draw על קנבס act3d בכל משחקוני גל 4)",
+      "fix_he": "לבנות קטע אמה אמיתי בעולם (תעלה מאבן עם פירים ומכסים), מצלמה לאורכו, ופתיחת פיר שמראה מים או יובש בעולם.",
+      "retest_he": "צילום מחשב וטלפון: הפירים והתעלה הם מודל תלת־ממדי עם חומר אבן ומים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התיקון לא דורש מקום: לחיצה ארוכה או 3 החלקות בכל מקום במסך",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:171,175-177" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:63" }
+      ],
+      "child_impact_he": "אחרי 'נמצא!' מחליקים 3 פעמים איפה שרוצים. ברמות 1 ו-2 זו תמיד סתימה, אז אין שום החלטה. ברמה 3 מנסים לחיצה ארוכה ואז החלקה, ועדיין מסיימים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "התיקון נקלט רק על מקום התקלה, והסוג (סתימה או דליפה) צריך להופיע גם ברמה 2 כדי שתהיה החלטה.",
+      "retest_he": "החלקה רחוקה מהתקלה לא נספרת; ברמה 2 יש גם דליפות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 הכתם הרטוב מגלה בדיוק איפה הדליפה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:62-63,69" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:183" }
+      ],
+      "child_impact_he": "בדליפה n תמיד אי־זוגי, אז הכתם תמיד מעל הקטע התקול. הילד מסמן ישר, בלי פתיחות, ומקבל זהב. הרמה הקשה הופכת לקלה ביותר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הכתם יהיה רמז חלקי (טווח של 2-3 קטעים) או גם במקום מטעה, כמו שההערה בקוד עצמה אומרת: 'רמז, לא הוכחה'.",
+      "retest_he": "רמה 3 בדליפה: סימון בלי פתיחות לא מקבל זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מחזיר את אותה תקלה: מציצים, מרעננים, מסמנים ישר",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:62" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:8" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:56 (אין snapAt לאמת המים)" }
+      ],
+      "child_impact_he": "מקום התקלה תלוי רק בכמה פעמים סיימו את המשחקון. פותחים את כל הפירים, מרעננים, ומסמנים ישר: מושלם. גם אותו סדר תקלות לכל הילדים (ביקור ראשון ברמה 1 תמיד בין פיר 3 לפיר 4), אז ילדים יעבירו את התשובה זה לזה.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h158/kit158.js:8 (visitOf סופר רק משחקים שהסתיימו)",
+      "fix_he": "לשמור את מצב המשחקון באמצע (snapAt על shaft ו-found), או לקדם את מונה הביקור כבר בכניסה; לערבב את סדר התקלות לפי שחקן.",
+      "retest_he": "פתיחת פירים, רענון, כניסה: או שהפתיחות נשמרו (ונספרות), או שהתקלה זזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במבט על ובהמתנה שכבת המשחקון עדיין לוקחת קליקים וחוסמת את סיבוב העולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-108,155-157" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179" },
+        { "type": "code", "ref": "src/game/h109/director.js:437" }
+      ],
+      "child_impact_he": "בזמן שהמשחק אומר 'ממתין', קליק על פיר פותח אותו בשקט והציור לא מתעדכן. במבט העל הקנבס השקוף מכסה את כל המסך, אז גרירה וגלגלת לא מגיעות לעולם: מבט העל הוא תמונה קפואה, וחוזרים רק בכפתור או ב-Esc.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155 (pointer-events:auto קבוע על כל המסך)",
+      "fix_he": "act3d יכבה את pointer-events של הקנבס (ויתעלם מ-dn) כשהבמאי במבט על או בהמתנה, ויחזיר אותם בחזרה לעבודה.",
+      "retest_he": "גלגלת עד מבט על, גרירה מסובבת את העולם, קליק על פיר לא משנה את 'פתיחות'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הזום החוצה לא הגיוני כשהמצלמה כבר רחוקה 1215 יחידות, והפס לא זז איתה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2428" },
+        { "type": "code", "ref": "src/game/h109/director.js:146" },
+        { "type": "code", "ref": "src/game/h109/director.js:358-362" },
+        { "type": "guess", "ref": "איך זה נראה בפועל: הרובוט בדק גלגלת רק במצב הליכה" }
+      ],
+      "child_impact_he": "כל קליק בגלגלת מרחיק את המצלמה עוד ומנמיך אותה לאופק, ואז מבט העל קופץ דווקא קרוב יותר. הפס המצויר נשאר תלוי באותו מקום על המסך, אז הזום לא מראה שום קשר בין המשחק לעולם.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "עמדת עבודה קרובה לאמה עצמה (בעולם), כך שהזום החוצה יראה את האמה כולה ואת הדרך מעיטם להר.",
+      "retest_he": "גלגלת 3 קליקים ואחורה: המטרה בפריים והמצלמה חוזרת לאותה עמדה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שליטה במחשב: כפתור ימני כמו שמאלי, אין מבט סביב, אין מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:169-172 (claim לא בודק f.button)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:103,158" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; keys[*].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב בכפתור ימני פותח פיר בטעות, וזה נספר כפתיחה ומוריד ניקוד. אין קיצור מקלדת לשום דבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107 (dn לא מבדיל בין כפתורים; הקנבס חוסם את המבט של הבמאי, shared.md §2)",
+      "fix_he": "act3d: כפתור ימני תמיד הולך למבט של הבמאי ולא ל-claim; מקשי מספרים לפתיחת פירים, Enter לסימון.",
+      "retest_he": "גרירה ימנית במשחקון מסובבת את המבט ולא משנה את 'פתיחות'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעמדה במחשב: גלגלת, כפתור ימני וחיצים לא עושים כלום",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; lookAroundWorks=false; keys[arrows,wasd].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" }
+      ],
+      "child_impact_he": "ליד העמדה, לפני שהמשחקון מתחיל, הילד במחשב לא יכול להתרחק, להסתכל סביב או ללכת במקלדת. בטלפון הצביטה כן עובדת (phone/03-pinch-zoom-out.jpg).",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/main.js:509 (shared.md §2, §9.2)",
+      "fix_he": "גלגלת וכפתור ימני במצב הליכה במחשב, כמו הצביטה בטלפון; WASD וחיצים להליכה.",
+      "retest_he": "באותה עמדה: גלגלת 5 קליקים מרחיקה פי 5 וחוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם, וצילום הסיום טוען 'המים זורמים' על הר בלי אמה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:353,430-434" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:163-190 (אין build ואין out)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "בסוף הילד רואה את אותו צילום אוויר כמו קודם, עם שורה שהמים זורמים. אין מים, אין אמה, אין שינוי. כלל 55 ('שום תווית לא טוענת דבר') וכלל 18 (משיכה לאחור לרואים מה עשית) לא מתקיימים.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:341-358 (DELIV, אותה תבנית לכל הלשכות)",
+      "fix_he": "האמה המתוקנת נשארת בעולם עם מים זורמים עד הכיור בעזרה, וצילום הסיום מראה אותה.",
+      "retest_he": "אחרי סיום וטעינה מחדש: מבט על מראה את האמה עם מים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התחלה איטית של החלקה בעכבר נספרת כ'סיד' שגוי",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:175-176" } ],
+      "child_impact_he": "מי שלוחץ ומחזיק רגע לפני שהוא גורר (או גורר בעיקר למעלה ולמטה) מקבל אחרי 0.9 שנייה 'לא זה התיקון' והניקוד יורד, בלי שהתכוון.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לבטל את הלחיצה הארוכה אחרי תזוזה של 15 פיקסלים בכל כיוון.",
+      "retest_he": "גרירה איטית של 70 פיקסלים: נספרת החלקה ולא סיד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי במבט האוויר גבוה פי 2-4 מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=1388, triangles=1141018" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=2757, triangles=2278794" }
+      ],
+      "child_impact_he": "כל העיר מצוירת מלמעלה בזמן המשחקון. בטלפון חלש זה עלול לגמגם. לא מוכח בלי מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "רמות פירוט (LOD) לעיר ולבתים במבט אוויר, או עמדת עבודה קרובה.",
+      "retest_he": "renderer.info בטלפון: עד 300 קריאות ציור ו-500 אלף משולשים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי: חיפוש בינארי אמיתי עם יעד פתיחות לפי log2, בלי טיימר, ואין ניקוד כפול על הקשות חוזרות.",
+    "worst": "אפשר לנצח בלי המיומנות: מקישים על החיצים עד שמצליחים, והתיקון נקלט בכל מקום במסך.",
+    "prototype": "כל המשחקון הוא תרשים דו־ממדי על קנבס מעל צילום אוויר קבוע: אין אמה, אין מים, אין כוהן, ושום דבר לא נשאר בעולם.",
+    "needs_live": [
+      "האם אפשר לסיים בפועל: הרובוט לא שיחק (play.drivenBy=none, timedOut, אין אירועים)",
+      "גלגלת וזום בתוך המשחקון במחשב, ואיך נראה ההתרחקות ממצלמה במרחק 1215",
+      "קליקים בזמן מבט על והמתנה",
+      "רענון באמצע וכניסה חוזרת (בדיקת הקצה דולגה)",
+      "רמות 2 ו-3 (לא צולמו)",
+      "קצב פריימים בטלפון במבט האוויר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מסמן 'יומא לא, א ✓' לאמה מעיטם אל העזרה עם פירים, סתימה ודליפה. ביומא לא, א כתוב רק 'עין עיטם גבוה מקרקע עזרה עשרים ושלש אמות'. הפירים, הסתימה והדליפה הם המחשה ולא מסומנים ככאלה במשחק.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; יומא לא, א",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה כל העבודה היא תרשים דו־ממדי מעל צילום אוויר, בלי אמה בעולם ובלי שום דבר שנשאר. אפשר לסיים בניחוש ובהחלקות בכל מקום, והמחשב חסר מבט בכפתור ימני ומקלדת. הרובוט לא שיחק את המשחקון ולא צילם רמות 2-3 ומצבי קצה, אז חלק מהממצאים מהקוד בלבד."
+}

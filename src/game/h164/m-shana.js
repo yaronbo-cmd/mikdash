@@ -266,7 +266,7 @@ export function makePesach2(o = {}) {
 export const SUSPECT = Object.freeze({ sandal: 'floor', shoe: 'floor', tefillin: 'niche', amulet: 'niche', hem: 'peg' });
 export const stripOf = (lv) => (lv === 1 ? ['sandal', 'tefillin', 'amulet'] : lv === 2 ? ['hem', 'shoe', 'tefillin', 'sandal', 'amulet'] : ['tefillin', 'tunic', 'hem', 'amulet', 'shoe', 'sandal']);
 export const LSHEM = Object.freeze(['לשם ארץ ישראל', 'לשם כרכים המוקפים לה', 'לשם בבל ולשם מדי ולשם המדינות הרחוקות']);   // (Shekalim 3:4)
-export const KP = Object.freeze({ BRIM: 0.97, OVER: 0.03, ANS: 0.6, RSG_T: 1.3, RSG_A: 0.55, RSG_B: 0.85 });
+export const KP = Object.freeze({ SPILL: 5, BRIM: 0.97, OVER: 0.03, ANS: 0.6, RSG_T: 1.3, RSG_A: 0.55, RSG_B: 0.85 });
 /** the order of the bigs for small א, ב, ג: cyclic from the one left uncovered (Rambam Shekalim 2:5–6) */
 export const orderOf = (start) => [start, (start + 1) % 3, (start + 2) % 3];
 export const ROADS = Object.freeze(['north', 'south', 'west', 'east']);
@@ -341,11 +341,12 @@ export function makeKupot(o = {}) {
   M.pick = (b) => {
     if (M.phase !== 'pick' || b < 0 || b > 2) return null;
     if (M.covered[b]) { M.emit({ k: 'covered', b }); return 'covered'; }
+    if (b !== M.order[M.ki]) { M.orderErr++; M.emit({ k: 'notThis', b, small: M.ki }); return 'notThis'; }   // (bodkim 20: the wrong box is refused at once; it was let through and wiped only after the filling)
     M.src = b; M.lvl = 0; M.phase = 'fill'; M.emit({ k: 'scoop', b, small: M.ki }); return 'ok';
   };
   M.pour = (dq) => {
     if (M.phase !== 'fill') return null; M.lvl += Math.max(0, dq);
-    if (M.lvl > 1 + KP.OVER) { const n = Math.max(1, Math.round((M.lvl - 1) / 0.02)); M.floor += n; M.rolled += n; M.lvl = 1; M.emit({ k: 'roll', n }); }   // (shekels roll on the floor: a sign, not a fault)
+    if (M.lvl > 1 + KP.OVER) { const n = Math.min(KP.SPILL - M.floor, Math.max(1, Math.round((M.lvl - 1) / 0.02))); if (n <= 0) { M.lvl = 1; return M.lvl; } M.floor += n; M.rolled += n; M.lvl = 1; M.emit({ k: 'roll', n }); }   // (shekels roll on the floor: a sign, not a fault)
     return M.lvl;
   };
   M.gather = () => { if (M.floor <= 0) return null; M.floor--; M.emit({ k: 'gathered', left: M.floor }); return M.floor; };

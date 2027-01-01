@@ -1,0 +1,251 @@
+{
+  "row": "ulam:stage=1ulam",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (אין כפתורי צד)", "result": "na", "evidence": "code:src/game/ulam/hall.js:221 (מסך DOM של כרטיסים, אין עולם תלת־ממדי במסך הזה)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets: חץ חזרה [16,16,44,44], 'כל המשחקים' [16,309,142,44]; הכרטיסים עצמם 236×186 תקינים" },
+        { "test_he": "מרווח 8px ובלי חפיפה", "result": "fail", "evidence": "code:src/game/ulam/hall.js:460 (רצועת המגע ::after של הלשוניות עולה 14px ונכנסת לתחתית פס דרך הכתרים, measure:dom.controls u-roadbar [265,7,305,61] מול u-tab y=74); gap 5.5px בין כרטיס ל'כל המשחקים'" },
+        { "test_he": "התוכן עוקב אחרי האצבע (גלילת שורת הכרטיסים)", "result": "pass", "evidence": "code:src/game/ulam/hall.js:454 (overflow-x:auto + scroll-snap); still:phone/04-drag-right-half.jpg — גרירה לא פתחה כרטיס בטעות" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.moved=0, stateKept=true; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/hall.js:214-217 (pointerup/pointerleave מנקים u-press)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess — הלשוניות ופס הכתרים במרכז העליון; דורש טלפון אמיתי" }
+      ]
+    },
+    "7": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז שנעלמת", "result": "fail", "evidence": "code:src/game/ulam/index.js:76 — 'בחר משחק! כל תוצאה מקדמת אותך בדרך הכתרים' (8 מילים), 12px בפינה הימנית התחתונה (measure:profiles.phone.hud.smallText u-hint font 12); אין יד־רמז במסך" },
+        { "test_he": "ההדגמה זהה למכניקה (מה כל משחק)", "result": "pass", "evidence": "still:phone/01-open.jpg — כל כרטיס מצייר את המשחק שלו (הקלע זורק, לוח האוצר עם הכלים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg — שלושה כרטיסים זוהרים באותה מידה עם 'חדש!', נקודה אדומה ו'חדש היום!' על אתגר היום, ופס כתרים; code:src/game/ulam/hall.js:256 — כרטיס ה'גילוי' מסומן רק כסמן בלי שום הבלטה; כרטיס 'יעד היום' חתוך מחוץ למסך (measure:dom.controls g-gazit box [-181,117,236,186] off-screen)" }
+      ]
+    },
+    "9": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן (הקשה על משחק נעול)", "result": "pass", "evidence": "code:src/game/ulam/hall.js:203-208 — רעידה, הבהוב מנעול, 'נפתח ב־100 כתרים' ופס, רטט 15ms, צליל; אבל לא נאמר איך משיגים כתרים" },
+        { "test_he": "ניסיון חוזר מיד / חזרה מכל מסך", "result": "pass", "evidence": "code:src/game/ulam/index.js:73 (back/closeTop); still:phone/05..09 — מעבר בין הלשוניות הלוך וחזור עובד" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/hall.js (אין טיימר במסך האולם)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.freezes=[] ; הקטלוג ודרך הכתרים לא נפתחו בטלפון בצילום (play.timedOut=true), אי אפשר לדעת" },
+        { "test_he": "צעד נעול באתגר היום מסביר מה חסר", "result": "fail", "evidence": "still:phone/02-ready.jpg, still:pc/11-hit.jpg — 'טעימה: · שלב 9' בלי שם המשחק" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/ulam/hall.js:203 (bdi למספרים)" },
+        { "test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallEssentialText=22 (13–14px: 'ארד 0', שורות אתגר היום, 'עוד 100 כתרים', הלשוניות); 'שחקן חדש באולם' 11.1px; code:src/game/ulam/kit.js:117 — הכול כפול k=0.92 ב־800×360 ועד 0.72 ב־640×360" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg — טקסט בהיר על רקע כהה או כהה על זהב" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/02-ready.jpg — נעול מסומן במנעול, חדש בסרט 'חדש!'" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/hall.js:698-705 (פעימת זוהר 1.6–1.8 שניות)" },
+        { "test_he": "טקסט לא חתוך ולא חסר", "result": "fail", "evidence": "still:phone/02-ready.jpg — 'טעימה: שיר הלויים · ש...' נחתך, ו'טעימה: · שלב 9' בלי שם; code:src/game/ulam/daily/view.js:16, :273" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg — מראה משחק מסחרי, לא ילדותי" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "still:phone/02-ready.jpg — 'כתרים', 'ארד 0', 'דרך הכתרים', 'טעימה', 'היום: ○○○○○○', שני מטבעות בלי שם; אין הסבר או הדגמה בשום מקום (code:src/game/ulam/index.js:76 השורה היחידה)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "fail", "evidence": "code:src/game/ulam/daily/view.js:166 — כפתור 'שתף' פותח את חלון השיתוף של המערכת (navigator.share) מכרטיס שבמרחק הקשה אחת; נקודות אדומות ו'חדש היום!' על כל ביקור (hall.js:182-183)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שם המשחק חסר באתגר היום: 'טעימה: · שלב 9'",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/11-hit.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts: d-cfull 'טעימה:' box [704,199]" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:16 (טבלת GAME_HE בלי arba ו־maalot; model.js:31 כוללת אותם)" }
+      ],
+      "child_impact_he": "הילד רואה שורה עם מנעול ו'טעימה:' בלי שם. הוא לא יודע איזה משחק זה ולמה הוא נעול. נראה שבור.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/ulam/daily/view.js:16, src/game/ulam/daily/index.js:23, src/game/ulam/sefer/cards.js:391 (ארבע טבלאות שמות נפרדות)",
+      "fix_he": "טבלת שמות אחת (model.js GAME_HE ו־GAME_SHORT) שכל קובצי האולם מייבאים; להוסיף שמות קצרים לכל 13 המשחקים.",
+      "retest_he": "לפתוח את האולם ביום שבו מרוץ המעלות או ארבע בנדבך באתגר: השם מופיע בכרטיס ובמסך האתגר, בטלפון ובמחשב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: אין 'התחל כאן' אחד",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:256 (כרטיס הגילוי מסומן בלי הבלטה)" },
+        { "type": "code", "ref": "src/game/ulam/index.js:76 (שורת הוראה של 8 מילים)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: u-hint font 12" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה שלושה כרטיסים זוהרים, נקודה אדומה, 'חדש היום!', פס כתרים ושתי לשוניות בבת אחת. ההוראה היחידה קטנה ובפינה. הוא יקיש באקראי או יחזור לעולם.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:250-268",
+      "fix_he": "בכניסה הראשונה: כרטיס אחד מובלט (גדול יותר או יד־רמז מקפצת עליו) עם שורה של עד 5 מילים, למשל 'הקש לשחק'. השאר מעומעמים עד ההקשה הראשונה.",
+      "retest_he": "שמירה חדשה בטלפון 800×360: בצילום הפתיחה יש כרטיס אחד מובלט ויד־רמז, והיא נעלמת אחרי ההקשה הראשונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט חיוני קטן מדי בנייד (13–14px, ועוד יותר קטן ב־640)",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts.smallEssentialText=22, smallText=4" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts: 'שחקן חדש באולם' 11.1px" },
+        { "type": "code", "ref": "src/game/ulam/kit.js:117 (k=min(w/844,h/390), עד 0.72)" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:443, :501 (בסיס 11–13px כפול k)" }
+      ],
+      "child_impact_he": "דרגה, כתרים ושורות אתגר היום בגופן זעיר. ב־640×360 ההוראה יורדת לכ־9px. ילד לא יקרא.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/kit.js:117",
+      "fix_he": "רצפה של 16px לטקסט חיוני ו־12px לכל טקסט, בלי תלות ב־k (max(16px, calc(...))).",
+      "retest_he": "מדידת DOM ב־800×360 וב־640×360: smallEssentialText=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: כתרים, ארד, דרך הכתרים, טעימה, שש הנקודות של 'היום'",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:122 (היום: ○○○○○○ בלי הסבר)" }
+      ],
+      "child_impact_he": "ילד לא יודע ש'ארד' זו דרגה, מה זה כתר ואיך משיגים אותו, ומה זו 'טעימה'. שני המטבעות למעלה בלי שם. הכול נראה כמו מספרים סתמיים.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בביקור הראשון: הסבר קצר מצויר אחד-אחד (כתר עף לפס, 'ארד → כסף → זהב', 'טעימה = משחק נעול שאפשר לנסות היום'). תווית קטנה מתחת לכל מטבע.",
+      "retest_he": "שמירה חדשה: כל מונח מופיע פעם אחת עם ציור לפני שהילד צריך אותו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס 'יעד היום' חתוך מחוץ למסך בפתיחה",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls g-gazit box [-181,117,236,186] flags off-screen" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "היעד היומי, הדבר היחיד עם נקודה אדומה מלבד האתגר, נראה רק כ'יעד ה' בקצה. הילד לא יודע שיש שם עוד כרטיסים.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:252",
+      "fix_he": "לגלול בפתיחה כך שהכרטיס עם היעד גלוי, או להוסיף נקודות עמוד/חץ גלילה.",
+      "retest_he": "צילום פתיחה בטלפון: כרטיס יעד היום גלוי במלואו או שיש סימן גלילה ברור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות אתגר היום נחתכות ב'...' בטלפון 800 רוחב",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:273 (שמות קצרים רק מתחת ל־760px)" }
+      ],
+      "child_impact_he": "'טעימה: שיר הלויים · ש...' — הילד לא רואה את השלב.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להחליף לשמות הקצרים לפי רוחב הכרטיס ולא לפי רוחב המסך.",
+      "retest_he": "צילום ב־800×360 וב־640×360: אין '...' בשורות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע מתחת ל־48px: חץ חזרה ו'כל המשחקים'",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: u-back [16,16,44,44], u-all [16,309,142,44]" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:453, :502" }
+      ],
+      "child_impact_he": "אצבע של ילד עלולה לפספס את החזרה. לא חמור, אבל זה כפתור שמשתמשים בו כל הזמן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:453",
+      "fix_he": "max(48px, calc(48px*k)) לחזרה ולכפתור הקטלוג.",
+      "retest_he": "מדידת DOM בטלפון: smallTargets ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על משחק נעול לא אומרת איך משיגים כתרים",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hall.js:203-208" }
+      ],
+      "child_impact_he": "הכרטיס רועד ואומר 'נפתח ב־100 כתרים'. ילד בן 9 לא יודע שכתרים מקבלים מכל משחק.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בהקשה על נעול: שורה 'שחק משחק פתוח כדי לאסוף כתרים' וחץ לכרטיס פתוח.",
+      "retest_he": "הקשה על כרטיס נעול בטלפון: מופיעה הדרך לפתוח אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'שתף' פותח שיתוף מחוץ למשחק, ולחץ חוזר של נקודות אדומות",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:159-169 (navigator.share / העתקה ללוח)" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:182-183 ('חדש היום!' ונקודה אדומה כל יום)" },
+        { "type": "still", "ref": "pc/11-hit.jpg" }
+      ],
+      "child_impact_he": "ילד בן 8 פותח בהקשה חלון שיתוף של הטלפון (וואטסאפ וכו') בלי הורה. הנקודות האדומות היומיות דוחפות לחזור בגלל לחץ ולא בגלל עניין.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לבקש מבעל המשחק החלטה: להסתיר את 'שתף' או להעביר אותו להגדרות הורה; נקודה אדומה רק על פרס שמחכה.",
+      "retest_he": "מסך אתגר היום: אין שיתוף חיצוני בלי החלטה מפורשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חץ החזרה ➜ מצביע ימינה בפינה השמאלית",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "guess", "ref": "ילד עשוי לקרוא אותו כ'הבא' ולא כ'חזרה'" }
+      ],
+      "child_impact_he": "לא ברור שזה יוצא מהאולם חזרה לעולם.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:106",
+      "fix_he": "סמל בית/הר או תווית קטנה 'לעולם' ליד החץ.",
+      "retest_he": "בדיקה חיה עם ילד: מוצא את היציאה בלי עזרה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הכרטיסים גדולים (236×186) ומציירים את המשחק עצמו, וצביטה או גרירה לא פותחות כרטיס בטעות ולא מזיזות את העולם מתחת.",
+    "worst": "בכניסה הראשונה אין 'התחל כאן': הכול זוהר באותה מידה, ההוראה זעירה ובפינה, והמונחים (כתרים, ארד, טעימה) לא מוסברים. בנוסף שם משחק חסר באתגר היום.",
+    "prototype": "'טעימה: · שלב 9' בלי שם, טבלאות שמות כפולות בקוד, ושורות שנחתכות ב'...'.",
+    "needs_live": [
+      "האם ילד בן 9 בלי הסבר מקיש על משחק תוך 10 שניות ויודע מה הוא בחר",
+      "נוחות אגודל ללשוניות ולפס הכתרים במרכז העליון",
+      "גלילת שורת הכרטיסים באגודל (snap) בטלפון אמיתי",
+      "האם העולם ממשיך לרוץ מתחת לאולם (במחשב המצב השתנה ל־act בזמן שהאולם פתוח, measure:profiles.pc.controls.probes[left-drag-right-side].after.st.phase=act) ומה הילד מוצא כשהוא חוזר",
+      "הקטלוג ודרך הכתרים בטלפון (לא צולמו)",
+      "עוצמת הצליל והרטט בהקשה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "פסוק 'כל זה קלע באבן אל השערה ולא יחטא' (שופטים כ, טז) מוצג על כרטיס הקלע; לבדוק שהלשון מדויקת למקור",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך אולם מרשים ויציב במגע, עם כרטיסים גדולים וחיים. אבל ילד בן 9 נכנס בלי 'התחל כאן', עם טקסט זעיר ומונחים לא מוסברים, ובאתגר היום חסר שם משחק. לא מאושר עד תיקון ההדרכה, גודל הטקסט וטבלת השמות."
+}

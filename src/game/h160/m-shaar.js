@@ -13,7 +13,7 @@
  *    each leaf's speed and merge to one clean tone when the speeds match [מח: the meeting is the illustration of the voice heard in
  *    Jericho]. SCORE: 40 a pin in one try (20 after a stick); 40 the bar; 40 the gate (C: 40 together, 20 two small sounds; a slam 20). */
 import { base, clamp } from './m-common.js';
-export const SH = Object.freeze({ PINS: [0.34, 0.6, 0.86], TOL: 0.045, NEAR: 0.22, FREE: 0.08, FR: 0.55, SLAM: 0.95, MEET: 0.35, K: 1.6 });
+export const SH = Object.freeze({ PINS: [0.34, 0.6, 0.86], TOL: 0.045, NEAR: 0.22, FREE: 0.08, FR: 0.55, SLAM: 0.95, MEET: 0.35, K: 1.6, WAIT: 1.3 });
 export function makeShaar(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;
   const pins = lv === 1 ? [] : SH.PINS.map((p, i) => clamp(p + ((n + i) % 3 - 1) * 0.03, 0.15, 0.95));
@@ -47,6 +47,7 @@ export function makeShaar(o = {}) {
   M.push = (i, s, dt) => { if (M.phase !== 'gate') return null; const L = M.leaves[i]; if (L.at != null) return null; L.v += clamp(s, 0, 1) * SH.K * dt; return L.v; };
   M.pitch = (i) => M.leaves[i].v;
   M.time = (dt) => {
+    if (M.stuck && M.phase === 'key') { M.stuckT = (M.stuckT || 0) + dt; if (M.stuckT > SH.WAIT) { M.stuck = false; M.stuckT = 0; M.emit({ k: 'freed' }); } } else M.stuckT = 0;   // (27.12: the key was locked for good: it lets go by itself after a moment)
     if (M.phase !== 'gate') return;
     M.t += dt;
     for (let i = 0; i < 2; i++) {

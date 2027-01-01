@@ -1,0 +1,158 @@
+{
+  "row": "yom:shift164yom164=erevpesach",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "pass", "evidence": "still:phone/02-ready.jpg (טבעת ויד על הפשפש בעולם); code:src/game/h164/pack164.js:77" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets=12 (שבבים 34px גובה, כפתורי gm-db 50×44), tightGaps 2–6px" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h162/act-chag.js:57-75 (הבזיך מצויר במקום האצבע בגרירה) — לא צולם במשחק" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.stateKept=true (אבל גם לא מרחיקה: zoomOutWorks=false)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "הכול בטווח האגודלים, בלי כפתורי צד", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:57 (bigBtn בפינה הימנית בשלב השער); code:src/game/h139/act3d.js:71" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg (גלולת 'עד כאן בנוי המשחק' במרכז העליון, 338×38); measure:profiles.phone.dom.controls[*].coveredBy=canvas.h157-wicket" }
+      ] },
+    "7": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg ('הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' = 9 מילים); code:src/game/h164/pack164.js:113" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/02-ready.jpg (יש יד לפשפש); code:docs/bdika-klalit/shared.md §5 (אין יד בתחנות גל 4–8, כולל שלוש כתות); code:src/game/h162/act-chag.js:52 (רמז טקסט בלבד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "unknown", "evidence": "guess: לא צולם שום שלב משחק בפועל (measure:profiles.phone.play.steps=0)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (כרטיס של אייקונים בלבד 🐑💧🔥); still:phone/05-play-early.jpg ('שלוש כתות' על מסך כמעט שחור); code:src/game/h164/plan164.js:49 (משמרת לימוד בלי עבודת היום)" }
+      ] },
+    "9": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/pack164.js:77 (הקשה רחוקה מהפשפש ב-12 השניות הראשונות נבלעת בשקט); code:src/game/h162/act-chag.js:43-48 + src/game/h139/act3d.js:151 (הסבר הטעות = טקסט 20px שנעלם תוך 1.4 שניות)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:62 (אחרי החטאה 'the kohen waits; throw again')" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "unknown", "evidence": "code:src/game/h162/m-chag.js:68 (טעויות מורידות את הדירוג); הבזיך מתנדנד (act-chag.js:62) — צריך לראות אם זה לחץ זמן" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:119 (הפשפש נפתח לבד אחרי 60 שניות); measure:profiles.phone.pageErrors=[]" }
+      ] },
+    "13": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg; still:phone/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות gm-db 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px); smallFonts=12" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('גררו כאן כדי ללכת' אפור על כחול כהה; הסצנה כמעט שחורה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:52 (כסף למעלה וזהב למטה: גם מיקום ולא רק צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h164/pack164.js:70 (פעימת הטבעת sin(t*6), כ-1 הרץ)" }
+      ] },
+    "15": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/pack164.js:113 (מראה מקום '(תמיד א, א)' בשורת הפתיחה); still:phone/02-ready.jpg ('עד כאן בנוי המשחק · השלב הבא (בבנייה)' — הודעת מפתח מול ילד)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('כתות'); still:phone/02-ready.jpg ('ממונה', 'טבל', 'פשפש'); still:phone/07-end-budget.jpg ('עוזר ההר'); code:src/game/h162/act-chag.js:43 ('בזיך', 'יסוד')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/07-end-budget.jpg; code:src/game/h162/cal162.js:9 (אין רצף ואין פרס על כניסה)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "ערב פסח בלי עבודת ערב פסח: הילד מקבל משמרת לימוד של השומר, ושלוש הכתות לא מגיעות", "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn* חוזרת בלי פריטי היום)" },
+        { "type": "code", "ref": "src/game/index.js:410 (הקישור מוחק את השמירה) + src/game/h161/plan161.js:115 (learned=0 → learn1)" },
+        { "type": "measure", "ref": "profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('היום: ערב פסח. שלוש כתות') מול phone/07-end-budget.jpg (משמרת לימוד: השומר, בלי 📅)" }
+      ],
+      "child_impact_he": "המשחק מכריז 'ערב פסח. שלוש כתות' ואז שולח לסדר עצים וכיור. הילד מחכה לקרבן פסח שלא מגיע, ורק במשמרת השלישית יפגוש אותו.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מאולץ (ובחג אמיתי) להוסיף את עבודת היום גם למשמרת הלימוד, או לקצר אותה לעבודת היום בלבד. ובכל מקרה לא להכריז על עבודה שלא תבוא.",
+      "retest_he": "פותחים #shift164#yom164=erevpesach בשמירה נקייה: kitot מופיע ב-seq ובכרטיס המשמרת, ומגיעים אליו.", "needs_live": false },
+    { "title_he": "אין זום החוצה בצביטה ואין מבט באגודל ימין בזמן הפתיחה", "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false (drag-right-half moved=0)" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "ילד שצובט כדי לראות איפה הוא רואה את המצלמה מסתובבת 107 מעלות במקום להתרחק, ואחר כך גרירה בימין לא עושה כלום.",
+      "systemic": true, "layer": "camera", "shared_code": "docs/bdika-klalit/shared.md §2 (שכבת h109-ui חוסמת צביטה; twin בלי גלגלת)",
+      "fix_he": "לתקן בשכבת הבמאי: צביטה וגרירת ימין עוברות גם מעל קנבסי h109-ui, גם בסרטי הפתיחה.",
+      "retest_he": "צביטה ב-800×360 בזמן הפשפש ובזמן לוח היום: המרחק גדל, ויש חזרה לעבודה.", "needs_live": false },
+    { "title_he": "שורות פתיחה ארוכות עם מונחים לא מוסברים ומראה מקום", "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:113 ('...סביב האש (תמיד א, א)')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:118" }
+      ],
+      "child_impact_he": "ילד בן 9 קורא 9 מילים עם 'ממונה', 'טבל', 'פשפש' ו'(תמיד א, א)'. היד על הפשפש מצילה את הרגע, אבל המילים לא עוזרות.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h164/pack164.js:113",
+      "fix_he": "שורה של עד 5 מילים ('פתחו את הפשפש'), הקול של הממונה כבועה קצרה, מראה המקום רק בספר המידות.",
+      "retest_he": "ספירת מילים בכל X.line של הפתיחה ≤5, ואין סוגריים של מקור.", "needs_live": false },
+    { "title_he": "כרטיס המשמרת: אייקונים בלי מילים, 'עוזר ההר' בלי הסבר", "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156" }
+      ],
+      "child_impact_he": "כבשה, טיפה ואש. הילד לא יודע מה יעשה, למה 'משמרת לימוד', ומה זה 'עוזר ההר: 🪵'.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "מתחת לכל אייקון שם קצר של העבודה (סידור עצים, כיור, עולה), ושורה אחת: 'עוזר ההר עושה את זה בשבילך'.",
+      "retest_he": "צילום הכרטיס בטלפון: לכל אייקון מילה, גופן 14px ומעלה.", "needs_live": false },
+    { "title_he": "לוח היום מוצג בחושך: 2 שניות, הלוח בעולם לא נראה", "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:176-177 (tapOr 2000ms)" }
+      ],
+      "child_impact_he": "המסך כמעט שחור, רואים פס לבן קטן. הרגע שאומר 'היום ערב פסח' עובר בלי לראות שום דבר של פסח.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h164/pack164.js:173",
+      "fix_he": "להאיר את הלוח (לפיד או אור עליו), מצלמה קרובה שהלוח בה 30% מהרוחב, ולהשאיר עד הקשה.",
+      "retest_he": "צילום לוח היום בטלפון: הכתב על הלוח קריא והשורה נשארת עד נגיעה.", "needs_live": false },
+    { "title_he": "HUD: יעדים קטנים, גופנים 10.5–11px, ו'עד כאן בנוי המשחק' באמצע המסך", "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets=12, tightGaps (2px בין gm-db), smallFonts=12" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "אצבע של ילד פוגעת ב'מלכים' במקום 'ספר מידות'. הגלולה 'השלב הבא (בבנייה)' נראית כמו הודעת תקלה ומושכת את העין מהעבודה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (gm-top, gm-db, gm-chip)",
+      "fix_he": "יעדים 48px עם 8px מרווח, תוויות 12px ומעלה, להסתיר את גלולת 'בבנייה' בזמן משמרת.",
+      "retest_he": "meta.hud.smallTargets=0 ו-smallFonts=0 ב-800×360 וב-640×360.", "needs_live": false },
+    { "title_he": "הפשפש: הקשה לא במקום נבלעת בשקט, והקנבס חוסם את כל התפריט עד דקה", "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:77 (t<12 ומרחק>110 → return בלי תגובה)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:65 (קנבס מסך מלא z-index 55)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket'" }
+      ],
+      "child_impact_he": "ילד שמקיש על הדלת הגדולה ולא על הטבעת לא מקבל כלום ולא יודע למה. אם ירצה תפריט או יציאה, לא יוכל.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h164/pack164.js:63-80",
+      "fix_he": "הקשה לא במקום: הטבעת קופצת ונשמע צליל קטן. להעביר pointer-events רק לאזור הפשפש ולהשאיר את ה-HUD פעיל.",
+      "retest_he": "הקשה במרחק 200px מהפשפש: יש תגובה תוך 100ms; לחיצה על תפריט בזמן הפשפש עובדת.", "needs_live": false },
+    { "title_he": "שלוש כתות: רמזים טקסט בלבד וכללי כיוון מופשטים, בלי יד ובלי הדגמה", "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:52 ('החליקו שמאלה: כסף — למעלה, זהב — למטה')" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §5 (אין יד בגלים 4–8)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:43 + src/game/h139/act3d.js:151 (הודעת טעות של 12 מילים נעלמת ב-1.4 שניות)" }
+      ],
+      "child_impact_he": "ילד בן 9 צריך לזכור: מימין מקבלים, שמאלה מעבירים, למעלה כסף, למטה זהב, משמאל מחזירים. בלי יד שמדגימה, והסבר הטעות נעלם לפני שסיים לקרוא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js (stationAct, בלי A.hand)",
+      "fix_he": "יד־רמז שמבצעת את התנועה פעם אחת בכל כלל חדש, הודעת טעות של עד 5 מילים שנשארת עד הצעד הבא.",
+      "retest_he": "צילום רצף בתחנת kitot: יד מופיעה בצעד הראשון ונעלמת אחרי הצלחה; הודעת טעות ≥3 שניות.", "needs_live": true },
+    { "title_he": "כפתור צד בפינה בשלב השער (נעלו / תקעו)", "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:57 (bigBtn ב-A.right())" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:71" }
+      ],
+      "child_impact_he": "את השער נועלים בכפתור עגול בפינה ולא בדלת עצמה. זה מרגיש כמו אפליקציה ולא כמו לסגור דלת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "גרירה על כנפי הדלת עצמן לסגירה, ותקיעות בהקשה על השופר בעולם.",
+      "retest_he": "בשלב השער אין bigBtn בפינה; הסגירה נעשית במגע על הדלת.", "needs_live": false },
+    { "title_he": "'גררו כאן כדי ללכת' מוצג בזמן סרט שאין בו הליכה", "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "שתי הוראות סותרות על המסך: ללכת, או להקיש על הפשפש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/twin.js",
+      "fix_he": "להסתיר את מקל ההליכה ואת התווית בזמן סרט, כרטיס או תחנה.",
+      "retest_he": "בצילומי הפתיחה והכרטיס אין 'גררו כאן כדי ללכת'.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "היד והטבעת על הפשפש: מגע בעולם עצמו, עם צליל, רטט וניצוצות על ההקשה (eventLog: creak+levelUp+vibrate תוך 5ms).",
+    "worst": "הפריט נקרא 'ערב פסח' ומכריז 'שלוש כתות', אבל ילד חדש משחק משמרת לימוד של שומר ולא מגיע לעבודת היום.",
+    "prototype": "לוח היום בחושך, כרטיס משמרת של אייקונים בלבד, וגלולת 'עד כאן בנוי המשחק (בבנייה)' באמצע המסך. בתחנת הכתות עצמה (מהקוד) הדמויות והבזיכים מצוירים דו־ממדית על קנבס.",
+    "needs_live": [
+      "תחנת שלוש כתות בטלפון אמיתי: האם ילד מבין קבל־העבר־החזר בלי יד",
+      "האם נדנוד הבזיך יוצר לחץ זמן",
+      "נוחות האגודלים בהחלקה למעלה/למטה בכת השנייה",
+      "שחרור אצבע באמצע גרירה ורענון באמצע (לא צולם)",
+      "האם ילד מקשיב לממונה ומבין מה לעשות תוך 10 שניות",
+      "עוצמת הדפיקות והתקיעות"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הפתיחה בפשפש טובה במגע, אבל הקישור 'ערב פסח' נותן לילד חדש משמרת לימוד בלי שלוש הכתות, אחרי שהמשחק הכריז עליהן. ההוראות ארוכות ומלאות מונחים, הלוח והכרטיס לא מסבירים, וה-HUD קטן מדי לאצבע. הראיות לא כוללות אף צעד בתחנה עצמה."
+}

@@ -1,0 +1,258 @@
+{
+  "row": "s2:stage=2",
+  "reviewer": "B",
+  "itemType": "skill",
+  "itemType_note_he": "שלב שלם: פתיחה עם יתד וקו, ואחריה שלושה משחקוני מיומנות (מנוף, זיזים, משקוף) ואירועים. נבדק כשלב מיומנות. במחשב הרובוט לא יצא מהפתיחה ב-90 שניות, ולכן אין צילום מחשב של משחקון עצמו.",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h146/pack2.js:83 (קנבס היתד לא בודק איזה כפתור; גם קליק ימני תוקע את היתד) | code:src/game/h146/act-menof.js:73 (כל כפתור בכל מקום במסך נתפס כחבל או ידית)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בפתיחה, phase=film) | code:src/game/h109/director.js:390 (הגלגלת עובדת רק כשיש act; בתוך משחקון היא כנראה עובדת, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false | code:src/game/h146/act-menof.js:73 (גרירה ימנית מפעילה את המנוף ולא את המבט) | code:src/game/h146/pack2.js:54-94 (בקנבס היתד אין מניעת contextmenu)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (חצים, WASD, רווח, Esc: reacted=false) | code:src/game/h109/director.js:399 (המקש היחיד: Esc במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (ידית בצד שמאל ומחוון בצד ימין: מנגנון של שני אגודלים; בעכבר אחד מפעילים אחד בכל פעם) | code:src/game/h146/act-menof.js:103-131" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:74 (setPointerCapture: הגרירה לא אמורה להתנתק) | guess: לא נמדד בתוך משחקון" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false, profiles.phone.controls.zoomOutWorks=false (פתיחת היתד, עד 90 שניות) | code:src/game/h109/director.js:355 (ovEnter רק ב-phase act) | code:src/game/h146/pack2.js:145" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.cameraReturned=true (אבל לא זזה בכלל) | guess: בתוך המשחקון לא נמדד" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/02-ready.jpg (היתד ברוחב כ-25 פיקסלים מתוך 1600) | still:phone/05-stage-20s.jpg (האבן התלויה לא מזוהה; רואים רק מסגרת זהב על הרצפה)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (הכוהן בצד, לא על היתד) | code:src/game/h146/crane3d.js:31 (הכוהן בגלגל הדריכה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h146/act-menof.js:53 (shot לכל אבן חדשה, אחרי הנחה, לא באמצע מגע) | guess" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h146/pack2.js:124-130 (pullView מעל הקטע או הצלע) | code:src/game/h146/pack2.js:157-158 (סיבוב מעל כל הטבעת בסוף)" },
+        { "test_he": "מבט סביב ביד ימין או בכפתור ימני בתוך המשחקון", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:73 (כל המסך תפוס לחבל או לידית) | code:docs/bdika-klalit/shared.md §2 (קנבס act3d חוסם צביטה ומבט)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (עגלות שוורים עוברות דרך מושב האבן) | code:src/game/h146/m-menof.js:96 (השפשוף נבדק רק מול רווח מספרי ברמה ג')" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: אין צילום של אבן יורדת" },
+        { "test_he": "משקל מורגש", "result": "pass", "evidence": "code:src/game/h146/m-menof.js:3-5,80-82 (מטוטלת אמיתית עם ריסון ומחזור לפי אורך החבל) | needs_live" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h146/m-menof.js:112 (ברמה א' 40 נקודות בלי אף פעימה: מחכים שהתנודה תדעך ומורידים לאט) | code:src/game/h146/m-menof.js:113 (ברמה ב' פעימה טובה אחת ונחיתה איטית = 20 בכל סטייה) | code:src/game/h146/pack2.js:86,90 (אחרי 12/14 שניות כל הקשה תוקעת ומותחת)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg (הר הבית מלמעלה) | code:src/game/h146/geom2.js:1-3 (כל מקום מספר הכתובות BOOK.s02)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h146/world2.js:69-75,184 (בסוף השלב החומה של הילד מתחלפת בחומה הישנה; סדקים, מפרקים רטובים וזיזים נעלמים) | code:src/game/h146/site2.js:100-112 (נשמר רק בסיום ביקור)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:28-36 (המנוף והציוד בקבוצת המשחקון ויוצאים איתו) | code:src/game/h146/world2.js:109 (פיגום רק עד שהזיזים הוסרו) | code:src/game/h146/pack2.js:68 (היתדות יורדות אחרי 3 שניות) | guess: אין צילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h146/pack2.js:135 (intro מסומן לפני היתד) | code:src/game/h146/site2.js:100 (אבנים שהונחו בביקור שלא הסתיים לא נשמרות) | measure:edge.skipped" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h146/site2.js:110 (בעולם רק התוצאה הטובה נספרת) | guess: הניקוד של ביקור חוזר נצבר שוב" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/10-stage-90s.jpg (קפיצת מצלמה לריצוף ריק עם צללי מנוף ענקיים, הכוהן רחוק) | guess" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.pageErrors=[], profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:exploit.skipped | code:src/game/h146/m-menof.js:69-71 (פעימה אחת לכל תנועה)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:edge.skipped | code:src/game/h146/pack2.js:133-135" },
+        { "test_he": "שכבת קלט לא נשארת תקועה", "result": "fail", "evidence": "code:src/game/h146/pack2.js:145 (Promise.race עם 90 שניות: אם הזמן עובר, קנבס היתד לא מוסר וה-closeCam נשאר) | code:src/game/h146/pack2.js:54,68" },
+        { "test_he": "ה-HUD נגיש בכל רגע", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h146-stake (תפריט וכל הכפתורים מכוסים בפתיחה)" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "unknown", "evidence": "code:src/game/h146/site2.js:104,110 | guess" }
+      ]
+    },
+    "static_load": {
+      "score": null,
+      "na_reason_he": "אינדיקציה בלבד, לא ממד עם ציון",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ועד 500 אלף משולשים בנייד", "result": "fail", "evidence": "measure:profiles.phone.load[0]: calls=345, triangles=927360; load[1]: triangles=1105096 | measure:profiles.pc.load[0]: calls=657, triangles=1980460" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בפתיחה (יתד וקו) אין זום, אין מבט ואין מקלדת, עד 90 שניות",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; lookAroundWorks=false; stateAfter=film|null|null" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:390 (wheel רק כש-act ו-phase=act)" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:145" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלגל את הגלגלת בפתיחה ולא קורה כלום. אם לא הבין שצריך לגרור את הקו, הוא תקוע עד דקה וחצי בלי דרך להסתכל סביב.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "לאפשר זום וחזרה גם בשלב film של הפתיחה האינטראקטיבית, או להפוך את היתד והקו ל-act רגיל של הבמאי.",
+      "retest_he": "גלגלת וגרירה ימנית בזמן היתד: המצלמה זזה וחוזרת, והיתד עדיין במקום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש מקלדת בשלב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (Esc רק במבט העל)" }
+      ],
+      "child_impact_he": "שחקן מחשב מצפה לחצים או רווח להורדת החבל ולכיוון הזרוע. אין. הכול בגרירת עכבר בלבד.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:116-119",
+      "fix_he": "מיפוי מקלדת ב-act3d: חצים לידית, רווח או חץ למטה לחבל, Esc לחזרה.",
+      "retest_he": "במשחקון המנוף: חץ ימינה מזיז את הזרוע, חץ למטה מוריד את האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה ימנית בעכבר לא מסתכלת סביב: היא מפעילה את המנוף",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:73 (claim: חצי שמאל ידית, חצי ימין חבל, לכל כפתור)" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2 (קנבס act3d חוסם מבט וצביטה)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "הילד מנסה להסתכל סביב בכפתור ימני, ובמקום זה החבל יורד והאבן נוחתת מהר ונסדקת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:67-74",
+      "fix_he": "ב-act3d: כפתור עכבר 2 תמיד מבט (הבמאי), ולא נכנס ל-claim של המשחקון.",
+      "retest_he": "גרירה ימנית במשחקון המנוף מסובבת את המצלמה, והאבן לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קנבס היתד נשאר על המסך אם עברו 90 שניות",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/pack2.js:145 (Promise.race מול sleep(90000))" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:54,68 (הקנבס מוסר רק בתוך stretched)" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:53 (closeCam 'h146-film' נשאר דלוק)" }
+      ],
+      "child_impact_he": "ילד שלא נגע דקה וחצי ממשיך למשחקון, אבל שכבת היתד נשארת: הטבעת והיד ממשיכות להצטייר, ואחרי המשחקון שתי ההקשות הראשונות שלו נבלעות.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "בסוף ה-race לנקות תמיד: להסיר את הקנבס, לבטל rAF ולשחרר closeCam.",
+      "retest_he": "לחכות 91 שניות בפתיחה בלי לגעת: אין קנבס h146-stake ב-DOM, והקשה ראשונה בעולם עובדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפתיחה התפריט וכל כפתורי ה-HUD מכוסים, וקליק ימני פותח תפריט דפדפן",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[תפריט].coveredBy=canvas.h109-ui.h146-stake (כך כל 15 הכפתורים)" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:54 (z-index 55, pointer-events auto, כל המסך)" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:83-94 (אין contextmenu preventDefault ואין בדיקת כפתור)" }
+      ],
+      "child_impact_he": "בזמן הפתיחה הילד לא יכול לפתוח תפריט, השתקה או 'משחקים'. קליק ימני פותח תפריט של הדפדפן ובאותו רגע גם תוקע את היתד.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "z-index מתחת ל-gm-top, מניעת contextmenu, ורק כפתור שמאלי לפעולה.",
+      "retest_he": "בזמן היתד: לחיצה על תפריט פותחת אותו; קליק ימני לא מציג תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מנוף: מושלם ברמה א' בהמתנה, וברמה ב' 'טוב' בכל סטייה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/m-menof.js:111-112 (ברמה 1 needBeats=false: סטייה עד 1 ס\"מ ונחיתה איטית = 40 בלי פעימות)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:23 (ריסון 15% למחזור: תנודה של 15 ס\"מ דועכת לבד)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:113 (needBeats && b.length && speed<=hard → 20, בלי בדיקת סטייה)" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:120 (האבן מוחזרת למרכז הסימן אחרי הנגיעה)" }
+      ],
+      "child_impact_he": "בן 13 יגלה מהר: ברמה א' מחכים בלי לגעת בידית ומושכים לאט, ומקבלים מושלם. ברמה ב' פעימה אחת ואפשר להנחית חצי מטר מהסימן ועדיין לקבל 'טוב', והאבן מופיעה בחומה במקום המדויק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה א' לדרוש לפחות פעימה טובה אחת ל-40; ברמה ב' להוסיף תנאי סטייה ל-20; להשאיר בעולם את הסטייה (אבן שבולטת).",
+      "retest_he": "בדיקת יחידה למודל: המתנה בלבד ברמה א' נותנת פחות מ-40; סטייה של 20 ס\"מ ברמה ב' נותנת 10.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במשחקון המנוף בטלפון האבן התלויה לא מזוהה, ועגלות שוורים עוברות על המושב",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg" },
+        { "type": "guess", "ref": "הסיבה לא ידועה: ייתכן שהאבן בצבע שמנת נבלעת ברקע, או מחוץ לפריים" }
+      ],
+      "child_impact_he": "הילד רואה מסגרת זהב על הרצפה ושוורים שעוברים עליה, אבל לא רואה את האבן שהוא צריך להוריד ולא את המנוף של המשחקון.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h146/act-menof.js:141-147",
+      "fix_he": "לבדוק את מסגור camFor ברמה א' (האבן, החבל והמושב יחד בפריים), להוציא צוותים ועגלות מאזור המושב בזמן משחקון.",
+      "retest_he": "צילום 800×360 בתחילת מנוף s1: האבן התלויה ברורה ולפחות 30% מהרוחב, אין דמות או עגלה על המושב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסוף השלב החומה שהילד בנה מתחלפת בחומה הישנה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/world2.js:74 (SW.rest: מציירים רק אבן הסגירה והמעלה)" },
+        { "type": "code", "ref": "src/game/h146/world2.js:184 (restWorld מחזיר את stage-wall הישן)" },
+        { "type": "code", "ref": "src/game/h146/world2.js:11 (ההערה: 'at the stage's end it stands done')" }
+      ],
+      "child_impact_he": "כל הסדקים, המפרקים הרטובים והזיזים שנשארו, מה שמראה איך הוא בנה, נעלמים בסוף. החומה נראית כמו של כל ילד אחר. זה סותר את כלל 55 ('כל אבן כפי שהונחה').",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להשאיר אחרי השלב את הטבעת של הילד (drawAll בלי זהב) במקום להחזיר את החומה הישנה.",
+      "retest_he": "לסיים שלב עם אבן סדוקה, לטעון מחדש ולהסתכל מלמעלה: הסדק עדיין שם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כמעט 2 מיליון משולשים במחשב ומעל מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=657, triangles=1980460" },
+        { "type": "measure", "ref": "profiles.phone.load[0]: calls=345, triangles=927360; load[1]: triangles=1105096" }
+      ],
+      "child_impact_he": "בטלפון זול זה עלול להיות מקוטע. אי אפשר לדעת בלי מכשיר אמיתי.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; אם איטי: LOD לעיר ולבתים, איחוד ציורים.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בפתיחה ובמשחקון המנוף.",
+      "needs_live": true
+    },
+    {
+      "title_he": "היתד בפתיחה זעירה על המסך",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:53 (המצלמה במרחק 42 מעל היתד)" }
+      ],
+      "child_impact_he": "היתד בגודל של כפתור קטן; את הקו בין שתי היתדות קשה לראות. הטבעת הצהובה עוזרת.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לקרב את המצלמה לרגע התקיעה, ואז להתרחק למתיחת הקו.",
+      "retest_he": "צילום הפתיחה: היתד ברוחב 5% ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפתיחה מסומנת כ'נעשתה' לפני שהיתד נתקעה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/pack2.js:135 (st.intro=1; X.save() לפני stakeLine)" },
+        { "type": "code", "ref": "src/game/h146/pack2.js:146 (בחירת המנוף הראשון רק אחרי היתד)" }
+      ],
+      "child_impact_he": "ילד שרענן באמצע הפתיחה לא יראה אותה שוב ולא יובל אל המנוף הראשון; הוא יתחיל בעולם בלי משימה נבחרת.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור intro=1 רק אחרי שהקו נמתח.",
+      "retest_he": "רענון באמצע היתד: הפתיחה חוזרת או שהמנוף בקטע 1 נבחר.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מודל המנוף אמיתי: מטוטלת עם ריסון, מחזור לפי אורך החבל, פעימה בקצה התנודה. הכלים והפיגומים יורדים בסוף לפי כלל 69 (בקוד).",
+    "worst": "במחשב אין שליטה של משחק מחשב: אין מקלדת, כפתור ימני מפעיל את המנוף במקום להסתכל, ובפתיחה אין זום בכלל. ברמה א' של המנוף מושלם מגיע מהמתנה.",
+    "prototype": "קנבס היתד שמכסה את כל ה-HUD ונשאר אם עבר הזמן; המנוף של המשחקון בנוי מקופסאות וגלילים; האבן לא נראית בצילום הטלפון.",
+    "needs_live": [
+      "משחקון המנוף, הזיזים והמשקוף במחשב: הרובוט לא יצא מהפתיחה ב-90 שניות",
+      "תחושת המשקל והתנודה של האבן",
+      "גלגלת בתוך משחקון: זום וחזרה",
+      "FPS בטלפון אמיתי (מעל מיליון משולשים)",
+      "צילום סוף שלב: מה נשאר בעולם ואם הכלים ירדו",
+      "רענון באמצע משחקון וכניסה חוזרת"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "שבעה שערים בחומת העזרה", "rule_or_source": "src/game/h146/pack2.js:108: 'מדות א, ד; ב, ג'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "השלב במקום הנכון בעולם, ומודל המנוף אמיתי. אבל השליטה במחשב חלשה: אין מקלדת, אין מבט בכפתור ימני, ובפתיחה אין זום. ברמה א' מושלם מגיע מהמתנה, ובסוף השלב החומה של הילד מתחלפת בחומה הישנה. לא מאושר."
+}

@@ -7,6 +7,7 @@ const STONE = '#BFB39A', STONE_D = '#9C8F76', WOOD = '#8A6038', WOOD_D = '#6E4A2
 
 function hash(x, y, z) { const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return v - Math.floor(v); }
 
+import { inHouse } from '../olam/tnu-beit.js';
 export function createProps({ THREE, scene, ground, stages }) {
   const root = new THREE.Group(); root.name = 'h109'; scene.add(root);
   const M = {
@@ -40,12 +41,12 @@ export function createProps({ THREE, scene, ground, stages }) {
   { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 6.5, 6), M.wood); pole.position.y = 3.25; mk.add(pole);
     const clothG = new THREE.PlaneGeometry(1.7, 1.0, 6, 2); clothG.translate(0.85, 0, 0); const cloth = new THREE.Mesh(clothG, M.cloth); cloth.position.y = 5.9; mk.add(cloth); mk.userData.cloth = cloth; mk.userData.base = clothG.attributes.position.array.slice();
     const top = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.4, 6), M.woodD); top.position.y = 6.7; mk.add(top); }
-  function marker(at) { markers(null); if (!at) { mk.visible = false; return; } mk.visible = true; mk.position.set(at.x, ground(at.x, at.z), at.z); }
+  function marker(at) { markers(null); if (!at) { mk.visible = false; return; } if (inHouse(at.x, at.z)) { mk.visible = false; return; } mk.visible = true; mk.position.set(at.x, ground(at.x, at.z), at.z); }
   // ── h114 ── (rule 54, free choice: every open work has its stake at once) the first in the list is the marker itself, the others its
   // clones (the cloth's geometry shared: they wave together) ── /h114 ──
   const mkMore = [];
   function markers(list) {
-    const L = list || [];
+    const L = (list || []).filter((q) => !inHouse(q.x, q.z));   // ── tzevet-5 ── (O10-21: no builder's stake with a red cloth in the Heichal; the compass leads there)
     if (list) { if (L.length) { mk.visible = true; mk.position.set(L[0].x, ground(L[0].x, L[0].z), L[0].z); } else mk.visible = false; }
     for (let i = 1; i < Math.max(L.length, mkMore.length + 1); i++) {
       let c = mkMore[i - 1];

@@ -1,0 +1,256 @@
+{
+  "row": "yom:shift164yom164=shavuot",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (הפשפש)", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/h164/pack164.js:73 (רדיוס הקשה 110px סביב הטבעת)" },
+        { "test_he": "נוגעים בעולם ולא בכפתורי צד (תחנת שתי הלחם)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:91 (כפתורים 'ללוח' / 'הנחתי' / 'לתנור' בצד ימין דרך bigBtn)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבים בגובה 34px; כפתורי הסרגל 50×44 במרווח 2px)" },
+        { "test_he": "כפתור הכרטיס 'יוצאים לעבודה' גדול ונלחץ", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[1].target=canvas, firstFeedback=null; still:phone/07-shift-card.jpg, phone/08-end-budget.jpg (הכרטיס עדיין פתוח)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "guess: התחנה לא הושגה בצילום (play.stations=[])" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[0].change.zoomOut=false (המצלמה בתנועת סרט באותו זמן)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "guess: לא צולם; בקוד hold מתאפס ב-up (act-moadim.js:107)" },
+        { "test_he": "HUD לא מכסה את העבודה והכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/02-ready.jpg (פס 'עד כאן בנוי המשחק' באמצע למעלה); measure:profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.play.lines[0] ('הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' = 10 מילים); code:src/game/h164/act-moadim.js:125 (רמזי התחנה 9–12 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "still:phone/02-ready.jpg (טבעת צהובה ויד על הפשפש); code:src/game/h164/pack164.js:67-74" },
+        { "test_he": "יד־רמז גם בתחנת היום (שתי הלחם)", "result": "fail", "evidence": "code:src/game/h160/kit160.js:27-60 (רק טקסט A.hint, בלי יד); docs shared.md §5" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:70-72 (היד מצביעה על הפשפש שבו מקישים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (מסך כמעט שחור, רק 'היום: שבועות. שתי הלחם'); still:phone/08-end-budget.jpg (כרטיס של אימוג'ים בלי הסבר)" },
+        { "test_he": "מה שהיום מבטיח הוא מה שמשחקים", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49; measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah]" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:151 (הודעת טעות 20px שנעלמת אחרי 1.4 שניות); code:src/game/h164/act-moadim.js:95-110" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:51 (בצק שקרס חוזר מיד ל-START)" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:48-52 (הבצק תופח בזמן אמת וקורס לבד אם מחכים)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:57,79 (טעויות מורידות דירוג g3, לא נקודות שליליות)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[1] (הקשה על הכפתור לא סגרה את הכרטיס); still:phone/08-end-budget.jpg" },
+        { "test_he": "רגע הכישלון נראה בצילום", "result": "unknown", "evidence": "measure:profiles.phone.play.steps=0 (התחנה לא הושגה)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, phone/08-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (10.5px בסרגל, 11px 'משחקים' ו'עד כאן בנוי המשחק')" },
+        { "test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (פס השלב הבא 13.5px); code:src/game/h164/pack164.js:156 (עוזר ההר 14px בשקיפות 0.8)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg, phone/02-ready.jpg (העולם כמעט שחור; הפשפש בקושי נראה)" },
+        { "test_he": "לא רק צבע", "result": "unknown", "evidence": "guess: לוח התפקידים מסמן זהב/כסף בעיגולים צבעוניים (pack164.js:159), לא נראה בשמירה חדשה" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הכפתור מהבהב בגודל (kit160.js:22), דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg (שפה רצינית, לא ילדותית)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "measure:profiles.phone.play.lines ('הממונה', 'טבל', 'פשפש'); code:src/game/h164/act-moadim.js:125 ('עריבה', 'תפח', 'קרנות', 'מרכז כובדו', 'מוליך מביא מעלה מוריד'); still:phone/08-end-budget.jpg ('עוזר ההר')" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg..08 (לא נמצא)" },
+        { "test_he": "בלי טקסט מפתחים בתוך המשחק", "result": "fail", "evidence": "still:phone/02-ready.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)'); still:phone/08-end-budget.jpg (תווית 'טיוטה')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בוחרים 'שבועות' ומקבלים משמרת לימוד רגילה בלי שתי הלחם",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת בלי פריטי היום)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:128 + src/game/h157/plan157.js:24,51 (שמירה חדשה = learn1: סידור, כיור, עולה)" },
+        { "type": "measure", "ref": "profiles.phone.play.shift.seq=[siyur,kiyor,olah]" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg (אין 🥖 ואין שורת 📅 בכרטיס)" }
+      ],
+      "child_impact_he": "הילד לחץ על 'שבועות' ורואה שתי שניות של 'היום: שבועות. שתי הלחם' על מסך שחור, ואז משמרת רגילה של אש, כיור וכבש. הוא לא אופה ולא מניף שום לחם, ולא מבין למה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "בכניסה מקישור יום (yom164=) להוסיף את תחנת היום גם למשמרת הלימוד, או לפתוח ישר את התחנה של היום אחרי הלימוד הראשון.",
+      "retest_he": "שמירה חדשה, #shift164#yom164=shavuot: כרטיס המשמרת מראה 🥖 ותחנת שתי הלחם מגיעה במשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה אמיתית על 'יוצאים לעבודה' לא סגרה את הכרטיס (אפשר שתקיעה)",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[1]: x=400,y=233, target=canvas, takenByGame=false, firstFeedback=null" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg (tGame 10752) ו-phone/08-end-budget.jpg (tGame 20244): אותו כרטיס" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:53-57 (כרטיס DOM ב-z-index 70; הכפתור ב-onclick)" }
+      ],
+      "child_impact_he": "אם זה קורה גם בטלפון אמיתי, הילד לוחץ על הכפתור היחיד במסך ושום דבר לא קורה. זו תקיעה מוחלטת בתחילת המשמרת (S0).",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:51-59 (אותו card בכל pack157–pack164)",
+      "fix_he": "לבדוק מה מקבל את המגע מעל הכרטיס (מטרת ההקשה נרשמה canvas); לתת לכרטיס pointer-events ו-z-index מעל כל קנבס, ולהגיב גם ב-pointerup ולא רק ב-click.",
+      "retest_he": "טלפון אמיתי ו-800×360 במגע: הקשה אחת על 'יוצאים לעבודה' סוגרת את הכרטיס תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קנבס הפשפש מכסה את כל המסך: התפריט וה-HUD מתים, וכתוב 'גררו כאן כדי ללכת' שלא עובד",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:63-64 (canvas fixed inset:0, z-index 55, pointer-events:auto)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket (כל 13 כפתורי ה-HUD)" },
+        { "type": "still", "ref": "phone/02-ready.jpg (רמז ההליכה ועיגול המקל מוצגים)" }
+      ],
+      "child_impact_he": "ילד שמנסה ללכת או לפתוח תפריט בזמן הדפיקות לא מקבל תגובה, וחושב שהמשחק תקוע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:61 (wicket; אותו דפוס ב-bolt/sudar ובשכבות act3d, shared.md §2)",
+      "fix_he": "קנבס שמקבל מגע רק סביב הפשפש (או בדיקת מטרה ב-pointerdown והעברה הלאה), ולהסתיר את רמז ההליכה כשהליכה לא אפשרית.",
+      "retest_he": "בזמן הדפיקות: תפריט נפתח, ורמז ההליכה לא מוצג או שהליכה עובדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים וצפופים ב-HUD וגופן 10.5px",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (שבבים 34px גובה; gm-db 50×44)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps (מרווח 2px בין כפתורי הסרגל)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (10.5px)" }
+      ],
+      "child_impact_he": "אצבע של ילד בת 9 פוגעת בכפתור הלא נכון בסרגל העליון, והתוויות קשות לקריאה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-chip, gm-db)",
+      "fix_he": "גובה 48px לכל יעד, מרווח 8px, ותוויות 12px לפחות; לצמצם את מספר הכפתורים בזמן משמרת.",
+      "retest_he": "מדידת HUD ב-800×360 ו-640×360: אפס small-target ו-tight-gap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת שתי הלחם עובדת בכפתורי צד ולא בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:91,140 (hitBtn/bigBtn: 'ללוח', 'הנחתי', 'לתנור' בצד ימין)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:22 (bigBtn)" }
+      ],
+      "child_impact_he": "במקום להעביר את הבצק ביד לתנור, הילד לוחץ על עיגול בצד. זה מרגיש כמו טופס, לא כמו אפייה (כלל 20).",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "להחליף כל כפתור בפעולה על החפץ: לגרור את העריבה אל הלוח, ללחוץ את הבצק אל הלוח, לגרור את הלוח אל פי התנור.",
+      "retest_he": "בתחנה: אפס כפתורי צד; כל מעבר שלב קורה במגע על הבצק או התנור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמזי התחנה ארוכים ומלאים מונחים, ואין יד־רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:125 ('שמאל: קרבו את העריבה לפי התנור או הרחיקו. תפח? ימין: ללוח'; 'אגודל תחת מרכז כובדו של כל לחם. החליקו: מוליך, מביא, מעלה, מוריד')" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:33 (רק A.hint טקסט)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה עריבה, תפח או מרכז כובד, ואין יד שמראה לו איפה לגעת. הוא ינסה באקראי.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:33",
+      "fix_he": "שורה של עד 5 מילים לכל שלב ('קרבו לתנור', 'משכו לאורך'), יד מונפשת שמדגימה את הגרירה, ותמונה קטנה לכל מונח.",
+      "retest_he": "צילום כל שלב בתחנה: שורה עד 5 מילים ויד־רמז שנעלמת אחרי מגע נכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות חשוכות: הפשפש בקושי נראה ולוח היום שחור",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (רק הטבעת הצהובה בולטת; הדלת כהה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (לוח היום: מסך כמעט שחור עם קו לבן)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:171-175 (dayBoard: שתי שניות, הקשה מדלגת)" }
+      ],
+      "child_impact_he": "הילד רואה מסך כהה ושורת טקסט, לא את הר הבית ולא את הלוח של היום. ה'שבועות' שבחר עובר בלי שראה משהו.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:171",
+      "fix_he": "תאורת עבודה חמה על הפשפש ועל לוח היום, ולוח יום עם ציור החג (שני לחמים) שנשאר עד הקשה.",
+      "retest_he": "צילום הפתיחה בטלפון: הפשפש ולוח היום מזוהים בלי לקרוא טקסט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס המשמרת הוא שורת אימוג'ים בלי הסבר",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-end-budget.jpg ('משמרת לימוד: השומר 🔥 💧 🐑 · עוזר ההר: ⚱ 🪵')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156" }
+      ],
+      "child_impact_he": "הילד לא יודע מה זה 'השומר', מה זה 'עוזר ההר', ומה עושים עם האש, הטיפה והכבש.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:156 (אותו כרטיס ב-pack157–pack164)",
+      "fix_he": "מתחת לכל סמל מילה אחת ('מערכה', 'כיור', 'תמיד'), ושורה אחת: 'שלוש עבודות. מתחילים באש'.",
+      "retest_he": "צילום הכרטיס: כל סמל עם מילה, גופן 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעות הטעות עפות אחרי 1.4 שניות, והבצק קורס לבד אם מחכים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (pop נעלם אחרי 1.4 שניות, 20px)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:48-52 (תפיחה בזמן אמת וקריסה ב-FALL)" }
+      ],
+      "child_impact_he": "ילד שקורא לאט מפספס את 'הבצק קרס. לשים שוב, ולקרוא אותו מוקדם יותר'. מי שמהסס מאבד את הבצק בלי שנגע בכלום.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "להשאיר את הודעת הטעות עד המגע הבא, ולסמן בעולם את טווח 'תפח' (קו ירוק על העריבה) לפני הקריסה; ברמה 1 הבצק לא קורס.",
+      "retest_he": "רצף פריימים סביב קריסת בצק: ההודעה וסימון התיקון נשארים עד המגע הבא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט מפתחים בתוך המשחק: 'עד כאן בנוי המשחק' ותווית 'טיוטה'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (פס קבוע באמצע למעלה)" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg (חלון 'בית המוקד' עם 'טיוטה' מתחת לכרטיס)" }
+      ],
+      "child_impact_he": "הילד קורא שהמשחק 'לא גמור' ושהמידע 'טיוטה'. זה שובר את האמונה בעולם ומכסה את אמצע המסך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-pill attn jobs)",
+      "fix_he": "להסתיר את הפס בזמן משמרת ואת תווית 'טיוטה' מהשחקן; לא לפתוח חלון מידע כשכרטיס פתוח.",
+      "retest_he": "צילומי משמרת: אין פס 'עד כאן בנוי', אין שני חלונות בבת אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוסר עקביות בין מחשב לנייד: רמז מגע במחשב וכפתורי HUD שונים",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.texts ('גררו כאן כדי ללכת' במחשב בעכבר; 'הכהן', 'המשמר' רק במחשב)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "במחשב כתוב לגרור כדי ללכת כמו בטלפון, וילד לא יודע אם להשתמש במקשים או בעכבר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/twin.js",
+      "fix_he": "במחשב רמז מקשים ('חיצים או WASD ללכת'), ואותה קבוצת כפתורים בשני המכשירים.",
+      "retest_he": "צילום מחשב: אין רמז מגע; HUD זהה בתוכן.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הפתיחה בפשפש: טבעת צהובה ויד שמצביעה בדיוק על מה שמקישים, אזור הקשה נדיב (110px), ואחרי 12 שניות כל הקשה פותחת.",
+    "worst": "שבועות לא מגיע: בשמירה חדשה משחקים משמרת לימוד רגילה בלי שתי הלחם, והכפתור 'יוצאים לעבודה' לא נסגר בהקשה של הרובוט בטלפון.",
+    "prototype": "תחנת שתי הלחם מצוירת בדו־ממד על קנבס (מלבנים ועיגולים) עם כפתורי צד ורמזים ארוכים; פס 'עד כאן בנוי המשחק' ותווית 'טיוטה' על המסך.",
+    "needs_live": [
+      "האם הכפתור 'יוצאים לעבודה' נלחץ בהקשה בטלפון אמיתי",
+      "האם ילד מזהה את הפשפש בחושך",
+      "קצב תפיחת הבצק: האם ילד מספיק להחליט לפני קריסה",
+      "נוחות האגודלים בגרירת אורך/רוחב ובהנפה על שני הכבשים",
+      "האם הכפתורים המהבהבים מפריעים או מבהילים",
+      "האם ילד רוצה לחזור לשבועות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "החג עצמו סגור והתחנה משוחקת בערב החג או ביום שאחריו (ה' או ז' בסיוון), אבל תנופת שתי הלחם על הכבשים היא עבודת יום החג עצמו, ולא בה' או בז' בסיוון.",
+      "rule_or_source": "src/game/h164/cal164.js:4-6 מול מנחות ה, ו ('מניח שתי הלחם על גבי שני כבשים... מוליך ומביא') וויקרא כג, כ",
+      "verified": false
+    },
+    {
+      "claim_he": "שורת הפתיחה כוללת מראה מקום '(תמיד א, א)' בתוך הוראת המשחק; לבדוק שהציטוט 'מי שטבל יבוא' מיוחס נכון (תמיד א, ב).",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו; src/game/h164/pack164.js:116,119",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ילד שבוחר 'שבועות' בשמירה חדשה מקבל משמרת לימוד רגילה בלי שתי הלחם, על מסך חשוך, עם כרטיס אימוג'ים בלי הסבר. ההקשה של הרובוט על 'יוצאים לעבודה' בטלפון לא סגרה את הכרטיס, וזה דורש בדיקה במכשיר אמיתי. הפשפש עם הטבעת והיד הוא החלק הטוב; התחנה עצמה בכפתורי צד ורמזים ארוכים בלי יד."
+}

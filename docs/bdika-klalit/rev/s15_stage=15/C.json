@@ -1,0 +1,190 @@
+{
+  "row": "s15:stage=15",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h138/teivah-model.js:142-160 (כיוון ומהירות הגרירה מול הריקוע: לאורך ולאט = מעבר, לרוחב או מהר = קמט); code:src/game/h138/parochot-model.js:217-233 (תפיסת גל לפי זמן ומהירות, ±35%)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h138/kit15.js:27 (X.line('') מוחק את שורת ההוראה); still:pc/02-ready.jpg (ריבוע זהב ריק ויד מעל הידית, בלי מילה; הריקוע לא מצויר בכוונה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h138/teivah-model.js:196 (זהב/טוב/בסדר לפי קמט, שריטה, רישול); code:src/game/h138/parochot-model.js:75" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h138/pack.js:42-46 (כפתור 'שוב, לשיפור' בכרטיס התוצאה)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h138/parochot-model.js:186-187 (6 שניות מעבר לתיבה, הקלט נעול: parochot-view.js:35); code:src/game/h138/teivah3d.js:127 (1.8 שניות בין תחנות); code:src/game/h138/pack.js:96 (פתיחה 5.2 שניות)" },
+        { "test_he": "הצלחה לא במזל ולא בהמתנה", "result": "unknown", "evidence": "guess: גרירה איטית מאוד (15–30 dp/s) לאורך שורות לא נספרת כשפשוף ולא כקמט (teivah-model.js:142,147,160), כך שסריקה איטית עלולה לעקוף את ה'הרגשה'; דורש בדיקה חיה" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק; אין מדידה); code:src/game/h138/teivah-view.js:128-130 (טיק וזמזום על כיפוף)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h138/parochot-view.js:35 (האצבעות נדחות כל 6 שניות המעבר לתיבה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h138/teivah-view.js:138-139 (צליל snap, זמזום 20ms, מספר קופץ, ברק על הזהב)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h138/screen.js:46-50 (רק צבע ומספר הפופ שונים; אין 'מושלם!', אין הבזק על החפץ, אין צליל משלו); אין קריאה ל-X.quick ב-h138 (grep)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1024; code:src/game/h138/kit15.js:31" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "code:src/game/h138/screen.js:21 (פופ 20px שעולה ונעלם); code:src/game/h138/teivah-view.js:144 (ברק עדין 1.2 שניות, שקוף)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h138/teivah-view.js:85-109 (הידית והמוט מצוירים בקנבס דו־ממדי: מלבן מעוגל וקו בעובי 14); still:pc/02-ready.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/02-ready.jpg (הזהב נראה צהוב־קרם חיוור ושטוח); code:src/game/h138/teivah3d.js:32,42 (MeshBasic בלי תאורה, gain 1.2)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h138/teivah3d.js:75-76 (קצה הכלי קופסה 0.03 ומוט גליל 6 צלעות); code:src/game/h138/teivah-view.js:85-109" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg (הפתח, הידית והמוט קריאים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "na", "evidence": "code:src/game/h138/kit15.js:26 (X.kohen(false): מבט מגוף ראשון בתוך התיבה; אין ידיים נראות)" }
+      ]
+    },
+    "8": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h138/teivah-model.js:36-57 (ר2: נדנוד חזק ומוט חובה, ריקוע מתפתל ונמוך; ר3: פינה עם שני ריקועים חוצים, סדר עליון־תחתון, תריס וסיבוב); code:src/game/h138/parochot-model.js:33-37 (ר2: שלב בתיבה וכף מרסנת; ר3: בלי כף, שתי תפיסות חובה, שקט, גל רץ)" },
+        { "test_he": "רמות 2 ו-3 נראות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2-3)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h138/teivah-view.js:89 (פער הכיפוף ×1.6 / ×1.25 / ×1); code:src/game/h138/parochot-model.js:34-36 (כף בונוס → חובה → אין)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h138/parochot-model.js:245-252 (רמז אחרי 3 החטאות, ממשיכים אחרי 6)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h138/teivah-view.js:128-130 (tick); code:src/game/h138/parochot-view.js:121 (cloth)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h138/teivah-view.js:139 (אירוע station בלי צליל; רק snap של הריקוע); code:src/game/h138/parochot-view.js:122 (step בלי צליל)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:src/game/h138/screen.js:46-50 (אין צליל לזהב בצעד; רק המסך המלא בסוף)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/h138/teivah-view.js:133-134 (crease; אבל אותו צליל לקמט ולשריטה); code:src/game/h138/parochot-view.js:125 (tear)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:1024 (מסך מושלם של הבמאי); code:src/game/h138/finale.js:278 (חצוצרה)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h138/teivah-view.js:128,130 (טיק לכל רצועת כיפוף ועוד טיק על אירוע tick באותו פריים: ייתכן כפל); דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h138/kit15.js:23 (muted מ-X.sfx)" }
+      ]
+    },
+    "14": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h138/model.js:4,51-53 (רמה לכל ביקור, עד 3)" },
+        { "test_he": "שיא אישי ורואים שיפור", "result": "pass", "evidence": "code:src/game/h138/pack.js:27-30,36 (כוכבים הטובים לכל עבודה, הרצף הטוב ביותר בכרטיס)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h138/world.js:1-8 (הפרוכות, הקרסים, קרע כתפר כהה); code:src/game/h138/pack.js:31 ('מה נשאר בעולם')" },
+        { "test_he": "החזרה מרגישה שונה ולא אותה חוויה", "result": "unknown", "evidence": "guess: לפי טבלאות הרמות כן; לא צולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הידית והמוט שהשחקן מפעיל הם ציור דו־ממדי שטוח על הקנבס",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/teivah-view.js:85-109" }, { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "שני הכלים שהילד מחזיק כל העבודה הם מלבן חום עם קו לבן ופס חום אלכסוני. זה נראה כמו ממשק של אבטיפוס, לא כמו כלי עץ ביד.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לבנות ידית ומוט כרשתות תלת־ממדיות בתוך התיבה (teivah3d.js), עם חומר עץ ותאורה, ולהשאיר בקנבס רק את טבעות האצבעות. את הכיפוף להראות בגוף הכלי עצמו.",
+      "retest_he": "צילום מוכן במחשב ובטלפון: הידית והמוט עם נפח, צל וחומר עץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזהב נראה צהוב־קרם חיוור ושטוח, וקצה הכלי הוא קופסה זעירה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "code", "ref": "src/game/h138/teivah3d.js:32-42" }, { "type": "code", "ref": "src/game/h138/teivah3d.js:75-76" } ],
+      "child_impact_he": "העבודה כולה היא על ציפוי זהב של קודש הקדשים, אבל מה שרואים דומה לנייר צהוב. אין ברק ואין תחושת מתכת יקרה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "חומר מתכתי עם החזר סביבה (envMap) או ברק מצויר חזק יותר, גוון זהב עמוק; קצה כלי מעוצב (עץ מעוגל) במקום קופסה.",
+      "retest_he": "צילום מוכן: הזהב נקרא כמתכת ליד העץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפתיחת העבודה אין שום הוראה: ריבוע זהב ריק ויד מעל ידית",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/kit15.js:27" }, { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "code", "ref": "src/game/h138/teivah-view.js:150" } ],
+      "child_impact_he": "הבליטה בזהב לא מצוירת בכוונה, והמידע היחיד הוא כיפוף קשת על הידית בפינה. ילד לא יודע שצריך 'לחפש בליטה במישוש' ולא יודע להסתכל על הידית ולא על הזהב.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה אחת קצרה ('מרגישים את הבליטה בכלי'), והדגמה אחת של יד שגוררת לאורך ריקוע בזמן שהקשת מתכופפת. לשקול להראות את הכיפוף גם ליד הפתח.",
+      "retest_he": "ילד תמים מצליח בתחנה הראשונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גרירה איטית מאוד היא אסטרטגיה בטוחה שעלולה לעקוף את ההרגשה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/teivah-model.js:142-160" }, { "type": "guess", "ref": "בין 15 ל-30 dp/s תנועה מכסה ריקוע אבל לא נספרת כשפשוף; מתחת ל-60 dp/s חציה אינה קמט" } ],
+      "child_impact_he": "ילד שמגלה ש'לאט מאוד תמיד בטוח' יכול לסרוק בשורות בלי להבין את הכיפוף. המשחק הופך לסבלנות ולא לכישור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לספור גם תנועה איטית כשפשוף, או להגביל את אורך הגרירה הכולל בתחנה, כך שרק מי שמזהה את הכיוון מסיים בזהב.",
+      "retest_he": "בוט שסורק בשורות איטיות לא מקבל זהב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם!' לצעד: זהב וטוב נבדלים רק בצבע המספר",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/screen.js:46-50" }, { "type": "code", "ref": "src/game/h138/teivah-view.js:139" }, { "type": "code", "ref": "docs/bdika-klalit/shared.md §6 (שלבים 11–15 לא קוראים ל-X.quick)" } ],
+      "child_impact_he": "תחנה מושלמת וטובה מרגישות כמעט אותו דבר. אין הבזק זהב על החפץ, אין מילה ואין צליל משלה, בניגוד לכלל 64 של בעל המשחק.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "בכל צעד זהב לקרוא ל-X.quick (הבזק, צליל עולה, 'מושלם!', רצף) כמו בשלבים 0–10.",
+      "retest_he": "צעד זהב: ארבע התגובות באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת הצליל דלה: אין צליל הצלחה ואין צליל מושלם בתוך העבודה",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/screen.js:31-40" }, { "type": "code", "ref": "src/game/h138/teivah-view.js:128-139" }, { "type": "code", "ref": "src/game/h138/parochot-view.js:121-126" } ],
+      "child_impact_he": "רק צפצופי אוסילטור קצרים. סיום תחנה לא נשמע אחרת מבליטה שהתיישרה, וקמט ושריטה נשמעים אותו דבר.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "להשתמש ב-X.play של המשחק לצלילי הצלחה, זהב וסיום, ולהפריד צליל לשריטה.",
+      "retest_he": "מהקוד: לכל אירוע (מגע, הצלחה, זהב, טעות, סיום) שם צליל שונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זמן מת: 6 שניות חושך עם קלט נעול במעבר לתיבה, ותנועות מצלמה בין תחנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/parochot-model.js:186-187" }, { "type": "code", "ref": "src/game/h138/parochot-view.js:35,137" }, { "type": "code", "ref": "src/game/h138/teivah3d.js:127" } ],
+      "child_impact_he": "באמצע העבודה המסך מחשיך ל-6 שניות והאצבע לא עושה כלום. זה שובר את הקצב בדיוק כשהילד נכנס לגל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לקצר את הירידה לתיבה ל-2 שניות ולהראות אותה בעולם (התיבה יורדת) במקום החשכה; לאפשר דילוג בהקשה.",
+      "retest_he": "מעבר לתיבה בלי חושך מלא ובלי נעילה ארוכה משנייה וחצי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 של הפרוכות דקה מדי: שתי גרירות ושחרור, בלי לתפוס אף גל",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h138/parochot-model.js:34,60-67" } ],
+      "child_impact_he": "בביקור הראשון (רמה אחת לביקור) הילד לא פוגש בכלל את המכניקה המעניינת של תפיסת הגל, ויוצא מהשלב בלי להבין מה הייתה העבודה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להכניס כבר ברמה 1 תפיסה אחת מודרכת (עם צל של התנועה הנכונה), ולהעלות את הדרישה ברמות הבאות.",
+      "retest_he": "רמה 1 כוללת לפחות תפיסה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה לא עובד: צביטה לא מזיזה, וגלגלת מראה רק כחול בתוך התיבה",
+      "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[0].change.zoomOut=false" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "code", "ref": "src/game/h138/teivah3d.js:111-121" } ],
+      "child_impact_he": "בטלפון אי אפשר לצאת לראות את העולם. במחשב הגלגלת מרחיקה את המצלמה אבל התיבה נוסעת איתה, ורואים לוח עץ וריבוע כחול ריק.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לא לדלג על צביטה בקנבס h138-screen; כשהמבט יוצא (LOOK.u>0) להסתיר את התיבה ואת שכבת הבקרות.",
+      "retest_he": "צביטה וגלגלת: רואים את ההיכל ואת הר הבית, וחוזרים לעבודה בלי לאבד מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קנבס העבודה מכסה את כל ה-HUD, כולל כפתור התפריט",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.dom.controls[0].coveredBy=canvas.h109-ui.h138-screen (תפריט)" }, { "type": "measure", "ref": "profiles.phone.dom.controls[*].flags includes covered" }, { "type": "code", "ref": "src/game/h138/kit15.js:15" } ],
+      "child_impact_he": "בזמן העבודה הילד לא יכול לפתוח תפריט או ללחוץ על אף קובייה למעלה. ובנוסף, החזקה של שנייה בפס העליון (שם נמצאות הקוביות) מעלה את התיבה ומסיימת את העבודה מוקדם.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h138/kit15.js:15",
+      "fix_he": "להעביר את הקנבס מתחת ל-HUD (z-index) או לתת pointer-events רק לאזורי הבקרות; להזיז את 'החבל' מהפס של הקוביות.",
+      "retest_he": "בזמן עבודה: התפריט נפתח, ושום נגיעה בקוביות לא מעלה את התיבה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקות עצמן: 'אומן בתיבה' שמרגיש בליטה עיוורת רק דרך כיפוף הכלי, ו'השתקת הפרוכות' שבה תופסים גל בזמן ובעוצמה הנכונה. טבלאות הרמות מוסיפות כלל חדש בכל רמה (מוט, פינה, תריס; כף, תיבה, שקט).",
+    "worst": "ילד לא יבין מה לעשות בתחילת העבודה: אין הוראה, הבליטה לא מצוירת, והמידע היחיד הוא קשת על ידית בפינה.",
+    "prototype": "הידית והמוט כציור דו־ממדי שטוח, זהב חיוור לא מואר, קצה כלי קופסה, צלילי אוסילטור בלבד, ו-6 שניות חושך במעבר.",
+    "needs_live": [ "האם ילד מבין את הקשר בין כיפוף הידית לבליטה", "האם האצבע על הידית מסתירה את הקשת בטלפון", "תזמון תפיסת הגל והאם הוא הוגן במגע", "הצטברות צלילי טיק", "עוצמת הצלילים", "האם ילד ירצה לחזור לרמות 2-3", "תחושת המשקל של הבד (פיגור 0.4 שניות)" ]
+  },
+  "sources_flags": [
+    { "claim_he": "שיטת התיקון: כלי עץ גמיש שמרגיש 'ריקוע' בזהב, שריטה וקמט; לא נמצא לה מקור, וצריך לסמן 'המחשה'", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'; המקור לתיבות: מדות ד, ה", "verified": false },
+    { "claim_he": "הכרטיס כותב שהזהב 'תוקן מבפנים בלי לראות'; במשנה התיבות נועדו שלא יזונו עיניהם מבית קודש הקדשים, לא שהאומן עובד בלי לראות את הקיר", "rule_or_source": "מדות ד, ה ('שלא יזונו עיניהן מבית קדשי הקדשים')", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקות של שלב 15 הן מהטובות והמקוריות במשחק: מישוש עיוור דרך כיפוף כלי, ותפיסת גל בבד, עם רמות שמוסיפות כלל אמיתי. אבל הביצוע נראה כאבטיפוס: כלים דו־ממדיים שטוחים, זהב חיוור, אין הוראה בפתיחה, אין 'מושלם!' לצעד ושפת צליל דלה. נוסף על כך הזום החוצה שבור והקנבס מכסה את ה-HUD. לא מאושר."
+}

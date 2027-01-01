@@ -1,0 +1,245 @@
+{
+  "row": "b157:shift164",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h157/m-kiyor.js:42 (בכיור רמה א: יד שנגררת עד 48dp מהרגל ננעלת, ואז מחזיקים. אין משתנה מעבר לגרירה גסה. בסיור יש משתנה אמיתי: מקום האור ועצירה 0.8 שניות, m-siyur.js:104)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg (טבעת צהובה ויד על הפשפש, ושורה: 'הקישו על הפשפש ופתחו אותו')" },
+        { "test_he": "יש במה להשתפר, והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h157/m-siyur.js:128 (ברמה א דיווח שגוי לא עולה כלום, אז הקשות בכל מקום מביאות 3 כוכבים, :144); code:src/game/h157/m-kiyor.js:93-95 (הציון בכיור לפי מספר ניסיונות בלבד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h164/pack164.js:407-411 (בתוך המשמרת יש רק פס 'הלאה' לתחנה הבאה. אין 'עוד פעם' לתחנה עד המשמרת הבאה)" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:src/game/h164/pack164.js:113-126,180-186,444-464 (פתיחה מצולמת, לוח היום, קליפ 'עוזר ההר' שצופים בו, וסיום של יותר מ-10 שניות שבו לא עושים כלום)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=17 (creak); phone dWallMs=30" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h157/m-kiyor.js:78-90 (הנעילה היחידה היא בזמן הכיפוף והשטיפה, וזה חלק מהמכניקה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 (X.hit + צליל) ; act-kiyor.js:65 (tap + buzz) ; act-siyur.js:105 (tap + sparks)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:79 (X.quick 'מדויק!' רק על ציון זהב)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:83-86 ; src/game/h164/pack164.js:458" },
+        { "test_he": "לא אותה חגיגה לכל דבר", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (levelUp + stamp ורטט [20,40,30] על הקשה אחת על הפשפש) ; code:src/game/h164/pack164.js:80 ; src/game/h157/act-kiyor.js:41" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו יש נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:42 (הממצאים הם קוביות 0.45 וגליל) ; act-olah.js:34,38 (הכבש בבדיקה הוא הגוף הישן מכדורים, והאברים הם קופסאות) ; act-kiyor.js:110 (הידיים הן אימוג'י שטוח)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "code:src/game/h157/act-kiyor.js:35,37 (נחושת עם metalness, מים שקופים). אין צילום של תחנה" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h157/act-kiyor.js:132-136 (ברמה ג הדדים של הכיור הם מלבן דו־ממדי מצויר מעל העולם) ; kit157.js:46-50 (כבש {old:true})" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg ; still:phone/07-end-budget.jpg ; still:pc/09-end-budget.jpg ; still:pc/08-play-mid.jpg (לילה כמעט שחור. בקושי רואים דלת, קירות וכבשים)" },
+        { "test_he": "דמויות מהסט החדש", "result": "pass", "evidence": "code:src/game/h157/kit157.js:20-25 ; src/game/h157/world157.js:53 (דמויות Meshy)" },
+        { "test_he": "בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/act-kiyor.js:85 (הכיפוף הוא הטיה קשיחה של כל הדמות) ; src/game/h164/pack164.js:117 (הממונה 'דופק' בהטיה של כל הגוף ב-0.15 רדיאן)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h157/act-kiyor.js:7-10 (ב: גלגל המוכני ובלם. ג: בחירת דד לפי גובה המים) ; act-siyur.js:10 (ג: שתי קבוצות) ; m-siyur.js:10 (ב: שני ממצאים וקנס)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמה אף רמה)" },
+        { "test_he": "העזרה יורדת ברמות הבאות", "result": "fail", "evidence": "code:src/game/h157/act-kiyor.js:111 (היד המצוירת מוצגת בכל רמה) ; act-siyur.js:51 (אותה הוראה ארוכה ברמות א וב)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.touch=[creak,levelUp] ; code:src/game/h157/act-kiyor.js:65 'tap'" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h157/act-kiyor.js:89,93 (xpTick שעולה בסולם) ; act-siyur.js:92 (תקתוק חם-קר)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:83 (X.perfect: stamp + levelUp)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:67,108 (דיווח שגוי = 'ui', אותו צליל של לחיצת ממשק ושל פעימה שלא פגעה בשום דבר, :63)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h164/pack164.js:446,452 (bell, pop/starPop)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:92 (מרווח של 0.12 שניות ויותר) ; act-kiyor.js:82" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h164/pack164.js:462 (שורת 'מחר': כמה כוכבים חסרים לדרגה הבאה) ; :460 (טקסי דרגה) ; :155 (מה שעשיתם בלשכות אתמול מגיע למשמרת)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h164/pack164.js:342-361 (DELIV) ; :365-393 (טיסת 'המקדש שלך חי' מהנתונים האמיתיים)" },
+        { "test_he": "רואים שיפור (שיא, לוח תפקידים)", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:161 (לוח עם סימן זהב/כסף). לא צולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החפצים שהילד פועל עליהם בתחנות המשמרת הם פרימיטיבים או ציורים שטוחים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:42 (כלי על וו לא נכון, טבעת, פתילה = קובייה 0.45 או גליל)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:34 + kit157.js:46-50 (כבש הבדיקה = גוף ישן מכדורים וקופסאות)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:38 (האברים שמולחים ומעלים למערכה = קופסאות 0.9×0.45×0.6)" },
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:110 (הידיים = אימוג'י 🤚✋), :132-136 (הדדים = מלבן דו־ממדי)" }
+      ],
+      "child_impact_he": "הילד מחפש באור 'כלי שתלוי לא במקום' ומוצא קובייה אפורה. מרגיש כמו אבטיפוס ולא כמו המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:43",
+      "fix_he": "מודלים אמיתיים לכל ממצא (מזלג, טבעת, פתילה, עלה), אברים מפוסלים, כבש Meshy עם סימני מום כשכבה עליו, וידיים תלת־ממדיות.",
+      "retest_he": "צילום של כל ממצא בסיור, של הכבש בבדיקה ושל האברים על הכבש, ב-800×360. שום קופסה או אימוג'י בחפץ פעיל. אם הצילום מראה קופסה, החומרה עולה ל-S1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין אנימציית עבודה: הכיפוף בכיור והדפיקה של הממונה הם הטיה קשיחה של כל הדמות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:85 (children[0].rotation.x = -0.5*bend, כל דמות ה-Meshy)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:117 (mem.rotation.z = 0.15 / 0)" }
+      ],
+      "child_impact_he": "הכהן לא רוחץ ידיים ורגליים. הוא 'נופל' קדימה כמו פסל. הממונה מתנדנד במקום לדפוק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:409",
+      "fix_he": "קליפים של כיפוף ורחיצה ושל דפיקה בדלת בסט הדמויות, ולהפעיל אותם מהתחנה.",
+      "retest_he": "וידאו של שלב השטיפה ושל הדפיקה בפתיחה: הידיים זזות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הלילה כמעט שחור: בטלפון לא רואים עולם, דמויות או את מקום העבודה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד בטלפון רואה מסך כהה עם כתם כתום ופס לבן. הוא לא יודע איפה הוא ומה לעשות.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:38",
+      "fix_he": "אור מילוי חם וחלש (ירח ולפידים קבועים), כך שהצלליות של הקירות, הכהנים והחפצים נקראות גם בלי האבוקה.",
+      "retest_he": "אותם צילומים ב-800×360: רואים דלת, קירות, כהן וכבשים בבירור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותה חגיגה גדולה על הקשה סתמית כמו על עבודה מושלמת",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: creak + levelUp + stamp, vibrate [20,40,30] על הקשה אחת על הפשפש" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:80 (X.perfect 'הפשפש שבנית')" },
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:41 (X.perfect 'הכיור שבנית' לפני כל פעולה)" }
+      ],
+      "child_impact_he": "פתיחת דלת בהקשה אחת מקבלת את אותה תרועה ורטט של עצירה מדויקת. הפרס על המושלם האמיתי נשחק.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:937",
+      "fix_he": "ל'שבנית' צריך צליל זיכרון רך ונצנוץ, בלי levelUp ובלי חותמת. את X.perfect לשמור לביצוע מדויק.",
+      "retest_he": "יומן האירועים: על הפשפש אין levelUp ואין [20,40,30].",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכיור ברמה א הוא בלי מיומנות: גוררים יד לטבעת גדולה ומחכים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-kiyor.js:15 (LOCK 48), :42 (נעילה), :93-95 (40/20/10 לפי ניסיונות בלבד)" }
+      ],
+      "child_impact_he": "כמעט כל ילד מקבל זהב בניסיון הראשון. אין מה לשפר, ו-1.8 שניות של החזקה בלי לעשות כלום.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה א משתנה אחד: למשל לשמור את שתי הידיים תחת הזרם בזמן שהוא זז, או ללחוץ בעוצמה נכונה. הציון לפי הדיוק.",
+      "retest_he": "התפלגות ציונים של הבוט עם רעש: לא כולם זהב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסיור ברמה א הקשות בכל מקום לא עולות כלום, אז אפשר לקבל 3 כוכבים בלי לחפש",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:128 (cost 0 ברמה א)" },
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:143-145 (הכוכבים לפי share בלבד. M.wrong חוסם רק את perfect)" }
+      ],
+      "child_impact_he": "ילד שמקיש על כל המסך מקבל את אותם כוכבים כמו ילד שחיפש באור. החיפוש מאבד משמעות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גם ברמה א דיווח שגוי צריך לעלות משהו (חצי כוכב או 'הכהן השני בא לחינם'), ושלא יהיו 3 כוכבים עם יותר משני דיווחים שגויים.",
+      "retest_he": "בוט שמקיש ברשת על כל המסך: לא מקבל 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרבה זמן צפייה בלי פעולה: פתיחה, לוח היום, עוזר ההר וסיום ארוך",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:113-126 (פתיחה: 3.2 שניות, דפיקות, יציאת הכהנים 1.7 שניות, לוח 2 שניות)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:180-186 (קליפ עוזר ההר לפני תחנה)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:444-464 (סיום: 3.4 + 1.4 + 0.6 + מסך מלא + 2.6 שניות)" }
+      ],
+      "child_impact_he": "במשמרת של שתי תחנות וכרטיס, חלק גדול מהזמן הילד מסתכל. בפעם החמישית זה מעייף.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/h161/pack161.js (אותה פתיחה וסיום, מועתקים בכל pack)",
+      "fix_he": "בפעם השנייה ואילך: הפתיחה מתקצרת לשנייה אחת, ועוזר ההר רץ ברקע בזמן ההליכה לתחנה. הקשה מדלגת על כל קטע.",
+      "retest_he": "מדידה בזמן משחק: הזמן מהפשפש ועד המגע הראשון בתחנה, בביקור השני, עד 6 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הפשפש נפתח גם בלי לפגוע בו (אחרי 12 שניות) ונפתח לבד אחרי 60 שניות",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:77 (t<12 בלבד בודק מרחק), :119 (sleep 60000)" }
+      ],
+      "child_impact_he": "הצעד הראשון 'מצליח' גם בהקשה במקום אחר או בהמתנה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h161/pack161.js (wicket מועתק)",
+      "fix_he": "במקום רדיוס פתוח: להראות שוב את היד על הפשפש. להוריד את הפתיחה האוטומטית, או להשאיר רק כמנגנון חירום שקט.",
+      "retest_he": "הקשה רחוקה אחרי 15 שניות לא פותחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לדיווח שגוי אין צליל טעות משלו",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:67,108 ('ui')" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:63 ('ui' גם לפעימה שלא פגעה)" }
+      ],
+      "child_impact_he": "הילד לא שומע שטעה. זה נשמע כמו לחיצה על כפתור.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל 'ריק' עמום ייחודי לטעות בסיור.",
+      "retest_he": "יומן הצלילים: בדיווח שגוי נשמע שם צליל אחר מ-ui.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות: יד מצוירת והוראה ארוכה גם ברמה ב וג",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:111 (A.hand בכל רמה)" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:51 (אותה הוראה של 20 מילים ברמות א וב)" },
+        { "type": "measure", "ref": "levels=[] (לא צולמו רמות 2 ו-3)" }
+      ],
+      "child_impact_he": "ילד ותיק ממשיך לקבל הדרכה של מתחיל. אין תחושה של 'אני כבר יודע'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "ברמה ב: יד רק אחרי 5 שניות בלי פעולה. ברמה ג: בלי יד. הוראה עד 5 מילים.",
+      "retest_he": "צילום רמה ג של הכיור: אין יד מצוירת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מבנה ההתקדמות: דרגות, לוח תפקידים, מה שעשיתם בלשכות אתמול חוזר למשמרת, וטיסת 'המקדש שלך חי' מהנתונים האמיתיים. גם מכניקת החיפוש באור בסיור עם תקתוק חם-קר טובה.",
+    "worst": "החפצים שעובדים עליהם הם קוביות, כבש מכדורים ואימוג'י, והכול בלילה כמעט שחור. הכיור ברמה א הוא בלי מיומנות.",
+    "prototype": "ממצאי הסיור (קוביות), הכבש הישן ואברי הקופסה בכרטיס העולה, הדדים הדו־ממדיים בכיור, וכיפוף של כהן שהוא הטיה של פסל.",
+    "needs_live": [
+      "כל התחנות: הרובוט נעצר בכרטיס 'יוצאים לעבודה', ואין אף צילום של תחנה (play.stations=[], steps=0)",
+      "האם ילד ירצה משמרת נוספת",
+      "אורך הזמנים המתים בפתיחה ובסיום בזמן אמיתי",
+      "עוצמת הצלילים והתקתוק החם-קר",
+      "האם מסך מלא או ניצוצות מכסים את החפץ יותר מחצי שנייה",
+      "הבהירות בלילה במסך טלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בכרטיס עולת נדבה הילד, כהן, סומך בעצמו על ראש הכבש של בעל הקרבן ('סמיכה: שני האגודלים על ראש הכבש'). הסמיכה היא של הבעלים, ואין שליח לסמיכה.",
+      "rule_or_source": "משנה מנחות ט, ח ('הכל סומכין חוץ מחרש שוטה וקטן, עבד ואשה... ') ; מנחות צג ע\"ב ('אין שליח לסמיכה'). קוד: src/game/h157/act-olah.js:142, m-olah.js:73-76",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם מבנה התקדמות חזק, אבל החפצים שעובדים עליהם הם פרימיטיבים וציורים שטוחים, והלילה כמעט שחור. הכיור ברמה א והסיור ברמה א לא מודדים מיומנות אמיתית. הראיות לא כוללות אף תחנה, כי הרובוט נעצר בכרטיס, ולכן רוב הציונים מבוססים על קוד."
+}

@@ -31,7 +31,8 @@ export function lambsFor(n) {
   return L[(n - 1) % L.length].map((q) => ({ ...q }));
 }
 /** the rings in the north (x, z) and the altar's north line (z ≤ NORTH_Z is north) — the act uses the address book's rings */
-export const RINGS = Object.freeze({ x: -41, z: -33.5, NORTH_Z: -17 });   // (BOOK.sB.olah.rings)
+import { MK } from '../world/mekomot.js';
+export const RINGS = MK.rings;   // (BOOK.sB.olah.rings)
 const angDist = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 export function makeOlah(o = {}) {
@@ -53,7 +54,7 @@ export function makeOlah(o = {}) {
   M.shine = (u, v, dt = 0) => {
     if (M.phase !== 'inspect') return null;
     const c = M.cur(), m = c && c.mum && MUMIM[c.mum];
-    const near = m && angDist(M.yaw, m.at.yaw) < 0.6 && Math.hypot(u - m.at.u, v - m.at.v) < OLAH.NEAR;
+    const near = m && angDist(M.yaw, m.at.yaw) < (c.demo ? 1.3 : 0.6) && Math.hypot(u - m.at.u, v - m.at.v) < OLAH.NEAR * (c.demo ? 2 : 1);
     if (near && !M.seen) { M.seen = true; emit({ k: 'magnify', mum: c.mum, name: m.name }); }
     const key = Math.round(u * 8) + ':' + Math.round(v * 8) + ':' + Math.round(M.yaw * 2);
     if (!near) { M.torch = M.torch && M.torch.key === key ? { key, t: M.torch.t + dt } : { key, t: dt }; if (M.torch.t >= OLAH.DWELL && !M.checked.includes(key)) { M.checked.push(key); emit({ k: 'checked', u, v }); } }

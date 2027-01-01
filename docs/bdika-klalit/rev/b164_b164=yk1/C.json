@@ -1,0 +1,183 @@
+{
+  "row": "b164:b164=yk1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:221 (בכוונה: אין ניקוד, אין כישלון, שום דבר שהילד עושה לא משנה את התוצאה); m-moadim.js:243 (השתחוויה מוקדמת/מאוחרת נרשמת ואין לה שום תוצאה); m-moadim.js:253 (בחירת מקום ללשון לא משנה כלום)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (הרמז 'הקשיבו להמון' אבל אין קול המון, רק אימוג'ים שמתכופפים) – guess" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:234 (scoreless, max=0); measure:profiles.pc.play.actEnd.pts=0" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "na", "evidence": "code:src/game/h164/m-moadim.js:221 (אין כישלון ולכן אין ניסיון חוזר)" },
+        { "test_he": "אין הצלחה בהמתנה / אין זמן מת", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:239 (הלשון מלבינה בטיימר WHITE=0.22 לשנייה, כ-4.5 שניות המתנה); m-moadim.js:260 (ההליכה = להחזיק אגודל כ-6.7 שניות, WALK=0.15)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:317-327 (ארבעה שלבים, כל אחד מחווה אחרת)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות, אין מדידת קלט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:42 (claim חסום רק אחרי done)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:330-339 (seen: chime+רטט; home: fanfare+שורה+ניצוצות); measure:profiles.pc.eventLog.vibrate" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:243 (with/early/late) מול act-moadim.js:330-339 (אין handler ל-bowed; כולם מקבלים אותו settle ואותה שורה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (perfect=false כי max=0, אין מסך מלא; רק המילה 'הייתי שם')" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 1, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:345-367 (ההמון, הילד, הכהן הגדול, הבתים = אימוג'י בטקסט; הגבעות = עיגולים; הפתח = מלבן מעוגל; הלשון = קו); still:pc/08-play-mid.jpg; still:phone/07-end-budget.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:341-367 (אין חומרים בעבודה; הכול ציור דו־ממדי)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:345,347,352,356,365-367 (A.text עם 🙇 🧍 🧒 ⛰ 🏳️ 🔥 🏛 🚪 🏠 👳)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (חמישה עיגולים חומים זהים, הבד המתנופף הוא קו ברוחב 2px: act-moadim.js:351)" },
+        { "test_he": "הדמויות מהסט החדש בתנוחת עבודה ואנימציית עבודה", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (הילד והכהן הגדול הם אימוג'י 🧒 👳); code:src/game/h164/act-moadim.js:367" }
+      ] },
+    "8": { "score": 0, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:232-264 (lv מועבר ל-makeYk ולא משמש בשום מקום; YK קבועים בלי רמה)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:340 (אותם רמזים לכל רמה)" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:221 (אין כישלון)" }
+      ] },
+    "11": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:319 (הקשה על גבעה = 'ui' גנרי, גם לגבעה הלא נכונה); השתחוויה וקימה בלי צליל משלהן מלבד settle" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:335 (seen: chime), :337 (lavan: chime); measure:profiles.pc.eventLog.sounds" },
+        { "test_he": "צליל למושלם", "result": "na", "evidence": "code:src/game/h164/m-moadim.js:234 (אין ניקוד)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:248 (waveAir – הנפה לפני שמצאו – בלי שום handler, שקט)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:338 (fanfare)" },
+        { "test_he": "צליל לרמז המרכזי ('הקשיבו להמון')", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:331 (near = רטט 6ms בלבד; גל ההשתחוויה עצמו שקט, ובמחשב אין רטט)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ui.js:242 (mute משותף)" }
+      ] },
+    "14": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:232-264 (lv לא בשימוש)" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:234 (אין ניקוד)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:263 (out = hayiti:true בלבד); still:pc/09-end-budget.jpg (שום דבר לא נוסף לעולם)" },
+        { "test_he": "שינוי בביקור חוזר", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:230 (הגבעה הנכונה מתחלפת לפי מספר הביקור) – שינוי קטן בלבד" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון מצויר באימוג'י ובצורות שטוחות מעל העולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:345-367" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה 72 אימוג'י כתומים מרחפים באוויר מעל המזבח, עיגולים חומים במקום גבעות, מלבן במקום פתח ההיכל, ו-🧒 👳 במקום דמויות. זה נראה כמו הודעת וואטסאפ, לא כמו משחק. אין דמות אחת מהסט החדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס השכבה הדו־ממדית שכל תחנות שלב ב מציירות עליו)",
+      "fix_he": "המון של דמויות תלת־ממד מהסט החדש בעזרה (מופעים חוזרים, אנימציית השתחוויה), הילד ככוהן/ילד מהסט, גבעות תלת־ממד במפה האמיתית, פתח ההיכל האמיתי עם לשון זהורית תלת־ממדית, ותהלוכה עם אבוקות בעולם.",
+      "retest_he": "צילום אמצע ושלב הגבעות בטלפון: אין A.text של אימוג'י באף שלב, והדמויות עומדות על הרצפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מכניקה: שום פעולה לא משנה את התוצאה, והתקדמות בהמתנה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:221 (NO score, NO failure, nothing the child does changes the outcome)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:239 (הלשון מלבינה בטיימר)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:260 (הליכה = החזקת אגודל)" },
+        { "type": "measure", "ref": "profiles.pc.play.actEnd.pts=0" }
+      ],
+      "child_impact_he": "הילד מחליק למטה, מקיש על עיגולים עד שאחד מצליח, מחזיק אצבע ומחכה. אין מה ללמוד ואין במה להשתפר. בן 12 יבין אחרי פעם אחת שזה סרטון עם כפתורים. נוגד את כלל 27 (כישור, לא מזל) ואת כלל 31 של בעל המשחק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת משתנה אמיתי בכל שלב: תזמון ההשתחוויה עם הגל (מוקדם/עם/מאוחר נראה בעולם), זיהוי הבד בין גבעות במרחק עם זום אמיתי, בחירת עמדה שמשנה אם רואים את הלשון, ושמירת האבוקה דולקת בהליכה ברוח. אם בעל המשחק רוצה שזו חוויה בלי ניקוד, להחליט במפורש שזה חריג לכלל.",
+      "retest_he": "בקוד: יש לפחות שני שלבים שבהם הפעולה משנה את מה שרואים בסוף; בצילום: שתי תוצאות שונות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השתחוויה בזמן, מוקדמת או מאוחרת מקבלות אותה תגובה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:243 (bowed: with/early/late)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:330-339 (אין on.bowed; rewach זהה לכולם)" }
+      ],
+      "child_impact_he": "הילד שהתכופף מוקדם מדי מקבל בדיוק אותה שורה ואותו צליל כמו מי שהתכופף עם ההמון. הוא לא יודע אם עשה נכון.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "תגובה שונה לכל מצב: עם ההמון = גל אחד שלם וצליל מלא; מוקדם/מאוחר = הילד בולט לבד וקול ההמון מגיע אחריו.",
+      "retest_he": "יומן אירועים: שלוש השתחוויות בזמנים שונים נותנות שלושה צלילים או מראות שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלוש הרמות זהות לגמרי",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:232-264 (lv לא משמש)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ילד שעולה לרמה 2 או 3 מקבל בדיוק אותו משחקון. אין סיבה לשחק שוב.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טבלת רמות: רמה 2 בלי רמז הגל ועם יותר גבעות רחוקות; רמה 3 בלי סימון ובלילה, עם רוח שמכבה אבוקה.",
+      "retest_he": "צילומי רמות 2 ו-3 שונים מרמה 1, ו-lv נקרא בקוד המודל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חיפוש הבמה הקודמת הוא ניחוש בין חמישה עיגולים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:319,351 (הבד = קו ברוחב 2px; הקשה על כל עיגול חינם)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "בטלפון הבד כמעט לא נראה. הילד פשוט מקיש על חמשת העיגולים עד שאחד עובד, בלי שום מחיר.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "גבעות אמיתיות במרחק, זום או 'עין' שהילד מכוון, ובד שנראה רק כשמכוונים טוב.",
+      "retest_he": "צילום 800×360: הבד נראה כשמכוונים אליו, והקשות אקראיות לא מסיימות את השלב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'הקשיבו להמון' בלי קול המון",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:331,340" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds (אין צליל בין stamp ל-settle)" }
+      ],
+      "child_impact_he": "הרמז אומר להקשיב, אבל גל ההשתחוויה שקט לגמרי. במחשב אין גם רטט. הילד מקשיב לשום דבר.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "קול המון שמתקרב (רחש, נפילה על הפנים) שמגיע לשיאו ליד הילד; צליל נפרד לטעות בגבעה ולהנפה באוויר.",
+      "retest_he": "יומן צלילים: צליל גל לפני near, צליל שונה להקשה על גבעה לא נכונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון מסתיר את העולם ואין בסוף שום דבר שנשאר",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg (מלבן חום מכסה חצי מסך)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (מסך מוחשך ואימוג'י בתים)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:263" }
+      ],
+      "child_impact_he": "בסוף המשחקון הילד לא רואה שום דבר שהשתנה בעולם, ואין ניקוד או שיא. אין סיבה לחזור.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "תוצאה שנשארת: למשל מקומו של הילד בתהלוכה או האבוקה שלו בבית הכהן הגדול, ושיא של 'השתחוויתי עם ההמון'.",
+      "retest_he": "צילום מהזום אחרי סיום: רואים סימן לביקור.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של ארבעה רגעים מיום הכיפורים בעיני ילד הוא יפה, ויש צליל ורטט בהצלחות העיקריות (act-moadim.js:335-338).",
+    "worst": "אין משחק: שום פעולה לא משנה את התוצאה, והכול מצויר באימוג'י מעל העולם.",
+    "prototype": "כל השלבים: המון אימוג'י, גבעות עיגולים, פתח מלבן, לשון קו, בתים 🏠 ודמויות 🧒 👳; הרמות זהות.",
+    "needs_live": [
+      "האם ילד מתרגש מהחוויה או משתעמם אחרי פעם אחת",
+      "האם הבד המתנופף נראה בטלפון אמיתי",
+      "תחושת הרטט בהשתחוויה ובמציאת הגבעה",
+      "עוצמת הצלילים וזמן התגובה להחלקה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחקון מציג את הדרכיות ואת הלבנת לשון הזהורית כשני אירועים שקרו ברצף, אבל במשנה אלה דעות שונות (תנא קמא ור' ישמעאל) לשאלה איך ידעו שהשעיר הגיע למדבר.",
+      "rule_or_source": "משנה יומא ו, ח: 'ומנין היו יודעין שהגיע שעיר למדבר? דרכיות היו עושין... ר' ישמעאל אומר: והלא סימן אחר היה להם, לשון של זהורית'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "לפי הקוד עצמו זו חוויה בלי ניקוד ובלי כישלון, ושום פעולה לא משנה את התוצאה. כל מה שהילד פועל עליו הוא אימוג'י או צורה שטוחה שמצוירים מעל העולם, ושלוש הרמות זהות. לא מאושר."
+}

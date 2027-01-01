@@ -1,0 +1,267 @@
+{
+  "row": "b158:b164=evarim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (קצב, איזון) והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h158/m-evarim.js:44-48,60,64 — הכובד מתאפס על כל אבן יציבות (כל 4 צעדים), לא זז כשעומדים על אבן, ונסחף בערך 0.08 ליחידה בשנייה מול סף 1.25; הקשה איטית אף פעם לא נענשת (רק מהירה מדי). אפשר לסיים בזהב בלי לגעת באגודל שמאל" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — שורת הוראה של 11 מילים עם שתי פקודות לשתי ידיים, ועיגול 'כובד' שלא ברור למה הוא מחובר" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h158/m-evarim.js:65,71-72,85-86 — 40/20/10 להליכה, להנחה (מרחק באמות) ולמליחה (ערימות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h158/m-evarim.js:17 (SEGS 3 × STEPS 4) — 12 הקשות זהות על אותו כפתור לכל משא" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h158/act-evarim.js:48 — צליל thud ורטט 6ms באותה קריאה של ההקשה (זמן אמיתי לא נמדד)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/m-evarim.js:58 — הצעדים נעולים רק בזמן מעידה, וזה חלק מהמכניקה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 + still:pc/09-hit.jpg — +40 מעופף, הבזק, צליל good" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — רק זהב מפעיל X.quick ('מדויק!' וטינג עולה)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:burst-hit-pc.jpg — ענן אור גדול ליד הכוהן והמשא ב-0 עד 300ms; פריימים 5–8 חסרים" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h158/kit158.js:19 + src/game/h158/act-evarim.js:34 — הנתח הוא BoxGeometry חשופה; still:pc/09-hit.jpg — קופסה כהה מרחפת ליד הכוהן" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — אבני היציבות לוחות צהובים זוהרים, הכבש אפור אחיד" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:103-104 — החפץ שגוררים הוא אמוג'י ⬜, המלח עיגולים דו־ממדיים על הקנבס; still:pc/09-hit.jpg (ריבוע ⬜ ויד בפינה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg — העיגול של הכובד מכסה את ראש הכוהן; הנתח כתם כהה" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ואנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:21 (ambientDmut: רק walk/idle) + act-evarim.js:72 (הטיה של כל הגוף ב-rotation.z); still:pc/09-hit.jpg — ידיים למטה, המשא לא בידיים" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h158/m-evarim.js:26,41 — רמה 2: שלושה משאות בקצבים שונים; רמה 3: קודם מלח על הכבש" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h158/act-evarim.js:36,103 — סימון המקום רק ברמה 1" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — הקרביים (beat 0.42, bias -0.12) לא נבדקו בפועל" },
+        { "test_he": "הכלל החדש משנה את המיומנות ולא רק את התפאורה", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:37,75 — הגשם ברמה 3 קופסאות שיורדות בלבד, לא משנה את ההחלקה בהליכה; 'סדר המשנה' קבוע ולא בחירה של הילד (m-evarim.js:26)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h158/act-evarim.js:48 (thud)" },
+        { "test_he": "צליל להצלחה ולמושלם נבדלים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]; code:src/game/h139/act3d.js:80" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:82,85 — מעידה (הטעות המרכזית) וערימת מלח בלי צליל; רק ההחלקה crack" },
+        { "test_he": "צליל ייחודי לכל פעולה", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:48,60 — צעד והנחה באותו thud" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h158/act-evarim.js:88 (bell)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — הקשות מהירות על צעדים לא נבדקו" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:11,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h158/m-evarim.js:26 + links רמה 1–3" },
+        { "test_he": "שיא אישי או שיפור נראה", "result": "fail", "evidence": "code:src/game/h158/m-evarim.js:92-96 — רק כוכבים; אין שיא ואין מדד שיפור" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h158/world158.js:21 — תשע קופסאות על הכבש אחרי הסיום (אבל כולן זהות, לא לפי איכות המשחק)" },
+        { "test_he": "החוויה בביקור חוזר שונה", "result": "fail", "evidence": "code:src/game/h158/m-evarim.js:26 — ברמה 1 רק משא אחר מתוך שלושה, אותה מכניקה בדיוק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האיזון לא משנה כלום: מקישים לאט על כפתור ומקבלים זהב",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:44-48 (אין סחיפה על אבן, סחיפה איטית)" },
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:60,64 (רק הקשה מהירה נענשת; הכובד מתאפס על כל אבן)" },
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:17 (WOB 1.25, אבן כל 4 צעדים)" }
+      ],
+      "child_impact_he": "ילד מגלה מהר שמספיק להקיש בקצב נוח על כפתור הרגליים. האגודל השמאלי מיותר, ואין מתח. זו המתנה ולא מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סחיפה שגדלה עם הקצב ועם משקל המשא, בלי איפוס מלא על אבן; עונש גם על איטיות (הטור מאחור נתקע) כדי שיהיה חלון קצב ולא רק רף תחתון; משבי רוח שדורשים תיקון אקטיבי.",
+      "retest_he": "בוט שמקיש כל 0.7 שנייה בלי לגעת בשמאל: אסור שיקבל 40 בהליכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המימוש סוטה מהאיפיון של בעל המשחק: אין טור כהנים, אין רוח, הידיים הפוכות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/nesiat-evarim-he.md (סטיק שמאל לתנועה עם אינרציה, אגודל ימין לאיזון בלבד, שמירת מרחק 1.5–3 מ' מהכהן שלפניו, רוח, החלקה למטה להנחה)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:48-49 (ימין = כפתור צעד, שמאל = איזון)" }
+      ],
+      "child_impact_he": "שלושת האתגרים המקבילים שבאיפיון (מרחק בטור, איזון ברוח, הנחה בתזמון) הפכו להקשה בקצב ולגרירה. נשאר אתגר אחד, והוא חלש.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להחזיר את טור הכהנים (כהן לפני ואחרי) ואת שמירת המרחק, ואת הרוח על הדפנות; לברר עם בעל המשחק אם החלפת הידיים מאושרת.",
+      "retest_he": "צילום אמצע: כהן לפני וכהן אחרי בפריים, ומד מרחק שמשתנה בפועל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנתח שנושאים הוא קופסה חשופה שמרחפת ליד הכוהן",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:19 (wrapMesh = A.box)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:34 (הקופסה מוצמדת בגובה 1.7 מול החזה)" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד לא מבין שזה ראש ורגל עטופים בבד. רואים קופסה שחורה באוויר, והידיים של הכוהן תלויות למטה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h158/kit158.js:19",
+      "fix_he": "דגם GLB לכל נתח עטוף (צורה שונה לראש, לידיים, לדפנות, לבזך הקרביים), בד בהיר עם קפלים; תנוחת נשיאה (dmutReach) כך שהידיים אוחזות.",
+      "retest_he": "צילום 800×360: מזהים ראש ורגל עטופים בידי הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שגוררים הוא אמוג'י ⬜, והמלח עיגולים על המסך",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:103 (A.text('⬜') בגרירה)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:104 (תאי המלח = A.disc דו־ממדי)" },
+        { "type": "still", "ref": "pc/09-hit.jpg (ריבוע ⬜ ויד בפינה ימין למטה)" }
+      ],
+      "child_impact_he": "ברגע ההנחה הילד גורר ריבוע לבן שטוח ולא את הנתח. במליחה הוא משפשף עיגולים על הזכוכית ולא רואה מלח על הבשר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h158/kit158.js:26 (dragIcon)",
+      "fix_he": "לגרור את הנתח התלת־ממדי עצמו עם צל על הכבש; גרגרי מלח כחלקיקים בעולם שנערמים על הנתח.",
+      "retest_he": "צילום אמצע גרירה ואמצע מליחה: הנתח והמלח בעולם, בלי אמוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אבני היציבות והסימון הם לוחות צהובים זוהרים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:35-36 (קופסאות emissive #E9C46A)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "נראה כמו סימון של משחק ולא כמו הכבש. נוגד את כלל בעל המשחק 'לא סימונים צהובים'.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "אבנים מחוספסות שונות מהכבש, או פסי מלח על האבן; אור עדין במקום זוהר.",
+      "retest_he": "צילום הליכה: אין לוח צהוב זוהר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן לא עובד: אין תנוחת נשיאה, וכל הגוף נוטה כמו מקל",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:21 (ambientDmut: walk/idle)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:72 (rotation.z של כל הדמות; המיקום נקבע ישר מ-D.pos)" },
+        { "type": "still", "ref": "pc/09-hit.jpg" }
+      ],
+      "child_impact_he": "אין תחושה של משקל ביד. הכוהן קופץ צעד שלם בכל הקשה ומתנדנד כמו בובה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/dmuyot/index.js:400",
+      "fix_he": "קליפ נשיאה כבדה, הטיה בפלג הגוף העליון ובזרועות, מעבר רציף בין צעדים (tween) עם מהירות לפי המשא.",
+      "retest_he": "וידאו של 4 צעדים: תנועה רציפה, ידיים אוחזות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התגמול קופץ במקום קבוע ולא על הכוהן או על הנתח",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:91,106 (at() = נקודת ההנחה לכל אירוע)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.quick בלי mesh: אין הבזק זהב על החפץ)" },
+        { "type": "still", "ref": "pc/09-hit.jpg (+40 מעל ושמאלה מהכוהן)" }
+      ],
+      "child_impact_he": "ההצלחה בהליכה 'קורית' במקום אחר. העין לא מחברת בין מה שעשיתי לבין הפרס.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "atOf לפי סוג האירוע (הליכה: הכוהן; הנחה ומלח: הנתח), ולהעביר mesh ל-X.quick להבזק על החפץ.",
+      "retest_he": "רצף פריימים בהצלחת הליכה: המילה וההבזק על הכוהן והנתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עיגול הכובד מכסה את ראש הכוהן בטלפון",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:98-99 (עיגול ברדיוס 50 עם מילוי כהה בגובה הראש)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "בטלפון רואים עיגול ולא את הכוהן. גם השורה '1 מתוך 1' נחתכת מתחת לעיגול.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להציג את האיזון כהטיה של הנתח עצמו ובפס דק מעל הראש, בלי מילוי.",
+      "retest_he": "צילום טלפון 800×360: הכוהן כולו גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטעות המרכזית (מעידה) שקטה; צעד והנחה באותו צליל",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:82 (wobble: רטט וטקסט בלבד)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:85 (heap בלי צליל)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:48,60 (thud לשניהם)" }
+      ],
+      "child_impact_he": "כשהמשא נופל מהאיזון אין חריקה או מאמץ. ההנחה הכבדה נשמעת כמו עוד צעד.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "חריקה ומאמץ כשמתקרבים לקצה (כמו באיפיון), צעד אבן עדין, וחבטה עמוקה להנחה.",
+      "retest_he": "יומן צלילים: חמישה שמות שונים לצעד, מעידה, הנחה, מלח וסיום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 1 קצרה מדי: משא אחד בלבד",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:26 (רמה 1: משא אחד)" }
+      ],
+      "child_impact_he": "12 הקשות, גרירה אחת ושפשוף אחד, ונגמר. אין תחושת יחידה שלמה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 לפחות שני משאות שונים במשקל, כדי שהילד ירגיש את ההבדל בקצב.",
+      "retest_he": "ספירת משאות ברמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלל החדש ברמה 3 הוא תפאורה; ב'סדר המשנה' אין בחירה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:37,75 (הגשם רק יורד)" },
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:26,71 (המשאות והמקומות קבועים)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget' (אין צילומי רמות 2–3)" }
+      ],
+      "child_impact_he": "ברמה 3 מוסיפים שפשוף של הכבש, אבל ההליכה בגשם זהה. הסדר לא דורש לחשוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בגשם: אבן לא ממולחת מגדילה החלקה בהליכה; ברמה 2: הילד בוחר מקום לכל נתח לפי הסדר, וטעות בסדר נראית.",
+      "retest_he": "צילומי רמות 2 ו-3, ובוט שמדלג על מלח הכבש: החלקות עולות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: אותה מכניקה, אין שיא, התוצאה בעולם לא תלויה באיכות",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:92-96" },
+        { "type": "code", "ref": "src/game/h158/world158.js:21 (תשע קופסאות זהות תמיד)" }
+      ],
+      "child_impact_he": "ביקור שני מרגיש בדיוק כמו הראשון, ומה שנשאר בכבש לא מראה אם עבדתי טוב.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "שיא אישי (בלי החלקות, מליחה שווה), ובעולם: הנתחים במקום שהילד הניח ובמליחה שהוא עשה.",
+      "retest_he": "שני ביקורים: שיא מוצג, והכבש משקף את הביצוע.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המליחה בשכבה דקה ושווה (לא מעט ולא הרבה) היא מכניקה טובה עם ציון שמשקף דיוק (m-evarim.js:80-86).",
+    "worst": "ההליכה, שהיא רוב המשחקון, נפתרת בהקשה איטית על כפתור צד; האיזון לא משנה, וזה רחוק מהאיפיון של בעל המשחק.",
+    "prototype": "הנתח קופסה מרחפת, הגרירה אמוג'י ⬜, המלח עיגולים דו־ממדיים, אבני היציבות לוחות צהובים, והכוהן בלי תנוחת נשיאה.",
+    "needs_live": [
+      "האם ילד ירצה לשחק שוב",
+      "תחושת המשקל בקצב הצעדים (כבד מול קל)",
+      "האם הכוהן קופץ בכל צעד (וידאו)",
+      "כמה זמן ענן האור מכסה את הכוהן אחרי הצלחה",
+      "עוצמת הצלילים והאם thud חוזר מצטבר בהקשות מהירות",
+      "רמות 2 ו-3 בפועל: הקרביים המהירים והגשם"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכיתוב 'תשעה כהנים, כל אחד עם חלקו' ותשעה חלקים עטופים זהים על הכבש: לפי המשנה רק שישה נושאים אברים, והשאר סולת, חביתין ויין, שלא נראים כנתח עטוף.",
+      "rule_or_source": "תמיד ד, ג: \"...והסלת והחביתין והיין\"; האיפיון: \"שישה נושאים\" (docs/specs/nesiat-evarim-he.md)",
+      "verified": false
+    },
+    {
+      "claim_he": "המקומות לאורך הכבש לכל נתח (PLACES) ו'סדר המשנה' בלי מקור מצוטט.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור; m-evarim.js:25",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המליחה טובה, אבל ההליכה (רוב המשחקון) נפתרת בהקשה איטית על כפתור, והאיזון כמעט לא משפיע. זה רחוק מהאיפיון: אין טור כהנים, אין רוח, והידיים הפוכות. האמנות נראית כמו אבטיפוס: קופסה במקום נתח, אמוג'י ⬜ בגרירה, לוחות צהובים, וכוהן בלי תנוחת נשיאה."
+}

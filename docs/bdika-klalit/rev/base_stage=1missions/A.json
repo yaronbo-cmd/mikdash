@@ -1,0 +1,209 @@
+{
+  "row": "base:stage=1missions",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/base141/ui.js:357 (מסך DOM, אין עולם תלת־ממדי)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets 'חזור' box [744,6,46,44]; השורות 772x67 עם רווח 8px (css.js:85) תקינות" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/base141/ui.js:357 (רשימה, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, change.moved=0" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:profiles.phone.play.screen.scroll.moved=true; אין גרירה שנשארת פתוחה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/01-open.jpg (שורות ברוחב מלא, חזור בפינה ימנית עליונה)" },
+        { "test_he": "נגיעה בשורה נותנת תגובה שמסבירה מה קרה", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputs[1] target=button.b41-row.dis, firstStateChange=null, רק צליל tap" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז", "result": "fail", "evidence": "code:src/game/base141/ui.js:359 (אין שורת הוראה ואין יד; בכתב הכמויות יש b41-note ב-ui.js:366, כאן לא)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/01-open.jpg (אין שום הדגמה שנגיעה בשורה מובילה לעבודה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "measure:profiles.phone.play.screen.decision.none='no button to press but close'; still:phone/06-play-early.jpg" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/01-open.jpg ('א' בלי המילה רמה, 'הגרמושקה', 'דו\"ח 0', 'משחקונים של 3 כוכבים')" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות (נגיעה בשורה נעולה) נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/base141/ui.js:362 (map.go מתעלם בשקט משורה נעולה); measure:profiles.phone.play.screen.disabled.change='no visible text change'" },
+        { "test_he": "ניסיון חוזר מיד", "result": "na", "evidence": "code:src/game/base141/ui.js:357 (אין ניסיון במסך זה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/base141/ui.js:357-363 (אין טיימר ואין הורדת ניקוד)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.buttons 'חזור' קיים; still:phone/10-end-budget.jpg (חזרה לבית)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "fail", "evidence": "code:src/game/base141/icons.js:18 (חץ חזור מצביע שמאלה בממשק מימין לשמאל); code:src/game/base141/ui.js:361 'לעבודה ›' מול '◀' בבית ui.js:149" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts 'חדש' font 11 (code:src/game/base141/ui.js:361 font-size:11px); שורת המשנה 12.5px עוברת בקושי" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (טקסט לבן על כחול כהה קריא)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/base141/ui.js:361 (נעול מסומן גם בטקסט 'עוד לא פתוח כאן')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:phone/01-open.jpg; אין אנימציה חוזרת בקוד המסך ui.js:357-363" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.clippedText=[]" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/01-open.jpg (שורת משנה של כ-15 מילים בכל שורה: 'לרמה ב: 0 מתוך 3 משחקונים של 3 כוכבים · פרס ברמה ב: ...')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/base141/ui.js:361 (אין תמונה לא למשחקון ולא לפרס; 'הגרמושקה', 'קנה המידה ופתיל הפשתים' כטקסט בלבד)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/base141/ui.js:357-363" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מסך בלי שום פעולה: כל 8 השורות נעולות, ונגיעה בהן לא עושה כלום ולא מסבירה למה",
+      "dim": 9,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.decision.none='no button to press but close'" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[1]: target button.b41-row.dis, firstStateChange=null, firstFeedback=sound tap" },
+        { "type": "code", "ref": "src/game/base141/ui.js:362 map.go מתעלם בשקט אם המשחקון לא ב-openK" },
+        { "type": "code", "ref": "src/game/base141/css.js:86 רקע השורה !important, כך שהשורה הנעולה נראית כמו כפתור פעיל" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה 8 כפתורים כחולים ובוהקים, לוחץ, שומע 'טיק', ושום דבר לא קורה. הוא חושב שהמשחק שבור. בשלב 1 גם משחקוני שלב 1 (מבקעים את הסלע) כתובים 'עוד לא פתוח כאן', כשבראש המסך כתוב שיש 4 עבודות.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:362 (וגם ui.js:232 במסך הפרופיל)",
+      "fix_he": "נגיעה בשורה נעולה: רעידה ובועה 'נפתח בשלב X' או 'קודם תסיים את ...', כמו lockSay של אריחי הבית (ui.js:167). שורה נעולה נראית נעולה: מנעול ואפור אמיתי. ובשלב שבו יש עבודה פתוחה, שהשורה שלה תהיה פעילה.",
+      "retest_he": "לפתוח משימות בשלב 1 אחרי הסרט, בהליכה; לגעת בשורה נעולה ובשורה פתוחה; לוודא הסבר לנעולה ומעבר לעבודה בפתוחה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין הוראה ואין הדגמה: לא ברור מה עושים במסך",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:359 (אין b41-note כמו בכתב הכמויות ui.js:366, אין יד־רמז)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע שהשורה היא כפתור שמוביל לעבודה, ולא יודע מה זה 'א' בצד ימין.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:195 screen()",
+      "fix_he": "שורה אחת למעלה: 'גע בשורה ולך לעבוד' ויד שמצביעה על הכפתור הצהוב של השורה הפתוחה הראשונה. במקום 'א' לבד: תג 'רמה א'.",
+      "retest_he": "ילד שלא ראה את המסך לוחץ על שורה פתוחה בניסיון הראשון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חומת טקסט ומונחים בלי תמונה בכל שורה",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts שורת משנה font 12.5 ורוחב 575px" },
+        { "type": "code", "ref": "src/game/base141/ui.js:360-361" }
+      ],
+      "child_impact_he": "בכל שורה כ-15 מילים קטנות ('לרמה ב: 0 מתוך 3 משחקונים של 3 כוכבים · פרס ברמה ב: ...'). ילד בטלפון לא קורא את זה. 'הגרמושקה', 'דו\"ח 0', 'פתיל הפשתים' בלי תמונה לא אומרים לו כלום.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לכל שורה: תמונה קטנה של המשחקון, שלושה כוכבים ריקים או מלאים במקום המשפט, ותמונה של הפרס הבא במקום שמו.",
+      "retest_he": "צילום 800x360: בכל שורה לכל היותר 5 מילים, תמונת משחקון ותמונת פרס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משחקוני שלב 0 מסומנים 'הושלם ✓' אבל אי אפשר לחזור אליהם מכאן",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:361 (שלב 0 הושלם: שורה dis בלי כפתור)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "הילד רוצה לשפר כוכבים בסקר ההר (כתוב 'לרמה ב: 0 מתוך 3'), אבל השורה נעולה. המסך מבטיח רמה ב ולא נותן דרך להגיע אליה. סותר את כלל 2 של בעל המשחק (אפשר לשחק שוב מתי שרוצים).",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "משחקון שהושלם נשאר פתוח לשחזור: כפתור 'שוב ›' שמוביל לתחנה שלו בעולם.",
+      "retest_he": "אחרי שלב 0, לגעת בשורת סקר ההר ולהגיע לתחנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור חזור קטן מ-48px",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets 'חזור' box [744,6,46,44]" },
+        { "type": "code", "ref": "src/game/base141/css.js:80 .b41-x width:46px;height:42px" }
+      ],
+      "child_impact_he": "כפתור היציאה היחיד במסך קטן מעט; ילד עם אצבע גדולה עלול לפספס.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:80",
+      "fix_he": "48x48 לפחות.",
+      "retest_he": "מדידת meta.json: b41-x 48x48 ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תג 'חדש' בגופן 11px",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:361 font-size:11px" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts 'חדש' font 11 flags small-font" }
+      ],
+      "child_impact_he": "התג הירוק קטן מדי לקריאה בטלפון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:361",
+      "fix_he": "12px ומעלה, או סמל במקום מילה.",
+      "retest_he": "מדידה: כל טקסט במסך 12px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חצים בכיוון לא עקבי לעברית",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/icons.js:18 (חץ חזור שמאלה)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:361 'לעבודה ›' מול ui.js:149 '◀'" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "בעברית 'חזור' מצביע ימינה ו'קדימה' שמאלה. כאן 'חזור' מצביע שמאלה, וכפתור 'לעבודה ›' מצביע לכיוון ההפוך מכפתור הבית.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/icons.js:18",
+      "fix_he": "חץ חזור ימינה; כל חצי 'קדימה' שמאלה, בכל מסכי הבסיס.",
+      "retest_he": "מבט על כל מסכי הבסיס: כיוון חצים אחיד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך לא מתעדכן ושני מסכים מציגים אותה רשימה",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:357-363 (המסך נבנה פעם אחת, בלי רענון כש-openK משתנה)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:217-218 (מסך הפרופיל מציג את אותם 8 משחקונים עם 'שבור את השיא')" }
+      ],
+      "child_impact_he": "שתי רשימות כמעט זהות בשני מקומות, בשמות שונים ('משימות' מול 'שבור את השיא'), וגם השם 'משימות' לא מתאים לרשימת משחקונים. מבלבל ומרגיש כמו מבוך תפריטים.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להחליט על מקום אחד לרשימת המשחקונים, ולקרוא למסך בשם שמתאר אותו. לרענן את השורות כשנפתחת עבודה.",
+      "retest_he": "לפתוח משימות, לסיים את הסרט, ולראות שהשורה הפתוחה נדלקת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השורות גדולות (772x67, רווח 8px), הגלילה עובדת, ואין טקסט חתוך (measure:profiles.phone.play.screen).",
+    "worst": "כל השורות נעולות ונגיעה בהן משמיעה 'טיק' ולא עושה כלום, בלי הסבר. ילד יחשוב שהמשחק תקוע.",
+    "prototype": "רשימת טקסט צפופה בלי תמונות, בלי הוראה, ועם אותו עיצוב לשורה פתוחה ולנעולה. הספק דורש כרטיסי משימה עם תג ומד, וכאן זו טבלה של משפטים.",
+    "needs_live": [
+      "פתיחת המסך במסלול רגיל (בבית, אחרי שלב 2, בהליכה) ולא בקישור בדיקה בזמן הסרט: האם יש שורות פתוחות",
+      "האם ילד בן 9 מבין ש'א' היא רמה ושהשורה היא כפתור",
+      "האם ילד יודע לגלול כדי לראות את 4 השורות התחתונות בטלפון"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך המשימות בטלפון הוא רשימה צפופה של 8 שורות טקסט בלי תמונות ובלי הוראה. בצילום כל השורות נעולות, נראות כמו כפתורים פעילים, ונגיעה בהן לא עושה כלום ולא מסבירה למה. בשלב 1 המסך בכלל לא מופיע בבית (נפתח רק בשלב 2, ui.js:128), כך שחלק מהמצב הנעול כאן נובע מקישור הבדיקה וצריך לבדוק במסלול רגיל."
+}

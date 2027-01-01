@@ -1,0 +1,218 @@
+{
+  "row": "ulam:stage=1maalot",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מסלול, כמה אבנים לאסוף לפני הטיפוס, החלפת מעלה, התנגשות לפי גובה ערמה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/maalot/model.js:220 | code:src/game/ulam/maalot/view.js:154-169" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/06-play-early.jpg | still:pc/09-play-mid.jpg (אין מעלות ואין שער בפריים; רק טקסט 'עוד 12 מעלות לשער')" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (ההפרש במעלות בשער נשמר כשיא)", "result": "pass", "evidence": "code:src/game/ulam/maalot/model.js:446 | code:src/game/ulam/index.js:56,198" },
+        { "test_he": "ניסיון נוסף בלי ניווט ('שוב' בסוף, 'התחל מחדש' בהפסקה)", "result": "pass", "evidence": "code:src/game/ulam/chain.js:100 | code:src/game/ulam/maalot/view.js:237" },
+        { "test_he": "אין הצלחה במזל או בהמתנה; אין זמן מת", "result": "pass", "evidence": "code:src/game/ulam/maalot/levels.js:117 (seed קבוע, יריבים דטרמיניסטיים)" },
+        { "test_he": "אין חזרות מיותרות; יש במה להשתפר כבר בשלב 1", "result": "fail", "evidence": "code:src/game/ulam/maalot/levels.js:73 (שלב 1: יריב אחד במהירות 0.8, הבוט מנצח 100% ומושלם 83%)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[2].firstStateChange=null (הרובוט לא אסף אבן; אין מדידה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:210-220 (ג'ויסטיק חופשי, שחרור = עצירה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (צליל coin עולה בגובה + רטט + קפיצת המספר)", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:154" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:182,426,432" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:182,432-435" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/ulam/maalot/art.js:24-38 (האבן = ריבוע/עיגול שטוח עם קו מתאר) | still:pc/09-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "code:src/game/ulam/maalot/art.js:83-90 (מים וקרשים בשלבים 8+; אין צילום)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:phone/08-end-budget.jpg (האבנים נראות כמו אייקונים של ממשק: ריבוע לבן עם מסגרת כחולה, עיגול אדום)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/07-play-mid.jpg (הכהנים והצבעים מזוהים)" },
+        { "test_he": "הדמויות מהסט החדש של המשחק, בתנוחת עבודה ועם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/ulam/maalot/art.js:194-218 (טרפז מצויר בלי ידיים, לא דמויות dmuyot) | still:pc/09-play-mid.jpg" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 ואילך מוסיפות כלל או מיומנות (נראה בקוד)", "result": "pass", "evidence": "code:src/game/ulam/maalot/levels.js:27-60,121 (קומות, סולם, גשרון, שער, עגלה, מחצבות, תיבה, שני מסלולים)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2 ו-3)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:298-303 (מעלות 'בתשלום' מקווקוות וסימן האבן הבאה בכל 30 השלבים)" },
+        { "test_he": "אין קיר קושי, והרף 'מושלם' מאתגר", "result": "fail", "evidence": "code:src/game/ulam/maalot/levels.js:73-84 (שיעור מושלם לבוט הטוב 0.73–0.90 בשלבים 1–12, מול רצועה 10–40% באפיון §3.8; האפיון §11.3.6 מודה בזה)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:154-184 (coin, wood, swoosh, no, thud, crack, chime, pluck, fanfare, perfect, fail)" },
+        { "test_he": "אין הצטברות צלילים", "result": "unknown", "evidence": "code:src/game/ulam/maalot/view.js:154 (coin על כל איסוף בלי ויסות; דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/index.js:169 | code:src/game/ulam/maalot/view.js:129" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור: 30 שלבים בפתיחה הדרגתית, שלושה כוכבים, שיא אישי של הפרש מעלות", "result": "pass", "evidence": "code:src/game/ulam/maalot/index.js:27-33 | code:src/game/ulam/index.js:198 | still:pc/01-open.jpg" },
+        { "test_he": "רואים שיפור (ההפרש בשער מוצג בסיום)", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:426" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "na", "evidence": "משחק אולם דו־ממדי, מחוץ לעולם (shared.md §4)" },
+        { "test_he": "הכוכב השלישי דורש מאמץ ולכן מושך חזרה", "result": "fail", "evidence": "code:src/game/ulam/maalot/levels.js:73-84 (מושלם קל מדי)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האבנים והכהנים הם ציורים שטוחים: אבן = ריבוע או עיגול עם מסגרת, כהן = טרפז בלי ידיים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/art.js:24-38" },
+        { "type": "code", "ref": "src/game/ulam/maalot/art.js:194-218" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד אוסף 'אייקונים' ולא אבנים. האבן שלו נראית כמו תיבת סימון. הכהנים נראים כמו פיני באולינג. זה נראה כמו משחק דפדפן זול, לא כמו המשחק התלת־ממדי שהוא בא ממנו.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/ulam/maalot/art.js:24 (כל האולם: קנבס דו־ממדי, shared.md §4)",
+      "fix_he": "אבן עם פאה קדמית, צל ומרקם אבן (בסגנון 3/4 כמו הרצפה), צבע וצורה כחריטה על האבן. כהן עם ידיים שמחזיקות את הערמה. הערה: האפיון §0.2 בחר דו־ממדי; בעל המשחק צריך להכריע מול כלל 9 ופרוטוקול ממד 3.",
+      "retest_he": "צילום 800×360: האבן נקראת כאבן בלי הסבר, והכהן מחזיק את הערמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפתיחה אין מעלות ואין שער בפריים: רחבה ריקה ומטרה רק בטקסט",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:63-70" }
+      ],
+      "child_impact_he": "הילד רואה רצפה בז' ואבנים, אבל לא רואה לאן רצים. הוא לא יודע לאן ללכת עד שהוא מגלה את המעלות בעצמו.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בפתיחת שלב: תנועת מצלמה קצרה מהשער למטה אל הכהן (2 שניות, דילוג במגע), וחץ קצה קבוע אל הגרם הקרוב.",
+      "retest_he": "צילום 5 שניות אחרי 'הבנתי!': רואים את הגרם או חץ אליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מושלם' קל מדי: הבוט הטוב משיג מושלם ב-73%–90% מהשלבים 1–12",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/levels.js:73-84" },
+        { "type": "code", "ref": "src/game/ulam/maalot/model.js:29 (PERFECT_GAP = 5)" }
+      ],
+      "child_impact_he": "ילד שמשחק סביר מקבל שלושה כוכבים כמעט בכל שלב בפרקים א–ב. המסך המלא של 'מושלם' מאבד ערך, ואין אתגר לחזור אליו.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סף מושלם לפי שלב (למשל 10 מעלות, או חלק מאורך המסלול), כמו שהאפיון §11.3.6 כבר מציע; לכייל עד רצועה 10–40%.",
+      "retest_he": "הרצת tools/p153-maalot-calib.mjs: שיעור מושלם לבוט הטוב 10–40% בכל פרק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 1 בלי מאבק: יריב אחד איטי, ניצחון מובטח",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/levels.js:27,73" }
+      ],
+      "child_impact_he": "בשלב הראשון הילד לא פוגש התנגשות, החלפת מעלה או בחירת מסלול. הוא מנצח בלי להבין למה זה מרוץ.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להשאיר שלב 1 קל, אבל עם רגע אחד של מאבק מתוסרט (היריב לוקח מעלה או מתנגש), כדי שהכלל ייראה כבר בהתחלה.",
+      "retest_he": "שלב 1: ילד רואה לפחות התנגשות אחת או מעלה שנלקחה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פידבק דל על איסוף: רק צליל וקפיצה של המספר ל-220ms, בלי ניצוצות ובלי אבן שעפה לגב",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:154" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:336" }
+      ],
+      "child_impact_he": "הפעולה שהילד עושה הכי הרבה (איסוף) מרגישה חלשה. ב-Bridge Race, שממנו הועתק, האבן עפה לערמה וזה עיקר ההנאה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אבן שעפה בקשת אל הערמה (150ms), ניצוץ קטן בצבע השחקן, והערמה שקופצת. פופ של מעלה שנצבעת בעת טיפוס.",
+      "retest_he": "רצף פריימים סביב איסוף: האבן נראית בדרך לגב תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רבע המסך התחתון ריק וכהה, והרחבה ריקה מכל עולם",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg (שורות 660–900 כהות)" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "המשחק נראה כמו לוח ריק. אין תחושה של המקדש או של הר הבית, רק אריחים בז'.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "מתחת לרחבה: חצר עמוקה עם עמודים או אנשים בקטן; על הרחבה: שוליים, צללים, פרטים. המצלמה לא תציג מעבר לקצה.",
+      "retest_he": "צילום פתיחה במחשב ובטלפון: אין פס ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת: מעלות מקווקוות וסימן 'האבן הבאה' בכל 30 השלבים",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:298-303" }
+      ],
+      "child_impact_he": "בשלבים המתקדמים המשחק עדיין מראה לילד כמה זה עולה, ולא דורש ממנו לחשב.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בפרקים ד–ה להראות את סימן האבן הבאה רק אחרי היתקעות.",
+      "retest_he": "צילום שלב 25: אין סימן 'אבן הבאה' לפני היתקעות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כותרת השלב בפתיחה נכתבת על לוח המרוץ, והטקסטים נקראים זה על זה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "בשנייה הראשונה הילד רואה טקסט מבולגן למעלה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להציג את כותרת השלב מתחת ללוח, או להסתיר את הלוח בזמן הכותרת.",
+      "retest_he": "צילום 800×360 בשנייה הראשונה: טקסט אחד קריא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הליבה טובה ומועתקת ישירות מ-Bridge Race: אותה פעולת יד (ג'ויסטיק צף, ללכת על האבן כדי לאסוף ועל המעלה כדי לשלם). 30 שלבים שכל פרק מוסיף בהם כלל, ושיא אישי לפי ההפרש בשער.",
+    "worst": "המראה: אבנים שהן אייקונים שטוחים, כהנים בלי ידיים, ורחבה ריקה בלי מטרה בפריים. ו'מושלם' קל מדי.",
+    "prototype": "כל האמנות הדו־ממדית (אבנים, כהנים, רצפה), הפס הכהה למטה, והפידבק הדל על איסוף.",
+    "needs_live": [
+      "האם ילד רוצה לשחק שוב",
+      "תחושת הג'ויסטיק הצף בטלפון קטן",
+      "שיהוי התגובה באיסוף ובטיפוס",
+      "הצטברות צליל coin באיסוף מהיר",
+      "אורך שלב בפועל וקצב המרוץ",
+      "האם היריבים מתסכלים (החלפת מעלה, התנגשות)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה אמיתית ומעניינת, הועתקה ישירות מ-Bridge Race, עם 30 שלבים שמוסיפים כללים. אבל המראה הוא אבטיפוס: אבנים ככלי ממשק שטוחים, כהנים מצוירים פשוט, רחבה ריקה ובלי מטרה בפריים בפתיחה. 'מושלם' קל מדי ומוריד את הסיבה לחזור. לא מאושר."
+}

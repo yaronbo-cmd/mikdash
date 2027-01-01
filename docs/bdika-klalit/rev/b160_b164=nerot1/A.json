@@ -1,0 +1,217 @@
+{
+  "row": "b160:b164=nerot1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (במנורה התלת־ממדית)", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:198 (הנרות הם מלבנים צהובים שמצוירים על שכבת קנבס דו־ממדית) | still:phone/05-play-early.jpg (הפס הצהוב מסתיר את גביעי המנורה)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:165 (אזור פגיעה לנר 80×140 פיקסלים; כפתורי התוכנית r=36, קוטר 72, שורה 207)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:196-208 (אין מלקחיים, קומקום או פתילה שזזים מתחת לאצבע; האצבע רק עוברת על מלבנים)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h160/act-stations4.js:180 (כל אצבע מקבלת תפקיד pass; לא צולמה צביטה בתוך המשחקון: הבדיקות במטא נעשו במצב הליכה, measure:profiles.phone.controls.probes[0].before.st.phase=walk)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:181 (up → D.lift ו-S.cur=-1) ; code:src/game/h160/m-nerot.js:65" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: חמשת הנרות במרכז המסך (x 112–496, y 180–240 ב-800×360); גרירה אחת רציפה של כ-6 ס״מ באגודל אחד דורשת בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/06-hit.jpg (הרמז והחלונית מעל הנרות, לא עליהם); אבל measure:profiles.phone.hud.tightGaps (צוותים חופף למסך הבית, overlap=true)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.play.act.hint='גררו אצבע אחת לאורך חמשת הנרות: השהו על כל נר עד שהוא מצלצל' (13 מילים); code:src/game/h160/act-stations4.js:192" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין A.hand); still:phone/05-play-early.jpg (אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:166-209 (אין הדגמה של גרירה והשהיה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-hit.jpg (במעבר 2 המלבנים ריקים, אין סימן איפה לשים פתילה); still:phone/02-ready.jpg (סצנה חשוכה, המשחקון לא התחיל: measure:profiles.phone.ready.signal=timeout, act=null)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:192 ('פתילה', 'סטייה', 'השהו', ובשלב התוכנית 'קטורת', 'מזבח העולה'); :205 'מערבי' בלי הסבר" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:38 (הרמז קבוע לכל שלב; ביקור חוזר לא צולם)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/m-nerot.js:47 (שפיכה מאפסת את השמן בדיוק לקו, כך שהנר נראה כמו הצלחה); code:src/game/h160/act-stations4.js:175 (מילוי יתר: רק צליל thud, בלי מילה); m-nerot.js:62 (מילוי חסר: שקט מוחלט); act-stations4.js:200 (פתילה עקומה = הטיה של 9 פיקסלים בלבד)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h160/m-nerot.js:52,61 (פתילה עקומה ומילוי יתר נקבעים סופית, אין דרך לתקן את הנר)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:173-177 (אין D.time); code:src/game/h160/m-common.js:7 (רק תוספת ניקוד)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h160/m-nerot.js:56-65 (נר חסר נשאר פתוח ואפשר לחזור אליו; הרמת אצבע לא חוסמת)" },
+        { "test_he": "רגע הכישלון נצפה בראיות", "result": "unknown", "evidence": "measure:profiles.phone.play.timedOut=true (הרובוט לא הגיע לשלב השמן ולא צילם טעות)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, still:phone/06-hit.jpg (טקסט עברי תקין); code:src/game/h160/act-stations4.js:163 (סדר הנרות מימין לשמאל)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:205 ('מערבי' 11px); measure:profiles.phone.dom.smallEssentialTexts (תוויות HUD 10.5px); code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:198,201 (מילוי השמן #C8A43A על נר בצבע #C9A23A: כמעט אותו צבע); still:pc/11-play-mid.jpg (בוהק לבן מכסה חצי מסך)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:199-203 (ניקוי = העיגול האפור נעלם, פתילה = קו, שמן גמור = 🔥 מופיע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:phone/06-hit.jpg עד 12 (הבזק לבן אחרי הצלחה); דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:192 ('(סטייה = פתילה עקומה)' כמו נוסחה; 'השהו' מילה קשה לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הנרות הם מלבנים צהובים, לא גביעים; פתילה = קו לבן, שמן = פס באותו צבע)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/05-play-early.jpg, code:src/game/h160/act-stations4.js:182-190 (הודעות ניטרליות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנרות הם מלבנים צהובים שטוחים על שכבה מעל המנורה, לא המנורה עצמה",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:198" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/11-play-mid.jpg" } ],
+      "child_impact_he": "הילד רואה מנורה זהובה יפה, אבל נוגע בשורת קופסאות צהובות שמרחפות מעליה ומסתירות את הגביעים. זה מרגיש כמו טופס, לא כמו הטבת נרות.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "לגעת בגביעי המנורה התלת־ממדיים עצמם (raycast לנר), לצייר אפר, פתילה ושמן בתוך הגביע, ולהוריד את הפס הדו־ממדי.",
+      "retest_he": "צילום טלפון של מעבר 1: אין מלבנים, האצבע על גביע אמיתי והגביע משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; ההוראה 13 מילים",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:192" }, { "type": "code", "ref": "src/game/h160/kit160.js:38" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא יקרא משפט של 13 מילים. הוא יקיש על נר אחד ויחכה, או יגרור מהר מדי, ולא יבין למה הנר לא 'מצלצל'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד מונפשת שגוררת לאט לאורך הנרות ונעצרת על כל אחד עד הצלצול; הוראה קצרה: 'גררו לאט על הנרות'. היד נעלמת אחרי הנר הראשון שמצלצל.",
+      "retest_he": "צילום פתיחה: יד בתנועה ושורה עד 5 מילים; אחרי צלצול ראשון היד נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מילוי השמן כמעט בלתי נראה: אותו צבע כמו הנר",
+      "dim": 13, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:198 (גוף הנר rgba(201,162,58,.95))" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:201 (השמן #C8A43A)" } ],
+      "child_impact_he": "במעבר 3 צריך לעזוב כל נר כשהשמן בקו, בחלון של בערך 0.15 שנייה. אם לא רואים את השמן עולה, אי אפשר לכוון, והילד ייכשל בלי להבין למה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "שמן בצבע ענבר כהה וברור עם ברק, גביע שקוף למחצה, וצליל מזיגה שעולה בטון לקראת הקו (כמו באיפיון).",
+      "retest_he": "צילום של מעבר 3 באמצע מזיגה: גובה השמן נראה בבירור ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעויות השמן נעלמות או שקטות",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-nerot.js:47 (שפיכה: השמן חוזר לקו ונראה כמו הצלחה)" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:175 (מילוי יתר: רק צליל)" }, { "type": "code", "ref": "src/game/h160/m-nerot.js:62 (מילוי חסר: בלי שום תגובה)" } ],
+      "child_impact_he": "אחרי שפיכה הנר נראה מושלם, ואחרי מילוי חסר לא קורה כלום. הילד לא יודע מה עשה לא טוב ואיך להשתפר.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "שפיכה משאירה כתם שמן על הזהב; מילוי יתר מראה שמן מעל הקו עם מילה 'יותר מדי'; מילוי חסר מראה 'עוד קצת' ומהבהב בקו.",
+      "retest_he": "רצף פריימים של שפיכה, יתר וחסר: בכל אחד רואים בעולם מה קרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתילה עקומה ומילוי יתר אי אפשר לתקן",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-nerot.js:52" }, { "type": "code", "ref": "src/game/h160/m-nerot.js:61" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:200 (העקמומיות 9 פיקסלים בלבד)" } ],
+      "child_impact_he": "טעות אחת קטנה (18 פיקסלים מהמרכז) נועלת את הנר. הילד רואה הודעה לשנייה וחצי, ואין לו איך לתקן חוץ מלשחק את כל המשחקון מהתחלה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לאפשר מעבר חוזר על נר עקום או מלא מדי (למשל לשאוב/ליישר), עם עלות קטנה בניקוד במקום נעילה.",
+      "retest_he": "פתילה עקומה, ואז מעבר חוזר במרכז: הפתילה מתיישרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוק נסתר: יותר משתי הרמות אצבע מורידות את הציון",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-nerot.js:75" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:192 (הרמז לא מזכיר זאת)" } ],
+      "child_impact_he": "הילד מרים אצבע, ממשיך, ומקבל 'טוב' במקום 'מושלם' בלי לדעת למה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להראות בזמן ההרמה 'נסו בלי להרים', או לוותר על הקנס במעברים 1–2.",
+      "retest_he": "הרמה שלישית באמצע מעבר: מופיעה הודעה ברורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: פתילה, הטבה, מערבי, קטורת, מזבח העולה",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:192" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:205" }, { "type": "code", "ref": "src/game/h160/act-stations4.js:207" } ],
+      "child_impact_he": "בן 9 לא יודע מה זו פתילה או 'מזבח העולה'. בשלב התוכנית (רמות 2–3) הוא יבחר באקראי.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "פתילה אמיתית בגביע, אפר שחור שיוצא, שמן שזורם; בשלב התוכנית סמל ותמונה קטנה לכל בחירה (המזבח בחוץ, מחתה).",
+      "retest_he": "צילומי רמה 2: כל כפתור בתוכנית עם תמונה ברורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בוהק לבן מכסה את המסך אחרי ההצלחה הראשונה",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "still", "ref": "pc/11-play-mid.jpg" }, { "type": "still", "ref": "phone/06-hit.jpg" }, { "type": "guess", "ref": "כנראה הבזק הזהב של 'מושלם' או אור הנרות; לא נבדק בקוד" } ],
+      "child_impact_he": "חצי מסך לבן, המנורה כמעט נעלמת והמלבנים בקושי בולטים בדיוק כשצריך להתחיל את המעבר הבא.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להגביל את ההבזק לגביע עצמו ולזמן קצר, בלי להלבין את כל הסצנה.",
+      "retest_he": "רצף פריימים אחרי הצלחה: אחרי 0.5 שנייה המסך בניגודיות רגילה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "10 השניות הראשונות: היכל חשוך, והמשחקון לא נפתח מעצמו",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, state.phase=walk, act=null" } ],
+      "child_impact_he": "הילד רואה דמויות כהות על רצפה כהה ושורה 'על האבן שלפני המנורה'. המנורה לא נראית ולא ברור על מה ללחוץ.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "בכניסה: מנורה מוארת במרכז, ירידה למקום והתחלה אוטומטית או סימן עבודה מהבהב על האבן.",
+      "retest_he": "צילום פתיחה בטלפון: המנורה ברורה, והמשחקון מתחיל בלי חיפוש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מ-12px: 'מערבי' ותוויות ה-HUD",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:205 (11px)" }, { "type": "measure", "ref": "profiles.phone.dom.smallEssentialTexts (תוויות gm-db 10.5px)" } ],
+      "child_impact_he": "קשה לקרוא בטלפון, במיוחד 'מערבי' שהוא מידע חשוב ברמות 2–3.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להגדיל ל-12–14px לפחות.",
+      "retest_he": "מדידת DOM וקוד: אין טקסט חיוני מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני נרות חיוורים עם להבה לא מגיבים ולא מוסבר למה",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h160/m-nerot.js:42" } ],
+      "child_impact_he": "הילד יגרור גם עליהם ולא יקרה כלום; הוא עלול לחשוב שהמשחק תקוע.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "תווית קטנה 'אחר כך' או פעמון שקט/מילה כשנוגעים בהם.",
+      "retest_he": "גרירה על נר לא פעיל: מופיע הסבר קצר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ה-HUD העליונה צפופה וחופפת בטלפון",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.tightGaps (צוותים/מסך הבית overlap=true, רווחים 2px)" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets (שבבים בגובה 34px)" } ],
+      "child_impact_he": "אגודל שמכוון ל'מסך הבית' עלול לפתוח 'צוותים'.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לרווח ל-8px, לאחד שבבים, ולהסתיר בזמן משחקון את מה שלא נחוץ.",
+      "retest_he": "מדידת HUD ב-800×360 ו-640×360: אין חפיפה ויעדים 48px.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה של שלושה מעברים בגרירה אחת רציפה הגיוני, אין טיימר ואין ניקוד שלילי, ואזורי המגע גדולים (80×140).",
+    "worst": "הילד לא נוגע במנורה אלא בשורת קופסאות צהובות, בלי יד־רמז, עם הוראה של 13 מילים, ושמן שלא רואים.",
+    "prototype": "כל משטח העבודה הוא קנבס דו־ממדי של מלבנים, עיגולים וקווים מעל מנורה תלת־ממדית שלא משתתפת במשחק.",
+    "needs_live": ["האם גרירה רציפה על חמישה נרות נוחה לאגודל בטלפון", "האם ילד מבין 'השהו עד שמצלצל' בלי הדגמה", "חלון המזיגה (כ-0.15 שנייה) לבן 9", "עוצמת הבוהק והאם הוא מסנוור", "תחושת הצלצול והרטט לכל נר", "רמות 2 ו-3 לא צולמו (נדלגו בגלל זמן)"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 מוזגים שמן גם בנר המערבי (שני הנרות האחרונים 0 ו-1 עוברים גם מעבר שמן), בעוד שהאיפיון קובע שבנר המערבי הדולק גוזרים פיח בלבד ולא מוסיפים שמן.",
+      "rule_or_source": "docs/specs/heichal-boker-he.md:79: \"גזירת הפיח בנר המערבי ... אם יוסיפו לו שמן בבוקר, הנס מתבטל\"; code:src/game/h160/m-nerot.js:26,66 (late=[0,1] עוברים clean/wick/oil)",
+      "verified": false
+    },
+    {
+      "claim_he": "'השמן קר, הוא זורם לאט' אחרי הקטורת: אין לכך מקור מצוטט בקוד.",
+      "rule_or_source": "klalim-he.md כלל 37: \"כל טענה עם מקור\"; code:src/game/h160/act-stations4.js:187",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת הנרות בנויה כשורת מלבנים צהובים דו־ממדיים מעל המנורה, בלי יד־רמז ועם הוראה ארוכה, כך שילד בן 9 לא נוגע בעולם ולא מקבל הדגמה. טעויות השמן שקטות או נעלמות, ומילוי השמן כמעט בלתי נראה. לא מאושר."
+}

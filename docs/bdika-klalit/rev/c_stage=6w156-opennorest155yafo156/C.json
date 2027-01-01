@@ -1,0 +1,208 @@
+{
+  "row": "c:stage=6w156-opennorest155yafo156",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (איזו קורה לפסול ומתי) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:32-41" },
+        { "test_he": "המטרה מובנת תוך 5 שניות (הסבר ויד-רמז בפעם הראשונה)", "result": "unknown", "evidence": "code:src/game/minigames/frame.js:192-202 (אין צילום של המשחקון)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:66-71 (כוכבים לפי מספר הטעויות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/minigames/frame.js:340-354 (כפתור שוב, נשמר הטוב)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:16,28 (רמה 1: מהירות 0.13, רווח 0.42 → קורה כל ~3.2 שניות, כ-27 שניות למשחק עם 2-3 הקשות בלבד)" },
+        { "test_he": "אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:53-56 + src/game/nihul156/index.js:245 (ילד שלא נוגע בכלום מקבל ★ ו-10 נקודות)" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/nihul156/yafo-game.js:39 (טקסט ואבק נדחפים באותו פריים; לא נמדד, אין צילום)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:33" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/nihul156/index.js:243 (לא מועברים sfx ו-haptic → frame.js:128-129 משתיק את כל הצלילים והרטט של המשחקון)" },
+        { "test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:39 (אותה מילה 'תולעת! פסולה' לכל פסילה נכונה; אין הבזק זהב ואין 'מושלם!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/minigames/frame.js:325 (רק המילה '· מושלם' בכרטיס התוצאה; אין מסך דופמין מלא)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "code:src/game/minigames/frame.js:291 (טקסט חי ~1.1 שניות, מעל הקורה; ברמה 3 עלול לשבת על השורה העליונה)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:96-106 (קורה = מלבן מעוגל דו-ממדי עם מעבר צבע בקנבס)" },
+        { "test_he": "אבן, עץ, מתכת ומים נבדלים", "result": "unknown", "evidence": "code:src/game/nihul156/yafo-game.js:78-86 (ים = מלבן כחול עם קווי גל; אין צילום)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:83,90 (רפסודה = 4 מלבנים; סבלים = מלבן + עיגול)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "guess (אין צילום של המשחקון; חור ברמה 3 ברדיוס 3px)" },
+        { "test_he": "הדמויות מהסט החדש, בתנוחת עבודה ועם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/nihul156/yafo-game.js:90 (שני 'סבלים' מצוירים כמלבנים שמתנדנדים בציר x בלבד)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/nihul156/yafo-game.js:16,22-27,52 (רמה 2: קשרים מטעים; רמה 3: שתי שורות בשתי מהירויות, חור זעיר)" },
+        { "test_he": "רמות 2 ו-3 נראות שונה בצילום", "result": "unknown", "evidence": "measure:levels=[] (אין צילום של אף רמה)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/minigames/frame.js:193 (יד-רמז רק בפעם הראשונה או ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "code:src/game/nihul156/yafo-game.js:23,103 (רמה 3: רדיוס חור 0.08 מגובה הקורה, מינימום 3px — אולי בלתי נראה בטלפון)" }
+      ]
+    },
+    "11": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "fail", "evidence": "code:src/game/nihul156/index.js:243 + src/game/minigames/frame.js:128 (המודל מבקש chime/thud/pop/arrive אבל sfx ריק → שקט מלא בתוך המשחקון; רק swoosh בפתיחה ו-coin אחרי)" },
+        { "test_he": "אין הצטברות", "result": "na", "evidence": "code:src/game/minigames/frame.js:128 (אין צלילים בכלל)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (הגדרה כללית של המשחק; לא נבדק כאן)" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/nihul156/model.js:231 (★★★ מעלה את yafoLv, נשמר)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/nihul156/model.js:234 (בונוס של 1-2 ארזים למחסן; שום דבר לא נראה בעולם)" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/nihul156/index.js:243 (best לא מועבר; השיא חי רק בתוך ניסיון אחד)" },
+        { "test_he": "אפשר לחזור לתחנה מתי שרוצים (כלל 2)", "result": "fail", "evidence": "code:src/game/nihul156/index.js:250 + model.js:223,227 (רק כשרפסודה בדרך היבשה, ופעם אחת לכל רפסודה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחקון שותק לגמרי ובלי רטט: sheet() לא מעביר sfx ו-haptic",
+      "dim": 11,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:243" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:128-129" },
+        { "type": "code", "ref": "src/game/index.js:2531 (קריאות אחרות כן מעבירות sfx, haptic)" }
+      ],
+      "child_impact_he": "הילד פוסל קורה מתולעת ולא שומע כלום ולא מרגיש רטט. טעות ופסילה נכונה נשמעות אותו דבר: שקט.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/nihul156/index.js:237 (sheet משמש גם לשזירת החבל)",
+      "fix_he": "להעביר ב-sheet() את sfx, haptic ו-reduced כמו בקריאות runMinigame האחרות.",
+      "retest_he": "לפתוח את בדיקת הקורות ולוודא chime בפסילה נכונה, thud בטעות, arrive בסוף, ורטט בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' לכל צעד ואין מסך דופמין מלא בסוף מושלם",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:39" },
+        { "type": "code", "ref": "src/game/minigames/frame.js:325" }
+      ],
+      "child_impact_he": "כל פסילה נכונה מקבלת אותה שורת טקסט. סדרה מושלמת נגמרת בכרטיס רגיל עם המילה 'מושלם' קטנה. אין רגע שיא.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/minigames/frame.js:317-330",
+      "fix_he": "בפסילה נכונה: הבזק זהב על הקורה ו'מושלם!' עם רצף עולה (כלל 64). בסוף בלי טעות: מסך זהב מלא (כלל 60).",
+      "retest_he": "לשחק סדרה בלי טעות ולצלם רצף פריימים סביב פסילה וסביב הסיום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גיליון דו-ממדי מחוץ לעולם: קורות מלבנים, סבלים מלבן ועיגול",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:77-111" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:90" }
+      ],
+      "child_impact_he": "אחרי עולם תלת-ממדי עם דמויות אמיתיות, הילד עובר למסך ציור שטוח עם 'אנשים' מקופסאות. זה נראה כמו משחק אחר וזול.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/minigames/frame.js (כל משחקוני הגיליון)",
+      "fix_he": "לפחות: קורות עם עובי ותאורה, ודמויות סבלים מהסט החדש מצוירות מראש. עדיף: הרמפה בתוך העולם או סצנה תלת-ממדית קטנה של נמל יפו.",
+      "retest_he": "צילום של המשחקון ב-800×360 וב-1600×900; אם הצילום מאשר צורות שטוחות הממצא עולה ל-S1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרבה המתנה ומעט החלטות, ואפשר לקבל כוכב בלי לגעת",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:16,20,28" },
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:53-56,69" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:245" }
+      ],
+      "child_impact_he": "ברמה 1 כ-27 שניות של קורות שזוחלות, ורק 2-3 הקשות. רוב הזמן מסתכלים. ילד שלא עושה כלום מקבל ★ ונקודות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 1 מהירה וצפופה יותר או קורות שנכנסות כשהקודמת יוצאת; פעולה שנייה (לסובב קורה לראות את הצד השני); בלי נקודות כשאין אף נגיעה נכונה.",
+      "retest_he": "לספור במשחק אמיתי שניות בין החלטות; לוודא שמשחק בלי נגיעה לא נותן נקודות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון זמין רק כשרפסודה בדרך היבשה, ופעם אחת לכל רפסודה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/model.js:223,227" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:250" }
+      ],
+      "child_impact_he": "ילד שאהב את הבדיקה לא יכול לחזור אליה. אחרי ★★★ הרמה עולה, אבל אולי יעברו דקות ארוכות עד הרפסודה הבאה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לאפשר תרגול בכל זמן בלי בונוס (כלל 2), ולשמור שיא אישי לכל רמה. להראות בעולם את הקורות הנוספות שעלו בזכות הבדיקה.",
+      "retest_he": "לשחק, לסיים, ולפתוח שוב מיד; לוודא שהשיא נשמר אחרי טעינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור #yafo156 לא פותח את המשחקון בשמירה חדשה: אין אף צילום שלו",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:426 → :250 (אין רפסודה ביפו → הודעה 'הרפסודה כבר עלתה לירושלים')" },
+        { "type": "still", "ref": "pc/07-play-early.jpg, phone/05-play-early.jpg (הליכה רגילה בעולם, אין גיליון יפו)" },
+        { "type": "measure", "ref": "levels=[]" }
+      ],
+      "child_impact_he": "לילד אין השפעה ישירה, אבל אף בודק לא ראה את המשחקון. כל ציוני המראה והתגובה כאן מבוססים על קוד בלבד. גם map.json מפנה לקבצי nihul155 ולא ל-nihul156.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/nihul156/index.js:422-429",
+      "fix_he": "ב-#yafo156 לזרוע רפסודה ביפו לפני goYafo (כמו tools/p156-wave4.cjs:25), ולתקן את map.json.",
+      "retest_he": "צילום מחדש של הפריט עם רמות 1-3, צעד נכון, צעד שגוי וסיום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: חור תולעת אחד ברדיוס של כ-3 פיקסלים בטלפון",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/yafo-game.js:22-23,103" },
+        { "type": "guess", "ref": "גובה קורה H*0.15 בגיליון של טלפון 360px" }
+      ],
+      "child_impact_he": "ברמה 3 בטלפון החור עלול להיות כמעט בלתי נראה, והילד מנחש במקום להבחין.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רדיוס מינימלי לפי מגע (למשל 6px לוגיים) ולהקשות דרך מהירות והסחות, לא דרך גודל פיקסלים.",
+      "retest_he": "צילום רמה 3 ב-800×360 ובדיקה שהחור נראה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון טוב וברור: לזהות תולעת מול קשר בעץ. רמה 2 מוסיפה הטעיה אמיתית ורמה 3 פיצול קשב בשתי שורות.",
+    "worst": "המשחקון שותק לגמרי ובלי רטט כי ה-sfx לא מועבר, ואין 'מושלם!' ואין מסך זהב.",
+    "prototype": "כל הגרפיקה ציור קנבס שטוח: קורות מלבנים, רפסודה מ-4 מלבנים, סבלים מלבן ועיגול. ורמה 1 איטית עם הרבה המתנה.",
+    "needs_live": ["האם ילד רוצה לשחק שוב", "קצב רמה 1 וזמן ההמתנה בפועל", "האם החור ברמה 3 נראה בטלפון", "מראה הגיליון בפועל (אין צילום)", "עוצמת הצלילים אחרי התיקון"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "עובדת הסיום מצטטת את עזרא ג, ז ('מן הלבנון אל ים יפוא') בתוך בניין הורדוס (שער ניקנור)",
+      "rule_or_source": "klalim-he.md כלל 40: 'לא לערבב פסוקים משיבת ציון בבניין הורדוס' (src/game/nihul156/yafo-game.js:11)",
+      "verified": false
+    },
+    {
+      "claim_he": "בדיקת תולעת בקורות הבניין מוצגת לילד בלי סימון 'המחשה'; המקור (מידות ב, ה) עוסק בעצי המזבח",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן המחשה' (src/game/nihul156/index.js:151, yafo-game.js:11,115)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "רעיון המכניקה טוב (תולעת מול קשר, שתי שורות ברמה 3), אבל המשחקון שותק לגמרי בגלל באג חיבור, אין 'מושלם!' ומסך זהב, והגרפיקה גיליון שטוח מחוץ לעולם. לא נאסף אף צילום של המשחקון עצמו כי הקישור לא פותח אותו בשמירה חדשה, ולכן הכול מבוסס קוד."
+}

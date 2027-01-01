@@ -27,6 +27,7 @@ export async function playChain(o) {
     // the hall's own full-screen moments still play first: "מושלם!" (§1.3 step 1) and "שיא חדש!" (§2.1); then the base's summary
     if (grade === 'perfect' || rc.newRecord) await celebrate(o, rc, grade);
     const rows = [];   // ("110 מתוך 200": in the base's RTL line "110 / 200" read "200 / 110")
+    if (o.game.id === 'otzar' && o.result && +o.result.score > 0) rows.push({ label: 'ניקוד בלוח', value: fmt(o.result.score), gold: true });   /* (bodkim 22: 19,000 asked before the game, "200" at its end: the board's own count is said too) */
     if (rc.afterSix) rows.push({ label: 'קיבלת את כל הפרסים של היום. ממשיכים לשיא!', value: o.best || '', gold: true });
     rows.push({ label: 'כתרים', value: rc.crowns ? `+${rc.crowns} · ${RANKS[o.after.rank].he} ${o.after.crowns}` : `${RANKS[o.after.rank].he} ${o.after.crowns}`, gold: !!rc.crowns });
     rows.push({ label: 'דרך הכתרים', value: `${fmt(o.after.road)} מתוך ${fmt(o.roadNext.next)}${rc.road && rc.road.reached && rc.road.reached.length ? ' · פרס מחכה לך' : ''}`, gold: !!(rc.road && rc.road.reached && rc.road.reached.length) });
@@ -37,7 +38,7 @@ export async function playChain(o) {
     for (const p of o.prizes || []) rows.push({ label: p.he, value: '✦', gold: true });
     const base = B.summary({
       game: 'ulam:' + o.game.id, title: o.game.title + (o.levelTitle ? ' · ' + o.levelTitle : ''), stars: gi(grade), pts: rc.pts | 0, perfect: grade === 'perfect',
-      best: o.best || '', next: 'לשלב הבא', noNext: !o.hasNext, rows,
+      best: o.best || '', next: 'לשלב הבא', noNext: !o.hasNext || grade === 'fail', rows,   /* (bodkim 22: after a loss the big button is "again") */
       noWork: true, homeLabel: 'חזרה לאולם',   // ── u142 (base 1afca5a) ── a hall run is not a building work: no allowance, no seal run, no seal row
     });
     if (base) { try { const r = await base; return r === 'again' || r === 'next' ? r : 'home'; } catch (e) { /* our own chain */ } }
@@ -98,7 +99,7 @@ function ownChain(o, rc, grade) {
       fillRows(true);
       foot.innerHTML = '';
       const again = btn('u-yellow u-again', grade === 'fail' ? 'שוב!' : 'שוב', () => done('again'), { sfx, id: 'again' });
-      const next = o.hasNext ? btn('u-stone u-next', 'לשלב הבא ‹', () => done('next'), { sfx, id: 'next' }) : null;
+      const next = o.hasNext && grade !== 'fail' ? btn('u-stone u-next', 'לשלב הבא ‹', () => done('next'), { sfx, id: 'next' }) : null;
       const home = btn('u-tek u-home', 'לאולם', () => done('home'), { sfx, id: 'home' });
       foot.append(home); if (next) foot.append(next); foot.append(again);
       foot.classList.add('on');

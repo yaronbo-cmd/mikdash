@@ -1,0 +1,102 @@
+{
+  "row": "s3:gvul1", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "השחקן שולט במשתנה אמיתי (זווית הקורה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:658 (גרירה משנה את זווית הקורה) ; code:src/game/h145/m-sorag.js:27 (40/20/10 לפי הסטייה)" },
+      { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/11-play-beam-aim-0.jpg (שורת הוראה של 14 מילים; הבד האדום זעיר ליד מוט שחור שממלא את גובה המסך) - דורש בדיקה חיה" },
+      { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "measure:profiles.pc.play.scriptLog (S.score עולה [40] -> [40,40,40] -> 5 ערכים בשלוש קורות: הקשה כפולה על הפין נותנת ניקוד כפול) ; code:src/game/h145/act-gvul.js:649" },
+      { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h145/plan3.js:101 (canDo מחזיר false למקום שהושלם; אין משחק חוזר באותו מקום)" },
+      { "test_he": "אין זמן מת וחזרות מיותרות", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:162 (המתנה 1.1 ש' לפני כיוון), :172 (0.9 ש' אחרי נעילה), :311-312 (מבט לאורך הקו 5.6 ש' בלי דילוג), :158 (נעיצת מוט הכיוון היא הקשה סתמית)" }
+    ] },
+    "2": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=6 (thud) ; inputs[1] wood 0ms" },
+      { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:162 (aimWait 1100ms אחרי נעיצת המוט, בלי סיבה מכנית)" },
+      { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:166-169 (צליל joint, רטט 20, מילה קופצת, X.hit)" },
+      { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:166-169 (אותו צליל joint ל-40/20/10; X.quick לא נקרא, אין 'מושלם!' והבזק זהב על החפץ, כלל 64) ; still:pc/14-burst-hit-1.jpg (רק הילה זהובה כללית)" },
+      { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/22-burst-end-1.jpg ; measure:profiles.pc.play.events (perfect screen רק ב-end)" },
+      { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/14-burst-hit-1.jpg -> pc/15-burst-hit-2.jpg (ההילה נעלמת תוך 100ms זמן משחק)" }
+    ] },
+    "3": { "score": 3, "na_reason_he": "", "tests": [
+      { "test_he": "לכל חפץ שהשחקן פועל עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:64,91-93,119-120,125 (קופסאות BoxGeometry בצבע חום אחיד, flatShading, בלי מרקם עץ; מוט הכיוון קופסה שחורה MeshBasicMaterial) ; still:pc/15-burst-hit-2.jpg ; still:pc/11-play-beam-aim-0.jpg" },
+      { "test_he": "אבן, עץ, מתכת נבדלים", "result": "fail", "evidence": "still:pc/15-burst-hit-2.jpg (העץ נראה כפלסטיק חום חלק מול אבן עם מרקם)" },
+      { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:117-121 ; still:pc/11-play-beam-aim-0.jpg (פס שחור על כל גובה המסך)" },
+      { "test_he": "הצללית מזוהה ב-800x360", "result": "fail", "evidence": "still:phone/09-play-beam-aim-0.jpg (המוט נקרא כפס ממשק, לא כמוט עץ)" },
+      { "test_he": "בלי סימונים צהובים במקום סימוני אתר", "result": "fail", "evidence": "code:src/game/h145/world3.js:39,233 (פס זהב MeshBasicMaterial על הרצפה) ; still:pc/11-play-beam-aim-0.jpg" },
+      { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h139/act3d.js:163 (הכהן מוסתר) ; code:src/game/h145/act-gvul.js:595-597 (דמות רק באירוע הממונה) ; still:pc/15-burst-hit-2.jpg (אין אף דמות ליד העבודה)" }
+    ] },
+    "8": { "score": 6, "na_reason_he": "", "tests": [
+      { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:205-206,210-223 (רמה ב: שכבה שנייה ודחיפה) ; :372-460 (פינה: שתי עיניים) ; :464-559 (סגירה: מציאת הקורה שסטתה, מבחן הרוח)" },
+      { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels (רק phone/31-L2-open.jpg ו-32-L2-ready.jpg של #gvulN, שהוא עדיין רמה א; שני/דרום/מערב/שלישי דולגו)" },
+      { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h145/world3.js:231-236 (קו הזהב שמראה את התשובה נשאר בכל הרמות) ; code:src/game/h145/act-gvul.js:162 (אותה סטייה פותחת 30-60dp בכל רמה)" },
+      { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h145/plan3.js:82 (רמה ב אחרי שני ביקורי א, בלי דרישת כוכבים) ; code:src/game/h145/m-sorag.js:27 (אין כישלון, מינימום 10)" }
+    ] },
+    "11": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:161 (wood) ; :187 (thud לכל עמוד)" },
+      { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:166 (joint)" },
+      { "test_he": "צליל נפרד למושלם", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:166 (joint זהה ל-40, 20 ו-10) ; code:src/game/juice.js:153-170 (J.hit לא מוסיף צליל לפי דרגה)" },
+      { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:190,208 (soft) ; :212 (creak בקיפול)" },
+      { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:553 (chime) ; director perfectScreen fanfare" },
+      { "test_he": "כל הצלילים קיימים ואין הצטברות", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:528 sfx('wind') ; code:src/game/audio.js:471 (KIT.wind לא מוגדר: הסופה ומבחן הרוח שקטים)" },
+      { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+    ] },
+    "14": { "score": 5, "na_reason_he": "", "tests": [
+      { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h145/world3.js:3 (כל קבוצה בכיוון שננעלה, עם השבר) ; code:src/game/h145/act-gvul.js:603" },
+      { "test_he": "רמה עולה בביקור חוזר", "result": "fail", "evidence": "code:src/game/h145/plan3.js:82 (רמת מקום נקבעת בביקור הראשון ונשמרת) ; :101 (מקום שהושלם לא נפתח שוב)" },
+      { "test_he": "שיא אישי / רואים שיפור", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:588 (רק אירוע הממונה משפר קורה אחת; אין שיא ואין ניסיון חוזר)" },
+      { "test_he": "סיבה מהותית לחזור", "result": "pass", "evidence": "code:src/game/h145/plan3.js:105 (השלמת מקטעי רמה א) ; code:src/game/h145/act-gvul.js:562-594 (אירועי לילה וממונה על מה שנבנה)" }
+    ] }
+  },
+  "findings": [
+    { "title_he": "הקשה כפולה על הפין נותנת ניקוד כפול", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:649 (claim קורא lock(C) כל עוד C.step==='aim'; lock לא בודק B.locked, והשלב מתחלף רק אחרי 900ms בשורה 172)" },
+                    { "type": "measure", "ref": "profiles.pc.play.scriptLog: score [40] -> [40,40,40] -> [40,40,40,40,40] בשלוש קורות; play.events: 5 hits perfect לשלוש קורות" },
+                    { "type": "measure", "ref": "edge.cases[rapid-taps].before: score 80, hits 2 אחרי קורה אחת" } ],
+      "child_impact_he": "ילד שמקיש פעמיים מהר על 'פין' מקבל 80 במקום 40 ורצף כפול. הניקוד לא משקף דיוק, ו-share עובר את 1.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ב-claim: להתעלם מ-onR כש-C.B.locked; או להעביר את C.step ל-'locked' בתוך lock().", "retest_he": "20 הקשות מהירות על הפין: S.score מקבל ערך אחד לכל קורה.", "needs_live": false },
+    { "title_he": "חפצי העבודה הם קופסאות חומות אחידות ומוט שחור שטוח", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:64,91-93,119-120,125" }, { "type": "still", "ref": "pc/15-burst-hit-2.jpg" }, { "type": "still", "ref": "pc/11-play-beam-aim-0.jpg" } ],
+      "child_impact_he": "האדן, העמודים וקורת הראש נראים כמו קוביות פלסטיק. מוט הכיוון נראה כמו פס שחור של ממשק שחוצה את המסך, לא כמו מוט עץ.", "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:53-55 (A.mat/A.box)",
+      "fix_he": "מודלים של עץ עם מרקם סיבים וקצוות משופעים לאדן, לעמודים ולקורת הראש; מוט כיוון עגול מעץ עם ראש בהיר במקום קופסה שחורה לא מוארת.", "retest_he": "צילום מסגרת ומוט ב-800x360: מזהים עץ.", "needs_live": false },
+    { "title_he": "קו זהב על הרצפה מראה את התשובה וגם סותר את כלל הסימונים", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/world3.js:39,231-236" }, { "type": "still", "ref": "pc/11-play-beam-aim-0.jpg" } ],
+      "child_impact_he": "הילד יכול לשים את המוט על הפס הצהוב בלי להסתכל על הבד. המיומנות 'לכוון בעין' נהיית 'לעקוב אחרי קו'. וזה סימון צהוב, שבעל המשחק אסר.", "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "חבל מתוח או קו סיד דהוי רק עד הפינה, ולהסתיר אותו מהעין בזמן הכיוון; ברמה ב בלי קו כלל.", "retest_he": "צילום aim: אין פס צהוב בפריים.", "needs_live": false },
+    { "title_he": "אין 'מושלם!' לצעד מושלם, ואותו צליל ל-40, ל-20 ול-10", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:166-169 (X.hit בלי X.quick, sfx('joint') קבוע)" }, { "type": "still", "ref": "pc/14-burst-hit-1.jpg" } ],
+      "child_impact_he": "נעילה מושלמת נשמעת בדיוק כמו נעילה עקומה. אין הבזק זהב על הקורה ואין המילה 'מושלם!' (כלל 64).", "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80 (A.drain קורא X.quick, אבל act-gvul לא משתמש ב-drain)",
+      "fix_he": "בנעילת 40: X.quick על מוט הכיוון; צליל נפרד לכל דרגה.", "retest_he": "רצף פריימים בנעילה מושלמת: הבזק על המוט, 'מושלם!', צליל אחר מ-20.", "needs_live": false },
+    { "title_he": "זמן מת: המתנה לפני כיוון, אחרי נעילה ובמבט לאורך הקו", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:162 (1100ms), :172 (900ms), :311-312 (5.6 ש'), :268 (הגל נחתך רק מהעמוד הרביעי)" } ],
+      "child_impact_he": "אחרי כל הקשה הילד מחכה שנייה ויותר בלי לעשות כלום; בסוף רמה א יש 5.6 שניות של צפייה בלי דילוג.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לבטל את aimWait (הקורה מוסטת כבר כשהמוט ננעץ); לאפשר הקשה לדילוג במבט לאורך הקו.", "retest_he": "יומן אירועים: מנעיצה לכיוון פחות מ-200ms.", "needs_live": true },
+    { "title_he": "שלבי המסגרת והשכבה הם גרירה לתוך טווח רחב והקשה, בלי מיומנות", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:185,199 (סובלנות 24dp, אין ניקוד למסגרת ולשכבה ברמה א)" }, { "type": "still", "ref": "phone/34-edge-rapid-taps.jpg" } ],
+      "child_impact_he": "שני שלישים מכל מחזור הם פעולות שאי אפשר לעשות טוב או רע. רק הכיוון בעין הוא אתגר.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לשכבה משמעות כבר ברמה א (מקושתת נראית ומשפיעה), או לקצר את המסגרת להקשה אחת.", "retest_he": "בדיקה חיה: האם ילד מרגיש שהמסגרת והשכבה דורשות משהו.", "needs_live": true },
+    { "title_he": "אין משחק חוזר באותו מקום, והרמה של מקום קבועה", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/plan3.js:82,101" } ],
+      "child_impact_he": "ילד שקיבל 10 בקורה לא יכול לחזור ולשפר אותה (חוץ מאירוע ממונה אקראי). אין שיא אישי.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לאפשר ביקור חוזר במקום בנוי: שליפת פין ויישור, ברמה הבאה.", "retest_he": "אחרי סיום #gvul1: המקום נפתח שוב.", "needs_live": false },
+    { "title_he": "צליל הרוח לא קיים: הסופה ומבחן הרוח שקטים", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h145/act-gvul.js:528,567 sfx('wind') ; src/game/audio.js:471 (KIT[name] חסר -> return)" } ],
+      "child_impact_he": "רגע השיא של הסגירה עובר בלי משב רוח נשמע.", "systemic": false, "layer": "sound", "shared_code": "src/game/audio.js:471",
+      "fix_he": "להוסיף KIT.wind (רעש מסונן עולה ויורד).", "retest_he": "יומן צלילים במבחן הרוח: wind מושמע.", "needs_live": true },
+    { "title_he": "המילה הקופצת בנעילה נצמדת למרכז המסך ועולה על שורת ההוראה", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/12-burst-hit-2.jpg" }, { "type": "code", "ref": "src/game/h145/act-gvul.js:167 (A.pop ב-W/2, H*0.4)" } ],
+      "child_impact_he": "'+40 · הבד נעלם' כתוב על ההוראה בטלפון ולא ליד הקורה.", "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:150-151",
+      "fix_he": "להקפיץ את המילה מנקודת המוט בעולם (A.scr).", "retest_he": "צילום טלפון בנעילה: אין חפיפה עם ההוראה.", "needs_live": false },
+    { "title_he": "מסך הסיכום מציג 0 נקודות אחרי ביקור של שלושה כוכבים", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/31-after-end.jpg" }, { "type": "still", "ref": "phone/29-after-end.jpg" }, { "type": "guess", "ref": "ייתכן שזו ספירה עולה שנעצרה בצילום" } ],
+      "child_impact_he": "אם זה אמיתי, הילד רואה 0 אחרי עבודה מושלמת.", "systemic": true, "layer": "hud", "shared_code": "base141/ui.js:440 summary()",
+      "fix_he": "לבדוק שהספירה מגיעה לסכום.", "retest_he": "צילום הסיכום אחרי 3 שניות.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "רעיון הליבה: לכוון קורה בעין עד שהבד האדום נעלם מאחורי המוט, וכל סטייה נשארת בסורג בעולם. ברמות ב-ג (דחיפה, שתי עיניים, מציאת הקורה שסטתה) יש עומק אמיתי בקוד.",
+    "worst": "ברמה א הילד עושה כיוון אחד קטן לכל קורה, וכל השאר הקשות והמתנות. קו זהב על הרצפה מגלה את התשובה, והקשה כפולה על הפין מכפילה ניקוד.",
+    "prototype": "האדן, העמודים וקורת הראש הם קופסאות חומות חלקות, ומוט הכיוון הוא פס שחור על כל המסך. אין דמות שעובדת ליד העבודה.",
+    "needs_live": ["האם ילד מבין תוך 5 שניות מה זה 'הבד נעלם'", "תחושת הכובד של הקורה (החלקה 150ms)", "האם ההמתנות מרגישות ארוכות", "עוצמת הצלילים והאם נעילה מושלמת מרגישה שונה", "רמות ב וג בפועל: דחיפה, פינה, סגירה", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה עם רעיון טוב ועומק בקוד לרמות ב-ג, אבל רמה א כפי שצולמה היא כיוון קצר אחד לכל קורה עם הרבה הקשות והמתנות, וקו זהב שמגלה את התשובה. חפצי העבודה הם קופסאות בלי חומר, ואין 'מושלם!' לצעד מושלם. יש גם באג של ניקוד כפול בהקשה כפולה על הפין. לא מאושר."
+}

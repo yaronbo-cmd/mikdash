@@ -60,7 +60,7 @@ if (LINE_NEW) console.log('build: LINE=new — Phase B and its scenes left out (
 
 await build({
   entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', target: 'es2020',
-  outfile: 'dist/app.js', legalComments: 'none', logLevel: 'warning', charset: 'utf8', loader: { '.glb': 'dataurl' },   // ── fable32 (build 15) ── (the kohen's model inlined; a Pages folder will serve it as a file) ── /fable32 ──   // Hebrew stays readable (and ~⅓ smaller than \uXXXX escapes)
+  outfile: 'dist/app.js', legalComments: 'none', logLevel: 'warning', charset: 'utf8', loader: { '.glb': 'dataurl', '.webp': 'dataurl' },   // ── fable32 (build 15) ── (the kohen's model inlined; a Pages folder will serve it as a file) ── /fable32 ──   // Hebrew stays readable (and ~⅓ smaller than \uXXXX escapes)
   plugins: [contentStrip, optionalParts, lineStub],   // ── build6 ── optionalParts   // ── line132 ── lineStub
   define: { __LINE_NEW__: LINE_NEW ? 'true' : 'false' },   // ── line132 ──
 });

@@ -3,6 +3,7 @@
  * limestone quarry at noon (cliffs with cut steps, a terrace, blocks half cut), clay (bricks and jars), cracks, the weak point's
  * gold notch, the four stones of the sling, the HUD icons. Everything is "המחשה": a slingers' training ground in a quarry.
  * World drawers take world units (the caller has scaled the canvas); the icons take CSS px. */
+import { pebble, grit } from '../../olam/tnu-melacha.js'; import { OR } from '../../olam/tnu-or.js';   // ── tzevet-10 ── (object 92)
 import { lin, rad, GOLD } from '../gazit/art.js';
 import { GROUND, ROCK, HAND, ANCHOR, WW } from './model.js';
 
@@ -254,10 +255,11 @@ export function drawStone(g, type, x, y, r, ang = 0, glow = false) {
   if (glow) { g.fillStyle = rad(g, 0, 0, r * 0.5, r * 2.2, [[0, 'rgba(255,240,170,0.55)'], [1, 'rgba(255,200,80,0)']]); g.beginPath(); g.arc(0, 0, r * 2.2, 0, TAU); g.fill(); }
   g.fillStyle = rad(g, -r * 0.35, -r * 0.4, r * 0.1, r * 1.25, [[0, l], [0.55, m], [1, d]]);
   g.beginPath();
-  if (type === 'F') g.ellipse(0, 0, r * 1.35, r * 0.82, 0, 0, TAU);   // the fast one: drawn long (§2.5)
+  if (OR) pebble(g, r, type === 'F', type.charCodeAt(0));
+  else if (type === 'F') g.ellipse(0, 0, r * 1.35, r * 0.82, 0, 0, TAU);   // the fast one: drawn long (§2.5)
   else g.arc(0, 0, r, 0, TAU);
   g.fill();
-  g.strokeStyle = 'rgba(20,14,8,0.55)'; g.lineWidth = Math.max(0.8, r * 0.1); g.stroke();
+  g.strokeStyle = 'rgba(20,14,8,0.55)'; g.lineWidth = Math.max(0.8, r * (OR ? 0.05 : 0.1)); g.stroke(); if (OR && r > 6) grit(g, r, type.charCodeAt(0));
   if (type === 'Q' && r > 6) { g.fillStyle = 'rgba(255,255,255,0.85)'; for (const a of [-0.9, 0.4, 1.7]) { g.beginPath(); g.arc(Math.cos(a) * r * 0.45, Math.sin(a) * r * 0.45, r * 0.17, 0, TAU); g.fill(); } }
   if (type === 'F') { g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = r * 0.14; g.beginPath(); g.moveTo(-r * 0.7, -r * 0.2); g.lineTo(r * 0.5, -r * 0.2); g.stroke(); }
   if (type === 'H') { g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, r * 0.62, 0.3, 2.4); g.stroke(); }

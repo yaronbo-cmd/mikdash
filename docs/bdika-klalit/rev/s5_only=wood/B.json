@@ -1,0 +1,107 @@
+{
+  "row": "s5:only=wood", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גלגול, הקשה, נשיאה)", "result": "fail", "evidence": "code:src/game/h130/wood.js:186 — גרירה לאורך הבול היא גלגול באמצע ונשיאה ב-0.42 אמה שבקצה, בלי סימון נראה (אין 'band' ב-wood3d.js)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=7.22, zoomOut=true" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].lookAround=true; code:src/game/h109/director.js:338 contextmenu preventDefault" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/h109/director.js:399 (רק Esc במבט על)" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs — 12 מתוך 12 נלקחו (takenByGame)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/07-play-wood1.jpg — סרגל עליון עם תוויות 10.5px; גודל חלון אחר לא צולם" }
+      ] },
+    "6": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; measure:profiles.phone.controls.probes[pinch-zoom-out].backWayShown='↩ חזרה לעבודה'" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, לא תקוע ולא חותך גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (המטרה בפריים); still:pc/10-hit.jpg, pc/24-end-budget.jpg — ערימות עולם שקופות-למחצה ענקיות בחזית הפריים" },
+        { "test_he": "החפץ הפעיל לפחות 30% מהרוחב והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-wood1.jpg — הבול בערך x 585–1078 מתוך 1600 (31%), הכוהן בשליש השמאלי" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h130/wood.js:224 — camTo('out'/'wide') באמצע גרירת הנשיאה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "measure:profiles.pc.bursts.end — מרחק המצלמה 14→25.2 בחצי שנייה; still:pc/23-burst-end-5.jpg" }
+      ] },
+    "10": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h130/wood.js:166 — הבחירה היא הקרנה על ציר הבול, אין פיזיקה בין חפצים" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/20-burst-end-2.jpg, pc/24-end-budget.jpg — בולים בערימה ועל החמורים מונחים על הרצפה" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h130/wood.js:331 — הבול עוקב באיחור (exp 3.2); תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h130/wood.js:186-191 (נשיאה מותרת מיד, בלי גלגול/הקשה); code:src/game/h130/model.js:320-323 (סדר קבוע: נקי/נגוע לסירוגין ברמה 1)" }
+      ] },
+    "12": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h130/wood.js:29 BOOK.s05.wood; still:pc/03-wheel-out.jpg — הלשכה בעזרת הנשים עם החומה וההר" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h130/wood3d.js:178-194 (הערימות נבנות מהשמירה); still:pc/24-end-budget.jpg (3 בולים בערימה הנקייה); measure:edge.cases[reload-mid-play].progressKept=true" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "still:pc/24-end-budget.jpg — הכוהן עדיין מחזיק את הפטיש; code:src/game/h130/wood.js:372 end() לא מחזיר את הכלי. החמורים נשארים כריהוט הלשכה (סביר)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h130/wood.js:63 — WS.w שומר את הבולים שנשארו; measure:edge.cases[reload-mid-play].restartedClean=true" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'; כניסה חוזרת אחרי סיום לא נבדקה" }
+      ] },
+    "16": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.nextTapTaken=true" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].pointersStillDown=0; code:src/game/h130/wood.js:366 cancel()" },
+        { "test_he": "רענון לא שובר מצב ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "כניסה חוזרת אחרי סיום וניסיון ניצול", "result": "unknown", "evidence": "measure:exploit.attempts=[] skipped; measure:profiles.pc.play.timedOut=true — רמות 2–3 לא צולמו" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "אפשר להחליט בלי לבדוק, והסדר קבוע: נקי, נגוע, נקי, נגוע", "dim": 10, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:186-191 — מצב 'carry' נפתח בכל גרירה מהקצה, בלי תנאי של גלגול/הקשה" },
+                    { "type": "code", "ref": "src/game/h130/model.js:320-323 — LOGS[1]: 1a נקי, 1b נגוע, 1c נקי, 1d נגוע, 1e נקי, 1f נגוע; order קבוע ב-wood.js:63" },
+                    { "type": "measure", "ref": "profiles.pc.play.scriptLog — clean/out/clean/out/clean/out, סיום 3 כוכבים" } ],
+      "child_impact_he": "ילד שמשחק פעם שנייה זוכר 'ימינה, שמאלה, ימינה' ומקבל 40 נקודות ומסך מושלם בלי לגלגל או להקיש. גם בפעם הראשונה ניחוש עיוור מקבל 'נמצא!' כאילו מצא.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "לערבב את סדר הבולים בכל ביקור (מתוך הטבלה הקבועה), ולא לאפשר נשיאה לפני שהבול נבדק (סיבוב 360 או הקשה). 'נמצא!' רק אם הנקב נראה או נשמע לפני ההחלטה.",
+      "retest_he": "לשחק פעמיים ברצף: הסדר שונה; ניסיון לשאת בול שלא נבדק לא זז או מראה 'קודם בדקו'.", "needs_live": false },
+    { "title_he": "גרירה לאורך הבול ליד הקצה זורקת אותו במקום לגלגל, בלי סימון נראה", "dim": 10, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:22 K.BAND=0.42; :174 band; :186 mode = band ? 'carry' : 'roll'" },
+                    { "type": "code", "ref": "src/game/h130/wood3d.js — אין ציור 'פסי זהב' בקצוות (grep band/gold ריק), למרות ההערה ב-wood.js:9" },
+                    { "type": "still", "ref": "pc/07-play-wood1.jpg — קצוות הבול נראים כמו שאר הבול" } ],
+      "child_impact_he": "ילד שמגלגל את הבול ותופס קרוב לקצה גורר אותו לערימה. גלגול מלא דורש כ-288px, וכבר אחרי כ-160px (1.3 אמה) ההחלטה נופלת ואין חזרה: בול טוב נזרק או בול נגוע נכנס לערימה (−20).", "systemic": false, "layer": "input",
+      "shared_code": null, "fix_he": "לצייר את פסי האחיזה בקצוות, ולהפריד מחוות: נשיאה רק אחרי לחיצה ארוכה או גרירה למעלה מהחמורים; או לאשר החלטה רק בשחרור ליד הסימון הירוק.",
+      "retest_he": "גרירה לאורך 300px מ-0.3 אמה מהקצה: הבול מסתובב ולא זז הצידה.", "needs_live": true },
+    { "title_he": "המצלמה מחליפה שוט באמצע גרירת הנשיאה", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:224 — camTo(want, 0.7) בתוך carryMove" } ],
+      "child_impact_he": "בזמן שהיד גוררת, העולם זז מתחת לסמן; קשה לכוון לסימון הירוק. מנוגד לכלל 17.", "systemic": false, "layer": "camera",
+      "shared_code": null, "fix_he": "לבחור את השוט הרחב לפני תחילת הנשיאה (בלחיצה על הקצה) או רק אחרי השחרור; בזמן הגרירה מצלמה קבועה.",
+      "retest_he": "רצף פריימים בזמן נשיאה: מיקום המצלמה קבוע עד השחרור.", "needs_live": true },
+    { "title_he": "אין שום פעולה מהמקלדת במחשב", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys — arrows, wasd, space, escape: reacted=false" },
+                    { "type": "code", "ref": "src/game/h109/director.js:399 — רק Escape במבט על" } ],
+      "child_impact_he": "בן 13 במחשב מצפה ל-A/D או חצים כדי לגלגל ולרווח להקיש; הכול רק בעכבר.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399", "fix_he": "שכבת מקלדת אחידה בבמאי: חצים/A-D לגלגול, רווח להקשה, Q/E לשליחה שמאלה/ימינה, Esc לחזרה.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לחצים ולרווח.", "needs_live": false },
+    { "title_he": "ערימות עולם שקופות ענקיות בחזית הפריים", "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/10-hit.jpg — ערימת בולים חיוורת בפינה השמאלית התחתונה" },
+                    { "type": "still", "ref": "pc/24-end-budget.jpg — צורות חיוורות גדולות על הרצפה ובחזית" },
+                    { "type": "guess", "ref": "המצלמה בתוך ערימות העץ של הלשכה, ושער הדמויות/החפצים מעמעם אותן" } ],
+      "child_impact_he": "רואים 'רוחות' של בולים ואבנים שקופות שנראות כמו באג.", "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h128/figgate.js", "fix_he": "להסתיר לגמרי חפצים שחותכים את הפריים, או להזיז את ערימות העולם מחוץ לקונוס המצלמה של הלשכה.",
+      "retest_he": "צילומי play ו-end: אין חפצים חצי-שקופים בפריים.", "needs_live": false },
+    { "title_he": "הכוהן נשאר עם הפטיש אחרי סוף העבודה", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/24-end-budget.jpg" },
+                    { "type": "code", "ref": "src/game/h130/wood.js:122 setTool('wood'); :372 end() לא מחזיר" } ],
+      "child_impact_he": "בסוף רואים את הכוהן עומד עם פטיש בלי עבודה; לא ברור שהעבודה נגמרה (כלל 69).", "systemic": true, "layer": "world",
+      "shared_code": "src/game/index.js:5699 heroTool", "fix_he": "להחזיר את כלי הגיבור בסוף כל מעשה, בבמאי.",
+      "retest_he": "צילום end: הכוהן בלי כלי.", "needs_live": false },
+    { "title_he": "עומס סטטי גבוה מהתקציב", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready]: calls=344, triangles=1923772" },
+                    { "type": "measure", "ref": "profiles.phone.load[ready]: calls=185, triangles=981762 (תקציב 500 אלף)" } ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום בזמן גלגול; לא הוכח.", "systemic": true, "layer": "world",
+      "shared_code": null, "fix_he": "LOD לדמויות ולחומות, איחוד גאומטריות בערימות.", "retest_he": "FPS בטלפון אנדרואיד אמיתי.", "needs_live": true },
+    { "title_he": "הערימות והבולים הבקועים גדלים בלי סוף בכל ביקור", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood3d.js:168-170 pileSpot — פירמידה נוספת אחורה בכל מילוי" },
+                    { "type": "code", "ref": "src/game/h130/wood3d.js:192 — בול בקוע n מונח ב-t+3.6+n*1.3, לכיוון המצלמה" },
+                    { "type": "guess", "ref": "אחרי ביקורים רבים הערימה תגיע לחומה והבקועים לחזית השוט" } ],
+      "child_impact_he": "ילד שחוזר הרבה עלול לראות בולים בתוך הקיר או מול המצלמה.", "systemic": false, "layer": "world",
+      "shared_code": null, "fix_he": "תקרה לערימה (מעבר 'אל המערכה' של עודפים) ומקומות קבועים לבקועים.", "retest_he": "שמירה עם 60 בולים: הכול בתוך הלשכה ומחוץ לשוט.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "המצלמה במחשב עובדת: גלגלת לזום, כפתור ימני להסתכלות בלי תפריט, וחזרה מדויקת לעמדה. רענון באמצע לא מאבד את הערימות.",
+    "worst": "אפשר לנצח בלי לבדוק: הסדר קבוע ולסירוגין ואין חובה לגלגל או להקיש; ובצד השני, גלגול ליד הקצה זורק את הבול בטעות.",
+    "prototype": "פסי האחיזה בקצוות שמוזכרים בקוד לא מצוירים; אין מקלדת; ערימות שקופות בפריים.",
+    "needs_live": ["תחושת המשקל בנשיאה", "האם גלגול ליד הקצה זורק בול בפועל אצל ילד", "FPS בטלפון עם 1–2 מיליון משולשים", "רמות 2–3 (קילוף, גיר ומסור) לא צולמו", "כניסה חוזרת אחרי סיום ותגמול כפול"]
+  },
+  "sources_flags": [
+    { "claim_he": "המשנה אומרת שבלשכת העצים עבדו כהנים בעלי מומין, אבל בתמונה הכוהן של השחקן ושני כוהנים רגילים בודקים", "rule_or_source": "מידות ב, ה: 'ששם הכהנים בעלי מומין מתליעין העצים'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "השליטה במצלמה במחשב טובה והשמירה עמידה, אבל המכניקה ניתנת לעקיפה: סדר בולים קבוע ולסירוגין, והחלטה מותרת בלי בדיקה. בנוסף גרירה ליד הקצה הופכת גלגול לזריקה בלתי הפיכה בלי סימון, ואין מקלדת. לא מאושר."
+}

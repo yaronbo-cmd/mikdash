@@ -1,0 +1,247 @@
+{
+  "row": "b158:b164=maaracha21",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (החזקה = עדשה, גרירה לערימה/למערכה)", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:73 + code:src/game/world/grid.js:2301 (בשלב 'שני גזרים' יעד ההנחה מחוץ למסך ב-1600×900, ראו ממצא 1)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (בתוך משחקון יש גלגלת; הרובוט בדק רק במצב הליכה: measure:profiles.pc.controls.zoomOutWorks=false)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154-158 (קנבס h109-ui על כל המסך; director.js:348 מדלג עליו) + code:src/game/h158/act-maaracha2.js:52-53 (בשלבים two/light כל לחיצה, גם ימנית, נתפסת כפעולה); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false; code:src/game/h109/director.js:399 (רק Esc במבט על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (הליכה רק בגרירת עיגול 'גררו כאן כדי ללכת', אין WASD)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה); code:src/game/h109/director.js:390-399 (בתוך המשחקון גלגלת וכפתור חזרה, לא נבדק בצילום)" },
+        { "test_he": "המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "fail", "evidence": "code:src/game/world/grid.js:2301 (cam eye [-34,37,24] aim [-47,25,4.5]; המערכה הגדולה נופלת בערך x=2063 על מסך ברוחב 1600); still:pc/18-end-budget.jpg (אין עיגול ואין תווית של המערכה הגדולה)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/18-end-budget.jpg (חמשת מקומות המערכה הקטנה מתחת לכתם אור בוהק; גזרים כ-8% מרוחב המסך)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (שוט קבוע אחד); measure:stills pc 07-18 cam.pos קבוע [-34,37,24]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1049 (pullBack בסוף כל משחקון)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות והנחה לפי הצורה", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:73 (רדיוס 4 סביב מערכה שמחוץ למסך; שחרור מחוץ לרדיוס = כלום, בלי משוב)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:117 (כל גזר מונח בגובה TOP+0.35 בלי קשר לעובי, רדיוס 0.2–0.34) ; :69 (כל הגזרים הפסולים לאותה נקודה, נכנסים זה בזה ברמות 2–3)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (הגרירה מציירת אמוג'י 🪵 על הקנבס, הגזר עצמו לא זז עד השחרור: act-maaracha2.js:102)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h158/act-maaracha2.js:52 (בשלב 'שני גזרים' גרירה מכל מקום במסך נספרת, לא מהערימה) ; code:src/game/h158/m-maaracha2.js:58 (פער 'ישר' לעולם לא קורה כי המקומות שונים תמיד)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2301 (קרן מערבית דרומית על ראש המזבח); still:pc/07-play-early.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h158/world158.js:20 (בעולם נשארים תמיד 3 גזרים זהים ולהבה, לא מה שהילד סידר; שני הגזרים של המערכה הגדולה לא נשמרים) ; code:src/game/h164/plan164.js:153 (נשמר רק link.second=1)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (כל קבוצת המשחקון, כולל הסאה והערימה, יוצאת מהסצנה); אין צילום סיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h158/act-maaracha2.js:90 + m-maaracha2.js:86-87 (שמירת ביניים אחרי מילוי הסאה, משוחזרת לשלב 'שני גזרים')" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h158/m-maaracha2.js:87 (משחזר pts ולא מוסיף); code:src/game/h164/plan164.js:148 (mid נמחק בסוף)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:edge.cases[*].errors ריקים" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0 hits=0" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag] כנ\"ל" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=false — אבל קישור #b164= מוחק את השמירה בכל טעינה (src/game/index.js:405), כך שאי אפשר לדעת מהצילום" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (לא הגיע לסוף); measure:exploit.skipped='row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר להניח את שני הגזרים על המערכה הגדולה: היא מחוץ למסך",
+      "dim": 10,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:73 (הנחה רק אם הנקודה במרחק פחות מ-4 מ-GR)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2301 (great {x:-29.5,z:-3.5}, cam eye [-34,37,24] aim [-47,25,4.5])" },
+        { "type": "measure", "ref": "חישוב הטלה בשוט הקבוע (fov 32): המערכה הגדולה ב-x≈2063 מתוך 1600; הנקודה הקרובה ביותר על המסך רחוקה 6.4 יחידות (הסף 4). בטלפון 800×360 רק פס של 16×41 פיקסל בקצה הימני. ההטלה אומתה מול מיקום הערימה בצילום (x≈1030)" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg (שלב 'שני גזרים', אין עיגול ואין תווית של המערכה הגדולה, רק יד בפינה)" },
+        { "type": "measure", "ref": "profiles.pc.play.ended=false, timedOut=true (רק פגיעה אחת: הסאה)" }
+      ],
+      "child_impact_he": "הילד ממלא את הסאה, קורא 'גררו מזרחה', גורר ימינה עד קצה המסך ומשחרר. לא קורה כלום, אין הודעה. הוא תקוע ולא יכול להגיע להצתה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להכניס את המערכה הגדולה לשוט (או להזיז את השוט בשלב השני), להגדיל את רדיוס הקבלה במסך, ולתת משוב כשהשחרור מחוץ ליעד.",
+      "retest_he": "במחשב 1600×900 ובטלפון 800×360: שני גזרים על המערכה הגדולה בלי גלגלת, והמשחקון מגיע להצתה ולסיום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המערכה הקטנה (מקום ההנחה והדרך של הלהבה) מכוסה בכתם אור בוהק",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (לפני כל פעולה: חמשת המקומות מתחת לכתם האור)" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg, pc/09-burst-hit-1.jpg … pc/16-burst-hit-8.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:44 (quiet עם אש העולם ברמה 0.15, עדיין בוהקת מעל המקומות)" }
+      ],
+      "child_impact_he": "הילד לא רואה איפה הגזרים שלו מונחים ולא רואה את הלהבה עוברת מגזר לגזר, וזה כל שלב ההצתה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:88 (quiet: setFireLevel)",
+      "fix_he": "לכבות את אש העולם ליד המערכה בזמן המשחקון (fire=0) או להזיז את המערכה הקטנה מתחת לאור, ולוודא שהמקומות נראים.",
+      "retest_he": "צילום מהשוט של המשחקון: חמשת המקומות והגזרים שהונחו ברורים, והלהבה נראית בכל קפיצה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב בתוך המשחקון, ובשלבים 2–3 כל לחיצה ימנית היא פעולה",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-158 (קנבס h109-ui על כל המסך)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui)" },
+        { "type": "code", "ref": "src/game/h158/act-maaracha2.js:52-53 (claim לא בודק button)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ובמקום זה גורר גזר או מטה את הלהבה בטעות.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d להעביר לחיצה ימנית (button 2) למבט של הבמאי ולא ל-claim.",
+      "retest_he": "גרירה בכפתור ימני בכל שלב של המשחקון: המצלמה מסתובבת והמשחקון לא מקבל פעולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: לא הליכה, לא הטיית הלהבה, לא יציאה",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape moved=0 reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (המקש היחיד: Esc במבט על)" },
+        { "type": "still", "ref": "pc/02-ready.jpg (הכוהן כ-200 יחידות מהתחנה, ההליכה רק בגרירת עיגול)" }
+      ],
+      "child_impact_he": "בן 13 במחשב מנסה WASD כדי להגיע לתחנה ולא זז. ההטיה בשלב ההצתה רק בגרירת עכבר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/twin.js",
+      "fix_he": "WASD/חצים להליכה ב-twin, וחצים שמאלה/ימינה להטיית הלהבה (lean) במשחקון.",
+      "retest_he": "החזקת W מזיזה את הכוהן; חץ ימינה בשלב ההצתה מעביר את הלהבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, במצב הליכה, הגלגלת והכפתור הימני לא עושים כלום",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false (st.phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg (זהים ל-02)" }
+      ],
+      "child_impact_he": "בדרך לתחנה אי אפשר לצאת לזום ולראות את ההר; הילד הולך בחושך מלמעלה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/twin.js:11 (twin פעיל בכל מחשב, אין לו wheel)",
+      "fix_he": "גלגלת ב-twin לזום החוצה וחזרה, וכפתור ימני למבט.",
+      "retest_he": "גלגלת אחורה במצב הליכה במחשב: המצלמה מתרחקת וחוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שהילד סידר לא נשאר בעולם: נשארים תמיד 3 גזרים זהים",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/world158.js:20" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:153 (נשמר רק link.second=1, לא סדר הגזרים)" }
+      ],
+      "child_impact_he": "הילד בחר גזרים בעובי מדויק וסידר אותם, ואחרי הסוף העולם מראה ערימה כללית אחרת. שני הגזרים על המערכה הגדולה נעלמים.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור ב-out את הגזרים (עובי ומקום) ולבנות מהם את המערכה בעולם, כמו link.pyre של המערכה הראשונה; להשאיר גם את שני הגזרים על המערכה הגדולה.",
+      "retest_he": "לסיים ברמה 2 עם 3 גזרים בעוביים שונים, לצאת לזום ולטעון מחדש: אותם גזרים באותם מקומות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 'שני גזרים' מקבל גרירה מכל מקום במסך",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-maaracha2.js:52" } ],
+      "child_impact_he": "לא צריך לקחת גזר מהערימה; כל משיכה שמסתיימת ליד היעד נספרת.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לדרוש שהגרירה תתחיל על גזר בערימה.",
+      "retest_he": "גרירה מנקודה ריקה אל המערכה הגדולה לא נספרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פער 'ישר' בהצתה אף פעם לא קורה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-maaracha2.js:58 (שני גזרים לעולם לא באותו מקום, אז d לא 0)" }, { "type": "code", "ref": "src/game/h158/act-maaracha2.js:108 (החץ ⬆ לא מוצג אף פעם)" } ],
+      "child_impact_he": "ההצתה היא רק ימינה או שמאלה לפי החץ; הכלל השלישי שבאיפיון לא קיים בפועל.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להגדיר 'ישר' לפי מרחק או שורה, או להוריד את הכלל מהאיפיון.",
+      "retest_he": "סידור שמייצר פער ישר מראה ⬆ ודורש הטיה באמצע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גזרים דקים מרחפים במערכה, וגזרים פסולים נכנסים זה בזה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-maaracha2.js:117 (y קבוע TOP+0.35, רדיוס 0.2–0.34 לפי kit158.js:12)" }, { "type": "code", "ref": "src/game/h158/act-maaracha2.js:69 (כל פסול לאותה נקודה)" } ],
+      "child_impact_he": "גזר דק תלוי באוויר מעל המקום; ברמות 2–3 שניים-שלושה גזרים פסולים באותה נקודה.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "גובה לפי הרדיוס; לפסולים מקומות שונים בשורה.",
+      "retest_he": "צילום קרוב של המערכה עם גזר בעובי 1, ושל שלושה פסולים ברמה 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 521 קריאות ציור ו-2 מיליון משולשים במחשב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=521, triangles=2039668; profiles.phone.load: calls=290, triangles=1024582" } ],
+      "child_impact_he": "ייתכן שהמשחק יגמגם בטלפון זול; לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד פרטים בעולם בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בזמן המשחקון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסרגל העליון במחשב 'צוותים' חופף ל'מסך הבית'",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.hud.tightGaps: צוותים / מסך הבית gap=0 overlap=true" } ],
+      "child_impact_he": "לחיצה על 'צוותים' עלולה לפתוח את מסך הבית ולצאת מהמשחקון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לפנות מקום לכפתור הבית בסרגל.",
+      "retest_he": "מדידת HUD ב-1600×900: אין חפיפה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הקלט עמיד: הקשות מהירות, עזיבה וביטול באמצע גרירה לא נותנים ניקוד ולא תוקעים, ושמירת הביניים לא מכפילה ניקוד.",
+    "worst": "במחשב המשחקון נתקע בשלב 'שני גזרים': המערכה הגדולה מחוץ למסך ואין משוב על שחרור שגוי. בנוסף המערכה הקטנה מכוסה באור.",
+    "prototype": "הגרירה מציירת אמוג'י 🪵 במקום להזיז את הגזר; הסאה, הלהבה והאש הן גליל וחרוטים פשוטים; מה שנשאר בעולם הוא 3 גלילים זהים.",
+    "needs_live": [
+      "האם גלגלת אחורה בתוך המשחקון מכניסה את המערכה הגדולה לפריים (מעקף שלא ברור לילד)",
+      "זום וחזרה לעבודה בתוך המשחקון במחשב (הרובוט בדק רק במצב הליכה)",
+      "רענון וכניסה חוזרת בשמירה רגילה (הקישור מוחק שמירה בכל טעינה)",
+      "צילום סיום: הסאה והערימה יורדות והמערכה נשארת",
+      "רמות 2 ו-3 (לא צולמו)",
+      "FPS ותחושת הגרירה במכשיר אמיתי"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם שלושה שלבים. במחשב השלב השני לא ניתן לסיום: המערכה הגדולה מחוץ לשוט הקבוע ושחרור לא נכון לא מקבל משוב, והמערכה הקטנה מכוסה באור. אין מקלדת ואין מבט בכפתור ימני, ומה שנשאר בעולם הוא תחליף כללי ולא מה שהילד סידר."
+}

@@ -1,0 +1,179 @@
+{
+  "row": "b161:b164=bechor1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:147 (שלב הזיהוי: שני כפתורים בכור/מעשר) ; code:src/game/h161/act-cards5.js:153,155 (כפתור 'מתן אחת', כפתורי הכהנים/הבעלים)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (כרטיס '🧑‍🌾 + 🐂' ושני כפתורים; ההבנה תלויה בקריאת אימוג'י)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js makeBechor (by(err,0): בלי טעות 40, טעות אחת 10; ניחוש 50% בכל בחירה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js makeBechor (טעות לא מסיימת: אפשר להקיש שוב מיד)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js makeBechor (ברמה 1 השחקן מתחיל ב'w' ושלב הדם הוא הקשה אחת על כפתור בלי החלטה) ; still:pc/08-hit.jpg" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.sounds (ui/perfect/good ורטט באותו tGame 35191 של ההצלחה) ; אין מדידת קלט אמיתי (inputs=[])" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:43 (claim חסום רק כש-D.done)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (juice craft:perfect + vibrate [12,30,18] + sounds ui/perfect/good באותו tGame 36800)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h161/m-common.js:4 (by: 0 טעויות=40, אחת=10; אין דרגת 'טוב' באמצע) ; code:src/game/h139/act3d.js:80 (המילה לכל צעד היא 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק בסוף ורק כש-perfect) ; measure:profiles.pc.play.ended=false (הסוף לא צולם)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "fail", "evidence": "still:phone/07-burst-hit-1.jpg עד phone/14-burst-hit-8.jpg (הכיתוב 'מתן אחת, למטה — כנגד היסוד' יושב על ראש המזבח 800ms ויותר) ; code:src/game/h161/act-cards5.js:15" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת-ממדי אמין", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:149-152 (המזבח והיסוד = מלבנים A.rr על קנבס שטוח; הכוהן = אימוג'י 🧍) ; still:pc/08-hit.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/08-hit.jpg (המזבח מלבן אפור שקוף; הדם רק אימוג'י 🩸 בכפתור)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:126 (BC_IC: אימוג'י במקום החיה והבעלים) ; still:phone/05-play-early.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-hit.jpg (היסוד פסים כהים דקים, 'צפון' מוסתר מתחת לשורת הרמז)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:137 (הכוהן ב-yesodSE, מחוץ לצילום gate) ; still:pc/07-play-early.jpg (רק איל עומד, אין אדם)" },
+        { "test_he": "הקוד מפעיל אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:137 (build רק מציב את הכוהן והכבש; אין frame שמזיז אותם)" }
+      ] },
+    "8": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js makeBechor (רמה 2: שתי חיות ומתחילים בקרן דרום-מזרח בלי יסוד; רמה 3: בכור בעל מום)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:144 (אותו רמז בכל הרמות, ובקרן דרום-מזרח הרמז אומר את התשובה: 'הקישו על צד אחר')" },
+        { "test_he": "אין קיר קושי, והקושי עולה", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js makeBechor (רמה 3 עושה slice(0,2): שתי חיות, max 160, פחות עבודה מרמה 2 עם max 240)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:147,155 (כפתורי הזיהוי והאכילה לא משמיעים צליל בהקשה; רק 'ui' בהליכה, :140)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "measure:profiles.phone.eventLog.sounds (good, perfect, chime)" },
+        { "test_he": "צליל למושלם נבדל", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (gold → X.quick עם צליל משלו) ; measure:soundsByMoment.perfect" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:142 (look ו-notHim: רק כיתוב ורטט, בלי צליל; רק noYesod משמיע thud)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:142 (feast → fanfare) ; code:src/game/h157/kit157.js:79" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:153 + :142 (מתן נכון: chime מהכפתור ועוד chime מאירוע gift באותו רגע) ; measure:profiles.phone.eventLog.sounds (ui+perfect+good באותו מילישנייה)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess: השתקה גלובלית בהגדרות המשחק, לא נבדק לשורה הזו" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h161/m-cards5.js makeBechor (ביקור חוזר רק מחליף בין בכור למעשר לפי n%2; שום דבר לא נשאר בעולם)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h160/m-common.js:9 (התוצאה כוכבים ואחוז בלבד; אין שיא אישי ואין סימן בעולם)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "המזבח, היסוד והכוהן מצוירים שטוח על הקנבס: מלבנים ואימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:149-152" }, { "type": "still", "ref": "pc/08-hit.jpg" }, { "type": "still", "ref": "phone/06-hit.jpg" } ],
+      "child_impact_he": "הילד לא רואה מזבח. הוא רואה ריבוע אפור שקוף, פסים כהים ואיש-אימוג'י כתום. זה נראה כמו שרטוט, לא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:14-22",
+      "fix_he": "לעבוד על המזבח התלת-ממדי של העולם: מצלמה צמודה ליסוד, הכוהן האמיתי הולך לצד שנבחר, הדם נזרק על הקיר. השרטוט רק כמפה קטנה בפינה, אם בכלל.",
+      "retest_he": "צילום שלב הדם ב-800×360: רואים את המזבח בעולם ואת היסוד כמדרגת אבן, בלי מלבני קנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הליבה היא חידון של שני כפתורים, והזיהוי הוא קריאת אימוג'י ולא הסתכלות על החיה",
+      "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:126,147,155" }, { "type": "code", "ref": "src/game/h157/kit157.js:59-61 (lambMesh תמיד כבש/איל, בלי פס אדום)" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "שלוש החלטות של כן/לא, כל אחת בסיכוי 50% לנחש. החיה בעולם תמיד אותו איל ואין עליה פס אדום, כך שאין מה לבדוק בעיניים. אין כאן מיומנות, רק זיכרון של כלל.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h160/kit160.js:22 (bigBtn שמאל/ימין בכל כרטיסי גל 4-5)",
+      "fix_he": "להעביר את הזיהוי לעולם: עדר שעובר בשער, החיה העשירית מסומנת בסיקרא על הגב, הבכור מובא בידי בעליו. הילד מושך את החיה הנכונה בחבל אל המזבח. לבחור את הצד במזבח בהליכה אמיתית, ולהוסיף מיומנות לזריקה (מקום נמוך מול היסוד ולא מעל החוט).",
+      "retest_he": "ילד שלא קרא את הכלל לא מצליח בניחוש עקבי; בכל צעד יש החלטה שתלויה במה שרואים בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מצלמת היסוד לא מופעלת: כל המשחקון נשאר בצילום השער",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:136 (cam לפי שלב)" }, { "type": "code", "ref": "src/game/h139/act3d.js:161 (def.cam נקרא פעם אחת ב-build)" }, { "type": "measure", "ref": "profiles.pc.stills[08-hit,12-play-mid].cam.pos=[8,20,8] בשלב הדם" } ],
+      "child_impact_he": "כשהילד צריך לבחור צד של המזבח, המזבח עצמו לא בתמונה. לכן נוצר השרטוט השטוח.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:161",
+      "fix_he": "act3d יקרא את def.cam בכל שינוי שלב (או stationAct יקרא X.shot כשהשלב מתחלף).",
+      "retest_he": "צילום בשלב blood: מיקום המצלמה = K5.cam.yesod.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דמות שעובדת בתמונה; החיה בעולם לא תואמת את הכרטיס",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:137" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/16-end-budget.jpg" } ],
+      "child_impact_he": "רואים רק איל עומד בשער. הכרטיס מראה פר (🐂) וחקלאי, אבל בעולם אין בעלים, אין כוהן ואין פר. כלל בעל המשחק: אין דמות שעומדת בלי עבודה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h157/kit157.js:13,43",
+      "fix_he": "בעלים מוסר חבל לכוהן ליד השער, הכוהן מוביל את החיה ושוחט וזורק; lambMesh עם kind 'par' כשמדובר בבכור בקר.",
+      "retest_he": "בכל צילום של המשחקון: כוהן ובעלים בפריים, בתנועה, והחיה מתאימה לכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הדם בלי החלטה ברמה 1, ובשאר הרמות הרמז נותן את התשובה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js makeBechor (at: lv===1 ? 'w' : 'se')" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:144" }, { "type": "still", "ref": "pc/08-hit.jpg" } ],
+      "child_impact_he": "ברמה 1 הכוהן כבר עומד במערב והשורה אומרת 'במערב: מתן אחת למטה' — לוחצים על הכפתור וזהו. ברמה 2 הרמז אומר 'כאן אין יסוד: הקישו על צד אחר', אז המלכודת לא מלמדת כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 להראות את היסוד בצל ולתת לילד לבחור; מרמה 2 בלי רמז מילולי, והטעות נראית בעולם (הדם יורד לרצפה בלי יסוד).",
+      "retest_he": "ברמה 2 ילד שבחר בקרן דרום-מזרח רואה את הדם יורד לרצפה ולא קורא את התשובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות כמעט לא נבדלות, העזרה לא יורדת ורמה 3 קצרה מרמה 2",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js makeBechor (herd ... .slice(0,2); max)" }, { "type": "measure", "ref": "levels[].skipped='row time budget'" } ],
+      "child_impact_he": "רמה 3 מוסיפה כפתור שלישי (בעל מום, אימוג'י '🐂 ✚') אבל יש בה רק שתי חיות, פחות מרמה 2. ילד ירגיש שזה אותו דבר.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h161/m-cards5.js",
+      "fix_he": "עדר גדל (3, 5, 10 חיות; ברמה 3 לספור עשר ולסמן את העשירית), רמזים יורדים, וברמה 3 מום שצריך למצוא על גוף החיה.",
+      "retest_he": "צילומי רמה 2 ו-3: יותר חיות, פחות טקסט, ומשימה חדשה שנראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בזיהוי או באכילה: רק כיתוב ורטט, בלי צליל ובלי שינוי בעולם, והכיתוב אומר את התשובה",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:142 (look, notHim)" } ],
+      "child_impact_he": "הילד טועה, קופצת שורה 'פס אדום = מעשר...' והוא פשוט לוחץ על הכפתור השני. הטעות לא מורגשת ולא מלמדת.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h161/act-cards5.js:15",
+      "fix_he": "טעות נראית בעולם (הכוהן מניד ראש, החיה חוזרת לעדר) עם צליל טעות; בלי לכתוב את התשובה המלאה מרמה 2.",
+      "retest_he": "בחירה שגויה: יש צליל טעות ושינוי בעולם, וההסבר לא מגלה את הלחיצה הנכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כיתוב קופץ יושב על ראש המזבח ומכסה את הצד הצפוני",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-burst-hit-1.jpg … phone/14-burst-hit-8.jpg" }, { "type": "code", "ref": "src/game/h161/act-cards5.js:15 (pop ב-y=164) ; :128 (המזבח מ-y=140)" } ],
+      "child_impact_he": "בטלפון הכיתוב 'מתן אחת, למטה — כנגד היסוד' מכסה את הקצה העליון של המזבח ואת המילה 'צפון' לאורך כל רצף הפגיעה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h161/act-cards5.js:15",
+      "fix_he": "להעביר את הכיתוב מעל החפץ ולא עליו, או לקצר אותו לחצי שנייה.",
+      "retest_he": "רצף פריימים בטלפון: אחרי 500ms הצד הצפוני גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל: הקשה על כפתור בלי צליל, צלצול כפול במתן, אותה תרועה לכל חיה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-cards5.js:142,147,153,155" }, { "type": "measure", "ref": "profiles.phone.eventLog.sounds" } ],
+      "child_impact_he": "חלק מההקשות שקטות, ובמתן נכון שני צלצולים נערמים.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל מגע לכל כפתור, צליל אחד למתן (שפיכת דם על אבן), תרועה רק בסוף המשחקון.",
+      "retest_he": "יומן הצלילים: צליל אחד לכל אירוע, צליל טעות לכל טעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המילה לכל צעד מושלם היא 'מדויק!' ולא 'מושלם!'",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "measure", "ref": "profiles.phone.play.events: 'quick מדויק! 1'" } ],
+      "child_impact_he": "קטן: כלל 64 מבקש 'מושלם!' שקופץ מהחפץ.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "להחליף ל'מושלם!' או לאשר אצל בעל המשחק ש'מדויק!' הוא המילה.",
+      "retest_he": "צעד מושלם: המילה כפי שנקבעה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: שום דבר לא נשאר בעולם ואין שיא",
+      "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-cards5.js makeBechor (n%2 מחליף רק בין בכור למעשר)" }, { "type": "code", "ref": "src/game/h160/m-common.js:9" } ],
+      "child_impact_he": "בביקור השני אותן שתי שאלות. אין מה לשפר ואין מה לראות אחר כך.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h160/m-common.js:9",
+      "fix_he": "ספירת חיות שהקריב (בכורות/מעשרות) שנראית בעולם, עדר שגדל, ושיא אישי של עדר בלי טעות.",
+      "retest_he": "ביקור שני שונה מהראשון ורואים בו את מה שהושג.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "תגובת ההצלחה לכל צעד: הבזק, צליל ורטט באותו רגע (יומן האירועים), והכלל הגדול מהמשנה בראש המסך.",
+    "worst": "אין משחק: שלוש לחיצות כן/לא על כפתורי צד, מול שרטוט שטוח של המזבח ואיש-אימוג'י, כשהרמז מגלה את התשובה.",
+    "prototype": "כל שלב הדם (מלבני קנבס במקום מזבח), אימוג'י במקום חיות ובעלים, והמצלמה שלא זזה ליסוד.",
+    "needs_live": [ "האם ילד ירצה לשחק שוב", "מסך המושלם המלא בסוף (הסוף לא צולם)", "רמות 2 ו-3 (לא צולמו)", "עוצמת הצלילים והצלצול הכפול", "משך הכיתובים הקופצים בזמן אמת" ]
+  },
+  "sources_flags": [
+    { "claim_he": "'ישראל מוסר חבל לכהן = בכור' משמש כסימן זיהוי; לא מצאתי לו מקור ולא סומן 'המחשה'", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'", "verified": false },
+    { "claim_he": "הכרטיס מציג פר (🐂) לבכור, ובעולם מופיע תמיד כבש/איל; לבדוק שהמוצג תואם את החיה שמדובר בה", "rule_or_source": "klalim-he.md כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שהיא למעשה חידון של שני כפתורים: מזהים אימוג'י, לוחצים 'מתן אחת' ובוחרים מי אוכל. המזבח והכוהן מצוירים שטוח על הקנבס כי מצלמת היסוד לא מופעלת, אין דמות עובדת, והרמות כמעט זהות. התגובה להצלחה טובה, אבל אין כאן כישור ואין סיבה לחזור."
+}

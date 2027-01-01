@@ -1,0 +1,281 @@
+{
+  "row": "b159:b164=asham1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כוח, זווית, מקום, קצב, סדר) והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:78-88 — גיל, שווי ואכילה הם בחירה בין שני כפתורים או שני חצאי מסך; הדם הוא הקשה בכל מקום מתחת לקו; הצפון: שחרור בכל מקום" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-play-early.jpg — שורת רמז של 14 מילים שמבקשת לגרור עדשה אל הפה, אבל העדשה כבר מראה את השיניים במרכז המסך והגרירה לא משנה דבר (act-cards3.js:98-99)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:116-119 — 40 על תשובה נכונה ראשונה, 20 אחרי טעות; אין מדד דיוק" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:105-158 — חמישה צעדים שונים, כל אחד פעם אחת" },
+        { "test_he": "אין הצלחה במזל או בהמתנה / הקשה סתמית לא מתקדמת", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:99 — ברמה 1 האיל תמיד כשר, כך ש'איל' ו'שווה' תמיד נכונים; act-cards3.js:86 — כל שחרור בתצוגת הצפון נופל ב-z<-20 (guess לפי מצלמת card3.cam.north)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:64-115 — אין move לשלב 'place': גרירת הבעלים לא מזיזה שום דבר במסך ובעולם; שלבי הדם והאכילה מגיבים רק בשחרור" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/kit159.js:42 — הקלט נחסם רק כש-D.done" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback — juice craft:perfect + sounds ui/perfect/good + vibrate [12,30,18] באותו tGame 38046" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — X.quick 'מדויק!' רק בציון זהב; אחרי טעות 20 נקודות בלי המילה" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80 (finishAct → X.perfect רק כש-perfect ו-3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/08-hit.jpg … pc/15-end-budget.jpg — ענן הזהב עדיין מעל קורת המאזניים ב-+500ms זמן משחק, אבל ה-juice רץ בזמן קיר (הערכה בלי כרטיס מסך)" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:90 + m-cards3.js:136 — החלפת האיל ('swap') היא רק טקסט והאיל בעולם רק משנה גודל (act-cards3.js:75); תשובה שגויה לא משנה דבר בעולם" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:99,103-108,112-113 + still:pc/08-hit.jpg — המאזניים הם קווים ועיגולים דו־ממדיים על קנבס, המשקולות אימוג'י ⚖, הכסף אימוג'י 🪙, השיניים מלבנים, הבשר 🍖, קו הדם קו אדום על המסך" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/08-hit.jpg — הכסף והמשקולות הם אימוג'י בתוך עיגולים אפורים; אין חומר מתכת" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:111 — בשלב המקום 'הבעלים והאיל' הם אימוג'י 🐏 בפינה (still:phone/16-end-budget.jpg)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-early.jpg — האיל התלת־ממדי עם קרניים מסולסלות מזוהה; אבל השחקן לא פועל עליו" },
+        { "test_he": "הדמויות מהסט החדש, בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:17-21 (דמות Meshy, ambientDmut) + still:pc/07-play-early.jpg — הבעלים עומד ליד האיל; אין כהן שבודק, שוחט או זורק; אין אנימציית עבודה בקוד המשחקון" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:98-103 — רמה 2: אחת הראיות נכשלת ('החזר לבעלים'); רמה 3: כשל עדין (שיני חלב, נטייה של כ-5 פיקסלים)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:91,95 — אותו רמז, אותו ספר חוקים עם התשובה, ואותה עדשה בכל הרמות" },
+        { "test_he": "לא 'רק מספר משתנה' / הקושי אמיתי", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:75 — האיל בן השנה מוצג קטן יותר (0.95 מול 1.2), כך שהגודל מסגיר את התשובה; m-cards3.js:102 — horn מחושב ולא מצויר אף פעם; צעדים 3–5 (צפון, דם, אכילה) זהים בכל הרמות" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:100 — ברמה 2 בביקורים n%4 = 0 או 2 אין כשל בכלל (אפילו קל מדי)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:90 — צליל 'ui' רק באירוע magnify, אבל D.lens לא נקרא אף פעם באשם; תפיסת העדשה, הבעלים, הדם והבשר שקטה" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:116 (starPop) + act3d.js:80 ('good')" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=['ui','perfect','good']" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:86,88 — מקום שגוי ובשר לבעלים: רק טקסט, בלי צליל" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect עם פנפרה) — רק בסיום מושלם; סיום לא מושלם לא נבדק" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.phone.eventLog.sounds — ui, perfect, good באותו tGame 35527, ועוד starPop מ-verdict (קריאה ישירה שהרובוט לא רואה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h159/plan159.js:51 (3 רמות לכל כרטיס) + m-cards3.js:98 (האיל משתנה לפי מספר הביקור)" },
+        { "test_he": "שיא אישי / חותם שליטה", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:35 — התוצאה מחזירה out:{q} בלי feat, ולכן החותם 'שתי הראיות בפעם הראשונה' (plan159.js:50) לא יינתן אף פעם (plan164.js:145 דורש out.feat)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:64-115 — שום דבר לא מונח ולא נשאר; האיל והבעלים נשארים ליד המאזניים" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess — אין צילום של ביקור חוזר" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הליבה היא חמש בחירות כן/לא, בלי מיומנות; ברמה 1 אין בכלל החלטה",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:78-88" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:99" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:116-119" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ 'איל', 'שווה', משחרר אצבע איפשהו, מקיש פעמיים למטה ומקיש ימינה. ברמה 1 התשובה תמיד 'איל' ו'שווה'. אין מה לשפר ואין כישור. זה חידון, לא משחק.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/h159/kit159.js:21 (bigBtn — כפתורי החלטה בצד המסך, משותף לכרטיסים)",
+      "fix_he": "להפוך כל ראיה לפעולת יד בעולם: לפתוח את פי האיל התלת־ממדי בגרירה ולספור שיניים, להניח משקולות על מאזניים אמיתיים עד איזון, לגרור את האיל בעולם לטבעות בצפון, למשוך דם בקרן בגובה מדויק. ברמה 1 לשלב לפחות איל פסול אחד.",
+      "retest_he": "לשחק רמה 1 עם עיניים עצומות בלחיצות אקראיות: אסור לסיים בציון מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהשחקן פועל עליהם הם ציורים דו־ממדיים ואימוג'י (מאזניים, משקולות, כסף, שיניים, בשר, קו דם)",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:99" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:103-108" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:111-113" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "מאחור יש איל תלת־ממדי יפה, אבל הילד עובד על קו צהוב, שני עיגולים עם אימוג'י ומלבנים לבנים שמרחפים מעל הרצפה. זה נראה כמו שקופית, לא כמו מקדש.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h159/kit159.js:13-22 (panel/bigBtn על קנבס act3d); src/game/h139/act3d.js:149",
+      "fix_he": "מאזני כפות תלת־ממדיים מנחושת על השולחן בשער ניקנור, משקולות סלע ומטבעות כסף כרשתות, פה האיל עצמו נפתח בקלוז־אפ, דם על קרן המזבח האמיתית, נתח בשר בקערה.",
+      "retest_he": "צילום 800×360 בכל שלב: כל חפץ שנוגעים בו הוא אובייקט בעולם עם חומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 'הצפון' לא נכשל אף פעם: כל שחרור במסך נופל בצפון",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:73-74,86" },
+        { "type": "code", "ref": "src/game/world/grid.js:2348 (card3.cam.north eye [-20,34,-16] aim [-38,16,-40])" },
+        { "type": "guess", "ref": "חישוב: בזווית 32° החלק התחתון של המסך פוגש את הרצפה בערך ב-z=-29, כלומר כל המסך הוא z<-20 = צפון" }
+      ],
+      "child_impact_he": "המלכודת שהאיפיון רצה ('לא להיות אוטומטי') לא קיימת: המצלמה כבר טסה לצפון לפני הבחירה, וכל הקשה מצליחה. 40 נקודות בחינם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להשאיר את המצלמה בתצוגה שרואים בה גם צפון וגם דרום העזרה, ולגרור את האיל עצמו בעולם אל טבעות השחיטה; ברמות גבוהות להוסיף מקום מפתה (מקום השלמים).",
+      "retest_he": "לשחרר בכל אחת מתשע נקודות רשת במסך: לפחות שליש צריך להיות 'הממונה עוצר'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירת הבעלים והאיל: שום דבר לא זז מתחת לאצבע ואין יעד מסומן",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:80,86,111 (אין move, האימוג'י קבוע בפינה)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד גורר את האימוג'י ורואה שהוא נשאר במקום. הוא לא יודע אם הגרירה נקלטה ולאן לכוון. האיל והבעלים בעולם לא הולכים לשום מקום.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "האיל והבעלים התלת־ממדיים הולכים אחרי האצבע (באיחור, כמו משקל), טבעות השחיטה מסומנות בצפון, ובשחרור הם הולכים לשם.",
+      "retest_he": "רצף פריימים בזמן גרירה: האיל זז בכל פריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העדשה קישוט: השיניים מוצגות בכל מקום, הגרירה 'אל הפה' לא עושה כלום",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:78,98-99" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:115 (M.lens לא נקרא באשם)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "התשובה כבר על המסך במרכז לפני שנגעו. הילד משווה ציור לציור בספר החוקים. ההוראה אומרת לגרור לפה, וזה מיותר — מלמד שהוראות לא חשובות.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "השיניים נראות רק כשהעדשה מעל פי האיל בעולם (A.scr של הראש); ברמה 3 צריך לכוון ולהחזיק, ושיני החלב נראות רק בהגדלה.",
+      "retest_he": "עדשה במרכז הריק של המסך: לא רואים שיניים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות לא קשות באמת: גודל האיל מסגיר את הגיל, העזרה לא יורדת, שלושה צעדים זהים",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:75" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:91,95" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:100-102" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 2 ו-3 האיל הצעיר פשוט קטן יותר, אז לא צריך לספור שיניים. ספר החוקים והרמז המלא נשארים גם ברמה 3. צפון, דם ואכילה זהים בכל רמה. חצי מביקורי רמה 2 בלי שום כשל.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גודל אחיד לאיל; להשתמש ב-horn כמסיח ברמה 3; להוריד את ספר החוקים ברמה 3; להוסיף לרמות כלל חדש בשלבים 3–5 (גובה הקו מדויק יותר, מתנה בקרן הלא נכונה, זמן האכילה עד חצות).",
+      "retest_he": "צילומי רמה 2 ו-3 בכל שלב, והשוואת גודל האיל בין כשר לפסול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חותם השליטה 'שתי הראיות בפעם הראשונה' לא יינתן אף פעם, ושום דבר לא נשאר בעולם",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:35 (out:{q} בלי feat)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:145 (דורש out.feat)" },
+        { "type": "code", "ref": "src/game/h159/plan159.js:50" }
+      ],
+      "child_impact_he": "ילד שמשחק טוב פעם אחר פעם לא מקבל את החותם שהוא רואה ברשימה. אין שיא, ואין דבר בעולם שמראה מה עשה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h159/m-cards3.js:31-39 (base — גם תודה וקינים בלי feat)",
+      "fix_he": "להחזיר out.feat = שתי הראיות נכונות בפעם הראשונה; להשאיר סימן בעולם (האיל קשור לטבעת בצפון, עור האשם אצל הכהנים).",
+      "retest_he": "לשחק אשם מושלם: st.feats.asham=1 ותווית החותם מוצגת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סאונד: אין צליל מגע, טעויות שקטות בשני שלבים, ושלושה-ארבעה צלילים נערמים בכל תשובה נכונה",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:86,88,90,116" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.sounds: ui+perfect+good באותו tGame 35527" }
+      ],
+      "child_impact_he": "תשובה שגויה במקום או באכילה עוברת בלי צליל; תשובה נכונה נשמעת כמו ערימה של צלצולים.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80 (drain מנגן 'good' בנוסף לצליל של המשחקון ול-quick)",
+      "fix_he": "צליל אחד לכל רגע: מגע (תפיסה), נכון, מדויק, טעות; thud גם בצפון ובאכילה; לא לנגן good כשהמשחקון כבר ניגן.",
+      "retest_he": "יומן הצלילים: צליל אחד לכל קלט, וצליל לכל טעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין כהן שעובד; הבעלים והאיל עומדים, וכשמביאים איל אחר רק הגודל משתנה",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:71,75,90" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "אין מי ששוחט, זורק או אוכל. 'הבעלים מביא איל אחר' הוא טקסט, והאיל רק קטן או גדל באותו מקום.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:13-28 (kohenMesh — דמות ambient בלי פעולת עבודה)",
+      "fix_he": "כהן שבודק את הפה ושוחט בצפון; הבעלים מוביל את האיל הפסול החוצה ומביא אחר בהליכה.",
+      "retest_he": "וידאו של החלפת איל ושל שלב הדם: דמויות בפעולה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ענן הזהב של ההצלחה נשאר מעל המאזניים כחצי שנייה",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "pc/13-burst-hit-5.jpg" },
+        { "type": "still", "ref": "pc/15-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.pc.bursts.hit.note: juice רץ בזמן קיר, הערכה בלי כרטיס מסך" }
+      ],
+      "child_impact_he": "ברגע שעוברים לשלב השווי, הענן מסתיר את חלקו העליון של המאזניים בדיוק כשצריך להסתכל על הלשון.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/juice.js:55",
+      "fix_he": "למקם את האפקט על החפץ שהושלם ולא על המקום של החפץ הבא, או לקצר אותו.",
+      "retest_he": "וידאו 60fps: כמה זמן הענן מכסה את קורת המאזניים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שתי ראיות נפרדות (גיל ושווי) עם 'החזר לבעלים' ברמות 2–3 הוא רעיון 'Papers, Please' טוב, והאיל התלת־ממדי נראה טוב (pc/07).",
+    "worst": "אין מיומנות: חמש בחירות כן/לא על ציורים דו־ממדיים, ברמה 1 התשובה תמיד אותה תשובה, ושלב הצפון לא יכול להיכשל.",
+    "prototype": "המאזניים, השיניים, העדשה, קו הדם והבשר הם ציורי קנבס ואימוג'י מעל העולם; גרירת הבעלים היא אימוג'י בפינה שלא זז.",
+    "needs_live": [
+      "האם ילד ירצה לשחק שוב",
+      "שיהוי התגובה לקלט בפועל",
+      "משך ענן הזהב מעל המאזניים",
+      "עוצמת הצלילים והערימה שלהם",
+      "תצוגת הצפון ושלב הדם (לא צולמו)",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מבחן השווי שוקל את 'הכסף' של הבעלים מול שתי סלעים. לפי ההלכה האיל עצמו צריך להיות שווה שתי סלעים (שומה של הבהמה), לא כסף שהבעלים מביא.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור'; m-cards3.js:16 מצטט 'כסף שקלים' (ויקרא ה, טו) ורמב\"ם מעשה הקרבנות א, יד — צריך לבדוק שם את הלשון",
+      "verified": false
+    },
+    {
+      "claim_he": "ספירת השיניים הרחבות כסימן לגיל האיל מסומנת 'המחשה' במסך, אבל אין לה מקור במשנה; צריך לוודא שהתווית נשארת בכל רמה.",
+      "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה' (act-cards3.js:95)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס האשם בנוי על רעיון טוב של שתי ראיות, אבל בפועל הוא חידון של חמש בחירות בלי כישור: ברמה 1 התשובה תמיד זהה, ושלב הצפון לא יכול להיכשל. החפצים שעובדים עליהם הם ציורים דו־ממדיים ואימוג'י, וברמות הגבוהות גודל האיל מסגיר את התשובה. לא מאושר."
+}

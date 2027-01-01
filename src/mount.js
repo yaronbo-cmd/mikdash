@@ -1,4 +1,5 @@
 // The Herodian Temple Mount platform, its walls, porticoes, gates and bridges.
+import { OR } from './game/olam/tnu-or.js';
 import * as THREE from 'three';
 import { mkParts, groundAO } from './batch.js';
 
@@ -147,7 +148,14 @@ export function buildMount(B, P) {
   wall(268, -16, 285, 16, 0, 44);
   door('E', 285, 0, 12, 0, 20, 'gold');
   box('wmarble', 285, 23.5, -7.5, 285.35, 32, 7.5, -999);
-  for (let k = -3; k <= 3; k++) box('gold', 285.35, 24.4, k * 1.9 - 0.55, 285.6, 27.4 + (Math.abs(k) % 2 ? 1.6 : 0) + (k === 0 ? 2.2 : 0), k * 1.9 + 0.55, -999);
+  if (OR) {   // ── tzevet-10 ── (object 112: seven yellow boxes stood for the capital). A beaten relief of a Persian capital: a wall with battlements and a gate, six towers, a stepped palace with its columns
+    const re = (z0, z1, y0, y1, d) => box('gold', 285.35, y0, z0, 285.35 + d, y1, z1, -999), teeth = (z0, z1, y, d, w = 0.32) => { const n = Math.max(2, Math.round((z1 - z0) / (w * 2))), q = (z1 - z0) / (2 * n - 1); for (let i = 0; i < n; i++) { re(z0 + 2 * i * q, z0 + (2 * i + 1) * q, y, y + 0.34, d); re(z0 + (2 * i + 0.25) * q, z0 + (2 * i + 0.75) * q, y + 0.34, y + 0.5, d); } };
+    re(-7.1, 7.1, 23.75, 23.95, 0.3); re(-7.1, 7.1, 31.6, 31.8, 0.3); re(-7.1, -6.95, 23.95, 31.6, 0.3); re(6.95, 7.1, 23.95, 31.6, 0.3);   // its frame
+    re(-6.7, -0.75, 24, 25.7, 0.12); re(0.75, 6.7, 24, 25.7, 0.12); teeth(-6.7, -0.75, 25.7, 0.12); teeth(0.75, 6.7, 25.7, 0.12);
+    for (const [z, h, w] of [[-6, 27.4, 0.6], [-3.6, 27, 0.5], [-1.25, 27.2, 0.48], [1.25, 27.2, 0.48], [3.6, 27, 0.5], [6, 27.4, 0.6]]) { re(z - w, z + w, 24, h, 0.26); re(z - w - 0.1, z + w + 0.1, h, h + 0.16, 0.32); teeth(z - w - 0.1, z + w + 0.1, h + 0.16, 0.3, 0.2); box('dark', 285.6, h - 1.1, z - 0.09, 285.625, h - 0.5, z + 0.09, -999); }
+    re(-0.77, 0.77, 26, 26.5, 0.2); box('dark', 285.36, 24, -0.55, 285.38, 25.6, 0.55, -999); for (let i = 0; i < 9; i++) { const t = Math.PI * (i + 0.5) / 9; re(Math.cos(t) * 0.68 - 0.1, Math.cos(t) * 0.68 + 0.1, 25.45 + Math.sin(t) * 0.55 - 0.08, 25.45 + Math.sin(t) * 0.55 + 0.08, 0.22); }
+    for (const [z, y0, y1, d] of [[4.4, 27.5, 27.9, 0.1], [3.7, 27.9, 28.25, 0.13]]) re(-z, z, y0, y1, d); for (let i = -4; i <= 4; i++) { re(i * 0.72 - 0.1, i * 0.72 + 0.1, 28.25, 29.75, 0.2); re(i * 0.72 - 0.19, i * 0.72 + 0.19, 29.65, 29.85, 0.24); } re(-3.4, 3.4, 29.85, 30.15, 0.24); teeth(-3.4, 3.4, 30.15, 0.2); re(-1.5, 1.5, 30.15, 30.95, 0.14); teeth(-1.5, 1.5, 30.95, 0.16, 0.24);
+  } else for (let k = -3; k <= 3; k++) box('gold', 285.35, 24.4, k * 1.9 - 0.55, 285.6, 27.4 + (Math.abs(k) % 2 ? 1.6 : 0) + (k === 0 ? 2.2 : 0), k * 1.9 + 0.55, -999);
   box('ash', 285, -72, -12, 295, -0.3, 12); box('pave', 285, -0.3, -12, 295, 0, 12, -999);
   for (let k = 0; k < 29; k++) {
     const top = -2 - 2 * k, z0 = 12 + 4 * k;
@@ -182,6 +190,7 @@ export function buildMount(B, P) {
   return { cols, royal };
 }
 
+const OLD5 = /[?&#]olam=old\b/.test(String(globalThis.location && location.search) + String(globalThis.location && location.hash));   // ── tzevet-5 ──
 // The Herodian street along the foot of the Western Wall, with its row of shops
 export function buildStreet(B, terrainH) {
   B.stage('har');
@@ -194,6 +203,23 @@ export function buildStreet(B, terrainH) {
       B.box('ash', -337.5, y + 7.5, z + 0.5, -323.5, y + 8.4, z + 19.5, -999);
       B.box('dark', -324.06, y, z + 7.5, -323.96, y + 4.2, z + 12.5, -999);
       B.box('dark', -324.06, y + 5, z + 3, -323.96, y + 6.4, z + 5, -999);
+      // ── tzevet-5 ── (every opening was one flat black square: a shop has a sill with goods, a door leaf folded to the wall,
+      //  a beam over it and an awning; ?olam=old)
+      if (!OLD5) {
+        const k = Math.round((z + 470) / 20), x = -323.96;
+        B.box('oak', x, y + 4.2, z + 7.1, x + 0.3, y + 4.6, z + 12.9, -999);
+        B.box('oak', x, y + 0.05, z + 12.7, x + 0.16, y + 4.1, z + 15, -999);
+        B.box('ash', x, y, z + 7.5, x + 0.75, y + 1.35, z + 11, -999); B.box('oak', x, y + 1.35, z + 7.4, x + 0.85, y + 1.5, z + 11.1, -999);
+        B.box('oak', x, y + 2.75, z + 7.6, x + 0.35, y + 2.85, z + 12.4, -999);
+        const w = new THREE.BoxGeometry(2.5, 0.07, 6); w.rotateZ(-0.24); w.translate(x + 1.2, y + 4.75, z + 10); B.geo(k % 2 ? 'roof' : 'plaster', w, -999);
+        for (let i = 0; i < 5; i++) {
+          const gz = z + 7.85 + i * 0.68, gx = x + 0.42, up = z + 8 + i * 0.95;
+          if (k % 4 === 0) { B.cyl('clay', gx, y + 1.5, gz, 0.15, 0.25, 0.62, 9, -999); B.cyl('clay', x + 0.18, y + 2.85, up, 0.16, 0.1, 0.4, 8, -999); }
+          else if (k % 4 === 1) { B.cyl('cedar', gx, y + 1.5, gz, 0.3, 0.22, 0.2, 9, -999); B.cyl('plaster', gx, y + 1.7, gz, 0.16, 0.24, 0.14, 8, -999); B.cyl('clay', x + 0.18, y + 2.85, up, 0.13, 0.15, 0.34, 8, -999); }
+          else if (k % 4 === 2) { B.cyl('bronze', gx, y + 1.5, gz, 0.3, 0.14, 0.2 + (i % 2) * 0.16, 11, -999); B.cyl('bronze', x + 0.18, y + 2.85, up, 0.12, 0.16, 0.36, 9, -999); }
+          else { B.box(['roof', 'plaster', 'cedar', 'plaster', 'roof'][i], gx - 0.3, y + 1.5, gz - 0.26, gx + 0.3, y + 1.72 + (i % 3) * 0.14, gz + 0.26, -999); B.box(i % 2 ? 'plaster' : 'cedar', x + 0.02, y + 2.85, up - 0.25, x + 0.32, y + 3.15, up + 0.25, -999); }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,258 @@
+{
+  "row": "s0:kamut1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:159-168 (מסילה = 4 כפתורים בפינה שמאל, מכבש = מחוון בפינה ימין, חותם = כפתור); still:phone/02-ready.jpg. רק הצללית והגריפה מהמגש הן מגע בעולם" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets=4 (שבב 40: 62x34, ניקוד 117x40, גלולת המטרה 223x38); tightGaps 5-6px. כפתורי הקנבס עצמם תקינים (רדיוס 30, טווח תפיסה 34, code:act-kamut.js:93). הקשה על אסימון בשקע: רדיוס 24 בשקעים שרחוקים זה מזה כ-25px בטלפון (code:act-kamut.js:22,101)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h140/act-kamut.js:177 — בזמן הגריפה רק קו מצויר; האסימונים עפים רק אחרי שחרור. במכבש הלוח יורד עם האצבע (code:act-kamut.js:109,250): חלקי" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, moved=0 (אבל הצביטה גם לא עושה זום, ראו ממצא נפרד)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; cancel-mid-drag זהה; code:act-kamut.js:116 המכבש חוזר" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/09-hit.jpg, still:phone/24-burst-hit-5.jpg — פס ההוראה מכסה את השורה העליונה, את הסימן שהוטבע ואת המילה 'עשר!'; במחשב הכול גלוי (still:pc/11-hit.jpg). code:src/game/h139/act3d.js:177 hintY=96 קבוע" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/02-ready.jpg — מסילה בפינה שמאל למטה, מכבש וחותם בפינה ימין למטה; הצלליות במרכז-שמאל" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/01-open.jpg (9 מילים: 'הניחו את המוט על צללית (הקישו עליה): השורה שלה מחכה'); still:phone/06-play-early.jpg (14 מילים); still:phone/40-edge-release-mid-drag.jpg (13 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h140/act-kamut.js:178-181 — יד לכל שלב, נעלמת כשאצבע על המסך ואחרי 2 סבבים (M.loops<2)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:149 — היד רק מקפצת 8px במקום. בגריפה (תנועה של 160dp ימינה אל הלוח) היד עומדת באמצע המגש (code:act-kamut.js:179; still:phone/09-hit.jpg); לגירוד (3 תנועות הלוך ושוב) ולגרירת המפסלת והמסור אין יד בכלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:act-kamut.js:206 + :179 — אחרי שאסימונים קפצו בגלל מסילה לא נכונה, השורה אומרת 'כוונו את המסילה' בלי לומר לאיזה סוג, והיד חוזרת אל המגש ולא אל כפתור המסילה הנכון" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/01-open.jpg, 06, 07 — מוט, צללית, מסילת המיון, גרפו, מכבש, חותם, סעיף, אסימון; ברמה 2 אמה קטנה/גדולה, נלקח/מוחזר (still:phone/16-L2-play-mid.jpg) — אף אחד לא מוצג בתמונה לפני השימוש" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "still:phone/40-edge-release-mid-drag.jpg — אסימונים עפים חזרה, המילה 'אסימון קפץ'; code:act-kamut.js:204 (קפיצה חזרה), :252 (סימן אדמדם ברמה 2-3)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:act-kamut.js:206 — 'כוונו את המסילה' בלי הסוג הנכון; היד מצביעה על המגש (:179) ולא על הכפתור הנכון. still:phone/41-edge-cancel-mid-drag.jpg — הילד רואה 'עגלה' דולק ואין סימן איזה כפתור צריך" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h140/m-kamut.js:87 — האסימונים שקפצו חוזרים למגש וגורפים שוב; measure:edge.cases[release-mid-drag].stuck.nextTapTaken=true" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 'no timer'; אין טיימר ב-act-kamut.js" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h140/m-kamut.js:99 (סימן אדמדם = damage medium) → code:src/game/h139/act3d.js:88 X.loss(20) — מורידים 20 נקודות ברמה 2-3. ברמה 1 קפיצה היא 'light' בלי הורדה" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "code:act-kamut.js:175 — סימן אדמדם דורש '3 תנועות הלוך ושוב' בלי הדגמה; code:m-kamut.js:72 'busy' חוסם שורה אחרת עד שגומרים קבוצה. לא נבדק בצילום (meta edge.miss.found=false, הדפדפן נסגר)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/07-play-swept.jpg — עברית מימין לשמאל, ניקוד מספרי '30 / 0' תקין; code:act3d.js:121 direction rtl" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText 'המטרה' 11px; code:src/game/h139/act3d.js:177 — הוראה ארוכה מתכווצת עד 11px; תוויות הכפתורים, 'מסילת המיון' ומוני השורות 13px (code:act-kamut.js:160,170, act3d.js:146)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/06-play-early.jpg — טקסט לבן על פס כהה, תוויות עם קו מתאר כהה" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:act-kamut.js:20 כל סוג עם צורה משלו (▬ ▪ ⌐ 🛒); :163 נלקח/מוחזר כתוב במילים ובחץ ולא רק בצבע" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/16-L2-play-mid.jpg — 'אמה גדולה' עולה על 'מסילת המיון', 'נלקח' עולה על גלולת המטרה; still:phone/09-hit.jpg — 'עשר!' מוסתר מאחורי פס ההוראה. code:act-kamut.js:160-163,182" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:phone/12-end.jpg מסך מושלם עם קרניים; קצב ההבהוב לא נמדד (needs_live)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/06-play-early.jpg, still:phone/40-edge-release-mid-drag.jpg — הטון מכבד, אבל המשפטים ארוכים ועמוסים במונחים; בן 8-10 לא יבין 'כוונו את מסילת המיון לסוג של השורה'" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/16-L2-play-mid.jpg — 'אמה קטנה/גדולה', 'נלקח/מוחזר' (משנה כלים יז) בלי תמונה של שתי האמות; code:act-kamut.js:119 ההסבר רק בטקסט בסוגריים" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ומניפולציה", "result": "pass", "evidence": "still:phone/12-end.jpg, still:phone/13-after-end.jpg — אין קישורים, אין איום; ברמה 1 טעות לא מורידה נקודות" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראות ארוכות ומלאות מונחים שלא הוסברו: ילד בן 9 לא יודע מה זה מוט, צללית, מסילת המיון, מכבש וחותם",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-play-swept.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:85,119,146,212,224" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד רואה שולחן, ערימת קוביות, 4 כפתורים עם סמלים, מחוון ומנעול, ומשפט של 9 מילים. הוא לא יודע מה 'צללית' ולמה להקיש עליה. ההבנה תלויה בקריאה של 4 משפטים ארוכים ברצף.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה של עד 5 מילים לכל צעד ('הקישו על השורה', 'גררו אל הלוח', 'משכו למטה', 'הקישו להטביע'). להחליף מונחים במילים פשוטות או בתמונה: הצללית מהבהבת, המכבש מצויר כמכבש בעולם.",
+      "retest_he": "צילום פתיחה בטלפון: שורת ההוראה עד 5 מילים בכל צעד, אף מונח בלי תמונה לידו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "האצבע על הקופסה למטה נוגעת בכפתור 'עגלה': המסילה מתחלפת בשקט ו-10 אסימונים קופצים",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/39-edge-rapid-taps.jpg" },
+        { "type": "still", "ref": "phone/40-edge-release-mid-drag.jpg" },
+        { "type": "measure", "ref": "edge.workPoint.at=[238,244] (נקודת היד), כפתור עגלה במרכז [238,280] עם טווח תפיסה 34" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:93 (כפתורי המסילה נבדקים לפני הגריפה :103), :179 (יד הגריפה באמצע המגש), :195 (מקום הכפתורים)" }
+      ],
+      "child_impact_he": "בטלפון הכפתורים של המסילה יושבים על החלק התחתון של המגש, והאצבע המצוירת של היד-רמז נוגעת בכפתור 'עגלה'. ילד שמניח את האצבע איפה שהיד מראה מחליף את המסילה בלי לשים לב, גורף, וכל 10 האסימונים קופצים. הוא לא עשה טעות ולא מבין למה נכשל.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h139/act3d.js:70",
+      "fix_he": "להזיז את כפתורי המסילה מתחת למגש ולא עליו, או לבדוק גריפה לפני כפתור כשהאצבע זזה. להזיז את יד הגריפה לחלק העליון של המגש ולהציג בה תנועה אל הלוח.",
+      "retest_he": "בטלפון 800×360: נגיעה בנקודת היד וגרירה ימינה; המסילה לא משתנה ואין קפיצה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון פס ההוראה מכסה את השורה העליונה, את הסימן שהוטבע ואת המילה 'עשר!'",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-hit.jpg" },
+        { "type": "still", "ref": "phone/24-burst-hit-5.jpg" },
+        { "type": "still", "ref": "pc/11-hit.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (hintY=96 קבוע)" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:84 (מצלמה קרובה יותר בטלפון), :182 ('עשר!' ב-36% מהגובה)" }
+      ],
+      "child_impact_he": "הצעד הראשון קורה בשורה העליונה. בטלפון הילד לא רואה את האסימונים נוחתים, את המכבש יורד ואת 'עשר!'. הרגע הכי מתגמל מוסתר. במחשב הכול גלוי.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להשתמש ב-A.hintY כדי להזיז את הפס מעל אזור העבודה, או להזיז את מצלמת המשחקון למטה בטלפון. להציג את 'עשר!' מעל הקבוצה ולא במרכז קבוע.",
+      "retest_he": "צילום פגיעה בטלפון: השורה העליונה, הסימן ו'עשר!' נראים במלואם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסילה, המכבש והחותם הם כפתורים ומחוון בצדי המסך ולא דברים בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:159-168" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:70-71,126-148" }
+      ],
+      "child_impact_he": "שלוש מתוך ארבע הפעולות הן לחיצה על עיגול או משיכה של פס. השער במגש זז בעולם, אבל הילד לוחץ על אייקון ולא על השער. זה מרגיש כמו אפליקציה ולא כמו עבודה בידיים (כלל 20 של בעל המשחק).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:70",
+      "fix_he": "לתפוס את השער של המסילה עצמו ולגרור אותו לאורך המגש; למשוך את ידית המכבש בעולם; להקיש על החותם שמונח על השולחן.",
+      "retest_he": "כל פעולה נעשית בנגיעה בחפץ בעולם; בפינות לא נשארים כפתורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי שאסימונים קופצים לא אומרים איזו מסילה צריך, והיד מצביעה על המגש ולא על התיקון",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/40-edge-release-mid-drag.jpg" },
+        { "type": "still", "ref": "phone/41-edge-cancel-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:206,179" }
+      ],
+      "child_impact_he": "הילד קורא '10 אסימונים קפצו החוצה: הוא לא מתאים לתבנית של הסעיף. כוונו את המסילה' (משפט ארוך עם 'הוא' ביחיד). הוא לא יודע לאיזה כפתור לעבור, היד מזמינה אותו לגרוף שוב, והוא נכשל שוב באותה דרך.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אחרי קפיצה: להאיר את הכפתור הנכון (או את השער בעולם) ולשים עליו את היד. שורה קצרה: 'בחרו ▬ ארוכה'.",
+      "retest_he": "גריפה עם מסילה לא נכונה: היד והאור עוברים לכפתור הנכון, והגריפה הבאה מצליחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמות 2-3 טעות מורידה 20 נקודות, ואת הגירוד בשלוש תנועות לא מראים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-kamut.js:99" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:88 (X.loss(20))" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:175 (טקסט בלבד, אין יד), :178-181 (אין תנאי יד לסימן)" }
+      ],
+      "child_impact_he": "ילד שבחר אמה לא נכונה רואה '−20', כתם אדמדם ומשפט 'גרדו (3 תנועות הלוך ושוב)'. אין יד שמראה תנועת גירוד, אז הוא יכול להקיש על הכתם בלי סוף ולהרגיש תקוע.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:85-93",
+      "fix_he": "בלי הורדת נקודות: הטעות כבר עולה בציון הקבוצה ובכוכבים. להוסיף יד שזזה הלוך ושוב על הכתם עד הגירוד הראשון.",
+      "retest_he": "רמה 2 עם אמה לא נכונה: הניקוד לא יורד, יד מדגימה גירוד, ואחרי 3 תנועות אפשר לגרוף שוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2: התוויות של האמות עולות על 'מסילת המיון', ו'נלקח' עולה על גלולת המטרה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:160-163,196" }
+      ],
+      "child_impact_he": "בדיוק ברמה שבה מופיע כלל חדש, הטקסט שמסביר אותו עולה על טקסט אחר ואי אפשר לקרוא אותו בטלפון.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להזיז את כפתורי האמה מעל הכותרת 'מסילת המיון' או להסתיר אותה ברמה 2; להעביר את 'נלקח/מוחזר' לצד הצללית ולא מעליה.",
+      "retest_he": "צילום רמה 2 בטלפון ובגודל 640×360: אף טקסט לא חופף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'אמה קטנה/גדולה' ו'נלקח/מוחזר' בלי תמונה: הילד לא יכול להבין את הכלל החדש",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:119,161,163" }
+      ],
+      "child_impact_he": "הכלל 'נוטלין בקטנה ומחזירין בגדולה' מוצג רק במשפט בסוגריים. ילד בן 9 לא יודע מה זה אמה, למה יש שתיים, ומה ההבדל בין 'נלקח' ל'מוחזר' בלוח שעווה. הוא יבחר באקראי.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "פתיחה של רמה 2 עם שני מוטות בעולם זה ליד זה (אחד ארוך בחצי אצבע) ואיור קצר של בעל מלאכה שלוקח בקטנה ומחזיר בגדולה; סמל אחד שחוזר על השורה ועל הכפתור.",
+      "retest_he": "ילד בלי הסבר בוחר את האמה הנכונה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "היד-רמז לא מראה את התנועה: היא רק מקפצת במקום",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:149" },
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:179-180" },
+        { "type": "still", "ref": "phone/09-hit.jpg" }
+      ],
+      "child_impact_he": "הגריפה דורשת תנועה ארוכה מהמגש אל הלוח, והמכבש דורש משיכה למטה של 160 נקודות. היד עומדת במקום, אז הילד מקיש על המגש ('גורפים בתנועה אחת עד הלוח') או לוחץ על המחוון ולא מושך.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "להוסיף ל-A.hand מסלול: יד שנעה מנקודה לנקודה (מהמגש ללוח, מראש המחוון לתחתיתו, הלוך ושוב על הכתם).",
+      "retest_he": "רצף פריימים של היד בכל צעד: היד עוברת את כל המסלול של המחווה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון צביטה וגרירה ביד ימין לא מזיזות מצלמה; במחשב הגלגלת עובדת",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=true" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl כולל .h109-ui), src/game/h139/act3d.js:154" }
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לצבוט כדי לראות את הר הבית ולחזור. אותו משחקון במחשב כן מאפשר. זה סותר את כללים 53 ו-66.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "להעביר שני מגעים מקנבס act3d אל מנגנון הצביטה של הבמאי (או לא לסווג את הקנבס כ-HUD לצביטה).",
+      "retest_he": "צביטה החוצה ובחזרה בטלפון בזמן המשחקון: המצלמה יוצאת, חוזרת, והמצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אסימון בשקע נלקח בהקשה בטווח 24px, והשקעים קרובים מזה בטלפון",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-kamut.js:22,101" },
+        { "type": "guess", "ref": "המרווח בין שקעים בטלפון כ-25px לפי still:phone/07-play-swept.jpg; לא נמדד" }
+      ],
+      "child_impact_he": "ילד שמקיש ליד הקבוצה יכול להוציא אסימון שלא התכוון אליו, ולא לראות מה קרה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להוציא אסימון רק בהקשה כפולה או בגרירה החוצה, ולהדגיש את האסימון שנבחר לפני שהוא יוצא.",
+      "retest_he": "הקשה בין שני שקעים בטלפון: אף אסימון לא יוצא בטעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פרטים קטנים בטקסט: 'המטרה' 11px, 'הקישו' גם בעכבר, 'רמה 1' בפינה כשמשחקים ברמה 3",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText 'המטרה' font 11" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/19-L3-play-mid.jpg" }
+      ],
+      "child_impact_he": "טקסט זעיר בטלפון; ילד במחשב קורא 'הקישו' ועובד עם עכבר; ברמה 3 כתוב 'רמה 1' (דרגת בונים) והילד חושב שלא עלה ברמה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "גופן 12px לפחות ב-gm-k; 'לחצו' במחשב; לכתוב 'דרגה' בצ'יפ של הבונים.",
+      "retest_he": "מדידת HUD בטלפון: אין טקסט מתחת ל-12px; צילום מחשב עם 'לחצו'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רצף ברור של ארבעה צעדים עם יד לכל צעד (code:act-kamut.js:178-181), אין טיימר, ושחרור אצבע באמצע לא תוקע (measure:edge release/cancel). המסך המלא 'מושלם!' בסוף ברור (still:phone/12-end.jpg).",
+    "worst": "10 השניות הראשונות בטלפון: משפט של 9 מילים עם מונחים לא מוכרים, השורה העליונה מתחת לפס ההוראה, והיד של הגריפה נוגעת בכפתור 'עגלה', כך שהגריפה הראשונה יכולה להיכשל בלי שהילד עשה טעות.",
+    "prototype": "הפעולות הן כפתורים ומחוון בפינות (כמו ממשק), היד-רמז רק מקפצת במקום, וברמה 2 תוויות עולות זו על זו.",
+    "needs_live": [
+      "האם ילד בן 9-10 מבין בלי הסבר איך לבחור מסילה לפי הצללית",
+      "נוחות האגודל במשיכת המכבש (160dp) בקצה הימני של טלפון אמיתי",
+      "האם ילד מבין את שתי האמות ברמה 2",
+      "קצב ההבהוב של מסך 'מושלם!' (בטיחות להבהובים)",
+      "שיהוי אמיתי בין שחרור הגריפה לנחיתת האסימונים",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מספרי הגיליון של כל אזור (30 ארוכות, 20 קצרות וכו') הם המחשה לפי הקוד, אבל במסך לא כתוב 'המחשה'",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; src/game/h140/m-kamut.js:32 'the regions' numbers an illustration'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון עובד מתחילה ועד סוף והרובוט סיים אותו מושלם, אבל בטלפון ילד בן 9-10 נתקל בהוראות ארוכות עם מונחים לא מוכרים, בפס הוראה שמכסה את השורה הראשונה, וביד-רמז שהאצבע שלה נוגעת בכפתור 'עגלה' ומפילה את הגריפה. הטעות נראית, אבל לא אומרים איך לתקן. ברמה 2 יש טקסטים חופפים וכלל האמות לא מוסבר בתמונה. לא מאושר."
+}

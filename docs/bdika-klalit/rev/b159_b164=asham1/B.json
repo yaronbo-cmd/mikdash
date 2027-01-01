@@ -1,0 +1,229 @@
+{
+  "row": "b159:b164=asham1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-112 (dn לא בודק e.button: קליק ימני נתפס כמהלך) | code:src/game/h159/act-cards3.js:80-82 (שלבי מקום/דם/בשר: כל לחיצה בכל מקום נתפסת; אין move ואין ציור של הבעלים הנגרר)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-398 (בתוך משחקון הגלגלת מרחיקה ואז מבט על; לא נבדק במדידה) | measure:profiles.pc.controls.zoomOutWorks=false (נמדד בהליכה, act=null)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:347,457 (hudEl מדלג על קנבס h109-ui: המבט לא מתחיל) | code:src/game/h139/act3d.js:158 (התפריט מבוטל) | measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js (אין keydown במשחקון) | code:src/game/h109/director.js:399 (רק Esc ביציאה ממבט על) | measure:profiles.pc.controls.keys[arrows,wasd,space].change.moved=0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שני כפתורים עגולים גדולים בפינה ימנית תחתונה, 'כרטיס' דו־ממדי מעל עולם) | still:pc/15-end-budget.jpg" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-388 (ovEnter/ovLeave שומרים את הצילום) | measure:profiles.pc.controls.probes נעשו בהליכה בלבד; הצביטה בטלפון חסומה על קנבס act3d (shared.md §2)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי תקיעה וחיתוך", "result": "unknown", "evidence": "guess: לא צולם זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg (האיל כ-200 פיקסלים מתוך 1600, כ-12%; השיניים והמאזניים הם ציור דו־ממדי ולא חלק מהאיל) | code:src/game/h159/act-cards3.js:94-109" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg" },
+        { "test_he": "החפץ שעובדים עליו בפריים בכל שלב", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:73-74 (בשלבי מקום/דם/בשר המצלמה עוברת לצפון: eye [-20,34,-16] aim [-38,16,-40], grid.js:2348) מול act-cards3.js:71 (האיל והבעלים נשארים ליד המאזניים ב-z≈15, מאחורי המצלמה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:74 (מעבר מצלמה רק בשינוי שלב אחרי לחיצה, לא בזמן גרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הריצה נעצרה בתקציב הזמן, אין צילום סיום)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h159/act-cards3.js:64-115 (אין פיזיקה; הכול בחירות וקליקים על קנבס)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (האיל והבעלים על הרצפה)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h159/act-cards3.js:86 (אין חפץ כבד שזז; הבעלים לא זז כלל)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:98-99 (העדשה מציגה את מספר השיניים בכל מקום, גם בלי לגרור; D.lens לא נקרא אף פעם) | code:src/game/h159/act-cards3.js:86-88 (מקום/דם/בשר: חצי מסך או כל לחיצה) | code:src/game/h159/m-cards3.js:99 (ברמה 1 התשובה תמיד איל ושווה) | still:pc/07-play-early.jpg (4 שיניים בעדשה במרכז לפני כל מגע)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2348 (card3.scale ליד שער ניקנור, מספר הכתובות) | still:pc/07-play-early.jpg (רצפת העזרה וקיר)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h159/act-cards3.js:64-115 (תחנת משמרת: לא בונים דבר)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (קבוצת המשחקון A.G, האיל והבעלים, יוצאת מהסצנה בסוף) | measure:profiles.pc.play.ended=false (אין צילום סיום שמאשר)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/kit159.js:50 (midSave רק באירועי snapAt) | code:src/game/h159/act-cards3.js:64-115 (לאשם אין snapAt: רענון מתחיל מראיה 1)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "guess: כל ביקור חוזר נותן ניקוד מלא; רמה 1 בלי מיומנות מאפשרת צבירה מהירה; לא נבדקה כניסה חוזרת (v2.errors: edge cases skipped)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:v2.errors ('edge cases skipped: row time budget')" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:100,109 (כפתורי שלב הגיל ושלב השווי באותו מקום בדיוק, W-200/W-90; לחיצה כפולה על 'איל' עונה מיד גם 'שווה')" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors ('edge cases skipped') | code: אין שמירת אמצע לאשם" },
+        { "test_he": "אין ניקוד כפול באותו צעד", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:123,130,147,154 (כל שלב נבדק לפי phase; מתנה באותה קרן לא נספרת פעמיים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מצליחים בלי המיומנות: העדשה לא נדרשת, ושלושת השלבים האחרונים הם לחיצה בחצי מסך",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:98-99 (השיניים מצוירות בעדשה בכל מקום שהיא, גם במנוחה במרכז; D.lens לא נקרא, אירוע magnify לא קורה)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:86 (מקום: כל נקודה עם z<-20 היא צפון; במצלמת הצפון כל הרצפה הנראית שם)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:87 (דם: צד המסך קובע קרן, כל לחיצה מתחת ל-37% מגובה המסך נכונה)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:88 (בשר: כל לחיצה בחצי הימני)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:99 (ברמה 1 האיל תמיד בן שתיים ושווה: התשובות קבועות)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (4 שיניים בעדשה לפני כל מגע)" }
+      ],
+      "child_impact_he": "ילד בן 12 מבין אחרי פעם אחת: 'איל', 'שווה', ושלוש לחיצות. אין מה לבדוק ואין במה להיכשל. ההוראה 'גררו את העדשה אל הפה' סתם מילים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להראות את השיניים רק כשהעדשה מעל הפה של האיל בעולם (הקרנה של נקודת הפה); לגרור את הבעלים והאיל בפועל ולבדוק את נקודת השחרור מול אזור צפון מסומן בעולם; לבדוק בדם את המקום מול הקרן בעולם ולא את חצי המסך; ברמה 1 לגוון את התשובות.",
+      "retest_he": "לחיצה על 'איל' ו'שווה' בלי לגעת בעדשה לא מצליחה; לחיצה בכל מקום בשלב המקום לא מצליחה; נקודת הפה בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניחוש עיוור עדיין נותן שלושה כוכבים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:35 (3 כוכבים מ-80%)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:116-119 (טעות ואז תשובה נכונה = 20 במקום 40, בלי הגבלה)" }
+      ],
+      "child_impact_he": "שתי שאלות כן/לא: טועים בשתיהן, מתקנים, ומקבלים 160 מ-200 = שלושה כוכבים ובונוס. אין סיבה להסתכל.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h159/m-cards3.js:35",
+      "fix_he": "טעות בשאלה בינארית מורידה כוכב, או 0 נקודות לניחוש שני; לחשב כוכבים לפי מספר הטעויות ולא רק לפי אחוז.",
+      "retest_he": "משחק עם טעות בכל ראיה: לכל היותר שני כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גודל האיל בעולם מסגיר את הגיל ועוקף את העדשה, והאיל 'גדל' במקום כשמוחלף",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:75 (scale 1.2 לבן שתיים, 0.95 לבן שנה)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:135-137 (swap מחליף איל בלי שהבעלים יוצא ונכנס)" }
+      ],
+      "child_impact_he": "ברמה 3, שבה ההבדל בשיניים אמור להיות עדין, רואים מיד שהאיל קטן ב-20%. כשהבעלים 'מביא איל אחר' האיל פשוט קופץ בגודל.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "אותו גודל לשני הגילים (ההבדל רק בשיניים ובקרניים); החלפה עם יציאה וכניסה של הבעלים.",
+      "retest_he": "צילום רמה 3 עם איל פסול ואיל כשר: אותו גודל; רצף פריימים בהחלפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני בעכבר הוא מהלך במשחק ולא מבט סביב; בשלב הדם הוא עלול לרשום טעות",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (dn לא בודק כפתור)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347,457 (hudEl: קנבס h109-ui מדלג על המבט בכפתור ימני)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:81,87 (claim מחזיר gift לכל מגע; שחרור מעל הקו = wrongs++ ו-bloodSlip)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני וגורר כדי להסתכל סביב, המצלמה לא זזה, ובשלב הדם השחרור נספר כזריקה מעל החוט: 'מעל החוט' ומחצית הנקודות. מרגיש כמו באג.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d להעביר כפתור ימני (button 2) למבט של הבמאי, או לסנן אותו ב-dn; לאפשר ל-hudEl להכיר את קנבס act3d כאזור עולם למבט.",
+      "retest_he": "גרירה בכפתור ימני בכל שלב: המצלמה מסתובבת, אין אירוע במשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת, ובהליכה גלגלת, כפתור ימני ומקשים לא עושים כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys[arrows,wasd,space,escape].reacted=false (act=null, הליכה)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg, pc/06-after-keys.jpg (זהים ל-02)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (אין keydown) ; src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "בן 13 במחשב מנסה WASD, חיצים וגלגלת בדרך לתחנה ושום דבר לא זז. בתחנה עצמה אין קיצור מקלדת לאיל/כבש או שווה/לא.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:434-439 (twinCam מכבה את OrbitControls), twin.js:11,118 (shared.md §2)",
+      "fix_he": "גלגלת ו-WASD במצב הליכה במחשב; מקשי 1/2 או חיצים לבחירה בכפתורי ההחלטה.",
+      "retest_he": "בדיקת השליטה של הרובוט בהליכה ובתוך המשחקון: zoomOut ו-lookAround אמת, מקשים מזיזים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלבי הצפון המצלמה עוזבת את האיל והבעלים; 'גררו את הבעלים' בלי בעלים בפריים ובלי שום דבר שנגרר",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:73-74 (מצלמת north: eye [-20,34,-16] aim [-38,16,-40], grid.js:2348)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:71 (האיל והבעלים ב-x≈-19, z≈15: מאחורי המצלמה, לא זזים לעולם)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:85-91,111 (אין move לשלב המקום; רק אימוג'י 🐏 ויד בפינה)" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg (הוראת הגרירה עם אימוג'י בפינה)" }
+      ],
+      "child_impact_he": "הילד מתבקש לגרור את הבעלים והאיל, אבל הם לא על המסך ושום דבר לא נע אחרי העכבר. השחיטה, הדם והבשר קורים בלי איל ובלי בשר בעולם.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעביר את הבעלים והאיל אחרי העכבר בעולם (עם צל נחיתה) ולמקם אותם בצפון; מצלמת הצפון תכלול אותם, את המזבח והקרנות.",
+      "retest_he": "צילום של שלב המקום והדם: האיל והבעלים בפריים, האיל נע עם הגרירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שבודקים (שיניים, מאזניים, חוט הסיקרא, הבשר) הוא ציור דו־ממדי על המסך ולא חפץ בעולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:99,103-108,112-113 (rr/disc/seg/אימוג'י על קנבס)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/15-end-budget.jpg (מאזניים מקווים וכוסות עם אימוג'י מעל רצפה)" }
+      ],
+      "child_impact_he": "זה נראה כמו כרטיס במצגת שמונח על המשחק. האיל עצמו קטן (כ-12% מהרוחב) ולא קשור למה שבודקים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:13 (panel), src/game/h139/act3d.js:121-149",
+      "fix_he": "מאזניים תלת־ממדיים ליד האיל, עדשה שמגדילה את פה האיל בעולם, חוט סיקרא על המזבח עצמו; מצלמה קרובה יותר לאיל בשלב הגיל.",
+      "retest_he": "צילום פי.סי: האיל או הפה מעל 30% מהרוחב בשלב הגיל, המאזניים חפץ בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה כפולה עונה גם על השאלה הבאה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:100,109 (S.b1/S.b2 באותם מקומות בשני השלבים, ללא נעילה קצרה)" }
+      ],
+      "child_impact_he": "ברמות 2–3 לחיצה כפולה מהירה על 'איל' עונה גם 'שווה' על כסף חסר, והילד לא מבין למה טעה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "נעילת קלט קצרה (כ-300 מ״ש) אחרי החלטה, או כפתורים במקום אחר לכל ראיה.",
+      "retest_he": "דאבל־קליק על 'איל': רק תשובה אחת נרשמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע בכרטיס האשם",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/kit159.js:50 (midSave רק ב-snapAt)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:64-115 (ASHAM_ACT בלי snapAt)" }
+      ],
+      "child_impact_he": "רענון או יציאה באמצע מחזירים לראיה 1. הכרטיס קצר, אז זה מעצבן ולא חמור.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h159/kit159.js:50",
+      "fix_he": "snapAt: ['value','place','blood','eat'].",
+      "retest_he": "רענון בשלב הדם: חוזרים לשלב הדם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב (מחשב ונייד)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=489, triangles=2068744; load[ready]: triangles=2365712" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=292, triangles=1098322" }
+      ],
+      "child_impact_he": "פי 4 מתקציב המשולשים; בטלפון אנדרואיד חלש זה עלול לגמגם. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר; LOD לדמויות ולעולם מחוץ לפריים של המשחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "יציב: אין שגיאות קונסול (consoleErrors=[]), כל שלב מוגן מניקוד כפול, וגלגלת בתוך המשחקון מחוברת למבט על (director.js:390).",
+    "worst": "אפשר לגמור בלי להסתכל: העדשה מראה את התשובה בלי גרירה, ושלושת השלבים האחרונים הם לחיצה בחצי מסך. כפתור ימני נספר כמהלך.",
+    "prototype": "המאזניים, העדשה, חוט הסיקרא והבשר הם ציורי קנבס; האיל והבעלים לא זזים לצפון ונשארים מחוץ לפריים בשלבי הצפון.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: האם המצלמה באמת יוצאת וחוזרת לאותו צילום",
+      "מסך הסיום, המושלם המלא והמשיכה לאחור (הריצה נעצרה בתקציב הזמן)",
+      "רמות 2 ו-3 (לא צולמו)",
+      "רענון, כניסה חוזרת וקליקים מהירים (מצבי הקצה דולגו)",
+      "FPS ותחושת תגובה במכשיר אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הגבול 'שתי שיניים רחבות = בן שנה, ארבע = בן שתיים' הוא המחשה; גבול האיל בהלכה הוא מגיל שלושה עשר חודש ויום (פרה א, ג), לא שנתיים שלמות. כדאי לוודא שההמחשה לא מלמדת גבול שגוי.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; m-cards3.js:112-113 מסמן 'an illustration of the check'",
+      "verified": false
+    },
+    {
+      "claim_he": "הקוד מייחס 'איל בן שתי שנים' לזבחים ה, ה; שם מופיע 'כסף שקלים' ודיני האכילה, והגיל אולי ממקור אחר. לבדוק את הלשון במקור.",
+      "rule_or_source": "כלל 37: 'בדיקת הלשון במקור עצמו'; src/game/h159/m-cards3.js:13",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "כרטיס האשם יציב ובלי שגיאות, אבל אפשר לגמור אותו בלי מיומנות: העדשה מראה את התשובה בלי גרירה, ושלבי הצפון, הדם והבשר מקבלים כל לחיצה בחצי המסך. בעכבר הכפתור הימני נספר כמהלך ואין מקלדת, ובשלבי הצפון האיל והבעלים מחוץ לפריים. לא מאושר."
+}

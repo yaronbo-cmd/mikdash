@@ -55,7 +55,7 @@ function ropeStretch(X) {
     let top = Math.max(P[0].y, P[1].y);
     for (let k = 0; k <= 18; k += 3) { try { top = Math.max(top, shownGround(X, mid.x + bx * k, mid.z + bz * k)); } catch (e) { /* */ } }
     const midY = (P[0].y + P[1].y) / 2;
-    near(X, true); X.shot([mid.x + bx * 18, top + 11, mid.z + bz * 18], [mid.x - bx * 3, midY + 0.6, mid.z - bz * 3], 1.0);
+    near(X, true); X.shot([mid.x + bx * 30, top + 15, mid.z + bz * 30], [mid.x - bx * 6, midY + 0.6, mid.z - bz * 6], 1.0);   // ── prusa1 ── (was 18 / 11: wider, the quarry at work around the two stakes) ── /prusa1 ──
     const cv = document.createElement('canvas'); cv.className = 'h109-ui h139-rope'; cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:55;touch-action:none;pointer-events:auto';
     document.body.appendChild(cv); const g = cv.getContext('2d');
     // step: 0 the rope waits · 1 the first stake touched (tap-tap way) · 2 the rope is stretched, the wedge waits · 3 one tap in · 4 the crack

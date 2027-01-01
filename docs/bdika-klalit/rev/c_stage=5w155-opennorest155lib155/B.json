@@ -1,0 +1,173 @@
+{
+  "row": "c:stage=5w155-opennorest155lib155",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר צפויה: לחיצה על ספק פותחת מכתב, לחיצה ארוכה על החותם חותמת, ✕ ו-› עובדים", "result": "pass", "evidence": "code:src/game/nihul155/index.js:251-277 | still:pc/10-hit.jpg | measure:profiles.pc.play.screen.decision"},
+        {"test_he": "גלגלת מזיזה זום (בהליכה שבה המסך נפתח)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (probe wheel-out moved 0, distRatio 1) | still:pc/03-wheel-out.jpg"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (turnDeg 17.8) | still:pc/04-right-drag.jpg | code:src/game/h109/director.js:338"},
+        {"test_he": "מקלדת לפעולות בסיס (Esc סוגר את החלון, חתימה במקלדת)", "result": "fail", "evidence": "code:src/game/nihul155/index.js (אין keydown בקובץ; החתימה רק ב-pointerdown/pointerup שורות 159, 267-277) | measure:profiles.pc.controls.keys[*].reacted=false"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (פאנל 440px עם טקסט 11.5–13px במסך 1600; כפתורי דוק 58px עם תווית 10.5px) | measure:profiles.pc.dom.controls (📜 הזמנות font 10.5)"},
+        {"test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/nihul155/index.js CSS .n155-side width:min(440px,94vw), .bd overflow:auto | still:phone/06-play-mid.jpg"}
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM שנפתח מהצד מעל ההליכה; אין לו מצלמה משלו ואין חפץ פעיל בעולם. בעיית הגלגלת בהליכה נרשמה בממד 5 כמחלת מערכת.",
+      "tests": [
+        {"test_he": "זום החוצה וחזרה בלי לאבד מצב", "result": "na", "evidence": "code:src/game/nihul155/index.js:153-164 (פאנל DOM)"},
+        {"test_he": "המטרה בפריים אחרי סיבוב, אין קיר מסתיר", "result": "na", "evidence": "still:pc/08-screen-open.jpg"},
+        {"test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "measure:profiles.pc.controls.probes (המצלמה חזרה למקום, stateKept=true)"}
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אי אפשר לחתום בלי הפעולה: נגיעה קצרה לא חותמת, צריך להחזיק 1.1 שניות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:267-277 | measure:profiles.pc.eventLog.inputs (נגיעה רגילה: אין שינוי מצב)"},
+        {"test_he": "חוקי המשאב נאכפים: קופה, 2 משלוחים לכל היותר, שבת", "result": "pass", "evidence": "code:src/game/nihul155/model.js:156-169"},
+        {"test_he": "לחיצה כפולה חותמת פעם אחת (מזהה פעולה, כנדרש באיפיון)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:270 (מזהה חדש 'c'+Date.now() בכל לחיצה, הכפתור נשאר עם data-seal במשך 1.3 שניות) | code:docs/specs/nihul-gal-3-he.md:22"},
+        {"test_he": "השעון לא ניתן לעקיפה", "result": "unknown", "evidence": "code:src/game/nihul155/model.js:104-114,150-153 (שעון המערכת Date.now; הזזת שעון המחשב קדימה מנחיתה משלוח: guess, לא נבדק)"}
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי בעולם: החלון נפתח מהצד והעולם החי נראה מאחוריו", "result": "pass", "evidence": "still:pc/08-screen-open.jpg | still:pc/10-hit.jpg"},
+        {"test_he": "תוצאת ההחלטה נראית בעולם (סבלים מביאים קורות כשהמשלוח מגיע)", "result": "unknown", "evidence": "code:src/game/nihul155/index.js:404-422 (סבלים עם קורה הולכים לכהן ונעלמים); לא צולם כי לא נחתם חוזה"},
+        {"test_he": "החתימה נשמרת ושורדת טעינה (זמן התחלה מוחלט)", "result": "pass", "evidence": "code:src/game/nihul155/index.js:272 persist() | code:src/game/nihul155/model.js:165 | measure:edge.cases[reload-mid-play].progressKept=true"},
+        {"test_he": "יציאה באמצע לא מוחקת ולא חותמת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:277 (שחרור לפני 1.1 שניות מבטל) | still:pc/11-end-budget.jpg"},
+        {"test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "מסך ניהול: לא נבנה דבר ואין כלים בעולם (code:src/game/nihul155/index.js:153-174)"},
+        {"test_he": "הקישור של הפריט פותח את המסך", "result": "fail", "evidence": "measure:profiles.pc.play.linkClosed='the link opened nothing that stayed' | code:src/game/nihul155/index.js:429,431-438"}
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] | measure:edge.consoleErrors=[]"},
+        {"test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, doubled=false"},
+        {"test_he": "הקשות מהירות / לחיצה כפולה לא נותנות כפל", "result": "fail", "evidence": "code:src/game/nihul155/index.js:270-275 (כפל נחסם רק על ידי הקופה, לא על ידי מזהה פעולה)"},
+        {"test_he": "חלון שנסגר באמצע החזקה לא מבצע פעולה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:152 (closeSide לא מנקה sealT) ו-429 (נסגר כשהשלב יוצא מהליכה)"},
+        {"test_he": "ניסיון ניצול ומצבי קצה על המסך עצמו", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'; מצבי הקצה בוצעו על העולם ולא על החלון (edge.workPoint src='screen centre')"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור #lib155 לא פותח את הספרייה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.play.linkClosed: the link opened nothing that stayed (its timer fires ~3.5 s after boot, during the opening film)"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:431-438 (setTimeout 3200 קבוע)"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:429 (סוגר את החלון כשהשלב לא בהליכה)"}
+      ],
+      "child_impact_he": "ילד לא נפגע ישירות, אבל בעל המשחק שלוחץ על הקישור לבדיקה רואה רק את העולם בלי הספרייה. גם הרובוט של הפרויקט עוקף את הקישור.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/nihul155/index.js:431",
+      "fix_he": "לפתוח את החלון מהקישור רק כשהשלב עובר להליכה (להמתין ל-phase()==='walk' כמו ב-goRafts) ולא בטיימר קבוע.",
+      "retest_he": "לפתוח את הקישור ממצב נקי ולבדוק שהספרייה פתוחה 5 שניות אחרי סוף סרט הפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר את החלון ואי אפשר לחתום במקלדת",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul155/index.js:151-164,267-277 (אין keydown; החותם מגיב רק ל-pointerdown/up)"},
+        {"type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false"}
+      ],
+      "child_impact_he": "ילד בן 13 במחשב לוחץ Esc כדי לסגור והחלון נשאר. מקש רווח על החותם לא עושה כלום.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/nihul155/index.js:153",
+      "fix_he": "Esc סוגר את החלון העליון (ו-› חוזר אחורה); החזקת רווח/Enter על החותם ממלאת את הטבעת כמו לחיצה ארוכה.",
+      "retest_he": "לפתוח ספרייה, Esc סוגר; Tab אל החותם, החזקת רווח 1.1 שניות חותמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגלגלת לא עושה זום בהליכה שבה המסך נפתח",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out moved 0, distRatio 1)"},
+        {"type": "still", "ref": "pc/03-wheel-out.jpg"},
+        {"type": "code", "ref": "docs/bdika-klalit/shared.md §2 / §9.2 (twin.js מכבה את הזום של OrbitControls, אין handler לגלגלת)"}
+      ],
+      "child_impact_he": "במחשב גלגלת העכבר לא מרחיקה את המצלמה, אז אי אפשר לראות את ההר כשמחליטים כמה ארז להזמין. בטלפון הצביטה כן עובדת (phone/03).",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/main.js:509",
+      "fix_he": "להוסיף גלגלת לזום במצב ההליכה של twin (כמו הצביטה ב-twin.js:410).",
+      "retest_he": "בהליכה, 5 נקישות גלגלת: המרחק גדל; חזרה בגלגלת לעמדה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה כפולה על החותם יכולה לחתום פעמיים, בניגוד לאיפיון",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul155/index.js:270 (W3.sign('c'+Date.now()...) מזהה חדש לכל לחיצה)"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:272-275 (הכפתור נשאר עם data-seal עוד 1.3 שניות)"},
+        {"type": "code", "ref": "docs/specs/nihul-gal-3-he.md:22 (\"לחיצה כפולה חותמת פעם אחת (מזהה פעולה)\")"}
+      ],
+      "child_impact_he": "ילד שממשיך ללחוץ על ה-✓ אחרי החתימה יכול לשלם פעמיים מהקופה ולקבל משלוח שני שלא רצה. בהתחלה הקופה (8) מונעת זאת, אבל אחר כך לא.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "מזהה פעולה אחד לכל פתיחה של המכתב, והסרת data-seal מהכפתור מיד אחרי החתימה.",
+      "retest_he": "לחתום, ומיד להחזיק שוב על ה-✓ 1.2 שניות עם קופה של 20: נחתם חוזה אחד בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חלון שנסגר באמצע החזקת החותם עדיין חותם",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul155/index.js:152 (closeSide לא עושה clearTimeout(sealT))"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:429 (החלון נסגר כשהשלב יוצא מהליכה, למשל שליח או סרט)"},
+        {"type": "code", "ref": "src/game/nihul155/index.js:275 (אחרי החתימה side('orders') פותח את החלון מחדש)"}
+      ],
+      "child_impact_he": "אם שליח או סרט קופצים בזמן שהילד מחזיק את החותם, החלון נעלם אבל החוזה נחתם בכל זאת, והחלון קופץ שוב לשנייה.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "ב-closeSide לנקות את sealT ואת sealB; לא לפתוח מחדש את החלון אם השלב לא בהליכה.",
+      "retest_he": "להחזיק את החותם ולהפעיל שליח באמצע: אין חתימה והחלון לא חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שעון המשלוחים לפי שעון המחשב: אפשר לקצר בהזזת השעון",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul155/model.js:114,150-153 (now = Date.now)"},
+        {"type": "guess", "ref": "לא נבדק בפועל; הזזת שעון מערכת קדימה תנחית את המשלוח מיד"}
+      ],
+      "child_impact_he": "ילד ממולח במחשב יכול לדלג על 30 דקות ההמתנה ולקבל ארז בלי לחכות, וזה מבטל את ההחלטה 'מהר ויקר או לאט וזול'.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/nihul155/model.js:104",
+      "fix_he": "לזכור את הזמן האחרון שנראה ולהגביל קפיצה קדימה בין שמירות (למשל ספירה לפי זמן משחק פעיל).",
+      "retest_he": "לחתום על גדולה, להזיז שעון שעה קדימה ולטעון: המשלוח לא מגיע מיד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס העולם מאחורי המסך גבוה מהתקציב לנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.load[ready]: calls 372, triangles 2638516, geometries 1136"}
+      ],
+      "child_impact_he": "המסך עצמו הוא DOM ולא מוסיף עומס, אבל העולם ממשיך לרנדר מאחוריו ב-2.6 מיליון משולשים. בטלפון חלש זה עלול להאט גם את גלילת החלון.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "כשחלון ניהול פתוח, להוריד את קצב הרינדור של העולם (או לרנדר פריים קפוא מאחורי ה-scrim).",
+      "retest_he": "במכשיר אנדרואיד אמיתי: גלילה בספרייה חלקה כשהעולם מאחור.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "החתימה בלחיצה ארוכה עם טבעת מתמלאת היא פעולה אמיתית ולא קליק סתמי, והמודל אוכף קופה, 2 משלוחים ושבת. החתימה נשמרת עם זמן מוחלט ושורדת טעינה.",
+    "worst": "במחשב אין מקלדת (Esc, חתימה) והגלגלת לא עושה כלום בהליכה. הקישור של הפריט לא פותח את המסך בכלל.",
+    "prototype": "פאנל צד של 440px עם טקסט 11.5–13px במסך 1600 נראה כמו אפליקציה מוגדלת. מצבי הקצה והניצול של הרובוט לא רצו על החלון עצמו.",
+    "needs_live": ["תחושת ההחזקה על החותם בעכבר ובאצבע ומשך 1.1 שניות", "הגעת הסבלים עם הקורות לעולם אחרי משלוח אמיתי", "גלילת הפאנל בטלפון אמיתי כשהעולם מרונדר מאחור", "האם ילד מבין את ההשוואה מהר/זול ובוחר בה"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM מעל ההליכה; החתימה הארוכה והשמירה עובדות לפי הקוד. במחשב חסרות מקלדת וגלגלת, הקישור #lib155 לא פותח את המסך, ושמירת 'חותמים פעם אחת' מהאיפיון לא ממומשת. לא מאושר: ממדים 5, 10, 12, 16 מתחת ל-9."
+}

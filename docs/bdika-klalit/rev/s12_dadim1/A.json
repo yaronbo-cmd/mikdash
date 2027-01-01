@@ -1,0 +1,237 @@
+{
+  "row": "s12:dadim1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "pass", "evidence": "code:src/game/h135/dadim.js:111-131 (גרירה מהסל למושב, גרירה על פי הדד, בלי כפתורים)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:70,78 (רדיוס תפיסה 26*1.4=36px סביב פי הדד, 47px סביב הסל) ; measure:profiles.phone.hud.smallTargets (שבבי ה-HUD 34px גובה: כשל מערכתי, ממד 13)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h135/dadim.js:187-191 (הדד הנגרר על הקרקע מתחת לאצבע או במושב שיינעל), :200-205 (קשת חיה וטבעת נחיתה בזמן הכיוון)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true ; still:phone/03-pinch-zoom-out.jpg"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:127-131,238 (up ו-cancel מנקים) ; אבל pointercancel ברמה 1 נועל את הדד: code:src/game/h113/acts.js:45"},
+        {"test_he": "הכול בטווח האגודלים ובתוך המסך", "result": "fail", "evidence": "still:phone/02-ready.jpg (אין סל ואין דדים בפריים) ; code:src/game/world/grid.js:1921 (basket) מול :1966 (מצלמת dadim) ; guess (הטלה: הסל ב-y≈412 מתוך 360)"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "measure:profiles.phone.dom.texts[line].box=[185,307,430,39] מכסה את העמדה התחתונה ; still:phone/02-ready.jpg"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h135/dadim.js:225 (11 מילים ושני צעדים ברמה 1, 13 מילים ברמה 2) ; still:phone/02-ready.jpg"},
+        {"test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h135/dadim.js:179 (היד מעוגנת לסל שמחוץ למסך) ; code:src/game/h109/director.js:574 ו-uiFrame (אין הצמדה לשולי המסך) ; still:phone/02-ready.jpg, pc/02-ready.jpg (אין יד)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "unknown", "evidence": "guess (היד השנייה על פי הדד אחרי הנחה, code:src/game/h135/dadim.js:178; לא צולמה תנועת היד)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h135/dadim.js:225 (השורה נעלמת אחרי 5 שניות) ; still:phone/15-play-early.jpg (אין שורה) ; ברמה 2-3 במחשב מקש הרווח לא מוזכר: code:src/game/h135/dadim.js:134"}
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "pass", "evidence": "code:src/game/h135/dadim.js:97 (רטוב: התזה, צליל ושורה 'הדד נפתח שוב'), :205 (טבעת הנחיתה), :213 (עמדה יבשה באדום) ; אבל התנגשות זרמים בלי הסבר: :103"},
+        {"test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h135/dadim.js:78 (דד נעול לא נתפס שוב), :129 (ברמה 1 הרמת האצבע נועלת סופית); רק הנעילה הראשונה חינם: :98-101"},
+        {"test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h135/dadim.js (אין טיימר בפעולה)"},
+        {"test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h135/dadim.js:194 + src/game/h135/kit12.js:13-17 (שריטה −20 ורעידה) ; code:src/game/h135/model.js:31"},
+        {"test_he": "אין מצב תקוע", "result": "fail", "evidence": "still:phone/02-ready.jpg (הסל לא בפריים: אי אפשר להתחיל) ; code:tools/p135-dadim.cjs:18 (הרובוט נוגע בקואורדינטות basketXY ישירות, כך שהצלחתו לא מוכיחה שילד יכול)"}
+      ]
+    },
+    "13": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone640/02-ready.jpg"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות הסרגל 10.5px, 'המטרה' 11px)"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורה לבנה על רקע כהה, 17px)"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h135/dadim.js:97,159 (כל מצב עם שורת טקסט וצליל)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h135/dadim.js:212 (פעימה של כ-0.8 הרץ)"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/19-edge-rapid-taps.jpg ('כולן קיבלו!')"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h135/dadim.js:225 ('דד', 'מושב', 'קשת', 'כפות החרוטות', 'מתלה') ; still:phone/02-ready.jpg (הדד עצמו לא נראה)"},
+        {"test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h135/dadim.js (אין קישורים)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הסל עם הדדים מחוץ למסך: ילד לא יכול להתחיל",
+      "dim": 4, "severity": "S0",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg"},
+        {"type": "still", "ref": "pc/02-ready.jpg"},
+        {"type": "still", "ref": "phone640/02-ready.jpg"},
+        {"type": "code", "ref": "src/game/world/grid.js:1921 basket [-55.5,26] ; :1966 cam.dadim [[-55.6,25.8,33.2],[-61.2,19.4,20]]"},
+        {"type": "code", "ref": "src/game/h135/dadim.js:54-55,77 (הדדים יושבים בסל, ונגיעה רק ליד הסל על המסך)"},
+        {"type": "code", "ref": "tools/p135-dadim.cjs:18 (הרובוט נוגע ב-basketXY בלי לבדוק שהוא בתוך המסך)"},
+        {"type": "guess", "ref": "הטלה של הסל במצלמה הזו: x≈514, y≈412 ב-800×360, כלומר מתחת לתחתית המסך"}
+      ],
+      "child_impact_he": "הילד רואה כיור עם חורים ושורה 'גררו דד מהסל למושב', אבל אין סל ואין דד. נגיעה בחורים לא עושה כלום. הוא תקוע מהשנייה הראשונה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את הסל לתוך הפריים (ליד העמדות, בשליש התחתון-ימני) או להוריד את המצלמה כך שהסל, המושבים והעמדות כולם בתמונה. להוסיף לרובוט בדיקה שכל נקודת מגע בתוך המסך.",
+      "retest_he": "צילום מוכן בטלפון ובמחשב: הסל והדדים נראים; גרירה אמיתית מהסל למושב בלי קריאה פנימית.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יד-הרמז מצביעה על נקודה מחוץ למסך ולכן לא נראית",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:179,228"},
+        {"type": "code", "ref": "src/game/h109/director.js:574 hand() ו-uiFrame (מיקום לפי scr בלי הצמדה לשולי המסך)"},
+        {"type": "still", "ref": "phone/02-ready.jpg (צולם אחרי 3.9 שניות, אין יד)"}
+      ],
+      "child_impact_he": "אין שום הדגמה בתחילת המשחקון. הילד לא יודע במה לגעת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "בבמאי: יד-רמז שמעוגנת לנקודה מחוץ למסך תוצמד לשול עם חץ. במשחקון: להביא את הסל לפריים (ראו הממצא הקודם).",
+      "retest_he": "בכל משחקון: צילום אחרי שנייה וחצי מראה את היד בתוך המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ברמות 2-3 צריך להחזיק רווח, ואף אחד לא אומר",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:134 (הכפתור במתלה הוא מקש הרווח בעכבר)"},
+        {"type": "code", "ref": "src/game/h135/dadim.js:225 (אותה שורה לעכבר ולמגע: 'החזיקו את הכפתור שקפץ במתלה')"},
+        {"type": "measure", "ref": "levels[רמה 2, רמה 3].skipped='row time budget' (לא צולם)"}
+      ],
+      "child_impact_he": "ילד במחשב מכוון דד, לוחץ על הכפתור במתלה בעכבר ומאבד את הכיוון, כי יש לו רק עכבר אחד. המים לא זורמים והוא לא מבין למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "שורה נפרדת לעכבר ('החזיקו רווח כדי שהמים יזרמו') ויד-רמז על המקלדת, או מנגנון עכבר אחר (לחיצה ימנית מוחזקת).",
+      "retest_he": "רמה 2 במחשב, ילד בלי הסבר: מים זורמים בניסיון הראשון או השני.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שורת ההוראה ארוכה, שני צעדים, ונעלמת אחרי 5 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:225 (11 מילים, 5000ms)"},
+        {"type": "still", "ref": "phone/05-play-dadim-start.jpg (השורה כבר דוהה)"},
+        {"type": "still", "ref": "phone/15-play-early.jpg (אין שורה)"}
+      ],
+      "child_impact_he": "בן 9 לא יקרא 11 מילים בזמן. מי שלא קרא, נשאר בלי הוראה ובלי יד.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שתי שורות קצרות לפי השלב: 'גררו דד למושב' ואחר כך 'כוונו אל הכפות'. כל שורה נשארת עד שהצעד בוצע.",
+      "retest_he": "צילום אחרי 8 שניות בלי מגע: השורה של הצעד הנוכחי עדיין שם, עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:225 ('דד', 'מושב', 'קשת', 'כפות החרוטות', 'מתלה')"},
+        {"type": "still", "ref": "phone/02-ready.jpg"}
+      ],
+      "child_impact_he": "ילד לא יודע מה זה 'דד' ומה זה 'מושב'. הוא גם לא רואה דד על המסך, אז אין ממה ללמוד.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בפתיחה: הדד בסל מודגש עם תווית קטנה 'דד = ברז', והמושב מהבהב בעדינות. 'כפות החרוטות' מסומנות בטבעת הנחיתה.",
+      "retest_he": "צילום הפתיחה: הדד, המושב והכפות נראים ומזוהים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שריטה מורידה 20 נקודות, בלי אזהרה ובלי סימן לקצה הסיבוב",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:194 (חצי שנייה מעבר לטווח = hurt)"},
+        {"type": "code", "ref": "src/game/h135/kit12.js:13-17 (X.loss ורעידה)"},
+        {"type": "code", "ref": "src/game/h135/dadim-model.js:aim/scratch (טווח ±30°, אין ציור של הקצה)"}
+      ],
+      "child_impact_he": "ילד שגורר רחוק מדי כדי לנסות מקבל רעידה ומינוס בלי להבין שהגיע לקצה. זה ניקוד שלילי, נגד הכלל.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h135/kit12.js:13",
+      "fix_he": "קודם לראות את הקצה: הדד נעצר עם חריקה קלה ורעד; שריטה רק אחרי אזהרה, ובלי מינוס בניקוד (שריטה נראית במושב).",
+      "retest_he": "גרירה מעבר לטווח: יש אזהרה נראית לפני כל עונש, והניקוד לא יורד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין תיקון לדד שננעל לא טוב",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:78 (דד נעול לא נתפס)"},
+        {"type": "code", "ref": "src/game/h135/dadim.js:129 (ברמה 1 הרמת האצבע נועלת)"},
+        {"type": "code", "ref": "src/game/h113/acts.js:45 (pointercancel נחשב הרמה ונועל)"},
+        {"type": "code", "ref": "src/game/h135/dadim-model.js test (תיקון רק לעמדה יבשה)"}
+      ],
+      "child_impact_he": "ילד שהרים אצבע כדי לתפוס מחדש, או שקיבל הודעה בטלפון, ננעל על 'רגליים' או 'משטח'. אין דרך לנסות שוב בלי להתחיל הכול מחדש.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "נעילה רק בפעולה מכוונת (למשל לחיצה שנייה או החזקה), או הקשה כפולה על דד נעול שפותחת אותו שוב בלי עונש. pointercancel לא נועל.",
+      "retest_he": "לנעול על הרגליים ולנסות לפתוח שוב: אפשר, והניקוד מתעדכן לפי הנעילה האחרונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "האגודל מסתיר את הקשת והעמדות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.play.scriptLog: mouth [411,117], [399,124] (מרכז-עליון)"},
+        {"type": "still", "ref": "phone/16-play-mid.jpg (העמדות מתחת ומימין לפי הדד)"},
+        {"type": "guess", "ref": "אגודל ימין שמגיע מהצד הימני מכסה את האזור שבין פי הדד לעמדות"}
+      ],
+      "child_impact_he": "הנקודה לגרירה בראש המסך, באמצע, רחוק מהאגודלים. כשהאגודל עליה הוא מסתיר את המקום שבו המים נוחתים.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "כיוון בגרירה מכל מקום פנוי במסך (גרירה יחסית), לא רק על פי הדד.",
+      "retest_he": "בטלפון אמיתי: כיוון ליעד בלי שהאצבע מסתירה את טבעת הנחיתה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גופנים קטנים ויעדים צפופים בסרגל העליון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallEssentialText: תוויות 10.5px, 'המטרה' 11px"},
+        {"type": "measure", "ref": "profiles.phone.hud.tightGaps: מרווח 2px בין כפתורי הסרגל, שבבים בגובה 34px"}
+      ],
+      "child_impact_he": "תוויות קשות לקריאה בטלפון, ונגיעה בכפתור אחד פותחת לפעמים את השכן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px לפחות ויעדים 48px עם 8px מרווח, או להסתיר את הסרגל בזמן משחקון.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: אפס דגלי small-font ו-tight-gap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התנגשות זרמים נותנת 10 נקודות בלי הסבר",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h135/dadim.js:103 (רק צליל והתזה, בלי שורה)"}
+      ],
+      "child_impact_he": "הילד פגע בכפות וקיבל 10 במקום 40, ולא יודע שהסיבה היא שעמדה כבר קיבלה מים.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "שורה קצרה 'העמדה כבר קיבלה מים' וסימון העמדה הפנויה.",
+      "retest_he": "שני דדים לאותה עמדה: מופיע הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מכסה את העמדה התחתונה, וכפתור המטרה צמוד לשפת הכיור",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.dom.texts[line].box=[185,307,430,39]"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls[gm-pill jobs].box=[292,58,215,38]"},
+        {"type": "still", "ref": "phone/02-ready.jpg, phone640/02-ready.jpg"}
+      ],
+      "child_impact_he": "ברמות 2-3 העמדה השישית מוסתרת בהתחלה. נגיעה ליד שפת הכיור יכולה לפתוח את חלון המטרה במקום לכוון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "להעלות או להקטין את השורה כשהיא מכסה יעד, ולהזיז את כפתור המטרה מאזור העבודה בזמן משחקון.",
+      "retest_he": "צילום רמה 3 בטלפון: כל ששת העמדות גלויות.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בזמן הכיוון רואים קשת מים חיה וטבעת שמראה איפה המים ינחתו, והניסיון הראשון חינם. זה לימוד טוב דרך הידיים (dadim.js:200-205, :98-101).",
+    "worst": "אין סל ואין דד במסך, ויד-הרמז מצביעה מחוץ למסך: ילד אמיתי לא יכול להתחיל. הרובוט עבר רק כי נגע בקואורדינטות מחושבות.",
+    "prototype": "שורת הוראה אחת ארוכה לכל המשחקון, אין הסבר להתנגשות, ובמחשב מקש רווח שלא מוסבר.",
+    "needs_live": [
+      "לאשר בטלפון אמיתי שהסל אכן מחוץ למסך",
+      "נוחות האגודל בכיוון פי הדד בראש המסך",
+      "רמה 2 בטלפון: אגודל אחד מכוון ואגודל שני מחזיק, האם ילד בן 9 מצליח",
+      "רמה 2-3 במחשב עם מקש רווח",
+      "האם ילד נהנה וחוזר לשחק",
+      "עוצמת הצליל ותחושת הרטט"
+    ]
+  },
+  "sources_flags": [
+    {"claim_he": "השורה העליונה של הדדים לבוקר והתחתונה לערב, בירור על יומא לז, א", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'. הקוד מצטט את יומא לז, א (dadim-model.js:4-5); בגמרא שם מדובר על שנים עשר דדים כדי שיתקדשו שנים עשר כהנים יחד, ולא מצאתי חלוקה לשורות בוקר וערב.", "verified": false},
+    {"claim_he": "עמדות אבן עם כפות ידיים ורגליים חרוטות", "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה'. הקוד מסמן את המקום כהמחשה (grid.js:1916) אבל במשחק אין סימון כזה.", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של כיוון קשת מים עם טבעת נחיתה מובנת ויפה, אבל בטלפון ובמחשב הסל עם הדדים נמצא מחוץ למסך ויד-הרמז לא נראית, כך שילד לא יכול להתחיל. ההוראה ארוכה ונעלמת, המונחים לא מומחשים, יש ניקוד שלילי ואין דרך לתקן דד שננעל. במחשב ברמות 2-3 צריך מקש רווח שלא מוסבר."
+}

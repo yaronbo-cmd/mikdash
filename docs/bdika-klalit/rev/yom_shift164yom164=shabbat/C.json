@@ -1,0 +1,426 @@
+{
+ "row": "yom:shift164yom164=shabbat",
+ "reviewer": "C",
+ "itemType": "shift",
+ "scores": {
+  "1": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי (בתחנות השבת: פער בין שתי ידיים, תזמון לפי המשפט, מהירות נשיאה)",
+     "result": "pass",
+     "evidence": "code:src/game/h162/m-shabbat.js:31-56, :129-160"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (מסך כמעט שחור, רק שורת טקסט על השבת)"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "pass",
+     "evidence": "code:src/game/h162/m-shabbat.js:52 (40/20/10 לפי שבירות), :84"
+    },
+    {
+     "test_he": "תחנות השבת מגיעות לילד בכלל בקישור הזה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:49 + measure:profiles.phone.play.cards=['משמרת לימוד: השומר 🔥 💧 🐑']"
+    },
+    {
+     "test_he": "אין הקשה סתמית שמתקדמת",
+     "result": "fail",
+     "evidence": "code:src/game/h162/m-shabbat.js:80-84 (הקשה מוקדמת בלי עונש: הקשה רצופה תופסת כל שיא)"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "unknown",
+     "evidence": "guess (לא צולם סוף תחנה)"
+    },
+    {
+     "test_he": "אין זמן מת בין פעולות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:53 (ימי השבת נוספים בסוף כל המשמרת) + code:src/game/h164/pack164.js:177 (לוח היום 2 שניות)"
+    }
+   ]
+  },
+  "2": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית לקלט תוך 100ms",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=5 (הפשפש בלבד, לא תחנת שבת)"
+    },
+    {
+     "test_he": "אין נעילת קלט שהמכניקה לא מחייבת",
+     "result": "unknown",
+     "evidence": "guess (תחנות השבת לא צולמו)"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-shabbat.js PANIM on.swapped: snd starPop + buzz + sparks + pop"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-shabbat.js MUSAFS on.voice (מקהלה+ניצוצות) מול on.late (טקסט בלבד)"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h157/kit157.js:79"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)"
+    },
+    {
+     "test_he": "אין שני צלילי שיפוט באותו רגע",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.eventLog.sounds tGame 16509: perfect + good יחד"
+    }
+   ]
+  },
+  "3": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לחפץ שהשחקן פועל עליו יש נפח תלת־ממדי",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-shabbat.js PANIM draw: A.rr שולחן שטוח; code:src/game/h162/kit162.js:15-23 (לחם ובזיך = מלבן ועיגול דו־ממדיים)"
+    },
+    {
+     "test_he": "חומרים נבדלים (זהב, לחם, כסף)",
+     "result": "fail",
+     "evidence": "code:src/game/h162/kit162.js:15-23 (צבע מילוי בלבד)"
+    },
+    {
+     "test_he": "אפס placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-shabbat.js (🦴 לאברים, 🔥 ו-🗝 ככפתורים, 📯 🌾 🏪 🏠)"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (לוח היום נראה כפס לבן דק)"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-shabbat.js CHALUKA draw → person() דו־ממדי מ-voice162.js:59; MUSAFS frame מזיז kohenMesh בלי אנימציית עבודה"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)",
+     "result": "pass",
+     "evidence": "code:src/game/h162/m-shabbat.js:31 (לחם: גוש → שורות ובזיכים → אחיזה מתחלפת), :129-133 (חלוקה: 6/6 → רגל → 10/2)"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-shabbat.js CHALUKA draw (שורת ההסבר רק ברמה 1); m-shabbat.js:64 (נתיב ב אוטומטי רק ברמה 1)"
+    },
+    {
+     "test_he": "הרמות נראות בצילום",
+     "result": "fail",
+     "evidence": "measure:levels=[]"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "unknown",
+     "evidence": "guess (דורש בדיקה חיה)"
+    }
+   ]
+  },
+  "11": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל למגע, להצלחה, למושלם, לטעות ולסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h162/act-shabbat.js (pop/ui למגע, starPop להצלחה, thud/crack לטעות, fanfare/chime לסיום)"
+    },
+    {
+     "test_he": "הצליל ייחודי (לא אותו צליל לטוב ולרע)",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-shabbat.js PANIM on.shine='ui' וגם CHALUKA on.noHands='ui'; MUSAFS early: רטט בלי צליל"
+    },
+    {
+     "test_he": "אין הצטברות צלילים",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.eventLog.sounds tGame 16509: tap,tap,ui,perfect,good"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "unknown",
+     "evidence": "guess (לא נבדק בשכבת הצליל המשותפת)"
+    }
+   ]
+  },
+  "14": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמה עולה לפי כלל בעל המשחק",
+     "result": "pass",
+     "evidence": "code:src/game/h164/plan164.js:193 (רמה נפתחת אחרי 3 כוכבים)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h162/act-shabbat.js (כל התוצאה מצוירת על שכבת הקנבס הדו־ממדי ונעלמת בסוף)"
+    },
+    {
+     "test_he": "ביקור חוזר שונה ורואים שיפור",
+     "result": "unknown",
+     "evidence": "guess (שבת חוזרת כל שבוע לפי הלוח, cal162.js:35; לא צולם)"
+    },
+    {
+     "test_he": "הביקור הראשון מראה את תוכן השבת",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:49"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "בקישור של שבת ילד חדש לא מקבל אף תחנה של שבת",
+   "dim": 1,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:49"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/plan161.js:115"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/index.js:409"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.cards=['משמרת לימוד: השומר 🔥 💧 🐑 ...'] (בלי 🍞 🎶 🤲 ובלי שורת 📅)"
+    }
+   ],
+   "child_impact_he": "הקישור מוחק את השמירה, ולכן הילד מקבל משמרת לימוד. במשמרת לימוד הפונקציה חוזרת לפני שמוסיפה את ימי השבת. הוא קורא 'היום: השבת... לחם הפנים, המוסף', ואז מקבל סיור וכיור רגילים. ההבטחה לא מתקיימת.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:49",
+   "fix_he": "כשהיום נכפה ב-#yom164, להוסיף את תחנות היום גם למשמרת לימוד, או להתחיל את השורה עם שתי משמרות לימוד שכבר נעשו.",
+   "retest_he": "פותחים #shift164#yom164=shabbat משמירה נקייה: בכרטיס רואים 🍞 🎶 🤲 ואת שורת 📅, ומגיעים לתחנת לחם הפנים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ארבע תחנות השבת מצוירות בשכבה דו־ממדית: מלבנים, עיגולים ואמוג'י",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/kit162.js:15-23 (loaf = A.rr, bazich = A.disc)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js PANIM.draw (שולחן הזהב = A.rr #C9A23A)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js MUSAFS.draw (🦴 לאברים, person() דו־ממדי)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js CHALUKA.draw (🗝 כפתור, אנשים דו־ממדיים)"
+    }
+   ],
+   "child_impact_he": "השולחן, הלחם והבזיכים שהילד מזיז הם צורות שטוחות מעל העולם, ולא חפצים בהיכל. זה נראה כמו משחק טלפון זול ולא כמו המקדש. בפרוטוקול זה S1, אבל הורד ל-S2 כי אין צילום (לא הגענו לתחנה).",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js:27 (stationAct + act3d overlay)",
+   "fix_he": "לבנות את שולחן הזהב, שתים־עשרה החלות, הקנים והבזיכים כמודלים תלת־ממדיים בעולם; הקנבס רק לסימוני מגע.",
+   "retest_he": "צילום תחנת לחם הפנים ב-800×360: השולחן והחלות בנפח ובחומר, וניתן לזהות זהב מול לחם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקשה רצופה מנצחת במוסף שבת",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/m-shabbat.js:80-84"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js MUSAFS.claim (הקשה מוקדמת = רטט בלבד)"
+    }
+   ],
+   "child_impact_he": "הקשה מוקדמת לא עולה כלום. ילד שמקיש בלי הפסקה בצד הנכון יקבל 'קול נוסף' (40) בכל שיא בלי להקשיב לשיר. ברמה 1 נתיב ב נעשה לבד, כך שנשארת הקשה אחת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "הקשה מוקדמת מבטלת את התפיסה הבאה של אותו נתיב (הכלי 'נשמט' לרגע), או חלון תפיסה קצר שנפתח רק מהשיא.",
+   "retest_he": "בוט שמקיש כל 100ms מקבל 20 ולא 40.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לוח היום, הסימן היחיד של שבת בעולם, נראה כפס לבן דק ובחושך",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/world162.js:25 (BoxGeometry 3.2×1.6)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:176-177"
+    }
+   ],
+   "child_impact_he": "הילד לא רואה שום דבר שבתי במקדש. רואה קיר כהה, כבשים חתוכים מקיר, ושורת טקסט למטה. ההבדל בין שבת לחול הוא רק מילים.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h164/pack164.js:173",
+   "fix_he": "לכוון את מצלמת הלוח כך שהלוח ממלא שליש מסך ומואר, ולהוסיף סימני שבת בעולם (לחם חם על השולחן, משמר נכנס בשער).",
+   "retest_he": "צילום רגע לוח היום בטלפון: הכיתוב קריא על הלוח עצמו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "תחנות השבת נדחקות לסוף המשמרת",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:53 (s.seq.push(...items))"
+    }
+   ],
+   "child_impact_he": "גם כשהשבת נכנסת, הילד עושה קודם את כל תחנות התפקיד הרגיל, ורק בסוף מגיע ללחם הפנים. ביום שכל עניינו שבת, החוויה מתחילה בשגרה.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:53",
+   "fix_he": "לשלב את תחנת היום בסדר העבודה האמיתי (למשל המוסף אחרי התמיד) או להציע לפתוח בה.",
+   "retest_he": "בכרטיס המשמרת של שבת, תחנת שבת ראשונה מופיעה לפני האחרונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אותו צליל לסימן טוב ולטעות, ושתי טעויות שקטות",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js PANIM on.shine='ui', CHALUKA on.noHands='ui'"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js MUSAFS.claim early → buzz בלבד"
+    }
+   ],
+   "child_impact_he": "במחשב אין רטט, ולכן הקשה מוקדמת במוסף לא משמיעה כלום. צליל 'ui' משמש גם אזהרה וגם 'אין ידיים'.",
+   "systemic": true,
+   "layer": "sound",
+   "shared_code": "src/game/h160/kit160.js:27",
+   "fix_he": "צליל טעות רך אחד משותף לכל התחנות, וצליל אזהרה נפרד לפער בלחם.",
+   "retest_he": "יומן הצלילים: לכל רגע טעות יש שם צליל משלו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "'מושלם' ו'טוב' נשמעים באותו רגע",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.eventLog.sounds tGame 16509: tap, tap, ui, perfect, good"
+    }
+   ],
+   "child_impact_he": "חמישה צלילים בבת אחת. הילד לא שומע אם היה מושלם או טוב.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h109/director.js:890",
+   "fix_he": "צליל שיפוט אחד לכל רגע: perfect מבטל את good.",
+   "retest_he": "ביומן אין perfect ו-good באותו tGame.",
+   "needs_live": false
+  },
+  {
+   "title_he": "משובי טקסט ארוכים באמצע פעולה בשתי ידיים",
+   "dim": 2,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h162/act-shabbat.js PANIM on.break ('טפח שלם של זהב חשוף: הלחם החליק מעט אחורה. סוגרים')"
+    }
+   ],
+   "child_impact_he": "שתי האגודלים על המסך והעין על הפער; משפט של 9 מילים לא נקרא. הלחם הזז אחורה מספיק.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "מילה אחת או בלי מילים, והחומר עצמו מראה את הטעות.",
+   "retest_he": "כל pop בתחנה עד 4 מילים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור 'יוצאים לעבודה' לא נלחץ בהקשה אמיתית בטלפון",
+   "dim": 12,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.unpressable=[{button:'יוצאים לעבודה',pointerEvents:'none',topElement:'CANVAS'}]"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-shift-card.jpg"
+    }
+   ],
+   "child_impact_he": "אם זה קורה גם לילד, הוא נתקע מול הכרטיס. ייתכן שזה רק תזמון של הרובוט (הכרטיס עוד נכנס).",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h164/pack164.js:156",
+   "fix_he": "לוודא שהכרטיס מקבל pointer-events ברגע שהוא נראה, ושאין קנבס מעליו.",
+   "retest_he": "הקשה אמיתית על הכפתור שנייה אחרי הופעת הכרטיס מתחילה את המשמרת.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "המכניקות של שבת בקוד חכמות ומבוססות מקור: שתי ידיים שמחליפות לחם בלי לחשוף זהב, ומקהלה שנבנית מתזמון.",
+  "worst": "ילד שנכנס לקישור של שבת לא מקבל אף תחנה של שבת, רק משמרת לימוד רגילה ושורת טקסט.",
+  "prototype": "כל ארבע תחנות השבת מצוירות במלבנים, עיגולים ואמוג'י על שכבה שטוחה, ולוח היום בעולם לא קריא.",
+  "needs_live": [
+   "האם ילד מבין את מחוות שתי הידיים בלחם הפנים",
+   "תחושת המשקל של ערימת החלות בנשיאה",
+   "האם השיר נשמע מספיק כדי לתזמן בו",
+   "עוצמת הצלילים",
+   "האם הכפתור 'יוצאים לעבודה' נתקע במכשיר אמיתי",
+   "האם ילד ירצה לחזור לשבת הבאה"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "בקוד יש לשבת מכניקות טובות עם משתנים אמיתיים ורמות שמוסיפות כללים מהמשנה. אבל הקישור נותן לילד חדש משמרת לימוד בלי אף תחנת שבת, והתחנות עצמן מצוירות דו־ממדית. לא מאושר."
+}

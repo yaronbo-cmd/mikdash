@@ -1,0 +1,252 @@
+{
+  "row": "b159:b164=dam1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שני כפתורי רגל בפינות); code:src/game/h159/act-stations3.js:154; code:src/game/h159/act-stations3.js:155 (הזרם והמזרק מצוירים כשכבה דו־ממדית, לא בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:154 (כפתור ברדיוס 46 = קוטר 92); measure:profiles.phone.hud.smallTargets (צ'יפים עליונים 34px, אבל הם לא חלק מהמשחקון)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:127 (נגיעה נתפסת רק בחצי השמאלי) + :134 (המזרק מוגבל ל־±156px מהמרכז); נגיעה על המזרק כשהוא מימין למרכז לא עושה כלום" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:126 (שתי אצבעות בשני החצאים = כפיתת שתי הרגליים) + :129 (כל אצבע = משיכת זריקה); code:src/game/h139/act3d.js:154 (הקנבס תופס הכול, הצביטה למבט על חסומה, shared.md §2)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:137; code:src/game/h139/act3d.js:157 (pointercancel = up)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:39,134 (הזרם נע בין x≈317 ל־483 בטלפון 800; האגודל השמאלי צריך להגיע לאמצע ומעבר לו); still:phone/07-end-budget.jpg (יד הרמז בפינה, הזרם באמצע)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (קו הזרם האדום עובר מעל פס 'עד כאן בנוי המשחק' והסרגל העליון)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:151 (עקדה 7 מילים, הולכה 9, זריקה 11)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:154-166 (יד רק בקבלה ובשיריים; אין יד בעקדה ובזריקה, השלב הקשה); still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (היד מצביעה על פינה שמאלית, אבל צריך לגרור לאמצע המסך); code:src/game/h159/act-stations3.js:169-172 (אין שום הדגמה של 'משיכה סביב הקרן')" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/07-play-early.jpg ('שני האגודלים' במחשב עם עכבר); code:src/game/h159/act-stations3.js:157-165 (בזריקה לא מסומן איפה מתחילים ולאן מושכים); still:phone/05-play-early.jpg (רגלי הכבש מוסתרות מאחורי הכהן)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/m-dam.js:48-49 + act-stations3.js:138-149 (אין תגובה לאירוע received: קבלה גרועה = '+10' בלבד, והמזרק מתמלא בשקט ל־60%); code:src/game/h159/act-stations3.js:157-165 (המשיכה לא משאירה שובל ולא דם על הקיר; 'דופן אחת חסרה' מקבלת רק צליל ui ונקודה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:122 (פסול: חזרה לזריקה תוך 1.6 שניות, טוב); code:src/game/h159/m-dam.js:41-51 (הזרם רץ פעם אחת כ־10 שניות, אין ניסיון חוזר לקבלה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-dam.js:88 (פסול נותן +10, לא מינוס); הזרם החולף הוא לחץ זמן קל בלבד" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106-116 (עכבר = אצבע אחת) + code:src/game/h159/act-stations3.js:126,137 (עזיבה מבטלת את הרגל): במחשב אי אפשר להחזיק שתי רגליים יחד; measure:profiles.pc.play.internalCalls=true (הרובוט עבר את העקדה בקריאה פנימית)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:phone/05-play-early.jpg; still:phone/07-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות הסרגל העליון 10.5px, גלויות גם בזמן המשחקון); code:src/game/h139/act3d.js:177 (שורת רמז ארוכה מתכווצת עד 11px); תוויות המשחקון עצמו 13-15px (act-stations3.js:160,163)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על פס כהה); הערה: חוט אדום כהה #C0302A על רצפה כהה, guess לגבי קריאות בשמש" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:142,159 (החוט רועד + רטט + צליל crack כשמתקרבים); :162 (✓ מול ·)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/h159/act-stations3.js:158 (רעד של 4px בתדר ~6Hz: תנועה, לא הבהוב; דורש בדיקה חיה)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:151 (טון מכבד, אבל 'על שתי הדפנות, מתחת לחוט האדום', 'השיריים על יסוד דרום' לא מובנים לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:140-163 (עקדה, מסך הפשתן, מזרק, חוט הסיקרא, קרן מזרחית־צפונית, הממונה, פסול, יסוד, שיריים: אף אחד לא מומחש; רק אימוג'י רגל לעקדה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:103-168 (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h159/m-dam.js:4 + still:phone/06-play-mid.jpg (השחיטה מאחורי מסך, דם כהה בלי התזה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לעבור את העקדה: צריך להחזיק שתי רגליים יחד, ולעכבר יש אצבע אחת",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:126" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:137" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-116" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.internalCalls=true; scriptLog 'phase akeda' → 'phase screen' בלי קלט (inputCount=0)" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ על רגל אחת, עוזב, לוחץ על השנייה, והראשונה נפתחת שוב. הוא נתקע בצעד הראשון ולא מגיע לדם בכלל. השורה אומרת 'שני האגודלים' ואין לו אגודלים.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב (pointer:fine): לחיצה על רגל נועלת אותה עד שהשנייה נלחצת, או מקשים (A ו־L) לשתי הרגליים. לבדוק כל משחקון act3d שדורש שתי אצבעות בו בזמן.",
+      "retest_he": "במחשב בעכבר בלבד, #b164=dam1: לעבור עקדה ולהגיע לקבלה בלי קריאות פנימיות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בקבלה המזרק לא נשמע לאצבע: נגיעה רק בחצי השמאלי, והזרם נע עד ימין המרכז",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:127" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:134" },
+        { "type": "code", "ref": "src/game/h159/m-dam.js:39" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד נוגע במזרק כשהוא מעט מימין לאמצע, ושום דבר לא קורה. יד הרמז מראה פינה שמאלית, אבל שם המזרק נעצר רחוק מהאצבע. כדי לתפוס את הזרם האגודל השמאלי צריך לחצות את כל המסך.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לתפוס את המזרק בנגיעה עליו (או בכל מקום), להזיז אותו יחסית לתנועת האצבע ולא למיקום המוחלט, ולהעביר את יד הרמז אל המזרק עצמו.",
+      "retest_he": "בטלפון 800×360: נגיעה על המזרק בכל מיקום שלו מזיזה אותו; תפיסת 90% מהזרם באגודל אחד בלי לחצות את המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזריקה, הצעד העיקרי, בלי הדגמה ובלי שובל: הילד לא יודע מה זה 'משיכה סביב הקרן'",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:151 (zerika: 11 מילים)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:157-165 (אין A.hand ואין ציור של המשיכה)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:169-172" },
+        { "type": "code", "ref": "src/game/h159/m-dam.js:73-79 (אין גבול תחתון: משיכה אופקית נמוכה מקבלת 40)" }
+      ],
+      "child_impact_he": "המצלמה עוברת לפינת המזבח, יש קו אדום ומילים 'על שתי הדפנות'. הילד לא יודע איפה להתחיל ולאן למשוך, והאצבע לא משאירה שום סימן. אם הצליח, זה במקרה (משיכה נמוכה מצליחה תמיד), ואם נכשל, אין לו מה לתקן.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h159/kit159.js:37 (רק שורת טקסט; אין יד בגלים 4-8 לפי shared.md §5)",
+      "fix_he": "יד שמדגימה תנועת Γ סביב הפינה, שובל דם כהה על שתי הדפנות בזמן המשיכה, ואזור יעד ירוק מתחת לחוט (כלל 59). ההדגמה נעלמת אחרי משיכה נכונה.",
+      "retest_he": "ילד בן 9 בלי הסבר: מתנה ראשונה נכונה עד הניסיון השלישי; בצילום רואים שובל על שתי הדפנות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קבלה גרועה לא מוסברת: רק '+10', המזרק מתמלא בשקט, ואין ניסיון חוזר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-dam.js:48-50" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:138-149 (אין handler ל־received)" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:155 (הזרם שלא נתפס נעלם באוויר)" }
+      ],
+      "child_impact_he": "הילד פספס חצי מהזרם, רואה מספר קטן, והמזרק בכל זאת חצי מלא. הוא לא יודע שטעה ולא יכול לנסות שוב.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "מילה ברורה לפי האחוז ('תפסתם חצי'), טיפות שנופלות לרצפה ליד המזרק כשהוא לא מתחת, ומילוי שמראה בדיוק כמה נתפס.",
+      "retest_he": "קבלה בכוונה ב־50%: מופיעה מילה, רואים את ההחמצה, והמילוי תואם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעקדה לא רואים את הרגליים: הכהן עומד מול הכבש, והכפתורים בצדי המסך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:110-112 (הכהן ב־ring+2 בין המצלמה לכבש; הכבש לא מגיב לכפיתה)" }
+      ],
+      "child_impact_he": "כתוב 'כפתו את שתי הרגליים' אבל הילד רואה גב של כהן. הוא לוחץ על שני עיגולים בפינות ולא רואה שום חבל ושום רגל מתקפלת. זה מרגיש כמו כפתור, לא כמו עבודה.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את הכהן לשליש השמאלי (כלל 13), לקרב את המצלמה אל רגלי הכבש, ולתת לכל אגודל לגרור רגל אמיתית אל חברתה עם חבל שנקשר.",
+      "retest_he": "צילום עקדה בטלפון: רגלי הכבש בפריים ולא מוסתרות; הרגל זזה בזמן ההחזקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בתוך המשחקון עושה מהלך במקום זום",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:126,129" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-157" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את המזבח מלמעלה כופת בטעות את הכבש, או מתחיל שתי זריקות בבת אחת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:154 (shared.md §2: צביטה חסומה על קנבס act3d)",
+      "fix_he": "בשכבת act3d: שתי אצבעות שמתקרבות או מתרחקות מהר עוברות לבמאי כצביטה ולא נתפסות כמהלך.",
+      "retest_he": "צביטה בכל שלב של #b164=dam1 בטלפון: המצלמה יוצאת למבט על, ושום שלב לא מתקדם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות הוראה ארוכות, ובמחשב הן מדברות על אגודלים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:151" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא קורא 11 מילים באמצע תנועה. במחשב 'שני האגודלים' ו'שמאל/ימין' לא אומרים לו מה ללחוץ.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h159/kit159.js:37",
+      "fix_he": "עד 5 מילים לשלב ('כפתו שתי רגליים', 'שימו את המזרק מתחת', 'משכו סביב הפינה'), ונוסח נפרד לעכבר.",
+      "retest_he": "ספירת מילים בכל שלב; צילום מחשב בלי המילה 'אגודל'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: מזרק, חוט הסיקרא, קרן מזרחית־צפונית, יסוד, שיריים, הממונה, פסול",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:140-165" }
+      ],
+      "child_impact_he": "הילד קורא מילים שלא שמע אף פעם, ואף אחת מהן לא מסומנת על חפץ. 'השיריים על יסוד דרום' לא אומר לו כלום.",
+      "systemic": true, "layer": "content",
+      "shared_code": null,
+      "fix_he": "כל מונח מופיע פעם ראשונה כתווית על החפץ בעולם (חץ אל המזרק, אל החוט, אל הפינה, אל היסוד), ובהוראה עצמה מילה פשוטה.",
+      "retest_he": "בכל שלב: כל מונח שבהוראה מסומן על חפץ גלוי במסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 לא כוללת הולכה ויש בה מתנה אחת, אבל הכותרת והיעד מבטיחים 'הולכה' ו'ארבע מתנות'",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-dam.js:24,50" },
+        { "type": "code", "ref": "src/game/h159/plan159.js:49" }
+      ],
+      "child_impact_he": "הילד מחכה ללכת עם המזרק ולזרוק ארבע פעמים, והמשחקון נגמר אחרי משיכה אחת. זה מרגיש קצר ולא גמור.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ליישר את הכותרת והיעד לכל רמה, או להוסיף ברמה 1 את המתנה השנייה עם עזרה.",
+      "retest_he": "רמה 1: הכותרת והיעד תואמים את מה שקורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן: תוויות הסרגל 10.5px גלויות במשחקון, ורמז ארוך מתכווץ עד 11px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (gm-db font 10.5)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" }
+      ],
+      "child_impact_he": "בטלפון התוויות למעלה קשות לקריאה, ושורת רמז ארוכה נעשית זעירה בדיוק כשצריך אותה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לקצר את הרמזים במקום לכווץ (מינימום 16px), ולהסתיר את סרגל העליון בזמן משחקון.",
+      "retest_he": "מדידת גופנים בטלפון בזמן משחקון: אין טקסט חיוני מתחת ל־16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזרם האדום מצויר מעל הסרגל העליון ולא יוצא מהמסך שבעולם",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:155 (y−160 = 20px מראש המסך בטלפון)" }
+      ],
+      "child_impact_he": "קו אדום חותך את הכפתורים למעלה, ולא ברור שזה דם שיוצא מאחורי המסך.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לצייר את הזרם בעולם, מפתח המסך אל המזרק, מתחת לאזור ה־HUD.",
+      "retest_he": "צילום קבלה בטלפון: הזרם לא נוגע בסרגל ויוצא מהמסך.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכישלון בזריקה רך ומהיר: החוט רועד ומזמזם לפני שחוצים אותו, וברמה 1 הממונה 'תופס את היד' עם משפט ברור; אחרי פסול חוזרים תוך 1.6 שניות בלי ניקוד שלילי (act-stations3.js:142-145, :122).",
+    "worst": "במחשב אי אפשר לעבור את העקדה (שתי החזקות עם עכבר אחד), ובטלפון הזריקה, הלב של המשחקון, בלי הדגמה ובלי שובל, כך שהילד לא יודע מה לעשות ולא רואה מה עשה.",
+    "prototype": "הקבלה כולה שכבה דו־ממדית (קו אדום ומלבן צהוב עם אימוג'י) מעל עולם כהה; הכבש לא מגיב לכפיתה; אין דם על המזבח אחרי הזריקה.",
+    "needs_live": [
+      "האם שני אגודלים מחזיקים יחד בטלפון אנדרואיד אמיתי בלי שהדפדפן מפרש צביטה",
+      "נוחות האגודל השמאלי במעקב אחרי הזרם באמצע המסך",
+      "האם ילד בן 9 מבין 'משיכה סביב הקרן' בלי הסבר",
+      "קצב הרעד של החוט (~6Hz) ונוחות לעין",
+      "עוצמת הצלילים והרטט (crack, buzz 30/60)",
+      "רמות 2 ו־3 לא צולמו (נדלגו בתקציב הזמן): הולכה, שיריים ורוח"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמות 2-3 מופיעה המילה 'פסול' על זריקה מעל החוט, בעוד שהערת המקורות באיפיון קובעת שהדין עוד לא אומת ושאין להשתמש במילה עד אז",
+      "rule_or_source": "docs/specs/zerikat-dam-he.md:65 – 'עד שאאמת: חיווי אדום \"מעל החוט — לא כאן\" וניסיון חוזר חינם, בלי המילה \"פסול\"'; code:src/game/h159/act-stations3.js:144",
+      "verified": false
+    },
+    {
+      "claim_he": "'מביאים כבש אחר' אחרי זריקה מעל החוט: טענה הלכתית/מעשית בלי מקור בקוד או באיפיון",
+      "rule_or_source": "klalim-he.md כלל 37 ('כל טענה עם מקור'); code:src/game/h159/act-stations3.js:144; m-dam.js:13",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (עקדה, קבלה, זריקה מתחת לחוט), אבל במחשב היא נתקעת כבר בעקדה כי צריך שתי החזקות בו בזמן. בטלפון המזרק לא נשמע לאצבע בקבלה, והזריקה בלי הדגמה, בלי שובל ועם מונחים שלא מוסברים, כך שילד בן 9 לא יבין מה לעשות ולמה נכשל. לא מאושר."
+}

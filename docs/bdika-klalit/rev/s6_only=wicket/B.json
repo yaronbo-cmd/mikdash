@@ -1,0 +1,198 @@
+{
+  "row": "s6:only=wicket",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה מעגלית סביב טבעת מסובבת אותה", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[*].firstStateChange.what=act.a/act.b, dGameMs 49–250" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true, distRatio=14.45; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=31.7; code:src/game/h109/director.js:338 (contextmenu נחסם)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (רק Esc ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת: המכניקה עובדת טוב בעכבר", "result": "fail", "evidence": "code:src/game/h128/wicket.js:103 + src/game/h128/model.js:721-724 (טבעת אחת בכל פעם, עד 14° הפרש); measure:profiles.pc.play.timedOut=true אחרי 170 שניות ו-60 גרירות בלי סיום" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "unknown", "evidence": "guess: אין setPointerCapture ואין טיפול ב-blur (grep ב-src/game/h109/director.js ו-src/game/h113/acts.js); שחרור מחוץ לחלון לא נבדק" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:phone640/02-ready.jpg, still:pc/02-ready.jpg" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, distRatio=1; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg (הפשפש במרכז אחרי 31°)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, היעד בפריים והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/11-end-budget.jpg (המשקוף והסף, לשם נכנסים הבריחים, מחוץ לפריים, וכמוסת המטרה מכסה את הבריח העליון); still:phone/02-ready.jpg (הפשפש כ-12% מהרוחב, הטבעות קטנות); code:src/game/h128/wicket.js:42 (הכוהן מוסתר: עובר)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills 07–11 cam.pos זהה [-11,17.6,-11]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1050 (pullBack בכל סוף משחקון); לא צולם כי הרובוט לא סיים" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h128/model.js:705-735 (אין גוף חופשי: רק זוויות טבעות ומסילת בריח)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: בנאים נוספים רק ברמת שני הפשפשים (src/game/h128/wicket.js:58) ולא צולמו" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h128/wicket.js:81 (הטבעת עוקבת 1:1 אחרי הסמן, בלי התמדה ובלי התנגדות, חוץ מהחסימה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:exploit.anyGain=false (spam-taps, drag-outside, cancel-mid-action, camera-during-action); code:src/game/h128/model.js:721-733 (נעילה רק כששתי הטבעות ב-720°)" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (שני הפשפשים בצדי שער ניקנור)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h128/world.js:378,399 (הפשפש נבנה נעול מהשמירה אם המשימה גמורה); אין צילום סיום כי measure:profiles.pc.play.ended=false" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "unknown", "evidence": "code:src/game/h128/wicket.js:193-197 (end מסיר את דגם המשחקון ואת הבנאים, והעולם בונה מחדש פשפש נעול); אין כלים או פיגומים במשחקון; אין צילום סוף" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, scoreKept=true, restartedClean=true" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; כניסה חוזרת אחרי סיום לא נבדקה (exploit.reentry מפנה לשדה שלא קיים)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא מתגמלות", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta כולו 0, stuck.nextTapTaken=true" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true; still:phone/12-edge-reload.jpg" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry חסר; הרובוט לא סיים את המשחקון" },
+        { "test_he": "שחרור עכבר מחוץ לחלון לא משאיר טבעת אחוזה", "result": "unknown", "evidence": "guess: src/game/h109/director.js (if (ptr.down) return, בלי pointer capture ובלי blur)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעכבר המכניקה של שני אגודלים הופכת לכ-50 גרירות קטנות לסירוגין",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:103" },
+        { "type": "code", "ref": "src/game/h128/model.js:698,721-724" },
+        { "type": "measure", "ref": "profiles.pc.play.timedOut=true, ms=170217, inputCount=60, scriptLog: הבוט הגיע ל-604° מתוך 720°" }
+      ],
+      "child_impact_he": "בעכבר אפשר לסובב רק טבעת אחת, וכל טבעת יכולה להקדים את השנייה רק ב-14°. כדי להגיע לשני סיבובים מלאים צריך בערך 50 גרירות מעגליות קטנות, שמאל-ימין-שמאל. ילד בן 13 ירגיש עבודת פס ייצור ולא מיומנות. גרירה אחת גדולה מדי נתקעת וחורקת.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h113/acts.js:17 (MOUSE)",
+      "fix_he": "בעכבר: הבנאי מסובב את הטבעת השנייה בעקבות השחקן (כמו השומר ברמת שני הפשפשים, model.js:749-756), והאתגר הוא קצב אחיד. אפשרות אחרת: כפתור ימני לטבעת הימנית ושמאלי לשמאלית.",
+      "retest_he": "במחשב 1600×900: לנעול את הפשפש הצפוני בעכבר בפחות מ-15 גרירות ובפחות מדקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המקלדת לא עושה כלום במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על חצים, רווח או Esc ולא קורה כלום. אין דרך במקלדת להתרחק, לחזור לעבודה או לעצור.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "בבמאי: חצים או WASD להסתכלות, +/- לזום, רווח או Esc לחזרה לעמדת העבודה, בכל המשחקונים.",
+      "retest_he": "בכל משחקון במחשב: חצים מזיזים את המבט, Esc מחזיר לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה לזום החוצה לא עובדת כשהאצבעות על הדלת",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].change.distRatio=1" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:75 (אחיזה ברדיוס 130 פיקסלים לפחות)" },
+        { "type": "code", "ref": "src/game/h109/director.js:426 (act.holds מבטל צביטה)" }
+      ],
+      "child_impact_he": "בטלפון, שתי אצבעות שנוגעות קרוב לפשפש נתפסות כאחיזה בטבעות, והמצלמה לא מתרחקת. הילד לא מצליח לראות את העולם מתוך המשחקון.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:426",
+      "fix_he": "לזהות צביטה לפי שתי אצבעות שמתקרבות זו לזו גם כשהן על אחיזות, או להקטין את רדיוס האחיזה ברמה של טבעות בודדות.",
+      "retest_he": "בטלפון 800×360: צביטה מ-300 ל-60 פיקסלים במרכז המסך מרחיקה את המצלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעד הבריחים (משקוף וסף) מחוץ לפריים, וכמוסת המטרה מכסה את הבריח העליון",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/11-end-budget.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הבריח העליון עולה אל מתחת לכמוסת 'המטרה' ויוצא מהמסך, והתחתון יורד אל קצה התמונה. הילד לא רואה את הרגע שבו הבריח נכנס למקומו, וזו בדיוק התוצאה שלו.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להרחיק מעט את הצילום (CAM.wicketN) כך שהמשקוף והסף ייכנסו לפריים, ולהזיז או להקטין את כמוסת המטרה בזמן משחקון.",
+      "retest_he": "צילום אמצע וסוף במחשב ובטלפון: קצות שני הבריחים, המשקוף והסף גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה בעכבר מבטיחה בנאי שמחזיק את הטבעת השנייה, ואין כזה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/wicket.js:175" },
+        { "type": "code", "ref": "src/game/h128/wicket.js:58 (בנאים רק ברמת שני הפשפשים)" }
+      ],
+      "child_impact_he": "הילד מחכה שמישהו יעזור עם הטבעת השנייה. אף אחד לא עוזר, והטבעת הראשונה נתקעת אחרי 14°.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ליישר את השורה עם ההתנהגות, או לממש את הבנאי (ראו הממצא הראשון).",
+      "retest_he": "קריאת השורה במחשב מול מה שקורה בגרירה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעבר הסמן דרך מרכז הטבעת גורם לקפיצה של עד 180°",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/wicket.js:79-81" } ],
+      "child_impact_he": "קרוב למרכז הטבעת (פחות מ-14 פיקסלים) הזווית לא מתעדכנת. כשהסמן יוצא בצד השני נרשם פתאום חצי סיבוב, והטבעת נתקעת וחורקת בלי שהילד עשה טעות.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לעדכן את f.ang גם בתוך האזור המת, או לא לספור תנועה שנכנסה לאזור המת.",
+      "retest_he": "גרירה שעוברת דרך מרכז הטבעת לא מוסיפה יותר מכמה מעלות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לטבעת ולבריח אין משקל: הטבעת עוקבת אחרי הסמן אחד לאחד",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/wicket.js:81, src/game/h128/model.js:723" } ],
+      "child_impact_he": "בריח ברזל כבד מרגיש כמו כפתור במסך. אין איחור, אין התנגדות ואין גלישה. רק החסימה בקצה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "התנגדות קלה שעולה ככל שהבריח מתקדם, והאטה קצרה אחרי שחרור.",
+      "retest_he": "בדיקה חיה: האם ילד מרגיש שהבריח כבד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב: 976 אלף משולשים בטלפון, 1.95 מיליון במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=219, triangles=975858" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=419, triangles=1948378" }
+      ],
+      "child_impact_he": "בטלפון ישן המשחקון עלול לגמגם, גם שעל המסך רק דלת אחת. זה מגיע מהעולם שסביב ולא מהפשפש.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "בזמן משחקון סגור (close: true): להסתיר או להוריד רמת פירוט לעולם שמחוץ לפריים.",
+      "retest_he": "renderer.info בזמן המשחקון בטלפון: פחות מ-500 אלף משולשים; FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בגלגלת המשחקון נעצר כבר בהרחקה בינונית, בלי כפתור חזרה גלוי",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.play=false, backWayShown=null" }
+      ],
+      "child_impact_he": "אחרי חמש תנועות גלגלת מופיע 'המשחק ממתין · התקרבו כדי להמשיך', ואין כפתור חזרה. הגלגלת קדימה כן מחזירה בדיוק.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:392-398",
+      "fix_he": "להציג '↩ חזרה לעבודה' גם כשהמבט מחוץ לאזור המשחק ולא רק במבט העל.",
+      "retest_he": "במחשב: חמש תנועות גלגלת אחורה, ואז יש כפתור חזרה גלוי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת חוזר בדיוק לאותה עמדה בלי לאבד מצב, והמשחקון לא נשבר מהקשות מהירות, מביטול גרירה או מרענון. שום ניסיון ניצול לא נתן ניקוד.",
+    "worst": "בעכבר צריך כ-50 גרירות קטנות לסירוגין כדי לנעול פשפש אחד. הבוט לא סיים גם אחרי כמעט שלוש דקות.",
+    "prototype": "דלת שטוחה מקופסאות, טבעות שמסתובבות אחד לאחד בלי משקל, והבריחים נכנסים למקום שאינו בפריים.",
+    "needs_live": [
+      "כמה זמן לוקח לילד לנעול את הפשפש בעכבר, והאם הוא מוותר",
+      "תחושת משקל של הבריח",
+      "שחרור עכבר מחוץ לחלון באמצע גרירה",
+      "FPS בטלפון אמיתי עם כמיליון משולשים",
+      "צילומי סוף: הפשפש נעול בעולם אחרי המשחקון ואחרי טעינה (כלל 69)",
+      "כניסה חוזרת אחרי סיום ותגמול כפול",
+      "רמות 2 (פשפש דרומי, בריח יבש) ו-3 (שני פשפשים) לא צולמו"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המצלמה בגלגלת והיציבות טובות, ואי אפשר לנצל את המשחקון. אבל בעכבר המכניקה הופכת לעשרות גרירות קטנות לסירוגין, אין מקלדת, וצביטה על הדלת לא מרחיקה. יעד הבריחים מחוץ לפריים, וסיום המשחקון לא צולם, ולכן כלל 69 והשמירה נבדקו רק בקוד."
+}

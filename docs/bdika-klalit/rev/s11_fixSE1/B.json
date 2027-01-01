@@ -1,0 +1,211 @@
+{
+  "row": "s11:fixSE1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: הרמה, גרירה והנחה של חלוק", "result": "unknown", "evidence": "measure:play.drivenBy=none (לרובוט אין נגן ל-fix, אף חלוק לא הורם)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "סיבוב חלוק מוחזק בעכבר (הגלגלת לפי הקוד של המשחקון)", "result": "fail", "evidence": "code:src/game/h109/director.js:390 (wheel ב-capture עם stopImmediatePropagation) מול code:src/game/h134/orez.js:183,363" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (yaw 0→0.576); code:src/game/h109/director.js:338" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (חיצים, WASD, רווח, Esc: reacted=false); R/F קיימים רק בקוד, code:src/game/h134/orez.js:184, ואין שום רמז על המסך" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (השורה מדברת על אצבעות; אין הוראה לעכבר)" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].after.dist=4.6 stateKept=true; still:phone/03-pinch-zoom-out.jpg (כפתור 'חזרה לעבודה')" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי תקיעה ובלי חיתוך", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כל החפצים שאפשר לגעת בהם בתוך המסך", "result": "fail", "evidence": "still:pc/02-ready.jpg (טור החלוקים השמאלי חתוך בקצה המסך ב-1600x900); code:src/game/h134/orez.js:31 TRAY_U=-1.34" },
+        { "test_he": "החפץ הפעיל בגודל טוב (המסגרת כ-57% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg; code:src/game/h134/orez.js:359 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h109/director.js:390-396 (גלגלת בזמן שחלוק מוחזק מזיזה את המצלמה; אין בדיקה של act.holds)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h134/orez.js:283 film() (eye 3.2 אחורה, 3.4 למעלה); אין צילום סיום: still:pc/10-end-noresult.jpg" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h134/orez.js:203 drop() על משבצות; fits() ו-cellsOf בקוד orez-model.js" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/02-ready.jpg (חלוקים בסל על הרצפה); אין צילום של חלוק מוחזק או מונח" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h134/orez.js:312 OK.LIFT_LAG (הרמה באיחור); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:exploit.anyGain=false; code:src/game/h134/orez.js:234 tryClose דורש canClose (92 משבצות, אין רופף)" },
+        { "test_he": "הנחה שקורית בגלל שינוי מצלמה לא נחשבת כהנחה מכוונת", "result": "fail", "evidence": "code:src/game/h109/director.js:478 (pointerup מגיע ל-act.up גם כשהמצלמה רחוקה) + code:src/game/h134/orez.js:196 letGo/poseOf לפי המצלמה הנוכחית" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h134/orez.js:30 BOOK.s11.horns[c]; still:pc/03-wheel-out.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h134/orez.js:270 HC.layers נשמר; אין צילום סיום כי הרובוט לא שיחק (measure:play.h109bot='no player for fixSE')" },
+        { "test_he": "כלל 69: המלבן, סיר הזפת והצוות יורדים בסוף ורק הקרן נשארת", "result": "pass", "evidence": "code:src/game/h134/orez.js:287 liftFrame, :306 frame/pot.visible=false, :373 end() מוריד root ו-gang.clear; לא אומת בצילום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h134/orez.js:53 keep() כל שנייה, :44 load() בכניסה חוזרת; code:src/game/h134/model.js:110 stash מוחזר" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.rewardAgain='no score from the replay'; code:src/game/h134/model.js:149 (תיקון לא מעלה רמה, כוכבים רק אם טוב יותר)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; profiles.pc.consoleErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0; still:phone/21-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag] nextTapTaken=true; code:src/game/h134/orez.js:370 cancel()" },
+        { "test_he": "רענון וכניסה חוזרת בלי ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "שיבוש בזמן שחלוק מוחזק (גלגלת) לא שובר מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:390 + code:src/game/h134/orez.js:196; השערה שהחלוק נופל מהמזבח ונרשם פגם" },
+        { "test_he": "כל הבדיקות האלה בוצעו כשחלוק באמת מוחזק", "result": "unknown", "evidence": "measure:edge.lock.why='no success within the driver's 40 s' (הרובוט לא הרים אף חלוק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסובב חלוק בגלגלת: הגלגלת מרחיקה את המצלמה במקום זה",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:390-396" },
+        { "type": "code", "ref": "src/game/h134/orez.js:183" },
+        { "type": "code", "ref": "src/game/h134/orez.js:363" },
+        { "type": "code", "ref": "src/game/h134/orez.js:10" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.play=false" }
+      ],
+      "child_impact_he": "ילד במחשב מחזיק חלוק ומגלגל כדי לסובב אותו. במקום זה המצלמה עולה, אחרי כמה חריצים כתוב 'המשחק ממתין'. אין לו דרך גלויה לסובב, והפאזל כולו בנוי על סיבוב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במאזין הגלגלת של הבמאי: אם act.holds() אמת, לא לגעת במצלמה ולהעביר את הגלגלת למשחקון. אותו תיקון יחזיר גם את סיבוב גוש המלח בגלגלת.",
+      "retest_he": "במחשב: להחזיק חלוק, לגלגל חריץ אחד, החלוק מסתובב ברבע והמצלמה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור חלוק אחרי גלגלת מניח אותו לפי המצלמה הרחוקה, ועלול להפיל אותו מהמזבח",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:478" },
+        { "type": "code", "ref": "src/game/h134/orez.js:142-146 poseOf לפי המצלמה הנוכחית" },
+        { "type": "code", "ref": "src/game/h134/orez.js:203-216 fall → hurt orez.fall (פגם) → בול מלח" },
+        { "type": "guess", "ref": "לא נבדק בריצה: הרובוט לא הרים חלוק" }
+      ],
+      "child_impact_he": "הילד ניסה לסובב, המצלמה זזה מתחת לחלוק, הוא עוזב את העכבר והחלוק נוחת במקום אחר או נופל. הוא מקבל סדק, הפסד נקודות וקרן פגומה על משהו שלא עשה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "כשמשהו מוחזק: לנעול את המצלמה. אם בכל זאת המצלמה יצאה מאזור המשחק, שחרור מחזיר את החלוק לסל ולא נחשב הנחה.",
+      "retest_he": "להחזיק חלוק מעל השפה, לגלגל 3 חריצים, לשחרר: אין נפילה ואין פגם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין שום הוראה איך לסובב ולהפוך חלוק (R, F, כפתור ימני)",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/orez.js:184 (R מסובב, F הופך)" },
+        { "type": "code", "ref": "src/game/h134/orez.js:362 (שורת התיקון: 'אורזים את הקרן מחדש, ואחר כך מחלצים את הגוף')" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "בן 12 במחשב לא יודע שיש מקשים. הוא גורר חלוקים בלי לסובב ונתקע ברמה 2 ו-3, שם אין צל שמראה את הכיוון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h113/acts.js:17 MOUSE",
+      "fix_he": "שורה נפרדת לעכבר כשמרימים את החלוק הראשון: 'גלגלת מסובבת · כפתור ימני הופך'.",
+      "retest_he": "צילום מחשב אחרי הרמת חלוק ראשון: השורה מופיעה ונעלמת אחרי סיבוב ראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב (16:9) חלק מהחלוקים בסל יוצאים משמאל למסך",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (טור שמאלי של חלוקים חתוך ב-x=0)" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h134/orez.js:31 TRAY_U=[-1.34,-0.62], FOV 16" }
+      ],
+      "child_impact_he": "הילד לא רואה את כל החלוקים, ומשאיר חלוק בסל (שלב בלי נקודות). אפשר להזיז את המבט שמאלה בגרירה, אבל שום דבר לא אומר את זה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לחשב את רוחב הסל לפי יחס המסך (או להרחיק מעט את המצלמה כשהמסך צר מ-20:9), כך שכל החלוקים בתוך הפריים.",
+      "retest_he": "צילום מוכן ב-1600x900 וב-1280x1024: כל החלוקים שלמים בתוך המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום ראיה למשחק עצמו: לרובוט אין נגן לתיקון קרן",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.h109bot='no player for fixSE', events=[]" },
+        { "type": "measure", "ref": "edge.lock.why='no success within the driver's 40 s'" },
+        { "type": "still", "ref": "pc/10-end-noresult.jpg (זהה לצילום ההתחלה)" }
+      ],
+      "child_impact_he": "לא ידוע אם ילד יכול לסיים את התיקון: לא נראו הנחה, שכבה שנייה, חילוץ בהמשך, הורדת המלבן או מסך סיום. כל בדיקות הניצול והקצה עברו בלי שחלוק אחד הורם.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "tools/h109bot.js",
+      "fix_he": "לחבר את tools/probe134.cjs (או את aim() שכבר קיים במשחקון, orez.js:402) לנהג של הרובוט, ולצלם מחדש.",
+      "retest_he": "ריצת לכידה חדשה עם hit, miss, end ו-burst-end ל-#fixSE1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 435 קריאות ציור ו-1.75 מיליון משולשים במחשב, 876 אלף בטלפון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].calls=435, triangles=1748658" },
+        { "type": "measure", "ref": "profiles.phone.load[0].calls=228, triangles=875878" }
+      ],
+      "child_impact_he": "בטלפון חלש המשחקון עלול לגמגם. התקציב הזמני הוא 300 קריאות ו-500 אלף משולשים; הטלפון מעל תקציב המשולשים.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להסתיר את העולם הרחוק בזמן מקרוב (המצלמה ב-FOV 16 רואה מעט), או LOD לעולם.",
+      "retest_he": "renderer.info במצב מוכן: פחות מ-500 אלף משולשים בטלפון; ובדיקת FPS בטלפון אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אפשר 'לחלוב' נקודות: להפיל חלוק בכוונה ולשחק תיקון שוב ושוב באותה רמה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/model.js:41 (נפילה עולה 20 כפול הרמה)" },
+        { "type": "code", "ref": "src/game/h134/model.js:91 (התיקון פתוח כל עוד הקרן פגומה)" },
+        { "type": "code", "ref": "src/game/h134/kit11.js:24 award לכל חלוק, ועוד בונוס חילוץ עד 200" },
+        { "type": "guess", "ref": "החשבון לא נבדק בריצה" }
+      ],
+      "child_impact_he": "ילד ממולח מגלה שסדק עולה מעט והתיקון מביא הרבה, ומשחק תיקון בלולאה בלי לעלות רמה. זה לא הרס, אבל נקודות לא משקפות התקדמות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לתיקון רק את ההפרש מעל התוצאה הקודמת באותה רמה, או נקודות מופחתות.",
+      "retest_he": "שני סבבים של נפילה ותיקון: סך הנקודות לא עולה יותר מבביצוע רגיל אחד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מערכת המצבים יציבה: עזיבה, ביטול, רענון והקשות מהירות לא שברו כלום, אין שגיאות קונסול, והקוד מוריד בסוף את המלבן, הסיר והצוות (כלל 69).",
+    "worst": "במחשב הגלגלת חטופה בידי המצלמה: אי אפשר לסובב חלוק כמו שהקוד מתכנן, ושחרור אחרי גלגלת עלול להפיל חלוק ולגרום פגם.",
+    "prototype": "אין הוראה לעכבר בכלל, הסל חתוך בצד שמאל במחשב, והתמונה כולה כהה מאוד (קופסאות כחולות על רקע לילי).",
+    "needs_live": [
+      "האם חלוק מוחזק באמת נופל אחרי גלגלת ושחרור",
+      "תחושת המשקל של ההרמה באיחור",
+      "המעבר הרצוף מאריזה לחילוץ והורדת המלבן בעיניים",
+      "משיכת המצלמה לאחור בסוף",
+      "FPS בטלפון אמיתי עם 876 אלף משולשים",
+      "כפתור ימני תוך כדי גרירה (chord) בדפדפנים שונים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מצטט 'אותה האבן פסולה והשאר כשרות' כרמב\"ם בית הבחירה א, טז. יש לבדוק את מספר ההלכה ואת הלשון.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור ובדיקת הלשון במקור עצמו",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תיקון קרן משתמש במנוע האריזה, ומצבי הקצה שלו יציבים. אבל במחשב הגלגלת נחטפת בידי המצלמה, ולכן אין דרך גלויה לסובב חלוק, ושחרור אחרי גלגלת עלול להפיל חלוק ולגרום פגם. הרובוט לא שיחק בכלל, ולכן ההנחה, החילוץ והסיום לא נבדקו בצילום."
+}

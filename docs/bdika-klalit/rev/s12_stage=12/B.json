@@ -1,0 +1,222 @@
+{
+  "row": "s12:stage=12",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה שמאלית = אצבע העבודה)", "result": "pass", "evidence": "code:src/game/h135/dadim.js:134-176 (fingers של h113, עכבר = אצבע אחת)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (במצב הליכה בשלב). בתוך משחקון הגלגלת אמורה לעבוד: code:src/game/h109/director.js:390-397" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false (במצב הליכה); בתוך משחקון: code:src/game/h109/director.js:172 (סטטי בלבד)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space reacted=false moved=0; אין keydown של הליכה ב-src/game (grep)" },
+        { "test_he": "פעולת 'יד שנייה' ברמות 2–3 אפשרית בעכבר ומוסברת", "result": "fail", "evidence": "code:src/game/h135/dadim.js:134 ; code:src/game/h135/mukhni.js:86,129 ; code:src/game/h135/hamshacha.js:98,175 — רק מקש רווח, ואף שורת הוראה לא מזכירה אותו" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (ג'ויסטיק מגע 'גררו כאן כדי ללכת' במחשב, אין WASD)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל מקום (גלגלת/צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false ; measure:profiles.phone.controls.zoomOutWorks=false (במצב הליכה של השלב). בתוך המשחקון לא נבדק ברובוט" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.cameraReturned=true אבל המצלמה לא זזה כלל" },
+        { "test_he": "החפץ הפעיל בפריים ובגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "code:src/game/world/grid.js:1921 (סל הדדים -55.5,26) + code:src/game/world/grid.js:1966 (מצלמת הדדים) → הסל מוקרן בערך ל-y≈1030 במסך בגובה 900 (חישוב שלי, guess מבוסס קוד); still:pc/07-stage-20s.jpg ו-still:phone/05-stage-20s.jpg: אין סל ואין יד־רמז" },
+        { "test_he": "קיר/קורה לא מסתירים את העבודה; הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg: עמוד עץ של המוכני חוצה את הכיור באמצע, ורגלי הבמה ממלאות את השליש השמאלי" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (לא היה קלט אמיתי במשחקון)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:176 (finish עם eye/aim רחב)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (הזרם נוחת לפי הקשת)", "result": "pass", "evidence": "code:src/game/h135/dadim-model.js:96-124 (lock/test לפי arc ונחיתה באזור)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/02-ready.jpg (שתי דמויות לבנות כמעט חופפות במרכז; לא ודאי)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: דורש בדיקה חיה (מודל עומס ב-docs/specs/shlav-12-kinematika-he.md §2)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h135/dadim-model.js:102,128-133 (תיקון עד 20, כוכבים לפי gold/שריטות/תיקונים); ניסיון חינם פעם אחת בלבד code:src/game/h135/dadim.js (S.first)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:1904-1975 (BOOK.s12); still:pc/02-ready.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:176 (st.spigots נשמר) ; code:src/game/h135/world.js:236-250 (sync מצייר מהשמירה). אין צילום אחרי טעינה" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h135/world.js:247 (סל הדדים מצויר תמיד), :171-176 (במת עץ ומדרגות קבועות); אין צילום סיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h135/dadim.js:46-49 (keep/workOf, resumed)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h135/model.js (done שומר את הטוב, champion ו-finale פעם אחת)" },
+        { "test_he": "רצף מול השלב הבא", "result": "fail", "evidence": "code:docs/specs/shlav-12-kinematika-he.md:59 (מדרגות האולם יכסו את הבור, העמדות ושדה החפירה); אין טיפול ב-src/game/h136 (grep kiyor/h135 ריק)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; measure:profiles.pc.pageErrors=[] ; measure:profiles.pc.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:exploit.skipped='a whole-stage row'" },
+        { "test_he": "רענון באמצע לא שובר ולא מוחק", "result": "fail", "evidence": "code:src/game/index.js:289 (קישור #stage=12 מוחק את השמירה בכל טעינה); measure:edge.skipped" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/h135/model.js (st.res לפי הטוב, st.champion פעם אחת)" },
+        { "test_he": "הטעינה מגיעה למצב מוכן בכל הפרופילים", "result": "unknown", "evidence": "measure:profiles.phone640.ready.signal='timeout' (64 שניות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הסל של הדדים, הצעד הראשון, מחוץ למסך, ויד־הרמז איתו",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:1921 (basket -55.5,26) ; src/game/world/grid.js:1966 (cam.dadim) ; src/game/h135/dadim.js:179 (היד מעל הסל)" },
+        { "type": "code", "ref": "src/game/h109/director.js:583 (היד ממוקמת בלי הגבלה לשולי המסך)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg, pc/10-stage-90s.jpg, phone/05-stage-20s.jpg (ההוראה 'גררו דד מהסל' בלי סל ובלי יד)" },
+        { "type": "guess", "ref": "הקרנה שחישבתי מהמצלמה (fov 50): הסל ב-y≈1030 במסך 1600×900; הכיור יוצא במקום שרואים בצילום, כך שהחישוב מאומת" }
+      ],
+      "child_impact_he": "הילד קורא 'גררו דד מהסל', אבל אין סל במסך ואין יד. 70 שניות בצילומים בלי שינוי. הוא לא יודע מאיפה להתחיל.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את המצלמה או את הסל כך שהסל בשליש התחתון של המסך, ולהגביל את יד־הרמז לשולי המסך.",
+      "retest_he": "צילום בפתיחת דדים 1 ב-1600×900 וב-800×360: הסל והיד נראים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב היד השנייה היא מקש רווח, ואף אחד לא אומר",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:134, :225 (ההוראה: 'החזיקו את הכפתור שקפץ במתלה')" },
+        { "type": "code", "ref": "src/game/h135/mukhni.js:86, :129 ; src/game/h135/hamshacha.js:98, :175" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 של שלוש העבודות צריך שתי ידיים. בעכבר אי אפשר ללחוץ על הכפתור במתלה בזמן שמחזיקים את הדד. שחקן מחשב נתקע ולא יודע למה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h113/acts.js:17",
+      "fix_he": "בעכבר להציג שורה אחרת ('החזיקו רווח'), או לתת לכפתור הימני להיות היד השנייה, כמו בשלב 15.",
+      "retest_he": "דדים 2, מוכני 2 והמשכה 2 בעכבר בלבד, בלי הסבר: מצליחים לנעול ולסיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה בשלב אין זום, אין מבט ואין מקלדת, גם לא בצביטה בטלפון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false ; profiles.pc.controls.keys arrows/wasd reacted=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg, pc/06-after-keys.jpg (זהים ל-02)" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב מגלגל, גורר בימני, לוחץ על החצים, ושום דבר לא קורה. אין דרך לראות את ההר מלמעלה בין העבודות.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:509 ; src/game/twin.js:11",
+      "fix_he": "גלגלת וצביטה גם במצב הליכה (זום החוצה וחזרה), כפתור ימני לסיבוב, WASD/חצים להליכה במחשב.",
+      "retest_he": "אותם בדיקות שליטה ב-#stage=12 במצב הליכה: המצלמה זזה וחוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עמוד המוכני ורגלי הבמה מסתירים את הכיור בצילום העבודה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (עמוד חוצה את הכיור באמצע; רגלי עץ בשליש השמאלי)" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" }
+      ],
+      "child_impact_he": "חצי מהמושבים בכיור מוסתרים מאחורי קורה. קשה לראות לאן מכוונים.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את מצלמת הדדים לצד בלי עמודים, או להעלים את הקורות שחותכות (figgate לחפצים).",
+      "retest_he": "צילום דדים 1: אין קורה מעל הכיור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סל הדדים ובמת העץ עם המדרגות נשארים אחרי העבודה (כלל 69)",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/world.js:247 (הסל מצויר תמיד, גם אחרי ש-12 הדדים הותקנו)" },
+        { "type": "code", "ref": "src/game/h135/world.js:171-176 (במה ומדרגות 'המחשה', בלי תנאי סיום)" },
+        { "type": "measure", "ref": "profiles.pc.play.ended=false (אין צילום סיום לבדוק)" }
+      ],
+      "child_impact_he": "גם אחרי הלילה הראשון עומדים בעזרה סל כלים ובמת עבודה גבוהה מעץ ליד הכיור.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את הסל כשכל הדדים מותקנים; להחליט אם הבמה היא חלק מהמוכני או פיגום, ואם פיגום, להוריד בסוף.",
+      "retest_he": "שמירה עם השלב גמור: מבט מלמעלה, אין סל ואין פיגום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מדרגות האולם בשלב 13 יכסו את הבור, העמדות ותעלת החפירה, ואין לזה פתרון",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/shlav-12-kinematika-he.md:59" },
+        { "type": "guess", "ref": "grep kiyor/h135 ב-src/game/h136 לא מוצא טיפול" }
+      ],
+      "child_impact_he": "מה שהילד בנה בשלב 12 עלול להיחתך או להיעלם מתחת לבניין של שלב 13.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להחליט בספר הכתובות מה נשאר אחרי שלב 13, ולהזיז או לסגור את העבודות בהתאם.",
+      "retest_he": "שמירה אחרי שלב 13: מבט מלמעלה על אזור הכיור, בלי חיתוכים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העומס בטלפון מעל התקציב",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=430, triangles=920440 (תקציב 300 / 500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: triangles=2359576, calls=494" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן שהתמונה תגמגם. צריך בדיקה במכשיר אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:64",
+      "fix_he": "לבדוק בטלפון אמיתי; אם יש גמגום, להוריד את פרטי העולם הרחוק בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בדדים 1.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רובוט הבדיקה של השלב עוקף את המסך, ולכן לא ראה שהסל מחוץ לתמונה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "tools/p135-dadim.cjs:18-23 (act.down על basketXY ישירות, _aim קובע את הכיוון)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputCount=0 ; play.ended=false" }
+      ],
+      "child_impact_he": "הבדיקה הפנימית עוברת גם כשילד אמיתי לא יכול לגעת בסל. תקלות כאלה יחזרו.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "tools/probe135.cjs",
+      "fix_he": "רובוט שמקיש בקואורדינטות מסך בתוך החלון בלבד ונכשל אם היעד מחוץ למסך.",
+      "retest_he": "הרצת הרובוט החדש על דדים 1: נכשל היום, עובר אחרי התיקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון קישור השלב מוחק את כל ההתקדמות",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/index.js:289" } ],
+      "child_impact_he": "רק בקישור הישיר: ילד שמרענן מתחיל מאפס. במשחק הרגיל זה לא קורה.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/index.js:289",
+      "fix_he": "למחוק רק בכניסה ראשונה לקישור (דגל בשמירה), לא בכל רענון.",
+      "retest_he": "#stage=12, נעילת דד אחד, רענון: הדד עדיין במקומו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מודל המים אמיתי: הזרם נוחת לפי זווית הדד, הדירוג לפי היכן נחת, ומה שהותקן נשמר בעולם.",
+    "worst": "הצעד הראשון לא נראה: הסל ויד־הרמז מתחת למסך. במחשב גם היד השנייה (רווח) סודית, ובהליכה אין זום בכלל.",
+    "prototype": "צילום העבודה עם קורות שחוצות את הכיור, ובדיקה פנימית שעוקפת את המסך.",
+    "needs_live": ["תחושת המשקל בגלגל המוכני", "נוחות שתי הידיים ברמות 2–3 בטלפון", "FPS בטלפון אמיתי", "זום בגלגלת בתוך משחקון (לא נבדק ברובוט)", "האם ילד מוצא את הסל בלי עזרה"]
+  },
+  "sources_flags": [
+    { "claim_he": "מפלס בור הגולה 15.9 נקבע כהמחשה כדי שהמים יזרמו בכובד, בסתירה לשלב 07 (עומק 10–30)", "rule_or_source": "docs/specs/shlav-12-kinematika-he.md §3; כלל 37: כל טענה עם מקור, מה שאין לו מקור מסומן המחשה", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "בצילומי המשחקון הסל, שממנו מתחיל הצעד הראשון, ויד־הרמז נמצאים מתחת למסך, ועמוד עץ חוצה את הכיור. במחשב אין זום, מבט או מקלדת בהליכה, וברמות 2–3 היד השנייה היא מקש רווח שלא מוסבר. מודל המים והשמירה טובים, אבל זה לא מוכן כמוצר."
+}

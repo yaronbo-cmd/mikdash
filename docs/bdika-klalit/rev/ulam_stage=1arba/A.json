@@ -1,0 +1,222 @@
+{
+  "row": "ulam:stage=1arba",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו: מקישים על העמודה בלוח, לכל הגובה", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:280-308" },
+        { "test_he": "יעדי מגע 48px ומעלה: עמודה 49px ב-800×360 וב-640×360, כפתורים 56px", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:25,81-86" },
+        { "test_he": "יעדי מגע במסך התחנות: חץ חזרה 44px, ובמסך 640 משבצות התחנה 47px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets[➜ 44×44]; profiles.phone640.hud.smallTargets[u-lv 47×47]" },
+        { "test_he": "החפץ עוקב אחרי האצבע: אבן רפאים מעל העמודה בזמן גרירה, שחרור מניח", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:287,295,654-659" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:280-308 (אצבע שנייה דורסת את drag, ושחרורה מניח אבן)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה (pointercancel מטופל)", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:310" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/08-miss.jpg" },
+        { "test_he": "הכול בטווח האגודלים (העמודות האמצעיות במרכז מסך רוחב)", "result": "unknown", "evidence": "guess" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים על הלוח", "result": "fail", "evidence": "still:phone/06-play-early.jpg (אין שורת הוראה; 'הקישו על עמודה' קיים רק ב-aria-label, view.js:92)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js (אין יד בכלל); still:phone/06-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/05-play-intro.jpg (ארבע אבנים לסירוגין לבן/זהב, חתוכות בקצוות: לא ניצחון ולא הנחה); code:src/game/ulam/arba/view.js:156" },
+        { "test_he": "המטרה (ארבע בשורה) נאמרת או מומחשת במסך הזה", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:30 (הכרטיס מדבר על עזרה, לא על המטרה); still:phone/02-ready.jpg ('לנצח את הבנאי' בלי איך)" },
+        { "test_he": "ברור איזו אבן שלי", "result": "fail", "evidence": "still:phone/06-play-early.jpg (לא כתוב; הכהן מחזיק אבן זהב, הילד מגלה לבן רק כשנוגע)" },
+        { "test_he": "תמיד ברור מה הצעד הבא ('התור שלך')", "result": "fail", "evidence": "still:phone/06-play-early.jpg ('התור שלך' 13px בפינה השמאלית, רחוק מהלוח); code:src/game/ulam/arba/view.js:723" },
+        { "test_he": "העזרה בתחנות 1–10 נראית כפי שהכרטיס מבטיח ('העמודות מוארות')", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:569 (מילוי בשקיפות 0.08); still:phone/06-play-early.jpg (אין הבדל נראה)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם: הארבע של הבנאי מסומנת", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:412,587 (מסגרת דקה בלבד, ואחרי 1.5 שניות כרטיס מכסה את הלוח)" },
+        { "test_he": "ברור לאן לתקן (איפה היה צריך לחסום)", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:436-445 (כרטיס 'הבנאי השלים נדבך' בלי הצבעה על המהלך שהיה צריך)" },
+        { "test_he": "הקשה לא חוקית (עמודה מלאה, תור הבנאי) מקבלת תגובה נראית", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:282,307 (רק צליל 'no' ורטט; עמודה מלאה לא מאפירה, בניגוד לאיפיון §2.2)" },
+        { "test_he": "ניסיון חוזר מיד ('עוד פעם' גדול, בחינם)", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:440-443" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:700-703 (המד 'אף פעם לא ספירה לאחור, אף פעם לא אדום')" },
+        { "test_he": "אין מצב תקוע (השהיה: המשך / התחל מחדש / יציאה)", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:491-502" },
+        { "test_he": "רגע ההפסד צולם ונבדק בעין", "result": "unknown", "evidence": "measure:profiles.phone.play.timedOut=true, result=null (אין צילום הפסד)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, אין אותיות הפוכות", "result": "pass", "evidence": "still:phone/05-play-intro.jpg; still:phone/06-play-early.jpg" },
+        { "test_he": "טקסט חיוני 16px ומעלה בנייד (מטרה, מהלכים, התור שלך)", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:697,723 (13px); still:phone/06-play-early.jpg" },
+        { "test_he": "טקסט הכרטיס 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:58,75 (15px, ו-14px בגובה עד 400)" },
+        { "test_he": "כל טקסט 12px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText['עוד 200 לכסף' 10.2px]" },
+        { "test_he": "לא רק צבע: אבן לבנה עם ריבוע מול זהב עם עיגול; איום = כתום + מילים", "result": "pass", "evidence": "still:phone/08-miss.jpg; code:src/game/ulam/arba/view.js:579-583" },
+        { "test_he": "בלי הבהוב מהיר (פעימות איום ורמז כ-1 הרץ)", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:571,662" },
+        { "test_he": "אין טקסט או תמונה חתוכים", "result": "fail", "evidence": "still:phone/05-play-intro.jpg (האבנים בכרטיס חתוכות בשני הקצוות); code:src/game/ulam/arba/view.js:156" },
+        { "test_he": "ניגודיות טקסט הצד מול השמיים", "result": "unknown", "evidence": "still:phone/06-play-early.jpg ('הפתיחה שלך' בשקיפות 0.75 על כחול-חום)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/ulam/arba/view.js:441" },
+        { "test_he": "כל מונח לא מוכר מומחש: 'נדבך'", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:30,436 ('השלים נדבך' בלי הסבר שנדבך = ארבע בשורה)" },
+        { "test_he": "מונח 'מושלם' במד היעד מובן", "result": "fail", "evidence": "still:phone/06-play-early.jpg ('היעד שלך: 6 מהלכים · מושלם' לא אומר מה זה)" },
+        { "test_he": "פנייה עקבית לילד", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:30,723 ('חסמו אותו' ברבים מול 'התור שלך' ביחיד)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:440-445" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הוראה על הלוח ואין יד־רמז: לא נאמר שצריך ארבע בשורה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:30" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:92" }
+      ],
+      "child_impact_he": "ילד בן 9 שלא מכיר ארבע בשורה רואה לוח ריק וכפתור רמז. הכרטיס היחיד מדבר על עזרה ועל 'הבנאי מאיים', לא על המטרה. הוא לא יודע מה לעשות ולמה הבנאי ניצח.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה על הלוח: 'ארבע אבנים לבנות בשורה' ויד שמקישה על עמודה ונעלמת אחרי ההנחה הראשונה. בכרטיס: הדגמה של ארבע לבנות שמאירות.",
+      "retest_he": "צילום תחנה 1 לפני המגע הראשון: שורה עד 5 מילים ויד; אחרי מגע: היד נעלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא נאמר לילד איזה צבע הוא",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:654-659" }
+      ],
+      "child_impact_he": "הכהן מחזיק אבן זהב, ואין סימן שהלבנות שלי. הילד מגלה רק כשאבן רפאים מופיעה תחת האצבע, ועלול לחשוב שהזהובות שלו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "ליד 'התור שלך' לצייר את האבן הלבנה של הילד, ולהבליט 'אתם: לבן'.",
+      "retest_he": "צילום תחנה 1: אבן הילד מופיעה ליד הטקסט לפני המגע הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה בתחנות הראשונות לא נראית: 'העמודות מוארות' בשקיפות 8%",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:569" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "הכרטיס מבטיח עמודות מוארות, אבל בלוח אין הבדל נראה. ההבטחה הראשונה של המשחק לא מתקיימת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להאיר את העמודות החוקיות בבירור (או לוותר על המשפט), ולהאפיר עמודה מלאה כמו באיפיון §2.2.",
+      "retest_he": "צילום תחנה 1 עם עמודה מלאה: העמודות החוקיות בהירות, המלאה אפורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה או אצבע שנייה על הלוח מניחה אבן",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:280-308" }
+      ],
+      "child_impact_he": "ילד שמנסה להגדיל בשתי אצבעות, או שאצבע נוספת נוגעת במסך, מניח אבן בעמודה שלא רצה. במשחק אסטרטגיה זה מהלך מבוזבז ולפעמים הפסד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/*/view.js (אין בדיקת isPrimary או ספירת אצבעות באף משחק אולם; השערה שזה חוזר)",
+      "fix_he": "להתעלם מ-pointerdown כשכבר יש אצבע על הלוח, ולבטל את ההנחה כשנוספה אצבע שנייה.",
+      "retest_he": "צביטה על הלוח בטלפון: אין אבן חדשה ומספר המהלכים לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע ההפסד: מסגרת דקה, ואחרי 1.5 שניות כרטיס שמכסה את הלוח בלי להראות איפה היה צריך לחסום",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:412,587" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:436-445" }
+      ],
+      "child_impact_he": "הילד שומע צליל כישלון ורואה 'הבנאי השלים נדבך', אבל לא מבין מאיפה זה בא ומה היה צריך לעשות. הוא לוחץ 'עוד פעם' ועושה את אותה טעות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להדגיש את ארבע הבנאי בקו חזק, לסמן את המשבצת שבה היה אפשר לחסום, ולתת לכרטיס להופיע למטה בלי לכסות את הלוח.",
+      "retest_he": "רצף פריימים של הפסד בתחנה 1: הארבע ומשבצת החסימה נראות גם כשהכרטיס פתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על עמודה מלאה או בתור הבנאי: רק צליל, בלי סימן על המסך",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:282,307" }
+      ],
+      "child_impact_he": "בטלפון מושתק הילד מקיש ולא קורה כלום. הוא חושב שהמשחק תקוע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "רעד קטן של העמודה המלאה, והבהוב של 'הבנאי חושב…' ליד הלוח כשמקישים בתורו.",
+      "retest_he": "הקשה על עמודה מלאה: יש תגובה נראית תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן מדי בנייד: מטרה, מהלכים ו'התור שלך' ב-13px, כרטיס ב-14px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:697,723" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:58,75" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText['עוד 200 לכסף' font 10.2]" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא שם לב ש'התור שלך', ולא קורא את היעד. במחשב (1600×900) אותו טקסט קבוע ב-13px נראה זעיר עוד יותר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/arba/view.js:697 (גודל קבוע בפיקסלים, לא לפי גודל המסך; מסך התחנות שייך לאולם)",
+      "fix_he": "טקסט חיוני 16px לפחות בנייד ובקנה מידה במחשב; 'התור שלך' גדול ליד הלוח.",
+      "retest_he": "מדידת גופנים ב-800×360 וב-640×360: כל טקסט חיוני 16px ומעלה, כל טקסט 12px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבנים בכרטיס 'חדש!' חתוכות בשני הקצוות",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:156" }
+      ],
+      "child_impact_he": "התמונה הראשונה שהילד רואה נראית שבורה, וארבע אבנים לסירוגין בצבעים לא מלמדות מה זה ניצחון.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "קנבס רחב יותר (184px) או אבנים קטנות יותר, והדגמה של ארבע לבנות.",
+      "retest_he": "צילום הכרטיס בטלפון: כל האבנים שלמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'נדבך', 'מושלם' במד היעד; פנייה מתחלפת יחיד/רבים",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:30,436,697,723" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 8 לא יודע מה זה נדבך, ולא מבין מה 'היעד שלך: 6 מהלכים · מושלם'. 'חסמו אותו' ו'התור שלך' באותו מסך מבלבלים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'נדבך = ארבע אבנים בשורה' בציור בכרטיס הראשון; 'נצחו ב-6 מהלכים = מושלם'; לבחור פנייה אחת.",
+      "retest_he": "קריאת כל הטקסטים בתחנה 1 מול רשימת מונחים: כל מונח מומחש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך התחנות בטלפון: חץ חזרה 44px, וב-640 משבצות 47px",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets[➜ box 44×44]" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallTargets[u-lv 47×47]" }
+      ],
+      "child_impact_he": "פספוס קל של כפתור החזרה או של תחנה בטלפון קטן.",
+      "systemic": true, "layer": "hud", "shared_code": "מסך הרמות של האולם (u-btn u-lv, u-back) משותף לכל משחקי האולם",
+      "fix_he": "48px מינימום לחץ ולמשבצות, גם ב-640.",
+      "retest_he": "מדידת יעדי מגע ב-640×360: כולם 48px ומעלה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המגע עצמו: מקישים או גוררים על כל גובה העמודה, עמודות 49px, אבן רפאים מעל האצבע, נפילה עם 'טק', אבק ורטט; אבנים נבדלות בצבע וגם בצורה; 'עוד פעם' גדול ובחינם, בלי טיימר.",
+    "worst": "10 השניות הראשונות: לוח ריק בלי שורת הוראה ובלי יד, כרטיס של שני משפטים שלא אומר שצריך ארבע בשורה, ולא ברור איזה צבע שלי. ברגע ההפסד כרטיס מכסה את הלוח ולא מראה איפה היה צריך לחסום.",
+    "prototype": "העזרה האוטומטית בתחנות 1–10 כמעט שקופה (8%), עמודה מלאה לא מאפירה כמו באיפיון, ההדגמה בכרטיס חתוכה, טקסטי הצד בגודל קבוע של 13px גם בטלפון וגם במחשב.",
+    "needs_live": [
+      "האם ילד בן 9 שלא מכיר ארבע בשורה מבין את המטרה עד הניסיון השלישי",
+      "האם 'הבנאי מאיים כאן' הכתום נראה ומובן ברגע האמת (לא צולם)",
+      "רגע ההפסד ורגע הניצחון בעין (לא צולמו: הרובוט נעצר בתקציב הזמן)",
+      "נוחות האגודל בעמודות האמצעיות בטלפון אמיתי לרוחב",
+      "צביטה ואצבע שנייה על הלוח בטלפון אמיתי",
+      "עוצמת הצליל והרטט"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק ארבע בשורה דו־ממדי עם מגע טוב ויעדים גדולים, אבל ההדרכה כמעט לא קיימת: אין שורת הוראה, אין יד, המטרה לא נאמרת ולא ברור איזה צבע שלי. רגע ההפסד לא מלמד איפה היה צריך לחסום, וטקסט חיוני קטן מ-16px בנייד. לא מאושר."
+}

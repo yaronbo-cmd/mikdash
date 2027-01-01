@@ -1,0 +1,231 @@
+{
+  "row": "b160:b164=nerot1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה שמאלית עוברת על הנרות)", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:177" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בדיקה במצב הליכה ליד התחנה); בתוך המשחקון קיים רק בקוד: code:src/game/h109/director.js:391" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:177 (claim לוקח כל כפתור כמעבר) + code:src/game/h109/director.js:461 (hudEl מדלג על .h109-ui); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; אין keydown במשחקון (code:src/game/h160/act-stations4.js:166-216)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שבעה ריבועים שטוחים על המסך, ההוראה 'גררו אצבע' גם בעכבר)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (נבדק רק במצב הליכה); הקוד בתוך המשחקון: code:src/game/h109/director.js:391-398, ovEnter :353" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:163-165 (הנרות במיקום מסך קבוע, לא מוקרנים מהעולם); code:src/game/h109/director.js:1179 (במבט על הקנבס של המשחקון לא מצויר מחדש ונשאר קפוא מעל העולם)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/07-play-early.jpg (המנורה כ-37% מהרוחב, ריבועי הנרות 52 פיקסל)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg (ראש הכוהן בחזית, על קני המנורה השמאליים); still:phone/05-play-early.jpg (הכוהן על בסיס המנורה במרכז)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:171 (cam קבוע NE.cam)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1050 (pullBack ב-endAct); לא צולם: measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:165 (lampAt: מלבן מסך 80x140 סביב ריבוע מצויר, לא הנר התלת־ממדי)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שורת הנרות המצוירת מרחפת מעל הנרות האמיתיים של המנורה, לא עליהם)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (קצב השמן קבוע NR.RATE=1.6 בלי השהיה; תחושה דורשת בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/m-nerot.js:57-63 (עזיבה לפני הקו = 'short' בלי עונש, אפשר למזוג בנגיעות קצרות עד הקו); code:src/game/h160/m-nerot.js:52 (סטיית הפתילה נבדקת רק בפריים של הצלצול)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2413 (BOOK.sB4.nerot); still:pc/07-play-early.jpg (רצפת ההיכל והפרוכת)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h160/world160.js:19 (להבות על המנורה בעולם לפי st.lamps); code:src/game/h164/plan164.js:154; לא צולם" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:172 (נבנה רק הכוהן); code:src/game/h139/act3d.js:187 (A.G מוסר בסוף); אין צילום סיום: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:201 (snapAt passDone) + code:src/game/h160/kit160.js:38 (restore); נשמר רק בסוף מעבר ורק בתוך משמרת" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (לא צולם מעבר סיום)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped); בקוד: הרמת אצבע שנייה מדרגת את הנר שתחת האצבע הראשונה code:src/game/h160/act-stations4.js:181" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors (edge cases skipped)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנרות שהילד עובד עליהם הם ריבועים שטוחים מצוירים על המסך, לא נרות המנורה",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:206-215 (A.rr / A.disc על קנבס דו־ממדי)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מנורה זהובה יפה, אבל נוגע בשורת ריבועים צהובים שמרחפת מעליה. הניקוי, הפתילה והשמן קורים בריבוע, לא בנר. זה נראה כמו ממשק, לא כמו עבודה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס השכבה של כל תחנות kit160)",
+      "fix_he": "לעבוד על הנרות התלת־ממדיים עצמם: קרן מהעכבר אל הנר, שמן ופתילה כמודל בנר, ולהשאיר על המסך רק סימון קטן.",
+      "retest_he": "צילום משחק: הסמן על נר המנורה עצמו, אין ריבועים מצוירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת הנרות לא מחוברת לעולם: זום, מבט ומבט על מנתקים אותה מהמנורה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:163-165 (lampX/LY לפי רוחב המסך בלבד)" },
+        { "type": "code", "ref": "src/game/h109/director.js:391-398 (הגלגלת מזיזה את המצלמה בתוך המשחקון)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (במבט על act.update לא רץ, הקנבס נשאר קפוא)" },
+        { "type": "guess", "ref": "בזמן מבט על הקנבס (pointer-events:auto, z-index 55) יושב מעל #c ולכן גרירת עכבר לא מגיעה ל-OrbitControls" }
+      ],
+      "child_impact_he": "ילד שמגלגל אחורה רואה את המנורה מתרחקת והריבועים נשארים באותו מקום. במבט על ההר הריבועים הקפואים תלויים באוויר והוא לא יכול לסובב את העולם בעכבר, רק לחזור בכפתור או Esc.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להקרין כל נר מהעולם (A.scr) בכל פריים; להסתיר את קנבס המשחקון ולבטל את pointer-events שלו בזמן מבט על.",
+      "retest_he": "בתוך המשחקון: 3 נקישות גלגלת אחורה, הסמנים על הנרות; מבט על, גרירה מסובבת את העולם, חזרה והמצב נשמר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור ימני במחשב עושה מעבר עבודה במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:177 (claim מחזיר 'pass' בלי לבדוק f.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:461 (hudEl דוחה כל מגע על .h109-ui, ולכן lookCandidate לא נקרא)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ובמקום זה מנקה או מוזג שמן בלי כוונה. אין דרך להסתכל סביב בתוך המשחקון (כלל 61).",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:461",
+      "fix_he": "בשכבת act3d: כפתור ימני לא נתפס על ידי המשחקון ומועבר למבט של הבמאי; ההוראה במחשב 'גררו בעכבר'.",
+      "retest_he": "גרירה ימנית בתוך המשחקון: המצלמה מסתובבת ושום נר לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ליד התחנה (לפני המשחקון) גלגלת, ימני ומקלדת לא עושים דבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys[arrows,wasd,space,escape].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg ו-pc/04-right-drag.jpg (אותה תמונה כמו pc/02-ready.jpg)" }
+      ],
+      "child_impact_he": "בן 13 במחשב מגלגל, גורר ולוחץ חצים, ושום דבר לא זז. התמונה כהה ומלמעלה והוא לא יודע איפה הוא.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js בלי גלגלת; main.js:509)",
+      "fix_he": "גלגלת וימני במצב הליכה בכל השלבים, וחצים/WASD להליכה.",
+      "retest_he": "במצב הליכה ליד התחנה: גלגלת מרחיקה, ימני מסובב, חצים מזיזים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעבר השמן ניתן לעקיפה: מוזגים בנגיעות קצרות עד הקו בלי עונש",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-nerot.js:57-63 (leave מחזיר 'short' כשהשמן מתחת לקו: הנר נשאר פתוח, אין טעות)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:174 (יציאה הצידה מהנר בלי להרים קוראת leave ולא נספרת כהרמה)" }
+      ],
+      "child_impact_he": "ילד חכם מגלה שאפשר להחליק הלוך ושוב על קצה הנר ולמלא טיפה אחרי טיפה. אין שום סיכון, החלון של 0.15 שנייה מפסיק להיות אתגר, וגם 'מזיגת זהב' מתקבלת בלי מיומנות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כל נר נמזג פעם אחת: יציאה מהנר נועלת את הדירוג שלו (מתחת לקו = חסר), או שהשמן ממשיך לזרום רגע אחרי העזיבה.",
+      "retest_he": "בדיקת יחידה למודל: כניסות ויציאות קצרות לא מגיעות ל-'ok' בלי ציון חסר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן בחזית המצלמה ומסתיר חלק מהמנורה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (ראש וכתף בפינה השמאלית התחתונה, על הקנים)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (הכוהן על בסיס המנורה במרכז)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:172 + src/game/world/grid.js:2413 (העין במרחק כ-4 מטר, הכוהן בין המצלמה למנורה)" }
+      ],
+      "child_impact_he": "גב ראש גדול חוסם את המנורה, בטלפון בדיוק במרכז. נוגד את כללים 12-13 (הכוהן בצד, משטח העבודה פנוי).",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את הכוהן הצידה מחוץ לקו הראייה, או להוריד אותו כשהידיים שלו לא עובדות (כלל 62).",
+      "retest_he": "צילום מחשב וטלפון: המנורה כולה פנויה, הכוהן בשליש השמאלי ולא עליה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעברי הניקוי והפתילה הם 'להחזיק', לא מעבר רציף",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-nerot.js:50-52 (השהיה של 0.35 שנייה בכל נקודה בתוך מלבן 80x140; הזמן נצבר גם אחרי יציאה; הסטייה נמדדת רק ברגע הצלצול)" },
+        { "type": "code", "ref": "src/game/h160/m-nerot.js:75 (עד 2 הרמות בלי עונש, יותר = 20 במקום 40)" }
+      ],
+      "child_impact_he": "אפשר ללחוץ ולהחזיק על כל ריבוע בנפרד, בכל סדר. 'מעבר אחד רציף' שבאיפיון לא נאכף, והפתילה העקומה נקבעת במזל של פריים אחד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לדרוש סדר ותנועה רציפה, ולמדוד את הסטייה מהמרכז לאורך כל ההשהיה.",
+      "retest_he": "בדיקת מודל: החזקה בסדר הפוך או קפיצה בין נרות מורידה ציון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במגע כפול, הרמת אצבע אחת מדרגת את הנר שתחת האצבע השנייה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:181 (up של כל אצבע 'pass' קורא D.lift, שקורא leave(M.cur))" }
+      ],
+      "child_impact_he": "ילד שנוגע בטעות באצבע שנייה ומרים אותה, נועל את השמן בנר שהוא עדיין מוזג, או מקבל 'חסר' ומאבד את מזיגת הזהב.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:126 (up לכל אצבע עם אותו role)",
+      "fix_he": "לתפוס רק אצבע אחת לתפקיד 'pass', או להתעלם מהרמה של אצבע שאינה הפעילה.",
+      "retest_he": "שתי אצבעות, הרמת השנייה באמצע מזיגה: הנר ממשיך להתמלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמירה באמצע רק בסוף מעבר, ורק בתוך משמרת",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:201 (snapAt: ['passDone'])" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:122 (mid מחזיר null כשאין משמרת; המפתח 'nerot' בלי רמה)" }
+      ],
+      "child_impact_he": "רענון באמצע מעבר השמן מחזיר לתחילת המעבר. לא אובדן גדול, אבל ארבעה נרות שמולאו נעלמים.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "לשמור גם אחרי כל נר שצלצל (event ring).",
+      "retest_he": "רענון אחרי 3 נרות במעבר: הם עדיין מלאים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.04 מיליון משולשים בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].triangles=1037872, calls=242" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].triangles=2062718, calls=449, geometries=895" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד חלש המשחקון עלול לגמגם. חצי מיליון הוא התקציב; כאן פי 2 (אינדיקציה בלבד).",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להסתיר את מה שמחוץ להיכל בזמן המשחקון (culling לפי חדר), LOD לדמויות.",
+      "retest_he": "renderer.info בתוך המשחקון בטלפון: מתחת ל-500 אלף.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל של שלושת המעברים ברור ונקי, ומעבר השמן עם קו וחלון צר הוא מיומנות תזמון אמיתית; אין שגיאות קונסול.",
+    "worst": "העבודה עצמה קורית על שורת ריבועים שטוחים שמרחפת מעל המנורה, לא על המנורה; במחשב כפתור ימני מבצע עבודה במקום להסתכל, וזום ומבט מנתקים את הריבועים מהעולם.",
+    "prototype": "שכבת הקנבס הדו־ממדית (ריבועים, פס שמן מלבני, פתילה כקו) והכוהן התקוע בחזית.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: האם המבט חוזר בדיוק והמשחק ממשיך",
+      "מבט על בתוך המשחקון: האם אפשר לסובב את העולם בעכבר כשקנבס המשחקון מעליו",
+      "תחושת המזיגה והחלון של השמן בקצב פריימים אמיתי (dt מוגבל ל-0.1)",
+      "ההלבנה של כל המסך אחרי 'מדויק!' (pc/08-hit עד 13): כמה זמן היא מכסה את המנורה",
+      "FPS בטלפון עם מיליון משולשים",
+      "רענון, הקשות מהירות וכניסה חוזרת (לא נבדקו: row time budget)",
+      "רמות 2 ו-3 (לא צולמו) וצילום הסיום"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 2-3 אחד מחמשת הנרות כבוי, והתשובה הנכונה עבורו היא תמיד 'להטיב עכשיו'; מי שבוחר 'להדליק ממזבח העולה' מקבל 'הנר הזה דולק' למרות שהנר כבוי. צריך לבדוק במקור מה דין נר מחמשת הנרות שכבה ומאיפה מדליקים אותו.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור'; הקוד מצטט רמב\"ם תמידין ג, יב-יד (src/game/h160/m-nerot.js:3-4, :14-17, act-stations4.js:177)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון תחנה עם מודל ברור, אבל הילד עובד על ריבועים שטוחים מצוירים מעל המנורה ולא על הנרות עצמם. במחשב אין מבט בכפתור ימני (הוא מבצע עבודה), הזום והמבט מנתקים את הריבועים מהעולם, ומעבר השמן ניתן לעקיפה בנגיעות קצרות. רוב מצבי הקצה, רמות 2-3 והסיום לא נבדקו בצילום."
+}

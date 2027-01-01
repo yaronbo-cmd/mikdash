@@ -1,0 +1,265 @@
+{
+  "row": "b164:b164=shoeva1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:84 — 'שניהם לחוצים = הכד נרגע' דורש gripL וגם gripR בו-זמנית; בעכבר יש אצבע אחת (act3d.js:153-160), אז הייצוב בלתי אפשרי במחשב" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (בזמן משחקון הגלגלת מושכת אחורה); measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false — אבל הבדיקה רצה כשהמשחקון עוד לא התחיל (st.act=null)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:120-125 — claim לא בודק e.button, אז קליק ימני בשלב הטיפוס נספר כשלב בסולם; director.js:348 hudEl מדלג על .h109-ui ולכן אין מבט סביב. התפריט נחסם (act3d.js:157) — רק זה עובר" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js — אין שום keydown; measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:125 setPointerCapture; pointercancel → up (:156)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg — במחשב כתוב 'אגודל שמאל, אגודל ימין'; act-shana.js:110 אין בדיקת עכבר" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 + :354 ovEnter/:371 ovLeave קיימים; measure:profiles.pc.controls.probes — כל בדיקות השליטה צולמו במצב הליכה (act=null), אז אין ראיה מתוך המשחקון" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153 + director.js:1179 — במבט העל העדכון של המשחקון נעצר אבל שכבת הקנבס (z-index 55) לא מוסתרת ולא נמחקת: הסולם וההחשכה (act-shana.js:117, rgba .55) נשארים קפואים מעל העולם; השערה סטטית" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "pass", "evidence": "still:pc/09-end-budget.jpg — הסולם ~100×690 פיקסלים במרכז המסך" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:65 cam קבוע (SV.cam); measure:profiles.pc.stills[07..09].cam.pos=[96,34,48] זהה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:96 — באירוע city: setTimeout(shot(SV.city), 900); אין צילום סיום (הרובוט לא הגיע לסוף)" },
+        { "test_he": "החפץ הפעיל נמצא בעולם ולכן המצלמה מראה אותו", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:118-124 — הסולם, הילד והכד מצוירים בקנבס דו־ממדי קבוע למסך; המצלמה מצלמת קיר עמום ולא את המנורה" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h164/act-shana.js:117-124 — הכול דו־ממדי על קנבס, אין גוף פיזי" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/09-end-budget.jpg — אימוג'י הילד יושב על שלב; דמות ה-kohenMesh (act-shana.js:66) לא נראית בצילום" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h164/m-shana.js:56 מטוטלת מרוסנת עם בעיטה לכל צעד — קיים במודל; התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:46,69 — ברמה 1 KICK 0.8 ו-ω=4 נותנים משרעת 0.2 לבעיטה, ובתהודה הגרועה ביותר עם DAMP 1.2 בערך 0.53 < SLIP 0.9: אי אפשר לשפוך, 6 קליקים = 40 נקודות. בלהטוט (רמה 2-3): זורקים אבוקה אחת בכל פעם, 'touch' קורה רק כששתיים נוחתות יחד (m-shana.js:105), ו-streak≥2×torches (:62) מושג בלי ללהטט — גם 'שמונה אבוקות'" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2535 sB8.shoeva.menorah {x:73.5,z:24} מספר הכתובות; still:pc/07-play-early.jpg עזרה בלילה מאחור" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:418 sync — אין סנכרון עולם ל-shoeva; out רק {torches,wick,day} (m-shana.js:126). המנורה הדלוקה לא נשארת בעולם; רק שורה ב'המקדש שלך חי' (pack164.js:374)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:192-198 end() מסיר את A.G (כולל ה-kohenMesh) ואת הקנבס; הסולם דו־ממדי ולא נשאר. אין צילום סיום (play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:107 snapAt ['cupTop','garments','lit'] + kit160.js:33 midGet/restore; ההתקדמות בסולם לפני הספל לא נשמרת. לא נבדק חי (v2.errors: edge cases skipped)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js:46 דגל ended; act3d.js:82 A.finished" },
+        { "test_he": "אין מסך מנותק", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — העולם מוחשך 55% ומעליו סולם מצויר; המשחק עצמו לא קורה בעולם" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:65-70 (אותה יד = 'same' בלי צעד), :92 light רק פעם אחת; act-shana.js:33 תור הודעות עד 4" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "שיבוש: מבט על באמצע המשחקון", "result": "fail", "evidence": "code:src/game/h139/act3d.js:118-126 dn פועל גם כשה-director עוצר את update (director.js:1179) — בשלב הטיפוס claim תמיד מחזיר grip, אז קליקים במבט העל מקדמים שלבים בסולם; השערה סטטית" },
+        { "test_he": "המשחקון מגיע לסוף", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false, scriptLog 'phase climb pts 0'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הסולם, הילד והכד הם ציור דו־ממדי ואימוג'י על קנבס",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:118-124 (A.seg לקורות, A.text('🧒'), A.text('🏺'))" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "ילד בן 12 רואה קווים חומים ואימוג'י מעל עולם מוחשך. זה נראה כמו אבטיפוס, לא כמו טיפוס על מנורת זהב בגובה 50 אמה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:170-180",
+      "fix_he": "סולם, ילד ודמות וכד תלת־ממדיים ליד המנורה בעולם. המצלמה עולה עם הילד. הקנבס רק לרמזים.",
+      "retest_he": "צילום אמצע טיפוס במחשב ובטלפון: הסולם והכד הם מודלים בעולם ולא אימוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר ללחוץ על שני הצדדים יחד: ייצוב הכד לא זמין",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:84 hold = gripL && gripR" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-160 (עכבר = מצביע אחד)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'שניהם לחוצים = הכד נרגע', אבל בעכבר זה לא אפשרי. השחקן במחשב יכול רק לחכות שהכד יירגע.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:118",
+      "fix_he": "במחשב: מקש (רווח) או כפתור ימני מוחזק = יד מייצבת; קליק שמאל/ימין או מקשים A/D = צעד. הוראה נפרדת לעכבר.",
+      "retest_he": "רמה 3 במחשב: לייצב את הכד בלי לחכות ולטפס בלי שפיכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ימני נספר כצעד עבודה ואין מבט סביב בזמן המשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:120 claim בלי בדיקת e.button" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 hudEl מדלג על .h109-ui" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתובב עם כפתור ימני מטפס בסולם בלי כוונה. אין דרך להסתכל סביב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:120",
+      "fix_he": "ב-act3d: כפתור 2 עובר ל-director כמבט סביב ולא ל-claim.",
+      "retest_he": "גרירה ימנית בזמן הטיפוס: המצלמה זזה והסולם לא מתקדם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל במשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js (אין keydown)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space].reacted=false" }
+      ],
+      "child_impact_he": "שחקן בן 13 מצפה ל-A/D לידיים ולרווח לייצוב. שום מקש לא עושה כלום.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "מיפוי מקשים בסיסי ב-act3d: שמאל/ימין לידיים, רווח לפעולה הראשית, Esc למבט רגיל.",
+      "retest_he": "לשחק את רמה 1 עד הסוף במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראות במחשב מדברות על אגודלים",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:110" }
+      ],
+      "child_impact_he": "במחשב כתוב 'אגודל שמאל, אגודל ימין'. זה מרגיש כמו אפליקציה של טלפון שהוגדלה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:30",
+      "fix_he": "טקסט רמז נפרד לעכבר (למשל 'קליק בצד שמאל, בצד ימין').",
+      "retest_he": "צילום מחשב: אין המילה 'אגודל'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט העל הקנבס של המשחקון נשאר קפוא מעל העולם וקליקים עדיין נספרים",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא נקרא במבט על)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-155 (קנבס מלא, pointer-events auto, לא מוסתר)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:73,117" }
+      ],
+      "child_impact_he": "גוללים החוצה כדי לראות את ההר, אבל הסולם וההחשכה נשארים על המסך. גרירה לא מסובבת את העולם, וקליק מקדם את הילד בסולם בלי שרואים.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "ב-h109overview ובמצב wait: להסתיר את קנבס ה-act3d ולכבות לו pointer-events; לחזור כשחוזרים לעבודה.",
+      "retest_he": "גלגלת החוצה בזמן טיפוס: רואים את ההר בלי הסולם, גרירה מסובבת, וקליקים לא משנים rung.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בהליכה במחשב הגלגלת לא עושה כלום",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false (st.phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בדרך לתחנה השחקן מגלגל ולא קורה כלום. נראה שאין זום.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/twin.js:118 (אין handler לגלגלת), src/main.js:509",
+      "fix_he": "גלגלת ב-twin.js: זום החוצה עד מבט על וחזרה.",
+      "retest_he": "גלגלת במצב הליכה: distRatio > 1.5 וחזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 אי אפשר לשפוך: הטיפוס הוא 6 קליקים בלי מיומנות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:46 (KICK 0.8, SLIP 0.9, DAMP 1.2, W 4)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:56,69" }
+      ],
+      "child_impact_he": "ילד לוחץ שמאל-ימין כמה שיותר מהר ומקבל 40 מלאות. הכד מתנדנד, אבל זה לא משנה כלום.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 SLIP קטן מהמשרעת שבתהודה (בערך 0.4), עם צל שמראה מתי בטוח לעלות.",
+      "retest_he": "רובוט שלוחץ בקצב התהודה ברמה 1: לפחות שפיכה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "להטוט האבוקות עובד גם בזריקה של אבוקה אחת בכל פעם",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:62 (pattern כש-streak≥2×torches)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:101-107 (touch רק כששתיים נוחתות באותה יד בהפרש 0.15 שנ')" }
+      ],
+      "child_impact_he": "אפשר לזרוק אבוקה, לחכות שתיפול ליד, ולזרוק את הבאה. ככה מגיעים ל'שמונה אבוקות' בלי ללהטט אף פעם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "התבנית נספרת רק אם במשך הרצף היו לפחות torches−1 אבוקות באוויר בו-זמנית, ואם ידיים לא החזיקו יותר משתיים.",
+      "retest_he": "רובוט שזורק אחת-אחת ברמה 3: אין 'pattern' ואין rsg8.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי ההדלקה שום דבר לא נשאר בעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:418 (אין sync ל-shoeva)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:126 out" }
+      ],
+      "child_impact_he": "הילד מדליק מנורה ש'כל חצר בירושלים מאירה' ממנה, וכשחוזרים לעולם היא כבויה כמו קודם.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "אחרי הדלקה: אור ולהבה על המנורה בעזרת הנשים, ושמירה בשמירה, עד סוף הלילה במשחק.",
+      "retest_he": "לסיים, לגלול למבט על ולרענן: המנורה דולקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.1-2.4 מיליון משולשים ו-1030 קריאות ציור בזמן המשחקון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2356736, calls=263" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].triangles=2130238, calls=1030" }
+      ],
+      "child_impact_he": "בטלפון חלש עלולים להיות קפיצות, והמשחק עצמו בכלל מצויר בקנבס דו־ממדי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי. אם יש פגיעה: לכבות או לפשט את העולם מאחורי ההחשכה בזמן המשחקון.",
+      "retest_he": "renderer.info בזמן המשחקון: עד 300 קריאות ו-500 אלף משולשים, או FPS יציב במכשיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הכד המתנדנד הוא מכניקה אמיתית: ברמה 3 (בעיטה 2.0 מול סף 0.35) צריך ללחוץ ברגע שהכד עובר באמצע. בנוסף אין שגיאות קונסול, ויש שמירה באמצע.",
+    "worst": "במחשב חצי מהשליטה לא קיימת: אי אפשר ללחוץ על שני הצדדים, קליק ימני מטפס במקום להסתכל, אין מקלדת. ובמבט העל הסולם נשאר קפוא מעל העולם וקליקים עדיין נספרים.",
+    "prototype": "כל המשחק הוא קווים ואימוג'י על קנבס מעל עולם מוחשך. המנורה, הסולם והכד לא קיימים בתלת־ממד, ואחרי ההדלקה העולם לא משתנה.",
+    "needs_live": [
+      "האם הגלגלת בזמן המשחקון באמת מוציאה למבט על ומה רואים שם (הבדיקה רצה רק בהליכה)",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "סוף המשחקון, צילום העיר ומסך מושלם: הרובוט לא הגיע לסוף",
+      "רענון באמצע וכניסה חוזרת (edge cases skipped)",
+      "תחושת המשקל של הכד וקצב הטיפוס",
+      "FPS במכשיר עם 2 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכיתוב במשחק מייחס 'היה נוטל שמונה אבוקות של אור' ל'סוכה נג, א', ואילו בקוד כתוב גם 'Tosefta Sukkah 4:4'. כדאי לבדוק את ההפניה המדויקת ואת הלשון.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו' (src/game/h164/act-shana.js:113; m-shana.js:9)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "התחנה היא ציור דו־ממדי של סולם, ילד וכד על קנבס מעל עולם מוחשך. במחשב השליטה חלקית: אין ייצוב בשתי ידיים, קליק ימני מטפס, ואין מקלדת. ברמה 1 אי אפשר לטעות, ואת הלהטוט אפשר לעשות באבוקה אחת בכל פעם. לא מאושר."
+}

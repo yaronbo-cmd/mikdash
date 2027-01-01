@@ -1,0 +1,188 @@
+{
+  "row": "b161:b164=drachim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:106 — הכול מצויר על קנבס שקוף (מלבן ירוק ואימוג'י 🌿) מעל מצלמת מבט-על; שום חפץ בעולם לא נגיע. still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:98 רדיוס 48 לכל נקודה; kit160.js:22-23 כפתור r44+10; שורות הבחירה 52px (act-lishkot5.js:97)" },
+        { "test_he": "יעדים לא חופפים", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:88,96,106 — בטלפון 800×360 ברמה 2 הנקודה האמצעית ב-(400,210) ר48 וכפתור 'סיימתי' ב-(400,280) ר44: מרחק 70 < 92, והכפתור נבדק ראשון" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h161/act-lishkot5.js:95-99 — רק הקשות, אין גרירה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess — כל אצבע עוברת ב-claim בנפרד; אצבע שנוחתת על נקודה תחשוף או תסייד. דורש בדיקה חיה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:97-99 claim מחזיר null, אין מצב גרירה" },
+        { "test_he": "בלי כפתורי צד", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:110 — שלב הבור: 'חצץ' בפינה ימין, 'הדקו' בפינה שמאל, 'העגלה' במרכז (כלל 20)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — HUD, פס 'עד כאן בנוי המשחק' ושורת הרמז תופסים 134px מתוך 360; אזור המשחק רק 60px (A.H-300, act-lishkot5.js:106)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess — ברמה 1 הנקודה היחידה במרכז המסך (400,160), הכי רחוק מהאגודלים. דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:102 'הקישו: העשב זז · קבר — הקישו שוב: סיד' = 8 מילים וסימנים; still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 רק טקסט; אין A.hand באקט (shared.md §5: גל 4 ואילך בלי יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:89-113 — אין הדגמה בכלל" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:106 bigBtn('סיימתי', live=true) — הכפתור הזהוב הפועם מהפריים הראשון הוא הדבר הבולט ביותר; still:phone/05-play-early.jpg. בפתיחה: measure:profiles.phone.ready.state={phase:walk,act:null} אחרי 76 שניות, והשורה 'תיקון הדרכים · חמישה עשר באדר' בלי פועל" },
+        { "test_he": "אין חומת טקסט / מונח בלי המחשה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:87,101-102 'גולל שקוע', 'סיד', 'הדקו', 'ישר? העגלה' בלי תמונה" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:98,101 — סיוד שגוי מסיים את שלב הקברים כשהסיד נגמר והציור מוחלף מיד בבור (act-lishkot5.js:106-107); קבר שהוחמץ לא מקבל שום הודעה; הכול בקנבס דו-ממדי, לא בעולם" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:96-98 — אין ביטול סיוד; ברמות 2-3 הסיד שווה בדיוק למספר הקברים, אז טעות אחת = קבר שנשאר לא מסומן" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h161/m-lishkot5.js:106 — 'העגלה' לפני שהבור מלא מסיים את המשחקון (finish) בלי ניסיון נוסף; kit160.js:22 הכפתור לחיץ גם כשהוא 'כבוי'" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:84-108 אין טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 by() מינימום 10; אין damage באקט" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h161/m-lishkot5.js:98 סגירה אוטומטית כשהסיד נגמר; 'סיימתי' תמיד זמין" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 g.direction='rtl'; still:phone/05-play-early.jpg 'סיד: ⚪⚪' תקין" },
+        { "test_he": "גופן 12px ומעלה בנייד, טקסט חיוני 16px", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:106 שלט ההכרעה ('גולל שקוע' / 'ערימת אבנים') ב-12px, והוא המידע שקובע אם לסייד; measure:profiles.phone.dom.texts תוויות HUD 10.5px ו'עד כאן בנוי המשחק' 11px" },
+        { "test_he": "ניגודיות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg — טקסט לבן עם קו מתאר על ירוק שקוף מעל אבן בהירה; קריא בצילום, דורש מסך אמיתי בשמש" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:106 אייקון שונה (⚱/🪨) וטבעת" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 פעימה של 4px בכ-1Hz" },
+        { "test_he": "אין טקסט חתוך או גלישה", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:101 משפטים עניינים, לא ילדותיים" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:87,101-102,106 'ציון הקברות', 'סיד', 'גולל שקוע', 'עולי הרגל', 'חצץ', 'הדקו' — אין תמונה; למה מסיידים קבר (טומאה לעולי הרגל) נאמר רק בשורת הסיום (pack164.js:357)" },
+        { "test_he": "בלי הפחדה, בלי קישורים החוצה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h161/act-lishkot5.js:89-113" },
+        { "test_he": "המראה מתאים להקשר", "result": "fail", "evidence": "code:src/game/h161/act-lishkot5.js:106 קבר מוצג כ-⚱ (כד אפר לשריפת מתים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כפתור 'סיימתי' זהוב ופועם מהשנייה הראשונה מזמין לסיים לפני שעשו משהו",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:106 bigBtn(..., 'סיימתי', true, 34)" }, { "type": "code", "ref": "src/game/h161/m-lishkot5.js:101 closeGraves" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הדבר הכי בולט במסך הוא עיגול זהב עם ✔. ילד בן 9 לוחץ עליו, דילג על הקברים, ועובר לבור בלי להבין מה קרה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "'סיימתי' כבוי ולא פועם עד שנחשפו כל המקומות; פעימה רק על הדבר הבא שצריך לגעת בו.",
+      "retest_he": "צילום פתיחת שלב הקברים: הכפתור אפור; לחיצה עליו לפני חשיפה לא מסיימת.", "needs_live": false
+    },
+    {
+      "title_he": "קבר שהוחמץ לא מקבל שום הסבר",
+      "dim": 9, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-lishkot5.js:101 (רק emit pit)" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:101 on.pit" } ],
+      "child_impact_he": "הילד קיבל פחות נקודות ולא יודע למה. ההודעה היחידה היא 'עכשיו הבור בדרך'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לפני מעבר לבור: להראות את הקבר שלא סומן (העשב נפתח, טבעת אדומה) ומשפט 'כאן היה קבר', ולתת לסייד אותו.",
+      "retest_he": "לחיצה על 'סיימתי' עם קבר לא מסומן: הקבר מוצג ונשאר זמן לסמן.", "needs_live": false
+    },
+    {
+      "title_he": "בטלפון, ברמה 2, הנקודה האמצעית חופפת לכפתור 'סיימתי'",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:88 drSpots y=H/2+30 לנקודה 1" }, { "type": "code", "ref": "src/game/h161/act-lishkot5.js:96 הכפתורים נבדקים לפני הנקודות" }, { "type": "code", "ref": "src/game/h160/kit160.js:23 hitBtn r+10" } ],
+      "child_impact_he": "ב-800×360 הנקודה ב-(400,210) והכפתור ב-(400,280); הקשה על החלק התחתון של ערימת העשב מסיימת את שלב הקברים בלי שהילד רצה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "פריסה יחסית לגובה הפנוי; בדיקת חפיפה בין יעדים בכל גודל מסך.",
+      "retest_he": "רמה 2 ב-800×360 וב-640×360: אין חפיפה בין עיגולי ההקשה.", "needs_live": false
+    },
+    {
+      "title_he": "המשחקון הוא אימוג'י ומלבנים דו-ממדיים מעל מבט-על, לא דרך ולא קבר בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:105-110 A.rr/A.text בלבד" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד רואה מלבן ירוק שקוף על המקדש ועלה 🌿 אחד. אין דרך, אין שדה, אין קבר, אין דמות שעובדת. לא מבין איפה הוא ומה מתקנים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:27 stationAct",
+      "fix_he": "דרך אמיתית מחוץ לעיר במצלמה קרובה; עשב, אבן גולל ובור תלת-ממדיים; כוהן או פועל שמסייד.",
+      "retest_he": "צילום טלפון: הדרך והקבר בעולם, 30% מהרוחב.", "needs_live": false
+    },
+    {
+      "title_he": "אין תיקון ואין ניסיון חוזר: סיד שגוי או עגלה מוקדמת סוגרים את המשחקון",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/m-lishkot5.js:88,96-98 סיד = מספר הקברים ברמות 2-3" }, { "type": "code", "ref": "src/game/h161/m-lishkot5.js:106 cart→finish" }, { "type": "code", "ref": "src/game/h160/kit160.js:22 כפתור 'כבוי' עדיין לחיץ" } ],
+      "child_impact_he": "הקשה כפולה על ערימת אבנים מבזבזת את הסיד היחיד, והשלב נסגר. לחיצה על העגלה לפני הזמן מסיימת הכול עם 'העגלה קופצת'. אין 'נסה שוב'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סיד אפשר לגרד ולהחזיר; העגלה לא יוצאת עד שהבור קרוב לגובה, והיא נעצרת ומראה איפה הבליטה.",
+      "retest_he": "סיוד שגוי ואז תיקון; עגלה מוקדמת: הבור נשאר פתוח.", "needs_live": false
+    },
+    {
+      "title_he": "הוראה ארוכה עם סימנים ובלי יד-רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:102" }, { "type": "code", "ref": "src/game/h160/kit160.js:38" } ],
+      "child_impact_he": "'הקישו: העשב זז · קבר — הקישו שוב: סיד' נקרא כמו קוד. 'העשב זז' נשמע כתיאור, לא כהוראה. 'ישר? העגלה' לא מובן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "'הקישו על העשב' + יד שמדגימה; אחרי החשיפה: 'קבר? סמנו בסיד'.",
+      "retest_he": "שורה עד 5 מילים ויד שנעלמת אחרי הקשה נכונה.", "needs_live": false
+    },
+    {
+      "title_he": "שלב הבור: כפתורי צד במקום עבודה בידיים; 'הדקו' לפני חצץ לא עושה כלום",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:110" }, { "type": "code", "ref": "src/game/h161/m-lishkot5.js:104 tamp מחזיר null בלי אירוע" } ],
+      "child_impact_he": "ההוראה מבטיחה 'הדקו בשני האגודלים', אבל זה רק לחיצה על כפתור. הקשה על 'הדקו' בהתחלה לא נותנת שום תגובה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:70-71 A.left/A.right",
+      "fix_he": "גרירה מהערימה אל הבור לשפיכה, הקשות בשני אגודלים על הבור עצמו להידוק; תגובה גם להידוק מוקדם ('קודם חצץ').",
+      "retest_he": "שלב הבור בלי כפתורי צד; הידוק מוקדם נותן הודעה.", "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אזור המשחק רק 60px, והחלק העליון תפוס בממשק",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:106 A.rr(60,150,W-120,H-300)" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "בטלפון פס ירוק דק תחת שלוש שורות ממשק; במחשב אותו פס ענק ועלה קטן. המשחק לא נראה אותו דבר בשני המכשירים.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "פריסה יחסית; להסתיר את פס 'עד כאן בנוי המשחק' בזמן משחקון.",
+      "retest_he": "800×360 ו-640×360: אזור המשחק לפחות חצי מהגובה.", "needs_live": false
+    },
+    {
+      "title_he": "טקסט ההכרעה 12px ותוויות HUD של 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:106 px:12" }, { "type": "measure", "ref": "profiles.phone.dom.texts: gm-db 10.5px, gm-k 11px" } ],
+      "child_impact_he": "'גולל שקוע' או 'ערימת אבנים' הוא מה שאומר לילד אם לסייד, והוא הכי קטן במסך.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "השלט ב-16px ומעלה, או אייקון ברור במקומו; תוויות HUD 12px ומעלה.",
+      "retest_he": "מדידת גופנים בטלפון.", "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: למה מסיידים קבר?",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:87,101-102" }, { "type": "code", "ref": "src/game/h164/pack164.js:357" } ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה גולל, סיד או ציון קברות, ולא יודע שהסימון שומר על עולי הרגל מטומאה. ההסבר מגיע רק בסוף.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "תמונת פתיחה קצרה: עולה רגל כמעט דורך על קבר, טבעת סיד לבנה עוצרת אותו.",
+      "retest_he": "כל מונח מופיע יחד עם תמונה.", "needs_live": false
+    },
+    {
+      "title_he": "פתיחה: הילד בהליכה בלי הוראה לאן ללכת",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "measure", "ref": "profiles.phone.ready.state={phase:walk,act:null}, ms=75998" } ],
+      "child_impact_he": "ב-10 השניות הראשונות רואים כוהן על רצפה, 'גררו כאן כדי ללכת' ושורה 'תיקון הדרכים · חמישה עשר באדר'. לא ברור שצריך ללכת אל 🛣 ולא ברור איפה זה.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה עם פועל ('לכו אל הדרך') וחץ בעולם אל התחנה.",
+      "retest_he": "צילום פתיחה: יעד נראה והוראה עם פועל.", "needs_live": true
+    },
+    {
+      "title_he": "קבר מוצג כאימוג'י ⚱ של כד אפר",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-lishkot5.js:106" } ],
+      "child_impact_he": "הסמל הוא כד לשריפת מתים, לא קבר יהודי עם גולל. מבלבל ולא מדויק.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "אבן גולל או מערת קבר.",
+      "retest_he": "צילום שלב הקברים.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "יעדי המגע גדולים (רדיוס 48 ומעלה), אין טיימר ואין ניקוד שלילי, וכפתור העגלה מתחיל לפעום רק כשהבור כמעט ישר.",
+    "worst": "כפתור 'סיימתי' זהוב ופועם מההתחלה, ולחיצה עליו מדלגת על הקברים בלי הסבר. ברמה 2 בטלפון הוא אפילו חופף לנקודה.",
+    "prototype": "הכול אימוג'י ומלבנים שטוחים על מלבן ירוק מעל מבט-על של המקדש; הבור הוא פס מלבני; העבודה בכפתורים.",
+    "needs_live": [ "האם ילד בן 9 לוחץ קודם על 'סיימתי'", "הגעה לאגודל לנקודה במרכז המסך", "קריאות שלט 12px בטלפון אמיתי", "איך נראה ⚱ באנדרואיד", "צביטה בזמן המשחקון", "הרובוט לא שיחק את המשחקון (events ריק), אז רגעי ההצלחה והכישלון לא צולמו", "רמות 2 ו-3 לא צולמו" ]
+  },
+  "sources_flags": [
+    { "claim_he": "קבר מוצג ככד אפר (⚱); בקבורה יהודית אין שריפה, והקבר המוכר במשנה הוא גולל ודופק", "rule_or_source": "כלל 37 'כל טענה עם מקור'; משנה אהלות ב, ד (גולל ודופק)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבנויה מאימוג'י ומלבנים שטוחים מעל מבט-על, בלי דרך ובלי קבר בעולם. כפתור 'סיימתי' פועם מההתחלה ומדלג על העבודה בלי הסבר, ואין תיקון אחרי טעות. ההוראה ארוכה ובלי יד, והמונחים לא מוסברים לילד."
+}

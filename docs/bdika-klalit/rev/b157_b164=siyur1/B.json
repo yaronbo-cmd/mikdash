@@ -1,0 +1,238 @@
+{
+  "row": "b157:b164=siyur1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:59 + :68 + src/game/h139/act3d.js:107 — עכבר = אצבע אחת: אי אפשר ללכת ולהאיר יחד, והאור כבה כשמשחררים אחרי גרירה" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "code:src/game/h109/director.js:390-398 (בתוך המשחקון; לא צולם — הבדיקה של הרובוט נעשתה מחוץ למשחקון)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:458 (hudEl על קנבס h109-ui) + src/game/h157/act-siyur.js:54-60 (claim לא בודק כפתור: ימני = אור)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space].reacted=false; code:src/game/h139/act3d.js (אין keydown), director.js:399 (רק Esc בתצוגת־על)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — מחוון 'הליכה' בצד שמאל, כפתור 'פעימת אור' בצד ימין, והוראה 'שמאל: גררו למעלה... ימין:' בשפת אגודלים" },
+        { "test_he": "גרירה לא מתנתקת / ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture) + :105,:173 (fit בשינוי גודל); measure:profiles.pc.dom.overflow=[]" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה)", "result": "fail", "evidence": "code:src/game/h109/director.js:417 — צביטה לא נרשמת כי הנגיעה נופלת על קנבס h109-ui (act3d.js:154); גלגלת עובדת לפי הקוד בלבד" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "code:src/game/h109/director.js:374-383 + :1179 (המשחקון ממתין בזמן תצוגת־על)" },
+        { "test_he": "המצלמה לא חותכת גאומטריה ולא נתקעת", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-play-wrong-step.jpg, phone/05-play-early.jpg, phone/06-play-mid.jpg — מסך כהה ריק; measure:profiles.pc.stills[07].cam.pos=[-50.98,24,-69.69] = מיקום ה-track של act-siyur.js:101 בקטע הראשון של המסלול, צפונית לחזית החצר (grid.js:456 court -67.5)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מוסתר", "result": "fail", "evidence": "still:pc/10-end-budget.jpg — הכוהן בתחתית המסך, חציו התחתון מאחורי שורת ההוראה; טבעות המקומות קטנות" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h157/act-siyur.js:77 + :101 — האור מחושב מחדש כל פריים מנקודת המסך בזמן שהמצלמה רודפת את הכוהן; דורש בדיקה חיה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1050 (pullBack ב-endAct); לא צולם — הרובוט לא סיים" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess — הכוהן הולך על קו קבוע (m-siyur.js:66), והקטע הראשון עובר צפונית לחזית החצר, כנראה בתוך גוש הלשכות" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:42-43 — 'כלי תלוי על וו' = קובייה 0.45 באוויר בגובה 0.9 בלי וו; העלה 'בשפת הכיור' מרחף בגובה 2.4, כ-7 אמות מהכיור (grid.js:2271 מול 2274)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "אין חפץ כבד: סיור עם אור" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h157/m-siyur.js:53 (הממצא תמיד בדיוק במרכז טבעת המקום) + act-siyur.js:67 (ההקשה עצמה מדליקה את האור לפני הדיווח) + m-siyur.js:128 (ברמה 1 דיווח שגוי חינם; ברמה 2 חינם כל עוד הניקוד 0)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/10-end-budget.jpg — רצפת העזרה והקירות סביב; code:src/game/world/grid.js:2266 (המסלול בספר הכתובות)" },
+        { "test_he": "אין 'הבהוב' או מסך ריק במעבר", "result": "fail", "evidence": "still:pc/07-play-early.jpg, phone/05-play-early.jpg — אחרי הכניסה למשחקון המסך ריק וכהה עד שהכוהן יוצא מהקטע הראשון" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "סיור: לא נבנה דבר; הכוהן השני מתקן את הממצא ונעלם (act-siyur.js:96)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (כל A.G — אבוקות, טבעות, הכוהן השני — יוצא) + act-siyur.js:127 quiet(false); אין צילום סוף כי הרובוט לא סיים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:26 + :105,:107 (midSave בכל בדיקה וממצא); measure:edge.cases[reload-mid-play].scoreKept=true, doubled=false" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0; code:src/game/h157/m-siyur.js:120 (ממצא נמצא פעם אחת)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta={score:0,progress:0}, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.nextTapTaken=true" },
+        { "test_he": "רענון לא שובר מצב ולא נותן כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, scoreKept=true (התקדמות לא נבדקה: היא הייתה 0)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true — הרובוט לא סיים, אין ראיה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מסך שחור בתחילת הסיור: המצלמה בתוך הלשכות הצפוניות",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-play-wrong-step.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg, phone/06-play-mid.jpg (רק התווית 'לשכת הכלים' צפה מעל שחור)" },
+        { "type": "measure", "ref": "profiles.pc.stills[07..09].cam.pos=[-50.98,24,-69.69] — בדיוק ה-track של act-siyur.js:101 בקטע (-40,-72)→(-8,-70)" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:99-101; src/game/world/grid.js:2266 (route מתחיל ב-z -72), :2270 (kelim ב-z -76), :456 (חזית החצר הצפונית -67.5, בתים -79…-63)" }
+      ],
+      "child_impact_he": "הילד נכנס למשחקון ורואה מסך כחול-שחור ריק: אין כוהן, אין אבוקה, אין רצפה. המקום הראשון לבדוק (לשכת הכלים) נמצא בדיוק בקטע הזה, אז הוא צריך 'להאיר' משהו שהוא לא רואה. ילד בן 12 יחשוב שהמשחק נתקע.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את תחילת המסלול ואת 'לשכת הכלים' לרצפת החצר (z גדול מ--67.5), או לתת למצלמה בקטע הראשון צד והגבהה מעל גג הלשכות; להוסיף בדיקת 'מצלמה בתוך גוש' לכל נקודה במסלול.",
+      "retest_he": "צילום בכל 2 אמות לאורך הקטע הראשון במחשב ובטלפון: רואים את הכוהן ואת האבוקה בכל פריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון אין צביטה לזום החוצה ואין מבט בכפתור ימני",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-155 (קנבס מסך מלא עם המחלקה h109-ui)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 + :417 (צביטה נרשמת רק כשהיעד אינו h109-ui) + :458 (pointerdown על h109-ui חוזר לפני lookCandidate)" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:54-60 (claim לא בודק e.button: הכפתור הימני מזיז את האור)" },
+        { "type": "measure", "ref": "profiles.phone.controls.lookAroundWorks=false (נבדק בהליכה, לא בתוך המשחקון)" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לצבוט ולראות את העזרה כולה באמצע הסיור. במחשב לחיצה ימנית לא מסובבת מבט אלא סתם מזיזה את האור. רק הגלגלת עובדת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:458; src/game/h139/act3d.js:154",
+      "fix_he": "להוציא את קנבס act3d מהבדיקה hudEl (מחלקה נפרדת לקנבס המשחקון), ולהעביר כפתור ימני ושתי אצבעות למנגנון המבט של הבמאי לפני claim.",
+      "retest_he": "בתוך הסיור: צביטה החוצה מגיעה לתצוגת־על ו'חזרה לעבודה' מחזירה; גרירה בכפתור ימני מסובבת מבט והאור לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: עכבר אחד לשתי ידיים — הולכים בחושך או מאירים בעמידה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:59 (שמאל 42% = הליכה, השאר = אור), :68 (שחרור אחרי גרירה = האור כבה), :51 (הוראה בשפת אגודלים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-114 (עכבר = מצביע אחד)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space reacted=false" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (מחוון 'הליכה' ו'פעימת אור' בצדי המסך)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ומחזיק בצד שמאל כדי ללכת, ואז חייב לעזוב, לעבור לצד ימין ולהחזיק שוב כדי להאיר. אין W או חצים. ההוראה מדברת על 'שמאל' ו'ימין' כמו בטלפון. זה מרגיש כמו אפליקציית טלפון על מסך גדול.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "במחשב: W/S או חצים להליכה, העכבר רק לאור (האור עוקב אחרי הסמן גם בלי לחיצה), רווח לפעימת אור; שורת הוראה נפרדת לעכבר (כמו MOUSE ב-h113/acts.js:17).",
+      "retest_he": "בעכבר ומקלדת: הולכים ומאירים בו בזמן, ובודקים את 6 המקומות בלי לגעת במחווני הצד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר למצוא את הממצא בלי לחפש: מקליקים במרכז כל טבעת",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:53 (מיקום הממצא = מיקום המקום שמסומן בטבעת)" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:67 (M.aimAt לפני M.report: ההקשה עצמה 'מאירה')" },
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:119-121 (lit מתקיים דרך האור שההקשה שמה), :128 (רמה 1: דיווח שגוי בלי עלות; רמה 2: Math.min(10, pts) — חינם כל עוד הניקוד 0)" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:38 (הטבעות גלויות תמיד)" }
+      ],
+      "child_impact_he": "ילד בן 13 יגלה מהר שלא צריך לחפש באור: מספיק להקליק במרכז כל טבעת. הוא מקבל את הממצא ו-3 כוכבים בלי לבצע את מיומנות החיפוש, וכל ה'האור חושף' נהיה קישוט.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לפזר את הממצא סביב המקום (לפי תרחיש קבוע, לא אקראי), לחייב שהממצא היה גלוי לפחות רגע לפני הדיווח, ולא לתת להקשה להדליק את האור בעצמה.",
+      "retest_he": "סקריפט שמקליק במרכז כל טבעת בלי להחזיק אור: אסור שימצא את הממצא או יקבל 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הממצאים מרחפים באוויר והם קוביות וגלילים חשופים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:42-43 (BoxGeometry 0.45 בגובה רצפה+0.9 בלי וו; עלה BoxGeometry בגובה +2.4; 'פתילה' = גליל)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2271 (kiyor place x -56) מול :2274 (הכיור ב-x -63.5)" }
+      ],
+      "child_impact_he": "'כלי כסף תלוי על הוו' הוא קובייה אפורה שמרחפת באוויר, ו'עלה בשפת הכיור' מרחף 2.4 אמות מעל הרצפה רחוק מהכיור. ילד לא יבין מה מצא. (לא צולם: הרובוט לא הגיע לממצא, לכן לא S1.)",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54-55 (A.box/A.cyl)",
+      "fix_he": "דגמי כלים אמיתיים (kliMesh) על וו/שולחן/שפת הכיור בגובה הנכון, לפי ספר הכתובות.",
+      "retest_he": "צילום של כל ממצא ברמה 1 ו-2 באור: עומד על משהו ונראה כמו מה שכתוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, הגלגלת והמקשים לא עושים כלום בתחנה לפני המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false (st.phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg = pc/02-ready.jpg (אותה תמונה)" }
+      ],
+      "child_impact_he": "בתחנה, לפני שנכנסים, גלגלת לא מרחיקה וחצים לא מזיזים. שחקן מחשב חושב שהשליטה שבורה.",
+      "systemic": true, "layer": "camera", "shared_code": "docs/bdika-klalit/shared.md §2 (twin.js פעיל ברוחב 640+ ואין לו גלגלת; main.js:509)",
+      "fix_he": "גלגלת ל-twin.js בהליכה, וחצים/WASD להליכה במחשב.",
+      "retest_he": "בדיקת השליטה של הרובוט בתחנה: zoomOutWorks=true וחצים מזיזים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה משאירה את האור דולק לתמיד, והמקום 'נבדק' לבד",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:66-68 (בהקשה אין aimOff; האור נשאר בנקודה)" },
+        { "type": "code", "ref": "src/game/h157/m-siyur.js:99-104 (moved=0 → האור נח ונבדק אחרי 0.8 שנ')" }
+      ],
+      "child_impact_he": "הקשה אחת ליד מקום מסמנת אותו 'נבדק' בלי להחזיק את האור. גם האור נשאר תלוי במקום כשהכוהן ממשיך ללכת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לכבות את האור גם אחרי הקשה, או לא לספור מנוחה בלי אצבע/עכבר מחזיקים.",
+      "retest_he": "הקשה אחת על טבעת ושחרור: המקום לא נבדק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב האור נופל 20 פיקסל מעל הסמן, והדיווח בסמן עצמו",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:130 (onPlane(f.x, f.y - 20)) מול :67 (onPlane(f.x, f.y))" }
+      ],
+      "child_impact_he": "ההיסט נועד לאצבע שמסתירה; בעכבר האור לא נמצא איפה שהסמן, והדיווח נופל במקום אחר מהאור.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "היסט רק במגע (pointerType touch), ודיווח באותה נקודה של האור.",
+      "retest_he": "בעכבר: מרכז האור מתחת לחוד הסמן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן בתחתית המסך, חלקו מאחורי שורת ההוראה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:101 (המבט 5 אמות לפני הכוהן, הכוהן נדחק לתחתית)" }
+      ],
+      "child_impact_he": "רואים ראש וכתפיים של הכוהן מעל הפס של ההוראה; האבוקה (מקל וחרוט) גדולה מהכוהן בחזית. נוגד את כלל 12.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להוריד את נקודת המבט או להעלות את הכוהן לשליש התחתון-שמאלי, ולהעביר את שורת ההוראה מעליו.",
+      "retest_he": "צילום משחק במחשב ובטלפון: הכוהן שלם ולא מכוסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס בטלפון: כמיליון משולשים, פי 2 מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1181130, [play-mid].triangles=955890, calls=146/167" },
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2347708, calls=259; [play-mid] 1907472, calls=289" }
+      ],
+      "child_impact_he": "בטלפון זול זה עלול לגמגם. הקריאות בתקציב (עד 300); המשולשים לא. העומס מהעולם ומהדמויות, לא מהמשחקון.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD או הסתרה של דמויות ובניינים מחוץ לאזור הסיור (quiet כבר מנקה אנשים — act-siyur.js:47).",
+      "retest_he": "renderer.info בטלפון: מתחת ל-500 אלף משולשים; FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "השמירה באמצע נכתבת לפני שהנקודות נכנסות לניקוד",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:107 (midSave → X.save באירוע found) לפני :118 (A.drain → X.hit מוסיף 40)" },
+        { "type": "guess", "ref": "אם הדף נטען מחדש מיד אחרי ממצא ואין שמירה אחרת בינתיים, הממצא שמור כ'נמצא' אבל 40 הנקודות לא נכנסו" }
+      ],
+      "child_impact_he": "במקרה נדיר ילד מוצא, הטלפון נסגר, והנקודות של הממצא נעלמות ואי אפשר למצוא אותו שוב.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h157/kit157.js:74",
+      "fix_he": "לקרוא ל-A.drain לפני midSave, או לשמור בסוף הפריים.",
+      "retest_he": "למצוא ממצא, לטעון מחדש מיד: הניקוד כולל את 40.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "יציבות: אין שגיאות, הקשות מהירות וביטול גרירה לא שוברים ולא נותנים ניקוד, ויש שמירה באמצע לפי מקום (meta.edge).",
+    "worst": "המסך שחור בתחילת הסיור, בדיוק ליד המקום הראשון לבדיקה, כי המצלמה בתוך הלשכות הצפוניות. ובנוסף אפשר לנצח בלי לחפש: הקלקה במרכז כל טבעת.",
+    "prototype": "הממצאים הם קוביות וגלילים מרחפים; האבוקה היא מקל וחרוט; שליטת המחשב היא שליטת הטלפון עם עכבר אחד (מחוון הליכה ופעימת אור בצדי המסך).",
+    "needs_live": [
+      "האם אפשר בכלל לסיים את רמה 1 במחשב: הרובוט לא סיים ב-83 שניות (play.timedOut=true, ended=false), אין צילום סוף ואין 'מושלם'",
+      "רמות 2 ו-3 לא צולמו (levels.skipped: row time budget)",
+      "האם האור 'מחליק' על הרצפה כשהמצלמה רודפת את הכוהן בזמן הליכה עם אור (טלפון)",
+      "גלגלת בתוך המשחקון והחזרה לעבודה (לפי הקוד עובד, לא צולם)",
+      "FPS בטלפון עם כמיליון משולשים",
+      "צליל הטיקים שמתקרבים לממצא והצליל מהצד (סטריאו) — עוצמה וכיוון"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "התחנה מוצגת כסיור עם 'ממצאים' (כלי על וו לא נכון, עלה בכיור); הקוד עצמו אומר שאין בזה מקור ושזו המחשה. כדאי לוודא שהמשחק מסמן זאת כהמחשה.",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; src/game/h157/m-siyur.js:4 'The findings are a game's illustration (§3.1: there are no faults in the source)'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת יציבה בלי שגיאות ובלי תגמול כפול, אבל בתחילת הסיור המסך שחור כי המצלמה בתוך הלשכות, ובתוך המשחקון אין צביטה ואין מבט בכפתור ימני. במחשב השליטה היא שליטת טלפון עם עכבר אחד ובלי מקלדת, ואפשר לנצח בהקלקה על מרכזי הטבעות בלי לחפש באור. לא מאושר."
+}

@@ -31,6 +31,10 @@ function noteLine(c, f) {
   return '';
 }
 
+/** a pair of the note against the animal itself: the note is wrong, the animal is not unfit */
+const noteOnly = (pair) => !!pair && pair.some((t) => t.startsWith('n:')) && pair.some((t) => t.startsWith('f:'));
+/** the reason to tell: a real rule before a wrong note */
+const mainPair = (P) => P.find((p) => !noteOnly(p)) || P[0];
 export function run(root, o = {}) {
   const lv = o.level || 1, seed = o.seed || ((Date.now() / 1000) | 0);
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
@@ -46,7 +50,7 @@ export function run(root, o = {}) {
     <div class="mb-main">
       <section class="mb-stage"><div class="mb-animal"><div class="mb-loupe" hidden></div><div class="mb-far" hidden></div></div><div class="mb-tabs"></div><div class="mb-checks"></div></section>
       <section class="mb-book" hidden><h3>ספר הבדיקה <small>${R.BOOK.filter((q) => q.lv <= lv).length} סעיפים</small></h3><div class="mb-clauses"></div></section>
-      <section class="mb-desk"><div class="mb-note"></div><h4>ממצאים</h4><div class="mb-found"></div><div class="mb-acts"></div><div class="mb-stamp"></div></section>
+      <section class="mb-desk"><div class="mb-note"></div><h4>ממצאים</h4><div class="mb-found"></div><div class="mb-stamp"></div><div class="mb-acts"></div></section>
     </div>
     <div class="mb-msg" hidden></div>`;
   const $ = (s) => scr.querySelector(s);
@@ -88,7 +92,7 @@ export function run(root, o = {}) {
     [0, 1, 2].map((j) => {
       const x = cases[tri * 3 + j];
       const nDone = x.checks.filter((q) => x.found[q]).length;
-      const b = btn('mb-tab' + (j === cur ? ' on' : '') + (x.dec ? ' dec' : ''), `בהמה ${tri * 3 + j + 1}${x.dec ? (x.dec.verdict === 'kasher' ? ' · כשר ✓' : ' · פסול ✗') : ` <small>${nDone}/${x.checks.length}</small>`}`, () => { cur = j; load(); }, { sfx });
+      const b = btn('mb-tab' + (j === cur ? ' on' : '') + (x.dec ? ' dec' : ''), `בהמה ${tri * 3 + j + 1}${x.dec ? (x.dec.verdict === 'kasher' ? ' · כשר ✓' : noteOnly(x.dec.pair) ? ' · פתק שגוי' : ' · פסול ✗') : ` <small>${nDone}/${x.checks.length}</small>`}`, () => { cur = j; load(); }, { sfx });
       $('.mb-tabs').appendChild(b); return b;
     });
   }
@@ -132,6 +136,7 @@ export function run(root, o = {}) {
     if (first) { sfx('tick'); haptic(8); }
     if (x.dec && x.dec.verdict === 'kasher') { /* the checks only grow */ }
     drawChecks(); drawFound(); drawActs(); drawTri();
+    if (first) { const D = $('.mb-desk'); D.scrollTop = D.scrollHeight; }
   }
   function drawActs() {
     const x = c(), all = x.checks.every((k) => x.found[k]);
@@ -175,15 +180,18 @@ export function run(root, o = {}) {
     if (!x.dec) { S.innerHTML = ''; drawSubmit(); return; }
     S.innerHTML = x.dec.verdict === 'kasher'
       ? `<div class="mb-st k">כשר</div><small>כל הבדיקות נעשו ונמצאו תקינות</small>`
-      : `<div class="mb-st p">פסול</div><small>${x.dec.pair.map((t) => esc(tokHe(t, x))).join('<br>מול ')}</small>`;
+      : `${noteOnly(x.dec.pair) ? '<div class="mb-st n">הפתק שגוי</div><small>חוזרים לבעלים לתקן את הפתק</small>' : '<div class="mb-st p">פסול</div>'}<small>${x.dec.pair.map((t) => esc(tokHe(t, x))).join('<br>מול ')}</small>`;
     drawSubmit();
+    const D = $('.mb-desk'); requestAnimationFrame(() => { D.scrollTop = D.scrollHeight; });
   }
   function drawSubmit() {
-    const all = [0, 1, 2].every((j) => cases[tri * 3 + j].dec);
+    const all = [0, 1, 2].every((j) => cases[tri * 3 + j].dec) && triples[tri].last !== decKey();
     let b = scr.querySelector('.mb-submit');
     if (!all) { if (b) b.remove(); return; }
     if (!b) { b = btn('mb-submit', 'הגש את השלשה', submit, { sfx }); $('.mb-top').insertBefore(b, $('.mb-tri')); }
   }
+  /** what the three decisions are now: after a mistake they stay, and the button comes back once one of them is changed */
+  function decKey() { return JSON.stringify([0, 1, 2].map((j) => { const d = cases[tri * 3 + j].dec; return d && [d.verdict, d.pair]; })); }
   async function submit() {
     const T = triples[tri], three = [0, 1, 2].map((j) => cases[tri * 3 + j]);
     const ok = three.every((x) => R.judge(x, lv, x.dec));
@@ -198,10 +206,9 @@ export function run(root, o = {}) {
       else finish(false);
     } else {
       sfx('no'); haptic(20);
-      msg(T.tries >= 2 ? 'עדיין לא. אפשר לשנות כל הכרעה, או לגעת ב״הראה מה שגוי״ (השלשה כבר לא נספרת)' : 'השלשה לא ננעלה: לפחות הכרעה אחת שגויה. בדוק שוב, ואפשר לשנות כל הכרעה.', 'bad');
+      msg(T.tries >= 2 ? 'עדיין לא. גע בבהמה ושנה את ההכרעה, או לגעת ב״הראה מה שגוי״ (השלשה כבר לא נספרת)' : 'לפחות הכרעה אחת שגויה. ההכרעות נשארו: גע בבהמה, ושנה רק את מה שצריך.', 'bad');
       if (T.tries >= 2 && !scr.querySelector('.mb-reveal')) scr.appendChild(btn('mb-reveal', 'הראה מה שגוי', () => reveal(), { sfx }));
-      for (const x of three) x.dec = null;
-      cur = 0; load();
+      T.last = decKey(); load();
     }
   }
   const trapOf = (x) => { const f = Object.keys(x.flaws || {}).find((q) => R.FLAW[q] && R.FLAW[q].notMum); return f ? R.FLAW[f].clause : null; };
@@ -211,9 +218,9 @@ export function run(root, o = {}) {
       const rows = three.map((x, j) => {
         const P = R.contradictions(x, lv), full = { ...x, found: Object.fromEntries(x.checks.map((k) => [k, R.finding(x, k)])) };
         if (!P.length) return `<li class="k"><b>בהמה ${tri * 3 + j + 1}: כשרה</b><span>כל ${x.checks.length} הבדיקות תקינות${trapOf(x) ? '. שים לב: ' + esc(R.CLAUSE[trapOf(x)].t) + ' (' + esc(R.CLAUSE[trapOf(x)].source) + ')' : ''}</span></li>`;
-        const cl = [...P[0]].find((q) => q.startsWith('b:'));
-        const why = P[0].filter((q) => !q.startsWith('b:')).map((q) => esc(tokHe(q, full))).join(' · ');
-        return `<li class="p"><b>בהמה ${tri * 3 + j + 1}: פסולה</b><span><em>מה ראינו:</em> ${why}</span>${cl ? `<span><em>מה ההלכה:</em> ${esc(R.CLAUSE[cl.slice(2)].t)} (${esc(R.CLAUSE[cl.slice(2)].source)})</span>` : '<span><em>מה ההלכה:</em> הפתק והבהמה לא מתאימים: אי אפשר להקריב אותה בתור מה שכתוב</span>'}</li>`;
+        const M = mainPair(P), nt = noteOnly(M), cl = [...M].find((q) => q.startsWith('b:'));
+        const why = M.filter((q) => !q.startsWith('b:')).map((q) => esc(tokHe(q, full))).join(' · ');
+        return `<li class="${nt ? 'n' : 'p'}"><b>בהמה ${tri * 3 + j + 1}: ${nt ? 'הפתק שגוי' : 'פסולה'}</b><span><em>מה ראינו:</em> ${why}</span>${cl ? `<span><em>מה ההלכה:</em> ${esc(R.CLAUSE[cl.slice(2)].t)} (${esc(R.CLAUSE[cl.slice(2)].source)})</span>` : '<span><em>מה ההלכה:</em> הפתק והבהמה לא מתאימים: אי אפשר להקריב אותה בתור מה שכתוב</span>'}</li>`;
       });
       const box = el('div', 'mb-proof', `<div class="mb-pcard"><h3>השלשה ננעלה${triples[tri].firstOk ? ' בניסיון ראשון!' : ''}</h3><ul>${rows.join('')}</ul></div>`);
       box.querySelector('.mb-pcard').appendChild(btn('mb-pgo', tri < 2 ? 'לשלשה הבאה' : 'לסיכום', () => { box.remove(); res(); }, { sfx }));
@@ -223,7 +230,7 @@ export function run(root, o = {}) {
   function reveal() {
     scr.querySelector('.mb-reveal')?.remove();
     const three = [0, 1, 2].map((j) => cases[tri * 3 + j]);
-    const lines = three.map((x, j) => { const P = R.contradictions(x, lv); return `בהמה ${tri * 3 + j + 1}: ${P.length ? 'פסולה. ' + esc(tokHe(P[0][0], { ...x, found: Object.fromEntries(x.checks.map((k) => [k, R.finding(x, k)])) })) + ' מול ' + esc(tokHe(P[0][1], { ...x, found: Object.fromEntries(x.checks.map((k) => [k, R.finding(x, k)])) })) : 'כשרה: כל הבדיקות תקינות'}`; });
+    const lines = three.map((x, j) => { const P = R.contradictions(x, lv), M = P.length ? mainPair(P) : null; return `בהמה ${tri * 3 + j + 1}: ${P.length ? (noteOnly(M) ? 'הפתק שגוי. ' : 'פסולה. ') + esc(tokHe(M[0], { ...x, found: Object.fromEntries(x.checks.map((k) => [k, R.finding(x, k)])) })) + ' מול ' + esc(tokHe(M[1], { ...x, found: Object.fromEntries(x.checks.map((k) => [k, R.finding(x, k)])) })) : 'כשרה: כל הבדיקות תקינות'}`; });
     msg(lines.join('<br>'), 'info', true);
   }
   function msg(t, kind = '', html = false) {
@@ -259,7 +266,7 @@ export const BODEK_CSS = `
 .mb-pcard h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#2E8A3A}.mb-pcard ul{list-style:none;margin:0 0 8px;padding:0;text-align:right}
 .mb-pcard li span{display:block}.mb-pcard li em{font-style:normal;font-weight:800;color:#6A4420}
 .mb-pcard li{padding:6px 8px;border-radius:10px;margin-bottom:5px;font-size:14px;line-height:1.35}.mb-pcard li b{display:block;font-size:14px}.mb-pcard li.k{background:#E6F6E2}.mb-pcard li.p{background:#FCE6E0}
-.mb-pgo{min-height:46px;padding:0 26px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
+.mb-pgo{position:sticky;bottom:0;min-height:46px;padding:0 26px;border-radius:23px;border:0;font:inherit;font-weight:900;font-size:16px;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208}
 .mb-book,.mb-desk{background:#FFF9EC;border-radius:14px;box-shadow:0 2px 0 #C9B48A,0 6px 14px #0002;padding:8px;overflow:auto;min-height:0}
 .mb-book h3,.mb-desk h4{margin:2px 4px 6px;font-size:15px;font-weight:900;color:#6A4420}
 .mb-ch{margin:8px 4px 4px;font-size:12px;font-weight:900;color:#8A6A40;letter-spacing:.02em;border-bottom:1px solid #E7D5AE}
@@ -289,21 +296,21 @@ export const BODEK_CSS = `
 .mb-nl{display:block;width:100%;text-align:right;border:0;background:none;font:inherit;font-size:14px;padding:6px 4px;border-bottom:1px dashed #D9C49A;min-height:40px}.mb-nl em{font-style:normal;color:#8A6A40;font-size:12px}
 .mb-found{display:flex;flex-direction:column;gap:5px}.mb-f{border:0;border-radius:10px;background:#EEF4FF;text-align:right;padding:6px 8px;font:inherit;font-size:13px;font-weight:700;min-height:40px}
 .mb-empty{font-size:12px;color:#8A6A40;margin:2px 4px}
-.mb-acts{display:flex;gap:6px;margin-top:8px}.mb-acts .u-btn{flex:1;min-height:48px;border-radius:14px;font:inherit;font-weight:900;font-size:14px;border:0}
+.mb-desk{display:flex;flex-direction:column;padding-bottom:0}.mb-desk>*{flex:none}.mb-acts{position:sticky;bottom:0;z-index:2;display:flex;gap:6px;margin-top:auto;padding:6px 0 8px;background:#FFF9EC}.mb-acts .u-btn{flex:1;min-height:48px;border-radius:14px;font:inherit;font-weight:900;font-size:14px;border:0}
 .mb-mark{background:linear-gradient(#F27A5A,#C8321E);color:#fff;box-shadow:0 3px 0 #7A1A0E}.mb-mark.on{background:#5A3E22}
 .mb-kasher{background:linear-gradient(#7FD889,#2E8A3A);color:#fff;box-shadow:0 3px 0 #1A5A22}.mb-kasher.off{background:#C9C2B2;box-shadow:none;color:#5A5040;font-size:12px}
 .marking .mb-nl,.marking .mb-f,.marking .mb-cl{outline:2px dashed #C8321E80;outline-offset:-2px}
 .mb-nl.sel,.mb-f.sel,.mb-cl.sel{background:#FFD9CF!important;outline:3px solid #C8321E!important}
 .mb-stamp{margin-top:8px;text-align:center}.mb-stamp small{display:block;font-size:12px;color:#5A4430;line-height:1.35}
 .mb-st{display:inline-block;font-size:30px;font-weight:900;padding:2px 18px;border:5px solid;border-radius:10px;transform:rotate(-8deg);animation:mb-stamp .35s cubic-bezier(.2,1.8,.4,1)}
-.mb-st.k{color:#2E8A3A;border-color:#2E8A3A}.mb-st.p{color:#C8321E;border-color:#C8321E}
+.mb-st.n{color:#1B5FA8;border-color:#1B5FA8;font-size:20px}.mb-pcard li.n{background:#E2EEFB}.mb-st.k{color:#2E8A3A;border-color:#2E8A3A}.mb-st.p{color:#C8321E;border-color:#C8321E}
 @keyframes mb-stamp{0%{transform:rotate(-8deg) scale(2.4);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
 .mb-scr.shake{animation:mb-shake .3s}@keyframes mb-shake{25%{transform:translate(4px,2px)}50%{transform:translate(-4px,-2px)}75%{transform:translate(2px,-1px)}}
 .mb-submit{margin-inline-start:auto;min-height:40px;padding:0 22px;border-radius:22px;border:3px solid #FFF6DE;font:inherit;font-size:16px;font-weight:900;color:#3A2304;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 45%,#E08A10);box-shadow:0 3px 0 #8A5208,0 0 0 0 #FFD45A;animation:mb-pop .3s,mb-glow 1.4s 0.3s ease-in-out infinite}
 .mb-submit+.mb-tri{margin-inline-start:12px}
 @keyframes mb-glow{50%{box-shadow:0 3px 0 #8A5208,0 0 0 8px #FFD45A55}}
-.mb-reveal{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid #8A6A40;font:inherit;font-weight:900;background:#fff;box-shadow:0 4px 12px #0005}
-.mb-msg{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);max-width:64%;background:#2E2014e8;color:#FFF4D8;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;z-index:6;text-align:center;line-height:1.4}
+.mb-reveal{position:absolute;bottom:104px;right:16px;z-index:5;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid #8A6A40;font:inherit;font-weight:900;background:#fff;box-shadow:0 4px 12px #0005}
+.mb-msg{position:absolute;top:52px;right:16px;max-width:44%;background:#2E2014e8;color:#FFF4D8;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;z-index:6;text-align:center;line-height:1.4}
 .mb-msg.top{top:52px;bottom:auto;left:31%;transform:none;max-width:28%;font-size:13px;background:#5A3E22f0}
 .mb-msg.good{background:#2E8A3Ae8}.mb-msg.bad{background:#C8321Ee8}.mb-msg.info{background:#1B4E7Ae8;text-align:right}
 .mb-scr.flash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#FFF6C8cc,#FFD45A00 70%);animation:mb-fl .9s forwards;pointer-events:none}@keyframes mb-fl{from{opacity:1}to{opacity:0}}

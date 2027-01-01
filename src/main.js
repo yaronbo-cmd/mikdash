@@ -1,5 +1,11 @@
+import { soilTex, marbleTex } from './game/olam/tnu-props.js'; import { endMat } from './game/olam/tnu-even.js';   // ── tzevet-10 ──
+import { OR } from './game/olam/tnu-or.js';
+import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+import './game/olam/tnu-or.js';   // ── tzevet-8 ── (a grain for every flat-coloured thing; ?or=0 = flat)
+import './game/olam/simanim.js';   // ── tzevet-4 ── (our own signs instead of foreign emoji; ?simanim=0)
 import * as THREE from 'three';
-import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
+import { createMirror } from './game/olam/tnu-bavua.js';   // ── bamai-3 ── (?bavua=0)
+import './game/dmuyot/files.js'; import './gader-files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -8,7 +14,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Batch, groundAO } from './batch.js';
+import { Batch, groundAO, goldPlates } from './batch.js';
 import * as TX from './tex.js';
 import { buildTemple, buildMenorot, MENOROT } from './temple.js';
 import { buildMount, buildStreet, SQUARE } from './mount.js';
@@ -72,6 +78,10 @@ const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-r
 // game mode (default): the Phase A game drives the construction layer; the whole-Temple view is visual only
 let game = null, wholeView = false;
 
+/* (bodkim 22: one glossy thing — the water in the levelling trough — gave a few pixels that are "not a number"; the bloom spread them over the whole
+ *  picture and the world was gone, only the buttons stood on a plain ground. Every lit thing now falls back to its own colour there) */
+const NUMOK = (v, d) => `if ( isnan( ${v}.r + ${v}.g + ${v}.b ) || isinf( ${v}.r + ${v}.g + ${v}.b ) ) ${v}.rgb = ${d};`;
+if (!/isnan/.test(THREE.ShaderChunk.opaque_fragment)) THREE.ShaderChunk.opaque_fragment += '\n' + NUMOK('gl_FragColor', 'diffuseColor.rgb') + '\n';
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
 renderer.setPixelRatio(FAST ? 0.5 : Math.min(devicePixelRatio || 1, Q.level === 'high' ? 2 : 1.5));
 renderer.setSize(innerWidth, innerHeight, false);
@@ -96,6 +106,21 @@ controls.autoRotateSpeed = 0.35;
 controls.rotateSpeed = 0.7; controls.zoomSpeed = 1.1;
 
 const pmrem = new THREE.PMREMGenerator(renderer);
+// (27.12: the phone took the picture's memory back — another app, a call — and the world was gone or came back dark: when it returns the sky's
+//  light is made again; when it does not, a touch opens the game again where he stood, all is saved)
+let lostT = 0;
+canvas.addEventListener('webglcontextlost', () => {
+  clearTimeout(lostT); lostT = setTimeout(() => {
+    if (!renderer.getContext().isContextLost() || document.getElementById('gl-lost')) return;
+    const b = document.createElement('button'); b.id = 'gl-lost'; b.dir = 'rtl'; b.textContent = 'התמונה נעצרה. געו כדי להמשיך מאותו מקום';
+    b.style.cssText = 'position:fixed;inset:0;margin:auto;width:min(80vw,420px);height:96px;z-index:99999;border:0;border-radius:18px;background:#2b2118;color:#fff;font:700 20px/1.4 inherit;font-family:inherit';
+    b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
+  }, 2500);
+});
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lostT); const b = document.getElementById('gl-lost'); if (b) b.remove(); envRT = null;
+  try { if (composer && fxKeep) { const old = composer; makeComposer(fxKeep); for (const q of old.passes) if (q.dispose) q.dispose(); old.dispose(); } } catch (e) { console.warn('[gl] composer', e); }   /* (bodkim 21: the picture came back empty: the world was gone and only the buttons stood on a plain ground) */
+  setTime(curTime); });
+let mirror = null;   // ── bamai-3 ── (made at the first frame)
 const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const prog = (p, txt) => { const b = $('lb'), t = $('lt'); if (b) b.style.width = (p * 100).toFixed(0) + '%'; if (txt && t) t.textContent = txt; };
 
@@ -116,11 +141,12 @@ function makeMats() {
     pave: { mat: groundAO(std({ map: T.pave.map, normalMap: T.pave.normalMap, normalScale: n(0.7), roughness: 0.9 }), { macro: 0.14 }), tile: 24 },
     marble: { mat: groundAO(std({ map: T.marble.map, normalMap: T.marble.normalMap, normalScale: n(1.35), roughness: 0.34, envMapIntensity: 0.9 })), tile: 19.2 },
     marbleIn: { mat: groundAO(std({ map: T.marble.map, normalMap: T.marble.normalMap, color: '#A89F92', roughness: 0.5, envMapIntensity: 0.4 })), tile: 19.2 },
-    wmarble: { mat: groundAO(std({ color: '#EDE5D6', roughness: 0.42, envMapIntensity: 0.7 })), tile: 10 },
+    wmarble: { mat: groundAO(std({ color: '#EDE5D6', map: /[?&]or=0/.test(location.search) ? null : marbleTex(THREE), roughness: 0.42, envMapIntensity: 0.7 })), tile: 10 },
     plaster: { mat: groundAO(std({ map: T.plaster.map, normalMap: T.plaster.normalMap, normalScale: n(0.8), roughness: 0.95 })), tile: 10 },
-    gold: { mat: std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), tile: 5 },
+    gold: { mat: goldPlates(std({ color: '#E9B949', metalness: 1, roughness: 0.24, envMapIntensity: 1.3 }), 4), tile: 5 },   // ── bamai-2 ── (in plates: batch.js)
     bronze: { mat: std({ color: '#D9A060', metalness: 1, roughness: 0.3, envMapIntensity: 1.2 }), tile: 5 },
     cedar: { mat: groundAO(std({ map: T.wood.map, color: '#E8BE93', roughness: 0.72 })), tile: 4 },
+    log9: { mat: std({ color: '#93704C', roughness: 0.95, map: soilTex(THREE) }), tile: 2.2 }, logEnd9: { mat: std({ color: OR ? '#F2E2C8' : '#D8B684', roughness: 0.9, map: OR ? endMat().map : null }), tile: 4 }, logChar9: { mat: std({ color: '#33271F', roughness: 1, map: soilTex(THREE) }), tile: 2.2 }, ember9: { mat: std({ color: '#7A2A0C', emissive: new THREE.Color(1.15, 0.34, 0.05), roughness: 0.95 }), tile: 4, cast: false },   // ── tzevet-10 ── (split logs of the pyre and the wood chamber: they were a deep red)
     oak: { mat: std({ map: T.wood.map, color: '#B08A62', roughness: 0.7 }), tile: 4 },
     roof: { mat: std({ map: T.roof.map, normalMap: T.roof.normalMap, roughness: 0.78 }), tile: 8 },
     dark: { mat: std({ color: '#2C2118', roughness: 1 }), tile: 10, cast: false },
@@ -131,7 +157,8 @@ function makeMats() {
     clay: { mat: std({ color: '#B8784C', roughness: 0.8 }), tile: 10 },
     ashpile: { mat: std({ color: '#B9B3AA', roughness: 1 }), tile: 10, cast: false },
     // ── light28 ── the תפוח: grey-brown ash, its darker rim, the dust at its foot (the owner's shot 4: a white blob) ── /light28 ──
-    tapuach28: { mat: std({ color: '#8C867E', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
+    salt10: { mat: std({ color: '#DAD8D2', roughness: 0.75 }), tile: 10, cast: true }, hide10: { mat: std({ color: '#B08A66', roughness: 0.95, side: THREE.DoubleSide }), tile: 10, cast: true }, hide10b: { mat: std({ color: '#8A5E40', roughness: 0.95, side: THREE.DoubleSide }), tile: 10, cast: true },   // ── tzevet-10 ── (olam/tnu-lishkot.js)
+    tapuach28: { mat: std({ color: /[?&]or=0/.test(location.search) ? '#8C867E' : '#B4B0AA', roughness: 1 }), tile: 10, cast: true }, tapuachRim28: { mat: std({ color: '#55504A', roughness: 1 }), tile: 10, cast: false }, tapuachDust28: { mat: std({ color: '#A9A49D', roughness: 1 }), tile: 10, cast: false },
   };
   return { mats, T };
 }
@@ -149,6 +176,7 @@ function columnGeo() {
 }
 
 /* ───────── lights, sky ───────── */
+let nb10 = null;
 const hemi = new THREE.HemisphereLight('#BFD6EE', '#CDB894', 1.0);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 3);
@@ -159,6 +187,7 @@ scene.add(sun, sun.target);
   const sc = sun.shadow.camera; sc.left = -600; sc.right = 600; sc.top = 600; sc.bottom = -600; sc.near = 100; sc.far = 3400;
   const S = FAST ? 256 : Q.level === 'high' ? 4096 : 2048; sun.shadow.mapSize.set(S, S);
   sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.5;
+  if (TZ5 && S >= 4096) { sun.shadow.bias = -0.0001; sun.shadow.normalBias = 0.25; }   // ── tzevet-5 ── (R11: the shadow began up to half an amah from the foot; −0.00004 / 0.12 made teeth on the chel's steps, tried live)
 }
 // ── world6 ── the sky (src/sky.js): gradient, sun, haze, far hills and Moab, horizon cumulus, a lit cloud layer, the moon
 const sky = createSky();
@@ -167,6 +196,7 @@ scene.add(sky.dome);
 
 const TIMES = {
   dawn: { el: 14, az: 20, sun: '#FFC792', sunI: 3.05, hs: '#B9C4DA', hg: '#B69C78', hI: 0.45, envI: 0.45, top: '#5A84C2', hor: '#F2D2AC', bot: '#CDB38F', fog: '#E8D5BC', exp: 0.92, smoke: '#DED5CA', fire: 110, bloom: 0.22, bloomT: 1.8, night: false },   // ── world6 ── an hour after sunrise (Sukkot: the sun low in the east-south-east; was el 24, az 55): warm, long shadows, the Heichal's face lit
+  boker: { el: 44, az: 34, sun: '#FFEBCF', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── gader ── mid-morning: the sun over the porticoes and still in the east, so the faces of the eastern steps are lit (stage 3's fence)
   noon: { el: 62, az: 100, sun: '#FFF4E4', sunI: 2.95, hs: '#C8D6E8', hg: '#BCA887', hI: 0.55, envI: 0.5, top: '#4A7FC3', hor: '#D9E6F0', bot: '#CFBC99', fog: '#DCE4EA', exp: 0.72, smoke: '#E8E4DD', fire: 80, bloom: 0.18, bloomT: 1.9, night: false },   // ── world6 ── exp 0.85 → 0.8: the white marble and the pale paving kept their courses at noon   // ── world7 ── sunI 3.1 → 2.95, exp 0.8 → 0.72: the pale paving of the site no longer burns to white on a phone at noon
   dusk: { el: 12, az: 195, sun: '#FFBA6E', sunI: 2.8, hs: '#A3B0D2', hg: '#A88A6C', hI: 0.6, envI: 0.5, top: '#4A5D99', hor: '#F2B385', bot: '#B89A78', fog: '#E4B894', exp: 0.95, smoke: '#CBB9A9', fire: 160, bloom: 0.28, bloomT: 1.6, night: false },   // ── world7 ── a fuller sky fill (hI 0.5 → 0.6, envI 0.45 → 0.5) and a less pink sun: the slopes and courts turned from the sun no longer sink into maroon
   golden: { el: 6.5, az: 16, sun: '#FFA24E', sunI: 3.1, hs: '#9AADDA', hg: '#A27A58', hI: 0.36, envI: 0.4, top: '#3A70C0', hor: '#FFB266', bot: '#C8A884', fog: '#EFCB9E', exp: 0.93, smoke: '#E0CFC0', fire: 110, bloom: 0.26, bloomT: 1.7, night: false },   // ── world7 ── the golden hour: the opening vision + BEAUTY only (the real clock never selects it); the sun just over the Mount of Olives
@@ -179,6 +209,7 @@ const TIMES = {
 // into the OutputPass (after ACES, linear): sat = saturation, gain = highlights' tint, lift = shadows' tint, vig = vignette
 const GRADE = {
   dawn: { fogN: 480, fogF: 7400, sat: 1.08, gain: [1.035, 1.0, 0.955], lift: [0.004, 0.005, 0.011], vig: 0.2 },
+  boker: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
   noon: { fogN: 650, fogF: 8200, sat: 1.07, gain: [1.0, 1.0, 0.985], lift: [0.002, 0.003, 0.006], vig: 0.14 },
   dusk: { fogN: 520, fogF: 7800, sat: 1.12, gain: [1.05, 1.0, 0.9], lift: [0.01, 0.003, 0.016], vig: 0.24 },   // ── world7 ── gain G 0.985 → 1.0: the evening stone golden rather than salmon
   golden: { fogN: 700, fogF: 9500, sat: 1.15, gain: [1.07, 1.0, 0.91], lift: [0.004, 0.006, 0.02], vig: 0.25 },   // ── world7 ──
@@ -207,13 +238,21 @@ class HideDuring extends Pass {
   render(r, wb, rb, dt, m) {
     const v = this.objs.map((o) => o.visible);
     this.objs.forEach((o) => { o.visible = false; });
-    this.inner.render(r, wb, rb, dt, m);
+    // ── tzevet-5 ── (R09: this pass draws with a material of its own, so it saw what the game hides by its shaders (the pool of carried
+    //  things, the rigs, courses not laid yet) and what is see-through: grey furniture round people, a black plate behind every sign)
+    const H = [];
+    if (TZ5) scene.traverseVisible((o) => { if (o.isSprite) { H.push(o); return; } if (!o.isMesh) return; const M = Array.isArray(o.material) ? o.material[0] : o.material, A = o.geometry && o.geometry.attributes;
+      if (o.name === 'items' || (A && A.iA) || (M && (M.transparent || M.depthWrite === false || (M.defines && M.defines.BCLIP !== undefined && !(o.userData.whole5 && o.userData.whole5()))))) H.push(o); });
+    for (const o of H) o.visible = false;
+    try { this.inner.render(r, wb, rb, dt, m); } finally { for (const o of H) o.visible = true; }
     this.objs.forEach((o, i) => { o.visible = v[i]; });
   }
   dispose() { this.inner.dispose(); }
 }
 
+let fxKeep = null;
 function makeComposer(fxObjs) {
+  fxKeep = fxObjs;
   const w = innerWidth, h = innerHeight, pr = renderer.getPixelRatio();
   const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: FAST ? 0 : Q.level === 'high' ? 4 : 2 });
   composer = new EffectComposer(renderer, rt);
@@ -228,6 +267,7 @@ function makeComposer(fxObjs) {
     composer.addPass(aoWrap);
   }
   bloom = new UnrealBloomPass(new THREE.Vector2(w, h), TIMES[curTime].bloom, 0.45, TIMES[curTime].bloomT);
+  { const m = bloom.materialHighPassFilter, a = 'vec4 texel = texture2D( tDiffuse, vUv );'; if (m && m.fragmentShader.includes(a)) m.fragmentShader = m.fragmentShader.replace(a, a + '\n' + NUMOK('texel', 'vec3( 0.0 )')); }   /* (bodkim 22) */
   composer.addPass(bloom);
   if (FAST) bloom.enabled = false;   // (the probe's fast mode: the OutputPass stays — it tone-maps and grades — the bloom goes)
   // ── world6 ── the colour grade, folded into the OutputPass (no extra pass): saturation, split toning, a soft vignette
@@ -235,6 +275,7 @@ function makeComposer(fxObjs) {
   grade = { uSat: { value: 1 }, uGain: { value: new THREE.Vector3(1, 1, 1) }, uLift: { value: new THREE.Vector3() }, uVig: { value: 0 } };
   Object.assign(out.uniforms, grade);
   out.material.fragmentShader = out.material.fragmentShader
+    .replace('gl_FragColor = texture2D( tDiffuse, vUv );', 'gl_FragColor = texture2D( tDiffuse, vUv ); { float s = gl_FragColor.r + gl_FragColor.g + gl_FragColor.b; if ( !( s >= -1.0e6 && s <= 1.0e6 ) ) gl_FragColor.rgb = vec3( 0.0 ); } gl_FragColor.a = 1.0;')   /* (bodkim 22; this one is a raw GLSL 1 shader, it has no isnan) */
     .replace('varying vec2 vUv;', 'varying vec2 vUv;\nuniform float uSat, uVig; uniform vec3 uGain, uLift;')
     .replace('// color space', `{ vec3 g = gl_FragColor.rgb; float l = dot(g, vec3(0.2126, 0.7152, 0.0722));
         g = max(mix(vec3(l), g, uSat), 0.0); g = g * uGain + uLift * (1.0 - clamp(g, 0.0, 1.0));
@@ -254,6 +295,9 @@ function applyGrade() {
 }
 // ── end world6 ──
 
+try { globalThis.__SETTIME = (k) => { if (TIMES[k] && k !== curTime) setTime(k); }; } catch (e) { /* */ }   // ── tzevet-10 ── (olam/tnu-zman.js: an act that opens in the dark)
+// ── gader ── the same clear light with the sun on the side he works at: the north in a summer morning, the west after noon, the north-west in a summer afternoon
+for (const [k, az, el] of [['bokerN', -26, 32], ['erevD', 142, 42], ['erevN', 206, 32]]) { TIMES[k] = { ...TIMES.boker, az, el, hI: 0.62 }; GRADE[k] = GRADE.boker; }
 function setTime(k) {
   const t = TIMES[k]; curTime = k;
   const el = THREE.MathUtils.degToRad(t.el), az = THREE.MathUtils.degToRad(t.az);
@@ -306,7 +350,8 @@ function stepFly(now) {
 }
 function clampCam() {
   const p = camera.position, onMount = p.x > -310 && p.x < 290 && p.z > -490 && p.z < 410;
-  const minY = onMount ? (stages && typeof stages.camFloor === 'function' ? stages.camFloor(p.x, p.z) : 7) : terrainH(p.x, p.z) + 14;   // ── site9 ── (the Mount's walls: 8 over the ground there)
+  const low10 = globalThis.__EYEY; globalThis.__EYEY = null;   // ── tzevet-10 ── (an act's own floor, said anew every frame)
+  const minY = Number.isFinite(low10) ? low10 : onMount ? (stages && typeof stages.camFloor === 'function' ? stages.camFloor(p.x, p.z) : 7) : terrainH(p.x, p.z) + 14;   // ── site9 ── (the Mount's walls: 8 over the ground there)
   if (p.y < minY) p.y = minY;
   const t = controls.target;
   t.x = THREE.MathUtils.clamp(t.x, -1800, 1800); t.z = THREE.MathUtils.clamp(t.z, -1800, 1800); t.y = THREE.MathUtils.clamp(t.y, -60, 160);
@@ -643,7 +688,7 @@ async function boot() {
   prog(0.45, 'בונים את העזרות ואת ההיכל…'); await tick();
   buildTemple(B, P);
   B.stage('_');
-  city = buildJerusalem(scene, B, P, { houseTex: T.plaster });   // ── world6 ── (replaces world.js buildCity)
+  city = buildJerusalem(scene, B, P, { houseTex: T.plaster, phone: Q.level !== 'high' });   // ── world6 ── (replaces world.js buildCity)
   B.build(scene);
   const cg = columnGeo(), cm = groundAO(new THREE.MeshStandardMaterial({ color: '#EDE5D6', roughness: 0.42, envMapIntensity: 0.7 }), { instanced: true, strength: 0.45, range: 6 });
   const columns = [{ geo: cg, mat: cm, list: cols, sxz: 1, sy: 1 }, { geo: cg, mat: cm, list: royal, sxz: 1.45, sy: 20 / 25.6 }];
@@ -669,7 +714,7 @@ async function boot() {
   band(x0 - W2, z0 - W2, x1 + W2, z0 + W2); band(x0 - W2, z1 - W2, x1 + W2, z1 + W2); band(x0 - W2, z0, x0 + W2, z1); band(x1 - W2, z0, x1 + W2, z1);
   squareG.visible = false; scene.add(squareG);
   prog(0.78, 'עולי הרגל מגיעים…'); await tick();
-  life = buildLife(scene, T);
+  life = buildLife(scene, T);  try { globalThis.__LIFE = life; } catch (e) { /* */ }   // ── tzevet-4 ── (the gate leaves ask if it is night)
   // the 15 build stages (each its own group), the hill, boulders, construction and the builder hero
   stages = createStages({
     scene, camera, controls, renderer, B, mats, T, life, columns, flyToPos,
@@ -832,6 +877,9 @@ async function boot() {
     if (sanct) sanct.update(dt);   // ── sanctuary ──
     stepViewOffset(dt);
     if (PROF.on) { const t = PROF.t(); PROF.add('world', t - p0); p0 = t; }   // ── shift30 ── ── /shift30 ──
+    // the camp has the last word on the camera: a building task's director (stages.update) used to pull it off the plot, and no stone
+    // could be placed (testers, 28.12)
+    if (mchCam) { try { mchCam(0); } catch (e) { /* the camp's */ } }
     const pc0 = PROF.on && renderer.info.programs ? renderer.info.programs.length : 0;   // ── shift30 ── (a new shader program this frame: a compile — the hitch a first look costs) ── /shift30 ──
     renderFrame(dt);
     if (PROF.on) { const t = PROF.t(); PROF.add('render', t - p0); PROF.add('compiles', (renderer.info.programs ? renderer.info.programs.length : 0) - pc0); p0 = t; }   // ── shift30 ── ── /shift30 ──
@@ -868,8 +916,10 @@ function nightSky() { try { const n = nightOf(); sky.setMoon(n.moon, !n.rain); }
 function renderFrame(dt) {
   // ── h128 ── (build 128, the sea: an act that draws a scene of its own — the ship at sea — draws it in place of the Mount's) ── /h128 ──
   if (globalThis.__H128_DRAW) { try { globalThis.__H128_DRAW(dt); return; } catch (e) { console.warn('[h128] draw', e && e.message); } }
+  try { if (!mirror) mirror = createMirror({ renderer, scene, camera, pmrem, phone: matchMedia('(pointer: coarse)').matches }); mirror.tick(dt); } catch (e) { mirror = { tick() {} }; console.warn('[bavua]', e && e.message); }   // ── bamai-3 ── (the metals mirror the place)
   const o = stages && !reducedMotion ? stages.shakeOffset : null, sh = o && (o.x || o.y || o.z);
   if (sh) camera.position.add(o);
+  if (TZ5) { if (nb10 == null) nb10 = sun.shadow.normalBias; sun.shadow.normalBias = nb10 + Math.max(0, Math.min(1, (camera.position.y - 70) / 160)) * 1.1; }   // ── tzevet-10 ── (from high over the Mount the House's front carried rings of its own shadow)
   composer.render(dt);
   if (sh) camera.position.sub(o);
   // ── h135 ── (build 135, stage 12's mukhni: the wheel stands right over the kiyor — the pit in a second window, drawn after the frame) ── /h135 ──
@@ -1131,6 +1181,7 @@ $('q').textContent = Q.level === 'high' ? 'איכות: גבוהה' : 'איכות
   view.closeCam = (on, key = 'f24') => {
     if (on) held.add(key); else held.delete(key);
     if (held.size && !saved) { saved = [controls.minDistance, camera.near]; controls.minDistance = 0.5; camera.near = 1.5; camera.updateProjectionMatrix(); }
+    else if (held.size && controls.minDistance > 0.5) { controls.minDistance = 0.5; camera.near = 1.5; camera.updateProjectionMatrix(); }   // ── tzevet-10 ── (the House's own camera put 35 back when the eye left it, while a work still held it near: the Pesach rows were seen from 40 amot off, the men eight amot apart)
     else if (!held.size && saved) { [controls.minDistance, camera.near] = saved; saved = null; camera.updateProjectionMatrix(); }
     return saved ? saved[0] : controls.minDistance;
   };
@@ -1150,7 +1201,7 @@ window.__T = {
   // sanctuary's walks — and only then do the people, animals and crews cull themselves against it (life.update), so a shot
   // taken right after a camera move no longer shows the actors culled against the previous view
   render: () => { const r0 = PROF.on ? PROF.t() : 0, pc0 = PROF.on && renderer.info.programs ? renderer.info.programs.length : 0; try { window.__T.render0(); } finally { if (PROF.on) PROF.rendered(PROF.t() - r0, (renderer.info.programs ? renderer.info.programs.length : 0) - pc0); } },   // ── shift30 ── (a test's render, timed) ── /shift30 ──
-  render0: () => { measureSafeArea(); stepViewOffset(1); stepFly(performance.now()); controls.update(); if (view.guard) view.guard(0.016); /* ── cam28 ── */ stages.update(0.016); if (sanct) sanct.update(0.016); life.update(0.016); sky.dome.position.copy(camera.position); worldTick(0.016); renderFrame(0.016); },   // ── world6 ── (+ worldTick)
+  render0: () => { measureSafeArea(); stepViewOffset(1); stepFly(performance.now()); controls.update(); if (view.guard) view.guard(0.016); /* ── cam28 ── */ stages.update(0.016); if (sanct) sanct.update(0.016); life.update(0.016); sky.dome.position.copy(camera.position); worldTick(0.016); if (mchCam) { try { mchCam(0); } catch (e) { /* the camp's */ } } renderFrame(0.016); },   // ── world6 ── (+ worldTick)
   // ── end world ──
   // advance the simulation (construction, crowd, flights) without rendering
   step: (sec = 1, dt = 1 / 30) => { for (let t = 0; t < sec; t += dt) { life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); } },
@@ -1163,7 +1214,7 @@ window.__T = {
     // (__HUD_HOLD: the HUD anchors stay on the frame last rendered, while a screenshot is taken)
     if (on) window.__simT = setInterval(() => {
       if (PROF.on) { PROF.frame(performance.now()); let t = PROF.t(), t1; life.update(dt); PROF.add('light', (t1 = PROF.t()) - t); t = t1; stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); PROF.add('world', (t1 = PROF.t()) - t); t = t1; if (game && !window.__HUD_HOLD) game.frame(performance.now()); PROF.add('game', (t1 = PROF.t()) - t); t = t1; if (view.guard && !window.__HUD_HOLD) view.guard(dt); PROF.add('guard', PROF.t() - t); PROF.camAt(camera.position.x, camera.position.y, camera.position.z); return; }   // ── shift30 ── (the frame-time log in the tests' simulated loop: every part but the render) ── /shift30 ──
-      life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); if (game && !window.__HUD_HOLD) game.frame(performance.now()); if (view.guard && !window.__HUD_HOLD) view.guard(dt); /* ── cam28 ── (after the game's frame: the pose a render would show) */ }, dt * 1000);
+      life.update(dt); stages.update(dt); if (sanct) sanct.update(dt); stepFly(performance.now()); controls.update(dt); if (game && !window.__HUD_HOLD) game.frame(performance.now()); if (view.guard && !window.__HUD_HOLD) view.guard(dt); /* ── cam28 ── (after the game's frame: the pose a render would show) */ if (mchCam) { try { mchCam(dt); } catch (e) { /* the camp's */ } } }, dt * 1000);
   },
   view,
   // test mode: every stage locked, the Mount available, hill + boulders + the builder on the hill

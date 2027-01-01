@@ -1,0 +1,204 @@
+{
+  "row": "c:stage=6w156-opennorest155sea156",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul156/index.js:369 (מסך ניהול: כרטיס החלטה ב-DOM, לא חפץ בעולם. מותר לסוג הזה)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/nihul154/index.js:36 (כפתור 'לא עכשיו' min-height:40px); still:phone/07-end-budget.jpg (כ-42px גובה); כפתורי הבחירה 52px עוברים: code:src/game/nihul154/index.js:34" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul156/index.js:376 (הקשה בלבד, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true (נבדק לפני שהכרטיס נפתח)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[*].stuck.pointersStillDown=0; code:src/game/nihul156/index.js:381 (הכרטיס נסגר בלחיצה הראשונה, אין לחיצה כפולה)" },
+        { "test_he": "הכול בטווח האגודלים ו-HUD לא מכסה את העבודה", "result": "unknown", "evidence": "still:phone/07-end-budget.jpg (הכרטיס מכסה כ-70% מהמסך, את הכוהן, את סרגל הסמלים ואת תווית 'גררו כאן כדי ללכת'; הכפתורים עצמם במרכז-תחתית ונגישים. נוחות אגודל דורשת בדיקה חיה)" }
+      ]
+    },
+    "7": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (כותרת של 9 מילים + שורת מקור + שתי שורות תוצאה בכל כפתור); code:src/game/nihul156/model.js:74" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "na", "evidence": "code:src/game/nihul156/index.js:374 (בחירה בהקשה על כפתור שכתוב עליו מה הוא עושה; אין מחווה ללמד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "אין הדגמה; אין מחווה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כפתור צהוב אחד פעיל, החלופה אפורה עם סיבה, 'לא עכשיו' עם 'ההצעה תחזור'); code:src/game/nihul156/model.js:90 (שורת 'תקבל / מחיר' לכל תשובה)" },
+        { "test_he": "מונח לא מוכר מומחש", "result": "fail", "evidence": "still:phone/07-end-budget.jpg ('מעות', 'קופת הלשכה', 'בחליפין', 'עודפות', 'צידון' בלי תמונה או הסבר; הכרטיס לא מראה כמה מעות יש בקופה)" },
+        { "test_he": "הזמנה לשליח מובנת (הבועה 'נגע לשמוע')", "result": "unknown", "evidence": "code:src/game/nihul156/index.js:391 ו-src/game/nihul154/index.js:56 (ההנחיה 'נגע לשמוע' ב-11.5px); הבועה לא צולמה (הרובוט פתח בכוח: measure:profiles.phone.play.opener)" }
+      ]
+    },
+    "9": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "still:phone/07-end-budget.jpg ('אין 2 אבנים עודפות' אומר למה, לא איך משיגים אבן עודפת); code:src/game/nihul156/model.js:339" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul156/index.js:380 (בחירה לא אפשרית: צליל חריקה וטוסט, הכרטיס נשאר פתוח לבחירה אחרת)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul156/model.js:106 (אירוע שלא נענה הולך אחרי 2 עבודות, בלי קנס); code:src/game/nihul156/index.js:374 ('לא עכשיו · בלי קנס'); code:src/game/nihul156/model.js:96 (הימור שנכשל: הקורה מגיעה מאוחר, לא אובדת)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul156/index.js:418 (הכרטיס נסגר כשהשלב יוצא מהליכה); measure:edge.cases[*].stuck.pointersStillDown=0" },
+        { "test_he": "תוצאת ההפסד נראית בעולם", "result": "unknown", "evidence": "code:src/game/nihul156/index.js:346 (קורה שנפלטה לחוף מוצגת רק בטוסט 6 שניות אחרי סוף העבודה, לא בעולם); לא צולם" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg; still:pc/08-play-mid.jpg (יישור, מספרים ואימוג'י במקומם)" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px", "result": "fail", "evidence": "code:src/game/nihul156/index.js:38 (.n156-oc 11.5px: שורת 'תקבל / מחיר' שעליה מחליטים); code:src/game/nihul156/index.js:374 (סיבת הנעילה 11px); code:src/game/nihul154/index.js:32 (שורת המקור 11.5px); measure:profiles.phone.dom.smallFonts (תוויות ה-HUD העליון 10.5px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/nihul156/index.js:374 (החלופה הנעולה ב-opacity .5, כולל הסיבה שהילד צריך לקרוא); still:phone/07-end-budget.jpg (טקסט אפור על צהוב-בז')" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (הנעילה מוסברת במילים 'אין 2 אבנים עודפות')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul154/index.js:55 (הבועה מקפצת בעדינות 1.1s, לא מהבהבת)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (שפה עניינית של מנהל עבודה, לא ילדותית)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg ('מעות', 'קופת הלשכה', 'בחליפין', 'צידון'; אין תמונה של הספינה או הקורות, רק אימוג'י ⚓); code:src/game/nihul156/model.js:76 ('נמל דור', 'נפלטת לחוף')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul156/index.js:373 (אין קישור; המקור טקסט בלבד)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul156/index.js:374 ('לא עכשיו · ההצעה תחזור פעם אחת', 'בלי קנס'); code:src/game/nihul156/model.js:96 ('לא הולכת לאיבוד')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שורת 'תקבל / מחיר' שעליה מחליטים כתובה ב-11.5px, וסיבת הנעילה ב-11px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:38" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:374" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:32" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "בטלפון הילד רואה כותרת גדולה וכפתור צהוב, אבל את מה שהוא מקבל ומה זה עולה הוא צריך לקרוא באותיות קטנטנות. ילד בן 9 פשוט ילחץ על הצהוב בלי לקרוא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul154/index.js:27",
+      "fix_he": "שורת התוצאה 14px לפחות בנייד, סיבת הנעילה 13px ובלי שקיפות, שורת המקור 12px. אפשר להחליף מילים באייקונים גדולים: 🌲+2 מול 🏺−2.",
+      "retest_he": "צילום 800×360 של כרטיס השליח: כל טקסט בכרטיס 12px ומעלה, שורת התוצאה 14px ומעלה (meta.dom.smallFonts ריק בכרטיס).",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'לא עכשיו' בגובה 40px, מתחת ל-48",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:36" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הכפתור היחיד שמאפשר לסרב קטן יותר מהאחרים. אגודל של ילד עלול לפספס, או לפגוע בכפתור הצהוב שמעליו ולקנות בלי כוונה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul154/index.js:36",
+      "fix_he": "min-height 48px לכפתור 'לא עכשיו' בכל כרטיסי השליחים (154 ו-156), ומרווח 8px לפחות מהשורה שמעליו.",
+      "retest_he": "מדידת DOM של הכרטיס פתוח ב-800×360 וב-640×360: כל כפתור 48px ומעלה ומרווח 8px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: מעות, קופת הלשכה, בחליפין, עודפות, צידון; ואין בכרטיס כמה מעות יש בקופה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/nihul156/model.js:74" },
+        { "type": "code", "ref": "src/game/nihul156/model.js:75" },
+        { "type": "guess", "ref": "לא ברור לילד אם הצ'יפ 255 בסרגל העליון הוא 'קופת הלשכה'" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'בחליפין' או 'מעות', ולא יודע אם יש לו מספיק. ההחלטה הופכת ל'ללחוץ על הצהוב', בלי להבין שהוא מוותר על כסף או על אבנים.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/nihul156/model.js:73",
+      "fix_he": "להראות בכרטיס את המצב: 'בקופה: 255 🏺 → 253'. להחליף 'בחליפין' ב'להחליף ב-2 אבנים'. ציור קטן של ספינה וקורות במקום שורת המקור. אייקון קבוע למעות שזהה לצ'יפ בסרגל.",
+      "retest_he": "צילום הכרטיס: כל מונח עם אייקון או ציור, יתרת הקופה כתובה, האייקון זהה לסרגל העליון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החלופה הנעולה אומרת למה ('אין 2 אבנים עודפות') אבל לא איך משיגים",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/nihul156/model.js:339" }
+      ],
+      "child_impact_he": "הילד רואה כפתור אפור ולא יודע מה זה 'אבן עודפת' ומאיפה מביאים אחת. מרגיש שזה חסום לתמיד.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להוסיף חצי שורה: 'אבן עודפת = אבן שחצבת מעבר לצורך. ⛏ לחצוב במחצבה'.",
+      "retest_he": "צילום הכרטיס כשאין אבנים עודפות: יש בו הוראה לאן ללכת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס מכסה כ-70% ממסך הטלפון: את הכוהן, את סרגל הסמלים ואת תווית ההליכה",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:28" }
+      ],
+      "child_impact_he": "השליח שהלך אל הכוהן בעולם נעלם מתחת לכרטיס, כך שהילד לא מקשר בין האיש שהגיע לבין ההצעה. התווית 'גררו כאן כדי ללכת' חתוכה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul154/index.js:27",
+      "fix_he": "בנייד: כרטיס נמוך יותר בצד ימין (כותרת קצרה, שתי בחירות זו לצד זו), כך שהכוהן והשליח נשארים גלויים במרכז-שמאל.",
+      "retest_he": "צילום 800×360 עם הכרטיס פתוח: הכוהן והשליח בפריים ולא מוסתרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כותרת של 9 מילים ושורת מקור במקום שורה אחת קצרה; ההזמנה 'נגע לשמוע' בבועה קטנה ב-11.5px",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/model.js:74" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:391" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:56" },
+        { "type": "measure", "ref": "profiles.phone.play.opener=internal tryMessenger(true): הבועה לא צולמה" }
+      ],
+      "child_impact_he": "ברגע ההגעה הילד שומע 'פופ', רואה איש הולך ובועה עם טקסט זעיר. אם לא שם לב, השליח יחכה ולא יקרה כלום. כשנפתח הכרטיס, יש הרבה מילים לפני הכפתור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul154/index.js:55",
+      "fix_he": "כותרת עד 5 מילים ('2 קורות ארז ביפו!'), פרטים בשורה שנייה. 'נגע לשמוע' בגופן 14px ומעלה בבועה.",
+      "retest_he": "צילום של הבועה ושל הכרטיס בטלפון: כותרת עד 5 מילים, הנחיית הבועה 14px ומעלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תוצאת ההימור בסערה (קורה שנפלטה לחוף) מוצגת רק בטוסט מאוחר, לא בעולם",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul156/index.js:346" }
+      ],
+      "child_impact_he": "6 שניות אחרי סוף העבודה קופצת הודעה על קורה בחוף יפו. הילד כבר עסוק בדבר אחר ולא מקשר אותה להחלטה שקיבל.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להראות במפת המשלוחים או ליד הרפסודה קורה על החוף עם תווית, ולהזכיר את ההחלטה: 'בחרת להמשיך בסערה'.",
+      "retest_he": "לשחק סערה עם 'להמשיך', לסיים עבודה ב-★: לצלם את רגע התוצאה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סרגל ה-HUD העליון בטלפון: תוויות 10.5px, יעדים 34–44px, 'צוותים' חופף ל'מסך הבית'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-db 50×44, gm-chip 53×34, font 10.5)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: צוותים/מסך הבית gap 0 overlap true" },
+        { "type": "code", "ref": "src/game/ui.css.js:354" }
+      ],
+      "child_impact_he": "הילד לא יכול לקרוא את שמות הכפתורים למעלה, ולחיצה על 'צוותים' עלולה לפתוח את מסך הבית.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.css.js:92",
+      "fix_he": "בנייד לרוחב: פחות כפתורים בסרגל (חלק לתפריט), תוויות 12px ומעלה, יעדים 48px, בלי חפיפה.",
+      "retest_he": "מדידת DOM ב-800×360 וב-640×360: אין smallFonts ואין overlap בסרגל העליון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "כל תשובה כתובה עם מה מקבלים ומה זה עולה, 'לא עכשיו' בלי קנס, וחלופה נעולה מוסברת במילים. אין לחץ זמן ואין עונש (model.js:90, index.js:374).",
+    "worst": "בטלפון, השורה שעליה מחליטים (תקבל / מחיר) קטנה מדי, והמונחים (מעות, בחליפין, קופת הלשכה) לא מוסברים. ילד בן 9 יקיש על הצהוב בלי להבין מה החליט.",
+    "prototype": "כרטיס טקסט גנרי שמשותף לשני השליחים, בלי תמונה של הספינה או הקורות. הקישור #sea156 לא פותח כלום כי הטיימר שלו (3.6 שניות) נופל בזמן סרט הפתיחה, והרובוט נאלץ לקרוא לפונקציה פנימית (meta play.linkClosed).",
+    "needs_live": [
+      "האם ילד שם לב לבועת השליח ולאיש שהולך אליו, ונוגע בה",
+      "האם ילד בן 9 מבין 'בחליפין', 'מעות' ו'קופת הלשכה' ובוחר בכוונה",
+      "נוחות האגודל בכרטיס וסיכוי לפגיעה בכפתור הצהוב במקום 'לא עכשיו'",
+      "רגע התוצאה של הימור הסערה אחרי עבודה חלשה",
+      "צליל ה'פופ' בהגעה: האם נשמע ומובן"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האירוע 'ספינה מצידון הגיעה ליפו עם 2 קורות ארז' מסומן 'המחשה, ברוח עזרא ג, ז', אבל שלב 6 הוא בניין הורדוס (שער ניקנור); הכלל אוסר לערבב פסוקים משיבת ציון בבניין הורדוס.",
+      "rule_or_source": "klalim-he.md כלל 40: 'בניין הורדוס: אבן הורדיאנית, ולא לערבב פסוקים משיבת ציון בבניין הורדוס.'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול קצר: שליח מיפו מציע קורות ארז, והילד בוחר בהקשה. הוגן ובלי עונש, אבל בטלפון מה שמקבלים ומה שמשלמים כתוב באותיות זעירות, המונחים לא מוסברים, וכפתור 'לא עכשיו' קטן מדי. ילד בן 9 ילחץ על הצהוב בלי להבין מה החליט."
+}

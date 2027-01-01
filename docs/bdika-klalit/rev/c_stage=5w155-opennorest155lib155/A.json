@@ -1,0 +1,166 @@
+{
+  "row": "c:stage=5w155-opennorest155lib155",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul155/index.js:153 (חלון צד DOM לפי האיפיון, לא משחקון בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.pc.play.screen.open.buttons ✕ 44x44 | code:src/game/nihul155/index.js:43 (✕ ו-› 44px) | code:src/game/nihul155/index.js:212 ('קרא את המכתב המלא' min-height 36px)" },
+        { "test_he": "כפתורי הבחירה עצמם גדולים", "result": "pass", "evidence": "measure:profiles.pc.play.screen.open.buttons ספקים 416x63 | code:src/game/nihul155/index.js:66 (חותם 110px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul155/index.js:267 (לחיצה ארוכה, אין גרירה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess (לא נבדקה צביטה על החלון)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:159 + :277 (pointerup/cancel/leave מבטלים את הטיימר)" },
+        { "test_he": "הכול בטווח האגודלים ובמסך הראשון", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (בטלפון רואים רק קופה, טיפ והשוואה; כפתורי הספקים מתחת לקיפול)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:200 (הוראה של 15 מילים, 12.5px, מתחת להשוואה) | still:pc/08-screen-open.jpg" },
+        { "test_he": "יד-רמז שמדגימה את המחווה (לחיצה ארוכה)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:213 (רק טקסט 'לחץ והחזק על החותם', אין יד ואין הדגמה)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "code:src/game/nihul155/index.js:213 (אין הדגמה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (אין כפתור פעולה במסך הראשון בטלפון) | code:src/game/nihul155/index.js:199 (כרטיסי ההשוואה נראים ככפתורים ואינם לחיצים)" },
+        { "test_he": "החותם מראה התקדמות בזמן ההחזקה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:69 (טבעת שמתמלאת ב-1.1 שניות)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul155/index.js:277 (הקשה קצרה על החותם: הטבעת נעלמת בשקט, בלי 'המשיכו להחזיק')" },
+        { "test_he": "חוסר בקופה מוסבר", "result": "pass", "evidence": "code:src/game/nihul155/index.js:209 (מה יש, כמה צריך, ואיך מוסיפים) | code:src/game/nihul155/index.js:203 ('חסר בקופה' ברשימה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul155/index.js:267 (אפשר ללחוץ שוב מיד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:270 (אין טיימר החלטה; שעון המשלוח הוא המתנה, לא לחץ)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:256 (חזור ›) + :255 (✕) + :155 (נגיעה ברקע סוגרת)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-mid.jpg | still:pc/10-hit.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul155/index.js:61 (תוויות התנאים 'קורות ארז / דקות בדרך / מקופת הלשכה' 11.5px) | code:src/game/nihul155/index.js:64 (שורת המקור 11.5px בשקיפות 0.7)" },
+        { "test_he": "טקסט חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul155/index.js:58 (מחיר וזמן של כל ספק 12px) | code:src/game/nihul155/index.js:62 (הוראות 12.5px)" },
+        { "test_he": "אין טקסט חתוך או גלישה", "result": "fail", "evidence": "measure:profiles.pc.play.screen.open.scrollers sw=466 cw=440 sidewaysScroll=true" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:pc/08-screen-open.jpg (ספק נעול: אפור וגם 🔒 וטקסט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul155/index.js:34 (פעימה 1.2 שניות, 3 פעמים)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/06-play-mid.jpg ('1.5 לקורה', 'לאט, וזול יותר: 1.0 לקורה' — חשבון של מחיר ליחידה בשבר עשרוני)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/nihul155/index.js:165 ('ספריית ההתקשרויות') | code:src/game/nihul155/index.js:175 ('קופת הלשכה', 'מעות' בלי תמונה) | still:phone/06-play-mid.jpg (230 בכיס מול 8 בקופה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:173-213 (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:180 ('אין דרך לזרז. בינתיים בונים בידיים' — אין קנייה לזירוז)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "החתימה בלחיצה ארוכה בלי שום הדגמה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:213" }, { "type": "code", "ref": "src/game/nihul155/index.js:270" }, { "type": "still", "ref": "pc/10-hit.jpg" } ],
+      "child_impact_he": "ילד בן 9 רואה כפתור אדום 'חתום' ומקיש עליו כמו על כל כפתור. לא קורה כלום. ההסבר 'לחץ והחזק' כתוב באותיות קטנות מתחת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "יד-רמז שלוחצת ומחזיקה על החותם עם הטבעת המתמלאת, בפעם הראשונה בלבד. ההוראה 'החזיקו עד שהטבעת נסגרת' ב-16px.",
+      "retest_he": "ילד שלא ראה את המסך חותם עד הניסיון השלישי, בטלפון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשה קצרה על החותם נכשלת בשקט",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:277" }, { "type": "code", "ref": "src/game/nihul155/index.js:269" } ],
+      "child_impact_he": "הילד שומע 'טאפ', רואה טבעת שמתחילה ונעלמת, ולא יודע מה עשה לא נכון. אחרי 2–3 נסיונות הוא סוגר את החלון.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בשחרור לפני הזמן: הטבעת נשארת חלקית רגע, החותם רועד קלות, והמילים 'עוד קצת! החזיקו' מעליו.",
+      "retest_he": "הקשה של 200ms על החותם: מופיעה הודעה שמסבירה להחזיק, והניסיון הבא מצליח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אין אף כפתור פעולה במסך הראשון",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:200" } ],
+      "child_impact_he": "בגובה 360 רואים קופה, טיפ וטבלת השוואה. הספקים שעליהם נוגעים נמצאים למטה, וצריך לגלול כדי לגלות שהם קיימים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בטלפון לרוחב: שני הספקים ראשונים (או כרטיסי ההשוואה עצמם הם הכפתורים), והקופה והטיפ בשורה אחת מתחתם.",
+      "retest_he": "צילום ב-800×360 וב-640×360: כפתור ספק אחד לפחות נראה בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיסי 'מה כדאי?' נראים ככפתורים ואינם לחיצים",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:199" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "שני ריבועים עם מסגרת, אייקון ⚡/🐢 ומחיר נראים כמו שתי אפשרויות לבחור. הילד נוגע ולא קורה כלום, אפילו לא צליל.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להפוך את שני הכרטיסים לכפתורים שפותחים את המכתב המתאים, או לעצב אותם כטבלה בלי מסגרת כפתור.",
+      "retest_he": "נגיעה בכל כרטיס השוואה מובילה למכתב, או שהכרטיס כבר לא נראה כמו כפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים ומספרים שבן 9 לא מכיר, בלי המחשה",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:175" }, { "type": "code", "ref": "src/game/nihul155/index.js:199" } ],
+      "child_impact_he": "'ספריית ההתקשרויות', 'קופת הלשכה', 'מעות', '1.5 לקורה'. בראש המסך יש לו 230 מטבעות, ופה אומרים שיש 8 ושחסר. הוא לא מבין למה אין לו כסף.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כותרת פשוטה ('ספקי הארז'), אייקון קופה שונה בבירור מהכיס, והשוואה בתמונה (4 קורות = 6 🏺 מול 8 קורות = 8 🏺) במקום מחיר לקורה עשרוני.",
+      "retest_he": "ילד בן 9 מסביר במילים שלו איזו רפסודה זולה יותר ולמה אין לו 230 לחוזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט חיוני קטן מדי בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:58" }, { "type": "code", "ref": "src/game/nihul155/index.js:61" }, { "type": "code", "ref": "src/game/nihul155/index.js:62" } ],
+      "child_impact_he": "המחיר והזמן של כל ספק ב-12px, תוויות החוזה ב-11.5px, וההוראות ב-12.5px. קשה לקרוא בטלפון קטן.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מחיר, זמן והוראה ב-16px לפחות; שורות משניות 12px לפחות.",
+      "retest_he": "מדידת הגופנים בחלון ב-800×360: אין טקסט חיוני מתחת ל-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ✕ וחזור 44px וכפתור 'המכתב המלא' 36px",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.play.screen.open.buttons ✕ 44x44" }, { "type": "code", "ref": "src/game/nihul155/index.js:43" }, { "type": "code", "ref": "src/game/nihul155/index.js:212" } ],
+      "child_impact_he": "אגודל של ילד מחטיא את החזור הקטן, וסוגר את החלון במקום לחזור לרשימה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "48px לכל הכפתורים בחלון.",
+      "retest_he": "מדידה: אין כפתור מתחת ל-48px בחלון הספרייה והמכתב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלון גולש לרוחב",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.play.screen.open.scrollers[0] sw=466 cw=440 sidewaysScroll=true" } ],
+      "child_impact_he": "החלקה למטה עם האגודל מזיזה את התוכן הצידה מעט; נראה לא יציב.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "overflow-x:hidden ו-min-width:0 לרשת ההשוואה.",
+      "retest_he": "scrollWidth שווה ל-clientWidth בחלון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "החותם עצמו: כפתור גדול (110px) עם טבעת שמתמלאת, זיקוקים, רטט וחזרה אוטומטית למגילה. ההסבר על חוסר בקופה אומר מה חסר ואיך משלימים.",
+    "worst": "בטלפון ילד לא יודע מה לעשות: המסך הראשון מלא מספרים, הכרטיסים שנראים ככפתורים לא לחיצים, והחתימה דורשת לחיצה ארוכה שאף אחד לא הדגים.",
+    "prototype": "מסך טקסט וטבלאות מעל העולם: מחיר לקורה בשבר עשרוני, הוראות ב-12px, וגלישה לרוחב. נראה כמו טופס ולא כמו רגע משחקי.",
+    "needs_live": [
+      "האם ילד בן 9 מגלה לבד שצריך להחזיק את החותם",
+      "האם לחיצה ארוכה באנדרואיד פותחת תפריט או בחירת טקסט",
+      "האם גלילה בחלון בטלפון מבטלת בטעות את ההחזקה",
+      "מסך המכתב בטלפון לא צולם (הרובוט פתח רק את הספרייה בטלפון)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המכתב של סוחרי צידון מדבר על הקמת הגזוזטרא (מבנה שמתואר במשנה מידות ב, ה ובימי בית הורדוס) ובאותו מכתב מצוטט עזרא ג, ז משיבת ציון.",
+      "rule_or_source": "כלל 40: 'לא לערבב פסוקים משיבת ציון בבניין הורדוס' (docs/specs/klalim-he.md:76); src/game/nihul155/model.js:38,43",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM שבו בוחרים ספק ארז וחותמים בלחיצה ארוכה. החותם עצמו טוב, אבל בטלפון אין פעולה במסך הראשון, כרטיסי ההשוואה מטעים, הלחיצה הארוכה לא מודגמת והקשה קצרה נכשלת בשקט. המונחים והחשבון (מעות, קופת הלשכה, מחיר לקורה) לא מומחשים לבן 9."
+}

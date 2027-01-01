@@ -1,0 +1,204 @@
+{
+  "row": "yom:shift164yom164=omer",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התחנה של היום (העומר) בכלל נכנסת למשמרת שהקישור פותח", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 | measure:profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]} | still:phone/07-shift-card.jpg" },
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:94-102 (רמה 1: 12 הקשות על כפתור עם המתנה של 0.9 שנ' ושלוש החלקות למטה; הקציר תמיד 40) ; רק הקלייה (m-chag.js:107-112) והנפות (:116-120) דורשות החלטה" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "guess: התחנה לא צולמה; קוד הרמזים act-chag.js:116 ארוך (שורת הנפות כ-12 מילים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:102 (הקציר מקבל 40 תמיד), :99 (הקריאות: 40 אם רק חיכו בין הקשות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: לא נבדק, הרובוט לא הגיע לסוף" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:99 (12 קריאות זהות לפני הקציר)" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=11 (רק על הפשפש, לא על העומר)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:96 (הקשה בזמן ה'הן' = התנגשות; ההמתנה היא המכניקה עצמה, זמן מת)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:87,107 (צליל + רטט + מילה)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 (זהב רק בסוף שלב; בתוך שלב כל צעד אותה תגובה) ; act-chag.js:103 (תנופה נכונה ושגויה: אותו pop)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 (finishAct בסוף בלבד)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "guess: אין רצף פריימים (bursts ריק)" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:121 (שיבולים וסלים הם אמוג'י 🌾🧺), :122 (אבוב = מלבן מעוגל ועיגולים), :123 (רחיים = שני עיגולים דו-ממדיים)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:119-131 (הכול צבעי מילוי על קנבס דו-ממדי)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:120-121 ; code:src/game/h162/voice162.js:59 (ההמון = 40 דמויות מקל מצוירות בקנבס)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (העולם כמעט שחור, כבשים בקושי נראות) ; still:phone/08-shift-station-1.jpg (אין עולם נראה כלל)" },
+        { "test_he": "הדמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:84 (build ריק, אין kohenMesh בעומר) ; voice162.js:59 (דמויות קנבס)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:102 (רמה 1 נגמרת בקציר), :115 (רמה 2: קלייה וטחינה), :116-124 (רמה 3: 13 נפות ותנופה)" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:116 (אותו רמז מלא בכל רמה; סדר התנופה כתוב ברמז)" },
+        { "test_he": "אין קיר קושי ואין רמה שנפתרת בשינון", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:85 (סדר מצבי הנפות קבוע, אותו רצף בכל משחק) ; :122 (סדר תנופה קבוע)" }
+      ]
+    },
+    "11": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:87 (fanfare על כל אחת מ-12 הקריאות), :114 (אותו fanfare לעשרון), :100+:110 (crack גם לקציר מוצלח וגם לגרגרים שנשרפו), :103 (pop לתנופה נכונה ושגויה)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: fanfare + מקהלת 'הן' כל 0.9 שנ' עלולים להיערם; דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess: שכבת הצליל המשותפת, לא נבדק כאן" },
+        { "test_he": "קול ההמון 'הן' ייחודי", "result": "pass", "evidence": "code:src/game/h162/voice162.js:44-47 (סינתזת מקהלה)" }
+      ]
+    },
+    "14": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "fail", "evidence": "code:src/game/h162/cal162.js:32 (העומר רק ב-ט\"ז בניסן: פעם בשנה; שלוש רמות = שלוש שנים)" },
+        { "test_he": "הקישור לבחירת יום נותן את התוכן שוב", "result": "fail", "evidence": "code:src/game/index.js:408 (השמירה נמחקת) + code:src/game/h164/plan164.js:49 (משמרת לימוד מדלגת על תחנת היום)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:125 (out מחזיר רק calls; העשרון לא מונח בשום מקום בעולם)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: best נשמר ב-plan164 אך לא נצפה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יום העומר מוכרז אבל תחנת העומר לא נכנסת למשמרת",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (newShift: role שמתחיל ב-learn חוזר לפני itemsOf)" },
+        { "type": "code", "ref": "src/game/index.js:408 (#yom164 מוחק שמירה => learned=0 => learn1, h161/plan161.js:115)" },
+        { "type": "measure", "ref": "profiles.phone.play.shift = {role:'learn1', seq:['siyur','kiyor','olah']}; play.lines כולל 'היום: ליל ט\"ז בניסן. קצירת העומר'" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg (כרטיס המשמרת: 🔥💧🐑 בלבד, אין 🌾)" }
+      ],
+      "child_impact_he": "הילד רואה 'היום: קצירת העומר', ואז מקבל משמרת סיור-כיור-עולה רגילה. העומר לא מגיע. הבטחה שבורה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "במשמרת לימוד להוסיף את תחנת היום בסוף, או שקישור #yom164 יפתח שמירה שבה learned=2.",
+      "retest_he": "לפתוח #shift164#yom164=omer בשמירה נקייה: בכרטיס המשמרת מופיע 🌾 ובסוף מגיעים לשדה העומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת העומר כולה ציור דו-ממדי: אמוג'י, עיגולים ודמויות מקל",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:119 (מסך כהה 60% מעל העולם)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:121 (שיבולים 🌾 וסלים 🧺 כאמוג'י)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:122-123 (אבוב = מלבן, רחיים = שני עיגולים)" },
+        { "type": "code", "ref": "src/game/h162/voice162.js:59 (ההמון: דמויות קנבס)" },
+        { "type": "guess", "ref": "אין צילום של התחנה: הרובוט לא הגיע אליה" }
+      ],
+      "child_impact_he": "העולם התלת-ממדי נעלם מאחורי מסך כהה, ובמקומו מגל = החלקה על אמוג'י. נראה כמו אפליקציה ישנה, לא משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:27 (stationAct: ציור על קנבס act3d)",
+      "fix_he": "לבנות בעולם: שדה שעורים תלת-ממדי, מגל GLB, כהן מהסט החדש קוצר, אבוב ורחיים כמודלים. הקנבס רק לרמזים.",
+      "retest_he": "צילום של כל שלב בעומר ב-800×360: רואים שדה, מגל וכהן בנפח, בלי אמוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1: הצלחה בהמתנה ובהקשות סתמיות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:94-100 (12 הקשות על כפתור; ציון לפי מספר הפעמים שלא חיכו 0.9 שנ')" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:102 (קציר: שלוש החלקות של 80px, תמיד 40 נקודות)" }
+      ],
+      "child_impact_he": "מקישים, מחכים, מקישים שוב, 12 פעמים. אחר כך שלוש החלקות שאי אפשר לטעות בהן. אין מה ללמוד ואין במה להשתפר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקצר ל-4 קריאות עם קצב ההמון כמשתנה (לקרוא בדיוק כשהקול נגמר: מושלם/טוב), ולתת למגל זווית וכוח שקובעים כמה שיבולים נקצרו.",
+      "retest_he": "שחקן שמקיש בלי לחכות או מחליק חלש מקבל פחות מזהב, ושחקן מדויק מקבל זהב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שפת הצליל מבלבלת: אותה תרועה לכל קריאה, אותו צליל לטעות ולהצלחה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:87 (fanfare על כל קריאה)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:100, :110 (crack לקציר וגם לשריפה)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:103 (pop לתנופה נכונה ושגויה)" }
+      ],
+      "child_impact_he": "תרועת ניצחון 12 פעמים ברצף מאבדת משמעות, ובתנופה הילד לא שומע שטעה.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "fanfare רק לעשרון ולסוף; לקריאה צליל קצר; לטעות בתנופה ובנפה צליל טעות נפרד וסימון בעולם.",
+      "retest_he": "מיפוי צלילים מהקוד: לכל אירוע (מגע, הצלחה, מושלם, טעות, סוף) שם צליל שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בתנופה שקטה וטעות בנפה רק ברטט",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:123 (תנופה שגויה: אין emit)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:112 (dust: רק buzz 15ms)" }
+      ],
+      "child_impact_he": "הילד מחליק בכיוון לא נכון ושום דבר לא קורה. במחשב (בלי רטט) גם טעות בנפה כמעט לא מורגשת.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בטעות: הקמח מתפזר באוויר, העשרון נרעד, והחץ הנכון מהבהב.",
+      "retest_he": "צילום רצף אחרי תנופה שגויה ונפה שגויה: יש שינוי נראה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 נפתרת בשינון: סדר הנפות והתנופה קבוע וכתוב ברמז",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:85 (sieveState קבוע)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:116 (רמז התנופה מציג את כל הסדר)" }
+      ],
+      "child_impact_he": "בפעם השנייה כבר יודעים את הרצף בעל פה. העזרה לא יורדת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סדר מצבי הנפות משתנה לפי מספר הביקור (בלי אקראיות בזמן משחק), והרמז מסתיר את סדר התנופה ברמה 3.",
+      "retest_he": "שני משחקים ברמה 3: רצף נפות שונה; ברמה 3 אין חצים ברמז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העומר מגיע פעם בשנה: אין סיבה לחזור ואין תוצאה בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/cal162.js:32 (רק ט\"ז בניסן)" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:125 (out = calls בלבד)" }
+      ],
+      "child_impact_he": "ילד ששיחק פעם אחת יחכה שנה לרמה 2. העשרון לא נשאר בשום מקום שאפשר לראות.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/h162/cal162.js:28",
+      "fix_he": "לאפשר את העומר שוב בכל ימי ספירת העומר כתחנת אימון (או באולם), ולהשאיר בעולם את מנחת העומר / ספירה שגדלה.",
+      "retest_he": "שתי משמרות בימי ספירה שונים: הרמה עולה, ורואים בעולם את מה שהושג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עולם הלילה כמעט שחור: אין מה לראות במסך",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/08-shift-station-1.jpg" }
+      ],
+      "child_impact_he": "רוב המסך כחול-שחור; כבשים וקירות בקושי נראים. הילד לא יודע איפה הוא.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:41 (LISH.night)",
+      "fix_he": "אור ירח ולפידים שמאירים את אזור העבודה, ותאורת מילוי מינימלית בלילה.",
+      "retest_he": "צילום לילה ב-800×360: החפץ והקירות מזוהים בלי להגדיל.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "שלב הקלייה: הצבע של הגרגרים הוא הממשק, ויש החלטה אמיתית מתי להוריד מהאש (m-chag.js:107-112).",
+    "worst": "הקישור מכריז על יום העומר ולא נותן את העומר בכלל: משמרת לימוד רגילה במקומו.",
+    "prototype": "כל התחנה: אמוג'י שיבולים, עיגולי רחיים ודמויות מקל על מסך כהה מעל העולם.",
+    "needs_live": ["האם ההמתנה ל'הן' מרגישה כמו קצב או כמו המתנה", "עוצמת ה-fanfare החוזר 12 פעמים", "קריאות העולם בלילה בטלפון אמיתי", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [
+    { "claim_he": "העומר משוחק ביום האזרחי של ט\"ז בניסן, אבל הקצירה הייתה בלילה שבמוצאי יום טוב, כלומר בערב של ט\"ו", "rule_or_source": "מנחות י, ג: 'כיון שחשכה אומר להם בא השמש'; cal162.js:32", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הקישור מכריז 'קצירת העומר' אבל משמרת הלימוד הראשונה מדלגת על תחנת היום, כך שהעומר לא מגיע בכלל. התחנה עצמה, לפי הקוד, מצוירת בדו-ממד באמוג'י ועיגולים, ורמה 1 שלה היא הקשות והמתנה. יש רעיון טוב בקלייה ובנפות, אבל זה לא מוצר."
+}

@@ -1,0 +1,258 @@
+{
+  "row": "midrash:eifo-look",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה מסובבת את המבט, קליק במפה שם סיכה, כפתור מאשר", "result": "pass", "evidence": "still:pc/04-right-drag.jpg | still:pc/05-left-drag-right-side.jpg | code:src/game/midrash/games/eifo.js:113-123" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg) | code:src/game/midrash/games/eifo.js:112-118 (אין מאזין wheel)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "unknown", "evidence": "still:pc/04-right-drag.jpg (המבט זז) | code:src/game/h109/director.js:338 (מניעת התפריט רק כשמשחקון של העולם פעיל; מהמסלול הרגיל דרך הבית אין מניעה ב-eifo.js) | guess" },
+        { "test_he": "מקלדת לפעולות בסיס (סיבוב, צעד, אישור, יציאה ב-Esc)", "result": "fail", "evidence": "still:pc/06-after-keys.jpg (זהה ל-pc/05) | code:src/game/midrash/ (אין keydown באף קובץ)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (פאנל מפה עם שטח ריק גדול, בלי סמן גרירה, מסך מפוצל של אפליקציה)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:106-107 (ResizeObserver) | measure:profiles.pc.dom.overflow=[]" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת ובצביטה וחזרה בלי לאבד מצב", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg | still:phone/03-pinch-zoom-out.jpg (הצביטה סובבה ושמה סיכה, לא זום) | code:src/game/midrash/games/eifo.js:112-118" },
+        { "test_he": "אחרי סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:116 (pitch מוגבל -0.6..0.9, yaw חופשי 360) | still:pc/04-right-drag.jpg" },
+        { "test_he": "החפץ/הסצנה בגודל שמאפשר לזהות; שום דבר לא מסתיר את העוגנים במבט הפתיחה", "result": "fail", "evidence": "still:pc/02-ready.jpg (גליל הכיור החשוף ממלא את מרכז מבט הפתיחה ומסתיר את המזבח)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע שלא כדי", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:114-118 (רק גרירה מסובבת)" },
+        { "test_he": "משיכה לאחור בסוף יחידה (רואים את המקום בעולם)", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:145 (התשובה רק על המפה הדו-ממדית, המצלמה התלת-ממדית לא זזה)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התוצאה נקבעת לפי מרחק אמיתי (נקודה או שטח)", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:36-41" },
+        { "test_he": "התנגשויות לפי הצורה; אין ריחוף ואין שקיעה", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:120 (צעד במצב 'זז' בודק רק רדיוס 15 אמה, בלי קירות ובלי גובה) | code:src/game/midrash/games/eifo.js:132 (py קבוע: מהכבש בגובה 4.5 הולכים באוויר)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:129 (התשובות חשופות ב-window.__M147W_EIFO) | code:src/game/midrash/games/eifo.js:18-35 (רק 9 מקומות, 5 בכל סיבוב: אחרי 2 סיבובים זוכרים תמונות)" },
+        { "test_he": "אין נעילה כפולה או אישור כפול של אותה תשובה", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:141-142 (locked)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/midrash/games/eifo.js:44-75 (סצנה נפרדת עם עזרה של קופסאות) | code:src/game/midrash/index.js:57 (שכבה מלאה מעל העולם, העולם מוקפא) | still:pc/02-ready.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/midrash/index.js:167-189 (חידון, לא בונה כלום)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/midrash/games/eifo.js:44-75 (אין כלים, מנופים או פיגומים בסצנה)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/midrash/index.js:173 (יציאה מחזירה null, השיא לא נפגע) | measure:edge.cases[reload-mid-play].scoreKept=true" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/midrash/index.js:177-180 (משלם רק על שיפור מעל השיא במצב)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/01-open.jpg (הסצנה כבר מצוירת בפתיחה); מעבר חי דורש בדיקה חיה" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] | measure:profiles.pc.pageErrors=[] | measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:141-142 | measure:edge.cases[rapid-taps].delta.score=0 (הרובוט הקיש על נקודת העבודה של העולם, לא על המפה: ראיה חלקית)" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "code:src/game/midrash/games/eifo.js:118 (pointerup ו-pointercancel מוחקים)" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false | still:phone/11-edge-reload.jpg (סיבוב חדש נקי)" },
+        { "test_he": "כניסה חוזרת לא משאירה שאריות", "result": "fail", "evidence": "code:src/game/midrash/index.js:170 (R.innerHTML='' בלי לסיים ריצה קודמת) | code:src/game/midrash/games/eifo.js:108-110 (לולאת ציור והקשר WebGL נשארים חיים) | guess (לא נבדק בריצה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום בכלל במבט התלת-ממדי: גלגלת לא עושה כלום, צביטה מסובבת",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:112-118" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי להתקרב לשלט או לשער רחוק, ושום דבר לא קורה. במשחקים אחרים של בית המדרש (בודק, צופה) הגלגלת כן עובדת, אז זה מרגיש שבור.",
+      "systemic": false, "layer": "camera",
+      "shared_code": "src/game/midrash/tsofe/index.js:183",
+      "fix_he": "להוסיף גלגלת וצביטה שמשנות את זווית הראייה (fov) במצבים 'מסתכל' ו'זז', כמו בצופה. במצב קפוא להשאיר בלי זום ולכתוב זאת בשורת הרמז.",
+      "retest_he": "גלגלת 5 קליקים ב-#eifo-look ו-#eifo-move: התמונה מתקרבת ומתרחקת; צביטה בטלפון: זום ולא סיבוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: לא סיבוב בחצים, לא WASD במצב 'זז', לא Enter לאישור ולא Esc ליציאה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/06-after-keys.jpg (זהה ל-pc/05)" },
+        { "type": "code", "ref": "src/game/midrash/ (אין keydown באף קובץ)" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:120 (צעדים רק בכפתורי מסך)" }
+      ],
+      "child_impact_he": "בן 13 במחשב מנסה ללכת ב-WASD ולסובב בחצים כמו בכל משחק, וצריך ללחוץ בעכבר על כפתורי 'קדימה' ו'אחורה'. זה מרגיש כמו אפליקציה לטלפון.",
+      "systemic": true, "layer": "input",
+      "shared_code": null,
+      "fix_he": "חצים שמאלה/ימינה לסיבוב, למעלה/למטה או W/S לצעד במצב 'זז', Enter לאישור הסיכה, Esc ליציאה. לכל בית המדרש.",
+      "retest_he": "במחשב: כל מקש משנה את המבט או מאשר; Esc סוגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במצב 'זז' עוברים דרך המזבח והקירות ומרחפים מעל הכבש",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:120 (בודק רק מרחק 15 אמה מההתחלה)" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:132 (גובה העין קבוע; בכבש y=4.5 נשאר גם כשיורדים מהכבש)" }
+      ],
+      "child_impact_he": "מ'בין האולם ולמזבח' שלושה צעדים מזרחה והילד בתוך המזבח ורואה דרכו. מהכבש צעד הצידה והוא הולך באוויר בגובה 4 אמות. זה הורס את האמון בעולם ונותן קיצור דרך לראות מעבר לקירות.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק התנגשות מול תיבות המבנים לפני צעד, ולחשב גובה רצפה בכל נקודה (כבש, מדרגות).",
+      "retest_he": "#eifo-move: הליכה אל המזבח נעצרת בדופן; ירידה מהכבש מורידה את העין לרצפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך נפרד עם עזרה של קופסאות במקום העולם האמיתי של המשחק",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:44-75 (BoxGeometry לכל דבר, צבע אחיד)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:57 (שכבה מעל העולם, העולם מוקפא)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "המשחק 'איפה אני' לא מראה את המקדש שהילד בנה, אלא דגם קופסאות אחר בלי אנשים ובלי פרטים. מה שבנה לא קשור למה שהוא מזהה כאן.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/midrash/index.js:57",
+      "fix_he": "להציב את המצלמה בעולם האמיתי (בגובה עין, באותם נ.צ מספר הכתובות) ולהסתיר את ה-HUD, במקום סצנה נפרדת.",
+      "retest_he": "צילום מכל אחד מ-9 המקומות מראה את מבני העולם האמיתי ואת מה שנבנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון שמה סיכה במפה בלי כוונה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (סיכה אדומה בעזרת הנשים, הכפתור 'זה המקום שלי' נדלק)" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:123 (כל pointerdown על המפה שם סיכה, גם אצבע שנייה)" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי להתרחק מקבל סיכה במקום אקראי, ואם ילחץ 'זה המקום שלי' יפסיד מקום שלא בחר.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לשים סיכה רק בשחרור של מגע יחיד קצר בלי תזוזה; להתעלם כשיש שתי אצבעות.",
+      "retest_he": "צביטה בטלפון מעל המפה ומעל הגבול: אין סיכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'משיכה לאחור' בתשובה: המקום האמיתי מוצג רק על המפה",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/eifo.js:145-148" } ],
+      "child_impact_he": "אחרי טעות הילד לא רואה בתלת-ממד מאיפה הסתכל ולמה טעה; רק קו על המפה.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "אחרי האישור להרים את המצלמה למבט על קצר שמראה את הנקודה שלו ואת הסיכה.",
+      "retest_he": "אחרי אישור: מעוף קצר למעלה ואז חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת וצביטה מעל המסך מזיזות את מצלמת העולם שמתחת",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look={u:0.6,play:false,away:true}" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].after.dist=478.26 (לפני 27.26)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390" }
+      ],
+      "child_impact_he": "כשהמסך נפתח מעל משחקון פעיל (קישור ישיר), הגלגלת מוציאה את העולם הנסתר מעמדת העבודה; בסגירה הילד מוצא את המצלמה במקום אחר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "המאזינים של הבמאי על window יתעלמו כשיש שכבה מלאה פתוחה (.m147 או B.hold).",
+      "retest_he": "#eifo-look מעל משחקון: גלגלת, ואחרי סגירה המצלמה בעמדת העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התשובות חשופות בחלון, וקישור ישיר עוקף את נעילת דרגה 8 ומשלם נקודות",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:129 (window.__M147W_EIFO עם המקומות ופונקציית guess)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:246-247 (אין בדיקת דרגה)" },
+        { "type": "code", "ref": "src/game/midrash/hub.js:102 (הנעילה רק במסך הבית)" }
+      ],
+      "child_impact_he": "ילד סקרן בן 13 שפותח את הקונסול או מקליד #eifo-look מקבל עד 90 נקודות לכל מצב בלי לזהות כלום ובלי להגיע לדרגה.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/midrash/index.js:239",
+      "fix_he": "לחשוף את ה-hook רק בדגל בדיקה; לבדוק דרגה גם במסלול ה-hash.",
+      "retest_he": "בלי דגל: אין __M147W_EIFO; #eifo-look בדרגה 1 מראה נעילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כניסה חוזרת דרך hash משאירה לולאת ציור והקשר WebGL יתומים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/index.js:170 (R.innerHTML='' בלי לסיים את הריצה הפתוחה)" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:108-110, 127" },
+        { "type": "guess", "ref": "לא נצפה בריצה" }
+      ],
+      "child_impact_he": "אחרי כמה כניסות כאלה הטלפון מתחמם ויכול לאבד הקשר WebGL, כולל של העולם.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/midrash/index.js:57",
+      "fix_he": "לשמור את פונקציית end של הריצה הפתוחה ולקרוא לה לפני ריצה חדשה.",
+      "retest_he": "לשנות hash ל-#eifo-look שלוש פעמים: הקשר WebGL אחד בלבד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ציור רציף של סצנה סטטית, והקשר WebGL שני בזמן שהעולם תופס זיכרון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:95, 109 (renderer חדש, requestAnimationFrame בכל פריים גם בלי שינוי)" },
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1683886 (זה של העולם המוסתר, לא של המסך הזה)" }
+      ],
+      "child_impact_he": "הסצנה עצמה קלה (כ-60 קופסאות), אבל היא נצבעת 60 פעם בשנייה בלי סיבה ובולעת סוללה בטלפון.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "לצייר רק כשהמבט משתנה או במסך שהשתנה גודלו.",
+      "retest_he": "בלי גרירה: אין קריאות render.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור ימני: תפריט הדפדפן נחסם רק במקרה, דרך הבמאי של העולם",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:113 (אין contextmenu על הקנבס)" },
+        { "type": "guess", "ref": "מהמסלול הרגיל (הבית → בית המדרש) אין משחקון פעיל, אז התפריט כנראה יקפוץ" }
+      ],
+      "child_impact_he": "גרירה בכפתור ימני מסתובבת, ובשחרור קופץ תפריט של הדפדפן מעל המשחק.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "contextmenu preventDefault על הקנבס של eifo (ושל כל תצוגה תלת-ממדית של בית המדרש).",
+      "retest_he": "כניסה מהבית, גרירה ימנית ושחרור: אין תפריט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב הפריסה נראית כמו אפליקציה מוגדלת: מפה קטנה בתוך פאנל ריק, בלי סמן גרירה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "code", "ref": "src/game/midrash/games/eifo.js:159-166 (אין cursor:grab)" }
+      ],
+      "child_impact_he": "כמעט חצי מסך שמאלי ריק סביב מפה קטנה; העכבר לא מראה שאפשר לגרור.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "במחשב: מבט תלת-ממדי על רוב המסך ומפה קטנה בפינה שמתרחבת במעבר עכבר (כמו GeoGuessr); cursor:grab.",
+      "retest_he": "צילום pc 1600×900: המבט מעל 65% מהרוחב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנגנון נקי: ציון לפי מרחק אמיתי, שטח למקום שהוא שטח, תשובה אחת למקום עם נעילה, ותשלום רק על שיפור, כך שאין ניקוד כפול.",
+    "worst": "אין זום ואין מקלדת, ובמצב 'זז' עוברים דרך המזבח ומרחפים מעל הכבש.",
+    "prototype": "סצנה נפרדת של קופסאות וגליל חשוף לכיור, במקום העולם שהילד בנה; כפתורי 'קדימה/אחורה' על המסך גם במחשב.",
+    "needs_live": [
+      "רגישות הגרירה (0.006 רדיאן לפיקסל) בעכבר ובאגודל",
+      "קצב פריימים ושימוש בזיכרון עם שני הקשרי WebGL בטלפון אנדרואיד",
+      "האם תפריט הדפדפן קופץ בגרירה ימנית כשנכנסים מהבית",
+      "מצבי 'זז' ו'קפוא' לא צולמו (נדלגו בגלל תקציב זמן): ריצה מלאה של שניהם",
+      "מסך הסיום וכרטיס 'איפה עמדת' לא צולמו: הרובוט לא אישר אף מקום"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המקום 'בעזרת הכהנים, ממזרח למזבח' יושב ב-x=0, על קו החומה של שער ניקנור. לפי המידות, 11 האמות הסמוכות לשער הן עזרת ישראל, ועזרת הכהנים מערבה מהן; נראה שהנקודה בעזרת ישראל.",
+      "rule_or_source": "משנה מדות ב, ו: 'עזרת ישראל היתה אורך מאה ושלשים וחמש על רחב אחת עשרה, וכן עזרת כהנים' | src/game/midrash/games/eifo.js:27",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מנגנון הניחוש עצמו אמין ולא מכפיל ניקוד, אבל במחשב אין זום ואין מקלדת, ובמצב 'זז' עוברים דרך קירות ומרחפים. המשחק רץ בסצנת קופסאות נפרדת ולא בעולם האמיתי, ו'זז', 'קפוא' ומסך הסיום לא צולמו."
+}

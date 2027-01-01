@@ -1,0 +1,241 @@
+{
+  "row": "b160:b164=ama1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:180-190 (האמה והפירים מצוירים על קנבס שטוח מעל מבט אוויר; אין שום חפץ בעולם שנוגעים בו) | still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:171 (פיר 60×100, חץ ⬇ 52×60 פיקסלים לוגיים). אבל ה-HUD המשותף: measure:profiles.phone.hud.smallTargets (gm-chip גובה 34, gm-db 50×44)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:176-177 (בתיקון: החלקה בכל מקום במסך נספרת; שום מטאטא או חפץ לא זז עם האצבע, רק מונה 0/3)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:172,177 (בשלב התיקון כל אצבע מקבלת role 'fix'; צביטה אופקית = שתי החלקות > 60px = שתי גריפות). וגם shared.md: קנבס act3d מסומן h109-ui ולכן צביטה למבט על לא מתחילה בתוך המשחקון" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:177 (up מאפס S.hold) ; code:src/game/h139/act3d.js:153 (pointercancel → up)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה מכסה את ראשי הפירים 2 ו-3 ואת המספרים שלהם; קוביית הניקוד נוגעת בראש פיר 4) ; code:src/game/h139/act3d.js:177 (hy=96) מול act-lishkot4.js:184 (פירים בגובה y-90..y-10 = 90..170 בטלפון)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הפירים פרוסים על כל הרוחב בחצי העליון (y 90–170); המרכז העליון רחוק מהאגודלים. דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:179 (כ-22 מילים בשני משפטים, עם סימני = ו-;) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 (אין קריאה ל-A.hand) ; shared.md סעיף 5: גלים 4 ומעלה (h160–h164) בלי יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 (אין הדגמה בכלל; הרעיון של חיפוש בינארי נשען רק על טקסט)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:184 (חיצי ⬇ מוצגים מההתחלה לצד הפירים: שני סוגי מטרות בבת אחת) ; :178-179,186-187 (בתיקון לא נאמר אם זו סתימה או דליפה, ושתי הדרכים מוצעות)" },
+        { "test_he": "אין חומת טקסט", "result": "fail", "evidence": "still:phone/05-play-early.jpg ; code:src/game/h139/act3d.js:177 (הטקסט מתכווץ עד 11px כדי להיכנס לפס)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:179,182 (פיר, תקלה, עיטם, העזרה, סיד, החלקות; הפיר הוא מלבן בז' עם מספר)" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "fail", "evidence": "code:src/game/h160/kit160.js:30 (ההוראה המלאה מוצגת כל עוד השלב find, בלי קשר להצלחה)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:171 (סימון שגוי = רק 'לא כאן' שדוהה תוך 1.4 שניות, act3d.js:150) ; :182-184 (האמה עצמה לא מראה מים זורמים עד התקלה; פיר יבש מסומן '—' בלבד). אין צילום של רגע הטעות: measure:profiles.phone.play.drivenBy=none" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:73 (סימון שגוי משאיר את השלב find; אפשר לסמן שוב מיד)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:59-79 (אין טיימר במודל)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:73,76 (הטעות מורידה בונוס 40→20→10, לא מחסירה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:66-76 (תמיד אפשר לסמן ולתקן)" },
+        { "test_he": "העונש הוגן ולא על מחווה מקרית", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:175 (כל אצבע שנחה 0.9 שניות בשלב התיקון = 'סתימה בסיד'; ברמות 1–2 התקלה תמיד סתימה, m-mayim.js:62, ולכן זו תמיד טעות שמורידה את ציון התיקון ל-20)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg (ההוראה, עיטם ⟵, ⟵ העזרה נקראים נכון; הזרימה מימין לשמאל)" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (הוראה מתכווצת עד 11px) ; code:src/game/h160/act-lishkot4.js:182 (עיטם/העזרה 13px) ; measure:profiles.phone.hud.smallEssentialText (gm-db 10.5px, 'עד כאן בנוי המשחק' 11px)" },
+        { "test_he": "טקסט לא חתוך ולא גולש", "result": "fail", "evidence": "still:phone/05-play-early.jpg (המילים 'בין הפירים' יוצאות מהפס הכהה משמאל ויושבות על פיר 4)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט לבן עם קו כהה; חיצי ⬇ צהובים על אבן בהירה חלשים אבל קריאים)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:184 (💧 / — / מספר, לא רק צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:187 (פעימה איטית sin(5t), פחות מ-1 הרץ)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:179 (הטון מכבד, אבל 'מים = התקלה הלאה; יבש = לפני' היא נוסחה לוגית שבן 8–10 לא יבין בלי הדגמה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אין אמה, אין פיר, אין מים, אין עיטם בתמונה; רק פס אפור ומלבנים מעל העזרה)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:163-190 (אין)" },
+        { "test_he": "לא ילדותי מדי", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:178 ('נמצא! עכשיו מתקנים בידיים')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה היא חומת טקסט של כ-22 מילים בגופן 11px, בלי יד ובלי הדגמה, על רעיון של חיפוש בינארי",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:179" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה פס אפור, 4 מלבנים עם מספרים ושורה זעירה שהוא לא יקרא. הוא לא יודע מה זה פיר, למה פותחים אותו ומה המשמעות של 'מים = התקלה הלאה'. הוא יקיש באקראי על הכול.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (כיווץ ההוראה עד 11px) ; kit160 בלי יד-רמז (shared.md סעיף 5)",
+      "fix_he": "שורה אחת: 'פתחו פיר: יש מים?'. יד-רמז על פיר 2. אחרי הפתיחה הראשונה: אנימציה של מים שזורמים באמה עד המקום שנפתח ונעצרים. רק אז שורה שנייה: 'הסתימה אחרי המים'. גופן ההוראה לא קטן מ-16px.",
+      "retest_he": "צילום טלפון 800×360 בתחילת המשחקון: שורה עד 5 מילים בגופן 16px ויד-רמז על פיר; ילד ללא הסבר מוצא את הסתימה עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האמה והפירים הם מלבנים שטוחים מצוירים על מבט אוויר של העזרה; אין אמה בעולם, אין מים ואין דמות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:163-190 (אין build, רק draw של A.rr)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2428 (מצלמה 1215 יחידות מעל [0,0,0])" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "המצלמה קופצת ממבט ליד הכוהן למבט מטוס על הר הבית, ופס אפור נמתח על פני העזרה. אין שום קשר בין התמונה לאמה שמגיעה מעיטם. זה נראה כמו טופס, לא כמו עבודה במים.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:24 (stationAct: גל 4 מצייר משחקונים על קנבס דו־ממדי; גם השיחין באותו קובץ)",
+      "fix_he": "אמה תלת־ממדית בעולם (תעלת אבן עם פירים מכוסים) על הדרך מדרום להר, מים זורמים בה, ופועל או כוהן שמרים מכסה פיר.",
+      "retest_he": "צילום טלפון באמצע המשחקון: אמת אבן בנפח, פיר פתוח עם מים או יבש, דמות בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב התיקון לא אומרים לילד אם זו סתימה או דליפה, ולחיצה של 0.9 שניות בכל מקום נחשבת לסתימה בסיד",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:175" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:178-179,186-187" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:62,76" }
+      ],
+      "child_impact_he": "אחרי 'נמצא!' הילד מניח אצבע כדי לחשוב או כדי להתחיל לגרוף לאט, ומקבל 'לא זה התיקון' וחצי ניקוד. ברמות 1–2 זו תמיד סתימה, אבל ההוראה מציעה את שתי הדרכים כאילו צריך לנחש.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להראות בעולם מה התקלה (ערימת בוץ = סתימה, טפטוף = דליפה) ולהציע רק את המחווה המתאימה. לחיצה ארוכה רק על מקום הדליפה עצמו, לא בכל המסך.",
+      "retest_he": "רמה 1: לחיצה ארוכה מחוץ למקום התקלה לא מורידה ניקוד; הסתימה נראית בצילום לפני הגריפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הטעות כמעט לא נראה: 'לא כאן' שדוהה, אין מים באמה, פיר יבש מסומן רק בקו",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:171 (pop 'לא כאן')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:150 (pop נעלם אחרי 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:182-184 (האמה לא נצבעת במים; פיר יבש = '—')" },
+        { "type": "measure", "ref": "profiles.phone.play.drivenBy=none, events=[] (אין צילום של טעות)" }
+      ],
+      "child_impact_he": "הילד מסמן מקום לא נכון ורואה מילה קטנה שעפה. הוא לא רואה איפה המים נעצרו ולמה טעה, ולכן ינסה את החץ הבא באקראי.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כל פיר שנפתח צובע את האמה במים עד אליו; בטעות: הבזק על הקטע הלא נכון והמים מראים שהם עוד זורמים שם.",
+      "retest_he": "רצף פריימים של סימון שגוי: רואים בעולם מים באמה ואת הקטע הנכון שנשאר לבדוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון פס ההוראה יושב על הפירים ומכסה את המספרים 2 ו-3; הטקסט גולש מהפס",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (hy ברירת מחדל 96)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:184 (פירים מ-y-90, כלומר 90 בטלפון)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (במחשב אין חפיפה: חוסר עקביות)" }
+      ],
+      "child_impact_he": "המספרים של הפירים האמצעיים מוסתרים מאחורי פס כהה, והילד לא בטוח אם הם בכלל מטרה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להעביר את ההוראה מעל אזור המשחק (A.hintY) או להוריד את האמה למרכז; לבדוק ב-800×360 וב-640×360.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: אין חפיפה בין ההוראה, קוביות ה-HUD והפירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגריפה היא החלקה בכל מקום במסך: שום דבר לא זז עם האצבע, וצביטה נספרת כשתי גריפות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:172,176-177" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:187 (רק מונה 'החלקות 0/3')" }
+      ],
+      "child_impact_he": "הילד מחליק ושומע צליל, אבל לא רואה מטאטא ולא רואה את הבוץ זז. אם ינסה לצבוט כדי להתרחק, הגריפה תתקדם בלי שרצה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "גריפה רק על הסתימה עצמה, עם מגרפה שעוקבת אחרי האצבע ובוץ שנגרף בכל החלקה; שתי אצבעות לא נספרות כגריפה.",
+      "retest_he": "רצף פריימים של גריפה: המגרפה תחת האצבע והסתימה קטנה; צביטה לא משנה את המונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חיצי הסימון מוצגים מהשנייה הראשונה לצד הפירים, וסימון בלי לפתוח אף פיר נותן ציון מלא",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:184" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:73 (opens 0 ≤ par → 40)" },
+        { "type": "code", "ref": "src/game/h160/m-mayim.js:61 (בביקור הראשון התקלה תמיד בין פיר 3 ל-4)" }
+      ],
+      "child_impact_he": "ילד רואה 4 חצים מהבהבים ומקיש עליהם ישר. אם צדק במזל הוא מקבל ניקוד מלא בלי להבין את הרעיון של פתיחת פירים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות את החצים רק אחרי פתיחה ראשונה (או רק בין פיר רטוב לפיר יבש), וציון מלא רק כשהסימון נובע ממה שנפתח.",
+      "retest_he": "צילום תחילת המשחקון: רק פירים כמטרה; סימון בלי פתיחה לא נותן 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי תמונה: פיר, אמה, עיטם, העזרה, סיד, תקלה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:164,179,182" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה פיר באמה ואיפה זה עיטם. בלי ציור של מים שמגיעים מרחוק אל המקדש אין לו סיפור להבין.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "פתיחה של 3 שניות: מעוף לאורך האמה מעיטם אל העזרה, המים נעצרים באמצע. 'הפיר' מוצג כבור עם מכסה שמרימים.",
+      "retest_he": "ילד ללא הסבר אומר במילים שלו מה הוא מחפש אחרי 10 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסטים חיוניים מתחת ל-12px בנייד: ההוראה 11px, תוויות ה-HUD 10.5px, ו'צוותים' חופף לכפתור הבית",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (gm-db 10.5px, gm-k 11px)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls צוותים coveredBy svg, overlap=true עם 'מסך הבית'" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (px מינימום 11)" }
+      ],
+      "child_impact_he": "בטלפון הילד צריך לקרב את העיניים כדי לקרוא את ההוראה ואת התוויות בפינה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 ; src/game/ui.js (gm-db)",
+      "fix_he": "רצפה של 16px להוראה (לקצר את הטקסט במקום לכווץ), 12px לתוויות; לפרק את החפיפה בין 'צוותים' לכפתור הבית.",
+      "retest_he": "meta.json של הטלפון: smallEssentialText ריק, אין overlap בפקדים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהגעה למשחקון הוא לא מתחיל: אחרי 83 שניות עדיין מצב הליכה, ורק עיגול 💧 בצד מכוון ליעד",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.ready: signal=timeout, ms=82883, state.act=null" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד שנכנס רואה כוהן על ריצוף ושורה 'אמת המים · מעיטם אל העזרה', אבל לא ברור לאן ללכת ושצריך להקיש על הטיפה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:748-791 (שורת ההליכה) ; src/game/twin.js:74-88 (tw-goal)",
+      "fix_he": "יד-רמז על עיגול היעד בפעם הראשונה, או הליכה אוטומטית לתחנה כשנכנסים מכפתור המשחקון.",
+      "retest_he": "ילד ללא הסבר מגיע לתחנה תוך 10 שניות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין לחץ זמן, אין ניקוד שלילי ואין מצב תקוע: אחרי טעות אפשר לנסות מיד (m-mayim.js:66-76). יעדי המגע של הפירים והחצים גדולים מ-48px.",
+    "worst": "ילד בן 9–10 לא יבין מה לעשות: חומת טקסט של 22 מילים בגופן 11px על רעיון לוגי (חיפוש בינארי), בלי יד, בלי הדגמה ובלי מים שרואים זורמים. בשלב התיקון הוא צריך לנחש בין סתימה לדליפה, ולחיצה מקרית נענשת.",
+    "prototype": "הכול: פס אפור ומלבנים מצוירים על קנבס שטוח מעל מבט מטוס של העזרה, בלי אמה בעולם, בלי מים, בלי דמות, ועם מונה 'החלקות 0/3' במקום מגרפה.",
+    "needs_live": [
+      "האם ילד בן 8–10 מבין את הקשר 'מים = התקלה הלאה' בלי עזרה",
+      "נוחות אגודל לפירים בחצי העליון של המסך",
+      "תחושת הגריפה וההחלקות בטלפון אמיתי",
+      "רמות 2 ו-3 (8 פירים, דליפה) לא צולמו: measure:levels skipped 'row time budget'",
+      "רגעי הטעות, ההצלחה והסיום לא צולמו: הרובוט לא שיחק (play.drivenBy=none)",
+      "עוצמת הצלילים thud/chime/fanfare"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מכניקת 'פותחים פיר, רואים מים או יבש, מוצאים סתימה או דליפה ומתקנים בסיד' לא מסומנת כהמחשה; המקור המצוטט (יומא לא, א) מדבר על האמה מעיטם בלבד",
+      "rule_or_source": "klalim-he.md כלל 37: \"כל טענה עם מקור... מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון היגיון (מצא את הסתימה באמה) שמוצג כטופס דו־ממדי מעל מבט אוויר, בלי אמה, מים או דמות בעולם. ההוראה היא חומת טקסט זעירה בלי יד והדגמה, ובטלפון היא מכסה את הפירים; ילד בן 9–10 לא יבין מה לעשות. הצד הטוב: אין טיימר, אין עונש שלילי ואין תקיעה."
+}

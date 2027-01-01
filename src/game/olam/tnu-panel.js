@@ -1,0 +1,58 @@
+/* ── tzevet-10 (24.12.2026) ── olam/tnu-panel.js — PLACES A THING IS GIVEN TO, painted (they were flat coloured sheets with a word on them):
+ *  altarPanel(A, Z)        the altar in its court: its foot, its ledge with the red line, the horns, the ramp; its fire is alive
+ *  homePanel(A, Z, rows)   a courtyard in Jerusalem at evening: stone walls, a window with its light, a vine; the family sits behind its table (homeSeat = where each one is)
+ *  homeTable(A, Z, rows)   the table itself, drawn after the people so that they sit behind it
+ * Z = { x, y, w, h } on the screen; the still part is painted once. ?or=0 = as before. */
+const rnd = (i) => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5453; return v - Math.floor(v); };
+const CACHE = new Map();
+const lin = (g, x0, y0, x1, y1, L) => { const q = g.createLinearGradient(x0, y0, x1, y1); L.forEach(([a, b]) => q.addColorStop(a, b)); return q; };
+function panel(A, key, Z, r, paint) {
+  const W = Math.round(Z.w), H = Math.round(Z.h), k = `${key}|${W}|${H}`; let c = CACHE.get(k);
+  if (!c) { if (CACHE.size > 6) CACHE.clear(); c = document.createElement('canvas'); const D = 1.5; c.width = W * D; c.height = H * D; const g = c.getContext('2d'); g.scale(D, D); g.lineCap = 'round'; g.beginPath(); g.roundRect(0, 0, W, H, r); g.clip(); paint(g, W, H); CACHE.set(k, c); }
+  A.g.drawImage(c, Z.x, Z.y, Z.w, Z.h); A.rr(Z.x, Z.y, Z.w, Z.h, r, null, '#E9C46A', 3);
+}
+const blocks = (g, x, y, w, h, c, s, seed = 0) => { g.fillStyle = `rgb(${c.map((v) => v * 0.62 | 0).join()})`; g.fillRect(x, y, w, h); for (let b = 0, j = 0; b < h; b += s, j++) for (let q = -(j % 2) * s * 0.95, i = 0; q < w; q += s * 1.9, i++) { const l = Math.max(0, q), r = Math.min(w, q + s * 1.9), v = 0.88 + 0.2 * rnd(i * 7 + j * 13 + seed), hh = Math.min(s, h - b); if (r - l < 2) continue; g.fillStyle = `rgb(${c.map((u) => Math.min(255, u * v) | 0).join()})`; g.fillRect(x + l, y + b, r - l - 1.4, hh - 1.4); g.fillStyle = 'rgba(255,248,226,.28)'; g.fillRect(x + l, y + b, r - l - 1.4, 1.5); g.fillStyle = 'rgba(60,44,20,.22)'; g.fillRect(x + l, y + b + hh - 3, r - l - 1.4, 1.8); } };
+const floor = (g, W, y0, H, a, b) => { g.fillStyle = lin(g, 0, y0, 0, H, [[0, a], [1, b]]); g.fillRect(0, y0, W, H - y0); g.strokeStyle = 'rgba(70,56,34,.32)'; g.lineWidth = 1.4; for (let i = 0; i < 9; i++) { const y = y0 + (H - y0) * (i / 8) ** 1.7; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } for (let i = -14; i < 15; i++) { g.beginPath(); g.moveTo(W / 2 + i * W * 0.07, y0); g.lineTo(W / 2 + i * W * 0.17, H); g.stroke(); } };
+/** where the altar's fire stands and how wide it is */
+const ALT = (Z) => { const w = Z.w * 0.56, x = Z.x + Z.w * 0.6, y0 = Z.y + Z.h * 0.68, h = Math.min(Z.h * 0.34, w * 0.62); return { x, w, y0, h, top: y0 - h }; };
+export function altarPanel(A, Z) {
+  panel(A, 'altar', Z, 20, (g, W, H) => {
+    const q = ALT({ x: 0, y: 0, w: W, h: H }), { x, w, y0, h, top } = q; g.fillStyle = lin(g, 0, 0, 0, H * 0.5, [[0, '#86B3DA'], [1, '#E4EBE6']]); g.fillRect(0, 0, W, H);
+    blocks(g, 0, H * 0.3, W, H * 0.28, [206, 190, 158], Math.max(9, H * 0.034), 3); g.fillStyle = 'rgba(255,240,206,.2)'; g.fillRect(0, H * 0.3, W, H * 0.28); floor(g, W, H * 0.55, H, '#CFC5B0', '#EDE4CF');
+    g.fillStyle = 'rgba(40,34,20,.32)'; g.beginPath(); g.ellipse(x + w * 0.1, y0 + 4, w * 0.66, h * 0.13, 0, 0, 7); g.fill();
+    // the ramp, from the left up to the ledge's top
+    const L = x - w * 0.5 - W * 0.3; g.fillStyle = lin(g, L, 0, x - w * 0.4, 0, [[0, '#F2ECDD'], [1, '#CFC6B2']]); g.beginPath(); g.moveTo(L, y0); g.lineTo(x - w * 0.36, top + h * 0.06); g.lineTo(x - w * 0.36, y0); g.closePath(); g.fill(); g.strokeStyle = 'rgba(96,82,56,.4)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(L, y0); g.lineTo(x - w * 0.36, top + h * 0.06); g.stroke();
+    const tier = (a, y, b, s) => { g.fillStyle = lin(g, x - a / 2, 0, x + a / 2, 0, [[0, '#FBF7EC'], [0.55, '#EFE8D8'], [1, '#C2B8A2']]); g.fillRect(x - a / 2, y, a, b); g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(x - a / 2, y, a, 2.4); g.fillStyle = 'rgba(80,66,40,.22)'; g.fillRect(x - a / 2, y + b - 3, a, 3); for (let i = 0; i < a * b / 60; i++) { g.fillStyle = i % 2 ? 'rgba(150,136,108,.16)' : 'rgba(255,255,255,.3)'; g.beginPath(); g.ellipse(x - a / 2 + rnd(i + s) * a, y + 4 + rnd(i + s + 0.5) * (b - 6), 1 + 4 * rnd(i), 0.8 + 1.6 * rnd(i + 4), 0, 0, 7); g.fill(); } };
+    tier(w, y0 - h * 0.1, h * 0.1, 1); tier(w * 0.94, y0 - h * 0.6, h * 0.5, 2); tier(w * 0.84, top, h * 0.4, 3); g.fillStyle = 'rgba(70,56,32,.25)'; g.fillRect(x - w * 0.42, y0 - h * 0.6, w * 0.84, 3); g.fillStyle = '#B3202A'; g.fillRect(x - w * 0.47, y0 - h * 0.52, w * 0.94, Math.max(2, h * 0.022));
+    for (const s of [-1, 1]) { const a = w * 0.07; g.fillStyle = lin(g, x + s * w * 0.385 - a / 2, 0, x + s * w * 0.385 + a / 2, 0, [[0, '#FBF7EC'], [1, '#CDC3AE']]); g.fillRect(x + s * w * 0.385 - a / 2, top - a, a, a); }
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 5 - j; i++) { const c = x + (i - (4 - j) / 2) * w * 0.085, d = top - 5 - j * h * 0.075, r = h * 0.042; g.fillStyle = '#6A4526'; g.beginPath(); g.arc(c, d, r, 0, 7); g.fill(); g.fillStyle = '#C99A64'; g.beginPath(); g.arc(c, d, r * 0.78, 0, 7); g.fill(); g.strokeStyle = 'rgba(110,70,34,.7)'; g.lineWidth = 0.9; g.beginPath(); g.arc(c, d, r * 0.42, 0, 7); g.stroke(); }
+  });
+  const g = A.g, q = ALT(Z), t = A.t || 0; for (let i = 0; i < 9; i++) { const k = i < 6 ? 0 : 1, x = q.x + ((i % 6) - (k ? 1 : 2.5)) * q.w * (k ? 0.1 : 0.085), f = q.h * (k ? 0.3 : 0.46 + 0.16 * rnd(i)) * (0.85 + 0.2 * Math.sin(t * 6 + i * 2.1)), w = f * 0.24, y = q.top - q.h * 0.05, sw = 5 * Math.sin(t * 4 + i * 1.7); g.fillStyle = k ? 'rgba(255,226,130,.95)' : i % 2 ? 'rgba(238,96,22,.85)' : 'rgba(255,150,40,.88)'; g.beginPath(); g.moveTo(x - w, y); g.bezierCurveTo(x - w * 1.3, y - f * 0.5, x + sw * 0.3, y - f * 0.6, x + sw, y - f); g.bezierCurveTo(x + w * 0.4, y - f * 0.6, x + w * 1.4, y - f * 0.4, x + w, y); g.fill(); }
+  for (let i = 0; i < 6; i++) { const u = (t * 0.16 + i / 6) % 1; g.fillStyle = `rgba(210,206,198,${0.26 * (1 - u)})`; g.beginPath(); g.arc(q.x + 8 * Math.sin(i * 2 + t * 0.5) + u * 14, Math.max(Z.y + 14, q.top - q.h * 0.5 - u * Z.h * 0.3), q.w * (0.05 + 0.09 * u), 0, 7); g.fill(); }
+}
+const ROW = (Z, rows, j) => Z.y + Z.h * (rows > 1 ? [0.5, 0.86][j] : 0.72);
+/** where the e-th of the family sits: x, his feet's y and his height; plate = the middle of his plate on the table */
+export function homeSeat(Z, rows, e, n) { const j = Math.floor(e / 4), m = Math.min(4, n - j * 4), i = e % 4, y = ROW(Z, rows, j), h = Math.min(Z.h * (rows > 1 ? 0.32 : 0.46), Z.w / 3.1), x = Z.x + Z.w * (0.5 + (i - (m - 1) / 2) * 0.225); return { x, y: y + h * 0.24, h, plate: { x, y: y - h * 0.1 } }; }
+export function homePanel(A, Z, rows = 1) {
+  panel(A, 'home' + rows, Z, 20, (g, W, H) => {
+    blocks(g, 0, 0, W, H * 0.5, [212, 190, 146], Math.max(10, H * 0.045), 11); g.fillStyle = lin(g, 0, 0, 0, H * 0.5, [[0, 'rgba(60,40,70,.42)'], [1, 'rgba(255,196,120,.12)']]); g.fillRect(0, 0, W, H * 0.5); floor(g, W, H * 0.44, H, '#A98F66', '#CBB48A');
+    const wx = W * 0.16, wy = H * 0.13, ww = W * 0.13, wh = H * 0.17; g.fillStyle = '#7A6440'; g.fillRect(wx - 5, wy - 5, ww + 10, wh + 10); g.fillStyle = lin(g, 0, wy, 0, wy + wh, [[0, '#FFD98A'], [1, '#F0A347']]); g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx, wy + ww / 2); g.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); g.lineTo(wx + ww, wy + wh); g.fill(); g.strokeStyle = '#5A3F20'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.moveTo(wx, wy + wh * 0.55); g.lineTo(wx + ww, wy + wh * 0.55); g.stroke();
+    const q = g.createRadialGradient(wx + ww / 2, wy + wh / 2, 4, wx + ww / 2, wy + wh / 2, W * 0.3); q.addColorStop(0, 'rgba(255,206,110,.4)'); q.addColorStop(1, 'rgba(255,206,110,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H * 0.6);
+    const dx = W * 0.68, dw = W * 0.17, dy = H * 0.12; g.fillStyle = '#7A6440'; g.fillRect(dx - 6, dy - 7, dw + 12, H * 0.33 + 7); g.fillStyle = '#6B4526'; g.fillRect(dx, dy, dw, H * 0.33); for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#7E5430' : '#734A29'; g.fillRect(dx + i * dw / 4, dy, dw / 4 - 1.6, H * 0.33); } g.fillStyle = '#2E241A'; for (const u of [0.2, 0.75]) g.fillRect(dx, dy + H * 0.33 * u, dw, 4);
+    g.strokeStyle = '#6A4C2C'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, H * 0.075); g.lineTo(W, H * 0.06); g.stroke(); for (let i = 0; i < 90; i++) { const x = rnd(i) * W, y = H * 0.05 + rnd(i + 0.5) * H * 0.075, r = 4 + 6 * rnd(i + 2); g.fillStyle = ['#5E7A34', '#7C9446', '#4A6630'][i % 3]; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k * 1.2566 + rnd(i) * 3; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.lineTo(x + Math.cos(a + 0.63) * r * 0.5, y + Math.sin(a + 0.63) * r * 0.5); } g.fill(); }
+    for (const u of [0.36, 0.6, 0.92]) for (let k = 0; k < 12; k++) { const r = k < 4 ? 0 : k < 7 ? 1 : k < 10 ? 2 : 3; g.fillStyle = k % 2 ? '#5B2A5E' : '#73397A'; g.beginPath(); g.arc(W * u + ((k % 3) - 1) * 5 * (1 - r * 0.2), H * 0.115 + r * 7 + (k % 2) * 2, 3.8, 0, 7); g.fill(); }
+  });
+}
+export function homeTable(A, Z, rows, j, n) {
+  const g = A.g, s = homeSeat(Z, rows, j * 4, n), m = Math.min(4, n - j * 4), h = s.h, w = Math.max(Z.w * 0.36, Z.w * (0.225 * m + 0.06)), x = Z.x + Z.w / 2, y = ROW(Z, rows, j);
+  g.save(); g.fillStyle = 'rgba(30,20,8,.32)'; g.beginPath(); g.ellipse(x, y + h * 0.32, w * 0.5, h * 0.09, 0, 0, 7); g.fill();
+  for (const e of [-0.44, 0.44]) { g.fillStyle = '#5E3D20'; g.fillRect(x + e * w - 6, y, 12, h * 0.3); }
+  g.fillStyle = lin(g, 0, y - h * 0.17, 0, y + h * 0.02, [[0, '#B98652'], [1, '#93622F']]); g.beginPath(); g.moveTo(x - w * 0.47, y - h * 0.17); g.lineTo(x + w * 0.47, y - h * 0.17); g.lineTo(x + w * 0.52, y + h * 0.02); g.lineTo(x - w * 0.52, y + h * 0.02); g.fill(); g.strokeStyle = 'rgba(70,42,16,.35)'; g.lineWidth = 1.2; for (let i = 1; i < 4; i++) { const b = y - h * 0.17 + i * h * 0.048; g.beginPath(); g.moveTo(x - w * (0.47 + i * 0.012), b); g.lineTo(x + w * (0.47 + i * 0.012), b); g.stroke(); }
+  g.fillStyle = '#7A4E26'; g.fillRect(x - w * 0.52, y + h * 0.02, w * 1.04, h * 0.055); g.restore();
+}
+/** a clay plate on the table; full = roast meat on it, and its steam */
+export function plate(A, x, y, r, full, i = 0) {
+  const g = A.g; g.save(); g.fillStyle = 'rgba(30,18,6,.35)'; g.beginPath(); g.ellipse(x + 2, y + r * 0.22, r * 1.08, r * 0.42, 0, 0, 7); g.fill(); g.fillStyle = '#A85E36'; g.beginPath(); g.ellipse(x, y, r, r * 0.42, 0, 0, 7); g.fill(); g.fillStyle = '#D08A5A'; g.beginPath(); g.ellipse(x, y - r * 0.05, r * 0.94, r * 0.37, 0, 0, 7); g.fill(); g.fillStyle = '#B56C42'; g.beginPath(); g.ellipse(x, y - r * 0.02, r * 0.7, r * 0.25, 0, 0, 7); g.fill();
+  if (full) { for (const [a, b, q] of [[-0.24, -0.12, 0.34], [0.22, -0.1, 0.32], [0, -0.28, 0.32]]) { g.fillStyle = '#5E2E16'; g.beginPath(); g.ellipse(x + a * r, y + b * r + 2, q * r * 1.1, q * r * 0.72, a, 0, 7); g.fill(); g.fillStyle = '#93522A'; g.beginPath(); g.ellipse(x + a * r - 1, y + b * r, q * r, q * r * 0.6, a, 0, 7); g.fill(); g.fillStyle = 'rgba(255,214,160,.5)'; g.beginPath(); g.ellipse(x + a * r - r * 0.08, y + b * r - r * 0.08, q * r * 0.4, q * r * 0.16, a, 0, 7); g.fill(); } g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 2; for (const e of [-1, 1]) { const u = (A.t * 0.5 + i * 0.3 + (e > 0 ? 0.5 : 0)) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.moveTo(x + e * r * 0.2, y - r * (0.5 + u * 0.7)); g.quadraticCurveTo(x + e * r * 0.2 + 5 * Math.sin(A.t * 3 + i), y - r * (0.8 + u * 0.7), x + e * r * 0.2, y - r * (1.1 + u * 0.7)); g.stroke(); } }
+  g.restore();
+}

@@ -1,0 +1,206 @@
+{
+  "row": "s7:only=vault",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה: כוח הלחיצה מול הדחף של הרגל, קצב השחרור, איזה טריז ובכמה", "result": "pass", "evidence": "code:src/game/h129/model.js:457-497 (legStep: net=T-p, run/lift/crack, שחרור איטי=מושלם); code:src/game/h129/model.js:545-566 (wedgeStep)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-vaultN.jpg (הוראה של שתי שורות על תמוכה, חוט אנך ומשקולות); code:src/game/h129/vault.js:280-283" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h129/model.js:576 (40 נקי / 20 בלי נזק / 10 עם נזק); code:src/game/h129/model.js:493-494 (מושלם רק בשחרור איטי בלי בריחה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: הרובוט לא הגיע לסוף בשום פרופיל (measure:profiles.pc.play.timedOut=true, profiles.phone.play.timedOut=true)" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h129/model.js:470-471 + code:src/game/h129/vault.js:481 (הזחילה מול תקרת לחיצה 2.0: לחיצה חוזרת כל כ-2.9 שניות בקשת 1 וכל כשנייה בקמרון הגדול, לאורך כ-27 שניות)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dGameMs=250 (רזולוציית טיק של הרובוט; בקוד ראש התמוכה זז מיד: code:src/game/h129/vault.js:297)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h129/vault.js:466-485 (אין נעילה; בין חלק א לב המתנה 1.1 שניות בלבד, vault.js:326)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h129/vault.js:315,371,440 (X.quick: הבזק זהב, מילה, צליל עולה, רטט 15ms + V.thud/V.knock); code:src/game/h109/director.js:885-903" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h129/model.js:493-494 ('מחזיק!' רק בשחרור איטי נקי); code:src/game/h129/vault.js:462 (perfect רק ב-40)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1022-1024 (perfectScreen ב-endAct בלבד)" },
+        { "test_he": "התגובה מסבירה מה קרה (מצב העולם תואם את המצב במשחק)", "result": "fail", "evidence": "still:pc/09-play-mid.jpg, still:pc/10-miss.jpg, still:phone/08-miss.jpg (הקשת מתפרקת לגמרי ואחר כך נעלמת, אף שהמודל אומר שהיא לא קורסת)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/12-hit.jpg ו-burst-hit-pc.jpg: המילה 'יצא!' לא נראית בכלל; רק 2 פריימים נשמרו (measure:profiles.pc.bursts.hit.steps)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h129/vault.js:144 (הטריז הוא קופסה רגילה, לא טריז); still:pc/11-play-vaultN-wedges.jpg (היד מצביעה על עמוד הפיגום, הטריז לא נראה)" },
+        { "test_he": "אבן, עץ ומתכת נבדלים", "result": "pass", "evidence": "still:pc/07-play-vaultN.jpg (אבני קשת אפורות, פיגום עץ כהה, משקולת ברונזה של חוט האנך)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h129/vault.js:224-228 (אבני משקל = קופסה), code:src/game/h129/world.js:274-279 (סדק = קופסאות שחורות); still:pc/15-end-budget.jpg (קופסאות משקל צפות באוויר, סדק שחור שטוח על הקיר)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-vaultN.jpg (הקשת והפיגום ברורים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h129/vault.js:200-204 (שני סתתים מעבר לקשת עם פטיש ואזמל); still:pc/12-hit.jpg; אבל אין איש צוות שמוריד את אבני המשקל (vault.js:232-238: חבלים מאוויר) והכהן מוסתר (vault.js:74)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (נראה בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h129/model.js:437-441 (סלע בצד אחד, 2 ו-4 זוגות טריזים, דחף פי 3), code:src/game/h129/model.js:509 (טריזים עמוסים רק בקמרון הגדול); אבל אין צילום של רמה 2 או 3: measure:levels=[]" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h129/vault.js:288,334 (אותה יד ואותה שורה בכל רמה; בקמרון הגדול נוספת שורת עזרה, vault.js:333)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: בקמרון הגדול צריך ללחוץ מחדש כל שנייה בשני אגודלים במשך כ-27 שניות (model.js:470-471), דורש בדיקה חיה" },
+        { "test_he": "הקושי עולה ברצף", "result": "fail", "evidence": "code:src/game/h129/vault.js:279 + model.js:439 (ברמה 2 חלק א קל יותר: אגודל אחד; במחשב רמות 1 ו-2 בחלק א זהות: רגל אחת)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h129/vault.js:472 (נגיעה בראש התמוכה בלי צליל; רק חריקה רציפה לפי עומס, vault.js:320)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h129/vault.js:315,371 (V.thud/V.knock + 'perfect' של X.quick, director.js:884)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h129/vault.js:312-313,260,263 (groan, crack, thud)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h129/vault.js:454 (נבל, שני צלילים), vault.js:440" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:35-36 (חריקה אחת רציפה ששמה ערך), director.js:886 (מילה אחת ברבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:14,54 (muted, frame())" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "unknown", "evidence": "guess: שלוש העבודות הן שלוש משימות נפרדות של השלב; לא מצאתי בקוד רמה שעולה כשחוזרים לאותה קשת" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/h129/vault.js:438 (st.vault[m.id] נדרס בכל ריצה, אין שמירת הטוב ביותר)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h129/world.js:206-211,263 (הקשת, הסדק והאבן החלופית נשמרים ונבנים מהשמירה)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: דורש ריצה חוזרת חיה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אחרי שרגל בורחת, הקשת מתפרקת על המסך ובחלק ב היא נעלמת: מושכים טריזים מתחת לקשת שאיננה",
+      "dim": 2, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg" },
+        { "type": "still", "ref": "pc/10-miss.jpg" },
+        { "type": "still", "ref": "pc/11-play-vaultN-wedges.jpg" },
+        { "type": "still", "ref": "phone/08-miss.jpg" },
+        { "type": "code", "ref": "src/game/h129/model.js:478-480 (g.x גדל בלי תקרה גם אחרי הסדק)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:293-301 (ההזזה מוכפלת ב-K עד 9, ו-archShape נקרא רק בחלק א)" }
+      ],
+      "child_impact_he": "הילד רואה את אבני הקשת עפות לצדדים ואז נעלמות. אבני המשקל נשארות תלויות באוויר. אחר כך כתוב לו 'הורידו את הפיגום', אבל אין קשת. הוא לא מבין מה קרה ולמה ממשיכים. האפיון אומר 'הקשת לא קורסת אף פעם'.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להגביל את בריחת הרגל לקצת מעל LIMIT. אחרי הסדק הצוות דוחף את הרגל חזרה, והקשת חוזרת למקומה עם סדק גלוי. בתחילת חלק ב לאפס את archShape ואת מיקום הרגליים.",
+      "retest_he": "לתת לרגל לברוח 5 שניות ולצלם את תחילת חלק ב: הקשת שלמה במקומה, הסדק עליה, ואבני המשקל יושבות על הכתפיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטריזים, החפץ של חלק ב, הם קופסאות קטנות שמוסתרות מאחורי עמודי הפיגום",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:143-146 (X.props.geo.box בגודל 0.42, לא בצורת טריז)" },
+        { "type": "still", "ref": "pc/11-play-vaultN-wedges.jpg (יד הרמז על ראש העמוד, טריז לא נראה)" },
+        { "type": "still", "ref": "pc/12-hit.jpg" }
+      ],
+      "child_impact_he": "הילד מתבקש למשוך טריז שהוא לא רואה. הוא גורר 'על העמוד' בלי לדעת מה זז. אי אפשר להבדיל בעין בין טריז חופשי לעמוס, וזה הלב של רמה 3.",
+      "systemic": true, "layer": "assets", "shared_code": "docs/bdika-klalit/shared.md §8 (חפצים פרוצדורליים מקופסאות)",
+      "fix_he": "טריז עץ אמיתי (משולש מוארך עם סיבי עץ), גדול פי 2, בולט מחוץ לעמוד אל צד המצלמה. כשטריז חופשי הוא נע קלות; עמוס רועד ומפזר אבק.",
+      "retest_he": "צילום טלפון בתחילת חלק ב: כל הטריזים נראים, בצורת טריז, ויד הרמז על טריז ולא על עמוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה אומרת 'לחצו והחזיקו', אבל לחיצה רציפה לא מחזיקה: צריך להרים ולחזור כל כ-3 שניות, ובקמרון הגדול כל שנייה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:470-471 (הזחילה g גדלה 0.35×דחף בשנייה)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:481 (הלחיצה מוגבלת ל-PMAX+0.6=2.0)" },
+        { "type": "code", "ref": "src/game/h129/vault.js:280-283 (הטקסט: 'לחצו פנימה והחזיקו')" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0].firstFeedback: crack dGameMs=3754; profiles.phone.eventLog.inputs[0].firstFeedback: crack dGameMs=3733 (סדק כ-3.7 שניות אחרי תחילת ההחזקה בשני הפרופילים)" }
+      ],
+      "child_impact_he": "ילד שעושה בדיוק מה שכתוב מקבל סדק ו-20- תוך כ-4 שניות, ולא מבין למה. בקמרון הגדול הוא צריך 'לשאוב' בשני אגודלים כמעט 30 שניות. האפיון ביקש בדיוק שהאגודלים לא יתעייפו.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לבחור: או שהרגל דוחפת את האצבע עצמה החוצה (נראה על המסך) והילד מחזיר אותה, בלי תקרה. או שאין זחילה, והדחף רק יורד ככל שהמשקולות עולות. בקמרון הגדול להעלות את התקרה לפי הדחף.",
+      "retest_he": "ריצה חיה בטלפון: ילד שמחזיק כמו שכתוב מחזיק 30 שניות בלי סדק. ספירת לחיצות חוזרות בקמרון הגדול: עד 5.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב הצוות מחזיק את הרגל הימנית: האיזון בין שתי ידיים הופך ללחיצה ביד אחת",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:165,279 (MOUSE: הרגל הימנית של הצוות)" },
+        { "type": "code", "ref": "src/game/h129/model.js:469 (opt.mouse: לחיצה 'בדיוק נכון' תמיד)" },
+        { "type": "still", "ref": "pc/07-play-vaultN.jpg ('את הימנית מחזיקה תמוכת הצוות')" }
+      ],
+      "child_impact_he": "בן 12 במחשב לא מרגיש את מה שהאפיון מבטיח: שתי הרגליים דוחפות שונה. ברמה 2 (רגל על סלע) הוא מקבל בדיוק אותו חלק א כמו ברמה 1.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "במחשב: מקש לרגל השנייה (למשל A ו-L, או כפתור ימני על התמוכה הימנית), או שהעכבר עובר בין הרגליים והצוות מחזיק רק את זו שלא נוגעים בה.",
+      "retest_he": "במחשב ברמות 1 ו-2: השחקן שולט בשתי רגליים, וברמה 2 התחושה שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות שונות בקוד אבל לא עולות ברצף: חלק ב ברמה 1 הוא גרירה לסירוגין בלי בחירה, וברמה 2 חלק א קל יותר",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:437-441 (vaultN: זוג אחד, הטיה 0; vaultS: אגודל אחד)" },
+        { "type": "code", "ref": "src/game/h129/model.js:509,512-516 (טריזים עמוסים רק ב-vaultM)" },
+        { "type": "measure", "ref": "levels=[] (אין צילום של רמה 2 או 3)" }
+      ],
+      "child_impact_he": "ברמה 1 מורידים את הפיגום בעשר גרירות זהות, ימין ושמאל, בלי לחשוב. רק ברמה 3 יש בחירה אמיתית של סדר. ברמה 2 הילד עושה פחות מאשר ברמה 1.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 הטיה קטנה שמחייבת לקרוא תפר אחד. ברמה 2 הצד של הקיר צריך יותר משקל ולחיצה ארוכה יותר, כך שהקושי עולה גם בחלק א. להוריד את יד הרמז מרמה 2.",
+      "retest_he": "צילומים של שלוש הרמות באותו רגע בחלק א ובחלק ב, וספירת החלטות שהשחקן מקבל בכל רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אבני המשקל, הסדק והתמוכות הן קופסאות; המשקולות יורדות בחבל מהאוויר בלי איש צוות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:224-238 (קופסה על שני חבלים מגובה 6 מעל)" },
+        { "type": "code", "ref": "src/game/h129/world.js:274-279 (crackLine מקופסאות שחורות)" },
+        { "type": "still", "ref": "pc/15-end-budget.jpg (קופסאות משקל צפות, סדק שחור שטוח על הקיר)" }
+      ],
+      "child_impact_he": "הסדק נראה כמו מדבקה שחורה ולא כמו אבן שנסדקה. המשקולות נראות כמו קרטונים. האפיון מבקש שהצוות יבנה את המשקל על הכתפיים, וזה לא קורה מול העיניים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h129/world.js:274",
+      "fix_he": "סדק שהוא חריץ בפני האבן עצמה (טקסטורה או חיתוך), אבני משקל מסותתות בצורת הנדבך, ואיש צוות על הקיר שמוריד כל אבן בגלגלת.",
+      "retest_he": "צילום אמצע חלק א בטלפון: רואים איש צוות מניח אבן; צילום אחרי סדק: הסדק על אבן הקשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה מהותית לחזור: אין שיא, הנתונים נדרסים, ואין רמה שעולה באותה קשת",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:438 (st.vault[m.id] נכתב מחדש בכל ריצה)" },
+        { "type": "guess", "ref": "לא מצאתי עלייה ברמה בביקור חוזר באותה קשת" }
+      ],
+      "child_impact_he": "ילד שחוזר לקשת עושה בדיוק אותו דבר ולא רואה מה השתפר. מה שנשאר הוא רק הסדק מהפעם הקודמת.",
+      "systemic": true, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור שיא (שחרור מושלם, אפס אור) ולהציג אותו בתחנה. בביקור חוזר: קשת קשה יותר (עוד זוג טריזים, הטיה גדולה יותר) לפי כלל העלייה.",
+      "retest_he": "לשחק פעמיים: בשנייה מוצג השיא הקודם והקשת קשה יותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה בראש התמוכה בלי צליל; רק חריקה רציפה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/vault.js:472 (down: בלי V.*)" }
+      ],
+      "child_impact_he": "רגע 'תפסתי את הרגל' עובר בשקט, אז הילד לא בטוח שהמגע נתפס.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "דפיקת עץ קצרה כשהאגודל נוחת על ראש התמוכה.",
+      "retest_he": "קריאת הקוד: down בחלק א קורא לצליל.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק ומכני באמת: הדחף יורד ככל שהמשקל עולה, שחרור איטי הוא 'מחזיק!', והקמרון הגדול עם טריזים עמוסים וחופשיים הוא פאזל של סדר (model.js:457-576).",
+    "worst": "אחרי טעות אחת הקשת מתפרקת על המסך ונעלמת, ואז מבקשים למשוך טריזים שלא רואים (pc/10, pc/11).",
+    "prototype": "טריזים, אבני משקל, תמוכות וסדק בנויים מקופסאות; המשקולות יורדות מהאוויר בלי צוות.",
+    "needs_live": [
+      "האם 'לחצו והחזיקו' עובד ביד אמיתית, וכמה פעמים צריך ללחוץ מחדש בקמרון הגדול",
+      "עייפות אגודלים בחלק א של הקמרון הגדול",
+      "האם המילים 'מחזיק!', 'יצא!' ו'עומדת!' נראות בזמן",
+      "עוצמת החריקה והצלילים",
+      "משך כל עבודה עד הסוף (הרובוט לא סיים באף פרופיל)",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה מעניינת ונאמנה לאפיון בקוד: מחזיקים רגליים מול דחף, משחררים לאט ומוציאים טריזים בסדר. אבל בצילומים הקשת מתפרקת ונעלמת אחרי טעות, הטריזים לא נראים, וההוראה 'להחזיק' לא עובדת בלי לחיצות חוזרות. המראה ברובו קופסאות, והרמות לא עולות ברצף. לא מאושר."
+}

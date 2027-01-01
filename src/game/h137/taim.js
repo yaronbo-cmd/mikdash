@@ -18,6 +18,7 @@ import { WORDS } from './model.js';
 import * as K from './taim-model.js';
 import { mats14, box, kohenWalker, signTex } from './look.js';
 import { award, extra, hurt, finish, V3, lens, voices14, ring, HANDS, dp, fingers } from './kit14.js';
+import { openHouse } from './chituch.js';
 
 const S14 = BOOK.s14, TA = S14.taim, CAM = TA.cam;
 export const TT = Object.freeze({ PELVIS: 28, RING_IN: 46, RING_OUT: 104, GAP: 20, FULL: 48, DEAD: 6, EDGE: 0.1, WALL_H: 4.6, DOOR_H: 3.6 });
@@ -149,13 +150,13 @@ function make(m, X) {
     const foot = S.phase === 'back' ? 'כאן נתקעתם: הקורות האדומות סוגרות, ובפתח שבתקרה רק עולים' : S.peeking ? 'הצצה בתכנית: הצעד שווה עכשיו 20 לכל היותר' : 'מזרח מימין · הקורות האדומות חוסמות · פתח בתקרה עולה רק למעלה';
     plan.innerHTML = h + `</div><div style="font-size:11px;margin-top:3px">${foot}</div>`;
   }
-  const cam0 = X.camera, fov0 = cam0.fov;
+  const cam0 = X.camera, fov0 = cam0.fov, house = openHouse(X, [root]);
   // ── the view: the room's fixed point, or where he stands (the long places); only with no finger down
   function camTo(d = 0.6) {
     const R = K.roomOf(S.room);
     if (R && R.kind === 'door') return;
     const key = fixedRoom(R) ? 'room:' + R.id : 'at:' + S.x.toFixed(1) + ',' + S.z.toFixed(1) + ',' + S.y.toFixed(1);
-    if (key === A.camKey) return; A.camKey = key;
+    if (key === A.camKey) return; A.camKey = key; house.renew();
     const [x, z] = fixedRoom(R) ? [(R.r[0] + R.r[2]) / 2, (R.r[1] + R.r[3]) / 2] : [S.x, S.z];
     const [eye, aim] = camFor(x, fixedRoom(R) ? K.floorY(R, x) : S.y, z);
     lens(X, CAM.fov); X.shot(eye, aim, d);
@@ -299,7 +300,7 @@ function make(m, X) {
   }
   function hint() { if (resumed || A.hintOn || lv > 1) return; A.hintOn = 1; try { X.hand({ x: S.x, y: S.y + 1.15, z: S.z }, 0, 40); } catch (e) { /* */ } }
   function draw(dt) {
-    section();
+    section(); house.at(A.finished ? TA.floors[0] + 0.1 : S.y + 4.2);
     kohen.position.set(S.x, S.y, S.z); kohen.rotation.y = -S.yaw;
     const sp = Math.abs(S.v) / K.TM.VMAX; A.walkPh += dt * (2 + 7 * sp); kohen.userData.walk(A.walkPh, sp);
     if (sp > 0.1 && Math.floor(A.walkPh / Math.PI) !== A.lastStep) { A.lastStep = Math.floor(A.walkPh / Math.PI); const R = K.roomOf(S.room); V.step(R && R.kind === 'cell' ? 1.4 : 1); }
@@ -345,7 +346,7 @@ function make(m, X) {
     holds() { return !!(A.work || A.helper); },
     lensFov: CAM.fov,
     end() {
-      A.ended = true; FG.detach(); V.hush(); V.stop(); X.hand(null); lens(X, fov0);
+      A.ended = true; house.end(); FG.detach(); V.hush(); V.stop(); X.hand(null); lens(X, fov0);
       for (const r of Object.values(rings)) r.remove();
       try { plan && plan.remove(); } catch (e) { /* */ }
       try { X.kohen(true); } catch (e) { /* */ }

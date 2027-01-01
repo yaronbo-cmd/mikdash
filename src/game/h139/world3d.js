@@ -9,6 +9,7 @@
  *  · the work board of each region (§1): its three big signs — a stone missing, a course missing, a fill missing — lit when wanting.
  * Every place from BOOK.s01.site (grid.js). The act's own things stand where the world's are while it runs: the world's ones at that
  * station are hidden then (no double rock, no double wall). */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { NEED, ON_REGIONS } from './site.js';
 import { rockSpot } from './act-bkia.js';
@@ -21,8 +22,10 @@ export const SH = { X: null, g: null, key: '', mats: null, boards: {}, safe: [],
 function mats(X) {
   if (SH.mats) return SH.mats; const T = X.THREE, std = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.88, ...o });
   SH.mats = {
-    rock: std('#C8B898', { flatShading: true }), cut: std('#D9CDB2'), stone: std('#E2D6BA', { flatShading: true }), stone2: std('#D6C8AA', { flatShading: true }),
-    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.16, depthWrite: false }), ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
+    rock: std('#C8B898', /[?&]boulder=old/.test(location.search) ? { flatShading: true } : { vertexColors: true }),   // ── prusa1 ── (the new outcrop carries its tones) ── /prusa1 ──
+     cut: std('#D9CDB2'), stone: std('#E2D6BA', { flatShading: true }), stone2: std('#D6C8AA', { flatShading: true }),
+    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.03, depthWrite: false }),   // ── prusa1 ── (0.16 → 0.03: ירון's "צלליות רפאים": the plan's fill washed the site's men and tools white; the gold edges stay) ── /prusa1 ──
+    ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
     safe: std('#FFD24A', { emissive: '#B07A00', emissiveIntensity: 0.55, transparent: true, opacity: 0.9 }),
     road: std('#9C8460', { side: T.DoubleSide }), yard: std('#B7A684', { side: T.DoubleSide }), chips: std('#D2C6A6', { side: T.DoubleSide }),
     earth: std('#8A6A44'), packed: std('#A88A60'), drain: std('#6E8FA8'), quarry: std('#BBAE95', { flatShading: true }), line: std('#5A4428'),
@@ -56,10 +59,11 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
 
 export function sync(X, M) {
   if (!SH.g || !M) return;
-  const st = M.st, B = busy(X), key = JSON.stringify([st.regions, st.blocks, st.opened, B, st.milestones]);
+  const st = M.st, B = busy(X), late = !B && over(X, 'har'), key = JSON.stringify([late, st.regions, st.blocks, st.opened, B, st.milestones]);
   if (key === SH.key) return; SH.key = key;
   const D = SH.g, Mt = mats(X), T = X.THREE; clear(D);
   SH.safe = [];
+  if (late) return;   // ── tzevet-5 ── (R17: the Mount is paved: its work site is gone; a visit draws it again)
   // ── the stations read from afar by their matter (the rule-67 review of build 139): the roads in packed earth, the quarry's pale
   //    yard of fresh-cut rock, a strip of pale chips at each wall's foot; the fill is earth in layers, the rocks stand on a pale pad ──
   try {
@@ -77,7 +81,12 @@ export function sync(X, M) {
   // ── the quarry: its face, the blocks waiting ──
   {
     const q = ST('n:quarry'), R = rockSpot('n:quarry'), y = gnd(X, R.x, R.z);
-    box(X, D, Mt.quarry, 22, 6, 5, q.x - 14, y + 3, q.z + 14);   // (the cut face behind the rock, away from the Mount)
+    // ── prusa1 ── (the cut face behind the rock, away from the Mount) in steps, as a quarry is cut: a tall back, two benches, and
+    //  blocks half-cut out of the lowest; the cutters stand on the ground in front of it (BOOK.hamon.s1), never on its top ── /prusa1 ──
+    box(X, D, Mt.quarry, 24, 7, 3, q.x - 14, y + 3.5, q.z + 9);
+    box(X, D, Mt.quarry, 22, 4.6, 1.6, q.x - 14, y + 2.3, q.z + 11.2);
+    box(X, D, Mt.quarry, 20, 2.2, 1.4, q.x - 14, y + 1.1, q.z + 12.6);
+    for (let i = 0; i < 3; i++) box(X, D, Mt.stone, 2.6, 1.6, 1.3, q.x - 21 + i * 7, y + 0.8, q.z + 13.9);
     if (!(B && B.k === 'bkia' && B.station === 'n:quarry')) { const m = new T.Mesh(boulderGeo(T, R.r, 5, 0.62), Mt.rock); m.position.set(R.x, y + R.r * 0.28, R.z); m.castShadow = true; D.add(m); }
     for (let i = 0; i < Math.min(6, st.blocks | 0); i++) box(X, D, Mt.stone, 3.2, 1.8, 2.4, q.x + 4 + (i % 3) * 4, y + 0.9 + Math.floor(i / 3) * 1.8, q.z + 10);
   }

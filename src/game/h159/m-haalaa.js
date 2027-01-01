@@ -14,8 +14,7 @@ export const HA = { SPOTS: 9, COLS: 3, STRONG: 0.62, WEAK: 0.4 };   // (a 3 × 3
 export const LOADS3 = Object.freeze([
   { k: 'rosh', name: 'הראש והרגל', w: 0.8, lie: 'lean' }, { k: 'yad', name: 'שתי הידיים', w: 0.45, lie: 'flat' }, { k: 'oketz', name: 'העוקץ והרגל', w: 0.7, lie: 'flat' },
   { k: 'chaze', name: 'החזה והגרה', w: 0.55, lie: 'flat' }, { k: 'dofen', name: 'שתי הדפנות', w: 0.75, lie: 'side' }, { k: 'kravayim', name: 'הקרביים', w: 0.5, lie: 'vessel' },
-  { k: 'solet', name: 'הסולת', w: 0.3, lie: 'vessel' }, { k: 'chavitin', name: 'החביתין', w: 0.3, lie: 'vessel' }, { k: 'yayin', name: 'היין', w: 0.2, lie: 'vessel' },
-]);
+  { k: 'solet', name: 'הסולת', w: 0.3, lie: 'vessel' }, { k: 'chavitin', name: 'החביתין', w: 0.3, lie: 'vessel' }, ]);   // (27.12: the ninth kohen's wine is poured into the bowls at the south-west corner, Sukkah 4:9, not laid on the fire; it is the next station)
 /** the heat along the pyre (0..1 per spot) — from station 7's air spots if given, else the level's fixed map */
 export function heatFor(lv, n, spots) {
   if (lv === 1) return Array(HA.SPOTS).fill(0.85);

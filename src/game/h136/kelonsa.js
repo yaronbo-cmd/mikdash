@@ -9,6 +9,9 @@
  * a tap on a pocket's pole brings it up. A crack in the plaster that grows, the seat that moves away: what the lean looks like.
  *   KELONSA_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── ayin 9–15 ── ── /ayin ──
 import { BOOK } from '../world/grid.js';
 import { WORDS } from './model.js';
 import * as K from './kelonsa-model.js';
@@ -17,6 +20,9 @@ import { own, SH13 } from './world.js';
 import { award, extra, hurt, finish, V3, lens, voices13, ring, HANDS, dp } from './kit13.js';
 import { fingers } from '../h113/acts.js';
 
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { MK } from '../world/mekomot.js';
+import { barHands } from '../dmuyot/yadayim.js';
 const S13 = BOOK.s13, KS = S13.kelonsa, FR = S13.front, HW = S13.heichalWall, RAD = Math.PI / 180;
 export const SEC_COL = Object.freeze(['#78B4F0', '#F0C850', '#D08CF0']);   // each wall section's colour: its waiting pole's ring and its band on the front
 export const KT = Object.freeze({ FOV: 44, GRIP: 34, CHOOSE: [[-86.5, 74, 28], [-86.5, 60, -14]], PICK_R: 70 });   // (the choice: from over the hall's south end, inside it — z 38 was in the wing's wall)
@@ -88,6 +94,7 @@ function make(m, X) {
     const y = KS.scaffold.y, h = KS.scaffold.half, x0 = HW.x1 + 0.3, x1 = FR.x0 - 0.3;
     const deck = new T.Mesh(X.props.geo.box, Mt.y13wood); deck.scale.set(x1 - x0, 0.25, h * 2); deck.position.set((x0 + x1) / 2, y - 0.12, z); deck.receiveShadow = true; scaf.add(deck);
     for (const x of [x0 + 0.3, x1 - 0.3]) for (const s of [-1, 1]) { const leg = new T.Mesh(X.props.geo.box, Mt.y13woodD); leg.scale.set(0.25, y - S13.hallFloor, 0.25); leg.position.set(x, (y + S13.hallFloor) / 2, z + s * (h - 0.2)); scaf.add(leg); }
+    if (MNOF) chizuk(T, scaf).scaffold(x0 + 0.3, z - h + 0.2, x1 - 0.3, z + h - 0.2, S13.hallFloor, y - 0.2);   // ── tzevet-10 ── (K1-54)
     SH13.scaf = [x0, z - h, x1, z + h, y];
   }
   function buildWaiting() {
@@ -112,7 +119,13 @@ function make(m, X) {
     own('pole' + S.cur, true); buildRail(S.cur); buildScaffold(S.cur); buildWaiting();
     // (level 1: the place's shadow — where the locked pole lies)
     ghost.visible = lv === 1; ghost.scale.set(KS.len, 2 * KS.r, 2 * KS.r); ghost.position.set((KS.lock.w + KS.lock.e) / 2, KS.y, S.cur);
-    try { X.stages.hero.place({ x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }
+    // ── bamai-2 ── (on our side of the pole, beside its strap, both hands on it: he slides it and it does not hide his face)
+    if (HERO_K < 1) {
+      try { X.stages.hero.place({ x: MK.kelonsa.x - 2.3, z: S.cur + KS.r + 0.85, face: [MK.kelonsa.x - 2.3, S.cur] }); } catch (e) { /* */ }
+      const ax7 = { x: 1, y: 0, z: 0 }, grip7 = () => { const p = S.phi * RAD, d = (X_7 - poleG.position.x) / Math.cos(p); ax7.x = Math.cos(p); ax7.y = Math.sin(p); return { x: X_7, y: KS.y + d * Math.sin(p) - KS.r * 0.45, z: S.cur + KS.r * 0.85 }; }, X_7 = -88.8;
+      X.hands(barHands({ at: () => (S.cur == null ? null : grip7()), axis: ax7, gap: 1.0, fist: false }));
+    } else
+    try { X.stages.hero.place(TNU_CUT ? { x: HW.x1 + 1.8, z: S.cur + KS.r + 1.2, face: [-86.5, S.cur] } : { x: HW.x1 + 1.2, z: S.cur + 0.9, face: [-86.5, S.cur] }); } catch (e) { /* */ }   // ── ayin 9–15 ── (the physics eye: the pole ran through his legs and his back was in the wall: he stands clear of both) ── /ayin ──
   }
   gear();
   // ── the screen: the strap and the ring where they are now
@@ -152,12 +165,13 @@ function make(m, X) {
     else if (e.k === 'free') { V.rim(); ev('free'); try { X.line('ניסוי חינם: הכלונס נטוי מדי. הורידו את הטבעת עד שהוא ישר', 2400); } catch (er) { /* */ } }
     else if (e.k === 'jam') { V.rim(); ev('jam'); hurt(X, Mo, 'kelonsa.rim', V3(X, HW.x1, KS.y, S.cur), { lv, at: S.cur }); }
     else if (e.k === 'knock') { V.knock(2.2); ev('knock'); }
-    else if (e.k === 'deep') { V.seat(); ev('deep'); }
+    else if (e.k === 'deep') { V.seat(); ev('deep'); if (lv === 1 && !A.sl) hint(); }
     else if (e.k === 'out') { ev('out'); }
     else if (e.k === 'seat') { V.seat(); ev('seat'); }
     else if (e.k === 'crack') { V.crack(); ev('crack:' + e.sec); const zs = (K.KL.SECT[lv] || K.KL.SECT[1])[e.sec]; hurt(X, Mo, 'kelonsa.crack', V3(X, FR.x0, KS.y, (zs[0] + zs[1]) / 2), { lv, at: e.sec }); try { X.dust(FR.x0 - 0.3, KS.y + 3, (zs[0] + zs[1]) / 2, 5, 3); } catch (er) { /* */ } }
     else if (e.k === 'lock') {
       ev('lock:' + e.z + ':' + e.grade); V.tok(); try { X.shake(0.12, 0.22); X.dust(FR.x0 - 0.2, KS.y, e.z, 4, 2); } catch (er) { /* */ }
+      ghost.visible = false; try { X.line(''); } catch (er) { /* */ }   // (the pole itself is seen now, not its green place; no old word stays up)
       award(X, at, e.grade, lv, 'ארז');
       Mo.st.poles[e.z] = { d: e.d, bw: e.bw, be: e.be }; keep();
       { const si = K.secOf(lv, e.z); waveT[si] = 1; for (const j of [si - 1, si + 1]) if (j >= 0 && j < waveT.length && !S.frozen[j]) { waveT[j] = 0.8; const zz = SE0[j]; try { X.dust(FR.x0 - 0.3, KS.y - 1, (zz[0] + zz[1]) / 2, 3, 2); } catch (er) { /* */ } } }
@@ -174,7 +188,16 @@ function make(m, X) {
     rail.visible = false; trolley.visible = false; rope.visible = false; poleG.visible = false; SH13.scaf = null;
     await finish(X, A, res, WORDS.kelonsa, at, { eye: [-86.5, 40, 34], aim: [-86.5, 70, -4], secs: 1.8, kohen: true, after: () => { try { Mo.filmOver(); } catch (er) { /* */ } } });
   }
-  function hint() { if (resumed || A.hintOn || S.cur == null) return; A.hintOn = 1; try { X.hand({ x: S.px, y: KS.y, z: S.cur }, 0, 40); } catch (e) { /* */ } }
+  /** the hand on the strap: west into the deep pocket, then back east to the seat (or the pole to choose) */
+  function hint() {
+    if (A.finished || A.busy) return;
+    try {
+      if (choosing()) { const z = K.leftPoles(S)[0]; if (z != null) X.hand({ x: MK.kelonsa.x, y: KS.y - 4, z }, 0, 8); return; }
+      if (S.cur == null || S.phase !== 'hang') return;
+      if (Math.abs(S.phi) > S.th && lv > 1) { const c = (KS.half - 0.4), p = S.phi * RAD; X.hand({ x: S.px + c * Math.cos(p), y: KS.y + c * Math.sin(p), z: S.cur }, 0, Math.sign(S.phi) * 40); return; }
+      const a = strapScr(), b = scr(S.px + (S.deep ? 1 : -1), KS.y, S.cur), L = Math.hypot(b.x - a.x, b.y - a.y) || 1; X.hand({ x: S.px, y: KS.y, z: S.cur }, (b.x - a.x) / L * 90, (b.y - a.y) / L * 90);
+    } catch (e) { /* */ }
+  }
   function draw() {
     if (S.cur != null) {
       A.lastZ = S.cur;
@@ -186,7 +209,7 @@ function make(m, X) {
       if (A.sl) rings.sl.show(sp.x, sp.y, 1); else rings.sl.show(sp.x, sp.y, 0);
       if (lv > 1 || A.tl) rings.tl.show(rp.x, rp.y, A.tl ? 1 : 0); else rings.tl.hide();
       ringM.material = A.tl ? Mt.y13goldLit : Mt.y13goldDark;
-      if (S.phase === 'hang' && (lv > 1 || A.tl || Math.abs(S.phi) > S.th)) gauge.show(rp.x, Math.max(30, rp.y - dp(46)), S.phi, S.th); else gauge.hide();
+      if (S.phase === 'hang' && (lv > 1 || A.tl || Math.abs(S.phi) > S.th)) gauge.show(rp.x, Math.min(innerHeight - 30, rp.y + dp(56)), S.phi, S.th); else gauge.hide();
     } else { rings.sl.hide(); rings.tl.hide(); gauge.hide(); }
     // the sections: the one nearest the crack (still moving, the most lean) pulses toward red; a frozen one goes calm; a lock's wave
     if (lv > 1) {
@@ -202,7 +225,7 @@ function make(m, X) {
     // the live cracks: in the corners and between the sections, as wide as the lean's difference
     for (let k = cracks.children.length - 1; k >= 0; k--) cracks.remove(cracks.children[k]);
     const SE = K.KL.SECT[lv] || K.KL.SECT[1];
-    const crackAt = (z, w) => { if (w < 0.01) return; const c = new T.Mesh(X.props.geo.box, Mt.y13crack); c.scale.set(0.05, 8 + w * 10, 0.05 + w * 0.8); c.position.set(FR.x0 - 0.02, KS.y - 1, z); cracks.add(c); };
+    const crackAt = (z, w) => { if (w < 0.01) return; const c = new T.Mesh(OR ? crackGeo(T) : X.props.geo.box, Mt.y13crack); c.scale.set(0.05, 8 + w * 10, 0.05 + w * 0.8); c.position.set(FR.x0 - 0.02, KS.y - 1, z); cracks.add(c); };
     crackAt(-29.6, S.d[0]); crackAt(29.6, S.d[S.d.length - 1]);
     for (let i = 1; i < SE.length; i++) crackAt(SE[i][0], Math.abs(S.d[i] - S.d[i - 1]));
     // (the seat's mark in the front's inner face moves east with its section: drawn live here for the poles of this level)
@@ -242,6 +265,7 @@ function make(m, X) {
       return near(p, strapScr(), dp(48)) || near(p, ringScr());
     },
     holds() { return !!(A.sl || A.tl); },
+    still() { return !A.finished; }, idle() { if (!A.busy) hint(); },
     lensFov: KT.FOV,
     end() {
       A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0);

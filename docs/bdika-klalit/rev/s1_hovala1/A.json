@@ -1,0 +1,308 @@
+{
+  "row": "s1:hovala1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:134-143,159 (עמוד, כריכות, מחוון היגוי ומוט איזון מצוירים דו־ממדית בפינת המסך) | still:phone/08-play-run.jpg | still:phone/16-L2-play-mid.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h165/act165-hovala.js:72 (צאו! ברדיוס 48) ו-:73 (כל החצי הימני הוא אזור הכריכות); measure:profiles.phone.hud.smallTargets רק צ'יפים של ה-HUD המשותף" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:81-84 (גרירה משנה מספר כריכות; שום חפץ לא זז עם האצבע, החבל מחובר לעמוד מצויר ולא לעמוד התלת־ממדי ב-:50)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך (וצביטה לזום עובדת)", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false | code:src/game/h139/act3d.js:154-155" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true | measure:edge.cases[cancel-mid-drag] אותו דבר" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/08-play-run.jpg (העמוד בימין למטה, היגוי בשמאל למטה ב-16-L2)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/19-L3-play-mid.jpg (הדרך קדימה עוברת מתחת לפס ההוראה ולגלולת המטרה) | code:src/game/h139/act3d.js:177 (hintY 96)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:66,89 (8 ו-12 מילים; ברמה ב ו-ג שתי פקודות לשתי ידיים בשורה אחת) | still:phone/08-play-run.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:124 (יד רק על צאו!) ו-:139 (רק במפרץ ברמה ב). לפעולה המרכזית, גרירה למטה לכריכה, אין יד. still:phone/08-play-run.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:89-90 אין הדגמה של כריכה; הקשה בימין עוצרת את האבן בלי שנאמר" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:161 (groundName לא בשימוש: שמות הקרקע לא מוצגים) ו-:46-47 (לוחות צבע שטוחים) | still:phone/08-play-run.jpg | still:phone/13-after-end.jpg" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "pass", "evidence": "code:src/game/h165/act165-hovala.js:116 (שם הקרקע/הערימה פעם אחת במעבר)" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h165/m165-hovala.js:171 (בריחה לצד: y=0, האבן לא זזה הצידה ברמה 1 ו-3; act165-hovala.js:150) | code:src/game/h165/m165-hovala.js:102-104 (קטע איטי מדי נכשל בשקט)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:31,88-90 (תווית נזק באנגלית: run, jump, rope, rock) | code:src/game/h165/act165-hovala.js:107,109 (רמזים מטעים)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h165/m165-hovala.js:171 (אחרי בריחה ממשיכים מיד ב-0.2) | still:phone/36-reentry.jpg" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h165/m165-hovala.js:81 (עצירה מלאה תמיד מותרת), אין טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:88-89 (בינוני −20, חמור −40; לפי החלטת בעל המשחק 8.11, אבל נכשל מול נוסח המבחן)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h165/m165-hovala.js:119 מול :89,:94 (רמה ב: סוף החבל ב-45 אמות, מחוץ למפרץ; הרמז מבקש פעולה שאי אפשר לעשות; משתחררים רק בשינוי כריכה שלא נאמר)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl) | still:phone/08-play-run.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText 'המטרה' 11px; smallEssentialText 13.5px | code:src/game/h165/act165-hovala.js:144 (תוויות המזלג 15px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/08-play-run.jpg (טקסט בהיר על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:21,46-47 (סוגי הקרקע נבדלים רק בצבע לוח שטוח) | still:phone/09-play-run.jpg" },
+        { "test_he": "טקסט בשפה הנכונה ולא חתוך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:25,31 (אין תרגום ל-run/jump/rope/rock, מוצגת המילה האנגלית)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: מסך המושלם וקפיצת החבל צריכים בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg (משפט פשוט, בלי ילדותיות)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h165/act165-hovala.js:89,104 (כריכה, מפרץ, מוט האיזון, הטיית הדרך, זרימה, הילוך בזמן; אף אחד לא מודגם) | still:phone/16-L2-play-mid.jpg | still:phone/19-L3-play-mid.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h139/act3d.js:25 ('האבן נפלה לתהום' בלבד, מתון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "לא מלמדים לקרוא את הדרך: סוגי הקרקע הם לוחות צבע בלי שם ובלי הסבר",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:161 (void groundName: שמות הקרקע לעולם לא מוצגים)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:21,46-47 (לוח 0.12 בצבע אחיד לכל קרקע)" },
+        { "type": "still", "ref": "phone/08-play-run.jpg" },
+        { "type": "still", "ref": "phone/09-play-run.jpg" }
+      ],
+      "child_impact_he": "הילד קורא 'קראו את הדרך' ורואה מלבנים חומים ואפורים. הוא לא יודע שאפור בהיר הוא סלע חלק שדורש שתי כריכות. ההחלטה המרכזית של המשחק נעשית בניחוש, והוא לא מבין למה קטע אחד הצליח והשני לא.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בפעם הראשונה בכל קרקע: שם קצר עם אייקון על הלוח עצמו לפני שהאבן מגיעה, וסימן של מספר הכריכות שמתאים. קרקע עם חומר אמיתי (חצץ, מדרגות) ולא רק צבע.",
+      "retest_he": "צילום טלפון 3 שניות לפני מעבר קרקע ראשון: רואים את שם הקרקע הבאה ואת מספר הכריכות שמתאים לה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קטע שנכשל כי האבן איטית מדי נכשל בשקט, ואבן שנעצרה לא מקבלת הסבר",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:102-104 (endSection: אם המהירות ירדה מתחת ל-0.5 אין אירוע ואין מילה)" },
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:116 (עם כריכות המהירות יכולה לרדת ל-0)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:127 (החבל 'מתוח' רק לפי כריכות ותנועה; אין סימן ל'איטי מדי')" }
+      ],
+      "child_impact_he": "ילד זהיר שם שלוש כריכות, האבן זוחלת או נעצרת, ה'קטע בזרימה' לא קופץ, ואין שום הודעה. נראה לו שהמשחק התעלם ממנו. הטעות נעלמת במקום להיראות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בסוף קטע שלא נכבש: מילה ליד האבן ('לאט מדי: שחררו כריכה' או 'מהר מדי'), והחבל רפוי ומקפץ כשהאבן כמעט עומדת. אבן שעומדת יותר משנייה: חץ ↑ מהבהב ליד העמוד.",
+      "retest_he": "רמה 1 עם 3 כריכות כל הדרך: בכל סוף קטע מופיעה מילה שמסבירה למה לא נכבש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברגע הכישלון קופצת מילה באנגלית (run, jump, rope, rock)",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:25,31 (LBL בלי run/jump/rope/rock; labelOf מחזיר את המפתח)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:88-90 (X.loss / X.word עם התווית)" },
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:81,128,140,171 (hurt עם 'rope','jump','rock','run')" }
+      ],
+      "child_impact_he": "האבן ברחה, וליד −20 כתוב 'run'. ילד בן 9 לא מבין מה קרה, ובמשחק בעברית זה נראה כמו באג.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h139/act3d.js:31",
+      "fix_he": "להוסיף ל-LBL: run='האבן ברחה לצד הדרך', jump='קפיצה במדרגות: שריטה', rope='החבל נקרע', rock='שריטה בסלע'. ובכלל: labelOf לא יחזיר מפתח לטיני לעולם.",
+      "retest_he": "לכפות כל אחד מארבעת הנזקים ולצלם: מילה בעברית בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בריחה לצד הדרך לא נראית בעולם, והרמז מבקש לגרור את האבן כשהיא חוזרת לבד",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:171 (runOff: v=0.2, y=0)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:150 (תזוזה הצידה רק ברמה 2)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:107 ('גוררים אותה בחזרה וממשיכים')" }
+      ],
+      "child_impact_he": "ברמה 1 ו-3 האבן 'בורחת' אבל נשארת באמצע הדרך. הילד רואה −20 ולא רואה סיבה. אחר כך הוא מנסה לגרור את האבן כמו שנאמר, ושום דבר לא קורה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להראות את האבן מחליקה לשפת הדרך ונעצרת באבק, וצוות שמושך אותה חזרה. רמז: 'מהר מדי! כריכה נוספת לפני סלע חלק'.",
+      "retest_he": "רמה 1 בלי כריכות על סלע חלק: רצף פריימים מראה את האבן יוצאת לצד וחוזרת; הרמז אומר מה לשנות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה ב: אחרי 'סוף החבל' הרמז מבקש לחזור למפרץ, ואי אפשר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:119 (נעצרים ב-45 אמות, נעילה)" },
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:89,94 (העברת החבל רק בתוך 3 אמות מהעמוד: 37–43)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:109 ('במפרץ הזהוב עוצרים ומעבירים אותו לעמוד הבא')" }
+      ],
+      "child_impact_he": "האבן נעצרת עם ✋, הרמז אומר להעביר את החבל במפרץ, אבל המפרץ כבר מאחור והגרירה לא עובדת. היציאה היחידה היא לשנות כריכה, ואף אחד לא אמר את זה. ילד יכול לשבת תקוע ולחשוב שהמשחק נתקע.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בסוף החבל: לגרור את האבן אחורה אל המפרץ, או לאפשר העברת חבל מהמקום. הרמז אומר בדיוק מה לעשות עכשיו.",
+      "retest_he": "רמה ב, לעבור את המפרץ הראשון בלי לעצור: אחרי 'סוף החבל' פעולה אחת לפי הרמז ממשיכה את הירידה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה לתנועה המרכזית (גרירה למטה לכריכה), וההוראה ארוכה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:124 (יד רק על צאו!)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:89 (12 מילים)" },
+        { "type": "still", "ref": "phone/08-play-run.jpg" }
+      ],
+      "child_impact_he": "אחרי צאו! היד נעלמת והאבן כבר זזה. הילד צריך לקרוא משפט של 12 מילים בזמן שהאבן מאיצה. רוב הילדים פשוט מקישים, והקשה בצד ימין עוצרת את האבן.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "יד שגוררת מהעמוד למטה, וכריכה שנכרכת בזמן ההדגמה, עד הגרירה הנכונה הראשונה. שורה: 'גררו למטה: בולם'.",
+      "retest_he": "צילום אחרי צאו!: יד מונפשת על העמוד; היא נעלמת אחרי כריכה ראשונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כל הקשה קצרה בחצי הימני של המסך עוצרת את האבן ומבטלת את בונוס הקטע",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:73-75,90 (x≥352 ותזוזה <14px = M.stop)" },
+        { "type": "code", "ref": "src/game/h165/m165-hovala.js:81 (secStopped: הקטע לא ייכבש)" },
+        { "type": "still", "ref": "phone/37-lock-probe.jpg (✋ בלי הסבר, הרמז לא משתנה)" }
+      ],
+      "child_impact_he": "ילד מקיש על האבן או על הדרך בצד ימין, האבן נבלמת, מופיע ✋, והקטע לא ייכבש. הוא לא יודע מה עשה. באיפיון הקשה מעל או מתחת לאחיזה אמורה להוסיף כריכה אחת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "עצירה מלאה רק בהקשה על העמוד עצמו (64dp). הקשה מעל או מתחת לעמוד = כריכה אחת, לפי האיפיון. בעצירה: רמז 'עצרתם. גררו כדי להמשיך'.",
+      "retest_he": "הקשה על האבן כשהיא בצד ימין: האבן לא נעצרת. הקשה על העמוד: נעצרת ומופיע רמז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השליטה היא עמוד מצויר בפינה ולא העמוד בעולם; החבל מחובר לפינת המסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:159 (postAt קבוע בפינת המסך), :126-135 (החבל והכריכות מצוירים על הקנבס)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:50 (עמוד תלת־ממדי נפרד ליד האבן)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:143 (מחוון היגוי בפינה שמאלית ברמה ב)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" }
+      ],
+      "child_impact_he": "יש שני עמודים: אחד בעולם ליד האבן ואחד מצויר בקצה המסך. החבל יוצא מהמצויר. זה מרגיש כמו מכשיר עם כפתורים בצד, לא כמו להחזיק חבל. נוגד את כלל 20 (אין ידיות בצד המסך).",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:70-71 (פינות שליטה קבועות לכל משחקוני שלב 1)",
+      "fix_he": "להעמיד את העמוד בעולם בפינה הימנית של הפריים (המצלמה עוקבת כך שהוא שם), לחבר אליו חבל תלת־ממדי, והכריכות נכרכות על העמוד הזה. בהיגוי: נוגעים במוט שבעולם.",
+      "retest_he": "צילום טלפון: עמוד אחד בלבד, בעולם, והחבל יוצא ממנו אל המזחלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן המשחקון אי אפשר לצבוט לזום ואי אפשר לפתוח את התפריט",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[תפריט].coveredBy=canvas.h109-ui.h139-act" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-155 (קנבס מלא, pointer-events auto, z-index 55)" }
+      ],
+      "child_impact_he": "הירידה נמשכת כשתי דקות. ילד שרוצה לראות את ההר או לצאת לוחץ על התפריט או צובט, ושום דבר לא קורה. הוא חייב לסיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:155; src/game/h109/director.js:413 (shared.md §2, §9.1)",
+      "fix_he": "הקנבס של המשחקון יעביר הלאה מגע שלא נלקח (pointer-events לפי אזור), ותנועת שתי אצבעות תגיע לצביטה של הבמאי. כפתור התפריט מעל הקנבס.",
+      "retest_he": "בטלפון באמצע ירידה: צביטה פותחת מבט על עם 'חזרה לעבודה', והקשה על התפריט פותחת אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס ההוראה וגלולת המטרה יושבים על הדרך שצריך לקרוא קדימה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/19-L3-play-mid.jpg" },
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (הרמז ב-y 96, רוחב 520)" }
+      ],
+      "child_impact_he": "המיומנות היא לראות איזו קרקע מגיעה. דווקא הקטעים הבאים נעלמים מתחת לטקסט ולגלולה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "להשתמש ב-A.hintY כדי להוריד את הרמז לתחתית השמאלית, להסתיר את גלולת המטרה בזמן הירידה, או לכוון את המצלמה כך שהדרך קדימה תהיה במרכז.",
+      "retest_he": "צילום טלפון ברמה 3 באמצע: שלושה קטעים קדימה גלויים לגמרי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה ג: את הטיית הדרך רואים רק בסימן קטן מעל העמוד, והדרך עצמה לא נוטה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:141 (סימן ⟋/⟍ בגודל 20px בתוך שטח העמוד)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:46 (הלוחות מסובבים רק סביב y, בלי נטייה)" },
+        { "type": "still", "ref": "phone/19-L3-play-mid.jpg" }
+      ],
+      "child_impact_he": "הכלל החדש של רמה ג הוא להתאים את המוט לנטיית הדרך, אבל הדרך נראית שטוחה. הסימן הקטן מתערבב עם העמוד. הילד לא יודע לאן להזיז את המוט ומפסיד מהתהפכות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להטות את הלוחות בעולם ולהטות את האבן; להראות שחבל אחד רפוי כשהמוט לא מתאים; להעביר את סימן ההטיה ליד הקטע הבא בדרך.",
+      "retest_he": "צילום רמה 3 לפני קטע נוטה: הנטייה נראית בדרך עצמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: כריכה, מפרץ, מוט האיזון, הילוך בזמן, זרימה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:89,103-104" },
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" },
+        { "type": "still", "ref": "phone/19-L3-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'כריכה' או 'מפרץ'. 'הילוך בזמן!' קופץ בלי שהבין מה הוא עשה נכון, כך שהוא לא יכול לחזור על זה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להחליף במילים שרואים: 'עוד סיבוב חבל', 'העצירה הזהובה'. בפעם הראשונה ש'הילוך בזמן' קופץ: הבזק על העמוד ועל הקרקע הבאה יחד.",
+      "retest_he": "קריאת כל השורות של שלוש הרמות: כל מונח שאינו מילה יומיומית מופיע עם תמונה או הדגמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההקשה הראשונה על צאו! בזמן המעוף רק מדלגת עליו",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:71 (הקשה במעוף מחזירה null)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:124 (צאו! והיד מצוירים כבר במעוף)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "היד מצביעה על צאו! כבר בשנייה הרביעית. הילד מקיש, המצלמה קופצת, והאבן לא יוצאת. צריך להקיש שוב.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להסתיר את צאו! עד סוף המעוף, או לתת להקשה על צאו! גם לדלג וגם לצאת.",
+      "retest_he": "הקשה אחת על צאו! בשנייה 2: המעוף נגמר והמזחלת יוצאת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מדי בנייד: 'המטרה' 11px, גלולת המטרה 13.5px, תוויות המזלג 15px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText 'המטרה' font 11" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText font 13.5" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:144 (px 15)" }
+      ],
+      "child_impact_he": "על טלפון קטן קשה לקרוא, במיוחד את הבחירה במזלג ('קצר ותלול' או 'ארוך ומתון') שצריך להחליט עליה מהר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (gm-pill / gm-k)",
+      "fix_he": "16px למידע חיוני ו-12px לפחות לכל טקסט; תוויות המזלג 16px.",
+      "retest_he": "meta.json phone hud: smallText ו-smallEssentialText ריקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי ירידה מושלמת לא ברור מה עכשיו; המטרה נשארת '0 מתוך 4 עבודות'",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/13-after-end.jpg" },
+        { "type": "guess", "ref": "ייתכן שהספירה נכונה כי זה משחקון שהופעל בקישור ישיר; לא נבדק" }
+      ],
+      "child_impact_he": "הילד קיבל ★★★, ואז רואה שטח ריק ואת המטרה בלי שינוי. אין חץ או סימן לעבודה הבאה.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "אחרי הסיום: משיכה לאחור שמראה את הדרך שנכבשה, ואז סימן לעבודה הבאה. המטרה מתעדכנת כשעבודה נספרת.",
+      "retest_he": "צילום 5 שניות אחרי הסיום: רואים את הדרך הסלולה ואת היעד הבא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה אומרת 'ימין:' (יד ימין) גם כשמשחקים בעכבר",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:89" },
+        { "type": "still", "ref": "pc/10-play-run.jpg" }
+      ],
+      "child_impact_he": "בעכבר אין 'יד ימין'. ילד במחשב לא מבין שהכוונה לצד ימין של המסך.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h113/acts.js:17 (בדיקת MOUSE שקיימת במשפחה אחרת)",
+      "fix_he": "שורה נפרדת לעכבר: 'גררו את העמוד למטה'.",
+      "retest_he": "צילום מחשב אחרי צאו!: ההוראה בלי 'ימין/שמאל'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון ברור ויפה: חבל על עמוד כמו הילוכים. 'צאו!' עם יד ברורה בפתיחה, שחרור אצבע באמצע גרירה לא תוקע (edge release/cancel), ומסך 'מושלם!' מלא בסוף ירידה מושלמת (phone/12-end.jpg).",
+    "worst": "רגע הכישלון: קטע איטי מדי נכשל בשקט, בריחה לצד לא נראית בעולם ומקבלת תווית באנגלית ('run'), והקשה תמימה בצד ימין עוצרת את האבן בלי הסבר. ולפני כל זה, אף אחד לא מלמד מה פירוש הצבעים של הדרך.",
+    "prototype": "לוחות קרקע בצבע אחיד במקום חומרי דרך, עמוד וכריכות מצוירים דו־ממדית בפינת המסך לצד עמוד תלת־ממדי שלא בשימוש, מחוון היגוי ומוט איזון כפקדי צד, והטיית הדרך ברמה ג רק כסימן קטן.",
+    "needs_live": [
+      "האם ילד מרגיש את המהירות מקשת החבל, מהרעד ומהאבק בלבד, בלי מד",
+      "נוחות האגודל בגרירה אנכית בקצה הימני ובו בזמן היגוי בשמאל (רמה ב)",
+      "האם ילד בן 9 מבין 'כריכה' ו'מפרץ' בלי עזרה, ומתי הוא מצליח בפעם הראשונה",
+      "תחושת הרטט והקליק של כריכה, ועוצמת הצלילים",
+      "קצב: האם יש זמן לקרוא את הדרך ולהגיב לפני מעבר קרקע",
+      "ב-640×360: האם המזחלת בפריים אחרי המעוף (phone640/02-ready.jpg מראה אותה מחוץ לפריים, כנראה עוד במעוף)",
+      "FPS במכשיר אנדרואיד אמיתי (כ-850 אלף משולשים בפריים לפי meta.json load)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה של חבל כהילוכים טובה, אבל ילד בן 9 בטלפון לא יבין אותה: לא מלמדים מה פירוש צבעי הדרך, אין הדגמה לגרירת הכריכה, וההוראות ארוכות ומלאות מונחים. ברגע הכישלון הטעות לא נראית או לא מוסברת (קטע איטי בשקט, תווית באנגלית, רמז בלתי אפשרי ברמה ב). הקשה תמימה עוצרת את האבן, ואין צביטה או תפריט בזמן הירידה. לא מאושר."
+}

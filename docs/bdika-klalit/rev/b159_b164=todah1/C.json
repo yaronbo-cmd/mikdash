@@ -1,0 +1,242 @@
+{
+  "row": "b159:b164=todah1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:48-55 — כל מין מגיע תמיד באשכולות שסכומם בדיוק 10, כך שהמספר על האשכול (×2/×3/×4) לא משנה דבר. ההחלטה היחידה היא לזהות מין לפי גוון. התרומה (4 הקשות), התנופה (קשקוש לארבעה כיוונים) ופס הזמן (שתי אפשרויות עם התשובה כתובה עליהן) לא דורשים מיומנות: act-cards3.js:28,33,37,61" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/07-play-early.jpg — החוק למעלה, שורת הוראה ושמות המגשים ברורים" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:66,84,87 — מגש מקבל 40 או 20 לפי טעות. תרומה ותנופה תמיד מקבלות 40 מלא, בלי שום איכות. מגש שגוי לא עולה כלום מלבד ניסיון נוסף" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false — הסוף לא צולם" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:49-51 — 12 גרירות זהות של אשכול למגש, ואחריהן שלושה שלבים טריוויאליים" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט קרא למודל ישירות, ואין קלט שנמדד. בקוד: הרמת אשכול (claim) בלי צליל: act-cards3.js:27. שחרור משמיע pop או thud: act-cards3.js:36" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:26-39 — אין נעילה בין גרירות" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback — בנעילת מגש: starPop, רטט 12, juice craft:perfect, quick 'מדויק!', perfect, good" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 — רק דרגת gold מפעילה quick. מגש עם טעות מקבל good (20)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "still:pc/10-end-budget.jpg — אחרי נעילת המגש הראשון כל המסך צבוע זהב (וינייטה של juice perfect) באמצע המשחקון" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-hit.jpg — ענני אור מכסים את שורת האשכולות והדמות. burst-hit-pc.jpg ריק (אין פריימים), כך שאין מדידה" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:53-57 — כל לחם הוא עיגול שטוח שמצויר בקנבס (A.disc, act3d.js:122). המגשים הם מלבנים דו־ממדיים (kit159.js:13), ופסי הזמן מלבן עם אימוג'י (act-cards3.js:61). still:pc/07-play-early.jpg" },
+        { "test_he": "חומרים נבדלים (מצה עבה ומטה, רקיק משוח, רבוכה מבריקה, חמץ תפוח)", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:15,54 — ההבדל הוא רק גוון בז' ורדיוס 9/13/15. לרקיק ולרבוכה אותו רדיוס ואותה נקודת ברק אחת" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:45 — התנופה מוצגת כתו '✥', והיד של הבעלים כאימוג'י 🤲 (שורה 46). אין סל ואין לחמים בעולם" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg — עיגולים בגוון כמעט זהה. השורה השנייה של האשכולות יושבת בתוך המגשים רבוכה וחמץ" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:19-21 — הבעלים הוא דמות ambientDmut של עולה רגל (ambient, לא עבודה). still:pc/07-play-early.jpg — הוא עומד ליד האיל, ואין כוהן שעובד" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:55 + act-cards3.js:55 — ברמה 2 שני מינים מקבלים אותו צבע. לרקיק ולרבוכה אין אז שום הבדל חזותי (אותו רדיוס 9, אותו ברק), והעדשה מהאיפיון (m-cards3.js:7) לא קיימת. ההכרעה היא ניחוש של 50%. ברמה 3 כפתור 'החזירו לבעלים' פועם בדיוק כשצריך ללחוץ עליו (act-cards3.js:44), ואין החלטה. measure:levels[0..1].skipped='row time budget' — אין צילומים לרמות 2 ו-3" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:41 — אותה שורת רמז בכל הרמות, ואין יד־רמז באף רמה" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-cards3.js:64 — טעות לא עולה כלום מלבד ניסיון נוסף. אי אפשר להיתקע" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h159/act-cards3.js:27 — הרמת אשכול שקטה. רק בתנופה יש 'ui' לכל כיוון (שורה 33)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:36 — pop בהנחה נכונה, chime לפס הנכון (שורה 38)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[starPop,ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h159/act-cards3.js:36,38 — thud" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79 — X.perfect רק בסוף מושלם. הסוף לא צולם (play.ended=false)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — starPop, ui, perfect ו-good באותו tGame 44404, בתוך 26ms של זמן קיר (113415–113441)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 — bh_mute" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:49-52 — ביקור חוזר משנה רק את סדר האשכולות ואת חלוקתם (n). לא נשאר שום דבר בעולם: אין סל ואין לחמים בתלת־ממד" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h159/m-cards3.js:35 — כוכבים לפי חלק מהניקוד. אבל 4 מתוך 7 חלקי הניקוד ניתנים בחינם (תרומה, תנופה, ופס שהתשובה כתובה עליו), ולכן אין עקומת שיפור" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל החפצים במשחקון הם ציורים שטוחים על המסך: לחמים כעיגולים, מגשים כמלבנים, תנופה כתו",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:53-57 (drawCluster → A.disc)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:43-46 (panel, '✥', '🤲')" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:122 (A.disc = canvas arc)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא מחזיק לחם ולא רואה סל. הוא גורר עיגולים בז' מעל עולם כהה, וזה נראה כמו טופס ולא כמו עבודה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h159/kit159.js:13 (panel) + src/game/h139/act3d.js:122",
+      "fix_he": "לבנות ארבעה מיני לחם תלת־ממדיים (חלה עבה, רקיק דק משוח, רבוכה ספוגה, חמץ תפוח), סל אמיתי וארבעה מגשים בעולם, ליד הבעלים. הגרירה תהיה בעולם, עם raycast.",
+      "retest_he": "צילום ב-800×360: כל מין מזוהה בצללית ובחומר, בלי צבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 2 רקיק ורבוכה זהים לגמרי לעין: המיון הופך לניחוש",
+      "dim": 8, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:55 (alike rakik/revucha בביקור אי־זוגי)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:54-55 (אותו רדיוס 9, אותה נקודת ברק, צבע מאוחד)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:7 (האיפיון: 'the lens tells' — אין עדשה במשחקון)" }
+      ],
+      "child_impact_he": "הילד לא יכול לדעת לאיזה מגש לגרור. הוא מנסה אחד, ואם טעה מנסה את השני. זו הצלחה במזל, לא כישור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לממש את העדשה מהאיפיון, או לתת לכל מין סימן חומרי אמיתי (עובי, ברק שמן על כל השטח מול נקודות, בועות חמץ) שנשאר גם כשהצבע מאוחד.",
+      "retest_he": "רמה 2 בביקור אי־זוגי: יש סימן שמכריע בין רקיק לרבוכה בלי ניסוי וטעייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מספר הלחמים באשכול לא משנה כלום: המיון הוא רק לפי צבע",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:49-51 (כל מין מתחלק תמיד ל-10 בדיוק)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:64-66" }
+      ],
+      "child_impact_he": "ה'×3' וה'×4' על האשכולות נראים כמו חידת חשבון, אבל אין בהם החלטה. ילד בן 12 יבין אחרי מגש אחד שזה רק מיון צבעים, 12 פעמים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפוך את העשרה לאתגר: אשכולות מעורבים שצריך לפרק, אשכול עודף שלא נכנס, או מגש שמתמלא מעל עשר ונשפך. זו אותה פעולת יד כמו ב-Wilmot's Warehouse שהאיפיון מצטט, אבל עם החלטה.",
+      "retest_he": "בקוד: קיימת הנחה חוקית מבחינת מין שבכל זאת שגויה מבחינת הכמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושה מתוך ארבעה שלבים בלי מיומנות: תרומה בהקשה, תנופה בקשקוש, פס זמן שהתשובה כתובה עליו",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:28 (teruma: tap on tray)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:33,37 (wave: any 4 directions)" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:61 (strip text 'יום ולילה עד חצות' on the strip)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:84,87 (40 points fixed)" }
+      ],
+      "child_impact_he": "אחרי המיון הילד מקיש, משרבט וגורר את הפס שעליו כתובה התשובה. הוא מקבל ניקוד מלא בלי לחשוב, ואין לו רגע של אתגר.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h159/kit159.js:26 (stationAct — אותו דפוס שלבים בכל כרטיסי גל 3)",
+      "fix_he": "לתרומה: לבחור לחם אחד שלם מכל מגש מתוך לחמים עם פגמים. לתנופה: מסלול עם קצב ומקום. לפס: להוריד את הטקסט ולהשאיר שמש וירח, כך שהילד יבין את הזמן מהציור.",
+      "retest_he": "בכל שלב קיימת פעולה שנותנת פחות מ-40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פידבק הנעילה לא קורה על המגש: הוא קופץ בנקודה קבועה בעולם ומכסה את האשכולות",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/kit159.js:54 (A.drain(D, () => A.at()))" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:23,40 (place = K3.scale; sparks at K3.scale)" },
+        { "type": "still", "ref": "pc/09-hit.jpg" }
+      ],
+      "child_impact_he": "המגש שהתמלא רק מחליף מסגרת לירוק. הניצוצות, '+40' ו'מדויק!' מופיעים באמצע המסך, מעל הלחמים שעוד צריך למיין, ולא על המגש.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:79 (at = atOf(e) || A.at())",
+      "fix_he": "להעביר ל-drain נקודה לפי האירוע (נקודת המגש בעולם), ולהבהיק את המגש עצמו.",
+      "retest_he": "צילום רגע הנעילה: ההבזק ו'+40' על המגש שננעל, והאשכולות פנויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הווינייטה הזהובה צובעת את כל המסך כבר במגש הראשון",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback juice craft:perfect at tGame 44404" }
+      ],
+      "child_impact_he": "החגיגה של 'מסך מלא' מתבזבזת על צעד ביניים, וכשהמשחקון יסתיים במושלם הגמול כבר לא יהיה מיוחד.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/juice.js:55 (J.hit perfect vignette)",
+      "fix_he": "בצעד ביניים: הבזק מקומי בלבד. מסך זהב מלא רק ב-perfectScreen בסוף.",
+      "retest_he": "רצף פריימים בנעילת מגש: שולי המסך לא נצבעים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון האשכולות שעוד לא מוינו יושבים בתוך המגשים רבוכה וחמץ",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:49,51 (trays y=H-150=210, cluster row 2 y=256)" }
+      ],
+      "child_impact_he": "ילד בטלפון רואה לחמים 'בתוך' מגש החמץ ויכול לחשוב שהם כבר מונחו שם, או שהמגש מלא.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לחשב את שורות האשכולות לפי גובה המסך, או לפרוס אותם בסל אמיתי בעולם מעל המגשים.",
+      "retest_he": "צילום ב-800×360 וב-640×360: אין חפיפה בין אשכול למגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבעלים עומד בלי עבודה, ואין כוהן שעובד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/kit157.js:19-21 (ambientDmut ole-regel)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הסצנה מאחורי הלוח מתה. דמות אחת עומדת ליד איל בחושך, וכל העבודה קורית בציורים שטוחים מעליה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh)",
+      "fix_he": "הבעלים מחזיק את הסל ומושיט לחם, והכוהן מקבל את התרומה ומניף אותה, באנימציית עבודה.",
+      "retest_he": "וידאו: בכל שלב דמות אחת לפחות עושה את הפעולה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 3 הכפתור 'החזירו לבעלים' פועם בדיוק כשצריך: אין החלטה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-cards3.js:44 (bigBtn live = !left().length && !returned)" },
+        { "type": "code", "ref": "src/game/h159/m-cards3.js:54 (ברמה 3 חסר תמיד לחם)" }
+      ],
+      "child_impact_he": "הכלל החדש ('חסר לחם') לא נבחן: תמיד חסר, והכפתור מאיר לבד ואומר מתי ללחוץ.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בחלק מהביקורים הסל שלם. הכפתור לא פועם, והילד מחליט לפי מה שהוא רואה במגשים.",
+      "retest_he": "רמה 3, שני ביקורים: באחד חסר ובאחד לא, והחזרה שגויה עולה בניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ארבעה צלילים נערמים ברגע הנעילה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: starPop, ui, perfect, good בתוך 26ms" }
+      ],
+      "child_impact_he": "במקום צליל אחד ברור של 'מגש מלא' נשמע עומס, וייתכן שלא ברור מה הצליל של ההצלחה.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80 + src/game/h159/act-cards3.js:40",
+      "fix_he": "בנעילה צליל אחד של המגש וצליל דרגה אחד. לוותר על ה-starPop הנוסף או על ה-good.",
+      "retest_he": "יומן הצלילים בנעילה: עד שני צלילים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין צליל כשמרימים אשכול",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-cards3.js:27" } ],
+      "child_impact_he": "אין אישור שמיעתי שהאצבע תפסה את הלחם.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "להשמיע צליל הרמה רך כשמתחילים לגרור.",
+      "retest_he": "יומן צלילים: צליל בכל הרמה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "החוק גדול למעלה, ושמות ארבעת המינים על המגשים מלמדים תוכן אמיתי. הודעת הטעות מסבירה את מראה המין הנכון (act-cards3.js:36).",
+    "worst": "המשחקון הוא מיון של עיגולים בגוונים כמעט זהים. ברמה 2 שני מינים זהים לגמרי, ואז ההצלחה היא במזל.",
+    "prototype": "כל החפצים מצוירים בקנבס דו־ממדי (עיגולים, מלבנים, אימוג'י ✥ ו-🤲). אין סל ואין לחמים בעולם, ו-3 מתוך 4 השלבים הם הקשה או קשקוש.",
+    "needs_live": [
+      "האם ילד ירצה לחזור לכרטיס",
+      "משך ההכרעה בין גוונים בטלפון אמיתי בתאורה החשוכה",
+      "כמה זמן ענני האור מכסים את האשכולות (רצף הפריימים ריק)",
+      "עוצמת הצלילים ועומס ארבעת הצלילים בנעילה",
+      "תחושת הגרירה והקשקוש של התנופה באגודל",
+      "רמות 2 ו-3 לא צולמו (נגמר זמן הרובוט)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "כרטיס התודה מלמד תוכן נכון, אבל המכניקה היא מיון צבעים של עיגולים שטוחים. אחריו באים שלושה שלבים בלי מיומנות. ברמה 2 שני מינים זהים לעין, והכלל של רמה 3 לא נבחן. צריך לחפצים תלת־ממדיים בעולם, לבנות החלטה אמיתית סביב העשרה, ולהעביר את הפידבק אל המגש עצמו."
+}

@@ -1,0 +1,229 @@
+{
+  "row": "base:stage=1shop",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "מסך DOM בלי עולם תלת־ממדי: המבחן 'נוגעים בעולם עצמו' וצביטה למבט על לא חלים כאן; נבדקו יעדי המגע, שחרור האצבע וטווח האגודלים.",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא כפתורי צד)", "result": "na", "evidence": "code:src/game/base141/ui.js:309 (מסך DOM של שוק, אין עולם לגעת בו)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.pc.play.screen.open.buttons=var 61x36 ; back 46x44 ; link 171x17 | code:src/game/base141/ui.js:345 (min-height:36px) | code:src/game/base141/css.js:80 (.b41-x 46x42)" },
+        { "test_he": "מרווח 8px בין יעדים, בלי חפיפה", "result": "pass", "evidence": "code:src/game/base141/css.js:85 (.b41-rows gap:8px) | still:phone/07-play-mid.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע (סיבוב הכוהן על הבמה בגרירה)", "result": "pass", "evidence": "code:src/game/base141/look3d.js:165-167 (pointerdown/move מסובבים yaw, touchAction none)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.stateLost=false, zoomOutWorks=false (שום דבר לא קרה ולא נשבר)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/base141/ui.js:42-43 (pointerup/pointercancel מנקים את מצב הלחיצה)" },
+        { "test_he": "הכול בטווח האגודלים, הפעולה גלויה בלי גלילה", "result": "fail", "evidence": "still:phone/01-open.jpg (אין אף כפתור קנייה במסך הראשון) | measure:profiles.phone.play.screen.open.interactive=2, decision=\"no button to press but close\" | measure:profiles.phone.play.screen.scroll sh=795 ch=302" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/01-open.jpg (פסקה של 3 שורות, כ-30 מילים) | code:src/game/base141/ui.js:338" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/base141/ui.js:309-358 (אין יד־רמז במסך השוק) | still:phone/01-open.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה ('נגיעה מלבישה את הכהן מיד')", "result": "fail", "evidence": "code:src/game/base141/ui.js:345 (השורה היא div עם cursor:default; רק כפתור המחיר מלביש, ומיד פותח חלון קנייה) | code:src/game/base141/ui.js:352" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg (שלוש תיבות טקסט, אין מה ללחוץ) | still:pc/09-play-mid.jpg (קנה פעיל למרות 'חסרים 15 דינרים')" },
+        { "test_he": "אין חומת טקסט / מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/01-open.jpg ('גימור', 'מהודר', 'רמה ב במשחקון', 'נק'', 'דינר' בלי תמונה) | code:src/game/base141/ui.js:343" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/base141/ui.js:352 + :301-304 (קנה → חלון שני 'עוד קצת', בלי כפתור לעבודה) | still:pc/09-play-mid.jpg" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/base141/ui.js:303 (הבנתי סוגר, אפשר ללחוץ שוב)" },
+        { "test_he": "בלי לחץ זמן, בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/base141/ui.js:347 ('בלי הגרלות, בלי שעון') | code:src/game/base141/model.js:56 (דינר לא יורד מתחת ל-0)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/base141/ui.js:297-299 (לא עכשיו / נגיעה ברקע סוגרים) | still:phone/08-end-budget.jpg (חזור הוביל לבית)" },
+        { "test_he": "המערכת מונעת טעות צפויה (פריט שאי אפשר לקנות מסומן מראש)", "result": "fail", "evidence": "code:src/game/base141/ui.js:345 (כפתור המחיר צהוב גם בלי כסף) | code:src/game/base141/ui.js:296 (כפתור 'קנה' תמיד פעיל)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-play-mid.jpg | still:pc/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "pass", "evidence": "code:src/game/base141/css.js:89 (12.5px), :122 (13px), :92 (14.5px)" },
+        { "test_he": "טקסט הוראה ומידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/base141/css.js:92 (הוראה 14.5px) | code:src/game/base141/css.js:122 (מחיר 13px) | code:src/game/base141/ui.js:296 ('חסרים…' 13.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (לבן על כחול כהה, זהב על כחול)" },
+        { "test_he": "לא רק צבע (מצב 'אפשר/אי אפשר לקנות')", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (כל המחירים נראים זהים; אין סימון 'חסר')" },
+        { "test_he": "טקסט לא חתוך, בלי הבהוב", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.clippedText=[] | code:src/game/base141/ui.js:351 (זיקוקים רק בהצלחה)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/01-open.jpg (טון מכבד, אבל פסקה ארוכה ומופשטת שבן 8 לא יקרא)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/base141/ui.js:338,343 ('גימור', 'מהודר', 'מופת', 'חותם', 'רמה ב' בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/base141/ui.js:338 (הקישור היחיד פותח הסבר פנימי)" },
+        { "test_he": "בלי מסר מניפולטיבי ובלי הפחדה", "result": "pass", "evidence": "code:src/game/base141/ui.js:347 ('מחירים קבועים, בלי הגרלות, בלי שעון ובלי כסף אמיתי')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון אין אף פריט לקנות במסך הראשון: רק שלוש תיבות טקסט",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.interactive=2; decision=\"no button to press but close\"" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.scroll sh=795 ch=302" },
+        { "type": "code", "ref": "src/game/base141/ui.js:338-344" }
+      ],
+      "child_impact_he": "ילד בן 9 פותח את השוק ורואה פסקאות. אין סחורה, אין מחיר, אין רמז לגלול. הרובוט עצמו לא מצא מה ללחוץ וסגר. ילד ייצא באותו רגע.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בטלפון להעלות את רשת הפריטים לראש הרשימה (קודם צבעים, אחר כך הסבר מקופל בשורה אחת). לפחות 2 פריטים גלויים במסך הראשון.",
+      "retest_he": "צילום 800×360 בפתיחת השוק: לפחות שני כפתורי מחיר גלויים בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומת טקסט ומונחים לא מוסברים במקום שורה אחת ויד־רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:338" },
+        { "type": "code", "ref": "src/game/base141/ui.js:343" }
+      ],
+      "child_impact_he": "'גימור', 'מהודר', 'רמה ב במשחקון', 'נק'' ו'דינר' בלי תמונה. ילד בן 9 לא יודע מה זה גימור ולמה כתוב שזה 'לא נספר באוסף'.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/base141/ui.js:338",
+      "fix_he": "שורה אחת: 'בחר צבע לכוהן שלך'. יד־רמז על הפריט הראשון. את ההסבר על גימור להראות כתמונת לפני/אחרי של כלי.",
+      "retest_he": "מסך הפתיחה: עד 5 מילים בשורת ההוראה, יד־רמז שנעלמת אחרי נגיעה ראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נגיעה מלבישה את הכהן' לא נכון: נגיעה בשורה לא עושה כלום, ונגיעה במחיר פותחת חלון קנייה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:345 (השורה div עם cursor:default)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:352 (preview ומיד confirm)" },
+        { "type": "still", "ref": "pc/09-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד נוגע בשם הצבע: לא קורה כלום. נוגע במחיר כדי 'למדוד': קופץ חלון 'קנה' שמחשיך את הכוהן. אי אפשר רק למדוד ולהשוות צבעים.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "נגיעה בשורה כולה = מדידה על הכוהן בלבד. כפתור 'קנה' נפרד שמופיע ליד הכוהן אחרי המדידה (כמו .act בבמה).",
+      "retest_he": "נגיעה בשורת צבע: הכוהן מחליף צבע בלי שום חלון; שני צבעים ברצף מתחלפים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון: 'קנה' פעיל גם בלי כסף, ואחריו חלון שני שלא מוביל לתיקון",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg (קנה צהוב פעיל, 'חסרים 15 דינרים' באותיות קטנות)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:296" },
+        { "type": "code", "ref": "src/game/base141/ui.js:301-304" },
+        { "type": "code", "ref": "src/game/base141/ui.js:352" }
+      ],
+      "child_impact_he": "ילד עם 0 דינרים לוחץ 15, רואה 'קנה' צהוב ולוחץ. חלון שני: 'עוד קצת'. הכוהן חוזר לבגד הישן. אין כפתור 'לעבודה' שמראה איך מרוויחים. תחושת דחייה כפולה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:293 (confirm משותף לשוק ולמסכים אחרים)",
+      "fix_he": "כשחסר כסף: בלי כפתור 'קנה'; במקומו פס התקדמות 'עוד 15' וכפתור 'לעבודה ›'. מחיר שאי אפשר לשלם מסומן מראש (אפור + מנעול + 'חסר').",
+      "retest_he": "פרופיל עם 0 דינרים: נגיעה במחיר → חלון אחד בלי 'קנה' ועם דרך לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים: כפתורי המחיר בגובה 36, חזור 46×44, הקישור לדינר בגובה 17",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.screen.open.buttons: var 61x36, back 46x44, xd 171x17" },
+        { "type": "code", "ref": "src/game/base141/ui.js:345 (min-height:36px)" },
+        { "type": "code", "ref": "src/game/base141/css.js:80 (.b41-x 46×42)" },
+        { "type": "code", "ref": "src/game/base141/css.js:122" }
+      ],
+      "child_impact_he": "באצבע של ילד על טלפון קטן, כפתור המחיר הצר מפספס בקלות, והשורה שסביבו לא מגיבה בכלל.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js:80 (כפתור חזור בכל מסכי הבסיס); min-height:36px גם ב-ui.js:342",
+      "fix_he": "כל השורה יעד מגע; כפתורים 48px לפחות; כפתור חזור 48×48; הקישור לדינר בגובה 48 או כפתור.",
+      "retest_he": "מדידת DOM ב-800×360: כל הכפתורים בשוק 48px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תצוגת הצבע על הכוהן כמעט לא נראית (רצועת תכלת, הכיפה נשארת בהירה) ומוחשכת בחלון",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-mid.jpg (אחרי בחירת תכלת הכיסוי עדיין בהיר)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (לפני)" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:84 (טבעת דקה 0.05 על הראש)" },
+        { "type": "code", "ref": "src/game/base141/css.js:189 (שכבת הכהיה 60% מעל הבמה)" }
+      ],
+      "child_impact_he": "הילד לא רואה מה הוא קונה: הכוהן נראה אותו דבר, וכהה מאחורי החלון. אין 'לפני/אחרי' אמיתי.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לוודא שהרצועה נראית (עבה יותר, מעל השיער/הכיפה), לקרב את הבמה לראש בבחירת רצועה, ולא להחשיך את הבמה בחלון.",
+      "retest_he": "צילום אחרי בחירת כל צבע: הצבע ברור על הכוהן ב-800×360.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מידע חיוני בגופן קטן: הוראה 14.5, מחיר 13, 'חסרים' 13.5",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/css.js:92" },
+        { "type": "code", "ref": "src/game/base141/css.js:122" },
+        { "type": "code", "ref": "src/game/base141/ui.js:296" }
+      ],
+      "child_impact_he": "המילה החשובה בחלון, שחסר כסף, היא הקטנה ביותר בו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js:92 (.b41-note בכל מסכי הבסיס)",
+      "fix_he": "הוראה ומחיר 16px בנייד; 'חסרים' בגופן גדול ובצבע אזהרה.",
+      "retest_he": "מדידת גופנים ב-800×360: אין מידע חיוני מתחת 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הבדל נראה בין מה שאפשר לקנות למה שלא",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:345" }
+      ],
+      "child_impact_he": "כל המחירים צהובים ומזמינים, גם כשאין כסף. הילד לומד רק דרך כישלון.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מחיר שאין כסף בשבילו: מעומעם, עם מנעול ועם 'עוד N'.",
+      "retest_he": "0 דינרים: כל המחירים מסומנים 'חסר' בצורה ובמילה, לא רק בצבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוסר עקביות: השוק נפתח מהקישור, אבל אחרי היציאה הלחצן 'שוק' בבית נעול",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-end-budget.jpg (שוק עם מנעול)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls: b41-tile lock \"שוק\"" },
+        { "type": "code", "ref": "src/game/base141/ui.js:128 (OPEN_AFTER shop:1)" }
+      ],
+      "child_impact_he": "הילד היה בשוק לפני רגע, וחוזר למסך שבו השוק נעול. מבלבל.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "קישור לשוק נעול פותח הסבר 'ייפתח בשלב 1', או שהלחצן נפתח אחרי ביקור.",
+      "retest_he": "פרופיל נקי, #stage=1#shop, חזור: מצב הלחצן תואם למה שקרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב השוק קופץ רק אחרי סרט הפתיחה, בטלפון מיד: חוויה שונה",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg (עולם 'כאן ייבנה הבית' ב-+7s)" },
+        { "type": "still", "ref": "phone/01-open.jpg (שוק כבר ב-+4s)" }
+      ],
+      "child_impact_he": "במחשב הסרט נקטע בחלון שוק שמחליק פנימה, בלי סיבה שהילד מבין.",
+      "systemic": true, "layer": "other", "shared_code": "docs/bdika-klalit/shared.md §1 (base נפתח ב-setTimeout 1.5s)",
+      "fix_he": "לפתוח את השוק אחרי שהסרט נגמר או לדלג על הסרט כשיש קישור למסך.",
+      "retest_he": "שני הפרופילים: השוק נפתח באותו רגע ובאותה דרך.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מסך נקי, כוהן תלת־ממדי גדול בצד שאפשר לסובב באצבע, ומחירים קבועים בלי הגרלות ובלי לחץ (ui.js:347, look3d.js:165).",
+    "worst": "בטלפון המסך הראשון הוא טקסט בלבד, וכשמנסים לקנות בלי כסף מקבלים 'קנה' פעיל ואחריו חלון 'עוד קצת' בלי דרך להרוויח.",
+    "prototype": "המדידה על הכוהן: אי אפשר למדוד בלי חלון קנייה, והצבע כמעט לא נראה; כפתורי מחיר צרים של 36px.",
+    "needs_live": [
+      "האם ילד בן 9 גולל לבד ומוצא את הצבעים בטלפון",
+      "האם רצועת הראש בצבע נראית במכשיר אמיתי",
+      "נוחות האגודל בכפתורי המחיר שבמרכז המסך",
+      "צליל ורטט בקנייה מוצלחת (buzz, coinsIn) ועוצמתם",
+      "מצב שבת (חלון ראווה) לא צולם"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "נמכרות לכוהן 'כותונת' בגוון חול, אבן או עם שוליים בתכלת, ורצועות ראש בתכלת וארגמן. כתונת הכהן הייתה לבנה משש; ייתכן שילד יבין שאלה בגדי כהונה.",
+      "rule_or_source": "שמות כח, לט: \"ושבצת הכתנת שש\"; catalog.js:142-144",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "השוק עצמו פשוט והוגן (מחירים קבועים, בלי לחץ), והכוהן המסתובב טוב. אבל בטלפון המסך הראשון הוא טקסט בלי פריט אחד, המדידה פותחת מיד חלון קנייה, והצבע כמעט לא נראה. רגע הכישלון (אין כסף) מוביל לשני חלונות בלי דרך להרוויח."
+}

@@ -1,0 +1,210 @@
+{
+  "row": "b162:b164=panim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:72-76 (שני אגודלים קובעים p ו-q, הפער ביניהם הוא המשתנה)" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:41 (nq = min(q, np+0.02): מי שדוחף את הימני עד הסוף ומחזיק, החדש נצמד לישן לבד ואין פער לעולם)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/08-play-mid.jpg (שורת חוק + שורת הוראה ארוכה של 11 מילים; ההבנה עצמה דורשת ילד)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:44-47 (זהב חשוף בין 3% ל-12% לא מוריד נקודה; רק 'שבירה' מעל טפח מורידה; ברמה 2 הנטייה והקנים לא נכנסים לניקוד)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף, אין ראיה למסך הסיום)" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:28 (רמה 1 = חילוף אחד בלבד: משיכה אחת של כמה שניות וזה נגמר; כלל 28 'מספיק עבודה לתחושת סיום')" },
+        { "test_he": "המכניקה עובדת במחשב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106 (עכבר = אצבע אחת; המשחק דורש שתי ידיים בו בזמן, בעכבר זה הופך להחלפה תורנית של צעדים קטנים)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא הזין קלט; בקוד הלחם זז באותו פריים: act-shabbat.js:72-76)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:50 (אחרי חילוף מאפסים מיד לפריט הבא)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:83 (starPop + רטט + ניצוצות + טקסט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב = X.quick 'מדויק!', טוב = רק X.hit)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" },
+        { "test_he": "הטעות המרכזית (זהב נראה) מורגשת", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:80 (זהב חשוף = צליל 'ui' של כפתור ורטט 6ms בלבד; אין השלכה בעולם או בניקוד)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:92-99 + code:src/game/h162/kit162.js:16-21 (השולחן, הלחמים והבזיכים מצוירים כמלבנים מעוגלים ועיגולים על קנבס דו־ממדי) + still:pc/08-play-mid.jpg" },
+        { "test_he": "זהב, עץ, לחם נבדלים", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (השולחן 'זהב' הוא מלבן צהוב שטוח, הלחם גלולה חומה שטוחה; שולחן הזהב התלת־ממדי האמיתי מוסתר מתחת)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (הלחם החדש בולט מחוץ לשולחן אל הרצפה והקיר, כמו מדבקה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שתי גלולות על מלבן; אין סימן שזה לחם או שולחן)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:68 (build לא בונה אף כהן; 'שני הכוהנים הם שתי הידיים') + still:pc/08-play-mid.jpg (אין אף דמות)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:28,43 (שני סדרים ושני בזיכים, ומגדל שנוטה כשהידיים לא באותו קצב)" },
+        { "test_he": "הכלל החדש משנה את התוצאה", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:43,47 (reeds נספר אבל לא נכנס לניקוד; הנטייה לא מפילה כלום)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:70 + m-shabbat.js:39 (אחיזה רחבה/עדינה; אחיזה לא נכונה חוסמת תנועה)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget' (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:87 (שורת רמז מלאה בכל הרמות; ברמה 1 אין צל יעד, כך שאין עזרה שיורדת)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (ברמה 3 המהירות של אחיזה עדינה כפולה 1.4: act-shabbat.js:74; דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:68-71 (claim לא משמיע צליל ואין צליל גרירה/חיכוך של לחם על זהב)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:83 ('starPop') + act3d.js:80 ('good')" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick עם צליל מטפס)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:81-82 ('thud' לשבירה, 'crack' לקנים); אך זהב חשוף = 'ui' של כפתור" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect: fanfare) רק בסיום מושלם" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (shine נדלק מחדש בכל חציה של סף 3%; רעד באגודל ליד הסף יכול להשמיע 'ui' שוב ושוב: m-shabbat.js:48)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:29-31 (makePanim מקבל n של הביקור ומתעלם ממנו; הרמה רק מבחוץ)" },
+        { "test_he": "שיא אישי או הישג", "result": "pass", "evidence": "code:src/game/h162/plan162.js:31 (הישג 'לפני תמיד')" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הלחם קיים רק בציור הדו־ממדי; אחרי המשחקון אין לחם על השולחן התלת־ממדי)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:47 (ניקוד 40/20/10 לפי שבירות בלבד; הילד לא רואה כמה זהב חשף)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "השולחן, הלחם והבזיכים הם ציור שטוח על קנבס, לא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:92-99" },
+        { "type": "code", "ref": "src/game/h162/kit162.js:16-23" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה שתי גלולות חומות על מלבן צהוב שמכסה את שולחן הזהב האמיתי. הלחם בולט מהשולחן אל הרצפה והקיר. זה נראה כמו סקיצה, לא כמו המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/kit162.js:16 (loaf/bazich/purse/flame: עזרי ציור דו־ממדיים לכל משחקוני גל 6)",
+      "fix_he": "לבנות 12 לחמים ושני בזיכים תלת־ממדיים על השולחן האמיתי בעולם (בין הקנים), ולהזיז אותם בעולם לפי p ו-q. הקנבס רק לרמזים.",
+      "retest_he": "צילום אמצע: הלחם יושב על השולחן התלת־ממדי, ניכר נפח, ולא חורג מהשולחן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר להצליח בלי המיומנות: מחזיקים את הימין עד הסוף והחדש נצמד לבד",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:41 (nq = clamp(min(q, np + 0.02)))" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:75" }
+      ],
+      "child_impact_he": "ילד שגורר את האגודל הימני עד הקצה ומחזיק, ואז מושך בשמאל בכל קצב שירצה, לא רואה אף פעם זהב ומקבל 40 ו'מושלם!'. הקצב המשותף של שתי הידיים, שהוא כל הרעיון, לא נדרש. גם הנטייה ברמה 2 נעלמת, כי החדש זז בדיוק כמו הישן.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לא להצמיד את החדש לישן: q נקבע רק מהאגודל הימני, ואם הוא 'עוקף' את הישן זו טעות (התנגשות) ולא הצמדה. או: להגביל את מהירות q לפי מהירות האגודל בפועל.",
+      "retest_he": "ניסיון ניצול: ימין נגרר עד הסוף ומוחזק, שמאל מושך מהר. התוצאה חייבת להיות פחות מזהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר לשחק בשתי ידיים: העכבר הוא אצבע אחת",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:106" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:69 (חצי שמאל = משיכה, חצי ימין = דחיפה)" }
+      ],
+      "child_impact_he": "במחשב הילד יכול רק לגרור צד אחד בכל פעם. המשחק הופך ל'קצת שמאל, קצת ימין' שוב ושוב, בלי קצב משותף ובלי נטייה. זו לא אותה מכניקה, ואין שום הסבר לכך.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106 (כל משחקוני 'שני אגודלים' בגלים 4–8)",
+      "fix_he": "במחשב: יד אחת בעכבר והשנייה במקלדת (למשל A/D או חיצים לישן), או כפתור ימני לצד השני. הוראה נפרדת למחשב.",
+      "retest_he": "במחשב: אפשר להזיז את שני הלחמים בו בזמן, ו'זהב נראה' תלוי בקצב היחסי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 1 היא חילוף אחד של כמה שניות",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:28 (lv1 = [{k:'block'}])" } ],
+      "child_impact_he": "משיכה אחת וזה נגמר. אין זמן ללמוד את הקצב ואין תחושת עבודה שלמה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1: שני סדרים ושני בזיכים (כמו במשנה), עם צל יעד שמראה איפה הישן צריך להיות.",
+      "retest_he": "ספירת פעולות ברמה 1: לפחות 4 חילופים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זהב חשוף לא עולה כלום; הניקוד רואה רק 'שבירה' מעל טפח",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:44-48" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:80 (shine = 'ui' + רטט 6ms)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'שלא ייראה זהב', אבל זהב שנראה רוב הזמן לא משנה את הציון. הילד לא יודע אם הוא טוב או רק בסדר, וצליל הכפתור לא מרגיש כמו טעות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לצבור את זמן הזהב החשוף ולדרג לפיו (מהודר / כשר / נכשל), ולהראות בסוף פס קטן של 'כמה זהב נראה'. צליל טעות עדין משלו.",
+      "retest_he": "שני ניסיונות, אחד עם פער קבוע של 8%, אחד בלי: הציונים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלל של רמה 2 (המגדל נוטה, הקנים זזים) לא משפיע על התוצאה",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:43,47 (reeds נספר, pts תלוי רק ב-breaks)" } ],
+      "child_impact_he": "ברמה 2 הילד שומע 'קראק' ורואה הודעה, אבל מקבל אותו ציון. אין סיבה לשלוט בנטייה. גם אין צילומי רמה 2 ו-3 שיראו שהרמות נבדלות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "נטייה מעל הסף = הקנים נופלים בעולם ומחזירים צעד, ומורידה דרגה.",
+      "retest_he": "רמה 2: חילוף עם נטייה מעל 0.6 מקבל פחות מזהב; צילום של הקנים הזזים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין אף כוהן במשחקון: 'הידיים הן הכוהנים'",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:68" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "ארבעה כוהנים אמורים למשוך ולהניח זה מול זה. על המסך אין אף אחד, רק שולחן ריק וגלולות.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh קיים ולא נקרא כאן)",
+      "fix_he": "שני כוהנים מהסט החדש בצפון ובדרום בתנוחת אחיזה, שזזים עם האגודלים (המצלמה מעט יותר רחוקה כדי שייראו).",
+      "retest_he": "צילום אמצע: שני כוהנים ליד השולחן, ידיהם על הלחם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל למגע ולגרירה של הלחם",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:68-77" } ],
+      "child_impact_he": "הלחם מחליק על זהב בשקט. אין תחושת משקל או חיכוך.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל החלקה רך שעוצמתו לפי המהירות, וצליל 'נגיעה' בתחילת אחיזה.",
+      "retest_he": "יומן צלילים: צליל בכל claim ובזמן גרירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מספר הביקור לא משנה כלום והלחם לא נשאר בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:29-31" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "ביקור שני זהה לראשון, ואחרי החילוף השולחן בעולם נראה אותו דבר. אין מה לראות או לשפר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחם תלת־ממדי שנשאר על השולחן (חם, מהביל) אחרי המשחקון; שיא אישי של 'זהב שנראה'.",
+      "retest_he": "יציאה וחזרה: הלחם החדש על השולחן; ביקור שני מציג את השיא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון המכני טוב ונאמן למשנה: שתי ידיים בקצב אחד, 'טפחו של זה כנגד טפחו של זה', וזהב שמבהיק בפער הוא סימן ברור לטעות.",
+    "worst": "החפצים עצמם הם ציור שטוח שמכסה את שולחן הזהב התלת־ממדי, ואפשר להצליח בלי הקצב המשותף (מחזיקים את הימין והחדש נצמד לבד). במחשב אי אפשר בכלל להפעיל שתי ידיים.",
+    "prototype": "כל שכבת המשחק: מלבן צהוב, גלולות חומות, חיצי 'דרום/צפון' בטקסט, בלי כוהנים, ורמה 1 של חילוף אחד.",
+    "needs_live": [
+      "האם ילד מבין תוך 5 שניות ששתי הידיים זזות יחד",
+      "נוחות שני אגודלים בטלפון לרוחב",
+      "תחושת משקל וקצב הגרירה",
+      "עוצמת הצלילים וחזרתיות צליל ה-shine ליד הסף",
+      "רמות 2 ו-3 לא צולמו: הנטייה והאחיזה העדינה",
+      "האם ילד ירצה שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה עם רעיון טוב ונאמן למשנה (שתי ידיים בקצב אחד), אבל מבוצעת כציור דו־ממדי שטוח מעל השולחן האמיתי, בלי כוהנים. המיומנות ניתנת לעקיפה, הניקוד לא רואה זהב חשוף, וכלל רמה 2 לא משפיע. במחשב אי אפשר להפעיל שתי ידיים. לא מאושר."
+}

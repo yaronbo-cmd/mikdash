@@ -1,0 +1,224 @@
+{
+  "row": "s12:dadim1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כיוון צד וגובה של פי הדד) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h135/dadim.js:121-125; code:src/game/h135/dadim-model.js:88-93" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורה: גררו דד מהסל למושב, ואז כוונו את הקשת אל הכפות החרוטות); still:pc/17-play-mid.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h135/dadim.js:205 (טבעת-רפאים מראה בדיוק איפה הזרם ינחת, בכל הרמות); חישוב סטטי במודל: ברמה 1 שני הדדים במנוחה (yaw 0, pitch 0) כבר נוחתים על הכפות = זהב" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h135/dadim.js:97-101 (רטוב: הדד נפתח שוב; ניסיון ראשון חינם)" },
+        { "test_he": "אין חזרות מיותרות", "result": "unknown", "evidence": "guess: ברמה 2-3 שתים עשרה פעמים אותה גרירה + כיוון; רמות 2-3 לא צולמו (meta.json levels skipped)" },
+        { "test_he": "אין הצלחה במזל, בהמתנה או בהקשה סתמית", "result": "fail", "evidence": "code:src/game/h135/dadim-model.js:35-44 + :63 (rL1=0.32); code:src/game/h135/dadim.js:129 (ברמה 1 הרמת האצבע נועלת). גרירה + הקשה = 2 זהב ו-3 כוכבים" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (אין יומן קלט); דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h135/dadim.js:137-165 (נעילה רק בזמן מבחן הבוקר/הערב, שהוא הצגת התוצאה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h135/dadim.js:104-106 (צליל gold, הבהוב העמדה, +40 ו-juice); measure:profiles.phone.eventLog.vibrate pattern [12,30,18]; still:phone/06-hit.jpg" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h135/dadim.js:104 (זהב: V.gold והבהוב; טוב/רך: V.splash בלבד). אבל אין מילת 'מושלם!' לצעד: code:src/game/h135/dadim.js (אין X.quick)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:phone/19-edge-rapid-taps.jpg ('כולן קיבלו!' בסוף); code:src/game/h135/dadim.js:176" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:burst-hit-phone.jpg (ההילה מכסה את העמדה עד +400ms ונחלשת ב-+500ms; גבולי, הערכה בלי כרטיס מסך)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h135/look.js:51-57 (דד = גליל + טבעת + גליל, נחושת); still:pc/17-play-mid.jpg (הדד כ-20px על מסך 1600)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:pc/17-play-mid.jpg (כיור נחושת, לוחות אבן, פיגום עץ); code:src/game/h135/look.js:32 (חומר זרם שקוף)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h135/look.js:79-82 (הכפות החרוטות = עיגול שטוח לבן + 4 קופסאות דקות; הרגליים = קופסה שטוחה); still:pc/17-play-mid.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-hit.jpg (הדד והמושב לא מזוהים; הכפות נראות כסמל ולא כחריטה)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/17-play-mid.jpg (הכהן עומד עם פטיש, גבו למצלמה); code:src/game/h135/dadim.js:224 (רק hero.place, אין אנימציית עבודה)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h135/dadim-model.js:24-29 (2 דדים ← 12); code:src/game/h135/dadim.js:114,134 (יד שנייה על הכפתור); code:src/game/h135/dadim-model.js:53,110 (רמה 3: זרם ערב חלש לשורה התחתונה); code:src/game/h135/look.js:73 (מדרגה לפי רמה)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' (לא צולמו)" },
+        { "test_he": "העזרה יורדת ברמות הבאות", "result": "fail", "evidence": "code:src/game/h135/dadim.js:205 (טבעת הנחיתה מוצגת בכל רמה); רק רדיוס הכפות קטן 0.32→0.24 (dadim-model.js:63)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "guess+code: רמה 1 = 2 דדים בלי צורך לכוון; רמה 2 = 12 דדים, שתי ידיים ומבחן ערב בבת אחת" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/h135/kit12.js:39-55 (seat, plug, gold, splash, wet, clash, creak, hiss); סיום דרך finish/perfectScreen. 'טוב' ו'רך' חולקים את אותו splash (dadim.js:104)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h135/kit12.js:55 (לחישה אחת בלולאה, setTargetAtTime)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h135/kit12.js:20 (ok() בודק X.sfx.muted)" },
+        { "test_he": "הצלילים נשמעים בפועל ובעוצמה נכונה", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.audioContext=[] , audioNodeStarts=0 (ההקשר לא רץ בצילום); דורש בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בכל ביקור", "result": "pass", "evidence": "code:src/game/h135/model.js:69-70 (nextLevel); כפל ניקוד ×2, ×4 (model.js:22)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h135/dadim.js:171-174 (הדדים נשמרים בעולם כפי שכוונו)" },
+        { "test_he": "שיא אישי / רואים שיפור", "result": "unknown", "evidence": "guess: כוכבים בסיכום; לא נמצא שיא אישי לעבודה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמה 1 נפתרת בלי לכוון: גרירה והקשה נותנות זהב",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim-model.js:35-44 (זווית ההרכבה מכוונת מראש לעמדה) ו-:63 (רדיוס כפות ברמה 1 = 0.32)" },
+        { "type": "code", "ref": "src/game/h135/dadim.js:129 (ברמה 1 הרמת האצבע נועלת)" },
+        { "type": "guess", "ref": "חישוב סטטי במודל הטהור: arc() במנוחה (yaw 0, pitch 0) למושבים 2 ו-3 ברמה 1 נוחת ב-zone 'hands' = 40. גם ברמות 2-3 שני מושבים נוחתים על הכפות במנוחה" }
+      ],
+      "child_impact_he": "ילד גורר שני דדים, נוגע בכל אחד ומרים את האצבע, ומקבל 'כולן קיבלו! בלי טעות אחת' בלי שכיוון כלום. ההצלחה ריקה והוא לא לומד מה המיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להרכיב כל דד בזווית התחלה שמחטיאה את הכפות (למשל 10-15 מעלות הצידה), ולנעול רק אחרי תזוזה אמיתית של האצבע.",
+      "retest_he": "ברמה 1: גרירה + הקשה בלי תזוזה לא נותנת זהב; arc() במנוחה לא נוחת על 'hands' באף מושב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טבעת הנחיתה מראה את התשובה: אין חיזוי של קשת",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:205 (ghost.visible = !!A.aim בכל רמה, גם לפני שהמים זורמים)" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" }
+      ],
+      "child_impact_he": "הכיוון הופך ל'הזז עיגול על עיגול'. הרעיון היפה (לנחש קשת של מים) נעלם, וכל דד מרגיש אותו דבר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טבעת מלאה רק ברמה 1; ברמה 2 רק כיוון כללי או קשת חלקית; ברמה 3 בלי טבעת, רק הזרם החי בזמן החזקת הכפתור.",
+      "retest_he": "קוד: הטבעת תלויה ברמה; צילום רמה 2 ו-3 בזמן כיוון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: הטבעת והזרם מראים בוקר, אבל השורה התחתונה נשפטת בזרם הערב החלש",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:200,205 (curve/arc ב'morning') מול src/game/h135/dadim-model.js:98,110 (lock לפי whenOf = evening)" }
+      ],
+      "child_impact_he": "הילד שם את הטבעת על הכפות, נועל, ומקבל 10 במקום 40 בלי שום הסבר. זה נראה כמו באג ולא כמו כלל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להראות את הכלל: טבעת שנייה חלשה לערב, או שורת הוראה 'בערב הזרם חלש יותר' עם הדגמה, ולהציג את זרם הערב בנעילה.",
+      "retest_he": "רמה 3: נעילה עם טבעת על הכפות בשורה התחתונה; האם הילד מבין למה קיבל פחות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קפיצת קושי: רמה 1 שני דדים בלי מיומנות, רמה 2 שנים עשר דדים, שתי ידיים ומבחן ערב",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim-model.js:26-27" },
+        { "type": "code", "ref": "src/game/h135/dadim.js:114,134,154" },
+        { "type": "measure", "ref": "levels[0..1].skipped='row time budget' (רמות 2-3 לא צולמו)" }
+      ],
+      "child_impact_he": "רמה 1 נגמרת אחרי שתי פעולות בלי תחושת סיום (כלל 28). ברמה 2 נוחת עליו בבת אחת פי 6 עבודה, יד שנייה ושלב ערב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 1: 6 דדים בשורה העליונה עם כיוון אמיתי. רמה 2: 12 דדים ויד שנייה. רמה 3: ערב חלש ופחות עזרה.",
+      "retest_he": "טבלת רמות בקוד; צילום כל רמה; ספירת פעולות לרמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכפתור במתלה הוא טקס: כל אצבע שנייה בכל מקום פותחת את המים",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:114 (onKnob מחושב ולא נבדק)" }
+      ],
+      "child_impact_he": "ההוראה אומרת להחזיק את הכפתור במתלה, אבל נגיעה בכל מקום עובדת. התיאום בין שתי הידיים לא נדרש באמת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לבחור: או לדרוש את הכפתור עצמו (יעד גדול), או לשנות את ההוראה ל'אצבע שנייה פותחת את המים'. עדיף שהיד השנייה תשלוט בכמות הזרם (טווח) ולא רק פתוח/סגור.",
+      "retest_he": "רמה 2: נגיעה שנייה מחוץ לכפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדד, החפץ העיקרי, קטן ופרימיטיבי ולא מזוהה בטלפון",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/look.js:51-57 (CylinderGeometry + TorusGeometry + פקק גליל)" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה ברז נחושת יפה שהוא מרכיב, אלא נקודה כתומה על הכיור. אין סיפוק בהרכבה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "דגם דד אמיתי (צינור עם פה מעוצב, אוגן, פקק עץ) וקירוב המצלמה בזמן ההרכבה והכיוון כך שהדד והמושב יהיו לפחות 48px.",
+      "retest_he": "צילום 800×360: הדד והמושב מזוהים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הכפות החרוטות' הן עיגולים לבנים שטוחים עם ארבעה קווים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/look.js:79-82 (CircleGeometry שטוח + קופסאות; רגליים = קופסה שטוחה)" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" }
+      ],
+      "child_impact_he": "המטרה נראית כמו סמל או נורה, לא כמו כפות ידיים חרוטות באבן. הילד לא מבין למה המים צריכים לנחות דווקא שם.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "חריטה אמיתית: צורת כף יד ורגל בעומק (normal/displacement או גאומטריה שקועה), בצבע אבן כהה, והאור רק בהדגשה.",
+      "retest_he": "צילום מקרוב ובטלפון: מזהים כפות ורגליים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן עומד עם פטיש, ורגלי הפיגום מכסות שליש מהמסך",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/h135/dadim.js:224 (רק hero.place)" }
+      ],
+      "child_impact_he": "דמות שלא עושה כלום בחזית, וקורות עץ כהות חוצות את התמונה. אזור העבודה (דדים ועמדות) תופס פינה קטנה באמצע.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/world/grid.js (BOOK.s12.cam.dadim)",
+      "fix_he": "להזיז את המצלמה כך שהפיגום מאחור והעמדות גדולות; לכהן תנוחה של הרכבת דד או החזקת הסל, עם אנימציה.",
+      "retest_he": "צילום עמדת העבודה: אין קורה בין המצלמה לעבודה; הכהן בתנועת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' לצעד, ו'טוב' ו'רך' נשמעים אותו דבר",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/dadim.js:104 (אין X.quick; splash לשני הדירוגים)" }
+      ],
+      "child_impact_he": "פגיעה מושלמת מקבלת אור וצליל, אבל לא את המילה שבשאר המשחק. 20 ו-10 לא נשמעים שונה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850 (quick), לא נקרא בשלבים 11-15",
+      "fix_he": "לקרוא ל-X.quick בזהב, ולתת לנחיתה על הרגליים צליל משלה.",
+      "retest_he": "קוד + וידאו: מילה בזהב, שלושה צלילים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הזרם נראה כחבל אפור ולא כמים",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h135/look.js:91-99 (צינור 6 צלעות)" }
+      ],
+      "child_impact_he": "הרגע היפה של המים שיוצאים מהכיור נראה כמו חוט. אין טיפות או התזה בנחיתה מלבד טבעות שטוחות.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "טקסטורת זרימה נעה על הצינור, טיפות בפה ובנחיתה, התזה קטנה תלת־ממדית.",
+      "retest_he": "וידאו של זרם חי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: לכוון קשת מים בשני צירים אל עמדה, עם מבחן בוקר וערב שבו כל הדדים נפתחים יחד והתוצאה נשארת בעולם. הקוד של הרמות (שתי שורות, יד שנייה, זרם ערב חלש) מבטיח.",
+    "worst": "רמה 1 נפתרת בגרירה והקשה בלי לכוון, וטבעת הנחיתה מראה את התשובה בכל רמה. המיומנות שהמשחקון מבטיח לא נדרשת.",
+    "prototype": "הדד (גליל וטבעת קטנים), הכפות החרוטות (עיגולים לבנים שטוחים), הזרם (חבל אפור), והכהן שעומד בין קורות הפיגום.",
+    "needs_live": [
+      "האם ילד מבין את הכיוון בגרירה (צד וגובה) בלי הסבר",
+      "תחושת הזרם החי והלחישה בזמן כיוון",
+      "עוצמה והבדל בין צלילי זהב, התזה ורטוב",
+      "תיאום שתי אצבעות בטלפון ברמה 2",
+      "רמות 2 ו-3 לא צולמו: צריך לשחק אותן",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "שש עמדות אבן עם כפות ורגליים חרוטות מזרח לכיור", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'. הקוד מפנה לרמב\"ם ביאת מקדש ה, טז (קידוש ידיים ורגליים) אך לא למקור לעמדות חרוטות", "verified": false },
+    { "claim_he": "שורה עליונה לבוקר ושורה תחתונה לערב", "rule_or_source": "הקוד מייחס ליומא לז ע\"א (dadim-model.js:5); לא נבדק בלשון המקור", "verified": false },
+    { "claim_he": "האיפיון שהקוד מצטט (shlav-12-he.md v7) לא קיים במאגר", "rule_or_source": "כלל 37; map.json notes", "verified": true }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה עם רעיון טוב (לכוון קשת מים) אבל ברמה 1 אין צורך לכוון בכלל, וטבעת הנחיתה מבטלת את החיזוי בכל הרמות. המראה של אבטיפוס: דד פרימיטיבי זעיר, כפות שטוחות, כהן עומד בין קורות. לא מאושר."
+}

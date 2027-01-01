@@ -1,0 +1,274 @@
+{
+  "row": "s2:memune",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:82 | code:src/game/h139/act3d.js:107-113 — כל קליק בחצי הימני הוא מכת פטיש, כל גרירה בחצי השמאלי משנה זווית, בלי קשר למקום הסמן; הכפתור הימני לא מסונן" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=3.92, zoomOut=true" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0 (תפריט הדפדפן אכן חסום: act3d.js:158)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; אין מאזין מקשים ב-act3d.js" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; התפריט נגיש", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy='canvas.h109-ui.h139-act' (גם 'תפריט'); still:pc/05-left-drag-right-side.jpg — מחוון וכפתור עגול של מגע בפינות" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].zoomOut=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved=0)" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg — גוש כהה מכסה כ-40% מהפריים, נקודת העבודה כמעט מוסתרת" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/04-right-drag.jpg (הסרגל כ-35% מהרוחב, טבעת הגבנון ברורה); code:src/game/h139/act3d.js:163 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[left-drag-right-side] — המצלמה זזה (dist 23.95→15.69) כשהשלב עבר לתיקון מעצמו, לא בגלל הגרירה; ייתכן שזה קורה בזמן הקשה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:phone/12-edge-release-mid-drag.jpg" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h146/act-events.js:226 (אחרי 7 שניות ממשיכים גם בלי למצוא); code:src/game/h146/act-zizim.js:82 (מכה מכל מקום בחצי הימני); code:src/game/h146/act-events.js:168 (הזווית מתחילה ב-30, תקינה); measure:edge.cases[release-mid-drag].after.score=220, phase=film" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:202-205,220 — גובה הקרקע נוסף פעמיים לממונה (deckY כבר מוחלט), הוא מרחף כ-6 יחידות מעל המגדל; רגלי המגדל מתחילות ב-y=0 ושוקעות מתחת לרצפת העזרה (y=6, geom2.js:1-3); still:pc/03-wheel-out.jpg (גוף סגול למעלה)" },
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "guess — אין חפצים שמתנגשים; המכה היא אירוע מופשט (act-events.js:172-178)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "דורש בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h146/act-events.js:185 (mainFrame של המקטע); still:phone/12-edge-release-mid-drag.jpg" },
+        { "test_he": "מה שתוקן נשאר ונראה בעולם", "result": "pass", "evidence": "code:src/game/h146/site2.js:121 (humps[i]=0) + code:src/game/h146/world2.js:107 (גבנון מצויר רק אם >0)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (כל A.G: מגדל, סרגל, פטיש, אזמל, הממונה מוסרים); still:phone/12-edge-release-mid-drag.jpg — אין מגדל" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=false — אבל ה-hash מוחק את השמירה בכל טעינה (shared.md §1), לכן הבדיקה לא מוכיחה דבר" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.replay.delta.score=0; code:src/game/h146/site2.js:137-138 (האירוע מתאפס)" },
+        { "test_he": "אפשר לחזור לתחנה ולשחק שוב (כלל 2)", "result": "fail", "evidence": "code:src/game/h146/site2.js:137-138,150-160 — זה אירוע מוגרל בלבד; אין תחנה פתוחה" },
+        { "test_he": "שום תווית לא טוענת דבר שלא נמדד (כלל 55)", "result": "fail", "evidence": "still:phone/13-edge-cancel-mid-drag.jpg — הסיכום אומר 0 נקודות, בעוד שהקופסה עלתה ל-220 (phone/12)" }
+      ]
+    },
+    "16": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.pageErrors=[], edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0, delta.score=20 (בונוס התיקון פעם אחת)" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[cancel-mid-drag].stuck.pointersStillDown=0; act3d.js:157 pointercancel→up" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.replay.delta={score:0,progress:0}" },
+        { "test_he": "ניסיונות ניצול", "result": "pass", "evidence": "measure:exploit.anyGain=false (נעשה בשלב film, אחרי הסוף; העקיפה האמיתית נמצאת בממד 10)" },
+        { "test_he": "שמירה אמיתית אחרי רענון", "result": "unknown", "evidence": "ה-hash מוחק את השמירה; דורש בדיקה בזרימה רגילה" }
+      ]
+    }
+  },
+  "static_load": {
+    "pc": "163–170 קריאות ציור, 1.76–1.90 מיליון משולשים (measure:profiles.pc.load)",
+    "phone": "95–102 קריאות ציור, 0.91–0.97 מיליון משולשים, pixelRatio 2 (measure:profiles.phone.load) — פי 1.9 מתקציב 500 אלף; דורש בדיקה במכשיר אמיתי",
+    "frame_alloc": "act-events.js:237 A.scr יוצר אובייקט חדש בכל פריים; act-zizim.js:73 new T.Color בכל redraw — זניח"
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לקבל 3 כוכבים בלי מיומנות: מחכים 7 שניות ומקישים פעמיים בכל מקום בחצי הימני",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:226 — 't > 7' ממשיך גם בלי שמצאו את הגבנון" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:82 — K.claim: f.x >= W/2 → 'hit', בלי לבדוק איפה" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:165,168 — הזווית מתחילה ב-30°, שטוחה מספיק; רק החזקה ארוכה או 45° פוגמות" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:212 — הקשה שגויה בשלב החיפוש עולה רק צליל 'ui', בלי מחיר; ספאם מוצא" },
+        { "type": "measure", "ref": "edge.cases[rapid-taps]+[release-mid-drag]: score 0→20→220, phase=film" }
+      ],
+      "child_impact_he": "ילד בן 12 מבין תוך ניסיון אחד שאין מה לחפש ואין איפה לכוון: מחכה, לוחץ פעמיים, מקבל 'מהודר'. אין שום הבדל בין מי שמצא את הגבנון לבין מי שחיכה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h146/act-zizim.js:82",
+      "fix_he": "המכה נספרת רק על הגבנון עצמו (רדיוס במסך); בלי מציאה אין מעבר אוטומטי אלא רמז חזק יותר; הזווית מתחילה תלולה וצריך להשכיב אותה; החיפוש והדיוק משפיעים על הכוכבים.",
+      "retest_he": "לחכות 10 שניות ולהקיש פעמיים בפינה הימנית התחתונה: אסור שיגיעו 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הממונה מרחף מעל המגדל שלו ולא נראה בכלל בזמן המשחק",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:202-205,220 — man.y = A.ground(...) + deckY, ו-deckY כבר גובה מוחלט (sp.p.y-2.6): הקרקע (y≈6) נספרת פעמיים" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:202 — המגדל במיקום y=0, רגליו מתחת לרצפת העזרה (Y0=6, geom2.js:1-3)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg — גוף סגול (#5C4A7A) גבוה מעל החומה" },
+        { "type": "still", "ref": "pc/02-ready.jpg, pc/04-right-drag.jpg, pc/09-play-mid.jpg — המגדל ריק, אין ממונה" }
+      ],
+      "child_impact_he": "המשחקון נקרא 'העולם מגיב' והטקסט מספר על ממונה שבא לבדוק, אבל הילד רואה רק שולחן ריק וקרש. הדמות שאמורה לתת משמעות לאירוע פשוט חסרה; מי שעושה זום החוצה רואה קופסה סגולה באוויר.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להציב את הממונה על הסיפון: y = deckY + 0.15 בלי A.ground; את המגדל לבנות מרצפת העזרה; לוודא שהוא בפריים של מצלמת העבודה.",
+      "retest_he": "צילום מוכן ואמצע: הממונה עומד על המגדל ליד הסרגל; זום החוצה: אין דמות באוויר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הממונה הוא דמות של קופסה וכדור, לא מהסט החדש",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:199-200 — BoxGeometry לגוף, SphereGeometry לראש, קופסה לכיסוי ראש; אין createDmut" }
+      ],
+      "child_impact_he": "גם אם יתקנו את הריחוף, הילד יראה בובת קופסה, שונה מכל שאר הדמויות בעולם.",
+      "systemic": false, "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:292",
+      "fix_he": "להשתמש בדמות Meshy (createDmut) עם אנימציית בדיקה והנהון.",
+      "retest_he": "צילום מקרוב של הממונה: דמות מלאה מהסט, בתנועה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב, והקליק שלו נבלע כמכת עבודה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.moved=0" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 — dn לא בודק e.button; claim מקבל גם קליק ימני" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 — hudEl מדלג על .h109-ui, ולכן מבט בכפתור ימני לא מתחיל על שכבת act3d" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, והמצלמה לא זזה; בשלב התיקון זה אפילו נחשב מכת פטיש.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d להעביר כפתור 2 למבט של הבמאי (lookCandidate) ולא ל-claim.",
+      "retest_he": "גרירה בכפתור ימני באמצע המשחקון: המצלמה מסתובבת, אין מכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש: לא רווח למכה, לא Esc ליציאה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-158 — רק מאזיני pointer" }
+      ],
+      "child_impact_he": "ילד במחשב מנסה רווח או חצים ושום דבר לא קורה; אין דרך מקלדת לצאת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להוסיף לשכבת act3d מיפוי מקשים בסיסי: רווח=פעולה ראשית (הקשה/החזקה), חצים=זווית, Esc=מבט על/תפריט.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לרווח ול-Esc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שכבת המשחקון מכסה את כל ה-HUD העליון, כולל התפריט",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[תפריט].coveredBy='canvas.h109-ui.h139-act' (וכך כל 15 הכפתורים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 — canvas במסך מלא, z-index:55, pointer-events:auto" }
+      ],
+      "child_impact_he": "באמצע המשחקון אי אפשר לפתוח תפריט או ספר מידות; קליק על התפריט בצד ימין נחשב מכת פטיש בשלב התיקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להעלות את .gm-top מעל שכבת המשחקון, או להחזיר מ-claim null ליד אזור ה-HUD ולהעביר את האירוע.",
+      "retest_he": "elementFromPoint על התפריט בזמן משחקון מחזיר את הכפתור; קליק פותח תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה המצלמה נכנסת לתוך גוש כהה שמכסה חצי מסך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg — גוש כהה בצד ימין (כ-40%), קורות חותכות, תיבות צהובות שקופות בעולם" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.centerHit=8.36 (לעומת dist 93.92)" }
+      ],
+      "child_impact_he": "הילד מגלגל אחורה כדי לראות את החומה, ורואה קיר שחור ופסים. נראה כמו באג.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "למשיכה לאחור של LOOK לבדוק התנגשות בין המצלמה למטרה ולקצר או להרים את המצלמה.",
+      "retest_he": "שלוש מכות גלגלת אחורה בכל משחקוני שלב 2: אין גאומטריה בין המצלמה לנקודת העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מוציאה לזום",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, probes[pinch-zoom-out].moved=0" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 — hudEl מדלג על .h109-ui (shared.md §9.1)" }
+      ],
+      "child_impact_he": "בטלפון אין דרך לראות את העולם מתוך המשחקון (כלל 53).",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לתת לצביטה לעבור משכבת act3d אל onPtr של הבמאי.",
+      "retest_he": "צביטה במשחקון: zoomOutWorks=true.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי זום אין כפתור חזרה; הודעת ההמתנה עולה על שורת ההוראה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg — 'המשחק ממתין · התקרבו כדי להמשיך' על גבי ההוראה" },
+        { "type": "code", "ref": "src/game/h128/page.js:51 — body.h128-nopad .h109-lkb{display:none} מסתיר את '↩ מבט רגיל' בכל מקום" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].backWayShown=null" }
+      ],
+      "child_impact_he": "הטקסט חופף וקשה לקריאה; מי שלא יודע לגלגל קדימה לא מוצא דרך חזרה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h128/page.js:51",
+      "fix_he": "להגביל את ה-CSS של h128 לשלבים שלו, ולהזיז את h109-wait מתחת לשורת ההוראה.",
+      "retest_he": "צילום אחרי גלגלת: כפתור חזרה גלוי, בלי חפיפת טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה קופצת מעצמה כשהשלב עובר לתיקון; בדיקת 'מבט סביב' של הרובוט היא חיובית כוזבת",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[left-drag-right-side].change.look.u=[0,0], yaw=[0,0] אבל dist 23.95→15.69" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg — כבר שלב התיקון" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:228 — Bk.start() מזיז את המצלמה בשנייה 7 גם אם הילד באמצע הקשה" }
+      ],
+      "child_impact_he": "ילד שמחפש את הגבנון עלול לראות את המצלמה עפה בדיוק כשהוא מקיש. lookAroundWorks=true לא אומר שיש מבט סביב.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לא להחליף שוט בזמן שאצבע או עכבר לחוצים; בשלב החיפוש לא לעבור אוטומטית.",
+      "retest_he": "רצף פריימים סביב המעבר לתיקון כשהעכבר לחוץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחקון הוא אירוע מוגרל בלבד ואי אפשר לחזור אליו",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:137-138 — אחרי memune האירוע מתאפס" },
+        { "type": "code", "ref": "src/game/h146/site2.js:142-150 — מופיע רק אחרי 3 ביקורים ובהגרלה של 1/3" }
+      ],
+      "child_impact_he": "מי שנהנה (או נכשל) לא יכול לחזור לבדוק עוד גבנון כשהוא רוצה (כלל 2).",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להשאיר סימן עבודה במקטע שיש בו גבנון, כך שאפשר ללכת אליו ולהפעיל את הבדיקה.",
+      "retest_he": "אחרי חומה עם גבנונים: יש תחנה פתוחה בעולם שמפעילה את המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסיכום אומר 0 נקודות אחרי שהקופסה עלתה ל-220",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/13-edge-cancel-mid-drag.jpg — '0 נקודות' עם 3 כוכבים" },
+        { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg — ★ 220" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:231,233 — pts:0, הבונוסים עוברים דרך X.bonus בלבד" }
+      ],
+      "child_impact_he": "הילד לא מבין כמה הרוויח; התווית סותרת את מה שראה (כלל 55).",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "בסיכום להציג את סכום הבונוסים של המשחקון.",
+      "retest_he": "סיום משחקון: המספר בסיכום שווה לעלייה בקופסת הניקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס משולשים בטלפון כמעט פי 2 מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=911348, [play-mid]=970240; calls 95–102" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכנו קפיצות פריים; לא הוכח.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; LOD לעולם מאחורי המשחקון.",
+      "retest_he": "FPS באנדרואיד אמיתי בזמן המשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הזום בגלגלת עובד וחוזר בדיוק לשוט העבודה בלי לאבד מצב, ובסוף הכלים והמגדל יורדים והגבנון נמחק מהעולם (act3d.js:183, world2.js:107).",
+    "worst": "אין מיומנות: מחכים 7 שניות ולוחצים פעמיים בכל מקום ומקבלים 3 כוכבים, והממונה עצמו מרחף מחוץ לפריים ולא נראה.",
+    "prototype": "בובת קופסה סגולה, שולחן במקום מגדל, קרש בלי סימני מדידה, ומחוון וכפתור מגע בפינות שבמחשב לא קשורים לסמן.",
+    "needs_live": ["תחושת המכה העדינה מול החזקה", "האם המצלמה עפה מתחת לאצבע במעבר לתיקון", "FPS בטלפון עם כמיליון משולשים", "עוצמת הצלילים", "האם ילד ירצה שוב", "שמירה אחרי רענון בזרימה רגילה (לא דרך hash)"]
+  },
+  "sources_flags": [
+    { "claim_he": "'ממונה הבנייה' שבודק בסרגל ואנך ומיישר גבנון בשתי מכות — אין מקור בקוד, והאיפיון shlav-02 חסר", "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "משחקון קצר מאוד שבו אין מיומנות אמיתית: אחרי 7 שניות הוא ממשיך לבד, וכל קליק בחצי הימני הוא מכה נכונה. הממונה, לב הסיפור, הוא קופסה שמרחפת מחוץ לפריים. במחשב אין כפתור ימני, אין מקשים והתפריט חסום; הזום בגלגלת עובד, אבל בתמונה מבחוץ המצלמה חותכת גאומטריה."
+}

@@ -1,0 +1,505 @@
+{
+ "row": "s14:zahav1",
+ "reviewer": "B",
+ "itemType": "skill",
+ "scores": {
+  "5": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר: הרטבה, עלה וליטוש בגרירה שמאלית אחת",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:118-133 | code:src/game/h109/director.js:467-475"
+    },
+    {
+     "test_he": "הקלט בעכבר הוכח בהרצה",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט הזין את המודל, לא עכבר אמיתי)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; still:pc/03-wheel-out.jpg"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=true | code:src/game/h109/director.js:338"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false"
+    },
+    {
+     "test_he": "כל הניקוד אפשרי בעכבר",
+     "result": "fail",
+     "evidence": "code:src/game/h137/zahav.js:121,191 (בונוס 'שתי ידיים' דורש אצבע שנייה)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.hud.smallText (כפתורים 10.5px, שבבים 34px) | still:pc/08-play-mid.jpg"
+    },
+    {
+     "test_he": "ממשק לא נשבר בגודל חלון אחר",
+     "result": "unknown",
+     "evidence": "guess: לא צולם חלון אחר; המצלמה מחושבת פעם אחת לכל מקטע (zahav.js:95-99)"
+    }
+   ]
+  },
+  "6": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true"
+    },
+    {
+     "test_he": "אחרי זום המטרה בפריים ואין קיר שמסתיר",
+     "result": "fail",
+     "evidence": "still:pc/03-wheel-out.jpg (מסך כחול ריק: המצלמה מאחורי הכותל הדרומי) | measure:probes[wheel-out].after.pos z=28.2"
+    },
+    {
+     "test_he": "אחרי סיבוב בכפתור ימני המטרה בפריים",
+     "result": "pass",
+     "evidence": "still:pc/04-right-drag.jpg"
+    },
+    {
+     "test_he": "החפץ הפעיל 30% מהרוחב לפחות",
+     "result": "pass",
+     "evidence": "still:pc/08-play-mid.jpg (המקטע כ-550 מתוך 1600 פיקסל)"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:91 (הכוהן מוסתר)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "fail",
+     "evidence": "code:src/game/h109/director.js:388-395 (הגלגלת מזיזה מצלמה גם כשהעלה מוחזק)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:204-206 | still:pc/13-end-budget.jpg"
+    },
+    {
+     "test_he": "כפתור 'חזרה' נראה אחרי זום חלקי במחשב",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.controls.backToWork=null; still:pc/03-wheel-out.jpg (לא נראה כפתור)"
+    }
+   ]
+  },
+  "10": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הצלחה תלויה במיקום העלה (חפיפה), לא במזל",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav-model.js:115-130"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h137/zahav-model.js:85-86 (ברמה 1 גובה האצבע לא משנה בהרטבה)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "fail",
+     "evidence": "code:src/game/h137/zahav.js:46 | still:pc/04-right-drag.jpg (משטח הפיגום תלוי באוויר בלי רגליים)"
+    },
+    {
+     "test_he": "החוקים לא תלויים בקצב הפריימים",
+     "result": "fail",
+     "evidence": "code:src/game/h137/zahav.js:254 | code:src/game/h137/zahav-model.js:156 (מהירות האגט מחושבת עם dt חתוך)"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "unknown",
+     "evidence": "guess: דורש בדיקה חיה"
+    }
+   ]
+  },
+  "12": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם (כותל צפוני של ההיכל)",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:31 | code:src/game/world/grid.js zahav.north"
+    },
+    {
+     "test_he": "מה שנבנה נשאר בעולם אחרי הסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h137/world.js gold() (gilt לפי isDone)"
+    },
+    {
+     "test_he": "מה שנשאר הוא מה שנבנה, לא יותר",
+     "result": "fail",
+     "evidence": "code:src/game/h137/world.js gold() (כל הקיר מהרצפה עד התקרה מוזהב, נבנתה רצועה)"
+    },
+    {
+     "test_he": "כלל 69: כלים, כרית ופיגום יורדים בסוף",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:271 (X.props.remove(root) כולל deck, tools, cushion)"
+    },
+    {
+     "test_he": "כלל 69 נראה בצילום אחרי הסיום",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.play.ended=false; still:phone/19-end-budget.jpg (עוד לפני הסוף, הפיגום עוד שם)"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:29,194-195 | code:src/game/h137/zahav-model.js:182-183 (מקטעים שהסתיימו נשמרים)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h137/model.js:68 (רמה שהושלמה לא נפתחת שוב בסבב הראשון)"
+    },
+    {
+     "test_he": "התחנה פתוחה לחזרה (כלל 2)",
+     "result": "fail",
+     "evidence": "code:src/game/h137/model.js:68"
+    }
+   ]
+  },
+  "16": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.pageErrors=[], consoleErrors=[], meta.errors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:119,122 (אצבע אחת לעבודה, busy בסוף)"
+    },
+    {
+     "test_he": "רענון באמצע לא שובר ולא נותן יתרון",
+     "result": "fail",
+     "evidence": "code:src/game/h137/zahav-model.js:182-183 (ציון המקטע מתאפס ברענון)"
+    },
+    {
+     "test_he": "כניסה חוזרת אחרי סיום",
+     "result": "unknown",
+     "evidence": "measure:v2.errors='edge cases skipped: row time budget'"
+    },
+    {
+     "test_he": "ביטול באמצע גרירה (זום החוצה) לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h137/zahav.js:263 | code:src/game/h109/director.js:357"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "זום החוצה בגלגלת מראה מסך כחול ריק: המצלמה עוברת דרך הכותל הדרומי",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.probes[wheel-out].after.pos=[-122.2,38.83,28.21] (הכותל הדרומי ב-z 10 עד 15)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:141-146"
+    }
+   ],
+   "child_impact_he": "הילד מגלגל אחורה כדי לראות איפה הוא, ורואה רק כחול כהה ושורה 'המשחק ממתין'. אין עולם, אין אופק, אין ההיכל.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:141-146",
+   "fix_he": "במבט החוצה בתוך מבנה סגור: לעצור את המצלמה לפני קיר (raycast) או לתת לשלב 14 צורת מבט משלו (PK.look) שעולה למעלה דרך התקרה הפתוחה.",
+   "retest_he": "גלגלת 5 צעדים בתוך #zahav1, #taim1 ובכל משחקון בתוך בניין: רואים את הקיר המוזהב ואת העולם, לא קיר מבפנים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכלים, הכרית והפיגום הם קופסאות חשופות, והעלה הוא מלבן שטוח",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:85-89 (BoxGeometry לכרית ולשלושת הכלים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:46 (deck = box)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "המכחול, המזהיב והאגט נראים כמו שלושה פסים צבעוניים. ילד לא יודע מה הוא מחזיק ואין תחושת כלי אומן.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h137/look.js box()",
+   "fix_he": "מודלים תלת־ממדיים לכלים (מכחול רחב, כרית עם סכין, אגט על ידית) ולפיגום עם קורות ורגליים.",
+   "retest_he": "צילום 800×360 של כל כלי: מזהים אותו בלי טקסט.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ציון הליטוש והקריעה תלוי בקצב הפריימים",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:254 (K.step עם dt חתוך ל-1/30)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav-model.js:156 (v = d/dt, BURN_V 300)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav-model.js:106,112-117 (חלון המשיכה בזמן משחק)"
+    }
+   ],
+   "child_impact_he": "בטלפון איטי או במחשב חלש אותה תנועה בדיוק נספרת 'מהירה מדי' ויוצא קמט, ואין 'מושלם'. הילד לא מבין למה.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לחשב מהירות ומשיכה לפי חותמות הזמן של אירועי המצביע (timeStamp) ולא לפי dt של הפריים.",
+   "retest_he": "הרצה עם קצב פריימים 20 ו-60 ואותה תנועת אגט: אותו ציון.",
+   "needs_live": true
+  },
+  {
+   "title_he": "משטח הפיגום מרחף באוויר כ-10 מטר מעל הרצפה, בלי רגליים, ולא בכתובת שבספר",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:46 (deck ב-y של הרצועה פחות 1.6)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js zahav.scaffold {north:[-118,-8.2], h:8} לא בשימוש"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    }
+   ],
+   "child_impact_he": "כשמסובבים מצלמה רואים לוח שחור תלוי באוויר. נראה כמו באג ולא כמו פיגום.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "פיגום אמיתי מהכתובת שבספר (רגליים, קורות, סולם), בגובה שהרצועה דורשת.",
+   "retest_he": "כפתור ימני וסיבוב: הפיגום עומד על רצפת ההיכל.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בונוס 'שתי ידיים' ויציבות העלה אפשריים רק במגע: בעכבר אי אפשר",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:121 (A.steady דורש מצביע שני)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:191 (extra 10×רמה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:172 (כפתור ימני תמיד הולך למבט)"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לעולם לא מקבל את הבונוס ולא יודע שהוא קיים.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:172",
+   "fix_he": "בעכבר: לחיצה ימנית מוחזקת בזמן גרירת עלה = יד מייצבת (כמו mouseRight בשלב 7).",
+   "retest_he": "במחשב רמה 1: לייצב עלה ולקבל 'שתי ידיים'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מקלדת בכלל במשחקון",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב בן 13 מנסה מקשים ושום דבר לא קורה; אין קיצור לחזרה למבט רגיל.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:399",
+   "fix_he": "מקשי בסיס בבמאי: Esc/רווח לחזרה למבט העבודה, Q/E לסיבוב, +/− לזום.",
+   "retest_he": "לחיצה על מקשים בכל משחקון: המצלמה מגיבה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמה 1 ההרטבה לא תלויה בגובה העכבר: כל גרירה אופקית, גם מתחת לרצועה, מרטיבה הכול",
+   "dim": 10,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav-model.js:85-86 (ys קבועים, y של האצבע לא בשימוש)"
+    }
+   ],
+   "child_impact_he": "אפשר לגרור על הפיגום ולהשלים את השלב הראשון בלי לגעת בקיר. אין אתגר בהרטבה.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לדרוש שהמברשת תהיה על הרצועה (y בתוך המקטע), גם אם היא רחבה.",
+   "retest_he": "גרירה מתחת לרצועה: לא נרטב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הגלגלת מזיזה את המצלמה בזמן שהעלה מוחזק, וזום מלא משחרר את העלה במקום שהוא",
+   "dim": 6,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:388-395"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:263"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav-model.js:107-130"
+    }
+   ],
+   "child_impact_he": "גלגול בטעות באמצע גרירה מזיז את הקיר מתחת לעלה; יציאה למבט על מניחה את העלה איפה שהוא ונספר חור עם הפסד.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:388",
+   "fix_he": "לא לשנות מצלמה כשהמצביע לחוץ (act.holds), ובביטול להחזיר את העלה לכרית בלי נזק.",
+   "retest_he": "גרירת עלה + גלגלת: העלה לא זז ואין נזק.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רענון באמצע מקטע מאפס את הציון שלו",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav-model.js:182-183 (patch/borderline לא נשמרים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:259 (שמירה רק פעם בשנייה)"
+    }
+   ],
+   "child_impact_he": "אחרי עלה קרוע אפשר לרענן ולקבל שוב 'זהב' על אותו מקטע; רענון מהר אחרי טעות מוחק גם את הנזק.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "לשמור את מצב המקטע (patch, borderline, flaws) מיד בכל נזק.",
+   "retest_he": "נזק, רענון מיידי: הנזק והציון נשארים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אחרי העבודה כל הקיר מהרצפה עד התקרה מוזהב, אף שהילד הזהיב רצועה אחת",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/world.js gold() (plane בגובה H.y1 − FL)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js zahav.seg ('the rest gilds itself… המחשה')"
+    }
+   ],
+   "child_impact_he": "הבניין קופץ ל'גמור' (כלל 6). מצד שני הילד רואה תוצאה גדולה; זה מתועד כהמחשה.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להראות את השאר מתמלא בתנועה (צוות מזהיב) או להשאיר רק את הרצועה עד הסבב הבא.",
+   "retest_he": "זום החוצה אחרי רמה 1: רואים מה נבנה ואיך השאר הגיע.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמה שהושלמה לא נפתחת שוב עד סוף השלב",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h137/model.js:68 (m.lv !== 1 || d(m.id) → false)"
+    }
+   ],
+   "child_impact_he": "ילד שרוצה לשפר ל'מושלם' לא יכול לחזור לתחנה (כלל 2, כלל 58).",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לאפשר ביצוע חוזר של הרמה (בלי פרס כפול על אותו שיא).",
+   "retest_he": "אחרי #zahav1: ללכת לפיגום, התחנה נפתחת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי: 2 מיליון משולשים ו-547 עד 884 קריאות ציור במחשב; המשחקון מוסיף כ-330 רשתות",
+   "dim": 0,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[ready].triangles=2000074, calls=547; [play-mid].calls=884"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[play-mid].triangles=1018224, calls=488"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h137/zahav.js:52-56 (2 quads לכל תא, חומר משוכפל לכל תא)"
+    }
+   ],
+   "child_impact_he": "אולי גמגום בטלפונים חלשים. לא הוכח.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לאחד את תאי הרטיבות והזהב לרשת אחת עם צבע לפי קודקוד או טקסטורה; לבדוק מה מצייר 2 מיליון משולשים בעולם.",
+   "retest_he": "מדידה חוזרת: מתחת ל-300 קריאות ו-500 אלף משולשים.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "מודל נקי ודטרמיניסטי: שלושה שלבים (הרטבה, עלה, אגט) עם ציון לפי מיקום החפיפה, ניסיון ראשון חינם, ושמירה של כל מקטע שהסתיים.",
+  "worst": "הזום החוצה בגלגלת מראה מסך ריק כי המצלמה נכנסת לכותל, והחוקים (מהירות אגט, משיכה) תלויים בקצב הפריימים.",
+  "prototype": "כלים וכרית שהם קופסאות, פיגום שמרחף, קיר שהוא מישור אחד, ובמחשב אין מקלדת ואין דרך ליד השנייה.",
+  "needs_live": [
+   "תחושת הגרירה של העלה בעכבר",
+   "האם תנועת אגט רגילה בעכבר נספרת מהירה מדי",
+   "קצב פריימים בטלפון ועומס 1 מיליון משולשים",
+   "הסוף: האם הפיגום והכלים נעלמים ורואים את הקיר בזהב מהזום",
+   "כפתור 'מבט רגיל' אחרי זום חלקי במחשב",
+   "שינוי גודל חלון באמצע"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "המשחקון עובד במחשב ברמה בסיסית: גלגלת וכפתור ימני מזיזים מצלמה ושום דבר לא נשבר. אבל הזום החוצה נכנס לכותל ומראה מסך ריק, הכלים והפיגום הם קופסאות ופיגום מרחף, והציון תלוי בקצב הפריימים. לא מאושר."
+}

@@ -30,6 +30,11 @@ export function mountNihul(o = {}) {
   }, 250);
 }
 
+/* ── nihul-olam ── (ירון 24.12.2026 05:06 UTC approved the Phase C card: 17 management screens → touch points inside the world: the site's
+ *  flag (with the bill of quantities), the crews moved in the world, the messenger, one merchant deal, a live Jaffa port; tables stay menu
+ *  screens like Brawl Stars, his rule of 30.11). ?nihulOlam=0 or #nihulOlam=0 = the old screens. ── /nihul-olam ── */
+export const OLAM = (() => { try { return !/[?&#]nihulOlam=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();
+
 function start(g) {
   const B = g.base141, U = B.ui, D = () => g.h109;
   const site = () => { const d = D(); return d && d.M && d.M.st && d.M.st.regions ? d.M : null; };
@@ -49,12 +54,13 @@ function start(g) {
     setTimeout(() => { try { const d = D(); if (d && d.goKind) d.goKind(fix.k); } catch (e) { console.warn('[n150] goKind', e && e.message); } }, 240);
   }
   const F = createFlags({ X: () => { const d = D(); return d && d.X; }, phase, act: busy, flags: () => { const M = site(); return M ? N.flags(M, busy()) : []; }, go: (fix) => goFix(fix), hidden: () => U.isHomeOpen() || !!U.summaryOpen,
-    sfx: (n, x) => U.ext.kit.snd(n, x), less: () => !!(g.state && g.state.b141 && g.state.b141.less) });
+    sfx: (n, x) => U.ext.kit.snd(n, x), less: () => !!(g.state && g.state.b141 && g.state.b141.less),
+    qty: OLAM ? (id) => { const M = site(); if (!M) return null; const r = N.kamut(M, busy()).find((q) => q.id === id); return r && r.open ? r : null; } : null });   // ── nihul-olam ── (ירון 24.12: the bill of quantities lives on the site's flag: built, missing, on the way) ── /nihul-olam ──
   const why = (id) => { try { if (U.isHomeOpen()) U.closeHome(); } catch (e) { /* */ } setTimeout(() => F.openWhy(id), 260); };
   const S = createScreens({ ext: U.ext, N, site, flagsOf: () => { const M = site(); return M ? N.flags(M, busy()) : []; }, goFix, why, name, demo, busy });
   U.ext.addScreen('team', 'הצוות', S.drawTeam);
   U.ext.addScreen('rank', 'דירוגים', S.drawRank);
-  U.ext.addScreen('kamut', 'כתב הכמויות', S.drawKamut);
+  if (!OLAM || /#kamut150/.test((typeof location !== 'undefined' && location.hash) || '')) U.ext.addScreen('kamut', 'כתב הכמויות', S.drawKamut);   // ── nihul-olam ── (not in the menu: on the flag) ── /nihul-olam ──
   U.ext.addChip(() => S.chips());
   U.ext.explain = (kind, parent) => S.explainMats(kind, parent);
   U.ext.addHome(() => S.homeHtml());

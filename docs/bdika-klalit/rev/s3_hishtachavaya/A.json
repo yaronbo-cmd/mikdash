@@ -1,0 +1,241 @@
+{
+  "row": "s3:hishtachavaya",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:103 (כל נגיעה בחצי הימני של המסך, לא בכוהן ולא בסימן)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:103-104 (חצי מסך שלם לכל יד)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:43,58,108 (אחרי 40px ההתקדמות לפי זמן; אנימציית bow חד־פעמית, האצבע לא שולטת בתנוחה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, אין שינוי במצב" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; code:src/game/h139/act3d.js:157" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/02-ready.jpg (יד־רמז בצד ימין למטה); code:src/game/h145/act-hish.js:115,119" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone640/02-ready.jpg (פס ההוראה על ראש הכוהן); measure:profiles.phone.dom.controls[0].coveredBy=canvas.h109-ui.h139-act (התפריט חסום בזמן המשחקון)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg (\"סימן 1 מתוך 13 · ימין: מחליקים למטה ומחזיקים\" = 8 מילים, ועוד \"⬇ ומחזיקים\" צף); code:src/game/h145/act-hish.js:53,116" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/17-play-mark-12.jpg (היד עדיין בסימן 13); code:src/game/h145/act-hish.js:114-116 (נצבעת בכל שלב mark, בלי תנאי)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:116 (היד מחליקה בלולאה ולא נעצרת; \"ומחזיקים\" לא מודגם)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/19-play-mid.jpg (המצלמה מול קיר, הכוהן לא נראה); still:phone/21-burst-end-2.jpg (הוראה ישנה אחרי הסיום); code:src/game/h145/act-hish.js:53,84 (\"ימין\"/\"שמאל\" בלי הסבר)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "measure:edge.miss.found=false (\"no failure feedback from any wrong gesture\"); measure:edge.cases[rapid-taps].delta כולו 0; code:src/game/h145/act-hish.js:103,108" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:57,111 (שחרור שומר את ההתקדמות, מחליקים שוב וממשיכים)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h145/act-hish.js (אין טיימר, אין damage/loss)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.pointersStillDown=0; measure:edge.cases[reload-mid-play].restartedClean=true" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "fail", "evidence": "still:phone/07-hit.jpg (המונה \"13 / 1\" לעומת \"0/10\" בצ'יפ החוצב באותו מסך); code:src/game/h145/act-hish.js:120" },
+        { "test_he": "גופן 12px ומעלה בנייד (והוראה 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות 10.5px, \"המטרה\" 11px); ההוראה עצמה 16px: code:src/game/h139/act3d.js:177" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט לבן על פס כהה, טקסט צף עם קו מתאר)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:117,120 (פס התקדמות באורך + מונה מספרי)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:66-67 (הבזק זהב אחד לכל סימן, כ־4 שניות בין הבזקים)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/07-hit.jpg, still:phone/20-burst-end-1.jpg (השתחוויה מכובדת, \"השלמנו!\")" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h145/act-hish.js (אין שום אזכור של הפרצות או של למה 13); code:src/game/h145/world3.js:227 (הסימן הוא רצועה 0.9×0.05×0.36, לא נראית באף צילום)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h145/act-hish.js (אין)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "טעות בתנועה = שום דבר לא קורה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.miss.found=false; edge.cases[rapid-taps].delta score/progress/hits=0" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:103,108 (הקשה, החלקה קצרה מ־40px, החלקה למעלה או נגיעה בצד שמאל: אין תגובה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:109-111 (claim מחזיר null והאירוע נבלע בשקט)" }
+      ],
+      "child_impact_he": "ילד בן 9 מקיש על הכוהן או מחליק קצת. לא קורה כלום, אין צליל ואין סימן. הוא לא יודע אם המשחק נתקע או שהוא טועה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:109",
+      "fix_he": "לכל מחווה שגויה תגובה קטנה: היד־רמז קופצת למקום הנכון, הכוהן מרים את הראש, צליל רך. החלקה קצרה מדי: הפס מתמלא מעט וחוזר.",
+      "retest_he": "הקשה, החלקה למעלה ונגיעה בצד שמאל בסימן 1: בכל אחת יש תגובה נראית תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה ארוכה ויש שתיים, והיד לא נעלמת אף פעם",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/17-play-mark-12.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:53,114-116" }
+      ],
+      "child_impact_he": "שמונה מילים בפס ועוד \"⬇ ומחזיקים\" שצף בלי התחלה. היד ממשיכה לרקוד גם בסימן ה־13, אחרי שהילד כבר יודע. היא מעצבנת ולא מלמדת.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שורה אחת: \"מחליקים למטה ומחזיקים\". המונה \"סימן 1 מתוך 13\" יעבור למונה הקיים. היד נעלמת אחרי ההשתחוויה הראשונה המוצלחת, וחוזרת רק אחרי 6 שניות בלי מגע.",
+      "retest_he": "צילום של סימן 2 וסימן 12: בלי יד, שורה אחת עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "\"ימין\" ו\"שמאל\" בלי הסבר, ובמחשב באותה מילה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:53,84" },
+        { "type": "still", "ref": "pc/19-play-mid.jpg (אותה הוראה \"ימין: מחליקים\" בעכבר)" }
+      ],
+      "child_impact_he": "ילד לא יודע אם \"ימין\" זה יד ימין, צד ימין של המסך או הכפתור הימני. במחשב, במשחקונים אחרים כפתור ימני מסובב מבט, וכאן הוא לא עושה כלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להסיר את \"ימין:\" ו\"שמאל:\" מהטקסט. מספיק שהיד־רמז מופיעה במקום. במחשב: \"גוררים את העכבר למטה ומחזיקים\".",
+      "retest_he": "קריאת ההוראה בטלפון ובמחשב: אין מילה של צד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "\"סימן\" שאי אפשר לראות, ובלי הסבר למה 13",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/world3.js:227 (רצועה 0.9×0.05×0.36)" },
+        { "type": "still", "ref": "phone/07-hit.jpg (אין סימן נראה ליד הכוהן)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:59-60 (שני הפינים \"טוק־טוק\" הם רק צליל)" }
+      ],
+      "child_impact_he": "ההוראה אומרת \"סימן 1 מתוך 13\", אבל על המסך אין סימן. הילד משתחווה ליד גדר 13 פעמים ולא יודע למה. הסיפור של הפרצות לא מופיע בכלל.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "פרצה מסומנת (חריץ או קרש בהיר עם שני יתדות) שנראית לפני ההשתחוויה ונדלקת אחריה. שורת פתיחה אחת: \"כאן פרצו היוונים. משתחווים ומודים\".",
+      "retest_he": "צילום מוכן של סימן 1: רואים את מקום הסימן. צילום אחרי: הוא דולק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האצבע לא מזיזה את הכוהן, רק מפעילה שעון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:43,58,108 (40px ואז זמן; אנימציה חד־פעמית)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:39-42 (קנה מידה על Object3D ריקים, קוד מת)" }
+      ],
+      "child_impact_he": "מרגע שהחליק, לא משנה מה עושה האצבע. אם הוא מרים אותה באמצע, הכוהן נשאר כפוף ורק פס קטן למטה נעצר. הוא לא מבין למה זה \"לא נגמר\".",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "תנוחת הכוהן לפי עומק הגרירה: למטה יותר = כפוף יותר. שחרור לפני הסוף: הכוהן מזדקף לאט והפס יורד. ההשתחוויה מושלמת רק כשמחזיקים בתחתית.",
+      "retest_he": "גרירה לחצי הדרך ושחרור: הכוהן עולה חזרה, ונראה בצילום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שכבת המשחקון חוסמת את כל ה-HUD, והפס מסתיר את הכוהן ב-640",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h139-act (כולל \"תפריט\")" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (canvas על כל המסך, z-index 55, pointer-events auto)" },
+        { "type": "still", "ref": "phone640/02-ready.jpg (פס ההוראה על ראש הכוהן)" }
+      ],
+      "child_impact_he": "כדקה וחצי אי אפשר לפתוח תפריט או ספר מידות. ב־640 הפס יושב על ראש הכוהן. ה-HUD תופס כמעט 40% מגובה הטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "ה-canvas לא תופס את פס ה-HUD העליון (pointer-events רק באזור המשחק, או העברת נגיעות שלא נתפסו). להוריד את פס ההוראה מתחת לכוהן או להצמיד אותו לפינה.",
+      "retest_he": "בזמן המשחקון לוחצים על התפריט ונפתח. צילום ב־640: הכוהן שלם וגלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה מול קיר בסימן האחרון (במחשב)",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/19-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:50-51 (המצלמה בחוץ לפי צד וסירוגין, בלי בדיקת הסתרה)" }
+      ],
+      "child_impact_he": "במחשב, בסימן 13 רואים רק קיר ורצפה. אין כוהן ואין סורג. הילד לא יודע איפה הוא ומה לעשות. ייתכן שזה רגע מעבר.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:111",
+      "fix_he": "לבדוק הסתרה לכל 13 עמדות המצלמה. ליד הקיר: לצלם מהצד הפנימי או מגבוה.",
+      "retest_he": "צילום מוכן בכל אחד מ־13 הסימנים, במחשב ובטלפון: הכוהן שלם בפריים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תוויות HUD בגודל 10.5px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallText: צוותים/מלכים/ספר מידות/היום/הפרויקט 10.5px, המטרה 11px" } ],
+      "child_impact_he": "בטלפון קשה לקרוא את שמות הכפתורים העליונים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "מינימום 12px לתוויות, או אייקון בלבד עם תווית בלחיצה ארוכה.",
+      "retest_he": "מדידת hud.smallText בנייד: ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המונה \"13 / 0\" הפוך לעומת \"0/10\" של ה-HUD",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/07-hit.jpg" }, { "type": "code", "ref": "src/game/h145/act-hish.js:120" } ],
+      "child_impact_he": "באותו מסך מונה אחד כתוב בכיוון אחד ומונה אחר בכיוון ההפוך. ילד עלול לקרוא \"13 מתוך 1\".",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לכתוב \"1 מתוך 13\" במילים, או לצייר עם direction ltr כמו ה-HUD.",
+      "retest_he": "צילום של סימן 1: המונה זהה בסגנונו למונה ה-HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה \"שמאל: עולים\" נשארת אחרי הסיום",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/21-burst-end-2.jpg" }, { "type": "code", "ref": "src/game/h145/act-hish.js:90-96 (top לא מנקה את A0.hint)" } ],
+      "child_impact_he": "אחרי \"השלמנו!\" עדיין כתוב לעלות. הילד נוגע ולא קורה כלום.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לנקות את ההוראה ב-top().",
+      "retest_he": "צילום אחרי מסך הסיום: אין פס הוראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מחזיר לסימן 1 ומאפס את הניקוד",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[reload-mid-play].scoreKept=false, progressKept=false (40→0)" }, { "type": "still", "ref": "phone/33-edge-reload.jpg" } ],
+      "child_impact_he": "ילד שיצא באמצע חוזר ל־0 מתוך 13 וצריך לעשות שוב כדקה של החזקות.",
+      "systemic": true, "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור את st.marks ולהמשיך מהסימן הבא.",
+      "retest_he": "רענון אחרי סימן 5: ממשיכים מסימן 6.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צ'יפ \"החוצב רמה 1\" מופיע באמצע ההשתחוויות",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/07-hit.jpg" } ],
+      "child_impact_he": "אחרי ההשתחוויה הראשונה קופץ צ'יפ של חוצב אבנים. הילד לא מבין מה הקשר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להציג את צ'יפ המקצוע רק כשהמשחקון שייך למקצוע הזה.",
+      "retest_he": "צילום אחרי הסימן הראשון: אין צ'יפ חוצב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכוהן החדש משתחווה השתחוויה מלאה. זה רגע מכובד וברור, ויש בו הבזק זהב ו\"+40\" (phone/07-hit.jpg). המחווה \"מחליקים למטה\" מתאימה לרעיון של השתחוויה.",
+    "worst": "13 פעמים אותה החזקה של כ־4 שניות, יותר מדקה. טעות לא מקבלת שום תגובה, היד־רמז לא נעלמת, וה\"סימן\" שמדברים עליו לא נראה. ילד בן 9 יחזיק אצבע ולא יבין מה הוא עושה ולמה.",
+    "prototype": "קוד ה-bow שמכווץ Object3D ריקים (שארית של הכוהן הגלילי), סימן זיכרון שהוא קופסה דקה בלתי נראית, והוראה ישנה שנשארת אחרי הסיום.",
+    "needs_live": [
+      "האם החזקה של 2.4 שניות מרגישה כמו השתחוויה או כמו המתנה",
+      "שעמום לאורך 13 סימנים אצל ילד אמיתי",
+      "האם ילד מבין \"ימין\" בלי הסבר",
+      "צליל הטוק־טוק והרטט בטלפון אמיתי",
+      "חלקות מעברי המצלמה בין הסימנים ורגע הקיר במחשב",
+      "מסך הסיכום במחשב הראה 0 נקודות (pc/30-end.jpg). כנראה ספירה עולה שנעצרה בצילום, צריך לוודא"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מקומות 13 הסימנים (4 בדרום, 4 בצפון, 3 במזרח, 2 במערב) הם המחשה לפי האיפיון, אבל במשחק אין שום סימון \"המחשה\".",
+      "rule_or_source": "klalim-he.md כלל 37: \"מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\"; shlav-03-he.md §3.5: \"המקום: המחשה... מקום הפרצות עצמן אינו ידוע\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה של החזקה אחת שחוזרת 13 פעמים. אין לה שום תגובה לטעות, והיד וההוראה הארוכה לא נעלמות. ה\"סימן\" והסיבה להשתחוויות לא נראים לילד. הכוהן והרגע עצמו מכובדים, אבל לילד בן 9 בטלפון זה המתנה ולא מיומנות."
+}

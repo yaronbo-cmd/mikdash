@@ -1,0 +1,310 @@
+{
+  "row": "b158:b164=shelamim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h158/m-shelamim.js:79-92 (המקום: כל נקודה שלא ליד קו מקבלת 40, המקומות הירוקים לא נאכפים); m-shelamim.js:104-113 (תנופה ושריפה: כן/לא בלבד)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/07-play-early.jpg (שורה 'תמים או בעל מום?' ושני כפתורים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-shelamim.js:69,73,109,113 (40 קבוע לכל שלב שלא טעו בו; אין דרגת דיוק)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (לא צולם סיום; אין בקוד המשחקון כפתור 'שוב')" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h158/m-shelamim.js:43-48 (7-8 גרירות זהות למיון); act-shelamim.js:72 (4 משיכות לפי חץ)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה, אין זמן מת", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:58 (✓/✗ = ניחוש 50/50); act-shelamim.js:148 (3 שניות המתנה בדם); act-shelamim.js:113 (2 שניות יציאה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות; אין מדידת קלט אמיתי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:88,148 (שלב הדם: 3 שניות בלי שום פעולה לשחקן)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (juice craft:good + sound good + vibrate 10 באותו tGame 38151)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב בלבד מקבל X.quick 'מדויק!'); אבל זהב = 'לא טעית', לא דיוק" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-81 (finishAct: X.perfect רק אם perfect וגם 3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/17-burst-hit-7.jpg (ענן אבק על גב הכבש ועל טבעות הסמיכה גם 700ms אחרי הפגיעה); measure:profiles.pc.bursts.hit" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח וחומר אמין", "result": "fail", "evidence": "code:src/game/h157/kit157.js:43-50 + src/game/h158/act-shelamim.js:38 (lambMesh old:true = כדורים, קופסאות וגלילים); still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:46-47 (קערות = גליל flatShading בשלושה צבעים, שולחן = קופסה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:128 (הבעלים בגרירה = אימוג'י 🧍), :133 (האימורים = אימוג'י ⬜), :49 (family = קופסה 0.1 נסתרת)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (הכבש נראה כגוש כהה עם רגלי קרש; הבעלים כמעט נעלם בחושך)" },
+        { "test_he": "הדמויות מהסט החדש", "result": "pass", "evidence": "code:src/game/h157/kit157.js:13-25 (kohenMesh = דמות Meshy); still:pc/07-play-early.jpg" },
+        { "test_he": "הדמויות בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/16-play-mid.jpg (בעל הקרבן עומד ומסתכל); code:src/game/h158/act-shelamim.js:37 (אין קריאה לאנימציה)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (קוד)", "result": "pass", "evidence": "code:src/game/h158/m-shelamim.js:35,42,82-83 (רמה 2: שני בעלים ועולה בצפון; רמה 3: הצפון תפוס)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:147 (ברמה 2+ ההוראה אומרת את הכלל: 'עולה בצפון, שלמים בכל העזרה'); :125 (המקומות הירוקים בכל הרמות); :48 (צבע עטיפה לפי קערה בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h158/m-shelamim.js:82-83 (טעות = עצירה וניסיון חוזר, בלי כישלון)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:143 (נעילת סמיכה: רטט בלבד), :66 (אבוקה: אין צליל); לעומת :83 thud במיון ו-:72 whoosh בתנופה" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 ('good'); measure:profiles.pc.eventLog.soundsByMoment.success=['ui','good']" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect: fanfare לפי shared.md §6)" },
+        { "test_he": "צליל לטעות שונה מצליל ממשק", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:72,108,140 (טעות = 'ui', אותו טיק של לחיצת כפתור); :80,102 (עצירה וחסימה בשקט)" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "guess (רק בסיום מושלם יש צליל ידוע; סיום רגיל דרך הבמאי, לא צולם)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69,78 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h158/m-shelamim.js:34,52,58 (לפי מספר הביקור: דרכי כהנים מתחלפות, כבש/עז, מום כל ביקור שלישי)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h158/act-shelamim.js:49,158 (המשפחה שאוכלת בירושלים לא קיימת: קופסה נסתרת, void family); :92 (הבעלים יוצא, שום דבר לא נשאר)" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "code:src/game/h158/m-shelamim.js:114-118 (ניקוד כמעט בינארי: אין מה לשפר מעבר ל'בלי טעויות')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: הסמיכה והתנופה דורשות שתי אצבעות בבת אחת, ולעכבר יש מצביע אחד",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:59 (סמיכה: אצבע לכל צד), m-shelamim.js:73 (נדרש L וגם R נעולים יחד)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:70 (תנופה: if (fs.length < 2) return)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-114 (עכבר = מצביע אחד; אין חלופה במקלדת או בכפתור ימני)" },
+        { "type": "still", "ref": "pc/18-end-budget.jpg (נתקע בשלב 2 מתוך 7, סמיכה)" }
+      ],
+      "child_impact_he": "ילד במחשב מגיע לסמיכה, לוחץ על טבעת אחת, והשנייה לא ננעלת. אין דרך להמשיך. המשחקון נתקע לתמיד.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106; אותו דפוס ב-src/game/h157/act-olah.js:56",
+      "fix_he": "בעכבר: לחיצה אחת על הראש נועלת את שני האגודלים (או כפתור שמאלי + ימני), ותנופה בגרירת עכבר אחת. לבדוק כל משחקון שדורש שתי אצבעות.",
+      "retest_he": "לשחק את רמה 1 עד הסוף בעכבר בלבד, 1600×900, בלי קריאות למודל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכבש, החפץ שהילד בודק וסומך עליו, הוא כבש פרימיטיבי: כדורים, קופסאות וגלילים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:38 (lambMesh(A, { old: true }))" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:43-50 (Sphere גוף וראש, Box אוזניים, Cylinder רגליים, flatShading)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (גוש מצולע עם רגלי קרש, נראה כמו שרפרף)" }
+      ],
+      "child_impact_he": "הילד אמור לחפש פגם באוזן, אבל האוזן היא קופסה שטוחה והכבש לא נראה כמו כבש. קשה להאמין שזה קרבן.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:43 (כל תחנות המום: עולה, לשכות, שלמים, ברקאי)",
+      "fix_he": "להשתמש בכבש Meshy ולסמן את הפגם עליו (אוזן חתוכה כחלק נפרד במודל או כמסכה), ולא לחזור לכבש הישן.",
+      "retest_he": "צילום פתיחה ב-800×360: הכבש מזוהה ככבש והפגם באוזן נראה בעדשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבעלים בגרירה והאימורים לשריפה הם אימוג'י (🧍 ו-⬜) ולא חפצים בעולם",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:128 (A.text('🧍'))" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:133 (A.text('⬜') כאימורים)" }
+      ],
+      "child_impact_he": "ברגע השיא, השריפה על המזבח, הילד גורר ריבוע לבן מצויר. זה מרגיש כמו טיוטה. (S1 כשיאומת בצילום; השלבים האלה לא צולמו)",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h158/kit158.js:26 (dragIcon: אימוג'י מעל האגודל)",
+      "fix_he": "לגרור את החפץ התלת-ממדי עצמו (חלבים עטופים, דמות הבעלים) עם צל במקום הנחיתה.",
+      "retest_he": "צילום באמצע גרירה בשלב המקום ובשלב השריפה, במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקערות, השולחן, החלקים העטופים, הלוח ומסך הפשתן: פרימיטיבים חשופים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:46 (CylinderGeometry 14 צלעות flatShading לקערות)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:40,43,47,48 (box למסך, ללוח, לשולחן ולכל חלק)" }
+      ],
+      "child_impact_he": "שולחן המיון הוא קופסה, הקערות גלילים חלקים, החלקים קוביות בצבעי בז' כמעט זהים. אין מתכת, אין עץ, אין בשר עטוף.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54-55 (A.box / A.cyl)",
+      "fix_he": "קערות מזרק/כלי שרת מנכסי הכלים (kelim GLB), שולחן מטבחיים, חבילות פשתן עם קפלים.",
+      "retest_he": "צילום של שלב המיון ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה היא בעיקר חידון ומעקב אחרי חצים: הניקוד לא מודד דיוק",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-shelamim.js:104-111 (תנופה: לעקוב אחרי חץ, אין איכות)" },
+        { "type": "code", "ref": "src/game/h158/m-shelamim.js:79-92 (המקום: כל נקודה מקבלת 40 אם לא ליד קו; המקומות הירוקים רק ציור)" },
+        { "type": "code", "ref": "src/game/h158/m-shelamim.js:113 (שריפה: בתוך 4 אמות או לא)" }
+      ],
+      "child_impact_he": "אחרי פעם אחת הילד יודע את כל התשובות. אין מה להשתפר בו: או שטעית או שקיבלת 40. אין 'כמעט' ואין 'מהודר'.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להוסיף מיומנות בתוך כל צעד: תנופה בקצב ובטווח (כמו מקצב), מסלול הליכה של הבעלים שנגרר בין הכהנים בזמן אמת, שריפה במקום מסוים במערכה. לדרג מהודר/כשר לפי דיוק.",
+      "retest_he": "בקוד: לכל שלב יש יותר משתי דרגות ניקוד שתלויות בביצוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בדיקת המום היא ניחוש: שני כפתורי ✓/✗ בצד, ובביקור הראשון הכבש תמיד תמים",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:58,139 (כפתורים בתחתית המסך)" },
+        { "type": "code", "ref": "src/game/h158/m-shelamim.js:58 (mum רק כש-n%3===2)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "אפשר ללחוץ ✓ בלי להסתכל ולהצליח. האבוקה והעדשה לא נחוצות.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לחייב למצוא את המום בעדשה (הקשה עליו) לפני ההחלטה, ולשים מום בכבש כבר בביקור הראשון או לפחות לפעמים.",
+      "retest_he": "לחיצה על ✓ בלי לבדוק לא מקבלת 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות: ההוראה ברמה 2 אומרת את הכלל שהילד אמור לגלות",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:147 ('עולה בצפון, שלמים בכל העזרה')" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:48 (צבע עטיפה לפי היעד), :125 (המקומות הירוקים בכל רמה)" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget' (אין צילומי רמה 2 ו-3)" }
+      ],
+      "child_impact_he": "ברמה 2 אין צורך לקרוא את משפט הבעלים: השורה למעלה כבר אומרת לאן. הרמה הקשה לא באמת קשה יותר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 2 לכתוב רק 'הקשיבו לבעלים', ברמה 3 בלי מקומות זוהרים ובלי צבע עטיפה.",
+      "retest_he": "צילומי רמה 2 ו-3 בשלבי המקום והמיון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לטעות אין צליל משלה: אותו טיק של כפתור, ועצירה או חסימה בשקט",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:72,108,140 (A.snd('ui'))" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:80,102 (רק טקסט קופץ)" },
+        { "type": "code", "ref": "src/game/audio.js:236 (ui = טון 720Hz קצר)" }
+      ],
+      "child_impact_he": "כשהילד חוסם כהן או מוביל עולה לדרום, לא נשמע כלום. הוא עלול לא לשים לב שטעה.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:91 (VOICE רק לארבעה משחקונים; השאר בלי קול טעות)",
+      "fix_he": "צליל 'עצירה' ייחודי (קול הממונה או נקישה עמומה) לכל טעות, וצליל נעילה לסמיכה.",
+      "retest_he": "בקוד: לכל אירוע stop/block/sortStop/waveWrong קריאת צליל שאינה 'ui'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התגמול שהובטח חסר: המשפחה שאוכלת בירושלים לא קיימת, ושום דבר לא נשאר בעולם",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:49 (family = קופסה 0.1 נסתרת), :158 (void family)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:113 (רק שורת טקסט)" }
+      ],
+      "child_impact_he": "הסוף הוא שורת טקסט והבעלים מחליק הצידה. אין רגע סיפוק שרואים בעולם.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "סצנה קצרה בירושלים הקטנה: משפחה סביב שולחן, ונשארת בעולם כמונה של 'שלמים שהקרבת'.",
+      "retest_he": "צילום סיום: רואים את המשפחה בעולם, וגם אחרי טעינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעל הקרבן עומד ומסתכל ליד הכבש",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/16-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:37 (מיקום וסיבוב בלבד)" }
+      ],
+      "child_impact_he": "דמות שעומדת בלי עבודה, בדיוק מה שבעל המשחק ביקש פעמיים שלא יהיה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh בלי פעולה)",
+      "fix_he": "הבעלים מחזיק את החבל של הכבש ומלטף אותו, ובסמיכה ידיו על הראש.",
+      "retest_he": "צילום בשלב הבדיקה והסמיכה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זמן מת: 3 שניות של מסך פשתן ו-2 שניות של יציאה בלי שום פעולה",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:88,148 (blood = 3)" },
+        { "type": "code", "ref": "src/game/h158/act-shelamim.js:113 (setTimeout 2000)" }
+      ],
+      "child_impact_he": "הילד מחכה מול מסך לבן. קצר, אבל זה קורה בכל ביקור.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לתת לילד משהו לעשות בזמן הזה (להכין את הקערות) או לקצר לשנייה.",
+      "retest_he": "מדידה: הזמן בין סוף המקום לתחילת המיון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ענן האבק של ההצלחה מכסה את הכבש ואת טבעות הסמיכה יותר מחצי שנייה",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/17-burst-hit-7.jpg" },
+        { "type": "measure", "ref": "profiles.pc.bursts.hit (8 פריימים, 700ms זמן משחק)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.hit עם dust)" }
+      ],
+      "child_impact_he": "מיד אחרי 'תמים' מגיע ענן אפור על הראש של הכבש, בדיוק במקום שצריך לשים את האגודלים.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "אבק קטן יותר ונמוך, או ניצוצות זהב במקום אבק בתחנות שאין בהן אבן.",
+      "retest_he": "רצף פריימים אחרי פגיעה: החפץ הפעיל גלוי תוך 500ms.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של רמות 2 ו-3: לקרוא את משפט הבעלים ולהחליט לבד לאן (עולה בצפון), והלוח של יום החג שמשנה את התנאי. זה כלל אמיתי מהמקורות שהופך להחלטה.",
+    "worst": "במחשב המשחקון לא נגמר: סמיכה ותנופה דורשות שתי אצבעות, ולעכבר יש אחת. ובטלפון: כבש של כדורים וקופסאות ואימוג'י במקום אימורים.",
+    "prototype": "הכבש הישן, הקערות והשולחן מפרימיטיבים, אימוג'י 🧍 ו-⬜ בגרירה, קופסה נסתרת במקום משפחה, ניקוד כן/לא בכל שלב.",
+    "needs_live": [
+      "האם ילד ירצה לשחק שוב",
+      "האם תנופה בשני אגודלים יחד נוחה בטלפון 800×360",
+      "עוצמת הצלילים והאם הם מצטברים",
+      "שיהוי בפועל בין מגע לתגובה",
+      "האם דמויות Meshy של הכהנים בחצר הולכות עם אנימציה או מחליקות",
+      "רמות 2 ו-3 לא צולמו"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האימורים מוכנסים לקערת המזבח לפני התנופה, והתנופה רק על החזה והשוק. לפי הפסוק החלב מונף יחד עם החזה (ויקרא ז, ל) ובמשנה התנופה כוללת את האימורים.",
+      "rule_or_source": "ויקרא ז, ל: \"את החלב על החזה יביאנו את החזה להניף אותו\"; מנחות ה, ו",
+      "verified": false
+    },
+    {
+      "claim_he": "לא ברור מי סומך במשחק. הסמיכה היא של הבעלים, לא של הכהן; אם הילד הוא הכהן, זה לא מדויק.",
+      "rule_or_source": "מנחות ט, ח: \"הכל סומכין... חוץ מ... עבד ושליח\" (הבעלים סומכים)",
+      "verified": false
+    },
+    {
+      "claim_he": "'היום: הצפון תפוס בעולות ראייה' הוא תנאי משחקי בלי מקור; צריך סימון 'המחשה'.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, מה שאין לו מקור מסומן המחשה",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון טוב (לקרוא את דברי הבעלים ולבחור מקום לפי הדין), אבל הביצוע הוא בעיקר חידון וכפתורים, עם ניקוד של כן/לא. במחשב אי אפשר לסיים בגלל שתי אצבעות בבת אחת, והכבש עצמו פרימיטיבי. לא מאושר."
+}

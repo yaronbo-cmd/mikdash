@@ -1,0 +1,218 @@
+{
+  "row": "b159:b164=nituach1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה שמאלית חותכת, קליק מסובב צינור, קליק על 'פתחו' שולח מים", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:187-200" },
+        { "test_he": "כפתור ימני לא מבצע פעולת משחק בטעות", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:188 (claim לא בודק f.button: גרירה ימנית = סכין; קליק ימני מסובב צינור או פותח מים)" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h109/director.js:390-397 (לא נמדד בתוך המשחקון: הבדיקה רצה במצב הליכה)" },
+        { "test_he": "גלגלת מזיזה זום במצב הליכה ליד התחנה", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.moved=0, zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:154-158 (שכבת h109-ui שחוסמת את המבט; התפריט אמנם חסום)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h139/act3d.js (אין מאזין מקשים במשחקון; רק Esc ממבט-על director.js:399)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/09-end-budget.jpg (פס דו-ממדי ולוח צינורות שטוח באמצע המסך, העולם כהה מאחור)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בתוך המשחקון וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-399 תומך; measure:profiles.pc.controls.before.st.act=null (הבדיקה לא נעשתה בתוך המשחקון)" },
+        { "test_he": "זום החוצה במצב הליכה בתחנה (מחשב)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בטלפון צביטה עובדת: profiles.phone.controls.zoomOutWorks=true)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "guess: לא צולם זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הפס 600px = 37% מהרוחב; אבל זה ציור דו-ממדי, לא החפץ בעולם)" },
+        { "test_he": "הכוהן לא מסתיר את משטח העבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-play-mid.jpg; code:src/game/h159/act-stations3.js:185 (הכוהן ב-z+2, בין המצלמה לשולחן, באמצע הפריים)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (שוט קבוע אחד); measure:pc stills 07-09 cam.pos זהה [-38,30,-40]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין צילום סיום); בקוד הניתוח אין שוט סיום משלו" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשות לפי הצורה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:196 (פגיעה = מלבן מסך ±26px סביב קו מקווקו, לא האבר בעולם)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:202 (אבר שנחתך קופץ 0.15 מעל השולחן ונשאר באוויר)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h159/m-nituach.js (חיתוך קו וסיבוב אריחים, אין חפץ כבד)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/m-nituach.js:73-86 (השטיפות נצברות בין תצורות שונות, לא צריך להגיע לחור); measure:סימולציה של המודל: לחיצות אקראיות 'סובב+פתחו' מסיימות את רמה 1 בלי לפתור את הלוח" },
+        { "test_he": "טעות בחיתוך משנה את התוצאה", "result": "fail", "evidence": "code:src/game/h159/m-nituach.js:97-99 (perfect = pts>=max; עצם שבורה רק dmg.light, ומסך 'מושלם!' עדיין ניתן)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2341 (BOOK.sB3.nituach); still:pc/07-play-early.jpg (עמודים ושולחנות העולם מאחור)" },
+        { "test_he": "מה שנעשה נשאר ונראה בעולם", "result": "fail", "evidence": "code:src/game/h159/world159.js:12-27 (sync9 מוסיף סימן לחביתין, להעלאה ולניסוך, לא לניתוח)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (end מסיר את A.G: שולחן, אברים, כוהן, ואת שכבת הקנבס); אין צילום סיום" },
+        { "test_he": "יציאה או רענון באמצע לא מוחקים", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:176-232 (אין snapAt), kit159.js:46 (midSave רק ב-snapAt): החיתוכים אובדים ברענון" },
+        { "test_he": "אין תגמול כפול בכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone זהה" },
+        { "test_he": "הקשות מהירות לא נותנות סיום כפול", "result": "pass", "evidence": "code:src/game/h159/kit159.js:45 (ended), src/game/h139/act3d.js:100 (A.finished)" },
+        { "test_he": "ביטול מחווה לא נספר כפעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel → up) + act-stations3.js:193-198: גרירה שבוטלה נבדקת כחיתוך" },
+        { "test_he": "שתי אצבעות בחיתוך לא שוברות מצב", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:188-195 (S.path אחד משותף: אצבע שנייה דורסת את הקו של הראשונה)" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אפשר לסיים את השטיפה בלי לפתור את לוח הצינורות",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nituach.js:73-86" },
+        { "type": "measure", "ref": "סימולציה של makeNituach: לחיצות אקראיות 'סובב צינור + פתחו' מסיימות את רמה 1 (148 פעולות) ואת רמה 3 לוח 2 (38 פעולות) בלי שהלוח פתור; תוצאה כוכב 1" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שלוחצים 'פתחו' שוב ושוב ומסובבים סתם, והקערות מתנקות בסוף בכל מקרה. הפאזל הופך ללחיצות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שטיפה נספרת רק כשהרשת שלמה (המים יוצאים בחור בלי שפיכה); שפיכה מאפסת את השטיפות של אותה הרצה.",
+      "retest_he": "להריץ את המודל עם לחיצות אקראיות: אין סיום בלי M.solved() או רשת סגורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבירת עצם בחיתוך לא משנה את התוצאה: עדיין 'מושלם!'",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nituach.js:38-44,97-99" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:79" }
+      ],
+      "child_impact_he": "אפשר לקשקש קו לרוחב ולשבור כל עצם, ובסוף לקבל מסך זהב. החיתוך לא נחשב מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "עצם שבורה מורידה מהמושלם (perfect רק בלי broken) ומראה בעולם את האבר הפגום.",
+      "retest_he": "לחתוך עם עצם שבורה ולפתור את הלוח: אין מסך 'מושלם!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני חותך או מסובב במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:187-189" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113,154-158" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב שגורר בכפתור ימני כדי להסתכל מקבל 'קודם: ...' או חותך מפרק, ובשטיפה מסובב צינור בלי כוונה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107-113 (claim לכל כפתור) + src/game/h109/director.js:348 (.h109-ui חוסם מבט)",
+      "fix_he": "ב-act3d: כפתור 2 לא נמסר ל-claim אלא למבט של ה-director (lookCandidate).",
+      "retest_he": "גרירה ימנית בזמן החיתוך: המצלמה זזה ואין חיתוך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין גלגלת זום ואין מבט בעכבר במצב הליכה בתחנה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.moved=0" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "במחשב, בדרך לתחנה ולפניה, הגלגלת לא עושה כלום; בטלפון הצביטה כן עובדת. לא ברור איפה אני בהר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:11,118,209 + src/main.js:509",
+      "fix_he": "גלגלת בהליכה = אותו זום כמו הצביטה של twin.",
+      "retest_he": "פרופיל pc: wheel-out בהליכה מזיז את המצלמה פי 3 ומעלה וחוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד באמצע, בין המצלמה לשולחן, מתחת לפס החיתוך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:185" }
+      ],
+      "child_impact_he": "הדמות היחידה עומדת בדיוק במרכז וכמעט מוסתרת בפס; השולחן עצמו לא נראה. לא רואים מי עובד ועל מה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להעמיד את הכוהן בשליש השמאלי, מאחורי השולחן ופונה אליו, באנימציית עבודה (כלל 13).",
+      "retest_he": "צילום play-early: משטח השולחן פנוי והכוהן בצד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבר שחותכים הוא פס דו-ממדי מצויר על המסך, והאברים בעולם הם קופסאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:184,211-213" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד חותך מלבן בז' עם קווים מקווקווים שמרחף מעל עולם כהה; לוח הצינורות הוא חלון שטוח. אין תחושה של שולחן שיש או של עבודה בעולם.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:12 (panel) + src/game/h139/act3d.js:123 (A.rr)",
+      "fix_he": "לפי האיפיון עצמו: דיאגרמה זהובה של ששת החלקים מונחת על שולחן השיש בעולם, וחריצי מים אמיתיים בשיש עם קערות תלת-ממדיות.",
+      "retest_he": "צילום play-early ו-play-mid: החיתוך והצינורות על השולחן בתלת-ממד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מוחק את החיתוכים (אין שמירת ביניים)",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:176-232 (אין snapAt)" },
+        { "type": "code", "ref": "src/game/h159/kit159.js:46" },
+        { "type": "code", "ref": "src/game/h159/m-nituach.js:100-101 (snapshot/restore קיימים ולא בשימוש)" }
+      ],
+      "child_impact_he": "מי שיצא או רענן אחרי החיתוך חוזר לחתוך מההתחלה.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "להוסיף snapAt: ['toRinse'] ל-NITUACH_ACT.",
+      "retest_he": "לחתוך הכול, לרענן: נפתח ישר בשטיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם אחרי הניתוח וההדחה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/world159.js:12-27" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:183" }
+      ],
+      "child_impact_he": "הכלים יורדים כמו שצריך, אבל גם האברים השטופים נעלמים; כשחוזרים לשולחנות אין סימן שעבדתי שם.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "ב-sync9: did('nituach') מניח את האברים השטופים על שולחנות השיש או על האונקליות.",
+      "retest_he": "סיום, זום החוצה וטעינה מחדש: החלקים על השולחן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מחווה ושתי אצבעות נספרים כחיתוך",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:188-198" }
+      ],
+      "child_impact_he": "גרירה שהדפדפן ביטל, או אצבע שנייה, יכולה לחתוך מפרק או לשבור עצם בלי כוונה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel מבטל את התפקיד בלי up; מסלול חיתוך לכל אצבע (f.data).",
+      "retest_he": "גרירה ואז pointercancel: אין אירוע cut.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כמיליון משולשים בטלפון ו-1.9 מיליון במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].triangles=973738, calls=122, pixelRatio=2" },
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2353224, calls=263" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד זול זה עלול להיות איטי ולחמם; צריך לבדוק במכשיר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD או הסתרת העולם הרחוק בזמן משחקון סגור.",
+      "retest_he": "מדידת FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל השטיפה נקי ופתיר בכל ששת הלוחות (בדקתי בקוד), ואין שגיאות קונסול.",
+    "worst": "אפשר לגמור בלי מיומנות: השטיפות נצברות בלי לסגור רשת, ועצם שבורה עדיין נותנת 'מושלם!'. בכפתור ימני חותכים במקום להסתכל.",
+    "prototype": "פס חיתוך דו-ממדי ולוח צינורות שטוח על מסך, שולחן וחלקים מקופסאות, כוהן שעומד באמצע.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון: מבט-על וחזרה בלי לאבד את החיתוכים (נמדד רק במצב הליכה)",
+      "רמות 2 ו-3 לא צולמו (row time budget)",
+      "צילום סיום ומשיכה לאחור, ומה נשאר על השולחן",
+      "כניסה חוזרת ורענון (edge cases skipped)",
+      "FPS בטלפון עם כמיליון משולשים",
+      "האם רצף 3 לחיצות 'פתחו' מרגיש כמו שטיפה או כמו המתנה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה הליבה עוקפת: את השטיפה אפשר לסיים בלחיצות בלי לפתור את הלוח, והחיתוך לא משפיע על 'מושלם'. במחשב הכפתור הימני מבצע פעולות במקום מבט, אין מקלדת, ובהליכה אין גלגלת. החפץ עצמו ציור דו-ממדי והכוהן חוסם; כלים יורדים בסוף אבל לא נשאר כלום בעולם."
+}

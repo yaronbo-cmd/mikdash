@@ -1,0 +1,247 @@
+{
+  "row": "s14:zahav1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js:141-147 (מיקום העלה: עד 10dp זהב, עד 18dp טוב, מעבר לזה חור או קמט; משיכה לאחור קורעת)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (פס בורדו אחיד בלי גבול למקטע, שלושה מוטות בלי זיהוי, שורת הוראה של 19 מילים); code:src/game/h137/zahav.js:223 (אין סימון יעד לעלה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js:174-176 (זהב/טוב/סביר לפי שלולית, חפיפה גבולית, קמט); :178-183 כוכבים לפי ניקוד נטו" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js:138 (עלה שנקרע: עלה חדש לאותו מקום, בלי יציאה)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h137/zahav-model.js:110-122,166 (ליטוש: 90% מ-40 תאים פעמיים בכל מקטע, 4/6/8 מקטעים); code:zahav-model.js:211 (הבוט צריך 8 משיכות של 85 צעדים למקטע)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h137/zahav.js:177 (הנחת עלה: מילה קופצת, צליל, רטט 10 באותו פריים); zahav.js:233 (צליל מכחול ואגט מוחזקים בזמן הגרירה). זמן אמיתי לא נמדד" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h137/zahav.js:119 (נעילה רק במעבר מקטע 0.8 שניות ובסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h137/zahav.js:177 (מילה + צליל + רטט), :190 award→X.hit" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h137/zahav.js:177 (עלה זהב ועלה טוב: אותו צליל settle, אותו רטט 10, רק המילה והצבע שונים); code:src/game/h137/kit14.js:23 + src/game/juice.js:224 (ברמה 1 הטקסט ריק → צליל 'ui' גנרי לזהב ולטוב); measure:profiles.pc.eventLog.soundsByMoment.perfect=[\"ui\"]" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h137/kit14.js:32-36 (X.perfect רק כש-res.perfect בסוף); still:phone/19-end-budget.jpg" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:phone/09-burst-hit-1.jpg עד phone/16-burst-hit-8.jpg (כתמי אור לבנים מכסים את הפס), אבל measure:profiles.phone.bursts.hit.at.lateWallMs=4277 וטיימרי האפקט בזמן קיר: לא ניתן להכריע" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h137/zahav.js:85,87,89 (כרית = BoxGeometry, המכחול/קצה המזהיב/האגט = שלוש קופסאות 0.1×0.32×0.06, הקצה = קופסה); still:pc/08-play-mid.jpg (מלבן כחול ושלושה מוטות)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h137/look.js:44,46 (הרטבה #7E2E1C על בולוס #C46A4C: כהה על כהה); still:pc/02-ready.jpg (אין הבדל נראה בין רטוב ליבש); הקיר נראה כחול־אפור ולא אבן לבנה: still:pc/02-ready.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h137/zahav.js:79-81,85-89 (מסכה, ידית, כרית, כלים, קצה: קופסאות חשופות); code:zahav.js:43,50 (הקיר והפס: מישורים שטוחים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (הכרית והכלים: ריבוע כהה ושלושה קווים, אי אפשר לזהות מכחול או אגט)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h137/zahav.js:91,240 (X.kohen(false), kohenWorks:false; אין יד או דמות שמחזיקה כלי); still:pc/08-play-mid.jpg" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js:22-26 (רמה 2: מסכה לגבול 'אחר הדלתות' בגובה שונה לכל מקטע; רמה 3: 8 מקטעים, 3 עלים צרים, לחיצה לחריצים בתבליט)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped=\"row time budget\", levels[1].skipped=\"row time budget\" (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h137/zahav.js:209 (יד־רמז רק ברמה 1); zahav-model.js:22 (הרטבה במשיכה אחת רק ברמה 1)" },
+        { "test_he": "רמה 1 סלחנית עם צל יעד (כלל 34)", "result": "fail", "evidence": "code:src/game/h137/zahav.js:223 (הערה על 'מדריך המקום' בלי קוד: אין צל יעד לעלה באף רמה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: סבולת הזהב 10dp זהה בכל הרמות, ובטלפון המקטע מוצג ב-0.78 פיקסל ל-dp (measure:profiles.phone.play.scriptLog seg0=[292,207] seg1=[511,113]) כלומר כ-8 פיקסלים; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h137/zahav.js:176,233 (נשימה בהרמת עלה, רחש מכחול ואגט מוחזקים)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h137/zahav.js:177 V.settle, :192 V.shine בסוף מקטע" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:src/game/h137/zahav.js:177 (אותו settle לזהב ולטוב); code:src/game/juice.js:224 (ברמה 1 'ui' לזהב ולטוב)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h137/zahav.js:177-179 (עלה עם חור או קמט מקבל גם את צליל ההצלחה settle, כי 'laid' נשלח תמיד; לחור/קמט עצמם אין צליל משלהם מלבד X.loss בנזק אמיתי); zahav.js:178,184,188 (קריעה, קמט חריץ וקמט ליטוש: אותו V.tear)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h137/kit14.js:34 X.perfect; measure:profiles.phone.eventLog.soundsByMoment.end=[\"levelUp\"]" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h137/kit14.js:76-83 (קולות מוחזקים בצומת אחד לכל סוג, setTargetAtTime)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h137/kit14.js:58 (X.sfx.muted נבדק)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור: רמה עולה", "result": "pass", "evidence": "code:src/game/h137/zahav-model.js:22-26 (שלושה קירות, שלוש רמות עם כלל חדש)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h137/world.js:83-91 (הקיר בזהב אחרי הרמה, ותפר נשאר במקום שבו עלה נכשל)" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "unknown", "evidence": "guess: כוכבים וניקוד בסוף, אבל לא מצאתי בקוד שיא אישי לעבודה הזו; התפרים נשארים גם אחרי ניסיון טוב יותר (world.js:87)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכלים, הכרית והמסכה הם קופסאות חשופות",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:85" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:87" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:89" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:79-80" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה ריבוע כהה ושלושה קווים מתחת לפס. הוא לא יודע שזה מכחול, קצה מזהיב ואגט, ולא מבין למה 'כלי זוהר'.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "מודלים אמיתיים: כרית עור עם עלה זהב, מכחול רחב, קצה סנאי, אגט על ידית. הכלי הפעיל מופיע ביד, מתחת לאצבע.",
+      "retest_he": "צילום 800×360: ילד מזהה כל כלי בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד ואין דמות: העבודה נעשית ע\"י טבעת צבעונית",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:91" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:240" },
+        { "type": "code", "ref": "src/game/h137/kit14.js:96-100" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "אין מי שמזהיב. העלה מרחף על קופסה, ואין תחושה של יד אומן שעובדת.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h137/kit14.js:96",
+      "fix_he": "ידיים (מהסט החדש) שמחזיקות את הכלי הפעיל, או דמות מזהיב בצד עם אנימציית עבודה.",
+      "retest_he": "בכל שלב (הרטבה, עלה, ליטוש) רואים יד שמחזיקה את הכלי הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקיר והפס נראים כמשטחים שטוחים בצבע אחד, והרטיבות כמעט לא נראית",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:45,50,54" },
+        { "type": "code", "ref": "src/game/h137/look.js:44,46" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "מסך כחול־אפור עם מלבן בורדו. אין היכל, אין אבן לבנה, אין גבול למקטע. ההרטבה בצבע כמעט זהה לבולוס, אז לא רואים מה כבר נרטב.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "קיר אבן עם מרקם ואור של ההיכל, מסגרת ברורה למקטע הפעיל, הרטבה שמבריקה (השתקפות ובוהק) ומתייבשת לאט.",
+      "retest_he": "צילום ready ו-play-mid: רואים את ההיכל, את גבולות המקטע, ואת ההבדל בין רטוב ליבש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יעד נראה לעלה (צל או סימון ירוק), גם לא ברמה 1",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:223" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:141-147" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד צריך לפגוע בחפיפה של 6dp בדיוק של 10dp, בלי לראות איפה. בטלפון זה כ-8 פיקסלים. הוא ינחש, ויקבל 'חור' או 'קמט' בלי להבין למה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 צל ירוק של מקום העלה ופס החפיפה; ברמה 2 רק פס החפיפה; ברמה 3 בלי. אחרי החטאה מראים בעולם לאן היה צריך.",
+      "retest_he": "צילום אחרי הרמת עלה ברמה 1: היעד נראה. ניסיון של ילד: עלה זהב ראשון עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הליטוש באגט הוא רוב הזמן ומרגיש כמו מטלת 'שפשף עד שיתמלא'",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:110-122" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:166" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:22-26" }
+      ],
+      "child_impact_he": "בכל מקטע: שתי גרירות עלה מעניינות, ואחריהן כיסוי של 40 תאים פעמיים. ברמה 3 זה 8 פעמים. המיומנות האמיתית (הנחת העלה) היא החלק הקטן.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקצר את הליטוש לכמה משיכות ארוכות עם כיוון (לאורך הסיבים) ולהפוך אותו לאתגר קצב: משיכה אחידה = ברק, או לאחד ליטוש של כמה מקטעים בסוף.",
+      "retest_he": "מדידת זמן לכל שלב במקטע: הנחת עלים לפחות שליש מהזמן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עלה זהב ועלה טוב נשמעים אותו דבר, ובסוף מקטע ברמה 1 רק צליל 'ui' גנרי",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:177" },
+        { "type": "code", "ref": "src/game/h137/kit14.js:23" },
+        { "type": "code", "ref": "src/game/juice.js:224" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.perfect=[\"ui\"]" }
+      ],
+      "child_impact_he": "הילד לא מרגיש שעלה מושלם שונה מעלה בסדר. אין 'מושלם!' לצעד, אין הבזק זהב על העלה עצמו (כלל 64).",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:888 (quick לא נקרא בשלבים 11–15)",
+      "fix_he": "לקרוא ל-X.quick על עלה זהב (הבזק על העלה, 'מושלם!', צליל עולה), ולתת ל-award טקסט גם ברמה 1 כדי שיתנגן צליל perfect.",
+      "retest_he": "עלה זהב: ארבע תגובות תוך 100ms; עלה טוב: תגובה אחרת בצליל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עלה עם חור או קמט מקבל את צליל ההצלחה",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:177-179" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:149-151" }
+      ],
+      "child_impact_he": "העלה נכשל, מופיעה המילה 'חור', אבל הצליל הוא אותו צליל נעים של הנחה טובה. בניסיון החינם אין אפילו צליל נזק. הילד מקבל מסר כפול.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "ב-'laid' עם q=bad לא לנגן settle; לחור ולקמט צליל משלהם (קרע רך / קמט), שונה מקריעה.",
+      "retest_he": "יומן צלילים: הנחה רעה לא מנגנת settle.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 נבנית מסכה וגורמת לבלבול, אבל אין לה תפקיד",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:80-81" },
+        { "type": "code", "ref": "src/game/h137/zahav-model.js:25" }
+      ],
+      "child_impact_he": "ברמה 3 יש סרגל עץ שאפשר לגרור, אבל אין אף מקטע גבול. הילד יחשוב שעליו להזיז אותו.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבנות את המסכה רק כשיש מקטע עם border, או לתת לה תפקיד ברמה 3.",
+      "retest_he": "צילום רמה 3: אין מסכה, או שיש לה מקטע גבול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 2 ו-3 לא צולמו",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "levels[*].skipped=\"row time budget\"" }
+      ],
+      "child_impact_he": "אי אפשר לאשר שהמסכה והחריצים נראים וברורים לילד.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "להריץ צילום רמה 2 ורמה 3 עם תקציב זמן גדול יותר.",
+      "retest_he": "צילומי ready ו-play-mid לכל רמה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הנחת העלה היא מכניקה אמיתית: תנועה אחת בלי משיכה אחורה, חפיפה מדויקת, ותוצאה שנשארת בעולם (תפר על הקיר).",
+    "worst": "המראה: קופסאות במקום כלים, פס בורדו על קיר כחול, אין יד ואין יעד נראה לעלה. ילד לא מבין מה הוא מחזיק ולאן לכוון.",
+    "prototype": "כל סט הכלים והכרית (קופסאות), הקיר השטוח, ההרטבה שלא רואים, וחגיגת מקטע עם צליל ui גנרי.",
+    "needs_live": ["האם זיהוי 'משיכה אחורה' קורע עלים לילד שמרים אצבע רגיל", "האם מהירות 300dp לשנייה בליטוש מעניישת ילד שמשפשף מהר", "האם כתמי האור הלבנים בסוף מקטע מכסים את הקיר יותר מחצי שנייה", "עוצמת הצלילים והאם הרחש של האגט נעים", "האם ילד ירצה לעשות את הקיר שוב", "קצב: כמה זמן לוקח מקטע אמיתי"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הזהבה בעלי זהב על בולוס רטוב וליטוש באגט היא טכניקה אירופית מאוחרת; המקורות מדברים על ציפוי זהב (טסים). כדאי לסמן 'המחשה' או לבדוק.",
+      "rule_or_source": "מלכים א ו, כא-כב \"ויצף שלמה את הבית מפנימה זהב סגור\"; כלל 37 \"מה שאין לו מקור מסומן 'המחשה'\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ליבת המשחקון (הנחת עלה בתנועה אחת לחפיפה מדויקת) טובה ומודדת דיוק, ורמות 2-3 מוסיפות כללים אמיתיים בקוד. אבל המראה הוא אבטיפוס: כלים וכרית הם קופסאות, אין יד, אין יעד נראה, והליטוש הארוך גונב את רוב הזמן. הפידבק לא מבדיל מושלם מטוב, ועלה פגום מקבל צליל הצלחה."
+}

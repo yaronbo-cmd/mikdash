@@ -1,0 +1,207 @@
+{
+  "row": "c:stage=4msg154",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה על הבועה פותחת כרטיס, כפתורי התשובה גדולים (52px) ונלחצים", "result": "pass", "evidence": "code:src/game/nihul154/index.js:221 | code:src/game/nihul154/index.js:34 | still:pc/08-play-mid.jpg" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס (הליכה, סגירת כרטיס, בחירת תשובה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false | code:src/game/nihul154/index.js:198-216 (אין keydown)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (כרטיס תחתון של נייד 560px, מכסה את סרגל הכפתורים; תוויות 10.5px) | measure:profiles.pc.hud.counts.smallText=25" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=1 | still:pc/03-wheel-out.jpg (בטלפון הצביטה כן עובדת: still:phone/03-pinch-zoom-out.jpg)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=0 (המצלמה במחשב לא זזה בכלל)" },
+        { "test_he": "החפץ הפעיל (הכרטיס והשליח) נראה, והכוהן לא מוסתר", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הכרטיס בתחתית, הכוהן במרכז והשליח לידו)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills[*].cam.pos קבוע 152.66,26.76,-82.66" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "guess: מסך החלטה, אין יחידת בנייה" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "דמות השליח עומדת על הקרקע, לא מרחפת ולא שוקעת", "result": "pass", "evidence": "still:pc/08-play-mid.jpg | still:pc/10-end-noresult.jpg" },
+        { "test_he": "אין תגמול כפול על אותה תשובה (לחיצה כפולה)", "result": "pass", "evidence": "code:src/game/nihul154/model.js:199 (op done) | code:src/game/nihul154/model.js:207 (ev=null)" },
+        { "test_he": "ההחלטה אמיתית: לכל תשובה מחיר", "result": "fail", "evidence": "code:src/game/nihul154/model.js:48 | code:src/game/nihul154/model.js:54 (\"לחכות\" אף פעם לא נותן פחות מ\"עכשיו\")" },
+        { "test_he": "השליח מגיע ועוזב בדרך אמינה בעולם", "result": "unknown", "evidence": "code:src/game/nihul154/index.js:190-196 (קו ישר מ-22 יחידות, בלי מסלול); הרובוט לא ענה ולא צילם יציאה" },
+        { "test_he": "תחושת משקל", "result": "na", "evidence": "guess: אין חפץ פיזי במסך החלטה" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם, לא מסך מנותק", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (השליח בא אל הכוהן בעולם, הכרטיס מעל העולם)" },
+        { "test_he": "יציאה באמצע / רענון לא מוחקים את האירוע", "result": "pass", "evidence": "still:phone/11-edge-reload.jpg (הבועה חוזרת) | code:src/game/nihul154/index.js:233 (persist)" },
+        { "test_he": "התוצאה נשארת ונראית בעולם ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/nihul154/index.js:213 (רק הודעה צפה וצ'יפ); הרובוט לא ענה על הכרטיס" },
+        { "test_he": "כלים ודמויות זמניות יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/nihul154/index.js:194-197 (השליח הולך ומוסר) | code:src/game/nihul154/index.js:322; אין פיגומים במסך הזה. אין צילום סוף אחרי תשובה" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul154/model.js:199" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] | measure:edge.cases[*].errors.console=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta={score:0,progress:0} | still:phone/08-edge-rapid-taps.jpg" },
+        { "test_he": "שחרור או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | measure:edge.cases[cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "רענון שומר את המצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].after.booted=true | still:phone/11-edge-reload.jpg" },
+        { "test_he": "כניסה חוזרת אחרי סיום / ניסיון ניצול", "result": "unknown", "evidence": "measure:exploit.skipped=row time budget; לא נלחצה אף תשובה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב הגלגלת לא מרחיקה את המצלמה בזמן שהשליח מחכה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/main.js:509 (הגלגלת רק מבטלת מעוף); twin.js בלי מאזין גלגלת" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את ההר ולא קורה כלום. כלל 53 נשבר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509",
+      "fix_he": "להוסיף גלגלת למצלמת ההליכה של twin.js, כמו הצביטה שכבר קיימת בטלפון, עם חזרה לכוהן.",
+      "retest_he": "במחשב, עם הבועה או הכרטיס פתוחים: גלגלת החוצה ופנימה, המרחק משתנה והכרטיס נשאר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני גורר ולא מסובב את המבט",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false, turnDeg=0" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה להסתכל סביב ולא מצליח. נראה כמו אפליקציה ולא כמו משחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/twin.js:410",
+      "fix_he": "כפתור ימני במצב הליכה מסובב את המצלמה סביב הכוהן, כמו האגודל הימני.",
+      "retest_he": "גרירה בכפתור ימני: המבט מסתובב, אין תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: חצים ו-WASD לא מזיזים, והכרטיס לא נסגר ב-Esc ולא נבחר במקשים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false, moved=0" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:198-216 (הכרטיס מקשיב רק ל-click)" }
+      ],
+      "child_impact_he": "בן 13 במחשב רוצה ללכת בחצים ולענות במקש. חייב לגרור עיגול בעכבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/twin.js",
+      "fix_he": "WASD וחצים להליכה; בכרטיס: 1/2 לתשובות, Esc ל\"לא עכשיו\".",
+      "retest_he": "לחיצת W מזיזה את הכוהן; Esc סוגר את הכרטיס והבועה חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס מכסה את סרגל הכפתורים התחתון ונשאר פתוח גם כשהולכים",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (שליחים/מחסן/צוותים/הזמנות מוסתרים)" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg (הסרגל לפני הכרטיס)" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:27-28 (z-index 86, בתחתית המרכז)" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:322 (נסגר רק כשהשלב לא walk)" }
+      ],
+      "child_impact_he": "כל עוד לא עונים, אי אפשר ללחוץ על המחסן או הצוותים כדי לבדוק כמה אבנים יש לפני ההחלטה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להעלות את הכרטיס מעל הסרגל, או לסגור אותו לבועה כשמתחילים ללכת.",
+      "retest_he": "כרטיס פתוח: הסרגל התחתון גלוי ונלחץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשני אירועים \"לחכות\" תמיד שווה או טוב יותר מ\"עכשיו\": אין החלטה אמיתית",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:48 (עכשיו 2, אחר כך 4 או 2)" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:54 (עכשיו 1, אחר כך 3 או 1)" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:160 (low ניתן גם בכוכב אחד)" }
+      ],
+      "child_impact_he": "ילד חכם מבין מהר שתמיד בוחרים \"לחכות\". הכרטיס הופך לקליק אוטומטי.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שהכישלון ב\"לחכות\" ייתן פחות מ\"עכשיו\" (למשל 0 או 1 במקום 2), כמו באירוע הסדק.",
+      "retest_he": "טבלת תשובות: לכל אירוע יש מצב שבו \"עכשיו\" עדיף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השליח נוצר בכיוון קבוע לפי מרכז העולם והולך בקו ישר; לא עוקב אם הכוהן מתרחק",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:190-192 (נקודה 22 יחידות, walkTo ישר)" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:225 (נוצר מחדש רק אם אין msgMan)" },
+        { "type": "guess", "ref": "ייתכן מעבר דרך קיר או דמות; לא צולם" }
+      ],
+      "child_impact_he": "אם הולכים, השליח נשאר מאחור והבועה עדיין אומרת \"נגע לשמוע\" בפינת המסך, בלי קשר לדמות.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/h109/kit.js:72",
+      "fix_he": "השליח הולך אחרי הכוהן במרחק קצר, ומגיע במסלול פתוח.",
+      "retest_he": "צילום אחרי הליכה של 20 יחידות: השליח שוב ליד הכוהן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התוצאה של ההחלטה לא נראית בעולם: רק הודעה צפה ומספר",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:213 (toast בלבד)" },
+        { "type": "guess", "ref": "לא נבדק אם יש ערימה במחסן ההר; הרובוט לא ענה" }
+      ],
+      "child_impact_he": "\"+2 אבנים\" עף ונעלם. אין עגלה, אין עולי רגל שמביאים אבן. כלל 55 מבקש שההתקדמות תיראה בהר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "עולי הרגל או השיירה מביאים את האבנים בעולם אל ערימת המחסן, והערימה גדלה.",
+      "retest_he": "לענות \"עכשיו\" ולצלם את המחסן לפני ואחרי ואחרי טעינה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקישור #msg154 יורה בזמן סרט הפתיחה ולא פותח כרטיס",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.linkClosed=its timer fires ~3.5 s after boot, during the opening film" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:324-328 (setTimeout 2600) ו-231 (יוצא אם לא walk)" }
+      ],
+      "child_impact_he": "לא משפיע על ילד (קישור בדיקה), אבל בעל המשחק שפותח את הקישור רואה רק בועה, לא את הכרטיס.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul154/index.js:324",
+      "fix_he": "לחכות עד שהשלב הוא walk ורק אז לכפות את הכרטיס.",
+      "retest_he": "פתיחת #stage=4#msg154: הכרטיס נפתח לבד אחרי הפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב (העולם, לא הכרטיס)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2483780, calls=315" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1238680, calls=169" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום בזמן ההליכה עם השליח. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד משולשים בעולם הרחוק.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השמירה: האירוע נשמר מיד, ואחרי רענון הבועה חוזרת; תשובה כפולה לא נותנת פעמיים (model.js:199).",
+    "worst": "במחשב אין גלגלת, אין כפתור ימני ואין מקלדת: השחקן תקוע במצלמה אחת עם כרטיס שמכסה את הסרגל.",
+    "prototype": "כרטיס DOM של נייד עם שתי תשובות, ותוצאה שהיא רק הודעה צפה. ההחלטה ברוב האירועים לא באמת החלטה.",
+    "needs_live": [
+      "לענות על הכרטיס ולראות את ההודעה, הצליל והשליח עוזב",
+      "האם השליח הולך דרך קירות או דמויות",
+      "האם האבנים נראות במחסן ההר אחרי תשובה ואחרי טעינה",
+      "FPS בטלפון אמיתי עם העומס הנוכחי",
+      "האם ילד רוצה לענות או מתעלם מהבועה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "אירוע הסדק מצטט פסול מזבח לאבני בניין; כתוב \"המחשה\" אבל ההקשר בין אבן מזבח לאבן בניין צריך בדיקה.",
+      "rule_or_source": "src/game/nihul154/model.js:55: 'משנה מידות ג,ד: אבן שנפגמה פסולה למזבח; המחשה לאבני הבניין'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך החלטה קטן שיושב נכון בעולם ושומר מצב היטב. במחשב השליטה חלשה: אין זום בגלגלת, אין מבט בכפתור ימני ואין מקלדת. ההחלטה עצמה כמעט תמיד \"לחכות\", והתוצאה לא נראית בעולם."
+}

@@ -1,0 +1,186 @@
+{
+  "row": "c:stage=1kamut150",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על כפתור במסך מבצע אותו", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0] קליק על 'בקע אבן', צליל tap אחרי 10ms, המסך נסגר והמשחקון נפתח (still:pc/09-hit.jpg)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "measure:profiles.pc.play.screen.scroll='nothing scrolls' — מסך DOM בלי מצלמה; במחשב כל 9 הכרטיסים נכנסים בלי גלילה (still:pc/08-screen-open.jpg)" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "unknown", "evidence": "code:src/game/h109/director.js:338 — התפריט נחסם רק בהליכה או במשחקון; ב-base141 אין טיפול ב-contextmenu. כשנפתח בקישור בזמן הסרט: לא נחסם (השערה)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys escape reacted=false; code:src/game/base141/ui.js — אין keydown בכלל" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-screen-open.jpg — 9 כרטיסים בשליש העליון, שני שלישים מהמסך כחול ריק" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM מעל העולם, בלי מצלמה משלו (shared.md §2: nihulC אין מצלמה). המצלמה זזה רק אחרי לחיצה על משימה, דרך המנהל של שלב 1.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false — המסך מכסה את הקנבס; אין עולם לזום בו" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים", "result": "na", "evidence": "measure:profiles.pc.controls.probes right-drag moved=0" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (המסך לא נותן ניקוד או חומר)", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:198-209 — המסך רק קורא מצב ושולח לעבודה; measure:exploit.anyGain=false" },
+        { "test_he": "המספרים לפי המצב האמיתי של האתר", "result": "pass", "evidence": "code:src/game/nihul150/model.js:146-161 — נקרא מ-M.st.regions של שלב 1, לא ממונה נפרד" },
+        { "test_he": "כל שורה פתוחה וחסרה מציעה פעולה שמתאימה לה", "result": "fail", "evidence": "still:pc/08-screen-open.jpg — 'דרום־מערב: סלע לבקוע' חסרים 1 בלי כפתור, וכפתור 'בקע אבן' יושב על כרטיס החומה; code:src/game/nihul150/model.js:200, screens.js:210-214" },
+        { "test_he": "הבחירה בכפתור מובילה בדיוק לעבודה שנבחרה", "result": "fail", "evidence": "code:src/game/h109/director.js:1086-1089, :821-823 — goKind מתעלם מהסוג כשהשלב לא 'walk'; measure:profiles.pc.play.decision נלחץ בזמן phase=film" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום שלו: מסך הטבלאות של שלב ג לפי האיפיון", "result": "pass", "evidence": "code:src/game/world/grid.js:832 ('the tables are SCREENS, not places'); code:src/game/base141/ui.js:195-211" },
+        { "test_he": "מה שנבנה נשאר ונראה אחרי טעינה", "result": "pass", "evidence": "still:phone/15-edge-reload.jpg — אחרי רענון אותם מספרים; measure:edge.cases[reload-mid-play].scoreKept=true" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/nihul150/screens.js:198-209 — המסך לא בונה ולא מציב שום דבר בעולם" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/base141/ui.js:204 — 'חזור' רק סוגר את השכבה, בלי שינוי שמירה" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:207 — take רק קורא goFix; אין grant" },
+        { "test_he": "אין מסך מנותק או ריק במעבר", "result": "fail", "evidence": "still:pc/08-screen-open.jpg — רקע כחול אטום שמסתיר את כל ההר; אין 'הראה לי בהר' מכרטיס (code:src/game/nihul150/screens.js:204-206)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; profiles.pc.consoleErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "still:phone/15-edge-reload.jpg; measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.firstPlay.delta score=0 dinars=0; still:phone/11-reentry.jpg" },
+        { "test_he": "הקשות מהירות על כפתורי המסך", "result": "unknown", "evidence": "measure:edge.cases[rapid-taps] נבדק על משחקון הבקיעה ולא על המסך; קליק כפול על 'קח משימה' קורא פעמיים ל-goFix (code:src/game/nihul150/index.js:45-50) — השערה שזה לא מזיק" },
+        { "test_he": "העולם לא ממשיך בשקט מאחורי מסך פתוח", "result": "fail", "evidence": "measure:profiles.pc.controls.stateBefore=film, stateAfter=act|bkia1 בזמן שהמסך עדיין פתוח (still:pc/06-after-keys.jpg); code:src/game/base141/css.js:201 מסתיר את .h109-ui" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שורת 'סלע לבקוע' בדרום־מערב חסרה ואין לה כפתור; 'בקע אבן' מופיע על כרטיס החומה",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/model.js:200 (state 'ready' רק אם התחנה הנוכחית היא הסלע הזה, אחרת 'free')" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:210-214 (actFor: כפתור רק ל-ready או ל-lack)" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:208 (map.why מוגדר אבל אף כפתור לא שולח אליו)" }
+      ],
+      "child_impact_he": "העבודה הראשונה שחסרה (לבקוע את הסלע) אומרת 'חסרים 1' בלי כפתור. הכפתור שמוביל אליה כתוב על כרטיס אחר. ילד לוחץ על הכרטיס הנכון ולא קורה כלום.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לכל שורה פתוחה שלא הושלמה: כפתור על השורה עצמה ('קח משימה' כשאפשר, אחרת הפעולה שמשחררת אותה, או 'למה תקוע?' שפותח את הדגל). לחבר את map.why לכפתור.",
+      "retest_he": "שמירה חדשה, לפתוח את כתב הכמויות: לכל כרטיס פתוח וחסר יש כפתור, ולחיצה עליו מגיעה לעבודה של אותה שורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור לא מוביל לעבודה שנבחרה כשהשחקן לא בהליכה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1086-1089 (goKind: phase!=='walk' → goTo() בלי הסוג)" },
+        { "type": "code", "ref": "src/game/h109/director.js:821-823 (goTo מחזיר false כשלא walk)" },
+        { "type": "measure", "ref": "profiles.pc.play.decision נלחץ כשהמצב film; המסך נסגר והסרט המשיך לבקיעה (still:pc/09-hit.jpg)" }
+      ],
+      "child_impact_he": "כשהמסך נפתח בזמן סרט או משחקון, 'בנה נדבך' רק סוגר את המסך ומחזיר למה שרץ קודם. כאן זה נראה כאילו עבד רק כי הבקיעה הייתה ממילא הבאה בתור. במסלול הרגיל המסך נפתח מהבית בזמן הליכה, אז זה פוגע בעיקר בקישור הישיר.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/h109/director.js:1086",
+      "fix_he": "goFix ישמור את הסוג המבוקש ויפעיל אותו כשהשלב חוזר ל-walk, או יציג 'קודם סיימו את העבודה הנוכחית'.",
+      "retest_he": "לפתוח את המסך בקישור בזמן הסרט וללחוץ 'בנה נדבך': מגיעים לחומה, או מקבלים הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם ממשיך ומתחיל משחקון מאחורי המסך הפתוח",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.stateBefore='film|null|null' stateAfter='act|bkia1|bkia1', stateLost=true" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg (המסך עדיין פתוח)" },
+        { "type": "code", "ref": "src/game/base141/css.js:201 (body.b41-open מסתיר .h109-ui ו-.gm-hud)" }
+      ],
+      "child_impact_he": "בזמן שהילד קורא את הטבלה, משחקון הבקיעה כבר מתחיל בסתר. כשהוא חוזר, הוא באמצע משחקון שלא בחר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:151",
+      "fix_he": "כשהבית או המסך פתוחים, להשהות את המנהל (סרט ותחילת משחקון) עד הסגירה.",
+      "retest_he": "לפתוח את המסך בזמן הסרט, לחכות 30 שניות, לסגור: המצב זהה לרגע הפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מקלדת: Esc לא סוגר את המסך",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false" },
+        { "type": "code", "ref": "src/game/base141/ui.js:195-211 (אין keydown בקובץ)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 לוחץ Esc כדי לצאת, ולא קורה כלום. צריך לחפש את החץ בפינה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "Esc = 'חזור' בכל מסך בסיס. מקשי מספר או Enter על הכפתור המודגש.",
+      "retest_he": "במחשב לפתוח את כתב הכמויות וללחוץ Esc: חוזרים לבית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מוגדלת: שני שלישים ריקים",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:61 (grid minmax 250px, בלי פריסה למסך רחב)" }
+      ],
+      "child_impact_he": "ב-1600×900 כל המידע דחוס בשורה צרה למעלה ומתחת רק כחול. נראה כמו מסך לא גמור.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:74",
+      "fix_he": "במסך רחב: כרטיסים גדולים יותר לפי אזורים (דרום־מערב, דרום, מזרח, צפון) או מפה קטנה של ההר לצד הטבלה.",
+      "retest_he": "צילום ב-1600×900: המסך מלא ומאוזן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל 'טאפ' כפול על כל לחיצה במסכי הבסיס",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: שני 'tap' באותו tGame=16088" },
+        { "type": "code", "ref": "src/game/base141/ui.js:41 (pointerdown capture) מחובר גם לבית (:162) וגם למסך שבתוכו (:209)" }
+      ],
+      "child_impact_he": "כל לחיצה נשמעת כפולה וחזקה יותר. קטן, אבל מרגיש לא מלוטש.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "לנגן את צליל הלחיצה פעם אחת (לבדוק e.target.closest של השכבה הפנימית, או לסמן את האירוע).",
+      "retest_he": "יומן הצלילים: tap אחד לכל קליק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס: כל ההר (כ-2 מיליון משולשים) מצויר בכל פריים מאחורי מסך אטום",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready] calls=187 triangles=2002408 geometries=353 textures=105" },
+        { "type": "code", "ref": "src/main.js:868-873 (renderFrame בלי דילוג כשהבית אטום)" }
+      ],
+      "child_impact_he": "בטלפון חלש הסוללה מתרוקנת והמכשיר מתחמם בזמן שהילד רק קורא טבלה. 2 מיליון משולשים זה פי 4 מהתקציב לנייד.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:868",
+      "fix_he": "כשהבית או מסך בסיס אטום פתוחים: לדלג על הציור או לצייר בקצב נמוך.",
+      "retest_he": "renderer.info כשהמסך פתוח: 0 קריאות ציור בפריים, ובמכשיר אמיתי בדיקת חום וסוללה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הלחיצה על משימה מובילה ישר לעבודה בעולם, בלי טעינה (still:pc/09-hit.jpg), והמספרים נקראים מהמצב האמיתי של האתר ולא מונה נפרד.",
+    "worst": "השורה הראשונה שחסרה (סלע לבקוע) בלי כפתור, והכפתור 'בקע אבן' יושב על כרטיס החומה. בנוסף העולם ממשיך ומתחיל משחקון בסתר מאחורי המסך.",
+    "prototype": "מסך כרטיסים כחול שממלא שליש מהמחשב. בלי 'למה תקוע?' שהקוד מבטיח, ובלי העמודות של טבלה 7 (מוקצה, בדרך). נראה כמו שלב ביניים של אפליקציה.",
+    "needs_live": ["חום וסוללה בטלפון כשהעולם מצויר מאחורי המסך", "האם ילד בן 12–13 מבין מה לעשות מהמסך בלי הסבר", "תחושת המעבר (החלקה 0.22 שנייה) ואם יש הבהוב בסגירה"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM תקין ויציב: אין שגיאות, אין תגמול כפול, והמספרים אמיתיים. אבל הלוגיקה של הכפתורים לא עקבית (שורה חסרה בלי פעולה, כפתור על הכרטיס הלא נכון), העולם רץ ומתחיל משחקון מאחורי המסך, ובמחשב אין Esc והמסך נראה כמו טלפון מוגדל. לא מאושר."
+}

@@ -1,0 +1,409 @@
+{
+ "row": "yom:shift164yom164=bikurim",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.eventLog.inputs[1] target=canvas, firstFeedback=null (קליק על 'יוצאים לעבודה' נבלע) | still:pc/10-end-budget.jpg | code:src/game/h164/pack164.js:53 + src/game/h109/director.js:491"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בשלב הסרט/ההליכה); בתוך המשחקון הקוד כן מטפל בגלגלת: code:src/game/h109/director.js:390 (לא צולם)"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; בתוך המשחקון קנבס act3d הוא h109-ui ולכן המבט מדולג: code:src/game/h109/director.js:348"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc); אין keydown ב-src/game/h139/act3d.js"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:194,204 — שלב הנשיאה דורש שתי אצבעות בו-זמנית (שמאל הולך, ימין מאזן); לעכבר יש מצביע אחד"
+    },
+    {
+     "test_he": "ממשק לא נשבר בגודל חלון אחר",
+     "result": "unknown",
+     "evidence": "measure:profiles.phone640 — רק פתיחה ומוכן צולמו"
+    }
+   ]
+  },
+  "6": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false, backToWork=null; בתוך המשחקון רק לפי קוד: code:src/game/h109/director.js:354,390"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת",
+     "result": "unknown",
+     "evidence": "המשחקון לא הושג בצילום (profiles.pc.play.stations=[])"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל מזהה (30% רוחב לחפץ גדול)",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:169-171 — הסל מצויר 200×150 נק' על קנבס שטוח: כ-12% מרוחב 1600; העולם התלת-ממדי לא מחזיק את החפץ"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:52-55 — יריה חדשה רק במעבר שלב (camKey)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "לא צולם סיום; אין קריאת shot בסוף ב-BIKURIM_ACT"
+    }
+   ]
+  },
+  "10": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "na",
+     "evidence": "אין פיזיקה: הקשה על אייקונים בקנבס 2D (act-moadim.js:193)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "המשחקון לא צולם"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-moadim.js:134-139 — הסל נוטה לפי ההליכה, סל זהב מושך יותר"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:126-128 (סידור: מקישים על הכול עד שנכנס, טעות רק מורידה ציון), :139 (הליכה איטית מתחת ל-0.05 לעולם לא נענשת), :41 WAVE4 (סדר ההנפה תמיד אותו סדר)"
+    }
+   ]
+  },
+  "12": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:63 (BOOK.sB8.bikurim)"
+    },
+    {
+     "test_he": "הקישור מגיע למשחקון",
+     "result": "fail",
+     "evidence": "code:src/game/h164/pack164.js:128 + src/game/h164/plan164.js:49 — שחקן חדש מקבל משמרת לימוד בלי תחנת היום; still:pc/08-shift-card.jpg (🔥💧🐑 בלי 🧺)"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/plan164.js:167 שומר את העיטור, אבל המודל לא מקבל אותו (act-moadim.js:181) ושום עולם לא מציג אותו"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:183 — קבוצת המשחקון (כולל הכוהן) מוסרת בסוף; אין עגורנים בתחנה. אין צילום סיום"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:51 + src/game/h160/m-common.js:10 (snapAt full/compare)"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:100 (A.finished)"
+    }
+   ]
+  },
+  "16": {
+   "score": 1,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "fail",
+     "evidence": "כרטיס 'יוצאים לעבודה' לא לחיץ — המשמרת תקועה: still:pc/08..10, still:phone/04..08, measure:profiles.phone.eventLog.inputs[1] target=canvas"
+    },
+    {
+     "test_he": "אין שגיאות קונסול",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות, רענון וכניסה חוזרת לא שוברים",
+     "result": "unknown",
+     "evidence": "measure:v2.errors='edge cases skipped: row time budget'; רענון עם הקישור מוחק שמירה: code:src/game/index.js:409"
+    },
+    {
+     "test_he": "אין ניקוד או תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:100"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "כפתור 'יוצאים לעבודה' לא לחיץ: המשמרת נתקעת",
+   "dim": 16,
+   "severity": "S0",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/08-shift-card.jpg, pc/09-play-mid.jpg, pc/10-end-budget.jpg, phone/04..08"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.eventLog.inputs[1]: x=800,y=503 target=canvas takenByGame=false firstFeedback=null; profiles.phone.eventLog.inputs[1] אותו דבר"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:53 (הכרטיס מקבל class h109-ui בלי pointer-events) + src/game/h109/director.js:491 (.h109-ui{pointer-events:none}, עובר בירושה לכפתור)"
+    }
+   ],
+   "child_impact_he": "הילד לוחץ על הכפתור הזהב והוא לא עושה כלום. הלחיצה עוברת לעולם ופותחת את כרטיס 'בית המוקד'. המשמרת לא מתחילה, ואי אפשר להגיע לביכורים.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h109/director.js:491; אותו card() ב-h157/pack157.js:41, h158, h159, h160, h161, h162, h164",
+   "fix_he": "להוסיף pointer-events:auto בסגנון של הכרטיס (או לכל כפתור בתוך .h109-ui) בכל ה-card() של שלב ב.",
+   "retest_he": "קליק עכבר אמיתי ונגיעה אמיתית על 'יוצאים לעבודה' ועל לוח התפקידים: הכרטיס נסגר והמשמרת מתחילה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בעכבר אי אפשר ללכת ולאזן את הסל יחד",
+   "dim": 5,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:194 (שמאל=walk, ימין=bal), :204 (צריך את שניהם באותו פריים)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106-116 (עכבר = מצביע אחד, אין מקלדת)"
+    }
+   ],
+   "child_impact_he": "במחשב, ברמה ב, הילד גורר כדי ללכת והסל נוטה בלי שיוכל לתקן. התאנים זזות שוב ושוב והציון נופל, בלי שום אשמה שלו.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:106",
+   "fix_he": "במחשב: מקשים לאיזון (A/D או חצים) בזמן גרירת ההליכה, או כפתור ימני לאיזון; שורת הוראה נפרדת לעכבר.",
+   "retest_he": "רמה ב בעכבר ומקלדת: אפשר להגיע ל-3 כוכבים בלי טריק.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקישור לא מביא לביכורים: שחקן חדש מקבל משמרת לימוד בלי תחנת היום",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:128 (learned<2 → defaultRole) + src/game/h164/plan164.js:49 (משמרת learn חוזרת בלי פריטי היום)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-shift-card.jpg — 🔥💧🐑, אין 🧺"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.play.shift.seq=[siyur,kiyor,olah]"
+    }
+   ],
+   "child_impact_he": "הלוח מכריז 'עונת הביכורים, סל הביכורים עולה מן הכפר', ואז אין ביכורים במשמרת. הילד מחכה לסל שלא מגיע.",
+   "systemic": true,
+   "layer": "levels",
+   "shared_code": "src/game/h164/plan164.js:49",
+   "fix_he": "או להוסיף את תחנת היום גם למשמרת לימוד, או לא להכריז על היום עד שהתחנה פתוחה; ובקישור הבדיקה להגיע ישר לתחנה.",
+   "retest_he": "#shift164#yom164=bikurim משמירה נקייה: 🧺 מופיע בכרטיס המשמרת ומגיעים אליו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הסל, המינים, השור והחליל מצוירים שטוח על קנבס (מלבן ואימוג'י)",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:169-176 basketPic: A.rr מלבן מעוגל + אימוג'י פירות; :236 🐂 ו-🪈 כטקסט"
+    },
+    {
+     "type": "guess",
+     "ref": "אין צילום של המשחקון: הרובוט נתקע בכרטיס"
+    }
+   ],
+   "child_impact_he": "החפץ שהילד עובד עליו הוא ציור מדבקות מעל העולם, לא סל אמיתי ליד המזבח.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js (משחקוני גל 4–8 מציירים על קנבס act3d)",
+   "fix_he": "סל נצרים/זהב תלת-ממדי במקום, פירות כמודלים, שור ומחלל כדמויות בעולם.",
+   "retest_he": "צילום 800×360 של שלב הסידור: הסל בנפח, ליד המזבח.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין זום ואין מבט בכפתור ימני מחוץ למשחקון; בתוך משחקון act3d הכפתור הימני מת",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, cameraReturned=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:348 (hudEl כולל .h109-ui → קנבס act3d חוסם מבט ימני וצביטה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/main.js:509 (גלגלת בעולם רק מבטלת טיסה)"
+    }
+   ],
+   "child_impact_he": "ילד במחשב מגלגל או גורר בימני בפתיחה ולא קורה כלום. הוא לא יכול להציץ איפה הוא על ההר.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:348; src/main.js:509",
+   "fix_he": "גלגלת וגרירה ימנית גם בהליכה ובסרט; בתוך act3d להעביר כפתור 2 למבט של הבמאי.",
+   "retest_he": "גלגלת וגרירה ימנית בפתיחה ובתוך הביכורים: המצלמה זזה וחוזרת לעבודה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אפשר לעבור בלי מיומנות: ניסוי וטעייה, סדר הנפה קבוע, הליכה איטית בלי עונש",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:126-128 (טעות בסידור רק מחזירה את הפרי)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:139 (מהירות ≤0.05 לא נבדקת לנטייה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:41,154 (תמיד מוליך, מביא, מעלה, מוריד)"
+    }
+   ],
+   "child_impact_he": "בן 12 יגלה מהר שמקישים על הכול עד שנכנס, ושהליכה איטית מאוד נותנת נשיאה מושלמת בלי לאזן.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לנטייה גם בהליכה איטית; בסידור לעלות במחיר טעות (הפרי נמעך באמת); סדר הנפה שמשתנה לפי יד הכוהן ברמה ג.",
+   "retest_he": "בוט שמקיש על הכול / הולך לאט לא מקבל 3 כוכבים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "העיטור של הסל נשמר אבל לא מוצג בשום מקום",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:167 (st.decor נשמר), :128 (feed164 מחזיר decor), src/game/h164/act-moadim.js:181 (המודל לא מקבל אותו)"
+    }
+   ],
+   "child_impact_he": "הילד בוחר עיטור 'משלו', ובביקור הבא הוא לא שם.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "להעביר feed164(X).decor ל-makeBikurim, ולהציג את הסל המעוטר בעולם ליד המזבח.",
+   "retest_he": "שני ביקורים: העיטור מהביקור הראשון מופיע בשני.",
+   "needs_live": false
+  },
+  {
+   "title_he": "קנבס הפשפש מכסה את כל כפתורי ה-HUD עד דקה",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket (תפריט, צ'יפים, לשוניות)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js:63-64,124"
+    }
+   ],
+   "child_impact_he": "בזמן שהממונה דופק, התפריט והלשוניות לא מגיבים.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h157/pack157.js:52",
+   "fix_he": "קנבס הפשפש רק סביב הפשפש, או להעביר קליקים על ה-HUD.",
+   "retest_he": "בזמן הדפיקה: תפריט נפתח.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה מהתקציב",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[0]: calls=610, triangles=2,595,812; profiles.phone.load[0]: calls=365, triangles=1,299,358 (תקציב 300 / 500 אלף)"
+    }
+   ],
+   "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח: אין כרטיס מסך.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לבדוק במכשיר; LOD והסתרת עולם רחוק בתוך המשמרת.",
+   "retest_he": "FPS באנדרואיד אמיתי בבית המוקד ובעזרה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "רענון עם הקישור מוחק את כל השמירה",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/index.js:409"
+    }
+   ],
+   "child_impact_he": "מי שנכנס דרך הקישור ומרענן באמצע מתחיל מאפס (נוגע בעיקר לקישורי בדיקה).",
+   "systemic": true,
+   "layer": "save",
+   "shared_code": "src/game/index.js:182-409",
+   "fix_he": "למחוק שמירה רק בטעינה הראשונה של הקישור (דגל ב-sessionStorage).",
+   "retest_he": "רענון באמצע משמרת: ההתקדמות נשארת.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "מודל הנשיאה (הסל נוטה, זהב כבד יותר) והפרידה בין שלבים הם רעיון טוב, והמשחקון מסיר את מה שהוסיף בסוף.",
+  "worst": "כרטיס 'יוצאים לעבודה' לא לחיץ בעכבר ובמגע: המשמרת לא מתחילה בכלל. ואפילו אילו התחילה, שחקן חדש לא מקבל ביכורים.",
+  "prototype": "הסל, הפירות, השור והחליל מצוירים כמלבנים ואימוג'י על קנבס שטוח; אין מקלדת ואין איזון בעכבר.",
+  "needs_live": [
+   "תחושת המשקל של הסל בנשיאה",
+   "האם ילד מבין 'החזיקו וחזרו כמותו' בלי הסבר",
+   "FPS בטלפון אמיתי בבית המוקד",
+   "עוצמת הצלילים",
+   "הקשות מהירות ורענון באמצע (לא נבדקו)"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "הביכורים מובאים בימי שני וחמישי בלבד (cal164.js מציין ביכורים א, ג; א, ו)",
+   "rule_or_source": "src/game/h164/cal164.js:79-81 — במשנה ביכורים א, ג-ו אין הגבלה לימי שני וחמישי; כלל 37: כל טענה עם מקור",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "המשמרת נתקעת בכרטיס 'יוצאים לעבודה': הכפתור לא לחיץ כי כל שכבת .h109-ui היא pointer-events:none, וזה חוזר בכל משמרות שלב ב. שחקן חדש לא מקבל את תחנת הביכורים בכלל, ובמחשב שלב הנשיאה דורש שתי ידיים שלעכבר אין. לא מאושר."
+}

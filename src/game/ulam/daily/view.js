@@ -13,12 +13,14 @@ import { el, btn, esc, fxLayer, center, fitScale, LOCK, REDUCED } from '../kit.j
 import { dayKey, gi as mgi } from '../model.js';
 import { tasksOf, archiveKeys, addDays, dayIndex, dateHe, weekday, inArchive, ICON, EPOCH, ARCHIVE_DAYS } from './tasks.js';
 
-const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים' };   // ── u148 ──
+const GAME_HE = { otzar: 'לוח האוצר', gazit: 'נדבכי גזית', chevel: 'חבל המידה', chafira: 'החפירה', kela: 'קלע המחצבה', migdal: 'מגדל הנדבכים', shir: 'שיר הלויים', regel: 'עולה הרגל', shayara: 'שיירת הגמלים', arba: 'ארבע בנדבך', maalot: 'מרוץ המעלות' };   // ── u148 ── + arba, maalot (were missing: an empty name on the card)
 const NEED_HE = { ok: 'רגיל', good: 'טוב', perfect: 'מושלם' };
 // ── u143 review 2 ── the hall card's rows on a narrow screen (640 wide): one word a game, so no row is cut with "…"
-const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל', shir: 'השיר', regel: 'הריצה', shayara: 'השיירה' };
-const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'] };
+const GAME_SHORT = { otzar: 'האוצר', gazit: 'גזית', chevel: 'החבל', chafira: 'החפירה', kela: 'הקלע', migdal: 'המגדל', shir: 'השיר', regel: 'הריצה', shayara: 'השיירה', arba: 'ארבע', maalot: 'המעלות' };
+const GCOL = { gazit: ['#E9DCC2', '#7A6A52'], chevel: ['#BDE6FF', '#2F6FB5'], kela: ['#F2D29A', '#9A6A2A'], chafira: ['#E8C99A', '#7A4E26'], migdal: ['#D8E2EE', '#55657A'], otzar: ['#F3C98A', '#9A5E2A'], shir: ['#E6D2FF', '#5B3A8E'], regel: ['#CFEFC0', '#4F7A3A'], shayara: ['#F5DDA8', '#A0702E'], arba: ['#D9E8D0', '#5C7A52'], maalot: ['#F6E2C0', '#8A6238'] };
 const WD = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+/** Shabbat in the strip of days: two lit candles, never missing stars */
+const NEROT = '<svg class="d-nerot" viewBox="0 0 30 16" aria-hidden="true"><g fill="#FFF8E6" stroke="#8A6A3A" stroke-width=".8"><rect x="7" y="6" width="4" height="8"/><rect x="19" y="6" width="4" height="8"/></g><path d="M4.5 15h9M16.5 15h9" stroke="#B98A2A" stroke-width="1.8"/><path d="M9 0c2 2.4 1.9 5 0 5.2C7.100 5 7 2.400 9 0ZM21 0c2 2.4 1.900 5 0 5.200C19.100 5 19 2.400 21 0Z" fill="#FF9A1E"/></svg>';
 const okMod = (m) => !!(m && typeof m.run === 'function' && typeof m.levels === 'function');
 const has = (reg) => (g) => !reg || okMod(reg[g]);
 const lvLabel = (game, level) => {
@@ -56,7 +58,7 @@ export function dailyCard(ctx = {}) {
   // ── u148 review 1 ── "היום: 1/3 ✓" at the top; a tasting step (its game still locked for this child) wears a gold "טעימה: <game>"
   const open = (g) => (typeof ctx.open === 'function' ? !!ctx.open(g) : true);
   const box = el('div', 'd-card', `<div class="d-chead">${DAILY_ART}<span class="d-cdate">${esc(dateHe(key))}</span>${todayBadge(done)}</div>
-    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}${open(s.game) ? '' : ' is-taste'}">${gic(s.game)}<span>${open(s.game) ? `<b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b>` : `<em class="d-ctaste"><span class="d-cfull">טעימה: ${esc(GAME_HE[s.game])}</span><span class="d-cshort">טעימה: ${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</span></em>`}<i class="d-clv"> · ${esc(lvLabel(s.game, s.level))}</i></span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
+    <ul class="d-crows">${steps.map((s, i) => `<li class="${i < done ? 'is-done' : i === done ? 'is-next' : 'is-lock'}${open(s.game) ? '' : ' is-taste'}">${gic(s.game)}<span>${open(s.game) ? `<b class="d-cfull">${esc(GAME_HE[s.game])}</b><b class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</b>` : `<em class="d-ctaste"><span class="d-cfull">טעימה: ${esc(GAME_HE[s.game])}</span><span class="d-cshort">${esc(GAME_SHORT[s.game] || GAME_HE[s.game])}</span></em>`}<i class="d-clv"> · ${esc(lvLabel(s.game, s.level))}</i></span><em class="d-cst">${i < done ? '✓' : i === done ? '▶' : LOCK(14)}</em></li>`).join('')}</ul>
     <div class="d-cfoot">${stars(done)}<small>${done >= 3 ? 'הושלם היום!' : `${done} מתוך 3`}</small></div>`);
   host.appendChild(box);
   return { destroy() { box.remove(); } };
@@ -145,7 +147,7 @@ export function dailyScreen(ctx = {}) {
     for (let k = 0; k < 7; k++) {
       const key = addDays(newest, -k), ok = inArchive(key, today);
       const n = ok ? doneOf(u, key) : 0;
-      const cell = btn(`d-day${key === today ? ' today' : ''}${key === sel ? ' sel' : ''}${ok ? '' : ' off'}${key < EPOCH ? ' pre' : ''}${n >= 3 ? ' full' : ''}`, `<small>${WD[weekday(key)]}</small><b>${key % 100}</b>${ok ? stars(n, 'mini') : ''}`, () => {
+      const cell = btn(`d-day${key === today ? ' today' : ''}${key === sel ? ' sel' : ''}${ok ? '' : ' off'}${key < EPOCH ? ' pre' : ''}${n >= 3 ? ' full' : ''}${weekday(key) === 6 ? ' shabbat' : ''}`, `<small>${WD[weekday(key)]}</small><b>${key % 100}</b>${weekday(key) === 6 && !n ? NEROT : ok ? stars(n, 'mini') : ''}`, () => {
         if (!ok) return;
         sel = key; drawSteps(); drawSide();
         const [x, y] = center(cell); fx.burst(x, y, { n: 10, v: 3, s: 3 });
@@ -221,12 +223,12 @@ export function stepResult(root, o) {
     fitScale(ov);
     root.appendChild(ov);
     const fx = fxLayer(ov);
-    const newStar = o.ok && o.done > o.before;
+    const newStar = o.ok && o.done > o.before, first = o.ok && !newStar && o.step >= o.before;   // first: won before the steps under it (it is no "again")
     const inner = o.innerGrade ? NEED_HE[o.innerGrade] || '' : '';
     ov.insertAdjacentHTML('beforeend', `<div class="d-rbox u-dark">
       <div class="d-rhead">${gic(o.task.game, 'big')}<div><small>${o.archive && o.key ? `ארכיון · ${esc(dateHe(o.key))}` : 'אתגר היום'} · שלב ${o.step + 1} · ${esc(o.task.tier)}</small><b>${esc(o.title)} · ${esc(o.label)}</b></div></div>
-      <h2>${o.ok ? (newStar ? `שלב ${o.step + 1} הושלם!` : 'הצלחת שוב!') : 'עוד לא הפעם'}</h2>
-      <div class="d-rstars">${[0, 1, 2].map((i) => `<em class="${i < o.done ? 'on' : ''}${newStar && i === o.done - 1 ? ' pop' : ''}">★</em>`).join('')}</div>
+      <h2>${o.ok ? (newStar || first ? `שלב ${o.step + 1} הושלם!` : 'הצלחת שוב!') : 'עוד לא הפעם'}</h2>
+      <div class="d-rstars">${[0, 1, 2].map((i) => `<em class="${i < o.done || (first && i === o.step) ? 'on' : ''}${(newStar && i === o.done - 1) || (first && i === o.step) ? ' pop' : ''}">★</em>`).join('')}</div>
       <p>${o.ok ? `הדרישה: <b>${esc(o.need)}</b> · נספר לאתגר היום` : !o.innerDone ? `נגמרו המכות לפני שהכול נחשף · צריך: <b>${esc(o.need)}</b>` : `צריך: <b>${esc(o.need)}</b>${inner ? ` · הגעת ל: <b>${esc(inner)}</b>` : ''}`}</p>
       ${o.ok ? (o.done < 3 && newStar ? `<small class="d-rnext">השלב הבא נפתח: שלב ${o.done + 1}</small>` : o.done >= 3 && newStar ? '<small class="d-rnext">שלושת השלבים! אתגר היום הושלם</small>' : '') : '<small class="d-rnext">ניסיון חוזר חינם, מתי שרוצים</small>'}
       ${o.taste ? `<div class="d-rtaste"><span>${o.taste.left > 0 ? `עוד <b>${o.taste.left}</b> כתרים לפתיחת <b>${esc(o.taste.title)}</b>` : `<b>${esc(o.taste.title)}</b> נפתח!`}</span><span class="d-rtbar"><i style="width:${Math.round(100 * Math.min(1, o.taste.have / Math.max(1, o.taste.need)))}%"></i></span><small><bdi dir="ltr">${o.taste.have} / ${o.taste.need}</bdi></small></div>` : ''}
@@ -238,7 +240,7 @@ export function stepResult(root, o) {
       try {
         if (o.ok) {
           const s = ov.querySelector('.d-rstars em.pop') || ov.querySelector('.d-rstars');
-          const [x, y] = center(s); fx.burst(x, y, { n: newStar ? 44 : 16, v: 6 });
+          const [x, y] = center(s); fx.burst(x, y, { n: newStar || first ? 44 : 16, v: 6 });
           o.sfx && o.sfx(newStar ? (o.done >= 3 ? 'fanfare' : 'win3') : 'chime'); o.haptic && o.haptic(newStar ? 40 : 15);
         } else { o.sfx && o.sfx('m3fail'); o.haptic && o.haptic(20); }
       } catch (e) { /* */ }
@@ -270,7 +272,7 @@ export function dailyCss() {
 .u142 .d-crows li{display:flex;align-items:center;gap:calc(5px*var(--k));padding:calc(2px*var(--k)) calc(5px*var(--k));border-radius:9px;background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(233,216,180,.95));color:#2A1A08;font-size:max(13px,calc(12px*var(--k)));line-height:1.15;box-shadow:0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-crows li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u142 .d-crows .d-cshort{display:none}
-@media (max-width:760px){.u142 .d-crows .d-cfull{display:none}.u142 .d-crows .d-cshort{display:inline}}
+@media (max-width:900px){.u142 .d-crows .d-cfull{display:none}.u142 .d-crows .d-cshort{display:inline}}
 .u142 .d-crows li.is-lock{opacity:.72}.u142 .d-crows li.is-done{background:linear-gradient(180deg,#E9FFD8,#B8E89A)}
 .u142 .d-crows li.is-next{box-shadow:0 0 0 2px #FFD45A,0 2px 0 rgba(40,20,70,.55)}
 .u142 .d-cst{flex:none;font-style:normal;font-weight:900;font-size:calc(13px*var(--k));display:grid;place-items:center;width:calc(18px*var(--k))}
@@ -284,7 +286,7 @@ export function dailyCss() {
 .u142 .d-dtitle{display:flex;align-items:center;gap:calc(10px*var(--k));min-height:calc(26px*var(--k))}
 .u142 .d-dtitle b{font:900 max(15px,calc(20px*var(--k))) "Frank Ruhl Libre","Heebo",serif;color:#FFE58A;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .u142 .d-dtitle small{font-size:max(11px,calc(13px*var(--k)));opacity:.85;padding:1px 8px;border-radius:8px;background:rgba(0,0,0,.3)}
-.u142 .d-step{position:relative;display:flex;align-items:center;gap:calc(10px*var(--k));min-height:max(72px,calc(84px*var(--k)));padding:calc(6px*var(--k)) calc(10px*var(--k));border-radius:calc(14px*var(--k));
+.u142 .d-step{position:relative;flex-shrink:0;display:flex;align-items:center;gap:calc(10px*var(--k));min-height:max(72px,calc(84px*var(--k)));padding:calc(6px*var(--k)) calc(10px*var(--k));border-radius:calc(14px*var(--k));
   background:linear-gradient(180deg,rgba(255,248,230,.97),rgba(226,206,164,.97));color:#2A1A08;box-shadow:0 calc(4px*var(--k)) 0 #6A4A1E,0 6px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.8);animation:u-cardin .32s cubic-bezier(.2,1.3,.4,1) both}
 .u142 .d-step:nth-child(3){animation-delay:60ms}.u142 .d-step:nth-child(4){animation-delay:120ms}
 .u142 .d-step.s-done{background:linear-gradient(180deg,#F2FFE6,#BFE6A2)}
@@ -306,6 +308,7 @@ export function dailyCss() {
 .u142 .d-crows li.is-taste.is-next{box-shadow:0 0 0 3px #FFC83A,0 0 12px rgba(255,200,60,.95)}
 .u142 .d-crows .d-clv{font-style:normal}
 @media (max-width:760px){.u142 .d-crows li.is-taste .d-clv{display:none}}
+.u142 .d-step.taste.s-lock,.u142 .d-step.taste.s-done{z-index:2}
 .u142 .d-step .d-ttag{position:absolute;top:-9px;left:calc(12px*var(--k));z-index:3;font-size:max(13px,calc(14px*var(--k)));font-weight:900;padding:1px 9px}
 .u142 .d-ctaste{font-style:normal;font-weight:900;padding:0 5px;border-radius:6px;background:linear-gradient(180deg,#FFF3A0,#F2A81D);color:#3A2304}
 .u142 .d-rtaste{display:flex;flex-direction:column;align-items:center;gap:4px;margin:calc(4px*var(--k)) auto 0;padding:calc(6px*var(--k)) calc(12px*var(--k));border-radius:12px;background:rgba(255,200,60,.14);border:2px solid #FFC83A;width:min(100%,calc(380px*var(--k)));font-size:max(14px,calc(15px*var(--k)))}
@@ -332,6 +335,7 @@ export function dailyCss() {
 .u142 .d-day small{font-size:max(9px,calc(11px*var(--k)));font-weight:700;opacity:.75;line-height:1}
 .u142 .d-day b{font-size:max(15px,calc(20px*var(--k)));line-height:1}
 .u142 .d-day .d-stars em{color:rgba(60,30,0,.22);text-shadow:none}.u142 .d-day .d-stars em.on{color:#E8A317;text-shadow:0 0 2px #fff}
+.u142 .d-nerot{width:max(22px,calc(28px*var(--k)));height:auto;display:block}
 .u142 .d-day.full{background:linear-gradient(180deg,#FFF3A0,#F2B02A)}
 .u142 .d-day.today{box-shadow:0 0 0 3px #fff,0 0 0 5px #C77A0A,0 3px 0 #7A5A2A,0 0 14px rgba(255,210,80,.8)}
 .u142 .d-day.sel{transform:translateY(-3px);outline:3px solid #8FD0FF;outline-offset:1px}

@@ -1,0 +1,250 @@
+{
+  "row": "s9:fill1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת מזחלת בכפתור שמאלי והנחה על אזור", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog (20 מטענים בעכבר, כולם נקלטו) | code:src/game/h132/fill.js:181-197" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (dist 60→138) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true | code:src/game/h109/director.js:338 | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false) | code:src/game/h109/director.js:399" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/02-ready.jpg" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[*].takenByGame=stopped" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess (לא נבדק שינוי גודל חלון במחשב)" }
+      ]
+    },
+    "6": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעמדה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.cameraReturned=true, stateLost=false | measure:profiles.phone.controls.probes[0].backWayShown='↩ חזרה לעבודה'" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "unknown", "evidence": "still:pc/14-burst-hit-5.jpg (משטח שטוח ענק חוצה שליש מהמסך בפריים אחד, 400ms אחרי הנחיתה, בזמן הקפיצה של המצלמה)" },
+        { "test_he": "החפץ הפעיל גדול מספיק (הגוש מעל 30% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (הגוש כ-57% מהרוחב) | code:src/game/h132/fill.js:313 (X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h132/fill.js:230-232 (bob לא רץ בזמן גרירה או מבט)" },
+        { "test_he": "משיכה לאחור בסוף יחידה (שכבה ועבודה)", "result": "fail", "evidence": "still:pc/22-burst-end-3.jpg..pc/27-burst-end-8.jpg (המצלמה מתקרבת לגוש, לא מתרחקת) | code:src/game/h132/fill.js:299-300 (film w2after)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה: המטען נוחת על פני המילוי בגובה הנכון", "result": "pass", "evidence": "code:src/game/h132/fill.js:205-206 (want.y לפי surfH) | code:src/game/h132/fill3d.js:56-69" },
+        { "test_he": "אין ריחוף ושקיעה של הדמויות על המילוי", "result": "pass", "evidence": "code:src/game/h132/fill.js:97 (groundOf→standY) | still:pc/02-ready.jpg" },
+        { "test_he": "משקל מורגש: סל גדול נופל לאט ובחבטה, קטן מהר", "result": "pass", "evidence": "code:src/game/h132/fill.js:23 (FALL big 1.1 / small 0.45) ו-fill.js:247 (thud+shake לסל גדול); התחושה עצמה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:edge.cases[0] rapid-taps stepCompleted=true score +40 | measure:exploit.attempts[0] spam-taps gained=true | still:phone/20-edge-rapid-taps.jpg ('מושלם!' על מטען שהונח בהקשות)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "המשחקון במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg | still:pc/03-wheel-out.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h132/world.js:143 (המילוי, הגומות והבליטות נצבעים במצב filled); לא צולם אחרי טעינה" },
+        { "test_he": "הכלים יורדים בסוף (כלל 69): כבש, מזחלות, שוורים, מדי לחץ, סרגלי אזורים", "result": "pass", "evidence": "code:src/game/h132/fill.js:350-351 (props.remove(root), gang.clear, ox.clear) | code:src/game/h132/world.js:137 (הכבש רק במצב formUp) | still:pc/27-burst-end-8.jpg (התבנית נשארת לעבודת הפירוק הבאה)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h132/fill.js:49-53 (שמירה אחרי כל מטען וחידוש מהשמירה); measure:edge.cases[3] לא מכריע כי ה-hash מוחק שמירה" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h132/fill.js:292 (A.done) | measure:edge.cases[3].doubled=false" },
+        { "test_he": "אין מסך מנותק או מסך ריק במעבר", "result": "fail", "evidence": "still:pc/28-end.jpg (מסך סיכום כחול מלא שמסתיר את העולם) | code:src/game/base141/ui.js:454-456" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] , v2.errors=[] , edge.cases[*].errors ריקים" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד או התקדמות", "result": "fail", "evidence": "measure:edge.cases[0] rapid-taps delta.score=40 hits+1 stepCompleted=true | still:phone/20-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבת אצבע או ביטול באמצע גרירה לא שוברים מצב", "result": "unknown", "evidence": "measure:edge.cases[2] cancel-mid-drag נחסם בכרטיס סיפור | code:src/game/h113/acts.js:45-47 (pointercancel מטופל כמו pointerup)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[3] restartedClean=true, doubled=false, progressKept=true" },
+        { "test_he": "שום חלון לא קופץ באמצע עבודה וחוסם קלט", "result": "fail", "evidence": "measure:edge.cases[1].stuck.nextTap.st=['modal'] | still:phone/22-edge-cancel-mid-drag.jpg | code:src/game/index.js:1059-1063" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שלא קיים בקובץ" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשה על המזחלת, בלי גרירה מכוונת, מורידה מטען ומקבלת 'מושלם!'",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[0] rapid-taps: 20 הקשות סביב המזחלת → score +40, hits +1, stepCompleted=true" },
+        { "type": "measure", "ref": "exploit.attempts[0] spam-taps: 30 הקשות אקראיות → gained=true, score +40" },
+        { "type": "still", "ref": "phone/20-edge-rapid-taps.jpg" },
+        { "type": "code", "ref": "src/game/h132/fill.js:183-197 (up מוריד את המטען בכל פעם ש-A.over נקבע בתזוזה כלשהי; אין סף מרחק f.moved)" }
+      ],
+      "child_impact_he": "ילד שמקיש בעצבנות על המזחלת מפיל סל לאזור שלא בחר, ועוד מקבל 'מושלם!'. ההחלטה איפה לשפוך, שהיא כל האתגר, נעקפת.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": "src/game/h113/acts.js:31-46",
+      "fix_he": "להוריד מטען רק אחרי גרירה אמיתית (f.moved מעל כ-24px) ורק כשהאצבע עמדה מעל האזור רגע. הקשה בלי גרירה מחזירה את המזחלת לכבש ומראה את הדרך.",
+      "retest_he": "20 הקשות מהירות ו-30 הקשות אקראיות: אין מטען, אין ניקוד, אין 'מושלם!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הסיפור 'התוכנית · הסובב' קופץ באמצע העבודה וחוסם את המגע",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[1].stuck.nextTap.st=['modal'] ; edge.cases[2].before.modal='המידות הן התוכנית…'" },
+        { "type": "still", "ref": "phone/22-edge-cancel-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/index.js:1059-1063 (calmStory בודק 'לא הכה 6 שניות' אבל לא בודק שמשחקון פתוח)" }
+      ],
+      "child_impact_he": "באמצע גרירת סל קופץ כרטיס טקסט ארוך על כל המסך. הילד צריך לקרוא או ללחוץ 'המשך' לפני שיוכל להמשיך, ויד-הרמז מרחפת מעל הכרטיס.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/index.js:1059",
+      "fix_he": "כרטיס סיפור לא נפתח בזמן משחקון (phase act). ממתינים לסוף העבודה או לסיכום.",
+      "retest_he": "לשחק 30 שניות בלי להכות בעולם: שום כרטיס לא נפתח עד סוף העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסיום הוא מסך כחול מלא שמסתיר את העולם ואת הגוש שמילאתי",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/28-end.jpg" },
+        { "type": "still", "ref": "pc/29-after-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:454-456" }
+      ],
+      "child_impact_he": "רגע הסיפוק הוא לראות את הגוש מלא. במקום זה העולם נעלם ומופיע מסך כחול של אפליקציה עם דמות על במה. כלל 19 של בעל המשחק: כרטיס קטן והבניין מאחוריו.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "סיכום ככרטיס צד חצי שקוף, והמצלמה מראה את הגוש המלא מאחוריו.",
+      "retest_he": "צילום הסיום: הגוש והעולם נראים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור בסוף שכבה ובסוף העבודה: המצלמה דווקא מתקרבת",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/22-burst-end-3.jpg" },
+        { "type": "still", "ref": "pc/27-burst-end-8.jpg" },
+        { "type": "code", "ref": "src/game/h132/fill.js:299-300 (film לנקודת w2after הקרובה)" },
+        { "type": "code", "ref": "src/game/h132/fill.js:230-238 (בסגירת שכבה רק הטיה של 8 מעלות)" }
+      ],
+      "child_impact_he": "אחרי 20 מטענים הילד לא רואה את הגוש בתוך העזרה ואת המזבח שגדל. רואה משטח כהה ממלא את המסך, ואז מסך כחול.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בסגירת כל שכבה משיכה קצרה לאחור, ובסוף העבודה תנועה רציפה החוצה עד שרואים את הגוש בעזרה, לפני הסיכום.",
+      "retest_he": "רצף 8 פריימים בסוף: המרחק של המצלמה עולה והגוש כולו בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בכלל בזמן המשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape → reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (Esc רק כשמבט העל פתוח)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה חיצים, רווח או Esc ושום דבר לא קורה. אין דרך לבחור מזחלת או אזור, לסובב מצלמה או לחזור לעבודה מהמקלדת.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "במנהל: חיצים או WASD מסובבים את המצלמה, Esc או רווח מחזירים לעבודה. במשחקון: מקשי 1 עד 5 בוחרים אזור למזחלת הראשונה.",
+      "retest_he": "בדיקת המקשים: כל קבוצה משנה מצלמה או מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום עם הגלגלת המשחק נעצר, ובמחשב אין כפתור חזרה לעבודה",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[0].after.look.play=false, backWayShown=null" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg ('המשחק ממתין · התקרבו כדי להמשיך')" }
+      ],
+      "child_impact_he": "אחרי שלוש תנועות גלגלת העבודה נעצרת. כלל 66 אומר שאפשר להמשיך לשחק קצת מבחוץ. בטלפון מופיע כפתור חזרה, ובמחשב רק טקסט.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:354",
+      "fix_he": "להמשיך את המשחק עד u של כ-0.6, ולהציג את '↩ חזרה לעבודה' גם במחשב.",
+      "retest_he": "גלגלת 3 נקודות החוצה: מטען עוד אפשר להוריד, וכפתור החזרה מוצג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע מהמערכת באמצע גרירה מוריד את המטען כאילו עזבו אותו",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h113/acts.js:45-47 (pointercancel עובר ל-h.up)" },
+        { "type": "code", "ref": "src/game/h132/fill.js:192-197" }
+      ],
+      "child_impact_he": "בטלפון, התראה או מחוות מערכת באמצע גרירה מפילות את הסל לאזור שמתחת לאצבע. בבדיקה המקרה נחסם בכרטיס, ולכן לא נמדד.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h113/acts.js:45",
+      "fix_he": "ב-pointercancel לקרוא ל-act.cancel (המזחלת חוזרת לכבש), לא ל-up.",
+      "retest_he": "touchCancel באמצע גרירה מעל אזור: אין מטען, המזחלת על הכבש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פריים אחד עם משטח שטוח ענק שחוצה את המסך אחרי נחיתה",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/14-burst-hit-5.jpg" },
+        { "type": "code", "ref": "src/game/h132/fill.js:230-238 (המצלמה קופצת 8 מעלות בכל נחיתה)" }
+      ],
+      "child_impact_he": "אם זה קורה גם במכשיר אמיתי, הילד יראה הבהוב של קיר או גג על כל הגוש בכל נחיתה. ייתכן שזה ארטיפקט של צילום בלי כרטיס מסך.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לבדוק בווידאו. אם זה חיתוך של near plane או של מפת צל בזמן הקפיצה, להקטין את הקפיצה או לתקן את הצל.",
+      "retest_he": "וידאו 60fps של 5 נחיתות במחשב: אין משטח זר על המסך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 911 קריאות ציור ו-2.16 מיליון משולשים במחשב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=911, triangles=2160508, geometries=817" },
+        { "type": "measure", "ref": "profiles.phone.load[0]: calls=470, triangles=1092326, pixelRatio=2" }
+      ],
+      "child_impact_he": "פי 2 עד פי 4 מהתקציב הזמני (300 קריאות ו-500 אלף משולשים). בטלפון אנדרואיד פשוט זה עלול להיות איטי. זו אינדיקציה בלבד.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "למדוד במכשיר אמיתי. אם יש פגיעה: לאחד גאומטריות של העזרה ושל הצוותים ולהוריד LOD מחוץ לפריים העבודה.",
+      "retest_he": "FPS במכשיר אנדרואיד בינוני בזמן משחקון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סלי אבנים כמזכרת נשארים ליד התחנה אחרי כל רמה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/world.js:184-207 (keeps: סל אבנים לכל רמה שהושלמה)" }
+      ],
+      "child_impact_he": "כלל 69: בסוף נשאר רק מה שנבנה. הסלים הם כלי עבודה שנשארים. זו החלטה מכוונת (R8), ולכן רק כדאי שבעל המשחק יאשר אותה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h132/world.js:186",
+      "fix_he": "לשאול את בעל המשחק. אם הכלל גובר, להחליף את המזכרת בסימן בתוך המבנה עצמו.",
+      "retest_he": "מבט מלמעלה אחרי 3 רמות: ליד הגוש אין כלים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המצלמה במחשב: הגלגלת מוציאה ומחזירה, כפתור ימני מסתכל סביב, והמצב נשמר (controls.stateLost=false). העבודה נשמרת אחרי כל מטען.",
+    "worst": "הקשה על המזחלת מורידה מטען ונותנת 'מושלם!' בלי לבחור אזור. בנוסף כרטיס טקסט קופץ באמצע הגרירה.",
+    "prototype": "הסוף: המצלמה מתקרבת למשטח כהה, ואז מסך כחול מנותק מהעולם. אין מקלדת.",
+    "needs_live": [
+      "תחושת המשקל של סל גדול מול קטן",
+      "האם קפיצת המצלמה של 8 מעלות בכל נחיתה מפריעה או מבלבלת",
+      "הפריים עם המשטח הזר (pc/14) בווידאו עם כרטיס מסך",
+      "FPS בטלפון אנדרואיד אמיתי (1.09 מיליון משולשים ב-DPR 2)",
+      "ביטול מגע מהמערכת באמצע גרירה",
+      "רמות 2 ו-3 לא צולמו (row time budget), כולל שיירת המזחלות בשעון 5 שניות ברמה 3",
+      "חידוש עבודה אחרי רענון בלי hash (שמירה אמיתית)",
+      "כניסה חוזרת אחרי סיום ו'נסה שוב'"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המצלמה והעכבר עובדים, וההתקדמות נשמרת, אבל הקשה בלי גרירה מורידה מטען ומקבלת 'מושלם!', וכרטיס סיפור קופץ באמצע העבודה וחוסם את המגע. הסוף מתקרב במקום להתרחק ונגמר במסך כחול מנותק מהעולם. אין מקלדת. לא מאושר."
+}

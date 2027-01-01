@@ -1,0 +1,242 @@
+{
+  "row": "s11:chilutzSE1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: הטיה בגרירה על ראש הגוף ומשיכה בלולאה עובדות בעכבר יחיד", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:76-77" },
+        { "test_he": "היד העוזרת (סיבוב המבט סביב הפתח בזמן שההטיה מוחזקת) אפשרית בעכבר", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:75 (רק אצבע שנייה); code:src/game/h113/acts.js:53 (לעכבר מצביע אחד); code:src/game/h109/director.js:173 (אין mouseRight למשחקון, כפתור ימני = מבט של הבמאי)" },
+        { "test_he": "הגלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=10.67, zoomOut=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=31.9; code:src/game/h109/director.js:338 (contextmenu נחסם)" },
+        { "test_he": "מקלדת לפעולות בסיס (חזרה לעבודה, הטיה, משיכה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (Esc רק במבט העל)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים לאורך כל המשיכה", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:63,67 + chilutz-model.js:17 (מצלמה קבועה, הלולאה עולה ~120px לכל טפח בחלון 900, צריך 5 טפחים); still:pc/08-play-chil-freed.jpg (ראש החבל ב-y≈175); still:pc/11-play-mid.jpg (הלולאה לא נראית). הערכה, דורש בדיקה חיה" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "measure:profiles.pc.dom.controls gm-db font=10.5 flags small-font,tight-gap" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום החוצה המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (לוח בהיר ענק מכסה כחצי מהפריים, הקרן נקודה של ~70px, אין הר ואין שמיים)" },
+        { "test_he": "צלילת המצלמה לתוך הקרן החלולה בסוף לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/12-play-chil-dive.jpg; code:src/game/h134/chilutz.js:115 (מצלמה 0.93 מעל הרצפה); code:src/main.js:1133 (near=1.5 בזמן משחקון); measure:stills[12].cam.dist=1.21" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע (בתחילת העבודה)", "result": "pass", "evidence": "still:pc/02-ready.jpg (הגוף כ-25% מהרוחב, ראש ויד־רמז ברורים)" },
+        { "test_he": "נקודות המגע נראות לאורך המשחק", "result": "fail", "evidence": "still:pc/09-play-early.jpg, pc/10-hit.jpg, pc/11-play-mid.jpg (הילה לבנה מכסה את הגוף והחבל בשלושה צילומים רצופים)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:150 (X.kohen(false)); still:pc/02-ready.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:81 (home רק מהיד העוזרת)" },
+        { "test_he": "אחרי סיבוב או מבט חלקי יש דרך ברורה לחזור", "result": "fail", "evidence": "measure:profiles.pc.controls.cameraReturned=false; still:pc/06-after-keys.jpg (אין כפתור 'מבט רגיל' בפריים, Esc לא החזיר)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "measure:bursts.end steps cam.dist 3.1→4.03; still:pc/18-burst-end-6.jpg; code:src/game/h134/chilutz.js:125" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h134/chilutz-model.js:44-63 (אין פיזיקה: ההטיה והעלייה הן מספרים, הגוף לא נוגע בקירות)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/02-ready.jpg; code:src/game/h134/chilutz.js:134" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h134/chilutz-model.js:47-51 (רק ברמה 2 יש איחור ותנופה; ברמות 1 ו-3 ההטיה מיידית). דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h134/chilutz-model.js:57-61 (כל נקודה משתחררת בכל כיוון שמוחזק 0.5 שנ' בטווח 30°; סיבוב איטי במעגל ב-60–100% משחרר את כולן בלי לקרוא את פס האור)" },
+        { "test_he": "ניסיונות ניצול גנריים לא מתגמלים", "result": "pass", "evidence": "measure:exploit.anyGain=false (spam-taps, drag-outside, cancel-mid-action, camera-during-action)" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:23,27 (BOOK.s11.horns[c]); still:pc/15-burst-end-3.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה (קרן חלולה)", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:123 (HC.cored=1 + save); code:src/game/h134/world.js:60-64; still:pc/21-end-budget.jpg (החלל השחור בקרן)" },
+        { "test_he": "נשאר אחרי טעינה מחדש", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].progressKept=false — אבל קישור עם # מוחק את השמירה (shared.md §1), כך שהבדיקה לא תקפה" },
+        { "test_he": "הכלים יורדים בסוף ורק מה שנבנה נשאר (כלל 69)", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:177-181 (החבל, הלולאה, הפסים, החרוזים והאבק יורדים עם root); code:src/game/h134/world.js:68,73 (המסגרת והסל רק לפני האריזה); still:pc/14-burst-end-2.jpg..pc/21-end-budget.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:33-35,169 (keep כל שנייה, load ממשיך מהגובה הבטוח)" },
+        { "test_he": "אין תגמול כפול בכניסה חוזרת", "result": "unknown", "evidence": "measure:edge.reentry חסר (לא צולם)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/13-burst-end-1.jpg → pc/14-burst-end-2.jpg" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא מכפילות", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.hits=0 (ההקשות רק דילגו על הצלילה, chilutz.js:73; +200 הוא בונוס 3 כוכבים פעם אחת)" },
+        { "test_he": "עזיבת אצבע וביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag,cancel-mid-drag].stuck.pointersStillDown=0; code:src/game/h134/chilutz.js:173" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true (השמירה נמחקת בגלל ה-#, לא נבדק המשך)" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא מתגמלת פעמיים", "result": "unknown", "evidence": "measure:edge.reentry חסר; edge.miss.how='skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשיכה בחבל: הלולאה בורחת מהפריים לפני שהגוף יוצא",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz.js:63 (שוט קבוע, לא עוקב אחרי הגוף)" },
+        { "type": "code", "ref": "src/game/h134/chilutz.js:67 (מקום הלולאה עולה עם rise)" },
+        { "type": "code", "ref": "src/game/h134/chilutz-model.js:17 (גובה מסך = 6 טפחים, יציאה ב-5)" },
+        { "type": "still", "ref": "pc/08-play-chil-freed.jpg (ראש החבל ב-y≈175 מתוך 900)" },
+        { "type": "still", "ref": "pc/11-play-mid.jpg (הגוף עלה, הלולאה לא בפריים)" },
+        { "type": "code", "ref": "tools/p134-chil.cjs:24 (הרובוט תופס את הלולאה דרך הקוד, גם מחוץ למסך: אף פעם לא נבדק שאפשר להגיע אליה)" }
+      ],
+      "child_impact_he": "הילד מושך, משחרר ורוצה לתפוס שוב. אחרי טפח וחצי בערך הלולאה מתחת לפס המטרה או מעל קצה המסך, והוא לא מוצא במה לאחוז. הוא תקוע עם גוף חצי בחוץ ולא יודע שצריך להרים מבט בכפתור ימני.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "המצלמה עולה עם הגוף (track על גובה הלולאה), או שהמשיכה תופסת בכל מקום מעל ראש הגוף ולא רק על הלולאה.",
+      "retest_he": "בעכבר אמיתי ב-1600×900 ובטלפון 800×360: משיכה יד אחר יד עד 5 טפחים בלי מבט צדדי; הלולאה בפריים ולא מתחת ל-HUD בכל רגע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב אין יד עוזרת: אי אפשר לסובב את המבט סביב הפתח, ופסי האור תלויים בזווית שלא משתנה",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz.js:75,81 (A.yaw זז רק מאצבע שנייה בזמן שהראשונה מחזיקה)" },
+        { "type": "code", "ref": "src/game/h113/acts.js:53 (עכבר = מצביע אחד)" },
+        { "type": "code", "ref": "src/game/h109/director.js:173 (כפתור ימני הולך למבט של הבמאי, אין act.mouseRight)" },
+        { "type": "code", "ref": "src/game/h134/chilutz.js:137-139 (שקיפות הפס מחושבת מ-A.yaw ולא מהמצלמה האמיתית)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.turnDeg=31.9" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 הפס נראה רק מהצד שלו. בעכבר אין דרך לסובב את המבט של המשחקון; אם הילד מסובב בכפתור ימני, המצלמה זזה אבל הפסים נדלקים לפי הזווית הישנה. מה שהוא רואה לא תואם את מה שקורה. נשארים לו רק החרוזים השחורים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h113/acts.js:53",
+      "fix_he": "act.mouseRight למשחקון: כפתור ימני מוחזק = היד העוזרת (מסובב את A.yaw), או לגזור את A.yaw מהמצלמה בפועל; מקשי חצים לסיבוב.",
+      "retest_he": "רמה 3 בעכבר בלבד: למצוא את שלוש הנקודות לפי הפס, והפס נדלק בצד שהמצלמה רואה אחרי מבט ימני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקיפה: סיבוב במעגל משחרר את כל הנקודות בלי לחפש",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz-model.js:57-61 (שחרור בכל כיוון שמוחזק 0.5 שנ' בטווח 30°, ב-60% ומעלה)" },
+        { "type": "code", "ref": "src/game/h134/chilutz-model.js:54 (שפשוף רק מעל 100%)" }
+      ],
+      "child_impact_he": "ילד בן 13 מגלה מהר שמספיק לגרור לאט במעגל במרחק קבוע מהראש (בערך 60–85 פיקסלים). כל הנקודות משתחררות בלי לקרוא את פס האור, ועם 3 כוכבים. החיפוש, שהוא כל האתגר, נעלם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רק נקודה אחת משתחררת בכל הטיה: הכיוון ננעל בתחילת ההחזקה, או שהטיה לכיוון לא נכון מוסיפה מתח ושפשוף ליד נקודה תפוסה.",
+      "retest_he": "בוט שגורר במעגל ב-0.8 במשך 6 שניות ברמה 3: לא כל הנקודות משתחררות, או שיש שפשוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילת הפרס לתוך הקרן נחתכת במישור הקרוב: רואים לוח וקירות ולא את החלל",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-play-chil-dive.jpg" },
+        { "type": "code", "ref": "src/game/h134/chilutz.js:115 (מצלמה 0.93 מעל הרצפה, FOV 60)" },
+        { "type": "code", "ref": "src/main.js:1133 (closeCam: camera.near=1.5)" },
+        { "type": "measure", "ref": "profiles.pc.stills[12-play-chil-dive].cam.dist=1.21" }
+      ],
+      "child_impact_he": "רגע השיא (הקרן חלולה, האור למעלה, הקירות שבנה) נראה כמו תמונה שבורה: לוח בהיר גדול ופינות כהות. הילד לא מבין מה הוא רואה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:1133",
+      "fix_he": "בזמן שוט קרוב להוריד את near ל-0.05 (או לפי מרחק השוט), ולבדוק בכל שוט של משחקון שהמרחק למטרה גדול מ-near.",
+      "retest_he": "צילום הצלילה: רצפת הקרן, ארבעת הקירות הפנימיים והפתח המואר נראים שלמים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה מראה לוח ענק בחזית ולא את העולם",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:146 (המצלמה נסוגה d0*(1+3.2u)+40u בלי בדיקת חסימה)" }
+      ],
+      "child_impact_he": "גלגלת החוצה ולא רואים איפה אני: חצי מסך לוח אפור, הקרן נקודה קטנה, אין הר ואין שמיים.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:146",
+      "fix_he": "בדיקת חסימה במבט החוצה (קרן מהמטרה אל המצלמה, להרים או לסובב לצד פנוי כמו figgate).",
+      "retest_he": "5 ו-10 חריצי גלגלת: המטרה והמזבח בפריים, שום משטח לא מכסה יותר מ-15% מהמסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הילה לבנה מכסה את הגוף והחבל לאורך המשחק",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-play-early.jpg" },
+        { "type": "still", "ref": "pc/10-hit.jpg" },
+        { "type": "still", "ref": "pc/11-play-mid.jpg" }
+      ],
+      "child_impact_he": "אחרי ההצלחה הראשונה המרכז לבן לגמרי. הילד לא רואה את ראש הגוף, את הלולאה או את פס האור, שהוא הרמז היחיד לכיוון.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לבדוק אם המקור הוא ההבזק של juice או הזוהר של חומר y11light עם bloom; לקצר ולהרחיק מהחפץ הפעיל.",
+      "retest_he": "רצף פריימים מההצלחה: אחרי 0.5 שנ' של זמן משחק ראש הגוף והלולאה נראים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין מקלדת, Esc לא מחזיר ממבט חלקי, ואין כפתור חזרה בפריים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false; cameraReturned=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (Esc רק כשמבט העל פתוח)" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה Esc או רווח כדי לחזור, ולא קורה כלום. המצלמה נשארת רחוקה פי 2.7 והגוף קטן.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "Esc ו-Home מחזירים מכל מבט; חצים או A/D מסובבים; כפתור 'מבט רגיל' גלוי בכל מבט חלקי.",
+      "retest_he": "אחרי גרירה ימנית: Esc מחזיר ל-dist 3.1; הכפתור נראה בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי HUD העליונים בגופן 10.5px וצפופים",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls gm-db font=10.5 flags small-font,tight-gap" }
+      ],
+      "child_impact_he": "שורת כפתורים זעירה שנראית כמו אפליקציה מוגדלת.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "במחשב להגדיל את התוויות ל-13px לפחות ולהוסיף מרווח 8px.",
+      "retest_he": "dom.smallFonts=0 בפרופיל pc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: calls 362–415, triangles 1.77M–2.13M" },
+        { "type": "measure", "ref": "profiles.phone.load: calls 195, triangles 887K" }
+      ],
+      "child_impact_he": "לא ידוע: ייתכנו קפיצות בטלפון חלש.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק LOD ו-culling לעולם בזמן משחקון קרוב (FOV 22: רוב העולם מחוץ לפריים).",
+      "retest_he": "מדידת FPS במכשיר אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ובדוק: נקודות קבועות לכל פינה ורמה, שמירה כל שנייה עם המשך מהגובה הבטוח, והכלים (חבל, לולאה, פסים) יורדים בסוף ונשארת קרן חלולה מהשמירה. ניסיונות הניצול הגנריים לא נתנו כלום.",
+    "worst": "במחשב חסרות שתי ידיים: אין דרך לסובב את המבט של המשחקון בעכבר, והלולאה בורחת מהפריים באמצע המשיכה. בנוסף, סיבוב במעגל עוקף את כל החיפוש.",
+    "prototype": "הצלילה לתוך הקרן נחתכת במישור הקרוב, מבט הזום החוצה חסום בלוח, וההילה הלבנה מכסה את החפץ. הגוף עצמו הוא קופסה כהה, והמשחק עבר בבוט ולא בעכבר אמיתי.",
+    "needs_live": [
+      "משיכה יד אחר יד בעכבר אמיתי עד היציאה: האם הלולאה נשארת בהישג",
+      "מקור ההילה הלבנה ומשכה בזמן משחק אמיתי",
+      "תחושת המשקל של הגוף מאבן ברמה 2",
+      "כניסה חוזרת אחרי סיום ורענון עם שמירה קיימת (בלי # שמוחק)",
+      "FPS במכשיר עם העומס הנמדד",
+      "רמות 2 ו-3 במחשב: האם ילד מוצא את הנקודות בלי היד העוזרת"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המודל והשמירה טובים והכלים יורדים כנדרש, אבל במחשב השליטה חסרה: אין יד עוזרת בעכבר, והלולאה כנראה בורחת מהפריים במשיכה. המצלמה חותכת את צילום הפרס ואת מבט הזום, ויש עקיפה בסיבוב מעגלי. לא מאושר."
+}

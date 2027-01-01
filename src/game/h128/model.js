@@ -296,7 +296,9 @@ export function akkoStep(s, inp = {}, dt = 1 / 60) {
     const ry = ringY(s.t), hx = +inp.hx || 0, hy = Number.isFinite(inp.hy) ? inp.hy : 9;
     const near = Math.hypot(hx, hy - ry) <= AKKO.HOOK_R;
     if (near && !s.inR) { s.tries++; if (ry > 0) { s.phase = 'hoist'; s.ev.push({ e: 'hook', first: s.tries === 1 }); } else s.ev.push({ e: 'miss' }); }
-    s.inR = near ? 1 : 0;
+    // ── gal6 ── (a hook held at the ring's place takes it as it comes up out of the water: waiting there is the right thing to do)
+    else if (near && s.inR && ry > 0 && s.ryWas <= 0) { s.tries = Math.max(1, s.tries); s.phase = 'hoist'; s.ev.push({ e: 'hook', first: s.tries === 1 }); }
+    s.ryWas = ry; s.inR = near ? 1 : 0;
     return s;
   }
   if (s.phase === 'hoist') {
@@ -346,6 +348,7 @@ export const CAP = Object.freeze({
   REST: 0.2,                        // fatigue falls this much a second on a wedge (full rest in 5 s)
   GRACE: 4,                         // at full fatigue they hold this long; then they let it down to the last wedge
   DOWN: 0.6, RUN: 3,                // braked down; running back when a strand parts
+  ARM_V: 0.7, ARM_D: 0.9,
   WEDGE_V: 0.15, WEDGE_D: 0.5,      // the wedge drops only this slow and this near a notch (amot/s, amot)
   L: RMP.sledge.L, TAIL0: RMP.sledge.tail,
 });
@@ -411,8 +414,9 @@ export function capStep(s, inp = {}, dt = 1 / 60) {
   for (let i = 0; i < NOTCH_D.length; i++) { const nd = NOTCH_D[i]; if (s.d - s.v * dt < nd && s.d >= nd) { if (s.quietRun && s.segFrom < nd - 6) s.ev.push({ e: 'quiet', notch: i }); s.quietRun = 1; s.segFrom = nd; } }
   // the tap on the wedge man
   if (inp.tap) {
-    const i = NOTCH_D.findIndex((nd) => Math.abs(s.d - nd) <= CAP.WEDGE_D);
-    if (i >= 0 && Math.abs(s.v) < CAP.WEDGE_V) {
+    // (inp.arm: the wedge was called for on the way: the men brace and it goes in within ARM_D of the notch, still rolling slowly)
+    const i = NOTCH_D.findIndex((nd) => Math.abs(s.d - nd) <= (inp.arm ? CAP.ARM_D : CAP.WEDGE_D));
+    if (i >= 0 && Math.abs(s.v) < (inp.arm ? CAP.ARM_V : CAP.WEDGE_V)) {
       s.wedge = s.lastWedge = i; s.d = NOTCH_D[i]; s.v = 0; if (!s.rests.includes(i)) s.rests.push(i); s.ev.push({ e: 'wedge', notch: i });
       if (i === NOTCH_D.length - 1) { s.done = 1; s.ev.push({ e: 'top' }); }
     } else s.ev.push({ e: 'clack' });

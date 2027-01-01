@@ -1,0 +1,215 @@
+{
+  "row": "b160:b164=zahav1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-112 + src/game/h160/act-stations4.js:117-125 (כפתור ימני על הרשת מטאטא בדיוק כמו שמאלי, אין בדיקת כפתור)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה, בדרך לתחנה); בתוך המשחקון רק מהקוד: src/game/h109/director.js:390-398, לא נבדק בפועל" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:154-158 (קנבס h109-ui מעל הכול, התפריט נחסם אבל המבט לא מתחיל, shared.md §2)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space].reacted=false; code: אין keydown ב-act3d.js ולא ב-act-stations4.js; director.js:399 רק Esc ממבט העל" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כפתור עגול 'חופנים' בפינה), still:pc/01-open.jpg (ג'ויסטיק מגע 'גררו כאן כדי ללכת' בעכבר)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes נעשו במצב walk ולא בתוך המשחקון; בקוד הגלגלת עובדת במשחקון (director.js:390), הצביטה חסומה בקנבס act3d (shared.md §2)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, בלי תקיעה ובלי חיתוך", "result": "unknown", "evidence": "guess: אין צילום של זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg (המזבח כ-20% מהרוחב); code:src/game/h160/act-stations4.js:106 (תא 44px במחשב, 13.75px בטלפון 800×360: רשת של 110px)" },
+        { "test_he": "הכוהן לא מסתיר את העבודה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (אין כוהן בפריים כלל, ראה ממצא)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:114 (cam קבוע ZA.cam)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:134 (ding של משטח: ניצוצות ומילה, בלי X.shot)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:143-155 (הטאטוא על רשת 8×8 מצוירת בדו־ממד, לא על המזבח התלת־ממדי); code:act-stations4.js:127 (תנועה שמדלגת על תאים לא נוגעת בהם)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:115 + src/places.js:38 (הטני ב-x+0.8 ברדיוס 0.3, המזבח ברוחב 1: הטני כולו מחוץ לגג המזבח, באוויר); still:pc/07-play-early.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: אין צילום משלב הטאטוא; דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h160/m-zahav.js:47-66,91-95 (מהיר = 60% מהאפר לרצפה, ניקוד רצפה 10 במקום 40; גרגר = שריטה; טני מלא נשפך). בלי זהירות: 90/120 = שני כוכבים לכל היותר" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg (רצפת ההיכל והשולחן ברקע); code:src/game/world/grid.js:2411" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h160/world160.js:14-16 (sync10 לא כולל את zahav: לא נשאר שום סימן לעבודה)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם הטני, משטח האפר והכוהן מוסר; quiet(false)). אין צילום סיום: הרובוט לא סיים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:137 + kit160.js (שמירה באמצע ב-sweep וב-ding); plan160.js:172 מוחק בסיום. משיכות בין צלצולים אובדות" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h109/director.js:1013 (ending), kit160.js (ended), act3d.js:100 (A.finished)" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:143 (בשלב הטאטוא לוח דו־ממדי מצויר מעל העולם במרכז המסך)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone זהה" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/h160/m-zahav.js:33-38 (scoop רק בשלב scoop), kit160.js claim מחזיר null כש-D.done" },
+        { "test_he": "עזיבת אצבע / יציאה מהרשת באמצע גרירה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel→up), m-zahav.js:68-80 (הערימה נשארת בתא האחרון)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב, בדרך לתחנה: אין זום בגלגלת, אין מבט בכפתור ימני, ואין הליכה במקלדת",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys[arrows/wasd/space].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg, pc/06-after-keys.jpg (זהים ל-02-ready)" },
+        { "type": "code", "ref": "src/game/index.js:1484 (הגלגלת רק נרשמת), src/game/h109/director.js:390-391 (גלגלת רק בתוך משחקון)" }
+      ],
+      "child_impact_he": "ילד בן 12 במחשב מגלגל, לוחץ ימני ומקיש חיצים, ושום דבר לא זז. כדי ללכת למזבח הוא צריך לגרור ג'ויסטיק מגע עם העכבר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:11 + src/game/h109/director.js:390",
+      "fix_he": "במצב הליכה: גלגלת לזום, גרירה ימנית למבט, WASD וחיצים להליכה.",
+      "retest_he": "במחשב 1600×900: גלגלת, ימני וחיצים במצב הליכה מזיזים את המצלמה ואת הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון כפתור ימני לא מסתכל סביב; על הרשת הוא מטאטא כמו שמאלי",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (claim בלי בדיקת e.button)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-158 (קנבס h109-ui על כל המסך; director onPtr מדלג עליו, shared.md §2)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:117-125" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ובמקום זה מזיז אפר ואולי מעיף אותו לרצפה. מבט סביב (כלל 61) לא קיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור ימני תמיד עובר למבט של הבמאי ולא נתפס בידי המשחקון.",
+      "retest_he": "גרירה ימנית בשלב הטאטוא: המצלמה מסתובבת, האפר לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בתוך המשחקון, והממשק הוא כפתורי מגע עגולים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:141,156-157 (חופנים, רחב/צר, צפון/דרום: עיגולים בפינות)" }
+      ],
+      "child_impact_he": "במחשב מרגיש כמו אפליקציית טלפון מוגדלת: לוחצים על עיגול גדול בפינה במקום מקש.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js:23 bigBtn",
+      "fix_he": "מקשים: רווח = חופנים, Shift או גלגלת = רחב/צר, A/D = צד המגן ברמה 3, עם תווית מקש ליד הכפתור.",
+      "retest_he": "משחק שלם במחשב רק בעכבר ומקלדת, בלי ללחוץ על עיגולי הפינות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הרשת זעירה: תאים של 14px, וסף ה'לאט' 36px לשנייה",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:106 (ZCELL = min(44,(H-250)/8) → 13.75 ב-360)" },
+        { "type": "code", "ref": "src/game/h160/m-zahav.js:18 (FAST 2.6 תאים לשנייה: 114px/s במחשב, 36px/s בטלפון)" }
+      ],
+      "child_impact_he": "בטלפון לרוחב כל המזבח הוא ריבוע של 110px; אצבע מכסה כמה תאים, הקשה על גרגר (14px) כמעט בלתי אפשרית, וכל תנועה רגילה 'מהר מדי'. הקושי תלוי בגובה המסך ולא במיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גודל תא מינימלי 40px (להשתמש ברוחב המסך), וסף מהירות בפיקסלים לפי גודל האצבע ולא בתאים.",
+      "retest_he": "בטלפון 800×360: רשת לפחות 300px, הקשה על גרגר מצליחה, טאטוא איטי רגיל לא נחשב מהיר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מה שהשחקן מנקה הוא לוח צבעים דו־ממדי, והטני בעולם הוא גליל חשוף",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:143-155 (A.rr של תאים על קנבס שקוף, לא על המזבח)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:115 (S.tani = A.cyl 12 צלעות, חומר אחיד; S.alt = קופסה 1×0.06×1)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (התוף החום־כהה ליד המזבח)" }
+      ],
+      "child_impact_he": "הילד לא מטאטא את מזבח הזהב אלא ריבועים צבעוניים שצצים מעליו. הטני נראה כמו פח מתומן כהה. אין צילום של שלב הטאטוא, ההוכחה לרשת היא מהקוד.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:123 (A.rr), :55 (A.cyl)",
+      "fix_he": "אפר כשכבת טקסטורה או חלקיקים על גג המזבח התלת־ממדי, והטני כדגם כלי זהב אמיתי.",
+      "retest_he": "צילום משלב הטאטוא: האפר על המזבח עצמו, הטני נראה ככלי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטני מרחף באוויר ליד המזבח",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:115 (x = ZA.x + 0.8, רדיוס 0.3, גובה גג המזבח)" },
+        { "type": "code", "ref": "src/places.js:38 (GOLD_ALTAR w: 1 → הגג עד x+0.5)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "כלי עומד באוויר ליד המזבח, בלי שום דבר תחתיו. ילד בן 12 קולט את זה מיד.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להניח את הטני על הגג (x+0.25) או על הרצפה, או ביד הכוהן.",
+      "retest_he": "צילום מהמצלמה ומהצד: הטני נוגע במשטח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד ישר מתחת למצלמה ולא נראה בזמן העבודה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2411 (stand x+2.2,z+1.6; cam eye x+2.4,z+1.6)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/09-end-budget.jpg (אין כוהן בפריים)" }
+      ],
+      "child_impact_he": "אין מי שעושה את העבודה; המזבח מנקה את עצמו. מנוגד לכלל 12 (הכוהן תמיד נראה) ולכלל 13 (בצד).",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להזיז את עמדת הכוהן לשליש השמאלי של הפריים, או את המצלמה אחורה ולצד.",
+      "retest_he": "צילום משחק: הכוהן שלם בשליש השמאלי והמזבח פנוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור כשמשטח נקי",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:134 (ding: צליל, ניצוצות, מילה, בלי X.shot)" } ],
+      "child_impact_he": "שלושה צלצולים בלי רגע של 'תראו מה עשיתי' בעולם (כלל 18).",
+      "systemic": true, "layer": "camera", "shared_code": null,
+      "fix_he": "ב-ding: משיכה קצרה לאחור וחזרה.",
+      "retest_he": "רצף פריימים סביב ding: המצלמה יוצאת וחוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תנועה שמדלגת על תאים לא נוגעת בהם",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-stations4.js:127 (pass רק על התא החדש, בלי מילוי תאי הביניים)" } ],
+      "child_impact_he": "באלכסון או בתנועה שמדלגת תא, נשאר אפר בתאים שהעכבר עבר מעליהם, וזה מרגיש כמו קליק שאבד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לעבור על כל התאים בקו בין שתי הנקודות (Bresenham).",
+      "retest_he": "גרירה אלכסונית: כל תא בדרך מתנקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המזבח הנקי לא משאיר סימן בעולם",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/world160.js:14-16 (sync10 בלי zahav)" } ],
+      "child_impact_he": "אחרי העבודה אין שום הבדל בעולם (למשל טני מלא ליד המזבח) שמראה מה נעשה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להוסיף ל-sync10 את הטני המלא שהונח בצד אחרי הדישון.",
+      "retest_he": "אחרי סיום ואחרי טעינה: רואים את הסימן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב לנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls 173, triangles 1036528" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls 323, triangles 2069750" }
+      ],
+      "child_impact_he": "פי 2 מתקציב המשולשים בנייד. ייתכן שהטלפון של הילד יאט; אין הוכחה.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק בטלפון אנדרואיד אמיתי; להסתיר את מה שמחוץ להיכל בזמן המשחקון.",
+      "retest_he": "מדידת FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הטאטוא עצמו הגון: מהיר מעיף אפר, גרגר שורט, טני מלא נשפך, ואי אפשר לקבל שלושה כוכבים בלי זהירות (m-zahav.js:47-95). אין שגיאות קונסול.",
+    "worst": "השליטה במחשב: אין גלגלת, ימני או מקלדת בדרך לתחנה, ובתוך המשחקון ימני מטאטא במקום להסתכל. בטלפון הרשת 110px ולא ניתנת למשחק.",
+    "prototype": "הטאטוא הוא לוח ריבועים דו־ממדי מעל העולם, הטני גליל חשוף שמרחף, והכוהן לא נראה.",
+    "needs_live": ["שלב הטאטוא כולו (הרובוט לא עבר את שלב החפינה במחשב)", "רמות 2 ו-3 (דולגו)", "רענון וכניסה חוזרת (דולגו)", "זום וסיבוב בתוך המשחקון", "תחושת המהירות 'לאט' בעכבר ובאצבע", "FPS בטלפון אמיתי"]
+  },
+  "sources_flags": [
+    { "claim_he": "רמה 3: רוח מהשער הפתוח שמעיפה את האפר מהמזבח הפנימי, והכוהן מגן בגופו", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'. בקוד (m-zahav.js:13) אין מקור לרוח בהיכל", "verified": false },
+    { "claim_he": "גרגר גחלת ששורט את הזהב", "rule_or_source": "כלל 37; m-zahav.js:10 בלי מקור", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם מודל טאטוא טוב, אבל במחשב אין זום, מבט או מקלדת בדרך לתחנה, ובתוך המשחקון הכפתור הימני מטאטא. הטאטוא הוא לוח דו־ממדי מעל העולם, הטני מרחף והכוהן לא נראה; בטלפון הרשת זעירה. הרובוט לא עבר את שלב החפינה, ולכן הטאטוא, הרמות ומצבי הקצה דורשים בדיקה חיה."
+}

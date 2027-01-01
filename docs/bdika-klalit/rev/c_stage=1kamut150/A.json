@@ -1,0 +1,210 @@
+{
+  "row": "c:stage=1kamut150",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul150/screens.js:198 (מסך ניהול DOM, כפתורים הם הדרך הנכונה כאן)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.buttons = 'חזור' 46x44, 'בקע אבן' 221x42, 'בנה נדבך' 221x42 (small44=2); code:src/game/nihul150/screens.js:67 min-height:42px" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul150/screens.js:198-209 (אין גרירה במסך)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, zoomOut=false; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0, nextTapTaken=true" },
+        { "test_he": "שום תוכן חשוב לא מוסתר / HUD לא מכסה", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.scrollers[b41-body] sh=424 ch=302 (3 מתוך 9 כרטיסים מתחת לקצה, בלי סימן גלילה); still:phone/02-ready.jpg" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הכפתורים באמצע המסך (x 29–511, y 201–243) ב-800×360; דורש בדיקה חיה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד-רמז", "result": "fail", "evidence": "still:phone/02-ready.jpg (אין שורת הוראה ואין יד; רק כותרת 'כתב הכמויות' ו-6 כרטיסים)" },
+        { "test_he": "ההדגמה/הכפתור זהים למה שקורה", "result": "fail", "evidence": "still:phone/08-hit.jpg (לחיצה על 'בקע אבן' הובילה ל'מותחים חבל'); code:src/game/h109/director.js:1087-1089 goKind חוזר ל-goTo() כשהשלב לא walk או שהעבודה לא פתוחה, בלי הודעה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (הכרטיס הראשון 'סלע לבקוע · חסרים 1' בלי כפתור; בכרטיס החומה כתוב 'בקע אבן'); code:src/game/nihul150/model.js:199 + screens.js:211-214 (דגל הסלע במצב free → אין כפתור)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "החוסר/הנעילה נראים וברור לאן לתקן", "result": "fail", "evidence": "still:phone/02-ready.jpg ('🔒 נפתח בהמשך' בלי מה פותח; 'חסרים 8' בלי למה); code:src/game/nihul150/screens.js:205 (אין 'למה תקוע?' למרות screens.js:9)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul150/index.js:45-50 goFix סוגר את המסך ויוצא לעבודה תוך 240ms" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:198-215 (אין טיימר ואין ניקוד)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/base141/ui.js:201 כפתור 'חזור' בכל מסך; measure:edge.cases[rapid-taps].stuck.nextTapTaken=true" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg; still:phone640/02-ready.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.smallFont12=0" },
+        { "test_he": "מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:63,66 (כותרת כרטיס 15px, '0 מתוך 7' 12px, מצב 12.5px); screens.js:60 שורת החומרים 13px" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:68 .shut{opacity:.55}, :60 .off{opacity:.5}; still:phone/02-ready.jpg (שורת 'נפתח בהמשך' ו'יגיעו בהמשך' חיוורות על כחול)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:205 (חוסר כתוב 'חסרים N', סיום '✓ הושלם', נעילה '🔒')" },
+        { "test_he": "בלי הבהוב מהיר / טקסט חתוך", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.clippedText=[]; code:src/game/nihul150/screens.js:61-68 (אין אנימציה במסך)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg ('כתב הכמויות', 'נדבכי חומה', 'מילוי העמק (אמות)', 'דרום־מערב', 'במחסן' — שפת קבלן)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:206 (כרטיס = טקסט ופס בלבד, בלי ציור של סלע/נדבך/עמק ובלי מפה לכיוונים); still:phone/02-ready.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ומניפולציה", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:198-215" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכפתור 'בקע אבן' מוביל לעבודה אחרת (מתיחת חבל) בלי מילה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-hit.jpg" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.decision.pressed='בקע אבן' → שורה 'מותחים חבל: געו ביתד הראשונה…'" },
+        { "type": "code", "ref": "src/game/h109/director.js:1086-1093" }
+      ],
+      "child_impact_he": "הילד בחר לבקוע אבן, והמשחק שלח אותו ליתדות וחבל. הוא חושב שלחץ לא נכון או שהמשחק התבלבל.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/h109/director.js:1086 (goKind, משמש את כל מסכי הניהול והבסיס)",
+      "fix_he": "כשאי אפשר לקחת את העבודה שנבחרה: הודעה קצרה 'קודם מותחים חבל' לפני היציאה, או להציג בכתב הכמויות רק עבודות שאפשר לקחת עכשיו.",
+      "retest_he": "לפתוח את המסך בתחילת שלב 1 ובמצב הליכה, ללחוץ 'בקע אבן', ולבדוק שמגיעים לבקיעה או שרואים הסבר למה לא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העבודה הראשונה (סלע לבקוע) בלי כפתור, והכפתורים בכרטיסים האחרים נקראים בשם של עבודה אחרת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/model.js:193-199" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:210-214" }
+      ],
+      "child_impact_he": "הכרטיס הימני, הראשון שהילד קורא, אומר 'חסרים 1' ואין מה ללחוץ. בכרטיס 'נדבכי חומה' כתוב 'בקע אבן' ובכרטיס 'מילוי העמק' כתוב 'בנה נדבך'. בלי 'כי' הילד לא מבין את השרשרת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "כפתור 'קח משימה' בכרטיס הסלע; בכרטיס חסום כפתור עם סיבה קצרה ('קודם: בוקעים אבן') ונגיעה שמסבירה, כמו שהאיפיון מבקש 'בדוק חוסר'.",
+      "retest_he": "צילום טלפון של המסך בתחילת שלב 1: בכל כרטיס פתוח שחסר בו משהו יש פעולה, והשם שלה מסביר את הקשר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפת קבלן בלי המחשה: 'כתב הכמויות', נדבכים, אמות, דרום־מערב",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/model.js:151-157" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'כתב כמויות' או 'אמה', ולא יודע איפה 'דרום־מערב' בהר. הוא רואה תשעה מלבנים כחולים עם מספרים וסוגר.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/nihul150/model.js:146 (גם base141/index.js:44-46)",
+      "fix_he": "ציור קטן בכל כרטיס (סלע, שורת אבנים, עמק מתמלא), מפת הר זעירה שמסמנת את האזור, ושם ידידותי מתחת לכותרת ('מה עוד צריך לבנות').",
+      "retest_he": "ילד 8–9 בלי הסבר: מצביע על הכרטיס שאומר מה לבנות עכשיו ואיפה זה בהר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתורי הפעולה 42px וכפתור החזרה 44px, מתחת ל-48",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.buttons: 'חזור' 46x44, 'בקע אבן' 221x42, 'בנה נדבך' 221x42" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:67" }
+      ],
+      "child_impact_he": "אצבע של ילד על טלפון קטן מפספסת את הקצה של הכפתור, בעיקר את כפתור החזרה בפינה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:201 (כפתור החזרה b41-x בכל מסכי הבסיס)",
+      "fix_he": "גובה מינימלי 48px לכפתורי הכרטיס ו-48x48 לכפתור החזרה.",
+      "retest_he": "meta.json: small44=0 ואין כפתור מתחת ל-48 במסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המספרים החשובים זעירים בטלפון: '0 מתוך 7' ב-12px, הכותרות 15px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:63-66" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "המידע שבשבילו נכנסים למסך (כמה נבנה מתוך כמה) הוא הטקסט הקטן ביותר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul150/screens.js:60-68",
+      "fix_he": "מידע חיוני 16px ומעלה בנייד; פחות כרטיסים בשורה, או כרטיס גבוה יותר.",
+      "retest_he": "מדידת גופנים בפרופיל phone: כותרת, התקדמות ומצב 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיסים נעולים אומרים 'נפתח בהמשך' בלי מה פותח אותם",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:205" }
+      ],
+      "child_impact_he": "חצי מהמסך אפור ונעול, והילד לא יודע מה לעשות כדי לפתוח. זה נראה כמו קיר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul150/model.js:198 (lockWhy כבר קיים לדגלים ולא מוצג כאן)",
+      "fix_he": "להראות את lockWhy בכרטיס הנעול ('נפתח כשמסיימים את דרום־מערב').",
+      "retest_he": "צילום טלפון: לכל כרטיס נעול יש שורה שאומרת מה פותח אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון שלושה מתוך תשעה כרטיסים מתחת לקצה המסך בלי סימן שיש עוד",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.scrollers[b41-body] sh=424 ch=302" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד לא יודע שיש עוד אזורים (צפון, מזרח). האיפיון מבקש 5–7 שורות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לקבץ לפי אזור (אזור פתוח אחד מורחב, האחרים מכווצים לשורה), או צל/חץ גלילה.",
+      "retest_he": "צילום 800×360 ו-640×360: כל האזורים נראים או שיש סימן גלילה ברור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך זעיר ודחוס בפס העליון ורוב המסך ריק",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" } ],
+      "child_impact_he": "ב-1600×900 הכרטיסים בטקסט של 12–15px בשורה ארוכה, ושני שלישים מהמסך כחול ריק. לא עקבי עם הטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul150/screens.js:61 (grid auto-fill minmax(250px))",
+      "fix_he": "רוחב מרבי למסך וגדלים שעולים עם החלון.",
+      "retest_he": "צילום pc: הכרטיסים ממלאים את המסך בגופן קריא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו שם לשני דברים שונים ושמות לא עקביים",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/catalog.js:24 (משחקון 'כתב הכמויות' של שלב 0)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:382 (לשונית 'כתב כמויות')" },
+        { "type": "code", "ref": "src/game/base141/index.js:46 ('עמודות מילוי' מול 'מילוי העמק (אמות)' ב-nihul150/model.js:157)" }
+      ],
+      "child_impact_he": "הילד שיחק משחקון בשם 'כתב הכמויות' ועכשיו זה טבלה. אותו דבר נקרא בשלושה שמות.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שם אחד לטבלה ('מה עוד צריך לבנות') ושם אחר למשחקון; מונח אחד למילוי.",
+      "retest_he": "grep לשמות במסך, בלשונית ובשיאים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'יגיעו בהמשך' עם שלושה אייקונים בלי שמות",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/nihul150/screens.js:203" } ],
+      "child_impact_he": "עץ, עיגול אפור וחבל חיוורים: הילד לא יודע מה הם ולמה הם כאן.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להוסיף שם קצר לכל חומר או להסתיר עד שהוא מגיע.",
+      "retest_he": "צילום טלפון: כל חומר עם שם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה פשוט: כרטיס לכל עבודה, פס התקדמות, 'חסרים N' בצהוב עם טקסט ולא רק צבע, וכפתור שמוציא ישר לעבודה בלי טעינה.",
+    "worst": "הילד לא מבין מה לעשות: הכרטיס הראשון בלי כפתור, הכפתורים נקראים בשם של עבודה אחרת, ו'בקע אבן' הוביל לחבל ויתדות בלי הסבר.",
+    "prototype": "טבלת נתונים טכנית בבגדי משחק: שפת קבלן, טקסט 12px, חצי מסך נעול בלי סיבה, ובמחשב פס זעיר על מסך ריק.",
+    "needs_live": [
+      "האם ילד 8–10 מבין את המסך בלי הסבר ומוצא את העבודה הבאה",
+      "האם הכפתורים באמצע המסך נוחים לאגודלים בטלפון לרוחב",
+      "האם 'בקע אבן' במצב הליכה רגיל מגיע לבקיעה או גם שם מוסט לעבודה אחרת",
+      "האם ילדים מגלים שאפשר לגלול לכרטיסים הנסתרים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM שמציג תשעה כרטיסי עבודה. הוא קריא ומסודר, אבל לילד בן 9 בטלפון הוא לא אומר מה לעשות: אין הוראה, העבודה הראשונה בלי כפתור, הכפתורים נקראים בשם של עבודה אחרת ואחד מהם הוביל לעבודה שלישית. המונחים טכניים ובלי ציור, המספרים החשובים זעירים והכפתורים מתחת ל-48px."
+}

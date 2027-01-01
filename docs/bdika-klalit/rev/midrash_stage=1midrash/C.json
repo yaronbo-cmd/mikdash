@@ -1,0 +1,161 @@
+{
+  "row": "midrash:stage=1midrash",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": 7,
+      "na_reason_he": "מסך כניסה (רכזת), לא משחקון: מבחני שליטה במשתנה ודיוק ניקוד לא חלים כאן; הם נבדקים במשחקים עצמם.",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "na", "evidence": "code:src/game/midrash/hub.js:67 (המסך רק מנתב למשחקים)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות: כפתור המשך אחד ברור", "result": "pass", "evidence": "still:phone/01-open.jpg | measure:profiles.phone.play.screen.open.clearPrimary=true, primary=\"שחק: שמות\"" },
+        { "test_he": "ברור מה המשחק שייפתח לפני הנגיעה", "result": "fail", "evidence": "still:phone/01-open.jpg (\"שחק: שמות\" עם אייקון שני מלבנים, בלי מילה על הפעולה) | code:src/game/midrash/hub.js:74" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "na", "evidence": "code:src/game/midrash/index.js:212 (הניקוד במשחק, לא ברכזת)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:230-233 (\"סיבוב נוסף\" בסיכום חוזר ישר למשחק)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות בדרך למשחק", "result": "pass", "evidence": "measure:profiles.phone.play.decision.pressed=rec → מסך המשחק מיד | still:phone/07-play-mid.jpg" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=20 | code:src/game/ulam/kit.js:26-29 (כיווץ קפיצי + צליל ui)" },
+        { "test_he": "אין נעילת קלט שאינה נחוצה", "result": "pass", "evidence": "code:src/game/ulam/kit.js:25-31 (אין נעילה)" },
+        { "test_he": "כל נגיעה משנה משהו נראה (אין מצב שקט)", "result": "fail", "evidence": "code:src/game/midrash/hub.js:78 (אתגר מעורב נעול, או פתוח בלי חזרות: נגיעה לא עושה כלום) | code:src/game/midrash/hub.js:98 (מבחן משולב נעול)" },
+        { "test_he": "הצלחה בשני ערוצים, \"מושלם\" נבדל מ\"טוב\", מסך מלא רק בסוף", "result": "na", "evidence": "code:src/game/midrash/index.js:218-230 (שייך לסיכום המשחק, לא לרכזת)" },
+        { "test_he": "רגע כניסה לרכזת (מעבר/צליל)", "result": "fail", "evidence": "code:src/game/midrash/hub.js:211 (.mx בלי אנימציה; רק הגיליון mg-pop בשורה 241) | measure:profiles.pc.eventLog.sounds (אין צליל פתיחה של הרכזת)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "חפצים תלת־ממדיים עם חומר מזוהה", "result": "na", "evidence": "code:src/game/midrash/hub.js:45 (מסך DOM דו־ממדי)" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "code:src/game/midrash/hub.js:17-39 (אייקוני SVG מצוירים לכל קבוצה ומשחק) | still:phone/01-open.jpg" },
+        { "test_he": "המסך מנוצל ונראה גמור בשני הגדלים", "result": "fail", "evidence": "still:pc/02-ready.jpg (כרטיס \"אתגר מומלץ\" ריק בכ-75%, חצי המסך התחתון ריק)" },
+        { "test_he": "טקסט בתוך האריחים לא נחתך בטלפון", "result": "fail", "evidence": "still:phone/01-open.jpg (\"הכהונה, המשמרות והממונים\", \"מקומות ומידות המקדש\" נוגעים בקצה העליון) | code:src/game/midrash/hub.js:233 (height:58px קבוע)" },
+        { "test_he": "בתוך העולם, בלי מסך נפרד ורקע כהה (כלל 1)", "result": "fail", "evidence": "still:pc/01-open.jpg | code:src/game/midrash/index.js:57 (שכבה מלאה, העולם מושהה) | code:src/game/midrash/hub.js:211 (רקע חום כהה)" },
+        { "test_he": "דמויות מהסט החדש בעבודה", "result": "na", "evidence": "code:src/game/midrash/hub.js (אין דמויות ברכזת; הממונה במסך הדרגה)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "רכזת ניווט: אין לה רמות משלה. מבנה הרמות (4 רמות לקבוצה, פתיחה ב\"בקיא\") נראה בקוד, data.js levelOpen, אבל הקושי עצמו נבדק בשורות המשחקים.",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "code:src/game/midrash/hub.js:118-131 (הרכזת רק מציגה את הרמות)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/ulam/kit.js:29 | measure:profiles.pc.eventLog.soundsByMoment.touch=[ui]" },
+        { "test_he": "צליל ייחודי לטעות/נעול", "result": "fail", "evidence": "code:src/game/ulam/kit.js:29 (אותו 'ui' לכל כפתור, גם נעול) | code:src/game/midrash/hub.js:78,98" },
+        { "test_he": "צליל לפתיחה ולמעבר לשונית נבדל", "result": "fail", "evidence": "code:src/game/midrash/hub.js:57 (לשונית = ui) | code:src/game/midrash/index.js:61-66 (open בלי צליל)" },
+        { "test_he": "הצלחה/מושלם/סיום", "result": "na", "evidence": "code:src/game/midrash/index.js:218 (בסיכום המשחק)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה בהקשות מהירות)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-99 (דרך ערכת הצלילים של המשחק והגדרת mute)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור (דרגות, שליטה, חזרה מרווחת)", "result": "pass", "evidence": "code:src/game/midrash/hub.js:172-207 (סולם דרגות, מדי שליטה) | code:src/game/midrash/index.js:260 (badge חזרות בכפתור הבית)" },
+        { "test_he": "רואים שיפור על המסך", "result": "unknown", "evidence": "code:src/game/midrash/hub.js:13,86 (4 נקודות צבע בגודל 12px) | still:phone/10-end-budget.jpg (אחרי יציאה מהמשחק בלי סיום: כל 48 הנקודות אפורות; מצב חוזר לא צולם)" },
+        { "test_he": "שיא אישי גלוי", "result": "fail", "evidence": "code:src/game/midrash/hub.js:86 (באריחי הקבוצות אין שיא או אחוז; שיא רק במבחנים המשולבים, שורה 97)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מוגדלת: חצי מסך ריק, וכרטיס \"אתגר מומלץ\" ענק וריק",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "code", "ref": "src/game/midrash/hub.js:225-228 (mx-side 34%, mx-rec flex:1)" }, { "type": "code", "ref": "src/game/midrash/hub.js:233 (אריח בגובה 58px קבוע)" } ],
+      "child_impact_he": "במחשב הילד רואה מלבן שמנת גדול כמעט ריק, ואריחים קטנים עם טקסט קטן למעלה. התחושה: מסך לא גמור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/midrash/hub.js:210-275",
+      "fix_he": "פריסה למחשב: בכרטיס המומלץ להראות תצוגה של המשחק (איור או 3 שאלות לדוגמה) והתקדמות; אריחים גבוהים יותר עם אייקון גדול כשיש מקום.",
+      "retest_he": "צילום 1600×900: אין שטח ריק מעל 30% מהמסך; הכרטיס המומלץ מלא בתוכן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בית המדרש הוא מסך נפרד עם רקע כהה שמכסה עולם מושהה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/index.js:57 (layer + B.hold(true))" }, { "type": "code", "ref": "src/game/midrash/hub.js:211" } ],
+      "child_impact_he": "הילד יוצא מהעולם למסך תפריט חום. אין תחושה שהלימוד קורה בבית מדרש בתוך המקדש שהוא בונה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/base.js:81",
+      "fix_he": "להחליט עם בעל המשחק: האיפיון מגדיר מסך, אבל כלל 1 אוסר מסך נפרד ורקע כהה. אפשרות: רקע חצי שקוף מעל מבט על לשכת הגזית או בית המדרש בעולם, וכניסה בטיסת מצלמה.",
+      "retest_he": "צילום פתיחה: רואים את העולם (לשכה או הר הבית) מאחורי הרכזת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור נעול או ריק מגיב בדיוק כמו כפתור פעיל, ואז לא קורה כלום",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/hub.js:78" }, { "type": "code", "ref": "src/game/midrash/hub.js:98" }, { "type": "code", "ref": "src/game/ulam/kit.js:29" } ],
+      "child_impact_he": "ילד נוגע ב\"אתגר מעורב\" או במבחן נעול, שומע קליק, והכפתור לא עושה כלום. הוא ינסה שוב ושוב.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/ulam/kit.js:25-31",
+      "fix_he": "לנעול: רעידה קטנה של המנעול, צליל \"סגור\" ושורה קופצת: מה חסר ואיך משיגים. כך גם ל\"אתגר מעורב\" בלי חזרות היום.",
+      "retest_he": "נגיעה בכל כרטיס נעול: יש תגובה שונה מכפתור פעיל ושורת הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין רגע כניסה: הרכזת מופיעה בבת אחת, בלי מעבר ובלי צליל",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/hub.js:211 (.mx בלי animation)" }, { "type": "code", "ref": "src/game/midrash/index.js:61-66" } ],
+      "child_impact_he": "המעבר מהעולם לבית המדרש מרגיש כמו החלפת דף, לא כמו כניסה למקום.",
+      "systemic": true, "layer": "feedback", "shared_code": null,
+      "fix_he": "כניסה של כחצי שנייה: הכרטיסים עולים בזה אחר זה, וצליל דף/ספר נפתח.",
+      "retest_he": "רצף פריימים של 500ms בפתיחה: רואים כניסה; ביומן יש צליל פתיחה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צליל אחד לכל דבר ברכזת",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/kit.js:29 (ברירת מחדל 'ui')" }, { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.touch=[ui]" } ],
+      "child_impact_he": "לשונית, קבוצה, כפתור נעול ו\"שחק\": כולם נשמעים אותו דבר. אין שמיעה של \"נכנסתי למשחק\" או \"זה סגור\".",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/ulam/kit.js:29",
+      "fix_he": "שלושה צלילים לפחות: מעבר לשונית, נעול, ויציאה למשחק (צליל חזק יותר).",
+      "retest_he": "יומן הצלילים: שמות שונים לשלושת המצבים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "\"שחק: שמות\" לא אומר לילד מה הוא הולך לעשות",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/hub.js:74" } ],
+      "child_impact_he": "ילד בן 8 קורא \"שמות\" ולא יודע אם זה חידון, התאמה או משחק. אין תצוגה של הפעולה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורת פועל קצרה במקום שם המשחק: \"חבר שאלה לתשובה\", ותמונה קטנה של הלוח.",
+      "retest_he": "צילום הרכזת: בכרטיס המומלץ יש פועל שמתאר את הפעולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון כותרות של 3 שורות יוצאות מהאריח",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/hub.js:233-234 (height:58px, font 11.5px)" } ],
+      "child_impact_he": "\"הכהונה, המשמרות והממונים\" ו\"מקומות ומידות המקדש\" נוגעים בקצה העליון של האריח. נראה צפוף ולא מלוטש.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שמות קצרים לאריח (\"מקומות ומידות\", \"כהונה ומשמרות\") או גובה אריח גמיש.",
+      "retest_he": "צילום 800×360 ו-640×360: כל כותרת בתוך האריח עם שוליים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההתקדמות ברכזת היא רק 4 נקודות קטנות לכל קבוצה, בלי שיא",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/hub.js:86" }, { "type": "still", "ref": "phone/10-end-budget.jpg" } ],
+      "child_impact_he": "בביקור הראשון 48 נקודות אפורות זהות. גם אחרי משחק, נקודה של 12px שהחליפה צבע היא תגמול חלש לחזור אליו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "באריח הקבוצה: שיא אחוזים או כוכבים של הרמה הנוכחית, והבהוב של הנקודה שהשתנתה כשחוזרים מסיבוב.",
+      "retest_he": "צילום הרכזת אחרי סיבוב טוב: רואים מה השתפר בלי לפתוח את הקבוצה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הדרך למשחק קצרה וברורה: כפתור זהב אחד \"שחק\" בכרטיס \"אתגר מומלץ\", ונגיעה אחת מתחילה סיבוב (phone/01 ← phone/07). מבנה הדרגות והחזרה המרווחת נותן סיבה אמיתית לחזור.",
+    "worst": "במחשב חצי מהמסך ריק והכרטיס המומלץ ריק כמעט כולו; וזה מסך תפריט כהה ונפרד מהעולם, נגד כלל 1 של בעל המשחק.",
+    "prototype": "מסך הרכזת עובד אבל נראה כמו אפליקציה: אין כניסה, צליל אחד לכל דבר, כפתורים נעולים בלי תגובה, וכותרות דחוסות בטלפון.",
+    "needs_live": [ "האם ילד מבין מה זה \"שמות\" לפני הנגיעה", "תחושת הכניסה לרכזת והמעבר בין לשוניות", "צלילים בהקשות מהירות (הצטברות)", "האם הנקודות הצבעוניות מספיקות כדי לחזור" ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "רכזת בית המדרש עושה את עבודתה: נגיעה אחת עד משחק, ומערכת דרגות וחזרות שנותנת סיבה לחזור. אבל במחשב היא נראית לא גמורה (חצי מסך ריק), היא מסך כהה נפרד מהעולם, ואין לה תגובות וצלילים שמבדילים בין פעולות. לא מאושר כמוצר מסחרי."
+}

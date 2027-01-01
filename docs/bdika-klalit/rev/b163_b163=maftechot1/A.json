@@ -1,0 +1,205 @@
+{
+  "row": "b163:b163=maftechot1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h163/act-yachad.js:30-44 (drawLane מצייר אימוג'י על שכבת קנבס דו־ממדית, לא בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:28 + src/game/h163/m-yachad.js:24 (בטלפון 360px המסלול 186 עד 294 = 108px, סבולת R=0.11 = כ-12px לכל כיוון: יעד אפקטיבי כ-24px). כפתורי הלוחיות r=38 עוברים (76px). measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:47-49 (laneFrame: הגובה נקבע מה-y של האצבע בכל פריים)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out] נבדק רק בשלב ההליכה; בתוך המשחקון לא נבדק. laneClaim מקבל כל אצבע בחצי הימני (act-yachad.js:46)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:48 (D.hold(null) כשאין אצבע) + src/game/h163/m-yachad.js:299" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg (המסלול באמצע, כפתור הברכה בפינה הימנית התחתונה: act-yachad.js:308)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:300 ('גררו את האגודל מול היד של ראש המשמרת היוצאת' = 8 מילים; 'תלו את הטבעת על הוו: החזיקו מולו רגע' = 8)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:43 (A.hand מוצגת רק כשאין אצבע)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:149 (אצבע 👆 קבועה בפינה שמקפצת 8px; לא מראה גרירה לגובה של היד השנייה). still:phone/05-play-early.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-hit.jpg (ארבעה אימוג'י בלי שם; אין טבעת על המסך לתלות עליה). code:src/game/h163/m-yachad.js:324-325 (כל לוחית נכונה)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:298 (רק טקסט 'היד חוזרת ומושטת שוב', בלי 'למעלה/למטה'); בשלב הוו אין שום תגובה לפספוס: src/game/h163/m-yachad.js:318-321" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:304-307 (היד נפתחת שוב כל P+0.95 שניות, ללא הגבלה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (by: 40/20/10, אין שלילי). חלון פתיחה של 0.95 שנ' הוא קצב ולא טיימר" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:313-326 (כל שלב מתקדם; אין מצב בלי יציאה). מצבי הקצה של הרובוט דולגו: measure:v2.errors" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl) + still:phone/07-hit.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות HUD 10.5px, 'עד כאן בנוי המשחק' 11px). בקנבס של המשחקון: 14px ומעלה (act-yachad.js:32)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט עם קו מתאר כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:41 (במצב 'קרוב' גם עיגול מתמלא, לא רק צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js (אין הבהוב)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "code:src/game/h139/act3d.js:151 (ההודעה עולה 56px מ-164 אל פס ההוראה 96-134) + still:phone/16-end-budget.jpg ('המפתחות בידיים שלכם' על 'בחרו לוחית')" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:295-299 (משפטים קצרים, בלי ילדותיות)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('ראש המשמרת היוצאת' הוא אימוג'י ✋ ולא דמות; 'לוחית', 'טבעת', 'וו' בלי ציור)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js (אין קישור)" },
+        { "test_he": "בלי הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:295-299" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחקון כולו אימוג'י על קנבס שטוח: הילד לא רואה את הכוהן, את הטבעת או את הוו",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "phone/07-hit.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:30-44" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:304-308" } ],
+      "child_impact_he": "הילד רואה רצפה כחולה ריקה, יד ✋ ויד 🫴. 'ראש המשמרת היוצאת' לא קיים על המסך, וגם הטבעת והוו הם אימוג'י. אין תחושה שזה קורה בבית המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h163/act-yachad.js:30 (drawLane משותף גם למדף המסירה)",
+      "fix_he": "להעמיד את שני הכוהנים בפריים, יד תלת־ממדית של הכוהן היוצא וטבעת מפתחות אמיתית שעוברת ביניהן; וו ולוחיות כמודלים.",
+      "retest_he": "צילום טלפון בשלב התפיסה: שתי דמויות וטבעת מפתחות תלת־ממדית בפריים, בלי אימוג'י כחפץ פעיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון פס התפיסה צר פי 6 מבמחשב: צריך לכוון לטווח של כ-24 פיקסלים",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:28" }, { "type": "code", "ref": "src/game/h163/m-yachad.js:24" }, { "type": "measure", "ref": "profiles.phone.play.scriptLog act H=360 → lane 186..294 = 108px" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "באגודל של ילד (רוחב כ-40px) קשה לעצור בדיוק בגובה הנכון בפס של 108px. במחשב הפס 648px והסבולת כ-71px. אותו משחקון קשה פי 6 בטלפון, והילד יפספס שוב ושוב בלי להבין למה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h163/act-yachad.js:28 (lane משותף למדף המסירה ולמסע המפתחות)",
+      "fix_he": "לקבוע סבולת מינימלית בפיקסלים (לפחות 28px לכל כיוון) ולהגדיל את הפס בטלפון (להזיז את ההוראה הצידה או לצמצם את ה-HUD בזמן המשחקון).",
+      "retest_he": "מדידה ב-800×360 וב-640×360: חלון התפיסה 56px ומעלה; ניסיון ראשון מוצלח עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההוראה ארוכה ומדברת על דברים שלא רואים; ההדגמה לא מראה את התנועה",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:300" }, { "type": "code", "ref": "src/game/h139/act3d.js:149" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד בן 9 קורא 8 מילים, מחפש את 'ראש המשמרת היוצאת' ולא מוצא. ליד הפינה יש שתי ידיים (🫴 ו-👆) והוא לא יודע מה מהן הוא. היד ✋ נראית כמו 'עצור'. האצבע רק מקפצת במקום ולא מראה שצריך להזיז לגובה של היד השנייה ולחכות שתיפתח.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149 (A.hand קבועה בפינה לכל המשחקונים)",
+      "fix_he": "שורה של עד 5 מילים ('הביאו את היד מול היד'), ויד־רמז שזזה מהפינה אל גובה היד הפתוחה ונעצרת שם. להחליף את ✋ ביד פתוחה שמחכה.",
+      "retest_he": "ילד שלא קרא הוראות מצליח לתפוס עד הניסיון השלישי בטלפון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פספוס לא מסביר לאן לתקן, ובשלב הוו אין תגובה בכלל",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:298" }, { "type": "code", "ref": "src/game/h163/m-yachad.js:306" }, { "type": "code", "ref": "src/game/h163/m-yachad.js:318-321" } ],
+      "child_impact_he": "אחרי פספוס כתוב רק 'היד חוזרת ומושטת שוב' לשנייה. הילד לא יודע אם היה גבוה מדי, נמוך מדי או מוקדם מדי. בשלב הוו, אם הוא לא מול הוו, פשוט לא קורה כלום.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בפספוס: הטבעת נופלת קלות ויד הכוהן מצביעה למעלה או למטה; בשלב הוו: הטבעת מתנדנדת ונוקשה בוו כשמחטיאים.",
+      "retest_he": "רצף פריימים סביב פספוס: רואים בעולם כיוון תיקון תוך חצי שנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחירת הלוחית היא בחירה בלי משמעות: כל אימוג'י נכון",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:324-325" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:286" }, { "type": "still", "ref": "phone/07-hit.jpg" } ],
+      "child_impact_he": "הילד רואה 🔥 🕎 🗝 🌄 בלי שם ובלי הסבר מה זו 'לוחית' ולמה לבחור. כל הקשה מתקבלת, אז אין כאן החלטה. המילה 'תלו' רומזת לגרירה אבל זו הקשה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להראות את הסמל שהילד בחר לעצמו מודגש ('הסמל שלכם'), ולגרור את הלוחית אל וו פנוי על טבעת שרואים.",
+      "retest_he": "צילום שלב הלוחית: טבעת נראית, הסמל של הילד מסומן, הפעולה היא גרירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'ברכו' בפינת המסך במקום פעולה בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:308" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:291" } ],
+      "child_impact_he": "שלב הברכה הוא לחיצה על כפתור בצד. אין מחווה, ולכן זה מרגיש כמו טופס ולא כמו רגע.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h160/kit160.js (bigBtn)",
+      "fix_he": "מחווה בעולם: להניח יד על יד הכוהן הנכנס, או להחזיק את שתי הידיים יחד רגע.",
+      "retest_he": "בשלב הברכה אין כפתור צד; יש מגע על הדמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעות קופצות עולות אל פס ההוראה וכותבות טקסט על טקסט",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:151" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:295" }, { "type": "still", "ref": "phone/16-end-budget.jpg" } ],
+      "child_impact_he": "'המפתחות בידיים שלכם' עולה ונכתב על 'בחרו לוחית ותלו על הטבעת'. שתי השורות לא קריאות ברגע החשוב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "ההודעות יעלו מתחת לפס ההוראה ולא ייכנסו אליו, או שפס ההוראה יתחלף רק אחרי שההודעה נעלמה.",
+      "retest_he": "רצף פריימים אחרי תפיסה: אין חפיפה בין ההודעה להוראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ציטוט הברכה מוצג 1.4 שניות ונמוג: אי אפשר לקרוא אותו",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:297" }, { "type": "code", "ref": "src/game/h139/act3d.js:151" } ],
+      "child_impact_he": "רגע השיא התוכני (הברכה מברכות יב) עובר כשורה ארוכה שנמוגה ועולה. ילד בן 9 לא יספיק לקרוא אפילו חצי.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להציג את הברכה ככרטיס קצר שנשאר עד מגע, או שהכוהן היוצא 'אומר' אותה בבועה ליד הדמות.",
+      "retest_he": "הברכה על המסך 4 שניות ומעלה או עד מגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות HUD בגודל 10.5 עד 11 פיקסלים ושבבים בגובה 34 בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px, 11px)" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-chip 34px, gm-db 50×44, gap 2px)" }, { "type": "measure", "ref": "profiles.phone.dom.controls צוותים overlap מסך הבית" } ],
+      "child_impact_he": "שמות הכפתורים העליונים קטנים מדי לקריאה, והכפתורים צפופים עם 2px ביניהם, כך שאגודל לוחץ על הכפתור הלא נכון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "בזמן משחקון להסתיר את רוב ה-HUD; תוויות 12px ומעלה, יעדים 48px עם מרווח 8px.",
+      "retest_he": "מדידת dom בטלפון: אין small-font ואין tight-gap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אימוג'י חדשים (🫴, 🪝) עלולים להופיע כריבוע ריק בטלפונים ישנים",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:304-305" }, { "type": "guess", "ref": "🫴 נוסף ב-Unicode 14 ו-🪝 ב-Unicode 13; באנדרואיד ישן הם לא קיימים בגופן המערכת" } ],
+      "child_impact_he": "בטלפון ישן של ילד, החפץ שהוא אמור להזיז יוצג כריבוע, והמשחקון לא יובן בכלל.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "לא להשתמש באימוג'י כחפץ פעיל; לפחות לצייר את הסמלים כתמונות שנטענות עם המשחק.",
+      "retest_he": "צילום באנדרואיד 10 או 11 אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בפתיחה הילד בשלב הליכה ולא ברור לאן ללכת כדי להתחיל",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.ready.signal=timeout, ms=76462, state.phase=walk" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "בעשר השניות הראשונות רואים רצפה, שלוש דמויות, 'גררו כאן כדי ללכת' ותווית 'האולם · חילוף המשמרות', אבל אין סימן על הרצפה שמראה לאן ללכת. הרובוט לא הגיע למשחקון תוך 77 שניות.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "סימן עבודה מואר ליד הכוהן היוצא וחץ מהכוהן אליו; הקשה עליו מביאה לשם (כלל 26).",
+      "retest_he": "ילד מגיע למשחקון תוך 10 שניות בלי הסבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב ההוראה מדברת על 'אגודל'",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:300" } ],
+      "child_impact_he": "ילד עם עכבר לא יודע מה לעשות עם 'האגודל'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "נוסח לפי סוג הקלט: 'גררו' בלי 'אגודל', או 'גררו בעכבר' במחשב.",
+      "retest_he": "צילום מחשב: אין המילה אגודל.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרגע של 'יד מול יד' עם עיגול זהב שמתמלא כשאתם קרובים (act-yachad.js:40-41) הוא רעיון ברור ונעים לשניים, וכפתורי הלוחיות גדולים (76px).",
+    "worst": "בטלפון פס התפיסה 108px עם סבולת של כ-12px, ההוראה בת 8 מילים על דמות שלא רואים, ופספוס לא אומר לאן לתקן.",
+    "prototype": "כל החפצים הם אימוג'י על רצפה כחולה ריקה: יד ✋, יד 🫴, מפתח 🗝, וו 🪝 ולוחיות; הכוהנים שנבנו לא בפריים. הברכה היא כפתור בפינה.",
+    "needs_live": [
+      "האם ילד בן 9 מצליח לתפוס באגודל בפס של 108px בטלפון אמיתי",
+      "תזמון חלון הפתיחה (0.95 שנ') בתחושה אמיתית",
+      "איך נראים 🫴 ו-🪝 באנדרואיד ישן",
+      "האם ילד מוצא את התחנה בהליכה בלי עזרה",
+      "צביטה בתוך המשחקון: האם נתפסת כאצבע של המסלול",
+      "מסך הסיום ורמות 2 ו-3 (לא צולמו: measure:levels skipped)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מסירת טבעת המפתחות מראש המשמרת היוצאת לנכנסת, לוחיות של המשמרות על הטבעת, ו'מחר השער הגדול נפתח בהם' מוצגים כעובדה, בלי סימון 'המחשה'. בקוד עצמו המסירה מסומנת [מח].",
+      "rule_or_source": "klalim כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'. src/game/h163/m-yachad.js:16 ('the keys' handing at the change [מח]'). ראו גם תמיד א, א ומידות א, ח-ט על מקום המפתחות בבית המוקד.",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון זה משחקון של אימוג'י על רצפה ריקה. בפס תפיסה צר מאוד צריך לכוון לטווח של כ-24px, וההוראה בת 8 מילים מדברת על כוהן שלא רואים. רעיון 'יד מול יד' טוב, אבל ילד בן 9 יפספס בלי להבין למה, והבחירה והברכה הן לחיצות בלי משמעות."
+}

@@ -1,0 +1,104 @@
+{
+  "row": "s9:stage=9", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h132/form-model.js:30-35 (זווית לפי מרחק הגרירה עם השהיה 0.6 ש'); code:src/game/h132/fill-model.js:101 (לשונות מד וזרימה); code:src/game/h132/sikra-model.js:211 (קצב, גובה, רטיבות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-stage-20s.jpg — אין שורת הוראה, רק יד שמצביעה על פינה; המוט שצריך לגרור לא נראה. הרובוט לא נגע, לכן אין הוכחה לכאן או לכאן" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h132/form.js:208 (90 מעלות = חצי גובה המסך) + code:src/game/h132/form-model.js:34 (מושלם 89.5–90.5): בטלפון 360px זה חלון של 2 פיקסלים, הדיוק לא נראה לעין" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h132/form-model.js:12 (מתחת ל-88 מרימים שוב); code:src/game/h132/model.js:86-88 (תחנה פתוחה לביקור חוזר)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h132/form.js:236-241 (נעילה של 1.5 ש' אחרי כל יתד, FA.MALLET)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ] },
+    "2": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — הרובוט לא נגע במשחק אחרי תחילת עבודה 1" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h132/form.js:236-241 (A.busy למשך 1.5 ש' של מכת הפטיש, פעם לכל יתד)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h132/form.js:248-251 (צליל עץ, רעד מסך, רטט, ניצוצות, אבק, X.hit, X.quick)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h132/form.js:250-251; code:src/game/h132/fill.js:254; code:src/game/h132/sikra.js:225 (X.quick רק ב-40)" },
+        { "test_he": "מסך מלא רק בסוף עבודה מושלמת", "result": "pass", "evidence": "code:src/game/h109/director.js:1024 (perfectScreen עם מילת העבודה, wordScreen); code:src/game/h132/form.js:276" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "code:src/game/h132/acts.js:15 (הבזק מוקטן ו-vignette כבוי בשלב 09); אין רצף פריימים" }
+      ] },
+    "3": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h132/form3d.js:33-37 (מוט = קופסה 0.12×0.3, יתד = שתי קופסאות); code:src/game/h132/walls3d.js:61-80; still:pc/07-stage-20s.jpg (דפנות = לוחות חומים חלקים בלי סיבי עץ או קרשים)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (עץ חום, גוש לבן, ריצוף אבן); code:src/game/h132/fill3d.js:180-200 (סל נצרים, גיגית עם חישוקים, חלוקים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "code: אין קופסה בודדת בלי חומר; כל חפץ מורכב מכמה חלקים עם חומר (form3d.js, fill3d.js:180, sikra3d.js:223-250)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg — היד מצביעה על פינה, המוט והיתד לא מזוהים; רק הלשון החיוורת והדמות נראות" },
+        { "test_he": "דמויות מהסט של המשחק בתנוחת עבודה ליד החפץ", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (נועץ היתדות ליד הפינה); code:src/game/h109/kit.js:53 (X.actors)" },
+        { "test_he": "הקוד מפעיל להן אנימציית עבודה", "result": "pass", "evidence": "code:src/game/h132/form.js:100 (brace עם מוט), :239 (hammer עם פטיש). תנועה רציפה: טעון וידאו" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h132/form-model.js:70,124 (רמה 1 שתי דפנות עומדות, רמה 3 רוח); code:src/game/h132/fill-model.js:194,238 (שיירה); code:src/game/h132/strip-model.js:122 (טריז ברמה 3); code:src/game/h132/sikra-model.js:181 (קיר אחד ברמה 1)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels=[] — לא צולמו רמות 2 ו-3" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h132/fill.js:285 (יד רק ברמה 1 או בניסוי החינם)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — הקפיצה בחוט הסיקרא מקיר אחד (רמה 1) לארבעה קירות עם נקודות דלילות ופגמים (רמה 2) גדולה; דורש בדיקה חיה" },
+        { "test_he": "הקושי עולה בתוך המשחק בשלב עצמו", "result": "fail", "evidence": "code:src/game/h132/model.js:86-88 (STAGE_FLOW = רמה 1 בכל ארבע העבודות בביקור הראשון)" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h132/form.js:222 (scrape לגרירת מוט); code:src/game/h132/fill.js:184 (scrape למזחלת)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h132/form.js:248 (thud + lock); code:src/game/h132/fill.js:243 (thud/bump לפי סוג המטען)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:850-903 (quick: צליל עולה)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h132/form.js:255,261 (crack, groan); code:src/game/h132/strip.js:230 (creak)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:937 (perfect: fanfare); code:src/game/h132/ending.js:110" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:40,47 (לולאה אחת ל-scrape ול-creak, משנים עוצמה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:14,56 (muted)" },
+        { "test_he": "עוצמה ואיזון", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds — רק whoosh ו-stamp נרשמו; דורש בדיקה חיה" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר: רמה עולה", "result": "pass", "evidence": "code:src/game/h132/model.js:86,190 (nextLevel: רמה לכל ביקור עד 3)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h132/world.js:186 (ערמה לכל רמה בתחנה); code:src/game/h132/model.js (flaws נשמרים ועוברים לקיר המערבי בעבודה 4)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "אין צילום של ביקור חוזר" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "חלון ה'מושלם' בהרמת הדופן הוא 2 פיקסלים בטלפון", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/form.js:208" }, { "type": "code", "ref": "src/game/h132/form-model.js:34-35" } ],
+      "child_impact_he": "90 מעלות הן חצי גובה המסך. בטלפון 360 פיקסלים מעלה אחת היא 2 פיקסלים, ו'מושלם' הוא חלון של מעלה אחת. מצלמה מרחוק לא מראה הבדל של מעלה. הילד יקבל 40 או 20 כמעט במזל, ולא יבין מה עשה טוב יותר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לתת לגרירה טווח גדול יותר ליד האנך (האטה חזקה מ-85 מעלות), או סימן בעולם שהדופן נוגעת ביתד/אנך (חבל משקולת שמתיישר). לחלופין להרחיב את החלון לטלפון.",
+      "retest_he": "בטלפון 800×360: 10 הרמות. האם שחקן מגיע ל-40 ביותר מחצי מהפעמים אחרי 3 ניסיונות, והאם הוא יודע להסביר למה.", "needs_live": true },
+    { "title_he": "החפץ הפעיל בפתיחה (מוט הכתף והיתד) לא נראה במסך", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-stage-20s.jpg" }, { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "code", "ref": "src/game/h132/form3d.js:33-37" } ],
+      "child_impact_he": "יד הרמז מצביעה על פינה, אבל מה שצריך לגרור הוא קופסה דקה של 0.3 אמה, מוסתרת ליד הדמות. הילד לא רואה מה לגרור, ו-80 שניות עוברות בלי שינוי בצילומים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/world.js box()",
+      "fix_he": "להגדיל את המוט והיתד ולתת להם צבע בהיר ובולט מול הקרקע (עץ חדש), ולקרב את המצלמה בשלב היתדות כך שהמוט יהיה גדול. אפשר גם להאיר את המוט כשהיד מצביעה עליו.",
+      "retest_he": "צילום בטלפון 800×360 בתחילת עבודה 1: המוט מזוהה ללא הגדלה, והיד עליו.", "needs_live": false },
+    { "title_he": "הדפנות והכלים בנויים מקופסאות חלקות בלי מרקם עץ", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-stage-20s.jpg" }, { "type": "code", "ref": "src/game/h132/walls3d.js:61-80" }, { "type": "code", "ref": "src/game/h132/sikra3d.js:200-228" } ],
+      "child_impact_he": "הדפנות נראות כמו לוחות פלסטיק חומים, לא כמו תבנית עץ ענקית. אין קרשים, חיבורים או סיבים. זה מרגיש אבטיפוס ולא משחק מסחרי.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/world.js box()",
+      "fix_he": "לבנות כל דופן מקרשים נפרדים עם רווחים, קורות רוחב ומרקם עץ, ואת המוט והיתד כמודלים קטנים עם ראש קטום ברור.",
+      "retest_he": "צילום של הדפנות בגודל העבודה: רואים קרשים ועץ, לא לוח אחד.", "needs_live": false },
+    { "title_he": "בביקור הראשון כל ארבע העבודות ברמה הקלה; השליפה ברמה 1 כמעט בלי החלטה", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/model.js:86-88" }, { "type": "code", "ref": "src/game/h132/form-model.js:70" }, { "type": "code", "ref": "src/game/h132/strip-model.js:122" } ],
+      "child_impact_he": "השלב כולו משוחק פעם ראשונה ברמה 1: שתי דפנות כבר עומדות, השליפה היא רק ארבע דפנות עם חוק אחד (צפון ודרום קודם), והחוט רק קיר אחד. האתגר האמיתי של השלב (12 חלקים, ארבעה קירות, רוח) מגיע רק למי שחוזר. ילד שעובר פעם אחת לא פוגש את הפאזל.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h132/model.js:86 VISIT",
+      "fix_he": "להעלות את הקושי בתוך הסיבוב הראשון: לפחות עבודה אחת ברמה 2 (למשל השליפה עם החגורות), או רמה 1 של השליפה עם 8 חלקים.",
+      "retest_he": "משחק מלא של #stage=9: לספור החלטות אמיתיות בכל עבודה; לפחות שתי עבודות דורשות סדר או תכנון.", "needs_live": false },
+    { "title_he": "עומס בעבודת החוט: שלושה מדדים ושתי מטרות טאפ בו־זמנית", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/sikra.js:225-247" }, { "type": "guess", "ref": "קצב, גובה ורטיבות באגודל אחד, ובאגודל השני טאפ בקערה בתזמון וניגוב טפטוף תוך 3 ש'" } ],
+      "child_impact_he": "בן 8 צריך לשמור גובה, לשמור קצב, לא להרים אצבע, לעקוב אחרי צבע החוט ולתזמן טאפ בצד השני. סביר שיאבד את כל הרצפים ולא יבין למה. במחשב צריך להחזיק לחיצה שמאלית וללחוץ ימנית יחד.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "ברמה 1: הצבע לא מתייבש או שהעוזר ממלא לבד, והטפטוף לא קיים. להכניס את הקערה רק מרמה 2.",
+      "retest_he": "שלושה ילדים בני 8 עד 10: האם משלימים קיר אחד בלי יותר משני תפרים בניסיון השני.", "needs_live": true },
+    { "title_he": "נעילת קלט של 1.5 שניות אחרי כל יתד", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h132/form.js:236-241" } ],
+      "child_impact_he": "אחרי טאפ על יתד הילד מחכה שהפועל יסיים להכות. ארבע פעמים זה 6 שניות של המתנה בתחילת השלב.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "לתת להמשיך לגרור את המוט הבא בזמן שהפועל מכה; הפטיש ממשיך ברקע.",
+      "retest_he": "יומן אירועים: זמן בין טאפ יתד לגרירת המוט הבא מתחת ל-0.3 שניות.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "עבודת המילוי: החלטה אמיתית לאן לשים כל מטען, עם לשונות מד וזרימה שרואים, והפגמים עוברים לקיר המערבי בעבודת החוט. זו תוצאה שנמשכת בין עבודות.",
+    "worst": "פתיחת השלב: היד מצביעה על פינה והמוט שצריך לגרור לא נראה. וחלון ה'מושלם' בהרמת הדופן צר מכדי לשלוט בו באגודל.",
+    "prototype": "הדפנות, המוטות והיתדות הם קופסאות חלקות בלי מרקם עץ. רמה 1 של השליפה היא ארבע גרירות עם חוק אחד.",
+    "needs_live": [ "תחושת המשקל של הדופן (השהיה 0.6 ש') והאם היא מהנה", "האם ילד מצליח לכוון ל-90 מעלות בטלפון", "עומס עבודת החוט על בני 8 עד 10", "שני כפתורי עכבר יחד בעבודת החוט", "עוצמת ואיזון הצלילים", "זיקוקי הסיום ו-FPS בטלפון (2.18 מיליון משולשים במדידה)", "כל העבודות אחרי היתד הראשונה: הרובוט לא שיחק אותן" ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקות בקוד חזקות ומעניינות (משקל, איזון, סדר שליפה, קו בשני אגודלים) והפגמים נשמרים בין העבודות. אבל הצילומים מראים רק את רגע הפתיחה: החפץ הפעיל לא נראה, הדפנות נראות כמו אבטיפוס, ו'מושלם' בהרמת הדופן כמעט מזל בטלפון. בביקור הראשון הכול ברמה 1, ולכן השלב לא מאושר."
+}

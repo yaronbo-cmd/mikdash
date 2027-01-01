@@ -8,6 +8,7 @@
  * moment. The lock's mechanism is illustration (said on the opening line). The model: boltStep, pairStep.
  *   BOLT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { BOLT_LV, boltFresh, boltStep, boltPts, pairFresh, pairStep, pairPts, travelOf, LINES, QUICK, LOSS, qOf, starsOf } from './model.js';
 import { SH6, wicketMesh, own, setBusy, rust, rustInfo, clamp, TAU } from './world.js';
 import { createVoices } from './sound128.js';
@@ -56,6 +57,13 @@ export const BOLT = {
     }
     const mason = [];
     if (pair) for (const k of sides) { const w = SH6.crew.add(WK[k][0] - 0.7, WK[k][1] + (k === 'N' ? 2.5 : -2.5), { role: 'hold', crew: 2, fx: WK[k][0], fz: WK[k][1] }); if (w) mason.push(w); }   // (beside his wicket, on its side toward the gate: never in front of it, and inside the frame — on the outer side the frame's edge cut him)
+    // ── bamai-2 ── (the rings turned by themselves: he stands beside the wicket, a hand on each ring)
+    if (GOVA1 && !pair && X.hands) {
+      const k = sides[0], sg = k === 'N' ? -1 : 1, q = { R: { x: 0, y: 0, z: 0 }, L: { x: 0, y: 0, z: 0 }, axis: { x: 0, y: 1, z: 0 }, stay: true }, v7 = new T.Vector3();
+      try { X.kohen(true); X.stages.hero.place({ x: WK[k][0] - 1.75, z: WK[k][1] + sg * 1.15, face: [WK[k][0], WK[k][1] + sg * 0.1] }); } catch (e) { /* */ }
+      const grip = (P, r, s) => { r.updateWorldMatrix(true, false); v7.set(0, 0.27 * s, 0.1).applyMatrix4(r.matrixWorld); P.x = v7.x - 0.04; P.y = v7.y; P.z = v7.z; };
+      X.hands(() => { const U = W[k].userData; grip(q.L, U.ringL, 1); grip(q.R, U.ringR, 1); return q; });
+    }
     const lift = (u) => { try { if (X.lookLift && !MOUSE) X.lookLift(u); } catch (e) { /* */ } };   // (brief §0.6: both thumbs on the work: the camera a little lifted by the act itself)
     const s = pair ? pairFresh({ mouse: MOUSE }) : boltFresh(m.id);
     const L = BOLT_LV[m.id];
@@ -72,6 +80,8 @@ export const BOLT = {
         const C = centres(), keys = Object.keys(C), taken = Object.values(A.fing);
         if (pair) { const k = onLeaf(f); if (!k || taken.includes(k)) return; A.fing[f.id] = k; f.ring = k; f.ang = Math.atan2(f.y - C[k][1], f.x - C[k][0]); return; }
         let best = null, bd = 1e9; for (const k of keys) { if (taken.includes(k)) continue; const d = Math.hypot(f.x - C[k][0], f.y - C[k][1]); if (d < bd) { bd = d; best = k; } }
+        // ── gal6 ── (the two rings are close on a phone: a thumb that lifts and goes on from the same place keeps ITS ring, even where the other ring is nearer)
+        for (const k of keys) { const u = A.left && A.left[k]; if (u && !taken.includes(k) && A.t - u.t < 4 && Math.hypot(f.x - u.x, f.y - u.y) < 26 && Math.hypot(f.x - C[k][0], f.y - C[k][1]) < Math.max(130, gripR() * 1.5)) { best = k; bd = 0; break; } }
         if (!best || bd > Math.max(130, gripR() * 1.5)) return; A.fing[f.id] = best; f.ring = best; f.ang = Math.atan2(f.y - C[best][1], f.x - C[best][0]);   // (only a finger on a ring: two elsewhere are a pinch)
       },
       move(f) {
@@ -80,7 +90,7 @@ export const BOLT = {
         if (Math.hypot(f.x - c[0], f.y - c[1]) < 14) return;
         f.ang = a; A.acc[f.ring] = (A.acc[f.ring] || 0) + da * DEG;   // (+ with the clock on the screen)
       },
-      up(f) { if (f.ring) delete A.fing[f.id]; },
+      up(f) { if (f.ring) { delete A.fing[f.id]; (A.left = A.left || {})[f.ring] = { x: f.x, y: f.y, t: A.t }; } },
     });
     const at0 = () => { const k = sides[0]; return { x: WK[k][0] - 0.6, y: WK[k][2] + WK.h * 0.6, z: WK[k][1] }; };
     /** (T3) rust dust from the dry lower bolt's foot, where it enters the sill */
@@ -168,7 +178,7 @@ export const BOLT = {
       close: true,
       begin() {
         FG.attach();
-        const c = CAM[m.id]; X.shot(c[0], c[1], 1.3);
+        const c = CAM[m.id], w9 = GOVA1 && !pair ? 1.4 : 1; X.shot(c[0].map((v, i) => c[1][i] + (v - c[1][i]) * w9), c[1], 1.3);   // ── bamai-2 ── (from a little farther: his feet are in the picture)
         const how = pair && MOUSE ? 'שני הפשפשים יחד: סובבו פשפש אחד, והשומר בשני מסובב איתכם · בקצב אחיד שניהם יינעלו יחד'
           : pair ? 'שני הפשפשים יחד: כל אגודל מסובב פשפש אחד, עם כיוון השעון · הצפוני שני סיבובים, הדרומי שלושה · שניהם צריכים להינעל באותו רגע'
           : m.id === 'wicketS' ? 'הלוח סגור: רק הצליל והרעד אומרים מתי השיניים אינן משלבות'

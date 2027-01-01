@@ -1,0 +1,123 @@
+{
+  "row": "midrash:shemot-1-1",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בחירת זוגות)", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:174-197" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "still:pc/11-miss-2s.jpg | code:src/game/midrash/games/shemot.js:192" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:230-233" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/midrash/data.js:40-41 | measure:stills title 'סיבוב קצר (6)'" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[].firstFeedback.dWallMs=2..36" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:174-197" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds win3 + vibrate 15 | code:src/game/midrash/games/shemot.js:185-186" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/midrash/index.js:218 | code:src/game/base141/ui.js:494" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם ולא בצעד ביניים", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:204 | code:src/game/midrash/index.js:218" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={}" },
+        { "test_he": "הפידבק על טעות לא מטעה", "result": "fail", "evidence": "still:pc/11-miss-2s.jpg | code:src/game/midrash/games/shemot.js:182-195" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו מראה מזוהה (באיפיון: איור מול שם)", "result": "fail", "evidence": "still:pc/07-hit.jpg | code:src/game/midrash/games/shemot.js:161-163" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, זהב)", "result": "na", "evidence": "guess" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/midrash/games/common.js:65-76" },
+        { "test_he": "קריא ב-800×360", "result": "pass", "evidence": "measure:profiles.phone.dom.controls ms-c font=16 h=50" },
+        { "test_he": "דמויות מהסט החדש בעבודה", "result": "na", "evidence": "code:src/game/midrash/index.js:57" },
+        { "test_he": "שימוש בשטח המסך במחשב", "result": "fail", "evidence": "still:pc/07-hit.jpg" }
+      ] },
+    "8": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:140-215 (o.lv לא בשימוש)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:156-165" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/midrash/model.js:70,112" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget'" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות, סיום", "result": "pass", "evidence": "code:src/game/midrash/index.js:33 | measure:profiles.pc.eventLog.soundsByMoment" },
+        { "test_he": "לא אותה חגיגה לכל דבר", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:204 | code:src/game/midrash/index.js:218" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:186,194" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-98" },
+        { "test_he": "עוצמה", "result": "unknown", "evidence": "guess" }
+      ] },
+    "14": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה, חזרה מרווחת, דרגה)", "result": "pass", "evidence": "code:src/game/midrash/model.js:5-12 | code:src/game/midrash/index.js:219-228" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/midrash/index.js:221" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/midrash/data.js:22-25,40-41 (6 שאלות במאגר = 6 בסיבוב)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "סימון הטעות נשאר ורוד על כרטיס שהוא התשובה הנכונה לשאלה אחרת, והשורה האדומה נשארת גם אחרי הצלחה", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/11-miss-2s.jpg" }, { "type": "still", "ref": "phone/10-play-mid.jpg" }, { "type": "code", "ref": "src/game/midrash/games/shemot.js:191-195" }, { "type": "code", "ref": "src/game/midrash/games/shemot.js:182-190" }, { "type": "code", "ref": "src/game/midrash/games/common.js:24" } ],
+      "child_impact_he": "הילד טעה בשאלה על ההר, ועכשיו 'שער ניקנור' צבוע אדום. הוא מבין שזו תשובה פסולה ונמנע ממנה, אבל היא בדיוק התשובה לשאלה השנייה. גם אחרי זוג נכון כתוב עדיין 'לא זוג'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להסיר את הצבע אחרי הרעידה. לנקות את השורה בכל זוג נכון, כמו שכבר תוקן במפת העזרה (mapa.js:96).",
+      "retest_he": "טעות ואז זוג נכון: אין כרטיס ורוד ואין שורה אדומה.", "needs_live": false },
+    { "title_he": "טעות אחת מורידה שני פריטים: גם שאלה שהילד לא ניסה בכלל", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/11-miss-2s.jpg" }, { "type": "code", "ref": "src/game/midrash/games/shemot.js:192" } ],
+      "child_impact_he": "זוג שגוי אחד מדליק שתי נקודות אדומות. בסיבוב של 6, טעות אחת היא כבר 67%, כלומר 'רגיל'. הילד לא מבין למה נענש על שאלה שלא נגע בה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחייב רק את השאלה שנבחרה בזוג השגוי, ולא את השאלה שהכרטיס שייך לה.",
+      "retest_he": "זוג שגוי אחד = נקודה אדומה אחת, וסיבוב עם טעות אחת מקבל 5/6.", "needs_live": false },
+    { "title_he": "המאגר ברמה 1 הוא 6 שאלות, וכל סיבוב הוא אותן 6 בדיוק", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/data.js:22-25" }, { "type": "code", "ref": "src/game/midrash/data.js:40-41" }, { "type": "guess", "ref": "levelInfo(1,1): units shemot 6, mapa 2, shearim 2 (נקרא מהתוכן בקוד)" } ],
+      "child_impact_he": "בפעם השנייה הילד כבר זוכר את התשובות בעל פה. אין חידוש ואין סיבה לשחק שוב. האיפיון דורש סיבוב של 10 וסף של 8 שאלות בשני משחקים.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/midrash/data.js:40",
+      "fix_he": "להשלים לפחות 10 שאלות זיהוי מאומתות ברמה 1, או לא לפתוח רמה שאין לה סף (איפיון סעיף 10).",
+      "retest_he": "שני סיבובים רצופים: לפחות חצי מהשאלות שונות.", "needs_live": false },
+    { "title_he": "אין שום תמונה: באיפיון 'איור מול שם', ובפועל כרטיסי טקסט על רקע קלף, ובמחשב רצועה צרה באמצע מסך ריק", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-hit.jpg" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/midrash/games/shemot.js:161-163" }, { "type": "code", "ref": "src/game/midrash/games/common.js:65-76" } ],
+      "child_impact_he": "זה נראה כמו טופס או מבחן בבית הספר, ולא כמו משחק על המקדש. במחשב כ-60% מהמסך ריק. הילד לא רואה את המקום שהוא לומד את שמו.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/midrash/games/common.js:43",
+      "fix_he": "לכל תשובה איור קטן או תצלום מהעולם (שער, לשכה, היכל) כמו באיפיון 3.1. בלוח הגדול לפרוס את הכרטיסים על כל הגובה.",
+      "retest_he": "צילום 1600×900 ו-800×360: יש איור לכל פריט, והלוח ממלא את המסך.", "needs_live": false },
+    { "title_he": "סיבוב מושלם לא מקבל 'מושלם!' ולא מסך מלא, ואפילו מאבד את הזיקוקים. מסך הקרניים מופיע דווקא על לוח ביניים", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/index.js:218" }, { "type": "code", "ref": "src/game/base141/ui.js:494" }, { "type": "code", "ref": "src/game/midrash/games/shemot.js:204" } ],
+      "child_impact_he": "ילד שעונה הכול נכון שומע תרועה ורואה סיכום, אבל מקבל פחות חגיגה מילד עם שלושה כוכבים בלי 'מושלם'. כלל 60 של בעל המשחק לא מתקיים.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/midrash/index.js:218",
+      "fix_he": "בסוף סיבוב מושלם לקרוא למסך ה'מושלם!' המלא של המשחק לפני הסיכום. על לוח נקי באמצע: הבזק קטן על הלוח בלבד.",
+      "retest_he": "סיבוב 6/6: מסך זהב עם 'מושלם!' ואז סיכום. לוח 1 נקי: בלי מסך מלא.", "needs_live": false },
+    { "title_he": "שמות זהה בכל הרמות: רמות 2–4 מהאיפיון (זוגות דומים, ספר שנפתח, מחברת) לא קיימות", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:140-215" }, { "type": "code", "ref": "src/game/midrash/data.js:22-25" } ],
+      "child_impact_he": "המשחק לא נעשה קשה יותר ולא מוסיף כלל. בקבוצה 1 אין לשמות רמה 2 בכלל, ולכן 'שמות' הוא תמיד אותה התאמה של 3 שאלות מול 5 תשובות.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/midrash/games/shemot.js:140",
+      "fix_he": "לממש את ר3 (תיאור מול שלושה איורים) ואת ר4 (מחברת: אישור רק כשכל הדף נכון) לפי איפיון 3.1.",
+      "retest_he": "סיבוב ברמה 3 ו-4 מראה מכניקה אחרת בצילום ובקוד.", "needs_live": false },
+    { "title_he": "מפת העזרה והשערים ברמה 1 של קבוצה 1 הם בדלים של 2 פריטים, ובמפה אין את רגע ה'תלת-ממד' מהאיפיון", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/mapa.js:93-103" }, { "type": "code", "ref": "src/game/midrash/games/shearim.js:17-23" }, { "type": "measure", "ref": "levels[].skipped='row time budget' (#mapa-1-1, #shearim-1-1 לא צולמו)" } ],
+      "child_impact_he": "הקישור לשערים פותח 'זוג' אחד עם הגשה אחת, והמפה פותחת שתי שאלות. זה נגמר לפני שהבנתי את המשחק. ההצלחה במפה היא מלבן שנצבע זהב, בלי המקום עצמו בעולם.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/midrash/data.js:22",
+      "fix_he": "לא לפתוח משחק ברמה שאין לו בה סף תוכן. במפה להוסיף את מבט התלת-ממד הקצר על המקום הנכון.",
+      "retest_he": "צילום של #mapa-1-1 ושל #shearim-1-1: סיבוב מלא, ורגע הצלחה עם המקום בעולם.", "needs_live": true },
+    { "title_he": "אין ניקוד עף ואין רצף על זוג נכון: הנקודות מופיעות רק בסיכום", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:182-190" }, { "type": "still", "ref": "pc/07-hit.jpg" } ],
+      "child_impact_he": "זוג נכון נותן ניצוץ וצליל, אבל לא '+10' ולא רצף שעולה (כלל 51). אין תחושה של צבירה תוך כדי.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/midrash/games/common.js:27",
+      "fix_he": "מספר שעף לסרגל הארנק על כל פריט שנכון בניסיון ראשון, ומונה רצף בפס העליון.",
+      "retest_he": "שלושה זוגות נכונים ברצף: שלושה מספרים עפים והרצף עולה ל-3.", "needs_live": false },
+    { "title_he": "אותה תרועה ללוח נקי ולסיבוב מושלם", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/games/shemot.js:204" }, { "type": "code", "ref": "src/game/midrash/index.js:33,218" } ],
+      "child_impact_he": "שני רגעים בגדלים שונים נשמעים אותו דבר, ולכן הסיום המושלם לא מרגיש מיוחד.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/midrash/index.js:33",
+      "fix_he": "צליל קצר ללוח נקי, והתרועה המלאה רק בסוף סיבוב מושלם.",
+      "retest_he": "יומן הצלילים: לוח נקי ≠ fanfare, וסיבוב מושלם = fanfare.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "המשוב על התשובה בסוף ('מה למדנו' עם הסבר ומקור) והחזרה המרווחת נותנים ללמידה בסיס אמיתי, והמגע ברור ומהיר (קוד: common.js:33, model.js).",
+    "worst": "סימון טעות שמטעה: הכרטיס הנכון לשאלה השנייה נשאר אדום, וטעות אחת מורידה שני פריטים (pc/11-miss-2s.jpg).",
+    "prototype": "חידון טקסט על רקע קלף בלי שום תמונה. 6 שאלות שחוזרות בכל סיבוב, ורמות שלא קיימות. מפה ושערים ברמה 1 של 2 פריטים.",
+    "needs_live": [ "האם ילד ירצה סיבוב שני כשהשאלות זהות", "עוצמת הצלילים ותחושת הרטט", "משך ותזמון הניצוצות והקרניים", "מפת העזרה והשערים ברמה 1 (לא צולמו)" ]
+  },
+  "sources_flags": [
+    { "claim_he": "'על איזה הר עומד המקדש? הר המוריה' עם המקור רמב״ם בית הבחירה ה, א. לבדוק אם ההלכה הזו מזכירה את הר המוריה, או שהמקור הוא ב, ב", "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "חידון התאמה בטקסט בלבד, בלי האיורים שבאיפיון, עם 6 שאלות שחוזרות בכל סיבוב ובלי רמות. המשוב על טעות מטעה: הכרטיס הנכון נשאר אדום, וטעות אחת נספרת פעמיים. סיבוב מושלם לא מקבל 'מושלם!'. לא מאושר."
+}

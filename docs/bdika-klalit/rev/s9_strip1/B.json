@@ -1,0 +1,250 @@
+{
+  "row": "s9:strip1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק בודק, גרירה שמאלית שולפת", "result": "fail", "evidence": "code:src/game/h132/strip.js:28 PICKM 30 + קנס 10 לדופן (strip.js:190); הבחירה רק ליד קו אחד בגובה 62% של הדופן (strip.js:179-180). קליק על שאר פני הדופן לא תופס כלום ובלי שום תגובה (strip.js:207)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=2.97, zoomOutWorks=true; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=86.4; still:pc/04-right-drag.jpg" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "unknown", "evidence": "guess: אין מאזין contextmenu ב-h132 או ב-director (grep); תפריט מערכת לא נראה בצילום מסך בכל מקרה" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false; code:src/game/h109/director.js:399 (רק Esc ובמבט על בלבד)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/09-hit.jpg (עבודה בעולם, HUD עליון דק)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:רק 1600x900 צולם במחשב" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true; still:pc/18-play-strip1-zoomed-out.jpg" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (gesture two fingers 300px→60px, change.moved=0); still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (בשלב u=0.6 משטח אבן ענק תופס כ-40% מימין, התבנית קטנה בפינה)" },
+        { "test_he": "אחרי סיבוב המטרה בפריים", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; code:src/game/h132/strip.js:73-88 (נעילה לאחת מארבע פינות)" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) ואין מי שמסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg, still:pc/09-hit.jpg (התבנית כ-65% מהרוחב, השולפים בצד)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h132/strip.js:69,80 (המצלמה זזה רק בשחרור הסיבוב, לא בשליפה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h132/strip.js:281-292 (צילומי סיום מ-58 אמות); still:pc/21-burst-end-2.jpg" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps] 30 הקשות אקראיות: hits 2, score +80, stepCompleted=true" },
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "fail", "evidence": "still:pc/28-end.jpg (חפץ שקוף נראה דרך פני הגוש הלבן בפינה הקדמית); still:pc/09-hit.jpg (הדופן הנופלת נראית כרוחות שקופות)" },
+        { "test_he": "דופן נופלת על הציר שלה ונשארת שוכבת", "result": "pass", "evidence": "code:src/game/h132/walls3d.js:91-97; still:pc/27-burst-end-8.jpg" },
+        { "test_he": "חלק טעון לא זז ומראה מי מחזיק אותו", "result": "pass", "evidence": "code:src/game/h132/strip-model.js:117 + strip.js:228-257 (חריקה, ניעור המחזיקים, אבק)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/18-play-strip1-zoomed-out.jpg (התבנית בעזרה מול ההיכל)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h132/walls3d.js:81,91 (המצב 'bare' משאיר את הגוש והדפנות); still:pc/28-end.jpg" },
+        { "test_he": "כלי העבודה והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h132/strip.js:327-329 (stackAll משאיר את ארבע הדפנות שוכבות); strip.js:296 carry() לא נקרא בשום מקום; still:pc/27-burst-end-8.jpg, still:pc/28-end.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h132/strip.js:53-55 (שמירה אחרי כל אירוע וחידוש מאותו מצב). לא נבדק בריצה: הקישור #strip1 מוחק שמירה" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:meta.edge.reentry=null; code:src/game/h132/strip.js:53 (משחק חוזר מתחיל מאפס)" },
+        { "test_he": "אין מסך מנותק או מסך ריק במעבר", "result": "fail", "evidence": "still:pc/29-after-end.jpg (מסך סיכום כחול מלא שמסתיר את כל העולם)" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps].delta.score=80, anyGain=true" },
+        { "test_he": "ביטול באמצע גרירה לא משאיר מצב תקוע", "result": "pass", "evidence": "measure:exploit.attempts[cancel-mid-action] gained=false; code:src/game/h132/strip.js:145" },
+        { "test_he": "עזיבת אצבע באמצע גרירה בתוך המשחקון", "result": "unknown", "evidence": "measure:edge.cases[release-mid-drag].before.phase=film, act=null (נבדק אחרי שהמשחקון נגמר)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play] progressKept=false, אבל הקישור #strip1 מוחק שמירה בכל טעינה (shared.md §1)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:meta.edge.reentry=null" }
+      ]
+    },
+    "static_load": {
+      "score": null,
+      "na_reason_he": "אינדיקציה בלבד, בלי ציון",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ועד 500 אלף משולשים", "result": "fail", "evidence": "measure:profiles.pc.load[ready].calls=866, triangles=1955228; profiles.phone.load[ready].calls=445, triangles=987078 (pixelRatio ירד 2→1.5 בסוף)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשות אקראיות שולפות דפנות ונותנות 80 נקודות",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[spam-taps]: 30 taps at random points → hits 2, score 0→80, stepCompleted=true" },
+        { "type": "code", "ref": "src/game/h132/strip.js:208-212 (שליפה כשהמרחק מנקודת ההתחלה 34px ומעלה)" },
+        { "type": "guess", "ref": "כנראה אצבע שהשחרור שלה אבד משאירה נקודת התחלה ישנה, והקשה רחוקה נקראת כגרירה. ברמה 1 דפנות צפון ודרום תמיד חופשיות, אז כל שליפה כזו נותנת 'מושלם!'" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי לחשוב מקבל דפנות שנופלות, 'מושלם!' ונקודות. הוא לומד שאין צורך לבדוק ולחשוב על הסדר.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לשלוף רק מגרירה אמיתית של אותה אצבע מתחילתה ועד סופה; לנקות את האצבע בכל שחרור או ביטול; לבדוק שאין 'שליפה' בלי תזוזה רציפה.",
+      "retest_he": "להריץ שוב את spam-taps ברמות 1-3: אין שינוי בניקוד ואין דופן שנופלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה לזום החוצה לא עושה כלום בטלפון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, probes[pinch-zoom-out].change.moved=0, look.u 0→0" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "guess", "ref": "התבנית ממלאת את המסך; אם אצבע אחת נוחתת ליד דופן, act.holds() (strip.js:147) חוסם את הצביטה ב-director.js:424" }
+      ],
+      "child_impact_he": "בטלפון אין דרך לראות את העולם מסביב בתוך המשחקון. הילד צובט ושום דבר לא קורה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:424",
+      "fix_he": "צביטה של שתי אצבעות שמתקרבות זו לזו תמיד מנצחת אחיזה בחלק, או לא לתפוס חלק עד שברור שזו לא צביטה.",
+      "retest_he": "צביטה בכמה מקומות על התבנית בטלפון: המצלמה נמשכת לאחור והמשחק חוזר למצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קליקים על הדופן אובדים: רק פס צר בגובה אחד תופס",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:28 (PICKM 30)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:179-191 (קו אחד בגובה 0.62 מהדופן, ועוד 10 פיקסלים קנס לדפנות)" },
+        { "type": "still", "ref": "pc/09-hit.jpg (פני דופן בגובה כ-250px על המסך)" }
+      ],
+      "child_impact_he": "בן 12 לוחץ על אמצע הדופן או על החלק התחתון שלה, ושום דבר לא קורה: אין צליל ואין סימן. הוא חושב שהמשחק תקוע.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבחור לפי פגיעה בגוף הדופן עצמה (raycast על המש), ולתת תגובה קטנה גם לקליק שלא תפס.",
+      "retest_he": "קליק בעשר נקודות שונות על כל דופן במחשב: כולן נתפסות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דפנות התבנית נשארות מוטלות על הרצפה בסוף (כלל 69)",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:327-329 (stackAll → lieAfter: הדפנות נשארות שוכבות)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:296 (carry() שנושא את הדפנות לערימה לא נקרא בשום מקום)" },
+        { "type": "still", "ref": "pc/27-burst-end-8.jpg" },
+        { "type": "still", "ref": "pc/28-end.jpg" }
+      ],
+      "child_impact_he": "בסוף רואים גוש לבן מוקף בלוחות עץ זרוקים, כמו אתר שלא נוקה. לפי הכלל רק מה שנבנה נשאר.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "האיפיון (shlav-09 שורה 218) אומר שהדפנות נשארות שוכבות, וזה סותר את כלל 69. בעל המשחק יכריע; אם כלל 69 גובר, להפעיל את carry() ולהעביר את כל הלוחות לערימת העץ.",
+      "retest_he": "סיום המשחקון וטעינה מחדש: סביב הגוש אין לוחות, הם בערימה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיכום הוא מסך כחול מלא שמנתק מהעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/29-after-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:440 summary()" }
+      ],
+      "child_impact_he": "רגע אחרי שחשף את הגוש, הילד לא רואה אותו. הוא רואה רקע כחול ודמות. התגמול בעולם נעלם.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס קטן בצד, והעולם עם מה שנבנה מאחוריו (כלל 19).",
+      "retest_he": "צילום אחרי הסיום: הגוש בפריים מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום ביניים משטח אבן ענק מסתיר חצי מהמסך",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.u=0.6" }
+      ],
+      "child_impact_he": "שלוש הקשות גלגלת, והתבנית קטנה בפינה ומעליה קיר אבן קרוב מאוד. נראה כמו מצלמה שנתקעה בקיר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/look.js:9",
+      "fix_he": "מסלול הזום יעלה מעל המבנים הקרובים או ידלג על גאומטריה בין המצלמה לתבנית.",
+      "retest_he": "גלגלת צעד אחר צעד עד מבט על: בכל צעד התבנית בפריים בלי קיר מקדימה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במקלדת בתוך המשחקון",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב מצפה לסובב את המבט בחצים או לצאת ב-Esc. כלום לא קורה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "חצים או Q/E מסובבים לפינה הבאה, Esc חוזר למבט העבודה.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לחצים ול-Esc.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חפצים שקופים נראים דרך הגוש ובדופן הנופלת",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/28-end.jpg (בפינה הקדמית, למטה במרכז)" },
+        { "type": "still", "ref": "pc/09-hit.jpg (מימין לתבנית)" }
+      ],
+      "child_impact_he": "רואים צורות רפאים בתוך הגוש הלבן ולידו, וזה נראה כמו באג.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק אם זה אבק שקוף או דמות שנעלמת באמצע (hop) מול הגוש; לא לצייר דמות חצי שקופה בתוך גאומטריה.",
+      "retest_he": "רצף הסיום במחשב: אין צורה שקופה בתוך הגוש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה פי 3 עד 4 מהתקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].calls=866, triangles=1955228" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].calls=445, triangles=987078; after-end pixelRatio=1.5" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד פשוט ייתכן שהמשחק יגמגם. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:615",
+      "fix_he": "למדוד במכשיר אמיתי; אם יש גמגום, להוריד את העולם הרחוק בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני במשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הגלגלת והכפתור הימני עובדים: זום החוצה וחזרה בלי לאבד מצב, וסיבוב שננעל על פינה ומראה את הצד הרחוק.",
+    "worst": "הקשות אקראיות שולפות דפנות ונותנות 'מושלם!', ובטלפון הצביטה לא מזיזה את המצלמה.",
+    "prototype": "הגוש הלבן בסוף הוא קופסה חלקה, הלוחות נשארים מוטלים סביבו, ומסך הסיכום הכחול מנתק מהעולם.",
+    "needs_live": [
+      "תחושת משקל של השליפה ונפילת הדופן",
+      "שיהוי בין גרירה לתגובה (ביומן כ-450ms זמן משחק, אבל זה תלוי בקצב הרובוט)",
+      "צביטה אמיתית בטלפון על התבנית",
+      "תפריט הדפדפן בכפתור ימני",
+      "מסך הסיכום: הוא הראה 0 נקודות ו-2 כוכבים בעוד המשחקון נתן 3 כוכבים ו-160 (אולי אנימציה שנעצרה לצילום)",
+      "רמות 2 ו-3 (לא צולמו: row time budget)",
+      "עזיבת אצבע ורענון בתוך המשחקון (הבדיקות רצו אחרי הסיום)",
+      "FPS בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האיפיון משאיר את ארבע הדפנות שוכבות בעולם, וזה סותר את כלל 69 (הכלים יורדים, רק מה שנבנה נשאר).",
+      "rule_or_source": "docs/specs/shlav-09-he.md עבודה 3, 'מה נשאר בעולם': \"ארבע הדפנות שוכבות על הקרקע במקום שבו נפלו\"; כלל 69 בבריף",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "השליטה במחשב בסיסית עובדת (גלגלת וכפתור ימני), אבל אפשר לקבל ניקוד ו'מושלם!' בהקשות אקראיות, קליקים על רוב פני הדופן לא נתפסים, ובטלפון הצביטה לא עושה זום. בסוף הלוחות נשארים מוטלים סביב הגוש והסיכום הוא מסך כחול מנותק. לא מאושר."
+}

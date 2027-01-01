@@ -106,20 +106,9 @@ const ART = {
     g.beginPath(); g.roundRect(w * 0.56, h * 0.08, w * 0.26, h * 0.2, 3); g.fill();
     // the inscription band: one line of letter-like carved strokes, right to left
     const y0 = h * 0.46, lh = h * 0.2, lw = Math.max(1.2, u * 0.065);
-    const r = rnd(42);
-    let x = w * 0.86;
-    while (x > w * 0.2) {
-      const cw = lh * (0.42 + r() * 0.32), t = (r() * 6) | 0, X = x - cw;
-      carve(g, () => {
-        if (t === 0) { g.moveTo(x, y0); g.lineTo(X, y0); g.lineTo(X, y0 + lh); }
-        else if (t === 1) { g.moveTo(X, y0); g.lineTo(x, y0); g.lineTo(x, y0 + lh); g.lineTo(X, y0 + lh); }
-        else if (t === 2) { g.moveTo(x - cw / 2, y0); g.lineTo(x - cw / 2, y0 + lh); }
-        else if (t === 3) { g.moveTo(X, y0); g.lineTo(x, y0); g.lineTo(x, y0 + lh); }
-        else if (t === 4) { g.moveTo(X, y0 + lh); g.lineTo(x, y0 + lh); g.lineTo(x, y0); g.moveTo(X + cw * 0.2, y0); g.lineTo(X + cw * 0.2, y0 + lh * 0.6); }
-        else { g.moveTo(x, y0 + lh * 0.1); g.quadraticCurveTo(X, y0, X + cw * 0.3, y0 + lh); }
-      }, lw);
-      x = X - lh * (r() < 0.18 ? 0.6 : 0.2);
-    }
+    /* (bodkim 22: the words of the stone itself, up to the break: "to the place of blowing, to…"; strokes that spell nothing stood here) */
+    g.save(); g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'middle'; let fs = h * 0.3; g.font = `900 ${fs}px "Frank Ruhl Libre","Heebo",serif`; const tw = g.measureText('לבית התקיעה לה').width; if (tw > w * 0.76) { fs *= w * 0.76 / tw; g.font = `900 ${fs}px "Frank Ruhl Libre","Heebo",serif`; }
+    g.fillStyle = 'rgba(255,250,235,0.8)'; g.fillText('לבית התקיעה לה', w * 0.89 + lw * 0.5, y0 + lh * 0.5 + lw * 0.5); g.fillStyle = 'rgba(80,58,30,0.9)'; g.fillText('לבית התקיעה לה', w * 0.89, y0 + lh * 0.5); g.restore();
     carve(g, () => { g.moveTo(w * 0.12, h * 0.8); g.lineTo(w * 0.9, h * 0.8); }, Math.max(0.8, lw * 0.5));
   },
   /* the warning plaque from the balustrade: a slab with rows of Greek capital letters as carved texture */

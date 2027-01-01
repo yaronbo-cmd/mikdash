@@ -39,6 +39,8 @@ test('h165 haul: every configuration flows at 3 stars; no wraps on the edge runs
   const run = (region) => { const M = makeHv({ lv: 2, cfg: 0, region }); let t = 0; while (!M.done && t < 200 && !M.runOff) { M.step(1 / 30); t += 1 / 30; } return M; };
   const sw = run('sw'); assert.ok(sw.runOff >= 1 && sw.dmg.medium >= 1);
   const e = run('e'); assert.ok(e.lost && e.dmg.severe === 1);
+  // ── tnufa (round 3): with noLose the stone catches on the Kidron's edge, the damage counts, the stone stays
+  { const M = makeHv({ lv: 2, cfg: 0, region: 'e', noLose: true }); let t = 0; while (!M.done && t < 200 && !M.runOff) { M.step(1 / 30); t += 1 / 30; } assert.ok(!M.lost && !M.done && M.dmg.severe === 1 && M.events.some((x) => x.k === 'edge')); }
 });
 
 test('h165 wall: every configuration has ≥ 2 geometric arrangements of tied joints, a robot lays each at 3 stars', () => {

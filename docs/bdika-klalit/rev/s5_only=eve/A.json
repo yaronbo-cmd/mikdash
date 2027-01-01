@@ -1,0 +1,140 @@
+{
+  "row": "s5:only=eve", "reviewer": "A", "itemType": "base",
+  "itemType_note_he": "זה לא משחקון מיומנות: סרטון-ביניים של סוף שלב 5 (ערב, עלייה עם האור, העיר נדלקת, ירידה, כרטיס ניקוד, סרט וידאו). אין פעולה של השחקן חוץ מהקשה שמדלגת. סווג כמסך בסיס/סיום.",
+  "scores": {
+    "4": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (אין כפתורי צד)", "result": "pass", "evidence": "code:src/game/h130/eve.js:244 (הקשה בכל מקום מעבירה לשלב הבא)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px, כפתורי gm-db 50×44, מרווח 2px) נשארים על המסך כל הסרטון" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/h130/eve.js:245 (move/up ריקים, אין חפץ לגרור)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[0].stateKept=true; guess: down() של האקט מקדם שלב בכל מגע, לא ברור אם האצבע הראשונה של צביטה מגיעה אליו" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h129/ui7.js:6-11 (כל הקשה בכל מקום סוגרת את הכרטיס)" },
+        { "test_he": "הקשה מקרית לא הורסת חוויה", "result": "fail", "evidence": "code:src/game/h130/eve.js:244 + src/game/h130/film130.js:53 (כל הקשה מדלגת על קטע/סרט בלי אישור)" }
+      ] },
+    "7": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד-רמז", "result": "fail", "evidence": "code:src/game/h130/eve.js:199 (X.hand(null); X.line('')) — אין שום הוראה; השורות שמופיעות הן ציטוט של 9 מילים, still:phone/09-play-eve-city.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "אין מכניקה, רק צפייה והקשה לדילוג" },
+        { "test_he": "תמיד ברור מה הצעד הבא (לחכות? להקיש?)", "result": "fail", "evidence": "still:phone/02-ready.jpg, still:phone/05-play-eve.jpg (מצלמה זזה, אין טקסט, אין 'הקישו להמשך'); still:phone/10-end-budget.jpg (כרטיס בלי כפתור ובלי 'הקישו')" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "na", "evidence": "אין רמז" }
+      ] },
+    "9": { "score": 5, "na_reason_he": "אין כאן כישלון בזמן אמת; נבדקה הצגת התוצאה של טעויות מהמשחקונים הקודמים (אור קצר, עמוד במקום רע)",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h130/eve.js:156-167 (רצועת צל ליד עמוד גרוע), :216 (פחות חצרות נדלקות לפי reach)" },
+        { "test_he": "ברור למה ולאן לתקן", "result": "fail", "evidence": "code:src/game/h130/eve.js:226 (הכרטיס מציג רק נקודות וכוכבים, לא כמה חצרות נדלקו ולמה); still:phone/10-end-budget.jpg" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "code:src/game/base141/ui.js:493 (כפתור 'נסה שוב' בסיכום, אבל הוא מריץ שוב את הסרטון ולא את עבודת השמן/הפתילות); הכפתורים לא נראו בצילומים" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h130/eve.js:54 (evePts מינימום 10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h130/film130.js:65 (סרט שלא נטען מדולג), src/game/h130/eve.js:110 (CARD_MAX); measure:errors=[]" }
+      ] },
+    "13": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/10-end-budget.jpg, still:phone/09-play-eve-city.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/01-open.jpg (הרמז 'גררו כאן כדי ללכת' אפור דהוי על אבן בהירה); הכרטיס והשורות עצמם בניגודיות טובה" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/13-edge-cancel-mid-drag.jpg (כוכבים מלאים מול ריקים בצורה ובצבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/h130/eve.js:242 (עוצמת האור מרצדת sin(7.3t)·sin(2.9t)); דורש בדיקה חיה" }
+      ] },
+    "15": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/07-play-eve-rise.jpg (רגע חגיגי, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "still:phone/01-open.jpg ('בית השואבה' בלי הסבר); still:phone/10-end-budget.jpg ('(המחשה)', '(סוכה ה, ג)')" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "code:src/game/h130/eve.js:226, src/game/h130/film130.js (וידאו בלי קישורים)" },
+        { "test_he": "המספרים שמוצגים לילד עקביים ומובנים", "result": "fail", "evidence": "still:phone/10-end-budget.jpg ('0 נקודות · 18 כוכבים') מול HUD '0 ★ 0' ומול סיכום 2 כוכבים still:phone/13-edge-cancel-mid-drag.jpg" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "אין שום הסבר שזה רגע צפייה ושאפשר להקיש להמשך",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/eve.js:199" }, { "type": "still", "ref": "phone/05-play-eve.jpg" }, { "type": "still", "ref": "phone/10-end-budget.jpg" } ],
+      "child_impact_he": "בן 9 רואה את המצלמה זזה לבד ושום שורה לא אומרת לו מה לעשות. הוא לא יודע אם לחכות, לגעת או לגרור, ונוגע באקראי. בכרטיס הניקוד אין כפתור ואין 'הקישו להמשך'.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h129/ui7.js:14",
+      "fix_he": "שורה קבועה קטנה בפינה בכל סרטון-ביניים: 'צופים… הקישו לדלג ›'. בכרטיס: כפתור 'המשך ›' גדול.",
+      "retest_he": "ילד בלי הסבר: האם הוא מחכה לסוף בלי להקיש באקראי בעשר השניות הראשונות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל נגיעה מקרית מדלגת על השיא: העיר, הכרטיס והסרט",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/eve.js:244" }, { "type": "code", "ref": "src/game/h129/ui7.js:6-11" }, { "type": "code", "ref": "src/game/h130/film130.js:53" }, { "type": "measure", "ref": "edge.cases[rapid-taps].stuck.nextTap.claimed='stopped (a game listener took it)'" } ],
+      "child_impact_he": "ילד שמקיש כדי 'לעשות משהו' מדלג בכל נגיעה על קטע: עליית האור, העיר הנדלקת, הירידה, הכרטיס, ואז הסרט כולו. כמה הקשות והתגמול של כל השלב נעלם בלי שראה אותו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h129/ui7.js:6",
+      "fix_he": "דילוג רק בלחיצה ארוכה או בכפתור 'דלג' מפורש; הקשה רגילה מראה את הכפתור. בסרט: אותו דבר.",
+      "retest_he": "20 הקשות אקראיות בזמן הסרטון: הסרטון והסרט ממשיכים, ומופיע כפתור דלג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס ה-HUD העליון נשאר בזמן הסרטון, עם יעדים קטנים וגופן 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets (שבבים 53×34, gm-db font 10.5, מרווח 2px)" }, { "type": "still", "ref": "phone/07-play-eve-rise.jpg" } ],
+      "child_impact_he": "שורה של 13 כפתורים קטנים מכסה את השמיים ואת ראש המנורה ברגע השיא. התוויות קטנות מדי לקריאה בטלפון, ונגיעה בהן פותחת תפריט באמצע הסרטון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בכל סרטון-ביניים להסתיר את ה-HUD (מצב קולנוע). בכל המשחק: שבבים 48px וגופן 12px לפחות.",
+      "retest_he": "צילום 800×360 באמצע הסרטון: אין HUD; מדידת gm-db: גופן 12 ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוצאה של טעות קודמת מוצגת בלי הסבר ובלי דרך לתקן",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/eve.js:156-167" }, { "type": "code", "ref": "src/game/h130/eve.js:216" }, { "type": "code", "ref": "src/game/h130/eve.js:226" } ],
+      "child_impact_he": "אם השמן או הפתילות היו חלשים, פחות חצרות נדלקות, ועמוד גרוע מטיל צל ארוך. אבל שום דבר לא אומר לילד 'האור הגיע רק לחצי העיר בגלל הפתילות'. הוא לא מבין שזו תוצאה שלו ולא יודע איך לשפר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בכרטיס: 'האור הגיע ל-X מתוך Y חצרות' עם סיבה אחת קצרה ('פתילות דקות'), והצעה ללכת לתחנת האור ולשפר.",
+      "retest_he": "שמירה עם reach נמוך ועם עמוד גרוע: הכרטיס מסביר את הסיבה ומציע לאן ללכת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'בית השואבה', '(המחשה)', '(סוכה ה, ג)'",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "still", "ref": "phone/10-end-budget.jpg" }, { "type": "code", "ref": "src/game/h130/model.js:40-41" } ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'בית השואבה', ו'(המחשה)' נשמע לו כמו מילה של מבוגרים. מראה המקור בסוגריים הוא חומה קטנה של טקסט.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה פשוטה: 'שמחת שאיבת המים: כל ירושלים מוארת'. המקור בשורה קטנה נפרדת (כמו cite ב-ui7.js:21). להוריד '(המחשה)' מטקסט הילד.",
+      "retest_he": "קריאת הכרטיס בקול לילד בן 8: האם הוא מסביר במילים שלו מה ראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מספרים סותרים: '0 נקודות · 18 כוכבים', HUD '0 ★ 0', סיכום 2 כוכבים",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/10-end-budget.jpg" }, { "type": "still", "ref": "phone/13-edge-cancel-mid-drag.jpg" }, { "type": "code", "ref": "src/game/h130/eve.js:192-195" } ],
+      "child_impact_he": "הילד רואה '18 כוכבים' ו'0 נקודות' באותה שורה, ואז מסך עם 2 כוכבים. הוא לא מבין מה הרוויח. חלק מזה אולי בגלל כניסה ישירה ב-#only, אבל הכרטיס מחבר נתונים של השלב כולו בלי הסבר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בכרטיס לכתוב 'בשלב כולו: N נקודות, M כוכבים מתוך K', או להציג רק את תוצאת הערב.",
+      "retest_he": "שלב 5 שלם משמירה נקייה: המספרים בכרטיס, ב-HUD ובסיכום מתיישבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמז ההליכה בפתיחה דהוי וכמעט לא קריא",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "'גררו כאן כדי ללכת' אפור בהיר על אבן בהירה. ילד לא רואה אותו בשניות הראשונות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/twin.js",
+      "fix_he": "רקע כהה חצי-שקוף מאחורי הרמז, וטקסט לבן.",
+      "retest_he": "צילום פתיחה 800×360 על רצפה בהירה: הרמז קריא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רגע עליית האור מעל החומה והעיר שנדלקת הם תגמול יפה ונכון לסוף שלב (still:pc/11-play-eve-city.jpg, phone/07-play-eve-rise.jpg), ואין מצב תקוע: כרטיס וסרט נסגרים לבד.",
+    "worst": "הילד לא יודע שזה רגע צפייה, וכל נגיעה מדלגת על השיא. ה-HUD הצפוף נשאר מעל הכול.",
+    "prototype": "כרטיס טקסט פשוט עם '18 כוכבים · 0 נקודות' ו'(המחשה)', ומסך סיכום על רקע כחול ריק במקום בעולם.",
+    "needs_live": [
+      "האם ילד בן 9 מבין שזה סרטון ומחכה, או מקיש ומדלג",
+      "צילומי הטלפון 08-09 בקטע העיר מראים רק קיר ורצפה כהה (כנראה מעבר מצלמה באמצע בגלל צילום איטי); לבדוק בטלפון אמיתי שהעיר נראית",
+      "הסרט (film130) לא נראה בשום צילום: האם נטען בטלפון, גודל הכתוביות הצרובות, והאם נגיעה מקרית מדלגת עליו",
+      "ריצוד האור (eve.js:242): האם נתפס כהבהוב",
+      "האם כפתורי הסיכום מופיעים ובאיזה גודל (לא נראו בצילומים)",
+      "קצב: האם 25 שניות צפייה מרגישות ארוכות לילד"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק מראה שהאור מגיע רק לחלק מהחצרות (לפי השמן והפתילות), ובאותו רגע מצטט 'ולא היתה חצר בירושלים שאינה מאירה'. התוצאה במשחק סותרת את לשון המשנה.",
+      "rule_or_source": "משנה סוכה ה, ג: \"ולא היתה חצר בירושלים שאינה מאירה מאור בית השואבה\"; כלל 37 (מה שאין לו מקור מסומן המחשה)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "סרטון סיום יפה של שלב 5, אבל ילד בטלפון לא מקבל שום הסבר שזה רגע צפייה, וכל נגיעה מקרית מדלגת על השיא, על הכרטיס ועל הסרט. ה-HUD הקטן נשאר מעל הסצנה, התוצאה של טעויות קודמות לא מוסברת, והמספרים בכרטיס סותרים. לא מאושר."
+}

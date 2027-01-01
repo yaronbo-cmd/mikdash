@@ -74,6 +74,7 @@ const CSS = `
 .fx-mg [hidden]{display:none!important}
 .fx-mg-top{display:flex;align-items:center;gap:8px;min-height:28px}
 .fx-mg-top b{font-size:18px}.fx-mg-k{font-size:12px;color:#E8C77A}.fx-mg-draft{margin-inline-start:auto;font-size:11px;color:#1C140A;background:#E8C77A;border-radius:6px;padding:1px 6px}
+.fx-mg .fx-x{min-width:44px;min-height:44px;padding:0;margin:-6px 0 -6px;margin-inline-start:auto;border-radius:12px;background:#5A3A22;color:#FFF6DA;font-size:20px}
 .fx-mg-hint{margin:4px 0 8px;font-size:15px;min-height:20px;color:#F3E6C4}
 .fx-mg canvas{display:block;width:100%;border-radius:12px;background:#2A1F12;touch-action:none;cursor:pointer}
 .fx-mg-ctl{display:flex;gap:10px;margin-top:10px;justify-content:center}
@@ -148,7 +149,7 @@ export function runFrame(game0, ctx = {}) {
       wrap.className = 'fx-mg'; wrap.dataset.kind = game.kind;
       wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', game.n);
       const btns = (game.buttons || []).map((b) => `<button type="button" class="${b.cls || 'fx-ok'}${b.hold ? ' fx-hold' : ''}" data-b="${esc(b.id)}">${esc(b.label)}</button>`).join('');
-      wrap.innerHTML = `<div class="fx-mg-sheet"><div class="fx-mg-top"><span class="fx-mg-k">${esc(ctx.kicker || game.kicker || '')}</span><b>${esc(game.n)}</b><span class="fx-mg-lv" title="הרמה עולה כשאתה מדייק">רמה ${clamp(ctx.level | 0, 0, 4) + 1}</span><span class="fx-mg-draft">טיוטה</span></div>
+      wrap.innerHTML = `<div class="fx-mg-sheet"><div class="fx-mg-top"><span class="fx-mg-k">${esc(ctx.kicker || game.kicker || '')}</span><b>${esc(game.n)}</b><span class="fx-mg-lv" title="הרמה עולה כשאתה מדייק">רמה ${clamp(ctx.level | 0, 0, 4) + 1}</span>${ctx.leave ? '<button type="button" class="fx-x" aria-label="סגור">✕</button>' : ''}</div>
         <p class="fx-mg-hint" aria-live="polite">${esc(ctx.hint || game.hint || '')}</p><div class="fx-mg-stage"><canvas tabindex="0" aria-label="${esc(game.n + ': ' + (ctx.hint || game.hint || ''))}"></canvas><div class="fx-mg-how" hidden><span>הקש כדי להתחיל</span></div></div>
         <div class="fx-mg-ctl">${btns}<button type="button" class="fx-skip" hidden>אפשר לדלג</button></div>
         <div class="fx-mg-res"><div class="fx-mg-stars"></div><div class="fx-mg-tier"></div><div class="fx-mg-acc"></div><div class="fx-mg-pbw"></div><p class="fx-mg-fact"></p>
@@ -156,6 +157,7 @@ export function runFrame(game0, ctx = {}) {
       const hand = doc.createElement('div'); hand.className = 'fx-mg-hand'; hand.innerHTML = HAND; wrap.appendChild(hand);
       (ctx.root || doc.body).appendChild(wrap);
       const cv = wrap.querySelector('canvas'), g = cv.getContext('2d');
+      { const x = wrap.querySelector('.fx-x'); if (x) x.addEventListener('click', (e) => { e.stopPropagation(); finish(calm(game.kind)); }); }   // (a game entered by choice can be left)
       const howEl = wrap.querySelector('.fx-mg-how');
       const hintEl = wrap.querySelector('.fx-mg-hint'), skipEl = wrap.querySelector('.fx-skip');
       const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
@@ -195,7 +197,7 @@ export function runFrame(game0, ctx = {}) {
         if (ctx.fast) return;
         hintEl.textContent = text; hintEl.classList.add('how');                     // the line: the sheet's own hint, lit
         howEl.classList.toggle('low', game.howAt === 'bottom' && M.progress < 1); howEl.classList.toggle('nopill', !!game.buttons || firstMove());   // (games14: a drag game's hand plays over the live scene, no pill)
-        howEl.hidden = false; how = 1; howT = auto ? 1.4 : 0;
+        howEl.hidden = false; how = 1; howT = auto ? 1.4 : game.howGo || 0;
         guideTo = Math.max(guideTo, (M.progress | 0) + (g2 || 1));
       };
       const hideHow = () => { if (!how) return; how = 0; M.hold = false; howEl.hidden = true; hintEl.classList.remove('how'); idle = 0; if (!auto) markHowto(game.kind); };   // a demo's how-to never uses up a player's
@@ -270,14 +272,15 @@ export function runFrame(game0, ctx = {}) {
       /* tests and bots read what a player sees (the cue, the progress) and answer with real touches */
       wrap.__mg = { cue: () => (typeof M.cue === 'function' && !M.done ? M.cue() : null), state: () => ({ how: !!how, auto, done: !!M.done, progress: M.progress | 0, taps, drag: isDrag(), kind: game.kind }), peek: () => { try { return M.result(); } catch (e) { return null; } } };   // (games14: drag, kind; peek = the model's running result, for tests)
 
-      let prev = performance.now(), shown = false;
+      let prev = performance.now(), shown = false, bad = 0;
       const frame = (now) => {
         if (finished) return;
         const rdt = Math.max(0, (now - prev) / 1000), dt = Math.min(0.05, rdt) * T; prev = now;
+        if (doc.querySelector('.gm-sheet.on')) { raf = requestAnimationFrame(frame); return; }   // (the ☰ menu over the game: the game waits)
         try {
           M.rdt = Math.min(1, rdt);           // ── games14 ── the real time between frames (a slow phone's hand moves at its true speed) ── /games14 ──
           M.patient = !auto;                  // (wave 8B) a player's game never plays itself: the crew's help is only a hint
-          if (how && auto && (howT -= dt / T) <= 0) hideHow();
+          if (how && (auto || game.howGo) && (howT -= dt / T) <= 0) hideHow();
           M.hold = !!how;                      // under the how-to the scene lives (the stone swings, the hand shows the moment); nothing scores
           if (!M.done) {
             if (auto && !how) { const a = M.auto(); if (a === true) M.tap(0.5, 0.5); else if (typeof a === 'string' && M.press) M.press(a); else if (a) { track(a); feed(M, a); } }   // (games14: {x, y, p})
@@ -294,7 +297,8 @@ export function runFrame(game0, ctx = {}) {
           game.draw(g, M, W, H, fx);
           drawFx(g, fx, W, H);
           placeHand();
-        } catch (e) { finish(calm(game.kind, Date.now() - t0)); return; }
+          bad = 0;
+        } catch (e) { globalThis.__FXERR = String(e && e.stack); M.fx.length = 0; if (++bad > 20) { finish(calm(game.kind, Date.now() - t0)); return; } }   // (one bad frame never closes the game)
         if (M.done && !shown) {
           shown = true;
           if (ctx.quick) { const q = M.result(); setTimeout(() => finish({ ok: true, kind: game.kind, quality: +q.quality.toFixed(3), perfect: !!q.perfect, ms: Date.now() - t0, score: q.score | 0, skipped: false, tier: tierOf(q.quality), stars: starsOf(q.quality), best: Math.max(+ctx.best || 0, q.score | 0), isPB: false, tries: 1 }), ctx.fast ? 30 : 650); }

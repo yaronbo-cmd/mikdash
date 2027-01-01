@@ -1,0 +1,199 @@
+{
+  "row": "c:stage=1team150",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:151-158 (הפעולה היחידה: נגיעה בתיבה שהושגה; אין החלטה, אין בחירה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/02-ready.jpg (שורת הסבר ארוכה אחת; 'יחידת בנייה' לא מוגדרת; על כל תיבה שני מספרים בלי יחידה: 10 ו-6)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/nihul150/model.js:65-71 + code:src/game/h139/site.js:103-104 (כל יחידה נספרת אם stars>0, בלי קשר לאיכות; אמה של מילוי = נדבך שלם = אבן אחת מהמחצבה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "na", "evidence": "guess (מסך ניהול, אין ניסיון)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:110 (3 נגיעות לפתיחה, 1 במצב 'פחות תנועה')" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.phone.eventLog.inputs[0].firstFeedback.dWallMs=16 (צליל tap + כיווץ b41-press)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "still:phone/08-hit.jpg + code:src/game/nihul150/screens.js:163-166 (נגיעה בתיבה שעוד לא הושגה פותחת חלון חוסם שדורש 'הבנתי')" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:111-117 (רעידת התיבה, רטט, זיקוקים, '+10 דינר!', מטבע עף לפס)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "guess (אין דירוג ביצוע במסך)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "na", "evidence": "guess (אין משחקון)" },
+        { "test_he": "ההתקדמות השבועית מונפשת כשהיא עולה (מספרים שעולים, איפיון §10)", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:104 + :128-130 (הסרגל נבנה מחדש ב-innerHTML ברוחב הסופי; ה-transition לא רץ אף פעם; המספר לא סופר)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו מראה בנוי ומזוהה", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:107,114 (התיבה היא אימוג'י 🎁 בגודל 96px, והפרס הוא אימוג'י 🪙)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/02-ready.jpg + code:src/game/nihul150/screens.js:126 (הדמות שלי בטבלה היא אימוג'י 🧑, התג ⛰️; צורת האימוג'י משתנה בין אנדרואיד לווינדוס)" },
+        { "test_he": "רגע מרכזי של המסך: דמויות החברים ומה כל אחד עושה (איפיון §10)", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורה אחת 'אני (אני)' ומתחתיה כ-55% מהמסך ריק)" },
+        { "test_he": "שפה חזותית אחידה עם מסכי הבסיס", "result": "pass", "evidence": "still:phone/02-ready.jpg (אותם קווי מתאר עבים, מעברי צבע וכפתורים של base141)" },
+        { "test_he": "קריא ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg (כותרות ומספרים ברורים; רק מספרי התיבות 10px)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות. הערה: שלוש המדרגות (6, 14, 24) קבועות לכולם ולא מתאימות את עצמן לקצב של הילד (model.js:33).",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "code:src/game/nihul150/model.js:33" }
+      ]
+    },
+    "11": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (tap על כל כפתור)" },
+        { "test_he": "צליל ייחודי להצלחה (פתיחת התיבה)", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:111 קורא ל-'chestOpen', שאינו קיים ב-SOUNDS/KIT (src/game/audio.js:51-62, :471 'if (!f) return') — הנגיעה שפותחת את התיבה שקטה" },
+        { "test_he": "צליל לטעות / 'עוד לא'", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:153 (אותו tap חלש כמו כל לחיצה)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.phone.eventLog.sounds (שלוש קריאות tap בנגיעה אחת ב-tWall 62401/62401/62533)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:68 (MUTE_KEY)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/nihul150/model.js:52-53,91-97 (יעד מתחדש בכל יום ראשון, 3 תיבות ידועות מראש)" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת", "result": "pass", "evidence": "still:phone/02-ready.jpg ('נבנה בסך הכול' ו'השבוע')" },
+        { "test_he": "פרס שהושג לא הולך לאיבוד", "result": "fail", "evidence": "code:src/game/nihul150/model.js:93,104,107 (תיבה שהושגה ולא נפתחה נמחקת בחילוף השבוע; בשבת אסור לפתוח)" },
+        { "test_he": "הפרס שווה משהו בעיני הילד", "result": "unknown", "evidence": "guess (40 דינר בשבוע; מה הם קונים ייבדק בכלכלה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "תיבה שבועית שהושגה נעלמת אם לא נפתחה עד סוף השבוע, ובשבת אי אפשר לפתוח",
+      "dim": 14,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/model.js:93 (שבוע חדש = paid ריק ו-n=0, בלי העברת תיבות שהושגו)" },
+        { "type": "code", "ref": "src/game/nihul150/model.js:104 (rest() חוסם פתיחה בשבת ובחג)" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:155 (הטקסט 'בשבת ההר שובת. התיבה מחכה לכם')" }
+      ],
+      "child_impact_he": "ילד שהגיע ל-6 יחידות ביום שישי, נכנס בשבת ושומע 'התיבה מחכה לכם', ובראשון התיבה איננה. זו הבטחה שנשברה ועונש על היעדרות, נגד §6.11 ו'פרס ידוע מראש ומובטח'.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור תיבות שהושגו ולא נפתחו (due) גם אחרי חילוף השבוע, ולהציג אותן כ'תיבה מהשבוע שעבר' עד שנפתחות.",
+      "retest_he": "להגיע ל-6 יחידות, לקדם את השעון ליום ראשון הבא, ולוודא שהתיבה עדיין פתוחה לנגיעה ונותנת 10 דינר פעם אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין במסך שום החלטה: מסך 'הצוות' בלי שרת הוא שורה אחת שלי ותיבות לקריאה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:126-135" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.buttons: חזור, 3 תיבות, 2 לשוניות בלבד" }
+      ],
+      "child_impact_he": "הילד נכנס, רואה 0 בכל מקום ושורה 'אני (אני)', ואין לו מה לעשות פה חוץ מלקרוא. אין נגיעה בשורה שמובילה לעבודה (נגד §10 'נגיעה בשורה היא פעולת משחק').",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לתת לשורה שלי ולסרגל פעולה: 'לעבודה הבאה' שמוביל ישר למשימה שהכי מקרבת לתיבה הבאה (כמו goFix), ולתקן את 'אני (אני)'.",
+      "retest_he": "נגיעה בשורה שלי או בסרגל מכניסה למשחקון תוך 2 נגיעות; השם מוצג פעם אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "היעד סופר כמות ולא איכות, ויחידות לא שוות: אבן מהמחצבה = נדבך שלם = אמת מילוי",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/model.js:65-71 (quarried, rocks, delivered, courses, fill, stable נספרים 1:1)" },
+        { "type": "code", "ref": "src/game/h139/site.js:103-104 (מספיק stars>0; המחצבה בלי תקרה)" }
+      ],
+      "child_impact_he": "הדרך המהירה לתיבות היא לחזור על המשחקון הקל ביותר במחצבה ולהוביל, לא לבנות טוב. ילד שמשקיע בנדבך מושלם מקבל אותה יחידה כמו מי שבקע אבן בכוכב אחד.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לשקלל יחידות לפי מאמץ (נדבך > אבן) ולתת בונוס לכוכבים, או לספור רק יחידות שנכנסו לבניין עצמו; להגדיר במסך מהי 'יחידת בנייה' בציור קטן.",
+      "retest_he": "טבלת משקלים בקוד; מבחן: 10 בקיעות במחצבה לא מגיעות לתיבה השנייה לבדן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הפתיחה של התיבה שקט: הצליל chestOpen לא קיים במערכת הסאונד",
+      "dim": 11,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:111" },
+        { "type": "code", "ref": "src/game/audio.js:51-62 (רשימת SOUNDS בלי chestOpen) ו-:471 (if (!f) return)" }
+      ],
+      "child_impact_he": "שתי נגיעות עם 'טיק', והנגיעה השלישית, השיא, בלי צליל בכלל. רק אחר כך מגיע צליל המטבע. הפרס מרגיש חלש.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/index.js:59 (sfx בולע בשקט שם לא מוכר)",
+      "fix_he": "להחליף ל-'fanfare' או 'coinsIn' הקיימים, או להוסיף chestOpen ל-KIT; ולהוסיף אזהרה בפיתוח על שם צליל לא מוכר.",
+      "retest_he": "יומן הצלילים בפתיחת תיבה מראה צליל שהתנגן בנגיעה השלישית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל היעד לא מתמלא לעיני הילד: אין 'מספרים שעולים'",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:104,128-130 (הסרגל נכתב מחדש ב-innerHTML ברוחב הסופי)" },
+        { "type": "code", "ref": "src/game/nihul150/index.js:78-79 (refreshHome מצייר מחדש)" }
+      ],
+      "child_impact_he": "חוזרים מבנייה ורואים 4 מתוך 6 בלי לראות שזה עלה. הרגע הדופמיני המרכזי של Mega Pig (הסרגל קופץ, התיבה מתחילה לרקוד) חסר.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לשמור את הערך האחרון שהוצג, לצייר ממנו ולהנפיש לערך החדש עם ספירה וצליל tick (base141 countUp), ולהקפיץ תיבה שהושגה עכשיו.",
+      "retest_he": "לבנות יחידה, לפתוח את המסך: רצף פריימים מראה את הסרגל עולה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התיבה, המטבע והדמויות הם אימוג'י, והמסך ריק ברובו במחשב",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:107,114,126" }
+      ],
+      "child_impact_he": "החפץ היחיד שנוגעים בו (התיבה) הוא סמל טלפון, נראה אחרת בכל מכשיר ולא כמו נכס של משחק. אין את הכהן שלי, אף שבסיס המשחק כבר מציג אותו בתלת־ממד.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/base141/ui.js (אותה ערכת אימוג'י בכל מסכי הבסיס)",
+      "fix_he": "תיבה מצוירת (או GLB קטן) עם מכסה שנפתח בשלבים, ציור מטבע, ודיוקן הכהן שלי בשורה שלי; במחשב לפרוס את המסך לרוחב או להגדיל.",
+      "retest_he": "צילום פתיחת תיבה במחשב ובטלפון: אין אימוג'י בחפץ הפעיל; פחות מ-30% שטח ריק במחשב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלוש המדרגות קבועות לכל ילד",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/model.js:33 (6/14/24, מסומן 'המחשה')" }
+      ],
+      "child_impact_he": "ילד חזק גומר את כל השבוע ביום אחד ואין לו יעד; ילד איטי לא מגיע לתיבה השלישית אף פעם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לכייל על ילדים (כמתוכנן ב-§15), ואולי מדרגה רביעית שמשתנה לפי השבוע הקודם.",
+      "retest_he": "סימולציה של 3 פרופילי ילדים לאורך שבוע.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה של Mega Pig מועתק נכון: שלוש תיבות ידועות מראש, בלי הגרלה, פתיחה בנגיעות עם זיקוקים ומטבע שעף לפס (screens.js:106-119).",
+    "worst": "תיבה שהושגה נעלמת בחילוף השבוע ובשבת אי אפשר לפתוח אותה, למרות ההודעה 'התיבה מחכה לכם'.",
+    "prototype": "בלי שרת המסך הוא שורה אחת 'אני (אני)' ותיבות אימוג'י על רקע ריק; אין החלטה ואין נגיעה שמובילה לעבודה. צליל הפתיחה חסר.",
+    "needs_live": [
+      "האם ילד מבין מה זו 'יחידת בנייה' ואת שני המספרים על כל תיבה",
+      "תחושת פתיחת התיבה (רעידה, זיקוקים, מטבע) בטלפון אמיתי ועוצמת הצליל",
+      "האם 6/14/24 בשבוע מתאים לקצב של ילדים",
+      "מסך ההדגמה #team150-demo לא צולם (row time budget): לבדוק את טבלת החברים, הלשוניות 'תרומות' ו'הכיתה'"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול שמעתיק נכון את מבנה היעד השבועי (שלוש תיבות ידועות, בלי הגרלה), אבל בלי שרת אין בו החלטה ולא נגיעה שמובילה לעבודה. היעד סופר כמות ולא איכות, תיבה שהושגה יכולה להיעלם בחילוף השבוע, רגע הפתיחה שקט והנכסים הם אימוג'י. לא מאושר."
+}

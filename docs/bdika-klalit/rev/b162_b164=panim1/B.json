@@ -1,0 +1,181 @@
+{
+  "row": "b162:b164=panim1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה: הליבה דורשת שתי ידיים בו־זמנית (שמאל מושך, ימין דוחף), ובעכבר יש מצביע אחד בלבד. אפשר רק לסירוגין", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:69 (claim לפי חצי מסך) + code:src/game/h139/act3d.js:107 (dn: מצביע אחד לעכבר)" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (יש מטפל גלגלת בזמן act); הבדיקה של הרובוט נעשתה במצב הליכה ולא בתוך המשחקון: measure:profiles.pc.controls.probes[0].before.st.act=null" },
+        { "test_he": "גלגלת מזיזה זום במצב הליכה ליד התחנה", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; still:pc/03-wheel-out.jpg זהה ל-02" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:69-74 (claim מחזיר תפקיד לכל לחיצה, בלי בדיקת כפתור) + code:src/game/h139/act3d.js:154 (קנבס h109-ui חוסם את onPtr); measure:profiles.pc.controls.lookAroundWorks=false; תפריט הדפדפן כן חסום: act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false; אין מאזין מקשים במשחקון (act-shabbat.js); רק Esc ביציאה ממבט על director.js:399" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (לוח 2D עגול באמצע המסך מעל העולם)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 קיים בקוד; לא צולם בתוך המשחקון (הבדיקות במצב walk)" },
+        { "test_he": "אחרי זום המטרה בפריים: השולחן והלחם הם ציור קבוע על המסך, לא קשורים לשולחן בעולם, ולכן בזום הם נשארים באמצע המסך", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:61 (tbl לפי A.W/A.H בלבד)" },
+        { "test_he": "צביטה למבט על בטלפון", "result": "fail", "evidence": "code:src/game/h109/director.js:348 hudEl + act3d.js:154 (מחלת מערכת §9.1)" },
+        { "test_he": "החפץ הפעיל לפחות 30% מהרוחב", "result": "pass", "evidence": "code:act-shabbat.js:61 רוחב 620 מתוך 1600 = 39%; still:pc/07-play-early.jpg" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js X.kohen(false) ב-begin" },
+        { "test_he": "כל מה שאפשר לגעת בו בתוך המסך", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הלחם החדש כמעט כולו מחוץ למסך); still:pc/07-play-early.jpg (חתוך בקצה הימני)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js dn חוסם קלט עד landed (אחרי 1.05 ש׳ של מעוף)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false timedOut=true (אין צילום סיום)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי המיומנות: זהב חשוף (הפער) לא עולה בנקודות; רק 'טפח' (פער מעל 0.12) מוריד ניקוד", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:48-50 (shine רק אירוע; pts לפי breaks בלבד)" },
+        { "test_he": "רמה 2: 'אותו קצב בשתי הידיים' (הקנים) בלי השפעה על הניקוד או הכוכבים", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:46 (M.reeds++ לא נקרא בשום חישוב)" },
+        { "test_he": "רמה 3: אחיזה 'עדינה' על הכוס נבדקת לפי מקום מדויק", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:72 (onCup = כל נגיעה מתחת לשולחן בחצי הימני; חצי הכוס השמאלי נתפס כמשיכה)" },
+        { "test_he": "אין ריחוף ושקיעה / משקל מורגש", "result": "na", "evidence": "code:act-shabbat.js:91-99 הלחם הוא ציור 2D על קנבס; אין גוף תלת־ממדי שזז" },
+        { "test_he": "החדש לא עובר את הישן (התנגשות לוגית)", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:43 (q ≤ p+0.02)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם (השולחן בהיכל)", "result": "pass", "evidence": "code:src/game/world/grid.js:2449 (panim.table מספר הכתובות); still:pc/07-play-early.jpg" },
+        { "test_he": "התוצאה נשארת בעולם ונראית מהזום: הלחם התלת־ממדי על השולחן לא משתנה, החילוף קורה רק בציור 2D", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:68 (build לא בונה כלום) ; world162.js לא נוגע בלחם" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js end() מסיר את הקנבס ואת A.G; המשחקון לא מוסיף כלים לעולם. אין צילום סיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:act-shabbat.js snapAt ['swapped']; ברמה 1 יש פריט אחד בלבד (m-shabbat.js:28), אז שמירת ביניים לא קורית אף פעם והתקדמות הגרירה אובדת" },
+        { "test_he": "אין תגמול כפול בכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]" },
+        { "test_he": "רמה 3: יד שמאל לבד קפואה, ואירוע 'grip' נפלט בכל פריים עם רטט 10ms בכל פריים", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:42 + code:src/game/h162/act-shabbat.js:86" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:act-shabbat.js:69-74 (כל לחיצה מאפסת p0/q0 לערך הנוכחי; אין צבירה)" },
+        { "test_he": "רענון וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לשחק את הליבה: שתי ידיים בו־זמנית, ובעכבר יש יד אחת",
+      "dim": 5, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:69-80" }, { "type": "code", "ref": "src/game/h139/act3d.js:107" }, { "type": "measure", "ref": "profiles.pc.play.timedOut=true ended=false (הרובוט לא סיים)" } ],
+      "child_impact_he": "בן 13 במחשב יכול רק לגרור שמאל, לעזוב, לגרור ימין, שוב ושוב (כ-9 פעמים לכל יד לכל פריט). 'אותו קצב בשתי הידיים' של רמה 2 בלתי אפשרי. זה מרגיש כמו מטלה, לא כמו מיומנות.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "במחשב: יד שנייה במקלדת (למשל A/D או חצים ליד הישנה) או גרירה אחת שמזיזה את שתיהן עם הטיה לפי גובה העכבר. לבדוק בכל משחקוני stationAct של שתי ידיים.",
+      "retest_he": "רמה 2 בעכבר ומקלדת: להשלים חילוף בלי קנים זזים ובלי לעזוב.", "needs_live": false
+    },
+    {
+      "title_he": "זהב חשוף והקנים לא עולים כלום: אפשר 'מושלם' בלי המיומנות",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:46-50" } ],
+      "child_impact_he": "ההוראה אומרת 'שלא ייראה זהב', אבל רק פער של טפח מוריד נקודות. ילד מגלה שאפשר לגרור לסירוגין עם זהב מהבהב כל הזמן ועדיין לקבל 40/40 ומסך מושלם. ברמה 2 נטיית המגדל רק מקפיצה מילה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הזמן שבו הזהב נראה ומספר אירועי הקנים ייכנסו לציון (מהודר/כשר/נכשל), ו'מושלם' רק בלי זהב ובלי קנים.",
+      "retest_he": "לשחק לסירוגין עם פער קבוע של 0.1: אסור לקבל 40.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: יד שמאל קפואה עד שיד ימין נוגעת, ורטט בכל פריים",
+      "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:42" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:86" } ],
+      "child_impact_he": "ילד שמתחיל בשמאל כמו ברמה 1 גורר ושום דבר לא זז, בלי הסבר, והטלפון מזמזם בלי הפסקה. רשימת האירועים גדלה 60 פעמים בשנייה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לפלוט 'grip' פעם אחת למגע, להציג הוראה ליד שמאל, או לאפשר לשמאל למשוך לפני שימין בחר אחיזה.",
+      "retest_he": "רמה 3: לגרור רק בשמאל 3 שניות; לספור אירועי grip ורטטים.", "needs_live": false
+    },
+    {
+      "title_he": "אין מבט סביב בכפתור ימני ואין צביטה בתוך המשחקון",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:69-74" }, { "type": "code", "ref": "src/game/h139/act3d.js:154" }, { "type": "code", "ref": "src/game/h109/director.js:348" } ],
+      "child_impact_he": "לחיצה ימנית בצד שמאל מושכת את הלחם במקום להסתכל סביב; בטלפון צביטה לא מעלה למבט על. כלל 61 ו-66 לא מתקיימים.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "ב-claim להחזיר null לכפתור 2; בשכבת act3d להעביר לבמאי צביטה ומבט ימני (המחלה §9.1 ב-shared.md).",
+      "retest_he": "גרירה ימנית בתוך המשחקון: המצלמה זזה והלחם לא.", "needs_live": false
+    },
+    {
+      "title_he": "השולחן והלחם מודבקים למסך: בזום החוצה הם לא שייכים לשולחן בעולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:61" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "כשמגלגלים החוצה העולם מתרחק אבל לוח זהב 2D נשאר באמצע המסך. אין קשר בין מה שעושים לבין השולחן בהיכל.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h160/kit160.js:30",
+      "fix_he": "לעגן את הציור לשולחן בעולם (A.scr) או להחליף בלחם תלת־ממדי שזז על השולחן עצמו.",
+      "retest_he": "שלוש מדרגות גלגלת: הלחם נשאר על השולחן בעולם.", "needs_live": false
+    },
+    {
+      "title_he": "הלחם והשולחן שהילד מזיז הם צורות 2D על קנבס, מעל שולחן תלת־ממדי מוסתר",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:91-99" }, { "type": "code", "ref": "src/game/h162/kit162.js loaf()" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "מה שנוגעים בו הוא מלבן מעוגל שטוח; השולחן האמיתי ומגדל הלחם התלת־ממדי שמאחור מכוסים ולא זזים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h162/kit162.js",
+      "fix_he": "להזיז את מודל הלחם (80-lechem-hapanim) על השולחן התלת־ממדי ולהוריד את לוח ה-2D.",
+      "retest_he": "צילום אמצע: לחם תלת־ממדי זז על השולחן, בלי לוח 2D.", "needs_live": false
+    },
+    {
+      "title_he": "החילוף לא נשאר בעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:68" }, { "type": "code", "ref": "src/game/h162/world162.js" } ],
+      "child_impact_he": "אחרי הסידור, מגדל הלחם בהיכל נראה בדיוק כמו קודם. אין 'לחם חדש' ואין 'לחם ישן מהביל' בעולם.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "סימן בעולם אחרי חילוף: לחם חם על שולחן השיש באולם, בזיכין חדשים.",
+      "retest_he": "סיום רמה 1, זום החוצה וטעינה מחדש: השינוי נראה.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 בלי שמירת ביניים",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:28" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js snapAt ['swapped']" } ],
+      "child_impact_he": "יציאה באמצע הגרירה מאפסת את החילוף (פריט אחד בלבד).",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור p/q גם בעזיבת אצבע.", "retest_he": "יציאה באמצע וכניסה חוזרת: הלחם במקום שנעזב.", "needs_live": false
+    },
+    {
+      "title_he": "הלחם החדש מתחיל מחוץ למסך",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:94" } ],
+      "child_impact_he": "בטלפון רואים רק קצה של הלחם שצריך לדחוף; לא ברור מה יד ימין מזיזה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להתחיל את החדש צמוד לקצה הצפוני בתוך המסך.", "retest_he": "צילום פתיחה בטלפון: שני הלחמים בתוך המסך.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: 'נגיעה עדינה על הכוס' היא כל נגיעה בחצי התחתון הימני",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:72" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:104" } ],
+      "child_impact_he": "אין דיוק נדרש; ומי שנוגע בחצי השמאלי של הכוס מקבל משיכה במקום אחיזה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בדיקת פגיעה בעיגול הכוס עצמו, לפני חלוקה לחצאי מסך.", "retest_he": "נגיעה בפינה הימנית התחתונה: לא נחשבת כוס.", "needs_live": false
+    },
+    {
+      "title_he": "במצב הליכה ליד התחנה: גלגלת, כפתור ימני וחצים/WASD לא עושים כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false lookAroundWorks=false keys[*].moved=0" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "שחקן מחשב מגיע לתחנה ולא יכול לזוז במקלדת או להתרחק בגלגלת; נראה תקוע.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/main.js:509 (twin.js בלי גלגלת, shared.md §2)",
+      "fix_he": "גלגלת ומקלדת במצב הליכה בשכבת twin.", "retest_he": "גלגלת ו-WASD במצב הליכה: המצלמה והכוהן זזים.", "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 2.37 מיליון משולשים",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[0].triangles=2374740 calls=261; load[1].triangles=2008562 calls=235" } ],
+      "child_impact_he": "פי 4 מהתקציב הזמני לנייד (500 אלף); ייתכן גמגום בטלפון זול.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD או הסתרת אזורים רחוקים בזמן משחקון בהיכל.", "retest_he": "renderer.info במשחקון: מתחת ל-500 אלף.", "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הכללים נקי: החדש לא יכול לעבור את הישן, וטפח שלם מחזיר את הלחם מעט אחורה מיד (m-shabbat.js:43-47). אין שגיאות קונסול.",
+    "worst": "במחשב אי אפשר לבצע שתי ידיים יחד, והניקוד מתעלם מהזהב החשוף ומהקנים, כך שמושלם מגיע בלי המיומנות.",
+    "prototype": "כל המשחקון הוא ציור 2D של מלבנים מעוגלים על קנבס מעל השולחן התלת־ממדי; רמה 1 היא חילוף אחד בלבד.",
+    "needs_live": ["תחושת שתי האגודלים יחד בטלפון אמיתי", "זום גלגלת בתוך המשחקון וחזרה לעבודה", "מסך הסיום והמשיכה לאחור (הרובוט לא סיים)", "רענון וכניסה חוזרת (דולגו)", "FPS עם 2.37M משולשים בטלפון", "רמות 2 ו-3 (לא צולמו)"]
+  },
+  "sources_flags": [
+    { "claim_he": "הלחם הישן 'יוצא חם ומהביל' מוצג כקיטור בכל לחם ישן; כדאי לוודא שמובא כנס (חגיגה כו, ב / מנחות כט, א) ולא כדבר טבעי", "rule_or_source": "כלל 37: כל טענה עם מקור; act-shabbat.js:87 'הלחם הישן יוצא חם ומהביל, כביום שסודר'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה הלחם והשולחן הם ציור 2D מעל העולם, והליבה דורשת שתי ידיים יחד: במחשב זה בלתי אפשרי, ואין מקלדת ולא מבט בכפתור ימני. הניקוד סופר רק 'טפח', כך שזהב חשוף וקנים זזים לא עולים כלום. ברמה 3 יד שמאל קפואה ומזמזמת בלי הסבר."
+}

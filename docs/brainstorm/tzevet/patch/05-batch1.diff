@@ -1,0 +1,924 @@
+diff --git a/src/actors.js b/src/actors.js
+index c5e86cb..8106cc0 100644
+--- a/src/actors.js
++++ b/src/actors.js
+@@ -20,6 +20,7 @@
+ // Items: machta mizrak kaf bazach teni kuz flask limb salt log lamb oil trumpet bread torch cage kinor nevel cymbals
+ // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
+ // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
++import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import * as THREE from 'three';
+ import { createCrowdDmut } from './game/dmuyot/crowd-dmut.js';   // ── m168 ── the near people as Meshy figures
+ 
+@@ -459,16 +460,16 @@ export function createActors(ctx) {
+   // stage 12's laver pit): every 0.2 s two shown figures closer than SEP_R are pushed apart (a walker is not pushed, the one who
+   // stands gives way; a figure that an act holds in place each frame is put back by it). ?tnufa=0 = as before.
+   const SEP = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+-  const SEP_R = 0.62;
++  const SEP_R = TZ5 ? 1.2 : 0.62, CELL = TZ5 ? 1.3 : 1;   // ── tzevet-5 ── (R15: 0.62 amah = 30 cm between two middles: one lump with two hats)
+   function separate() {   // (every layer's figures together: the crews', the crowd's, a pack's own, FIGS)
+-    const G = new Map(), key = (x, z) => (Math.floor(x) * 73856093) ^ (Math.floor(z) * 19349663);
++    const G = new Map(), key = (x, z) => (Math.floor(x / CELL) * 73856093) ^ (Math.floor(z / CELL) * 19349663);
+     const ALL = []; for (const F of FIGS) { if (F.scene !== scene) continue; for (const a of F.list) ALL.push(a); }
+     for (let i = 0; i < ALL.length; i++) { const a = ALL[i]; a._si = i; if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue; const k = key(a.x, a.z); let b = G.get(k); if (!b) G.set(k, (b = [])); b.push(a); }
+     for (const a of ALL) {
+       if (!a.alive || a.vis < 0.5 || a.noSep || a.seated) continue;
+-      const fx = Math.floor(a.x), fz = Math.floor(a.z);
++      const fx = Math.floor(a.x / CELL) * CELL, fz = Math.floor(a.z / CELL) * CELL;
+       for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+-        const b = G.get(key(fx + dx, fz + dz)); if (!b) continue;
++        const b = G.get(key(fx + (dx + 0.5) * CELL, fz + (dz + 0.5) * CELL)); if (!b) continue;
+         for (const o of b) {
+           if (o._si <= a._si) continue;
+           let ex = o.x - a.x, ez = o.z - a.z; const d = Math.hypot(ex, ez); if (d >= SEP_R) continue;
+diff --git a/src/avodah3d.js b/src/avodah3d.js
+index 1403f4a..22ce909 100644
+--- a/src/avodah3d.js
++++ b/src/avodah3d.js
+@@ -33,6 +33,7 @@
+  * Middot 1:4–8, 3:1–5, Zevachim 5:4, 6:2–5, Sukkah 4:9, Sotah 38a, Yoma 3:10, 25a, Arachin 2:3–6, Pesachim 58b.
+  * Where they are silent (which way the Levites face, where exactly the trumpeters stand, spacing): illustration.
+  * ──────────────────────────────────────────────────────────────────────────── */
++import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import * as THREE from 'three';
+ import * as PL from './places.js';
+ import { createAnimals, Blobs, ANIMAL_KINDS } from './animals.js';
+@@ -270,7 +271,7 @@ export function createAvodah3D(ctx = {}) {
+   const blobs = ctx.blobs || (life && life.blobs) || new Blobs(scene, 256);
+   const ownAnimals = !ctx.animals && !(life && life.animals);
+   const animals = ctx.animals || (life && life.animals) || createAnimals({ scene, camera, blobs, ground: G });
+-  const actors = createActors({ scene, camera, blobs, ground: G });
++  const actors = createActors({ scene, camera, blobs, ground: G, dmutMax: TZ5 ? 48 : undefined });
+   if (life && life.setCamera && camera) life.setCamera(camera);
+   const marks = makeMarks(scene);
+   const warn = (e) => { try { console.warn('[avodah3d]', e && e.message ? e.message : e); } catch (_) { /* */ } };
+@@ -774,7 +775,7 @@ export function createAvodah3D(ctx = {}) {
+     for (const a of actors.list) {
+       // pilgrims on their way stop where they are and bow down; kohanim busy with the service go on
+       if ((a.variant === 'pilgrim' || a.variant === 'woman') && a.path) a.paused = down;
+-      if (!a.alive || (a.path && !a.paused) || a.gesture || a.variant === 'levite') continue;
++      if (!a.alive || (a.path && !a.paused && !(TZ5 && !down)) || a.gesture || a.variant === 'levite') continue;
+       if (a.poseName === 'bless' && down) continue;
+       if (trumpeters.some((h) => h._a === a)) continue;
+       ps.push(actors.pose(a, down ? 'kneel' : 'stand'));
+diff --git a/src/crews.js b/src/crews.js
+index 02ed6cd..e8b691b 100644
+--- a/src/crews.js
++++ b/src/crews.js
+@@ -31,6 +31,7 @@
+  * then along the north side of the courts to the site. Road, colours, dress and numbers: illustration.
+  * 1 unit = 1 amah; +x east, +z south, +y up.
+  * ──────────────────────────────────────────────────────────────────────────── */
++import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import * as THREE from 'three';
+ import { kliMesh } from './game/dmuyot/kelim.js';   // ── m168o ── (the carts: Meshy)
+ import { createActors as defActors, ACTOR_S } from './actors.js';
+@@ -138,7 +139,7 @@ export function createCrews(ctx = {}) {
+ 
+   const ownBlobs = !(life && life.blobs);
+   const blobs = life && life.blobs ? life.blobs : new Blobs(scene, 256);
+-  const actors = mkActors({ scene, camera, blobs, ground, max: 160, maxItems: 220 });   // ── site16 ── (the life layer shares the instance)
++  const actors = mkActors({ scene, camera, blobs, ground, max: 160, maxItems: 220, dmutMax: TZ5 ? 48 : undefined });   // ── site16 ── (the life layer shares the instance)
+   const animals = mkAnimals({ scene, camera, blobs, ground });
+ 
+   /* ── carts: bodies and wheels, instanced; per-instance culling by us ── */
+@@ -238,6 +239,7 @@ export function createCrews(ctx = {}) {
+     try {
+       const sc = stages && typeof stages.scaffold === 'function' ? stages.scaffold(id) : null;
+       if (!sc || !sc.runs) return null;
++      if (TZ5) { const s5 = stages._dbg && stages._dbg.ST && stages._dbg.ST[id]; let q = s5 && s5.scaff && s5.scaff.P && s5.scaff.P.m; if (s5) { if (!q) return null; for (; q; q = q.parent) if (!q.visible) return null; } }   // ── tzevet-5 ── (R19: masons hammered in the empty air on a scaffold that is not drawn)
+       const v = sc.view || { az: -30 }, az = v.az * Math.PI / 180, cx = Math.cos(az), cz = Math.sin(az);
+       const runs = sc.runs.filter((r) => r[2][0] * cx + r[2][1] * cz > 0.3 && Math.hypot(r[1][0] - r[0][0], r[1][1] - r[0][1]) > 8);
+       return runs.length ? { sc, runs } : null;
+@@ -1053,7 +1055,7 @@ export function createCrews(ctx = {}) {
+ 
+   /* ───────── per frame ───────── */
+   const near = (x, z, d) => { const dx = x - camP.x, dz = z - camP.z; return dx * dx + dz * dz < d * d; };
+-  const farScale = (d2) => (d2 < 220 * 220 ? 1 : 1 + Math.min(0.35, (Math.sqrt(d2) - 220) / 950));
++  const farScale = (d2) => (TZ5 || d2 < 220 * 220 ? 1 : 1 + Math.min(0.35, (Math.sqrt(d2) - 220) / 950));
+   let chk = 0;
+   // ── h112 ── (stage 03, the owner's rule 19: nothing between the eye and the work) rects a director's act keeps clear of the
+   // crews: a worker whose way takes him in steps out to its nearest edge (x0 z0 x1 z1)
+diff --git a/src/game/dmuyot/crowd-dmut.js b/src/game/dmuyot/crowd-dmut.js
+index 8729c0c..52886aa 100644
+--- a/src/game/dmuyot/crowd-dmut.js
++++ b/src/game/dmuyot/crowd-dmut.js
+@@ -5,6 +5,7 @@
+  * chosen from his role by a seed fixed when he is first seen.
+  *   const C = createCrowdDmut({ scene }) → C.take(a) (bool: draw the Meshy one) · C.frame(list, cam, dt) · C.state()
+  * ── /m168 ── */
++import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import * as THREE from 'three';   // ── prusa1 ──
+ import { kliMesh, kelimOn } from './kelim.js';   // ── prusa1 ── (a tool in a worker's hand: a.dmutTool)
+ import { createDmut, idFor, GOVA, reachArms } from './index.js';
+@@ -13,10 +14,13 @@ import { giborA } from './gibor.js';   // ── m168h ──
+ const TNU_D = (() => { try { return !/[?&#]tnufa=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+ const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), SP = new THREE.Sphere();
+ export const CROWD = Object.freeze({ MAX: 18, NEAR: 170, POOL: 96 });   // ── tnufa ── (POOL 48 → 96: the builders' gangs)   // ── prusa1 ── (POOL 24 → 48: the building site's crews take up to 40, hamon.js) ── /prusa1 ──   // ── m168o ── (no old body behind them any more: more and farther)
+-const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha' };
++const ROLE = { kohen: 'kohen', gadol: 'gadol', 'gadol-white': 'gadol-lavan', levite: 'levi', pilgrim: 'olah', woman: 'olah-isha', ...(TZ5 ? { worker: 'avoda' } : {}) };   // ── tzevet-5 ── (O11-32: a hired worker had no role here and came out as a kohen in the holy garments)
+ const NOT_ME = (L) => L.filter((x) => x !== giborA());   // ── m168h ── the heroes not chosen walk as children in the crowd; never the player's own
+ const WOMEN = NOT_ME(['olat-regel', 'naara-chag', 'isha-ola-regel', 'yalda-a', 'yalda-b']);   // ── m168f ── + the new variety figures
+ const MEN_OLAH = NOT_ME(['ole-regel', 'ole-regel-kehe', 'ole-regel-zaken', 'ole-regel', 'yeled', 'yeled-kehe']);
++// ── tzevet-5 ── (R13: two of every six grown men, judges and torch bearers too, were boys) a child's body only for a child's size
++const cast5 = (L, s, a) => { if (!TZ5) return L[s % L.length]; const kid = (a.s || 1.1) < 0.9, M = L.filter((x) => /^(yeled|yalda)/.test(x) === kid); return (M.length ? M : L)[s % (M.length || L.length)]; };
++const STRIKE = new Set(['hammer', 'mallet', 'maul', 'pick', 'sledge']);
+ 
+ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
+   const pool = new Map();      // a → figure
+@@ -27,7 +31,7 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
+     if (a.dmutId) return a.dmutId;
+     const s = (a.dmutSeed = a.dmutSeed || seedN++);
+     const r = ROLE[a.variant] || 'kohen';
+-    a.dmutId = r === 'olah-isha' ? WOMEN[s % WOMEN.length] : r === 'olah' ? MEN_OLAH[s % MEN_OLAH.length] : idFor(r, s);
++    a.dmutId = r === 'olah-isha' ? cast5(WOMEN, s, a) : r === 'olah' ? cast5(MEN_OLAH, s, a) : idFor(r, s);
+     return a.dmutId;
+   };
+   function get(a) {
+@@ -42,10 +46,10 @@ export function createCrowdDmut({ scene, actorS = 1.1, max = CROWD.MAX }) {
+   function actOf(a) {
+     if (a.lie) return 'bow';
+     if (a.kn > 0.5) return 'kneel';
+-    if (a.bow > 0.6) return 'bow';
++    if (a.bow > 0.6) return !TZ5 || a.poseName === 'bow' || a.poseName === 'kneel' ? 'bow' : a.wk > 0.3 ? 'push' : 'idle';   // ── tzevet-5 ── (R10: a worker who bent over his load fell on his face)
+     if (a.wk > 0.3) return 'walk';
+     if (a.hold === 'two' || a.hold === 'arms' || a.hold === 'shoulder') return 'idle';
+-    if (a.arm && (a.arm[2] > 1.3 || a.arm[0] > 1.3) && Math.abs(a.armV || 0) >= 0) return a.gesture || a.playing ? 'cheer' : 'hammer';
++    if (a.arm && (a.arm[2] > 1.3 || a.arm[0] > 1.3) && Math.abs(a.armV || 0) >= 0) return a.gesture || a.playing ? 'cheer' : !TZ5 || STRIKE.has(a.item) || a.dmutTool ? 'hammer' : 'idle';   // ── tzevet-5 ── (R10: empty hands swung a sledge hammer)
+     return 'idle';
+   }
+   return {
+diff --git a/src/game/dmuyot/hero-dmut.js b/src/game/dmuyot/hero-dmut.js
+index 331fd46..95e6560 100644
+--- a/src/game/dmuyot/hero-dmut.js
++++ b/src/game/dmuyot/hero-dmut.js
+@@ -13,6 +13,7 @@
+  * sizes both together — the ONE place stays where it was.
+  *   attachHeroDmut({ HB, id }) → { ready, update(), on, setOn(bool), state(), setId(id) }
+  * ── /m168 ── */
++import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { addLife } from './life.js';   // ── m168c ──
+ import * as THREE from 'three';
+ import * as SU from 'three/addons/utils/SkeletonUtils.js';
+@@ -39,7 +40,7 @@ export function attachHeroDmut({ HB, id = 'naar-kehuna', grip = null }) {
+   const load = (want) => loadDmut(want).then((g) => {
+     if (st.model) { holder.remove(st.model); }
+     const model = SU.clone(g.scene); st.model = model; st.B = {};
+-    model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.B[n.name] = n; if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; } });
++    model.traverse((n) => { if (n.isBone || n.type === 'Bone') st.B[n.name] = n; if (n.isMesh) { n.castShadow = !TZ5; n.frustumCulled = false; } });
+     st.k = OLD_H / g.h; holder.scale.setScalar(st.k); holder.add(model);
+     if (!st.sun) st.sun = sunShadow(holder, () => (holder.visible ? OLD_H * holder.parent.getWorldScale(_v).y : 0), 0.3, () => { const a = st.B[BONE.footL], b = st.B[BONE.footR]; if (!a || !b) return null; a.getWorldPosition(_v3); const y = _v3.y; b.getWorldPosition(_v3); return Math.min(y, _v3.y) - 0.12 * holder.parent.getWorldScale(_v).y; });   // ── m168e ── his own sun shadow
+     st.life = addLife(model, want, { look: false });   // ── m168c ── blink + breath (life.js); his head is his own
+diff --git a/src/game/dmuyot/index.js b/src/game/dmuyot/index.js
+index 09b557e..92c5712 100644
+--- a/src/game/dmuyot/index.js
++++ b/src/game/dmuyot/index.js
+@@ -11,6 +11,7 @@
+  *
+  * Off switch: `?dmut=0` in the address (or globalThis.__DMUT_OFF) keeps every old figure, byte for byte as build 166.
+  * Never a Divine Name. ── /m168 ── */
++import { TZ5 } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { addLife } from './life.js';   // ── m168c ──
+ import * as THREE from 'three';
+ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+@@ -99,12 +100,13 @@ function b64ToBuf(url) {
+ }
+ /** rule 67 r1 (Gemini): a soft warm rim so a figure reads against a bright floor seen from above (the old figures had an outline);
+  *  shared by every clone of the figure, one shader variant */
+-function rim(m) {
++function rim(m) {   // ── tzevet-5 ── (R12: the edge shone in full by night: glass ghosts; now it follows the hour's light, and a normal turned away counts as turned to the eye)
+   m.onBeforeCompile = (sh) => {
+     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+-      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
++      { float dn = dot(normalize(normal), normalize(vViewPosition)), fr = 1.0 - clamp(${TZ5 ? 'abs(dn)' : 'dn'}, 0.0, 1.0), lit = 1.0;
++        ${TZ5 ? '#if NUM_DIR_LIGHTS > 0\n lit = clamp(max(directionalLights[0].color.r, max(directionalLights[0].color.g, directionalLights[0].color.b)) / 2.6, 0.05, 1.0);\n #endif' : ''}
+         diffuseColor.rgb *= mix(1.0, 0.38, smoothstep(0.55, 0.95, fr));   /* r2: a dark edge, the outline's job without a hull */
+-        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18; }`);
++        totalEmissiveRadiance += vec3(1.0, 0.9, 0.72) * pow(fr, 3.0) * 0.18 * lit; }`);
+   };
+   m.customProgramCacheKey = () => 'dmut-rim';
+ }
+@@ -216,7 +218,7 @@ export function loadDmut(id) {
+     try {
+       LOADER.parse(b64ToBuf(url), '', (g) => {
+         const h = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3()).y || 1.9;
+-        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
++        g.scene.traverse((n) => { if (n.isMesh) { n.castShadow = !TZ5; n.receiveShadow = false; n.frustumCulled = false; if (n.material) { n.material.roughness = 0.85; n.material.metalness = 0; rim(n.material); } } });
+         const clips = {}; for (const c of g.animations) { pinRoot(c); if (c.name === 'Idle') calmIdle(c); clips[c.name] = c; }
+         if (!clips.Idle && clips.Walking) clips.Idle = idleClip(clips.Walking, g.scene);
+         res({ scene: g.scene, clips, h });
+@@ -282,6 +284,7 @@ function idleClip(walk, scene) {
+ export function clipFor(clips, act) {
+   const names = ACTS[act] || [act];
+   for (const n of names) if (clips[n]) return clips[n];
++  if (TZ5 && act !== 'idle') { const d = act === 'dig' ? clips.Heavy_Hammer_Swing : null; return d || clips.Idle || clips.idle || null; }   // ── tzevet-5 ── (R36: a name without a clip left him with his arms out like a scarecrow)
+   return null;
+ }
+ 
+@@ -289,7 +292,7 @@ export function clipFor(clips, act) {
+  * createDmut(id, { scene, height (amot, default GOVA.adam), yaw (model's facing offset) }) → figure.
+  * The model faces +z (Meshy's front) and stands with its feet at y 0 of `root`.
+  */
+-const BREAK_ACTS = new Set(['hammer', 'dig', 'pull', 'climb', 'pickup', 'kneel', 'chisel', 'saw', 'push']);
++const BREAK_ACTS = new Set(TZ5 ? ['hammer', 'dig', 'pull', 'climb', 'pickup', 'chisel', 'saw'] : ['hammer', 'dig', 'pull', 'climb', 'pickup', 'kneel', 'chisel', 'saw', 'push']);   // ── tzevet-5 ── (R36: who kneels or pushes does not stand up in the middle)
+ const TNU_D = (() => { try { return new URLSearchParams(location.search + location.hash.replace(/^#/, '&')).get('tnufa') !== '0'; } catch (e) { return true; } })();
+ export function createDmut(id, o = {}) {
+   const root = new THREE.Group(); root.name = 'dmut:' + id; root.visible = false;
+@@ -330,7 +333,7 @@ export function createDmut(id, o = {}) {
+     if (!st.mixer) { st.want = [act, opt]; return false; }
+     const clip = clipFor(st.clips, act); if (!clip) return false;
+     if (st.act === act && !opt.restart) { if (st.cur && opt.speed) st.cur.setEffectiveTimeScale(opt.speed); return true; }
+-    if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; }
++    if (st.brk) { try { st.brk.a.stop(); } catch (e) { /* */ } st.brk = null; if (TZ5) st.nextBrk = st.t + 7 + Math.random() * 13; }   // ── tzevet-5 ── (R36: a break that was cut came back at once, for ever: he never struck again)
+     const a = st.mixer.clipAction(clip); a.reset(); a.enabled = true; a.setEffectiveTimeScale((opt.speed || 1) * SPD); a.setEffectiveWeight(1);
+     const once = opt.once != null ? opt.once : ONCE.has(act);
+     if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else a.setLoop(THREE.LoopRepeat, Infinity);
+diff --git a/src/game/h109/director.js b/src/game/h109/director.js
+index d7faafe..fddb576 100644
+--- a/src/game/h109/director.js
++++ b/src/game/h109/director.js
+@@ -879,7 +879,8 @@ body.h109-quiet .gm .tw-zone,body.h109-quiet .gm .tw-mk,body.h109-quiet .gm .tw-
+   // ── b131 ── (the look round 3b, D1: the combo words sat on the carriers and the crew — a word goes to the nearest place on the screen
+   //  where it covers no man, nor the goal pill at the top nor the line at the bottom; where there is none it stays) ── /b131 ──
+   function wordClear(q, text, avoid) {
+-    const W = innerWidth, Hh = innerHeight, ww = Math.max(90, text.length * 19), hh = 46, B = avoid ? [avoid] : [];   // ── h132 ── (avoid: a box kept clear too — the points' own number) ── /h132 ── let L = []; try { const fg = figGate(); L = fg && fg.figures ? fg.figures() : []; } catch (e) { L = []; }
++    const W = innerWidth, Hh = innerHeight, ww = Math.max(90, text.length * 19), hh = 46, B = avoid ? [avoid] : [];   // ── h132 ── (avoid: a box kept clear too — the points' own number) ── /h132 ── ── tzevet-5: a line break (R16) ──
++        let L = []; try { const fg = figGate(); L = fg && fg.figures ? fg.figures() : []; } catch (e) { L = []; }
+     for (const a of L) { if (!a || !a.alive || a.gateOff || !Number.isFinite(a.x)) continue; const p0 = scr(a.x, a.y || 0, a.z), p1 = scr(a.x, (a.y || 0) + 3.9 * (a.s || 1.1) / 1.1, a.z); if (!p0 || !p1 || (p0.on === false && p1.on === false)) continue; const hw = Math.max(12, Math.abs(p0.y - p1.y) * 0.17); B.push({ x0: Math.min(p0.x, p1.x) - hw, x1: Math.max(p0.x, p1.x) + hw, y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y) }); }
+     try { const ex = act && act.figs ? act.figs() : []; for (const f of ex || []) { const p0 = scr(f.x, f.y, f.z), p1 = scr(f.x, f.y + (f.h || 3), f.z); const hw = Math.max(12, Math.abs(p0.y - p1.y) * 0.2); B.push({ x0: Math.min(p0.x, p1.x) - hw, x1: Math.max(p0.x, p1.x) + hw, y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y) }); } } catch (e) { /* (an act's own figures, when it has them) */ }
+     const free = (x, y) => { const r = { x0: x - ww / 2, x1: x + ww / 2, y0: y - hh / 2 - 46, y1: y + hh / 2 }; if (r.x0 < 8 || r.x1 > W - 8 || r.y0 < 112 || r.y1 > Hh - 72) return false; return B.every((b) => r.x1 < b.x0 || r.x0 > b.x1 || r.y1 < b.y0 || r.y0 > b.y1); };
+diff --git a/src/game/h128/steps.js b/src/game/h128/steps.js
+index 51b91cc..1ed5249 100644
+--- a/src/game/h128/steps.js
++++ b/src/game/h128/steps.js
+@@ -90,7 +90,8 @@ export const RING = {
+     const tpl = add(new T.Mesh(tplGeo(), MT.h6timberL)); tpl.castShadow = true;
+     const tplHome = [TB[0], TB[2] + 1.16, TB[1]]; tpl.position.set(...tplHome);
+     const TP = { on: null, drag: false };
+-    const light = add(new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFC21A })));   // (the line of light: a bright warm yellow, it must be seen on pale stone) light.visible = false;
++    const light = add(new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFC21A })));   // (the line of light: a bright warm yellow, it must be seen on pale stone) ── tzevet-5: a line break (R16) ──
++        light.visible = false;
+     // (build 128 tuning T4) its bright core, so the line reads on a small tablet; and the gold edge a fitting stone shows for a moment
+     const core = new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFF4B0 })); light.add(core); core.scale.set(1, 1.2, 0.45); core.position.y = 0.1;
+     light.visible = false;
+diff --git a/src/game/h130/light.js b/src/game/h130/light.js
+index 657ac41..4e9bb10 100644
+--- a/src/game/h130/light.js
++++ b/src/game/h130/light.js
+@@ -465,7 +465,8 @@ export const LIGHT = {
+     const taperTip = () => [taper.position.x, taper.position.y + 0.25, taper.position.z];
+     function lit() {
+       A.phase = 'lit'; X.hand(null); A.lit = 1; ev('lit');
+-      const t = wickTip(), wk = clamp((A.wicks[0] || WICK.MID) / WICK.MID, 0.55, 1.6); flame = flameMesh(X, [t[0], t[1] + 0.02, t[2]], root, (lv === 1 ? 0.7 : 1.3) * wk);   // (the wick's width seen in the flame) flame.userData.k = 0.05;
++      const t = wickTip(), wk = clamp((A.wicks[0] || WICK.MID) / WICK.MID, 0.55, 1.6); flame = flameMesh(X, [t[0], t[1] + 0.02, t[2]], root, (lv === 1 ? 0.7 : 1.3) * wk);   // (the wick's width seen in the flame) ── tzevet-5: a line break (R16) ──
++        flame.userData.k = 0.05;
+       tween(1.2, (u) => { flame.userData.k = 0.05 + 0.95 * sm(u); }, () => { X.quick({ x: t[0], y: t[1] + 0.6, z: t[2] }, QUICK.lit, null); });
+       // (build 130, the PC run's mouse lane: the button that lit the wick was still pressed when the taper was put away, and its moves
+       //  went on to set a null taper's position. The fingers on it let go of it first)
+diff --git a/src/game/h131/finale.js b/src/game/h131/finale.js
+index ab1f47d..181d633 100644
+--- a/src/game/h131/finale.js
++++ b/src/game/h131/finale.js
+@@ -369,7 +369,8 @@ export const FINALE_ACT = {
+     }
+     async function giveWay(k) {
+       const Tm = tim[k]; Tm.s = Tm.sT = Tm.s * NK.SLIDE; Tm.free = 1; Fs.n++;
+-      V.thud(); V.knock(1.8); V.groan(); X.shake(NK.SHAKE, 0.42);   // (a heavy wood sound, the screen shaken NK.SHAKE s) try { if (X.haptic) X.haptic(BUZZ); } catch (e) { /* */ }
++      V.thud(); V.knock(1.8); V.groan(); X.shake(NK.SHAKE, 0.42);   // (a heavy wood sound, the screen shaken NK.SHAKE s) ── tzevet-5: a line break (R16) ──
++        try { if (X.haptic) X.haptic(BUZZ); } catch (e) { /* */ }
+       const at = { x: GRIP_AT[0], y: Y1 + 0.5, z: GRIP_AT[1] }; X.dust(at.x, F + 0.6, at.z, 14, 3);
+       X.quick(at, 'יוצאת!', Tm.g.children[0]); ev('free:' + k);
+       // the crew takes it the rest of the way, then to the pile
+diff --git a/src/game/h131/pit.js b/src/game/h131/pit.js
+index 6f72717..5922525 100644
+--- a/src/game/h131/pit.js
++++ b/src/game/h131/pit.js
+@@ -543,7 +543,8 @@ function pitAct(m, X) {
+     if (A.ended) return;
+     if (lv === 1 && A.fresh && !Mo.st.pit.betula) {
+       // (the layered wall in the frame: the dark mixed top, the pale clean virgin soil under it)
+-      const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) fovT = 48;
++      const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) ── tzevet-5: a line break (R16) ──
++        fovT = 48;
+       await X.wait(1.2); if (A.ended) return;
+       X.line('', 0);
+       // ── havana ── (ירון 23.12: understand from the world, not from a window of text: the camera already stands on the layered wall;
+diff --git a/src/game/h131/pour3d.js b/src/game/h131/pour3d.js
+index f7bb31c..9b6e484 100644
+--- a/src/game/h131/pour3d.js
++++ b/src/game/h131/pour3d.js
+@@ -82,7 +82,8 @@ export function createPourView(X, lv, sim, o = {}) {
+       for (let r = 0; r < US.length; r++) for (let t = 0; t < NT; t++) {
+         const th = (t / NT) * Math.PI * 2, u = Math.min(US[r], 1.0), rs = stoneRadiusScale(s, th), ex = u * rs * Math.cos(th), ez = u * rs * Math.sin(th), lx = ex * s.rx, lz = ez * s.rz;
+         const wx = Math.max(-5.95, Math.min(5.95, s.x + lx * c - lz * sn)), wz = Math.max(-3.95, Math.min(3.95, s.z + lx * sn + lz * c));   // (inside the boards: none crosses a beam)
+-        let y = US[r] >= 1 ? -0.03 : stoneHeightAt(s, wx, wz); y = y * Math.min(1, 0.72 / Math.max(0.1, s.h));   // (b131 look round 2: a stone two men carry, its top under the mix — the sim keeps its own heights) if (r > 0 && r < 4) y += (rnd() - 0.5) * 0.04 * s.h;
++        let y = US[r] >= 1 ? -0.03 : stoneHeightAt(s, wx, wz); y = y * Math.min(1, 0.72 / Math.max(0.1, s.h));   // (b131 look round 2: a stone two men carry, its top under the mix — the sim keeps its own heights) ── tzevet-5: a line break (R16) ──
++        if (r > 0 && r < 4) y += (rnd() - 0.5) * 0.04 * s.h;
+         P.push(wx - s.x, y, wz - s.z); const shade = 0.88 + rnd() * 0.16 + (y / s.h) * 0.08; C.push(base.r * shade, base.g * shade, base.b * shade);
+       }
+       for (let r = 0; r < US.length - 1; r++) for (let t = 0; t < NT; t++) { const a = r * NT + t, b = r * NT + (t + 1) % NT, c2 = (r + 1) * NT + t, d = (r + 1) * NT + (t + 1) % NT; I.push(a, b, c2, b, d, c2); }
+@@ -245,7 +246,8 @@ export function createPourView(X, lv, sim, o = {}) {
+   }
+   const troughMixMat = keep(new THREE.MeshBasicMaterial({ color: 0xffa040 }));
+   const troughMix = new THREE.Mesh(keep(new THREE.BoxGeometry(0.3, 0.02, TROUGH_LEN - 0.1)), troughMixMat); troughMix.position.set(0, 0.04, -TROUGH_LEN / 2); trough.add(troughMix);
+-  const knocker = makeFigure(0xb9a27a, 0x6f8450, 0x5d7a4a); knocker.g.userData.dmutAct = 'hammer';   // ── m168d ── knocker.g.position.set(KNOCK_HOME[0], B0, KNOCK_HOME[1]); knocker.g.rotation.y = 2.2; G.add(knocker.g);
++  const knocker = makeFigure(0xb9a27a, 0x6f8450, 0x5d7a4a); knocker.g.userData.dmutAct = 'hammer';   // ── m168d ── ── tzevet-5: a line break (R16) ──
++        knocker.g.position.set(KNOCK_HOME[0], B0, KNOCK_HOME[1]); knocker.g.rotation.y = 2.2; G.add(knocker.g);
+   { const mallet = new THREE.Group(), mm = new THREE.Mesh(new Merger().add(new THREE.CylinderGeometry(0.045, 0.05, 1.5, 6), col(0x8c5f34), [0, -0.75, 0]).add(new THREE.CylinderGeometry(0.2, 0.2, 0.55, 8), col(0x6e4a2a), [0, -1.5, 0], [0, 0, Math.PI / 2]).build(), figMat); mm.castShadow = true; mallet.add(mm); mallet.position.set(0, -1.05, 0.05); knocker.armR.add(mallet); }
+   knocker.armR.rotation.x = -0.25;
+   // the stream ribbon, the short stream from the lip, the spill's stream over the timber
+diff --git a/src/game/h132/walls3d.js b/src/game/h132/walls3d.js
+index 4525404..7258358 100644
+--- a/src/game/h132/walls3d.js
++++ b/src/game/h132/walls3d.js
+@@ -9,6 +9,7 @@
+  * beside the timber pile (the phase-1 decision 3, BOOK.s09.pile).
+  *   WALLS3D (a lane: world.js addLane) · wmats(X) · dress(X) · hold(who, on) · wallHinge(k) · wallHead(k, deg) · outward(k)
+  */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from '../h131/world.js';
+ import { SH9, wallSet, mats } from './world.js';
+@@ -90,6 +91,7 @@ export function stackAt(k) {
+ }
+ export function lieAfter() {
+   if (!SH9.walls) return;
++  if (over(WL.X, 'sovev')) { for (const k of ['N', 'S', 'E', 'W']) if (SH9.walls[k]) SH9.walls[k].grp.visible = false; return; }   // ── tzevet-5 ── (R17: the owner's "brown plates": the form's walls lay on the court for ever)
+   for (const k of ['N', 'S', 'E', 'W']) {
+     const W = SH9.walls[k]; if (!W) continue; W.grp.visible = true; W.grp.position.set(HG[k].p[0], Y0, HG[k].p[1]);
+     if (k === 'W') W.grp.rotation.set(0, 0, FELL_W); else wallSet(k, 0);
+diff --git a/src/game/h132/world.js b/src/game/h132/world.js
+index 9a13eb1..80f272d 100644
+--- a/src/game/h132/world.js
++++ b/src/game/h132/world.js
+@@ -17,6 +17,7 @@
+  *
+  *   SH9 · mats(X) · addLane(L) · wallSet(k, deg) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
+  */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from '../h131/world.js';
+ 
+@@ -108,7 +109,7 @@ function sync(X, M) {
+   const st = M.st, blk = M.block ? M.block() : 'site', cur = st.cur || '';
+   if (SH9.clear && SH9.clear !== cur) SH9.clear = null;
+   const clean = !!SH9.clear;   // (the strip done, its film still in the pre-state: the site drawn clean)
+-  const key = [blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean].join('|'); if (key === SH9.key) return; SH9.key = key;
++  const key = [over(X, 'sovev'), over(X, 'kodesh'), blk, cur, st.done.join(','), st.flaws.length, st.crews, owns('walls'), owns('block'), owns('ramp'), owns('line'), clean].join('|'); if (key === SH9.key) return; SH9.key = key;
+   const D = SH9.drawn, Mt = mats(X), Tt = X.THREE;
+   while (D.children.length) D.remove(D.children[0]);
+   for (const k of ['N', 'S', 'E', 'W']) { const G = SH9.walls[k].marks; while (G.children.length) G.remove(G.children[0]); }
+@@ -132,7 +133,8 @@ function sync(X, M) {
+     m.name = 'h132-patch';
+   }
+   // the stakes at the corners (from the form's standing on: the four "בכל מקרה")
+-  if (at(blk, 'formUp')) for (const k of ['NE', 'SE', 'SW', 'NW']) { const [x, z] = S9.corner[k], s = new Tt.Mesh(X.props.geo.stake, Mt.y9woodD); s.scale.set(1.1, 1.0, 1.1); s.position.set(x + (k.includes('E') ? 0.45 : -0.45), Y0, z + (k.includes('S') ? 0.45 : -0.45)); s.castShadow = true; D.add(s); }
++  if (at(blk, 'formUp') && !over(X, 'sovev')) for (const k of ['NE', 'SE', 'SW', 'NW']) {   // ── tzevet-5 ── (R17: they stood for ever at the finished altar's corners)
++    const [x, z] = S9.corner[k], s = new Tt.Mesh(X.props.geo.stake, Mt.y9woodD); s.scale.set(1.1, 1.0, 1.1); s.position.set(x + (k.includes('E') ? 0.45 : -0.45), Y0, z + (k.includes('S') ? 0.45 : -0.45)); s.castShadow = true; D.add(s); }
+   // the ramp from the north for the fill, its three sleds (while the form stands and the fill is ahead; gone before the strip)
+   if (blk === 'formUp' && !owns('ramp')) {
+     const R = S9.ramp, dz = R.head[1] - R.foot[1], dy = R.headY - R.footY, len = Math.hypot(dz, dy), ang = Math.atan2(dy, dz);
+@@ -172,7 +174,7 @@ function sync(X, M) {
+   }
+   // the strip's timber on the pile (bare and later, and the strip's closing film): the two sills at the bottom, the four braces on them,
+   // the four belts across, the wedge on top — nothing of the form left round the block (lane A lays the four walls in their stack beside it)
+-  if (at(blk, 'bare') || clean) pileWood(X, Mt, D);
++  if ((at(blk, 'bare') || clean) && !over(X, 'sovev')) pileWood(X, Mt, D);   // ── tzevet-5 ── (R17)
+   // the red line, six tefachim under the top, round the four faces (with its flaws' marks where the act kept them)
+   if (at(blk, 'lined') && !owns('line')) {
+     const y = S9.lineY, h = 0.07, e = 0.04;
+diff --git a/src/game/h133/world.js b/src/game/h133/world.js
+index 883908f..b4c91f3 100644
+--- a/src/game/h133/world.js
++++ b/src/game/h133/world.js
+@@ -20,6 +20,7 @@
+  *   SH10 · mats10(X) · wedge(...) · slabMesh(...) · addLane(L) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
+  *   floorAt(x, z) · onRamp(x, z, st) · own(k, on)
+  */
++import { TZ5, over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from '../h131/world.js';
+ import { mats as mats9 } from '../h132/world.js';
+@@ -66,7 +67,8 @@ export function wedge(X, mat, x0, x1, z0, z1, yb0, yb1, yt0, yt1, parent) {
+     [x0, yb0, z0], [x1, yb0, z0], [x1, yb1, z1], [x0, yb1, z1],
+     [x0, yt0, z0], [x1, yt0, z0], [x1, yt1, z1], [x0, yt1, z1]];
+   const q = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]], P = [];
+-  for (const [a, b, c, d] of q) { for (const i of [a, c, b, a, d, c]) P.push(...v[i]); }
++  const out = TZ5 && (x1 - x0) * (z1 - z0) > 0;   // ── tzevet-5 ── (R08: the faces looked inwards: the kevesh was an empty shell)
++  for (const [a, b, c, d] of q) { for (const i of out ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) P.push(...v[i]); }
+   const g = new Tt.BufferGeometry(); g.setAttribute('position', new Tt.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
+   const m = new Tt.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; (parent || X.props.root).add(m); return m;
+ }
+@@ -90,7 +92,7 @@ const X0geo = () => (SH10.X && SH10.X.props && SH10.X.props.geo ? SH10.X.props.g
+ function sync(X, M) {
+   if (!SH10.g || !M) return;
+   const st = M.st, own = SH10.own;
+-  const key = [st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
++  const key = [over(X, 'guf'), over(X, 'karnot'), over(X, 'kodesh'), st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
+   if (key === SH10.key) return; SH10.key = key;
+   const D = SH10.drawn, Mt = mats10(X); clear(D);
+   const stock = builtOf(M, 'nail'), upper = builtOf(M, 'malben'), ramp = builtOf(M, 'kevesh'), head = builtOf(M, 'nima');
+@@ -109,7 +111,7 @@ function sync(X, M) {
+   for (const c of flawsOf(st, 'malben.crack')) crackAt(X, Mt, D, c.corner || 'SE');
+   // ── the kevesh: its site in scaffold, or its slabs
+   if (!own.ramp) {
+-    rampBody(X, Mt, D);
++    rampBody(X, Mt, D, over(X, 'guf'));
+     if (!ramp) rampScaffold(X, Mt, D);
+     else rampSlabs(X, Mt, D, st);
+   }
+@@ -117,14 +119,14 @@ function sync(X, M) {
+   if (head) smallRamps(X, Mt, D);
+   for (const s of flawsOf(st, 'nima.scratch')) scratchAt(X, Mt, D, s.where || 'a');
+   // ── the heaps by the kevesh's foot: the stones checked fit (stock), the shards
+-  if (stock && !own.stock) stockHeap(X, Mt, D, st);
+-  const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked) shardsHeap(X, Mt, D, cracked);
++  if (stock && !own.stock && !over(X, 'kodesh')) stockHeap(X, Mt, D, st);   // ── tzevet-5 ── (R17: heaps of the work in the finished court)
++  const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked && !over(X, 'kodesh')) shardsHeap(X, Mt, D, cracked);
+   // ── the climb's things: the salt basket by the foot (until the climb), the wood on the fire's place after it
+   if (!st.finale) saltBasket(X, Mt, D);
+-  if (st.finale) woodBundle(X, Mt, D);
+-  champion(X, Mt, D, !!st.champion);
++  if (st.finale && !over(X, 'karnot')) woodBundle(X, Mt, D);   // ── tzevet-5 ── (R17: the "black star" on the altar's top for ever)
++  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);
+   rejects(X, Mt, D, st.rejects | 0);
+-  keeps(X, Mt, D, st.done || []);
++  if (!over(X, 'kodesh')) keeps(X, Mt, D, st.done || []);
+ }
+ function crackAt(X, Mt, D, corner) {
+   const B = S10.block9, x = corner.includes('E') ? B[2] - 0.5 : B[0] + 0.5, z = corner.includes('S') ? B[3] - 0.5 : B[1] + 0.5;
+@@ -132,9 +134,10 @@ function crackAt(X, Mt, D, corner) {
+   for (let i = 0; i < 4; i++) { const m = box(X, Mt.y10crack, x + sx * i * 0.5 - 0.07, Y0 - 0.01, z + sz * (i % 2) * 0.25 - 0.3, x + sx * i * 0.5 + 0.07, Y0 + 0.012, z + sz * (i % 2) * 0.25 + 0.3, D); m.rotation.y = 0.5 * (i % 2 ? 1 : -1); m.name = 'h133-crack'; }
+ }
+ /** the kevesh's rough body: field stones and fill under the slabs (half an amah under the slope), from the foot to the ground's line */
+-export function rampBody(X, Mt, D) {
++export function rampBody(X, Mt, D, white = false) {
+   const z0 = R.ground, z1 = R.foot;
+-  const m = wedge(X, Mt.y10rough, R.x0, R.x1, z0, z1, F - 0.02, F - 0.02, S10.rampY(z0) - 0.5, S10.rampY(z1) - 0.5 + 0.02, D); m.name = 'h133-body';
++  // ── tzevet-5 ── (R08: the stage over, the ramp's sides are whitened like the altar: Middot 3:4)
++  const m = wedge(X, white ? Mt.y10white : Mt.y10rough, R.x0, R.x1, z0, z1, F - 0.02, F - 0.02, S10.rampY(z0) - 0.5, S10.rampY(z1) - 0.5 + 0.02, D); m.name = 'h133-body';
+   // its west side's rabuva: the opening in the body, one amah by one
+   const rb = S10.rabuva; box(X, Mt.y10hole, rb.x - 0.03, rb.y0, rb.z0, rb.x + 0.6, rb.y1, rb.z1, D).name = 'h133-rabuva-hole';
+ }
+diff --git a/src/game/h134/world.js b/src/game/h134/world.js
+index 30be5a3..f689fb2 100644
+--- a/src/game/h134/world.js
++++ b/src/game/h134/world.js
+@@ -14,6 +14,7 @@
+  * the bench, the stand and the shelves too. The old game's 'karnot' model stays hidden (stages.stageOwn): this world draws the horns.
+  *   SH11 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · hornGroup(X, c, st, o) · wallsAt11 · floorAt11
+  */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from '../h131/world.js';
+ import { wallsAt as walls10 } from '../h133/world.js';
+@@ -77,6 +78,15 @@ export function hornGroup(X, c, st, o = {}) {
+   marks(X, Mt, g, c, st);
+   return g;
+ }
++/** ── tzevet-5 ── the horn when stage 11 is over: one white block, an amah by an amah, a shallow hollow in its top (no frame, pitch or core);
++ *  the marks of the child's own flaws stay on it */
++function hornDone(X, c, st) {
++  const T = X.THREE, Mt = mats11(X), h = S11.horns[c], g = new T.Group(), [x0, z0, x1, z1] = h.box, core = h.core, q = h.coreHalf; g.name = 'h134-horn-' + c;
++  const b = box(X, Mt.y11white, x0, Y, z0, x1, Y + HH, z1, g); b.name = 'h134-horn-done'; b.castShadow = b.receiveShadow = true;
++  box(X, Mt['y11stone' + c], core[0] - q, Y + HH, core[1] - q, core[0] + q, Y + HH + 0.012, core[1] + q, g).name = 'h134-horn-top';
++  marks(X, Mt, g, c, st);
++  return g;
++}
+ /** a horn's outward faces: the two sides away from the altar's middle (for stains and the fall's crack) */
+ const outSides = (c) => [c.includes('E') ? 'E' : 'W', c.includes('S') ? 'S' : 'N'];
+ function faceStrip(X, Mt, g, h, side, u0, u1, ya, yb, mat) {
+@@ -141,13 +151,13 @@ function clear(G) { while (G.children.length) { const c = G.children[0]; G.remov
+ function sync(X, M) {
+   if (!SH11.g || !M) return;
+   const st = M.st, own = SH11.own;
+-  const key = JSON.stringify([st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
++  const key = JSON.stringify([over(X, 'karnot'), over(X, 'kodesh'), st.done, st.flaws.map((x) => [x.f, x.corner, x.layer, x.side]), CORNERS.map((c) => [st.horns[c].packed, st.horns[c].cored, st.horns[c].salt, !!st.horns[c].layers, st.horns[c].rebuilt | 0]), st.cups, st.crews, st.finale, st.champion, Object.keys(own), st.started | 0]);
+   if (key === SH11.key) return; SH11.key = key;
+   const D = SH11.g, Mt = mats11(X); clear(D);
+-  for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(hornGroup(X, c, st)); }
++  for (const c of CORNERS) { if (own['horn:' + c]) continue; D.add(over(X, 'karnot') ? hornDone(X, c, st) : hornGroup(X, c, st)); }
+   if (st.cups.on && !own.cups) cupsOn(X, Mt, D);
+-  if (!own.workshop) workshop(X, Mt, D, st);
+-  champion(X, Mt, D, !!st.champion);
++  if (!own.workshop && !over(X, 'kodesh')) workshop(X, Mt, D, st);   // ── tzevet-5 ── (R17: the bench and its awning in the finished court)
++  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
+ }
+ 
+ /* ───────── the floor and the walls ───────── */
+diff --git a/src/game/h135/world.js b/src/game/h135/world.js
+index 4c919da..551c628 100644
+--- a/src/game/h135/world.js
++++ b/src/game/h135/world.js
+@@ -17,6 +17,7 @@
+  * and stays down while st.sunk (after the finale).
+  *   SH12 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · wallsAt12 · seatPose(n, yaw, pitch, d)
+  */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from '../h131/world.js';
+ import { wallsAt11 } from '../h134/world.js';
+@@ -201,7 +202,7 @@ function stations(X, Mt, D, lv) {
+ /** the strip of earth (its old channels dark), the conduit's cover slabs, the mouths with their sluices */
+ function field(X, Mt, D, st) {
+   const T = X.THREE, Fd = S12.field;
+-  if (!SH12.own.field) {
++  if (!SH12.own.field && !over(X, 'kodesh')) {   // ── tzevet-5 ── (R17: a strip of dug earth on the finished marble)
+     const tex = traceTex(T, st.trace), m = new T.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 1 });
+     const p = new T.Mesh(new T.PlaneGeometry(Fd.x1 - Fd.x0, Fd.z1 - Fd.z0), m); p.rotation.x = -Math.PI / 2; p.position.set((Fd.x0 + Fd.x1) / 2, F + 0.012, (Fd.z0 + Fd.z1) / 2); p.receiveShadow = true; p.name = 'h135-field'; D.add(p);
+   }
+@@ -232,7 +233,7 @@ const lvShown = (M) => Math.max(1, Math.min(3, (M.levelsDone && M.levelsDone('da
+ function sync(X, M) {
+   if (!SH12.g || !M) return;
+   const st = M.st, own = SH12.own;
+-  const key = JSON.stringify([st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
++  const key = JSON.stringify([over(X, 'kodesh'), st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
+   if (key === SH12.key) return; SH12.key = key;
+   const D = SH12.g, Mt = mats12(X); clear(D);
+   if (!SH12.W) SH12.W = createWater(X.THREE);
+@@ -247,7 +248,7 @@ function sync(X, M) {
+   if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
+   field(X, Mt, D, st);
+   basin(X, Mt, D, st);
+-  champion(X, Mt, D, !!st.champion);
++  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
+   SH12.refs = R;
+   pose();
+ }
+diff --git a/src/game/h136/world.js b/src/game/h136/world.js
+index 10fa698..1a9a524 100644
+--- a/src/game/h136/world.js
++++ b/src/game/h136/world.js
+@@ -13,6 +13,7 @@
+  * An act holds what moves: SH13.hang (the lintel on the hook), SH13.pole (the pole on its trolley) and SH13.lean (the sections), SH13.climb.
+  *   SH13 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt13 · bandsWave(t, k)
+  */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from '../h131/world.js';
+ import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
+@@ -106,7 +107,7 @@ function heichalWall(X, Mt, D, H) {
+   if (H > HD.y1) box(X, Mt.y13stoneB, x0, HD.y1, HD.z0, x1, H, HD.z1, D);
+   box(X, Mt.y13stoneB, x0, F, HD.z0, x1, HD.y0, HD.z1, D);
+   // (the door open, no doors yet: the house beyond is dark)
+-  const T = X.THREE, dk = new T.Mesh(new T.PlaneGeometry(HD.z1 - HD.z0, HD.y1 - HD.y0), Mt.y13hole); dk.rotation.y = Math.PI / 2; dk.position.set(x0 + 0.2, (HD.y0 + HD.y1) / 2, 0); D.add(dk);
++  const T = X.THREE, dk = new T.Mesh(new T.PlaneGeometry(HD.z1 - HD.z0, HD.y1 - HD.y0), Mt.y13hole); dk.rotation.y = Math.PI / 2; dk.position.set(x0 + 0.2, (HD.y0 + HD.y1) / 2, 0); if (!over(X, 'kodesh')) D.add(dk);   // ── tzevet-5 ── (R17: a black board stood in the doorway of the finished Heichal)
+   // the windows (y 80 … 85) and the pockets for the poles (y 66) on its face
+   if (H > 85) for (const w of S13.windows) { const m = new T.Mesh(new T.PlaneGeometry(w.w, w.y1 - w.y0), Mt.y13window); m.rotation.y = Math.PI / 2; m.position.set(x1 + 0.02, (w.y0 + w.y1) / 2, w.z); m.name = 'h136-window'; D.add(m); }
+   if (H > KS.y + 1) for (const z of KS.zs) { const m = new T.Mesh(new T.CircleGeometry(KS.pocket.dia / 2, 14), Mt.y13hole); m.rotation.y = Math.PI / 2; m.position.set(x1 + 0.02, KS.y, z); m.name = 'h136-pocket'; D.add(m); }
+@@ -198,7 +199,7 @@ function sync(X, M) {
+   const st = M.st, own = SH13.own;
+   const Hk = Math.round(SH13.H * 2) / 2;
+   const built = KELIM && (() => { try { return X.stages._dbg.ST.ulam.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-61: the crane stood on the Ulam's steps for ever, also on the holidays)
+-  const key = JSON.stringify([built, st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
++  const key = JSON.stringify([over(X, 'kodesh'), built, st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
+   if (key === SH13.key) { bandsAt(SH13.H); return; }
+   SH13.key = key;
+   const D = SH13.g, Mt = mats13(X); clear(D); SH13.bands = null;
+@@ -212,7 +213,7 @@ function sync(X, M) {
+   const C = chainsAndCrowns(X, Mt, D, M, H);
+   roof(X, Mt, D, H);
+   const cr = own.crane || built ? null : crane(X, Mt, D);
+-  champion(X, Mt, D, !!st.champion);
++  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
+   SH13.refs = { L, P, C, crane: cr };
+ }
+ /* ───────── the floor: the steps, the hall, the scaffold an act puts up ───────── */
+diff --git a/src/game/h137/world.js b/src/game/h137/world.js
+index 4d7223b..b49eba8 100644
+--- a/src/game/h137/world.js
++++ b/src/game/h137/world.js
+@@ -15,6 +15,7 @@
+  * An act holds what it shows itself: SH14.own (wing: work 1's section; yard: work 2's bench; gold:<wall>: work 3's wall).
+  *   SH14 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt14 · wallsTarget
+  */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { box } from './look.js';
+ import { mats14 } from './look.js';
+@@ -50,7 +51,8 @@ function wing(X, Mt, D, Ht) {
+ function ceilings(X, Mt, D, M) {
+   if (!roofed(M) || SH14.H < TK.two[TK.two.length - 1] - 0.5) return;
+   const x0 = KD.x0, x1 = H.x1, z0 = H.z0, z1 = H.z1;
+-  for (const L of [TK.one, TK.two]) {
++  const fin5 = over(X, 'heichal');   // ── tzevet-5 ── (R17, O10-07: the House's own gold ceiling and beams lie just above this flat board)
++  for (const L of fin5 ? [TK.two] : [TK.one, TK.two]) {
+     box(X, Mt.y14goldMatte, x0, L[0], z0, x1, L[1], z1, D).name = 'h137-kiyor';               // (the kiyor: the lower beam, gilded and painted — Bartenura)
+     box(X, Mt.y14cedar, x0, L[1], z0, x1, L[2], z1, D).name = 'h137-dilfa';                   // (beit dilfa)
+     box(X, Mt.y14plank, x0, L[2], z0, x1, L[3], z1, D).name = 'h137-nesarim';                 // (the nesarim: his boards)
+@@ -58,7 +60,7 @@ function ceilings(X, Mt, D, M) {
+   }
+   // his boards in the lower ceiling: one plank per board he planed, the scarred ones darker (seen from inside)
+   const pl = (M.st.planks || []).slice(-12), T = X.THREE;
+-  pl.forEach((p, i) => { const z = z0 + 0.8 + i * 1.5; if (z > z1 - 0.8) return; const m = box(X, p.scars && p.scars.length ? Mt.y14woodD : Mt.y14woodL, x0 + 2, TK.one[2] - 0.05, z - 0.6, x1 - 2, TK.one[2], z + 0.6, D); m.castShadow = false; void T; });
++  if (!fin5) pl.forEach((p, i) => { const z = z0 + 0.8 + i * 1.5; if (z > z1 - 0.8) return; const m = box(X, p.scars && p.scars.length ? Mt.y14woodD : Mt.y14woodL, x0 + 2, TK.one[2] - 0.05, z - 0.6, x1 - 2, TK.one[2], z + 0.6, D); m.castShadow = false; void T; });
+   // the roof, the parapet and its spikes
+   box(X, Mt.y14stoneB, WEST[0], RF.y, -NS[1], H.x1, RF.y + 0.6, NS[1], D).name = 'h137-roof';
+   const p = (x0_, z0_, x1_, z1_) => box(X, Mt.y14stone, x0_, RF.y, z0_, x1_, RF.parapet, z1_, D);
+@@ -107,13 +109,14 @@ function champion(X, Mt, D, on) {
+ function sync(X, M) {
+   if (!SH14.g || !M) return;
+   const st = M.st, Hk = Math.round(SH14.H * 2) / 2;
+-  const key = JSON.stringify([st.done, st.crews, st.flaws.length, (st.planks || []).length, Object.keys(SH14.own), st.champion, st.walls, Hk, SH14.shine > 0.5]);
++  const key = JSON.stringify([over(X, 'heichal'), st.done, st.crews, st.flaws.length, (st.planks || []).length, Object.keys(SH14.own), st.champion, st.walls, Hk, SH14.shine > 0.5]);
+   if (key === SH14.key) return;
+   SH14.key = key;
+   const D = SH14.g, Mt = mats14(X); clear(D);
+   floorAndShell(X, Mt, D, SH14.H); wing(X, Mt, D, SH14.H);
+-  ceilings(X, Mt, D, M); doors(X, Mt, D, M);
+-  const G = gold(X, Mt, D, M);
++  const fin5 = over(X, 'heichal');   // ── tzevet-5 ── (R17: the finished House has its own doors and gold: two walls in one plane flickered)
++  ceilings(X, Mt, D, M); if (!fin5) doors(X, Mt, D, M);
++  const G = fin5 ? [] : gold(X, Mt, D, M);
+   yard(X, Mt, D, M);
+   champion(X, Mt, D, !!st.champion);
+   SH14.refs = { gold: G };
+diff --git a/src/game/h138/parochot3d.js b/src/game/h138/parochot3d.js
+index c7a024b..dee607e 100644
+--- a/src/game/h138/parochot3d.js
++++ b/src/game/h138/parochot3d.js
+@@ -40,7 +40,8 @@ export function parochot3D(X, lv) {
+   const M = {
+     cloth: gain(basic({ map: texO, vertexColors: true, side: THREE.DoubleSide }), weave ? 1.45 : 1.6),
+     clothI: gain(basic({ map: texI, vertexColors: true, side: THREE.DoubleSide }), weave ? 1.45 : 1.6),
+-    back: gain(basic({ color: '#8A7658', side: THREE.DoubleSide }), 1.35),   // (the cloth's back, doubled over: the twill's dull side) cut: gain(basic({ color: '#2A1C10' }), 1),
++    back: gain(basic({ color: '#8A7658', side: THREE.DoubleSide }), 1.35),   // (the cloth's back, doubled over: the twill's dull side) ── tzevet-5: a line break (R16) ──
++        cut: gain(basic({ color: '#2A1C10' }), 1),
+     gold: gain(basic({ color: '#E8C04A' }), 1.3), wood: gain(basic({ map: null, color: '#6B4A2A' }), 1.6), rope: gain(basic({ color: '#B79A6A' }), 1.3),
+   };
+   // ── the two cloths: a sheet in the plane x = const (normal +x), z −10 … +10 along, from the floor to the cut
+diff --git a/src/game/h138/world.js b/src/game/h138/world.js
+index b5f6ebe..17d1b10 100644
+--- a/src/game/h138/world.js
++++ b/src/game/h138/world.js
+@@ -7,6 +7,7 @@
+  *     gold hooks; after work 2: each fold in its hook (the outer open in the south, the inner in the north: Yoma 5:1), the narrow box
+  *     hanging at the lul over the amah; a tear stays as a dark seam.
+  *   SH15 · initWorld · frameWorld · restWorld · finalWorld · sync */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ 
+ const B = BOOK.s15;
+@@ -28,7 +29,7 @@ function boxAt(X, mat, x0, y0, z0, x1, y1, z1, D, name) {
+ }
+ export function sync(X, M) {
+   if (!SH15.g || !M) return;
+-  const st = M.st, key = JSON.stringify([st.done, st.crews, st.hung, (st.flaws || []).length, !!SH15.hideCloth]);
++  const st = M.st, key = JSON.stringify([over(X, 'kodesh'), st.done, st.crews, st.hung, (st.flaws || []).length, !!SH15.hideCloth]);
+   if (key === SH15.key) return; SH15.key = key;
+   const D = SH15.g, Mt = mats(X); clear(D);
+   // the void: never drawn (a flat black block inside KODESH, just short of the inner parochet)
+@@ -36,6 +37,7 @@ export function sync(X, M) {
+   // ראשי הפספסין and the lulin's lids in the upper chamber's floor
+   const PS = B.aliyah.pispasin; boxAt(X, Mt.stone, PS.x0, PS.y - 0.02, PS.z0, PS.x1, PS.y + 0.06, PS.z1, D, 'h138-pispasin');
+   for (const L of Object.values(B.aliyah.lul)) boxAt(X, Mt.wood, L.x - L.w / 2, B.aliyah.y, L.z - L.w / 2, L.x + L.w / 2, B.aliyah.y + 0.08, L.z + L.w / 2, D, 'h138-lul');
++  if (over(X, 'kodesh')) return;   // ── tzevet-5 ── (R17, O10-01: the finished House hangs its own folded curtains there: sanctuary.js foldParochot)
+   if (!(st.hung || M.hungWanted())) return;
+   if (SH15.hideCloth) return;   // (work 2 draws its own cut cloths while it runs: parochot3d.js)
+   const PO = B.parochet.outer, PI = B.parochet.inner, th = B.parochet.thick, done2 = M.built('parochot');
+diff --git a/src/game/h139/act-hovala.js b/src/game/h139/act-hovala.js
+index 2a6a7f5..9d7e611 100644
+--- a/src/game/h139/act-hovala.js
++++ b/src/game/h139/act-hovala.js
+@@ -195,7 +195,8 @@ export const HOVALA_ACT = {
+       // lies off the road a moment and is hauled back on (the play goes on from there)
+       if (S.fall) { const k = Math.min(1, S.fall.t / 1.4); off = S.fall.sign * (HOV.drift.edge + k * (S.fall.east ? 7 : 2.4)); drop = S.fall.east ? k * k * 14 : Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 0.6; if (!S.fall.east && S.fall.t > 2.2) { const kb = Math.min(1, (S.fall.t - 2.2) / 1.8), back = 1 - kb * kb * (3 - 2 * kb); off *= back; drop *= back; if (kb >= 1) { S.fall = null; A.hint = 'האבן חזרה לדרך. נגיעה בבלם משחררת: לאט בעיקול'; } } }
+       A.stone.visible = !(S.fall && S.fall.east && S.fall.t > 1.6);
+-      { const sx = p.x + nX * off, sz = p.z + nZ * off, yo = S.fall && S.fall.east ? y : Math.max(y, A.ground(sx, sz)); A.stone.position.set(sx, yo + 0.35 - drop, sz); }   // (off the road: on the ground that is there — the hill beside it rose over the road's level) A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
++      { const sx = p.x + nX * off, sz = p.z + nZ * off, yo = S.fall && S.fall.east ? y : Math.max(y, A.ground(sx, sz)); A.stone.position.set(sx, yo + 0.35 - drop, sz); }   // (off the road: on the ground that is there — the hill beside it rose over the road's level) ── tzevet-5: a line break (R16) ──
++        A.stone.rotation.set(0, -p.h + Math.PI / 2, 0);
+       A.stone.rotateX(-Math.atan2(yb - y, 1.5) * 0.8);
+       if (M.balOff > HOV.bal.warn && M.P.pairs) A.stone.rotateZ(0.08 * Math.sin(M.t * 9));
+       if (M.zone() === 'warn' || M.zone() === 'over') { A.stone.position.y += 0.09 * Math.abs(Math.sin(M.t * 22)); S.dustT = (S.dustT || 0) + 1 / 60; if (S.dustT > 0.35) { S.dustT = 0; try { X.dust(A.stone.position.x, y + 0.2, A.stone.position.z, 4, 1.4); } catch (e) { /* */ } } }   // (build 152, ג3: the stone bounces, dust)
+diff --git a/src/game/h139/world3d.js b/src/game/h139/world3d.js
+index 23d72cd..93e865c 100644
+--- a/src/game/h139/world3d.js
++++ b/src/game/h139/world3d.js
+@@ -9,6 +9,7 @@
+  *  · the work board of each region (§1): its three big signs — a stone missing, a course missing, a fill missing — lit when wanting.
+  * Every place from BOOK.s01.site (grid.js). The act's own things stand where the world's are while it runs: the world's ones at that
+  * station are hidden then (no double rock, no double wall). */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { NEED, ON_REGIONS } from './site.js';
+ import { rockSpot } from './act-bkia.js';
+@@ -23,7 +24,8 @@ function mats(X) {
+   SH.mats = {
+     rock: std('#C8B898', /[?&]boulder=old/.test(location.search) ? { flatShading: true } : { vertexColors: true }),   // ── prusa1 ── (the new outcrop carries its tones) ── /prusa1 ──
+      cut: std('#D9CDB2'), stone: std('#E2D6BA', { flatShading: true }), stone2: std('#D6C8AA', { flatShading: true }),
+-    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.03, depthWrite: false }),   // ── prusa1 ── (0.16 → 0.03: ירון's "צלליות רפאים": the plan's fill washed the site's men and tools white; the gold edges stay) ── /prusa1 ── ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
++    ghost: new T.MeshBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.03, depthWrite: false }),   // ── prusa1 ── (0.16 → 0.03: ירון's "צלליות רפאים": the plan's fill washed the site's men and tools white; the gold edges stay) ── /prusa1 ──
++    ghostEdge: new T.LineBasicMaterial({ color: '#FFD24A', transparent: true, opacity: 0.55 }),
+     safe: std('#FFD24A', { emissive: '#B07A00', emissiveIntensity: 0.55, transparent: true, opacity: 0.9 }),
+     road: std('#9C8460', { side: T.DoubleSide }), yard: std('#B7A684', { side: T.DoubleSide }), chips: std('#D2C6A6', { side: T.DoubleSide }),
+     earth: std('#8A6A44'), packed: std('#A88A60'), drain: std('#6E8FA8'), quarry: std('#BBAE95', { flatShading: true }), line: std('#5A4428'),
+@@ -57,10 +59,11 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
+ 
+ export function sync(X, M) {
+   if (!SH.g || !M) return;
+-  const st = M.st, B = busy(X), key = JSON.stringify([st.regions, st.blocks, st.opened, B, st.milestones]);
++  const st = M.st, B = busy(X), late = !B && over(X, 'har'), key = JSON.stringify([late, st.regions, st.blocks, st.opened, B, st.milestones]);
+   if (key === SH.key) return; SH.key = key;
+   const D = SH.g, Mt = mats(X), T = X.THREE; clear(D);
+   SH.safe = [];
++  if (late) return;   // ── tzevet-5 ── (R17: the Mount is paved: its work site is gone; a visit draws it again)
+   // ── the stations read from afar by their matter (the rule-67 review of build 139): the roads in packed earth, the quarry's pale
+   //    yard of fresh-cut rock, a strip of pale chips at each wall's foot; the fill is earth in layers, the rocks stand on a pale pad ──
+   try {
+diff --git a/src/game/h144/act-bariach.js b/src/game/h144/act-bariach.js
+index 271860c..71e8e90 100644
+--- a/src/game/h144/act-bariach.js
++++ b/src/game/h144/act-bariach.js
+@@ -166,7 +166,7 @@ export const BARIACH_ACT = {
+       else if (p === 'key') A.hint = 'יתד מול הקו השחור';
+       else if (p === 'trial') A.hint = A.lv === 3 ? 'מנסים את המפתח' : 'מפתח למעלה, ומושכים';
+       else if (p === 'tlock') A.hint = 'נעילת ניסיון: ' + TL_LBL[M.tlockStep()];
+-      else if (p === 'open') A.hint = 'השער נפתח: ' + OP_LBL[M.openStep()];
++      else if (p === 'open') A.hint = OP_LBL[M.openStep()] ? 'השער נפתח: ' + OP_LBL[M.openStep()] : 'השער פתוח';   // ── tzevet-5 ── (R21: "undefined")
+       else if (p === 'slab') A.hint = 'הטבלה מעל מקומה, ומורידים';
+       else if (p === 'hang') A.hint = 'המפתחות על השלשלת';
+       else if (p === 'seq') A.hint = 'הסדר: הטבלה, המפתח, הפשפש, ובחזרה';
+diff --git a/src/game/h144/world4.js b/src/game/h144/world4.js
+index 26cdce2..4bf725b 100644
+--- a/src/game/h144/world4.js
++++ b/src/game/h144/world4.js
+@@ -8,6 +8,7 @@
+  * The wall's openings are holes again (stages.siteOpen + wallHoles: the pattern of h113/world.js).
+  * LEAF FRAME: a leaf is a group at its pivot (the post's axis on the floor). Local +x along the leaf toward the opening's middle for the
+  * west leaf (−x for the east one, built mirrored), local +z·k toward the court; θ (m-swing.js) turns it into the court. */
++import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import { BOOK } from '../world/grid.js';
+ import { GATES, GATE } from './plan4.js';
+ 
+@@ -166,7 +167,7 @@ export function sync(X, M) {
+   if (SH.ascentOwn == null || (SH.tAsc = (SH.tAsc | 0) + 1) % 20 === 0) { let own = false; try { own = !!X.scene.getObjectByName('h146-ascent'); } catch (e) { /* */ } SH.ascentOwn = own; SH.ascent.visible = !own; }
+   SH.floorGhost.visible = !st.gates.nitzotz.floor && !!st.gates.nitzotz.built;
+   SH.slab.visible = !!st.gates.moked.slab;
+-  SH.nik.visible = !!st.neila;
++  SH.nik.visible = !!st.neila && !over(X, 'nashim');   // ── tzevet-5 ── (R17: the gold plan of Nikanor's leaves: glass sheets before the gate in every later stage)
+ }
+ /** a gate set aside while an act works on it (the act draws its own leaves) */
+ export function hideGate(gk, on) { SH.hide[gk] = !!on; const Q = SH.gates[gk]; if (Q) Q.G.visible = !on; }
+diff --git a/src/game/h146/slice2.js b/src/game/h146/slice2.js
+index 142184e..8229517 100644
+--- a/src/game/h146/slice2.js
++++ b/src/game/h146/slice2.js
+@@ -27,7 +27,8 @@ export function makeCrew(A, X, o = {}) {
+       if (key && S.said[key]) return; if (key) S.said[key] = 1;
+       try {
+         if (!S.el) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .3s;max-width:320px;text-align:center'; document.body.appendChild(d); S.el = d; }
+-        S.el.textContent = text;   // (ירון 22.12: no name, only the instruction) S.el.style.opacity = '1'; S.until = S.t + ms / 1000;
++        S.el.textContent = text;   // (ירון 22.12: no name, only the instruction) ── tzevet-5: a line break (R16) ──
++        S.el.style.opacity = '1'; S.until = S.t + ms / 1000;
+       } catch (e) { /* */ }
+     },
+     frame(dt) {
+diff --git a/src/game/h160/m-lishkot4.js b/src/game/h160/m-lishkot4.js
+index 8d6e3a6..32bc174 100644
+--- a/src/game/h160/m-lishkot4.js
++++ b/src/game/h160/m-lishkot4.js
+@@ -89,7 +89,7 @@ export function makeBenachiya(o = {}) {
+   M.out = () => ({ shelf: M.shelf });
+   return M;
+ }
+-export const NL = Object.freeze({ KEYS: ['☗', '⚿', '⌘', '✠', '⚲', '⛫', '♜'] });
++export const NL = Object.freeze({ KEYS: ['☗', '⚿', '⌘', '◆', '⚲', '⛫', '♜']   /* ── tzevet-5 ── (R18: the fourth sign, over the Nikanor gate, was a cross) */ });
+ export const GATE_NAMES = Object.freeze({ moked: 'שער בית המוקד', korban: 'שער הקרבן', nitzotz: 'שער הניצוץ', nikanor: 'שער ניקנור', mayim: 'שער המים', bechorot: 'שער הבכורות', delek: 'שער הדלק' });
+ export function makeNeilah(o = {}) {
+   const lv = o.lv | 0 || 1, n = o.n | 0;
+diff --git a/src/game/h165/slice1-bkia.js b/src/game/h165/slice1-bkia.js
+index 12ef7d8..1086f5e 100644
+--- a/src/game/h165/slice1-bkia.js
++++ b/src/game/h165/slice1-bkia.js
+@@ -242,7 +242,8 @@ export function makeSlice1(A, X, getM) {
+     const M8 = S.mate; if (!M8) return;
+     try {
+       if (!M8.el) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:7px 12px;border-radius:14px;border:2px solid #C9A25A;box-shadow:0 3px 10px rgba(0,0,0,.25);max-width:260px;text-align:center;white-space:normal;transition:opacity .25s'; document.body.appendChild(d); M8.el = d; }
+-      M8.el.textContent = text;   // (ירון 22.12: no name, only the instruction) M8.el.style.opacity = '1'; M8.until = S.t + ms / 1000;
++      M8.el.textContent = text;   // (ירון 22.12: no name, only the instruction) ── tzevet-5: a line break (R16) ──
++        M8.el.style.opacity = '1'; M8.until = S.t + ms / 1000;
+     } catch (e) { /* */ }
+   }
+   function bubbleFrame() {
+diff --git a/src/game/h165/slice1-choma.js b/src/game/h165/slice1-choma.js
+index 87d9ba9..306459b 100644
+--- a/src/game/h165/slice1-choma.js
++++ b/src/game/h165/slice1-choma.js
+@@ -41,7 +41,8 @@ export function makeSlice1Ch(A, X) {
+     if (key && S.said[key]) return; if (key) S.said[key] = 1;
+     try {
+       if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .3s;max-width:320px;text-align:center'; document.body.appendChild(el); }
+-      el.textContent = text;   // (ירון 22.12: no name, only the instruction) el.style.opacity = '1'; until = S.t + ms / 1000;
++      el.textContent = text;   // (ירון 22.12: no name, only the instruction) ── tzevet-5: a line break (R16) ──
++        el.style.opacity = '1'; until = S.t + ms / 1000;
+     } catch (e) { /* */ }
+   }
+   const place = (F, x, y, z, fx, fz) => { if (!F) return; F.root.position.set(x, y, z); F.root.rotation.y = Math.atan2(fx - x, fz - z); };
+diff --git a/src/game/h165/slice1-hovala.js b/src/game/h165/slice1-hovala.js
+index f9c00d0..aec6cf0 100644
+--- a/src/game/h165/slice1-hovala.js
++++ b/src/game/h165/slice1-hovala.js
+@@ -33,7 +33,8 @@ export function makeSlice1Hv(A, X) {
+     if (key && S.said[key]) return; if (key) S.said[key] = 1;
+     try {
+       if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);background:#FFF8E6;color:#3A2A14;font:700 17px/1.25 system-ui,sans-serif;direction:rtl;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .3s;max-width:320px;text-align:center'; document.body.appendChild(el); }
+-      el.textContent = text;   // (ירון 22.12: no name, only the instruction) el.style.opacity = '1'; until = S.t + ms / 1000;
++      el.textContent = text;   // (ירון 22.12: no name, only the instruction) ── tzevet-5: a line break (R16) ──
++        el.style.opacity = '1'; until = S.t + ms / 1000;
+     } catch (e) { /* */ }
+   }
+   function sayFrame() {
+diff --git a/src/game/olam/hamon.js b/src/game/olam/hamon.js
+index 8a553a4..cdf50b4 100644
+--- a/src/game/olam/hamon.js
++++ b/src/game/olam/hamon.js
+@@ -15,6 +15,7 @@
+  * crowd-dmut (each person keeps the face chosen here: a.dmutId). Nobody by night but the well at dusk; groups on a lap fade in
+  * at its start and out at its end. The ground under a path is read once from the world (the market's floor, the street's
+  * steps) and kept. ?hamon=0 = the world as before. ── /m168n ── */
++import { TZ5 } from './tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import * as THREE from 'three';
+ import { BOOK } from '../world/grid.js';
+ import { createProps } from './hamon-props.js';
+@@ -44,6 +45,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors })
+     }
+     return y;
+   };
++  if (TZ5) setInterval(() => { let n = Math.ceil(gcache.size / 20); for (const k of [...gcache.keys()]) { if (n-- <= 0) break; gcache.delete(k); } }, 1000); else   // ── tzevet-5 ── (R07: every 20 s all floors were read again in one frame: the whole world stuttered)
+   setInterval(() => gcache.clear(), 20000);   // (the stages cut and fill the hill as they open: read it again now and then)
+   const actors = createActors({ scene, camera, ground, max: 240, maxItems: 72, dmutMax: 90 });   // ── tnufa ── (was 96 / 40: the builders' gangs)
+   let seed = 3131;
+@@ -137,7 +139,7 @@ export function createHamon({ scene, camera: cam0, life, crews, createActors })
+   const HOOKS = TNUFA ? (H.props || []).filter((p) => p[1] === 'crane').map(([st, , x, z, yaw]) => ({ st, x: x + 14 * Math.sin(yaw || 0), z: z + 14 * Math.cos(yaw || 0) })) : [];
+   let hookStg = '';
+   const underHook = (x, z) => { for (const k of HOOKS) if (k.st.includes(hookStg) && Math.hypot(x - k.x, z - k.z) < 5) return true; return false; };
+-  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? '012345' : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5']), ...(H.s6 || []).map((q) => [q[0], q[1], q[2], q[3], '6']), ...(H.s7 || []).map((q) => [q[0], q[1], q[2], q[3], '7']), ...(H.s8 || []).map((q) => [q[0], q[1], q[2], q[3], '8'])] : []);
++  const ALL = [...(H.s1 || []).map((q) => [q[0], q[1], q[2], q[3], q[4] || (TNUFA && q[1] < -395 ? (TZ5 ? '01' : '012345') : '1')])].concat(TNUFA ? [...(H.s0 || []).map((q) => [q[0], q[1], q[2], q[3], '0']), ...(H.s2 || []).map((q) => [q[0], q[1], q[2], q[3], '2']), ...(H.s3 || []).map((q) => [q[0], q[1], q[2], q[3], '3']), ...(H.s4 || []).map((q) => [q[0], q[1], q[2], q[3], '4']), ...(H.s5 || []).map((q) => [q[0], q[1], q[2], q[3], '5']), ...(H.s6 || []).map((q) => [q[0], q[1], q[2], q[3], '6']), ...(H.s7 || []).map((q) => [q[0], q[1], q[2], q[3], '7']), ...(H.s8 || []).map((q) => [q[0], q[1], q[2], q[3], '8'])] : []);
+   // ── tnufa ── (ירון 23.12 06:35: "והפועלים הרבים ותחושת הבנייה איפה") every crew grows to a gang like build 68's: a rope team of 8 on
+   //  one line, masons in a row of 7 each at his own block, 6 diggers; the new men stand on the group's own line, at fixed places.
+   const grow = (men) => {
+diff --git a/src/game/olam/tnu-tzevet.js b/src/game/olam/tnu-tzevet.js
+new file mode 100644
+index 0000000..7cf7fc1
+--- /dev/null
++++ b/src/game/olam/tnu-tzevet.js
+@@ -0,0 +1,5 @@
++/* ── tzevet-5 (24.12.2026) ── olam/tnu-tzevet.js — the switch of the small cures of batch 1 (docs/brainstorm/tzevet/05-reshima-meuchedet.md).
++ * ?tzevet=0 / #tzevet=0 = everything as before. The old code stays beside the new. */
++export const TZ5 = (() => { try { return !/[?&#]tzevet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
++/** is this building stage over? ids: har wall sorag gates nashim nikanor lishka yesod sovev guf karnot kiyor ulam heichal kodesh */
++export const over = (X, id) => { try { return TZ5 && X.stages._dbg.ST[id].status === 'done'; } catch (e) { return false; } };
+diff --git a/src/main.js b/src/main.js
+index 133bdf2..d856e69 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1,3 +1,4 @@
++import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
+ import * as THREE from 'three';
+ import './game/dmuyot/files.js';   // ── m168 ── the Meshy figures, inlined (the game's modules find them through dmuyot/index.js)
+ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+@@ -159,6 +160,7 @@ scene.add(sun, sun.target);
+   const sc = sun.shadow.camera; sc.left = -600; sc.right = 600; sc.top = 600; sc.bottom = -600; sc.near = 100; sc.far = 3400;
+   const S = FAST ? 256 : Q.level === 'high' ? 4096 : 2048; sun.shadow.mapSize.set(S, S);
+   sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.5;
++  if (TZ5 && S >= 4096) { sun.shadow.bias = -0.0001; sun.shadow.normalBias = 0.25; }   // ── tzevet-5 ── (R11: the shadow began up to half an amah from the foot; −0.00004 / 0.12 made teeth on the chel's steps, tried live)
+ }
+ // ── world6 ── the sky (src/sky.js): gradient, sun, haze, far hills and Moab, horizon cumulus, a lit cloud layer, the moon
+ const sky = createSky();
+@@ -207,7 +209,13 @@ class HideDuring extends Pass {
+   render(r, wb, rb, dt, m) {
+     const v = this.objs.map((o) => o.visible);
+     this.objs.forEach((o) => { o.visible = false; });
+-    this.inner.render(r, wb, rb, dt, m);
++    // ── tzevet-5 ── (R09: this pass draws with a material of its own, so it saw what the game hides by its shaders (the pool of carried
++    //  things, the rigs, courses not laid yet) and what is see-through: grey furniture round people, a black plate behind every sign)
++    const H = [];
++    if (TZ5) scene.traverseVisible((o) => { if (o.isSprite) { H.push(o); return; } if (!o.isMesh) return; const M = Array.isArray(o.material) ? o.material[0] : o.material, A = o.geometry && o.geometry.attributes;
++      if (o.name === 'items' || (A && A.iA) || (M && (M.transparent || M.depthWrite === false || (M.defines && M.defines.BCLIP !== undefined && !(o.userData.whole5 && o.userData.whole5()))))) H.push(o); });
++    for (const o of H) o.visible = false;
++    try { this.inner.render(r, wb, rb, dt, m); } finally { for (const o of H) o.visible = true; }
+     this.objs.forEach((o, i) => { o.visible = v[i]; });
+   }
+   dispose() { this.inner.dispose(); }
+diff --git a/src/stages.js b/src/stages.js
+index 71fb913..5fab30e 100644
+--- a/src/stages.js
++++ b/src/stages.js
+@@ -1661,6 +1661,7 @@ export function createStages(ctx) {
+     st.mats.forEach((m) => setBuilding(m, !!on));
+     for (const m of st.meshes) m.customDepthMaterial = on ? st.depth : undefined;
+     if (on && KELIM && st.lay && st.lay.kind !== 'cast') { try { stonesTo(st, st.lay.N, true); } catch (e) { /* */ } }   // ── tzevet-1 ── (K1-27, 73, 74: a finished site shows ALL its courses: the count stood at 0 and the reveal shader threw the wall, the court's floor and the platform away)
++    for (const m of st.meshes) m.userData.whole5 = () => st.status === 'done';   // ── tzevet-5 ── (R09: such a wall is drawn whole, so the shading pass must see it: main.js HideDuring)
+     requestShadow(true);
+     return true;
+   }
+@@ -8944,7 +8945,8 @@ export function createStages(ctx) {
+     stageOwn: (id, on) => { if (on) H131OWN.add(id); else H131OWN.delete(id); const st = ST[id]; if (st && on && st.group.visible) { st.group.visible = false; requestShadow(true); } else if (st && !on) applyStage(st, st.status); return !!st; },   // ── h131 ── (sticky: the stage's model hidden while a director draws its own) ── /h131 ──
+     floorHookOf: () => floorHook,   // ── h131 ── (the floor a director laid before: the next one keeps it where it does not know the height) ── /h131 ──
+     nashimGallery: (on) => { H120GZ.off = !on; if (H120GZ.g) H120GZ.g.visible = !!on; },   // (sticky: a rebuilt stage keeps it hidden)   // ── h120 ── ── /h120 ──
+-    s20Pin, wallHoles, siteHoles, siteOpen, floorHook: (fn) => { floorHook = typeof fn === 'function' ? fn : null; }, craneOff: (on) => { craneHide = !!on; craneDirty = true; }, h120Scaff: (id, on) => { const sc = ST[id] && ST[id].scaff; if (sc) sc.P.m.visible = sc.Bd.m.visible = !!on; H120W.noScaff = !on; },   // ── h120 ── (a stage's own wall scaffold hidden while an act's close shots play) ── /h120 ── wallTopAt: (x, z) => shownTop('wall', x, z, ST.wall.top, 0),
++    s20Pin, wallHoles, siteHoles, siteOpen, floorHook: (fn) => { floorHook = typeof fn === 'function' ? fn : null; }, craneOff: (on) => { craneHide = !!on; craneDirty = true; }, h120Scaff: (id, on) => { const sc = ST[id] && ST[id].scaff; if (sc) sc.P.m.visible = sc.Bd.m.visible = !!on; H120W.noScaff = !on; },   // ── h120 ── (a stage's own wall scaffold hidden while an act's close shots play) ── /h120 ── ── tzevet-5: a line break (R16) ──
++        wallTopAt: (x, z) => shownTop('wall', x, z, ST.wall.top, 0),
+     slotAt: (id, n) => { const st = ST[id]; if (!st) return null; const L = layout(st); if (!L.N) return null; const n0 = L.n, c0 = L.nwc; L.n = clamp(Math.round(+n || 0), 0, L.N); L.nwc = null; try { return nextSlot(id); } finally { L.n = n0; L.nwc = c0; } },   // ── h111 ── (stage 02: the ramp at the station, the gates' openings, the top as laid) ── /h111 ──
+     // ── site8 ── the Mount's close camera (wave 8B): boulderView(i, from?) → { p, t, dist, az, el, hero } · clearView(x, y, z, dist,
+     // az, el, also?) → { az, el, dist, moved } | null · occluded(x, y, z, from?) → bool · heroRock() → the builder's rock (−1: none)

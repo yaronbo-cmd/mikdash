@@ -1,0 +1,218 @@
+{
+  "row": "ulam:stage=1shir",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (תזמון) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/shir/model.js:18 (חלונות 45/90/140 מ\"ש, מוקדם 250)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-intro.jpg (כרטיס עם שורת יעד ארוכה, בלי 'הקישו על האריח בקו'); code:src/game/ulam/shir/view.js:76 (ההוראה רק ב-aria-label)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/shir/model.js:21 (צלול/יפה/בקושי); code:src/game/ulam/index.js:199 (שיא פנימי נשמר)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "still:phone/10-end-budget.jpg (כפתור 'שוב' 88px); code:src/game/ulam/shir/view.js:210,257" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/ulam/shir/songs.js (כל 24 השירים edited:false, טיוטת מכונה); אותו שיר שלוש פעמים בריצה (מכוון, spec §2.3)" },
+        { "test_he": "המשחק פתיח בשני ההתקנים", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:267-289 (רק pointer, אין מקלדת); still:pc/10-end-budget.jpg (הטורים בקצוות, 1200px ביניהם)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[2].firstFeedback.dWallMs=2 (רטט); הצליל עצמו דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:267-280 (כל אצבע נשפטת לחוד, אין נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:164-169 (תו של הכלי, חלקיקים, לוח נדלק, מילה, רטט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:165,432 (ההבדל: 16 חלקיקים מול 10 וצבע מילה בגודל 14px ל-0.4 שנייה; אין הבזק זהב על האריח, אין צליל נפרד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:201-204,604-615" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:431 (מילה 0.4 שנייה), :451-455 (באנר רק ברצועה האמצעית)" },
+        { "test_he": "טעות לא משתנה בשקט", "result": "pass", "evidence": "still:phone/09-miss.jpg (מיתר קרוע); code:src/game/ulam/shir/view.js:171-175,446,477-478" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:518-532 (אריח = מלבן מעוגל עם מעבר צבע, 2D); still:phone/08-hit.jpg" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, מתכת, זהב)", "result": "fail", "evidence": "still:pc/10-end-budget.jpg (מעלות = אליפסות חומות שטוחות, טורים = מלבנים כהים)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:736-746 (הלויים = טרפז + עיגול + חצי עיגול)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/08-hit.jpg (הלויים שקופים, מעומעמים ל-45% בזמן משחק, view.js:416)" },
+        { "test_he": "הדמויות מהסט החדש, בתנוחת עבודה, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:737 (רק הכלי קופץ כשהרצף 25 ומעלה); shared.md §8 (ulam = ציור 2D פרוצדורלי, בלי dmuyot)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/ulam/shir/levels.js:58-63 (ארוך 5, כפול 9, זוג מהיר 13, החזק ונגן 17); spec §2.8" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות נוספות)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:513,531 (טבעת 'עכשיו' זהה בכל 24 השלבים); levels.js:13-16 (L: 2,3,2,2 — שלב 1 עם פחות מיתרים משלב 2)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/ulam/shir/levels.js:28-36 (שלב 16→17: בוט בינוני 'טוב' 61%→20%, 'מושלם' 18%→0; מתחיל 'טוב' 70%→6%; 'מושלם' 0% בשלבים 17–24 למתחיל ובינוני)" },
+        { "test_he": "כל הרמות ניתנות למשחק בשני ההתקנים", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:267-289 (עכבר אחד, בלי מקלדת: כפול משלב 9 והחזק-ונגן משלב 17 לא אפשריים במחשב)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע/הצלחה", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:164 (התו של המנגינה בכלי של הטור, בגובה הנכון)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:164-169 ('צלול!' ו'יפה' — אותו צליל); בסוף מושלם: אקורד + fanfare (:202-203)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:173 (מיתר נקרע 'snap'); measure:profiles.phone.eventLog.sounds (m3fail)" },
+        { "test_he": "צליל ייחודי לסיום", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:181-187,202-203 (win3, fanfare, m3fail)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/ulam/shir/audio.js:255 (אוטובוסים + מגביל); spec §2.13.6,9" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/shir/index.js:21 (B.muted), view.js:410,595 (קצב באור)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (רמה עולה, שיא אישי)", "result": "pass", "evidence": "code:src/game/ulam/shir/index.js:39-46 (24 שלבים נפתחים בשרשרת, לילה אינסופי עם יעד יומי); code:src/game/ulam/index.js:199 (שיא פנימי)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "still:phone/10-end-budget.jpg (מסך נפרד; אין תוצאה בעולם)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "still:phone/01-open.jpg (כוכבים על כפתורי השלבים); code:src/game/ulam/index.js:233 ('התוצאה הטובה שלך כאן')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אין מקלדת: עכבר אחד לא יכול לנגן כפול או 'החזק ונגן'",
+      "dim": 8, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:267-289 (רק pointerdown/up, אין keydown בכל src/game/ulam)" },
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:58-63 (כפול משלב 9, החזקה ביד אחת והקשה בשנייה משלב 17)" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg (שני זוגות הטורים בקצוות, כ-1200px ביניהם)" }
+      ],
+      "child_impact_he": "ילד במחשב תקוע משלב 9: שני אריחים באותו רגע בשני צדי המסך, ויש לו סמן אחד. משלב 17 זה בלתי אפשרי.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/shir/view.js:287",
+      "fix_he": "מקשים לטורים (למשל D F J K), עם keydown/keyup כנגיעה ושחרור, ושורת הוראה למחשב.",
+      "retest_he": "במחשב: לעבור את שלב 9 ושלב 17 במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלויים הם צלליות שטוחות זעירות, שקופות, בלי עבודה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:736-746 (טרפז + עיגול; גודל עד 14px)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:416 (שקיפות 45% בזמן משחק)" },
+        { "type": "still", "ref": "phone/08-hit.jpg" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg" }
+      ],
+      "child_impact_he": "הדוכן של הלויים, שאמור להיות הלב של המסך, נראה כמו רוחות אפורות. אין תחושה שמנגנים עם מקהלה.",
+      "systemic": true, "layer": "assets", "shared_code": "docs/bdika-klalit/shared.md §8 (ulam = ציור 2D פרוצדורלי)",
+      "fix_he": "דמויות לויים מהסט של המשחק, שמנגנות בכלי שלהן כשמקישים בטור שלהן (כינור לטור הכינור וכו').",
+      "retest_he": "צילום טלפון 800×360 באמצע שיר: הדמויות מזוהות, ומי שמנגן זז בהקשה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב רוב המסך במה ריקה והטורים צרים בקצוות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg (טורים של 96px בשני הקצוות, כ-75% מהמסך במה ריקה)" },
+        { "type": "code", "ref": "src/game/ulam/shir/model.js lanesFor (רוחב טור עד 96px לפי spec §2.2)" }
+      ],
+      "child_impact_he": "במסך גדול העין קופצת בין שני קצוות רחוקים, והמרכז ריק. נראה כמו אפליקציית טלפון שהוגדלה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "פריסה למחשב: ארבעת הטורים קרובים במרכז, רחבים יותר, והדוכן מאחוריהם.",
+      "retest_he": "צילום 1600×900 באמצע שיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פגיעה מושלמת ('צלול!') כמעט לא נבדלת מרגילה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:165 (16 חלקיקים מול 10, גודל 3px)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:431-432 (מילה של 13–14px, נעלמת אחרי 0.4 שנייה)" },
+        { "type": "still", "ref": "phone/08-hit.jpg (לא רואים מילה או התנפצות ברורה)" }
+      ],
+      "child_impact_he": "ילד לא מרגיש מתי היה מדויק. אין 'בום' של דופמין על הקשה טובה, וזה מה שמחזיק משחק קצב.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850 (quick() קיים במשפחות אחרות; האולם לא משתמש בו)",
+      "fix_he": "ב'צלול!': הבזק זהב על האריח עצמו, צליל ניצוץ קצר מעל התו, מילה גדולה יותר שקופצת, והלוח מתנפץ חזק יותר.",
+      "retest_he": "רצף פריימים סביב הקשה 'צלול' מול 'יפה': ההבדל נראה בתוך 100 מ\"ש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קיר קושי בשלב 17, ו'מושלם' בלתי אפשרי לרוב הילדים בשלבים 17–24",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:28-36 (שלב 16→17: בוט בינוני 'טוב' 61%→20%, 'מושלם' 18%→0%; מתחיל 'טוב' 70%→6%)" }
+      ],
+      "child_impact_he": "אחרי 16 שלבים זורמים, פתאום 'טוב' כמעט לא ניתן ו'מושלם' אפס. ילד ירגיש שהמשחק נשבר, לא שהוא צריך להשתפר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לכייל מחדש את 17–24 (L, s, צפיפות) לרצועות שבאיפיון §2.9, ולהכניס את 'החזק ונגן' בהדרגה.",
+      "retest_he": "הרצת הכיול: אין ירידה של יותר מ-20 נקודות בין שלבים עוקבים, ו'מושלם' ברצועה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שלב ההיכרות מקבל רק שני מיתרים (פחות משלב 2)",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:13-16 (L: שלב 1 = 2, שלב 2 = 3, שלבים 3–4 = 2)" },
+        { "type": "still", "ref": "phone/09-miss.jpg, phone/10-end-budget.jpg (שתי טעויות ו'המיתרים נקרעו')" }
+      ],
+      "child_impact_he": "בן 8 שמנסה לראשונה מפסיד אחרי שתי נגיעות לא בזמן, עוד לפני שהבין את הקצב. הרמה הראשונה צריכה להיות הכי סלחנית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בשלב 1 לפחות 3–4 מיתרים (ברירת המחדל באיפיון 3), והמיתרים יורדים עם השלבים.",
+      "retest_he": "levels.js: L לא עולה משלב לשלב בקבוצה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל 24 המנגינות הן טיוטת מכונה שלא נערכה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/songs.js (24 פעמים edited: false, 0 פעמים edited: true)" },
+        { "type": "code", "ref": "docs/specs/mischakei-beinayim-gal-3-he.md §2.12.ב (המנגינות נכתבות ביד, הכלי רק מציע טיוטה)" }
+      ],
+      "child_impact_he": "במשחק קצב המנגינה היא הפרס. הליכה אקראית בין צלילים, שלוש פעמים ברצף, עלולה להישמע חסרת כיוון ולשעמם.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לעבור על השירים בדף ההאזנה #shir-listen, לכתוב ביד לפחות את שלבים 1–8, ולסמן edited:true.",
+      "retest_he": "בעל המשחק מקשיב לשלבים 1–8 ומאשר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שפת הצליל חלקית: פספוס וצרימה באותו צליל, בית 1 ובית 2 באותו צליל",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:173 (snap לשניהם), :181-182 (win3 לשני הבתים)" }
+      ],
+      "child_impact_he": "הילד לא שומע אם החמיץ אריח או נגע בטור ריק.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל צורם קצר לצרימה, מיתר נקרע לפספוס; צליל עולה שונה לבית 2.",
+      "retest_he": "קריאת הקוד: לכל רגע שם צליל משלו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סימן המיתר הקרוע קטן מדי לרגע הכי חשוב",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/09-miss.jpg (שני תלתלים אדומים קטנים מתחת ללוח)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:566-572 (מיתר 28px)" }
+      ],
+      "child_impact_he": "ילד מרוכז בטורים לא רואה שנשאר לו מיתר אחד, וההפסד מפתיע אותו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "במיתר האחרון: הלוח רועד, המיתר הנותר זוהר באדום, והלויים נבהלים.",
+      "retest_he": "רצף פריימים סביב פספוס כשנשאר מיתר אחד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה אמיתית: שיפוט לפי זמן עם חלונות ברורים, כל הקשה מנגנת את התו הבא של המנגינה, שלושה בתים מהירים יותר, ו'שוב' בהקשה אחת.",
+    "worst": "במחשב אין מקלדת, ולכן משלב 9 אי אפשר לנגן. וגם בטלפון, שלב 1 עם שני מיתרים בלבד, וקיר קושי בשלב 17.",
+    "prototype": "הלויים (צלליות טרפז שקופות), הבמה הריקה במחשב, והמשוב הדק להקשה מושלמת. המנגינות הן טיוטת מכונה.",
+    "needs_live": [
+      "השהיית שמע אמיתית בטלפון אנדרואיד זול, והאם 'צלול' מרגיש הוגן",
+      "עוצמות ואיזון של התו, הליווי והמשוב",
+      "האם המנגינות נעימות ושלוש חזרות לא משעממות",
+      "האם ילד מבין לבד שמקישים כשהאריח מגיע לקו",
+      "האם ילד ירצה שוב",
+      "המשחק במחשב לא צולם בכלל אחרי כרטיס הפתיחה (pc/07–09 מראים את הכרטיס)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "לוח החליל מופיע בכל שלב, גם בשירי ימי חול; לפי המשנה החליל מכה לפני המזבח רק שנים עשר יום בשנה. האיפיון עצמו שומר את החליל לשלבים 21–24.",
+      "rule_or_source": "משנה ערכין ב, ג; docs/specs/mischakei-beinayim-gal-3-he.md §2.6 ('חליל בשלבים 21–24')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק קצב אמיתי עם שיפוט הוגן ושלושה בתים, אבל במחשב אי אפשר לנגן משלב 9 כי אין מקלדת. המראה דו־ממדי ודל: הלויים הם צלליות שקופות והבמה ריקה. ההקשה המושלמת כמעט לא מורגשת, שלב 1 מקבל רק שני מיתרים, ויש קיר קושי בשלב 17."
+}

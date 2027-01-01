@@ -1,0 +1,284 @@
+{
+  "row": "s3:hishtachavaya",
+  "reviewer": "C",
+  "itemType": "skill",
+  "itemType_note_he": "מסווג כמשחקון מיומנות (act של שלב 3 דרך הבמאי, עם ניקוד וכוכבים), אבל בפועל זה טקס סיום של השלב. נבדק לפי הרף של משחקון מיומנות כי הוא נותן נקודות, כוכבים ומסך מושלם.",
+  "scores": {
+    "1": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:108 — גרירה של 40px למטה ואז החזקה; markFrame (:55-61) רק סופר זמן החזקה עד 2.4 שניות. אין כוח, זווית, קצב או מקום. שחרור רק עוצר את ההתקדמות" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg — שורה 'סימן 1 מתוך 13 · ימין: מחליקים למטה ומחזיקים', יד וחץ '⬇ ומחזיקים', מונה 0/13" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:67-68 — כל סימן תמיד 'gold' ו-40 נקודות; :95 finish תמיד stars:3. measure:edge.cases[miss-on-purpose] — יד שגויה (גרירות ×1.8, הקשות ×4, המתנות 15%) עדיין הגיעה ל-step:top וסיימה" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — אחרי הסוף מסך סיכום כחול (still:pc/30-end.jpg); לא נראה כפתור 'שוב' בסטילס" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:45-80 — אותה מחווה בדיוק 13 פעמים (כ-2.4 ש' החזקה + 0.7 ש' + גלישת מצלמה 1 ש' לכל סימן), ואחר כך 2.6 ש' המתנה ו-3.4 ש' סרט" },
+        { "test_he": "אין הצלחה בהמתנה / הקשה סתמית מתקדמת", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:112 — בטיפוס, אגודל שמאל מוחזק בלי תנועה מעלה את הכוהן לבד (climb += dt*0.14)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h145/act-hish.js:108,58 — התגובה מתחילה רק אחרי 40px גרירה (הכוהן מתחיל לכרוע, פס התקדמות). בלי GPU אי אפשר למדוד" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:69,78,95 — 700ms בין סימנים, 2600ms אחרי השלוש עשרה, 3400ms בסוף: claim מחזיר null בשלבי rise/top (:102-105), הילד לא יכול לעשות כלום" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:59-68 — tap+buzz בכל פין, ניצוצות, X.hit gold, chime עולה; still:pc/09-hit.jpg (הבזק זהב ו-+40)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:67 — X.hit עם text:'' ואין X.quick, כך שאין המילה 'מושלם!' לצעד (כלל 64). וכל צעד תמיד gold, אין 'טוב' להיבדל ממנו" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:93 — perfectScreen נקרא תמיד ב-top, בלי שום תנאי איכות; still:phone/20-burst-end-1.jpg 'השלמנו!'. מסך הדופמין לא מסמן הישג" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-hit.jpg, still:phone/07-hit.jpg — הילה זהובה גדולה על הכוהן ועל הסורג ברגע ההשתחוויה; משך בזמן אמת לא ניתן למדידה (רצף ההתפרצות קופץ לסימן הבא)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h145/world3.js:227 — סימן הזיכרון הוא BoxGeometry 0.9×0.05×0.36 בצבע אחיד עם emissive (:46-47), בלי מרקם עץ; שני הפינים ('טוק־טוק') הם צליל בלבד, אין להם גאומטריה. בשום סטיל לא רואים את הפס" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:pc/20-play-mark-12.jpg — סורג עץ, ריצוף אבן בהירה, חיל אפור־כחול, חומה אבן: נבדלים" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/22-burst-end-1.jpg, still:pc/26-burst-end-5.jpg — המעלות שעליהן מטפסים הן קופסאות לבנות חלקות בלי חומר; code:world3.js:227 פס הזיכרון קופסה חשופה" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/07-hit.jpg — הכוהן המשתחווה מזוהה; still:phone/02-ready.jpg סורג מזוהה" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, ואנימציית עבודה בקוד", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:34,43 swapDmut 'naar-kehuna' + dmutAct 'bow' → code:src/game/dmuyot/index.js:80 Full_Prostration; still:pc/09-hit.jpg השתחוויה מלאה ליד הסורג" }
+      ]
+    },
+    "8": {
+      "score": 0,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h145/plan3.js:43 — רשומה אחת בלבד בלי רמה; act-hish.js לא קורא A.lv בכלל; measure:levels=[]" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:113-119 — היד והחץ מצוירים בכל 13 הסימנים, תמיד" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h145/act-hish.js — אין שום קושי, אז גם אין קיר" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:102-108 — אין צליל בהנחת האצבע או בתחילת הכריעה; הצליל הראשון רק ב-0.6 ש' של החזקה" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:59-60 'tap' לכל פין, :68 'chime' שעולה בסולם עם מספר הסימן; code:src/game/audio.js:198,356" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:91 'perfect' בראש המעלות; director.js perfectScreen levelUp/fanfare" },
+        { "test_he": "צליל לטעות", "result": "na", "evidence": "code:src/game/h145/act-hish.js — אין טעות במשחקון, אז אין צליל טעות" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h145/act-hish.js:74 'fanfare' בהשתחוויה השלוש עשרה" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — fanfare ב-:74 ואחריו perfect+levelUp/fanfare ב-top; בטווח של כ-10 ש' ביניהם כנראה בסדר, דורש שמיעה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 — bh_mute נשמר" }
+      ]
+    },
+    "14": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:68,95 — תמיד 13×40 נקודות ו-3 כוכבים; אין רמה ואין שיא לשבור. התוצאה בעולם (st.marks, world3.js:221) זהה בכל ריצה" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h145/act-hish.js:57 — אין שום מדד איכות, אז אין מה לשפר" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין מיומנות: מחליקים ומחזיקים, והזמן עושה את השאר",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:108 (40px למטה ואז S.held=true)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:55-61 (ההתקדמות היא רק זמן החזקה עד 2.4 ש')" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:67-68,95 (תמיד gold, 40 נקודות, 3 כוכבים)" },
+        { "type": "measure", "ref": "edge.cases[miss-on-purpose]: יד שגויה סיימה עד step:top, בלי שום משוב כישלון" }
+      ],
+      "child_impact_he": "הילד מחזיק אצבע 13 פעמים ומקבל בדיוק אותו 'זהב' כל פעם. אין מה לעשות טוב יותר ואין דרך לטעות. זה כפתור החזקה, לא משחק. זה הסיום של השלב, ובמקום שיא הוא נגמר בהרגשה של המתנה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת להשתחוויה משתנה אמיתי. למשל קצב: הכריעה מתקדמת רק כשהאצבע יורדת לאט ובקצב אחיד, והפינים ננעצים רק אם עוצרים בדיוק כשהפס על החיבור (חלון זמן קטן). או מיקום: הילד גורר את הפס הבהיר אל החיבור הנכון בין שתי קורות, ורק אז כורע. מהודר, כשר או נכשל לפי הדיוק, כמו בשאר השלב.",
+      "retest_he": "יד שגויה (miss-on-purpose) לא מקבלת 3 כוכבים; שתי ריצות שונות מקבלות ניקוד שונה; כל סימן מראה דרגה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלל 36 של בעל המשחק אומר שההשתחוויות יוצאות",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/klalim-he.md:67 — 'משחקון שלא קשור לבנייה יוצא (כמו מיון העצים וההשתחוויות)'" },
+        { "type": "code", "ref": "docs/specs/shlav-03-he.md:584-591 — האיפיון מחזיר אותן כסיום עם 'סימן זיכרון' על האדן" }
+      ],
+      "child_impact_he": "פעולה שלא בונה כלום בסוף שלב בנייה. הפס הבהיר הוא תירוץ קטן לחבר אותה לבנייה, והילד לא רואה אותו (ראו ממצא הפס).",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בעל המשחק צריך להכריע: להוציא, או להשאיר כטקס קצר בלי ניקוד וכוכבים, או לבנות לו מכניקה אמיתית שקשורה לבנייה (קביעת הפס על החיבור בדיוק).",
+      "retest_he": "יש הכרעה כתובה של בעל המשחק, והקוד תואם לה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותה פעולה 13 פעמים, עם זמנים מתים",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:51 (גלישת מצלמה 1 ש'), :69 (700ms), :78 (2600ms), :95 (3400ms)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:112 (בטיפוס, החזקת אגודל בלי תנועה מעלה את הכוהן לבד)" },
+        { "type": "still", "ref": "pc/02-ready.jpg, pc/18-play-mark-1.jpg, pc/20-play-mark-12.jpg — אותה זווית, אותה יד, אותה שורה" }
+      ],
+      "child_impact_he": "כ-50 שניות של אותה החזקה. גם הנוף שמתחלף קצת לא מסתיר שזו אותה תנועה. כלל 22 ו-35 (לא אותה תנועה 10 פעמים) נשבר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקצר (למשל 13 השתחוויות כשהמצלמה רצה ברצף והילד רק מכוון בקצב), או לגוון: כל צלע מחווה אחרת (הנחת הפס, נעיצה בשני פינים, השתחוויה). לבטל את ההמתנות ב-rise.",
+      "retest_he": "משך כולל ומספר מחוות זהות ברצף בטבלת המאמץ; אין רגע של יותר משנייה בלי קלט אפשרי חוץ מהסוף.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין 'מושלם!' לצעד, ומסך הדופמין המלא ניתן תמיד",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:67 (X.hit gold עם text:'' ובלי X.quick)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:93 (perfectScreen בלי תנאי)" },
+        { "type": "still", "ref": "phone/20-burst-end-1.jpg ('השלמנו!' ושלושה כוכבים)" }
+      ],
+      "child_impact_he": "כל צעד מקבל אותה חגיגה, וחגיגת הסוף מגיעה לכל ילד בלי קשר למה שעשה. אחרי פעם אחת הזהב לא אומר כלום.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80 (המילה 'מדויק!' דרך X.quick רק ב-A.drain; act שקורא ל-X.hit ישירות מדלג עליה)",
+      "fix_he": "לנתב את הציון דרך A.drain עם דרגה אמיתית, כדי שהמילה והבזק הזהב יופיעו רק בצעד מדויק. מסך מלא רק כשכל 13 הצעדים מהודרים.",
+      "retest_he": "צעד מדויק מראה 'מושלם!' ותוך 100ms; צעד לא מדויק לא מראה אותו; ריצה לא מושלמת לא מקבלת מסך מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגוף של הכוהן לא עוקב אחרי האצבע",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:39-43 (bow() משנה גודל של Object3D ריקים, שרידי הכוהן הגלילי; רק dmutAct='bow' משפיע)" },
+        { "type": "code", "ref": "src/game/dmuyot/index.js:83 ('bow' בקבוצת ONCE: הקליפ רץ פעם אחת במהירות משלו)" }
+      ],
+      "child_impact_he": "פס ההתקדמות שבתחתית תלוי באצבע, אבל ההשתחוויה עצמה רצה לבד. אם הילד מרים את האצבע באמצע, הכוהן ממשיך לרדת והפס נעצר. היד והגוף מנותקים.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:384-400 (dmutAct מפעיל קליפ, אין ציר זמן נשלט)",
+      "fix_he": "לשלוט בזמן הקליפ לפי S.prog (time של ה-action לפי ההתקדמות), ולמחוק את גוף הגלילים הריק.",
+      "retest_he": "שחרור באמצע ההחזקה עוצר גם את הגוף; וידאו של החזקה וחזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הבזק הזהב מכסה את הכוהן ברגע ההשתחוויה",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "הרגע היחיד שיש בו מה לראות, הכוהן על הרצפה, מוסתר בערפל זהוב גדול.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/juice.js:55 (J.hit perfect vignette)",
+      "fix_he": "הבזק מקומי קטן על הפס ולא על כל המסגרת, או להזיז אותו לסוף הכריעה כשהכוהן קם.",
+      "retest_he": "ברצף 100ms סביב הפגיעה הכוהן גלוי אחרי חצי שנייה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע השיא (13 סימנים דולקים ומשיכה לאחור) לא מראה את הטבעת",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/21-play-rise-12.jpg (מקרוב: רצפה ופס בהיר מטושטש, בלי סורג ובלי סימנים)" },
+        { "type": "still", "ref": "phone/19-play-rise-12.jpg (אותו דבר)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:76 (X.shot אל [line.x1+70, 90, 0])" }
+      ],
+      "child_impact_he": "האיפיון מבטיח שהשלוש עשרה 'מדליקה את כולם יחד'. הילד רואה רצפה. התגמול על כל ההחזקות לא מגיע.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "שוט מוגדר שמכניס את כל הטבעת והסימנים הדולקים לפריים (בדיקת frustum), ולהשאיר אותו עד שהסימנים נדלקים.",
+      "retest_he": "סטיל אחרי השלוש עשרה מראה לפחות שתי צלעות של הסורג ואת הסימנים הזהובים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הפס שהילד 'קובע' לא נראה, הפינים לא קיימים, המעלות קופסאות",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/world3.js:227 (BoxGeometry 0.9×0.05×0.36), :46-47 (צבע אחיד ו-emissive, בלי מרקם עץ)" },
+        { "type": "code", "ref": "src/game/h145/act-hish.js:59-60 (הפינים הם צליל 'tap' בלבד)" },
+        { "type": "still", "ref": "pc/20-play-mark-12.jpg (12 סימנים כבר נקבעו; על האדן לא רואים אף אחד)" },
+        { "type": "still", "ref": "pc/22-burst-end-1.jpg (המעלות: קופסאות לבנות חלקות)" }
+      ],
+      "child_impact_he": "הילד לא רואה מה הוא שם ואיפה. אין חפץ ביד, רק דמות שכורעת. הסימנים 'שנשארים דולקים' לא מופיעים בפריים.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "פס עץ אמיתי עם מרקם וקצוות, שני פינים נראים שנכנסים, ולהראות את הפס בפריים לפני ואחרי. סימון ירוק על החיבור לפני הנגיעה (כלל 59). מרקם אבן ופינות למעלות.",
+      "retest_he": "בכל סטיל של סימן רואים את הפס ואת הפינים בגודל עבודה; סטיל אחרי 5 סימנים מראה את הקודמים דולקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין רמות בכלל",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/plan3.js:43 (רשומה אחת, kind:'end')" },
+        { "type": "measure", "ref": "levels=[]" }
+      ],
+      "child_impact_he": "ביקור שני זהה לראשון, עם אותה יד־רמז ואותו טקסט.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "אם נשאר: רמה 2 בלי יד וחלון דיוק צר יותר, רמה 3 בלי סימון החיבור. אם נשאר כטקס בלי ניקוד, לסמן אותו כטקס ולא כמשחקון.",
+      "retest_he": "טבלת רמות בקוד; סטיל רמה 2 בלי יד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:68,95 (ניקוד ו-3 כוכבים קבועים)" }
+      ],
+      "child_impact_he": "שיא אישי לא ישתנה אף פעם, ואין שום דבר חדש לראות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ניקוד לפי דיוק ושיא אישי; סימן זהב בעולם רק לסימן שנקבע מהודר, כך שיש סיבה לחזור ולהשלים.",
+      "retest_he": "שתי ריצות שונות נותנות ניקוד שונה, והשיא נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל במגע ובטיפוס",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-hish.js:102-112 (אין sfx ב-claim, ב-move של climb או ב-frame של climb)" }
+      ],
+      "child_impact_he": "הנחת האצבע שקטה, והעלייה במעלות שקטה לגמרי.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל בד/כריעה רך בתחילת ההחזקה, וצעד על אבן לכל מעלה.",
+      "retest_he": "קריאות X.play ב-claim ובכל מעלה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכוהן החדש עושה השתחוויה מלאה ואמיתית ליד הסורג (pc/09-hit.jpg), והסורג עצמו נראה כמו עבודת עץ.",
+    "worst": "אין משחק: מחליקים, מחזיקים, וכל פעם זהב. יד שגויה מסיימת בשלושה כוכבים. ורגע השיא מראה רצפה.",
+    "prototype": "הפס הבהיר הוא קופסה דקה שלא רואים, הפינים הם רק צליל, המעלות קופסאות לבנות, ופונקציית bow() עדיין מזיזה חלקים ריקים של הכוהן הגלילי שנמחק.",
+    "needs_live": [
+      "האם ההחזקה מרגישה כמו השתחוויה או כמו המתנה",
+      "כמה זמן הבזק הזהב מסתיר את הכוהן",
+      "האם הקליפ של ההשתחוויה רץ מנותק מהאצבע כשמשחררים באמצע",
+      "מה באמת רואים במשיכה לאחור אחרי השלוש עשרה (בסטילס: רצפה)",
+      "מסך הסיכום הכחול הראה '0 נקודות' בשני הסטילס (pc/30-end.jpg, pc/31-after-end.jpg); כנראה מונה שעוד לא רץ בגלל צילום בלי GPU, צריך לוודא",
+      "עוצמת fanfare ואחריה levelUp בסוף",
+      "האם ילד ירצה לעשות את זה שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הילד קובע 'סימן זיכרון' (פס עץ בהיר בשני פינים) על אדן הסורג בכל השתחוויה. אין לזה מקור; המשנה והברטנורא מדברים רק על השתחוויה כנגד כל פרצה. במשחק זה לא מסומן לילד כ'המחשה'.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה או טיוטה'; מידות ב, ג",
+      "verified": false
+    },
+    {
+      "claim_he": "החלוקה 4 בדרום, 4 בצפון, 3 במזרח, 2 במערב לקוחה משקלים ו, ג לדעה שההשתחוויות כנגד שערים, ומוחלת כאן על פרצות. באיפיון זה מסומן 'המחשה', אבל במשחק הילד לא רואה את הסימון.",
+      "rule_or_source": "docs/specs/shlav-03-he.md:589; klalim-he.md כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "סיום יפה למראה עם כוהן אמיתי שמשתחווה, אבל אין בו מכניקה: מחליקים ומחזיקים 13 פעמים, כל צעד זהב, ויד שגויה מסיימת בשלושה כוכבים. אין רמות, אין סיבה לחזור, מסך הדופמין ניתן תמיד, והפס שהילד 'קובע' כמעט לא קיים בעולם. בנוסף, כלל 36 של בעל המשחק אומר שההשתחוויות יוצאות, וצריך הכרעה."
+}

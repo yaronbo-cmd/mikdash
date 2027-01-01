@@ -1,0 +1,181 @@
+{
+  "row": "b162:b164=musafs1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק שמאלי בחצי המסך מקיש על הנתיב", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:115" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h109/director.js:390-398 (לא נמדד בתוך המשחקון: הבדיקה רצה בהליכה, measure:profiles.pc.controls.probes[0].st.phase=walk)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348+460 (hudEl פוסל את בד המשחקון h109-ui) ; code:src/game/h139/act3d.js:153 ; code:src/game/h162/act-shabbat.js:115 (claim לא בודק f.button: קליק ימני = הקשה על נתיב)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153-157 (רק pointer, אין keydown במשחקון; ב-director רק Esc במבט על, director.js:399)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (שני ריבועים שקופים עם ציורי כוהן דו-ממדיים על קופסת מזבח לבנה)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:159 (ארבעת אריחי רמה 3 ברוחב קבוע 710px: בחלון צר מ-710 האריח הראשון נחתך)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354,1179 (במשחקון: גלגלת למבט על, המשחקון ממתין). בדיקות הרובוט רצו בהליכה: measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false ; measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=true. הצביטה בתוך המשחקון חסומה כי הבד h109-ui (shared.md §2)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "guess: אין צילום של זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע (30% רוחב)", "result": "fail", "evidence": "code:src/game/world/grid.js:2454 (מצלמה [-6,44,40]→[-38,20,0]; כוהן נתיב A ב-z −33.5 בגובה הרצפה מאחורי המזבח, נתיב B ב-z 30 מחוץ לפריים) ; still:pc/08-play-mid.jpg (אין כוהן תלת-ממדי בפריים, רק ציור בריבוע)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:155-156 (shot קבוע אחד בתחילת המשחקון)" },
+        { "test_he": "מבט סביב ביד ימין/כפתור ימני (כלל 61, 66)", "result": "fail", "evidence": "code:src/game/h109/director.js:348,460" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1050 (pullBack קיים); אין צילום סיום: measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h162/act-shabbat.js:115 (הקשה על חצי מסך, אין גוף פיזי)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h162/act-shabbat.js:113 (הכוהנים התלת-ממדיים על FL אבל לא נראים בפריים)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h162/m-shabbat.js:64-87 (מכניקת תזמון, אין חפץ כבד)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:82 (הקשה מוקדמת בלי עונש) + :83-84 (ההקשה הראשונה עד 0.7 שנ' אחרי השיא = 40). הקשות רצופות על הצד = מושלם בלי להקשיב לשיר" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (המזבח והכבש בעזרה) ; code:src/game/world/grid.js:2454" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h162/m-shabbat.js:64-99 (עבודת שירות, לא מונח דבר בבניין)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:192-198 (end מסיר את A.G עם שני הכוהנים ואת הבד) ; code:src/game/h158/kit158.js:54 (quiet(false) מחזיר עשן ואש). אין צילום סיום לאימות" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:42-45 (midSave ב-'voice' לפני A.drain: הנקודות של הקול נשמרות במודל ולא בניקוד הכללי). לפני הקול הראשון אין שמירה בכלל" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget'] (כניסה חוזרת לא נבדקה)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ; measure:profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:81-83 (L.done חוסם הקשה שנייה). אבל ראו ממצא הניצול" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors (re-entry לא צולם)" },
+        { "test_he": "קליק ימני / גרירה לא יוצרים מצב שבור", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:115 (קליק ימני נספר כהקשה; ניסיון להסתכל סביב 'משחק' בטעות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקשות רצופות על הצד נותנות מושלם בלי מיומנות",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:82" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:83-84" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:115" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה תוך ניסיון אחד שאפשר ללחוץ שוב ושוב על צד שמאל (וברמה 2 על שני הצדדים) ולקבל 40, 'קול נוסף' ומסך 'מושלם!' בלי להקשיב למשפט ובלי להסתכל על הכוהן. אין מה ללמוד ואין במה להשתפר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הקשה מוקדמת בחלון של המשפט האחרון לפני השיא מבזבזת את הקול (נספר כ'מאוחר' 20) או נועלת את הנתיב לחצי שנייה; ההקשה צריכה להיות על הכוהן או הכלי, לא על חצי מסך.",
+      "retest_he": "20 הקשות רצופות בצד שמאל מתחילת רמה 1 ורמה 2: אסור לקבל 40 ולא מסך מושלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב, ונספר כהקשה על נתיב",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:348" },
+        { "type": "code", "ref": "src/game/h109/director.js:460" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:115" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני וגורר כדי להסתכל סביב (כלל 61): המצלמה לא זזה, ובמקום זה נרשמת הקשה על הנתיב, לפעמים מוקדמת עם רטט, לפעמים מבזבזת את הרגע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:348 (hudEl פוסל .h109-ui) + src/game/h139/act3d.js:153",
+      "fix_he": "בד המשחקון לא יסומן h109-ui לצורך מבט, או שב-act3d.dn כפתור 2 יועבר ל-director lookStart; ב-claim של המשחקון להתעלם מ-f.button!==0.",
+      "retest_he": "במשחקון: גרירה בכפתור ימני מזיזה מצלמה, אין שינוי ב-D.lanes ואין רטט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העבודה עצמה היא ציור דו-ממדי בריבוע, הכוהנים התלת-ממדיים מחוץ לפריים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:131-136 (person() ו-bazich() על הבד)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2454 (laneA z −33.5 מאחורי המזבח, laneB z 30 מחוץ לזווית המצלמה)" }
+      ],
+      "child_impact_he": "הילד רואה מזבח כקופסה לבנה ענקית ושני ריבועים אפורים עם בובות מצוירות שמרימות עיגול אדום. הכוהנים האמיתיים שהקוד מזיז לא נראים בכלל. זה נראה כמו מסך אבטיפוס, לא כמו עבודה בעזרה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/voice162.js person() ; src/game/h160/kit160.js stationAct (תבנית 'החומר הוא הממשק' על בד דו-ממדי בגלים 4–8)",
+      "fix_he": "מצלמה שרואה את שני הנתיבים (צפון וכבש) עם הכוהנים התלת-ממדיים מרימים את המזרק והאברים באנימציה; הריבועים יורדים, ההקשה על הכוהן בעולם.",
+      "retest_he": "צילום play-mid: שני כוהנים תלת-ממדיים בפריים, כל אחד לפחות 10% מגובה המסך, בלי ריבועי בד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:153-157" }, { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "במחשב אין קיצור כמו חץ שמאל/ימין להקשה בצד; משחק קצב בעכבר בלבד מרגיש כמו אפליקציה מוגדלת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "ב-act3d מיפוי keydown לאצבע מדומה; כאן: חץ שמאל/A = נתיב A, חץ ימין/D = נתיב B, מספרים לאריחים.",
+      "retest_he": "רמה 2 נגמרת בשלושה כוכבים במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום וגרירה ימנית לא נבדקו בתוך המשחקון; בהליכה במחשב הגלגלת לא עושה כלום",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false (st.phase=walk)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "ליד התחנה, לפני המשחקון, גלגלת העכבר לא מרחיקה את המצלמה (בטלפון הצביטה כן). הילד במחשב לא רואה איפה הוא בעזרה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:410 (צביטה בלבד, אין wheel) ; src/main.js:509",
+      "fix_he": "handler גלגלת ב-twin.js זהה לצביטה; ולרובוט: להריץ את בדיקות השליטה אחרי act.landed.",
+      "retest_he": "גלגלת ×5 בהליכה ובתוך המשחקון: distRatio > 1.5 וחזרה למצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמירת אמצע נכתבת לפני שהנקודות עוברות לניקוד",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/kit160.js:42-45 (midSave בלולאת האירועים, A.drain אחריה)" }, { "type": "code", "ref": "src/game/h160/m-common.js:14-15 (restore בלי events)" } ],
+      "child_impact_he": "רענון מיד אחרי 'קול נוסף מצטרף' משחזר נתיב גמור, אבל ה-40 לא מופיעים בקפסולת הניקוד ולא יוצגו שוב. הילד מרגיש שנקודות נעלמו.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h160/kit160.js:43",
+      "fix_he": "לקרוא ל-A.drain לפני midSave, או לשמור את מצב הניקוד יחד עם snapshot.",
+      "retest_he": "רמה 2: קול ראשון, רענון, השוואת הניקוד הכללי לפני ואחרי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אריחי סדר היום ברמה 3 ברוחב קבוע ונחתכים בחלון צר",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:159 (w=170 ×4 + 30 = 710px קבוע)" } ],
+      "child_impact_he": "בחלון דפדפן צר (או 640×360) האריח 'המוסף' יוצא מהמסך ואי אפשר לסדר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "רוחב אריח לפי A.W, או שתי שורות.",
+      "retest_he": "רמה 3 ב-640×360 ובחלון 700px: ארבעה אריחים שלמים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס ציור גבוה בזמן המשחקון",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=764, triangles=2111874" }, { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=556, triangles=1142950, pixelRatio=2" } ],
+      "child_impact_he": "פי 2.5 מתקציב הקריאות ופי 2 מתקציב המשולשים בטלפון, ויחס פיקסלים 2 בזמן המשחקון: בטלפון זול זה עלול לגמגם בדיוק במשחק תזמון.",
+      "systemic": true, "layer": "world", "shared_code": "src/main.js:446 (workRes) ; src/game/h109/director.js:1165",
+      "fix_he": "במשחקון לא להעלות pixelRatio בנייד, ולהסתיר חלקי עולם מחוץ לפריים.",
+      "retest_he": "מדידת renderer.info ב-play-mid בטלפון: עד 300 קריאות ו-500 אלף משולשים, ו-FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין שגיאות קונסול, והמשחקון לא נתקע: נתיב שמחכה מסומן בצהוב ומחכה בלי עונש; כל העולם של המשחקון מוסר בסוף.",
+    "worst": "אפשר לקבל מושלם בהקשות רצופות בלי להקשיב לשיר, וכפתור ימני במחשב נספר כהקשה במקום להסתכל סביב.",
+    "prototype": "שני ריבועים אפורים עם בובות מצוירות על קופסת מזבח לבנה; הכוהנים התלת-ממדיים שהקוד מזיז לא בפריים. רמה 1 היא הקשה אחת בכ-10 שניות.",
+    "needs_live": [
+      "האם המשפט המוזיקלי והרטט באמת מבשרים את השיא בזמן (חלון 0.7 שנ')",
+      "שיהוי הקשה בעכבר ובמגע מול חלון התזמון",
+      "FPS בטלפון אמיתי בזמן המשחקון (עומס גבוה)",
+      "גלגלת וחזרה לעבודה בתוך המשחקון, בצילום",
+      "מסך הסיום, משיכה לאחור והסרת הכוהנים (הרובוט לא שיחק: measure:profiles.pc.play.drivenBy=none, inputs=0)",
+      "רמות 2 ו-3, רענון באמצע וכניסה חוזרת (לא צולמו)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת שירות עם מכניקת תזמון של הקשה בצד. במחשב: כפתור ימני נספר כהקשה ואין מבט סביב, אין מקלדת, והקשות רצופות נותנות מושלם בלי מיומנות. העבודה מוצגת בציורים דו-ממדיים והכוהנים התלת-ממדיים לא בפריים; הרובוט לא שיחק עד הסוף, אז הסיום, הרמות ומצבי הקצה עוד לא אומתו."
+}

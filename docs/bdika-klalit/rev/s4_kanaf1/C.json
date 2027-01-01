@@ -1,0 +1,253 @@
+{
+  "row": "s4:kanaf1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (גובה הלוח, מקום הדחיפה, דחיפות קצרות בשגם עבה, סדר המעבר על היתדות)", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:181-214" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-start.jpg (מסך חום ריק, רק עדשה דו־ממדית; הכנף עצמה לא נראית)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:177 (כל לוח שנכנס, גם כשהשגם נמעך, מקבל X.hit 'good' = 20 נקודות בחינם); measure:profiles.phone (520 נקודות = 160 של דיוק + 80 חינם + 80 של 'tight' + 200 בונוס)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h144/plan4.js:55 (העבודה קיימת רק בשער שעוד לא נבנה; אחרי שכל השערים נבנו אין עוד ביקור)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:151,154 (ברמה 1 אותה מחוות 'מעבר על שלוש עיגולים' חוזרת 6 פעמים: 4 תפרים ו-2 בריחים)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputs[0].firstStateChange.dGameMs=250 (בלי כרטיס מסך; תזמון רובוט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "measure:edge.cases rapid-taps nextTapTaken=true" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "still:phone/08-burst-hit-1.jpg..15-burst-hit-8.jpg (בכל 8 הפריימים רק המספר 0→20 השתנה; הניצוצות והאבק נורים בנקודה על הכנף שמוסתרת מהמצלמה, code:src/game/h144/act-kanaf.js:165,177)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב: X.quick 'מדויק!'); measure:profiles.phone.play.events 'quick מדויק!'" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:phone/17-burst-end-1.jpg" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "pass", "evidence": "still:phone/08-burst-hit-1.jpg..15 (אין אפקט על המסך בכלל)" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "still:pc/07-play-start.jpg; code:src/game/h144/act-kanaf.js:198-211 (השגמים והשקעים הם מלבנים שטוחים מצוירים בקנבס דו־ממדי); code:src/game/h144/world4.js:52 (הלוחות קופסאות בלי שגמים)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:phone/19-burst-end-3.jpg (עץ ארז, אבן הרצפה; רק בסוף)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:242 (ברמה 3 הכוהן שהולך על הרצפה הוא גליל A.cyl); code:src/game/h144/act-kanaf.js:198 (העדשה הדו־ממדית)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-hit.jpg, phone/16-play-mid.jpg (רואים רק עיגולים צהובים על רקע חום)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:48-62 (המשחקון לא בונה שום דמות); still:phone/19-burst-end-3.jpg (הכוהן עומד)" },
+        { "test_he": "אין סימונים צהובים במקום סימוני אתר", "result": "fail", "evidence": "still:phone/07-hit.jpg; code:src/game/h144/act-kanaf.js:151,154 (עיגולים צהובים #FFD24A)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות (נראה בקוד ובצילום)", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:150-171 (יתד משיכה: היסט הבריח, בחירת יתד לפי העין, שבירה, אבחון לפי חריקה); צילום: אין (levels.skipped='row time budget')" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js:214-270 (רצפת העלייה, הליכה ואבחון קרש קופץ או קורה שוקעת); צילום: אין" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:151,154 מול :213-230 (ברמה 2 אין יד־רמז על היתדות)" },
+        { "test_he": "רמות נבדלות למראה (נראה בצילום)", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget'" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (עלייה לרמה 2 אחרי 3 ביקורים, code:src/game/h144/plan4.js:52; צריך בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:176,100 ('tap' לכל שגם ולכל יתד במעבר)" },
+        { "test_he": "צליל להצלחה ולמושלם, נבדלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 ('good' לשניהם, והמושלם מוסיף את הצלצול העולה של X.quick)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:178-181,184 (thud, grind, crack)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:143 ('tier')" },
+        { "test_he": "קול ייחודי למשחקון (כלל 67 ו3)", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30 (אין VOICE ל-kanaf: נופל ל-'good'/'crack' הכלליים)" },
+        { "test_he": "כוונון הגובה נשמע", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:96 (גרירה שמאלית בלי צליל ובלי רטט)" },
+        { "test_he": "אין הצטברות; יש השתקה; עוצמה", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h144/plan4.js:52 (רמה 2 אחרי 3 ביקורים); code:src/game/h144/act-kanaf.js:28 (לוחות אחרים בכל ביקור)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "still:phone/25-play-end.jpg; code:src/game/h144/plan4.js:120" },
+        { "test_he": "אפשר לחזור ולשחק שוב מתי שרוצים (כללים 2, 58)", "result": "fail", "evidence": "code:src/game/h144/plan4.js:55 (רק שער שלא נבנה פתוח לעבודה; כשהשערים נגמרים, המשחקון נסגר)" },
+        { "test_he": "שיא אישי או שיפור נראה", "result": "fail", "evidence": "code:src/game/h144/m-kanaf.js:273-277 (נשמרים רק קווי האור של שגם נמעך; אין שיא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בזמן העבודה המצלמה תקועה מול קיר: הכנף, הלוחות והבריחים לא נראים בכלל",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-start.jpg, pc/09-hit.jpg, phone/16-play-mid.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[0].before.centerHit=2.95 (קרן המרכז פוגעת במשהו 3 יחידות מהמצלמה; המצלמה ב-z=-27.5 והמטרה ב-z=-67.5)" },
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:63 gateCam(gk,{d:40,up:12})" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (רק בזום החוצה רואים את גוש החומה)" }
+      ],
+      "child_impact_he": "הילד בונה דלת שהוא לא רואה. כל המשחקון הוא עיגול זכוכית ועיגולים צהובים על רקע חום. אין 'אני בונה שער'.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h144/act4.js:40",
+      "fix_he": "לקרב את מצלמת השער לצד הפנימי של הפתח (d קטן, או לבדוק קרן פנויה לפני קביעת העין) כך שהכנף תתפוס 30% מהרוחב; לבדוק גם בשאר משחקוני שלב 4 שמשתמשים ב-gateCam.",
+      "retest_he": "צילום play-start בשני הפרופילים: הכנף והתבנית הזהובה נראות, centerHit בטווח הכנף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המפרק עצמו, השגמים והשקעים, הוא ציור דו־ממדי שטוח בעדשה; בתלת־ממד הלוחות הם קופסאות חלקות",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:198-211 (fillRect לשקעים ולשגמים)" },
+        { "type": "code", "ref": "src/game/h144/world4.js:52 (box לכל לוח)" },
+        { "type": "still", "ref": "pc/07-play-start.jpg" }
+      ],
+      "child_impact_he": "הפעולה המרכזית נראית כמו תרשים בספר, לא כמו עץ שנכנס בעץ. אין משקל, אין צל, אין תחושה של נגרות.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h144/act4.js:54 loupe",
+      "fix_he": "לבנות לוח עם שלושה שגמים ושקעים בתלת־ממד ולהראות אותם במצלמת מקרו קצרה (כלל 16) במקום העדשה המצוירת.",
+      "retest_he": "צילום עליית הלוח והדחיפה: רואים שגמים בנפח וקו אור אמיתי בין הלוחות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן הפגיעה משתנה רק המספר: הניצוצות, האבק והזעזוע נורים על נקודה מוסתרת",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "burst-hit-phone.jpg (8 פריימים, רק 0→20 בקפסולה)" },
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:165,177,182" }
+      ],
+      "child_impact_he": "הלוח 'נכנס' והילד לא רואה דבר: לא ניצוץ, לא אבק, לא תזוזה. רק מספר קטן למעלה. הפידבק לא מסביר מה קרה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "יתוקן ברובו עם המצלמה; בנוסף לשים את האפקט על נקודת התפר במסך (seamPts) ולהבהיק את הלוח שנכנס.",
+      "retest_he": "רצף פגיעה: ניצוץ או אבק על התפר תוך 100ms בפריים הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל לוח שנכנס מקבל 20 נקודות 'טוב' בחינם, גם כשהשגם נמעך",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:177 (X.hit(p,'good') על 'seated')" },
+        { "type": "code", "ref": "src/game/h144/m-kanaf.js:116-119 (crush → seat → 'seated')" },
+        { "type": "code", "ref": "src/game/juice.js:207 (act 'good' = נקודות)" }
+      ],
+      "child_impact_he": "ילד שדחף בכוח ומעך שגם רואה '−20' ומיד '+20 טוב'. ההבדל בין עבודה מדויקת לעבודה גסה מטושטש.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לתת לרגע הכניסה תגובה בלי נקודות (pts:0) ולשמור את הניקוד רק ל'joined' לפי האיכות.",
+      "retest_he": "לוח שנמעך: אין '+20' אחרי ה-'−20'; סכום רמה 1 מושלמת = 160 + 80 + בונוס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותה מחווה, מעבר על שלושה עיגולים צהובים, חוזרת 6 פעמים ברמה 1",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:73,76,151,154" },
+        { "type": "still", "ref": "phone/07-hit.jpg, phone/16-play-mid.jpg" }
+      ],
+      "child_impact_he": "אחרי הדחיפה הטובה מגיע 'חבר את הנקודות' שלא דורש כישור (חוץ מהלוח הקמור). מרגיש כמו מטלה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקשור את המעבר למשהו שאפשר לעשות טוב או רע (קצב המכות, לחץ), או לאחד את יתדות הבריח בתוך מעבר התפר.",
+      "retest_he": "ספירת מחוות זהות ברצף ברמה 1: לא יותר משתיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 הכוהן שהולך על הרצפה הוא גליל עץ",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:242 Fl.kohen = A.cyl(0.45, 2.6, Ms.cedarL)" }
+      ],
+      "child_impact_he": "רגע השיא של רמה 3, ההליכה על הרצפה, נעשה עם עמוד במקום אדם. נגד כלל 8 'אין גלילים'.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:292 createDmut",
+      "fix_he": "להחליף ב-createDmut של הכוהן עם אנימציית הליכה.",
+      "retest_he": "צילום #kanaf3 בשלב ההליכה: דמות אמיתית על הקרשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אף דמות לא עובדת על הכנף, ומסביב רק עיגולים צהובים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:48-62" },
+        { "type": "still", "ref": "phone/19-burst-end-3.jpg (הכוהן עומד מול השער)" }
+      ],
+      "child_impact_he": "אין נגר, אין פטיש ביד, אין מי שמחזיק את הלוח. השער נבנה לבד.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/dmuyot/index.js:292",
+      "fix_he": "שתי דמויות בצד: אחת מחזיקה את הלוח, אחת מכה ביתדות בקצב הילד; להחליף עיגולים צהובים בראשי יתדות בולטים.",
+      "retest_he": "צילום אמצע: דמות בתנוחת עבודה ליד הכנף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי שכל השערים נבנו המשחקון נסגר; אין שיא אישי",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/plan4.js:55" }
+      ],
+      "child_impact_he": "ילד שאהב את המשחקון לא יכול לחזור אליו אחרי שהשערים עומדים, וגם לא רואה שהשתפר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לפתוח עבודה חופשית (כלל 10, 58): תיקון כנף או כנף חלופית, ולשמור שיא לכל רמה.",
+      "retest_he": "אחרי מילוי כל השערים: kanaf עדיין ברשימת open().",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין קול ייחודי למשחקון, והגובה מכוונן בשקט",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:30" },
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:96" }
+      ],
+      "child_impact_he": "ההצלחה נשמעת כמו בכל משחקון אחר; כוונון הגובה לא נותן תחושה של עץ על טריז.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "להוסיף VOICE ל-kanaf (נקישת עץ במקבת) וחריקת טריז קצרה בכל מילימטר.",
+      "retest_he": "קריאת קוד: VOICE.kanaf קיים; move של height קורא snd.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המילה לצעד מושלם היא 'מדויק!' ולא 'מושלם!' (כלל 64)",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" },
+        { "type": "measure", "ref": "profiles.phone.play.events 'quick מדויק! 1'" }
+      ],
+      "child_impact_he": "חוסר עקביות קטן מול שאר המשחקונים.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "ליישר לכלל 64 או לאשר את החריגה מול בעל המשחק.",
+      "retest_he": "צעד זהב: המילה שקופצת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל של המכניקה עשיר באמת: לוח ישר, קמור ושגם עבה דורשים כל אחד תנועה אחרת, ורמה 2 ו-3 מוסיפות אבחון לפי חריקה. הסוף מושך לאחור ומראה כנף עץ אמיתית בעולם.",
+    "worst": "בזמן המשחק לא רואים את מה שבונים: המצלמה מול קיר, והעבודה כולה בעדשה מצוירת ובעיגולים צהובים.",
+    "prototype": "העדשה הדו־ממדית, העיגולים הצהובים, הכוהן־גליל ברמה 3, ואפס דמויות עובדות.",
+    "needs_live": ["האם הדחיפה עם ההתנגדות מורגשת באגודל", "האם ילד מבין 'שגמים' ו'שקעים' בלי לראות את הכנף", "עוצמת הצלילים והצטברות", "מעבר עכבר על התפר במחשב (הרובוט נתקע שם עד תום הזמן)", "האם ילד ירצה שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "הכנף נגמרת כעץ חשוף ('עץ במקום הזהב'); במשנה שערי העזרה מצופים זהב", "rule_or_source": "מדות ב, ג: \"כל השערים שהיו שם נשתנו להיות של זהב, חוץ משערי נקנור\"", "verified": false },
+    { "claim_he": "שגמים, יתדות משיכה ומנוף רגל לבדיקה הם פרטי נגרות בלי מקור; צריכים סימון 'המחשה'", "rule_or_source": "כלל 37: כל טענה עם מקור, ומה שאין לו מקור מסומן המחשה", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה בנויה טוב בקוד, עם שלושה סוגי לוח ורמות שמוסיפות כלל אמיתי. אבל בזמן המשחק המצלמה מול קיר, הכנף לא נראית, המפרק הוא ציור שטוח והפידבק הוא רק מספר. לא מאושר."
+}

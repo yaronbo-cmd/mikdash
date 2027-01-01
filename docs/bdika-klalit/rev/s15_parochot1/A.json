@@ -1,0 +1,582 @@
+{
+ "row": "s15:parochot1",
+ "reviewer": "A",
+ "itemType": "skill",
+ "scores": {
+  "4": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו (לא כפתורי צד)",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg (טבעת זהב בפינת הפרוכת, אין כפתורי צד) | code:src/game/h138/parochot-view.js:39"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "pass",
+     "evidence": "code:src/game/h138/parochot-view.js:39 (רדיוס תפיסה 46dp = קוטר 92px בטלפון, V.s=1 לפי screen.js:53)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot3d.js:98,113-116 (הטבעת יושבת על הרצפה מתחת לשפת הפרוכת, וקפל הבד מוקרן אל מתחת לרצפה) | still:phone/02-ready.jpg | guess: הטבעת זזה, הבד כנראה לא נראה מתקפל"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:41,135 (כל מגע שלא על הטבעת הופך ל'כף' ומקפיץ 'ריסון +10' ברמה 1) | measure:profiles.phone.controls.zoomOutWorks=false"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h138/screen.js:97,100,106 (pointerup/pointercancel מסמנים up, sweep מוחק)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:30 + parochot3d.js:98 (רמות 2-3: ידית העבודה בקצה העליון הימני ליד ה-HUD והעוזר בימין למטה, שתי האצבעות בצד ימין) | רמה 1 עוברת: still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone640/02-ready.jpg (פס המטרה מכסה את מרכז הקצה העליון של הפרוכת הפנימית) | measure:profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h138-screen (כל ה-HUD מכוסה ולא לחיץ)"
+    }
+   ]
+  },
+  "7": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h138/kit15.js:24 (X.line('') — אין שורת הוראה בכלל) | still:phone/02-ready.jpg, phone/06-play-early.jpg"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:85 (היד נעלמת אחרי המשיכה הראשונה, גם משיכה שגויה) | still:phone/02-ready.jpg (יד כהה כמעט בלתי נראית על רצפה כהה)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h138/screen.js:88 (היד רק מקפצת למעלה ולמטה ליד הטבעת; לא מראה גרירה ימינה ואז ירידה לקרס)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:21,27 + parochot3d.js:108 (הקרס של רמה 1 מוקרן מתחת לרצפה; הקרס הזהב היחיד שנראה הוא של הפרוכת הפנימית, שלא משמש ברמה 1) | still:phone/02-ready.jpg, pc/02-ready.jpg"
+    },
+    {
+     "test_he": "אין מונח לא מוכר בלי המחשה",
+     "result": "fail",
+     "evidence": "code:src/game/h138/acts.js:135-136, parochot-view.js:125,135,138 ('להשתיק', 'פרופה', 'ריסון', 'קרע בשפה')"
+    }
+   ]
+  },
+  "9": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:125 + parochot3d.js (אין שום ציור קרע בתלת־ממד; רק מילים) ; parochot-model.js (הארה בקצה החופשי מורידה ציון בשקט)"
+    },
+    {
+     "test_he": "ברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-model.js (שחרור קפל מלא רחוק מהקרס: אין אירוע ואין תגובה) | הקרס הנכון לא נראה: still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h138/parochot-model.js ('it stays where it is left', אפשר לתפוס שוב את הקפל)"
+    },
+    {
+     "test_he": "בלי לחץ זמן",
+     "result": "pass",
+     "evidence": "code:src/game/h138/parochot-model.js (אין טיימר; הגלים דועכים מעצמם)"
+    },
+    {
+     "test_he": "בלי ניקוד שלילי",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:125 (loss 20×רמה 'קרע בשפה') → kit15.js:19 → h109/director.js:959 (מוריד מהניקוד ונשמר כפגם)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.controls[0] תפריט coveredBy=canvas.h109-ui.h138-screen | code:src/game/h138/kit15.js:15 (קנבס מלא z-index 55) ; אין 'דרך החוצה' לשלבי קיפול/קרס (MISS רק לשלבי תפיסה, parochot-model.js)"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "fail",
+     "evidence": "code:src/game/h138/screen.js:62,73-74 (הקפצות ב-direction:ltr; 'רצף +50' מול '−20 קרע בשפה' — סדר הפוך בין הודעות)"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.texts (תוויות ה-HUD 10.5px, 'המטרה' 11px)"
+    },
+    {
+     "test_he": "טקסט חיוני 16px ומעלה",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.hud.smallEssentialText (פס המטרה 13.5px); הקפצות המשחקון 20px עוברות: code:src/game/h138/screen.js:62"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "unknown",
+     "evidence": "still:phone/02-ready.jpg (טבעת זהב על כחול כהה טובה; יד־הרמז כהה על כהה — אולי גופן אימוג'י חסר במכונת הצילום)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "pass",
+     "evidence": "code:src/game/h138/parochot-view.js:126 (נתפס / כמעט / חזק מדי / חלש מדי במילים)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h138/parochot3d.js:110 (פעימת קרס כ-1.8 הרץ, שינוי גודל ולא הבזק)"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "code:src/game/h138/acts.js:135-136 (שם המשחקון 'להשתיק שתי פרוכות' ושורת ההליכה עם 'הכותל הדרומי' ו'הפרוכת החיצונה' — בלי הסבר מה עושים) | still:phone/01-open.jpg"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h138/parochot-view.js:125,135,138 ('ריסון', 'קרע בשפה', 'פרופה' בלי תמונה)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה",
+     "result": "pass",
+     "evidence": "code:src/game/h138/kit15.js, parochot-view.js (אין קישורים)"
+    },
+    {
+     "test_he": "בלי הפחדה ובלי מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg (חושך שקט, בלי איום) ; code:src/game/h138/parochot-view.js"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "אין שום שורת הוראה במשחקון",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/kit15.js:24"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 רואה פרוכת מפוספסת וטבעת זהב, ולא יודע מה עושים: לגרור? לאן? בשביל מה? אין אף מילה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h138/kit15.js:24",
+   "fix_he": "שורה אחת עד 5 מילים לכל צעד: 'גררו את השפה ימינה', 'הורידו אל הקרס', ולהעלים אותה כשהצעד נעשה.",
+   "retest_he": "ילד שלא שיחק מגיע לקיפול הראשון עד הניסיון השלישי, בטלפון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקרס של רמה 1 לא נראה; הקרס היחיד שנראה הוא הלא נכון",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:21"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:27"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot3d.js:98"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot3d.js:108"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "הקרס של הפרוכת החיצונה מוקרן 46dp מתחת לטבעת, מתחת לקו הרצפה, ולכן מוסתר. הילד רואה קרס זהב אחד באמצע הפרוכת העליונה מימין (של הפרוכת הפנימית), גורר לשם, ושום דבר לא קורה.",
+   "systemic": false,
+   "layer": "other",
+   "shared_code": null,
+   "fix_he": "להציב את הקרס החיצוני על פני הבד הגלוי ולסמן אותו (ירוק, כלל 59); להסתיר את הקרס של הפרוכת הפנימית עד שלב התיבה.",
+   "retest_he": "צילום ready ברמה 1: הקרס הנכון נראה בבירור, והקרס הפנימי לא.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הטבעת יושבת על הרצפה מתחת לבד, והקפל כנראה לא נראה בזמן הגרירה",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot3d.js:98"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot3d.js:113-116"
+    },
+    {
+     "type": "guess",
+     "ref": "הקפל מחושב מנקודה מתחת לרצפה; ייתכן שרק פס דק ממנו נראה"
+    }
+   ],
+   "child_impact_he": "הילד גורר ורואה רק טבעת זזה על רצפה כהה, לא בד שמתקפל. הוא לא מרגיש שהוא מחזיק את הפרוכת.",
+   "systemic": false,
+   "layer": "other",
+   "shared_code": null,
+   "fix_he": "לעגן את הטבעת על השפה עצמה של הבד ולבנות את הקפל מנקודה על הבד הגלוי.",
+   "retest_he": "רצף פריימים בזמן גרירה ימינה: הקפל גדל ונראה בכל פריים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אין דרך לצאת מהמשחקון: הקנבס מכסה את כל ה-HUD",
+   "dim": 9,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls[0].coveredBy=canvas.h109-ui.h138-screen (כפתור התפריט)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/kit15.js:15"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-model.js (MISS רק לשלבי תפיסה)"
+    }
+   ],
+   "child_impact_he": "ילד שלא מבין מה לעשות (ואין לו הוראה) לא יכול ללחוץ על התפריט או על הבית, ואין רמז שמתגבר. הוא נשאר מול מסך שלא מגיב עד שהוא סוגר את הדפדפן.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h138/kit15.js:15",
+   "fix_he": "להעביר את ה-HUD מעל הקנבס או לחורר את הקנבס באזור ה-HUD; להוסיף רמז מתגבר אחרי 15 שניות בלי התקדמות גם בשלבי קיפול וקרס.",
+   "retest_he": "בטלפון בזמן המשחקון: לחיצה על התפריט נפתחת; 20 שניות בלי פעולה מפעילות הדגמה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "קרע: ניקוד שלילי, בלי קרע שנראה בבד, ובלי לומר 'לאט יותר'",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:125"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-model.js (TEAR 400)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/kit15.js:19"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:959"
+    }
+   ],
+   "child_impact_he": "ילד שגורר מהר (הדבר הטבעי בטלפון) מקבל '−20 קרע בשפה' אדום. הבד נראה אותו דבר, ו'שפה' נקרא אצלו כמו 'שפה מדוברת'. הוא לא יודע שהבעיה היא המהירות.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "להראות את הקרע על הבד (חוט נפרם), לכתוב 'לאט! הבד נקרע', ולבדוק מול בעל המשחק אם ניקוד שלילי מותר כאן (כלל 31 מול ממד 9).",
+   "retest_he": "גרירה מהירה: רואים קרע על הבד ומילה שאומרת מה לשנות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ציון יורד בשקט: אור בקצה הרחוק, ושחרור רחוק מהקרס בלי תגובה",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-model.js (lights → step.lights; closeStep)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:55"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-model.js (release: near=false → אין אירוע)"
+    }
+   ],
+   "child_impact_he": "משיכה בינונית שולחת גל שמרים את הקצה הצפוני הרחוק ומדליק פס אור בצד השני של המסך; הצעד מקבל +20 במקום +40 בלי הסבר. שחרור רחוק מהקרס לא עושה כלום, והילד לא יודע אם הצליח.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "מילה ליד האור ('הגל הרים את הקצה'), ותגובה לשחרור במקום הלא נכון (הקפל נשאר והקרס מהבהב).",
+   "retest_he": "רצף פריימים אחרי משיכה בינונית: רואים סיבה לציון הנמוך.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מגע סתמי בכל מקום נותן 'ריסון +10'",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:41"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:116"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:135"
+    }
+   ],
+   "child_impact_he": "ברמה 1 כל מגע ראשון שלא על הטבעת נהיה 'כף'; מגע ליד הקצה השמאלי מקפיץ 'ריסון +10' פעם אחת. הילד מקבל ניקוד על הקשה בלי להבין על מה, במילה שאינו מכיר.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לתת לכף תפקיד שמוצג ומוסבר (צל של יד על הבד) ולא לתת נקודות על עצם המגע.",
+   "retest_he": "הקשה אקראית ליד הקצה: אין נקודות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים בלי המחשה: להשתיק, פרופה, ריסון, קרע בשפה",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/acts.js:135"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:125"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:135"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:138"
+    }
+   ],
+   "child_impact_he": "בן 9 לא יודע מה זה 'פרופה' או 'ריסון'. המשחקון נגמר במילה שהוא לא מבין.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "מילים פשוטות ('הפרוכת מחוברת', 'יד מרגיעה') או תמונה קטנה ליד כל מונח.",
+   "retest_he": "קריאה של כל המילים במשחקון מול ילד בן 9.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמות 2-3: שתי האצבעות בצד ימין, ידית העבודה בקצה העליון",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:30"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot3d.js:98"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:38-44"
+    },
+    {
+     "type": "guess",
+     "ref": "אין צילומי רמה 2-3 (row time budget)"
+    }
+   ],
+   "child_impact_he": "בשלב התיבה הילד צריך להחזיק את שפת הפנימית למעלה מימין (ליד פס הכפתורים) ובו בזמן את העוזר למטה מימין: אגודל שמאל צריך לחצות את כל המסך.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לשים את ידית העוזר בצד שמאל, ולהוריד את ידית העבודה מהקצה העליון.",
+   "retest_he": "צילום רמה 3 בטלפון: שתי הידיות בטווח שני האגודלים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "צביטה לא מרחיקה מצלמה במשחקון (אין זום בטלפון)",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.lookAroundWorks=false"
+    },
+    {
+     "type": "still",
+     "ref": "phone/03-pinch-zoom-out.jpg"
+    }
+   ],
+   "child_impact_he": "הילד צובט כדי לראות איפה הוא, ושום דבר לא זז. אין דרך לראות את העולם מתוך המשחקון.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:348",
+   "fix_he": "לתת לצביטה ולגרירה ביד ימין לעבור מקנבס h138 אל הבמאי.",
+   "retest_he": "צביטה בטלפון בזמן המשחקון: מבט על, וחזרה לעבודה בלי לאבד מצב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טקסט HUD קטן מדי בטלפון",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.texts (10.5px ו-11px)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallEssentialText (13.5px)"
+    }
+   ],
+   "child_impact_he": "תוויות הכפתורים העליונים ופס המטרה קשים לקריאה לבן 9 בטלפון.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js:144",
+   "fix_he": "16px לפס המטרה ו-12px לפחות לתוויות.",
+   "retest_he": "מדידת HUD ב-800×360 בלי דגלי small-font.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקפצות ב-LTR: סדר המילה והמספר מתהפך בין הודעות",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/screen.js:62"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/screen.js:73-74"
+    }
+   ],
+   "child_impact_he": "'רצף +50' ו'ריסון +10' נקראים אחרת מ-'−20 קרע בשפה'; הקריאה מימין לשמאל מבלבלת.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h138/screen.js:62",
+   "fix_he": "direction:rtl וסדר אחיד: מילה ואז מספר.",
+   "retest_he": "צילום של הקפצת בונוס ושל הפסד: אותו סדר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "פס המטרה מכסה את ראש הפרוכת הפנימית ב-640",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone640/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "בגלים של רמות 2-3 חלק מקו הפרוכת הפנימית מוסתר.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להסתיר או להקטין את פס המטרה בזמן משחקון.",
+   "retest_he": "צילום ready ב-640×360: קו הפנימית גלוי לכל אורכו.",
+   "needs_live": false
+  },
+  {
+   "title_he": "יד־הרמז לא מדגימה את התנועה",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h138/screen.js:88"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h138/parochot-view.js:85"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "יד שמקפצת במקום ליד הטבעת לא אומרת 'גרור ימינה ואז למטה'. בצילומים היא כהה על רקע כהה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h138/screen.js:88",
+   "fix_he": "יד שגוררת בפועל לאורך מסלול הקיפול ואל הקרס, בצבע בהיר, ונעלמת רק אחרי קיפול נכון.",
+   "retest_he": "רצף פריימים בפתיחה: היד נעה לאורך המסלול.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "ידית התפיסה גדולה (רדיוס 46dp) וברמה 1 היא בטווח האגודל השמאלי, ושחרור אצבע לא משאיר פעולה תקועה.",
+  "worst": "בעשר השניות הראשונות אין הוראה, היד לא מדגימה, והקרס הנכון לא נראה. הקרס היחיד שנראה הוא הלא נכון, ואין דרך לצאת מהמשחקון.",
+  "prototype": "מסך שטוח מעל העולם עם טבעת על הרצפה במקום יד על הבד; הקפצות בסגנון אחר מהבמאי; קרע שקיים רק כמילה.",
+  "needs_live": [
+   "האם הקפל נראה בזמן גרירה בטלפון אמיתי",
+   "צבע ונראות של יד־הרמז עם גופן אימוג'י אמיתי",
+   "האם ילד מגיע לקרס בלי עזרה עד הניסיון השלישי",
+   "נוחות שתי האצבעות ברמות 2-3 באנדרואיד אמיתי",
+   "תחושת הכובד (השהיה 0.4 שנייה) והאם היא נראית כמו באג",
+   "הרובוט לא הצליח לשחק (0 מתוך 2): אין צילום של הצלחה, קרע או סוף"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "כרטיס סוף השלב מצמיד 'הזהב תוקן מבפנים בלי לראות' ל'(יומא ה, א)'; התיקון מתוך תיבות מופיע במידות ד, ה, לא ביומא ה, א",
+   "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו (docs/specs/klalim-he.md)",
+   "verified": false
+  },
+  {
+   "claim_he": "הגעה לשפת הפרוכת הפנימית מתיבה שמשולשלת דרך הלול, ו'השתקת' גלים — ייתכן שזו המחשה שלא מסומנת כך לשחקן",
+   "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "משחקון מיומנות בלי הוראה, עם יד־רמז שלא מדגימה, ועם קרס יעד שלא נראה בזמן שקרס אחר נראה. ילד בן 9 בטלפון כנראה לא יבין מה לעשות, ואין לו דרך לצאת. הטעויות (קרע, אור בקצה) מורידות נקודות בלי שרואים בבד מה קרה."
+}

@@ -104,6 +104,8 @@ export function fresh() {
     prefs: { shirOffset: 0, shirCal: false, regelButtons: false },   // ── u148 ── §5
   };
 }
+/** (bodkim 22) the first pick is a gift, once, so the first find is really his → true when given */
+export function giftPick(u) { if (u.pick1) return false; u.pick1 = 1; u.picks = nat(u.picks) + 1; return true; }
 /** G.ulam made or mended (an old save has none: it opens as a fresh hall) → the ulam object */
 export function norm(G) {
   if (!G) return fresh();

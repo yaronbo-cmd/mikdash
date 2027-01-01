@@ -1,0 +1,135 @@
+{
+  "row": "b164:chai164",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק מדלג לתחנה הבאה בטיסה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:43-49 (tapOr: pointerdown על החלון מקצר את ההמתנה של 5.2 שניות)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "code:src/game/h109/director.js:390-397 (הגלגלת פועלת רק ב-phase 'act'; הטיסה רצה ב-phase 'end', director.js:1140). זו טיסה מבוימת, לא משחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "na", "evidence": "code:src/game/h109/director.js:1140 (phase 'end': אין מבט חופשי בזמן הטיסה)" },
+        { "test_he": "מקלדת לפעולות בסיס (רווח/Enter/Esc לדלג או להמשיך)", "result": "fail", "evidence": "code:src/game/h164/pack164.js:45 (רק pointerdown; אין keydown בטיסה). measure:profiles.pc.controls.keys[*].reacted=false (נמדד בסרט הפתיחה, לא בטיסה עצמה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still: אין צילום של הטיסה; כל הצילומים pc/01-09 הם פתיחת המשמרת (measure:profiles.pc.play.lastState='film', shift.seq=[siyur,kiyor,olah])" }
+      ] },
+    "6": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "na", "evidence": "code:src/game/h164/pack164.js:378-392 (הטיסה היא בעצמה מבט על ההר; אין עבודה לחזור אליה)" },
+        { "test_he": "המצלמה לא תקועה ולא חותכת גאומטריה", "result": "unknown", "evidence": "code:src/game/world/grid.js:2546 (נקודות המסלול [600,260,500] → [-140,90,-40], מכוון קבוע [-60,20,0]; שתי הנקודות הנמוכות בגובה 70–90 קרוב למבנים). אין צילום של הטיסה" },
+        { "test_he": "כל מה שמתואר בשורה נראה בפריים (השערים, המזבח, ההיכל, עזרת הנשים)", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:383-386 (5 שורות על 4 נקודות מסלול עם אותו מכוון לכולן: לא מוכח שכל מקום שנזכר בשורה נמצא בפריים)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:384 (X.shot בלבד; קליק רק מקצר המתנה ולא מזיז מצלמה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:383-392 ו-:444-445 (טיסה מגובה 260 ואחריה צילום הסיום SB.finale)" }
+      ] },
+    "10": { "score": null, "na_reason_he": "אין מכניקה: טיסה מבוימת עם קליק לדלג. אין התנגשויות, משקל או הצלחה שאפשר לעקוף. הטיסה לא נותנת ניקוד או פרס (pack164.js:378-393).", "tests": [] },
+    "12": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h164/pack164.js:443 ו-src/game/world/grid.js:2546 (הטיסה בעולם, לפי ספר הכתובות sB8.chai)" },
+        { "test_he": "מה שנבנה נראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "still: אין צילום של הטיסה. code:src/game/index.js:408 (הקישור מוחק את השמירה; העולם הוא 'שלבים 01–15 גמורים' ולא מה שהילד בנה)" },
+        { "test_he": "כלל 69: הכלים, העגורנים והפיגומים יורדים בסוף ורק הבניין נשאר", "result": "unknown", "evidence": "still: אין צילום סיום של הטיסה; pc/01-open.jpg (מבט על ההר בלילה) קטן וחשוך מכדי לקבוע" },
+        { "test_he": "שום תווית לא טוענת דבר שלא נמדד (כלל 55)", "result": "fail", "evidence": "code:src/game/h164/pack164.js:369-371 (Math.max(1, st.shifts) ו-`${menorah || 1} נרות` מציגים 1 גם כשנמדד 0); code:src/game/h164/plan164.js:196 (shifts עולה רק ב-close, אחרי הטיסה: המשמרת הנוכחית לא נספרת)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h164/pack164.js:443 (chaiSeen רק בסוף הטיסה: יציאה באמצע = הטיסה תחזור במשמרת הבאה, שום דבר לא נמחק)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/plan164.js:130-131 (chaiDue בודק !st.chai; הטיסה לא נותנת נקודות)" }
+      ] },
+    "16": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[] (רק בפתיחת המשמרת; הטיסה עצמה לא נלכדה)" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h164/pack164.js:43-49 (כל הקשה רק מקצרת המתנה אחת; done חוסם כפילות). הקשה לא נעצרת (אין stopPropagation) ועוברת גם ל-HUD שמתחת" },
+        { "test_he": "רענון באמצע הטיסה לא שובר מצב ולא מאבד דבר", "result": "fail", "evidence": "code:src/game/h164/pack164.js:402 (בטעינה: if (M.finished()) M.close(), הסיכום נזרק: טקס עליית הדרגה ומסך התפקידים החדשים לא יוצגו לעולם)" },
+        { "test_he": "כניסה חוזרת: הקישור #chai164 מראה את הטיסה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:6 מול :443 (ההערה: 'מראה אותה מיד'; בפועל ENV.chai נבדק רק ב-finale אחרי משמרת שלמה). measure:profiles.pc.play.timedOut=true, ended=false, shift.seq=[siyur,kiyor,olah]" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור #chai164 לא מראה את 'המקדש שלך חי': צריך קודם לשחק משמרת שלמה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:6 (ההערה: '#chai164 shows it at once')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:443 (ENV.chai נבדק רק בתוך finale, בסוף המשמרת)" },
+        { "type": "code", "ref": "src/game/index.js:406-408 (הקישור מוחק את השמירה: שחקן חדש, משמרת לימוד של 3 תחנות)" },
+        { "type": "measure", "ref": "profiles.pc.play: timedOut=true, ended=false, lastState='film', shift.seq=[siyur,kiyor,olah]" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (כרטיס 'משמרת לימוד: השומר', לא הטיסה)" }
+      ],
+      "child_impact_he": "לילד אין השפעה ישירה. לבעל המשחק ולבודקים: הקישור 'שחק' פותח משמרת לימוד מההתחלה, והטיסה מגיעה רק אחרי שלוש תחנות. לכן אף צילום בבדיקה הזו לא מראה את הפריט עצמו.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "כש-ENV.chai דלוק: להריץ את chai(X, M) מיד אחרי הסנכרון של העולם (או לסמן את המשמרת כגמורה ולקפוץ ל-finale), כמו שההערה מבטיחה.",
+      "retest_he": "לפתוח #chai164 ולוודא שתוך 10 שניות השורה 'המקדש שלך חי' והטיסה מופיעות; לצלם את כל 4 הנקודות ואת המסך המלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון בזמן סרט הסיום סוגר את המשמרת בשקט ומאבד את טקס הדרגה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:402 (create: if (M.finished()) M.close(); הערך שחוזר עם rankUp נזרק)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:446-447 (הטקס rite161/rite רץ רק מתוך finale)" },
+        { "type": "code", "ref": "src/game/h157/pack157.js:140, h158/pack158.js:201, h159:253, h160:300, h161:356, h162:368, h163:55 (אותה שורה בכל חבילות המשמרת)" }
+      ],
+      "child_impact_he": "ילד שסוגר או מרענן בזמן סרט הסיום הארוך (טיסה, 'שלום הכל שלום', ברקאי) מקבל את הדרגה החדשה בלי הטקס ובלי ההודעה על התפקידים החדשים. הוא לא יודע מה נפתח לו.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h157/pack157.js:140",
+      "fix_he": "לשמור את סיכום הסגירה (sum) ב-st, ובטעינה הבאה להריץ את טקס הדרגה ושורת 'נפתח' שלא הוצגו.",
+      "retest_he": "לסיים משמרת שמעלה דרגה, לרענן באמצע הסרט, ולוודא שהטקס מופיע בכניסה הבאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השורות בטיסה טוענות מספרים שלא נמדדו (1 משמרות, 1 נרות) ולא סופרות את המשמרת הנוכחית",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:369 (Math.max(1, st.shifts))" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:371 (`${menorah || 1} נרות שהטבת בו`)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:196 (shifts עולה ב-close, שרץ אחרי chai ב-pack164.js:443-459)" }
+      ],
+      "child_impact_he": "ילד שלא הטיב נר רואה 'הטבת 1 נרות'. ילד שעשה 11 משמרות רואה 10. בגיל 12–13 הוא שם לב שהמספר לא נכון, והרגע שאמור להיות אישי נראה מזויף. זה נוגד את כלל 55.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כשהמספר 0: להחליף בשורה בלי מספר (כמו הענף של המזבח). לספור את המשמרת הנוכחית (st.shifts + 1). לכתוב 'משמרת אחת' ולא '1 משמרות'.",
+      "retest_he": "שמירה עם 0 נרות ו-0 משמרות קודמות: אף שורה לא מציגה '1'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בטיסה, וקליק לדילוג עובר גם לכפתורי ה-HUD",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:43-49 (רק pointerdown; בלי keydown ובלי stopPropagation)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:390 (beat של 3 שניות שאי אפשר לדלג עליו)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false (נמדד בסרט הפתיחה)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ רווח או Esc כדי לדלג, ושום דבר לא קורה. קליק על 'תפריט' באמצע הטיסה גם מדלג וגם פותח את התפריט.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h164/pack164.js:43",
+      "fix_he": "להוסיף ל-tapOr מאזין keydown (רווח, Enter, Esc) ולהתעלם מ-pointerdown שהיעד שלו ב-HUD.",
+      "retest_he": "במחשב: רווח מדלג לנקודה הבאה; קליק על 'תפריט' בזמן הטיסה לא מדלג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסלול הטיסה לא צולם: לא ידוע אם הנקודות הנמוכות חותכות קירות ואם כל מקום שנזכר בשורה נראה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2546 (path [[600,260,500],[200,120,160],[-20,70,60],[-140,90,-40]], aim קבוע [-60,20,0])" },
+        { "type": "guess", "ref": "בנקודות y=70 ו-y=90 המצלמה קרובה למבני העזרה וההיכל; עם מכוון אחד לכל המסלול, 'עזרת הנשים' ו'השערים' אולי לא במרכז הפריים" }
+      ],
+      "child_impact_he": "אם המצלמה עוברת דרך קיר או מראה מקום אחר מזה שבשורה, רגע השיא של המשחק נראה שבור.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לתת לכל נקודה מכוון משלה (השערים, המזבח, ההיכל, עזרת הנשים) ולבדוק מרחק מהמבנים.",
+      "retest_he": "צילום בכל אחת מ-4 הנקודות: המקום שבשורה במרכז, אין חיתוך גאומטריה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.6 מיליון משולשים ו-610 קריאות ציור כבר בפתיחת המשמרת",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: triangles=2602836, calls=610, geometries=1115" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: triangles=1303358, calls=365" }
+      ],
+      "child_impact_he": "פי 5 מתקציב המשולשים ופי 2 מתקציב הקריאות. הטיסה מראה את כל ההר מלמעלה, כך שהעומס בה כנראה גבוה עוד יותר. בטלפון זול זה עלול לגמגם דווקא ברגע השיא.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h157/world157.js",
+      "fix_he": "למדוד את העומס בזמן הטיסה עצמה; אם צריך: רמת פירוט מופחתת (LOD) למבנים רחוקים ולהמון בזמן מבט על.",
+      "retest_he": "renderer.info בכל אחת מ-4 נקודות הטיסה, וטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון נכון ובנוי בעולם: טיסה אחת מעל ההר עם שורות מהנתונים של הילד, פעם אחת בלבד (chaiDue/chaiSeen), בלי פרס כפול, וקליק מדלג.",
+    "worst": "אי אפשר לראות את הפריט: הקישור #chai164 פותח משמרת לימוד מההתחלה, והטיסה מגיעה רק אחרי שלוש תחנות. אף צילום לא מראה אותה.",
+    "prototype": "השורות עם '1' כשאין נתון, מכוון אחד לכל המסלול, ורק pointerdown לדילוג בלי מקלדת.",
+    "needs_live": ["הטיסה עצמה: 4 הנקודות, חיתוך קירות, האם המקום שבשורה בפריים", "שטף הטיסה ו-FPS בטלפון בזמן מבט על ההר", "האם כלים ופיגומים נשארו בעולם בטיסה (כלל 69)", "עוצמת הפעמון והפנפרה"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הטיסה 'המקדש שלך חי' בנויה נכון בקוד (בעולם, פעם אחת, בלי פרס כפול), אבל הקישור שלה לא מראה אותה, ולכן אין צילום אחד של הפריט. ברענון בזמן סרט הסיום טקס הדרגה הולך לאיבוד, וחלק מהשורות מציגות מספרים שלא נמדדו. לא מאושר."
+}

@@ -1,0 +1,236 @@
+{
+  "row": "machane:machane=a",
+  "reviewer": "B",
+  "itemType": "base",
+  "itemType_note_he": "מחנה הבונים הוא ארגז חול לבנייה חופשית (מסך בסיס עם בנייה), לא משחקון מיומנות. כל הממדים שלי (5, 6, 10, 12, 16) חלים.",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/machane/index.js:337-343,370 (onDown/onUp לא בודקים e.button: קליק ימני או אמצעי = הנחת בלוק או הליכה)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/h109/director.js:390-396 (מאזין wheel בלכידה על window עם stopImmediatePropagation כל עוד מערכה פעילה) + measure:profiles.pc.ready.state={phase:act,act:seker1} + measure:profiles.pc.controls.probes[wheel-out].after.look.u=0.6 (הגלגלת הגיעה לבמאי, לא למחנה: src/game/machane/index.js:791)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/machane/index.js:361 (כל גרירה מסובבת, גם ימנית) אבל אין מניעת contextmenu במחנה; המניעה היחידה היא director.js:338 ורק בזמן מערכה. measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/machane/index.js:1027 (WASD/חיצים הליכה, Q/E סיבוב, R סיבוב בלוק, Esc). אין מקש להנחה, למחיקה, לבחירת חומר, לזום או למעבר למצב בנייה" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (ג׳ויסטיק מגע בפינה השמאלית במחשב עם עכבר; 16 כפתורים גדולים) + code:src/game/machane/index.js:381-391 (מחיקה רק בלחיצה ארוכה 0.55 ש׳)" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/machane/index.js:340 (setPointerCapture), :373-380 (pointercancel מנקה בלי להניח)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "measure:profiles.pc.hud.counts (0 יעדים קטנים, 0 חפיפות ב-1600x900) + measure:profiles.phone.play.hudWalk (אותו HUD ב-800x360)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל דרך (גלגלת, צביטה) עד מבט על העולם, וחזרה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/machane/index.js:395-400 (בגלגלת המרחק נעצר ב-44 והסף למבט-על הוא 44*1.25=55; צעד גלגלת הוא x1.12 → 49.3, אף פעם לא עובר. רק צביטה מגיעה למבט על) + director.js:390 בלינק הבדיקה בולע את הגלגלת" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "code:src/game/machane/index.js:203-211 (המצלמה מורמת רק מעל הקרקע; אין בדיקת הסתרה מול קירות שהילד בנה, עד גובה 6–10)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (צל הבלוק מעל הכוהן, לא מאחוריו; מרחק בנייה 14–20, index.js:618)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/machane/index.js:476 (בגרירת שורה ליד קצה המסך המצלמה מסתובבת לבד בזמן הגרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/machane/index.js:537-549 (חדר שהושלם: מסיבה ופיצוץ כוכבים, בלי משיכת מצלמה לאחור)" },
+        { "test_he": "כניסה: מבט מלמעלה ואז ירידה אל הכוהן", "result": "pass", "evidence": "code:src/game/machane/index.js:138,180-200 (flyCam בקשת עד 260 יחידות, 2.6 ש׳)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/machane/index.js:106-113 (הכוהן לא עובר דרך בלוק), :283-300 (פגיעת קרן ווקסלית), src/game/machane/model.js:182-193 (תפוס/גובה/שטח)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/machane/model.js:180 (בלוק נתמך גם מצד או מלמעלה) + model.js:276-283 (פירוק בלוק לא בודק מה נשען עליו: בלוקים ופריטים נשארים באוויר)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (ארגז חול, אין מכניקת משקל; דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע (עקיפה מכנית)", "result": "pass", "evidence": "code:src/game/machane/index.js:544-546 (נקודות לחדר פעם אחת לכל מתכון), :555 (רמת חדר רק כשעולה), model.js:550 (דגם משלם רק על כוכב חדש), index.js:777 (קשת פעם לכל מרחק)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/machane/index.js:20 (BOOK.camp מספר הכתובות), :66 (נבנה בסצנה של העולם)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/machane/index.js:41,427 (שמירה אחרי כל הנחה), :220-223 (הלוח מצויר גם מחוץ למחנה). אין ראיה בצילום: measure:profiles.pc.play.events=[] והמונה 0/3000 ב-still:pc/09-end-budget.jpg — הרובוט לא בנה כלום" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/machane/index.js:162,617 (הפיגום והצל יורדים) אבל exit() לא קורא W.showPlan([]): השרטוט הכחול (📐) נשאר בעולם, src/game/machane/scene.js:258" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/machane/index.js:149-154 (שמירה ומיקום הכוהן ביציאה)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/machane/index.js:544,555,777; model.js:550" },
+        { "test_he": "אין מסך נפרד או הבהוב במעבר", "result": "unknown", "evidence": "still:pc/01-open.jpg ו-still:pc/02-ready.jpg מראים HUD של המחנה מעל מערכה של שלב 1 (seker1); ייתכן שזה ממצלמת הרובוט (camFlyStillTrue=true) — דורש בדיקה חיה" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'; קוד: כל נגיעה = בלוק אחד (index.js:404-431), אין נעילה" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "code:src/game/machane/index.js:34 (בלינק בדיקה השמירה ב-sessionStorage), :119 (enter מוגן). לא נבדק ברובוט (edge נדלג)" },
+        { "test_he": "מקשים לא נתקעים", "result": "fail", "evidence": "code:src/game/machane/index.js:1027-1028 (אין מאזין blur: מעבר חלון עם W לחוץ = הכוהן הולך לבד)" },
+        { "test_he": "מערכת אחרת לא מתנגשת במחנה", "result": "fail", "evidence": "measure:profiles.pc.ready.state={phase:act,mission:seker1}; measure:profiles.pc.controls.canvasOverlay=['mch-keep','h109-ui h139-act']; code:src/game/h109/director.js:390,413-435 (מערכה חבויה של שלב 1 רצה מתחת למחנה וגונבת גלגלת וצביטה)" }
+      ]
+    }
+  },
+  "static_load": {
+    "measure": "profiles.pc.load[ready]: calls=140, triangles=1701890, geometries=359, textures=88, programs=145",
+    "note_he": "1.70 מיליון משולשים, פי 3.4 מתקציב הנייד (500 אלף); קריאות ציור 140 בתוך התקציב. זה בעיקר העולם עצמו. בלולאת הפריים: aimGhost (קרן ווקסלית) בכל פריים במצב בנייה ו-placeLabels יוצר מערכים ווקטור כל 2 פריימים (index.js:229, :981-1003). דורש בדיקה במכשיר אמיתי."
+  },
+  "findings": [
+    {
+      "title_he": "בלינק הבדיקה רצה מערכה חבויה של שלב 1 מתחת למחנה, והיא בולעת את הגלגלת (ובטלפון את הצביטה): אין זום במחשב",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.ready.state = {phase:'act', mission:'seker1', act:'seker1'}" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look = {u:0.6, away:true} (הבמאי זז, לא המחנה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-396 (wheel בלכידה על window + stopImmediatePropagation כשמערכה פעילה)" },
+        { "type": "code", "ref": "src/game/machane/index.js:791 (המאזין של המחנה על m-stage, לא מגיע אליו)" },
+        { "type": "code", "ref": "src/game/h109/director.js:413-435 (צביטה במגע נלכדת אצל הבמאי ועוצרת את ההפצה)" }
+      ],
+      "child_impact_he": "ילד במחשב מסובב את הגלגלת במחנה וכלום לא קורה. כשהוא חוזר למקדש, המצלמה של המערכה החבויה כבר בחוץ במבט-על.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "הבמאי מתעלם מגלגלת ומגע כש-body.mch-on (או שהמחנה עוצר את המערכה בכניסה). בלינק #machane לא להתחיל מערכה של שלב 1.",
+      "retest_he": "לפתוח #stage=1#machane=a במחשב, לסובב גלגלת: המצלמה של המחנה מתרחקת; ב-800x360 צביטה מתרחקת במחנה; state של הבמאי לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא מגיעה אף פעם למבט-על של המחנה (רק הצביטה מגיעה)",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:395-400 (מרחק מקסימלי 44, סף מבט-על 55, צעד גלגלת x1.12 מ-44 = 49.3 < 55)" }
+      ],
+      "child_impact_he": "במחשב אי אפשר לראות את כל ההר מהמחנה ולצאת בזום, בניגוד לכלל 53. בטלפון כן.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בגלגלת: כשהמרחק כבר במקסימום, צעד נוסף החוצה נכנס למבט-על; ובמבט-על צעד פנימה חוזר (היום גם החזרה לא עובדת בגלגלת, :396).",
+      "retest_he": "גלגלת החוצה עד מבט-על של המחנה וההר, ואז גלגלת פנימה חוזרת לכוהן במצב בנייה בלי לאבד בלוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני מניח בלוק (או מוליך את הכוהן) ופותח את תפריט הדפדפן",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:337-343,363-370 (אין בדיקת e.button; קליק בלי תזוזה → tap)" },
+        { "type": "code", "ref": "src/game/h109/director.js:338 (מניעת contextmenu רק בזמן מערכה; במחנה שנכנסים אליו מהבית אין)" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב בכפתור ימני מניח בלוק בטעות ומקבל תפריט 'שמור תמונה בשם'.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "במחנה: preventDefault ל-contextmenu על m-stage; כפתור ימני = מבט/סיבוב בלבד, או מחיקה בסגנון מיינקראפט.",
+      "retest_he": "קליק ימני במצב בנייה: לא נוסף בלוק ולא נפתח תפריט; גרירה ימנית מסובבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זה נראה כמו אפליקציית טלפון מוגדלת: ג׳ויסטיק מגע, מחיקה בלחיצה ארוכה, ובלי קיצורי מקלדת לבנייה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (ג׳ויסטיק בפינה, 16 כפתורי מגע)" },
+        { "type": "code", "ref": "src/game/machane/index.js:797-803 (ג׳ויסטיק תמיד), :381-391 (מחיקה רק בהחזקה 0.55 ש׳), :1027 (מקשים: הליכה, Q/E, R, Esc בלבד)" }
+      ],
+      "child_impact_he": "ילד בן 12 שמכיר מיינקראפט מחפש 1–6 לחומרים, קליק ימני/שמאלי להנחה ומחיקה, ו-B למצב בנייה. במקום זה לחיצה איטית מוחקת בלוק בלי כוונה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בעכבר (hover:hover): להסתיר ג׳ויסטיק, מקשי 1–6 לחומר, B לבנייה, +/- לזום, מחיקה בכפתור ימני או Shift+קליק, וטווח החזקה ארוך יותר.",
+      "retest_he": "בנייה ומחיקה של 10 בלוקים בעכבר ומקלדת בלי לגעת בכפתורי המסך, ובלי מחיקה בטעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "השרטוט הכחול (📐) נשאר בעולם אחרי היציאה מהמחנה וממצב בנייה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:149-166 (exit מנקה צל ופיגום אבל לא W.showPlan), :612-623 (setMode('walk') לא מנקה את השרטוט)" },
+        { "type": "code", "ref": "src/game/machane/scene.js:258 (planGrp בתוך W.root שנשאר גלוי בעולם)" }
+      ],
+      "child_impact_he": "קירות זכוכית כחולים של חדר שלא נבנה עומדים במחנה גם כשמסתכלים מהמקדש. נגד כלל 69: נשאר רק מה שנבנה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "ב-exit וב-setMode('walk'): st.plan=null ו-W.showPlan([]) (או להסתיר את planGrp מחוץ למצב בנייה).",
+      "retest_he": "לפתוח 📐, לצאת למקדש ולעשות זום החוצה: אין קירות כחולים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה לא מתמודדת עם קירות שהילד בנה: הכוהן והעבודה יכולים להיעלם מאחורי קיר",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:203-211 (רק הרמה מעל הקרקע; אין בדיקת הסתרה או שקיפות לבלוקים)" },
+        { "type": "guess", "ref": "בגובה 6 ומעלה, עם מבט 0.5 רדיאן ומרחק 14–20, קיר בין המצלמה לכוהן מסתיר אותו" }
+      ],
+      "child_impact_he": "בונים חדר, נכנסים פנימה, ורואים רק קיר. צריך לסובב ידנית.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "קרן מהמטרה למצלמה: לקרב את המצלמה או להפוך בלוקים שחוסמים לשקופים.",
+      "retest_he": "לבנות קיר בגובה 4 בין המצלמה לכוהן: הכוהן נראה שלם (כלל 12).",
+      "needs_live": true
+    },
+    {
+      "title_he": "פירוק בלוק משאיר בלוקים ופריטים מרחפים באוויר",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/model.js:180 (תמיכה מכל שכן, גם מלמעלה)" },
+        { "type": "code", "ref": "src/game/machane/model.js:276-283 (remove בלי בדיקת מה שנשען)" }
+      ],
+      "child_impact_he": "מוחקים את השורה התחתונה והקיר תלוי באוויר; כיסא נשאר מרחף. מצחיק פעם, אבל שובר את 'אבן על אבן'.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "בפירוק: מה שאיבד כל תמיכה נופל (או לפחות פריט מעל בלוק שפורק חוזר למלאי).",
+      "retest_he": "לבנות עמוד 3, לפרק את התחתון: אין בלוק באוויר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכת מצלמה לאחור כשחדר מושלם",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/machane/index.js:537-549" } ],
+      "child_impact_he": "החדר מוכן, יש מסיבה, אבל לא רואים את החדר בעולם מבחוץ כתגמול (כלל 18).",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בחדר חדש: flyCam קצר לאחור ומעלה אל מרכז החדר, ואז חזרה.",
+      "retest_he": "להשלים חדר: המצלמה מתרחקת ורואים אותו שלם, וחוזרת לכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בגרירת שורה ליד קצה המסך המצלמה מסתובבת מתחת לאצבע",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/machane/index.js:476" } ],
+      "child_impact_he": "השורה בורחת ומשנה כיוון בזמן הגרירה (כלל 17).",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לבטל את הסיבוב האוטומטי, או לסובב רק אחרי השחרור.",
+      "retest_he": "גרירת שורה עד הקצה: מספר הבלוקים בתצוגה לא קופץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מקש הליכה נתקע כשעוברים חלון באמצע הליכה",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/machane/index.js:1027-1028 (אין blur או visibilitychange שמנקים את st.keys)" } ],
+      "child_impact_he": "Alt+Tab עם W לחוץ: כשחוזרים הכוהן ממשיך ללכת לבד עד שלוחצים שוב.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "addEventListener('blur', () => st.keys.clear()).",
+      "retest_he": "ללחוץ W, להחליף חלון, לחזור: הכוהן עומד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בלינק בדיקה (מלאי 99, שמירה לסשן בלבד) הנקודות נכנסות לבסיס האמיתי, ובכל לשונית חדשה אפשר לקבל אותן שוב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/machane/index.js:34-39 (שמירה ב-sessionStorage עם מלאי 99), :546,:557,:778 (BASE.addPoints בלי בדיקת S.test)" },
+        { "type": "guess", "ref": "ייתכן שדגל #stage מוחק את שמירת הבסיס ממילא (shared.md §1), ואז אין נזק" }
+      ],
+      "child_impact_he": "ילד שמגלה את הלינק יכול לצבור נקודות בלי עבודה במקדש.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "ב-S.test לא לקרוא BASE.addPoints/spend.",
+      "retest_he": "לינק בדיקה, לבנות חדר בשתי לשוניות: נקודות הבסיס לא משתנות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 1.7 מיליון משולשים בפריים",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready].triangles=1701890, calls=140" } ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. אינדיקציה בלבד, זה בעיקר העולם.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "לבדוק LOD/הסתרה של העולם הרחוק כשבמחנה.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי במחנה עם 500 בלוקים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "חוקי הבנייה עצמם מוצקים: קרן ווקסלית מדויקת, סיבה לכל סירוב, שמירה אחרי כל בלוק, ונקודות רק פעם אחת לכל מתכון, רמה וקשת (index.js:283-300, :427, :544).",
+    "worst": "במחשב השליטה במצלמה שבורה בלינק הבדיקה: מערכה חבויה של שלב 1 גונבת את הגלגלת, וגם בלעדיה הגלגלת לא מגיעה למבט-על. קליק ימני מניח בלוק ופותח תפריט דפדפן.",
+    "prototype": "ממשק מגע מוגדל במחשב (ג׳ויסטיק, מחיקה בהחזקה, בלי קיצורים); השרטוט הכחול שלא יורד; בלוקים מרחפים אחרי פירוק; צל אדום על המסך עוד לפני שהילד עשה משהו (pc/08, pc/09).",
+    "needs_live": [
+      "האם המצלמה של המחנה באמת גוברת על מצלמת הבמאי בלולאה אמיתית (הצילומים 02–07 מראים את מערכת שלב 1 — ייתכן שזה ארטיפקט של הרובוט, camFlyStillTrue=true)",
+      "גלגלת במחשב בלינק #stage=1#machane=a ובכניסה רגילה מהבית",
+      "הסתרת הכוהן מאחורי קירות שנבנו",
+      "בנייה, מחיקה, רענון וכניסה חוזרת — הרובוט לא הניח אף בלוק (play.events ריק, 0/3000)",
+      "מקרי קצה והקשות מהירות (edge נדלג: row time budget)",
+      "FPS ועומס בטלפון אמיתי (1.7 מיליון משולשים)",
+      "האם ילד בן 12 נהנה לבנות כאן"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "ארגז החול עצמו בנוי היטב: חוקי הנחה, שמירה ותגמול חד-פעמי מוכחים בקוד. אבל במחשב השליטה חלשה: בלינק הבדיקה מערכה חבויה של שלב 1 גונבת את הגלגלת, הגלגלת לא מגיעה למבט-על, קליק ימני מניח בלוק, והממשק הוא ממשק מגע מוגדל. השרטוט הכחול לא יורד בסוף, והרובוט לא בנה כלום, כך שהשמירה וההתמדה לא הוכחו בצילום."
+}

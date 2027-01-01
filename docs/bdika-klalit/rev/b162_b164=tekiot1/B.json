@@ -1,0 +1,191 @@
+{
+  "row": "b162:b164=tekiot1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה בחצי השמאלי מכוונת, גרירה למעלה בחצי הימני תוקעת. עובד כעכבר אחד ברצף, אבל לא מובן לשחקן מחשב (לא מצביעים על היעד).", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:29" },
+        { "test_he": "גלגלת מזיזה זום: בתוך המשחקון הבמאי תופס את הגלגלת (בקוד). בפתיחה (מצב הליכה ליד התחנה) הגלגלת לא עשתה כלום. בתוך המשחקון עצמו לא נמדד.", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (st.phase=walk); code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן: התפריט חסום, אבל לחיצה ימנית נתפסת כתקיעה או כיוון, ואין מבט סביב.", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107; code:src/game/h109/director.js:348; measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס: אין שום מקש במשחקון. חיצים, WASD, רווח ו-Esc לא שינו דבר.", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת: השופר הוא אימוג'י 📯, היעדים אימוג'י, טבעת היא עיגול דו־ממדי, כפתורי הבר העליון בגופן 10.5.", "result": "fail", "evidence": "still:pc/08-play-mid.jpg; code:src/game/h162/act-shabbat.js:54" },
+        { "test_he": "גרירה לא מתנתקת: יש pointer capture ו-pointercancel מסיים את התקיעה ושופט אותה.", "result": "pass", "evidence": "code:src/game/h139/act3d.js:107" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב: קיים בקוד לגלגלת בתוך המשחקון; לא נבדק בפועל בתוך המשחקון (הבדיקות רצו במצב הליכה).", "result": "unknown", "evidence": "code:src/game/h109/director.js:390; measure:profiles.pc.controls.probes[0].before.st.act=null" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא תקועה: לא נבדק בתוך המשחקון.", "result": "unknown", "evidence": "measure:profiles.pc.play.events=[]" },
+        { "test_he": "החפץ הפעיל בגודל שמזהים והכוהן לא מסתיר: הכוהן נבנה אבל מחוץ לפריים (המצלמה מביטה 16 מעלות מטה, הכוהן 41 מעלות מטה, חצי שדה ראייה 16). השופר הוא אימוג'י בפינה, לא חפץ בעולם.", "result": "fail", "evidence": "code:src/game/world/grid.js:2457; code:src/game/h162/act-shabbat.js:28; still:pc/08-play-mid.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע: שוט אחד קבוע בתחילת המשחקון.", "result": "pass", "evidence": "code:src/game/h139/act3d.js:158" },
+        { "test_he": "משיכה לאחור בסוף יחידה: יש pullBack בסוף כל משחקון בבמאי; לא צולם סיום.", "result": "unknown", "evidence": "code:src/game/h109/director.js:1012; measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה: אין גופים פיזיקליים; הטבעת היא ציור דו־ממדי.", "result": "na", "evidence": "code:src/game/h162/act-shabbat.js:52" },
+        { "test_he": "אין ריחוף ושקיעה: הכוהן מחוץ לפריים, אי אפשר לראות.", "result": "unknown", "evidence": "still:pc/08-play-mid.jpg" },
+        { "test_he": "משקל מורגש: דורש בדיקה חיה.", "result": "unknown", "evidence": "guess" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות: חייבים להחזיק 1.2 שניות באזור ולכוון בטווח 0.26 (עובר). אבל תקיעה סדוקה או קרועה נחשבת הגעה (20), תשע הקשות כלשהן בתרועה נחשבות (20), וברמה 3 הרוח מנוטרלת כי הכוונת כבר מציירת את נקודת הנחיתה כולל הרוח.", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:112; code:src/game/h162/m-shabbat.js:132; code:src/game/h162/act-shabbat.js:52" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם: בית התקיעה בפינת הר הבית, כתובת בספר הכתובות, מבט על העיר.", "result": "pass", "evidence": "code:src/game/world/grid.js:2457; still:pc/08-play-mid.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה: לא בונים כאן כלום. התוצאה (שדות מתפנים, שוק נסגר, נרות בחלונות) מצוירת רק על שכבת הקנבס ונעלמת בסוף; out.city לא נקרא בעולם.", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:39; code:src/game/h139/act3d.js:180; code:src/game/h162/m-shabbat.js:147" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69): המשחקון מוסיף רק את הכוהן לקבוצה A.G, והיא מוסרת בסוף. אין צילום סיום.", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183; measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת: שמירת ביניים אחרי כל תקיעה מוצלחת (snapAt reach), שחזור בכניסה.", "result": "pass", "evidence": "code:src/game/h160/kit160.js:24; code:src/game/h162/act-shabbat.js:47" },
+        { "test_he": "אין תגמול כפול: בשחזור הנקודות חוזרות למודל בלי אירועי score חדשים, אז לפי הקוד אין כפל. לא נבדק בריצה (מצבי הקצה דולגו).", "result": "unknown", "evidence": "code:src/game/h160/m-common.js:10; measure:v2.errors=edge cases skipped" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק: אפס שגיאות קונסול ודף במחשב.", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[]; measure:profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפל: בתרועה הקשה מהירה רק ממלאת את התשע; לא נבדק בריצה.", "result": "unknown", "evidence": "code:src/game/h162/m-shabbat.js:137" },
+        { "test_he": "רענון וכניסה חוזרת: מצבי הקצה דולגו בגלל תקציב זמן.", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped: row time budget" },
+        { "test_he": "המשחקון הגיע לסיום: הרובוט לא שלח קלט, המשחקון נשאר בתקיעה הראשונה עד תום הזמן.", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, inputCount=0" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כפתור ימני תוקע בשופר במקום להסתכל סביב",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107 (dn לא בודק e.button: כל כפתור נתפס כאצבע)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (שכבת h109-ui חוסמת את מבט הבמאי)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ובמקום זה מתחיל תקיעה או מזיז את הכוונת. אין דרך לראות את האופק בתוך המשחקון.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d להחזיר null לכפתור 2 ולהעביר אותו למבט של הבמאי גם מעל שכבת הקנבס.",
+      "retest_he": "גרירה בכפתור ימני בתוך המשחקון: המצלמה מסתובבת והתקיעה לא מתחילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן התוקע מחוץ לפריים והשופר הוא אימוג'י",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2457 (cam eye [-262,84,362] aim [-470,0,560]; הכוהן ב-(-298,38,398): 25 מעלות מתחת למרכז, מעבר לחצי שדה ראייה 16)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:54 (A.text('📯') על הקנבס)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה עיר מלמעלה ואימוג'י חצוצרה בפינה. אין דמות שתוקעת ואין כלי בעולם. הוא מזיז עיגולים על מפה, לא תוקע.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:158",
+      "fix_he": "להוריד את המצלמה כך שהכוהן עם חצוצרה תלת־ממדית בשליש השמאלי והעיר מאחוריו; להחליף את האימוג'י בדגם.",
+      "retest_he": "צילום אמצע משחקון: כוהן שלם עם חצוצרה בפריים, העיר מאחור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בגלגלת ובימני אין שום תגובה בפתיחה ליד התחנה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, st.phase=walk" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "הדף נפתח במצב הליכה; גלגלת וגרירה ימנית לא עושות כלום, והילד חושב שאין זום במשחק.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js (אין מאזין גלגלת במצב הליכה, לפי shared.md)",
+      "fix_he": "גלגלת וימני גם במצב הליכה (twin.js).",
+      "retest_he": "גלגלת אחורה בפתיחה: המצלמה מתרחקת; גלגלת קדימה: חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש מקלדת במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:29 (רק מצביע)" }
+      ],
+      "child_impact_he": "שחקן מחשב מצפה לרווח לתקיעה או לחיצים לכוון. שום דבר לא קורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "רווח מוחזק = נשיפה (חוזק לפי משך), חיצים = כוון, רווח קצר = הקשת תרועה.",
+      "retest_he": "משחקון שלם במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 הרוח לא משנה כלום: הכוונת כבר מראה איפה הקול ינחת",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:112 (target = AIMS - wind)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:52 (הכוונת מצוירת ב-aim + wind)" }
+      ],
+      "child_impact_he": "שמים את העיגול על הסמל ומצליחים, עם רוח או בלי. הכלל החדש של רמה 3 לא דורש שום תיקון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לצייר את הכוונת ב-aim בלבד ולתת לטבעת להיסחף ברוח בזמן הנשיפה, כך שצריך לכוון נגד הדגלים.",
+      "retest_he": "רמה 3: כוונת על הסמל בלי תיקון = החטאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תקיעה סדוקה או קרועה עדיין מגיעה ומציגה הודעת הצלחה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:132 (cracked/torn = 20 ומתקדמים)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:39 (אותו משפט הצלחה לכל הגעה)" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:142 (תרועה לא אחידה = 20 ומתקדמים)" }
+      ],
+      "child_impact_he": "לוחצים, מחזיקים ומשחררים בבת אחת, ושומעים 'התריסים בשוק נסגרים'. החלק של 'להוריד לסיום' לא מורגש כחובה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "משפט אחר לתקיעה פגומה (השוק שמע חלקית), ולהראות בטבעת מה היה פגום.",
+      "retest_he": "שחרור חד באמצע: נשמע ונראה שונה מתקיעה נקייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה בעיר לא נשארת בעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:47 (נרות ושוק סגור מצוירים רק על הקנבס)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:180 (הקנבס מוסר בסוף)" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:147 (out.city לא נקרא ב-world162)" }
+      ],
+      "child_impact_he": "אחרי שלוש תקיעות העיר נשארת בדיוק כמו קודם. אין נרות בחלונות ואין שוק סגור כשמסתכלים מהזום.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h139/act3d.js:180",
+      "fix_he": "להדליק אורות חלונות תלת־ממדיים ולסגור דוכנים בעיר לפי הסימון, עד הלילה.",
+      "retest_he": "סיום, זום החוצה וטעינה מחדש: הנרות בחלונות נראים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רטט נקרא כמעט בכל פריים בזמן נשיפה",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:36 (A.buzz(4) בכל פריים בחלונות של 1/6 שנייה)" } ],
+      "child_impact_he": "בטלפון: עשרות קריאות רטט בשנייה, אולי זמזום רצוף ולא דופק.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "רטט פעם אחת בכל חלון, לא בכל פריים.",
+      "retest_he": "בטלפון אמיתי: דופק רטט קצוב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי: 2.39 מיליון משולשים, פי 4.8 מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=2387228, calls=263" },
+        { "type": "measure", "ref": "profiles.pc.load[1].triangles=1880190, calls=111 (בתוך המשחקון)" }
+      ],
+      "child_impact_he": "בטלפון חלש העיר עלולה לגמגם. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "רמות פירוט לעיר ולמבנים הרחוקים.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי במבט על העיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי: נשיפה בשלבים (רכה, חזקה, החזקה, סיום) עם ניסיון חוזר בלי עונש ושמירת ביניים אחרי כל תקיעה.",
+    "worst": "במחשב: הימני תוקע במקום להסתכל, אין מקלדת, והכוהן מחוץ לפריים. הילד מזיז עיגולים על מפה.",
+    "prototype": "השופר, היעדים, הדגלים והטבעת הם אימוג'י וציורים דו־ממדיים על שכבת קנבס מעל העיר.",
+    "needs_live": ["תחושת הנשיפה בעכבר (להחזיק יציב ב-116 פיקסלים)", "גלגלת בתוך המשחקון וחזרה לעבודה", "סיום ומשיכה לאחור", "רמות 2 ו-3 (תרועה ורוח)", "רענון באמצע וכניסה חוזרת", "FPS בטלפון", "רטט ועוצמת סאונד"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מבחינת מחשב ומצלמה המשחקון לא מוכן: ימני תוקע, אין מקלדת, הכוהן מחוץ לפריים והשופר אימוג'י. המודל עובד ושומר, אבל ברמה 3 הרוח מנוטרלת והתוצאה לא נשארת בעיר. הראיות חלקיות: הרובוט לא שלח קלט, ורמות 2-3 ומצבי הקצה דולגו."
+}

@@ -6,19 +6,21 @@
  *  · THE END-OF-VISIT EVENT (§3.4): "הלילה שופט" (rain: the band tells) or "העולם מגיב" (the overseer pushes a leaf): a bonus 40, or
  *    one wedge to fix (20, once). Up to 20 s; never in the middle of a work.
  *  · THE ENDING (§3.5): "הגיע זמן הנעילה" (act-neila.js), then night, and the six gates shut with Nikanor's opening still open. */
+import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
+import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { PLAN, TITLES, ICONS, createH144, GATE } from './plan4.js';
 import { KANAF_ACT } from './act-kanaf.js';
 import { TLIYA_ACT } from './act-tliya.js';
 import { BARIACH_ACT } from './act-bariach.js';
 import { NEILA_ACT } from './act-neila.js';
-import { initWorld, restWorld, sync as syncWorld, frameOf, FLOOR, gateOf } from './world4.js';
+import { frameWorld, initWorld, restWorld, sync as syncWorld, frameOf, FLOOR, gateOf } from './world4.js';
 import { mag } from './m-swing.js';
 import { BOOK } from '../world/grid.js';
 
 export const ACTS = {
   kanaf: KANAF_ACT, tliya: TLIYA_ACT, bariach: BARIACH_ACT, neila: NEILA_ACT,
   __init: initWorld,
-  __frame() {},
+  __frame(dt) { frameWorld(dt); },   // ── tzevet-4 ──
 };
 const CAM4 = BOOK.s04.cam;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -46,7 +48,10 @@ function eventPlay(X, M, kind, gk) {
     const L = Q ? Q.leaves : [];
     const anim = () => { if (done) return; t = (performance.now() - tStart) / 1000; const k = Math.min(1, t / 2.2); L.forEach((lf, i) => { if (kind === 'rain' || i === 1) lf.setTheta(1.45 * (1 - k) + (good ? 0 : 0.08) * k); }); if (t < 2.4) requestAnimationFrame(anim); };
     requestAnimationFrame(anim);
-    const end = (txt, n, why) => { if (done) return; done = true; try { E && E.rain && E.rain(false); } catch (e) { /* */ } if (n) { try { X.bonus(n, why, txt); } catch (e) { /* */ } } X.line(txt, 2400); x.evDone = 1; L.forEach((lf) => { lf.th0 = null; }); setTimeout(() => { near(X, false); res(); }, 1600); };
+    // ── tzevet-10 ── (T3-142: the words said that he comes and pushes; nobody came) his palm on the leaf's free edge, he walks with it to the stop
+    const ov7 = MNOF && kind !== 'rain' && L[1] ? ish(X, 'uman-bniya') : null;
+    if (ov7) { let px = null, pz = 0; const go7 = () => { if (!X.scene || ov7.off) return; const e = L[1].edge(1.6), th = L[1].th, k = Q ? F.k : 1, x = e.x + 0.4, z = e.z + k * 0.95, m = px != null && Math.hypot(x - px, z - pz) > 0.004; ov7.at(x, FLOOR, z, m ? Math.atan2(x - px, z - pz) : th > 0.2 ? Math.PI * (k > 0 ? 1 : 0) : ov7.g.rotation.y, m ? 'push' : done ? 'signal' : 'idle'); px = x; pz = z; requestAnimationFrame(go7); }; go7(); setTimeout(() => { if (!ov7.off) { ov7.off = true; ov7.stop(); } }, 26000); }
+    const end = (txt, n, why) => { if (done) return; done = true; try { E && E.rain && E.rain(false); } catch (e) { /* */ } if (n) { try { X.bonus(n, why, txt); } catch (e) { /* */ } } X.line(txt, 2400); x.evDone = 1; L.forEach((lf) => { lf.th0 = null; }); setTimeout(() => { if (ov7) { ov7.off = true; ov7.stop(); } near(X, false); res(); }, 1600); };
     setTimeout(() => {
       try { X.play(good ? 'wood' : 'grind'); } catch (e) { /* */ }
       if (good) return end(kind === 'rain' ? 'יבש: הכנפיים נסגרות כמו אתמול' : 'שטה: הכנף הגיעה למעצור בשקט. הממונה מהנהן', 40, kind === 'rain' ? 'h144-dry' : 'h144-float');

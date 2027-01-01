@@ -9,11 +9,14 @@
  *   · 📋 ADDITIONS TO THE BILL: a window with every material's bill (original · additions · has · lacks), the versions, and a proposal.
  *   Links: #stage=N#w156-open (tests: waves 3–4 open, lime and rope too) · #norest155 · #boq156 · #yafo156 · #sea156 · #rope156 · #lime156
  *   · #need156=<kind>:<mat>  window.__N156 = { W4, ... } */
-import { createWave4, NEED_OF, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KILN_MAX, ropeYield, yafoBonus, REASONS, ADD_MAX, MAT_N, MAT_ICO, OPEN_AT, LATER_STARS, outcome, ASHORE_WORKS } from './model.js';
+import { createWave4, NEED_OF, needFor, TITLE_M, FORECAST_M, LOCAL, localOf, KILN_PER, KILN_MAX, ropeYield, yafoBonus, REASONS, ADD_MAX, MAT_N, MAT_ICO, OPEN_AT, LATER_STARS, outcome, ASHORE_WORKS } from './model.js';
 import { JAFFA_F, offerOf } from '../nihul155/model.js';
 import { createGang } from '../h109/kit.js';
 import { isRestDay, dayKey } from '../hooks/loop.js';
+import { n150css } from '../nihul150/flags3d.js';   // ── bodkim ──
 import { BASE } from '../base141/api.js';
+import { createYafo7, pin, ROPEWALK, KILN, YARDAT } from './yafo7.js';   // ── tzevet-11 ──
+const OLAM = (() => { try { return !/[?&#](nihulOlam|tnuot)=0\b/.test(location.search + location.hash); } catch (e) { return true; } })();
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -81,7 +84,7 @@ function start(g) {
     const pk = d && d.pack && d.pack.key, L = (() => { try { return d && d.openList ? d.openList() : []; } catch (e) { return []; } })();
     return (FORECAST_M[mat] || []).map((F) => { const [key, k] = F.key.split(':'); const need = NEED_OF[mat][F.key];
       let left = F.works; if (builtN(F.stage)) left = 0;
-      else if (pk === key) { const open = L.filter((q) => q.k === k); left = open.length ? Math.min(F.works, open.length) : 0; }
+      else if (pk === key) { const open = L.filter((q) => q.k === k && needFor(mat, key, q)); left = open.length ? Math.min(F.works, open.length) : 0; }
       return { n: TITLE_M[F.key], stage: F.stage, need, left }; });
   }
   function needOf(mat) {
@@ -198,7 +201,7 @@ function start(g) {
     return `${top}<div class="n155-note">הכמויות שקבעת בשלב 0 והעבודות שעוד לפניך. <b>המקורי נשמר לעולם</b>; תוספת נכנסת כגרסה חדשה. ＋ = להוסיף (עד ${ADD_MAX} לכל חומר).</div>
       <table class="n156-tbl"><tr><th></th><th>מקורי</th><th>תוספות</th><th>יש</th><th>חסר</th><th></th></tr>${rows}</table>
       <details class="n155-ship n156-det"><summary><b>📜 הגרסאות (${W4.version()})</b></summary><div class="n156-ver">גרסה 1: המקורית${H.map((a) => `<br>${a.on ? '' : '<s>'}+${a.n} ${MAT_ICO[a.mat]} ${esc((REASONS.find((r) => r.id === a.why) || {}).n || '')} · קולות ${a.votes}${a.on ? '' : '</s> (הוסרה)'}${a.on ? ` <button class="n155-btn w" style="min-height:28px;font-size:11.5px;padding:0 8px" data-s="addoff" data-k="${a.id}">להסיר</button>` : ''}`).join('')}<br><b>עכשיו: גרסה ${W4.version()}</b></div></details>
-      <div class="n155-note">בהר אישי הקול שלך הוא כל הרוב (1/1). בהר משותף תוספת תצטרך רוב של החברים הרשומים, וזה יגיע עם השרת.</div>`;
+      `;
   }
   function vAdd(mat) {
     mat = MATS.includes(mat) ? mat : 'erez'; if (addForm.mat !== mat) addForm = { mat, n: 1, why: '' };
@@ -239,7 +242,7 @@ function start(g) {
     for (let i = 0; i < 16 && (phase() !== 'walk' || document.body.classList.contains('n155-busy')); i++) await new Promise((r) => setTimeout(r, 400));
     if (phase() !== 'walk') { toast('נסה שוב בעוד רגע', '#FFE9B0'); return null; }
     playing = true; document.body.classList.add('n155-busy'); snd('swoosh', 2);
-    let r = null; try { r = await R(kind, { root: document.body, level: lv | 0, seed: 1560 + Date.now() % 997, kicker, onEvent: () => {} }); } catch (e) { r = null; }
+    let r = null; try { r = await R(kind, { root: document.body, level: lv | 0, seed: 1560 + Date.now() % 997, kicker, leave: true, onEvent: () => {} }); } catch (e) { r = null; }
     playing = false; document.body.classList.remove('n155-busy');
     if (!r || r.skipped) return null;
     const stars = r.stars || (r.quality >= 0.9 ? 3 : r.quality >= 0.7 ? 2 : 1);
@@ -286,7 +289,7 @@ function start(g) {
     const mat = d.mat, t = W4.status(mat); if (t.free + t.yard >= (d.need | 0)) return;
     const title = TITLE_M[d.key + ':' + d.k] || 'העבודה', L = localOf(mat), busy = W4.n.local.some((x) => x.mat === mat), fund = W3.status().fund;
     const sur = Math.max(0, (() => { try { return N154.stat().free; } catch (e) { return 0; } })() - keepStone());
-    gateEl = document.createElement('div'); gateEl.className = 'n150-why n156-gate';
+    n150css(); gateEl = document.createElement('div'); gateEl.className = 'n150-why n156-gate';
     /* round 1 fix: the FASTEST way right now is first, gold and marked ⚡; the others are white */
     const ways = mat === 'chevel'
       ? `<button class="y" data-g="rope"><span class="n156-fast">⚡ הכי מהיר עכשיו</span><br>🪢 לשזור חבל בידיים · חינם<br><small style="font-size:12px">משחקון אחד: ${ropeYield(1)}–${ropeYield(3)} חבלים מיד, ואז ישר חזרה לעבודה הזאת</small></button>`
@@ -315,17 +318,37 @@ function start(g) {
   const chip = document.createElement('div'); chip.className = 'n156-chip'; chip.style.display = 'none'; document.body.appendChild(chip);
   let chipAct = null;
   chip.addEventListener('click', () => { if (!chipAct) return; snd('tap'); chipAct(); });
+  /* ── tzevet-11 ── (yafo7.js: the caravan on the road, the rope-walk and the kiln; the chip hangs over the place it speaks of) */
+  let Y7 = null, chipAtP = null, road7 = null; const CV = document.createElement('div'); CV.className = 'n156-chip w7'; CV.style.display = 'none'; document.body.appendChild(CV);
+  CV.addEventListener('click', () => { snd('tap'); N155.side(W3.open().scroll ? 'orders' : 'store'); });
+  if (OLAM) { const st = document.createElement('style'); st.textContent = '.n156-chip.w7{bottom:auto;animation:none;white-space:nowrap;background:linear-gradient(#FFF6DC,#F2D79A);color:#2A1A08}.n156-chip.p7[data-edge="▶"]::after,.n156-chip.p7[data-edge="◀"]::before{content:attr(data-edge);font-size:18px}'; document.head.appendChild(st); }
+  const sg7 = () => { try { return { har: 1, wall: 2, sorag: 3, gates: 4, nashim: 5, nikanor: 6, lishka: 7, yesod: 8 }[D().site] || (D().site ? 9 : 0); } catch (e) { return 0; } };
+  (function loop7(prev) { requestAnimationFrame((now) => { try {
+    if (OLAM) {
+      const d = D(), Xg = d && d.X, walk = phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen, dt = Math.min(0.05, (now - prev) / 1000 || 0);
+      if (Xg && Xg.scene && Xg.camera) {
+        if (!Y7 || Y7.X !== Xg) { if (Y7) Y7.dispose(); Y7 = createYafo7({ X: Xg, floor: (x, z) => { try { const f = globalThis.__OLAM && globalThis.__OLAM.floor(x, z); if (Number.isFinite(f)) return f; } catch (e) { /* */ } return Xg.ground(x, z); } }); }
+        if (!road7 || now - road7.at > 900) { let L = []; try { L = W3.open().erez ? W3.status().ships.filter((q) => q.left > 0) : []; } catch (e) { /* */ } if (/#yafo7\b/.test(location.hash)) L = [{ op: 'try', left: 150000 - (now % 140000), n: 6 }]; L.sort((a, b) => a.left - b.left); road7 = { at: now, sh: L[0] || null }; }
+        const sg = sg7(), sh = sg >= 3 && road7.sh ? { ...road7.sh, left: road7.sh.left - (now - road7.at) } : null;
+        Y7.caravan(sh, now); Y7.shops({ chevel: sg >= 6 && (W4.open().chevel || /#yafo7\b/.test(location.hash)), sid: sg >= 6 && (W4.open().sid || /#yafo7\b/.test(location.hash)) }, dt);
+        const at = walk && !card && !gateEl && !playing ? Y7.where() : null; if (at) { CV.innerHTML = `<i>🌲</i><span>ארזים מיפו בדרך למחסן<small>${sh.n | 0} קורות · עוד ${mmss(sh.left)}</small></span>`; CV.style.display = ''; CV.classList.add('p7'); pin(CV, Xg.camera, at, 64); } else CV.style.display = 'none';
+        if (chip.style.display !== 'none' && chipAtP) { chip.classList.add('p7'); chip.style.animation = 'none'; pin(chip, Xg.camera, [chipAtP[0], (Xg.ground(chipAtP[0], chipAtP[1]) || 0) + 7, chipAtP[1]], 128); }
+      }
+    }
+  } catch (e) { if (!loop7.e) { loop7.e = 1; console.warn('[yafo7]', e && e.message); } } loop7(now); }); })(performance.now());
+  // ── /tzevet-11 ──
   function chipSync() {
     chipAct = null;
     const show = phase() === 'walk' && !U.isHomeOpen() && !U.summaryOpen && !gateEl && !card && !playing;
     if (!show) { chip.style.display = 'none'; return; }
     const J = W4.atJaffa(JAFFA_F)[0];
+    if (OLAM) { const m7 = sg7() || 1, mq = N155.merchAt ? N155.merchAt() : YARDAT; chipAtP = m7 >= 4 && m7 <= 8 ? YARDAT : mq; }   // ── tzevet-11 ── (the cedar yard; before it stands, the merchant's cedars)
     if (J) { chip.className = 'n156-chip'; chipAct = () => goYafo(J.op); chip.innerHTML = `<i>⚓</i><span>רפסודה ביפו! לבדוק את הקורות של השוק<small>בונוס: עד ${W4.n.yafoLv >= 1 ? 2 : 1} 🌲 · לא חובה · עוד ${mmss(J.left)}</small></span>`; chip.style.display = ''; return; }
     try {
       const d = D(), pk = d && d.pack && d.pack.key, st = d && d.state && d.state(), id = st && st.mission, L = d && d.openList ? d.openList() : [];
       const m = (id && L.find((q) => q.id === id)) || null;
-      if (m) for (const mat of ['sid', 'chevel']) { const n = NEED_OF[mat][pk + ':' + m.k]; if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free + t.yard >= n) continue;   /* round 2: the yard counts for work */
-        chip.className = 'n156-chip m'; const kk = m.k; chipAct = mat === 'chevel' ? () => goRope(kk) : () => goQuarryKiln(kk);
+      if (m) for (const mat of ['sid', 'chevel']) { const n = needFor(mat, pk, m); if (!n || !W4.open()[mat]) continue; const t = W4.status(mat); if (t.free + t.yard >= n) continue;   /* round 2: the yard counts for work */
+        chip.className = 'n156-chip m'; const kk = m.k; if (OLAM) chipAtP = mat === 'chevel' ? ROPEWALK : KILN; chipAct = mat === 'chevel' ? () => goRope(kk) : () => goQuarryKiln(kk);
         chip.innerHTML = `<i>${MAT_ICO[mat]}</i><span>${esc(TITLE_M[pk + ':' + m.k] || 'העבודה הקרובה')} צריכה ${n} ${MAT_N[mat]} · במחסן ${t.free}${t.way ? ` · בדרך ${t.way}` : ''}<small>${mat === 'chevel' ? '🪢 נגע כדי לשזור חבל בידיים (חינם) ולחזור לכאן' : '⛏ נגע כדי לחצוב אבן לכבשן (חינם) ולחזור לכאן'}</small></span>`;
         chip.style.display = ''; return; }
     } catch (e) { /* */ }
@@ -364,14 +387,14 @@ function start(g) {
   function manOut() { const gg = gangOf(); const m = man; man = null; if (!gg || !m) return; gg.setRole(m, 'walk'); const p = m.a; gg.walkTo(m, p.x + (p.x > 0 ? -1 : 1) * 24, p.z - 18, 3.4).then(() => gg.remove(m)); }
   const bub = document.createElement('div'); bub.className = 'n154-bub n156-bub'; bub.style.display = 'none'; document.body.appendChild(bub);
   bub.addEventListener('click', () => { const E = W4.current(); if (!E) { bub.style.display = 'none'; return; } snd('tap'); bub.style.display = 'none'; showCard(E); });
-  const KIND_N = { opp: 'הזדמנות', field: 'החלטת שטח', look: 'מראה' };
+  const KIND_N = { opp: '', field: 'החלטת שטח', look: 'מראה' };
   const surplus = () => Math.max(0, (() => { try { return N154.stat().free; } catch (e) { return 0; } })() - keepStone());
   function showCard(E) {
     closeCard(); bub.style.display = 'none';
     card = document.createElement('div'); card.className = 'n154-msg';
     const sh = E.ev && E.ev.ship ? W3.status().ships.find((x) => x.op === E.ev.ship) : null;
     card.innerHTML = `<div><div class="hd">⚓ ${esc(E.from)} <b>${KIND_N[E.kind] || ''}</b></div><h3>${esc(E.t)}</h3>${sh ? `<div class="src">הרפסודה: עוד ${mmss(sh.left)} עד ההר</div>` : ''}<div class="src">${esc(E.src)}</div>
-      <div class="row">${E.a.map((A, i) => { const why = W4.reqWhy(A, { surplus: surplus() }); const oc = outcome(A); return `<button data-i="${i}" ${why ? 'class="off" style="opacity:.5"' : ''}>${esc(A.n)}${oc ? `<br><small class="n156-oc">${esc(oc)}</small>` : ''}${why ? `<br><small style="font-size:11px">${esc(why)}</small>` : ''}</button>`; }).join('')}<button class="no" data-i="-1">לא עכשיו<br><small class="n156-oc">${E.kind === 'opp' && !(E.ev && E.ev.back) ? 'ההצעה תחזור פעם אחת בסבב הבא' : 'בלי קנס'}</small></button></div></div>`;
+      <div class="row">${E.a.map((A, i) => { const why = W4.reqWhy(A, { surplus: surplus() }); const oc = outcome(A); return `<button data-i="${i}" ${why ? 'class="off" style="opacity:.5"' : ''}>${esc(A.n)}${oc ? `<br><small class="n156-oc">${esc(oc)}</small>` : ''}${why ? `<br><small style="font-size:11px">${esc(why)}</small>` : ''}</button>`; }).join('')}<button class="no" data-i="-1">לא עכשיו</button></div></div>`;
     document.body.appendChild(card);
     card.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-i]'); if (!b) return;
@@ -379,6 +402,7 @@ function start(g) {
       if (i < 0) { snd('tap'); closeCard(); bubSync(); return; }
       const r = W4.answer(i, { surplus: surplus() }); if (!r.ok) { snd('creak'); toast(r.why || 'אי אפשר עכשיו', '#FFA23A'); return; }
       closeCard(); manOut(); persist(); snd('coin', 2); bars();
+      try { const q = r.got.find((x) => x.k === 'land'); if (q && N154.carryIn) N154.carryIn(q.n, q.mat === 'erez' ? 'log' : q.mat === 'even' ? 'stone' : q.mat === 'chevel' ? 'rope' : 'basket'); } catch (e2) { /* the store has it anyway */ }
       const L = r.got.filter((x) => x.k === 'land'), later = r.got.find((x) => x.k === 'later'), sp = r.got.find((x) => x.k === 'split'), dl = r.got.find((x) => x.k === 'delay'), bet = r.got.find((x) => x.k === 'bet'), look = r.got.find((x) => x.k === 'look');
       toast(L.length ? L.map((x) => `+${x.n + (x.y | 0)} ${MAT_ICO[x.mat]}`).join(' · ') + ' למחסן ההר' : sp ? `⚓ הרפסודה ממשיכה בזמן · ${sp.n} 🌲 רטובות מגיעות אחרי העבודה הבאה` : later ? `${later.n} ${MAT_ICO[later.mat]} אם העבודה הבאה תקבל ${'★'.repeat(LATER_STARS)} ומעלה` : dl ? `⚓ הרפסודה עוגנת: +${dl.min} דקות, הכול בטוח` : bet ? `🌊 ממשיכים! עבודה של ★★ ומעלה שומרת על כל הקורות` : look ? '✨ הדגל החדש יתנופף על הרפסודות' : '✓');
     });
@@ -388,7 +412,7 @@ function start(g) {
     const E = W4.current(), show = !!E && !card && !gateEl && !playing && phase() === 'walk' && !U.isHomeOpen();
     if (!show) { bub.style.display = 'none'; return; }
     if (!man) manIn();
-    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '⚓'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] || ''} · נגע לשמוע</small></span>`;
+    bub.innerHTML = `<i>${E.kind === 'look' ? '🎨' : E.kind === 'field' ? '⚠️' : '⚓'}</i><span>${esc(E.from)}<small>${KIND_N[E.kind] ? KIND_N[E.kind] + ' · ' : ''}נגע לשמוע</small></span>`;
     bub.style.display = '';
   }
   function seaShip() { const s = W3.status().ships.find((x) => x.f < JAFFA_F && x.left > 0); return s ? s.op : null; }
@@ -420,10 +444,11 @@ function start(g) {
     } catch (e) { if (!loopErr) { loopErr = 1; console.warn('[n156] loop', e && e.message); } }
   }, 1000);
 
-  setTimeout(() => {
+  setTimeout(function links(n) {
     const h = (typeof location !== 'undefined' && location.hash) || '';
+    if (/#(boq|yafo|rope|lime|sea)156/.test(h) && phase() !== 'walk' && (n | 0) < 80) { setTimeout(links, 500, (n | 0) + 1); return; }   // (the opening film closed the window again)
     if (/#boq156/.test(h)) N155.side('boq');
-    if (/#yafo156/.test(h)) goYafo(null);
+    if (/#yafo156/.test(h)) { if (W4.atJaffa(JAFFA_F).length) goYafo(null); else sheet('yafo', W4.n.yafoLv, 'נמל יפו · בודקים את הקורות'); }
     if (/#rope156/.test(h)) goRope(null);
     if (/#lime156/.test(h)) N155.side('store');
     if (/#sea156/.test(h)) tryMessenger(true);

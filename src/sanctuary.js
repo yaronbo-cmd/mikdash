@@ -151,7 +151,7 @@ function menorahGeos(style) {
     put(new THREE.SphereGeometry(0.085, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.4, 0.75, 1).translate(d, TOP - 0.03, 0));
     put(new THREE.TorusGeometry(0.08, 0.011, 5, 16).rotateX(Math.PI / 2).scale(1.4, 1, 1).translate(d, TOP - 0.03, 0));
     put(new THREE.CylinderGeometry(0.022, 0.034, 0.1, 8).rotateZ(Math.PI / 2 * -dir).translate(d + dir * 0.14, TOP - 0.026, 0));
-    flames.push([d + dir * 0.19, TOP + 0.01]);
+    flames.push([d + (kelimOn() ? 0 : dir * 0.19), TOP + 0.01]);   // ── tzevet-10 ── (the Meshy cups have no spout: the flame burned beside its cup, in the air between two branches)
   }
   return { gold: gold.map(clean), flames };
 }
@@ -695,9 +695,9 @@ export function createSanctuary(ctx) {
   function applyDoors() {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0);
     const v = S.doorsShow, vo = clamp(v * 1.25, 0, 1), vi = clamp(v * 1.25 - 0.25, 0, 1);   // the outer pair leads a little
-    const ease = (t) => t * t * (3 - 2 * t);
+    const ease = (t) => t * t * (3 - 2 * t), L2 = S.lrShow;   /* (bodkim 21: two men, a leaf each: [north, south] when each leaf goes by its own pusher) */
     LEAVES.forEach(([hx, hz, a0, a1], i) => {
-      const t = ease(i < 2 ? vo : vi);
+      const u = L2 ? L2[hz < 0 ? 0 : 1] : 0, t = ease(L2 ? clamp(u * 1.25 - (i < 2 ? 0 : 0.25), 0, 1) : i < 2 ? vo : vi);
       q.setFromAxisAngle(Y, lerp(a0, a1, t)); p.set(hx, FLOOR + 0.05, hz);
       m.compose(p, q, s); doors.setMatrixAt(i, m);
     });
@@ -826,12 +826,12 @@ export function createSanctuary(ctx) {
   }
   function updateFlames() {
     for (let l = 0; l < 7; l++) {
-      const P = FP[l], L = S.lampShow[l];
+      const P = FP[l], L = S.lampShow[l], M = PL.MENORAH, lx = -Math.sign(Math.round((P.x - M.x) * 10)) * 0.055, lz = -Math.sign(Math.round((P.z - M.z) * 10)) * 0.055;   // (every flame leans to the middle lamp: "אל מול פני המנורה יאירו שבעת הנרות")
       for (let j = 0; j < NF; j++) {
         const i = l * NF + j, s = fl.seed[i], ph = time * (7 + s * 5) + s * 40;
-        fl.pos[i * 3] = P.x + Math.sin(ph) * 0.012; fl.pos[i * 3 + 1] = P.y + 0.07 + j * 0.035 + Math.sin(ph * 1.3) * 0.01; fl.pos[i * 3 + 2] = P.z + Math.cos(ph * 0.9) * 0.012;
+        fl.pos[i * 3] = P.x + lx * j + Math.sin(ph) * 0.012; fl.pos[i * 3 + 1] = P.y + 0.07 + j * 0.035 + Math.sin(ph * 1.3) * 0.01; fl.pos[i * 3 + 2] = P.z + lz * j + Math.cos(ph * 0.9) * 0.012;
         fl.size[i] = L * (0.34 - j * 0.05) * (0.9 + 0.1 * Math.sin(ph * 2.1));
-        fl.alpha[i] = L > 0.01 ? 0.85 - j * 0.12 : 0;
+        fl.alpha[i] = L > 0.01 ? (0.85 - j * 0.12) * Math.min(1, L * L * 1.6) : 0;
       }
     }
     const A = flG.attributes; A.position.needsUpdate = A.size.needsUpdate = A.alpha.needsUpdate = true;
@@ -1243,6 +1243,7 @@ export function createSanctuary(ctx) {
 
   /* ───────── the eye inside: daylight dimmed, exposure up, a wider lens ───────── */
   function applyEye() {
+    { const z = globalThis.__DOOR_SOFT ? 1 : 0; if (z !== S.doorSoft) { S.doorSoft = z; doorMat.roughness = z ? 0.46 : 0.2; doorMat.normalScale.setScalar(z ? 0.4 : 1.5); doorMat.emissive.set(z ? '#5A3E0E' : '#2E1C03'); } }   // (27.12: from inside, the lamps on the hammered gold glared like lava)
     const T = ctx.getTime ? ctx.getTime() : null;
     if (T && ctx.hemi) {
       if (S.inK > 0.001 || S.lastIn) {
@@ -1256,7 +1257,7 @@ export function createSanctuary(ctx) {
     }
     // (the world's lens is long; in a 20-amah room it would see one vessel at a time)
     if (S.fovK > 0.001 || S.fovSet) {
-      const f = lerp(baseFov, camera.aspect < 1 ? 64 : 50, S.fovK);
+      const f0 = lerp(baseFov, camera.aspect < 1 ? 64 : 50, S.fovK), z9 = globalThis.__LENS_IN || 1, f = z9 === 1 ? f0 : 2 * Math.atan(Math.tan(f0 * Math.PI / 360) / z9) * 180 / Math.PI;   // (__LENS_IN: a work inside brings the lens nearer, h160 nerot)
       if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); }
       S.fovSet = S.fovK > 0.001;
     }
@@ -1272,7 +1273,8 @@ export function createSanctuary(ctx) {
     for (let i = 0; i < 7; i++) S.lampShow[i] = ap(S.lampShow[i], S.lamps[i], 3.5);
     const c0 = S.coalsShow; S.coalsShow = ap(S.coalsShow, S.coals, 2); if (c0 !== S.coalsShow) applyVessels();
     const d0 = S.doorsShow; if (S.doorsShow !== S.doors) { const d = S.doors - S.doorsShow; S.doorsShow = Math.abs(d) < 0.002 ? S.doors : S.doorsShow + Math.sign(d) * Math.min(Math.abs(d), dt / 1.8); }
-    if (d0 !== S.doorsShow) applyDoors();
+    let lr = false; if (S.lr) for (let i = 0; i < 2; i++) { const d = S.lr[i] - S.lrShow[i]; if (d) { lr = true; S.lrShow[i] = Math.abs(d) < 0.002 ? S.lr[i] : S.lrShow[i] + Math.sign(d) * Math.min(Math.abs(d), dt / 1.4); } }
+    if (d0 !== S.doorsShow || lr) applyDoors();
     let pc = false;
     for (const k of ['outer', 'inner']) { const t0 = S.parShow[k]; if (t0 !== S.par[k]) { const d = S.par[k] - t0; S.parShow[k] = Math.abs(d) < 0.002 ? S.par[k] : t0 + Math.sign(d) * Math.min(Math.abs(d), dt / 2.2); pc = true; } }
     if (pc) applyParochot();
@@ -1317,7 +1319,7 @@ export function createSanctuary(ctx) {
     setLamps(levels) { if (!Array.isArray(levels)) levels = new Array(7).fill(+levels || 0); for (let i = 0; i < 7; i++) S.lamps[i] = clamp(+levels[i] || 0, 0, 1); },
     setGoldAltar({ coals, smoke: s } = {}) { if (coals !== undefined) S.coals = coals ? (coals === true ? 1 : clamp(+coals, 0, 1)) : 0; if (s !== undefined) S.smoke = clamp(+s || 0, 0, 1); },
     setParochot({ outer, inner: inn } = {}) { if (outer !== undefined) S.par.outer = clamp(+outer || 0, 0, 1); if (inn !== undefined) S.par.inner = clamp(+inn || 0, 0, 1); },
-    setDoors(v) { S.doors = clamp(+v || 0, 0, 1); },
+    setDoors(v, w) { if (w == null) { S.lr = S.lrShow = null; S.doors = clamp(+v || 0, 0, 1); return; } const a = clamp(+v || 0, 0, 1), b = clamp(+w || 0, 0, 1); if (!S.lr) S.lrShow = [S.doorsShow, S.doorsShow]; S.lr = [a, b]; S.doors = (a + b) / 2; },
     setBread(state) { S.bread = state === 'empty' ? 'empty' : 'full'; applyVessels(); },
     setBezichin(on) { S.bez = !!on; applyVessels(); },
     highlight, focus, pick, update,
@@ -1338,4 +1340,17 @@ export function createSanctuary(ctx) {
     _dbg: { inner, innerK, doors, parochot, vessels, light, flames, smoke, S, U, UV, refreshVisibility, PATH },
   };
   return api;
+}
+
+/** ── tzevet-9 ── the House's own showbread for an act: `one()` = a single loaf (lies on y 0, open to ±x), `stack(i)` = six loaves of
+ *  stack i (0 west, 1 east) in the table's own frame, `cup(i)` = its bazich with the frankincense */
+export function breadParts() {
+  const sh = shulchanGeos(), mat = new THREE.MeshStandardMaterial({ color: '#C98F4E', roughness: 0.85 }), gold = new THREE.MeshStandardMaterial({ color: '#E0B040', roughness: 0.32, metalness: 0.85 }), lev = new THREE.MeshStandardMaterial({ color: '#EDE4CC', roughness: 0.8 });
+  const M = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = true; return o; };
+  return {
+    one() { return M(loafGeo(0.96, 7 / 24, 0.075, 0.81), mat); },
+    stack(i) { return M(mergeGeometries(sh.bread.slice(i * 6, i * 6 + 6).map(clean)), mat); },
+    cup(i) { const g = new THREE.Group(); g.add(M(sh.bez[i * 2], gold), M(sh.bez[i * 2 + 1], gold), M(sh.lev[i], lev)); return g; },
+    sites: sh.loaves,
+  };
 }

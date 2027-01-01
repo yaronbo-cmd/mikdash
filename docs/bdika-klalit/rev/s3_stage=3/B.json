@@ -1,0 +1,245 @@
+{
+  "row": "s3:stage=3",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (עכבר = אצבע אחת: גרירה בחצי שמאל מכוונת, לחיצה בחצי ימין או בכפתור נועצת)", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:626-656 | code:src/game/h139/act3d.js:107-116" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בהליכה); בתוך עבודה הגלגלת עובדת רק לפי הקוד: src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; תפריט הדפדפן חסום בעבודה: code:src/game/h139/act3d.js:158; המבט חסום בשכבת act3d (shared.md §2)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space].reacted=false | code: אין keydown בשלב 3 מלבד Esc במבט העל director.js:399" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (ג'ויסטיק 'גררו כאן כדי ללכת' לעכבר) | still:pc/07-stage-20s.jpg (כפתור מגע עגול 'נועצים')" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל מקום (גלגלת, צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (גלגלת בהליכה) | measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=true, stateKept=true | צביטה בתוך עבודה חסומה בשכבת act3d (shared.md §2, static)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:בדיקות השליטה נעשו רק במצב הליכה (st.act=null); לא נבדק בתוך עבודה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (הבד האדום מחוץ לפריים, המוט חתוך למעלה) | still:phone/05-stage-20s.jpg (המוט לא נראה בכלל) | code:src/game/h145/act-gvul.js:326-327" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: אין רצף פריימים בתוך מגע" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h145/act-gvul.js:290 (wave עם wide view) ו-lineLook :302; לא נראה בצילום" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (אין כוהן בפריים העבודה)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: אין צילומי פעולה; החלקים מונחים לפי מודל קו ולא פיזיקה" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:326 (המוט מוחזק 3 יחידות באוויר עד הנעיצה, בלי דמות שמחזיקה) | still:pc/07-stage-20s.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h145/act-gvul.js:687 (הקורה מאחרת 150ms אחרי היד); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:164-172 (פין בלי כיוון = 10 נקודות, העבודה ממשיכה) | code:src/game/h145/plan3.js:150-162 (done מקבל כל מספר כוכבים ופותח את הבא) | code:act-gvul.js:649,672 (לחיצה כפולה נספרת פעמיים)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg | still:pc/07-stage-20s.jpg (רצפת העזרה, החומה, קו הטבעת) | code:src/game/h145/world3.js:253" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h145/world3.js:263 (נבנה מהשמירה), pack3.js:70 rest | code:src/game/index.js:217 (הקישור #stage=3 מוחק את השמירה בכל טעינה) | אין צילום אחרי טעינה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h145/world3.js:208,212 (מוטות המטרה ומוט הסגירה יורדים רק בסוף השלב כולו, לא בסוף כל משימה) | code:world3.js:231-238,278-283 (שרטוט הזהב לא יורד לעולם) | אין צילומי סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "measure:edge.skipped='a whole-stage row'" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:164-172,649 (לחיצה כפולה על הפין: lock פעמיים, X.hit פעמיים) | code:plan3.js:101 (עבודה שהסתיימה לא נפתחת שוב, ולכן אין תגמול כפול מביקור חוזר)" }
+      ]
+    },
+    "16": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "fail", "evidence": "code:src/game/h145/act-gvul.js:649 + :164-172 (אין שמירה מפני נעילה שנייה בתוך 900ms) | code:act-gvul.js:672 + :207 (לחיצה כפולה על 'דוחפים' ברמה א: headPin פעמיים, onDone פעמיים, שתי קורות במקביל) | code:src/game/h139/act3d.js:107-113 (אין debounce)" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "measure:edge.skipped | code:src/game/index.js:217 (בקישור #stage=3 רענון מוחק הכול)" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:exploit.skipped='a whole-stage row'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "לחיצה כפולה על הפין או על 'דוחפים' נספרת פעמיים ומריצה את ההמשך פעמיים",
+      "dim": 16, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:649 (claim: C.step==='aim' && onR → lock, בלי בדיקת B.locked)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:164-172 (lock לא משנה את C.step; X.hit, S.score.push ו-later(900, frameStart) רצים שוב)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:672, 197-207 (pressLayer ברמה א משאיר C.step='layer' 500ms; לחיצה שנייה מתזמנת headPin ו-onDone שוב → wave ו-go(gi+1) פעמיים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113 (אין חסימה של הקשה שנייה)" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ פעמיים מהר על הפין. הוא מקבל את הנקודות פעמיים, ושתי מסגרות נבנות, אחת מהן יתומה. בכפתור הדחיפה אפילו שתי קורות מתחילות יחד, והעבודה עלולה להיתקע או להיראות שבורה.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "בכל מעבר שלב בעבודה להחליף את C.step מיד (למשל 'locking', 'pressing') לפני כל later(). אפשר גם לחסום ב-act3d הקשה שנייה על אותו כפתור בתוך 250ms.",
+      "retest_he": "לחיצה כפולה מהירה (פחות מ-100ms) על 'פין' ועל 'דוחפים' ברמה א: נקודה אחת, מסגרת אחת, קורה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בעבודה הראשונה המטרה לא בפריים: הבד האדום מחוץ למסך, ובטלפון גם המוט",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (המוט נחתך בראש המסך, אין בד אדום)" },
+        { "type": "still", "ref": "phone/05-stage-20s.jpg עד phone/08-stage-90s.jpg (אין מוט בפריים)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:326-328 (המוט מורם ל-y+3, הבד ב-3.5 מעליו; המצלמה במרחק 9 מכוונת ל-y+2)" }
+      ],
+      "child_impact_he": "ההוראה היא 'מוט המטרה, עם הבד האדום'. הילד לא רואה שום בד אדום, ובטלפון גם לא רואה מוט. הוא לא יודע במה מדובר ולמה ללחוץ.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לכוון את הצילום של plantThen כך שכל המוט והבד בפריים (להתרחק או להנמיך את המוט לפני הנעיצה) ולסמן את הסימן על הרצפה בבירור.",
+      "retest_he": "צילום בשלב 'mast' ב-1600×900 וב-800×360: המוט, הבד האדום והסימן על הרצפה כולם בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, בהליכה, אין זום, אין מבט סביב ואין מקלדת",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved=0" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg, pc/06-after-keys.jpg (זהים ל-02)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלגל, גורר בכפתור ימני ולוחץ WASD, ושום דבר לא קורה. כדי ללכת הוא צריך לגרור בעכבר ג'ויסטיק של טלפון. זה לא מרגיש כמו משחק מחשב.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:11,118,209 (twin פועל בכל מחשב; אין wheel) | src/main.js:434-439 (twinCam מכבה את הזום של OrbitControls)",
+      "fix_he": "במצב twin להוסיף גלגלת לזום של מצלמת המעקב, גרירה בכפתור ימני למבט סביב, ו-WASD או חצים להליכה.",
+      "retest_he": "באותה בדיקת שליטה במחשב: zoomOutWorks=true, lookAroundWorks=true, keys.wasd moved>0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך העבודה אין מקלדת בכלל, ומבט בכפתור ימני וצביטה חסומים בשכבת act3d",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-158 (קנבס מלא מסך עם המחלקה h109-ui)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui), :413 onPtr" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:626-656 (claim לפי חצי מסך בלבד; אין keydown)" }
+      ],
+      "child_impact_he": "באמצע העבודה ילד בטלפון לא יכול לצבוט כדי לראות את העולם, ובמחשב לא יכול להסתכל סביב בכפתור ימני (כללים 53, 61, 66). רק הגלגלת עובדת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "ב-act3d להעביר לבמאי אצבע שנייה (צביטה) ולחיצת כפתור ימני כשה-claim של העבודה לא לקח אותן.",
+      "retest_he": "בשלב 'aim': צביטה בטלפון מגיעה למבט העל, גרירה בכפתור ימני במחשב מזיזה את המבט, והעבודה ממשיכה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מוט המטרה מרחף באוויר בלי אף אחד שמחזיק אותו",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:326 (Mst.G.position.y = y + 3 עד הנעיצה)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (מוט שחור שתחתיתו באוויר מעל הרצפה)" }
+      ],
+      "child_impact_he": "מוט עומד תלוי באוויר ומחכה. זה נראה כמו באג, ולא כמו מוט שמישהו מחזיק לפני הנעיצה (כלל 8).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להראות את הידיים או דמות מחזיקה, או להשכיב את המוט על הרצפה ליד הסימן ולהקים אותו בנעיצה.",
+      "retest_he": "צילום בשלב 'mast': אין חפץ שתחתיתו באוויר בלי תומך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לסיים כל עבודה בלי לכוון: לוחצים על הכפתור הימני שוב ושוב",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:160-172 (פין בלי כיוון = 10 נקודות, ממשיכים)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:197-199 (לחיצה ארוכה דוחפת בכוח: נזק קל, והשכבה נשארת)" },
+        { "type": "code", "ref": "src/game/h145/plan3.js:150-162 (done פותח את העבודה הבאה בכל מספר כוכבים)" }
+      ],
+      "child_impact_he": "ילד שלא מבין או לא רוצה לכוון לוחץ בצד ימין ומתקדם בכל השלב עם כוכב אחד. הקורה העקומה נשארת בעולם, וזה טוב, אבל אין רף שמחייב לכוון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לפי כלל 31: נעילה שבה הבד 'נראה' (10) תיתן 0 נקודות ותבקש עוד ניסיון אחד; או לדרוש לפחות תזוזה אחת של הקורה לפני שהפין זמין.",
+      "retest_he": "רובוט שלוחץ רק בצד ימין: מקבל 0 בקורה ומתבקש לכוון, ולא עובר את השלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שרטוט הזהב לא יורד לעולם, ומוטות המטרה יורדים רק בסוף השלב כולו",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/world3.js:231-238 (goldBuild: חמישה קווים לכל אורך הטבעת, לעולם לא מוסרים)" },
+        { "type": "code", "ref": "src/game/h145/world3.js:278-283 (keepRing3 בסוף השלב לא מסיר את הזהב)" },
+        { "type": "code", "ref": "src/game/h145/world3.js:208,212 (המוטות ומוט הסגירה יורדים רק כש-st.ended)" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (קו צהוב על הרצפה)" }
+      ],
+      "child_impact_he": "גם אחרי שכל הסורג עומד נשאר קו צהוב מסביב, וכל השלב עומדים בו תורנים עם בדים. העולם לא נראה גמור (כלל 69 וכלל 9: בלי סימונים צהובים).",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להסתיר את קטע הזהב של כל קבוצה שנבנתה (כמו באיפיון: 'הופכת משרטוט זהב לסורג'), ולהסיר את כולו ואת המוטות שכבר אין להם שימוש בסוף כל משימה.",
+      "retest_he": "צילום מאותה נקודה אחרי משימה ואחרי סוף השלב: אין קו זהב מתחת לסורג שנבנה, ואין מוט שאף עבודה פתוחה לא מכוונת אליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנה שהסתיימה לא נפתחת שוב, ואחרי סוף השלב אין עבודה חופשית",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/plan3.js:101 (canDo מחזיר false לכל עבודה שהסתיימה)" },
+        { "type": "code", "ref": "src/game/h145/plan3.js:134 (pick מרשה עבודה גמורה רק עם st.link, כלומר רק בקישורי הבדיקה)" }
+      ],
+      "child_impact_he": "ילד שרוצה לחזור ולבנות שוב מקטע או לשפר קורה עקומה לא יכול. זה נגד כללים 2, 10 ו-58 (תחנה פתוחה בעולם, עבודה חופשית).",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h109/director.js (open/next מה-pack)",
+      "fix_he": "אחרי done להשאיר כל מקום פתוח לביקור חוזר (תיקון קורה או שכבה), עם ניקוד רק על השיפור ובלי תגמול כפול.",
+      "retest_he": "אחרי gvul1: ללכת שוב לתחנה במזרח, לפתוח אותה, לשפר קורה ולראות שהשיפור נשמר ושלא ניתן תגמול כפול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בקישור #stage=3 כל טעינה מוחקת את השמירה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:216-217 (H12_FULL → store.remove(keyOf()))" }
+      ],
+      "child_impact_he": "אם השלב נשלח לילד בקישור הזה, רענון או סגירת הלשונית מוחקים את כל מה שבנה בשלב 3.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/index.js:217",
+      "fix_he": "למחוק רק בטעינה הראשונה של הקישור (למשל לפי דגל ב-sessionStorage), או לא למחוק אם יש שמירה של שלב 3 בגרסה 3.",
+      "retest_he": "לבנות קורה אחת דרך #stage=3, לרענן, ולראות שהקורה עדיין שם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטיימרים של העבודה רצים בזמן קיר גם כשהמצלמה במבט העל",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:56 (later = setTimeout)" },
+        { "type": "code", "ref": "src/game/h145/act-gvul.js:302-305 (lineLook: 3.2 ו-5.6 שניות)" },
+        { "type": "code", "ref": "src/game/h145/pack3.js:38-42 (הפתיח ב-setTimeout)" }
+      ],
+      "child_impact_he": "מי שיוצא למבט העל באמצע המבט לאורך הקו או הגל מפספס אותו. הרגע הזה הוא התגמול.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/h139/act3d.js (אין שעון עבודה משותף)",
+      "fix_he": "לתזמן לפי S.t בתוך frame(), כך שזמן עוצר כשהבמאי עוצר את העבודה.",
+      "retest_he": "להיכנס למבט העל מיד אחרי סוף קבוצה ולחזור: המבט לאורך הקו מתחיל מההתחלה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.46 מיליון משולשים ו-311 קריאות ציור במחשב, 1.22 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=311, triangles=2457798; [play-mid]: calls=351, triangles=1816222" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=165, triangles=1224684; [play-mid]: triangles=971796" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד זול זה עלול להיות איטי. בלי מכשיר אמיתי אי אפשר לדעת.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי. אם יש האטה: LOD לדמויות ולמבני העולם הרחוקים.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בשלב 'mast' ובגל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שאריות שקופות לאורך הקו (כנראה הסורג הישן שנחתך) וכתמים מטושטשים ליד דמויות",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (לוחות שקופים ועמודים חיוורים לאורך הקו הצהוב)" },
+        { "type": "still", "ref": "pc/02-ready.jpg (כתמים חצי שקופים ליד שלוש הדמויות מימין)" },
+        { "type": "guess", "ref": "src/game/h145/world3.js:240-251 (siteHoles חותך את הסורג הישן ברצועה של 0.75)" }
+      ],
+      "child_impact_he": "רואים 'רוחות' של סורג וכתמים בעולם. זה נראה כמו באג.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה הלוחות השקופים. אם זה הסורג הישן, להסתיר אותו לגמרי ברצועה רחבה יותר.",
+      "retest_he": "צילום של אותו מקום: רצפה נקייה לאורך הקו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מבנה הנתונים טוב: העולם נבנה מהשמירה בכל חצי שנייה, כל קורה נשמרת בזווית שבה ננעלה, והמוטות מוסרים בסוף השלב (world3.js:206-219, 263). אין שגיאות קונסול.",
+    "worst": "לחיצה כפולה על פין או על דחיפה נותנת ניקוד כפול ומריצה את ההמשך פעמיים. בנוסף, בעבודה הראשונה הבד האדום שעליו מדברת ההוראה בכלל לא בפריים.",
+    "prototype": "במחשב: הליכה בג'ויסטיק של טלפון, אין גלגלת, אין מקלדת, וכפתורי מגע עגולים. מוט שחור תלוי באוויר וקו צהוב שלא יורד לעולם.",
+    "needs_live": [
+      "משקל הקורה (150ms אחרי היד) והאם הכיוון בעכבר נוח",
+      "האם הלחיצה הכפולה באמת שוברת את העבודה או רק מכפילה ניקוד (רובוט: double-click על 'פין')",
+      "זום בגלגלת בתוך עבודה וחזרה לעבודה בלי לאבד מצב",
+      "המבט הרחב והגל בסוף קבוצה: האם המצלמה חלקה",
+      "FPS בטלפון אנדרואיד עם 1.2 מיליון משולשים",
+      "רענון ויציאה באמצע עבודה במסלול הרגיל (בלי #stage=3)",
+      "צילומי סוף השלב: מה נשאר בעולם ומה ירד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "שלב 3 עומד בעולם האמיתי ונבנה מהשמירה, אבל השליטה במחשב חלשה (בהליכה אין גלגלת, אין כפתור ימני ואין מקלדת). בקוד יש באג של לחיצה כפולה שנותן ניקוד כפול ומריץ את ההמשך פעמיים. בעבודה הראשונה המטרה לא בפריים, ושרטוט הזהב לא יורד לעולם. לא מאושר."
+}

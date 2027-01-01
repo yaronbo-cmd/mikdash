@@ -1,0 +1,241 @@
+{
+  "row": "s1:stage=1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "itemType_note_he": "שלב שלם: פתיחה (סרט עם חבל וטריז), הליכה, וארבעה משחקוני מיומנות (בקיעה, הובלה, חומה, מילוי) על אותו במאי. נבדק כמשחקון מיומנות.",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליקים לא אובדים)", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h139-rope (כפתור התפריט, הניקוד והמטרה מכוסים בזמן הפתיחה)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (phase=film) | code:src/game/h109/director.js:390-391 (הגלגלת פועלת רק ב-phase==='act')" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0 | code:src/game/h109/director.js:338 (contextmenu נחסם רק ב-act/walk) | code:src/game/h109/director.js:347,452 + src/game/h139/act3d.js:153 (קנבס המשחקון מסומן h109-ui ולכן המבט הימני לא מתחיל)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false | code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-stage-70s.jpg (לוח שליטה בפינה שמאל-למטה וכפתור כלי עגול בימין, מחוות מגע; אין קיצורי מקשים, אין ריחוף עכבר)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false, profiles.phone.controls.zoomOutWorks=false (בפתיחה, עד 90 שניות: src/game/h139/pack.js:197) | code:src/game/h109/director.js:353-391 (בתוך משחקון: גלגלת → מבט על, לא צולם)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.cameraReturned=false, backToWork=null (לא היה זום, אין מה להחזיר)" },
+        { "test_he": "החפץ הפעיל גדול מספיק (סלע ≥30% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/09-stage-70s.jpg (הסלע כ-45% מהרוחב, בלי כוהן) | code:src/game/h139/act3d.js:161 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[left-drag-right-side].change.moved=8.32 — זו תנועת הסרט אחרי מתיחת החבל (src/game/h139/pack.js:72), לא מבט. דורש בדיקה חיה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h165/pack165.js:24-30 (pullView + יומן הבנייה קיימים בקוד); הצילום לא הגיע לסוף אף משימה" },
+        { "test_he": "אין קיר שמסתיר / חיתוך גאומטריה", "result": "fail", "evidence": "still:pc/05-left-drag-right-side.jpg, still:pc/07-stage-20s.jpg (גוש בז' ענק ממלא את חצי המסך העליון מאחורי הטריז ומסתיר את האתר)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח או לצבור ניקוד בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h165/m165-choma.js:113-121,130-136 (הנחה נותנת נקודות, ביטול מחזיר רק את M.pts של המודל) + code:src/game/h139/act3d.js:72 + code:src/game/juice.js:203-207 (הנקודות כבר נכנסו לניקוד הכללי ולדינרים)" },
+        { "test_he": "בפתיחה: ההצלחה הראשונה דורשת את הפעולה", "result": "fail", "evidence": "code:src/game/h139/pack.js:107-109,117 (אחרי 14 שניות כל הקשה בכל מקום מותחת את החבל; אחרי 12 שניות כל הקשה מכה בטריז). בלי ניקוד, לכן קל" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/07-stage-20s.jpg (דמות עומדת מעבר לגוש, לא ברור אם על הקרקע); דורש וידאו" },
+        { "test_he": "התנגשויות לפי הצורה / משקל מורגש", "result": "unknown", "evidence": "guess: האבן התלויה בחומה היא קופסה ומטוטלת בקוד (src/game/h165/act165-choma.js:40,88-90); משקל דורש בדיקה חיה" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg (מבט על ההר, העיר והשרטוט) | code:src/game/h165/act165-choma.js:24 (עמדה מספר הכתובות BOOK)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h165/world165.js:14-46 (מדרגות המחצבה, קטעי הדרך, אבני הערימה נבנים מחדש מהשמירה G.h165) | אין צילום אחרי משימה או אחרי טעינה" },
+        { "test_he": "הכלים, המנופים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:188-191 (סוף משחקון מסיר את כל קבוצת A.G: טריזים, האבן התלויה, הכלים) | code:src/game/h139/pack.js:79 (חבל, יתדות וטריז הפתיחה יורדים אחרי 4 שניות). אין צילום סוף שמאשר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/index.js:191 (#stage=1 מוחק את משבצת השמירה בכל טעינה) + code:src/main.js:979-984 (ה-hash לא מנוקה) → רענון באמצע מחזיר להתחלה" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h165/m165-choma.js:130-136 (הנחה-ביטול-הנחה)" },
+        { "test_he": "מה שנשאר בעולם בנוי ולא קופסאות", "result": "fail", "evidence": "code:src/game/h165/world165.js:21-45 (מדרגות, ריצוף, מזחלת ואבני הערימה הם BoxGeometry בלבד)" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], profiles.pc.pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:edge.skipped='a whole-stage row'" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "fail", "evidence": "code:src/game/index.js:191 (רענון עם #stage=1 מוחק את השמירה) | code:src/game/h139/pack.js:183 (st.intro=1 נשמר לפני הסרט: רענון באמצע הפתיחה בשמירה רגילה מדלג על הצלחת החבל)" },
+        { "test_he": "אין ניקוד או תגמול כפול", "result": "fail", "evidence": "code:src/game/h165/m165-choma.js:130-136 + code:src/game/score.js:52-60 (הניקוד והדינרים נשמרים ולא יורדים)" },
+        { "test_he": "עומס סטטי בתקציב (≤300 קריאות, ≤500 אלף משולשים)", "result": "fail", "evidence": "measure:profiles.pc.load[0].triangles=1984892, calls=165; profiles.phone.load[1].triangles=1056226, calls=112" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בפתיחה אין זום, אין מבט ואין מקלדת: עד 90 שניות שבהן העכבר לא עושה כלום חוץ מקליק שמאלי",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.zoomOut=false; probes[right-drag].change.moved=0; keys[*].reacted=false; כולם ב-st.phase=film" },
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-391 (wheel: if (!act || phase !== 'act') return)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:197 (הסרט עם החבל והטריז נמשך עד 90 שניות)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל את הגלגלת כדי לראות איפה הוא, ושום דבר לא קורה. גם הכפתור הימני לא מסובב. הרגע הראשון במשחק מרגיש נעול.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "לפתוח את הגלגלת, הצביטה והמבט הימני גם בשלב film של הבמאי (או להפוך את החבל והטריז למשחקון רגיל שעובר דרך act).",
+      "retest_he": "#stage=1, בפתיחה כשהחבל מחכה: גלגלת אחורה → מבט על ההר; גלגלת קדימה → חזרה לחבל באותו שלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בכל ארבעת המשחקונים הכפתור הימני לא מסתכל סביב, והלחיצה הימנית נספרת כמגע עבודה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 (קנבס המשחקון בעל class 'h109-ui h139-act' על כל המסך)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347,452 (hudEl → return לפני lookCandidate, לכן המבט הימני לא מתחיל)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-110 (dn מעביר כל כפתור ל-claim, בלי לבדוק e.button)" }
+      ],
+      "child_impact_he": "ילד בן 12 מנסה לסובב את המצלמה בכפתור ימני כמו בכל משחק מחשב, ובמקום זה הוא תופס את האבן או מניח טריז בטעות.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "ב-act3d: כפתור ימני לא נתפס ע\"י claim אלא מועבר לבמאי כמבט (lookStart); או להוציא את קנבס המשחקון מ-hudEl לגבי לחיצה ימנית.",
+      "retest_he": "בכל אחד מארבעת המשחקונים: גרירה בכפתור ימני מסובבת את המצלמה, האבן לא זזה, ואין תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החומה: הנחה ואז ביטול ואז הנחה שוב נותנים את הנקודות שוב ושוב (וגם דינרים)",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-choma.js:113-121 (אירועי score על הנחה, תנופה וקשר)" },
+        { "type": "code", "ref": "src/game/h165/m165-choma.js:130-136 (undo מוריד רק את M.pts ו-M.max של המודל; חינם, בלי גבול)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:72 (drain → X.hit מיד עם האירוע)" },
+        { "type": "code", "ref": "src/game/juice.js:203-207 + src/game/score.js:52-60 (SCo.add לניקוד הכללי, נשמר; כל 'אבן דרך' נותנת דינר שלא יורד)" },
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:60,78 (הקשה על האבן האחרונה = ביטול)" }
+      ],
+      "child_impact_he": "ילד שמגלה את זה מניח ומבטל את אותה אבן עשרות פעמים ומקבל +20 בכל פעם. הניקוד והדינרים מאבדים משמעות.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/h139/act3d.js:72",
+      "fix_he": "בביטול: להוריד גם מהניקוד הכללי (score.sub) את מה שהאבן הרוויחה, או לתת את הנקודות רק בסוף הנדבך/המשחקון. לבדוק כל מודל עם undo.",
+      "retest_he": "בחומה: הנחה עם קשר, ביטול, הנחה שוב 5 פעמים: הניקוד הכללי עולה פעם אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקנבס של הפתיחה מכסה את כל ה-HUD: אי אפשר ללחוץ על התפריט",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls: 'תפריט', 'gm-sc', 'gm-pill jobs', 'gm-purse' flags=covered, coveredBy=canvas.h109-ui.h139-rope" },
+        { "type": "code", "ref": "src/game/h139/pack.js:59 (canvas על כל המסך, z-index 55, pointer-events:auto)" }
+      ],
+      "child_impact_he": "ילד שרוצה לצאת או לשנות הגדרות בפתיחה לוחץ על ☰ ושום דבר לא נפתח; הקליק הולך לחבל.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להעלות את שורת ה-HUD מעל קנבס המשחקון, או לתת לקנבס pointer-events רק באזור העבודה.",
+      "retest_he": "בפתיחה ובכל משחקון: לחיצה על ☰ פותחת את התפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה ימנית בפתיחה פותחת את תפריט הדפדפן",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338 (preventDefault רק ב-act או walk)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:59-60,128 (לקנבס החבל אין contextmenu)" }
+      ],
+      "child_impact_he": "תפריט 'שמור בשם / בדוק רכיב' קופץ על המשחק. נראה כמו דף אינטרנט, לא משחק.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "לחסום contextmenu בכל שלבי הבמאי (film, walk, act, summary).",
+      "retest_he": "בפתיחה: לחיצה ימנית על המסך לא פותחת תפריט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין מקלדת בכלל: לא הליכה, לא פעולה, לא זום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape — reacted=false, moved=0" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (המקש היחיד: Esc במבט על)" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ WASD או חצים כדי ללכת, ולא קורה כלום. חייב לגרור עיגול בפינה כמו בטלפון.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "WASD/חצים להליכה, +/- לזום, רווח לפעולה העיקרית, Esc לחזרה לעבודה בכל מצב.",
+      "retest_he": "בהליכה: W מקדם את הכוהן; במשחקון: - מרחיק את המצלמה, Esc מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהליכה במחשב הגלגלת לא עושה זום (התאום תופס את המצלמה)",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2: twin.js:11,118,209 פעיל בכל חלון לרוחב ≥640; main.js:434-439 מכבה zoom של OrbitControls; main.js:509 רק מבטל טיסה (לא נבדק ישירות בצילום)" }
+      ],
+      "child_impact_he": "בין המשחקונים, כשהולכים על ההר, אי אפשר להתרחק ולראות לאן ללכת.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/main.js:509",
+      "fix_he": "גלגלת בהליכה משנה את מרחק מצלמת התאום (כמו הצביטה ב-twin.js:410).",
+      "retest_he": "אחרי הפתיחה, בהליכה: גלגלת אחורה מרחיקה, קדימה מקרבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון בדף #stage=1 מוחק את כל השמירה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:191 (H139_FULL → store.remove(keyOf()))" },
+        { "type": "code", "ref": "src/main.js:979-984 (רק #hatzaga/#siyur מנוקים מהכתובת; #stage=1 נשאר)" }
+      ],
+      "child_impact_he": "ילד שנכנס מהקישור, בנה כמה אבנים ורענן את הדף, חוזר לפתיחה עם אפס. אם הקישור הזה מגיע לילדים, זו אבדת התקדמות.",
+      "systemic": true, "layer": "save",
+      "shared_code": "src/game/index.js:191",
+      "fix_he": "אחרי שהדגל נקרא: history.replaceState בלי ה-hash, או למחוק רק בכניסה הראשונה (דגל ב-sessionStorage).",
+      "retest_he": "#stage=1, משימה אחת, רענון: המשימה עדיין גמורה והאבן בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שנשאר בעולם אחרי העבודה הוא קופסאות: מדרגות, ריצוף, מזחלת ו'האבן שלי'",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/world165.js:21-45 (BoxGeometry בלבד, flatShading; המזחלת = קופסה על קופסה; 'האבן שלי' = קופסה עם קו זהב)" }
+      ],
+      "child_impact_he": "התגמול של השלב הוא לראות את מה שבנית בעולם, ומה שרואים הוא שורת קוביות חלקות.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "להשתמש באבני הגזית של החומה (עם שוליים הורדיאניים) ובמזחלת מעץ אמיתית; מדרגות מחצבה עם סימני סיתות.",
+      "retest_he": "צילום מבט על אחרי בקיעה, הובלה וחומה: האבנים נראות כאבן מסותתת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפתיחה כל הקשה במסך מצליחה אחרי 12–14 שניות",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/pack.js:107-109 (late = t > 14: כל לחיצה מותחת), :117 (late אחרי 12 שניות: כל לחיצה מכה בטריז)" }
+      ],
+      "child_impact_he": "ילד בן 13 מבין שאין צורך לכוון; ההצלחה הראשונה לא מרגישה כמו כישור. מכוון (בלי ניקוד), לכן קל.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "במקום הצלחה אוטומטית: להגדיל את היד-רמז ואת אזור המגע בהדרגה.",
+      "retest_he": "בפתיחה, לחיצה רחוקה מהיתד אחרי 20 שניות: יד-רמז גדלה, החבל לא נמתח לבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-2 מיליון משולשים במחשב וכמיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1984892, calls=165, geometries=197, textures=70" },
+        { "type": "measure", "ref": "profiles.phone.load[1].triangles=1056226, calls=112, pixelRatio=1.5" }
+      ],
+      "child_impact_he": "פי 2 מהתקציב בטלפון ופי 4 במחשב. בטלפון חלש של ילד זה עלול להיות איטי וחם. לא הוכח.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "LOD לעיר ולצמחייה, איחוד גאומטריות; למדוד מה מחזיק את המשולשים.",
+      "retest_he": "renderer.info.render.triangles ≤ 500 אלף בטלפון בפתיחה, ו-FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הסרת הכלים בסוף כל משחקון מסודרת בקוד (act3d.js:188-191), אין שגיאות קונסול, והסלע בעבודה גדול וברור (pc/09).",
+    "worst": "במחשב השליטה חלשה: בפתיחה אין זום ואין מבט, במשחקונים הכפתור הימני לא מסתכל, אין מקלדת; ובחומה אפשר לצבור ניקוד בלי סוף בהנחה וביטול.",
+    "prototype": "מה שנשאר בעולם (מדרגות, ריצוף, מזחלת, ערימה) הוא קופסאות; ה'עולם' מאחורי הטריז הוא גוש בז' חלק שממלא חצי מסך (pc/05).",
+    "needs_live": [
+      "תפריט הדפדפן בלחיצה ימנית בפתיחה",
+      "האם הגלגלת בתוך משחקון באמת מגיעה למבט על וחוזרת לאותו מצב",
+      "המצלמה לא זזה מתחת לאצבע בגרירות",
+      "משיכה לאחור ויומן הבנייה בסוף אזור",
+      "ההתקדמות נשארת אחרי טעינה (בלי #stage=1)",
+      "FPS בטלפון אנדרואיד עם 1 מיליון משולשים",
+      "האם המשחקון הראשון (בקיעה) באמת התקדם: הצילומים 08–10 זהים, הרובוט לא הפעיל אותו"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במחשב השליטה במצלמה שבורה בחלק גדול מהשלב: בפתיחה אין זום ואין מבט, ובמשחקונים הכפתור הימני לא מסתכל ואין מקלדת. בחומה יש ניצול שנותן ניקוד ודינרים בלי סוף, ורענון בדף השלב מוחק את השמירה. הכלים כן יורדים בסוף כל משחקון לפי הקוד, אבל מה שנשאר בעולם הוא קופסאות."
+}

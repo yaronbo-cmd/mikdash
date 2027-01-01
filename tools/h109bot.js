@@ -636,7 +636,7 @@
     // the same frames (mouse: one after the other inside 1.2 s). __BOT.bad 'tooth' (wicketN: the left ring forced ahead: −20), 'alone'
     // (wickets: the north locked alone, turned back a quarter, then both together)
     h6wicket(a) {
-      const bad = B.bad || '', has = (k) => bad.split(',').includes(k), K = B.k, R0 = 70;
+      const bad = B.bad || '', has = (k) => bad.split(',').includes(k), K = B.k, R0 = a.c && a.c.L && a.c.R ? Math.min(70, Math.max(20, 0.42 * Math.abs(a.c.L[0] - a.c.R[0]))) : 70;   // (inside its own half: the nearest ring is the one meant)
       if (a.phase !== 'turn') { if (a.phase === 'locked' && !K.lockShot) { K.lockShot = 1; return { wait: 300, shot: a.id + '-locked' }; } return { wait: 300 }; }
       if (!K.startShot) { K.startShot = 1; return { wait: 200, shot: a.id + '-start' }; }
       const arc = (key, c, d, ms) => { const a0 = K['ang' + key] || 0, n = Math.max(3, Math.ceil(Math.abs(d) / 0.35)), P = []; for (let k = 0; k <= n; k++) { const t = a0 + d * k / n; P.push([c[0] + R0 * Math.cos(t), c[1] + R0 * Math.sin(t)]); } K['ang' + key] = a0 + d; return { path: P, ms }; };

@@ -1,0 +1,99 @@
+{
+  "row": "s13:sharsheret1", "reviewer": "A", "itemType": "skill",
+  "scores": {
+    "4": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:88-119 (אצבעות על הקנבס; ברמה 1 כל המסך מזיז את היד התחתונה, :85) | still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-chip 34px גובה, מרווחים 2-6px; gm-db 50x44 מרווח 2px (אזור העבודה עצמו גדול: חצי מסך, הצמיד 64dp)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:107 (airY לפי הגרירה, טבעת זהב על החוליה) ו-:162 (המצלמה קפואה מתחת לאגודל); לא צולם בתנועה כי הרובוט שיחק דרך A.feed" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, אין hit; אבל הצביטה גם לא עושה כלום (ראו ממצא זום)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:117 (up → grab) ו-:204 (cancel → grab) | measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 (נמדד אחרי סוף המשחקון, phase=film)" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/02-ready.jpg (הידיים במרכז, שורת ההוראה למטה מכסה רק את הרגליים); guess: חוליה עליונה בטווח (כ-127px מעל היד) קרובה לגלולת המטרה" }
+      ] },
+    "7": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h136/sharsheret.js:184 (13 מילים ברמה 1), :129 (13 מילים בפסגה), :124 (15 מילים) | still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:149 (יד על היד התחתונה, תנועה למעלה 40) ו-:92/:96 (X.hand(null) במגע) | still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h136/sharsheret.js:149 — יש הדגמה רק לטיפוס; לסיבוב בפסגה, לייצוב בצמיד ולהרגעת התנודה (רמות 2-3) אין יד, רק טקסט (:129, :184)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-hit.jpg (בפסגה: קיר וחלון, אין חץ אל העטרה; התווית 'עטרת חלם' מופיעה כשבעיגול חלון לבן ולא עטרה) | code:src/game/h136/sharsheret.js:163-176 (אין רמז כיוון לעטרה)" }
+      ] },
+    "9": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h136/sharsheret-model.js:59 (רחוק מדי: אין טבעת) ו-src/game/h136/sharsheret.js:123 (היד חוזרת עם רשרוש חלש, בלי סימן); ציון 20/10 על תנודה בלי הסבר; רגע הכישלון לא צולם (הרובוט שיחק מושלם, measure:profiles.phone.play.events כולם perfect)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h136/sharsheret-model.js:55-63 (lift שוב מיד, אין נעילה)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "fail", "evidence": "אין טיימר (code:sharsheret-model.js כולו); אבל ברמה 3 חוליה נמעכת = −20 נקודות: code:src/game/h136/kit13.js:16-18, src/game/h136/model.js:36" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "guess: טכנית אין תקיעה ונפילה (sharsheret-model.js:15-16), אבל ברמה 3 'חן' דורשת נדנוד מכוון שלא מוסבר — סכנת תקיעה תפקודית לבן 9; רמות 2-3 לא צולמו (measure:levels skipped)" }
+      ] },
+    "13": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/28-edge-rapid-taps.jpg, still:phone/29-edge-release-mid-drag.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts gm-db 10.5px, 'המטרה' 11px; profiles.phone640.hud gm-db 10px (שורת ההוראה 17px עוברת)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/07-hit.jpg (זוהר לבן מכסה חצי מסך, עיגול דק בהיר על קיר בהיר); still:phone/06-play-end.jpg (+50 על גלולת המטרה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h136/sharsheret.js:56,63 (הרגעה/נדנוד/החטאה = רק צבע החץ: כחול/כתום/אפור); :165 (העיגול רק מצהיב כשהעטרה נקלטת)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "fail", "evidence": "code:src/game/h136/sharsheret.js:174 (העיגול מהבהב 8 החלפות בשנייה ליד אזור 'חן', רמה 3)" }
+      ] },
+    "15": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:184 (טון ענייני); still:phone/28-edge-rapid-taps.jpg ('העטרות!')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h136/sharsheret.js:124,129,184 ('חוליה', 'תנודה', 'החלל', 'נמעכת', 'עטרת חלם' — חלם, טוביה, ידעיה, חן בלי הסבר מי הם); 'פרח כהונה' לא מוזכר לילד" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h136/sharsheret-model.js:8-9 (אין נפילה, אין החלקה); אין קישורים בקוד המשחקון" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "בטלפון אין זום החוצה ואין מבט באגודל ימין בתוך המשחקון", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:206 (wants() תמיד true: כל מגע שייך למשחקון)" }, { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg מול pc/03-wheel-out.jpg (במחשב הגלגלת כן מוציאה)" } ],
+      "child_impact_he": "ילד בטלפון צובט ולא קורה כלום; לא רואה איפה הוא באולם. במחשב זה עובד — חוסר עקביות.", "systemic": false, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:174", "fix_he": "wants() יחזיר false לשתי אצבעות (צביטה) ולגרירה שמתחילה רחוק מהידיים בצד ימין, כך שהבמאי יפעיל זום ומבט.", "retest_he": "צביטה החוצה בטלפון בזמן טיפוס ובפסגה: מבט על ו'חזרה לעבודה' בלי לאבד גובה.", "needs_live": false },
+    { "title_he": "הוראות ארוכות: 13–15 מילים במקום עד 5", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret.js:184" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:129" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:124" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "בן 9 לא קורא שורה של 13 מילים ב-5 שניות; הוא מתחיל לגעת בלי לדעת שצריך לגרור למעלה ולהרים את האצבע.", "systemic": false, "layer": "content",
+      "shared_code": null, "fix_he": "'גררו יד למעלה' בלבד, והיד המונפשת מראה גם את השחרור. שאר ההסברים כהדגמה ולא כטקסט.", "retest_he": "ספירת מילים בכל X.line של המשחקון; ילד בלי הסבר מצליח באחיזה הראשונה עד הניסיון השלישי.", "needs_live": true },
+    { "title_he": "בפסגה אין רמז לאן להסתובב ואיפה העטרה", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-hit.jpg (קיר וחלון לבן בעיגול, התווית 'עטרת חלם' בלי עטרה בפריים)" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:163-176 (אין יד או חץ אל העטרה; היד מוסתרת במגע :92)" }, { "type": "code", "ref": "src/game/h136/sharsheret-model.js:115 (העטרה נקלטת לפי סיבוב בלבד, בלי גובה)" } ],
+      "child_impact_he": "אחרי הטיפוס המבט קופץ לעיניים של הכוהן מול קיר. הילד לא יודע לאן לגרור ומה זה 'עטרת חלם'; כשהשם מופיע הוא רואה חלון ולא עטרה.", "systemic": false, "layer": "hud",
+      "shared_code": null, "fix_he": "חץ בקצה המסך לכיוון העטרה הבאה, יד מונפשת שגוררת הצידה בפסגה, והעטרה כולה בתוך העיגול ברגע הקליטה.", "retest_he": "צילום בפסגה בטלפון: חץ לעטרה גלוי; ברגע הקליטה העטרה בתוך העיגול.", "needs_live": true },
+    { "title_he": "אחיזה שנכשלה לא מסבירה למה", "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret-model.js:59-60 (רחוק מדי או לא גבוה: אין טבעת)" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:123 (back: רשרוש חלש בלבד)" }, { "type": "measure", "ref": "profiles.phone.play.events — רק perfect, רגע כישלון לא צולם" } ],
+      "child_impact_he": "הילד גורר גבוה מדי, משחרר, והיד פשוט חוזרת. אין סימן 'רחוק מדי' ואין צל של החוליה הנכונה; גם ציון 20/10 על תנודה עובר בלי מילה.", "systemic": false, "layer": "feedback",
+      "shared_code": null, "fix_he": "כשהאצבע מעבר לטווח: הטבעת נשארת על החוליה הגבוהה האפשרית באפור ומהבהבת; בשחרור — היד מחליקה אליה, או סימן 'רחוק מדי' קצר. אחיזה לא מושלמת: חץ התנודה מאיר לרגע.", "retest_he": "צילום של גרירה מעבר לטווח ושחרור, ושל אחיזה בתנודה גדולה ברמה 2.", "needs_live": true },
+    { "title_he": "ה-HUD העליון: גופן 10–11px וכפתורים צפופים", "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.texts gm-db font 10.5, gm-k 11; profiles.phone640.hud gm-db font 10" }, { "type": "measure", "ref": "profiles.phone.dom.gaps gm-db gap 2px, gm-chip 34px גובה" } ],
+      "child_impact_he": "תוויות התפריט העליון קטנות מדי לקריאה בטלפון, ואצבע של ילד פוגעת בכפתור הלא נכון.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js", "fix_he": "בזמן משחקון לכווץ את הפס העליון לאייקונים 48px עם מרווח 8px, או להסתיר אותו; תוויות 12px ומעלה.", "retest_he": "מדידת dom ב-800×360 וב-640×360: אין small-font ואין tight-gap.", "needs_live": false },
+    { "title_he": "מונחים לא מוכרים בלי המחשה", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret.js:124,129,184" } ],
+      "child_impact_he": "'חוליה', 'תנודה', 'החלל', 'נמעכת', 'עטרת חלם' — בן 9 לא יודע מי זה חלם ולמה מחפשים עטרה; הסיפור היפה (פרחי כהונה עולים לראות את העטרות) לא מסופר לו.", "systemic": false, "layer": "content",
+      "shared_code": null, "fix_he": "פתיחה של 2 שניות: העטרה מוארת מלמטה + 'טפסו וראו את העטרה'. שמות העטרות עם ציור קטן של העטרה בתווית.", "retest_he": "קריאת כל השורות מול רשימת מילים לבני 8; כל מונח מופיע ליד התמונה שלו.", "needs_live": true },
+    { "title_he": "משוב הרגעה/נדנוד/החטאה רק בצבע", "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret.js:56,63" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:165" } ],
+      "child_impact_he": "ילד שלא מבחין בין כחול לכתום לא יודע אם הגרירה הרגיעה או הגבירה את התנודה.", "systemic": false, "layer": "feedback",
+      "shared_code": null, "fix_he": "להוסיף צורה: החץ מתקצר בהרגעה, מתארך בנדנוד, ואייקון קטן (גל/שקט).", "retest_he": "צילום אחרי הרגעה ואחרי נדנוד בגווני אפור: ההבדל נראה.", "needs_live": false },
+    { "title_he": "הבהוב מהיר של העיגול ליד אזור 'חן'", "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret.js:174 (Math.floor(t*8)%2)" } ],
+      "child_impact_he": "ברמה 3 העיגול באמצע המסך מהבהב 4 פעמים בשנייה — מעייף ולא נעים.", "systemic": false, "layer": "hud",
+      "shared_code": null, "fix_he": "פעימה רכה (שינוי בהירות הדרגתי) במקום הבהוב, עד 2 בשנייה.", "retest_he": "קריאת הקוד ובדיקה חיה ברמה 3.", "needs_live": true },
+    { "title_he": "במחשב ההוראה אומרת 'הרימו את האגודל'", "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-start.jpg" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:184" } ],
+      "child_impact_he": "ילד עם עכבר לא מבין איזה אגודל.", "systemic": false, "layer": "content",
+      "shared_code": "src/game/h113/acts.js:17", "fix_he": "לפי MOUSE: 'שחררו את הכפתור'.", "retest_he": "צילום מחשב: השורה מדברת על עכבר.", "needs_live": false },
+    { "title_he": "ביטול מגע של המערכת משלים אחיזה ונותן נקודות", "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[cancel-mid-action].gained=true, score +40" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:204" } ],
+      "child_impact_he": "התראה שקופצת באמצע גרירה תופסת חוליה בשם הילד. לא מזיק לרוב, אבל זה לא הצעד שהוא בחר.", "systemic": false, "layer": "input",
+      "shared_code": null, "fix_he": "ב-cancel להחזיר את היד לחוליה הקודמת (כמו 'back') ולא לתפוס.", "retest_he": "touchCancel באמצע גרירה: אין hit, היד חוזרת.", "needs_live": false },
+    { "title_he": "ניקוד שלילי על חוליה נמעכת ברמה 3", "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/kit13.js:16-18" }, { "type": "code", "ref": "src/game/h136/model.js:36" } ],
+      "child_impact_he": "הילד רואה −20 ומרגיש עונש; מבחן הפרוטוקול דורש בלי ניקוד שלילי (כלל 31: נכשל = אפס).", "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959", "fix_he": "החוליה נשארת מעוכה בעולם, אבל האחיזה מקבלת 0 ולא מינוס.", "retest_he": "רמה 3: אחיזה בקצה התנודה — 0 נקודות, החוליה מסומנת.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "ברמה 1 כל המסך הוא האגודל: כל גרירה למעלה מזיזה את היד התחתונה, וטבעת זהב מראה איפה תיתפס; אין נפילה ואין עונש (sharsheret.js:85, :156).",
+    "worst": "הפסגה: אחרי הטיפוס המבט קופץ לקיר, אין רמז לאן להסתובב, והשם 'עטרת חלם' מופיע בלי שהעטרה בפריים (phone/07-hit.jpg). ובטלפון אין צביטה לזום.",
+    "prototype": "הסברים בטקסט ארוך במקום הדגמה; משוב הנדנוד הוא חץ DOM דק בצבעים; העטרה היא צורה צהובה עם שיניים וחלונות הם מלבנים לבנים שטוחים (phone/10-burst-hit-3.jpg).",
+    "needs_live": ["האם בן 9 מבין לבד שצריך לגרור למעלה ולשחרר", "נוחות אגודל בגרירה ובפסגה (סיבוב + צמיד בשתי אצבעות)", "האם הרגעת התנודה ברמה 2 מובנת בלי הסבר", "האם 'חן' ברמה 3 פתירה לילד", "תחושת המשקל והתנודה בזמן אמת", "מסך הסיכום מראה 0 נקודות עם 3 כוכבים (phone/29, phone/30) — לבדוק אם זה רק אנימציה", "רמות 2 ו-3 לא צולמו"]
+  },
+  "sources_flags": [
+    { "claim_he": "מיקום העטרות, החלונות והזוהר של 'חן' הם המחשה, ובמשחק אין סימון 'המחשה'", "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; זכריה ו, יד: 'והעטרת תהיה לחלם ולטוביה ולידעיה ולחן בן צפניה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "רמה 1 פשוטה ונוחה במגע: כל המסך גורר את היד, טבעת זהב מסמנת חוליה, אין נפילה. אבל ההוראות ארוכות (13–15 מילים), בפסגה אין רמז לאן להסתובב, כישלון באחיזה לא מוסבר, ובטלפון הצביטה לזום לא עובדת (S1). רמות 2–3 ורגע הכישלון לא צולמו."
+}

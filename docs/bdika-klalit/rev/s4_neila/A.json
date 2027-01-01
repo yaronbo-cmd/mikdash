@@ -1,0 +1,110 @@
+{
+  "row": "s4:neila", "reviewer": "A", "itemType": "skill",
+  "scores": {
+    "4": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בטבעת, בכנף, בנגר), אין כפתורי צד", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:79-89 (btn על חפץ בעולם); still:phone/06-hit.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:51 near(f,btn,60) = רדיוס 60px" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:52-56 רק הטבלה עולה עם האצבע; הכנפיים, המפתחות והטבלה למטה הן הקשה בלבד (up→step)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; still:phone/21-edge-release-mid-drag.jpg" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (יעד המפתחות על גלולת המטרה, y≈81; המפתחות עצמם מתחת לפס ההוראה); code:src/game/h144/act-neila.js:82 (q.y-60); הרמת הטבלה דורשת 160px למעלה מ-y≈175 בטלפון של 360px: code:act-neila.js:53" }
+      ] },
+    "7": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:12 (כל השורות 2-5 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:72 A.hand מצויר בכל פריים עד הסוף; still:phone/20-edge-rapid-taps.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:131 היד רק מקישה למעלה-למטה, אבל הטבעת דורשת גרירה ארוכה למעלה; החץ ⬆ מצויר 40px מעל היעד ונבלע בפס ההוראה: still:phone/02-ready.jpg" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:phone/06-hit.jpg, phone/20-edge-rapid-taps.jpg (טבעת צהובה על החלק הבא)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:12,105 (טבלה, נגר, כנף מערבית/מזרחית, שלשלת, בית המוקד, פתח ניקנור) בלי תמונה" }
+      ] },
+    "9": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:55 גרירה קצרה מדי של הטבעת מאפסת בשקט (ringWant=0) בלי מילה; code:act-neila.js:91-92 כנף 'חורקת' נותנת 20 במקום 40 וניעור, בלי הסבר שהסיבה בכוונון הקודם" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:55 (אפשר לגרור שוב מיד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h144/act-neila.js (אין טיימר ואין X.loss)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[rapid-taps|release-mid-drag|cancel-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "קיים רגע כישלון שמלמד (הפסד מוביל לתוצאה, כלל 31)", "result": "fail", "evidence": "measure:edge.miss (יד שגויה: גרירות ×1.8, הקשות ×4) → driverLog pts 280/280, stars 3; still:phone/24-miss.jpg מראה 3 כוכבים" }
+      ] },
+    "13": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/16-play-end.jpg, phone/20-edge-rapid-taps.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (המטרה 11px, צוותים/מלכים/ספר מידות/היום/הפרויקט 10.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (פס כהה וטקסט בהיר 16px)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:72 (אייקון ⬆/✋/🔑 ויד ליד הטבעת)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:phone/16-play-end.jpg (הבזק זהב גדול בסוף; קצב דורש בדיקה חיה)" }
+      ] },
+    "15": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h144/act-neila.js:12,105" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h144/act-neila.js:12 (נגר, שלשלת, טבלה); still:phone/06-hit.jpg ('הכנף המערבית' כשהכנף נראית מהצד כעמוד דק)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/24-miss.jpg (כרטיס כלי 'קח ביד עכשיו' פנימי, לא קנייה)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "אי אפשר להיכשל: גם יד שגויה מקבלת 3 כוכבים ו'מושלם'", "dim": 9, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "edge.miss.driverLog: pts 280 מתוך 280, stars 3 (גרירות ×1.8, הקשות ×4)" }, { "type": "still", "ref": "phone/24-miss.jpg" }, { "type": "code", "ref": "src/game/h144/act-neila.js:104-108 (stars: 3 קבוע)" } ],
+      "child_impact_he": "הילד מקיש איפה שהטבעת מהבהבת ומקבל 'מושלם' בכל מקרה. אין רגע שבו הוא מבין שעשה משהו טוב יותר או פחות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפוך לפחות צעד אחד לכישור: למשל דחיפת כנף בעוצמה נכונה (חזק מדי = טריקה ושבב, כמו slam ב-act4), והנגר רק אם המפתח הורם עד הסוף. הכוכבים לפי התוצאה.",
+      "retest_he": "להריץ את היד השגויה של הרובוט: צריך פחות מ-3 כוכבים וטעות שנראית בעולם.", "needs_live": false },
+    { "title_he": "גרירה קצרה של הטבעת נעלמת בשקט", "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:55 (ringWant<0.98 → איפוס בלי הודעה)" }, { "type": "code", "ref": "src/game/h144/act-neila.js:53 (נדרשים 160px למעלה)" } ],
+      "child_impact_he": "בצעד הראשון ממש, ילד שגורר קצת ועוזב רואה את הטבלה יורדת ולא יודע למה. בטלפון 360px גובה הוא צריך לגרור כמעט עד ראש המסך.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "סף של כ-90px, הטבלה נשארת חצי למעלה כשעוזבים, וקו מנוקד שמראה עד לאן למשוך.",
+      "retest_he": "גרירה של 80px ועזיבה: הטבלה נשארת וקו מראה כמה חסר; גרירה של 100px מצליחה בטלפון 800×360.", "needs_live": true },
+    { "title_he": "יד הרמז מדגימה הקשה במקום גרירה, ולא נעלמת", "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:131 (A.hand: יד מקפצת במקום)" }, { "type": "code", "ref": "src/game/h144/act-neila.js:72" }, { "type": "still", "ref": "phone/02-ready.jpg (החץ ⬆ נבלע בפס ההוראה)" } ],
+      "child_impact_he": "בעשר השניות הראשונות הילד רואה יד שמקישה על הטבעת, מקיש, ושום דבר לא קורה. החץ למעלה מוסתר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:131",
+      "fix_he": "יד שגוררת בפועל לאורך המסלול (לטבעת ולמפתח), שנעלמת אחרי הצעד הנכון הראשון מכל סוג.",
+      "retest_he": "צילום 'מוכן': היד זזה למעלה לאורך המסלול; אחרי צעד מוצלח אחד היד לא מופיעה שוב באותו סוג צעד.", "needs_live": false },
+    { "title_he": "המפתחות ויעד המגע שלהם מתחת ל-HUD ולפס ההוראה", "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h144/act-neila.js:82 (יעד = הטבלה פחות 60px)" }, { "type": "measure", "ref": "eventLog.inputs[1] הקשה ב-(400,81), בתוך גלולת המטרה [265,58,269,38]" } ],
+      "child_impact_he": "הילד לא רואה את המפתחות. הוא צריך להקיש על הגלולה של המטרה, ובמקום אחר במשחק הקשה שם פותחת תפריט.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:176 (פס ההוראה ב-y=96)",
+      "fix_he": "יעד המפתחות על המפתחות עצמם, ומצלמה שמורידה את הטבלה למרכז-תחתית המסך.",
+      "retest_he": "ב-800×360 וב-640×360: המפתחות והיעד מתחת ל-y=140 ולא חופפים שום HUD.", "needs_live": false },
+    { "title_he": "מונחים בלי המחשה: טבלה, נגר, כנף מערבית, שלשלת", "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:12" }, { "type": "still", "ref": "phone/06-hit.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה נגר או איזו כנף מערבית. הוא מנחש לפי העיגול הצהוב ולא לומד דבר מהמילים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מילים פשוטות ('הבריח', 'הדלת השמאלית') או תווית קטנה בעולם על החפץ ברגע הראשון.",
+      "retest_he": "כל מילה בשורת ההוראה מצביעה על חפץ שמסומן בפריים.", "needs_live": true },
+    { "title_he": "כנף 'חורקת' בלי הסבר למה", "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:91-92 (grind + shake, 20 במקום 40)" } ],
+      "child_impact_he": "הילד מקבל פחות נקודות על דלת אחת ולא מבין שזה בגלל הכוונון במשחקון אחר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "מילה קופצת 'הציר לא מכוון' ליד הציר, והזמנה לחזור לכוונון.",
+      "retest_he": "שמירה עם ציר לא מכוון: מופיעה מילה שמסבירה את החריקה.", "needs_live": false },
+    { "title_he": "טקסט HUD זעיר בנייד (10.5-11px)", "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: המטרה 11px, צוותים/היום 10.5px" } ],
+      "child_impact_he": "תוויות הכפתורים למעלה קשות לקריאה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "מינימום 12px לתוויות.", "retest_he": "meta: אין טקסט מתחת ל-12px.", "needs_live": false },
+    { "title_he": "הטבלה והמפתחות הם קופסאות חשופות", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-neila.js:44-45 (A.box לטבלה ולמפתחות)" }, { "type": "still", "ref": "phone/05-play-early.jpg (המפתחות = מלבן חום)" } ],
+      "child_impact_he": "החפץ שהילד 'לוקח' הוא מלבן חום, לא צרור מפתחות.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "דגם צרור מפתחות על שלשלת וטבלת שיש עם טבעת ממשית.",
+      "retest_he": "צילום 'נוטלים את המפתחות' מראה צרור מזוהה ב-800×360.", "needs_live": false },
+    { "title_he": "אין זום החוצה ואין מבט סביב בנייד בתוך המשחקון", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; [drag-right-half].lookAround=false" }, { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" } ],
+      "child_impact_he": "הילד צובט כדי לראות איפה הוא, ושום דבר לא זז.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:115 (canvas עם touch-action:none תופס את כל המסך)",
+      "fix_he": "להעביר צביטה וגרירה בצד ימין שלא נתפסו ב-claim אל מצלמת העולם.",
+      "retest_he": "צביטה ב-800×360: המצלמה מתרחקת וחוזרת, המצב נשמר.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרצף ברור: עיגול צהוב אחד תמיד על החלק הבא, ושורת הוראה קצרה. אין מצב תקוע.",
+    "worst": "אין אפשרות להיכשל, והצעד הראשון (גרירה ארוכה של הטבעת) מודגם כהקשה ונכשל בשקט.",
+    "prototype": "טבלה ומפתחות כקופסאות, יעד מפתחות מתחת ל-HUD, ו-34 הקשות כמעט זהות על שישה שערים.",
+    "needs_live": ["האם ילד בן 9 מצליח להרים את הטבלה בגרירה בטלפון אמיתי", "נוחות אגודל ליעדים בחלק העליון של המסך", "האם 34 צעדים זהים משעממים", "עוצמת צלילי חריקה/נעילה", "האם הבזק הסוף מסנוור"]
+  },
+  "sources_flags": [
+    { "claim_he": "המפתחות בטבלת שיש עם טבעת בבית המוקד, וכוהנים נועלים את השערים", "rule_or_source": "מדות א, ט (מצוטט בקוד act-neila.js:1); כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "משחקון סיום ברור ונקי ממצבים תקועים, אבל אין בו רגע כישלון: גם יד שגויה מקבלת 3 כוכבים. הצעד הראשון מודגם כהקשה אף שהוא גרירה ארוכה, המפתחות מוסתרים תחת ה-HUD, והמונחים לא מוסברים לילד."
+}

@@ -1,0 +1,198 @@
+{
+  "row": "midrash:tsofe",
+  "reviewer": "A",
+  "itemType": "quiz",
+  "itemType_note_he": "מסך לימוד של בית המדרש: צופה תלת־ממדי בכלים עם סיור נקודות. אין בו שאלות, ניקוד או כישלון במצב הסיור. פירוק והרכבה ושיטות נעולים בשמירה חדשה ולא צולמו.",
+  "scores": {
+    "4": {
+      "score": 5,
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:146-155 (pick רק במצב apart); index.js:180 (בסיור נגיעה בכלי עצמו לא עושה כלום, רק העיגולים הממוספרים מגיבים)" },
+        { "test_he": "יעדי מגע 48px ומעלה, מרווח 8px, בלי חפיפה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls: נקודות 44×44 (העיגול הנראה 26px לפי index.js:25), כפתורי כלים 36 גובה, ✕ 36×40, מרווחים 4px; חפיפה 1/6/7 ו-3/5 (hud.tightGaps)" },
+        { "test_he": "החפץ עוקב אחרי האצבע (גרירה מסובבת)", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg; code:src/game/midrash/tsofe/index.js:169" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "still:phone/03-pinch-zoom-out.jpg (הכלי קטן, אין כרטיס שנפתח); code:index.js:156,170" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag,cancel-mid-drag].stuck.pointersStillDown=0; code:index.js:182 (pointercancel)" },
+        { "test_he": "ה-HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (הכרטיס מכסה כ-40% מימין, אבל המצלמה סובבה והנקודה הפעילה 3 גלויה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הנקודות באמצע המסך והבורר למעלה; דורש טלפון אמיתי" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.dom.texts mv-hint \"גע במספר כדי ללמוד את החלק · גרור לסיבוב, צבוט לזום\" = 11 מילים, 12.5px" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:41,122 (אין יד או הדגמה, רק שורת טקסט); still:phone/01-open.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "code:index.js (אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg: נקודה 1 דהויה (far, שקיפות 0.3) ומוסתרת מתחת לנקודה 7; measure:profiles.phone.dom.controls dot1 coveredBy span. אחרי שנפתח כרטיס יש \"הבא ←\" (still:phone/06-play-mid.jpg), שם זה כן ברור" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:180 (נגיעה בכלי ולא בעיגול: שקט מוחלט, בלי צליל ובלי סימון); index.js:82,84 (נגיעה במצב נעול מחליפה את שורת ההוראה במשפט עם \"בקיא\" ולא מראה איך פותחים)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:index.js:138-139 (הבא, סגור, נגיעה בכל נקודה בכל רגע)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/midrash/tsofe/index.js (אין טיימר, אין ניקוד); index.js:122 \"אין עונש\" בהרכבה" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.nextTapTaken=false, pointersStillDown=0, errors ריקים; code:index.js:180 (נגיעה כפולה מחזירה למבט הראשי)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (כרטיס, ציטוט ו\"הבא ←\" מימין לשמאל); code:index.js:15 direction:rtl" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "pass", "evidence": "measure:profiles.phone.dom.texts (mv-hint 12.5, כרטיס 13.5-17); code:index.js:28 תוויות 12px" },
+        { "test_he": "טקסט הוראה ומידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts mv-hint font=12.5; code:index.js:29-30 גוף הכרטיס 15px, הציטוט 13.5px" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:index.js:19 (.lock opacity .5), index.js:27 (.far opacity .3: מספר אפור על רקע בהיר); still:phone/01-open.jpg נקודות 1, 6, 9" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:index.js:27 (\"ראיתי\" = רק מעבר מזהב לירוק)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/tsofe/index.js (אין הבהוב; רק burst/rays בסוף הרכבה)" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "still:phone/01-open.jpg (שמות הכלים נשברים לשתי שורות אבל לא נחתכים); measure:profiles.phone.dom.overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/06-play-mid.jpg: כרטיס של 6 שורות עם ציטוט קטוע \"זה היסוד\" ... \"זה הסובב\" ...; מכבד את בן ה-13 אבל לא מובן לבן 8-9" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/midrash/tsofe/index.js:129-136 (המצלמה מסתובבת לנקודה, אבל החלק עצמו לא מודגש); code:vessels.js:82,90 (\"מקומו בקודש\" על להבה, \"מקומו בצפון\" על רגלי השולחן); index.js:82 \"בקיא\", כפתור \"שיטות\" בלי הסבר" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/midrash/tsofe/index.js (אין href)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:index.js:122 \"אין עונש\"; still:phone/* אין לחץ" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעשר השניות הראשונות לא ברור מאיפה מתחילים: נקודה 1 דהויה ומוסתרת, ואין יד־רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls: dot '1' class 'mv-dot far', coveredBy span; overlap עם 6 ו-7" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:122 (שורת הוראה של 11 מילים, בלי יד)" }
+      ],
+      "child_impact_he": "ילד בן 9 מחפש את 1 כי זה סיור ממוספר. הוא רואה 7 גדול במקום, 1 שקוף מתחתיו, ושורה קטנה של 11 מילים בתחתית. הוא נוגע במקום אקראי או במזבח עצמו, ולא קורה כלום.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בפתיחה: המצלמה מסתובבת לנקודה 1, הנקודה פועמת ויד מצביעה עליה. שורה אחת: \"גע ב-1\". הנקודה הראשונה לעולם לא בצד האחורי.",
+      "retest_he": "צילום פתיחה בטלפון: נקודה 1 לא דהויה ולא מכוסה, יש יד, השורה עד 5 מילים. נגיעה ראשונה של רובוט ב-1 פותחת כרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה בכלי עצמו לא עושה כלום, רק העיגולים הממוספרים מגיבים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:146-155 (pick רק במצב apart)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:180 (נגיעה קצרה בסיור רק בודקת נגיעה כפולה)" },
+        { "type": "measure", "ref": "eventLog.inputs[0..3].takenByGame=false" }
+      ],
+      "child_impact_he": "הילד נוגע בכבש או בקרן, כי זה מה שהוא רוצה להכיר, ואין תגובה: לא צליל, לא סימון. הוא חושב שהמסך תקוע או שזו תמונה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בסיור: נגיעה בחלק (raycast עם pick הקיים) פותחת את הכרטיס שלו, כמו נגיעה בנקודה. החלק שנבחר מקבל הדגשה קצרה.",
+      "retest_he": "רובוט נוגע במרכז הכבש ובקרן: נפתח כרטיס 8 וכרטיס 5.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יעדי מגע קטנים וחופפים: נקודות 44px עם עיגול נראה של 26px, בורר כלים בגובה 36px, מרווחים של 4px",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts.smallTargets=22, tightOrOverlapping=17" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: 1/6, 1/7, 6/7, 3/5 overlap=true" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:18-20,24-25" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "אצבע של ילד על נקודה 7 פותחת לפעמים את 6 או 1, ובבורר למעלה קל ללחוץ על הכלי הלא נכון או על ✕ במקום \"שיטות\". הוא מקבל משהו אחר ממה שרצה ולא מבין למה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/kit.js:127 (u-btn min 44px)",
+      "fix_he": "נקודות 48px לפחות עם עיגול נראה של 36px; נקודות קרובות מתפצלות או מתקבצות; בורר הכלים 48px גובה עם מרווח 8px; הכפתורים הנעולים לא בשורה הראשית.",
+      "retest_he": "מדידת HUD בטלפון 800×360 ו-640×360: אפס יעדים מתחת ל-48px ואפס חפיפות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שם החלק לא מתאים לחפץ שנוגעים בו: \"מקומו בצפון\" על רגלי השולחן, \"מקומו בקודש\" על להבה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/vessels.js:90 (raglaim, he: 'מקומו בצפון')" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/vessels.js:82 (makom, he: 'מקומו בקודש', להבה על המזבח)" }
+      ],
+      "child_impact_he": "ילד נוגע ברגל של השולחן ומקבל \"מקומו בצפון\". הוא לומד שהרגליים נקראות כך, או לא מבין בכלל מה ראה. בצופה שתכליתו \"זה החלק הזה\" זה מלמד דבר שגוי.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "חלק = חפץ. מקום הכלי בקודש מוצג אחרת: מפה קטנה של הקודש בכרטיס, או חץ צפון על הרצפה, ולא כתווית על רגל או להבה.",
+      "retest_he": "מעבר על כל נקודות 5 הכלים: כל שם הוא שם של מה שהנקודה יושבת עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס הוא חומת טקסט לילד בן 9, והחלק עצמו לא מודגש במודל",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg (6 שורות + ציטוט קטוע עם שלוש נקודות)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:129-136 (רק המצלמה זזה; אין הדגשה של רשת החלק)" }
+      ],
+      "child_impact_he": "\"הסובב\" מוסבר במילים \"יסוד, סובב, מקום הקרנות, מקום הילוך הכהנים\": ארבעה מונחים חדשים כדי להסביר אחד. במודל יש רק עיגול כחול על מדף, כך שהילד לא רואה איזה מהמדפים הוא הסובב.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "החלק הנבחר זוהר או נצבע, השאר מתעמעם. שורה ראשונה קצרה ופשוטה (\"מדף שהכוהנים הולכים עליו מסביב\"); המקור והציטוט מתחת, מתקפלים.",
+      "retest_he": "צילום של כרטיס 3 בטלפון: הסובב מודגש במודל, השורה הראשונה עד 10 מילים בלי מונח חדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה בכפתור נעול נותנת משפט עם \"בקיא\" שמחליף את ההוראה ולא אומר איך פותחים",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:82 'נפתח כשרמה 1 של ״המזבח והכלים״ בקיא'" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:84 'נפתח בדרגה 9, סגן הכהנים'" }
+      ],
+      "child_impact_he": "הילד לוחץ על \"מפורק והרכבה\" (הכי מסקרן), שומע צליל \"לא\", ובשורה הקטנה למטה כתוב משהו על רמה ובקיא. הוראת הסיור נעלמת ולא חוזרת עד שמחליפים מצב.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בועה ליד הכפתור: \"עוד שלב! למד את המזבח והכלים\" עם כפתור שמוביל לשם; ההוראה הקודמת חוזרת אחרי 3 שניות.",
+      "retest_he": "צילום אחרי נגיעה במצב נעול, ואחרי 4 שניות: שורת הסיור חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן בנייד: שורת ההוראה 12.5px, גוף הכרטיס 15px, הציטוט 13.5px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts mv-hint font=12.5" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:29-30,35" }
+      ],
+      "child_impact_he": "בטלפון ביד, השורה שמסבירה מה לעשות היא הטקסט הכי קטן במסך.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "הוראה ותוכן הכרטיס 16px לפחות בנייד; המקור יכול להישאר 13px.",
+      "retest_he": "מדידת HUD בטלפון: smallEssentialText ריק במסך הצופה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "\"ראיתי\" מסומן רק בצבע, ונקודות אחוריות וכפתורים נעולים בניגודיות חלשה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:27 (.seen ירוק, .far opacity .3)" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:19 (.lock opacity .5)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד עיוור צבעים לא יודע מה כבר ראה; נקודות 1 ו-9 כמעט נעלמות על הרקע הבהיר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "וי קטן על נקודה שנראתה; נקודה אחורית מוקטנת ולא שקופה; כפתור נעול עם רקע מלא ומנעול גדול.",
+      "retest_he": "צילום אחרי 3 נקודות: יש סימן צורה ולא רק צבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה אומרת \"צבוט לזום\" ולא מזכירה גלגלת; נגיעה כפולה לחזרה לא מוסברת בשום מקום",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/tsofe/index.js:122,180,183" }
+      ],
+      "child_impact_he": "במחשב אין צביטה, אז ההוראה שגויה. ילד שסובב את הכלי עד שהלך לאיבוד לא יודע שיש דרך לחזור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "הוראה לפי סוג הקלט (גלגלת במחשב, צביטה במגע); כפתור \"מבט ראשי\" קטן או רמז אחרי סיבוב גדול.",
+      "retest_he": "צילום פתיחה במחשב: ההוראה מזכירה גלגלת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הסיבוב באצבע והצביטה עובדים על הכלי עצמו (phone/03, phone/04), ו\"הבא ←\" מסובב את המצלמה לחלק הבא, כך שאחרי הנגיעה הראשונה הסיור זורם.",
+    "worst": "ההתחלה: נקודה 1 דהויה ומוסתרת, אין יד, השורה ארוכה וקטנה, ונגיעה בכלי עצמו לא עושה כלום. ילד בן 9 עלול לא להגיע לכרטיס הראשון.",
+    "prototype": "הכלים בנויים מקופסאות וגלילים חשופים (vessels.js:7-9) והחלק הנבחר לא מודגש; בסוף הסיור יש רק שינוי של שורת הטקסט הקטנה. מבט הפירוק וההרכבה נעול ולא נבדק.",
+    "needs_live": [
+      "האם ילד בן 9 מוצא את נקודה 1 ופותח כרטיס בלי עזרה תוך 10 שניות",
+      "נוחות האגודל בבורר העליון ובכפתורי הכרטיס בטלפון אמיתי",
+      "רגישות הסיבוב (0.011 לפיקסל) והאם הצביטה מרגישה טבעית",
+      "מצב פירוק והרכבה ושיטות (נעולים בשמירה חדשה, לא צולמו)",
+      "האם ילד קורא את הכרטיס או סוגר אותו מיד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך לימוד שבו הסיבוב והזום באצבע עובדים, אבל הכניסה לא מודגמת: נקודה 1 מוסתרת, אין יד־רמז, ונגיעה בכלי עצמו לא מגיבה. יעדי המגע קטנים וחופפים, הכרטיסים כבדים לבן 9, ושני חלקים נקראים בשם שלא מתאים לחפץ. לא מאושר."
+}

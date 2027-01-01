@@ -1,0 +1,209 @@
+{
+  "row": "yom:shift164yom164=rh",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בתחנת היום, התקיעות)", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 | still:phone/07-shift-card.jpg | measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]" },
+        { "test_he": "המטרה של היום (ראש השנה) מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (רק שורה 'השופר באמצע', ואין שופר במשמרת)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (בקוד התקיעות: זמן, יחד, שמאל לפני ימין)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:200-218" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: לא צולם כישלון בתחנה" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:175 (רמה 1: שלוש תקיעות זהות)" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.phone.eventLog.inputs[0].firstFeedback.dWallMs=5 (קריאה בקוד; פיקסלים לא נמדדו)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "unknown", "evidence": "guess: התחנה לא הגיעה לצילום" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (תקיעה מוצלחת)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:283 (solo: רטט בלבד; אין טיפול באירוע tekia)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:55 (A.drain לפי ציון; לא נראה בצילום)" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "pass", "evidence": "code:src/game/h164/pack164.js:458" },
+        { "test_he": "אותה חגיגה לא לכל דבר", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (פתיחת הפשפש: levelUp + רטט [20,40,30] של מושלם)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.*.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ פעיל נפח ומראה תלת־ממדי וחומר מזוהה (השופר והחצוצרות)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:259-265 (קווים ועיגולים דו־ממדיים על קנבס השכבה)" },
+        { "test_he": "אבן, עץ, מתכת, זהב נבדלים", "result": "unknown", "evidence": "still:pc/04-right-drag.jpg (כמעט שחור, אי אפשר לזהות חומר)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/02-ready.jpg (הפשפש: שני משטחים שטוחים חלקים)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (מסך כהה, קו לבן ושני כבשים בקווי מתאר)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (אין כהן נראה) | code:src/game/h164/act-moadim.js:270 (שלושה כהנים עומדים בשורה, בלי אנימציה)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:175-183 (ב: תרועה ושיעור; ג: שמיעה ושלוש סדרות)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:181 (הד הגבעות רק ברמה ב, ברמה ג האוזן לבד)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: מעבר מתקיעה בלי שיעור לשיעור יחסי לתרועה, דורש בדיקה חיה" },
+        { "test_he": "הרמות נגישות לשחקן אמיתי", "result": "fail", "evidence": "code:src/game/h164/cal164.js:62-65 (רק 29 אלול ו-ג תשרי) | code:src/game/h164/plan164.js:49" }
+      ] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:280-281 (bell/fanfare/pop)" },
+        { "test_he": "צליל להצלחה בצעד", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:283 (תקיעה מוצלחת: רטט בלבד)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.phone.eventLog.sounds moment=perfect (perfect, good)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:273 (thud)" },
+        { "test_he": "צליל לסיום נבדל", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:280,290 (fanfare גם ללחיצת אגודל ימין וגם לסיום)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: fanfare על כל לחיצה ימנית, דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142" },
+        { "test_he": "אפשר לחזור לתחנה מתי שרוצים (כלל 2)", "result": "fail", "evidence": "code:src/game/h164/cal164.js:62-65 | code:src/game/h164/pack164.js:162 (בחירה חופשית רק במצב בדיקה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "guess: אין בקוד התחנה דבר שנשאר בעולם אחרי התקיעות" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: הישג 'השופר לבדו' בקוד (plan164.js:26), לא נראה בצילום" }
+      ] },
+    "4": { "score": null, "na_reason_he": "לא באחריותי (בודק א)", "tests": [] },
+    "5": { "score": null, "na_reason_he": "לא באחריותי (בודק ב)", "tests": [] },
+    "6": { "score": null, "na_reason_he": "לא באחריותי (בודק ב)", "tests": [] },
+    "7": { "score": null, "na_reason_he": "לא באחריותי (בודק א)", "tests": [] },
+    "9": { "score": null, "na_reason_he": "לא באחריותי (בודק א)", "tests": [] },
+    "10": { "score": null, "na_reason_he": "לא באחריותי (בודק ב)", "tests": [] },
+    "12": { "score": null, "na_reason_he": "לא באחריותי (בודק ב)", "tests": [] },
+    "13": { "score": null, "na_reason_he": "לא באחריותי (בודק א)", "tests": [] },
+    "15": { "score": null, "na_reason_he": "לא באחריותי (בודק א)", "tests": [] },
+    "16": { "score": null, "na_reason_he": "לא באחריותי (בודק ב)", "tests": [] }
+  },
+  "findings": [
+    {
+      "title_he": "ביום ראש השנה, שחקן חדש לא מקבל את התקיעות בכלל",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn יוצאת לפני שמוסיפים את תחנת היום)" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:115 (שחקן חדש תמיד learn1 ואחר כך learn2)" },
+        { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg (🔥💧🐑 בלי 📯 ובלי שורת 📅)" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg ('היום: ראש השנה. השופר באמצע')" }
+      ],
+      "child_impact_he": "הילד קורא 'השופר באמצע', ואז משחק משמרת לילה רגילה. אין שופר, אין תקיעה. ראש השנה הוא רק שורת טקסט.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "גם במשמרת לימוד להוסיף את תחנת היום (או לפחות להציע אותה בסוף המשמרת). אותו תיקון לכל 21 שורות הימים.",
+      "retest_he": "שמירה חדשה + #shift164#yom164=rh: בכרטיס המשמרת מופיע 📯, ותחנת התקיעות נפתחת באותה משמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השופר והחצוצרות מצוירים כקווים ועיגולים שטוחים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:259-265 (instr: A.seg ו-A.disc על קנבס השכבה)" },
+        { "type": "guess", "ref": "אין צילום של התחנה, לכן לא S1 מוכח" }
+      ],
+      "child_impact_he": "הכלי שהילד 'תוקע' בו הוא שני קווים ועיגול צהוב, לא שופר. זה נראה כמו שרטוט, לא כמו המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:57 (draw של כל תחנות גל 4-8 על הקנבס)",
+      "fix_he": "שופר וחצוצרות כמודלים תלת־ממדיים בעולם, ביד הכהנים, עם זוהר בזמן תקיעה.",
+      "retest_he": "צילום של התחנה ב-800×360: השופר מזוהה בצללית שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סצנות הלילה כמעט שחורות; הכהן לא נראה והפשפש שטוח",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מסך כחול-שחור עם קו לבן וכבשים בקווי מתאר. אין לו מה לזהות ואין דמות שעובדת.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:41 (LISH night)",
+      "fix_he": "אור לפיד חם ורחב סביב הכהן והחפץ, מילוי סביבה מינימלי, ודלת פשפש עם עובי, מסגרת וחומר עץ.",
+      "retest_he": "באותם צילומים: הכהן והחפץ נראים בבירור ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תקיעה מוצלחת מקבלת רק רטט, בלי צליל ובלי סימן",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:283 (solo: A.buzz בלבד)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:276-291 (אין טיפול באירועי tekia ו-terua)" }
+      ],
+      "child_impact_he": "במחשב אין רטט, אז תקיעה טובה עוברת בשקט. הילד לא יודע שהצליח עד סוף הסדרה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:48-50 (אירוע בלי טיפול נבלע)",
+      "fix_he": "על כל תקיעה ותרועה נכונה: צליל הצלחה, הבזק על הכלי, וסימן אחד מתוך השלוש שנדלק.",
+      "retest_he": "במחשב, תקיעה נכונה: צליל והבזק תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתיחת הפשפש מקבלת חגיגה של 'מושלם'",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: creak + levelUp + stamp, vibrate [20,40,30] בהקשה על הפשפש" }
+      ],
+      "child_impact_he": "הקשה פשוטה על דלת מקבלת את אותה חגיגה כמו הישג, והחגיגה האמיתית מאבדת ערך.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h164/pack164.js:61 (wicket)",
+      "fix_he": "לפשפש: חריקה ורטט קצר בלבד. levelUp ו-[20,40,30] רק להישג.",
+      "retest_he": "יומן הצלילים בהקשה על הפשפש: בלי levelUp.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התקיעות פתוחות רק יומיים בשנה, ואין דרך לחזור אליהן",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/cal164.js:62-65" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:162-169 (בחירת תחנה ורמה רק במצב בדיקה)" }
+      ],
+      "child_impact_he": "ילד שאהב את התקיעות לא יכול לשחק בהן שוב עד השנה הבאה. שלוש הרמות כמעט לא יושגו.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/cal164.js:57",
+      "fix_he": "לפי כלל 2: לפתוח את התחנה לתרגול בכל עת (למשל 'הכנה לראש השנה' בלשכה), והיום האמיתי נותן בונוס.",
+      "retest_he": "ביום חול: אפשר להגיע לתחנת התקיעות ולשחק ברמה הבאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל fanfare גם ללחיצת אגודל ימין וגם לסיום",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:280" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:290" }
+      ],
+      "child_impact_he": "הצליל של הסוף כבר נשמע עשרות פעמים. השיא לא מרגיש כמו שיא.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "לסיום צליל משלו (תקיעה ארוכה והמון), ולמגע צליל הכלי עצמו.",
+      "retest_he": "יומן הצלילים: צליל הסיום לא מופיע ברגעי מגע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 1: שלוש תקיעות זהות ברצף",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:175" }
+      ],
+      "child_impact_he": "אותה פעולה שלוש פעמים, בניגוד לכלל 22 (צעדים עם מחוות שונות).",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כבר ברמה 1 תרועה אחת קלה באמצע (תקיעה-תרועה-תקיעה), עם עזרה.",
+      "retest_he": "ברמה 1 יש שתי מחוות שונות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'יוצאים לעבודה' לא נלחץ בהקשה אמיתית",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.unpressable=[{button:'יוצאים לעבודה', pointerEvents:'none', topElement:'CANVAS'}]" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg, pc/06-after-keys.jpg (הכרטיס נשאר על המסך)" }
+      ],
+      "child_impact_he": "אם זה קורה גם במכשיר, הילד לוחץ על הכפתור ושום דבר לא קורה: המשמרת לא מתחילה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:51-58 (card)",
+      "fix_he": "לוודא שאף קנבס של השכבה לא מעל הכרטיס ושה-pointer-events שלו פעיל.",
+      "retest_he": "הקשה אמיתית בטלפון ובעכבר על 'יוצאים לעבודה' מתחילה את המשמרת.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מכניקת התקיעות בקוד באמת מעניינת: שני אגודלים יחד, האמצע מאריך והצדדים מקצרים, תרועה בהקשות, ושיעור לפי התרועה שלך. ברמה ג שומעים סדר ומחקים באוזן.",
+    "worst": "שחקן חדש בראש השנה לא פוגש שופר בכלל: הוא מקבל משמרת לימוד רגילה, והיום הוא רק שורת טקסט.",
+    "prototype": "הכלים מצוירים בקווים שטוחים על שכבת קנבס, הפשפש הוא שני משטחים, וסצנת הלילה כמעט שחורה.",
+    "needs_live": ["תחושת התזמון של שני האגודלים בטלפון", "האם תקיעה ארוכה נוחה לאגודל", "עוצמת ה-fanfare החוזר", "האם ילד מבין 'שמאל מרים ראשון' בלי הדגמה", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [
+    { "claim_he": "ברמה 1 הסדר הוא שלוש תקיעות בלי תרועה. אם מוצג כסדר התקיעות, זה לא הסדר שבמשנה.", "rule_or_source": "ראש השנה ד, ט: 'סדר תקיעות שלש של שלש שלש'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "בשורה הזו שחקן חדש לא מגיע לתקיעות: משמרת הלימוד מדלגת על תחנת היום, וראש השנה הוא רק שורת טקסט. מכניקת התקיעות בקוד טובה ויש בה רמות אמיתיות, אבל הכלים מצוירים שטוחים, הצלחה בצעד שקטה, והתחנה פתוחה רק יומיים בשנה. לא מאושר."
+}

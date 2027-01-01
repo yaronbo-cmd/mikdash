@@ -41,7 +41,7 @@ export function makeMagrefa(o = {}) {
     M.emit({ k: 'stop', i: M.stop, stone: stones[M.stop] });
     M.emit({ k: 'voice', loud: M.power });   // (the three reactions, always together: the act plays them all)
     // grading
-    if (lv === 1) { M.add(40, 'land'); M.add(M.stop >= MG.COLS ? 40 : 20, 'stop'); }
+    if (lv === 1) { M.add(M.power >= 0.4 ? 40 : 20, 'land'); M.add(M.stop >= MG.COLS ? 40 : 20, 'stop'); }
     else {
       const goal = lv === 2 ? M.lit : M.target, gc = goal % MG.COLS, gr = Math.floor(goal / MG.COLS);
       const dL = Math.abs(L.c - gc) + Math.abs(L.r - gr), dS = Math.abs(c - gc) + Math.abs(r - gr);

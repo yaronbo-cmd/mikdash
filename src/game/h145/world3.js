@@ -9,10 +9,13 @@
  *    open for the steps the child lays (stages.floorHook: he walks up them).
  * One group = two meshes (wood with vertex colours; both lattice layers on one tiling texture), its modules in order in the buffers,
  * so the WAVE (§2) reveals it module by module by the draw range. */
+import { MADREGOT, stonesOf } from './madregot-on.js';
+import { stepGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js'; import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-10 ──
 import { modsOf, BEAM } from './m-sorag.js';
 import { PLACES, CORNER_IDS, CORNERS, TARGETS, TABLETS, TABLET_IDS, layPlace, layCorner, tabletAt, OUT, SIDE_OF, marksOf, B3 } from './ring.js';
 import { paintTablet } from './tablet3.js';
 import { floorAt } from './cam.js';
+import { GADER } from './gader-on.js'; import { standing, dropGroup, grain, mt, SP, PW, RAIL_Y, RAIL_H, RAIL_D, CAP, PEG } from './gader-kit.js';   // ── gader ──
 
 export const TF = 1 / 6;
 export const W3 = { X: null, G: null, groups: {}, keys: {}, masts: {}, pillars: {}, steps: null, marks: null, pole: null, hidden: new Set(), mats: null, tex: null, t: 0, live: 0 };
@@ -25,6 +28,12 @@ function latticeTile(T) {
   g.clearRect(0, 0, S, S);
   const strip = (x0) => { g.beginPath(); g.moveTo(x0, S); g.lineTo(x0 + S, 0); g.stroke(); };
   g.lineCap = 'butt';
+  if (GADER) {   // ── gader ── (three slats to a tile, light wood, no rails of its own: the rails are real)
+    for (let s = -3; s <= 3; s++) { const x = (s * S) / 3 + 7; g.strokeStyle = '#E0B27A'; g.lineWidth = px * 0.6; strip(x); g.strokeStyle = 'rgba(60,34,12,.6)'; g.lineWidth = 2; strip(x + px * 0.42); }
+    const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.anisotropy = 8;
+    const F = globalThis.__GADER_FILES; if (F) { const im = new Image(); im.onload = () => { g.clearRect(0, 0, S, S); for (let s = -3; s <= 3; s++) { g.save(); g.translate((s * S) / 3 + 7, S); g.rotate(-Math.PI / 4); g.drawImage(im, 0, 40 + (s + 3) * 20, 1024, 60, -20, -px * 0.3, S * 1.5, px * 0.6); g.fillStyle = 'rgba(60,34,12,.55)'; g.fillRect(-20, px * 0.27, S * 1.5, 2.5); g.restore(); } tx.needsUpdate = true; }; im.src = F.bahir; }
+    return tx;
+  }
   for (let s = -8; s <= 8; s += 2) { g.strokeStyle = '#A0703F'; g.lineWidth = px * 0.42; strip(s * px); g.strokeStyle = 'rgba(40,24,10,.55)'; g.lineWidth = 2; strip(s * px + px * 0.2); }
   g.fillStyle = '#7A5230'; g.fillRect(0, S - px * 0.62, S, px * 0.25); g.fillRect(0, px * 0.38, S, px * 0.25);
   const tx = new T.CanvasTexture(cv); tx.wrapS = T.RepeatWrapping; tx.wrapT = T.ClampToEdgeWrapping; tx.anisotropy = 4; return tx;
@@ -35,6 +44,7 @@ export function mats3(X) {
   W3.tex = tile;
   W3.mats = {
     wood: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true }),
+    gad: GADER ? new T.MeshStandardMaterial({ vertexColors: true, map: mt().bahir, roughness: 0.88 }) : null,
     lat: new T.MeshStandardMaterial({ map: tile, transparent: true, alphaTest: 0.35, side: T.DoubleSide, roughness: 0.9 }),
     gold: new T.MeshBasicMaterial({ color: '#E8B84A', transparent: true, opacity: 0.8, depthWrite: false }),
     stone: new T.MeshStandardMaterial({ color: '#D9CBB0', roughness: 0.85, flatShading: true }),
@@ -60,9 +70,28 @@ function pushQuad(B, s0, s1, y0, y1, z, flip) {
   const V = [[s0, y0, z, u0, 0], [s1, y0, z, u1, 0], [s1, y1, z, u1, 1], [s0, y1, z, u0, 1]];
   for (const i of [0, 1, 2, 0, 2, 3]) { const v = V[i]; B.p.push(v[0], v[1], v[2]); B.n.push(0, 0, z > 0 ? 1 : -1); B.uv.push(v[3], v[4]); }
 }
+/** ── gader ── the same group as a real fence (gader-kit.js): posts standing in sockets of the paving, two rails through them, slats both ways */
+const G_POST = [0.62, 0.54, 0.48], G_RAIL = [1, 1, 1], G_WEDGE = [1.1, 1.05, 0.95], G_PIT = [0.1, 0.09, 0.08];
+function gaderGeo(T, row, o = {}) {
+  const ms = modsOf(row), Bw = { p: [], n: [], c: [] }, Bl = { p: [], n: [], uv: [] }, endW = [], endL = [], layers = o.layers || 1, dy = o.dy || (() => 0), weak = o.weak || [], h = PW / 2, oz = o.outZ || 1;
+  const post = (s, y) => { pushBox(Bw, s - 0.17, y + 0.02, -0.17, s + 0.17, y + 0.035, 0.17, G_PIT); pushBox(Bw, s - h, y, -h, s + h, y + 10 * TF, h, G_POST); for (const k of [-1, 1]) pushBox(Bw, Math.min(s + k * h, s + k * (h + 0.06)), y, -0.075, Math.max(s + k * h, s + k * (h + 0.06)), y + 0.22, 0.075, G_WEDGE); pushBox(Bw, s - h - CAP, y + 10 * TF - 0.06, -h - CAP, s + h + CAP, y + 10 * TF, h + CAP, G_WEDGE); for (const ry of RAIL_Y) pushBox(Bw, s - PEG / 2, y + ry - PEG / 2, -h - 0.025, s + PEG / 2, y + ry + PEG / 2, h + 0.025, G_WEDGE); };
+  ms.forEach((m, i) => {
+    const y = dy((m.s0 + m.s1) / 2), n = Math.max(1, Math.round(m.L / SP)), last = i === ms.length - 1;
+    for (let k = 0; k < n; k++) post(m.s0 + (k * m.L) / n, y); if (last) post(m.s1, y);
+    for (const ry of RAIL_Y) pushBox(Bw, m.s0, y + ry - RAIL_H / 2, -RAIL_D / 2, m.s1, y + ry + RAIL_H / 2, RAIL_D / 2, G_RAIL);
+    endW.push(Bw.p.length / 3);
+    const wk = weak.find((w) => w.mi === i); pushQuad(Bl, m.s0, m.s1, y + TF, y + 9 * TF, oz * 0.05, false);
+    if (layers >= 2) { const e = wk && wk.k === 'loose' ? 0.3 : 0; pushQuad(Bl, m.s0 + e, m.s1 + e, y + TF, y + 9 * TF, -oz * (wk && wk.k === 'bent' ? 0.17 : 0.03), true); }
+    endL.push(Bl.p.length / 3);
+  });
+  const gw = new T.BufferGeometry(); gw.setAttribute('position', new T.Float32BufferAttribute(Bw.p, 3)); gw.setAttribute('normal', new T.Float32BufferAttribute(Bw.n, 3)); gw.setAttribute('color', new T.Float32BufferAttribute(Bw.c, 3)); grain(gw, 36);
+  const gl = new T.BufferGeometry(); gl.setAttribute('position', new T.Float32BufferAttribute(Bl.p, 3)); gl.setAttribute('normal', new T.Float32BufferAttribute(Bl.n, 3)); gl.setAttribute('uv', new T.Float32BufferAttribute(Bl.uv, 2));
+  return { gw, gl, endW, endL, n: ms.length, ms };
+}
 /** a group as laid: o = { anchorPost (a post at its start), layers (1|2), weak: [{ mi, k: 'bent'|'loose' }], outZ (+1|−1: the Mount's side
  *  in local z), dy: (s) → floor offset along it }. → { wood, lat, ends: { wood[], lat[] } per module (the draw ranges) } */
 export function groupGeo(T, row, o = {}) {
+  if (GADER) return gaderGeo(T, row, o);
   const ms = modsOf(row), Bw = { p: [], n: [], c: [] }, Bl = { p: [], n: [], uv: [] }, endW = [], endL = [];
   const outZ = o.outZ || 1, layers = o.layers || 1, dy = o.dy || (() => 0), weak = o.weak || [];
   if (o.anchorPost) pushBox(Bw, -TF / 2, TF + dy(0), -TF / 2, TF / 2, 9 * TF + dy(0), TF / 2, C_TRANS);
@@ -96,7 +125,7 @@ export function groupMesh(X, row, o = {}) {
   const y0 = floorAt(X, row.start[0], row.start[1]);
   const dy = (s) => floorAt(X, row.start[0] + row.dir[0] * s, row.start[1] + row.dir[1] * s) - y0;
   const G = groupGeo(T, row, { ...o, outZ, dy });
-  const wood = new T.Mesh(G.gw, M.wood), lat = new T.Mesh(G.gl, M.lat);
+  const wood = new T.Mesh(G.gw, M.gad || M.wood), lat = new T.Mesh(G.gl, M.lat);
   wood.castShadow = true; wood.receiveShadow = true;
   const g = new T.Group(); g.position.set(row.start[0], y0, row.start[1]); g.rotation.y = ang; g.add(wood); g.add(lat);
   const H = { g, wood, lat, n: G.n, ms: G.ms, row, outZ, y0,
@@ -109,14 +138,17 @@ export function groupMesh(X, row, o = {}) {
 export function cornerSill(X, id, off = [0, 0]) {
   const T = X.THREE, M = mats3(X), C = CORNERS[id], c = [C.c[0] + off[0], C.c[1] + off[1]], B = { p: [], n: [], c: [] };
   const y0 = floorAt(X, c[0], c[1]), g = new T.Group(); g.position.set(c[0], y0, c[1]);
-  for (const a of C.arms) {
+  if (GADER) {   // ── gader ── (the corner's own post, with a short pair of rails to each side)
+    const h = PW / 2; pushBox(B, -h, 0, -h, h, 10 * TF, h, G_POST); pushBox(B, -h - CAP, 10 * TF - 0.06, -h - CAP, h + CAP, 10 * TF, h + CAP, G_WEDGE);
+    for (const a of C.arms) { const u = [Math.sign(a.start[0] - C.c[0]), Math.sign(a.start[1] - C.c[1])], r = RAIL_D / 2; for (const y of RAIL_Y) pushBox(B, u[0] ? Math.min(0, u[0]) : -r, y - RAIL_H / 2, u[1] ? Math.min(0, u[1]) : -r, u[0] ? Math.max(0, u[0]) : r, y + RAIL_H / 2, u[1] ? Math.max(0, u[1]) : r, G_RAIL); }
+  } else for (const a of C.arms) {
     const d = [a.start[0] - C.c[0], a.start[1] - C.c[1]], L = Math.hypot(d[0], d[1]) || 1, u = [d[0] / L, d[1] / L];
     const x0 = Math.min(0, u[0]) - TF * Math.abs(u[1]), x1 = Math.max(0, u[0]) + TF * Math.abs(u[1]), z0 = Math.min(0, u[1]) - TF * Math.abs(u[0]), z1 = Math.max(0, u[1]) + TF * Math.abs(u[0]);
     pushBox(B, x0, 0, z0, x1, TF, z1, C_SILL);
   }
-  pushBox(B, -TF / 2, TF, -TF / 2, TF / 2, 9 * TF, TF / 2, C_TRANS);
+  if (!GADER) pushBox(B, -TF / 2, TF, -TF / 2, TF / 2, 9 * TF, TF / 2, C_TRANS);
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(B.p, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(B.n, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(B.c, 3));
-  const m = new T.Mesh(geo, M.wood); m.castShadow = true; g.add(m);
+  if (GADER) grain(geo, 36); const m = new T.Mesh(geo, M.gad || M.wood); m.castShadow = true; g.add(m);
   return { g, c, dispose() { try { g.parent && g.parent.remove(g); geo.dispose(); } catch (e) { /* */ } } };
 }
 
@@ -150,6 +182,18 @@ export function stepOf(k) {
   if (k >= 12) return { k, face: S.podium, top: 6, D: 0.5 };
   return { k, face: S.podium + 6 - 0.5 * k, top: 0.5 * k, D: 1.0 };
 }
+/** ── madregot ── the raw slope of the mount where the steps are still missing (ירון 1.1: "כבר יש מדרגות חומות ברקע אז מה יש לי לעשות פה"): broken rock, no steps in it.
+ *  It passes under the back edge of every stone (y = 161.5 − x), never above it */
+function sela(T, W) {
+  const nx = 26, nz = 34, P = [], C = [], I = [], x0 = B3.steps.podium - 0.5, x1 = B3.maalot.rock[1], c = new T.Color(), h = (i, j) => { const q = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return q - Math.floor(q); };
+  const n2 = (x, z) => { const a = Math.floor(x), b = Math.floor(z), u = x - a, v = z - b; return (h(a, b) * (1 - u) + h(a + 1, b) * u) * (1 - v) + (h(a, b + 1) * (1 - u) + h(a + 1, b + 1) * u) * v; };
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) {
+    const x = x0 + ((x1 - x0) * i) / nx, z = -W / 2 + (W * j) / nz, e = j === 0 || j === nz, d = 0.05 + 0.38 * n2(x * 1.15 + 7, z * 0.9 + 20) + 0.16 * h(i, j), jx = e || !i || i === nx ? 0 : (h(i + 9, j) - 0.5) * 0.14, jz = e ? 0 : (h(i, j + 9) - 0.5) * 0.14;
+    P.push(x + jx, Math.max(-0.06, B3.maalot.rock[0] - x - jx - d), z + jz); const g = 0.72 + 0.3 * n2(x * 0.8 + 3, z * 0.7 + 11) + (h(i + 3, j + 5) - 0.5) * 0.16; c.set(n2(x * 0.6 + 40, z * 0.5) > 0.62 ? '#8C7350' : '#A79C86').multiplyScalar(g); C.push(c.r, c.g, c.b);
+  }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + nz + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+  const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('color', new T.Float32BufferAttribute(C, 3)); G.setIndex(I); G.computeVertexNormals(); return G;
+}
 function stepsBuild(X, st) {
   const T = X.THREE, M = mats3(X), S = B3.steps, W = S.z1 - S.z0, zc = (S.z0 + S.z1) / 2;
   if (W3.steps) { W3.G.remove(W3.steps); W3.steps.traverse((o) => o.geometry && o.geometry.dispose()); }
@@ -158,11 +202,16 @@ function stepsBuild(X, st) {
   for (let k = 1; k <= 12; k++) {
     const s = stepOf(k), laid = k <= n;
     // the prepared seat (§3.3: a stepped bed, ready like a scaffold): its top half an amah under the step's top, set back a hand
+    if (MADREGOT) {   // ── madregot ── (the bed is the raw slope of the mount, sela() below; each stone lies on the one under it and, behind, on the slope; two stones to a step, their joints broken)
+      if (laid) for (const [z, L] of stonesOf(k)) { const o = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, L, 0.012) : new T.BoxGeometry(s.D, 0.5, L), M.step); o.position.set(s.face - s.D / 2, s.top - 0.25, zc + z); o.castShadow = o.receiveShadow = true; G.add(o); }
+      continue;
+    }
     const seat = new T.Mesh(new T.BoxGeometry(s.D, s.top - (laid ? 0.5 : 0.45), W - 0.04), M.seat); seat.position.set(s.face - s.D / 2, (s.top - (laid ? 0.5 : 0.45)) / 2, zc); seat.receiveShadow = true; G.add(seat);
-    if (laid) { const e = err[k - 1] || 0, m = new T.Mesh(new T.BoxGeometry(s.D, 0.5, W - 0.06), M.step); m.position.set(s.face - s.D / 2 + e, s.top - 0.25, zc); m.castShadow = true; m.receiveShadow = true; G.add(m); }
+    if (laid) { const e = err[k - 1] || 0, m = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, W - 0.06, 0.02) : new T.BoxGeometry(s.D, 0.5, W - 0.06), M.step); m.position.set(s.face - s.D / 2 + e, s.top - 0.25, zc); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   }
+  if (MADREGOT && n < 12) { const r = new T.Mesh(sela(T, W - 0.02), W3.sela || (W3.sela = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true }))); r.position.z = zc; r.receiveShadow = true; G.add(r); }
   // the podium's own core behind the flight (the opening is keyed half an amah into it)
-  const c = new T.Mesh(new T.BoxGeometry(S.podium - S.x0, n >= 12 ? 6 : 5.5, W - 0.02), M.stone); c.position.set((S.x0 + S.podium) / 2, (n >= 12 ? 6 : 5.5) / 2, zc); G.add(c);
+  const ch = n >= 12 ? 6 : MADREGOT && n < 11 ? 5 : 5.5, c = new T.Mesh(new T.BoxGeometry(S.podium - S.x0, ch, W - 0.02), M.stone); c.position.set((S.x0 + S.podium) / 2, ch / 2, zc); G.add(c);
   W3.stepsN = n;
 }
 /** the floor of the flight as laid (stages.floorHook): the stones and seats; null outside it */
@@ -178,7 +227,12 @@ const keyOf = (st, id) => JSON.stringify([st.gv[id] || null, id === 'C' ? st.gv.
 function placeBuild(X, st, id) {
   const old = W3.groups[id]; if (old) for (const h of old) h.dispose();
   W3.groups[id] = [];
-  const s = st.gv[id]; if (!s || !(s.built | 0)) { W3.keys[id] = keyOf(st, id); return; }
+  const s = st.gv[id];
+  if (GADER && s && !(s.built | 0) && (s.part | 0) > 0) {   // ── gader ── (between two visits the fence waits exactly where he stopped)
+    const r = layPlace(id, st)[0], g = standing(s.part | 0); g.position.set(r.start[0], floorAt(X, r.start[0], r.start[1]), r.start[1]); g.rotation.y = Math.atan2(-r.dir[1], r.dir[0]);
+    W3.G.add(g); g.visible = !W3.hidden.has(id); W3.groups[id].push({ g, dispose: () => dropGroup(g) }); W3.keys[id] = keyOf(st, id); return;
+  }
+  if (!s || !(s.built | 0)) { W3.keys[id] = keyOf(st, id); return; }
   const corner = CORNER_IDS.includes(id);
   const rows = corner ? layCorner(id, st) : layPlace(id, st);
   rows.forEach((row, gi) => {
@@ -262,6 +316,7 @@ export function initWorld3(X) {
 /** the world against the save (cheap when nothing changed) */
 export function syncWorld3(X, st) {
   if (!W3.G) initWorld3(X);
+  if (W3.gold) W3.gold.visible = !over(X, 'sorag');   // ── tzevet-10 ── (the drawing on the floor goes when the ring stands: it lay there for ever)
   for (const id of [...PLACES, 'C', ...CORNER_IDS]) if (W3.keys[id] !== keyOf(st, id)) placeBuild(X, st, id);
   pillarsBuild(X, st); mastsBuild(X, st); marksBuild(X, st);
   const sk = JSON.stringify(st.steps); if (W3.stepsKey !== sk) { W3.stepsKey = sk; stepsBuild(X, st); }

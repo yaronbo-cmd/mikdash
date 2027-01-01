@@ -1,0 +1,183 @@
+{
+  "row": "yom:shift164yom164=erev",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מה שמיוחד לערב שבת: שש התקיעות)", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:115-146 (עוצמה עולה לאט, החזקה 1.2 שניות באזור, כיוון בשמאל, קצב תרועה)" },
+        { "test_he": "תוכן היום מגיע לשחקן חדש שבחר 'ערב שבת'", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (משמרת לימוד חוזרת לפני הוספת פריטי היום) | measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/02-ready.jpg (רק הפשפש; הרובוט לא הגיע לתחנה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:132 (40 נקודות לתקיעה נקייה, 20 לסדוקה או אחרי ניסיון חוזר)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:130-131 (קצר או לא מכוון: שוב, בלי עונש)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "measure:profiles.pc.play.timedOut=true, steps=0 אחרי 56 שניות; still:pc/09-end-budget.jpg (עדיין כרטיס 'יוצאים לעבודה')" }
+      ] },
+    "2": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=6 (צליל creak, הערכה בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].animationEnd.dWallMs=1811; לא נמדד בתחנה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:39 (fanfare + ניצוצות + שורת עיר + אזור העיר נדלק)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:39 (אותו fanfare לתקיעה של 40 ושל 20 אחרי ניסיון חוזר; רק סדוקה מקבלת crack)" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "fail", "evidence": "code:src/game/h164/pack164.js:452 (perfectScreen גם כשהכותרת 'המשמרת הושלמה') + code:src/game/h109/director.js:619 (תמיד ★★★)" },
+        { "test_he": "אותה חגיגה לא לכל דבר", "result": "fail", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.touch=[creak,levelUp] (פתיחת הפשפש מקבלת צליל עליית רמה ורטט כפול)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:47-55 (השופר הוא אימוג'י 📯, העיר היא 🌾🏪🏠, טבעת הקול עיגול דו־ממדי על הקנבס)" },
+        { "test_he": "חומרים נבדלים", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (כמעט שחור)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/world162.js:26 (לוח היום: קופסה עם טקסט קנבס) | code:src/game/h164/pack164.js:439-441 ('העיר כולה נרות' = 10 ניצוצות, בלי חלונות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (לוח היום קטן ולא קריא; הכבשים בקושי נראים) | still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:17-21 (דמויות Meshy בשימוש); still:pc/07-play-early.jpg אין כהן נראה" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:103 (רמה 1: שלוש תקיעות מכוונות; 2: עוד תקיעה, תרועה של 9 הקשות בקצב ותקיעה) | code:src/game/h162/m-shabbat.js:108 (רמה 3: רוח שמזיזה את הכיוון)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:45 (אותו רמז מלא בכל רמה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:36 (בזמן הנשיפה רק רטט, אין צליל שופר שגדל)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:39 (fanfare)" },
+        { "test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:39" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:41 (כיוון שגוי: רק טקסט, אין צליל); קצר: thud בשורה 37" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h109/director.js:619 (levelUp/fanfare)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ] },
+    "14": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:103,108" },
+        { "test_he": "שיא אישי / תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/pack164.js:438-442 (סיום ערב שבת: ניצוצות ושורה; לא נשאר דבר בעולם) ; code:src/game/h162/world162.js:20-27 (אין אביזר לערב שבת)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess" },
+        { "test_he": "סיבה לחזור בכל שישי אמיתי", "result": "pass", "evidence": "code:src/game/h162/cal162.js:37 (כל יום שישי בלוח האמיתי = ערב שבת)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "שחקן חדש שבוחר 'ערב שבת' לא מקבל שום תחנה של ערב שבת",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:115" },
+        { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg (כרטיס המשמרת: 🔥💧🐑, אין 📯)" }
+      ],
+      "child_impact_he": "הילד רואה 'היום: ערב שבת. שש תקיעות', ומשחק משמרת רגילה בלי תקיעות. ההבטחה לא מתקיימת. בשתי המשמרות הראשונות הבחירה ביום לא משנה כלום.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "גם במשמרת לימוד להוסיף את פריט היום בסוף (ברמה 1), או לא להציג 'שש תקיעות' ולהודיע מתי הן נפתחות.",
+      "retest_he": "שמירה חדשה, #shift164#yom164=erev: כרטיס המשמרת מראה 📯 והתחנה מגיעה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת התקיעות מצוירת באימוג'י ובעיגולים דו־ממדיים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:21 (🌾🏪🏠)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:47-55 (📯, A.disc לטבעת, לנרות ולחנויות)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:28 (המודל התלת־ממדי היחיד הוא הכהן)" }
+      ],
+      "child_impact_he": "השופר, השדות, השוק והבתים הם סמלים מהטלפון שמרחפים מעל העולם. זה נראה כמו אפליקציה, לא כמו גג המקדש מעל העיר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס בכל תחנות גל 6)",
+      "fix_he": "חצוצרה תלת־ממדית ביד הכהן, וחלקי העיר בעולם עצמו: אנשים בשדה, תריסים, חלונות שנדלקים.",
+      "retest_he": "צילום תחנת התקיעות במחשב ובטלפון: אין אימוג'י במשטח העבודה. (S1 אם יוכח בצילום)",
+      "needs_live": false
+    },
+    {
+      "title_he": "סיום ערב שבת: 'העיר כולה נרות' הם עשרה ניצוצות, ומיד אחריו שחר",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:438-442" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:446-447 ('עלה ברקאי' מיד אחרי 'שבת שלום')" }
+      ],
+      "child_impact_he": "הרגע המיוחד של היום עובר בשלוש שניות בלי נרות אמיתיים, ואז השמיים מאירים בבוקר. זה מבלבל ומחליש את הסיום.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "חלונות שנדלקים אחד אחד בעיר, בלי סיום השחר הרגיל ביום שישי.",
+      "retest_he": "צילום סוף משמרת ערב שבת: נראים נרות בחלונות, אין שורת 'עלה ברקאי'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך 'מושלם' מלא עם ★★★ גם במשמרת לא מושלמת",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:619 (תמיד ★★★)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:452 (נקרא גם עם 'המשמרת הושלמה')" }
+      ],
+      "child_impact_he": "הילד מקבל שלושה כוכבים וזיקוקים גם כששיחק חלש. החגיגה מאבדת ערך.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:614-619",
+      "fix_he": "מסך מלא רק במשמרת של 3 כוכבים; אחרת כרטיס קטן עם מספר הכוכבים האמיתי.",
+      "retest_he": "משמרת עם תחנה של כוכב אחד: אין מסך מלא ואין ★★★.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתיחת הפשפש מקבלת צליל עליית רמה ורטט כפול",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.touch=[creak,levelUp]; vibrate=[20,[20,40,30]]" } ],
+      "child_impact_he": "הקשה פשוטה על דלת נשמעת כמו הישג. כשמגיע הישג אמיתי הוא נשמע אותו דבר.",
+      "systemic": true, "layer": "feedback", "shared_code": null,
+      "fix_he": "בפשפש רק חריקה ורטט קצר.",
+      "retest_he": "יומן הצלילים בהקשה על הפשפש: אין levelUp.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל שופר בזמן הנשיפה, ואין צליל לכיוון שגוי",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:36 (רק A.buzz בזמן ההחזקה)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:41 (off: טקסט בלבד)" }
+      ],
+      "child_impact_he": "כל המשחקון הוא תקיעה, אבל הילד לא שומע את הקול גדל תחת האגודל. אין לו דרך לשמוע אם הוא יציב.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל חצוצרה רציף שעוצמתו וגובהו עוקבים אחרי האגודל, נסדק כשעולים מהר מדי.",
+      "retest_he": "יומן צלילים בזמן החזקה: צליל רציף; בכיוון שגוי: צליל טעות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'מושלם' לא נבדל מ'טוב' בתקיעה",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:39 + src/game/h162/m-shabbat.js:132" } ],
+      "child_impact_he": "תקיעה נקייה בניסיון ראשון ותקיעה בניסיון שלישי נשמעות ונראות אותו דבר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "תקיעה נקייה: טבעת זהב וצליל מלא; אחרת צליל רגיל.",
+      "retest_he": "שתי תקיעות, נקייה ואחרי טעות: הפידבק שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם חשוך מדי: חפצים ודמויות לא מזוהים בטלפון",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (לוח היום לא קריא)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "בפתיחת המשמרת המסך כמעט שחור. הילד לא רואה את הכהן, ואת לוח היום אי אפשר לקרוא.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h164/pack164.js:37 (setTime nightd)",
+      "fix_he": "אור לפידים חם על אזור העבודה ולוח היום גדול ומואר.",
+      "retest_he": "צילום 800×360 בפתיחה: הכהן והלוח מזוהים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמז זהה בכל הרמות: העזרה לא יורדת",
+      "dim": 8, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:45" } ],
+      "child_impact_he": "ברמה 3 הילד עדיין מקבל הוראה מלאה, ולכן הרוח היא האתגר היחיד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 2 בלי שם האזור, ברמה 3 בלי רמז כלל.",
+      "retest_he": "צילום רמה 3: אין שורת רמז.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מכניקת התקיעה עצמה (לעלות לאט, להחזיק יציב, לכוון, תרועה בקצב) היא מיומנות אמיתית עם רמות שמוסיפות כלל.",
+    "worst": "שחקן חדש שבוחר ערב שבת לא מקבל את התקיעות בכלל, למרות שהלוח מבטיח אותן.",
+    "prototype": "תחנת התקיעות מצוירת באימוג'י ובעיגולים, וסיום ערב שבת הוא ניצוצות במקום נרות.",
+    "needs_live": ["תחושת הנשיפה תחת האגודל", "האם הקצב של התרועה מורגש", "עוצמת הצלילים", "האם ילד ירצה שוב", "קצב המשמרת כולה (הרובוט לא עבר את כרטיס היציאה)"]
+  },
+  "sources_flags": [
+    { "claim_he": "השופר מצויר כאימוג'י 📯; התקיעות בערב שבת היו בחצוצרה", "rule_or_source": "תוספתא סוכה ד, יא: 'חזן הכנסת נוטל חצוצרה'; משנה סוכה ה, ה: 'ובערב שבת מוסיפין שש'", "verified": false },
+    { "claim_he": "שחר 'עלה ברקאי' מוצג מיד אחרי 'שבת שלום' בסוף משמרת של יום שישי", "rule_or_source": "כלל 37: כל טענה עם מקור; סדר הזמן לא עקבי", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "ליבת ערב שבת (שש התקיעות) היא מכניקה טובה עם רמות אמיתיות, אבל שחקן חדש לא מגיע אליה בכלל: במשמרת לימוד היא לא נוספת. התחנה מצוירת באימוג'י, הסיום הוא ניצוצות, והפידבק לא מבדיל מושלם מטוב. הרובוט לא עבר את כרטיס היציאה, ולכן רוב הראיות מהקוד."
+}

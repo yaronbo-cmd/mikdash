@@ -1,0 +1,205 @@
+{
+  "row": "yom:shift164yom164=shulchani",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (בתחנת השולחנים: קליק מטבע, קליק על הכף מחזיר, כפתור 'שקלו')", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:334" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בפתיחה ובהליכה); בתוך התחנה רק בקוד: code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:334 (הכפתור הימני לא נבדק: קליק ימני מניח מטבע); code:src/game/h139/act3d.js:116 (שכבת קנבס מלאה חוסמת את המבט של הבמאי, shared.md §2)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false); code:src/game/h109/director.js:399 (רק Esc במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:409 (מאזניים מקווים ועיגולים על קנבס דו־ממדי, כפתורים עגולים גדולים)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "unknown", "evidence": "guess: התחנה לא צולמה; בפתיחה כל כפתורי ה-HUD מכוסים בקנבס הפשפש: measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false; still:pc/03-wheel-out.jpg (בתחנה עצמה לא נבדק)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "guess: לא הגענו לתחנה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:330 (המצלמה מכוונת ללשכת התרומה x10,z-63) מול code:src/game/h164/act-shana.js:329 (מקום השולחנים x40,z-20); המאזניים הם ציור על קנבס ולא חפץ בעולם" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:330 (מצלמה קבועה KU.cam)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "guess: הסוף לא צולם; X.end מקבל at של השולחנים, מחוץ לפריים: code:src/game/h139/act3d.js:101" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h164/act-shana.js:334 (אזורי הקשה במרחק מנקודה, אין פיזיקה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: התחנה לא צולמה" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:410 (הקורה נוטה מיד לפי ההפרש, בלי אינרציה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:302 (שקילה נדחית עד משקל 12 בדיוק)" }
+      ]
+    },
+    "12": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:331 (הכוהן והמצלמה בלשכת התרומה, השולחנים בעזרת הנשים לפי code:src/game/world/grid.js:2542)" },
+        { "test_he": "התחנה של היום בכלל מגיעה במשמרת", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49; measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah]; still:phone/07-shift-card.jpg; still:pc/09-end-budget.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h164/m-shana.js:372 (שולחני לא משאיר תוצאה בעולם; open=null)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת החפצים של התחנה, כולל הכוהן, מוסרת ב-dispose); לא צולם" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:388 (snapAt בלי אירועי השולחן: רענון מתחיל את השקילה מחדש); code:src/game/index.js:409 (ה-hash מוחק את השמירה)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:300 (put בודק מלאי בצרור; seal בודק phase)" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא נותנת ניקוד או תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור של 'השולחנים' לא מביא לתחנת השולחנים: שחקן חדש מקבל משמרת לימוד בלי תחנת היום",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת לפני שמוסיפים את itemsOf(yom))" },
+        { "type": "code", "ref": "src/game/index.js:409 (ה-hash מוחק את השמירה) + src/game/h161/plan161.js:115 (שמירה ריקה = learn1)" },
+        { "type": "measure", "ref": "profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg, pc/09-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' בלי 🪙)" }
+      ],
+      "child_impact_he": "הלוח מכריז 'היום: השולחנים יושבים', אבל המשמרת היא כיור, עולה וסידור. הילד לא פוגש את השולחנים בכלל, רק אחרי שתי משמרות לימוד מלאות.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מאולץ (ובכל יום מיוחד) להוסיף את תחנת היום גם למשמרת הלימוד, או לדלג על הלימוד כשמגיעים מהקישור של היום.",
+      "retest_he": "לפתוח #shift164#yom164=shulchani בשמירה נקייה: הכרטיס מראה 🪙 והמשמרת מגיעה לשולחן השקילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנת השולחנים היא ציור דו־ממדי: קורה מקווים, מטבעות עיגולים, אנשים אימוג'י, בלי שולחן ובלי מאזניים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:409 (A.seg / A.disc / A.text '🧑' על קנבס השכבה)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2542 (לשולחנים יש רק כתובת, אין חפץ)" },
+        { "type": "guess", "ref": "לא צולם: התחנה לא הגיעה בריצה" }
+      ],
+      "child_impact_he": "בן 13 במחשב רואה מאזני ילדים מצוירים מעל מסדרון חשוך. זה מרגיש כמו אפליקציית חשבון, לא משחק תלת־ממדי.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:27 (stationAct: כל התחנות של גלים 4 עד 8 מציירות על קנבס)",
+      "fix_he": "שולחן שולחני ומאזניים תלת־ממדיים בעזרת הנשים, מטבעות כסף ונחושת כחפצים שנגררים לכף, קורה שנוטה בתלת־ממד.",
+      "retest_he": "צילום מחשב של השלב table: השולחן והמאזניים חפצים בעולם, 30% מרוחב המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה והכוהן בלשכת התרומה, אבל השולחנים במקום אחר: הפידבק בעולם נופל מחוץ לפריים",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:329-331 (place=shulchani x40,z-20; cam ו-kohen בלשכה x10,z-63)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:79 (A.drain מבזיק ב-A.at(), כלומר במקום השולחנים)" }
+      ],
+      "child_impact_he": "ההבזק והמשיכה לאחור בסוף מכוונים לנקודה שלא רואים. הילד רואה חדר אחר ולא את השולחן שעליו הוא עובד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "במצב shulchani: מצלמה, עמדה וכוהן ליד השולחנים (או להעביר את place ללשכה).",
+      "retest_he": "צילום התחנה במצב shulchani: מקום הפעולה במרכז הפריים, וההבזק על החפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב, כפתור ימני בתחנה מניח מטבע במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:334-338 (claim לא בודק f.button)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:116 (קנבס מלא עם pointer-events מעל העולם; shared.md §2: מבט כפתור ימני חסום בכל שלב ב)" }
+      ],
+      "child_impact_he": "ילד שמנסה להסתכל סביב בכפתור ימני (כלל 61) שם מטבע בטעות על הכף ומקבל 'הכף כבדה מדי'.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "ב-act3d להעביר את כפתור 2 של העכבר למבט של הבמאי ולא ל-claim.",
+      "retest_he": "גרירה בכפתור ימני בשלב table: המצלמה מסתובבת, אין מטבע חדש בכף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת לא עושה כלום בפתיחה ובהליכה; זום החוצה לא הוכח בתחנה עצמה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, probes[wheel-out].change.moved=0" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:390 (הגלגלת עובדת רק כש-phase==='act')" }
+      ],
+      "child_impact_he": "בפתיחה הארוכה ובהליכה הילד מגלגל ולא קורה כלום; הוא לא יודע איפה הוא בעולם.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "גלגלת זום גם בהליכה ובסרט הפתיחה (twin.js בלי wheel, shared.md §9.2).",
+      "retest_he": "גלגלת בפתיחה, בהליכה ובשלב table: המצלמה מתרחקת, Esc או גלגלת חזרה מחזירים לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השקילה היא ניסוי וטעייה: הקורה מראה מיד אם כבד או קל, וברמה 1 מספיקות שתי הקשות",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:410 (נטייה חיה לפי weight-12)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:273 (צרור ראשון 3 דינרים: שני דינרים = 12 מעות) ו-:287 (מספר הלקוחות = הרמה)" }
+      ],
+      "child_impact_he": "בן 12 מסיים בשתי לחיצות בלי לחשב. אין משקל, אין אינרציה, אין סיבה להתאמץ.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "קורה עם אינרציה שמתייצבת לאט, מטבעות שחוקים במשקלים שונים, קלבון שצריך לחשב, ולקוחות עם צרורות קשים כבר ברמה 1.",
+      "retest_he": "ספירת פעולות לסיום רמה 1 ובדיקה שאין דרך לסיים בלי חשבון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון באמצע השקילה מאבד את ההתקדמות בתחנה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:388 (snapAt: רק enter/pushed/mitpachat של התרומה)" }
+      ],
+      "child_impact_he": "ילד שרענן אחרי לקוח שני מתחיל שוב מהלקוח הראשון.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "להוסיף 'even' ל-snapAt ושמירת ci, pan ו-purse.",
+      "retest_he": "רענון אחרי לקוח 1 ברמה 2: חוזרים ללקוח 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסרט הפתיחה קנבס הפשפש מכסה את כל כפתורי ה-HUD, כולל התפריט",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket' (תפריט, צ'יפים, לוח)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "קליק על התפריט או על 'משחקים' בפתיחה לא עושה כלום עד שפותחים את הפשפש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:116",
+      "fix_he": "pointer-events רק באזור הפשפש, או z-index של ה-HUD מעל השכבה.",
+      "retest_he": "קליק על התפריט בפתיחה: התפריט נפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 610 קריאות ציור ו-2.6 מיליון משולשים במחשב, 365 ו-1.3 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=610, triangles=2595812, geometries=1114" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=365, triangles=1306870 (תקציב: 300 קריאות, 500 אלף משולשים)" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד פשוט העולם עלול לגמגם בזמן הסרט וההליכה.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD וצמצום קריאות בעולם הלילה (h157/world157.js), בדיקה במכשיר אמיתי.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בסרט ובתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל השקילה סגור: אי אפשר לשקול בלי משקל 12 בדיוק, והקשות מהירות לא שוברות את המצב (m-shana.js:300-307). אין שגיאות קונסול.",
+    "worst": "הקישור לא מביא לתחנה בכלל: שחקן חדש מקבל משמרת לימוד בלי השולחנים, אף שהלוח מכריז עליהם.",
+    "prototype": "התחנה עצמה ציור דו־ממדי של קורה ועיגולים, והמצלמה מסתכלת על חדר אחר מזה שבו השולחנים.",
+    "needs_live": [
+      "תחנת השולחנים עצמה (שלב table) בשלוש הרמות: לא צולמה בכלל",
+      "גלגלת, Esc וחזרה לעבודה בתוך התחנה",
+      "רענון באמצע וכניסה חוזרת (מצבי הקצה דולגו)",
+      "FPS בטלפון אמיתי מול העומס הסטטי",
+      "האם ילד רוצה לשקול שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מקום השולחנים בעשרים וחמישה באדר מוצב בעזרת הנשים (x40,z-20) ומסומן [מח]; המשנה אומרת רק 'ישבו במקדש'. כדאי לסמן 'המחשה'.",
+      "rule_or_source": "שקלים א, ג: 'בעשרים וחמשה ישבו במקדש'; כלל 37 בכללי בעל המשחק",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הקישור של השולחנים פותח שמירה חדשה, ושחקן חדש מקבל משמרת לימוד שלא כוללת את תחנת היום. לכן תחנת השקילה לא צולמה ולא נבדקה חי. בקוד התחנה היא ציור דו־ממדי, המצלמה מכוונת לחדר אחר, הכפתור הימני מניח מטבעות והגלגלת מתה מחוץ לתחנה. לא מאושר."
+}

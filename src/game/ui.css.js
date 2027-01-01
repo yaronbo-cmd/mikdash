@@ -114,6 +114,10 @@ body.gm-demo-on .gm-toasts{top:calc(env(safe-area-inset-top,0px) + 152px)}   /* 
   .gm.sheet-open .gm-toasts{left:416px}
 }
 @media (min-width:760px) and (max-width:1199px) and (min-height:600px){ .gm-sheet{max-height:calc(100vh - 230px)} }
+.gm:has(.gm-sheet.on){z-index:90}
+body:has(.gm-sheet.on) .h109-ui,body:has(.gm-sheet.on) .kavana{visibility:hidden!important}
+body:has(.gm-sheet.on) .tw-tip,body:has(.n155-side) .tw-tip,body.n155-busy .tw-tip,body:has(.n154-bc) .tw-tip{visibility:hidden!important}
+.gm-sh-h .gm-draft{display:none}
 .gm-draft{display:inline-block;font:700 10.5px/1.5 "Heebo",sans-serif;color:var(--gm-blue);border:1px solid currentColor;border-radius:999px;padding:0 7px;letter-spacing:.3px;vertical-align:2px;flex:0 0 auto}
 .gm-sec{margin:14px 0 6px;font:700 12px/1 "Heebo",sans-serif;letter-spacing:.5px;color:var(--gm-soft)}
 .gm-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gm-line)}
@@ -554,6 +558,7 @@ button.gm-row{min-height:44px}
 @keyframes gm-lvup{25%{transform:scale(1.6);color:var(--gm-gold-hi)}}
 .gm-xp:not(.gm-hidden) ~ .gm-name{display:none}
 .gm-modal,.gm-mo{z-index:8}   /* above the twin's thumbs (z 3–5) */
+.gm.modal-open{z-index:92}   /* (30.12: a card is above a work's own canvas, z 55–72: its button answers) */
 @media (orientation: landscape) and (min-width: 640px){
   .gm{--hud-tab:50px;--hud-tw:calc(var(--hud-tab) * 5 + 14px);--hud-mw:50px;--hud-pr:calc(env(safe-area-inset-right,0px) + 12px)}
   .gm-top,.gm-top.gm-tight,.gm-top.gm-tighter{padding:calc(env(safe-area-inset-top,0px) + 6px) var(--hud-pr) 0 calc(env(safe-area-inset-left,0px) + 10px);gap:6px;align-items:center}

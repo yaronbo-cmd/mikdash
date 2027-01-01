@@ -1,0 +1,244 @@
+{
+  "row": "b161:b164=birkat1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h161/m-birkat.js:15 (ההתאמה היא תמיד הזזה מעגלית; בביקור ראשון n=0 הכלי עומד בדיוק מעל בעליו, act-stations5.js:193-194) ; code:src/game/h161/m-birkat.js:39 (הברכה = החזקה 3 שניות, בלי משתנה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (שורת הוראה + אותו סימן על הכלי ועל הכוהן)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h161/m-birkat.js:24 (40/20/10 לפי מספר הניסיונות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הסיום לא צולם)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h161/m-birkat.js:14 (3 או 5 כלים בלבד)" },
+        { "test_he": "אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h161/m-birkat.js:39 (שלב הברכה מסתיים בהחזקה של 3 שניות, בלי ניקוד ובלי מיומנות)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds/vibrate (ui, perfect, good ורטט באותו tGame=33871 של האירוע)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:210 (אין נעילה בין גרירות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 + still:pc/08-hit.jpg (+40, ענן זהב, צליל, רטט)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (רק gold מפעיל X.quick)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1024" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/15-burst-hit-5.jpg (ב-450ms הענן עדיין על ראשי הכוהנים; פריימים 6-8 חסרים)" },
+        { "test_he": "התגובה על החפץ שהשחקן פעל עליו", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:199 (place קבוע לכוהן האמצעי) + still:pc/08-hit.jpg (הסל ניתן לכוהן השמאלי, הענן על האמצעי)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:222 (הכוהן = עיגול + מלבן מעוגל על קנבס) ; code:src/game/h161/act-stations5.js:190 (הכלים = אימוג'י) ; still:pc/08-hit.jpg" },
+        { "test_he": "חומרים נבדלים (זהב, אבן, בד)", "result": "fail", "evidence": "still:phone/05-play-early.jpg (כל הכלים באותו עיגול זהב שטוח; המדרגות פס אפור, act-stations5.js:218)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:218-228" },
+        { "test_he": "הצללית מזוהה ב-800x360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הכלים מכסים את ראשי הכוהנים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:201-202 (דמויות Meshy נבנות אבל רחוקות 38 יחידות, וכל 'הרמת הידיים' היא scale.y=1.04) ; still:pc/08-hit.jpg (צללית כהה קטנה מאחורי הכדורים)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "unknown", "evidence": "code:src/game/h161/m-birkat.js:14-17 (5 כלים, כוהן מוסתר אחד/שניים) ; measure:levels[].skipped='row time budget' (אין צילום)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:226 (ברמה 3 הכלי בלי סימן ובלי שם)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (ההוראה לשלב ההסתרה מטעה, ראה ממצא)" },
+        { "test_he": "לא רק מספר משתנה", "result": "pass", "evidence": "code:src/game/h161/m-birkat.js:30-37 (שלב חדש 'stand' מרמה 2)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:204-206 (אין צליל בהרמת כלי, רק בשחרור)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:210 (thud + רטט 25)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:213 (fanfare) + kit157.js:77" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (שלושה צלילים באותה מילישנייה בהצלחה אחת)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h161/m-birkat.js:15 (רק הזזה מעגלית של מי מקבל מה; אין שיא אישי, אין תוצאה בעולם)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:195-229 (אין שום דבר שנשאר או נמדד מעבר לניקוד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: שלב הברכה דורש שתי אצבעות בו בזמן, ולעכבר יש מצביע אחד",
+      "dim": 5, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:202 (both = upL && upR)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:206" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-117 (מצביע אחד לכל pointerId; אין חלופת עכבר או מקלדת)" }
+      ],
+      "child_impact_he": "ילד במחשב מסדר את הכלים, מגיע לברכה, לוחץ על 'למעלה' ושום דבר לא קורה. הוא תקוע ולא יכול לסיים את התחנה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "במחשב: החזקת כפתור שמאלי (או רווח) מפעילה את שתי הידיים יחד, או שני מקשים. לבדוק כל תחנה שדורשת שתי אצבעות.",
+      "retest_he": "במחשב עם עכבר בלבד: לשחק את רמה 1 עד הסוף ולראות את מסך הסיום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכוהנים הם כדור ומלבן שטוחים, והכלים הם אימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:222 (A.disc + A.rr)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:190 (VIC = 🧺 🏺 🍳 🥣 🥄)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה כוהנים במקדש אלא בובות נייר על פס אפור. רגע השיא של הבוקר נראה כמו אפליקציה ישנה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:120-123 (ציור קנבס דו־ממדי שכל תחנות גל 4-5 משתמשות בו)",
+      "fix_he": "הגרירה צריכה לנחות על ידי דמויות ה-Meshy עצמן במצלמה קרובה, והכלים ככלי תלת־ממד (kliMesh).",
+      "retest_he": "צילום טלפון ומחשב בשלב הכלים: הכוהנים והכלים בנפח ובחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה אומרת לגרור את המסתיר, אבל הקוד מצפה לגרירת המוסתר",
+      "dim": 8, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:214 (hint: 'גררו את המסתיר הצידה')" },
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:32 (מצליח רק כש-p הוא who, הכוהן המוסתר)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:221 (המוסתר מצויר רק כפס צר; אין מסתיר שחופף אותו)" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 הילד גורר את השכן כמו שכתוב, ומקבל 'הוא לא מסתיר איש'. הוא לא מבין מה רוצים ממנו, ומאבד את המושלם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לצייר את המסתיר חופף את אחיו ולקבל גרירה שלו; או לשנות את ההוראה ל'גררו את המוסתר החוצה'.",
+      "retest_he": "רמה 2: לגרור את מי שנראה מסתיר ולקבל 'עכשיו העם רואה את כולם' בניסיון הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 התשובה מצוירת מעל הכוהן: הכלי עומד ישר מעליו, עם אותו סימן",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:15 (owner=(i+n)%len; בכניסה ראשונה n=0)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:193-194 (מגש ושורה באותו סדר ובאותו מרכז)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד גורר שלוש פעמים ישר למטה. אין החלטה, אין אתגר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לערבב את סדר המגש לפי כתובת קבועה, ולהציג רמז לעבודה של הכוהן (מה עשה היום) ולא את אותו אימוג'י.",
+      "retest_he": "רמה 1 בכניסה ראשונה: אף כלי לא נמצא מעל בעליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הברכה עצמו ריק: אין הרמת ידיים, אין עם, אין תשובה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:202 (scale.y=1.04 בלבד)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:225 (קווים דו־ממדיים מעל הראשים)" },
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:39 (החזקה 3 שניות; BK.people לא בשימוש)" },
+        { "type": "code", "ref": "docs/specs/birkat-kohanim-he.md (שלב 1 גרירה למעלה, שלב 3 תגובת העם)" }
+      ],
+      "child_impact_he": "השיא מהאפיון לא קורה: הילד מחזיק שני כפתורים 3 שניות ונגמר. אין הרמה, אין 'ברוך שם כבוד מלכותו'.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "גרירה של שני האגודלים למעלה שמרימה את ידי הכוהנים בהדרגה, אור מהידיים, דממה ברגע השם, והעם עונה 'ברוך שם' בעזרה.",
+      "retest_he": "צילום רצף של שלב הברכה: ידיים עולות, עם בעזרה, הכתובית של תשובת העם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההבזק והענן יוצאים על הכוהן האמצעי, לא על מי שקיבל את הכלי",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:199 (place קבוע)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:78-80 (drain משתמש ב-A.at())" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הילד נותן את הסל לכוהן השמאלי והחגיגה קופצת על כוהן אחר. התגמול לא מחובר לפעולה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:78",
+      "fix_he": "להעביר ל-drain נקודה לפי האירוע (e.p) ולהבזיק על הכוהן שקיבל.",
+      "retest_he": "רצף פריימים בהצלחה על הכוהן השמאלי: ההבזק עליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון המגש מכסה את ראשי הכוהנים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:193-194 (מגש ב-y=172 קבוע, ראש ב-H/2+10=190)" }
+      ],
+      "child_impact_he": "בטלפון לרוחב לא רואים פנים לכוהנים; הכלים כבר יושבים עליהם לפני שהילד נגע.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "פריסה יחסית לגובה המסך, או המגש בצד; עדיף הכלים בעולם.",
+      "retest_he": "צילום 800x360 ו-640x360: רווח ברור בין המגש לראשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבמה חשוכה: מדרגות הן פס אפור, הכוהנים התלת־ממדיים צלליות זעירות, אין עולי רגל",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2382 (מצלמה ב-x=-36 מול כוהנים ב-x=-74.5)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:218" }
+      ],
+      "child_impact_he": "אין תחושה של שתים עשרה מעלות האולם ושל עזרה מלאה. נראה כמו מסדרון כהה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "מצלמת עגורן מאחורי הכוהנים על המעלות, מבט אל העזרה עם קהל, אור בוקר.",
+      "retest_he": "צילום פתיחת התחנה: המעלות, הכוהנים בגודל קריא, העם למטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: שום דבר לא נשאר ואין שיא",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:15" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:195-229" }
+      ],
+      "child_impact_he": "בפעם השנייה הכול אותו דבר עם סדר מוזז. אין מה לשפר ואין מה לראות בעולם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "שיא אישי (כולם רואים בלי טעות), ותוצאה בעולם: העם בעזרה גדל עם הרמות.",
+      "retest_he": "ביקור שני ושלישי: משהו חדש לראות או לשבור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המחתה מוצגת כמחבת עם ביצה",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:190 (machta: '🍳')" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד רואה ביצה מטוגנת ליד כוהן. מצחיק במקום מכובד.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "דגם מחתה אמיתי או אייקון מצויר של מחתה.",
+      "retest_he": "צילום המגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושה צלילים יחד בכל הצלחה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.sounds: ui, perfect, good ב-tWall 89064-89065" }, { "type": "code", "ref": "src/game/h161/act-stations5.js:210 + src/game/h139/act3d.js:80" } ],
+      "child_impact_he": "ההצלחה נשמעת כגוש רעש ולא כצליל אחד ברור.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "ב-up לא לנגן pop כשהמודל כבר מוציא ניקוד; צליל אחד להצלחה ועוד אחד למושלם.",
+      "retest_he": "יומן צלילים: בהצלחה מושלמת לכל היותר שני צלילים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המשוב לטעות טוב: הכלי קופץ בקשת חזרה למגש עם חבטה ורטט, בלי מילים ובלי ניקוד שלילי (act-stations5.js:210, :226).",
+    "worst": "במחשב אי אפשר לסיים (שתי אצבעות לעכבר אחד), והשיא של הברכה עצמו לא קיים: החזקה של 3 שניות על כוהני נייר.",
+    "prototype": "הכול: כוהנים מעיגול ומלבן, כלים באימוג'י, מדרגות כפס אפור, 'קרני אור' כקווים, והנחיה עם התגית [מח] גלויה לילד.",
+    "needs_live": ["האם אפשר לסיים במחשב עם עכבר", "תחושת החזקת שני אגודלים בטלפון ורטט", "רמות 2 ו-3 (לא צולמו)", "מסך הסיום והמושלם", "האם ילד ירצה לחזור", "עוצמת הצלילים"]
+  },
+  "sources_flags": [
+    { "claim_he": "רק החמישה מברכים; לפי המקור הם עמדו ראשונים לדרום אחיהם, וכל הכהנים בירכו", "rule_or_source": "תמיד ז, ב: \"עמדו הראשונים לדרום אחיהם הכהנים\" (מצוטט בהערות המקורות ב-docs/specs/birkat-kohanim-he.md)", "verified": false },
+    { "claim_he": "שיוך הכלי לכוהן שעבד בו היום הוא המצאה של המשחק; מסומן [מח] בהוראה, אבל התגית מוצגת לילד כטקסט גולמי", "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנה של התאמת כלים לכוהנים ואז החזקה של שני אגודלים. ברמה 1 התשובה מצוירת מעל הכוהן, והברכה עצמה היא המתנה בלי מיומנות ובלי השיא שבאפיון. הכול מצויר שטוח (עיגולים ואימוג'י), ובמחשב שלב הברכה דורש שתי אצבעות ולכן כנראה אי אפשר לסיים."
+}

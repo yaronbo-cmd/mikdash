@@ -1,0 +1,214 @@
+{
+  "row": "b162:b164=tekiot1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:115-131 (קצב העלייה, משך ההחזקה, ההורדה לפני השחרור, הכיוון; בתרועה: אחידות הקצב)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/06-play-mid.jpg (רק טבעת קטנה באמצע רחוב ריק וקו הוראה ארוך; הטבעת של הקול לא נראית לפני הנגיעה) — דורש בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:124-132 (עבר או לא עבר: 1.2 שניות מעל הסף, ואחר כך אין הבדל; סובלנות כיוון רחבה 0.26; רק 40 או 20)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:130-131 (קצר או כיוון שגוי: אותה תקיעה שוב, בלי עונש)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:105 (3 תקיעות ברמה 1, 6 ברמות 2–3)" },
+        { "test_he": "אין הצלחה בהמתנה או במזל (עקיפת המיומנות)", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:118 (הסדק נבדק רק ב-0.18 השניות הראשונות: מניחים אצבע, מחכים רגע, ומעיפים למעלה בבת אחת בלי סדק)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא שיחק; הטבעת מצוירת בכל פריים לפי הקוד act-shabbat.js:44)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 (המתנה של 1800ms רק בסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:37 (צליל, מילים, ניצוצות) + h139/act3d.js:80 (X.hit)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (רק זהב מקבל X.quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:150-151 + h162/act-shabbat.js:37 (משפט באמצע המסך, y=164, חי 1.4 שניות; בטלפון זה בדיוק גובה האזורים ונקודת הכיוון)" },
+        { "test_he": "הפידבק נראה במקום שבו קורה הדבר", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:26,37 + world/grid.js:2457 (הניצוצות, ההבזק והמילה מעוגנים בפינת המגדל, כ-23 מעלות מתחת למרכז מצלמה שחצי זווית הראייה שלה 16: מחוץ למסך, חישוב)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:44-46 (החצוצרה היא אימוג'י 📯 על קנבס, טבעת הקול עיגול שטוח); still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (מתכת, אבן, עץ)", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (אין חפץ מתכת בעולם: רק אימוג'י בצבע צהוב)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:41-42 (אימוג'י 🌾🏪🏠 לאזורים, דגלים = מלבנים, תגובת העיר = עיגולים צהובים ו-🚶🚶 על הקנבס)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (🏪 ו-🏠 מוסתרים חלקית מתחת לשורת ההוראה; 🌾 זעיר)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:27 + h157/kit157.js:13-21 (כוהן Meshy עם תנועת סרק בלבד, בלי תקיעה, ומחוץ לפריים); still:pc/08-play-mid.jpg (אין דמות)" }
+      ] },
+    "8": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:105,137-145 (עוד 3 תקיעות ותרועה של 9 הקשות בקצב אחיד)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:45 מול m-shabbat.js:109 (סמן הכיוון כבר מצויר כולל הרוח, ולכן שמים אותו על הסמל כמו תמיד: הרוח קוסמטית)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:39,44-46 (אותה הוראה, אותה טבעת ואותו סמן בכל הרמות)" },
+        { "test_he": "רמות שונות למראה (צילום)", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget' (אין צילומי רמה 2 ו-3)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:130-131 (אין עונש על ניסיון חוזר)" }
+      ] },
+    "11": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:30-35 (אין צליל בזמן הנשיפה ולא בכיוון; רק רטט 4ms; בתרועה 'pop')" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:37 ('fanfare', צליל סוף שלב כללי ממושאל, audio.js:209)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:890 ('perfect' דרך X.quick)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:35,39 (קצר = 'thud', אבל כיוון שגוי בלי צליל בכלל)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect / מסך הסיום)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:37 + h139/act3d.js:80 + h109/director.js:890 (בתקיעה מושלמת: fanfare + good + perfect + X.hit באותו פריים)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:11,69" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:105 (רמות 1–3)" },
+        { "test_he": "שיא אישי או מדד שיפור", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:107-110 (הביקור משנה רק את כיוון הרוח; אין שיא)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:42 (הנרות, התריסים וההולכים מצוירים על קנבס המשחקון ונעלמים בסופו)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:132 (40 או 20 בלבד, אין מה לשפר אחרי שעוברים)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "החצוצרה, טבעת הקול והעיר הם אימוג'י ועיגולים שטוחים על קנבס",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:41-46" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד תוקע ב'צופר דואר' 📯 מצויר, מכוון אל 🏪 עם הכיתוב 24 ואל 🏠 מודרני. אין חצוצרה ביד של כוהן, ואין תגובה של העיר עצמה. זה נראה כמו שכבת סטיקרים על משחק אחר.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:27 (stationAct: draw על קנבס act3d, h139/act3d.js:153)",
+      "fix_he": "חצוצרת כסף תלת־ממדית ביד הכוהן על המגדל, בפריים. האזורים: שדה, שוק ובתים אמיתיים בעיר. התגובה בעולם: אורות בחלונות, תריסים שנסגרים, עובדים שהולכים. טבעת הקול כגל בעולם מעל הגגות.",
+      "retest_he": "צילום אמצע משחק בטלפון: אין אימוג'י בשכבת המשחק, החצוצרה והכוהן בפריים, ואחרי תקיעה רואים שינוי בבתים עצמם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנשיפה עצמה שקטה: אין צליל בזמן התקיעה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:33" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:37" }
+      ],
+      "child_impact_he": "משחק שכולו קול: הילד מחליק ומחזיק, ולא שומע כלום. רק בשחרור מגיעה פנפרה כללית. הוא לא שומע שהתקיעה 'נסדקה' או 'מתחזקת', ולכן לא לומד לשלוט בה באוזן.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל חצוצרה רציף שעוצמתו וגובהו לפי מיקום האצבע, צרוד כשהתחלה חזקה מדי, נקטע כשמשחררים למעלה. כיוון שגוי: צליל משלו.",
+      "retest_he": "יומן הצלילים: צליל רציף מתחיל בנגיעה ונגמר בשחרור; לכיוון שגוי יש צליל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: הרוח לא משנה כלום, כי הסמן כבר מתוקן",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:45" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:109" }
+      ],
+      "child_impact_he": "הדגלים והעשן נוטים, אבל הילד פשוט שם את העיגול על הסמל כמו ברמה 1 ומצליח. הכלל החדש לא דורש שום מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לצייר את הסמן לפי כיוון האצבע בלבד, והרוח מסיטה את הטבעת רק בזמן הנשיפה, כך שצריך לקרוא את הדגלים ולכוון לפניה. ובנוסף להוריד עזרה: ברמה 3 בלי סמן.",
+      "retest_he": "ברמה 3, סמן על הסמל בלי פיצוי לרוח = 'off'; פיצוי לפי הדגלים = הצלחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסדק נבדק רק ב-0.18 שניות הראשונות: אפשר לעקוף את 'התחלה רכה'",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:118" }
+      ],
+      "child_impact_he": "ילד שמגלה שמספיק להניח אצבע, לחכות רגע ולהעיף למעלה, מקבל תקיעה מושלמת בלי לשלוט בכלום. המיומנות המרכזית נעלמת.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "למדוד את קצב העלייה (מהירות האצבע) לאורך כל שלב העלייה עד הסף, ולא לפי חלון זמן קבוע מהנגיעה.",
+      "retest_he": "ניסיון ניצול: נגיעה, המתנה 0.3 שניות, החלקה מהירה למעלה = תקיעה סדוקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מה לשפר: תקיעה עוברת או לא, ואחרי 1.2 שניות הכול זהה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:120-132" }
+      ],
+      "child_impact_he": "אחרי שתי תקיעות הילד יודע את הנוסחה, והשאר חזרה. אין 'תקיעה יפה יותר' לשאוף אליה ואין סיבה לחזור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ציון רציף: יציבות ההחזקה, אורך קרוב לאורך היעד (שתיקה-תרועה-תקיעה באורכים קבועים), דיוק הכיוון; 'מהודר' רק לתקיעה נקייה ומדויקת. שיא אישי של 'העיר שמעה'.",
+      "retest_he": "שתי תקיעות 'עוברות' באיכות שונה מקבלות ציון שונה, ונראה ההבדל בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניצוצות, ההבזק והמילה 'מדויק!' יוצאים מחוץ למסך",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:26,37" },
+        { "type": "code", "ref": "src/game/world/grid.js:2457" },
+        { "type": "guess", "ref": "חישוב: נקודת העיגון כ-23 מעלות מתחת למרכז המצלמה, וחצי זווית הראייה האנכית 16 מעלות" }
+      ],
+      "child_impact_he": "ברגע ההצלחה הילד רואה רק משפט באמצע ומספרים; הזהב והמילה קופצים איפשהו מתחת למסך. דופמין שהולך לאיבוד.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80 (A.at לעיגון X.hit / X.quick)",
+      "fix_he": "לעגן את ההצלחה לאזור שאליו הגיעה התקיעה (השדה, השוק, הבתים), או להכניס את הכוהן והחצוצרה לפריים.",
+      "retest_he": "רצף פריימים סביב תקיעה מוצלחת: 'מדויק!' וההבזק בתוך המסך, על האזור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תקיעה מושלמת מנגנת ארבעה צלילים יחד",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:37" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" },
+        { "type": "code", "ref": "src/game/h109/director.js:890" }
+      ],
+      "child_impact_he": "פנפרה, 'good', 'perfect' וצליל הניקוד בבת אחת: רעש ולא חגיגה מובחנת.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "צליל אחד מוביל לכל רגע: אם למשחקון יש צליל הצלחה משלו, drain לא מוסיף 'good'.",
+      "retest_he": "יומן צלילים בתקיעה מושלמת: לכל היותר שני צלילים, ברצף.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התוצאה לא נשארת בעולם",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:42" }
+      ],
+      "child_impact_he": "הנרות בחלונות ועובדי השדה הם ציורים על הקנבס ונעלמים בסוף. העיר לא זוכרת שהילד הכניס את השבת.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h160/kit160.js:56 (draw על קנבס המשחקון)",
+      "fix_he": "אחרי התקיעות: אורות בבתים התלת־ממדיים של העיר עד סוף הערב, נראים מהזום החוצה.",
+      "retest_he": "אחרי סיום, זום החוצה: החלונות בעיר דולקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון שורת ההוראה יושבת על סמלי השוק והבתים",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:40,42 (האזורים ב-0.36 מגובה המסך)" }
+      ],
+      "child_impact_he": "המטרות של הכיוון חתוכות מתחת לטקסט; הילד צריך לנחש איפה השוק.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להוריד את המטרות לעולם עצמו, או להזיז את שורת ההוראה כך שלא תעלה על אזור המשחק.",
+      "retest_he": "צילום 800×360: שלוש המטרות שלמות וגלויות.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון המכניקה: תקיעה שבונים באגודל (עלייה רכה, החזקה, ירידה) ויד שנייה שמכוונת, ובהמשך תרועה בקצב. יש משתנים אמיתיים, וטעות מחזירה לניסיון בלי עונש.",
+    "worst": "כל מה שהילד פועל עליו הוא סטיקרים: 📯 צופר דואר, 🏪 עם 24, עיגולים שטוחים; והתקיעה עצמה בלי צליל.",
+    "prototype": "שכבת הקנבס כולה (חצוצרה, טבעת, דגלים, תגובת העיר), הרוח ברמה 3 שלא משנה כלום, והפידבק שמעוגן מחוץ למסך.",
+    "needs_live": [
+      "הרובוט לא שיחק את המשחקון (play.drivenBy=none, אין קלטים): אין צילום של הצלחה, טעות, תרועה או סיום",
+      "תחושת ההחלקה והחזקה באגודל בטלפון אמיתי, והאם 170 פיקסלים מתאימים ל-360 גובה",
+      "האם ילד מבין את טבעת הקול בלי הסבר",
+      "עוצמת הצלילים והצטברותם",
+      "רמות 2 ו-3 לא צולמו",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכלי מוצג כ-📯 (צופר דואר אירופי). המקור שהקוד עצמו מביא (מלחמות ד, ט, יב) מתאר כוהן על המגדל עם חצוצרה; צריך לבדוק אם חצוצרה או שופר, ולצייר בהתאם.",
+      "rule_or_source": "src/game/world/grid.js:2457: src 'סוכה ה, ה; שבת לה, ב; מלחמות ד, ט, יב'; כלל 37 'כל טענה עם מקור'",
+      "verified": false
+    },
+    {
+      "claim_he": "אזור השוק מסומן ב-🏪 עם '24' (מכולת מודרנית) ובית ב-🏠 מודרני: אנכרוניזם בירושלים של בית שני.",
+      "rule_or_source": "כלל 9 'סימוני אתר אמיתיים'; כלל 37",
+      "verified": false
+    },
+    {
+      "claim_he": "ברמה 1 יש רק שלוש תקיעות, והשם 'שש התקיעות'; המשנה: 'שלש להבטיל את העם ממלאכה ושלש להבדיל בין קודש לחול'.",
+      "rule_or_source": "משנה סוכה ה, ה",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה מבטיחה: לבנות תקיעה באגודל ולכוון אותה אל העיר, ובהמשך תרועה בקצב. אבל כל מה שהילד פועל עליו הוא אימוג'י ועיגולים שטוחים, הנשיפה שקטה, הרוח ברמה 3 קוסמטית, ואחרי שתי תקיעות אין מה לשפר. לא מאושר; הרובוט גם לא שיחק את המשחקון, ולכן רגעי ההצלחה והכישלון דורשים צילום חוזר."
+}

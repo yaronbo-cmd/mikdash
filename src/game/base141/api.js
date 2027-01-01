@@ -43,6 +43,7 @@ export const BASE = {
   summaryRows: (fn) => { ROWS.add(fn); return () => ROWS.delete(fn); },
   spend: (op, n) => { try { return H && H.spend ? H.spend(op, n) : { ok: false }; } catch (e) { return { ok: false }; } },
   purse: () => { try { return H && H.purse ? H.purse() : { dinars: 0 }; } catch (e) { return { dinars: 0 }; } },
+  dressFig: (F) => later((h) => h.dressFig && h.dressFig(F)),   // another figure of the same child (an act's double)
   dress: (heroApi) => later((h) => h.dress && h.dress(heroApi)),
   // ── /m149 ──
 };

@@ -11,6 +11,7 @@
  * The right thumb is the camera (the director's look). No iron: wood, rope, stone, lime.
  *   KEVESH_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { mesi } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { WORDS, LOSS, SLABS_OF } from './model.js';
 import { fresh, load, save, step, slabNow, done, result, errOf, KM, wayOf } from './kevesh-model.js';
@@ -20,6 +21,7 @@ import { box } from '../h131/world.js';
 import { createVoices } from '../h129/sound129.js';
 import { fingers } from '../h113/acts.js';
 import { createGang, createBeat } from '../h109/kit.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S10 = BOOK.s10, R = S10.ramp, F = S10.floor, SL = 9 / 32;
 export const KA = Object.freeze({ FOV: 50, TOP: 43.5, ROLL: 3.2, CREW: 5 });
@@ -93,6 +95,9 @@ export const KEVESH_ACT = {
       const k = gang.add(-33.5, z - 2.5, { role: 'pull', item: 'rope', variant: 'kohen', fx: -38, fz: 42 }); if (k && k.a) k.a.fixedY = yOn(z - 2.5); men.push(k);
       void y;
     }
+    // ── tzevet-10 ── (K1-84: eleven tons went up behind three men: two more ropes to the two who held nothing, and six men with their hands on the slab's tail)
+    const M7 = mesi(X, [[-6.6, 3.3], [-4, 3.5], [-1.4, 3.3], [1.4, 3.5], [4, 3.3], [6.6, 3.5]], { get: () => (mov.visible ? mov : A.crewSeat && A.crewSeat.g) || null, y: (x, z) => yOn(z) });
+    const ropes7 = M7.men ? [0, 2].map((k) => ({ k, m: box(X, Mt.y10rope, -0.03, -0.03, 0, 0.03, 0.03, 1, root) })) : [];
     // ── the camera: the book's side view from the south-east, the whole kevesh along the screen, the altar up on the right
     const cam0 = X.camera, fov0 = cam0.fov;
     const home = (d = 0) => { lens(X, KA.FOV); X.shot(S10.cam.w3[0].slice(), S10.cam.w3[1].slice(), d); };
@@ -101,15 +106,17 @@ export const KEVESH_ACT = {
     const TH = thumb({ side: true,   // (review fix 14: slab 2 sways at level 1 too, and the spec straightens it with a small side drag)
       dir() { const a = slabAt(), p = X.scr(a.x, a.y, a.z), q = X.scr(a.x, yOn(a.z - 4) + 0.3, a.z - 4); const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1; return { x: dx / L, y: dy / L }; } });
     const FG = fingers(X, {
-      down(f) { if (A.finished || A.busy || f.x > innerWidth * 0.6) return; TH.down(f); X.hand(null); },
+      down(f) { if (A.finished || A.busy) return; TH.down(f); A.dn = { t: A.t, x: f.x, y: f.y, on: nearLine() }; X.hand(null); },
       move(f) { TH.move(f); },
-      up(f) { TH.up(f); },
+      // (27.12: at the line a short touch is enough — the crew drives the bar under it and it stands; a long hold is the exact way still)
+      up(f) { TH.up(f); const d = A.dn; A.dn = null; if (d && d.on && A.t - d.t < 0.35 && Math.hypot(f.x - d.x, f.y - d.y) < 14) A.autoB = 1.6; },
     });
+    const nearLine = () => !!S.mo && S.mo.pulled && Math.abs(S.mo.s - S.mo.len) < 1.7;
     // ── drawing each frame
     function drawSlab(dt) {
       const P = slabNow(S), Mm = S.mo;
       mov.visible = !!P && !A.crewSeat;
-      if (!P || !Mm) { bar.visible = false; rope.visible = false; for (const c of rollers) c.visible = false; return; }
+      if (!P || !Mm) { bar.visible = false; rope.visible = false; for (const q of ropes7) q.m.visible = false; for (const c of rollers) c.visible = false; return; }
       const zU = zOf(Mm.s); lay(mov, zU, Mm.x, 0.4);
       win.visible = !!P.rabuva;
       // rollers under it, turning with it; the man brings the last round to the front
@@ -118,7 +125,9 @@ export const KEVESH_ACT = {
       // the rope from the slab's head to the pullers
       const w = men[1], a = [-38 + Mm.x, yOn(zU) + 0.2, zU], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.1, w.a.z] : [-38, yOn(zU - 6) + 1, zU - 6];
       const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); rope.visible = L > 0.4;
-      rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(1, 1, L); rope.lookAt(b[0], b[1], b[2]);
+      rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(KELIM ? 0.06 : 1, KELIM ? 0.06 : 1, L); rope.lookAt(b[0], b[1], b[2]);
+      for (const q of ropes7) { const w7 = men[q.k], dx = q.k ? 3 : -3; q.m.visible = !!(w7 && w7.a); if (!q.m.visible) continue; const a7 = [-38 + dx + Mm.x, yOn(zU) + 0.2, zU], b7 = [w7.a.x, (w7.a.fixedY || F) + 1.5, w7.a.z], l7 = Math.hypot(b7[0] - a7[0], b7[1] - a7[1], b7[2] - a7[2]);
+        q.m.position.set((a7[0] + b7[0]) / 2, (a7[1] + b7[1]) / 2, (a7[2] + b7[2]) / 2); q.m.scale.set(KELIM ? 0.06 : 1, KELIM ? 0.06 : 1, l7); q.m.lookAt(b7[0], b7[1], b7[2]); }
       // the lime bed (level 3): darkens from its edges inward over 12 s
       if (lv === 3) { const u = Math.min(1, S.tSlab / KM.LIME); lime.material.color.setRGB(0.91 - 0.45 * u, 0.89 - 0.47 * u, 0.85 - 0.48 * u); }
       for (const w2 of men.slice(0, 3)) if (w2) w2.role = TH.state === 'pull' ? 'pull' : Mm.brake > 0.05 ? 'brace' : 'hold';
@@ -156,7 +165,8 @@ export const KEVESH_ACT = {
     function onEvents(es) {
       for (const e of es) {
         ev(e.k + (e.slab ? ':' + e.slab : ''));
-        if (e.k === 'slip') { V.groan(); }
+        if (e.k === 'beam') { V.thud(); X.shake(0.12, 0.2); }
+        else if (e.k === 'slip') { V.groan(); }
         else if (e.k === 'cracked') { V.crack(); X.dust(-38, F + 0.5, R.foot + 1, 16, 4); hurt(X, Mo, 'kevesh.cracked', V3(X, -38, F + 1, R.foot), { slab: e.slab, lv }); X.line('לוח נסדק. הצוות מביא אחר מהערימה', 2200); }
         else if (e.k === 'again') { if (e.free) X.line('הניסוי החינם: הלוח לא נסדק. עוד פעם', 2000); }
         else if (e.k === 'seated') seated(e);
@@ -195,7 +205,8 @@ export const KEVESH_ACT = {
       await finish(X, A, res, WORDS.kevesh, V3(X, -38, 22, 26), { eye: S10.cam.w3[0].slice(), aim: S10.cam.w3[1].slice(), secs: 1.6, kohen: false, own: () => (gang.list || []).map((w) => w.a), after: () => { try { Mo.filmOver(); } catch (er) { /* */ } try { gang.clear(); } catch (er) { /* */ } } });
     }
     function hint() {
-      if (resumed || !S.free || A.hintOn) return; A.hintOn = 1;
+      if (resumed || !S.free || A.hintOn) return; A.hintOn = 1; hintUp(); }
+    function hintUp() {
       const a = slabAt(), p = X.scr(a.x, a.y, a.z), q = X.scr(a.x, yOn(a.z - 6), a.z - 6);
       X.hand({ x: a.x, y: a.y, z: a.z }, Math.max(-90, Math.min(90, q.x - p.x)), Math.max(-90, Math.min(90, q.y - p.y)));
     }
@@ -212,7 +223,9 @@ export const KEVESH_ACT = {
         A.t += dt;
         try {
           V.frame(); Bt.step(dt); gang.update(dt, Bt);
-          if (!A.busy && !A.finished) { const inp = TH.read(dt); onEvents(step(S, inp, dt)); }
+          if (!A.busy && !A.finished) { const inp = TH.read(dt); if (A.autoB > 0) { A.autoB = S.mo && Math.abs(S.mo.v) < 1e-3 && S.mo.still > KM.STILL + 0.05 ? 0 : A.autoB - dt; if (!inp.pull) inp.brake = A.autoB > 0; }
+            if (nearLine() && !inp.pull && !inp.brake && A.t > (A.lnT || 0)) { A.lnT = A.t + 7; X.line('הלוח על הקו: געו בו, והצוות יתקע קורה', 3200); const a = slabAt(); X.hand({ x: a.x, y: a.y, z: a.z }, 0, 14); }
+            onEvents(step(S, inp, dt)); }
           drawSlab(dt); crewStep(dt); rollStep(dt);
           if (A.flash > 0) { A.flash -= dt; }
           if (A.t % 1 < dt) keep();
@@ -220,10 +233,12 @@ export const KEVESH_ACT = {
       },
       down(p) { FG.down(p); }, move(p) { FG.move(p); }, up(p) { FG.up(p); },
       cancel() { TH.up(null); keep(); },
-      wants(p) { if (!p) return true; return p.x < innerWidth * 0.6; },
+      wants() { return true; },
+      still: () => !A.finished,
+      idle() { if (A.busy || A.finished || !S.mo || nearLine()) return; A.hintOn = 0; hintUp(); },
       holds() { return TH.on; },
       lensFov: KA.FOV,
-      end() { A.ended = true; FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('ramp', false); },
+      end() { A.ended = true; M7.stop(); FG.detach(); V.stop(); X.hand(null); lens(X, fov0); try { gang.clear(); } catch (e) { /* */ } X.props.remove(root); own('ramp', false); },
       at() { return atSlab(); },
       dbg() {
         const P = slabNow(S), Mm = S.mo, a = slabAt(), sc = X.scr(a.x, a.y, a.z), d = TH.dbg();

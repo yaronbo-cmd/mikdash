@@ -1,0 +1,235 @@
+{
+  "row": "b164:b164=hakhel1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה (גרירת קורה, גרירת קבוצה, כפתור תקעו, הקשה מימין)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:106-116 (pointerdown/move/up לעכבר כאצבע אחת); code:src/game/h164/act-shana.js:471-486" },
+        { "test_he": "שלב מסירת הספר אפשרי בעכבר", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:478 + :485 (two = יש אצבע נוספת בתפקיד under); code:src/game/h164/m-shana.js:419 (בלי שתי ידיים: twoHands ואין התקדמות); עכבר הוא מצביע אחד בלבד act3d.js:106" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בתחנה, phase=walk); code:src/game/h109/director.js:390 (בתוך המשחקון הגלגלת כן מושכת אחורה, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h109/director.js:348 (hudEl חוסם את שכבת .h109-ui); code:src/game/h139/act3d.js:154,158 (רק מונע תפריט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h164/act-shana.js (אין מאזין מקלדת במשחקון)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; ממשק לא נשבר", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (כל המשחק ציורי קנבס דו־ממדיים, פס החוק עולה על הכיתוב 'עד כאן בנוי המשחק')" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false, backToWork=null (נבדק בתחנה לפני המשחקון); code:src/game/h109/director.js:390-398 (בתוך המשחקון גלגלת → מבט־על, לא נמדד)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes (כל הבדיקות רצו ב-phase=walk, act=null; אף בדיקה לא רצה בתוך המשחקון)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הקורות הן מלבנים בני 90px = כ-6% מרוחב המסך, מצוירים על הקנבס ולא בעולם); code:src/game/h164/act-shana.js:453" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הכוהן קטן ובצד, לא מכסה את הקורות)" },
+        { "test_he": "המצלמה עוקבת אחרי השלב / מראה את העבודה בעולם", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:469 (cam: () => HK.cam קבוע לארבעת השלבים); still:pc/07-play-early.jpg (רצפה ריקה, אין בימה בעולם)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h164/act-shana.js:453-454,514-520 (אין גוף תלת־ממדי: הקורה היא ציור; התאמה לפי מחרוזת שגמים m-shana.js:400)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:483,490 (התאמה = צליל crack ורטט 12ms; אין תנועה בעולם)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:396,400 (ניחוש שגוי עולה רק נקודות, מינימום 10 לשלב; 3 קורות ברמה 1); code:src/game/h164/m-shana.js:390 (ברמה 1 הסדר על הבמה זהה לשרשרת: גוררים משמאל לימין בלי להסתכל בבגדים); code:src/game/h164/act-shana.js:478 (האגודל השני נחשב 'מתחת לספר' בכל מקום במסך); code:src/game/h164/act-shana.js:481 (שלב הקריאה: 7 הקשות בלי מיומנות)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2543-2544 (הבימה בעזרת נשים); still:pc/02-ready.jpg (שורת 'עזרת הנשים · מוצאי שביעית')" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:470 (build מוסיף רק כוהן); code:src/game/h139/act3d.js:183 (A.G נמחק בסוף); אין קוד שבונה בימה בעולם (grep hakhel/bima ב-world162/pack164)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h164/act-shana.js:470 (לא מוצבים כלים או פיגומים בעולם; אין מה להוריד, אבל גם לא נשאר דבר)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:503 (snapAt trumpets/flow/stood); code:src/game/h160/kit160.js:37 (restore); code:src/game/h160/m-common.js:10-11" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false" }
+      ]
+    },
+    "16": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.consoleErrors=[]" },
+        { "test_he": "אין מצב שבור / תקוע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:485 + src/game/h164/m-shana.js:419 (במחשב שלב המסירה לא נגמר לעולם)" },
+        { "test_he": "הקשות מהירות, רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "עומס סטטי בתקציב", "result": "unknown", "evidence": "measure:profiles.phone.load[0].triangles=1196376, calls=142; profiles.pc.load[0].triangles=2387228, calls=261 (מעל 500 אלף משולשים: דורש מכשיר אמיתי)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: מסירת ספר התורה דורשת שתי אצבעות, ולעכבר יש רק אחת",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:478 (נגיעה שלא על הספר = תפקיד under)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:485 (two = קיימת אצבע under בזמן השחרור)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:419 (בלי two: אירוע twoHands ואין התקדמות)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-114 (עכבר = מצביע אחד; אין תחליף לאצבע שנייה)" },
+        { "type": "code", "ref": "tools/p164-steps.js:112 (הרובוט עוקף: D.give(..., true))" }
+      ],
+      "child_impact_he": "ילד במחשב מסדר בימה, מכניס את העם, גורר את הספר לראש הכנסת ומקבל שוב ושוב 'הספר שוקע: אגודל שני מתחתיו'. אין לו אגודל שני. הוא תקוע ולא יגיע למלך ולקריאה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "בעכבר: לחיצה ימנית מוחזקת או מקש רווח מוחזק = 'יד שנייה מתחת'; או בעכבר לוותר על הדרישה ולהאט את הגרירה. לבדוק את כל המשחקונים ששואלים על A.F (למשל h158/act-shelamim.js:70).",
+      "retest_he": "במחשב בלי מגע: לשחק את הקהל רמות 1–3 עד הסוף בעכבר בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום ואין מבט סביב בעכבר בתחנה, וכפתור ימני מת גם בתוך המשחקון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false (phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui, הקנבס של act3d מכסה את כל המסך)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390 (רק בתוך המשחקון הגלגלת עובדת)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את עזרת הנשים ושום דבר לא זז. בתוך המשחק כפתור ימני לא מסובב, ולפעמים תופס קורה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "גלגלת במצב הליכה כשה-twin פעיל; כפתור ימני על קנבס act3d יעבור למבט של המנהל (לא ל-claim).",
+      "retest_he": "בדיקות השליטה של הרובוט גם בתוך המשחקון (act פעיל): zoomOutWorks ו-lookAroundWorks = true.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל המשחקון הוא ציורים שטוחים על המסך: קורות, קבוצות אמוג'י, דמויות אמוג'י; אין בימה בעולם",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (מלבנים חומים על רצפה ריקה)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:453 (notch = A.rr מלבנים)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:459-460,526-534 (WHO/FIG = אמוג'י על קנבס)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:470 (בעולם רק כוהן)" }
+      ],
+      "child_impact_he": "בן 13 רואה משחק כרטיסיות דו־ממדי שמונח מעל צילום של רצפה. הבימה שבנה לא קיימת, המלך הוא אמוג'י.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:46 (שלד stationAct מעודד ציור על הקנבס)",
+      "fix_he": "קורות עץ תלת־ממדיות עם שגמים שנגררות בעולם ונכנסות לבימה; דמויות מהסט החדש לחזן, לכהן הגדול ולמלך; קהל אמיתי בעזרה.",
+      "retest_he": "צילום אמצע ב-1600×900: הקורה והבימה הן גאומטריה בעולם, אין מלבני קנבס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבימה שנבנתה לא נשארת בעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:183 (A.G מוסר בסוף)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:470" },
+        { "type": "guess", "ref": "לא נמצא קוד בונה בימה ב-world162.js או pack164.js; לא היה צילום סוף" }
+      ],
+      "child_impact_he": "הילד מרכיב בימה, ובסוף עזרת הנשים ריקה כמו קודם. אין מה להראות לחבר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h162/world162.js",
+      "fix_he": "להוסיף את הבימה כחפץ עולם שנשאר (לפחות עד סוף הסוכות של שנת הקהל) ונראה בזום ואחרי טעינה.",
+      "retest_he": "לסיים את הקהל, לטעון מחדש ולזום החוצה: הבימה עומדת בעזרת נשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לעבור בניחוש: טעות עולה רק נקודות, ברמה 1 הסדר הוא פשוט משמאל לימין",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:396,400 (err3: מינימום 10 לשלב)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:390 (standOf(1) = CHAIN)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:478 (אגודל 'מתחת' בכל מקום במסך)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:481 (קריאה: הקשה בחצי ימין, 7 פעמים)" }
+      ],
+      "child_impact_he": "ילד גורר כל קורה לכל מקום עד שנכנסת, וגורר את הספר לדמות הבאה בתור בלי להסתכל בבגדים. הוא מסיים בלי ללמוד את המיומנות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 לערבב את סדר העומדים; האגודל השני חייב להיות מתחת לספר; טעות בשגמים תזיז את הקורה בחזרה בעולם ותעלה זמן, לא רק נקודות.",
+      "retest_he": "הרצה שמנחשת אקראית: לבדוק שהיא לא מקבלת 2 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מצלמה רחוקה וקבועה לכל ארבעת השלבים; העולם לא משתתף",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:469 (cam קבוע); src/game/world/grid.js:2544" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.pc.stills[6].cam.dist=40.64" }
+      ],
+      "child_impact_he": "רוב המסך רצפת אבן ריקה; הכוהן קטן; לא רואים שערים, מעברים או קהל אמיתי כשמנתבים קבוצות.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "זווית לכל שלב (בימה קרובה, מבט על השערים, הבמה והמלך) דרך cam כפונקציה של השלב.",
+      "retest_he": "צילומים בכל שלב: החפץ הפעיל לפחות 30% מהרוחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת; קורה שנזרקת מחוץ למקום חוזרת בשקט; כפתור ימני תופס קורות",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:483 (אין else: שחרור מחוץ לחריץ בלי צליל או מילה)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:472 (claim לא בודק f.button)" }
+      ],
+      "child_impact_he": "שחקן מחשב לא יכול להקיש מקש ל'תקעו' או לפסוק הבא; זריקה ליד החריץ נראית כאילו לא נקלטה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "רווח/Enter לכפתור הפעיל ולפסוק הבא; חזרה מונפשת וצליל כשהקורה לא נחתה בחריץ; claim רק לכפתור שמאלי.",
+      "retest_he": "לחיצת רווח בשלב gather ו-read מתקדמת; שחרור ליד חריץ משמיע צליל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס החוק של המשחקון יושב על הכיתוב 'עד כאן בנוי המשחק' של ה-HUD",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (טקסט מתחת לטקסט ב-y≈70)" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls gm-pill box=[631,58,338,38]; code:src/game/h164/act-shana.js:22 (פס החוק ב-y=46..86)" }
+      ],
+      "child_impact_he": "בראש המסך שתי שורות עולות זו על זו ונראות כמו באג.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:24",
+      "fix_he": "להסתיר את gm-pill בזמן משחקון, או להוריד את פס החוק מתחתיו.",
+      "retest_he": "צילום אמצע: אין טקסט מאחורי פס החוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה בטלפון: 1.2 מיליון משולשים",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[0].triangles=1196376, calls=142; profiles.pc.load[0].triangles=2387228, calls=261" }
+      ],
+      "child_impact_he": "לא ידוע: בטלפון חלש העולם עלול לגמגם, גם כשהמשחקון עצמו הוא ציור שטוח.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; אם מגמגם, להוריד LOD של העולם בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בשלב הבימה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ושמירה באמצע קיימת (snapAt אחרי כל שלב); אין שגיאות קונסול.",
+    "worst": "במחשב המשחקון לא נגמר: מסירת הספר דורשת אצבע שנייה שאין לעכבר.",
+    "prototype": "הכול מלבנים ואמוג'י על קנבס מעל רצפה ריקה; הבימה לא קיימת בעולם; מצלמה אחת רחוקה.",
+    "needs_live": [
+      "הרובוט לא שיחק את המשחקון במחשב (events ריק, ended=false): צריך משחק מלא בעכבר",
+      "בדיקות השליטה רצו רק לפני המשחקון: גלגלת וכפתור ימני בתוך המשחקון",
+      "מצבי קצה (רענון באמצע, כניסה חוזרת, תגמול כפול) דולגו",
+      "רמות 2 ו-3 לא צולמו",
+      "FPS בטלפון אמיתי",
+      "מסך הסוף והמשיכה לאחור"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שכולה ציורים דו־ממדיים על קנבס מעל עזרת נשים ריקה. במחשב היא חסומה: שלב מסירת הספר דורש שתי אצבעות ואין לעכבר תחליף, כך שאי אפשר לסיים. אין זום ומבט בעכבר בתחנה, והבימה שנבנית לא נשארת בעולם."
+}

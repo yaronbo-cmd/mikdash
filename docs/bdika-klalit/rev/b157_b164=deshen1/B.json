@@ -1,0 +1,225 @@
+{
+  "row": "b157:b164=deshen1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107 (dn לא בודק e.button: כפתור ימני עושה מהלך) | code:src/game/h157/act-deshen.js:48,65 (ההנחה נמדדת 72 פיקסלים מעל הסמן) | code:src/game/h157/act-deshen.js:82 (ההוראה 'ימין = הקצב' לא נכונה: הקצב קבוע בשורה 69)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (במצב הליכה אל התחנה) ; code:src/game/h109/director.js:390-397 (בתוך המשחקון הגלגלת כן עובדת, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false ; code:src/game/h139/act3d.js:107,159 (בתוך המשחקון התפריט נחסם אבל הכפתור הימני הופך לטאטוא/חתייה)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].change.moved=0, reacted=false ; code:src/game/h109/director.js:399 (Esc רק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/06-after-keys.jpg (ג'ויסטיק מגע 'גררו כאן כדי ללכת' במחשב) ; measure:profiles.pc.hud.smallText (תוויות 10.5px בסרגל העליון)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (הליכה) ; code:src/game/h109/director.js:390 (בתוך המשחקון: גלגלת כן) ; shared.md §2 (צביטה חסומה על קנבס act3d) ; הבדיקות לא רצו בתוך המשחקון" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, בלי חיתוך גאומטריה", "result": "fail", "evidence": "still:pc/12-burst-hit-4.jpg ; still:pc/16-burst-hit-8.jpg (בירידה בכבש: לוחות הכבש ממלאים את המסך, הכוהן חתוך בפינה או לא נראה) ; code:src/game/world/grid.js:2276 (down.eye קבוע ב-z=30) מול src/game/h157/act-deshen.js:72 (הכוהן הולך z 10.5→42.5)" },
+        { "test_he": "החפץ הפעיל גדול מספיק והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הערימה כ-55% מהרוחב, הכוהן בשליש השמאלי)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h157/act-deshen.js:73,86 (מעברי מצלמה אחרי חתייה ובסוף הירידה, בזמן שהיישור אולי מוחזק)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "measure:profiles.pc.stills 17→25 dist 19.4→42.6 ; still:pc/25-end.jpg" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h157/m-deshen.js:39-56 (מודל עמודות, אין פיזיקה)" },
+        { "test_he": "אין ריחוף ושקיעה / חפצים לא קופצים", "result": "fail", "evidence": "code:src/game/h157/act-deshen.js:72,75 (הכוהן מושתל ממקום למקום בתחילת הירידה ובסופה, מסלול ישר בקו בין גובה המזבח לרצפה)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h157/m-deshen.js:89-102 + act-deshen.js:69 (קצב קבוע 0.4; הדמיה של המודל: בלי שום קלט 0 נפילות ו-40 נקודות) ; code:src/game/h157/m-deshen.js:50-53 (טאטוא אחד מקצה החלון פותח הכול) ; code:src/game/h157/m-deshen.js:16,62 (ברירת המחדל 0.5 כבר בתחום ההטיה הטוב)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/25-end.jpg ; still:pc/26-after-end.jpg (המזבח והכבש) ; code:src/game/world/grid.js:2276 (כתובות מספר הכתובות)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h157/world157.js:30 (חרוט אפר במקום הדשן כל עוד המשמרת פתוחה; נמחק במשמרת חדשה) ; אין צילום זום/טעינה מחדש אחרי הסיום" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-184 (end מסיר את כל קבוצת המשחקון: עמודות, אבן הסימון, הכוהן, הגחלים שנפלו) ; still:pc/26-after-end.jpg (אין קופסאות על המזבח)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h157/act-deshen.js:26,64 + m-deshen.js:122-123 (שמירה אחרי חתייה, שחזור לשלב הירידה)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget' ; code:src/game/h164/plan164.js:137,150 (plays++ בכל סיום)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/17-burst-end-1.jpg → pc/18-burst-end-2.jpg (מסך מושלם ומיד העולם)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "measure:v2.errors (מצבי קצה דולגו) ; code:src/game/h139/act3d.js:157 (pointercancel מטופל כמו שחרור: טאטוא או הנחה מתבצעים בביטול)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors (דולג) ; code:src/game/h157/m-deshen.js:122-123" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:levels[רמה 2,3].skipped='row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הירידה בכבש מצליחה בלי לגעת: אפס קלט = 40 נקודות",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:69-71 (pace קבוע 0.4, הקלט רק 'יישור')" },
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:89-102 (הדמיה של המודל: בלי יישור 0 נפילות גם בקצב 0.4 וגם בקצב 1)" },
+        { "type": "still", "ref": "pc/16-burst-hit-8.jpg" }
+      ],
+      "child_impact_he": "ילד שמחכה 12 שניות בלי לעשות כלום מקבל ציון מלא. ילד שמנסה ליישר רק יכול להפיל גחלת. השלב הוא זמן מת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לכייל את הנדנוד כך שבלי יישור המחתה עוברת את הסף תוך 2-3 מדרגות, ושהיישור הנכון בזמן הנכון הוא מה שמונע נפילה.",
+      "retest_he": "הדמיית המודל: walk בלי counter חייבת לתת נפילה לפחות פעם אחת; עם יישור נכון אפס.", "needs_live": false
+    },
+    {
+      "title_he": "טאטוא אחד מקצה החלון פותח הכול: 'הילך והילך' לא נדרש",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:50-53 (from=a, dir=+1 מנקה את כל החלון)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (פס לבן ברמה 1 מראה בדיוק איפה הקצה; המונה 'תנועות 0 מתוך 2')" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה תוך ניסיון אחד שתנועה אחת מספיקה. ההוראה 'שתי תנועות' מתבררת כמיותרת והמכניקה המרכזית מתרוקנת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "טאטוא מנקה רק מנקודת ההתחלה לצד אחד בתוך חצי חלון, או שהחלון נפתח רק אחרי שני טאטואים בכיוונים מנוגדים מאותה נקודה.",
+      "retest_he": "makeDeshen.swipe(a,+1) לא מחזיר 'open' בשום רמה וביקור.", "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 (ובחלק מביקורי רמה 2) אי אפשר לחתות 40, והדרך הטובה היא הטיה שגויה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-deshen.js:16-22,62-71 (חלון ברוחב 2 מול מחתה ברוחב 3; הדמיה: רמה 3 כל הביקורים מקסימום 20, רמה 2 ביקורים 0 ו-3 מקסימום 20, רק בהטיה מחוץ לתחום)" }
+      ],
+      "child_impact_he": "ילד טוב לא יכול לקבל 'מושלם' ברמה 3 לעולם, ומה שמתגמל הוא להטות לא נכון. זה מלמד את ההפך מהכלל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רוחב המחתה לפי רוחב החלון (או PAN_W=0 בחלון צר), והטיה טובה תמיד עדיפה.",
+      "retest_he": "הדמיה: בכל רמה וביקור יש עמודה והטיה בתחום שנותנות 40.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב בדרך אל התחנה אין זום בגלגלת, אין מבט בכפתור ימני ואין מקלדת",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space|escape].change.moved=0" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב מגלגל, לוחץ ימני, לוחץ חצים: כלום לא זז. הוא תקוע במבט חשוך מלמעלה ולא רואה איפה המזבח. הליכה רק בגרירת ג'ויסטיק מגע בעכבר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/twin.js:118 (twin פעיל בכל מחשב) ; src/main.js:509 ; shared.md §9.2",
+      "fix_he": "בתוך twin: גלגלת = זום החוצה ובחזרה, כפתור ימני = מבט, WASD/חצים = הליכה.",
+      "retest_he": "בדיקות השליטה במצב הליכה: zoomOut=true, lookAround=true, moved>0 במקשים.", "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון הכפתור הימני עושה מהלך במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107 (dn קורא ל-claim בלי לבדוק e.button)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:43-49 (claim לא בודק f.button)" }
+      ],
+      "child_impact_he": "ילד שמנסה להסתכל סביב בגרירה ימנית (כלל 61) מבצע טאטוא, נספרת לו תנועה, והגחלים 'מתגלגלות בחזרה'. נראה לו כמו באג.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור 2 לא נלקח על ידי המשחקון ומועבר למבט של הבמאי.",
+      "retest_he": "גרירה ימנית במשחקון: המצלמה מסתובבת, מונה התנועות לא עולה.", "needs_live": false
+    },
+    {
+      "title_he": "ההוראה בירידה אומרת 'ימין = הקצב' אבל הקצב קבוע",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:82 מול :69" },
+        { "type": "still", "ref": "pc/12-burst-hit-4.jpg" }
+      ],
+      "child_impact_he": "הילד גורר ימינה כדי ללכת מהר ולא קורה כלום; גרירה ימינה בעצם מטה את המחתה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להחליף לשורת ההוראה של ready: 'גוררים לצדדים ומיישרים את המחתה'.",
+      "retest_he": "צילום בירידה: השורה תואמת את הקוד.", "needs_live": false
+    },
+    {
+      "title_he": "בירידה בכבש המצלמה קבועה: לוחות הכבש ממלאים את המסך והכוהן יוצא מהפריים",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-burst-hit-4.jpg" },
+        { "type": "still", "ref": "pc/16-burst-hit-8.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2276 (down.eye [-16,30,30])" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:72-73" }
+      ],
+      "child_impact_he": "ב-12 השניות של הירידה הילד רואה משטח אפור ענק ופס מחתה מצויר. לא רואים את הכוהן יורד ולא את המחתה ביד.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "מצלמה עוקבת (X.track) אחרי הכוהן מהצד, בגובה שרואה את הכבש ואת המחתה ביד.",
+      "retest_he": "רצף פריימים בירידה: הכוהן במרכז הפריים בכל פריים.", "needs_live": false
+    },
+    {
+      "title_he": "הגחלים הן קופסאות חשופות והמחתה היא רק ציור 2D ואימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:32 (11 BoxGeometry לגחלים ולאפר)" },
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:102-106,111 (המחתה = מלבן מעוגל בקנבס, 🥄 בהנחה; אין מחתה תלת-ממדית)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "ערימת הדשן נראית כמו שורת קוביות כתומות ושחורות מרחפת. מחתה של כסף לא נראית בשום שלב.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:A.box",
+      "fix_he": "ערימת גחלים בגאומטריה אמיתית (חתיכות עץ בוער, אפר רך) ומחתה של כסף כמודל ביד הכוהן.",
+      "retest_he": "צילום רמה 1 ב-800×360: הערימה והמחתה מזוהים.", "needs_live": false
+    },
+    {
+      "title_he": "בהנחת הדשן בעכבר הנקודה נמדדת 72 פיקסלים מעל הסמן",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:48,65 (LIFT=72 גם בעכבר)" }
+      ],
+      "child_impact_he": "שחקן מחשב מצביע על האבן ולוחץ, והדשן נוחת מעט מעליה. אפשרי איבוד ניקוד בלי להבין למה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h157/kit157.js:LIFT",
+      "fix_he": "LIFT רק במגע (pointerType==='touch').",
+      "retest_he": "קליק על האבן בעכבר נותן 40.", "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע (pointercancel) מבצע את הפעולה במקום לבטל",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "code", "ref": "src/game/twin.js:327 (שם ביטול מטופל כביטול)" }
+      ],
+      "child_impact_he": "מגע שנקטע (התראה, מעבר אפליקציה) יכול לבצע טאטוא או להניח את הדשן במקום שגוי בלי חזרה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel ו-lostpointercapture מוחקים את האצבע בלי up.",
+      "retest_he": "מצב קצה: עזיבת אצבע באמצע גרירה לא משנה את המודל.", "needs_live": false
+    },
+    {
+      "title_he": "הכוהן קופץ ממקום למקום בתחילת הירידה ובסופה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-deshen.js:35,72,75" }
+      ],
+      "child_impact_he": "הכוהן נעלם מליד הערימה ומופיע בראש הכבש, ואחר כך מושתל ליד המקום.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "הליכה קצרה מונפשת בין הנקודות.",
+      "retest_he": "רצף פריימים במעברים: אין קפיצה.", "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.35 מיליון משולשים ו-552 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2353224 ; load[play-mid].calls=552 ; phone.load[play-mid].triangles=953986, calls=328" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכחה פגיעה.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD ומיזוג גאומטריות בעולם.",
+      "retest_he": "מדידת FPS במכשיר אנדרואיד אמיתי.", "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המבנה של שלושה שלבים (טאטוא, חתייה, ירידה והנחה) במקום האמיתי על המזבח, שמירה באמצע, משיכה לאחור בסוף, והכלים יורדים בסוף.",
+    "worst": "אפשר להצליח בלי מיומנות: הירידה עוברת בלי לגעת, טאטוא אחד מספיק, וההטיה כבר טובה מראש. במחשב: אין גלגלת, מבט ומקלדת בדרך, וכפתור ימני עושה מהלך.",
+    "prototype": "גחלים כקוביות, מחתה כציור 2D, מצלמה קבועה שמראה משטח אפור בירידה, והוראה שלא תואמת את הקוד.",
+    "needs_live": [
+      "זום בגלגלת וחזרה לעבודה בתוך המשחקון (הבדיקות רצו רק בהליכה)",
+      "קלט עכבר אמיתי במשחקון (הרובוט קרא למודל ישירות, inputCount=0)",
+      "תחושת משקל המחתה בירידה",
+      "FPS במכשיר אמיתי מול העומס הסטטי",
+      "רמות 2 ו-3 ומצבי קצה (דולגו בצילום)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנה שעומדת במקומה בעולם ומנקה אחריה, אבל המכניקה נפרצת: שני שלבים מתוך שלושה עוברים בלי מיומנות, ורמה 3 לא מאפשרת מושלם. במחשב השליטה חלשה: אין גלגלת, מבט ומקלדת בדרך, וכפתור ימני עושה מהלך. לא מאושר."
+}

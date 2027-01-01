@@ -9,11 +9,14 @@
  *   createPourView(X, lv, sim, o) → { G, frame(dt, S), word, ring, burst, sfx, dropStone(i), stoneUp(i), setReed(j, clogged), dispose }
  *   POUR3D = { init, sync, frame, rest, owns }   the world's hooks (world.js): the patches and stains he left, from the save's marks
  */
-import { swapDmut } from '../dmuyot/index.js';   // ── m168d ──
+import { swapDmut, GOVA } from '../dmuyot/index.js';   // ── m168d ──
+import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NX, NZ, DX, W, D, H, X0, Z0, N, T, cellX, cellZ, mulberry32, stoneHeightAt, stoneRadiusScale } from './sim.js';
 import { LEVELS, frameOf, yawOf, toWorld, REED_R, REED_H, patchR, patchSeed, patchK } from './pourlv.js';
 import { BOOK } from '../world/grid.js';
+import { OR } from '../olam/tnu-or.js'; import { lump } from '../olam/tnu-even.js'; import { coalLook } from '../olam/tnu-props.js';   // ── tzevet-10 ── (object 83: tongues of fire and field stones under the pot, not cones and dice)
+const lump7 = (r, k) => lump(r, 2, 1, k), drop7 = (r, h) => new THREE.LatheGeometry([[0, 0], [0.55, 0.06], [0.95, 0.22], [1, 0.36], [0.78, 0.56], [0.42, 0.78], [0.14, 0.93], [0, 1]].map(([x, y]) => new THREE.Vector2(x * r, (y - 0.5) * h)), 14);
 
 const S8 = BOOK.s08;
 const BT = 0.36;                       // (the sample's board thickness)
@@ -82,7 +85,8 @@ export function createPourView(X, lv, sim, o = {}) {
       for (let r = 0; r < US.length; r++) for (let t = 0; t < NT; t++) {
         const th = (t / NT) * Math.PI * 2, u = Math.min(US[r], 1.0), rs = stoneRadiusScale(s, th), ex = u * rs * Math.cos(th), ez = u * rs * Math.sin(th), lx = ex * s.rx, lz = ez * s.rz;
         const wx = Math.max(-5.95, Math.min(5.95, s.x + lx * c - lz * sn)), wz = Math.max(-3.95, Math.min(3.95, s.z + lx * sn + lz * c));   // (inside the boards: none crosses a beam)
-        let y = US[r] >= 1 ? -0.03 : stoneHeightAt(s, wx, wz); y = y * Math.min(1, 0.72 / Math.max(0.1, s.h));   // (b131 look round 2: a stone two men carry, its top under the mix — the sim keeps its own heights) if (r > 0 && r < 4) y += (rnd() - 0.5) * 0.04 * s.h;
+        let y = US[r] >= 1 ? -0.03 : stoneHeightAt(s, wx, wz); y = y * Math.min(1, 0.72 / Math.max(0.1, s.h));   // (b131 look round 2: a stone two men carry, its top under the mix — the sim keeps its own heights) ── tzevet-5: a line break (R16) ──
+        if (r > 0 && r < 4) y += (rnd() - 0.5) * 0.04 * s.h;
         P.push(wx - s.x, y, wz - s.z); const shade = 0.88 + rnd() * 0.16 + (y / s.h) * 0.08; C.push(base.r * shade, base.g * shade, base.b * shade);
       }
       for (let r = 0; r < US.length - 1; r++) for (let t = 0; t < NT; t++) { const a = r * NT + t, b = r * NT + (t + 1) % NT, c2 = (r + 1) * NT + t, d = (r + 1) * NT + (t + 1) % NT; I.push(a, b, c2, b, d, c2); }
@@ -188,7 +192,7 @@ export function createPourView(X, lv, sim, o = {}) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
     const pivot = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p); return p; };
     const legL = pivot(-0.2, 1.38), legR = pivot(0.2, 1.38), armL = pivot(-0.52, 2.55), armR = pivot(0.52, 2.55);
-    swapDmut(g, POUR_IDS[(PN++) % POUR_IDS.length], { face: '+z', height: 3.0, y: 0 });
+    swapDmut(g, POUR_IDS[(PN++) % POUR_IDS.length], { face: '+z', height: GOVA.adam, y: 0 });
     return { g, body, legL, legR, armL, armR, walk: 0 };
   }
   function poseWalk(f, phase, amt) { const s = Math.sin(phase) * 0.55 * amt; f.legL.rotation.x = s; f.legR.rotation.x = -s; f.body.position.y = Math.abs(Math.cos(phase)) * 0.06 * amt; }
@@ -220,12 +224,13 @@ export function createPourView(X, lv, sim, o = {}) {
   const fireG = new THREE.Group(); fireG.position.copy(FIRE); G.add(fireG);
   {
     const fm = [keep(new THREE.MeshBasicMaterial({ color: 0xffb030 })), keep(new THREE.MeshBasicMaterial({ color: 0xff6a14 }))];
-    const logs = new Merger(), logCol = col(0x5a3a20), lg = new THREE.CylinderGeometry(0.09, 0.1, 1.4, 6);
+    const logs = new Merger(), logCol = col(0x5a3a20), lg = new THREE.CylinderGeometry(0.09, 0.1, 1.4, OR ? 12 : 6);
     for (let j = 0; j < 4; j++) logs.add(lg, logCol, [0, 0.12 + j * 0.05, 0], [0, j * Math.PI / 4, Math.PI / 2]);
-    const st = new Merger(), stoneCol = col(0x9c8f7c); for (let j = 0; j < 3; j++) { const a = j * 2.1 + 0.3; st.add(new THREE.IcosahedronGeometry(0.28, 0), stoneCol, [Math.cos(a) * 0.55, 0.28, Math.sin(a) * 0.55]); }
+    const st = new Merger(), stoneCol = col(0x9c8f7c); for (let j = 0; j < 3; j++) { const a = j * 2.1 + 0.3; st.add(OR ? lump7(0.3, j) : new THREE.IcosahedronGeometry(0.28, 0), stoneCol, [Math.cos(a) * 0.55, 0.28, Math.sin(a) * 0.55]); }
     fireG.add(new THREE.Mesh(logs.build(), vcMat), new THREE.Mesh(st.build(), vcMat));
     const ember = new THREE.Mesh(keep(new THREE.CircleGeometry(0.75, 12)), keep(new THREE.MeshBasicMaterial({ color: 0xff7a2a }))); ember.rotation.x = -Math.PI / 2; ember.position.y = 0.03; fireG.add(ember);
-    for (let j = 0; j < 5; j++) { const f = new THREE.Mesh(keep(new THREE.ConeGeometry(0.2 + rnd() * 0.1, 0.9, 5)), fm[j % 2]); const a = j * 1.3; f.position.set(Math.cos(a) * 0.3, 0.45, Math.sin(a) * 0.3); fireG.add(f); flames.push(f); }
+    if (OR) { ember.visible = false; const n7 = 46, im = new THREE.InstancedMesh(keep(lump(0.11, 1, 1.3, 4)), keep(coalLook(new THREE.MeshStandardMaterial({ color: '#1C1210', roughness: 1, flatShading: true, emissive: '#FF3C08', emissiveIntensity: 1 }))), n7), o7 = new THREE.Object3D(); for (let i = 0; i < n7; i++) { const a = i * 2.4, d = 0.72 * Math.sqrt((i + 0.5) / n7); o7.position.set(Math.cos(a) * d, 0.05 + 0.06 * (1 - d), Math.sin(a) * d); o7.rotation.set(i, i * 2, i * 0.6); o7.scale.setScalar(0.7 + 0.12 * (i % 6)); o7.updateMatrix(); im.setMatrixAt(i, o7.matrix); } fireG.add(im); }
+    for (let j = 0; j < 5; j++) { const f = new THREE.Mesh(keep(OR ? drop7(0.2 + rnd() * 0.1, 0.95) : new THREE.ConeGeometry(0.2 + rnd() * 0.1, 0.9, 5)), fm[j % 2]); const a = j * 1.3; f.position.set(Math.cos(a) * 0.3, 0.45, Math.sin(a) * 0.3); fireG.add(f); flames.push(f); }
   }
   const nextCauldron = makeCauldron(); nextCauldron.g.position.set(0, 1.55, 0); fireG.add(nextCauldron.g);
   const rig = new THREE.Group(); G.add(rig); rig.position.set(0, B0, RIG_Z);
@@ -245,7 +250,8 @@ export function createPourView(X, lv, sim, o = {}) {
   }
   const troughMixMat = keep(new THREE.MeshBasicMaterial({ color: 0xffa040 }));
   const troughMix = new THREE.Mesh(keep(new THREE.BoxGeometry(0.3, 0.02, TROUGH_LEN - 0.1)), troughMixMat); troughMix.position.set(0, 0.04, -TROUGH_LEN / 2); trough.add(troughMix);
-  const knocker = makeFigure(0xb9a27a, 0x6f8450, 0x5d7a4a); knocker.g.userData.dmutAct = 'hammer';   // ── m168d ── knocker.g.position.set(KNOCK_HOME[0], B0, KNOCK_HOME[1]); knocker.g.rotation.y = 2.2; G.add(knocker.g);
+  const knocker = makeFigure(0xb9a27a, 0x6f8450, 0x5d7a4a); knocker.g.userData.dmutAct = 'hammer';   // ── m168d ── ── tzevet-5: a line break (R16) ──
+        knocker.g.position.set(KNOCK_HOME[0], B0, KNOCK_HOME[1]); knocker.g.rotation.y = 2.2; G.add(knocker.g);
   { const mallet = new THREE.Group(), mm = new THREE.Mesh(new Merger().add(new THREE.CylinderGeometry(0.045, 0.05, 1.5, 6), col(0x8c5f34), [0, -0.75, 0]).add(new THREE.CylinderGeometry(0.2, 0.2, 0.55, 8), col(0x6e4a2a), [0, -1.5, 0], [0, 0, Math.PI / 2]).build(), figMat); mm.castShadow = true; mallet.add(mm); mallet.position.set(0, -1.05, 0.05); knocker.armR.add(mallet); }
   knocker.armR.rotation.x = -0.25;
   // the stream ribbon, the short stream from the lip, the spill's stream over the timber

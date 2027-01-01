@@ -1,0 +1,104 @@
+{
+  "row": "s10:kevesh1", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (כוח משיכה, רגע בלימה, תיקון צד)", "result": "pass", "evidence": "code:src/game/h133/kevesh-model.js:38-58 (pull/brake/side משנים מהירות ומקום); code:src/game/h133/kit10.js:60-71" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:207 (X.line('',0) - אין שורת הוראה); still:phone/05-play-begin.jpg (קו העצירה כמעט לא נראה, היד מראה רק גרירה; אין רמז ללחיצה-ממושכת לבלימה ולהושבה בעזיבה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h133/kevesh-model.js:117-121 (זהב עד טפח, טוב עד 2 טפחים, אחרת 10) ; שפה לפי מהירות בעזיבה :62" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h133/kevesh-model.js:103-107 (לוח שהחליק נסדק והצוות מביא אחר מיד)" },
+        { "test_he": "אין הצלחה במזל או בהקשה סתמית", "result": "fail", "evidence": "measure:exploit.attempts[spam-taps] 30 הקשות אקראיות: score +80, hits +2, stepCompleted=true" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog drive seated:1@3.6 seated:2@7.4 done@12.9 (רמה 1 שלושה לוחות בכ-13 שניות)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h133/kevesh.js:116,125 (גלילים מסתובבים וקול גרירה באותו פריים של המשיכה); אין מדידה בלי GPU" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:104,183 (busy רק בסוף המשחקון)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:168-171 (חבטה, אבק, רעד, ניקוד עף, הבזק זהב); still:pc/08-play-driven.jpg (+10 עף)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:171 (X.quick רק בזהב)" },
+        { "test_he": "החטאה לא נחגגת כמו הצלחה", "result": "fail", "evidence": "still:phone/07-miss.jpg (רחוק מהקו ועדיין +10, אבק ורעד); code:src/game/h133/kevesh.js:168-170; code:src/game/h133/kevesh.js:191 ('חלק!' בסוף גם במשחק של כוכב אחד עם נזק) ; measure:profiles.pc.play.events 'quick חלק!' ואחריו 'end stars 1'" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h133/kit10.js:38 (X.perfect רק ב-res.perfect)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/12-play-ending.jpg (כדורי זוהר מעל הכבש); burst-hit-pc.jpg תפס את רגע הכדור בסוף ולא הושבת לוח" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שפועלים עליו נפח ומראה תלת-ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:67 (הלוח = box אחד); code:src/game/h132/world.js:46 (לבן #FFFFFF עם emissive, בלי מרקם); still:pc/22-play-world.jpg (לוחות לבנים חלקים כמו נייר)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h133/world.js:41-60 (כל החומרים צבע שטוח flatShading בלי מרקם); still:phone/05-play-begin.jpg (גוף הכבש טריז חום אחד)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:74+121 (החבל: rope.scale.set(1,1,L) דורס את העובי 0.06 ומשאיר קורה 1x1 אמה); still:phone/05-play-begin.jpg (קורה בז' עבה מהלוח לצוות); code:src/game/h133/kevesh.js:72 (גלילים = CylinderGeometry חשוף)" },
+        { "test_he": "הצללית מזוהה ב-800x360", "result": "fail", "evidence": "still:phone/05-play-begin.jpg (הלוח המונח לפני הרגל מזוהה, אבל קו העצירה - חבל ונקודות פחם - כמעט בלתי נראה)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "unknown", "evidence": "code:src/game/h133/kevesh.js:91-93,124 (צוות עם role pull/brace/hold); still:pc/12-play-ending.jpg (ארבע דמויות עומדות בשורה על הכבש ומסתכלות, לא מושכות)" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h133/kevesh-model.js:27-31 (רמה 2: שישה לוחות, סטייה בצד בלוחות 4,6, לוח קל ומהיר; רמה 3: לוח רבובה מסובב, עמידה קצרה, מצע סיד 12 שניות)" },
+        { "test_he": "התוספת נראית בצילום", "result": "fail", "evidence": "still:phone/24-L2-ready.jpg זהה ל-still:phone/22-reentry.jpg; רמה 3 לא צולמה (measure:levels[1].skipped='row time budget')" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:197-201 (יד-רמז וניסוי חינם בכל רמה באותה צורה); אין צל יעד ברמה 1 בכלל (כלל 34)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: זהב דורש טפח אחד (1/6 אמה) ועצירה מלאה 0.3 שניות לפני עזיבה - צריך ילד אמיתי" }
+      ] },
+    "11": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע / משיכה", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:125 (scrape לפי מהירות, creak לבלימה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:168 (thud) + X.hit" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:171 (X.quick עם צליל עולה)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:159-160 (groan בהחלקה, crack בסדק); measure:profiles.pc.play.events miss sound crack" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h133/kevesh.js:146 (נקישות הכדור) ; code:src/game/h133/kit10.js:38" },
+        { "test_he": "החטאה 'רחוק מהקו' נשמעת אחרת מהושבה טובה", "result": "fail", "evidence": "code:src/game/h133/kevesh.js:168 (אותו thud לכל הושבה)" },
+        { "test_he": "אין הצטברות ויש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:15,56 (muted, gain בכל פריים; לולאות אחת בלבד)" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה ומכפיל ניקוד", "result": "pass", "evidence": "code:src/game/h133/kit10.js:17-22 (x2/x4)" },
+        { "test_he": "תוצאה שנשארת בעולם וסיבה לתקן", "result": "pass", "evidence": "code:src/game/h133/model.js:148 (mendLip: הושבה חלקה מוחקת שפה ישנה); code:src/game/h133/world.js:149-151 (קו צל נשאר על הכבש)" },
+        { "test_he": "שיא אישי ורואים שיפור", "result": "unknown", "evidence": "code:src/game/base141/ui.js:218 ('שבור את השיא'); still:pc/23-end.jpg מראה 0 נקודות במסך הסיכום (ייתכן ספירה מונפשת שנעצרה בצילום)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "עצירה קצרה באמצע גרירה הופכת לבלימה, והמשך הגרירה מושיב את הלוח בתנועה (שפה ונזק)", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/kit10.js:50,57,69-71 (אחרי 0.18 שניות בלי תנועה brake=true, כולל רגע הנחת האגודל)" }, { "type": "code", "ref": "src/game/h133/kevesh-model.js:38,72 (מעבר מבלימה לכל מצב אחר = seat)" }, { "type": "code", "ref": "src/game/h133/kevesh-model.js:62,120 (הושבה בתנועה מעל 0.15 = lip, אפס נקודות ונזק)" } ],
+      "child_impact_he": "ילד שמניח שוב את האגודל כדי למשוך עוד (כמו שהאיפיון מבטיח) ומתעכב רבע שנייה לפני התנועה, מושיב את הלוח באמצע הדרך עם מדרגה ומאבד נקודות. הוא לא הבין מה עשה.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h133/kit10.js:51 (thumb משותף גם ל'מלא נימא')", "fix_he": "הושבה רק בעזיבת האגודל אחרי בלימה, לא במעבר בלימה->משיכה; או להתחיל לספור HOLD רק אחרי שהלוח מאט.", "retest_he": "לוח בתנועה, להניח אגודל, לחכות 0.25 ש', לגרור: הלוח ממשיך ולא מושב.", "needs_live": true },
+    { "title_he": "הקשות אקראיות צוברות ניקוד ומקדמות את המשחקון", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[spam-taps]: delta.score=80, hits=2, stepCompleted=true" }, { "type": "code", "ref": "src/game/h133/kevesh-model.js:115-121 (כל הושבה, גם רחוקה, מקבלת 10 נקודות)" } ],
+      "child_impact_he": "אפשר 'לנצח' בלי להבין את המשחק: מקישים מהר ומקבלים נקודות וחגיגה. הכישור לא נדרש.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הושבה רחוקה (מעל 2 טפחים) = אפס נקודות והלוח חוזר לנסות; הושבה דורשת משיכה אמיתית קודם (pulled עם מרחק מינימלי).", "retest_he": "30 הקשות אקראיות: אפס נקודות ואין התקדמות.", "needs_live": false },
+    { "title_he": "הלוח שהשחקן מזיז הוא קופסה לבנה חלקה בלי חומר אבן", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/kevesh.js:67 (box -8..8 x 0.5 x 5)" }, { "type": "code", "ref": "src/game/h132/world.js:46 (y9white #FFFFFF emissive, בלי מרקם)" }, { "type": "still", "ref": "pc/22-play-world.jpg" }, { "type": "still", "ref": "pc/12-play-ending.jpg" } ],
+      "child_impact_he": "הכבש נראה כמו רמפה מקרטון לבן. אין תחושה של אבן כבדה, ולכן גם אין תחושת משקל במשיכה.", "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h131/world.js:56 (box) + src/game/h133/world.js:41 (std flatShading)", "fix_he": "לוח אבן מלבן עם שוליים מעוגלים, מרקם אבן מסוידת וסדקים דקים; גוף הכבש מאבני שדה ולא טריז אחד.", "retest_he": "צילום 800x360: הלוח נראה אבן ולא נייר.", "needs_live": false },
+    { "title_he": "החבל מצויר כקורה עבה של אמה על אמה", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/kevesh.js:74 (box בעובי 0.06 דרך scale) ו-:121 (rope.scale.set(1,1,L) דורס את העובי)" }, { "type": "still", "ref": "phone/05-play-begin.jpg (קורה בז' רחבה מהלוח אל הצוות)" }, { "type": "still", "ref": "pc/02-ready.jpg" } ],
+      "child_impact_he": "רואים קורה גדולה שיוצאת מהלוח, לא חבל. לא ברור מי מושך ובמה.", "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "rope.scale.set(0.06,0.06,L) או גליל דק עם מרקם חבל.", "retest_he": "צילום מוכן: חבל דק מהלוח לידי המושכים.", "needs_live": false },
+    { "title_he": "קו העצירה כמעט לא נראה, ואין צל יעד ברמה 1", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/kevesh.js:80-83 (חבל 0.06 ונקודות פחם 0.24)" }, { "type": "still", "ref": "phone/05-play-begin.jpg" } ],
+      "child_impact_he": "המשחק דורש דיוק של טפח, אבל הילד לא רואה בבירור איפה לעצור. הוא מנחש.", "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "יתדות וחבל עבים בגובה העין, צל לוח ירוק ברמה 1 (כלל 34, 59), מקרו קצר כשהלוח מתקרב לקו (כלל 16).", "retest_he": "800x360: הקו מזוהה בצילום המוכן ובאמצע הנסיעה.", "needs_live": false },
+    { "title_he": "הושבה רחוקה מהקו נחגגת כמו הצלחה, ו'חלק!' ניתן גם במשחק של כוכב אחד", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-miss.jpg (+10 ואבק על 'רחוק מהקו')" }, { "type": "code", "ref": "src/game/h133/kevesh.js:168-170, :191" }, { "type": "measure", "ref": "profiles.pc.play.events: 'quick חלק!' ואז 'end kevesh1 stars 1'" } ],
+      "child_impact_he": "הילד לא מבין שטעה: מקבל נקודות, רעד ומילת שבח בסוף, ואז כוכב אחד.", "systemic": true, "layer": "feedback", "shared_code": "src/game/h133/kit10.js:17 (award נותן X.hit גם ל-ok)",
+      "fix_he": "הושבה רחוקה: בלי X.hit, קול אחר ותמונה של הצוות דוחף; 'חלק!' רק כשאין נזק בכלל.", "retest_he": "הושבה רחוקה: אין +N עף; משחק עם נזק: אין 'חלק!'.", "needs_live": false },
+    { "title_he": "רמה 2 נראית זהה לרמה 1, והעזרה לא יורדת", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/24-L2-ready.jpg מול phone/22-reentry.jpg" }, { "type": "code", "ref": "src/game/h133/kevesh.js:197-201" }, { "type": "measure", "ref": "levels[1].skipped='row time budget' (רמה 3 לא צולמה)" } ],
+      "child_impact_he": "בכניסה לרמה 2 הילד רואה אותו מסך ואותה יד, ולא יודע שמחכה לו כלל חדש.", "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בפתיחת רמה: שורה של הכלל החדש והמחשה בעולם (משקולת צד, חלון רבובה צר); יד-רמז רק ברמה 1.", "retest_he": "צילומי מוכן של רמות 1-3 נבדלים.", "needs_live": false },
+    { "title_he": "הצוות עומד בשורה ומסתכל במקום למשוך", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/12-play-ending.jpg" }, { "type": "code", "ref": "src/game/h133/kevesh.js:119 (החבל מחובר רק לדמות אחת)" } ],
+      "child_impact_he": "לא רואים שהמשיכה של האגודל היא משיכה של אנשים בחבל; אין קשר בין היד לבין הצוות.", "systemic": true, "layer": "world", "shared_code": "src/game/h109/kit.js (createGang)",
+      "fix_he": "שלושה מושכים על חבל אחד, נטויים לאחור בזמן משיכה, ותנוחת עצירה בבלימה.", "retest_he": "וידאו: במשיכה כל המושכים נוטים ומושכים.", "needs_live": true },
+    { "title_he": "הושבה רחוקה נשמעת כמו הושבה מדויקת", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h133/kevesh.js:168" } ],
+      "child_impact_he": "האוזן לא מלמדת את הילד שהיה רחוק.", "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "חבטה חלולה וגרירת סיד להושבה רחוקה, חבטה מלאה למדויקת.", "retest_he": "האזנה: שלושה צלילים שונים לזהב, טוב ורחוק.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: למשוך במשקל, לתת ללוח להחליק ולבלום בדיוק על הקו (אותה פעולת יד כמו זריקת אבן בקרלינג: כוח ואז עצירה). יש משתנה אמיתי ושלוש דרגות דיוק.",
+    "worst": "חוקי הבלימה וההושבה נסתרים ומלכודתיים: עצירה קצרה של האגודל מושיבה את הלוח עם נזק, והקשות אקראיות נותנות נקודות.",
+    "prototype": "הלוחות קופסאות לבנות בלי חומר, גוף הכבש טריז חום אחד, החבל קורה עבה, וקו העצירה כמעט לא נראה.",
+    "needs_live": [ "האם הנחת אגודל ומשיכה חוזרת באמת מושיבה בטעות (עיכוב 0.18 ש')", "תחושת משקל ואיחור בתנועת הלוח", "האם דיוק של טפח אפשרי לילד בטלפון", "תנועת הצוות בזמן משיכה ובלימה", "עוצמת הגרירה והחריקה", "מסך הסיכום מציג 0 נקודות - ספירה מונפשת או באג", "האם ילד ירצה לשחק שוב" ]
+  },
+  "sources_flags": [
+    { "claim_he": "הכבש בנוי משישה לוחות של 5 אמות = 30 אמות, בעוד שהמשנה נותנת אורך 32", "rule_or_source": "משנה מדות ג, ג: 'וכבש היה לדרומו של מזבח, שלשים ושתים על רחב שש עשרה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מכניקת משיכה-בלימה-הושבה מעניינת ובעלת משתנה אמיתי, אבל חוקי הבלימה נסתרים, יש מלכודת שמושיבה את הלוח בטעות, והקשות אקראיות מרוויחות נקודות. המראה הוא אבטיפוס: קופסאות לבנות, טריז חום, חבל שהפך לקורה וקו יעד שלא רואים. רמה 2 לא נבדלת בעין, ולכן לא מאושר."
+}

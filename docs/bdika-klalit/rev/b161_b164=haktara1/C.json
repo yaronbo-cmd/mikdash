@@ -1,0 +1,509 @@
+{
+ "row": "b161:b164=haktara1",
+ "reviewer": "C",
+ "itemType": "shift",
+ "scores": {
+  "1": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:83-106 — רק יציבות קצב הזרם נמדדת; מיקום הידיים לא משנה את הציון (חוץ מהתחלה קרובה)"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:141-142 — 2.4 שניות פרישה ו-3.8 המתנה לפני שמותר לגעת; still:pc/07-play-early.jpg קיר כהה ו'הכהנים פורשים'"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:99-106 — אגודל ימין קבוע ושמאל לא זז = 80/80 מושלם"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "unknown",
+     "evidence": "guess — הרובוט לא שיחק (measure:profiles.pc.play.ended=false)"
+    },
+    {
+     "test_he": "אין חזרות מיותרות",
+     "result": "pass",
+     "evidence": "code:src/game/h161/m-ketoret.js:65-111 — שלב אחד קצר, אין חזרה"
+    },
+    {
+     "test_he": "אין זמן מת בין פעולות",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:141-142 — 6.2 שניות קבועות בלי מה לראות"
+    }
+   ]
+  },
+  "2": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית תוך 100ms",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.eventLog.inputCount=0 — לא היה קלט"
+    },
+    {
+     "test_he": "אין נעילת קלט שהמכניקה לא מחייבת",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:141 — בפרישה claim מחזיר null ל-2.4 שניות"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:80 — X.hit + 'מדויק!' + צליל; code:src/game/h161/act-stations5.js:164 fanfare+sparks"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:164 fanfare מול chime; code:src/game/h157/kit157.js:79 X.perfect רק במושלם"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:52 → finishAct בסוף בלבד"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה",
+     "result": "unknown",
+     "evidence": "אין רצף פריימים (measure:profiles.pc.bursts={})"
+    }
+   ]
+  },
+  "3": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:169-184 — ידיים = שני עיגולים, כף = אמוג'י 🥄, גחלים = מלבנים מעוגלים על קנבס דו־ממדי; still:pc/09-end-budget.jpg"
+    },
+    {
+     "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים",
+     "result": "fail",
+     "evidence": "still:pc/09-end-budget.jpg — מזבח הזהב לא נראה כלל; רק פסים כתומים שטוחים"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:173 אמוג'י 🥄 בתוך עיגול; code:src/game/h161/act-stations5.js:183 עיגולים כידיים"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "fail",
+     "evidence": "still:phone/07-end-budget.jpg — הגחלים נדחסו לפס של כ-40 פיקסל והידיים מכסות אותו"
+    },
+    {
+     "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:138 kohenMesh (Meshy) נבנים, אבל code:src/game/h139/act3d.js:161 המצלמה נשארת על KE.out; still:pc/07-play-early.jpg ו-pc/08-play-mid.jpg — אף דמות לא נראית"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמה 2 מוסיפה כלל או מיומנות (קוד)",
+     "result": "pass",
+     "evidence": "code:src/game/h161/m-ketoret.js:67,70-78 — שלב הכף והחופניים (הטיה + מרווח בין הידיים)"
+    },
+    {
+     "test_he": "רמה 3 מוסיפה כלל (קוד)",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:93 — נקודות קרות רק כשמצע הגחלים מגיע מתחנה 19 באותה משמרת; בכניסה ישירה bed=null וכל התאים לוהטים (code:src/game/h164/plan164.js:124)"
+    },
+    {
+     "test_he": "ההבדל נראה בצילום",
+     "result": "unknown",
+     "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:165 — אותה שורת רמז בכל הרמות; ספי הציון KT זהים (code:src/game/h161/m-ketoret.js:16)"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "pass",
+     "evidence": "code:src/game/h161/m-ketoret.js:104 — אין כישלון; לכל היותר 10 נק'"
+    }
+   ]
+  },
+  "11": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל למגע / לתחילת הפעולה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-stations5.js:143-147 — תחילת הזרם וזרימת האבקה על הגחלים בלי צליל; פיזור לבזך רק רטט (:139)"
+    },
+    {
+     "test_he": "צליל להצלחה",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:159 chime; code:src/game/h139/act3d.js:80 'good'"
+    },
+    {
+     "test_he": "צליל למושלם",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:164 fanfare; code:src/game/h157/kit157.js:79 X.perfect"
+    },
+    {
+     "test_he": "צליל לטעות",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:161 thud, :163 crack"
+    },
+    {
+     "test_he": "צליל לסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h161/act-stations5.js:164"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "unknown",
+     "evidence": "guess — דורש האזנה חיה"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "pass",
+     "evidence": "code:src/game/audio.js:34 MUTE_KEY"
+    }
+   ]
+  },
+  "14": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמה עולה לפי כלל בעל המשחק",
+     "result": "pass",
+     "evidence": "code:src/game/h161/plan161.js:181 — 3 כוכבים מעלים רמה"
+    },
+    {
+     "test_he": "שיא אישי",
+     "result": "fail",
+     "evidence": "guess — לא נמצא שיא לתחנה; רק תואר 'עמוד ישר' (code:src/game/h161/plan161.js:58)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h161/world161.js:20 — עמוד עשן נשאר ליד המזבח"
+    },
+    {
+     "test_he": "רואים שיפור",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-ketoret.js:106 — העמוד ישר או לא, בלי דרגות ביניים בעולם"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "הידיים, הכף והגחלים הם צורות שטוחות על קנבס, לא חפצים בעולם",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:169-184"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:173"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "הילד רואה שני עיגולים בצבע עור מעל שישה מלבנים כתומים. אין מזבח זהב, אין בזך, אין אבקה. רגע השיא של הדרגה נראה כמו תרשים.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס בכל תחנות גל 4–8)",
+   "fix_he": "לבנות בעולם: מזבח הזהב עם מצע גחלים תלת־ממדי זוהר, ידי הכהן (או חופניים) מעליו, זרם אבקה כחלקיקים ועמוד עשן נפחי. הקנבס רק לרמזים.",
+   "retest_he": "צילום באמצע ההקטרה במחשב ובטלפון: רואים מזבח זהב, גחלים בנפח וידיים מעליהם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמה 1 המצלמה נשארת כל המשחקון על זווית הפרישה: קיר כהה, המזבח לא נראה",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:161"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:137"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.stills[8].cam.pos=[-60,60,34] (KE.out) בשלב pour"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "כל המשחקון מתרחש מעל קיר עץ כהה. הילד לא רואה את הכהנים פורשים, לא את המזבח ולא את העשן עולה בעולם.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h139/act3d.js:161 (cam נקרא פעם אחת ב-begin; גם birkat מחליף מצלמה לפי שלב)",
+   "fix_he": "לקרוא ל-def.cam בכל החלפת שלב (או לחשוף A.shot) ולעבור בתנועה רציפה לזווית המזבח אחרי 'הקטר'.",
+   "retest_he": "רמה 1: צילום בשלב pour מראה את מזבח הזהב במרכז; cam.pos שונה מ-[-60,60,34].",
+   "needs_live": false
+  },
+  {
+   "title_he": "הציון לא מודד את הפעולה: אגודל ימין קבוע בלי להזיז את שמאל נותן 'מושלם'",
+   "dim": 1,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:83"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:90-92"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:99-106"
+    }
+   ],
+   "child_impact_he": "ילד שמחזיק אצבע אחת בלי לזוז מקבל 80/80 ומסך זהב. ילד שמנסה לפזר מהרחוק אל הקרוב לא מתוגמל על כך. אין סיבה ללמוד את התנועה.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "למדוד כיסוי: כל פס של המצע צריך לקבל אבקה, בסדר מהרחוק לקרוב; עמידה במקום אחד מחממת את הידיים (מד החום של האפיון, 0.8 שניות). את הקפיצות למדוד בזמן ולא בין פריימים.",
+   "retest_he": "בבדיקת ניצול: אגודל ימין קבוע ושמאל בלי תנועה נותן לכל היותר 'כשר'. פיזור מלא ואחיד נותן 'מושלם'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מד החום והכיסוי האחיד מהאפיון חסרים",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:83"
+    },
+    {
+     "type": "guess",
+     "ref": "docs/specs/ketoret-he.md — 'שהייה מעל 0.8 שניות בנקודה בודדת גורמת לרעד בידיים'"
+    }
+   ],
+   "child_impact_he": "המתח שבעל המשחק תכנן (לנוע לאט אבל לא להישאר במקום) לא קיים. נשארה רק בדיקה אחת: לא להתחיל קרוב.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להוסיף מד חום לכל פס ורעד ידיים כשנשארים; לחבר את זה לעמוד העשן.",
+   "retest_he": "מחזיקים את הידיים בפס אחד: הידיים רועדות והעמוד מתפצל.",
+   "needs_live": false
+  },
+  {
+   "title_he": "6.2 שניות של המתנה קבועה לפני שמותר לגעת, מול קיר ריק",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:141-142"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/06-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "הפעם הראשונה עוד מעניינת, אבל מהפעם השנייה הילד יודע שצריך פשוט לחכות 4 שניות. ההמתנה ל'הקטר' היא רעיון טוב שלא נבנה כאתגר.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להראות את הממונה ואת הכהנים יוצאים; זמן 'הקטר' משתנה, עם סימן מקדים (הממונה מרים יד) כך שההבלגה היא מיומנות.",
+   "retest_he": "שתי כניסות רצופות: זמן 'הקטר' שונה, והכהנים הפורשים בפריים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בטלפון מצע הגחלים נדחס לפס של כ-40 פיקסל והידיים מכסות אותו",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:169 (by = A.H - 150)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:180 (top = 168)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "בטלפון לרוחב אי אפשר לראות לאן הידיים זזות מהרחוק לקרוב; כל המסלול הוא 42 פיקסלים בעוד שהאגודל צריך 260.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h161/act-stations5.js:169 (פריסה בפיקסלים קבועים; שלב הכף משתמש באותו by)",
+   "fix_he": "פריסה יחסית לגובה המסך (או בעולם), עם מינימום גובה למסלול.",
+   "retest_he": "צילום 800×360 בשלב pour: שישה פסים נבדלים והידיים מכסות פס אחד בלבד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמות 2 ו-3 כמעט לא נבדלות בכניסה ישירה, והעזרה לא יורדת",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-ketoret.js:93"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/plan164.js:124"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:165"
+    },
+    {
+     "type": "measure",
+     "ref": "levels[*].skipped='row time budget'"
+    }
+   ],
+   "child_impact_he": "רמה 3 מוסיפה 'נקודות קרות' רק אם הילד עשה את צבירת הגחלים באותה משמרת. אחרת היא זהה לרמה 2. אותה שורת רמז בכל רמה.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לרמה 3 מצע ברירת מחדל עם נקודות קרות בכתובת קבועה; ספי יציבות מחמירים לפי רמה; הרמז יורד ברמה 2 ונעלם ב-3.",
+   "retest_he": "צילומי רמה 2 ו-3: רואים כלל חדש בכל אחת; הרמז קצר יותר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההקטרה עצמה שקטה: אין צליל לזרם האבקה על הגחלים",
+   "dim": 11,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:143-147"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:139"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:30"
+    }
+   ],
+   "child_impact_he": "הפעולה המרכזית בלי שום צליל. רק בסוף פעמון או תרועה. הילד לא שומע שהקטורת נוגעת בגחלים.",
+   "systemic": true,
+   "layer": "sound",
+   "shared_code": "src/game/h139/act3d.js:30 (VOICE רק ל-4 משחקונים; השאר 'good'/'crack')",
+   "fix_he": "רחש עדין רציף שעוצמתו לפי קצב הזרם, משתנה כשהזרם קופץ; צליל פיזור לבזך.",
+   "retest_he": "יומן צלילים בזמן pour: צליל זרם רציף ונבדל.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ההצלחה נשלחת לנקודה במזבח שהמצלמה לא מראה",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:136 (place = KE)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-stations5.js:164 (sparks ב-KE)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:80"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-end-budget.jpg"
+    }
+   ],
+   "child_impact_he": "הניצוצות, המספר המעופף ו'מדויק!' מעוגנים למזבח מחוץ לפריים. הילד מקבל צליל ומסך סוף, בלי לראות את העשן עולה בעולם.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h139/act3d.js:80",
+   "fix_he": "לתקן קודם את המצלמה; עמוד עשן נפחי ובהיר שעולה מהמזבח הוא החגיגה.",
+   "retest_he": "רצף פריימים סביב סוף ההקטרה: הניצוצות והמילה בתוך הפריים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עמוד העשן שנשאר בעולם הוא גליל פתוח שקוף עם 8 צלעות",
+   "dim": 3,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/world161.js:20"
+    }
+   ],
+   "child_impact_he": "התוצאה שנשארת אחרי השיא היא צינור אפור שקוף ולא עשן.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h161/world161.js:20",
+   "fix_he": "חלקיקי עשן מתפתלים או shader עשן, ישר כשהעמוד הצליח ומתפצל כשלא.",
+   "retest_he": "זום החוצה אחרי ההקטרה: עשן נראה כעשן.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "החיבור בין התחנות: מצע הגחלים מתחנה 19 משפיע כאן (גחלים לא אחידות מעקמות את העמוד, נקודות קרות לא מעלות עשן), וההמתנה ל'הקטר' מבוססת מקור ועונשת התחלה מוקדמת (code:src/game/h161/m-ketoret.js:86, :101).",
+  "worst": "ברמה 1 הילד משחק מול קיר כהה, עם שני עיגולים ושישה פסים כתומים, ומחזיק אגודל אחד בלי לזוז כדי לקבל 'מושלם'.",
+  "prototype": "כל הוויזואל של הפעולה: ידיים כעיגולים, כף כאמוג'י, גחלים כמלבנים, עשן כעיגולים אפורים, ומצלמה שלא עוברת למזבח.",
+  "needs_live": [
+   "האם תחושת הזרם (הטיית אגודל) נעימה ומדויקת בטלפון",
+   "האם ילד מבין 'ימין למעלה: הזרם · שמאל למטה: מן הרחוק אליכם' בלי הדגמה",
+   "עוצמת הצלילים ורטט הכוויה",
+   "האם ההמתנה ל'הקטר' יוצרת מתח או שעמום",
+   "ציון היציבות תלוי בקצב הפריימים: לבדוק במכשיר איטי ומהיר",
+   "רמות 2 ו-3 לא צולמו"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "המשחקון חוזר ברמות 1–3 ומעלה רמה; לפי המקור הקטורת היא פעם אחת בחיים לכהן",
+   "rule_or_source": "יומא כו ע\"א: \"מעולם לא שנה אדם בה\"; ועיין docs/specs/ketoret-he.md הערה 2",
+   "verified": false
+  },
+  {
+   "claim_he": "הטקסט 'עמוד אחד ישר עולה — ונכנס הענן' (act-stations5.js:164) בלי מקור לענן בהקטרת כל יום",
+   "rule_or_source": "klalim-he.md כלל 37: כל טענה עם מקור, ומה שאין לו מקור מסומן 'המחשה'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "הרעיון טוב ומבוסס מקור (לחכות ל'הקטר', להתחיל מהרחוק, עמוד העשן כמדד), אבל המימוש לא מודד את הפעולה: אגודל קבוע נותן מושלם. המראה הוא קנבס שטוח מול קיר כהה, המצלמה לא עוברת למזבח ברמה 1, ובטלפון המצע נדחס לפס דק. לא מאושר."
+}

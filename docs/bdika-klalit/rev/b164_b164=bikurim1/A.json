@@ -1,0 +1,238 @@
+{
+  "row": "b164:b164=bikurim1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא בכפתורים בצד)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:199-203 (הסלים, העיטורים והמינים הם ציורים על קנבס דו-ממדי מעל העולם; 'יוצאים' הוא כפתור בצד ימין) | still:phone/07-end-budget.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה במשחקון עצמו", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:183-186 (סל: רדיוס 90; עיטור: רדיוס 34 = 68px; מין: רדיוס 40; bigBtn רדיוס 44)" },
+        { "test_he": "יעדי מגע של ה-HUD שנשאר על המסך 48px ומעלה ובמרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (צ'יפים בגובה 34px, כפתורי gm-db 50×44 במרווח 2px; 'צוותים' חופף ל'מסך הבית' overlap=true)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:191-194,205 (בהנפה הסל לא זז עם האצבע; רק בשחרור נקבע כיוון לפי dirOf; הסל מצויר סטטי)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:189,193 (בשלב ההנפה כל אצבע שמורמת נחשבת החלקה; שתי אצבעות = שני מהלכים, לרוב אחד מהם 'נגד הכהן') | code:src/game/h139/act3d.js:157" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel מטופל כמו pointerup, כלומר ביטול מגע בהנפה עלול להיספר כהחלקה שגויה; לא נבדק חי)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:166 (שורת המינים ב-H-90, מרכז-תחתית; רק הקשות)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה מכסה את שפת הסלים, עיגולי העיטור עולים על תחתית הסל, פס ההלכה מכסה את פס 'השלב הבא')" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:196 ('בחרו סל ועיטור משלכם, ויוצאים', 'הקישו על המינים, מלמטה למעלה')" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:199-206 (אין קריאה ל-A.hand בכל המשחקון; map.json: 'no 👆 hand from wave 4 on')" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:204,206 (בסידור אין שום הדגמה של הסדר; רק בהנפה יש ✋ שזז בכיוון הנכון)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:123-128 (הסדר של 7 המינים לא מוצג; פס ההלכה מזכיר רק שעורים, תאנים ואשכולות; אין צל יעד ברמה 1)" },
+        { "test_he": "אין חומת טקסט ואין מונח בלי המחשה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שתי שורות טקסט צפופות, ציטוט עם שלוש נקודות ו'רמב\"ם ביכורים ג, ז'; 'עיטור' ו'סל נצרים' בלי תווית על הציור)" },
+        { "test_he": "10 השניות הראשונות: ברור לאן הולכים", "result": "unknown", "evidence": "still:phone/02-ready.jpg (סמל סל בפינה ו'גררו כאן כדי ללכת', אבל אין מילה שאומרת ללכת לסל; measure:profiles.phone.ready.state.phase=walk אחרי 78 שניות)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:212-214 (טעות = שורת טקסט עולה 1.4 שניות ורטט; התאנה לא נמעכת בציור, המין פשוט נשאר על המחצלת) | code:src/game/h139/act3d.js:151" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:214 ('הסל אינו יושב: השכבה שמתחת עוד חסרה' לא אומר איזו שכבה חסרה)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:125 (המין חוזר למחצלת ואפשר להקיש שוב)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:117-160 (אין טיימר ברמה 1)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:35 (g3: מינימום 10)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.play.scriptLog ('phase choose pts 0' בלבד; הרובוט בטלפון לא עבר את שלב הבחירה, אין ראיה לסידור ולהנפה בטלפון)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (g.direction='rtl') | still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.smallEssentialTexts (תוויות ה-HUD 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px)" },
+        { "test_he": "טקסט חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:204 (שם המין מתחת לעיגול ב-13px; זה ההבדל היחיד בין שעורים לחיטים)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר עם קו מתאר על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:164-165 (רימונים = 🔴 ותאנים = 🟣 עיגולי צבע; שעורים, חיטים ועיטור שיבולת = אותו 🌾)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההלכה עולה על 'השלב הבא: חנוכת הבית' והאותיות נראות מתחתיו)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (bigBtn פועם ב-sin(t*6), כ-1Hz, לא הבהוב)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:212-224 (משפטים מכבדים, בלי הקטנה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שני מלבנים בלי תווית: לא ברור שהם סלים ומה ההבדל בין נצרים לזהב; 'עיטור', 'מקריא', 'הנפה' בלי המחשה)" },
+        { "test_he": "ייצוג החפצים מובן לילד", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:164 (רימון מצויר כעיגול אדום, תאנה כעיגול סגול, דקל 🌴 במקום תמרים) | still:pc/09-hit.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:178-226" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "סדר שבעת המינים לא מוצג לילד: הוא מנחש",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:123-128" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:196-197" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'מלמטה למעלה', אבל אף אחד לא אמר לילד מה למטה. הציטוט מזכיר רק שלושה מינים מתוך שבעה. ילד בן 9 יקיש באקראי, יקבל 'השכבה שמתחת עוד חסרה' שוב ושוב, וירד מיד לציון הנמוך. זה ניחוש, לא מיומנות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 להראות צל של המין הבא בתוך הסל (או סדר מצויר בצד הסל), ולהסיר אותו ברמות 2 ו-3. הודעת הטעות צריכה לומר איזה מין חסר.",
+      "retest_he": "ילד שלא קרא הוראות מסיים סל בלי טעות עד הניסיון השלישי ברמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל המשחקון מצויר כאמוג'י על קנבס שטוח, לא בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:164-176" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:199-206" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הסל הוא מלבן מעוגל, הפירות הם אמוג'י ועיגולי צבע, והם מרחפים מעל המדרגות בלי קשר לעולם. הכהן והמזבח לא משתתפים. זה נראה כמו טופס בחירה, לא כמו הבאת ביכורים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153-156",
+      "fix_he": "סל תלת-ממדי (נצרים / זהב) על כתף הדמות או על משטח בעולם, ופירות כמודלים שמונחים בשכבות; הכהן ליד המזבח עושה את ההנפה.",
+      "retest_he": "צילום במחשב ובטלפון: סל ופירות בנפח וחומר, בתוך הסצנה ולא מעליה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות היא רק שורת טקסט שעולה ונעלמת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:212-214" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151" }
+      ],
+      "child_impact_he": "הילד מקיש על תאנה מוקדם מדי: שום דבר לא נמעך, המין נשאר במקומו, ושורה קופצת 1.4 שניות מעל הסל. ילד שלא קורא מהר לא יודע מה קרה.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150-151",
+      "fix_he": "המין עף לסל, הסל נוטה או התאנה נמעכת ונראית, והוא חוזר למחצלת; השכבה החסרה מהבהבת בסל.",
+      "retest_he": "רצף פריימים סביב טעות: רואים בעולם מה קרה ואיזה מקום ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון החלקים מתנגשים: הוראה על הסלים, עיטורים על הסלים, הלכה על ה-HUD",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:166,183-185" }
+      ],
+      "child_impact_he": "בגובה 360 הסלים, העיטורים ושני פסי הטקסט נערמים זה על זה. הקשה על קצה העיגול 🌿 קרובה למרכז הסל השמאלי (רדיוס 90) ועלולה לבחור סל במקום עיטור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "פריסה לפי גובה המסך: סלים קטנים יותר בנייד, עיטורים מתחת להם בלי חפיפה, הסתרת פס 'השלב הבא' בזמן משחקון.",
+      "retest_he": "צילום 800×360 ו-640×360: אין חפיפה בין סל, עיטור, הוראה והלכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המינים שנשארו קופצים למקום אחר אחרי כל הקשה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:186" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:204" }
+      ],
+      "child_impact_he": "המחצלת מסודרת מחדש לפי מה שנשאר (free[i] ב-matAt(i)), אז כל מין זז משבצת אחרי הקשה נכונה. ילד שכיוון אל הרימון מקיש על התאנה, ונספרת לו טעות שלא עשה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "כל מין שומר את המקום שלו במחצלת, והמקום שהתפנה נשאר ריק.",
+      "retest_he": "הקשות מהירות על אותה נקודה במחצלת: אין טעות שנוצרת מהזזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בהנפה: הסל לא זז עם האצבע, ושתי אצבעות נספרות כשני מהלכים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:189,191-194,206" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:157" },
+        { "type": "code", "ref": "src/game/h162/kit162.js:29" }
+      ],
+      "child_impact_he": "הילד מחליק והסל עומד במקום; רק בשחרור מתברר אם צדק. ילד שנוגע בשתי אצבעות (או צובט לזום) מקבל 'הסל נמשך בין ארבע ידיים' על משהו שלא התכוון אליו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "הסל והיד של הכהן זזים עם האצבע בזמן הגרירה; רק האצבע הראשונה נחשבת, ומגע שני או ביטול מגע לא נספרים כטעות.",
+      "retest_he": "גרירה איטית: הסל עוקב. מגע בשתי אצבעות ו-pointercancel: אין אירוע against.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אותו סמל לשעורים, לחיטים ולעיטור; רימון ותאנה הם עיגולי צבע",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:164-165" },
+        { "type": "still", "ref": "pc/09-hit.jpg" }
+      ],
+      "child_impact_he": "שני העיגולים הראשונים במחצלת נראים זהים (🌾), וההבדל היחיד הוא מילה ב-13px. ילד עם עיוורון צבעים לא יבדיל בין 🔴 ל-🟣, וילד אחר לא יבין שאלה רימון ותאנה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "צורה מובחנת לכל מין (שיבולת שעורה עם מלענים ארוכים, חיטה, רימון עם כתר, תאנה), ושם בגודל 16px לפחות.",
+      "retest_he": "צילום בגווני אפור בטלפון: כל שבעת המינים מזוהים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני מלבנים בלי שם: הילד לא יודע שאלה סלים ומה ההבדל",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:199-201" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'בחרו סל', אבל על המסך מלבן חום מפוספס ומלבן צהוב ריק. אין המילים 'נצרים' או 'זהב', ואין הסבר למה יש שני סוגים (עשירים ועניים). 'עיטור' הוא מילה שבן 9 לא מכיר.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "סלים מזוהים (קלוע / מתכת), תווית קצרה מתחת לכל אחד, ושורה אחת: 'עניים בסל קלוע, עשירים בסל זהב'.",
+      "retest_he": "ילד בן 9 אומר מה שתי האפשרויות לפני שבחר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ציטוט ההלכה הארוך צמוד להוראה ומתחרה בה",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:28-33,197" }
+      ],
+      "child_impact_he": "בשלב הבחירה מופיע ציטוט על סדר המינים, שלא קשור למה שעושים עכשיו, עם שלוש נקודות והפניה לרמב\"ם. ילד יקרא את השורה הבולטת (הזהובה) ולא את ההוראה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "פס ההלכה מופיע רק בשלב שהוא שייך אליו, ובשפה פשוטה; ההפניה עוברת לספר המידות.",
+      "retest_he": "צילום שלב הבחירה: שורה אחת בלבד על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD הכללי נשאר במשחקון עם תוויות 10.5px וכפתורים חופפים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.smallEssentialTexts (gm-db 10.5px, gm-k 11px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps (צוותים / מסך הבית overlap=true, gap 0)" }
+      ],
+      "child_impact_he": "בפינה העליונה שורה של כפתורים קטנים צמודים; אגודל שמנסה ללחוץ 'מסך הבית' עלול לפתוח 'צוותים'. התוויות קטנות מדי לקריאה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "בזמן משחקון להשאיר רק תפריט ויציאה; בעולם להגדיל ל-48px ו-12px לפחות במרווח 8px.",
+      "retest_he": "מדידת DOM בטלפון: אין small-font ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכניסה למשחקון לא מוסברת: נוחתים בהליכה בלי הוראה לאן",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.ready.state.phase=walk, signal=timeout" }
+      ],
+      "child_impact_he": "אחרי הפתיחה הילד רואה דמויות, סמל סל בפינה ו'גררו כאן כדי ללכת'. שום מילה לא אומרת 'לכו אל הסל'. סביר שימצא, אבל לא בטוח שבתוך 10 שניות.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "חץ על הקרקע אל התחנה ושורה 'לכו אל מביאי הביכורים'.",
+      "retest_he": "ילד חדש מגיע לתחנה בלי עזרה תוך 15 שניות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "ההנפה עם יד הכהן: ✋ שזז בכיוון הנכון הוא הדגמה שזהה למכניקה, והודעת הטעות שלה ברורה (act-moadim.js:206,221).",
+    "worst": "שלב הסידור: הילד צריך לדעת סדר של שבעה מינים שלא הוצג לו, והטעות לא אומרת מה חסר. זה ניחוש, לא כישור.",
+    "prototype": "הכול: סלים כמלבנים, פירות כאמוג'י ועיגולי צבע, כפתור 'יוצאים' בצד, הכול על קנבס שטוח מעל העולם.",
+    "needs_live": [
+      "האם ילד בן 9 מצליח לסדר סל ברמה 1 בלי עזרה",
+      "תחושת ההחלקה בהנפה ונוחות האגודל",
+      "האם הודעת טעות של 1.4 שניות נקראת בזמן",
+      "שלבי הסידור וההנפה בטלפון: אין צילום (הרובוט נעצר בשלב הבחירה)",
+      "רמות 2 ו-3 (נשיאה, קריאה): לא צולמו"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "פס ההלכה מצטט 'שעורים למטה... ותאנים למעלה מכולן, ואשכולות מבחוץ' ומפנה לרמב\"ם ביכורים ג, ז. יש לבדוק את מספר ההלכה ואת הלשון במקור עצמו.",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בטלפון הילד רואה שני מלבנים ועיגולי אמוג'י מעל המדרגות, ונדרש לסדר שבעה מינים בסדר שאף אחד לא הראה לו. טעות היא שורת טקסט שנעלמת ולא אומרת מה חסר. ההנפה עם יד הכהן היא החלק הברור היחיד, וגם בה הסל לא זז עם האצבע."
+}

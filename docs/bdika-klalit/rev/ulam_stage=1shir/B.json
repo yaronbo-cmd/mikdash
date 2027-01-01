@@ -1,0 +1,232 @@
+{
+  "row": "ulam:stage=1shir",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על עמודה נרשם כהקשה", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:267-289 (קליק בודד עובד) | code:src/game/ulam/shir/levels.js:61 (מרמה 9 אריח כפול: שתי ידיים יחד) | code:src/game/ulam/shir/levels.js:63 (מרמה 17 החזקה ביד אחת והקשה בשנייה): לעכבר יש מצביע אחד, ולכן אי אפשר לבצע את הצעדים האלה" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "code:src/game/ulam/shir/view.js:78 (קנבס דו־ממדי, אין מצלמה); במסך הרמות הגלגלת גוללת שורה: code:src/game/ulam/hall.js:249" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:268 (אין בדיקה של e.button: כפתור ימני נספר כהקשה) | grep: אין טיפול ב-contextmenu בתיקיית shir, ולכן Chrome יפתח את התפריט שלו מעל השיר (השערה מהקוד)" },
+        { "test_he": "מקלדת לפעולות הבסיס (4 עמודות, השהיה ב-Esc)", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js (אין keydown בקובץ; לעומת זאת ב-regel/view.js:241 וב-maalot/view.js:226 יש מקשים) | measure:profiles.pc.controls.keys space.reacted=false, escape.reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/10-end-budget.jpg (ארבע עמודות דחוקות לשולי המסך, באמצע 1170 פיקסלים ריקים) | code:src/game/ulam/shir/model.js:277 (רוחב עמודה עד 96px, צמודות לקצוות) | code:src/game/ulam/shir/view.js:323 (הכיול אומר 'לטלפון שלכם' גם במחשב)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:95-108 (layout מחושב מחדש ב-resize)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "אין מצלמה תלת־ממדית: משחק אולם בקנבס דו־ממדי, והעולם מוקפא מתחתיו (shared.md §2, main.js:812). הסתירה עם כלל 53 (זום החוצה בכל משחקון) נרשמה כממצא ומחכה להחלטת בעל המשחק.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.probes wheel-out change.zoomOut=false (המצלמה של העולם המוקפא, לא של המשחק)" },
+        { "test_he": "המטרה בפריים, אין קיר חוסם", "result": "na", "evidence": "still:pc/10-end-budget.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "na", "evidence": "code:src/game/ulam/shir/model.js:277" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "code:src/game/ulam/shir/view.js:78" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "code:src/game/ulam/shir/view.js:197-207 (סיום = כרטיס, אין עולם)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "פגיעה לפי הצורה/הזמן האמיתי (חלונות שיפוט)", "result": "pass", "evidence": "code:src/game/ulam/shir/model.js:18 (45/90/140 ms) | code:src/game/ulam/shir/model.js:184-211" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "משחק דו־ממדי, אין דמויות פיזיות פעילות: still:pc/10-end-budget.jpg" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "משחק קצב: אין חפץ כבד" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "unknown", "evidence": "code:src/game/ulam/shir/model.js:212 (הקשה מוקדמת עד 250ms לפני אריח לא עולה כלום) | code:src/game/ulam/shir/model.js:214 (150ms אחרי פגיעה חינם) | code:src/game/ulam/shir/model.js:235 (הדירוג תלוי רק במספר הבתים ששרדו, לא בדיוק): 'מטח הקשות' לכל אריח עשוי לשרוד בלי דיוק. guess, דורש בדיקה חיה" },
+        { "test_he": "הוגנות המכניקה בכל אמצעי קלט", "result": "fail", "evidence": "code:src/game/ulam/shir/levels.js:61,63 + אין מקלדת: במחשב אריח כפול = החטאה ודאית ומיתר נקרע (model.js:143-149)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/10-end-budget.jpg (במה סגולה במסך מלא, אין הר) | code:src/game/ulam/index.js:188 (runRoot position:fixed inset:0 z-index:9500) | code:src/game/ulam/base.js:81 (העולם מוקפא)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/ulam/shir/index.js:4-5 (המשחק מחזיר דירוג בלבד; שום דבר לא מונח בעולם, בניגוד לכלל 7)" },
+        { "test_he": "כלל 69: הכלים והפיגומים יורדים בסוף", "result": "na", "evidence": "code:src/game/ulam/shir/view.js:217-223 (cleanup מסיר את כל השכבה; אין כלים או פיגומים בעולם)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/index.js:198,215-221 (יציאה: הכיול נשמר, השיא הקודם לא נגע)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259 (ledger לפי runId) | code:src/game/ulam/model.js:284 (משלם רק על שיפור דירוג, עם תקרה יומית)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/09-play-intro.jpg → still:pc/10-end-budget.jpg (שני פריימים בלבד; המעבר עצמו לא צולם)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/ulam/shir/model.js:194 (אריח ששופט לא נספר שוב) | code:src/game/ulam/shir/model.js:216-218 (הקשה סתמית עולה מיתר)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "מעבר לחלון אחר עוצר את השיר", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:247 (רק visibilitychange; אין blur: קליק על חלון אחר במחשב משאיר את השיר רץ והמיתרים נקרעים)" },
+        { "test_he": "מקשים לא דולפים לעולם שמאחורי האולם", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[wasd].change.moved=11.08 turnDeg=11.9 stateKept=false (בזמן שהאולם פתוח)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לנגן אריח כפול או 'החזק ונגן': אין מקלדת, ולעכבר יש מצביע אחד",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:267-289 (קלט רק pointerdown/up על הקנבס, אין keydown בקובץ)" },
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:61 (רמה 9: 'מקישים בשניהם יחד, אגודל ימין ואגודל שמאל')" },
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:63 (רמה 17: יד אחת מחזיקה, השנייה מקישה)" },
+        { "type": "code", "ref": "src/game/ulam/shir/model.js:143-149 (כל החטאה מורידה מיתר; 0 מיתרים = כישלון)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys space.reacted=false, escape.reacted=false" }
+      ],
+      "child_impact_he": "ילד בן 12 במחשב עובר רמות 1 עד 8, ומרמה 9 כל אריח כפול קורע מיתר בלי שום דרך להצליח. הוא יחשוב שהמשחק שבור. 16 מתוך 24 רמות חסומות לו בפועל.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "להוסיף מקלדת: ארבעה מקשים לעמודות (למשל S D K L, או A S ; ' עם תוויות על הכפתורים), keydown = הקשה, keyup = שחרור להחזקה, Esc/רווח להשהיה. כמו regel ו-maalot שכבר מקשיבים למקשים.",
+      "retest_he": "במחשב בלי מגע: רמה 9 ורמה 17 עד הסוף במקלדת בלבד, ציון 'מושלם' אפשרי; תוויות המקשים נראות על העמודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני נספר כהקשה ופותח את תפריט הדפדפן מעל השיר",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:268 (onDown לא בודק e.button)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js (אין contextmenu preventDefault; לעומת chafira/view.js:726)" }
+      ],
+      "child_impact_he": "שחקן מחשב שלוחץ קליק ימני מקבל תפריט של Chrome על המסך באמצע שיר, והשיר ממשיך לרוץ מאחוריו. אם נפלה ההקשה ליד עמודה ריקה, גם מיתר נקרע.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לחסום contextmenu על הקנבס, ולקבל רק e.button 0 לעכבר (או לתת לכפתור ימני תפקיד ברור).",
+      "retest_he": "קליק ימני על כל עמודה באמצע שיר: אין תפריט, אין מיתר שנקרע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבנה של טלפון מוגדל: העמודות דחוקות לקצוות, 1370 פיקסלים של עכבר בין הידיים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/model.js:277 (עמודה 64–96px, l0=16, r3=W-16-w)" },
+        { "type": "code", "ref": "src/game/ulam/shir/model.js:28 (FAIR.hand 0.13 שניות בין ידיים)" }
+      ],
+      "child_impact_he": "במסך 1600 העכבר צריך לרוץ משמאל לימין המסך בתוך כעשירית שנייה. זה בלתי אפשרי, והמשחק מרגיש כמו אפליקציה של טלפון שנמתחה, לא משחק מחשב.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "במחשב (pointer:fine) לקבץ את ארבע העמודות במרכז המסך, ולתת למקלדת להיות הקלט הראשי.",
+      "retest_he": "צילום 1600×900 באמצע שיר: העמודות במרכז ותוויות מקשים עליהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק מחוץ לעולם: מסך מלא, העולם מוקפא, אין זום ושום דבר לא נשאר בהר",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/ulam/index.js:188" },
+        { "type": "code", "ref": "src/game/ulam/base.js:81" },
+        { "type": "code", "ref": "src/game/ulam/shir/index.js:4-5" }
+      ],
+      "child_impact_he": "הילד יוצא מהר הבית למסך סגול נפרד. אין קשר לבניין, אין מבט על ההר, ומה שניגן לא משנה שום דבר בעולם.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/ulam/index.js:188",
+      "fix_he": "החלטה של בעל המשחק: האם משחקי האולם פטורים מכללים 1, 7, 49, 53. אם לא, להעמיד את הבמה בעזרה בעולם (הדוכן של הלויים) ולהשאיר בה סימן של ההופעה.",
+      "retest_he": "הכרעה כתובה של בעל המשחק; אם אין פטור, צילום של המשחק עם ההר מאחוריו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר אולי לשרוד במטח הקשות: הקשה מוקדמת ורעד חינם, והדירוג לא תלוי בדיוק",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/model.js:212 (early עד 250ms לפני אריח, בלי עונש)" },
+        { "type": "code", "ref": "src/game/ulam/shir/model.js:214 (tremor 150ms אחרי פגיעה, בלי עונש)" },
+        { "type": "code", "ref": "src/game/ulam/shir/model.js:235 (grade = מספר הבתים, לא איכות)" },
+        { "type": "guess", "ref": "לא נוסה בפועל: הרובוט לא הגיע לנגינה במחשב" }
+      ],
+      "child_impact_he": "ילד שמגלה שאפשר 'לתופף' מהר על העמודה כשהאריח מתקרב יכול לקבל 'מושלם' בלי לנגן בקצב. הכישור מתחלף בטריק.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להגביל הקשות מוקדמות (אחרי הקשה מוקדמת אחת, האריח הזה נספר 'בקושי' לכל היותר), או לקשור את 'מושלם' גם לאחוז 'צלול'.",
+      "retest_he": "בוט שמקיש 4 פעמים ברווח 60ms סביב כל אריח: אסור שיקבל 'מושלם'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מעבר לחלון אחר במחשב לא עוצר את השיר, ואין Esc להשהיה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:247 (רק visibilitychange)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:249 (השהיה רק בכפתור)" }
+      ],
+      "child_impact_he": "ילד שלוחץ על חלון אחר (צ'אט, מוזיקה) חוזר ומגלה שהמיתרים נקרעו והוא נכשל.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "להשהות גם ב-window blur, ולהוסיף Esc ורווח להשהיה.",
+      "retest_he": "באמצע שיר קליק על חלון אחר ל-5 שניות: חוזרים למסך הפסקה, מיתרים שלמים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מקשים דולפים לעולם שמאחורי האולם",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[wasd].change.moved=11.08, turnDeg=11.9, stateKept=false" }
+      ],
+      "child_impact_he": "ילד שלוחץ W A S D במסך האולם (כי יש משחקים אחרים באולם שמשתמשים בהם) מזיז את המצלמה בעולם המוסתר, וכשיוצא הוא לא במקום שעזב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/base.js:81",
+      "fix_he": "כש-hold פעיל, לחסום את מקשי ההליכה של העולם.",
+      "retest_he": "האולם פתוח, WASD וחצים 3 שניות, יציאה: המצלמה במקום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "וו הבדיקה __U148_SHIR פתוח תמיד בגרסה אמיתית",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:636-646" }
+      ],
+      "child_impact_he": "ילד שפותח את הקונסול יכול לנגן את השיר בפקודה ולקבל כתרים. נדיר, אבל זו עקיפה מלאה.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "להתקין את הוו רק כש-__U148_TEST מוגדר.",
+      "retest_he": "בטעינה רגילה window.__U148_SHIR לא קיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הכיול אומר 'לטלפון שלכם' גם במחשב",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:323" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:344" }
+      ],
+      "child_impact_he": "שחקן מחשב קורא 'הקישו על המסך' ו'לטלפון שלכם', ומרגיש שהמשחק לא נבנה בשבילו.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "נוסח לפי סוג המכשיר: 'הקישו על מקש' ו'למחשב שלכם'.",
+      "retest_he": "צילום מסך הכיול במחשב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השמירה והתשלום מוגנים היטב: מספר ריצה ביומן, תשלום רק על שיפור ותקרה יומית, כך שאין תגמול כפול (ulam/model.js:259,284). גם השהיה במעבר לשונית עם חזרה של 2 שניות.",
+    "worst": "במחשב אין מקלדת, ולעכבר מצביע אחד: מרמה 9 אריחים כפולים בלתי אפשריים, והעמודות בקצוות המסך. משחק קצב שאי אפשר לשחק במחשב.",
+    "prototype": "מבנה הטלפון שנמתח ל-1600 פיקסלים עם במה ריקה באמצע, וטקסט כיול שמדבר על טלפון.",
+    "needs_live": [
+      "שיהוי אמיתי בין קליק לצליל במחשב ובטלפון אנדרואיד",
+      "האם 'מטח הקשות' שורד שיר שלם",
+      "קצב פריימים של קנבס מלא ב-DPR 2 בטלפון חלש",
+      "נגינה מלאה במחשב: הרובוט לא הגיע לאף אריח (play.timedOut=true)",
+      "רענון באמצע וכניסה חוזרת (מקרי הקצה דולגו)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק קצב דו־ממדי עם מנוע שיפוט מסודר ושמירה בלי תגמול כפול, אבל במחשב הוא לא שמיש: אין מקלדת, ומרמה 9 אריחים כפולים דורשים שתי ידיים שהעכבר לא יכול לתת. המשחק כולו מחוץ לעולם, ומקרי הקצה של רענון וכניסה חוזרת לא נבדקו."
+}

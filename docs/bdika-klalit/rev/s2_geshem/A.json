@@ -1,0 +1,176 @@
+{
+  "row": "s2:geshem",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:73 (שלב העגורן: חצי שמאל של המסך = ידית, חצי ימין = חבל, עם שני מחוונים בפינות; still:phone/04-drag-right-half.jpg). בשלב החיפוש כן נוגעים במישק עצמו: code:src/game/h146/act-events.js:92-96" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px, מרווח 2-6px); נקודת המישק הפתוח: ±0.08 מאורך המישק ≈ ±16px לאורך הקו (code:src/game/h146/act-events.js:96, still:phone/06-play-early.jpg)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:74 (העגורן זז לפי מרחק יחסי מנקודת הנגיעה, האבן לא מתחת לאצבע); בחיפוש רק קו עקבה דו־ממדי עוקב: act-events.js:147" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[1] (pinch-back: המצלמה זזה 11.5 יח' ו-35.9° אל זווית העגורן) + still:phone/04-drag-right-half.jpg (כבר בשלב העגורן). code:src/game/h146/act-events.js:138 — כל אצבע בשלב החיפוש נתפסת כ'find', כולל אצבעות הצביטה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[1].stuck.pointersStillDown=0, edge.cases[2].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים ו-HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg (האבן התלויה מוסתרת מאחורי גלולת המטרה וגלולת הרמז; מחוון החבל יורד מתחת לקצה המסך); code:src/game/h146/act-menof.js:126,130 (R.y=H-104, תווית ב-R.y+124=380 > 360)" }
+      ]
+    },
+    "7": {
+      "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h146/act-events.js:121 (8 מילים), :123 (7 מילים), :115 (13 מילים + ציטוט מקור); still:phone/02-ready.jpg, phone/06-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h146/act-events.js:150 (☝ נעלמת רק אחרי הפגיעה, לא כשמתחילים לגרור); בשלב העגורן אין יד בכלל: act-menof.js:102-132 אין קריאה ל-A.hand" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:148,150 — בחיפוש היד מחליקה לאורך הקו (מתאים), אבל הנקודה הפתוחה כבר מסומנת בעיגול כהה, אז אין מה 'לחפש'; בעגורן אין הדגמה כלל של הידית והחבל (still:phone/04-drag-right-half.jpg)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h146/act-events.js:113-117 (כ-7 שניות של סצנת לילה בלי משימה ובלי סימן 'חכו'); :123 הרמז בעגורן לא מסביר אילו אצבעות עושות מה (ההסבר 'ימין: מושכים את החבל...' קיים רק ב-act-menof.js:171 ולא כאן)" }
+      ]
+    },
+    "9": {
+      "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "measure:edge.miss.found=false (אין משוב לשום מחווה שגויה בחיפוש); code:src/game/h146/act-events.js:132 — אחרי הושבה כתוב 'המישק סגור יותר' גם אם הסטייה גדלה" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h146/act-events.js:133 — אחרי הושבה אחת המשחקון נגמר בכל מקרה (כוכב אחד אם dev>3), אין 'נסו שוב'" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "fail", "evidence": "אין טיימר (code:src/game/h139/act3d.js:12, pass); אבל נחיתה מהירה או שפשוף = −20: code:src/game/h139/act3d.js:88, src/game/h146/m-menof.js:96,114" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.nextTapTaken=true, errors.console=[]" }
+      ]
+    },
+    "13": {
+      "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-early.jpg, phone/02-ready.jpg; code:src/game/h139/act3d.js:121 (direction rtl)" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות הסרגל העליון 10.5px, 'המטרה' 11px, יעד 13.5px); measure:profiles.phone640.hud (10px)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:130 (התווית 'חבל הכננת' ב-y=380 מחוץ למסך 360); still:phone/04-drag-right-half.jpg — אין תווית מתחת למחוון הימני; still:phone/12-edge-release-mid-drag.jpg — 'כאן המישק פתוח!' נבלע מאחורי הגלולות" },
+        { "test_he": "ניגודיות ולא רק צבע", "result": "pass", "evidence": "still:phone/06-play-early.jpg (רמז לבן על גלולה כהה; הנקודה הפתוחה מסומנת בצורה ולא רק בצבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h146/act-events.js:141,149 (זוהר דועך ב-0.4 לשנייה); guess לגבי גשם בלילה" }
+      ]
+    },
+    "15": {
+      "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg (משפט ארוך עם ציטוט 'תענית כג, א' — מכובד אבל לא מובן לבן 8); הכותרת 'הלילה שופט' היא מטאפורה בלי הסבר (code:src/game/h146/site2.js:26)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:84 ('בקצה התנודה: פעימה'), :120,:130 ('ידית ההכוונה', 'חבל הכננת'), act-events.js:121 ('מישק' מומחש רק בקו מצויר); אין המחשה ל'פעימה' ברמה 1 (act-menof.js:123 רק ב-firstB)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h146/act-events.js:81-160 (אין קישורים; הגשם מוצג רגוע)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שבע שניות ראשונות בלי שום פעולה, וחוזרות בכל כניסה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:113-117" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/09-reentry.jpg" } ],
+      "child_impact_he": "הילד נכנס, רואה לילה וגשם ומשפט ארוך עם 'תענית כג, א', נוגע במסך ושום דבר לא קורה. בכניסה חוזרת הכול שוב, בלי דילוג.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לקצר לשנייה וחצי, להראות את הפס הרטוב כבר בזמן הגשם, ולאפשר דילוג בנגיעה; בכניסה השנייה לדלג אוטומטית.",
+      "retest_he": "מהפתיחה: הנגיעה הראשונה שמשנה משהו בתוך 3 שניות; בכניסה חוזרת נגיעה מדלגת.", "needs_live": false
+    },
+    {
+      "title_he": "שלב העגורן בלי הסבר: לא אומרים מה עושה יד ימין ומה יד שמאל, ואין יד־רמז",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:123" }, { "type": "code", "ref": "src/game/h146/act-menof.js:171" }, { "type": "still", "ref": "phone/04-drag-right-half.jpg" } ],
+      "child_impact_he": "פתאום מופיעים שני מחוונים ומנעול, והרמז אומר רק 'מרימים את האבן ומושיבים אותה מחדש'. בן 9 לא יודע שצריך למשוך למטה בצד ימין ולכוון בצד שמאל, ומנעול נראה לו כמו 'אסור'.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h146/act-menof.js:171",
+      "fix_he": "להשתמש בשורת ההדרכה של רמה 1 (בקיצור: 'ימין: מושכים למטה. שמאל: מכוונים') ויד־רמז שמדגימה משיכה; להסיר את המנעול או להחליפו ביד.",
+      "retest_he": "צילום ראשון של שלב העגורן בטלפון: שורה עד 5 מילים ויד שזזה על המחוון הימני.", "needs_live": false
+    },
+    {
+      "title_he": "צביטה מבצעת את המשימה: אצבעות הצביטה 'מוצאות' את המישק",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[1].change (moved 11.49, turnDeg 35.9 — המצלמה עברה לזווית העגורן)" }, { "type": "still", "ref": "phone/04-drag-right-half.jpg" }, { "type": "code", "ref": "src/game/h146/act-events.js:138" } ],
+      "child_impact_he": "ילד שמנסה להתרחק בצביטה עובר בלי כוונה לשלב הבא, בלי לחפש בעצמו; הזום עצמו לא עובד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107-114",
+      "fix_he": "שני אצבעות על המסך = מחוות מצלמה, ולא נתפסות כ'find'; להעביר צביטה לבמאי גם מעל שכבת act3d.",
+      "retest_he": "צביטה החוצה ופנימה בשלב החיפוש: המצלמה מתרחקת, והשלב לא מתקדם.", "needs_live": false
+    },
+    {
+      "title_he": "מחוונים בצדי המסך במקום נגיעה בעולם, והימני נחתך מתחת למסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-menof.js:73,126-130" }, { "type": "still", "ref": "phone/04-drag-right-half.jpg" } ],
+      "child_impact_he": "הילד לא נוגע באבן או בחבל אלא בפסים בצדדים; התווית 'חבל הכננת' לא מופיעה בכלל כי היא מתחת לקצה, אז אין לו מושג מה המחוון הימני.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h146/act-menof.js:102",
+      "fix_he": "להזיז את המחוון למעלה כך שכולו ותוויתו בתוך 360px, ולשקול אחיזה בחבל עצמו בעולם.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360 בשלב העגורן: כל המחוון והתווית בתוך המסך.", "needs_live": false
+    },
+    {
+      "title_he": "האבן התלויה מוסתרת מאחורי גלולת המטרה וגלולת הרמז",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/04-drag-right-half.jpg" }, { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" } ],
+      "child_impact_he": "הדבר שצריך לכוון, האבן שמתנדנדת, נמצא בדיוק מאחורי שתי שורות טקסט; הילד לא רואה את התנודה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "בשלב העגורן להעביר את הרמז לתחתית (A.hintY) או לכוון את המצלמה כך שהאבן תהיה במרכז.",
+      "retest_he": "צילום טלפון בשלב העגורן: האבן התלויה גלויה כולה.", "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ה-HUD מתים בזמן המשחקון (שכבת המגע מכסה אותם)",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy='canvas.h109-ui.h139-act' (כל 13 הכפתורים, כולל 'תפריט')" }, { "type": "code", "ref": "src/game/h139/act3d.js:155" } ],
+      "child_impact_he": "הילד לוחץ על 'תפריט' או על הבית ושום דבר לא קורה; בשלב החיפוש הנגיעה אפילו נבלעת כפעולת משחק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להעלות את ה-HUD מעל שכבת act3d, או לפתוח בשכבה חור בגובה הסרגל העליון.",
+      "retest_he": "בתוך משחקון: נגיעה ב'תפריט' פותחת אותו.", "needs_live": false
+    },
+    {
+      "title_he": "אין רגע כישלון אמיתי: אין ניסיון חוזר, וההודעה אומרת 'סגור יותר' גם כשהחמיר",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:131-133" }, { "type": "measure", "ref": "edge.miss.found=false" } ],
+      "child_impact_he": "ילד שהושיב עקום רואה 'המישק סגור יותר. הקיר מתייבש' וכוכב אחד, והמשחקון נגמר. הוא לא מבין מה עשה לא טוב ואין לו הזדמנות לתקן מיד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "אם הסטייה לא קטנה: להראות את הרווח בעולם ('עדיין פתוח כאן') ולהרים שוב, כמו באבן הסגירה (act-events.js:40-41).",
+      "retest_he": "הושבה מכוונת עקומה: רואים את הרווח, ההודעה נכונה, והאבן עולה לניסיון נוסף.", "needs_live": true
+    },
+    {
+      "title_he": "ניקוד שלילי בנחיתה מהירה או בשפשוף",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:88" }, { "type": "code", "ref": "src/game/h146/m-menof.js:96,114" } ],
+      "child_impact_he": "במשחקון 'תיקון' הילד מאבד נקודות (−20) על טעות ראשונה, במקום לראות מה קרה ולנסות שוב.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:85-93",
+      "fix_he": "להחליף את ההפחתה במילה ובסדק שנראה באבן, ולהשאיר את ההשפעה בכוכבים.",
+      "retest_he": "נחיתה מהירה: הניקוד לא יורד, הסדק נראה.", "needs_live": false
+    },
+    {
+      "title_he": "'החיפוש' לא חיפוש: הנקודה הפתוחה כבר מסומנת בעיגול כהה, ותמיד באותו מקום",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:121,148" }, { "type": "still", "ref": "phone/06-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-early.jpg" } ],
+      "child_impact_he": "ההוראה אומרת 'איפה הוא פתוח?' אבל העיגול כבר שם. ילד נוגע בעיגול וזהו; אין גילוי, ואין כלום ללמוד על מישק רטוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להסתיר את הנקודה עד שהאצבע עוברת שם, ולהראות כהות/רטיבות שמשתנה לאורך הקו כמשוב חי.",
+      "retest_he": "צילום לפני נגיעה: אין סימון של המקום; אחרי גרירה: הקו מתכהה ליד הנקודה.", "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: מישק, פעימה, קצה התנודה, כננת, 'הלילה שופט'",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-menof.js:84" }, { "type": "code", "ref": "src/game/h146/act-events.js:121" }, { "type": "code", "ref": "src/game/h146/site2.js:26" } ],
+      "child_impact_he": "בן 9 קורא 'ובקצה התנודה: פעימה' ולא יודע מה לעשות באצבע.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h146/act-menof.js:84",
+      "fix_he": "לכל מונח איור קטן או יד שמדגימה ברגע הנכון (למשל חץ שמראה מתי לדחוף); להחליף מילים במילים פשוטות.",
+      "retest_he": "בכל צילום של שלב העגורן: כל מילה שאינה יומיומית מלווה בהמחשה.", "needs_live": true
+    },
+    {
+      "title_he": "גופנים קטנים ב-HUD: תוויות 10.5px, 'המטרה' 11px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallText (10.5px); profiles.phone640.hud (10px)" } ],
+      "child_impact_he": "תוויות הכפתורים העליונים כמעט לא קריאות בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "מינימום 12px לכל טקסט ו-16px למידע חיוני.",
+      "retest_he": "מדידת HUD בטלפון 800 ו-640: אין טקסט מתחת ל-12px.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה אומרת 'העבירו אצבע'",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h146/act-events.js:121" }, { "type": "still", "ref": "pc/08-play-early.jpg" } ],
+      "child_impact_he": "שחקן עם עכבר לא בטוח אם צריך ללחוץ, לגרור או סתם להזיז.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "נוסח לפי סוג הקלט (כמו h113/acts.js:17 MOUSE): 'גררו לאורך המישק'.",
+      "retest_he": "צילום מחשב בשלב החיפוש: ההוראה מתאימה לעכבר.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שלב החיפוש עצמו קל להבנה: קו כהה על המישק ויד שמחליקה לאורכו, ובפגיעה צליל, רטט, ניצוצות ו'כאן המישק פתוח!' (act-events.js:96-97).",
+    "worst": "המעבר לעגורן: שני מחוונים בלי הסבר, תווית שנחתכה מחוץ למסך, אבן מוסתרת מאחורי גלולות, ובסוף אין ניסיון חוזר גם כשהושבה עקומה.",
+    "prototype": "הסצנה הפותחת (7 שניות צפייה), 'חיפוש' שהתשובה שלו כבר מסומנת, והשורה שמחליפה הסבר על העגורן. הרובוט גם לא הצליח לשחק עד הסוף, כך שאין צילום של רגע הכישלון או הסיום.",
+    "needs_live": [ "האם בן 9 מצליח להושיב את האבן בעגורן בלי הסבר בניסיון הראשון עד השלישי", "נוחות האגודלים במחוון הימני שנחתך בתחתית", "האם הילד מרגיש שהמתנה של 7 שניות משעממת", "תחושת המשקל והתנודה בעגורן", "עוצמת הצלילים splash/chime/thud", "מה הילד רואה ברגע של נחיתה מהירה (לא צולם)" ]
+  },
+  "sources_flags": [
+    { "claim_he": "התיקון עצמו (גשם בלילה חושף מישק פתוח ומושיבים אבן מחדש) מוצג כחלק מהסיפור שמצוטט מתענית כג, א, בלי סימון 'המחשה' במסך.", "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; הקוד עצמו כותב 'the fix itself an illustration' (act-events.js:7)", "verified": false },
+    { "claim_he": "בתענית כג, א הגשם בלילה הוא נס שלא הפריע לבנייה; המשחק הופך אותו ל'שופט' שחושף פגמים. מסגור שלא במקור.", "rule_or_source": "תענית כג, א: 'והיו יורדין גשמים בלילה, למחר נשבה הרוח ונתפזרו העבים וזרחה החמה ויצאו העם למלאכתן'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "משחקון קצר בשני שלבים: מוצאים מישק פתוח ומושיבים אבן בעגורן. החיפוש ברור אבל ריק (התשובה מסומנת), שבע שניות ראשונות בלי פעולה, צביטה מבצעת את המשימה, ושלב העגורן מגיע בלי הסבר, עם מחוון חתוך ואבן מוסתרת. אין ניסיון חוזר אחרי הושבה גרועה, וההודעה אז מטעה."
+}

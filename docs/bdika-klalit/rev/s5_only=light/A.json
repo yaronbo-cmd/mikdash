@@ -1,0 +1,224 @@
+{
+  "row": "s5:only=light",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בגד, ידי הנער על הסולם, כד, פתילה, נר)", "result": "pass", "evidence": "code:src/game/h130/light.js:505-531" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets=13 (שבבי HUD בגובה 34px); measure:profiles.phone.controls.probes[pinch-zoom-out].backWayShown.box=[321,304,158,42] (גובה 42px). אזורי האחיזה בעולם: רדיוס 64px לפחות (code:src/game/h130/light.js:32,79)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h130/light.js:143-157,536-538 (הרצועה מתארכת עם המשיכה, היד עולה עם האגודל)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, zoomOut=true" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; cancel-mid-drag זהה" },
+        { "test_he": "הכול בטווח האגודלים ונוח לשתי ידיים", "result": "fail", "evidence": "still:phone/02-ready.jpg (הבגד כ-130px CSS ברוחב; נקודת ההחזקה וקצה הבגד במרחק כ-85px, ושני רדיוסי אחיזה של 64px חופפים: code:src/game/h130/light.js:119-120,509-513)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/12-edge-release-mid-drag.jpg (השולחן והנער פנויים, אבל ה-HUD העליון תופס כ-100px מתוך 360)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h130/light.js:40 ('שמאל מחזיקה, ימין מושכת רצועה' 4 מילים: עובר) אבל אחרי 6 שניות היא מוחלפת בציטוט המשנה בן 11 מילים (light.js:128, still:phone/02-ready.jpg), ושורת הפתיחה 7 מילים (still:phone/01-open.jpg)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h109/director.js:574-575 (נעלמת במגע הראשון שהמשחקון לוקח), still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h130/light.js:129 (יד אחת על קצה הבגד; אין הדגמה של האגודל השמאלי שמחזיק ושל משיכה איטית) ;code:light.js:290 (בסולם: יד רק על היד השמאלית, בלי חילוף ידיים ובלי קצב)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-light1.jpg עד phone/08-end-budget.jpg (במשך כל המשחק רואים רק את ציטוט המשנה); still:phone/11-edge-rapid-taps.jpg (בסולם השורה היא 'העלייה בסולם ונשיאת הכד (המחשה)', לא הוראה)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h130/light.js:154 (הרצועה הקרועה נופלת), :336 (טיפות שמן), :342-347 (הכד נופל, נשבר, השברים והכתם נשארים)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h130/light.js:43 ('נקרעה! משכו לאט יותר' טוב); אבל בסולם: model.js:457 (סף שפיכה 0.12 רדיאן, כ-7 מעלות) על כד של כ-40px CSS (still:phone/12-edge-release-mid-drag.jpg): הילד לא רואה מתי מותר להרים יד" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h130/light.js:154 (קריעה: רצועה חדשה בלי הפסד), :349-351 (כד חדש וחזרה לסולם)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h130/model.js:457 (קצב מטוטלת, אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h130/light.js:346 (X.loss −20 על כד שבור; תואם כלל 31 של בעל המשחק)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[rapid-taps|release-mid-drag|cancel-mid-drag].stuck.pointersStillDown=0; code:light.js:524-526 (יד מורמת אפשר לתפוס שוב)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/11-edge-rapid-taps.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות HUD 10.5px, 'המטרה' 11px); שורת ההוראה 17px עוברת (code:src/game/h109/director.js:492)" },
+        { "test_he": "אין טקסט חתוך", "result": "fail", "evidence": "code:src/game/h109/director.js:492 (white-space:nowrap) + code:src/game/h130/model.js:37 (ציטוט סוכה ה,ב כ-150 תווים, נאמר ב-light.js:285 ברמות 2-3): לפי 79 תווים = 522px (measure:profiles.phone.dom.texts) השורה תהיה כ-1000px על מסך 800. רמות 2-3 לא צולמו" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h130/light.js:43-47 (כל טעות עם מילים)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: אי אפשר לראות מצילומים בודדים" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/02-ready.jpg ('מבלאי מכנסי כהנים ומהמיניהן מהן היו מפקיעין' לא מובן לבן 8 ונשאר כהוראה היחידה)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('גזוזטרא'), still:phone/11-edge-rapid-taps.jpg ('(המחשה)'), code:src/game/h130/light.js:45 ('בקצב הכד'); הבגד הוא משטח לבן שלא נראה כמכנסיים (code:light.js:101)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h130/light.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h130/light.js:348 (הנער אף פעם לא נופל)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה נעלמת אחרי 6 שניות ובמקומה ציטוט משנה; הרמז לא מראה שצריך שתי ידיים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/05-play-light1.jpg ... phone/08-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h130/light.js:127-129" },
+        { "type": "code", "ref": "src/game/h130/light.js:509" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה שולחן, דף לבן ויד שמצביעה על הקצה. הוא מושך באגודל אחד, הבגד זז איתו ואין רצועה. השורה היחידה על המסך היא 'מבלאי מכנסי כהנים... מפקיעין', שהוא לא מבין. הוא לא יודע שהאגודל השני צריך להחזיק את הבגד.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "השורה הקצרה נשארת כל עוד הילד לא הצליח. הציטוט מופיע אחרי ההצלחה הראשונה, או בכרטיס ספר המידות. הרמז מראה שתי ידיים: אחת לוחצת על הבגד ואחת מושכת לאט.",
+      "retest_he": "צילום טלפון אחרי 15 שניות בלי מגע: רואים שורת הוראה ושתי ידיים. ילד ראשון מצליח רצועה עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסולם השורה על המסך היא 'העלייה בסולם ונשיאת הכד (המחשה)' ולא הוראה; הרמז מראה רק יד אחת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-edge-rapid-taps.jpg" },
+        { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/h130/light.js:286-290" },
+        { "type": "code", "ref": "src/game/h130/light.js:301-305" },
+        { "type": "measure", "ref": "edge.cases[rapid-taps].delta: hits 0, progress 0 אחרי 20 הקשות" }
+      ],
+      "child_impact_he": "אחרי 5 שניות 'יד אחר יד, בקצב הכד' מתחלף במילה 'המחשה', שילד לא מכיר. הוא לא יודע שצריך לחלף אגודלים ולגרור כל יד למעלה בזמן שהכד נוטה לצד השני. 20 הקשות מהירות לא עשו כלום ולא הסבירו למה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורת 'המחשה' קטנה בפינה, לא במקום ההוראה. רמז מונפש: יד שמאל גוררת למעלה, אחר כך יד ימין, עם חץ על נטיית הכד. הקשה בלי גרירה מקבלת תגובה: 'גררו את היד למעלה'.",
+      "retest_he": "צילום טלפון בשלב הסולם אחרי 6 ו-12 שניות: יש הוראה ורמז של שתי ידיים. ניסיון של 20 הקשות מראה הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משטח העבודה של הפתילה קטן מדי בטלפון לשני אגודלים, והמשיכה צריכה להיות איטית מאוד",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg (הבגד כ-130px CSS)" },
+        { "type": "code", "ref": "src/game/h130/light.js:79,119-120,509-513" },
+        { "type": "code", "ref": "src/game/h130/model.js:412 (LIMIT 1.2 אמה לשנייה, אורך אמה אחת)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: '191 px/amah' ב-900px גובה; בטלפון 360px גובה בערך 76px לאמה (guess)" }
+      ],
+      "child_impact_he": "שני אגודלים על דף שרוחבו כאגודל וחצי מתנגשים ומסתירים את הבגד. כדי לא לקרוע צריך לגרור כ-80px בתוך שנייה שלמה, לאט מאוד. ילד ימשוך מהר ויקבל 'נקרעה!' שוב ושוב.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בטלפון: מצלמה קרובה יותר לבגד (הבגד לפחות 40% מרוחב המסך), נקודת ההחזקה רחוקה מהקצה, ומהירות הקריעה נמדדת גם בפיקסלים של מסך הטלפון.",
+      "retest_he": "צילום טלפון: הבגד ברוחב 320px ומעלה. בדיקה חיה: ילד בן 9 מצליח רצועה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון לא רואים את הסולם ואת נטיית הכד שצריך לתזמן לפיה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-edge-rapid-taps.jpg" },
+        { "type": "still", "ref": "phone/12-edge-release-mid-drag.jpg" },
+        { "type": "still", "ref": "phone/13-edge-cancel-mid-drag.jpg" },
+        { "type": "code", "ref": "src/game/h130/model.js:457 (SPILL 0.12, DROP 0.62)" }
+      ],
+      "child_impact_he": "בצילום רואים נער מול קיר, בלי שלבים בולטים ובלי סימן איפה לגעת. הכד קטן (כ-40px) והנטייה שגורמת לשפיכה היא כ-7 מעלות. הילד שופך ומפיל ולא מבין מה עשה לא בסדר.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה שרואה את הסולם ואת שתי הידיים; טבעת ירוקה על היד שמותר להרים עכשיו; הכד גדול יותר ונטייה מוגזמת לעין.",
+      "retest_he": "צילום טלפון בשלב הסולם: רואים שלבים, שתי ידיים וסימן תזמון. בדיקה חיה: הכד לא נופל בעלייה הראשונה של ילד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ציטוט ארוך בשורה בלי שבירה ייחתך מחוץ למסך בטלפון (רמות 2-3)",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:492 (white-space:nowrap, 17px)" },
+        { "type": "code", "ref": "src/game/h130/model.js:37 (כ-150 תווים)" },
+        { "type": "code", "ref": "src/game/h130/light.js:285" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts: ציטוט של 79 תווים = רוחב 522px" }
+      ],
+      "child_impact_he": "ברמה 2 ו-3 השורה רחבה בערך פי 1.25 מהמסך: ההתחלה והסוף נחתכים, והילד רואה חצאי מילים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:492",
+      "fix_he": "לשורה: רוחב מרבי 90% מהמסך ושבירת שורות, או קיצור הציטוט ל-8 מילים.",
+      "retest_he": "צילום 800×360 ו-640×360 ברמה 2: כל השורה בתוך המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבבי ה-HUD בטלפון קטנים (34px), צפופים (2-6px) ותוויות 10.5px",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (13), tightGaps (12), smallText font 10.5" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "אצבע של ילד לוחצת על השבב הלא נכון ונפתח חלון באמצע העבודה; את התוויות קשה לקרוא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "בטלפון: שבבים בגובה 48px עם רווח 8px, או פחות שבבים בזמן משחקון; תוויות 12px ומעלה.",
+      "retest_he": "meta.json של טלפון: smallTargets=0, tightGaps=0, smallText=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת הפתיחה ארוכה ועם מונח לא מוכר ('סולם הגזוזטרא')",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/h130/light.js:39" }
+      ],
+      "child_impact_he": "בשניות הראשונות הילד קורא 7 מילים ומילה ארמית, ועדיין לא יודע מה עושים.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "'מכינים פתילה' בלבד; את הסולם ואת הגזוזטרא מראים כשמגיעים אליהם.",
+      "retest_he": "צילום הפתיחה: שורה עד 5 מילים בלי מונח לא מומחש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רוחב הפתילה הוא בחירה סמויה: אין סימן שמקום האחיזה בקצה קובע אותו",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:107,511-514" }
+      ],
+      "child_impact_he": "הילד בוחר רוחב בלי לדעת, ורק בסוף רואה להבה חזקה או חלשה בלי להבין למה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "בזמן המשיכה רואים את רוחב הרצועה בבירור, ובסוף משפט קצר: 'פתילה עבה: אור חזק'.",
+      "retest_he": "שתי משיכות ברוחבים שונים: ההבדל נראה בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כד שנשבר מוריד 20 נקודות (ניקוד שלילי)",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/light.js:346" },
+        { "type": "code", "ref": "src/game/h130/model.js:55-61" }
+      ],
+      "child_impact_he": "ילד שעוד לומד את הקצב רואה את הניקוד יורד. הכלל של בעל המשחק (31) מחייב את זה, אבל הפרוטוקול אומר 'בלי ניקוד שלילי'.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "בעל המשחק מכריע: ברמה 1 בלי הורדה (רק השברים בעולם), מרמה 2 עם הורדה.",
+      "retest_he": "שבירת כד ברמה 1: הניקוד לא יורד והשברים נשארים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הטעויות נראות בעולם ולא נעלמות: הרצועה הקרועה נופלת עם 'נקרעה! משכו לאט יותר', והכד השבור משאיר שברים וכתם. אין מצב תקוע (edge: אין אצבע תקועה).",
+    "worst": "10 השניות הראשונות בטלפון: שולחן ודף לבן, יד אחת מצביעה, וההוראה מוחלפת בציטוט משנה שלא מובן. ילד לא יודע שצריך שני אגודלים ומשיכה איטית.",
+    "prototype": "הבגד הוא משטח לבן שטוח והרצועה היא קופסה (light.js:101,112); הסולם כמעט לא נראה מאחורי הנער; שורת 'המחשה' עומדת במקום ההוראה.",
+    "needs_live": [
+      "האם ילד בן 9 מצליח למשוך רצועה בלי לקרוע בטלפון (מהירות ומרחק)",
+      "נוחות שני אגודלים על בגד ברוחב כ-130px",
+      "האם רואים את נטיית הכד ומבינים את הקצב בסולם",
+      "תחושת הקריעה ונפילת הכד (צליל, רטט)",
+      "הבהובים בזמן 'מושלם!' ובמסך המלא",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק נותן לכל נער כד של שלושים לוג (בשורה: 'כדי שמן של שלשים שלשים לוג (סוכה נב ע\"ב)'). במשנה סוכה ה,ב כתוב 'כדים של שמן של מאה ועשרים לוג', והציטוט במשחק נקטע לפני המילים האלה. צריך לבדוק את לשון הגמרא",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; משנה סוכה ה,ב",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ילד בן 9-10 בטלפון לא יבין לבד מה עושים: ההוראה הקצרה מוחלפת אחרי 6 שניות בציטוט משנה, והרמז מראה יד אחת כשצריך שתיים. משטח הפתילה והכד בסולם קטנים מדי בטלפון. הטעויות נראות היטב בעולם ואין מצב תקוע, אבל לא ברור איך לתקן את הקצב בסולם."
+}

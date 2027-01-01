@@ -1,0 +1,579 @@
+{
+ "row": "midrash:eifo-look",
+ "reviewer": "A",
+ "itemType": "quiz",
+ "scores": {
+  "4": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו (גרירה על התצוגה מסובבת את המבט)",
+     "result": "pass",
+     "evidence": "still:phone/04-drag-right-half.jpg | code:src/game/midrash/games/eifo.js:113-117"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.controls[mg-x].box=[12,8,40,40] small-target | code:src/game/midrash/games/eifo.js:32 (NEAR=12 אמה ≈ עיגול נכון בקוטר כ-17px במפה בטלפון)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע (הסיכה במפה)",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:123 (רק pointerdown על המפה, אין גרירת סיכה; הסיכה r=4 ≈ 6px מתחת לאצבע)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "still:phone/03-pinch-zoom-out.jpg (סיכה אדומה הופיעה על עזרת הנשים והכפתור נדלק) | measure:profiles.phone.controls.probes[pinch-zoom-out].gesture=two fingers 300px→60px"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | measure:edge.cases[cancel-mid-drag].stuck.pointersStillDown=0 | code:src/game/midrash/games/eifo.js:118"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים (מפה וכפתור משמאל, תצוגה מימין)",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg | measure:profiles.phone.dom.controls[me-go].box=[87,302,138,52]"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg"
+    }
+   ]
+  },
+  "7": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "still:phone/02-ready.jpg (9 מילים + שורת כללים שנייה) | code:src/game/midrash/games/eifo.js:134"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:136 (אין יד; הטקסט 'גרור כדי להסתכל סביב' נקבע רק ב-load ולא נעלם) | still:phone/04-drag-right-half.jpg"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:130-139 (אין הדגמה בכלל: לא של גרירה ולא של נגיעה במפה)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:137 (כפתור 'זה המקום שלי' אפור, נגיעה בו לא עושה כלום ולא מסבירה) | still:pc/02-ready.jpg (הכלל 'מקום שהוא שטח' בלי שטח מסומן)"
+    },
+    {
+     "test_he": "כיוון: צפון במפה ובתצוגה",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:121 (המפה בלי מצפן, למרות ש-compass קיים ב-mapa.js:41) | still:phone/02-ready.jpg (צפון רק בטקסט 12px)"
+    }
+   ]
+  },
+  "9": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית וברור לאן לתקן",
+     "result": "pass",
+     "evidence": "code:src/game/midrash/games/eifo.js:145-147 (קו מקווקו מהסיכה למקום האמיתי, עיגול זהב פועם, הודעה 'לא כאן' עם המרחק). אין צילום של רגע הניחוש"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:148 (רק 'למקום הבא'; אין ניסיון שני באותו מקום) | code:src/game/midrash/index.js:186 ('שוב' מגריל מקומות חדשים)"
+    },
+    {
+     "test_he": "הטעות מלמדת (אפשר להסתכל שוב אחרי הגילוי)",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:115,142 (locked=true חוסם את הגרירה אחרי הניחוש)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/midrash/index.js:177 (תשלום רק על שיפור, אין הפחתה) | code:src/game/midrash/games/common.js:24 (בלי טיימר)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "measure:edge.cases[*].stuck.state.phase=act | code:src/game/midrash/games/eifo.js:141-153"
+    },
+    {
+     "test_he": "איך רגע הכישלון נראה בטלפון",
+     "result": "unknown",
+     "evidence": "guess: הרובוט לא ביצע ניחוש (still:phone/07-end-noresult.jpg); ההודעה נכנסת מתחת ללוח ומכווצת את המפה (code:src/game/midrash/games/common.js:10,53)"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.texts[ההיכל].box=[71,204,20,9] font=9 (יחידות SVG ≈ 6.5px בפועל, כל שמות המפה) | still:phone/02-ready.jpg"
+    },
+    {
+     "test_he": "מידע חיוני 16px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.dom.texts['מקום 1 מתוך 5 · צפון למעלה...'].font=12 | code:src/game/midrash/games/common.js:53 (הודעת התוצאה 14px)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg (חום כהה על קרם)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "pass",
+     "evidence": "code:src/game/midrash/games/eifo.js:147 ('נכון!'/'לא כאן.' בטקסט) | code:src/game/midrash/games/common.js:36 (✓/✗ בכרטיס הסיום); נקודות ההתקדמות הן צבע בלבד"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/midrash/games/eifo.js:167 (פעימה של 1 שנייה, פעמיים)"
+    }
+   ]
+  },
+  "15": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg (פנייה ישירה, בלי ילדותיות)"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/midrash/games/eifo.js:19 ('בין האולם ולמזבח' כשבמפה כתוב 'ההיכל') | code:src/game/midrash/games/eifo.js:147 ('אמה', 'המקור קובע את הצד... המחשה', ציון משנה) | still:phone/02-ready.jpg ('רמה 4', 'קרוב עד 12 אמה')"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "code:src/game/midrash/games/eifo.js:86-157"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "אין זום החוצה בכלל: לא גלגלת, לא צביטה, אין 'חזרה לעבודה' בתוך המשחקון",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:112-118 (רק pointerdown/move/up על התצוגה, אין wheel ואין pinch)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.moved=554 — זזה רק מצלמת העולם שמאחורי המסך"
+    }
+   ],
+   "child_impact_he": "הילד לא יכול לראות את העזרה מלמעלה או להגדיל את המפה הקטנה. כלל 53 של בעל המשחק לא מתקיים.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/midrash/tsofe/index.js:183 (תצוגות 3D של בית המדרש מנהלות מצלמה משלהן)",
+   "fix_he": "להוסיף צביטה/גלגלת: על התצוגה = הרמת המבט למעלה, על המפה = הגדלת המפה; וחזרה לנקודת העמידה.",
+   "retest_he": "צביטה וגלגלת בתצוגה ובמפה בטלפון ובמחשב; המצב (מקום, סיכה) נשמר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צביטה מניחה סיכה במפה במקום לעשות זום",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/03-pinch-zoom-out.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:123"
+    }
+   ],
+   "child_impact_he": "ילד שמנסה להגדיל עם שתי אצבעות מקבל סיכה אדומה במקום שלא בחר, והכפתור 'זה המקום שלי' נדלק. נגיעה אחת נוספת שולחת תשובה שלא התכוון אליה.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/midrash/games/eifo.js:123",
+   "fix_he": "להתעלם מנגיעה שנייה בזמן שיש אצבע אחרת על המסך; להניח סיכה רק בשחרור אצבע יחידה בלי תזוזה.",
+   "retest_he": "צביטה על המפה ועל התצוגה: אין סיכה, הכפתור נשאר כבוי.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הסימון במפה דורש דיוק שאצבע של ילד לא נותנת",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:32 (NEAR=12 אמה)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg (העזרה, 187 אמה, תופסת כ-135px; עיגול נכון בקוטר כ-17px)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:124 (סיכה r=4 ≈ 6px, מוסתרת תחת האצבע)"
+    }
+   ],
+   "child_impact_he": "ילד שיודע איפה הוא עומד עדיין יקבל 'לא כאן' כי האצבע רחבה מהעיגול הנכון. הוא ילמד שהוא 'לא יודע' כשבעצם רק לא דייק.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "בטלפון: מפה גדולה יותר או זום במפה, סיכה שנגררת עם היסט מעל האצבע, וסיכה גדולה (לפחות 16px).",
+   "retest_he": "ניחוש של רובוט שנוגע ±15px מהמקום הנכון בטלפון 800×360 ו-640×360: נחשב נכון.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שמות המקומות במפה זעירים בטלפון (כ-6.5px)",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.texts[ההיכל].box=[71,204,20,9] font=9 small-font"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:121 (font-size=9 ביחידות המפה)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "המפה היא כל ההחלטה, והשמות עליה בגודל שילד בן 9 בקושי קורא בטלפון.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/midrash/games/mapa.js:22",
+   "fix_he": "גודל שם קבוע במסך (לפחות 12px) בלי קשר לקנה המידה של המפה, או זום למפה.",
+   "retest_he": "מדידה: כל שם במפה 12px ומעלה ב-800×360 וב-640×360.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההוראה ארוכה (9 מילים + שורת כללים) ואין יד שמדגימה",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:134"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/common.js:51 (שורת הכללים 12px)"
+    }
+   ],
+   "child_impact_he": "בעשר השניות הראשונות הילד צריך לקרוא שתי שורות, להבין 'גרור', 'צפון למעלה', '12 אמה', ולגלות לבד שנוגעים במפה ואז בכפתור. אין יד שמראה את שני הצעדים.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/midrash/games/common.js:22",
+   "fix_he": "שורה אחת קצרה ('איפה אתה? גע במפה'), יד שגוררת בתצוגה ואחר כך נוגעת במפה, שנעלמת אחרי הפעולה הנכונה; את הכללים להראות בציור (עיגול סביב הסיכה).",
+   "retest_he": "ילד תמים או רובוט 'בלי קריאה': סיכה ראשונה בתוך 10 שניות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מצפן: צריך לקשר מבט מגוף ראשון למפה בלי שום עזר כיוון",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:121 (המפה בלי compass, אף שהוא קיים ב-mapa.js:41)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg (אין סימן כיוון בתצוגה)"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 לא יודע לאיזה כיוון הוא מסתכל. הוא מנחש, ומקבל 'לא כאן' בלי להבין למה.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": "src/game/midrash/games/mapa.js:41",
+   "fix_he": "מצפן קטן בתצוגה שמסתובב עם המבט, ומצפן במפה; ברמות קשות אפשר להוריד.",
+   "retest_he": "צילום התצוגה בכל אחד מ-5 המקומות: רואים לאן הצפון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אחרי ניחוש שגוי אי אפשר להסתכל שוב ואין ניסיון שני",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:115 (locked חוסם גרירה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:148 (רק 'למקום הבא')"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/index.js:186 ('שוב' מגריל מקומות חדשים)"
+    }
+   ],
+   "child_impact_he": "הילד רואה איפה היה המקום האמיתי, אבל לא יכול להסתובב ולראות מה היה צריך לזהות. הוא לא לומד מהטעות ולא מקבל הזדמנות לתקן.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "אחרי הגילוי: לשחרר את הגרירה ולהראות סימן על העוגנים (המזבח, ההיכל) בתצוגה; מקום שפוספס חוזר בסוף הסיבוב.",
+   "retest_he": "פספוס מכוון: אפשר להסתובב אחרי הגילוי, והמקום חוזר לפני הסיכום.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים בלי המחשה: 'האולם' כשבמפה 'ההיכל', 'אמה', 'המחשה', 'רמה 4'",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:19"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:147"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "התשובה אומרת 'עמדת בין האולם ולמזבח' והילד מחפש 'אולם' במפה ולא מוצא. 'הסימון שלך 37 אמה משם' הוא מספר בלי משמעות בשבילו.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "שמות זהים במפה ובהודעות; המרחק בציור (הקו כבר קיים) או 'צעדים'; להוריד את משפט ה'המחשה' ואת 'רמה 4' מהכותרת.",
+   "retest_he": "קריאה של כל הודעות 9 המקומות מול שמות המפה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "רמז 'גרור כדי להסתכל סביב' לא נעלם אחרי שגוררים",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:136"
+    },
+    {
+     "type": "still",
+     "ref": "phone/04-drag-right-half.jpg"
+    }
+   ],
+   "child_impact_he": "הרמז נשאר על המסך גם אחרי שהילד כבר יודע, ומכסה את השמיים בתצוגה.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להסתיר את הרמז אחרי הגרירה הראשונה.",
+   "retest_he": "גרירה אחת: הרמז נעלם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כלל 'מקום שהוא שטח' מוזכר, אבל השטח לא מסומן לפני הניחוש",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/02-ready.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:134"
+    }
+   ],
+   "child_impact_he": "הילד קורא על 'שטח' ולא רואה שום שטח. בלבול בלי תועלת.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "להוריד את המשפט מההוראה ולהראות את השטח רק בגילוי.",
+   "retest_he": "צילום פתיחה של בית המטבחיים: בלי המשפט.",
+   "needs_live": false
+  },
+  {
+   "title_he": "'זה המקום שלי' אפור, ונגיעה בו לא אומרת כלום",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:137"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    }
+   ],
+   "child_impact_he": "הכפתור הגדול הוא הדבר הבולט במסך. ילד נוגע בו ראשון, ושום דבר לא קורה.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "נגיעה בכפתור הכבוי: היד מצביעה על המפה ושורה 'קודם גע במפה'.",
+   "retest_he": "נגיעה בכפתור בלי סיכה: רמז מופיע.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההודעה אחרי הניחוש מכווצת את המפה, וטקסט התוצאה 14px",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/common.js:10,53"
+    },
+    {
+     "type": "guess",
+     "ref": "בטלפון 800×360 שורה של 40-60px מוסיפה מתחת ללוח, והמפה (כ-170px גובה) קטנה בערך בשליש בדיוק ברגע הגילוי"
+    }
+   ],
+   "child_impact_he": "ברגע הכישלון המפה קופצת וקטנה, והקו והעיגול שמסבירים את הטעות קטנים עוד יותר.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/midrash/games/common.js:53",
+   "fix_he": "להציג את התוצאה כבועה על התצוגה או לשמור לה מקום קבוע; 16px לפחות.",
+   "retest_he": "צילום אחרי ניחוש בטלפון: גודל המפה לפני ואחרי זהה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "כפתור היציאה ✕ בגודל 40px ויוצא בלי אישור",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls[mg-x].box=[12,8,40,40] small-target"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/common.js:17"
+    }
+   ],
+   "child_impact_he": "נגיעה בטעות בפינה מוחקת את הסיבוב בלי שאלה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/midrash/games/common.js:17",
+   "fix_he": "48px, ואישור כשיש ניחושים בסיבוב.",
+   "retest_he": "מדידה ונגיעה ב-✕ באמצע סיבוב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "סיבוב מלא דורש כ-1050px גרירה (יותר משתי גרירות לרוחב התצוגה)",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:116 (0.006 רדיאן לפיקסל)"
+    }
+   ],
+   "child_impact_he": "להסתכל אחורה צריך לגרור שוב ושוב. ילד עלול לא לבדוק מאחוריו.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "רגישות לפי רוחב התצוגה (גרירה אחת לרוחב ≈ 180°).",
+   "retest_he": "בדיקה חיה בטלפון.",
+   "needs_live": true
+  },
+  {
+   "title_he": "במצב 'מותר לזוז' ההליכה היא כפתורי צד 'קדימה/אחורה'",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/eifo.js:120"
+    }
+   ],
+   "child_impact_he": "כפתורים במקום מגע בעולם (כלל 20). לא צולם.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "הקשה על הקרקע בתצוגה = צעד לשם.",
+   "retest_he": "צילום #eifo-move בטלפון.",
+   "needs_live": true
+  },
+  {
+   "title_he": "נקודה חומה בלי שם במפה (הכיור) דומה לסיכה",
+   "dim": 7,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/midrash/games/mapa.js:33"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "guess",
+     "ref": "ילד עלול לחשוב שזה 'אתה כאן'"
+    }
+   ],
+   "child_impact_he": "בלבול אפשרי בפתיחה: יש כבר נקודה על המפה לפני שנגעתי.",
+   "systemic": true,
+   "layer": "content",
+   "shared_code": "src/game/midrash/games/mapa.js:33",
+   "fix_he": "שם 'הכיור' או צורה של כיור במקום נקודה.",
+   "retest_he": "צילום המפה בטלפון.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "הפתיחה מיידית והחלוקה טובה לטלפון: מפה ליד אגודל שמאל, תצוגה לגרירה ביד ימין, וכפתור אישור גדול (52px). הגילוי בקו ובעיגול מראה בדיוק כמה פספסת.",
+  "worst": "הניחוש עצמו: מפה קטנה עם שמות של כ-6.5px, עיגול נכון בקוטר כ-17px מתחת לאצבע של ילד, בלי מצפן ובלי זום. צביטה מניחה סיכה בטעות.",
+  "prototype": "העולם בתצוגה עשוי קופסאות וגלילים חשופים במסך נפרד מהעולם. אין יד מדגימה ואין זום. רק מצב 'רק לסובב' צולם.",
+  "needs_live": [
+   "האם ילד בן 9-10 מצליח לקשר מבט מגוף ראשון למפה בלי מצפן",
+   "דיוק נגיעה של ילד במפה בטלפון אמיתי",
+   "רגישות הגרירה ונוחות הסיבוב",
+   "רגע הניחוש והגילוי בטלפון (לא צולם)",
+   "מצבי 'זז' ו'קפוא' (לא צולמו: row time budget)",
+   "640×360 (לא צולם)",
+   "צליל ורטט בהצלחה ובטעות"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "רוחב הכבש בקוד ובמפה 8 אמה",
+   "rule_or_source": "משנה מדות ג, ג: 'הכבש היה בדרום המזבח, ארכו שלשים ושתים אמה ורחבו שש עשרה'",
+   "verified": false
+  },
+  {
+   "claim_he": "המקום 'בעזרת הכהנים' שם את השחקן ב-x=0, על הקיר המזרחי, בתוך רצועת עזרת ישראל ולא בעזרת הכהנים",
+   "rule_or_source": "משנה מדות ב, ו (עזרת ישראל 11 אמה ואחריה עזרת הכהנים 11 אמה); src/game/midrash/games/eifo.js:27",
+   "verified": false
+  },
+  {
+   "claim_he": "המקור למקום 'בצפון העזרה, מול ההיכל' רשום מדות ה, א, שעוסקת במידות העזרה ולא במקום הזה",
+   "rule_or_source": "src/game/midrash/games/eifo.js:26; כלל 37 (כל טענה עם מקור)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "משחק מפה חכם שהטלפון כמעט מתאים לו, אבל רגע ההחלטה לא מותאם לילד: מפה זעירה, שמות זעירים, עיגול נכון קטן מהאצבע, אין מצפן ואין זום. ההדרכה טקסטואלית, בלי יד, ואחרי טעות אי אפשר להסתכל שוב או לנסות שוב. לא מאושר."
+}

@@ -58,7 +58,7 @@ export function makeShtei(o = {}) {
     M.risen = M.h; M.add(g3(M.riseErr), 'rise'); M.phase = 'shape'; M.len = 2; M.wid = 1.5; M.emit({ k: 'board' }); return 'board';
   };
   /** spread the dough by hand on the board: length (left thumb) and width (right thumb), in tefachim */
-  M.stretch = (len, wid) => { if (M.phase !== 'shape') return null; M.len = clamp(len, 0, 9); M.wid = clamp(wid, 0, 6); return [M.len, M.wid]; };
+  M.stretch = (len, wid) => { if (M.phase !== 'shape') return null; M.len = clamp(len, 1.5, 9); M.wid = clamp(wid, 1.2, 6); return [M.len, M.wid]; };
   M.lay = () => {
     if (M.phase !== 'shape') return null;
     if (M.len > SH.BL + SH.TOL || M.wid > SH.BW + SH.TOL) { M.shapeErr++; M.emit({ k: 'over' }); return 'over'; }   // (it hangs off the board's edge)
@@ -225,7 +225,7 @@ export function makeTekiot(o = {}) {
 }
 
 /* ───────── ו יום הכיפורים: הייתי שם ───────── */
-export const YK = Object.freeze({ WAVE: 0.3, CHILD: 0.7, WITH: 0.12, NEAR: 0.25, WHITE: 0.22, WALK: 0.15, HILLS: 5 });
+export const YK = Object.freeze({ WAVE: 0.3, CHILD: 0.7, WITH: 0.12, NEAR: 0.25, WHITE: 0.22, AFTER: 1.6, WALK: 0.15, HILLS: 5 });
 /** the hills seen from the child's station; one of them is the previous station (deterministic by the visit) */
 export const hillsOf = (n) => { const prev = ((n | 0) * 2 + 3) % YK.HILLS; return { prev, hills: Array.from({ length: YK.HILLS }, (_, i) => ({ x: 0.12 + i * 0.19 + (i % 2 ? 0.03 : -0.02), s: 0.5 + ((i * 7) % 5) / 10 })) }; };
 export const SPOTS = Object.freeze(['mizbe', 'ulam', 'shaar']);
@@ -236,7 +236,7 @@ export function makeYk(o = {}) {
   /** the world's own time: the wave of bowing through the crowd, the scarlet tongue whitening */
   M.time = (dt) => {
     if (M.phase === 'bow' && M.crowd < 1.2) { const was = M.crowd; M.crowd = Math.min(1.2, M.crowd + YK.WAVE * dt); if (was < YK.CHILD - YK.WITH && M.crowd >= YK.CHILD - YK.WITH) M.emit({ k: 'near' }); }
-    if (M.phase === 'lashon') { M.white = Math.min(1, M.white + YK.WHITE * dt); if (M.white >= 1 && M.dist <= YK.NEAR) M.lavan(); }
+    if (M.phase === 'lashon' && M.dist <= YK.NEAR) { M.white = Math.min(1, M.white + YK.WHITE * dt); if (M.white >= 1) { M.after = (M.after || 0) + dt; if (M.after > YK.AFTER) M.lavan(); } }   // (bodkim 20: it whitens before his eyes, and he sees it white)
     return M.phase;
   };
   /** 1. the child bows (whenever: with the wave, before it, or as the last one) */
@@ -251,7 +251,7 @@ export function makeYk(o = {}) {
   };
   /** 3. the scarlet tongue: choose where to stand, and come near (0 = as near as Israel may stand, 1 = far) */
   M.stand = (k) => { if (M.phase !== 'lashon' || !SPOTS.includes(k)) return null; M.spot = k; return k; };
-  M.approach = (d) => { if (M.phase !== 'lashon') return null; M.dist = clamp(d, 0, 1); if (M.dist <= YK.NEAR && !M.seen) { M.seen = true; M.emit({ k: 'see' }); } if (M.white >= 1 && M.dist <= YK.NEAR) M.lavan(); return M.dist; };
+  M.approach = (d) => { if (M.phase !== 'lashon') return null; M.dist = clamp(d, 0, 1); if (M.dist <= YK.NEAR && !M.seen) { M.seen = true; M.emit({ k: 'see' }); } return M.dist; };
   M.lavan = () => { if (M.phase !== 'lashon') return null; M.emit({ k: 'lavan' }); M.phase = 'tahalucha'; return 'tahalucha'; };
   /** 4. the procession: a place (at the head, or by the kohen gadol), a torch, and walk him home */
   M.choosePlace = (k) => { if (M.phase !== 'tahalucha' || !['rosh', 'kg'].includes(k)) return null; M.place = k; M.emit({ k: 'avuka', place: k }); return k; };
@@ -284,6 +284,8 @@ export function willow(L, g, b) {
   else if (r < AR.LO) k = 'upright';
   return { k, s, d, o, r, droop };
 }
+/** (bodkim 20) the base's best place for a willow of length L: the middle of where it stands when the grip lies on the edge */
+export const baseFor = (L) => { let a = null, z = null; for (let b = 0.4; b <= AR.BSLIP; b += 0.05) if (willow(L, (Math.hypot(b, AR.H) + 0.1) / L, b).k === 'stands') { if (a == null) a = b; z = b; } return a == null ? 1.5 : (a + z) / 2; };
 /** the grip that rests the willow of length L with its base at b (for the bot and the tests: the middle of the window) */
 export const gripFor = (L, b) => { const d = Math.hypot(b, AR.H); return (d + 0.1) / L; };
 export function makeAravot(o = {}) {
@@ -302,7 +304,8 @@ export function makeAravot(o = {}) {
   M.carry = (v, tilt, dt) => {
     if (M.phase !== 'gate') return null;
     M.tilt = clamp(tilt, 0, 1); M.p = clamp(M.p + clamp(v, 0, 1) * dt * AR.WALK, 0, 1);
-    if (M.p >= AR.GATE0 && M.p <= AR.GATE1 && M.tilt < AR.TILT) { M.stuck++; M.p = AR.GATE0 - AR.BACK; M.emit({ k: 'lintel' }); return 'stuck'; }   // (stuck in the lintel: a step back, and lower it)
+    if (M.p >= AR.GATE0 && M.p <= AR.GATE1 && M.tilt < AR.TILT) { M.p = AR.GATE0; if (M.held) return M.p; M.held = true; M.stuck++; M.emit({ k: 'lintel' }); return 'stuck'; }   // (stuck in the lintel: he waits in his place till the head is lowered; bodkim 20: he was thrown back again and again)
+    if (M.tilt >= AR.TILT) M.held = false;
     if (M.p >= 1) { M.add(g3(M.stuck), 'gate'); M.phase = 'stand'; M.emit({ k: 'yesod' }); return 'stand'; }
     return M.p;
   };

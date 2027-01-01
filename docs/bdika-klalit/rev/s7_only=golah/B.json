@@ -1,0 +1,212 @@
+{
+  "row": "s7:only=golah",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחיצה על החבל וגרירה למטה, גרירת הדלי לשוקת, גרירת אבן סכר", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs — כל 30 הלחיצות נלקחו בידי המשחק (takenByGame), שינוי מצב לכל אחת; code:src/game/h129/golah.js:203-216" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true; probes[wheel-out].change.distRatio=6.05" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:probes[right-drag].lookAround=true, yaw 0.576; code:src/game/h109/director.js:338 (contextmenu preventDefault בזמן משחקון)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys — חצים, WASD, רווח, Esc: reacted=false; code:src/game/h109/director.js:399 (רק Esc ביציאה ממבט על)" },
+        { "test_he": "קליקים לא אובדים, גרירה לא מתנתקת", "result": "pass", "evidence": "measure:eventLog.inputs 0-29 כולם stopped by game listener; edge release-mid-drag ו-cancel-mid-drag: pointersStillDown=0" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "guess — צולם רק 1600×900 במחשב" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/20-play-golah1-swing1.jpg — מבט עבודה מלא, אבל שורת כפתורים של אפליקציה למעלה; שיפוט חי" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים ואין קיר מסתיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg — מבנה עץ ענק באמצע המסך, הבור לא נראה; measure:probes[wheel-out].after.target=[-79.15,..] לעומת before [-139,..], centerHit=4.38" },
+        { "test_he": "אחרי סיבוב בכפתור ימני המטרה בפריים", "result": "pass", "evidence": "still:pc/04-right-drag.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/20-play-golah1-swing1.jpg — פי הבור כ-35% מהרוחב, החבל במרכז; code:src/game/h129/golah.js:152 פס מגע 80px סביב החבל" },
+        { "test_he": "הדמויות לא מסתירות את החבל והדלי", "result": "pass", "evidence": "still:pc/20-play-golah1-swing1.jpg, pc/15-burst-hit-5.jpg — הסבלים בצדי החבל, החבל והדלי גלויים" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h129/golah.js:164-168,196 — מבט הבור עוקב אחרי גובה הדלי בזמן המשיכה, ומעבר למבט השפיכה כשהדלי מגיע; דורש בדיקה חיה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:pc/24-burst-end-3.jpg, pc/30-end.jpg; code:src/game/h129/golah.js:298 (film shots)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (דלי בקיר, דלי בדלי, דלי בשפה)", "result": "pass", "evidence": "code:src/game/h129/model.js:362-375 — חבטה בקצה הנדנוד מעל KNOCK, מפגש לפי משרעת; מודל מופשט אבל עקבי" },
+        { "test_he": "אין ריחוף ואין שקיעה", "result": "fail", "evidence": "still:pc/23-burst-end-2.jpg — כוהן שוכב אופקית באוויר מעל הרצפה בצילום הראשון של סרט הסיום" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h129/model.js:321,343 — דלי מלא עולה פחות בכל משיכה ומתנדנד יותר; התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h129/model.js:286-288,341,354,432 — מחכים 3-4 שניות שהנדנוד ימות, ואז מושכים בלי קצב: אין חבטה, אין התנגשות, 'בלי טיפה!' וציון 40; measure:play.scriptLog END flags stops=2 ועדיין 3 כוכבים ומסך מושלם" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg, pc/23-burst-end-2.jpg — הלשכה בתוך הקירות של העזרה" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h129/golah.js:289-291 שומר את גובה המים בשקתות; code:src/game/h129/world.js:203-209 מצייר שקתות, שלוליות, אבני שפה שבורות; still:pc/30-end.jpg שוקת מלאה. אין צילום אחרי טעינה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h129/golah.js:471-480 — הסבלים, חבלי הידיים והמסך הכהה מוסרים; still:pc/30-end.jpg בלי סבלים. הבאר והגלגל נשארים כמבנה קבוע (מידות ה, ד)" },
+        { "test_he": "סוף בעולם ולא מסך מנותק", "result": "fail", "evidence": "still:pc/31-after-end.jpg — מסך סיכום כחול מלא בלי העולם מאחוריו (כלל 19)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "fail", "evidence": "code:src/game/h129/golah.js:190-193 — חיתוך דרך מסך כהה (0.16+0.22 שנ') בכל מעבר למבט הרחוק ובחזרה, פעמיים בכל עלייה" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, doubled=false; code:src/game/h129/golah.js:244 (נשמר רק אחרי שפיכה/סכר/שוקת)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:edge — אין reentry בצילום; code:src/game/h109/director.js:1066-1068 דף only מוחק שמירה בסוף" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=0, profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta הכל 0; exploit.anyGain=false" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag|cancel-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true (אבל ההתקדמות הייתה 0 לפני הרענון: הבדיקה חלשה)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שלא קיים" },
+        { "test_he": "המספרים שמוצגים נכונים", "result": "fail", "evidence": "still:pc/31-after-end.jpg '0 נקודות' עם 3 כוכבים אחרי משחק מושלם; still:pc/30-end.jpg קפסולה ★200; code:src/game/h129/golah.js אין X.hit; code:src/game/h109/director.js:853 quick לא מוסיף נקודות, :1084 pts מחושב מהניקוד" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מנצחים בהמתנה: מחכים שהנדנוד ימות ומושכים בלי קצב, ומקבלים 3 כוכבים ומסך מושלם",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/model.js:286-288 (TAU 3, STOP 0.2, CLASH 0.8)" },
+        { "type": "code", "ref": "src/game/h129/model.js:341 (משיכה רגילה לא מוסיפה נדנוד)" },
+        { "type": "code", "ref": "src/game/h129/model.js:354 (הגעה בלי נדנוד = 'בלי טיפה!')" },
+        { "type": "code", "ref": "src/game/h129/model.js:432 (40 נקודות אם אין חבטה והתנגשות)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog END: stops=2, stars 3" }
+      ],
+      "child_impact_he": "ילד בן 13 יגלה מהר: משיכה אחת, מחכים שלוש שניות, ואז לוחצים מהר עד למעלה. אין סיכון, אין קצב, ועדיין 'מושלם'. המיומנות שהשלב בנוי עליה לא נדרשת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הנדנוד לא מת לבד (או דועך הרבה יותר לאט), כל משיכה לא בקצב מוסיפה נדנוד, ו'בלי טיפה' ו-40 נקודות רק אם רוב המשיכות היו בקצב.",
+      "retest_he": "שחקן בוט שמחכה 4 שניות אחרי המשיכה הראשונה ואז מושך כל 0.2 שנ': לא מקבל 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה בגלגלת: המצלמה פונה 60 יחידות הצידה ומבנה עץ ממלא את המסך, הבור לא נראה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "controls.probes[wheel-out].after.target=[-79.15,9.94,60.31] לעומת before [-139,9.94,64.55]; centerHit=4.38" }
+      ],
+      "child_impact_he": "מגלגל כדי לראות את התעלה והשקתות (כמו שהאיפיון מבקש), ורואה קורה חומה ענקית וקיר. לא ברור איפה הבור ואיפה המים.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:354 (ovEnter) / src/game/h109/look.js",
+      "fix_he": "במבט על המצלמה מכוונת לנקודת המשחקון (act.at()) ומדלגת על חפצים קרובים; בגולה: מבט שמראה בור, תעלה ושקתות.",
+      "retest_he": "שלוש נקישות גלגלת: הבור והשקתות בפריים, centerHit גדול מ-10.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כוהן שוכב באוויר בצילום הראשון של סרט הסיום",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/23-burst-end-2.jpg" },
+        { "type": "code", "ref": "src/game/h129/golah.js:474 (הערה: תוקן 'הכהן שוכב בסרט' — חזר)" }
+      ],
+      "child_impact_he": "ברגע התגמול, אחרי משחק מושלם, הכוהן מרחף אופקית מעל הרצפה כמו בובה שנפלה. נראה שבור.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h109/director.js:1033 (החזרת הכוהן לפני הסרט) — השערה",
+      "fix_he": "להחזיר את הכוהן של העולם בתנוחת עמידה לפני הצילום הראשון, או לא להראות אותו עד שהתנוחה מוכנה; בדיקת ריחוף אוטומטית גם בסרטי סיום.",
+      "retest_he": "רצף הפריימים של הסיום: אין דמות אופקית או מעל הרצפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיכום אומר '0 נקודות' אחרי משחק מושלם עם 3 כוכבים",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/31-after-end.jpg" },
+        { "type": "still", "ref": "pc/30-end.jpg (★200 בקפסולה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:853 (quick לא מוסיף נקודות)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1084 (pts = ניקוד כולל פחות ניקוד בהתחלה)" }
+      ],
+      "child_impact_he": "שיחקתי מושלם ורואה 0 נקודות. זה מרגיש כמו טעות או עונש, ופוגע באמון בכל הניקוד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:1084",
+      "fix_he": "המשחקון מעניק נקודות דרך X.hit על כל משיכה בקצב, מפגש ושפיכה; הסיכום כולל גם את בונוס הכוכבים או מציג את res.pts.",
+      "retest_he": "משחק מושלם: המספר בסיכום שווה לגידול בקפסולה ולא 0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסיכום הוא מסך כחול מלא, מנותק מהעולם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/31-after-end.jpg" }
+      ],
+      "child_impact_he": "אחרי סרט יפה של השקתות, הכול נעלם למסך כחול עם דמות על במה. הבניין שעבדתי עליו לא נראה (כלל 19: כרטיס קטן, הבניין מאחוריו).",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס סיכום קטן ושקוף בפינה, העולם והלשכה מאחוריו.",
+      "retest_he": "צילום הסיכום: רואים את הלשכה והשקתות מאחורי הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: חצים, WASD ורווח לא עושים כלום במשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "שחקן מחשב ינסה רווח למשיכה או חצים להסתכל, ולא יקרה כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "רווח או חץ למטה = משיכה כשהעכבר על החבל; Q/E או חצים = הסתכלות; Esc = חזרה לעבודה.",
+      "retest_he": "בדיקת המקשים של הרובוט: reacted=true לרווח ולחצים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צורות שקופות רפאים ליד הכוהן בסרט הסיום",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/24-burst-end-3.jpg" },
+        { "type": "still", "ref": "pc/30-end.jpg" }
+      ],
+      "child_impact_he": "ליד הכוהן מרחפות צורות חצי שקופות (כמו כיסא או מסגרת). נראה כמו באג.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק איזה אובייקט נשאר בדהייה בסוף המשחקון ולהסיר או להשלים אותו.",
+      "retest_he": "פריימי הסיום בלי אובייקטים חצי שקופים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך כהה בכל מעבר בין הבור לתעלה, פעמיים בכל עלייה",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/golah.js:181-193" }
+      ],
+      "child_impact_he": "המסך מחשיך לרגע שוב ושוב. בעשר עליות זה הופך למהבהב ומעייף.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "תנועת מצלמה רציפה דרך פתח הלשכה, או חיתוך נקי בלי שחור.",
+      "retest_he": "וידאו של שתי עליות: אין פריים שחור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון באמצע עלייה מאבד את הדלי הנוכחי",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/golah.js:244 (saveRun רק אחרי שפיכה, שוקת או סכר)" },
+        { "type": "measure", "ref": "edge.cases[reload-mid-play] — ההתקדמות לפני הרענון הייתה 0, אז הבדיקה לא הוכיחה שמירה" }
+      ],
+      "child_impact_he": "מי שעזב באמצע משיכה חוזר לדלי ריק בתחתית. לא נורא, אבל מרגיז.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור גם את מילוי הדלי וגובהו, או לפחות להחזיר את הדלי מלא לתחתית.",
+      "retest_he": "רענון באמצע עלייה שנייה: השוקת והעלייה נשמרות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.8-2.1 מיליון משולשים במחשב, 880 אלף בנייד",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load: triangles 1779158→2135926, calls 189→326 (end)" },
+        { "type": "measure", "ref": "profiles.phone.load: triangles 880324, calls 97-100" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום, במיוחד בסרט הסיום. לא הוכח.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "לבדוק מה מוסיף 350 אלף משולשים בסוף, ולהוריד LOD לעולם בזמן משחקון.",
+      "retest_he": "מדידה בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השליטה בעכבר עובדת: כל 30 הלחיצות נקלטו, גלגלת וכפתור ימני מזיזים מצלמה וחוזרים בדיוק, ואין שגיאות. הקוד מסיר בסוף את הסבלים והחבלים.",
+    "worst": "אפשר לנצח בלי המיומנות: מחכים שהנדנוד ימות ומושכים מהר, ומקבלים מושלם. ובסוף: 0 נקודות על משחק מושלם.",
+    "prototype": "מבט הגלגלת (קורה ענקית במקום הבור), מסך הסיכום הכחול המנותק, והכוהן ששוכב באוויר בסרט הסיום.",
+    "needs_live": ["תחושת המשקל והאיחור של הדלי", "האם המצלמה שעוקבת אחרי הדלי זזה מתחת לעכבר בזמן משיכה", "הבהוב החיתוכים הכהים לאורך 10 עליות", "FPS בנייד עם 880 אלף משולשים", "בדיקה ידנית של אסטרטגיית ההמתנה במשחק אמיתי"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הקלט והמצלמה במחשב עובדים ויציבים, אבל אפשר לנצח בהמתנה בלי קצב, ומבט הגלגלת מראה קורה ולא את הבור. הסוף פגום: כוהן שוכב באוויר, מסך סיכום כחול מנותק, ו-0 נקודות על משחק מושלם. לא מאושר."
+}

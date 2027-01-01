@@ -10,13 +10,17 @@
  *    THE TIGHTENING, in the same move: the same finger goes on SIDEWAYS without lifting, and the stone locks to its neighbour (a jagged
  *    stone wants the slide twice its length). A tap on the last stone takes it back, free. The caravan's wagon: a stone more (no 40).
  *  · after the course with "my stone": the chisel round it (one drag around) — the Herodian margin. Level B's last: the lead. */
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
 import { makeCh, CH } from './m165-choma.js';
 import { act3d, DP } from '../h139/act3d.js';
 import { facesOf, UNIT, COURSE_H } from '../h139/act-choma.js';
 import { BOOK } from '../world/grid.js';
+import { slice1On } from './slice1-bkia.js';   // ── prusa1 ──
+import { makeSlice1Ch } from './slice1-choma.js';   // ── prusa1 ── the wall in the living world: a real tripod and rope, the winch's men, יואב (?slice1=0: as 165) ── /prusa1 ──
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 const ZONE = { L: 288, R: 352 };
+const CUTN = HERO_K < 1 ? 20 : 30;   // (bamai-2: a short row is seen from nearer, its men are people and not specks)
 export const CHOMA165_ACT = {
   icon: '🧱', title: 'חומת הענקים',
   walkLine: () => 'אל החומה: מניחים נדבך של אבני ענק',
@@ -26,6 +30,7 @@ export const CHOMA165_ACT = {
     let M = null, FC = null, foot = 0, base = 0;
     const cfg = X.M && X.M.cfgOf ? X.M.cfgOf('choma', m.lv) : 0;
     const S = { hook: null, arm: 2, th: 0, w: 0, h: 2.2, h0: 2.2, landed: null, fails: 0, ref: null, meshes: {}, cracks: [], rings: [], caravan: false, sign: null, lead: null, ended: false, armV: 0, lastArm: 2, idle: 0 };
+    let SL = null;   // ── prusa1 ──
     const def = {
       build(A) {
         const region = A.region === 'n' ? 'sw' : A.region;
@@ -39,8 +44,10 @@ export const CHOMA165_ACT = {
         for (const k of Object.keys(FC)) { const F = FC[k], cx = F.o.x + F.dir.x * L0 / 2, cz = F.o.z + F.dir.z * L0 / 2; if (A.lv === 2 || base === 0) A.box(Math.abs(F.dir.x) * L0 + Math.abs(F.dir.z) * UNIT + 0.01, 0.6, Math.abs(F.dir.z) * L0 + Math.abs(F.dir.x) * UNIT + 0.01, A.mat('#8C7E66'), cx - F.n.x * UNIT / 2, foot + 0.3, cz - F.n.z * UNIT / 2); }
         A.hang = A.box(1, COURSE_H - 0.12, UNIT * 0.98, A.mat('#E2D6BA', { flatShading: true })); A.hang.visible = false;
         S.arm = (A.lv === 2 ? 4 : M.C.len / 2);
+        if (slice1On()) try { SL = makeSlice1Ch(A, X); } catch (e) { SL = null; }   // ── prusa1 ──
       },
       cam(A) { return camOf(A); },
+      dispose() { try { SL && SL.dispose(); } catch (e) { /* */ } },   // ── prusa1 ──
       ready(A) {
         A.hint = 'הקישו על אבן בערימה. הארוכות מעטות: מה לשמור לנדבך הבא?';
         A.hintY = A.H - 122; A.hintW = 440;   // the hint between the wall and the pile: over the wall it hid the hanging stone
@@ -73,7 +80,7 @@ export const CHOMA165_ACT = {
         else if (f.role === 'lead') { S.lead.k = Math.max(0, Math.min(1.2, S.lead.ref + (f.y - f.y0) / 150)); }
       },
       up(f, A) {
-        if (f.role === 'pick') { S.hook = M.pile.find((t) => t.id === f.data.id); S.h = S.h0; S.th = 0.35; S.w = 0; A.snd('rope'); A.hint = 'שמאל: הזרוע. ימין: למטה להורדה, ובלי להרים הצידה להידוק'; return; }
+        if (f.role === 'pick') { try { SL && SL.event('pick'); } catch (er) { /* */ } S.hook = M.pile.find((t) => t.id === f.data.id); S.h = S.h0; S.th = 0.35; S.w = 0; A.snd('rope'); A.hint = 'שמאל: הזרוע. ימין: למטה להורדה, ובלי להרים הצידה להידוק'; return; }
         if (f.role === 'drop' && S.landed && !f.data.slid) { A.hint = 'האבן נחתה. גררו הצידה (ימין) כדי להדק אותה אל שכנתה'; return; }
         if (f.role === 'undo') { if (M.undo()) { A.snd('tap'); A.hint = 'האבן חזרה לערימה'; } return; }
         if (f.role === 'caravan') { S.caravan = true; return; }
@@ -90,15 +97,16 @@ export const CHOMA165_ACT = {
         if (S.hook && !S.landed) { const L = S.hook.len === 3 ? 2.2 : S.hook.len === 1 ? 1.2 : 1.6, g = 9.8 / UNIT; S.w += (-(g / L) * Math.sin(S.th) - 0.35 * S.w - Math.max(-6, Math.min(6, acc)) / L * 0.15) * dt; S.th += S.w * dt; }
         const out = A.drain(M, (e) => (e.at != null ? unitWorld(A, M.row, M.k, e.at, 1) : null));
         for (const e of out) {
-          if (e.k === 'locked') { const p = unitScr(A, M.row, M.k, e.at, 0.5); S.rings.push({ ...p, t: 0 }); A.pop(p.x, p.y - 30, 'ננעל!', '#FFE07A'); A.snd('thud'); A.buzz(18); try { const q = unitWorld(A, M.row, M.k, e.at, 0.5); X.dust(q.x, q.y, q.z, 8, 2); } catch (er) { /* */ } }
-          if (e.k === 'open') { S.cracks.push({ row: M.row, k: M.k, at: e.at, t: 0 }); A.snd('crack'); A.buzz(8); A.hint = 'תפר פתוח מעל תפר: סדק שיער ואבק. שלושה כאלה זה מעל זה, והנדבך גולש'; }
+          if (e.k === 'locked') { try { SL && SL.event('locked'); } catch (er) { /* */ } const p = unitScr(A, M.row, M.k, e.at, 0.5); S.rings.push({ ...p, t: 0 }); A.pop(p.x, p.y - 30, 'ננעל!', '#FFE07A'); A.snd('thud'); A.buzz(18); try { const q = unitWorld(A, M.row, M.k, e.at, 0.5); X.dust(q.x, q.y, q.z, 8, 2); } catch (er) { /* */ } }
+          if (e.k === 'open') { try { SL && SL.event('open'); } catch (er) { /* */ } S.cracks.push({ row: M.row, k: M.k, at: e.at, t: 0 }); A.snd('crack'); A.buzz(8); A.hint = 'תפר פתוח מעל תפר: סדק שיער ואבק. שלושה כאלה זה מעל זה, והנדבך גולש'; }
           if (e.k === 'calm') { A.snd('thud'); A.buzz(25); A.hint = 'הקושרת נכנסה: הבליטה נרגעה, האבק נפסק'; }
           if (e.k === 'goldWave') { try { X.perfect('נדבך שלם!', A.at()); } catch (er) { /* */ } }
-          if (e.k === 'courseDone') { S.cracks.forEach((c) => (c.old = true)); const c = camOf(A); try { X.shot(c.eye, c.aim, 0.8); } catch (er) { /* */ } if (!S.sign && M.mine && M.wall.some((cc) => cc.stones.some((t) => t.mine))) { S.sign = { done: false, path: [] }; A.hint = 'האבן שלכם בחומה! העבירו אזמל מסביב לה (אפשר גם אחר כך)'; } }
-          if (e.k === 'wallDone') { if (S.sign && !S.sign.done) A.hint = 'החומה עומדת! העבירו אזמל סביב האבן שלכם, או הקישו בכל מקום לסיום'; if (M.lv === 2) { S.lead = { k: 0, ref: 0 }; A.hint = 'גימור: יוצקים עופרת לחריץ ההדק. ימין: משכו למטה, ועוצרים כשהיא מבריקה'; } maybeEnd(A); }
+          if (e.k === 'courseDone') { try { SL && SL.event('course'); } catch (er) { /* */ } S.cracks.forEach((c) => (c.old = true)); const c = camOf(A); try { X.shot(c.eye, c.aim, 0.8); } catch (er) { /* */ } if (!S.sign && M.mine && M.wall.some((cc) => cc.stones.some((t) => t.mine))) { S.sign = { done: false, path: [] }; A.hint = 'האבן שלכם בחומה! העבירו אזמל מסביב לה (אפשר גם אחר כך)'; } }
+          if (e.k === 'wallDone') { try { SL && SL.event('wall'); } catch (er) { /* */ } if (S.sign && !S.sign.done) A.hint = 'החומה עומדת! העבירו אזמל סביב האבן שלכם, או הקישו בכל מקום לסיום'; if (M.lv === 2) { S.lead = { k: 0, ref: 0 }; A.hint = 'גימור: יוצקים עופרת לחריץ ההדק. ימין: משכו למטה, ועוצרים כשהיא מבריקה'; } maybeEnd(A); }
         }
         for (const r of S.rings) r.t += dt; S.rings = S.rings.filter((r) => r.t < 0.8);
         syncMeshes(A);
+        if (SL) try { const row = M.cur(), F = FC[row.face] || FC.A; SL.frame(dt, { F, unit: UNIT, ground: foot, top: foot + 0.6 + (base + M.k) * COURSE_H, hookU: S.hook ? hangX() : S.arm, rowStart: rowStart(), rowLen: rowLen() - rowStart(), hang: S.hook ? A.hang : null, done: M.done }); } catch (e) { /* */ }   // ── prusa1 ──
       },
       draw(g, A) {
         if (!M) return;
@@ -116,7 +124,7 @@ export const CHOMA165_ACT = {
         // the hanging stone (on the crane's rope) and its landing shadow
         if (S.hook) {
           const x = hangX(), y = S.landed ? 0 : S.h, top = unitScr(A, M.row, M.k, S.arm, 4.2), c = unitScr(A, M.row, M.k, x, y + 0.5);
-          A.seg(top, c, '#C9A86A', 3);
+          if (!SL) A.seg(top, c, '#C9A86A', 3);   // ── prusa1 ── (in the world: the tripod's own rope)
           const s0 = x - S.hook.len / 2;
           if (!S.landed) { const ok = M.lockAt(S.hook.len, s0, -1) != null; quad(A, M.row, M.k, Math.round(s0), Math.round(s0) + S.hook.len, null, ok ? 'rgba(255,255,255,.55)' : 'rgba(230,90,70,.55)', true); }
           quadH(A, M.row, M.k, s0, s0 + S.hook.len, y, S.hook);
@@ -189,7 +197,7 @@ export const CHOMA165_ACT = {
       const row = M ? M.cur() : { face: 'A', start: 0, len: 12 }, F = FC[row.face] || FC.A, len = row.len, u = row.start + len / 2;
       const mid = { x: F.o.x + F.dir.x * u * UNIT, z: F.o.z + F.dir.z * u * UNIT };
       const y = foot + 0.6 + (base + (M ? M.k : 0) + 1) * COURSE_H, Lw = (len + 2) * UNIT, aspect = Math.max(1.2, (A.W || innerWidth) / (A.H || innerHeight)), fov = (X.camera.fov || 32) * Math.PI / 180;
-      const D = Math.max(30, (Lw / 2) / (Math.tan(fov / 2) * aspect) * 0.95), el = 15 * Math.PI / 180;
+      const D = Math.max(CUTN, (Lw / 2) / (Math.tan(fov / 2) * aspect) * 0.95), el = 15 * Math.PI / 180;
       return { eye: [mid.x + F.n.x * D * Math.cos(el), y + D * Math.sin(el), mid.z + F.n.z * D * Math.cos(el)], aim: [mid.x, y - 0.6, mid.z] };
     }
     void CH;

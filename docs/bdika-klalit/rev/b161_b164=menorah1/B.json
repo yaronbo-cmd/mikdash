@@ -1,0 +1,254 @@
+{
+  "row": "b161:b164=menorah1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:243 — ההתקדמות לפי גודל התזוזה האופקית בלבד (Math.abs(dx)) בכל מקום בחצי הימני; הלהבה לא עוקבת אחרי הסמן" },
+        { "test_he": "המכניקה של שתי ידיים אפשרית בעכבר", "result": "fail", "evidence": "code:src/game/h139/act3d.js:160 — עכבר הוא אצבע אחת; act-stations5.js:250 חצי ימני=נשיאה, חצי שמאלי=כף יד; אי אפשר להחזיק את שתיהן יחד" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 מטפל גלגלת בזמן משחקון (סטטי). measure:profiles.pc.controls.zoomOutWorks=false — אבל הבדיקה רצה במצב הליכה (st.phase=walk, act=null), לא בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:160 claim לא בודק e.button — לחיצה ימנית מבצעת נשיאה/כף יד; שכבת הקנבס (h109-ui) חוסמת את מבט הכפתור הימני (shared.md §2). measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:235-272 אין טיפול במקשים; measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg — מנורה דו־ממדית מקווים צהובים מצוירת על המסך מעל המנורה התלת־ממדית" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-384,1179 (המשחקון ממתין, חוזרים לאותו צילום). לא נבדק בפועל בתוך המשחקון: measure:profiles.pc.controls.stateBefore=walk|menorah1|null" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:234 mnPos לפי A.W/A.H בלבד — המנורה המצוירת ונקודות המגע לא זזות עם המצלמה; code:src/game/h109/director.js:1179 בזמן מבט/סקירה act.update לא רץ והקנבס לא מתנקה (act3d.js:179) — הציור קפוא מעל העולם; הקנבס (pointer-events:auto, act3d.js:155) מכסה את קנבס העולם בסקירה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg — המנורה התלת־ממדית כ-27% מהרוחב, אבל נקודות המגע הן עיגולים דו־ממדיים בגובה הבסיס, לא על הנרות האמיתיים (הנרות ב-y≈380-480, העיגולים ב-y≈660)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg — אין דמות בין המצלמה למנורה" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills[07..11].cam.pos קבוע [-121.6,26.2,4.7] (ה-fov זז 47.6→49.2, כנראה אפקט)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true — אין צילום סיום" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:243-245 + src/game/h161/m-menorah.js:33-35 — v חסום ל-1 והנטייה נצברת לפי זמן; הקפצה מהירה של 150px בפריים אחד מביאה s=1 ומדליקה נר עם נטייה ~0.03 = 40 נקודות. הכי מהיר = הכי בטוח, הפוך מהכוונה" },
+        { "test_he": "כיוון התנועה משנה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:243 ds=Math.abs(dx)/150 — גם תזוזה אחורה או הלוך־חזור מקדמת את הלהבה" },
+        { "test_he": "מצב העולם תואם לחוקים (אין סתירה)", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/08-play-mid.jpg — כל שבעת הנרות של המנורה התלת־ממדית כבר דולקים כשהמשחקון אומר שצריך להדליק אותם; code:src/sanctuary.js:148-156 להבות קבועות" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h161/act-stations5.js:241 להבות גליל במיקום MR.x+(3-i)*0.32 — לא ברור בצילום אם יושבות על הנרות" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg — ההיכל, הפרוכת והמנורה; code:src/game/world/grid.js:2384" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h161/world161.js:21 מוסיף 7 קונוסים אם did('menorah'), אבל המנורה בעולם כבר דולקת תמיד (still:pc/07-play-early.jpg) — אין הבדל נראה בין לפני לאחרי" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:186-191 end() מסיר את A.G (הכוהן והלהבות) ואת הקנבס; במשחקון אין פיגום או מנוף. לא נראה בצילום: אין צילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:36,51 שמירת אמצע רק עם snapAt ו-snapshot/restore; code:src/game/h161/m-menorah.js — אין snapshot/restore, ו-MENORAH_ACT בלי snapAt: נרות שהודלקו אובדים ברענון" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h161/m-menorah.js:40 relight מחזיר null אם הלהבה דולקת; code:src/game/h160/kit160.js:42 claim חסום אחרי done" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'" },
+        { "test_he": "שיבוש מצלמה לא משאיר מצב שבור", "result": "fail", "evidence": "code:src/game/h109/director.js:1179 + src/game/h139/act3d.js:155,179 — בזמן סקירה הקנבס קפוא ומעל קנבס העולם, ואין מאזין h109overview ב-act3d (grep) — סיבוב/זום בעכבר בסקירה לא מגיע לעולם (סטטי)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מדליקים את כל הנרות ב'מושלם' בהקפצות עכבר מהירות — המיומנות הפוכה",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:243-245" },
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:33-35,42-55" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שהקפצה חזקה ימינה מדליקה נר מיד בלי שהלהבה נוטה. אין צורך לשאת לאט, ואין צורך בכף היד. 6 הקפצות = מושלם.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הלהבה תעקוב אחרי הסמן לאורך הקנה (מיקום, לא סכום תזוזות); הנטייה לפי מהירות אמיתית בלי חסימה ל-1, ותזוזה מעל סף מכבה מיד; רק תנועה לכיוון הנר מקדמת.",
+      "retest_he": "גרירה של 150px בפריים אחד: הלהבה כבה. נשיאה איטית: נדלק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר לשאת ולגונן בכף היד יחד — המכניקה של שתי ידיים לא קיימת בעכבר",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157-165" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:250" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "ההוראה 'ימין: הלהבה · שמאל: כף היד' לא ברורה בעכבר (כפתור? צד מסך?). עם עכבר אחד אפשר רק אחד בכל רגע, ולכן ברמות 2-3 עם רוח כף היד חסרת ערך.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "במחשב: כפתור שמאלי נושא, כפתור ימני מוחזק (או רווח/Shift) הוא כף היד בצד הנטייה; שורת הוראה נפרדת לעכבר.",
+      "retest_he": "רמה 2 בעכבר: מחזיקים ימני תוך גרירה שמאלית, הנטייה מתיישרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מגיבים למנורה שטוחה מצוירת על המסך ולא למנורה התלת־ממדית; הנקודות לא מיושרות לנרות",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:234,256-264" }
+      ],
+      "child_impact_he": "רואים מנורת זהב יפה, ומתחתיה שרטוט צהוב של קווים ועיגולים בגובה הבסיס. הלהבה שנושאים היא קו כתום דו־ממדי. הילד לא מדליק את המנורה שהוא רואה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להבה תלת־ממדית שזזה על קני המנורה עצמה; מיקום הנרות מ-A.scr של הנרות האמיתיים; לבטל את השרטוט.",
+      "retest_he": "צילום 1600×900 ו-800×360: נקודת המגע על הנר האמיתי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המנורה בעולם כבר דולקת לפני שהילד מדליק, ואחרי הסיום אין הבדל נראה",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h161/world161.js:21" },
+        { "type": "code", "ref": "src/sanctuary.js:148-156" }
+      ],
+      "child_impact_he": "שבעה נרות בוערים, וההוראה אומרת להדליק אותם. מבלבל, וההישג לא נשאר בעולם כי הוא נראה אותו דבר.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להבות המנורה בעולם כבויות לפני המשחקון ומודלקות לפי המצב השמור; בלי קונוסים כפולים.",
+      "retest_he": "צילום לפני ואחרי מאותה נקודה, ואחרי טעינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השרטוט על הקנבס לא זז עם המצלמה, ונשאר קפוא מעל הסקירה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:234" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:176-179" }
+      ],
+      "child_impact_he": "גלגלת אחורה: המנורה מתרחקת אבל העיגולים והלהבה נשארים במקום על המסך, ובמבט מלמעלה הם תלויים קפואים מעל הר הבית.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:176",
+      "fix_he": "לנקות ולהסתיר את קנבס המשחקון כשהמשחקון ממתין (מבט או סקירה); לעגן ציור לנקודות עולם.",
+      "retest_he": "שלוש מכות גלגלת אחורה ואז סקירה: אין ציור על המסך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסקירה קנבס המשחקון מכסה את העולם: סיבוב וזום בעכבר לא מגיעים למצלמה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-156" },
+        { "type": "code", "ref": "src/game/h109/director.js:437" }
+      ],
+      "child_impact_he": "יוצא לסקירה בגלגלת ולא מצליח לסובב את העולם או לחזור בגלגלת קדימה; נשאר רק הכפתור או Esc.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "pointer-events:none לקנבס המשחקון כש-OV.on (להאזין ל-h109overview).",
+      "retest_he": "בסקירה: גרירה מסובבת, גלגלת קדימה מחזירה לעבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור ימני מבצע את הפעולה במקום להסתכל סביב, ואין מקלדת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157-160" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב בכפתור ימני מזיז את הלהבה בטעות.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "claim יתעלם מ-button 2 ויעביר אותו למבט של המנהל; חצים/WASD להסתכלות.",
+      "retest_he": "גרירה ימנית בזמן המשחקון: המצלמה מסתובבת, הלהבה לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יציאה או רענון באמצע מוחקים את הנרות שהודלקו",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:36,51" },
+        { "type": "code", "ref": "src/game/h161/m-menorah.js:20-58" }
+      ],
+      "child_impact_he": "הדליק ארבעה נרות, רענן, וחוזר להתחלה. המשחקון קצר, לכן הנזק קטן.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "snapshot/restore במודל ו-snapAt:['lit'] במשחקון.",
+      "retest_he": "רענון אחרי נר שלישי: שלושה נרות דולקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון 800×360 נרות השרטוט מוסתרים מתחת לשורת ההוראה",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:233-234 (y=H-240=120, פס ההוראה ב-y 96-134, act3d.js:179)" }
+      ],
+      "child_impact_he": "הילד לא רואה איזה נר הוא היעד; העיגולים והלהבה מתחת לפס הכהה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לעגן לנרות התלת־ממדיים, או להזיז את הפס (A.hintY).",
+      "retest_he": "צילום 800×360 ו-640×360: כל הנרות גלויים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 481 קריאות ציור ו-2 מיליון משולשים במחשב, מיליון בטלפון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=481, triangles=2062962" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=237, triangles=1037710" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; להסתיר את העולם החיצוני כשהמצלמה בתוך ההיכל.",
+      "retest_he": "מדידת FPS באנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון 'הלהבה היא הדמות' מתאים, ההיכל והמנורה התלת־ממדית יפים, ואין שגיאות קונסול.",
+    "worst": "המיומנות נעקפת: הקפצה מהירה מדליקה נר במושלם, ובמחשב אי אפשר להפעיל את כף היד תוך כדי נשיאה.",
+    "prototype": "שרטוט מנורה צהוב דו־ממדי וקו כתום כלהבה, מעל מנורה תלת־ממדית שכבר דולקת.",
+    "needs_live": [
+      "זום בגלגלת בתוך המשחקון וחזרה לעבודה (הבדיקה רצה במצב הליכה)",
+      "רמות 2 ו-3 (לא צולמו)",
+      "רענון, כניסה חוזרת ותגמול כפול (לא נבדקו)",
+      "צילום סיום ומשיכה לאחור",
+      "סיבוב העולם בסקירה מעל הקנבס",
+      "FPS בטלפון"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "סדר ההדלקה מן המערבי והלאה מסומן בקוד 'הסדר שלנו [מח]' — לא מקור.",
+      "rule_or_source": "src/game/h161/m-menorah.js:26 ORDER '(the order is ours [מח])'; כלל 37: 'כל טענה עם מקור'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת יפה בעולם, אבל המיומנות נעקפת בהקפצות מהירות, ובמחשב המכניקה של שתי ידיים לא עובדת. המגע הוא על שרטוט שטוח שלא זז עם המצלמה, והמנורה בעולם דולקת לפני ואחרי. לא מאושר."
+}

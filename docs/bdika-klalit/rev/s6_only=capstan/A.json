@@ -1,0 +1,209 @@
+{
+  "row": "s6:only=capstan",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (התוף והאיש עם הטריז, בלי כפתורי צד)", "result": "pass", "evidence": "code:src/game/h128/capstan.js:69-87" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h128/capstan.js:65 (רדיוס הקשה max(44,gripR) מספיק) אבל האיש עם הטריז מצויר בגובה כ-20px ומוסתר מתחת לגלולת המטרה: measure:edge.workPoint.at=[417,119], profiles.phone.dom pill box=[274,58,252,38]; still:phone/08-end-budget.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h128/capstan.js:79-82 (הכננת מסתובבת לפי זווית האצבע סביב התוף, המזחלת באיחור מכוון); התחושה דורשת בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag,cancel-mid-drag].stuck.pointersStillDown=0; code:src/game/h128/capstan.js:84,214" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "התוף בשמאל-מרכז למטה (טוב), אבל יעד הטריז במרכז העליון של המסך, בערך (412,96) CSS: still:pc/11-hit.jpg (האיש בפטיש ב-830,240 מתוך 1600x900) ו-measure:edge.workPoint.at=[417,119]" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/08-end-budget.jpg, still:phone/02-ready.jpg — גלולת 'המטרה שער ניקנור' מכסה את המזחלת, הדלת והאיש עם הטריז; שורת ההוראה מכסה את אנשי המוט התחתונים: still:phone/11-edge-release-mid-drag.jpg" },
+        { "test_he": "אין מחוות שמתנגשות", "result": "pass", "evidence": "code:src/game/h128/capstan.js:217 (wants: יד ימין רחוקה מהתוף ומהאיש מרימה מצלמה), :76 (הקשה שזזה הופכת לסיבוב)" }
+      ] },
+    "7": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h128/capstan.js:198 (13 מילים כולל 'המחשה' ו'הכבש'), :156 (11 מילים); still:phone/02-ready.jpg, still:pc/11-hit.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h128/capstan.js:208 (היד יורדת כשמסובבים)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h128/capstan.js:199 X.hand(...,40,30) + code:src/game/h109/director.js:494-496 — היד מתנדנדת בקו ישר באלכסון, לא בעיגול סביב התוף" },
+        { "test_he": "לצעד השני (הקשה על האיש עם הטריז) יש הדגמה", "result": "fail", "evidence": "code:src/game/h128/capstan.js:156 — רק שורת טקסט פעם אחת ל-4.2 שניות, בלי יד" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "השורה נעלמת אחרי 4.2 שניות ולא חוזרת (code:src/game/h128/capstan.js:156 A.hint2); הרמז החזותי (פטיש מורם, שקע זוהר) בראש המסך מתחת לגלולה בטלפון: still:phone/08-end-budget.jpg; הרובוט לא הצליח בטריז ב-40 שניות: measure:edge.lock.why" },
+        { "test_he": "מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h128/capstan.js:156,198 — כננת, כבש, מזחלת, זנב, שקע, טריז, 'המחשה' בלי תמונה; הדלת עצמה לא נראית בטלפון: still:phone/02-ready.jpg" },
+        { "test_he": "עקביות בין מחשב לטלפון", "result": "fail", "evidence": "still:pc/02-ready.jpg — במחשב כתוב 'באגודל שמאל' לשחקן עכבר; code:src/game/h128/capstan.js:198 לא בודק MOUSE" }
+      ] },
+    "9": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h128/capstan.js:137-142 (חבל נקרע: חריקה, רעידה, המזחלת גולשת, קורה נשברת, שורה); :143 (הורדה מעייפות)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h128/capstan.js:141,143 — השורות אומרות מה קרה ולא מה לעשות (לסובב לאט, לנוח על טריז); הקשה לא בזמן נותנת רק צליל 'קלאק' בלי שום סימן חזותי: code:src/game/h128/capstan.js:135, src/game/h128/model.js:418" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h128/model.js:374-377 (אחרי הגלישה חוזרים למצב משיכה מהטריז האחרון)" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h128/model.js:345,347,405,408 — עצירה על השיפוע בלי טריז מעייפת פי 3; אחרי כ-14 שניות + 4 שניות חסד הצוות מוריד את המזחלת. טיימר סמוי בלי מד; still:phone/11-edge-release-mid-drag.jpg ('הצוות עייף')" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h128/capstan.js:139 X.loss(20) — מינוס 20 קופץ; code:src/game/h109/director.js:959" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.nextTapTaken=true, errors.console=[]" }
+      ] },
+    "13": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/11-edge-release-mid-drag.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (צוותים, מלכים, ספר מידות, היום, הפרויקט); שורת ההוראה 17px: code:src/game/h109/director.js:492 (עובר)" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "still:phone640/02-ready.jpg (השורה הארוכה נכנסת גם ב-640)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על רקע כהה); code:src/game/h109/director.js:492" },
+        { "test_he": "לא רק צבע", "result": "unknown", "evidence": "code:src/game/h128/capstan.js:115-122 — מתח החבל: צבע + שקיעה + רעד 0.03 + צליל; השקע: זוהר + פטיש מורם. החבל דק מאוד בטלפון (still:phone/07-play-mid.jpg); דורש בדיקה חיה" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess — רעד החבל sin(t*60) והזוהר דורשים וידאו" }
+      ] },
+    "15": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h128/capstan.js:156,198 — הטון מכבד, אבל המשפטים ארוכים ומלאים מונחים; בן 8 לא יבין 'כשהזנב מעל שקע'" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg — הדלת, המזחלת והטריז לא נראים; 'המחשה' מופיע על המסך כמילה" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h128/capstan.js (אין קישורים; 'הצוות עייף' ו'חוט נקרע' לא מפחידים)" },
+        { "test_he": "הדמויות נראות כאנשים עובדים ולא כאנשים שנפלו", "result": "unknown", "evidence": "still:phone/02-ready.jpg, still:phone/11-edge-release-mid-drag.jpg, still:pc/11-hit.jpg — אנשי המוטות שוכבים על הבטן על הרצפה; ייתכן שזה תוצר של ציור פריים בודד" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון המזחלת, הדלת והאיש עם הטריז מוסתרים מתחת לגלולת 'המטרה'",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-end-budget.jpg (חיתוך המרכז העליון: רק קצה הכבש מתחת לגלולה)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/11-hit.jpg (במחשב האיש עם הפטיש נראה זעיר ב-830,240 מתוך 1600x900)" },
+        { "type": "measure", "ref": "edge.workPoint.at=[417,119]; profiles.phone.dom gm-pill jobs box=[274,58,252,38]" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:65 (nearWedge), :197 (X.shot CAM.capstan)" }
+      ],
+      "child_impact_he": "הילד לא רואה את הדלת שהוא מעלה, לא רואה את האיש שצריך להקיש עליו, ולא רואה את הרמז (פטיש מורם, שקע זוהר). הקשה במקום הנכון תפגע בגלולה. הצעד השני של המשחקון כמעט בלתי אפשרי בטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-pill jobs במרכז העליון) + director shot",
+      "fix_he": "בזמן משחקון להסתיר או להקטין את גלולת המטרה; לבחור זווית מצלמה שבה המזחלת והאיש עם הטריז בחצי התחתון-ימני של המסך וגדולים; או לתת לאגודל ימין להקיש בכל מקום בחצי הימני ('לעצור בטריז') במקום על דמות רחוקה.",
+      "retest_he": "צילום טלפון 800x360 ו-640x360 בשלב המשיכה: האיש עם הטריז והדלת נראים, ושום אלמנט HUD לא חופף לרדיוס ההקשה שלו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצעד השני (טריז) בלי הדגמה, עם שורה אחת של 11 מילים שמופיעה פעם אחת ונעלמת",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/capstan.js:156" },
+        { "type": "measure", "ref": "edge.lock.why='no success within the driver's 40 s'" },
+        { "type": "still", "ref": "pc/11-hit.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 מסובב, הצוות מתעייף, והמזחלת מחליקה למטה. הוא לא יודע שיש בכלל צעד של הקשה, לא יודע מה זה 'זנב' ו'שקע', ואם פספס את השורה היא לא תחזור. הוא ייתקע בלולאה של עלייה וגלישה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "יד-רמז שמקישה על האיש עם הטריז ברגע הנכון הראשון (כשהשקע מתקרב), עם השהיה קצרה של המשחק; שורה קצרה 'עצרו והקישו על הטריז'; להחזיר את הרמז אחרי גלישה ראשונה.",
+      "retest_he": "ילד תמים (או הרובוט בלי קוד פנימי) מצליח בטריז ראשון עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יד-הרמז מתנדנדת בקו ישר, והמחווה האמיתית היא עיגול",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/capstan.js:199 X.hand(at,40,30)" },
+        { "type": "code", "ref": "src/game/h109/director.js:494-496 (h109bob: translate בקו ישר)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מחקה את היד: מחליק קו קצר באלכסון, והכננת כמעט לא זזה. הוא לא יבין שצריך לסובב סביב התוף ובכיוון אחד בלבד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "להוסיף ליד הרמז מסלול עיגול (keyframes מעגליים או נתיב) ולהשתמש בו בכל משחקון סיבוב; לצייר חץ עגול על התוף עצמו.",
+      "retest_he": "רצף פריימים של היד: היא מקיפה את התוף עם כיוון השעון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת הפתיחה ארוכה (13 מילים) ועם מילים שילד לא מכיר: 'המחשה', 'הכבש', 'כננת'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/capstan.js:198" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "בן 9 לא יקרא את כל השורה ב-4 שניות. המילה 'המחשה' בתחילת השורה נראית לו כמו הוראה שהוא לא מבין.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'סובבו את הכננת' (3 מילים) + יד מעגלית; את 'המחשה' להעביר לספר המידות או לסוף.",
+      "retest_he": "שורת הפתיחה עד 5 מילים, בלי מונח לא מומחש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה אומרת 'באגודל שמאל' לשחקן עם עכבר",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:198 (לא בודק MOUSE, שמיובא בשורה 14)" }
+      ],
+      "child_impact_he": "ילד במחשב לא יודע מה לעשות עם 'אגודל שמאל' ואיך להקיש 'ביד ימין' כשיש לו עכבר אחד.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h113/acts.js:17 (MOUSE)",
+      "fix_he": "שורה נפרדת לעכבר: 'גררו בעיגול סביב הכננת', ו'לחצו על האיש עם הטריז'.",
+      "retest_he": "צילום מחשב: השורה מדברת על עכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה על הטריז ברגע לא נכון: רק צליל 'קלאק', בלי שום סימן במסך",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/capstan.js:135" },
+        { "type": "code", "ref": "src/game/h128/model.js:414-418" }
+      ],
+      "child_impact_he": "הילד מקיש ולא קורה כלום. הוא לא יודע אם פספס את האיש, אם המזחלת מהירה מדי או אם היא לא מעל השקע. בלי צליל (טלפון מושתק) זה שקט מוחלט.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "האיש מניף ומחטיא בעולם, וקופצת מילה קצרה: 'מהר מדי' או 'עוד לא בשקע'; חץ קטן אל השקע הקרוב.",
+      "retest_he": "רצף פריימים אחרי הקשה מוקדמת: סימן חזותי בתוך 100ms ומילה שמסבירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עייפות הצוות היא טיימר סמוי בלי מד, והשורה לא אומרת מה לעשות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:345,347,405,408" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:143" },
+        { "type": "still", "ref": "phone/11-edge-release-mid-drag.jpg" }
+      ],
+      "child_impact_he": "ילד שעוצר לחשוב באמצע השיפוע מאבד את כל הדרך בתוך כ-18 שניות ('הצוות עייף: מורידים'). הוא לא ראה שום מד ולא הבין שהיה צריך לנוח על טריז. זה מרגיש כמו עונש בלי סיבה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סימן עייפות קריא על הצוות (נשימה, הזעה, האטה גלויה) ושורה 'נוחו על טריז!' לפני ההורדה; בפעם הראשונה הצוות עוצר בעצמו על הטריז הקרוב במקום לחזור להתחלה.",
+      "retest_he": "צילום לפני ההורדה מראה אזהרה ברורה; אחרי ההורדה השורה אומרת מה לעשות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כשהחבל נקרע: מינוס 20 ושורה שלא מסבירה שמשכו מהר מדי",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/capstan.js:137-142" },
+        { "type": "code", "ref": "src/game/h128/capstan.js:115-121 (החבל ברדיוס 0.07, מתח בצבע ורעד 0.03)" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg (החבל קו דק של פיקסל-שניים)" }
+      ],
+      "child_impact_he": "ניקוד שלילי וגלישה לאחור בלי לדעת למה. הרמז היחיד (החבל 'שר' ומשנה צבע) כמעט לא נראה בטלפון.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959 (loss)",
+      "fix_he": "שורה 'סובבו לאט יותר' אחרי קריעה; לעבות ולהבליט את החבל ואת הרעד שלו כשהמתח עולה; בלי מספר שלילי לילד, רק תוצאה בעולם.",
+      "retest_he": "אחרי קריעה: שורה שאומרת מה לתקן, וצילום של חבל מתוח שנבדל מחבל רגוע ב-800x360.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אנשי המוטות שוכבים על הבטן ברצפה ברוב הצילומים",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/11-edge-release-mid-drag.jpg" },
+        { "type": "still", "ref": "pc/11-hit.jpg" }
+      ],
+      "child_impact_he": "ילד רואה אנשים זוחלים או נופלים ולא דוחפים מוטות. הסימן היחיד לעייפות (ההטיה) לא קריא, ואולי נראה שהם נפגעו.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק את תנוחת 'push' של הצוות ליד כננת (ייתכן שזו תוצאה של ציור פריים בודד); לוודא עמידה כפופה עם ידיים על המוט.",
+      "retest_he": "וידאו או רצף פריימים של המשיכה: כל ארבעת האנשים עומדים ודוחפים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תוויות HUD בגודל 10.5px וכפתורי שבבים בגובה 34px בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5; gm-chip box h=34, gap=6 (flags small-target, tight-gap)" }
+      ],
+      "child_impact_he": "קשה לקרוא את התוויות העליונות ולפגוע בכפתורים הקטנים; פחות קריטי בזמן המשחקון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "גופן 12px לפחות ויעדים 48px בטלפון, או להסתיר את השורה העליונה בזמן משחקון.",
+      "retest_he": "meta.json: אין small-font ו-small-target ב-800x360.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "סיבוב התוף באגודל עם צוות שהולך סביבו, והרמז הפיזי לפני כל שקע (הפטיש מורם, השקע זוהר, הצליל מואץ) הם רעיון נכון שלא דורש טקסט.",
+    "worst": "בטלפון לא רואים את הדלת ולא את האיש עם הטריז: הם מוסתרים מתחת לגלולת המטרה. הצעד השני בלי הדגמה, והעייפות מורידה את המזחלת בלי שהילד הבין למה.",
+    "prototype": "יד-רמז בקו ישר למחווה עגולה, שורות טקסט ארוכות במקום הדגמה, 'קלאק' בלי סימן לטעות, ואנשים ששוכבים על הרצפה.",
+    "needs_live": [
+      "האם ילד בן 9 מצליח לסובב עיגול רציף באגודל שמאל בלי שהאגודל יחליק מחוץ לרדיוס",
+      "תחושת הכובד והאיחור של המזחלת",
+      "האם צליל החבל ('שר', 'נפרם') נשמע ומובן",
+      "תנוחת אנשי המוטות בתנועה רציפה",
+      "האם רעד החבל והזוהר מהבהבים מהר מדי",
+      "האם ילד אמיתי רוצה לנסות שוב אחרי גלישה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון מיומנות עם רעיון טוב (סיבוב כננת וטריז בזמן הנכון), אבל בטלפון הצעד השני לא נראה ולא מודגם: הדלת והאיש עם הטריז מוסתרים מתחת לגלולת המטרה, והשורות ארוכות ומלאות מונחים. ברגע הכישלון הילד מקבל צליל, מינוס ושורה שאומרת מה קרה ולא מה לעשות. לא מאושר."
+}

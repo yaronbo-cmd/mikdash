@@ -1,0 +1,205 @@
+{
+  "row": "c:stage=5w155-opennorest155store155",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: פתיחה מהסמל, סגירה ב-✕ או בלחיצה על הרקע, לחיצת מכירה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:140-147,155,255,263 | measure:profiles.pc.eventLog.inputs (creak 8ms, tap 1ms)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (right-drag turnDeg 17.8) | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר חלון, קיצור לפתיחה)", "result": "fail", "evidence": "code:src/game/nihul155/index.js (אין keydown/Escape בקובץ) | measure:profiles.pc.controls.keys escape reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; כפתור כבוי נבדל מפעיל", "result": "fail", "evidence": "still:pc/09-miss.jpg (\"למכור אבן אחת\" כבוי אבל צבוע זהב כמו כפתור ראשי)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM (חלון צד) בלי מצלמה משלו; העולם מאחור במצב הליכה. בעיית הגלגלת נרשמה בממד 5.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה", "result": "na", "evidence": "code:src/game/nihul155/index.js:151-174 (חלון DOM בלבד)" }
+      ]
+    },
+    "10": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה / ריחוף ושקיעה / משקל", "result": "na", "evidence": "code:src/game/nihul155/index.js:215-223 (אין חפצים פיזיים במסך)" },
+        { "test_he": "אי אפשר לקבל תמורה בלי לבצע: מכירה מוגבלת לעודף בלבד", "result": "pass", "evidence": "code:src/game/nihul155/model.js:220 (k = min(k, surplus(keep)))" },
+        { "test_he": "לחיצות כפולות לא מוכרות פעמיים ולא נותנות תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul155/model.js:218-223 (op id + store.reserve/consume) — ניסיון הניצול של הרובוט דולג: measure:exploit.skipped=\"row time budget\"" },
+        { "test_he": "הסוחר לא קונה אבן שעבודות עתידיות צריכות", "result": "unknown", "evidence": "code:src/game/nihul155/index.js:249 (keepNow סופר רק 6 עבודות פתוחות ראשונות) | guess" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם: החלון נפתח מעל העולם החי והכהן נראה", "result": "pass", "evidence": "still:pc/08-screen-open.jpg" },
+        { "test_he": "מה שנעשה נשמר אחרי טעינה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:263 (persist אחרי מכירה) | measure:edge.cases[reload-mid-play].progressKept=true" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/nihul155/index.js:215-223 (מסך ניהול, לא נבנה כלום ואין כלים) | still:pc/12-after-end.jpg" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:152,429 (סגירה לא משנה מצב; מכירה אטומית)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul155/model.js:218,223 | measure:edge.cases[reload-mid-play].doubled=false" },
+        { "test_he": "אין תווית שסותרת את מה שהמשחק מדד", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (בפס העליון 🌲 0, בחלון: ארז 4)" },
+        { "test_he": "הקישור למסך מביא אליו", "result": "fail", "evidence": "measure:profiles.pc.play.linkClosed | code:src/game/nihul155/index.js:429-438" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; profiles.pc.consoleErrors=[] ; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות על כפתורי המכירה לא שוברות ולא מכפילות", "result": "unknown", "evidence": "measure:edge.workPoint.src=\"screen centre\" (הקשות נבדקו על העולם, לא על החלון) | code:src/game/nihul155/model.js:218-220" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] progressKept=true, doubled=false" },
+        { "test_he": "כניסה חוזרת לחלון עובדת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:153-161 (side() בונה מחדש) | still:pc/11-end.jpg" },
+        { "test_he": "גלילה בחלון בטלפון", "result": "fail", "evidence": "measure:profiles.phone.play.screen.scroll moved=false (sh 486, ch 293) | still:phone/08-play-scrolled.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון החלון לא נגלל: כפתורי הסוחר מתחת לקצה המסך ולא ניתנים להשגה",
+      "dim": 4,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.scroll: box bd sh=486 ch=293 moved=false; open.buttons מכיל רק ✕" },
+        { "type": "still", "ref": "phone/07-screen-open.jpg, phone/08-play-scrolled.jpg (רק הכותרת 'הסוחר' בתחתית, אותה תמונה לפני ואחרי הגרירה)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:44 (.bd overflow:auto בלי touch-action:pan-y)" }
+      ],
+      "child_impact_he": "ילד בטלפון רואה 'הסוחר' בתחתית, גורר למטה ושום דבר לא זז. אין לו דרך למכור אבן.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/nihul155/index.js:44",
+      "fix_he": "להוסיף touch-action:pan-y ו-overscroll-behavior:contain לחלון הצד, ולוודא ששום מאזין גלובלי לא חוסם גרירה מעל חלונות DOM. בגובה 360 לשים את הסוחר גבוה יותר.",
+      "retest_he": "בטלפון 800×360 ו-640×360: גרירה בחלון מגלה את שני כפתורי המכירה ולחיצה עליהם עובדת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גלגלת העכבר לא עושה זום בעולם מאחורי המחסן",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב מגלגל כדי לראות את ההר ושום דבר לא קורה. נראה שבור.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:509 ; src/game/twin.js:11,118,209 (shared.md §2, פער 2)",
+      "fix_he": "במצב הליכה לחבר את הגלגלת לזום של twin (כמו הצביטה), פעם אחת בתשתית.",
+      "retest_he": "במחשב 1600×900 במצב הליכה: גלגלת מרחיקה ומקרבת, והחלון נשאר פתוח ותקין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר את החלון ואין קיצור לפתוח מחסן",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js (אין keydown בקובץ; סגירה רק ב-✕ או ברקע: :155,:255)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false" }
+      ],
+      "child_impact_he": "בן 13 במחשב לוחץ Esc כמו בכל משחק, והחלון נשאר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/nihul155/index.js:151-164",
+      "fix_he": "Esc סוגר את חלון הצד (closeSide) בכל חלונות nihul; אפשר מקש M למחסן.",
+      "retest_he": "פותחים מחסן, Esc סוגר; הדמות לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'למכור אבן אחת' כבוי אבל צבוע זהב כמו הפעולה הראשית",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-miss.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.disabled: pressed \"למכור אבן אחת\" → no visible text change" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:221,263" }
+      ],
+      "child_impact_he": "הכפתור נראה מזמין, לוחצים ושומעים חריקה. לא ברור מיד שאין עודף.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "כפתור כבוי באפור ברור עם שורה קטנה עליו: 'אין עודף: שומרים 9'.",
+      "retest_he": "כשהעודף 0 שני הכפתורים אפורים, ולחיצה מראה הודעה קריאה ליד הכפתור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני מספרים שונים לארז על המסך: בפס העליון 🌲 0 ובמחסן ארז 4",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg (פס עליון 0 🌲; כרטיס 'ארז 4')" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:426 (שבב הארז והקופה נוסף רק לפס של מסך הבית) | guess: ה-🌲 בפס העליון הוא משאב אחר" }
+      ],
+      "child_impact_he": "הילד רואה 0 ארז למעלה ו-4 במחסן, ולא יודע למה להאמין. גם הקופה (8 מעות) לא מופיעה בפס בזמן ההליכה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:57",
+      "fix_he": "סמל אחד למשאב אחד: לשנות את הסמל של המשאב העליון או להראות בפס ההליכה את מלאי הארז והקופה האמיתיים.",
+      "retest_he": "פותחים מחסן: כל מספר בפס העליון תואם למספר באותו סמל בחלון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור #store155 לא פותח את המחסן (הטיימר יורה בזמן סרט הפתיחה והחלון נסגר)",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.linkClosed=\"the link opened nothing that stayed…\"; opener=internal __N155.side('store')" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:431-438 (setTimeout 3200) מול :429 (סוגר את החלון כשהשלב לא walk)" }
+      ],
+      "child_impact_he": "לא נוגע בילד ישירות; בודקים ובעל המשחק לא מגיעים למסך מהקישור.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/nihul155/index.js:431-438",
+      "fix_he": "לפתוח את החלון מהקישור רק אחרי שהשלב נכנס ל-walk (המתנה לאירוע ולא טיימר קבוע). אותו תיקון ל-#orders155, #lib155, #map155.",
+      "retest_he": "טוענים #stage=5#w155-open#norest155#store155: המחסן פתוח אחרי הפתיחה ונשאר פתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה בעולם שמאחורי המסך",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=378, triangles=2,669,210, geometries=1138" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=200, triangles=1,342,802, pixelRatio=1.5" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם עלול לגמגם גם כשרק פותחים חלון מחסן. לא הוכח: אין כרטיס מסך במכונת הצילום.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "בזמן שחלון ניהול פתוח להוריד איכות או לעצור רינדור של העולם המעומעם מאחור; לבדוק משולשים של הדמויות והקהל.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי עם המחסן פתוח וסגור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הסוחר שומר אבן רק ל-6 העבודות הפתוחות הראשונות",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:249 (openList().slice(0, 6))" },
+        { "type": "guess", "ref": "בשלב עם יותר מ-6 עבודות אבן פתוחות אפשר למכור אבן שעבודה 7 תצטרך, ואז שער 'חסרה אבן'" }
+      ],
+      "child_impact_he": "אם זה קורה: הילד מוכר 'עודף' לפי עצת המשחק ואחר כך נתקע בלי אבן לעבודה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחשב את השמירה לפי כל העבודות הפתוחות של השלב, לא רק 6.",
+      "retest_he": "שלב עם 8 עבודות אבן פתוחות: העודף שהסוחר מציע לא מוריד את המלאי מתחת לצורך של כולן.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכירה בטוחה מבחינה מכנית: אי אפשר למכור יותר מהעודף, ולחיצה כפולה לא מכפילה (model.js:218-223). החלון נפתח מעל העולם החי ונסגר בלי לאבד כלום.",
+    "worst": "בטלפון החלון לא נגלל וכפתורי הסוחר מחוץ למסך; במחשב הגלגלת לא עושה כלום ו-Esc לא סוגר.",
+    "prototype": "זה חלון מידע עם שני כפתורים, ובמצב שצולם (4 אבנים, שומרים 9) אין בו שום החלטה: שני הכפתורים כבויים. שני מספרי ארז סותרים על המסך.",
+    "needs_live": [
+      "גלילת החלון במגע אמיתי באנדרואיד",
+      "FPS בטלפון עם העולם מאחורי החלון",
+      "מכירה בפועל כשיש עודף: הודעה, צליל מטבע ורטט",
+      "הקשות מהירות על 'למכור את כל העודף'"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חלון המחסן והסוחר תקין מכנית (בלי מכירה כפולה, נשמר אחרי רענון), אבל בטלפון הוא לא נגלל ואי אפשר להגיע לסוחר. במחשב אין זום בגלגלת ואין Esc, וכפתור כבוי נראה פעיל. גם הקישור #store155 לא פותח את המסך, ושני מספרי ארז על המסך סותרים זה את זה."
+}

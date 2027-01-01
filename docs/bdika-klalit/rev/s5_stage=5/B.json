@@ -1,0 +1,192 @@
+{
+  "row": "s5:stage=5",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גלגול, הקשה, קילוף, נשיאה בקצה הבול)", "result": "unknown", "evidence": "code:src/game/h130/wood.js:182-213 (עכבר = אצבע אחת; הרובוט לא שיחק אף צעד: measure:profiles.pc.eventLog.inputCount=0)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה); code:src/game/h109/director.js:391 (הגלגלת עובדת רק בתוך משחקון)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true; code:src/game/h109/director.js:338 (contextmenu נחסם), :173" },
+        { "test_he": "מקלדת לפעולות בסיס (הליכה, חזרה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (ג'ויסטיק 'גררו כאן כדי ללכת' לעכבר, כפתורי צד 58px עם גופן 10.5px); measure:profiles.pc.dom.controls[📜 הזמנות].font=10.5" },
+        { "test_he": "אין קליקים שאובדים", "result": "fail", "evidence": "measure:profiles.pc.hud.tightGaps[צוותים/מסך הבית].overlap=true; measure:profiles.pc.dom.controls[צוותים].flags=covered" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (בהליכה); בתוך משחקון יש בקוד: code:src/game/h109/director.js:390-399, :354-383 (לא נמדד: הבדיקות רצו בהליכה)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; measure:profiles.pc.controls.cameraReturned=true, stateLost=false" },
+        { "test_he": "החפץ הפעיל לפחות 30% מהרוחב והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-stage-20s.jpg (הבול כ-495 מתוך 1600 פיקסל, כ-31%; הכוהן בשליש השמאלי ולא מכסה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h130/wood.js:216-221 (בזמן נשיאת בול המצלמה עוברת לשוט אחר באמצע הגרירה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h109/director.js:1052-1054 (pullBack בסוף כל משחקון); code:src/game/h130/wood.js:334 (שוט רחב בסיום)" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h130/wood.js:170-180 (בחירה לפי ציר הבול על המסך); לא נבדק במשחק" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg, still:pc/08-stage-45s.jpg (הפטיש של הכוהן השני מרחף באוויר, לא ביד)" },
+        { "test_he": "משקל מורגש", "result": "pass", "evidence": "code:src/game/h130/wood.js:366 (הבול נגרר באיחור, כבד); תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h130/wood.js:184-196 (נשיאה לערימה מותרת בלי גלגול או הקשה); code:src/game/h130/model.js:319-331 + wood.js:89 (אותם בולים באותו סדר בכל פעם: בחזרה זוכרים בעל פה)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg, still:pc/07-stage-20s.jpg (לשכת העצים בתוך העזרה, החומות והחבל)" },
+        { "test_he": "מה שנבנה נשאר, נראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h130/world.js:209-216, :260 (הגזוזטרא והערימות נבנות מהשמירה); code:src/game/h130/wood3d.js:176-179; אין צילום אחרי טעינה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h130/world.js:226-240, :250, :261 (פיגומי הצוותים וערימות האבן לא מוסרים כשהשלב נגמר; אחרי טעינה הם לא נבנים: שני מצבים שונים). החמור של ההרמה כן יורד: code:src/game/h130/raise.js:276; המנסרים יוצאים: wood.js:280" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h130/wood.js:88-91 (העבודה באמצע נשמרת, הבולים שלא הוכרעו חוזרים), :299" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:edge.skipped, exploit.skipped (הרובוט לא בדק בשורת שלב שלם); code:src/game/h130/wood.js:289 (A.busy חוסם החלטה כפולה)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.pageErrors=[], consoleErrors=[]; measure:errors=[] (רק כ-90 שניות של פתיחה והליכה)" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "unknown", "evidence": "code:src/game/h130/wood.js:184 (קלט נחסם בזמן busy); measure:exploit.skipped" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "code:src/game/h130/wood.js:88-91; measure:edge.skipped" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "unknown", "evidence": "code:src/game/h109/director.js:1031 (בונוס כוכבים בכל סיום, גם בחזרה); measure:edge.skipped" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב, בהליכה בין התחנות, הגלגלת לא עושה זום החוצה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:391" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את העולם, ושום דבר לא קורה. הוא לא מבין איפה הוא ואיך מגיעים לתחנה הבאה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390-398; src/game/twin.js (אין גלגלת במצב הליכה)",
+      "fix_he": "גלגלת בהליכה: מרחיקה את מצלמת המעקב עד מבט העל, וגלגול קדימה מחזיר.",
+      "retest_he": "#stage=5 במחשב, בהליכה: 5 קליקים של גלגלת אחורה, המצלמה מתרחקת; קדימה, חוזרת לכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת, וההליכה במחשב היא ג'ויסטיק מגע שגוררים בעכבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "type": "still", "ref": "pc/02-ready.jpg (\"גררו כאן כדי ללכת\" בפינה השמאלית)" },
+        { "type": "code", "ref": "src/game/h109/director.js:399" }
+      ],
+      "child_impact_he": "בן 13 במחשב לוחץ על החצים או WASD ולא קורה כלום. הוא צריך לגרור עיגול קטן בעכבר כמו בטלפון. זה מרגיש כמו אפליקציה ולא כמו משחק מחשב.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/twin.js (מקלות האגודלים); src/game/h109/director.js:399",
+      "fix_he": "WASD וחצים להליכה, רווח או E להיכנס לתחנה, Esc לצאת ממבט. קליק על הקרקע או על סימן עבודה מוביל לשם.",
+      "retest_he": "#stage=5 במחשב: W הולך קדימה, E ליד יתד פותח את המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'צוותים' בסרגל העליון מכוסה בכפתור 'מסך הבית'",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.hud.tightGaps[צוותים/מסך הבית].overlap=true; dom.controls[צוותים].flags=[covered,overlap]" },
+        { "type": "still", "ref": "pc/02-ready.jpg (כפתור הבית הצהוב יושב על 'צוותים')" }
+      ],
+      "child_impact_he": "הילד לוחץ על 'צוותים' ומגיע למסך הבית. קליק שהולך למקום אחר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ (כפתור b41-home) מול src/game/ui.js (.gm-db)",
+      "fix_he": "לשמור מקום לכפתור הבית בסרגל ולא להניח אותו מעל כפתור אחר.",
+      "retest_he": "מדידת tightGaps: אין overlap בין b41-home לכפתורי gm-db בכל רוחב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן נשיאת בול המצלמה מחליפה שוט מתחת לאצבע",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/wood.js:216-221 (camTo('out'/'wide') באמצע הגרירה)" },
+        { "type": "code", "ref": "src/game/h130/wood.js:103" }
+      ],
+      "child_impact_he": "הילד גורר את הבול לערימה, והחדר כולו זז ומתרחק תוך כדי. קשה לכוון לסימן הירוק, וזה בדיוק כלל 17 של בעל המשחק.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לבחור את השוט הרחב ברגע שהאצבע תופסת קצה, לפני התנועה, או להשאיר שוט אחד שרואים בו את שתי הערימות.",
+      "retest_he": "רצף פריימים בזמן נשיאה ימינה ושמאלה: המצלמה קבועה מתחילת הגרירה עד העזיבה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הפטיש של הכוהן השני מרחף באוויר ולא בידו",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg (פטיש באוויר מעל הבול הימני)" },
+        { "type": "still", "ref": "pc/08-stage-45s.jpg (אותו פטיש באוויר ליד הקיר)" },
+        { "type": "code", "ref": "src/game/h130/wood.js:117 (gang.add עם item: 'mallet')" }
+      ],
+      "child_impact_he": "פטיש תלוי באוויר ליד כוהן עם ידיים ריקות. זה שובר את האמינות וכלל 8 (אף אחד ושום דבר לא מרחף).",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h109/kit.js:58 (A.setItem בדמויות הצוות)",
+      "fix_he": "לחבר את הכלי לעצם היד של דמות ה-GLB ולבדוק בבדיקת הריחוף האוטומטית גם כלים.",
+      "retest_he": "צילומי 07 עד 09: הפטיש בתוך כף היד בכל פריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר להכריע בלי לבדוק, והבולים זהים בכל משחק: בחזרה זוכרים בעל פה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/wood.js:184-196 (נשיאה מקצה הבול זמינה מיד, בלי גלגול או הקשה)" },
+        { "type": "code", "ref": "src/game/h130/model.js:319-331 (שישה בולים קבועים לכל רמה), wood.js:89 (סדר קבוע)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1031 (בונוס כוכבים בכל סיום)" }
+      ],
+      "child_impact_he": "בפעם השנייה הילד יודע שבול 2, 4 ו-6 נגועים, זורק אותם בלי להסתכל ומקבל 'מושלם' ומסך זהב. הכישור הופך לזיכרון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להחליף בין משחקים את סדר הבולים ואת זווית הנקבים מתוך מאגר קבוע (המקום בעולם נשאר קבוע). לדרוש לפחות סיבוב אחד או הקשה לפני שאפשר לשאת.",
+      "retest_he": "שני משחקים ברצף של wood1: סדר הבולים שונה; נשיאה בלי בדיקה לא נותנת שלושה כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פיגומי הצוותים וערימות האבן לא יורדים כשהשלב נגמר (כלל 69)",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h130/world.js:226-240 (siteBuild: פיגום ובנאי בכל מקום)" },
+        { "type": "code", "ref": "src/game/h130/world.js:261 (finalWorld לא מסיר את SH130.site), :260 (restWorld לא בונה אותם)" }
+      ],
+      "child_impact_he": "בסוף השלב העזרה גמורה, אבל הפיגומים והבנאים עוד עומדים. אחרי טעינה מחדש הם פתאום נעלמים. אין רגע של 'הבניין שלי נקי ומוכן'.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "ב-finalWorld: להוריד את הפיגומים, הבנאים וערימות האבן בתנועה קצרה, לפני הסרט והכרטיס.",
+      "retest_he": "לסיים את השלב ולצלם מאותה נקודה: אין פיגומים; לטעון מחדש: אותה תמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-2.6 מיליון משולשים במחשב ו-1.3 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2631222, calls=366" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1302092, calls=191; play-mid triangles=963642" }
+      ],
+      "child_impact_he": "בטלפון זול של ילד המשחק עלול להיות איטי או להתחמם. אי אפשר לדעת בלי מכשיר אמיתי.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/dmuyot/index.js (דמויות GLB), src/main.js:64-65 (איכות)",
+      "fix_he": "לבדוק במכשיר; אם איטי: רמות פירוט לדמויות ולעולם הרחוק.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בהליכה ובלשכת העצים.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "בתוך משחקון יש שכבת מצלמה טובה בקוד: גלגלת בצעדים, מבט על, Esc וכפתור 'חזרה לעבודה', והמשחקון מחכה. הבול גדול ומרכזי, והכוהן לא מסתיר (pc/07). כפתור ימני מסתכל סביב גם בהליכה.",
+    "worst": "במחשב ההליכה מרגישה כמו טלפון: בלי גלגלת, בלי מקלדת, ג'ויסטיק שגוררים בעכבר וכפתור עליון מכוסה. בלשכת העצים אפשר להכריע בלי לבדוק, והבולים זהים בכל פעם.",
+    "prototype": "פטיש מרחף ליד הכוהן השני, פיגומים שנשארים בסוף השלב, וכפתורי צד עם גופן 10.5px.",
+    "needs_live": [
+      "הרובוט לא שיחק אף צעד (0 קלטים, צילומים 07-09 זהים, צילום 10 במחשב ריק): כל המשחקונים של השלב דורשים משחק חי מהפתיחה ועד הסוף",
+      "גלגלת וכפתור ימני בתוך משחקון (נבדקו רק בהליכה)",
+      "תחושת הנשיאה הכבדה והמצלמה שזזה בזמן הנשיאה",
+      "רענון באמצע עבודה, כניסה חוזרת והקשות מהירות",
+      "סוף השלב: הפיגומים, הסרט והכרטיס",
+      "FPS בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במחשב השלב לא עומד ברף: בהליכה אין זום בגלגלת ואין מקלדת, והשליטה היא ג'ויסטיק מגע. בלשכת העצים המצלמה זזה תוך כדי נשיאה, פטיש מרחף, ואפשר להצליח בחזרה בזיכרון בלבד; הפיגומים לא יורדים בסוף. הראיות חלקיות: הרובוט לא שיחק אף צעד, לכן רוב המבחנים נשענים על הקוד."
+}

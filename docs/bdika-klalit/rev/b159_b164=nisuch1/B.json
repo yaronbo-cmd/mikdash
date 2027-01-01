@@ -1,0 +1,272 @@
+{
+  "row": "b159:b164=nisuch1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:301,315 — הקשה אחת או שתיים בשלב התשובה נבלעות בלי שום תגובה; רק 3 הקשות בתוך 0.8 שניות נספרות" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בהליכה אל התחנה, phase=walk). בתוך המשחקון הגלגלת כן עובדת לפי הקוד: code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (הליכה); בתוך המשחקון כל כפתור עכבר נתפס כפעולת עבודה: code:src/game/h139/act3d.js:107-113 + code:src/game/h159/act-stations3.js:305-306" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false moved=0; אין מאזין מקלדת במשחקון (רק Escape במבט העל: code:src/game/h109/director.js:399)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/06-after-keys.jpg — הליכה בעכבר דרך ג׳ויסטיק מגע מצויר 'גררו כאן כדי ללכת'" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 (גלגלת → LOOK.u → מבט על) — לא נבדק ברובוט בתוך המשחקון; הבדיקות רצו רק בהליכה: measure:profiles.pc.controls.probes[*].after.st.phase=walk" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא קופצת", "result": "unknown", "evidence": "guess — X.shot נקרא במעבר שלב (code:src/game/h159/act-stations3.js:297) ועלול למשוך את המצלמה ממבט רחוק בלי בקשה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg — הספל כ-20 פיקסלים מתוך 1600; הכד לא קיים; מילוי היין רק בפס דו־ממדי בשפת המסך השמאלית" },
+        { "test_he": "הכוהן לא מסתיר את העבודה", "result": "pass", "evidence": "still:pc/07-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:297,310 — המעבר למצלמת השיר קורה אחרי הרמת האצבע" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:328 (ninth → X.shot cam.high). לא צולם: measure:profiles.pc.play.timedOut=true" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h159/m-nisuch.js — אין מגע פיזי בין חפצים במכניקה" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:302 — כל גוף הלוי קופץ למעלה ולמטה ±0.1; code:src/game/h159/world159.js:22 — דיסק יין מרחף אחרי המשחקון" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:290,298,334 — אין כד; ההטיה רק ממלאת פס, אין דבר כבד בעולם" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h159/m-nisuch.js:71-85,96 — הקשות חוזרות בשיר נותנות 20 לפרק בלי עונש; ברמה 1 זה 100/120 = 3 כוכבים ועליית רמה (code:src/game/h164/plan164.js:142); וגם code:src/game/h159/act-stations3.js:359 — הכיתוב 'נח על הקו: תקיעה!' מגלה את הרגע בכל רמה" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg — ראש המזבח, קרן דרום־מערבית; code:src/game/world/grid.js:2345" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h159/world159.js:22 — נשאר רק דיסק יין אדום בגובה TOP+0.56 בלי ספל מתחתיו (הספל של המשחקון נמחק: code:src/game/h139/act3d.js:183); לא צולם אחרי טעינה (measure:v2.errors 'edge cases skipped')" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (קבוצת המשחקון מוסרת), code:src/game/h159/kit159.js:59 (quiet(false)). אין צילום סיום: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:330 + code:src/game/h164/plan164.js:122 — שמירת אמצע רק אחרי הניסוך ורק בתוך משמרת; יציאה באמצע השיר מאבדת את כל השיר" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h164/plan164.js:137-142 — כל משחק חוזר מוסיף כוכבים מחדש; ביחד עם עקיפת השיר אפשר לחלוב כוכבים ברמה 1" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.pageErrors=[] consoleErrors=[]; measure:errors=0" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:301,315 — הקשות נבלעות בשקט; code:src/game/h159/m-nisuch.js:71-85 — הקשות בשיר לא נענשות מעבר לחצי ניקוד" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'; לפי הקוד מצב השיר לא נשמר (code:src/game/h159/m-nisuch.js:99)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "לא צולם; code:src/game/h164/plan164.js:148 מוחק את שמירת האמצע בסיום — תקין" },
+        { "test_he": "ביטול מגע (pointercancel) לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 — ביטול = הרמה; אבל בשלב הניסוך זה גם 'מסיים' את המזיגה (code:src/game/h159/act-stations3.js:310)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין כד ואין יין בעולם: הספל הוא גליל חשוף והמילוי רק פס דו־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:290 (S.cup = A.cyl 12 צלעות), :334 (מילוי היין = A.rr על הקנבס)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg — ספל זעיר, אין כד, פס אדום בשפה השמאלית" }
+      ],
+      "child_impact_he": "הילד 'מטה כד' שלא קיים. הוא מסתכל על פס בצד המסך ולא על יין שזורם לספל.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "כד אמיתי (GLB מהכלים) ביד הכוהן שמוטה לפי הגרירה, זרם יין, ומפלס יין בתוך ספל כסף בגודל עבודה.",
+      "retest_he": "צילום pc/07: הכד מוטה, זרם נראה, המפלס עולה בספל עצמו.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב, בהליכה אל התחנה: גלגלת, כפתור ימני וחיצים/WASD לא עושים כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys[arrows|wasd|space].reacted=false moved=0 (phase=walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg, pc/04-right-drag.jpg, pc/06-after-keys.jpg — אותה תמונה בדיוק" }
+      ],
+      "child_impact_he": "בן 13 במחשב לוחץ חיצים ומגלגל — ושום דבר לא זז. הוא צריך לגרור בעכבר ג׳ויסטיק של טלפון.",
+      "systemic": true, "layer": "input", "shared_code": "twin.js (twin פעיל בכל חלון רוחבי ≥640, בלי גלגלת ובלי מקלדת); src/main.js:509",
+      "fix_he": "בשכבת ההליכה: WASD/חיצים להליכה, גלגלת לזום, כפתור ימני למבט — כשאין מגע.",
+      "retest_he": "בדיקות השליטה במחשב במצב walk: moved>0 בחיצים, zoomOut=true בגלגלת, lookAround=true בכפתור ימני.", "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון הכפתור הימני עושה את העבודה ולא מסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-113,158 — כל pointerdown נתפס, בלי בדיקת e.button; תפריט הדפדפן חסום" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:305-306 — claim מחזיר tilt/sign לכל אצבע" },
+        { "type": "code", "ref": "src/game/h109/director.js:413 onPtr מדלג על .h109-ui (הקנבס של act3d)" }
+      ],
+      "child_impact_he": "ילד שגורר בכפתור ימני כדי להסתכל — מטה את היין או 'נותן סימן' בטעות. כלל 61 (כפתור ימני מסתכל) לא מתקיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: e.button===2 לא נתפס בידי המשחקון ועובר למבט של הבמאי (lookCandidate).",
+      "retest_he": "בתוך המשחקון: גרירה ימנית מזיזה את המצלמה ולא משנה את מצב הניסוך.", "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת בתוך המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:283-362 — אין keydown; src/game/h109/director.js:399 רק Escape במבט על" }
+      ],
+      "child_impact_he": "שחקן מחשב היה מצפה לרווח = תקיעה, T/R/מקש למעלה = סודרין. במקום זה צריך לספור לחיצות עכבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h159/kit159.js:26 (stationAct בלי שכבת מקשים)",
+      "fix_he": "שכבת מקשים ב-stationAct: רווח החזקה = תקיעה, הקשה משולשת על רווח = תרועה, חץ למעלה = סודרין.",
+      "retest_he": "משחק שלם ברמה 1 במקלדת בלבד.", "needs_live": false
+    },
+    {
+      "title_he": "לחיצה אחת או שתיים נבלעות בשקט בשלב התשובה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:301 (רק n>=3 נספר), :315 (הקשה קצרה רק נאספת)" }
+      ],
+      "child_impact_he": "הילד לוחץ פעם אחת על המסך — לא קורה כלום, אין צליל ואין מילה. הוא חושב שהמשחק תקוע.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הקשה שלא הושלמה לתרועה מקבלת תגובה (נקישה קטנה + 'עוד…' או 'החזיקו לתקיעה').",
+      "retest_he": "הקשה בודדת בשלב answer: צליל ומילה תוך 100ms.", "needs_live": false
+    },
+    {
+      "title_he": "החפץ הפעיל זעיר ומחוץ למוקד; הרמז אומר 'ימין' והמילוי בשמאל",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg — ספל כ-20px ברוחב 1600; גוש אש בהיר באמצע; פס מילוי ב-x≈40-64" },
+        { "type": "code", "ref": "src/game/world/grid.js:2346 cam.pour eye [-60,33,24] — רחוק מדי לספל ברדיוס 0.35" }
+      ],
+      "child_impact_he": "העין לא יודעת לאן להסתכל: האצבע בצד ימין, המילוי בצד שמאל, והספל עצמו נקודה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "מצלמת מקרו לרגע המזיגה (כלל 16): הספל והכד לפחות 30% מהרוחב, המפלס על הספל עצמו.",
+      "retest_he": "pc/07: הספל והכד ≥30% מרוחב המסך.", "needs_live": false
+    },
+    {
+      "title_he": "המצלמה עפה ברגע ה'מושלם' של הניסוך, והמנסך שעליו מחכים בשוליים",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.stills: 07 cam [-60,33,24] → 08-hit [-56.87,..] → 15 [-43.12,..] באותו tGame של ה-juice perfect" },
+        { "type": "still", "ref": "pc/14-end-budget.jpg — הכוהן המנסך בשפה השמאלית בתוך זוהר, הספל לא בפריים" }
+      ],
+      "child_impact_he": "רגע ההצלחה נבלע בתנועת מצלמה. אחר כך צריך לחכות שהמנסך 'ישתחווה' — אבל הוא כמעט לא בפריים.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להשהות את המעבר עד אחרי ההבזק (≈0.6 ש׳), ומצלמת השיר שמכילה גם את המנסך וגם את הדוכן.",
+      "retest_he": "רצף פריימים סביב הניסוך: מצלמה עומדת 0.5 ש׳; בצילום התשובה המנסך שלם בפריים.", "needs_live": false
+    },
+    {
+      "title_he": "אפשר לעבור את השיר בלחיצות חוזרות או בהמתנה לכיתוב, ברמה 1 זה 3 כוכבים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nisuch.js:71-85 — תקיעה באמצע = 'nod' בלי עונש, והפרק עדיין 20" },
+        { "type": "code", "ref": "src/game/h159/m-nisuch.js:96 — רמה 1: 40+40+20 = 100/120 ≥ 0.8 → 3 כוכבים; src/game/h164/plan164.js:142 → עליית רמה" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:359 — 'נח על הקו: תקיעה!' מופיע ברגע המנוחה גם ברמה 3 שבה 'האוזן מובילה'" }
+      ],
+      "child_impact_he": "ילד גדול מגלה מהר שאפשר ללחוץ שוב ושוב, או פשוט לחכות לכיתוב. אין שום מיומנות של שמיעה או קריאת הגל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "תקיעה על נשימה או באמצע משפט עולה בניסיון (הפרק חוזר), ספירה של רמה 1 עם פרק 0 על הקשה סתמית; הכיתוב רק ברמה 1.",
+      "retest_he": "בוט שמקיש כל 0.3 ש׳ לאורך השיר: פחות מ-3 כוכבים בכל רמה.", "needs_live": false
+    },
+    {
+      "title_he": "השתחוות המנסך (הסימן לסודרין) לא קורית בעולם — רק אימוג׳י",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:338 — '🙇' מצויר על הקנבס; אין קוד שמשנה את תנוחת S.k (שורות 291-303)" }
+      ],
+      "child_impact_he": "הכלל המרכזי ('רק כשהמנסך שוחה') לא נראה בעולם. הילד מחכה לאימוג׳י, לא מסתכל על הכוהן.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "אנימציית שחייה של הדמות המנסכת, בפריים, והסימן מגיע ממנה.",
+      "retest_he": "צילום בשלב answer אחרי 0.6 ש׳: הכוהן כפוף בעולם.", "needs_live": false
+    },
+    {
+      "title_he": "הלויים קופצים כולם למעלה ולמטה (ריחוף ושקיעה) במקום לשיר",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:302 — position.y = FL+0.8 ± 0.1·sin(6t)" }
+      ],
+      "child_impact_he": "שמונה דמויות מרחפות ושוקעות יחד. נראה כמו באג ולא כמו שירה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "אנימציית שירה/נשימה של הדמות (חזה, ראש, ידיים) והרגליים על הדוכן.",
+      "retest_he": "בדיקת ריחוף אוטומטית בשלב השיר: כפות הרגליים על הדוכן.", "needs_live": true
+    },
+    {
+      "title_he": "המזיגה בלי סיכון: הטיה קטנה ממלאת לאט והחלון מושג תמיד",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nisuch.js:40 — fill += a·dt·0.45, סף a>0.05; חלון 0.86–1.04" }
+      ],
+      "child_impact_he": "גרירה של 8 פיקסלים ממלאת לאט מאוד, ואז קל לעצור בדיוק. אין סיבה להטות באמת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "קצב זרימה לא ליניארי (הטיה קטנה = טפטוף שנעצר), או שיין נשפך מהשפה בהטיה גדולה מדי ובקטנה מדי לא זורם.",
+      "retest_he": "בוט עם הטיה מינימלית לא מקבל 40.", "needs_live": false
+    },
+    {
+      "title_he": "אחרי המשחקון נשאר דיסק יין אדום מרחף בלי ספל",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/world159.js:22 — Cylinder 0.36×0.06 בגובה TOP+0.56 בנקודת הספלים" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:183 — הספל של המשחקון (act-stations3.js:290) נמחק בסוף; אין ספל קבוע בעולם (חיפוש בקוד)" }
+      ],
+      "child_impact_he": "כשהוא חוזר לראות מה עשה — עיגול אדום תלוי באוויר על המזבח.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "שני ספלי כסף קבועים בעולם בקרן, והיין בתוכם.",
+      "retest_he": "צילום מזום אחרי סיום ואחרי טעינה: ספל ויין בתוכו, בלי ריחוף.", "needs_live": false
+    },
+    {
+      "title_he": "רענון או יציאה באמצע השיר מוחקים את כל השיר; שמירה רק בתוך משמרת",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-nisuch.js:99 snapshot רק ב-phase 'call'; src/game/h164/plan164.js:122 mid מחזיר null בלי st.shift" }
+      ],
+      "child_impact_he": "ילד שעזב באמצע פרק 3 ברמה 3 מתחיל מהקריאה של הממונה.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h157/kit157.js:74",
+      "fix_he": "snapshot גם אחרי הרצף ואחרי כל פרק (pi, pts).",
+      "retest_he": "רענון בפרק 2: חוזרים לפרק 2 עם אותו ניקוד.", "needs_live": false
+    },
+    {
+      "title_he": "משחק חוזר מוסיף כוכבים בכל פעם — אפשר לחלוב את רמה 1",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:137-141 — st.stars += stars בכל סיום" }
+      ],
+      "child_impact_he": "יחד עם עקיפת השיר: ילד צובר כוכבים בלי לשחק באמת.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h164/plan164.js:141",
+      "fix_he": "כוכבים רק על שיפור שיא (best) או מופחתים בחזרה לרמה שכבר הושלמה.",
+      "retest_he": "5 משחקים חוזרים ברמה 1: סך הכוכבים עולה רק בשיפור.", "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע (pointercancel) בזמן המזיגה נספר כמזיגה גמורה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 pointercancel → up; src/game/h159/act-stations3.js:310 up → stopPour()" }
+      ],
+      "child_impact_he": "מעבר חלון או שיחה נכנסת באמצע מזיגה 'מסיימים' אותה בציון חלקי.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel משחרר בלי לנקד (המזיגה נשארת פתוחה).",
+      "retest_he": "ביטול מגע בזמן tilt: phase נשאר pour.", "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: בטלפון 1.1 מיליון משולשים (פי 2.2 מהתקציב), במחשב קריאות ציור מוכפלות בזמן המשחקון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load play-mid: calls=304, triangles=1105312 (תקציב 300 / 500K)" },
+        { "type": "measure", "ref": "profiles.pc.load: ready calls=263 tris=2365712 → play-mid calls=517 tris=2143320" }
+      ],
+      "child_impact_he": "ייתכן גמגום בטלפון אנדרואיד זול. לא נמדד במכשיר.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h157/kit157.js:13 (9 דמויות Meshy במשחקון) + העולם",
+      "fix_he": "LOD לדמויות הלויים ולעולם הרחוק; מדידה במכשיר אמיתי.",
+      "retest_he": "renderer.info בטלפון ≤300 קריאות, ≤500K משולשים; FPS במכשיר.", "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מבנה המצבים במודל נקי וקבוע (בלי מזל), אין שגיאות קונסול, והקבוצה של המשחקון יורדת מהעולם בסוף (act3d.js:180-186).",
+    "worst": "במחשב אין שליטה של מחשב: בהליכה גלגלת, חיצים וכפתור ימני מתים; בתוך המשחקון הכפתור הימני עושה עבודה ולא מסתכל, ולחיצה בודדת נבלעת. והשיר עובר בלחיצות חוזרות.",
+    "prototype": "אין כד; הספל גליל חשוף; היין רק פס בצד; ההשתחוויה רק אימוג׳י; הלויים קופצים; אחרי הסיום דיסק יין מרחף.",
+    "needs_live": [
+      "האם הגלגלת בתוך המשחקון באמת יוצאת למבט על וחוזרת בלי לאבד את שלב השיר",
+      "האם X.shot במעבר שלב מושך את המצלמה כשהשחקן בזום החוצה",
+      "תחושת ההטיה (140px = הטיה מלאה) בעכבר",
+      "קצב השיר ואם הנשימה מול סוף הפרק נשמעים שונים",
+      "FPS בטלפון עם 1.1M משולשים",
+      "רמות 2 ו-3 לא צולמו (row time budget) ומצב הסיום לא צולם"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הלויים על הדוכן מוצגים בדמויות של כוהנים (kohen-shura / naar-kehuna) כי הגלימה בהירה",
+      "rule_or_source": "תמיד ז, ג: 'ודברו הלויים בשיר' — הלויים אינם כוהנים; src/game/h157/kit157.js:18-19 בוחר דמות כוהן לפי בהירות הגלימה, act-stations3.js:292",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת הניסוך עובדת מבחינת מצבים ואין בה שגיאות, אבל במחשב השליטה היא של טלפון: אין מקלדת, הכפתור הימני עושה עבודה ולא מסתכל, ולחיצה בודדת נבלעת. השיר נעקף בלחיצות חוזרות (ברמה 1 עדיין 3 כוכבים), ואין כד ויין בעולם — רק פס. לא מאושר."
+}

@@ -6,17 +6,24 @@
  * Free mode (rule 54): the model's open() offers every open work as a stake; he walks to one. The opening (§1.1, once, 15 s) is the
  * pack's before(null) film: the gold drawing of the ring lights round the courts, the camera comes down to the first beam's place.
  * The world (world3.js) is drawn from the save every 0.5 s and after every act. The work links: every plan id (#gvul1 … #hishtachavaya). */
-import { PLAN3, create3 } from './plan3.js';
-import { GVUL_ACT } from './act-gvul.js';
+import { BOOK } from '../world/grid.js';
+import { withGhost, ghostFence, goldMat } from '../olam/ghost.js';   // ── havana ── ── /havana ──
+import { PLAN3, create3 } from './plan3.js'; import { GADER } from './gader-on.js';
+import { GVUL_ACT } from './act-gvul.js'; import { GADER_ACT } from './act-gader.js';   // ── gader ──
 import { OT_ACT } from './act-ot.js';
-import { MAALOT_ACT } from './act-maalot.js';
+import { MAALOT_ACT } from './act-maalot.js'; import { MADREGOT_ACT } from './act-madregot.js'; import { MADREGOT } from './madregot-on.js';   // ── madregot ──
 import { HISH_ACT } from './act-hish.js';
 import { initWorld3, syncWorld3, frameWorld3, holesSync, keepRing3, W3 } from './world3.js';
 import { B3 } from './ring.js';
 
 let syncT = 0;
+// ── havana ── (ירון 23.12: understand from the world what is built: the whole soreg round the Mount as a low gold outline, 10 tefachim
+// high (Middot 2:3), while the boundary work runs: each beam he aims is a piece of THIS ring) ── /havana ──
+const soregGhost = (X) => { const T = X.THREE, [x0, z0, x1, z1] = BOOK.s03.ring; let y = 0; try { y = +X.ground((x0 + x1) / 2, z1) || 0; } catch (e) { y = 0; } return ghostFence(T, goldMat(T, 0.35), x0, z0, x1, z1, y, y + 10 / 6, 0.6); };
+const OLD_GVUL = withGhost(GVUL_ACT, soregGhost), isG = (m) => !!m && (m.kind === 'gad' || (!!m.gad && m.kind !== 'ev'));
 const ACTS3 = {
-  gvul: GVUL_ACT, ot: OT_ACT, maalot: MAALOT_ACT, hish: HISH_ACT,
+  gvul: { ...OLD_GVUL, ...(GADER ? { title: 'בונים את גדר הסורג' } : {}), walkLine: (m) => (isG(m) ? GADER_ACT : OLD_GVUL).walkLine(m), stand: (m) => (isG(m) ? GADER_ACT : OLD_GVUL).stand(m), make: (m, X) => (isG(m) ? GADER_ACT : OLD_GVUL).make(m, X) },   // ── gader ── (no golden shadow over the real fence: he saw the beams behind it)
+  ot: OT_ACT, maalot: MADREGOT ? MADREGOT_ACT : MAALOT_ACT, hish: HISH_ACT,
   __init(X) { initWorld3(X); try { if (X.M) syncWorld3(X, X.M.st); } catch (e) { /* */ } },
   __frame(dt, X) {
     frameWorld3(dt, X);
@@ -37,8 +44,8 @@ function opening(X, M) {
     X.shot([cx + 40, 330, 160], [cx, 0, 0], 0.01);
     try { X.play('rise'); } catch (e) { /* */ }
     setTimeout(() => { X.shot([L.x1 + 70, 120, -150], [L.x1, 0, -40], 3.2); }, 3200);
-    setTimeout(() => { try { X.line('המוט הראשון: שתי אמות מעבר לפינה הצפונית־מזרחית', 0); } catch (e) { /* */ } X.shot([L.x1 + 16, 9, -110], [L.x1, 2, -93.5], 2.6); }, 6800);
-    setTimeout(() => { X.shot([L.x1 + 8, 4, 22], [L.x1, 1.4, -20], 2.4); try { X.line('ומכאן: עין אחת, בתחילת הקורה הראשונה', 0); } catch (e) { /* */ } }, 10400);
+    setTimeout(() => { try { X.line('הגדר תקיף את כל העזרות, מפינה לפינה', 0); } catch (e) { /* */ } X.shot([L.x1 + 16, 9, -110], [L.x1, 2, -93.5], 2.6); }, 6800);
+    setTimeout(() => { X.shot([L.x1 + 8, 4, 22], [L.x1, 1.4, -20], 2.4); try { X.line('ומכאן מתחילים: חוט ישר ושקע ראשון', 0); } catch (e) { /* */ } }, 10400);
     setTimeout(() => { on = false; if (gold) gold.opacity = 0.8; try { X.line('', 0); } catch (e) { /* */ } res(); }, 13600);
   });
 }
@@ -69,6 +76,7 @@ export function makePack3() {
     /** a finished stage 03 after a reload, or under a later stage's page: the ring drawn from the save (G.h145), the old soreg cut */
     rest(X, M) { keepRing3(X, M.st); },
     unitEnd(m, M) {
+      if (m.kind === 'gad' && m.part === 3) return { title: 'הגדר עומדת', sub: 'סורג גבוה עשרה טפחים (מידות ב, ג)', bonus: 'הגדר' };
       if (m.kind === 'close') return { title: 'הטבעת נסגרה', sub: 'הסורג שלם סביב העזרות', bonus: 'הטבעת נסגרה' };
       if (m.kind === 'pair' && m.pair === 5) return { title: 'שתים עשרה המעלות', sub: 'רום מעלה חצי אמה ושלחה חצי אמה', bonus: 'המעלות' };
       void M; return null;

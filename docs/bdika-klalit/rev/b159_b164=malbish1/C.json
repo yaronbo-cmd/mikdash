@@ -1,0 +1,112 @@
+{
+  "row": "b159:b164=malbish1", "reviewer": "C", "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "", "tests": [
+      { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:107 (מכנסיים וכתונת לפי אותו גובה, מגבעת תמיד M); בחירה בדידה מתוך 3 מידות, בלי מיקום או דיוק" },
+      { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שורת הוראה של 15 מילים); code:src/game/h159/act-lishkot3.js:87" },
+      { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:98-101,121 (קווי המנוקד בקנה מידה אחר מהבגד, אז אין דרך לדייק: ניחוש ואז 'גדול/קטן מדי'); code:src/game/h159/m-lishkot3.js:118" },
+      { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (חזרה דרך התחנה בעולם; לא צולם)" },
+      { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:107 (הכתונת חוזרת על החלטת המכנסיים; המגבעת בלי החלטה)" }
+    ] },
+    "2": { "score": 4, "na_reason_he": "", "tests": [
+      { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:80,91 (הבגד נצייר מתחת לאצבע בכל פריים; בלי צליל בהרמה)" },
+      { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:76-84" },
+      { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:83 (צליל pop + הבגד מופיע על הצללית) — חלש: אותו pop של ממשק" },
+      { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:119 (ציון רק לכהן שלם, לא לבגד); code:src/game/h139/act3d.js:80 (המילה 'מדויק!' ולא 'מושלם!')" },
+      { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79; code:src/game/h159/kit159.js:47" },
+      { "test_he": "האפקט במקום הפעולה ולא מכסה אותה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:73,86 (ניצוצות והמילה בנקודת עולם MB, אבל הפעולה על צללית דו־ממדית בפינה); still:pc/07-play-early.jpg" }
+    ] },
+    "3": { "score": 1, "na_reason_he": "", "tests": [
+      { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg; code:src/game/h159/act-lishkot3.js:96-126 (צללית ובגדים ממלבנים מעוגלים על קנבס)" },
+      { "test_he": "חומרים נבדלים (פשתן מול אבנט צבוע)", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:118 (צבע שטוח לכל בגד)" },
+      { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (מכנסיים = מלבן לבן); code:src/game/h159/act-lishkot3.js:74 (עמוד מדידה = box)" },
+      { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אריחי הבגדים סמלים קטנים; מכנסיים = שני מלבנים)" },
+      { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:phone/05-play-early.jpg (אין כהן תלת־ממדי ואין עמוד בפריים, רק מדרגות); code:src/game/h159/act-lishkot3.js:74-75" }
+    ] },
+    "8": { "score": 3, "na_reason_he": "", "tests": [
+      { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:103-104 (רק מספר הכהנים 1/2/3 והזזת מידת המותניים ברמה 3)" },
+      { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:93,100 (קווי מנוקד וסדר בהוראה בכל רמה)" },
+      { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+      { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:103-120" }
+    ] },
+    "11": { "score": 4, "na_reason_he": "", "tests": [
+      { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:76-80 (אין צליל בהרמת בגד)" },
+      { "test_he": "צליל ייחודי להצלחה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:83 ('pop' — אותו צליל ממשק, src/game/audio.js:367); code:src/game/h139/act3d.js:30 (אין קול malbish ב-VOICE)" },
+      { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:890 (perfect ting דרך X.quick, רק לכהן שלם)" },
+      { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:83 ('thud')" },
+      { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect fanfare) ; starPop ב-ready act-lishkot3.js:86" },
+      { "test_he": "אין הצטברות / יש השתקה", "result": "unknown", "evidence": "guess (מערכת הצליל המשותפת; עוצמה דורשת בדיקה חיה)" }
+    ] },
+    "14": { "score": 3, "na_reason_he": "", "tests": [
+      { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h158/kit158.js:8 (visitOf מחליף מידות כהנים); code:src/game/h159/world159.js:24 (כהן עוזר גנרי בתחנה, לא הכהן שהולבש)" },
+      { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h159/m-lishkot3.js:7 (result: כוכבים בלבד, אין שיא או תוצאה שנשמרת מהאיכות)" }
+    ] }
+  },
+  "findings": [
+    { "title_he": "כל העבודה היא ציור דו־ממדי: צללית ומלבנים במקום כהן ובגדים", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "still", "ref": "pc/09-end-budget.jpg" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:96-126" } ],
+      "child_impact_he": "הילד מלביש בובת נייר שחורה במלבנים בפינת המסך. המכנסיים הם מלבן לבן. אין בד, אין קפלים, אין כהן אמיתי.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js:13 (panel) + src/game/h139/act3d.js:153 (קנבס העל)",
+      "fix_he": "להלביש את דמות Meshy עצמה בעולם: בגדי GLB (מכנסיים, כתונת, אבנט, מגבעת) שנגררים אל הגוף ונצמדים אליו, באורך שנראה על הגוף.",
+      "retest_he": "צילום טלפון באמצע הלבשה: הבגד על כהן תלת־ממדי, מזוהה ב-800×360.", "needs_live": false },
+    { "title_he": "בעולם אין כהן ואין עמוד מדידה בפריים: המצלמה מראה רק מדרגות", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:74" }, { "type": "code", "ref": "src/game/world/grid.js:2352" }, { "type": "guess", "ref": "הכהן כנראה שקוע בתוך המדרגות או מחוץ לפריים" } ],
+      "child_impact_he": "העולם ברקע הוא מדרגות ריקות. אין קשר בין מה שהילד עושה לבין המקדש. הכהן שאמור לעמוד ליד העמוד לא נראה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק את כתובת malbish ואת גובה הרצפה שם; להעמיד את הכהן והעמוד על משטח אמיתי במרכז השליש השמאלי של המצלמה.",
+      "retest_he": "צילום play-early: כהן שלם ועמוד מדידה גלויים, 30% מהרוחב.", "needs_live": false },
+    { "title_he": "'מתאים לקווים המנוקדים' לא אפשרי: הבגד והקווים בקנה מידה שונה", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:98-101 (קווים לפי גובה הצללית)" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:120-121 (הבגד 44–68px בגרירה, 0.48 באריח)" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:96 (גובה הצללית 150 בטלפון, 320 במחשב)" } ],
+      "child_impact_he": "במחשב כל מכנסיים קצרים מהקווים, בטלפון גם הקטנים נראים ארוכים. הילד לא יכול להשוות, אז מנחש S/M/L ומתקן לפי 'גדול מדי' או 'קטן מדי'. זה ניחוש, לא כישור.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לצייר את הבגד הנגרר באותו קנה מידה של הצללית, כך שמעל הגוף רואים מיד אם הוא קצר או נגרר, לפני השחרור.",
+      "retest_he": "בשני המכשירים: גרירת כל אחת משלוש המידות מעל הכהן; רק אחת חופפת לקווים.", "needs_live": false },
+    { "title_he": "מעט החלטות: הכתונת חוזרת על המכנסיים, המגבעת תמיד M, הסדר כתוב", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-lishkot3.js:107" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:87" }, { "type": "code", "ref": "src/game/h159/m-lishkot3.js:103" } ],
+      "child_impact_he": "ברמה 1 יש כהן אחד: חמש גרירות והחלטה אמיתית אחת או שתיים. נגמר לפני שמתחיל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גובה ומותניים נפרדים לכל בגד (כתונת לפי גובה, מכנסיים לפי ירך), מגבעת לפי ראש; תור כהנים של ממש; סדר שהילד זוכר ולא קורא.",
+      "retest_he": "ספירת החלטות לכהן: 4 החלטות שונות; ברמה 1 לפחות 3 כהנים.", "needs_live": false },
+    { "title_he": "הרמות נבדלות רק במספר הכהנים", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-lishkot3.js:103-104" }, { "type": "measure", "ref": "levels[*].skipped='row time budget'" } ],
+      "child_impact_he": "רמה 3 היא אותה רמה 1 שלוש פעמים. אין כלל חדש והעזרה (קווים, סדר כתוב) לא יורדת.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h159/m-lishkot3.js (אותה תבנית ב-chotamot ו-avtinas)",
+      "fix_he": "רמה 2: בלי קווים מנוקדים, מודדים בעמוד; רמה 3: כהן עם בגד קרוע שצריך לזהות ולהחליף רק אותו, או כהן גדול עם בגדים אחרים.",
+      "retest_he": "צילומי רמות 2 ו-3 שמראים כלל חדש וירידה בעזרה.", "needs_live": false },
+    { "title_he": "התגובה לא במקום הפעולה, ואין 'מושלם!' לבגד", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:73,86" }, { "type": "code", "ref": "src/game/h139/act3d.js:80" }, { "type": "code", "ref": "src/game/h159/m-lishkot3.js:119" } ],
+      "child_impact_he": "בגד נכון מקבל רק 'פופ' קטן. הניקוד, הניצוצות והמילה 'מדויק!' באים רק אחרי ארבעה בגדים, ובאמצע המסך על המדרגות, רחוק מהצללית.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:75-83 (A.drain בנקודת העולם A.at)",
+      "fix_he": "הבזק זהב ו'מושלם!' על הבגד עצמו בכל הלבשה נכונה בניסיון הראשון; עיגון האפקט לנקודת המסך של הפעולה במשחקוני קנבס.",
+      "retest_he": "רצף פריימים סביב בגד נכון: הבזק, מילה וצליל תוך 100ms ליד הכהן.", "needs_live": false },
+    { "title_he": "אין צליל להרמה, וההצלחה היא צליל הממשק הכללי", "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:76-83" }, { "type": "code", "ref": "src/game/audio.js:367" }, { "type": "code", "ref": "src/game/h139/act3d.js:30" } ],
+      "child_impact_he": "הרמת בגד שקטה, והלבשה נשמעת כמו לחיצה על כפתור. אין רשרוש בד ואין קשירת אבנט.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h139/act3d.js:30 (VOICE רק לשלב 0)",
+      "fix_he": "רשרוש בהרמה, צליל לבישה לכל בגד, קשירה לאבנט, וקול מלביש לסיום כהן.",
+      "retest_he": "יומן צלילים: שמות שונים להרמה, הלבשה, טעות וסיום.", "needs_live": false },
+    { "title_he": "התוצאה לא נשארת בעולם: הכהן שהולבש לא מופיע", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/world159.js:24" }, { "type": "code", "ref": "src/game/h159/act-lishkot3.js:75 (הכהן התלת־ממדי רק נמתח בגובה וברוחב ולא לובש דבר)" } ],
+      "child_impact_he": "אין מה לראות אחר כך ואין שיא לשבור. ביקור שני הוא אותו משחק עם מידות אחרות.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "הכהנים שהולבשו חוזרים לתחנות שלהם בבגדים שנבחרו (כולל טעות 'גדול מדי' שרואים), ומונה כהנים שהלבשתי.",
+      "retest_he": "טעינה מחדש וזום החוצה: הכהנים שהולבשו בעולם.", "needs_live": false },
+    { "title_he": "שלב הפתילות הוא בחירה של שני צדדים עם התשובה בהוראה", "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:79,84,87" } ],
+      "child_impact_he": "כל נגיעה מרימה 'בגד בלוי', ומשחררים בצד ימין. אין מה לחשוב.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להראות את הבגד הקרוע עצמו (k.torn קיים ולא בשימוש) ולתת לפרק אותו לחוטים או לבחור מה מתאים לפתילה.",
+      "retest_he": "בשלב הפתילות רואים איזה בגד נקרע.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הרעיון טוב: מידה לפי הגוף וסדר לבישה מהמקורות, ובסוף הבלוי לפתילות. גם התגובה המילולית לטעות ברורה ('גדול מדי: נגרר').",
+    "worst": "אי אפשר להתאים לקווים כי הבגד והקווים בקנה מידה שונה, אז זה ניחוש מתוך שלוש. והכול על צללית שטוחה, בלי כהן בעולם.",
+    "prototype": "כל המשחקון: צללית שחורה, מלבנים כבגדים, רשת אריחים בפינה, ומדרגות ריקות ברקע.",
+    "needs_live": ["האם ילד ירצה לחזור", "האם הכהן התלת־ממדי שקוע במדרגות או רק מחוץ לפריים", "נוחות הגרירה מהאריחים בטלפון", "עוצמת הצלילים", "מראה רמות 2 ו-3 (לא צולמו)"]
+  },
+  "sources_flags": [
+    { "claim_he": "כל בגד קרוע (גם כתונת או מגבעת) הולך לסל הפתילות, אבל המקור מזכיר מכנסיים ואבנטים", "rule_or_source": "סוכה ה, ג: \"מבלאי מכנסי כהנים ומהמייניהן\"", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה היא בחירת מידה וסדר, אבל הרמז החזותי לא עובד כי הבגד והקווים בקנה מידה שונה, אז זה ניחוש. הכול מצויר כצללית ומלבנים בפינה, והעולם ברקע ריק מכהן. רמות שונות רק במספר הכהנים, והתגובה וההצלחה חלשות ולא במקום הפעולה."
+}

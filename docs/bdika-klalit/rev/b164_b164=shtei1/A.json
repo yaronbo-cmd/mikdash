@@ -1,0 +1,578 @@
+{
+ "row": "b164:b164=shtei1",
+ "reviewer": "A",
+ "itemType": "skill",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:131-160 (עריבה, לוח, בצק וכבשים מצוירים על קנבס שטוח מעל העולם) | still:phone/07-hit.jpg"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:22-23 (כפתור r=44/36 ועוד 10 פיקסלים לפגיעה) | code:src/game/h164/act-moadim.js:92 (פינה ברדיוס 48)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:99 + :134 (העריבה זזה 1:1 עם האצבע)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:90 (בשלב העיצוב אצבע בכל חצי מסך משנה אורך או רוחב: צביטה משנה את הבצק) | code:src/game/h139/act3d.js:107-113"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:157 (pointercancel מטופל כמו הרמה)"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:71 (בטלפון טפח = 16.7px, קרן תקינה = גרירה של 11.7px ±2.2px) | measure:profiles.phone.play.scriptLog W=800 H=360"
+    },
+    {
+     "test_he": "אין כפתורי צד",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:139,159,160 (ללוח / הנחתי / לתנור בצד ימין) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/07-hit.jpg (הלוח הדו־ממדי מכסה את הכוהן; שלוש שכבות טקסט למעלה)"
+    }
+   ]
+  },
+  "7": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:128 (12 מילים בשלב הראשון) | still:phone/05-play-early.jpg (גם שורת משנה וגם שורת רמז)"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, בלי A.hand) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "still:phone/05-play-early.jpg (אין שום הדגמה)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:139 (כפתור ללוח פועם כל הזמן גם כשהבצק לא תפח) | code:src/game/h164/m-moadim.js:38 (אין סימון לגובה 'תפח')"
+    },
+    {
+     "test_he": "10 השניות הראשונות: ברור לאן הולכים",
+     "result": "fail",
+     "evidence": "still:phone/01-open.jpg, still:phone/03-pinch-zoom-out.jpg (התחנה מחוץ למסך, התווית חתוכה) | measure:profiles.phone.ready.signal=timeout, state.phase=walk"
+    }
+   ]
+  },
+  "9": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:104,113 (קרן קצרה/קרועה: לא מצויר כלום, רק הודעה) | code:src/game/h139/act3d.js:151 (הודעה נעלמת אחרי 1.4 שניות)"
+    },
+    {
+     "test_he": "ברור לאן לתקן",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:111-112 (הבצק מול הלוח: גולש או חסר נראה בעין) | code:src/game/h164/m-moadim.js:62-63"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-moadim.js:50,58,71 (אחרי טעות חוזרים לאותו צעד בלי ניווט)"
+    },
+    {
+     "test_he": "בלי לחץ זמן",
+     "result": "fail",
+     "evidence": "code:src/game/h164/m-moadim.js:38,47-51 + src/game/h164/act-moadim.js:85 (הבצק תופח לבד מרגע הנחיתה: בשל אחרי 4.8 שניות, קורס אחרי 6.5; חלון של 1.7 שניות) | code:src/game/h139/act3d.js:171"
+    },
+    {
+     "test_he": "בלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h164/m-moadim.js:3,34 (40/20/10, לא יורד מתחת לאפס)"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:71,104 + m-moadim.js:71 (בטלפון כמעט אי אפשר להצליח בקרן: נעילה רכה) | guess (דורש בדיקה חיה)"
+    },
+    {
+     "test_he": "רגע הכישלון צולם",
+     "result": "unknown",
+     "evidence": "measure:profiles.*.play.timedOut=true, ended=false; אין צילום של טעות"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/05-play-early.jpg | code:src/game/h139/act3d.js:121 (direction rtl)"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות 10.5px, 'עד כאן בנוי המשחק' 11px) | code:src/game/h139/act3d.js:177 (רמז ארוך מתכווץ עד 11px) | code:src/game/h164/act-moadim.js:27 (שורת המשנה עד 11px)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "fail",
+     "evidence": "still:phone/07-hit.jpg (הודעה זהובה דוהה על רצפה בהירה, חופפת לפס הרמז)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:110-125 (כל הודעה כתובה במילים)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:136 (בועות פועמות, לא מהבהבות) | code:src/game/h160/kit160.js:22"
+    },
+    {
+     "test_he": "טקסט לא חתוך ולא חופף",
+     "result": "fail",
+     "evidence": "still:phone/03-pinch-zoom-out.jpg ('שבועות: שתי ה' חתוך) | still:phone/05-play-early.jpg (פס 'השלב הבא' נראה מאחורי שורת המשנה) | measure:profiles.phone.hud.tightGaps צוותים/מסך הבית overlap=true"
+    }
+   ]
+  },
+  "15": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:128 (מונחים: עריבה, תפח, מרכז כובד, מוליך/מביא) | still:phone/05-play-early.jpg"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h164/act-moadim.js:131-160 (אין המחשה לטפח, לקרנות, לעריבה או לכיווני ההנפה) | code:src/game/h162/kit162.js:29 ('מוליך' = החלקה שמאלה, לא מוסבר)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:78-160 (אין)"
+    },
+    {
+     "test_he": "בלי הפחדה ובלי מסר מניפולטיבי",
+     "result": "pass",
+     "evidence": "code:src/game/h164/act-moadim.js:108-125"
+    },
+    {
+     "test_he": "טקסט לילד בלי הודעות פיתוח",
+     "result": "fail",
+     "evidence": "still:phone/01-open.jpg ('עד כאן בנוי המשחק / השלב הבא: חנוכת הבית (בבנייה)')"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "בטלפון כמעט אי אפשר למשוך קרן נכונה",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:71"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:104"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:38,71"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.play.scriptLog W=800 H=360"
+    }
+   ],
+   "child_impact_he": "בטלפון טפח הוא 16.7 פיקסלים. קרן נכונה היא גרירה של 12 פיקסלים בערך, עם סטייה של 2 פיקסלים בלבד. אצבע של ילד זזה יותר מזה. כמעט כל משיכה טבעית נותנת 'הקרן נקרעה', שוב ושוב.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לחשב את גודל הלוח לפי רוחב המסך בטלפון (לוח של 60% מהרוחב לפחות), ולמדוד את הקרן לפי גודל בפיקסלים קבוע (למשל 40–70 פיקסלים) ולא לפי טפח מוקטן.",
+   "retest_he": "בטלפון 800×360: עשר משיכות של ילד (גרירה 30–80 פיקסלים) בפינה. לפחות שבע מצליחות כשמכוונים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "כל העבודה מצוירת על קנבס שטוח מעל העולם, עם כפתורי צד",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:131-160"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:86"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:144"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-hit.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "הילד לא נוגע בבצק ובתנור שבעולם. הוא גורר מלבן חום דו־ממדי, לוחץ על כפתורי 'ללוח', 'הנחתי' ו'לתנור' בצד. התנור בעולם הוא קובייה חומה, הכבשים ברמה 3 הם אימוג'י. הלוח השטוח מכסה את הכוהן.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h160/kit160.js:34 (stationAct: הציור כולו בקנבס act3d)",
+   "fix_he": "לבנות עריבה, בצק, לוח ותנור תלת־ממדיים בעולם ולגעת בהם עצמם. להחליף את כפתורי הצד במחווה על החפץ (משיכת העריבה החוצה מהתנור, הנחה בהקשה על הלוח).",
+   "retest_he": "צילום טלפון בכל שלב: אין צורה שטוחה, אין כפתור צד, הכוהן נראה שלם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "השעון החבוי: הבצק קורס תוך 6.5 שניות מהכניסה",
+   "dim": 9,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:38"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:47-51"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:85"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:171"
+    }
+   ],
+   "child_impact_he": "ברגע שהמצלמה נוחתת הבצק מתחיל לתפוח. במרחק ההתחלתי הוא בשל אחרי 4.8 שניות וקורס אחרי 6.5. הילד עוד קורא שתי שורות ארוכות, ואז שומע 'קרס' ומקבל ציון נמוך בלי להבין מה עשה. אין קו שמראה מתי 'תפח'.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "שהתפיחה תתחיל רק אחרי המגע הראשון בעריבה. ברמה 1 לסמן בעריבה קו 'תפח' (צל של היעד), ולהאט מאוד את הקריסה. ההבהוב לפני הקריסה יהיה ארוך ונראה.",
+   "retest_he": "ילד שלא נוגע 15 שניות: הבצק לא קורס. בצילום רואים את קו ה'תפח'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "10 השניות הראשונות: הליכה בלי כיוון, התחנה מחוץ למסך",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/03-pinch-zoom-out.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.ready.signal=timeout, state.phase=walk"
+    }
+   ],
+   "child_impact_he": "הילד נכנס לקישור של שתי הלחם ורואה כוהן על רצפה. השורה אומרת רק 'העזרה · שבועות'. התנור לא במסך, והתווית של התחנה חתוכה בקצה השמאלי. צריך לנחש שהאייקון 🥖 הוא מצפן.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h164/kit164.js:11 (walkLine)",
+   "fix_he": "שורת הליכה עם פועל: 'לכו אל התנור'. חץ בעולם אל התחנה, והתחנה בתוך הפריים או מעבר אוטומטי אליה בכניסה מקישור.",
+   "retest_he": "צילום טלפון בשנייה 3: רואים את היעד או חץ ברור אליו, והשורה אומרת מה לעשות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההוראה ארוכה, בלי יד ובלי הדגמה",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:128"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:38"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-hit.jpg"
+    }
+   ],
+   "child_impact_he": "שלוש שורות טקסט למעלה (משנה, רמז, הודעה). ילד בן 9 לא יודע מה זה 'עריבה', ש'שמאל' זה חצי המסך השמאלי, ולמה צריך 'ללוח'. אין יד שמראה את הגרירה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h160/kit160.js:38 (רמז טקסט בלבד, בגלים 4–8 אין יד)",
+   "fix_he": "שורה של עד 5 מילים לכל שלב ויד מונפשת שגוררת את העריבה, מותחת את הבצק ומושכת פינה. היד נעלמת אחרי מגע נכון.",
+   "retest_he": "ילד שלא קרא: מצליח בצעד הראשון עד הניסיון השלישי. בצילום: יד אחת ושורה אחת.",
+   "needs_live": true
+  },
+  {
+   "title_he": "כפתור 'ללוח' פועם כל הזמן ומזמין טעות",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:139"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:22"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:56"
+    }
+   ],
+   "child_impact_he": "הכפתור פועם כאילו עכשיו התור שלו, עוד לפני שהבצק תפח. ילד לוחץ, שומע 'עוד דחוס' ומקבל טעות.",
+   "systemic": false,
+   "layer": "hud",
+   "shared_code": null,
+   "fix_he": "להעביר live=false עד שהבצק בשל, ורק אז להפעיל פעימה.",
+   "retest_he": "צילום שלב התפיחה בהתחלה: הכפתור כבוי. ברגע הבשלות: פועם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טעות בקרן לא משאירה סימן, ההודעה נעלמת תוך 1.4 שניות",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:104,113"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:151"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-hit.jpg"
+    }
+   ],
+   "child_impact_he": "הילד מושך, והקרן פשוט לא מופיעה. רק משפט זהוב דוהה שעולה אל פס הרמז ונבלע בו. הוא לא יודע אם משך יותר מדי או פחות מדי, ואם בכלל נגע בפינה (משיכה קטנה מחצי אצבע לא עושה כלום, בשקט).",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h139/act3d.js:151 (pop חי 1.4 שניות, 20px)",
+   "fix_he": "להראות בעולם קרן קרועה או קצרה לרגע, עם קו רפאים של האורך הנכון, ולהשאיר הודעת תיקון 3 שניות מתחת לאזור העבודה.",
+   "retest_he": "רצף פריימים אחרי קרן שגויה: רואים את הקרן הלא נכונה ואת היעד לפחות 2 שניות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הלוח והבצק קטנים מאוד בטלפון",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:71"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:56,60-64"
+    },
+    {
+     "type": "still",
+     "ref": "phone/07-hit.jpg"
+    }
+   ],
+   "child_impact_he": "הלוח הוא 117×67 פיקסלים (15% מרוחב המסך), והבצק בהתחלה 33×25. האצבע מכסה אותו. כדי לעמוד בטווח צריך לעצור את הגרירה בדיוק של 4 פיקסלים.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לוח של 60% מהרוחב בטלפון, וגבול הסבילות בפיקסלים שאגודל יכול לפגוע בהם.",
+   "retest_he": "צילום טלפון בשלב העיצוב: הלוח לפחות 30% מהרוחב (כלל 15).",
+   "needs_live": false
+  },
+  {
+   "title_he": "צביטה בתוך המשחקון משנה את הבצק במקום לזום",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107-113"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.probes רק במצב הליכה; בתוך המשחקון לא נמדד"
+    }
+   ],
+   "child_impact_he": "ילד שמנסה לצבוט כדי לראות את העולם מותח בבת אחת אורך ורוחב, והבצק יוצא מהלוח.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:413 (צביטה נחסמת על שכבת act3d, shared.md §2)",
+   "fix_he": "לזהות שתי אצבעות שמתקרבות כצביטה ולהעביר אותה למצלמה, לא לשני התפקידים.",
+   "retest_he": "בטלפון בשלב העיצוב: צביטה החוצה, המצלמה מתרחקת והבצק לא משתנה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "הודעת הקריסה מבלבלת: 'לשים שוב, ולקרוא אותו מוקדם יותר'",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:110"
+    }
+   ],
+   "child_impact_he": "בלי ניקוד 'לשים' נקרא 'להניח', ו'לקרוא' לבצק לא מובן. ילד לא יבין שצריך להוציא מוקדם יותר.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "'הבצק קרס. נלוש שוב, והוציאו אותו מוקדם יותר'.",
+   "retest_he": "קריאה של ההודעה בצילום אחרי קריסה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מונחים בלי המחשה: עריבה, תפח, טפח, קרנות, מרכז כובד, מוליך ומביא",
+   "dim": 15,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:126-128"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/kit162.js:29"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 לא יודע איך נראות 'קרנות' של לחם, מה זה 'שבעה' על הלוח (בלי יחידה), ושב'מוליך' צריך להחליק שמאלה. ברמה 3 הוא צריך 'מרכז כובד' בלי הסבר.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "לצייר צל של הלחם הגמור עם הקרנות ברמה 1, לסמן טפחים על שפת הלוח, ולהראות חץ בכל צעד הנפה.",
+   "retest_he": "ילד בן 9: מסביר במילים שלו מה עושים בכל שלב אחרי צפייה בצילום.",
+   "needs_live": true
+  },
+  {
+   "title_he": "HUD בטלפון: תוויות של 10.5 פיקסלים, חפיפות, והודעת פיתוח 'עד כאן בנוי המשחק'",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallEssentialText font=10.5/11"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.tightGaps צוותים↔מסך הבית overlap=true"
+    },
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "התוויות למעלה זעירות, שני כפתורים חופפים, ופס 'השלב הבא: חנוכת הבית (בבנייה)' נראה מאחורי שורת המשנה בזמן העבודה.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js (gm-top / gm-db)",
+   "fix_he": "גופן 12px לפחות, מרווח 8px, להסתיר את פס 'עד כאן בנוי' בזמן משחקון ולהוציא אותו מגרסת הילדים.",
+   "retest_he": "מדידת HUD בטלפון: אין small-font ואין overlap.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההנפה ברמה 3: מחווה של שני אגודלים בלי הדגמה",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:93"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/act-moadim.js:105"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/m-moadim.js:84-91"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h162/kit162.js:29"
+    }
+   ],
+   "child_impact_he": "צריך להחזיק אגודל אחד, להניח את השני, ולהחליק אותו לפחות 50 פיקסלים בכיוון שלא נאמר. מקום היד נקבע ברגע הנגיעה ולא זז עם האצבע. ילד יקבל 'הלחם החליק' בלי להבין למה.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "מקום היד יעקוב אחרי האצבע עד ההחלקה, חץ כיוון בכל צעד, והדגמה אחת של יד.",
+   "retest_he": "בדיקה חיה ברמה 3 בטלפון: ילד מסיים את ארבע התנועות.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "הרעיון שהלוח עצמו הוא הסרגל טוב: הבצק מול הלוח מראה בעין אם חסר או עודף, וכל טעות היא ניסיון חוזר מיד בלי ניקוד שלילי.",
+  "worst": "בטלפון הקרנות כמעט בלתי אפשריות (12 פיקסלים עם סטייה של 2), והבצק קורס לבד 6.5 שניות אחרי הכניסה, עוד לפני שהילד הבין מה לעשות.",
+  "prototype": "כל העבודה מצוירת על קנבס שטוח: עריבה ולוח הם מלבנים, הכבשים הם אימוג'י, התנור בעולם הוא קובייה, והפעולות הן כפתורי צד.",
+  "needs_live": [
+   "האם ילד בן 9 מבין בלי הסבר מה לעשות בשלב התפיחה",
+   "כמה ניסיונות לוקח למשוך קרן בטלפון אמיתי",
+   "נוחות האגודלים בהנפה ברמה 3",
+   "צביטה בתוך המשחקון במכשיר אמיתי",
+   "האם ההודעות נקראות בזמן",
+   "רמות 2 ו-3 לא צולמו (נגמר זמן הרובוט)"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "שורת המשנה 'ארכן שבעה ורחבן ארבעה, וקרנותיהן ארבע אצבעות' מוצגת בלי יחידה; המשחק מפרש טפחים. כדאי לוודא את הלשון במנחות יא, ד",
+   "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "בטלפון המשחקון לא עומד: הקרנות דורשות דיוק של 2 פיקסלים, הבצק קורס לבד תוך 6.5 שניות, וכל העבודה היא ציור שטוח עם כפתורי צד. ההוראות ארוכות ומלאות מונחים בלי המחשה, ואין יד־רמז. רגע הכישלון ורמות 2–3 לא צולמו, והממצאים עליהם מהקוד."
+}

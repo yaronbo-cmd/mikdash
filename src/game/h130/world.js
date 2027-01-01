@@ -7,6 +7,7 @@
  *   SH130 · mats · box · label · initWorld(X) · frameWorld(dt, X) · finalWorld(X) · restWorld(X) · galDraw(X, side, layout, o) ·
  *   colMesh(X, fr, o) · shearLegs(X, fr, all, h, back) · frameOf(side, a) · GEO · Y
  */
+import { chizuk, MNOF } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ──
 import { BOOK } from '../world/grid.js';
 import { RUNS, spans, colXZ, GAL } from './model.js';
 import { h120Ladder } from '../../temple.js';
@@ -230,6 +231,7 @@ function siteBuild(X) {
     const top = GEO.FLOOR + 5;
     for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) all.push(box(X, M.n5cedarD, x - 0.1, GEO.FLOOR, z - 0.1, x + 0.1, top + 1.2, z + 0.1));
     all.push(box(X, M.n5cedarL, x0, top, z0, x1, top + 0.15, z1));
+    if (MNOF) { const g = new X.THREE.Group(); (X.props.root).add(g); const Z = chizuk(X.THREE, g); Z.scaffold(x0, z0, x1, z1, GEO.FLOOR, top, 5); for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) for (const dy of [-0.12, 0, 0.12]) Z.rod([x - 0.16, top - 0.1 + dy, z], [x + 0.16, top - 0.02 + dy, z], 0.31, 'rope').scale.y = 0.34; all.push(g); }   // ── tzevet-10 ── (object 86: braces, a ladder up, rope lashings)
     const w = SH130.crew ? SH130.crew.add((x0 + x1) / 2, (z0 + z1) / 2, { role: 'hammer', item: 'mallet', fx: (x0 + x1) / 2 + (Math.abs(x1 - x0) < 3 ? -1 : 0), fz: (z0 + z1) / 2 + (Math.abs(x1 - x0) >= 3 ? -1 : 0), crew: 1 }) : null;
     // (build 130 part 3: the site's masons are the world's crews, not an act's men — the figures gate takes them out of an act's frame
     //  quietly instead of reporting them cut)

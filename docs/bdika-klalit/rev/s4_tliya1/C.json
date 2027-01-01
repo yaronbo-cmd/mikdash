@@ -1,0 +1,243 @@
+{
+  "row": "s4:tliya1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h144/m-swing.js:57-104 (כוח הדחיפה 0–160dp קובע מהלך; נטייה בטריזים משנה תאוצה; רך/דפיקה/טריקה לפי מהירות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (קיר אפור ריק ועיגול אחד; הכנף והשער לא בפריים); measure:profiles.pc.controls.probes[0].before.centerHit=2.95" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h144/m-tliya.js:31,115-118,155-160 (40/20/10 לפי סטיית האבן, מהירות הפגיעה במעצור ונטייה מתחת ל-2 מ\"מ)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h144/m-tliya.js:124 (again לפני סגירת החבק), :153 (דחיפה קצרה: דוחפים שוב)" },
+        { "test_he": "אין חזרות מיותרות / הקשה סתמית לא מתקדמת", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:75-76,81,84 (חמורים, יתד, חצי חבק, סגירה, תפס: הקשות בלי מיומנות); measure:profiles.pc.play.scriptLog (11 צעדי פיח לכנף אחת: בדיקה-שפשוף-בדיקה, פעמיים)" },
+        { "test_he": "אין הצלחה בהמתנה / אין זמן מת", "result": "unknown", "evidence": "code:src/game/h144/m-tliya.js:106-111 (ההורדה מצטברת ואינה נמדדת: כל גרירה מספיקה); זמן מת דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=5 (צליל scrape בקוד); הפיקסלים: הערכה בלי כרטיס מסך" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h139/act3d.js:107-117 (אין נעילה, רק בעלות אצבע)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit + X.quick + צליל); still:pc/08-hit.jpg (+40 ווינייטה)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (רק gold מקבל quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "still:pc/08-hit.jpg (ווינייטה זהב על כל שולי המסך על צעד ביניים: סיום הפיח)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/10-burst-hit-2.jpg (100ms אחרי: הווינייטה נעלמה)" },
+        { "test_he": "מצב לא משתנה בשקט: התוצאה של הפעולה המרכזית נראית", "result": "fail", "evidence": "still:pc/17-play-mid.jpg (הכנף השטה לא נראית כלל; רק עיגול זכוכית מגדלת); code:src/game/h144/act-tliya.js:207 (פגיעה במעצור = צליל ורטט בלבד)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:229-304 (הגומה, האבן, החבק, הטריזים, הפס והפשפש מצוירים כעיגולים ומלבנים דו־ממדיים על קנבס); still:pc/02-ready.jpg; still:pc/17-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:phone/06-play-mid.jpg (צבעים שטוחים בלבד בעיגול)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:43-50 (אבני ציר, חמורים, מנוף, עמוד ויתד = A.box בלבד); code:src/game/h144/act-tliya.js:145 (תו '◤' כטריז)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אין כנף ואין שער בפריים)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:163 (X.kohen(false)); code:src/game/h144/act-tliya.js (אין דמות שדוחפת או מורידה את הכנף, למרות 'הכהן הולך עם הכנף' בהערה :10)" },
+        { "test_he": "בלי סימונים צהובים במקום סימוני אתר", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:144-151 (טבעות #FFD24A מהבהבות על כל יעד); still:phone/10-edge-rapid-taps.jpg" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות בקוד", "result": "pass", "evidence": "code:src/game/h144/m-tliya.js:163,166-175 (רמה 2: פס המפגש וטריזים לשתי הכנפיים); :178-202 (רמה 3: הפשפש, פינים, טריז ובדיקה)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:213-228 (אותם רמזים בכל רמה); :270-273 (הטבעת הירוקה 'עומדת' מוצגת בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: רמה 3 קצרה ופשוטה מרמה 2 (3 צעדי הקשה על פינים, m-tliya.js:187-192), כלומר הקושי לא עולה ברצף" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h144/act-tliya.js:67-89 (scrape, stone, grind, wedge, wood, rope, tap, swoosh)" },
+        { "test_he": "צליל להצלחה ייחודי למשחקון", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30,80 (tliya חסר ב-VOICE: 'good' הכללי)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 → X.quick (צליל עולה, shared.md §6)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h144/act-tliya.js:204,207 (crack, thud לפי דרגה); code:src/game/h139/act3d.js:91" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h144/act-tliya.js:138 ('tier')" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h144/act-tliya.js:70 (grind על כל הקשת שפשוף, בלי ויסות); עוצמה והצטברות דורשות בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור (רמה עולה, שיא, תוצאה שנשארת)", "result": "pass", "evidence": "code:src/game/h144/m-swing.js:38-39 (טבלת נטיות שונה לכל ביקור 1–6); code:src/game/h144/plan4.js:121 (הנטייה והפס נשמרים בשער)" },
+        { "test_he": "התוצאה נשארת בעולם ונראית", "result": "pass", "evidence": "still:pc/25-burst-end-8.jpg (הכנפיים תלויות ופתוחות בשער)" },
+        { "test_he": "רואים שיפור (שיא אישי, איכות מהודר/כשר בעולם)", "result": "fail", "evidence": "still:pc/25-burst-end-8.jpg (שבב או גומה לא נראים בעולם); code:src/game/h144/world4.js:150 (sync לא משתמש ב-hang.L או chip לציור)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המצלמה תקועה מול קיר: הכנף והשער לא נראים בכל המשחקון",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[0].before.centerHit=2.95 (dist 40; קרן המרכז פוגעת במשהו 3 יחידות מהמצלמה)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[0].before.centerHit=2.95" },
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:58 (gateCam d:40)" },
+        { "type": "code", "ref": "src/game/h144/act4.js:40-43" }
+      ],
+      "child_impact_he": "הילד רואה מסך חום ריק ועיגול אחד. הוא דוחף כנף שהוא לא רואה, לא רואה אותה שטה ולא נעצרת. כל הרעיון של המשחקון נעלם.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h144/act4.js:40",
+      "fix_he": "לחשב את עמדת המצלמה מול השער כך שאין מכשול בין העין לכנף (בדיקת קרן), או להקטין d; לוודא ששתי הכנפיים בפריים.",
+      "retest_he": "צילום ready בשני הפרופילים: שתי הכנפיים והמסגרת בפריים, centerHit קרוב למרחק השער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל החפצים העדינים מצוירים דו־ממדית בזכוכית המגדלת",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:229-304" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "הגומה, האבן בחריץ, החבק והטריזים נראים כמו אייקונים שטוחים של אפליקציה ולא כמו אבן וברונזה. אין תחושת חומר ומשקל.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h144/act4.js:54 (loupe)",
+      "fix_he": "להחליף את הציור על הקנבס במבט מקרוב תלת־ממדי (מצלמת מקרו או render-to-texture) על אבן הציר, הכיפה והחבק עם חומרים אמיתיים.",
+      "retest_he": "צילום של כל שלב בזכוכית: אבן, עץ וברונזה נבדלים ויש נפח וצל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האביזרים בעולם הם קופסאות חשופות",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:43-50" },
+        { "type": "code", "ref": "src/game/h144/world4.js:46-56" }
+      ],
+      "child_impact_he": "חמורי עץ, מנוף, עמוד בלימה ויתד הם תיבות. אי אפשר להוכיח בצילום כי הם לא בפריים.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54",
+      "fix_he": "דגמים בנויים לחמורים, למנוף ולאבני הציר (או kliMesh).",
+      "retest_he": "צילום עם המצלמה המתוקנת בכל שלב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין כהן שעובד: הכהן מוסתר ואף דמות לא דוחפת או מורידה את הכנף",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:163" },
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:10" }
+      ],
+      "child_impact_he": "ההערה בקוד מבטיחה שהכהן הולך עם הכנף, אבל אין שום דמות. הדחיפה מרגישה כמו לחיצה על כפתור.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:163",
+      "fix_he": "דמות מהסט החדש ליד הכנף עם אנימציית דחיפה לפי אורך המשיכה, ושני פועלים על המנוף.",
+      "retest_he": "רצף פריימים של דחיפה: הדמות זזה עם הכנף.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שרשרת ארוכה של הקשות בלי מיומנות",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:75-84" },
+        { "type": "code", "ref": "src/game/h144/m-tliya.js:97-111" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog (soot×11, stone, lift, trestle, peg, lower, collar×2, swing לכל כנף)" }
+      ],
+      "child_impact_he": "שני חמורים, יתד, חצי חבק, סגירה ותפס הם הקשות שאי אפשר לטעות בהן. גם ההורדה לא נמדדת. בפיח רק משפשפים מה שהשחיר. פעמיים, לשתי הכנפיים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לאחד את ההקשות הטכניות לרגע אחד, ולתת להורדה ציון (מהירות או עצירה לפני הנחיתה). לקצר את הפיח בכנף השנייה.",
+      "retest_he": "ספירת פעולות לכנף: לפחות מחצית הפעולות משפיעות על הציון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התוצאה של הדחיפה נשמעת אבל לא נראית",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:207" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "pc/18-burst-end-1.jpg" }
+      ],
+      "child_impact_he": "הילד מושך ומשחרר, שומע דפיקה, ולא יודע אם הכנף נטרקה, חזרה או נעצרה רכה. הוא לא יכול ללמוד לכוון את הכוח.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אחרי תיקון המצלמה: מילה ליד המעצור (רך / דפיקה / טריקה), אבק ושבב נראה בשפת הכנף בטריקה.",
+      "retest_he": "רצף 8 פריימים סביב פגיעה במעצור בכל אחת משלוש הדרגות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ווינייטה זהב על כל המסך על צעד ביניים, והמילה היא 'מדויק!' ולא 'מושלם!'",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "אותה חגיגה גדולה לסיום שלב קטן כמו לסוף; המסך המלא מאבד ערך.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "הבזק זהב על החפץ עצמו בצעד, והמסך המלא רק בסוף משחקון מושלם.",
+      "retest_he": "רצף hit: אין ווינייטה מלאה על צעד ביניים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות לא מורידות את העזרה",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:213-228" },
+        { "type": "code", "ref": "src/game/h144/act-tliya.js:270-273" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "הטבעת הירוקה 'עומדת' והחץ הכתום מראים את התשובה גם ברמה 2 ו-3, אז הקושי לא באמת עולה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 2 להסתיר את החץ, ברמה 3 גם את הטבעת: הילד קורא את הסחיפה מהכנף עצמה.",
+      "retest_he": "צילום רמה 2 ו-3 בשלב swing והשוואה לרמה 1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימני האיכות (שבב, גומה, נטייה) לא נראים בשער שבעולם",
+      "dim": 14,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/world4.js:144-151" },
+        { "type": "still", "ref": "pc/25-burst-end-8.jpg" }
+      ],
+      "child_impact_he": "כנף מהודרת וכנף עם שבב נראות אותו דבר בעולם, אז אין סיבה לחזור ולשפר.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לצייר את השבב והגומה, ולתת לכנף עם נטייה להיפתח מעט לבד בעולם.",
+      "retest_he": "טעינה מחדש אחרי ציון בינוני: רואים את הסימן בשער.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הכנף על הציר (m-swing.js): נטייה במילימטרים, טריזים שמשנים תאוצה, ודחיפה שכוחה קובע רך/דפיקה/טריקה. זו מכניקה אמיתית עם במה להשתפר.",
+    "worst": "המצלמה עומדת מול קיר 3 יחידות ממנה: הכנף לא נראית אף פעם, ולכן כל המכניקה הטובה לא מורגשת.",
+    "prototype": "זכוכית מגדלת עם עיגולים ומלבנים שטוחים, טבעות צהובות מהבהבות, אביזרים מקופסאות, ואין כהן.",
+    "needs_live": ["תחושת המשקל של הכנף והדחיפה", "האם ילד מבין לבד את הסחיפה ואת הטריזים", "קצב ואורך: שתי כנפיים בשרשרת ארוכה", "עוצמת הצלילים והצטברות grind", "האם ילד ירצה לשחק שוב", "רמות 2 ו-3 לא צולמו"]
+  },
+  "sources_flags": [
+    { "claim_he": "אבן ציר עם גומה וכיפה, שיטת פיח, מנוף 1:36 ופשפש בבית המוקד מוצגים כעובדות בלי מקור בקוד", "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'", "verified": false },
+    { "claim_he": "יתד מסומן Ms.iron וחבק ברונזה בשער העזרה; לבדוק שאין ברזל במקום שהכלל אוסר", "rule_or_source": "klalim-he.md כלל 41 (אין ברזל במזבח) — רק לבדיקה, כאן זה שער ולא מזבח", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה בבסיסה טובה: כנף על ציר עם נטייה, טריזים ודחיפה מדודה. אבל המצלמה תקועה מול קיר והכנף לא נראית כלל, החפצים העדינים מצוירים דו־ממדית, ואין כהן עובד. לא מאושר."
+}

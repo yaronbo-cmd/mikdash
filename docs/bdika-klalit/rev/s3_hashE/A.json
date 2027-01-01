@@ -1,0 +1,499 @@
+{
+ "row": "s3:hashE",
+ "reviewer": "A",
+ "itemType": "skill",
+ "scores": {
+  "4": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "נוגעים בעולם עצמו",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:632-634,704 | still:phone/04-drag-right-half.jpg (כפתור 'דוחפים' בפינה; דחיפה = הקשה בכל חצי ימין)"
+    },
+    {
+     "test_he": "יעדי מגע 48px ומעלה",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-gvul.js:610 (כפתור r=46, כלומר 92px; אזורי הקשה של חצי מסך)"
+    },
+    {
+     "test_he": "החפץ עוקב אחרי האצבע",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:661 (גרירה אנכית יחסית ×0.6 משנה הטיה; הדחיפה והמשיכה הן הקשה בלי תנועה, :675-676)"
+    },
+    {
+     "test_he": "צביטה לא מתפרשת כמהלך",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.controls.zoomOutWorks=false | still:phone/03-pinch-zoom-out.jpg (אחרי הצביטה המשחק עבר ל'מושכים')"
+    },
+    {
+     "test_he": "שחרור אצבע לא משאיר פעולה תקועה",
+     "result": "pass",
+     "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0"
+    },
+    {
+     "test_he": "הכול בטווח האגודלים",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-gvul.js:610,634 (כפתור בפינה ימנית תחתונה, שמאל = כל חצי שמאל)"
+    },
+    {
+     "test_he": "HUD לא מכסה את העבודה",
+     "result": "fail",
+     "evidence": "still:phone/02-ready.jpg (פס ההוראה מכסה את ראש העמודים) | code:src/game/h139/act3d.js:177"
+    }
+   ]
+  },
+  "7": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "שורה אחת עד 5 מילים",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:345 (9 מילים), :356 (12 מילים) | still:phone/04-drag-right-half.jpg"
+    },
+    {
+     "test_he": "יד־רמז שנעלמת כשמתחילים נכון",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:702-704 (יד רק בדחיפה ובמשיכה, חוזרת בכל פעם; בשכבה אין יד בכלל)"
+    },
+    {
+     "test_he": "ההדגמה זהה למכניקה",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:632,675,702 (חץ 'דחיפה' ויד שמקפצת, אבל כל הקשה בחצי ימין נחשבת) | still:pc/03-wheel-out.jpg (היד מרחפת על קיר)"
+    },
+    {
+     "test_he": "תמיד ברור מה הצעד הבא",
+     "result": "fail",
+     "evidence": "still:phone/18-edge-no-miss.jpg (אין סימון של המגרעת או של היעד) | code:src/game/h145/act-gvul.js:351-357"
+    }
+   ]
+  },
+  "9": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "הטעות נראית בעולם וברור לאן לתקן",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:367 (רק טקסט צף 1.4 שניות וצליל רך; אין סימון יעד) | code:src/game/h139/act3d.js:151"
+    },
+    {
+     "test_he": "ניסיון חוזר מיד",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-gvul.js:367 (נשארים בשלב השכבה)"
+    },
+    {
+     "test_he": "בלי לחץ זמן ובלי ניקוד שלילי",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:12,90 (נזק קל = מילה בלי הורדת נקודות) | code:src/game/h145/act-gvul.js:363"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "pass",
+     "evidence": "measure:edge.cases (אין אצבע תקועה, אין שגיאות) | code:act-gvul.js:358-366 (לחיצה ארוכה מושיבה בכוח)"
+    },
+    {
+     "test_he": "רגע הכישלון נראה בצילום",
+     "result": "unknown",
+     "evidence": "measure:profiles.phone.play.why='no player for hashE' (הרובוט לא שיחק; אין צילום של טעות)"
+    }
+   ]
+  },
+  "13": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "RTL תקין",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg | code:src/game/h139/act3d.js:121"
+    },
+    {
+     "test_he": "גופן 12px ומעלה בנייד",
+     "result": "fail",
+     "evidence": "measure:profiles.phone.hud.smallText (gm-db 10.5px, 'המטרה' 11px)"
+    },
+    {
+     "test_he": "ניגודיות",
+     "result": "pass",
+     "evidence": "still:phone/02-ready.jpg (פס כהה וטקסט בהיר; תוויות עם קו מתאר)"
+    },
+    {
+     "test_he": "לא רק צבע",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-gvul.js:361-367 (טקסט וצליל)"
+    },
+    {
+     "test_he": "בלי הבהוב מהיר",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-gvul.js:698 (סופה רק באירועים, לא בהשלמה)"
+    },
+    {
+     "test_he": "טקסט לא חתוך ולא חופף",
+     "result": "fail",
+     "evidence": "still:pc/03-wheel-out.jpg (שתי שורות טקסט זו על זו)"
+    },
+    {
+     "test_he": "כל המילים בעברית",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:362 + src/game/h139/act3d.js:31,90 (הנזק 'bent' בלי תווית עברית: המילה האנגלית תוצג)"
+    }
+   ]
+  },
+  "15": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "טון שמכבד בן 13 ומובן לבן 8",
+     "result": "fail",
+     "evidence": "still:phone/01-open.jpg ('השלמה: המזרח, צפונית לכניסה'), still:phone/04 ('שכבה שנייה', 'מגרעת', 'מקטע')"
+    },
+    {
+     "test_he": "כל מונח לא מוכר מומחש בתמונה",
+     "result": "fail",
+     "evidence": "code:src/game/h145/act-gvul.js:356,704 (אין סימון למגרעת; 'ראש העמוד' – היד מצביעה על הבסיס, still:phone/02-ready.jpg)"
+    },
+    {
+     "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה",
+     "result": "pass",
+     "evidence": "code:src/game/h145/act-gvul.js:340-369"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "צביטה מקדמת את המשחק: שתי אצבעות נחשבות דחיפה ומשיכה, ואין זום החוצה בטלפון",
+   "dim": 4,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/03-pinch-zoom-out.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/04-drag-right-half.jpg"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:632-633,675-676"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107-116,155"
+    }
+   ],
+   "child_impact_he": "ילד שמנסה להתרחק בצביטה מגלה שהעמודים נטו ושהוא כבר בשלב אחר. הוא לא עשה כלום בכוונה, ולא מבין מה קרה.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:153-158 (הקנבס המלא חוסם את הצביטה של הבמאי, shared.md §2)",
+   "fix_he": "לזהות שתי אצבעות ולהעביר אותן לזום של הבמאי; לבטל אצבע ראשונה כשמגיעה שנייה.",
+   "retest_he": "צביטה החוצה ופנימה בכל שלב: המצלמה מתרחקת והשלב לא משתנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההוראות ארוכות ומלאות מונחים, והמגרעת לא מסומנת בעולם",
+   "dim": 7,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:345,349,356"
+    },
+    {
+     "type": "still",
+     "ref": "phone/04-drag-right-half.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/18-edge-no-miss.jpg"
+    }
+   ],
+   "child_impact_he": "ילד בן 9 קורא 12 מילים ובהן 'שכבה שנייה', 'מגרעת', 'מקטע'. הוא לא יודע איפה המגרעת, ולא שצריך לגרור למעלה ולמטה בצד שמאל.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "שורה של עד 5 מילים לכל צעד; סימון ירוק על המגרעת; יד שמדגימה גרירה אנכית בצד שמאל עד שהילד מתחיל.",
+   "retest_he": "ילד בלי הסבר מושיב שכבה ראשונה עד הניסיון השלישי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "היד והחץ לא מדגימים את המכניקה: 'דחיפה' היא הקשה בכל חצי ימין",
+   "dim": 7,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:632,675,702-703"
+    },
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    }
+   ],
+   "child_impact_he": "החץ מציע החלקה והטקסט אומר 'ראש העמוד', אבל היד מצביעה על הבסיס. כל הקשה עובדת, אז הילד לא לומד דחיפה ולא יכול לטעות בה. אחרי זום היד מרחפת על קיר.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:149 (יד קבועה במסך, לא מעוגנת לחפץ)",
+   "fix_he": "לעגן את היד לראש העמוד בעולם; לדרוש החלקה קדימה מראש העמוד; או לשנות את המילים להקשה.",
+   "retest_he": "צילום של שלב הדחיפה: היד על ראש העמוד, והקשה במקום אחר לא דוחפת.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בטעות רואים רק טקסט צף, בלי סימן בעולם לאן לתקן",
+   "dim": 9,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:367"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:150-151"
+    },
+    {
+     "type": "measure",
+     "ref": "edge.cases[miss-on-purpose]: no failure feedback; play.why=no player"
+    }
+   ],
+   "child_impact_he": "הילד לוחץ 'דוחפים', שומע צליל רך ורואה 'יש רווח ליד המגרעת' לשנייה וחצי. הוא לא רואה איפה הרווח ולאיזה כיוון להזיז.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "להאיר את הרווח במגרעת ולהראות חץ לכיוון התיקון; סימון ירוק ליעד לפני הנגיעה (כלל 59).",
+   "retest_he": "לחיצה כשהשכבה רחוקה: צילום מראה את הרווח מסומן וחץ.",
+   "needs_live": false
+  },
+  {
+   "title_he": "לחיצה ארוכה על 'דוחפים' מכופפת את השכבה בשקט, ומילת הנזק באנגלית (bent)",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:358-362,673"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:23-31,90"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h144/act4.js:10-13 (אין תווית ל-bent)"
+    }
+   ],
+   "child_impact_he": "ילדים לוחצים ומחזיקים כפתור. אחרי 0.8 שנייה השכבה נכנסת בכוח ומתכופפת, ועולה המילה 'bent'. הילד לא יודע שהחזקה היא טעות.",
+   "systemic": true,
+   "layer": "content",
+   "shared_code": "src/game/h139/act3d.js:31 labelOf (מילה בלי תווית מוצגת כמו שהיא)",
+   "fix_he": "להוסיף תווית עברית ('השכבה התעקמה'); להראות טבעת התמלאות על הכפתור לפני כניסה בכוח.",
+   "retest_he": "לחיצה ארוכה כשהשכבה רחוקה: מילה בעברית והסבר נראה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "השליטה בכפתור צד ובחצאי מסך, לא בנגיעה בחפץ",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:610,632-634,704"
+    },
+    {
+     "type": "still",
+     "ref": "phone/16-edge-cancel-mid-drag.jpg"
+    }
+   ],
+   "child_impact_he": "הילד נוגע בשכבה עצמה ולא קורה כלום. העבודה היא כפתור עגול בפינה, כמו שלט.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:69-71 (פקדים בפינות)",
+   "fix_he": "לגרור את קצה השכבה עצמו אל המגרעת, ולדחוף אותה בהחלקה עליה.",
+   "retest_he": "נגיעה בקצה השכבה מזיזה אותה; אין כפתור בפינה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "פס ההוראה מכסה את ראש העמודים ואת קצה השכבה בטלפון",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/02-ready.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/04-drag-right-half.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:177 (hy=96)"
+    }
+   ],
+   "child_impact_he": "ההוראה אומרת 'דחפו את ראש העמוד', והפס עצמו מסתיר אותו.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:177",
+   "fix_he": "להזיז את הפס למטה או לשנות את זווית המצלמה כך שהחלק העליון פנוי.",
+   "retest_he": "בכל שלב בטלפון: ראש העמוד והמגרעת לא מתחת לשום טקסט.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הקנבס של המשחקון מכסה את כל ה-HUD: אין תפריט ואין מבט סביב בזמן העבודה",
+   "dim": 4,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h139-act (כולל 'תפריט')"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.controls.lookAroundWorks=false"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:155"
+    }
+   ],
+   "child_impact_he": "ילד שרוצה לצאת או לראות איפה הוא לוחץ על התפריט ולא קורה כלום.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h139/act3d.js:155 (z-index 55, pointer-events:auto, מסך מלא)",
+   "fix_he": "להעביר את ה-HUD מעל הקנבס, או לתת לקנבס לוותר על נגיעות שהוא לא לוקח.",
+   "retest_he": "בזמן המשחקון לחיצה על התפריט פותחת אותו; גרירה ימנית מסתכלת סביב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "טקסט קטן מדי ב-HUD בטלפון",
+   "dim": 13,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.phone.hud.smallText: gm-db 10.5px, gm-k 11px; smallTargets 13"
+    }
+   ],
+   "child_impact_he": "תוויות כמו 'צוותים', 'היום', 'המטרה' קשות לקריאה בטלפון קטן.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js",
+   "fix_he": "לפחות 12px לכל טקסט ו-16px לטקסט חיוני.",
+   "retest_he": "מדידת meta.json: אין small-font.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב, אחרי זום, שתי שורות טקסט נכתבות זו על זו",
+   "dim": 13,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    }
+   ],
+   "child_impact_he": "'המשחק ממתין' עולה על ההוראה, ואי אפשר לקרוא אף אחת.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h109/director.js:571 מול src/game/h139/act3d.js:177",
+   "fix_he": "להסתיר את פס הרמז של המשחקון כשהבמאי מציג שורת המתנה.",
+   "retest_he": "זום החוצה במחשב: שורה אחת קריאה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "'השלמה' בפתיחה לא מוסברת: הילד לא יודע למה חזר למקטע שכבר בנה",
+   "dim": 15,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "phone/01-open.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:37"
+    }
+   ],
+   "child_impact_he": "השורה 'השלמה: המזרח, צפונית לכניסה' לא אומרת מה עושים ולמה.",
+   "systemic": false,
+   "layer": "content",
+   "shared_code": null,
+   "fix_he": "משפט קצר: 'המקטע מתנדנד. נחזק אותו' עם תמונה של המקטע נוטה.",
+   "retest_he": "ילד מסביר במילים שלו למה חזר.",
+   "needs_live": true
+  },
+  {
+   "title_he": "ביטול מגע של המערכת נחשב כשחרור ומבצע פעולה",
+   "dim": 4,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:157 (pointercancel → up)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:673-676"
+    }
+   ],
+   "child_impact_he": "התראה או מחווה של המערכת באמצע מגע עלולה לדחוף או להושיב שכבה בלי כוונה.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:157",
+   "fix_he": "ב-pointercancel לבטל את האצבע בלי לקרוא ל-up.",
+   "retest_he": "touchCancel באמצע: אין שינוי בשלב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שכבת הסריג שהילד מזיז היא משטח שטוח עם פסים מצוירים (מחוץ לממדים שלי)",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h145/act-gvul.js:81-96 (PlaneGeometry עם טקסטורת קנבס)"
+    },
+    {
+     "type": "still",
+     "ref": "phone/18-edge-no-miss.jpg"
+    }
+   ],
+   "child_impact_he": "החפץ שהילד עובד עליו נראה כמו מדבקה של פסים, בלי עובי של עץ.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h145/act-gvul.js:89-101 (module, גם ב-s3:gvul)",
+   "fix_he": "סרגלי עץ אמיתיים עם עובי וחריצים.",
+   "retest_he": "צילום קרוב בטלפון: לסרגלים יש נפח וצל.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "אין מצב תקוע ואין טיימר: כל צעד מתקדם, והטעות לא מורידה נקודות (קוד act-gvul.js:358-367).",
+  "worst": "צביטה לזום מקדמת את המשחק בלי כוונה, וההוראות ארוכות עם 'מגרעת' שלא מסומנת בשום מקום.",
+  "prototype": "כפתור עגול בפינה במקום נגיעה בחפץ, יד שלא מעוגנת לעולם, שכבת סריג שטוחה, ומילת נזק באנגלית.",
+  "needs_live": [
+   "האם ילד בן 9 מגלה לבד את הגרירה האנכית בצד שמאל",
+   "האם ילדים מחזיקים את 'דוחפים' יותר מ-0.8 שנייה ומכופפים בלי לדעת",
+   "נוחות האגודל בכפתור בפינה בטלפון אמיתי",
+   "האם נטיית המקטע בדחיפה נראית וברורה",
+   "משך ההשלמה בפועל מול 15 השניות שבאיפיון",
+   "עוצמת הצלילים soft/joint/creak"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "ההשלמה קצרה ובלי מצב תקוע, אבל בטלפון צביטה מקדמת את המשחק במקום לעשות זום, וההוראות ארוכות ומלאות מונחים בלי סימון של המגרעת בעולם. השליטה היא כפתור צד והקשות בחצי מסך, היד לא מדגימה את הפעולה, ובטעות רואים רק טקסט צף. לא מאושר."
+}

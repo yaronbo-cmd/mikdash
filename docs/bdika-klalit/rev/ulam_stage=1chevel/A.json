@@ -1,0 +1,251 @@
+{
+  "row": "ulam:stage=1chevel",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:460-471 (סטיק צף בכל החצי השמאלי, אין כפתורי תנועה); still:phone/06-play-early.jpg"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets כפתור החזרה במסך האולם 44×44; code:src/game/ulam/chevel/view.js:384 עיגול הזום 44px (לא כפתור, רק סימן)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/ulam/chevel/view.js:472-480 הכהן מקבל כיוון מסטיק ולא הולך אל האצבע; התחושה דורשת בדיקה חיה"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/ulam/chevel/view.js:463-467 אצבע שנייה בצד ימין מחליפה זום; measure:profiles.phone.controls.probes נעשו במסך האולם ולא בתוך המשחק"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:481-485 (pointerup ו-pointercancel מאפסים קלט)"},
+        {"test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/06-play-early.jpg; code:src/game/ulam/chevel/view.js:463 (חצי שמאל = הליכה, חצי ימין = זום)"},
+        {"test_he": "אין מחוות שמתנגשות / HUD שמכסה", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:463-466 הקשה מימין למרכז (גם על הכהן עצמו, שעומד באמצע) מחליפה זום במקום ללכת"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-intro.jpg כרטיס של כ-35 מילים; code:src/game/ulam/chevel/view.js:431 שורת רמז של 10 מילים"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:425-471,856 אין יד, אין צל מסלול, אין הדגמת לולאה; הרמז נעלם בנגיעה הראשונה או אחרי 6 שניות בלי קשר להצלחה"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js אין הדגמה בכלל (חיפוש demo/ghost/hand ריק)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-early.jpg אין סימון 'צא וחזור'; still:pc/08-play-early.jpg במחשב מוצג אותו רמז של אגודלים"}
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:849-852 הכרטיס אומר רק 'החבל נקרע' בלי הסיבה; code:src/game/ulam/chevel/model.js:435 overWhy/overBy נשמרים ולא מוצגים; still:phone/08-end-budget.jpg"},
+        {"test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:852 רק 'המשך' → code:src/game/ulam/chain.js:100 'שוב' במסך הסיכום → code:src/game/ulam/chevel/view.js:538 שוב כרטיס פתיחה: 3 הקשות וסיכום מונפש"},
+        {"test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/ulam/chevel/model.js:476-486 הכהן הולך כל הזמן גם בלי קלט; measure:profiles.pc.eventLog.sounds rope ב-tGame 14622, 653ms אחרי m3start בלי שום קלט"},
+        {"test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/chevel/index.js:52-54 הציון לפי השיא; still:phone/08-end-budget.jpg 'עוד לא רגיל'"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:540-549 תפריט השהיה עם יציאה; measure:errors=[]"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-intro.jpg, still:phone/08-end-budget.jpg; code:src/game/ulam/chevel/view.js:296 direction:rtl"},
+        {"test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16px)", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:308 מספרי הפס 9px, :310 דגלי ציון 10px, :380-381 תת־כותרת 10px וטבלת יריבים 10.5px, :338 מקור 11.5px, :327 רמז 14px; measure:profiles.phone.hud.smallText 'עוד 200 לכסף' 10.2px"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/06-play-early.jpg 'שלב 1 / חבל המידה' לבן על רצפה בהירה בפינה הימנית העליונה"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "still:phone/06-play-early.jpg שני יריבים בשם 'זהיר' עם אותו סמל, נבדלים רק בצבע"},
+        {"test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "code:src/game/ulam/chevel/view.js:266 החבל מהבהב אדום־זהב 5 פעמים בשנייה בסכנה, שטח קטן; דורש בדיקה חיה"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/08-end-budget.jpg 'אף אחד לא נפגע: הכהן חוזר למדוד מחדש'"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-intro.jpg 'החלקה התכולה', 'אחוז הרחבה בשיא הסיבוב', 'זהיר · זהיר'; still:phone/06-play-early.jpg 'קרוב / רחוק'; still:phone/01-open.jpg מסך הבחירה בלי תמונה של המשחק"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js (אין קישור)"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:849 נוסח הכישלון רך"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה: ילד לא יודע שצריך לצאת ולחזור",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "still", "ref": "phone/05-play-intro.jpg"},
+        {"type": "still", "ref": "phone/06-play-early.jpg"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:431"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:532-538"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:856"}
+      ],
+      "child_impact_he": "הכלל היחיד מופיע בכרטיס של כ-35 מילים. בן 9 לוחץ 'יוצאים למדוד!' בלי לקרוא. במשחק הוא רואה רק 'אגודל שמאל: לאן ללכת'. אין יד ואין קו שמראה לולאה. הוא לא מבין למה צריך לחזור לכתם הכחול.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בשלב 1: יד־רמז שמציירת לולאה קצרה מהחלקה וחזרה, וקו צל של הלולאה על הרצפה. שורה אחת: 'צא, הקף, חזור'. הרמז נעלם רק אחרי סגירה ראשונה.",
+      "retest_he": "ילד חדש בטלפון: סגירה ראשונה עד הניסיון השלישי בלי הסבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס הכישלון לא אומר מה קרה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        {"type": "still", "ref": "phone/08-end-budget.jpg"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:849-852"},
+        {"type": "code", "ref": "src/game/ulam/chevel/model.js:435"}
+      ],
+      "child_impact_he": "הילד רואה 'החבל נקרע' ו-0%. הוא לא יודע אם דרך על החבל של עצמו או שיריב חתך אותו, ואיזה. לכן לא ילמד מה לעשות אחרת.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להציג את הסיבה מ-M.overWhy: 'דרכת על החבל שלך' או 'הזהיר הסגול דרך על החבל שלך', עם הקפאה קצרה של הרגע במקום הנכון בעולם.",
+      "retest_he": "לגרום לכל אחת משלוש הסיבות (self, cut, meet) ולצלם את הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן יוצא מהחלקה לבד מיד בהתחלה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/ulam/chevel/model.js:476-486"},
+        {"type": "measure", "ref": "profiles.pc.eventLog.sounds: m3start tGame 13969, rope tGame 14622, בלי קלט על הקנבס"},
+        {"type": "measure", "ref": "profiles.phone.eventLog: rope tGame 19125 לפני הנגיעה הראשונה בקנבס ב-19429; soft (סוף) ב-23914"},
+        {"type": "still", "ref": "pc/10-end-budget.jpg"}
+      ],
+      "child_impact_he": "בזמן שהילד עוד קורא את שורת הרמז, הכהן כבר בחוץ עם חבל פתוח. בטלפון הסיבוב נגמר אחרי פחות מ-5 שניות ב-0%. הרגע הראשון במשחק הוא כישלון.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "הכהן עומד בתוך החלקה עד הנגיעה הראשונה בסטיק, או הולך במעגל בתוך החלקה. בשלב 1 יריבים מתחילים לזוז רק אחרי הסגירה הראשונה.",
+      "retest_he": "לפתוח את שלב 1 ולא לגעת 10 שניות: הכהן עדיין בתוך החלקה ואין חבל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות אחת מסיימת את כל הסיבוב, והניסיון החוזר רחוק",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:846-853"},
+        {"type": "code", "ref": "src/game/ulam/chain.js:100"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:538"}
+      ],
+      "child_impact_he": "אחרי נגיעה אחת של יריב הכול נגמר. כדי לנסות שוב: 'המשך', מסך סיכום מונפש, 'שוב', ושוב הכרטיס הארוך ו'יוצאים למדוד!'. ילד שנכשל שלוש פעמים ברצף יעזוב.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/ulam/chain.js:100",
+      "fix_he": "בכרטיס הכישלון כפתור גדול 'שוב' שמתחיל מיד, בלי סיכום ובלי כרטיס פתיחה. אפשר לשקול בשלב 1 'נשימה' אחת: הכהן חוזר לחלקה בלי לסיים.",
+      "retest_he": "מכישלון ועד הליכה מחדש: הקשה אחת ופחות מ-2 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חצי המסך הימני הוא מתג זום נסתר",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:463-466"},
+        {"type": "still", "ref": "phone/06-play-early.jpg"},
+        {"type": "still", "ref": "pc/08-play-early.jpg"}
+      ],
+      "child_impact_he": "ילד שנוגע בכהן (הוא באמצע) או ימינה ממנו, או ילד ימני שמנסה לנווט באגודל ימין, מקבל קפיצת זום במקום הליכה. במחשב קליק וגרירה בחצי הימני לא מזיזים את הכהן בכלל.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "הסטיק יעבוד בכל מקום שאין בו HUD; זום רק בצביטה, בגלגלת ובכפתור הזום עצמו (48px).",
+      "retest_he": "נגיעה וגרירה מימין למרכז בטלפון ובעכבר: הכהן הולך והזום לא משתנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב מוצגת הוראה לאגודלים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/08-play-early.jpg"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:431"}
+      ],
+      "child_impact_he": "ילד בעכבר קורא 'אגודל שמאל' ו'נגיעה בצד ימין'. אין לו מושג שצריך לגרור בצד שמאל או ללחוץ על החיצים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "שורה לפי סוג הקלט: במחשב 'חיצים או גרירה: לאן ללכת · Z: זום'.",
+      "retest_he": "צילום פתיחה במחשב בלי המילה אגודל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים זעירים בתוך המשחק בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:308"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:310"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:380-381"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:327"},
+        {"type": "measure", "ref": "profiles.phone.hud.smallText: 'עוד 200 לכסף' 10.2px, 'המטרה' 11px"},
+        {"type": "still", "ref": "phone/06-play-early.jpg"}
+      ],
+      "child_impact_he": "המספרים 25/50/75 על הפס (9px), שמות הציונים על הדגלים (10px) ואחוזי היריבים (10.5px) כמעט לא קריאים בטלפון. הרמז היחיד הוא 14px.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "מינימום 12px לכל טקסט ו-16px לרמז ולדגלי היעד.",
+      "retest_he": "מדידת DOM בתוך המשחק ב-800×360 וב-640×360: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה והמסך הראשון בלי תמונה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/01-open.jpg"},
+        {"type": "still", "ref": "phone/05-play-intro.jpg"},
+        {"type": "still", "ref": "phone/06-play-early.jpg"}
+      ],
+      "child_impact_he": "'החלקה התכולה', 'רחבה', 'אחוז הרחבה בשיא הסיבוב', 'קרוב / רחוק', 'זהיר/חמדן/צייד' מופיעים במילים בלבד. מסך הבחירה הוא 12 מספרים ו'20% מהרחבה', בלי ציור של המשחק.",
+      "systemic": true, "layer": "content",
+      "shared_code": null,
+      "fix_he": "במסך הבחירה להראות את ציור הכרטיס (drawCard) או אנימציה קצרה. בכרטיס הפתיחה: חץ אל הכתם הכחול 'זה שלך', וסמלי היריבים ליד שמותיהם.",
+      "retest_he": "ילד בן 9 מסביר במילים שלו מה המטרה אחרי מסך אחד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ניגודיות חלשה וזיהוי יריבים רק בצבע",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/06-play-early.jpg"}
+      ],
+      "child_impact_he": "'שלב 1 / חבל המידה' לבן על רצפה בהירה כמעט נעלם. בטבלה שני 'זהיר' עם אותו סמל: ילד עיוור צבעים לא יודע מי מהם מתקרב.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "רקע כהה לכותרת. לכל יריב שם או מספר נבדל ('זהיר 1', 'זהיר 2').",
+      "retest_he": "צילום בטלפון ובדיקת ניגודיות 4.5:1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבהוב מהיר של החבל בסכנה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:266"},
+        {"type": "code", "ref": "src/game/ulam/chevel/view.js:791"}
+      ],
+      "child_impact_he": "החבל מתחלף בין אדום לזהב 5 פעמים בשנייה. שטח קטן ולכן כנראה לא מסוכן, אבל זה מה שהכלל אוסר.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "פעימה איטית (עד 3 בשנייה) במקום הבהוב.",
+      "retest_he": "וידאו של רגע סכנה: לא יותר מ-3 הבהובים בשנייה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור החזרה במסך האולם קטן מ-48px",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallTargets: '➜' 44×44, מרווח 6.3px"}
+      ],
+      "child_impact_he": "קשה מעט לפגוע ביציאה, ובקלות לוחצים על מה שלידו.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "48px ומרווח 8px.",
+      "retest_he": "מדידת DOM של מסך האולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכישלון רך ולא מפחיד ('אף אחד לא נפגע'), אין ניקוד שלילי, ושחרור האצבע לא משאיר תנועה תקועה.",
+    "worst": "בלי הדגמה הילד לא מבין שצריך לצאת ולחזור, הכהן יוצא לבד מיד, ואחרי פחות מ-5 שניות מופיע 'החבל נקרע' בלי הסבר למה.",
+    "prototype": "מסך בחירת השלב הוא רשת מספרים בלי תמונה, והרמז במחשב מדבר על אגודלים.",
+    "needs_live": [
+      "האם בן 9 מבין את המטרה בלי לקרוא את הכרטיס",
+      "נוחות הסטיק הצף בטלפון קטן והאם הכהן מגיב מספיק מהר",
+      "צביטה וגרירה בתוך המשחק (הבדיקות של הרובוט נעשו במסך האולם)",
+      "כמה מהר ילד נתפס בשלב 1 ומה הוא מרגיש",
+      "הבהוב החבל בסכנה",
+      "קריאות הטקסט הזעיר במכשיר אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הפסוק 'ופתיל פשתים בידו וקנה המדה' מחזון יחזקאל על המקדש העתידי, ומוצג במשחק על בית שני. הוא מסומן 'המחשה', ולכן כנראה תקין.",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן המחשה'; יחזקאל מ, ג",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "לבן 9 בטלפון המשחקון לא מובן בלי עזרה: אין הדגמה, הכהן יוצא לבד, וכישלון ראשון מגיע תוך שניות בלי הסבר. הניסיון החוזר דורש שלוש הקשות, חצי המסך הימני הוא מתג זום נסתר, והטקסט בתוך המשחק זעיר. לא מאושר."
+}

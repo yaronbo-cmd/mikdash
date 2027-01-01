@@ -1,0 +1,25 @@
+--- src/game/olam/hamon.js
++++ src/game/olam/hamon.js
+@@ -35,0 +36 @@
++  const FEET = (() => { try { return !/[?&#]feet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();   // ── tzevet-2 ── (feet on the ground: ?feet=0 = as before)
+@@ -41 +42 @@
+-      try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; y = Number.isFinite(f) ? f : terrainH(x, z); } catch (e) { y = terrainH(x, z); }
++      try { const f = globalThis.__OLAM && globalThis.__OLAM.floor ? globalThis.__OLAM.floor(x, z) : null; if (FEET && !Number.isFinite(f)) return terrainH(x, z); y = Number.isFinite(f) ? f : terrainH(x, z); } catch (e) { y = terrainH(x, z); }   // ── tzevet-2 ── (D2-154: before the floor reader starts the valley's −50 came back and was remembered for 20 s: every man stood 50 under the ground) ──
+@@ -170 +171,2 @@
+-      G.load = [cx - Math.sin(yw) * 7, cz - Math.cos(yw) * 7, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes)
++      const ahead = FEET ? 3.5 + Math.max(0, ...G.pull.map((q) => (cx - q[0]) * Math.sin(yw) + (cz - q[1]) * Math.cos(yw))) : 7; if (FEET) G.far = ahead * 2 + 6;   // ── tzevet-2 ── (D2-79: grow() made the row 21 long: the block 7 ahead of its middle lay between the men) ──
++      G.load = [cx - Math.sin(yw) * ahead, cz - Math.cos(yw) * ahead, yw];   // (a Meshy figure faces −yaw's way here: the load is before its eyes)
+@@ -182 +184 @@
+-    if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
++    if (!G.ropes) G.ropes = G.pull.map(() => { const m = new THREE.Mesh(ropeGeo, ROPE_M); m.castShadow = true; m.frustumCulled = false; if (FEET) m.userData.kli = true;   /* ── tzevet-2 ── (D2-79: a rope is no floor: the men climbed on their own ropes, 17 amot in 5 minutes) ── */ scene.add(m); return m; });
+@@ -189 +191 @@
+-      m.userData.off = !!(P && (P.keepOff || P.vis < 0.01 || Math.hypot(x - x0, z - z0) > 2.5 || a.distanceTo(b) > 14)); });
++      m.userData.off = !!(P && (P.keepOff || P.vis < 0.01 || Math.hypot(x - x0, z - z0) > 2.5 || a.distanceTo(b) > (G.far || 14))); });
+--- src/game/dmuyot/olam.js
++++ src/game/dmuyot/olam.js
+@@ -17,0 +18,2 @@
++const FEET = (() => { try { return !/[?&#]feet=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
++const glass = (m) => FEET && !Array.isArray(m.material) && !!m.material && m.material.transparent === true && m.material.depthWrite === false;   // ── tzevet-2 ── (D2-155, D2-69: a see-through plan, outline, glow or ghost is no floor) ──
+@@ -44 +46 @@
+-    if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !mine(m)) meshes.push(m); }); }
++    if (!meshes || now - gathered > 8000) { meshes = []; gathered = now; root.traverse((m) => { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !m.isSprite && m.name !== 'sky' && m.geometry && !glass(m) && !mine(m)) meshes.push(m); }); }

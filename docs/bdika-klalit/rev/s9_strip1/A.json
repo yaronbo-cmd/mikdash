@@ -1,0 +1,231 @@
+{
+  "row": "s9:strip1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בדופן), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h132/strip.js:184 (pick על הקיר עצמו); still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (צ'יפים 34px גובה, רווחים 2-6px). בעולם: PICK 46px מקו הדופן, אבל לדופן נוסף עונש 10px (strip.js:190)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h132/strip.js:210 (עד 34px שום דבר לא זז; אחר כך הדופן נופלת לבד באנימציה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, בלי hit. אבל הצביטה גם לא עושה זום (zoomOut=false)" },
+        { "test_he": "שחרור או ביטול אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h132/strip.js:214, :404; measure:exploit.attempts[cancel-mid-action].gained=false בלי תקיעה. (מקרי הקצה edge רצו בזמן טקס הפתיחה של הכלי, phase=film, ולכן לא בדקו את המשחקון)" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/02-ready.jpg (הגוש במרכז, ה-HUD למעלה בלבד)" },
+        { "test_he": "שליפה במגע אמיתי עובדת בטלפון", "result": "unknown", "evidence": "measure:profiles.phone.play.scriptLog 'STUCK ... taps 0' — הרובוט לא הצליח לבצע אף מגע על חלק ב-86 שניות; ייתכן שזה ארטיפקט רובוט" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h132/strip.js:389 X.line('', 0) — אין שום שורת הוראה; still:phone/02-ready.jpg (רק 'המטרה: הסובב וחוט הסיקרא', לא מה עושים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/h132/strip.js:207 X.hand(null) במגע הראשון; still:phone/05-play-strip1.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h132/strip.js:379 X.hand(q, 0, 14) — היד מדגימה לחיצה קצרה של 14px (הטאפ 'הניסוי החינם'), אבל ההתקדמות דורשת גרירה החוצה של 34px ומעלה בזווית נכונה (strip.js:28, :210)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h132/strip-model.js:80 (מזרח/מערב לפני צפון/דרום = קרע); strip.js:183,188 (דופן שלא פונה למצלמה לא נבחרת — צפון ומערב דורשים סיבוב מצלמה באגודל ימין, בלי שום רמז); still:pc/09-hit.jpg" },
+        { "test_he": "אין חומת טקסט", "result": "pass", "evidence": "still:phone/05-play-strip1.jpg" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h132/strip.js:232-236 (קרע: סדק, אבק, רעידה, −20 ומילים); :230 + :250 (חלק טעון רועד והמחזיקים קופצים עם אבק)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h132/model.js:58 'פינה קרועה: סדק בפינת הגוש' — אומר מה קרה, לא מה היה צריך (צפון ודרום קודם). גרירה קצרה (13-33px) או בכיוון לא נכון: שום תגובה (strip.js:210-214)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h132/strip-model.js:96 (חלק טעון לא זז ואפשר למשוך שוב); הקרע סופי לפי האיפיון" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h132/strip.js (אין טיימר); spec shlav-09-he.md:220" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h132/strip-model.js:33 torn −20, patch −20 — לפי כלל 31 של בעל המשחק, לא ממצא; הניקוד לא יורד מתחת ל-0 (director.js:959)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h132/strip-model.js:95-100 (הדופן התקועה יוצאת במשיכה השנייה); measure:exploit.attempts כולם בלי תקיעה" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg; still:phone/13-exploit-after.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, מידע חיוני 16px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות 10.5px, 'המטרה' 11px; ב-640: 10px). טקסט הנזק 16px (director.js:507) עובר" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/h109/director.js:506-507 (טקסט נזק עם רקע כהה)" },
+        { "test_he": "לא רק צבע (ולא רק צליל)", "result": "fail", "evidence": "code:src/game/h132/strip.js:60-64, :372 — ברמה 1 החלקים הם רק דפנות, ואין להן mesh ב-parts, אז הטאפ 'בודק' רק בצליל (bump או creak). בטלפון מושתק אין שום מידע" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "still:pc/20-burst-end-1.jpg (מסך קרני זהב 'נחשף!'); הקצב דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:pc/20-burst-end-1.jpg 'נחשף!'; מילים מעטות במשחקון" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/07-end.jpg ('קצבת מתלמד', 'רצף מופת', 'עמל', מנעול על כלי בלי הסבר); code:src/game/base141/ui.js:478,483. בתוך המשחקון עצמו: 'מי נשען על מי' (לשון ושקע) לא מוסבר בשום דרך" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg; still:phone/07-end.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין שורת הוראה, והיד מדגימה טאפ ולא משיכה החוצה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:389 X.line('', 0)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:379 X.hand(q, 0, 14)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:28 PULL 34, COS 0.55" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה יד על דופן ולוחץ. נשמע צליל קטן ושום דבר לא זז. היד נעלמת, ואין מילה אחת שאומרת 'גרור החוצה'. רוב הילדים ינסו טאפים או גרירה לא נכונה ויתקעו בשניות הראשונות.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "שורה אחת: 'גרור דופן החוצה' (4 מילים). היד מדגימה גרירה ארוכה (60px ויותר) בכיוון ההחוצה של הדופן המסומנת, לא לחיצה.",
+      "retest_he": "צילום פתיחה בטלפון: שורה ויד עם תנועת גרירה החוצה; ילד בלי הסבר מוציא דופן עד הניסיון השלישי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1: מלכודת סדר נסתרת — הדופן הבאה שנראית קורעת פינה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip-model.js:63,80 (מזרח/מערב תלויים רך בצפון ודרום → torn −20)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:183,188 (רק דופן שפונה למצלמה נבחרת)" },
+        { "type": "code", "ref": "src/game/h132/model.js:58 'פינה קרועה: סדק בפינת הגוש'" },
+        { "type": "still", "ref": "pc/09-hit.jpg" }
+      ],
+      "child_impact_he": "מהמבט הפותח רואים רק דרום ומזרח. אחרי דרום, הדופן הבאה שהילד רואה היא מזרח — והיא נקרעת. צפון ומערב מאחורה, וצריך לגלות לבד שאגודל ימין מסובב. ההודעה אומרת מה נשבר, לא מה היה צריך לעשות. 'מושלם' נשרף בלי שהילד הבין למה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1: לשון ושקע בולטים בפינות (צבע חומר שונה, חץ קטן של 'מי על מי'); אחרי דופן ראשונה המצלמה מסתובבת לבד לדופן החופשית הבאה או שהיד מדגימה סיבוב באגודל ימין; בהודעת הקרע: 'קודם צפון ודרום'.",
+      "retest_he": "ילד ראשון ברמה 1 בלי הסבר: מגיע ל-3 כוכבים בלי קרע עד הניסיון השני; ההודעה אחרי קרע מצביעה על הדופן הנכונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צביטה בטלפון לא מוציאה זום",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false, distRatio=1" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "guess", "ref": "director.js:426 חוסם צביטה כש-act.holds() אמת; strip.js holds() אמת כשאצבע אחת נחתה על חלק" }
+      ],
+      "child_impact_he": "ילד שמנסה 'להתרחק' בשתי אצבעות לא רואה שום שינוי. גרירה ביד ימין כן מרימה (probe drag-right-half zoomOut=true), אבל הילד לא יודע את זה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:426",
+      "fix_he": "צביטה נחשבת צביטה גם כשאצבע אחת על חלק, כל עוד המשיכה עוד לא התחילה (לפני 34px).",
+      "retest_he": "probe צביטה 300→60px בטלפון: zoomOut=true וחזרה לעבודה בלי אובדן מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשות אקראיות צברו נקודות והוציאו דפנות",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[spam-taps]: 30 טאפים אקראיים, delta.score=80, hits=2, gained=true" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי מטרה מתקדם ומקבל נקודות. המיומנות (לבחור סדר ולגרור החוצה) לא נדרשת.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h113/acts.js:31",
+      "fix_he": "לבדוק איך טאפים מהירים הופכים לגרירה של 34px (ייתכן ערבוב מזהי אצבעות ב-fingers); משיכה רק מתנועה רציפה של אותה אצבע.",
+      "retest_he": "ניסיון הניצול spam-taps: gained=false.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה קצרה או בכיוון לא נכון: שקט מוחלט",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:210-214 (13-33px: לא טאפ ולא משיכה; כיוון מחוץ ל-cos 0.55: null)" }
+      ],
+      "child_impact_he": "הילד גורר, אבל קצת קצר או קצת הצידה — ולא קורה כלום, בלי צליל ובלי תזוזה. הוא לא יודע אם טעה או שהמשחק תקוע.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הדופן נוטה עם האצבע מהמילימטר הראשון, וכשהגרירה בכיוון לא נכון היא חוזרת עם חריקה קטנה וחץ קטן לכיוון החוצה.",
+      "retest_he": "גרירה של 20px וגרירה הצידה: יש תגובה גלויה תוך 100ms.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החפץ לא עוקב אחרי האצבע: הדופן נופלת לבד",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:208-212 (עד 34px אין תנועה; אחר כך doPull ו-fall באנימציה עצמאית)" },
+        { "type": "still", "ref": "pc/13-burst-hit-4.jpg" }
+      ],
+      "child_impact_he": "אין תחושה שאני מושך דופן כבדה. זה מתג: גוררים ומשהו קורה לבד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הדופן נפתחת לפי מרחק האצבע עם השהיה של משקל, ונופלת רק אחרי סף; שחרור מוקדם מחזיר אותה.",
+      "retest_he": "רצף פריימים בזמן גרירה: זווית הדופן גדלה עם האצבע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 1 הטאפ־בדיקה הוא צליל בלבד, בלי תנודה נראית",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:60-64 (לדפנות אין mesh ב-parts)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:372 (התנודה מחפשת parts[p])" }
+      ],
+      "child_impact_he": "הכלי היחיד להבין 'מי חופשי' לא נראה. בטלפון מושתק (מצב נפוץ אצל ילדים) הטאפ לא נותן שום מידע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "תנודה גלויה לדופן חופשית (SH9.walls[k].grp) ורעד קטן עם אבק לדופן טעונה.",
+      "retest_he": "טאפ על דופן צפון ועל דופן מזרח ברמה 1: שתי תגובות שונות שנראות בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרובוט לא הצליח לשלוף אף חלק בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.scriptLog: 'STUCK in strip1 ... taps 0, left 4'; drivenBy=none" }
+      ],
+      "child_impact_he": "לא ידוע אם מגע אמיתי בטלפון תופס את הדופן. אם לא, המשחקון לא ניתן לסיום בטלפון.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h113/acts.js:17",
+      "fix_he": "לבדוק בטלפון אמיתי; אם הבעיה אמיתית, להגדיל את אזור הבחירה של הדפנות במגע ולבטל את עונש 10px.",
+      "retest_he": "ריצת רובוט בטלפון מסיימת את רמה 1 בלי קריאות פנימיות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "HUD בטלפון: תוויות 10.5px, צ'יפים 34px, רווחים 2px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts: smallTargets 13, tightOrOverlapping 12, smallText 11" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallText font 10" }
+      ],
+      "child_impact_he": "הכפתורים למעלה צפופים וקטנים; קל לפתוח ספר או תפריט בטעות באמצע העבודה (ראו phone/13-exploit-after.jpg).",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px לפחות, יעדים 48px, רווח 8px, או לקפל את סרגל הכפתורים בזמן משחקון.",
+      "retest_he": "מדידת HUD בטלפון וב-640: smallTargets=0, smallText=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיום מלא במונחים לא מוסברים",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:478,483" }
+      ],
+      "child_impact_he": "'קצבת מתלמד', 'רצף מופת', 'עמל', ומנעול על כלי — ילד בן 9 לא יודע מה קיבל ולמה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "מילים פשוטות ('בונוס יומי', 'בלי טעות'), ותמונה קטנה ליד כל שורה.",
+      "retest_he": "קריאת מסך הסיום בטלפון: כל שורה מובנת בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תווית 'טיוטה' מוצגת לילד בכרטיס ספר המידות",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/13-exploit-after.jpg" }
+      ],
+      "child_impact_he": "מילה של צוות פיתוח בתוך המשחק. הילד לא יודע מה זה ונראה כמו משחק לא גמור.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "להחליף ב'המחשה' או בסמל קטן, לפי כלל 37.",
+      "retest_he": "צילום הכרטיס: אין 'טיוטה'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הטעות נראית בעולם: קרע עם סדק, אבק ורעידה, וחלק טעון שהמחזיקים שלו קופצים עם אבק (strip.js:232, :250). אין טיימר ואין מצב תקוע.",
+    "worst": "10 השניות הראשונות: אין מילה, היד מדגימה טאפ ולא משיכה, וברמה 1 הדופן הבאה שרואים היא בדיוק זו שנקרעת. ילד ייכשל בלי להבין למה.",
+    "prototype": "הדופן לא עוקבת אחרי האצבע ונופלת כמו מתג; הטאפ ברמה 1 הוא צליל בלבד; מסך הסיום מלא במונחי מערכת.",
+    "needs_live": [
+      "האם מגע אמיתי בטלפון תופס דופן (הרובוט נתקע עם 0 טאפים)",
+      "האם ילד בן 9 מגלה לבד שצריך לגרור החוצה ולסובב מצלמה ביד ימין",
+      "רמות 2 ו-3 לא צולמו (row time budget): קריאות החריקה, הטריז וההחלקה",
+      "תחושת המשקל והשיהוי של המשיכה",
+      "האם צליל bump מול creak מובחן לאוזן של ילד ובאיזו עוצמה",
+      "קצב ההבהוב של מסך 'נחשף!'"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האיפיון אומר שכל העבודה המחשה, אבל במשחקון אין שום סימון 'המחשה'.",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; shlav-09-he.md:161 'מקור: אין. כל העבודה המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון מעניש טעות בצורה נראית ויפה, אבל ילד בטלפון לא מקבל אף מילה, היד מדגימה טאפ במקום משיכה, וברמה 1 הדופן הבאה שנראית היא מלכודת. הצביטה לא עושה זום, והקשות אקראיות צברו נקודות. לא מאושר."
+}

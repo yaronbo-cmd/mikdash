@@ -15,6 +15,7 @@
  *    open joint of the course below, + every cell where earth touched the wall). A tie that covers one = 20, the bulge calms. A course
  *    closed with an uncovered point = the bulge stays (medium).
  *  Positions are integers: the view snaps the landing to the nearest unit and the slide locks to the neighbour. */
+const TNU = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
 import { cfgOf } from './cfg165.js';
 
 export const CH = { pts: { swing: 20, tie: 20, course: 40, press: 20 }, longCap: 5, longIn: 3, shorts: 6, len: { S: 2, L: 3, T: 1 } };
@@ -90,6 +91,10 @@ export function makeCh({ lv = 1, region = 'sw', cfg = 0, mine = null, extraPress
     const s0 = Math.round(x);
     const g = M.gaps().find(([a, b]) => s0 + len > a && s0 < b) || M.gaps().reduce((best, G) => (!best || Math.abs((G[0] + G[1]) / 2 - x) < Math.abs((best[0] + best[1]) / 2 - x) ? G : best), null);
     if (!g || g[1] - g[0] < len) return null;
+    // ── tnufa ── (ירון 23.12: "כל אבן שנופלת מיושרת לצד… רוצה שתי וערב") the stone lands WHERE the child lowered it (to the unit), no
+    //  slide to its neighbour, as long as the gaps it leaves on both sides can still be filled from the pile; only then the old lock.
+    //  ?tnufa=0 = build 165's slide.
+    if (TNU) { const here = Math.max(g[0], Math.min(g[1] - len, s0)); if (fillable(here - g[0]) && fillable(g[1] - here - len)) return here; }
     const s = dir > 0 ? g[1] - len : g[0];
     if (!fillable(g[1] - g[0] - len)) {
       const alt = dir > 0 ? g[0] : g[1] - len;

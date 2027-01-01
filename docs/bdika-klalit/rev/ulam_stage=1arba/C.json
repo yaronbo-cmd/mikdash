@@ -1,0 +1,244 @@
+{
+  "row": "ulam:stage=1arba",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (בחירת עמודה, ובהמשך שליפה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:233 (doMove) · still:phone/08-miss.jpg" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "code:src/game/ulam/arba/index.js:86 (כרטיס האולם מדגים ארבע זוהרת); במסך המשחק אין שורה 'ארבע בשורה', רק 'היעד שלך: 6 מהלכים · מושלם' (still:phone/06-play-early.jpg). דורש בדיקה חיה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/arba/levels.js:117 gradeMatch (מושלם = בתוך מספר היעד, טוב = יעד+3) · code:src/game/ulam/arba/index.js:83 (שיא = 100 פחות מהלכים)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:441 loseCard 'עוד פעם' מתחיל מיד; חידה מתאפסת לבד view.js:385-388" },
+        { "test_he": "אין הצלחה במזל או בהמתנה, אין זמן מת", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:14 (בלי Math.random); המתנות: חשיבת הבנאי 500ms (view.js:24 THINK_MS) ותג 'הבנאי מתחיל' 1.7 שנ' בלבד" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:287 (אבן רפאים מעל העמודה כבר בלחיצה) · measure:profiles.phone.eventLog.inputs[2].firstFeedback thud dGameMs=307 (אחרי הנפילה, כצפוי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:236 (נעילה רק בזמן נפילה ובתור הבנאי, משחק תורות)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:411 (זוהר הארבע, קו זהב, רעד, צליל m3win, רטט 40)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:446 celebrate (קרניים, זיקוקים ו'מושלם!' רק במושלם); אבל במשחק אותו צליל m3win לכולם" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:429,437 (celebrate נקרא רק לפני כרטיס הסיום)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:446 (החגיגה רק אחרי סוף המשחק, אין חפץ פעיל)" },
+        { "test_he": "כלל 51: ניקוד, רצף והבזק בכל הצלחה; תגובה למהלך משמעותי (חסימה, יצירת איום)", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:246 (כל מהלך: טק ואבק בלבד); אין 'חסמת!' בקוד (grep) · still:phone/08-miss.jpg (אין קוביות ניקוד/רצף)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/ulam/arba/art.js:28 drawStone (מלבן מעוגל עם מעבר צבע בקנבס דו־ממדי) · still:phone/08-miss.jpg" },
+        { "test_he": "חומרים נבדלים ומזוהים (אבן, זהב)", "result": "fail", "evidence": "still:pc/10-end-budget.jpg (האבן 'הזהובה' נראית כמו אריח עץ או קרמל, האבן הלבנה כמו אריח פלסטיק; אין מרקם אבן)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/ulam/arba/art.js:120 drawBuilder (דמות מאליפסה וטרפז) · art.js:102 drawBack (שמיים ומלבנים שקופים)" },
+        { "test_he": "הצללית מזוהה ב־800×360", "result": "pass", "evidence": "still:phone/08-miss.jpg (לבן עם ריבוע מול זהוב עם עיגול, צבע וגם צורה)" },
+        { "test_he": "דמויות מהסט של המשחק בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/ulam/arba/art.js:121 (יש תנועת הרמת אבן, אבל הדמות מצוירת בקוד ולא מהסט) · still:pc/10-end-budget.jpg (גובה כ־50 פיקסלים מתוך 900)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו־3 מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/ulam/arba/levels.js:107 featuresOf (חידה בתחנה 2, בוס ב־11, הבנאי פותח ב־21, שליפה ב־25, ראש פינה ב־32, סלע ב־42) · still:pc/06-after-keys.jpg (תחנה 21 עם יעדים אחרים). אין צילום של תחנה 2 או 3 עצמן" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:164 (help רק בתחנות 1–10)" },
+        { "test_he": "אין קיר קושי ואין היפוך בעקומה", "result": "fail", "evidence": "code:src/game/ulam/arba/levels.js:76,80 (בוס 47 ובוס 59 בדרגה 7, אחרי תחנות 41–57 בדרגות 8–10) · levels.js:51 (תחנה 1 כבר בדרגה 3, במקום 1 שבאפיון)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע (הנחת אבן)", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:246 thud, view.js:251 whoosh לשליפה" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:411 m3win" },
+        { "test_he": "צליל נפרד למושלם", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:411,446 (במשחק: אותו m3win למושלם, טוב ורגיל; celebrate בלי צליל). בחידה כן: view.js:395" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/ulam/arba/view.js:271,307,383 sfx('no') · code:src/game/ulam/base.js:82-87 ('no' לא בערכה ואין לו כינוי, ולכן שקט) · code:src/game/audio.js:50 SOUNDS" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/ulam/arba/view.js:412 fail→m3fail (base.js:82 כינוי)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:95 muted() מהגדרות המשחק" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: משחק תורות, צליל אחד לכל נפילה; דורש בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/ulam/arba/index.js:33-40 (60 תחנות פתוחות בהדרגה, חידות חופשיות לשיא אחרי 60, דו־קרב) · still:pc/01-open.jpg" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/ulam/arba/index.js:83 (שיא = פחות מהלכים) · still:pc/01-open.jpg (כוכבים לכל תחנה)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/ulam/arba/index.js:67 (נשמר רק st, חידות ודו־קרב; שום אבן לא מונחת בהר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האבנים והלוח שטוחים לגמרי: אריחים דו־ממדיים בקנבס, נראה כמו אפליקציית 'ארבע בשורה' כללית",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/art.js:28 drawStone (מלבן מעוגל, מעבר צבע, ריבוע או עיגול באמצע)" },
+        { "type": "still", "ref": "phone/08-miss.jpg" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה לוח משחק רגיל של חנות אפליקציות, לא אבני גזית של המקדש. אין משקל, אין אבן, אין עולם. זה מרגיש כמו משחק אחר שהודבק למשחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/ulam/arba/art.js:28 (כל אולם המשחקים מצויר בקנבס דו־ממדי, shared.md §8)",
+      "fix_he": "בעל המשחק מחליט: או פטור מפורש לאולם (משחק דו־ממדי מאושר), או אבנים בנפח: לפחות צל, שוליים מסותתים ובליטה כמו אבן הורדוסית, מרקם אבן אמיתי, וזהב שנראה מתכת.",
+      "retest_he": "צילום 800×360 של לוח באמצע משחק: האבנים נראות כאבן בנפח, והזהובה נבדלת כחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבנאי הוא ציור קטן מאליפסות ולא דמות מהסט של המשחק; במחשב הוא בגובה כ־50 פיקסלים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/art.js:120 drawBuilder" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "still", "ref": "phone/08-miss.jpg" }
+      ],
+      "child_impact_he": "היריב שלו הוא בובת מקל בפינה. אין אישיות לבנאי, ולכן אין מול מי לשמוח כשמנצחים אותו.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/ulam/arba/art.js:120",
+      "fix_he": "רינדור של דמות כהן מהסט (צילום מקדים או תלת־ממד קטן) עם תנוחות: מניח, חושב, מופתע כשמנצחים אותו. במחשב להגדיל אותו לגובה של לפחות רבע מסך.",
+      "retest_he": "צילום מחשב וטלפון: הבנאי מזוהה כדמות מהמשחק ומגיב לניצחון ולהפסד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מהלך חכם לא מקבל שום תגובה: חסימת איום או יצירת איום כפול עוברים בשקט, ואין קוביות ניקוד או רצף",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:246 (כל מהלך: טק, אבק, רטט 12 ms, וזהו)" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:570 (העמודה המאיימת מהבהבת בכתום, אבל כשחוסמים אותה אין 'חסמת!')" },
+        { "type": "still", "ref": "phone/08-miss.jpg" }
+      ],
+      "child_impact_he": "ב'ארבע בשורה' רוב הרגעים הטובים הם באמצע: חסמתי, הכנתי מלכודת. כאן רק הארבע האחרונה נחגגת, ולכן 10 מהלכים טובים מרגישים כמו 10 הקשות זהות.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "shared.md §6: האולם לא משתמש ב־juice.js ולא ב־director quick()",
+      "fix_he": "תגובה קטנה ומדורגת: 'חסמת!' עם הבזק על האבן כשסוגרים איום של הבנאי, 'איום!' כשנוצרת שלישייה פתוחה, ו'מלכודת כפולה!' עם צליל עולה כשיש שני איומים. הקוד כבר יודע לחשב איומים (RL.threatCols).",
+      "retest_he": "בתחנה 1: לחסום עמודה כתומה ולראות תגובה תוך 100ms; ליצור שני איומים ולראות תגובה חזקה יותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צלילי טעות, תיקו, התחלה והשהיה שקטים: השם 'no' לא קיים בערכת הצלילים ואין לו כינוי",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:271,307,383,413 sfx('no'); view.js:748 sfx('start'); view.js:493 sfx('pause')" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82-87 (שם שאין בערכה ולא מתאים לאף כינוי נבלע בשקט)" },
+        { "type": "code", "ref": "src/game/audio.js:50 SOUNDS (אין no, start, pause)" }
+      ],
+      "child_impact_he": "הקשה על עמודה מלאה, מהלך שגוי בחידה ותיקו לא נשמעים בכלל. הילד לא יודע אם המשחק קלט אותו.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "להוסיף כינויים ב־ALIAS: no→m3bad, start→m3start, pause→ui; ובאולם כולו לבדוק שכל שם שמשחק קורא לו מתורגם לצליל קיים.",
+      "retest_he": "בדיקת יחידה: כל sfx(name) שמופיע בקוד האולם מגיע לצליל קיים; ידנית: הקשה על עמודה מלאה נשמעת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניצחון מושלם במשחק נשמע בדיוק כמו ניצחון רגיל",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:411 (m3win לכל ניצחון)" },
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:446 celebrate (בלי צליל)" }
+      ],
+      "child_impact_he": "המסך מתמלא זהב, אבל האוזן לא שומעת שזה היה מיוחד.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "ב־celebrate להשמיע perfect או fanfare, כמו בחידות (view.js:395).",
+      "retest_he": "ניצחון בתוך מספר היעד: צליל נוסף ונבדל עם המילה 'מושלם!'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקומת הקושי מתהפכת: הבוסים של תחנות 47 ו־59 חלשים יותר מהתחנות שלפניהם",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/levels.js:76 (47: דרגה 7, מסומן מחוץ לטווח 8–10)" },
+        { "type": "code", "ref": "src/game/ulam/arba/levels.js:80 (59: דרגה 7) מול levels.js:70-79 (41–57 בדרגות 8–10)" },
+        { "type": "code", "ref": "src/game/ulam/arba/levels.js:51,54-55 (תחנה 1 בדרגה 3 ולא 1; תחנות 7, 9 בדרגה 4 מחוץ לטווח)" }
+      ],
+      "child_impact_he": "הבוס האחרון של המסע, הרגע שאמור להיות השיא, קל יותר מהמשחק הרגיל שלפניו. הילד מרגיש שהסוף 'נגמר בלי קרב'.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לכייל את הבוסים בשליפה בנפרד (רצועת יעד משלהם), ולוודא שהבוס חזק לפחות כמו התחנה שלפניו; אם הדרגה חייבת לרדת, לפצות בכלל חדש לבוס.",
+      "retest_he": "טבלת דרגות 41–60 עולה או שווה; הבוט בעומק 6 מנצח את בוס 59 פחות מאשר את תחנה 57.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תחנה 1 כבר דורשת מלכודת כפולה: הבנאי בדרגה 3 חוסם כל ארבע מיידית, ו'מושלם' = 6 מהלכים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/levels.js:51 (תחנה 1: g:3, t:[6,14])" },
+        { "type": "code", "ref": "src/game/ulam/arba/engine.js:306 (דרגה 3 חוסמת ולא נותנת אבן מתחת לארבע שלך)" },
+        { "type": "guess", "ref": "הכיול נעשה בבוט בעומק 6, לא בילד בן 8 שלא מכיר את טריק השורה התחתונה" }
+      ],
+      "child_impact_he": "ילד שלא מכיר 'שלוש פתוחות' לא יכול לנצח בכלל: כל ארבע שהוא בונה נחסמת. הוא עלול להפסיד שוב ושוב כבר בתחנה הראשונה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "תחנה 1 בדרגה 1 כמו באפיון (הבנאי לא חוסם), ובתחנה 2 או 3 חידה שמלמדת שלוש פתוחות בשורה התחתונה לפני שהבנאי מתחיל לחסום.",
+      "retest_he": "3 ילדים בני 8–9 בלי הסבר: ניצחון ראשון בתחנה 1 עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המטאפורה של 'נדבך' לא מחזיקה: ארבע לגובה או באלכסון נקראת 'נדבך שלם', ושום דבר לא נבנה בעולם",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/view.js:382,441 ('הבנאי השלים נדבך' גם על ארבע אנכית)" },
+        { "type": "code", "ref": "src/game/ulam/arba/index.js:67 (התוצאה לא מניחה אבן בהר)" }
+      ],
+      "child_impact_he": "נדבך הוא שורה אופקית של אבנים. ילד שלומד כאן 'נדבך' לומד מילה לא נכונה, והקשר לבניית המקדש הוא רק שם.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לקרוא לרצף אנכי או אלכסוני בשם אחר ('ארבע!'), ולשמור 'נדבך שלם' לשורה אופקית, אולי עם בונוס קטן עליה; ובסוף תחנה להניח אבן אחת בחומה בעולם.",
+      "retest_he": "ניצחון אנכי ואופקי: הכיתוב שונה; אחרי ניצחון רואים אבן חדשה בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בנאי דטרמיניסטי: אחרי שמנצחים תחנה, חזרה עליה היא אותו משחק בדיוק",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/arba/levels.js:12-16 (רשימת העדפה קבועה לכל תחנה, בלי אקראיות)" },
+        { "type": "code", "ref": "src/game/ulam/arba/index.js:83 (השיא הוא רק מספר המהלכים)" }
+      ],
+      "child_impact_he": "מי שמצא את הרצף המנצח יכול לשנן אותו. ביקור חוזר בתחנה גמורה לא מלמד דבר חדש.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בביקור חוזר בתחנה שכבר הושלמה: רשימת העדפה אחרת מאותה דרגה (קבועה לפי מספר הביקור, עדיין בלי Math.random).",
+      "retest_he": "שני ביקורים באותה תחנה עם אותם מהלכים: הבנאי עונה אחרת בביקור השני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מוגדלת: טקסט זעיר משמאל, בנאי קטן, ופסים ריקים",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (כרטיס ההסבר קטן במרכז לוח ענק)" }
+      ],
+      "child_impact_he": "ילד במחשב רואה לוח חום גדול וכמעט שום דבר אחר. היעד והתור כתובים באותיות קטנות בפינה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/arba/view.js:686 (גודל הטקסט לא גדל עם המסך)",
+      "fix_he": "במסך רחב: להגדיל את הלוח הצדדי והבנאי ביחס לגובה, ולמלא את הצדדים ברקע של חומה אמיתית.",
+      "retest_he": "צילום 1600×900: טקסט היעד לפחות 20 פיקסלים, הבנאי לפחות רבע גובה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: ארבע בשורה עם שליפה, 30 חידות מסוגים שונים ובנאי בעשר דרגות בלי מזל. זה משחק עמוק ומוכח, והניקוד (מספר מהלכים מול יעד) באמת מודד מיומנות.",
+    "worst": "המראה: אריחים שטוחים ובובת מקל על רקע מעבר צבע. ובאמצע המשחק אין שום תגובה למהלך חכם, רק טק.",
+    "prototype": "האמנות כולה (art.js) והבנאי בפינה; צלילי טעות שלא מושמעים; מסך המחשב שנראה כמו טלפון מוגדל.",
+    "needs_live": [
+      "האם ילד בן 8 מנצח את תחנה 1 (דרגה 3) עד הניסיון השלישי",
+      "האם ילד ירצה לחזור (תמיד דורש בדיקה חיה)",
+      "תחושת הנפילה והקפיצה של האבן ומשך החשיבה של הבנאי",
+      "עוצמת הצלילים והאיזון ביניהם",
+      "נוחות הלחיצה הארוכה לשליפה בטלפון",
+      "עוצמת חגיגת המושלם על המסך",
+      "קצב פריימים בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'נדבך שלם' על ארבע אנכית או אלכסונית: נדבך הוא שורה אופקית של אבני בנייה",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; עזרא ו, ד 'נִדְבָּכִין דִּי אֶבֶן גְּלָל תְּלָתָא' (שורות אבן)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה טובה באמת: ארבע בשורה עם שליפה, חידות ובנאי מדורג בלי מזל, ו־60 תחנות שמוסיפות כללים. אבל המראה שטוח (אריחים דו־ממדיים ובובת מקל), מהלכים חכמים לא מקבלים תגובה, חלק מהצלילים שקטים, והבוסים האחרונים חלשים מהתחנות שלפניהם. לא מאושר."
+}

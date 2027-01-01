@@ -1,0 +1,147 @@
+{
+  "row": "midrash:shemot-2-1",
+  "reviewer": "B",
+  "itemType": "quiz",
+  "static_load_he": "המשחקון עצמו הוא DOM בלבד (כרטיסים). renderer.info מראה 136 קריאות ציור ו-1.68 מיליון משולשים במחשב (1.5 מיליון בטלפון), אבל זה העולם שמאחורי הלוח האטום. כשבית המדרש פתוח העולם בהמתנה והרינדור נעצר (B.hold → overlayOn(on,true) → pauseRender). לכן אין עומס של המשחקון. שהעולם באמת לא מצויר מתחת ללוח צריך לבדוק במכשיר אמיתי.",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק בוחר כרטיס, קליק שני מחבר, ויש צליל תוך 2–17ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..5].firstFeedback.dWallMs=17/4/16/7/2 ; code:src/game/midrash/games/shemot.js:69-93" },
+        { "test_he": "גלגלת מזיזה זום (או לפחות לא עושה נזק)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.look.u=[0,0.6] while still:pc/03-wheel-out.jpg is byte-identical to pc/01-open.jpg (51907) ; code:src/game/h109/director.js:390-397" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0 ; אין טיפול ב-contextmenu בקוד המדרש (guess: יופיע תפריט דפדפן)" },
+        { "test_he": "מקלדת לפעולות בסיס (בחירה, יציאה)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false ; code:src/game/midrash/games/common.js:17 (יציאה רק בקליק על ✕); Tab+Enter עובד רק כי אלה כפתורי button רגילים (src/game/ulam/kit.js:20)" },
+        { "test_he": "נראה כמו משחק מחשב ולא כמו אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/01-open.jpg (כרטיסים ברוחב 779px, חצי עליון ריק) ; measure:profiles.pc.dom.controls[q].box=[809,399,779,50] ; code:src/game/midrash/games/common.js:65-76 (אין :hover)" },
+        { "test_he": "גרירה לא מתנתקת / קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:70-75 ; measure:profiles.pc.play.scriptLog (4 זוגות נקלטו)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "still:phone640/01-open.jpg ; measure:profiles.phone640.hud.counts.controls=15" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "חידון DOM על מסך מלא. אין מצלמה של המשחקון ואין חפץ תלת־ממדי. התזוזה הנסתרת של מצלמת העולם בגלגלת נרשמה כממצא בממד 5.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב", "result": "na", "evidence": "code:src/game/midrash/index.js:42 (שכבת DOM ‏fixed ב-z-index 9000 מעל העולם)" },
+        { "test_he": "המטרה בפריים, בלי חיתוך גאומטריה, החפץ בגודל מתאים", "result": "na", "evidence": "still:pc/01-open.jpg" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, בלי ריחוף ושקיעה, משקל מורגש", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js:64-68 (כרטיסי DOM, אין פיזיקה)" },
+        { "test_he": "ניחוש בכוח לא נותן קרדיט: רק הניסיון הראשון נחשב לכל פריט", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:78,87 ; code:src/game/midrash/model.js:88" },
+        { "test_he": "אי אפשר להצליח בלי לדעת: יציאה או רענון אחרי טעות מוחקים אותה", "result": "fail", "evidence": "code:src/game/midrash/games/shemot.js:47 ; code:src/game/midrash/index.js:200 ; measure:profiles.pc.dom.texts[mg-title]='סיבוב קצר (7)'" },
+        { "test_he": "כרטיס שנפתר לא נלחץ שוב, ואין זוג כפול", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:70" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם, לא מסך מנותק", "result": "fail", "evidence": "still:pc/01-open.jpg (קלף בצבע קלף על כל המסך, העולם לא נראה) ; code:src/game/midrash/index.js:42,57 ; measure:profiles.pc.dom.controls[gm-*].flags=covered" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום; הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/midrash/games/shemot.js:1-7 (חידון: לא בונים כלום, אין כלים ואין פיגומים)" },
+        { "test_he": "יציאה באמצע לא מוחקת התקדמות קודמת", "result": "pass", "evidence": "code:src/game/midrash/index.js:200 (out=null → open() בלי לגעת בשמירה)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/midrash/model.js:88 (10 נקודות לפריט פעם אחת) ; code:src/game/midrash/model.js:98-99 (בונוס רק בהפרש)" },
+        { "test_he": "התוצאה נשמרת בסוף הסיבוב ונראית אחרי טעינה", "result": "unknown", "evidence": "code:src/game/midrash/index.js:212-215 (scoreRound + B.persist) ; measure:profiles.pc.play.timedOut=true, ended=false; v2.errors='edge cases skipped' (סוף ורענון לא צולמו)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[] ; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/midrash/games/shemot.js:70-75 (ok/gone חוסמים, sel מתאפס)" },
+        { "test_he": "קלט בלוח לא משנה מצב נסתר של העולם", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].after.look={u:0.6,play:false,away:true} ; code:src/game/h109/director.js:395-397 (u≥1 → ovEnter)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת לא שוברים ולא נותנים כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget' ; code:src/game/midrash/index.js:226 (again → play חדש; אין שמירה באמצע)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגלגלת בבית המדרש נבלעת בידי העולם המוסתר: על המסך לא קורה כלום, מאחור המצלמה זזה, ורשימות לא נגללות",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.look.u=[0,0.6], after.look.play=false, away=true" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה בבתים ל-pc/01-open.jpg)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (wheel על window ב-capture, preventDefault + stopImmediatePropagation כשיש act)" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:56 (כרטיס 'מה למדנו' עם overflow:auto)" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל ולא קורה כלום. אם כרטיס 'מה למדנו' ארוך (חלון קטן של מחשב נייד), הוא לא נגלל בגלגלת. אחרי כ-9 סיבובי גלגלת העולם שמאחור עובר למבט על, והילד יכול לחזור לעולם ולמצוא את עצמו במבט על בלי להבין למה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במאזין הגלגלת של הבמאי: לצאת מיד כשהעולם בהמתנה (held) או כשהיעד נמצא בתוך שכבה במסך מלא (.m147, אולם, בסיס).",
+      "retest_he": "לגלגל 15 פעמים על לוח 'שמות': look.u נשאר 0, אין ovEnter, וכרטיס 'מה למדנו' ארוך נגלל בגלגלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זה נראה כמו אפליקציית טלפון מוגדלת: פסים ברוחב 779 פיקסלים, חצי מסך ריק, בלי ריחוף ובלי מקלדת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls[ms-c q].box=[809,399,779,50]" },
+        { "type": "code", "ref": "src/game/midrash/games/common.js:65-76 (אין :hover ואין focus-visible לכרטיסים)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב רואה טופס, לא משחק. העכבר לא 'מאיר' כרטיס כשעוברים עליו, אין קיצורי מקשים (1–5, Esc), והעין רצה על פס ארוך מימין לשמאל כדי לקרוא שאלה קצרה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/common.js:65",
+      "fix_he": "פריסה למסך רחב: רוחב מרבי ללוח ומרכוז אנכי, מצב ריחוף ומסגרת פוקוס לכרטיס, מקשים למיספור הכרטיסים ו-Esc ליציאה.",
+      "retest_he": "צילום ב-1600×900: הלוח ממורכז וברוחב סביר, ריחוף משנה את הכרטיס, Esc סוגר ומקשי מספר בוחרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמירה ותחילה מחדש: יציאה או רענון אחרי טעות מוחקים אותה, וסיבוב מושלם מגיע בלי לדעת",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/midrash/games/shemot.js:47 (✕ → resolve(null), בלי תוצאות)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:200 (out=null → open(); scoreRound לא נקרא, הטעות לא נרשמת ולא נכנסת לחזרה)" },
+        { "type": "measure", "ref": "profiles.pc.dom.texts[mg-title]='המזבח והכלים · רמה 1 · סיבוב קצר (7)' (אותן 7 שאלות בכל סיבוב)" }
+      ],
+      "child_impact_he": "ילד ממולח טועה, לוחץ ✕ ונכנס שוב. הטעות נעלמה, ואותן 7 שאלות חוזרות. אחרי כמה ניסיונות יש לו 'לוח נקי', בונוס 40 וצעד לקראת 'בקיא' בלי שידע בניסיון הראשון. כלל 'ניסיון ראשון בלבד' נעקף.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/midrash/games/common.js:17",
+      "fix_he": "לרשום כל החלטה ראשונה לשמירה ברגע שקרתה (או: יציאה אחרי טעות נספרת כסיבוב עם הטעויות שנעשו), בכל משחקי המדרש.",
+      "retest_he": "לטעות בזוג, לצאת ב-✕, ולבדוק את G.midrash.items: הפריט מסומן wrong ונכנס לחזרה. כניסה חוזרת לא נותנת בונוס מושלם על אותו פריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך מנותק: לוח קלף אטום על כל המסך, העולם לא נראה ושום דבר לא נשאר בו",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "code", "ref": "src/game/midrash/index.js:42 (.m147 position:fixed; inset:0; z-index:9000)" },
+        { "type": "code", "ref": "src/game/midrash/index.js:57 (B.hold(true): העולם נעצר מתחת)" },
+        { "type": "measure", "ref": "profiles.pc.dom.controls[gm-rb, gm-sc, gm-pill].flags=['covered']" }
+      ],
+      "child_impact_he": "הילד יוצא מההר לטופס. השאלות על המזבח, על הכבש ועל הכיור, אבל הוא לא רואה אותם, וגם אחרי סיבוב מושלם לא משתנה כלום בעולם.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/midrash/index.js:42",
+      "fix_he": "להחליט מול כלל 1 אם בית המדרש פטור. אם לא: רקע שקוף למחצה עם העולם מאחור, ובשאלה על חפץ להראות אותו בעולם (המזבח, הכבש) אחרי זוג נכון.",
+      "retest_he": "צילום הלוח: ההר או חפץ השאלה נראים מאחור או לצד הלוח.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הלוגיקה סגורה: רק הניסיון הראשון נחשב, ניחוש בכוח לא נותן נקודות, ותשלום לפריט ניתן פעם אחת והבונוס רק בהפרש (model.js:88,98). אין שגיאות קונסול.",
+    "worst": "במחשב: הגלגלת נבלעת בידי העולם המוסתר ומזיזה את המצלמה מאחור, וכפתור ✕ מוחק טעויות ומאפשר לשחק שוב את אותן 7 שאלות עד מושלם.",
+    "prototype": "טופס DOM רחב ושטוח על מסך מלא, בלי ריחוף, בלי מקלדת ובלי קשר לעולם. נראה כמו אפליקציית לימוד מוגדלת ולא כמו משחק מחשב.",
+    "needs_live": [
+      "האם תפריט הדפדפן נפתח בקליק ימני על הלוח",
+      "האם הרינדור של העולם באמת נעצר מתחת ללוח (עומס, סוללה)",
+      "סיום הסיבוב, כרטיס 'מה למדנו', מסך הסיכום והשמירה אחרי רענון (הרובוט עצר בגלל תקציב זמן)",
+      "מה קורה בעולם אחרי 9 סיבובי גלגלת על הלוח ויציאה (האם נשאר במבט על)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חידון זוגות ב-DOM בלי מצלמה ובלי בנייה, ולכן ממד 6 וכלל 69 לא חלים. הלוגיקה של ניסיון ראשון ותשלום חד־פעמי תקינה. אבל במחשב הגלגלת נבלעת בידי העולם המוסתר, הממשק נראה כמו אפליקציה מוגדלת, ויציאה ב-✕ אחרי טעות מוחקת אותה ומאפשרת להגיע למושלם בלי ידע. לא מאושר."
+}

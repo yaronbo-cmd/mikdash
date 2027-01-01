@@ -3,7 +3,7 @@ import * as C from './catalog.js';
 const S = (b, vb = '0 0 40 40', cls = 'b41-ico') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${b}</svg>`;
 const K = 'stroke="#141026" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
 export const ICO = {
-  dinar: S(`<circle cx="20" cy="20" r="15" fill="#FFCF33" ${K}/><circle cx="20" cy="20" r="10" fill="none" stroke="#C98A10" stroke-width="2"/><path d="M15 20h10M20 14v12" stroke="#A86A00" stroke-width="2.6" stroke-linecap="round"/>`),
+  dinar: S(`<circle cx="20" cy="20" r="15" fill="#FFCF33" ${K}/><circle cx="20" cy="20" r="10" fill="none" stroke="#C98A10" stroke-width="2"/><circle cx="20" cy="22" r="5.4" fill="#A86A00"/><path d="M16.4 18.4l.6-5 2 2.2 1-3.2 1 3.2 2-2.2.6 5z" fill="#A86A00"/>`),
   seal: S(`<path d="M20 4l4 5 6-1 1 6 5 4-3 5 3 5-5 4-1 6-6-1-4 5-4-5-6 1-1-6-5-4 3-5-3-5 5-4 1-6 6 1z" fill="#C2362E" ${K}/><circle cx="20" cy="20" r="7" fill="#E8574A" stroke="#7A1A14" stroke-width="2"/><path d="M16.5 20l2.5 2.5 4.5-5" fill="none" stroke="#FFE9C0" stroke-width="2.4" stroke-linecap="round"/>`),
   shop: S(`<path d="M6 15l3-8h22l3 8z" fill="#FF6B5A" ${K}/><rect x="8" y="15" width="24" height="18" rx="2" fill="#FFF2D6" ${K}/><rect x="16" y="22" width="8" height="11" fill="#7BB7FF" ${K}/>`),
   osef: S(`<rect x="7" y="7" width="12" height="12" rx="3" fill="#7BD3FF" ${K}/><rect x="21" y="7" width="12" height="12" rx="3" fill="#FFCF33" ${K}/><rect x="7" y="21" width="12" height="12" rx="3" fill="#C98BFF" ${K}/><rect x="21" y="21" width="12" height="12" rx="3" fill="#7EE07A" ${K}/>`),

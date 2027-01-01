@@ -10,6 +10,7 @@
  *    along three stones and it rocks on the highest hump; two gentle flat blows level it; he checks again and goes. No hump: he nods,
  *    the "straight" bonus.  A fix 20 (once); "dry" / "straight" 40. A re-seated stone does not score its placement again. */
 import { act3d } from '../h139/act3d.js';
+import { swapDmut } from '../dmuyot/index.js'; import { GOVA1 } from '../dmuyot/gova.js';
 import { craneKit, menofCam } from './act-menof.js';
 import { bossKit, bossSpots } from './act-zizim.js';
 import { makeZizim } from './m-zizim.js';
@@ -198,6 +199,7 @@ export const MEMUNE_ACT = {
         man = new A.T.Group(); A.G.add(man);
         A.box(1.1, 2.6, 0.8, A.mat('#5C4A7A'), 0, 1.3, 0, man); const hd = new A.T.Mesh(new A.T.SphereGeometry(0.42, 10, 8), A.mat('#C99A72')); hd.position.y = 3.0; man.add(hd);
         A.box(1.25, 0.35, 0.95, A.mat('#E8DCC0'), 0, 2.9 + 0.35, 0, man);   // (his head cloth)
+        if (GOVA1) { const a0 = F.at(0, side * 4, 0), b0 = F.at(0, 0, 0); man.rotation.y = Math.atan2(b0.x - a0.x, b0.z - a0.z); swapDmut(man, 'memune', { height: 3.5, face: '+z', y: 0 }); }   // (the overseer himself, his face to the wall, instead of a block with a ball)
         // his light tower by the face (the scaffold is gone with the bosses): a deck at the hump's height on four posts
         const deckY = Math.max(0, sp.p.y - 2.6), tw = new A.T.Group(); A.G.add(tw); const tp = F.at(ks.along, side * 4.2, 0); tw.position.set(tp.x, 0, tp.z); tw.rotation.y = F.yaw;
         if (deckY > 0.5) { A.box(5, 0.3, 3, A.mat('#6E5233'), 0, deckY, 0, tw); for (const a of [-2.3, 2.3]) for (const b of [-1.3, 1.3]) A.box(0.3, deckY, 0.3, A.mat('#8B6A44'), a, deckY / 2, b, tw); }

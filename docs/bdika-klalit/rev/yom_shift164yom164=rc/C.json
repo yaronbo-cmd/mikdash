@@ -1,0 +1,112 @@
+{
+  "row": "yom:shift164yom164=rc",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 — במשמרת לימוד (שחקן חדש) תוספת היום לא נכנסת, ולכן אין שום פעולה של ראש חודש. measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]. ובמוסף עצמו ברמה 1 יש רק החזקת כפתור שנייה אחת ו-8 הקשות: code:src/game/h162/m-rc.js:31,34,64,67; RC.HOLD=1.0, STEPS=8 (m-rc.js:27)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-shift-card.jpg — הלוח כותב 'היום: ראש חודש. המוסף הגדול', אבל בכרטיס המשמרת אין מוסף (🔥💧🐑 בלבד, בלי שורת 📅)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "unknown", "evidence": "code:src/game/h162/m-rc.js:56,74 — ניקוד לפי עודפי נושאים ואחידות הקצב; לא נצפה בצילום" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — הרובוט לא הגיע לתחנה (measure:profiles.pc.play.stations=[])" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-rc.js:67-77 — 8 הקשות על אותו כפתור צד בקצב קבוע, בכל רמה" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=10 (רק הקשת הפשפש; בתחנת המוסף לא נמדד)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "unknown", "evidence": "guess — לא נצפה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:46 (click: צליל starPop + רטט 15); act3d A.drain → director quick (shared.md §6)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h160/kit160.js:55 A.drain → director quick על דרגת זהב (shared)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 finishAct רק באירוע done" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים" },
+        { "test_he": "אין מצב שמשתנה בשקט", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:44-56 — לאירוע sink (חלק שוקע) אין שום תגובה; תקיעה קצרה ונדנוד השורה רק רטט (:52-53), כלומר במחשב שקט מוחלט" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:20,59-66 — חלקי הפר הם מלבנים מעוגלים דו־ממדיים עם כיתוב, השעיר והפר הם אימוג'י 🐐🐂, החצוצרה והצעד כפתורי אימוג'י (:74-75). לא צולם" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "na", "evidence": "אין חומרים כאלה בתחנה" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:59 אימוג'י במקום בעלי החיים בשלב 'מה קרב ראשון'" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — המשמרת בלילה כהה כמעט לגמרי; רואים רק קווי מתאר של כבשים" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "fail", "evidence": "code:src/game/h162/voice162.js:59 person() — הכהנים הנושאים מצוירים כדמויות דו־ממדיות על הקנבס, לא דמויות Meshy. הפר עצמו כן Meshy: code:src/game/h157/kit157.js:55-63" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:31-34 — רמה 1: תקיעה וצעדה; רמה 2: חלוקת נושאים לחלקי הפר; רמה 3: השעיר קודם, ואחריו האיל" },
+        { "test_he": "נראה בצילום", "result": "fail", "evidence": "measure:levels=[] — אין צילום של אף רמה" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:57 — אותה שורת רמז בכל הרמות; רק ברמה 1 החלקים מלאים מראש" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess" }
+      ] },
+    "11": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:42 (pop/ui בהנחת נושא)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:46 starPop" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:director quick (shared.md §6)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:52-53 — תקיעה קצרה ונדנוד: רטט בלבד, אין צליל; thud רק בטעות השעיר (:31)" },
+        { "test_he": "צליל לסיום, ולא אותו צליל לכל דבר", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:50-51 — fanfare גם לשורה, גם לחצוצרות, וגם לסיום; אין צליל חצוצרה, והחזקת התקיעה עצמה שקטה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess — הגדרות כלליות" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h162/cal162.js:36 — רק בראש חודש אמיתי (פעם בחודש). code:src/game/h164/plan164.js:166 — עלייה ברמה רק ב-3 כוכבים, כלומר רמה 3 אחרי שלושה חודשים לפחות" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/plan164.js:178 — נשמר רק דגל link.musafrc, שום דבר לא נראה בעולם" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "ראש חודש לא מגיע לשחקן: בשורת יום מאולץ עם שמירה חדשה, משמרת הלימוד מדלגת על תוספת היום", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/plan164.js:49" }, { "type": "measure", "ref": "profiles.pc.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" }, { "type": "still", "ref": "pc/08-shift-card.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "הילד קורא 'היום: ראש חודש. המוסף הגדול', ואז מקבל משמרת רגילה בדיוק כמו ביום חול. המוסף, החצוצרות והמשואות לא מופיעים בכלל.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "לתת לתוספת היום להיכנס גם למשמרת לימוד, או לפתוח את #yom164 בתפקיד שהיום חל עליו. בלוח לא לכתוב יום שהמשמרת לא תממש.",
+      "retest_he": "לפתוח #shift164#yom164=rc משמירה נקייה: בכרטיס המשמרת מופיעה שורת 📅 עם 🐂, והמשמרת מגיעה לתחנת המוסף.", "needs_live": false },
+    { "title_he": "תחנת המוסף משוחקת על קנבס דו־ממדי: מלבנים, אימוג'י ודמויות מצוירות", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:20,59-66,74-75" }, { "type": "code", "ref": "src/game/h162/voice162.js:59" } ],
+      "child_impact_he": "במקום פר ונושאים בעולם, הילד גורר דמויות קטנות מצוירות אל מלבנים עם מילים. זה נראה כמו טופס, לא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:26 stationAct (כל תחנות גלים 4–8)",
+      "fix_he": "לחלק את הפר התלת־ממדי (כבר Meshy) לחלקים בעולם, ושכהנים אמיתיים יתייצבו לידם. במקום האימוג'י, השעיר והפר בעולם.",
+      "retest_he": "צילום של שלב החלוקה ב-800×360: החלקים והכהנים הם גופים תלת־ממדיים בעולם. הרובוט צריך להגיע לתחנה (b164=musafrc1..3).", "needs_live": false },
+    { "title_he": "רמה 1 של המוסף דלה: החזקת כפתור שנייה ואז 8 הקשות על כפתור צד", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-rc.js:27,31,34,64,67-77" }, { "type": "code", "ref": "src/game/h162/act-rc-regel.js:74-75" } ],
+      "child_impact_he": "ברמה הראשונה אין החלטה: מחזיקים, מקישים בקצב, וזהו. אחרי פעם אחת אין מה לגלות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 לתת החלטה קטנה בעולם (למשל להעמיד את השורה לפי סדר החלקים), ולבצע את התקיעה ואת הצעידה בעולם ולא בכפתורי צד.",
+      "retest_he": "לשחק רמה 1 ולספור החלטות. נדרשת לפחות אחת שמשנה את התוצאה.", "needs_live": true },
+    { "title_he": "חלוקת הנושאים (רמה 2) היא מילוי עד שזה נשמע נכון, לא תכנון", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-rc.js:33,47-59" } ],
+      "child_impact_he": "גוררים לחלק עד שהוא 'מתיישר', והעודף חוזר לבד. המאגר בדיוק בגודל הנדרש, ולכן אי אפשר להיתקע וגם אין צורך לחשוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להראות מראש את המספר מהמשנה רק ברמה 1, ובהמשך להסתיר. לתת מאגר מוגבל לשני הבעלים יחד, כדי שתהיה החלטה איך לחלק.",
+      "retest_he": "ברמה 2: אפשר להיכשל בחלוקה, ורואים בעולם למה.", "needs_live": false },
+    { "title_he": "החצוצרה בלי צליל חצוצרה; טעויות התקיעה והקצב שקטות במחשב", "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-rc-regel.js:50-53" } ],
+      "child_impact_he": "מחזיקים 'תקיעה ארוכה' ולא שומעים כלום. תקיעה קצרה או צעד לא אחיד מסומנים ברטט בלבד, כך שבמחשב הילד לא יודע שטעה.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/audio.js:66",
+      "fix_he": "צליל חצוצרה שנמשך כל עוד מחזיקים ונקטע בשחרור. צליל טעות לתקיעה קצרה ולנדנוד. לא להשתמש ב-fanfare גם לשורה וגם לסיום.",
+      "retest_he": "יומן הצלילים: לכל אירוע (trumpet, shortHorn, sway, row, done) יש שם צליל משלו.", "needs_live": true },
+    { "title_he": "ראש חודש חוזר רק פעם בחודש, ורמה 3 רחוקה חודשים", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/cal162.js:36" }, { "type": "code", "ref": "src/game/h164/plan164.js:166" }, { "type": "code", "ref": "src/game/h164/plan164.js:178" } ],
+      "child_impact_he": "ילד ששיחק את המוסף יחכה חודש לביקור הבא, ויגיע לרמה 3 רק אחרי שלושה ראשי חודשים מושלמים לפחות. בעולם לא נשאר שום סימן לכך שהמוסף הוקרב.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h164/plan164.js:166",
+      "fix_he": "לפתוח אימון חופשי של תחנות היום (בלי ניקוד יומי), או לקדם רמה בכל ביקור של ראש חודש. להשאיר סימן בעולם, למשל המשואה על ההר.",
+      "retest_he": "שתי משמרות ראש חודש: הרמה עולה, ובזום החוצה רואים סימן של היום.", "needs_live": false },
+    { "title_he": "משמרת הלילה כהה מדי לקריאה בטלפון", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" } ],
+      "child_impact_he": "רוב המסך כחול־שחור. הכבשים והכהנים בקושי נראים, וקשה להבין איפה עומדים ומה סביב.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h157/world157.js",
+      "fix_he": "להוסיף אור ירח ואור לפידים שמאירים את החצר, ולהשאיר ניגודיות לחפצים ולדמויות הפעילים.",
+      "retest_he": "צילום טלפון באמצע משמרת: כבשים, כהנים ומבנה מזוהים בלי הגדלה.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "יש ברמות כלל חדש אמיתי: רמה 2 מוסיפה חלוקת נושאים, ורמה 3 מוסיפה 'השעיר קודם' ואת האיל (m-rc.js:31-34).",
+    "worst": "השורה מבטיחה ראש חודש, אבל לשחקן חדש המשמרת מדלגת על המוסף (plan164.js:49). הילד לא רואה שום דבר מיוחד ביום.",
+    "prototype": "תחנת המוסף כולה היא קנבס דו־ממדי: מלבנים עם כיתוב, אימוג'י וכפתורי צד, ובלי צליל חצוצרה.",
+    "needs_live": ["תחושת ההחזקה והקצב בצעידה", "האם ילד מבין את חלוקת הנושאים בלי הסבר", "עוצמת הצלילים ורטט בטלפון אמיתי", "האם ילד ירצה לחזור בראש חודש הבא", "למה כפתור 'יוצאים לעבודה' לא התקדם בהקשת הרובוט במחשב (measure:profiles.pc.eventLog.inputs[1].firstFeedback=null)"]
+  },
+  "sources_flags": [
+    { "claim_he": "הפסוק בפופ החצוצרות מצוטט לא מדויק: 'ובראשי חודשיכם ותקעתם'. בפסוק: 'וּבְרָאשֵׁי חָדְשֵׁכֶם וּתְקַעְתֶּם בַּחֲצֹצְרֹת עַל עֹלֹתֵיכֶם'.", "rule_or_source": "במדבר י, י; כלל 37 (בדיקת הלשון במקור)", "verified": false },
+    { "claim_he": "ברמה 3 'החטאת קודמת לעולה: השעיר קודם'. במשנה גם 'כבש קודם לשעיר', ויש לבדוק מה הסדר במוספין.", "rule_or_source": "משנה זבחים י, ב; act-rc-regel.js:31", "verified": false },
+    { "claim_he": "מוסף ראש חודש הוא שני פרים, איל אחד, שבעה כבשים ושעיר. המשחק מראה פר אחד (ובמקרה הטוב גם איל), בלי הכבשים.", "rule_or_source": "במדבר כח, יא–טו", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "בשורה הזו לשחקן חדש אין בכלל ראש חודש: משמרת הלימוד מדלגת על תוספת היום, והלוח מבטיח מוסף שלא מגיע. תחנת המוסף עצמה, כפי שנקראת בקוד, היא קנבס דו־ממדי עם כפתורי צד ורמה 1 דלה, אבל יש בה כללים אמיתיים שנוספים ברמות 2 ו-3. הרובוט לא הגיע לאף תחנה, ולכן צריך לצלם מחדש."
+}

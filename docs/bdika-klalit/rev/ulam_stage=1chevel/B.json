@@ -1,0 +1,252 @@
+{
+  "row": "ulam:stage=1chevel",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:463-470 — לחיצה בחצי הימני של המסך מחליפה זום ולא מכוונת; היגוי רק בלחיצה וגרירה בחצי השמאלי (סטיק צף של מגע)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:482-507 — אין מאזין wheel במשחק; measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:460-470 — onDown לא בודק e.button ואין contextmenu.preventDefault (grep: רק chafira/view.js:726 מונע); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:487-505 — חיצים ו-WASD מכוונים, Esc/P השהיה, Z זום" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-intro.jpg — שורת עזרה 'אגודל שמאל: לאן ללכת · נגיעה בצד ימין' במחשב (view.js:431); תוויות הפס 9-10px (view.js:308,310) על מסך 1600" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:444 — רק שתי דרגות (26/46 משבצות) במקש Z או לחיצה בצד ימין; אין גלגלת ואין צביטה; ברחוק רואים 46 מתוך 96 משבצות, אף פעם לא את כל הרחבה" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא תקועה", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:666-668 — המצלמה עוקבת אחרי הכהן ברכות והזום מתחלף ברצף" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע; שום דבר לא מסתיר", "result": "pass", "evidence": "still:pc/10-end-budget.jpg — הכהן כ-100px, החבל ברור; יריבים מחוץ למסך מסומנים בחצים בקצה (view.js:754-796)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "code:src/game/ulam/chevel/view.js:668 — מצלמה עוקבת שחקן במבט על; זה המכניקה (Paper.io)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:834-855 — בסוף הסיבוב (נתפס) רק כרטיס; אין מבט רחוק על הרחבה שנכבשה; גם לא אחרי סגירת לולאה" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/chevel/model.js:385-421,488-554 — תנועה לפי משבצות, צעד אלכסוני עובר דרך משבצת צד, החלקה לאורך קיר, כל הכהנים זזים ורק אז נבדקים. הערה: הכהן מצויר ברדיוס 1.3 משבצות (view.js:221) אבל הפגיעה לפי משבצת אחת" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/ulam/chevel/view.js:1-12 — משחק דו-ממדי מלמעלה" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "guess — מהירות קבועה וסיבוב עד 300 מעלות בשנייה לפי האיפיון; אין חפץ כבד" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "pass", "evidence": "code:src/game/ulam/chevel/model.js:516-536,571-575 — אחוז רק מסגירת לולאה; הציון לפי השיא (כמו באיפיון); תשלום רק על שיפור ועם runId בספר (src/game/ulam/model.js:259,283-284)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:187-189 — המשחק נפתח על מסך DOM מלא (z-index 9500) מעל העולם העצור; still:pc/08-play-early.jpg — אין הר ואין מבנה. כך באיפיון האולם, אבל נוגד כללים 1 ו-49" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/ulam/chevel/index.js:46-58 — המשחק מחזיר רק ציון; שום דבר לא נוסף לעולם (כלל 7 לא חל על משחקי האולם לפי האיפיון)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/chevel/view.js — אין כלים, מנופים או פיגומים; העולם מוחזק מתחת (main.js:895-897)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/index.js:215-221 — יציאה בלי תוצאה שומרת ומחזירה למסך המשחק; best ו-paid לא נוגעים" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259,283-292 — ספר runId ותשלום רק על הפרש שיפור" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget'] — לא צולם רצף מעבר" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/ulam/chevel/view.js:857-859 (finish.done), view.js:513-527 (הכרטיס נסגר לפני הפעולה), src/game/ulam/index.js:163 (running)" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']; מהקוד: הסיבוב לא נשמר, אין תשלום — צפוי" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.complete=false — לא נבדק; מהקוד ספר runId מונע כפל" },
+        { "test_he": "קלט לא דולף למצב אחר", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows].stateKept=false, stateAfter='act|bkia1|bkia1' — חיצים במסך האולם הזיזו את העולם שמתחת והתחילו עבודה; ייתכן שחלקו תוצר של הרובוט (main.js:1161 simulate מתעלם מההחזקה)" },
+        { "test_he": "מקש לחוץ בזמן יציאה מהחלון לא נתקע", "result": "fail", "evidence": "code:src/game/ulam/chevel/view.js:486-509 — אין מאזין blur; keys נשאר לחוץ אם keyup אבד; גם מקשים בזמן השהיה נכנסים (onKey לא בודק paused)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב, לחיצה בחצי הימני מחליפה זום במקום לכוון",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:463-466" },
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:467-470" },
+        { "type": "still", "ref": "pc/07-play-intro.jpg" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ בצד שאליו הוא רוצה ללכת. אם זה בחצי הימני, המסך קופץ בזום והכהן ממשיך ישר אל החבל של עצמו. רק לחיצה וגרירה בחצי השמאלי מכוונת, כמו סטיק של טלפון. זו שליטה שבורה בעכבר.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "בעכבר: הכהן פונה אל הסמן (כמו Paper.io במחשב), בלי צורך ללחוץ. זום בגלגלת. החלוקה לחצאים רק במגע (pointerType==='touch').",
+      "retest_he": "1600×900 בעכבר: הזזת הסמן לכל צד מסובבת את הכהן; לחיצה בצד ימין לא משנה זום; גלגלת משנה זום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום בגלגלת, והזום הרחוק לא מראה את כל הרחבה",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:444" },
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:482-507" },
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" }
+      ],
+      "child_impact_he": "גלגלת העכבר לא עושה כלום. יש רק שתי דרגות, וגם ברחוקה רואים 46 משבצות מתוך רחבה של 96. אי אפשר לראות את כל הרחבה ואת מי שמתקרב, ואי אפשר לתכנן לולאה גדולה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/ulam (כל משחקי האולם בונים מסך משלהם בלי שכבת מצלמה משותפת; shared.md §2)",
+      "fix_he": "גלגלת וצביטה לזום רציף עד מבט על כל הרחבה (96 משבצות ועוד שוליים), וחזרה לזום העבודה. ב-'Z' דרגה שלישית: כל הרחבה.",
+      "retest_he": "גלגלת החוצה עד שכל הרחבה בפריים, ואז פנימה; המשחק ממשיך והאחוז לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה ימנית פותחת תפריט דפדפן ומפעילה זום או סטיק",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:460-470" },
+        { "type": "code", "ref": "src/game/ulam/chafira/view.js:726" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל סביב. נפתח תפריט של הדפדפן מעל המשחק, ובאותו רגע הזום מתחלף או שהסטיק נדלק ונשאר דלוק כי השחרור נבלע בתפריט.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/chafira/view.js:726 (רק החפירה מונעת contextmenu)",
+      "fix_he": "contextmenu.preventDefault על בד המשחק; להתעלם מ-e.button שאינו 0 בסטיק; כפתור ימני = הסתכלות או זום רחוק בזמן לחיצה.",
+      "retest_he": "לחיצה ימנית על כל חלק של המשחק: אין תפריט, אין סטיק תקוע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק נראה כמו אפליקציית טלפון מוגדלת במחשב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-intro.jpg" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:431" },
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:308-310" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב קורא 'אגודל שמאל' ו'נגיעה בצד ימין' ולא יודע מה לעשות עם עכבר. המספרים על הפס קטנים מאוד (9px) והרחבה כמעט ריקה סביב הכהן.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/*/view.js (כל משחק אולם כותב שורת עזרה משלו)",
+      "fix_he": "שורת עזרה לפי סוג הקלט: במחשב 'עכבר: לאן ללכת · גלגלת: זום · חיצים'. תוויות הפס 12px ומעלה.",
+      "retest_he": "צילום 1600×900: שורת עזרה של עכבר ומקלדת, תוויות קריאות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור בסוף הסיבוב או אחרי לולאה גדולה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:834-855" }
+      ],
+      "child_impact_he": "בסוף הסיבוב הילד רואה רק כרטיס מעל אותו מבט קרוב. הוא לא רואה כמה מהרחבה צבע בתכלת, וזה התגמול של המשחק.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "בסוף הסיבוב: המצלמה נמשכת עד כל הרחבה (שנייה וחצי), ורק אז הכרטיס. אחרי סגירה של 5% ומעלה: משיכה קצרה.",
+      "retest_he": "סיבוב שנגמר בתפיסה ובסיים ושמור: רואים את כל הרחבה לפני הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חיצים במסך האולם מזיזים את העולם שמתחת ומתחילים עבודה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[0] arrows: moved=11.08, stateKept=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.stateAfter='act|bkia1|bkia1' (stateBefore 'film|null|null')" },
+        { "type": "code", "ref": "src/main.js:1161 (simulate של הרובוט מתעלם מ-hold)" },
+        { "type": "code", "ref": "src/game/moments.js:113" }
+      ],
+      "child_impact_he": "ילד שמשחק בחבל המידה בחיצים עלול להזיז את הכהן בעולם שמתחת. כשהוא סוגר את האולם, המצלמה זזה ועבודה בשלב 1 כבר התחילה בלי שבחר.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/base.js:81 (hold עוצר רק את הלולאה, לא את מאזיני המקלדת של העולם)",
+      "fix_he": "בזמן שהאולם פתוח: מאזיני המקלדת של העולם מתעלמים (בדיקת held/overlay), או שהאולם עוצר את האירוע ב-capture.",
+      "retest_he": "במכשיר אמיתי, בלי הרובוט: לשחק סיבוב בחיצים, לסגור את האולם, לבדוק שמצב העולם ומיקום הכהן לא השתנו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מקש לחוץ נתקע אחרי מעבר חלון, ומקשים בהשהיה נכנסים",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:486-509" },
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:540-546" }
+      ],
+      "child_impact_he": "Alt+Tab עם חץ לחוץ: כשחוזרים, הכהן ממשיך לפנות לאותו כיוון עד שלוחצים שוב. חץ שנלחץ בהשהיה מסובב את הכהן מיד אחרי 'המשך'.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "מאזין blur שמנקה keys ופותח השהיה; onKey מתעלם מחיצים כש-paused.",
+      "retest_he": "חץ לחוץ, Alt+Tab, חזרה: הכהן לא ממשיך לפנות; חץ בהשהיה לא משנה כיוון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יציאה בלי תוצאה שומרת על רצף המושלמים",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:548" },
+        { "type": "code", "ref": "src/game/ulam/model.js:256,267" }
+      ],
+      "child_impact_he": "ילד עם רצף ומכפיל רואה שהסיבוב הולך רע, עוצר ובוחר 'יציאה בלי תוצאה'. הרצף לא נשבר, אז אין סיכון אמיתי בניסיון.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/ulam/model.js:256-267",
+      "fix_he": "יציאה אחרי שהסיבוב התחיל נספרת כ'עוד לא' לעניין הרצף, או שהרצף מתאפס ביציאה באמצע.",
+      "retest_he": "רצף 2, יציאה באמצע סיבוב: הרצף מתאפס או מוצגת אזהרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן והחבל הם ציור שטוח דו-ממדי",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:221-254" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg" }
+      ],
+      "child_impact_he": "הדמות שהילד מזיז היא עיגול לבן עם טבעת כחולה. אין דמות מהסט של המשחק ואין עולם תלת-ממדי. זו החלטת איפיון (העתק של Paper.io), אבל לפי הגדרת הפרוטוקול זו צורה שטוחה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/ulam/*/view.js (shared.md §8: ulam = 2D procedural art)",
+      "fix_he": "החלטת בעל המשחק: לאשר שמשחקי האולם דו-ממדיים, או רחבה במבט על בתלת-ממד עם דמויות הסט החדש.",
+      "retest_he": "צילום 800×360: הכהן מזוהה כדמות, לא כעיגול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק מנותק מהעולם",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:187-189" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד יוצא מהר הבית אל מסך אחר. שום דבר ממה שעשה כאן לא נראה בעולם, חוץ מכתרים ונקודות.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/ulam/index.js:109-129",
+      "fix_he": "החלטת בעל המשחק (כללים 1 ו-49 מול איפיון האולם). אפשר להראות את חבלי המדידה שנמתחו כסימון אתר בעולם (כלל 55).",
+      "retest_he": "אחרי סיבוב: זום החוצה בעולם ומחפשים סימן לסיבוב.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המנוע מדויק ובנוי היטב: כולם זזים ואז נבדקים, אין יתרון לסדר, החלקה לאורך הקירות, ותשלום רק על שיפור עם runId (model.js:488-575, ulam/model.js:259).",
+    "worst": "במחשב העכבר כמעט לא עובד: לחיצה בחצי הימני מחליפה זום, אין גלגלת, ולחיצה ימנית פותחת תפריט דפדפן.",
+    "prototype": "בגרסת המחשב: שורת עזרה של אגודלים, תוויות של 9px, שתי דרגות זום בלבד, ואין משיכה לאחור בסוף הסיבוב.",
+    "needs_live": [
+      "קצב פריימים בטלפון: shadowBlur של 14-24 על החבל בכל פריים (view.js:268) ושיפועים חדשים לכל כהן בכל פריים",
+      "האם העולם שמתחת באמת עצור בזמן המשחק, והאם החיצים מזיזים אותו (בלי הרובוט)",
+      "תחושת הסיבוב (300 מעלות בשנייה) ותחושת הגרירה בעכבר",
+      "האם שדה הראייה הקרוב (26 משבצות) נותן זמן לראות יריב שמתקרב",
+      "פער בין גודל הכהן המצויר (1.3 משבצות) למשבצת הפגיעה: האם ילד מרגיש פגיעה לא הוגנת",
+      "רענון באמצע, כניסה חוזרת והקשות מהירות (מקרי הקצה של הרובוט דולגו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "כרטיס הפתיחה מצטט את יחזקאל מ, ג (חזון המקדש העתידי) כהמחשה למדידה. הציטוט מדויק ומסומן 'המחשה', אבל כדאי לוודא שאין ערבוב עם בניין הורדוס.",
+      "rule_or_source": "כלל 40: 'בניין הורדוס: אבן הורדיאנית, ולא לערבב פסוקים משיבת ציון בבניין הורדוס'; view.js:537",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המנוע של חבל המידה יציב והוגן, ואין דרך לקבל תגמול כפול. אבל במחשב השליטה שבורה: לחיצה בחצי הימני מחליפה זום, אין גלגלת, הלחיצה הימנית פותחת תפריט דפדפן, ושורת העזרה מדברת על אגודלים. המצלמה לא מראה את כל הרחבה ואין משיכה לאחור בסוף, ולכן המשחק לא מאושר."
+}

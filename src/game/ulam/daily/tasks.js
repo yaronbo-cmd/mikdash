@@ -226,7 +226,16 @@ export const poolIndex9 = (j) => mod(Math.floor(j / 9), 5);
  */
 export function tasksOf(key, has = () => true) {
   const i = dayIndex(key);
-  return i < iS ? tasks6(key, has) : i < iS4 ? tasks9(key, has) : tasks11(key, has);
+  return i < iS ? tasks6(key, has) : i < iS4 ? tasks9(key, has) : +key < SWITCH5 ? tasks11(key, has) : tasks11(key, has).map((s) => daySong(key, s));
+}
+/** the Levites' song of the weekday (משנה, תמיד ז, ד): the levels of שיר הלויים by weekday, Sunday to Shabbat. From SWITCH5 on, a day whose
+ *  step is a song of ANOTHER weekday gets its own day's song (the other songs of the pool belong to no day and stay) */
+export const SWITCH5 = 20261229;
+export const DAY_SONG = Object.freeze([6, 12, 15, 18, 21, 23, 24]);
+export function daySong(key, s) {
+  if (s.game !== 'shir' || !DAY_SONG.includes(s.level)) return s;
+  const level = DAY_SONG[weekday(key)];
+  return level === s.level ? s : { ...s, level, need: s.step === 0 ? 'ok' : s.step === 1 ? (level < 18 ? 'good' : 'ok') : (level < 18 ? 'perfect' : 'good') };
 }
 /** ── u153 ── the day number of SWITCH4, and the eleven-game formula on j = i − iS4 */
 export const iS4 = dayIndex(SWITCH4);

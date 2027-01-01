@@ -17,6 +17,8 @@ export const VERB = Object.freeze({ bkia: 'צא לבקוע אבן', hovala: 'צ�
 export const SHORT = Object.freeze({ bkia: 'בקע אבן', hovala: 'הבא אבן', choma: 'בנה נדבך', miluy: 'מלא' });
 const POLE = 11, CW = 5.2, CH = 3.2, SEG = [10, 5];
 
+/* (the later waves' cards wear these clothes too, and they may come up before any flag was opened: a card without them lay bare under the picture) */
+export function n150css() { if (typeof document === 'undefined' || document.getElementById('n150-css')) return; const s = document.createElement('style'); s.id = 'n150-css'; s.textContent = CSS; document.head.appendChild(s); }
 const CSS = `
 .n150-chips{position:fixed;inset:0;pointer-events:none;z-index:40;direction:rtl;font-family:Heebo,system-ui,sans-serif}
 .n150-chip{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);display:flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:14px;
@@ -30,6 +32,7 @@ const CSS = `
 @keyframes n150bob{50%{margin-top:-4px}}
 .n150-chip small{font-weight:700;opacity:.8;font-size:11.5px}
 .n150-chip .ar{font-size:12px;opacity:.85}.n150-chip.edge{transform:translateY(-50%) scale(.92)}.n150-chip.edge small{display:none}
+.n150-q{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:14px}.n150-q .pb{flex:0 0 120px;height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}.n150-q .pb i{display:block;height:100%;background:#ffd23f}
 .n150-why{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:rgba(6,10,30,.45);direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff}
 .n150-why>div{width:min(430px,92vw);max-height:92vh;overflow:auto;border-radius:18px;border:3px solid #1B1340;background:linear-gradient(#3C69D0,#1E3F94);box-shadow:0 6px 0 #1B1340;padding:12px 14px 14px;animation:n150pop .25s cubic-bezier(.3,1.6,.5,1)}
 @keyframes n150pop{from{transform:scale(.7);opacity:0}}
@@ -62,7 +65,7 @@ export function createFlags(o = {}) {
   let lead = null, G = null, built = null, layer = null, why = null, raf = 0, t = 0, list = [], lastKey = '', mats = null;
   const objs = new Map();   // id → { g, cloth, base, seal, ring, tex, state }
 
-  function css() { if (document.getElementById('n150-css')) return; const s = document.createElement('style'); s.id = 'n150-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const css = n150css;
   function M(T) {
     if (mats) return mats;
     const std = (c, x = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.8, ...x });
@@ -234,7 +237,7 @@ export function createFlags(o = {}) {
   }
   function fillWhy(f) {
     if (!why) return;
-    const key = JSON.stringify([f.state, f.label, f.conds, f.fix]); if (why._key === key) return; why._key = key;   // (re-drawn only when it changed: the pop plays once)
+    const key = JSON.stringify([f.state, f.label, f.conds, f.fix, (() => { try { return o.qty ? o.qty(f.id) : null; } catch (e) { return null; } })()]); if (why._key === key) return; why._key = key;   // (re-drawn only when it changed: the pop plays once)
     const S = STATES[f.state] || STATES.free, q = f.state === 'seal' ? 'האתר הושלם' : f.stuck ? 'למה זה תקוע?' : f.state === 'ready' ? 'מוכן לעבודה' : 'מה קורה כאן?';
     const goTxt = f.fix ? (f.state === 'ready' ? `רד לעבודה: ${f.title}` : VERB[f.fix.k] || `רד לעבודה: ${f.fix.n}`) : '';
     // (round 1: the FIRST blocker of the chain stands out, with who frees it; the later ones wait — one problem at a time)
@@ -242,6 +245,7 @@ export function createFlags(o = {}) {
     const rows = f.conds.filter((c) => c.ok || c.info || c === first);
     why.innerHTML = `<div><h3>${esc(f.name)} <span class="n150-st" style="background:${S.c};color:${S.ink}">${S.ico} ${esc(S.n)}</span></h3>
       <div class="lbl">${esc(q)}${f.label ? ` · ${esc(f.label)}` : ''}</div>
+      ${(() => { let r = null; try { r = o.qty ? o.qty(f.id) : null; } catch (e) { /* */ } if (!r || !r.need) return ''; const pct = Math.round(Math.min(1, r.built / r.need) * 100); return `<div class="n150-q"><span class="pb"><i style="width:${pct}%"></i></span><span>נבנו ${r.built} מתוך ${r.need}${r.lack ? ` · חסרים ${r.lack}` : ''}${r.way ? ` · ${r.way} בדרך` : ''}</span></div>`; })()}
       <ul>${rows.map((c) => `<li class="${c.info ? 'info' : c.ok ? 'ok' : 'no first'}"><b>${c.info ? 'i' : c.ok ? '✓' : '✗'}</b><span>${esc(c.txt)}</span>${!c.ok && c.fixN ? `<small>מי משחרר? ${esc(c.fixN)}</small>` : ''}</li>`).join('')}</ul>${more > 0 ? `<div class="more">ואחרי זה עוד ${more === 1 ? 'דבר אחד' : more + ' דברים'}</div>` : ''}
       <div class="row">${goTxt ? `<button class="y" data-a="go">${esc(goTxt)}</button>` : ''}<button class="w" data-a="x">${goTxt ? 'לא עכשיו' : 'סגור'}</button></div></div>`;
   }

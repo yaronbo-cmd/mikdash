@@ -1,0 +1,250 @@
+{
+  "row": "ulam:stage=1shayara",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כיוון, מסלול, סדר ציד) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:262-269 (ג'ויסטיק צף → כיוון מכומת) ; code:src/game/ulam/shayara/model.js:357-361 (צירוף לפי רמה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:485-497 (כרטיס פתיחה של 2.6 שניות עם שורת מטרה ושורת מושלם ארוכה, הגופן מתכווץ עד 10.5px) ; still:phone/05-play-early.jpg (הלוח 'הרמה שלך 1 ← השיירה הגדולה 5' ברור)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/shayara/model.js:401-402 (מושלם = 3 לבבות + נקודות + ציד ברצף) ; code:src/game/ulam/shayara/levels.js:43-66 (שיעורי מושלם 6%-65% לפי הבוט)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:255 (התחל מחדש בהשהיה) ; code:src/game/ulam/chain.js:100 (כפתור 'שוב!' בסיום)" },
+        { "test_he": "בלי מזל ובלי הצלחה בהמתנה", "result": "pass", "evidence": "code:src/game/ulam/shayara/levels.js:13-38 (נתונים קבועים, בלי הגרלה) ; code:src/game/ulam/shayara/model.js (צעד קבוע)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/ulam/shayara/levels.js:14 (צרורות על הדרך מנקודת ההתחלה) ; still:pc/07-play-early.jpg" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:215-226,448-453 (טבעת הג'ויסטיק מצוירת באותו פריים של הלחיצה) ; measure:profiles.phone.eventLog.inputs[1].takenByGame=prevented" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:217-218 (חסימה רק בהשהיה, בכרטיס ובסיום)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:177 (צירוף שיירה קורא sfx('camel') שאין לו צליל) ; code:src/game/ulam/base.js:82-87 ; code:src/game/audio.js:606" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:195,512,519-523 (הבזק זהב, 'מושלם!' וצליל perfect רק במושלם)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:195 (flash רק כש-grade=perfect בסיום)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "code:src/game/ulam/shayara/view.js:171 (באנר 2.6 שניות ב-34% מגובה המסך, קרוב לשיירה) ; measure:profiles.phone.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/ulam/shayara/art.js:123-166 (גמל = אליפסות ומקלות בקנבס דו־ממדי; הבחירה ב-2D מהאפיון §0.2) ; still:phone/07-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, מתכת, זהב, מים)", "result": "pass", "evidence": "code:src/game/ulam/shayara/art.js:46-112 (סלע, צרור זהב, נאד עור, מים בנווה) ; still:phone/08-miss.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "code:src/game/ulam/shayara/art.js (כל הציורים מעוצבים, לא קופסאות אפורות) ; still:pc/09-hit.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (הגמלים נראים כמו חיפושיות עם 4 רגליים פשוקות) ; code:src/game/ulam/shayara/art.js:130-140" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "na", "evidence": "code:src/game/ulam/shayara/art.js:158-163 (רוכב = עיגול; משחק אולם דו־ממדי בלי דמויות העולם)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/ulam/shayara/levels.js:15-17 (שלבים 2-4: אותו סוג שיירות P, רק מספרים) ; code:src/game/ulam/shayara/levels.js:75 (כלל חדש רק ב-5,6,9,13,17,21)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:340-354,374-383 (טבעת טרף ירוקה, קרן אליו וחץ 'אתה' בכל 24 השלבים)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/ulam/shayara/levels.js:43-66 (שיעור 'רגיל' של הבוט יורד בהדרגה מ-1.0 ל-0.65)" },
+        { "test_he": "הקושי עולה ברצף (כלל 29)", "result": "fail", "evidence": "code:src/game/ulam/shayara/levels.js:51-66 (מהירות הצייד h: 0.7, 0.7, 0.875, 0.7, 0.775 ... 0.95, 0.95, 0.7)" },
+        { "test_he": "ההבדל בין הרמות נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (צולם רק שלב 1)" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע/איסוף", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:168 ; measure:profiles.phone.eventLog.sounds (coin x5)" },
+        { "test_he": "צליל להצלחה המרכזית (צירוף שיירה)", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:177 sfx('camel') ; code:src/game/ulam/base.js:82-87 (אין 'camel' בערכה ואין כינוי → שקט) ; code:src/game/audio.js:606" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:195 sfx('perfect')" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:179-180 (thud להדיפה, crack ללב) ; measure:profiles.phone.eventLog.sounds (thud x3)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:194,197 (fanfare / fail→m3fail)" },
+        { "test_he": "צליל אזהרה ייחודי (צייד '!', הבוס נהיה ירוק)", "result": "fail", "evidence": "code:src/game/ulam/shayara/view.js:171,182 ('fanfare-small','alert' לא בערכה ולא בכינויים → שקט)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/ulam/shayara/view.js:168 (צליל אחד לצרור; צרורות מפוזרים)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:93-100" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה, שיא)", "result": "pass", "evidence": "code:src/game/ulam/shayara/index.js:25-31 (24 שלבים שנפתחים) ; code:src/game/ulam/chain.js:35 ('שיא חדש!') ; still:pc/01-open.jpg" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/ulam/shayara/model.js:401-402 ; still:pc/06-after-keys.jpg (יעדי מושלם עם נקודות וציד ברצף)" },
+        { "test_he": "התוצאה נשארת בעולם", "result": "fail", "evidence": "code:src/game/ulam/shayara/index.js:47-49 (מחזיר רק ציון; שום דבר לא מגיע לעולם)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "צירוף שיירה (ההצלחה המרכזית) בלי שום צליל",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:177" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82-87" },
+        { "type": "code", "ref": "src/game/audio.js:606" }
+      ],
+      "child_impact_he": "הילד צד שיירה, וזה הרגע הכי טוב במשחק, אבל לא שומע כלום. במחשב אין גם רטט, אז יש רק תמונה. האיסוף של צרור קטן נשמע יותר מהציד.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "להוסיף לערכה צליל 'צירוף' (רצף צעדים/פעמון גמל) או למפות 'camel' לצליל קיים. ב-base.js לרשום אזהרה כששם צליל לא נמצא, ולבדוק את כל משחקי האולם.",
+      "retest_he": "יומן הצלילים בצירוף שיירה מראה צליל באותו צעד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אזהרת הצייד והרגע שבו הבוס נהיה ירוק שקטים",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:171 (fanfare-small)" },
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:182 (alert)" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82" }
+      ],
+      "child_impact_he": "צייד מחוץ למסך מתחיל לרדוף והילד לא שומע. ה'!' נמשך חצי שנייה בלבד, אז ילד שמסתכל על הראש שלו מפספס. גם 'עכשיו אתה גדול מהשיירה הגדולה!' מגיע בשקט. גם התחלה, השהיה ו'אין נאד' שקטים.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "צליל אזהרה קצר וחד לצייד, צליל עלייה לבוס הירוק, ולהשלים את 'start', 'pause' ו-'no' בערכה או בכינויים.",
+      "retest_he": "משחקים שלב 9 ושומעים את האזהרה לפני כל מרדף. משחקים שלב 1 ושומעים את רגע הבוס הירוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל לציד כפול, לציד משולש ולעליית רמה, ואותו 'טינג' לכל צרור",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:168,170,178" },
+        { "type": "code", "ref": "src/game/audio.js:198-203 (chime עולה רק עם o.combo, שלא נשלח)" },
+        { "type": "code", "ref": "src/game/audio.js:234 (coin מתעלם מ-pitch)" }
+      ],
+      "child_impact_he": "הרצף לא נשמע כמו רצף. ציד משולש נשמע בדיוק כמו עליית רמה, והאיסוף לא 'מטפס' כמו שכתוב באפיון.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/audio.js:198",
+      "fix_he": "לשלוח combo:n ל-chime, ולתת ל-coin להתחשב ב-pitch (או צליל אחר לכל צעד ברצף).",
+      "retest_he": "שלושה צירופים ברצף נותנים שלושה צלילים שעולים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הגמלים נראים כמו חרקים בגודל טלפון",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-mid.jpg" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shayara/art.js:123-166" }
+      ],
+      "child_impact_he": "מלמעלה הגמל הוא גוף סגלגל עם ארבע רגליים לצדדים וראש קטן, כלומר חיפושית. בלי הצוואר הארוך והדבשת בצללית, ילד רואה 'שיירת ג'וקים'. הרוכב הוא עיגול לבן.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "לצייר את הגמל במבט אלכסוני (3/4), עם צוואר ארוך מקומר, ראש גדול ודבשת שבולטת, והרגליים מתחת לגוף. עדיף ספרייטים שמרונדרים מדגם גמל תלת־ממדי, עם רוכב אמיתי.",
+      "retest_he": "מראים צילום 800×360 בלי כיתוב ושואלים 'מה זה?'. התשובה צריכה להיות 'גמלים'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מראה וקטורי שטוח בתוך משחק תלת־ממדי; החול הוא טפט חוזר",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shayara/art.js:20-43 (קשתות על רשת של 3 יחידות)" },
+        { "type": "code", "ref": "docs/specs/mischakei-beinayim-gal-3-he.md:18 (החלטה על קנבס דו־ממדי)" }
+      ],
+      "child_impact_he": "אחרי ההר התלת־ממדי, המשחק נראה כמו משחק דפדפן פשוט. החול הוא דוגמה של קשתות זהות. אין דיונות, אין צל של שעה ואין עומק. זה רחוק מהמראה המבריק של Snake Clash שהועתק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "docs/bdika-klalit/shared.md §8 (ulam = 2D procedural art)",
+      "fix_he": "החלטה של בעל המשחק אם משחקי אולם נשארים דו־ממדיים. אם כן: הצללה עם נפח (אור אחד, צל ארוך), דיונות בגבהים, טקסטורת חול לא חוזרת, וספרייטים מרונדרים מתלת־ממד.",
+      "retest_he": "צילומי 800×360 לצד צילום מהעולם: אותה שפת אור וחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך כל קבוצה רק המספרים משתנים (שלבים 2-4, 6-8, 10-12...)",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:15-17" },
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:75" }
+      ],
+      "child_impact_he": "שלבים 2, 3 ו-4 הם שוב 'אסוף, תגדל, צרף', עם יותר שיירות ובוס גדול יותר. כלל חדש מגיע רק כל 4 שלבים, אז ילד מרגיש חזרה בדיוק בשלב 2-3.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בכל שלב בתוך הקבוצה לתת נקודת עניין: פריסה אחרת (מעבר צר, מלכודת ליד הבוס), או להקדים פריט (נאד בשלב 3, צייד איטי בשלב 4).",
+      "retest_he": "טבלת השלבים: לכל שלב שורת 'מה חדש' שאינה רק מספר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מהירות הצייד אחרי הכיול קופצת למעלה ולמטה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:51-66 (h: 9-10=0.7, 11=0.875, 12=0.7, 13=0.775, 14-17=0.7, 18=0.725, 19-20=0.95, 21-24=0.7-0.85)" }
+      ],
+      "child_impact_he": "בשלבים 19-20 הצייד כמעט מהיר כמו הילד (0.95), ובשלב 21 הוא חוזר להיות איטי (0.7). רוב השלבים תקועים ברצפה של 0.7, כלומר הכיול רק הוריד. הילד מרגיש קפיצות קושי במקום עלייה רציפה (כלל 29).",
+      "systemic": false, "layer": "levels",
+      "shared_code": "tools/p148-shayara-calibrate.mjs",
+      "fix_he": "להגביל את הכיול לעקומה שלא יורדת (h של שלב n לא קטן משל n-1), ולאזן דרך מסלולים או R_see במקום דרך h.",
+      "retest_he": "h ו-R_see לא יורדים לאורך 24 השלבים, ושיעור 'רגיל' עדיין מעל הסף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת, ודרישת המושלם קלה יותר בשלבים 9-18",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:340-354 (טבעת וקרן לטרף בכל שלב)" },
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:374-383 (חץ 'אתה')" },
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:51-62 (אין pxp או pch בשלבים 9,10,12-18)" }
+      ],
+      "child_impact_he": "המשחק תמיד מצביע לילד על הטרף הקרוב, גם בשלב 24 (כלל 34). בשלבים 1-8 מושלם דורש נקודות וציד ברצף, ובשלבים 9-18 רק 'בלי לאבד לב'. האתגר של המושלם יורד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להחליש את הקרן והטבעת מקבוצה 3 ולהעלים אותן מקבוצה 5. לתת לכל שלב יעד מושלם עם נקודות או ציד ברצף.",
+      "retest_he": "צילום שלב 21: אין קרן ירוקה. טבלה: לכל שלב יש pxp או pch.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת המטרה בפתיחה ארוכה מכדי לקרוא ב-2.6 שניות",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/view.js:485-497" },
+        { "type": "code", "ref": "src/game/ulam/shayara/levels.js:93-94" }
+      ],
+      "child_impact_he": "'לגדול לרמה 6 ולצרף את השיירה הגדולה (5) · מושלם: ציד משולש · בלי לאבד לב' זה בערך 15 מילים, והגופן מתכווץ עד 10.5px. בן 8 לא יספיק לקרוא. הלוח העליון ('הרמה שלך 1 ← השיירה הגדולה 5') מציל את המצב.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בפתיחה שורה אחת: 'גדלו ל-6 וצרפו את 5'. את יעדי המושלם להשאיר ליד הלבבות, כמו עכשיו.",
+      "retest_he": "צילום הפתיחה ב-640×360: שורה של עד 6 מילים, 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שהילד משיג לא נשאר בעולם",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shayara/index.js:47-49" }
+      ],
+      "child_impact_he": "הבשמים שהשיירה הביאה לא מגיעים לשום מקום. אין שק בשמים ליד המזבח ואין קטורת. הסיבה לחזור היא רק כתרים ושיא.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/ulam/base.js:42",
+      "fix_he": "לחבר ניצחון בשלב לעקבה בעולם, למשל ערימת שקי בשמים בלשכת בית אבטינס שגדלה. לסמן אותה 'המחשה'.",
+      "retest_he": "אחרי ניצחון וטעינה מחדש רואים את התוספת בעולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: העתקה נכונה של Snake Clash (אותה תנועת יד בג'ויסטיק צף). תגי מספר ירוק, אדום ואפור חוסכים חישוב, אין שעון, יש שלושה לבבות ובוס שהוא יעד גלוי. כל זה דטרמיניסטי ומכויל בבוט.",
+    "worst": "השמע של הרגעים החשובים חסר. צירוף שיירה, אזהרת צייד ובוס שנהיה ירוק שקטים לגמרי, כי שמות הצלילים לא קיימים בערכה. ובנוסף הגמלים נראים כמו חרקים.",
+    "prototype": "הגרפיקה הווקטורית השטוחה וטפט החול החוזר. הרוכב הוא עיגול. ושלבים בתוך קבוצה שונים רק במספרים.",
+    "needs_live": [
+      "תחושת הג'ויסטיק ומהירות הסיבוב בטלפון אמיתי",
+      "האם ילד מזהה גמלים בגודל 800×360",
+      "האם הבאנרים מסתירים את השיירה בזמן תנועה",
+      "עוצמת הצלילים והאם ה'טינג' החוזר מעייף",
+      "האם ילד רוצה לשחק שוב ושוב (שלבים 1-4)",
+      "קצב פריימים בטלפון ישן"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שלב 24 נקרא 'השיירה של מלכת שבא', והכרטיס מצטט את מלכים א י, ב (ימי שלמה, בית ראשון) בתוך משחק על בניין הבית השני.",
+      "rule_or_source": "klalim-he.md כלל 40: 'בניין הורדוס: אבן הורדיאנית, ולא לערבב פסוקים משיבת ציון בבניין הורדוס' (קרוב ברוחו; לא מאומת שהכלל חל)",
+      "verified": false
+    },
+    {
+      "claim_he": "'השיירות מביאות בשמים לקטורת' מסומן 'המחשה' באפיון, אבל לא ראיתי את הסימון במסך המשחק או בכרטיס.",
+      "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה טובה ומועתקת נכון מ-Snake Clash: גדלים, צדים קטנים, בורחים מגדולים ומנצחים בוס, בלי מזל ובלי שעון. אבל הצלחת הציד, אזהרת הצייד ורגע הבוס הירוק שקטים לגמרי. הגמלים נראים כמו חרקים בגרפיקה שטוחה, והשלבים בתוך כל קבוצה שונים רק במספרים, עם עקומת צייד קופצת. לא מאושר כמוצר מסחרי."
+}

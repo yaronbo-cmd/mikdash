@@ -1,0 +1,330 @@
+{
+  "row": "b158:b164=barkai1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:55,65 — בשלב ברקאי האור עולה לבד כשמביטים מזרחה; הקריאה נכונה רק אחרי המתנה. הכוס: החזקה 1.2 ש׳ בטבעת (:59,84). התקיעות: הקשה כשיש סימן (:60,85-89)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg — הפתיחה מביטה מערבה אל קיר אבן (yaw 180, m-barkai.js:41), אין מצפן או חץ למזרח; שורת הרמז 15 מילים" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:67,82 — הניקוד יורד רק על קריאה מוקדמת או בחירה שגויה; אין דיוק בפעולה עצמה. measure:edge.cases[release-mid-drag].delta.score=40 — הקשה עיוורת על הטלה האמצעי קיבלה ניקוד מלא" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h158/m-barkai.js:66,81 — קריאה מוקדמת או טלה שגוי מחזירים לאותו מצב מיד" },
+        { "test_he": "אין חזרות מיותרות ואין זמן מת", "result": "fail", "evidence": "code:tools/p158-steps.js:28 + m-barkai.js:55 — כ-3 עד 4.5 שניות של המתנה לאור; measure:profiles.pc.play — הרובוט קרא מוקדם פעמיים (ניקוד 20) כי האור עוד לא הגיע" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h158/act-barkai.js:54,58,63 — צליל מיידי בקוד; אין מדידה בלי כרטיס מסך" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/act-barkai.js:51-65 — אין נעילה בין צעדים" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.success=[levelUp,ui,good,stamp] + still:pc/08-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:95 — X.perfect('ברקאי!') נקרא על כל קריאה נכונה, גם אחרי שתי קריאות מוקדמות; measure:profiles.pc.bursts.hit.at.why='juice good' עם levelUp ו-stamp" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 — finishAct רק כש-perfect ו-3 כוכבים" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/08-hit.jpg, pc/09-burst-hit-1.jpg — כתמי ניצוצות ענקיים ממלאים את המסך כי הם נולדים בעין המצלמה (act-barkai.js:95 at=B.eye; director.js:941). אחרי 100ms המצלמה כבר עפה ללשכת הטלאים (pc/10..16): רגע השחר עצמו לא נראה" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:42 lambMesh({old:true}) → kit157.js:44-49 כדורים, קופסאות וגלילים; still:pc/17-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:117 — כוס הזהב היא אימוג'י 🏆 (גביע ספורט); still:phone/10-edge-release-mid-drag.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:19,38-41,117,121 — חברון חרוט 7 צלעות בצבע אחיד, ירח ומדורה כדורים, עננים כדורים משוטחים, שופר/חצוצרה 📯, עדשה עם אימוג'י 👂👁👄🦶; still:pc/12-burst-hit-4.jpg — פירמידה בהירה צפה בשמיים (כנראה חרוט חברון)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/09-edge-rapid-taps.jpg — הטלאים כהים, אחד מוסתר מאחורי שולחן; המום עצמו אינו בדגם בכלל" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ואנימציית עבודה", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:43,89 — הממונה (Meshy) מופיע רק בתקיעות, ו'הסימן' שלו הוא הטיה של כל הגוף rotation.z=0.18; הטלה אינו מהסט החדש למרות שיש טלה Meshy (kit157.js:58-61)" }
+      ]
+    },
+    "8": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h158/m-barkai.js:39-41,50 + act-barkai.js:39-41 — רמה 2: ירח ומדורה כמסיחים; רמה 3: עננים עם פער, ומום שנראה רק מצד אחד (סיבוב טלה)" },
+        { "test_he": "ההבדל נראה בצילום", "result": "unknown", "evidence": "measure:levels[רמה 2,רמה 3].skipped='row time budget' — אין צילומים" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:114,130 — אותה עדשת השוואה 'זה מול השכן' ואותו רמז בכל הרמות; תווית 'חברון' מופיעה בכל רמה (:109)" },
+        { "test_he": "לא רק מספר משתנה / רמות לא זהות", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:19-23 — הדגל subtle ('נראה רק באור השחר') לא נקרא בשום מקום; ברמה 2 הטלה רק מציג אימוג'י אחר. הכוס והתקיעות זהות בכל הרמות (:59-60,84-89)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h158/m-barkai.js:66,81 — אין כישלון סופי" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:66-72 — סריקה, משקפת, אבוקה וכוס בלי שום צליל" },
+        { "test_he": "צליל ייחודי להצלחה ולמושלם", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:54,63,94,99 — fanfare לברקאי וגם לכל תקיעה; chime גם לאור שהגיע, גם לטלה וגם לכוס; אין קול 'ברקאי!' ואין צליל חצוצרה" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h158/act-barkai.js:54,58 — קריאה מוקדמת וטלה שגוי = 'ui' (קליק ממשק); הקשה לפני הסימן ויציאה מהטבעת שקטות (:63, m-barkai.js:84)" },
+        { "test_he": "צליל סיום", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:77-80 — דרך הבמאי; הרובוט לא הגיע לסוף (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — levelUp, ui, good, stamp באותה tGame 37379" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:11,69" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h158/m-barkai.js:27-35 — שלושה סטים קבועים לכל רמה, מתחלפים לפי מספר הביקור: התשובה נזכרת; אין שיא אישי ואין דבר שנשאר בעולם (act-barkai.js:126 dispose)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess — הקושי עולה רק אם המשמרת מעלה רמה; לא נבדק בצילום" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בדיקת המום אינה בדיקה: המום לא קיים בדגם, רק אימוג'י בעדשה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:18-19,114 (SPOTL + ICON, pairLens עם אימוג'י וקו אדום)" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:43-50 (לטלה אין זנב בכלל, האוזן לא נפגמת)" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד לא מסתכל על הטלה. הוא מעביר אבוקה על נקודות, ואם יש מום מופיע 👂 עם קו אדום. 'זנב חסר' על טלה שאין לו זנב בכלל. זה חיפוש דגל נסתר, לא עין בוחנת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h158/kit158.js:62 (pairLens) ; src/game/h157/kit157.js:54 (גם עולה, לשכות, שלמים)",
+      "fix_he": "טלה Meshy עם מומים אמיתיים בדגם (חריץ באוזן, זנב קטוע, שפה סדוקה, כתם לבן בעין). העדשה מגדילה את הדגם עצמו (מצלמת מקרו), בלי אימוג'י.",
+      "retest_he": "צילום עדשה על כל מום: המום נראה בגאומטריה, ובלי העדשה אפשר לזהות אותו ב-1600×900.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטלאים בנויים מפרימיטיבים (כדורים, קופסאות, גלילים)",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:42 lambMesh(A,{old:true})" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:44-49" },
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "phone/09-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "החפץ המרכזי של השלב הוא כבשה של קוביות ורגלי מקל, בזמן שבעולם מסתובב טלה אמיתי.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:54-58 (old:true בכל תחנות בדיקת המום)",
+      "fix_he": "להשתמש בטלה Meshy (keves) ולהוסיף לו נקודות מום כחלקים בדגם, במקום לבקש את הגוף הישן.",
+      "retest_he": "צילום שלב הטלה: אין פרימיטיב גלוי בטלאים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כוס הזהב היא אימוג'י 🏆, החצוצרה 📯, העדשה אימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:117,121,19" },
+        { "type": "still", "ref": "phone/10-edge-release-mid-drag.jpg" }
+      ],
+      "child_impact_he": "הילד מחזיק גביע ספורט שטוח ליד פי הטלה. אין כוס זהב, אין חצוצרות כסף.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h158/kit158.js:26 (dragIcon — אימוג'י כחפץ נגרר)",
+      "fix_he": "כוס זהב תלת־ממדית ביד, חצוצרות כסף בידי כוהנים בשער.",
+      "retest_he": "צילום שלב הכוס והתקיעות: אין אימוג'י בתפקיד חפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע השיא מתבזבז: ניצוצות בתוך עין המצלמה, והמצלמה בורחת מיד",
+      "dim": 2, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:95 (X.perfect ב-B.eye)" },
+        { "type": "code", "ref": "src/game/h109/director.js:941 (sparkBurst ב-at)" },
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:68 + act-barkai.js:82-84 (המעבר ל-lamb באותו פריים)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" },
+        { "type": "still", "ref": "pc/12-burst-hit-4.jpg" }
+      ],
+      "child_impact_he": "הילד קורא 'ברקאי' ורואה מסך מטושטש בכתמים ואז טיסה לחדר. הוא לא רואה את האור מגיע לחברון, ולא את המילה. הניקוד עף בלשכת הטלאים מחוץ למסך.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להשאיר את המצלמה על האופק 2 עד 3 שניות: חברון מזהיבה, הבזק על הרכס, 'ברקאי!' בקול. הניצוצות על חברון ולא בעין. רק אחר כך לעבור לטלאים.",
+      "retest_he": "רצף 8 פריימים אחרי קריאה נכונה: חברון המוזהבת והמילה בפריים, בלי כתמים על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברקאי: הצלחה בהמתנה, לא בכישור",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:55,65" },
+        { "type": "code", "ref": "tools/p158-steps.js:28" },
+        { "type": "measure", "ref": "profiles.pc.play: שתי קריאות מוקדמות, ניקוד 20" }
+      ],
+      "child_impact_he": "מסובבים מזרחה, מחכים כמה שניות שהאור יתמלא, מכוונים לחברון ומקישים. אין החלטה ואין דיוק. הרטט המתגבר והנעילה מהאיפיון לא קיימים.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לילד לשפוט: האור מתפשט בהדרגה לאורך הרכס, והשאלה היא אם הגיע כבר עד חברון. קריאה מוקדמת או מאוחרת מדי עולה. פעימות רטט וצליל שמתגברים ככל שמתקרבים.",
+      "retest_he": "ילד שמקיש בזמן אקראי נכשל ברוב הפעמים; ילד שעוקב מצליח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בחירת הטלה במזל: ניחוש בלי בדיקה מקבל ניקוד מלא",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[release-mid-drag].delta.score=40" },
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:29,81-82" }
+      ],
+      "child_impact_he": "הקשה על 'תמים' באמצע נותנת 40 בשליש מהמקרים, ובחירה שגויה רק מורידה ל-10 ומאפשרת לנסות שוב. אין סיבה לבדוק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לא לאפשר בחירה לפני שכל טלה נבדק בכל הנקודות, או לדרוש להצביע על המום בטלה הפסול לפני הבחירה. טלה שנבחר שגוי: הממונה מראה את המום בעולם.",
+      "retest_he": "ניסיון ניצול: הקשות על 'תמים' בלי אבוקה לא נותנות ניקוד מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוס והתקיעות הן מילוי: החזקה במקום והקשה על אות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:59-60,84-89" },
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:63,88" }
+      ],
+      "child_impact_he": "מחזיקים אצבע בעיגול 1.2 שניות, ואז מקישים שלוש פעמים כשהממונה נוטה. כל הקשה בכל מקום במסך נחשבת. אין מה לשפר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לכוס: הטלה מזיז את הראש והכוס צריכה ללכת אחריו. לתקיעות: קצב של תקיעה-תרועה-תקיעה עם אורך לחיצה.",
+      "retest_he": "בקוד: הצלחה דורשת מעקב או משך לחיצה, לא רק נוכחות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חגיגת 'מושלם' גם אחרי קריאות מוקדמות",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:95" },
+        { "type": "measure", "ref": "profiles.pc.bursts.hit.at.why='juice good' ; eventLog.sounds: levelUp+stamp" }
+      ],
+      "child_impact_he": "ילד שטעה פעמיים מקבל אותה חותמת, פנפרה ורטט כמו ילד שקלע מיד. החגיגה לא אומרת כלום.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "X.perfect רק כשאין קריאות מוקדמות; אחרת תגובה 'טוב' רגילה.",
+      "retest_he": "קריאה אחרי טעות: אין stamp ואין levelUp ביומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חסר המשוב המרכזי של האיפיון: רטט מתקרב, נעילה והבזק זהב",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:76-81 (אין buzz או צליל לפי קרבה)" },
+        { "type": "code", "ref": "docs/specs/barkai-he.md (שלב 2: Haptic Lock-On)" }
+      ],
+      "child_impact_he": "בזמן הסריקה העולם שקט. אין רמז שמתקרבים, ואין רגע 'ננעל'.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "פעימות רטט וצליל שמתקצרות ככל שהמבט קרוב לחברון ולאור; ברגע הנכון זוהר זהב על הרכס.",
+      "retest_he": "בקוד: buzz ו-play נקראים לפי זווית; בבדיקה חיה: הילד מרגיש התקרבות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שפת הצליל דלה: טעות = קליק ממשק, אותו צליל לדברים שונים, ערימת צלילים בהצלחה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:54,58,63,94,99" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: levelUp, ui, good, stamp ב-tGame 37379" }
+      ],
+      "child_impact_he": "אין קול של כוהן שקורא 'ברקאי!', אין חצוצרות. טעות נשמעת כמו לחיצה על כפתור. ברגע ההצלחה ארבעה צלילים בבת אחת.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30 (VOICE רק לארבעה משחקונים; השאר 'good')",
+      "fix_he": "קול קריאה 'ברקאי!' ותשובה, צליל חצוצרה לתקיעות, צליל טעות ייחודי, צליל רך לאבוקה. צליל הצלחה אחד בכל רגע.",
+      "retest_he": "יומן צלילים: לכל אירוע צליל משלו, ולא יותר משניים באותו רגע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חברון, הירח, המדורה והעננים: פרימיטיבים בצבע אחיד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:36-41" },
+        { "type": "still", "ref": "pc/12-burst-hit-4.jpg (פירמידה בהירה צפה, כנראה חרוט חברון)" }
+      ],
+      "child_impact_he": "היעד של כל השלב הראשון הוא חרוט עם שבע פאות. במעבר הוא נראה כמו משולש מרחף בשמיים.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "רכס מגבהים מתועדים (כמו שהוצע באיפיון), חברון כגבעה בתוך הרכס עם אור שזוחל עליה; להסתיר את האובייקטים מחוץ לשלב ברקאי.",
+      "retest_he": "צילום מהגג ובמעבר: אין צורה גאומטרית חשופה בשמיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתיחה אל קיר, בלי כיוון מזרח",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:41 (yaw:180)" }
+      ],
+      "child_impact_he": "הילד רואה קיר אבנים חשוך ושורה של 15 מילים. הוא לא יודע לאן זה מזרח.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להתחיל כשהמזרח כבר בצד המסך, עם קו אופק ופס אור חלש שמושך את העין.",
+      "retest_he": "צילום פתיחה: האופק המזרחי בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרמות כמעט זהות: 'מום עדין' לא ממומש, העזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:19-23 (subtle לא נקרא בשום מקום)" },
+        { "type": "code", "ref": "src/game/h158/act-barkai.js:109,114,130" },
+        { "type": "measure", "ref": "levels[*].skipped='row time budget'" }
+      ],
+      "child_impact_he": "ברמה 2 רק האימוג'י בעדשה מתחלף. הכוס והתקיעות זהות בשלוש הרמות, ועדשת ההשוואה ותווית 'חברון' תמיד שם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: מום עדין שנראה רק באור השחר שהילד הביא. רמה 3: בלי תווית חברון ובלי עדשת השוואה. לכוס ולתקיעות תוספת בכל רמה.",
+      "retest_he": "צילומי רמות 2 ו-3 שמראים הבדל במראה ובעזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: סטים קבועים ושום דבר לא נשאר",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-barkai.js:27-35" }
+      ],
+      "child_impact_he": "בביקור הרביעי הטלה התמים באותו מקום כמו בראשון. אין שיא ואין סימן בעולם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "יותר צירופים קבועים לפי כתובת וביקור, שיא אישי (מהיר ובלי טעות), וסימן בעולם (השער נשאר פתוח).",
+      "retest_he": "4 ביקורים: התשובה לא חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לשכת הטלאים חשוכה וטלה אחד מוסתר מאחורי שולחן",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/17-play-mid.jpg" },
+        { "type": "still", "ref": "phone/09-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "קשה לראות את הטלה השמאלי, וכפתור 'תמים' שלו יושב על השולחן.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעמיד את הטלאים בשטח פנוי מול המצלמה ולהאיר אותם.",
+      "retest_he": "צילום שלב הטלה: שלושת הטלאים שלמים בפריים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של השוואה בין טלה לשכנו, והסדר הנכון של המשנה (ברקאי, טלה, כוס זהב, שערים) עם מסיחים מהמקורות (אור הלבנה).",
+    "worst": "השיא לא נראה: אחרי 'ברקאי' המסך מתמלא כתמים והמצלמה עפה. ובדיקת הטלה היא אימוג'י על טלה של קוביות.",
+    "prototype": "הטלאים מפרימיטיבים, כוס = 🏆, חצוצרה = 📯, חברון חרוט, ירח ומדורה כדורים. ארבעה שלבים, כל אחד פעולה אחת קצרה.",
+    "needs_live": [
+      "האם ילד מבין לבד לאן זה מזרח",
+      "תחושת הסריקה והמשקפת בגרירה",
+      "האם החותמת 'ברקאי!' נראית בכלל",
+      "עוצמת הצלילים וההצטברות שלהם",
+      "רטט בטלפון אמיתי",
+      "האם ילד רוצה לשחק שוב",
+      "FPS וזמן טעינה במכשיר"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "חברון שמה בזווית 28 מעלות דרומה מהמזרח (מזרח-דרום-מזרח). לפי הערת המקורות באיפיון חברון בדרום, מעט מערבה מירושלים.",
+      "rule_or_source": "docs/specs/barkai-he.md הערה 2: \"חברון בדרום, מעט מערבה מירושלים — לא בדרום-מזרח\"; קוד m-barkai.js:17 HEBRON: 28",
+      "verified": false
+    },
+    {
+      "claim_he": "'פרסה סדוקה' מופיעה כמום, אבל פרסת כבש סדוקה מטבעה.",
+      "rule_or_source": "ויקרא יא, ג \"שסעת שסע פרסת\"; קוד m-barkai.js:22",
+      "verified": false
+    },
+    {
+      "claim_he": "הנוסח 'האיר פני כל המזרח עד שבחברון' מאחד שאלה ותשובה, ומערבב את דעת מתיא בן שמואל עם 'ברקאי' של תנא קמא.",
+      "rule_or_source": "תמיד ג, ב: \"האיר פני כל המזרח. עד שהוא בחברון? והוא אומר: הין\"; docs/specs/barkai-he.md הערה 4; act-barkai.js:95",
+      "verified": false
+    },
+    {
+      "claim_he": "האייקון 📯 הוא קרן/שופר, והתקיעות במקדש היו בחצוצרות.",
+      "rule_or_source": "סוכה ה, ה; docs/specs/barkai-he.md הערה 3 \"בלי שופר\"; act-barkai.js:121",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ארבעה שלבים קצרים לפי סדר המשנה, אבל אף אחד מהם לא דורש כישור: מחכים לאור, מנחשים טלה, מחזיקים אצבע ומקישים על אות. החפצים מפרימיטיבים ואימוג'י, והמום לא קיים בדגם. רגע השיא של 'ברקאי' מתבזבז בכתמים ובמצלמה שעוזבת."
+}

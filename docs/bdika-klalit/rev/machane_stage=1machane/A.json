@@ -1,0 +1,258 @@
+{
+  "row": "machane:stage=1machane",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "fail", "evidence": "still:phone/06-play-mid.jpg | measure:profiles.pc.play.hudWalk (26 כפתורים במצב בנייה: 10 כלים בצד ימין, 6 חומרים, 4 צורות, 6 למעלה)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "measure:profiles.pc.play.hudWalk (54x54, 58x66, 52x48) | code:src/game/machane/hud.js:73"},
+        {"test_he": "מרווח 8px ובלי חפיפה", "result": "fail", "evidence": "code:src/game/machane/hud.js:73 (gap:6px) | still:phone/06-play-mid.jpg (משבצת 'אבן שדה' חופפת לכפתור המדרגה)"},
+        {"test_he": "החפץ (צל הבלוק) עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/machane/index.js:362 (aimGhost בנגיעה) ו-:376 (בגרירה)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/machane/index.js:360 (אצבע שנייה מבטלת גרירה והחזקה)"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/machane/index.js:372-380 (onCancel מנקה, לא מניח ולא מוחק)"},
+        {"test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (ג'ויסטיק משמאל למטה, כלים מימין) — נוחות אמיתית דורשת בדיקה חיה"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (בערך 40% מהמסך מכוסה: פס עליון, 3 שורות כלים, פס חומרים וצורות, ג'ויסטיק)"},
+        {"test_he": "מחוות לא מתנגשות", "result": "fail", "evidence": "code:src/game/machane/index.js:396 (צביטה החוצה פעמיים = יציאה מהמחנה) | code:src/game/machane/index.js:381 (השארת אצבע 0.55 שניות = פירוק)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "code:src/game/machane/index.js:618 ('נגיעה = בלוק', אבל רק טוסט ל-2.4 שניות: index.js:975)"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/machane/index.js:426 (היד יורדת אחרי 3 בלוקים)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/machane/index.js:618 (יד קבועה ב-50%/55% של המסך, לא על משבצת חוקית) | still:phone/06-play-mid.jpg (היד על הכוהן שעומד ברחוב)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (אין יעד ואין שורת הוראה; המתכונים רק בתוך 📜) | code:src/game/machane/index.js:811-830"},
+        {"test_he": "אין חומת טקסט ואין מונח בלי המחשה", "result": "fail", "evidence": "code:src/game/machane/hud.js:154 (כרטיס מתכון: 'חדר סגור בקירות בגובה 2, עם 1 עד 4 פתחים, 4 עד 40 משבצות') | still:phone/06-play-mid.jpg (טפטפת, פיגום, שורה, גוויל, גזית)"}
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/machane/scene.js:237-250 (צל אדום במקום אסור) | code:src/game/machane/index.js:430 (צליל m3bad וטוסט)"},
+        {"test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/machane/index.js:333 ('נפתח אחרי שלב 4', 'אין מספיק חומר: מכוכב חדש במקדש' — לא אומרים איפה מותר ואיך משיגים) | code:src/game/machane/hud.js:43 (הטוסט למעלה, רחוק מהמקום)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/machane/index.js:417-430 (אין נעילה אחרי כישלון)"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/machane/index.js (אין טיימר ואין הורדת נקודות בכל הקובץ)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/machane/index.js:843-844 (בטל/חזור; מקרה קצה: ביטול פירוק נכשל בלי חומר)"}
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-mid.jpg | code:src/game/machane/hud.js:8 (direction:rtl)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/machane/hud.js:76 (שמות הכלים 10px) | code:src/game/machane/hud.js:28 ('בלי הגבלה' 10px) | code:src/game/machane/hud.js:54,90 (11px). המדידה ב-meta.json נעשתה רק במצב הליכה: measure:profiles.phone.hud.counts.controls=5"},
+        {"test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/07-end-budget.jpg ('בלי הגבלה' נחתך מתחת לכפתור המדרגה; תווית 'שולחן הדגמים' חתוכה בקצה השמאלי)"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (טקסט כהה על כפתורי שמנת, תוויות בהירות על רקע כהה)"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/machane/scene.js:237-238 (מותר/אסור = ירוק/אדום באותה צורה; ההסבר רק אחרי הנגיעה)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/machane/hud.js:61,98 (הבזק אחד של 0.35–0.4 שניות)"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/machane/index.js:468-470, :548 (הודעות ענייניות, בלי ילדותיות)"},
+        {"test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (גוויל, גזית, סיד, נחושת = רק ריבוע צבע; טפטפת, פיגום, גימור 'רגיל' = אימוג'י בלבד) | code:src/game/machane/model.js:19-25"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/machane/index.js:891 (רק הורדת תמונה מקומית)"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/machane/index.js:967 (קניית קישוט בדינרים עם שאלת אישור)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יד ההדרכה מצביעה על נקודה קבועה במסך, על הכוהן שעומד ברחוב, ולא על משבצת שאפשר לבנות בה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/index.js:618 (hand left 50%, top 55%)"},
+        {"type": "code", "ref": "src/game/machane/index.js:176 (המצלמה מכוונת לראש הכוהן)"},
+        {"type": "code", "ref": "src/game/world/grid.js:2561 (עמדת הכוהן ברחוב, מחוץ למגרש; השטח הפתוח בדרגה א' 12×12 במרכז המגרש)"},
+        {"type": "code", "ref": "src/game/machane/index.js:333 (WHY.lock = 'נפתח אחרי שלב 4')"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg"}
+      ],
+      "child_impact_he": "בכניסה הראשונה הילד עושה בדיוק מה שהיד מראה, נוגע על הכוהן, וסביר שמקבל צליל שגיאה ו'נפתח אחרי שלב 4'. הצעד הראשון נכשל, וההודעה מבלבלת.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לעגן את היד למשבצת חוקית אמיתית בתוך השטח הפתוח (הקרנה של נקודה בעולם בכל פריים), ולהראות שם צל ירוק מהבהב עד הבלוק הראשון.",
+      "retest_he": "שמירה חדשה, כניסה למחנה בטלפון, נגיעה בדיוק במקום היד: נוצר בלוק בפעם הראשונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מסך הבנייה נפתח לבד עם 26 כפתורים, בלי יעד ובלי הסבר",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.play.hudWalk: 26 כפתורים במצב בנייה"},
+        {"type": "code", "ref": "src/game/machane/index.js:146 (בכניסה ראשונה נכנסים ישר לבנייה)"},
+        {"type": "code", "ref": "src/game/machane/index.js:833-856 (סיבוב, טפטפת, גימור, פיגום, ירידה, שורה, בטל, חזור, פריטים, קישוטים)"},
+        {"type": "still", "ref": "phone/07-end-budget.jpg"}
+      ],
+      "child_impact_he": "ילד בן 9 רואה קיר של כפתורים עם מילים שהוא לא מכיר. הוא לא יודע מה לבנות ולמה. אחרי 3 בלוקים היד נעלמת ואין שום יעד על המסך.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בכניסה הראשונה להראות רק בלוק, בטל וסיום. לפתוח כל כלי ברגע שצריך אותו, עם הדגמה קצרה. לתת יעד ראשון בעולם (שרטוט חדר 📐 שמופיע לבד עם 'בנו את הקירות').",
+      "retest_he": "צילום הכניסה הראשונה: עד 5 כפתורים, יעד אחד נראה בעולם; 'הילד התמים' בונה חדר ראשון בלי הסבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "משבצת החומר הנבחרת חופפת לכפתור הצורה, ו'בלי הגבלה' נחתך",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/06-play-mid.jpg"},
+        {"type": "still", "ref": "phone/07-end-budget.jpg"},
+        {"type": "code", "ref": "src/game/machane/hud.js:24 (.m-bar ממורכז, רוחב עד 100vw-230px) ו-:32 (.m-shapes מימין, 4×52+3×8). ב-800px: החומרים מגיעים לבערך 570, הצורות מתחילות בבערך 558, חפיפה של כ-12–14px"}
+      ],
+      "child_impact_he": "אגודל שמכוון ל'אבן שדה' (החומר היחיד שיש לילד בהתחלה) יכול לגעת בכפתור המדרגה ולשנות צורה בלי כוונה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להעמיד את פס החומרים צמוד לצורות, או לשים את הצורות בשורה מעליו; לבדוק אוטומטית גם במצב בנייה, לא רק בהליכה.",
+      "retest_he": "800×360 ו-640×360 במצב בנייה: אין חפיפה, מרווח 8px לפחות, 'בלי הגבלה' שלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במצב בנייה הממשק מכסה כ-40% מהעולם בטלפון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/07-end-budget.jpg"},
+        {"type": "code", "ref": "src/game/machane/hud.js:73 (רשת 4×3 של 54px מימין), :24, :32, :35 (ג'ויסטיק 116px)"}
+      ],
+      "child_impact_he": "המגרש שבונים בו נדחק לפס צר באמצע. קשה לראות את הבית שנבנה, וקל לגעת בכפתור במקום בעולם.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לקפל את הכלים הנדירים (טפטפת, גימור, קישוטים, פריטים) לכפתור אחד, ולהסתיר את הג'ויסטיק בזמן נגיעה בעולם.",
+      "retest_he": "צילום 800×360 במצב בנייה: לפחות 75% מהמסך עולם פנוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה החוצה פעמיים מוציאה מהמחנה בלי שאלה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/index.js:396-397 (צביטה מעבר למקסימום = מבט על; צביטה נוספת = exit())"}
+      ],
+      "child_impact_he": "ילד שרוצה לראות את כל המגרש מצביט שוב, ופתאום עף חזרה למקדש. ההתקדמות נשמרת, אבל זה מרגיש כמו טעות.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "במבט העל להשאיר את היציאה לכפתור 'למקדש' בלבד, או להוסיף 'חזרה לעבודה' בולט ולא לצאת בצביטה.",
+      "retest_he": "בטלפון: שלוש צביטות החוצה ברצף, הילד עדיין במחנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אצבע שנחה חצי שנייה מפרקת בלוק, וגרירה ממשיכה למחוק",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/index.js:381-389 (אחרי 0.55 שניות removeAt, ואז מצב erase בגרירה)"}
+      ],
+      "child_impact_he": "ילד בן 9 שמחזיק אצבע על המסך כדי לחשוב יכול לפרק בלוקים בלי להבין למה. יש 'בטל', אבל הוא לא יודע מה קרה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להאריך את ההחזקה לכ-0.8 שניות, להראות את הבלוק שעומד להתפרק בצבע, ולהציע 'בטל' בטוסט אחרי פירוק.",
+      "retest_he": "בטלפון: נגיעה של 0.6 שניות בלי כוונה לא מפרקת; פירוק מכוון מראה מה עומד לרדת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שמות הכלים ו'בלי הגבלה' בגופן 10px, והמדידה האוטומטית לא בודקת את מצב הבנייה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/hud.js:76 (small 10px)"},
+        {"type": "code", "ref": "src/game/machane/hud.js:28 (small 10px)"},
+        {"type": "code", "ref": "src/game/machane/hud.js:54, :90 (11px)"},
+        {"type": "measure", "ref": "profiles.phone.hud.counts.controls=5 (רק מצב הליכה נמדד)"}
+      ],
+      "child_impact_he": "בטלפון קטן המילים מתחת לאייקונים (סיבוב, טפטפת, פיגום) כמעט לא קריאות, והן ההסבר היחיד לכלי.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "12px לפחות לכל טקסט, 14px לשמות הכלים; למדוד את ה-HUD גם אחרי 'לבנות'.",
+      "retest_he": "מדידת DOM במצב בנייה ב-800×360: smallText=0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מותר או אסור מסומן רק בירוק מול אדום",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/scene.js:237-238"}
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים לא רואה מראש שהבלוק לא ייכנס, ומגלה רק אחרי צליל השגיאה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להוסיף לצל האסור סימן צורה (קווים אלכסוניים או ✕) ולא רק צבע.",
+      "retest_he": "צילום של צל אסור בגווני אפור: ההבדל נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעות הכישלון לא אומרות איפה לתקן, ומופיעות רחוק מהמקום",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/index.js:333 ('נפתח אחרי שלב 4', 'אין מספיק חומר: מכוכב חדש במקדש')"},
+        {"type": "code", "ref": "src/game/machane/hud.js:43 (טוסט למעלה, 2.4 שניות)"}
+      ],
+      "child_impact_he": "ילד שנוגע מחוץ לשטח קורא 'נפתח אחרי שלב 4' ולא יודע איפה כן מותר. 'מכוכב חדש במקדש' לא מובן לו בכלל.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בנגיעה מחוץ לשטח: להבהיק את החבל ואת השטח המותר. בחוסר חומר: 'גוויל מגיע כשמשחקים במקדש ומקבלים כוכבים' עם חץ לכפתור 'למקדש'. ההודעה ליד האצבע.",
+      "retest_he": "נגיעה מחוץ לשטח ובחומר 0: הילד רואה בעולם לאן כן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה: גוויל, גזית, סיד, נחושת, טפטפת, פיגום, גימור, '12×12 · גובה 6 · 0/3000'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/06-play-mid.jpg"},
+        {"type": "code", "ref": "src/game/machane/model.js:19-25"},
+        {"type": "code", "ref": "src/game/machane/index.js:824 (הכדור העליון)"}
+      ],
+      "child_impact_he": "החומרים הם ריבועי צבע עם שם. הילד לא יודע מה זה גזית ולמה זה שונה מגוויל, ולמה 'טפטפת' בוחרת בלוק.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בכל משבצת חומר תמונה קטנה של האבן או העץ עצמם; בנגיעה ראשונה בכלי, הדגמה של שנייה. בכדור העליון 'בלוקים: 0' במקום 0/3000.",
+      "retest_he": "ילד בן 9 מסביר מה עושה כל כלי שהוא נגע בו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אחרי 3 הבלוקים הראשונים אין צעד הבא",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/index.js:426 (היד יורדת ואין הוראה נוספת)"},
+        {"type": "code", "ref": "src/game/machane/hud.js:146-160 (המתכונים רק בספר 📜)"}
+      ],
+      "child_impact_he": "הילד הניח שלושה בלוקים ואז לא יודע מה עכשיו. שהחדרים נותנים נקודות כתוב רק בספר שצריך לפתוח.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "אחרי 3 בלוקים להציע את השרטוט 📐 של החדר הראשון בעולם, עם שורה 'בנו את הקירות הכחולים'.",
+      "retest_he": "שמירה חדשה: אחרי 3 בלוקים מופיע יעד בעולם בלי לפתוח תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תווית 'שולחן הדגמים' חתוכה בקצה השמאלי של המסך",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/06-play-mid.jpg"},
+        {"type": "code", "ref": "src/game/machane/index.js:1000 (מוצגת עד |x|<1.1, כלומר גם מחוץ למסך)"}
+      ],
+      "child_impact_he": "שארית תווית בקצה נראית כמו באג.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להצמיד תוויות לתוך המסך עם חץ, או להסתיר כשהן חורגות.",
+      "retest_he": "צילום 800×360 במצב בנייה: אין תווית חתוכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רווח של 6px בין כפתורי הכלים",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/machane/hud.js:73 (gap:6px)"}
+      ],
+      "child_impact_he": "אגודל של ילד יכול ללחוץ 'בטל' במקום 'שורה'.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "gap:8px לפחות.",
+      "retest_he": "מדידת DOM במצב בנייה: tightGaps=0.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "ההנחה עצמה בנגיעה בעולם: הצל עוקב אחרי האצבע, מחוות נפרדות להנחה ולפירוק, בטל וחזור, ובלי טיימר (index.js:362, :381, :843).",
+    "worst": "הכניסה הראשונה: 26 כפתורים בבת אחת, יד הדרכה שמצביעה על הכוהן ברחוב ולא על משבצת חוקית, ואחרי 3 בלוקים אין יעד.",
+    "prototype": "ממשק בנייה שנראה כמו כלי עריכה למבוגרים: רשת כפתורים עם שמות של 10px, משבצות חומר שחופפות לצורות, ותוויות שחתוכות בקצה.",
+    "needs_live": [
+      "10 השניות הראשונות: התעופה למחנה לא רצה בצילומים (המצלמה של המחנה זזה רק כשהרינדור רץ), לכן צילומים 02–05 לא מראים מה הילד רואה; בדיקות המצלמה ב-meta.json שהראו אפס תזוזה הן תוצר של הרובוט",
+      "האם נגיעה במקום יד ההדרכה באמת נכשלת עם 'נפתח אחרי שלב 4'",
+      "נוחות האגודלים: ג'ויסטיק משמאל ורשת כלים מימין בטלפון אמיתי",
+      "פירוק בטעות בהחזקה של 0.55 שניות",
+      "צביטה החוצה שמוציאה מהמחנה",
+      "האם ילד בן 9 מבין מה לבנות בלי הסבר"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "ההנחה בעולם עצמה טובה: הצל עוקב, יש בטל, ואין טיימר. אבל לילד בן 9 בטלפון הכניסה הראשונה מבלבלת: 26 כפתורים, יד הדרכה שמצביעה על מקום שבו כנראה אי אפשר לבנות, מונחים בלי המחשה, ואין צעד הבא. בנוסף יש חפיפת כפתורים, טקסט של 10px, והממשק מכסה כ-40% מהעולם. לא מאושר."
+}

@@ -1,0 +1,217 @@
+{
+  "row": "b163:b163=maftechot1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:305-311 — היד מופיעה בגובה הקבוע שלה (spot) עוד לפני שהיא נפתחת; מציבים אגודל מולה ומחכים 0.22 שנייה. רדיוס 0.11 מהפס" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg — יש שורת הוראה, אבל היד והמפתח הם אימוג׳י ליד קו מקווקו; צריך ילד אמיתי" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:315,320 — miss מאופס אחרי התפיסה, ולכן התלייה על הוו תמיד 40; הלוחית והברכה בלי ניקוד ובלי טעות אפשרית (:325-326)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.phone.play.ended=false — הסוף לא צולם" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:298-326 — ארבעה שלבים קצרים, כל אחד פעם אחת" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "guess — אין כרטיס מסך; אין צליל במגע האגודל בפס (act-yachad.js:285-289), רק עיגול מצויר" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:305 — ההמתנה היא קצב היד של השותף (P 2.6 שנייה, חלון 0.95), חלק מהמכניקה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.phone.eventLog.sounds starPop+perfect+good, vibrate [15,20] בזמן 35674" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:320 — התלייה תמיד 40; כמעט כל משחק מסתיים מושלם. ב-burst-hit-phone.jpg ה-׳מדויק!׳ בעולם לא נראה בכלל" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80 — finishAct בלבד" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:burst-hit-phone.jpg — אין אפקט נראה בכלל; הלוחיות פנויות" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:34-48,298-301 — היד, צרור המפתחות, הוו והלוחיות הם אימוג׳י על קנבס שטוח; build (:285) בונה רק שני כוהנים, בלי מפתחות, בלי טבעת ובלי וו" },
+        { "test_he": "חומרים נבדלים (מתכת, עץ, אבן)", "result": "fail", "evidence": "still:phone/07-hit.jpg — אין שום חומר; עיגולים כהים עם אימוג׳י" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — רצפה ריקה, פס מקווקו ואימוג׳י ✋ ו-🫴" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg — המפתח 🗝 בפינה הוא כ-16px, אין צללית של צרור מפתחות" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/world/grid.js:2509 — הכוהנים ב-z=±9 והמצלמה מכוונת ל-z=0 במרחק כ-12 עם fov 32, מחוץ לפריים; still:pc/08-play-mid.jpg אין דמות; code:src/game/dmuyot/index.js:400 — בלי dmutAct הם ב-idle" }
+      ]
+    },
+    "8": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:318 — lv משמש רק כאן: ברמה 3 הוו מתנדנד. רמה 2 זהה לרמה 1 בקוד. measure:levels רמה 2 ו-3 skipped" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:297-302 — אותו רמז, אותו פס ואותה יד בכל הרמות" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:318 — נדנוד 0.22 עם רדיוס 0.11 וקצב של 2.6 שנייה, סביר" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:286-289 — הנחת האגודל בפס בלי צליל; רק הלוחית (pop) והברכה (bell)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:291,294 — starPop בתפיסה, fanfare בתלייה; measure:eventLog.sounds starPop" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.perfect כולל perfect" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:295 — miss: רק טקסט, בלי צליל ובלי רטט" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:294 — fanfare" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:eventLog — בתפיסה ארבעה צלילים באותו רגע (starPop, ui, perfect, good); העוצמה דורשת בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 — bh_mute" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h163/plan163.js:164 + pack163.js:72 — הלוחיות נשמרות על הטבעת, ולמחרת המפתחות פותחים את השער הגדול; bundle163.js:93 חבר שולח טבעת" },
+        { "test_he": "הרמה עולה ורואים שיפור", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:318 — רמה 2 זהה לרמה 1" },
+        { "test_he": "התוצאה נשארת בעולם", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:300 — הלוחיות מוצגות רק כשורת אימוג׳י 16px בפינה, לא על טבעת בעולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל החפצים במשחקון הם אימוג׳י על מסך שטוח: אין צרור מפתחות, אין וו, אין יד",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:34-48 (drawLane), :298-301 (draw), :285 (build בונה רק שני כוהנים)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה מפתחות כבדים של המקדש. הוא מזיז אצבע מול ציור ✋ על רצפה כחולה ריקה. זה נראה כמו אפליקציה, לא כמו משחק תלת־ממדי.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h163/act-yachad.js:34 (הפס המשותף גם למדף המסירה) ; src/game/h139/act3d.js (שכבת הקנבס)",
+      "fix_he": "לבנות צרור מפתחות מתכתי בתלת־ממד (טבעת ברונזה, 5–7 מפתחות, לוחיות), וו ושלשלת בעולם, ויד של דמות ראש המשמרת שמושיטה אותו. הקנבס רק לרמז.",
+      "retest_he": "צילום אמצע בטלפון: צרור מפתחות תלת־ממדי ביד של דמות, מזוהה ב-800×360, בלי אימוג׳י כחפץ פעיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התפיסה מצליחה בהמתנה: מציבים אגודל מול היד ומחכים",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:305-311 — H.s קבוע מתחילת המחזור, HOLD 0.22, R 0.11" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:318 — ברמות 1–2 הוו עומד במרכז (0.5)" }
+      ],
+      "child_impact_he": "הילד רואה איפה היד, שם את האצבע באותו גובה ומחכה. אין תזמון, אין כוח ואין דיוק. אחרי פעם אחת אין מה ללמוד.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h163/m-yachad.js:115-123 (אותו מנגנון במדף המסירה)",
+      "fix_he": "שהיד תנוע בזמן ההושטה, ושהתפיסה תדרוש תזמון לרגע הפתיחה ומהירות תואמת (תפיסה מוקדמת = המפתחות מצלצלים ונופלים). הוו מתנדנד כבר מרמה 2.",
+      "retest_he": "בדיקת ניצול: אגודל קבוע בגובה היד מהשנייה הראשונה לא מקבל 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדמויות מחוץ לפריים: ההעברה בין המשמרות קורית בלי אנשים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2509 — out/in ב-z=±9, המצלמה מ-x=-72 ל-x=-86 על z=0, fov 32" },
+        { "type": "code", "ref": "src/game/dmuyot/index.js:400 — בלי dmutAct הדמות ב-idle" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "כתוב ׳ראש המשמרת היוצאת׳, אבל אין שם אף אחד. רואים רק רצפה וראשי קיר.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להעמיד את שני הכוהנים מול המצלמה במרחק יד, בשליש השמאלי, עם אנימציית הושטה ותפיסה.",
+      "retest_he": "צילום אמצע: שתי הדמויות שלמות בפריים, והיד המושטת היא של הדמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חצי מהשלבים בלי החלטה: כל לוחית נכונה, והברכה היא כפתור",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:325-326" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על אחד מארבעה סמלים ואחר כך על ׳ברכו׳. אין טעות ואין מה לחשוב.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתלות את הלוחית בגרירה על וו פנוי בטבעת התלת־ממדית (ולסובב אותה לכיוון הנכון), או לבחור לפי מה שקרה במשמרת, כמו בשבעת המפתחות.",
+      "retest_he": "בקוד: לשלב הלוחית יש תוצאה שגויה אפשרית ונראית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד לא מבחין: התלייה תמיד 40, ומושלם כמעט מובטח",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:315 (M.miss = 0) ו-:320 (M.miss <= 2 ? 40 : 20)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:299 — max 80" }
+      ],
+      "child_impact_he": "המסך המלא של ׳מושלם!׳ מגיע כמעט תמיד, ולכן לא שווה כלום.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לספור החטאות בשלב התלייה (מגע מחוץ לוו בזמן הנדנוד), ולתת 40 רק לתפיסה בפעם הראשונה ולתלייה בלי פספוס.",
+      "retest_he": "בדיקה במודל: תלייה עם החטאה מקבלת פחות מ-40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התפיסה בלי חגיגה בעולם: רק טקסט ומונה כוכבים",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "burst-hit-phone.jpg — 8 פריימים, שום אפקט נראה" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:291 — הניצוצות ב-CH.in (z=-9), מחוץ לפריים" }
+      ],
+      "child_impact_he": "תפסת את המפתחות ולא קרה כלום על המסך, חוץ ממשפט קטן שעולה ונעלם מתחת לשורת ההוראה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80 (X.hit ב-A.at())",
+      "fix_he": "המפתחות נוחתים ביד עם צלצול מתכת, ניצוצות בנקודת המגע שבפריים, רטט קצר.",
+      "retest_he": "רצף פריימים: אפקט נראה בנקודת התפיסה תוך 100ms של זמן משחק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 2 זהה לרמה 1, והעזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:318 — lv משמש רק לנדנוד ברמה 3" },
+        { "type": "measure", "ref": "levels[0].skipped=row time budget" }
+      ],
+      "child_impact_he": "הילד חוזר לרמה 2 ומקבל בדיוק את אותו משחק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "רמה 2: היד זזה בזמן ההושטה והפס בלי סימון. רמה 3: וו מתנדנד ושני צרורות לתלות בסדר.",
+      "retest_he": "צילומי רמה 2 ו-3 שונים מרמה 1, וטבלת רמות בקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל להחטאה ואין צליל למגע בפס",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:295 (miss), :286-289 (claim בלי snd)" } ],
+      "child_impact_he": "פספוס עובר בשקט; הילד לא שומע שהיד נסגרה.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל מתכת עמום וחזרת יד בהחטאה, קליק עדין בהנחת האגודל.",
+      "retest_he": "יומן צלילים: צליל נפרד ל-miss.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלוחיות שנאספו (הסיבה לחזור) מוצגות רק כשורת אימוג׳י קטנה",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:300" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הילד לא רואה את הטבעת מתמלאת בלוחיות של חברים. האוסף נעלם בפינה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "טבעת תלת־ממדית בעולם עם הלוחיות תלויות עליה, תלויה על הוו בלשכה ונראית בביקור הבא.",
+      "retest_he": "צילום אחרי משחק שני: יותר לוחיות נראות על הטבעת בעולם.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: הלוחיות מצטברות, ולמחרת המפתחות פותחים את השער הגדול. זה קשר אמיתי בין משחקונים (plan163.js:164, pack163.js:72).",
+    "worst": "אין משחק: מחכים עם אגודל מול אימוג׳י, ואז שתי לחיצות בלי החלטה.",
+    "prototype": "כל המשחקון: קנבס של אימוג׳י על רצפה ריקה, הדמויות מחוץ לפריים, רמה 2 כמו רמה 1.",
+    "needs_live": ["האם התפיסה מרגישה כמו העברה בין ידיים", "עוצמת הצלילים בתפיסה (ארבעה צלילים יחד)", "תחושת הרטט", "מצב חבר בטלפון אחד: שני אגודלים", "האם ילד ירצה שוב"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מסירת מפתחות העזרה מראש המשמרת היוצאת לנכנסת בחילוף המשמרות. לפי המשנה המפתחות נשמרו בבית המוקד בידי זקני בית אב; הקוד עצמו מסמן [מח].",
+      "rule_or_source": "תמיד א, א; מידות א, ח–ט; m-yachad.js:16 ׳the keys׳ handing at the change [מח]׳",
+      "verified": false
+    },
+    {
+      "claim_he": "הברכה ׳מי ששיכן את שמו בבית הזה הוא ישכין ביניכם אהבה...׳ מיוחסת למשמר היוצא לנכנס.",
+      "rule_or_source": "ברכות יב, א",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה חלשה: התפיסה מצליחה בהמתנה, הלוחית והברכה הן לחיצות בלי החלטה, ורמה 2 זהה לרמה 1. כל החפצים הם אימוג׳י על רצפה ריקה והדמויות מחוץ לפריים. הרעיון של לוחיות שמצטברות ומפתחות שפותחים את השער מחר טוב, אבל לא נראה בעולם."
+}

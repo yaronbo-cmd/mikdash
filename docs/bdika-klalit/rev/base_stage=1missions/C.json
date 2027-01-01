@@ -1,0 +1,215 @@
+{
+  "row": "base:stage=1missions",
+  "reviewer": "C",
+  "itemType": "base",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן מקבל החלטה אמיתית (איזו עבודה, לאיזה פרס) והתוצאה משתנה", "result": "fail", "evidence": "measure:profiles.pc.play.screen.decision={none:'no button to press but close'}; still:pc/02-ready.jpg" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (8 שורות זהות, אף אחת לא מסומנת כהבאה; 'חדש' לצד 'שלב 0 הושלם')" },
+        { "test_he": "נגיעה בשורה מובילה ישר לעבודה (האיפיון §10)", "result": "fail", "evidence": "code:src/game/base141/ui.js:362 (go רק אם openK כולל); measure:profiles.pc.play.screen.disabled.change='no visible text change'" },
+        { "test_he": "יש במה להשתפר ורואים התקדמות", "result": "pass", "evidence": "code:src/game/base141/ui.js:361 (לרמה ב: X מתוך 3 משחקונים של 3 כוכבים + פרס)" },
+        { "test_he": "אין זמן מת / מבוך", "result": "fail", "evidence": "still:phone/10-end-budget.jpg (כפתור משימות לא קיים בבית בשלב 1; הגעה רק בקישור)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל נגיעה", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (b41-press כיווץ 94% + צליל tap ב-pointerdown); code:src/game/base141/css.js:23" },
+        { "test_he": "נגיעה בשורה נעולה מסבירה למה", "result": "fail", "evidence": "code:src/game/base141/ui.js:362 (אין else); מול הבית שמראה lockSay: ui.js:76,169" },
+        { "test_he": "מספרים ומדים עולים בהנפשה (האיפיון §10 'מספרים שעולים')", "result": "fail", "evidence": "code:src/game/base141/ui.js:361 (המד נכתב ברוחב הסופי, ה-transition ב-css.js:42 לא רץ)" },
+        { "test_he": "תג 'חדש' נכון ונעלם כשנכנסים", "result": "fail", "evidence": "code:src/game/base141/ui.js:361 (!r: חדש על כל שורה בלי שיא, גם נעולה וגם 'הושלם'); still:pc/02-ready.jpg" },
+        { "test_he": "מעבר מסך 180–260 מ\"ש", "result": "pass", "evidence": "code:src/game/base141/ui.js:203-205 (class on + הסרה אחרי 240ms)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "מסך DOM בלי תלת־ממד: מבחני נפח/חומר/דמויות בעבודה לא חלים; נבדק לפי איכות ממשק מסחרי",
+      "tests": [
+        { "test_he": "כרטיסי משימה עם תמונה מזהה (משחקון/פרס), כמו באיפיון", "result": "fail", "evidence": "still:pc/02-ready.jpg; code:src/game/base141/ui.js:361 (טקסט בלבד, pic() קיים ולא בשימוש כאן: ui.js:260,333)" },
+        { "test_he": "היררכיה חזותית: מה הבא, מה פתוח, מה נעול", "result": "fail", "evidence": "still:pc/02-ready.jpg (כל השורות באותו כחול ובאותה שקיפות 0.6)" },
+        { "test_he": "שימוש בשטח המסך", "result": "fail", "evidence": "still:pc/02-ready.jpg (כשליש תחתון ריק, הטקסט מרוכז בקצה ימין של שורה ברוחב 1572px)" },
+        { "test_he": "אפס placeholder", "result": "pass", "evidence": "still:phone/08-play-mid.jpg (ממשק מעוצב בסגנון אחיד, לא שלד)" },
+        { "test_he": "דמויות מהסט החדש", "result": "na", "evidence": "code:src/game/base141/ui.js:357-363 (אין דמות במסך)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך בסיס: אין בו רמות משלו. הוא רק מציג את סולם הרמות א-ב-ג של המשחקונים (נבדק בממד 14)",
+      "tests": []
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (snd tap)" },
+        { "test_he": "צליל לפתיחת מסך", "result": "pass", "evidence": "code:src/game/base141/ui.js:203 (swoosh)" },
+        { "test_he": "צליל נבדל לסירוב (שורה נעולה)", "result": "fail", "evidence": "code:src/game/base141/ui.js:41,362 (אותו tap להצלחה ולסירוב)" },
+        { "test_he": "אין הצטברות צלילים", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה במסך הזה או בתפריט הבסיס", "result": "fail", "evidence": "code:src/game/base141/ui.js:385-392 (בתפריט רק 'פחות תנועה')" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור: פרס ידוע לכל רמה", "result": "pass", "evidence": "code:src/game/base141/ui.js:360 (פרס ברמה ב: כלי, ברמה ג: בגד)" },
+        { "test_he": "רואים שיפור ושיא אישי", "result": "fail", "evidence": "code:src/game/base141/ui.js:359-361 (B.b.rec נקרא רק לתג 'חדש'; אין שיא/כוכבים בשורה)" },
+        { "test_he": "המסך מכסה את כל העבודות שבמשחק", "result": "fail", "evidence": "code:src/game/base141/catalog.js:21-26 (8 משחקונים של שלבים 0–1 בלבד)" },
+        { "test_he": "המשימות משתנות (חדשות, יומיות, אחרי התקדמות)", "result": "fail", "evidence": "code:src/game/base141/ui.js:359 (רשימה קבועה C.GAMES)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מסך המשימות הוא מבוי סתום: אף שורה לא פתוחה ונגיעה לא עושה כלום",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.screen.decision={none:'no button to press but close'}" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.disabled.change='no visible text change'" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:357-362" },
+        { "type": "code", "ref": "src/game/base141/index.js:48-52" }
+      ],
+      "child_impact_he": "הילד בשלב 1 פותח 'משימות' ורואה ארבע שורות 'שלב 0 הושלם' וארבע 'עוד לא פתוח כאן', כולל המשחקונים של השלב שהוא נמצא בו. אין שום דבר ללחוץ עליו. הוא סוגר ולא חוזר.",
+      "systemic": false, "layer": "other",
+      "shared_code": "src/game/h109/director.js:1231",
+      "fix_he": "לבנות את הרשימה מ-openList אחרי שהבמאי מוכן, ולרענן את המסך כשהרשימה משתנה. אם אין עבודה פתוחה: שורה עליונה אחת 'המשימה הבאה' עם כפתור 'לעבודה!' כמו בבית. משחקוני שלב 1 בשלב 1 תמיד פתוחים.",
+      "retest_he": "#stage=1#missions בפרופיל נקי: לפחות שורה אחת עם 'לעבודה ›', ונגיעה בה פותחת את המשחקון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "נגיעה בשורה נעולה: שקט, בלי הסבר מה פותח אותה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:362" },
+        { "type": "code", "ref": "src/game/base141/ui.js:76" },
+        { "type": "measure", "ref": "profiles.phone.play.screen.disabled.change='no visible text change'" }
+      ],
+      "child_impact_he": "הוא לוחץ, שומע את אותו 'טאפ' של כל כפתור, ולא קורה כלום. נראה כמו באג.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:76",
+      "fix_he": "בשורה נעולה: רעידה (u-shake), צליל סירוב רך, ו-lockSay עם מה פותח אותה ('נפתח בשלב 2' / 'קודם סיימו את...').",
+      "retest_he": "נגיעה בשורה נעולה: רעידה + חלון הסבר; הרובוט מודד שינוי נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תג 'חדש' על כל השורות, גם על נעולות וגם ליד 'הושלם ✓'",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:361" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "שמונה תגים ירוקים 'חדש' בבת אחת לא אומרים כלום, ובשורה אחת כתוב 'חדש' ו'שלב 0 הושלם' יחד. התג מאבד את הערך שלו לפני שהוא בכלל עובד.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "'חדש' רק על שורה פתוחה שעוד לא שוחקה (כמו newGames ב-index.js:51), ונעלם אחרי הצפייה הראשונה.",
+      "retest_he": "פרופיל נקי בשלב 1: 'חדש' רק על המשחקונים הפתוחים; כניסה שנייה בלי התג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך מכיר רק 8 משחקונים של שלבים 0–1",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/catalog.js:21-26" },
+        { "type": "code", "ref": "src/game/base141/ui.js:359" }
+      ],
+      "child_impact_he": "מי שמתקדם לשלבים הבאים, לתחנות המשמרת או לאולם המשחקים לא רואה אותם במשימות. המסך נשאר עם רשימה ישנה ומתה.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/base141/catalog.js:22",
+      "fix_he": "לבנות את המשימות מרשימת העבודות של כל השלבים (ספר הכתובות / openList של כל חבילה), ולסנן ל-5–7 שורות רלוונטיות: הבאה, הקרובה לפרס, חדשה.",
+      "retest_he": "שמירה בשלב 3: המשימות מראות עבודות של שלב 3 עם 'לעבודה ›'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומה של שורות כחולות זהות: בלי תמונה של המשחקון או של הפרס, בלי 'הבאה' מודגשת",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:361" },
+        { "type": "code", "ref": "src/game/base141/css.js:86-89" }
+      ],
+      "child_impact_he": "אין במה להתעכב: הפרס (פטיש, כנרת עץ) כתוב באותיות קטנות במקום להיראות. האות 'א' בקצה השורה לא מוסברת. במחשב שורה ברוחב 1572px עם הכול דחוס בצד ימין ושליש מסך ריק למטה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:209 (rowsOf, משותף לכל מסכי הבסיס)",
+      "fix_he": "כרטיסים (2–3 בשורה במחשב) עם אייקון המשחקון, תמונת הפרס מ-pic() (צללית אם עוד לא הושג), תג רמה מעוצב ('רמה א'), כוכבים מהשיא, והכרטיס הבא בזהב (b41-row.me).",
+      "retest_he": "צילום 1600×900 ו-800×360: רואים תמונת פרס בכל כרטיס וכרטיס אחד מודגש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שיא, כוכבים או מה השתפר בשורה",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:359-361" }
+      ],
+      "child_impact_he": "הוא לא רואה כמה כוכבים קיבל ומה השיא שלו, אז אין לו 'עוד קצת ואני שובר שיא'.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להציג כוכבים ושיא מ-B.b.rec ליד השם, ו'שבור את השיא ›' כמו בפרופיל (ui.js:217-232).",
+      "retest_he": "אחרי משחקון אחד: הכוכבים והשיא מופיעים בשורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מדי ההתקדמות לא זזים ואין ספירה למעלה",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:361" },
+        { "type": "code", "ref": "src/game/base141/css.js:42" }
+      ],
+      "child_impact_he": "אחרי ניצחון הוא חוזר למשימות והמד כבר מלא חלקית בלי רגע של 'עלה!'. האיפיון ביקש מספרים שעולים.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/base141/css.js:42",
+      "fix_he": "לצייר את המד ב-0 ולהעביר לערך בפריים הבא כשהערך השתנה מאז הביקור הקודם, עם צליל קצר.",
+      "retest_he": "רצף פריימים בפתיחת המסך אחרי ניצחון: המד גדל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צליל אחד לכל נגיעה, גם לסירוב, ואין השתקה בתפריט הבסיס",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:41" },
+        { "type": "code", "ref": "src/game/base141/ui.js:385-392" }
+      ],
+      "child_impact_he": "הוא לא שומע הבדל בין 'נכנסת' ל'נעול'. מי שרוצה שקט לא מוצא כאן כפתור.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "צליל סירוב נפרד לשורה נעולה, צליל 'יוצאים לעבודה' לשורה פתוחה, ושורת 'צלילים' בהגדרות התפריט.",
+      "retest_he": "קריאת הקוד: שלושה שמות צליל שונים; הגדרות מכילות השתקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב 1 אין כפתור משימות בבית, אבל המסך קיים",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/10-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:128" }
+      ],
+      "child_impact_he": "המסך שנבדק לא נגיש לילד בשלב 1. אם מגיעים אליו מקישור, הבית שאחריו לא מראה אותו, וזה מבלבל.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "להחליט: או לפתוח את משימות כבר בשלב 1 (שם יש בו תוכן), או לחסום את הקישור הישיר עד שלב 2.",
+      "retest_he": "#stage=1: או שהאריח קיים, או שהקישור מוביל לבית עם הסבר נעילה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "יש כאן רעיון נכון: לכל משחקון מטרה ברורה לרמה הבאה ('0 מתוך 3 משחקונים של 3 כוכבים') ופרס ידוע מראש (כלי ברמה ב, בגד ברמה ג), בלי הגרלה. ui.js:360-361.",
+    "worst": "בפועל המסך לא נותן שום דבר לעשות: בשלב 1 אין שורה פתוחה, נגיעה לא מגיבה ולא מסבירה, ותג 'חדש' על הכול.",
+    "prototype": "שורות טקסט כחולות זהות בלי תמונות, רשימה קבועה של 8 משחקונים משלבים 0–1, מדים שלא זזים. זה שלד של מסך משימות, לא מסך משימות בסגנון Brawl Stars.",
+    "needs_live": [
+      "האם אחרי שהבמאי של שלב 1 מתחיל, פתיחה חוזרת של המשימות מראה שורות פתוחות",
+      "עוצמת צליל ה-tap וה-swoosh וההבדל ביניהם",
+      "תחושת הלחיצה (כיווץ 94%) בטלפון אמיתי",
+      "האם ילד מבין את האות 'א' כרמה",
+      "האם ילד רוצה לחזור למסך הזה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך המשימות בשלב 1 הוא מבוי סתום: אף שורה לא פתוחה, נגיעה לא עושה כלום ולא מסבירה, ותג 'חדש' על כל השורות. הרעיון (מטרה לרמה הבאה ופרס ידוע) טוב, אבל המסך מכיר רק 8 משחקונים, בלי תמונות פרס, בלי שיא ובלי תנועה. לא מאושר."
+}

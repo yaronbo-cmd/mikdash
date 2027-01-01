@@ -1,0 +1,225 @@
+{
+  "row": "ulam:stage=1shomrim",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/shomrim/model.js:167-211 (סדר העמדות בקו, הארכה, קיצור, הכנסת עמדה באמצע, שליחת איש הר הבית, בחירה בין שדרוגים בסוף אשמורת model.js:305-315)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-play-intro.jpg (כרטיס פתיחה של 4 משפטים); still:phone/07-play-mid.jpg (במשחק אין שורת הוראה, אין יד-רמז, אין מונה נרדמים או זמן); code:src/game/ulam/shomrim/view.js:106-108" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/ulam/shomrim/model.js:320 (ציון רק לפי 0/1/2 נרדמים). חישוב מ-levels.js:57-64 ו-model.js:126: קו אחד דרך כל 8 העמדות של רמה 1 הוא כ-373 יחידות, הלוך-חזור 39 שניות, פחות מ-sleepT=50: לילה מושלם בקו אחד, בלי הקו השני ובלי איש הר הבית" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:129 (כפתור 'שוב' בכרטיס הסיום), view.js:161 restart" },
+        { "test_he": "אין זמן מת או הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/ulam/shomrim/levels.js:96-104 — העמדה האחרונה מגיעה ב-64 מתוך 102 שניות (רמה 1), 156 מתוך 186 (רמה 2), 190 מתוך 228 (רמה 3): 30-38 שניות בסוף כל לילה בלי שום החלטה חדשה" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess — דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/ulam/shomrim/view.js:74,80,86 (צליל + רטט + הגדלת העמדה מיד באותו אירוע). measure:profiles.phone.eventLog.inputs[2].firstFeedback.dGameMs=301 כולל סף גרירה של 10px — לא נמדד אמיתית בלי GPU" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:62,168-169 — נעילה של 2.8 שניות רק בסצנת הנרדם הראשון, והסימולציה עוצרת יחד איתה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:80 (הוספת עמדה: צליל thud + רטט 8 + קפיצת העמדה); view.js:136 (שומר מנומנם שהוער: צליל chime + בועת 'שלום עליך')" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:156-157 (מושלם: מסך מלא 'ברקאי!'; טוב/רגיל: סרט בלבד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:156; src/game/ulam/hayei.js:132-140" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "code:src/game/ulam/shomrim/view.js:141 (הסרט נשלח למטה כשהשומר למעלה); measure:profiles.*.bursts={} — אין רצף פריימים" },
+        { "test_he": "מצב לא משתנה בשקט (שומר שנרדם מתקרב)", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:137 (צליל soft אחד בלבד בכניסה לנמנום), view.js:250 (רק רדיוס האור מתכווץ); still:phone/07-play-mid.jpg — שומר בקוטר כ-30px, ההבדל באור כמעט לא קריא" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/ulam/hayei.js:168-176 (person = עיגול גלימה ועיגול ראש); code:src/game/ulam/shomrim/view.js:276 (האבן של השומר = עיגול אפור); still:pc/10-hit.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:394-409 (רחבה = מלבנים אפורים אקראיים, ההיכל = שני מלבנים אפורים, המזבח = ריבוע עם זוהר); still:pc/10-hit.jpg" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:405-407 (בית המקדש כמלבנים fillRect); still:phone/09-miss.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/09-miss.jpg — נושא הלפיד הוא נקודה בקוטר כ-10px; שומר ונושא לפיד נבדלים רק בגודל" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:281,295,305 (כל הדמויות הן person() דו-ממדי; אין שימוש ב-src/game/dmuyot)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/ulam/shomrim/levels.js:99-104 — רמה 2: יותר עמדות (24), sleepT 44, 3 קווים: בעיקר מספרים; רמה 3 מוסיפה כלל אמיתי (מדרגות לעליית הכהנים, model.js:129-135). measure:levels=[] — רמות 2 ו-3 לא צולמו" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:105-110 — אין עזרה בשום רמה (אין יד, אין צל יעד), כך שאין מה שיורד" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — קפיצה מ-8 ל-24 עמדות בין רמה 1 ל-2 (levels.js:96-101); דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, למושלם, לטעות ולסיום", "result": "fail", "evidence": "code:src/game/ulam/base.js:82 (ALIAS: 'stuck'→m3fail, 'place'→thud); code:src/game/ulam/shomrim/view.js:74,140,158 — אותו m3fail לשומר שנרדם, לגרירה שנדחתה ולסוף לילה כושל; thud גם להוספת עמדה וגם למכת המקל (view.js:80,180)" },
+        { "test_he": "אין הצטברות צלילים", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — 4×'swoosh' באותו tGame=12696 (ארבע עמדות מופיעות יחד, view.js:138); ברמה 2 יהיו 5" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:84-99 (sfx עובר דרך game.sfx, muted())" },
+        { "test_he": "עוצמה ואווירה", "result": "unknown", "evidence": "guess — אין רקע לילה (BEDS 'night' קיים ב-src/game/audio.js:66 אבל לא נקרא כאן); עוצמה דורשת בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/ulam/shomrim/model.js:107-108 ('no randomness': אותו לילה בדיוק בכל פעם); code:src/game/ulam/index.js:204 (מונה 'לילות בלי נרדם' עולה בכל חזרה מושלמת על אותה רמה — שיא שאפשר לנפח)" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/ulam/shomrim/index.js:2-3 (המשחק מחזיר רק ציון); שום דבר לא נשאר בעולם" },
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/ulam/shomrim/index.js:27-32 (רמה נפתחת אחרי 'רגיל' בקודמת)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחק דו-ממדי ושטוח: שומרים הם עיגולים, בית המקדש מלבנים אפורים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hayei.js:168-176" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:394-409" },
+        { "type": "still", "ref": "pc/10-hit.jpg" },
+        { "type": "still", "ref": "phone/09-miss.jpg" }
+      ],
+      "child_impact_he": "הילד רואה לוח אפור עם עיגולים וקווים צבעוניים. אין תחושת לילה במקדש, אין דמויות ואין בניין. נראה כמו אפליקציית מפה, לא כמו המשחק שבו בנה את המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/ulam/hayei.js:168",
+      "fix_he": "להעביר את הלוח לעולם התלת-ממדי (מבט על הר הבית הבנוי בלילה) או לפחות לצייר את המבנים, השומרים ונושאי הלפידים כנכסים מפורטים עם הדמויות של המשחק.",
+      "retest_he": "צילום 800×360 באמצע לילה: השומר, נושא הלפיד והעזרה מזוהים בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זמן מת והצלחה בהמתנה: 30-38 שניות בסוף כל לילה בלי החלטה, ורמה 1 נפתרת בקו אחד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/levels.js:96-104" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:126" }
+      ],
+      "child_impact_he": "אחרי שכל העמדות הופיעו ומחוברות, הילד יושב ומחכה עד השחר. ברמה 1 קו אחד דרך כל העמדות מספיק למושלם, אז אין סיבה לחשוב.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להמשיך לחץ עד השחר: עמדה שמתעייפת מהר יותר, רוח שמכבה לפידים, אירוע באשמורת השלישית. לקצר את הלילה או להאיץ את קצב העמדות בסוף.",
+      "retest_he": "שחקן מכסה את כל העמדות ברמה 1: האם עדיין יש החלטה ב-30 השניות האחרונות? האם קו אחד עדיין נותן מושלם?",
+      "needs_live": false
+    },
+    {
+      "title_he": "המטרה לא מובנת מהמסך: טקסט ארוך בפתיחה, ובמשחק אין רמז, אין מונה ואין שעון",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:106-108" }
+      ],
+      "child_impact_he": "ילד בן 8 לא קורא ארבעה משפטים. אחר כך הוא רואה לוח בלי יד שמראה לגרור, ולא יודע כמה נרדמו וכמה זמן נשאר לאשמורת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hayei.js:70",
+      "fix_he": "שורה אחת ('גררו מלפיד ללפיד') עם יד שגוררת בפעם הראשונה; קוביית נרדמים 0/3 וסמל אשמורת קטן למעלה.",
+      "retest_he": "ילד שלא קרא: מושך קו בניסיון הראשון; צילום משחק מראה מונה נרדמים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין דופמין להצלחה: אין ניקוד עף, אין רצף, אין 'מושלם!', וביקור רגיל שקט",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:133-146" },
+        { "type": "still", "ref": "pc/10-hit.jpg" }
+      ],
+      "child_impact_he": "רוב הזמן נושא הלפיד עובר ליד שומרים ער ושום דבר לא קורה. הילד לא מרגיש שהקו שלו עובד עד שמשהו נכשל.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/ulam/hayei.js:113",
+      "fix_he": "להשתמש ב-burst של המעטפת בכל הצלת שומר מנומנם, מונה 'הצלות' שעולה, הבזק זהב כשקו שלם מחזיק אשמורת בלי נמנום.",
+      "retest_he": "בהצלת שומר: ארבע תגובות (הבזק, צליל, מילה, מונה) באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שומר שעומד להירדם כמעט לא נראה: רק האור שלו מתכווץ",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:137" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:250" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" }
+      ],
+      "child_impact_he": "בטלפון השומר קטן, והילד לא רואה מי בסכנה עד שהוא כבר נרדם. הכישלון מרגיש כמו הפתעה ולא כמו טעות שאפשר היה לתקן.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "אזהרה מדורגת: הלפיד מהבהב, 'זזזז' מעל הראש, צליל שמתגבר כשהשומר קרוב להירדם.",
+      "retest_he": "צילום 800×360 של שומר ב-a=0.2: ברור במבט מי בסכנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צלילים לא מותאמים וחוזרים: m3fail לשלושה דברים שונים, ו-4 צלילים בבת אחת",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/base.js:82" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:74" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:140" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: 4×swoosh at tGame=12696" }
+      ],
+      "child_impact_he": "אותו צליל כישלון כשהגרירה לא תפסה, כששומר נרדם וכשהלילה נגמר. הילד לא יודע מה קרה. בפתיחה ארבעה צלילים נערמים לרעש אחד.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "שמות צלילים אמיתיים שקיימים ב-audio.js (בלי alias), צליל נפרד לשומר נרדם (חבטת מקל), ניגון אחד כשכמה עמדות מופיעות יחד, רקע לילה ('night').",
+      "retest_he": "יומן הצלילים: אין שני צלילים זהים באותו tGame; לכל אירוע שם אחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 היא בעיקר יותר מאותו דבר; אין עזרה שיורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/levels.js:96-104" },
+        { "type": "measure", "ref": "levels=[] (רמות 2 ו-3 לא צולמו)" }
+      ],
+      "child_impact_he": "ברמה 2 יש פי שלוש עמדות ושינה מהירה יותר, אבל אין כלל חדש. רק ברמה 3 יש מדרגות. ברמה 1 אין צל או רמז שילמד.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לכל רמה כלל חדש (למשל ברמה 2 שער שנסגר, ברמה 3 מדרגות), ולהוסיף עזרה ברמה 1 שנעלמת אחר כך. לשקול 4-5 רמות.",
+      "retest_he": "צילומי רמות 2 ו-3 + טבלת הרמות: כל רמה עם כלל אחד חדש.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין סיבה לחזור: הלילה זהה תמיד, והשיא 'לילות בלי נרדם' עולה כשחוזרים על אותה רמה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:107-108" },
+        { "type": "code", "ref": "src/game/ulam/index.js:204" }
+      ],
+      "child_impact_he": "אחרי שפתר רמה, הוא יכול לצייר את אותם קווים שוב ולקבל עוד 'לילה נקי'. השיא לא מראה שיפור אמיתי, ושום דבר לא נשאר בעולם.",
+      "systemic": false, "layer": "save",
+      "shared_code": null,
+      "fix_he": "שיא שמודד איכות (למשל מינימום קווים או הכי פחות נמנומים), גיוון בין לילות (סדר עמדות שונה לפי היום), ותוצאה שנראית בעולם (לפידים דולקים בהר).",
+      "retest_he": "שני לילות מושלמים באותה רמה: השיא לא עולה בלי שיפור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הלילה לא נראה לילה בתחילתו: הרחבה אפורה כמו יום",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:197" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" }
+      ],
+      "child_impact_he": "המשחק מספר על לפידים בחושך, אבל המסך בהיר ואפור; האור של הלפידים לא בולט.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "חושך בסיסי גבוה מההתחלה (לא 0), כך שהאור של כל שומר באמת מאיר אותו.",
+      "retest_he": "צילום פתיחה: הרחבה כהה והלפידים הם מקור האור העיקרי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה אמיתית: גרירת קווי סיור כמו ב-Mini Metro, עם בחירה בין שדרוגים בסוף כל אשמורת. יש החלטות ותכנון, לא הקשה סתמית.",
+    "worst": "הכול שטוח ודו-ממדי, אין שום מונה במשחק, ובסוף כל לילה חצי דקה של המתנה בלי החלטה. ילד לא רואה מי עומד להירדם.",
+    "prototype": "הגרפיקה: עיגולים, מלבנים אפורים לבית המקדש, וצלילים מושאלים ממשחק התאמה (m3fail, m3start). אין דופמין להצלחה.",
+    "needs_live": [
+      "האם ילד מבין לגרור קו בלי לקרוא",
+      "האם שומר מנומנם נראה בזמן בטלפון",
+      "האם רמה 2 (24 עמדות) היא קיר קושי",
+      "קצב הלילה והזמן המת בסוף",
+      "עוצמת הצלילים והאם הם נערמים",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "נושאי לפידים שהולכים בקווי סיור בין העמדות ומעירים שומרים — במשנה רק איש הר הבית מחזר על המשמרות. צריך סימון 'המחשה'.", "rule_or_source": "כלל 37 (klalim-he.md): 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; מידות א, ב", "verified": false },
+    { "claim_he": "בליל חורף עמדות הכהנים 'בעלייה', כולל בית המוקד. במשנה העליות הן של בית אבטינס ובית הניצוץ, ולא קשור לחורף.", "rule_or_source": "מידות א, א (levels.js:52-54, :102-104)", "verified": false },
+    { "claim_he": "המסיבה מבית המוקד אל פינת ההר הצפונית מערבית — לא נבדק מול לשון המשנה בתמיד א, א.", "rule_or_source": "תמיד א, א (levels.js:92-93)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה אמיתית ומעניינת (קווי סיור בסגנון Mini Metro עם בחירת שדרוגים), אבל ביצוע של אבטיפוס: לוח דו-ממדי של עיגולים ומלבנים, בלי מונה, בלי דופמין, וצלילים מושאלים. הלילה נגמר בחצי דקה של המתנה, ורמה 1 נפתרת בקו אחד. לא מאושר."
+}

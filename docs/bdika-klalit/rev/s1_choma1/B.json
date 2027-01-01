@@ -1,0 +1,278 @@
+{
+  "row": "s1:choma1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירת הזרוע מזיזה את האבן כמו העכבר", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:145 (unitPx חסום ל-40px) + still:pc/12-end-noresult.jpg (יחידה ≈118px במסך 1600) — האבן זזה בערך פי 3 מהעכבר" },
+        { "test_he": "כיוון הגרירה תואם את כיוון האבן בכל פן", "result": "fail", "evidence": "code:src/game/h139/act-choma.js:21-22 (פן A ברמה 2 ואזור e: dir הפוך למסך) + measure:levels[0].play.scriptLog (רמה 2: arm=8 בכל הנחה, בזמן שהיעדים 1–7)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=3.32, zoomOut=true" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved=0); אין תפריט: code:src/game/h139/act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false, moved=0)" },
+        { "test_he": "קליקים לא אובדים, גרירה לא מתנתקת", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs (כל 30 הקלטים takenByGame=stopped); setPointerCapture code:src/game/h139/act3d.js:113" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:18 (אזור הזרוע x≤288px מוחלט: 18% שמאלי במסך 1600) + still:pc/02-ready.jpg (ערימה של מלבנים דו-ממדיים 36px בתחתית)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "code:src/game/h139/act3d.js:105,173 (fit על resize); לא צולם בגודל חלון אחר" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch moved=0); canvasOverlay=h109-ui h139-act" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רק אדמה חומה על כל המסך) + measure:profiles.pc.controls.probes[wheel-out].after.centerHit=2.22" },
+        { "test_he": "החפץ הפעיל גדול (30% רוחב לאבן גדולה), הכהן לא מסתיר", "result": "fail", "evidence": "still:pc/08-play-early.jpg (אבן תלויה ≈15% רוחב); הכהן מוסתר: code:src/game/h139/act3d.js:163" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:97 (X.shot 0.8 שנ' בסגירת נדבך, גם באמצע גרירה) + still:pc/12-end-noresult.jpg (מסלול האזמל מוסט מהעיגול)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "still:burst-end-phone.jpg (פריים 2→3: קפיצה ישר למצלמת הליכה צמודה לדמות, בלי מבט על החומה)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין חפיפה", "result": "pass", "evidence": "code:src/game/h165/m165-choma.js:89-99 (lockAt ביחידות שלמות בתוך רווח)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/11-play-laid.jpg (הנדבכים יושבים על המסד); code:src/game/h139/act3d.js:17-21" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h165/act165-choma.js:90 (מטוטלת מרוסנת) — התחושה דורשת בדיקה חיה; הזרוע עצמה בלי השהיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h165/act165-choma.js:149-150 (near=round(s0) ולכן dpx≤20<48 תמיד) + code:src/game/h165/m165-choma.js:91-93 (האבן נצמדת לקצה הרווח בכל מקרה) + measure:edge.cases[miss-on-purpose] (יד שגויה ×1.8: 25 הצלחות, 0 החטאות) + measure:profiles.pc.play.scriptLog (laid at 3 כשהזרוע ב-12)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h139/act-choma.js:20-25 (facesOf מספר הכתובות BOOK sw:wall) + still:pc/02-ready.jpg" },
+        { "test_he": "מה שנבנה נשאר כפי שהונח", "result": "fail", "evidence": "code:src/game/h139/site.js:105 (נשמר רק מספר הנדבכים) + code:src/game/h139/world3d.js:94-96 (העולם מצייר דפוס קבוע) ; 'האבן שלי' ב-wall: לא מצוירת בשום מקום (grep)" },
+        { "test_he": "נראה מהזום", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg" },
+        { "test_he": "נשאר אחרי טעינה", "result": "unknown", "evidence": "code:src/game/index.js:180 (קישור #choma1 מוחק את השמירה) — measure:edge.reentry.progressKept=false הוא תוצאה של הקישור, לא הוכחה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (A.G מוסר) + still:phone/11-after-end.jpg; אבל העגורן מעולם לא היה תלת-ממדי (קו דו-ממדי act165-choma.js:119)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true — בקישור ישיר הכול נמחק בכוונה (index.js:180); מסלול רגיל לא נבדק" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h139/site.js:105 (Math.min מול NEED) + measure:edge.reentry.rewardAgain (ניקוד על עבודה חוזרת בלבד, 0 דינרים)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag], [cancel-mid-drag]: delta 0, pointersStillDown 0" },
+        { "test_he": "רענון לא שובר מצב ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, restartedClean=true" },
+        { "test_he": "כניסה חוזרת לא שוברת", "result": "pass", "evidence": "measure:edge.reentry.errors (ריק), replay.delta.hits=7" },
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "fail", "evidence": "measure:edge.consoleErrors ('[h139] move Cannot read properties of null (reading len)' x2) — code:src/game/h165/act165-choma.js:70,149 (המשך גרירה אחרי הידוק קורא ל-land בלי S.hook)" },
+        { "test_he": "תמיד אפשר לסיים", "result": "fail", "evidence": "measure:profiles.pc.play.ended=false + still:pc/12-end-noresult.jpg; code:src/game/h165/act165-choma.js:82 (אחרי חתימה כושלת הרמז מסתיר את 'הקישו בכל מקום לסיום')" }
+      ]
+    }
+  },
+  "static_load": {
+    "pc": "ready: 244 calls, 1,714,750 triangles, 280 geometries, 72 textures; play-mid: 247 calls, 1,714,774 triangles, 352 geometries (measure:profiles.pc.load)",
+    "phone": "ready: 138 calls, 861,634 triangles; end: 102 calls, 878,684 triangles, pixelRatio ירד ל-1.5 (measure:profiles.phone.load)",
+    "verdict_he": "המשולשים מעל התקציב הזמני (500 אלף) פי 1.7 בטלפון ופי 3.4 במחשב. רוב העומס מהעולם ולא מהמשחקון (המשחקון מוסיף ~72 גאומטריות). דורש בדיקה במכשיר אמיתי."
+  },
+  "findings": [
+    {
+      "title_he": "מיומנות העגורן לא נדרשת: האבן נוחתת ונצמדת לאותו מקום בכל מצב של הזרוע",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:149-150 — near=Math.round(s0), ולכן |s0-near|*unitPx ≤ 0.5*40=20 < DP.snap 48: בדיקת הדיוק תמיד עוברת" },
+        { "type": "code", "ref": "src/game/h165/m165-choma.js:91-93 — lockAt מחזיר את קצה הרווח (g[0] או g[1]-len), לא את מקום הנחיתה" },
+        { "type": "measure", "ref": "edge.cases[miss-on-purpose]: יד שגויה (גרירות ×1.8, הקשות ×4) → hits 25, misses 0, score 500" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'laid 2 at 3 arm 12', 'laid 2 at 4 arm 0' — הזרוע בקצה הלא נכון והאבן בכל זאת במקום" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שלא משנה איפה הזרוע: מחכים שהאבן תירגע, מושכים למטה ולצד, וזה תמיד מצליח. חצי מהמשחק (העגורן) הוא קישוט.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לבדוק את המרחק בין מרכז האבן התלויה לבין מקום פנוי אמיתי (הקצה הפנוי הבא), ולא לעגל לפני הבדיקה. נחיתה רחוקה = האבן עולה חזרה; הידוק רק לשכנה הסמוכה.",
+      "retest_he": "יד שגויה (miss-on-purpose) חייבת לייצר החטאות; נחיתה עם זרוע בקצה ההפוך חייבת להיכשל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום החוצה בגלגלת קובר את המצלמה באדמה: רואים רק קרקע חומה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after: pos.y=7, target.y=-44, centerHit=2.22 (המצלמה 2 יחידות מפני שטח)" },
+        { "type": "code", "ref": "src/game/h109/director.js:146 (u מוריד את הזווית לכיוון 0.14 רד' ומרחיק פי 4.2) + :155 (camFloor רק מרים את המצלמה לקרקע)" }
+      ],
+      "child_impact_he": "גוללים כדי לראות את העולם ואת החומה, ומקבלים מסך חום עם 'המשחק ממתין'. אין תחושת עולם, ונראה כמו באג.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:146",
+      "fix_he": "במבט החוצה להעלות את הזווית במקום להוריד אותה כשהשטח מאחורי המצלמה גבוה, או לבדוק קרן מהמטרה למצלמה ולקצר את המרחק לפני הפגיעה בקרקע.",
+      "retest_he": "גלגלת 5 נקיפות החוצה בחומה: החומה והאופק בפריים, centerHit קרוב למרחק המטרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אין צביטה לזום ובשני המכשירים אין מבט סביב (ימני/אגודל ימין)",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false (pinch moved=0, drag-right-half moved=0)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false (right-drag moved=0); canvasOverlay=['h109-ui h139-act']" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-157 (קנבס שקוף על כל המסך עם המחלקה h109-ui, שהבמאי מדלג עליה)" }
+      ],
+      "child_impact_he": "במחשב לחיצה ימנית וגרירה לא עושות כלום; בטלפון אין דרך לצאת למבט על. כלל 53/61/66 לא מתקיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "ב-act3d: כפתור ימני ושתי אצבעות שלא נתפסו ב-claim להעביר לבמאי (או להסיר את h109-ui מהקנבס ולתת ל-claim להחליט).",
+      "retest_he": "רובוט: right-drag ו-pinch בתוך המשחקון משנים מצלמה, והמשחקון ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירת הזרוע במחשב: האבן רצה פי 3 מהעכבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:68 + :145 (unitPx חסום ל-14..40px)" },
+        { "type": "still", "ref": "pc/12-end-noresult.jpg (12 יחידות על ~1420px ≈ 118px ליחידה)" }
+      ],
+      "child_impact_he": "מזיזים את העכבר קצת והאבן קופצת רחוק מהסמן. שחקן מחשב מרגיש שהשליטה 'צפה' ולא מדויקת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להשתמש במרחק המוקרן האמיתי של יחידה (בלי חסם עליון), או למפות את הסמן ישירות למקום על החומה (onPlane, כמו ב-h139).",
+      "retest_he": "גרירה של 100px במחשב מזיזה את האבן 100px על המסך (±10%).",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 2 (פן A של הפינה) ובאזור המזרחי הזרוע זזה הפוך לעכבר",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act-choma.js:21-22 (dir z=-1 בפן A ובאזור e מול מצלמה מכיוון n) + src/game/h165/act165-choma.js:68 (arm גדל עם f.x בלי סימן)" },
+        { "type": "measure", "ref": "levels[0].play.scriptLog (#choma2): arm=8 (התקרה) בכל הנחה, בזמן שהיעדים 1,3,5,7 נמוכים מ-4" }
+      ],
+      "child_impact_he": "גוררים ימינה, האבן הולכת שמאלה. בלבול מיידי, ובגלל שהנחיתה לא תלויה במקום זה מוסתר בציון.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לחשב את סימן הכיוון מהקרנת dir למסך (unitScr(1)-unitScr(0)) ולהכפיל בו.",
+      "retest_he": "#choma2: גרירה ימינה מזיזה את האבן ימינה על המסך בשני הפנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ממשק מחשב הוא פריסת מגע: אזור זרוע צר משמאל, בלי מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:18,63-64 (x≤288px מוחלט לזרוע, x≥352 להורדה — ההערה בקוד אומרת 'יחסי' אבל אין יחס)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: חיצים, WASD, רווח, Esc — reacted=false" }
+      ],
+      "child_impact_he": "בן 13 במחשב צריך לגלות לבד שרק פס שמאלי צר מזיז את הזרוע, וכל השאר מוריד אבן. אין חיצים לזרוע ואין רווח להורדה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:70-71",
+      "fix_he": "במחשב: חיצים שמאל/ימין לזרוע, חץ למטה/רווח להורדה; אזורים יחסיים לרוחב המסך.",
+      "retest_he": "רובוט מקלדת: חיצים מזיזים את הזרוע, רווח מוריד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החומה בעולם לא כפי שהונחה: נשמר רק מספר נדבכים, ו'האבן שלי' נעלמת",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/site.js:105 (R.courses += out.courses, מוגבל ב-NEED)" },
+        { "type": "code", "ref": "src/game/h139/world3d.js:94-96 (cuts קבועים לכל נדבך)" },
+        { "type": "code", "ref": "src/game/h165/site165.js:84 (mine.at='wall:'+r) — world165.js מצייר רק at==='pile:' ו-'quarry'" }
+      ],
+      "child_impact_he": "הילד סידר תפרים בעצמו וחתם על 'האבן שלו' באזמל. אחרי הסיום החומה מוחלפת בדפוס גנרי, והאבן החתומה לא נמצאת. כלל 55 ('כל אבן ונדבך כפי שהונח').",
+      "systemic": false, "layer": "save", "shared_code": "src/game/h139/world3d.js:94",
+      "fix_he": "לשמור את result.wall (מיקומי האבנים לכל נדבך) ולצייר ממנו; לצייר את האבן החתומה עם המסגרת ההרודיאנית במקומה.",
+      "retest_he": "לשחק סידור לא סטנדרטי, לצאת, לטעון מחדש: אותם תפרים ואותה אבן מסומנת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משיכה לאחור בסוף נדבך או בסוף החומה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "burst-end-phone.jpg (פריים 2→3: מהמסך המלא ישר למצלמת הליכה צמודה; החומה בקצה הפריים)" },
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:97 (בסגירת נדבך המצלמה רק עולה לנדבך הבא)" }
+      ],
+      "child_impact_he": "רגע הסיפוק (כלל 18) חסר: לא רואים את החומה שבנית בתוך ההר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:1022",
+      "fix_he": "בסגירת נדבך ובסוף: shot רחב של 2–3 שניות שמראה את החומה והעמק, ורק אז חזרה.",
+      "retest_he": "רצף פריימים בסוף: לפחות 3 פריימים עם החומה כולה ומסביבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החתימה באזמל יכולה להיתקע בלולאה, ובמחשב הריצה לא הסתיימה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.ended=false; scriptLog: 'signed {done:false}' שלוש פעמים" },
+        { "type": "still", "ref": "pc/12-end-noresult.jpg (מסלול האזמל הלבן מוסט מעל העיגול הזהוב; הרמז: 'העבירו את האזמל מסביב לאבן, סיבוב אחד')" },
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:82 (הסיבוב נמדד מול מיקום האבן ברגע השחרור; אחרי כישלון הרמז מוחלף ולא אומר שאפשר להקיש לסיום) + :54 (הקשה בטווח 120px מתחילה שוב חתימה)" }
+      ],
+      "child_impact_he": "ילד שמצייר עיגול לא מספיק מדויק (או בזמן שהמצלמה זזה) מקבל שוב ושוב את אותה הוראה, ולא יודע שאפשר פשוט להקיש בצד כדי לסיים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לשמור את 'או הקישו בכל מקום לסיום' ברמז אחרי כישלון; למדוד את הסיבוב מול מרכז קבוע מתחילת המחווה; לא להזיז מצלמה בזמן חתימה.",
+      "retest_he": "חתימה כושלת ×3 במחשב: הרמז מציע סיום, והקשה בצד מסיימת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שגיאת קונסול בהמשך גרירה אחרי הידוק",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[drag-outside].errors.console: '[h139] move Cannot read properties of null (reading 'len')' x2" },
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:70 → land() :149 (S.hook כבר null אחרי tighten :161)" }
+      ],
+      "child_impact_he": "לא נראה לילד (השגיאה נתפסת), אבל אותה אצבע ממשיכה 'להוריד' אבן שאיננה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "ב-move של drop: אם !S.hook לצאת; אחרי tighten לשחרר את התפקיד של האצבע.",
+      "retest_he": "גרירה ארוכה למטה וצד: אין שגיאות קונסול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אבן תלויה לא חוזרת לערימה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:62 (הערימה נלחצת רק כש-!S.hook); אין תפקיד שמחזיר את האבן התלויה" }
+      ],
+      "child_impact_he": "בחרתי אבן לא נכונה? חייבים להניח אותה ואז להקיש עליה כדי להחזיר. כלל 24.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הקשה על הערימה כשאבן תלויה = החלפה.",
+      "retest_he": "בחירת אבן, הקשה על אחרת בערימה: האבן מתחלפת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תווית המטרה '0 מתוך 4 עבודות' לא זזה אחרי חומה של 3 כוכבים",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/11-after-end.jpg" },
+        { "type": "measure", "ref": "edge.reentry.firstPlay.delta.progress=0.07 (ההתקדמות כן עלתה)" }
+      ],
+      "child_impact_he": "הילד סיים, והמסך אומר שלא עשה כלום מתוך 4.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "לעדכן את התווית מאותו מדד התקדמות, או לכתוב מה חסר כדי ש'עבודה' תיספר.",
+      "retest_he": "אחרי סיום: התווית משתנה או מסבירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב (בעיקר מהעולם) ודליפת גאומטריות קטנה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1714750, calls=244; profiles.phone.load[0].triangles=861634" },
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:167 (מש מוסר בלי geometry.dispose)" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום; לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD לעולם; dispose בהסרת אבנים.",
+      "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "(מחוץ לתחומי, S1) אבני הענק הן קופסאות חשופות, העגורן קו דו-ממדי, והערימה מלבנים בתחתית המסך",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:174 (BoxGeometry flatShading), :119 (החבל: A.seg על הקנבס, אין מודל עגורן), :125 (הערימה: A.rr)" },
+        { "type": "still", "ref": "pc/11-play-laid.jpg, pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "'חומת הענקים' נראית כמו קוביות בהירות בלי מסגרת הרודיאנית, ואין עגורן לראות.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54",
+      "fix_he": "אבן מסותתת עם שוליים ומרכז בולט; עגורן תלת-ממדי (גלגל דריכה) שהזרוע שלו זזה; ערימה בעולם.",
+      "retest_he": "צילום 800×360: האבן והעגורן מזוהים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "מצבי קצה יציבים: הקשות מהירות, עזיבה וביטול באמצע גרירה לא שוברים ולא מכפילים; הגלגלת חוזרת בדיוק לעמדה; אין תפריט בכפתור ימני.",
+    "worst": "העגורן לא חשוב: כל נחיתה מצליחה ונצמדת לאותו מקום, יד שגויה קיבלה 25 הצלחות. ובזום החוצה המצלמה נקברת באדמה.",
+    "prototype": "שליטה במחשב שהיא פריסת מגע (פס 288px, בלי מקלדת), זרוע שרצה פי 3 מהעכבר והפוכה בפן A, וחומה בעולם שמצוירת מדפוס קבוע במקום מה שהונח.",
+    "needs_live": [
+      "תחושת המשקל והתנופה של האבן התלויה",
+      "שיהוי בין גרירה לתגובה במחשב ובטלפון",
+      "FPS בטלפון אנדרואיד (861 אלף משולשים)",
+      "האם ילד מבין לבד את חלוקת שמאל/ימין",
+      "האם ילד מצליח בחתימת האזמל בניסיון ראשון"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון יציב מול שיבושים, אבל המיומנות המרכזית (מיקום העגורן) לא נבדקת בקוד: כל נחיתה מצליחה. במחשב השליטה היא פריסת מגע, הזרוע מהירה פי 3 והפוכה ברמה 2, והזום החוצה מראה רק אדמה; בטלפון אין צביטה. מה שנבנה לא נשמר כפי שהונח."
+}

@@ -1,0 +1,245 @@
+{
+  "row": "ulam:stage=1shomrim",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בעמדות ובקווים על הלוח), בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:61-95 | still:phone/07-play-mid.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה בתוך המשחק", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:60 (tapR=max(8,32/sc); בטלפון sc≈3.2, כלומר רדיוס 32px, קוטר 64px) | still:phone/06-play-early.jpg (כפתור עצירה 64px)" },
+        { "test_he": "יעדי מגע 48px ומעלה במסך הרמות שלפני המשחק", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[u-back].box=[16,7,44,44]; gaps א-ב-ג 7.4px (<8) | code:src/game/ulam/hall.js:453" },
+        { "test_he": "החפץ (החבל) עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:77,333-341 — קצה החבל מצויר 34px מעל האצבע, ושם גם נקבעת ההיצמדות לעמדה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/ulam/shomrim/view.js:63 — אצבע שנייה נדחית, אבל האצבע הראשונה של צביטה שהתחילה על עמדה תמשוך חבל; אין זום בכלל (מסך דו־ממדי). measure:profiles.phone.controls.zoomOutWorks=false (נמדד על מסך הרמות)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:83-95 (pointercancel→onUp) ; model.js:107 (קו של עמדה אחת נמחק)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/06-play-early.jpg — עמדות בראש המסך במרכז (שער טדי, y≈29px) ובכל רוחב הלוח; נוחות אגודל דורשת בדיקה חיה" },
+        { "test_he": "אין מחוות שמתנגשות", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:72,85 — אותה עמדה: נגיעה (תזוזה עד 10px ופחות מ-0.6 שנייה) שולחת את איש הר הבית, תזוזה מעל 10px מושכת חבל; לחיצה ארוכה בלי תזוזה לא עושה כלום, בשקט" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז", "result": "fail", "evidence": "still:phone/05-play-intro.jpg — כרטיס של כ-60 מילים בשתי פסקאות; code:src/game/ulam/shomrim/view.js:105-110, levels.js:41 ; אין יד־רמז בקוד (אין hand/hint ב-view.js)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:105-110 — אין הדגמה בכלל, רק טקסט; המחוות 'להאריך קצה', 'לקצר בחזרה', 'למשוך קטע אל עמדה' לא מוזכרות לילד בשום מקום" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-early.jpg — אחרי הכרטיס: לוח עם 5 שומרים, אין שורת הוראה, אין מונה נרדמים, אין סימון כמה קווים נשארו; code:view.js:5-6 ('No meters, no labels') ; model.js:65 (קו שלישי ברמה א נדחה עם צליל בלבד, view.js:74)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם (שומר שנרדם)", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:250-252,271-285 — ההילה קטנה, הלפיד יורד ומאדים, הראש נשמט; אחרי שינה כתם חרוך ועשן (view.js:142,283). אין צילום של שומר מנמנם (הרובוט לא הגיע לשם)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:74 — כשאי אפשר לפתוח קו (נגמרו הקווים) יש רק צליל 'stuck', בלי שום סימן; view.js:142 — מהנרדם השני רק בועה 'מה קול בעזרה?', בלי מונה ובלי הסבר; still:phone/09-miss.jpg — קו גרוע לא מקבל שום תגובה" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:129,161 — 'שוב' בכרטיס הסיום מתחיל לילה חדש במקום" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/ulam/shomrim/model.js:178 — הערנות יורדת בזמן אמת (sleepT 50 שניות ברמה א); כל המשחק הוא מרוץ נגד השעון, בניגוד לכלל 32" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/shomrim/index.js:44 — ציון 3 פחות נרדמים, לא יורד מתחת לאפס; כישלון = 0" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/ulam/shomrim/model.js:61-65,84-88 — ברמה א שני קווים; אם הילד בנה שני קווים לא טובים, הדרך היחידה לבטל היא לגרור מקצה הקו אחורה עמדה אחרי עמדה, ואף אחד לא מלמד את זה. לא תקיעה של הקוד אבל תקיעה של ילד (guess: דורש בדיקה חיה)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/ulam/hayei.js:10 (direction:rtl), view.js:324 (g.direction='rtl') | still:phone/05-play-intro.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/ulam/hayei.js:31 (.src 11.5px) | measure:profiles.phone.dom.texts 'עוד 200 לכסף' font=10.2" },
+        { "test_he": "טקסט הוראה חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/ulam/hayei.js:30 (.hy-card p 14px) — כל ההוראה של המשחק בגופן 14; measure:profiles.phone.dom.texts מטרות הרמה font=12" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-intro.jpg (חום כהה על שמנת), still:phone/01-open.jpg" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/ulam/shomrim/model.js:21 — הקווים נבדלים רק בצבע, ושני הראשונים כתום (#F2A43A) ואדום (#E0484A), קשים להבחנה לעיוורי צבעים; still:phone/09-miss.jpg. מצב השומר מוצג גם בגודל ובתנוחה (עובר)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:250,265 — ריצוד לפיד עדין בלבד" },
+        { "test_he": "טקסט לא חתוך", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[] | still:phone/05-play-intro.jpg" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-intro.jpg — הטון מכבד, אבל משפטים ארוכים עם מקפים ומונחים ארכאיים; בן 8–9 לא יעבור את זה" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/ulam/shomrim/view.js:106-107,120,142,156 — 'איש הר הבית', 'נושא הלפיד', 'אשמורת', 'מה קול בעזרה?', 'ברקאי!' בלי תמונה; רק כרטיס הבחירה (view.js:111-117) מצייר אייקון ל'המסיבה' ול'סיור כפול'" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/shomrim/view.js:126,180 — מכת מקל ו'אוי!' קלים ומהמשנה; 'נסו שוב — בחינם' רומז שבמקום אחר זה עולה, קל" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדרכה: כרטיס של 60 מילים, בלי יד־רמז ובלי שורה במשחק",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:105-110" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/levels.js:41" }
+      ],
+      "child_impact_he": "ילד בן 9 מדלג על הכרטיס ולוחץ 'יוצאים לסבב!'. מולו לוח עם 5 שומרים ושום רמז. הוא לא יודע שצריך לגרור מעמדה לעמדה, ולא שנגיעה שולחת את איש הר הבית. השומרים נרדמים והוא לא מבין למה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hayei.js:88 (כרטיס הפתיחה המשותף לשומרים ולשערים)",
+      "fix_he": "שורה אחת קצרה על הלוח ('גררו משומר לשומר') ויד מונפשת שגוררת בין שתי העמדות הראשונות, נעלמת אחרי הקו הראשון. רמז שני ליד שומר מנמנם: יד שנוגעת בו. לקצר את הכרטיס למשפט אחד.",
+      "retest_he": "ילד שלא קרא: האם בונה קו ראשון ושולח את איש הר הבית עד הניסיון השלישי; צילום ב-800×360 שמראה את היד והשורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המחוות הנוספות (להאריך, לקצר, למשוך קטע, לבטל קו) לא נלמדות בשום מקום",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:9-10,78-90" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:84-88,97-105" }
+      ],
+      "child_impact_he": "הילד לא יודע שאפשר לשנות קו שכבר נבנה. הקווים שלו נשארים כמו שציירו אותם בפעם הראשונה, והוא חושב שהמשחק לא נותן לו לתקן.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "הדגמה קצרה של כל מחווה בפעם הראשונה שהיא שימושית (למשל כשעמדה חדשה מופיעה ליד קצה קו: יד שמאריכה אליה).",
+      "retest_he": "בדיקה חיה: האם ילד מאריך או מקצר קו בלילה הראשון בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון שקט: אין מונה נרדמים, ונרדם שני ושלישי בא בלי הסבר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:139-142" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:5-6" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:185" }
+      ],
+      "child_impact_he": "בנרדם הראשון יש סרט 'שומר נרדם!'. בשני רק בועה 'מה קול בעזרה?' שילד לא מבין. בשלישי הלילה נגמר פתאום. הילד לא ידע שהוא קרוב להפסד.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שלושה לפידים קטנים בפינה שכבים אחד אחרי השני (בלי מספרים), וסרט קצר לכל נרדם ('נרדם שני! עוד אחד והלילה נגמר').",
+      "retest_he": "צילום רצף סביב הנרדם השני והשלישי: רואים כמה נשארו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פעולה שנדחית בלי סימן: קו שלישי, לחיצה ארוכה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:74 (S('stuck') בלבד)" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:65" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:85 (נגיעה מעל 0.6 שנייה לא שולחת)" }
+      ],
+      "child_impact_he": "ברמה א יש רק שני קווים. הילד מנסה לגרור קו שלישי ושום דבר לא קורה, רק צליל. הוא חושב שהמשחק תקוע או שהוא עשה משהו לא נכון, ולא יודע מה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "כשאין קו פנוי: להבהב את קצות הקווים הקיימים ולהראות 'האריכו קו קיים'. לחיצה ארוכה על עמדה: גם היא שולחת את איש הר הבית.",
+      "retest_he": "גרירה שלישית ברמה א: רואים סימן על הלוח שמסביר מה לעשות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה וגרירה על אותה עמדה מתנגשות; ההיצמדות 34px מעל האצבע (גם בעכבר)",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:44-46,72,77,85" }
+      ],
+      "child_impact_he": "אצבע של ילד זזה יותר מ-10 פיקסלים גם בנגיעה, ואז במקום לשלוח את איש הר הבית מתחיל חבל. כשהוא גורר את החבל ומניח את האצבע על השומר, החבל לא נתפס, כי הוא נצמד לנקודה שמעל האצבע. בעכבר זה עוד יותר מוזר: הסמן על השומר ולא קורה כלום.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "סף נגיעה של כ-18px לילדים; היצמדות גם לנקודה שמתחת לאצבע (הקרובה מבין השתיים); לבטל את ההיסט כש-pointerType הוא mouse.",
+      "retest_he": "בדיקה חיה בטלפון: 10 נגיעות ו-10 גרירות של ילד, כמה התפרשו נכון; בעכבר: הנחת הסמן על עמדה מחברת אותה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לחץ זמן הוא כל המשחק, בניגוד לכלל 'בלי לחץ זמן'",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:178" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/levels.js:40-48 (sleepT 44–50 שניות)" }
+      ],
+      "child_impact_he": "השומרים נרדמים לבד תוך פחות מדקה. ילד איטי, שעוד קורא ומבין, מפסיד לפני שהבין. זו בחירה של משחק בסגנון Mini Metro, אבל היא מתנגשת בכלל 32 של בעל המשחק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "החלטה של בעל המשחק. אם נשאר: ברמה א הלילה הראשון בלי נרדמים עד שהקו הראשון נבנה, ו-sleepT ארוך יותר.",
+      "retest_he": "קריאת טבלת הרמות והחלטה רשומה של בעל המשחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים קטנים: הוראה ב-14px, מקור ב-11.5px, מטרות רמה ב-12px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hayei.js:30-31" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts: 'לילה שלם, עד 2 נרדמים' font=12; 'עוד 200 לכסף' font=10.2" }
+      ],
+      "child_impact_he": "בטלפון ההוראה היחידה של המשחק כתובה באותיות קטנות וצפופות. ילד בן 9 לא יקרא אותה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hayei.js:30",
+      "fix_he": ".hy-card p ל-16px בנייד, .src ל-12px לפחות, ופחות טקסט בכרטיס.",
+      "retest_he": "meta.json: אין טקסט חיוני מתחת ל-16px ואין טקסט מתחת ל-12px ב-800×360 וב-640×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הרמות: כפתור חזרה 44px ומרווח 7.4px בין כפתורי הרמות",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls u-back box=[16,7,44,44]; hud.tightGaps א/ב/ג gap=7.4" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:453" }
+      ],
+      "child_impact_he": "קשה מעט לפגוע בחץ החזרה; לפעמים לוחצים על רמה שכנה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:453",
+      "fix_he": "מינימום 48px לכפתור החזרה בלי תלות ב-k, ומרווח 8px ומעלה.",
+      "retest_he": "meta.json phone: smallTargets ו-tightGaps ריקים במסך הרמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי תמונה: איש הר הבית, אשמורת, ברקאי, 'מה קול בעזרה?'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:106-107,120,142,156" },
+        { "type": "still", "ref": "phone/05-play-intro.jpg" }
+      ],
+      "child_impact_he": "'אתם איש הר הבית' — הילד לא יודע מי זה ואיזו דמות על הלוח היא הוא. 'האשמורת הראשונה עברה' ו'ברקאי!' לא אומרים לו כלום.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בכרטיס: ציור קטן של הדמות הכהה עם שני הלפידים ליד 'זה אתם'; ליד 'אשמורת' — ירח בשלושה מקומות; 'ברקאי' עם הסבר של שלוש מילים ('השחר עלה בחברון').",
+      "retest_he": "כל מונח בכרטיסים מופיע ליד תמונה; ילד מצביע על הדמות שלו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקווים נבדלים רק בצבע, והשניים הראשונים כתום ואדום",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shomrim/model.js:21" },
+        { "type": "still", "ref": "phone/09-miss.jpg" }
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים (בערך 1 מכל 12 בנים) לא מבחין בין שני הקווים כשהם נפגשים בעמדה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "סדר צבעים שהשני בו טורקיז, או דפוס שונה לכל קו (מקווקו/נקודות).",
+      "retest_he": "צילום עם סימולציית דאוטרנופיה: שני הקווים נבדלים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור 'חזרה' בכרטיס הפתיחה יוצא מהמשחק; ילד עלול לקרוא אותו כ'שוב'",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shomrim/view.js:109" }
+      ],
+      "child_impact_he": "לחיצה על 'חזרה' מוציאה לאולם במקום להתחיל. מבלבל.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hayei.js:88",
+      "fix_he": "חץ 'יציאה' או 'לאולם' במקום 'חזרה'.",
+      "retest_he": "צילום כרטיס הפתיחה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השומר עצמו הוא המדד: ההילה מתכווצת, הלפיד יורד והראש נשמט (view.js:250-285), בלי מספרים. גם יעדי המגע בלוח גדולים (קוטר 64px) ושחרור אצבע תמיד מנקה.",
+    "worst": "10 השניות הראשונות: כרטיס של 60 מילים ב-14px, ואז לוח בלי שום רמז. אין יד, אין שורה, ומחוות כמו להאריך או לקצר קו לא נלמדות לעולם. רגע ההפסד מגיע בלי מונה.",
+    "prototype": "הלוח דו־ממדי שטוח (משטח ריבועים, בית מקדש כמלבנים) ודמויות בקוטר כ-16px; כרטיסים גנריים של hayei. אין בדיקה של 'ילד שלא קרא'.",
+    "needs_live": [
+      "האם ילד בן 9 מבין לגרור קו בלי לקרוא את הכרטיס",
+      "דיוק נגיעה מול גרירה (סף 10px) באצבע של ילד",
+      "ההיסט של 34px מעל האצבע: עוזר או מבלבל",
+      "נוחות אגודלים לעמדות במרכז הלוח למעלה",
+      "האם ילד מזהה שומר מנמנם בזמן (דמות קטנה)",
+      "קצב: האם 50 שניות עד שינה הוגן לילד",
+      "צביטה בזמן גרירה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה ג כל שלוש עמדות הכהנים, כולל בית המוקד, 'בעלייה'. לפי המשנה בית אבטינס ובית הניצוץ היו עליות, ובית המוקד היה כיפה (לא עלייה).",
+      "rule_or_source": "משנה תמיד א, א: 'בית אבטינס ובית הניצוץ ובית המוקד... בית אבטינס ובית הניצוץ היו עליות והרובים שומרים שם'; levels.js:30 (mokad stair: 'aN2')",
+      "verified": false
+    },
+    {
+      "claim_he": "השומר עונה 'שלום עליך' לנושא לפיד שעובר בקו; במשנה השומר אומר 'איש הר הבית, שלום עליך' לאיש הר הבית. נושאי הלפיד בקווים הם המצאה של המשחק וצריך לסמן 'המחשה'.",
+      "rule_or_source": "משנה מידות א, ב; כלל 37 ב-klalim-he.md ('מה שאין לו מקור מסומן המחשה')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק ניהול בסגנון Mini Metro עם רעיון חזק (השומר עצמו מראה כמה הוא ער) ויעדי מגע טובים בלוח, אבל לילד בן 9 בטלפון אין שום הדגמה: כרטיס של 60 מילים ב-14px ולוח בלי רמז, ומחוות התיקון לא נלמדות. רגע ההפסד שקט (אין מונה נרדמים, דחייה בצליל בלבד), ולחץ הזמן מנוגד לכלל 32. לא מאושר."
+}

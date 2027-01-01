@@ -15,6 +15,8 @@
  * waterPath, finResult). Every place: BOOK.s08 (wood, reeds, yesod, stakes, work.lime / jar / water / logs, stand.south, cam.end).
  *   FINALE_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dab } from '../olam/tnu-pic.js';   // ── tzevet-10 ── (one soft brush: object 45)
+import { OR } from '../olam/tnu-or.js';
 import { BOOK } from '../world/grid.js';
 import { LINES, QUICK } from './model.js';
 import { FIN, finLoad, finSave, wipe, cover, clothStep, whiteAll, pullable, waterPath, finResult, cellsOf, STAKE, SIDES } from './frame-model.js';
@@ -25,6 +27,7 @@ import { createVoices } from '../h129/sound129.js';
 import { fingers, MOUSE } from '../h113/acts.js';
 import { createGang, createBeat, onPlane, clamp, ease, lerp } from '../h109/kit.js';
 import { LOOK_RING_K } from '../world/look.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S8 = BOOK.s08, W8 = S8.work, F = S8.floor, Y1 = S8.top, WD = S8.wood, MID = S8.mid;
 /** the act's shots ([eye], [aim]; המחשה) and numbers: the grip's reach round a timber's end (px), how far the crew carries a timber
@@ -47,7 +50,7 @@ export const NLINES = Object.freeze({
   held: 'הקורה הדרומית מחזיקה אותה',
   empty: 'כאן אין יסוד: הרצועה נשארת ריקה',
   white: 'העבירו את המפה על היסוד',
-  cloth: 'מלבינים במפה, ולא בכף ברזל (מידות ג, ד)',
+  cloth: 'מסיידים במפה · כפיס של ברזל אסור כאן (מידות ג, ד)',
   crew: 'הצוות מלבין את השאר',
   water: 'הטו את הכד',
 });
@@ -226,7 +229,7 @@ export const FINALE_ACT = {
       for (const s of [-1, 1]) { const h = new T.Mesh(new T.TorusGeometry(0.17, 0.045, 5, 10, Math.PI), Mt.y8clay); h.position.set(s * 0.33, 1.15, 0); h.rotation.z = s * -Math.PI / 2; jar.add(h); } }
     jar.position.set(W8.jar[0], F, W8.jar[1]);
     // the white on the yesod: a canvas over the poured place, a cell an amah (the patches a little grey)
-    const CPX = 8, cv = document.createElement('canvas'); cv.width = FIN.NX * CPX; cv.height = FIN.NZ * CPX;
+    const CPX = OR ? 16 : 8, cv = document.createElement('canvas'); cv.width = FIN.NX * CPX; cv.height = FIN.NZ * CPX;
     const cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv); try { tex.colorSpace = T.SRGBColorSpace; } catch (e) { /* */ }
     const whiteM = new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.95, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     const white = new T.Mesh(new T.PlaneGeometry(FIN.NX, FIN.NZ), whiteM); white.rotation.x = -Math.PI / 2; white.position.set(FIN.X0 + FIN.NX / 2, Y1 + 0.025, FIN.Z0 + FIN.NZ / 2); white.renderOrder = 4; root.add(white);
@@ -236,7 +239,7 @@ export const FINALE_ACT = {
     const shade = (c) => { const h = ((c * 2654435761) >>> 0) % 17; return patch.has(c) ? `rgb(${222 + h % 6},${214 + h % 5},${196 + h % 7})` : `rgb(${246 + h % 9},${244 + h % 8},${236 + h % 9})`; };
     function paint(all) {
       if (all) cx.clearRect(0, 0, cv.width, cv.height);
-      for (let c = 0; c < CELLS.length; c++) if (CELLS[c] && Fs.mask[c] && (all || !A.painted[c])) { A.painted[c] = 1; const i = c % FIN.NX, j = Math.floor(c / FIN.NX); cx.fillStyle = shade(c); cx.fillRect(i * CPX, j * CPX, CPX, CPX); }
+      for (let c = 0; c < CELLS.length; c++) if (CELLS[c] && Fs.mask[c] && (all || !A.painted[c])) { A.painted[c] = 1; const i = c % FIN.NX, j = Math.floor(c / FIN.NX); if (OR) dab(cx, i * CPX, j * CPX, CPX, shade(c), c); else { cx.fillStyle = shade(c); cx.fillRect(i * CPX, j * CPX, CPX, CPX); } }
       tex.needsUpdate = true;
     }
     A.painted = new Uint8Array(CELLS.length);
@@ -294,7 +297,7 @@ export const FINALE_ACT = {
     }
     // the ropes: from each puller's hands to the timber's end
     const ropeM = new T.MeshStandardMaterial({ color: '#7A5A32', roughness: 0.95 });
-    const ropes = []; for (let i = 0; i < NK.PULLN; i++) { const r = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 1, 6), ropeM); r.visible = false; root.add(r); ropes.push(r); }
+    const ropes = []; for (let i = 0; i < NK.PULLN; i++) { const r = new T.Mesh(new T.CylinderGeometry(KELIM ? 0.06 : 0.1, KELIM ? 0.06 : 0.1, 1, 6), ropeM); r.visible = false; root.add(r); ropes.push(r); }
     const UPV = new T.Vector3(0, 1, 0), RV = new T.Vector3(), RA = new T.Vector3(), RB = new T.Vector3();
     function ropeStep(dt) {
       for (const w of crew) {
@@ -368,7 +371,8 @@ export const FINALE_ACT = {
     }
     async function giveWay(k) {
       const Tm = tim[k]; Tm.s = Tm.sT = Tm.s * NK.SLIDE; Tm.free = 1; Fs.n++;
-      V.thud(); V.knock(1.8); V.groan(); X.shake(NK.SHAKE, 0.42);   // (a heavy wood sound, the screen shaken NK.SHAKE s) try { if (X.haptic) X.haptic(BUZZ); } catch (e) { /* */ }
+      V.thud(); V.knock(1.8); V.groan(); X.shake(NK.SHAKE, 0.42);   // (a heavy wood sound, the screen shaken NK.SHAKE s) ── tzevet-5: a line break (R16) ──
+        try { if (X.haptic) X.haptic(BUZZ); } catch (e) { /* */ }
       const at = { x: GRIP_AT[0], y: Y1 + 0.5, z: GRIP_AT[1] }; X.dust(at.x, F + 0.6, at.z, 14, 3);
       X.quick(at, 'יוצאת!', Tm.g.children[0]); ev('free:' + k);
       // the crew takes it the rest of the way, then to the pile
@@ -387,16 +391,15 @@ export const FINALE_ACT = {
       } else startPull();
     }
     // ── the fingers
-    function gripHit(f) { const g = X.scr(GRIP_AT[0], Y1, GRIP_AT[1]); return Math.hypot(f.x - g.x, f.y - g.y) < (MOUSE ? NK.GRIPM : NK.GRIP); }
-    function jarHit(f) { const j = X.scr(jar.position.x, jar.position.y + 0.8, jar.position.z); return Math.hypot(f.x - j.x, f.y - j.y) < (MOUSE ? 50 : 80); }
-    function onYesod(f) { const p = onPlane(X, f.x, f.y, Y1); if (!p) return null; return p.x > FIN.X0 - 2 && p.x < FIN.X0 + FIN.NX + 2 && p.z > FIN.Z0 - 2 && p.z < FIN.Z0 + FIN.NZ + 2 ? p : null; }
+    /** the finger's place, or the yesod's nearest to it (27.12: a wipe begun on the floor beside it is a wipe too) */
+    function nearYesod(f) { const p = onPlane(X, f.x, f.y, Y1); return p ? { x: clamp(p.x, FIN.X0 + 0.4, FIN.X0 + FIN.NX - 0.4), z: clamp(p.z, FIN.Z0 + 0.4, FIN.Z0 + FIN.NZ - 0.4) } : null; }
     function pick(f) {
       if (A.busy || A.done) return null;
-      if (A.step === 'pull' && gripHit(f)) return { k: 'grip' };
+      if (A.step === 'pull') return { k: 'grip' };   // (27.12: the one work of the step, taken anywhere: nobody found where the second thumb goes)
       // (b131, PC run 6: any touch on the yesod takes the cloth — refused where its man could not kneel, the touch turned the look out
       //  and the act waited for it to come back: the whitening stood still)
-      if (A.step === 'white' && onYesod(f)) return { k: 'cloth' };
-      if (A.step === 'water' && jarHit(f)) return { k: 'jar' };
+      if (A.step === 'white' && nearYesod(f)) return { k: 'cloth' };
+      if (A.step === 'water') return { k: 'jar' };
       return null;
     }
     const FG = fingers(X, {
@@ -406,13 +409,13 @@ export const FINALE_ACT = {
         // (b131 review item 6: every touch answers at once, seen and heard — the grip: the ropes' creak and the pullers lean back;
         //  the cloth: under the finger at once, its sound and the first white; the jar: a clay knock and it tips in his hands)
         if (k.k === 'grip') { if (!A.pull) A.pull = { k: null }; ev('grip:' + FG.n); V.creak(0.35); V.rope(false); for (const w of crew) if (!w.far && w.role !== 'pull') gang.setRole(w, 'pull', { fx: w.fx, fz: w.fz }); A.ans = 'grip'; }
-        if (k.k === 'cloth') { const p = onYesod(f); CL.tx = p.x; CL.tz = p.z; if (A.fl == null) { CL.x = p.x; CL.z = p.z; } A.fl = f.id; A.wiped = 1; clothMan(true); V.cloak(); cloth.position.set(CL.x, Y1 + 0.08, CL.z); if (wipe(Fs, CL.x, CL.z)) paint(false); A.ans = 'cloth'; }
+        if (k.k === 'cloth') { const p = nearYesod(f); CL.tx = p.x; CL.tz = p.z; if (A.fl == null) { CL.x = p.x; CL.z = p.z; } A.fl = f.id; A.wiped = 1; clothMan(true); V.cloak(); cloth.position.set(CL.x, Y1 + 0.08, CL.z); if (wipe(Fs, CL.x, CL.z)) paint(false); A.ans = 'cloth'; }
         if (k.k === 'jar') { A.fl = f.id; V.knock(0.6); A.tiltT = Math.max(A.tiltT, 0.12); A.ans = 'jar'; }
       },
       move(f) {
         const w = f.w; if (!w) return;
         if (w.k === 'cloth' && A.fl === f.id) { const p = onPlane(X, f.x, f.y, Y1); if (p) { CL.tx = clamp(p.x, FIN.X0 + 0.4, FIN.X0 + FIN.NX - 0.4); CL.tz = clamp(p.z, FIN.Z0 + 0.4, FIN.Z0 + FIN.NZ - 0.4); } }
-        if (w.k === 'jar' && A.fl === f.id) A.tiltT = clamp((f.y0 - f.y) / NK.TILT, 0, 1);
+        if (w.k === 'jar' && A.fl === f.id) A.tiltT = clamp(Math.hypot(f.x - f.x0, f.y - f.y0) / NK.TILT, 0, 1);   // (any way he drags tips it)
       },
       up(f) {
         const w = f.w; if (!w) return;
@@ -430,6 +433,8 @@ export const FINALE_ACT = {
       let n = 0; if (A.fl != null) n = clothStep(Fs, CL, dt, NK.CLOTH);
       // (the cloth stays where the man last wiped; before the first wipe it lies on the lime trough)
       if (A.fl != null) A.wiped = 1;
+      // (no finger for a while: the hand again, on the yesod)
+      A.idleT = A.fl != null || A.busy ? 0 : (A.idleT || 0) + dt; if (A.idleT > 3 && !A.whiteDone) { A.idleT = -5; hintNext(true); }
       if (A.wiped) cloth.position.set(CL.x, Y1 + 0.08, CL.z); else cloth.position.set(W8.lime[0], F + 0.6, W8.lime[1]);
       const v = Math.hypot(CL.x - px, CL.z - pz) / Math.max(1e-3, dt);
       if (A.fl != null) {
@@ -472,7 +477,7 @@ export const FINALE_ACT = {
       }
       whiteAll(Fs); paint(false);
       // (his work done, the picture cuts to the whole white yesod, without him: the step no longer needs him)
-      gang.clear(); crew.length = 0; shot(NK.WHITE, 0);
+      A.q = []; gang.clear(); crew.length = 0; shot(NK.WHITE, 0);
       X.quick({ x: MID[0], y: Y1 + 1, z: MID[1] }, QUICK.white, white); X.shake(0.12, 0.2); try { if (X.haptic) X.haptic(20); } catch (e) { /* */ }
       cloth.position.set(W8.lime[0], F + 0.6, W8.lime[1]);
       A.step = 'water'; keep(); await X.wait(1.6); A.busy = 0; startWater();
@@ -524,10 +529,16 @@ export const FINALE_ACT = {
       X.end({ stars: R.stars, q: R.q, pts: R.pts, perfect: R.perfect, flags: { out: 2 }, at: { x: MID[0], y: Y1, z: MID[1] }, film: { eye: E[0].slice(), aim: E[1].slice(), secs: 2.2, own: () => crew.map((w) => w.a), after: () => { try { gang.clear(); } catch (e) { /* */ } } } });
     }
     // ── the hint hand
+    /** the place of the yesod nearest the middle of the open picture (27.12: the hand sat on the menu bar at the top) */
+    function whiteAt() {
+      let b = { x: MID[0] - 8, y: Y1, z: MID[1] }, bd = Infinity;
+      for (let x = FIN.X0 + 2; x < FIN.X0 + FIN.NX - 1; x += 3) for (let z = FIN.Z0 + 2; z < FIN.Z0 + FIN.NZ - 1; z += 3) { const q = X.scr(x, Y1, z), d = Math.hypot(q.x - innerWidth * 0.55, (q.y - innerHeight * 0.6) * 1.5); if (d < bd) { bd = d; b = { x, y: Y1, z }; } }
+      return b;
+    }
     function hintNext(force) {
       let k = '', at = null, dx = 0, dy = 0;
       if (A.step === 'pull') { const key = pullable(Fs, 'S') ? 'S' : 'E', g = pxAmah(key); k = 'pull' + key; at = { x: GRIP_AT[0], y: Y1, z: GRIP_AT[1] }; dx = g.ux * 70; dy = g.uy * 70; }
-      else if (A.step === 'white') { k = 'white'; at = { x: MID[0] - 8, y: Y1, z: MID[1] }; dx = 90; dy = 0; }
+      else if (A.step === 'white') { k = 'white'; at = whiteAt(); dx = 90; dy = 0; }
       else if (A.step === 'water') { k = 'water'; at = { x: jar.position.x, y: F + 1.2, z: jar.position.z }; dx = 0; dy = -60; }
       if (!force && k === A.hintK) return; A.hintK = k; X.hand(at, dx, dy);
     }
@@ -564,6 +575,7 @@ export const FINALE_ACT = {
       down(p) { FG.down(p); }, move(p) { FG.move(p); }, up(p) { FG.up(p); },
       cancel() { A.fl = null; A.tiltT = 0; A.pull = null; V.scrape(0); V.creak(0); },
       wants(p) { if (!p) return true; return !!pick(p); },
+      still: () => !A.busy && !A.done && ['pull', 'white', 'water'].includes(A.step),
       holds() { return A.fl != null || [...FG.L.values()].some((f) => f.w); },
       end() {
         FG.detach(); V.stop(); X.hand(null); lens(fov0);

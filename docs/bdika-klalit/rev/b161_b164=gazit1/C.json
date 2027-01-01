@@ -1,0 +1,237 @@
+{
+  "row": "b161:b164=gazit1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:58 (בחירה מי יוצא, ספירה בפייס; טעות נספרת)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (רמז 'קראו את הסימן' ושורת סימן ארוכה; מה עושים עם הסימן מתברר רק בשלב הבא)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:69 (תג ⚱ מצויר על כל מי שהחגורה שלו תואמת את הסימן, כך שהסינון הוא התאמת סמל ולא הסקה); code:src/game/h161/act-stations5.js:74 (ברמה 1 מספרים ליד כל כהן בפייס: הספירה נעשית בשביל הילד)" },
+        { "test_he": "אין הצלחה בהקשה סתמית", "result": "fail", "evidence": "code:src/game/h161/m-gazit.js:58-61 + act-stations5.js:51 (החלקה על כל המעגל מסיימת את הסינון; העונש רק ירידה ל-10 נק' בלי שום סימן)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (המשחק לא הגיע לסיום בצילומים: meta play.timedOut=true)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:20 (2 סימנים ברמה 1, שלושה שלבים: סינון, פייס, פייס רביעי)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות, אין קלט אמיתי למדידה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:51 (רק המתנה 1.8 שניות בסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:47,51 (צליל pop) + act-stations5.js:68 (הדיסק מאפיר)" },
+        { "test_he": "טעות לא משתנה בשקט", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:47 (בנגיעה ראשונה על כהן שגוי: אין צליל, אין רטט, אין סימון); act-stations5.js:51 (בגרירה: רק רטט 15ms); אין מטפל 'stay' ב-on" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (בזהב בלבד X.quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "still:pc/10-end-budget.jpg (מסגרת זהב על כל המסך בסוף שלב הסינון, באמצע המשחקון); measure:profiles.pc.eventLog.feedback juice craft:perfect tGame=42546" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "pass", "evidence": "still:pc/10-end-budget.jpg (הוויניטה בשוליים, המעגל פנוי)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:67-71 (הכהנים הם עיגולים שטוחים A.disc עם אימוג'י); still:pc/08-play-mid.jpg" },
+        { "test_he": "חומרים נבדלים", "result": "na", "evidence": "אין חומרים במשחקון: רק עיגולים צבעוניים" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-play-mid.jpg, still:phone/06-play-mid.jpg (אימוג'י 🦁🕊🌿⭐ ⚱ ✨ 🎲 כנכסי משחק)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (אין צללית של אדם: עיגולים בלבד)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:46 (12 דמויות kohenMesh נבנות בעולם); still:pc/07-play-early.jpg..10 (אף דמות לא נראית בזמן המשחק, רקע כהה בלבד)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:20-23 (רמה 2: 12 כהנים, סימן שלילי 'מבית X', חגורה שנייה; רמה 3: 24 כהנים, שבת/משמרת, 'מן הנותרים: הצפוני')" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget' (אין אף צילום מרמה 2 או 3)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:74 (מספרי הספירה רק ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:33-34 (ברמה 3 בטלפון 800×360: ry=min(360/2-110,170)=70, rx=300, 24 עיגולים ברדיוס 22 על אליפסה שטוחה: בצדדים העיגולים חופפים, ו-gzAt בוחר את הראשון ברדיוס 28 — קושי של פגיעה ולא של חשיבה)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:47,51 ('pop' על הוצאה נכונה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:49,57 ('starPop', 'fanfare' בזכייה)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:47,51 (טעות בסינון: אין צליל; 'thud' רק בטעות פייס :49-50)" },
+        { "test_he": "צליל לסיום", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק כשמושלם; לאירועים fourth ו-limbs אין צליל :59-60); המשחק לא הגיע לסוף בצילום" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (החלקה מהירה על כמה כהנים מנגנת pop לכל אחד באותו רגע)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:17-20 (3 רמות; הביקור n משנה את הסימנים והמעגל)" },
+        { "test_he": "שיא אישי / רואים שיפור", "result": "unknown", "evidence": "guess (לא נמצא בקוד המשחקון שיא אישי; רק כוכבים מהדירקטור)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h161/plan161.js:200 (נשמר רק שם הזוכה ברשימה zachu; שום דבר לא נראה בעולם)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "pass", "evidence": "code:src/game/h161/m-gazit.js:20-21 (הסימנים מתחלפים לפי הביקור)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכהנים במעגל הם עיגולים שטוחים עם אימוג'י על רקע כהה, לא דמויות בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:67-71" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:46" }
+      ],
+      "child_impact_he": "הילד לא רואה כהנים בלשכה. הוא רואה לוח של עיגולים צבעוניים עם אריה ויונה. זה נראה כמו משחק לוח באפליקציה, לא כמו המקדש. 12 הדמויות שהקוד בונה בעולם לא נראות באף צילום משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "לשים את הכהנים האמיתיים (kohenMesh) במעגל בלשכה, במצלמה שרואה אותם, ולסמן עליהם בעולם את החגורה והסימן. ההחלקה עוברת על הדמויות עצמן, ומי שיוצא צועד אחורה באנימציה.",
+      "retest_he": "צילום אמצע משחק בטלפון ובמחשב: רואים דמויות שלמות בלשכה, בלי עיגולים מצוירים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסינון הוא התאמת סמל ולא הסקה: התשובה מצוירת מראש על הכהנים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:69" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:28-29" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הסימן אומר 'מי שנושא ⚱ תכלת', ועל כל מי שצריך לצאת כבר מצויר ⚱. הסימן השני אומר ✨, וגם הוא מצויר על הנכונים. הילד מחפש אייקון ומעביר אצבע. אין 'מי זה?' אמיתי ואין רגע של חשיבה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לא לצייר את התשובה. להראות את התכונות עצמן (צבע חגורה, אפר או שמן על הידיים, צד) ולתת לילד להסיק. ברמה 1 אפשר רמז עדין שנעלם אחרי הצלחה ראשונה.",
+      "retest_he": "בקוד: התג ⚱ לא נקבע לפי ערך הסימן. ילד מצליח רק אם קרא את הסימן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר להחליק על כל המעגל ולעבור את הסינון בלי לקרוא",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-gazit.js:56-63" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:51" },
+        { "type": "code", "ref": "src/game/h160/m-common.js:9" }
+      ],
+      "child_impact_he": "מי שמחליק על כולם מוציא את הנכונים, והשגויים 'פשוט נשארים'. הוא מסיים את הסינון ומאבד רק 30 נקודות בלי לדעת למה. ההרגל שנלמד הוא 'להחליק על הכול'.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טעות נראית: הכהן השגוי מנענע ראש ונשאר עם סימון אדום קצר, וההחלקה נעצרת. אחרי 2 טעויות באותו סימן הסימן מוצג שוב גדול.",
+      "retest_he": "החלקה על כל המעגל: הילד מקבל עצירה וסימון בכל טעות ולא מסיים בהחלקה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בסינון שקטה: בלי צליל, בלי סימן, והניקוד יורד בסתר",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:47" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:51" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:54-61" }
+      ],
+      "child_impact_he": "נגיעה בכהן לא נכון לא עושה כלום (רק רטט קצר בגרירה, ובמחשב אין רטט בכלל). הילד לא יודע שטעה, ובסוף מקבל פחות נקודות בלי הסבר.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "מטפל לאירוע 'stay': צליל טעות קצר, הבהוב אדום-חום על הכהן, ומונה טעויות קטן ליד הסימן.",
+      "retest_he": "נגיעה בכהן שגוי במחשב ובטלפון: צליל וסימון נראה תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין תגמול לכל הוצאה נכונה; החגיגה הזהובה באה באמצע, בסוף הסינון",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-end-budget.jpg" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback: juice craft:perfect tGame=42546 בסוף שלב הסינון" },
+        { "type": "code", "ref": "src/game/h161/m-gazit.js:61" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80" }
+      ],
+      "child_impact_he": "כל כהן שיוצא נכון מקבל רק 'פופ' והאפרה. אין 'מושלם!', אין ניצוץ, אין רצף. ואז, באמצע המשחקון, המסך כולו מוקף זהב כאילו נגמר. החגיגה הגדולה מאבדת ערך.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "תגמול קטן לכל הוצאה נכונה (ניצוץ על הכהן, רצף שעולה). הוויניטה הזהובה המלאה רק בסוף המשחקון כולו, לא בניקוד של שלב ביניים.",
+      "retest_he": "רצף פריימים סביב הוצאה נכונה: הבזק במקום תוך 100ms. בסוף הסינון: אין מסגרת זהב על כל המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 בטלפון: 24 עיגולים על אליפסה שטוחה חופפים זה לזה",
+      "dim": 8, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:33-35" },
+        { "type": "code", "ref": "src/game/h161/m-gazit.js:18" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg (כבר ברמה 1, 8 כהנים, האליפסה שטוחה והעיגולים כמעט נוגעים)" }
+      ],
+      "child_impact_he": "בטלפון לרוחב גובה האליפסה 70 פיקסלים בלבד. ברמה 3 יש 24 עיגולים ברדיוס 22, ובצדי המעגל הם נערמים זה על זה. הילד נוגע באחד ונבחר השכן, והטעות נספרת לו. זה קושי של אצבע, לא של חשיבה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לפרוס את 24 הכהנים בשתי שורות או בחצי עיגול רחב בטלפון, או לתת זום על חלק המעגל. לבדוק שכל יעד 48px בלי חפיפה.",
+      "retest_he": "צילום רמה 3 ב-800×360 וב-640×360: אין חפיפה בין עיגולים, ונגיעה במרכז כל אחד בוחרת אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 הספירה בפייס נעשית בשביל הילד",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:74" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg (מספרים 1 ו-2 ליד הנשארים)" }
+      ],
+      "child_impact_he": "בפייס הרביעי כל כהן מסומן במספר. אם המונה אמר 6, מקישים על '6'. אין צורך לספור.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות רק את הספירה עד הראשון, או להאיר כהן אחרי כהן בזמן שהילד סופר בהקשות.",
+      "retest_he": "ברמה 1 הילד צריך לעבור לפחות סיבוב אחד במעגל בעצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם אחרי המשחקון",
+      "dim": 14, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/plan161.js:200" }
+      ],
+      "child_impact_he": "הזוכה נרשם ברשימה פנימית בלבד. הילד לא רואה בעולם את מי שזכה, וגם לא את מי שהוא שלח להעלות איברים. אין סיבה מוחשית לחזור.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "הזוכה הולך בעולם אל ההיכל עם הכף, והזוכה בפייס הרביעי נראה אחר כך בכבש. בביקור הבא רואים מי כבר זכה (סימן על דמותו).",
+      "retest_he": "אחרי המשחקון: הדמות של הזוכה נראית בדרך להיכל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לאירועי הסיום (פייס רביעי, העלאת איברים) אין צליל, והפנפרה הגדולה באה באמצע",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:57-60" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:79" }
+      ],
+      "child_impact_he": "הפנפרה מתנגנת בזכייה בקטורת, ואז מגיע עוד שלב. הסיום עצמו שקט אם המשחק לא היה מושלם.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל קטן לזכייה הראשונה, והפנפרה בסוף הפייס הרביעי.",
+      "retest_he": "יומן הצלילים: צליל ייחודי באירוע limbs.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה של 'מי זה?' עם סימן אחרי סימן והפייס בספירה מעגלית היא רעיון טוב ונאמן למשנה, והמודל דואג שכל סימן מוציא לפחות אחד ושאין מצב תקוע (m-gazit.js:39-40).",
+    "worst": "המשחקון כולו הוא עיגולים שטוחים עם אימוג'י על רקע כהה, והתשובה מצוירת עליהם מראש: הילד מתאים סמלים במקום להסיק, וטעויות שקטות.",
+    "prototype": "כל שכבת התצוגה: A.disc ואימוג'י במקום כהנים, ריבוע 🎲 במרכז, וכפתור 'קראתי' שמכסה כהן בטלפון (phone/05-play-early.jpg).",
+    "needs_live": [
+      "האם ילד בן 8 מבין מה זה 'מונים מן 👑' ומה קורה כשהספירה עוברת את מספר הנשארים",
+      "האם ההחלקה על המעגל בטלפון מרגישה טבעית ולא תופסת כהנים בטעות",
+      "רמות 2 ו-3 לא צולמו: לראות אותן בפועל, במיוחד 24 כהנים בטלפון",
+      "תחושת הצליל 'pop' כשמחליקים על כמה כהנים ברצף",
+      "האם ילד ירצה לחזור"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הסימן 'שבת: המשמרת היוצאת אינה מפיסה לקטורת' (רמה 3) מוצג לילד כעובדה בלי מקור בקוד",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'",
+      "verified": false
+    },
+    {
+      "claim_he": "צבע החגורה כסימן לבית אב, ו'מי שנושא סימן ⚱ כבר הקטיר', מוצגים כעובדה. בקוד הם מסומנים [מח] (המחשה), אבל לילד לא כתוב שזו המחשה",
+      "rule_or_source": "klalim-he.md כלל 37; m-gazit.js:3 'The circle's size and the clues are ours [מח]'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון ('מי זה?' בסינון, ואחריו פייס בספירה) טוב ונאמן למשנה, אבל הביצוע הוא לוח עיגולים שטוחים עם אימוג'י על רקע כהה, בלי כהנים בעולם. התשובה מצוירת על העיגולים מראש, טעות שקטה, והחגיגה הזהובה באה באמצע. ברמה 3 בטלפון העיגולים צפויים לחפוף. לא מאושר."
+}

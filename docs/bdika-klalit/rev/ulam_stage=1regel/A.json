@@ -1,0 +1,247 @@
+{
+  "row": "ulam:stage=1regel",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (החלקה בכל מקום, בלי כפתורי צד כברירת מחדל)", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:222-236 (pointerdown/move על כל המסך); view.js:46-48 (כפתורי ◀▶▲▼ מוסתרים עד שמפעילים בהפסקה)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:69 (.rg-small 'יציאה' בגובה 44px); view.js:70 (בגובה מסך עד 400px כפתורי ההפסקה 44px); measure:profiles.phone.dom.controls u-back 44×44; measure:profiles.phone.hud.tightGaps כפתורי השלבים במרווח 7.4px" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/ulam/regel/model.js:364-386 (מחוות החלקה בדידה: מעבר נתיב/קפיצה/גלגול; אין גרירה רציפה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:231 + model.js:364-382 (כל אצבע נספרת כהחלקה נפרדת: צביטה אופקית = שמאלה וימינה, אנכית = קפיצה וגלגול). הבדיקה של הרובוט נעשתה במסך השלבים ולא בריצה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:232-236 (pointerup/pointercancel מוחקים את המעקב)" },
+        { "test_he": "הכול בטווח האגודלים; HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הלוח והפס למעלה, הכביש והרץ פנויים; החלקה בכל מקום)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים ויד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:633-644 (מסך 'מוכן': כותרת + שורת יעדים של כ-10 מילים + שורת החלקות + 'גע כדי לרוץ'; אין יד ואין הדגמה מונפשת)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:639 (רק טקסט עם חצים ◀▶▲▼); levels.js:13 (שלב 1 כולל רק F ו-W2, כלומר רק מעבר נתיב, אבל הטקסט מלמד גם קפיצה וגלגול); אין כרטיס 'חדש' בשלב 1 כי F/W2 אינם ב-CARDS (view.js:25-36, 720)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "still:phone/05-play-early.jpg (עיגול X אדום מעל העגלה שבנתיב, מ-45 מ'); code:view.js:371-385" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/ulam/regel/view.js:555 ('מעידה · עוד N מ''), :302 ('יציב שוב'), :209 ('מעדתם שוב לפני הקו ״יציב שוב״'): מושגים שאין עליהם כרטיס או הדגמה בשלב 1; still:phone/05-play-early.jpg (רצועת הציונים 'טוב ≥ 52' בלי סמל פרי)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "still:phone/07-miss.jpg (הרץ שוכב מול ארגז העגלה, אבק, רעידה); code:view.js:170-174 (צליל fail, רטט 90, רעידה 12)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "still:phone/07-miss.jpg ('פגעתם במכשול מלפנים' בלי 'עברו נתיב' ובלי סימון של הנתיב הפנוי); code:view.js:209" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "still:phone/07-miss.jpg (כפתור 'שוב' 88px פועם); code:view.js:257 restart(true). הערה: מתחילים את כל המסלול מ-0 מ' (view.js:203)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/ulam/regel/levels.js:13 (ריצה במהירות קבועה 9-10 מ'/ש': המכשול מגיע בלי לחכות לילד); model.js:252-253 (מעידה מורידה 5 פירות). זה מהות הז'אנר, אבל סותר את מבחן הממד ואת כלל 32" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js:244-259 (הפסקה, התחל מחדש, יציאה); still:phone/08-miss-2s.jpg (המסך מחכה עם 'שוב'/'יציאה')" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, still:phone/07-miss.jpg, still:phone/01-open.jpg (עברית מימין לשמאל, מספרים '0 / 60' ו-'≥ 57' תקינים)" },
+        { "test_he": "גופן 12px ומעלה בנייד (וטקסט הוראה/מידע חיוני 16px ומעלה)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText 'אינסופי' 10.2px, 'עוד 200 לכסף' 10.2px; code:view.js:637-641 (שורת היעדים 14px ושורת ההוראה 13px, יורדות עד 10.5/10px); view.js:65 (הסבר ההתנגשות 15px); view.js:549,555,572 ('עוד N מ'', 'מעידה', רצועת הציונים 12-12.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (לוח כהה עם טקסט בהיר); still:phone/07-miss.jpg (כותרת עם צל על רקע מוחשך)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:view.js:378 (סימן X/חץ למעלה/למטה לפי סוג המכשול); still:phone/05-play-early.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:view.js:389 (פעימת הסימן כ-1.7 הרץ רק ב-15 מ' האחרונים), :554 (פס המעידה כ-1.3 הרץ), :19 ו-:71 (כיבוד prefers-reduced-motion)" }
+      ]
+    },
+    "15": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/01-open.jpg ('שלב 1: יוצאים מהכפר', רגיל/טוב/מושלם); still:phone/07-miss.jpg ('התנגשות!', 'נסו שוב')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:view.js:555, :302, :209 ('מעידה', 'יציב שוב' בלי תמונה); 'עולה הרגל' עצמו מוסבר רק בציטוט המשנה בכרטיס האולם (index.js:118), לא בתוך המשחק" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/regel/view.js (אין קישורים); still:phone/07-miss.jpg. הערה קטנה: 'זה בחינם' רומז שיש ניסיונות בתשלום (ממצא S3)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה ואין יד־רמז: לפני הריצה רק שלוש שורות טקסט קטן",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:633-644" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:720-721 (בשלב 1 אין כרטיס 'חדש')" },
+        { "type": "guess", "ref": "מסך 'מוכן' לא צולם: הרובוט נגע בו מיד (meta.json profiles.phone.play.scriptLog 'good wake')" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה כותרת, שורת ניקוד ושורת חצים, ולא רואה יד שמחליקה. הוא לא יודע שצריך להחליק ולא להקיש. הוא גם קורא על קפיצה וגלגול, שלא צריך בשלב 1.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/* (לכל משחק באולם יש הדרכה משלו, בלי יד־רמז משותפת; shared.md §5)",
+      "fix_he": "לפני הריצה הראשונה: יד מונפשת שמחליקה שמאלה וימינה מעל הרץ, ושורה אחת: 'החליקו כדי לעבור נתיב'. קפיצה וגלגול רק בשלב שבו הם מופיעים, עם כרטיס 'חדש'. היד נעלמת אחרי ההחלקה הנכונה הראשונה.",
+      "retest_he": "בטלפון 800×360 עם שמירה ריקה: צילום מסך 'מוכן' שמראה יד אחת ושורה של עד 5 מילים. אחרי החלקה ראשונה היד לא חוזרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע ההתנגשות לא אומר מה לעשות אחרת",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:207-211" }
+      ],
+      "child_impact_he": "הכתוב: 'פגעתם במכשול מלפנים'. הילד יודע שנפל, אבל לא יודע שהיה צריך לעבור לנתיב הפנוי או לקפוץ. המסך מוחשך, והנתיב הפנוי לא מסומן.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "משפט לפי סוג המכשול: עגלה ('עברו נתיב'), גדר ('קפצו ▲'), ענף ('התגלגלו ▼'). חץ ירוק מעל הנתיב הפנוי בתמונה הקפואה, לפני שהמסך מוחשך.",
+      "retest_he": "התנגשות בכוונה בעגלה, בגדר ובענף: בכל אחת משפט ההסבר מתאים והנתיב הפנוי מסומן בירוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מעידה' ו'יציב שוב' מופיעים בשלב 1 בלי הסבר",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:555 (פס אדום 'מעידה · עוד N מ'')" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:302 (קו 'יציב שוב' על הכביש)" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:209 ('מעדתם שוב לפני הקו ״יציב שוב״')" },
+        { "type": "code", "ref": "src/game/ulam/regel/model.js:242-260 (פגיעה מהצד = מעידה, כבר בשלב 1 עם עגלות W2)" }
+      ],
+      "child_impact_he": "פגיעה מהצד מוציאה פס אדום וקו מוזר על הכביש. אחרי פגיעה שנייה הילד נכשל על 'מעידה שנייה' ולא מבין למה. חוק של 80 מטר בלי הדגמה הוא כלל נסתר.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "כרטיס 'חדש: מעידה' עם תמונה בפעם הראשונה שהילד מועד, או כבר בשלב 1: 'פגעתם מהצד: נזהרים 80 מטר'. הקו על הכביש עם סמל ולא רק מילים.",
+      "retest_he": "שמירה ריקה, פגיעה מהצד בשלב 1: מופיע הסבר עם תמונה לפני הפגיעה הבאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט חיוני קטן מ-16px בטלפון, וחלק מתחת ל-12px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'אינסופי' 10.2px, 'עוד 200 לכסף' 10.2px, תיאורי היעדים 12px" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:637-641 (יעדים 14px והוראה 13px, יורדות עד 10px)" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:65 (הסבר ההתנגשות 15px)" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:549,555,572 (מטרים, מעידה, רצועת הציונים 12-12.5px)" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:527 (.u-lv small 11px×k)" }
+      ],
+      "child_impact_he": "ההוראה היחידה במשחק כתובה באותיות קטנות, ובטלפון ישן ממרחק זרוע היא קשה לקריאה. 'אינסופי' על הכפתור הכחול זעיר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:527",
+      "fix_he": "הוראה ומידע חיוני (יעדים, הסבר התנגשות, מטרים שנשארו) 16px לפחות. טקסט משני 12px לפחות, כולל 'אינסופי' ו'עוד 200 לכסף'.",
+      "retest_he": "מדידת DOM ו-HUD ב-800×360 וב-640×360: smallEssentialText ריק, ואין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורים מתחת ל-48px: 'יציאה' בהתנגשות, כפתורי ההפסקה בטלפון וחץ החזרה",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:69 (.rg-small min-height 44px)" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:70 (max-height 400px: .rg-btn 44px)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls u-back 44×44, small-target" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps כפתורי השלבים במרווח 7.4px" }
+      ],
+      "child_impact_he": "בטלפון לרוחב כל כפתורי ההפסקה (המשך, התחל מחדש, יציאה) קטנים מהיעד. ילד ממהר עלול ללחוץ 'יציאה' במקום 'התחל מחדש'.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js:106 (u-back)",
+      "fix_he": "גובה מינימלי 48px לכל כפתור, גם בגובה מסך 360. מרווח 8px לפחות בין כפתורי השלבים.",
+      "retest_he": "מדידת DOM של כרטיס ההפסקה וכרטיס ההתנגשות ב-800×360 וב-640×360: אין small-target.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי אצבעות נספרות כשתי החלקות: צביטה מזיזה את הרץ",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:222-236" },
+        { "type": "code", "ref": "src/game/ulam/regel/model.js:364-382" }
+      ],
+      "child_impact_he": "ילד שמנסה להגדיל או להקטין בשתי אצבעות גורם לקפיצה ומיד לגלגול, או לשמאלה ומיד ימינה, ומתנגש בלי להבין למה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "כשיש שתי אצבעות על המסך, לבטל את ההחלקות של שתיהן (או להפוך את זה להפסקה או לזום, לפי כלל 53).",
+      "retest_he": "באמצע ריצה: צביטה פנימה והחוצה, אופקית ואנכית. הרץ לא משנה נתיב ולא קופץ.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לחץ זמן ופירות שיורדים בטעות: סותר את כלל 32",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/levels.js:13 (v0 9, vmax 10 מ'/ש')" },
+        { "type": "code", "ref": "src/game/ulam/regel/model.js:251-260 (מעידה: −5 פירות)" }
+      ],
+      "child_impact_he": "זה ראנר, ולכן המהירות היא האתגר. אבל לילד בן 9 בשלב הראשון אין רגע לחשוב, וכל פגיעה מהצד גם לוקחת לו פירות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "החלטה של בעל המשחק: לאשר חריגה לז'אנר במשחקי האולם, או להאט את שלב 1 (למשל 7 מ'/ש') ולוותר בו על הורדת הפירות.",
+      "retest_he": "רישום ההחלטה; אם מאטים, ילד חדש מצליח בשלב 1 עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'שוב' מתחיל את כל המסלול מההתחלה",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:202-205 (restart: M.makeRun(def), d=0)" },
+        { "type": "code", "ref": "src/game/ulam/regel/levels.js:36 (שלב 24: 1200 מ')" }
+      ],
+      "child_impact_he": "בשלב 1 (400 מ', כ-40 שניות) זה בסדר. בשלבים הארוכים, נפילה ליד השער מחזירה דקה שלמה אחורה, וילדים בני 9 עלולים לוותר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בשלבים הארוכים: נקודת המשך באמצע (למשל בשלט 'חצי הדרך'), או המשך מ-50 מ' לפני הנפילה עם ציון מוגבל.",
+      "retest_he": "התנגשות אחרי 80% מהמסלול בשלב 20 ומעלה: הניסיון החוזר לא מתחיל מ-0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נסו שוב: זה בחינם' רומז שיש ניסיונות בתשלום",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:209" }
+      ],
+      "child_impact_he": "ילד שמכיר משחקי חנות מבין 'בחינם' כרמז שבפעם אחרת ניסיון יעלה כסף. המילה לא מוסיפה כלום ומכניסה מסגור של תשלום.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "'נסו שוב!' בלי 'זה בחינם', ובמקומו משפט שמסביר מה לעשות אחרת (ראו ממצא ההתנגשות).",
+      "retest_he": "צילום רגע ההתנגשות: אין מילה על מחיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רצועת הציונים '≥ 52' בלי סמל פרי",
+      "dim": 7,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/regel/view.js:563-573" }
+      ],
+      "child_impact_he": "בפינה כתוב 'טוב ≥ 52', 'מושלם ≥ 57'. ילד בן 9 לא יודע ש-52 אלה פירות, ולא כל ילד מכיר את הסימן ≥.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "ענבים קטנים ליד המספר ('🍇 52'), בלי הסימן ≥.",
+      "retest_he": "צילום HUD בטלפון: לכל מספר ברצועה יש סמל פרי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השליטה: החלקה בכל מקום על המסך, ונגיעה ראשונה רק מתחילה את הריצה. עיגול X אדום מסמן מ-45 מ' את העגלה בנתיב, וכפתור 'שוב' גדול (88px) מחזיר לריצה מיד (phone/05-play-early.jpg, phone/07-miss.jpg).",
+    "worst": "10 השניות הראשונות ורגע הכישלון: אין יד שמדגימה החלקה, רק שורות טקסט קטנות שמלמדות גם פעולות שלא קיימות בשלב 1. ההתנגשות לא אומרת מה לעשות אחרת, ו'מעידה / יציב שוב' הם כלל נסתר.",
+    "prototype": "מסך 'מוכן' כתוב כולו בטקסט על הקנבס בלי הדגמה. רצועת הציונים במספרים בלי סמל. כפתורי 44px בכרטיסים בטלפון.",
+    "needs_live": [
+      "מסך 'מוכן' לפני הריצה (לא צולם: הרובוט נגע מיד)",
+      "האם ילד בן 9 מבין בלי עזרה שמחליקים ולא מקישים",
+      "רגישות ההחלקה (28px) בטלפון אמיתי: החלקות שלא נקלטות או כפולות",
+      "צביטה ושתי אצבעות באמצע ריצה",
+      "קצב: האם 9-10 מ'/ש' בשלב 1 משאיר לילד חדש זמן להגיב",
+      "נוחות האגודל בהחזקת טלפון לרוחב לאורך שלב שלם",
+      "עוצמת צליל ההתנגשות והרטט"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחק נשלט היטב במגע (החלקה בכל מקום, סימן אזהרה מוקדם, 'שוב' גדול ומיידי). אבל ילד בן 9 לא מקבל הדגמה: אין יד־רמז, ההוראה היא טקסט קטן, והיא מלמדת פעולות שלא צריך בשלב 1. ברגע הכישלון לא אומרים לו מה לעשות אחרת, ומושגי 'מעידה' ו'יציב שוב' לא מוסברים. ממדים 7, 9 ו-13 רחוקים מ-9, ולכן לא מאושר."
+}

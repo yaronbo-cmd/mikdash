@@ -1,0 +1,255 @@
+{
+  "row": "b161:b164=metzora1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה = הנפה/הזאה, קליק = נקודה)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:107-116 | code:src/game/h161/act-cards5.js:98-107" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h109/director.js:390-397 (wheel ב-capture על window עובר גם מעל קנבס המשחקון); הרובוט בדק רק במצב הליכה: measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:348,453 (קנבס המשחקון מסומן .h109-ui ולכן המבט לא מתחיל); code:src/game/h139/act3d.js:107-112 (כל כפתור נתפס כפעולה); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false moved=0; code:src/game/h161/act-cards5.js:90-123 (אין מקש אחד במשחקון)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (באנר החוק מצויר מעל כפתור 'עד כאן בנוי המשחק' שמציץ מתחתיו; ההוראה 'החליקו' היא מונח מגע); code:src/game/h161/act-cards5.js:89,102 (בחלון נמוך מ-560px אזורי הנגיעה של שתי הבהונות חופפים)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת) וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "code:src/game/h109/director.js:390-397,354-385 (צעדי LOOK.u ואז מבט על, '↩ חזרה לעבודה' ו-Esc); לא צולם בתוך המשחקון" },
+        { "test_he": "צביטה לזום בנייד", "result": "fail", "evidence": "code:src/game/h109/director.js:417 (pointerdown על .h109-ui לא נרשם לצביטה; קנבס המשחקון h139/act3d.js:154 מכסה את כל המסך)" },
+        { "test_he": "אחרי זום המצלמה לא תקועה, העולם חופשי לסיבוב", "result": "fail", "evidence": "code:src/main.js:89 (OrbitControls על #c) מול code:src/game/h139/act3d.js:155 (קנבס z-index 55 עם pointer-events:auto שלא מוסתר במבט על); code:src/game/h109/director.js:1179 (הקנבס לא מתעדכן ונשאר תמונה קפואה מעל העולם)" },
+        { "test_he": "המטרה בפריים ואין גאומטריה חתוכה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (גוש כתום שקוף מכסה כשליש מהפריים בחזית מימין, קיר בהיר ענק משמאל למעלה); still:pc/07-play-early.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (דמות המצורע כ-6% מרוחב המסך, בגבו למצלמה); code:src/game/h161/act-cards5.js:117-118 (נקודות המגע על בובה שטוחה מצוירת בקנבס, לא על הדמות התלת־ממדית)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:96 (cam קבוע K5.cam.gate, לא משתנה לפי שלב)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1050 (pullBack ב-endAct); measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף, אין צילום)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (נקודת מגע = מה שנראה)", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:89 (s=0.44 בגובה 360, הבהונות 26px זו מזו) + :102 (רדיוס 30 ובדיקת שמאל לפני ימין): נגיעה במרכז הבוהן הימנית נספרת כשמאל" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הדמות עומדת על הרצפה); code:src/game/h161/act-cards5.js:97 (y=FL)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "guess: אין חפץ פיזיקלי במשחקון; הכול נגיעות על שכבה דו־ממדית" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/act-cards5.js:101,107 + src/game/h161/m-cards5.js:73 (כל גרירה של 50px לכל כיוון, בכל כפתור ובכל מקום היא הנפה תקינה; אין טעות אפשרית; ברמה 1 זה 40 נקודות 'זהב')" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2389 (card5.nikanor x -6 z 0, src נגעים יד); still:pc/08-play-mid.jpg (עולם סביב, לא מסך נפרד)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "guess: כרטיס טקס, לא בונה דבר בעולם" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (קבוצת המשחקון, כולל הדמות, מוסרת בסוף); אין כלים או פיגומים במשחקון; אין צילום סיום (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h161/act-cards5.js:109 (snapAt lens/palm/oilOn) + src/game/h160/kit160.js:36,51 (שמירה ושחזור); ההזאות באמצע וההנפות לא נשמרות" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/plan164.js:136-148 (done מוחק את mid ומעדכן res לפי משחקון)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h161/m-cards5.js:75-84 (כל נגיעה שגויה מורידה דרגה, ניקוד רק פעם אחת לשלב)" },
+        { "test_he": "המצב לא משתנה כשהמשחקון 'ממתין' (מבט על / מצלמה בחוץ)", "result": "fail", "evidence": "code:src/game/h109/director.js:422 (במבט על onPtr חוזר בלי לעצור) + :1179 (update לא רץ) + src/game/h139/act3d.js:107-116 (dn/up ממשיכים לשנות את המודל)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'; code:src/game/h160/kit160.js:36 (שחזור)" },
+        { "test_he": "המשחקון מגיע לסוף", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true ended=false inputCount=0; measure:levels רמה 2 ו-3 skipped" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הבוהן הימנית נספרת כשמאל: המשחק אומר לילד שטעה בצד כשהוא צדק",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:89 (s = min(1,(H-200)/360) → 0.44 בגובה 360; toe L/R ב-cx±13px)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:102 (רדיוס פגיעה 30, הלולאה בודקת L לפני R)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:118 (העיגולים מצוירים ברדיוס 16 קבוע, לא מוקטנים: הם חופפים)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:108 (leftSide: 'זה צד שמאל שלו')" }
+      ],
+      "child_impact_he": "ילד נוגע בדיוק בבוהן הרגל הימנית של המצורע, שומע 'טעות', מקבל רטט ואת המשפט 'זה צד שמאל שלו'. הוא לומד הפוך, מנסה שוב ושוב ומאבד את הניקוד. רק פס של כ-12px בקצה העיגול עובד. גם במחשב, בחלון נמוך מ-560px, יש חפיפה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "להקטין את רדיוס הפגיעה לפי s, או לבחור את הנקודה הקרובה ביותר במקום הראשונה בלולאה; להרחיק את הבהונות זו מזו בגובה נמוך.",
+      "retest_he": "ב-800×360 וב-640×360: נגיעה במרכז כל אחת משש הנקודות נספרת לנקודה שנגעו בה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההנפה מתקבלת מכל גרירה, לכל כיוון ובכל כפתור: 40 נקודות 'מדויק!' בלי מיומנות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:101 (בשלב wave כל נגיעה בכל מקום נתפסת)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:107 (מספיקה גרירה מעל 50px, הכיוון לא נבדק)" },
+        { "type": "code", "ref": "src/game/h161/m-cards5.js:70,73 (רמה 1 מתחילה ב-wave, idErr=0 → by(0)=40 זהב)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:114 (מצויר ⇡⇣ שרומז על כיוון שלא נבדק)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (1/2 ↓↑)" }
+      ],
+      "child_impact_he": "שתי משיכות עכבר סתמיות, גם בכפתור ימני שנועד להסתכל, נותנות 'מדויק!' ו-40 נקודות. בן 13 מבין מהר שזה לא משנה מה הוא עושה. ברמות 2-3 זיהוי עשיר/עני הוא ניחוש של 50% עם ניסיון חוזר מיידי.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבדוק את הסדר מעלה-מוריד (ואולי מוליך-מביא) כמו בנזיר (m-cards5.js:62), לקבל רק כפתור שמאלי, ולתת ציון לפי הדיוק.",
+      "retest_he": "גרירה הצידה או בכפתור ימני בשלב ההנפה לא נספרת; רק הסדר הנכון נותן זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב בתוך המשחקון, ואפילו נספר כפעולה",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl כולל .h109-ui) ו-:453 (חוזר לפני lookCandidate)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (הקנבס של המשחקון הוא h109-ui) ו-:107-112 (dn לא בודק כפתור)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false (נבדק במצב הליכה)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל סביב (כלל 61). המצלמה לא זזה, ובשלבי ההנפה וההזאה הגרירה הזו נספרת כהנפה או כהזאה שגויה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "ב-act3d להעביר כפתור 2 של עכבר (ונגיעה בחצי הימני שלא על יעד) אל lookStart של הבמאי, ולא ל-claim.",
+      "retest_he": "בכל משחקון act3d: גרירה בכפתור ימני מסובבת מבט ולא משנה את מצב המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט על הקנבס של המשחקון נשאר קפוא מעל העולם, חוסם סיבוב וזום, ועדיין משנה את המשחק",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (z-index 55, pointer-events:auto, לא מוסתר במבט על)" },
+        { "type": "code", "ref": "src/main.js:89 (OrbitControls מאזין רק על #c שמתחת)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (update לא רץ במבט על: הציור קפוא) ו-:422 (onPtr חוזר בלי לעצור את האירוע)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-116 (dn/up ממשיכים לקרוא ל-claim/up ולשנות את המודל)" }
+      ],
+      "child_impact_he": "הילד גולל החוצה כדי לראות את העולם. באנר החוק והבובה נשארים מצוירים באמצע, גרירה לא מסובבת את העולם והגלגלת לא מקרבת. כל גרירה במבט על נספרת כהנפה או הזאה שהוא לא רואה. כשהוא חוזר, השלב כבר התקדם או נפסל.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "כשהבמאי במבט על או מחוץ לאזור המשחק: להסתיר את קנבס act3d (או לכבות לו pointer-events) ולחסום dn/up.",
+      "retest_he": "מבט על במשחקון act3d: העולם מסתובב ומתקרב בעכבר, אין שכבה קפואה, ומצב המודל לא משתנה עד החזרה לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במחשב: חצים, WASD, רווח ו-Esc לא עושים כלום",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape moved=0 reacted=false" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:90-123 (אין מאזין מקלדת); src/game/h109/director.js:398 (Esc רק במבט על)" }
+      ],
+      "child_impact_he": "בן 12 במחשב מנסה ללכת בחצים אל השער או לאשר ברווח. שום דבר לא קורה, והוא חייב לגרור את מקל ההליכה בעכבר כמו בטלפון.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:398",
+      "fix_he": "WASD/חצים להליכה, ובתוך משחקוני act3d מקשים לבחירות (למשל 1/2 לעשיר/עני, רווח להנפה).",
+      "retest_he": "בדיקת המקשים של הרובוט מראה תזוזה בהליכה ותגובה בתוך המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ הפעיל הוא בובה שטוחה על המסך, והמצורע בעולם הוא דמות כוהן קטנה שעומדת בגבה",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (דמות כ-6% מהרוחב, בגבה למצלמה, במרכז)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:117-118 (עיגול לראש ומלבן מעוגל לגוף בקנבס: נקודות המגע)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:97 (rotation.y=-π/2: לא פונה למצלמה, בניגוד ל'הוא עומד מולכם')" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:18-19 (robe #B0A890, בהירות 0.66 > 0.62 → נבחר דגם כוהן)" }
+      ],
+      "child_impact_he": "הילד לא נוגע במצורע בעולם אלא בבובה מצוירת. הדמות בעולם היא דגם של כוהן, קטנה ומופנית הצידה, כך שהטריק 'הוא עומד מולך, הימין שלו משמאלך' לא נראה בעולם. בצילומי שלב הדם אין ראיה (הרובוט לא הגיע אליו), ולכן זה עלול להיות S1.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:18",
+      "fix_he": "דמות מצורע (לא כוהן) פונה למצלמה בגודל 30% מהרוחב, ונקודות האוזן, הבוהן והרגל מוקרנות מהעצמות שלה (A.scr), לא מבובה דו־ממדית.",
+      "retest_he": "צילום בשלב הדם: הדמות פונה לשחקן, והנקודות יושבות על האוזן, היד והרגל שלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה בשער ניקנור: גוש כתום שקוף בחזית וקיר ענק ממלאים את הפריים",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2389 (cam.gate eye [8,20,8] aim [-5,18,0])" }
+      ],
+      "child_impact_he": "כשליש מהמסך מכוסה בגוש חום-כתום שקוף בחזית, ומשמאל קיר לבן גדול. השער עצמו והעזרה לא נקראים. נראה כמו מצלמה שנכנסה לתוך גאומטריה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להזיז את העין כך שאין מבנה בין המצלמה לדמות, ושהשער ושלוש-עשרה המדרגות ייראו מאחור.",
+      "retest_he": "צילום בשלב ההנפה: אין שכבה שקופה בחזית, הדמות והשער ברורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 747 קריאות ציור ו-2.25 מיליון משולשים במחשב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=747 triangles=2253960" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=406 triangles=1161288 pixelRatio=2" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: triangles=2335220 (גם בהליכה: מהעולם)" }
+      ],
+      "child_impact_he": "פי 2.5 מתקציב הקריאות ופי 4.5 מתקציב המשולשים. בטלפון אנדרואיד חלש זה עלול לגמגם. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר; אם יש פגיעה, LOD ואיחוד גאומטריות בעולם.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בשלב ההנפה וההזאה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון באמצע שבע ההזאות מחזיר להתחלתן",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:109 (snapAt רק lens/palm/oilOn: אין שמירה אחרי כל הזאה)" }
+      ],
+      "child_impact_he": "ילד שעשה 5 מתוך 7 הזאות ויצא או רענן חוזר ל-0 הזאות.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "להוסיף 'drop' ו-'waved' ל-snapAt.",
+      "retest_he": "רענון אחרי 4 הזאות: המונה מראה 4.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: הוראת מגע ('החליקו') ובאנר החוק שמכסה כפתור DOM",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (הכפתור 'עד כאן בנוי המשחק' מציץ מתחת לבאנר החוק)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:20 (law מצויר ב-y=46 על הקנבס)" },
+        { "type": "code", "ref": "src/game/h161/act-cards5.js:110 ('הניפו (החליקו)')" }
+      ],
+      "child_impact_he": "שני טקסטים זה על זה בראש המסך; המילה 'החליקו' לא מתאימה לעכבר. מרגיש כמו אפליקציה מוגדלת.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20",
+      "fix_he": "להסתיר את pill ה-jobs בזמן משחקון; 'גררו' בעכבר.",
+      "retest_he": "צילום מחשב: שורת חוק אחת נקייה, בלי טקסט מתחתיה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של 'העדשה' (הימין שלו משמאלך) ושבע ההזאות עם טבילה לכל אחת הם מכניקה חכמה; והשמירה באמצע ומחיקתה בסוף כתובות נכון בקוד.",
+    "worst": "בטלפון הבוהן הימנית נספרת כשמאל והמשחק מלמד הפוך; ההנפה מתקבלת מכל גרירה; כפתור ימני ומבט על לא עובדים בתוך המשחקון.",
+    "prototype": "המצורע עצמו הוא בובה שטוחה של עיגול ומלבן על שכבה דו־ממדית, ובעולם עומדת דמות כוהן קטנה בגבה; אין מקלדת.",
+    "needs_live": [
+      "האם החליקה מהכף למעלה מרגישה כמו הזאה, ונוחות שבע החזרות",
+      "צילומי שלבי הדם, ההזאה, השמן והראש וסוף המשחקון (הרובוט נעצר ב-1/2 הנפות)",
+      "רמות 2 ו-3 (דולגו מחוסר זמן) ומצבי קצה: רענון, הקשות מהירות, כניסה חוזרת",
+      "גלגלת בתוך המשחקון והמבט על: אישור בצילום של מה שנקרא בקוד",
+      "FPS בטלפון אנדרואיד אמיתי מול 406 קריאות ו-1.16 מיליון משולשים",
+      "הצליל והפופ בעת הנגיעה (תזמון)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "כרטיס המצורע עובד מבחינה לוגית, אבל במחשב ובבדיקת ניצול הוא נשבר: ההנפה מתקבלת מכל גרירה, בטלפון הבוהן הימנית נספרת כשמאל, וכפתור ימני, מבט על ומקלדת לא עובדים בתוך המשחקון. החפץ הפעיל הוא בובה שטוחה על המסך ולא המצורע בעולם. לא מאושר."
+}

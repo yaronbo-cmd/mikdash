@@ -1,0 +1,263 @@
+{
+  "row": "yom:shift164yom164=truma",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:427-444 (הקופות, המדף והתורם מצוירים כמלבנים ואימוג'י על קנבס שטוח מעל העולם, לא בעולם התלת־ממדי)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי ה-HUD בגובה 34px; בתחנה עצמה: חפצים ברדיוס 34, קופות 70, מטבעות 24: עוברים לפי code:src/game/h164/act-shana.js:340-349)" },
+        { "test_he": "מרווח 8px ובלי חפיפה", "result": "fail", "evidence": "measure:profiles.phone.hud.tightGaps (רווח 2px בין כפתורי הסרגל); code:src/game/h164/act-shana.js:316-317 (בטלפון 360px הקופות הקטנות בגובה 220 יושבות בתוך הגדולות בגובה 230)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:425 (החפץ הנגרר מצויר בדיוק תחת האצבע, בלי ההרמה של 72dp שבכלל של act3d.js:7)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[0].change.zoomOut=false (נבדק רק בשלב הסרט, לא בתוך התחנה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:363 (הגריפה רק כל עוד האגודל מונח: A.has('scoop'))" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess (המטפחת נגררת מנקודה 70,150 שמאל־למעלה אל קופה גדולה; דורש בדיקה חיה)" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:389-399 (\"גררו כל דבר חשוד אל מקומו על המדף\" 7 מילים, \"השקל עף לפניכם: הקישו מימין כשהוא מול הקופה\" 8); still:phone/02-ready.jpg (שורת הפתיחה 10 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/02-ready.jpg (יש טבעת ויד רק לפשפש); shared.md סעיף 5: גלים 4-8 (h164) בלי יד בתחנה" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:318-319 (שלושת מקומות המדף ריקים ובלי סימן; אין הדגמה איזה חפץ הולך לאן)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + still:phone/07-end-budget.jpg (הלוח אומר 'היום: תרומת הלשכה', אבל המשמרת היא 'משמרת לימוד: השומר' בלי הקופות)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:370-384 (כל טעות היא טקסט קופץ במרכז המסך בגובה 164, לא על החפץ)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:370,381 ('לא זה מקומו', 'המטפחת אינה נפרשת... והשומרים שבחוץ שותקים': לא אומר מה נכון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:313,352 (החפץ חוזר לגוף; קופה שגויה מחזירה לבחירה)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:269,336 (רק ברמה 3 חלון תזמון של 0.4 שנייה, והשקל נזרק שוב בלי סוף)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:288 (טעויות מורידות 40→20→10, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:346-361 (מטבעות שנפלו נאספים; כל טעות מחזירה לשלב קודם)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/06-play-mid.jpg (השורות קריאות ומיושרות נכון)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות הסרגל 10.5px, 'עד כאן בנוי המשחק' 11px); code:src/game/h164/act-shana.js:24-26 (שורת ההלכה מתכווצת עד 10px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg, still:phone/05-play-early.jpg, still:phone/06-play-mid.jpg (מסך כמעט שחור, רואים רק קו לבן)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:432,437 (הקופה הנבחרת והקופה הנוכחית מסומנות רק במסגרת זהב)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (כפתורים פועמים sin(t*6) לפי kit160.js:22; לא הבהוב, דורש בדיקה חיה)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:370-386 ('חלוק בלא שפה אינו חשוד', 'גדוש', 'התורם מתכוון ודוחפו לקופה': מכבד, אבל לא מובן לבן 8-10)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:321 (פרגוד חפות=🧥, תפילין=📦, קמיע=🧿; 'פשפש', 'מטפחת', 'עוזר ההר' בלי המחשה: still:phone/02-ready.jpg, still:phone/07-end-budget.jpg)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (אין קישורים חיצוניים בצילומים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:362-386 (אין איום או לחץ; נקודה אדומה על 'משחקים' בצילום phone/02 היא תג תשומת לב בלבד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יום 'תרומת הלשכה' מוכרז, אבל ילד חדש מקבל משמרת לימוד בלי הקופות",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת לפני שמוסיפים את תחנת היום)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:128 (learned<2 → learn1)" },
+        { "type": "code", "ref": "src/game/index.js:409 (הקישור מוחק את השמירה, כך שתמיד learned=0)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg ('היום: תרומת הלשכה. שלוש הקופות') מול phone/07-end-budget.jpg ('משמרת לימוד: השומר' 🐑💧🔥)" },
+        { "type": "measure", "ref": "profiles.phone.play.stations=[] , steps=0" }
+      ],
+      "child_impact_he": "הילד קורא שהיום תורמים מהקופות, ואז מקבל משמרת אחרת לגמרי. הקופות לא מגיעות בכלל. הוא לא יודע למה ומה קרה ליום.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מוכרז להוסיף את תחנת היום גם למשמרת לימוד, או לא להכריז על היום עד שהתחנה פתוחה, או שהקישור יקבע learned=2.",
+      "retest_he": "לפתוח #shift164#yom164=truma בשמירה נקייה ולוודא שהכרטיס מציג את הקופות ושהתחנה מגיעה במשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הקופות הקטנות מצוירות בתוך הקופות הגדולות",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:316-317 (גדולות בגובה 230±70, קטנות בגובה H-140=220±50 כש-H=360)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:105 (A.H = innerHeight)" }
+      ],
+      "child_impact_he": "בטלפון לרוחב רואים ערימת מלבנים אחד על השני. לא ברור איפה הגדולה ואיפה הקטנה, והקשה על הקטנה נתפסת כבחירת גדולה.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לחשב את מיקום הקופות לפי הגובה האמיתי (גדולות בשליש העליון, קטנות בתחתון) או להעביר אותן לעולם התלת־ממדי.",
+      "retest_he": "צילום של שלב הבחירה וההמלאה ב-800×360 וב-640×360: אין חפיפה בין הקופות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מיון החפצים למדף הוא ניחוש: אין סימן לאן כל דבר הולך, וחלוק אחד הוא מלכודת",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:318-319,428 (שלושה מלבנים ריקים בלי ציור או שם)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:266,311-313 (חלוק 👕 נחשב טעות אם נוגעים בו; כל טעות מורידה את הציון 40→20→10)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע שסנדל הולך לרצפה ותפילין לגומחה. הוא גורר, שומע 'לא זה מקומו', ומנחש שוב. ההצלחה באה ממזל ולא מהבנה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לצייר בכל מקום על המדף צללית של מה ששייך לו (נעל, קופסה, וו), וברמה 1 צל של החפץ במקום הנכון.",
+      "retest_he": "ילד שלא ראה את התחנה מסיים את המיון ברמה 1 בלי טעות או עם טעות אחת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בחירת קופה שגויה מתגלה רק אחרי שמילאו את כל הקופה, וההודעה סתומה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-shana.js:340-344 (כל קופה לא מכוסה מתקבלת בבחירה)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:352,359 (רק בכיסוי במטפחת: lvl=0 והכול מתחיל מחדש)" },
+        { "type": "code", "ref": "src/game/h164/m-shana.js:276,289 + cal164.js:52-57 (בטבת perek=2: שלוש הגדולות מלאות באותה מידה ואין רמז איזו נשארה גלויה)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:381 ('המטפחת אינה נפרשת... והשומרים שבחוץ שותקים')" }
+      ],
+      "child_impact_he": "הילד גורף עד השפה, ואז הכול מתרוקן בלי הסבר מובן. הוא לא יודע איזו קופה הייתה נכונה, ובפעם הראשונה אין לו דרך לדעת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לסמן בעולם את הגדולה שנשארה גלויה (בלי מטפחת), לבדוק את הבחירה מיד בהקשה, ולכתוב 'לא מזו. מהגלויה מתחילים'.",
+      "retest_he": "ברמה 1 בשמירה נקייה ובכל פרק: הקשה על קופה שגויה מקבלת תשובה מיד ומראה את הנכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז בתחנה, והשורות ארוכות מ-5 מילים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:389-399" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38 (רק טקסט, בלי יד)" },
+        { "type": "still", "ref": "phone/02-ready.jpg (יד יש רק בפשפש)" }
+      ],
+      "child_impact_he": "ילד שלא קורא משפט של 8 מילים לא יודע אם לגרור, להקיש או להחזיק. הוא מקיש סתם.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "להוסיף ב-kit160 יד מונפשת לכל שלב (גרירה, החזקה, הקשה) ולקצר כל שורה ל-5 מילים.",
+      "retest_he": "בכל שלב של התחנה: יד שמראה את המחווה ונעלמת אחרי צעד נכון; שורה עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה, ואימוג'י במקום חפצים",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:321 (תפילין=📦, קמיע=🧿, פרגוד חפות=🧥)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:370-386 ('חלוק בלא שפה', 'גדוש', 'מטפחת', 'השומרים שבחוץ שותקים')" },
+        { "type": "still", "ref": "phone/02-ready.jpg ('הקישו על הפשפש')" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה פשפש, פרגוד חפות או קמיע, וקופסה חומה לא נראית לו כמו תפילין. הוא לא מבין למה מורידים דברים מהתורם.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "חפצים מצוירים אמיתיים, ומשפט אחד פשוט: 'שלא יחשדו שהחביא כסף'. תווית קצרה לכל מונח בנגיעה ראשונה.",
+      "retest_he": "שלושה ילדים בני 9-10 מסבירים במילים שלהם למה מורידים את הסנדל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סרגל העליון: טקסט זעיר, כפתורים קטנים וצפופים, ולא מגיבים בזמן תחנה",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5-11px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps (2px)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket" }
+      ],
+      "child_impact_he": "התוויות קטנות מכדי לקרוא בטלפון, האצבע פוגעת בכפתור הלא נכון, ובזמן תחנה הקשה על התפריט לא עושה כלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-top); src/game/h139/act3d.js:153",
+      "fix_he": "תוויות 12px לפחות, כפתורים 48px עם רווח 8px, ולהשאיר לסרגל מגע מעל קנבס התחנה.",
+      "retest_he": "מדידת HUD ב-800×360 ו-640×360: אין smallTargets, tightGaps או covered.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת מפתחים 'עד כאן בנוי המשחק… (בבנייה)' מופיעה כל הזמן",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText[0..1]" }
+      ],
+      "child_impact_he": "הילד רואה באמצע המסך שהמשחק לא גמור. זה מרגיש כמו אבטיפוס ומסתיר חלק מהמסך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להוריד את הכדור מהמסך במשמרת, או להעביר אותו לתפריט.",
+      "retest_he": "צילומי המשמרת בלי הכדור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדרך לתחנה בלילה כמעט שחורה בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "דקה של מסך שחור עם קו לבן אחד. הילד לא רואה איפה הוא ולאן הולכים, ובטלפון בשמש לא יראה כלום.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/world157.js",
+      "fix_he": "להעלות את התאורה בלילה (לפידים, ירח, אור סביבה) כך שהקירות והדמויות נראים.",
+      "retest_he": "צילומי הליכה בלילה ב-800×360: רואים קירות, דמויות ודרך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס המשמרת מראה רק אימוג'י בלי מילים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg (🐑 💧 🔥, 'עוזר ההר: 🪵 ⚱')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156" }
+      ],
+      "child_impact_he": "הילד רואה כבשה, טיפה ואש, ולא יודע מה יעשה. 'עוזר ההר' לא מוסבר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "שם קצר מתחת לכל סמל, ומשפט אחד על עוזר ההר.",
+      "retest_he": "צילום הכרטיס: לכל סמל יש מילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפץ הנגרר מוסתר מתחת לאצבע",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:425 (p = f)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:7 (הכלל: מצויר 72dp מעל האצבע)" }
+      ],
+      "child_impact_he": "הסנדל נעלם מתחת לאגודל, והילד לא רואה מתי הוא מעל המקום הנכון.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצייר את החפץ הנגרר מעל האצבע עם צל במקום שבו ינחת.",
+      "retest_he": "רצף פריימים של גרירה בטלפון: החפץ גלוי מעל האצבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקופות הקטנות א, ב, ג מסודרות משמאל לימין",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:317,441 (k=0 'א' בצד שמאל)" }
+      ],
+      "child_impact_he": "ילד שקורא עברית מחפש את א בימין ומתבלבל בסדר.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להפוך את הסדר: א בימין.",
+      "retest_he": "צילום שלב ההמלאה: א בימין.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רגע הפשפש בפתיחה: טבעת ויד מראים בדיוק איפה להקיש, ויש צליל ורטט בהקשה (phone/02-ready.jpg, eventLog.inputs[0]).",
+    "worst": "הקישור מכריז על תרומת הלשכה אבל ילד חדש מקבל משמרת לימוד, והקופות לא מגיעות בכלל (plan164.js:49). ואם מגיעים: מיון לפי ניחוש וקופות חופפות בטלפון.",
+    "prototype": "התחנה עצמה היא ציור שטוח של מלבנים ואימוג'י (🧍, 📦, 🧿) על קנבס מעל העולם, לא לשכה תלת־ממדית; הכדור 'עד כאן בנוי המשחק (בבנייה)'.",
+    "needs_live": [
+      "האם הקופות חופפות בטלפון אמיתי ב-800×360 ו-640×360",
+      "האם ילד בן 9-10 מבין את מיון החפצים בלי הסבר",
+      "נוחות האגודל בגרירת המטפחת מצד שמאל למעלה",
+      "כמה שחור הלילה במסך טלפון אמיתי",
+      "חלון התזמון של השקל ברמה 3 (0.4 שנייה) לילד",
+      "האם ילד ירצה לחזור לתחנה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "תפילין מוצגות כאימוג'י של קופסת קרטון 📦, וקמיע כעין הרע הטורקית 🧿: ייצוג לא מכבד או לא מדויק של חפץ קדושה.",
+      "rule_or_source": "שקלים ג, ב: 'אין התורם נכנס לא בפרגוד חפות ולא במנעל ולא בסנדל ולא בתפילין ולא בקמיע'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ילד חדש שנכנס מהקישור לא מגיע בכלל לתרומת הלשכה: הלוח מכריז על היום, אבל המשמרת היא משמרת לימוד בלי הקופות. בתחנה עצמה (מהקוד) המיון הוא ניחוש בלי סימנים, הקופות חופפות בטלפון, אין יד־רמז, והמונחים לא מוסברים. לא מאושר."
+}

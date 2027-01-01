@@ -1,0 +1,290 @@
+{
+  "row": "b162:b164=sefalim1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:146 (claim לפי חצי מסך בלבד, לא נוגעים בספל או בצלוחית); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:146 (כל חצי מסך הוא יעד); measure:profiles.phone.dom.controls (צ'יפים עליונים 34px, אבל לא בשימוש במשחקון)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:147-150 (הגרירה היא רק קצב/הטיה, שום חפץ לא זז עם האצבע; הכד מצויר זקוף תמיד :175)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "code:src/game/h162/act-chag.js:146 (שתי אצבעות באותו חצי מקבלות אותו תפקיד); shared.md §2 (צביטה חסומה על שכבת act3d)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:116-117 (up מוחק את האצבע, A.has מחזיר null וקצב 0)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:152 + act-chag.js:150 (אגודל בשליש התחתון = 'ידיים נמוכות'; ברמה 3 עונש); guess: גרירה של 140px על מסך בגובה 360" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (קו האיזון מתחת לפס ההוראה); code:src/game/h162/act-chag.js:175 + src/game/h139/act3d.js:177" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס חוק + הוראה של 9 מילים); code:src/game/h162/act-chag.js:171 (ברמה 3 כ-13 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:33 (רק טקסט); shared.md §5 (אין יד מגל 4)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/kit160.js:33 (אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/09-end-budget.jpg (אותה תמונה, אין התקדמות הליכה); code:src/game/h162/act-chag.js:144 (מצלמה קבועה בהליכה), :145 (אין דמות)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:158 (הספל נחתך ל-1, אין גלישה מצוירת); act-chag.js:175 (שפיכה בהליכה = 3 טיפות בלבד)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:155 ('לאט יותר' רק בגלישה); act-chag.js:154 (שפיכה בהליכה בלי מילה); m-chag.js:158 + act-chag.js:155 (פופ בכל פריים נערם)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:43 (finishAct בסוף; אין חזרה באמצע); guess: כפתור 'שוב' בסיכום" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:139-167 (אין שעון מגביל)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:143,162 (מינימום 10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:139-167 (ההליכה והמזיגה תמיד ממשיכות)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:122 (direction rtl); still:phone/07-hit.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות 10.5px); code:src/game/h139/act3d.js:177 (הוראה ארוכה מתכווצת עד 11px)" },
+        { "test_he": "ניגודיות וטקסט לא חופף", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס החוק מעל 'השלב הבא' של ה-HUD); still:phone/07-hit.jpg (ריבוע צהוב על טקסט ההוראה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:182 (תווית 'מים · מערבי' / 'יין · מזרחי')" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:166-183 (אין הבהוב מסך)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('אחד מעובה ואחד דק, כדי שיהו שניהם כלין')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:154-158,171 (צלוחית, גדותיו, הגבה ידך, כבש, תקעו הריעו ותקעו בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:140-185" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:158 (האתרוג: לגלוג קל, לא הפחדה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדגמה למחוות שני האגודלים: רק משפט של 9 עד 13 מילים",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:171" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:33" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה כד, קיר ושני פסי טקסט. הוא לא יודע ש'שמאל למעלה' אומר לגרור בחצי השמאלי של המסך, ועוד בזמן שהאגודל השני מאזן. אין יד, אין סימון של שני החצאים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:33",
+      "fix_he": "יד־רמז מונפשת לכל אגודל (שמאל עולה, ימין זז לצדדים), סימון עדין של שני אזורי האגודלים, ושורה של עד 5 מילים. היד נעלמת אחרי מחווה נכונה.",
+      "retest_he": "ילד תמים מצליח ללכת ולאזן עד הניסיון השלישי בלי הסבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון קו האיזון מוסתר מתחת לפס ההוראה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:175" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" }
+      ],
+      "child_impact_he": "הקו שמראה את הטיית הצלוחית מצויר בגובה 130, והפס של ההוראה יושב בגובה 96 עד 134. בטלפון הילד לא רואה מה האגודל הימני עושה. במחשב הקו נראה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להטות את הכד עצמו לפי ההטיה (במקום קו), ולהזיז אותו למרכז הפנוי של המסך או להשתמש ב-A.hintY.",
+      "retest_he": "צילום טלפון 800x360 בזמן הטיה: הכד המוטה כולו גלוי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההליכה לא נראית: אותו קיר, בלי כוהן ובלי מד התקדמות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:144" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:145" }
+      ],
+      "child_impact_he": "הילד גורר למעלה ושום דבר לא זז: המצלמה קבועה ואין דמות שהולכת. הוא חושב שהמחווה לא עובדת ומפסיק, או מקיש סתם. צריך כ-8 שניות של גרירה מלאה כדי להגיע.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "כוהן עם צלוחית שהולך בדרך מהשילוח לשער המים, מצלמה שנוסעת איתו, ומד קצר של הדרך.",
+      "retest_he": "שני צילומים בהפרש 2 שניות של גרירה: הכוהן והמצלמה התקדמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלישה נספרת בכל פריים: נגיעה רגעית בשפה = הציון הנמוך, והודעות נערמות",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:158" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:162" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:155" }
+      ],
+      "child_impact_he": "כל פריים שבו הספל מלא מוסיף גלישה ופופ חדש. רגע אחד ליד השפה נותן 10 במקום 40, כמו גלישה ארוכה. עשרות הודעות 'לאט יותר' נערמות זו על זו לכתם שאי אפשר לקרוא.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לספור גלישה פעם אחת לכל אירוע (כניסה למצב מלא), ולהציג הודעה אחת עד שהגלישה נגמרת.",
+      "retest_he": "גלישה של חצי שנייה = over 1 והודעה אחת על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הטעות לא נראית בעולם: הספל לא גולש, והשפיכה בהליכה לא מוסברת",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:142" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:158" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:154" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:175" }
+      ],
+      "child_impact_he": "כשהספל מתמלא מדי הוא פשוט נשאר מלא, בלי מים שנשפכים. בהליכה נשפכות 3 טיפות קטנות ורעידה, אבל הילד לא יודע שזה מוריד לו נקודות. הוא מגלה רק בסוף שקיבל פחות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "מים שגולשים על דפנות הספל ונוזלים לרצפה, וכתם רטוב בדרך כששופכים; מילה קצרה 'נשפך!' עם כמות.",
+      "retest_he": "צילום ברגע גלישה ושפיכה: רואים מים מחוץ לכלי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, ושורת חוק על שני ספלים ברמה שיש בה ספל אחד",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:172" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:134-135" }
+      ],
+      "child_impact_he": "ברמה 1 יש רק ספל מים, אבל למעלה כתוב 'אחד מעובה ואחד דק, שיהו שניהם כלין בבת אחת'. ילד בן 9 לא מבין 'מעובה', 'כלין', 'צלוחית', 'גדותיו', 'כבש', 'הגבה ידך'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "ברמה 1 להציג רק את חלק החוק שרלוונטי; כל מונח מקבל תמונה (הספל עם הנקב, הצלוחית מזהב) או מילה פשוטה בסוגריים.",
+      "retest_he": "קריאת המסך של רמה 1: כל מילה מובנת לבן 9 או מומחשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הגבה ידך!' קופץ גם ברמה 1 כשהאגודל במקום הטבעי שלו",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:152" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:150" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:157" }
+      ],
+      "child_impact_he": "אגודל שמחזיק בשליש התחתון של הטלפון נחשב 'ידיים נמוכות'. ברמה 1 ההמון ממלמל 'הגבה ידך!' בלי שאף אחד הסביר את זה. ברמה 3 זה עונש, והילד צריך להחזיק את האגודל גבוה ובו בזמן לגרור 140px על מסך של 360.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "ברמות 1 ו-2 לא להפעיל את המלמול; ברמה 3 להסביר בהדגמה ולמדוד גובה יחסי לנקודת ההתחלה, לא לגובה המסך.",
+      "retest_he": "רמה 1 עם אגודל בתחתית: אין 'הגבה ידך'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פס החוק של המשחקון יושב על פס 'השלב הבא' של ה-HUD: טקסט על טקסט",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:24" }
+      ],
+      "child_impact_he": "מאחורי שורת המשנה מבצבצות המילים 'עד כאן בנוי המשחק / השלב הבא'. קשה לקרוא, ונראה שבור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:24",
+      "fix_he": "להסתיר את פס 'השלב הבא' בזמן משחקון, או להזיז את פס החוק מתחתיו.",
+      "retest_he": "צילום משחקון בטלפון ובמחשב: אין טקסט מאחורי פס החוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אי אפשר ללכת ולאזן ביחד: עכבר הוא אצבע אחת, וההוראה מדברת על אגודלים",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:146-147" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113" }
+      ],
+      "child_impact_he": "במחשב יש רק מצביע אחד: או הולכים או מאזנים. בלי איזון הצלוחית נשפכת בכשני שלישים מהזמן (תנודה 0.6 מול סף 0.3), כך ש-40 בהליכה ומשחק מושלם כמעט לא אפשריים. ההוראה 'שמאל למעלה... ימין לצדדים' לא מתאימה לעכבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב: גלגלת או W להליכה, ותנועת העכבר לצדדים לאיזון; הוראה נפרדת לעכבר.",
+      "retest_he": "משחק מושלם ברמה 1 בעכבר בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכד הוא אמוג'י 🏺 והספלים מלבנים שטוחים מצוירים על המסך",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/10-end-budget.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:175-182" }
+      ],
+      "child_impact_he": "הצלוחית של זהב היא אמוג'י של כד יווני כתום, והספל ומקור היין הם מלבנים שקופים דו־ממדיים שצפים מעל קיר. זה נראה כמו אבטיפוס ולא כמו המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:37 (stationAct מצייר הכול על קנבס act3d)",
+      "fix_he": "צלוחית זהב, שני ספלי כסף עם נקבים, וקרנות המזבח כמודלים תלת־ממדיים בעולם, והזרם כחלקיקים.",
+      "retest_he": "צילום טלפון: הספלים והצלוחית בנפח וחומר מזוהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות ה-HUD העליון 10.5px וצ'יפים בגובה 34px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (font 10.5)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-chip 34px)" }
+      ],
+      "child_impact_he": "המילים 'צוותים', 'מלכים', 'היום' זעירות, והכפתורים צפופים (רווח 2px). קל ללחוץ על הלא נכון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px ומעלה, יעדים 48px, ולהסתיר את הסרגל בזמן משחקון.",
+      "retest_he": "meta.json: אין small-font ו-small-target בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה של רמה 3 ארוכה ומתכווצת לכ-12px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:171" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "guess", "ref": "כ-75 תווים בגופן 16 ברוחב 492px; רמה 3 לא צולמה (meta.json levels: skipped)" }
+      ],
+      "child_impact_he": "דווקא ברמה הקשה, ההוראה החיונית יוצאת קטנה מ-16px.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לקצר את ההוראה במקום להקטין גופן.",
+      "retest_he": "צילום רמה 3 בטלפון: הוראה ב-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האתרוג שעף 'עם צחוק בהמון' הופך את הילד ללעג",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:158" }
+      ],
+      "child_impact_he": "ילד שהאגודל שלו נמוך מקבל אתרוג וצחוק של ההמון. לילד בן 9 זה מרגיש כמו לעג, לא כמו לימוד.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להציג את 'הגבה ידך' כמנהג שהעם מבקש לראות, בלי ללעוג לשחקן.",
+      "retest_he": "קריאת הטקסטים של רמה 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ריבוע צהוב לא מזוהה יושב על טקסט ההוראה",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "still", "ref": "phone/10-end-budget.jpg" }
+      ],
+      "child_impact_he": "מלבן צהוב מכסה את המילים 'יעלה על' בהוראה. הילד לא יודע מה זה.",
+      "systemic": true, "layer": "feedback", "shared_code": null,
+      "fix_he": "לזהות את האלמנט (כנראה המספר העף לקפסולת הניקוד) ולוודא שהוא לא עובר מעל ההוראה.",
+      "retest_he": "רצף פריימים אחרי פגיעה: ההוראה קריאה כל הזמן.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק ופיזי: אגודל אחד מוזג והגובה שלו הוא קצב הזרם, והזרם מתעבה לפי הקצב (act-chag.js:177). שחרור אצבע עוצר נקי.",
+    "worst": "10 השניות הראשונות: קיר, אמוג'י של כד ושני פסי טקסט ארוכים, בלי יד ובלי תנועה בעולם כשגוררים. בטלפון קו האיזון מוסתר, ובמחשב אי אפשר לאזן וללכת ביחד.",
+    "prototype": "כל המשחקון מצויר על קנבס שטוח מעל רקע קבוע: אמוג'י 🏺, ספלים כמלבנים, בלי כוהן ובלי דרך.",
+    "needs_live": [
+      "האם ילד בן 9 מבין את שתי מחוות האגודלים בלי הסבר",
+      "נוחות להחזיק שני אגודלים בגרירה של 140px על טלפון קטן לאורך 8 שניות",
+      "האם הרעידה בכל פריים של שפיכה מורגשת כמשוב או כרעש",
+      "רמות 2 ו-3 לא צולמו: ההבדל בין הרמות בפועל",
+      "מה מופיע בסוף המשחקון ואם יש 'שוב' מיידי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הצלוחית מוצגת כאמוג'י של כד יווני כתום מחרס, אבל במשנה היא צלוחית של זהב.",
+      "rule_or_source": "משנה סוכה ד, ט: \"צלוחית של זהב מחזקת שלשה לגין היה ממלא מן השילוח\"",
+      "verified": true
+    },
+    {
+      "claim_he": "האתרוג מוצג כ'צחוק בהמון', אבל במשנה זו רגימה של כהן שניסך על רגליו (צדוקי), לא צחוק.",
+      "rule_or_source": "משנה סוכה ד, ט: \"שפעם אחת נסך אחד על גבי רגליו ורגמוהו כל העם באתרוגיהן\"",
+      "verified": true
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון עם רעיון מגע טוב (שני אגודלים, קצב הזרם), אבל ילד בן 9 לא יבין אותו: אין הדגמה, ההוראות ארוכות ומלאות מונחים, וההליכה לא נראית בעולם. הטעויות לא נראות כמים שנשפכים, והגלישה נספרת בכל פריים. במחשב אי אפשר לאזן וללכת ביחד, והחפצים הם ציורים שטוחים."
+}

@@ -1,0 +1,200 @@
+{
+  "row": "yom:shift164yom164=sukkot",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בתחנות של סוכות)", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:148 (קצב מזיגה של שני אגודלים, שני הספלים צריכים להתרוקן יחד) ; code:src/game/h164/act-shana.js:67-82 (טיפוס לסירוגין, החזקה למזיגה עד השפה, אורך הפתילה בגרירה, גובה הזריקה לפי אורך ההחלקה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-play-mid.jpg ; still:phone/08-shift-station-1.jpg (משמרת לימוד של סיור, כרטיס מקור מכסה חצי מסך, ושום דבר של סוכות)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:54 (40/20/10 לפי מספר הטעויות) ; code:src/game/h162/m-chag.js:143" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/index.js:409 (הקישור מוחק את השמירה) ; code:src/game/h164/plan164.js:56 (במשמרת לימוד אין פריטי יום)" },
+        { "test_he": "התוכן של השורה (סוכות) מגיע לילד בכלל", "result": "fail", "evidence": "measure:profiles.phone.play.cards=['משמרת לימוד: השומר 🔥 💧 🐑'] (אין שורת 📅 של סוכות בכרטיס) ; code:src/game/h164/plan164.js:56" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "still:pc/04-right-drag.jpg, pc/09-end-budget.jpg (הכרטיס 'יוצאים לעבודה' תקוע על המסך) ; measure:profiles.pc.play.timedOut=true" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=7 (צליל creak על הפשפש)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h109/director.js:491 (.h109-ui pointer-events:none) + code:src/game/h164/pack164.js:53-54 (הכרטיס נושא h109-ui בלי pointer-events:auto) ; measure:profiles.phone.play.unpressable[0].pointerEvents='none'" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit עם מספר עף + X.quick + צליל) ; code:src/game/h164/act-shana.js:84-104 (buzz + pop טקסט + sparks)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (רק זהב מפעיל X.quick 'מדויק!')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:53 (finishAct בסוף בלבד)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:110-118 (סולם מקווים, הילד הוא אימוג'י 🧒, הכד אימוג'י 🏺, הספל מלבן מעוגל) ; code:src/game/h162/act-chag.js:161-170 (ספלים ונבל הם מלבנים מעוגלים דו־ממדיים על קנבס)" },
+        { "test_he": "זהב, כסף, מים, שמן נבדלים כחומר", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:163 (צבע מלא בלבד: '#D9B24A' מול '#C9CED6')" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:116 (A.text('🧒') ו-A.text('🏺')) ; code:src/game/h162/act-chag.js:174 (🍋 אתרוגים כאימוג'י)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg, phone/06-play-mid.jpg (חושך, קירות, כבשים חיוורות; אין מה לזהות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:66 (kohenMesh מוצב ליד המנורה אבל המשחק עצמו מצויר מעליו בשכבה דו־ממדית עם וילון כהה rgba(6,8,22,.55) בשורה 111) ; code:src/game/h164/pack164.js:116 (הממונה 'דופק' רק בסיבוב rotation.z)" },
+        { "test_he": "העולם מראה שהיום סוכות", "result": "fail", "evidence": "code:src/game/h162/world162.js:20-25 (ליום סוכות רק לוח עץ עם שורת טקסט; אין ערבות, אין מנורות של שמחת בית השואבה בעולם) ; still:pc/08-play-mid.jpg" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:135 (רמה 2 מוסיפה יין: שני זרמים לסנכרון) ; code:src/game/h162/m-chag.js:143-153 (רמה 3: מה שנשפך בדרך חסר בספל, השהיה) ; code:src/game/h164/m-shana.js:44-47 (שלבים 6/8/10, נדנוד, שפה צרה, טווח פתילה צר, אבוקות 0/3/8)" },
+        { "test_he": "רמות נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות)" },
+        { "test_he": "העזרה יורדת ברמות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:120-127 (אותה שורת רמז בכל הרמות)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (SLIP 0.35 ו-WICK [0.47,0.63] ברמה 3 עלולים להיות צרים; דורש בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:67-82 (pop/splash/chime/fanfare/thud ייחודיים בשואבה) ; code:src/game/h139/act3d.js:30,91 (אין VOICE ל-sefalim/shoeva: הצלחה 'good' וטעות 'crack' גנריים) ; code:src/game/h162/act-chag.js:155 (גלישת הספל: רטט בלבד, בלי צליל)" },
+        { "test_he": "אין הצטברות צלילים", "result": "unknown", "evidence": "guess (הטיפוס משמיע צליל בכל לחיצה; דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (לא נבדק בקוד ההגדרות)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h164/plan164.js:137 (3 כוכבים פותחים רמה) ; code:src/game/h164/cal164.js:50 (כל יום חול המועד מביא עבודה אחרת: פרים, ערבות, שואבה) ; code:src/game/h164/plan164.js:30 (הישג 'שמונה אבוקות')" },
+        { "test_he": "רואים שיפור / תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h162/world162.js:20-25 (שום דבר מסוכות לא נשאר בעולם) ; code:src/game/index.js:409 (הקישור מוחק את השמירה בכל כניסה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כפתור 'יוצאים לעבודה' בכרטיס המשמרת לא לחיץ: המשמרת נתקעת",
+      "dim": 16,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:53-54 (הכרטיס מקבל את המחלקה h109-ui, ולא מוגדר לו או לכפתורים pointer-events:auto)" },
+        { "type": "measure", "ref": "profiles.phone.play.unpressable[0] = {button:'יוצאים לעבודה', pointerEvents:'none', topElement:'CANVAS'}" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg, pc/05-left-drag-right-side.jpg, pc/06-after-keys.jpg, pc/09-end-budget.jpg (הכרטיס עדיין על המסך)" }
+      ],
+      "child_impact_he": "הילד לוחץ על 'יוצאים לעבודה' ולא קורה כלום. המשמרת לא מתחילה, ואין דרך להמשיך.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:491 ; אותה פונקציית card ב-h157/pack157.js:42, h160/pack160.js:49, h161/pack161.js:51, h162/pack162.js:52",
+      "fix_he": "להוסיף pointer-events:auto לכרטיס (ב-cssText) או כלל CSS ל-.h157-card. לבדוק בכל הכרטיסים של שלב ב.",
+      "retest_he": "לחיצה אמיתית בעכבר ובמגע על 'יוצאים לעבודה' מעבירה לתחנה הראשונה, בכל 21 שורות היום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור של סוכות לא מגיע לשום עבודה של סוכות",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409 (כל כניסה בקישור מוחקת את השמירה)" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:115 (שחקן חדש מקבל learn1)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:56 (משמרת לימוד חוזרת לפני שמוסיפים את פריטי היום)" },
+        { "type": "measure", "ref": "profiles.phone.play.cards=['משמרת לימוד: השומר 🔥 💧 🐑'] ; play.stations=[siyur1]" },
+        { "type": "still", "ref": "phone/08-shift-station-1.jpg" }
+      ],
+      "child_impact_he": "הילד בחר 'סוכות' ומקבל סיור לילי בבית המוקד. ניסוך המים ושמחת בית השואבה מופיעים רק כשורת טקסט, ואפשר להגיע אליהם רק אחרי שתי משמרות לימוד שלמות.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:56",
+      "fix_he": "כשהיום כפוי (#yom164) או כשנבחר יום מסוים: להכניס את תחנות היום גם למשמרת לימוד, או לדלג על משמרות הלימוד ולפתוח ישר את משמרת היום.",
+      "retest_he": "בקישור #shift164#yom164=sukkot, משמרת ראשונה כוללת את 'שני הספלים' ואת עבודת היום השנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקונים של סוכות מצוירים כאימוג'י ומלבנים דו־ממדיים מעל עולם מוחשך",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:111-118 (וילון כהה על כל המסך, סולם מקווים, הילד 🧒 והכד 🏺 כאימוג'י)" },
+        { "type": "code", "ref": "src/game/h164/act-shana.js:120-150 (הספל, הבגד והאבוקות הם מלבנים, עיגולים וקווים)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:161-174 (צלוחית 🏺, ספלים כמלבנים מעוגלים, אתרוגים 🍋)" },
+        { "type": "guess", "ref": "אין צילום של התחנות האלה: הרובוט לא הגיע אליהן (ממצא 2). הדרגה S1 נשענת על הקוד; צריך צילום לסגירה." }
+      ],
+      "child_impact_he": "ברגע הכי חגיגי של החג הילד רואה ציור שטוח של אימוג'י על רקע כהה, ולא מנורה של זהב בעזרת הנשים. זה נראה כמו משחק אחר, זול.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:63 (draw של stationAct על קנבס act3d) ; src/game/h139/act3d.js",
+      "fix_he": "לבנות בתלת־ממד את המנורה עם ארבעת הספלים, סולם, כד, ספלי הניסוך והצלוחית, בחומרי זהב וכסף, ולהשאיר על הקנבס רק סימוני אצבע.",
+      "retest_he": "צילום בטלפון 800×360 של כל שלב (טיפוס, מזיגה, פתילה, אבוקות, ניסוך): כל חפץ הוא רשת תלת־ממדית בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך חשוך והמצלמה בתוך קירות: אין מה לראות",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/08-play-mid.jpg, phone/05-play-early.jpg, phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "רוב הזמן הילד רואה קירות כחולים כהים וכבשים חיוורות. אין אופק, אין מקדש, אין חג.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h164/pack164.js:31 (night: תאורת nightd)",
+      "fix_he": "להוסיף אור לפידים חם ליד הכהנים, להרחיק את המצלמה מהקירות, ולוודא שבכל פריים רואים מקור אור ומבנה מזוהה.",
+      "retest_he": "צילומי play-early ו-play-mid מראים דמות, חפץ ומבנה מזוהים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוכות לא נראה בעולם: רק לוח עץ עם שורת טקסט",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/world162.js:20-25 (לסוכות רק הלוח; לראש חודש חצוצרות)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (שורת הטקסט בתחתית היא הסימן היחיד לחג)" }
+      ],
+      "child_impact_he": "אין ערבות סביב המזבח, אין מנורות דולקות, אין המון. היום לא מרגיש כמו חג.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h162/world162.js:20",
+      "fix_he": "להוסיף לעולם ביום סוכות ערבות זקופות בצדי המזבח ומנורות זהב בעזרת הנשים.",
+      "retest_he": "מבט על בתחילת משמרת סוכות: רואים ערבות ומנורות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל טעות וצליל הצלחה ייחודיים לתחנות סוכות",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:30 (VOICE בלי sefalim/shoeva) ; src/game/h139/act3d.js:91 (crack גנרי)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:155 (גלישת הספל: רטט בלבד)" }
+      ],
+      "child_impact_he": "שפיכת מים נשמעת כמו סדק באבן, וגלישה מהספל שקטה במחשב.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "צליל מים לטעות ולהצלחה בניסוך, צליל להבה בשואבה, ולהוסיף אותם ל-VOICE.",
+      "retest_he": "בקוד: לכל אירוע over/spill/drop קריאת צליל ייחודית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות: אותה שורת רמז ברמה 1 ו-3",
+      "dim": 8,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-shana.js:120-127" }
+      ],
+      "child_impact_he": "ברמה 3 הילד עדיין מקבל הסבר מלא, והאתגר מרגיש פחות כמו עלייה בדרגה.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h160/kit160.js:37 (hint)",
+      "fix_he": "להעביר lv ל-hint ולקצר אותו ברמות 2 ו-3.",
+      "retest_he": "בקוד ובצילום: שורת הרמז ברמה 3 קצרה או נעלמת.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה בקוד טובה: מזיגה בשני אגודלים כך ששני הספלים יתרוקנו יחד, ובשואבה טיפוס לסירוגין, מזיגה עד השפה ופתילה באורך הנכון. כל רמה מוסיפה כלל.",
+    "worst": "הילד לא מגיע לסוכות בכלל: הקישור מתחיל משמרת לימוד, והכרטיס 'יוצאים לעבודה' לא לחיץ.",
+    "prototype": "התחנות של החג מצוירות כאימוג'י ומלבנים על קנבס שטוח מעל עולם מוחשך, והחג עצמו מופיע רק כשורת טקסט.",
+    "needs_live": ["האם ילד נהנה מהמזיגה בשני אגודלים", "קושי הנדנוד ברמה 3 ורוחב טווח הפתילה", "הצטברות צלילים בטיפוס", "השתקה", "קצב ההטלה של האבוקות במכשיר אמיתי"]
+  },
+  "sources_flags": [
+    { "claim_he": "התחנה של שמחת בית השואבה מתוארת 'מוצאי יום טוב', אבל היא משוחקת בכל יום של חול המועד. המשנה מזכירה את מוצאי יום טוב הראשון לתיקון העזרה, והשמחה עצמה הייתה בכל לילות החג.", "rule_or_source": "משנה סוכה ה, ב: 'במוצאי יום טוב הראשון של חג ירדו לעזרת נשים ומתקנין שם תיקון גדול'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של סוכות בקוד מעניינת והרמות מוסיפות כללים. אבל הילד לא מגיע אליה: הקישור פותח משמרת לימוד בלי תחנות החג, וכרטיס המשמרת לא לחיץ. התחנות עצמן מצוירות כאימוג'י דו־ממדיים, והעולם לא מראה שזה חג."
+}

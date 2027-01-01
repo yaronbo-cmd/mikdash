@@ -1,0 +1,199 @@
+{
+  "row": "yom:shift164yom164=chol",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (בתחנות עצמן: סיור באבוקה, כיור, עולה)", "result": "unknown", "evidence": "code:src/game/h157/act-siyur.js:1-10 (המכניקה קיימת בקוד, אבל אף תחנה לא הגיעה לצילום: measure:profiles.pc.play.stations=[] , profiles.phone.play.steps=0)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (טבעת רמז על חושך ריק ליד דלת שטוחה; הממונה שדופק לא נראה בפריים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142 (כוכבים לכל תחנה, 3 כוכבים מעלים רמה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (לא הגענו לסיום תחנה)" },
+        { "test_he": "אין חזרות מיותרות / אין התקדמות בהקשה סתמית או בהמתנה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:77 (אחרי 12 שניות הקשה בכל מקום פותחת את הפשפש) ; code:src/game/h164/pack164.js:119 (אחרי 60 שניות הפשפש נפתח לבד)" },
+        { "test_he": "אפשר להתחיל לעבוד בכלל (אין חסימה לפני הליבה)", "result": "fail", "evidence": "code:src/game/h109/director.js:491 + code:src/game/h164/pack164.js:53 ; measure:profiles.phone.eventLog.inputs[1].target=canvas, firstFeedback=null ; still:phone/08-end-budget.jpg" }
+      ] },
+    "2": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.phone.eventLog.inputs[0].firstFeedback.dWallMs=5 (creak על הפשפש)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputs[1].firstFeedback=null (הקשה על 'יוצאים לעבודה' לא נקלטה) ; code:src/game/h109/director.js:491" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h164/pack164.js:79 (צליל, רטט, ניצוצות) ; measure:profiles.pc.eventLog.vibrate" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h164/pack164.js:80 (הקשה אחת על הפשפש מקבלת X.perfect: חותמת, levelUp ורטט [20,40,30]) ; measure:profiles.pc.eventLog.soundsByMoment.touch=[creak,levelUp]" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h164/pack164.js:458 + code:src/game/h109/director.js:619 (מסך הזהב עם ★★★ קבוע מוצג בסוף כל משמרת, גם 'המשמרת הושלמה' בלי שלמות)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח, מראה תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:42 (הממצאים בסיור: קובייה 0.45, גליל, קופסה שטוחה כ'עלה') ; code:src/game/h157/act-olah.js:38 (איברי העולה: קופסאות 0.9x0.45x0.6) ; code:src/game/h157/act-kiyor.js:37 (קערת הכיור: גליל)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "unknown", "evidence": "guess (אין צילום מתוך תחנה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:42 ; code:src/game/h157/act-olah.js:37-38" },
+        { "test_he": "הצללית מזוהה ב-800x360", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg (לוח היום זעיר ולא קריא) ; still:pc/08-play-mid.jpg (חדר כמעט שחור, כבשים רק כקווי מתאר)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:117 (ה'דפיקה' של הממונה = הטיית כל הגוף rotation.z) ; code:src/game/h157/world157.js:53 (ambientDmut, לא תנועת עבודה) ; still:pc/02-ready.jpg (הממונה לא בפריים)" }
+      ] },
+    "8": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:34,67 (ברמה 3 שתי קבוצות, ברמה 2 קנס על דיווח שווא: קיים בקוד) ; measure:levels=[] (אין צילום של רמה 2 או 3)" },
+        { "test_he": "העזרה יורדת", "result": "unknown", "evidence": "guess" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess" },
+        { "test_he": "היום שנבחר משנה משהו במשמרת", "result": "fail", "evidence": "code:src/game/h162/cal162.js:15 (chol: items=[]) ; code:src/game/h164/plan164.js:49 (במשמרת לימוד פריטי היום לא נוספים בכלל) ; measure:profiles.phone.play.shift.seq=[siyur,kiyor,olah]" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "fail", "evidence": "code:src/game/h157/act-olah.js:130 (תשובה שגויה = 'ui', אותו צליל של לחיצת ממשק) ; code:src/game/h157/act-siyur.js:67 ('כאן הכל שלום' = 'ui') ; code:src/game/h164/pack164.js:446 (סיום: bell)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה; דפיקות thud בלולאה pack164.js:117)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34" }
+      ] },
+    "14": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142 (3 כוכבים מעלים רמה) ; code:src/game/h164/plan164.js:194 (עלייה בדרגה ופתיחת תפקידים) ; code:src/game/h164/cal164.js:125 ('עוד N ימים: ...' בלוח)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess (אין צילום סיכום משמרת)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/index.js:409 (הקישור מוחק את השמירה בכל כניסה, ולכן תמיד משמרת לימוד 1) ; code:src/game/h162/cal162.js:15 (יום חול לא מוסיף כלום)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "כפתור 'יוצאים לעבודה' בכרטיס המשמרת לא לחיץ: המשמרת לא מתחילה",
+      "dim": 1, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none})" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:53-55 (הכרטיס מקבל את המחלקה h109-ui ואין לו pointer-events:auto, וגם לא לכפתורים)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[1]: tap [400,233] על הכפתור, target=canvas, firstFeedback=null" },
+        { "type": "still", "ref": "phone/07-shift-card.jpg, phone/08-end-budget.jpg (הכרטיס עדיין פתוח 10 שניות משחק אחרי ההקשה) ; pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד רואה כרטיס זהב עם כפתור גדול, לוחץ, ושום דבר לא קורה. אין דרך להתחיל לעבוד. נתקע לפני התחנה הראשונה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h157/pack157.js:41 (אותה פונקציית card בכל packs 157-164)",
+      "fix_he": "להוסיף pointer-events:auto לכרטיס (או להסיר ממנו את המחלקה h109-ui), בכל ה-packs של שלב ב.",
+      "retest_he": "במגע ובעכבר: הקשה על 'יוצאים לעבודה' סוגרת את הכרטיס ומתחילה את הסיור תוך שנייה. לבדוק גם את לוח התפקידים וכרטיס 'רגילה או קצרה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הזהב המלא עם ★★★ מופיע בסוף כל משמרת, גם כשהיא לא מושלמת",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:458 (perfectScreen נקרא תמיד; רק המילה משתנה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:619 (המסך כותב ★★★ קבוע, עם fanfare ורטט)" }
+      ],
+      "child_impact_he": "משמרת של כוכב אחד מקבלת אותה חגיגה כמו משמרת מושלמת. החגיגה מאבדת ערך, ואין סיבה להתאמץ.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h157/pack157.js:187 ; src/game/h160/pack160.js:350 ; src/game/h161/pack161.js:406 ; src/game/h162/pack162.js:423",
+      "fix_he": "מסך מלא רק כשכל התחנות 3 כוכבים. אחרת כרטיס סיכום קטן בעולם עם הכוכבים האמיתיים.",
+      "retest_he": "משמרת עם תחנה אחת של כוכב אחד: אין מסך זהב ואין ★★★.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה אחת על הפשפש מקבלת חגיגת 'מושלם' מלאה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:80 (X.perfect בפתיחה הראשונה)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.touch=[creak,levelUp] ; vibrate [20,40,30]" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:77 (אחרי 12 שניות הקשה בכל מקום נחשבת)" }
+      ],
+      "child_impact_he": "הפעולה הכי קלה במשחק מקבלת את החגיגה של מיומנות. ה'מושלם' האמיתי בתחנות נשמע אחר כך פחות מיוחד.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בפשפש: חריקה, ניצוצות ורטט קצר בלבד. את חותמת ה'מושלם' לשמור לצעד מיומנות.",
+      "retest_he": "יומן האירועים: בהקשה על הפשפש אין levelUp ואין רטט [20,40,30].",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים בתחנות המשמרת הם קופסאות וגלילים חשופים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:42 (כלי על וו לא נכון = קובייה אפורה 0.45; פתילה = גליל; עלה = קופסה שטוחה)" },
+        { "type": "code", "ref": "src/game/h157/act-olah.js:38 (ארבעת איברי העולה = קופסאות)" },
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:37 (קערת הכיור = גליל)" }
+      ],
+      "child_impact_he": "הילד מחפש 'כלי שתלוי לא במקום' ומוצא קובייה. מה שהוא מולח ומעלה על המזבח הוא ארבעה לבנים. זה נראה כמו אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js (A.box / A.cyl)",
+      "fix_he": "מודלים אמיתיים: כלי שרת, פתילה, עלה, איברי עולה עטופים, כיור עם ברזים. מהסט של הכלים (kelim GLB) כמו בשלב 2.",
+      "retest_he": "צילום מתוך כל תחנה ב-800x360: כל חפץ מזוהה בלי הסבר. אם הצילום יראה קופסאות, הממצא עולה ל-S1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לוח היום, הדבר היחיד שמבדיל את 'יום חול', לא קריא בעולם",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg (המצלמה על קרש חום ולפיד חתוך; הלוח לא בפריים)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (הלוח כמה עשרות פיקסלים, הטקסט לא קריא)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:176-177 (המצלמה על הלוח 0.9 שניות, ו-2 שניות בסך הכול)" }
+      ],
+      "child_impact_he": "הילד לא רואה לוח בבית המוקד. 'היום: יום חול' קיים רק כשורת טקסט בתחתית המסך.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h162/world162.js:25 (הלוח 3.2x1.6) ; BOOK.sB6.luach.cam",
+      "fix_he": "לכוון את המצלמה כך שהלוח תופס לפחות שליש מהרוחב, להאיר אותו, ולהשאיר אותו עד הקשה.",
+      "retest_he": "צילום ב-800x360 ברגע הלוח: שורת היום קריאה על הלוח עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סצנת הלילה כמעט שחורה: דמויות וחפצים לא מזוהים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg (הממונה שדופק לא נראה; טבעת הרמז על חושך)" }
+      ],
+      "child_impact_he": "ילד בטלפון באור יום רואה מסך כחול-שחור עם כמה נקודות אור. אין לו במה להתמקד.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:37 (night: nightd)",
+      "fix_he": "אור לפידים חזק יותר סביב העבודה ותאורת ירח כחולה שמשאירה צלליות. הדמות שמדברים עליה צריכה להיות מוארת ובפריים.",
+      "retest_he": "צילומי הפתיחה ב-800x360: הממונה, הפשפש והכבשים מזוהים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הממונה 'דופק' בהטיה של כל הגוף, והכוהנים יוצאים בהחלקה",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:117 (mem.rotation.z = 0.15 ואז 0)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:121 (הכוהנים זזים רק במיקום, בלי הליכה)" }
+      ],
+      "child_impact_he": "דמות שמתנדנדת כמו בובה במקום לדפוק בדלת. נראה זול.",
+      "systemic": false, "layer": "assets",
+      "shared_code": "src/game/h157/world157.js:53 (ambientDmut)",
+      "fix_he": "אנימציית דפיקה ביד ואנימציית הליכה מהסט של הדמויות.",
+      "retest_he": "וידאו של הפתיחה: יד הממונה דופקת, הכוהנים הולכים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "קישור יום שנכפה, משמירה נקייה, תמיד משחק משמרת לימוד, ובה היום לא מוסיף כלום",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת לפני הוספת פריטי היום)" },
+        { "type": "code", "ref": "src/game/index.js:409 (#yom164 מוחק את השמירה)" },
+        { "type": "measure", "ref": "profiles.phone.play.shift={role:learn1, seq:[siyur,kiyor,olah]}" }
+      ],
+      "child_impact_he": "ביום חול אין הבדל ממילא. אבל מאותה סיבה כל 21 שורות הימים מראות את אותה משמרת לימוד, ולכן אי אפשר לבדוק או להדגים יום אמיתי מהקישור.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:46-55",
+      "fix_he": "ב-#yom164 לדלג על משמרות הלימוד (כמו #rank164), או להוסיף את פריט היום גם למשמרת לימוד.",
+      "retest_he": "#yom164=yk משמירה נקייה: תחנת היום מופיעה ברצף המשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לטעות אין צליל משלה: 'ui' כמו לחיצת ממשק",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-olah.js:130" },
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:67" },
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:51 (ברז יבש = 'ui')" }
+      ],
+      "child_impact_he": "בטעות הילד שומע קליק סתמי. האוזן לא מבדילה בין 'טעיתי' ל'לחצתי'.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30 (VOICE בלי ערכים לתחנות שלב ב)",
+      "fix_he": "צליל טעות רך ונפרד לכל תחנה (כמו VOICE של שלב א).",
+      "retest_he": "יומן הצלילים: תשובה שגויה בבדיקת המום נותנת צליל שונה מ-ui.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בקוד, התחנות של המשמרת עשירות: חיפוש באור הלפיד עם תקתוק שמתגבר כשמתקרבים, נעילת שתי ידיים בכיור, ושבעה שלבים בעולה. הלוח מראה גם 'עוד N ימים' לחג הבא, בלי עונש על יום שהוחמץ.",
+    "worst": "כפתור 'יוצאים לעבודה' לא לחיץ (pointer-events:none). הילד נתקע על הכרטיס ולא מגיע לשום תחנה.",
+    "prototype": "חפצי התחנות הם קופסאות וגלילים. 'דפיקה' היא הטיית גוף. הסצנה כמעט שחורה. מסך ★★★ מופיע לכל סיום.",
+    "needs_live": ["האם הכרטיס באמת חוסם במכשיר (ולא רק אצל הרובוט)", "קצב המשמרת כולה, מהפתיחה עד הסוף", "בהירות סצנת הלילה בטלפון אמיתי", "עוצמת הדפיקות וצלילי התחנות", "האם ילד ירצה משמרת נוספת"]
+  },
+  "sources_flags": [
+    { "claim_he": "הפתיחה מצטטת 'תמיד א, א' ו'מי שטבל יבוא'. לבדוק שהלשון מתאימה למשנה (תמיד א, ב: 'מי שטבל יבוא ויפיס').", "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "יום חול הוא המשמרת הבסיסית בלי שום תוספת. בצילומים לא שוחקה אף תחנה, כי כפתור 'יוצאים לעבודה' לא לחיץ (S0, מערכתי לכל שלב ב). בקוד המכניקות של התחנות טובות, אבל החפצים פרימיטיביים, הסצנה חשוכה, לוח היום לא קריא, ומסך ה'מושלם' מוצג לכל סיום."
+}

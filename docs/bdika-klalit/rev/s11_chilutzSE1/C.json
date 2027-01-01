@@ -1,0 +1,191 @@
+{
+  "row": "s11:chilutzSE1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כיוון ועוצמת ההטיה, מהירות המשיכה) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h134/chilutz-model.js:44-93 (כיוון בתוך 30 מעלות, 60% הטיה, חצי שנייה; משיכה עד 1.5 טפח בשנייה, שפשוף ושבר)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/07-play-early.jpg — השורה מדברת על 'הנקודה השחורה', אבל הנקודה (קובייה כהה של 7 ס\"מ על שפה כהה בלילה) לא נראית בשום צילום; code:src/game/h134/chilutz.js:53,153" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h134/chilutz-model.js:96-101 (40/20/10 לפי שפשופים, בונוס גוף נקי)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "code:src/game/h134/chilutz.js:125 — הסיום עובר לסרט ולמסך; אין 'עוד פעם' באותו מקום (מבנה המשחק: חוזרים לתחנה ברמה הבאה)" },
+        { "test_he": "אין זמן מת או חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h134/chilutz-model.js:17 — ברמה 1 נקודה אחת: הטיה אחת של חצי שנייה ואחריה גרירה איטית של כ-4 שניות (SPEED 1.5, OUT 5) שאין בה החלטה; scriptLog:pc 'pull 0..10' עלייה קבועה" },
+        { "test_he": "המיומנות המרכזית שבאפיון (קריאת פס האור בעזרת סיבוב המבט) נדרשת", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:50-55 — חרוז זפת כהה בכל נקודה, נראה מכל צד ובכל הרמות; השורה (153) אומרת להטות הרחק מהנקודה השחורה, כך שפס האור והיד העוזרת מיותרים" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט (הטיה מיידית, רעד ורטט לפני חריגה, חריקת חבל)", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:128-143 (ההטיה מצוירת בכל פריים, רעד מעל 85%, creak רציף)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:73,107 — נעילה (busy) רק אחרי שהגוף יצא" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:100 (טיק, רטט 25, award, קפיצה קטנה של הגוף); measure:profiles.pc.eventLog.vibrate tGame 7060 [25] + [12,30,18]" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:100 ('gold' בלי שפשוף, 'good' עם שפשוף); juice בדירוג שונה. אבל אין מילת 'מושלם!' לצעד (shared.md סעיף 6: שלבים 11-15 לא קוראים ל-X.quick)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/13-burst-end-1.jpg ('חלולה!' בסוף); code:src/game/h133/kit10.js:38" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה של זמן משחק", "result": "unknown", "evidence": "still:pc/08-play-chil-freed.jpg, pc/09-play-early.jpg, pc/10-hit.jpg, pc/11-play-mid.jpg — זוהר לבן מכסה את הגוף מ-tGame 7060 עד 8393; אבל טיימרי ה-juice רצים בזמן קיר בלי פריימים (meta bursts.note), ולכן המשך דורש בדיקה חיה" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:40-42 (הגוף = box אחד, החבל = box של 2.4 ס\"מ, הלולאה = טורוס 6×16); still:pc/07-play-chil-start.jpg — הגוף נראה קופסה שחורה חלקה, בלי סיבי עץ" },
+        { "test_he": "עץ, אבן ומתכת נבדלים", "result": "fail", "evidence": "still:pc/07-play-chil-start.jpg, phone/07-play-early.jpg — גוף העץ והחלוקים באותו גוון כחול־אפור כהה; אי אפשר לזהות עץ" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:42 (חבל כקופסה דקה), :117 (אבק = קוביות 1.2 ס\"מ); still:pc/12-play-chil-dive.jpg — רגע הצלילה מציג משטח בהיר ענק וקיר, לא את פנים הקרן" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-play-early.jpg — לולאת החבל וחרוז הזפת לא נראים; רק מקל שחור מעל קופסה שחורה" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-chil-start.jpg, phone/05-play-chil-start.jpg — אין שום דמות בזמן העבודה; code:src/game/h134/chilutz.js:150 (הכהן מוסתר לפי האפיון) ואין צוות שעובד ליד" },
+        { "test_he": "רגע השיא (הקרן החלולה) נראה ומתגמל", "result": "fail", "evidence": "still:pc/21-end-budget.jpg — פנים הקרן הוא חור שחור לגמרי, בלי הדפנות שנבנו ובלי האור מלמעלה שבאפיון (chilutz.js:9)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h134/chilutz-model.js:22-25 (1/2/3 נקודות, ברמה 3 כיווני אלכסון), :47-51 (רמה 2: אבן, איחור 0.3 שנ' ותנופה), chilutz.js:45 (פס דק יותר)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget' — אין צילומי רמות 2 ו-3" },
+        { "test_he": "העזרה יורדת ברמות הבאות", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:52-55 (חרוז הזפת מסמן כל נקודה בכל הרמות), :146 (יד־הרמז מצביעה לכיוון הנקודה הראשונה גם ברמה 2 ו-3 כשלא בשרשרת); האפיון: רמה ג 'בלי שום סימון עזר'" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — התנופה ברמה 2 (chilutz-model.js:50) עלולה להכניס לחריגה בקלות; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, להצלחה, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/h134/kit11.js:55-56 (tick, release), chilutz.js:101-102 (scrape לשפשוף, crack לשבר), :142 (creak כאזהרה)" },
+        { "test_he": "צליל נפרד למושלם", "result": "fail", "evidence": "code:src/game/h134/chilutz.js:100 — אותו טיק לנקודה נקייה ולנקודה עם שפשוף; ההבדל רק בצליל ה-juice (measure:profiles.pc.eventLog.sounds 'ui' moment perfect)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h134/chilutz.js:101 (scrape נעצר אחרי 260ms), :142 (creak לולאה אחת שמכוונים)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h134/kit11.js:46 (בדיקת sfx.muted)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h134/model.js:100 (nextLevel), האפיון 'ביצוע חוזר' (שרשרת אריזה→חילוץ)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h134/kit11.js:29-33 (hurt→Mo.flaw שומר שפשוף ושבר במקום); chilutz.js:123 (HC.cored)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "still:pc/21-end-budget.jpg — פנים הקרן שחור, כך ששפשוף או קרן נקייה לא ייראו; אין צילום של ביקור חוזר" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "חרוז הזפת מסמן את כל הנקודות מכל צד ובכל הרמות, ומבטל את מיומנות קריאת פס האור",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz.js:50-55" },
+        { "type": "code", "ref": "src/game/h134/chilutz.js:153" },
+        { "type": "code", "ref": "docs/specs/shlav-11-he.md:227 (רמה ג: 'בלי שום סימון עזר')" }
+      ],
+      "child_impact_he": "הילד לא צריך לסובב את המבט ולחפש את האור: הוא מטה הרחק מהנקודה השחורה ומחכה חצי שנייה. היד העוזרת ופס האור הם קישוט. ברמה 3 זה אותו משחק עם עוד נקודות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "חרוז רק ברמה 1 (או 1 ו-2 חלש). ברמה 3 אין חרוז: רק פס האור, שנראה רק מהצד שלו. אפשר רמז קול (חריקה מצד הנקודה) במקום סימון.",
+      "retest_he": "רמה 3: צילום מכל ארבעה צדדים לפני הטיה, אין שום סימון שמראה איפה הנקודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלק השני (משיכה) הוא גרירה איטית ארוכה בלי החלטה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz-model.js:17 (SPEED 1.5, OUT 5)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog 'pull 0..10' עלייה של 0.5 בכל צעד" }
+      ],
+      "child_impact_he": "אחרי ששחרר את הנקודה, הילד גורר לאט כ-4 שניות ישר למעלה. אין מה לקרוא ואין סיכון חוץ ממהירות. ברמה 1 כל המשחקון הוא הטיה אחת ומשיכה אחת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להכניס במשיכה משהו לקרוא: הגוף נתקע בגובה מסוים ונוטה לצד, צריך ליישר תוך כדי (אותה פעולת יד כמו גרירת מפתח בשקע), או נקודה שנייה שמתגלה באמצע.",
+      "retest_he": "יומן אירועים: לפחות החלטה אחת בתוך המשיכה; בדיקה חיה עם ילד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העזרה לא יורדת: יד־רמז מכוונת לנקודה גם ברמות 2 ו-3",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz.js:146 (hint חוסם רק כש-chained ורמה > 1)" },
+        { "type": "measure", "ref": "levels[*].skipped = 'row time budget' (אין צילומי רמות 2-3)" }
+      ],
+      "child_impact_he": "בביקור רגיל ברמה 3 היד מראה לאן להטות, כך שהקושי החדש (שמונה כיוונים) נפתר בשבילו.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יד־רמז רק ברמה 1 ובביקור ראשון.",
+      "retest_he": "צילום פתיחה של #chilutzSE3: אין יד ואין חרוז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגוף, החבל והלולאה הם פרימיטיבים כהים שלא נקראים ב-800×360",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h134/chilutz.js:40-42" },
+        { "type": "still", "ref": "phone/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/07-play-chil-start.jpg" }
+      ],
+      "child_impact_he": "הילד רואה קופסה שחורה ומקל. הוא לא מזהה גוף עץ, לא רואה לולאת חבל שאפשר לתפוס, ולא רואה את 'הנקודה השחורה' שהשורה מזכירה. עץ ואבן (רמה 2) כמעט לא נבדלים בתאורה הכחולה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h131/world.js (box)",
+      "fix_he": "גוף עם שוליים מעוגלים וטקסטורת עץ בולטת, חבל אמיתי (צינור מפותל) ולולאה עבה עם הדגשה קלה, תאורת מילוי חמה על אזור העבודה.",
+      "retest_he": "צילום טלפון: הלולאה והגוף מזוהים כעץ וחבל בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע השיא נכשל: הצלילה לתוך הקרן מראה משטח בהיר וחור שחור",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/12-play-chil-dive.jpg" },
+        { "type": "still", "ref": "pc/21-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h134/chilutz.js:115-117" }
+      ],
+      "child_impact_he": "האפיון מבטיח 'המצלמה צוללת לתוך הקרן החלולה, האור מלמעלה, הדפנות שבנה'. בפועל רואים משטח אפור ענק וקיר, ובסוף חור שחור. הילד לא רואה את מה שבנה.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להאיר את פנים הקרן (אור נקודתי חם מלמעלה), לבנות דפנות פנימיות שנראות, ולבדוק שנקודת המצלמה לא חותכת את הכבש.",
+      "retest_he": "שלושה פריימים בצלילה: רואים דפנות פנימיות, אור ואבק באור.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זוהר ה'זהב' מכסה את כל אזור העבודה ברגע שצריך לתפוס את החבל",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-chil-freed.jpg" },
+        { "type": "still", "ref": "pc/11-play-mid.jpg" },
+        { "type": "still", "ref": "phone/11-lock-probe.jpg" }
+      ],
+      "child_impact_he": "שחרור הנקודה מלבין את כל המסך. בדיוק אז הילד צריך למצוא את הלולאה ולהתחיל למשוך לאט.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:55 (createJuice18, J.hit perfect vignette)",
+      "fix_he": "בסגירות קטנות (קלוז־אפ): הבזק זהב על שפת הקרן בצד הנקודה, לא וינייטה במסך מלא; להגביל את הכיסוי ל-0.3 שניות.",
+      "retest_he": "רצף פריימים אחרי השחרור: הלולאה גלויה תוך 0.5 שניות זמן משחק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין דמויות שעובדות ליד הקרן בזמן החילוץ",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-chil-start.jpg" },
+        { "type": "still", "ref": "pc/21-end-budget.jpg" }
+      ],
+      "child_impact_he": "הכהן יוצא מהתמונה, ואף אחד לא מחזיק את החבל או מחכה לגוף. האתר נראה ריק, נגד כלל 4-5 של בעל המשחק.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "פועל אחד שמחזיק את קצה החבל או מקבל את הגוף, בקצה הפריים.",
+      "retest_he": "כל צילום משחק: לפחות דמות אחת בעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "20 הקשות מהירות על נקודת העבודה סיימו את החילוץ",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[rapid-taps].stepCompleted=true, delta.score=200, delta.ends=3, after.phase='film'" },
+        { "type": "still", "ref": "phone/12-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "ילד שמקיש מהר על הגוף אחרי השחרור עלול לסיים בלי למשוך לאט, וזו כל המיומנות של החלק השני. המנגנון לא ברור מהקוד (כל הקשה מאפסת את הגרירה, chilutz.js:76,92), ולכן צריך לאמת.",
+      "systemic": false, "layer": "input", "shared_code": "src/game/h113/acts.js (fingers)",
+      "fix_he": "לבדוק איך הקשות מצטברות לעלייה; לדרוש תנועה רציפה של אצבע אחת לאורך המשיכה.",
+      "retest_he": "20 הקשות ב-2 שניות על הלולאה: העלייה לא עוברת טפח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון המכני טוב: כיוון הטיה בצירי העולם, סף 60% וחצי שנייה, ומשיכה עם מגבלת מהירות, שפשוף ושבר. הצלילים נפרדים לכל אירוע (טיק, שפשוף, שבר, חריקה).",
+    "worst": "חרוז הזפת ויד־הרמז מראים איפה הנקודה בכל רמה, ולכן המיומנות של קריאת פס האור לא קיימת. ובנוסף 20 הקשות סיימו את המשיכה.",
+    "prototype": "גוף קופסה שחורה, חבל קופסה דקה, תאורה כחולה כהה, פנים קרן שחור, וצלילה שמראה משטח אפור במקום את הקרן.",
+    "needs_live": ["משך הזוהר אחרי השחרור בזמן משחק", "תחושת המשקל והתנופה ברמה 2", "האם הצלילה נראית נכון אחרי שהמעבר נגמר", "עוצמת החריקה והשפשוף", "האם ילד ירצה לחזור", "מנגנון ההקשות המהירות שסיים את החילוץ"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה בקוד עשירה, אבל חרוז הזפת ויד־הרמז מסמנים את הנקודות בכל רמה, כך שהמיומנות של חיפוש פס האור לא נדרשת, והמשיכה היא גרירה איטית בלי החלטה. במראה הגוף והחבל הם פרימיטיבים כהים, אין דמויות עובדות, ורגע הצלילה לא מראה את הקרן. הקשות מהירות סיימו את החילוץ וזה דורש אימות."
+}

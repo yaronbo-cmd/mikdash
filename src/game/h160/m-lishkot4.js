@@ -70,10 +70,10 @@ export function makeBenachiya(o = {}) {
   M.sign = () => (M.swirl >= BA.SWIRL ? (M.jug().good ? 'clear' : 'cloud') : null);
   M.sort = (good) => {
     if (M.phase !== 'sort') return null;
-    const J = M.jug(), ok = J.good === !!good; if (!ok) M.wrong++;
+    const J = M.jug(), ok = J.good === !!good; if (!ok) { M.wrong++; M.emit({ k: 'sorted', ok, good: J.good }); return 'wrong'; }   // (bodkim 14: the same cup stays in the hand, look and choose again)
     M.shelf[J.id] = J.good ? 1 : 0; J.known = true; M.emit({ k: 'sorted', ok, good: J.good });
     M.ji++; M.sample = 0; M.swirl = 0; M.shown = false; skip();
-    return ok ? 'ok' : 'wrong';
+    return 'ok';
   };
   /** SERVE: a cup poured from jug j to level q */
   M.serve = (j, q) => {
@@ -89,7 +89,8 @@ export function makeBenachiya(o = {}) {
   M.out = () => ({ shelf: M.shelf });
   return M;
 }
-export const NL = Object.freeze({ KEYS: ['☗', '⚿', '⌘', '✠', '⚲', '⛫', '♜'] });
+import { SIMANIM } from '../olam/simanim.js';   // ── tzevet-4 ──
+export const NL = Object.freeze({ KEYS: SIMANIM ? ['🔥', '🐑', '✨', '⛩', '💧', '🐂', '🪵'] : ['☗', '⚿', '⌘', '◆', '⚲', '⛫', '♜']   /* ── tzevet-5 ── (R18: the fourth sign, over the Nikanor gate, was a cross) */ });
 export const GATE_NAMES = Object.freeze({ moked: 'שער בית המוקד', korban: 'שער הקרבן', nitzotz: 'שער הניצוץ', nikanor: 'שער ניקנור', mayim: 'שער המים', bechorot: 'שער הבכורות', delek: 'שער הדלק' });
 export function makeNeilah(o = {}) {
   const lv = o.lv | 0 || 1, n = o.n | 0;

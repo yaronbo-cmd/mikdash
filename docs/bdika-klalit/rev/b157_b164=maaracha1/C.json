@@ -1,0 +1,215 @@
+{
+  "row": "b157:b164=maaracha1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (המרווח בין הגזרים קובע ניקוד, זרימת אוויר וסדר הבעירה)", "result": "pass", "evidence": "code:src/game/h157/m-maaracha.js:60-66,97-116" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (תבנית זהב ומונה 'שכבה תחתונה: עוד 5' עוזרים; שורת ההוראה ארוכה; דורש בדיקה חיה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:55,103 (הניקוד הוא השיא לכל גזר ולא המצב הסופי: אפשר להרים גזר ולהשאיר מרווח חונק ועדיין לקבל מושלם; הגזר הראשון תמיד 10)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:51 (הקשה על גזר מונח מרימה אותו חזרה ליד)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:21 (8 גרירות זהות ברמה 1, בלי מחווה שנייה; כלל 22)" },
+        { "test_he": "אין הצלחה במזל/המתנה ואין זמן מת", "result": "pass", "evidence": "code:src/game/h157/m-maaracha.js:31 (ערימה קבועה, בלי טיימר); act-maaracha.js:76 (סיום 3.2 שניות של בעירה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "code:src/game/h157/act-maaracha.js:72,77 (נקישה, ניצוצות וניקוד באותו פריים של ההנחה; זמן אמיתי דורש בדיקה חיה)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:45-52 (אין נעילה בין גזרים)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback = thud + juice craft:soft + vibrate 8 + ui" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (זהב: X.quick 'מדויק!'; טוב: hit בלבד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:77-80" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts = {} (אין רצף פריימים)" },
+        { "test_he": "כל טעות מקבלת תגובה ברורה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:64-66 (החלקה, התגלגלות ושכבה מלאה: מילה צפה בלבד, בלי צליל; מרווח צפוף או רחב: אין מילה, רק אבק דו־ממדי)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:81,83 (הערימה והגזר שבאצבע הם מלבנים מעוגלים על קנבס שטוח); still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:99 (גזר מונח = גליל 7 פאות בצבע אחד, בלי קליפה וטבעות); still:pc/08-play-mid.jpg (הגזר נראה גוש כחול-שחור)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:34 (הגחלת = קופסה אדומה), :37 (תבנית = קופסאות צהובות שקופות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (רשת צהובה, ריבוע אדום וקו כהה: לא נראה כמערכה של עצים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:35 (הכוהן מוצב 5 אמות מהמערכה בלי פעולה); still:pc/07-play-early.jpg (עומד בידיים פרושות)" }
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h157/m-maaracha.js:36-37,78 (רמה 2: עצים פסולים וסיבוב); :46,88 (רמה 3: רוח מערבית, סגירת המרווח שמול הרוח)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0..1].skipped = 'row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h157/m-maaracha.js:48 (תבנית הזהב דוהה לפי ביקור ונעלמת ברמה 2)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:48,70,78 (ברמה 2 נכנסים יחד: אין תבנית, סיבוב חובה, עצים פסולים); measure-estimate:phone/06-play-mid.jpg (חלון המרווח הנכון כ-9 פיקסלים בנייד, בלי הצמדה)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:49 (tap)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h157/act-maaracha.js:72 (thud); src/game/h139/act3d.js:80 (good)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.quick: צליל עולה); src/game/h157/kit157.js:79 (X.perfect בסוף)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:63-66 (רק עץ פסול מקבל crack; החלקה/התגלגלות/מרווח שגוי שקטים, ההנחה השגויה עדיין משמיעה thud)" },
+        { "test_he": "צליל לסיום ייחודי", "result": "fail", "evidence": "code:src/game/h157/act-maaracha.js:104 ('light' הוא הצליל של המנורה, audio.js:329; אין פיצוח אש)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h157/m-maaracha.js:97-104 (הנחה אחת יכולה לשחרר כמה אירועי ניקוד ולכן כמה צלילים יחד; דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h157/plan157.js:98-100 (רמה נפתחת אחרי 3 כוכבים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h157/world157.js:31-34 (המערכה של הילד נשארת על המזבח); plan157.js:108" },
+        { "test_he": "רואים שיפור / לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h157/m-maaracha.js:30,32-38 (פתרון קבוע בכל ביקור; רק סדר הערימה מתחלף, ואחרי שלמדו אותו אין חידוש)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגזרים שבערימה ובאצבע הם מלבנים שטוחים על המסך, לא עצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:81" }, { "type": "code", "ref": "src/game/h157/act-maaracha.js:83" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "הילד גורר כפתורים צבעוניים מצד המסך, לא גזר עץ כבד. אין תחושה שבונים מדורה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:123",
+      "fix_he": "ערימת גזרים תלת־ממדית בעולם ליד המזבח, עם קליפה וטבעות בקצה; הגזר המוחזק הוא אותו מודל שמרחף מעל המקום.",
+      "retest_he": "צילום אמצע משחק בנייד ובמחשב: הערימה והגזר המוחזק הם מודלים בעולם.", "needs_live": false
+    },
+    {
+      "title_he": "הגזר המונח הוא גליל 7 פאות בצבע אחד שנראה שחור; הגחלת היא קופסה אדומה",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:99" }, { "type": "code", "ref": "src/game/h157/act-maaracha.js:34" }, { "type": "still", "ref": "pc/08-play-mid.jpg" } ],
+      "child_impact_he": "מה שהונח לא נראה עץ, ואי אפשר לראות אם זה תאנה, אגוז או זית. המערכה נראית כמו שרטוט.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:55",
+      "fix_he": "מודל גזר אמיתי עם קליפה לכל סוג עץ, קצוות חתוכים עם טבעות, ואור שמבליט אותו בלילה; גחלים אמיתיות במקום קופסה.",
+      "retest_he": "צילום אחרי 3 גזרים: כל גזר מזוהה כעץ ובסוג שלו ב-800×360.", "needs_live": false
+    },
+    {
+      "title_he": "תבנית הזהב היא רשת קופסאות צהובות שמכסה את משטח העבודה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:37" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "נראה כמו סימון של מתכנת, לא כמו אתר עבודה; והגזר הכהה נבלע מתחת לצהוב.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "צל של גזר (קו סיד או צללית שקופה של גזר) במקום פסים צהובים, לפי כלל 9.",
+      "retest_he": "צילום רמה 1: התבנית נראית כצללית עצים ולא כרשת צהובה.", "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בצד בלי עבודה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:35" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "דמות שעומדת ומסתכלת, בניגוד לכללים 5 ו-62.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h157/kit157.js:13",
+      "fix_he": "הכוהן מניח את הגזר שהילד גרר (אנימציית נשיאה והנחה), או יורד מהפריים.",
+      "retest_he": "צילום אמצע: הכוהן בתנוחת עבודה ליד המערכה, או שאינו בפריים.", "needs_live": false
+    },
+    {
+      "title_he": "הניקוד הוא השיא לכל גזר, לא המצב הסופי: אפשר 'מושלם' עם מערכה חונקת",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/m-maaracha.js:55" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:103" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:121-123" } ],
+      "child_impact_he": "ילד שהזיז גזר ויצר צפיפות לא מאבד דבר; הניקוד לא מספר לו מה המערכה הסופית שלו. והגזר הראשון תמיד מקבל 10, גם כשהונח בדיוק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לחשב ניקוד וכוכבים מהמערכה הסופית (המרווחים כשהאש נדלקת), ולתת לגזר הראשון ציון לפי התבנית או לדחות את הציון עד שיש שכן.",
+      "retest_he": "מניחים שני גזרים נכון, מרימים אחד ומניחים צפוף: הכוכבים והניקוד יורדים.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא העתקת תבנית: 8 גרירות זהות בלי החלטה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/m-maaracha.js:30" }, { "type": "code", "ref": "src/game/h157/act-maaracha.js:44" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "הילד מוריד גזרים על פסים צהובים. הרעיון היפה (אוויר בין הגזרים) לא מורגש כאתגר עד רמה 2.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1 תבנית חלקית (רק הגזר הראשון והאחרון) והבחירה בין גזרים בגדלים שונים; מחווה שנייה (דחיפה קלה לצד) לתיקון מרווח, כמו באיפיון.",
+      "retest_he": "בדיקה חיה: ילד ברמה 1 מחליט על מרווח בעצמו לפחות 3 פעמים.", "needs_live": true
+    },
+    {
+      "title_he": "המימוש סוטה מאיפיון הבעלים: אין מיון בהחלקה, אין גדלים שונים, אין תיקון מרווח בדחיפה, ואין הצתה בהקשה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:104" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:21" } ],
+      "child_impact_he": "רגע השיא (הילד מצית את מה שבנה) נלקח ממנו: 'עוזר ההר מצית' לבד. הכול גזרים באותו גודל, אז אין 'עבים למטה, דקים למעלה'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להחזיר את ההצתה בהקשה של הילד, ולהוסיף שכבת זרדים דקים מלמעלה; לברר עם בעל המשחק אם האיפיון של אוקטובר עדיין בתוקף (הקוד מצטט קובץ איפיון שחסר).",
+      "retest_he": "בסוף רמה 1: הילד מקיש על המערכה והאש נדלקת מהקשתו.", "needs_live": false
+    },
+    {
+      "title_he": "חלון המרווח הנכון זעיר בנייד וללא הצמדה",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:21" }, { "type": "guess", "ref": "המערכה כ-130 פיקסלי CSS לרוחב ל-8 עוביים: חלון 0.35–0.9 עובי ≈ 9 פיקסלים" } ],
+      "child_impact_he": "בן 8 עם אצבע עבה ומרחק הרמה של 72 פיקסלים יפספס שוב ושוב בלי להבין למה, ויחשוב שזה מזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להגדיל את המערכה במסך (כלל 30%), להוסיף הצמדה רכה ברמה 1, ולהציג בזמן הגרירה את המרווח בצבע (צפוף/נכון/רחב).",
+      "retest_he": "בטלפון אמיתי: 5 ילדים, כמה גזרים מתוך 8 מקבלים מרווח נכון בניסיון ראשון.", "needs_live": true
+    },
+    {
+      "title_he": "סיום חלש: האש היא החלפת צבע ונורה, בלי להבות, בלי עמוד עשן ובלי צליל אש",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:76" }, { "type": "code", "ref": "src/game/h157/act-maaracha.js:104" }, { "type": "measure", "ref": "profiles.pc.play.timedOut=true, ended=false (הסיום לא צולם)" } ],
+      "child_impact_he": "אחרי 8 גזרים, התגמול הוא גזרים שמשנים צבע לכתום. אין 'וואו'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "חלקיקי להבה שרצים לאורך הגזרים לפי המרווחים, עמוד עשן לבן ישר, צליל פיצוח אש, רטט נחלש, ומשיכת מצלמה לאחור.",
+      "retest_he": "רצף פריימים של הסיום: להבות ועשן נראים, וצליל האש נרשם ביומן.", "needs_live": true
+    },
+    {
+      "title_he": "טעויות מרווח, החלקה והתגלגלות בלי צליל משלהן",
+      "dim": 11, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:63-66" }, { "type": "code", "ref": "src/game/h157/act-maaracha.js:72" } ],
+      "child_impact_he": "גזר שהונח צפוף נשמע בדיוק כמו גזר שהונח נכון (אותה נקישה). רק עץ פסול נשמע אחרת.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל חנוק לצפוף, צליל 'חלול' לרחב, וצליל גלגול להחלקה ולהתגלגלות.",
+      "retest_he": "יומן צלילים: הנחה צפופה, רחבה ונכונה נותנות שלושה צלילים שונים.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 מוסיפה שלושה דברים יחד, והסיבוב הוא מס קבוע ולא החלטה",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/m-maaracha.js:70" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:35" }, { "type": "code", "ref": "src/game/h157/act-maaracha.js:19" }, { "type": "measure", "ref": "levels[0].skipped='row time budget'" } ],
+      "child_impact_he": "כל גזר שנלקח מסתובב 0.6 רדיאן וצריך ליישר אותו: אותה פעולה 8 פעמים. עץ זית (#B8BEC4) כמעט באותו אפור כמו תאנה (#9A9690). ואם עברו בלשכת העצים, העצים הפסולים נעלמים מרמה 2.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להכניס כלל אחד בכל רמה; הסיבוב רק כשיש בחירה אמיתית (גשרים בזווית שונה); עץ פסול נבדל בצורה ובקליפה, לא רק בגוון.",
+      "retest_he": "צילומי רמות 2 ו-3 בשני המכשירים; בדיקה חיה של מעבר מרמה 1 ל-2.", "needs_live": true
+    },
+    {
+      "title_he": "הניקוד והמילה 'מדויק!' קופצים במרכז המערכה, לא על הגזר שהונח, ולפעמים פעמיים",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-maaracha.js:77" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:97-104" } ],
+      "child_impact_he": "הילד לא יודע איזה גזר קיבל את הציון, כי גם השכן מקבל ציון חדש באותו רגע.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:79",
+      "fix_he": "לעגן כל אירוע ניקוד לגזר שלו (מיקום הגזר לפי id).",
+      "retest_he": "רצף פריימים אחרי הנחת גזר שלישי: המספרים קופצים מעל הגזרים הנכונים.", "needs_live": false
+    },
+    {
+      "title_he": "פתרון זהה בכל ביקור",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/m-maaracha.js:30" }, { "type": "code", "ref": "src/game/h157/m-maaracha.js:32-38" } ],
+      "child_impact_he": "אחרי שלמדו את המרווח, כל ביקור באותה רמה זהה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "משתנה קבוע לכל ביקור מלוח היום (גזר עקום, מקום תפוס, רוח מכיוון אחר) בלי אקראיות.",
+      "retest_he": "שני ביקורים ברמה 2: הסידור הנכון שונה.", "needs_live": false
+    },
+    {
+      "title_he": "צללית כהה לא מזוהה מאחורי המערכה",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "guess", "ref": "גוף כהה בצורת צלב בראש הפריים; לא זוהה בקוד של המשחקון" } ],
+      "child_impact_he": "חפץ שחור בלי צורה מסיח את העין.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לזהות את החפץ (כנראה מהעולם) ולהאיר או להוציא אותו מהפריים.",
+      "retest_he": "צילום אמצע: אין גוש כהה לא מזוהה.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: מרווח בין הגזרים קובע את זרימת האוויר, האבק מראה את האוויר אחרי כל גזר, ורמה 3 הופכת את הכלל (סוגרים את הצד שמול הרוח). זו החלטה אמיתית ולא הקשה סתמית.",
+    "worst": "כל מה שהילד נוגע בו שטוח או פרימיטיבי: ערימה של מלבנים מצוירים, גליל כהה במקום עץ, ריבוע אדום במקום גחלת ורשת צהובה. ובסוף הילד לא מצית בעצמו.",
+    "prototype": "הערימה הדו־ממדית, תבנית הקופסאות הצהובות, הגחלת הקופסה, האש שהיא החלפת צבע, והכוהן שעומד בצד.",
+    "needs_live": [ "האם ילד מצליח לפגוע בחלון המרווח (כ-9 פיקסלים) בטלפון אמיתי", "תחושת הגרירה עם הגזר 72 פיקסלים מעל האצבע", "עוצמת הצלילים והאם נערמים כשכמה גזרים מקבלים ציון יחד", "רגע ההצתה והבעירה (לא צולם: הרובוט לא סיים)", "רמות 2 ו-3 (לא צולמו)", "האם ילד ירצה לבנות שוב" ]
+  },
+  "sources_flags": [
+    { "claim_he": "מבנה של שתי שכבות שבהן 'גשרים' חוצים לרוחב מוצג כסדר המערכה; במשנה שבקוד אין תיאור של שכבה חוצה", "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'. תמיד ב, ד כפי שמצוטט בקוד: 'סדר מערכה גדולה במזרח... ורווח היה בין הגזרין'", "verified": false },
+    { "claim_he": "רוח מערבית שמחייבת לסגור את המרווח שבצד המערב (רמה 3) מוצגת בלי סימון 'המחשה'", "rule_or_source": "כלל 37", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה עצמה טובה (מרווח שקובע זרימת אוויר, ורוח שהופכת את הכלל ברמה 3), אבל רמה 1 היא העתקת תבנית, הניקוד לא משקף את המערכה הסופית, וההצתה נלקחה מהילד. מבחינת אמנות זה אבטיפוס: גזרים שטוחים בערימה, גלילים כהים, רשת צהובה וגחלת קופסה. לא מאושר."
+}

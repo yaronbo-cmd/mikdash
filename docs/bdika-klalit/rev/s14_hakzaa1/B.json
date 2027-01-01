@@ -1,0 +1,226 @@
+{
+  "row": "s14:hakzaa1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: ידית העבודה, גלגל העומק, היד השנייה (הטיה)", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:141 | code:src/game/h109/director.js:478 | code:src/game/h137/kit14.js:114" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (u 0→0.6, dist 4.95→38.44)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true | still:pc/04-right-drag.jpg | code:src/game/h109/director.js:338" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h109/director.js:483 (pointer על window ב-capture) | code:src/game/h137/hakzaa.js:143" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/02-ready.jpg" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg | measure:profiles.pc.controls.probes[wheel-out].after.centerHit=8 (dist 38.44)" },
+        { "test_he": "החפץ הפעיל לפחות 30% מרוחב המסך", "result": "pass", "evidence": "still:pc/02-ready.jpg (הלוח בערך 46% מהרוחב) | code:src/game/h137/hakzaa.js:119" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:116 | still:pc/02-ready.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:294 (wants=true כשיד על הידית) | code:src/game/h109/director.js:172" },
+        { "test_he": "דרך חזרה ברורה אחרי מבט סביב", "result": "fail", "evidence": "still:pc/04-right-drag.jpg (אין כפתור '↩ מבט רגיל') | measure:profiles.pc.controls.cameraReturned=false, keys.escape.reacted=false" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה את מה שנבנה", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:244 (הסרט מכוון אל שולחן הנגר, לא אל התקרה) | still:pc/12-end-budget.jpg" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "המקצוע יושב על הלוח, אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:251 | still:pc/02-ready.jpg" },
+        { "test_he": "משקל מורגש (עמוק כבד, נגד הסיבים גורר)", "result": "unknown", "evidence": "code:src/game/h137/hakzaa-model.js:118 (DEEP_MAX, DRAG_V); התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h137/hakzaa-model.js:167 | code:src/game/h137/hakzaa-model.js:169 | code:src/game/h137/hakzaa-model.js:133" },
+        { "test_he": "חפצים לא קופצים", "result": "unknown", "evidence": "guess: החלפת הלוח מיידית אחרי 0.9 שנ' (hakzaa.js:227), לא נראה ברצף פריימים (bursts ריק)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:19 (BOOK.s14.yard) | still:pc/01-open.jpg" },
+        { "test_he": "מה שנבנה נשאר, נראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h137/hakzaa.js:224 | code:src/game/h137/world.js:59 (קרשים בתקרה רק אם יש גג) — לא צולם" },
+        { "test_he": "כלל 69: הכלים יורדים בסוף ורק מה שנבנה נשאר", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:302 (המקצוע, הלוח והשולחן של המשחקון יורדים) | code:src/game/h137/world.js:95 (בחצר נשארים רגלי השולחן, ערמת הקרשים והשבבים: סדנה, לא פיגום) | still:pc/12-end-budget.jpg מוצף אור ולא מאשר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:289 (keep כל שנייה) | code:src/game/h137/hakzaa-model.js:209" },
+        { "test_he": "אין תגמול כפול או עקיפה ברענון", "result": "fail", "evidence": "code:src/game/h137/hakzaa-model.js:208 (save בלי passes/small) | code:src/game/h137/hakzaa-model.js:209 (load → next מאפס את הלוח הנוכחי)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:140 (down נחסם כש-busy או לא בשלב plane) | code:src/game/h137/hakzaa-model.js:109 (עומק רק בין מעברים)" },
+        { "test_he": "רענון באמצע לא שובר ולא נותן יתרון", "result": "fail", "evidence": "code:src/game/h137/hakzaa-model.js:209 (הלוח הנוכחי מתחיל מחדש: מעברים וקרע קטן נמחקים)" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אין יד שנייה: ההטיה של רמות 2 ו-3 לא נגישה בעכבר",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:141 (היד השנייה נוצרת רק ב-down עם button 2)" },
+        { "type": "code", "ref": "src/game/h109/director.js:478 (כפתור עכבר שאינו שמאלי לא מגיע ל-act.down) ו-:484 (לחיצה שנייה בזמן גרירה מגיעה רק כ-ptr.chord ב-move)" },
+        { "type": "code", "ref": "src/game/h137/kit14.js:114 (אצבעות window מתעלמות מאותו pointerId של העכבר)" },
+        { "type": "code", "ref": "src/game/h109/director.js:172 (כפתור ימני בלי גרירה שמאלית = מבט סביב)" }
+      ],
+      "child_impact_he": "ברמה 2 ההוראה אומרת 'היד השנייה מטה את המקצוע', ובלוח האחרון רק ההטיה עוברת נקי באמצע. בעכבר אין שום דרך להטות: לחיצה ימנית תוך כדי גרירה לא נקלטת, ולבד היא מסובבת מצלמה. השחקן במחשב נכשל בלי להבין למה. גם בונוס 'שתי ידיים' ברמה 1 לא ניתן להשגה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h137/kit14.js:108",
+      "fix_he": "לקרוא את ptr.chord (כפתור ימני תוך גרירה) כיד השנייה, או לתת במחשב מקש (Shift / גלגלת בזמן גרירה) להטיה. לבדוק בכל המשחקונים שמשתמשים ב-fingers() בשתי ידיים (שלבים 7–14).",
+      "retest_he": "בעכבר, רמה 2 לוח 4: גרירה שמאלית עם לחיצה ימנית מטה את המקצוע 4° ומעלה והמעבר באמצע נקי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקיפת מונה המעברים בדחיפות קצרות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:133 (כל תא נחתך תוך כדי תנועה)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:167 (מהלך קצר מ-8dp: 'nostroke', לא נספר)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:169 (עד 9.6dp עדיין לא נספר, אבל בדיקת 'הלוח ישר' כן רצה)" }
+      ],
+      "child_impact_he": "ילד שמגלה 'נגיעות קטנות' יכול להקציע את כל הלוח בעשרות דחיפות של סנטימטר, אף אחת לא נספרת, ולקבל זהב ו'מושלם' עם 0 או 1 מעברים. התכנון (כמה שפחות מעברים) מאבד משמעות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לספור חיתוך גם במהלך קצר: מהלך שחתך עץ נספר כמעבר (או חלקי), או שחיתוך מתחיל רק אחרי מרחק מינימלי.",
+      "retest_he": "רמה 1 לוח 1: 30 דחיפות של 7dp עם הסיבים; מונה המעברים עולה והציון לא זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום בגלגלת מכניס את המצלמה לקיר: העבודה לא נראית",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.centerHit=8, dist=38.44" }
+      ],
+      "child_impact_he": "חמש לחיצות גלגלת: חצי מסך קיר אבן וחצי פיגום. השולחן והלוח נעלמו, רק 'בינוני' ויד-הרמז צפים על הקיר, ו'המשחק ממתין'. הילד לא רואה לא את העבודה ולא את העולם.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:203",
+      "fix_he": "בדיקת חסימה במסלול המבט (raycast מהעבודה למצלמה) והסטה של המבט לצד הפתוח של החצר; או זווית יציאה ייעודית לחצר הנגרים.",
+      "retest_he": "גלגלת 3, 5 ו-8 לחיצות: השולחן בפריים ואין קיר שמכסה יותר מרבע מסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי סיבוב בכפתור ימני אין כפתור חזרה ו-Esc לא עובד",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.cameraReturned=false; keys.escape.reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:581 (הכפתור '↩ מבט רגיל' אמור להופיע) | :392 (Esc רק במבט-על)" }
+      ],
+      "child_impact_he": "המצלמה נשארת בזווית החדשה והשולחן קטן ורחוק. לפי הקוד אמור להופיע '↩ מבט רגיל', אבל בצילום הוא לא נראה. הילד צריך לנחש שגלגלת קדימה מחזירה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:581",
+      "fix_he": "לבדוק למה הכפתור לא מוצג (שכבה או z-index), ולהוסיף Esc ו-מקש רווח כחזרה גם במבט חלקי.",
+      "retest_he": "גרירה ימנית ושחרור: הכפתור נראה; Esc מחזיר לזווית העבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין שום מקש מקלדת, והגלגלת לא מסובבת את גלגל העומק",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:138 (קלט רק מ-pointer)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 ינסה 1/2/3 או גלגלת לעומק. שום דבר לא קורה, וגלגלת מזיזה מצלמה. מרגיש כמו אפליקציית מגע.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "מקשים 1/2/3 או Q/E לעומק, Esc לחזרה, רווח לשחרור. לשקול גלגלת = עומק כשהעכבר מעל הגלגל.",
+      "retest_he": "לחיצה על 1/2/3 משנה את 'דק/בינוני/עמוק' עם הקליק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע לוח מוחק את המעברים והקרע הקטן: ניסיון חוזר חינם",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:208 (השמירה בלי passes, small, ומצב הלוח)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:209 (load → next: הלוח הנוכחי חדש)" }
+      ],
+      "child_impact_he": "מי שהגזים במעברים או קרע קרע קטן מרענן את הדף ומקבל את אותו לוח נקי עם ציון זהב אפשרי. הקרעים הגדולים כן נשמרים.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור גם את מצב הלוח הנוכחי (e, passes, small, scars) ולטעון אותו.",
+      "retest_he": "4 מעברים בלוח 1, רענון: המונה עדיין 4.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשיכה לאחור בסוף מראה את שולחן הנגר ולא את התקרה שנבנתה",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:244 (eye BX+4, TOP+6 · aim השולחן)" },
+        { "type": "code", "ref": "src/game/h137/world.js:59 (הקרשים מופיעים בתקרה התחתונה של ההיכל)" },
+        { "type": "still", "ref": "pc/12-end-budget.jpg" }
+      ],
+      "child_impact_he": "הקרשים 'עולים לבית' ונעלמים מלמעלה, והתגמול בסוף הוא מבט על חצר. הילד לא רואה איפה הקרשים שלו נכנסו.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "סרט הסיום יעבור אל התקרה (או אל ערמת הקרשים המוכנים) ויראה את הקרשים החדשים במקומם.",
+      "retest_he": "צילום הסיום מראה את הקרשים בתקרה או בערמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 1.86 מיליון משולשים, וחומרים שלא משוחררים בכל לוח",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1861842, calls=253, geometries=871" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:62 (27 שיבוטי חומר פחם לכל לוח, בלי dispose)" },
+        { "type": "code", "ref": "src/game/h137/world.js:110 (מספר הקרשים במפתח: כל לוח גמור בונה מחדש את כל ההיכל באמצע המשחקון)" }
+      ],
+      "child_impact_he": "פי 3.7 מתקציב המשולשים לנייד. בטלפון חלש ייתכנו גמגומים, במיוחד ברגע שלוח נגמר והעולם נבנה מחדש.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h137/world.js:110",
+      "fix_he": "לבדוק במכשיר אמיתי; לשחרר geometry/material בבניית לוח; לעדכן רק את קרשי התקרה בלי לבנות את כל העולם.",
+      "retest_he": "renderer.info אחרי 3 לוחות: מספר החומרים לא עולה; זמן פריים ברגע סיום לוח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "(מחוץ לתחום) המקצוע, הלוח והשולחן בנויים מקופסאות",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:91-99 (המקצוע: קופסה, ידיות קופסה, גליל על מקל)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:36-40, :54 (שולחן ולוח: box)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "החפץ שהילד אוחז בו לא נראה כמו מקצוע: קורת עץ באורך 1.4 מטר עם שתי קוביות צבעוניות וצלחת על מוט. גם הלוח הוא לוח חלק עם ריבועים שחורים.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h137/look.js",
+      "fix_he": "מודל מקצוע אמיתי (גוף, להב, ידיות), לוח עם סיבים וקצוות, ושולחן נגר.",
+      "retest_he": "צילום 800×360: המקצוע מזוהה כמקצוע בלי הסבר.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו חכם: עומק, כיוון סיבים, מהירות וקרעים קובעים את התוצאה, והזום בגלגלת חוזר בדיוק לעמדה בלי לאבד מצב.",
+    "worst": "במחשב היד השנייה פשוט לא קיימת, אז רמות 2 ו-3 לא ניתנות למשחק כמו שתוכננו; ובנוסף אפשר לעקוף את מונה המעברים בדחיפות קצרות.",
+    "prototype": "המקצוע, הלוח והשולחן מקופסאות; אחרי זום רואים קיר; אין מקלדת; הסיום מראה שולחן ולא את התקרה.",
+    "needs_live": ["תחושת המשקל של המקצוע העמוק והגרירה נגד הסיבים", "האם פס המהירות קריא תוך כדי גרירה בעכבר", "זמן פריים ברגע שלוח נגמר והעולם נבנה מחדש", "האם '↩ מבט רגיל' באמת חסר או רק לא צולם", "רמות 2 ו-3 בעכבר מההתחלה ועד הסוף", "כניסה חוזרת אחרי סיום ורענון באמצע (לא צולמו)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון מיומנות עם מודל הקצעה עשיר, אבל במחשב הוא שבור ברמות 2–3: אין דרך להפעיל את היד השנייה בעכבר. יש עקיפה מכנית של מונה המעברים, הזום מכניס את המצלמה לקיר, ואין מקלדת. לא מאושר."
+}

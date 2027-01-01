@@ -1,0 +1,156 @@
+{
+  "row": "c:stage=1team150",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: כפתורי התיבות, הלשוניות והחזרה עובדים בקליק", "result": "pass", "evidence": "still:pc/10-end-budget.jpg | code:src/game/base141/ui.js:44" },
+        { "test_he": "גלגלת: במסך ניהול היא צריכה לגלול. כשמשחקון רץ מאחורי המסך הבמאי בולע אותה", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 | measure:edge.cases[1].before.phase=act" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/base141/ui.js (אין טיפול ב-contextmenu במסכי הבסיס; יש רק ב-h139/act3d.js:158)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר את המסך)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false | still:pc/06-after-keys.jpg" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/05-left-drag-right-side.jpg (חצי מסך ריק, פס יעד ברוחב 1500px עם 3 כפתורים) | measure:profiles.pc.hud.smallText (10–11.5px)" },
+        { "test_he": "קליקים לא אובדים, גרירה לא מתנתקת", "result": "pass", "evidence": "measure:edge.cases (rapid-taps, release/cancel-mid-drag: אין תקיעה, pointersStillDown=0)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors='phone640 skipped'" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM בלי מצלמה משלו (shared.md §2: ל-nihulC אין מצלמה). העולם מוסתר לגמרי מאחורי המסך.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (המסך לא משתמש במצלמה)" },
+        { "test_he": "המטרה בפריים, אין קיר, אין קפיצה", "result": "na", "evidence": "still:pc/05-left-drag-right-side.jpg" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "guess" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין הצלחה בלי המיומנות: היעד השבועי נספר רק ממה שנבנה באתר", "result": "pass", "evidence": "code:src/game/nihul150/model.js:65-89" },
+        { "test_he": "אין תגמול כפול על תיבה", "result": "pass", "evidence": "code:src/game/nihul150/model.js:100-117 (op id + paid)" },
+        { "test_he": "אין עקיפה דרך שעון המכשיר", "result": "fail", "evidence": "code:src/game/nihul150/model.js:53,81,254-270" },
+        { "test_he": "התנגשויות, ריחוף, משקל", "result": "na", "evidence": "מסך DOM בלי חפצים פיזיים" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום שלו בעולם, ורואים את ההר שנבנה", "result": "fail", "evidence": "still:pc/05-left-drag-right-side.jpg (מסך אטום מלא, 'ההר שלי' הוא אימוג'י ⛰️) | code:src/game/nihul150/screens.js:128" },
+        { "test_he": "מה שנבנה נשאר ונראה אחרי טעינה", "result": "unknown", "evidence": "measure:edge.cases[3] (בלכידה לא נבנה דבר: כל המספרים 0; קישור #stage=1 מוחק שמירה)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "מסך ניהול: לא בונים בו דבר" },
+        { "test_he": "יציאה באמצע לא מוחקת ואין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul150/model.js:108 (paid נרשם לפני אנימציית התיבה) | code:src/game/nihul150/screens.js:156" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] , edge.consoleErrors=[] , edge.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות תגמול", "result": "pass", "evidence": "measure:edge.cases[0].delta (הכול 0) | still:phone/12-edge-rapid-taps.jpg" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא מכפילים", "result": "pass", "evidence": "measure:edge.cases[3].doubled=false | still:phone/15-edge-reload.jpg" },
+        { "test_he": "המצב מאחורי המסך יציב", "result": "fail", "evidence": "measure:edge.cases[0].after.phase=film → edge.cases[1].before.phase=act, mission=bkia1 בלי קלט של השחקן" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב זה נראה כמו אפליקציית טלפון מתוחה: חצי מסך ריק וטקסט זעיר",
+      "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" }, { "type": "measure", "ref": "profiles.pc.hud.smallText: '0 השבוע' 11.5px, תוויות התיבות 10px, 'נפתחת בר\"ח' 10px" }, { "type": "code", "ref": "src/game/base141/css.js:81" } ],
+      "child_impact_he": "ילד בן 13 במסך 1600 רואה פס סגול ארוך עם 3 קופסאות קטנות ושורה אחת, והחצי התחתון ריק. זה מרגיש כמו דף אינטרנט ולא כמו מסך מועדון של משחק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js:81",
+      "fix_he": "פריסה למחשב: רוחב מרבי ומרכוז, עמודה שנייה (חברים/תרומות לצד היעד), תיבות גדולות יותר עם מספרים 14px ומעלה, והר תלת־ממדי קטן בצד הריק.",
+      "retest_he": "צילום ב-1600×900 וב-1366×768: אין יותר משליש מסך ריק, אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון מתחיל לרוץ מאחורי המסך הפתוח, והגלגלת נבלעת",
+      "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[0].after.phase=film, edge.cases[1].before.phase=act mission=bkia1 (בלי קלט)" }, { "type": "code", "ref": "src/game/h109/director.js:390-397" }, { "type": "code", "ref": "src/game/base141/ui.js:171 fire('home') — אין מאזין שעוצר את העולם" } ],
+      "child_impact_he": "בקישור של המסך, סרט הפתיחה נגמר ו'מבקעים את הסלע' מתחיל מאחורי המסך. כשהילד סוגר את המסך הוא נופל לאמצע משחקון שלא בחר. בזמן הזה גלגלת העכבר מעל המסך לא גוללת אותו אלא מזיזה מצלמה נסתרת או פותחת מבט על.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "כשמסך הבית פתוח: לעצור את הבמאי (לא להתחיל משחקון ולא לקחת גלגלת). בבמאי: לצאת מהמאזין כש-body.b41-open.",
+      "retest_he": "לפתוח #stage=1#team150, לחכות 60 שניות, לגלגל מעל המסך ולסגור אותו: המסך נגלל, והשחקן חוזר להליכה ולא לתוך משחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר את המסך",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys[escape].reacted=false, modal=null" }, { "type": "still", "ref": "pc/06-after-keys.jpg" }, { "type": "code", "ref": "src/game/base141/ui.js (אין keydown בקובץ)" } ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לחזור, ולא קורה כלום. צריך לחפש את החץ הקטן בפינה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "Esc סוגר דיאלוג פתוח, ואז את המסך, ואז את הבית. מקשי 1/2 ללשוניות.",
+      "retest_he": "Esc במסך הצוות ובדיאלוג 'הבנתי': כל לחיצה סוגרת שכבה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ימני פותח את תפריט הדפדפן במסכי הבסיס",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "contextmenu מבוטל רק ב-src/game/h139/act3d.js:158 וב-h139/kit.js:106, לא ב-base141 או nihul150" }, { "type": "guess", "ref": "לא צולם תפריט הדפדפן" } ],
+      "child_impact_he": "קליק ימני מראה 'שמור תמונה / בדוק רכיב' — שובר את תחושת המשחק ומזמין יציאה מהדף.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/base141/ui.js:154",
+      "fix_he": "preventDefault ל-contextmenu על שכבת הבית (b41-homeL).",
+      "retest_he": "קליק ימני במסך הצוות: אין תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק אחד משמיע שלושה צלילי 'tap'",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.sounds: tap ב-tWall 90699, 90700, 90702 על קליק אחד (inputs[0])" }, { "type": "code", "ref": "src/game/base141/ui.js:41 (wire על הבית :170 ועל המסך :210, שניהם capture) + src/game/nihul150/screens.js:153" } ],
+      "child_impact_he": "כל לחיצה נשמעת חזקה ומרוחה, כמו הד. אחרי כמה לחיצות זה מעצבן.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "צליל לחיצה אחד: wire של הבית לא ישמיע כשהיעד בתוך .b41-scr, ופעולות לא ישמיעו tap נוסף.",
+      "retest_he": "יומן הצלילים: קליק אחד = צליל אחד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'ההר שלי' הוא אימוג'י: המסך מסתיר את ההר האמיתי",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" }, { "type": "code", "ref": "src/game/nihul150/screens.js:128" } ],
+      "child_impact_he": "המסך מדבר על 'ההר שלי' ועל מה שנבנה, אבל לא מראה אותו. הילד לא רואה את הקשר בין המספרים לבין האבנים שהניח.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "תמונה חיה קטנה של ההר (מבט על מהעולם) בכרטיס ההר, או מסך שקוף למחצה שההר נראה מאחוריו.",
+      "retest_he": "צילום מסך הצוות אחרי בנייה: רואים את החומה שנבנתה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שינוי תאריך במכשיר נותן תיבות ראש חודש ושבועות חדשים",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/model.js:254-270 (מפתח לפי חודש עברי מ-Date.now, grant חד־פעמי לכל מפתח)" }, { "type": "code", "ref": "src/game/nihul150/model.js:53,81,105" } ],
+      "child_impact_he": "ילד בן 13 שמזיז את תאריך המחשב לראש חודש אחר מקבל 15 דינר בכל פעם, בלי לבנות כלום. ביעד השבועי צריך עדיין לבנות, אבל כל שבוע מזויף פותח שלוש תיבות חדשות.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לא לתת תיבה לחודש/שבוע מוקדם מהאחרון שנפתח (שמירת 'הגבוה ביותר שנראה'), ולהתעלם מזמן שחוזר אחורה.",
+      "retest_he": "להזיז שעון קדימה, לפתוח, להחזיר ולהזיז שוב: אין דינרים נוספים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עולם של 2 מיליון משולשים מצויר מאחורי מסך אטום",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=180, triangles=1979928 בזמן שהמסך פתוח" }, { "type": "code", "ref": "src/game/base141/ui.js:156 (קנבס דמות נוסף createStage)" } ],
+      "child_impact_he": "בטלפון חלש המסך הפשוט הזה עלול לחמם ולגמגם, כי שני רינדורים תלת־ממדיים רצים מאחוריו ואף אחד לא רואה אותם.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/base141/ui.js:154",
+      "fix_he": "לעצור את רינדור העולם ואת קנבס הדמות כש-.b41-scr פתוח.",
+      "retest_he": "renderer.info בזמן מסך פתוח: 0 קריאות ציור חדשות; בדיקת FPS וחום בטלפון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי: היעד השבועי נספר רק ממה שנבנה באתר, וכל תיבה נפתחת פעם אחת לפי מזהה פעולה (model.js:65-117). הקשות מהירות ורענון לא שוברים ולא מכפילים.",
+    "worst": "במחשב זה דף טלפון מתוח עם חצי מסך ריק, בלי Esc ובלי חסימת קליק ימני, ובקישור המשחקון מתחיל לרוץ מאחורי המסך ובולע את הגלגלת.",
+    "prototype": "'ההר שלי' הוא אימוג'י, ובלכידה כל המספרים 0. היעד השבועי לא נראה פועל כי לא נבנה כלום. קישור ההדגמה עם חברים לא צולם.",
+    "needs_live": [
+      "היעד השבועי עולה אחרי בנייה אמיתית, ותיבה נפתחת ונשמרת אחרי רענון",
+      "קישור #team150-demo (6 חברים) ב-1366×768: האם צריך לגלול ואם הגלגלת עובדת",
+      "640×360 (לא צולם)",
+      "FPS וחום בטלפון כשהמסך פתוח והעולם מצויר מאחוריו",
+      "עוצמת שלושת צלילי ה-tap על קליק אחד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM תקין מבחינת נתונים: לא סופר דבר שלא נבנה ולא מכפיל תיבות. במחשב הוא נראה כמו אפליקציה מתוחה, בלי מקלדת ועם תפריט דפדפן בקליק ימני, והעולם ממשיך לרוץ מאחוריו: בקישור משחקון מתחיל מאחורי המסך ובולע את הגלגלת. לא מאושר."
+}

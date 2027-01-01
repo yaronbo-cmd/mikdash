@@ -1,0 +1,229 @@
+{
+  "row": "ulam:stage=1otzar",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (איזו החלפה, איפה, באיזה סדר) והתוצאה משתנה", "result": "pass", "evidence": "code:src/match3/index.js:245-262 (move → isValidSwap → resolve → goalsMet/lose)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (יד־רמז מראה החלפה, אבל המונה 'מטרת השלב 0/30' עם אייקון אבן לא אומר שצריך להתאים ליד הסלע; שורת ההסבר של השלב לא נראית)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/match3/index.js:280 (כוכבים לפי ניקוד, כולל מהלכים שנשארו) + code:src/match3/levels.js:267 (ספי כוכבים מכוילים בבוט: 35% ו־75%)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/chain.js:100 (כפתור 'שוב!' גדול) + code:src/game/ulam/index.js:243" },
+        { "test_he": "אין זמן מת / הצלחה במזל", "result": "pass", "evidence": "code:src/match3/index.js:274-277 (סיום: עד 10 מהלכים נשארים מתנגנים במהירות 0.6; מילוי הלוח אקראי ולכן חלק מהשרשראות במזל, כמו בכל match-3)" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/match3/index.js:250 (צליל m3swap מיד בתחילת המהלך) + measure:profiles.pc.eventLog.inputs[2].firstFeedback.dGameMs=234 (אין כרטיס מסך: דורש בדיקה חיה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/match3/index.js:247 (נעילה רק בזמן פתרון השרשרת, כמו בכל match-3)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/match3/index.js:229 (m3match/m3cascade + m3rise) + code:src/match3/view.js:392-400 (חלקיקים, מילה) + still:pc/08-play-mid.jpg (מצוין! וזוהר)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/match3/view.js:399 (יפה/מצוין/נפלא/אדיר לפי עומק השרשרת) + code:src/game/ulam/chain.js:17,131-138 (חותמת וצליל שונים לרגיל/טוב/מושלם)" },
+        { "test_he": "מסך מלא רק בסוף משחק מושלם", "result": "pass", "evidence": "code:src/game/ulam/chain.js:28,62-64" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "code:src/match3/view.js:400 (המילה במרכז הלוח 900ms) + code:src/match3/view.js:446 (praise 1300ms) + still:pc/08-play-mid.jpg (מצוין! על אבני הלוח)" }
+      ]
+    },
+    "3": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נפח ומראה תלת־ממדי לחפץ", "result": "na", "evidence": "code:src/game/ulam/otzar.js:1 + docs/specs/mischakei-beinayim-he.md §3 ('הציור והמגע נשארים כמו שהם': לוח דו־ממדי מצויר במכוון; הכלים מצוירים עם הצללה ומבריקים, לא צורות שטוחות) still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, מתכת, זהב, חרס נבדלים", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (מנורת זהב, כד כחול מזוגג, רימון, אבן גזית, סלע סדוק אפור)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/match3/art.js:388-389 (רקע המחצבה: שלושה מלבנים בהירים ב־fillRect) + still:pc/07-play-early.jpg (מלבנים צפים בפינות, רקע ריק ומטושטש)" },
+        { "test_he": "הצללית מזוהה ב־800×360", "result": "pass", "evidence": "still:phone/07-play-early.jpg (כל ששת הכלים נבדלים; המזבח עם חוט הסיקרא נראה כמו עוגה)" },
+        { "test_he": "דמויות מהסט החדש בעבודה", "result": "na", "evidence": "code:src/game/ulam/otzar.js:196 (אין דמויות בלוח; רק סמל כוהן 'אתה כאן' במפה)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו־3 מוסיפות כלל או מיומנות (בקוד ובצילום)", "result": "pass", "evidence": "code:src/match3/levels.js:63-77 (כל שלב 1–15 מלמד מכניקה: כלי, יתד, שכבות, אור, קומבו...) — לא צולמו רמות 2–3 (meta.levels=[])" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/match3/index.js:244 (יד־רמז רק בשלב 1 בשני המהלכים הראשונים; רמז אחרי 0.9ש' בשלבים 1–2, אחר כך 5ש')" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/match3/levels.js:95-108 (עקומה עולה, שלב קשה כל 7 עם הצלחת בוט 60%, שלב נשימה אחריו)" },
+        { "test_he": "הכלל החדש מוסבר לילד ברגע שהוא מופיע", "result": "fail", "evidence": "code:src/game/ulam/otzar.js:94-96 (כרטיס הפתיחה של המנוע, שמכיל 'טיפ:' של השלב, מוסתר ונלחץ אוטומטית) + still:pc/07-play-early.jpg, still:phone/07-play-early.jpg (שורת הרמז מתחת לכותרת לא נראית)" },
+        { "test_he": "פרק חדש מוסיף ולא חוזר", "result": "fail", "evidence": "code:src/match3/levels.js:39 ('the same ladder in each field's materials') + code:src/game/ulam/otzar.js:19 (היער נפתח אחרי שלב 10 במחצבה ומתחיל שוב משלב לימוד 1)" }
+      ]
+    },
+    "11": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/audio.js:295-322 (m3swap, m3match עם טון עולה בשרשרת, m3special, m3bad, m3win, m3stars לפי מספר כוכבים, m3fail) + code:src/game/ulam/chain.js:64 (fanfare למושלם) + measure:profiles.phone.eventLog.soundsByMoment.miss=[m3bad]" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/audio.js:468 (נחיתות רבות באותו רגע = צליל אחד)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "code:src/game/audio.js:11,69 (השתקה נשמרת) + code:src/game/ulam/base.js:93-98; כפתור השתקה בתוך הלוח לא נראה בצילומים" }
+      ]
+    },
+    "14": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (רמה עולה, שיא, כוכבים)", "result": "pass", "evidence": "code:src/game/ulam/otzar.js:42-51,187-199 (מפת שלבים, כוכבים לכל שלב, דגל פתיחת פרק, תיבה בסוף הפרק) + still:pc/01-open.jpg" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "code:src/game/ulam/otzar.js:131-139 (טבלת 'מה צריך לכל כוכב' עם ✓ על מה שהושג) + code:src/game/ulam/otzar.js:159-160 (מונה פרק ★ x/45)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/match3/levels.js:39 (שלושת הפרקים חוזרים על אותו סולם לימוד בחומרים אחרים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שורת ההסבר של כל שלב לא מגיעה לילד: כרטיס הפתיחה מוסתר והרמז בתחתית לא נראה",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/otzar.js:94-96" },
+        { "type": "code", "ref": "src/match3/index.js:218 (הכרטיס מכיל hint: hintTxt)" },
+        { "type": "code", "ref": "src/match3/ui.js:131,249 (הרמז אמור להופיע בעמודה מתחת לכותרת)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-play-early.jpg" }
+      ],
+      "child_impact_he": "שלבים 2–15 מלמדים כל אחד דבר חדש (ארבעה בשורה עושים כלי, צורת ר עושה יתד, חמישה עושים אור). הילד לא רואה את המשפט שמסביר את זה, ולכן הכלי החדש מופיע בלי הסבר והשלב נראה כמו עוד אותו לוח.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות את hintOf(field, level) במסך השלב של האולם (מעל 'מה צריך לכל כוכב') ובשורה קצרה על הלוח בתחילת השלב; לבדוק למה .m3-foot .hint לא נראה בלרוחב.",
+      "retest_he": "שלבים 2, 3, 5 בטלפון ובמחשב: המשפט של השלב נראה לפני המהלך הראשון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושת הפרקים הם אותו סולם לימוד בצבע אחר; היער מתחיל שוב מ'החלף שני כלים'",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/match3/levels.js:39" },
+        { "type": "code", "ref": "src/match3/levels.js:62-77" },
+        { "type": "code", "ref": "src/game/ulam/otzar.js:19" }
+      ],
+      "child_impact_he": "אחרי עשרה שלבים במחצבה הילד פותח את יער הלבנון ומקבל שוב שלב לימוד קל עם אותם כלים. הקושי יורד והפרק החדש מרגיש כמו חזרה, לא כמו התקדמות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בפרק השני והשלישי להתחיל מעקומת הקושי שבה נגמר הפרק הקודם, וללמד בהם רק את המכניקה של השדה (גפן, ארז שצף לים, עפר וגושי זהב) במקום לחזור על כל הסולם.",
+      "retest_he": "levelInfo('forest',1..5) מול levelInfo('quarry',10..15): קושי לא יורד, וכל שלב ביער מציג כלל של היער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילים 'מצוין!' / 'הבונים מברכים!' יושבות על מרכז הלוח כמעט שנייה",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/match3/view.js:399-400" },
+        { "type": "code", "ref": "src/match3/view.js:446" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "המילה מכסה שתי שורות של כלים בזמן שהילד כבר מחפש את המהלך הבא.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להעלות את המילה מעל המקום שבו הייתה ההתאמה ולהעלים אותה תוך 500ms, או להשקיף אותה מהר.",
+      "retest_he": "רצף פריימים סביב שרשרת: אחרי 0.5ש' הכלים שמתחת למילה נראים במלואם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רקע הלוח ריק וגס: שלושה מלבנים בהירים שצפים בפינות",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/match3/art.js:388-389" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "הכלים מצוירים יפה, אבל מסביב ללוח יש רקע חום מטושטש עם ריבועים שנראים כמו שאריות. הלוח מרגיש מודבק על רקע זמני.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": "src/match3/art.js:373",
+      "fix_he": "לצייר את המחצבה מאחורי הלוח (מדרגות חציבה, גושים חצובים, חוצבים קטנים) או לטשטש את ההר האמיתי; להוריד את המלבנים.",
+      "retest_he": "צילום משחק במחשב ובטלפון: אין צורות פשוטות צפות ברקע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה־HUD של העולם (100, 40, 0) נראה דהוי דרך שכבת האולם",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-early.jpg (פינה שמאלית עליונה)" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls: gm-chip '40', gm-purse '100' coveredBy div.u-shead" }
+      ],
+      "child_impact_he": "מספרים חיוורים מאחורי המשחק נראים כמו באג ומבלבלים: האם זה הניקוד שלי?",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/hall.js (שכבת .u142 מעל ה־HUD של המשחק)",
+      "fix_he": "להסתיר את .gm-top כשהאולם פתוח, או לתת לשכבת האולם רקע אטום.",
+      "retest_he": "כל משחק באולם: אין מספרי HUD של העולם בפינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוכבים נמדדים בנקודות (19,000 / 23,500) אבל בזמן המשחק אין מספר נקודות",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg (טבלת 'מה צריך לכל כוכב')" },
+        { "type": "code", "ref": "src/match3/ui.js:255-257 (רק פס עם שלושה כוכבים)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד קורא '23,500 נקודות' ואז במשחק רואה רק פס. קשה לו לדעת כמה חסר למושלם ולמה מהלכים שנשארים שווים הרבה.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להציג את מספר הנקודות ליד הפס, או לנסח את טבלת הכוכבים לפי הפס ('עד הכוכב השלישי') ולהסביר שכל מהלך שנשאר מוסיף.",
+      "retest_he": "מסך השלב והלוח מדברים באותה יחידה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בניצחון הלוח אומר 'עוד חומר לבנייה!' אבל באולם שום דבר לא עובר לבנייה",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/match3/index.js:272" },
+        { "type": "code", "ref": "src/game/ulam/otzar.js:5-6,109" }
+      ],
+      "child_impact_he": "הילד מצפה לראות אבנים במחסן הבנייה ולא מוצא. הבטחה שלא מתקיימת (כלל 55: שום תווית לא טוענת דבר שהמשחק לא מדד).",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "כשהלוח רץ מהאולם להחליף את השורה ל'כל מהלך שנשאר הופך לכלי — עוד נקודות!'.",
+      "retest_he": "ניצחון עם מהלכים שנשארו מהאולם: אין אזכור של בנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אייקון המזבח (לבן עם פס אדום ולהבות) נקרא בגודל קטן כמו עוגת יום הולדת",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/match3/art.js:60" },
+        { "type": "still", "ref": "phone/07-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 8 יקרא לזה 'עוגה'. זה לא מפריע לשחק, אבל מפספס את מה שהכלי אמור ללמד.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "להוסיף את הכבש (המעלה) ואת הקרנות בפינות, ולהפוך את האבן לגסה יותר כך שהצללית תהיה של מזבח.",
+      "retest_he": "צילום 800×360: לשאול שלושה ילדים מה זה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: match-3 מלא ומכויל, עם 15 שלבי לימוד שכל אחד מוסיף כלל, שלבים קשים ושלבי נשימה, וכוכבים לפי יעילות. הצלילים מגוונים ועולים עם השרשרת, ו'מושלם!' במסך מלא רק על תוצאה מושלמת.",
+    "worst": "הילד לא רואה את המשפט שמלמד את הכלל החדש של כל שלב (הכרטיס מוסתר), והפרקים יער וזהב חוזרים על אותו סולם לימוד, כך שההתקדמות מרגישה כמו חזרה.",
+    "prototype": "הרקע מאחורי הלוח: חום מטושטש עם מלבנים צפים, ומספרי HUD של העולם שנראים דרך השכבה.",
+    "needs_live": [
+      "האם ילד רוצה לשחק עוד שלב",
+      "תחושת ההחלפה והשרשרת: מהירות נפילה, השהיה בין שלבי השרשרת",
+      "אורך הסיום (המהלכים שנשארים מתפוצצים) — מספק או מעייף",
+      "עוצמת הצלילים והאיזון ביניהם, וכמה פעמים m3rise ו־m3match יחד מעייפים",
+      "תגובה ראשונה בפועל תוך 100ms בטלפון אנדרואיד חלש",
+      "כמה זמן המילה 'מצוין!' באמת מכסה את הלוח"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המנורה מצוירת עם קנים ישרים באלכסון; בקוד עצמו כתוב שקשת טיטוס מראה קנים מעוגלים ושזו החלטה פתוחה",
+      "rule_or_source": "src/match3/art.js:45: \"straight diagonal branches (the project's default, REVIEW ⚑1; the Arch of Titus shows round ones)\"; כלל 37: כל טענה עם מקור",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה טובה ומוכחת: match-3 מכויל עם סולם לימוד, שלבים קשים וכוכבים לפי יעילות, וצלילים ופידבק מגוונים. אבל ההסבר של כל שלב לא מגיע לילד, הפרקים חוזרים על אותו סולם, והרקע מאחורי הלוח נראה זמני. לא מאושר: אף ממד שלי לא מגיע ל־9."
+}

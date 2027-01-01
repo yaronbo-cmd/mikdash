@@ -1,0 +1,207 @@
+{
+  "row": "s4:bariach1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה (גרירה לא מתנתקת, קליקים לא אובדים)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:112-113 (setPointerCapture) | measure:profiles.pc.eventLog.inputs[*].takenByGame=stopped; play.ended=true" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (dist 22.2→88.8, חזרה ל-22.2) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (right-drag moved=0) | still:pc/04-right-drag.jpg | code:src/game/h139/act3d.js:158 (רק חוסם תפריט) + src/game/h109/director.js:348 (hudEl מדלג על .h109-ui)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/h144/act4.js:47,84-85 (חצי מסך שמאל/ימין ופינות אגודל) | code:src/game/h144/act-bariach.js:103 (חץ ⬆ בפינה השמאלית) | still:pc/16-play-early.jpg" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:105,156,173 (fit על resize) | still:phone640/01-open.jpg" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב (גלגלת)", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch 300→60px, moved=0) | still:phone/03-pinch-zoom-out.jpg | code:src/game/h109/director.js:348,413" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה / קיר לא מסתיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (עמוד שחור וקיר אפור תופסים את רוב הפריים, השער קטן מאחורי קיר)" },
+        { "test_he": "החפץ הפעיל גדול והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (השער כ-45% מהרוחב) | code:src/game/h139/act3d.js:163 (X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (שוט קבוע) | measure:profiles.pc.controls.probes[left-drag-right-side].moved=0" },
+        { "test_he": "מבט סביב (כפתור ימני / אגודל ימין) בתוך המשחקון, כלל 61/66", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; profiles.phone.controls.lookAroundWorks=false" },
+        { "test_he": "משיכה לאחור בסוף היחידה", "result": "pass", "evidence": "still:pc/20-burst-end-3.jpg, pc/26-end.jpg (מבט רחב על השער והכוהן)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h144/m-bariach.js:80 (תחנות מספריות 0.33/0.6 על ציר אחד, אין גאומטריה) | code:src/game/h144/act-bariach.js:93-94 (מיקום הנגר מנוסחה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/17-play-end.jpg, pc/26-end.jpg (הנגר מונח על הרצפה, הכנפיים על אבני הציר)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h144/act-bariach.js:72 (הזזה 1:1 לגרירה, בלי אינרציה) - דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "measure:v2 edge.cases[miss-on-purpose] driverLog end pts 120/120 perfect=true עם יד שגויה (×1.8, ×4 הקשות, 15% המתנה) | code:src/game/h144/act-bariach.js:32 (ברמה 1 בחצי מהזרעים אין כנף פתוחה) + m-bariach.js:89 (40 על כל החלקה)" },
+        { "test_he": "ניסיונות ניצול (הקשות, גרירה בחוץ, ביטול, מצלמה) לא נותנים ניקוד", "result": "pass", "evidence": "measure:exploit.anyGain=false" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/h144/world4.js:19-21 (כתובת מהספר BOOK.s04) - pass לכתובת | still:pc/26-end.jpg, pc/02-ready.jpg (השער עומד לבד ברחבה, בלי חומת העזרה סביבו)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h144/plan4.js:122 (x.lock נשמר) + world4.js:162-163 (המנעול, הנגר והמפתח מוצגים לפי השמירה) | still:pc/27-after-end.jpg" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת המשחקון מוסרת) + world4.js:160 (המסגרת הזמנית רק כשלא תלוי) | still:pc/26-end.jpg (אין פיגום, רק השער, הנגר על חבלו והתושבות)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false (המשחקון מתחיל מחדש; מה שנבנה קודם לא נמחק)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; exploit.anyGain=false" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/18-burst-end-1.jpg → pc/19-burst-end-2.jpg → pc/20-burst-end-3.jpg" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "fail", "evidence": "still:pc/17-play-end.jpg (שורת ההוראה 'השער נפתח: undefined') | code:src/game/h144/act-bariach.js:96-97,169 | measure:errors=[] (אין שגיאת קונסול)" },
+        { "test_he": "הקשות מהירות לא שוברות", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta score=0, pointersStillDown=0, nextTapTaken=true" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag], [cancel-mid-drag] pointersStillDown=0 | code:src/game/h139/act3d.js:157 (pointercancel→up)" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שלא קיים בקובץ" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום בצביטה ואין מבט סביב (כפתור ימני / אגודל ימין) בתוך המשחקון",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false (pinch moved=0)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; profiles.phone.controls.lookAroundWorks=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg, pc/04-right-drag.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui) + src/game/h139/act3d.js:154 (קנבס המשחקון מסומן h109-ui)" }
+      ],
+      "child_impact_he": "בטלפון אין שום דרך לצאת למבט על בזמן המשחקון. במחשב גרירה בכפתור ימני לא עושה כלום, אז אי אפשר להציץ על העולם.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "להעביר את זיהוי הצביטה והכפתור הימני לפני claim של act3d (או לא לסמן את קנבס המשחקון כ-h109-ui לצורך onPtr).",
+      "retest_he": "צביטה ב-800×360 וגרירה ימנית ב-1600×900 בכל משחקוני שלבים 0-4: המצלמה זזה וחוזרת, המצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה המצלמה נוחתת מאחורי עמוד וקיר",
+      "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.pos=[-95,32.24,20.49] dist 88.8" } ],
+      "child_impact_he": "גלגלת אחורה ורואים עמוד שחור וקיר אפור על רוב המסך, והשער קטנטן מאחוריהם. לא רואים את העולם, רק קיר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:354 (ovEnter) + h109/look.js:9",
+      "fix_he": "בדיקת התנגשות של המצלמה הנסוגה (raycast מהמטרה), או הרמת זווית המבט בזום כך שתמיד מעל הקירות.",
+      "retest_he": "שלוש נקישות גלגלת בכל אחד מששת השערים: אין גאומטריה שחוסמת יותר מ-20% מהפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב: סכמת שני אגודלים על חצאי מסך, בלי מקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act4.js:47 (isLeft = חצי שמאלי), act-bariach.js:48-50,59 (ראש הנגר בגרירה בחצי השמאלי, החלקה בחצי הימני)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "still", "ref": "pc/16-play-early.jpg (חץ ⬆ בפינה השמאלית התחתונה)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 לא מבין למה צריך לגרור דווקא בצד שמאל של המסך כדי להרים את הנגר. זה מרגיש כמו אפליקציית טלפון מוגדלת. אין קיצורי מקלדת ואין שינוי סמן במעבר מעל חלק שאפשר לגעת בו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107 (dn) + src/game/h144/act4.js:47",
+      "fix_he": "בעכבר: לתפוס את החפץ עצמו (ראש הנגר, הנגר) במקום חצי מסך; סמן יד בריחוף; Esc לחזרה, רווח לצעד הבא.",
+      "retest_he": "ב-1600×900 בעכבר: כל צעד מתבצע בגרירה על החפץ עצמו; סמן משתנה בריחוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לקבל 'מושלם' בלי מיומנות: רוב הצעדים לא נמדדים",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "v2 edge.cases[miss-on-purpose].driverLog: end pts 120/120 perfect=true עם יד שגויה" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:32 (ברמה 1 כנף פתוחה רק כש-R0<0.5)" },
+        { "type": "code", "ref": "src/game/h144/m-bariach.js:72 (ראש הנגר: max, בלי דיוק), :76-93 (החלקה: כל תנועה ימינה נצברת, 40 אם לא נעצר)" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:64,79-82 (10 צעדי נעילה ופתיחה: הקשה על טבעת מהבהבת, בלי ניקוד ובלי טעות)" }
+      ],
+      "child_impact_he": "בחצי מהפעמים ברמה 1 הנגר נכנס ב-40 נקודות מכל גרירה ימינה. עשר ההקשות של נעילה ופתיחה הן לחיצה על עיגול. המיומנות היחידה היא כיוון בית הפינים והתאמת יתד לקו.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בהחלקה: מהירות או כוח שנמדדים (נגר כבד שנעצר אם מושכים מהר מדי); תמיד כנף אחת פתוחה כאצבע ברמה 1; לאחד את צעדי הנעילה והפתיחה לשתי מחוות שנמדדות.",
+      "retest_he": "יד שגויה (×1.8, ×4 הקשות) מקבלת פחות מ-3 כוכבים; בכל הזרעים של רמה 1 ההחלקה דורשת פעולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מציגה 'השער נפתח: undefined' בסוף",
+      "dim": 16, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/17-play-end.jpg" }, { "type": "code", "ref": "src/game/h144/act-bariach.js:96-97 (hintOf רץ אחרי done), :169 (OP_LBL[M.openStep()] כש-seq=5)" } ],
+      "child_impact_he": "ברגע השיא, כשהשער נפתח, הילד רואה את המילה האנגלית undefined באמצע ההוראה. נראה כמו משחק שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "ב-hintOf: אם M.done, לא לעדכן את הרמז (או לנקות אותו).",
+      "retest_he": "רמות 1 ו-2: הצילום של רגע הפתיחה בלי undefined.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשערים הדרומיים כיוון הגרירה הפוך לתנועת הנגר (ניתוח קוד)",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:72 (Math.max(0, f.x - f.x0) * (F.k > 0 ? 1 : 1): גורם כיוון שלא עושה כלום)" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:93 (הנגר נע ב-+x), act4.js:42 (המצלמה ב-F.inn(d); בשער דרומי k=-1 והמבט ל-+z, כך ש-+x הוא שמאל המסך)" },
+        { "type": "code", "ref": "src/game/world/grid.js:244 (שערי הדלק, הבכורות, המים בצד S)" }
+      ],
+      "child_impact_he": "בשערים 4-6 הילד גורר ימינה (לפי החץ ➡), והנגר זז שמאלה על המסך. מבלבל, ונראה שהשליטה שבורה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לגזור את כיוון הגרירה מההטלה של ציר הנגר על המסך (S(A, קצה) פחות S(A, ראש)), ולא מ-f.x בלבד; לצייר את החץ לפי אותו כיוון.",
+      "retest_he": "#bariach1 על שער דרומי (בכורות/מים/דלק): גרירה בכיוון החץ מזיזה את הנגר באותו כיוון על המסך.",
+      "needs_live": true
+    },
+    {
+      "title_he": "השער עומד לבד ברחבה, בלי החומה שהוא אמור להיות בה",
+      "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/26-end.jpg, pc/02-ready.jpg, phone/25-after-end.jpg" }, { "type": "guess", "ref": "השערה: חומת העזרה שייכת לשלב אחר ולא נבנית בדף #bariach1 (world4.js:119-120 מזכיר את שלב 2)" } ],
+      "child_impact_he": "רואים שתי כנפי דלת עם נגר באמצע רחבה ריקה. אין חומה לנעול, ולכן לא ברור למה צריך מנעול.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h144/world4.js:80-81 (siteOpen/wallHoles)",
+      "fix_he": "לוודא שהחומה וחוריה קיימים בכל כניסה לשלב 4, גם בקישור ישיר.",
+      "retest_he": "צילום הסיום: השער בתוך פתח בחומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה המשקפית, הטבעת ושתי שורות טקסט נשארות על המסך",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg (העיגול והטבעת מצוירים מעל הקיר; 'המשחק ממתין' עולה על שורת הרמז)" }, { "type": "code", "ref": "src/game/h139/act3d.js:176-177 (draw והרמז בלי בדיקת מצב המבט)" } ],
+      "child_impact_he": "במבט רחוק עיגולי הממשק מרחפים מעל קיר ולא מצביעים על כלום, ושתי שורות טקסט חופפות.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:176",
+      "fix_he": "כש-look.away: להסתיר את שכבת המשחקון ואת שורת הרמז ולהשאיר רק את 'חזרה לעבודה'.",
+      "retest_he": "גלגלת החוצה: אין עיגולים ושורה אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע מתחיל את המשחקון מאפס, והנקודות של הצעד הראשון נעלמות",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "edge.cases[reload-mid-play]: score 40→0, scoreKept=false, progressKept=false" } ],
+      "child_impact_he": "מי שסגר את הדפדפן באמצע מתחיל שוב מבית הפינים. זה לא שובר כלום, אבל מתסכל.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h139/act3d.js:44",
+      "fix_he": "לשמור את חלק המשחקון שהושלם (box/bolt) ולחזור אליו.",
+      "retest_he": "רענון אחרי בית הפינים: חוזרים לשלב הנגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-1.9 מיליון משולשים במחשב וכמיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load end: triangles=1921820, calls=340; profiles.phone.load end: triangles=984702, calls=217" } ],
+      "child_impact_he": "בטלפון חלש זה עלול להיות איטי. אי אפשר לדעת בלי מכשיר אמיתי.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD לעולם ולקהל; לבדוק במכשיר אנדרואיד אמיתי.",
+      "retest_he": "renderer.info בטלפון: עד 500 אלף משולשים ו-300 קריאות ציור, ו-FPS במכשיר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לנגר בן 13 אמה אין משקל: זז 1:1 עם האצבע",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-bariach.js:71-72, :93-94 (מיקום ישיר מהגרירה, ראש הנגר max בלי השהיה)" } ],
+      "child_impact_he": "קורת ארז ענקית מחליקה כמו מקל. אין רגע שמרגישים שהיא כבדה (כלל 21).",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "השהיה ואינרציה בתנועת הנגר, וחריקה כשהוא עובר תחנה.",
+      "retest_he": "וידאו חי: הנגר מפגר אחרי האצבע ונעצר ברכות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הגלגלת במחשב יוצאת וחוזרת לעבודה בלי לאבד מצב. בסוף יש משיכה לאחור, והשער הנעול נשאר בעולם בלי פיגומים.",
+    "worst": "רוב הצעדים לא דורשים מיומנות: יד שגויה קיבלה 120/120 'מושלם'. בסוף מופיע 'השער נפתח: undefined'.",
+    "prototype": "עשרה צעדי נעילה ופתיחה שהם הקשה על עיגול מהבהב. שליטה של חצאי מסך בעכבר. נגר שהוא קופסה שזזה לפי נוסחה. השער עומד בלי חומה.",
+    "needs_live": [ "משקל הנגר ותחושת ההחלקה", "כיוון הגרירה בשערים הדרומיים", "FPS בטלפון עם כמיליון משולשים", "רמות 2 ו-3 (לא צולמו: row time budget)", "כניסה חוזרת אחרי סיום", "האם ילד ירצה שוב" ]
+  },
+  "sources_flags": [
+    { "claim_he": "מנעול פינים מעץ ומפתח עם יתדות, ושהמפתח נדרש גם לנעילה: לפי הקוד זו המחשה ובחירת עיצוב. לא ראיתי שזה מסומן לשחקן כהמחשה.", "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן \"המחשה\"' (src/game/h144/m-bariach.js:13)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון עובד מתחילתו ועד סופו בלי שגיאות קונסול, והגלגלת במחשב תקינה. אבל אין צביטה ואין מבט בכפתור ימני, והזום נוחת מאחורי קיר. יד שגויה מקבלת 'מושלם', ובסוף מופיע 'undefined'. לא מאושר."
+}

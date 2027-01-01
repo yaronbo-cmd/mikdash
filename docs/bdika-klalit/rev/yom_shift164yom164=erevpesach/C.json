@@ -1,0 +1,204 @@
+{
+  "row": "yom:shift164yom164=erevpesach",
+  "reviewer": "C",
+  "itemType": "shift",
+  "evidence_note_he": "הרובוט לא הגיע לשום תחנה: כל הצילומים מראים רק את הפשפש בלילה ואת כרטיס המשמרת (play.stations=[], steps=0, timedOut=true). לכן משחקון שלוש הכתות עצמו נבדק מהקוד בלבד. זה חסר בראיות, לא ממצא.",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:34-58 (סדר: קודם המלא ואז הריקן; מיון כסף/זהב; כיוון הזריקה ליסוד)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "guess: אין צילום של התחנה; ההוראה היא שורה מתחלפת (act-chag.js:51)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:57 (ניקוד רק לפי טעויות סדר; קצב ההלל לא נכנס לניקוד בכלל)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h162/cal162.js:31 (התחנה רק בערב פסח האמיתי) + code:src/game/h164/plan164.js:49" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:26 (רמה 1: אותו רצף הקשה-החלקה-הקשה 5 פעמים בלי שינוי)" },
+        { "test_he": "המשחקון בכלל מגיע לשחקן בקישור הזה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + still:phone/07-end-budget.jpg + measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah]" }
+      ] },
+    "2": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h162/act-chag.js:34-41 (צליל מיידי בכל קלט); לא נמדד בתחנה" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:35-40 (אין זמן המתנה, הכוהן מחכה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:34,38 (לכל בזיך רק צליל pop; אירוע ניקוד רק בסוף כת: m-chag.js:57)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:75 (מדויק! פעם אחת לכל כת של 5-6 בזיכין, לא לצעד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1022-1024 (perfectScreen בסוף מעשה בלבד)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח תלת-ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h162/kit162.js:23 (הבזיך = שני עיגולים שטוחים על קנבס)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h162/kit162.js:23 (כסף וזהב = שני צבעי מילוי בלבד)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/voice162.js:59-72 (הכוהנים בשורה = ציור קנבס דו-ממדי: גלימה, קווי ידיים, עיגול ראש)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "guess: אין צילום של התחנה" },
+        { "test_he": "הדמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:30 (4 כוהני Meshy נבנים בעולם ועומדים) + act-chag.js:63-71 (מי שעובד זה ציור דו-ממדי)" },
+        { "test_he": "העולם סביב קריא", "result": "fail", "evidence": "still:pc/07-play-early.jpg (המסך כמעט שחור, כבשים בצללית בלבד)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:24-28,60-62 (כת 2: שתי שורות כסף וזהב; כת 3: זריקה ליסוד; רמה 3: השער והתקיעות)" },
+        { "test_he": "רמות 2 ו-3 נראות בצילום", "result": "unknown", "evidence": "measure:levels=[]" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:51 (אותה שורת רמז בכל הרמות; אין יד-רמז בגל 6-8 לפי shared.md §5)" },
+        { "test_he": "אין קיר קושי ואפשר להגיע לרמות", "result": "fail", "evidence": "code:src/game/h164/plan164.js:82 + src/game/h162/cal162.js:31 (רמה עולה רק בביקור הבא, והתחנה קיימת רק בערב פסח: רמה 2 בעוד שנה)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:34,38 (קבלה ומסירה שתיהן pop)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:44 + voice162.js:49 (מקהלת הלל שגדלה בקול לכל קצב נכון)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:75 (X.quick עם צליל, אבל רק לכת שלמה)" },
+        { "test_he": "צליל לטעות שונה מהצלחה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:36,39 (החטאת זריקה = ui, אותו צליל של החזרת ריקן נכונה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:50 (fanfare + ניצוצות ביסוד)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "needs_live" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "fail", "evidence": "code:src/game/h162/cal162.js:31 (פעם בשנה, ביום אחד)" },
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h164/plan164.js:82 (st.lv לכל תחנה)" },
+        { "test_he": "תוצאה שנשארת בעולם או שיא", "result": "fail", "evidence": "code:src/game/h162/plan162.js:31 (רק תג 'ההלל מלא'; אין שינוי בעולם)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "guess: מספר קולות ההלל מוצג, אבל לא נשמר ולא נספר" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "בקישור של ערב פסח אין בכלל את שלוש הכתות: משמרת לימוד מוחקת את עבודת היום",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (role שמתחיל ב-learn חוזר לפני itemsOf)" },
+        { "type": "measure", "ref": "profiles.pc.play.shift = {role: learn1, seq: [siyur, kiyor, olah]}" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg (כרטיס 'משמרת לימוד: השומר' 🐑💧🔥 בלי שורת 📅)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (הלוח מבטיח 'היום: ערב פסח. שלוש כתות')" }
+      ],
+      "child_impact_he": "הילד רואה 'היום ערב פסח, שלוש כתות', משחק סידור, כיור ועולה, והמשמרת נגמרת בלי פסח. ההבטחה לא מתקיימת.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "בשמירה חדשה ביום מיוחד: להוסיף את עבודת היום גם למשמרת הלימוד, או לא להציג את שורת היום עד שהיא נכנסת למשמרת.",
+      "retest_he": "לפתוח #shift164#yom164=erevpesach בשמירה חדשה: בכרטיס המשמרת מופיע 🥈 ובסוף המשמרת מגיעים לשלוש הכתות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבזיכין והכוהנים בשורה הם ציורים שטוחים על קנבס",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/kit162.js:23 (bazich = שני A.disc)" },
+        { "type": "code", "ref": "src/game/h162/voice162.js:59-72 (person = גלימה וקווים בקנבס 2D)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:63-75 (כל השורה, הבזיך והמזבח מצוירים בשכבת הקנבס)" }
+      ],
+      "child_impact_he": "החפץ העיקרי, בזיך הכסף או הזהב עם הדם, הוא עיגול צבעוני. הכוהנים שמעבירים אותו הם בובות קו. זה נראה כמו משחק פלאש ולא כמו המקדש שמסביב.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/voice162.js:59",
+      "fix_he": "בזיך תלת-ממדי (כוס מתכת מחודדת בלי שוליים, כסף וזהב בחומר אמיתי) ביד כוהני Meshy בשורה בעולם, ומצלמה על השורה במקום קנבס.",
+      "retest_he": "צילום של כת 2 בטלפון: הבזיך נראה כמתכת בנפח, ושני הכוהנים לידך דמויות תלת-ממדיות בתנועת מסירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין תגובה לבזיך הבודד: הניקוד והמילה 'מדויק!' רק בסוף כת שלמה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:57 (M.add רק ב-endKat)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:75 (X.quick רק על אירוע score)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:34,38 (לכל בזיך רק pop)" }
+      ],
+      "child_impact_he": "ברמה 1 הילד עושה 15 פעולות ומקבל הבזק ומילה פעם אחת. כל מסירה טובה עוברת בשקט, בלי זהב, בלי רצף.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/m-common.js:7",
+      "fix_he": "אירוע הצלחה לכל בזיך שעבר בסדר הנכון: הבזק על הבזיך, 'מושלם!' קטן, רצף עולה. הניקוד הסופי לכת נשאר.",
+      "retest_he": "רצף פריימים סביב מסירה אחת: תוך 100ms הבזק, צליל, מילה ורצף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קצב ההלל, הרעיון הכי טוב במכניקה, לא משפיע על הניקוד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:33 (voices עולה בקצב 0.5-2.2 שנ')" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:57 (הציון רק לפי errs+mixes)" }
+      ],
+      "child_impact_he": "ילד שמעביר בקצב ושומע את המקהלה מתמלאת מקבל אותו ציון כמו ילד שמקיש לאט בלי קצב. אין סיבה להשתפר מעבר לסדר הנכון, שלומדים בפעם הראשונה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "'ההלל מלא' (12 קולות) כתנאי לכוכב השלישי או לזהב, כך שהקצב הוא המיומנות ולא רק קישוט.",
+      "retest_he": "שני משחקים בלי טעויות, אחד בקצב ואחד לאט: הציון שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא רצף קבוע אחד, 5 פעמים, בלי שינוי",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:24,27 (lv1: nk=1, כת אחת של 5 בזיכי כסף)" }
+      ],
+      "child_impact_he": "הקשה מימין, החלקה שמאלה, הקשה משמאל, חמש פעמים. אחרי הבזיך השני זו עבודה אוטומטית ולא אתגר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כבר ברמה 1 לשלב משהו משתנה: קצב השורה מאיץ, או בזיך זהב אחד שצריך לשים לב אליו.",
+      "retest_he": "רמה 1: לפחות שני מצבים שונים בתוך הכת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התחנה קיימת רק בערב פסח האמיתי, ולכן רמה 2 מגיעה רק בעוד שנה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/cal162.js:31 (erevpesach רק ב-holiday erev-pesach)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:82 (lvOf לפי st.lv, עולה בביקור)" }
+      ],
+      "child_impact_he": "ילד שאהב את שלוש הכתות לא יכול לשחק שוב או לראות את השורה הכפולה והזריקה עד הפסח הבא. זה סותר את הכלל 'אפשר לחזור ולשחק מתי שרוצים'.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h162/cal162.js:15",
+      "fix_he": "אחרי שמשחקים את היום פעם אחת, להשאיר אותו פתוח לאימון מהלוח (כמו autoTo), והעונה האמיתית נותנת בונוס ולא נעילה.",
+      "retest_he": "שמירה שגמרה ערב פסח, ביום חול: אפשר לפתוח את שלוש הכתות מהלוח ברמה 2.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל להצלחה ולטעות",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:36 (החזרה נכונה = ui)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:39 (החטאת זריקה = ui)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:34,38 (קבלה ומסירה = pop)" }
+      ],
+      "child_impact_he": "באוזן אין הבדל בין זריקה שהחטיאה לבין צעד נכון, ובין לקבל למסור.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל מתכת לקבלה, צליל החלקה למסירה, נקישת כוס ריקה להחזרה, וצליל החטאה ברור לזריקה.",
+      "retest_he": "יומן הצלילים: חמשת המצבים בחמישה שמות שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פתיחת המשמרת כמעט שחורה; הפשפש לוח שטוח",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (פשפש = לוח חום עם קווים, הרקע שחור)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (רוב המסך שחור, רואים רק צללית כבשים)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "בטלפון הילד לא רואה איפה הוא ומה סביבו. העזרה והמקדש לא נראים, רק HUD על רקע כהה.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:41",
+      "fix_he": "לילה עם אור לפידים חם שמאיר את הקירות ואת הכוהנים, ופשפש עם מסגרת, ציר ומנעול בנפח.",
+      "retest_he": "צילום פתיחה בטלפון: רואים את קיר העזרה, את הפשפש בנפח ואת הכוהנים שממתינים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכלל מהמשנה הוא כלל המשחק: 'מקבל את המלא ומחזיר את הריקן', שורת כסף ושורת זהב שלא מתערבבות, ומקהלת ההלל שגדלה עם הקצב (m-chag.js:24-62).",
+    "worst": "בקישור הזה, בשמירה חדשה, שלוש הכתות לא מגיעות בכלל: משמרת הלימוד מוחקת את עבודת היום, אף שהלוח מכריז 'ערב פסח. שלוש כתות'.",
+    "prototype": "כל התחנה מצוירת על קנבס דו-ממדי: בזיכין הם עיגולים וכוהנים הם בובות קו, מעל עולם תלת-ממדי חשוך.",
+    "needs_live": [
+      "האם ההחלקה שמאלה והבחירה למעלה או למטה (כסף או זהב) נוחה באגודל",
+      "האם מקהלת ההלל נשמעת ומרגשת, ועוצמתה",
+      "הצטברות צלילים כשמעבירים מהר",
+      "האם ילד ירצה לשחק שוב",
+      "קריאות התחנה בתאורת הלילה בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בבנייה 164 שלוש הכתות מוצגות בלילה (LISH.night כולל kitot, pack164.js:41). שחיטת הפסח הייתה ביום, אחרי תמיד של בין הערביים.",
+      "rule_or_source": "פסחים ה, א: 'תמיד נשחט בשמונה ומחצה וקרב בתשעה ומחצה; בערבי פסחים נשחט בשבע ומחצה וקרב בשמונה ומחצה'",
+      "verified": false
+    },
+    {
+      "claim_he": "בכת השלישית הילד הוא 'הקרוב אצל המזבח' והשער ננעל בין הכתות עם תקיעות. לבדוק שהתקיעות בין הכתות הן לפי המשנה ולא תוספת.",
+      "rule_or_source": "פסחים ה, ה-ז: 'נכנסה כת ראשונה, נתמלאה העזרה, נועלו דלתות העזרה, תקעו הריעו ותקעו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "בקישור של ערב פסח, בשמירה חדשה, תחנת שלוש הכתות לא מגיעה בכלל, כי משמרת הלימוד מוחקת את עבודת היום (plan164.js:49). המכניקה עצמה מבוססת היטב על המשנה, אבל היא מצוירת בדו-ממד, נותנת תגובה רק בסוף כת, והקצב לא נספר. כך היא פתוחה רק יום אחד בשנה. לא מאושר."
+}

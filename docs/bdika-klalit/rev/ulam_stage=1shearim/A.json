@@ -1,0 +1,251 @@
+{
+  "row": "ulam:stage=1shearim",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (גוררים חבל על מפת ההר)", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:67 | still:phone/08-end-budget.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/ulam/hayei.js:15 (השהיה 64px, כפתורי כרטיס 64px: עובר) | code:src/game/ulam/shearim/view.js:66 (רדיוס הצמדה כ-22px, כלומר כ-44px קוטר לנקודות שלא רואים) | measure:profiles.phone.hud.smallTargets ➜ 44x44 במסך האולם" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:47 (קצה החבל מצויר 30px מעל האצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:71 (האצבע השנייה מתעלמת, הראשונה ממשיכה למשוך חבל)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:102 (pointerup ו-pointercancel מאפסים את הגרירה)" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "unknown", "evidence": "code:src/game/ulam/shearim/model.js:31 (שערי חולדה ב-y=106 מתוך 112, כ-20px מתחתית מסך 360) | guess (התנגשות עם מחוות הניווט של אנדרואיד)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-intro.jpg (כרטיס של כ-45 מילים בארבע פסקאות) | code:src/game/ulam/shearim/view.js:132" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/06-play-early.jpg (אין יד, אין שורה) | code:src/game/ulam/shearim/view.js:8 (No meters, no labels, no arrows)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:132-137 (אין הדגמה כלל; הוראת המחווה רק בשורת המקור 11.5px)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (אין מונה עולים ואין יעד בזמן המשחק) | code:src/game/ulam/shearim/model.js:316 (M.suggest קיים ולא בשימוש במסך)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:370 (טבעת קהל נסגרת סביב קבוצה תקועה) | code:src/game/ulam/shearim/view.js:334 (סימן הטבעת נשאר)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/ulam/shearim/model.js:316 (מסלול מוצע קיים ולא מוצג) | code:src/game/ulam/shearim/view.js:240 (כיוון הזרם רק בדמויות זעירות בשקיפות 0.5)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:154-157 (כרטיס כישלון עם 'שוב' ראשי) | code:src/game/ulam/shearim/view.js:185" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/ulam/shearim/model.js:23 (ring: 24 שניות המתנה ואז הקבוצה הולכת; שלוש = סוף) | code:src/game/ulam/shearim/levels.js:12 (dayT 75)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/shearim/model.js (ציון רק לפי מי שעלה, אין הפחתה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:111 (נגמרו החבלים: הסליל רועד; נגיעה בחבל מחזירה אותו) — ההסבר רק ב-11.5px בכרטיס" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/ulam/hayei.js:10 (direction:rtl) | still:phone/05-play-intro.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד (הוראה 16px)", "result": "fail", "evidence": "code:src/game/ulam/hayei.js:30 (גוף הכרטיס 14px) | code:src/game/ulam/hayei.js:31 (שורת ההוראה 11.5px) | measure:profiles.phone.hud.smallText 'עוד 200 לכסף' 10.2px, 'המטרה' 11px" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/ulam/shearim/view.js:240-247 (הזרם שמראה את כיוון החבל: דמויות ברדיוס 0.7 יחידה, כ-2px, בשקיפות 0.5 על חבל בהיר)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/08-end-budget.jpg (היעד מסומן בחפץ שהקבוצה נושאת ובסמל בלשכה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:232 (הזהבה רכה בסינוס של 3.4 שניות)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-intro.jpg (טקסט צפוף ומלא מונחים) | code:src/game/ulam/shearim/view.js:169 (פרס: 'עומדים צפופים ומשתחווים רווחים')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/ulam/shearim/levels.js:12 (עולי הרגל, ביכורים, לשכת השמנים, נזיר, שער חולדה) | still:phone/06-play-early.jpg (לשכות עם סמל: כד, נזיר — חלקי)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js (אין קישורים)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/shearim/view.js:154 (כישלון רך: 'נסו לפרוש את החבלים אחרת')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין הדרכה בתוך המשחק: חומת טקסט ואז מפה שקטה בלי יד ובלי שורה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:132-137" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:8" }
+      ],
+      "child_impact_he": "ילד בן 9 מדלג על הכרטיס, רואה מפה יפה ושקטה, ולא יודע שצריך לגרור מהשער. הקבוצה הראשונה מגיעה ונסגרת בטבעת לפני שהבין מה לעשות.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/hayei.js:84",
+      "fix_he": "שורה אחת קצרה ('גררו מהשער אל הכד') ויד שמדגימה גרירה מהשער אל היעד של הקבוצה הראשונה, ונעלמת אחרי החבל הראשון. הכרטיס: כותרת ושני משפטים לכל היותר.",
+      "retest_he": "צילום 2 שניות אחרי 'פותחים את השערים': יד-רמז ושורה בפריים; אחרי חבל ראשון נכון הן נעלמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזמן המשחק אין מונה: הילד לא יודע כמה עלו וכמה צריך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:8" }
+      ],
+      "child_impact_he": "היעד (23/32/40) מופיע רק בכרטיס הפתיחה. במשחק אין מספר ואין שעון גלוי, אז הילד לא יודע אם הוא מצליח עד הסוף.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מונה קטן בעולם (למשל ערימת הביכורים ליד המזבח עם מספר, או קו יעד) שמראה עלו/יעד.",
+      "retest_he": "צילום אמצע משחק: רואים כמה עלו מול היעד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחץ זמן: קבוצה שמחכה 24 שניות הולכת, שלוש כאלה מסיימות את היום",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:23" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:370" }
+      ],
+      "child_impact_he": "ילד איטי או מתלבט רואה טבעת קהל נסגרת ומאבד את היום. סותר את כלל 32 של בעל המשחק (בלי לחץ זמן).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה א: בלי טבעות, או טבעת ארוכה בהרבה; להכניס את הלחץ רק מרמה ב או ג, ולהשאיר את ההשהיה בולטת.",
+      "retest_he": "ברמה א קבוצה בלי דרך מחכה 60 שניות ולא נגמר היום.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אחרי טעות לא רואים לאן לתקן; כיוון הזרם כמעט בלתי נראה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:316" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:240-247" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg" }
+      ],
+      "child_impact_he": "חבל שנמשך נגד הכיוון נראה בדיוק כמו חבל טוב; רק דמויות זעירות דוחפות. הילד לא מבין למה הקבוצה לא הולכת.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להציג את M.suggest כשביל רפאים אחרי כמה שניות תקיעה; לסמן חבל נגד הזרם בבירור (הקהל הדוחף גדול יותר, חץ או צבע של חבל רפוי).",
+      "retest_he": "משיכת חבל נגד הזרם ברמה א: תוך שתי שניות רואים שהוא שגוי ואיפה החבל הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה או אצבע שנייה הופכות למשיכת חבל",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:67-71" }
+      ],
+      "child_impact_he": "ילד שמנסה להגדיל בשתי אצבעות מושך חבל בטעות ומבזבז חבלים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/hayei.js:76",
+      "fix_he": "כשאצבע שנייה נוגעת: לבטל את הגרירה הפעילה ולהחזיר את החבלים שנמשכו בה.",
+      "retest_he": "צביטה על המפה: לא נוסף חבל ומספר הסלילים לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השערים בתחתית המסך, באזור מחוות הניווט של אנדרואיד",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/model.js:31" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg" },
+        { "type": "guess", "ref": "גרירה כלפי מעלה מ-20px התחתונים עלולה להפעיל 'בית' באנדרואיד" }
+      ],
+      "child_impact_he": "כל חבל מתחיל בגרירה כלפי מעלה מקצה המסך התחתון; בטלפון עם ניווט במחוות זה עלול להוציא את הילד מהמשחק.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להשאיר שוליים תחתונים לשערים (להזיז את המפה למעלה), או לאפשר להתחיל חבל מנקודה שמעל השער.",
+      "retest_he": "בטלפון אנדרואיד אמיתי עם מחוות: 10 גרירות מהשער, אף אחת לא יוצאת מהמשחק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "נגיעה קצרה בחבל מוחקת אותו",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:102" },
+        { "type": "guess", "ref": "ילדים נוגעים בקבוצות שהולכות על החבל" }
+      ],
+      "child_impact_he": "ילד שנוגע בקבוצה כדי 'לעזור' לה מוחק את החבל שהיא הולכת עליו, ולא מבין מה קרה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "מחיקה בלחיצה ארוכה או בגרירה חזרה, או לא למחוק קטע שקבוצה הולכת עליו.",
+      "retest_he": "נגיעה קצרה בקבוצה שהולכת: החבל נשאר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט קטן: הוראת המחווה 11.5px, גוף הכרטיס 14px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/hayei.js:30-31" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:136" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'עוד 200 לכסף' 10.2px, 'המטרה' 11px, '23 עולים' 12px" }
+      ],
+      "child_impact_he": "ההוראה היחידה איך לשחק ('גוררים מהשער אל היעד') כתובה באותיות הכי קטנות ובשקיפות, ליד ציון המקור. ילד לא יקרא אותה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hayei.js:30",
+      "fix_he": "גוף הכרטיס 16px בנייד; את הוראת המחווה להוציא משורת המקור לשורה גדולה משלה (או ליד-רמז).",
+      "retest_he": "מדידת DOM בכרטיס הפתיחה בטלפון: כל טקסט 12px ומעלה, הוראה 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, ופרס במילים של משנה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shearim/levels.js:12" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:169" },
+        { "type": "code", "ref": "src/game/ulam/shearim/view.js:154" },
+        { "type": "still", "ref": "phone/05-play-intro.jpg" }
+      ],
+      "child_impact_he": "'עולי הרגל', 'ביכורים', 'לשכת השמנים', 'נזיר', 'שער חולדה', 'נגד הזרם', 'סליל' — בלי תמונה בכרטיס. רגע ההצלחה הגדול אומר 'עומדים צפופים ומשתחווים רווחים', שילד בן 9 לא מבין. 'בחינם' בכרטיס הכישלון מבלבל.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בכרטיס: תמונה קטנה ליד כל יעד (סל, כבש, כד, נזיר) במקום רשימה במילים; בפרס: 'כל ההר זורם!' ואת המשנה כשורה משנית.",
+      "retest_he": "קריאת הכרטיס: כל יעד עם סמל; הסרט של הזרימה מובן בלי הסבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב הכרטיס קטן מאוד ולא מותאם למסך",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hayei.js:26-30" }
+      ],
+      "child_impact_he": "במסך 1600×900 הכרטיס תופס שליש רוחב וטקסט 14px; לא עקבי עם הטלפון שבו הוא ממלא את המסך.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hayei.js:26",
+      "fix_he": "גודל כרטיס וגופן יחסיים למסך (כמו --k במסכי האולם).",
+      "retest_he": "צילום כרטיס הפתיחה במחשב: טקסט גוף 18px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך המשחק באולם: חצי מסך ריק, בלי תמונה של המשחק",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:310-372" },
+        { "type": "code", "ref": "src/game/ulam/shearim/index.js:15" }
+      ],
+      "child_impact_he": "בשניות הראשונות הילד רואה שם, ארבע אותיות ו'23 עולים', ולא יודע מה המשחק. drawCard קיים אבל לא מוצג כאן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:310",
+      "fix_he": "להציג את ציור הכרטיס (card) של המשחק בשטח הריק, עם שורה אחת מה עושים.",
+      "retest_he": "צילום פתיחה בטלפון: רואים תמונת משחק בשטח המרכזי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור החזרה באולם 44px",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: '➜' box 44x44" },
+        { "type": "code", "ref": "src/game/ulam/hall.js:453" }
+      ],
+      "child_impact_he": "קשה מעט לפגוע בכפתור החזרה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:453",
+      "fix_he": "מינימום 48px גם כש-k קטן מ-1.",
+      "retest_he": "מדידת DOM ב-800×360 וב-640×360: 48px ומעלה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המפה מלמעלה ברורה ויפה, והיעד של כל קבוצה מסומן בחפץ שהיא נושאת ובסמל בלשכה (phone/08). כישלון רך עם 'שוב' מיידי (view.js:154).",
+    "worst": "אין הדגמה: אחרי כרטיס של 45 מילים הילד מקבל מפה שקטה בלי יד ובלי שורה, ובכלל הכיוון (ימינה) לא רואים כמעט כלום בעולם. בנוסף טבעת של 24 שניות מענישה את מי שעוד לא הבין.",
+    "prototype": "שורת ההוראה 11.5px בתוך ציון המקור; כרטיס במחשב שלא מותאם; מסך האולם עם חצי מסך ריק; M.suggest שנכתב 'לעין של ילד תקוע' ולא מוצג.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי עזרה לגרור מהשער (מבחן 'הילד התמים')",
+      "גרירה מהשערים בתחתית המסך מול מחוות הניווט של אנדרואיד",
+      "נוחות ההצמדה לנקודות שלא רואים (22px) ותחושת משיכת החבל",
+      "האם רואים בטלפון את כיוון הזרם על החבל",
+      "תחושת הלחץ של טבעת 24 שניות",
+      "עוצמת הצלילים והרטט",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השער המזרחי מצויר סגור לעולים. מידות א, ג מונה חמישה שערים להר הבית ואומר רק על שער טדי ש'לא היה משמש כלום'; לא מצאתי מקור שהשער המזרחי לא שימש כניסה.",
+      "rule_or_source": "משנה מידות א, ג; כלל 37 ברשימת הכללים: כל טענה עם מקור",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק אולם דו־ממדי ברור למראה, עם גרירה בעולם ויעדים מסומנים בחפצים, אבל ילד בן 9 בטלפון לא מקבל הדגמה: כרטיס טקסט ארוך, ואז מפה שקטה בלי יד ובלי מונה. כלל הכיוון כמעט לא נראה, הכישלון לא מראה לאן לתקן, יש לחץ זמן של 24 שניות, והטקסט החיוני קטן מדי."
+}

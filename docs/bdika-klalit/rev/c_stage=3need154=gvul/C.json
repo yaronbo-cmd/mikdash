@@ -1,0 +1,209 @@
+{
+  "row": "c:stage=3need154=gvul",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "החלטה אמיתית (מסך ניהול): שתי דרכים שונות להביא אבן", "result": "pass", "evidence": "code:src/game/nihul154/index.js:292-293" },
+        { "test_he": "השחקן שולט במשתנה והתוצאה משתנה (כוכבים במחצבה → 2/3/4 אבנים)", "result": "pass", "evidence": "code:src/game/nihul154/model.js:28" },
+        { "test_he": "הניקוד משקף דיוק: ביקור כושל או 0 כוכבים עדיין מביא 2 אבנים", "result": "fail", "evidence": "code:src/game/nihul154/model.js:28 | code:src/game/nihul154/model.js:163 (אין בדיקת lost)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות (הכרטיס)", "result": "unknown", "evidence": "measure:profiles.pc.dom.modal=null (הכרטיס לא צולם)" },
+        { "test_he": "ניסיון נוסף בלי ניווט: אחרי המחצבה חוזרים לאותה עבודה", "result": "pass", "evidence": "code:src/game/nihul154/index.js:260-275" },
+        { "test_he": "אין חזרות מיותרות: הדרך החינמית היא תמיד אותו משחקון מחצבה משלב 1", "result": "fail", "evidence": "code:src/game/nihul154/index.js:262" },
+        { "test_he": "אין זמן מת: הודעת האבנים מגיעה 3.8 שניות אחרי הסיום", "result": "fail", "evidence": "code:src/game/nihul154/index.js:316" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הכרטיס לא הופעל)" },
+        { "test_he": "אין נעילת קלט מיותרת", "result": "pass", "evidence": "code:src/game/nihul154/index.js:296-301" },
+        { "test_he": "הצלחה (אבנים נכנסו למחסן) בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/nihul154/index.js:316 (טוסט טקסט בלבד, בלי צליל)" },
+        { "test_he": "מושלם נבדל מטוב", "result": "na", "evidence": "code:src/game/nihul154/index.js:281-302 (אין מושלם בכרטיס; שייך למשחקון המחצבה)" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "code:src/game/nihul154/index.js:281-302" },
+        { "test_he": "פתיחת הכרטיס מלווה צליל ותנועה", "result": "pass", "evidence": "code:src/game/nihul154/index.js:295 | code:src/game/nihul150/flags3d.js:34" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שעליו פועלים (המחסן, האבן החסרה) יש נפח ומראה תלת־ממדי", "result": "fail", "evidence": "code:src/game/nihul154/index.js:305 (המחסן הוא מספר בצ'יפ) | code:src/game/nihul154/index.js:287-294" },
+        { "test_he": "אפס נכסי placeholder: אייקוני אימוג'י (🪨⛏👷⏳) במקום ציורים של המשחק", "result": "fail", "evidence": "code:src/game/nihul154/index.js:288-293" },
+        { "test_he": "הכרטיס עצמו נראה בצילום ב-800×360", "result": "unknown", "evidence": "still:phone/05-play-early.jpg … phone/11-edge-reload.jpg (אין כרטיס באף צילום)" },
+        { "test_he": "דמויות מהסט של המשחק בעבודה (צוות המשמרת, השליח)", "result": "pass", "evidence": "code:src/game/h109/kit.js:51-53 | code:src/game/nihul154/index.js:107-108" },
+        { "test_he": "החוסר נראה בעולם (ערמה ריקה, מקום ריק)", "result": "fail", "evidence": "code:src/game/nihul154/index.js:281-302 (רק כרטיס DOM)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות משלו. הרמות שייכות למשחקון המחצבה (שורה נפרדת). הכלכלה קבועה (אבן אחת לעבודה), נרשם בממצא בממד 1.",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "code:src/game/nihul154/model.js:24" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/nihul154/index.js:299-300 ('tap')" },
+        { "test_he": "צליל ייחודי להצלחה (אבנים הגיעו)", "result": "fail", "evidence": "code:src/game/nihul154/index.js:308-321 (אין snd בנחיתה)" },
+        { "test_he": "צליל ייחודי לטעות/חסימה", "result": "fail", "evidence": "code:src/game/nihul154/index.js:295 ו-:158 (אותו 'creak' לחסימה ולמימון שנכשל)" },
+        { "test_he": "צליל לסיום", "result": "na", "evidence": "code:src/game/nihul154/index.js:281-302" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/nihul154/index.js:282 (נעילת 4 שניות לכרטיס)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (הגדרה כללית של המשחק, לא נבדקה כאן)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור (צריך אבן → חוזרים למחצבה)", "result": "pass", "evidence": "code:src/game/nihul154/index.js:292 | docs/specs/nihul-gal-2-he.md:12" },
+        { "test_he": "התוצאה נשארת (אבנים במחסן, נשמר)", "result": "pass", "evidence": "code:src/game/nihul154/model.js:87-89 | code:src/game/nihul154/index.js:278" },
+        { "test_he": "רואים שיפור (יותר כוכבים → יותר אבנים)", "result": "fail", "evidence": "code:src/game/nihul154/model.js:28 (הפרש 2 מול 4, ו-0 כוכבים = 1 כוכב)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/nihul154/index.js:262 (תמיד bkia של שלב 1)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור לא מגיע לכרטיס: 4 אבני פתיחה ניתנות לפני הבדיקה, ולכן אין 'חסרה אבן'",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:120,129 (opening() נותן START_STONES=4 בתוך gate לפני reserve)" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:278 (#need154=gvul דורש רק אבן אחת)" },
+        { "type": "code", "ref": "tools/p154-gate.cjs:6 (הרובוט של המפתח מרוקן את המחסן ידנית)" },
+        { "type": "measure", "ref": "profiles.pc.play.ended=false, hintTaps=0, dom.modal=null; אין כרטיס באף אחד מ-20 הצילומים" }
+      ],
+      "child_impact_he": "לילד זה לא שבור: הכרטיס יופיע רק אחרי 4 עבודות אבן. אבל אי אפשר לבדוק ולהדגים את המסך הזה מהקישור, ולכן אף בודק לא ראה אותו.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/nihul155/index.js:346 ; src/game/nihul156/index.js:278 (עוטפים את אותו gate)",
+      "fix_he": "בקישור #need154 לרוקן את המחסן (או לדלג על opening) כדי שהכרטיס ייפתח בעבודה הראשונה.",
+      "retest_he": "לפתוח #stage=3#need154=gvul, להתחיל את עבודת הגבול, ולצלם את הכרטיס בטלפון ובמחשב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההחלטה רדודה: חציבה ביד חינם תמיד עדיפה, וגם כישלון במחצבה מביא 2 אבנים",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:28 (quarryYield: מינימום 2, 0 ו-1 כוכבים זהים)" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:163 (אין בדיקת res.lost בחציבה ביד)" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:24-25,31 (עבודה צורכת 1, פתיחה 4, תקרה 12)" }
+      ],
+      "child_impact_he": "הילד לא באמת מתלבט: לוחץ 'לחצוב בידיים', משחק בלי מאמץ ומקבל אבנים. החסימה מרגישה כמו מחסום בירוקרטי ולא כמו בעיה לפתור.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לקשור את התפוקה לאיכות באמת (נכשל = 0 או 1, מהודר = 4+), ולתת למשמרת יתרון ממשי (למשל אבנים לפני העבודה הבאה או כמות גדולה) כדי שתהיה החלטה.",
+      "retest_he": "שני ביקורים במחצבה, אחד נכשל ואחד מהודר: הפרש ברור במחסן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדרך לתקן היא תמיד אותו משחקון מחצבה של שלב 1",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:262 (__H151.visit(1, ['bkia']))" }
+      ],
+      "child_impact_he": "בכל פעם שחסרה אבן הילד חוזר לאותו בקיעת סלע. אחרי כמה פעמים זו עבודה חוזרת ולא הרפתקה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לוודא שהביקור החוזר עולה ברמה (כלל 29), או לגוון את המקור (חציבה, הובלה, בחירת אבן מהחצר).",
+      "retest_he": "שלושה ביקורים רצופים מהכרטיס: כל אחד ברמה או משימה אחרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "האבנים שנחצבו מגיעות רק כטקסט מאוחר, בלי צליל ובלי תנועה למחסן",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:316 (toast אחרי 3800ms, בלי snd)" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:305 (הצ'יפ רק מתעדכן במספר)" }
+      ],
+      "child_impact_he": "הילד חצב בשביל המטרה, וחוזר בלי רגע של 'הנה האבנים שלי'. רק מספר משתנה ושורת טקסט אחרי כמעט 4 שניות.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/nihul154/index.js:185 (toast משותף לכל אירועי הגל)",
+      "fix_he": "אבנים שעפות אל צ'יפ המחסן, צליל נחיתה ייחודי, והמספר קופץ; מיד עם הסיכום ולא אחריו.",
+      "retest_he": "רצף פריימים סביב החזרה מהמחצבה: תנועה וצליל תוך 100ms מהופעת המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החוסר מוצג בכרטיס DOM עם אימוג'י, לא בעולם",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:287-294" },
+        { "type": "code", "ref": "src/game/nihul150/flags3d.js:33-49 (כרטיס כחול על מסך כהה)" },
+        { "type": "guess", "ref": "המראה בפועל לא צולם" }
+      ],
+      "child_impact_he": "המחסן הוא מספר ואייקון 🪨. הילד לא רואה ערמה ריקה ליד הבנייה ולא מבין מהעולם למה אין אבן. מרגיש כמו אפליקציה ולא כמו אתר בנייה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul150/flags3d.js:33",
+      "fix_he": "להראות את מחסן ההר כערמה אמיתית בעולם שמתרוקנת ומתמלאת, ולהחליף אימוג'י באייקונים מצוירים של המשחק.",
+      "retest_he": "צילום של הכרטיס ושל המחסן בעולם לפני ואחרי חציבה, ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל חריקה לחסימה ולמימון שנכשל; אין צליל הצלחה",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:295" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:158" }
+      ],
+      "child_impact_he": "הילד לא מבחין בשמיעה בין 'חסר' ל'לא הצלחת לשלם', ולא שומע שום דבר כשהאבנים מגיעות.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/audio.js:52",
+      "fix_he": "צליל ייחודי ל'חסרה אבן' (נקישה חלולה) וצליל נחיתת אבנים.",
+      "retest_he": "יומן צלילים: שלושה שמות שונים לחסימה, כישלון ונחיתה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'אפשר לבחור עבודה אחרת' רק כטקסט, בלי כפתור; וחזרה לעבודה נכשלת בשקט אחרי 4 ניסיונות",
+      "dim": 1,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:294" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:272" }
+      ],
+      "child_impact_he": "אחרי 'סגור' הילד צריך לחפש לבד עבודה אחרת; ואם החזרה האוטומטית מהמחצבה לא הצליחה, אין הסבר.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "כפתור 'לעבודה אחרת' שמוביל לעבודה פתוחה בלי אבן; הודעה כשהחזרה האוטומטית נכשלת.",
+      "retest_he": "לחיצה על הכפתור מגיעה לעבודה אחרת; ניתוק החזרה מראה הודעה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הזרימה מחושבת: הכרטיס אומר כמה צריך, כמה יש ומה בדרך, והחציבה ביד מחזירה ישר לאותה עבודה. ילד בלי דינרים בונה הכול.",
+    "worst": "ההחלטה כמעט אוטומטית (חינם תמיד עדיף, וגם כישלון משלם 2), והאבנים שהושגו מגיעות בלי רגע תגמול.",
+    "prototype": "כרטיס DOM עם אימוג'י ומחסן שהוא רק מספר; הקישור לבדיקה לא מגיע בכלל לכרטיס.",
+    "needs_live": [
+      "האם ילד מבין את הכרטיס תוך 5 שניות ובוחר מרצון",
+      "האם החזרה האוטומטית מהמחצבה לעבודה עובדת בפועל בטלפון",
+      "תחושת הביקור החוזר במחצבה אחרי הפעם השלישית",
+      "עוצמת הצלילים creak/tap"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "כרטיס התוכנית (שמופיע באותו מסך) מצטט את מסכת מידות ב,ג ומוסיף 'בתוכנית: 3 נדבכים, 96 אבנים' לסורג. המספר לא במשנה; מסומן 'טיוטה' בכרטיס.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור, ומה שאין לו מקור מסומן המחשה או טיוטה (still:phone/10-edge-cancel-mid-drag.jpg)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך החסימה 'חסרה אבן' בנוי היגיון נכון (כמה צריך, כמה יש, שתי דרכים, חזרה לאותה עבודה), אבל ההחלטה רדודה והתגמול על האבנים חלש. הכרטיס עצמו לא צולם כי הקישור נותן 4 אבני פתיחה לפני הבדיקה. לא מאושר."
+}

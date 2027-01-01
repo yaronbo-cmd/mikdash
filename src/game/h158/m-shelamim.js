@@ -25,11 +25,12 @@ export const SH = { BLOCK: 2.2, LOCK: 48, HOLD: 0.6 };
 /** the court's free places this visit (x, z in the world; area) and the kohanim's fixed ways (polylines), by level and visit */
 export function courtFor(lv, n) {
   const P = [
-    { id: 'p1', x: -44, z: -36, area: 'north' }, { id: 'p2', x: -20, z: -30, area: 'north' },
-    { id: 'p3', x: -18, z: 22, area: 'south' }, { id: 'p4', x: -54, z: 30, area: 'south' }, { id: 'p5', x: -12, z: -12, area: 'east' },
+    // (27.12, the testers: the places lay over the whole court and no one picture held them; they are now along its east, in one look)
+    { id: 'p1', x: -18.5, z: -24.5, area: 'north' }, { id: 'p2', x: -7, z: -21.5, area: 'north' },
+    { id: 'p3', x: -8, z: 17.5, area: 'south' }, { id: 'p4', x: -18.5, z: 22.5, area: 'south' }, { id: 'p5', x: -8, z: -9, area: 'east' },
   ];
   const ways = [
-    [[-50, -26], [-10, -26]], [[-14, -40], [-14, 26]], [[-50, 20], [-20, 20]], [[-30, -40], [-30, -20]],
+    [[-22, -28], [-5, -28]], [[-14, -38], [-14, 30]], [[-21, 27], [-5, 27]], [[-12.5, -38], [-12.5, -19]],
   ];
   const use = [[0, 1], [1, 2], [2, 3], [0, 3]][n % 4].map((i) => ways[i]);
   return { places: P, ways: use, northBusy: lv === 3 };

@@ -1,0 +1,242 @@
+{
+  "row": "b162:b164=regel1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h162/act-rc-regel.js:208 — הבהמות, המזבח והשולחן הם אימוג'י ומלבנים על קנבס שטוח מעל קיר אבן; העולם התלת־ממדי הוא רק רקע" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:155 — רדיוס תפיסת בהמה 30 (קוטר 60); code:src/game/h160/kit160.js:53 — כפתור 'שלחו' r=44. (שבבי ה-HUD המשותף 34px: measure:profiles.phone.hud.smallTargets)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:208 — בהמה נגררת מצוירת במקום האצבע" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:158,171 — בשלב הכהן כל מגע הוא 'tn'/'tn2'; צביטה אופקית נספרת כ'מוליך'/'מביא' של התנופה" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 — pointercancel הולך ל-up; בהמה שנעזבה חוזרת לשורה (act-rc-regel.js:168)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/05-play-early.jpg — הבהמות במרכז־תחתית, 'שלחו' בפינה ימנית תחתונה, האזורים בגובה האמצע" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — הארנק מכסה כבש; כפתור 'שלחו' מכסה סועד; פס ההוראה חותך את ראש האזורים. still:phone/06-hit.jpg — הודעה צפה על שם המשפחה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:185 — 'גררו בהמות: 🔥 למזבח או 🍽 לשולחן המשפחה. ואז \"שלחו\"' (9 מילים); בשלב הכהן 13 מילים עם 4 חיצים" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:69 — רק טקסט A.hint, אין A.hand; still:phone/05-play-early.jpg — אין יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:210 — בשלב התנופה רק אימוג'י 🤲 ו-✋✋ סטטיים; אין הדגמה של שני אגודלים שזזים יחד" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/14-play-mid.jpg — ההוראה מונה את ארבע התנועות ולא מסמנת איזו עכשיו; code:src/game/h162/act-rc-regel.js:187 — בשלב ההרמה אין התקדמות נראית; מחירי הבהמות ובשרן לא מוצגים לפני ניסיון" }
+      ]
+    },
+    "9": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:175 — 'אין עולה'/'אין חגיגה' רק טקסט שצף 1.4 שניות (act3d.js:151); כיוון תנופה שגוי: רק buzz(15) וצליל 'ui' (שורות 171,179). הארנק הקרוע (✂) והצלחות הריקות כן נשארים: kit162.js:27, act-rc-regel.js:203" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:55 — החזרה נשארת בשלב 'choose', אפשר להזיז בהמות ולשלוח שוב" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:58,66 — רק ירידה 40/20/10, בלי טיימר" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:158,171,173 + h139/act3d.js:106-113 — התנופה וההרמה דורשות שני מצביעים בו־זמנית; עכבר הוא מצביע אחד, ולכן במחשב אי אפשר לעבור את המשפחה הראשונה" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 — direction rtl; still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 — הוראה ארוכה מתכווצת עד 11px; code:src/game/h139/act3d.js:146 — תווית 'שלחו' 13px; still:phone/14-play-mid.jpg — הוראת התנופה נראית כ-15px (הערכה)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg — טקסט בהיר עם קו מתאר כהה על אבן" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:202,205 — תצוגה מקדימה בזמן גרירה: הילה אדומה על הארנק והילה צהובה על צלחות, צבע בלבד" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/06-hit.jpg — 'בעל הקרבן סומך את ידיו' על 'משפחה מן הגליל'; still:phone/16-end-budget.jpg — ההודעה עולה אל מתחת לפס ההוראה" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/kit160.js:53 — פעימת כפתור sin(t*6), כ-1 הרץ" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:176,185 — 'הממונה מרים גבה: הצרור עדיין תפוח', 'מוליך ⟵, מביא ⟶' לא מובנים לבן 8; guess — בהמות אימוג'י עלולות להיראות תינוקיות לבן 13" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:175 — 'עולת ראייה', 'חגיגה', 'מעשר', 'מעות', 'סומך' מופיעים רק בהודעת כישלון, בלי תמונה" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:174-183 — הכישלון רך (סבתא עם צלחת ריקה), אין קישורים" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: התנופה וההרמה דורשות שני אגודלים בו־זמנית, והעכבר הוא אצבע אחת",
+      "dim": 9, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:158 (שלב הכהן: 'tn' או 'tn2')" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:171 (צעד נספר רק אם האצבע השנייה עדיין למטה)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:173 (ההרמה רק כששתי האצבעות למטה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113 (עכבר = מצביע אחד)" },
+        { "type": "code", "ref": "src/game/h162/m-regel.js:55 (חייבת בהמה לשולחן, לכן כל משפחה מגיעה לתנופה)" }
+      ],
+      "child_impact_he": "ילד במחשב שולח את המשפחה, ואז גורר ולוחץ שוב ושוב ושום דבר לא קורה. המשחקון לא נגמר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "חלופה לעכבר: גרירה אחת (או מקש רווח + גרירה) נחשבת לשתי הידיים; אותו דבר בהרמה.",
+      "retest_he": "במחשב בעכבר בלבד: לשחק רמה 1 עד המסך הסופי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התנופה בלי הדגמה, ואגודל אחד או כיוון שגוי לא מקבלים שום תגובה נראית",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/14-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:171 (אגודל אחד: אין קריאה בכלל)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:179 (שגוי: רק buzz 15ms)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:210 (🤲 סטטי, בלי סימון הצעד הנוכחי)" }
+      ],
+      "child_impact_he": "ילד בן 9 מנסה אצבע אחת, כמו בכל המשחקונים, ולא קורה כלום. אם טעה בכיוון הוא לא יודע. מרגיש שהמשחק נתקע.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "יד־רמז מונפשת של שני אגודלים בכיוון הצעד הנוכחי; חץ גדול על הצעד הנוכחי; אגודל אחד מראה 'עוד אגודל'; כיוון שגוי מראה את החץ הנכון ברעד.",
+      "retest_he": "רצף פריימים: מגע של אגודל אחד ושל כיוון שגוי, ולבדוק שמופיע סימן בתוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון הפריסה מתנגשת: האזורים בגובה 70px, הבהמות שהונחו מצוירות מחוץ להם, הארנק מכסה כבש ו'שלחו' מכסה סועד",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:143 (גובה אזור A.H-290 = 70 ב-360)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:144 (מיקום מזבח y+120, שולחן y+150: מתחת לאזור)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:198,206,209" }
+      ],
+      "child_impact_he": "הילד גורר כבש למזבח והכבש 'נופל' מחוץ למסגרת, אל הקיר. הפר שהונח לשולחן נכנס בתוך סועד. קשה לראות מה הונח איפה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "פריסה יחסית לגובה: אזורים לפחות 40% מהגובה, בהמות שהונחו בתוך האזור, ארנק ו'שלחו' בלי חפיפה. לבדוק גם ב-640×360.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360 אחרי הנחת בהמה בכל אזור: הכול בתוך המסגרות, בלי חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שהילד מזיז הם אימוג'י על קנבס שטוח; העולם הוא קיר אבן מאחור",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:208 (A.text('🐂'/'🐑'))" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:151 (שלוש דמויות בעולם שלא נראות בפריים)" }
+      ],
+      "child_impact_he": "זה נראה כמו דף של אפליקציה עם מדבקות ולא כמו שער ניקנור. אין מזבח, אין בהמות אמיתיות, אין משפחה בעולם.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:58 (stationAct: הכול מצויר ב-draw על קנבס act3d)",
+      "fix_he": "בהמות ודמויות מהסט התלת־ממדי בעולם, מצלמה שרואה את השער, המזבח והשולחן; הקנבס רק לסימונים.",
+      "retest_he": "צילום משחק בטלפון ובמחשב: הבהמות והמשפחה הם מודלים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראה ארוכה ואין יד־רמז; המטרה (למלא את כל הצלחות בלי לקרוע את הצרור) לא נאמרת לפני הטעות הראשונה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:185" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:69 (טקסט בלבד, בלי A.hand)" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד רואה 5 בהמות ושתי מסגרות, אבל לא יודע כמה לשלוח, מה עולה כל בהמה ולמה סבתא מחזיקה צלחת. ילמד רק מכישלון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:69",
+      "fix_he": "שורה קצרה ('מלאו כל צלחת') + יד שגוררת כבש לשולחן ומראה צלחת מתמלאת ומטבע יוצא; מחיר במטבעות ליד כל בהמה.",
+      "retest_he": "צילום 'ready' ו'play-early' בטלפון: יד־רמז נראית, שורה עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת הכישלון צפה 1.4 שניות, חופפת טקסט אחר, ו'אין עולה'/'אין חגיגה' לא משאירים סימן בעולם",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:175" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:150-151 (pop נעלם אחרי 1.4 שניות)" }
+      ],
+      "child_impact_he": "הילד שולח, שומע חבטה, ועד שקרא חצי משפט הוא נעלם. הוא לא יודע מה חסר.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150",
+      "fix_he": "סימון קבוע בעולם עד התיקון: מזבח ריק מהבהב בעדינות, שולחן ריק עם סימן; הודעה שנשארת עד הפעולה הבאה ובמקום פנוי.",
+      "retest_he": "שליחה בלי בהמה למזבח: צילום אחרי 3 שניות מראה מה חסר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב ההרמה: גוררים בשני אגודלים ולא רואים את השולחן עולה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:173 (h מחושב ולא נשמר לציור)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:187 (שולחן בגובה קבוע)" }
+      ],
+      "child_impact_he": "הילד לא יודע אם הוא עושה נכון ועד כמה עוד להרים.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "השולחן עולה עם האגודלים לפי h, ויורד אם עוזבים.",
+      "retest_he": "רצף פריימים בזמן ההרמה: השולחן משנה גובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב הכהן צביטה נספרת כצעד תנופה, ואין צביטה לזום החוצה בתוך המשחקון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:158,171" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2 (קנבס .h109-ui חוסם צביטה וזום בכל shiftB)" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות את העולם בצביטה מבצע בטעות 'מוליך' או 'מביא' ומקבל טעות.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "להבדיל צביטה (אצבעות זזות בכיוונים מנוגדים) מתנופה (באותו כיוון) ולהעביר צביטה לבמאי.",
+      "retest_he": "צביטה החוצה בשלב הכהן: אין צעד תנופה, המצלמה מתרחקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: עולת ראייה, חגיגה, מעשר, מעות, סומך, הממונה, מוליך/מביא",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:175-178,185" }
+      ],
+      "child_impact_he": "בן 9 קורא 'הממונה מרים גבה: הצרור עדיין תפוח' ולא מבין שזה אומר 'תנו יותר למזבח'.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "תמונה קטנה ליד כל מונח בפעם הראשונה (עולה = בהמה על האש כולה, חגיגה = צלחת), ניסוח פשוט ('אתם עשירים, תנו עוד למזבח').",
+      "retest_he": "קריאת כל ההודעות: כל מונח מופיע עם תמונה או ניסוח של בן 8.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התצוגה המקדימה בזמן גרירה בצבע בלבד; מחיר ובשר של כל בהמה לא כתובים",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:202,205" }
+      ],
+      "child_impact_he": "ילד עיוור צבעים או ילד בשמש לא יראה את ההילה האדומה; גם ילד רגיל לא יודע שפר עולה 4 מטבעות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בזמן גרירה: מטבעות שיוצאים מהארנק בפועל וצלחות שמתמלאות, ומספר מטבעות על כל בהמה.",
+      "retest_he": "צילום בזמן גרירת פר: רואים כמה מטבעות יורדים בלי להסתמך על צבע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שבבי ה-HUD העליון 34px בטלפון, מתחת ל-48",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-chip 34px, gm-db 44px, פער 2px)" }
+      ],
+      "child_impact_he": "נגיעה בטעות בשבב או בכפתור עליון ליד אזור העבודה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בתוך משחקון: להסתיר או להגדיל את השבבים שאינם נחוצים.",
+      "retest_he": "מדידת HUD בטלפון: אין יעד מתחת ל-48px.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "התצוגה המקדימה בזמן גרירה: הצלחות שיישארו ריקות זוהרות והארנק שייקרע מאדים לפני 'שלחו' (act-rc-regel.js:193-205), והצלחות הריקות והארנק הקרוע נשארים גלויים.",
+    "worst": "התנופה בשני אגודלים: במחשב אי אפשר בכלל (תקיעה), ובטלפון אין הדגמה ואין תגובה לאגודל אחד או לכיוון שגוי.",
+    "prototype": "כל המשחקון הוא אימוג'י ומלבנים על קנבס שטוח מול קיר; בטלפון האזורים בגובה 70px והבהמות שהונחו נופלות מחוץ להם.",
+    "needs_live": [
+      "האם ילד בן 9 מבין לבד את המטרה (צלחות וצרור) בשלושה ניסיונות",
+      "נוחות שני אגודלים בו־זמנית בטלפון אמיתי, כולל זיהוי כיוון ב-50px",
+      "האם הודעת כישלון של 1.4 שניות נקראת",
+      "רטט: האם buzz של 15ms מורגש בכלל",
+      "התנגשות עם מחוות מערכת (משיכה מלמעלה, חזרה באנדרואיד) בגרירה לאזור העליון"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'בעל הקרבן סומך את ידיו' על קרבנות הרגל מוצג כפשוט, אבל סמיכה ביום טוב היא המחלוקת הידועה של הזוגות.",
+      "rule_or_source": "משנה חגיגה ב, ב: 'יוסי בן יועזר אומר שלא לסמוך...'; כלל 37: 'כל טענה עם מקור'",
+      "verified": false
+    },
+    {
+      "claim_he": "בהודעה 'ראייה וחגיגה באות מן החולין, לא מן המעשר' — לבדוק את לשון המשנה (חגיגה א, ג) ואם 'עולת ראייה' מן המעשר אסורה בלשון זו.",
+      "rule_or_source": "src/game/h162/m-regel.js:13 מצטט חגיגה א:ג; כלל 37",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנה עם רעיון טוב (ארנק מול צלחות) ותצוגה מקדימה טובה, אבל במחשב אי אפשר לסיים כי התנופה וההרמה דורשות שני מצביעים. בטלפון אין הדגמה לתנופה, הפריסה ב-800×360 מתנגשת, והכול אימוג'י על קנבס שטוח מול קיר. לא מאושר."
+}

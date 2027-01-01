@@ -1,0 +1,195 @@
+{
+  "row": "c:stage=5w155-opennorest155orders155",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: כפתורי המגילה, ✕ וקליק על הרקע סוגרים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:162 | code:src/game/nihul155/index.js:170 (כל שנייה גוף המגילה נבנה מחדש, ולחיצה שנופלת על הרגע הזה הולכת לאיבוד)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר את המגילה והמפה, Enter חותם)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:153-164 (אין keydown בכל nihul155 וב-base141) | code:src/game/nihul155/index.js:159 (החותם רק במצביע)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/09-screen-open.jpg (מגירה צדדית 440px, העולם והכוהן נראים מאחור)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת במחשב, צביטה בטלפון)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; profiles.phone.controls.zoomOutWorks=true" },
+        { "test_he": "חזרה לעמדה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.stateLost=false, cameraReturned=true" },
+        { "test_he": "אחרי סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "pass", "evidence": "still:pc/04-right-drag.jpg | still:pc/05-left-drag-right-side.jpg" },
+        { "test_he": "החפץ הפעיל בגודל מזוהה והכוהן לא מוסתר", "result": "pass", "evidence": "still:pc/09-screen-open.jpg (המגירה מכסה 27% מימין, הכוהן שלם במרכז)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "guess: מסך DOM, אין מגע בעולם בזמן שהמגילה פתוחה (scrim)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "guess: מסך ניהול בלי יחידת בנייה" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להשיג ארז בלי חוזה ששולם, רפסודה בידיים או מכירת עודף", "result": "pass", "evidence": "code:src/game/nihul155/model.js:156-169 | code:src/game/nihul155/model.js:202-210 | code:src/game/nihul155/model.js:215-226" },
+        { "test_he": "לחיצה כפולה על החותם חותמת פעם אחת", "result": "fail", "evidence": "code:src/game/nihul155/index.js:270-275 (מזהה חדש לכל לחיצה; הכפתור נשאר data-seal עוד 1.3 שניות) | code:src/game/nihul155/model.js:159" },
+        { "test_he": "שעון האספקה לא ניתן לדילוג", "result": "fail", "evidence": "code:src/game/nihul155/model.js:114 (Date.now: שינוי שעון המחשב מדלג או מקפיא)" },
+        { "test_he": "הסבלים לא מרחפים ולא שוקעים", "result": "unknown", "evidence": "guess: אין צילום של משלוח שמגיע" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם, לא מסך מנותק", "result": "pass", "evidence": "still:pc/09-screen-open.jpg (מגירה מעל העולם החי)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "guess: המסך לא בונה; הקורות נכנסות למחסן" },
+        { "test_he": "הכלים יורדים בסוף (כלל 69): הסבלים שמביאים קורות הולכים", "result": "pass", "evidence": "code:src/game/nihul155/index.js:410 (gg.remove אחרי החזרה)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:271 | :263 | :340 (persist אחרי כל חתימה, מכירה ורפסודה) | measure:edge.cases[reload-mid-play].progressKept=true" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul155/model.js:204 | :218 (סימון op)" },
+        { "test_he": "התוויות מספרות את מה שנמדד (כלל 55)", "result": "fail", "evidence": "still:pc/09-screen-open.jpg (בסרגל העליון 🌲0, במגילה 'ארז במחסן 4')" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.hits=1, stuck.pointersStillDown=0 (בעולם, לא במגילה)" },
+        { "test_he": "רענון באמצע לא שובר", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, doubled=false" },
+        { "test_he": "המגילה לא נפתחת או נסגרת מעצמה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:275 (נפתחת שוב 1.3 שניות אחרי חתימה גם אם סגרתי) | measure:profiles.pc.play.linkClosed" },
+        { "test_he": "ניסיונות ניצול", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המגילה נבנית מחדש כל שנייה: לחיצות הולכות לאיבוד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:162" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:170" }
+      ],
+      "child_impact_he": "ילד לוחץ על 'ספריית ההתקשרויות' או 'מפת המשלוחים' ולפעמים לא קורה כלום. הכפתור מתחלף מתחתיו באמצע הלחיצה, ההדגשה קופצת, וגם המיקוד במקלדת נעלם כל שנייה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לעדכן רק את המספרים והפסים (textContent) ולא את כל ה-innerHTML; לבנות מחדש רק כשמשהו השתנה.",
+      "retest_he": "50 קליקים מהירים על כל כפתור במגילה כשמשלוח בדרך: כולם נקלטים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הגלגלת לא מרחיקה את המצלמה בהליכה, גם מאחורי המגילה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (distRatio=1, fovRatio=1)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את ההר ואת הדרך שהקורות יגיעו בה, והתמונה לא זזה. בטלפון הצביטה כן עובדת.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (twin.js פעיל ב-landscape>=640, אין wheel)",
+      "fix_he": "לחבר את הגלגלת לזום של מצלמת ההליכה (twin.js) כמו הצביטה.",
+      "retest_he": "גלגלת החוצה ופנימה בהליכה במחשב: distRatio משתנה וחוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני מוני ארז שסותרים זה את זה",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-screen-open.jpg (🌲 0 בסרגל העליון, 'ארז במחסן 4' במגילה)" },
+        { "type": "code", "ref": "src/game/ui.js:303 (מונה cedar של הסרגל העליון)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:426 (מונה ארז המחסן נכנס רק לסרגל הבסיס, base141/ui.js:57)" }
+      ],
+      "child_impact_he": "הילד רואה למעלה 0 ארז, ובמגילה 4. הוא לא יודע למי להאמין ואם אפשר לבנות את הגזוזטרא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js:303",
+      "fix_he": "מונה ארז אחד: הסרגל העליון קורא את מחסן ההר (n150 store), או שהמונה הישן מוסתר משלב ג.",
+      "retest_he": "פתיחת המגילה: המספר בסרגל ובמגילה זהה, גם אחרי משלוח שהגיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר, החותם רק בעכבר",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:153-164 (אין keydown)" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:267-277" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לסגור את המגילה או את המפה, ולא קורה כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/base141/ui.js (אין keydown)",
+      "fix_he": "Esc סוגר את המגירה ואת המפה; Enter או רווח מוחזקים חותמים.",
+      "retest_he": "פתיחה, Esc, המגילה נסגרת; Tab עד החותם והחזקת רווח חותמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המגילה נפתחת שוב מעצמה אחרי חתימה",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:275" } ],
+      "child_impact_he": "ילד חותם, סוגר מיד כדי לחזור לבנות, ואחרי שנייה המגילה קופצת שוב.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לפתוח את המגילה שוב רק אם מכתב החוזה עדיין פתוח (view.kind==='letter').",
+      "retest_he": "חתימה ואז ✕ מיד: המגילה לא חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החזקה שנייה על החותם חותמת חוזה נוסף",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:270-275 (מזהה 'c'+Date.now לכל לחיצה; הכפתור ✓ נשאר עם data-seal)" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:159 (הבדיקה done[op] לא תופסת)" }
+      ],
+      "child_impact_he": "ילד שמחזיק שוב על ✓ מיד אחרי החתימה משלם עוד מהקופה על משלוח שני שלא התכוון אליו (אם יש מספיק בקופה).",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להסיר data-seal אחרי הצלחה, ומזהה קבוע לכל פתיחת מכתב.",
+      "retest_he": "שתי החזקות רצופות על החותם: נוצר משלוח אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שעון המשלוחים לפי שעון המחשב: אפשר לדלג",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/model.js:114 (Date.now)" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:150-153" }
+      ],
+      "child_impact_he": "ילד בן 13 שמקדם את שעון המחשב מקבל רפסודה גדולה מיד. מי שמחזיר את השעון אחורה רואה משלוח שתקוע. האיפיון אומר שאין דילוג.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לצבור זמן עבודה מהמשחק עצמו או להגביל קפיצה בין שמירות; זמן חתימה בעתיד מתאפס להווה.",
+      "retest_he": "שינוי שעון קדימה ואחורה: המשלוח לא נוחת מיד ולא נתקע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור #orders155 לא פותח כלום",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.linkClosed='its timer fires ~3.5 s after boot, during the opening film'" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:429-433" }
+      ],
+      "child_impact_he": "לא לילד: קישור הבדיקה נפתח בזמן סרט הפתיחה והלולאה סוגרת אותו. הבודקים ורובוט הבדיקה לא מגיעים למסך.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul155/index.js:431",
+      "fix_he": "לפתוח את המסך מהקישור רק כשההליכה מתחילה (להמתין ל-phase()==='walk').",
+      "retest_he": "טעינת הקישור: המגילה פתוחה אחרי סרט הפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס העולם מאחורי המסך גבוה מהתקציב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=378, triangles=2677234" },
+        { "type": "measure", "ref": "profiles.phone.load[0]: calls=200, triangles=1340448" }
+      ],
+      "child_impact_he": "המסך עצמו DOM, אבל העולם מאחוריו מצייר פי 2.7 משולשים מהתקציב בטלפון. ייתכן שטלפון חלש יגמגם כשהמגירה נפתחת.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם יש גמגום, להוריד איכות עולם בזמן שמגירה פתוחה.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי עם המגילה פתוחה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי ובטוח: חוזה רק מהקופה, אין תגמול כפול ברפסודות ובמכירה, ושמירה אחרי כל פעולה (model.js:156-226, index.js:271).",
+    "worst": "בנייה מחדש של המגילה כל שנייה מאבדת לחיצות, ושני מוני ארז שסותרים (0 למעלה, 4 במגילה).",
+    "prototype": "מגירה של טלפון בלי מקלדת ובלי Esc, ומסלול חתימה שפותח את המגילה שוב מעצמו.",
+    "needs_live": ["כמה לחיצות באמת הולכות לאיבוד בעכבר", "תחושת ההחזקה של חותם השעווה (1.1 שניות) בעכבר", "FPS בטלפון עם המגילה פתוחה", "הגעת הסבלים עם הקורות בעולם: ריחוף ושקיעה"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "קרשי התקרה של ההיכל (שלב 14) מארז מוצגים לילד במגילה כעובדה, והקוד מסמן זאת 'המחשה' רק בהערה.",
+      "rule_or_source": "כלל 37: \"מה שאין לו מקור מסומן 'המחשה' או 'טיוטה'\"; src/game/nihul155/model.js:23",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM מעל העולם, עם מודל נקי ובלי תגמול כפול. במחשב: לחיצות שהולכות לאיבוד בגלל רענון כל שנייה, אין Esc, והגלגלת לא מרחיקה. שני מוני ארז סותרים, והמגילה נפתחת שוב מעצמה אחרי חתימה."
+}

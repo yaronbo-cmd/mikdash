@@ -1,0 +1,231 @@
+{
+  "row": "b160:b164=neilah1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:109 (סגירה ונגר: כל החלקה אופקית מעל 60px מצליחה, בלי כוח, כיוון או מקום); code:src/game/h160/act-lishkot4.js:101 (הטבלה: להחזיק שתי אצבעות 0.7 שניות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (שורת הוראה ארוכה, 9 מילים; הבנה דורשת בדיקה חיה)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:113,116 (ניקוד רק על בחירת מפתח; 40 מתוך 80 ברמה 1 ניתנים על לחיצה על 'תלו')" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:108-111 (מפתח שגוי: אפשר לבחור שוב מיד)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:97 (רמות 2-3: שבעה שערים × החלקה, החלקה, בחירה = 21 פעולות כמעט זהות)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:101 (הטבלה עולה מהמתנה); code:src/game/h160/m-lishkot4.js:103 (שלוש אפשרויות: ניחוש עובר)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs=[] (הרובוט קרא למודל ישירות; אין מדידת קלט)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:102-109 (אין נעילה בין צעדים)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:110 (סגירה = thud+רטט, נגר = creak בלבד; הדלת והנגר לא זזים בעולם, רק החץ בטקסט מתחלף: שורה 118); הרמת הטבלה בלי צליל (אין handler ל-tablet)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:109-110 (לכל צעד אותה תגובה; אין איכות צעד בכלל)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק כש-perfect ו-3 כוכבים בסוף)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:115,123-124 (טבלת השיש, חור המנעול והמפתחות הם מלבנים ועיגולים על קנבס דו־ממדי); still:pc/07-play-early.jpg (הטבלה = מלבן בז' עם עיגול)" },
+        { "test_he": "אבן, עץ, מתכת וזהב נבדלים", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:118 (הדלת = האימוג'י 🚪 והנגר = ▬; אין עץ ואין ברזל בתלת־ממד)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:113-114 (השערים = עיגולים עם סמלי Unicode ☗ ⚿ ⌘); still:pc/09-end-budget.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (הטבלה מכסה את סמני ניקנור והמים; אין צללית של שער או מפתח בעולם)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/09-end-budget.jpg (הכהן לא נראה); code:src/game/h160/act-lishkot4.js:100 (kohenMesh נעמד בבית המוקד ולא הולך לשערים; אין אנימציית נעילה)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:97,112 (רמה 2: שבעה שערים והתאמת שיניים בלי סמל; רמה 3: בית המוקד אחרון)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:114,116 (ברמה 1 הסמל על השער ועל המפתח; ברמה 2-3 רק 🚪 והשיניים)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:108-111 (טעות במפתח לא חוסמת)" },
+        { "test_he": "לא רק מספר משתנה", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:97 (מ-3 ל-7 שערים: בעיקר כמות; הסגירה והנגר זהים בכל הרמות; כלל הסדר ברמה 3 נאמר בהוראה עצמה, act-lishkot4.js:111)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:104 (ui בבחירת שער)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:110 (locked = chime, נגר = creak)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect בשכבה המשותפת; לא בדקתי את הצליל שלו)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:110 (jam = thud + רטט, בדיוק כמו סגירת דלת מוצלחת boom)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:110 (hung = fanfare)" },
+        { "test_he": "כל פעולה מרכזית משמיעה צליל", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:110 (אין צליל להרמת הטבלה ולמעבר לשלשלת)" },
+        { "test_he": "אין הצטברות / יש השתקה", "result": "unknown", "evidence": "guess (שכבת הסאונד המשותפת; עוצמה דורשת בדיקה חיה)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:97 (שלוש רמות)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h160/world160.js:16-22 (deliv.neilah נכנס למפתח הרענון אבל שום דבר לא נבנה: אין מפתחות על שלשלת ואין שערים נעולים); code:src/game/h160/pack160.js:287 (השורה מבטיחה 'המפתחות על השלשלת')" },
+        { "test_he": "שיא אישי או שיפור נראה", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:113 (ניקוד גס 40/20/10 על מפתחות בלבד; אין מה לשפר בסגירה ובנגר)" },
+        { "test_he": "ביקור חוזר שונה", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:103 (רק אפשרויות המפתחות מתחלפות לפי n; השערים והסדר זהים)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל מה שהילד נוגע בו הוא ציור שטוח: טבלה, שערים, דלתות, נגר ומפתחות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:113-118 (עיגולים עם סמלי Unicode, 🚪, ▬, מלבן הטבלה)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:123-124 (חור המנעול והמפתח = מלבנים ועיגול על קנבס)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד 'נועל שער' בלי לראות שום שער נסגר. הדלת היא אימוג'י, המפתח הוא קו צהוב. זה מרגיש כמו טופס ולא כמו לילה במקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:30 (stationAct: כל גל 4 מצייר את החפצים על קנבס act3d)",
+      "fix_he": "שער תלת־ממדי אמיתי (שתי כנפי עץ עם ציר) ליד המצלמה, נגר עץ שנגרר בעולם, מפתח ברונזה תלת־ממדי שמסתובב בחור. טבלת שיש עם טבעת כמודל.",
+      "retest_he": "צילום רמה 1 בשלבי close, bar ו-key: הדלת, הנגר והמפתח הם מודלים עם נפח וחומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מיומנות: שתי החלקות זהות, הטבלה עולה מהמתנה, חצי מהניקוד על לחיצת 'תלו'",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:109 (close ו-bar: כל החלקה אופקית מעל 60px בכל מקום במסך)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:101 (הטבלה: להחזיק 0.7 שניות)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:116 (hang = 40 נקודות על לחיצה אחת)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:113 (רק טעויות מפתח משפיעות על הניקוד)" }
+      ],
+      "child_impact_he": "הילד מחליק, מחליק, בוחר מפתח, וחוזר על זה. אי אפשר לעשות את זה טוב יותר או פחות. אין 'הארד פאן'.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לכל צעד משתנה אמיתי: לסגור שתי כנפיים כבדות בשני אגודלים בקצב שווה (כנף שנטרקת = רעש), להחליק נגר עד שנכנס לשני הוֹוים, לסובב מפתח לזווית הנכונה. ניקוד לכל צעד (מהודר/כשר).",
+      "retest_he": "בקוד: לכל צעד יש פרמטר שהקלט משנה, והניקוד תלוי בו; ניסיון 'החלקה אקראית' לא מקבל ניקוד מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חזרתיות: ברמות 2-3 שבע פעמים אותו רצף של החלקה, החלקה, בחירה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:97 (all.slice(): שבעה שערים)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:106-108 (אותם שלושה צעדים לכל שער)" }
+      ],
+      "child_impact_he": "21 פעולות כמעט זהות. אחרי השער השלישי הילד כבר במצב טייס.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לגוון בין השערים: שער כפול, שער עם פשפש, מפתח שצריך לסובב פעמיים; או לקצר ולהפוך את הסבב עצמו לפאזל (מסלול קצר בין השערים).",
+      "retest_he": "ספירת פעולות ברמה 2: אין יותר משלוש חזרות זהות ברצף.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סגירת הדלת והנגר לא משנות כלום בעולם; רק חץ טקסט מתחלף",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:110 (boom: צליל ורטט; bar: צליל בלבד)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:118 (מה שמשתנה במסך: ⟵ 🚪 ⟶ הופך ל-⟵ ▬ ⟶)" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (השער הנעול מסומן רק בעיגול ירוק ו-🔒)" }
+      ],
+      "child_impact_he": "הילד מחליק ולא רואה דלת נסגרת. ההצלחה היא שינוי של אייקון.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:46 (on: אירועים → צליל ומילים; אין אנימציה בעולם)",
+      "fix_he": "כנפיים שנסגרות באנימציה עם אבק וטריקה, נגר שמחליק, מפתח שמסתובב; ניצוצות על השער שנראים בגודל המסך.",
+      "retest_he": "רצף 8 פריימים סביב close ו-bar: רואים תנועה של הדלת והנגר בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכהן לא נראה ולא עובד; הנעילה נעשית מרחוק בהקשה על מפה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:100 (הכהן נעמד בבית המוקד ולא זז)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:104 (בחירת שער = הקשה על סמן מסך)" }
+      ],
+      "child_impact_he": "אין מי שנועל. הילד בוחר מתפריט עיגולים ולא הולך בחצר בלילה עם צרור המפתחות.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh: דמות סביבה בלי אנימציית עבודה)",
+      "fix_he": "הכהן הולך לשער שנבחר (או המצלמה עוברת אליו), עומד ליד הכנפיים ומבצע את התנועה; בסוף חוזר לבית המוקד.",
+      "retest_he": "צילום בכל צעד: הכהן שלם בפריים ליד השער, בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה לא נשארת בעולם: אין מפתחות על השלשלת ואין שערים נעולים אחרי הסיום",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/world160.js:16-22 (deliv.neilah רק במפתח הרענון; שום מודל לא נבנה עבורו, בניגוד ללחם הפנים בשורה 21)" },
+        { "type": "code", "ref": "src/game/h160/pack160.js:287 (השורה אומרת 'המפתחות על השלשלת בבית המוקד')" }
+      ],
+      "child_impact_he": "הילד שומע שהמפתחות תלויים, אבל כשהוא חוזר לבית המוקד אין שם כלום. אין סיבה לחזור.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבנות בעולם צרור מפתחות על שלשלת בבית המוקד ושערים סגורים עד הבוקר; לשמור שיא (שבעה שערים בלי טעות).",
+      "retest_he": "טעינה אחרי סיום: צילום בית המוקד מראה את המפתחות על השלשלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מפתח שגוי נשמע בדיוק כמו דלת שנסגרה; הרמת הטבלה שקטה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:110 (boom: thud+buzz(40); jam: thud+buzz(60))" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: thud, creak, chime (אין צליל לאירוע tablet)" }
+      ],
+      "child_impact_he": "באוזן אין הבדל בין הצלחה לטעות. הרגע הראשון (הרמת השיש הכבד) עובר בשקט.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל נקישה של מפתח שלא נכנס לטעות; גרירת אבן כבדה להרמת הטבלה; צלצול שרשרת במעבר לשלשלת.",
+      "retest_he": "יומן הצלילים: כל אירוע (tablet, boom, bar, jam, locked, chain, hung) בשם שונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה 1 ההתאמה היא סמל לסמל, וניחוש עולה רק מעט ניקוד",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:114,116 (ברמה 1 הסמל מופיע גם על השער וגם על המפתח)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:113 (עד 2 טעויות = עדיין 20 מתוך 40)" }
+      ],
+      "child_impact_he": "ברמה 1 לא צריך להסתכל על השיניים בכלל. ניחוש מהיר עובר כמעט בלי מחיר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 להראות צל של השיניים ולא סמל זהה; טעות במפתח = המפתח נתקע ונראה בעולם.",
+      "retest_he": "בקוד ובצילום רמה 1: אין סמל זהה על השער ועל המפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בביקורים מסוימים אותו מפתח מופיע פעמיים בבחירה",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:103 ((k+2+n)%7 שווה k כש-n%7=5, ושווה (k+4)%7 כש-n%7=2)" }
+      ],
+      "child_impact_he": "יש ביקור שבו שניים משלושת המפתחות זהים, והבחירה קלה מדי או מבלבלת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לבחור שני מפתחות שגויים שונים זה מזה ומהנכון.",
+      "retest_he": "בדיקת יחידה ל-n מ-0 עד 13: שלוש אפשרויות שונות תמיד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק ומבוסס במקור: הרמת טבלת השיש, שבעה שערים בלילה, והתאמת מפתח לפי צורת השיניים (m-lishkot4.js:101). הלילה עם הלפידים נראה טוב (pc/07).",
+    "worst": "אין מיומנות ואין עולם: שתי החלקות סתמיות, מפתח מתוך שלושה, והכול מצויר שטוח על המסך בלי דלת שזזה ובלי כהן שעובד.",
+    "prototype": "הטבלה (מלבן עם עיגול), השערים (עיגולים עם סמלי Unicode), הדלת (🚪), הנגר (▬) והמפתחות (קווים צהובים). גם המפתחות על השלשלת חסרים בעולם.",
+    "needs_live": [
+      "האם החלקת הסגירה מרגישה כמו דלת כבדה (משקל ושיהוי)",
+      "קריאות הלילה והסמנים על טלפון אמיתי",
+      "עוצמת הצלילים וההבדל בין thud של סגירה לטעות",
+      "משך רמה 2 (שבעה שערים) והאם ילד משתעמם",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 3 הסבב חייב להיגמר בשער בית המוקד. לא מצאתי בקוד ציטוט מקור לסדר הזה; נראה כהסקה.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\"'; הקוד מצטט מדות א, ט ותמיד א, א בלבד (m-lishkot4.js:14-15)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה רזה: החלקה סתמית פעמיים ובחירת מפתח מתוך שלושה, בלי משתנה שהילד שולט בו ובלי איכות לצעד. כל החפצים (טבלה, שערים, דלת, נגר, מפתחות) הם ציורים שטוחים על קנבס, הכהן לא עובד, והתוצאה לא נשארת בעולם. הרעיון והמקור טובים, הביצוע אבטיפוס."
+}

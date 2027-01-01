@@ -1,0 +1,144 @@
+{
+  "row": "c:stage=5w155-opennorest155letter155",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה: במסך הזה ההחלטה היא רק לחתום או לחזור. הבחירה האמיתית (מהר ויקר מול לאט וזול) נמצאת בספרייה ולא במכתב.", "result": "fail", "evidence": "code:src/game/nihul155/index.js:206-214" },
+        { "test_he": "המטרה מובנת תוך 5 שניות: במחשב כן, תיבת תנאים גדולה וחותם אדום. בטלפון החותם מתחת לקצה המסך וצריך לגלול כדי לראות מה עושים.", "result": "fail", "evidence": "still:phone/07-end-budget.jpg" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק: לחיצה ארוכה של 1.1 שניות היא טקס, לא מיומנות. אין ניקוד ואין איכות.", "result": "fail", "evidence": "code:src/game/nihul155/index.js:267-276" },
+        { "test_he": "ניסיון נוסף בלי ניווט: אחרי חתימה חוזרים לבד למגילה אחרי 1.3 שניות; חוזה נוסף דורש ספרייה ואז מכתב (2 נגיעות).", "result": "pass", "evidence": "code:src/game/nihul155/index.js:275" },
+        { "test_he": "אין זמן מת: ההמתנה היא שעון אמיתי של 10/30 דקות, אבל בכוונה ומחוץ למסך (בונים בינתיים).", "result": "pass", "evidence": "code:src/game/nihul155/model.js:39,52" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms: על לחיצת החותם צליל tap ורטט 8ms אחרי 11ms (זמן קיר).", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=11" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת: ההחזקה 1.1 שניות היא המכניקה עצמה; אין נעילה אחרת.", "result": "pass", "evidence": "code:src/game/nihul155/index.js:270" },
+        { "test_he": "הצלחה בשני ערוצים לפחות: צליל coin, רטט 60ms, זיקוקים, אנימציית הטבעה, ✓ והודעה עפה. אבל החתימה עצמה לא צולמה (הרובוט לחץ קצר).", "result": "pass", "evidence": "code:src/game/nihul155/index.js:272-274" },
+        { "test_he": "'מושלם' נבדל מ'טוב': אין דירוג בחתימה.", "result": "na", "evidence": "code:src/game/nihul155/index.js:270" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם: אין מסך מלא, נכון למסך ניהול.", "result": "na", "evidence": "code:src/game/nihul155/index.js:265-277" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה: לא נמדד, אין רצף פריימים של רגע החתימה.", "result": "unknown", "evidence": "measure:profiles.pc.bursts={}" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו מראה אמין וחומר מזוהה: החותם הוא עיגול CSS אדום חלק עם המילה 'חתום'. אין שוליים לא סדירים של שעווה, אין סמל (ארז/ספינה), ואין טביעה אחרי החתימה, רק ✓.", "result": "fail", "evidence": "still:pc/10-hit.jpg; code:src/game/nihul155/index.js:66,272" },
+        { "test_he": "חומרים נבדלים (קלף מול שעווה): המכתב על רקע קלף בגופן Frank Ruhl נראה טוב; החותם לא נראה כשעווה.", "result": "fail", "evidence": "still:pc/08-screen-open.jpg" },
+        { "test_he": "אפס נכסי placeholder: אין נכס חסר, אבל אימוג'י (🌲🏺✉) בתוך מסמך תקופתי.", "result": "pass", "evidence": "still:phone/07-end-budget.jpg" },
+        { "test_he": "קריא ב-800×360: המכתב קריא, אבל החלון תופס יותר מחצי רוחב והחותם מחוץ למסך.", "result": "fail", "evidence": "still:phone/07-end-budget.jpg" },
+        { "test_he": "דמויות בתנוחת עבודה: מסך DOM בלי דמויות; ברקע הכהן עומד.", "result": "na", "evidence": "still:pc/08-screen-open.jpg" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך חתימה של ניהול: אין רמות. ההתקדמות היא פתיחת ספקים (סיד וחבל בגל 4), לא קושי.",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "code:src/game/nihul155/index.js:201-203" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע: tap בלחיצה על החותם.", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds[2].name=tap" },
+        { "test_he": "צליל להצלחה ייחודי: החתימה משמיעה coin, אותו צליל של מכירת אבן לסוחר ושל מטבעות בכל מקום. במערכת הסאונד יש 'seal' ו-'stamp' שלא בשימוש כאן.", "result": "fail", "evidence": "code:src/game/nihul155/index.js:272,263; code:src/game/audio.js:56" },
+        { "test_he": "צליל במהלך ההחזקה (הטבעת מתמלאת): אין. 1.1 שניות שקטות אחרי ה-tap.", "result": "fail", "evidence": "code:src/game/nihul155/index.js:269-270" },
+        { "test_he": "צליל לטעות: creak כשהחתימה נדחתה.", "result": "pass", "evidence": "code:src/game/nihul155/index.js:271" },
+        { "test_he": "יש השתקה: לא נבדק בקוד של המסך הזה (עובר דרך K.snd הכללי).", "result": "unknown", "evidence": "code:src/game/base141/ui.js:509" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור: שעון אספקה אמיתי, משלוח שמגיע גם כשהמשחק סגור, וסבלים מביאים קורות. אותו מנגנון כמו טיימר יבול במשחקי חווה.", "result": "pass", "evidence": "code:src/game/nihul155/model.js:170-175; docs/specs/nihul-gal-3-he.md:§5" },
+        { "test_he": "רואים שיפור: אין. החתימה החמישית זהה לראשונה; 'חוזה חוזר' רק מבטל אותה.", "result": "fail", "evidence": "code:src/game/nihul156/index.js:171" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון החותם, הפעולה היחידה במסך, מתחת לקצה המסך",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:211-213" } ],
+      "child_impact_he": "הילד רואה מכתב ותיבת מספרים, ורק פס אדום בתחתית. הוא לא יודע שצריך לגלול כדי לחתום, ועלול ללחוץ 'קרא את המכתב המלא' ולהרחיק את החותם עוד יותר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:44",
+      "fix_he": "בטלפון לרוחב: לפרוס את המכתב והחותם זה לצד זה, או לקבע את החותם בתחתית החלון. לקצר את המכתב הקצר לשורה אחת.",
+      "retest_he": "צילום 800×360 של #letter155: החותם כולו בתוך המסך בלי גלילה.", "needs_live": false
+    },
+    {
+      "title_he": "החתימה היא טקס ולא החלטה: במסך המכתב אין בחירה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:206-214" }, { "type": "code", "ref": "src/game/nihul155/index.js:191-199" } ],
+      "child_impact_he": "ההחלטה המעניינת (רפסודה מהירה ויקרה או גדולה וזולה) נעשית בספרייה. במכתב רק מחזיקים כפתור. אחרי פעם-פעמיים זו המתנה של שנייה בלי עניין, ו'חוזה חוזר' מראה שגם המשחק מבין את זה.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "להכניס החלטה קטנה למכתב: כמה קורות (מחיר לפי כמות), או להציג את הקופה ואת החוסר לעבודה הקרובה ליד התנאים, כדי שהחתימה תהיה בחירה מודעת.",
+      "retest_he": "קריאת קוד ומסך: במכתב יש לפחות משתנה אחד שהילד קובע, והקופה מוצגת לפני החתימה.", "needs_live": true
+    },
+    {
+      "title_he": "חותם השעווה הוא כפתור אדום חלק עם מילה",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/10-hit.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:66-71,272" } ],
+      "child_impact_he": "שם המסך 'חוזה השעווה', אבל מה שרואים הוא כפתור עגול רגיל. אחרי החתימה אין טביעה בשעווה, רק ✓. רגע שיכול להיות מרשים נראה כמו אישור באפליקציה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "ציור שעווה עם שוליים לא סדירים וסמל הספק (ארז לצידון, ספינה לצור); בסוף ההחזקה הסמל נטבע ונשאר על המכתב.",
+      "retest_he": "צילום אחרי חתימה: חותם עם סמל טבוע על המכתב.", "needs_live": false
+    },
+    {
+      "title_he": "אין צליל במהלך ההחזקה, וצליל החתימה הוא צליל מטבע כללי",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:269-272" }, { "type": "code", "ref": "src/game/audio.js:56" } ],
+      "child_impact_he": "שנייה שקטה בזמן שהטבעת מתמלאת, ובסוף אותו 'דינג' של מכירת אבן. החתימה לא נשמעת כמו חתימה.",
+      "systemic": false, "layer": "sound", "shared_code": "src/game/audio.js:56",
+      "fix_he": "צליל עולה בזמן ההחזקה, ובסוף 'seal' או 'stamp' שכבר קיימים במערכת.",
+      "retest_he": "יומן צלילים בחתימה: צליל החזקה ו-seal/stamp.", "needs_live": true
+    },
+    {
+      "title_he": "שחרור מוקדם: הטבעת קופצת לאפס בלי הסבר",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:69,277" }, { "type": "measure", "ref": "profiles.pc.play.screen.decision.change=no visible text change" } ],
+      "child_impact_he": "ילד שנוגע קצר שומע tap ולא קורה כלום. ההסבר 'לחץ והחזק' כתוב בקטן מתחת. ילד קטן עלול לחשוב שהכפתור לא עובד.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בשחרור מוקדם: נענוע קטן של החותם והמילה 'החזק עוד' ליד האצבע.",
+      "retest_he": "נגיעה קצרה: מופיע רמז בתוך 100ms.", "needs_live": false
+    },
+    {
+      "title_he": "הקופה לא מוצגת במסך המכתב",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:211" }, { "type": "still", "ref": "pc/08-screen-open.jpg" } ],
+      "child_impact_he": "רואים מחיר 6 אבל לא כמה יש בקופה, אז לא יודעים כמה יישאר אחרי החתימה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה 'בקופה 8 → אחרי החתימה 2' מעל החותם.",
+      "retest_he": "צילום המכתב: הקופה לפני ואחרי מוצגת.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "תיבת התנאים הגדולה (4 קורות · 10 דקות · 6 מעות) ומשוב הצלחה עשיר בקוד: זיקוקים, הטבעה, רטט, הודעה וחזרה למגילה.",
+    "worst": "בטלפון החותם מחוץ למסך, והחתימה עצמה היא החזקת כפתור בלי החלטה.",
+    "prototype": "החותם: עיגול CSS אדום עם מילה במקום שעווה עם סמל, ואימוג'י בתוך מכתב תקופתי.",
+    "needs_live": [
+      "רגע החתימה עצמו לא צולם (הרובוט לחץ קצר): לראות זיקוקים, הטבעה והודעה",
+      "האם ילד מבין לבד שצריך להחזיק",
+      "האם ילד בטלפון מוצא את החותם בגלילה",
+      "עוצמת הצלילים והרטט",
+      "האם ילד רוצה לחתום שוב או מעדיף את הרפסודה בידיים"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הארז ממומן מ'קופת הלשכה'. לפי משנה שקלים ד, תרומת הלשכה היא בעיקר לקורבנות ציבור, ובניין הבית ממומן מקדשי בדק הבית או משירי הלשכה. כדאי לבדוק את המונח.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; משנה שקלים ד, א-ב",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך החתימה מסודר וקריא במחשב, עם תיבת תנאים ברורה ומשוב הצלחה עשיר בקוד, אבל החתימה היא טקס ולא החלטה, והחותם נראה ככפתור ולא כשעווה. בטלפון החותם מתחת לקצה המסך. רגע החתימה לא צולם ודורש בדיקה חיה."
+}

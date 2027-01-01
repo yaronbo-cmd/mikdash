@@ -1,0 +1,218 @@
+{
+  "row": "s12:mukhni1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (רמה 1: לחיצה על שפת הגלגל וגרירה)", "result": "pass", "evidence": "code:src/game/h135/mukhni.js:72-84 | measure:profiles.pc.play.scriptLog (3 סיבובים, כולם g)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 4.2) | still:pc/03-wheel-out.jpg (אבל רואים קיר, ראו ממד 6)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (turnDeg 32.3) | code:src/game/h109/director.js:338 (contextmenu נחסם) | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (חצים, WASD, רווח, Esc: reacted=false) | code:src/game/h135/mukhni.js:86 (רווח רק ברמות 2-3, ולא מוסבר בשום מקום)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/02-ready.jpg (פריסה תקינה ב-1600x900) | guess: גודל חלון אחר לא צולם" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true | measure:profiles.phone.controls.probes[pinch-zoom-out] backWayShown='↩ חזרה לעבודה'" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה / קיר לא מסתיר", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (כל המסך קיר אבן) | measure:profiles.pc.controls.probes[wheel-out].after.centerHit=16.93 מול dist=78.77 | code:src/game/h109/director.js:146-150" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg | measure:profiles.pc.play.scriptLog wheel.ax=149 (קוטר כ-300px, כ-19% מהרוחב; מספיק לגרירת שפה) | הכיור עצמו בחלון הבור" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h135/mukhni.js:57,127 (צילום קבוע אחד לכל המשחקון)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "still:phone/20-end-budget.jpg (הכוהן חתוך, רק רגליים; הגלגל מחוץ לפריים; אין מבט על העולם) | code:src/game/h135/mukhni.js:121 (eye קרוב: MK.x+9, 31, MK.z+17)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "guess: הכיור יורד בין הקורות ולתוך הבור; אין בצילומים חדירה בולטת (phone/19-burst-end-8.jpg), אבל אין בדיקת התנגשות בקוד, רק נקודות חצייה בגובה (mukhni-model.js:78-80)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:phone/20-end-budget.jpg (הכיור תלוי בשרשראות מעל הבור)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:102-107 (ברמה 1 הבלם האוטומטי נועל את המהירות על 0.34 בלי קשר לאצבע) | measure:profiles.pc.play.scriptLog (w=0.34 בכל שלושת הסיבובים)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:56-61,103-106 + src/game/h135/mukhni.js:143 (fw=max(0,fw)): לחיצה אחת על השפה מתחילה ירידה שרצה לבד עד הסוף, כל סיבוב 'gold', 3 כוכבים ומסך מושלם" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/02-ready.jpg (העזרה, המזבח והקירות סביב) | still:phone/03-pinch-zoom-out.jpg (הר הבית מלמעלה)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h135/world.js:324-327 (הכיור עולה בחזרה לבד אחרי ירידה יבשה) | code:src/game/h135/world.js:244 (המוכני נבנה תמיד, לא בזכות המשחקון); רק שקעים נשמרים (world.js:114)" },
+        { "test_he": "כלל 69: הכלים, העגורנים והפיגומים יורדים בסוף", "result": "pass", "evidence": "still:phone/20-end-budget.jpg, still:phone/19-burst-end-8.jpg (אין עגורן או פיגום זמני; הבמה והמדרגות הן חלק קבוע של המוכני: world.js:170 'spec v8 §13b') | code:src/game/h135/mukhni.js:163 (end מסיר את root של המשחקון ואת חלון הבור)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h135/mukhni.js:35,111,155 (שמירה בכל סיבוב ובכל שנייה) | code:src/game/h135/mukhni-model.js:116-118 (המשך מהסיבוב השלם האחרון)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h135/mukhni-model.js:118 (סיבובים שנשמרו לא מוענקים שוב) | code:src/game/h135/mukhni.js:109-110" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone same; freezes=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h135/mukhni.js:73-75 (לחיצה נדחית כשיש כבר יד על השפה או כשהסיום רץ)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget' | code:src/game/h135/mukhni.js:119-121 (השמירה נמחקת לפני X.end: רענון בזמן סרט הסיום מאבד את הריצה)" },
+        { "test_he": "כניסה חוזרת לא נותנת ניקוד או תגמול כפול", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:102-107 + director.js:1026 (guess: כל חזרה על רמה 1 = לחיצה אחת = 3x40 ובונוס 3 כוכבים; חוות נקודות בלי מיומנות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "רמה 1: לחיצה אחת על הגלגל מנצחת לבד, מושלם בכל פעם",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/mukhni-model.js:52,102-107 (autoBrake נועל את המהירות על AUTO_W=0.34, מתחת ל-W_SAFE=0.5)" },
+        { "type": "code", "ref": "src/game/h135/mukhni-model.js:56-61 (אחרי שהגלגל זז, גם בלי יד, הבלם האוטומטי מחזיק אותו בתנועה של 0.34)" },
+        { "type": "code", "ref": "src/game/h135/mukhni.js:143 (fw=max(0,fw): כיוון הגרירה לא משנה)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: w=0.34 בכל leg, steps='ggg', flaws=[]" }
+      ],
+      "child_impact_he": "ילד לוחץ פעם אחת על שפת הגלגל ומרפה, והגלגל מסתובב לבד שלושה סיבובים, כל אחד 'זהב', ומקבל 'קול העץ!' ו-3 כוכבים. אין דרך להיכשל, אין דרך להצטיין. בן 12 יבין תוך ניסיון אחד שזה לא משחק, ויכול לחזור ולאסוף נקודות.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 1 הבלם האוטומטי רק מרכך (למשל עד 50% מהעודף), והמהירות תלויה במהירות האצבע. בלי יד על השפה הגלגל נעצר (חיכוך). סיבוב מהיר מדי נותן 'טוב' או שקע גם ברמה 1.",
+      "retest_he": "לחיצה אחת ושחרור: הגלגל עוצר תוך שנייה. גרירה מהירה מאוד: חריקה וציון 'טוב'. גרירה איטית ויציבה: זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 2-3 במחשב: הבלם רק במקש רווח שלא מוסבר, ובעכבר אי אפשר לסובב ולבלום יחד",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/mukhni.js:86 (Space = בלם, רק lv>1)" },
+        { "type": "code", "ref": "src/game/h135/mukhni.js:129 (שורת ההוראה: 'יד אחת מסובבת... השנייה לוחצת על ידית הבלם'; אין אזכור לרווח)" },
+        { "type": "code", "ref": "src/game/h135/mukhni.js:74 (בלם ביד שנייה = מצביע שני; לעכבר יש מצביע אחד)" },
+        { "type": "measure", "ref": "levels[רמה 2, רמה 3].skipped='row time budget' (לא צולם)" }
+      ],
+      "child_impact_he": "שחקן מחשב ברמה 2 קורא 'יד אחת... השנייה...', יש לו עכבר אחד. הוא לא יודע שהרווח הוא הבלם, הגלגל מאיץ, חורק ופוגע בשפת הבור. הוא נענש על מיומנות שהממשק לא נתן לו.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h135/dadim.js:134, src/game/h135/hamshacha.js:98 (אותו רווח נסתר בשלב 12)",
+      "fix_he": "במחשב: שורת הוראה נפרדת ('עכבר מסובב, רווח בולם'), סמל רווח קטן ליד ידית הבלם, ולחיצה על הכפתור הימני כבלם חלופי.",
+      "retest_he": "רמה 2 במחשב: השורה מזכירה את הרווח; שחקן בלי הסבר מגיע לסוף בלי שקע עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גלגלת החוצה במחשב: המצלמה נכנסת אל מאחורי קיר ורואים רק אבנים",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after: dist=78.77, centerHit=16.93, look.u=0.6, play=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:146-150 (משיכה לאחור בקו ישר בלי בדיקת חסימה)" }
+      ],
+      "child_impact_he": "הילד מגלגל אחורה כדי לראות את העולם, ומקבל מסך מלא בקיר ו'המשחק ממתין'. נראה כמו באג. רק בגלגול נוסף עד הסוף מגיעים למבט העל.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:146-150",
+      "fix_he": "בכל צעד של משיכה לאחור לבדוק קרן מהמטרה אל המצלמה ולהעלות או לקצר עד שאין חסימה, או לסובב את ה-yaw לכיוון פתוח.",
+      "retest_he": "בכל צעד גלגלת (u=0.12 עד 1) המרכז פוגע במטרה ולא בקיר (centerHit קרוב ל-dist).",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוף העבודה: אין משיכה לאחור, הכוהן חתוך והגלגל יוצא מהפריים",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/16-burst-end-5.jpg .. phone/20-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h135/mukhni.js:121 (finish film eye [MK.x+9,31,MK.z+17] aim [MK.x,19,MK.z])" }
+      ],
+      "child_impact_he": "אחרי שלושה סיבובים מושלמים המצלמה צוללת אל הכיור, ראש הכוהן נחתך ורואים רק רגליים. אין רגע 'תראה מה עשית' בעולם (כלל 18, כלל 12).",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "סרט הסיום: מבט מרחוק וגבוה יותר שמראה את הגלגל, הכוהן השלם, הכיור במקומו והעזרה סביב.",
+      "retest_he": "ברצף הסיום הכוהן שלם בכל פריים והגלגל והכיור יחד בתמונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לא נשאר כלום בעולם אחרי העבודה: הכיור עולה בחזרה לבד",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/world.js:324-327 (בלי act הכיור חוזר למעלה במהירות 0.6)" },
+        { "type": "code", "ref": "src/game/h135/world.js:244 (המוכני נבנה תמיד, לא תוצאה של המשחקון)" },
+        { "type": "still", "ref": "phone/20-end-budget.jpg (המונה 'הכיור · 1 מתוך 3' הוא השינוי היחיד)" }
+      ],
+      "child_impact_he": "הילד הוריד את הכיור, ודקה אחר כך הכל חוזר כמו שהיה. ממבט העל אין שום סימן לעבודה שעשה (כלל 7, כלל 55).",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להשאיר תוצאה גלויה: למשל לשמור את הכיור למטה עד העבודה הבאה, או לסמן על המוכני (חבל מתוח, יתד, סימן גובה) שהוא נוסה ועבד.",
+      "retest_he": "טעינה מחדש אחרי רמה 1 ומבט על: רואים סימן לעבודה במקומה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט חלקי במחשב: Esc לא מחזיר, ואין כפתור חזרה גלוי",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:401 (Esc רק כש-OV.on, לא במבט חלקי)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].backWayShown=null; keys[escape].reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (רק 'המשחק ממתין · התקרבו כדי להמשיך')" }
+      ],
+      "child_impact_he": "שחקן מחשב שלוחץ Esc כדי לחזור לעבודה לא מקבל כלום; צריך לנחש שהגלגלת קדימה מחזירה.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:401",
+      "fix_he": "Esc מחזיר גם ממבט חלקי (LOOK.back), וכפתור '↩ מבט רגיל' מוצג בכל מצב 'ממתין'.",
+      "retest_he": "גלגלת 5 צעדים, Esc: המצלמה חוזרת לצילום העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חלון הבור מצייר את כל הסצנה פעם שנייה: עומס כפול",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/mukhni.js:46-53 (renderer.render(scene, pipCam) לכל הסצנה, בלי שכבות)" },
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=1205, sceneCalls=598, triangles=1856436" },
+        { "type": "measure", "ref": "profiles.phone.load: ready calls=623 triangles=943008; end (חלון סגור) calls=443" }
+      ],
+      "child_impact_he": "בטלפון חלש החלון הקטן עלול להוריד את הקצב בדיוק ברגע שצריך שליטה עדינה במהירות. תקציב 300 קריאות / 500 אלף משולשים נחצה פי 2 בטלפון ופי 4 במחשב.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "במצלמת הבור לצייר רק שכבה של הבור, הכיור והשרשראות (camera.layers), ובטלפון ברזולוציה נמוכה יותר.",
+      "retest_he": "renderer.info בזמן המשחקון: הפרש קטן מ-50 קריאות בין calls ל-sceneCalls; FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רענון בזמן סרט הסיום מוחק את הריצה",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h135/mukhni.js:119-121 (Mo.keep(m.k,null) ו-save לפני wait 0.6 ו-finish/X.end)" }
+      ],
+      "child_impact_he": "ילד שסוגר או מרענן בשנייה-שתיים של הסיום מאבד את שלושת הסיבובים ואת הכוכבים, וחוזר מאפס.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "למחוק את השמירה הזמנית רק אחרי ש-X.end רשם את התוצאה.",
+      "retest_he": "רענון 0.5 שנייה אחרי הסיבוב האחרון: התוצאה נשמרה או שהמשחקון ממשיך מהסיבוב האחרון.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הזום החוצה והחזרה עובדים בלי לאבד מצב (חזרה מדויקת לאותו צילום), הכפתור הימני מסתכל סביב בלי תפריט דפדפן, והשמירה באמצע ממשיכה מהסיבוב האחרון. חלון הבור הוא רעיון מצלמה טוב.",
+    "worst": "רמה 1 היא לחיצה אחת: הגלגל מסתובב לבד, תמיד זהב, תמיד 3 כוכבים. אין מיומנות ואין כישלון.",
+    "prototype": "מכונה שרצה לבד בקצב קבוע, סרט סיום שחותך את הכוהן, גלגלת שנכנסת לקיר, ובלם ברמות 2-3 שבמחשב קיים רק במקש נסתר.",
+    "needs_live": [
+      "רמות 2 ו-3 לא צולמו (row time budget): שליטה בבלם בעכבר וברווח, שקעים, שפיכה",
+      "תחושת המשקל והתאוצה של הגלגל ברמות 2-3",
+      "FPS בטלפון עם חלון הבור (עומס כפול)",
+      "רענון באמצע וכניסה חוזרת (edge cases לא צולמו)",
+      "שינוי גודל חלון במחשב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המוכני מוצג כגלגל אנכי גדול עם תוף, שרשראות נחושת ולשון נוקשת. במקורות (יומא לז ע\"א; תמיד א, ד; ג, ח) נזכר רק ש'בן קטין עשה מוכני לכיור', בלי תיאור המנגנון. צריך לוודא שזה מסומן 'המחשה'.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון עומד בעולם, הזום והמבט עם הכפתור הימני עובדים והשמירה באמצע תקינה. אבל ברמה 1 לחיצה אחת מנצחת לבד ומושלם (S1), גלגלת החוצה במחשב נכנסת לקיר, סרט הסיום חותך את הכוהן ואין משיכה לאחור, וברמות 2-3 הבלם במחשב הוא מקש נסתר. לא מאושר."
+}

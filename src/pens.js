@@ -6,10 +6,14 @@
 // the room itself (walls, stalls, trough) is the Sanctuary agent's; here only the lambs and a little hay.
 // All static geometry is merged into one mesh per site with the rig material (vertex colours, per-vertex roughness),
 // so the whole fold complex is ONE draw call and is frustum-culled as a whole. 1 unit = 1 amah.
+import { PENS as PENS5 } from './game/world/ktovot.js';   // ── tzevet-5 ──
+import { OR } from './game/olam/tnu-or.js';
+import { balance, cashBox } from './game/olam/tnu-teva.js';
+import { trough as trough10, hay as hay10, cage as cage10 } from './game/olam/tnu-dir.js';   // ── tzevet-10 ──
 import * as THREE from 'three';
 import { rigPart, rigMaterial, merge, box, cyl, sph } from './animals.js';
 import { terrainH } from './world.js';
-import { PENS, LAMBS_CHAMBER } from './places.js';
+import { PENS, LAMBS_CHAMBER, LAMBS_CHAMBER_DOOR } from './places.js';
 import { rng } from './util.js';
 
 const STATIC_POSE = 'void rigPose(out mat3 R, out vec3 T){ R = mat3(1.0); T = vec3(0.0); }';
@@ -80,6 +84,7 @@ export function buildPens(scene, animals) {
   const trough = (x, z, len, yaw) => {
     const y = H(x, z);
     spots.water.push([x, z]);
+    if (OR) { for (const [g, c, o] of trough10(len)) parts.push(P(g.rotateY(yaw).translate(x, y, z), c, 0, o)); return; }
     parts.push(P(box(len, 0.8, 1.3, [0, 0, 0], [0, yaw, 0]).translate(x, y + 0.4, z), '#C2B393', 0, { rough: 0.9 }));
     parts.push(P(box(len - 0.3, 0.05, 0.9, [0, 0, 0], [0, yaw, 0]).translate(x, y + 0.76, z), '#5E8DA8', 0, { rough: 0.08, metal: 0.1 }));
   };
@@ -89,6 +94,7 @@ export function buildPens(scene, animals) {
   for (const f of folds) for (let k = 0; k < 2; k++) {
     const x = f.x0 + 4 + r() * (f.x1 - f.x0 - 8), z = f.z0 + 5 + r() * (f.z1 - f.z0 - 10);
     spots.hay.push([x, z]);
+    if (OR) { for (const [g, c, o] of hay10(1.45, k + (f.x0 | 0))) parts.push(P(g.translate(x, H(x, z) + 0.05, z), c, 0, o)); continue; }
     parts.push(P(sph(1.6, [x, H(x, z) + 0.1, z], [1.4, 0.45, 1.1], 8, 5), '#D9B45C', 0, { rough: 1, fn: (xx, y, zz, c) => { c.offsetHSL(0, 0, Math.sin(xx * 9 + zz * 7) * 0.05); } }));
   }
   // a timber shelter over the north of the bulls' fold
@@ -109,6 +115,7 @@ export function buildPens(scene, animals) {
       const cx = sx, cz = sz + dz, cy = y + 1.43;
       cages.push([cx, cy, cz]);
       // a wicker cage: a base, bent withies and a lid
+      if (OR) { for (const [g, c, o] of cage10()) parts.push(P(g.translate(cx, cy, cz), c, 0, o)); continue; }
       parts.push(P(cyl(0.55, 0.55, 0.08, [cx, cy, cz], 10), '#B98F52', 0, { rough: 0.95 }));
       for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; parts.push(P(cyl(0.025, 0.025, 0.72, [cx + Math.cos(a) * 0.52, cy, cz + Math.sin(a) * 0.52], 3), '#A87E45', 0)); }
       parts.push(P(new THREE.TorusGeometry(0.52, 0.035, 4, 14).rotateX(Math.PI / 2).translate(cx, cy + 0.36, cz), '#B98F52', 0));
@@ -134,10 +141,11 @@ export function buildPens(scene, animals) {
     // the dealer's table: a money box and a balance
     parts.push(P(box(3.2, 0.14, 1.1, [sx, y + 1.18, sz - 0.6]), '#8C6A43', 0, { rough: 0.85 }));
     for (const [dx, dz] of [[-1.4, -1.05], [1.4, -1.05], [-1.4, -0.15], [1.4, -0.15]]) parts.push(P(cyl(0.07, 0.07, 1.12, [sx + dx, y, sz + dz], 5), '#6E5234', 0));
+    if (OR) { for (const [g, c, o] of cashBox()) parts.push(P(g.translate(sx - 0.8, y + 1.25, sz - 0.6), c, 0, o)); for (const [g, c, o] of balance()) parts.push(P(g.translate(sx + 0.7, y + 1.25, sz - 0.6), c, 0, o)); } else {   // ── tzevet-10 ──
     parts.push(P(box(0.6, 0.35, 0.42, [sx - 0.8, y + 1.43, sz - 0.6]), '#5C4128', 0, { rough: 0.8 }));
     parts.push(P(cyl(0.04, 0.04, 0.7, [sx + 0.7, y + 1.25, sz - 0.6], 5), '#8A6A2A', 0, { metal: 0.6, rough: 0.4 }));
     parts.push(P(box(0.8, 0.04, 0.05, [sx + 0.7, y + 1.95, sz - 0.6]), '#8A6A2A', 0, { metal: 0.6, rough: 0.4 }));
-    for (const s of [-1, 1]) parts.push(P(cyl(0.18, 0.2, 0.05, [sx + 0.7 + s * 0.38, y + 1.62, sz - 0.6], 8), '#A8843A', 0, { metal: 0.6, rough: 0.35 }));
+    for (const s of [-1, 1]) parts.push(P(cyl(0.18, 0.2, 0.05, [sx + 0.7 + s * 0.38, y + 1.62, sz - 0.6], 8), '#A8843A', 0, { metal: 0.6, rough: 0.35 })); }
     for (let c = 0; c < 5; c++) parts.push(P(cyl(0.07, 0.07, 0.025, [sx - 0.2 + c * 0.13, y + 1.25, sz - 0.9 + (c % 2) * 0.12], 7), '#C9A650', 0, { metal: 0.7, rough: 0.3 }));
     // the roped pen beside it (to the east or the west), stakes and a rope, a little trough and straw
     const px = sx + (k === 1 ? -0.2 : 0) + (k === 2 ? 5.6 : 0), pz = sz + (k === 2 ? 0 : 5.2), pw = 4.6, pd = 3.6;
@@ -161,8 +169,11 @@ export function buildPens(scene, animals) {
   mesh.name = 'pens'; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
   scene.add(mesh);
 
+  // ── tzevet-5 ── (agent 12: the dealers looked away from their tables, their buyers a step beside them; ?olam=old)
+  const N5 = !/[?&#]olam=old\b/.test(String(location.search) + String(location.hash));
+  const M5 = N5 ? PENS5.flatMap(([id, s, b]) => [{ x: s[0], z: s[1], yaw: s[2], role: /^dove/.test(id) ? 'seller' : 'dealer' }, ...b.map(([x, z, yaw]) => ({ x, z, yaw, role: 'buyer' }))]) : null;
   // shepherds in the aisle and in the folds (actors are placed by avodah3d.js)
-  const people = [
+  const people = M5 ? [...M5, ...[[85, -520, 0.3], [62, -548, -2.4], [105, -545, 2.8], [34, -520, 1.2], [86, -560, 3.1]].map(([x, z, yaw]) => ({ x, z, yaw, role: 'shepherd' }))] : [
     ...sellers,
     // buyers at the dealers' stalls and at their pens (illustration)
     { x: 125.2, z: -516.6, yaw: 0.2, role: 'buyer' }, { x: 141.3, z: -516.8, yaw: -0.3, role: 'buyer' }, { x: 136.2, z: -531.4, yaw: 1.4, role: 'buyer' }, { x: 128.4, z: -508.2, yaw: 2.9, role: 'buyer' },
@@ -243,6 +254,13 @@ export function buildLambsChamber(scene, animals, ground) {
   // the manger's hay (the manger itself, along the west wall, is temple.js's: x0 + 0.1 … 1.3, its top at the floor + 1.05)
   parts.push(P(sph(1, [x0 + 0.7, floor + 0.98, (z0 + z1) / 2], [0.45, 0.28, (z1 - z0) / 2 - 1.6], 8, 4), '#D2AE58', 0, { rough: 1, emit: 0.05 }));
   strawOn(x0 + 0.7, floor + 0.98, (z0 + z1) / 2, 0.4, (z1 - z0) / 2 - 1.7, 0.26, 40);
+  if (OR) {   // ── tzevet-10 ── (object 97: water beside the hay, and a low gate of rails standing ajar at their door)
+    for (const [g, c, o] of trough10(3)) parts.push(P(g.translate((x0 + x1) / 2 + 0.3, floor, z1 - 1), c, 0, o));
+    const D = LAMBS_CHAMBER_DOOR, gx = x1 - 0.55, gz = D.z - D.w / 2 + 0.2, w = D.w - 0.5, a = 0.75, bar = (len, h, d, y, u) => parts.push(P(box(len, h, d, [0, 0, 0]).translate(u, 0, 0).rotateY(a - Math.PI / 2).translate(gx, floor + y, gz), y > 1.3 ? '#7A5230' : '#8A5E38', 0, { rough: 0.9 }));
+    for (const y of [0.35, 0.8, 1.25]) bar(w, 0.13, 0.08, y, w / 2); for (const u of [0.05, w - 0.05]) bar(0.16, 1.5, 0.16, 0.75, u);
+    { const L = Math.hypot(w, 0.9), g = box(L, 0.1, 0.06, [0, 0, 0]).rotateZ(Math.atan2(0.9, w)).translate(w / 2, 0, 0.06).rotateY(a - Math.PI / 2).translate(gx, floor + 0.8, gz); parts.push(P(g, '#7A5230', 0, { rough: 0.9 })); }
+    parts.push(P(box(0.24, 1.9, 0.24, [gx, floor + 0.95, gz - 0.2]), '#6E4828', 0, { rough: 0.9 }));
+  }
   const mesh = new THREE.Mesh(merge(parts), staticMaterial()); mesh.name = 'lambs-hay'; mesh.matrixAutoUpdate = false; scene.add(mesh);
   // two rows of three, facing east toward the door into Beit HaMoked's hall (the stalls are the Sanctuary agent's)
   const spots = [];

@@ -1,0 +1,176 @@
+{
+  "row": "s9:stage=9",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "pass", "evidence": "code:src/game/h132/form.js:183-230 (pick על המוט, היתד והדופן בעולם; אין כפתור צד)"},
+        {"test_he": "יעדי מגע 48px ומעלה בתוך העבודה", "result": "pass", "evidence": "code:src/game/h132/form.js:31,190,193 (PICK 54px, ×1.3 למוט, ×1.4 ליתד)"},
+        {"test_he": "יעדי מגע 48px ומעלה ב-HUD שעל המסך, בלי חפיפה", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=13, tightOrOverlapping=16; 'צוותים' (679,9,50,44) מכוסה בידי 'מסך הבית' (684,8,50,50) overlap=true"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h132/form.js:219-223 (המוט על מישור הקרקע מתחת לאצבע; הדופן לפי תנועת האגודל עם השהיה מכוונת 0.6 ש')"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess: שכבת fingers() של h113/acts.js מטפלת בשתי אצבעות, אבל הרובוט לא צבט בתוך העבודה (inputCount=0)"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h132/form.js:226-228,341 (up ו-cancel משחררים את הדופן ומאפסים את הצליל)"},
+        {"test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/05-stage-20s.jpg (נקודת המגע הראשונה במרכז המסך, x≈410 מתוך 800 פיקסלים: קשה לאגודל; דורש טלפון אמיתי)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורת הוראה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h132/form.js:320 (X.line('',0): אין שורה בכלל בעבודה); code:src/game/h132/model.js:44 (שורת הפתיחה 9 מילים עם מונחים)"},
+        {"test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h109/director.js:183,473,575 (hintSeen מכבה את היד בכל נגיעה ראשונה, גם נגיעה שגויה, ולא רק כשמתחילים נכון)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h132/form.js:172-175 (היד מדגימה רק את גרירת המוט הראשון ואת הדופן הראשונה; אין הדגמה להקשה על היתד)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h132/form.js:62,222 (אחרי שהמוט נכנס היד נעלמת והיתד עצמו בלתי נראה עד שמקישים); code:src/game/h132/form.js:114-118 (הצוות הולך לדופן הקרובה, לא לנכונה)"}
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h132/form.js:254-259 (דופן שעוברת 97 נופלת, אבק, סדק, טלאי שנשאר, ומילה 'לוח נסדק: טלאי על הלוח')"},
+        {"test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h132/form.js:261 ו-src/game/h109/director.js:966 (טעות סדר: הדופן יורדת ומופיע '0' בלי מילה שמסבירה; בניסיון החינם רק אנקה, form-model.js:188-189)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h132/form-model.js:172,184 (הדופן שוכבת שוב או נשארת במקומה ואפשר להרים אותה שוב מיד)"},
+        {"test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h132/form-model.js:18-21 (ברמה 3 יש משב רוח בזמן קבוע, אבל אין שעון ואין כישלון בזמן)"},
+        {"test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h109/director.js:960-962 (נזק מינוס 20 לפי כלל 31 של בעל המשחק, לא פחות מאפס ועד 80 למשימה)"},
+        {"test_he": "אין מצב תקוע", "result": "unknown", "evidence": "measure:profiles.phone.eventLog.inputCount=0 (הרובוט לא שיחק; stills phone/05-08 זהים לאורך 70 שניות). מהקוד אין נעילה מכנית, אבל ילד שלא יודע להקיש על יתד בלתי נראה תקוע בהבנה"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg (כל הטקסטים מימין לשמאל, בלי אותיות הפוכות)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות הסרגל 10.5px, 'משחקים' 11px, 'המטרה' 11px; ב-640 התוויות 10px)"},
+        {"test_he": "טקסט חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets[gm-pill attn jobs].font=13.5 (שורת המטרה)"},
+        {"test_he": "ניגודיות", "result": "unknown", "evidence": "still:phone/05-stage-20s.jpg ('0 מתוך 4 עבודות' באפור על שמנת: נראה חלש, לא נמדד)"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h132/form.js:248-251 (נעילה: צליל, רעד, ניצוצות, רטט ו'מושלם!')"},
+        {"test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הבזק אחד לכל נעילה בקוד; אי אפשר לדעת מצילומים"}
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h132/model.js:48,52-68 (מילים קצרות: 'נסגר!', 'לוח נסדק: טלאי על הלוח')"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg (פתיחה: ריבוע לבן בלי הסבר); measure:hud 'הסובב וחוט הסיקרא', 'הקמת התבנית'; הכלל 'לשון קמה אחרי שקע' לא מוסבר בשום מקום, spec שורה 49"},
+        {"test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/02-ready.jpg (אין קישור החוצה; כפתור 'משחקים' עם נקודה אדומה מושך מהעבודה, אבל אינו מניפולציה ממש)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אחרי שהמוט נכנס, אין מה להקיש עליו: היתד בלתי נראה, אין יד ואין שורה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/form.js:62 (stakes[k].visible = !!S.stakes[k]: היתד מוסתר עד שהוא כבר תקוע)"},
+        {"type": "code", "ref": "src/game/h132/form.js:172-175,222 (X.hand(null) כשהמוט נכנס; היד מוגדרת רק למוט, אף פעם לא להקשה)"},
+        {"type": "code", "ref": "src/game/h132/form.js:320 (X.line('',0))"}
+      ],
+      "child_impact_he": "ילד בן 9 גורר את המוט, שומע דפיקה, והיד נעלמת. אין שום דבר חדש לראות או להקיש עליו. הוא ימשיך לגרור או יחכה, ולא יבין שצריך להקיש ליד הפינה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להראות את היתד מוכן ליד הפינה (עומד, לא תקוע) כשהמוט נכנס, ויד-רמז של הקשה עליו בפעם הראשונה.",
+      "retest_he": "ילד שלא ראה את המשחק: האם הוא מקיש על היתד הראשון בתוך 5 שניות מרגע שהמוט נכנס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות סדר (לשון לפני שקע) מסתיימת ב-'0' בלי הסבר, והצוות עצמו מוביל לדופן הלא נכונה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/form.js:261 (X.loss(0, at, ''): מספר 0 בלי מילה)"},
+        {"type": "code", "ref": "src/game/h132/form-model.js:186-191 (הדופן יורדת; בניסיון החינם רק אנקה, בלי שום מילה)"},
+        {"type": "code", "ref": "src/game/h132/form.js:114-118,156 (nearestOpen: הצוות הולך לדופן הקרובה, 'no hint of the order')"}
+      ],
+      "child_impact_he": "הילד מרים דופן צפון בדיוק ל-90 מעלות, והצוות מוריד אותה עם '0' קטן. הוא לא יודע מה עשה לא בסדר, וינסה שוב את אותה דופן. זו בדיוק הנקודה שבה ילד מוותר.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "בטעות סדר: מילה קצרה ('קודם דפנות השקע') והבהוב של הלשון והשקע בפינה. הצוות הולך קודם לדופן מזרח או מערב.",
+      "retest_he": "להרים את הצפונית ראשונה: מופיעה מילה שמסבירה, ורואים בעולם איזו דופן צריך להרים קודם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד-הרמז נעלמת בכל נגיעה ראשונה, גם נגיעה שגויה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h109/director.js:183,473,575 (hintSeen מכבה את היד בכל pointerdown)"}
+      ],
+      "child_impact_he": "ילד שנוגע במקום אחר, או מזיז את המצלמה, מאבד את היד היחידה שמלמדת אותו, והיא לא חוזרת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:575",
+      "fix_he": "לכבות את היד רק כשהפעולה הנכונה התחילה (המשחקון מודיע), ולהחזיר אותה אחרי כמה שניות בלי התקדמות.",
+      "retest_he": "לגעת בשמיים ואז לחכות 5 שניות: היד חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שורת הוראה בעבודה, ושורת הפתיחה ארוכה ועמוסה במונחים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h132/form.js:11,320 ('No text on screen'; X.line('',0))"},
+        {"type": "code", "ref": "src/game/h132/model.js:44 ('שלב 09: הסובב וחוט הסיקרא · התבנית, המילוי, השליפה, החוט', 9 מילים)"},
+        {"type": "still", "ref": "phone/05-stage-20s.jpg (על המסך רק יד מקפצת, בלי מילה)"}
+      ],
+      "child_impact_he": "בעשר השניות הראשונות הילד רואה ריבוע לבן, אחר כך יד ליד מוט זעיר. אין לו מילה שאומרת מה בונים ולמה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שורה אחת עד 5 מילים לכל צעד ('גררו את המוט פנימה', 'הקישו על היתד', 'הרימו את הדופן'), שנעלמת אחרי ההצלחה הראשונה.",
+      "retest_he": "צילום הצעד הראשון בכל צעד: יש שורה של עד 5 מילים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ה-HUD בנייד: טקסט זעיר, יעדים קטנים, ו'מסך הבית' מכסה את 'צוותים'",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5–13.5px); counts.smallTargets=13"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls[gm-db צוותים].flags=[covered, overlap]"},
+        {"type": "still", "ref": "phone640/02-ready.jpg (ב-640 התוויות 10px, 'צוותים' נעלם מתחת לכפתור הבית)"}
+      ],
+      "child_impact_he": "ילד לא יכול לקרוא את התוויות, ונגיעה בבית או בצוותים נופלת לא פעם על הכפתור הלא נכון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px ומעלה ושורת המטרה 16px, יעדים 48px עם מרווח 8px, ולהזיז את כפתור הבית מחוץ לסרגל.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: smallEssentialText ו-overlap ריקים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני סמלי עבודה כפולים מעל הכהן מסתירים אותו ואת שורת המטרה",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg (שני 🪵 צמודים מעל הכהן)"},
+        {"type": "still", "ref": "phone640/02-ready.jpg (הסמלים מכסים את ראש הכהן ונוגעים בשורת המטרה)"},
+        {"type": "measure", "ref": "profiles.phone.hud.tightGaps (tw-goal 🪵 במרחק 4px משורת המטרה)"}
+      ],
+      "child_impact_he": "לא ברור על איזה משני הבולים להקיש, והכהן מוסתר בדיוק כשצריך לראות לאן הוא הולך.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "סמל אחד לכל עבודה, מוזז הצידה מהכהן.",
+      "retest_he": "צילום מוכן ב-640×360: סמל אחד, הכהן שלם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'הסובב', 'חוט הסיקרא', 'התבנית', וכלל הלשון והשקע",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/01-open.jpg (פתיחה: ריבוע לבן בלי כיתוב שמסביר מה הוא)"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls[gm-pill attn jobs].text='המטרה הסובב וחוט הסיקרא · 0 מתוך 4 עבודות'"}
+      ],
+      "child_impact_he": "ילד בן 8 עד 10 לא יודע מה זה סובב או סיקרא, ולא יודע מה בונה התבנית. המטרה נשארת מילים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בפתיחה להראות לרגע את המזבח הגמור עם החוט האדום באמצע ('זה מה שנבנה'), ובפינה הראשונה הבזק על הלשון והשקע.",
+      "retest_he": "ילד שלא ראה את המשחק מסביר במילים שלו מה הוא עומד לבנות.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המגע בעולם: מוט, יתד ודופן נתפסים ישירות, ברדיוס נדיב של 54px (form.js:31), ושחרור אצבע תמיד משחרר את הדופן.",
+    "worst": "רגע הכישלון והצעד השני: אחרי המוט אין שום דבר להקיש עליו (היתד בלתי נראה), וטעות סדר מוחזרת עם '0' בלי הסבר.",
+    "prototype": "העבודה בלי שום שורת הוראה, יד-רמז אחת שנעלמת בכל נגיעה, ו-HUD של מסך הבית (מלאי, ארנק, סרגל ניווט) שנשאר על 27% העליונים של המסך בזמן העבודה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין להקיש על היתד אחרי המוט בלי עזרה",
+      "תחושת ההשהיה של הדופן (0.6 ש') באגודל: כבד ונעים או מתסכל",
+      "נוחות האגודל כשנקודת המגע במרכז מסך לרוחב",
+      "צביטה ומבט ביד ימין בתוך העבודה (לא נבדקו בתוך משחקון)",
+      "האם ילד מבין את סדר הדפנות מהלשון והשקע בלבד",
+      "ניגודיות ושיהוי אמיתי בטלפון אנדרואיד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מהצד של ילד בטלפון, הבעיה היא לא השליטה אלא ההבנה: אין שורת הוראה, יד-רמז אחת שנעלמת בכל נגיעה, ואחרי המוט אין שום יתד נראה להקיש עליו. בטעות סדר מופיע '0' בלי הסבר, והצוות מוביל לדופן הלא נכונה. הרובוט לא שיחק (אפס קלטים), ולכן רגע הכישלון נבדק רק מהקוד."
+}

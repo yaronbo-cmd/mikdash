@@ -1,0 +1,238 @@
+{
+  "row": "s3:work=maalot",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h145/act-maalot.js:68-72 (claim בודק רק חצי מסך, לא את כפתור העכבר) | measure:profiles.pc.dom.controls 16/16 covered by canvas.h109-ui.h139-act" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false | still:pc/04-right-drag.jpg (הקליק הימני נספר כדחיפה: 'לא מיושרת: האבן נוקשת')" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false | code:src/game/h109/director.js:399 (רק Esc בתצוגה העליונה)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (כפתור מגע עגול 'דוחפים' בפינה, חלוקת מסך שמאל/ימין של אגודלים)" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת וצביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out/wheel-back] stateKept=true, backToStart moved=0 | measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out moved=0)" },
+        { "test_he": "אחרי זום המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (גרם המעלות במרכז, החומה והעולם סביב)" },
+        { "test_he": "החפץ הפעיל גדול (30%) ונקודת המגע מזוהה; הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (האבן כ-37% מהרוחב, קו הצל וסימן צהוב בקצה) | code:src/game/h139/act3d.js:163 (X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h145/act-maalot.js:38 (X.shot רק בתחילת אבן), :74-78 (הגרירה מזיזה רק את האבן)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h145/act-maalot.js:58-59 | still:pc/14-burst-end-1.jpg..21-burst-end-8.jpg" },
+        { "test_he": "סיבוב/מבט סביב בתוך המשחקון", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; profiles.phone.controls.probes[drag-right-half] moved=0" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "fail", "evidence": "code:src/game/h145/act-maalot.js:46-47 (פגיעה היא רק בדיקת מרחק במסך; בהחטאה האבן לא זזה; בהצלחה C.z=0 מקפיץ את השארית למקום)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h145/act-maalot.js:41 (y = top-0.25 על מושב בגובה top-0.5) | still:pc/02-ready.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: הגרירה צמודה לעכבר בלי השהיה (act-maalot.js:77); דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h145/act-maalot.js:43,46 (gap בפיקסלי מסך, TOL=20) + src/game/h109/director.js:458 (hudEl: הבמאי לא חוסם קליק על הקנבס כשהמצלמה בחוץ) | still:pc/03-wheel-out.jpg (בזום החוצה הסימן ירוק בלי שיישרו)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg | code:src/game/h145/world3.js:148-152 (stepOf לפי B3.steps)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום", "result": "pass", "evidence": "still:pc/21-burst-end-8.jpg (שתי מעלות לבנות למטה) | code:src/game/h145/plan3.js:160, world3.js:157-162" },
+        { "test_he": "מה שנבנה נשאר אחרי טעינה מחדש", "result": "unknown", "evidence": "guess: הקוד בונה מ-st.steps.n (world3.js:267); לא צולמה טעינה אחרי סיום זוג" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (A.G עם קו הצל מוסר) | code:src/game/h145/world3.js:161 (מושב של מעלה שהונחה יורד מתחת לאבן) | still:pc/21-burst-end-8.jpg (אין מנוף, אין קו צל)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] progress 0.12→0.12, restartedClean=true (האבן הראשונה של הזוג ו-40 הנקודות שלה אבדו)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h145/act-maalot.js:69 (claim רק ב-align) | measure:edge.cases[rapid-taps] delta.score=0" },
+        { "test_he": "אין מסך מנותק או הבהוב במעבר", "result": "fail", "evidence": "still:pc/22-end.jpg (מסך סיכום כחול אחרי 15 שניות עבודה) | code:src/game/h145/act-maalot.js:2 ('no stars and no screen between') מול director.js:1065" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone.consoleErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps] delta all 0, nextTapTaken=true" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag] / [cancel-mid-drag] pointersStillDown=0" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] restartedClean=true, doubled=false | still:phone/34-edge-reload.jpg" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:exploit.reentry מפנה ל-edge.reentry שלא קיים" },
+        { "test_he": "ניסיון ניצול של הרובוט", "result": "unknown", "evidence": "measure:exploit.attempts כולם ב-phase=film, אחרי סוף המשחקון: לא בדקו את המשחקון עצמו" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "עקיפה: גלגלת החוצה ואז קליק 'דוחפים' מכניס אבן מושלמת בלי ליישר",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:43 (gap נמדד בפיקסלים על המסך)" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:46 (TOL=20 פיקסלים)" },
+        { "type": "code", "ref": "src/game/h109/director.js:458 (קליק על קנבס h109-ui עוקף את 'המצלמה בחוץ: הקליק מחזיר')" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (בזום החוצה קו היישור ירוק, האבן לא יושרה)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה שאם מגלגלים החוצה האבן 'מיושרת' לבד. קליק ימינה ומקבלים 40 ו'מושלם' בלי לעשות כלום. המיומנות היחידה במשחקון נעלמת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:458",
+      "fix_he": "למדוד יישור ביחידות עולם ולא בפיקסלים; ולחסום קלט על קנבס act3d כשהמצלמה מחוץ לאזור המשחק (zone5) כמו בקנבס העולם.",
+      "retest_he": "לגלגל 5 נקיפות החוצה, להקליק בחצי הימני: צריך לא להיספר כדחיפה, והסימן לא ירוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני בעכבר לא מסתכל סביב אלא דוחף את האבן ונספר כהחטאה",
+      "dim": 5, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg ('לא מיושרת: האבן נוקשת בשפת המושב')" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:68-72 (claim לא בודק f.button)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, שומע 'בום', מאבד את ה-40 וחושב שטעה. אין מבט סביב בכלל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107-113",
+      "fix_he": "ב-act3d: כפתור ימני לא נמסר ל-claim אלא למבט של הבמאי (lookCandidate).",
+      "retest_he": "גרירה ימנית במחשב באמצע יישור: המצלמה מסתובבת, אין 'לא מיושרת', הניקוד נשאר 40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל ה-HUD (תפריט, צ'יפים, מטרה) מכוסה בקנבס המשחקון, וקליק עליהם הופך למהלך",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls: 16 מתוך 16 covered by canvas.h109-ui.h139-act" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (z-index:55, pointer-events:auto, מסך מלא)" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:71-72 (קליק בחצי הימני = push)" }
+      ],
+      "child_impact_he": "לוחץ על התפריט למעלה מימין, ובמקום תפריט האבן נוקשת. אי אפשר לצאת באמצע.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להוריד את הקנבס מתחת ל-HUD או להחריג את אזור הפס העליון מ-claim.",
+      "retest_he": "קליק על ☰ באמצע המשחקון פותח תפריט ולא נרשם 'miss'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש מקלדת לפעולות",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js (אין keydown)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה חצים ורווח ולא קורה כלום. מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153-158",
+      "fix_he": "חצים מזיזים את האבן, רווח דוחף.",
+      "retest_he": "חצים מזיזים, רווח דוחף, בלי עכבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אין צביטה החוצה ואין מבט באגודל ימין",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:458 (hudEl מדלג על קנבס act3d)" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לראות את ההר והחיל מתוך המשחקון. רק במחשב הגלגלת עובדת.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:458",
+      "fix_he": "act3d מעביר מגע שני (צביטה) ומגע ימני שלא נתפס אל onPtr של הבמאי.",
+      "retest_he": "צביטה בטלפון באמצע יישור: המצלמה יוצאת וחוזרת, המצב נשמר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך סיכום כחול מנותק אחרי 15 שניות עבודה, עם 0 כוכבים גם במשחק מושלם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/22-end.jpg" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:60 (stars: 0 תמיד, perfect:false)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1065 (summary רץ, אין noSum לחבילה 3)" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:2 (הכוונה: 'no stars and no screen between')" }
+      ],
+      "child_impact_he": "שם שתי אבנים מושלמות, והעולם נעלם למסך כחול שמראה 0 כוכבים. מרגיש כמו כישלון ויוצא מהעולם.",
+      "systemic": false, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:1063",
+      "fix_he": "noSum לזוג מעלות (כמו במשמרת), או רצועה קטנה בעולם; לא להציג 0 כוכבים כשהמשחקון לא נותן כוכבים.",
+      "retest_he": "סוף זוג: נשארים בעולם, רואים את המעלות, אין מסך כחול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדחיפה מקפיצה את האבן למקום, והיישור נבדק בסימן ירוק: אין דרגות איכות בעולם",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:47 (C.z=0: השארית נמחקת)" },
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:85 (הסימן ירוק כשבטווח)" },
+        { "type": "code", "ref": "src/game/h145/world3.js:157,162 (steps.err לא נכתב אף פעם: כל אבן נראית מושלמת)" }
+      ],
+      "child_impact_he": "גוררים עד שהקו ירוק ולוחצים. אין הבדל בין קרוב למדויק, והאבן בעולם תמיד נראית מושלמת.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לשמור את השארית ב-steps.err ולהציג אותה; לדרג לפי המרחק, לא רק בתוך/מחוץ.",
+      "retest_he": "יישור חלקי מראה אבן בולטת מעט בעולם ופחות נקודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסבולת בפיקסלים: בטלפון היישור קל פי שניים מבמחשב",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:14,43" },
+        { "type": "measure", "ref": "profiles.phone.viewport 800×360 מול profiles.pc.viewport 1600×900" }
+      ],
+      "child_impact_he": "אותה אבן 'מיושרת' בטלפון ולא במחשב.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "סבולת ביחידות עולם.",
+      "retest_he": "אותה סטייה בעולם נכשלת באותה מידה בשני המסכים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה 'המשחק ממתין' עולה על שורת ההוראה",
+      "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "שתי שורות טקסט זו על זו, קשה לקרוא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h109/director.js:560,581",
+      "fix_he": "להסתיר את רמז הקנבס כשהשורה 'ממתין' מוצגת.",
+      "retest_he": "צילום בזום החוצה: שורה אחת קריאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האבן שהשחקן מזיז היא קופסה בצבע אחיד בלי חומר אבן",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h145/act-maalot.js:31 (BoxGeometry)" },
+        { "type": "code", "ref": "src/game/h145/world3.js:42 (step: צבע אחיד, בלי טקסטורה)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "החפץ היחיד במשחקון נראה כמו בלוק אפור חלק, לא כמו אבן מסותתת.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h145/world3.js:32-46",
+      "fix_he": "אבן עם טקסטורה, מסגרת סיתות ושוליים מעוגלים.",
+      "retest_he": "צילום 800×360: רואים אבן מסותתת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: כ-1.8 עד 2.1 מיליון משולשים במחשב וכמיליון בטלפון (התקציב 500 אלף)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load triangles 1792078→2126892, calls 230→290" },
+        { "type": "measure", "ref": "profiles.phone.load triangles 897938→1051988, calls 149→154, pixelRatio 2→1.5 בסוף" }
+      ],
+      "child_impact_he": "בטלפון חלש עלול לגמגם. לא הוכח, דורש מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; LOD לעולם.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הגלגלת במחשב יוצאת וחוזרת בלי לאבד מצב, ובסוף הזוג המצלמה נמשכת לאחור ושתי המעלות נשארות בעולם.",
+    "worst": "אפשר להצליח בלי מיומנות: גלגלת החוצה וקליק נותנים 40. וגם הכפתור הימני דוחף ונספר כהחטאה.",
+    "prototype": "קופסה בצבע אחיד, כפתור מגע עגול 'דוחפים' במחשב, אין מקלדת, והקנבס מכסה את כל ה-HUD.",
+    "needs_live": ["תחושת משקל בגרירה", "FPS בטלפון עם מיליון משולשים", "האם מסך הסיכום סופר 80 נקודות או נשאר על 0 (בצילום 0, כנראה כי האנימציה עצרה)", "כניסה חוזרת אחרי סיום", "רמות 2 עד 6 לא צולמו"]
+  },
+  "sources_flags": [
+    { "claim_he": "עומק כל מעלה בקוד הוא אמה, אבל המקור שהקוד עצמו מצטט אומר 'שלחה חצי אמה'", "rule_or_source": "מידות ב, ג: \"רום מעלה חצי אמה ושלחה חצי אמה\" מול src/game/h145/world3.js:151 (D: 1.0)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "משחקון קצר של יישור ודחיפה. במחשב הגלגלת עובדת והמעלות נשארות בעולם. אבל אפשר לעקוף את היישור בזום החוצה, הכפתור הימני נספר כדחיפה, אין מקלדת, אין צביטה בטלפון, ומסך סיכום כחול מנתק מהעולם."
+}

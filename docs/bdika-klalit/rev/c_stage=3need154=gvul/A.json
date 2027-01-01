@@ -1,0 +1,200 @@
+{
+  "row": "c:stage=3need154=gvul",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (לא כפתורי צד)", "result": "fail", "evidence": "code:src/game/nihul154/index.js:288-294 — הכרטיס הוא חלון DOM עם כפתורים; האבן החסרה לא מוצגת בעולם"},
+        {"test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets — 13 יעדים קטנים (שבבים 34px גובה, כפתורי הסרגל 50×44 ברווח 2px; 'צוותים' חופף ל'מסך הבית'). כפתורי הכרטיס עצמו min-height:50px (code:src/game/nihul150/flags3d.js:45) — עובר"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul154/index.js:281 — מסך החלטה, אין גרירה"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0"},
+        {"test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess — הכרטיס לא צולם; הוא ממורכז ובגובה 360px כנראה צריך גלילה, כפתור 'סגור' בתחתית"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "unknown", "evidence": "guess — הכרטיס עצמו לא הופיע באף צילום (still:phone/02-ready.jpg עד 11)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul154/index.js:288-294 — כ-50 מילים: כותרת, שורת מחסור, משפט הסבר, 'איך מביאים אבן', שני כפתורים עם שורת משנה, שורת 'אפשר גם', 'סגור'"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul154/index.js:288-294 — אין יד־רמז על 'לחצוב בידיים'; measure:profiles.phone.play.hintTaps חסר, pc.play.hintTaps=0"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "unknown", "evidence": "guess — הכרטיס והמעבר למחצבה לא צולמו (play.timedOut=true, ended=false)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/nihul154/index.js:282 — לחיצה שנייה על העבודה תוך 4 שניות: העבודה לא מתחילה ושום כרטיס לא מופיע; code:src/game/h109/director.js:984"}
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות (חסרה אבן) נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h109/director.js:984 — העבודה פשוט לא מתחילה והמשימה נפתחת מחדש; ההסבר רק בכרטיס טקסט, בעולם אין סימן (מחסן ריק, ערימה חסרה)"},
+        {"test_he": "רגע הכישלון בכלל מגיע לשחקן בקישור הזה", "result": "fail", "evidence": "code:src/game/nihul154/model.js:128 + code:src/game/nihul154/index.js:84 — open().crews=false עד ששלב 2 נבנה, השער מחזיר null; still:phone/08-edge-rapid-taps.jpg — עבודת 'הסתת רמה 1' התחילה עם 0 אבנים; אין שבב 🪨 בסרגל (still:phone/02-ready.jpg)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/nihul154/index.js:282 — השהיית 4 שניות; בתוכה הקשה על העבודה נבלעת בשקט"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul154/index.js:281-302 — אין טיימר ואין קנס; 'לחצוב בידיים · חינם'"},
+        {"test_he": "אין מצב תקוע", "result": "unknown", "evidence": "code:src/game/nihul154/index.js:262 — אם המחצבה לא נפתחת: טוסט 'המחצבה תיפתח בעוד רגע' ו-backTo מתאפס, בלי ניסיון חוזר; לא צולם"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:33 direction:rtl; still:phone/10-edge-cancel-mid-drag.jpg (כרטיס אחר באותה משפחה תקין)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts — תוויות הסרגל 10.5px, 'משחקים' 11px, 'המטרה' 11px; בכרטיס עצמו: small 12px, .more 12.5px (code:src/game/nihul150/flags3d.js:42,48)"},
+        {"test_he": "מידע חיוני 16px ומעלה", "result": "fail", "evidence": "code:src/game/nihul150/flags3d.js:39,43 — שורת 'בדרך' 14.5px, 'איך מביאים אבן' 14px; שורת המחסור עצמה 16px (שורה 47) — עוברת"},
+        {"test_he": "ניגודיות ולא רק צבע", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:34,41 — לבן על כחול כהה, סימני ✗ ו-⏳ בנוסף לצבע"},
+        {"test_he": "טקסט לא חתוך ולא גולש", "result": "unknown", "evidence": "guess — max-height:92vh (331px) עם overflow:auto; בתוכן המלא הכרטיס כנראה גבוה מ-331px ונחתך לגלילה; לא צולם"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:34 — אנימציית פתיחה אחת 0.25 שנייה"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/nihul154/index.js:289,293 — 'לממן משמרת', 'מחסן ההר', 'נחצבה ונישאה', 🪙 בלי שם; still:phone/10-edge-cancel-mid-drag.jpg — לשון משנה מנוקדת ארוכה באמצע עבודה"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul154/index.js:288-294 — אין תמונה של המחצבה, המשמרת או המחסן בכרטיס; אימוג'י בלבד"},
+        {"test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul154/index.js:288-294"},
+        {"test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul154/index.js:292-294 — הדרך החינמית ראשונה ובצהוב; מימון משמרת משני; 'אפשר גם לבחור עבודה אחרת'"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכרטיס 'חסרה אבן' לא מופיע בכלל בקישור #stage=3#need154=gvul לשחקן חדש",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul154/model.js:128 — gate מחזיר null כש-open().crews=false"},
+        {"type": "code", "ref": "src/game/nihul154/index.js:84 — built(n) אמיתי רק אם שלב 2 נבנה (או #w154-open)"},
+        {"type": "code", "ref": "src/game/nihul154/model.js:25,129 — גם אחרי הפתיחה 4 אבנים מתנה, אז השער נסגר רק בעבודה החמישית"},
+        {"type": "still", "ref": "phone/08-edge-rapid-taps.jpg — 'הסתת רמה 1 · 1/10' התחילה בלי אבן; אין שבב 🪨"},
+        {"type": "measure", "ref": "profiles.phone.play.timedOut=true, ended=false; profiles.pc.play.timedOut=true"}
+      ],
+      "child_impact_he": "רגע הכישלון שהפריט הזה אמור ללמד לא קורה: הילד מתחיל לסתת אבן בלי אבן במחסן. אי אפשר לבדוק את הפריט, וקישור הבדיקה מטעה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": "src/game/nihul154/model.js:93",
+      "fix_he": "קישור הבדיקה need154 צריך לפתוח גם את הגל ולרוקן את המחסן (או להוסיף #w154-open ומחסן 0), ולצלם שוב. במשחק עצמו: לוודא שהשחקן רואה את הכרטיס בפעם הראשונה שחסרה אבן.",
+      "retest_he": "פותחים את הקישור בפרופיל נקי, הולכים לעבודה: הכרטיס 'חסרה אבן במחסן ההר' מופיע והעבודה לא מתחילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומת טקסט בכרטיס: כ-50 מילים, בלי יד־רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul154/index.js:288-294"}
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא חמש שורות. הוא ילחץ על הכפתור הגדול בלי להבין למה העבודה נעצרה, או יסגור את הכרטיס ויחזור לעבודה שוב ושוב.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul150/flags3d.js:33 (.n150-why, כרטיס 'למה זה תקוע')",
+      "fix_he": "כותרת אחת ('אין אבן!'), תמונה של מחסן ריק, כפתור אחד גדול 'לחצוב' עם יד מהבהבת. משמרת ועבודה אחרת כשורה קטנה מתחת.",
+      "retest_he": "ספירת מילים בכרטיס עד 10; יד־רמז על הכפתור הראשי בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החסר לא נראה בעולם: העבודה פשוט לא מתחילה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h109/director.js:984 — M.pick(null), mission=null, openMission(); אין אנימציה בעולם"},
+        {"type": "code", "ref": "src/game/nihul154/index.js:295 — רק צליל creak וכרטיס DOM"}
+      ],
+      "child_impact_he": "הילד לא רואה מקום ריק לאבן או ערימה שנגמרה; הוא רק מקבל חלון. לפי כלל 33 ו-59 הטעות צריכה להיראות בעולם.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:984",
+      "fix_he": "לפני הכרטיס: מצלמה קצרה אל ערימת האבן הריקה ליד העבודה (או פועל שמרים ידיים ריקות), ורק אחר כך כרטיס קטן.",
+      "retest_he": "צילום רגע השער: רואים בעולם את המקום הריק לפני הכרטיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השהיית 4 שניות: לחיצה חוזרת על העבודה נבלעת בשקט",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul154/index.js:282 — if (gateEl || now-gateT<4000) return"},
+        {"type": "code", "ref": "src/game/nihul154/index.js:297-298 — נגיעה ברקע הכהה סוגרת את הכרטיס כמו 'סגור'"}
+      ],
+      "child_impact_he": "ילד שנגע בטעות ברקע (או סגר) וניסה שוב מיד — העבודה לא מתחילה ושום דבר לא קורה. נראה לו שהמשחק תקוע.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבטל את ההשהיה או להראות במקומה טוסט 'אין אבן — ⛏'. נגיעה ברקע לא תסגור את הכרטיס.",
+      "retest_he": "סוגרים את הכרטיס ונוגעים בעבודה שוב תוך שנייה: מופיעה תגובה גלויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס כנראה לא נכנס בגובה 360px של טלפון לרוחב",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul150/flags3d.js:34 — max-height:92vh (331px), overflow:auto"},
+        {"type": "guess", "ref": "כותרת 20px + שורת מחסור עם הסבר + 'בדרך' + תווית + שני כפתורים דו־שורתיים (ייתכן בשתי שורות) + שורת 'אפשר גם' + כפתור 'סגור' ≈ 360–420px"}
+      ],
+      "child_impact_he": "כפתור 'סגור' ואולי 'לממן משמרת' מתחת לקצה, צריך לגלול בתוך חלון — ילד לא יודע שיש עוד.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul150/flags3d.js:34",
+      "fix_he": "לקצר את הכרטיס (ראו חומת טקסט), כפתורים זה לצד זה בשורה אחת, ולבדוק ב-800×360 ו-640×360.",
+      "retest_he": "צילום הכרטיס ב-800×360 וב-640×360: כל הכפתורים גלויים בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'לממן משמרת', 'מחסן ההר', 🪙",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul154/index.js:289,293"}
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה 'לממן' ומה זו 'משמרת'. לא ברור לו שזה כסף של המשחק ושהדרך החינמית שווה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "'לשלם לפועלים' עם תמונת פועלים ומטבע; 'המחסן' עם אייקון שמופיע גם בסרגל.",
+      "retest_he": "קריאת הכרטיס: אין מילה שלא מוכרת לבן 8 בלי תמונה לידה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס 'התוכנית' עם לשון משנה קופץ באמצע עבודת סיתות",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "phone/10-edge-cancel-mid-drag.jpg — 'הסתת 2/10' בסרגל וכרטיס 'התוכנית · הסורג והחיל' מעליו"},
+        {"type": "measure", "ref": "edge.cases[release-mid-drag].stuck.state.modal = כרטיס התוכנית"}
+      ],
+      "child_impact_he": "באמצע סיתות נפתח חלון עם פסוק מנוקד ומספרים (96 אבנים, עשרה טפחים). הילד מאבד את רצף העבודה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "כרטיס התוכנית רק בפתיחת השלב או בזום החוצה, אף פעם לא בתוך משחקון.",
+      "retest_he": "עבודה שלמה של 10 צעדים בלי חלון קופץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל עליון בטלפון: תוויות 10.5px ויעדים צפופים וחופפים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.dom.controls — gm-db font 10.5, box 50×44, gap 2px; 'צוותים' overlap עם 'מסך הבית'"},
+        {"type": "still", "ref": "phone/02-ready.jpg"}
+      ],
+      "child_impact_he": "אגודל של ילד יפגע ב'מסך הבית' במקום ב'צוותים'; התוויות קטנות מדי לקריאה. גם 'צוותים' מופיע פעמיים (למעלה ולמטה).",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "סרגל של לכל היותר 4 כפתורים 48px עם מרווח 8px; תוויות 12px ומעלה; כפתור צוותים אחד.",
+      "retest_he": "measure hud.tightGaps ו-smallTargets ריקים בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כותרת כללית 'העבודה' במקום שם העבודה (gvul חסר במילון)",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/nihul154/index.js:279,289 — TITLE בלי gvul ⇒ 'העבודה צריכה 1 אבן'"}
+      ],
+      "child_impact_he": "הילד לא יודע איזו עבודה חסרה לה אבן.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להשתמש בשם המשימה מהבמאי ולא במילון מקומי.",
+      "retest_he": "הכרטיס מציג את שם העבודה שנבחרה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הדרך החינמית ('לחצוב בידיים') ראשונה ובולטת, בלי קנס ובלי שעון, ואחריה חזרה ישירה לאותה עבודה (index.js:258-275).",
+    "worst": "הכרטיס לא מופיע בכלל בקישור הזה לשחקן חדש, ועבודת האבן מתחילה בלי אבן (phone/08); כשהוא כן מופיע — חומת טקסט בלי שום סימן בעולם.",
+    "prototype": "חלון DOM כחול עם רשימה וכפתורים, משותף לכל 'למה זה תקוע'; אין רגע בעולם, אין תמונה של המחסן הריק.",
+    "needs_live": ["האם ילד בן 9 מבין למה העבודה נעצרה ובוחר לחצוב", "האם הכרטיס נכנס בגובה 360px בלי גלילה", "המעבר למחצבה וחזרה לאותה עבודה", "צליל ה-creak ברגע השער"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הפריט לא נבדק בפועל: בקישור הבדיקה הגל של הצוותים סגור (שלב 2 לא נבנה), השער מחזיר null ועבודת האבן מתחילה עם 0 אבנים. לפי הקוד, הכרטיס עצמו הוא חומת טקסט של כ-50 מילים בלי יד־רמז ובלי סימן בעולם, עם השהיה של 4 שניות שבולעת ניסיון חוזר. לא מאושר."
+}

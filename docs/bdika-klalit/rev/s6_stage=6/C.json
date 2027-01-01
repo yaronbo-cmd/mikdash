@@ -1,0 +1,205 @@
+{
+  "row": "s6:stage=6",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מתח החבל מול הגל; בשלבים הבאים כננת וטריז, תבנית ושורה ואבן סגירה, בריחים, כנפיים)", "result": "pass", "evidence": "code:src/game/h128/model.js:184-226 (seaStep: מתח, עומס הגל, שיפוט בשיא); model.js:336-352 (CAP); model.js:434-440 (RING_LV); model.js:779-787 (LEAF)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "code:src/game/h128/sea.js:873 (שורת הוראה של 15 מילים ל-5.2 שניות, אין יד-רמז ב-sea.js); still:pc/08-stage-45s.jpg (אין הוראה ואין יד על המסך)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputCount=0 + feedback 'end sea1 stars 2'; code:src/game/h128/model.js:88 (בלי נזק = 20 נקודות = 2 כוכבים); still:phone/08-stage-90s.jpg" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h128/model.js:854 (canDo מחזיר false לעבודה שנעשתה; אין משחק חוזר אלא במעלות החופשיות)" },
+        { "test_he": "אין הצלחה בהמתנה ואין זמן מת", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputCount=0, 'end sea1 stars 2' (ים 1 עבר ב-2 כוכבים בלי מגע אחד, כ-60 שניות זמן משחק)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs=[] (הרובוט לא נגע); code:src/game/h128/sea.js:419-425 (הסליל זז עם הגרירה, H128.LAG 0.12 שנ'; אין צליל או רטט באחיזה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h128/sea.js:419-436 (אחיזה וגרירה חופשיות בכל רגע של החבלים)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h128/sea.js:478 (גל נקי: צליל מיתר + X.quick 'החבל שר!' עם הבזק על החבל)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h128/sea.js:478 (רק גל נקי מקבל quick); code:src/game/h109/director.js:1024 (מסך מלא רק בעבודה מושלמת)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h128/sea.js:445-453,620 (bigLine: זוהר זהב על כל המסך ברגע הרוגע של ים 2, בלי קשר לאיכות המשחק)" },
+        { "test_he": "החבל הוא המד: מצב המתח קריא בעין במצלמת העבודה", "result": "fail", "evidence": "still:pc/08-stage-45s.jpg מול still:pc/09-stage-70s.jpg (אחרי דקה של סחיפה החבלים כמעט זהים למראה)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:v2.burst קיים אבל אין burst-*.jpg בתיקייה; אין רגע פגיעה בצילומים" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h128/sea.js:89-96 (החבלים: גליל פתוח 6 פאות בצבע אחיד; הסלילים: טבעת 6x16 בצבע אחיד); still:pc/08-stage-45s.jpg (צינורות קרם מפולחים ו'גלגלי הצלה')" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg (נחושת הדלתות, עץ הסיפון, מים ירוקים-כהים נבדלים); code:src/game/h128/sea3d.js:19 (ספינה ודלת מ-Meshy)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h128/sea.js:89-96; code:src/game/h128/world.js:186-193 (כננת מגלילים); still:phone/07-stage-70s.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/07-stage-70s.jpg (שתי הדלתות והספינה מזוהות; החבלים פחות)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "unknown", "evidence": "still:pc/08-stage-45s.jpg ו-pc/09-stage-70s.jpg (המלחים עומדים ליד הדלתות באותן תנוחות בערך; טעון וידאו)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h128/model.js:145-148 (ים 2: חבל שחוק, גלים גבוהים); model.js:250 (האחיזה בשתי ידיים); model.js:284 (עכו: אנקול והרמה); model.js:435-440 (תבנית / שורה / אבן סגירה עם סדק); model.js:697-700 (פשפש פתוח / סגור ויבש / שניים יחד)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[]; הצילומים מגיעים רק עד סוף ים 1 (still:phone/08-stage-90s.jpg)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h128/model.js:436-438 (tol 0.20 → 0.15 → 0.08, lag 0 → 0.35); model.js:697-698 (tol 14 → 10, לוח סגור)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess (ים 1 סלחני מאוד; אבן הסגירה ברמה 3 עם tol 0.08 ואיחור 0.35 שנ' — טעון בדיקה חיה)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h128/sea.js:419-425 (אחיזת חבל: אין צליל; רק הזמזום הרציף משתנה עם המתח, sea.js:490)" },
+        { "test_he": "צליל ייחודי להצלחה, למושלם, לטעות ולסיום", "result": "pass", "evidence": "code:src/game/h128/sea.js:476-500 (creak, string, slap, crackle, hum); code:src/game/h128/sound128.js:1-25 (קול לכל מצב, צליל לכל מעלה)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h128/sea.js:491,500 (חריקה מוגבלת לפעם בחצי שנייה); director.js:850 (quick אחד לרבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h128/sound128.js:47,127 (frame() עוקב אחרי ההשתקה)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h128/model.js:463-468 (12 מעלות חופשיות, לכל אחת כלל משלה); model.js:871 (free)" },
+        { "test_he": "התוצאה נשארת בעולם", "result": "pass", "evidence": "code:src/game/h128/pack.js:141,160-164 (מעלה סדוקה נשמעת עמומה בסוף; נזקים נשארים ונמנים); world.js:166-170 (שקע, סימני מלח)" },
+        { "test_he": "רואים שיפור / שיא אישי, ואפשר לחזור לעבודה שנעשתה", "result": "fail", "evidence": "code:src/game/h128/model.js:854 (canDo: עבודה שנעשתה סגורה; אין שיא אישי לים, לכננת, לפשפשים ולסגירה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ים 1 עובר בשני כוכבים בלי לגעת במסך",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.inputCount=0; feedback: 'act sea1 lv 1' ב-9.6 שנ', 'end sea1 stars 2' ב-70.2 שנ' (זמן משחק)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputCount=0; אותו סיום" },
+        { "type": "still", "ref": "phone/08-stage-90s.jpg (הנחשול, רמה א, ★★)" },
+        { "type": "code", "ref": "src/game/h128/model.js:191 (החבלים רק נרפים לבד), :208-210 (חבל רפוי = רק 'לא נקי', לא נזק), :88 (בלי נזק = 20 נקודות), :86-87 (20 → q 0.75 → 2 כוכבים)" }
+      ],
+      "child_impact_he": "ילד שלא הבין מה לעשות יושב דקה, מקבל שני כוכבים ונקודות. הוא לומד שאפשר לחכות. מי ששיחק טוב ולא מושלם מקבל אותו ציון בדיוק.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h128/model.js:88",
+      "fix_he": "חבל רפוי בשיא הגל: הדלת מחליקה וזה נזק (או 10 נקודות). כוכב שני רק עם רוב הגלים נקיים. בלי שום אחיזה: כוכב אחד והחזרה על הגל.",
+      "retest_he": "להריץ את ים 1 בלי מגע: צריך כוכב אחד לכל היותר ודלת שהחליקה לעין. ריצה עם גלים נקיים: 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החבלים והסלילים הם צינורות וטבעות פשוטים בצבע אחיד",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:89-91 (CylinderGeometry 6 פאות, פתוח, MeshLambert לבן בלי מרקם)" },
+        { "type": "code", "ref": "src/game/h128/sea.js:95-96 (TorusGeometry 6x16 לסלילים)" },
+        { "type": "still", "ref": "pc/08-stage-45s.jpg" },
+        { "type": "still", "ref": "phone/07-stage-70s.jpg" }
+      ],
+      "child_impact_he": "החבל הוא הדבר היחיד שהילד נוגע בו ומודד לפיו, והוא נראה כמו צינור פלסטיק בפלחים. הסלילים נראים כמו גלגלי הצלה. ליד דלתות ה-Meshy המפורטות זה בולט.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h128/world.js:191 (חבל הכננת: טבעת 5x16); src/game/h128/steps.js:142 (חוט המעלה: גליל 6 פאות)",
+      "fix_he": "חבל אמיתי: צינור לאורך עקומה עם מרקם שזור ומפת נורמלים, עובי לפי מתח. סליל: חבל מגולגל (ספירלה) עם קשר. להשתמש באותו רכיב חבל בכננת ובמעלות.",
+      "retest_he": "צילום מקרוב ובמצלמת העבודה בטלפון: רואים שזירה וסליל של חבל, לא צינור ולא טבעת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'החבל הוא המד' לא נקרא בעין: רפוי ושקט נראים כמעט אותו דבר",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-stage-45s.jpg מול pc/09-stage-70s.jpg (אחרי עוד 25 שנ' של סחיפה בלי מגע החבלים כמעט זהים)" },
+        { "type": "code", "ref": "src/game/h128/sea.js:235-236 (קשת של עד כ-0.5 אמה ורעד 0.07-0.13, בלי שינוי צבע ברפוי)" }
+      ],
+      "child_impact_he": "אין מד בצד המסך, אז המד היחיד הוא החבל. אם לא רואים שהוא רפוי, הילד לא יודע שעליו למתוח עד שהגל כבר עבר.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "רפוי: קשת עמוקה שמתנדנדת ונוגעת בנחושת. שר: בהיר ורועד. נפרם: כהה עם סיבים. בדיקה: שלושה מצבים מובחנים בצילום אחד בגודל טלפון.",
+      "retest_he": "שלושה צילומים, אחד לכל מצב, ב-800×360: בודק בלי קוד מזהה כל מצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אי אפשר לחזור לעבודה שנעשתה ולשפר אותה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/model.js:854 (canDo: if (d(m.id)) return false)" },
+        { "type": "code", "ref": "src/game/h128/model.js:871 (רק מעלות חופשיות נפתחות שוב)" }
+      ],
+      "child_impact_he": "ילד שקיבל שני כוכבים בים או בפשפשים לא יכול לחזור ולהשיג שלושה. אין שיא אישי ואין מה לרדוף אחריו, חוץ מעוד מעלות.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h128/model.js:853-869",
+      "fix_he": "לפתוח כל עבודה שנעשתה למשחק חוזר בעולם (כלל 2), לשמור את התוצאה הטובה, ולהראות 'השיא שלך' בכרטיס הסיכום.",
+      "retest_he": "לסיים ים 1 בשני כוכבים, לחזור לתחנה, לשחק שוב ולקבל שלושה: הכוכבים מתעדכנים ואין נקודות כפולות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המלחים על הסיפון נראים עומדים ולא עובדים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-stage-45s.jpg ו-pc/09-stage-70s.jpg (ארבעה מלחים באותם מקומות ותנוחות דומות)" },
+        { "type": "guess", "ref": "בקוד יש משימות לצוות (sea.js tasksFrame), אבל מהצילומים לא רואים עבודה" }
+      ],
+      "child_impact_he": "בסערה שבה הכול זז, אנשים עומדים ומסתכלים. זה מוריד את תחושת המאבק.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "כל מלח מחזיק חבל, דוחף או נאחז, ונוטה עם הגל. אף מלח לא עומד בלי פעולה.",
+      "retest_he": "וידאו של גל אחד: כל דמות על הסיפון בתנועת עבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "באחיזת חבל אין צליל ואין רטט",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:419-425 (down: אין V.* ואין haptic)" }
+      ],
+      "child_impact_he": "הילד לא בטוח שתפס את החבל עד שהוא גורר ושומע את הזמזום משתנה.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל קצר של חבל רטוב נתפס ורטט של 10 מ\"ש באחיזה.",
+      "retest_he": "יומן הצלילים: צליל באחיזה תוך 100 מ\"ש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זוהר על כל המסך ברוגע של ים 2 גם למי ששיחק רע",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h128/sea.js:445-453 (bigLine: רקע זהב על כל המסך ורטט), :620 (נקרא תמיד ברוגע)" }
+      ],
+      "child_impact_he": "החגיגה הגדולה מגיעה גם אחרי חבלים קרועים, אז המסך המלא של 'מושלם' מאבד מערכו.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "ברוגע: אור בעולם (עננים נפתחים) בלי זוהר זהב על המסך; את הזהב המלא רק כשהעבודה הייתה בלי טעות.",
+      "retest_he": "ים 2 עם נזק: אין זוהר זהב מלא. ים 2 נקי: יש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עשירה ועמוקה בקוד: חמש תחנות שונות באמת (חבלים מול גלים, כננת וטריז, חידת מעלות עם פתרון יחיד, בריחים בשני אגודלים, כנפיים עם מסה), ודלתות הנחושת והספינה מ-Meshy נראות טוב.",
+    "worst": "ים 1, התחנה הראשונה שהילד פוגש, עובר בשני כוכבים בלי מגע אחד, והחבל שהוא המד היחיד נראה כצינור פלסטיק ולא משתנה בעין.",
+    "prototype": "החבלים והסלילים (גליל 6 פאות וטבעת בצבע אחיד), הכננת מגלילים, ומסך הסיכום הכחול המנותק מהעולם.",
+    "needs_live": [
+      "תחנות 2 עד 5 וסוף השלב: לא צולמו כלל (הרובוט עצר בסוף ים 1)",
+      "תחושת משקל הדלת והאיחור של החבל",
+      "האם ילד מבין את ים 1 בלי יד-רמז",
+      "קושי אבן הסגירה ברמה 3 (טולרנס 0.08 ואיחור 0.35 שנ')",
+      "קצב הדחיפה בסגירת השער וסנכרון שני האגודלים בפשפשים",
+      "עוצמת הזמזום והחריקות, והאם יש עומס צלילים בסערה",
+      "תנועת המלחים והצוותים",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "התכנון של שלב 6 חזק: כל תחנה היא מכניקה אחרת עם כלל חדש בכל רמה. אבל בפועל ים 1 עובר בשני כוכבים בלי לגעת, והחבל, שהוא המד היחיד, בנוי מצינורות פשוטים ולא נקרא בעין. ארבע התחנות האחרות לא צולמו, ולכן אי אפשר לאשר."
+}

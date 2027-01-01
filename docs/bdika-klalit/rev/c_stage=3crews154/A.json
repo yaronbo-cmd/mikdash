@@ -1,0 +1,239 @@
+{
+  "row": "c:stage=3crews154",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "מסך ניהול DOM: אין עולם לגעת בו, אין גרירה וצביטה. נבדקו יעדי מגע, טווח אגודל, כיסוי ומה שנראה במסך הראשון.",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul154/index.js:180 (מסך DOM של הבסיס, U.ext.addScreen)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[b41-x 'חזור'].box=[744,6,46,44] small-target; כפתורי הגודל 58x58 במרווח 8 עוברים (box 470/404/338/272,300,58,58)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul154/index.js:150 (רק הקשות)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "na", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (מסך DOM, הצביטה לא עושה כלום ולא שוברת: stateLost=false)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "na", "evidence": "code:src/game/nihul154/index.js:154-163 (אין מחוות מתמשכות)" },
+        { "test_he": "הכול בטווח האגודלים ובמסך הראשון", "result": "fail", "evidence": "measure:profiles.phone.play.screen.open.scrollers[b41-body] sh=538 ch=302; still:phone/02-ready.jpg (כפתורי הגודל חתוכים בתחתית, כפתור 'ממן משמרת' ושורת 'אחריה יהיו' מתחת לקפל)" },
+        { "test_he": "HUD או חלון לא מכסים את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg, still:phone/07-play-mid.jpg (חלון 'חצי משלב 1' וטקס המנעול מכסים את המסך); measure:profiles.phone.dom.controls[*].coveredBy=div.b41-dlg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul154/index.js:148 (הגדרה של 29 מילים); still:pc/10-miss.jpg; measure:profiles.phone.dom.texts[b41-note] box=[14,106,772,64] שלוש שורות בטלפון" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul154/index.js:128-164 (אין יד, אין הדגשה של הצעד הראשון)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul154/index.js:146 (שרשרת אימוג'י בלבד; לא רואים פועלים חוצבים לפני שמשלמים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (בטלפון הכפתור הראשי לא נראה); still:pc/10-miss.jpg (במחשב הכפתור נראה אבל אפור 'חסרים 3 דינרים' בלי הפניה לאן ללכת). עובר רק אחרי מימון: code:src/game/nihul154/index.js:138-139 'לעבודה! ›'" },
+        { "test_he": "10 השניות הראשונות ממוקדות במסך הזה", "result": "fail", "evidence": "still:phone/02-ready.jpg, still:pc/07-screen-open.jpg (המסך נפתח עם בחירת מראה על 'חצי משלב 1' כשהילד בשלב 3); code:src/game/base141/ui.js:396-401" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul154/index.js:158 (חריקה וטוסט 'חסרים N דינרים' בלבד); code:src/game/nihul154/index.js:153 (ההסבר איך מרוויחים דינר בגופן 12.5px בתחתית, בלי כפתור 'לעבודה' כשאין כסף)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul154/index.js:154-158 (אפשר לבחור שוב משימה וגודל, אין נעילה)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/nihul154/index.js:138 ('אין שעון: המשמרת מחכה לך')" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul154/model.js:110-113 (כסף יורד רק בהצלחה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/base141/ui.js:415-421 (טקס המנעול עם 'דלג' אחרי 0.8 שניה); still:phone/07-play-mid.jpg (דלג נראה); כפתור חזור במסך" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:pc/10-miss.jpg, still:phone/02-ready.jpg (סדר השרשרת והכרטיסים מימין לשמאל, אין אותיות הפוכות)" },
+        { "test_he": "גופן 12px ומעלה בנייד (מידע חיוני 16px)", "result": "fail", "evidence": "code:src/game/nihul154/index.js:46 (המחיר מתחת למספר הפועלים 10.5px); code:src/game/nihul154/index.js:41 (תיאור המשימה 12.5px); measure:profiles.phone.dom.texts['בעל הזקנקן'].font=11; measure:profiles.phone.dom.texts['🪨 במחסן ההר: 4 מתוך 12'].font=13" },
+        { "test_he": "ניגודיות", "result": "unknown", "evidence": "still:phone/02-ready.jpg (רוב הטקסט לבן על כחול כהה, קריא); code:src/game/nihul154/index.js:43 (משימה חסומה opacity .5) — דורש מדידת ניגודיות" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/nihul154/index.js:42,46,58 (הבחירה של משימה, גודל ושלב בשרשרת מסומנת רק בצבע צהוב); still:pc/10-miss.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/base141/css.js:3 ('no fast flashing', יש 'פחות תנועה')" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/nihul154/index.js:148,152 ('ממן משמרת', 'פועלים זמניים', 'נרשם כעזרה' — שפה של מבוגר); still:pc/10-miss.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/nihul154/index.js:146-151 (משמרת, חצר המחצבה, הובלה, מחסן ההר, דינר: רק אימוג'י קטנים, בלי תמונה של המקום או של הפועלים)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul154/index.js:128-164" },
+        { "test_he": "בלי הפחדה", "result": "pass", "evidence": "code:src/game/nihul154/index.js:147 ('לא הולכים לאיבוד', 'אין שעון')" },
+        { "test_he": "בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul154/model.js:35-36,96 (חצי מחיר פעם ביום: 'הרגל יומי' — עדין, נרשם כהערה S3)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הכפתור הראשי ותוצאת המשמרת מתחת לקפל, בלי סימן גלילה",
+      "dim": 4,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.screen.open.scrollers[b41-body]: sh=538, ch=302" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/10-miss.jpg" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:148-153" }
+      ],
+      "child_impact_he": "ילד בטלפון רואה שורות מצב, פסקת הסבר ושני כרטיסים, ואת כפתורי הגודל חתוכים. את 'ממן משמרת' ואת 'אחריה יהיו 7' הוא לא רואה. הוא לא יודע שיש מה לגלול ולוחץ על כרטיסים בלי שקורה משהו גלוי.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:81",
+      "fix_he": "בטלפון לרוחב: להוריד את פסקת ההגדרה, לכווץ את שורות המצב לשבב אחד, ולהצמיד את כפתור הפעולה ואת שורת 'אחריה יהיו' לתחתית המסך (sticky) כך שתמיד נראים.",
+      "retest_he": "צילום 800x360 ו-640x360 מיד בפתיחה: הכפתור הראשי ושורת התוצאה בתוך המסך בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המסך נפתח עם חלון 'חצי משלב 1! בחרו מראה' וטקס מנעול שמכסים אותו",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/07-play-mid.jpg" },
+        { "type": "still", "ref": "pc/07-screen-open.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:396-401" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls[b41-btn on 'חציבה במחצבה'].coveredBy=div.b41-dlg" }
+      ],
+      "child_impact_he": "הילד בא לשכור פועלים, ובמקום זה מקבל בחירת פנים על 'חצי משלב 1' כשהוא בשלב 3, ואחר כך מנעול שצריך לנפץ. הוא לא מבין איפה הוא ולמה. ייתכן שחלק מזה נובע מהקישור הישיר, אבל ילד שלא פתח את הבית מזמן יקבל את אותו דבר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:396",
+      "fix_he": "לא להקפיץ פרסים מעל מסך שהילד פתח לפעולה; לדחות אותם לחזרה למסך הבית, ולנסח לפי השלב הנוכחי.",
+      "retest_he": "פתיחת #stage=3#crews154 בשמירה נקייה ובשמירה עם פרס ממתין: מסך הצוותים נקי בפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומת טקסט ומונחים לא מוכרים, בלי יד־רמז ובלי הדגמה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:146-153" },
+        { "type": "still", "ref": "pc/10-miss.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 פוגש פסקה של 29 מילים, שרשרת 'חציבה › חצר המחצבה › הובלה › מחסן ההר', ארבעה מספרים עם מטבעות ומילה 'ממן'. אין יד שמראה 'בחר כאן, לחץ כאן'. סביר שהוא ילחץ אקראית או יצא.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה אחת: 'שכרו פועלים שיביאו אבן'. יד־רמז על הגודל ואז על הכפתור. תמונה קטנה של פועלים חוצבים במקום הפסקה. 'לממן' → 'לשלם'.",
+      "retest_he": "צילום פתיחה בטלפון: שורה אחת עד 5 מילים ויד שמצביעה; ספירת מילים בקוד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ילד בלי דינרים מקבל כפתור אפור וחריקה, בלי דרך ישירה להשיג",
+      "dim": 9,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/10-miss.jpg" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:152-153" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:158" }
+      ],
+      "child_impact_he": "בשמירה חדשה בשלב 3 יש 0 דינרים, אז המסך כולו מוביל לכפתור 'חסרים 3 דינרים'. לחיצה נותנת חריקה וטוסט כתום. ההסבר '1,000 נקודות הן דינר' קטן ובתחתית, ובטלפון מוסתר. אין כפתור 'לעבודה' או 'לחצוב בידיים' כמו בכרטיס חסרה אבן.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "כשאין מספיק: כפתור משני 'לחצוב בידיים, חינם' (goQuarry כמו בכרטיס השער, שורה 292) ופס התקדמות 'עוד X נקודות לדינר'.",
+      "retest_he": "שמירה עם 0 דינרים: הקשה על הכפתור מראה דרך ברורה להשיג אבן או דינר בהקשה אחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופנים קטנים במידע חיוני: מחיר 10.5px, תיאור משימה 12.5px, שמות 11px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:41" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:46" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts['כל פועל חוצב אבן אחת ומוביל אותה בעצמו עד מחסן ההר'].font=12.5 small-essential-text" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts['בעל הזקנקן'].font=11" }
+      ],
+      "child_impact_he": "המחיר, שהוא ההחלטה עצמה, כתוב באותיות זעירות מתחת למספר. בטלפון ילד לא יקרא אותו ולא יבין שמספר הפועלים הוא גם המחיר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:92",
+      "fix_he": "מחיר 14px ומעלה, תיאור משימה 14–16px, או להוריד תיאורים ולהשאיר אייקון וכותרת.",
+      "retest_he": "מדידת dom בטלפון: אין טקסט חיוני מתחת ל-16px ואין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבחירה מסומנת רק בצבע",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:42" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:46" },
+        { "type": "still", "ref": "pc/10-miss.jpg" }
+      ],
+      "child_impact_he": "ילד עם עיוורון צבעים לא יודע איזה גודל ואיזו משימה בחר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להוסיף ✓ או מסגרת עבה ותזוזה לכפתור הנבחר.",
+      "retest_he": "צילום בגווני אפור: הבחירה עדיין ניכרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור חזור 46x44 צמוד לכפתור תפריט",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: 'תפריט' [738,6,50,50] חופף ל'חזור' [744,6,46,44]" }
+      ],
+      "child_impact_he": "אגודל גדול עלול לפספס או לפתוח את התפריט של מסך הבית שמתחת.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:80",
+      "fix_he": "48x48 לפחות, ולהסתיר את תפריט הבית כשמסך פתוח.",
+      "retest_he": "מדידת dom בטלפון: חזור 48px ומעלה בלי חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני כספים עם מטבע דומה: 180 בפס העולם מול 'בכיס: 0'",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[gm-chip gm-purse].text=180" },
+        { "type": "still", "ref": "pc/10-miss.jpg" },
+        { "type": "code", "ref": "src/game/ui.js:131" }
+      ],
+      "child_impact_he": "ילד ראה 180 מטבעות בעולם, ופה כתוב שיש לו 0 ושחסרים 3. הוא יחשוב שהמשחק שבור.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js:131",
+      "fix_he": "סמל ושם שונים לגמרי לדינר, וכשאין דינרים לכתוב 'יש לך 180 מטבעות, אבל פועלים מקבלים רק דינרים'.",
+      "retest_he": "צילום עולם ומסך: אותו סמל לא מייצג שני כספים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'חצי מחיר רק היום' הוא דחיפה להרגל יומי",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:35-36" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:147" }
+      ],
+      "child_impact_he": "עדין, אבל זה מנגנון 'תחזור כל יום'. כדאי שבעל המשחק יחליט אם הוא רוצה אותו לילדים.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "החלטה של בעל המשחק; אם נשאר, לנסח בלי 'היום'.",
+      "retest_he": "קריאת הטקסט במסך.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שורת התוצאה 'יש לך 4 🪨 · המשמרת תוסיף 3 · אחריה יהיו 7' מראה לילד בדיוק מה הוא קונה (still:pc/10-miss.jpg), ואין שעון ואין קנס.",
+    "worst": "בטלפון הילד לא רואה את הכפתור הראשי, והמסך נפתח עם חלון בחירת מראה על 'שלב 1' שמכסה הכול; בשמירה חדשה אין דינרים ולכן כל המסך מוביל לכפתור אפור.",
+    "prototype": "טופס של אפליקציה: פסקת הגדרה, שבבי מצב, שרשרת אימוג'י ו-👷 שחוזרים. אין תמונה של המחצבה או של הפועלים במסך עצמו.",
+    "needs_live": [
+      "האם ילד בן 9 מבין 'משמרת', 'הובלה', 'חצר המחצבה' ו'ממן' בלי עזרה",
+      "האם ילד בטלפון מגלה שצריך לגלול",
+      "האם ילד מבין את ההבדל בין מטבעות לדינרים",
+      "האם רואים את הפועלים עובדים בעולם אחרי המימון ומקשרים אותם למסך"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'כל פועל חוצב אבן אחת ומוביל אותה בעצמו עד מחסן ההר' — אבן בניין הורדיאנית אינה נישאת בידי פועל אחד; ייתכן שצריך לסמן 'המחשה'.",
+      "rule_or_source": "klalim-he.md כלל 40: 'בניין הורדוס: אבן הורדיאנית'; כלל 37: 'מה שאין לו מקור מסומן המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול DOM עם רעיון ברור (שורת 'אחריה יהיו') ובלי לחץ זמן, אבל בטלפון הכפתור הראשי מתחת לקפל, הפתיחה מכוסה בחלון פרס לא קשור, וההסבר הוא פסקה ומונחים בלי הדגמה. ילד בלי דינרים מקבל כפתור אפור בלי דרך ישירה להשיג. גופנים חיוניים קטנים מ-16px ובחירה בצבע בלבד."
+}

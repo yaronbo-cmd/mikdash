@@ -1,0 +1,212 @@
+{
+  "row": "s9:strip1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h132/strip-model.js:98-119 | code:src/game/h132/strip.js:196-204" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/02-ready.jpg (יד־רמז על דופן, אין שורת הוראה: strip.js:389 X.line(''))" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h132/strip-model.js:31 (ניקוד קבוע לפי סוג החלק, אין מדד דיוק)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "still:pc/29-after-end.jpg (מסך סיכום; לא נבדק כפתור שוב)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog (4 טאפים ו-4 שליפות, act 41.1 s כולל מצלמה)" },
+        { "test_he": "אין הצלחה בהקשה סתמית", "result": "fail", "evidence": "measure:exploit.attempts[0] spam-taps gained=true score +80 hits +2" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/h132/strip.js:185 (A.busy לא ננעל; אפשר לשלוף את הבא בזמן נפילה)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "fail", "evidence": "code:src/game/h132/strip.js:219 + :372 (טאפ על דופן: האנימציה מחפשת parts[p] ולדפנות אין ערך שם, אין תזוזה בכלל); measure:profiles.pc.eventLog.inputs[1].firstStateChange dGameMs=29 (רק הפועלים זזים)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h132/strip.js:208-213 (השליפה קורית באמצע הגרירה אחרי 34px)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (juice craft:perfect + sound perfect + vibrate [12,30,18]); still:pc/14-burst-hit-5.jpg" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h132/strip.js:241-242 (כל דופן חופשית = gold + מושלם!, כל תומכה/חגורה = good; לפי סוג החלק ולא לפי ביצוע)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/20-burst-end-1.jpg | code:src/game/h132/strip.js:278" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/10-burst-hit-1.jpg..17-burst-hit-8.jpg (הענן הזהוב מכסה רק פינה עליונה של הדופן הנופלת)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ פעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h132/walls3d.js:72-75 (דופן = קופסה אחת ושלושה סרגלים) | code:src/game/h132/strip3d.js:60-63,81-91 (תומכה, חגורה וטריז = קופסאות בצבע אחיד) | still:pc/09-hit.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/28-end.jpg (הגוש קופסה לבנה חלקה בלי טיח, העץ משטח חום אחיד בלי סיבים או לוחות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h132/strip3d.js:20-25 (MeshStandardMaterial צבע בלבד, flatShading, אין טקסטורה) | still:pc/16-burst-hit-7.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-strip1.jpg (התבנית והגוש ברורים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה בקוד", "result": "pass", "evidence": "still:pc/09-hit.jpg (שני שולפים) | code:src/game/h132/strip.js:166-167 (תפקיד pull/push/hold)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h132/strip-model.js:37,60-70 (רמה 2: 12 חלקים ושרשרת תלויות; רמה 3: טריז והחלקה מערבה)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h132/strip-model.js:86 (ברמה 3 הטאפ תמיד חורק, רק גובה הצליל רומז)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: הקפיצה מ-4 חלקים בלי תלויות ל-12 חלקים בשרשרת גדולה; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h132/strip.js:219-220 (bump כפול לחופשי, creak לטעון)" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h132/strip.js:267 knock, :272 groan, :351 thud" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=['ui','perfect'] ארבע פעמים, אחת לכל דופן; אין הבדל בין דופן רגילה לסיום מושלם חוץ מ-levelUp בסוף" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/h132/strip.js:230 (creak+groan), :235 crack" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=['levelUp','star']" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h129/sound129.js:47 (creak לולאה אחת שמשנים לה עוצמה); strip.js:373 מכבה אותה" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess: שכבת האודיו המשותפת; לא נבדק בפריט הזה" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h132/world.js:210-213 (שכבת קורות בתחנה לכל רמה שנגמרה) | code:src/game/h132/strip-model.js:37 (שלוש רמות)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h132/strip-model.js:123-126 (התוצאה היא רק סדר נכון/שגוי; אין מדד שמשתפר מעבר למושלם בפעם הראשונה) | still:pc/29-after-end.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "טאפ הבדיקה על דופן לא מזיז כלום: הבדיקה היא צליל בלבד",
+      "dim": 2,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:219-220 (A.wob = {p})" },
+        { "type": "code", "ref": "src/game/h132/strip.js:372 (const g = parts[A.wob.p]; לדפנות אין רשומה ב-parts, נבנות רק תומכות, חגורות וטריז ב-:60-64)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:379 (יד הרמז מצביעה על החלק הראשון שנראה; ברמה 1 זו תמיד דופן)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "היד מראה לגעת בדופן. הילד נוגע ושום דבר לא זז. בטלפון מושתק אין שום תגובה. הפועל המרכזי של המשחקון (טאפ בודק) נראה שבור.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להוסיף לדפנות נדנוד או רעד גלוי בטאפ (דרך SH9.walls[k].grp, כמו shakeP), וסימן חזותי לחופשי מול טעון, לא רק צליל.",
+      "retest_he": "רצף פריימים אחרי טאפ על דופן חופשית ועל דופן טעונה: רואים תזוזה שונה בכל אחת, גם בלי סאונד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשות אקראיות צוברות ניקוד ומפילות דפנות",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "exploit.attempts[0] spam-taps: gained=true, score 0→80, hits +2, stepCompleted=true" },
+        { "type": "code", "ref": "src/game/h132/strip-model.js:98-119 (ברמה 1 כל שליפה מצליחה: צפון ודרום 40, מזרח ומערב יוצאות עם קנס)" }
+      ],
+      "child_impact_he": "ילד שמקיש בלי לחשוב מקבל שני 'מושלם!' ו-80 נקודות. אין צורך להבין מי מחזיק את מי.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבדוק למה הקשות מפוזרות נרשמות כגרירה (כנראה down ו-move באצבעות שונות בתוך fingers); לדרוש גרירה רציפה מתוך החלק; ברמה 1 להוסיף לפחות מצב אחד שבו שליפה לא נכונה נכשלת.",
+      "retest_he": "ניסיון הניצול spam-taps חוזר עם delta ניקוד 0.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 כמעט בלי החלטה: 4 גרירות, כלל אחד, והטאפ מגלה את התשובה",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip-model.js:37 (רמה 1 = ארבע דפנות)" },
+        { "type": "code", "ref": "src/game/h132/strip-model.js:72-76,86 (הטאפ מנדנד צפון/דרום וחורק במזרח/מערב: התשובה נחשפת בלי לחשוב)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:196-204 (הגרירה צריכה רק כיוון החוצה ו-34px; אין כוח, קצב או דיוק)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: order wall:N,wall:S,wall:E,wall:W, act 41.1 s כולל סיבובי מצלמה של הרובוט" }
+      ],
+      "child_impact_he": "שתי החלטות של כן/לא ונגמר. אין במה להשתפר, ואין תחושת עבודה קשה. אותה פעולת יד כמו ב-Pull the Pin, אבל בלי תוצאה פיזיקלית שתלויה בסדר.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לגרירה משתנה אמיתי (למשל משיכה בקצב נכון כדי שהדופן תיפול החוצה ולא תיפול על הפועלים), או להתחיל ברמה 1 כבר עם החגורות; להגביל את הטאפים החינמיים כדי שהבדיקה תהיה החלטה.",
+      "retest_he": "ברמה 1 יש לפחות פעולה אחת שבה ביצוע טוב יותר מביא ניקוד גבוה יותר; מבחן ילדים: האם הוא מנסה שוב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "'מושלם!' על כל דופן שנפלה, בלי קשר לביצוע",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip.js:241 (kind 'wall' → X.hit gold + X.quick מושלם!)" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 'quick מושלם!' 1..4, אחד לכל דופן" }
+      ],
+      "child_impact_he": "אותה חגיגה ארבע פעמים ברצף. המילה מושלם מאבדת משמעות, ואין הבדל בין טוב למצוין.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "לשמור את 'מושלם!' לרגע שבו הילד עשה משהו קשה (דופן אחרונה בלי שבירת רצף, שרשרת נכונה ברמה 2-3); לדופן רגילה תגובה של 'טוב' עם אבק ונפילה.",
+      "retest_he": "יומן אירועים: מספר 'quick מושלם!' קטן ממספר הדפנות בריצה רגילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התבנית, הקורות והגוש הם קופסאות בצבע אחיד בלי חומר",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/walls3d.js:72-75 (דופן = box אחד ושלושה סרגלים)" },
+        { "type": "code", "ref": "src/game/h132/strip3d.js:20-25,60-63,81-91 (תומכה = קופסה מתוחה, חגורה = box, טריז = שתי קופסאות; צבע בלבד, flatShading)" },
+        { "type": "code", "ref": "src/game/h132/world.js:46 (הגוש הלבן = לבן עם emissive, אין טקסטורת טיח)" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "still", "ref": "pc/28-end.jpg" }
+      ],
+      "child_impact_he": "הדפנות נראות כמו לוח חום חלק, והגוש שנחשף, רגע השיא, נראה כמו קופסה לבנה ריקה. לא עץ ולא טיח.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h131/world.js (box)",
+      "fix_he": "לוחות עם תפרים וסיבי עץ, קורות עגולות או מסותתות, יתדות וחבלים; לגוש טקסטורת טיח עם סימני התבנית (קווי לוחות) שנחשפים.",
+      "retest_he": "צילום 09-hit ו-28-end: רואים לוחות, סיבים וטיח בגודל העבודה, גם ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דמויות שקופות למחצה ליד העבודה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/09-hit.jpg (צלליות שקופות ליד השולפים)" },
+        { "type": "still", "ref": "pc/28-end.jpg (רוח רפאים בפינה התחתונה)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:156-160 (דהייה visT במעבר בין מקומות)" }
+      ],
+      "child_impact_he": "פועלים שנראים כמו רוחות. שובר את תחושת אתר בנייה אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h109/kit.js:44",
+      "fix_he": "פועל שמחליף מקום הולך או נעלם מחוץ לפריים, בלי שלבי שקיפות בפריים.",
+      "retest_he": "רצף הפריימים של הפגיעה והסיום בלי דמות חצי שקופה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3: מידע הבדיקה נמצא רק בגובה הצליל",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h132/strip-model.js:80,86 (תמיד חריקה, הגובה לפי מספר החלקים שנשענים)" },
+        { "type": "code", "ref": "src/game/h132/strip.js:220 (נדנוד זעיר 0.006 בלבד, ולדפנות כלום)" }
+      ],
+      "child_impact_he": "בטלפון מושתק או בכיתה רועשת רמה 3 הופכת לניחוש. ילד שלא שומע הבדלי גובה לא יכול לשחק.",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": null,
+      "fix_he": "להוסיף רמז חזותי עדין שמתאים לגובה (רעד חזק יותר, אבק יורד מהמגע) כדי שהמידע יעבור גם בלי צליל.",
+      "retest_he": "צילומי רמה 3: טאפ על חלק עם 0, 1 ו-3 נשענים נראה שונה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שרשרת מי מחזיק את מי ברמות 2-3, עם טריז והחלקה מערבה ברמה 3, הוא פאזל אמיתי. נפילת הדופן עם אבק, רעידה ופאה לבנה שנדלקת היא שיא טוב (pc/14-17).",
+    "worst": "רמה 1: ארבע גרירות בלי החלטה אמיתית, הקשות אקראיות מצליחות, והטאפ על דופן לא מזיז כלום.",
+    "prototype": "הדפנות, הקורות והגוש הלבן הם קופסאות בצבע אחיד; 'מושלם!' מחולק על כל דופן.",
+    "needs_live": [
+      "האם ילד מבין שטאפ בודק וגרירה שולפת, בלי שורת הוראה",
+      "תחושת המשקל של הנפילה ועוצמת הצלילים",
+      "האם ההבדל בגובה החריקה ברמה 3 נשמע בטלפון",
+      "רמות 2 ו-3 לא צולמו (row time budget): קיר קושי, קריאות החגורות בפינות",
+      "בטלפון הרובוט נתקע: ההקשות פגעו בכפתור המטרה (button.gm-pill.attn 416,101); לבדוק אם דופן נמצאת מתחת ל-HUD",
+      "מסך הסיכום הראה 0 נקודות ושני כוכבים באמצע ספירה (pc/29-after-end.jpg) בזמן שהיומן אומר 3 כוכבים ו-160"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה של סדר שליפה, עם פאזל אמיתי ברמות 2-3 בקוד, אבל רמה 1 שצולמה רדודה: ארבע גרירות, הטאפ מגלה את התשובה, והקשות אקראיות צוברות ניקוד. הטאפ על דופן לא מזיז כלום, 'מושלם!' ניתן לכל דופן, והחפצים הם קופסאות בצבע אחיד. לא מאושר."
+}

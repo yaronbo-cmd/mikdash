@@ -125,9 +125,10 @@ export function css() {
   --gold1:#FFF1A8;--gold2:#FFC83A;--gold3:#C77A0A;--stone1:#F4E6C6;--stone2:#C9A86A;--stone3:#5E4520;--tek1:#8FD0FF;--tek2:#2F6FB5;--tek3:#163D6E;--ink:#2A1A08;-webkit-tap-highlight-color:transparent}
 .u142 *{box-sizing:border-box}
 .u142 .u-btn{font:inherit;border:0;cursor:pointer;min-width:44px;min-height:44px;color:inherit;background:none;padding:0;transition:transform .12s cubic-bezier(.3,1.6,.5,1),filter .12s}
-.u142 .u-press{transform:scale(.94)!important;filter:brightness(1.12)}
+.u142 .u-press{scale:.94;filter:brightness(1.12)}
 .u142 .u-pop{animation:u-pop .26s cubic-bezier(.3,1.8,.5,1)}
-@keyframes u-pop{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+/* scale, not transform: a button placed by a transform must not jump away from under the finger */
+@keyframes u-pop{0%{scale:.94}55%{scale:1.05}100%{scale:1}}
 .u142 .u-yellow{background:linear-gradient(180deg,#FFF3A0 0%,#FFD43A 45%,#F2A81D 100%);color:#3A2304;font-weight:900;border-radius:calc(14px*var(--k));box-shadow:0 calc(5px*var(--k)) 0 #A8650A,0 calc(8px*var(--k)) calc(18px*var(--k)) rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(255,255,255,.6);letter-spacing:.5px}
 .u142 .u-yellow:active{box-shadow:0 calc(2px*var(--k)) 0 #A8650A,inset 0 2px 0 rgba(255,255,255,.75)}
 .u142 .u-stone{background:linear-gradient(180deg,#FFF6DE,#E9D3A2 60%,#C9A86A);color:#3A2304;font-weight:800;border-radius:calc(12px*var(--k));box-shadow:0 calc(4px*var(--k)) 0 #7A5A2A,0 6px 14px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.8)}

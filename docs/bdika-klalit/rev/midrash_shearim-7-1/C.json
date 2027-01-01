@@ -1,0 +1,213 @@
+{
+  "row": "midrash:shearim-7-1",
+  "reviewer": "C",
+  "itemType": "quiz",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:26 — לכל כרטיס 'שערים' משלו, שהם שלוש התשובות שלו. זו בחירה מתוך שלוש, לא מיון לפי כלל משותף כמו באיפיון (beit-midrash-he.md §3.4)"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/05-hit.jpg — שאלה מעל שלוש תשובות, מבנה של חידון מוכר"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:108 — ההגשה הראשונה קובעת; code:src/game/midrash/model.js:28 gradeOf באחוזים"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/midrash/index.js:230-233 — 'סיבוב נוסף' בסיכום"},
+        {"test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/midrash/data.js:41-46 + content.js — ברמה 1 יש 6 שאלות בלבד, וכל סיבוב הוא אותן 6 בסדר אחר"},
+        {"test_he": "אין הצלחה במזל או בהמתנה", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:107-108 — ניחוש של שלשה מצליח ב-1 מתוך 27; אבל ברמה 2 (4 פריטים) יש רק זוגות, ניחוש 1 מתוך 9 (shearim.js:22)"},
+        {"test_he": "אין זמן מת בין פעולות", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:115 — המתנה של 1.1 שניות אחרי נעילה"}
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[*].firstFeedback.dGameMs=0 (צליל ui + רטט 8)"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "measure:profiles.phone.eventLog.inputs[9,11,13,15].target=button.u-btn.mz-gate — בטלפון, אחרי טעות, לחיצה על 'הגישו' פוגעת בשער; still:phone/11-end-budget.jpg"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:111-113 — ניצוצות, צליל win3, רטט 20, צבע ירוק, הודעה"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:127 — קרניים ו-fanfare רק בסיבוב נקי; code:src/game/midrash/index.js:218"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:127 — rays רק ב-end()"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:phone/05-hit.jpg — ניצוצות דלילים, הלוח קריא"}
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:143-148 — כרטיסים וכפתורי קשת ב-CSS בלבד; still:pc/10-miss.jpg"},
+        {"test_he": "חומרים נבדלים", "result": "na", "evidence": "מסך DOM של חידון, אין חומרים"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:60 — הפריט הוא נקודה צבעונית וטקסט; אין ציור של הקרבן או הבהמה שהאיפיון מעמיד לפני השערים (§3.4)"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-hit.jpg — הטקסט והשערים קריאים"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה", "result": "na", "evidence": "מסך חידון ללא דמויות"},
+        {"test_he": "פריסה גמורה במחשב", "result": "fail", "evidence": "measure:profiles.pc.dom.controls mz-gate box=[..,166,627] — עמודים ריקים בגובה 627px עם מילה אחת; still:pc/01-open.jpg"}
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:29-136 — אין פרמטר רמה; האיפיון (§3.4: ר1 כלל אחד, ר2 שני כללים, ר3 שלושה, ר4 חריגים) לא מומש. רק התוכן מתחלף"},
+        {"test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:62 — הספר זמין בכל רמה; רק במבחן noHints נסגר"},
+        {"test_he": "אין קיר קושי", "result": "pass", "evidence": "content.js — רמה 2 (4 פריטים) משוחקת כשני זוגות, קלה יותר מרמה 1 (shearim.js:22)"},
+        {"test_he": "רמות נבדלות למראה", "result": "fail", "evidence": "code:src/game/midrash/games/shearim.js:46 — אותו מסך; רק הכותרת 'רמה N'. רמות 2–4 לא צולמו (measure:levels=[])"}
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.touch=[ui] — אבל אותו 'ui' לכל כפתור במשחק"},
+        {"test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/midrash/index.js:33 lock→win3; measure:soundsByMoment.touch includes win3"},
+        {"test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:127 sfx('perfect')→fanfare"},
+        {"test_he": "צליל לטעות", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.miss=[ui,m3fail] — צליל שאול ממשחק ההתאמה"},
+        {"test_he": "צליל לסיום", "result": "unknown", "evidence": "מסך הסיכום לא צולם (measure:profiles.phone.play.ended=false)"},
+        {"test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/midrash/games/shearim.js:106 busy חוסם הגשה כפולה"},
+        {"test_he": "יש השתקה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-rb 'תפריט' coveredBy=div.mg-title — מתוך המסך אין דרך להשתיק; ההגדרה הכללית נכבדת (ulam/base.js:93)"}
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/midrash/model.js:5-12 — מצבי בקיא/שולט, חזרה מרווחת, פתיחת רמה הבאה"},
+        {"test_he": "רואים שיפור", "result": "unknown", "evidence": "מסך הסיכום לא צולם; code:src/game/midrash/index.js:224-230 שורות בסיכום"},
+        {"test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "content.js — 6 שאלות ברמה 1, כולן בכל סיבוב; code:src/game/midrash/data.js:45 smallPool"},
+        {"test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/midrash/index.js:230 noWork:true — שום דבר לא נוסף לעולם"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון, אחרי הגשה שגויה, השערים מכסים את כפתור 'הגישו' ואי אפשר להגיש שוב",
+      "dim": 2,
+      "severity": "S0",
+      "evidence": [
+        {"type": "still", "ref": "phone/07-miss.jpg"},
+        {"type": "still", "ref": "phone/11-end-budget.jpg"},
+        {"type": "measure", "ref": "profiles.phone.eventLog.inputs[9,11,13,15]: tap at (400,270) target=button.u-btn.mz-gate (not mz-go)"},
+        {"type": "measure", "ref": "profiles.phone.play.ended=false, timedOut=true; scriptLog: 4 x 'right every card, submit' after the miss, triple never locked"},
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:140 (.mz-row height calc(100% - 52px)), :143 (card min-height 56), :148 (gate min-height 60, position:relative)"},
+        {"type": "code", "ref": "src/game/midrash/games/common.js:24,53 (.mg-msg נכנסת לזרימה ומקטינה את הלוח)"}
+      ],
+      "child_impact_he": "הילד טעה, תיקן לתשובות הנכונות ולוחץ 'הגישו'. הכפתור מוסתר מאחורי השערים, והלחיצה משנה לו תשובה במקום להגיש. הוא תקוע בשלשה ויכול רק לצאת.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/midrash/games/shearim.js:140",
+      "fix_he": "לשמור מקום קבוע לשורת ההודעה (או להציג אותה מעל הלוח), להוציא את כפתור ההגשה לפס קבוע שלא נדחס, ולוודא שהעמודות לא גולשות מעבר לשורה ב-800×360 וב-640×360.",
+      "retest_he": "בטלפון 800×360 ו-640×360: הגשה שגויה, תיקון, הגשה. השלשה ננעלת והכפתור נראה במלואו ואינו מכוסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכניקה היא חידון אמריקאי בשלשות, לא מיון לשערים לפי כלל",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:26 (gatesOf = התשובות של השאלה עצמה)"},
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:63-68 (לכל כרטיס שערים משלו)"},
+        {"type": "still", "ref": "pc/10-miss.jpg"}
+      ],
+      "child_impact_he": "אין שערים משותפים ואין כלל שצריך להחיל. הילד עונה על שלוש שאלות של 3 תשובות ולוחץ 'הגישו'. 'הובילו לשער' הוא בפועל הקשה על תשובה. השלשות מונעות ניחוש, אבל לא הופכות את זה לחידה.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shearim.js:26",
+      "fix_he": "לממש את §3.4: 2–4 שערים משותפים לכל השלשה, וכל שער הוא כלל (למשל 'נאכל לזכרי כהונה', 'נאכל לכל אדם', 'צלי בלבד'). הפריטים (קרבן עם ציור) נגררים לשער. כך הילד ממיין לפי כלל ולא בוחר תשובה.",
+      "retest_he": "בקוד: השערים נגזרים מכללים ולא מ-q.a. בצילום: שלושה פריטים מול אותם שערים, גרירה של פריט לשער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות שונות רק בתוכן; רמה 2 קלה מרמה 1",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:29-136 (אין שימוש ב-lv)"},
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:22 (4 פריטים → שני זוגות)"},
+        {"type": "code", "ref": "src/game/midrash/content.js (קבוצה 7: ר1 6 שאלות, ר2 4, ר3 5, ר4 10)"}
+      ],
+      "child_impact_he": "ברמה 3 הילד עושה בדיוק אותה פעולה כמו ברמה 1. ברמה 2 יש רק זוגות, והניחוש קל פי 3. אין כלל חדש ואין תחושת עלייה.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/midrash/games/shearim.js:29",
+      "fix_he": "רמה משנה את המבנה לפי האיפיון: ר1 כלל אחד ושני שערים, ר2 שני כללים, ר3 שלושה, ר4 חריגים. הספר נסגר או מתקצר ברמות 3–4. להשלים מאגר כך שתמיד יש שלשות מלאות.",
+      "retest_he": "צילום רמות 1–3 של אותה קבוצה: מספר השערים והכללים שונה בכל רמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 יש 6 שאלות בלבד, וכל סיבוב חוזר עליהן",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/midrash/data.js:41-46 (shortRound / smallPool)"},
+        {"type": "still", "ref": "phone/01-open.jpg ('סיבוב קצר (6)')"}
+      ],
+      "child_impact_he": "בסיבוב השני הילד כבר זוכר את התשובות לפי המיקום והניסוח, ולא לומד כלל. 'סיבוב נוסף' הוא אותו סיבוב.",
+      "systemic": true,
+      "layer": "content",
+      "shared_code": "src/game/midrash/data.js:41",
+      "fix_he": "לפחות 12–18 פריטים לרמה כדי ששני סיבובים יהיו שונים, או ניסוחים חלופיים לאותו כלל.",
+      "retest_he": "שני סיבובים רצופים ברמה 1: לכל היותר חצי מהפריטים חוזרים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מראה של טופס: טקסט בלבד, אין ציור לפריט, ובמחשב עמודים ריקים ענקיים",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        {"type": "still", "ref": "pc/01-open.jpg"},
+        {"type": "still", "ref": "pc/10-miss.jpg"},
+        {"type": "measure", "ref": "profiles.pc.dom.controls mz-gate box=[1416,207,166,627]"},
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:140,147-148 (stretch לגובה מלא)"}
+      ],
+      "child_impact_he": "במחשב הילד רואה תשעה עמודים בגובה המסך עם מילה קטנה באמצע, כמו פריסה שלא נגמרה. בשום מקום אין תמונה של הבכור, הפסח או האשם, רק משפט.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/midrash/games/shearim.js:147",
+      "fix_he": "להגביל את גובה השערים (למשל 120–160px) ולמרכז את הלוח. להוסיף ציור לכל פריט (הבהמה או הקרבן) ולשערים מראה של שער באבן או בעץ, לא כפתור.",
+      "retest_he": "צילום 1600×900: שערים בגובה סביר, לכל פריט ציור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פידבק דל: אותו צליל לכל לחיצה, ואין תנועה של פריט אל השער",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/midrash/games/shearim.js:65,76 (רק החלפת class 'in')"},
+        {"type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.touch=[ui]"}
+      ],
+      "child_impact_he": "בחירת שער היא רק צביעה בצהוב, עם אותו 'טיק' כמו כל כפתור. אין רגע שבו הפריט 'עובר בשער'.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/midrash/index.js:33",
+      "fix_he": "אנימציה קצרה של האסימון נכנס לשער, צליל בחירה משלו, ובנעילה דלתות שנסגרות.",
+      "retest_he": "רצף פריימים סביב בחירה: האסימון זז אל השער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין השתקה מתוך המסך",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.dom.controls gm-rb 'תפריט' coveredBy=div.mg-title"}
+      ],
+      "child_impact_he": "ילד שרוצה לשחק בשקט צריך לצאת מהמשחקון כדי להשתיק.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/midrash/games/common.js:9",
+      "fix_he": "כפתור השתקה קטן בפס העליון של כל משחקי בית המדרש.",
+      "retest_he": "בצילום: כפתור השתקה בפס העליון, ולחיצה עליו משתיקה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של אישור בשלשות (ההגשה הראשונה קובעת, לא נאמר איזו שגויה) מונע ניחוש, ובסוף 'מה למדנו' עם מקור לכל טעות.",
+    "worst": "בטלפון, אחרי טעות, כפתור ההגשה מוסתר מאחורי השערים והילד תקוע בשלשה.",
+    "prototype": "המסך כולו: כרטיסי טקסט וכפתורי CSS, בלי ציורים, במחשב עמודים ריקים בגובה המסך, ורמות שזהות במבנה.",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "עוצמת הצלילים והתחושה של הנעילה", "האם הכיסוי של כפתור ההגשה קורה גם בטלפון אמיתי עם פסי דפדפן", "מסך הסיכום והסיום המושלם (לא צולמו)"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "השאלה 'מי אוכל את המעשר?' בלי 'מעשר בהמה' עמומה: מעשר ראשון ניתן ללוויים, ו'רק לויים' מופיע כמסיח. ילד יכול לטעות בגלל הניסוח ולא בגלל חוסר ידיעה.",
+      "rule_or_source": "משנה זבחים ה, ח (הבכור והמעשר והפסח — מעשר בהמה); content.js q-mq-1-07-2",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "זה חידון של שלוש תשובות בתחפושת של 'שערים': אין כלל משותף למיון, והרמות שונות רק בתוכן. בטלפון יש תקיעה מוכחת: אחרי טעות אי אפשר להגיש שוב. המראה טקסטואלי, ובמחשב הפריסה נמתחת לעמודים ריקים."
+}

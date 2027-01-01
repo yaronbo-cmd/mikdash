@@ -1,0 +1,239 @@
+{
+  "row": "b160:b164=neilah1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:101 (הרמת הטבלה דורשת שתי אצבעות בו בזמן, tl ו-tr); code:src/game/h139/act3d.js:106 (עכבר = אצבע אחת)" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h109/director.js:390 (גלגלת בזמן act: LOOK.u ואז מבט על). לא הוכח במדידה: הבדיקות רצו במצב הליכה" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:158 (התפריט נחסם) אבל act3d.js:107-112 לא בודק את הכפתור: גרירה ימנית נתפסת כ-swipe או כאגודל; הקנבס .h109-ui חוסם את המבט (director.js:347)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153-158 (אין keydown במשחקון); measure:profiles.pc.controls.keys[*].reacted=false (במצב הליכה)" },
+        { "test_he": "גרירה לא מתנתקת", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שני כפתורי 👍 בפינות והוראה 'שני האגודלים' לשחקן עכבר)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:105,173 (fit בכל שינוי גודל, המיקום מחושב בכל פריים דרך A.scr)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-399 (גלגלת, Esc וכפתור חזרה קיימים); measure:profiles.pc.controls.zoomOutWorks=false אבל המדידה נעשתה במצב walk (act=null), לא בתוך המשחקון; צביטה חסומה על קנבס המשחקון (shared.md §2)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "guess: אין צילום של זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "code:src/game/world/grid.js:2426 (מצלמה קבועה eye [60,240,200]); measure:profiles.pc.stills[6].cam.dist=334.69; still:pc/08-play-mid.jpg (השערים הם רק עיגולים מצוירים, הדלתות עצמן לא נראות)" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הכוהן רחוק וזעיר, לא חוסם דבר)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:99 (cam קבוע NL.cam.night, לא זז בין שערים)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h160/act-lishkot4.js:112-124 (אין חפצים פיזיים: הכול ציור דו-ממדי על הקנבס)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (אין חפץ תלת-ממדי של המשחקון שיכול לרחף)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:109 (סגירת דלתות ונגר = כל גרירה אופקית של 60px, בלי מהירות, כיוון או התנגדות)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:106,109 (swipe בכל מקום במסך); code:src/game/h160/m-lishkot4.js:110,113 (ניחוש מפתחות בלי הגבלה); code:src/game/h160/m-common.js:9 (גם עם הרבה טעויות: 2 כוכבים לפחות)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2425 (שבעת השערים ובית המוקד מספר הכתובות); still:pc/07-play-early.jpg (העזרה בעולם עם המקדש)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h160/world160.js:16-22 (deliv.neilah נכנס למפתח אבל שום רשת לא מצוירת עבורו); grep: אף קוד לא קובע st.deliv.neilah" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת המשחקון, כולל הכוהן, מוסרת ונמחקת בסוף). לא נבנו כלים או פיגומים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js:51 (שמירת אמצע רק לפי snapAt) ו-act-lishkot4.js:94-120 (אין snapAt): רענון מחזיר להרמת הטבלה" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ו-pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:104-116 (כל צעד שמור לפי phase/step); code:src/game/h160/kit160.js:52 (finish פעם אחת). חריג: הקשה כפולה על מפתח שגוי נספרת פעמיים (m-lishkot4.js:110)" },
+        { "test_he": "רענון לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors (מצבי הקצה דולגו); code: אין שמירת אמצע, אז המשחקון מתחיל מחדש" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "ביטול מגע (pointercancel) לא מבצע פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel → up) ו-act-lishkot4.js:109 (up מסיים swipe)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב עם עכבר אי אפשר להרים את טבלת השיש: המשחקון נתקע בצעד הראשון",
+      "dim": 5, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:101 (מתקדם רק כש-A.has('tl') && A.has('tr') יחד 0.7 שניות)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:103 (כל לחיצה בשלב tablet נתפסת כצד שמאל או ימין)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-117 (לכל pointerId תפקיד אחד; לעכבר יש מצביע אחד; אין מקלדת)" },
+        { "type": "measure", "ref": "profiles.pc.play.drivenBy='none', internalCalls=true (הרובוט עבר את השלב בקריאה ישירה למודל, לא בעכבר)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (שני כפתורי 👍 והוראה 'שני האגודלים')" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ על כפתור 👍 אחד, אחר כך על השני, ושום דבר לא קורה. אין לו דרך להחזיק שתי לחיצות בעכבר. הוא לא מגיע לשערים בכלל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב: לחיצה ארוכה אחת על הטבלה (או מקש רווח) מרימה אותה; או לאפשר שני מגעים בזה אחר זה כמו בלחם הפנים (S.rv). כלל כללי בשכבת הקלט: כל מחוות שני אגודלים צריכה חלופת עכבר.",
+      "retest_he": "במחשב 1600×900 בעכבר בלבד: לפתוח #b164=neilah1 ולהגיע לשלב 'הקישו על שער במפה' בלי קריאות פנימיות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל החפצים של המשחקון הם ציורים שטוחים: טבלה = מלבן, מפתחות = קווים, דלת = אימוג'י",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:114-118 (שערים = disc + '🚪', טבלה = A.rr, דלת ונגר = טקסט '⟵ 🚪 ⟶')" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:123-124 (חור המנעול והמפתח מצוירים במלבנים על הקנבס)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (הטבלה היא מלבן בז' עם עיגול)" }
+      ],
+      "child_impact_he": "הילד לא סוגר שום דלת בעולם. הוא גורר על מסך ריק ומקבל צליל. אין דלתות שנסגרות, אין נגר שנכנס, אין מפתח שמסתובב.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:14 (panel/bigBtn: כל גל 4 מצייר על קנבס)",
+      "fix_he": "דלתות שער תלת-ממדיות שנסגרות, נגר עץ שנגרר, מפתח מתכת עם שיניים שנכנס לחור ומסתובב, ומצלמה קרובה לשער הנבחר.",
+      "retest_he": "צילום מחשב של כל אחד משלושת הצעדים בשער: רואים דלת, נגר ומפתח בנפח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לנעול את כל השערים בלי מיומנות: כל גרירה לרוחב סוגרת, ומפתחות מנחשים",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:106,109 (כל אצבע בכל מקום = swipe; 60px לכל כיוון מספיק, אותה תנועה לסגירה ולנגר)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:114,117 (ברמה 1 סמל המפתח כתוב על השער ועל המפתח)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:110,113 (טעות במפתח בלי מחיר בעולם; ניקוד מינימלי 10)" },
+        { "type": "code", "ref": "src/game/h160/m-common.js:9 + m-lishkot4.js:99,116 (תלייה = 40 חינם מתוך 80: גם ניחוש עיוור נותן 2 כוכבים)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שמספיק לשרבט לרוחב ולנסות את שלושת המפתחות. אין כאן אתגר ואין סיבה להתאמץ.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סגירה לפי כיוון וכוח על הדלת עצמה (שתי כנפיים לשני כיוונים), נגר שצריך לגרור עד הסוף בקו ישר, ומפתח שנכשל מחזיר אותו לשלשלת או מסובב לא נכון. להוריד את ה-40 החינמיים של התלייה.",
+      "retest_he": "ניסיון ניצול: גרירה אקראית ובחירת מפתחות לפי הסדר: התוצאה צריכה להיות כוכב אחד לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה קבועה במבט על רחוק: השערים זעירים והעבודה מנותקת מהם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2426 (night eye [60,240,200] aim [-70,16,-12])" },
+        { "type": "measure", "ref": "profiles.pc.stills[6].cam.dist=334.69" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מפה מלמעלה עם עיגולים. כשהוא 'סוגר' שער הוא לא רואה אותו. אין תחושה שהוא עומד ליד השער בלילה.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מבט על לבחירת השער, ואז טיסה רציפה אל השער הנבחר (החפץ 30% מרוחב המסך), וחזרה למבט על אחרי הנעילה.",
+      "retest_he": "צילום מחשב בצעד הסגירה: כנפי השער תופסות לפחות 30% מרוחב המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב, ובשער פתוח גרירה ימנית סוגרת את הדלת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-112 (e.button לא נבדק ב-claim)" },
+        { "type": "code", "ref": "src/game/h109/director.js:347 (הקנבס .h109-ui חוסם מבט ימני וצביטה)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false (נמדד במצב הליכה)" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר בכפתור ימני כדי להסתכל, והמשחק סוגר במקום זה את הדלת או מחזיק את הטבלה. המבט לא זז.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור 2 לא נתפס כאצבע אלא עובר למבט של הבמאי (lookCandidate), כמו בשלבים 5–14.",
+      "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מזיזה את המצלמה ולא משנה את שלב הנעילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת, וההוראות והכפתורים מדברים על אגודלים גם במחשב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:111,115 ('שני האגודלים', כפתורי 👍)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-158 (אין keydown)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "במחשב זה נראה כמו אפליקציית טלפון מוגדלת. אין מקש לבחירת מפתח או לתלייה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "שורת הוראה לפי סוג הקלט, ומקשים 1/2/3 לבחירת מפתח, רווח לתלייה.",
+      "retest_he": "במחשב: ההוראה לא מזכירה אגודלים, והמקשים עובדים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא נשאר בעולם: המפתחות לא תלויים על השלשלת והשערים לא נראים נעולים",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/world160.js:16-22 (deliv.neilah במפתח, אבל אין רשת עבורו)" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:94-117 (אין M.out; שום דבר לא כותב st.deliv.neilah)" }
+      ],
+      "child_impact_he": "אחרי שנעל את כל השערים, הילד חוזר לעולם ולא רואה שינוי. הנעילה נעלמת.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לשמור deliv.neilah בסוף, ולצייר את המפתחות על השלשלת בבית המוקד ואת השערים סגורים עד הבוקר.",
+      "retest_he": "לסיים, לטעון מחדש, ולזום החוצה: רואים שערים סגורים ומפתחות על השלשלת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מצלמת הגלגלת לא עובדת בדרך אל התחנה במחשב",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, probes wheel-out change.distRatio=1 (state walk)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2 (twin.js בלי wheel; main.js:509 רק מבטל טיסה)" }
+      ],
+      "child_impact_he": "לפני שהמשחקון נפתח, הילד מגלגל ולא קורה כלום. הוא לא רואה איפה הוא בהר.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js:410",
+      "fix_he": "לחבר את הגלגלת לזום של מצלמת ההליכה (כמו הצביטה בטלפון).",
+      "retest_he": "במחשב, במצב הליכה ליד התחנה: גלגלת אחורה מרחיקה את המצלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע, וביטול מגע נספר כגרירה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/kit160.js:51 (midSave רק עם snapAt; למשחקון אין)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up) + act-lishkot4.js:109" }
+      ],
+      "child_impact_he": "רענון באמצע מחזיר לטבלה. מחוות מערכת שמבטלת מגע יכולה לסגור דלת בלי כוונה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "snapAt: ['locked'] לשמירה אחרי כל שער; ב-act3d להבדיל cancel מ-up.",
+      "retest_he": "לנעול שער אחד, לרענן: השער נשאר נעול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה כפולה מהירה על מפתח שגוי נספרת כשתי טעויות",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:110 (keyErr++ בכל קריאה, בלי השהיה)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:117 (כפתורי המפתחות נשארים פעילים אחרי jam)" }
+      ],
+      "child_impact_he": "ילד שלוחץ פעמיים מהר מאבד ניקוד על טעות אחת.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "נעילת קלט קצרה (כ-300ms) על המפתח השגוי, בזמן אנימציית 'לא נכנס'.",
+      "retest_he": "הקשה כפולה על מפתח שגוי: keyErr עולה ב-1.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס ציור גבוה מאוד במבט הלילה: כ-1,200 קריאות ציור",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].sceneCalls=1201, triangles=2465074" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].sceneCalls=1208, triangles=1232394 (תקציב 300 / 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד זול המבט הרחוק על כל המקדש עלול לגמגם. צריך בדיקה במכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש גמגום: איחוד רשתות או LOD במבט הרחוק.",
+      "retest_he": "FPS במכשיר אנדרואיד אמיתי במבט הלילה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מבנה המשימה ברור ונאמן למקור: טבלה, שער אחרי שער, מפתח לפי צורת השיניים, ושלשלת. אין שגיאות קונסול.",
+    "worst": "במחשב עם עכבר אי אפשר לעבור את הצעד הראשון (שתי לחיצות בו בזמן). ומי שעובר, מגלה שכל גרירה לרוחב סוגרת שער.",
+    "prototype": "הכול ציור על קנבס מעל מבט מפה רחוק: מלבן במקום טבלת שיש, אימוג'י במקום דלת, קווים במקום מפתח. שום דבר לא זז בעולם ושום דבר לא נשאר בו.",
+    "needs_live": ["זום בגלגלת בתוך המשחקון וחזרה לעבודה (הבדיקות רצו במצב הליכה)", "סוף המשחקון: משיכה לאחור, מסך מושלם", "רמות 2 ו-3 (לא צולמו)", "רענון וכניסה חוזרת (דולגו)", "FPS בטלפון במבט הלילה"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במחשב עם עכבר המשחקון נתקע בצעד הראשון: צריך להחזיק שני כפתורי 👍 בו בזמן. גם מעבר לזה, הסגירה והנגר הם כל גרירה לרוחב, המפתחות מנוחשים, והכול ציור שטוח מעל מבט מפה רחוק. שום דבר לא נשאר בעולם בסוף. לא מאושר."
+}

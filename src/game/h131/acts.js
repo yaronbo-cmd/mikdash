@@ -9,9 +9,11 @@ import { FRAME_ACT } from './frame.js';
 import { POUR_ACT } from './pour.js';
 import { FINALE_ACT } from './finale.js';
 import { initWorld, frameWorld, SH8 } from './world.js';
+import { withGhost } from '../olam/ghost.js';   // ── havana ── ── /havana ──
+import { altarGhost } from './ghost8.js';
 
 export const ACTS = {
-  pit: PIT_ACT, frame: FRAME_ACT, pour: POUR_ACT, finale: FINALE_ACT,
+  pit: PIT_ACT, frame: withGhost(FRAME_ACT, altarGhost), pour: withGhost(POUR_ACT, altarGhost), finale: FINALE_ACT,
   __init: initWorld,
   __sh: () => SH8,
   __frame(dt, X) { frameWorld(dt, X); },

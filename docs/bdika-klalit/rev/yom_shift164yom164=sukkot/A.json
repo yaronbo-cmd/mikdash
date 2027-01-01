@@ -1,0 +1,243 @@
+{
+  "row": "yom:shift164yom164=sukkot",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורים וידיות בצד", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:122 (A.button 'פעימת אור' בימין, A.vslider 'הליכה' בשמאל) | still:phone/08-shift-station-1.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12, tightOrOverlapping=11 (צ'יפים 34px גובה, מרווח 2–6px)" },
+        { "test_he": "הכפתור שמתחיל את העבודה עובד במגע", "result": "fail", "evidence": "measure:profiles.phone.play.unpressable=[card יוצאים לעבודה, pointerEvents=none, topElement=CANVAS] | code:src/game/h109/director.js:491 + src/game/h164/pack164.js:51-57" },
+        { "test_he": "החפץ (אור האבוקה) עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:57 (move→aim) ו-:138 aim()" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false (נבדק רק בסרט הפתיחה, לא בתחנה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:58-65 (up: aimOff; ההליכה רק כל עוד האצבע ב-A.F)" },
+        { "test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/08-shift-station-1.jpg (כרטיס 'בית המוקד' מכסה את מרכז-ימין המסך ואת מונה 'נבדקו')" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:51 (15 מילים) | still:phone/08-shift-station-1.jpg; פתיחה: 'הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' still:phone/02-ready.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/02-ready.jpg (יש יד בפשפש: עובר) אבל בתחנה אין יד, code:src/game/h157/act-siyur.js:122 ו-shared.md §5 (גלים 4–8 בלי יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "unknown", "evidence": "guess (אין הדגמה בתחנה; בפשפש הטבעת והיד מתאימות להקשה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:pc/09-end-budget.jpg (תקוע בכרטיס אחרי 89 שניות) | code:src/game/h164/plan164.js:49 (משמרת לימוד בלי עבודת סוכות למרות שורת 'היום: חול המועד סוכות')" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:63 (דיווח שגוי = רק טקסט צף 'כאן הכל שלום' ליד האצבע וצליל ui; אין סימון בעולם)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:96 ('אפשר לחזור ולבדוק שוב'; הליכה אחורה בגרירה למטה)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h157/m-siyur.js:87 (הזמן רק למנוחת האור 0.8 שנ', אין טיימר)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h157/m-siyur.js:128 (ברמה ב: −10 לדיווח שגוי)" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "measure:profiles.pc.play.stations=[] lastState='film' ; still:pc/09-end-budget.jpg ; measure:profiles.phone.play.unpressable" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, אין טקסט חתוך או הפוך", "result": "pass", "evidence": "still:phone/07-shift-card.jpg, still:phone/08-shift-station-1.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (תוויות 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px) | code:src/game/h139/act3d.js:177 (שורת הרמז מתכווצת עד 11px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg, still:phone/08-shift-station-1.jpg (הסצנה כמעט שחורה; הכהן, השער והמסלול לא נראים)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h157/act-siyur.js:120 (תווית 'נבדק ✓' בנוסף לטבעת הלבנה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (פעימת הטבעת sin(t*6) רכה; דורש בדיקה חיה)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/07-shift-card.jpg, still:phone/05-play-early.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg ('הממונה', 'מי שטבל יבוא', 'פשפש'); still:phone/05-play-early.jpg ('ניסוך המים', 'שמחת בית השואבה'); still:phone/07-shift-card.jpg ('עוזר ההר: ⚱ 🪵' ואייקונים 🔥💧🐑 בלי הסבר)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "still:phone/08-shift-station-1.jpg (כרטיס המקור פנימי)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg .. 09 (אין)" },
+        { "test_he": "אין טקסט מפתחים שמפר את החוויה", "result": "fail", "evidence": "still:phone/02-ready.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' קבוע במרכז למעלה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הכפתור 'יוצאים לעבודה' לא לוחץ: המשמרת נתקעת בכרטיס",
+      "dim": 4, "severity": "S0",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.play.unpressable: button 'יוצאים לעבודה' pointerEvents=none, topElement=CANVAS at [400,233]" },
+        { "type": "measure", "ref": "profiles.pc.play: stations=[], lastState='film', timedOut=true" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (הכרטיס עדיין פתוח אחרי 89 שניות)" },
+        { "type": "code", "ref": "src/game/h109/director.js:491 (.h109-ui{pointer-events:none}) + src/game/h164/pack164.js:51-57 (card() נותן לכרטיס class h109-ui ולא מחזיר pointer-events:auto לכפתורים)" }
+      ],
+      "child_impact_he": "הילד לוחץ על הכפתור הגדול והזהוב ושום דבר לא קורה. הלחיצה עוברת לעולם ופותחת כרטיס מידע 'בית המוקד'. אי אפשר להתחיל את המשמרת בכלל.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:491; אותה פונקציית card() ב-h157/pack157.js:41, h158:54, h159:49, h160:48, h161:50, h162:51, h164:51",
+      "fix_he": "בכרטיס (או בכפתורים שלו) להגדיר pointer-events:auto, כמו h109-rot ו-h109-pf. לבדוק את כל כרטיסי שלב ב (לוח תפקידים, רגילה/קצרה, כרטיס משמרת).",
+      "retest_he": "במגע ובעכבר אמיתיים: לחיצה על 'יוצאים לעבודה' סוגרת את הכרטיס והכהן יוצא לתחנה הראשונה; אין כרטיס מידע שנפתח מתחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יום 'סוכות' מבטיח ניסוך המים, אבל ילד חדש מקבל משמרת לימוד בלי שום עבודת חג",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (תפקיד learn* חוזר לפני הוספת itemsOf(yom))" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:41 (learn1 = siyur, kiyor)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('היום: חול המועד סוכות. ניסוך המים...') מול phone/07-shift-card.jpg (🔥💧🐑 בלי שורת 📅)" }
+      ],
+      "child_impact_he": "הילד בחר 'סוכות', קרא שהיום ניסוך המים, ומקבל סיור באבוקות ורחיצה בכיור כמו ביום רגיל. הוא לא יודע מתי יגיע החג ולמה הובטח לו.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מאולץ: להוסיף את עבודת היום גם למשמרת לימוד (או להתחיל ישר בה), או לא להציג את שורת היום עד שהיא באמת בתור.",
+      "retest_he": "שמירה נקייה, #shift164#yom164=sukkot: כרטיס המשמרת מציג 📅 וכולל את ניסוך המים, והתחנה מגיעה במשמרת הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה בצביטה ובגלגלת בתחילת המשמרת",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.moved=0, zoomOut=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg, pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "הילד מנסה לראות איפה הוא בעזרה החשוכה ולא מצליח להתרחק.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "shared.md §2 (h109-ui על קנבס הפשפש/act3d חוסם צביטה ומבט ימני)",
+      "fix_he": "לאפשר צביטה וגלגלת גם כשקנבס שכבת h109-ui מעל העולם.",
+      "retest_he": "צביטה וגלגלת בפתיחה ובתחנה: מבט על, וחזרה לעבודה בלי לאבד מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתחנה: ידית 'הליכה' בשמאל וכפתור 'פעימת אור' בימין",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:122" },
+        { "type": "still", "ref": "phone/08-shift-station-1.jpg" }
+      ],
+      "child_impact_he": "הילד מחפש לגעת באבוקה ובמקומות, אבל השליטה היא ידית וכפתור בצדדים כמו שלט. זה נגד כלל 20 ('אין כפתורים ואין ידיות בצד המסך').",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js (A.button / A.vslider)",
+      "fix_he": "הליכה בגרירה על הרצפה או בהקשה על הטבעת הבאה; פעימת אור בהקשה כפולה על האבוקה עצמה.",
+      "retest_he": "צילום תחנה בטלפון: אין ידית ואין כפתור בצדדים, והכול נעשה במגע בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראת התחנה ארוכה (15 מילים), בלי יד־רמז, ומתכווצת לגופן קטן",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-siyur.js:51" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (px יורד עד 11)" },
+        { "type": "still", "ref": "phone/08-shift-station-1.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא 'שמאל: גררו למעלה = הולכים. ימין: האבוקה מאירה. עוצרים את האור על כל מקום עד הניצוץ'. הוא לא יודע מה זה 'ניצוץ' ואיפה שמאל וימין מתחילים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "shared.md §5 gap 5 (אין יד בגלים 4–8)",
+      "fix_he": "שורה אחת: 'גררו למעלה ללכת' ואחר כך 'האירו כל טבעת', ויד מונפשת שמדגימה כל מחווה פעם אחת.",
+      "retest_he": "ילד שלא קרא מצליח לבדוק מקום ראשון עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקשה שעוברת לעולם פותחת כרטיס מידע שמכסה את התחנה ואת המונה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/08-shift-station-1.jpg, phone/09-end-budget.jpg (כרטיס 'בית המוקד' פתוח לאורך כל התחנה)" },
+        { "type": "measure", "ref": "profiles.phone.eventLog.inputs[1].target='canvas', takenByGame=false" },
+        { "type": "code", "ref": "src/main.js:369 (tapInfo על הקשה בעולם) ; src/game/h157/act-siyur.js:125 (מונה 'נבדקו' ב-y=150, מתחת לכרטיס)" }
+      ],
+      "child_impact_he": "באמצע העבודה צץ חלון טקסט גדול עם ציטוט משנה. הוא מסתיר את מונה המקומות ואת חצי המסך, והילד צריך למצוא את ה-X הקטן.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/main.js:369",
+      "fix_he": "בזמן משמרת או כרטיס לא לפתוח כרטיסי מידע מהקשה על העולם; לסגור כרטיס פתוח כשתחנה מתחילה.",
+      "retest_he": "הקשה על כפתור כרטיס ועל רקע הכרטיס: לא נפתח כרטיס מידע; בתחילת התחנה אין חלון פתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הסצנה כמעט שחורה בטלפון: לא רואים את השער, הכהן או המסלול",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/08-shift-station-1.jpg (מאחורי הממשק רק שחור)" },
+        { "type": "still", "ref": "phone/02-ready.jpg (טבעת הרמז על קיר כהה)" }
+      ],
+      "child_impact_he": "הילד רואה מסך כהה עם תוויות. הוא לא יודע איפה הוא ומה לחפש, והמשימה 'מצאו אותו באור' לא נראית.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:36 (night → 'nightd')",
+      "fix_he": "לילה קריא: תאורת סביבה כחולה חזקה יותר, אש המערכה מאירה, והאבוקה מאירה מעגל ברור סביב הכהן.",
+      "retest_he": "בטלפון אמיתי בבהירות רגילה: הכהן, הטבעות והשער נראים בתחנה ובפתיחה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים ואייקונים בלי המחשה בכרטיס ובשורות",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-shift-card.jpg ('משמרת לימוד: השומר', 🔥💧🐑, 'עוזר ההר: ⚱ 🪵')" },
+        { "type": "still", "ref": "phone/02-ready.jpg ('הממונה', 'מי שטבל יבוא', 'פשפש')" },
+        { "type": "still", "ref": "phone/05-play-early.jpg ('ניסוך המים', 'שמחת בית השואבה')" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה פשפש, ממונה או ניסוך, ולא מבין למה יש כבשה וטיפה בכרטיס ומי זה 'עוזר ההר'.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "ליד כל אייקון בכרטיס שם קצר ('סיור', 'כיור', 'עולה'); מילה לא מוכרת עם תמונה קטנה או הדגמה בעולם (הפשפש נפתח, הממונה דופק).",
+      "retest_he": "שאלת ילד: 'מה תעשה עכשיו?' אחרי הכרטיס, בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "HUD בנייד: יעדים 34px, מרווחים 2–6px, תוויות 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts: smallTargets=12, tightOrOverlapping=11, smallEssentialText=8" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: צוותים/מלכים/ספר מידות/היום/הפרויקט font=10.5" }
+      ],
+      "child_impact_he": "אגודל של ילד יפגע בצ'יפ הלא נכון בסרגל העליון; התוויות קטנות מכדי לקרוא.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-top, .gm-chip, .gm-db)",
+      "fix_he": "בטלפון: צ'יפים 48px ומרווח 8px, תוויות 12px ומעלה, או להסתיר את הסרגל בזמן משמרת.",
+      "retest_he": "מדידת HUD בטלפון 800×360 ו-640×360: אפס smallTargets ואפס smallText.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי על דיווח שגוי ברמה ב",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/m-siyur.js:128 (−10)" }, { "type": "code", "ref": "src/game/h157/act-siyur.js:63 ('כאן הכל שלום (−10)')" } ],
+      "child_impact_he": "הילד שמנסה לבדוק מקום חשוד מאבד נקודות, ולומד לא לנסות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "במקום מינוס: הכהן השני מגיע, מסתכל ומושך בכתפיו (זמן קטן אבד), בלי להוריד ניקוד.",
+      "retest_he": "רמה ב: דיווח שגוי לא מוריד ניקוד ומראה בעולם שאין שם כלום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט מפתחים קבוע במסך: 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)'",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText 'עד כאן בנוי המשחק' font=11" } ],
+      "child_impact_he": "באמצע משמרת בבית המקדש הילד קורא שהמשחק 'בבנייה'. זה שובר את החוויה ותופס את מרכז המסך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-pill.jobs)",
+      "fix_he": "להסתיר את הגלולה בזמן משמרת ומשחקון.",
+      "retest_he": "צילום בתחנה: אין גלולת 'בבנייה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חוסר עקביות: בטלפון חסרים 'הכהן' ו'המשמר' בסרגל; רמז 'גררו כאן כדי ללכת' מופיע גם מעל כרטיס",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.dom.texts כולל 'הכהן','המשמר'; profiles.phone.dom.texts בלעדיהם" }, { "type": "still", "ref": "phone/07-shift-card.jpg (רמז ההליכה בשמאל למטה)" } ],
+      "child_impact_he": "ילד שמשחק בשני המכשירים לא מוצא את אותם כפתורים; רמז הליכה מופיע כשאי אפשר ללכת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "אותו סרגל בשני המכשירים (או תפריט 'עוד'); להסתיר את רמז ההליכה כשכרטיס או סרט פעילים.",
+      "retest_he": "השוואת צילומי pc ו-phone באותו רגע.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הצעד הראשון: טבעת זהב ויד שמראות בדיוק איפה להקיש על הפשפש, עם חריקה ונצנוץ (phone/02-ready.jpg, pack164.js:63-77).",
+    "worst": "הכפתור 'יוצאים לעבודה' לא מגיב, כך שהמשמרת נתקעת. וגם כשעוקפים אותו, יום 'סוכות' לא נותן לילד חדש שום עבודת חג.",
+    "prototype": "תחנת הסיור: ידית וכפתור מצוירים בצדדים, הוראה ארוכה בלי יד, קופסאות במקום חפצים (box/cyl), וסצנה כמעט שחורה.",
+    "needs_live": ["האם ילד מוצא את הפשפש בחושך בלי עזרה", "נוחות גרירת ההליכה ביד שמאל והאור ביד ימין בטלפון אמיתי", "בהירות הלילה בטלפון אמיתי", "האם הטיק המתגבר ליד הממצא מובן ונשמע", "האם ילד רוצה לעשות משמרת שנייה"]
+  },
+  "sources_flags": [
+    { "claim_he": "השורה 'חול המועד סוכות... שמחת בית השואבה' מוצגת ביום שבו ילד חדש לא עושה שום עבודת סוכות", "rule_or_source": "כלל 55: 'שום תווית לא טוענת דבר שהמשחק לא מדד'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשמרת נתקעת בכרטיס 'יוצאים לעבודה' כי הכפתור לא מקבל מגע או קליק (pointer-events:none בירושה), והלחיצה פותחת במקומו כרטיס מידע. גם כשעוקפים, ילד חדש ביום 'סוכות' מקבל משמרת לימוד בלי עבודת החג. בתחנה יש ידית וכפתור בצדדים, הוראה של 15 מילים בלי יד, סצנה כמעט שחורה ו-HUD קטן מדי לאצבע."
+}

@@ -1,0 +1,202 @@
+{
+  "row": "c:stage=5w155-opennorest155lib155",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (מהר ויקר מול לאט וזול)", "result": "pass", "evidence": "code:src/game/nihul155/model.js:39 | code:src/game/nihul155/model.js:52 (4 קורות/10 דקות/6 מעות מול 8/30/8)" },
+        { "test_he": "ההחלטה פתוחה באמת בביקור הראשון", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (\"שתי קטנות עולות 12, ובקופה 8. הגדולה זמינה עכשיו\") | code:src/game/nihul155/model.js:26 (קופה 8) | code:src/game/nihul155/index.js:195-198 (כרטיס 💡 אומר לילד מה לבחור)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (במסך הראשון בטלפון רק קופה, עצה וטבלה; כפתורי הספקים מתחת לקפל)" },
+        { "test_he": "יש במה להשתפר והתוצאה משקפת שיקול", "result": "fail", "evidence": "code:src/game/nihul155/model.js:36-65 (שתי הצעות קבועות לתמיד, בלי אירועים, בלי מועד יעד, בלי מחיר משתנה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט / אין זמן מת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:256 (חזור מהמכתב לספרייה) | code:src/game/nihul155/index.js:275 (אחרי חתימה חוזרים למגילה)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:270 (לחיצה ארוכה אחת לחוזה)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=38 (swoosh) | measure:profiles.pc.eventLog.inputs[1].firstFeedback.dWallMs=1 (tap)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/nihul155/index.js:267-277 (רק 1.1 שניות החזקה, וזו המכניקה)" },
+        { "test_he": "הצלחה (חתימה) בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:272-274 (חותמת קופצת, צליל, רטט 60, זיקוקים, הודעה, הבהוב סמל ההזמנות) — לא צולם: הרובוט לא חתם" },
+        { "test_he": "לחיצה קצרה מדי על החותם מסבירה מה קרה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:277 | code:src/game/nihul155/index.js:69 (הטבעת קופצת חזרה בלי מילה ובלי צליל)" },
+        { "test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "na", "evidence": "מסך ניהול: אין איכות ביצוע" },
+        { "test_he": "מסך מלא רק בסוף מושלם", "result": "na", "evidence": "מסך ניהול" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים של החתימה)" }
+      ]
+    },
+    "3": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נפח ומראה תלת־ממדי לכל חפץ שפועלים עליו", "result": "na", "evidence": "מסך DOM: החפץ היחיד הוא חותם השעווה" },
+        { "test_he": "חותם השעווה נראה כמו חותם אמיתי", "result": "fail", "evidence": "still:pc/10-hit.jpg (עיגול אדום חלק עם המילה \"חתום\", בלי טביעה, בלי שוליים נוזלים) | code:src/game/nihul155/index.js:66" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (אימוג'י 🌲 ⛵ ⚪ 🪢 במקום דיוקן ספק או סמל עיר) | code:src/game/nihul155/model.js:37,50,63,64" },
+        { "test_he": "קריא ומזוהה ב-800×360", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (קלף בצבע קלף, כותרות ברורות, העולם והכהן נראים מצד שמאל)" },
+        { "test_he": "פריסה נקייה בתוך החלון", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (השורות הנעולות בולטות מעבר לקצה השמאלי) | measure:profiles.pc.play.screen.scrollers[0] sw=466 cw=440 sidewaysScroll=true" },
+        { "test_he": "דמויות מהסט של המשחק בעבודה", "result": "unknown", "evidence": "code:src/game/nihul155/index.js:404-411 (הסבלים מ-createGang עם קורה) — ההגעה לא צולמה" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות. ההצעות עצמן לא משתנות לאורך המשחק (ראו ממצא בממד 1); ספקים חדשים נפתחים בשלבים מאוחרים בגל 4.",
+      "tests": []
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:257-258 (swoosh) | code:src/game/nihul155/index.js:269 (tap בתחילת החזקה) | measure:profiles.pc.eventLog.sounds (swoosh, tap)" },
+        { "test_he": "צליל ייחודי להצלחה (חתימה)", "result": "fail", "evidence": "code:src/game/nihul155/index.js:272 (coin, אותו צליל כמו מכירה לסוחר ש-263 והגעת משלוח ש-420; צליל seal קיים בערכה ולא בשימוש: src/game/base141/ui.js:487)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/nihul155/index.js:271 (creak + הודעה)" },
+        { "test_he": "צליל לסיום / למושלם", "result": "na", "evidence": "מסך ניהול" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (השתקה כללית של המשחק; לא נבדקה כאן)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור", "result": "pass", "evidence": "code:src/game/nihul155/model.js:171-177 (שעון אמיתי: המשלוח מגיע גם כשהמשחק סגור) | code:src/game/nihul155/index.js:415-422 (סבלים מביאים קורות אל הכהן בעולם)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "unknown", "evidence": "code:src/game/nihul155/index.js:410 (הסבלים באים והולכים; הקורות נכנסות למחסן ולא נראות כערימה) — לא צולם" },
+        { "test_he": "רואים שיפור בין ביקורים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:191-205 (אותו מסך ואותן שתי הצעות בכל ביקור; אין מדד של קנייה חכמה)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההחלטה פתורה מראש: אין כסף לשתי קטנות, וכרטיס העצה אומר מה לבחור",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:26" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:195-198" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:36-65" }
+      ],
+      "child_impact_he": "הילד רואה טבלת \"מה כדאי?\" יפה, אבל אחת משתי הדרכים חסומה (12 מעות, יש 8), ומעליה כתוב לו מה לעשות. אין מה לשקול. ההצעות זהות לתמיד, בלי מועד יעד ובלי הפתעה, כך שאחרי פעם אחת זו לחיצה קבועה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לילד לשקול בעצמו: להסתיר את המלצת 💡 אחרי החוזה הראשון, לקשור את המהירות למועד אמיתי (\"הגזוזטרא בעוד 2 עבודות\"), ולהוסיף שינוי בהצעות (רוח, מחיר שעולה, ספק שמציע הנחה על המתנה) כדי שהשיקול יחזור בכל ביקור.",
+      "retest_he": "בביקור ראשון ושני: שתי הדרכים זמינות לפחות פעם אחת, ואין שורה שאומרת מה לבחור; בקוד ההצעות משתנות לפי מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון כפתורי הספקים מתחת לקפל: המסך הראשון הוא רק מידע",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:200-203" }
+      ],
+      "child_impact_he": "ב-800×360 הילד רואה קופה, עצה וטבלה. את \"סוחרי הארזים\" ו\"ספני צור\", שעליהם נוגעים, צריך לגלול כדי למצוא. בן 8 יסגור את החלון בלי לדעת שיש בו פעולה.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:38 (n155-side, אותו חלון לכל ארבעת הסמלים)",
+      "fix_he": "לשים את שני כפתורי הספקים ראשונים (עם המחיר והזמן עליהם), ואת הקופה והטבלה כשורה מקופלת מתחתם.",
+      "retest_he": "צילום 800×360 של #lib155: שני כפתורי הספקים נראים בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אימוג'י במקום אמנות, וחותם השעווה הוא עיגול אדום חלק",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "still", "ref": "pc/10-hit.jpg" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:66" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:37" },
+        { "type": "code", "ref": "src/game/nihul155/model.js:50" }
+      ],
+      "child_impact_he": "הספקים הם 🌲 ו-⛵ של מקלדת, והחותם שהוא רגע השיא של המסך נראה ככפתור אדום עם המילה \"חתום\". זה מרגיש כמו אפליקציה, לא כמו קלף של סוחרי צור.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/nihul155/index.js:27-28 (גם סמלי הדוק הם אימוג'י)",
+      "fix_he": "דיוקן קטן מצויר לכל ספק (או סמל עיר: ארז לצידון, ספינה לצור) בסגנון הקלף, וחותם שעווה עם טביעה (ארז/ספינה) ושוליים לא סדורים; אחרי החתימה הטביעה נשארת על המכתב.",
+      "retest_he": "צילום pc/08 ו-pc/10: אין אימוג'י כאיור ראשי; החותם מזוהה כשעווה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השורות הנעולות (סיד, חבלים) בולטות מחוץ לחלון ויוצרות גלילה הצידה",
+      "dim": 3,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-screen-open.jpg" },
+        { "type": "measure", "ref": "profiles.pc.play.screen.scrollers[0] sw=466 cw=440 sidewaysScroll=true" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:57" },
+        { "type": "code", "ref": "src/game/nihul156/index.js:120" }
+      ],
+      "child_impact_he": "שני הכרטיסים האחרונים נחתכים בקצה ולא מיושרים לאחרים, והחלון זז הצידה באצבע. נראה שבור.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "‏.n155-sup הוא width:100% עם ריפוד ומסגרת; כ-div (השורה הנעולה) הוא יוצא 26px רחב מדי. להוסיף box-sizing:border-box.",
+      "retest_he": "scrollWidth שווה ל-clientWidth בחלון הספרייה; השורות הנעולות מיושרות לכפתורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה קצרה על החותם לא אומרת כלום",
+      "dim": 2,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:277" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:69" }
+      ],
+      "child_impact_he": "ילד שמקיש על \"חתום\" רואה הבהוב של טבעת שנעלמת, ושום דבר לא נחתם. הוא יקיש שוב ושוב ולא יבין למה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בשחרור לפני הסוף: רעידה קטנה של החותם, צליל רך, והמילים \"החזק עד שהטבעת מתמלאת\"; וצליל שעולה בזמן ההחזקה.",
+      "retest_he": "הקשה קצרה על החותם מציגה הסבר וצליל; החזקה מלאה חותמת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חתימה נשמעת כמו מכירה לסוחר: אותו צליל מטבע",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul155/index.js:272" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:263" },
+        { "type": "code", "ref": "src/game/nihul155/index.js:420" },
+        { "type": "code", "ref": "src/game/base141/ui.js:487" }
+      ],
+      "child_impact_he": "רגע החתימה, מכירת אבן והגעת משלוח נשמעים אותו דבר; לחתימה אין צליל משלה, אף שבערכה יש צליל seal.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:35",
+      "fix_he": "לחתימה: snd('seal') (הטבעה בשעווה) ואחריו coin. להגעת משלוח: צליל אחר (גלים/קריאת סבלים).",
+      "retest_he": "יומן הצלילים: חתימה = seal, מכירה = coin, הגעה = צליל שלישי.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "החתימה בלחיצה ארוכה על חותם עם טבעת שמתמלאת, וההמשך בעולם: שעון אמיתי וסבלים שמביאים את הקורות אל הכהן (index.js:267-275, 404-422). זה המהלך הנכון למסך כזה.",
+    "worst": "אין החלטה אמיתית: בכניסה הראשונה דרך אחת חסומה בכסף, וכרטיס העצה אומר מה לבחור. ההצעות קבועות לתמיד.",
+    "prototype": "אימוג'י כאיורי ספקים, חותם שהוא עיגול אדום חלק, ושורות נעולות שבולטות מחוץ לחלון.",
+    "needs_live": [
+      "החתימה המלאה: הטבעת, החותמת, הזיקוקים והרטט (הרובוט לא חתם)",
+      "הגעת המשלוח והסבלים בעולם",
+      "האם ילד מוצא את כפתורי הספקים בטלפון בלי גלילה",
+      "האם ילד מבין לחיצה ארוכה בלי הדגמה",
+      "עוצמת הצלילים",
+      "הקישור #lib155 עצמו לא פתח דבר שנשאר (measure:profiles.pc.play.linkClosed): הרובוט פתח דרך __N155.side"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הארז ממומן מ\"קופת הלשכה\"; צריך לבדוק אם בניין הבית מומן מתרומת הלשכה או מקדשי בדק הבית",
+      "rule_or_source": "כלל 37 (כל טענה עם מקור); משנה שקלים ד (שימושי תרומת הלשכה ושיריה)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול שבנוי נכון ברעיון: חותם בלחיצה ארוכה, שעון אמיתי, וסבלים שמביאים את הקורות לעולם. אבל ההחלטה עצמה ריקה: דרך אחת חסומה בכסף, כרטיס העצה בוחר במקום הילד, וההצעות לא משתנות. המראה עדיין אבטיפוס (אימוג'י, חותם חלק, שורות שבולטות מהחלון), ובטלפון הפעולה מתחת לקפל."
+}

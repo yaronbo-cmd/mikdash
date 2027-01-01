@@ -114,10 +114,11 @@ export function step(S, dt, inp = {}) {
       if (!d.held) { d.held = true; d.gx = f.x - d.x; d.gy = f.y - d.y; d.pull = null; d.fx = null; d.vx0 = 0; d.vy0 = 0; if (!S.touched) { S.touched = true; E.push({ e: 'touch' }); if (S.finale) E.push(...finaleWave(S)); } }
       // the cloth is heavy: along it the edge follows the finger 0.4 s behind; across it lighter (0.12 s)
       const tx = f.x - d.gx, ty = f.y - d.gy;
-      const nx = d.x + (tx - d.x) * Math.min(1, dt / PV.LAG), ny = d.y + (ty - d.y) * Math.min(1, dt / PV.LAG_X);
+      const nx = d.x + (tx - d.x) * Math.min(1, dt / (S.lv === 1 ? 0.15 : PV.LAG)), ny = d.y + (ty - d.y) * Math.min(1, dt / PV.LAG_X);
       const yMax = d.fold >= 0.98 && !d.hooked ? PV.HOOK_Y + 14 : PV.ACROSS * 25.6 * 3;   // dp on the screen (0.3 amah drawn ×3; a full fold reaches down to its hook)
       d.vx = dt > 0 ? (nx - d.x) / dt : 0; d.vy = dt > 0 ? (Math.max(-yMax, Math.min(yMax, ny)) - d.y) / dt : 0;
-      d.x = d.hooked ? 0 : nx; d.y = Math.max(-yMax, Math.min(yMax, ny));
+      d.x = d.hooked ? 0 : Math.max(-12, Math.min(PV.FOLD + 40, nx));   // (27.12: the cloth gathers and stops; dragged on, it was a loose strip over a bare wall)
+       d.y = Math.max(-yMax, Math.min(yMax, ny));
       // the pull and the catch are read from the HAND (the finger's speed, lightly smoothed): the cloth's lag is only what is seen
       if (d.fx != null && dt > 0) { const a = Math.min(1, dt / 0.05); d.vx = d.vx0 = (d.vx0 || 0) + ((f.x - d.fx) / dt - (d.vx0 || 0)) * a; const vy = (f.y - d.fy) / dt; d.vy = d.vy0 = (d.vy0 || 0) + (vy - (d.vy0 || 0)) * a; if (Math.abs(d.y) >= yMax - 0.01 && Math.sign(vy) === Math.sign(d.y)) d.vy = 0; }
       d.fx = f.x; d.fy = f.y;
@@ -138,8 +139,8 @@ export function step(S, dt, inp = {}) {
       d.held = false; d.fx = null; E.push(...pullEnd(S, e, d));
       if (!d.hooked && d.fold >= 0.98) {
         const hookX = PV.FOLD + 10, hookY = e === 'S' ? PV.HOOK_Y : -PV.HOOK_Y;   // (the hook: at the full fold, toward the Heichal for the outer, toward the amah for the inner: dp from the edge's rest)
-        const near = Math.hypot(d.x - hookX, d.y - hookY) <= PV.HOOK_R + 6 || Math.hypot(f && f.x != null ? f.x - hookX : 99, f && f.y != null ? f.y - hookY : 99) <= PV.HOOK_R;
-        const calm = Math.abs(uAt(S, endZ(e))) < PV.CALM;
+        const near = Math.hypot(d.x - hookX, d.y - hookY) <= (S.lv === 1 ? PV.HOOK_R * 2 : PV.HOOK_R + 6) || Math.hypot(f && f.x != null ? f.x - hookX : 99, f && f.y != null ? f.y - hookY : 99) <= (S.lv === 1 ? PV.HOOK_R * 2 : PV.HOOK_R);
+        const calm = Math.abs(uAt(S, endZ(e))) < PV.CALM * (S.lv === 1 ? 3 : 1);
         if (near && calm) { d.hooked = true; d.x = 0; d.y = 0; E.push({ e: 'hooked', edge: e }); if (S.step && S.step.k === 'hook' && S.step.e === e) E.push(closeStep(S)); }
         else if (near) { d.slip++; E.push({ e: 'slip', edge: e }); if (S.step && S.step.e === e) S.step.again = true; }
       }

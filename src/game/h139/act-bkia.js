@@ -34,7 +34,7 @@ export const BKIA_ACT = {
         const R = rockSpot(A.station || 'sw:rock'), y0 = A.ground(R.x, R.z);
         A.rock = R; A.stand = { x: R.x, z: R.z };
         const stone = A.mat(A.region === 'n' ? '#B9AC93' : '#C8B898', { flatShading: true });
-        const rock = new A.T.Mesh(boulderGeo(A.T, R.r, (m.lv * 13 + R.x) | 0, 0.62), stone); rock.position.set(R.x, y0 + R.r * 0.28, R.z); rock.castShadow = rock.receiveShadow = true; A.G.add(rock);
+        const rock = new A.T.Mesh(boulderGeo(A.T, R.r, (m.lv * 13 + R.x) | 0, 0.62), stone); rock.position.set(R.x, y0 + R.r * 0.28, R.z); if (rock.geometry.userData.vcol) { rock.material = rock.material.clone(); rock.material.vertexColors = true; rock.material.flatShading = false; }   /* ── prusa1 ── */ rock.castShadow = rock.receiveShadow = true; A.G.add(rock);
         A.rockMesh = rock; A.top = y0 + R.r * 0.28 + R.r * 0.62 * 0.9;
         // the two halves (shown at the split), and the wedges' meshes (placed on the line)
         A.halves = [0, 1].map((i) => { const h = new A.T.Mesh(boulderGeo(A.T, R.r * 0.62, 7 + i * 5, 0.85), stone); h.visible = false; h.castShadow = true; A.G.add(h); return h; });

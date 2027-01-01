@@ -1,0 +1,219 @@
+{
+  "row": "b158:b164=tapuach1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלי כפתורי צד)", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:90 — השרידים נגררים בעולם, אבל הסיבוב ו'לסובב' הם שני כפתורי צד בפינה השמאלית (still:phone/05-play-early.jpg)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:46-47,90 — כפתורים ברדיוס 40/36 (80/72dp) ותפיסה ברדיוס 44; שריד נתפס ברדיוס 60dp (:109)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:53,91 — בזמן גרירה השריד התלת־ממדי לא זז; מצויר רק אימוג'י '⬛' שטוח 72dp מעל האצבע" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:50 — בחלק ב' כל אצבע נתפסת כ'swipe'; act3d.js:112 עוצר את האירוע, כך ששתי אצבעות של צביטה = שתי החלקות שמזיזות אפר, ואין זום" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0, nextTapTaken=true; cancel-mid-drag אותו דבר" },
+        { "test_he": "הכול בטווח האגודלים ו-HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg — פס 'צדי המזבח' (יעד הגרירה) מוסתר מתחת לפס 'עד כאן בנוי המשחק' ולשורת ההוראה; בפיסי הוא גלוי (still:pc/09-end-budget.jpg)" }
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:41 — 15 מילים בשלושה משפטים; בחלק ב' שתי שורות (:97, :104) בסביבות 20 מילים" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js — אין קריאה ל-A.hand בכל הקובץ; A.hint לא מתאפס לעולם (act3d.js:177 מצייר אותו כל פריים)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:41,104 — אין הדגמה כלל: לא של גרירה עם הרמה 72dp, לא של בחירת שריד לסיבוב, לא של החלקת גל אפר" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg — היעד לא נראה בטלפון; 'לסובב' נקרא כפועל 'לסובב' (code:act-tapuach.js:90); בפיסי כתוב 'ימין/שמאל' למרות שיש עכבר אחד (still:pc/09-end-budget.jpg)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:56 — שחרור מחוץ לפס = כלום, בלי מילה ובלי צליל; :91 נקודות אדום/זהב על הפס, שבטלפון מוסתר (still:phone/05-play-early.jpg); :47 שריד ל'סובב' פשוט נעלם (visible=false) ולא רואים לאן הלך" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:58 — 'לא נכנס' מחזיר את השריד מיד לגרירה נוספת; בחלק ב' כל החלקה מיד אחרת" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h158/m-tapuach.js:11 ('No timer'), :124-129 — רק פחות נקודות (40/20/10), לא מינוס" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:47 — תמיד אפשר לשלוח לסובב; אבל שריד שהונח לא ניתן להרים שוב (:109 מדלג על p.at), בניגוד לכלל 24" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js (A.text: g.direction='rtl'); still:phone/05-play-early.jpg — 'בצדדים: 0 · לסובב: 0' נקרא נכון" },
+        { "test_he": "גופן 12px ומעלה בנייד (והוראה 16px ומעלה)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets gm-db font=10.5 (צוותים/מלכים/ספר מידות/היום/הפרויקט); code:act3d.js:177 — ההוראה מתכווצת מתחת ל-16 (עד 11px) כשהיא ארוכה" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg — טקסט בהיר עם קו מתאר כהה על הקנבס, הוראה על פס כהה" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:91 — 'נכנס/לא נכנס' רק בצבע הנקודות (זהב מול אדום); מקומות המערכה רק כאבן זהובה בלי סימן (:33)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h158/act-tapuach.js:81-84 — זוהר ואבק עולים 3 שניות, בלי הבהוב" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:41,97,104 — משפטים ארוכים עם מונחים: 'שריד', 'צדי המזבח', 'לסובב', 'חרוט', 'מקומות המערכות'" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h158/act-tapuach.js:16-17 — השם 'האפר לתפוח' (ילד קורא 'תפוח' כפרי) לא מוסבר; הסובב לא מוצג בכלל (grid.js:2299 נקודת sovev לא נבנית באקט); מקום המערכה = אבן זהובה בלי הסבר" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h158/m-tapuach.js:4 — השרידים הם קוביות שחורות מכוסות אפר, 'never flesh'; אין קישורים בקוד האקט" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון יעד הגרירה ('צדי המזבח') מוסתר מתחת לשורות ה-HUD",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "code", "ref": "src/game/world/grid.js:2299" }
+      ],
+      "child_impact_he": "בטלפון הילד רואה שרידים ומשבצות אפר, אבל לא את הפס שאליו צריך לגרור. הוא גורר לשדה, ולא קורה כלום. בפיסי הפס גלוי למעלה משמאל, ובטלפון הוא נבלע מתחת לפס 'עד כאן בנוי המשחק' ומתחת לשורת ההוראה. גם הנקודות האדומות/זהובות של 'נכנס/לא נכנס' מצוירות שם.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "בטלפון: מצלמה שמכניסה את הפס לחצי התחתון, או להזיז את הפס קרוב לשרידים; להזיז את ההוראה (A.hintY) ולהסתיר את פס 'עד כאן בנוי' בזמן אקט.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360 בחלק א': כל משבצות הפס גלויות ולא מתחת לשום HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור 'לסובב' נקרא כמו 'לסובב' (לסובב את החפץ), ויש לו חץ סיבוב",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:90" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:47" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ליד 'סיבוב ⟳' יש כפתור 'לסובב ↷'. בן 9 קורא 'לסובב' = לסובב את השריד, לוחץ, והשריד נעלם בלי אנימציה ובלי דרך חזרה, ומקבל פחות נקודות. הוא לא יודע מה זה 'סובב' ולא רואה לאן השריד הלך.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לשנות לשם שלא מתנגש ('אל הסובב' / 'לשולי הכבש') עם אייקון אחר, להראות את השריד עף אל הסובב בעולם, ולבקש אישור או לאפשר ביטול.",
+      "retest_he": "צילום חלק א' בטלפון: שני הכפתורים נבדלים בשם ובאייקון; לחיצה על 'אל הסובב' מראה את השריד נוסע למקומו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בגרירה השריד לא זז: רק ריבוע אימוג'י שטוח מעל האצבע",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:53" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:91" }
+      ],
+      "child_impact_he": "הילד גורר שריד בצורת L, אבל השריד נשאר במקום ומעל האצבע מופיע ריבוע שחור שטוח שלא מראה את הצורה. בלי לראות את הצורה זזה הוא לא מבין למה 'לא נכנס'.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להזיז את קבוצת התלת־ממד של השריד עצמו אחרי האצבע (מורם 72dp), בצורתו ובסיבובו.",
+      "retest_he": "רצף פריימים של גרירה: השריד עצמו בצורתו נע אחרי האצבע ונוחת על הפס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; ההוראה ארוכה ונשארת כל הזמן",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:41" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:104" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "still", "ref": "phone/08-lock-probe.jpg" }
+      ],
+      "child_impact_he": "ב-10 השניות הראשונות הילד מקבל שורה של 15 מילים ('ימין... שמאל... לסובב'), בלי יד שמראה מה לגרור ולאן. בחלק ב' שתי שורות טקסט על ההחלקה, ושוב בלי הדגמה של כיוון ההחלקה. ההוראה לא נעלמת גם אחרי שהבין. בפיסי כתוב 'ימין/שמאל' למרות שיש עכבר אחד.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד־רמז מונפשת (A.hand): משריד אל הפס, ובחלק ב' החלקה מהשוליים למרכז; הוראה עד 5 מילים ('גררו את השרידים לצד'), שנעלמת אחרי הצלחה ראשונה; נוסח נפרד לעכבר.",
+      "retest_he": "צילום 'מוכן' בטלפון: יד־רמז על השריד הראשון ושורה עד 5 מילים; אחרי הנחה ראשונה היד נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'תפוח', 'שריד', 'צדי המזבח', 'סובב', 'חרוט', 'מקומות המערכות'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:16-17" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:97" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 קורא 'האפר לתפוח' ומחפש תפוח. האבנים הזהובות הן 'מקומות המערכות', אבל אף אחד לא אמר לו. הוא לא יודע מה זה 'חרוט' ולמה האפר צריך להיות גבוה.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "רגע פתיחה קצר: תמונה של ערימת אפר עגולה במרכז המזבח ('זה התפוח'), תווית קטנה על האבנים הזהובות ('כאן תבער האש'), וצל חרוט במרכז שמראה את היעד.",
+      "retest_he": "צילום תחילת חלק ב': צל/קו מתאר של הערימה במרכז ותווית על מקומות המערכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בחלק ב' נספרת כשתי החלקות שמזיזות אפר, ואין זום החוצה באקט",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:50" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:112" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].before.st.phase=walk (הצביטה נבדקה רק בהליכה)" }
+      ],
+      "child_impact_he": "ילד שמנסה לראות מקרוב או מרחוק בצביטה דוחף שני גלי אפר בכיוונים הפוכים, אולי מלכלך מקום מערכה ומאבד את ה'מושלם', ולא מבין למה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:112",
+      "fix_he": "בשכבת act3d: אצבע שנייה תוך זמן קצר מבטלת את הראשונה ועוברת לצביטה של הבמאי (זום/מבט על).",
+      "retest_he": "צביטה בחלק ב' בטלפון: המצלמה מתרחקת, גובה האפר לא משתנה (dbg centre/share זהים).",
+      "needs_live": false
+    },
+    {
+      "title_he": "רגע הכישלון שקט: שחרור מחוץ לפס לא אומר כלום, ושריד שהונח לא ניתן להזיז",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:56" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:109" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:110" }
+      ],
+      "child_impact_he": "הטעות הנפוצה בטלפון (שחרור על השדה, כי הפס מוסתר) לא מקבלת שום תגובה. ואם הניח שריד במקום שחוסם את האחרים, אין דרך להרים אותו, ונשאר לו רק לשלוח את השאר לסובב ולהפסיד נקודות.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "שחרור מחוץ לפס: השריד חוזר במסלול נראה עם חץ אל הפס; לאפשר להרים שריד שהונח (כלל 24).",
+      "retest_he": "שחרור על השדה: השריד חוזר ומופיע חץ לפס; גרירה של שריד מונח מחזירה אותו לגרירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נכנס/לא נכנס' מסומן רק בצבע",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/act-tapuach.js:91" } ],
+      "child_impact_he": "ילד עם עיוורון צבעים לא מבחין בין נקודות זהב לנקודות אדומות על הפס.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להוסיף צורה: וי מול איקס, או קו מתאר מלא מול מקווקו.",
+      "retest_he": "צילום גרירה למקום לא חוקי בגווני אפור: ההבדל עדיין נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות הסרגל העליון 10.5px ויעדים בגובה 44px בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets: gm-db font=10.5 box h=44; tightGaps צוותים/מסך הבית overlap=true" } ],
+      "child_impact_he": "את 'צוותים', 'מלכים', 'היום' קשה לקרוא ולפגוע בהם; כפתור צוותים חופף לכפתור מסך הבית.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "בטלפון: תוויות 12px לפחות, כפתורים 48px, מרווח 8px.",
+      "retest_he": "meta.json: אין smallTargets עם font<12 ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תפיסת שריד ומסגרת הבחירה נמדדות מהמשבצת הראשונה, לא ממרכז השריד",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:92" },
+        { "type": "code", "ref": "src/game/h158/act-tapuach.js:109" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הטבעת הצהובה (מי יסתובב) יושבת על משבצת אחת בקצה; נגיעה בקצה השני של שריד ארוך עלולה לא לתפוס אותו (השערה לגבי המרחק בפועל).",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לבדוק פגיעה מול כל משבצות השריד ולצייר את הבחירה כהדגשה של השריד כולו.",
+      "retest_he": "נגיעה בכל משבצת של השריד הארוך תופסת אותו; צילום מראה את כל השריד מודגש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שני חלקים (סידור שרידים כמו טטריס, ואז ערימת אפר בגלים) נותן לידיים משהו אמיתי לעשות, בלי טיימר ובלי מינוס. כפתורי הפינה גדולים (80dp) ואין אצבע תקועה אחרי שחרור.",
+    "worst": "בטלפון היעד של חלק א' מוסתר מתחת ל-HUD, הכפתור 'לסובב' נראה ונקרא כמו סיבוב ומעלים את השריד, ואין יד שמראה מה לעשות. ילד בן 9 יגרור לשדה, ילחץ 'לסובב', ויאבד את השרידים בלי להבין.",
+    "prototype": "ריבוע אימוג'י ⬛ במקום השריד בזמן גרירה; שריד שנשלח לסובב פשוט נעלם; עמודות אפר כקופסאות; הוראות כשורות טקסט ארוכות במקום הדגמה.",
+    "needs_live": [
+      "האם ילד מוצא את הפס ומבין את 'לסובב' בלי עזרה (ילד אמיתי, טלפון אמיתי)",
+      "נוחות אגודל ימין בגרירה מהפינה הימנית התחתונה אל הפס בפינה השמאלית העליונה",
+      "האם ההחלקות בחלק ב' צפויות לילד (גל אפר) או מרגישות אקראיות",
+      "עוצמת הצלילים thud/whoosh/crack והאם הרטט מורגש",
+      "רמות 2 ו-3 לא צולמו (row time budget): ההוראה 'ליד הראש — דחיפות קצרות' לא נבדקה בתמונה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "בטלפון ילד בן 9-10 לא יראה לאן לגרור (הפס מוסתר מתחת ל-HUD), יתבלבל בין 'סיבוב' ל'לסובב' ויקבל 15 מילים בלי יד־רמז. רגע הכישלון שקט ואין דרך להרים שריד שהונח. המכניקה עצמה ראויה, אבל ההבנה והשליטה בנייד רחוקות מרף 9."
+}

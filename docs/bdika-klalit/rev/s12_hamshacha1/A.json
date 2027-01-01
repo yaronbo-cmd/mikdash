@@ -1,0 +1,212 @@
+{
+  "row": "s12:hamshacha1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (חופרים באצבע ברצועת העפר)", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:82-92 | still:phone/06-play-hamshacha-dug.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.play.scriptLog mouths.scr=[267,145] basin=[557,215] (כ-10px לאמה) + code:src/game/h135/hamshacha-model.js:26 R_PACK=1.4 → יעד הידוק כ-28px; measure:profiles.phone.hud.smallTargets (צ'יפים 34px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:88-90 (התעלה נחצבת לאורך מסלול האצבע); still:phone/06-play-hamshacha-dug.jpg" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg מול still:phone/02-ready.jpg (נחפרה תעלה חדשה); measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:94-97 ו-204 (up/cancel מנקים חפירה והידוק)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/02-ready.jpg (הרצועה במרכז המסך, 270-560px)" },
+        { "test_he": "גרירה לא מתנגשת עם מצלמה", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg; measure:profiles.phone.controls.cameraReturned=false" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:175 (12 מילים ברמה 1, 12 ברמה 2); still:phone/02-ready.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "still:phone/06-play-hamshacha-dug.jpg ו-still:pc/09-play-hamshacha-flow.jpg (היד עדיין על המוצא אחרי שהתעלה נחפרה); code:src/game/h135/hamshacha.js:168,177" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:168 (יד סטטית במוצא, בלי הדגמת גרירה אל האגן)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg ו-still:phone640/02-ready.jpg (אגן הארבעים לא מסומן ולא מזוהה; האבנים הקשות נראות כמו תעלות כהות)" },
+        { "test_he": "אין רמז שחוזר אחרי שהילד יודע", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:112 (יד הסדק פעם אחת)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:140-143 (סדק זוהר פועם, מניפת בוץ, בוץ באגן)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:112 (יד על הדופן רק ברמה 2 ומעלה; ברמה 1 אין הסבר איך מהדקים)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:82-92 (אפשר להמשיך לחפור תמיד)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h135/hamshacha-model.js (אין טיימר; הסדק מתפשט רק בפנייה רטובה)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h135/kit12.js:13-16 hurt→X.loss; code:src/game/h135/model.js:34 'פריצה בדופן התעלה' 20; code:src/game/h109/director.js:959-961" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "code:src/game/h135/hamshacha-model.js:221 (סיום רק כשאין פריצה פתוחה) — לא צולם רגע כישלון; meta.json levels: רמות 2-3 ומצבי קצה דולגו" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורת ההוראה והגלולה מימין לשמאל)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts צוותים/מלכים/היום font=10.5; 'המטרה' font=11" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (שורה בהירה על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "still:phone/06-play-hamshacha-dug.jpg (תעלה חפורה ואבן קשה באותו גוון כהה); code:src/game/h135/hamshacha.js:34" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/08-play-hamshacha-full.jpg (+50 נערמים זה על זה ולא קריאים)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הסדק פועם כ-1.3Hz (code:src/game/h135/hamshacha.js:140), גוון זהב על כל המסך בכל מקטע (still:phone/06,07,08) — דורש בדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h135/hamshacha.js:175 (טון ענייני, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h135/hamshacha.js:175,123,224 (המשכה, מוצא, אגן הארבעים, פס הדופן, מהדקת, מגלש, עכורים — בלי המחשה); still:phone/02-ready.jpg" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מניפולציה", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/h135/hamshacha.js (אין קישורים; לילה עם לפידים, לא מפחיד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "גרירה בחצי הימני של המסך זורקת את המצלמה לתוך קיר, ואין דרך חזרה",
+      "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/04-drag-right-half.jpg" }, { "type": "measure", "ref": "profiles.phone.controls.cameraReturned=false, backToWork=null, after.centerHit=2.96 (לפני 33.75)" } ],
+      "child_impact_he": "ילד שגורר אגודל ימין ליד הרצועה רואה פתאום קיר אפור מלא מסך. העבודה נעלמה ואין כפתור 'חזרה'. הוא לא יודע מה קרה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "בזמן משחקון: גרירה מחוץ לרצועה מסובבת רק בגבול שבו הרצועה נשארת בפריים, והמצלמה חוזרת לבד לעמדת העבודה אחרי שחרור.",
+      "retest_he": "גרירת אגודל ימין בטלפון: הרצועה נשארת בפריים, ואחרי שחרור המצלמה חוזרת.", "needs_live": false
+    },
+    {
+      "title_he": "צביטה על הרצועה חופרת תעלה במקום לזוז",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg מול phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" }, { "type": "code", "ref": "src/game/h135/hamshacha.js:85-86" } ],
+      "child_impact_he": "ילד שמנסה להתרחק בשתי אצבעות מקבל תעלה עקומה שאי אפשר למחוק, והמצלמה לא זזה. מבחינתו המשחק 'השתגע'.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h113/acts.js:31-46",
+      "fix_he": "אצבע ראשונה מתחילה חפירה רק אחרי השהיה קצרה או תנועה; אם אצבע שנייה נוחתת מיד, זו צביטה: מבטלים את החפירה ומזיזים מצלמה. (ברמה 2 להבדיל לפי מיקום: אצבע שנייה ליד פנייה = הידוק.)",
+      "retest_he": "צביטה על הרצועה בטלפון: אין תעלה חדשה, והמצלמה מתרחקת.", "needs_live": false
+    },
+    {
+      "title_he": "התעלה וחלון ההידוק קטנים מאוד באצבע: כ-10px לאמה, יעד הידוק כ-28px",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.play.scriptLog: mouths.scr=[267,145], basin=[557,215] (כ-300px לכ-29 אמות)" }, { "type": "code", "ref": "src/game/h135/hamshacha-model.js:24,26 CH_R=0.48, R_PACK=1.4" }, { "type": "still", "ref": "phone/06-play-hamshacha-dug.jpg" } ],
+      "child_impact_he": "האצבע של ילד מכסה 4-5 אמות. הוא לא רואה את קצה התעלה מתחת לאצבע, וקשה לו לפגוע בפס ההידוק הצר.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בטלפון: מצלמה קרובה יותר לרצועה (או מקרו קצר בפנייה), תעלה רחבה יותר במסך, ונקודת חפירה מוסטת מעט מעל האצבע.",
+      "retest_he": "מדידה: יעד הידוק 48px ומעלה ב-800×360; ילד בן 9 חופר פנייה בלי לפספס.", "needs_live": true
+    },
+    {
+      "title_he": "התחלת חפירה ליד פנייה קיימת הופכת להידוק — 'האצבע לא חופרת'",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:85" }, { "type": "guess", "ref": "בלי צילום; נובע מהקוד" } ],
+      "child_impact_he": "ילד שמרים אצבע וממשיך מקצה התעלה, סמוך לפנייה, מגלה שהאצבע לא חופרת. בלי הסבר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "נגיעה בקצה תעלה קיימת תמיד ממשיכה חפירה; הידוק רק על פס הדופן המסומן, או רק באצבע שנייה.",
+      "retest_he": "ברמה 2: חפירה, פנייה, הרמה והמשך מהקצה — התעלה ממשיכה.", "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: 12 מילים, מונחים זרים, היעד (האגן) לא מסומן, והאבנים נראות כמו תעלות",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone640/02-ready.jpg" }, { "type": "code", "ref": "src/game/h135/hamshacha.js:168,175" } ],
+      "child_impact_he": "הילד קורא 'מהמוצא אל אגן הארבעים' ולא יודע מה זה ואיפה זה. יש יד על נקודה אחת בלבד, ואין שום סימן לאן לחפור. הפסים הכהים (אבנים קשות) נראים כמו תעלה שכבר מחכה לו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה קצרה: 'חפרו אל האגן'. יד שגוררת ממש מהמוצא אל האגן (הדגמה של המסלול), האגן מסומן בזוהר מים או בסימון אתר, והאבנים הקשות אפורות ובולטות, שונות מתעלה.",
+      "retest_he": "צילום מוכן: המוצא והאגן מזוהים; 'הילד התמים' מגיע לאגן עד הניסיון השלישי.", "needs_live": true
+    },
+    {
+      "title_he": "יד הרמז נשארת על המוצא גם אחרי שהילד כבר חופר נכון",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-hamshacha-dug.jpg" }, { "type": "still", "ref": "pc/09-play-hamshacha-flow.jpg" }, { "type": "code", "ref": "src/game/h135/hamshacha.js:168,177" } ],
+      "child_impact_he": "היד ממשיכה להצביע כאילו עשה טעות. מבלבל ומסתיר את תחילת התעלה.",
+      "systemic": false, "layer": "hud", "shared_code": "src/game/h109/director.js:574",
+      "fix_he": "לא להציג את היד אם כבר התחילה חפירה, ולהסתיר אותה ברגע שהמים נכנסים לתעלה.",
+      "retest_he": "רצף צילומים: אחרי מגע ראשון ברצועה אין יד.", "needs_live": false
+    },
+    {
+      "title_he": "רמה 1: פריצה בלי שום הסבר איך מתקנים, והמשחקון לא נגמר כל עוד היא פתוחה",
+      "dim": 9, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:112 (יד על הדופן רק כש-lv>1)" }, { "type": "code", "ref": "src/game/h135/hamshacha-model.js:221 (done רק כשאין פריצה פתוחה)" }, { "type": "code", "ref": "src/game/h135/hamshacha.js:123 (ההודעה אומרת שהמים יתנקו לבד)" } ],
+      "child_impact_he": "ילד שעשה פנייה חדה רואה סדק, בוץ, −20 ורעידה. אף אחד לא לימד אותו להחזיק אצבע על הדופן. ההודעה אומרת 'נשפכים עד שיהיו צלולים', אז הוא מחכה — והאגן לא מתנקה. עלול להיתקע.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "גם ברמה 1: בסדק הראשון יד שלוחצת על הדופן ושורה 'לחצו כאן'. או ברמה 1 לתקן פריצה לבד אחרי כמה שניות. וההודעה בקו תגיד מה לעשות.",
+      "retest_he": "רובוט ברמה 1 חופר פניית סיכה ולא נוגע: היד מופיעה, והמשחקון מסתיים בתוך זמן סביר.", "needs_live": true
+    },
+    {
+      "title_he": "ניקוד שלילי על פריצה (−20) ושבירת הרצף",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/kit12.js:13-16" }, { "type": "code", "ref": "src/game/h135/model.js:34" }, { "type": "code", "ref": "src/game/h109/director.js:959-961" } ],
+      "child_impact_he": "הילד מאבד נקודות שכבר צבר ואת הרצף. מרגיש עונש, לא לימוד.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "במקום להוריד: המקטע מקבל 10 ולא 40 (כבר קיים במודל), והפריצה נשארת בעולם. בלי מספר אדום שלילי.",
+      "retest_he": "פריצה: הניקוד הכללי לא יורד.", "needs_live": false
+    },
+    {
+      "title_he": "אין דרך לבטל חפירה שגויה",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha-model.js (אין פעולת מילוי; dig/carve רק חוצבים)" }, { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" } ],
+      "child_impact_he": "שרבוט או צביטה בטעות נשארים לתמיד. כל זיגזג יוצר פניות שנסדקות. הילד לא יכול לתקן את מה שקלקל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "מחווה למילוי: גרירה לאורך תעלה יבשה (לפני שהמים הגיעו) מחזירה עפר, או לחיצה ארוכה ממלאת קטע.",
+      "retest_he": "חפירה שגויה ואז מילוי: התא חוזר לעפר.", "needs_live": false
+    },
+    {
+      "title_he": "שורת רמה 2 מדברת על 'האצבע השנייה' גם במחשב, ומקש הרווח לא מוסבר",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:175" }, { "type": "code", "ref": "src/game/h135/hamshacha.js:14-15 (הערה: במחשב רווח מוחזק)" } ],
+      "child_impact_he": "ילד במחשב לא יודע איך מהדקים. הוא יגלה רק בטעות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "שורה לפי מכשיר: במחשב 'החזיקו רווח על הפנייה' (או לחיצה על הפס), ויד שמדגימה.",
+      "retest_he": "צילום רמה 2 במחשב: ההוראה מתאימה לעכבר.", "needs_live": false
+    },
+    {
+      "title_he": "HUD עליון: גופן 10.5px וכפתורים 34px בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.texts צוותים font=10.5; profiles.phone.hud.smallTargets (gm-chip 34px, gm-db 44px)" } ],
+      "child_impact_he": "תוויות קטנות שקשה לקרוא, וכפתורים צפופים (רווח 2px) שקל לפספס.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "בטלפון: תוויות 12px לפחות, יעדים 48px עם רווח 8px, או לקבץ לתפריט.",
+      "retest_he": "meta.json phone: אין small-font ואין small-target.", "needs_live": false
+    },
+    {
+      "title_he": "פופי '+50' נערמים זה על זה ולא קריאים, וזוהר זהב מכסה את התעלה",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/08-play-hamshacha-full.jpg" }, { "type": "still", "ref": "phone/07-play-hamshacha-flow.jpg" } ],
+      "child_impact_he": "ערימת מספרים מטושטשת ואורות לבנים על כל התעלה. הילד לא רואה את המים ולא מבין כמה קיבל.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h134/kit11.js:22-27",
+      "fix_he": "לאחד פופים סמוכים למספר אחד מצטבר, ולהקטין את הזוהר כך שלא יכסה את המים.",
+      "retest_he": "רצף צילומים בזרימה: מספר אחד קריא, התעלה נראית.", "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: המשכה, מוצא, אגן הארבעים, פס הדופן, מהדקת, מגלש, עכורים",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:123,175,224" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא מכיר את המילים, ואין תמונה שמראה אותן. הוא מנחש.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "מילים פשוטות במסך ('מהמים אל האגן', 'לחצו על הדופן'), והמונח המקורי עם חץ על החפץ בעולם.",
+      "retest_he": "קריאת כל השורות: כל מונח מקורי מופיע ליד חפץ מסומן.", "needs_live": false
+    },
+    {
+      "title_he": "'ניסוי חינם: המקטע הראשון לא נספר' — ואז הוא מסומן זהב",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:119" } ],
+      "child_impact_he": "ההודעה סותרת את מה שקורה. גם מופיעה ברגע שהילד לא יודע שעשה טעות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לנסח: 'הפעם בלי עונש' ולהראות מה היה לא בסדר במקטע.",
+      "retest_he": "מקטע ראשון סדוק: ההודעה תואמת את הניקוד.", "needs_live": false
+    },
+    {
+      "title_he": "חפירה לתוך השוקת נעצרת בלי מילה",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/hamshacha.js:105" }, { "type": "still", "ref": "phone/02-ready.jpg (X על השוקת)" } ],
+      "child_impact_he": "האצבע פתאום לא חופרת, יש צליל עמום. ילד לא יבין שזה כלי ושאסור להעביר בו מים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בפעם הראשונה: שורה קצרה 'שוקת היא כלי — עקפו', פעם אחת.",
+      "retest_he": "חפירה לתוך השוקת: מופיעה שורה פעם אחת.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה ברורה ברגע שמבינים: חופרים באצבע והמים זורמים מיד בתעלה (still:phone/06-07). זה מגע בעולם עצמו, בלי כפתורים.",
+    "worst": "הפתיחה והכישלון: לא ברור לאן לחפור, צביטה וגרירה בצד הורסות את המסך או חופרות בטעות, ופריצה ברמה 1 לא מוסברת ועלולה לתקוע.",
+    "prototype": "הרצועה היא מישור עם טקסטורת קנבס: תעלה בפיקסלים כהים, בלי עומק. סימוני הפנייה והסדק הם צבע על קנבס. פופי +50 נערמים.",
+    "needs_live": [ "האם ילד בן 9 מוצא את האגן בלי עזרה", "דיוק חפירה באצבע על תעלה של 10px", "שתי אצבעות ברמה 2 כשמחזיקים טלפון לרוחב", "רגע הפריצה ברמה 1: האם הילד מתקן או נתקע", "פעימת הסדק וזוהר הזהב: האם מהבהב מדי", "רמות 2 ו-3 לא צולמו" ]
+  },
+  "sources_flags": [
+    { "claim_he": "אגן 'ארבעים סאה' כמו מקווה והשוקת כ'כלי שפוסל במים שאובים' (מקוואות ד) מוחלים על מי הכיור. דין ארבעים סאה ושאובים הוא דין מקווה; צריך לבדוק שזה מקור למים של הכיור ולא ערבוב.", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; src/game/h135/hamshacha.js:1-5 מצטט מקוואות ד", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "לבן 9 בטלפון המכניקה עצמה טובה, אבל הפתיחה לא מראה לאן לחפור, וצביטה או גרירה בצד חופרות בטעות או זורקות את המצלמה לקיר בלי דרך חזרה. ברמה 1 פריצה לא מוסברת ועלולה לתקוע, ויש ניקוד שלילי. רמות 2-3 ורגע הכישלון לא צולמו."
+}

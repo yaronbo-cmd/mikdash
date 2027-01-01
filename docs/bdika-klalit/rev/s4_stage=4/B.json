@@ -1,0 +1,242 @@
+{
+  "row": "s4:stage=4",
+  "reviewer": "B",
+  "itemType": "skill",
+  "itemType_note_he": "שלב שלם: פתיחה, הליכה ושלושה משחקוני מיומנות (כנף, תלייה, בריח) ועוד סיום. הרובוט לא שיחק אף משחקון (0 קלטים), ולכן כל מה שבתוך המשחקון נבדק מהקוד.",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה", "result": "unknown", "evidence": "code:src/game/h144/act4.js:47 (העכבר הוא 'אצבע' אחת, וחצי המסך שבו לוחצים קובע את התפקיד: שמאל = גובה, ימין = דחיפה). הרובוט לא שיחק: measure:profiles.pc.eventLog.inputCount=0" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1 (בהליכה); still:pc/03-wheel-out.jpg זהה ל-02. בתוך משחקון הגלגלת אמורה לעבוד: code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false (הליכה); בתוך משחקון שכבת הקנבס של act3d לוקחת את כל הלחיצות (code:src/game/h139/act3d.js:154-158) והבמאי מדלג על .h109-ui (code:src/game/h109/director.js:348, :458). התפריט נחסם: code:src/game/h139/act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape: reacted=false, moved=0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (ג'ויסטיק מגע מקווקו 'גררו כאן כדי ללכת' מוצג במחשב, אין הליכה במקשים)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "measure:profiles.pc.hud.smallTargets=[]; act3d מתאים את הקנבס בשינוי גודל: code:src/game/h139/act3d.js:105,173" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב (גלגלת)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (הליכה, מחשב)" },
+        { "test_he": "זום החוצה וחזרה בלי לאבד מצב (צביטה)", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=5, [pinch-back].distRatio=0.2, stateKept; still:phone/03-pinch-zoom-out.jpg. בתוך משחקון הצביטה חסומה על שכבת act3d (shared.md §2, §9.1, סטטי)" },
+        { "test_he": "אחרי זום המטרה בפריים, בלי תקיעה ובלי חיתוך", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg: השליש העליון של הכנף (הבריח העליון ויתד התפר העליונה, code:src/game/h144/act-kanaf.js:32 y=17.3) מוסתר מאחורי שורת המטרה ופס ההוראה. במחשב גבולי: still:pc/08-stage-45s.jpg" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "pass", "evidence": "still:pc/08-stage-45s.jpg (השער כ-30% מרוחב המסך, וזכוכית מגדלת לשגמים); code:src/game/h144/act4.js:54-66" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:163 (X.kohen(false) בזמן המשחקון); still:pc/08-stage-45s.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (צילום קבוע לכל משחקון); still:pc/08,09,10 אותו מיקום מצלמה measure:profiles.pc.stills[7..9].cam.pos=[-38,28,-27.5]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h144/pack4.js:95-98 (pullView אל השער שהושלם). אין צילום סיום: הרובוט לא סיים משחקון" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h144/m-kanaf.js:87-112 (המודל מספרי: מילימטרים וסבולות, לא התנגשות גאומטרית). אי אפשר לבדוק בלי משחק חי" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h144/world4.js:121 (רצפת השער נלקחת מהעולם); still:pc/08-stage-45s.jpg (הכנפיים והחמורים על הרצפה)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h144/m-kanaf.js:226,234 (ברמה ג' דחיפה בגובה שגוי נחסמת בלי מחיר ובלי ספירת תיקון, והרמז אומר גבוה/נמוך: code:src/game/h144/act-kanaf.js:277) → חיפוש בינארי מגיע ל-40 נקודות. ובבריח: נענוע המפתח מעלה-מטה נותן +20 בכל פעם: code:src/game/h144/m-bariach.js:116 + act-bariach.js:73,145" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "השערים בכתובות הספר (code:src/game/h144/world4.js:20-24), אבל בצילומים אין חומת עזרה סביבם: still:pc/08-stage-45s.jpg (שער שעומד לבד ברחבה פתוחה, מאחוריו הסטיו הרחוק), still:pc/01-open.jpg (העזרה ריקה)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h144/world4.js:150-170 (העולם נבנה מחדש מהשמירה). לא נבדק: measure:edge.skipped, אין משחקון שהסתיים" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "בתוך המשחקון כלי העבודה יורדים: code:src/game/h139/act3d.js:183 + act4.js:74-79. אבל אחרי 'הכנף נבנית' המסגרת הזמנית וארבע החמורים נשארים בעולם עד התלייה: code:src/game/h144/world4.js:91-95,160. אין צילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h144/plan4.js:110-130 (רק משחקון שהסתיים כותב לשער; נזק לא מוחק). לא נבדק חי" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h144/act-bariach.js:145 + m-bariach.js:116 (ראו ממד 16); השלמת שער פעם אחת בלבד: code:src/game/h144/plan4.js:133-134 (pass)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/07-stage-20s.jpg (באמצע הפתיחה המצלמה מסתכלת על רצפה ריקה עם קווים שחורים) — מעבר הפתיחה, לא מוכח כהבהוב" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "fail", "evidence": "code:src/game/h144/act-bariach.js:73,145 (כל מעבר של המפתח את קו השחרור בגרירה אחת = X.hit 'good' = +20, בלי גבול); code:src/game/h144/act-kanaf.js:177 (+20 נוספות על כל לוח שנכנס, גם כשנמעך)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:edge.skipped='a whole-stage row'" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:exploit.skipped; code:src/game/h144/plan4.js:134 (בונוס שער פעם אחת)" }
+      ]
+    }
+  },
+  "static_load": {
+    "pc": "ready: 311 קריאות ציור, 2,446,484 משולשים; באמצע: 251 / 1,734,858 (measure:profiles.pc.load)",
+    "phone": "ready: 165 קריאות ציור, 1,235,028 משולשים; באמצע: 132 / 868,954 (measure:profiles.phone.load)",
+    "verdict_he": "המשולשים פי 2.5 עד 5 מהתקציב הזמני (500 אלף). רוב העומס מהעולם ולא מהשלב. דורש מכשיר אמיתי."
+  },
+  "findings": [
+    {
+      "title_he": "במחשב, בהליכה, גלגלת העכבר לא עושה כלום: אין זום החוצה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)" },
+        { "type": "code", "ref": "shared.md §2: twin.js פעיל בכל מחשב ומכבה את הזום של OrbitControls; לגלגלת של הבמאי יש תנאי phase==='act' בלבד: src/game/h109/director.js:391" }
+      ],
+      "child_impact_he": "ילד במחשב מגלגל כדי לראות את ששת השערים והעזרה, ושום דבר לא זז. הוא לא יודע איפה העבודה הבאה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "גלגלת בהליכה: לחבר לזום של twin או למבט-העל של הבמאי (ovEnter) גם מחוץ למשחקון.",
+      "retest_he": "#stage=4 במחשב 1600×900: גלגלת אחורה בהליכה → מבט על ההר; גלגלת קדימה → חזרה לכוהן בלי לאבד מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך משחקוני השלב אין מבט בכפתור ימני (מחשב) ואין צביטה לזום (טלפון)",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-158 (קנבס שקוף על כל המסך, class h109-ui, לוקח כל לחיצה; claim מתעלם מ-e.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348,458 (hudEl: לחיצה על .h109-ui לא מגיעה למבט/צביטה)" },
+        { "type": "code", "ref": "shared.md §9.1 (שלבים 0–4)" }
+      ],
+      "child_impact_he": "בן 12 במחשב לוחץ ימני כדי להסתכל סביב השער, ובמקום זה המשחק מפרש את זה כדחיפה או גובה של הלוח. בטלפון צביטה לא מרחיקה את המצלמה. נשארת רק הגלגלת במחשב.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:154",
+      "fix_he": "ב-act3d: כפתור ימני ושתי אצבעות לא נתפסים כאצבע עבודה אלא מועברים למבט ולצביטה של הבמאי.",
+      "retest_he": "בתוך 'הכנף נבנית': גרירה בכפתור ימני מסובבת מבט; צביטה בטלפון יוצאת למבט-על; 'חזרה לעבודה' מחזירה בלי לאבד את הלוח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב אין מקלדת בכלל, והליכה רק בג'ויסטיק מגע שמצויר על המסך",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved=0" },
+        { "type": "still", "ref": "pc/02-ready.jpg (עיגול מקווקו 'גררו כאן כדי ללכת' בפינה)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ WASD או חצים והכוהן לא זז. הוא צריך לגרור בעכבר עיגול של טלפון. זה מרגיש כמו אפליקציה מוגדלת.",
+      "systemic": true, "layer": "input", "shared_code": null,
+      "fix_he": "WASD/חצים להליכה, Esc ליציאה ממבט, ולהסתיר את ג'ויסטיק המגע כשהקלט הוא עכבר.",
+      "retest_he": "במחשב: חצים מזיזים את הכוהן; העיגול המקווקו לא מוצג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון החלק העליון של הכנף מוסתר מאחורי שורת המטרה ופס ההוראה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg" },
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:32,63 (נקודות התפר ב-17.3/10.15/3; gateCam d 40, up 12)" }
+      ],
+      "child_impact_he": "בתנועה לאורך התפר צריך לעבור על שלוש יתדות. היתד העליונה מתחת לפס ההוראה, והילד לא רואה מאיפה להתחיל.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להוריד את נקודת הכוון או להרחיק מעט את המצלמה ב-800×360, או להזיז את פס ההוראה (A.hintY) מעל אזור העבודה.",
+      "retest_he": "phone 800×360 ו-640×360: שלוש יתדות התפר והבריח העליון גלויים ולא מתחת ל-HUD.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה ג' (רצפת שער הניצוץ): אפשר לנחש גובה בלי מחיר עד שמקבלים 40",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/m-kanaf.js:226,234 (חסימה בלי נזק, בלי ספירת תיקון)" },
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:277 (הרמז אומר 'גבוה מדי'/'נמוך מדי')" }
+      ],
+      "child_impact_he": "ילד שלא מסתכל בזכוכית המגדלת לוחץ 'דוחפים' שוב ושוב ומזיז לפי הרמז. הוא מקבל ציון מושלם בלי מיומנות, וזה מוריד את הערך של הציון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "כמו בתפר של רמות א-ב: כל חסימה נספרת כתיקון ומורידה את הציון, ושלוש חסימות = נזק.",
+      "retest_he": "בדיקת יחידה ל-m-kanaf: חמש דחיפות חסומות ואז נכונה → פחות מ-40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בבריח: נענוע המפתח למעלה ולמטה צובר +20 בכל פעם, בלי גבול",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/m-bariach.js:116 (אירוע clicks בכל מעבר של קו השחרור)" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:73 (keyIn בכל pointermove), :145 (X.hit 'good' = נקודות ניקוד אמיתיות, juice.js hook19)" }
+      ],
+      "child_impact_he": "בן 13 מגלה מהר שמנענעים את המפתח וגורמים לניקוד לרוץ. הניקוד והרצף מאבדים משמעות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "X.hit רק בפעם הראשונה בכל ניסיון (דגל על M.key), או לשלוח 'clicks' כאפקט בלי נקודות (pts: 0).",
+      "retest_he": "נענוע 10 פעמים בגרירה אחת → הניקוד עולה פעם אחת לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בכנף: +20 נוספות על כל לוח שנכנס, גם כשהלוח נמעך",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:177 (seated → X.hit 'good'); m-kanaf.js:116-118 (crush → seat → seated)" }
+      ],
+      "child_impact_he": "דחיפה בכוח מועכת את השגם (−20) ומיד מחזירה +20. הילד לא מרגיש שהטעות עלתה לו משהו.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "ב-seated להשתמש באפקט בלי נקודות (pts: 0), ולא לשלוח אותו כשהלוח נמעך.",
+      "retest_he": "מעיכה מכוונת: הניקוד יורד ולא חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי 'הכנף נבנית' המסגרת הזמנית והחמורים נשארים בעולם (כלל 69)",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/world4.js:91-95 (מסגרת וחמורים), :160 (גלויים כל עוד built && !hung)" }
+      ],
+      "child_impact_he": "בסוף המשימה הפיגום נשאר מול השער עד שמישהו יתלה אותו. לפי כלל 69 צריך להישאר רק מה שנבנה. אם הילד לא ממשיך לתלייה, זה נראה כמו עבודה שלא הסתיימה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בעל המשחק צריך להחליט: או שהכנפיים הגמורות נשענות על החומה בלי פיגום, או שהמסגרת היא חלק מוצהר מהשלב.",
+      "retest_he": "אחרי סיום 'הכנף נבנית': מבט מהזום, אין מסגרת ואין חמורים בפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השערים עומדים ברחבה פתוחה בלי חומת עזרה סביבם",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-stage-45s.jpg (השער לבד, מאחוריו הסטיו הרחוק)" },
+        { "type": "still", "ref": "pc/01-open.jpg (בתוך הר הבית העזרה ריקה)" },
+        { "type": "guess", "ref": "סיבה לא ידועה: העמוד אמור לפתוח עם 'החומה של העזרות גמורה' (src/game/index.js:220), אולי siteOpen/wallHoles מסתירים אותה" }
+      ],
+      "child_impact_he": "שער בלי חומה לא נראה כמו שער. הילד לא מבין שהוא בונה את הכניסות לעזרה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לוודא שבעמוד #stage=4 חומת העזרה של שלב 2 מצוירת עם הפתחים (wallHoles), והשער יושב בתוכה.",
+      "retest_he": "pc/08 מחדש: החומה נראית משני צידי השער.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לפי הקוד, אחרי שכל השערים נבנו או אחרי הנעילה, אין עוד משחקון פתוח לשחק שוב בשלב",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/plan4.js:54-56 (free: רק שערים שעוד לא עברו את השלב), :88-92 (open() ריק אחרי neila)" }
+      ],
+      "child_impact_he": "ילד שאהב את 'הכנף נבנית' לא יכול לחזור לתחנה ולשחק שוב (כללים 2 ו-58).",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "חזרה לתחנה גמורה: ביקור חוזר שבונה כנף חלופית או מתקן, נספר ברמה ולא בונה פעמיים.",
+      "retest_he": "אחרי הסיום: ללכת לשער גמור, המשחקון נפתח שוב, והשער לא נבנה פעמיים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 2.4 מיליון משולשים במחשב ו-1.2 מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2446484, calls=311; profiles.phone.load[ready].triangles=1235028, calls=165" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד חלש המשחק עלול לגמגם. אי אפשר לדעת בלי מכשיר.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "LOD לעיר ולבתים ומיזוג גאומטריות; למדוד שוב.",
+      "retest_he": "renderer.info ב-ready: פחות מ-500 אלף משולשים בטלפון; FPS במכשיר אמיתי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברמה ג' של הכנף הכוהן שהולך על הרצפה הוא גליל עץ",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-kanaf.js:242 (Fl.kohen = A.cyl(0.45, 2.6, cedarL)), :280,292 (מוצג ומוזז בשלב ההליכה)" }
+      ],
+      "child_impact_he": "ברגע השיא של הרצפה, במקום כוהן הולך על הקרשים עמוד עץ. כלל 8 של בעל המשחק אוסר גלילים.",
+      "systemic": false, "layer": "assets", "shared_code": "src/game/dmuyot/index.js:292 (createDmut)",
+      "fix_he": "להשתמש בדמות של הכוהן (createDmut / X.kohen) באנימציית הליכה.",
+      "retest_he": "צילום של רמה ג' בשלב ההליכה: דמות אמיתית על הרצפה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בתוך משחקון, ההגנות טובות: צילום קבוע, הכוהן יורד, תפריט הדפדפן חסום, כלי העבודה מוסרים בסוף (act3d.js:161-185), ובונוס השער ניתן פעם אחת. הצביטה בטלפון בהליכה עובדת.",
+    "worst": "במחשב השליטה במצלמה כמעט לא קיימת: בהליכה גלגלת, כפתור ימני ומקלדת לא עושים כלום, ובתוך המשחקון הכפתור הימני נבלע בשכבת המגע. ובנוסף אפשר לצבור ניקוד בנענוע המפתח.",
+    "prototype": "ג'ויסטיק מגע על מסך מחשב, שער שעומד בלי חומה, וגליל במקום כוהן ברמה ג'.",
+    "needs_live": [
+      "משחק מלא של שלושת המשחקונים בעכבר: האם חלוקת המסך לשמאל/ימין מובנת בעכבר",
+      "גלגלת בתוך משחקון: יציאה למבט-על וחזרה בלי לאבד את הלוח",
+      "רענון באמצע משחקון ובאמצע אירוע 'הלילה שופט'",
+      "צילומי סיום: מה נשאר בשער אחרי כל משימה, ומבט מהזום אחרי טעינה",
+      "FPS ועומס בטלפון אמיתי",
+      "תחושת משקל בדחיפת הלוח ובהורדת הכנף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "שלב 4 לא מאושר מזווית שחקן מחשב. בהליכה אין זום, אין מבט ואין מקלדת. בתוך המשחקון הכפתור הימני והצביטה נבלעים בשכבת המגע (מחלת מערכת). יש שתי פרצות ניקוד (נענוע המפתח, ניחוש ברמה ג'), השערים נראים בלי חומה, והמסגרת הזמנית נשארת אחרי המשימה."
+}

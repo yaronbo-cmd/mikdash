@@ -1,0 +1,210 @@
+{
+  "row": "b160:b164=shichin1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h160/act-lishkot4.js:157 — רשת דו־ממדית של ריבועים צבועים מצוירת על קנבס שכבה מעל הר הבית, לא בעולם" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:126 SCELL=min(56,(W-160)/10,(H-230)/6) → בטלפון 800×360: (360-230)/6 = 21.7px לתא (מצויר 19.7px). still:phone/05-play-early.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:147 — move חופר רק את התא שמתחת לאצבע ברגע האירוע, בלי השלמת תאים שדולגו; גרירה מהירה משאירה חורים בתעלה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:144 claim מחזיר 'dig' לכל אצבע ברשת; code:src/game/h139/act3d.js:108-113 כל אצבע מטופלת לחוד; shared.md §2: הצביטה של הבמאי חסומה על קנבס השכבה → שתי אצבעות = שתי תעלות" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 pointerup/pointercancel → up; אבל ביטול מגע אחרי 0.4ש' מניח בור (ראו ממצא)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/05-play-early.jpg — הרשת במרכז המסך (x≈292–508), כפתור הגשם בפינה הימנית (code:src/game/h139/act3d.js:71). נוחות אמיתית: דורש בדיקה חיה" },
+        { "test_he": "בלי כפתורי צד (כלל 20)", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:164 bigBtn בפינה הימנית A.right() 'גשם'; still:phone/05-play-early.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "measure:profiles.phone.play.act.hint='גררו לחפור תעלה מלמעלה (משם הגשם). לחיצה ארוכה = בור (0/1). ואז \"גשם\"' — 13 מילים ברמה 1; ברמה 2–3 נוסף משפט שלם (code:src/game/h160/act-lishkot4.js:152)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 רק טקסט; shared.md §5 אין יד בגלים 4–8" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:148 לחיצה ארוכה 0.4ש' = בור, בלי הדגמה ובלי טבעת התקדמות בזמן ההחזקה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg — התווית 'הגשם בא מכאן' (y=114) מוסתרת מתחת לגלולת ההוראה (y 96–134): code:src/game/h160/act-lishkot4.js:157 + src/game/h139/act3d.js:177; אין מקרא לצבעי התאים; כפתור 'גשם' כבוי עד שיש בור, בלי הסבר למה" },
+        { "test_he": "10 השניות הראשונות: הילד יודע לאן ללכת", "result": "unknown", "evidence": "still:phone/01-open.jpg — מצב הליכה, שורה 'השיחין · מפת המים סביב ירושלים' וסמל ⛲ משמאל; measure:profiles.phone.ready.signal=timeout (המשחקון לא נפתח לבד תוך 79ש'); הרובוט הגיע בקפיצה (goTo)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:149 חפירה בסלע = צליל 'thud' בלבד, בלי סימן; code:src/game/h160/m-mayim.js:34 חפירה חוזרת על תא חפור מוחקת אותו בשקט ('fill' בלי אירוע)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:149 אחרי גשם שנכשל: הודעה '0 מתוך 1 מלאים' ל-1.4ש' (code:src/game/h139/act3d.js:151) ותאים רטובים נצבעים כחול; אין זרימה מונפשת ואין הצבעה על המקום שבו המים נעצרו" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:43-53 rain מחזיר 'more' והשלב נשאר 'dig'; ממשיכים לחפור ולהוריד גשם שוב" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js — אין טיימר" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h160/m-mayim.js:49 רק בונוס יורד 40/20/10 לפי מספר הגשמים" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h160/m-mayim.js:44 + act-lishkot4.js:164 — בלי בור הגשם כבוי; ילד שלא גילה 'לחיצה ארוכה' נשאר בלי דרך קדימה ובלי רמז נוסף (תקיעה מעשית לילד, לא תקיעה של הקוד)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:127 העמודה 0 מימין; code:src/game/h139/act3d.js:122 direction='rtl'; still:phone/05-play-early.jpg" },
+        { "test_he": "טקסט הוראה 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 הגלולה ברוחב 520 מכווצת טקסט עד 11px; still:phone/05-play-early.jpg ההוראה כ-14px; ברמה 2 הטקסט ארוך בכ-60% — הערכה: מתכווץ ל-11px וגולש מהגלולה (לא צולם)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText — כפתורי HUD 10.5px ('צוותים','היום','הפרויקט'), 'עד כאן בנוי המשחק' 11px" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg טקסט בהיר על גלולה כהה; still:phone/07-hit.jpg" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:128 CELLC — אדמה/רכה/סלע נבדלים רק בגוון; תעלה יבשה/רטובה רק חום/כחול; still:phone/05-play-early.jpg" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:160 פעימה איטית sin(t*5) על סוף השרברובין; code:src/game/h160/kit160.js:22 פעימת כפתור" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד ומובן לבן 8", "result": "pass", "evidence": "measure:profiles.phone.play.act.hint — לשון פשוטה 'גררו לחפור תעלה'" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:152 'שרברובין', 'נחוניא', 'שיחין' בלי תמונה מסבירה (השרברובין מוצגים רק כקו כחול אחרי הקשה); still:phone/05-play-early.jpg ריבועים צבעוניים בלי מקרא" },
+        { "test_he": "ההקשר מובן (איפה אני ומה זה)", "result": "fail", "evidence": "still:pc/07-play-early.jpg — הכותרת 'מפת המים סביב ירושלים' אבל הרשת מרחפת מעל עזרת הר הבית ולא נראית כמדרון או כשטח" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ומניפולציה", "result": "pass", "evidence": "still:phone/08-burst-end-1.jpg 'מושלם!' חיובי; אין קישורים בקוד המשחקון" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "תאי הרשת בטלפון בגודל 21.7px בלבד",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:126" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "האצבע של ילד מכסה 2–4 תאים. הוא רוצה לחפור תא אחד וחופר את השכן, או לוחץ ארוכות על תא לא נכון. במחשב התאים 56px, בטלפון פחות מחצי.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "בטלפון להגדיל את התאים ל-48px לפחות: להסתיר את פס ה-HUD העליון בזמן המשחקון, להוריד את גלולת ההוראה, או להקטין את הרשת ל-8×5 בטלפון.",
+      "retest_he": "צילום 800×360 ו-640×360: כל תא 48px ומעלה; הקשה על תא שכן לא נרשמת כתא הלא נכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה ארוכה לבור לא ניתנת לגילוי",
+      "dim": 7, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:148" }, { "type": "code", "ref": "src/game/h160/kit160.js:38" }, { "type": "measure", "ref": "profiles.phone.eventLog.inputCount=0 (הרובוט שיחק דרך המודל, אין הוכחה שילד מגיע לבור)" } ],
+      "child_impact_he": "ילד גורר תעלה, והכפתור 'גשם' כבוי. אין יד שמדגימה, אין טבעת שמתמלאת בזמן ההחזקה, וההבדל בין הקשה (חפירה) ללחיצה ארוכה (בור) הוא 0.4 שניה. ילד שמחזיק קצת לאט מקבל בור במקום תעלה ולא מבין למה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38 (רק טקסט, בלי יד; shared.md §5)",
+      "fix_he": "יד־רמז שמדגימה גרירה ואז החזקה; טבעת שמתמלאת על התא בזמן ההחזקה; או מחווה נפרדת וברורה לבור (למשל הקשה כפולה) עם הדגמה.",
+      "retest_he": "ילד תמים 9–10 בטלפון: מגיע לבור ראשון ולגשם ראשון עד הניסיון השלישי, בלי לקרוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ההוראה ארוכה (13 מילים ויותר) ומתכווצת מתחת ל-16px",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.play.act.hint" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" }, { "type": "code", "ref": "src/game/h160/act-lishkot4.js:152" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא קורא שלושה משפטים קטנים. ברמה 2 נוסף משפט עם 'שרברובין', והטקסט מתכווץ עוד (הערכה: 11px וגלישה מהגלולה).",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177 (כיווץ ההוראה לרוחב הגלולה)",
+      "fix_he": "הוראה לפי שלב, עד 5 מילים: 'גררו תעלה מלמעלה' → 'החזיקו: בור' → 'עכשיו: גשם!'. לא לכווץ מתחת ל-16px; לפצל במקום.",
+      "retest_he": "צילום כל שלב ברמות 1–3 בטלפון: שורה אחת, עד 5 מילים, 16px ומעלה, בתוך הגלולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'הגשם בא מכאן' מוסתר מתחת לגלולת ההוראה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:157 (y = 130-16 = 114)" }, { "type": "code", "ref": "src/game/h139/act3d.js:177 (הגלולה y 96–134)" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/07-hit.jpg (התווית נראית רק אחרי הסוף)" } ],
+      "child_impact_he": "המידע החשוב ביותר, מאיפה המים מגיעים, לא נראה בזמן המשחק. הילד לא יודע שהתעלה חייבת להתחיל בשורה העליונה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להזיז את הרשת מתחת לגלולה (A.hintY) או לצייר ענן וטיפות גשם אמיתיים מעל השורה העליונה.",
+      "retest_he": "צילום play-early בטלפון ובמחשב: סימן מקור הגשם נראה במלואו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה על הרשת חופרת שתי תעלות במקום זום",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:144" }, { "type": "code", "ref": "src/game/h139/act3d.js:108-113" }, { "type": "code", "ref": "src/game/h139/act3d.js:153 (שכבה h109-ui חוסמת את צביטת הבמאי, shared.md §2)" } ],
+      "child_impact_he": "ילד שמנסה להתרחק בצביטה הורס את התעלות שלו: כל אצבע חופרת או מוחקת תאים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "בשכבת act3d: אצבע שנייה תוך זמן קצר מבטלת את מהלך הראשונה ומעבירה את שתיהן לצביטה של הבמאי.",
+      "retest_he": "צביטה על הרשת: המצלמה מתרחקת ואף תא לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה מהירה משאירה חורים, וגרירה חוזרת מוחקת בשקט",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:147 (אין השלמת תאים בין שני אירועי תנועה)" }, { "type": "code", "ref": "src/game/h160/m-mayim.js:34 (תא חפור שנחפר שוב נמחק: 'fill' בלי אירוע וצליל)" } ],
+      "child_impact_he": "ילד מעביר אצבע מהר, נשאר תא לא חפור באמצע, והמים לא עוברים. או שהוא עובר שוב על התעלה כדי 'לחזק' אותה והיא נעלמת. הוא לא מבין מה קרה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להשלים את כל התאים בקו בין שני מגעים; גרירה רק חופרת, ומחיקה במחווה נפרדת עם צליל וסימן.",
+      "retest_he": "גרירה מהירה לאורך עמודה בטלפון: כל התאים חפורים; מעבר שני לא מוחק.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כישלון הגשם: הודעה קצרה בלי הסבר איפה המים נעצרו",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:149" }, { "type": "code", "ref": "src/game/h139/act3d.js:151 (הודעה נעלמת אחרי 1.4ש')" }, { "type": "code", "ref": "src/game/h160/act-lishkot4.js:149 rock → רק thud" } ],
+      "child_impact_he": "אחרי גשם שנכשל הילד רואה '0 מתוך 1 מלאים' לשנייה וחצי וכמה תאים שהפכו כחולים. אין מים זורמים, אין חץ למקום הפער. חפירה בסלע רק משמיעה צליל.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להנפיש את המים זורמים תא אחר תא ולעצור בפער עם סימן; בור יבש מקבל סימן 'אין מים'; סלע מראה ניצוץ וסדק קטן.",
+      "retest_he": "רצף פריימים סביב גשם שנכשל: רואים את המים נעצרים ואת הנקודה שצריך לחבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוגי הקרקע ומצב המים נבדלים רק בצבע, בלי מקרא",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:128 CELLC" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ריבועים חומים, חומים בהירים ואפורים. הילד לא יודע שאפור = סלע שאי אפשר לחפור ובהיר = אדמה רכה. ילד עם עיוורון צבעים לא מבחין בכלל.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "מרקם או סמל לכל סוג (אבנים לסלע, גרגרים לאדמה), ומים עם גלים ולא רק כחול.",
+      "retest_he": "צילום בגווני אפור: כל סוג תא מזוהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המונחים שיחין, שרברובין ונחוניא בלי תמונה, והרשת לא נראית כמפה סביב ירושלים",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:152" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "הכותרת מדברת על 'מפת המים סביב ירושלים', אבל הילד רואה לוח ריבועים מעל עזרת המקדש. 'שרברובין' מופיע רק כמילה בהוראה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "פתיחה של 2–3 שניות: נחוניא חופר בור לעולי הרגל במדרון; להציג את הרשת כמדרון אמיתי מחוץ לעיר; הקשה על סלע מראה את העורקים בציור ברור לפני שהמילה מופיעה.",
+      "retest_he": "ילד 9–10 מסביר במילים שלו מה הוא עושה ולמה, אחרי הסיבוב הראשון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור 'גשם' בפינת המסך, הרשת באמצע ורחוקה מהאגודלים",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:164" }, { "type": "code", "ref": "src/game/h139/act3d.js:71" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "בטלפון לרוחב הילד מחזיק בשתי ידיים: הרשת באמצע דורשת לשחרר יד. כפתור צד נוגד את הכלל 'נוגעים בעולם עצמו'.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:70-71 (פינות שמאל וימין לכל משחקוני act3d)",
+      "fix_he": "להוריד את הגשם בעולם: לגרור ענן מעל השורה העליונה, או הקשה על הענן עצמו.",
+      "retest_he": "בדיקה חיה בטלפון: כל הפעולות בלי לשחרר אחיזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ביטול מגע אחרי החזקה מניח בור לא רצוי",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" }, { "type": "code", "ref": "src/game/h160/act-lishkot4.js:148" } ],
+      "child_impact_he": "התראת מערכת או מחוות דפדפן באמצע החזקה משאירות בור שהילד לא ביקש.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "pointercancel יבטל את המהלך ולא יקרא ל-up.",
+      "retest_he": "ביטול מגע מדומה אחרי 0.5ש': אין בור חדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ה-HUD העליון קטנים: 10.5px ויעדים של 34–44px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.counts.smallTargets=12, smallEssentialText=12" }, { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font=10.5" } ],
+      "child_impact_he": "תוויות 'צוותים', 'היום', 'הפרויקט' קשות לקריאה בטלפון, והכפתורים צפופים (רווח 2px) וחופפים.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top)",
+      "fix_he": "בטלפון להסתיר את הפס העליון בזמן משחקון או להגדיל את התוויות ל-12px והיעדים ל-48px.",
+      "retest_he": "מדידת hud בטלפון: אפס smallText ואפס חפיפה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הניסיון החוזר מיידי ובלי עונש: אחרי גשם שנכשל ממשיכים לחפור, והתעלות הרטובות נצבעות כחול (m-mayim.js:43-53). 'מושלם!' המלא מופיע רק בסוף (phone/08-burst-end-1.jpg).",
+    "worst": "בטלפון זה לוח של ריבועים בגודל 21.7px עם הוראה של 13 מילים, ולבור צריך לחיצה ארוכה שאף אחד לא מדגים. ילד בן 9 יגרור, יראה כפתור כבוי, ויתקע.",
+    "prototype": "רשת דו־ממדית צבועה שמרחפת מעל הר הבית, בלי מים זורמים, בלי מקרא ובלי קשר נראה למפה סביב ירושלים.",
+    "needs_live": [
+      "האם ילד 9–10 מגלה לבד את הלחיצה הארוכה לבור",
+      "דיוק גרירה של אצבע על תאים של 20px בטלפון אמיתי",
+      "נוחות אגודלים: הרשת במרכז והכפתור בפינה",
+      "האם גרירה מהירה מדלגת על תאים במכשיר אמיתי",
+      "צליל ורטט בכישלון ובהצלחה (עוצמה)",
+      "רמות 2 ו-3 לא צולמו (measure:levels skipped: row time budget): אורך ההוראה, המילה שרברובין, דרך עולי הרגל",
+      "איך הילד מגיע לתחנה מהפתיחה (measure:ready.signal=timeout)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בור בסוף השרברובין 'מתמלא ממעיין' מוצג כעובדה ('מעיין מהשרברובין!'), והקוד עצמו מסמן אותו [מח] המחשה",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; ירושלמי שקלים ה, א (לפי הערת הקוד m-mayim.js:3)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (לחפור תעלות ובורות ולהוריד גשם), אבל בטלפון היא כמעט לא שמישה לילד: תאים של 21.7px, הוראה של 13 מילים שמתכווצת, ולחיצה ארוכה לבור בלי הדגמה. 'הגשם בא מכאן' מוסתר, הצבעים בלי מקרא, וכישלון הגשם לא מראה איפה המים נעצרו. לא מאושר."
+}

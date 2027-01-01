@@ -1,0 +1,122 @@
+{
+  "row": "b162:b164=chaluka1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:167-172 (מהירות וסיבוב הגרירה מגדילים נדנוד, אגודל שני מייצב, נדנוד מלא = החלה מחליקה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/07-end-budget.jpg, still:pc/08-play-mid.jpg (שורת הכלל של הלוח, 13px, נכתבת מתחת לפס ההוראה ולתווית ה-HUD ונקראת כבליל; code:src/game/h162/act-shabbat.js:200 מול src/game/h139/act3d.js:177 שניהם ב-y=96)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:153 (VSAFE 0.9 רוחב מסך לשנייה: גרירה איטית לעולם לא מחליקה; האסטרטגיה המנצחת היא פשוט לאט). code:m-shabbat.js:177-180 (חלוקה שגויה אפשרית רק לקבוצה מלאה, והקבוצה המלאה מורידה ידיים: התשובה מוצגת)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסיום)" },
+        { "test_he": "אין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:163,165 (12 חלות, שתיים בכל נשיאה = 6 נשיאות זהות באותה מחווה ברמה 1)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (אין קלט אמיתי ביומן); בקוד pick משמיע pop מיד: code:src/game/h162/act-shabbat.js:176" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:188,210-211 (רק החזרה של 0.32 שנ' לשולחן אחרי 'אין ידיים', בלי נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:188 (starPop) + :209 (החלות מופיעות בעיגול, היד יורדת); אין רטט בהצלחה" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:180 (הניקוד ניתן רק פעמיים בסוף, בשלוש מדרגות גסות; כל מסירה בודדת היא בינארית ונשמעת אותו דבר)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק ב-perfect ו-3 כוכבים, בסוף)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים); הודעת ההחלקה A.pop ב-y=164 קרובה לשולחן: code:src/game/h162/act-shabbat.js:191" }
+      ] },
+    "3": { "score": 1, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h162/kit162.js:16-22 (loaf = מלבן מעוגל ושני עיגולים על קנבס 2D); code:src/game/h162/act-shabbat.js:201 (שולחן הזהב = rr צהוב); still:pc/08-play-mid.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הזהב הוא מילוי צהוב שטוח, הלחם מילוי כתום שטוח)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:205 (הקבוצות = עיגולים שקופים עם מסגרת צבע); still:phone/07-end-budget.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (חלה, שולחן ואנשים מזוהים כאיור, לא כחפץ בעולם)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h162/voice162.js:59 (person = ציור קנבס 2D) נקרא ב-act-shabbat.js:208; אין kohenMesh באקט הזה (act-shabbat.js:171); still:pc/08-play-mid.jpg" }
+      ] },
+    "8": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:155-159 (רק מספר הקבוצות והמכסות משתנה; פרמטרי הנשיאה CH זהים בכל הרמות: m-shabbat.js:153). כלל המקור משתנה, המיומנות לא" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:200 (משפט הכלל מוצג רק ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:177-178 (טעות לא מענישה, החלות חוזרות; אין טיימר)" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:176 (pop בלקיחה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:188 (starPop במסירה)" },
+        { "test_he": "צליל למושלם נבדל", "result": "unknown", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect של המערכת; הצליל עצמו לא נבדק)" },
+        { "test_he": "צליל לטעות ייחודי", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:188,192 ('ui' כללי לקבוצה בלי ידיים; thud להחלקה; אין צליל אזהרה בזמן שהערימה מתנדנדת)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:173,193 (fanfare במסירת המפתחות, chime בכניסה לשלב המפתחות)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess (אין מנגנון הגבלה בקוד האקט; דורש האזנה)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (שכבת הסאונד המשותפת לא נבדקה כאן)" }
+      ] },
+    "14": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא אישי, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:168 + m-shabbat.js:161-163 (n, מספר הביקור, מועבר ולא משמש; ביקור חוזר באותה רמה זהה לגמרי); code:m-shabbat.js:184 (out = רק sit, שום דבר לא נשאר בעולם)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין מסך סיום)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "כל המשחקון הוא ציור שטוח על קנבס: שולחן צהוב, חלות מלבניות, עיגולים ואנשי מקל", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/kit162.js:16-22" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:201-209" }, { "type": "code", "ref": "src/game/h162/voice162.js:59" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "הילד לא רואה את שולחן הזהב באולם ולא כהנים אמיתיים. הוא רואה מדבקה צהובה ועליה ציורי לחם, ובצדדים אנשי נייר. נראה כמו משחק דפדפן ישן, לא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h162/kit162.js:16 (loaf) ו-src/game/h162/voice162.js:59 (person): משמשים את כל אקטי גל 6",
+      "fix_he": "לבנות את שולחן הזהב, החלות והקבוצות כחפצים ודמויות בתלת־ממד במקום שלהם באולם (CHL.table), ולשאת את החלות בעולם עם הדמויות מהסט החדש.",
+      "retest_he": "צילום אמצע משחק: שולחן זהב תלת־ממדי, חלות עם נפח, כהנים מהסט החדש מושיטים ידיים; בקוד אין loaf/person על הקנבס.", "needs_live": false },
+    { "title_he": "המצלמה מצלמת קיר ריק: העולם מאחורי הציור לא מראה את השולחן ולא את האולם", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "still", "ref": "pc/09-end-budget.jpg" }, { "type": "code", "ref": "src/game/world/grid.js:2452" } ],
+      "child_impact_he": "חצי מסך אפור וחצי כחול באלכסון. אין שום רמז איפה אני במקדש. זה נראה כמו מסך שבור.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/world/grid.js:2452 (cam של chaluka)",
+      "fix_he": "לכוון את המצלמה כך שהשולחן באולם ושני צידי החלוקה בתוך הפריים, ולוודא שיש שם מבנה בנוי בשלב הזה.",
+      "retest_he": "צילום פתיחה ואמצע: רואים את האולם ואת השולחן, לא משטח ריק.", "needs_live": false },
+    { "title_he": "משפט הכלל של הלוח ברמה 1 נכתב על פס ההוראה ועל תווית ה-HUD ונקרא כבליל", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:200" }, { "type": "code", "ref": "src/game/h139/act3d.js:177" }, { "type": "measure", "ref": "profiles.phone.dom.controls: gm-pill 'עד כאן בנוי המשחק' box [231,58,338,38]" } ],
+      "child_impact_he": "המשחקון נקרא 'לפי הלוח', אבל את הלוח אי אפשר לקרוא: שלוש שורות טקסט זו על זו. הילד לא יודע למה שש ושש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177 (פס ההוראה ב-y=96 קבוע לכל האקטים)",
+      "fix_he": "להזיז את שורת הכלל אל הלוח עצמו בעולם, או מתחת לפס ההוראה, ולהסתיר את תווית 'עד כאן בנוי' בזמן אקט.",
+      "retest_he": "צילום טלפון 800×360 ו-640×360: שורת הכלל קריאה ואינה חופפת שום טקסט.", "needs_live": false },
+    { "title_he": "ההחלטה ההלכתית לא בידי הילד: הקבוצה מראה כמה ידיים היא צריכה, וקבוצה מלאה פשוט לא מקבלת", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:206-208 (מספר הידיים המושטות = want-got)" }, { "type": "code", "ref": "src/game/h162/m-shabbat.js:177" } ],
+      "child_impact_he": "לא צריך לקרוא את הלוח. נותנים למי שמושיט יד עד שאין ידיים. אין רגע של 'אה, היום עשר ושתיים'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "שכל הקבוצות יושיטו ידיים תמיד, והחלוקה תיבדק בסוף מול הלוח (מעט מדי או יותר מדי נראה בעולם ומתוקן), או שהילד יקבע קודם כמה לכל צד.",
+      "retest_he": "ברמה 3: ילד שנותן 6 ו-6 מקבל תוצאה שגויה שנראית, ולא חסימה שקטה.", "needs_live": false },
+    { "title_he": "הנשיאה בלי אתגר: גרירה איטית לעולם לא מחליקה, ואותה מחווה חוזרת 6 פעמים", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:153 (VSAFE 0.9)" }, { "type": "code", "ref": "src/game/h162/m-shabbat.js:167-169" }, { "type": "code", "ref": "src/game/h162/m-shabbat.js:163,165" } ],
+      "child_impact_he": "אחרי נשיאה אחת הילד מבין: לאט ובקו ישר וזהו. חמש הנשיאות הבאות הן אותה תנועה בלי מתח.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת לנשיאה מכשול אמיתי (מעבר בין כהנים, דרך מתעקלת סביב השולחן, ערימה גבוהה יותר ברמות 2–3), ולקצר את הכמות או לגוון את הצעדים.",
+      "retest_he": "בקוד: פרמטרי הנשיאה תלויים ברמה, ויש מסלול שמחייב סיבוב מבוקר.", "needs_live": true },
+    { "title_he": "במחשב אין אגודל שני: הייצוב שההוראה מבקשת לא אפשרי בעכבר", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:175,177,185" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:197 (ההוראה: 'האגודל השני מייצב מלמעלה')" } ],
+      "child_impact_he": "שחקן מחשב קורא הוראה שהוא לא יכול לבצע, ומקבל ניקוד ערימה נמוך יותר בלי אשמתו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js (מחוות שתי אצבעות בכל אקטי שני האגודלים)",
+      "fix_he": "במחשב: מקש רווח או כפתור ימני מייצבים, וההוראה מתחלפת לפי סוג הקלט.",
+      "retest_he": "במחשב: לחיצה על רווח בזמן נשיאה מורידה את הנדנוד; ההוראה במחשב לא מזכירה אגודל.", "needs_live": false },
+    { "title_he": "הרמות משנות רק מספרים: אותה נשיאה ואותה מחווה ברמות 1–3", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/m-shabbat.js:155-159" }, { "type": "code", "ref": "src/game/h162/m-shabbat.js:153" }, { "type": "measure", "ref": "levels[*].skipped='row time budget'" } ],
+      "child_impact_he": "ברמה 3 עושים אותו דבר כמו ברמה 1, רק לצד אחד עשר ולשני שתיים. אין מיומנות חדשה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לכל רמה צעד חדש: למשל ברמה 2 ארבע קבוצות ממשמרות שונות שצריך לזהות לפי החגורה, ברמה 3 ערימה גבוהה ודרך צרה.",
+      "retest_he": "צילומי רמות 2 ו-3 שמראים מצב שונה, ובקוד פרמטר מיומנות שתלוי ברמה.", "needs_live": false },
+    { "title_he": "אין סיבה לחזור: ביקור חוזר זהה ושום דבר לא נשאר בעולם", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:168" }, { "type": "code", "ref": "src/game/h162/m-shabbat.js:161-163,184" } ],
+      "child_impact_he": "בפעם השנייה הכול בדיוק אותו דבר, ואחרי הסיום העולם לא השתנה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להשתמש במספר הביקור (n) כדי להעלות קושי או לשנות את מצב הלוח, ולהשאיר את החלות בידי הקבוצות בעולם.",
+      "retest_he": "ביקור שני מראה לוח אחר או ערימה קשה יותר; אחרי הסיום רואים את החלוקה בעולם.", "needs_live": false },
+    { "title_he": "צליל הטעות כללי ואין צליל אזהרה לפני החלקה", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:188 ('ui')" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:185,210-211 (הנדנוד רק בתמונה)" } ],
+      "child_impact_he": "הילד שומע קליק של תפריט כשנתן למקום הלא נכון, ולא שומע את הערימה מתנדנדת עד שהיא נופלת.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל ייחודי ל'אין ידיים', וחריקה עדינה שעולה עם הנדנוד.",
+      "retest_he": "בקוד: שמות צלילים נפרדים לטעות ולנדנוד; בהאזנה: נשמעים ומובחנים.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "רעיון הערימה החיה (מהירות וסיבוב מנדנדים, אגודל שני מייצב) הוא מכניקה פיזית אמיתית, והכישלון רך: החלות חוזרות לשולחן בלי עונש.",
+    "worst": "את הלוח אי אפשר לקרוא, ובכל מקרה לא צריך: הידיים המושטות נותנות את התשובה. המשחקון 'לפי הלוח' לא בודק את הלוח.",
+    "prototype": "הכול ציור קנבס שטוח מעל מצלמה שמצלמת קיר ריק: שולחן צהוב, חלות מלבניות, עיגולים ואנשי נייר. אין כהן ואין אולם.",
+    "needs_live": [ "האם ייצוב באגודל שני נוח בטלפון באמת", "האם סף ההחלקה מורגש ומאתגר או שלא מחליקים אף פעם", "עוצמת הצלילים והבחנה ביניהם", "האם ילד ירצה לשחק שוב", "מסך הסיום ו'מושלם' (הרובוט לא הגיע לסוף)", "רמות 2 ו-3 (לא צולמו)" ]
+  },
+  "sources_flags": [
+    { "claim_he": "ברמה 2 'כל המשמרות שוות' מוצג כארבע קבוצות של שלוש חלות. במשנה כל עשרים וארבע המשמרות חולקות; ייצוג בארבע קבוצות הוא פישוט שלא מסומן כהמחשה.", "rule_or_source": "סוכה ה, ז: \"בשלשה פרקים בשנה היו כל המשמרות שוות... בחילוק לחם הפנים\"; כלל 37: מה שאין לו מקור מסומן 'המחשה'", "verified": false },
+    { "claim_he": "מסירת המפתחות וברכת 'מי ששיכן את שמו בבית הזה' מוצגות בלי מקור בקוד; הברכה כנראה מברכות יב ע\"א (משמר יוצא למשמר נכנס), המפתחות בלי מקור.", "rule_or_source": "כלל 37: כל טענה עם מקור; act-shabbat.js:194, m-shabbat.js:182 ('[מח]')", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "יש כאן גרעין מכני טוב (ערימה שמתנדנדת לפי מהירות וסיבוב), אבל ההחלטה ההלכתית עצמה לא בידי הילד והנשיאה האיטית תמיד בטוחה. כל המשחקון הוא ציור קנבס שטוח מעל מצלמה שמצלמת קיר ריק, ושורת הכלל של הלוח לא קריאה. לא מאושר."
+}

@@ -1,0 +1,180 @@
+{
+  "row": "ulam:stage=1kela",
+  "reviewer": "C",
+  "itemType": "hall",
+  "scores": {
+    "1": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (זווית וכוח) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:223-242 (משיכה עד 110px, כיוון הפוך, עוצמה min(1,d/110))" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:504-519 (באנר פתיחה 2.6 ש' עם שם ושורת יעד) + still:pc/07-play-early.jpg (לוח 'מטרות 0/2' עם סמלי הקסדות)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/ulam/kela/levels.js:94-101 (רגיל/טוב/מושלם לפי מספר אבנים) + code:src/game/ulam/kela/index.js:44 (ניקוד פנימי לשיא)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:252 ('התחל מחדש' בהשהיה) + code:src/game/ulam/chain.js:100 ('שוב!' בסוף) + code:src/game/ulam/index.js:243" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת", "result": "fail", "evidence": "code:src/game/ulam/kela/model.js:22 (DECIDE_MAX=360: אחרי האבן האחרונה עד 6 ש' המתנה עד הכרעה; 1.1 ש' בין אבנים מוצדק במכניקה)" },
+        { "test_he": "האם ילד ירצה שוב", "result": "unknown", "evidence": "guess (דורש בדיקה חיה)" }
+      ]
+    },
+    "2": {
+      "score": 8,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.phone.eventLog.inputs[1].firstFeedback.dWallMs=1 (rope + רטט 6) ; profiles.pc.eventLog.inputs[1].firstFeedback.dWallMs=0" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/ulam/kela/model.js:22 (READY=66 צעדים, אבן אחת באוויר כמו ב-Angry Birds) + view.js:24 (עצירת פגיעה 120ms בלבד)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:130-147 (טבעת וזום על המטרה, ✓ בלוח, חותמת 'נפל!' +5,000, ניצוצות, צליל chime עולה, רטט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:184,533 (הבזק לבן-זהב וצליל perfect רק במושלם) + code:src/game/ulam/chain.js:28,62 (מסך מלא רק למושלם)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/ulam/chain.js:28" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} ; הרובוט לא הפיל אף מטרה (still:phone/07-end-budget.jpg 0/2), אין רצף פריימים של פגיעה" }
+      ]
+    },
+    "3": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/ulam/kela/art.js:251-268 (אבן = עיגול עם מעבר צבע רדיאלי, ציור קנבס 2D; אין תלת-ממד באולם בכוונה, shared.md §8) + still:pc/07-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "pass", "evidence": "code:src/game/ulam/kela/art.js:114-141,169-176 (ashlar / cedar / clayBrick / jarShape) + art.js:190 (ארד לקסדות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "pass", "evidence": "still:pc/07-play-early.jpg (רקע מחצבה מצויר, קסדות על מוטות, סלע הקולע)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (קסדות, קולע ואבן נקראים; קסדה כ-22px)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/ulam/kela/art.js:270-287 (הקולע בנוי ממלבנים ועיגול, רק הכף זזה) + still:pc/07-play-early.jpg" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות מאוחרות מוסיפות כלל או מיומנות", "result": "pass", "evidence": "code:src/game/ulam/kela/levels.js:10-38 (חרס+שלישייה מ-5, גזית+כבדה מ-9, מהירה מ-13, נקודות חולשה מ-17, גלית ב-25) + view.js:25-30 (כרטיסי 'חדש')" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:359,363 (קשת תצוגה עד הקרקע בשלבים 1-4, רק 45 צעדים משלב 5)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/ulam/kela/levels.js:43-69 (CAL: שיעור ניצחון של הבוט 0.76-1 בכל שלב; בוט בלבד)" },
+        { "test_he": "הקושי (גם של 'מושלם') עולה לאורך השלבים", "result": "fail", "evidence": "code:src/game/ulam/kela/levels.js:47,50,52,59 (wP: שלב 5 0.83, 8 0.78, 10 0.76, 17 0.83 מול 15 0.12, 16 0.28)" },
+        { "test_he": "ההבדל בין הרמות נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (צולם רק שלב 1)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:221 (rope) + measure:profiles.phone.eventLog.sounds (rope ב-touch)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:145 (chime עם combo עולה)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:184 (perfect) + chain.js:131 (fanfare)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:238 (sfx('no') לא קיים בערכה ואין לו כינוי: שקט) + code:src/game/ulam/base.js:82-87" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:169,187 (fanfare / fail→m3fail)" },
+        { "test_he": "צליל ייחודי לכל פעולה מרכזית (שבירה, יכולת)", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:126-127 (crack-clay / crack-stone שקטים) + view.js:155 (wind → win3, צליל ניצחון באמצע מעוף); code:src/game/ulam/base.js:82" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: thud רק על פגיעת אבן קלע (view.js:122); קריסת מבנה עם הרבה שברים לא נבדקה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/ulam/base.js:93-100 (השתקה מהגדרות המשחק)" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/ulam/kela/index.js:23-29 (25 שלבים שנפתחים) + index.js:44 (שיא אישי בניקוד) + chain.js:115 (רצף מושלם)" },
+        { "test_he": "רואים שיפור", "result": "pass", "evidence": "still:pc/01-open.jpg (כוכבים לכל שלב במפת השלבים) + view.js:451-470 (פס רגיל/טוב/מושלם)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/ulam/kela/index.js:3-4 (המשחק מחזיר ציון בלבד; שום דבר לא נבנה או נשמר בעולם)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שבירת גוש אבן או חרס שקטה: שמות הצלילים לא קיימים בערכה",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:126-127 (sfx('crack-clay'), sfx('crack-stone'))" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82-89 (ALIAS לא מתאים, sfx חוזר בשקט)" },
+        { "type": "code", "ref": "src/game/audio.js:606 (has = רק מפתחות KIT; יש 'crack' ו-'shatter' אבל לא 'crack-stone')" }
+      ],
+      "child_impact_he": "הילד שובר גוש גזית אחרי שלוש פגיעות ולא שומע כלום. גם 'משוך ימינה' (no), פתיחת שלב (start) והשהיה שקטים. הרגע הכי מספק במשחק שבירה חסר צליל.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:84",
+      "fix_he": "למפות crack-stone ל-shatter, crack-clay ל-crack, no ל-m3bad, start ל-m3start; ובשכבת האולם לרשום אזהרה בפיתוח על שם צליל שלא נמצא.",
+      "retest_he": "לשבור גוש אבן וכד חרס ולבדוק ביומן הצלילים שנוגן צליל לכל אחד; לבדוק את שאר משחקי האולם לשמות שקטים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשת 'מהירה' באוויר מנגנת צליל ניצחון",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:155 (sfx('wind'))" },
+        { "type": "code", "ref": "src/game/ulam/base.js:82 (/win|done|good/ תופס את 'wind' → win3)" }
+      ],
+      "child_impact_he": "משלב 13 כל הקשה על האבן המהירה מנגנת את מנגינת הניצחון באמצע הזריקה. הילד שומע 'ניצחת' לפני שקרה משהו, והצליל של סוף השלב מאבד משמעות.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/ulam/base.js:82",
+      "fix_he": "לעגן את הביטויים ב-ALIAS לשם מלא (^win$ וכו'), ולמפות wind לצליל whoosh או swoosh.",
+      "retest_he": "שלב 13: הקשה באוויר, ביומן הצלילים לא מופיע win3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקולע הוא בובת נייר ממלבנים שלא זורקת בגוף",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/art.js:270-287 (רגליים, גוף ויד = fillRect וקו; רק הכף זזה)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "כל שאר המסך מצויר יפה, והדמות היחידה נראית כמו סקיצה. בזמן הזריקה הגוף לא נמתח ולא מסתובב, ולכן אין תחושת כוח בזריקה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/ulam/kela/art.js:270",
+      "fix_he": "לצייר קולע עם יד אחורית שנמתחת לפי עוצמת המשיכה, סיבוב כתף ב-240ms של הסחרור וגוף שנשען קדימה בשחרור.",
+      "retest_he": "רצף פריימים של משיכה וזריקה: היד והגוף משנים תנוחה לפי המשיכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'מושלם' קל מאוד בשלבים מאוחרים: עקומת הקושי לא עולה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/levels.js:47,50,52,59 (wP 0.83 / 0.78 / 0.76 / 0.83 בשלבים 5, 8, 10, 17)" },
+        { "type": "code", "ref": "docs/specs/mischakei-beinayim-gal-2-he.md:189 (רצועות מושלם: קבוצה 2 25-50%, קבוצה 5 10-20%)" }
+      ],
+      "child_impact_he": "שלב 17 (נקודות חולשה) נותן 'מושלם' ב-83% מהניסיונות, יותר משלבים 15-16 (12% ו-28%). הילד מקבל מסך מושלם בלי מאמץ בדיוק כשהמשחק אמור להקשות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בשלבים שבהם G=2 מכריח P=1: להוסיף מטרה או להזיז אותה כך שזריקה אחת לא מפילה הכול, או להוסיף מטרה שנייה מאחורי מחסה. לכייל מחדש עד שהרצועות נשמרות.",
+      "retest_he": "להריץ כיול: wP בכל שלב בתוך רצועת הקבוצה, ולא יורד בין קבוצה לקבוצה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחק לא משאיר דבר בעולם ולא קשור לבנייה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/index.js:3-4 (המשחק מחזיר ציון בלבד)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (מסך מחצבה נפרד, בלי ההר והמקדש)" }
+      ],
+      "child_impact_he": "הילד מנפץ אבני גזית וכדים במחצבה, ואין לזה שום עקבה בהר הבית. הסיבה לחזור היא רק כוכבים ושיא, לא משהו שנבנה.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/ulam/base.js:42",
+      "fix_he": "לתת לכל שלב שעבר תוצאה בעולם (למשל אבן קלע במחסן הצוותים או מטרת אימון שעומדת במחצבה של ההר), או לאשר מחדש עם בעל המשחק שהאולם פטור מכללים 7, 36 ו-55.",
+      "retest_he": "אחרי שלב: זום החוצה בעולם ורואים את התוצאה; או החלטה כתובה של בעל המשחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המתנה של עד 6 שניות אחרי האבן האחרונה לפני 'האבנים נגמרו'",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/model.js:22 (DECIDE_MIN=132, DECIDE_MAX=360 צעדים)" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:210 (הקשה מקצרת רק אחרי שההכרעה כבר נפלה)" }
+      ],
+      "child_impact_he": "כשמבנה עוד מתנדנד אחרי החטאה אחרונה, הילד מחכה בלי שום דבר לעשות עד שהמשחק מחליט.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כשאין אבנים ואף מטרה לא זזה בחצי שנייה האחרונה, להכריע מוקדם; או להראות שעון חול קטן 'בודקים...'.",
+      "retest_he": "למדוד ביומן האירועים את הזמן מהיציאה האחרונה ועד מסך הכישלון בהחטאה ברורה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה: אותה פעולת יד כמו ב-Angry Birds (משיכה לאחור ושחרור) עם פיזיקה אמיתית, ארבעה סוגי אבנים עם יכולת בהקשה, חומרים עם חוזק, ותור קבוע שהוא חלק מהחידה. 25 שלבים שכל קבוצה מוסיפה כלל.",
+    "worst": "שכבת הצליל: שבירת אבן וחרס שקטה, והקשת האבן המהירה מנגנת צליל ניצחון. וגם 'מושלם' קל מאוד בכמה שלבים מאוחרים.",
+    "prototype": "הקולע: דמות ממלבנים בלי תנועת זריקה, ליד רקע מצויר ברמה גבוהה.",
+    "needs_live": [
+      "תחושת המשיכה והשחרור באגודל בטלפון, והאם הקשת נקראת",
+      "קצב: 1.1 ש' בין אבנים, עצירת הפגיעה 120ms, ההמתנה בסוף",
+      "האם חותמות 'נפל!' והבאנרים מסתירים את המבנה בזמן קריסה",
+      "עוצמת הצלילים והצטברותם בקריסה גדולה",
+      "כיול הבוט מול ילד אמיתי (הבוט סוטה ב-±2° בלבד)",
+      "האם ילד ירצה שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מכניקה טובה ועמוקה, העתקה ישירה ומכוילת של Angry Birds, עם רמות שמוסיפות כלל ופידבק פגיעה עשיר. לא מאושר: צלילים מרכזיים שקטים או שגויים, קולע שנראה כמו סקיצה, 'מושלם' קל מדי בשלבים מאוחרים, ושום תוצאה לא נשארת בעולם."
+}

@@ -53,6 +53,7 @@ export function makeTapuach(o = {}) {
   };
   for (const [x, y] of SPOTS) M.h[y * G + x] = 0;
   M.total = M.h.reduce((a, b) => a + b, 0);
+  M.sweep = lv === 1; M.waves = 0;   // (27.12: at the first level a stroke carries the ash all its way, and never past the middle: about ten good strokes)
   const emit = (e) => { M.events.push(e); return e; };
   const add = (k, why) => { if (o.scoreless) return; M.pts += k; emit({ k: 'score', grade: k >= 40 ? 'gold' : k >= 20 ? 'good' : 'ok', n: k, why }); };
   // ── part 1 ──
@@ -73,7 +74,7 @@ export function makeTapuach(o = {}) {
     M.phase = 'cone'; return 'packDone';
   }
   // ── part 2 ──
-  const idx = (x, y) => y * G + x, inF = (x, y) => x >= 0 && y >= 0 && x < G && y < G;
+  const SHARE = lv === 1 ? 0.7 : 0.86, idx = (x, y) => y * G + x, inF = (x, y) => x >= 0 && y >= 0 && x < G && y < G;
   const isSpot = (x, y) => SPOTS.some(([a, b]) => a === x && b === y);
   M.at = (x, y) => (inF(x, y) ? M.h[idx(x, y)] : 0);
   function moveAsh(x, y, nx, ny, amt) {
@@ -99,7 +100,8 @@ export function makeTapuach(o = {}) {
    *  of it (a short, soft stroke 0.35 … a long one 0.8: the act reads it from the swipe's length) */
   M.swipe = (path, dx, dy, k = 0.8) => {
     if (M.phase !== 'cone' || M.done) return null;
-    dx = Math.sign(dx); dy = Math.sign(dy); if (!dx && !dy) return null;
+    dx = Math.sign(dx); dy = Math.sign(dy); if (!dx && !dy) return null; M.waves++;
+    if (M.sweep) return sweep(path, dx, dy);
     const seen = new Set(); let carried = 0, aval = false;
     for (const [x, y] of path) {
       const key = x + ',' + y; if (seen.has(key) || !inF(x, y)) continue; seen.add(key);
@@ -119,13 +121,23 @@ export function makeTapuach(o = {}) {
     if (coneOk()) finishCone();
     return aval ? 'avalanche' : 'wave';
   };
+  /** level 1: the cells under the stroke, in its order; each one's ash goes on to the next, up to the middle line */
+  function sweep(path, dx, dy) {
+    const c = (G - 1) / 2, by = new Map(); for (const [x, y] of path) if (inF(x, y)) by.set(x + ',' + y, [x, y]);
+    const at = (x, y) => (x - c) * dx + (y - c) * dy, L = [...by.values()].sort((a, b) => at(a[0], a[1]) - at(b[0], b[1])); let carried = 0;
+    for (const [x, y] of L) { if (at(x, y) >= 0) break; const amt = M.h[idx(x, y)] * 0.9; if (amt <= 0.005 || isSpot(x + dx, y + dy)) continue; moveAsh(x, y, x + dx, y + dy, amt); carried += amt; }
+    relax(); dirtyCheck(); emit({ k: 'wave', carried, aval: false }); if (coneOk()) finishCone(); return 'wave';
+  }
+  /** how much of the apple stands (0..1), and the fullest cell far from the middle (where the next stroke should begin) */
+  M.progress = () => (M.done ? 1 : Math.min(0.99, 0.5 * Math.min(1, M.centre() / M.target) + 0.5 * Math.min(1, M.coneShare() / SHARE)));
+  M.edge = () => { const c = (G - 1) / 2; let b = [1, c], v = -1; for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const q = M.h[idx(x, y)] * (x === c || y === c ? 1.5 : 1) * Math.max(Math.abs(x - c), Math.abs(y - c)); if (Math.max(Math.abs(x - c), Math.abs(y - c)) > 2 && q > v) { v = q; b = [x, y]; } } return b; };
   function slope(x, y) { let lo = 1e9; for (const [ex, ey] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) lo = Math.min(lo, M.at(x + ex, y + ey)); return M.at(x, y) - lo; }
   function moveAshRaw(x, y, amt) { if (!inF(x, y)) { M.spilled += amt; emit({ k: 'spill', amt }); return; } M.h[idx(x, y)] += amt; }
   function dirtyCheck() { const d = SPOTS.some(([x, y]) => M.h[idx(x, y)] > 0.05); if (d && M.clean) emit({ k: 'dirty' }); M.dirty = d; if (d) M.clean = false; }
   M.isDirty = () => SPOTS.some(([x, y]) => M.h[idx(x, y)] > 0.05);
   M.centre = () => { const c = (G - 1) / 2; return M.h[idx(c, c)]; };
   M.coneShare = () => { const c = (G - 1) / 2; let core = 0, all = 0; for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const v = M.h[idx(x, y)]; all += v; if (Math.max(Math.abs(x - c), Math.abs(y - c)) <= TAP.CORE + 1) core += v; } return all ? core / all : 0; };
-  function coneOk() { return M.centre() >= M.target && M.coneShare() >= 0.86 && !M.isDirty(); }
+  function coneOk() { return M.centre() >= M.target && M.coneShare() >= SHARE && !M.isDirty(); }
   function finishCone() {
     const spill = M.spilled / Math.max(0.001, M.total);
     add(spill <= TAP.SPILL_OK ? 40 : spill <= 0.12 ? 20 : 10, 'spill');

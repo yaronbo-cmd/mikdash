@@ -1,0 +1,301 @@
+--- a/src/game/h109/director.js
++++ b/src/game/h109/director.js
+@@ -73,2 +73,3 @@
+ import { lvNote } from '../h151/lvnotes.js';   // ── h151 ── (rule 67 r2: what is new at this level, from each stage's spec) ── /h151 ──
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ export function createH109Director(o) {
+@@ -1063,2 +1064,3 @@
+     M.done({ ...res, stars, loss: lossNow });   // ── h125 ── (the points the act's damage cost — the score's −N — in its result too) ── /h125 ──
++    if (KELIM && ACTS.__frame) call(ACTS.__frame, 0.6, X);   // ── tzevet-1 ── (K1-82: the world draws its own copy at once, not at its next half-second tick)
+     const repUp = REP.on ? repEnd(m, stars) : false;
+--- a/src/game/h129/world.js
++++ b/src/game/h129/world.js
+@@ -20,2 +20,3 @@
+ import { framesGoneIn } from '../h111/world.js';   // (round 5: stage 02's frame in the hall goes with it)   // (round 4: stage 04's gate:moked pieces go with the hall)
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -115,3 +116,3 @@
+   const m = new X.THREE.Mesh(X.props.geo.box, mat), dz = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dz, dy);
+-  m.scale.set(d, L, w); m.position.set(x0 + d / 2, (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2); m.rotation.x = -Math.atan2(dz, dy); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
++  m.scale.set(d, L, w); m.position.set(x0 + d / 2, (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2); m.rotation.x = (KELIM ? 1 : -1) * Math.atan2(dz, dy); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+ }
+--- a/src/game/h131/finale.js
++++ b/src/game/h131/finale.js
+@@ -27,2 +27,3 @@
+ import { LOOK_RING_K } from '../world/look.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -296,3 +297,3 @@
+     const ropeM = new T.MeshStandardMaterial({ color: '#7A5A32', roughness: 0.95 });
+-    const ropes = []; for (let i = 0; i < NK.PULLN; i++) { const r = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 1, 6), ropeM); r.visible = false; root.add(r); ropes.push(r); }
++    const ropes = []; for (let i = 0; i < NK.PULLN; i++) { const r = new T.Mesh(new T.CylinderGeometry(KELIM ? 0.06 : 0.1, KELIM ? 0.06 : 0.1, 1, 6), ropeM); r.visible = false; root.add(r); ropes.push(r); }
+     const UPV = new T.Vector3(0, 1, 0), RV = new T.Vector3(), RA = new T.Vector3(), RB = new T.Vector3();
+--- a/src/game/h133/kevesh.js
++++ b/src/game/h133/kevesh.js
+@@ -22,2 +22,3 @@
+ import { createGang, createBeat } from '../h109/kit.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -120,3 +121,3 @@
+       const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); rope.visible = L > 0.4;
+-      rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(1, 1, L); rope.lookAt(b[0], b[1], b[2]);
++      rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.scale.set(KELIM ? 0.06 : 1, KELIM ? 0.06 : 1, L); rope.lookAt(b[0], b[1], b[2]);
+       // the lime bed (level 3): darkens from its edges inward over 12 s
+--- a/src/game/h133/malben.js
++++ b/src/game/h133/malben.js
+@@ -23,2 +23,3 @@
+ import { createGang, createBeat } from '../h109/kit.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -114,3 +115,3 @@
+         const [x, z] = toW(...SM[k]), w = crew[k] && crew[k][0], a = [x, y, z], b = w && w.a ? [w.a.x, (w.a.fixedY || F) + 1.3, w.a.z] : [...S10.crew[k].slice(0, 1), (F + 4), S10.crew[k][1]];
+-        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(1, 1, L); r.lookAt(b[0], b[1], b[2]);
++        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const r = ropes[k]; r.visible = !A.fill; r.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); r.scale.set(KELIM ? 0.08 : 1, KELIM ? 0.08 : 1, L); r.lookAt(b[0], b[1], b[2]);
+       }
+--- a/src/game/h133/nail.js
++++ b/src/game/h133/nail.js
+@@ -23,2 +23,3 @@
+ import { createGang, createBeat } from '../h109/kit.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -196,3 +197,3 @@
+       if (A.f && A.f.edge) { A.stillT += dt; if (A.stillT >= NA1.STILL && A.t - A.f.t > 0.15) doStop(); }
+-      const G = A.glint; if (G) { G.t -= dt; const w = Ex(G.u); glint.visible = G.k !== 'off' && G.t > 0 && A.brk <= 0 && !A.fly; glint.position.set(w, NA1.H, NA1.D / 2); glint.scale.set(G.k === 'smear' ? 5 : 1, 1, 1); glint.material.opacity = G.k === 'smear' ? 0.35 : 0.95; if (G.t <= 0) A.glint = null; } else glint.visible = false;
++      const G = A.glint; if (G) { G.t -= dt; const w = Ex(G.u); glint.visible = G.k !== 'off' && G.t > 0 && A.brk <= 0 && !A.fly; glint.position.set(w, NA1.H, NA1.D / 2); if (KELIM) glint.scale.set(G.k === 'smear' ? 0.7 : 0.14, 0.024, 0.024); else glint.scale.set(G.k === 'smear' ? 5 : 1, 1, 1); glint.material.opacity = G.k === 'smear' ? 0.35 : 0.95; if (G.t <= 0) A.glint = null; } else glint.visible = false;
+       if (A.brk > 0) A.brk -= dt;
+--- a/src/game/h133/nima.js
++++ b/src/game/h133/nima.js
+@@ -22,2 +22,3 @@
+ import { createGang, createBeat } from '../h109/kit.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -97,6 +98,6 @@
+       bar.visible = !S.seated && Mm.brake > 0.05; if (bar.visible) { const x = a.x - d[0] * (W.size[1] + 0.5), z = a.z - d[1] * (W.size[1] + 0.5); bar.position.set(x, a.y + 0.2, z); bar.rotation.set(d[1] ? -0.9 * Mm.brake : 0, d[0] ? Math.PI / 2 : 0, d[0] ? 0.9 * Mm.brake : 0); }
+-      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], 1, g0); slit.position.set(a.x, a.y - 0.012 + (S.seated ? 0 : NA.LIFT), W.face + g0 / 2); } }
++      { const g0 = gapOf(S); slit.visible = g0 > 1e-4 && g0 < 0.6; if (slit.visible) { slit.scale.set(lv === 1 ? 16 : W.size[0], KELIM ? 0.6 : 1, g0); slit.position.set(a.x, a.y - 0.012 + (S.seated ? 0 : NA.LIFT) - (KELIM ? 0.3 : 0), W.face + g0 / 2); } }
+       // the true gap's thin shadow line (seen once the picture leaves the close-up)
+       const g = gapOf(S); shadow.visible = !!S.seated && g > 0;
+-      if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
++      if (shadow.visible) { const wd = lv === 1 ? 16 : 1.6; shadow.scale.set(wd, lv === 1 ? 1.1 : 0.9, KELIM ? 0.008 : 1); shadow.position.set(a.x, a.y - 0.45, W.face + (d[1] < 0 ? 0.004 : 0)); }
+       if (!S.seated) { V.scrape(Math.min(1, Math.abs(Mm.v) / 2)); V.creak(Mm.brake * Math.min(1, Math.abs(Mm.v) * 2)); }
+--- a/src/game/h136/world.js
++++ b/src/game/h136/world.js
+@@ -18,2 +18,3 @@
+ import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -198,3 +199,4 @@
+   const Hk = Math.round(SH13.H * 2) / 2;
+-  const key = JSON.stringify([st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
++  const built = KELIM && (() => { try { return X.stages._dbg.ST.ulam.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-61: the crane stood on the Ulam's steps for ever, also on the holidays)
++  const key = JSON.stringify([built, st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
+   if (key === SH13.key) { bandsAt(SH13.H); return; }
+@@ -211,3 +213,3 @@
+   roof(X, Mt, D, H);
+-  const cr = own.crane ? null : crane(X, Mt, D);
++  const cr = own.crane || built ? null : crane(X, Mt, D);
+   champion(X, Mt, D, !!st.champion);
+--- a/src/game/h139/act3d.js
++++ b/src/game/h139/act3d.js
+@@ -13,2 +13,3 @@
+  */
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (?kelim=0 = as before)
+ /** the ground as it is SHOWN: the world's floor (X.ground) and the Mount's hill mesh, whichever is higher. (Beyond the old platform's
+@@ -18,3 +19,3 @@
+   let y = 0; try { y = X.ground(x, z); } catch (e) { y = 0; }
+-  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
++  try { const h = X.stages && X.stages._dbg && X.stages._dbg.hill; if (h && h.heightAt && !(KELIM && ((h.mesh && !h.mesh.visible) || (X.stages._dbg.ST && X.stages._dbg.ST.har && X.stages._dbg.ST.har.status === 'done')))) { const v = h.heightAt(x, z); if (Number.isFinite(v) && v > y) y = v; } } catch (e) { /* */ }
+   return y;
+--- a/src/game/h140/world0.js
++++ b/src/game/h140/world0.js
+@@ -14,2 +14,3 @@
+ import { shownGround } from '../h139/act3d.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -173,5 +174,7 @@
+   if (!W0.g || !M || !M.st) return;
+-  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
++  const late = KELIM && (() => { try { return X.stages._dbg.ST.har.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-60: the Mount is built: the stakes and ropes of the planning day are pulled out)
++  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([late, s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
+   if (key === W0.key) return; W0.key = key;
+   const D = W0.g; clear(D);
++  if (late) return;
+   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
+--- a/src/game/h144/tnufa4.js
++++ b/src/game/h144/tnufa4.js
+@@ -7,2 +7,3 @@
+ import { frameOf, FLOOR, LEAF_H, W4 } from './world4.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -64,4 +65,6 @@
+     W.position.set(xFrom, y0, z0);
+-    ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => C.man(k2, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'));
++    if (!KELIM) ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => C.man(k2, i % 2 ? 'naar-avoda' : 'uman-bniya', 'pull'));
+   }
++  // ── tzevet-1 ── (K1-30: the leaf and its four men drove through the team that stood on its way: now ONE team brings the leaf, lets go and walks to the pulley's rope)
++  let WK = null; const hid = { x: F.c, y: y0 - 3, z: F.inn(14) };
+   let t = 0;
+@@ -73,6 +76,9 @@
+         DV.W.position.x = x; for (const r of DV.rollers) r.rotation.y += dt * 2.5 * (1 - u);
+-        ['d0', 'd1', 'd2', 'd3'].forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.8 : -0.8) }; C.put(k2, p, { x: p.x + 3, y: 0, z: p.z }); C.act(k2, u < 1 ? 'pull' : 'idle'); });
++        (KELIM ? ['p0', 'p1', 'p2', 'p3'] : ['d0', 'd1', 'd2', 'd3']).forEach((k2, i) => { const p = { x: x + 8 + i * 2.2, y: y0, z: DV.z0 + (i % 2 ? 0.8 : -0.8) }; C.put(k2, p, { x: p.x + 3, y: 0, z: p.z }); C.act(k2, u < 1 ? 'pull' : 'idle'); });
+         C.rope('dv', { x: x + LEAF_H * 0.25, y: y0 + 1.2, z: DV.z0 }, { x: x + 8 + 3 * 2.2, y: y0 + 1.3, z: DV.z0 });
+-        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { DV.W.visible = false; DV = null; } }
++        if (KELIM && u >= 1) C.rope('dv', hid, hid);
++        if (u >= 1) { const f = Math.max(0, 1 - (DV.t - DV.T) / 0.8); DV.leaf.material.opacity = f; if (f <= 0) { if (KELIM) WK = { t: 0, from: team.map((q, i) => ({ x: x + 8 + i * 2.2, z: DV.z0 + (i % 2 ? 0.8 : -0.8) })) }; DV.W.visible = false; DV = null; } }
+       }
++      if (WK) { WK.t += dt; let on = false; team.forEach((q, i) => { const a = WK.from[i], L = Math.hypot(q.x - a.x, q.z - a.z), w = Math.min(1, Math.max(0, WK.t - 0.25 * i) * 4.4 / L); if (w < 1) on = true; C.put('p' + i, { x: a.x + (q.x - a.x) * w, y: y0, z: a.z + (q.z - a.z) * w }, w < 1 ? { x: q.x, y: y0, z: q.z } : { x: q.x + 2.2, y: 0, z: q.z - k * 2.6 }); C.act('p' + i, w < 1 ? 'walk' : 'pull'); }); if (!on) WK = null; }
++      if (KELIM && (DV || WK)) { C.rope('r', { x: top[0], y: top[1] - 0.6, z: top[2] }, { x: team[0].x + 0.3, y: y0 + 0.2, z: team[0].z }); C.rope('r2', hid, hid); return; }   // (nobody at the pulley's rope yet: its end lies on the floor)
+       const last = team[team.length - 1], sway = Math.sin(t * 1.3) * 0.4;
+--- a/src/game/h146/act-menof.js
++++ b/src/game/h146/act-menof.js
+@@ -21,2 +21,3 @@
+ import { kliMesh, kelimOn } from '../dmuyot/kelim.js';   // ── m168g ── the real site equipment beside the crane
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -156,3 +157,3 @@
+   make(m, X) {
+-    let K = null, F = null, C = null, seated = 0; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
++    let K = null, F = null, C = null, seated = 0, satN = 0; const place = m.place, lv = m.lv | 0 || 1, giant = GIANT.includes(place);
+     const st = X.M.st, firstB = lv === 2 && !(st.atB && st.atB.menof) && !st.arrowSeen;
+@@ -167,3 +168,3 @@
+           cam: (i) => camFor(lv, F, KS[i]),   /* (from the heap: the heap, the hook and the seat in one wider frame) */
+-          onSeat: (i) => { setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
++          onSeat: (i) => { satN = i + 1; setLive({ place, n: i + 1, bosses: true }); A.hint = i + 1 < KS.length ? 'האבן ישבה, והשליש שלה הפך לאבן. האבן הבאה: שליש גבוה יותר' : ''; },
+           onDone: () => { A.finish({ ...K.M.result(), perfect: K.M.result().stars >= 3 }, { stones: K.M.stones }); } });
+@@ -199,7 +200,8 @@
+       const g = (along, out) => { const p = F.at(along, out, 0); return { x: p.x, y: A.ground(p.x, p.z), z: p.z }; };
++      const kI = KS.indexOf(s), sat = KELIM && satN > kI ? s.h : 0, upL = KELIM && lv === 3 ? s.h : sat, upR = KELIM && lv === 3 && kI > 0 ? s.h : sat;   // ── tzevet-1 ── (K1-94: beside a finished neighbour the men stand ON it, not in it: the first great stone has one on the left, the second on both sides; and when the stone sits, its whole third turns to stone round them: they stand on the new course and cheer, not inside it)
+       const seatSide = F.at(s.along + s.L / 2 + 2.2, -1.2, s.y), seat = F.at(s.along, 0, s.y);
+-      C.put('yoav', { x: seatSide.x, y: s.y, z: seatSide.z }, seat);
++      C.put('yoav', { x: seatSide.x, y: s.y + upR, z: seatSide.z }, seat);
+       // everyone on the course top (the wall the stone is set on), where the camera of the act looks: two men on the lowering rope past
+       //  the seat's far end, two masons dressing the course beyond יואב
+-      const top = (along, out) => { const p = F.at(along, out, s.y); return { x: p.x, y: s.y, z: p.z }; };
++      const top = (along, out) => { const p = F.at(along, out, s.y); return { x: p.x, y: s.y + (along < s.along ? upL : upR), z: p.z }; };
+       C.put('w1', top(s.along - s.L / 2 - 2.6, 0.2), seat); C.put('w2', top(s.along - s.L / 2 - 4.6, -0.3), seat);
+@@ -217,3 +219,3 @@
+       }
+-      { const h1 = top(s.along - s.L / 2 - 2.0, 0.2), h2 = top(s.along - s.L / 2 - 5.4, -0.3), bp = K.crane.block.position; h1.y += 1.5; h2.y += 1.2; C.rope('pull', h2, h1); C.rope('up', h1, { x: bp.x, y: bp.y + 0.4, z: bp.z }); }
++      { const h1 = top(s.along - s.L / 2 - 2.0, 0.2), h2 = top(s.along - s.L / 2 - 5.4, -0.3), bp = K.crane.block.position; h1.y += 1.5; h2.y += 1.2; C.rope('pull', h2, h1); C.rope('up', h1, KELIM && K.stone ? { x: K.stone.position.x - F.u.x * (s.L / 2 - 0.4), y: K.stone.position.y - s.h / 2 + 0.5, z: K.stone.position.z - F.u.z * (s.L / 2 - 0.4) } : { x: bp.x, y: bp.y + 0.4, z: bp.z }); }
+       C.put('m1', top(s.along + s.L / 2 + 6, 0.4), F.at(s.along + s.L / 2 + 6, 3, s.y - 2)); C.put('m2', top(s.along + s.L / 2 + 9, -0.4), F.at(s.along + s.L / 2 + 9, -3, s.y - 2));
+--- a/src/game/h146/world2.js
++++ b/src/game/h146/world2.js
+@@ -15,2 +15,3 @@
+ import { partFrame, mainFrame, keyStones, gateOf, closingFrame, cornerFrame, Y0, TOP, H, TH, N2 } from './geom2.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -99,2 +100,3 @@
+         if (j < nSeat) masonry(X, D, F, part[1], part[2], y0, y1, holes);
++        else if (KELIM && live && j === nSeat && !live.hideKeys) { const bed = keyStones(s)[j].y; masonry(X, D, F, part[1], part[2], y0, bed); ghost(X, D, F, 0, bed, F.len, y1 - bed); }   // ── tzevet-1 ── (K1-92: the courses under the stone that is being lowered stand; the crew stands on them)
+         else ghost(X, D, F, 0, y0, F.len, step);
+--- a/src/game/h165/act165-hovala.js
++++ b/src/game/h165/act165-hovala.js
+@@ -20,2 +20,3 @@
+ import { propMesh } from '../olam/hamon-props.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ const TNU1 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── prusa1 ── the hauling in the living world: a real rope, the crew, יואב (?slice1=0: as 165) ── /prusa1 ──   // ── m168g ── the Meshy stone sledge (79) in place of the box
+@@ -66,3 +67,3 @@
+         // the posts (level B: 0, 40, 80) and the heap's bed
+-        A.posts = M.posts.map((s) => { const p = at(road, s), sx = -Math.sin(p.h), sz = Math.cos(p.h); const c = A.cyl(0.35, 2.4, A.mat('#6A4A2A'), A.G, 8); c.position.set(p.x + sx * 3.6, A.ground(p.x, p.z) + 1.2, p.z + sz * 3.6); return c; });
++        A.posts = M.posts.map((s) => { const p = at(road, s), sx = -Math.sin(p.h), sz = Math.cos(p.h); const c = A.cyl(0.35, 2.4, A.mat('#6A4A2A'), A.G, 8); const o = KELIM ? 5.4 : 3.6; c.position.set(p.x + sx * o, A.ground(p.x + sx * (KELIM ? o : 0), p.z + sz * (KELIM ? o : 0)) + 1.2, p.z + sz * o); return c; });
+         // the stone on its sledge
+@@ -177,2 +178,3 @@
+       A.stoneMesh.rotation.set(roll, -p.h, 0); A.sled.rotation.set(0, -p.h, 0);
++      if (KELIM) { const fx = Math.cos(p.h) * 2, fz = Math.sin(p.h) * 2, y1 = A.ground(x + fx, z + fz), y0 = A.ground(x - fx, z - fz), pit = Math.atan2(y1 - y0, 4), ym = Math.max(y, (y0 + y1) / 2); A.stoneMesh.position.y = ym + 1.25 + j; A.sled.position.y = ym + 0.3; for (const o of [A.stoneMesh, A.sled]) o.rotation.order = 'YXZ'; A.stoneMesh.rotation.set(roll, -p.h, pit); A.sled.rotation.set(0, -p.h, pit); }   // ── tzevet-1 ── (K1-89: the sledge stayed level like a tray: one end in the ground, the other in the air)
+     }
+--- a/src/game/h165/slice1-choma.js
++++ b/src/game/h165/slice1-choma.js
+@@ -12,2 +12,3 @@
+ import { kliMesh, kelimOn } from '../dmuyot/kelim.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -53,2 +54,3 @@
+     S.t += dt;
++    const gy = (x, z) => { if (!KELIM) return W.ground; const y = A.ground(x, z); return Number.isFinite(y) ? y : W.ground; };   // ── tzevet-1 ── (K1-15: one height for the whole row hung the winch, its men and the pile 1.2 to 2 amot in the air)
+     const F = W.F, U = W.unit, P = (u, out, y) => ({ x: F.o.x + F.dir.x * u * U + F.n.x * out, y, z: F.o.z + F.dir.z * u * U + F.n.z * out });
+@@ -58,3 +60,3 @@
+     { const feet = [P(W.hookU, 4.5, W.ground), P(W.hookU - 2.6, -U - 3.2, W.ground), P(W.hookU + 2.6, -U - 3.2, W.ground)];   // one before the wall, two behind
+-      tripod.userData.legs.forEach((leg, i) => { const f = feet[i], a = new THREE.Vector3(f.x, W.ground, f.z); leg.position.copy(a); leg.scale.set(1, 1, a.distanceTo(S.apex) + 0.4); leg.lookAt(S.apex); });
++      tripod.userData.legs.forEach((leg, i) => { const f = feet[i], a = new THREE.Vector3(f.x, gy(f.x, f.z), f.z); leg.position.copy(a); leg.scale.set(1, 1, a.distanceTo(S.apex) + 0.4); leg.lookAt(S.apex); });
+       tripod.userData.head.position.copy(S.apex); }
+@@ -63,7 +65,7 @@
+     // the winch at the row's start, in front; its rope up to the tripod's head
+-    const wp = P(W.rowStart + W.rowLen + 2.4, 4.2, W.ground); if (winch) { winch.position.set(wp.x, W.ground, wp.z); winch.rotation.y = Math.atan2(F.n.x, F.n.z); }
+-    const wa = new THREE.Vector3(wp.x, W.ground + 1.4, wp.z); winchRope.position.copy(wa); winchRope.scale.set(1, 1, wa.distanceTo(S.apex)); winchRope.lookAt(S.apex);
++    const wp = P(W.rowStart + W.rowLen + 2.4, 4.2, W.ground); if (winch) { winch.position.set(wp.x, gy(wp.x, wp.z), wp.z); winch.rotation.y = Math.atan2(F.n.x, F.n.z); }
++    const wa = new THREE.Vector3(wp.x, gy(wp.x, wp.z) + 1.4, wp.z); winchRope.position.copy(wa); winchRope.scale.set(1, 1, wa.distanceTo(S.apex)); winchRope.lookAt(S.apex);
+     const hanging = !!(W.hang && W.hang.visible);
+     const a1 = P(W.rowStart + W.rowLen + 1.2, 6.2, W.ground), a2 = P(W.rowStart + W.rowLen + 3.6, 6.2, W.ground);
+-    place(w1, a1.x, W.ground, a1.z, wp.x, wp.z); place(w2, a2.x, W.ground, a2.z, wp.x, wp.z); playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle');
++    place(w1, a1.x, gy(a1.x, a1.z), a1.z, wp.x, wp.z); place(w2, a2.x, gy(a2.x, a2.z), a2.z, wp.x, wp.z); playIf(w1, hanging ? 'pull' : 'idle'); playIf(w2, hanging ? 'pull' : 'idle');
+     // יואב on the course's top beside the hook (a unit and a half off, not under the stone); the masons on the laid stones' end
+@@ -72,7 +74,7 @@
+     //  front, two units off the hook, looking up at it; ?tnufa=0 = on the top as before ── /bitul ──
+-    const yp = CUT012 ? P(yu, 5.2, W.ground) : P(yu, -U / 2, W.top); place(yoav, yp.x, CUT012 ? W.ground : W.top, yp.z, CUT012 ? hp.x : hp.x + F.n.x * 6, CUT012 ? hp.z : hp.z + F.n.z * 6);
++    const yp = CUT012 ? P(yu, 5.2, W.ground) : P(yu, -U / 2, W.top); place(yoav, yp.x, CUT012 ? gy(yp.x, yp.z) : W.top, yp.z, CUT012 ? hp.x : hp.x + F.n.x * 6, CUT012 ? hp.z : hp.z + F.n.z * 6);
+     if (yoav && !S.cheerT) playIf(yoav, 'idle');
+     const m1p = P(W.rowStart + 1.5, 2.4, W.ground), m2p = P(W.rowStart + 3.5, 2.4, W.ground);   // (dressing the laid stones' face, from the ground before it)
+-    place(m1, m1p.x, W.ground, m1p.z, m1p.x - F.n.x, m1p.z - F.n.z); place(m2, m2p.x, W.ground, m2p.z, m2p.x - F.n.x, m2p.z - F.n.z);
+-    const pp = P(W.rowStart + W.rowLen + 3.0, 10, W.ground); pile.position.set(pp.x, W.ground, pp.z); pile.rotation.y = Math.atan2(F.dir.x, F.dir.z) + Math.PI / 2;
++    place(m1, m1p.x, gy(m1p.x, m1p.z), m1p.z, m1p.x - F.n.x, m1p.z - F.n.z); place(m2, m2p.x, gy(m2p.x, m2p.z), m2p.z, m2p.x - F.n.x, m2p.z - F.n.z);
++    const pp = P(W.rowStart + W.rowLen + 3.0, 10, W.ground); pile.position.set(pp.x, gy(pp.x, pp.z), pp.z); pile.rotation.y = Math.atan2(F.dir.x, F.dir.z) + Math.PI / 2;
+     if (S.cheerT) { S.cheerT -= dt; if (S.cheerT <= 0) S.cheerT = 0; }
+--- a/src/game/h165/slice1-hovala.js
++++ b/src/game/h165/slice1-hovala.js
+@@ -12,2 +12,3 @@
+ import { createDmut, GOVA, dmutOn } from '../dmuyot/index.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -41,2 +42,3 @@
+   }
++  const gy = (x, z, y) => { if (!KELIM) return y; const g = A.ground(x, z); return Number.isFinite(g) ? g : y; };   // ── tzevet-1 ── (K1-17: all had the height of the road's middle; the hill leans across it: one man walked up to 5 amot in the air, the other up to 5 in the earth)
+   const face = (F, x, z) => { F.root.rotation.y = Math.atan2(x - F.root.position.x, z - F.root.position.z); };
+@@ -69,6 +71,6 @@
+     // the crew
+-    if (yoav) { yoav.root.position.set(post.x - fx * 1.6 + sx * 1.2, post.y, post.z - fz * 1.6 + sz * 1.2); face(yoav, sled.x, sled.z); playIf(yoav, M.wraps > 0 ? 'pull' : 'idle'); }
++    if (yoav) { const yx = post.x - fx * 1.6 + sx * 1.2, yz = post.z - fz * 1.6 + sz * 1.2; yoav.root.position.set(yx, gy(yx, yz, post.y), yz); face(yoav, sled.x, sled.z); playIf(yoav, M.wraps > 0 ? 'pull' : 'idle'); }
+     const walking = M.v > 0.05;
+-    if (left) { left.root.position.set(sled.x + sx * 3.6 + fx * 1.2, sled.y, sled.z + sz * 3.6 + fz * 1.2); left.root.rotation.y = Math.atan2(fx, fz); playIf(left, walking ? 'walk' : 'idle'); }
+-    if (right) { right.root.position.set(sled.x - sx * 3.6 - fx * 2.8, sled.y, sled.z - sz * 3.6 - fz * 2.8); right.root.rotation.y = Math.atan2(fx, fz); playIf(right, walking ? 'push' : 'idle'); }
++    if (left) { const lx = sled.x + sx * 3.6 + fx * 1.2, lz = sled.z + sz * 3.6 + fz * 1.2; left.root.position.set(lx, gy(lx, lz, sled.y), lz); left.root.rotation.y = Math.atan2(fx, fz); playIf(left, walking ? 'walk' : 'idle'); }
++    if (right) { const rx = sled.x - sx * 3.6 - fx * 2.8, rz = sled.z - sz * 3.6 - fz * 2.8; right.root.position.set(rx, gy(rx, rz, sled.y), rz); right.root.rotation.y = Math.atan2(fx, fz); playIf(right, walking ? 'push' : 'idle'); }
+     if (roll) {   // the roller-boy: behind the sledge, then trots round to lay it in front (a 6-second loop while it moves)
+--- a/src/game/index.js
++++ b/src/game/index.js
+@@ -80,2 +80,3 @@
+ import { PLAN as PLAN10, NEXT_STAGE as NEXT10S } from './h133/model.js';
++import { KELIM } from './olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ import { makePack11, migrate11 } from './h134/pack.js';   // ── h134 ── (build 134: stage 11 "הקרנות", the same director) ── /h134 ──
+@@ -3492,2 +3493,3 @@
+     try { const L = seedNew(G, n); if (L.length) persist(); } catch (e) { console.warn('[h151] seed', e && e.message); }
++    if (KELIM) try { for (const id of ['har', 'wall', 'sorag', 'gates'].slice(0, n - 1)) if (S.isDone(G, id)) W.setStage(id, 'done', 1, { instant: true }); } catch (e) { /* */ }   // ── tzevet-1 ── (K1-59: the doors were hung on the old hill, 17 amot too high)
+     restNew();
+--- /dev/null
++++ b/src/game/olam/tnu-kelim.js
+@@ -0,0 +1,3 @@
++/* ── tzevet-1 (24.12.2026) ── olam/tnu-kelim.js — the switch of the small repairs of tools and machines
++ * (docs/brainstorm/tzevet/01-kelim.md, section 0). ?kelim=0 / #kelim=0 = everything as before. The old code stays beside the new. */
++export const KELIM = (() => { try { return !/[?&#]kelim=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } })();
+--- a/src/game/s0v2/act-medida.js
++++ b/src/game/s0v2/act-medida.js
+@@ -16,2 +16,3 @@
+ import { twin, seq, tick, walk } from './kit.js';
++import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ 
+@@ -156,3 +157,4 @@
+       const col = kd === 'cut' ? '#D0402A' : kd === 'fill' ? '#2A70C8' : '#F2EAD6';
+-      const mesh = A.box(0.5, 5, 0.5, A.mat(col), p.x + 1.2, gy(p.x, p.z) + 2.5, p.z); A.box(1.4, 0.9, 0.08, A.mat(col), 0.7, 2.0, 0, mesh);
++      const r0 = ref(), a0 = Math.atan2(p.z - r0.z, p.x - r0.x), qx = p.x - Math.sin(a0) * 1.3, qz = p.z + Math.cos(a0) * 1.3;   // ── tzevet-1 ── (K1-87: on the other side of the rod: the man stands at −1.1)
++      const mesh = KELIM ? A.box(0.32, 3.2, 0.32, A.mat(col), qx, gy(qx, qz) + 1.6, qz) : A.box(0.5, 5, 0.5, A.mat(col), p.x + 1.2, gy(p.x, p.z) + 2.5, p.z); A.box(1.4, 0.9, 0.08, A.mat(col), 0.7, KELIM ? 1.1 : 2.0, 0, mesh);
+       S.stakes.push({ p, kind: kd, ok, mesh, err });
+--- a/src/stages.js
++++ b/src/stages.js
+@@ -20,2 +20,3 @@
+ import { CELL as G_CELL, EAST as G_EAST, NORTH as G_NORTH, BOOK as G_BOOK } from './game/world/grid.js';
++import { KELIM } from './game/olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
+ const CG = (() => {
+@@ -1661,2 +1662,3 @@
+     for (const m of st.meshes) m.customDepthMaterial = on ? st.depth : undefined;
++    if (on && KELIM && st.lay && st.lay.kind !== 'cast') { try { stonesTo(st, st.lay.N, true); } catch (e) { /* */ } }   // ── tzevet-1 ── (K1-27, 73, 74: a finished site shows ALL its courses: the count stood at 0 and the reveal shader threw the wall, the court's floor and the platform away)
+     requestShadow(true);

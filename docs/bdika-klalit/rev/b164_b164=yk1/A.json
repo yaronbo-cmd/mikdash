@@ -1,0 +1,271 @@
+{
+  "row": "b164:b164=yk1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:345 — ההמון, הגבעות, הדלת והתהלוכה מצוירים על שכבת קנבס דו־ממדית מעל העולם, לא בעולם" },
+        { "test_he": "יעדי מגע 48px ומעלה בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:320-323 — גבעה ברדיוס 50, מקום עמידה ברדיוס 36, מקום בתהלוכה ברדיוס 70, כפתור הניפו r=44+10" },
+        { "test_he": "יעדי HUD שנשארים במשחקון 48px עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets — צוותים/מלכים/ספר מידות/היום/הפרויקט 50×44, מרווח 2px; צוותים חופף למסך הבית (tightGaps overlap=true); עדיין מוצגים בזמן המשחקון (still:phone/05-play-early.jpg)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:325 — הדלת גדלה עם גרירת שמאל; הרובוט קרא למודל ישירות ולא גרר (measure:profiles.phone.eventLog.inputCount=0)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess — בשלב ההשתחוויה כל אצבע מקבלת 'body' וכל החלקה אנכית של 50px היא השתחוויה/קימה (act-moadim.js:319,326); צביטה עלולה להיספר כהשתחוויה. לא נבדק בזמן המשחקון" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:327 — ההליכה רק כל עוד A.has('walk'); שחרור = עצירה" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/07-end-budget.jpg — הניפו בפינה הימנית התחתונה; הגבעות לרוחב המסך בגובה 42% נגישות לנגיעה" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:340 — 'מצאו בעין את הבמה הקודמת, והניפו' ו'בחרו היכן לעמוד, והתקרבו (שמאל למעלה)' = 6 מילים; ומעליהן באנר מקורות קבוע של 12 מילים (:341, still:phone/05-play-early.jpg)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js — אין קריאה ל-A.hand בכל הקובץ; shared.md §5: אין יד בגלים 4–8" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:340 — 'הקשיבו להמון' לא אומר להחליק למטה; אין שום הדגמה של ההחלקה (still:phone/05-play-early.jpg)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:320 — בבמה צריך להקיש על גבעה, אבל ההוראה אומרת 'מצאו בעין'; הקשה על 'הניפו' לפני כן נותנת רק צליל swoosh בלי מילה (:320, m-moadim.js:246)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:331 — השתחוויה מוקדמת, בזמן או מאוחרת מקבלות אותה הודעה בדיוק ('עומדים צפופים...'); אירוע waveAir ואירוע hill בלי שום תגובה ב-on" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:245-246 — אפשר להקיש על גבעה אחרת ולהניף שוב מיד" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:234 — scoreless, max=0; גל ההמון נעצר ב-1.2 ואפשר להשתחוות גם אחריו (:238,243)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog — כל השלבים bow→darkiyot→lashon→tahalucha→end הושלמו במחשב; בקוד אין שלב בלי יציאה" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-mid.jpg — העברית בשורות ובבאנר מוצגת נכון" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText — תוויות הסרגל העליון 10.5px, 'עד כאן בנוי המשחק' 11px; באנר המקורות יכול לרדת עד 10px (act-moadim.js:31)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — המשפט 'עומדים צפופים, ומשתחווים רווחים' בזהב על המון אמוג'י כתום, קשה לקריאה" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:353 — כפתור הניפו פעיל מסומן גם בפעימה (bigBtn live), לא רק בצבע" },
+        { "test_he": "בלי הבהוב מהיר ובלי טקסט חתוך", "result": "fail", "evidence": "still:phone/05-play-early.jpg — גלולת ה-DOM 'השלב הבא: חנוכת הבית (בבנייה)' מבצבצת מתחת לבאנר המקורות, שני טקסטים זה על זה" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:pc/09-end-budget.jpg — אמוג'י 🏠 🧒 👳 ו-🙇 נראים כמו מדבקות; לבן 8 חסר הסיפור (למה עומדים על גבעה במדבר)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:341,333,336 — דרכיות, חישוב, תנא קמא, לשון של זהורית, במה, 'הלשון הלבין', אבוקה; השעיר לעזאזל לא מוזכר ולא מוצג" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:311-365 — אין קישור, אין איום, אין ניקוד או לחץ" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "תנועת ההשתחוויה לא מוסברת: 'הקשיבו להמון' בלי מחווה ובלי יד",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:340 (hint bow = 'הקשיבו להמון')" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:326 (רק החלקה של 50px למטה = השתחוויה; הקשה לא עושה כלום)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה 72 אמוג'י ושורה 'הקשיבו להמון'. הוא מקיש, ולא קורה כלום ואין תגובה. הוא לא יודע שצריך להחליק למטה, וזה השלב הראשון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38 (רק טקסט, אין A.hand בגלים 4–8)",
+      "fix_he": "יד מונפשת שמחליקה למטה על הילד, ושורה 'החליקו למטה: משתחווים'. הקשה בלי החלקה תראה את היד שוב.",
+      "retest_he": "ילד שלא ראה את המשחק משתחווה עד הניסיון השלישי בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בבמה: ההוראה 'מצאו בעין' אבל צריך להקיש על גבעה; הניפו מוקדם = רק צליל",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:320 (look רק בהקשה על גבעה)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:246 (wave לפני found → waveAir, אין לו handler ב-on)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:351 (הסודר: קו של 2px באורך 12px)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד מחפש בעיניים קו לבן זעיר, לוחץ 'הניפו' ושומע 'ששש' ושום דבר לא קורה. הוא לא מבין שצריך לגעת בגבעה. במחשב הרובוט עבר, בטלפון נתקע כאן עד סוף הזמן.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "ההוראה: 'געו בגבעה עם הסודר'. הסודר גדול יותר. הנפה לפני שמצאו: מילה 'עוד לא ראיתם את הסודר' ויד על הגבעות.",
+      "retest_he": "צילום טלפון של שלב הבמה: הסודר נראה בבירור; הנפה מוקדמת מראה מילה ויד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הדמויות של המשחקון הן אמוג'י על שכבה שטוחה (המון, ילד, כהן גדול, בתים)",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:345-347 (🙇 🧍 🧒 ב-A.text)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:362-363 (🏠 👳 🧒 בתהלוכה)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:318 (build לא יוצר אף דמות; אין kohenMesh)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "ברגע הכי חגיגי של השנה הילד רואה מדבקות של צ'אט במקום אנשים. בטלפון הן מכסות את כל המסך, ובמחשב הן קטנטנות. זה מרגיש כמו אבטיפוס.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h164/act-moadim.js:311 (אותו דפוס בכל wave 8)",
+      "fix_he": "המון של דמויות dmuyot בעזרה עם אנימציית השתחוויה, כהן גדול אמיתי, ותהלוכה בעולם עם אבוקות.",
+      "retest_he": "צילומי bow ו-tahalucha: אין אמוג'י בעולם; דמויות מהסט החדש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעויות שקטות: השתחוויה מוקדמת או מאוחרת זהה להשתחוויה בזמן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:243 (bowed = with/early/late)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:331 (rewach אותה הודעה לכולם; אין handler ל-bowed, hill, waveAir)" }
+      ],
+      "child_impact_he": "הילד לא יודע אם השתחווה עם ההמון או לבד. כל מה שעושים נגמר באותה הודעה, אז אין מה ללמוד ואין סיבה לנסות שוב.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "בזמן: 'יחד עם כל העם'. מוקדם/מאוחר: 'השתחוויתם לבד' וההמון ממשיך. גבעה שגויה: 'אין כאן סודר'.",
+      "retest_he": "שלוש השתחוויות בזמנים שונים מראות שלוש תגובות שונות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה, והסיפור עצמו חסר: אין שעיר לעזאזל",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:333,336,340,341" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" }
+      ],
+      "child_impact_he": "'אתם על אחת הבמות שבדרך למדבר' — למה? מה הגיע למדבר? 'הלשון הלבין' — איזה לשון? ילד בן 9 עובר ארבע סצנות בלי להבין מה הוא חגג.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "רגע פתיחה קצר בכל סצנה: השעיר יוצא, הסודר בתמונה, רצועת הצמר האדומה מוצגת מקרוב.",
+      "retest_he": "שאלת ילד אחרי המשחקון: 'מה ראית?' — הוא מזכיר את השעיר ואת הלשון שהלבין.",
+      "needs_live": true
+    },
+    {
+      "title_he": "באנר מקורות קבוע של 12 מילים מעל ההוראה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:28-32 (lawFit), :341" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "השורה הכי בולטת במסך היא 'דרכיות (תנא קמא), חישוב (ר' יהודה)...' — ילד קורא אותה ראשונה ולא מבין, וההוראה האמיתית נמצאת מתחתיה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h164/act-moadim.js:28 (lawFit לכל אחד מחמשת המועדים)",
+      "fix_he": "המקור בספר המידות או בסוף המשחקון; בזמן משחק רק ההוראה.",
+      "retest_he": "צילום טלפון: שורה אחת במסך בזמן העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל העליון נשאר בזמן המשחקון: כפתורים 44px, מרווח 2px, חפיפה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (gm-db 50×44)" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps (צוותים/מסך הבית overlap=true, gap 2)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "אגודל שמחפש את הגבעה הימנית או מחליק למעלה ליד הפינה פוגע ב'צוותים' או 'מלכים' ויוצא מהמשחקון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-top / gm-db)",
+      "fix_he": "בזמן משחקון להסתיר את הסרגל או לכווץ לכפתור תפריט אחד 48px.",
+      "retest_he": "מדידת HUD בטלפון בזמן משחק: אפס smallTargets ואפס חפיפות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניגודיות: הודעות זהב על המון אמוג'י כתום",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" } ],
+      "child_impact_he": "המשפט 'עומדים צפופים, ומשתחווים רווחים' כמעט נבלע בתוך הראשים הכתומים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js (A.pop)",
+      "fix_he": "רקע כהה מאחורי כל pop, כמו שורת ההוראה.",
+      "retest_he": "צילום הטלפון ברגע ההשתחוויה: ההודעה קריאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גופן זעיר וטקסט כפול בראש המסך",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (10.5px, 11px)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (גלולת 'השלב הבא' מבצבצת מתחת לבאנר)" }
+      ],
+      "child_impact_he": "שתי שורות טקסט זו על זו נראות כמו תקלה; תוויות של 10.5px לא קריאות בטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "להסתיר את גלולת 'עד כאן בנוי המשחק' בזמן משחקון; תוויות 12px לפחות.",
+      "retest_he": "צילום טלפון: אין טקסט מתחת לבאנר; smallText ריק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בחירת מקום עמידה (🔥 🏛 🚪) בלי משמעות ובלי הסבר",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:253 (stand רק שומר את spot, לא משנה דבר)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:358" }
+      ],
+      "child_impact_he": "הילד לא יודע מה הסמלים, בוחר אחד, ושום דבר לא שונה. זו בחירה מזויפת.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "שמות מתחת לסמלים, וכל מקום נותן זווית אחרת על הדלת, או להוריד את הבחירה.",
+      "retest_he": "בחירות שונות מראות תמונה שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: עומדים בטבעת בלי לדעת איך מתחילים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "measure", "ref": "profiles.pc.ready.state = {phase:walk, act:null}, signal=timeout" }
+      ],
+      "child_impact_he": "מבט מלמעלה על רצפה, כהן בטבעת, ושורה 'גררו כאן כדי ללכת'. אין רמז שצריך לגעת או לחכות כדי להתחיל את יום הכיפורים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js (stationAct walk phase)",
+      "fix_he": "בטבעת: שורה 'געו בטבעת: מתחילים' ויד, או כניסה אוטומטית למשחקון.",
+      "retest_he": "ילד חדש נכנס למשחקון בתוך 10 שניות בלי עזרה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שתי אצבעות בשלב ההשתחוויה עלולות להיספר כהשתחוויה או קימה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:319,326 (כל אצבע = body; dirOf לכל אצבע לבד)" },
+        { "type": "guess", "ref": "צביטה לזום בשלב bow לא נבדקה" }
+      ],
+      "child_impact_he": "ילד שמנסה להרחיק את המצלמה עם שתי אצבעות 'משתחווה' בלי כוונה, או קם מיד.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:44-197 (claim לכל אצבע; צביטה חסומה על שכבת המשחקון, shared.md §9.1)",
+      "fix_he": "כשיש שתי אצבעות יחד: זום בלבד, לא מחווה.",
+      "retest_he": "צביטה בשלב bow: bowed נשאר null, המצלמה זזה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "אין עונש ואין תקיעה: כל שלב נגמר, ושחרור אצבע תמיד עוצר (m-moadim.js:234, act-moadim.js:327). הרעיון של 'הייתי שם' בארבע סצנות של יום הכיפורים טוב.",
+    "worst": "השלב הראשון לא אומר מה לעשות ('הקשיבו להמון' בלי החלקה ובלי יד), ובבמה ההוראה מטעה ('מצאו בעין' כשצריך לגעת). כל טעות נגמרת באותה הודעה.",
+    "prototype": "כל המשחקון הוא אמוג'י על שכבה שטוחה מעל העולם: ההמון, הילד, הכהן הגדול, הבתים. הסודר הוא קו של 2 פיקסלים, הדלת היא מלבן.",
+    "needs_live": [
+      "האם ילד בן 9 מגלה לבד את ההחלקה למטה",
+      "האם הסודר הזעיר נראה בטלפון אמיתי",
+      "האם צביטה בשלב ההשתחוויה נספרת כמחווה",
+      "נוחות החזקת אגודל שמאל למעלה כ-7 שניות בתהלוכה",
+      "רמות 2 ו-3 לא צולמו (row time budget), ומקרי הקצה ו-640×360 לא נבדקו",
+      "הרובוט קרא למודל ישירות ולא נגע במסך (inputCount=0)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "גל השתחוויה שעובר בהמון, והילד צריך להשתחוות כשהגל מגיע אליו. במשנה כל העם השתחווה ונפל על פניו כששמע את השם מפי הכהן הגדול, יחד, ולא בגל.",
+      "rule_or_source": "יומא ו, ב: 'והכהנים והעם העומדים בעזרה כשהיו שומעים את השם... היו כורעים ומשתחוים ונופלים על פניהם'",
+      "verified": false
+    },
+    {
+      "claim_he": "המשחקון מחבר שלוש דעות חולקות (דרכיות, חישוב, לשון של זהורית) לחוויה אחת ברצף, ושלב ה'חישוב' של ר' יהודה מופיע בבאנר אבל לא במשחק.",
+      "rule_or_source": "יומא ו, ח (מחלוקת תנא קמא, ר' יהודה ור' ישמעאל); כלל 37 ב-klalim-he.md",
+      "verified": false
+    },
+    {
+      "claim_he": "ילד עומד באחת התחנות ומניף; במשנה התחנות הן 'סוכות' ומלווים בהן יקירי ירושלים. המשחק קורא להן 'במות'.",
+      "rule_or_source": "יומא ו, ד: 'וסוכות עשו לו מירושלים ועד צוק... ומיקירי ירושלים היו מלוין אותו עד סוכה הראשונה'",
+      "verified": false
+    },
+    {
+      "claim_he": "תהלוכה עם אבוקות לבית הכהן הגדול; המשנה אומרת רק שכל העם מלווה אותו.",
+      "rule_or_source": "יומא ז, ד: 'וכל העם מלוין אותו עד ביתו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "חוויה של ארבע סצנות בלי עונש, אבל ילד בן 9 בטלפון לא יודע מה לעשות: אין יד ואין הדגמה, ההוראה הראשונה לא אומרת להחליק, ובבמה ההוראה מטעה. הכול מצויר באמוג'י על שכבה שטוחה, הטעויות לא נראות, והמונחים לא מוסברים. נוסף על כך (לא בתחומי): הקוד של makeYk לא משתמש ברמה, ולכן רמות 1–3 זהות."
+}

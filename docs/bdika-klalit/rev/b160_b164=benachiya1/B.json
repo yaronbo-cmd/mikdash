@@ -1,0 +1,105 @@
+{
+  "row": "b160:b164=benachiya1", "reviewer": "B", "itemType": "shift",
+  "scores": {
+    "5": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירה, קליק על כפתור)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:107-116 (pointer capture, גרירה לא מתנתקת)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (נמדד בהליכה לתחנה; בתוך המשחקון הגלגלת אמורה לעבוד לפי code:src/game/h109/director.js:390, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106-112 + src/game/h160/act-lishkot4.js:66 (הכפתור הימני נתפס כ'מזיגה'/'סיבוב' ולא כמבט); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space reacted=false moved=0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כוס וכדים כצורות דו־ממדיות על שכבת קנבס, כפתורי עיגול בפינות)" }
+      ] },
+    "6": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; בטלפון צביטה עובדת measure:profiles.phone.controls.zoomOutWorks=true; בתוך המשחקון לא נמדד" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes (כל הבדיקות בהליכה, act=null)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע; הכוהן לא מוסתר", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:79 (כוס ברדיוס 60px = כ-7.5% מרוחב 1600); still:pc/07-play-early.jpg (הכוס מצוירת על חזה הכוהן); still:pc/10-end-budget.jpg ('כוסות 0/1' על רגלי הכוהן)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (שוט קבוע אחד בתחילת המשחקון); still:pc/07-play-early.jpg מול pc/10-end-budget.jpg (אותה מצלמה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:350 (שוט סיום אל המדף: 'המדף של בן אחיה נשמר'); לא צולם (play.ended=false)" }
+      ] },
+    "10": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:71 + src/game/h160/m-lishkot4.js:79-85 (קליק בלי גרירה על כד טוב נספר ככוס שהוגשה, q=0)" },
+        { "test_he": "המחווה הנדרשת היא באמת המחווה שנבדקת (גרירה למעלה, עיגולים)", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:63,66,70 (מזיגה = החזקה במקום; 'סיבוב' = כל אורך מסלול, גם קשקוש ישר)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h160/world160.js:22 (שורה שנייה של כדים מונחת על הכדים בלי מדף, רווח 0.05); לא צולם" },
+        { "test_he": "משקל מורגש / תוצאה לפי ביצוע", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:67 (מזיגה ממשיכה עד 1 בלי עונש על יותר מדי)" }
+      ] },
+    "12": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg (בעזרה, ליד העמודים); code:src/game/h160/act-lishkot4.js:60" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:176 (המדף נשמר) + src/game/h160/world160.js:22 (גלילים חשופים); אין צילום אחרי טעינה (v2.errors: edge cases skipped)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף ונשאר רק מה שנבנה (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (קבוצת המשחקון והכוהן מוסרים); אין כלים במשחקון. צילום סיום חסר (play.ended=false)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:56-89 (אין snapAt) + src/game/h160/kit160.js:51 (שמירת אמצע רק לפי snapAt)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:66,74 (כד ממוין לא נספר שוב)" }
+      ] },
+    "16": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; profiles.pc.consoleErrors=[]; profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד", "result": "unknown", "evidence": "code:src/game/h160/m-lishkot4.js:71-77 (M.sort לא בודק שהסימן הוצג; שתי נגיעות באותו פריים יכולות למיין כד הבא עיוור) — guess" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors (לא נבדק); code:src/game/h160/m-lishkot4.js:62 (חפיפת כדים בין ביקורים)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "כפתור ימני בעכבר מוזג/מסובב במקום להסתכל סביב", "dim": 5, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:106-112" }, { "type": "code", "ref": "src/game/h160/act-lishkot4.js:66" }, { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" } ],
+      "child_impact_he": "ילד במחשב לוחץ ימני כדי להסתכל, והיין נמזג או הכוס מסתובבת. המבט לא זז אף פעם.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107", "fix_he": "בשכבת act3d: לחיצה בכפתור 2 לא נתפסת על ידי המשחקון ועוברת למבט של הבמאי.", "retest_he": "בתוך המשחקון: גרירה ימנית מזיזה מבט, הכוס לא מתמלאת.", "needs_live": false },
+    { "title_he": "אין זום בגלגלת במחשב בדרך לתחנה", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (distRatio=1)" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "גלגלת לא עושה כלום. בטלפון הצביטה עובדת, במחשב לא. בתוך המשחקון עצמו לא נמדד.", "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js:118 (twin פעיל במחשב, אין מאזין גלגלת)", "fix_he": "להוסיף גלגלת למצלמת ה-twin בהליכה, כמו הצביטה.", "retest_he": "גלגלת אחורה בהליכה ובתוך המשחקון: המצלמה מתרחקת וחוזרת.", "needs_live": false },
+    { "title_he": "הכוס והכדים הם ציורים שטוחים על המסך, לא חפצים בעולם", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:62 (נבנה רק כוהן)" }, { "type": "code", "ref": "src/game/h160/act-lishkot4.js:76-87 (A.rr/A.disc)" }, { "type": "still", "ref": "pc/07-play-early.jpg" } ],
+      "child_impact_he": "הילד מוזג לעיגול צהוב שמצויר על חזה הכוהן, וכדים הם מלבנים חומים עם סימן שאלה על הקיר. אין כוס, אין מדף ואין כד בעולם.", "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:118-151", "fix_he": "כוס, כדים ומדף תלת־ממדיים ליד דלת הלשכה, והקלט נוגע בהם.", "retest_he": "צילום 800x360: הכוס והכדים מזוהים בצללית.", "needs_live": false },
+    { "title_he": "הגשה מסתיימת בקליק בלי גרירה", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:71" }, { "type": "code", "ref": "src/game/h160/m-lishkot4.js:83-85" } ],
+      "child_impact_he": "ברמה 1 מספיק קליק אחד על כד טוב והמשחקון נגמר. הטעות רק מורידה ניקוד.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "כוס שלא הגיעה לקו לא נספרת: צריך לשפוך שוב או לתקן.", "retest_he": "קליק על כד: אין כוס שהוגשה.", "needs_live": false },
+    { "title_he": "המחוות לא נבדקות: מזיגה בהחזקה, 'סיבוב' בקשקוש", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/act-lishkot4.js:63,66,70" }, { "type": "code", "ref": "src/game/h160/m-lishkot4.js:67-69" } ],
+      "child_impact_he": "כתוב 'גררו למעלה' ו'סובבו בעיגולים', אבל החזקה במקום מוזגת וקשקוש ימינה־שמאלה מגלה את הסימן. אין במה להשתפר.", "systemic": false, "layer": "input",
+      "shared_code": null, "fix_he": "למדוד זווית מצטברת סביב מרכז הכוס; מזיגה לפי גובה הגרירה, עם עונש על שפיכה.", "retest_he": "קשקוש ישר לא מגלה סימן; החזקה בלי גרירה לא מוזגת.", "needs_live": false },
+    { "title_he": "אין מקלדת במחשב", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space reacted=false" } ],
+      "child_impact_he": "חצים ו-WASD לא מזיזים את הכוהן ולא עושים כלום במשחקון.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/twin.js", "fix_he": "חצים/WASD להליכה, רווח לפעולה, 1/2 למדף טוב/מזיק.", "retest_he": "לחיצה על חץ מזיזה את הכוהן.", "needs_live": false },
+    { "title_he": "היציאה באמצע מוחקת את המיון של הביקור", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/kit160.js:51" }, { "type": "code", "ref": "src/game/h160/act-lishkot4.js:56-89 (אין snapAt)" } ],
+      "child_impact_he": "ילד שמיין 4 כדים ברמה 3 ויצא, מתחיל שוב מהכד הראשון.", "systemic": false, "layer": "save",
+      "shared_code": null, "fix_he": "snapAt: ['sorted','cup'].", "retest_he": "רענון אחרי שני מיונים: הכדים נשארים מסומנים.", "needs_live": false },
+    { "title_he": "המדף בעולם: גלילים חשופים בלי מדף ובלי סימן טוב/מזיק", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/world160.js:22" } ],
+      "child_impact_he": "מה שנשאר מהעבודה הוא ערימת גלילים חומים זהים, עד 10. לא רואים מה מיינתי.", "systemic": false, "layer": "world",
+      "shared_code": null, "fix_he": "מדף אמיתי עם כדים בשני צדדים (טוב/מזיק).", "retest_he": "מבט מהזום ואחרי טעינה: המדף והכדים בצדדים.", "needs_live": false },
+    { "title_he": "ברמה 2-3 חלק מהכדים כבר ממוינים מהביקור הקודם", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-lishkot4.js:62 (id = n*3+i+1 עם 4 או 6 כדים)" } ],
+      "child_impact_he": "ברמה 3 בביקור חוזר ממיינים רק 3 מתוך 6. הקושי יורד במקום לעלות.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "id = n*count+i+1, או שהמדף מראה כדים ישנים בלי להוריד מהעבודה.", "retest_he": "ביקור שני ברמה 3: 6 כדים חדשים.", "needs_live": false },
+    { "title_he": "המודל ממיין גם בלי שהסימן הוצג", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h160/m-lishkot4.js:71-77" }, { "type": "guess", "ref": "כפתורים ישנים ב-S.bt עד הציור הבא; שתי נגיעות באותו פריים" } ],
+      "child_impact_he": "בהקשה כפולה מהירה אפשר אולי למיין את הכד הבא בלי לראות אותו.", "systemic": false, "layer": "other",
+      "shared_code": null, "fix_he": "M.sort מחזיר null אם M.swirl < BA.SWIRL.", "retest_he": "שתי הקשות מהירות על ✓: רק כד אחד ממוין.", "needs_live": true },
+    { "title_he": "הכוס והמונה מצוירים על הכוהן; המצלמה על עמוד ולא על המדף", "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/10-end-budget.jpg" } ],
+      "child_impact_he": "העיגול של הכוס מכסה את חזה הכוהן והמונה על רגליו. רוב המסך עמוד ושולחנות אבן ריקים.", "systemic": false, "layer": "camera",
+      "shared_code": null, "fix_he": "שוט שמראה את הכוהן בצד ואת המדף והכוס במרכז.", "retest_he": "צילום: הכוהן שלם, הכוס 15% מהרוחב לפחות.", "needs_live": false },
+    { "title_he": "עומס סטטי גבוה: 2.37 מיליון משולשים במחשב, 1.2 מיליון בטלפון", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[0].triangles=2374740, calls=261" }, { "type": "measure", "ref": "profiles.phone.load[0].triangles=1199134, calls=144" } ],
+      "child_impact_he": "פי 2.4 מתקציב הנייד (500 אלף). ייתכן גמגום בטלפון חלש.", "systemic": true, "layer": "world",
+      "shared_code": null, "fix_he": "LOD לעולם ולדמויות בזמן משחקון.", "retest_he": "FPS בטלפון אנדרואיד אמיתי.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "יציב: אין שגיאות, השוט קבוע ולא זז מתחת לעכבר, והמדף נשמר בין ביקורים.",
+    "worst": "במחשב: כפתור ימני מוזג במקום להסתכל, אין גלגלת בהליכה ואין מקלדת. וההגשה נגמרת בקליק אחד.",
+    "prototype": "כל המשחקון הוא ציורי קנבס שטוחים (עיגול כוס, מלבני כדים) מעל כוהן שעומד; המדף בעולם הוא גלילים חשופים.",
+    "needs_live": ["זום בגלגלת בתוך המשחקון (לא נמדד)", "צילום סיום ומשיכה לאחור", "רענון וכניסה חוזרת", "הקשה כפולה על כפתורי המדף", "FPS בטלפון עם 1.2 מיליון משולשים", "רמות 2 ו-3 (לא צולמו)"]
+  },
+  "sources_flags": [
+    { "claim_he": "המשחקון מגיש יין לכוהנים בעזרה בזמן העבודה", "rule_or_source": "ויקרא י, ט: \"יין ושכר אל תשת... בבאכם אל אהל מועד\"", "verified": false },
+    { "claim_he": "סימן השמרים בסיבוב הכוס כמבחן יין טוב/מזיק", "rule_or_source": "מסומן [מח] בקוד (src/game/h160/act-lishkot4.js:81); אין מקור מצוטט (כלל 37)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שכולה ציורים שטוחים על המסך, עם מכניקה שאפשר לעקוף (החזקה במקום מוזגת, קשקוש מגלה, קליק מגיש). במחשב השליטה שבורה: כפתור ימני עושה פעולת משחק, אין גלגלת בהליכה ואין מקלדת. לא מאושר."
+}

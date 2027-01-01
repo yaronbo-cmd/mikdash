@@ -1,0 +1,209 @@
+{
+  "row": "c:stage=1rank150",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (לשוניות וחזור)", "result": "pass", "evidence": "measure:profiles.pc.play.screen.decision (לשונית 'כל הילדים בונים' החליפה תוכן 360→556 תווים); still:pc/09-hit.jpg; measure:profiles.pc.play.screen.leave (חזור → הלובי)" },
+        { "test_he": "קליקים לא אובדים: לשוניות התפריט עובדות אחרי שנכנסים לדירוגים מתוך ☰", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:192 (map.tab נדרס) + src/game/base141/ui.js:384,390 + ui.js:44" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "מסך DOM בלי מצלמה ובלי גלילה: measure:profiles.pc.play.screen.scroll='nothing scrolls on this screen'" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes[right-drag] לא מתעד contextmenu" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc = חזור)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[escape].reacted=false; code:src/game/base141/ui.js (אין keydown בכל base141)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (שורה אחת ו-2 לשוניות קטנות, 85% מהמסך כחול ריק); code:src/game/base141/css.js:74" },
+        { "test_he": "ממשק לא נשבר בגודל החלון", "result": "pass", "evidence": "measure:profiles.pc.play.screen.open.clippedText=[] sidewaysScroll=false (רק 1600×900 נבדק)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך ניהול DOM על הלובי, בלי מצלמה משלו ובלי עולם תלת־ממדי בפריים. הגלגלת והגרירה הימנית לא הזיזו כלום (measure:profiles.pc.controls.probes wheel-out/right-drag zoomOut=false), וזה צפוי למסך כזה.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (מסך DOM)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "אין מצלמה במסך; אבל מצלמת העולם זזה מאחורי המסך: measure:profiles.pc.controls.probes[left-drag-right-side].change.moved=21.53 (ראו ממצא 1)" }
+      ]
+    },
+    "10": {
+      "score": null,
+      "na_reason_he": "אין פיזיקה, אין חפצים ואין ניקוד במסך. המסך רק מציג שיאים וקישור 'שבור שיא' למשחקון. אין דרך לצבור ניקוד מתוכו.",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי המיומנות (עקיפה)", "result": "na", "evidence": "code:src/game/nihul150/screens.js:169-195 (אין פעולה שנותנת ניקוד, דינרים או התקדמות; map.rec רק שולח למשחקון)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "na", "evidence": "מסך ניהול בלובי לפי האיפיון (docs/specs/nihul-habniya-v2-he.md §10); code:src/game/nihul150/index.js:56" },
+        { "test_he": "אין מסך מנותק או מעבר שמסתיר את העולם", "result": "fail", "evidence": "still:pc/01-open.jpg → still:pc/02-ready.jpg (המסך נפתח מעל סרט הפתיחה; העולם ממשיך לרוץ ומתחיל משימה מאחוריו: measure:profiles.pc.controls.probes[left-drag-right-side] phase walk→act bkia1); still:pc/11-end.jpg (חזור מוביל ללובי ולא לעולם)" },
+        { "test_he": "מה שהושג מוצג נכון (השיאים)", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:162,188 (titleOf מכיר רק 8 מפתחות, אחרת מפתח לטיני); code:src/game/base141/ui.js:447 (כל סיכום נרשם); code:src/game/midrash/index.js:105 ('midrash-review')" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין משימת בנייה במסך הזה" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].scoreKept=true doubled=false (המסך קורא בלבד)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul150/screens.js:169-195 (אין פרס במסך)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta כולו 0 (בטלפון, על נקודת העבודה ולא על המסך)" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play] scoreKept=true doubled=false" },
+        { "test_he": "כניסה חוזרת לא שוברת מצב", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:192 + src/game/base141/ui.js:384,390 (אחרי ביקור בדירוגים בתוך ☰ לשוניות התפריט מציגות את השיאים)" },
+        { "test_he": "המשחק לא משנה מצב בלי שהילד רואה", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[left-drag-right-side] st before walk → after act bkia1, stateKept=false, still:pc/05-left-drag-right-side.jpg מראה את מסך הדירוגים; code:src/game/h109/director.js:1195-1197; code:src/game/base141/api.js:55 (fire('home') בלי מאזין)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "העולם ממשיך לרוץ מאחורי מסך הדירוגים ומתחיל משימה בלי שהילד רואה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[left-drag-right-side]: before.st={phase:walk,mission:bkia1} after.st={phase:act,act:bkia1}, stateKept=false, camera moved 21.53" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg (באותו רגע המסך מציג רק את דירוגים)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1190-1197 (המגנט מוביל את הכהן לעמדה ו-beginAct רץ לבד)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:154,171 + src/game/base141/api.js:55 (fire('home',true) ואף אחד לא מאזין: הבמאי לא נעצר)" }
+      ],
+      "child_impact_he": "הילד קורא את השיאים, ומאחורי המסך סרט הפתיחה נגמר, הכהן הולך לבד לסלע ומשחקון 'מבקעים' מתחיל. כשהוא חוזר לעבודה הוא נוחת באמצע משחקון שלא בחר להתחיל, ופספס את מבט הפתיחה על ההר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/base141/ui.js:151 (openHome) / src/game/h109/director.js:1190",
+      "fix_he": "כשהלובי או מסך שלו פתוחים: לעצור את הבמאי (בלי מגנט, בלי beginAct, בלי התקדמות סרט) דרך מאזין ל-BASE.on('home'), ולהמשיך מאותה נקודה כשנסגר.",
+      "retest_he": "לפתוח #stage=1#rank150, לחכות 60 שניות במסך, לסגור וללחוץ 'לעבודה!': הכהן עדיין בתחילת ההליכה ולא בתוך משחקון; phase לא השתנה בזמן שהמסך היה פתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לשוניות התפריט ☰ נתקעות אחרי כניסה ללשונית דירוגים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:192 (drawRank כותב map.tab על ה-map של התפריט)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:384 (התפריט מעביר לדירוגים את ה-map שלו) ו-ui.js:390 (map.tab של התפריט נדרס)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:44 (wire קורא map[...] בזמן הלחיצה, כך שהפונקציה החדשה נקראת)" }
+      ],
+      "child_impact_he": "ילד פותח ☰, לוחץ 'דירוגים', ואז 'כתב כמויות' או 'הגדרות': במקום לעבור, המסך מציג שוב את השיאים והלשונית המסומנת לא משתנה. נראה שהכפתור שבור. רק סגירה ופתיחה מחדש מתקנות.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:384",
+      "fix_he": "לתת לכל מסך מוטמע map משלו (למשל Object.create(map) או map נפרד ל-mb), ולא לדרוס את map.tab של התפריט.",
+      "retest_he": "☰ → דירוגים → כתב כמויות → חדשות ההר → הגדרות: כל לחיצה מחליפה תוכן ומסמנת את הלשונית הנכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השיאים יציגו שמות משחקונים באנגלית (מפתח פנימי) לכל משחקון שאינו משלבים 0–1",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:162 (titleOf מכיר רק 8 מפתחות ומחזיר את המפתח עצמו)" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:188 (כל רשומה ב-rec נכנסת לטבלה)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:447 (B.record(o.game) לכל סיכום) + src/game/h109/director.js:1084 (game: m.k) + src/game/midrash/index.js:105 ('midrash-review')" }
+      ],
+      "child_impact_he": "אחרי משחקון בשלב 2, בבית המדרש או באולם, ב'השיאים שלי' תופיע שורה כמו 'midrash-review' באותיות לטיניות בתוך רשימה עברית. הילד לא יודע לאיזה משחקון השיא שייך. (לא נראה בצילום: הפרופיל היה חדש וריק.)",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/base141/ui.js:447",
+      "fix_he": "שם תצוגה מתוך הרישום של כל משחקון (act title / ULAM_GAMES / midrash) ולא מטבלה קשיחה של 8; לשמור title ברשומת השיא.",
+      "retest_he": "פרופיל עם שיא בשלב 2, במשחק אולם ובבית המדרש: כל השורות בעברית ובשם המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מתוחה: שורה אחת ו-85% כחול ריק",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/09-hit.jpg" },
+        { "type": "code", "ref": "src/game/base141/css.js:74 (.b41-scr inset:0 בלי רוחב מרבי או פריסה למסך רחב)" }
+      ],
+      "child_impact_he": "ילד בן 12 במחשב רואה מסך כחול ענק עם שורת טקסט אחת בפינה ושתי לשוניות קטנות. אין מה לעשות, אין תמונה, אין שיא להשוות. זה נראה כמו עמוד שלא נטען.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:74",
+      "fix_he": "פריסה למחשב: עמודה מרכזית ברוחב מוגבל, ומצב ריק עם תמונה ופעולה ברורה ('לשחק את מבקעים ולקבוע שיא ראשון' שמוביל למשחקון).",
+      "retest_he": "צילום 1600×900 של מצב ריק ומצב מלא: התוכן ממלא את המרכז, יש פעולה אחת בולטת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא סוגר את המסך",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[group=escape].reacted=false" },
+        { "type": "code", "ref": "src/game/base141/ui.js (אין keydown בתיקייה base141)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לצאת ושום דבר לא קורה; צריך לחפש את החץ בפינה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "Esc סוגר את המסך העליון (back) ואת הלובי; מספרים או חיצים מחליפים לשונית.",
+      "retest_he": "Esc במסך הדירוגים חוזר ללובי; Esc נוסף סוגר את הלובי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני צלילי 'טאפ' על כל לחיצה",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: tap ב-tWall 69738 וגם 69739; tap פעמיים ב-83626" },
+        { "type": "code", "ref": "src/game/base141/ui.js:41 (wire מוסיף pointerdown capture גם ללובי וגם למסך, שניהם מנגנים tap)" }
+      ],
+      "child_impact_he": "כל לחיצה נשמעת כפולה וחזקה יותר מהמתוכנן.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "לנגן את צליל הלחיצה פעם אחת לאירוע (סימון על האירוע או רק בשכבה הפנימית).",
+      "retest_he": "יומן הצלילים: tap אחד לכל לחיצה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור #rank150 מכסה את סרט הפתיחה, ו'חזור' מוביל ללובי ולא לעולם",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg → pc/02-ready.jpg" },
+        { "type": "still", "ref": "pc/11-end.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/index.js:84-90 (setTimeout 2200) + src/game/base141/ui.js:196 (screen פותח את הלובי)" }
+      ],
+      "child_impact_he": "מי שנכנס מהקישור רואה שנייה של הר ואז מסך כחול; מבט הפתיחה על הר הבית (כלל 3) מוסתר. זה בעיקר קישור בדיקה, אבל בדרך הרגילה (☰) הילד גם יוצא ללובי ולא לעולם.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "לפתוח את קישור הבדיקה רק אחרי סרט הפתיחה, או לעצור את הסרט עד הסגירה (ממצא 1).",
+      "retest_he": "#stage=1#rank150: סרט הפתיחה רץ עד הסוף לפני המסך או אחריו, לא מתחתיו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: העולם כולו (2 מיליון משולשים במחשב, מיליון בטלפון) מצויר מאחורי מסך אטום",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=174, triangles=1964876, geometries=348, textures=98" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=104, triangles=1014462 (פי 2 מתקציב 500 אלף), pixelRatio=1.5" },
+        { "type": "code", "ref": "src/main.js (אין דילוג על ציור העולם כש-body.b41-open); src/game/base141/ui.js:156 (במה תלת־ממדית שנייה ללובי באותו זמן)" }
+      ],
+      "child_impact_he": "בטלפון חלש מסך טבלה פשוט עלול לחמם את המכשיר ולרוקן סוללה, כי העולם המלא והכהן של הלובי מצוירים כל הזמן מתחת למסך שלא רואים דרכו.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/base141/ui.js:151",
+      "fix_he": "כשמסך לובי אטום פתוח: לעצור את ציור העולם (או להוריד לפריים בשנייה) ולעצור את במת הלובי כשמסך מכסה אותה.",
+      "retest_he": "renderer.info ו-FPS במכשיר אנדרואיד אמיתי כשמסך הדירוגים פתוח: אין ציור של העולם.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המסך פשוט ולא שובר דבר: שתי לשוניות שעובדות, אין שגיאות קונסול, ואין בו ניקוד שאפשר לנצל (screens.js:169-195; meta.json errors ריק).",
+    "worst": "העולם לא נעצר כשהמסך פתוח: סרט הפתיחה רץ מתחתיו והמשחקון 'מבקעים' מתחיל לבד (probe left-drag-right-side: walk→act). ובתפריט ☰ לשונית הדירוגים חוטפת את שאר הלשוניות.",
+    "prototype": "במחשב: מסך כחול ריק עם שורה אחת; 'כל הילדים בונים' הוא תצוגה בלבד עם קוביות מצוירות ב-CSS ושני כרטיסים נעולים. אין החלטה אמיתית במסך.",
+    "needs_live": [
+      "מה קורה כשסוגרים את המסך ולוחצים 'לעבודה!' כשמשחקון כבר התחיל מאחור (H.go באמצע act)",
+      "FPS וחום בטלפון אנדרואיד כשמסך הדירוגים פתוח והעולם מצויר מתחתיו",
+      "האם כפתור ימני על המסך פותח תפריט דפדפן",
+      "איך נראית רשימת שיאים מלאה (8 שורות) ב-1600×900 וב-800×360"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך דירוגים פשוט ויציב בלי ניצול אפשרי, אבל במחשב הוא נראה כמו עמוד ריק, אין Esc, ובתפריט ☰ הוא שובר את שאר הלשוניות. החמור ביותר: העולם ממשיך לרוץ מתחתיו ומתחיל משימה בלי שהילד רואה. לא מאושר."
+}

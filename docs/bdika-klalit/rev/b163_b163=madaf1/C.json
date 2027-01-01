@@ -1,0 +1,205 @@
+{
+  "row": "b163:b163=madaf1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:118 — ברמה 1 כל גזר פסול מסומן באימוג'י 20px (💧🐛🍇); הבחירה היא זיהוי אייקון ולא שיפוט. ביד ליד המשתנה הוא גובה בלבד, ומותר לחכות במקום: m-yachad.js:123"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/05-play-early.jpg — שש משבצות גזרים ושורת 'מדף העצים: ◯◯◯' מראות מה עושים, גם אם שורת ההוראה ארוכה"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:84-86,132 — ניקוד 40/20/10 לפי מספר טעויות בלבד; ביד ליד מחטיאים רק אם מנסים (_tried), כך שהמתנה במקום הנכון תמיד 40"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false — הרובוט לא הגיע לסוף"},
+        {"test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:109 — ברמה 1 אחרי ההכנה השותף לוקח גזר כל P·0.7≈1.8 שניות, שלוש פעמים: כ-5.5 שניות של צפייה בלי קלט; ביד ליד כל מסירה מחכה למחזור P+0.95≈3.5 שניות (m-yachad.js:113-115, STYLE:22)"}
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — לא נמדד; בקוד הצליל וההדגשה באותו קליק (act-yachad.js:99)"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:108-110 — שלב 'shelf' ברמה 1 ושלב המתנה ליד בכל מסירה: אין מה לעשות"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:99,110 — pop + הדגשת משבצת; בתפיסה starPop + רטט + ניצוצות + מילה + אנימציית snap"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:78 — זהב מפעיל X.quick('מדויק!') ו-X.hit gold; טוב רק X.hit good"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 — finishAct בסוף בלבד"},
+        {"test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים"},
+        {"test_he": "מצב לא משתנה בשקט — ההצלחה נראית בעולם", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:85 — S.on=[] לעולם לא מתמלא; גזר שנבחר לא מופיע על המדף התלת־ממדי; still:pc/09-end-budget.jpg המדף ריק"}
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שהשחקן פועל עליו נפח תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:117 — הגזרים הם אימוג'י 🪵 בתוך מלבנים על קנבס דו־ממדי; ביד ליד 🤲/✋ בתוך עיגולים (act-yachad.js:36-43); still:pc/08-play-mid.jpg"},
+        {"test_he": "אבן/עץ/מתכת/זהב/מים נבדלים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:82-83 — המדף שלוש קופסאות BoxGeometry בצבע חום אחיד flatShading; still:pc/08-play-mid.jpg נראה כמו ספסל"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:131-135 — במדף המזרק/המחתה הקערה היא מלבן מעוגל דו־ממדי והמילוי פס צבע; still:pc/08-play-mid.jpg"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-end-budget.jpg — המדף והדמויות מוסתרים מאחורי שורת ההוראה והמשבצות; רואים רק את האימוג'י"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:21 ambientDmut — אנימציית סרק בלבד; act-yachad.js:83-84 שתי דמויות מוצבות פעם אחת ולא מוסרות דבר; still:pc/07..09 אותה תנוחה"}
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בצילום ובקוד)", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:52 — רמה 2 מוסיפה יד ליד (3 מסירות), רמה 3 רק 5 במקום 3; 'מקבלים/מוסרים' בשרשרת הוא טקסט בלבד (m-yachad.js:102, act-yachad.js:146). measure:levels[*].skipped='row time budget' — אין צילום לרמות 2-3"},
+        {"test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:118 — סימון הגזר הפסול 20px ברמה 1, 14px ברמה 2, קו צבע קטן ברמה 3; שם החלק בסדר הנושאים רק ברמה 1 (act-yachad.js:123)"},
+        {"test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess — חלון התפיסה (R=0.11, HOLD=0.22, WIN=0.95, m-yachad.js:24) נדיב; ברמה 3 הקו הקטן בטלפון עלול להיות בלתי נראה; דורש בדיקה חיה"}
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:99,109-112 — pop למגע, thud לטעות, starPop לתפיסה, fanfare למסירה; act3d.js:78 good/מדויק; kit160.js:52 finishAct"},
+        {"test_he": "אין צליל אחד לכל דבר / קול ייחודי למשחקון", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30 — אין VOICE ל-madaf, לכן 'good' כללי; ההחטאה ביד ליד היא 'ui' (קליק ממשק) act-yachad.js:111"},
+        {"test_he": "אין הצטברות", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.sounds — רק whoosh ו-stamp נרשמו, המשחקון לא שוחק"},
+        {"test_he": "יש השתקה", "result": "unknown", "evidence": "guess — השתקה כללית בהגדרות, לא נבדק כאן"}
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "סיבה מהותית לחזור (רמה עולה, שיא, תוצאה בעולם)", "result": "pass", "evidence": "code:src/game/h163/plan163.js:148-150 — 3 כוכבים פותחים רמה; best נשמר; הישג 'יד ליד בלי החטאה' (plan163.js:21); הוקים שבועיים (plan163.js:160)"},
+        {"test_he": "רואים שיפור / תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h163/plan163.js:153 — st.lastShelf נשמר כנתון בלבד; שום דבר לא נשאר על המדף בעולם (act-yachad.js:85)"},
+        {"test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:43-45 — אותם 6 גזרים ואותם 3 פסולים בהזזה מעגלית לפי n"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגזרים, הידיים והקערה הם אימוג'י וצורות שטוחות על קנבס; המדף התלת־ממדי הוא שלוש קופסאות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:82-83 (A.box ×3, flatShading, צבע אחיד)"},
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:117 (🪵 במלבן), :36-43 (🤲/✋ בעיגול), :131-135 (קערה = מלבן מעוגל)"},
+        {"type": "still", "ref": "pc/08-play-mid.jpg"},
+        {"type": "still", "ref": "phone/07-end-budget.jpg"}
+      ],
+      "child_impact_he": "הילד לוחץ על מדבקות בתחתית המסך, לא על עצים אמיתיים. העולם התלת־ממדי מאחור הוא תפאורה שלא קשורה למה שהוא עושה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:54 (A.box) + שכבת הקנבס של act3d לכל שלב ב",
+      "fix_he": "גזרי עץ תלת־ממדיים על ערימה בעולם (קליפה, טבעות, לחות כהה, חור תולעת, גפן מעוקל) שלוקחים ביד ומניחים על מדף עץ מעוצב; קערה ומחתה כמודלים עם נוזל/גחלים בתוכם.",
+      "retest_he": "צילום טלפון 800×360 באמצע ההכנה: הגזרים והמדף תלת־ממדיים בעולם ואין משבצות אימוג'י.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שנבחר לא מופיע על המדף: ההצלחה נשארת בשכבה השטוחה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:85 (S.on=[] לא בשימוש)"},
+        {"type": "still", "ref": "pc/09-end-budget.jpg"}
+      ],
+      "child_impact_he": "מניחים גזר ושום דבר לא קורה במדף עצמו, רק המשבצת מחליפה גוון. אין תחושה שבנית משהו.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "כל גזר טוב נוחת על המדף בעולם עם אבק קטן וצליל עץ; גזר פסול שהשותף מחזיר עף בחזרה לערימה בעולם.",
+      "retest_he": "שלושה צילומים אחרי כל בחירה: המדף מתמלא בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 בלי החלטה: הפסולים מסומנים באייקון גדול, ואחר כך כ-5 שניות צפייה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:118 (px 20 ברמה 1)"},
+        {"type": "code", "ref": "src/game/h163/m-yachad.js:109 (השותף לוקח כל P·0.7)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "הילד לוחץ על שלוש המשבצות בלי מדבקה ומחכה. אין אתגר ואין מה לשפר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לסמן את הפסול בחומר עצמו (כתם לחות, חור, קליפת גפן) גם ברמה 1, ולתת לשחקן להניח בעצמו על המדף בסדר/מקום שמשנה; לבטל את שלב ההמתנה או לתת לו פעולה (להושיט לשותף).",
+      "retest_he": "ילד שלא קרא הוראות טועה לפעמים ברמה 1 ומשתפר בפעם השנייה; אין 3 שניות בלי קלט.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יד ליד היא יישור גובה סטטי: אפשר להחזיק במקום ולחכות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/m-yachad.js:113-124 (היד מגיעה למקום קבוע ונפתחת ל-0.95 שניות; החטאה רק אם ניסית)"},
+        {"type": "code", "ref": "src/game/h163/m-yachad.js:24 (R=0.11, HOLD=0.22)"}
+      ],
+      "child_impact_he": "רואים לאן היד הולכת, שמים את האגודל שם ומחכים. אין תזמון, אין משקל, אין רגע של 'כמעט'. נראה כמו ממשק, לא כמו מסירה.",
+      "systemic": true, "layer": "other",
+      "shared_code": "src/game/h163/act-yachad.js:27-49 (lane משותף למדף ולמסע המפתחות)",
+      "fix_he": "המסירה בתנועה: היד של השותף נעה וצריך לפגוש אותה בזמן ובמהירות תואמת (כמו להעביר מקל בשליחים), וחפץ כבד מגיב באיחור; החזקה מוקדמת לא נספרת.",
+      "retest_he": "בדיקה בקוד: החזקה קבועה בגובה היעד לפני שהיד נפתחת לא נותנת 40; ילד בבדיקה חיה מחטיא לפעמים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון מסלול המפגש צר מדי: 108px גובה, עיגולים של 68px, נקודות במרחק 30px",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:27 (top 186, bot H-66 → 108px ב-360)"},
+        {"type": "measure", "ref": "profiles.phone.viewport=800×360"},
+        {"type": "guess", "ref": "אין צילום של שלב יד ליד (רמות 2-3 דולגו)"}
+      ],
+      "child_impact_he": "שלושת המקומות של היד כמעט חופפים, והאגודל מכסה את היעד. קשה להבין איפה בדיוק היד.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h163/act-yachad.js:27",
+      "fix_he": "להעביר את המפגש לעולם (בין שתי הדמויות) או לתת לו את רוב גובה המסך בטלפון.",
+      "retest_he": "צילום טלפון 800×360 של רמה 2 באמצע מסירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3 שונה מרמה 2 כמעט רק במספר המסירות",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/m-yachad.js:52 (3→5), :102 (chainSide טקסט בלבד)"},
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:146"},
+        {"type": "measure", "ref": "levels[0].skipped='row time budget', levels[1].skipped='row time budget'"}
+      ],
+      "child_impact_he": "'מקבלים מהקודם' ו'מוסרים לבא' נשמעים כמו כלל חדש, אבל הפעולה זהה. הילד מרגיש שזה רק יותר מאותו דבר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בשרשרת: קבלה מצד שמאל ומסירה לצד ימין בכיוונים שונים, ומלא/ריק שמתחלפים (מקבל את המלא ומחזיר את הריקן) עם משקל שונה.",
+      "retest_he": "צילומי רמה 2 ורמה 3 זה לצד זה: רואים מחווה או כלל שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדמויות לא מוסרות כלום: עומדות ליד המדף באנימציית סרק",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:83-84"},
+        {"type": "code", "ref": "src/game/h157/kit157.js:21 (ambientDmut)"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"},
+        {"type": "still", "ref": "pc/09-end-budget.jpg"}
+      ],
+      "child_impact_he": "המשחקון נקרא 'יד ליד' אבל בעולם אף יד לא נוגעת באף חפץ. התפיסה קורית רק בעיגולים השטוחים.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh)",
+      "fix_he": "אנימציית הושטה/קבלה לשתי הדמויות שמסונכרנת עם התפיסה, והחפץ עובר ביניהן בעולם.",
+      "retest_he": "רצף פריימים סביב תפיסה: החפץ עובר מיד ליד בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין קול ייחודי למשחקון; החטאה היא קליק ממשק",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:30,78"},
+        {"type": "code", "ref": "src/game/h163/act-yachad.js:111"}
+      ],
+      "child_impact_he": "ההחטאה לא נשמעת כמו החטאה, וההצלחה נשמעת כמו בכל משחקון אחר.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "VOICE ל-madaf: עץ נוחת על עץ להצלחה, 'שוש' של יד ריקה להחטאה.",
+      "retest_he": "יומן הצלילים בהחטאה ובהצלחה מראה שמות ייחודיים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: 'מה שהכנת זה מה שהשותף מקבל', והשותף מחזיר גזר פסול עם הסבר מהמקור (act-yachad.js:99). העזרה יורדת בין הרמות.",
+    "worst": "כל המשחק הוא מדבקות על קנבס שטוח; העולם מאחור לא משתנה, והמכניקה ברמה 1 היא ללחוץ על שלוש משבצות בלי מדבקה ולחכות.",
+    "prototype": "המדף משלוש קופסאות, הגזרים כאימוג'י, הידיים כאימוג'י בעיגולים, הקערה כמלבן, והדמויות בלי פעולת מסירה.",
+    "needs_live": [
+      "שלב יד ליד ברמות 2-3 לא צולם בכלל (דולג בגלל תקציב זמן)",
+      "האם ילד נהנה מהמסירה ומתי הוא משתעמם בהמתנה",
+      "קריאות קו הסימון הקטן של רמה 3 בטלפון אמיתי",
+      "שיהוי התגובה לקלט, עוצמת הצלילים והצטברותם",
+      "הרובוט לא שיחק: אין קלטים ואין סוף משחקון"
+    ]
+  },
+  "sources_flags": [
+    {"claim_he": "'עץ לח: לא למערכה' מוצג כהסבר הלכתי בלי מקור", "rule_or_source": "כלל 37: 'כל טענה עם מקור… מה שאין לו מקור מסומן המחשה'", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה הרעיון טוב (מכינים ומוסרים לשותף), אבל המכניקה דלה: ברמה 1 לוחצים על שלוש משבצות שאין עליהן מדבקה ומחכים, וביד ליד מיישרים גובה ומחכים. כל מה שהשחקן נוגע בו הוא אימוג'י על קנבס שטוח, והמדף בעולם עשוי משלוש קופסאות ולא משתנה. לא מאושר."
+}

@@ -106,10 +106,12 @@ export function makeSiyur(o = {}) {
   };
   function check(p) { p.checked = true; p.rest = 0; emit({ k: 'checked', id: p.id, x: p.x, z: p.z }); }
   /** a tap on the torch: the pulse — a finding within PULSE of the light trembles (if it can be seen from here) */
+  // (the same thumb holds the light and presses the pulse: with the light let go it goes out from the kohen himself, as far as he sees)
   M.pulse = () => {
-    if (!M.aim || M.done) return [];
-    const hit = finds.filter((f) => !f.found && visible(f) && Math.hypot(f.x - M.aim.x, f.z - M.aim.z) <= SIY.PULSE);
-    emit({ k: 'pulse', x: M.aim.x, z: M.aim.z, n: hit.length });
+    if (M.done) return [];
+    const k = kohen(), c = M.aim || k, R = M.aim ? SIY.PULSE : lv === 1 ? SIY.REACH + 3 : SIY.REACH;
+    const hit = finds.filter((f) => !f.found && visible(f) && Math.hypot(f.x - c.x, f.z - c.z) <= R);
+    emit({ k: 'pulse', x: c.x, z: c.z, n: hit.length });
     for (const f of hit) emit({ k: 'tremble', i: f.i, x: f.x, z: f.z, hint: f.hint });
     return hit;
   };
@@ -118,7 +120,7 @@ export function makeSiyur(o = {}) {
     if (M.done) return null;
     const lit = (q) => (M.aim && Math.hypot(q.x - M.aim.x, q.z - M.aim.z) <= SIY.PULSE + 1) || Math.hypot(q.x - kohen().x, q.z - kohen().z) <= SIY.NEAR + 2 || (lv === 3 && M.kohenW() && Math.hypot(q.x - M.kohenW().x, q.z - M.kohenW().z) <= SIY.NEAR + 2);
     const f = finds.filter((q) => !q.found && visible(q) && lit(q)).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
-    if (f && Math.hypot(f.x - x, f.z - z) <= SIY.HIT) {
+    if (f && Math.hypot(f.x - x, f.z - z) <= SIY.HIT * (lv === 1 ? 1.7 : 1)) {
       f.found = true; f.fixed = true; add(40, 'find');
       const p = places.find((q) => q.id === f.at); if (p && !p.checked) check(p);
       emit({ k: 'found', i: f.i, x: f.x, z: f.z, what: f.what, fix: f.fix || '', leaf: !!f.leaf });

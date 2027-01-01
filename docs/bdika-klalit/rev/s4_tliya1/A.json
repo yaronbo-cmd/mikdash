@@ -1,0 +1,213 @@
+{
+  "row": "s4:tliya1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/10-edge-rapid-taps.jpg | code:src/game/h144/act-tliya.js:73-74 | measure:profiles.phone.controls.probes[0].before.centerHit=2.95"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:68 (נקודות בדיקת הנדנוד ברדיוס 16, כלומר 32px) | code:src/game/h144/act-tliya.js:181 (נקודות הטריזים ברמה 2 במרווח 36px עם רדיוס 22: חופפות)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h144/m-tliya.js:43 + code:src/game/h144/act-tliya.js:256 (האבן מתחילה 180px מחוץ לחלון ברדיוס 79) | still:phone/06-play-mid.jpg"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[0].stateKept=true, change.moved=0"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 | code:src/game/h144/m-tliya.js:105 (liftLet)"},
+        {"test_he": "הכול בטווח האגודלים, HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg (פס ההוראה מכסה את ראש החלון העגול) | code:src/game/h144/act4.js:66 + code:src/game/h139/act3d.js:177 | guess: כל הנגיעות במרכז המסך, הרחק מהאגודלים"}
+      ]
+    },
+    "7": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:203 ('הכנף חופשית על צירה: עזבו אותה וראו לאן היא הולכת', 10 מילים) | still:phone/06-play-mid.jpg ('הצל באמצע הגומה, ואז הטריז', 6 מילים)"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:148-151,294-295 (יד רק ביתד, בחבק, בתפס ובפשפש) | still:phone/02-ready.jpg (אין יד ב-10 השניות הראשונות)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:73,75,79 (גרירה בחצי שמאל או ימין של המסך בלי שום הדגמה) | still:phone/10-edge-rapid-taps.jpg"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg | still:pc/17-play-mid.jpg (עיגול ריק וחלון מופשט, לא רואים כנף או שער) | measure:profiles.phone.controls.probes[0].before.centerHit=2.95"}
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:226 (גומה = פלח בגוון קרוב #8C7A5A מול #B9A880 בחלון מופשט) | code:src/game/h144/act-tliya.js:238 (הנדנוד מסובב אחרי הציור: לא נראה) | still:phone/14-miss.jpg"},
+        {"test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:240 (תוצאת בדיקת הנדנוד: צבע בלבד על עיגול קטן) | code:src/game/h144/act-tliya.js:204 (שבב: רק צליל)"},
+        {"test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h144/m-tliya.js:124 (again) | code:src/game/h144/act-tliya.js:208 ('דוחפים שוב')"},
+        {"test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h144/m-tliya.js (אין טיימר בכל המודל)"},
+        {"test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:88-89 + code:src/game/h109/director.js:959-961 (נזק בינוני מוריד 20 מהניקוד)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.nextTapTaken=true | measure:edge.cases[reload-mid-play].restartedClean=true"},
+        {"test_he": "אפשר באמת להיכשל (ניסיון החטאה מכוון)", "result": "fail", "evidence": "measure:edge.cases[miss-on-purpose].driverLog end: stars 3, pts 220/240, dmg 0 | still:phone/14-miss.jpg"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-mid.jpg | code:src/game/h139/act3d.js:130 (direction rtl)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts (תוויות המגירה 10.5px, 'המטרה' 11px) | code:src/game/h139/act3d.js:177 (הוראה ארוכה מתכווצת עד 11px)"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על פס כהה)"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:240 (ירוק/כתום בלבד לנדנוד) | code:src/game/h144/act-tliya.js:268 (טבעת ירוקה לכנף שעומדת)"},
+        {"test_he": "טקסט לא חתוך ולא מכוסה", "result": "fail", "evidence": "still:phone/02-ready.jpg (התווית 'בדיקה' יושבת על שפת החלון, פס ההוראה חותך את ראש החלון)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h144/act-tliya.js:143-151 (פעימה איטית sin(t*5) של הטבעות בלבד)"}
+      ]
+    },
+    "15": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h144/act-tliya.js:213-228 (ציר, פיח, גומה, כיפה, טריז, מנוף, חמורים, יתד, חבק, תפס המסגרת, פס האור, פשפש)"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/10-edge-rapid-taps.jpg ('מושכים את המנוף למטה' ואין מנוף בתמונה) | still:phone/05-play-early.jpg"},
+        {"test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/14-miss.jpg | code:src/game/h144/act-tliya.js (אין קישור או לחץ)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון מתנהל מול קיר: הכנף, השער והמנוף לא נראים",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.controls.probes[0].before.centerHit=2.95 (קרן המרכז פוגעת בגאומטריה 3 יחידות מהמצלמה, היעד 40 יחידות)"},
+        {"type": "still", "ref": "phone/02-ready.jpg, phone/05-play-early.jpg, phone/10-edge-rapid-taps.jpg, pc/02-ready.jpg, pc/17-play-mid.jpg"},
+        {"type": "still", "ref": "pc/19-burst-end-2.jpg (השער נראה רק אחרי סוף המשחקון)"},
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:57 + src/game/h144/act4.js:41-44 (gateCam d:40)"}
+      ],
+      "child_impact_he": "הילד רואה מסך חום וריק עם עיגול קטן. הוא לא רואה כנף, שער, מנוף או חמורים, ולא מבין מה הוא בונה. ההוראות מדברות על דברים שאינם על המסך.",
+      "systemic": false, "layer": "camera", "shared_code": "src/game/h144/act4.js:41",
+      "fix_he": "להעמיד את המצלמה בצד החצר של השער, בלי קיר בינה לבין הכנף, ולוודא בכל משחקוני שלב 4 שקרן המרכז פוגעת בכנף.",
+      "retest_he": "צילום מוכן בטלפון ובמחשב: הכנף כולה בפריים, centerHit קרוב ל-40.", "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה לאף גרירה, ובצעד האבן החפץ עצמו מחוץ לחלון",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:148-151,294-295 (יד־רמז רק ביתד, בחבק, בתפס ובפשפש)"},
+        {"type": "code", "ref": "src/game/h144/m-tliya.js:43 + src/game/h144/act-tliya.js:256 (האבן מתחילה 180px מהמרכז, החלון ברדיוס 79)"},
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:73 (גוררים בחצי שמאל של המסך, לא את האבן)"},
+        {"type": "still", "ref": "phone/06-play-mid.jpg"}
+      ],
+      "child_impact_he": "בשנייה הראשונה אין יד ואין חץ. 'הצל באמצע הגומה' כשהאבן לא נראית, ו'מושכים את המנוף' כשמנוף לא נראה. ילד בן 9 יקיש באקראי עד שיוותר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149 (A.hand קיים, המשחקון לא קורא לו ברוב הצעדים)",
+      "fix_he": "יד שמדגימה את התנועה המדויקת (גרירה, כיוון, מרחק) בכל צעד חדש, ונעלמת אחרי ביצוע נכון; האבן נראית בחלון מההתחלה; הגרירה מתחילה על החפץ.",
+      "retest_he": "ילד שלא הוסבר לו מצליח בכל צעד עד הניסיון השלישי; צילום של כל צעד מראה יד או חפץ מסומן.", "needs_live": true
+    },
+    {
+      "title_he": "הזום בצביטה ומבט האגודל הימני לא עובדים בטלפון",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; drag-right-half lookAround=false"},
+        {"type": "still", "ref": "phone/03-pinch-zoom-out.jpg, phone/04-drag-right-half.jpg"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:153 (canvas h109-ui מעל הכול)"}
+      ],
+      "child_impact_he": "ילד שצובט כדי להבין איפה הוא לא מקבל כלום, ולכן לא יכול לצאת מהקיר ולראות את השער.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "להעביר צביטה ומבט ימין גם דרך שכבת act3d (shared.md §9.1).",
+      "retest_he": "צביטה החוצה בטלפון מזיזה את המצלמה וחזרה לעבודה שומרת מצב.", "needs_live": false
+    },
+    {
+      "title_he": "טעות לא נראית בעולם, ואפילו החטאה מכוונת נותנת 3 כוכבים",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "measure", "ref": "edge.cases[miss-on-purpose].driverLog: stars 3, pts 220/240, dmg 0"},
+        {"type": "still", "ref": "phone/14-miss.jpg, phone/15-miss-2s.jpg (במקום רגע כישלון: כרטיס פרס)"},
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:226 (גומה = פלח בגוון דומה), :204 (שבב = צליל בלבד)"}
+      ],
+      "child_impact_he": "הילד לא רואה מה קלקל ולא לומד מזה. כשכל דבר מקבל 3 כוכבים, אין סיבה להתאמץ.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להראות את הגומה, השבב והטריקה על הכנף והאבן עצמן בעולם, עם חץ לאן לתקן; לכייל את הסבולות כך שיד לא מדויקת לא תקבל 3 כוכבים.",
+      "retest_he": "הרצת miss-on-purpose: פחות מ-3 כוכבים וצילום שמראה את הנזק על החפץ.", "needs_live": false
+    },
+    {
+      "title_he": "בדיקת הנדנוד: נקודות קטנות, תוצאה בצבע בלבד, והנדנוד לא מצויר",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:68 (רדיוס נגיעה 16 = 32px)"},
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:240 (ירוק/כתום בלבד)"},
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:238 (g.rotate אחרי שכל הציור הסתיים: אין תנועה)"},
+        {"type": "still", "ref": "phone/05-play-early.jpg"}
+      ],
+      "child_impact_he": "אצבע של ילד מפספסת את העיגולים בשפה. גם כשהוא פוגע, אין תנועה שמראה 'זה מתנדנד', רק צבע שקשה להבחין בו.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "יעדים של 48px לפחות; לצייר את הנדנוד באמת (סיבוב לפני הציור); להוסיף סימן או מילה לצד הצבע.",
+      "retest_he": "מדידת יעדים ב-800×360, ורצף פריימים אחרי לחיצה על השפה שמראה תנועה.", "needs_live": false
+    },
+    {
+      "title_he": "נקודת המנוף יושבת בדיוק על הגבול בין חצי שמאל לחצי ימין",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:75 (lift רק בחצי ימין) + src/game/h144/act4.js:56 (isLeft = x < W/2)"},
+        {"type": "still", "ref": "phone/10-edge-rapid-taps.jpg (טבעת המנוף ב-x=400 מתוך 800, החץ בפינה ימין)"},
+        {"type": "measure", "ref": "edge.cases[rapid-taps].delta.progress=0, stepCompleted=false"}
+      ],
+      "child_impact_he": "ילד שנוגע בטבעת המסומנת מעט שמאלה לא מקבל כלום. יש שני סימנים (טבעת וחץ) ולא ברור באיזה לגעת.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "הגרירה מתחילה על המנוף עצמו בכל מקום שהוא על המסך, וסימן אחד בלבד.",
+      "retest_he": "נגיעה וגרירה מהטבעת משני צדי הקו האמצעי מרימות את הכנף.", "needs_live": false
+    },
+    {
+      "title_he": "שפה מקצועית בלי המחשה: ציר, פיח, כיפה, טריז, חמורים, חבק, תפס",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:213-228"},
+        {"type": "still", "ref": "phone/10-edge-rapid-taps.jpg"}
+      ],
+      "child_impact_he": "ילד בן 9 יחשוב ש'מוציאים את החמורים' זה בעלי חיים, ולא יודע מה זה פיח או חבק. כשהחפץ גם לא נראה, המילה לא אומרת לו כלום.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "כל מונח מופיע ליד החפץ המודגש בפעם הראשונה; להחליף מילים קשות ('חמורי עץ' או 'תומכות', 'שחור' במקום 'פיח').",
+      "retest_he": "צילום לכל צעד: המונח בהוראה והחפץ שלו מסומן באותו פריים.", "needs_live": true
+    },
+    {
+      "title_he": "נזק מוריד נקודות מהניקוד",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:88-89 → src/game/h109/director.js:959-961"}
+      ],
+      "child_impact_he": "הילד רואה '−20' ומרגיש עונש במקום הסבר מה לתקן.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:959",
+      "fix_he": "להחליט מול בעל המשחק: הנזק נראה בעולם ומוריד דרגה (כשר במקום מהודר), בלי מספר שלילי.",
+      "retest_he": "פגיעה בשפת הגומה: אין '−' על המסך, והאבן הסדוקה נראית.", "needs_live": false
+    },
+    {
+      "title_he": "פס ההוראה מכסה את ראש החלון העגול",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/02-ready.jpg, phone/06-play-mid.jpg"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:177 (hy=96, גובה 38) + src/game/h144/act4.js:66 (ראש החלון ב-y≈111)"}
+      ],
+      "child_impact_he": "חלק מאזור העבודה מוסתר, והתווית 'בדיקה' נדחסת על שפת החלון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h144/act4.js:66",
+      "fix_he": "להוריד את החלון או להשתמש ב-A.hintY כדי שלא תהיה חפיפה ב-360px גובה.",
+      "retest_he": "צילום 800×360 ו-640×360: אין חפיפה בין הפס לחלון.", "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מ-12px: תוויות המגירה, 'המטרה', והוראה ארוכה שמתכווצת",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.dom.texts: צוותים/מלכים/היום 10.5px, 'המטרה' 11px"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:177 (px עד 11)"}
+      ],
+      "child_impact_he": "קשה לקרוא בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "מינימום 12px לכל טקסט ו-16px להוראה; לקצר הוראות במקום לכווץ.",
+      "retest_he": "מדידת dom.texts: אין טקסט מתחת ל-12px.", "needs_live": false
+    },
+    {
+      "title_he": "משפטי ביניים ארוכים מ-5 מילים",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h144/act-tliya.js:203,209,210,211 ('הכנף חופשית על צירה: עזבו אותה וראו לאן היא הולכת')"}
+      ],
+      "child_impact_he": "ילד לא קורא משפט של 10 מילים באמצע פעולה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "עד 5 מילים, והשאר בהדגמה.",
+      "retest_he": "ספירת מילים בכל A.say ו-A.hint.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שחרור אצבע באמצע גרירה והקשות מהירות לא תוקעים את המשחקון, ואין טיימר.",
+    "worst": "הילד משחק מול קיר: לא רואה את הכנף ולא את המנוף, ואין יד שמדגימה את הגרירות. ב-10 השניות הראשונות הוא רואה עיגול מופשט ומילה 'בדיקה'.",
+    "prototype": "כל המשחקון הוא סמלים על שכבת ציור דו־ממדית (עיגולים, חצים, '◤') מעל עולם חסום; משוב הכישלון הוא בעיקר צבע וצליל.",
+    "needs_live": ["האם ילד בן 9 מבין את הצעד הראשון בלי הסבר", "נוחות האגודלים כשכל היעדים במרכז המסך", "עוצמת הצלילים ותחושת הרטט", "רמות 2 ו-3 לא צולמו (skipped: row time budget)", "מסך הסיום במחשב הראה 0 נקודות ובטלפון 450: לבדוק אם זה ספירה מונפשת"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון נעשה מול קיר: הכנף והמנוף לא נראים, וההוראות מדברות על דברים שאינם על המסך. רוב הגרירות נעשות בלי יד־רמז, והמונחים מקצועיים ואין להם המחשה. טעות כמעט לא נראית, ואפילו החטאה מכוונת קיבלה 3 כוכבים. לא מאושר."
+}

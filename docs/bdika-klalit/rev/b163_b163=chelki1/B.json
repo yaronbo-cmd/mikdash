@@ -1,0 +1,194 @@
+{
+  "row": "b163:b163=chelki1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על כוהן במעגל, החזקת הדף, קליק על שלוש השאלות", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:200-208" },
+        { "test_he": "גלגלת מזיזה זום (בתוך המשחקון)", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (בקוד הגלגלת אמורה לעבוד בזמן משחקון; הרובוט בדק רק במצב הליכה ושם measure:profiles.pc.controls.zoomOutWorks=false)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:154 (קנבס המשחקון מסומן h109-ui) + code:src/game/h109/director.js:348 (הבמאי מדלג על h109-ui) | measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-120 (אין מאזין מקשים במשחקון) | measure:profiles.pc.controls.keys arrows/wasd moved=0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (לוח דו־ממדי של עיגולי אמוג'י על רקע כהה)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:phone/05-play-early.jpg (המספרים 2 ו-6 מוסתרים בידי העיגול שמתחת)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes (כל הבדיקות רצו במצב walk, act=null; בתוך המשחקון לא נבדק)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים ולא חותכת גאומטריה", "result": "unknown", "evidence": "measure:profiles.pc.controls.stateBefore=walk|chelki1|null" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg (עיגולים של כ-60px, כ-4% מהרוחב; מעגל הכוהנים התלת־ממדי לא נראה בכלל)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:161-162 (shot אחד בתחילת המשחקון) | measure:stills 07-10 cam.pos=[-81,40,58] קבוע" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false, timedOut=true (הסוף לא צולם)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h163/act-yachad.js:206 (פאזל היגיון, אין פיזיקה)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (הכוהנים במעגל לא נראים בפריים)" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/h163/m-yachad.js:232-238 (אין חפץ פיזי)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:234-237 (הקשה על כולם לפי הסדר מנצחת; טעות חושפת את התשובה; אפס שאלות = בונוס מלא)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם (לשכת הגזית)", "result": "pass", "evidence": "code:src/game/world/grid.js:2376 (gazit x -81 z 70) | still:pc/02-ready.jpg" },
+        { "test_he": "לא מסך מנותק: העולם נראה מאחורי העבודה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/08-play-mid.jpg (רצפה כהה בלבד, לוח דו־ממדי מעליה)" },
+        { "test_he": "מה שנעשה נשאר ונראה בעולם", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:240 (התוצאה רק winner במצב השמירה; אין סימן בעולם)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-184 (end מסיר את A.G כולל מעגל הכוהנים); הסוף עצמו לא צולם" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:51 (אין snapAt למשחקון הזה: התקדמות באמצע לא נשמרת) | measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js:43,52 (claim חוזר null אחרי done; ended נעול)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:233 (כוהן שכבר נמחק לא נספר שוב)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא שוברת ולא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "קליק ימני לא מבצע פעולת משחק", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-111 (dn לא בודק e.button: קליק ימני על כוהן מוחק אותו)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מנצחים בלי לחשוב: מקישים על כל הכוהנים לפי הסדר",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:234 (הקשה על החדש רק מחזירה אותו למעגל וחושפת שהוא התשובה)" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:237 (בונוס השאלות 40 ניתן גם כשלא שואלים כלל: shrugs<=2)" },
+        { "type": "code", "ref": "src/game/h161/m-common.js:5 (טעות אחת עולה רק 20 נקודות)" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg (הרובוט סיים עם 60 בלי לשאול)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שלא צריך לקרוא את הדף ולא לשאול: מקישים 1 עד 6, הטעות היחידה מגלה מי החדש, ומקבלים 60 מתוך 80 ו'מדויק!' זהב על השאלות. בכל שישית מהפעמים זה יוצא מושלם במזל. המיומנות (הסקה ממידע חלקי) לא נדרשת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "הקשה על מי שלא הוכח שהקטיר תעלה בניקוד משמעותי ולא תחשוף את התשובה; מחיקה מותרת רק אחרי שיש לה רמז ידוע (בדף שלך או שקיבלת מהשותף); בונוס השאלות רק כשנשאלה לפחות שאלה מועילה.",
+      "retest_he": "רובוט שמקיש 1..N בלי לשאול: לא מגיע ל-3 כוכבים ולא מקבל 'מדויק!' על שאלות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התשובה צפויה: אותו סדר לכל הילדים בכל ביקור",
+      "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:198 (a = (5n+3) % N: ברמה 1 מקום 4, 3, 2, 1, 6, 5...)" } ],
+      "child_impact_he": "מי שמשחק שוב, או שומע מחבר, יודע מראש מי החדש לקטורת. הביקור החוזר מאבד את האתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לגזור את מקום החדש מזרע שמשלב את מזהה השחקן ואת מספר הביקור, ולשמור על דטרמיניזם לכל שחקן.",
+      "retest_he": "חמישה ביקורים בשני פרופילים: הרצפים שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב בתוך המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (קנבס על כל המסך עם המחלקה h109-ui)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על h109-ui, ולכן onPtr :413 לא מתחיל מבט)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי לראות איפה הוא, ושום דבר לא קורה. כלל 61 לא מתקיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "ב-act3d להעביר ללחיצה ימנית (ולגרירה באזור פנוי שלא נתפס) את המבט של הבמאי, או להוציא את קנבס המשחקון מהסלקטור של hudEl.",
+      "retest_he": "בתוך המשחקון: גרירה ימנית מסובבת את המצלמה ו'מבט רגיל' מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון נראה כמו לוח דו־ממדי על רקע כהה, העולם ומעגל הכוהנים לא נראים",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:199 (שישה כוהנים תלת־ממדיים נבנים במעגל, אבל לא נראים בצילום)" },
+        { "type": "guess", "ref": "המצלמה מגובה 40 מעל רצפת הגזית בתאורת לילה; הסיבה לא הוכחה" }
+      ],
+      "child_impact_he": "הילד לא רואה את לשכת הגזית ולא את הכוהנים שהוא בוחר ביניהם, רק עיגולים עם אמוג'י. זה מרגיש כמו מסך חידה נפרד ולא עבודה בעולם.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:161",
+      "fix_he": "לכוון את המצלמה כך שמעגל הכוהנים יראה וימלא את הפריים, להאיר אותו, ולצייר את הסימנים מעל ראשי הכוהנים (מוקרן מהעולם) במקום לוח נפרד.",
+      "retest_he": "צילום play-early: רואים את ששת הכוהנים ואת קירות הלשכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת במשחקון, וחצים ו-WASD לא מזיזים את הכוהן בהליכה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd change.moved=0" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155-158 (רק מאזיני pointer)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ על החצים או WASD כדי ללכת ללשכה, ושום דבר לא זז. במשחקון אין קיצור מקשים לשאלות או לדף.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "WASD וחצים להליכה; במשחקון מקשים 1-8 לכוהנים, Q/W/E לשאלות, רווח להחזקת הדף.",
+      "retest_he": "בדיקת המקשים של הרובוט: moved>0 בהליכה ותגובה במשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא עושה כלום במצב הליכה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out במצב walk, distRatio=1)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בדרך ללשכה אי אפשר להתרחק ולראות את הר הבית בגלגלת. בתוך המשחקון הגלגלת לא נבדקה.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:509 (twin.js בלי מאזין גלגלת)",
+      "fix_he": "להוסיף ל-twin.js זום בגלגלת עם אותו מבט-על של הבמאי.",
+      "retest_he": "wheel-out במצב הליכה ובתוך המשחקון: zoomOut=true וחזרה לעבודה בלי איבוד מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קליק ימני על כוהן מוחק אותו",
+      "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:107-111 (dn לא בודק e.button)" } ],
+      "child_impact_he": "מי שמנסה להסתכל סביב בכפתור ימני מעל עיגול מוחק בטעות כוהן, ואם זה החדש נרשמת טעות.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-dn לקבל רק button 0 (או לנתב ימני למבט).",
+      "retest_he": "קליק ימני על עיגול: אין שינוי במצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התוצאה לא נשארת בעולם",
+      "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:240 (out = winner בלבד); src/game/h139/act3d.js:182 (מעגל הכוהנים מוסר בסוף)" } ],
+      "child_impact_he": "אחרי שמצאו את החדש לקטורת, בעולם לא רואים אותו הולך להקטיר או עומד במקום מסומן.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בסוף: הכוהן שנבחר הולך עם המחתה אל ההיכל, או נשאר מסומן בלשכה.",
+      "retest_he": "צילום אחרי הסוף ומבט-על: רואים את הנבחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: כ-2.3 מיליון משולשים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2347708, calls=259" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].triangles=1946498, calls=231" }
+      ],
+      "child_impact_he": "פי ארבעה מתקציב 500 אלף לנייד. בטלפון ישן ייתכן גמגום, לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "להסתיר את העולם הרחוק בזמן משחקון סגור, LOD לדמויות ולמבנים.",
+      "retest_he": "מדידה בטלפון אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של מידע מחולק בין שני צדדים עם שלוש שאלות קבועות מעניין, והמיקום בלשכת הגזית נכון.",
+    "worst": "אפשר לנצח בהקשה על כולם לפי הסדר בלי לקרוא ובלי לשאול, ועוד לקבל 'מדויק!' על שאלות שלא נשאלו.",
+    "prototype": "לוח של עיגולי אמוג'י על רקע כהה, בלי הכוהנים ובלי הלשכה בפריים; שלב 'הפייס' (lot) בקוד הוא קוד מת.",
+    "needs_live": [
+      "גלגלת וזום-על בתוך המשחקון (הרובוט בדק רק בהליכה)",
+      "רצף הפריימים של הפגיעה יצא ריק (burst-hit-pc.jpg)",
+      "סוף המשחקון, מסך הסיכום והמשיכה לאחור לא צולמו (timedOut)",
+      "רמות 2 ו-3 ומצבי הקצה (רענון, כניסה חוזרת) לא צולמו",
+      "FPS בטלפון עם 2.3 מיליון משולשים",
+      "מצב שני חברים בעכבר אחד: האם אפשר להחזיק את שני הדפים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "פאזל היגיון בלשכת הגזית שמוצג כלוח דו־ממדי, בלי הכוהנים והעולם בפריים. הקשה על כולם לפי הסדר מנצחת בלי מיומנות, והתשובה צפויה בכל ביקור. במחשב אין מבט בכפתור ימני ואין מקלדת, והזום בתוך המשחקון לא נבדק."
+}

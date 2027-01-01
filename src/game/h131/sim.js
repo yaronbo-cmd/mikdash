@@ -597,6 +597,14 @@ export function createSim(seed = 8, stones = STONES, block = null) {
   sim.reset = function () {
     sim.clearMix(); patch.fill(0); sim.repour = false; sim.time = 0;
   };
+  /** where the mix is still missing: the middle of the low place nearest the lowest cell (null when nothing is) */
+  sim.missingAt = function () {
+    let b = -1, bl = T.MISS_LEVEL; for (let c = 0; c < N; c++) if (floor[c]) { const l = ground[c] + solid[c] + vol[c]; if (l < bl) { bl = l; b = c; } }
+    if (b < 0) return null;
+    const x0 = cellX(b % NX), z0 = cellZ((b - (b % NX)) / NX); let x = 0, z = 0, n = 0;
+    for (let c = 0; c < N; c++) if (floor[c] && ground[c] + solid[c] + vol[c] < T.MISS_LEVEL) { const i = c % NX, cx = cellX(i), cz = cellZ((c - i) / NX); if (Math.hypot(cx - x0, cz - z0) < 1.6) { x += cx; z += cz; n++; } }
+    return { x: x / n, z: z / n };
+  };
   sim.isFull = function () {
     return sim.missingCells === 0;
   };

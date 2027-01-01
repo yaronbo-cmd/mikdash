@@ -1,0 +1,226 @@
+{
+  "row": "s13:kelonsa1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום הכלונס בהחלקה, ונטייה בטבעת) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h136/kelonsa-model.js:80-124" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/02-ready.jpg (צל ירוק מראה את היעד, אבל ההוראה 15 מילים); דורש ילד אמיתי" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:115-117 — ברמה 1 דוחפים ימינה עד הסוף, המושב עוצר את הקצה ב-0.3 ונשארת נשיאה 0.3 בכל צד: זהב אוטומטי. היציבות ברמה 1 תמיד 40 (:128)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "still:phone/28-edge-rapid-taps.jpg (כרטיס סיכום; לא נבדק כפתור חזרה)" },
+        { "test_he": "אין זמן מת ואין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:86 — ברמה 1 הכלונס מתיישר לבד 3° לשנייה מ-20°; הכניסה הנקייה (+10) מגיעה למי שמחכה. ניסיון הנעיצה הראשון חינם (:99)" },
+        { "test_he": "אין חזרות מיותרות, ויש מספיק עבודה ליחידה", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:30 POLES {1:[0]} — רמה 1 היא כלונס אחד; measure:profiles.phone.play.events end בזמן משחק ~7.5 שניות" }
+      ]
+    },
+    "2": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט שיחק דרך A.feed, בלי קלט אמיתי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h136/kelonsa-model.js:84 (נעילה רק 1.2 שניות אחרי נעילת כלונס)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h136/kelonsa.js:160-161 (תוק, רעידה, אבק, X.hit); measure:profiles.phone.eventLog.vibrate [12,30,18] ברגע הפגיעה" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h109/director.js:600 (perfect=גולד: הילה זהובה) ; still:phone/07-hit.jpg" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h133/kit10.js:38 ; still:phone/17-burst-end-1.jpg" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:phone/08-burst-hit-1.jpg..15-burst-hit-8.jpg (ההבזק על הרצועה ~850ms, אבל אחרי הנעילה אין חפץ פעיל)" },
+        { "test_he": "המילה 'מושלם!' קופצת על צעד מושלם (כלל 64)", "result": "fail", "evidence": "code:src/game/h136/kelonsa.js:161 award בלי X.quick; WORDS.quick מוגדר ב-src/game/h136/model.js:27 ולא בשימוש" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שפועלים עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h136/kelonsa.js:38 גליל 14 פאות בצבע אחיד #9A5B34 בלי מרקם; still:pc/02-ready.jpg נראה כצינור פלסטיק אדום־חום" },
+        { "test_he": "אבן, עץ, מתכת וזהב נבדלים", "result": "fail", "evidence": "still:pc/02-ready.jpg — הקיר משטח שטוח בצבע אחד, הכלונס צבע אחיד; code:src/game/h136/look.js:15 flatShading לכולם" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h136/kelonsa.js:41-42 עגלה וחבל הם קופסת יחידה מתוחה; :83-84 מסילה מקופסאות; src/game/h136/world.js:111,147 השקע 'העמוק' הוא עיגול כהה שטוח" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-start.jpg (כלונס נטוי, טבעת, רצועה ברורים)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/02-ready.jpg הכוהן עומד ידיים למטה עם פטיש; code:src/game/h136/kelonsa.js:115 רק hero.place, אין אנימציית עבודה" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h136/kelonsa-model.js:26-31 (נטיית קיר בקטעים, בחירת סדר, יד שנייה לנטייה, סף 6→4.5→3)" },
+        { "test_he": "רמות 2 ו-3 נראות שונות בצילום", "result": "unknown", "evidence": "measure:levels[*].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h136/kelonsa.js:114 (צל רק ברמה 1); kelonsa-model.js:86 (יישור עצמי רק ברמה 1)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h136/kelonsa-model.js:126-128,25 — ציון היציבות תלוי בזמן: ברמה 3 הקטע זז 0.02 לשנייה מהנגיעה הראשונה, זהב דורש ≤0.1. גם בסדר הטוב (אמצע קודם) לשני הכלונסים האחרים נשארות ~4 שניות יחד: מושלם ברמה 3 כמעט בלתי אפשרי (חישוב, guess לגבי זמני יד)" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h136/kelonsa.js:138-139 תפיסת הרצועה או הטבעת בלי צליל; אין צליל גלגול לעגלה בזמן גרירה" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h136/kit13.js:49 tok; kelonsa.js:160" },
+        { "test_he": "צליל למושלם נבדל", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.perfect=['ui'] (דרך הג'וס)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h136/kit13.js:51-52 rim, crack" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.phone.eventLog.soundsByMoment.end=['levelUp','star']" },
+        { "test_he": "צלילים ייחודיים לאירועים שונים", "result": "fail", "evidence": "code:src/game/h136/kelonsa.js:155,157 'עמוק בשקע' ו'במושב' משמיעים אותו V.seat()" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h136/kelonsa-model.js:105-108 (שריטה נספרת פעם אחת לכל נעיצה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h136/kit13.js:26" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בכל ביקור", "result": "pass", "evidence": "code:src/game/h136/model.js:63,72" },
+        { "test_he": "התוצאה נשארת בעולם", "result": "pass", "evidence": "code:src/game/h136/world.js:149,154 (הכלונס בנטייה שבה ננעל, שריטות נשארות); still:phone/26-end-budget.jpg" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "unknown", "evidence": "code:src/game/h136/model.js:10 (best, bestOf בשמירה) — לא נראה בצילום" },
+        { "test_he": "אחרי רמה 3 יש עוד סיבה לחזור", "result": "fail", "evidence": "code:src/game/h136/model.js:63 nextLevel נעצר ב-3: אותה רמה 3 שוב ושוב" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ברמה 1 הזהב אוטומטי: דוחפים עד הקיר ועוזבים",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:115-117" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:126-128" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:86" }
+      ],
+      "child_impact_he": "הילד גורר שמאלה עד הסוף, ימינה עד הסוף ועוזב, ומקבל זהב בלי לכוון. הכלונס מתיישר לבד, אז גם הכניסה הנקייה באה מהמתנה. אין רגע של מתח.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "המושב לא יעצור את הקצה: לבטל את העצירה בתחתית המושב או לשים בה קפיץ, כך שאיזון אמיתי (שני הקצוות שווים) ייעשה ביד. לבטל את היישור העצמי או לקצר אותו מאוד.",
+      "retest_he": "בוט שדוחף ימינה עד הסוף ועוזב צריך לקבל טוב או בסדר, לא זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 היא כלונס אחד של כ-6 שניות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:30" },
+        { "type": "measure", "ref": "profiles.phone.play.events: perfect ב-tGame 5707, end ב-7511" }
+      ],
+      "child_impact_he": "רגע אחרי שהבין מה עושים, זה נגמר עם מסך זהב מלא. אין יחידה שלמה ואין תחושת סיום שהושגה בעבודה (כלל 28).",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 שלושה כלונסים בלי נטיית קיר, עם הצל רק בראשון.",
+      "retest_he": "לספור כלונסים ברמה 1 ולמדוד את משך המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלונס, העגלה והחבל הם צורות בסיס בצבע אחיד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:38-42" },
+        { "type": "code", "ref": "src/game/h136/look.js:22" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "קורת ארז מלכותית נראית כמו צינור פלסטיק חום־אדום, העגלה קופסה, החבל מקל. אין עץ, אין סיבים, אין קצה חתוך.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h136/look.js:15 (std flatShading בלי מרקמים, גם mats10 של שלב 10)",
+      "fix_he": "כלונס עם מרקם קליפה וסיבים, קצוות חתוכים עם טבעות שנתיים; עגלה עם גלגלים על המסילה; חבל עם פיתול.",
+      "retest_he": "צילום ready במחשב ובטלפון: הכלונס נקרא כעץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השקע 'העמוק' והמושב הם עיגולים שטוחים, אין עומק",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/world.js:111" },
+        { "type": "code", "ref": "src/game/h136/world.js:147" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "כל המשחק הוא 'עמוק משמאל, רדוד מימין', אבל בעולם שניהם אותו עיגול כהה על קיר. הילד לא רואה למה צריך לדחוף שמאלה עד הסוף.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "שקעים אמיתיים בקיר (חור עם דפנות ועומק שונה), ומבט שרואה את הקצה נכנס.",
+      "retest_he": "צילום שבו הקצה המערבי בתוך השקע ורואים את העומק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן עומד בלי לעבוד ומסתיר את השקע המערבי",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/07-hit.jpg" },
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:115" }
+      ],
+      "child_impact_he": "הדמות נשענת עם פטיש ביד ולא נוגעת בכלונס, ועומדת בדיוק מול המקום שבו הקצה נכנס לשקע או נתקע בשפה. הרגע החשוב מוסתר.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעמיד את הכוהן מתחת לטבעת במזרח, ידיים על החבל, עם אנימציית משיכה; או להוריד אותו (כלל 62).",
+      "retest_he": "צילום ready ורגע הנעיצה: השקע המערבי גלוי, הכוהן בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התיבה הירוקה של הצל מכסה את הכלונס",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:114" },
+        { "type": "still", "ref": "phone/07-hit.jpg" }
+      ],
+      "child_impact_he": "אחרי הנעילה הכלונס נראה כמו פס ירוק מרובע; רגע ההצלחה נבלע בסימון.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "צל עגול וחלש יותר, שנעלם ברגע שהכלונס ננעל.",
+      "retest_he": "רצף הפגיעה בטלפון: אחרי הנעילה רואים עץ, לא ירוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' על נעילה מושלמת",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:161" },
+        { "type": "code", "ref": "src/game/h136/model.js:27" }
+      ],
+      "child_impact_he": "נעילה מושלמת נותנת +40 והילה, אבל לא את המילה שבשאר המשחק. בשלבים 2–3, עם כמה כלונסים, ההבדל בין זהב לטוב חלש.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850 quick() — לא נקרא בשלבים 11–15",
+      "fix_he": "לקרוא ל-X.quick על כל נעילה בזהב.",
+      "retest_he": "רצף הפגיעה: המילה 'מושלם!' מופיעה על הכלונס בתוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 (וכמעט גם ב-2) מושלם בלתי אפשרי: היציבות היא שעון",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:25" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:71-79" },
+        { "type": "code", "ref": "src/game/h136/kelonsa-model.js:128" },
+        { "type": "guess", "ref": "חשבון: רמה 3, אמצע ראשון ב-3 שניות → שני הקטעים האחרים ב-0.06 וזזים 0.01/ש; זהב דורש ≤0.1 → 4 שניות לשני כלונסים כולל בחירה ומעבר מצלמה של ~1.5 ש' כל אחד" }
+      ],
+      "child_impact_he": "ילד מדויק ואיטי לא יקבל לעולם שלושה כוכבים ברמה 3. הכלל 'בלי לחץ זמן' נשבר בשקט, וכתוב 'הסדר קובע' אבל בפועל המהירות קובעת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לעצור את הנטייה בזמן בחירה ומעבר מצלמה, ולמדוד יציבות לפי הנטייה ביחס לשכן (הסדק) ולא לפי הזמן.",
+      "retest_he": "בוט מדויק ברמה 3 בקצב יד אנושי (3 שניות לכלונס) מגיע לזהב בכל השלושה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תפיסת הרצועה שקטה, ו'עמוק' ו'מושב' באותו צליל",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:138-139" },
+        { "type": "code", "ref": "src/game/h136/kelonsa.js:155,157" }
+      ],
+      "child_impact_he": "גוררים קורה כבדה בשקט מוחלט; הילד לא שומע שהקצה הגיע לתחתית השקע להבדיל מהמושב.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "חריקת חבל בתפיסה, גלגול עגלה לפי המהירות, ו'בום' עמוק ונמוך לתחתית השקע.",
+      "retest_he": "יומן הצלילים: שם שונה לכל אחד מהאירועים grab, deep, seat.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מסך הסיום הוא סטודיו כחול עם '0 נקודות', לא האולם",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/28-edge-rapid-taps.jpg" },
+        { "type": "still", "ref": "pc/16-end-budget.jpg" }
+      ],
+      "child_impact_he": "אחרי שנעל את הכלונס הוא עובר לרקע כחול ריק עם '0 נקודות' (ייתכן שספירה שנעצרה בצילום), במקום לראות את הכלונס באולם (כלל 19).",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:440 summary()",
+      "fix_he": "סיכום קטן מעל העולם, עם המצלמה על מה שנבנה.",
+      "retest_he": "צילום הסיום: רואים את הכלונס במקומו מאחורי הכרטיס, והנקודות תואמות ל-HUD.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: להכניס קורה ארוכה מהפער לשקע עמוק, ואז להחזיר אותה למושב רדוד. פעולה פיזית אמיתית (כמו התקנת מוט וילון בין שני קירות), ובשלבים 2–3 יש קיר נוטה והחלטה על סדר.",
+    "worst": "ברמה 1 אין מיומנות: הכלונס מתיישר לבד, המושב מאזן לבד, וכלונס אחד נגמר אחרי 6 שניות עם מסך זהב מלא.",
+    "prototype": "כלונס גליל בצבע אחיד, עגלה וחבל מקופסאות, שקעים כעיגולים שטוחים, תיבה ירוקה מרובעת על קורה עגולה, כוהן שעומד ולא עובד.",
+    "needs_live": ["משקל הגרירה (העגלה מאחרת אחרי האצבע) ואם מרגישים קורה כבדה", "תגובה ראשונה לנגיעה תוך 100ms (הרובוט לא נתן קלט אמיתי)", "רמות 2 ו-3 לא צולמו: אם הקיר הנוטה וצבעי הקטעים מובנים", "אם אפשר להשיג זהב ברמה 3 בקצב יד אמיתי", "עוצמת הצלילים המסונתזים", "האם ילד ירצה שוב"]
+  },
+  "sources_flags": [
+    { "claim_he": "אורך הכלונס 11.6 אמה ('ויותר מעט') ונטיית הקיר החוצה כפירוש של 'שלא יבעט'", "rule_or_source": "src/game/world/grid.js:2036 מצטט מדות ג, ח; מלאכת שלמה; תפארת ישראל — מסומן 'המחשה'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מכניקה עם רעיון פיזי טוב (נעיצה בשקע עמוק והחזרה למושב), אבל ברמה 1 הזהב אוטומטי והמשחקון נגמר אחרי כלונס אחד. המראה עדיין אבטיפוס: גליל בצבע אחיד, קופסאות, שקעים שטוחים וכוהן שעומד ומסתיר. רמות 2–3 מוסיפות כלל אמיתי בקוד, אבל לא צולמו, והשעון הנסתר שם מונע מושלם."
+}

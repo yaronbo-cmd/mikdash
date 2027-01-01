@@ -1,0 +1,98 @@
+{
+  "row": "c:stage=1why150=sw:wall", "reviewer": "B", "itemType": "management",
+  "scores": {
+    "5": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: הכפתור הראשי עושה מה שהוא אומר", "result": "fail", "evidence": "still:pc/09-hit.jpg | measure:profiles.pc.stills[8].cam זהה ל-08 | code:src/game/h109/director.js:1087" },
+        { "test_he": "קליק על הכפתורים נקלט מיד עם צליל", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback tap dWallMs=7" },
+        { "test_he": "גלגלת מזיזה זום", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (חלון מודאלי, לא משחקון; העולם בשלב סרט)" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן ובלי לשבור את החלון", "result": "pass", "evidence": "still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר, Enter מאשר)", "result": "fail", "evidence": "code:src/game/nihul150/flags3d.js:225-231 (רק click, אין keydown); measure:profiles.pc.controls.keys escape reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/08-screen-open.jpg (חלון 430px במרכז, גופנים 13-20px, העולם מאחור)" }
+      ] },
+    "6": { "score": null, "na_reason_he": "חלון ניהול DOM מעל העולם, בלי מצלמה משלו. המצלמה לא זזה מתחת לחלון (בדקתי, תקין), אבל אין כאן משחקון שצריך זום.",
+      "tests": [
+        { "test_he": "המצלמה לא קופצת ולא נתקעת כשהחלון נפתח ונסגר", "result": "pass", "evidence": "measure:profiles.pc.controls.cameraReturned=true, stateKept=true" },
+        { "test_he": "זום החוצה וחזרה", "result": "na", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (שלב סרט של שלב 1 מתחת לחלון)" }
+      ] },
+    "10": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר לצבור ניקוד או התקדמות בלי עבודה", "result": "pass", "evidence": "measure:exploit.anyGain=false; edge rapid-taps delta score=0" },
+        { "test_he": "התנאים בחלון נגזרים ממצב העולם האמיתי", "result": "pass", "evidence": "code:src/game/nihul150/model.js:212-222" },
+        { "test_he": "הצעד הבא שהחלון מציע הוא הצעד שהמשחק באמת מחכה לו", "result": "fail", "evidence": "still:pc/08-screen-open.jpg (בחלון: 'צא לבקוע אבן'; בשורת ההוראה: 'מותחים חבל')" },
+        { "test_he": "הכפתור 'צא לבקוע אבן' באמת מביא לעבודה", "result": "fail", "evidence": "code:src/game/h109/director.js:1087,822-823 | still:pc/09-hit.jpg" }
+      ] },
+    "12": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "החלון מעל העולם האמיתי, לא מסך מנותק", "result": "pass", "evidence": "still:pc/08-screen-open.jpg" },
+        { "test_he": "פתיחה וסגירה לא מוחקות ולא משנות התקדמות", "result": "pass", "evidence": "measure:exploit.attempts[*].delta.saveBytes=0" },
+        { "test_he": "טעינה מחדש: המצב נשמר והחלון חוזר מהקישור", "result": "pass", "evidence": "still:phone/15-edge-reload.jpg | measure:edge.cases[3].scoreKept=true" },
+        { "test_he": "אין תגמול כפול בכניסה חוזרת", "result": "pass", "evidence": "measure:edge.reentry.rewardAgain='no score from the replay', coinsAgain=0" },
+        { "test_he": "כלל 69: כלים ופיגומים יורדים בסוף משימה", "result": "na", "evidence": "מסך ניהול, אין כאן משימה שבונה דבר (still:pc/10-end.jpg זהה לפני ואחרי)" },
+        { "test_he": "אין שינוי מצב נסתר מלחיצה שלא קרתה בפועל", "result": "fail", "evidence": "code:src/game/nihul150/index.js:47 (M.st.prefer נכתב לפני שבודקים אם goKind הצליח)" }
+      ] },
+    "16": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאת קונסול שמשפיעה", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "measure:edge.cases[0].delta.score=0" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "pass", "evidence": "measure:edge.cases[3].doubled=false; still:phone/10-reentry.jpg" },
+        { "test_he": "פעולה בזמן מצב אחר של המשחק (סרט הפתיחה) לא נבלעת בשקט", "result": "fail", "evidence": "still:pc/09-hit.jpg; measure:profiles.pc.play.screen.decision (אחרי הלחיצה phase=film, mission=null)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הכפתור 'צא לבקוע אבן' לא עושה כלום כשהמשחק בשלב הסרט", "dim": 16, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/08-screen-open.jpg → pc/09-hit.jpg (אותה מצלמה בדיוק)" },
+                    { "type": "still", "ref": "phone/05-screen-open.jpg → phone/07-hit.jpg" },
+                    { "type": "code", "ref": "src/game/h109/director.js:1087 (phase!=='walk' → goTo) ו-822-823 (goTo מחזיר false בלי כלום)" },
+                    { "type": "code", "ref": "src/game/nihul150/flags3d.js:230 (החלון נסגר לפני שיודעים אם הנסיעה הצליחה)" },
+                    { "type": "measure", "ref": "profiles.pc.stills[8..10]: phase=film, mission=null; cam.pos זהה" } ],
+      "child_impact_he": "הילד לוחץ על הכפתור הצהוב הגדול, החלון נעלם ושום דבר לא קורה. אין מעוף, אין הודעה. הוא לא יודע אם הוא עשה טעות או שהמשחק תקוע.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/h109/director.js:1086-1092",
+      "fix_he": "לפני שסוגרים את החלון: לבדוק אם הבמאי פנוי (phase==='walk'). אם לא, להשאיר כפתור כבוי עם שורה 'קודם מסיימים את החבל', או לשמור את הבקשה ולבצע אותה כשהסרט נגמר. goFix צריך להחזיר הצלחה או כישלון.",
+      "retest_he": "לפתוח #stage=1#why150=sw:wall, ללחוץ 'צא לבקוע אבן' בזמן החבל: או שהמצלמה עפה לסלע, או שמופיעה הודעה ברורה. אותו דבר מהבית (☰) בזמן סרט.", "needs_live": false },
+    { "title_he": "החלון שולח לבקוע סלע בזמן שהמשחק מבקש למתוח חבל", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/08-screen-open.jpg (בחלון: 'צא לבקוע אבן'; למטה: 'מותחים חבל: געו ביתד הראשונה')" },
+                    { "type": "code", "ref": "src/game/nihul150/model.js:212-222, 237-238 (התנאים לא יודעים על מצב הפתיחה של שלב 1)" } ],
+      "child_impact_he": "שתי הוראות סותרות על אותו מסך. ילד בן 12 ינסה ללכת לסלע ויגלה שאין לו איך.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul150/model.js:178",
+      "fix_he": "להעביר לפונקציית flags את מצב הבמאי: כשיש פתיחה פעילה, הצעד הבא הוא הפתיחה עצמה ('קודם מותחים את החבל').",
+      "retest_he": "באותו קישור: הצעד המודגש בחלון זהה לשורת ההוראה בתחתית.", "needs_live": false },
+    { "title_he": "אין סגירה במקלדת (Esc) ואין מיקוד על החלון", "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/flags3d.js:221-234 (רק מאזין click)" },
+                    { "type": "measure", "ref": "profiles.pc.controls.keys escape: reacted=false" } ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לסגור והחלון נשאר. צריך לחזור לעכבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/nihul150/flags3d.js:225",
+      "fix_he": "Esc סוגר ('לא עכשיו'), Enter מפעיל את הכפתור הראשי, ומיקוד אוטומטי על הכפתור הצהוב בפתיחה.",
+      "retest_he": "לפתוח את החלון ולהקיש Esc: נסגר. לפתוח שוב ולהקיש Enter: יוצא לעבודה.", "needs_live": false },
+    { "title_he": "לחיצה על 'צא' משנה העדפה שמורה גם כשהנסיעה לא קרתה", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/index.js:47 (M.st.prefer נכתב לפני goKind)" } ],
+      "child_impact_he": "לא רואים מיד. בפעם הבאה שהילד הולך לבקוע, המשחק עלול לבחור אזור שהוא לא בחר.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לכתוב את prefer רק אחרי ש-goKind החזיר הצלחה.",
+      "retest_he": "ללחוץ 'צא' בזמן סרט, לבדוק ש-M.st.prefer לא השתנה.", "needs_live": false },
+    { "title_he": "פתיחה מהקישור בזמן קבוע (2.2 שניות) בלי לחכות לרשימת הדגלים", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/index.js:84-90 ו-flags3d.js:222 (אם הרשימה ריקה, חוזר בשקט)" },
+                    { "type": "guess", "ref": "במכשיר איטי הקישור עלול לא לפתוח כלום" } ],
+      "child_impact_he": "לא נוגע בילד ישירות. בודק או קישור מהבית עלולים לקבל מסך בלי חלון.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul150/index.js:84",
+      "fix_he": "לנסות שוב עד שהרשימה מוכנה (כמו mountNihul), במקום setTimeout יחיד.",
+      "retest_he": "לפתוח את הקישור עם CPU מואט פי 6: החלון נפתח.", "needs_live": true },
+    { "title_he": "עומס סטטי גבוה של העולם מתחת לחלון", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[0].triangles=2038412, calls=196" },
+                    { "type": "measure", "ref": "profiles.phone.load[0].triangles=1030352, calls=105" },
+                    { "type": "code", "ref": "src/game/nihul150/flags3d.js:120-139 (לולאת rAF נפרדת שמעדכנת את בדי הדגלים בכל פריים)" } ],
+      "child_impact_he": "לא ניתן לדעת מהצילומים. בטלפון אנדרואיד פשוט ייתכן גמגום, אבל החלון עצמו לא מוסיף עומס.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי. אם יש גמגום, להוריד משולשים בעולם (מיליון בטלפון זה פי 2 מהתקציב).",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני עם החלון פתוח.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "החלון ברור וקריא במחשב: תנאי אחד מודגש, 'מי משחרר?', שני כפתורים גדולים, והעולם נראה מאחור. הקליקים נקלטים מיד עם צליל.",
+    "worst": "הכפתור הראשי 'צא לבקוע אבן' לא עושה כלום כשהמשחק בסרט הפתיחה, והחלון ממליץ על צעד אחר ממה שהמשחק מבקש.",
+    "prototype": "אין משוב כשהנסיעה נכשלת, אין מקלדת, והקישור נפתח בטיימר קבוע. זה נראה כמו חיבור ראשון בין שכבת הניהול לבמאי.",
+    "needs_live": ["האם הכפתור עובד במצב הליכה רגיל (מהשבב שמעל הדגל)", "האם אפשר להגיע לחלון בזמן סרט דרך הבית (☰)", "FPS בטלפון עם החלון פתוח", "האם ילד מבין את 'מי משחרר?'"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "חלון 'למה זה תקוע?' נראה טוב וקריא במחשב, ואי אפשר לצבור בו ניקוד. אבל בקישור הזה הכפתור הראשי נבלע בשקט כי המשחק בשלב הסרט, והחלון מציע צעד שסותר את שורת ההוראה. אין סגירה ב-Esc."
+}

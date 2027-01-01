@@ -82,7 +82,12 @@ export function parochotView(SC, lv, opt = {}) {
       const gp = grip(e), wf = [...F.values()].find((o) => o.role === 'work');
       g.strokeStyle = wf ? '#FFC94A' : `rgba(255,201,74,${0.5 + 0.4 * Math.sin(t * 4)})`; g.lineWidth = 3; g.beginPath(); g.arc(gp.x, gp.y, 30, 0, 7); g.stroke();
       if (S.phase === 'teivah' && S.P.palm === 'none' || S.finale) { const hf = [...F.values()].find((o) => o.role === 'help'); g.strokeStyle = hf ? '#7FD8FF' : 'rgba(127,216,255,.55)'; g.beginPath(); g.arc(HELP.x, HELP.y + S.helper.y, 30, 0, 7); g.stroke(); }
-      if (S.free && !S.pulses.length) hand(true, gp.x + (e === 'S' ? 40 : -40), gp.y + 20, t);
+      // where to: the clasp's ring, and the hand that carries the corner to it (at the start, and again after a while without a finger)
+      const h = HOOK[e], d = S.edges[e];
+      if (!d.hooked && !S.finale) {
+        const b = 0.5 + 0.5 * Math.sin(t * 4); g.strokeStyle = `rgba(255,214,90,${0.45 + 0.45 * b})`; g.lineWidth = 3; g.beginPath(); g.arc(h.x, h.y, 20 + 5 * b, 0, 7); g.stroke();
+        if ((S.free && !S.pulses.length) || idleT > 4) { const k = Math.min(1, ((t * 0.55) % 1) * 1.35), q = k * k * (3 - 2 * k); hand(true, gp.x + (h.x - gp.x) * q, gp.y + (h.y - gp.y) * q + 14, 0); }
+      } else if (S.free && !S.pulses.length) hand(true, gp.x + (e === 'S' ? 40 : -40), gp.y + 20, t);
       // the way out's hint (after three misses): as a wave nears the north end, the edge to move and its direction pulse once
       if (S.hint) for (const p of S.pulses) { if (p.dir >= 0 || Math.abs(p.A) < P.PV.QUIET) continue; const ta = (p.z + 10) / P.PV.SPEED; if (ta > 0.9 || ta < 0) continue;
         const k = 1 - ta / 0.9, at = S.P.palm === 'none' || S.finale ? [grip('N'), { x: HELP.x, y: HELP.y + S.helper.y }] : [grip('N')];
@@ -104,8 +109,9 @@ export function parochotView(SC, lv, opt = {}) {
     }
     g.strokeStyle = '#1A1008'; g.lineWidth = 2; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y))); g.stroke();
   }
+  let idleT = 0;
   function frame(dt) {
-    dt = Math.min(0.033, dt); t += dt;
+    dt = Math.min(0.033, dt); t += dt; idleT = F.size ? 0 : idleT + dt;
     if (opt.three) { laidT -= dt; if (laidT <= 0) { laidT = 0.5; relayout(); } }
     if (S && !ended) {
       const e = S.phase === 'heichal' ? 'S' : 'N';

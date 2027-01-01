@@ -1,0 +1,205 @@
+{
+  "row": "yom:shift164yom164=taanit",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (קצב, משך, סדר) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:193-210 (press/release: כניסה יחד עד 0.3 ש', הצדדים מרפים 0.5 ש' לפני האמצע, משך ביחס לתרועה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:294 (שורת רמז של 7 מילים, בלי יד-רמז); התחנה לא צולמה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:155,213 (ציון לפי מספר טעויות בלבד: 0 טעויות = 40. בכל משך שבתוך החלון הציון זהה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:200-208 (טעות = reset ומיד שוב)" },
+        { "test_he": "אין זמן מת / חזרות מיותרות", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:276 (הדגמה של 9.2 ש' ברמה 3); דורש בדיקה חיה" },
+        { "test_he": "הקישור של הפריט מביא לפריט עצמו (תנאי מקדים לכל השאר)", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + measure:profiles.pc.play.cards=['משמרת לימוד: השומר 🔥 💧 🐑'] (אין 📯 בלוח)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:274,280 (press → voice → צליל מיד, וטבעות על הכלי ב-draw); measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=7 (בפשפש, לא בתחנה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:273 (claim בכל רגע בשלב blow)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (בכל צעד)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:286 (על תקיעה מוצלחת: רק רטט solo; לאירוע tekia אין מטפל, אין צליל ואין חיזוי)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 (רק בסוף הסדר; המילה 'מדויק!' ולא 'מושלם!', וזהב וטוב מקבלים אותו צליל 'good')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h160/kit160.js:52 (finishAct בסוף בלבד)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} (אין רצף פריימים בתחנה)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:258-263 (השופרות והחצוצרות הם קווים ועיגולים A.seg/A.disc על קנבס דו־ממדי מעל העולם)" },
+        { "test_he": "כסף, קרן וזהב נבדלים כחומר", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:260-262 (צבע שטוח בלבד: #D8DCE4 לכסף, #C9A66B לקרן)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:301 (הד ההרים ברמה 2 = זיגזג קווים בפינה)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "התחנה לא צולמה; still:phone/06-play-mid.jpg (חצר לילה כמעט שחורה)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:272 (שלושה kohenMesh רק במיקום, בלי כלי ביד ובלי תנועה; הנגינה עצמה מצוירת בשטוח באמצע המסך)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:174-181 (רמה 1: שלוש תקיעות; רמה 2: תקיעה-תרועה-תקיעה ומשך ביחס; רמה 3: שלושה סדרים מהזיכרון)" },
+        { "test_he": "רמות 2 ו-3 נראות בצילום", "result": "fail", "evidence": "measure:levels=[] (לא צולמה אף רמה)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:180 (guide רק ברמה 2: הד ההרים; ברמה 3 בלי)" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:276 (רמה 3 'באוזן בלבד' אבל ההדגמה לא משמיעה צליל: רק ציור; הילד צריך לזכור משך שלא שמע)" },
+        { "test_he": "התענית עצמה מוסיפה כלל", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:178 (בתענית רק מחליפים שמות וציור; אותן ידיים, אותם זמנים כמו בראש השנה)" }
+      ]
+    },
+    "11": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:280 + src/game/audio.js:209,352 (ימין = 'fanfare' קצר של 'סוף שלב', שמאל = 'bell' של ספינה שהגיעה; אין קול נמשך כל עוד מחזיקים)" },
+        { "test_he": "צליל להצלחה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:286 (תקיעה מוצלחת: אין צליל; רק chime בסוף סדר :287)" },
+        { "test_he": "צליל למושלם נבדל", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 (זהב וטוב = אותו 'good')" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:275 ('thud' על again)" },
+        { "test_he": "צליל לסיום, שונה מצליל המגע", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:291 (סיום = 'fanfare', אותו צליל כמו לחיצה בימין)" },
+        { "test_he": "אין הצטברות / יש השתקה", "result": "unknown", "evidence": "guess: השתקה גלובלית ב-audio.js; עוצמה דורשת בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לחזור (רמה עולה)", "result": "pass", "evidence": "code:src/game/h164/plan164.js:28 (PLAN: שלוש רמות לכל תחנה)" },
+        { "test_he": "תוצאה שנשארת בעולם / שיא אישי שנראה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:223 (out רק {taanit}; שום דבר לא נשאר בעולם)" },
+        { "test_he": "החוויה של התענית שונה מביקור בראש השנה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:178; code:src/game/h164/plan164.js:20,26 (אותה תחנה, אותה כותרת 'ראש השנה: התקיעות' ואותו הישג 'השופר לבדו')" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "דורש בדיקה חיה" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקישור של 'תענית' לא מגיע לתחנת התענית: שחקן חדש מקבל משמרת לימוד בלי התקיעות",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn מחזירה לפני שמוסיפים את פריטי היום)" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:115 (learned<1 → learn1)" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg (כרטיס 'משמרת לימוד: השומר 🔥 💧 🐑', אין 📯)" },
+        { "type": "measure", "ref": "profiles.pc.play.stations=[] ; profiles.pc.play.cards" }
+      ],
+      "child_impact_he": "הילד לוחץ 'תענית' ומקבל סידור עצים וכיור. התענית היא רק שורת טקסט בתחתית. הוא לא יודע שיש בכלל משחק חצוצרות.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מאולץ (#yom164) להוסיף את פריט היום גם למשמרת לימוד, או לפתוח את התחנה ישירות כמו #b164=tekiotrh.",
+      "retest_he": "פרופיל נקי, #shift164#yom164=taanit: הכרטיס מציג 📯 והתחנה נפתחת במשמרת הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השופרות והחצוצרות הם ציור שטוח של קווים ועיגולים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:258-263 (instr: A.seg + A.disc על קנבס act3d)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:298-303 (ציור הכלים, הד ההרים והעיגולים של האגודלים)" }
+      ],
+      "child_impact_he": "הכלי שהילד 'תוקע' בו הוא מקל אפור ועיגול, מודבק מעל העולם, לא חצוצרת כסף ביד כהן.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "מודלים תלת־ממדיים: שתי חצוצרות כסף וקרני איל כפופות עם פה כסף, בידי שלושת הכהנים בעולם; הקולות נראים על הכלי עצמו.",
+      "retest_he": "צילום התחנה ב-800×360: רואים חצוצרה ושופר מזוהים, בחומר, ביד דמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משחק של משך צליל בלי צליל נמשך: הלחיצה משמיעה 'פנפרה' קצרה, ההדגמה של רמה 3 שקטה",
+      "dim": 11, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:280 (voice: fanfare / bell, חד-פעמי)" },
+        { "type": "code", "ref": "src/game/audio.js:209 ('a short horn call for a finished stage'), :352 ('a ship's bell')" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:276 (ההדגמה רק מקדמת S.demo, אין A.snd)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:291 (הסיום = אותה fanfare)" }
+      ],
+      "child_impact_he": "הילד מחזיק אגודל ולא שומע תקיעה נמשכת. ברמה 3 אומרים לו 'באוזן בלבד', אבל אין מה לשמוע. אי אפשר ללמוד את היחס בין תקיעה לתרועה.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל חצוצרה וצליל שופר נמשכים (oscillator עם התחלה ועצירה) שנפתחים בלחיצה ונסגרים בהרמה; ההדגמה משמיעה אותם; צליל סיום נפרד.",
+      "retest_he": "בקוד: press פותח קול ו-release סוגר; ברמה 3 ההדגמה קוראת לצליל. בדיקה חיה: שומעים את שני הקולות ואת הצדדים נעצרים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תקיעה מוצלחת עוברת בשקט: רק רטט, והציון רק בסוף הסדר",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:286 (solo: buzz בלבד; לאירוע tekia אין מטפל)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:213 (M.add רק בסוף הסדר)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 ('מדויק!' ולא 'מושלם!')" }
+      ],
+      "child_impact_he": "במחשב אין רטט, אז תקיעה טובה לא מקבלת שום תגובה. הילד לא יודע אם הצליח עד סוף שלוש התקיעות.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "על כל תקיעה כשרה: הבזק על הכלי, צליל הצלחה, ובתקיעה מדויקת במיוחד 'מושלם!' לפי כלל 64.",
+      "retest_he": "רצף פריימים סביב שחרור תקיעה: הבזק וצליל תוך 100ms, ו'מושלם!' רק בתקיעה מדויקת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד לא משקף דיוק: כל משך בתוך החלון שווה, רק מספר הטעויות נספר",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:155 (g3 לפי טעויות)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:203-208 (רמה 1: כל החזקה מעל שנייה עוברת)" }
+      ],
+      "child_impact_he": "ברמה 1 מספיק להחזיק שנייה ולהרים את השמאל קודם. אין סיבה לתקוע 'יפה' יותר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ציון לפי קרבה ליחס האידיאלי (תקיעה כשלוש תרועות) ולפי כמה הקולות נכנסו יחד.",
+      "retest_he": "בבוט: שתי תקיעות כשרות במשך שונה מקבלות ציון שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתענית אותה מכניקה בדיוק כמו בראש השנה, והכותרת וההישג עדיין של ראש השנה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:178 (taanit מחליף רק את שמות mid/sides)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:20 (כותרת 'ראש השנה: התקיעות'), :26 (הישג 'השופר לבדו')" }
+      ],
+      "child_impact_he": "ביום תענית הילד רואה 'ראש השנה' בכותרת ומקבל הישג 'השופר לבדו', בזמן שהחצוצרות הן שנשארו לבד. זה מבלבל ולא נותן משהו חדש לנסות.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "כותרת והישג לפי היום ('תענית: החצוצרות', 'החצוצרות לבדן'), ולתת לתענית אתגר משלה.",
+      "retest_he": "#b164=tekiotrh עם #yom164=taanit: הכותרת, ההישג והסיום מדברים על חצוצרות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלושת הכהנים התוקעים עומדים בלי כלי ובלי תנועה",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:272 (kohenMesh + position.set בלבד)" }
+      ],
+      "child_impact_he": "בעולם עומדים שלושה כהנים בלי כלים, והתקיעה קורית בציור באמצע המסך. אין קשר בין הדמויות לקול.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13",
+      "fix_he": "כלי ביד כל כהן, תנוחת תקיעה, והכהן שהילד מפעיל מרים את הכלי כשהאגודל לוחץ.",
+      "retest_he": "צילום התחנה: כהנים עם כלים בתנוחה, ובקוד אנימציה שנקשרת ל-press/release.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדקות הראשונות כמעט שחורות: חצר לילה שבה הכבשים והקירות כמעט לא נראים",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "בטלפון רואים מסך כהה עם כפתורים. קשה להבין איפה אני ומה סביבי.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "אור לפידים חם יותר על החצר ועל הדמויות בלילה, כדי שהצלליות ייקראו.",
+      "retest_he": "אותו צילום: הכבשים, הקירות והכהן מזוהים ב-800×360.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון המכני טוב: שני אגודלים כשני קולות, נכנסים יחד והצדדים מרפים ראשונים. ברמה 2 התרועה קובעת את אורך התקיעה, וזו התקדמות אמיתית.",
+    "worst": "מהקישור הזה הילד לא מגיע לתחנה בכלל. וגם בתחנה עצמה אין צליל נמשך, אז משחק שכולו משך של קול נשאר בלי קול.",
+    "prototype": "הכלים מצוירים בקווים ובעיגולים שטוחים, הכהנים עומדים בלי כלים, ובתענית רק מחליפים שמות ושומרים את הכותרת של ראש השנה.",
+    "needs_live": ["האם ילד מבין תוך 5 שניות להחזיק שני אגודלים ולהרים את השמאל קודם", "תחושת האחיזה והשחרור בשני אגודלים בטלפון אמיתי", "עוצמת הצלילים וההשתקה", "האם ילד ירצה לחזור", "זמני תגובה על המסך עם כרטיס מסך"]
+  },
+  "sources_flags": [
+    { "claim_he": "ביום תענית הכותרת היא 'ראש השנה: התקיעות' וההישג 'השופר לבדו', אבל בתענית החצוצרות מאריכות ונשארות לבדן.", "rule_or_source": "ראש השנה ג, ד: \"ושתי חצוצרות באמצע; שופר מקצר וחצוצרות מאריכות, שמצות היום בחצוצרות\"", "verified": false },
+    { "claim_he": "בתענית התחנה משתמשת בסדר תקיעה-תרועה-תקיעה ובשיעור של ראש השנה (ד, ט). לא נמצא מקור שזה הסדר בתעניות במקדש.", "rule_or_source": "ראש השנה ד, ט נאמר על ראש השנה; על תעניות ראו תענית ב, ה (לא נבדק)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "מהקישור של 'תענית' שחקן חדש לא מגיע לתחנה: הוא מקבל משמרת לימוד, והתענית היא רק שורת טקסט. התחנה עצמה בנויה על רעיון טוב של שני קולות, אבל הכלים מצוירים שטוח ואין צליל נמשך למשחק שכולו משך של קול. בתענית רק מחליפים שמות על פני ראש השנה. לא מאושר."
+}

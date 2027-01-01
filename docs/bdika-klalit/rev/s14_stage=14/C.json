@@ -1,0 +1,181 @@
+{
+  "row": "s14:stage=14",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h137/taim-model.js:1-17 (כיוון, מהירות, שבירת פינה במהירות מלאה בזווית מעל 45°); code:src/game/h137/hakzaa-model.js:1-22 (כיוון סיבים, עומק, מהירות); code:src/game/h137/zahav-model.js:1-16 (חפיפה 4-8, משיכה אחורה קורעת)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg ו-pc/07-stage-20s.jpg: בפריים של העבודה אין כוהן, אין מבוך ואין פתח מואר; קיר ממלא את המסך; ההוראה היא שני משפטים" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h137/taim-model.js:12-14 (40 נקי / 20 נגיעה / 10 עיקוף); code:src/game/h137/havraka-model.js:5-7" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/h137/pack.js:187 ו-260 (כפתור 'שוב, לשיפור' שמוביל לעבודה החלשה)" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "unknown", "evidence": "code:src/game/h137/pack.js:44-52 (מבט 'הכתלים עולים' אחרי עבודה, פעם אחת); הקצב דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט לא נגע בעבודה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "unknown", "evidence": "code:src/game/h137/taim-model.js:15 (אחרי צעד הכוהן עומד עד ששתי האצבעות עוזבות); דורש בדיקה חיה" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h137/taim.js:257-260 (X.hit, ניצוצות, צליל, רטט)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h137/taim.js:259 (אותו צליל ואותם ניצוצות לכל דרגה); אין X.quick בשום קובץ של h137 (grep)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h137/kit14.js:32-36 (finish: X.perfect רק כש-res.perfect, ואז X.end)" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:v2.burst קיים אבל אין פריימים של פגיעה בשלב הזה" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h137/zahav.js:87 (המכחול, הכלי והאגט = קופסה 0.1×0.32×0.06); code:src/game/h137/pack.js:78-80 (האגט בסיום = מוט קופסה ושתי קוביות צבעוניות); code:src/game/h137/hakzaa.js:91-99 (המקצוע = 6 קופסאות וגליל)" },
+        { "test_he": "אבן, עץ, מתכת, זהב נבדלים", "result": "pass", "evidence": "code:src/game/h137/look.js:13-60 (חומרים נפרדים לאבן, ארז, לוח, עלה זהב, זהב מט ומבריק)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h137/zahav.js:85-89 (כרית וכלים בקופסאות חשופות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg עד phone/08-stage-90s.jpg (לא רואים כוהן ולא מבוך, רק קיר, רצפה כהה וטבעת)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "pass", "evidence": "code:src/game/h137/look.js:66-75 (swapDmut 'naar-kehuna'); code:src/game/h137/taim.js:304 (הליכה לפי מהירות); still:pc/02-ready.jpg (דמויות Meshy בעולם)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h137/hakzaa-model.js:19-22 (קשרים, סיבים שמתהפכים, פיתול ומד עובי); code:src/game/h137/zahav-model.js:20-24 (מסכה ברמה 2, תבליט ולחיצה לחריצים ברמה 3); code:src/game/h137/taim-model.js:5-9 (מרמה 2 רק סיבוב בטבעת)" },
+        { "test_he": "ההבדל בין הרמות נראה בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2 ו-3)" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h137/taim.js:300 (יד-רמז רק ברמה 1); code:src/game/h137/taim-model.js:78-86 (lit → beacon → name)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: רמה 3 של ההקצעה מחברת פיתול, מד עובי ובלי חיצים יחד; דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע, הצלחה, מושלם, טעות וסיום", "result": "fail", "evidence": "code:src/game/h137/kit14.js:70-95 (קולות רבים ונבדלים: צעד, דפיקה, סדק, קרע, ניקוי, קרן); אבל code:src/game/h137/taim.js:259 ו-zahav.js:177: אותו צליל לטוב ולמושלם" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h137/kit14.js:58-66 (קול מוחזק אחד לכל מפתח, hush/stop בסוף)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h137/kit14.js:45 (X.sfx.muted)" },
+        { "test_he": "העוצמה", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.soundNote (קולות voices14 לא עוברים ב-sfx.play ולא נרשמו); דורש בדיקה חיה" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בכל ביקור", "result": "pass", "evidence": "code:src/game/h137/model.js:66 (canDo אחרי סבב 1: הרמה הבאה של כל עבודה)" },
+        { "test_he": "שיא אישי", "result": "pass", "evidence": "code:src/game/h137/model.js:104-106 (bestOf, res לפי הטוב יותר)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h137/taim.js:274 (פינות שבורות נשמרות); code:src/game/h137/model.js:9-11 (לוחות, עלי זהב, תפר)" },
+        { "test_he": "רואים שיפור", "result": "unknown", "evidence": "code:src/game/h137/pack.js:187 (כרטיס עם 'מה נשאר בעולם'); לא צולם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בעבודה הראשונה לא רואים את הכוהן ולא את המבוך: קיר ממלא את המסך",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-stage-20s.jpg, phone/06-stage-45s.jpg, phone/07-stage-70s.jpg, phone/08-stage-90s.jpg" },
+        { "type": "still", "ref": "pc/07-stage-20s.jpg, pc/08-stage-45s.jpg, pc/09-stage-70s.jpg, pc/10-stage-90s.jpg" },
+        { "type": "measure", "ref": "profiles.pc.stills[6].cam = dist 16, fov 50 (בכל ארבעת הצילומים)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2160 (המצלמה המתוכננת: איזומטרית, fov 40) ; src/game/h137/taim.js:2-4 (חתך, הקירות בצד המצלמה ב-25%)" }
+      ],
+      "child_impact_he": "הילד רואה קיר חום, רצפה כהה, טבעת כחולה ויד שמצביעה על כלום. ההוראה אומרת 'גררו מהאגן של הכוהן', אבל אין כוהן. הוא לא יודע במה לגעת.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": "src/game/h137/taim.js:153-162",
+      "fix_he": "לוודא שבתחילת העבודה המצלמה עוברת לנקודת החתך של התא, ושהקירות של העולם בצד המצלמה מוסתרים או שקופים בזמן העבודה.",
+      "retest_he": "לצלם את #stage=14 אחרי 20 שניות בטלפון ובמחשב: הכוהן שלם, הטבעת סביב רגליו, והפתח המואר בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' על צעד מושלם בשלב 14",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:257-260 (אותם ניצוצות ואותו צליל לכל דרגה)" },
+        { "type": "code", "ref": "grep X.quick ב-src/game/h137: אין קריאה" }
+      ],
+      "child_impact_he": "צעד מושלם וצעד טוב נשמעים ונראים כמעט אותו דבר. אין רגע של 'הצלחתי בדיוק'.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "לקרוא ל-X.quick על כל צעד בדרגת זהב, בכל שלוש העבודות ובסיום.",
+      "retest_he": "צעד מושלם בכל עבודה: הבזק זהב על החפץ, צליל עולה, המילה 'מושלם!' והרצף עולה, באותו רגע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכלים שהילד מפעיל הם קופסאות חשופות",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/zahav.js:87 (מכחול, כלי ההזהבה והאגט: BoxGeometry אחת לכל אחד)" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:85, 89 (כרית וחוד הכלי: קופסאות)" },
+        { "type": "code", "ref": "src/game/h137/pack.js:78-80 (האגט של הסיום: מוט וקוביות צבעוניות)" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:91-99 (המקצוע: קופסאות וגליל)" }
+      ],
+      "child_impact_he": "ברגע השיא של השלב הילד מחזיק 'אבן אגט' שהיא מוט אפור עם שתי קוביות צבעוניות. זה נראה כמו אבטיפוס.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "לבנות מודלים אמיתיים לכלים: מכחול עם שיער, כלי הזהבה, אגט על ידית, ומקצוע עם להב וידיות. להשתמש ב-kelim.js אם יש שם כלים מתאימים.",
+      "retest_he": "צילום של כל כלי ביד, ב-800×360: מזהים מה הוא בלי הסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העבודה הראשונה היא מבוך הליכה ולא מניחה דבר בבניין",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim-model.js:1-17 (הצעד = כניסה לחדר הבא)" },
+        { "type": "code", "ref": "src/game/h137/pack.js:3-4 ו-44-52 (אחרי העבודה הכתלים עולים 'מעצמם')" },
+        { "type": "code", "ref": "src/game/h137/taim.js:314 (הקורות נופלות לבד כפרס)" }
+      ],
+      "child_impact_he": "הילד מוליך את הכוהן בחדרים, ואז הבניין עולה בלי שעשה בו דבר. הקשר בין העבודה לבנייה חלש.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "לתת לכל צעד במבוך תוצאה בבניין (למשל קורת תקרה שהכוהן מניח בתא שעבר), כך שהקירות עולים מתוך מה שעשה.",
+      "retest_he": "צילום מאותה נקודה לפני העבודה ואחריה: נוסף חלק שהשחקן הניח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל ההצלחה זהה לטוב ולמושלם במבוך ובהזהבה",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/taim.js:259 (V.right לכל צעד)" },
+        { "type": "code", "ref": "src/game/h137/zahav.js:177 (V.settle לכל עלה)" }
+      ],
+      "child_impact_he": "באוזן אין הבדל בין עבודה טובה לעבודה מושלמת. רק בהקצעה יש צליל נפרד (clean).",
+      "systemic": false,
+      "layer": "sound",
+      "shared_code": "src/game/h137/kit14.js:70-95",
+      "fix_he": "להשתמש ב-V.clean (או צליל זהב חדש) לדרגת זהב, כמו בהקצעה.",
+      "retest_he": "צעד טוב וצעד מושלם בכל עבודה: נשמעים שונה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "על הנייר המכניקות עשירות: בהקצעה יש כיוון סיבים, עומק ומהירות. בהזהבה יש עלה בתנועה אחת וחפיפה מדויקת. כל רמה מוסיפה כלל חדש. גם הקולות נבדלים לכל אירוע.",
+    "worst": "בצילומים של העבודה הראשונה לא רואים כוהן ולא מבוך, רק קיר. ילד לא יבין במה לגעת.",
+    "prototype": "הכלים: מכחול, כלי הזהבה ואגט שהם קופסאות. האגט של הסיום הוא מוט עם קוביות צבעוניות.",
+    "needs_live": [
+      "האם הפריים של המבוך מתוקן כשנוגעים (הרובוט לא נגע)",
+      "תחושת ההליכה של הכוהן והסיבוב בטבעת בשתי ידיים",
+      "תחושת המקצוע: מהירות, חריקה מול לחישה",
+      "עלה זהב בתנועה אחת: האם זה מתסכל בטלפון",
+      "עוצמת הקולות המסונתזים (שיא 0.02 עד 0.08)",
+      "רמות 2 ו-3 של כל עבודה והסיום",
+      "האם ילד ירצה שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ההזהבה מוצגת בשיטת עלי זהב על בולוס והברקה באגט. במקרא ההיכל 'צופה זהב', ואין ראיה שזו השיטה.",
+      "rule_or_source": "כלל 37: כל טענה עם מקור; מה שאין לו מקור מסומן 'המחשה'. הקוד מסמן המחשה רק את הבולוס (look.js:36)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקות של שלב 14 מתוכננות היטב בקוד, ויש בהן כישור אמיתי ורמות שמוסיפות כללים. אבל בצילומים של העבודה הראשונה לא רואים את הכוהן ולא את המבוך, והכלים שהילד מפעיל הם קופסאות חשופות. אין 'מושלם!' על צעד, ולכן השלב לא מאושר."
+}

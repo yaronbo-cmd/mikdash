@@ -1,0 +1,227 @@
+{
+  "row": "s8:pit1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h131/pit-model.js:75 (צד שגוי רק ברמה 2), :136-142 (החלקה רק ברמה 3); ברמה 1 כל גריפה וכל שפה ירוקה מובילות לאותה תוצאה"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-pit1.jpg (כרטיס 'למטה מהבתולה' של 11 שניות מכסה את הבור, code:src/game/h131/pit.js:548); still:pc/09-hit.jpg (האבן כתם לבן קטן) — דורש ילד אמיתי"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h131/model.js:71 grade = 40/20/10 לפי טעויות בלבד; ברמה 1 אין טעות אפשרית; measure:profiles.pc.play.scriptLog 'stars 3 pts 40' בלי שום מאמץ דיוק"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "still:phone/27-reentry.jpg, phone/28-reentry-replay.jpg"},
+        {"test_he": "אין זמן מת וחזרות מיותרות", "result": "fail", "evidence": "code:src/game/h131/pit.js:357-363 + :397-408 (הנפה ~5.5 שניות עם A.busy), :541 (2.6 שניות פתיחה), :452-471 (~6 שניות אחרי פגימה); measure:profiles.pc.play.scriptLog 'act 42.3 s' לכעשר פעולות"}
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange.dWallMs=103, firstFeedback.dWallMs=527 (הצליל הראשון רק כשנחשפת שפה); אבק נקרא רק אחרי 0.35 אמה של גרירה code:src/game/h131/pit.js:294 — דורש בדיקה חיה"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h131/pit.js:357 A.busy=1 עד סוף ההנפה (:362-363); ברמה 3 שלוש פעמים"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h131/pit.js:359-360 (מילה, הבזק, רעד, רטט, thud, אבק)"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h131/pit.js:313 אותו X.quick (צליל perfect, הבזק זהב, מילה, רטט) לכל שפה שנחשפה; measure:profiles.pc.play.events 'quick נקי! 1..4' ואז 'שלמה! 5' — אותה חגיגה"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/19-burst-end-1.jpg; measure:profiles.pc.play.events 'perfect screen' בסוף בלבד (אבל ברמה 1 הוא מובטח — ראו ממצא)"},
+        {"test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/10-burst-hit-1.jpg..17-burst-hit-8.jpg (האבן נראית בכל הרצף)"}
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לחפץ שהשחקן פועל עליו נפח ומראה אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h131/pit3d.js:45 IcosahedronGeometry(1,1) = 80 משולשים, flatShading :28, בלי טקסטורה; still:pc/09-hit.jpg האבן נראית כגוש לבן-סגלגל ולא כאבן גיר"},
+        {"test_he": "אבן, עץ, אדמה, מתכת נבדלים", "result": "fail", "evidence": "code:src/game/h131/world.js:106 ערמות העפר מצוירות כסלעים גדולים מפוליגונים; still:pc/09-hit.jpg העפר נראה כסלע כתום, והאבן כקרח"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h131/pit3d.js:45 (אבן), :115-116 (מנוף גליל 7 פאות, משען דודקהדרון)"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-hit.jpg (האבן כתם קטן תחת הדמויות), phone/30-L2-ready.jpg (השיפוע של רמה 2 לא נקרא)"},
+        {"test_he": "דמויות מהסט בתנוחת עבודה ליד החפץ עם אנימציית עבודה בקוד", "result": "pass", "evidence": "code:src/game/h131/pit.js:312 hero.act('pull'), :160 חופרים role 'pick' עם את; still:pc/22-burst-end-4..28-after-end.jpg נושאים על העריסה — תנועה רציפה טעונה וידאו"}
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד ובצילום)", "result": "pass", "evidence": "code:src/game/h131/pit-model.js:50 (צד עמוק), :52-56 (שלוש נשענות); still:phone/32-L3-ready.jpg שלוש אבנים"},
+        {"test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h131/pit.js:490-492 יד-רמז רק ברמה 1"},
+        {"test_he": "הרמות נבדלות למראה", "result": "fail", "evidence": "still:phone/30-L2-ready.jpg השיפוע של 0.3 רדיאן לא נראה, האבן נראית כמו ברמה 1"},
+        {"test_he": "אין קיר קושי / אין מלכודת לא הוגנת", "result": "fail", "evidence": "code:src/game/h131/pit-model.js:50 ברמה 2 הצד המערבי (0.3) חשוף מההתחלה ומסומן ירוק (pit.js:156) — והוא הצד השגוי; code:src/game/h131/pit.js:119 ברמה 3 המצלמה והכהן מכוונים מראש לאבן החופשית"}
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h131/pit.js:311 V.scrape + V.dust, :333 knock בהנחת המנוף, :344 creak בלחיצה"},
+        {"test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h131/pit.js:360 V.thud באבן שלמה"},
+        {"test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "code:src/game/h131/pit.js:313 + director.js quick: אותו צליל 'perfect' לשפה שנחשפה ולאבן שיצאה שלמה"},
+        {"test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h131/pit.js:329 bump, :347 groan, :369 crack"},
+        {"test_he": "צליל לסיום", "result": "unknown", "evidence": "code: perfectScreen של הבמאי (shared.md §6) — לא נקרא כאן; ברמה שאינה מושלמת לא ברור"},
+        {"test_he": "אין הצטברות ויש השתקה", "result": "pass", "evidence": "code:src/game/h129/sound129.js:56 frame עוקב אחרי ההשתקה; לולאות יחידות :40, :47; director quick מוגבל לרבע שנייה"}
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h131/model.js:74-85 pit1→pit2→pit3"},
+        {"test_he": "שיא אישי / שיפור נראה", "result": "fail", "evidence": "code:src/game/h131/model.js:71 ברמה 1 תמיד 40; אין מדד גריפות או זמן"},
+        {"test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h131/world.js:149 pitN; pit.js:455 סימן pit.chip לערימת הפסולות"},
+        {"test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h131/pit-model.js:49 אותה אבן, אותו כיסוי, אותו מקום בכל כניסה; still:phone/28-reentry-replay.jpg"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האבן שעובדים עליה היא גוש פוליגונים גס בלי חומר",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit3d.js:43-56 (IcosahedronGeometry(1,1), 80 משולשים, flatShading)"},
+        {"type": "still", "ref": "pc/09-hit.jpg"},
+        {"type": "still", "ref": "phone/30-L2-ready.jpg"},
+        {"type": "still", "ref": "pc/27-end.jpg"}
+      ],
+      "child_impact_he": "הילד רואה גוש לבן-סגלגל שנראה כמו קרח או סבון, לא אבן שלמה ויקרה. 'האבן יוצאת שלמה' (הרגע הגדול של האיפיון) לא מרגיש כמו רגע.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:199 boulderGeo (אותו דפוס בשלבים 1, 8, 9)",
+      "fix_he": "מודל אבן אמיתי (גיר לבן, פינות מעוגלות, טקסטורה ונורמלים), עם שכבת עפר רטוב שנעלמת בגריפה ולחות שמבריקה.",
+      "retest_he": "צילום 09-hit ו-27-end במחשב ובטלפון: האבן מזוהה כאבן גיר שלמה ב-800×360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ערמות העפר מצוירות כסלעים כתומים ענקיים ותופסות כשליש מהפריים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/world.js:106 (rock() עם y8spoil סביב השפה)"},
+        {"type": "still", "ref": "pc/09-hit.jpg"},
+        {"type": "still", "ref": "phone/07-hit.jpg"}
+      ],
+      "child_impact_he": "בקדמת המסך גושים כתומים גדולים שנראים כמו סלעים, והאבן הקטנה בבור נבלעת מאחוריהם. לא ברור שזו אדמה שנגרפה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "ערמת עפר רכה (תלולית חלקה עם גרגרים), או להזיז את זווית המצלמה כך שהערמה לא בקדמת הפריים.",
+      "retest_he": "צילום work במחשב ובטלפון: אין חפץ בקדמה שתופס יותר מ-10% מהמסך; העפר נראה כעפר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 בלי שום משתנה כישורי: תמיד 40 ומסך 'מושלם!'",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit-model.js:75, :131-142 (אין צד שגוי ואין החלקה ברמה 1)"},
+        {"type": "code", "ref": "src/game/h131/model.js:71 grade"},
+        {"type": "measure", "ref": "profiles.pc.play.events: 'perfect screen ... בלי טעות אחת מושלם!'"},
+        {"type": "still", "ref": "pc/19-burst-end-1.jpg"}
+      ],
+      "child_impact_he": "גורפים לכל כיוון, גוררים לעיגול ירוק, לוחצים ומחזיקים, ומקבלים מסך זהב. אין רגע של מתח, אין סיכוי להיכשל, וה'מושלם' לא שווה כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להכניס כבר ברמה 1 משתנה קטן: למשל לחיצה ארוכה מדי או מוקדמת מדי (לפני שהאבן חופשית) שורטת את האבן, או ניקוד לפי מספר הגריפות/דיוק הגריפה סביב השפה. 'מושלם' רק למי שעשה מעט ומדויק.",
+      "retest_he": "שני משחקים ברמה 1: אחד מדויק ואחד מרושל מקבלים ציון שונה, ורק המדויק מקבל מסך מלא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נקי!' על כל שפה שנחשפה: חגיגת 'מושלם' על דבר שקורה מעצמו",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit.js:313 X.quick(QUICK.clean) לכל bared"},
+        {"type": "code", "ref": "src/game/h109/director.js:884 quick() — צליל perfect, הבזק זהב, מילה, רטט"},
+        {"type": "measure", "ref": "profiles.pc.play.events: 'quick נקי! 1' … 'quick נקי! 4', 'quick שלמה! 5'"}
+      ],
+      "child_impact_he": "הילד מקבל ארבע חגיגות זהב רק כי גרף, ואז אותה חגיגה כשהאבן יוצאת. אין הבדל בין 'עשיתי משהו' ל'עשיתי מצוין', והחגיגה מאבדת ערך.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:884 quick (משחקונים שקוראים לו על צעד שאינו מושלם)",
+      "fix_he": "לשפה שנחשפה: אבק וצליל רך וקו אור על השפה, בלי מילה זהב. quick רק לאבן שיצאה שלמה בלי החלקה, וחגיגה גדולה יותר ממנה.",
+      "retest_he": "יומן האירועים של רמה 1: quick אחד בלבד (אבן שלמה); שפה שנחשפה מראה סימון אחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נעילת קלט ארוכה בהנפה ובפגימה: זמן מת",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit.js:357-363 + :397-408 (המתנה 0.5 + 1.6 + 1.5 + 1.1 + 0.35 + 0.9 שניות עם A.busy)"},
+        {"type": "code", "ref": "src/game/h131/pit.js:452-471 (כ-6 שניות אחרי מציאת פגימה)"},
+        {"type": "measure", "ref": "profiles.pc.play.scriptLog: 'act 42.3 s' לרמה של אבן אחת"}
+      ],
+      "child_impact_he": "אחרי כל אבן הילד מחכה כשש שניות בלי לגעת. ברמה 3 זה שלוש פעמים, ועם פגימה עוד שש. הזמן הזה שובר את הקצב.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לשחרר את הקלט מיד אחרי 'שלמה!': ההנפה ממשיכה ברקע בזמן שהכהן כבר גורף את האבן הבאה; לקצר את רצף הפסולות לשנייה וחצי.",
+      "retest_he": "ברמה 3: הזמן מ'שלמה!' עד שהגריפה הבאה מתקבלת קטן משנייה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 2: העיגול הירוק הראשון מסמן דווקא את הצד השגוי",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit-model.js:50 cover [0.62, 1, 0.62, 0.3] — הצד המערבי חשוף מההתחלה, הצד העמוק (מזרח) הכי מכוסה"},
+        {"type": "code", "ref": "src/game/h131/pit.js:156 greensShow מסמן כל שפה חשופה בירוק"},
+        {"type": "still", "ref": "phone/30-L2-ready.jpg (השיפוע לא נקרא)"}
+      ],
+      "child_impact_he": "ירוק אומר לילד 'לכאן' (כלל 59). הוא מכניס שם את המנוף, האבן נלחצת, הוא מאבד את ה'מושלם', ולא ראה שום רמז מראש כי השיפוע לא נראה. זה מרגיש כמו מלכודת, לא כמו פאזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להראות את השיפוע בבירור (צד אחד גבוה ויבש, צד אחד שקוע), ולא לסמן בירוק צד שגוי: ירוק רק לשפה שבאמת מותרת, ושפה חשופה אחרת בצבע ניטרלי.",
+      "retest_he": "צילום רמה 2 ready בטלפון: השיפוע נראה; העיגול הירוק לא מופיע בצד השגוי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 3: 'מי חופשית?' נפתר מראש — המצלמה והכהן כבר עומדים מול האבן הנכונה",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit.js:119 focusIdx בוחר את האבן הראשונה בסדר הספר"},
+        {"type": "code", "ref": "src/game/h131/pit-model.js:52-56 האבן הראשונה היא תמיד החופשית, הסדר תמיד שמאל-אמצע-ימין"}
+      ],
+      "child_impact_he": "השאלה על המסך היא 'מי חופשית?', אבל המשחק כבר הוביל אותו לתשובה. בפעם השנייה זה אותו סדר בדיוק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לפתוח את רמה 3 במבט על כל השלוש בלי מיקוד, ולתת לילד לבחור; להחליף בין שתי סידורים קבועים בספר הכתובות (לא אקראי) לפי מספר הביקור.",
+      "retest_he": "יומן רמה 3: המיקוד הראשון נקבע במגע של הילד, לא בקוד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביקור חוזר ברמה 1 זהה לגמרי ואין מה לשפר",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit-model.js:49"},
+        {"type": "code", "ref": "src/game/h131/model.js:71"},
+        {"type": "still", "ref": "phone/28-reentry-replay.jpg"}
+      ],
+      "child_impact_he": "מי שחוזר לבור מקבל את אותה אבן באותו מקום ואותם 40 נקודות. אין שיא, אין זמן, אין סיבה לנסות שוב.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "בביקור חוזר: אבן חדשה מהספר (כתובת קבועה) ברמה הגבוהה שהגיע אליה, ושיא אישי של גריפות ונזק.",
+      "retest_he": "כניסה חוזרת אחרי pit3: אבן אחרת או רמה קשה יותר, והשיא מוצג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המנוף והמשען הם פרימיטיבים חשופים",
+      "dim": 3, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit3d.js:115-116 (גליל 7 פאות, DodecahedronGeometry(0.32,0))"},
+        {"type": "still", "ref": "pc/09-hit.jpg"}
+      ],
+      "child_impact_he": "המנוף נראה כמו מקל צבוע ולא כקורת עץ; המשען כמעט לא נראה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "קורת עץ עם קליפה, קצה משופע ועקבות שימוש; אבן משען אמיתית.",
+      "retest_he": "צילום lever shot: הקורה מזוהה כעץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל 'מושלם' לשפה שנחשפה ולאבן שלמה",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h131/pit.js:313, :359"},
+        {"type": "measure", "ref": "profiles.pc.eventLog.inputs[0].firstFeedback.name='perfect'"}
+      ],
+      "child_impact_he": "האוזן לא מבדילה בין גריפה רגילה לרגע הגדול.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h109/director.js:884 quick",
+      "fix_he": "צליל רך ייחודי לשפה שנחשפה; הצליל העולה של 'מושלם' רק לאבן שלמה.",
+      "retest_he": "יומן הצלילים: שם צליל שונה לשני האירועים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה ברמות 2 ו-3 (מאיזה צד מרימים, מי מחזיקה את מי) היא רעיון אמיתי של פאזל פיזיקלי, והמשקל (השהיה של 0.32 שניות ושקיעה איטית) כתוב בקוד. הנושאים עם העריסה בסוף נראים טוב.",
+    "worst": "האבן עצמה, הגיבור של המשחקון, היא גוש פוליגונים לבן שלא נראה כמו אבן; ורמה 1 לא דורשת שום כישור ומחלקת 'מושלם!'.",
+    "prototype": "האבן, המנוף והמשען, ערמות העפר שנראות כסלעים; 'נקי!' זהב על כל גריפה; רמה 2 שבה הירוק מסמן את הצד השגוי.",
+    "needs_live": ["האם ילד מבין לבד שצריך לגרוף ואז לגרור את קצה המנוף", "תחושת המשקל בלחיצה והשקיעה", "עוצמת הצלילים והאם החריקה מעצבנת", "האם השיפוע של רמה 2 נקרא במכשיר אמיתי", "האם ילד ירצה לשחק שוב", "האם החופרים באמת חופרים בתנועה רציפה (טעון וידאו)", "זמן התגובה הראשונה לגריפה"]
+  },
+  "sources_flags": [
+    {"claim_he": "החופרים בבור מחזיקים 'את' (item 'spade') ולא ברור מהקוד אם הוא עץ; באבני המזבח אסור ברזל, והאיפיון עצמו כתב 'אין לאף אחד כלי ברזל באזור המזבח'.", "rule_or_source": "כלל 41: 'אין ברזל במזבח: שהברזל פוסל בנגיעה' (מדות ג, ד); docs/specs/shlav-08-he.md 'אין לאף אחד כלי ברזל באזור המזבח'", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "הבור הוא רעיון טוב של פאזל פיזיקלי, אבל ברמה 1 אין שום כישור: תמיד 40 נקודות ומסך 'מושלם!'. האבן עצמה היא גוש פוליגונים גס בלי חומר (S1), העפר מצויר כסלעים ענקיים, וחגיגת הזהב מופעלת על כל גריפה. רמה 2 מסמנת בירוק את הצד השגוי ורמה 3 פותרת את השאלה מראש."
+}

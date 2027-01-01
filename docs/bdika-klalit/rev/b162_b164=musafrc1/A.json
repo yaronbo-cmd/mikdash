@@ -1,0 +1,249 @@
+{
+  "row": "b162:b164=musafrc1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:36-37,74-75 (תקיעה וצעד הם כפתור פינה עגול / חצי מסך, לא נגיעה בחצוצרות או בשורה); still:phone/05-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12 (סרגל עליון 50x44, צ'יפים 34 גובה; צוותים חופף למסך הבית). בתוך המשחקון עצמו עובר: bigBtn r=44 (code:src/game/h160/kit160.js:22), חלקי הפר 57x80 (code:act-rc-regel.js:21)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:67 (הכהן הנגרר מצויר 20px מתחת לאצבע, כלומר מתחת לאגודל; act3d מבטיח 72dp מעל האצבע: h139/act3d.js:7)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:37 (בשלב הצעידה כל אצבע בחצי השמאלי היא צעד: צביטה = שני צעדים לא אחידים); code:src/game/h109/director.js:348 (מגע על שכבת h109-ui לא מגיע לצביטת זום החוצה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel→up) + code:src/game/h162/act-rc-regel.js:43 (hornUp מאפס)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71 (כפתורים בפינות התחתונות); still:phone/05-play-early.jpg" },
+        { "test_he": "HUD או שכבה לא מכסים את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (שורת 24 הכהנים המצוירת מכסה את הפר; הרצועה הבהירה חוצה את הכבש באלכסון)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:57 (תקיעה: 5 מילים עובר; צעידה 9 מילים; שיבוץ 9 מילים); still:pc/08-hit.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:38 (רק טקסט, אין A.hand); shared.md סעיף 5: גלים 4 ומעלה בלי יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:74-75 (אין הדגמה: לא כמה זמן להחזיק ולא מה זה קצב אחיד)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "code:src/game/h160/kit160.js:22 (הכפתור הפעיל פועם) + still:phone/05-play-early.jpg, still:pc/08-hit.jpg (הרמז מתחלף לשמאל אחרי התקיעה)" },
+        { "test_he": "רמז לא חוזר אחרי שהילד יודע", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:38 (הרמז קבוע לפי שלב, לא נעלם; ביקור חוזר לא צולם)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:52 (תקיעה קצרה = רטט 10ms בלבד, בלי צליל ובלי מילה; במחשב: כלום); :53 + :73 (צעד לא אחיד = נדנוד של הציור ורטט, בלי הסבר)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:65 (hornUp מחזיר again, בלי עונש); m-rc.js:43 (שעיר: wait ומנסים שוב)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:56,74 (רק פחות נקודות 40/20/10, אין טיימר)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h162/m-rc.js:49-51 (כהן מיותר לא יורד מהמאגר, המאגר מדויק; unassign קיים)" },
+        { "test_he": "ההבדל בין טעות להצלחה מורגש ברגע", "result": "fail", "evidence": "code:src/game/h162/m-rc.js:74 (הציון על הצעידה נקבע בסוף בשקט: אין מילה 'לא אחיד'); still:pc/13-play-mid.jpg" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl); still:pc/08-hit.jpg, still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallText=20 (סרגל עליון 10.5px, 'עד כאן בנוי המשחק' 11px). בתוך המשחקון: רמז 16, תוויות 12-14 (code:act3d.js:146, act-rc-regel.js:62)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:pc/08-hit.jpg (כהנים לבנים קטנים על כבש לבן)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:62 (חלק חסר שוקע + מסגרת זהב כשמתיישר)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "still:pc/09-burst-hit-1.jpg..14-burst-hit-5.jpg (הבזק זהב רך, לא מהבהב)" },
+        { "test_he": "טקסט קריא בזמן ולא חתוך או חופף", "result": "fail", "evidence": "code:src/game/h139/act3d.js:151 (כל הודעה, כולל הפסוק, 1.4 שניות); code:src/game/h162/act-rc-regel.js:66 ('🐂 הפר' ב-y=100 על פס הרמז 96-134 בגובה 360, רמה 2, לא צולם)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:48-57 (משפטים עניניים, בלי ילדותיות)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:23,57 ('כבש' בלי המחשה: ילד יחשוב על טלה; 'מוסף', 'תקיעה', 'חצוצרות' רק אימוג'י 🎺; רמה 3 'חטאת/עולה' עם אימוג'י :59)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:46-55" },
+        { "test_he": "אין טקסט פנימי של המפתחים מול הילד", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' מעל הרמז בתוך המשחקון)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שורת הכהנים וחלקי הפר הם ציורים שטוחים על המסך, לא דמויות בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/voice162.js:59 (person: ציור קנבס דו־ממדי)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:62,71-73 (חלקים = מלבנים מעוגלים עם טקסט; השורה ממוקמת לפי אחוזי מסך W*0.2..0.8, לא על הכבש)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הילד רואה 24 'בובות נייר' על פס בהיר שחוצה את הכבש באלכסון ולא עולה עליו. בטלפון הן מסתירות את הפר. זה לא נראה כמו כהנים שעולים בכבש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/voice162.js:59",
+      "fix_he": "דמויות הכהנים מהסט החדש (kohenMesh) בעולם, הולכות על משטח הכבש ונושאות חלקים תלת־ממדיים; חלקי הפר כחפצים בעולם ולא מלבנים.",
+      "retest_he": "צילום טלפון באמצע הצעידה: הכהנים על הכבש עצמו, הפר גלוי, אין פס מצויר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תקיעה קצרה מדי לא מקבלת שום תגובה, ואין מד כמה זמן להחזיק",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:52 (shortHorn: רק buzz(10))" },
+        { "type": "code", "ref": "src/game/h162/m-rc.js:27,64-65 (HOLD=1.0 שניות, לא מוצג)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:22 (bigBtn בלי מילוי התקדמות)" }
+      ],
+      "child_impact_he": "ילד בן 9 מקיש על החצוצרה או מחזיק חצי שנייה ועוזב. במחשב לא קורה כלום, בטלפון רק רטט זעיר. הוא חושב שהכפתור לא עובד.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "טבעת שמתמלאת סביב הכפתור בזמן ההחזקה, צליל חצוצרה שמתחיל מיד ונקטע בשחרור מוקדם, ומילה קצרה 'עוד קצת!'.",
+      "retest_he": "שחרור אחרי 0.5 שניות במחשב ובטלפון בלי רטט: נראית ונשמעת תגובה ברורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צעידה לא אחידה לא מוסברת, ואין קצב לדוגמה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:53,73 (sway: רטט 20 ונדנוד ציור, בלי צליל ובלי מילה)" },
+        { "type": "code", "ref": "src/game/h162/m-rc.js:70-74 (הניקוד יורד בשקט 40/20/10)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:47-55 (אין צליל תוף או פעימה שמדגימה את הקצב)" }
+      ],
+      "child_impact_he": "הילד לא יודע מה זה 'קצב אחד'. אם הוא מקיש לא אחיד הוא מקבל פחות נקודות ולא מבין למה.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "פעימה נשמעת ונראית (שלוש פעימות לדוגמה), צליל צעד לכל הקשה, ומילה 'מתנדנד!' עם העמס שנוטה בעולם כשהקצב נשבר.",
+      "retest_he": "שמונה הקשות לא אחידות: רואים ושומעים את הנדנוד ואת המילה ברגע.",
+      "needs_live": true
+    },
+    {
+      "title_he": "התקיעה והצעידה הן כפתורי צד, לא נגיעה בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:36-37,74-75" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על עיגול בפינה ולא על החצוצרות או על הכהנים. אין קשר בין האצבע לבין מה שקורה על הכבש.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h160/kit160.js:22",
+      "fix_he": "החזקה על החצוצרן בעולם, והקשה על הכהן הראשון בשורה (או על משטח הכבש) לכל צעד.",
+      "retest_he": "צילום טלפון: אין כפתורי פינה, המגע על דמות או חפץ בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בשלב הצעידה נספרת כשני צעדים, וזום החוצה בצביטה חסום במשחקון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:37 (כל אצבע בחצי שמאל = step)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154 (שכבת קנבס מלאה h109-ui)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes: הצביטה נמדדה רק במצב הליכה (act=null)" }
+      ],
+      "child_impact_he": "ילד שמנסה להתרחק בשתי אצבעות 'מקלקל' את הקצב ומקבל פחות נקודות, והמצלמה לא זזה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "כשנוגעת אצבע שנייה: לבטל את הצעד האחרון ולהעביר את המחווה לזום של הבמאי.",
+      "retest_he": "צביטה החוצה באמצע הצעידה בטלפון: מספר הצעדים לא משתנה והמצלמה מתרחקת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמה 2: הכהן הנגרר מצויר מתחת לאגודל",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:67 (person ב-f.y+20)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:7 (הכלל: 72dp מעל האצבע)" }
+      ],
+      "child_impact_he": "בזמן הגרירה הילד לא רואה את הכהן שהוא מחזיק ולא רואה לאן הוא מניח אותו.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצייר את הכהן הנגרר מעל האצבע, עם צל על החלק שמתחתיו.",
+      "retest_he": "צילום טלפון באמצע גרירה ברמה 2: הכהן גלוי מעל האגודל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין יד־רמז ואין הדגמה; שני רמזים של 9 מילים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:57" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:38" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "ילד שלא קורא מבין 'ללחוץ' אבל לא 'להחזיק שנייה' ולא 'קצב אחיד'. ברמה 2 הוא לא יודע שאפשר להחזיר כהן ממקום לא נכון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "יד מונפשת שמחזיקה (עם הטבעת המתמלאת), יד שמקישה בקצב, ויד שגוררת כהן. רמזים קצרים: 'החזיקו את החצוצרה', 'צעדו בקצב', 'גררו כהן לחלק'.",
+      "retest_he": "ילד תמים בניסיון ראשון: מצליח בתקיעה ובצעידה בלי לקרוא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'כבש' נשמע כמו טלה, ו'מוסף', 'חצוצרות' ו'עולות' בלי תמונה",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:23,50,57 ('למרגלות הכבש', 'עד ראש הכבש')" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:59,74 (שעיר, פר וחצוצרה הם אימוג'י)" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 שומע 'כבש' ומחפש טלה. הוא לא רואה כהנים תוקעים, רק אימוג'י, ולא יודע מה זה 'המוסף הגדול'.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לכתוב 'הכבש (העלייה למזבח)' בפעם הראשונה ולהאיר את הכבש; שני כהנים עם חצוצרות בעולם; שורת פתיחה אחת שמסבירה שהפר עולה למזבח.",
+      "retest_he": "צילום פתיחה בטלפון: המילה כבש מצביעה על העלייה, והחצוצרנים נראים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הודעות והפסוק נעלמים אחרי 1.4 שניות",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:151" },
+        { "type": "still", "ref": "pc/08-hit.jpg (הפסוק עולה ודוהה)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא מספיק לקרוא פסוק של 6 מילים או 'החטאת קודמת לעולה' לפני שזה נעלם.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "משך לפי אורך הטקסט (לפחות 2.5 שניות להודעה מלמדת), ופסוק נשאר על המסך עד הצעד הבא.",
+      "retest_he": "רצף פריימים אחרי התקיעה: הפסוק קריא לפחות 2.5 שניות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל עליון זעיר וחופף, וטקסט 'עד כאן בנוי המשחק' בתוך המשחקון",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.counts: smallTargets=12, smallText=20, tightOrOverlapping=15 (צוותים חופף למסך הבית)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "תוויות של 10.5px לא קריאות בטלפון, אצבע פוגעת בכפתור הלא נכון, ופס 'עד כאן בנוי המשחק' מבלבל ויושב צמוד לרמז.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "סרגל עליון מצומצם בזמן משחקון, תוויות 12px ומעלה, מרווח 8px; להסתיר את פס 'השלב הבא' בזמן משחקון.",
+      "retest_he": "meta.json בטלפון בתוך המשחקון: smallText=0, אין חפיפות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2 בטלפון: כותרת 'הפר' על פס הרמז, ואזור הגרירה חופף לתחתית החלקים",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:66 (y=H/2-80=100) מול act3d.js:177 (רמז 96-134)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:21,32 (חלקים עד y=220, אזור נשיאה מ-y>210)" },
+        { "type": "guess", "ref": "תוויות 12px כמו 'הרגל הימנית' רחבות מתיבה של 57px וחופפות לשכנות; רמה 2 לא צולמה" }
+      ],
+      "child_impact_he": "טקסטים נערמים זה על זה, ונגיעה בתחתית חלק מרימה כהן חדש במקום להחזיר אחד.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "פריסה לפי גובה המסך: כותרת מתחת לרמז, אזור נשיאה שמתחיל מתחת לחלקים, תוויות בשתי שורות.",
+      "retest_he": "צילום רמה 2 ב-800x360 וב-640x360.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של רמה 2 (החלק שוקע עד שיש מספיק נושאים, בלי מספרים) ושגיאת השעיר ברמה 3 שמלמדת משפט אחד ברור.",
+    "worst": "רגע הכישלון: תקיעה קצרה או צעידה לא אחידה לא מקבלות הסבר, ובמחשב תקיעה קצרה לא מקבלת שום תגובה.",
+    "prototype": "שורת 24 כהנים מצוירת בדו־ממד על פס שלא יושב על הכבש, חלקי פר כמלבנים, ופר ושעיר כאימוג'י ברמה 3.",
+    "needs_live": [
+      "האם ילד מבין לבד להחזיק שנייה שלמה",
+      "האם קצב 'אחיד' בסף CV 0.22 אפשרי לבן 9 באגודל",
+      "צביטה באמצע הצעידה בטלפון אמיתי",
+      "גרירת כהן ברמה 2 על טלפון: נראות מתחת לאגודל",
+      "רמות 2 ו-3 לא צולמו (תקציב זמן), ובטלפון המשחקון לא התקדם מעבר לתקיעה בצילום",
+      "עוצמת הפנפרה והרטט"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "הפסוק מוצג 'ובראשי חודשיכם', בבמדבר י,י הכתיב 'ובראשי חדשכם'", "rule_or_source": "במדבר י, י: \"וּבְרָאשֵׁי חָדְשֵׁכֶם וּתְקַעְתֶּם בַּחֲצֹצְרֹת עַל עֹלֹתֵיכֶם\"; klalim כלל 37", "verified": false },
+    { "claim_he": "מוסף ראש חודש הוא שני פרים, איל ושבעה כבשים, והמשחקון מציג פר אחד ואיל אחד כ'המוסף הגדול' בלי לציין שזה חלק", "rule_or_source": "במדבר כח, יא: \"פָּרִים בְּנֵי בָקָר שְׁנַיִם וְאַיִל אֶחָד כְּבָשִׂים בְּנֵי שָׁנָה שִׁבְעָה\"", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "ברמה 1 הילד מחזיק כפתור חצוצרה ומקיש 8 צעדים על כפתורי פינה, מול שורת כהנים מצוירת בדו־ממד שלא יושבת על הכבש ומסתירה את הפר בטלפון. רגע הכישלון שקט: תקיעה קצרה ואי־אחידות בקצב לא מוסברים, ואין יד־רמז או הדגמה. לא מאושר."
+}

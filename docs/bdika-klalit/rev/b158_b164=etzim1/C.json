@@ -1,0 +1,190 @@
+{
+  "row": "b158:b164=etzim1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (מקום/סדר) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:34-53 (בחירת שורה, שורה זהובה רק כשכולה ממין אחד וכשר)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שורת הוראה של 14 מילים; שורות 2-3 מתחת לערמת עצים של העולם; העץ על הספסל קטן ואפור בצד)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:21-22 (בכל קרון בדיוק 3 עצים כשרים מכל מין ל-3 שורות של 3: המיון חד-משמעי, אין תכנון ואין דיוק); code:src/game/h158/act-lishkot.js:42,68 (העדשה נפתחת אוטומטית בכל נגיעה וכותבת בטקסט את שם המין ואת 'חור של תולעת')" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess (הרובוט לא הגיע לסוף: meta play.timedOut=true)" },
+        { "test_he": "אין חזרות מיותרות / זמן מת", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:21 (10 גרירות זהות ברמה 1, 13 ברמה 2-3, אותה מחווה בדיוק; כלל 22 של בעל המשחק: 2-3 מחוות שונות)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות, אין קלט אמיתי)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:42-51 (אין נעילה; רק D.done חוסם)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:49 (עץ כשר לשורה: רק 'thud' ורטט 8ms; במחשב ערוץ אחד; המודל פולט 'stored' ואף אחד לא מגיב, m-lishkot.js:39)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (שורה זהובה = X.hit gold + X.quick 'מדויק!'); measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק כש-perfect ו-3 כוכבים)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/13-burst-hit-3.jpg (הזוהר מעל שורה 1, העץ על הספסל פנוי)" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת-ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h158/kit158.js:11-13 (גליל של 8 פאות בצבע אחיד, flatShading, בלי קליפה ובלי חתך); still:pc/07-play-early.jpg (מנסרה אפורה קטנה ליד ערמת עצים מטוקסטרים של העולם)" },
+        { "test_he": "חומרים נבדלים (כאן: מיני העץ זה מזה)", "result": "fail", "evidence": "code:src/game/h158/kit158.js:9 (תאנה #A7A39C מול זית #8F9A88, אגוז #6B4A2E מול גפן #5A3E2A: כמעט אותו צבע; אותה צורה ואותו עובי לכל המינים, act-lishkot.js:35, אף ש-WOODS אומר 'מעוות', 'דק ומתפתל')" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h158/kit158.js:21-25 (העדשה = אימוג'י 🪵 עם קו אדום, ו'כך נראה שלם' = אותו אימוג'י); code:src/game/h158/act-lishkot.js:33-34 (השורות וה'פסול' = קופסאות שקופות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (העץ על הספסל כ-90px, אפור על רצפה בהירה; אין חור תולעת על המודל עצמו)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:38 (quiet מוציא את כל האנשים ברדיוס 20); still:pc/07-play-early.jpg (אין כוהן, אין שיירה, אין בודקים)" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה 2 מוסיפה כלל או מיומנות", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:22-23 (זית וגפן נכנסים, תולעת שנייה, 13 עצים)" },
+        { "test_he": "רמה 3 מוסיפה כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:23 (lv === 1 ? A : B: רמה 3 זהה לרמה 2 לגמרי; lv לא נקרא בשום מקום אחר ב-act-lishkot.js)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:41,68 (אותה שורת רמז ואותה עדשה שכותבת את התשובה בכל הרמות)" },
+        { "test_he": "נראה בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h158/m-lishkot.js:54-61 (אין טיימר, אין כישלון סופי)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:42 (הרמת עץ ופתיחת העדשה בשקט)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h158/act-lishkot.js:49 ('thud'); act-lishkot.js:57 ('chime' לשורה זהובה)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]" },
+        { "test_he": "צליל לטעות, נבדל מהצלחה", "result": "fail", "evidence": "code:src/game/h158/act-lishkot.js:47,49 ('crack' על תולעת בשורה – טוב; אבל עץ כשר שנזרק ל'פסול' מקבל אותו 'thud' כמו הנחה נכונה, ו'השורה מלאה' בלי צליל)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79-80 (X.perfect / X.end של הבמאי)" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:891 (quick: אחד לרבע שנייה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h158/plan158.js:143 (3 כוכבים פותחים רמה)" },
+        { "test_he": "שיא אישי / שיפור נראה", "result": "unknown", "evidence": "code:src/game/h158/plan158.js:54 (best נשמר; לא ראיתי איפה הוא מוצג)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h158/world158.js:22 (9 עצים ליד הכבש אחרי שורות זהובות; אבל גלילים של 7 פאות)" },
+        { "test_he": "ביקור חוזר שונה מהותית", "result": "fail", "evidence": "code:src/game/h158/m-lishkot.js:23-24 (ביקור חוזר רק מסובב את סדר אותו קרון ומחליף שם משפחה; רמה 3 = רמה 2)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המכניקה פתורה מראש: העדשה כותבת את התשובה, והקרון בנוי בדיוק 3×3",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:21-22" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:42" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:68" }
+      ],
+      "child_impact_he": "כל נגיעה בעץ פותחת עדשה שכותבת 'תאנה' או 'חור של תולעת'. בכל קרון יש בדיוק שלושה עצים כשרים מכל מין לשלוש שורות של שלושה. הילד רק קורא וגורר. אין מה לבדוק, אין מה לתכנן, ו'מושלם' כמעט מובטח. זו עבודת מיון, לא אתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להפוך את הבדיקה למיומנות: חור התולעת מופיע על המודל עצמו ורק כשמסובבים את העץ ומקרבים אליו עדשה (כמו בלשכת הטלאים). לבטל את טקסט התשובה בעדשה מרמה 2. להביא יותר עצים ממין אחד מאשר מקום בשורה, ושורות באורכים שונים, כדי שהסדר והבחירה ישנו.",
+      "retest_he": "ילד שגורר בלי לבדוק מקבל פחות מ-3 כוכבים; הבדיקה דורשת פעולת יד שנייה (סיבוב או הזזת עדשה).",
+      "needs_live": false
+    },
+    {
+      "title_he": "ערמת עצים של העולם יושבת על שורות 2 ו-3",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:28,33" }
+      ],
+      "child_impact_he": "התוויות 'שורה 2' ו'שורה 3' מצוירות על ערמת עצים גדולה. העצים שהילד מניח (רדיוס 0.27 בגובה 0.3) ייכנסו לתוך הערמה ולא ייראו. הילד לא רואה את התוצאה של המהלך המרכזי.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h158/kit158.js:54 (quiet מפנה רק אנשים, לא חפצים)",
+      "fix_he": "להזיז את השורות לאזור פנוי, או להסתיר חפצי עולם בתוך מלבן המשחקון כמו שמסתירים דמויות. להפוך את השורות למדפי עצים אמיתיים.",
+      "retest_he": "צילום אחרי 6 הנחות אמיתיות (לא דרך המודל): כל עץ שהונח נראה במלואו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העץ שהשחקן מחזיק הוא גליל של 8 פאות בצבע אחיד",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:11-13" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "ליד ערמה של בולי עץ אמיתיים עם סיבים, העץ של הילד נראה כמו מקל פלסטיק אפור. אין קליפה, אין טבעות בחתך, אין חור תולעת. אי אפשר לזהות מין עץ לפי המראה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h158/kit158.js:11 (logMesh, גם ב-world158.js:22 ובמשחקונים אחרים בגל 2)",
+      "fix_he": "מודל בול עץ אמיתי לכל מין (צורה וקליפה שונות: תאנה חלקה ואפורה, אגוז מחורץ, עץ שמן עם שרף, זית מעוות, גפן דק ומתפתל), עם חור תולעת על המודל.",
+      "retest_he": "ב-800×360 ילד מזהה את חמשת המינים בלי עדשה וטקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 זהה לרמה 2",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-lishkot.js:23" } ],
+      "child_impact_he": "ילד שעלה לרמה 3 מקבל בדיוק את אותו קרון ואותם כללים. אין חידוש ואין עזרה שיורדת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 3 עם כלל חדש מהמקורות: למשל עצים 'מרביות' מול ענפים דקים (תמיד ב, ג), עץ סדוק, או עדשה בלי טקסט. ברמה 2 להוריד את 'כך נראה שלם'.",
+      "retest_he": "צילומי #b164=etzim2 ו-etzim3 נבדלים במה שעל הספסל ובכלל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחה נכונה בשורה עונה רק ב'טוק'; זריקת עץ כשר ל'פסול' שקטה לגמרי",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:47-49" },
+        { "type": "code", "ref": "src/game/h158/m-lishkot.js:39,45" }
+      ],
+      "child_impact_he": "בשמונה מתוך עשר הנחות הילד שומע אותו 'טוק' בלי הבזק, בלי נקודות ובלי סימן על העץ. אם זרק עץ טוב לפסולת, הוא מקבל את אותו 'טוק' ולא יודע שטעה. רק השורה המלאה חוגגת.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:75-83 (A.drain מגיב רק לאירועי score/damage)",
+      "fix_he": "על כל הנחה נכונה: הבזק קטן על העץ ומספר קטן; על עץ כשר שנזרק: צליל שונה ומילה 'עץ טוב!' עם חץ חזרה; צליל להרמת עץ.",
+      "retest_he": "ביומן האירועים: לכל הנחה שני ערוצים תוך 100ms; לזריקה שגויה צליל אחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העדשה היא אימוג'י, לא הגדלה של העץ",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:21-25" },
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:68" }
+      ],
+      "child_impact_he": "העדשה מציגה 🪵 עם קו אדום, ולידה 'כך נראה שלם' עם אותו 🪵. שלושת המינים הכשרים נראים אותו דבר. זה מרגיש כמו אבטיפוס.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h158/kit158.js:21 (lens, משותף ללשכות)",
+      "fix_he": "עדשה שמראה תקריב תלת-ממדי של המודל עצמו (מצלמה שנייה או render-to-texture) במקום שהאצבע עליו.",
+      "retest_he": "צילום עם עדשה פתוחה על עץ עם תולעת ועל עץ שלם: רואים את הקליפה ואת החור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין אף דמות: לא שיירה, לא כוהנים בעלי מומין שבודקים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-lishkot.js:38" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הכותרת אומרת 'שיירת העצים הגיעה', אבל העצים פשוט מופיעים על ספסל בחצר ריקה. אין מי שמביא ואין מי שעובד לצד הילד.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h157/kit157.js:88 (quiet מוציא את כל האנשים מהמלבן)",
+      "fix_he": "בני המשפחה מביאים את העצים בחמור או בעגלה (יש k05-agalat-shvarim-etzim), וכוהנים בעלי מומין בודקים עצים ליד הילד (מידות ב, ה).",
+      "retest_he": "בכל צילום משחק: דמות שעובדת עם עצים בתוך הפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביקור חוזר כמעט זהה",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h158/m-lishkot.js:23-24" } ],
+      "child_impact_he": "בפעם הבאה מגיעים אותם עצים בסדר אחר ושם משפחה אחר. אין סיבה לחזור אחרי שעשו פעם מושלם.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "קרון שונה בכל ביקור (כמויות, מינים, תולעים), שיא אישי של 'כמה עצים בדקת בלי טעות', והערמה למערכה גדלה בעולם לפי מה שהילד שלח.",
+      "retest_he": "שני ביקורים רצופים ברמה זהה נותנים משימה שונה בצילום.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק ונאמן למקור: לשכת העצים, תולעת פוסלת, זית וגפן לא למערכה, והתוצאה עוברת למערכה של מחר (world158.js:22). השורה הזהובה מקבלת 'מדויק!', ניצוצות וצליל.",
+    "worst": "אין אתגר: העדשה כותבת את התשובה, והקרון בנוי בדיוק לשלוש שורות. בנוסף, ערמת עצים של העולם מכסה שתי שורות מתוך שלוש.",
+    "prototype": "העצים הם גלילים של 8 פאות בצבע אחיד, העדשה היא אימוג'י, השורות הן קופסאות שקופות, אין אף דמות.",
+    "needs_live": ["האם ילד ירצה לשחק שוב", "תחושת הגרירה וההרמה 72px מעל האצבע", "האם העצים שהונחו נבלעים בערמת העולם (הרובוט לא צייר הנחות אמיתיות)", "שיהוי ועוצמה של 'thud' ו-'crack'", "צילומי רמות 2 ו-3 (לא צולמו)"]
+  },
+  "sources_flags": [
+    { "claim_he": "רשימת המשפחות מיוחסת לתענית ד, ה, אבל 'בני גונבי עלי' ו'בני קוצעי קציעות' לא במשנה שם (הם בברייתא בגמרא, תענית כח א), ו'בני יואב בן דוד' צריך בדיקה מול נוסח המשנה", "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'; m-lishkot.js:18 ו-act-lishkot.js:41", "verified": false },
+    { "claim_he": "במשנה: 'זמן עצי כהנים והעם', והמשחק כותב 'זמן עצי הכהנים'", "rule_or_source": "משנה תענית ד, ה; act-lishkot.js:41", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון נכון ונאמן למקורות, אבל המכניקה פתורה מראש: העדשה כותבת את התשובה, והקרון מתאים בדיוק לשלוש שורות. העצים הם גלילים אחידים, ערמת עולם מכסה שתי שורות, ואין דמויות. רמה 3 זהה לרמה 2. לא מאושר."
+}

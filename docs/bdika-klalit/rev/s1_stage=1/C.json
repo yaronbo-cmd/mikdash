@@ -1,0 +1,236 @@
+{
+  "row": "s1:stage=1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "itemType_note_he": "שלב שלם: פתיחה (חבל ויתד) ואחריה ארבעה משחקוני מיומנות בשרשרת (בקיעה, הובלה, חומה, מילוי). הראיות המצולמות מכסות רק את הפתיחה ואת שלב הקו בבקיעה; ההובלה, החומה והמילוי נבדקו מהקוד בלבד.",
+  "scores": {
+    "1": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h165/cfg165.js:8-21 (מקום העורק, זווית, אורך דרוש, כתמים קשים משנים את ההחלטה); code:src/game/h165/act165-bkia.js:63-64 (גרירה משנה אורך וזווית); code:src/game/h165/cfg165.js:44-51 (סדר קרקעות = מתי להחליף כריכה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/08-stage-45s.jpg (שורת הוראה של 14 מילים, מלבן זהב צף, פס כהה ולוח '↔ אורך הגוש · ↕ זווית' בפינה; הקו נשלט מרחוק בלוח ולא על הסלע); still:phone/06-stage-45s.jpg; code:src/game/h165/act165-bkia.js:46,161" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h165/act165-bkia.js:56-57,73-79 (מכה נקייה ב-20dp הפנימיים, 'הסדק רץ', איזון בין שכנים); code:docs/specs/shlav-01-he.md §3 טבלת ניקוד 20/10/40" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: סיכום אחרי כל משחקון עם שלושה כפתורים (shared.md §7, base141/ui.js:440); לא צולם סוף משחקון" },
+        { "test_he": "אין הצלחה בהמתנה ואין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h139/pack.js:107 (אחרי 14 שניות כל נגיעה במסך מותחת את החבל); code:src/game/h139/pack.js:113 (אחרי 12 שניות כל נגיעה מכה בטריז). בפתיחה, לא במשחקונים" },
+        { "test_he": "אין זמן מת וחזרות מיותרות", "result": "unknown", "evidence": "still:pc/07-stage-20s.jpg עד pc/08-stage-45s.jpg (פתיחה, מעוף ומעבר למחצבה כ-40 שניות לפני הקלט הראשון של משחקון); הקצב בפועל דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstFeedback.dGameMs=0 (צליל rope ורטט 10 באותו טיק); אין GPU, הפיקסלים לא נמדדו" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "measure:profiles.pc.eventLog.freezes=[]; code:src/game/h165/act165-bkia.js:51-62 (claim בלי נעילה)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit + קול לכל ציון); code:src/game/h165/act165-bkia.js:75 (צליל + רטט לכל מכה)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (gold בלבד מפעיל X.quick עם 'מדויק!'); code:src/game/h165/act165-bkia.js:91 (פיצול נקי = X.perfect)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h109/director.js:1023 (perfectScreen רק בסוף act עם 3 כוכבים)" },
+        { "test_he": "פידבק בעולם לכל צעד: ניצוצות, אבק, הבזק (כלל 51)", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:72-79 (מכה רגילה בטריז: צליל, רטט והורדת הטריז ב-0.25 בלבד; בלי X.sparks, X.dust או X.shake; מכה נקייה מוסיפה טבעת דו־ממדית בלבד); לעומת זאת בפתיחה code:src/game/h139/pack.js:115-116 כן יש ניצוצות ואבק" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "measure:v2.burst קיים אך אין רצף סביב מכה במשחקון; לא צולם" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h139/act3d.js:200 (הסלע = IcosahedronGeometry(r,1), 80 משולשים, flatShading); still:pc/08-stage-45s.jpg; code:src/game/h165/act165-bkia.js:195 (טריז = CylinderGeometry בעל 4 צלעות); code:src/game/h165/act165-bkia.js:172-176 (ראש הטריז, הסדק, העורק והקו מצוירים כצורות דו־ממדיות על קנבס שקוף)" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h165/act165-bkia.js:195 (עץ מול ברזל רק בצבע ו-metalness); code:src/game/h165/act165-miluy.js:100,124 (עפר ומים = ריבועי fillRect)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h139/pack.js:46,48,51 (יתדות, חבל וטריז הפתיחה = גלילים חשופים); still:pc/02-ready.jpg; code:src/game/h165/act165-choma.js:40,174 (אבני החומה והאבן התלויה = A.box); code:src/game/h165/act165-hovala.js:46,52 (הדרך = לוחות box, האבן על המזחלת = box); code:src/game/h139/world3d.js:80 (קיר המחצבה = box 22×6×5); still:pc/05-left-drag-right-side.jpg" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg (הסלע נראה ככדור מפוליגונים; המלבן הזהוב והפס הכהה לא נקראים כגוש וכעורק)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "still:pc/07-stage-20s.jpg (דמות אחת עומדת מאחורי קיר המחצבה ומסתכלת, בלי עבודה); still:pc/08-stage-45s.jpg (אין דמות עובדת ליד הסלע)" }
+      ]
+    },
+    "8": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h165/cfg165.js:15-27 (בקיעה: רמה ב עץ ומים עם שיפוע וטריז צמא, רמה ג בחירת ברזל/עץ לפי סלע); code:src/game/h165/cfg165.js:52-63 (הובלה: עיקול, היגוי ומפרצים; ואז מוט איזון ונטייה); code:src/game/h165/cfg165.js:74-86 (חומה: פינה, ואז אבן קושרת ונקודות לחץ)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels=[] (לא צולמו רמות 2 ו-3)" },
+        { "test_he": "העזרה יורדת", "result": "unknown", "evidence": "code:src/game/h165/act165-bkia.js:46,177 (רמז זהב בפעם הראשונה ואחרי 6 שניות בכל הרמות; לא מצאתי ירידה מפורשת בעזרה לפי רמה)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h165/site165.js:63-65 (עלייה רק אחרי 3 כוכבים ב-3 תצורות שונות); code:src/game/h165/cfg165.js:66 (פתרונות חוקיים לכל תצורה נבדקים ב-test/h165-cfg.test.mjs)" }
+      ]
+    },
+    "11": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h165/act165-bkia.js:69-70 ('tap', 'wedge'); measure:profiles.pc.eventLog.soundsByMoment.touch=['rope']" },
+        { "test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:30,80 (קול לכל משחקון: bkiaOk, hovOk, chomaOk, miluyOk)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "pass", "evidence": "code:src/game/h165/act165-bkia.js:75 ('hammer' למכה נקייה); shared.md §6 (X.quick: צליל עולה; X.perfect: fanfare)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:91 (bkiaBad וכו'); code:src/game/h165/act165-bkia.js:75 ('chip')" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h165/act165-bkia.js:90 ('split'); shared.md §6 perfectScreen" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "guess: בקיעה מאפשרת הקשות מהירות (עד 28 מכות) ואין throttle במעשה עצמו; דורש בדיקה חיה" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69,78 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר (רמה עולה)", "result": "pass", "evidence": "code:src/game/h165/site165.js:36,63-67 (4 תצורות בסבב, עליית רמה אחרי 3 תצורות שונות עם 3 כוכבים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h165/world165.js:24-33 (מדרגות המחצבה, קטעי דרך שנכבשו, אבנים בערימות עם 'האבן שלי')" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h165/world165.js:22,25,31-32 (כל מה שנשאר הוא תיבות אחידות; אבן 'חדה' ו'משוננת' נבדלות רק בגוון); לא מצאתי שיא אישי; לא צולם ביקור שני" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הסלע שבוקעים הוא איקוסהדרון גס של 80 משולשים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:199-208 (IcosahedronGeometry(r,1), flatShading)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:33-34" },
+        { "type": "still", "ref": "pc/08-stage-45s.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "החפץ המרכזי של המשחקון נראה כמו כדור פוליגונים משנות ה-90. אין עליו שכבות, עורק או מרקם, ולכן אין מה 'לקרוא' בסלע. זה בדיוק 'הסלע הגס' מהפיילוט, והוא עדיין כאן.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:199",
+      "fix_he": "סלע מפוסל (מודל או גאומטריה בצפיפות גבוהה עם רעש) עם מרקם גיר, שכבות ועורק אמיתי בחומר, כך שהקו והסדק נחרטים על פני הסלע.",
+      "retest_he": "צילום שלב הקו ב-1600×900 וב-800×360: אין פאות משולש גלויות, העורק נראה בסלע עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקו, העורק, ראשי הטריזים והסדק מצוירים כשרטוט דו־ממדי מעל הסלע, ולא עליו",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:131-160 (lineXY, rr, seg בקואורדינטות מסך)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:170-179 (drawWedge: טרפז על קנבס)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:195 (הטריז התלת־ממדי = פירמידה של 4 צלעות)" },
+        { "type": "still", "ref": "pc/08-stage-45s.jpg (מלבן זהב ופס כהה צפים מעל הפאות, לא עוקבים אחרי פני הסלע)" }
+      ],
+      "child_impact_he": "הילד לא מבקע סלע, הוא מזיז קו על שקף שמונח מעל תמונה. האיפיון אומר 'החומר הוא הממשק', אבל בפועל הממשק הוא דיאגרמה. הסדק 'שמתחבר' לא קורה באבן.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס-העל של act3d, משמש גם בשלבים 0–4 ובשלב ב')",
+      "fix_he": "לצייר את הקו, העורק והסדק כדקאל או חריטה על רשת הסלע, טריזים כמודלי ברזל ועץ אמיתיים שננעצים, ואת הצל הזהוב כנפח שקוף בתוך הסלע.",
+      "retest_he": "צילום מקרוב אחרי 3 מכות: הסדק נראה בתוך האבן ומשנה צורה עם זווית המצלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מכה בטריז בתוך המשחקון חלשה יותר ממכה בפתיחה: בלי ניצוצות, אבק או רעד",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:72-79 (צליל, רטט וטריז שיורד 0.25; טבעת דו־ממדית רק במכה נקייה)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:113-118 (בפתיחה: ניצוצות, אבק ורעד במכה)" },
+        { "type": "code", "ref": "docs/specs/shlav-01-he.md §3 (סדר המשוב: גובה הראש, הסדק, אבק ורעד, צליל ורטט)" }
+      ],
+      "child_impact_he": "הפעולה שחוזרת 10 עד 28 פעמים מרגישה כמו לחיצה על כפתור. אחרי פתיחה עם ניצוצות ואבק, המשחקון עצמו מאכזב. זו 'התגובה החלשה' מהפיילוט.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:930-931 (X.sparks / X.dust קיימים ולא נקראים)",
+      "fix_he": "בכל מכה: ניצוץ במקום הפגיעה, אבק קטן מהסדק, רעד קל שגדל עם השנת; מכה נקייה = ניצוץ גדול וצליל חד; כמו בפתיחה.",
+      "retest_he": "רצף 8 פריימים סביב מכה רגילה ומכה נקייה: רואים ניצוץ ואבק בעולם בשתיהן, והן נבדלות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כל מה שנשאר בעולם ורוב האבנים הם תיבות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/world165.js:22-33 (מדרגות, דרך, אבנים בערימה = BoxGeometry)" },
+        { "type": "code", "ref": "src/game/h165/act165-choma.js:40,174 (אבן תלויה ואבני החומה = A.box)" },
+        { "type": "code", "ref": "src/game/h165/act165-hovala.js:46,52 (לוחות דרך ואבן על המזחלת)" },
+        { "type": "code", "ref": "src/game/h139/world3d.js:80" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg (קיר המחצבה: תיבה חלקה ענקית)" }
+      ],
+      "child_impact_he": "התגמול של השלב הוא 'לראות מה בניתי', אבל מה שרואים הוא קופסאות בצבע בז'. אבן הורדיאנית עם שוליים, 'האבן שלי' עם סימן, דרך שנכבשה: הכול נראה אותו דבר.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/world3d.js:33",
+      "fix_he": "מודל אבן הורדיאנית אחד (שוליים ומסגרת, שתי מידות) לחומה, לערימה ולמזחלת; סימן הסתת כמרקם; מדרגות מחצבה עם סימני חציבה.",
+      "retest_he": "צילום מלמעלה של המחצבה והחומה אחרי סבב אחד: האבנים נראות חצובות והסימן נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילוי מצויר כריבועי פיקסלים על שקף, לא כחומר בעולם",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:100 (fillRect לכל תא)" },
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:124 (טיפות מים = ריבועים כחולים)" }
+      ],
+      "child_impact_he": "אחרי שלושה משחקונים בעולם התלת־ממדי, הרביעי נראה כמו משחק חול דו־ממדי שהודבק מעל המסך. האיפיון מבקש חתך צדדי, אבל לא ריבועים שטוחים. לא צולם, לכן S2 ולא S1.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "חתך תלת־ממדי בתוך העמק (קיר חתך עם עומק), רגבים מעוגלים עם הצללה, מים כזרם עם ברק.",
+      "retest_he": "צילום #miluy1 ב-800×360: העפר והמים נראים כחומר, והחומה וההר מאחור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקו נשלט מלוח מגע בפינה ולא על הסלע, וההוראה ארוכה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:58,63 (גרירה בכל מקום ב-0–288dp: dx = אורך, dy = זווית)" },
+        { "type": "code", "ref": "src/game/h165/act165-bkia.js:46" },
+        { "type": "still", "ref": "pc/08-stage-45s.jpg" },
+        { "type": "still", "ref": "phone/06-stage-45s.jpg" }
+      ],
+      "child_impact_he": "ההחלטה הכי מעניינת בשלב (אורך מול קושי) מתורגמת לשני צירים מופשטים בלוח. ילד בן 8 לא יבין ש'למעלה' פירושו זווית. בצילומים הרובוט נשאר בשלב הזה 45 שניות (לא ממצא כשלעצמו, אבל אין שום דבר בתמונה שמזמין לגעת בסלע).",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "ידית על קצה הקו שגוררים על הסלע עצמו (הקו עוקב אחרי האצבע), והוראה של עד 5 מילים: 'שרטטו קו על העורק'.",
+      "retest_he": "ילד בלי הסבר מניח טריז ראשון תוך 10 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בפתיחה, המתנה מחליפה פעולה",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/pack.js:107 (אחרי 14 שניות כל נגיעה מותחת את החבל)" },
+        { "type": "code", "ref": "src/game/h139/pack.js:113 (אחרי 12 שניות כל נגיעה מכה בטריז)" }
+      ],
+      "child_impact_he": "ילד שמחכה ואז מקיש בכל מקום 'מצליח'. ההצלחה הראשונה של המשחק לא מלמדת את המחווה.",
+      "systemic": false, "layer": "other",
+      "shared_code": null,
+      "fix_he": "במקום לוותר: להגדיל את הרמז (יד שמדגימה גרירה), להרחיב את יעד המגע, ולא להשלים על נגיעה במקום אחר.",
+      "retest_he": "נגיעה רחוקה מהיתד אחרי 20 שניות לא מותחת את החבל; הרמז גדל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "דמויות בפריים עומדות ולא עובדות",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-stage-20s.jpg" },
+        { "type": "still", "ref": "pc/08-stage-45s.jpg" }
+      ],
+      "child_impact_he": "המחצבה נראית ריקה: אדם אחד עומד מאחורי הקיר ומסתכל. כלל 5 של בעל המשחק ('אין דמות שעומדת בלי עבודה') לא מתקיים.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/dmuyot/index.js:409 (ambientDmut)",
+      "fix_he": "צוות מחצבה ליד הסלע: חוצבים, מרימים בגלגלת, גוררים גוש, בתוך הפריים של המשחקון אבל לא על משטח העבודה.",
+      "retest_he": "כל צילום של שלב הקו: לפחות שתי דמויות בפעולת חציבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה בצעד מושלם היא 'מדויק!' ולא 'מושלם!'",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (X.quick(at, 'מדויק!'))" }
+      ],
+      "child_impact_he": "כלל 64 של בעל המשחק מבקש את המילה 'מושלם!' בכל צעד מושלם. כאן יש מילה אחרת, ולכן אין עקביות עם שאר המשחק.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "להחליט על מילה אחת לכל המשחק ולהשתמש בה ב-X.quick.",
+      "retest_he": "צעד זהב בכל משחקון של שלב 1: המילה זהה לשלבים 5–10.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "תכנון המכניקות חזק: בכל משחקון יש החלטה אמיתית (אורך מול קושי בבקיעה, החלפת כריכה לפני הקרקע בהובלה, מה לשמור מהארוכות בחומה), 4 תצורות קבועות שמשנות את ההחלטה ורמות שמוסיפות כלל חדש (cfg165.js). אבן אחת עם רשומה שעוברת בכל השרשרת היא רעיון טוב.",
+    "worst": "המראה: הסלע איקוסהדרון גס, הטריזים והסדק הם שרטוט דו־ממדי על שקף, וכל אבן, דרך ומדרגה היא תיבה. 'החומר הוא הממשק' לא קורה, כי אין חומר. והמכה בטריז, הפעולה שחוזרת הכי הרבה, בלי ניצוץ ובלי אבק.",
+    "prototype": "כל המשחקונים בנויים על קנבס-העל של act3d עם צורות שטוחות מעל גאומטריה פשוטה (box, גליל של 4 צלעות, איקוסהדרון). המילוי כולו ריבועים. זה נראה כמו אבטיפוס מכני שעובד, לא כמו משחק מסחרי.",
+    "needs_live": [
+      "תחושת המכה בטריז: קצב, משקל, האם 28 מכות משעממות",
+      "האם ילד בן 8 מבין את לוח הקו (↔ אורך, ↕ זווית) בלי עזרה",
+      "קצב השרשרת: כמה זמן מת בין הפתיחה, המעופים והמשחקונים",
+      "עוצמת הצלילים והצטברות בהקשות מהירות",
+      "התנדנדות האבן במנוף והחלקת ההידוק בחומה (לא צולמו)",
+      "רמות 2 ו-3 ומסך הדופמין בסוף משחקון מושלם (לא צולמו)",
+      "האם ילד רוצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "האיפיון קובע שטריזי עץ ומים יוצגו במשחק כ'שיטה עתיקה אפשרית', אבל לא מצאתי את הנוסח הזה בקוד של השלב.",
+      "rule_or_source": "docs/specs/shlav-01-he.md §11: \"לכן במשחק: 'שיטה עתיקה אפשרית', לא עובדה על מחצבות ירושלים\"; grep 'אפשרית' ב-src/game/h165 מחזיר רק הערה בקוד",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקות של שלב 1 מתוכננות היטב, עם החלטות אמיתיות, תצורות ורמות שמוסיפות כללים. אבל מה שהילד רואה הוא סלע פוליגונים גס, שרטוטים שטוחים מעל הסלע ותיבות במקום אבנים, והמכה בטריז כמעט בלי תגובה בעולם. לא מאושר: יש שני ממצאי S1 באמנות, והראיות לא כיסו את שלושת המשחקונים האחרונים ואת הרמות."
+}

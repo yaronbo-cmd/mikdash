@@ -1,0 +1,173 @@
+{
+  "row": "base:stage=1home",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: קליק על כפתור פותח את המסך שלו", "result": "pass", "evidence": "still:pc/08-play-early.jpg (קליק על כרטיס הכהן פתח את הפרופיל; eventLog.inputs[0] x=136 y=38 עם צליל tap תוך 25ms זמן קיר)" },
+        { "test_he": "גלגלת: במסך DOM אין זום, אבל הגלגלת צריכה לגלול את הרשימות (b41-body overflow:auto)", "result": "fail", "evidence": "code:src/game/h109/director.js:390 (מאזין wheel ב-capture על window עושה preventDefault + stopImmediatePropagation כשיש act פעיל, בלי לבדוק שמסך הבית פתוח); measure:profiles.pc.controls.stateAfter=act|bkia1|bkia1 בזמן שהבית פתוח" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:338 (contextmenu נחסם רק ב-act או בהליכה); ב-src/game/base141 אין שום מאזין contextmenu, כך שבמסך הבית לחיצה ימנית פותחת את תפריט הדפדפן (לא נראה בצילום: תפריט מערכת)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר מסך, Enter = לעבודה)", "result": "fail", "evidence": "code:src/game/base141/ui.js (אין keydown בכל base141); measure:profiles.pc.controls.keys escape reacted=false, space reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (אריחים 86x58 ותוויות 11px בפינות של מסך 1600x900, מרכז ריק); measure:profiles.pc.hud.smallText 10 פריטים בגופן 10-11.5px" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors 'phone640 skipped: row time budget'; measure:profiles.pc.hud.tightGaps (משחקים חופף ל'היעד הבא' בכמה פיקסלים)" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך בית DOM בלי מצלמת עולם: הרקע הכחול מכסה את העולם, ואין משחקון לזום ממנו. הכהן במרכז מסתובב בגרירה בקנבס משלו (look3d.js:167). המבט על ההר עובר דרך הכפתור 'ההר שלי'.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה", "result": "na", "evidence": "measure:profiles.pc.controls.probes wheel-out zoomOut=false, stateKept=true (צפוי במסך DOM)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע / לא קופצת", "result": "na", "evidence": "measure:profiles.phone.controls.cameraReturned=true" },
+        { "test_he": "גרירה בצד ימין לא מזיזה את מצלמת העולם מתחת לבית", "result": "fail", "evidence": "measure:profiles.pc.controls.probes left-drag-right-side moved=11.08 turnDeg=11.9 (מצלמת העולם זזה מאחורי מסך הבית, כי act התחיל מאחוריו)" }
+      ]
+    },
+    "10": {
+      "score": null,
+      "na_reason_he": "אין מכניקה פיזיקלית במסך הבית. נבדקו רק ריחוף הדמות ותגמול בלי פעולה.",
+      "tests": [
+        { "test_he": "אין ריחוף ושקיעה (הכהן על הבמה)", "result": "pass", "evidence": "still:pc/02-ready.jpg (רגליים על הבמה)" },
+        { "test_he": "אי אפשר לקבל פרס בלי לעשות כלום: תיבת ראש חודש פעם אחת לחודש", "result": "pass", "evidence": "code:src/game/nihul150/model.js:268 (grant עם מפתח rc150:<חודש>, פעם שנייה again=true d=0)" },
+        { "test_he": "התנגשויות ומשקל", "result": "na", "evidence": "guess (אין חפצים פיזיקליים במסך)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם (האיפיון: 'ההר הוא מסך הבית', 'מסך הבית = ההר בתצוגת ניהול')", "result": "fail", "evidence": "still:pc/02-ready.jpg (רקע כחול עם קרניים מכסה את כל העולם); code:src/game/base141/css.js:10 (.b41-bg אטום inset:0); docs/specs/nihul-habniya-v2-he.md:10,115" },
+        { "test_he": "מה שנבנה נשאר ונראה מהבית / אחרי טעינה", "result": "fail", "evidence": "still:pc/02-ready.jpg (שום בניין לא נראה במסך הבית; רק טקסט 'שלב 1 · אתר הר הבית')" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "guess (מסך בית, אין משימה שמסתיימת בו)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/base141/ui.js:186 (closeHome שומר lastIn ו-persist); measure:profiles.phone.play.destinations[0].backHome=true" },
+        { "test_he": "אין 'הבהוב' או מסך ריק במעבר; מצב המשחק תואם את המסך", "result": "fail", "evidence": "measure:profiles.pc.controls.stateBefore=film|null|null stateAfter=act|bkia1|bkia1 בזמן שהבית פתוח; still:pc/05-left-drag-right-side.jpg (כרטיס העבודה הבאה התחלף ל'מבקעים את הסלע' בלי שהילד בחר)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul150/model.js:268" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone.pageErrors=[]" },
+        { "test_he": "מצב העולם לא משתנה מאחורי מסך פתוח", "result": "fail", "evidence": "measure:profiles.pc.controls.stateLost=true (film→act bkia1 מאחורי הבית); code:src/game/h109/director.js:764 (סוף הסרט → openMission בלי לבדוק את הבית); code:src/game/base141/index.js:104 (#home נפתח אחרי 1.5 שניות, באמצע סרט הפתיחה)" },
+        { "test_he": "הקשות מהירות לא נותנות פעולה כפולה", "result": "unknown", "evidence": "code:src/game/base141/ui.js:192 (goWork: closeHome משאיר את השכבה 200ms עם המאזינים; קליק כפול על 'לעבודה!' קורא ל-H.go פעמיים) — guess, לא נבדק" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "משחקון מתחיל בסתר מאחורי מסך הבית",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.stateBefore=film|null|null, stateAfter=act|bkia1|bkia1, canvasOverlay=[h139-rope, h139-act]" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg (הבית עדיין פתוח, הכרטיס התחלף ל'מבקעים את הסלע רמה א')" },
+        { "type": "code", "ref": "src/game/h109/director.js:764 (אחרי הסרט: phase='walk' ו-openMission, בלי בדיקה אם הבית פתוח)" },
+        { "type": "code", "ref": "src/game/base141/css.js:201 (body.b41-open מסתיר את .h109-ui, אז ה-HUD של המשחקון הנסתר בלתי נראה)" }
+      ],
+      "child_impact_he": "הילד יושב במסך הבית, ומאחוריו העולם ממשיך: הסרט נגמר והמשחקון 'מבקעים את הסלע' נפתח לבד. הכרטיס 'העבודה הבאה' מתחלף מול העיניים בלי שהוא נגע. כשילחץ 'לעבודה!' המשחקון יופעל מחדש מעל זה שכבר רץ.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/h109/director.js:764",
+      "fix_he": "הבמאי צריך לדעת שמסך הבית פתוח (BASE.isHomeOpen או body.b41-open): לעצור את הזמן של העולם ולא לפתוח משימה עד שהבית נסגר. או: #home ייפתח רק אחרי שהסרט נגמר, כמו ב-tick.",
+      "retest_he": "לפתוח #stage=1#home, לחכות 60 שניות בלי לגעת: phase נשאר film/walk, אין h139-act בדף, והכרטיס לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא גוללת את רשימות הבית כשמשחקון רץ מאחור",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 (wheel ב-capture על window: preventDefault + stopImmediatePropagation כשיש act)" },
+        { "type": "code", "ref": "src/game/base141/css.js:81 (.b41-body overflow:auto: הפרופיל, התפריט והאוסף נגללים)" },
+        { "type": "still", "ref": "pc/10-end-budget.jpg (רשימת השיאים של הפרופיל)" }
+      ],
+      "child_impact_he": "ילד במחשב פותח את הפרופיל או התפריט ומגלגל בעכבר: הרשימה לא זזה. במקום זה מצלמת המשחקון הנסתר זזה ואחרי כמה סיבובים נכנסת למבט העל מאחורי המסך.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במאזין הגלגלת של הבמאי: לצאת מיד אם e.target בתוך .b41 (או כל שכבת DOM מעל הקנבס), ובכל מקרה כשהבית פתוח.",
+      "retest_he": "במחשב: משחקון פעיל, פתיחת הבית ואז הפרופיל, גלגלת למטה: הרשימה נגללת ו-LOOK.u לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת ולא נחסם תפריט הדפדפן במסך הבית",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js (אין keydown ואין contextmenu בכל base141)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys: escape reacted=false, space reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:338 (contextmenu נחסם רק ב-act או בהליכה)" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב לוחץ Esc כדי לצאת מהפרופיל ולא קורה כלום; לחיצה ימנית פותחת תפריט דפדפן 'שמור תמונה בשם'. זה מרגיש כמו דף אינטרנט ולא כמו משחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:40",
+      "fix_he": "Esc סוגר את המסך הפתוח ואז את הבית; Enter או רווח = 'לעבודה!'; preventDefault ל-contextmenu על שכבת .b41.",
+      "retest_he": "במחשב: Esc בפרופיל חוזר לבית, Esc בבית סוגר אותו, לחיצה ימנית לא פותחת תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מוגדלת",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (אריחים קטנים בפינות, תוויות 11px, מרכז ריק)" },
+        { "type": "measure", "ref": "profiles.pc.hud.smallText: 10 פריטים בגופן 10-11.5px ב-1600x900" }
+      ],
+      "child_impact_he": "במסך מחשב גדול הכפתורים זעירים בקצוות והטקסט קטן לקריאה מרחוק; אין שינוי פריסה למחשב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js",
+      "fix_he": "קנה מידה לפי גובה החלון (clamp) במחשב, כך שהאריחים והטקסט גדלים יחד עם המסך.",
+      "retest_he": "צילום ב-1600x900 וב-1920x1080: תוויות 14px ומעלה, אריחים לפחות 96px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הבית מנותק מההר, בניגוד לאיפיון",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/base141/css.js:10 (.b41-bg רקע אטום על כל המסך)" },
+        { "type": "code", "ref": "docs/specs/nihul-habniya-v2-he.md:10 ('ההר הוא מסך הבית') ו-:115 ('מסך הבית = ההר בתצוגת ניהול')" }
+      ],
+      "child_impact_he": "הילד חוזר הביתה ולא רואה שום דבר ממה שבנה: רק רקע כחול וכהן על במה. ההתקדמות מופיעה רק כמשפט 'שלב 1 · אתר הר הבית'. זה סותר את כלל 1 (אין מסך נפרד) ואת כלל 55 (ההתקדמות נראית).",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להחליף את הרקע הכחול במבט אמיתי על ההר מאחורי הכהן (רינדור העולם במצב ניהול, מטושטש קלות), עם הזרקור על הכהן מעליו. ההחלטה בין 'לובי כחול' ל'ההר כרקע' היא של בעל המשחק.",
+      "retest_he": "צילום הבית אחרי שלב אחד: מה שנבנה נראה מאחורי הכהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם המלא מצויר מתחת לרקע אטום, ועוד הקשר WebGL שני",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=182, triangles=1974404 (פי 4 מתקציב 500 אלף)" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=106, triangles=1016220, pixelRatio=1.5" },
+        { "type": "code", "ref": "src/main.js:873 (renderFrame מצייר תמיד, בלי בדיקת b41-open)" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:126 (WebGLRenderer שני עם antialias לכהן)" }
+      ],
+      "child_impact_he": "בטלפון חלש הבית עלול להיות איטי ולחמם את המכשיר, בזמן שהילד לא רואה אף פיקסל מהעולם. דורש בדיקה במכשיר אמיתי.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/main.js:873",
+      "fix_he": "כשמסך DOM אטום פתוח (b41-open, ulam, midrash): לדלג על composer.render ולהאט את הסימולציה.",
+      "retest_he": "renderer.info בזמן שהבית פתוח: 0 קריאות ציור לעולם.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הכפתורים עובדים בקליק עם צליל תוך 25ms, הכהן במרכז זז ומגיב לנגיעה ולגרירה, והפרופיל נפתח וחוזר בלי לאבד מצב (phone destinations backHome=true).",
+    "worst": "העולם לא יודע שהבית פתוח: הסרט ממשיך, משחקון נפתח לבד מאחור, וגלגלת העכבר בתפריטים נבלעת על ידי הבמאי.",
+    "prototype": "במחשב זו אפליקציית טלפון מוגדלת: אריחים ותוויות 11px בפינות, בלי מקלדת, בלי Esc, ותפריט דפדפן בלחיצה ימנית. והרקע הכחול במקום ההר.",
+    "needs_live": ["ביצועים בטלפון כשהעולם מצויר מתחת לבית ועוד הקשר WebGL", "קליק כפול מהיר על 'לעבודה!'", "רענון באמצע מסך משנה וכניסה חוזרת (הרובוט דילג)", "הפריסה ב-640x360 (הרובוט דילג)", "גלגלת בפרופיל כשמשחקון פעיל מאחור"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך הבית עצמו עובד: כפתורים מגיבים, הכהן חי, אין שגיאות. אבל העולם ממשיך לרוץ מתחתיו: משחקון נפתח לבד מאחורי הבית וגלגלת העכבר בתפריטים נבלעת, ובמחשב אין מקלדת ואין חסימת תפריט ימני. הרקע הכחול מנתק את הבית מההר שהאיפיון מבקש."
+}

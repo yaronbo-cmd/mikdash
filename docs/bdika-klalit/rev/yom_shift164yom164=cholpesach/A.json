@@ -1,0 +1,222 @@
+{
+  "row": "yom:shift164yom164=cholpesach",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (הפשפש)", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h164/pack164.js:75" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallTargets=12, tightOrOverlapping=11 (gm-db 50x44, מרווח 2px)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "measure:profiles.phone.play.steps=0 (לא הגיע לתחנה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך ומאפשרת זום החוצה", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "measure:v2.errors=edge cases skipped" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg (כפתור יוצאים לעבודה במרכז, כ-130x55)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/02-ready.jpg (פס 'עד כאן בנוי המשחק' צמוד מעל טבעת הפשפש)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/02-ready.jpg ('הממונה דופק: \"מי שטבל יבוא\". הקישו על הפשפש ופתחו אותו' = 10 מילים) | code:src/game/h164/pack164.js:118" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "still:phone/02-ready.jpg | code:src/game/h164/pack164.js:70-77" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:75 (הקשה, היד מראה הקשה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-mid.jpg (מסך כמעט שחור, רק שורת היום) | still:phone/04-drag-right-half.jpg (כרטיס של אימוג'ים בלי מילים)" },
+        { "test_he": "מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h162/cal162.js:21 ('ראייה, חגיגה ושמחה' כטקסט בלבד, 2 שניות: pack164.js:177)" },
+        { "test_he": "היום שנבחר (חול המועד פסח) מופיע כעבודה ולא רק כטקסט", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 | still:phone/04-drag-right-half.jpg (אין שורת 📅 בכרטיס)" }
+      ]
+    },
+    "9": {
+      "score": null,
+      "na_reason_he": "הממד חל אבל לא נבדק: הרובוט לא עבר את כרטיס 'יוצאים לעבודה', אין שום צעד שגוי בראיות. ממד חובה שלא נבדק, חוסם אישור.",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "unknown", "evidence": "measure:profiles.phone.play.steps=0, stations=[]" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "measure:profiles.phone.play.ended=false" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h164/pack164.js:119 (הפשפש נפתח לבד אחרי 60 שניות, בלי עונש)" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "still:phone/07-end-budget.jpg (הכרטיס נשאר עד סוף הזמן כי הרובוט לא לחץ; לא תקיעה מוכחת)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg | still:phone/06-play-mid.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.smallFonts=12 (תוויות צוותים/מלכים/היום 10.5px, 'עד כאן בנוי המשחק' 11px)" },
+        { "test_he": "טקסט הוראה חיוני 16px ומעלה", "result": "pass", "evidence": "measure:profiles.phone.dom.texts h109-line font=17" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/06-play-mid.jpg | still:phone/03-pinch-zoom-out.jpg (העולם כמעט שחור; 'עד כאן בנוי המשחק' זהב חיוור על שמנת)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg (אייקונים + טקסט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: מסך מושלם ו-X.perfect נקראים בהקשה הראשונה (pack164.js:79); דורש וידאו" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד גם בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg (טון רציני, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h162/cal162.js:21 | code:src/game/h164/pack164.js:118,156 ('טבל', 'פשפש', 'ראייה, חגיגה ושמחה', 'עוזר ההר', 'משמרת לימוד')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "אין הודעות פיתוח בתוך המשחק", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-pill 'עד כאן בנוי המשחק השלב הבא: חנוכת הבית (בבנייה)'" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ילד שנכנס ל'חול המועד פסח' לא מקבל שום עבודה של פסח",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn* חוזרת לפני שמוסיפים את פריטי היום)" },
+        { "type": "code", "ref": "src/game/index.js:408 (הקישור מוחק את השמירה, לכן תמיד שחקן חדש = learn1)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:128,156 (כרטיס המשמרת מציג 📅 רק אם יש פריט יום בסדר)" },
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg (כרטיס 'משמרת לימוד: השומר' בלי שורת 📅)" }
+      ],
+      "child_impact_he": "הילד בחר חול המועד פסח, רואה שורה אחת 'היום: חול המועד פסח' ואז משמרת רגילה של מתחילים. עולי הרגל, הבהמות והשולחן לא מופיעים בכלל. הוא לא מבין מה היה פסחי ביום הזה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "בכניסה מקישור יום: או לדלג על משמרות הלימוד, או להוסיף את תחנת היום גם למשמרת הלימוד (ברמה 1 סלחנית).",
+      "retest_he": "לפתוח #shift164#yom164=cholpesach משמירה נקייה: בכרטיס המשמרת יש שורת 📅 עם עולי הרגל, ותחנת regel מגיעה במשמרת הזו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'ראייה, חגיגה ושמחה' מוצגים כטקסט לשתי שניות על מסך כמעט שחור",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:177 (X.line ואז tapOr 2000)" },
+        { "type": "code", "ref": "src/game/h162/cal162.js:21" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה ראייה או חגיגה. השורה נעלמת אחרי שתי שניות, והמצלמה מראה קיר כהה ולא לוח או עולי רגל.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h164/pack164.js:173",
+      "fix_he": "לוח היום עם תמונה: משפחה עם בהמה לעולה ולשולחן, שלוש מילים קצרות; להשאיר עד הקשה ולא 2 שניות; להאיר את הלוח.",
+      "retest_he": "צילום של רגע לוח היום בטלפון: רואים את הלוח ואת עולי הרגל, והשורה נשארת עד שהילד מקיש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות הוראה ארוכות עם מילים לא מוכרות ('מי שטבל יבוא', 'פשפש')",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:118" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:113" }
+      ],
+      "child_impact_he": "בעשר השניות הראשונות הילד קורא 10 מילים עם ציטוט שלא ברור. מה שמציל: הטבעת והיד מראות איפה להקיש.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:118",
+      "fix_he": "שורה של עד 5 מילים ('הקישו על הדלת הקטנה'), והציטוט כבועת דיבור של הממונה.",
+      "retest_he": "ספירת מילים בשורת הפתיחה: 5 לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס המשמרת הוא שלושה אימוג'ים בלי מילים",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/04-drag-right-half.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:156" }
+      ],
+      "child_impact_he": "🐑 💧 🔥 ו'עוזר ההר: 🪵' לא אומרים לילד מה יעשה. 'משמרת לימוד: השומר' לא מסביר מי זה השומר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:156",
+      "fix_he": "מתחת לכל אייקון מילה אחת (כיור, מזבח, טלה), ומשפט אחד מה זה עוזר ההר או להוריד אותו במשמרת לימוד.",
+      "retest_he": "צילום הכרטיס בטלפון: לכל אייקון יש מילה בגופן 14px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מרחיקה את המצלמה והגרירה בצד ימין לא מסתכלת סביב",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.lookAroundWorks=false (drag-right-half moved=0)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות איפה הוא בהר לא מקבל כלום. זה סותר את כלל 53 ו-66.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "docs/bdika-klalit/shared.md §2/§9.1 (משטח h109-ui חוסם צביטה; director.js:413)",
+      "fix_he": "לתת לצביטה ולגרירה ביד ימין לעבור גם כשיש משטח act3d או כרטיס, בשכבת הבמאי.",
+      "retest_he": "בטלפון בזמן הפתיחה ובכרטיס: צביטה מרחיקה (dist גדל) וגרירה בימין מסובבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ה-HUD העליונים קטנים וצפופים, תוויות 10.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: gm-db 50x44 font 10.5, gaps 2px" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: gm-chip 34px גובה" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "אצבע של ילד תפגע ב'מלכים' במקום 'צוותים'. את התוויות הקטנות קשה לקרוא בטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js (gm-top / gm-db)",
+      "fix_he": "יעדים 48px עם מרווח 8px, תוויות 12px ומעלה; להעביר חלק מהכפתורים לתפריט.",
+      "retest_he": "meta.hud.counts.smallTargets=0 ו-smallFonts=0 ב-800x360 וב-640x360.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם כמעט שחור בטלפון: לא רואים איפה אני",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-mid.jpg" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:38 (night: nightd)" }
+      ],
+      "child_impact_he": "בטלפון באור יום רואים רק שורות טקסט על רקע כהה. הכבשים, הלוח והחצר כמעט לא נראים.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:38",
+      "fix_he": "להשאיר לילה אבל להוסיף אור לפידים חזק על אזור העבודה והלוח, ומילוי אור כחלחל.",
+      "retest_he": "צילום טלפון באותו רגע: אפשר לזהות את הכבשים ואת הלוח בלי להגדיל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "פס פיתוח 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' קבוע במסך",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill attn jobs box [231,58,338,38]" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מקבל הודעה של מפתח ולא של משחק, והיא יושבת ממש מעל הפשפש שעליו צריך להקיש.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להוריד את הפס בתוך משמרת, או להראות אותו רק במסך הבית.",
+      "retest_he": "צילומי הטלפון של המשמרת בלי הפס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "משטח הפשפש מכסה את כל ה-HUD, כולל התפריט",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls[*].coveredBy=canvas.h109-ui.h157-wicket" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:64,76" }
+      ],
+      "child_impact_he": "בשתים עשרה השניות הראשונות הקשה על התפריט לא עושה כלום, והקשה רחוקה מהפשפש נבלעת בלי תגובה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:64",
+      "fix_he": "pointer-events רק באזור הפשפש, או להעביר הלאה הקשות מחוץ לטבעת; תגובה עדינה ('כאן!') להקשה במקום הלא נכון.",
+      "retest_he": "בזמן הפשפש: הקשה על התפריט פותחת אותו; הקשה רחוקה מראה רמז.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רגע הפשפש: טבעת זהב ויד שמראות בדיוק איפה להקיש, והקשה אחת פותחת עם צליל ורטט.",
+    "worst": "היום שנבחר לא קורה: שחקן חדש מקבל משמרת לימוד בלי שום עבודה של חול המועד, ורק שורת טקסט של שתי שניות אומרת שזה פסח.",
+    "prototype": "כרטיס משמרת של אימוג'ים בלי מילים, פס 'בבנייה' של מפתח, ומסך כמעט שחור בזמן לוח היום.",
+    "needs_live": [
+      "האם ילד בן 9 מבין מה לעשות אחרי לוח היום",
+      "קריאות הסצנה הלילית בטלפון אמיתי באור יום",
+      "תחנת עולי הרגל עצמה (regel): גרירת בהמות, שני אגודלים, רגע הכישלון",
+      "האם מסך 'מושלם' על הקשה אחת בפשפש מבהב או מבלבל",
+      "שחרור אצבע באמצע גרירה ורענון באמצע (לא נאסף)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "שורת היום מציגה 'ראייה, חגיגה ושמחה' בחול המועד. עולת ראייה וחגיגה בחול המועד הן תשלומין של היום הראשון; כדאי לוודא שהניסוח לא מרמז שזו חובה חדשה בכל יום.",
+      "rule_or_source": "משנה חגיגה א, ו ('חגג ביום טוב הראשון של חג חוגג את כל הרגל'); כלל 37 ברשימת הכללים: כל טענה עם מקור",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מהקישור הזה ילד חדש מגיע תמיד למשמרת לימוד, ושם הקוד מדלג על תחנת היום, כך שבפועל אין שום פסח מלבד שורת טקסט של שתי שניות על רקע כהה. הפתיחה ברורה בזכות טבעת ויד על הפשפש, אבל השורות ארוכות ומלאות מונחים, כרטיס המשמרת הוא אימוג'ים בלי מילים, הצביטה לא עובדת וכפתורי ה-HUD קטנים. רגע הכישלון לא נבדק כלל, ולכן אין אישור."
+}

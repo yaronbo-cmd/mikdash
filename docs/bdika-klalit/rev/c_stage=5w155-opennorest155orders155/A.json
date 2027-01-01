@@ -1,0 +1,172 @@
+{
+  "row": "c:stage=5w155-opennorest155orders155",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/nihul155/index.js:38 (חלון צד DOM לפי האיפיון §3.1; מסך ניהול, לא פעולה בעולם)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:43 (כפתור ✕ 44×44) | code:src/game/nihul155/index.js:212 (\"קרא את המכתב המלא\" min-height 36) | measure:profiles.phone.hud.smallTargets (שבבי HUD עליונים 34px גובה, רווחים 2px, 'צוותים' מכוסה ע\"י 'מסך הבית'); כפתורי המגילה 50px וסמלי הרציף 58px עוברים (index.js:27,54)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul155/index.js:265 (אין גרירה; רק לחיצה ארוכה על החותם)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "still:phone/03-pinch-zoom-out.jpg | measure:profiles.phone.stills[2].cam.dist=149.99" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:159,277 (pointerup/cancel/leave מבטלים את החותם) | measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0" },
+        { "test_he": "הכול בטווח האגודלים", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (בטלפון כל כפתורי הפעולה של המגילה מתחת לקו הקיפול; צריך לגלול בתוך החלון בלי שום רמז)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:186 (ההוראה היחידה היא משפט של 15 מילים בגופן 12.5px, אחרי כל המספרים) | still:phone/07-end-budget.jpg (לא נראית בכלל בלי גלילה)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul155/index.js:176-190 (אין יד־רמז, לא למגילה, לא לכותרת הנלחצת ולא לחותם)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/nihul155/index.js:213 (לחיצה ארוכה על החותם מוסברת רק בטקסט 12.5px \"לחץ והחזק על החותם\"; אין הדגמה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (רואים קופה, 4, 0, 21/4/17 ואין כפתור אחד שאומר מה לעשות) | still:pc/09-screen-open.jpg (במחשב הכפתורים נראים, אבל שלושה כפתורים שווים ומחווה נסתרת בכותרת)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/nihul155/index.js:209 (חוסר בקופה ושני משלוחים מלאים מוסברים בבירור, עובר) | code:src/game/nihul155/index.js:277 (נגיעה קצרה בחותם: הטבעת מתחילה ונעלמת בלי שום הסבר, נכשל)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/nihul155/index.js:267-277 (אפשר ללחוץ שוב על החותם מיד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:180 (השעון הוא המתנה ולא לחץ: \"אין דרך לזרז. בינתיים בונים בידיים\"; אין קנס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:182,188 (תמיד יש רפסודה ביד בחינם) | measure:edge.cases[*].stuck.pointersStillDown=0" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/07-end-budget.jpg | still:pc/09-screen-open.jpg (כיוון ויישור נכונים, מספרים ואמוג'י במקומם)" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/nihul155/index.js:61 (תוויות \"צריך עד סוף הבנייה\" / \"חסר עוד\" 11.5px) | code:src/game/nihul155/index.js:27 (תוויות הרציף 10.5px) | code:src/game/nihul155/index.js:188 (11.5px) | measure:profiles.phone.hud.smallEssentialText ('המטרה' 11px, תוויות HUD 10.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (כחול כהה על קרם, צהוב על כחול כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:185 (חסר/מכוסה נאמר גם במילים)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul155/index.js:34 (פעימה של 1.2 שניות, 3 פעמים)" },
+        { "test_he": "עברית תקינה ועקבית", "result": "fail", "evidence": "code:src/game/nihul155/index.js:186 (\"נגע בכותרת\" במקום \"גע\") | code:src/game/nihul155/index.js:175,213 (\"אתה גומר\", \"לחץ והחזק\" בזכר יחיד, מול \"בחרו\" ברבים ב-HUD ו\"תחתמו\" במכתב)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/07-end-budget.jpg (\"קופת הלשכה\", \"מעות\", \"מקומות פנויים לחוזה\", \"ספריית ההתקשרויות\" — שפה משרדית; מכבד בן 13, לא מובן לבן 8-9)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:pc/09-screen-open.jpg (\"הגזוזטרא\", \"כלונסות\", \"התקשרויות\", \"אזור הפריקה\" בלי תמונה; רק אמוג'י 🌲 ו-🏺)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/nihul155/index.js:176-228 (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:180 (במפורש אין זירוז בתשלום; הקופה של ההר ולא של הילד, index.js:175)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון הכפתורים של המגילה מוסתרים מתחת לקו הקיפול",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "still", "ref": "pc/09-screen-open.jpg" }, { "type": "code", "ref": "src/game/nihul155/index.js:44" } ],
+      "child_impact_he": "ילד פותח את המגילה ורואה רק מספרים. כפתורי 'ספריית ההתקשרויות', 'מפת המשלוחים' ו'רפסודה בידיים' לא נראים, ואין סימן שאפשר לגלול. הוא סוגר ולא חוזר.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:38",
+      "fix_he": "בגובה 360: להעלות את כפתור הפעולה הראשי לראש החלון (או רצועה קבועה בתחתית), לקפל את 'כמה ארז צריך' לשורה אחת, ולהוסיף רמז גלילה.",
+      "retest_he": "צילום 800×360 של המגילה פתוחה: לפחות כפתור פעולה אחד נראה בלי גלילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדרכה: אין שורה קצרה, אין יד־רמז, והצעד הבא לא ברור",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:186" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "ההוראה היחידה היא משפט ארוך בגופן קטן בתחתית. בן 9 לא יודע אם צריך לחתום, להשיט רפסודה או סתם לסגור.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בפתיחה הראשונה: שורה אחת ('חסר ארז? הזמינו רפסודה') ויד שמצביעה על הכפתור המומלץ; כפתור אחד מודגש לפי המצב.",
+      "retest_he": "צילום פתיחה ראשונה: שורה עד 5 מילים ויד־רמז על כפתור; אחרי הנגיעה היא נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מחווה נסתרת: נגיעה בכותרת פותחת את הספרייה, והוראה בעברית שגויה ('נגע')",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:173" }, { "type": "code", "ref": "src/game/nihul155/index.js:186" } ],
+      "child_impact_he": "ילד לא ינחש שכותרת היא כפתור; ההוראה 'נגע בכותרת' שגויה ומפנה למחווה מיותרת כשיש כבר כפתור.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להוריד את ההפניה לכותרת ולהשאיר את הכפתור; לתקן ל'גע/געו'.",
+      "retest_he": "קריאת טקסט המגילה: אין 'נגע', אין הפניה לכותרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חתימה בלחיצה ארוכה בלי הדגמה ובלי הסבר כשמרפים מוקדם",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:213" }, { "type": "code", "ref": "src/game/nihul155/index.js:277" } ],
+      "child_impact_he": "רוב הילדים יקישו על החותם. הטבעת מתחילה ונעלמת, ושום דבר לא קורה. הילד חושב שזה שבור או שאין לו כסף.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "הרפיה לפני 1.1 שניות: רעד קטן של החותם ובועה 'החזיקו עד שהטבעת נסגרת'; יד־רמז שמחזיקה בפעם הראשונה.",
+      "retest_he": "רצף פריימים: נגיעה של 0.2 שניות בחותם מציגה הסבר; לחיצה ארוכה חותמת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "גופנים מתחת ל-12px בתוויות חשובות",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:61" }, { "type": "code", "ref": "src/game/nihul155/index.js:27" }, { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (המטרה 11px; תוויות 10.5px)" } ],
+      "child_impact_he": "'צריך עד סוף הבנייה' ו'חסר עוד' ב-11.5px, תוויות הסמלים ב-10.5px: בטלפון קטן קשה לקרוא, והמספר 17 בלי התווית לא אומר כלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:27",
+      "fix_he": "מינימום 12px לכל תווית ו-16px להוראה; לקצר את התוויות במקום להקטין.",
+      "retest_he": "מדידת DOM ב-800×360 עם המגילה פתוחה: אין טקסט מתחת ל-12px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפה משרדית ומונחים בלי המחשה",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "still", "ref": "pc/09-screen-open.jpg" } ],
+      "child_impact_he": "'ספריית ההתקשרויות', 'קופת הלשכה', 'מעות', 'מקומות פנויים לחוזה', 'הגזוזטרא', 'כלונסות' — בן 9 לא מבין מה זה ולמה זה חשוב לו.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "'ספריית ההתקשרויות' → 'הספקים'; לצד כל עבודה תמונה קטנה שלה; 'מעות' עם סמל מטבע עקבי; 'מקומות פנויים לחוזה' → 'אפשר להזמין עוד 2'.",
+      "retest_he": "קריאה של ילד בן 9: מסביר במילים שלו מה כל קופסה אומרת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתורי סגירה וקריאה קטנים מ-48px",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul155/index.js:43" }, { "type": "code", "ref": "src/game/nihul155/index.js:212" } ],
+      "child_impact_he": "✕ של 44px ו'קרא את המכתב המלא' של 36px: אצבע של ילד מחטיאה לפעמים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:43",
+      "fix_he": "48px לפחות לשניהם.",
+      "retest_he": "מדידת DOM של החלון והמכתב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סרגל ה-HUD העליון צפוף: יעדים 34px, רווח 2px, 'צוותים' מכוסה, ו'צוותים'/'מחסן' מופיעים פעמיים",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.tightGaps (צוותים/מסך הבית overlap=true, gap 0)" }, { "type": "measure", "ref": "profiles.phone.dom.controls (gm-chip 34px, gm-db 50×44 עם 2px)" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "באגודל לוחצים על 'מסך הבית' במקום 'צוותים'; שני כפתורי 'צוותים' (למעלה ולמטה) מבלבלים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "לרווח את הסרגל העליון ל-8px ו-48px, להסיר כפולים כשהרציף התחתון מוצג.",
+      "retest_he": "מדידת tightGaps ב-800×360: אין חפיפה ואין רווח מתחת ל-8px.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין מצב תקוע: תמיד יש רפסודה בידיים בחינם, וחוסר בקופה מוסבר במילים עם הדרך להשיג (index.js:182,209).",
+    "worst": "בטלפון המגילה היא קיר של מספרים; הכפתורים מתחת לקו הקיפול וההוראה היחידה היא משפט קטן ושגוי בתחתית.",
+    "prototype": "חלון צד של טקסט ואמוג'י עם מחווה נסתרת בכותרת וחתימה בלחיצה ארוכה בלי הדגמה: נראה כמו כלי ניהול ולא כמו חלק ממשחק.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי עזרה מה לעשות במגילה",
+      "האם הלחיצה הארוכה על החותם מתגלה לבד",
+      "גלילה בתוך החלון במגע אמיתי מול גרירת העולם מתחת",
+      "תחושת ההמתנה לשעון של 10 ו-30 דקות אמיתיות",
+      "הספרייה, המכתב, החותם והמפה לא צולמו כלל: צריך צילום שלהם ב-800×360"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מכתבי הספקים לגזוזטרא (עזרת הנשים, שלב 5) מבוססים על עזרא ג, ז, פסוק משיבת ציון, בתוך בניין שנראה כבניין הורדוס.",
+      "rule_or_source": "klalim-he.md כלל 40: \"בניין הורדוס: אבן הורדיאנית, ולא לערבב פסוקים משיבת ציון בבניין הורדוס.\" | src/game/nihul155/model.js:38",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "מסך ניהול נכון במבנה ובלי מצב תקוע, אבל לא בנוי לבן 9 בטלפון: הכפתורים מוסתרים מתחת לקו הקיפול, אין שורת הדרכה או יד־רמז, והשפה משרדית. החתימה בלחיצה ארוכה לא מודגמת ולא מסבירה הרפיה מוקדמת, וכמה תוויות מתחת ל-12px. הספרייה, המכתב והמפה לא צולמו, ולכן צריך לבדוק אותם בבדיקה חיה."
+}

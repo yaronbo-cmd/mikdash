@@ -1,0 +1,544 @@
+{
+ "row": "b161:b164=parochet1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר בצורה צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/act-lishkot5.js:33 (סיבוב נמדד סביב מרכז הקרע, אבל החוטים מצוירים 120 פיקסל מתחתיו, שורה 41; רק כיוון השעון נספר)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "unknown",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (נבדק רק בהליכה, act=null); בתוך המשחקון לפי קוד: src/game/h109/director.js:390"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:107 (claim לא בודק f.button: גרירה ימנית בשלב המשיכה מושכת את החוט במקום להסתכל); תפריט הדפדפן חסום :158"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys arrows/wasd moved=0; code:src/game/h161/act-lishkot5.js (אין מאזין מקשים במשחקון; מעל/מתחת רק בכפתורים)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/15-burst-hit-6.jpg (מעל/מתחת בשני כפתורים עגולים בפינות, 1400 פיקסל זה מזה ב-1600)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת וקליקים לא אובדים",
+     "result": "unknown",
+     "evidence": "code:src/game/h139/act3d.js:158 setPointerCapture + pointercancel; לא נבדק בקלט אמיתי: profiles.pc.eventLog.inputCount=0"
+    }
+   ]
+  },
+  "6": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "code:src/game/h109/director.js:390 גלגלת קיימת; צביטה נחסמת על שכבת act3d (shared.md §2, src/game/h139/act3d.js:153 class h109-ui); הרובוט לא בדק בתוך המשחקון"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה",
+     "result": "unknown",
+     "evidence": "measure:controls.probes כולם ב-phase=walk; אין צילום זום בתוך המשחקון"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע",
+     "result": "pass",
+     "evidence": "still:pc/07-play-early.jpg (הלוח 460 מתוך 1600 = 29%, הקרע והחוט ברורים; אבל זה ציור דו-ממדי ולא החפץ בעולם)"
+    },
+    {
+     "test_he": "הכוהן לא מסתיר",
+     "result": "pass",
+     "evidence": "still:pc/07-play-early.jpg (אין דמות בפריים)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.stills 07-18 cam.pos=[-131,26,3] קבוע"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה שמראה את מה שנבנה",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:1050,1095 (ברירת מחדל 46 יחידות אחורה מנקודה בתוך ההיכל; אין pullView ב-src/game/h164/pack164.js); אין צילום אחרי המסך המושלם"
+    },
+    {
+     "test_he": "קיר לא מסתיר את העבודה",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (כ-85% מהפריים קופסה סגולה חלקה, A.box 0.2x8x9 ב-src/game/h161/act-lishkot5.js:27; הפרוכת האמיתית בשוליים מימין)"
+    }
+   ]
+  },
+  "10": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-lishkot5.js:45 (סיבוב יתר נחתך ב-OVER=5.2 בלי עונש, תמיד מעל TWIST=4 = 40 נקודות); code:src/game/h161/act-lishkot5.js:33 (רק da>0 נספר: כל טלטול הלוך-חזור מצטבר כסיבוב)"
+    },
+    {
+     "test_he": "משקל מורגש / קצב משיכה אמיתי",
+     "result": "pass",
+     "evidence": "code:src/game/h161/m-lishkot5.js:39 (מהירות מעל VMAX 2.2 קורעת חוט, נראה בציור הקרע src/game/h161/act-lishkot5.js:39)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה, התנגשויות לפי צורה",
+     "result": "na",
+     "evidence": "החפץ הוא ציור על קנבס דו-ממדי (src/game/h161/act-lishkot5.js:36-44), אין פיזיקה"
+    },
+    {
+     "test_he": "טעות נספרת פעם אחת לכל מעשה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-lishkot5.js:39 (קרע נרשם לכל אירוע pointermove מהיר: תנועה חדה אחת = כמה קרעים, קול וזמזום לכל אחד)"
+    },
+    {
+     "test_he": "אריגה דורשת הבחנה",
+     "result": "pass",
+     "evidence": "code:src/game/h161/m-lishkot5.js:49-51 (בחירה שגויה נרשמת ב-weaveErr ומורידה ניקוד; ברמה 1 התבנית מוצגת במלואה בכוונה, src/game/h161/act-lishkot5.js:42)"
+    }
+   ]
+  },
+  "12": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/world/grid.js:2391 (S5.parochet בספר הכתובות, בהיכל)"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/world161.js:16-21 (המפתח כולל deliv.parochet אבל לא נבנה שום חפץ של פרוכת מתוקנת); src/game/h139/act3d.js:180 מסיר את הקופסה"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם הקופסה והדמות מוסר, החומרים משוחררים); אין צילום אחרי הסיום לאימות"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:45 (midSave באירועים twist ו-row, restore ב-:33); לא נבדק חי: v2.errors 'edge cases skipped'"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "unknown",
+     "evidence": "v2.errors: edge cases skipped; code:src/game/h164/plan164.js:172 (deliv נכתב בכל סיום)"
+    },
+    {
+     "test_he": "אין הבהוב או מסך ריק במעבר",
+     "result": "unknown",
+     "evidence": "אין רצף פריימים סביב הכניסה למשחקון"
+    }
+   ]
+  },
+  "16": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; meta.errors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h160/kit160.js:42 (finishAct פעם אחת, דגל ended); src/game/h161/m-lishkot5.js:49 (כל מעבר נבדק מול התבנית)"
+    },
+    {
+     "test_he": "רענון וכניסה חוזרת לא שוברים מצב",
+     "result": "unknown",
+     "evidence": "v2.errors: 'edge cases skipped: row time budget'"
+    },
+    {
+     "test_he": "שיבוש קלט לא יוצר הצפה",
+     "result": "fail",
+     "evidence": "code:src/game/h161/m-lishkot5.js:45 (kink נפלט בכל תזוזה אחרי OVER = עשרות טקסטים קופצים); src/game/h161/m-lishkot5.js:39 (קרע לכל אירוע); still:pc/15-burst-hit-6.jpg טקסטים קופצים חופפים"
+    },
+    {
+     "test_he": "חלון בגודל אחר",
+     "result": "unknown",
+     "evidence": "v2.errors: phone640 skipped; code:src/game/h161/act-lishkot5.js:37 (גובה הלוח min(280,H-220))"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "החפץ שעובדים עליו הוא ציור שטוח על קופסה סגולה",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:27 (A.box 0.2x8x9 בצבע אחד)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:36-44 (הפרוכת, הקרע והחוט = מלבן וקווים על קנבס)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    }
+   ],
+   "child_impact_he": "הילד רואה קיר סגול חלק ועליו מלבן עם פסים. הפרוכת האמיתית עומדת בצד ולא נוגעים בה. זה נראה כמו טופס, לא כמו אריג.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:153",
+   "fix_he": "לבנות את קטע הפרוכת כמשטח תלת-ממדי עם טקסטורת אריג בארבעת הצבעים, קרע אמיתי וחוט כצינור תלת-ממדי; להוריד את הקופסה.",
+   "retest_he": "צילום 07 בשני המכשירים: רואים בד ארוג עם קרע, לא מלבן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "סיבוב יתר בלי עונש, וכל טלטול נספר כסיבוב",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-lishkot5.js:45 (turns נחתך ב-OVER=5.2, עדיין מעל TWIST=4)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:33 (רק da>0 נספר)"
+    }
+   ],
+   "child_impact_he": "ילד בן 12 מגלה מהר שמספיק לקשקש בעכבר הלוך וחזור ולקבל תמיד 40. אין סיבה לסובב בעדינות, אין מתח.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "סיבוב יתר מעל OVER יוריד ניקוד או יחזיר את החוט לרפוי; למדוד סיבוב נטו (חיובי ושלילי), לא מצבר של החיובי בלבד.",
+   "retest_he": "טלטול אופקי בלבד לא מקדם; סיבוב של 7 סיבובים נותן פחות מ-40.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הסיבוב נספר רק בכיוון השעון",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:33 (if (da > 0))"
+    }
+   ],
+   "child_impact_he": "ילד שמסובב נגד כיוון השעון לא מקבל שום תגובה ולא יודע למה. נוגד את כלל 23 (סיבוב לשני הכיוונים).",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לקבל שני כיוונים, או להראות חץ כיוון ולתת תגובה (קול, טקסט) לסיבוב הפוך.",
+   "retest_he": "סיבוב נגד השעון: החוטים מתעבים או מופיעה הודעה ברורה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מרכז הסיבוב לא במקום שמצויר",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:30 (מרכז c = מרכז הקרע)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:41 (צרור החוטים מצויר ב-cy+120)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-hit.jpg"
+    }
+   ],
+   "child_impact_he": "הילד מסובב סביב צרור החוטים שהוא רואה, והמשחק מודד סביב נקודה אחרת. הסיבוב מרגיש אקראי.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "למדוד את הזווית סביב הנקודה שבה מצויר הצרור, ולצייר עיגול מנחה.",
+   "retest_he": "סיבוב מלא סביב הצרור המצויר = סיבוב אחד בדיוק במונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "גרירה בכפתור ימני מושכת את החוט במקום להסתכל סביב",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107 (dn: claim לכל כפתור)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:29"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, והחוט נמשך או נקרע. אי אפשר להסתכל סביב בתוך המשחקון (כלל 61).",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107",
+   "fix_he": "בשכבת act3d: כפתור ימני תמיד למבט (להעביר לבמאי), לא ל-claim.",
+   "retest_he": "גרירה ימנית במשחקון: המצלמה זזה, המצב לא משתנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אריגה בשני כפתורים בפינות המסך, בלי מקלדת",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:44 (מעל בימין, מתחת בשמאל)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:63-64 (A.left/A.right)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/15-burst-hit-6.jpg"
+    }
+   ],
+   "child_impact_he": "במחשב העכבר נוסע 1400 פיקסל הלוך וחזור בכל תא: 8 עד 30 פעמים. מרגיש אפליקציה מוגדלת, לא אריגה. גם נוגד כלל 20 (אין כפתורים בצד).",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:63",
+   "fix_he": "לארוג על הבד עצמו: גרירת המחט מעל/מתחת לחוט השתי; במקלדת חצים למעלה/למטה.",
+   "retest_he": "אריגת שורה במחשב בלי להזיז את העכבר מחוץ ללוח, וגם במקשים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב בהליכה: גלגלת לא מרחיקה ומקשים לא מזיזים",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys arrows/wasd moved=0"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    }
+   ],
+   "child_impact_he": "בדרך ללשכה הילד גולל ולוחץ חצים, ושום דבר לא קורה.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "shared.md §2 (twin.js בלי גלגלת)",
+   "fix_he": "גלגלת ומקשי WASD/חצים להליכה ולזום במצב הליכה במחשב.",
+   "retest_he": "בדיקת הרובוט: zoomOutWorks=true ו-moved>0 בחצים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בתוך המשחקון זום רק בגלגלת; צביטה ומבט נחסמים, ולא נבדק",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:153 (קנבס h109-ui על כל המסך)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:390"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.*.controls.probes st.act=null"
+    }
+   ],
+   "child_impact_he": "אי אפשר לבדוק שהזום והחזרה לעבודה באמת עובדים בלשכה. בטלפון הצביטה לא תצא למבט על.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:413",
+   "fix_he": "להעביר צביטה וגרירה ימנית מקנבס act3d לבמאי; להריץ את בדיקות השליטה גם כשמשחקון פעיל.",
+   "retest_he": "גלגלת, צביטה וגרירה ימנית באמצע המשיכה: המצלמה זזה, החוט לא זז, חזרה לעבודה שומרת מצב.",
+   "needs_live": true
+  },
+  {
+   "title_he": "שום דבר מהתיקון לא נשאר בעולם",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/world161.js:16-21 (ההערה מבטיחה 'the mended curtain', אין קוד)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:182"
+    }
+   ],
+   "child_impact_he": "הילד תיקן את הפרוכת ובביקור הבא היא נראית בדיוק אותו דבר. השורה 'הפרוכת שלמה' בתחילת המשמרת הבאה מצביעה על תמונה שלא השתנתה.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להשאיר סימן בעולם: הטלאי הארוג בצבעים בפרוכת, או לשכת הפרוכות עם הבד המתוקן.",
+   "retest_he": "לסיים, לטעון מחדש ולהסתכל על ההיכל: רואים את התיקון.",
+   "needs_live": false
+  },
+  {
+   "title_he": "משיכה לאחור בסוף כנראה דרך גג ההיכל",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:1095-1104 (46 יחידות למעלה ואחורה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h164/pack164.js (אין pullView)"
+    },
+    {
+     "type": "guess",
+     "ref": "אין צילום אחרי המסך המושלם"
+    }
+   ],
+   "child_impact_he": "במקום לראות את הפרוכת השלמה, הילד כנראה רואה גג או קיר.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:1095",
+   "fix_he": "pullView למשחקונים בתוך בניין (כמו h129): מבט מתוך ההיכל על הפרוכת.",
+   "retest_he": "צילום 2 שניות אחרי המסך המושלם: הפרוכת בפריים.",
+   "needs_live": true
+  },
+  {
+   "title_he": "תנועה מהירה אחת = הרבה קרעים, קולות וזמזומים",
+   "dim": 10,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-lishkot5.js:39 (tear++ לכל אירוע)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:32-33 (crack ו-buzz לכל אירוע)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:39 (רוחב הקרע 60+16*tear בלי תקרה)"
+    }
+   ],
+   "child_impact_he": "משיכה חדה אחת מפציצה בקולות סדק, הקרע מתנפח על כל הלוח והניקוד יורד ל-10 בבת אחת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "קרע אחד לכל תנועה (עד שהאצבע נעצרת או מורמת), ותקרה לרוחב הקרע.",
+   "retest_he": "משיכה חדה אחת: קרע אחד, קול אחד.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הצפת טקסטים אחרי סיבוב יתר, וטקסטים קופצים חופפים",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/m-lishkot5.js:45 (kink בכל קריאה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:17 (כל הטקסטים באותה נקודה, y=164)"
+    },
+    {
+     "type": "still",
+     "ref": "pc/15-burst-hit-6.jpg"
+    }
+   ],
+   "child_impact_he": "שתי הודעות נכתבות זו על זו ולא קריאות; בסיבוב יתר עשרות הודעות 'מספיק'.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "kink פעם אחת עד שהסיבוב יורד; תור לטקסטים קופצים.",
+   "retest_he": "סיבוב יתר ארוך: הודעה אחת. שני אירועים צמודים: שתי שורות נפרדות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "כפתור 'השחילו' נראה כבוי אבל עובד",
+   "dim": 10,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h161/act-lishkot5.js:41 (live = n>=18 רק בציור)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:24 (hitBtn מתעלם מ-live)"
+    }
+   ],
+   "child_impact_he": "ילד שלוחץ מוקדם עובר לאריגה עם חוט רפוי בלי שהבין שהכפתור היה 'כבוי'.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h160/kit160.js:24",
+   "fix_he": "או לנעול באמת, או לצייר את הכפתור פעיל ולהסביר שהחוט רפוי.",
+   "retest_he": "לחיצה לפני 18 חוטים: אחת משתי ההתנהגויות, בעקביות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה כשרואים רק קיר (עומס סטטי)",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load ready: calls=261 triangles=2374740; play-mid: calls=440 triangles=2080062"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load play-mid: calls=248 triangles=1043682 pixelRatio=2"
+    }
+   ],
+   "child_impact_he": "בטלפון חלש ייתכן גמגום, אף שבפריים רואים רק קיר סגול ולוח.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להסתיר את העולם מחוץ להיכל בזמן משחקון סגור (culling לפי אזור).",
+   "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "המכניקה בשלוש תנועות שונות (משיכה איטית, סיבוב, אריגה) והקרע שמתרחב כשמושכים מהר: יש כאן רעיון של כישור (m-lishkot5.js:37-51). אין שגיאות קונסול.",
+  "worst": "הסיבוב לא נמדד ביושר: רק כיוון השעון, סביב נקודה אחרת ממה שמצויר, וסיבוב יתר לא עולה כלום. במחשב האריגה היא קליקים בין שתי פינות המסך.",
+  "prototype": "כל העבודה היא ציור דו-ממדי על קנבס מעל קופסה סגולה חלקה; הפרוכת האמיתית בצד. שום תיקון לא נשאר בעולם.",
+  "needs_live": [
+   "זום בגלגלת וחזרה לעבודה בתוך המשחקון",
+   "צביטה ומבט ימני בתוך המשחקון",
+   "משיכה לאחור בסוף: מה רואים",
+   "תחושת המשיכה האיטית ורף המהירות בעכבר ובאצבע",
+   "רענון באמצע אחרי הסיבוב: מה נשמר",
+   "כניסה חוזרת: תגמול כפול",
+   "ביצועים בטלפון אמיתי",
+   "רמות 2 ו-3 (לא צולמו)"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "הדמות שנבנית ליד הפרוכת בהיכל היא עולה רגל (גבר או אישה) ולא כוהן, כי צבע הגלימה כהה",
+   "rule_or_source": "src/game/h157/kit157.js:18-19 (lum<0.62 → 'ole-regel'/'olat-regel'); act-lishkot5.js:27 robe '#6A5A8A'; ההיכל מקודש לכוהנים בלבד (כלים א, ט)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "תחנת משמרת עם רעיון טוב של שלוש תנועות, אבל הסיבוב אפשר לעקוף בקשקוש, נספר רק בכיוון אחד וסביב נקודה לא נכונה. במחשב אין מבט בכפתור ימני, אין מקלדת, והאריגה היא קליקים בין פינות. החפץ עצמו ציור שטוח על קופסה, ושום דבר לא נשאר בעולם."
+}

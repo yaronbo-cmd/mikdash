@@ -1,0 +1,253 @@
+{
+  "row": "s2:menof1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לא בכפתורים בצד)", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:73 (חצי שמאל = ידית, חצי ימין = חבל); code:src/game/h146/act-menof.js:102-131 (ידית ומסילת חבל מצוירות בפינות); still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:73 (כל חצי מסך הוא יעד); code:src/game/h139/act3d.js:22" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "unknown", "evidence": "code:src/game/h146/m-menof.js:50-53,65-67 (הזזה יחסית עם החלקה 80ms; האבן מתנדנדת ולא נמצאת מתחת לאצבע); תחושה דורשת בדיקה חיה" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:73 (כל אצבע נתפסת: צביטה = ידית + חבל); measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; measure:edge.cases[cancel-mid-drag].stuck.nextTapTaken=true" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:70-71 (פינות תחתונות); still:phone/02-ready.jpg" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-start.jpg (האבן התלויה מוסתרת מאחורי פס המטרה, שורת ההוראה והמונה); still:phone/02-ready.jpg; code:src/game/h139/act3d.js:177; code:src/game/h146/act-menof.js:180" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:171 (רמה 1: 13 מילים, שתי פעולות, ימין ושמאל); still:phone/02-ready.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h146/act-menof.js (אין קריאה ל-A.hand; בהשוואה act-mashkof.js:233 כן); still:phone/02-ready.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:171 (אין הדגמה ברמה 1; ברמה 2 רק חץ בביקור ראשון :123)" },
+        { "test_he": "ההוראה נעלמת אחרי שהילד יודע", "result": "fail", "evidence": "still:phone/08-play-near2.jpg (אותה שורה ארוכה גם באמצע ההורדה); code:src/game/h146/act-menof.js:165 (מוחלפת רק בישיבת אבן)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-start.jpg (האבן לא נראית, עגלות חונות בתוך מסגרת הזהב של המושב); still:phone/09-play-mid.jpg (מונה 'אבן 2 מתוך 3' כן ברור)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:97-98 (מיד אחרי הנחיתה האבן מוסתרת, phase rise); code:src/game/h146/m-menof.js:114 (נחיתה מהירה = מילה צפה ו-20-, בלי סדק על האבן במשחקון); code:src/game/h146/m-menof.js:112-113 (נחיתה רחוקה מהסימן מקבלת 10 עם אפקט הצלחה, act3d.js:80)" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h146/m-menof.js:117 (dev נשמר אבל לא מוצג לילד); code:src/game/h139/act3d.js:85-93" },
+        { "test_he": "ניסיון חוזר מיד", "result": "unknown", "evidence": "still:phone/42-miss.jpg (מסך הסיכום מכוסה בחלון של כלי אחר; כפתור 'שוב' לא נראה); shared.md §7 (בסיכום יש שלושה כפתורים)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 (no timer); code:src/game/h146/m-menof.js:93 (המתנה לא נכשלת)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:88 (X.loss 20- על נזק בינוני)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0; measure:exploit.anyGain=false; code:src/game/h146/m-menof.js:51 (שחרור ידית משאיר את הוו, חבל משוחרר = בלם)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, בלי אותיות הפוכות", "result": "pass", "evidence": "still:phone/02-ready.jpg; code:src/game/h139/act3d.js:121 (direction rtl)" },
+        { "test_he": "טקסט הוראה 16px ומעלה בנייד, משני 12px ומעלה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (ההוראה מתכווצת עד 11px כדי להיכנס ל-520px); code:src/game/h146/act-menof.js:112,120,130 (12px ו-13px); measure:profiles.phone.hud.smallText (כפתורי הסרגל 10.5px, 'המטרה' 11px)" },
+        { "test_he": "טקסט לא חתוך ולא מחוץ למסך", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:130 + act3d.js:71 (התווית 'חבל הכננת' ב-y=H+20=380 מתוך 360: מחוץ למסך); code:src/game/h146/act-menof.js:126 (המסילה נגמרת ב-366); still:phone/02-ready.jpg (אין תווית לחבל, המסילה חתוכה למטה)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/02-ready.jpg (טקסט בהיר על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:83 (פעימה זהב/לבן מלווה בצליל chime/ui וברטט 18/8)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:71,82 (הבזק 300ms פעם בקצה תנודה, כל 0.85-1.15 שנ')" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13", "result": "pass", "evidence": "code:src/game/h146/act-menof.js:171 (שפה עניינית של אתר בנייה)" },
+        { "test_he": "מובן לבן 8", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:165,171 ('השליש שלה הפך לאבן', 'בקצה התנודה מזיזים חצי ממנה: פעימה', 'קו נסיגה')" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h146/act-menof.js:171 ('מושב', 'סימן הזהב', 'פעימה', 'קצה התנודה', 'קו נסיגה', 'כננת' בלי המחשה; אין יד ואין הדגמה)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "fail", "evidence": "still:phone/42-miss.jpg (מיד אחרי כישלון קופץ חלון 'קח ביד עכשיו' לכלי של משחקון אחר, מעל הסיכום)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון האבן התלויה מוסתרת מאחורי שורת ההוראה, פס המטרה והמונה בתחילת המשחק",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-start.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:141,180" }
+      ],
+      "child_impact_he": "בשניות הראשונות הילד לא רואה את האבן שהוא אמור להוריד. הוא רואה רק מסגרת זהב עם עגלות עליה. במחשב האבן גדולה וברורה, בטלפון היא נעלמת מאחורי טקסט.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "בטלפון: להוריד את ההוראה והמונה לשוליים או להסתיר אותם בזמן הורדה, ולכוון את המצלמה כך שהאבן תהיה במרכז-תחתון ולא מתחת לפס העליון.",
+      "retest_he": "צילום טלפון 800×360 ברגע המוכן: כל האבן גלויה ואין עליה טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שליטה בכפתורי צד: ידית משמאל וחבל מימין, לא נגיעה בעולם",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:73" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:102-131" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד מזיז שני פסים מופשטים בפינות ולא נוגע באבן או בחבל. זה נוגד את כלל 20 (נוגעים בעולם עצמו, אין ידיות בצד המסך).",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:69-71",
+      "fix_he": "לתפוס את החבל עצמו בעולם (גרירה למטה על החבל) ולגרור את האבן או הוו לצדדים ישירות; הפסים רק כעזר ברמה 1 אם בכלל.",
+      "retest_he": "צילום מוכן בלי פסים בצד, וגרירה על האבן מזיזה אותה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בטלפון לא מרחיקה את המצלמה: היא מזיזה את הידית ואת החבל",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[drag-right-half].change.lookAround=false" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:73" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }
+      ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את העולם מזיז בטעות את הזרוע ואת האבן. אין דרך לראות את ההר מתוך המשחקון בטלפון.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107-113 (כל אצבע נתפסת על שכבת h109-ui); director.js:413",
+      "fix_he": "כשאצבע שנייה נוגעת תוך זמן קצר: לבטל את תפיסת שתיהן ולהעביר את המחווה למצלמה (זום החוצה).",
+      "retest_he": "צביטה 300→60px: המצלמה מתרחקת, ציון ומצב האבן לא השתנו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין יד-רמז ואין הדגמה; ההוראה 13 מילים ונשארת על המסך",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:171" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:165" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "still", "ref": "phone/08-play-near2.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 צריך לקרוא משפט ארוך עם 'ימין' ו'שמאל', להבין שיש שתי ידיים שפועלות יחד, ושצריך להאט ליד המושב. אף יד לא מראה לו מה לגרור ולאן.",
+      "systemic": false, "layer": "other",
+      "shared_code": "src/game/h139/act3d.js:149 (A.hand קיים ולא בשימוש כאן)",
+      "fix_he": "שורה של עד 5 מילים ('מושכים את החבל למטה'), יד שגוררת את החבל, ואחר כך יד שנייה רק כשהאבן לא מעל הסימן. להעלים את הרמז אחרי פעולה נכונה.",
+      "retest_he": "צילום מוכן: שורה עד 5 מילים ויד מונפשת; צילום אחרי הגרירה הראשונה: היד נעלמה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'פעימה בקצה התנודה', 'קו נסיגה', 'השליש שלה הפך לאבן'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:165,171" },
+        { "type": "still", "ref": "phone/16-L2-play-mid.jpg" },
+        { "type": "still", "ref": "phone/18-L3-ready.jpg" }
+      ],
+      "child_impact_he": "ברמה 2 ו-3 המכניקה (לבלום תנודה בשתי פעימות) מוסברת במילים של פיזיקאי. ילד לא יודע מה זה 'קצה התנודה' או 'קו נסיגה' ולא יבין מה עשה טוב.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "להראות את הרגע בעולם: הבהוב על האבן בקצה התנודה + יד שמזיזה. להחליף את המילים במילים של ילד ('עכשיו! זזים אחריה').",
+      "retest_he": "ילד בן 9 בלי הסבר מבצע פעימה מוצלחת עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ברגע הכישלון האבן נעלמת: רק מילה צפה ו-20-, בלי סדק באבן ובלי לאן לתקן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:97-98" },
+        { "type": "code", "ref": "src/game/h146/m-menof.js:114-120" },
+        { "type": "code", "ref": "src/game/h146/kit2.js:5" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80,88" }
+      ],
+      "child_impact_he": "הילד מוריד מהר, שומע סדק, רואה '20-' והאבן כבר לא שם. אבן שנחתה רחוק מהסימן מקבלת אפקט הצלחה רגיל. הוא לא יודע אם הבעיה הייתה מהירות או מקום.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:85-93",
+      "fix_he": "להשאיר את האבן יושבת עם סדק נראה בפינה שנפגעה 1.5 שניות; כשהיא רחוקה מהסימן: חץ קצר מהאבן אל הסימן. לא לתת אפקט 'טוב' על 10.",
+      "retest_he": "רצף פריימים אחרי נחיתה מהירה: הסדק על האבן נראה, ואחרי נחיתה עקומה: חץ לכיוון התיקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי על טעות (20-)",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:88" } ],
+      "child_impact_he": "הניקוד יורד מול העיניים בעת טעות. מבחן 'עובר' של ממד 9 דורש בלי ניקוד שלילי.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:88",
+      "fix_he": "במקום להוריד: האבן מקבלת 10 (כשר בקושי) ונראית סדוקה; בלי מספר אדום.",
+      "retest_he": "נחיתה מהירה: הניקוד לא יורד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי כישלון הסיכום מכוסה בחלון 'קח ביד עכשיו' של כלי ממשחקון אחר",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/42-miss.jpg" },
+        { "type": "still", "ref": "phone/43-miss-2s.jpg" }
+      ],
+      "child_impact_he": "ילד שקיבל כוכב אחד רואה פרס 'פטיש עץ וטריזים... מבקעים את הסלע', לא קשור לעגורן. הוא לא מבין מה קרה במשחקון ולא רואה איך לנסות שוב.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "base141/ui.js:408 (טקס פתיחת כלי בסיכום, לפי shared.md §7)",
+      "fix_he": "להציג קודם את תוצאת המשחקון וכפתור 'שוב', ואת פתיחת הכלי רק אחרי, ורק כשהיא קשורה.",
+      "retest_he": "סיום עם כוכב אחד: הסיכום וכפתור 'שוב' נראים בלי חלון מעליהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן מדי בטלפון, והתווית של החבל מחוץ למסך",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:177" },
+        { "type": "code", "ref": "src/game/h146/act-menof.js:112,120,126,130" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (10.5px בכפתורי הסרגל, 11px 'המטרה')" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ההוראה מתכווצת מתחת ל-16px, התוויות 12-13px, והילד לא רואה בכלל שהפס הימני הוא 'חבל הכננת' כי התווית נופלת מתחת למסך.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:71,177",
+      "fix_he": "הוראה קצרה שלא צריך להקטין; תוויות 16px; למקם את מסילת החבל כך שכולה בתוך 360px.",
+      "retest_he": "מדידה ב-800×360 וב-640×360: אין טקסט חיוני מתחת ל-16px ושום תווית לא יוצאת מהמסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עגלות העולם חונות בתוך מסגרת הזהב של המושב",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-start.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "היעד (המושב עם סימן הזהב) מלא בעגלות ושוורים. ילד חושב שצריך להוריד את האבן על העגלות או שהמקום תפוס.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h128/figgate.js (שער הדמויות לא מפנה את העגלות מהמושב)",
+      "fix_he": "לפנות את הצוותים והעגלות מהמושב בזמן המשחקון (שער הדמויות), ולהשאיר אותם בצד בעבודה.",
+      "retest_he": "צילום מוכן: מסגרת הזהב ריקה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סמל מנעול ליד החבל נראה כמו 'נעול/לא זמין'",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-menof.js:131" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד רואה 🔒 ליד הפס הימני וחושב שאסור לגעת בו עדיין.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להראות את הבלם בעולם (לשונית הנעילה בגלגל) במקום מנעול.",
+      "retest_he": "צילום מוכן בלי סמל מנעול.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה אמיתית ונמדדת: מהירות נחיתה, מרחק מהסימן, ובלימת תנודה בשתי פעימות (m-menof.js). אין תקיעה ואין ניצול (edge, exploit).",
+    "worst": "בטלפון, ב-10 השניות הראשונות, האבן מוסתרת מאחורי טקסט, היעד מלא בעגלות, ההוראה 13 מילים בלי יד, והשליטה היא שני פסים בצדדים. ברגע הכישלון האבן נעלמת ונשאר רק '20-'.",
+    "prototype": "פסי השליטה המצוירים בפינות, המנעול ליד החבל, התווית שנופלת מחוץ למסך, וחלון פרס של משחקון אחר מעל הסיכום.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי עזרה שצריך שתי ידיים יחד ומצליח באבן הראשונה עד הניסיון השלישי",
+      "תחושת המשקל והאיחור של הוו אחרי האצבע (החלקה 80ms)",
+      "נוחות אחיזה של שני האגודלים בפינות בטלפון אמיתי",
+      "האם פעימת הזהב מורגשת (צליל, רטט, ניצוץ) ועוצמת הצליל",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הקוד מצטט מקור לשיטת שתי הפעימות (מאמר פיזיקה 2022) ומשקלים של 2-5 טון; איפיון השלב (shlav-02-he.md) לא קיים במאגר, ולא ניתן לבדוק את המספרים מול מקור.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו. מה שאין לו מקור מסומן המחשה או טיוטה.'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה עצמה טובה ואמיתית, אבל בטלפון ילד בן 9 לא יבין אותה: האבן מוסתרת בתחילה, אין יד-רמז, ההוראה ארוכה ומלאה מונחים, והשליטה בפסי צד שבולעים גם את הצביטה. ברגע הכישלון האבן נעלמת ונשאר רק מספר שלילי, והסיכום מכוסה בפרס לא קשור."
+}

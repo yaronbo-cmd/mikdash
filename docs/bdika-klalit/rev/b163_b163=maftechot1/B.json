@@ -1,0 +1,450 @@
+{
+ "row": "b163:b163=maftechot1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר בצורה צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:51 ; code:src/game/h163/m-yachad.js:301 (מצב 'עם חבר': היד של השותף קיימת רק כשיש מצביע שני בחצי השמאלי, ועכבר הוא מצביע אחד)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בתחנה, במצב הליכה); בתוך המשחקון רק לפי קוד: code:src/game/h109/director.js:390"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.lookAroundWorks=false ; code:src/game/h139/act3d.js:107-112 (הכפתור הימני לא נבדק ותופס את המפתח כמו השמאלי; שכבת הקנבס h109-ui חוסמת את המבט של הבמאי)"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc)"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg (אימוג'י על קנבס דו־ממדי, ההוראה 'גררו את האגודל' גם בעכבר)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת, קליקים לא אובדים",
+     "result": "unknown",
+     "evidence": "code:src/game/h139/act3d.js:112 (setPointerCapture קיים); הרובוט במחשב לא התקדם: measure:profiles.pc.play.events=[]"
+    },
+    {
+     "test_he": "הממשק לא נשבר בגודל חלון אחר",
+     "result": "unknown",
+     "evidence": "measure:v2.errors='phone640 skipped'; measure:profiles.pc.hud.tightGaps (צוותים חופף את מסך הבית)"
+    }
+   ]
+  },
+  "6": {
+   "score": 2,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה)",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false ; measure:profiles.phone.controls.zoomOutWorks=true (צביטה, במצב הליכה בלבד). בתוך המשחקון לא נמדד; בקוד הצביטה חסומה על קנבס act3d (shared.md סעיף 2)"
+    },
+    {
+     "test_he": "חזרה לעמדת העבודה בלי לאבד מצב",
+     "result": "pass",
+     "evidence": "measure:profiles.phone.controls.cameraReturned=true, stateLost=false"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת",
+     "result": "unknown",
+     "evidence": "אין מדידה בתוך המשחקון"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, והדמויות בפריים",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg ; still:phone/05-play-early.jpg ; code:src/game/world/grid.js:2509 (מצלמה ב-x=-72 מכוונת ל-x=-86; שני הכוהנים ב-z=±9, מחוץ לחצי רוחב הפריים ~6 יחידות) — בפריים רק רצפה וקיר"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "measure:profiles.phone.bursts.hit (8 פריימים, המצלמה קבועה) ; still:phone/08-burst-hit-1.jpg..15"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "unknown",
+     "evidence": "הסוף לא צולם: measure:profiles.pc.play.ended=false ; measure:profiles.phone.play.ended=false"
+    }
+   ]
+  },
+  "10": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "na",
+     "evidence": "אין גוף פיזיקלי: המפתח, היד והוו הם אימוג'י על קנבס (code:src/game/h163/act-yachad.js:300-303)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "unknown",
+     "evidence": "הכוהנים מוצבים על הקרקע (code:src/game/h163/act-yachad.js:287) אבל לא נראים בפריים"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "fail",
+     "evidence": "code:src/game/h163/m-yachad.js:300 (המפתח הולך בדיוק אחרי האצבע, אין אינרציה)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h163/m-yachad.js:311 (מונה החפיפה over לא מתאפס כשיוצאים מהטווח: טלטול האצבע למעלה ולמטה צובר תפיסה) ; code:src/game/h163/m-yachad.js:318-320 (ברמות 1-2 הוו קבוע באמצע והחטאות לא נספרות בשלב התלייה) ; code:src/game/h163/m-yachad.js:325 (כל לוחית נכונה)"
+    }
+   ]
+  },
+  "12": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/world/grid.js:2509 (BOOK.sB7.chilufa) ; still:pc/02-ready.jpg"
+    },
+    {
+     "test_he": "רואים את העולם סביב בזמן המשחקון",
+     "result": "fail",
+     "evidence": "still:pc/08-play-mid.jpg (רצפה וקיר, בלי אולם, בלי צוותים)"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "fail",
+     "evidence": "code:src/game/h163/plan163.js:164 (נשמרות רק הלוחיות כנתון; הטבעת על הוו אינה חפץ בעולם) ; code:src/game/h139/act3d.js:183"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:182-184 (הקבוצה של המשחקון כולל שני הכוהנים מוסרת); אין פיגומים במשחקון. סוף לא צולם"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "fail",
+     "evidence": "code:src/game/h160/kit160.js:50 (שמירת אמצע רק באירועי snapAt; למסע המפתחות אין snapAt) — רענון מתחיל את המשחקון מההתחלה"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h160/m-common.js:8 (finish מעביר לשלב end, התלייה לא מוסיפה שוב) ; code:src/game/h160/kit160.js:52 (ended)"
+    },
+    {
+     "test_he": "תחנה פתוחה לחזרה (כלל 2)",
+     "result": "fail",
+     "evidence": "code:src/game/h163/ui163.js:37 (הכפתור מופיע רק כשיש keysIn או ביום שישי; אחרי סיום keysIn=null: plan163.js:164)"
+    }
+   ]
+  },
+  "16": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] ; measure:profiles.pc.pageErrors=[] ; measure:profiles.phone.pageErrorsDuring=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h163/m-yachad.js:325-326 (plaque/blessed בודקים את השלב)"
+    },
+    {
+     "test_he": "רענון באמצע",
+     "result": "unknown",
+     "evidence": "measure:v2.errors='edge cases skipped: row time budget'"
+    },
+    {
+     "test_he": "כניסה חוזרת אחרי סיום",
+     "result": "unknown",
+     "evidence": "לא נבדק; ביום שישי הכפתור תמיד פתוח וכל סיום מוסיף hook haavarnu (code:src/game/h163/plan163.js:164) — guess לגבי חוות"
+    },
+    {
+     "test_he": "אין מצב תקוע",
+     "result": "fail",
+     "evidence": "code:src/game/h163/act-yachad.js:51 + src/game/h163/m-yachad.js:301,310 (מצב 'עם חבר' במחשב: עכבר אחד, היד של השותף לא מופיעה, התפיסה לא תקרה לעולם, אין עקיפה)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "המצלמה של המשחקון לא מראה את שני הכוהנים: רק רצפה וקיר",
+   "dim": 6,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-early.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/world/grid.js:2509"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:287"
+    }
+   ],
+   "child_impact_he": "הילד אמור לתפוס מפתחות מיד של ראש המשמרת, אבל לא רואה אותו. רואה משטח אפור ריק עם קו מקווקו ואימוג'י. אין שום קשר לעולם.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "להזיז את המצלמה כך ששני הכוהנים והטבעת בפריים (למשל eye רחוק יותר או בציר z), ולהעביר את המפתח והיד לעולם התלת־ממדי במקום אימוג'י.",
+   "retest_he": "צילום play-early במחשב ובטלפון: שני הכוהנים שלמים בפריים, הטבעת בין הידיים.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במחשב, בתחנה, גלגלת, כפתור ימני ומקלדת לא עושים כלום",
+   "dim": 5,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.lookAroundWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[*].reacted=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    }
+   ],
+   "child_impact_he": "שחקן מחשב מגלגל ולוחץ ימני ולא קורה כלום. מרגיש כמו אפליקציית טלפון מוגדלת.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/twin.js (אין מאזין גלגלת במצב הליכה) ; src/main.js:509",
+   "fix_he": "להוסיף ל-twin.js זום בגלגלת וסיבוב בכפתור ימני, וחצים/WASD להליכה.",
+   "retest_he": "בדיקת השליטה במחשב: zoomOutWorks=true ו-lookAroundWorks=true בתחנה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מצב 'עם חבר' במחשב נתקע: עכבר אחד לא יכול להחזיק את שתי הידיים",
+   "dim": 16,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:51"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:301"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:310"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/ui163.js:40"
+    }
+   ],
+   "child_impact_he": "ילד שבחר פעם 'עם חבר' ובא למחשב: היד של המשמרת היוצאת לא מופיעה בלי מצביע שני, המפתח לא נתפס לעולם, ואין הסבר.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h163/act-yachad.js:51 (גם מדף המסירה hand0)",
+   "fix_he": "בעכבר (pointer:fine) או כשאין מצביע שני: לתת לעוזר ההר את היד, או לתת לחבר מקשים (W/S).",
+   "retest_he": "במחשב, מצב חבר: התפיסה מצליחה בעכבר ובמקלדת.",
+   "needs_live": true
+  },
+  {
+   "title_he": "בתוך המשחקון הכפתור הימני תופס במקום להסתכל, ואין מקלדת",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:106-112"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:413"
+    }
+   ],
+   "child_impact_he": "כפתור ימני בחצי הימני גורר את המפתח כמו השמאלי; אין דרך להסתכל סביב בעכבר. ההוראה אומרת 'אגודל' גם במחשב.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107",
+   "fix_he": "ב-act3d להתעלם מ-button 2 ולהעביר אותו למבט של הבמאי; הוראה נפרדת לעכבר.",
+   "retest_he": "גרירה ימנית בזמן המשחקון מסובבת מצלמה; צילום ההוראה במחשב.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אפשר לתפוס בלי דיוק: מונה החפיפה לא מתאפס",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:311"
+    }
+   ],
+   "child_impact_he": "מי שמטלטל את העכבר למעלה ולמטה על הקו צובר את 0.22 השניות במעברים ותופס בלי לכוון. גם מי שמחנה את האצבע מול היד ומחכה מצליח תמיד.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לאפס או להוריד את over כשיוצאים מהטווח (כמו בשלב התלייה, שורה 321), ולהזיז את היד בתוך החלון.",
+   "retest_he": "בדיקת ניצול: טלטול מהיר לא נותן תפיסה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שלבי הלוחית, הברכה והתלייה לא יכולים להיכשל",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:318-320"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:325"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/m-yachad.js:326"
+    }
+   ],
+   "child_impact_he": "בחירת לוחית: כל לוחית נכונה. ברכה: כפתור. תלייה ברמה 1-2: הוו עומד באמצע וההחטאות לא נספרות, כך ש-40 נקודות בטוחות. שלושה מארבעה צעדים בלי מיומנות.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לספור החטאות בשלב התלייה, להניע את הוו גם ברמה 2, ולתת ללוחית משמעות (הסימן שלכם בלבד).",
+   "retest_he": "טבלת ניקוד: שחקן שמחטיא בתלייה מקבל פחות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "שום דבר מהמסע לא נשאר בעולם, והתחנה לא תמיד פתוחה",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h163/plan163.js:164"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/ui163.js:37"
+    },
+    {
+     "type": "still",
+     "ref": "pc/08-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "אחרי שתלה את הטבעת, הילד לא רואה אותה בעולם; נשמרות רק הלוחיות כנתון. אחרי סיום הכפתור נעלם עד יום שישי.",
+   "systemic": false,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "להשאיר את הטבעת עם הלוחיות על וו אמיתי באולם, ולפתוח את התחנה לחזרה בכל זמן (כלל 2).",
+   "retest_he": "טעינה מחדש וזום: הטבעת על הוו; הכפתור קיים אחרי סיום.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין שמירת אמצע למסע המפתחות",
+   "dim": 12,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h160/kit160.js:50"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h163/act-yachad.js:281"
+    }
+   ],
+   "child_impact_he": "רענון באמצע מחזיר להתחלת המשחקון. המשחקון קצר, אז הנזק קטן.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "להוסיף snapAt: ['caught','plaque'].",
+   "retest_he": "רענון אחרי התפיסה: חוזרים לשלב הלוחית.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה: מעל 2 מיליון משולשים במחשב ומעל מיליון בטלפון",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[play-mid].triangles=2118054, calls=316"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[play-mid].triangles=1076146, calls=186"
+    }
+   ],
+   "child_impact_he": "על טלפון חלש עלול להיות איטי. לא הוכח.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "לבדוק LOD וסינון רחוק של העולם בזמן משחקון; זה מהעולם ולא מהמשחקון.",
+   "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+   "needs_live": true
+  },
+  {
+   "title_he": "HUD במחשב: כפתור 'צוותים' חופף את 'מסך הבית'",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.hud.tightGaps: צוותים/מסך הבית overlap=true"
+    }
+   ],
+   "child_impact_he": "לחיצה על מסך הבית יכולה לפתוח צוותים.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/ui.js",
+   "fix_he": "מרווח 8px בין כפתורי הפס העליון.",
+   "retest_he": "מדידת HUD: אין חפיפה.",
+   "needs_live": false
+  }
+ ],
+ "answers_he": {
+  "best": "אין שגיאות קונסול, השלבים מוגנים מפני הקשות כפולות, והקבוצה של המשחקון מוסרת בסוף (act3d.js:183).",
+  "worst": "המצלמה לא מראה את הכוהנים, והמשחקון הוא אימוג'י על משטח ריק. במחשב אין זום בתחנה, הכפתור הימני תופס, ומצב חבר נתקע עם עכבר אחד.",
+  "prototype": "כל המשחקון: קו מקווקו, יד ✋ ומפתח 🗝 על קנבס דו־ממדי; שלושה מארבעה צעדים בלי אפשרות להיכשל; רמה 2 זהה לרמה 1 (הרמה משפיעה רק על נדנוד הוו ברמה 3).",
+  "needs_live": [
+   "זום גלגלת בתוך המשחקון (director.js:390) ומעבר למבט על וחזרה",
+   "האם מצב חבר במחשב באמת נתקע",
+   "תחושת התפיסה והתזמון של יד השותף",
+   "משיכה לאחור בסוף ומסך הסיום",
+   "FPS בטלפון עם מיליון משולשים",
+   "רמות 2 ו-3 (לא צולמו)"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "מסירת שלשלת המפתחות מהמשמרת היוצאת לנכנסת ותלייתה על וו; במשנה המפתחות נשמרים בבית המוקד בידי זקני בית אב",
+   "rule_or_source": "כלל 37: כל טענה עם מקור; הקוד עצמו מסמן [מח] (m-yachad.js:16); תמיד א, א",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "תחנת משמרת שבה הילד לא רואה את מי שמוסר לו את המפתחות: המצלמה מכוונת לרצפה והמשחק עצמו הוא אימוג'י על קנבס. במחשב אין זום בתחנה, הכפתור הימני תופס במקום להסתכל, ומצב חבר נתקע עם עכבר אחד. מכנית התפיסה ניתנת לניצול בטלטול, ושלושה צעדים לא יכולים להיכשל."
+}

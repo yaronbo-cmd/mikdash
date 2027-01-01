@@ -1,0 +1,94 @@
+{
+  "row": "s8:pit1", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: גרירה גורפת, גרירת קצה המנוף, לחיצה ממושכת מרימה", "result": "pass", "evidence": "measure:profiles.pc.play.drivenBy=pointer, ended=true, stars 3 | code:src/game/h131/pit.js:273-305" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 5.35, חזרה מדויקת ב-wheel-back) | still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true (yaw 0.576) | code:src/game/h109/director.js:338 | still:pc/04-right-drag.jpg" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false | code:src/game/h109/director.js:399 (רק Esc, ורק במבט העל)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs כל 10 הקלטים takenByGame, שינוי מצב תוך 14-122ms זמן קיר" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "still:pc/09-hit.jpg (HUD תקין ב-1600x900); גודל חלון אחר במחשב לא צולם" }
+      ] },
+    "6": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out/wheel-back].stateKept=true, backToStart moved 0 | measure:profiles.phone.controls.probes[0].change.zoomOut=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg, still:pc/04-right-drag.jpg (הבור במרכז)" },
+        { "test_he": "החפץ הפעיל גדול (אבן גדולה 30% מהרוחב) והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/09-hit.jpg (האבן בערך x 640-815 מתוך 1600 = כ-11%; ערימת העפר הגסה תופסת כ-40% התחתונים) | code:src/game/h131/pit.js:60 SHOT.work" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 (הגלגלת לא בודקת act.holds) | measure:exploit.attempts[camera-during-action].delta.hits=1" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h131/pit.js:512-520 filmOf + director.js pullBack | still:pc/27-end.jpg" }
+      ] },
+    "10": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "unknown", "evidence": "code:src/game/h131/pit.js:378-411 (ההרמה היא tween בקווים ישרים, לא פיזיקה); לא נראתה חדירה בצילומים" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/27-end.jpg (מסגרות שקופות-למחצה סביב הנושאים: לא ברור מה הן) | guess" },
+        { "test_he": "משקל מורגש (אבן כבדה זזה באיחור ושוקעת לאט)", "result": "pass", "evidence": "code:src/game/h131/pit-model.js PIT.LAG 0.32, RISE 0.55, SINK 0.3 (תחושה בפועל: דורש בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "measure:exploit.attempts spam-taps/drag-outside/cancel-mid-action gained=false, delta 0 | code:src/game/h131/pit-model.js seat/capOf" }
+      ] },
+    "12": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h131/world.js:201-215 goPit לפי BOOK.s08.pit בעולם האחד | still:pc/01-open.jpg (פתיחה מעל ההר)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h131/world.js:148-150 (ערימת האבנים בהר נבנית מהשמירה) ; אין צילום של הערימה בהר אחרי הסיום" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h131/pit.js:503 (המנוף מוסר), :523-529 clearAll (חבלים, צוות, שורש האביזרים) ; העריסה והסולם נשארים כחלק מהאתר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h131/pit.js:88-91,318 keep() אחרי כל גריפה ו-pitRead בכניסה | measure:edge.cases[reload-mid-play] restartedClean=true, אבל קישור ה-hash מוחק את השמירה (shared.md §1) ולכן לא נבדק בפועל" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry.replay drivenBy=none, rewardAgain='no score from the replay (within its budget)'" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "code:src/game/h131/pit.js:533 (המצלמה נקבעת מיד מעל הכוהן בחזרה)" }
+      ] },
+    "16": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta כולו 0, nextTapTaken=true" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag/cancel-mid-drag].pointersStillDown=0 | code:src/game/h131/pit.js:587 cancel()" },
+        { "test_he": "רענון לא שובר מצב ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, restartedClean=true" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry.replay ended=false (המשחק החוזר לא הושלם)" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "האבן שעובדים עליה היא איקוסהדרון גס של 80 משולשים", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/pit3d.js:45" }, { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "still", "ref": "pc/27-end.jpg" } ],
+      "child_impact_he": "האבן, שהיא כל המשחק, נראית כמו גוש פאות לבן ולא כמו אבן שדה. ילד בן 13 מזהה את זה מיד כצעצוע.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:199 boulderGeo",
+      "fix_he": "מודל אבן אמיתי (GLB או גאומטריה עדינה עם טקסטורה ורטיבות), וגם לעפר שעליה.", "retest_he": "צילום עבודה ב-1600x900: פני האבן חלקים ומזוהים כאבן.", "needs_live": false },
+    { "title_he": "האבן קטנה מדי בפריים וערימת העפר תופסת את חלקו התחתון", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "still", "ref": "pc/18-play-mid.jpg" }, { "type": "code", "ref": "src/game/h131/pit.js:60" } ],
+      "child_impact_he": "האבן כ-11% מרוחב המסך, לא 30%. קשה לראות את השפה שצריך לחשוף ולכוון אליה את המנוף. ערימת סלעים גסה ממלאת כ-40% התחתונים.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "לקרב את SHOT.work ולהוריד אותו כך שהאבן 30% מהרוחב, ולהזיז את הזווית שערימת העפר לא בחזית.", "retest_he": "מדידת רוחב האבן בצילום העבודה ובצילום המנוף: 30% ומעלה.", "needs_live": false },
+    { "title_he": "אין מקלדת בכלל בתוך המשחקון", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" }, { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc או רווח ולא קורה כלום. אין קיצור לזום, לחזרה לעבודה או לסגירת הכרטיס.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "בבמאי: Esc לחזרה לעבודה תמיד, +/- לזום, חיצים לסיבוב מבט, רווח לסגירת כרטיס.", "retest_he": "בדיקת המקשים של הרובוט: reacted=true לפחות לחיצים ול-Esc.", "needs_live": false },
+    { "title_he": "הגלגלת מזיזה את המצלמה גם כשהאצבע או העכבר לוחצים, והגריפה נספרת בלי תנועה", "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[camera-during-action].delta.hits=1, stepCompleted=true" }, { "type": "code", "ref": "src/game/h109/director.js:390-397" } ],
+      "child_impact_he": "המצלמה זזה מתחת ליד (נגד כלל 17), ונקודת האדמה מתחת לסמן זזה איתה: גריפה בלי להזיז את היד. הנזק קטן, אבל זה ניצול.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "בבמאי: להתעלם מגלגלת כל עוד act.holds() מחזיר true.", "retest_he": "לחיצה ממושכת על האדמה וגלגלת: המצלמה לא זזה, hits=0.", "needs_live": false },
+    { "title_he": "הכוהן בשליש הימני, על קו המנוף, ולא בשליש השמאלי", "dim": 6, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "still", "ref": "pc/18-play-mid.jpg" } ],
+      "child_impact_he": "הדמות הגדולה מימין מושכת את העין ויושבת על הידית של המנוף. האבן לא מוסתרת, אבל המבט עמוס.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "להעמיד את הכוהן משמאל לאבן ביחס למצלמה (KOH ו-SHOT.work.turn).", "retest_he": "בצילום העבודה הכוהן כולו בשליש השמאלי.", "needs_live": false },
+    { "title_he": "עומס משולשים גבוה מהתקציב", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load: triangles 1,430,736-1,777,876, calls 168-172" }, { "type": "measure", "ref": "profiles.phone.load: triangles 720,896-886,468, calls 93-95, pixelRatio ירד מ-2 ל-1.5 בסוף" } ],
+      "child_impact_he": "בטלפון: מעל 500 אלף משולשים בפריים, פי 1.4 עד 1.8 מהתקציב. ייתכן גמגום בטלפון חלש.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק מה מהעולם נשאר מצויר כשהשחקן בבור (7 ק\"מ מההר) ולהסתיר אותו.", "retest_he": "renderer.info בבור בטלפון: עד 500 אלף משולשים.", "needs_live": true },
+    { "title_he": "מבנים שקופים-למחצה סביב הנושאים בצילומי הסיום", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/27-end.jpg" }, { "type": "still", "ref": "pc/28-after-end.jpg" }, { "type": "guess", "ref": "ייתכן דמויות או מכונות של העולם ששער הדמויות מעמעם, או צללים" } ],
+      "child_impact_he": "ברגע התגמול רואים סביב האבן מסגרות עץ חיוורות כמו רוחות. זה נראה כמו באג.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h128/figgate.js",
+      "fix_he": "לזהות את המבנים ולהסתיר אותם לגמרי, או לא לעמעם, בבור.", "retest_he": "צילום הסיום בלי צורות שקופות.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "השליטה בעכבר עובדת: גלגלת לזום וחזרה מדויקת, כפתור ימני להסתכל, בלי שגיאות קונסול, הקשות מהירות וביטול גרירה לא שוברים ולא נותנים ניקוד.",
+    "worst": "האבן שהיא כל העבודה קטנה (כ-11% מהמסך) וגסה (80 משולשים), ובחצי התחתון של המסך ערימת סלעים גסה. ברמה 1 אין שום דרך לטעות, ולכן ה'מושלם!' המלא מובטח.",
+    "prototype": "האבן והעפר עליה (איקוסהדרון וארבעה גושים), ערימת העפר בחזית, והמבנים השקופים בסיום.",
+    "needs_live": ["תחושת המשקל של לחיצה ממושכת (LAG 0.32 שניות)", "חלקות המצלמה במעברי shot", "FPS בטלפון אמיתי עם 0.7-0.9 מיליון משולשים", "מה הם המבנים השקופים בסיום", "שמירה באמצע עבודה אחרי רענון בלי קישור hash", "תגמול בכניסה חוזרת מהעולם"]
+  },
+  "sources_flags": [
+    { "claim_he": "בדיקת הציפורן על שפת האבן מיוחסת לחולין יח ע\"א; יש לוודא שהשיעור שם נאמר על אבני המזבח ולא רק על סכין.", "rule_or_source": "src/game/h131/pit.js:15 'חולין יח ע\"א, כדי שתחגור בה צפורן'; כלל 37 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "במחשב השליטה הבסיסית עובדת (זום בגלגלת, מבט בכפתור ימני, יציבות טובה, בלי ניצול שנותן ניקוד), אבל אין מקלדת, והמצלמה מראה אבן קטנה וגסה עם ערימת עפר בחזית. כלל 69 מתקיים בקוד, אבל הערימה בהר ושמירה באמצע עבודה לא הוכחו בצילום. לא מאושר."
+}

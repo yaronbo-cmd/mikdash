@@ -1,0 +1,177 @@
+{
+  "row": "ulam:stage=1kela",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "פעולת הבסיס בעכבר צפויה: לוחצים בכל מקום, גוררים ימינה ומשחררים, והאבן עפה", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:207-242" },
+        { "test_he": "קליקים לא אובדים: במחשב הרובוט לחץ וגרר, נשמע צליל החבל, ושום אבן לא יצאה. בטלפון אותה תוכנית זרקה אבן", "result": "fail", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.touch=[ui,rope] (אין swoosh); still:pc/09-end-budget.jpg (אבנים: 0); still:phone/05-play-early.jpg (אבנים: 1)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:243-256 (רק pointer ו-resize, אין wheel)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:207-221 (אין בדיקת e.button, אין contextmenu); code:src/game/h109/director.js:338 (חוסם תפריט רק בזמן act או walk)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc להשהיה, רווח)", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js (אין keydown בקובץ; ב-chevel/view.js:498 Esc ו-p כן משהים)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:81-97,255-256 (layout מחדש ב-resize, HUD בקנה מידה U)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "pass", "evidence": "still:pc/07-play-early.jpg (מסך מלא, HUD מוגדל ל-1600)" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת או בצביטה, וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:243-256; measure:profiles.phone.controls.probes[pinch-zoom-out].change.moved=0" },
+        { "test_he": "המטרה תמיד בפריים: כל עולם השלב (800×400) נכנס למסך; אבן מעל הקצה מקבלת חץ", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:86,476-495; still:pc/07-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/ulam/kela/view.js:86 (מצלמה קבועה, רק רעידה קצרה)" },
+        { "test_he": "הדמות לא מסתירה את העבודה", "result": "pass", "evidence": "still:pc/07-play-early.jpg (הקלע על הסלע בצד ימין, המטרות פנויות)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לכוון", "result": "pass", "evidence": "still:pc/07-play-early.jpg (קסדות כ-50 פיקסלים); still:phone/05-play-early.jpg" },
+        { "test_he": "משיכה לאחור בסוף יחידה לראות מה נבנה", "result": "na", "evidence": "guess: משחק אולם דו־ממדי, לא בונה דבר בעולם" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/ulam/kela/model.js:66-82,113-129 (matter-js, גופים מורכבים למטרות)" },
+        { "test_he": "אין ריחוף ואין שקיעה", "result": "pass", "evidence": "code:src/game/ulam/kela/model.js:133-141 (הורדת המוטות אל מה שמתחתיהם, אינרציה ×4 נגד נפילה מעצמה)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/ulam/kela/model.js:32-37 (אבן כבדה בצפיפות כפולה); התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "pass", "evidence": "code:src/game/ulam/kela/model.js:274-283,310-334 (ניצחון רק כשכל המטרות נפלו בפיזיקה; הדירוג לפי מספר אבנים)" },
+        { "test_he": "תמיד מגיעים להחלטה, אין מצב תלוי", "result": "pass", "evidence": "code:src/game/ulam/kela/model.js:22,268-272,310-314 (אבן נמחקת אחרי 480 צעדים, החלטה עד 360 צעדים)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/ulam/index.js:201-205 (שכבה קבועה z-index 9500 מעל העולם); still:pc/07-play-early.jpg. לפי האיפיון משחקי האולם מחוץ לעולם, אבל זה סותר את כללים 1 ו-49" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום", "result": "na", "evidence": "guess: המשחק לא בונה דבר בבית המקדש" },
+        { "test_he": "כלי עבודה, מנופים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/kela/view.js:192-198 (בסוף כל שכבת המשחק נמחקת; אין כלים בעולם). אין צילום סוף: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/index.js:207-219 (יציאה = בלי תוצאה, השיא והמצב נשמרים)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259 (ledger לפי runId), :283-288 (משלם רק על שיפור דירוג)" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.pageErrors=[] consoleErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות", "result": "pass", "evidence": "code:src/game/ulam/index.js:163-164 (running חוסם ריצה כפולה); code:src/game/ulam/kela/view.js:101,209-217 (שומרי מצב)" },
+        { "test_he": "רענון באמצע לא שובר ולא מוחק", "result": "unknown", "evidence": "measure:v2.errors=[edge cases skipped: row time budget]; code:src/game/ulam/index.js:224-231 (התשלום נשמר לפני השרשרת)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/ulam/model.js:259,283-288" },
+        { "test_he": "כפתור ימני לא משאיר גרירה תקועה", "result": "fail", "evidence": "code:src/game/ulam/kela/view.js:207-246 (לחיצה ימנית מתחילה משיכה, תפריט הדפדפן נפתח; guess: ה-pointerup עלול ללכת לתפריט)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין זום החוצה בכלל: לא גלגלת, לא צביטה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:243-256" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.moved=0" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2: ulam, base, nihulC have no camera" }
+      ],
+      "child_impact_he": "ילד שמגלגל את העכבר או צובט כדי לראות את ההר לא מקבל כלום. כלל 53 אומר זום החוצה בכל משחקון.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/ulam/index.js:201-205",
+      "fix_he": "להחליט עם בעל המשחק אם כלל 53 חל על האולם. אם כן: גלגלת וצביטה שמשהות את השלב ומראות את ההר מאחור, ו'חזרה לעבודה'.",
+      "retest_he": "גלגלת וצביטה באמצע שלב: רואים את העולם, חוזרים, אותה אבן באותו מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני פותח את תפריט הדפדפן ומתחיל משיכה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:207-221" },
+        { "type": "code", "ref": "src/game/h109/director.js:338" }
+      ],
+      "child_impact_he": "ילד במחשב שלוחץ ימני מקבל תפריט 'שמור תמונה בשם' מעל המשחק, והקלע נמתח בלי שהתכוון. אחרי סגירת התפריט הקלע עוד עוקב אחרי העכבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/ulam/chafira/view.js:726 (רק חפירה חוסמת contextmenu)",
+      "fix_he": "לחסום contextmenu על הקנבס, ולהתחיל משיכה רק בכפתור שמאלי (e.button===0).",
+      "retest_he": "לחיצה ימנית ושחרור על הקנבס: אין תפריט, אין משיכה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת: Esc לא משהה, רווח לא עושה כלום",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js (אין keydown בקובץ)" },
+        { "type": "code", "ref": "src/game/ulam/chevel/view.js:498 (במשחק אחר באולם Esc כן משהה)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 12 לוחץ Esc כדי לעצור, ולא קורה כלום. לא עקבי עם משחקים אחרים באולם.",
+      "systemic": true, "layer": "input", "shared_code": null,
+      "fix_he": "Esc או P משהים, R מתחיל מחדש. בתפריט ההשהיה Enter ממשיך.",
+      "retest_he": "באמצע שלב: Esc פותח הפסקה, Esc נוסף ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המשיכה לא זרקה אבן ולא הייתה שום הודעה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.touch=[ui,rope], אין swoosh ואין no" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg (אבנים: 0 אחרי 9 שניות)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg (באותה תוכנית בטלפון האבן נזרקה)" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:236 (משיכה קצרה מ-16 פיקסלים נבלעת בשקט)" }
+      ],
+      "child_impact_he": "ילד לוחץ על המסך, שומע את החבל, משחרר, ולא קורה כלום ואין הסבר. הוא לא יודע אם המשחק תקוע או שצריך למשוך יותר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "משיכה קצרה מדי: להראות 'משוך חזק יותר' ולהחזיר את הקלע בקפיצה. לבדוק שבעכבר ה-pointerup מגיע.",
+      "retest_he": "במחשב בעכבר: קליק בלי גרירה, וגרירה של 10, 20 ו-60 פיקסלים. כל אחת נותנת זריקה או הודעה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחק במסך נפרד מחוץ לעולם",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/index.js:201-205" },
+        { "type": "code", "ref": "src/game/index.js:2407-2413,5238 (העולם מושהה כל זמן שהאולם פתוח)" }
+      ],
+      "child_impact_he": "הילד יוצא מההר למסך אחר. לפי האיפיון של האולם זה מכוון, אבל זה סותר את כללים 1 ו-49.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/ulam/index.js:201",
+      "fix_he": "החלטה של בעל המשחק: לאשר שהאולם יוצא מן הכלל, או להראות את ההר ברקע.",
+      "retest_he": "צילום משחק: רואים את ההר או שיש החלטה כתובה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לצבור רצף של מושלם על שלב קל שכבר שולם",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/model.js:267 (כל מושלם מגדיל את הרצף, גם כשלא משלמים)" },
+        { "type": "code", "ref": "src/game/ulam/model.js:245 (רצף 3 = פי 2)" },
+        { "type": "code", "ref": "src/game/ulam/kela/view.js (שלבים 1 עד 4 מציגים את כל המסלול; השלב קבוע)" }
+      ],
+      "child_impact_he": "ילד חכם משחק את שלב 1 שלוש פעמים מושלם באותה זריקה, ואז מקבל פי 2 נקודות בשלב חדש.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/ulam/model.js:267",
+      "fix_he": "רצף יעלה רק על ריצה שמשלמת, או רק על שלב שלא היה בו מושלם.",
+      "retest_he": "שלוש פעמים מושלם בשלב 1 ואז שלב 2: המכפיל לא עולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: הקנבס מצייר צל מטושטש לכל גוף בכל פריים",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/kela/view.js:296-301 (shadowBlur לכל הגופים בכל פריים), :435-470 (גרדיאנטים חדשים בכל פריים)" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=187 triangles=2015932; profiles.phone.load: triangles=1015470 (זה העולם המוסתר שהרובוט צייר בכוח, לא המשחק)" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד חלש המשחק עלול לגמגם. אי אפשר לדעת בלי מכשיר.",
+      "systemic": true, "layer": "other", "shared_code": null,
+      "fix_he": "לצייר את המבנים העומדים פעם אחת לשכבה, ואת הצל רק לגופים שזזים.",
+      "retest_he": "FPS במכשיר אנדרואיד אמיתי בשלב 21.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הפיזיקה סגורה ודטרמיניסטית: מוטות לא נופלים מעצמם, כל זריקה מגיעה להחלטה, ותשלום רק על שיפור עם ledger נגד כפילות.",
+    "worst": "במחשב השליטה חלקית: אין גלגלת, אין מקלדת, הכפתור הימני פותח תפריט דפדפן, ומשיכה קצרה נבלעת בשקט.",
+    "prototype": "הרובוט לא סיים אף שלב בשני המכשירים, אז אין צילום סוף, ובמחשב אף אבן לא נזרקה. מצבי הקצה (רענון, כניסה חוזרת) לא הורצו.",
+    "needs_live": [
+      "האם ה-pointerup של העכבר מגיע ומשיכה רגילה בעכבר זורקת",
+      "תחושת המשקל של אבן כבדה מול רגילה",
+      "FPS של קנבס עם צללים בטלפון אנדרואיד",
+      "מה קורה אחרי לחיצה ימנית ותפריט דפדפן",
+      "רענון באמצע שלב ובאמצע שרשרת הסיום"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק קלע דו־ממדי עם פיזיקה אמינה ותשלום מוגן מכפילות. במחשב חסרים זום, מקלדת וטיפול בכפתור ימני, ובצילומי המחשב אף אבן לא נזרקה ולא הייתה הודעה. לא מאושר."
+}

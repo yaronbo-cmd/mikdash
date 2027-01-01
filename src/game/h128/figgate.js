@@ -14,10 +14,13 @@
  * No randomness, no timers of its own: the director calls step(dt) from its frame.
  *   createFigGate({ THREE, camera, scene, actors: () => actors.js API, workers(fn | null), hero: { xyz(), show(v), keep() }, pose: (u) => { p, t, fov } | null })
  *   → { begin(focus), step(dt, focus), end(), report(), stats() } */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { FIGS } from '../../actors.js';
+import { GOVA } from '../dmuyot/gova.js';   // ── bamai-1 ──
 try { globalThis.__FIGS = FIGS; } catch (e) { /* (the probes' eyes) */ }
 
-const H = 3.9, R = 0.55, U2 = 0.3, EVERY = 0.25, STILL = 0.3;   // ── h132 ── (STILL: the act's camera at rest that long after a look's turn before the gate reads again) ── /h132 ──
+const GATE_OLD = () => { try { return new URLSearchParams(location.search).get('gate') === 'old'; } catch (e) { return false; } };   // ── prusa1 ──
+const H = GOVA.adam, R = 0.55, U2 = 0.3, EVERY = 0.25, STILL = 0.3;   // ── h132 ── (STILL: the act's camera at rest that long after a look's turn before the gate reads again) ── /h132 ──
 
 export function createFigGate(o) {
   const T = o.THREE;
@@ -99,6 +102,7 @@ export function createFigGate(o) {
     }
     for (const [a, r] of res) {
       if (a === 'hero') {
+        if (globalThis.__YAD9) { if (G.heroOff) { G.heroOff = false; try { o.hero.show(true); } catch (e) { /* */ } } continue; }   // ── bamai-2 ── (his hands are on the thing: he is part of the picture, never taken out or moved)
         // (where his hands do the act's work (act.kohenWorks), the kohen is not taken out: he steps to the nearest place, within 4 amot
         //  on his own level, where he stands whole and out of the work's way at u 0 and u 0.3; only if there is none is he hidden)
         if ((r.cut || r.blk) && o.hero.works && o.hero.works() && o.hero.move) {
@@ -112,7 +116,13 @@ export function createFigGate(o) {
       // ── build 130 ── (gateKeep: an act's own man the work cannot read without — the gallery's torch bearer in the views from below, where
       //  the spectator's long lens on the lifted pose cut him and the far wall alone filled the frame — is never taken out) ── /build 130 ──
       if (a.gateKeep && a.gang) { hide(a, false); continue; }
+      // ── bamai-3 ── (a man whose hands hold the work's rope, bar or jar vanished and the rope hung by itself: he stays; and an own man the
+      //  frame's edge merely cuts stays too, as in any film; only one who truly stands between the eye and the work goes)
+      if (GOVA1 && a.gang && (a.dmutReach || !r.blk)) { n.own++; hide(a, false); continue; }
       const own = !!a.gang;   // (the packs' own men: a pack gang's — an act may set its men out before its first beat; the world's crews and life are not)
+      // ── prusa1 ── (ירון 22.12: "כשאני מזיז מצלמה אני צריך לראות תנופת בנייה, לא רק 3 ניצבים": rule (a) of 15.11 is lifted — the
+      //  world's crews and life stay in the act's picture, working; only one standing between the camera and the work goes. ?gate=old: as before) ── /prusa1 ──
+      if (!own && !GATE_OLD()) { if (r.blk) { hide(a, true); if (r.on) n.hidden++; } else hide(a, false); continue; }
       if (!own) { hide(a, true); if (r.on) n.hidden++; continue; }
       // (the owner 15.11: "whole or absent, never cut" — an own man the frame cuts at u 0 or u 0.3 is not drawn while he is cut; the
       //  act's camera or his stand is fixed where he is needed for the work to read: the report names whom the gate took out)

@@ -1,0 +1,228 @@
+{
+  "row": "yom:shift164yom164=pesachsheni",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:236 — החלטה בינארית (היכנס / לא היום), ואחרי טעות אותו נוסע נשאר ומנסים שוב, כך שניחוש מתקדם תמיד"},
+        {"test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "code:src/game/h164/act-shana.js:283 — הרמז הוא ציטוט ארוך של הנוסע + 'הקישו על מה שהוא נושא'; התחנה לא צולמה"},
+        {"test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:245 — 40/20/10 לפי מספר הטעויות בשער, וכך גם בבתים"},
+        {"test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — לא צולם סוף התחנה"},
+        {"test_he": "אין חזרות מיותרות / אין הקשה סתמית", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:265 — שלב הכת: כל הקשה בחצי הימני מעבירה בזיך, שלוש הקשות ונגמר, בלי מיומנות"},
+        {"test_he": "ההחלטה נשענת על מה שרואים", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:246 — 'הוזה בשלישי ובשביעי' (נכנס) ו'הוזה רק בשלישי' (לא נכנס) מוצגים באותו אייקון 💧; ההבדל רק בטקסט"}
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:259-265 — צליל נקרא באותו קלט (ui / chime / thud / starPop / pop); measure:profiles.phone.eventLog.inputs[0].firstFeedback.dWallMs=6 (בפשפש, לא בתחנה)"},
+        {"test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "unknown", "evidence": "guess — לא צולם; endMs 1800 בסוף (kit160.js)"},
+        {"test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:273 — כניסה נכונה: צליל chime ורטט 10 בלבד, בלי סימן על הנוסע, בלי מילה, בלי ניצוץ"},
+        {"test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h139/act3d.js:80 — 'מדויק!' רק באירוע הניקוד היחיד בסוף כל שלב (m-shana.js:245); אין דופמין לכל צעד מושלם (כלל 64)"},
+        {"test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 + src/game/h164/pack164.js:458 — X.perfect בסוף תחנה מושלמת, perfectScreen בסוף המשמרת"},
+        {"test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "unknown", "evidence": "measure:profiles.pc.bursts={} — אין רצף פריימים"}
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "לכל חפץ שפועלים עליו נפח תלת־ממדי וחומר", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:292-311 — הנוסע 🧔, החפצים (📜💧🪢🦯🌊), שני הבתים (🍖🍞🫓🥬), הקהל 🧑 והכת 🧔🐑 הם אימוג'י על קנבס דו־ממדי"},
+        {"test_he": "חומרים נבדלים (אבן, עץ, מתכת, זהב)", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:298-301 — הבתים הם מלבנים חומים מעוגלים (A.rr) עם אימוג'י"},
+        {"test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:292 — A.text('🧔', … px:80) הוא הדמות המרכזית של התחנה"},
+        {"test_he": "הצללית מזוהה ב-800×360", "result": "unknown", "evidence": "still:phone/05-play-early.jpg — התחנה לא צולמה; העולם בלילה כמעט שחור"},
+        {"test_he": "דמויות מהסט החדש בתנוחת עבודה עם אנימציה", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:256 — הכהן (kohenMesh) עומד ליד השער; כל שאר האנשים אימוג'י מתנדנדים (Math.sin)"},
+        {"test_he": "העולם סביב קריא", "result": "fail", "evidence": "still:pc/07-play-early.jpg — מסך כמעט שחור, כבשים ומקל לבן בלבד נראים"}
+      ]
+    },
+    "8": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:223-228 — רמה 2: חמישה נוסעים ושני הבתים; רמה 3: גר (מחלוקת, כפתור 'לממונה') ופריטי הטעיה"},
+        {"test_he": "רמות 2 ו-3 נראות בצילום", "result": "unknown", "evidence": "measure:levels=[] — לא צולמו רמות"},
+        {"test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:293 — עדשת החפץ זמינה באותה צורה בכל רמה; רק תוספת 'ספק? לממונה' ברמה 3"},
+        {"test_he": "אין קיר קושי / אפשר להגיע לרמות", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + src/game/h164/cal164.js:72 — התחנה מופיעה רק ב-14 באייר ולא במשמרת לימוד; רמה 2 רק אחרי 3 כוכבים (plan164.js:142), כלומר בשנה הבאה"}
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:259 — 'ui' בעדשה"},
+        {"test_he": "צליל ייחודי להצלחה", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:261,264 — chime בשער, starPop בבתים"},
+        {"test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:264 — טעות בבתים (פריט זהה או הטעיה) משמיעה 'ui', אותו צליל כמו העדשה; רק בשער יש thud"},
+        {"test_he": "צליל למושלם ולסיום", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:280 fanfare; src/game/h157/kit157.js:79 X.perfect"},
+        {"test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:69 — bh_mute"},
+        {"test_he": "אין הצטברות", "result": "unknown", "evidence": "guess — דורש בדיקה חיה"}
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "רמה עולה לפי כלל בעל המשחק", "result": "pass", "evidence": "code:src/game/h164/plan164.js:142 — 3 כוכבים פותחים את הרמה הבאה"},
+        {"test_he": "שיא אישי / הישג", "result": "pass", "evidence": "code:src/game/h164/plan164.js:138,145 — best כוכבים, הישג 'מן הדרך הרחוקה'"},
+        {"test_he": "ביקור חוזר שונה (לא אותה חוויה בדיוק)", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:223 — סדר הנוסעים קבוע בכל רמה, בלי שום שינוי; בפעם השנייה זוכרים את התשובות"},
+        {"test_he": "תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h164/m-shana.js:261 — out() מחזיר רק מספר שנכנסו; אין סימן בעולם"},
+        {"test_he": "אפשר בכלל לחזור", "result": "fail", "evidence": "code:src/game/h164/cal164.js:72 — רק ב-14 באייר בלוח האמיתי"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ביום 'פסח שני' שחקן חדש לא פוגש את משחקון פסח שני בכלל",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/plan164.js:49"},
+        {"type": "measure", "ref": "profiles.phone.play.shift.seq=[siyur,kiyor,olah], role=learn1"},
+        {"type": "still", "ref": "phone/07-shift-card.jpg"},
+        {"type": "still", "ref": "pc/07-play-early.jpg"}
+      ],
+      "child_impact_he": "הילד נכנס ל'פסח שני' ומשחק סידור עצים, כיור ועולה. מהיום עצמו רואים רק שורה '📅 היום: פסח שני'. התחנה של היום מגיעה רק אחרי שתי משמרות לימוד שלמות.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "ביום מיוחד להוסיף את תחנת היום גם למשמרת לימוד, או לפתוח את משמרת היום ישר בתחנה שלה, ולהציג אותה על כרטיס המשמרת.",
+      "retest_he": "שמירה חדשה, #shift164#yom164=pesachsheni: כרטיס המשמרת מראה 🐑 פסח שני והתחנה מגיעה במשמרת הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל תחנת פסח שני מצוירת באימוג'י על קנבס שטוח",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-shana.js:292"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:298-311"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:246-248"}
+      ],
+      "child_impact_he": "הנוסע הוא פרצוף 🧔 בגודל 80, החפץ שבודקים הוא 💧 או 🪢, הבתים הם מלבנים חומים עם 🍞 ו-🍖. זה נראה כמו אפליקציית לימוד, לא משחק בעולם המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h164/act-shana.js (כל חמשת משחקוני גל 8: הפרים, הקופות, הקהל באותה שיטה)",
+      "fix_he": "נוסעים כדמויות מהסט (createDmut) בתור בשער עזרת הנשים, החפצים כמודלים על הגוף שאפשר להקיש עליהם בעולם, שני הבתים כפנים בית תלת־ממדי.",
+      "retest_he": "צילום התחנה ב-800×360: אין אימוג'י בשטח העבודה, הנוסע והחפץ שלו בתלת־ממד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שני נוסעים עם תשובות הפוכות מוצגים באותו סימן 💧",
+      "dim": 1, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h164/act-shana.js:246"}, {"type": "code", "ref": "src/game/h164/m-shana.js:217-220"}],
+      "child_impact_he": "'הוזה בשלישי ובשביעי' נכנס ו'הוזה רק בשלישי' לא נכנס, אבל שניהם 💧. הבדיקה הופכת לקריאת טקסט ולא להסתכלות. ילד בן 8 ינחש.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "סימן ויזואלי שונה ונספר: שני סימני הזאה על הבגד מול סימן אחד; חותמת אמיתית מול אבק.",
+      "retest_he": "בלי לקרוא את העדשה, ילד מבדיל בין שני הנוסעים לפי מה שרואים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניחוש תמיד מצליח: שתי אפשרויות ואותו נוסע נשאר עד שבוחרים נכון",
+      "dim": 1, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h164/m-shana.js:236-240"}],
+      "child_impact_he": "ברמה 1 יש שלושה נוסעים ושני כפתורים. אם טעית, מנסים את השני. אפשר לסיים בלי להסתכל על החפץ בכלל. העונש היחיד הוא ירידה מ-40 ל-20.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "טעות מכניסה את הנוסע הלא נכון (או דוחה את הנכון) ורואים בעולם מה קרה; נוסעים בסדר משתנה; יותר נוסעים בתור.",
+      "retest_he": "בוט שמקיש תמיד 'היכנס' ואז 'לא היום' לא מקבל 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הכת: שלוש הקשות סתמיות בחצי הימני",
+      "dim": 1, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h164/act-shana.js:265"}, {"type": "code", "ref": "src/game/h164/m-shana.js:259"}],
+      "child_impact_he": "הסוף הוא הקשה, הקשה, הקשה, ופנפרה. אין מה לעשות טוב יותר.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לתת לבזיך תנועה של יד ליד (גרירה עם קצב) או לקצר לרגע צפייה בלי קלט.",
+      "retest_he": "בשלב הכת יש פעולה שאפשר לעשות טוב או פחות טוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דופמין לכל החלטה נכונה, רק בסוף שלב",
+      "dim": 2, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h164/act-shana.js:273"}, {"type": "code", "ref": "src/game/h164/m-shana.js:245"}, {"type": "code", "ref": "src/game/h139/act3d.js:80"}],
+      "child_impact_he": "כשהכנסת נוסע נכון שומעים צלצול ורטט קצר, ושום דבר לא קורה על המסך. 'מדויק!' והזהב מגיעים פעם אחת בסוף השער.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/m-common.js:7 (ניקוד אחד לכל שלב בכל מודלי גל 4–8)",
+      "fix_he": "בכל החלטה נכונה: הבזק זהב על הנוסע, המילה, הרצף עולה, והנוסע נכנס עם הכבש שלו (כלל 64).",
+      "retest_he": "החלטה נכונה אחת: ארבע תגובות תוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות בבתים נשמעת כמו מגע רגיל",
+      "dim": 11, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/h164/act-shana.js:264"}],
+      "child_impact_he": "הקשה על צלי או מצה בבית השני משמיעה 'ui', כמו העדשה. רק הטקסט אומר שזו טעות.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל טעות רך משלו לפריט זהה או הטעיה.",
+      "retest_he": "קריאת הצליל בקוד שונה מ-'ui' במקרה same/decoy.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו סדר נוסעים בכל ביקור, ופעם בשנה",
+      "dim": 14, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/h164/m-shana.js:223"}, {"type": "code", "ref": "src/game/h164/cal164.js:72"}],
+      "child_impact_he": "בביקור השני הילד כבר יודע מי נכנס ומי לא. והתחנה חוזרת רק ב-14 באייר הבא, כך שרמה 2 מחכה שנה.",
+      "systemic": true, "layer": "levels",
+      "shared_code": "src/game/h164/cal164.js (כל ימי החג של גל 8)",
+      "fix_he": "בחירת נוסעים לפי מספר הביקור (n) מתוך מאגר; לאפשר לשחק את תחנת היום גם אחרי היום מתוך לוח החגים.",
+      "retest_he": "שני ביקורים ברמה 1 נותנים תור שונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם בלילה כמעט שחור מסביב לתחנות",
+      "dim": 3, "severity": "S2",
+      "evidence": [{"type": "still", "ref": "pc/07-play-early.jpg"}, {"type": "still", "ref": "phone/05-play-early.jpg"}],
+      "child_impact_he": "רואים שלוש כבשים ומקל לבן על רקע כחול-שחור. לא ברור איפה אני ומה סביבי.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/game/h164/pack164.js:41 (LISH.night / night())",
+      "fix_he": "תאורת לפידים ואור ירח שמאירים את העזרה; מינימום בהירות לאזור העבודה.",
+      "retest_he": "באותו צילום מזהים קירות, שער ודמויות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "ייתכן שהכפתור 'יוצאים לעבודה' לא נלחץ במגע",
+      "dim": 2, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.eventLog.inputs[1]: x=400,y=233,target=canvas,firstFeedback=null"},
+        {"type": "still", "ref": "phone/07-shift-card.jpg"},
+        {"type": "still", "ref": "phone/08-end-budget.jpg"}
+      ],
+      "child_impact_he": "הקשה במרכז הכפתור (לפי הצילום) לא סגרה את הכרטיס; במקום זה נפתח מאחוריו כרטיס 'בית המוקד'. אם זה קורה לילד, המשמרת לא מתחילה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h164/pack164.js:51-59",
+      "fix_he": "לבדוק מה מעל כרטיס ה-DOM (z-index 70) ולמה המגע הגיע לקנבס; לסגור בכרטיס גם pointerdown ולא רק onclick.",
+      "retest_he": "בטלפון אמיתי: הקשה על 'יוצאים לעבודה' מתחילה את המשמרת בכל פעם.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: שער שבו משווים את סיפור הנוסע לחפץ שהוא נושא, ורמה 3 עם מחלוקת שהממונה מכריע. זה רעיון של משחק אמיתי עם כלל חדש בכל רמה (m-shana.js:223-228).",
+    "worst": "שחקן שנכנס ל'פסח שני' לא משחק פסח שני בכלל (plan164.js:49), וכשמגיעים לתחנה היא אימוג'י על קנבס שטוח עם ניחוש בין שני כפתורים.",
+    "prototype": "כל התחנה: 🧔 בגודל 80, חפצים באימוג'י, בתים כמלבנים חומים, קהל 🧑 מתנדנד, וסוף של שלוש הקשות.",
+    "needs_live": [
+      "האם הקשה על 'יוצאים לעבודה' בטלפון אמיתי מתחילה את המשמרת",
+      "תחנת פסח שני עצמה לא צולמה: צריך הקלטה של שלושת השלבים בכל רמה",
+      "האם ילד מבין תוך 5 שניות מה לבדוק בנוסע",
+      "בהירות העולם בלילה במסך אמיתי",
+      "עוצמת הצלילים והצטברות",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בפסח שני הוקרב 'כת אחת, והעזרה כמעט ריקה'",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור'. act-shana.js:279 ו-m-shana.js 'THE ONE KAT' בלי מקור מצוטט; המשנה בפסחים ה, ה מדברת על שלוש כיתות בפסח ראשון",
+      "verified": false
+    },
+    {
+      "claim_he": "חותם שומר הדרך במודיעים כסימן לדרך רחוקה",
+      "rule_or_source": "כלל 37; מסומן בקוד [מח] (act-shana.js:247), צריך להופיע לילד כ'המחשה'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "ביום 'פסח שני' שחקן חדש משחק משמרת לימוד רגילה, ומהיום עצמו רואים רק שורת טקסט. תחנת פסח שני עצמה בנויה כאימוג'י על קנבס שטוח, וההחלטה בשער היא ניחוש בין שני כפתורים עם ניסיון חוזר. הרעיון (סיפור מול חפץ, מחלוקת ברמה 3) טוב, אבל הביצוע הוא אבטיפוס."
+}

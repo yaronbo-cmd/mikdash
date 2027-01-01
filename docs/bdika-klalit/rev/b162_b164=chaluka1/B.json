@@ -1,0 +1,246 @@
+{
+  "row": "b162:b164=chaluka1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (לקיחה מהשולחן, גרירה, שחרור אצל הקבוצה)", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:172-195 (לחיצה על השולחן לוקחת שתי חלות, גרירה, שחרור בתוך עיגול הקבוצה)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בתחנה, במצב הליכה); בתוך המשחקון הגלגלת עובדת רק לפי הקוד: code:src/game/h109/director.js:390" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:107 (dn לא בודק כפתור: לחיצה ימנית על השולחן לוקחת חלות) + src/game/h109/director.js:348 (המבט מדולג על .h109-ui)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h109/director.js:399 (רק Esc ביציאה ממבט על); אין מקש לייצוב החלות" },
+        { "test_he": "נראה כמו משחק מחשב ולא כמו אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (מלבן זהב 220 פיקסלים במרכז מסך 1600, רקע קיר, טקסט חוק שנבלע מתחת לפס הרמז)" },
+        { "test_he": "המשחקון לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:173,186 (מיקום החלות התלויות שמור בפיקסלים ישנים; אחרי שינוי גודל חלון הן עלולות להישאר מחוץ להישג)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false במצב הליכה בתחנה; בתוך המשחקון: גלגלת כן לפי code:src/game/h109/director.js:390, צביטה חסומה על משטח ה-act3d לפי shared.md §2; לא צולם זום בתוך המשחקון" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg, still:pc/09-end-budget.jpg (המצלמה מסתכלת על קיר ורצפה; השולחן לא קיים בעולם: code:src/game/h162/act-shabbat.js:171 build ריק)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:174 (שולחן קבוע 220×110 פיקסלים: 14% מרוחב 1600); הכוהן לא מוצג (act3d X.kohen(false))" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h139/act3d.js:153-160 (מצלמה קבועה; הציור כולו על שכבה דו־ממדית)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא סיים את המשחקון, אין צילום סיום)" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (מסירה רק בתוך הקבוצה)", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:186-189 (עיגול הקבוצה + 30 פיקסלים)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:186-189 (שחרור מחוץ לקבוצה לא מחזיר את החלות לשולחן; הן נשארות תלויות באוויר באמצע המסך)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h162/act-shabbat.js:214 (נדנוד הערימה לפי wob בלבד; תחושה דורשת בדיקה חיה)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-shabbat.js:153,168-172 (נשיאה ישרה בכל מהירות לא מגיעה לסף ההחלקה); code:src/game/h162/act-shabbat.js:205-208 (ידיים מושטות רק בקבוצה שעוד חסר לה: קריאת הלוח מיותרת)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "המשחקון במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2452 (כתובת קיימת) אבל still:pc/08-play-mid.jpg מראה קיר; שום חפץ של המשחקון לא נבנה בעולם (code:src/game/h162/act-shabbat.js:171)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h162/m-shabbat.js:181 (תחנת שירות, התוצאה היא רק sit; אין בנייה)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:171 (לא נוצרים כלים בעולם) + src/game/h139/act3d.js end() מסיר את הקבוצה; אין צילום סיום לאימות" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h160/kit160.js (midSave ב-given) עובד, אבל ברמה 2 שחזור עם חלה אחת ביד נתקע: code:src/game/h162/act-shabbat.js:173-175" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h162/plan162.js:144 (done מוחק את השמירה האמצעית)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/07-play-early.jpg (מעוף המצלמה עם סנוור לבן; אי אפשר לשפוט רצף בלי כרטיס מסך)" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:166 (pick חסום כשיש ביד), ניקוד רק בסוף: m-shabbat.js put; לא נבדק חי (edge cases skipped)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:171-175 + src/game/h160/m-common.js:11 (רמה 2: שחזור hand=1 ו-S.pos=null: אי אפשר לקחת ואי אפשר לשאת)" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/h162/plan162.js:144" },
+        { "test_he": "שינוי גודל חלון / סיבוב באמצע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:173 (חלות תלויות נתפסות רק ברדיוס 70 מהמיקום הישן)" },
+        { "test_he": "מצבי הקצה של הרובוט", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המשחקון כולו ציור שטוח על שכבה דו־ממדית: שולחן מלבן, חלות ציוריות, כוהנים בובות",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:171 (build לא בונה שום דבר בעולם)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:198-215 (A.rr לשולחן, loaf ו-person על קנבס)" },
+        { "type": "code", "ref": "src/game/h162/kit162.js loaf() (חלה = מלבן מעוגל ושני עיגולים)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מדבקות על רקע קיר, לא שולחן זהב באולם. זה נראה כמו משחק דפדפן זול, לא כמו המקדש.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h162/kit162.js (עזרי ציור דו־ממדיים של גל 6, משותפים ל-act-shabbat ולתחנות נוספות)",
+      "fix_he": "לבנות את שולחן הזהב, את החלות ואת שתי הקבוצות כחפצים תלת־ממדיים בעולם בכתובת CHL, ולהשאיר על הקנבס רק רמז.",
+      "retest_he": "צילום מחשב באמצע: השולחן והחלות בנפח, באולם, והכוהנים דמויות Meshy.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב הגלגלת לא עושה כלום בתחנה (לפני כניסה למשחקון)",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, probes.wheel-out.change.distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בן 12 מגלגל כדי לראות איפה הוא, ושום דבר לא זז. בטלפון הצביטה כן עובדת, כך שהמחשב נחות.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js (אין גלגלת) + src/main.js:509 (shared.md §2)",
+      "fix_he": "להוסיף לגלגלת במצב הליכה את אותו זום של הצביטה ב-twin.js.",
+      "retest_he": "גלגלת בתחנה: המרחק גדל פי 3 לפחות, וגלגול חזרה מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה של המשחקון מצלמת קיר; זום ומבט מזיזים רק את הרקע, והשולחן נשאר מודבק למסך",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2452 (cam eye/aim)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:198-215 (ציור בקואורדינטות מסך)" }
+      ],
+      "child_impact_he": "אין קשר בין העולם למה שעושים. מגלגלים החוצה והעולם זז מאחורי שולחן שמרחף במקום.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:153-160",
+      "fix_he": "אחרי שהשולחן בעולם: לכוון את cam עליו, ולהקרין את מקומות הקבוצות מהעולם (A.scr).",
+      "retest_he": "צילום אמצע: השולחן בפריים, ובזום החוצה הוא מתרחק יחד עם האולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני לא מסתכל סביב; לחיצה ימנית על השולחן לוקחת חלות",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107 (dn לא בודק e.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348,413 (המבט מדולג כשהיעד .h109-ui)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב רגיל ללחוץ ימני כדי להסתכל. כאן זה לא עובד, ובמקום זה הוא מרים חלות בטעות.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-dn: כפתור 2 לא נתפס כאצבע ומועבר למבט של הבמאי.",
+      "retest_he": "גרירה ימנית בזמן המשחקון: המצלמה מסתובבת והחלות לא זזות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "\"האגודל השני מייצב\" בלתי אפשרי בעכבר, ואין מקש חלופי",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:197 (הרמז מבקש אגודל שני)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:185 (steady רק מאצבע שנייה)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב קורא הוראה שהוא לא יכול לבצע. חצי מהמכניקה פשוט לא קיימת לו.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js (עכבר = אצבע אחת לכל משחקוני שתי הידיים)",
+      "fix_he": "במחשב: Shift או כפתור ימני מוחזק = ייצוב, והרמז משתנה לפי סוג הקלט.",
+      "retest_he": "בעכבר: נשיאה עם Shift מוריד את הנדנוד; הרמז במחשב לא מזכיר אגודל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נשיאה ישרה לא מחליקה בשום מהירות: מיומנות ה\"לאט\" לא נבדקת",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:153 (VSAFE 0.9, WK 1.3, SLIP 1)" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js:168-172 (wob גדל לפי מהירות מעל 0.9 רוחב מסך לשנייה כפול זמן = בערך 1.3 × המרחק ברוחבי מסך)" },
+        { "type": "guess", "ref": "חישוב: מהשולחן לקבוצה בערך 0.41 רוחב מסך, כלומר wob מקסימלי בערך 0.53 בקו ישר, מתחת לסף 1. רק פנייה חדה מפילה" }
+      ],
+      "child_impact_he": "בן 13 מגלה מהר שאפשר לזרוק את החלות בקו ישר מהר ככל שרוצים. אין אתגר; ההחלקה מגיעה רק מזיגזג, ואולי גם מרעד יד בתנועה איטית.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את הנדנוד לתלוי במהירות עצמה (ולא במרחק), או להעלות WK, ולסנן רעד קטן לפני חישוב פנייה.",
+      "retest_he": "בבדיקה חיה: גרירה ישרה מהירה (פחות מ-0.2 שנייה) מחליקה; גרירה איטית עם רעד לא מחליקה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין צורך לקרוא את הלוח: רק לקבוצה שעוד חסר לה יש ידיים מושטות",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:205-208 (hands = want − got; מי שקיבל מוריד ידיים)" },
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js put (wrong רק כשהקבוצה מלאה)" }
+      ],
+      "child_impact_he": "הילד מוסר לכל מי שמושיט יד ולא יכול לטעות. ההלכה של רמה 2 ו-3 (שוות, עשר ושתיים) לא נדרשת כדי לקבל ניקוד מלא.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "כל הכוהנים מושיטים ידיים; הילד צריך לחלק לפי הלוח, וטעות נראית רק אחרי המסירה.",
+      "retest_he": "רמה 3: מסירה לקבוצה המאחרת מעבר ל-2 נספרת כטעות, גם כשהידיים מושטות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חלות שמשחררים מחוץ לקבוצה נשארות תלויות באוויר; אחרי שינוי גודל חלון אפשר שלא יהיה אפשר להגיע אליהן",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:186-189 (up: אין ענף לשחרור בחלל ריק)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:173 (תפיסה מחדש רק ברדיוס 70 פיקסלים מ-S.pos)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js fit() (A.W ו-A.H מתעדכנים, S.pos לא)" }
+      ],
+      "child_impact_he": "הוא עוזב את העכבר והחלות מרחפות. לחיצה ליד לא עושה כלום ולא מסבירה. אם החלון קטן, הן יכולות להיעלם מהמסך והמשחקון נתקע.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "שחרור מחוץ לקבוצה מחזיר את החלות לשולחן (כמו noHands), וכך גם בשינוי גודל חלון.",
+      "retest_he": "שחרור בחלל ריק: החלות חוזרות לשולחן; שינוי גודל חלון באמצע לא נועל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 2: רענון אחרי מסירה של חלה אחת מתוך שתיים נועל את המשחקון",
+      "dim": 16, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-shabbat.js put (קבוצה של 3 מקבלת 1, חלה אחת נשארת ביד, ואז נשמר snapshot ב-given)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js make (restore מהשמירה האמצעית)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:171-175 (S.pos מתחיל null, ולכן claim מחזיר רק steady: אי אפשר לקחת ואי אפשר לשאת, והחלה לא מצוירת)" }
+      ],
+      "child_impact_he": "ילד שיצא באמצע וחזר מוצא שולחן עם חלות שאי אפשר לקחת. המשחקון לא מסתיים לעולם.",
+      "systemic": false, "layer": "save",
+      "shared_code": "src/game/h160/kit160.js (שחזור בלי מצב התצוגה)",
+      "fix_he": "בשחזור: אם hand>0, להחזיר את החלות לשולחן (table += hand, hand = 0), או לאתחל את S.pos ליד השולחן.",
+      "retest_he": "רמה 2 במשמרת: 2 לקבוצה ראשונה, עוד 2 (אחת נשארת ביד), רענון, ואז ממשיכים ומסיימים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חוק השבת ברמה 1 מוסתר: שורת החוק נצבעת בדיוק מתחת לפס הרמז ולתווית HUD",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg (\"הנכנס נוטל שש והיוצא נוטל שש\" לא קריא, ו\"עד כאן בנוי המשחק\" שקוף מאחורי הכותרת)" },
+        { "type": "code", "ref": "src/game/h162/act-shabbat.js:200 (y=96, 13px)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס הרמז ב-hy=96)" }
+      ],
+      "child_impact_he": "המשפט היחיד שמסביר כמה לחם מגיע לכל משמר לא קריא. הילד רואה שתי שורות טקסט מתנגשות.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177 (A.hintY) + תווית gm-pill jobs של העולם",
+      "fix_he": "להזיז את שורת החוק (או את הרמז דרך A.hintY), ולהסתיר את תווית 'עד כאן בנוי המשחק' בזמן משחקון.",
+      "retest_he": "צילום מחשב וטלפון ברמה 1: שורת החוק קריאה ואין טקסט מתחתיה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב (משולשים וקריאות ציור)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].triangles=2374740, profiles.pc.load[play-mid].calls=367" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].triangles=1190132, calls=142..205" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם מאחורי משחקון דו־ממדי פשוט עלול לגמגם. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד את העולם שמחוץ לפריים בזמן משחקון (culling או LOD), בעיקר כשהמצלמה מצלמת קיר.",
+      "retest_he": "מדידת renderer.info באמצע: עד 300 קריאות ועד 500 אלף משולשים בטלפון, ובדיקת FPS במכשיר.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל פשוט ונקי: שתי חלות בכל פעם, החזרה עדינה לשולחן כשאין ידיים, ניקוד רק בסוף, ואין שגיאות קונסול.",
+    "worst": "זה לא משחק תלת־ממדי בעולם אלא ציור על קנבס מעל קיר. במחשב חצי מהמכניקה (ייצוב) לא אפשרית, ונשיאה ישרה אף פעם לא נכשלת.",
+    "prototype": "שולחן מלבן צהוב, חלות ציוריות וכוהנים בובות במסך קבוע; רקע המצלמה לא קשור; שורות טקסט מתנגשות.",
+    "needs_live": [
+      "האם נשיאה ישרה מהירה באמת לא מחליקה, והאם רעד יד בתנועה איטית כן מפיל",
+      "תחושת הנדנוד והמשקל של הערימה",
+      "גלגלת וזום בתוך המשחקון, וחזרה לעבודה (לא צולם בתוך המשחקון)",
+      "סיום המשחקון: מפתחות, ברכה, מסך מושלם ומשיכה לאחור (הרובוט לא הגיע לסוף)",
+      "רמות 2 ו-3 (לא צולמו) ונעילת הרענון ברמה 2",
+      "FPS בטלפון עם 1.2 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבנויה כולה כציור דו־ממדי מעל מצלמה שמצלמת קיר. במחשב אין זום בתחנה, אין מבט בכפתור ימני, ואין דרך לייצב בעכבר. המכניקה ניתנת לעקיפה: נשיאה ישרה לא נכשלת, והידיים המושטות מגלות למי לתת. נמצאה גם נעילה ברענון ברמה 2. לא מאושר."
+}

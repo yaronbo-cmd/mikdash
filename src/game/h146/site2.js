@@ -17,6 +17,7 @@
  *    save). Bonuses: a side complete 100, "dry" / "straight" 40, a fix 20 (once).
  * The save (G.h146): { v, cur, where, lv, wins, reg, atB, plays, res, crane, ziz, gate, corner, sgira, ev, rng, intro, done, flaws, units }. */
 import { BOOK } from '../world/grid.js';
+import { cut2 } from '../olam/tnu-cut012.js';   // ── bitul 0–2 ── (the bosses to the masons, no event visits; #tnufa=0 = the old) ── /bitul ──
 
 export const KINDS = Object.freeze(['menof', 'zizim', 'mashkof']);
 export const PLAN = Object.freeze([
@@ -186,5 +187,5 @@ export function createH146(save) {
     streak(n) { if (n > st.best) st.best = n; return st.best; },
     flaw(f, o = {}) { st.flaws.push({ f, at: o.at || null, place: (st.where && st.where.place) || null }); if (st.flaws.length > 200) st.flaws.splice(0, st.flaws.length - 200); return 0; },
   };
-  return M;
+  return cut2(M, { STRETCHES, CORNERS, SIDE_OF, SIDES });   // ── bitul 0–2 ── ── /bitul ──
 }

@@ -29,11 +29,14 @@ export const TV = Object.freeze({
   TURN: 45,          // the corner's turn (degrees)
   FACE: 20,          // past 20° of turn the opening faces the room
   DIST: 0.8,         // the opening is 0.8 amah from the wall
+  // level 1 (27.12: none of the four testers found the unseen lip): the raised line is drawn, the finger may work on the gold itself,
+  // a wider reach and pace, and nothing is lost by a clumsy pass — it learns the hand's way before the lips are only felt
+  EASY: { ALONG: 45, SLOW: 700, REACH: 1.4 },
 });
 const DEG = Math.PI / 180;
 
 /** the levels (spec "טבלת הרמות"): stations = one defect each (the box goes down to it by itself); heights; the rope's turn */
-const L1 = { wall: 'north', spin: 1, poleNeed: false, stations: [
+const L1 = { wall: 'north', spin: 0.25, poleNeed: false, stations: [
   { lips: [{ pts: [[-0.12, -0.02], [0.12, 0.03]], h: [1, 1] }] },
   { lips: [{ pts: [[-0.03, -0.13], [0.02, 0.12]], h: [1, 0.9] }] },
   { lips: [{ pts: [[-0.12, 0.09], [0.11, -0.07]], h: [0.95, 1] }] },
@@ -127,7 +130,8 @@ export function step(S, dt, inp = {}) {
   // the rope's twist (illustration): a slow swing; the pole stops it
   if (!S.pole) { S.phase += dt; const w = S.spin * Math.sin(0.35 * S.phase); S.theta += w * dt; }
   // the tool
-  const T = inp.tool || {};
+  const T = inp.tool || {}, easy = S.lv === 1;
+  if (T.down && T.at && !toolStopped(S)) { const q = (v) => Math.max(-TV.REACH, Math.min(TV.REACH, v)); if (!S.drag) S.tip = { x: q(T.at.x), y: q(T.at.y) }; }   // (the finger on the gold itself: the tool comes under it)
   const vc = viewC(S);
   if (T.down && !S.drag) { S.drag = { len: 0, cover: new Map(), cells: new Set(), creased: new Set(), lastOn: S.t, free: S.nDrags === 0 }; S.nDrags++; }
   if (!T.down && S.drag) E.push(...endPass(S));
@@ -144,20 +148,20 @@ export function step(S, dt, inp = {}) {
         // along or across the lip under the tip (the nearest sample's segment)
         // the angle to the lip: the best of the segments within reach of the tip (a turn's two segments both count)
         let a = 90; for (const q of f.lip.s) { if (Math.hypot(q.x - p.x, q.y - p.y) < TV.R) a = Math.min(a, ang(dir, f.lip.dirs[q.seg])); }
-        if (f.core && ((a > TV.ACROSS && v > TV.PROBE) || v > TV.FAST) && !S.drag.creased.has(f.lip.i)) {
+        if (!easy && f.core && ((a > TV.ACROSS && v > TV.PROBE) || v > TV.FAST) && !S.drag.creased.has(f.lip.i)) {
           S.drag.creased.add(f.lip.i);
           if (!S.drag.free) { S.creases.push({ x: p.x, y: p.y, k: S.k }); S.stationLog.crease++; E.push({ e: 'crease', at: { ...p } }); }
           else E.push({ e: 'crease-free', at: { ...p } });
           if (S.pole) { S.pole = false; E.push({ e: 'pole-off', knocked: true }); }
-        } else if (a <= TV.ALONG && v <= TV.SLOW) {
+        } else if (a <= (easy ? TV.EASY.ALONG : TV.ALONG) && v <= (easy ? TV.EASY.SLOW : TV.SLOW)) {
           // covered: every sample of the lip under the tip's reach counts for its segment (and a covered BOTTOM sample under an unfixed top = crease)
-          for (const l of S.st.lips) { if (l.fixed) continue; for (let j = 0; j < l.s.length; j++) { const q = l.s[j]; if (Math.hypot(q.x - p.x, q.y - p.y) < TV.R * 0.6) { const key = l.i + ':' + j; S.drag.cover.set(key, 1); } } }
+          for (const l of S.st.lips) { if (l.fixed) continue; for (let j = 0; j < l.s.length; j++) { const q = l.s[j]; if (Math.hypot(q.x - p.x, q.y - p.y) < TV.R * (easy ? TV.EASY.REACH : 0.6)) { const key = l.i + ':' + j; S.drag.cover.set(key, 1); } } }
         } else if (a > TV.ALONG && a <= TV.ACROSS && f.core && v > TV.MOVE) { S.stationLog.sloppy = Math.max(S.stationLog.sloppy, 1); }
         if (v > TV.FAST && S.pole && f.core) { S.pole = false; E.push({ e: 'pole-off', knocked: true }); }
       } else {
         // a sound place: count the drag once in its cell
         const c = Math.round(p.x / TV.CELL) + ',' + Math.round(p.y / TV.CELL);
-        if (v > TV.MOVE && !S.drag.cells.has(c)) { S.drag.cells.add(c); S.rub[c] = (S.rub[c] | 0) + 1; if (S.rub[c] === TV.RUB) E.push({ e: 'worn', at: { ...p } }); if (S.rub[c] === TV.RUB + 1 && !S.drag.free) { S.scratches.push({ x: p.x, y: p.y, k: S.k }); S.stationLog.scratch++; E.push({ e: 'scratch', at: { ...p } }); } }
+        if (!easy && v > TV.MOVE && !S.drag.cells.has(c)) { S.drag.cells.add(c); S.rub[c] = (S.rub[c] | 0) + 1; if (S.rub[c] === TV.RUB) E.push({ e: 'worn', at: { ...p } }); if (S.rub[c] === TV.RUB + 1 && !S.drag.free) { S.scratches.push({ x: p.x, y: p.y, k: S.k }); S.stationLog.scratch++; E.push({ e: 'scratch', at: { ...p } }); } }
       }
     }
     S.drag.len += md;

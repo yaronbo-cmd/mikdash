@@ -202,6 +202,16 @@ export function createUI({ root, ctx }) {
       sc: q('.gm-sc'), scFg: q('.gm-sc .fg'), scN: q('.gm-sc-n .gm-num'), scC: q('.gm-sc-r b'),   // ── hook19 ── ── /hook19 ──
       xp: q('.gm-xp'), xpIc: q('.gm-xp-ic'), xpN: q('.gm-xp-tx b'), xpLv: q('.gm-xp-tx small'), xpFill: q('.gm-xp-bar i'), xpNum: q('.gm-xp-bar em'),   // ── hud18 ── ── /hud18 ──
     });
+    /* the picture of a work covers the whole screen and took the touch of the menu button that is seen through it: the button answers at the press, and the click that follows is spent */
+    let spent = -1e9;
+    const onMenu = (e) => {
+      const b = E.menuBtn; if (!b || !doc.querySelector('canvas.h109-ui') || !e.target || !(b.contains(e.target) || (e.target.tagName === 'CANVAS' && e.target.classList.contains('h109-ui')))) return false;
+      const r = b.getBoundingClientRect(); if (!r.width || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return false;
+      for (let n = b; n && n !== doc.body; n = n.parentElement) { const c = getComputedStyle(n); if (+c.opacity < 0.3 || c.visibility === 'hidden') return false; }
+      return true;
+    };
+    doc.addEventListener('pointerdown', (e) => { if (!onMenu(e)) return; e.stopPropagation(); spent = -1e9; E.menuBtn.click(); spent = performance.now(); }, true);
+    doc.addEventListener('click', (e) => { if (performance.now() - spent > 700) return; spent = -1e9; e.stopPropagation(); e.preventDefault(); }, true);
     E.cine.addEventListener('click', (e) => { e.stopPropagation(); const f = cineSkip; cineSkip = null; if (f) f(); });
     for (let k = 0; k < FLOATS; k++) { const f = doc.createElement('div'); f.className = 'gm-anchor gm-float'; rootEl.appendChild(f); floats.push({ el: f, t0: -1, dur: 1, x: 0, y: 0 }); }
     rootEl.addEventListener('click', onClick);
@@ -236,6 +246,7 @@ export function createUI({ root, ctx }) {
     if (ctx.sfx && a !== 'mute') { const ti = b.classList.contains('gm-db') && ctx.sfx.has && ctx.sfx.has('tab') ? [...b.parentNode.children].indexOf(b) : -1; if (ti >= 0) ctx.sfx.play('tab', { i: ti }); else ctx.sfx.play('ui'); }   // ── hud18 ── (MUSIC18's `tab` { i: 0…4 } when it exists) ── /hud18 ──
     switch (a) {
       case 'sheet': toggleSheet(d.k, d.arg); break;
+      case 'home141': closeSheet(); try { globalThis.__BASE141 && globalThis.__BASE141.openHome(); } catch (e) { /* */ } break;
       case 'close': closeSheet(); break;
       case 'goal': act.goal(); break;
       case 'kingsOffer': if (act.kingsOffer) act.kingsOffer(d.p, d.o); break;
@@ -1093,7 +1104,7 @@ export function createUI({ root, ctx }) {
     const s = ctx.settings();
     const tg = (k, label, note, on) => `<div class="gm-toggle"><span>${label}${note ? `<small>${note}</small>` : ''}</span><button class="gm-sw" role="switch" aria-checked="${on ? 'true' : 'false'}" data-a="${k === 'demo' ? 'demo' : 'set'}" data-k="${k}" aria-label="${esc(label)}"></button></div>`;
     // ── land17 ── the two choices (cam, popups); ── hud18 ── the dock's five tabs are in the landscape top bar now, not in the menu
-    let h = '';
+    let h = globalThis.__BASE141 ? `<div class="gm-btn-row" style="margin:4px 0 8px"><button class="gm-btn gm-btn-gold" data-a="home141">הביתה</button><button class="gm-btn" data-a="close">להמשיך</button></div>` : '';
     const sg = (k, label, opts, cur) => `<div class="gm-toggle gm-choice"><span>${label}</span><div class="gm-seg" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" data-a="setv" data-k="${k}" data-v="${v}" aria-pressed="${cur === v ? 'true' : 'false'}">${t}</button>`).join('')}</div></div>`;
     // ── /hud18 ── ── /land17 ──
     h += tg('rhythm', T.rhythm, T.rhythmNote, s.rhythm !== false);

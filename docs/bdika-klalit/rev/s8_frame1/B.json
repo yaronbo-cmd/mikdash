@@ -1,0 +1,248 @@
+{
+  "row": "s8:frame1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "גרירה בעכבר מזיזה את המסגרת ומושיבה פינות בצורה צפויה (הבוט סיים ב-3 פעולות עכבר)", "result": "pass", "evidence": "measure:profiles.pc.play.scriptLog=['the NW corner to its stake','turn about NW: SE','the diagonal lowered'] stars 3" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=true distRatio=7.28" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=true | code:src/game/h109/director.js:338 (contextmenu preventDefault)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false | code:src/game/h109/director.js:399 (Esc רק במבט העל)" },
+        { "test_he": "קליקים לא אובדים, גרירה לא מתנתקת", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0..2].takenByGame=stopped; pc.consoleErrors=[]" },
+        { "test_he": "נראה כמו משחק מחשב (משוב ריחוף, סמן)", "result": "fail", "evidence": "code:src/game/h113/acts.js ו-src/game/h131/frame.js — אין שינוי cursor מעל פינה או אלכסון (grep cursor ריק)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:profiles.pc.hud.smallTargets=[] ב-1600×900 בלבד; גדלי חלון אחרים במחשב לא צולמו" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת וחזרה לעמדה בלי לאבד מצב (מחשב)", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (pinch-zoom-out u 0→0) | still:phone/03-pinch-zoom-out.jpg | code:src/game/h109/director.js:427 + src/game/h131/frame.js:212-214,432" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא נתקעת ולא חותכת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (המסגרת במרכז) | still:pc/04-right-drag.jpg" },
+        { "test_he": "החפץ הפעיל גדול ונקודת המגע מזוהה; הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (פינה, טבעת וקורה גדולות) | code:src/game/h131/frame.js:402 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h131/frame.js:390 (shotStep לא זז בזמן גרירה או החזקה)" },
+        { "test_he": "משיכה לאחור בסוף היחידה", "result": "pass", "evidence": "still:pc/22-burst-end-4.jpg..26 (מבט רחב על המסגרת כולה) | code:src/game/h131/frame.js:328 film eye FK.EYE" },
+        { "test_he": "דרך חזרה ברורה מחוץ לאזור המשחק", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רק 'המשחק ממתין · התקרבו כדי להמשיך', בלי כפתור) | measure:profiles.pc.controls.probes[wheel-out].backWayShown=null | code:src/game/h128/page.js:51" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות (הקשות, גרירה מחוץ, ביטול, מצלמה)", "result": "pass", "evidence": "measure:exploit.anyGain=false (4 ניסיונות, progress 0)" },
+        { "test_he": "הדיוק משנה את התוצאה (מיומנות ולא מגנט)", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:35 SEAT 1.1, :177-183 stiffSeat מצמיד בדיוק, :239 square — ברמה 1 המסגרת תמיד רבועה" },
+        { "test_he": "התנגשויות לפי הצורה; אין מעבר דרך גופים", "result": "fail", "evidence": "code:src/game/h131/frame-model.js:165-172 (אין התנגשות, רק clamp לגבולות) | still:pc/26-burst-end-8.jpg (מכונות שקופות חוצות את הקורה הימנית)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/18-play-mid.jpg, pc/26-burst-end-8.jpg (קורות על הרצפה, אנשים עומדים)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess — stiff() מזיזה את כל המסגרת מיד עם היד (frame-model.js:168), ללא איחור; דורש בדיקה חיה" },
+        { "test_he": "תגמול אחד לפעולה אחת", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — 3× 'perfect' ב-tGame 16463 על שחרור אחד | measure:profiles.pc.play.events 'quick רבוע! 5' | code:src/game/h131/frame.js:252-254" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (העזרה, החומות והמבנים סביב)" },
+        { "test_he": "מה שנבנה נשאר ונראה", "result": "pass", "evidence": "still:pc/26-burst-end-8.jpg | code:src/game/h131/frame3d.js:64 (המסגרת בעולם כש-frame1 גמור)" },
+        { "test_he": "נשאר גם אחרי טעינה", "result": "unknown", "evidence": "measure:edge.reentry before.i=1 → after.i=0 — הכניסה ב-#frame1 מוחקת את השמירה בכוונה, אז לא נבדק" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h131/frame.js:433-436 (props.remove(root), siteTidy false), :328 gang.clear | still:pc/26-burst-end-8.jpg (אין טבעות, אין אלכסון)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].progressKept=true, doubled=false | code:src/game/h131/frame.js:76 keep()" },
+        { "test_he": "אין מסך מנותק במעבר", "result": "fail", "evidence": "still:pc/27-end.jpg, pc/28-after-end.jpg (מסך כחול בלי עולם)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds 3× perfect באותו רגע | code:src/game/h131/frame.js:252-254" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד", "result": "fail", "evidence": "measure:edge.cases[rapid-taps].delta.score=60, progress=0, nextTap.st=['modal'] | still:phone/29-edge-rapid-taps.jpg (צ'יפ 'הסתת רמה 1') | still:phone/30-edge-release-mid-drag.jpg (חלון התוכנית)" },
+        { "test_he": "עזיבה או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; cancel-mid-drag same | code:src/game/h131/frame.js:429 cancel()" },
+        { "test_he": "רענון באמצע מחזיר מצב תקין", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry — השמירה נמחקה בכניסה ב-hash, אין השוואה אמיתית" },
+        { "test_he": "שינוי מצלמה באמצע פעולה לא שובר", "result": "pass", "evidence": "measure:exploit.attempts[camera-during-action].gained=false | still:phone/34-exploit-after.jpg (ממתין, לא שבור)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "צביטה לא מוציאה לזום בטלפון",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false; probes[pinch-zoom-out].look.u [0,0]" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:427 (אין צביטה כש-act.holds()); src/game/h131/frame.js:212-214 (כל נגיעה על קורה תופסת פינה), :432 holds" }
+      ],
+      "child_impact_he": "בטלפון הילד צובט כדי לראות את העולם ושום דבר לא קורה. במבט הקרוב הקורות ממלאות את המסך, אז אצבע אחת נוחתת על קורה ותופסת את המסגרת.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:427",
+      "fix_he": "צביטה של שתי אצבעות תמיד מנצחת: כשהאצבע השנייה יורדת תוך זמן קצר, לבטל את התפיסה של הראשונה ולהתחיל צביטה.",
+      "retest_he": "בטלפון 800×360: צביטה במבט הקרוב, גם כשאצבע אחת על קורה. זום יוצא, והמסגרת לא זזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במקלדת בזמן המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, feedbackEvents=0" },
+        { "type": "code", "ref": "src/game/h109/director.js:399 (Esc פועל רק במבט העל)" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 13 לוחץ חצים, WASD או רווח ולא קורה כלום. אין מקש לזום, להחזרת המצלמה או להורדת האלכסון.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399",
+      "fix_he": "בבמאי: Q/E או +/- לזום, חצים/WASD להסתכלות, Esc/רווח לחזרה לעבודה. משותף לכל המשחקונים.",
+      "retest_he": "במחשב: כל קבוצת מקשים מזיזה מצלמה או מחזירה לעבודה, והמשחקון לא נשבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1: המגנט מיישר הכול, הדיוק לא משנה",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame-model.js:35 (SEAT 1.1), :177-183 (stiffSeat מצמיד בדיוק ליתד), :239 (square)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'off 4.36', 'off 9.46' → stars 3, perfect" }
+      ],
+      "child_impact_he": "מספיק לשחרר את הפינה בערך ליד היתד, והמסגרת קופצת למקום מושלם. אין 'כמעט רבוע', האלכסון תמיד נכנס, וכל סיום מקבל 'מושלם!' במסך מלא.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לצמצם את המגנט ולהשאיר את הסטייה האמיתית. האלכסון נבדק מול הסטייה (TOL), כך שמלבן עקום נתקע.",
+      "retest_he": "לשחרר פינה במרחק 1 אמה מהיתד: האלכסון נתקע ומראה את הפינה החסרה. רק שחרור מדויק מביא 'מושלם'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור אחד נותן שלוש 'מושלם' ומקפיץ את הרצף",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: 'perfect' ×3 ב-tWall 99874-99876 (tGame 16463), קלט אחד (inputs[1])" },
+        { "type": "measure", "ref": "profiles.pc.play.events: 'quick במקום! 2' ואז 'quick רבוע! 5'" },
+        { "type": "code", "ref": "src/game/h131/frame.js:252-254 (X.quick לכל פינה שהושבה); src/game/h131/frame-model.js:182 (הסיבוב מושיב 3 פינות יחד)" }
+      ],
+      "child_impact_he": "הילד מסובב פעם אחת, ושומע שלושה צלילי 'מושלם' על גבי אחד. הרצף קופץ מ-2 ל-5 והניקוד מוכפל על פעולה אחת.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:850 (quick בלי איחוד קריאות באותו פריים)",
+      "fix_he": "במשחקון: קריאת quick אחת לשחרור, עם מספר הפינות. בבמאי: לאחד קריאות quick באותו פריים.",
+      "retest_he": "יומן אירועים: צליל perfect אחד ועלייה של 1 ברצף לכל שחרור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשות מהירות על נקודת העבודה בורחות לעבודה אחרת ולחלון התוכנית",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[rapid-taps].delta.score=60, progress=0, i=0; stuck.nextTap.st=['modal']" },
+        { "type": "measure", "ref": "edge.workPoint.at=[441,74] (מתחת לפס 'המטרה' של ה-HUD)" },
+        { "type": "still", "ref": "phone/29-edge-rapid-taps.jpg (צ'יפ 'הסתת רמה 1', הכוהן מסתת)" },
+        { "type": "still", "ref": "phone/30-edge-release-mid-drag.jpg (חלון 'התוכנית · יסוד המזבח' חוסם)" }
+      ],
+      "child_impact_he": "ילד שמקיש מהר נשלף מהמסגרת לעבודה אחרת, מקבל 60 נקודות שלא קשורות למלבן, ואז נפתח חלון שחוסם את המשחק.",
+      "systemic": true, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "בזמן משחקון, הקשה על העולם לא מפעילה עבודה אחרת. כפתורי ה-HUD לא מקבלים הקשה מיד אחרי רצף הקשות על העולם. המצלמה לא מציבה את נקודת העבודה מתחת ל-HUD.",
+      "retest_he": "20 הקשות ב-2 שניות על נקודת העבודה: אין צ'יפ של עבודה אחרת, אין חלון, ואין ניקוד בלי התקדמות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך הסיום כחול ומנותק מהעולם ומראה '0 נקודות'",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/27-end.jpg" },
+        { "type": "still", "ref": "pc/28-after-end.jpg (שלושה כוכבים, '0 נקודות', פס ריק)" },
+        { "type": "still", "ref": "pc/26-burst-end-8.jpg (הקפסולה מראה 200)" }
+      ],
+      "child_impact_he": "אחרי מסגרת מושלמת העולם נעלם והילד רואה רקע כחול ו'0 נקודות', כאילו לא הרוויח כלום.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440",
+      "fix_he": "כרטיס קטן מעל העולם, והמסגרת שנבנתה ברקע (כלל 19). המונה מתחיל מהניקוד של המשחקון ולא מ-0.",
+      "retest_he": "סיום מושלם: העולם נראה מאחורי הכרטיס, והנקודות בכרטיס תואמות ליומן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מחוץ לאזור המשחק: 'המשחק ממתין' בלי כפתור חזרה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].backWayShown=null, look.play=false" },
+        { "type": "code", "ref": "src/game/h128/page.js:51 (הכפתור '↩ מבט רגיל' הוסר), src/game/h109/director.js:560" }
+      ],
+      "child_impact_he": "אחרי 5 סיבובי גלגלת המשחק נעצר. כתוב 'התקרבו', אבל אין כפתור ולא כתוב שקליק מחזיר.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:560",
+      "fix_he": "במחשב לכתוב 'גלגלת קדימה או קליק לחזרה', או להראות כפתור '↩ חזרה לעבודה' גם במצב הזה.",
+      "retest_he": "גלגלת החוצה עד ההמתנה: רואים דרך חזרה ברורה, וקליק אחד מחזיר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סמן גרירה מעל פינה או אלכסון במחשב",
+      "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h113/acts.js, src/game/h131/frame.js (אין cursor; רדיוס בחירה בעכבר PICKM 30px, frame.js:35)" } ],
+      "child_impact_he": "בעכבר לא רואים מה אפשר לתפוס. הרדיוס בעכבר רק 30 פיקסלים, אז ילד מנסה כמה פעמים עד שתופס.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h113/acts.js:17",
+      "fix_he": "סמן grab מעל מה ש-pick מחזיר, ו-grabbing בזמן גרירה.",
+      "retest_he": "במחשב: ריחוף מעל פינה משנה את הסמן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין התנגשות: המסגרת עוברת דרך אנשים, ומכונות שקופות חוצות אותה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h131/frame-model.js:165-172 (תזוזה קשיחה בלי בדיקת גופים)" },
+        { "type": "still", "ref": "pc/26-burst-end-8.jpg (מכונות אפורות שקופות על הקורה הימנית ומאחורי הפינה השמאלית)" }
+      ],
+      "child_impact_he": "בסוף רואים רוחות רפאים של מכונות בתוך המסגרת. זה נראה כמו באג.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוציא את המכונות מהפריים בצילום הסיום, או להסתיר אותן בלי שקיפות.",
+      "retest_he": "רצף הסיום: אין חפץ שקוף שחוצה את המסגרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה קטנה על אלכסון תקוע שוברת קרש לתמיד",
+      "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h131/frame.js:236 (force אחרי 19.2px, FK.TAP 12 × 1.6), src/game/h131/frame-model.js:257-260 (crack, dmg לתמיד)" } ],
+      "child_impact_he": "ילד שמנסה להרים את האלכסון בעכבר וזז קצת יותר מ-19 פיקסלים מקבל קרש סדוק לתמיד ו-20 נקודות פחות.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפריד בין הרמה ובין דחיפה בכוח: דחיפה רק בגרירה ארוכה וברורה כלפי מטה, עם רמז לפני השבירה.",
+      "retest_he": "גרירה של 25 פיקסלים על אלכסון תקוע: הוא מורם או מוזהר, לא נשבר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי: 2 מיליון משולשים במחשב, מיליון בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load triangles 1879624 / 1908220 / 2039556, calls 231-238" },
+        { "type": "measure", "ref": "profiles.phone.load triangles 899088 / 909386 / 1021506, calls 133-147, pixelRatio 2 → 1.5 בסוף" }
+      ],
+      "child_impact_he": "בטלפון ישן זה עלול לגמגם. קריאות הציור מתחת לתקציב, אבל המשולשים פי 2 (טלפון) ופי 4 (מחשב) מעל התקציב.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "LOD לעולם ולדמויות סביב המזבח. למדוד FPS במכשיר אנדרואיד אמיתי.",
+      "retest_he": "renderer.info בטלפון: עד 500 אלף משולשים. FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "במחשב הגלגלת מוציאה ומחזירה בדיוק לאותה עמדה בלי לאבד מצב. אין שגיאות קונסול. כל ניסיונות הניצול נכשלו, והכלים יורדים בסוף והמסגרת נשארת בעולם.",
+    "worst": "ברמה 1 המגנט מיישר הכול, אז הדיוק לא משנה. שחרור אחד נותן שלושה 'מושלם', ובטלפון אין צביטה לזום.",
+    "prototype": "מסך הסיום הכחול עם '0 נקודות', המקלדת המתה, ואין סמן עכבר. אלה מרגישים כמו אבטיפוס במחשב.",
+    "needs_live": [
+      "תחושת משקל של גרירת המסגרת",
+      "האם המונה במסך הסיום עולה מ-0 בזמן אמת או נשאר 0",
+      "FPS בטלפון אנדרואיד אמיתי עם מיליון משולשים",
+      "שמירה ואחרי טעינה בכניסה רגילה (לא דרך hash)",
+      "רמות 2 ו-3 לא צולמו (נגמר זמן הריצה)",
+      "שבירת קרש בגרירה קטנה בעכבר על אלכסון תקוע"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בצילום הקשות מהירות הכוהן מסתת אבן בכלי ליד אתר המזבח (צ'יפ 'הסתת'). אם הכלי מברזל, זה סותר את הכלל.",
+      "rule_or_source": "כלל 41: \"שהברזל פוסל בנגיעה\" (מדות ג, ד); still:phone/29-edge-rapid-taps.jpg",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המלבן במחשב שולט טוב: גלגלת, כפתור ימני וגרירה עובדים, ואין שגיאות. אבל ברמה 1 המגנט מבטל את הדיוק, שחרור אחד מתוגמל שלוש פעמים, הקשות מהירות בורחות לעבודה אחרת, ומסך הסיום מנותק ומראה 0. בטלפון אין צביטה לזום (S1), ולכן לא מאושר."
+}

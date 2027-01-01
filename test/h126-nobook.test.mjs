@@ -25,7 +25,7 @@ const ALLOW = [
   ['h109/acts.js', 1, 'the rope act\'s closing shot: offsets from the book\'s square (+120 east, height 360; +260 south of it)'],
   ['h109/acts2.js', 7, 'a crack\'s point count (46), the tally\'s canvas (34 px apart, 10..54 px), the hand\'s screen offsets (0, −70 | −40 | −60; 40, −10)'],
   ['h109/acts3.js', 62, 'the inscription\'s letter strokes in the canvas\'s own units (GLYPH, 40); geometry segments (torus 0.11, 6, 36; rings 32 | 40); canvas sizes and boxes (512 × 256, 22, 468, 10, 492, the chalk tag 128, 70, the face\'s margin 36); dust (count, spread) ×2; the hand\'s screen offsets (0, 40 ×2 | 0, −70); the carving\'s tolerance px (30, 24, 18) and canvas points (50, 70; the half width cw / 2, 120); the aim\'s drag gain and limit (0.0032, −125°)'],
-  ['h109/director.js', 13, 'the overview\'s lift (520 back, 360 high, from the work: offsets); haptic patterns (ms) ×4; the lift\'s height clamp (60..180); the glow\'s canvas (32, 32, 64 px); spark counts; the loss cap (0..80 points); the stars\' bonus points (0, 50, 100, 200); the frame step clamp (s)'],
+  ['h109/director.js', 14, 'a timer and its easing (1000, 0, 0.25); the overview\'s lift (520 back, 360 high, from the work: offsets); haptic patterns (ms) ×4; the lift\'s height clamp (60..180); the glow\'s canvas (32, 32, 64 px); spark counts; the loss cap (0..80 points); the stars\' bonus points (0, 50, 100, 200); the frame step clamp (s)'],
   ['h109/grips.js', 1, 'the grip radius\'s floor and share of the screen (44 px, 0.15) — no place'],
   ['h109/props.js', 1, 'a ring geometry\'s segments (2, 48) — no place'],
 ];
@@ -71,6 +71,7 @@ test('stage 06: no world place typed outside the book but the listed exceptions'
 
 // ── h129 ── (build 129) stage 07: its files read every place from the book (BOOK.s07); the allow list holds no place
 const ALLOW129 = [
+  ['h129/gazit.js', 1, 'an error text\'s length (slice 0, 400) — no place'],
   // (part 2)
   ['h129/sound129.js', 24, 'sounds, not places: filter frequencies in Hz (96 … 5200), their Q and the voices\' lengths in seconds (build 129 R3b adds the Golah rope\'s round and rough tones)'],
 ];
@@ -86,7 +87,7 @@ test('stage 07: no world place typed outside the book but the listed exceptions'
 // ── h130 ── (build 130) the new stage 05: its files read every place from the book (BOOK.s05 gal, wood, light, eve, cam); the allow
 // list holds no place
 const ALLOW130 = [
-  ['h130/light.js', 6, 'the hand hint\'s gesture in px (±40..60, 0..±50), six times — no place'],   // (build 130 L)
+  ['h130/light.js', 7, 'the hand hint\'s gesture in px (±40..60, 0..±50), six times, and its reach (110 px) — no place'],   // (build 130 L)
   ['h130/model.js', 29, 'no places: the logs\' tables in their own frame — a worm hole\'s angle round the log (degrees) and its place along it (amot from the log\'s end), a bark patch\'s stretch and angles, a knot\'s angle and place (build 130 review: the varied logs)'],
 ];
 test('stage 05 (build 130): no world place typed outside the book but the listed exceptions', () => {

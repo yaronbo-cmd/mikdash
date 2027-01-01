@@ -1,0 +1,153 @@
+{
+  "row": "c:stage=5w155-opennorest155map155",
+  "reviewer": "A",
+  "itemType": "management",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו (כאן: במפה עצמה, לא בכפתורי צד)", "result": "pass", "evidence": "code:src/game/nihul155/index.js:308-313 (נגיעה בעיר על המפה פותחת כרטיס)"},
+        {"test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.dom.controls g.svg boxes גובה 31px (למשל [365,97,39,31] צור, [297,239,36,31] יפו); ✕ [192,15,46,46] חופף לצ'יפ הארנק"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-314 (מסך DOM בלי גרירה)"},
+        {"test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes pinch-zoom-out stateKept=true, moved=0"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases release-mid-drag/cancel-mid-drag pointersStillDown=0"},
+        {"test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/02-ready.jpg (✕ בפינה שמאלית עליונה, הערים במרכז, נגיש בשתי ידיים לרוחב)"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls כל כפתורי ה-HUD coveredBy=div.n155-map"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/nihul155/index.js:306 (השורה היחידה במצב ריק: 'אין רפסודה בדרך · חותמים במגילת ההזמנות', 7 מילים, 3.4 יחידות ≈10.5px בטלפון)"},
+        {"test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/nihul155/index.js:288-300 (אין יד ואין סימן שהערים לחיצות)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "code:src/game/nihul155/index.js:281-314 (אין הדגמה)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/02-ready.jpg (מפה סטטית ריקה; אין כפתור למגילה; closeMap בשורה 315 לא מחזיר לחלון הקודם)"}
+      ]
+    },
+    "9": {
+      "score": null,
+      "na_reason_he": "מסך תצוגה בלי משימה ובלי כישלון: אין טעות לראות או לתקן. נבדק רק שאין מצב תקוע: הסגירה ב-✕, בנגיעה ברקע, ובתחילת משחקון (index.js:309, :375). לחיצה ליד עיר לא עושה דבר בלי שום תגובה (index.js:310).",
+      "tests": [
+        {"test_he": "הטעות נראית ברור לאן לתקן", "result": "na", "evidence": "code:src/game/nihul155/index.js:308-313"},
+        {"test_he": "ניסיון חוזר מיד", "result": "na", "evidence": "code:src/game/nihul155/index.js:308-313"},
+        {"test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:306 (שעון המשלוח הוא המתנה, לא מונה כישלון)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/nihul155/index.js:309,315,375"}
+      ]
+    },
+    "13": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין, בלי טקסט חתוך או חופף", "result": "fail", "evidence": "still:phone/02-ready.jpg (בשורה התחתונה 'חותמים במגילת ההזמנות' עולה על 'אבני המזבח, לא ארז': אותיות על אותיות); code:src/game/nihul155/index.js:296 ו-:306 (שניהם ב-y=94)"},
+        {"test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts שמות הערים בגובה 11px, 'ביבשה: סבלים' ו'אבני המזבח' 9px, שורת המצב הריק 12px (גופן ≈8–10.5px)"},
+        {"test_he": "ניגודיות", "result": "fail", "evidence": "code:src/game/nihul155/index.js:296 (אפור #555 בגודל ≈8px על קלף בהיר); still:phone/02-ready.jpg"},
+        {"test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/02-ready.jpg (ים מקווקו כחול מול יבשה רציפה אדומה, ועם תוויות מילים)"},
+        {"test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/nihul155/index.js:307 (עדכון פעם בשנייה בלי הבהוב)"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/02-ready.jpg (קלף בסגנון התקופה, לא ילדותי)"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/02-ready.jpg ('רפסודות', 'סבלים', 'הים הגדול', 'מגילת ההזמנות' בלי ציור במצב ריק; רפסודה ו-🚶🪵 מצוירים רק כשיש משלוח, index.js:306)"},
+        {"test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/nihul155/index.js:281-315"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "שתי שורות טקסט עולות זו על זו בתחתית המפה",
+      "dim": 13, "severity": "S2",
+      "evidence": [{"type": "still", "ref": "phone/02-ready.jpg"}, {"type": "still", "ref": "pc/02-ready.jpg"}, {"type": "code", "ref": "src/game/nihul155/index.js:296"}, {"type": "code", "ref": "src/game/nihul155/index.js:306"}],
+      "child_impact_he": "השורה היחידה שאומרת מה לעשות ('חותמים במגילת ההזמנות') נקראת כגיבוב אותיות. הילד לא מבין מה כתוב, ונראה לו שהמסך שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להזיז את שורת המצב הריק מעל המפה או לכרטיס HTML נפרד, ואת 'אבני המזבח, לא ארז' לצד הקו של בית כרם.",
+      "retest_he": "צילום מפה ריקה בטלפון ובמחשב: אין אות שנוגעת באות אחרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכיתוב על המפה זעיר בטלפון (8–11px)",
+      "dim": 13, "severity": "S2",
+      "evidence": [{"type": "measure", "ref": "profiles.phone.dom.texts: ערים 11px, 'ביבשה: סבלים' 9px, 'אבני המזבח' 9px"}, {"type": "code", "ref": "src/game/nihul155/index.js:73"}, {"type": "code", "ref": "src/game/nihul155/index.js:296-299"}],
+      "child_impact_he": "ילד בן 9 בטלפון לא מצליח לקרוא את שמות הערים והכיתובים, ואי אפשר לצבוט כדי להגדיל. במחשב אותו כיתוב גדול פי 2 (16–21px): חוסר עקביות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בטלפון להגדיל את גופני ה-SVG (או להציג את שמות הערים כ-HTML ב-14px לפחות), ולהשמיט את הכיתובים המשניים או להעביר אותם לכרטיס.",
+      "retest_he": "מדידת dom.texts בטלפון 800×360 וב-640×360: כל טקסט על המפה 12px ומעלה, הוראה 16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נקודות הערים קטנות מדי למגע (31px)",
+      "dim": 4, "severity": "S2",
+      "evidence": [{"type": "measure", "ref": "profiles.phone.dom.controls g.svg: [365,97,39,31], [297,239,36,31], [383,60,44,31]"}, {"type": "code", "ref": "src/game/nihul155/index.js:299 (r=5 יחידות)"}],
+      "child_impact_he": "צידון וצור ולבנון צמודות; אצבע של ילד פוגעת בעיר הלא נכונה או באף אחת, ושום דבר לא קורה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "רדיוס פגיעה שמבטיח 48px בטלפון (לחשב לפי גודל המפה), וכל התווית של העיר לחיצה.",
+      "retest_he": "מדידת g.pl בטלפון: 48×48 ומעלה, מרווח 8px; נגיעה בכל עיר פותחת את הכרטיס הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שום דבר לא אומר שאפשר לגעת בערים",
+      "dim": 7, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/nihul155/index.js:288-300"}, {"type": "still", "ref": "phone/02-ready.jpg"}],
+      "child_impact_he": "הילד רואה מפה דוממת, סוגר אותה, ולא מגלה אף פעם את כרטיסי הידע עם המקורות, שהם התוכן היחיד במפה כשאין משלוח.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בפתיחה הראשונה: יד-רמז שנוגעת ביפו ופותחת את הכרטיס, ונקודות ערים מהבהבות בעדינות עד הנגיעה הראשונה.",
+      "retest_he": "שמירה חדשה, פתיחת המפה: רואים יד-רמז; אחרי נגיעה בעיר היא לא חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מפה ריקה בלי צעד הבא: אין כפתור למגילה, והסגירה לא מחזירה אליה",
+      "dim": 7, "severity": "S2",
+      "evidence": [{"type": "code", "ref": "src/game/nihul155/index.js:282 (openMap סוגר את חלון הצד)"}, {"type": "code", "ref": "src/game/nihul155/index.js:315 (closeMap לא פותח אותו שוב)"}, {"type": "still", "ref": "phone/02-ready.jpg"}],
+      "child_impact_he": "הילד נכנס למפה מהמגילה, רואה 'חותמים במגילת ההזמנות', סוגר, ומוצא את עצמו בעולם בלי המגילה. צריך לזכור לחפש את 📜 בסרגל.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "סגירה מחזירה לחלון שממנו נפתחה המפה; במצב ריק כפתור גדול '📜 למגילה'.",
+      "retest_he": "פתיחה מהמגילה, ✕: חוזרים למגילה; במצב ריק הכפתור מוביל לספריית ההתקשרויות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב שורת העולם 'בחרו עבודה ולכו אל יתד' נראית מתחת למפה",
+      "dim": 7, "severity": "S3",
+      "evidence": [{"type": "still", "ref": "pc/02-ready.jpg"}, {"type": "measure", "ref": "profiles.pc.dom.line='בחרו עבודה ולכו אל יתד'"}],
+      "child_impact_he": "שתי הוראות סותרות על המסך בזמן שהמפה פתוחה; בטלפון השורה מוסתרת, במחשב לא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul155/index.js:319 (busyOn לא מסתיר את h109-line)",
+      "fix_he": "להסתיר את שורת ההוראה של העולם כש-n155-busy פעיל.",
+      "retest_he": "צילום מחשב עם המפה פתוחה: אין שורה בתחתית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הידע נשאר פתוח ומכסה את ירושלים",
+      "dim": 4, "severity": "S3",
+      "evidence": [{"type": "code", "ref": "src/game/nihul155/index.js:77 (fact: bottom 12px, רוחב עד 440px)"}, {"type": "code", "ref": "src/game/nihul155/index.js:310 (נגיעה מחוץ לעיר לא סוגרת אותו)"}, {"type": "guess", "ref": "לא צולם: הרובוט לא נגע בעיר"}],
+      "child_impact_he": "בטלפון הכרטיס מכסה את ירושלים, בית כרם ואת הרפסודות בדרך היבשה, ואין דרך לסגור רק אותו. שורת המקור 11.5px.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "נגיעה בכל מקום ריק סוגרת את הכרטיס; למקם אותו בצד הים; מקור 12px ומעלה.",
+      "retest_he": "צילום טלפון אחרי נגיעה ביפו ואחרי נגיעה בים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי ציור במצב ריק: רפסודות, סבלים, 'אבני המזבח, לא ארז'",
+      "dim": 15, "severity": "S3",
+      "evidence": [{"type": "still", "ref": "phone/02-ready.jpg"}, {"type": "code", "ref": "src/game/nihul155/index.js:296-298,306"}],
+      "child_impact_he": "בן 8 לא יודע מה זה סבל או רפסודה, ולא מבין למה בית כרם ואבני מזבח מופיעים במפת ארזים.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "לצייר רפסודה וסבל קטנים ליד הכיתובים 'בים' ו'ביבשה' גם כשאין משלוח; לבית כרם להסתפק בכרטיס הידע.",
+      "retest_he": "צילום מפה ריקה: כל מונח עם ציור לידו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הקלף ברור במבט: ים כחול, דרך ים מקווקוות ודרך יבשה רציפה, ירושלים צהובה במרכז, ✕ גדול כמעט 48px. נסגר בקלות ולא נתקע.",
+    "worst": "בטלפון כל הכיתוב 8–11px, והשורה היחידה שאומרת מה לעשות מתנגשת בכיתוב אחר ונקראת כגיבוב. ילד לא יודע שאפשר לגעת בערים.",
+    "prototype": "מצב ריק של מפה סטטית עם כיתובים חופפים; אין הדרכה, אין כפתור לצעד הבא; המפה לא מותאמת לגודל טלפון (רק מוקטנת).",
+    "needs_live": ["האם הרפסודה זזה בעין במשלוח של 10–30 דקות או נראית עומדת", "קריאוּת הכיתוב בטלפון אנדרואיד אמיתי וב-640×360 (לא צולם: phone640 skipped)", "כרטיס הידע ורצועת השלבים (legs) כשיש משלוח בדרך: לא צולמו", "האם ילד מגלה לבד את הנגיעה בערים"]
+  },
+  "sources_flags": [
+    {"claim_he": "כרטיס יפו מצטט את דברי הימים ב ב, טו, שמדבר על חירם ובית ראשון, כמקור לדרך בבית השני", "rule_or_source": "src/game/nihul155/model.js:73; כלל 40: 'לא לערבב פסוקים' בין תקופות הבנייה", "verified": false}
+  ],
+  "approve": false,
+  "summary_he": "מסך תצוגה של מפה; בטלפון הכיתוב זעיר (8–11px), שתי שורות בתחתית עולות זו על זו, ונקודות הערים 31px. אין שום רמז שאפשר לגעת בערים, ובמפה ריקה אין דרך ישירה לצעד הבא. לא מאושר."
+}

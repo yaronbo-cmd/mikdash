@@ -1,0 +1,304 @@
+{
+  "row": "b159:b164=chavitin1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:81 | still:phone/05-play-early.jpg — כפתור 'החזיקו' עגול בפינה השמאלית במקום כד בעולם; הבחישה היא בכל חצי ימני של המסך ולא בקערה" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח", "result": "fail", "evidence": "measure:profiles.phone.dom.counts.smallTargets=12 (צ'יפים עליונים 34px גובה, 'צוותים' מוסתר בידי 'מסך הבית' overlap=true) | code:src/game/h159/act-stations3.js:93 עיגולי החביתין במחבת ברדיוס 18px (36px), וקרובים זה לזה" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:58-63 — אין ענף move לתפקיד 'cake'; החביתה לא זזה בזמן הגרירה וקופצת רק בשחרור" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:48 (אצבע בחצי שמאל = כד, בחצי ימין = בחישה) + shared.md §2: הצביטה לא מגיעה לבמאי על שכבת act3d — צביטה בשלב השמן שופכת ובוחשת" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel→up) + src/game/h159/act-stations3.js:43 (שופכים רק כל עוד 'jug' מוחזק)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/05-play-early.jpg — הכפתור והבחישה בפינות התחתונות (טוב), אבל המחבת במרכז המסך; נוחות דורשת בדיקה חיה" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/06-play-mid.jpg — שליש עליון של המסך תפוס בשורת צ'יפים, פס 'עד כאן בנוי המשחק', פס הוראה ותווית; החפצים עצמם קטנים וכהים במרכז" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:75 — שמן: 14 מילים; טיגון: 15 מילים; still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:82 — A.hand מצויר בכל פריים של שלבי השמן והמים, גם אחרי בחישה נכונה; still:phone/06-play-mid.jpg (היד עדיין שם בשלב המים)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:149 — היד רק קופצת למעלה ולמטה (הקשה), והמכניקה היא בחישה בעיגולים; אין הדגמה ל'החזיקו', לשפשוף, לגרירת חביתה או להפיכה" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:75,83 — לא נאמר כמה שמן; הפס הצהוב במד השמאלי לא מוסבר; 'שוליים' = לשחרר מחוץ למחבת (שורה 63, רדיוס 55)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/m-chavitin.js:27-44 — 'סדקים' ו'חלק ומבריק' לא מוצגים לעולם (השלב מתחלף באותה בחישה); act-stations3.js:67-68 — אחרי שלולית נשמע צלצול חיובי 'השמן נבלע', וציון הבצק בא רק עם צליל thud בלי מילה" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h159/m-chavitin.js:34 (אין הוצאת שמן/מים), :65 (שורה שנסדקה נשארת סדוקה) — תיקון רק בהפעלה מחדש של כל המשחקון" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-chavitin.js:81 (חביתה זהובה מחכה ולא נשרפת); אין הפחתת ניקוד במודל" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:63 (הפיכה מוקדמת: 'עוד לא: הצבע לא הגיע'); m-chavitin.js:94 (מגש מלא מטופל)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, still:phone/06-play-mid.jpg — הטקסט העברי מיושר ונקרא נכון" },
+        { "test_he": "גופן 12px ומעלה בנייד, הוראה 16px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (תוויות 10.5px, 'עד כאן בנוי המשחק' 11px) | code:src/game/h139/act3d.js:177 — הוראה ארוכה מתכווצת עד 11px; הוראת הטיגון תצא כ-12px (הערכה)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/05-play-early.jpg, still:phone/07-end-budget.jpg — הקערה, הבצק והכהן כמעט שחורים על רצפה כהה; הטקסט על רקע כהה קריא" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:93 — רגע ההפיכה מסומן רק בצבע הטבעת (לבן/זהב/כתום) ובצבע החביתה" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess — אי אפשר לדעת מצילומים; מסך 'מושלם' נבדק בבדיקה חיה" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:67-69,75 — טון ענייני, לא ילדותי" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h159/act-stations3.js:75,90 — 'חביתין', 'עיסה', 'מסרק', 'רוחב השן %', 'נבלע' בלי המחשה; החביתין נקראים פעם 'חלה'; still:phone/05-play-early.jpg — אין חביתה מוכנה להראות מה בונים" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה, בלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h159/act-stations3.js:64-71 — אין קישור או הפחדה בתוך המשחקון" },
+        { "test_he": "אין הודעות מפתח/פיתוח מול הילד", "result": "fail", "evidence": "still:phone/05-play-early.jpg — פס 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' באמצע המסך בזמן המשחק" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה אומרת 'עגולים בקערה', אבל נגיעה בקערה שופכת שמן",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:48 — חצי שמאל של המסך = הכד, חצי ימין = בחישה" },
+        { "type": "code", "ref": "src/game/world/grid.js:2332 + act-stations3.js:33 — הקערה ב-x=-7.5, ממש ליד מרכז הצילום (aim x=-6); חישוב: כ-30px משמאל לאמצע" },
+        { "type": "still", "ref": "phone/05-play-early.jpg — הקערה והמחבת יושבות על קו האמצע" }
+      ],
+      "child_impact_he": "ילד צייתן נוגע בקערה ומסובב. אם הקערה בצד שמאל של הקו הסמוי, השמן נשפך במקום להיבחש, והבצק נהיה שלולית בתוך 3 שניות. הוא לא יבין למה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לבחוש רק בנגיעה על הקערה עצמה (פגיעה בעולם), ולשפוך רק בנגיעה על כד אמיתי. בלי חלוקת מסך סמויה.",
+      "retest_he": "בטלפון: לסובב אצבע על הקערה ולוודא שהשמן לא עולה ושהבחישה מתקדמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כשהבצק משתבש, אף אחד לא אומר לילד מה קרה",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-chavitin.js:39-44 — כשהבחישה מגיעה למלא השלב מתחלף מיד, ולכן 'סדקים' ו'חלק ומבריק' אף פעם לא מוצגים" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:67 — אחרי כל כמות שמן (גם שלולית) צליל צלצול והודעה 'השמן נבלע'" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:68 — ציון הבצק: רק צליל thud, בלי מילה" }
+      ],
+      "child_impact_he": "ילד ששפך יותר מדי מקבל צלצול חגיגי ו'השמן נבלע', ובסוף ניקוד נמוך בלי הסבר. הוא לא ילמד לשפוך פחות בפעם הבאה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להראות את התוצאה על הבצק עצמו (שלולית בצד הקערה, סדקים בבצק) ולכתוב מילה אחת: 'יותר מדי שמן' או 'חסר שמן'. צלצול חיובי רק כשהכמות בטווח.",
+      "retest_he": "לשפוך מעל הפס, לבחוש עד הסוף: מופיעה הודעת שגיאה ולא צלצול הצלחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דרך לתקן טעות בלי להתחיל הכול מחדש",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-chavitin.js:34 — אפשר רק להוסיף שמן או מים, לא להוריד" },
+        { "type": "code", "ref": "src/game/h159/m-chavitin.js:65 — שורה שנסדקה נשארת סדוקה עד הטיגון" }
+      ],
+      "child_impact_he": "טעות אחת בשנייה השלישית מקלקלת את כל המשחקון, והילד ממשיך עוד דקות בידיעה שזה כבר הפסד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת תיקון בעולם: לשפוך עודף שמן מהקערה בהטיה, להוסיף קמח, או לגלגל שוב שורה שנסדקה (עם ניקוד נמוך יותר).",
+      "retest_he": "לגרום לשלולית ולתקן אותה בלי לצאת מהמשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החביתין במחבת זעירים, צפופים, ולא זזים עם האצבע",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2332 — מצלמה במרחק 21 ו-fov 32: בערך 30px ליחידה ב-360px גובה; חביתה ברדיוס 0.32 = כ-20px קוטר, מחבת כ-84px (הערכה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg — הקערה והמחבת קטנות מעשירית רוחב המסך" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:58-63 — אין תנועה בזמן גרירה; :63 'מרכז' = כל שחרור בתוך 55px, כלומר כל המחבת; 'שוליים' = לשחרר מחוץ למחבת" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:99 — רדיוס פגיעה 40px סביב חביתות שמרוחקות כ-30px זו מזו" }
+      ],
+      "child_impact_he": "ילד מנסה להזיז חביתה, נוגע בשכנה, לא רואה אותה זזה, ומפיל אותה במקום שלא התכוון. ההפיכה מרגישה כמו ניחוש.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/world/grid.js:2332 (cam של התחנה) + src/game/h139/act3d.js (אין מעקב גרירה מובנה)",
+      "fix_he": "לקרב את המצלמה למחבת (30% מהרוחב), להגדיל את החביתות, להזיז את החביתה עם האצבע, ולסמן בעולם שני אזורים ברורים: מרכז חם ושוליים.",
+      "retest_he": "בטלפון 800×360: לגרור כל חביתה למרכז ולשוליים ולהפוך אותה בלי לגעת בשכנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכד הוא כפתור צד ולא חפץ בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:81 — כפתור 🫒/💧 'החזיקו' בפינה, ואין כד תלת־ממדי בבנייה (שורות 31-37)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד לוחץ על אייקון זית בפינה ולא רואה שום שמן נשפך לקערה. אין קשר בין היד לבין מה שקורה.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:70 (A.left/A.right — פקדי פינה של כל תחנות שלב ב)",
+      "fix_he": "כד אמיתי ליד הקערה: נוגעים בכד ומטים אותו, וזרם שמן נראה בעולם.",
+      "retest_he": "צילום: אצבע על הכד, זרם שמן נראה נכנס לקערה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה בזמן המשחקון שופכת ובוחשת במקום להרחיק מצלמה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:48" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2 — שכבת act3d חוסמת את הצביטה של הבמאי" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[0].before.st.act=null — בדיקת הצביטה נעשתה בהליכה, לא בתוך המשחקון" }
+      ],
+      "child_impact_he": "ילד שרוצה לראות מסביב צובט, ובמקום זה הבצק מוצף שמן.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153-157",
+      "fix_he": "שתי אצבעות שזזות זו לעומת זו = צביטה למצלמה, ולבטל את הפעולות שהתחילו בהן.",
+      "retest_he": "צביטה החוצה בשלב השמן: המצלמה מתרחקת, מד השמן לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות ארוכות מדי, והארוכה ביותר מתכווצת לגופן זעיר",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:75 — 14 מילים בשמן, 15 בטיגון" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 — הוראה רחבה מ-492px מתכווצת עד 11px" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא שתי משפטים עם 'שמאל:' ו'ימין:' באמצע משחק. הוא מתחיל ללחוץ באקראי.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h159/kit159.js:31 (hint לכל שלב)",
+      "fix_he": "עד 5 מילים לשלב: 'שפכו שמן', 'בחשו בקערה', 'הפכו כשזהוב'. השאר בהדגמה.",
+      "retest_he": "ספירת מילים בכל שלב; גופן ההוראה 16px בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז לא נעלמת ומדגימה הקשה במקום בחישה",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:82 — A.hand בכל פריים בשלבי השמן והמים" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:149 — היד רק קופצת במקום" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg — היד עוד שם גם בשלב השני" }
+      ],
+      "child_impact_he": "הילד רואה יד שמקישה על ספירלה, מקיש, ולא קורה כלום. אין הדגמה ל'החזיקו', לשפשוף ולגרירת חביתה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "יד שמסתובבת בעיגול על הקערה ונעלמת אחרי הבחישה הנכונה הראשונה; יד מחזיקה על הכד; יד גוררת חביתה פעם אחת.",
+      "retest_he": "רצף פריימים: היד נעלמת אחרי סיבוב נכון אחד ולא חוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מתי להפוך? רק לפי צבע",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-stations3.js:93 — טבעת לבנה/זהובה/כתומה וצבע החביתה" } ],
+      "child_impact_he": "ילד עם עיוורון צבעים, או במסך כהה בשמש, לא יודע מתי להפוך.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להוסיף סימן צורה: טבעת שמתמלאת, אדים, קפיצה קטנה כשהחביתה מוכנה.",
+      "retest_he": "צילום בגווני אפור: אפשר להבחין בחביתה מוכנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התחנה כהה מאוד: הקערה והבצק כמעט לא נראים",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:32-33 — קערה חומה כהה #8A6A3A על רצפה כהה" }
+      ],
+      "child_impact_he": "הילד לא רואה את הבצק משנה מרקם, וזה כל הרעיון של השלב. הוא מסתכל רק על התווית.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "אור עבודה חם על השולחן בכל שעה, וחפצים בהירים מהרקע.",
+      "retest_he": "צילום הטלפון בשעת משחק לילית: הבצק והקערה ברורים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סרגל עליון בטלפון: יעדים קטנים, תוויות זעירות וחפיפה",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.counts.smallTargets=12, tightOrOverlapping=15" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: 'צוותים' ו'מסך הבית' overlap=true" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: תוויות 10.5px" }
+      ],
+      "child_impact_he": "ילד שמנסה לפתוח 'צוותים' לוחץ על 'מסך הבית' ויוצא מהמשחק.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (.gm-top, .gm-db)",
+      "fix_he": "בתוך משחקון להסתיר את סרגל הכפתורים או לאסוף אותו לתפריט אחד; יעדים 48px ותוויות 12px לפחות.",
+      "retest_he": "מדידת DOM בטלפון: smallTargets=0, אין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הודעת פיתוח 'עד כאן בנוי המשחק' מוצגת לילד בזמן המשחק",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: 'עד כאן בנוי המשחק' 11px" }
+      ],
+      "child_impact_he": "הילד קורא באמצע המשימה שהמשחק לא גמור. זה שובר את הקסם ומרגיש כמו גרסת ניסיון.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להוריד את הפס מתוך משחקונים; להראות אותו רק במפה או במסך הבית.",
+      "retest_he": "צילום בזמן משחקון: אין פס פיתוח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: חביתין, עיסה, מסרק, 'רוחב השן %', שלולית",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:75 — אותו דבר נקרא 'חביתין' בכותרת ו'חלה' בהוראה" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:90 — 'רוחב השן: NN%'" },
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:83 — הפס הצהוב במד אינו מוסבר" }
+      ],
+      "child_impact_he": "בן 9 לא יודע מה זה חביתין ולא רואה מה הוא אמור להכין. אחוזים ופס צהוב בלי מילה הם חידה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בפתיחה: תמונה של חביתה מוכנה על מגש. לסמן בפס 'עד כאן' עם קו, ולהחליף אחוזים בשיניים של מסרק אמיתי.",
+      "retest_he": "ילד שלא קרא: מסביר מה מכינים אחרי 5 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בחישה לפני שפיכה לא עושה כלום, בשקט",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/m-chavitin.js:37 — אם יש פחות מ-8% נוזל, הבחישה מתעלמת בלי אות" } ],
+      "child_impact_he": "ילד שמתחיל ביד ימין מסובב ולא רואה שינוי, ולא יודע למה.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "רמז קצר על הכד: 'קודם שמן'.",
+      "retest_he": "לבחוש בלי שמן: מופיע רמז על הכד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שפשוף 'לאט' בלי מד מהירות: תנועה טבעית של ילד סודקת",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/m-chavitin.js:15,65 — מעל 900px לשנייה השורה נסדקת לתמיד" },
+        { "type": "guess", "ref": "החלקה רגילה של ילד מהירה מ-900px לשנייה; דורש בדיקה חיה" }
+      ],
+      "child_impact_he": "הילד מעביר אצבע בפעם הראשונה וכבר 'מהר מדי: השורה נסדקה', בלי שהראו לו מה זה לאט.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להראות את המהירות על הבצק בזמן אמת (מתחיל להיסדק, מאדים) לפני שהוא נסדק, וברמה 1 לתת סף רחב יותר.",
+      "retest_he": "שלושה ילדים: כמה מהם סודקים בשפשוף הראשון.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כל חפצי העבודה הם גלילים חשופים, ואין כד בכלל",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-stations3.js:31-36 — שולחן קופסה, קערה, בצק, מחבת וחביתות = A.cyl/A.box בצבע אחיד" },
+        { "type": "still", "ref": "phone/05-play-early.jpg — באמצע המסך כתמים כהים שלא מזוהים כקערה, מחבת או כד" }
+      ],
+      "child_impact_he": "הילד לא מזהה מה הוא מכין ובמה. זה נראה כמו טיוטה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h159/kit159.js / h139/act3d.js (A.cyl/A.box בכל תחנות שלב ב)",
+      "fix_he": "קערה, כד ומחבת בנויים (שפה, ידית, חומר), בצק עם מרקם שמשתנה, חביתות עם שוליים מושחמים.",
+      "retest_he": "צילום 800×360: כל חפץ מזוהה בלי תווית.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין עונש זמן: חביתה זהובה מחכה ולא נשרפת, והפיכה מוקדמת אומרת 'עוד לא: הצבע לא הגיע' (act-stations3.js:63, m-chavitin.js:81).",
+    "worst": "ב-10 השניות הראשונות ילד מקבל שני משפטים ארוכים, יד שמקישה על ספירלה, וכפתור זית בפינה. אם יגע בקערה כפי שכתוב, השמן יישפך. אם ישפוך יותר מדי, יקבל צלצול חגיגי בלי הסבר.",
+    "prototype": "גלילים חשופים בחושך במקום קערה, כד ומחבת; כד שהוא כפתור צד; חביתות של 20px; פס 'עד כאן בנוי המשחק' על המסך.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי הסבר מה לעשות בשלב השמן",
+      "מהירות שפשוף טבעית של ילד מול הסף 900px לשנייה",
+      "האם אפשר לגעת בחביתה הנכונה בטלפון אמיתי",
+      "נוחות האגודלים כשהמחבת במרכז המסך",
+      "עוצמת הצלילים, הבהוב מסך 'מושלם'",
+      "רמות 2 ו-3 (חיתוך, מסרק, מגשים) לא צולמו: הרובוט דילג בגלל זמן",
+      "צילומי המחשב לא נמצאים בתיקייה (meta מפרט 18), ולכן לא נבדקה עקביות מחשב מול טלפון",
+      "שלב הטיגון לא צולם בטלפון כלל"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "ברמה 1 מטגנים מחבת אחת של 6 חביתין ומסיימים, בעוד שהמקור שהקוד עצמו מצטט מדבר על 12 חלות מעשרון, מחצה בבוקר ומחצה בערב.",
+      "rule_or_source": "src/game/h159/m-chavitin.js:2 מצטט רמב\"ם מעשה הקרבנות יג, ב–ד: 'twelve cakes from the tenth'",
+      "verified": false
+    },
+    {
+      "claim_he": "ההוראה קוראת לחביתה 'חלה' ('גררו חלה', 'כל הקשה חוצה חלה'). לבדוק שהלשון תואמת את לשון המשנה והרמב\"ם ולא מבלבלת עם חלת שבת.",
+      "rule_or_source": "כלל 37 ב-klalim-he.md: 'כל טענה עם מקור, ובדיקת הלשון במקור עצמו'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם רעיון טוב (בצק שמדבר, מחבת בלי שריפה), אבל לילד בן 9 בטלפון היא לא מובנת: הוראות ארוכות, יד שלא מדגימה, כד שהוא כפתור, וחלוקת מסך סמויה שגורמת לנגיעה בקערה לשפוך שמן. כישלון לא מוסבר ולא ניתן לתיקון, והחביתות במחבת זעירות וכהות. רמות 2–3 ושלב הטיגון לא צולמו, וצילומי המחשב חסרים."
+}

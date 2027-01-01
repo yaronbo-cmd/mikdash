@@ -1,0 +1,257 @@
+{
+  "row": "b162:b164=sefalim1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:146-148 (חלק 1 דורש גרירת שמאל למעלה וגרירת ימין לצדדים בו-זמנית; לעכבר יש מצביע אחד, src/game/h139/act3d.js:160-170)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בדף התחנה לפני המשחקון); בתוך המשחקון הקוד כן מטפל: code:src/game/h109/director.js:390-397" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:158 (התפריט נחסם) אבל code:src/game/h162/act-chag.js:146 הופך כל לחיצה בחצי הימני לפעולת איזון/יין, אין מבט" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false; code:src/game/h139/act3d.js:153-165 (אין מאזין מקשים במשחקון)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (ההוראה 'שמאל למעלה... ימין לצדדים' כתובה לאגודלים; אימוג'י בגודל קבוע במרכז מסך 1600)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:354-379 (גלגלת למבט על, Esc/כפתור לחזרה, המשחקון ממתין); הבדיקה ברובוט נעשתה מחוץ למשחקון: measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-end-budget.jpg (מצלמת ההליכה צמודה לקיר וגג; אין דרך, אין שילוח, אין כהן)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הצלוחית היא אימוג'י בערך 50px מתוך 1600, כ-3% מהרוחב); code:src/game/h162/act-chag.js:174" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:155 (X.shot של 1.6 שניות ברגע שההליכה נגמרת, כשהאגודל עדיין לחוץ); measure:profiles.phone.stills cam pos משתנה בין 07-hit ל-11-burst-hit-3" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h162/act-chag.js:173-187 (אין גוף בעולם: הכול ציור דו-ממדי על שכבת קנבס)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "fail", "evidence": "still:phone/10-end-budget.jpg (הספל מצויר במרכז המסך מעל קיר, לא על המזבח; code:src/game/h162/act-chag.js:175 מיקום מסך קבוע, SF.cups לא בשימוש בציור)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h162/m-chag.js:149 (השהיית מזיגה רק ברמה 3); תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:133,150-153 (IN 0.9, OUT_W 0.18, מקור 1: גם במזיגה מלאה הספל מגיע לכל היותר ל-0.80, ההצפה לא יכולה לקרות באף רמה; חישוב: מקסימום 0.7999)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (קיר ושער סגור, ההליכה מן השילוח לא מוצגת; העולם לא זז בזמן ההליכה: אותו pos של המצלמה ב-07/08/09); code:src/game/h162/act-chag.js:148 (S.d רק לתנודה)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h162/act-chag.js:145 (המשחקון לא בונה כלום בעולם)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:145 (אין כלים או פיגומים); code:src/game/h139/act3d.js:189-196 (הקבוצה והקנבס מוסרים, הכהן חוזר, quiet(false) ב-kit160.js dispose)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h164/plan164.js:122 (בדף #b164= אין משמרת, mid מחזיר null, אין שמירת אמצע; בתוך משמרת יש שמירה בשער: kit160.js snapAt)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:141 (כל משחק חוזר מוסיף כוכבים ל-st.stars; לא ברור אם בכוונה)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] ו-pageErrors=[] (גם בטלפון)" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js:38 (ended), src/game/h157/kit157.js:78 (A.finished), src/game/h160/m-common.js:8 (finish פעם אחת)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא שוברת ולא נותנת ניקוד כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'; levels רמות 2-3 לא צולמו" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר ללכת ולאזן ביחד: הנזילה כפויה, מקסימום 2 כוכבים, אין עלייה לרמה 2",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:146-148 (walk ו-bal הם שני מצביעים נפרדים)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:160-170 (עכבר = מצביע אחד, אין מקלדת)" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:139-141 (נזילה לפי זמן כשהטיה מעל 0.3; ניקוד 10 אם נזל מעל 0.2)" },
+        { "type": "code", "ref": "src/game/h164/plan164.js:142 (עלייה ברמה רק ב-3 כוכבים)" },
+        { "type": "measure", "ref": "חישוב מהקוד: הליכה במהירות מלאה בלי איזון = נזילה 0.268 -> 10 נקודות; רמה 1: 50 מתוך 80 = 0.625 -> 2 כוכבים" }
+      ],
+      "child_impact_he": "ילד במחשב גורר שמאלה ללכת, הצלוחית מתנדנדת והמים נשפכים, ואין לו יד שנייה לאזן. לא משנה כמה ינסה, יקבל 2 כוכבים ולעולם לא יפתח את רמה 2.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:160",
+      "fix_he": "לתת למחשב מיפוי: הליכה במקש (W/חץ למעלה או לחיצה ממושכת שמאלית) ואיזון בתנועת העכבר לצדדים; או ששני התפקידים יפעלו ממצביע אחד (גובה = הליכה, צד = איזון). לבדוק את כל המשחקונים של act3d שמבקשים שני אגודלים בו-זמנית.",
+      "retest_he": "במחשב בעכבר בלבד: לסיים את חלק ההליכה בלי נזילה ולקבל 3 כוכבים ברמה 1, ולראות שרמה 2 נפתחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הספל לא יכול לעלות על גדותיו: אין מיומנות במזיגה, ברמה 1 ה-40 מובטחות",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:133 (IN 0.9, OUT_W 0.18, OUT_V 0.36)" },
+        { "type": "code", "ref": "src/game/h162/m-chag.js:150-153 (המקור 1 נגמר אחרי 1.11 שניות במזיגה מלאה; הגובה המרבי 0.80 במים ו-0.60 ביין; התנאי lvl>1 לא מתקיים לעולם)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:157 (הודעה 'הספל עולה על גדותיו' שאף פעם לא תופיע)" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'שלא יעלה על גדותיו', אבל אפשר ללחוץ ולמשוך עד הסוף ולקבל 40 מלאות. ברמה 1 אין שום החלטה בחלק השני, רק לחכות 4 שניות שהספל יתרוקן.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להקטין את נפח הספל או להגדיל את המקור (למשל מקור 1.6 וקיבולת 1), כך שמזיגה מלאה מציפה תוך שנייה וחצי ויש טווח קצב נכון.",
+      "retest_he": "בבדיקת מודל: מזיגה מלאה ברמה 1 מפיקה אירוע over; מזיגה מדודה מסיימת ב-40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הצלוחית היא אימוג'י והספלים הם מלבנים דו-ממדיים על שכבת קנבס",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:174 (A.text('🏺') וקו כחול)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:175-183 (A.rr מלבנים מעוגלים לספל ולבקבוק)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/10-end-budget.jpg" }
+      ],
+      "child_impact_he": "במקום צלוחית זהב בידי כהן רואים ציור אימוג'י של כד יווני כתום, ואחר כך ריבוע שקוף צף על קיר. נראה כמו אבטיפוס.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h162/kit162.js:14-31 (עזרי ציור דו-ממדיים לכלים בכל גל 6)",
+      "fix_he": "צלוחית זהב תלת-ממדית ביד הכהן שהולך בעולם, ושני ספלי כסף מחוררים על קרן המזבח, עם מפלס נוזל אמיתי.",
+      "retest_he": "צילום 800x360 של שני החלקים: הכלים הם גופים בעולם, לא ציור על המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מצלמת ההליכה קבועה מול קיר, העולם לא זז, החפץ קטן",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg, pc/08-play-mid.jpg, pc/09-end-budget.jpg (זהים)" },
+        { "type": "measure", "ref": "profiles.pc.stills[07..09].cam.pos=[-40,40,110] בכל השלושה" },
+        { "type": "code", "ref": "src/game/world/grid.js:2464 (walk eye/aim קבועים); src/game/h139/act3d.js:163 (X.kohen(false))" }
+      ],
+      "child_impact_he": "כתוב 'מן השילוח לשער המים' אבל רואים קיר וגג ושער צהוב שטוח, שום דבר לא זז כשהולכים. הילד גורר 8 שניות מול תמונה קפואה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "מצלמה שעוקבת אחרי הכהן שהולך במסלול מן השילוח לשער המים, החפץ בגודל ניכר בפריים, הכהן בצד.",
+      "retest_he": "שלושה צילומים לאורך ההליכה: המיקום משתנה, הצלוחית ברורה, אין קיר שממלא את המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מקלדת ואין מבט בכפתור ימני; ההוראות כתובות לאגודלים",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false, lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:146,162 (ימני = עבודה; hint 'שמאל למעלה... ימין לצדדים')" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב מנסה WASD, רווח או כפתור ימני, ושום דבר לא קורה. ההוראה מדברת על 'שמאל' ו'ימין' כאילו יש לו שני אגודלים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153-165",
+      "fix_he": "שכבת קלט מחשב משותפת ל-act3d: מקשים לפעולות, כפתור ימני למבט, וטקסט הוראה נפרד למחשב.",
+      "retest_he": "במחשב: מקשים מזיזים את ההליכה, גרירה ימנית מסובבת מבט, ההוראה מזכירה עכבר ומקשים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט העל שכבת הקנבס של המשחקון נשארת מעל העולם וחוסמת סיבוב וזום",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (קנבס מסך מלא, pointer-events:auto, z-index 55)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (במבט על update של המשחקון לא רץ, הציור קופא); director.js:394 (הגלגלת חוזרת מיד כש-OV.on)" },
+        { "type": "guess", "ref": "OrbitControls על #c לא מקבל גרירה/גלגלת דרך השכבה; לא נבדק ברובוט" }
+      ],
+      "child_impact_he": "הילד מגלגל החוצה לראות את ההר, אבל לא מצליח לסובב או לחזור בגלגלת, ורואה את הציור הקפוא של המשחקון מעל העולם. רק Esc או הכפתור מחזירים.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "להסתיר את קנבס המשחקון (pointer-events:none ו-visibility) בזמן מבט העל, ולהחזיר ביציאה.",
+      "retest_he": "במחשב במשחקון: גלגלת החוצה, גרירה מסובבת את ההר, גלגלת פנימה מחזירה לעבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המצלמה עפה לשער כשהאגודל עוד לחוץ",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:155 (X.shot 1.6 שניות באירוע gate)" },
+        { "type": "measure", "ref": "profiles.phone.stills 07-hit עד 11-burst-hit-3: cam.pos זז מ-z 109.9 ל-89.3" }
+      ],
+      "child_impact_he": "באמצע הגרירה העולם מתחיל לנוע מתחת לאצבע, וזה מבלבל רגע לפני חלק המזיגה.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לחכות לשחרור האצבע או לרגע שקט לפני המעבר, ולעשות אותו כמעבר מוצהר.",
+      "retest_he": "רצף פריימים סביב השער: המצלמה זזה רק אחרי שהאצבע עזבה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בדף התחנה אין שמירת אמצע: רענון מחזיר להתחלה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:122 (mid מחזיר null כשאין משמרת)" },
+        { "type": "measure", "ref": "v2.errors='edge cases skipped: row time budget'" }
+      ],
+      "child_impact_he": "מי שרענן אחרי השער חוזר ללכת מחדש. המשחקון קצר, לכן הנזק קטן.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h164/plan164.js:122",
+      "fix_he": "לשמור mid גם בלי משמרת פעילה.",
+      "retest_he": "לרענן אחרי השער ולראות שחלק המזיגה חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל משחק חוזר מוסיף כוכבים לסכום הכללי",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:141 (st.stars += stars בכל סיום)" },
+        { "type": "guess", "ref": "לא ידוע אם הכוכבים הם מטבע; אם כן, אפשר לצבור בחזרה על רמה 1" }
+      ],
+      "child_impact_he": "אפשר לחזור על אותה רמה קלה ולצבור כוכבים בלי להשתפר.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/h164/plan164.js:141",
+      "fix_he": "לספור לסכום רק שיפור מעל השיא (st.best) או להחליט במפורש שזה מכוון.",
+      "retest_he": "לשחק פעמיים אותה רמה עם אותה תוצאה: הסכום לא עולה בפעם השנייה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי מעל התקציב (העולם, לא המשחקון)",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=1040, triangles=2269166" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=583, triangles=1142902, pixelRatio=2" }
+      ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח, זה רק סימן.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, לצמצם את העולם בזמן משחקון.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בחלק ההליכה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל הזרימה של חלק 2 ברמה 2 נכון ומעניין: יין יוצא מהר ומים לאט, וצריך לתזמן כדי שיסתיימו יחד (m-chag.js:133,159).",
+    "worst": "במחשב חלק ההליכה דורש שתי ידיים בו-זמנית, ולכן ילד עם עכבר תקוע על 2 כוכבים ולא עולה רמה.",
+    "prototype": "צלוחית אימוג'י וספלים מצוירים בדו-ממד, מצלמה קבועה מול קיר בזמן 'הליכה', וחלק מזיגה ברמה 1 שאי אפשר להיכשל בו.",
+    "needs_live": [
+      "האם המעבר למבט על בגלגלת בתוך המשחקון עובד ומאפשר לסובב את ההר",
+      "תחושת התנודה של הצלוחית והאיזון באגודל ימין בטלפון אמיתי",
+      "תחושת ההשהיה ברמה 3",
+      "FPS בטלפון מול העומס הסטטי",
+      "רענון באמצע, הקשות מהירות וכניסה חוזרת (לא צולמו)",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "הכלי בהליכה מצויר כאמפורה כתומה עם עיטור יווני, ולא כצלוחית של זהב",
+      "rule_or_source": "משנה סוכה ד, ט: 'צלוחית של זהב מחזקת שלשה לוגין היה ממלא מן השילוח'",
+      "verified": false
+    },
+    {
+      "claim_he": "ברמה 3 כשהידיים נמוכות 'אתרוג עף' כבדיחה; במקור רגימת האתרוגים היא תגובה לצדוקי שניסך על רגליו, וייתכן שהטון לא מתאים",
+      "rule_or_source": "משנה סוכה ד, ט: 'ואומרים לו הגבה ידך, שפעם אחת ניסך אחד על גבי רגליו ורגמוהו כל העם באתרוגיהן'; בבלי סוכה מח ב",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "במחשב חלק ההליכה לא ניתן לביצוע כראוי (צריך שתי ידיים), ולכן אין 3 כוכבים ואין עלייה ברמה. בחלק המזיגה הספל אף פעם לא עולה על גדותיו, והכלים הם אימוג'י ומלבנים דו-ממדיים מול מצלמה קבועה שמביטה בקיר. אין שגיאות קונסול, אבל מצבי הקצה ורמות 2 ו-3 לא נבדקו."
+}

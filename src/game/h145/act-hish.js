@@ -12,7 +12,7 @@ import { act3d } from '../h139/act3d.js';
 import { marksOf, OUT, B3 } from './ring.js';
 import { syncWorld3 } from './world3.js';
 import { lowEye, floorAt, ringBand } from './cam.js';
-import { swapDmut } from '../dmuyot/index.js';   // ── m168o ── (the kohen: Meshy)
+import { GOVA1 } from '../dmuyot/gova.js'; import { swapDmut } from '../dmuyot/index.js';   // ── m168o ── (the kohen: Meshy)
 
 export const HISH_ACT = {
   icon: '🙇', title: 'שלוש עשרה ההשתחוויות',
@@ -31,7 +31,7 @@ export const HISH_ACT = {
       // ── m168o ── (ירון 16.12: "להעיף לגמרי מהקוד"): the old cylinder kohen is deleted; a Meshy kohen bows (Full_Prostration / bow clip)
       const g = new T.Group(), body = new T.Object3D(), head = new T.Object3D(), hat = new T.Object3D(), belt = new T.Object3D();
       g.add(body, head, hat, belt); g.userData = { body, head, hat, belt }; A0.G.add(g);
-      swapDmut(g, 'naar-kehuna', { height: 2.3, y: 0, face: '+x' });
+      swapDmut(g, 'naar-kehuna', { height: GOVA1 ? 3.5 : 2.3, y: 0, face: '+x' });
       return g;
     }
     /** the kohen's pose: k 0 standing … 1 bowed to the floor */

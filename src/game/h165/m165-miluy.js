@@ -15,6 +15,7 @@
  *    after a fix: free; the last rain counts when the child ends the minigame.
  *  · THE OXEN'S TEST (every visit's end): they cross the surface; a soft pocket sinks under them. No sinking = 40. */
 import { cfgOf } from './cfg165.js';
+const TNU = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();
 
 export const W = 44, H = 20, DT = 1 / 30;
 export const CELL = { air: 0, rock: 1, loose: 2, packed: 3, wet: 4, rubble: 5 };
@@ -29,7 +30,7 @@ export function makeMl({ lv = 1, region = 'sw', cfg = 0 } = {}) {
   const set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y * W + x] = v; };
   const R = rng(1000 * lv + 10 * cfg + 7);
   const M = { lv, region, C, g, W, H, events: [], pts: 0, max: 0, dmg: { light: 0, medium: 0, severe: 0 }, tick: 0,
-    layer: 0, layers: 3, line: 0, passes: 0, leveled: false, wagon: null, tiltT: 0, acc: 0, done: false, flag: null, bermPacked: false,
+    layer: 0, layers: 3, wagonsLeft: TNU ? 8 : Infinity, line: 0, passes: 0, leveled: false, wagon: null, tiltT: 0, acc: 0, done: false, flag: null, bermPacked: false,
     drops: [], rain: null, lastRain: null, pockets: [], touch: 0, stable: false, oxen: null, finished: false };
   const ev = (e) => { M.events.push(e); return e; };
   const gain = (n) => { M.pts += n; return n; };
@@ -80,7 +81,12 @@ export function makeMl({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     const k = lv === 2 && kind === 'rubble' ? 'rubble' : 'earth';
     // a wagon with load left drives over (it keeps its load); a new one comes full
     if (M.wagon && M.wagon.load > 0 && M.wagon.kind === k) { M.wagon.pt = pt; M.wagon.x = x; }
-    else M.wagon = { pt, x, kind: k, load: ML.load };
+    else {
+      // ── tnufa ── (ירון 23.12: "עגלות נופלות מהשמיים בלי הגבלה") the wagons are a train waiting on the quarry road: a counted number
+      //  (8 a layer, the fill a layer needs and some spare), each drives in from the road (2 s) before it can tip. ?tnufa=0 = as 165.
+      if (TNU) { if (M.wagonsLeft <= 0) { ev({ k: 'noWagon' }); return false; } M.wagonsLeft--; }
+      M.wagon = { pt, x, kind: k, load: ML.load, arrive: TNU && M.arriveOn ? 2 : 0 };   // (the act sets M.arriveOn: the wagon is seen driving in)
+    }
     M.tiltT = 0; ev({ k: 'wagon', pt, kind: k, load: M.wagon.load }); return true;
   };
   /** the right hand: the wagon's tilt 0..1 (drag up = more) */
@@ -139,7 +145,7 @@ export function makeMl({ lv = 1, region = 'sw', cfg = 0 } = {}) {
       ev({ k: 'strip', ok: strip, layer: M.layer });
     }
     ev({ k: 'layerDone', layer: M.layer });
-    M.layer++; M.passes = 0;
+    M.layer++; M.passes = 0; if (TNU) M.wagonsLeft += 8;
     if (M.layer >= M.layers) { M.done = true; if (lv === 2) { if (M.touch > 4) hurt('medium', 'wetWall'); else if (M.touch === 0) ev({ k: 'score', why: 'dry', pts: gain(ML.pts.dry), grade: 'gold' }); } ev({ k: 'filled' }); }
     else { M.line += ML.layerUp; ev({ k: 'line', y: M.line }); }
   }
@@ -216,7 +222,8 @@ export function makeMl({ lv = 1, region = 'sw', cfg = 0 } = {}) {
     M.acc += dt; let n = 0;
     while (M.acc >= DT && n < 12) {
       M.acc -= DT; n++; M.tick++;
-      if (M.wagon && M.wagon.load > 0 && M.tiltT > 0.05) {
+      if (M.wagon && M.wagon.arrive > 0) M.wagon.arrive = Math.max(0, M.wagon.arrive - DT);
+      if (M.wagon && M.wagon.load > 0 && M.tiltT > 0.05 && !(M.wagon.arrive > 0)) {
         M.wagon.f = (M.wagon.f || 0) + ML.rate * M.tiltT * DT;
         while (M.wagon.f >= 1 && M.wagon.load > 0) {
           M.wagon.f -= 1; const x = M.wagon.x + ((M.wagon.load % 3) - 1), y = H - 1;

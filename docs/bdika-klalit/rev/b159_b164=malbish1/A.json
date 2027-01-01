@@ -1,0 +1,266 @@
+{
+  "row": "b159:b164=malbish1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h159/act-lishkot3.js:91-92,128" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:128 (אריחים 66×62, מרווח 6px) | measure:profiles.phone.hud.tightGaps (כפתורי סרגל עליון 2px, צוותים חופף למסך הבית)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:77,81,94 (הבגד נגרר 72px מעל האצבע, LIFT)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.probes (צביטה נבדקה רק בהליכה, לא בתוך המשחקון)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:83 (S.drag מתאפס בכל הרמה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: גרירה מהפינה הימנית התחתונה אל הדמות בשמאל, כ-500px באגודל ימין" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (הסרגל העליון תופס כשליש גובה אבל לא נוגע בדמות ובאריחים)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:88 (15 מילים) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h159/kit159.js:37 (רק A.hint טקסט, אין A.hand) | still:phone/05-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:98-125 (הקווים המנוקדים בקנה מידה של הדמות, הבגד הנגרר בגודל קבוע: המידה שנראית מתאימה איננה המידה הנכונה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:78,93 (בשלב הפתילות אין בגד על המסך לגרור, רק שני לוחות) | still:phone/05-play-early.jpg (אריחים בלי שמות)" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h159/act-lishkot3.js:84 (רק מילה שדועכת ב-1.4 שניות וצליל thud; הבגד חוזר לאריח) | code:src/game/h139/act3d.js:151" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:92 (האריח חוזר מיד, אפשר לגרור שוב)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h159/m-lishkot3.js:115-125 (אין שעון; טעויות מורידות מ-40 ל-20 ל-10, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:76-86 (תמיד יש אריח או בגד בלוי לגרור; שחרור מחוץ לדמות חוזר בשקט)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg | code:src/game/h159/act-lishkot3.js:128 (העמודות מימין לשמאל לפי סדר ההוראה)" },
+        { "test_he": "גופן 12px ומעלה בנייד, טקסט חיוני 16px", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (ההוראה הארוכה מתכווצת לכ-13px) | measure:profiles.phone.hud.smallEssentialText (עד כאן בנוי המשחק 11px, תוויות הסרגל 10.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט לבן על פס כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:107-108,120-125 (קו מנוקד וצורות, לא צבע בלבד)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הבזק זהב של X.quick נראה רק בווידאו" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:84-88 (משפטים ענייניים, בלי ילדותיות)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (אבנט, מגבעת, כתונת בטקסט; האריחים בלי שם) | code:src/game/h159/act-lishkot3.js:85,88 (פתילות, מבלאי, בגד בלוי)" },
+        { "test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מניפולציה", "result": "pass", "evidence": "code:src/game/h159/act-lishkot3.js:67-129" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הקווים המנוקדים מטעים: הבגד שנראה מתאים הוא במידה הלא נכונה",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:98-99 (גובה הדמות בטלפון 150px בלבד)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:111-116 (הקווים: מכנסיים 0.3 מגובה הדמות, כ-35 עד 45px)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:120-125 (הבגד הנגרר: מכנסיים 44/56/68px קבוע, בלי קשר לדמות)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ההוראה אומרת להתאים לקווים המנוקדים. בטלפון הבגד הקטן תמיד נראה הכי מתאים, ובמחשב הגדול. למשל מגבעת צריכה תמיד מידה בינונית, אבל הקטנה נראית מתאימה. הילד עושה בדיוק מה שאמרו לו ומקבל קטן מדי או גדול מדי, ולא מבין למה. נשאר רק לנחש עד שמצליחים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לצייר את הבגד הנגרר באותו קנה מידה של הדמות (garbExt ולא garbShape), כך שהמידה הנכונה ממלאת את הקווים בדיוק והאחרות קצרות או ארוכות בעין.",
+      "retest_he": "בטלפון 800×360 ובמחשב: לכל כהן ולכל בגד, לגרור את שלוש המידות מעל הדמות ולצלם. רק הנכונה ממלאת את המנוקד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מלבישים צללית שטוחה בחלון צד, ולא את הכהן שבעולם",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg (מדרגות ריקות, צללית שחורה במסגרת, 12 אריחים בצד)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:91,101-104 (הדמות מצוירת בדו־ממד על שכבת הקנבס)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:74 (נבנה כהן תלת־ממדי ועמוד מדידה, אך לא נראים בפריים)" }
+      ],
+      "child_impact_he": "הילד לא רואה כהן אמיתי ולא לשכה. הוא גורר אייקונים מרשת כפתורים אל בובת נייר שחורה. זה מרגיש כמו טופס, לא כמו להלביש כהן במקדש.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h159/kit159.js:26 (stationAct) + src/game/h139/act3d.js:153 (שכבת קנבס על כל המסך)",
+      "fix_he": "להלביש את הכהן התלת־ממדי במקום: מצלמה שמכוונת אליו, הבגדים על מתלה או שולחן בעולם, הבגד נצמד לגוף בגרירה. כלל 20: נוגעים בעולם, אין כפתורים בצד.",
+      "retest_he": "צילום ממשחק בטלפון: הכהן התלת־ממדי בפריים, לפחות 30% מהרוחב, והבגדים כחפצים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראה של 15 מילים שמתכווצת לכ-13px, ואין יד־רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:88" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (פס ברוחב 520px, הטקסט מוקטן כדי להיכנס)" },
+        { "type": "code", "ref": "src/game/h159/kit159.js:37 (אין A.hand)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יקרא שורה צפופה וקטנה של 15 מילים. בלי יד שמדגימה גרירה, הוא יקיש על אריח ויחכה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h159/kit159.js:37; src/game/h139/act3d.js:177",
+      "fix_he": "שורה של עד 5 מילים לכל צעד (למשל: גררו מכנסיים לכהן), ויד 👆 שמדגימה גרירה מאריח אל הדמות ונעלמת אחרי ההצלחה הראשונה.",
+      "retest_he": "צילום פתיחת המשחקון בטלפון: שורה קצרה בגופן 16px ומעלה, ויד־רמז שזזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעות במידה נראית רק כמילה שדועכת, והגוף לא מראה מה קרה",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:84 (pop של גדול מדי: נגרר, ואז הבגד חוזר לאריח)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151 (המילה נעלמת אחרי 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:84 (שחרור מחוץ לתיבת הדמות: return בלי צליל ובלי מילה)" }
+      ],
+      "child_impact_he": "הבגד קופץ חזרה, נשמע צליל עמום, ומילה קטנה נעלמת. הילד לא רואה את הכתונת נגררת על הרצפה או קצרה מדי, ולא יודע אם לקחת גדול יותר או קטן יותר. שחרור קצת מחוץ לדמות לא עושה כלום ולא אומר כלום.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להשאיר את הבגד הלא נכון על הדמות לרגע: ארוך שנגרר על הרצפה, קצר שחושף את הקווים; חץ למעלה או למטה לעבר המידה הבאה. בשחרור מחוץ לדמות, הבגד מחליק חזרה באיטיות.",
+      "retest_he": "רצף פריימים סביב גרירת מידה שגויה: הבגד נראה על הגוף לפחות חצי שנייה, וברור לאיזה כיוון לתקן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הפתילות: הקשה בכל מקום מתחילה גרירה, וצד המסך מחליט",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:78 (כל נגיעה במסך תופסת את הבגד הבלוי)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:85 (ימין = פתילות, שמאל = פח, לפי מקום השחרור בלבד)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:93-94 (אין בגד על המסך עד שנוגעים)" }
+      ],
+      "child_impact_he": "אין מה לראות ומה להרים. נגיעה מקרית בצד שמאל נחשבת טעות ומורידה ניקוד. הקשה בצד ימין מצליחה בלי לגרור כלום.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "להציג את הבגד הבלוי כחפץ ליד הכהן; גרירה מתחילה רק ממנו; ההחלטה רק כשמשחררים בתוך הסל או הפח.",
+      "retest_he": "בטלפון: הקשה בצד ימין בלי גרירה לא מסיימת; גרירה מהבגד לסל מסיימת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שמות הבגדים רק בטקסט, והאריחים בלי שם",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:88,92 (ההוראה מונה ארבעה שמות; האריחים רק צורות)" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:85,88 (פתילות, מבלאי, בגד בלוי)" }
+      ],
+      "child_impact_he": "ילד לא יודע מה זה אבנט או מגבעת, ואיזה מהאריחים הוא מה. הוא לא יכול לבצע לפי הסדר שבהוראה בלי לנחש. גם פתילות ומבלאי לא מוכרות.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שם קצר מעל כל עמודה, ובגד הבא מואר בעמודה שלו. בשלב הפתילות: תמונה קטנה של פתילה בוערת על הסל.",
+      "retest_he": "צילום בטלפון: לכל עמודה שם קריא בגופן 14px ומעלה, והעמודה הבאה מודגשת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כהן בבגד קרוע: הבגד הקרוע לא מופיע אף פעם",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg (המלביש · כהן בבגד קרוע)" },
+        { "type": "code", "ref": "src/game/h159/m-lishkot3.js:104 (torn נקבע ולא נקרא באקט)" }
+      ],
+      "child_impact_he": "מבטיחים סיפור (כהן עם בגד קרוע) ומקבלים צללית שחורה בלי בגדים. אין סיבה מובנת למה מלבישים מההתחלה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בפתיחה להראות את הכהן בבגד הקרוע ואת הקרע, ואז להפשיט ולהלביש.",
+      "retest_he": "צילום רגע הכניסה: הקרע נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירה ארוכה באגודל ימין מהפינה אל הדמות בצד שמאל",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:98,128 (הדמות ב-x 60-230, האריחים ב-x 510-780)" },
+        { "type": "guess", "ref": "נוחות האגודל בטלפון אמיתי" }
+      ],
+      "child_impact_he": "כל בגד דורש גרירה של חצי מסך. ביד קטנה, בטלפון לרוחב, האגודל לא מגיע או שהטלפון זז; הילד יעבור לאצבע של היד השנייה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לקרב את הבגדים אל הכהן (מתלה ממש לידו), או שיד שמאל תקבל את הבגד ויד ימין תבחר.",
+      "retest_he": "בטלפון אמיתי, ילד בן 9: להלביש כהן שלם בלי לשנות אחיזה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט חיוני קטן מ-16px בטלפון, ובסרגל העליון 10.5px ומרווחים של 2px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText: עד כאן בנוי המשחק 11px; תוויות הסרגל 10.5px" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: צוותים/מסך הבית overlap=true; מרווחים 2px" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:177 (ההוראה מתכווצת לכ-13px)" }
+      ],
+      "child_impact_he": "ילד בן 9 לא קורא אותיות של 10-13px על טלפון. נגיעה בסרגל העליון עלולה לפתוח מסך אחר ולצאת מהמשחקון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (gm-db, gm-pill) + src/game/h139/act3d.js:177",
+      "fix_he": "בטלפון: טקסט הוראה 16px; להסתיר את תוויות הסרגל ואת פס עד כאן בנוי המשחק בזמן משחקון; מרווח 8px בין כפתורים.",
+      "retest_he": "מדידת HUD בטלפון ובגודל 640×360 בתוך המשחקון: אין טקסט חיוני מתחת ל-16px ואין חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס מפתחים עד כאן בנוי המשחק נשאר מעל ההוראה בזמן המשחקון",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls: gm-pill attn jobs" }
+      ],
+      "child_impact_he": "שני פסים צמודים בראש המסך; הראשון, שמדבר על שלב אחר, מושך את העין לפני ההוראה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js (gm-pill jobs)",
+      "fix_he": "להסתיר את הפס בזמן משחקון.",
+      "retest_he": "צילום משחקון בטלפון: רק פס הוראה אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "האריחים צפופים: מרווח 6px במקום 8px",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h159/act-lishkot3.js:128" } ],
+      "child_impact_he": "אצבע עבה תופסת לפעמים את המידה הסמוכה, והטעות נספרת לילד.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "מרווח 10px בין האריחים.",
+      "retest_he": "מדידת הקופסאות בטלפון: מרווח 8px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סמל המשימה הוא קימונו יפני 👘",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.controls: tw-goal text=👘" },
+        { "type": "code", "ref": "src/game/h159/plan159.js:31" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "הסמל הראשון שהילד רואה הוא בגד יפני ורוד, לא בגד כהונה לבן.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "סמל מצויר של כתונת לבנה עם אבנט.",
+      "retest_he": "צילום הפתיחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכנסיים על הגוף הם מלבן אחד, לא כמו באריח",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h159/act-lishkot3.js:119 מול :122" }
+      ],
+      "child_impact_he": "גוררים שני מכנסיים צרים ומקבלים על הגוף ריבוע לבן; לא ברור שזה אותו בגד.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לצייר את הבגד על הגוף באותה צורה שבאריח.",
+      "retest_he": "צילום אחרי הנחת מכנסיים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "ניסיון חוזר מיידי ובלי עונש קשה: הבגד חוזר לאריח, אין שעון, טעות מורידה רק מ-40 ל-20 (m-lishkot3.js:115-125). סדר העמודות מימין לשמאל תואם לסדר ההלבשה.",
+    "worst": "הקווים המנוקדים, הדבר היחיד שאמור להראות לילד איזו מידה לקחת, לא באותו קנה מידה כמו הבגדים. ילד שעושה בדיוק מה שנאמר נכשל, ומקבל רק מילה שדועכת. בטלפון הבגד הקטן תמיד נראה נכון.",
+    "prototype": "כל המשחקון הוא שכבת ציור דו־ממדית: צללית שחורה במסגרת ורשת של 12 אריחים בצד, מעל מדרגות ריקות. הכהן התלת־ממדי והעמוד שנבנו לא נראים. שלב הפתילות הוא שני לוחות טקסט בלי חפץ.",
+    "needs_live": [
+      "נוחות גרירה באגודל ימין מהפינה אל הדמות בטלפון אמיתי",
+      "צביטה ושתי אצבעות בתוך המשחקון (נבדק רק בהליכה)",
+      "האם ילד בן 9 מבין בלי הסבר מה לגרור ובאיזה סדר",
+      "תזמון ונראות של מילות הטעות ושל הבזק הזהב",
+      "רמות 2 ו-3 (לא צולמו: row time budget) ומצבי קצה (דולגו)",
+      "הרובוט לא ביצע קלט במשחקון (play.events ריק), כך שרגע הכישלון לא צולם"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המכניקה: בגד גדול מדי נגרר, קטן מדי לא מגיע, ובגד כהונה לפי מידתו; המגבעת במידה אחת לכולם",
+      "rule_or_source": "קוד m-lishkot3.js:10-12 מצטט יומא כג ע\"ב ורמב\"ם כלי המקדש ח, ד; המגבעת במידה אחת (m-lishkot3.js:107) בלי מקור. כלל 37: כל טענה עם מקור",
+      "verified": false
+    },
+    {
+      "claim_he": "סמל 👘 (קימונו) לבגדי כהונה",
+      "rule_or_source": "כלל 37 (נאמנות); אין מקור לבגד צבעוני, בגדי כהן הדיוט לבנים",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון הוא הלבשת צללית שחורה דו־ממדית מרשת של 12 אריחים בצד, לא הכהן שבעולם. הקווים המנוקדים שאמורים להראות את המידה לא באותו קנה מידה כמו הבגדים, ולכן ילד שמציית להוראה נכשל ומקבל רק מילה שדועכת. ההוראה ארוכה וקטנה ואין יד־רמז; לא מאושר."
+}

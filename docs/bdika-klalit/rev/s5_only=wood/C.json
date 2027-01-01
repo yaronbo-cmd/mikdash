@@ -1,0 +1,570 @@
+{
+ "row": "s5:only=wood",
+ "reviewer": "C",
+ "itemType": "skill",
+ "scores": {
+  "1": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "השחקן שולט במשתנה אמיתי (זווית גלגול, מקום הקשה, מקום חיתוך) והתוצאה משתנה",
+     "result": "pass",
+     "evidence": "code:src/game/h130/wood.js:191-201; code:src/game/h130/model.js:344-404"
+    },
+    {
+     "test_he": "המטרה מובנת תוך 5 שניות",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood.js:373 (ציטוט המקור 6.5 שניות, ההוראה רק אחריו); still:phone/05-play-wood1.jpg"
+    },
+    {
+     "test_he": "יש במה להשתפר והניקוד משקף דיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h130/model.js:407,67 (40/20/10 לכל העבודה); code:src/game/h130/model.js:303 RIGHT 0.3–1.2"
+    },
+    {
+     "test_he": "ניסיון נוסף בלי ניווט",
+     "result": "unknown",
+     "evidence": "guess: לא צולמה כניסה חוזרת"
+    },
+    {
+     "test_he": "אין זמן מת וחזרות מיותרות",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood.js:55,153-163,362 (הבול מתגלגל פנימה כ-2.4–5 ש' לכל בול, הקלט נעול)"
+    },
+    {
+     "test_he": "הצלחה בכישור ולא במזל או בהמתנה",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood.js:198,245-247 (המשחק מכריז 'נמצא!' כשהנקב מול המצלמה, השחקן לא צריך לזהות)"
+    }
+   ]
+  },
+  "2": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "תגובה ראשונית תוך 100ms",
+     "result": "unknown",
+     "evidence": "code:src/game/h130/wood.js:223-233 (אבק, רעד וצליל באותו handler); measure:profiles.pc.eventLog.inputs[1].firstFeedback.dGameMs=1707 (גרירה, רובוט)"
+    },
+    {
+     "test_he": "אין נעילת קלט שהמכניקה לא מחייבת",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood.js:153,184 (A.busy בזמן גלגול הבול פנימה)"
+    },
+    {
+     "test_he": "הצלחה בשני ערוצים לפחות",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:880-903 (הבזק, מילה, צליל, רטט); measure:profiles.pc.play.events 'quick נקי!'"
+    },
+    {
+     "test_he": "'מושלם' נבדל מ'טוב'",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood.js:273,293-294 (כל החלטה נכונה וכל חיתוך בחלון = אותה מילה)"
+    },
+    {
+     "test_he": "מסך מלא רק בסוף משחקון מושלם",
+     "result": "pass",
+     "evidence": "still:pc/19-burst-end-1.jpg; code:src/game/h109/director.js:1022-1024"
+    },
+    {
+     "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה",
+     "result": "unknown",
+     "evidence": "code:src/game/h109/director.js:899 (מילה 640ms, מורחקת מדמויות בלבד)"
+    }
+   ]
+  },
+  "3": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "לחפץ הפעיל נפח ומראה תלת־ממדי אמין וחומר מזוהה",
+     "result": "fail",
+     "evidence": "still:pc/09-play-mid.jpg (צינור חום חלק, בלי קליפה וסדקים); code:src/game/h130/wood3d.js:122-143"
+    },
+    {
+     "test_he": "עץ נבדל מאבן ומתכת",
+     "result": "pass",
+     "evidence": "still:pc/09-play-mid.jpg; still:pc/20-burst-end-2.jpg"
+    },
+    {
+     "test_he": "אפס נכסי placeholder",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood3d.js:49-54 (חמורי עץ מקופסאות); still:pc/20-burst-end-2.jpg (חמורים נראים כשני מקלות, משטחים שקופים על הרצפה)"
+    },
+    {
+     "test_he": "הצללית מזוהה ב-800×360",
+     "result": "fail",
+     "evidence": "still:phone/08-end-budget.jpg (בול ההמתנה נראה מונח מעל הבול הפעיל, שני בולים אחד על השני)"
+    },
+    {
+     "test_he": "דמויות בתנוחת עבודה ליד החפץ ואנימציית עבודה בקוד",
+     "result": "fail",
+     "evidence": "still:pc/09-play-mid.jpg (הכהן עומד עם פטיש מורד); code:src/game/h130/wood.js:232 (תנועה רק ברגע הקשה); code:src/game/h130/wood.js:117 (הכהן השני: role hammer)"
+    }
+   ]
+  },
+  "8": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)",
+     "result": "pass",
+     "evidence": "code:src/game/h130/model.js:310-333 (רמה 2 קליפה+הקשה, רמה 3 חיתוך)"
+    },
+    {
+     "test_he": "רמות 2 ו-3 נראות בצילום",
+     "result": "unknown",
+     "evidence": "measure:levels=[] (רק wood1 צולם)"
+    },
+    {
+     "test_he": "המיומנות החדשה נחוצה באמת",
+     "result": "fail",
+     "evidence": "code:src/game/h130/model.js:370-372 (ההחלטה לפי wormy בלבד); code:src/game/h130/wood.js:230 ('חלול!' מגלה את התשובה, הקילוף מיותר)"
+    },
+    {
+     "test_he": "העזרה יורדת",
+     "result": "pass",
+     "evidence": "code:src/game/h130/wood.js:327 (יד מונפשת רק ברמה 1)"
+    },
+    {
+     "test_he": "כמות לפי האיפיון",
+     "result": "fail",
+     "evidence": "code:src/game/h130/model.js:322-326 (6 בולים ברמה 2; האיפיון: 8)"
+    },
+    {
+     "test_he": "אין קיר קושי",
+     "result": "unknown",
+     "evidence": "guess: דורש בדיקה חיה"
+    }
+   ]
+  },
+  "11": {
+   "score": 6,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "צליל למגע",
+     "result": "pass",
+     "evidence": "code:src/game/h130/wood.js:231 (נקישה: חלול גבוה, מלא עמוק); code:src/game/h129/sound129.js:41"
+    },
+    {
+     "test_he": "צליל להצלחה",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:881 ('perfect' עולה ברצף) + wood.js:293"
+    },
+    {
+     "test_he": "צליל ייחודי למושלם",
+     "result": "fail",
+     "evidence": "code:src/game/h109/director.js:881 (אותו צליל להצלחה ולמושלם בצעד)"
+    },
+    {
+     "test_he": "צליל לטעות",
+     "result": "fail",
+     "evidence": "code:src/game/h130/wood.js:295 (בול נקי שנזרק: רק שורת טקסט); נגוע בערימה: crack בלבד wood.js:308"
+    },
+    {
+     "test_he": "צליל לסיום",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:1022 (perfectScreen/תוצאה)"
+    },
+    {
+     "test_he": "אין הצטברות",
+     "result": "pass",
+     "evidence": "code:src/game/h109/director.js:883 (רבע שנייה בין מילים); sound129.js:40 scrape רציף אחד"
+    },
+    {
+     "test_he": "יש השתקה",
+     "result": "pass",
+     "evidence": "code:src/game/h129/sound129.js:15,56"
+    }
+   ]
+  },
+  "14": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "סיבה מהותית לביקור חוזר (רמה עולה)",
+     "result": "pass",
+     "evidence": "code:src/game/h130/model.js:522 (wood1→wood3); code:src/game/h109/director.js REP"
+    },
+    {
+     "test_he": "שיא אישי או שיפור נראה",
+     "result": "fail",
+     "evidence": "code:src/game/h130/model.js:407 (ניקוד 40/20/10 בלבד, אין שיא)"
+    },
+    {
+     "test_he": "תוצאה שנשארת בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h130/wood3d.js:178-195; still:pc/20-burst-end-2.jpg (ערימה נקייה)"
+    },
+    {
+     "test_he": "לא אותה חוויה בדיוק",
+     "result": "fail",
+     "evidence": "code:src/game/h130/model.js:319-333; code:src/game/h130/wood.js:89 (אותם בולים באותו סדר בכל פעם)"
+    }
+   ]
+  }
+ },
+ "findings": [
+  {
+   "title_he": "המשחק מוצא את הנקבים במקום הילד: 'נמצא!' קופץ ברגע שנקב מול המצלמה",
+   "dim": 1,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:198,245-247"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:342"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood3d.js:79-81 (גולות ההטעיה ברמה 1 לא משנות כלום)"
+    }
+   ],
+   "child_impact_he": "הילד מגלגל עד שקופצת מילה. אם קפצה: שמאלה. אם לא: ימינה. אין 'עין של בלש', והבול עם הגולות לא מטעה אף אחד.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "לא להכריז על נקב שנראה. 'נמצא!' רק אחרי שהילד מקיש על הנקב עצמו או אחרי ההחלטה. להוסיף גולות וסימני הטעיה ברמה 1.",
+   "retest_he": "רמה 1: גלגול מלא בלי הקשה לא מוציא שום מילה; בול 1c נבדל רק בעין.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמה 2 הקילוף מיותר: 'חלול!' כבר אומר שהבול נגוע",
+   "dim": 8,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:230,234"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:370-372"
+    }
+   ],
+   "child_impact_he": "הילד מקיש לאורך הבול; שמע 'חלול!' זורק, לא שמע מכניס. המיומנות החדשה של הרמה לא נדרשת.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להפריד: חלול יכול להיות גם רקב יבש בלי תולעת, ורק קילוף מכריע. או: ניקוד מלא רק למי שקילף וראה.",
+   "retest_he": "רמה 2 בלי קילוף לא מגיעה ל'מהודר'.",
+   "needs_live": false
+  },
+  {
+   "title_he": "זמן מת בין בולים: הצוות מגלגל כל בול פנימה והקלט נעול",
+   "dim": 1,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:55,153-163,184"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:297 (עוד שנייה לבול שעף לערימה)"
+    }
+   ],
+   "child_impact_he": "כ-4–5 שניות המתנה לכל אחד מ-6 הבולים; הילד מחכה ולא עובד.",
+   "systemic": false,
+   "layer": "other",
+   "shared_code": null,
+   "fix_he": "בול הבא כבר מוכן על החמורים השניים, או מתגלגל תוך שנייה; לאפשר להתחיל לגלגל בזמן הכניסה.",
+   "retest_he": "מדידת זמן מהחלטה ועד שהבול הבא מקבל קלט: פחות משנייה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אין ניקוד בזמן המשחק: הקפסולה נשארת 0, והציון הוא 40/20/10 לכל העבודה",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/12-burst-hit-2.jpg (★ 0 אחרי החלטה נכונה)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:407,67"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js (אין קריאה ל-X.hit)"
+    }
+   ],
+   "child_impact_he": "אין מספר שעף ואין ניקוד שעולה בהחלטה טובה (כלל 51). טעות אחת או חמש: אותו ציון.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h109/director.js:598 (hit)",
+   "fix_he": "X.hit לכל החלטה נכונה, ניקוד לפי דיוק החיתוך ולפי מספר הפעולות שנדרשו.",
+   "retest_he": "בכל החלטה נכונה הקפסולה עולה תוך 100ms.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין הבדל בין טוב למושלם בצעד: כל חיתוך בחלון של 0.9 אמה הוא 'חיתוך מדויק!'",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:303 (RIGHT 0.3–1.2)"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:273,293-294"
+    }
+   ],
+   "child_impact_he": "חיתוך מרושל וחיתוך צמוד מקבלים אותה חגיגה; אין סיבה להתאמץ.",
+   "systemic": true,
+   "layer": "feedback",
+   "shared_code": "src/game/h109/director.js:877 (quick בלי דרגות)",
+   "fix_he": "שתי דרגות: 'חיתוך מדויק!' רק ברבע הקרוב של החלון, 'כשר' לשאר.",
+   "retest_he": "חיתוך ב-1.1 אמה ובו-0.4 אמה נותנים תגובה שונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בול נקי שנזרק: בלי צליל ובלי סימן בעולם, רק שורת טקסט",
+   "dim": 2,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:295"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:374"
+    }
+   ],
+   "child_impact_he": "הילד טעה ולא מרגיש; השורה בתחתית קלה לפספס.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "צליל טעות, הבול מסומן כנקי בערימת הפסולים, ומלאי העצים יורד בעיניים.",
+   "retest_he": "זריקת בול 1a: צליל טעות וסימן בעולם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הבול נראה כצינור חום חלק, והחמורים והערימות פשוטים מדי",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/09-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/20-burst-end-2.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood3d.js:122-143,49-54"
+    }
+   ],
+   "child_impact_he": "החפץ שבמרכז המסך לא נראה כמו עץ עם קליפה, סדקים וקצוות מנוסרים; זה מה שהילד בוהה בו כל הזמן.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h130/wood3d.js:122",
+   "fix_he": "מודל בול אמיתי (קליפה עבה עם בליטות, ענפים קטומים, טבעות שנה בקצה) וחמורי עץ עם קורה; ערימה שנראית כמו ערימה.",
+   "retest_he": "צילום 1600×900 ו-800×360: הבול מזוהה כעץ עם קליפה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הבול הבא בערימת ההמתנה נראה מונח בדיוק מעל הבול הפעיל",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/09-play-mid.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "phone/08-end-budget.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:54,129"
+    }
+   ],
+   "child_impact_he": "נראה כמו שני בולים אחד על השני; ילד ינסה לגלגל את העליון ולא יקרה כלום.",
+   "systemic": false,
+   "layer": "camera",
+   "shared_code": null,
+   "fix_he": "להזיז את ערימת ההמתנה הצידה או להוריד אותה מתחת לקו הראייה בצילום הקרוב.",
+   "retest_he": "צילום near: אין בול אחר שנוגע בצללית הבול הפעיל.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צורות שקופות וכתמים שטוחים על הרצפה בצילום הרחב",
+   "dim": 3,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/12-burst-hit-2.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/20-burst-end-2.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/09-play-mid.jpg (רוחות רפאים מאחורי הכהן השני)"
+    }
+   ],
+   "child_impact_he": "הלשכה נראית לא גמורה: צורות חצי שקופות ומשטחים חיוורים בלי משמעות.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": "src/game/h128/figgate.js (חשד)",
+   "fix_he": "לזהות מה הן (שער הדמויות או נכסי שלב אחר) ולהסתיר אותן בתוך הלשכה.",
+   "retest_he": "צילום רחב בלי צורות שקופות.",
+   "needs_live": false
+  },
+  {
+   "title_he": "הכהן עומד עם הפטיש מורד, ותנועת עבודה רק ברגע הקשה; סגנון הכהן שונה מהצוות",
+   "dim": 3,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/09-play-mid.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:232"
+    }
+   ],
+   "child_impact_he": "הכהן נראה כמו צופה ולא כמו מי שבודק את העץ.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": null,
+   "fix_he": "תנוחת עבודה רציפה: רכון לבול, פטיש מורם, גלגול ביד.",
+   "retest_he": "בכל צילום של המשחקון הכהן בתנוחת עבודה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "אותם בולים באותו סדר בכל משחק",
+   "dim": 14,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:319-333"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:89"
+    }
+   ],
+   "child_impact_he": "בפעם השנייה הילד זוכר שהשני והרביעי נגועים ולא צריך לבדוק.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "מאגר מקרים קבוע לכל כתובת אבל סדר וזוג מקרים שמתחלפים בביקור חוזר.",
+   "retest_he": "שני ביקורים ב-wood1: הסדר שונה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ברמה 2 שישה בולים ולא שמונה כמו באיפיון המאושר",
+   "dim": 8,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/model.js:322-326"
+    },
+    {
+     "type": "code",
+     "ref": "docs/specs/shlav-05-hadash-he.md:147"
+    }
+   ],
+   "child_impact_he": "פחות עבודה ממה שאושר.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "להוסיף שני בולים או לאשר שינוי.",
+   "retest_he": "ספירת בולים ברמה 2.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ההוראה מגיעה רק אחרי 6.5 שניות של ציטוט מקור ארוך",
+   "dim": 1,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:373"
+    },
+    {
+     "type": "still",
+     "ref": "phone/05-play-wood1.jpg"
+    }
+   ],
+   "child_impact_he": "הילד רואה חומת טקסט על הבול ולא יודע מה לעשות.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/h109/director.js:571",
+   "fix_he": "הוראה קצרה מיד; הציטוט בכרטיס הסיום (כבר שם).",
+   "retest_he": "צילום ב-2 שניות: שורת ההוראה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "צלילים מושאלים מאתר האבן: גרירת ספסל אבן לגלגול, בד לקילוף",
+   "dim": 11,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h129/sound129.js:3-7,40,52"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h130/wood.js:198,238"
+    }
+   ],
+   "child_impact_he": "גלגול עץ נשמע כמו אבן נגררת, קילוף קליפה נשמע כמו בד.",
+   "systemic": true,
+   "layer": "sound",
+   "shared_code": "src/game/h129/sound129.js:13",
+   "fix_he": "צלילי עץ: גלגול עמום, קליפה נקרעת.",
+   "retest_he": "האזנה חיה.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "ההקשה: חלול נשמע גבוה, מלא עמוק, והבול רועד ומשיר אבק, כך שאפשר לשחק בלי קול; ובול נגוע בערימה נבקע מול העיניים ונשאר בעולם.",
+  "worst": "המשחק עושה את הבלשות במקום הילד: 'נמצא!' קופץ לבד בגלגול, ו'חלול!' מכריע את רמה 2, כך שההחלטה כמעט אוטומטית.",
+  "prototype": "הבול כצינור חלק, חמורי עץ מקופסאות, ערימה של שלושה בולים, צורות שקופות על הרצפה, וניקוד 40/20/10 בלי ניקוד בזמן המשחק.",
+  "needs_live": [
+   "האם ילד מוצא נקב בעין בגודל 800×360",
+   "תחושת הגלגול והמשקל בנשיאה",
+   "משך ההמתנה בין בולים",
+   "עוצמת והבחנה בין נקישה חלולה למלאה",
+   "האם ילד רוצה לשחק שוב",
+   "רמות 2 ו-3 לא צולמו"
+  ]
+ },
+ "sources_flags": [
+  {
+   "claim_he": "ברמה 3 חותכים את הקצה הנגוע והשאר 'ניצל' לעצי המערכה. צריך מקור שעץ שנמצאה בו תולעת כשר אחרי חיתוך.",
+   "rule_or_source": "\"וכל עץ שנמצא בו תולעת, פסול מעל גבי המזבח\" (מידות ב, ה); כלל 37: כל טענה עם מקור",
+   "verified": false
+  },
+  {
+   "claim_he": "המשנה אומרת שהבודקים הם כהנים בעלי מומין; השחקן הוא הכהן הראשי של המשחק. כדאי לבדוק שזה מוצג כהמחשה.",
+   "rule_or_source": "\"ששם הכהנים בעלי מומין מתליעין העצים\" (מידות ב, ה)",
+   "verified": false
+  }
+ ],
+ "approve": false,
+ "summary_he": "הרעיון טוב והמכניקה בנויה (גלגול, הקשה, קילוף, חיתוך, החלטה), אבל המשחק מכריז לבד על הנקבים ועל החלול, כך שהבלשות כמעט נעלמת והרמות לא באמת דורשות את המיומנות החדשה. המראה של הבול והלשכה עדיין אבטיפוס, אין ניקוד בזמן המשחק ואין הבדל בין טוב למושלם. לא מאושר."
+}

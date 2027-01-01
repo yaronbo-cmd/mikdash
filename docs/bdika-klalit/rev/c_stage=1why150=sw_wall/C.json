@@ -1,0 +1,124 @@
+{
+  "row": "c:stage=1why150=sw:wall",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (במסך ניהול: החלטה אמיתית ולא רק קריאה)", "result": "fail", "evidence": "code:src/game/nihul150/flags3d.js:246 — רק שני כפתורים: 'צא לבקוע אבן' או 'לא עכשיו'; אין שתי דרכים לשחרר את החסם" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/02-ready.jpg — שם האתר, ✗ אחד מודגש בכתום עם 'מי משחרר?', וכפתור צהוב אחד" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "na", "evidence": "code:src/game/nihul150/flags3d.js:235 — מסך מידע, אין ניקוד" },
+        { "test_he": "ניסיון נוסף בלי ניווט (מהחסם אל העבודה בשתי נגיעות, §3.12)", "result": "unknown", "evidence": "measure:profiles.pc.play.screen.decision.change — אחרי 'צא לבקוע אבן' המצלמה לא זזה (cam.pos זהה בכל הצילומים); code:src/game/h109/director.js:1087 — מחוץ ל-walk goKind רק קורא goTo()" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:241 — רק החסם הראשון מוצג, השאר מקופלים ל'ואחרי זה עוד דבר אחד'" },
+        { "test_he": "המצב שהדגל מראה אמין", "result": "fail", "evidence": "code:src/game/nihul150/model.js:220 — '? \"ready\" : \"ready\"': החומה מסומנת 'אפשר לעבוד' גם כשהבמאי לא פתח עבודת חומה (canK לא נבדק בפועל)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=7; phone=98 (צליל tap); code:src/game/nihul150/flags3d.js:46 קפיץ .94" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.interactive=2, אין נעילה" },
+        { "test_he": "הצלחה (לחיצה על 'צא') בשני ערוצים לפחות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstStateChange=null; still:pc/09-hit.jpg — אותו מבט, אותה שורת רמז; רק צליל tap כללי" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "code:src/game/nihul150/flags3d.js:221-247 — אין ביצוע" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:148-163 — החזרה מהמשחקון: שורת 'אפשר לעבוד!' קטנה וקפיצת דגל, לא מסך מלא" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "pass", "evidence": "still:pc/02-ready.jpg — הכרטיס במרכז, 430px, נסגר מיד בלחיצה" }
+      ] },
+    "3": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי (הדגל)", "result": "fail", "evidence": "code:src/game/nihul150/flags3d.js:90-104 — בסיס גליל, מוט גליל, בד = PlaneGeometry עם אימוג'י מצויר בקנבס, חותם = BoxGeometry; הדגל לא מופיע באף צילום" },
+        { "test_he": "חומרים נבדלים", "result": "unknown", "evidence": "code:src/game/nihul150/flags3d.js:69 — עץ/זהב/אבן מוגדרים, אין צילום" },
+        { "test_he": "אפס נכסי placeholder בכרטיס", "result": "pass", "evidence": "still:phone/02-ready.jpg — כרטיס כחול עם מסגרת עבה, כפתורים בסגנון Brawl, ✓ ירוק/✗ כתום/i" },
+        { "test_he": "הצללית/הנושא מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/02-ready.jpg — החומה בדרום־מערב לא נראית בכלל: הכרטיס יושב על מבט מעומעם של יתדות וסלע, בלי תמונה או אייקון של החומה" },
+        { "test_he": "דמויות בתנוחת עבודה", "result": "na", "evidence": "מסך DOM בלי דמויות" }
+      ] },
+    "8": { "score": null, "na_reason_he": "מסך הסבר של דגל: אין רמות. הרמות שייכות למשחקון שהכפתור מוביל אליו.", "tests": [] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל לפתיחת המסך", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:233 swoosh; measure:profiles.pc.eventLog.sounds — swoosh ב-tGame 3795" },
+        { "test_he": "צליל ייחודי לפעולה המרכזית ('צא לעבודה')", "result": "fail", "evidence": "code:src/game/nihul150/flags3d.js:228 — אותו 'tap' לכל כפתור, כולל 'לא עכשיו'" },
+        { "test_he": "צליל לתוצאה (האתר השתחרר)", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:161 — starPop / seal בדומינו" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:150 — אותה הודעה לא חוזרת תוך 8 שניות" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess — דרך ערכת הבסיס base141, לא נבדק כאן" }
+      ] },
+    "14": { "score": null, "na_reason_he": "מסך עזר שמסביר חסם; הסיבה לחזור היא העבודה בעולם, לא המסך. נבדק ברמת המשפחה.", "tests": [] }
+  },
+  "findings": [
+    {
+      "title_he": "אין החלטה אמיתית: קריאה וכפתור אחד",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/flags3d.js:246" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "הילד קורא 'הסלע עוד לא נבקע' ויש לו רק 'צא' או 'לא עכשיו'. אין כאן תכנון, אין מחיר ואין בחירה. האיפיון (§4) אומר שהקושי בניהול הוא התכנון.",
+      "systemic": true, "layer": "other", "shared_code": "src/game/nihul150/model.js:236-238",
+      "fix_he": "כשאתר תקוע, להציע 2–3 דרכים עם מחיר גלוי: לבקוע בעצמך, לממן משמרת שתכין, או אתר פתוח אחר. כך יש החלטה.",
+      "retest_he": "לפתוח #why150=sw:wall ולבדוק שיש לפחות שתי דרכים שונות לשחרר את החסם, כל אחת עם תוצאה אחרת בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתור 'צא לבקוע אבן' לא הזיז כלום",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.inputs[0].firstStateChange=null" }, { "type": "measure", "ref": "profiles.pc.stills[*].cam.pos=[43.27,-25.47,-393.15] לפני ואחרי" }, { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "code", "ref": "src/game/h109/director.js:1087" }, { "type": "code", "ref": "src/game/nihul150/flags3d.js:221" } ],
+      "child_impact_he": "הילד לוחץ על הכפתור הצהוב, הכרטיס נעלם ושום דבר לא קורה: אותו מבט, אותה שורה. openWhy לא בודק את מצב המשחק, ובזמן סרט goKind רק קורא goTo.",
+      "systemic": false, "layer": "other", "shared_code": "src/game/h109/director.js:1086-1092",
+      "fix_he": "לא לפתוח את הכרטיס מחוץ ל-walk (או לחכות לסוף הסרט). אחרי 'צא' להראות טיסת מצלמה אל האתר וסימון עליו.",
+      "retest_he": "בהליכה חופשית: נגיעה בדגל, 'צא', ולוודא בצילום שהמצלמה עפה אל הסלע והמשחקון נפתח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "דגל החומה ירוק 'אפשר לעבוד' גם כשאין עבודת חומה פתוחה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/model.js:220" } ],
+      "child_impact_he": "ההשוואה נותנת 'ready' בשני הענפים. אם יש אבן בערימה אבל הבמאי לא פתח חומה, הדגל אומר 'אפשר לעבוד' והכפתור מוביל למקום אחר (השערה לגבי מה שהילד רואה).",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "הענף השני צריך להיות 'free' עם סיבה, כמו בשאר האתרים.",
+      "retest_he": "מצב שמור עם ערימה בחומה כשהחומה לא פתוחה אצל הבמאי: הדגל לא ירוק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החומה עצמה לא נראית: כרטיס טקסט על עולם מעומעם",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "pc/02-ready.jpg" } ],
+      "child_impact_he": "כתוב 'החומה בדרום־מערב', אבל מאחור יש יתדות וסלע מעומעמים. אין תמונה של החומה ואין סימון עליה. האיפיון (§10) דורש לכל מסך 'רגע מרכזי אחד'.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/nihul150/flags3d.js:33-34",
+      "fix_he": "לכוון את המצלמה אל האתר התקוע מאחורי הכרטיס, להאיר את הסלע שחוסם, ולשים אייקון קטן של החפץ בשורת ה-✗.",
+      "retest_he": "צילום 800×360 עם הכרטיס פתוח: האתר והחסם נראים מאחוריו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הדגל בנוי מפרימיטיבים ואימוג'י, ולא צולם",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/flags3d.js:90-104" } ],
+      "child_impact_he": "גליל, מוט, מישור עם אימוג'י מצויר וקופסה מתחת לחותם. אין צילום של הדגל, ולכן לא S1. ייתכן שזה נראה כמו סמן ולא כמו דגל של אתר בנייה.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/nihul150/flags3d.js:86-110",
+      "fix_he": "מודל דגל אמיתי (בד עם קפלים ושוליים, מוט עץ עם טקסטורה, בסיס אבנים), סמל מצויר במקום אימוג'י של המערכת.",
+      "retest_he": "צילום מקרוב ומרחוק של דגל בכל אחד מ-5 המצבים, במחשב ובטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התג 'חסרה אבן' והחסם 'הסלע עוד לא נבקע' אומרים שני דברים שונים",
+      "dim": 1, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/nihul150/model.js:220" }, { "type": "code", "ref": "src/game/nihul150/flags3d.js:16" } ],
+      "child_impact_he": "בכותרת כתוב 'חסרה אבן', בשורה 'הסלע עוד לא נבקע' ובכפתור 'צא לבקוע אבן'. שלושה ניסוחים לאותו חסם. ילד בן 8 עלול לחפש אבן ולא את הסלע.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "התג יבוא מהחסם הראשון ('הסלע חוסם'), והכפתור ישתמש באותו פועל ('צא לבקוע את הסלע').",
+      "retest_he": "לקרוא את שלוש השורות: אותו שם עצם ואותו פועל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל לכל כפתור",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/nihul150/flags3d.js:228" } ],
+      "child_impact_he": "'צא לעבודה' ו'לא עכשיו' נשמעים אותו דבר. היציאה לעבודה לא מרגישה כמו התחלה.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/nihul150/flags3d.js:228",
+      "fix_he": "צליל יציאה עולה ל'צא', צליל סגירה רך ל'לא עכשיו'.",
+      "retest_he": "יומן צלילים: שני שמות שונים לשני הכפתורים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "רעיון 'חסם אחד בכל פעם' עם 'מי משחרר?' וכפתור אחד צהוב ברור. ילד מבין מה תקוע תוך שניות (phone/02-ready.jpg).",
+    "worst": "אין החלטה: רק לקרוא וללחוץ 'צא'. בצילום הלחיצה לא הזיזה את המצלמה ולא שינתה כלום.",
+    "prototype": "הכרטיס צף על עולם מעומעם בלי להראות את החומה. הדגל בקוד בנוי מגלילים ומישור עם אימוג'י.",
+    "needs_live": ["טיסת המצלמה אחרי 'צא' בהליכה חופשית (לא בסרט הפתיחה)", "דומינו הדגלים בחזרה מהמשחקון: קצב, צליל ותחושה", "איך הדגל נראה מרחוק ומקרוב, ב-5 המצבים", "האם ילד בן 8 מבין את שרשרת ✓/✗ בלי הסבר", "עוצמת הצלילים"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך הסבר ברור וקריא: החסם הראשון מודגש ויש כפתור אחד לעבודה. אבל אין בו החלטה אמיתית, החומה עצמה לא נראית, ובצילום הלחיצה על 'צא' לא הובילה לשום מקום. יש גם באג בקוד: החומה מסומנת 'אפשר לעבוד' בשני הענפים."
+}

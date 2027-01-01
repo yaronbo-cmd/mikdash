@@ -1,0 +1,185 @@
+{
+  "row": "ulam:stage=1daily",
+  "reviewer": "B",
+  "itemType": "hall",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (שחק, ימים, שתף, חזרה)", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0] (לחיצה על שחק → צליל ui אחרי 9ms) | still:pc/07-play-early.jpg" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (זהה ל-02: המסך לא משתנה) | code:src/game/ulam/daily/view.js (אין מאזין wheel)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.moved=0 | code:src/game/ulam/index.js, hall.js, daily/view.js (אין contextmenu preventDefault; יש רק ב-chafira/view.js:726)" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc חזרה, Enter שחק, חיצים בין ימים)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/01-open.jpg (פריסת טלפון מוגדלת; 40% התחתונים של המסך ריקים) | code:src/game/ulam/kit.js:117 fitScale לפי 844×390" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך DOM דו־ממדי בלי מצלמה; העולם מושהה מתחת לאולם (main.js:897, B.hold). אין מצלמה לבדוק. חוסר הזום מול כלל 53 נרשם כממצא לבעל המשחק.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "na", "evidence": "still:pc/03-wheel-out.jpg | code:src/game/ulam/index.js:116 (B.hold(true))" },
+        { "test_he": "אחרי זום המטרה בפריים, אין חיתוך", "result": "na", "evidence": "code:src/game/ulam/kit.js:124 (שכבה fixed inset:0 z-index 9000)" },
+        { "test_he": "החפץ הפעיל בגודל מספיק, הכוהן לא מסתיר", "result": "na", "evidence": "still:pc/01-open.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע; משיכה לאחור בסוף יחידה", "result": "na", "evidence": "guess" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/ulam/daily/index.js:1-17 (עוטף; המכניקה במשחקים הפנימיים שנבדקים בשורות שלהם)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/ulam/daily/index.js:1-17" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code:src/game/ulam/daily/index.js:1-17" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/ulam/daily/index.js:59-60 (שלב 3 שהצליח כש-done=0 מחזיר 'ok' ומסמן את שלב 1) | code:src/game/ulam/model.js:267,295 (שוב על שלב קל אחרי ★★★ = 'perfect': רצף ומכוש)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/01-open.jpg (מסך סגול מלא, אין עולם) | code:src/game/ulam/kit.js:124 | code:src/game/ulam/index.js:188" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/ulam/daily/index.js:16 (המודול לא בונה דבר בעולם)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/ulam/daily/index.js:122 (אין כלים תלת־ממדיים; השורש מתרוקן ב-finally)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/ulam/daily/index.js:55 (יציאה = quit, המצב והניסיונות לא משתנים) | code:src/game/ulam/index.js:215-221" },
+        { "test_he": "ההתקדמות נשמרת", "result": "pass", "evidence": "code:src/game/ulam/index.js:206,225,231 (tries + best.daily + B.persist לפני השרשרת)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/ulam/model.js:259 (ledger מונע נקודות כפולות) אבל model.js:267,295 (רצף ומכוש מכל 'שוב' אחרי ★★★)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "measure:bursts={} (אין רצף פריימים)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא מכפילות", "result": "pass", "evidence": "code:src/game/ulam/index.js:163 (running מונע הרצה כפולה)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" },
+        { "test_he": "אין תגמול כפול / מצב שבור", "result": "fail", "evidence": "code:src/game/ulam/daily/index.js:59-60 | code:src/game/ulam/model.js:267,295" },
+        { "test_he": "המסך עקבי עם רשימת המשחקים", "result": "fail", "evidence": "still:pc/01-open.jpg (שלב 2: 'בינוני · שלב 9' בלי שם משחק, תג 'טעימה:' ריק) | code:src/game/ulam/daily/view.js:16,19 (חסרים arba, maalot)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "קישור ישיר פותח את שלושת השלבים, והצלחה בשלב מאוחר מסמנת את שלב 1 כאילו שוחק",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg (0/3 ובכל זאת 'שחק' על בינוני וקשה)" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:112 (playable = ... || ctx.direct)" },
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:43-48 stepToRun (direct פותח כל שלב)" },
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:59-60 (done לא עולה, אבל grade = GRADES[max(1,0)] = 'ok')" },
+        { "type": "code", "ref": "src/game/ulam/index.js:117,171-172 (direct נשאר כל עוד האולם פתוח; done נגזר מ-best.daily)" }
+      ],
+      "child_impact_he": "ילד שנכנס מקישור (#daily) משחק ישר את הקשה. אם הצליח, שלב 1 מקבל ✓ ו-100 נקודות בלי ששיחק אותו, ובשיתוף כתוב '✓ 0'. התוצאה של האתגר לא משקפת מה הוא עשה.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "מצב בדיקה (direct) לא ייכנס ל-settle: או שהריצה לא נשמרת, או ש-outcome מחזיר grade רק כש-step === done. done יחושב מהשלבים שהושלמו בפועל.",
+      "retest_he": "פותחים #stage=1#daily3 בשמירה חדשה, מצליחים בשלב 3: best.daily נשאר ריק ושלב 1 לא מסומן ✓.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'שוב' על השלב הקל אחרי ★★★ נספר כ'מושלם': מאריך את הרצף ונותן מכושים",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:60 (שלב שהושלם ומצליח שוב → GRADES[done] = 'perfect' כש-done=3)" },
+        { "type": "code", "ref": "src/game/ulam/model.js:267 (perfect → streak+1)" },
+        { "type": "code", "ref": "src/game/ulam/model.js:245 (רצף 3 → פי 2 על התשלום הבא בכל משחק)" },
+        { "type": "code", "ref": "src/game/ulam/model.js:295 (daily ב-PICK_GAMES → מכוש, עד 2 ביום)" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:120 (כפתור 'שוב' על שלב שהושלם)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר: אחרי שסיים את האתגר, הוא משחק שוב את השיר הקל 'עד הסוף' שלוש פעמים ומקבל רצף ×2 ושני מכושים, ואז מנצל אותם במשחק אחר. הניקוד לא משקף מיומנות.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": "src/game/ulam/model.js:267",
+      "fix_he": "ריצה חוזרת של שלב שהושלם תחזיר את הציון של המשחק הפנימי מול הדרישה של השלב (או 'ok'), לא את ציון היום. או: settle לא מעדכן רצף ומכושים עבור daily כשאין שיפור.",
+      "retest_he": "אחרי ★★★, שלוש פעמים 'שוב' על שלב 1: u.streak ו-u.picks לא משתנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שם המשחק חסר בשלב של 'מרוץ המעלות' ו'ארבע בנדבך'; בשיתוף נכתב undefined",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg (שלב בינוני: 'שלב 9' בלי שם, תג 'טעימה:' ריק)" },
+        { "type": "measure", "ref": "profiles.pc.dom.texts: 'טעימה:' בלי שם; 'בינוני' · 'שלב 9'" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:16,19 (GAME_HE ו-GAME_SHORT מקומיים בלי arba ו-maalot)" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:115-116,176 (שורת השלב, התג, וטקסט השיתוף)" }
+      ],
+      "child_impact_he": "הילד רואה שלב 'בינוני · שלב 9' ולא יודע איזה משחק זה. כשהוא משתף, החבר מקבל שורה עם 'undefined'. נראה שבור.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "view.js ייבא את GAME_HE מ-daily/index.js או מ-model.js (טבלה אחת), ויוסיף GAME_SHORT לשני המשחקים. בדיקה אוטומטית: לכל משחק ב-G11 יש שם בכל הטבלאות.",
+      "retest_he": "פותחים את האתגר ביום שיש בו maalot או arba: השם מופיע בכרטיס, בתג הטעימה ובטקסט השיתוף.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אולם המשחקים הוא מסך נפרד מהעולם, בלי זום החוצה",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (גלגלת: אין שינוי)" },
+        { "type": "code", "ref": "src/game/ulam/kit.js:124 (.u142 fixed inset:0 z-index:9000)" },
+        { "type": "code", "ref": "src/game/ulam/index.js:116,188 (העולם מושהה, שכבת ריצה z-index 9500)" }
+      ],
+      "child_impact_he": "הילד יוצא מהר הבית למסך סגול של תפריט. אין עולם מאחור, אין זום, ואין קשר בין האתגר לבניין. זה מנוגד לכללים 1, 2 ו-53 (עולם אחד, תחנה בעולם, זום בכל משחקון).",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/ulam/index.js:112",
+      "fix_he": "החלטה של בעל המשחק: אם האולם מותר כמסך נפרד, לרשום חריגה מכללים 1/53. אחרת: רקע של העולם המושהה מאחורי האולם, וגלגלת/צביטה שמורידות את האולם ומראות את ההר.",
+      "retest_he": "גלגלת החוצה במסך האתגר: רואים את ההר; חזרה מחזירה לאותו מסך בלי לאבד מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת במסך האתגר, וכפתור ימני פותח את תפריט הדפדפן",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys[arrows|wasd|space|escape].reacted=false" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js, src/game/ulam/hall.js, src/game/ulam/index.js (אין keydown ואין contextmenu)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לחזור או Enter כדי לשחק, ולא קורה כלום. כפתור ימני פותח תפריט של כרום מעל המשחק.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/ulam/index.js:109",
+      "fix_he": "בשכבת האולם: Esc = חזרה, Enter = 'שחק' של השלב הבא, חיצים = ימים; preventDefault על contextmenu בתוך .u142.",
+      "retest_he": "במחשב: Esc חוזר לאולם, Enter מפעיל את השלב הבא, כפתור ימני לא פותח תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב זו פריסת טלפון מוגדלת: חצי המסך התחתון ריק",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/01-open.jpg (התוכן נגמר בערך בגובה 545 מתוך 900)" },
+        { "type": "code", "ref": "src/game/ulam/kit.js:117 (fitScale לפי 844×390, תקרה 1.6)" }
+      ],
+      "child_impact_he": "ב-1600×900 נראה כמו אפליקציה על מסך גדול: כפתורים ענקיים למעלה ושטח ריק למטה. לא מרגיש כמו משחק מחשב.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ulam/kit.js:117",
+      "fix_he": "פריסה למסך רחב: יישור אנכי למרכז או שימוש בגובה (לוח השבוע והשלבים גבוהים יותר), תצוגה מקדימה של המשחק בשטח הריק.",
+      "retest_he": "צילום ב-1600×900 וב-1920×1080: אין רצועה ריקה מעל 20% מהגובה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השמירה מסודרת: התשלום נשמר לפני השרשרת עם runId ב-ledger (model.js:259), יציאה באמצע לא נוגעת במצב, ואין שגיאות קונסול.",
+    "worst": "חשבון השלבים ניתן לעקיפה: קישור ישיר מסמן שלב שלא שוחק, ו'שוב' אחרי ★★★ מייצר 'מושלם' שמגדיל רצף ומכושים. בנוסף שלב 2 של היום מוצג בלי שם משחק.",
+    "prototype": "מסך תפריט סגול בפריסת טלפון, מנותק מהעולם, בלי מקלדת ובלי זום. במחשב חצי מסך ריק.",
+    "needs_live": [
+      "מעבר יום ב-04:00 כשמסך האתגר פתוח",
+      "רענון באמצע שלב וכניסה חוזרת (הרובוט דילג על מצבי הקצה)",
+      "האם כפתור ימני באמת פותח תפריט דפדפן מעל האולם",
+      "שיתוף במחשב (clipboard) ובאנדרואיד (navigator.share)",
+      "ריצה שלמה של שלב בעכבר: הרובוט נתקע בכרטיס הפתיחה של שיר הלויים ולא שיחק"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "אתגר היום הוא מסך תפריט שעוטף משחקי אולם אחרים. השמירה בסיסית תקינה, אבל אפשר לקבל ✓ על שלב שלא שוחק דרך קישור ישיר ולצבור רצף ומכושים בלי מיומנות. במחשב אין מקלדת, אין זום, והמסך מנותק מהעולם; שלב 2 של היום מוצג בלי שם משחק."
+}

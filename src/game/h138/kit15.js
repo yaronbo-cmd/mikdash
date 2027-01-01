@@ -21,7 +21,7 @@ export function overlayAct(m, X, viewOf, o = {}) {
       get muted() { try { return !!(X.sfx && X.sfx.muted); } catch (e) { return false; } },
     });
     try { X.kohen(false); } catch (e) { /* */ }
-    try { X.line(''); } catch (e) { /* */ }
+    try { X.line(o.line || '', 7000); } catch (e) { /* */ }
     if (o.three) { try { A.three = o.three(X, lv); } catch (e) { console.error('[h138] 3d', e && e.message); A.three = null; } }
     A.view = viewOf(A.SC, lv, {
       three: A.three,

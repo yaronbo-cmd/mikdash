@@ -1,0 +1,236 @@
+{
+  "row": "ulam:stage=1maalot",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו, בלי כפתורי צד (ג'ויסטיק צף בכל מקום; רק כפתור השהיה)", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:203-212 | still:phone/06-play-early.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:59 (כפתור 'הבנתי!' 46px בגובה 360) | measure:profiles.phone.hud.smallTargets ➜ 44x44 | measure:profiles.phone.hud.tightGaps level buttons gap 7.4" },
+        { "test_he": "מה שזז עוקב אחרי האצבע (ידית הג'ויסטיק נגררת עם האצבע, המרכז נמשך אחריה)", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:213-218" },
+        { "test_he": "צביטה (אצבע שנייה) לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:207 (if (joy) return)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:220-224, :248" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:9-11, :454 (ג'ויסטיק בכל מקום, המצלמה דוחפת את הכהן הרחק מהאגודל)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "unknown", "evidence": "still:phone/08-end-budget.jpg (לוח המרוץ בראש המסך; בזמן טיפוס הגרם נמצא למעלה, לא צולם)" }
+      ]
+    },
+    "7": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:382 (6 מילים) | code:src/game/ulam/maalot/view.js:25 (כרטיס של כ-25 מילים ועוד הערה) | still:phone/05-play-intro.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:250, :378 | still:phone/06-play-early.jpg" },
+        { "test_he": "ההדגמה זהה למכניקה (גרירה)", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:379-381" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-play-early.jpg, phone/08-end-budget.jpg, pc/08-play-early.jpg (אין גרם מעלות ואין שער בפריים, אין חץ אליהם) | code:src/game/ulam/maalot/view.js:67-73" },
+        { "test_he": "הרמז לא חוזר אחרי שהילד יודע", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:104, :196 (moved מתאפס בכל ניסיון חוזר)" }
+      ]
+    },
+    "9": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן (נתקעת בלי אבנים)", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:159 (באנר 'אין אבנים! רדו לאסוף עוד', רעידה, צליל, רטט), :406 ('!' מעל הכהן), :300-303 (מעלות בתשלום מסומנות)" },
+        { "test_he": "חסימה בידי יריב מוסברת", "result": "fail", "evidence": "code:src/game/ulam/maalot/model.js:218-220 (מצב 'lock' חוסם בלי אירוע, בלי צליל ובלי סימון)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:184, :206 (אפשר לדלג), src/game/ulam/chain.js:100 (כפתור 'שוב!' גדול)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:426 ('נסו שוב: זה בחינם'); אין טיימר בקוד; המרוץ מול יריבים מוגדר באפיון §0" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/ulam/maalot/model.js:132 (אבנים חוזרות כל 2.5 שניות), :234-239 (אפשר לרדת מהמעלה)" },
+        { "test_he": "רגע הכישלון צולם", "result": "unknown", "evidence": "measure:profiles.phone.play.events=[] timedOut=true (הרובוט לא שיחק; אין צילום של היתקעות או הפסד)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-early.jpg, phone/05-play-intro.jpg" },
+        { "test_he": "גופן 12px ומעלה, מידע חיוני 16px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/ulam/maalot/view.js:415-416 (שורת המטרה 13px ויורדת עד 9.5px), :349 (לוח 15px), :382 (רמז 15px), :59 (כרטיס 14px, הערה 12px) | measure:profiles.phone.hud.smallText 'עוד 200 לכסף' 10.2px, תיאורי הדרגות 12px" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/08-end-budget.jpg" },
+        { "test_he": "לא רק צבע (צבע + צורה לכל כהן)", "result": "pass", "evidence": "still:phone/06-play-early.jpg (ריבועים כחולים מול עיגולים אדומים) | code:src/game/ulam/maalot/view.js:25" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:20, :405 (הבזק שער 500ms, מכבד reduced-motion)" },
+        { "test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/06-play-early.jpg (שתי שורות על הלוח חופפות בזמן המעבר) | measure:profiles.phone.dom.controls 29,30 off-screen | still:phone/01-open.jpg" }
+      ]
+    },
+    "15": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/05-play-intro.jpg, phone/08-end-budget.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/ulam/maalot/levels.js:133 ('12 מעלות החיל'), view.js:25 ('משנה מידות', 'המחשה'), levels.js:121 (אין כרטיס ליריב 'האוסף' וסמל הסל שלו) | still:phone/06-play-early.jpg" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/maalot/view.js:425-426" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בפתיחה לא רואים לאן הולכים: אין גרם מעלות ואין שער בפריים, ואין חץ אליהם",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "still", "ref": "phone/08-end-budget.jpg" },
+        { "type": "still", "ref": "pc/08-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:67-73 (המצלמה על הכהן, הקדמה רק בתנועה)" },
+        { "type": "code", "ref": "src/game/ulam/maalot/levels.js:23 (שלב 1: רחבה בגובה 20, הכהנים מתחילים בתחתית)" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה אבנים ושני כהנים, והלוח כותב 'עוד 12 מעלות לשער', אבל אין מעלות ואין שער על המסך. הוא אוסף ומסתובב בלי לדעת לאן לעלות, עד שיראה את היריב הולך למעלה. האפיון (§3.2) דורש שהמצלמה תראה תמיד את הגרם הקרוב.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בפתיחה: מעבר מצלמה קצר מהשער למטה אל הכהן, וחץ קצה קבוע אל הגרם הקרוב כשהוא מחוץ למסך (כמו חצי היריבים).",
+      "retest_he": "צילום ב-800×360 שנייה אחרי 'הבנתי!': רואים גרם מעלות או חץ אליו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס הפתיחה הוא חומת טקסט עם מונחים לפני המגע הראשון",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-intro.jpg" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:25, :59" }
+      ],
+      "child_impact_he": "שלוש שורות של 14px ועוד הערה על 'משנה מידות' ו'המחשה'. ילד לוחץ 'הבנתי!' בלי לקרוא, ונכנס בלי לדעת שאוספים רק את הריבועים הכחולים ושכל מעלה עולה אבן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/maalot/view.js:254-263 (אותו מנגנון כרטיסים בכל משחקי האולם)",
+      "fix_he": "כרטיס של שורה אחת ('ריבוע כחול = מעלה אחת') עם אנימציה קטנה של איסוף ועלייה; ההערה על המקור עוברת לסוף השלב.",
+      "retest_he": "ספירת מילים בכרטיס (עד 8) ובדיקה חיה: ילד אוסף ריבוע כחול ראשון בתוך 5 שניות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "טקסט חיוני קטן מ-16px בטלפון, ושורת המטרה מתכווצת עד 9.5px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:415-416" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:349, :382, :59" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallText: 'עוד 200 לכסף' 10.2px; תיאורי רגיל/טוב/מושלם 12px" }
+      ],
+      "child_impact_he": "המטרה (מה לעשות ומה זה 'טוב') כתובה באותיות קטנות שנעלמות אחרי 2 שניות. ילד בטלפון קטן לא מספיק לקרוא אותה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:524-527 (מסך השלבים של האולם)",
+      "fix_he": "שורת מטרה 16px לפחות ובלי הקטנה אוטומטית (לקצר את הנוסח במקום); תיאורי הדרגות במסך האולם 14px ומעלה.",
+      "retest_he": "מדידת DOM וקנבס ב-800×360 וב-640×360: אין טקסט חיוני מתחת ל-16px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מעלה שיריב עומד מעליה חוסמת בשקט, בלי הסבר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/model.js:218-220 (מצב 'lock': blocked בלי אירוע)" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:152-172 (אין טיפול ב-lock)" }
+      ],
+      "child_impact_he": "משלב 2 ואילך הילד דוחף למעלה, יש לו אבנים, והכהן פשוט לא זז. בלי צליל, בלי סימן. זה נראה כמו באג, והילד לא מבין שצריך לעבור לגרם אחר.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אירוע 'חסום' עם מנעול קטן על המעלה, צליל קצר וטקסט 'תפוס! לכו לגרם אחר', וחץ לגרם הפנוי הקרוב.",
+      "retest_he": "שלב 4, יריב מעל המעלה: לוחצים למעלה ורואים סימון חסימה בתוך 100ms.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב ההוראה אומרת 'גררו באצבע', המקשים לא מוסברים, והרמז זעיר",
+      "dim": 7, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:382 (15px בלי הגדלה), :225-229 (חצים/WASD)" }
+      ],
+      "child_impact_he": "ילד בעכבר מקבל הוראה של מגע, באותיות קטנות בתחתית מסך גדול, ולא יודע שאפשר ללכת בחצים.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "במחשב (hover:hover): 'גררו בעכבר או לחצו על החצים', מוגדל לפי U.",
+      "retest_he": "צילום 1600×900: ההוראה מזכירה עכבר/מקשים וגדולה מ-20px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמז הגרירה חוזר בכל ניסיון חוזר",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/ulam/maalot/view.js:104, :196, :378" } ],
+      "child_impact_he": "ילד שכבר משחק טוב רואה שוב ושוב 'גררו באצבע' בכל 'שוב!'. זה מרגיש ילדותי.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "לשמור 'hintSeen' בשמירה של האולם ולהציג את הרמז רק בפעם הראשונה (או אחרי 5 שניות בלי תזוזה).",
+      "retest_he": "שלב 1, 'שוב!' אחרי הפסד: הרמז לא מופיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברגע ההפסד לא אומרים למה, ואובדן 'טוב' בהיתקעות הראשונה לא נאמר",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:425-426 ('יריב הגיע ראשון' / 'נסו שוב: זה בחינם')" },
+        { "type": "code", "ref": "src/game/ulam/maalot/model.js:220, :442 (stuckEver מוריד ל'רגיל' לתמיד)" }
+      ],
+      "child_impact_he": "הילד מפסיד ולא יודע מה לשפר (אספתי מעט? נתקעתי? נדחפתי?). והוא לא יודע שהיתקעות אחת כבר מחקה לו את 'טוב'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "שורת סיבה אחת בסוף ('נתקעת 2 פעמים בלי אבנים'), ובבאנר ההיתקעות הראשונה: 'טוב' נמחק, בסמל קטן.",
+      "retest_he": "הפסד מכוון בשלב 1: מופיעה סיבה אחת בשורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך השלבים: כפתור חזרה 44px, רווח 7.4px בין שלבים, כפתור 'הבנתי!' 46px",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: ➜ [16,7,44,44]" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: gap 7.4" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:59 (min-height 46px כשהגובה עד 400)" }
+      ],
+      "child_impact_he": "אגודל של ילד לוחץ לפעמים על שלב שכן או מפספס את החזרה. לא חמור, אבל מורגש.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:524",
+      "fix_he": "חזרה 48px, רווח 8px, כפתורי כרטיס 48px גם בגובה 360.",
+      "retest_he": "מדידת DOM ב-800×360: אין יעד מתחת ל-48px ואין רווח מתחת ל-8px.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ב-800×360 שלבים 29–30 חתוכים בתחתית, וב-640×360 כולם נכנסים",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg" },
+        { "type": "still", "ref": "phone640/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.phone.dom.controls: '29','30' flags off-screen" }
+      ],
+      "child_impact_he": "בטלפון רחב השורה האחרונה חצי חתוכה ונראית שבורה; לא ברור שאפשר לגלול.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/hall.js:333-334",
+      "fix_he": "לחשב את גודל הכפתור לפי הגובה הפנוי (כמו ב-640), או 6 בשורה בכל רוחב.",
+      "retest_he": "צילום 800×360: כל 30 השלבים בפריים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בפתיחה שתי שורות חופפות על לוח המרוץ",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:350-351" }
+      ],
+      "child_impact_he": "בשנייה הראשונה 'שלב 1: הרחבה' מודפס על 'קומה 1 מתוך 1' באותו מקום, ונראה כמו בלגן.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "החלפה ולא מעבר: קודם שם השלב, ורק אחרי שהוא נעלם, שורת הקומה.",
+      "retest_he": "רצף פריימים בשנייה הראשונה: אין פריים עם שני הטקסטים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'מעלות החיל', 'משנה מידות', 'המחשה', סמל הסל של היריב",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/maalot/levels.js:133" },
+        { "type": "code", "ref": "src/game/ulam/maalot/view.js:25" },
+        { "type": "code", "ref": "src/game/ulam/maalot/levels.js:121 (אין כרטיס ל'האוסף')" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה 'חיל' או 'המחשה', ולא יודע מה אומר הסל מעל ראש היריב.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "בשער בסוף השלב: תמונה קטנה של החיל והמעלות עם משפט אחד; סמל הסל מוסבר במילה אחת ליד היריב בשלב 1.",
+      "retest_he": "קריאה של כל טקסט בשלב 1: כל מונח מופיע עם תמונה או הסבר של עד 6 מילים.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "השליטה פשוטה ונכונה לילדים: ג'ויסטיק צף בכל מקום, אצבע שנייה לא מפריעה, שחרור עוצר, ורמז גרירה שמדגים את התנועה ונעלם במגע הראשון. ההיתקעות בלי אבנים מקבלת תגובה ברורה (באנר, '!', רעידה, צליל), וזהות הכהן היא צבע וגם צורה.",
+    "worst": "10 השניות הראשונות: כרטיס ארוך עם מונחים, ואז רחבה בלי מעלות ובלי שער על המסך. הילד לא רואה לאן הוא רץ. ובשלבים הבאים, מעלה תפוסה חוסמת בשקט.",
+    "prototype": "הכול דו־ממדי ושטוח (קנבס), במסך נפרד מהעולם; הטקסטים הקטנים, הרמז הזעיר במחשב והשורות החופפות בלוח מרגישים לא גמורים.",
+    "needs_live": [
+      "האם ילד בן 9 מבין בלי עזרה לאסוף רק ריבועים כחולים ולעלות במעלות",
+      "נוחות הג'ויסטיק הצף באגודל בטלפון קטן, ודיוק העלייה על גרם צר",
+      "רגע ההיתקעות והרגע של ההפסד: לא צולמו (הרובוט לא שיחק, play.events ריק)",
+      "קריאות שורת המטרה של 13px שנעלמת אחרי 2 שניות",
+      "תסכול מיריבים שלוקחים מעלות ומפילים אבנים",
+      "עוצמת הצלילים והרטט בטלפון אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מרוץ של כהנים שדוחפים זה את זה ומפילים אבנים במעלות המקדש. במשנה מסופר שכהנים רצו בכבש, אחד דחף את חברו ושבר את רגלו, ובית הדין ביטל את המרוץ. כדאי לבדוק אם המשחק לא מציג כמותר מנהג שבוטל בגלל סכנה.",
+      "rule_or_source": "משנה יומא ב, ב ('ודחף אחד מהן את חברו ונפל ונשברה רגלו... התקינו שלא יהיו תורמין את המזבח אלא בפייס')",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחק אולם דו־ממדי עם שליטה טובה למגע (ג'ויסטיק צף, בלי כפתורי צד) ותגובה ברורה להיתקעות. אבל בפתיחה הילד לא רואה את המעלות ואת השער, הכרטיס ארוך ומלא מונחים, טקסט חיוני קטן מ-16px, ומעלה תפוסה חוסמת בלי הסבר. הרובוט לא שיחק, ולכן רגע הכישלון נבדק רק מהקוד."
+}

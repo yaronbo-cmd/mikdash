@@ -1,0 +1,102 @@
+{
+  "row": "s13:sharsheret1", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירת יד למעלה, שחרור תופס)", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט שיחק דרך A.feed ולא בעכבר); code:src/game/h136/sharsheret.js:88-118" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=5.89; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.turnDeg=24.7; code:src/game/h109/director.js:338 (contextmenu נחסם)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false); code:src/game/h109/director.js:399 (Esc רק במבט העל)" },
+        { "test_he": "שתי ידיים בעכבר אחד (רמות 2-3: להרגיע ביד האוחזת בזמן שהיד השנייה באוויר)", "result": "fail", "evidence": "code:src/game/h113/acts.js:53 (מצביע ראשי אחד לעכבר); code:src/game/h136/sharsheret.js:94-95" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר / נראה כמשחק מחשב", "result": "unknown", "evidence": "measure:profiles.pc.hud.smallText (כפתורי הסרגל העליון 10.5px); לא צולם חלון בגודל אחר במחשב" }
+      ] },
+    "6": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true" },
+        { "test_he": "זום החוצה בצביטה (נייד)", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.moved=0; code:src/game/h136/sharsheret.js:207 holds() אמת לכל אצבע → code:src/game/h109/director.js:426 חוסם צביטה" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים ולא קיר בלבד", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (קיר ותקרה בלבד, בלי הכהן והשרשראות)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (טבעות שתי הידיים נראות משני צדי הגוף)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:161-162 (קפואה כשאצבע על המסך)" },
+        { "test_he": "מבט ימין (אגודל/כפתור ימני) בזמן המשחקון", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[drag-right-half].moved=0; code:src/game/h136/sharsheret.js:206 wants() תמיד אמת. במחשב הכפתור הימני עובד" },
+        { "test_he": "משיכה לאחור בסוף יחידה שמראה את מה שנעשה בעולם", "result": "fail", "evidence": "still:phone/26-end-budget.jpg, burst-end-phone.jpg פריימים 6-8 (מבט מהרצפה אל קיר ותקרה); code:src/game/h136/sharsheret.js:147" }
+      ] },
+    "10": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "pass", "evidence": "still:pc/02-ready.jpg (ידיים על השרשראות, השרשראות מתנדנדות איתו code:src/game/h136/world.js:255)" },
+        { "test_he": "משקל מורגש (מטוטלת, איחור)", "result": "unknown", "evidence": "code:src/game/h136/sharsheret-model.js:96-99 (מטוטלת קיימת); תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h136/sharsheret-model.js:34-35,66,77 (ברמה 1 הדחיפה 0.01 והסטה 0.02 לא מגיעות לסף 0.1: כל תפיסה זהב; התפיסה הראשונה תמיד זהב); measure:profiles.pc.play.scriptLog steps=gggggg amp=0.008" },
+        { "test_he": "ניצול: הקשות אקראיות וגרירה מחוץ לאזור לא נותנות ניקוד", "result": "pass", "evidence": "measure:exploit.attempts[spam-taps].gained=false, [drag-outside].gained=false" },
+        { "test_he": "ביטול מגע באמצע לא נותן הצלחה", "result": "fail", "evidence": "measure:exploit.attempts[cancel-mid-action].delta.score=40, hits=1; code:src/game/h136/sharsheret.js:204" }
+      ] },
+    "12": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם (האולם, השרשראות מהתקרה)", "result": "pass", "evidence": "still:pc/01-open.jpg; code:src/game/h136/sharsheret.js:226 (עמדה מספר הכתובות)" },
+        { "test_he": "מה שנעשה נשאר ונראה: העטרות שנראו מוארות בעולם", "result": "pass", "evidence": "code:src/game/h136/world.js:170 (lit לפי M.st.crowns); code:src/game/h136/sharsheret.js:134" },
+        { "test_he": "נשאר אחרי טעינה מחדש", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].progressKept=false — אבל הקישור #sharsheret1 מוחק את השמירה בכל טעינה, אז אי אפשר להבחין" },
+        { "test_he": "כלל 69: הפיגום והכלים יורדים בסוף", "result": "pass", "evidence": "code:src/game/h136/sharsheret.js:40-43,214 (הפיגום בתוך root ומוסר ב-end); still:phone/26-end-budget.jpg (אין פיגום)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h136/sharsheret-model.js:174-175 (טעינה מחזירה לתחתית; נשמרים רק לב וחוליות מעוכות)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].doubled=false; edge.cases[rapid-taps].delta.score=0" }
+      ] },
+    "16": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא מכפילות", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0, stuck.pointersStillDown=0; still:phone/28-edge-rapid-taps.jpg" },
+        { "test_he": "עזיבה/ביטול באמצע גרירה לא משאירים מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; edge.cases[cancel-mid-drag] כנ\"ל" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true" },
+        { "test_he": "ביטול מערכת לא נותן ניקוד", "result": "fail", "evidence": "measure:exploit.anyGain=true (cancel-mid-action +40)" },
+        { "test_he": "רמות 2 ו-3 נבדקו", "result": "unknown", "evidence": "measure:levels[].skipped=\"row time budget\"" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "בנייד אין זום החוצה בצביטה ואין מבט באגודל ימין בתוך המשחקון", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.moved=0; [drag-right-half].moved=0" },
+                    { "type": "code", "ref": "src/game/h136/sharsheret.js:206-207 (wants תמיד אמת, holds אמת לכל אצבע שנגעה)" },
+                    { "type": "code", "ref": "src/game/h109/director.js:426 (צביטה מתחילה רק כש-holds שקר)" } ],
+      "child_impact_he": "ילד בטלפון לא יכול להרים את המבט ולראות איפה הוא בעולם. כל אצבע שנוגעת נתפסת כיד, ואין דרך החוצה חוץ מתפריט.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:426", "fix_he": "holds() יחזיר אמת רק כשאצבע באמת אוחזת יד (role up/hold), ושתי אצבעות שנסגרות יהיו צביטה. wants() יחזיר שקר לגרירה בחצי הימני הרחוק מהידיים.", "retest_he": "צביטה ב-800×360 בזמן טיפוס ולמעלה: המצלמה מתרחקת ואז חוזרת לאותה עמדה.", "needs_live": false },
+    { "title_he": "גלגלת החוצה מראה קיר בלבד, בלי הכהן והשרשראות", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].after.look.u=0.6" } ],
+      "child_impact_he": "גלגול אחד-שניים והמסך מלא קיר וקורה. הילד לא רואה את עצמו ולא את העולם, ומופיע 'המשחק ממתין'.", "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/look.js:9", "fix_he": "מסלול זום החוצה של המשחקון הזה יוצא דרך פתח האולם או מתחת לכהן, כך שהשרשראות והכהן תמיד בפריים.", "retest_he": "שלושה גלגולים החוצה: הכהן והשרשראות נראים בכל פריים.", "needs_live": false },
+    { "title_he": "סוף המשחקון: מבט מהרצפה אל קיר, לא משיכה לאחור שמראה את מה שהושג", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/26-end-budget.jpg" }, { "type": "still", "ref": "burst-end-phone.jpg (פריימים 6-8)" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:147" } ],
+      "child_impact_he": "אחרי המסך המוזהב הילד רואה קיר חום ושרשרת באלכסון. העטרה המוארת קטנה בפינה. אין רגע 'הנה מה שעשיתי'.", "systemic": false, "layer": "camera",
+      "shared_code": null, "fix_he": "שוט הסיום יראה את ארבע העטרות והשרשראות מתוך האולם, העטרות שנראו מוארות במרכז.", "retest_he": "סיום רמה 1: העטרה שנראתה גדולה במרכז הפריים.", "needs_live": false },
+    { "title_he": "ברמה 1 כל תפיסה זהב בלי קשר למיומנות", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret-model.js:34-35 (NUDGE 0.01, SHIFT 0.02 מול GRADE 0.1)" },
+                    { "type": "code", "ref": "src/game/h136/sharsheret-model.js:77 (התפיסה הראשונה תמיד זהב)" },
+                    { "type": "measure", "ref": "profiles.pc.play.scriptLog: steps=gggggg, amp=0.008" } ],
+      "child_impact_he": "גוררים למעלה שש פעמים ומקבלים 'מושלם' בכל פעם. התנודה לא יכולה לגדול מספיק כדי לטעות, אז הניקוד לא אומר כלום.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "ברמה 1 דחיפה שמספיקה לעבור את סף הזהב אם תופסים בקצה התנודה, עם צל שמראה מתי לתפוס.", "retest_he": "בוט שתופס בקצה התנודה ברמה 1 מקבל 'טוב' ולא זהב.", "needs_live": false },
+    { "title_he": "בעכבר אי אפשר להרגיע ביד האוחזת בזמן שהיד השנייה באוויר (רמות 2-3)", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h113/acts.js:53 (עכבר = אצבע אחת)" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:94-95,108-110" } ],
+      "child_impact_he": "שחקן מחשב ברמה 3 לא יכול לעשות את המהלך המרכזי (יד עולה, יד אחרת מרגיעה) ונענש בחוליות מעוכות שבנייד אפשר למנוע.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h113/acts.js:31", "fix_he": "במחשב: כפתור ימני או מקש (A/D) מזיזים את היד האוחזת הצידה בזמן שהשמאלי גורר למעלה.", "retest_he": "רמה 3 בעכבר בלבד: הרגעה בזמן יד באוויר עובדת ומסיימים בלי חוליה מעוכה.", "needs_live": true },
+    { "title_he": "אין מקלדת בכלל במשחקון", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" }, { "type": "code", "ref": "src/game/h109/director.js:399" } ],
+      "child_impact_he": "ילד בן 12 במחשב מנסה חיצים או רווח, ושום דבר לא קורה. גם Esc לא מחזיר מבט אחרי כפתור ימני.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:399", "fix_he": "בבמאי: Esc מחזיר מבט רגיל תמיד; חיצים מסובבים את הגוף למעלה; רווח מייצב.", "retest_he": "Esc אחרי גרירה ימנית מחזיר את המצלמה; חיצים למעלה מסובבים.", "needs_live": false },
+    { "title_he": "ביטול מגע של המערכת מבצע תפיסה ומעניק ניקוד במקום להחזיר את היד", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "exploit.attempts[cancel-mid-action].delta.score=40, hits=1" }, { "type": "code", "ref": "src/game/h136/sharsheret.js:204" } ],
+      "child_impact_he": "הודעה שקופצת באמצע גרירה, או צביטה, נועלת את היד על החוליה. ברמה 3 זה יכול למעוך חוליה בלי שהילד שחרר.", "systemic": false, "layer": "input",
+      "shared_code": null, "fix_he": "ב-cancel להחזיר את היד לחוליה שעזבה (כמו 'אין טבעת'), בלי ציון.", "retest_he": "touchCancel באמצע גרירה: ניקוד לא משתנה והיד חוזרת.", "needs_live": false },
+    { "title_he": "רענון באמצע מחזיר לתחתית הטיפוס", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h136/sharsheret-model.js:174-175" } ],
+      "child_impact_he": "ברמה 3 (18 תפיסות) יציאה באמצע מוחקת את כל הטיפוס.", "systemic": false, "layer": "save",
+      "shared_code": null, "fix_he": "לשמור את גובה הידיים ואת העטרות שנראו, ולהמשיך משם.", "retest_he": "רענון אחרי 10 תפיסות ברמה 3: ממשיכים מאותו גובה.", "needs_live": false },
+    { "title_he": "עומס סטטי: כ-1.9 מיליון משולשים ו-322-346 קריאות ציור במחשב", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[ready].triangles=1943508, calls=322; [play-mid].calls=346" }, { "type": "measure", "ref": "profiles.phone.load[end].triangles=1070480, calls=184, pixelRatio ירד ל-1.5" } ],
+      "child_impact_he": "פי 2-4 מתקציב המשולשים. בטלפון חלש עלול לגמגם בדיוק כשהתנודה דורשת תזמון.", "systemic": true, "layer": "world",
+      "shared_code": null, "fix_he": "לבדוק מה בעולם האולם מייצר את המשולשים (שרשראות חוליה-חוליה, עטרות) ולאחד/להוריד פירוט.", "retest_he": "מכשיר אנדרואיד אמיתי: קצב פריימים בטיפוס.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "הגלגלת החוצה וחזרה מחזירה את המצלמה בדיוק לאותה עמדה בלי לאבד מצב, והמשחקון יציב: אין שגיאות, אין תגמול כפול בהקשות מהירות או ברענון.",
+    "worst": "בנייד אין שום דרך להרים את המבט (צביטה וגרירה ימנית נבלעות), ובמחשב הגלגלת מראה קיר. ברמה 1 הניקוד לא מודד כלום.",
+    "prototype": "שוט הסיום אל קיר, הפיגום מקופסאות, אין מקלדת, ורמות 2-3 לא צולמו כלל.",
+    "needs_live": ["תחושת המשקל והתנודה", "האם בעכבר אפשר לשחק רמה 3 בלי להרגיע באוויר", "קצב פריימים במכשיר אמיתי עם 1-1.9 מיליון משולשים", "רמות 2 ו-3 מקצה לקצה", "שליטה בעכבר אמיתי (הרובוט שיחק דרך feed)"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון יציב טכנית ושומר מצב בזום, אבל בנייד אין זום החוצה ומבט ימין, ובמחשב הזום מראה קיר. ברמה 1 כל תפיסה זהב אוטומטית, בעכבר אי אפשר לעשות את מהלך שתי הידיים, וסוף המשחקון לא מראה את מה שהושג."
+}

@@ -21,6 +21,8 @@ import { own, SH12 } from './world.js';
 import { award, hurt, finish, V3, lens, voices12, px360, MIN_GRIP } from './kit12.js';
 import { fingers } from '../h113/acts.js';
 
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { rimHands } from '../dmuyot/yadayim.js';
 const S12 = BOOK.s12, MK = S12.mukhni, KI = S12.kiyor, CAM = S12.cam.mukhni, PIP = S12.cam.pip;
 export const MA = Object.freeze({ FOV: 46, PIP: { w: 0.36, h: 0.44, m: 10, fov: 42 }, BRAKE_PX: 70, SPACE_T: 0.8, HIST: 0.12 });
 
@@ -128,6 +130,12 @@ function make(m, X) {
       try { globalThis.__H135_PIP = pipDraw; } catch (e) { /* */ }
       X.line(resumed ? '' : lv === 1 ? 'גררו את שפת הגלגל במעגל: הבורג יורד והכיור איתו. הקשיבו לנקישות' : 'יד אחת מסובבת את הגלגל, השנייה לוחצת על ידית הבלם. כשהכיור נכנס למים הוא נעשה קל', resumed ? 0 : 5200);
       try { addEventListener('keydown', onKey); addEventListener('keyup', onKey); } catch (e) { /* */ }
+      // ── bamai-2 ── (he turns the wheel: hand over hand on the rim that rises before him; he stood by with hanging arms)
+      if (HERO_K < 1) {
+        const zS = Math.max(MK.wheel.z + 0.9, MK.platform.box[1] + 0.2), xS = MK.x - MK.wheel.r + 0.1;
+        try { X.stages.hero.place({ x: xS, z: zS, face: [xS + 0.35, MK.wheel.z] }); } catch (e) { /* */ }
+        X.hands(rimHands({ c: () => ({ x: MK.x, y: MK.axle.y, z: MK.wheel.z }), u: { x: 1, y: 0, z: 0 }, w: { x: 0, y: -1, z: 0 }, r: MK.wheel.r, at: Math.PI - 0.28, span: 0.9, ang: () => SH12.ang, stay: true }));
+      } else
       try { X.stages.hero.place({ x: MK.stand[0], z: MK.stand[1], face: [MK.x, MK.wheel.z] }); } catch (e) { /* */ }
       // (level 1: one beat of the tongue shows the pace, no more)
       if (lv === 1 && !resumed) X.wait(1.2).then(() => { if (!A.ended) { A.tongue = 1; V.click(); setTimeout(() => { try { V.click(); } catch (e) { /* */ } }, 700); } });
@@ -159,6 +167,8 @@ function make(m, X) {
     cancel() { A.wh = null; A.br = null; keep(); },
     wants(p) { if (!p) return true; if (A.wh || A.br) return true; return onRim(p) || (lv > 1 && onHandle(p)); },
     holds() { return !!(A.wh || A.br); },
+    still: () => !A.finished,
+    idle() { if (A.busy || A.finished) return; A.idN = (A.idN | 0) + 1; if (lv > 1 && A.idN % 2) { X.hand({ x: MK.brake.handle[0], y: MK.brake.handle[1], z: MK.brake.z }, 0, 14); X.line('אגודל שני על ידית הבלם', 2800); return; } X.hand({ x: MK.x + MK.wheel.r, y: MK.axle.y, z: MK.wheel.z }, 0, 40); },
     lensFov: MA.FOV,
     end() { A.ended = true; FG.detach(); V.hush(); X.hand(null); lens(X, fov0); try { if (globalThis.__H135_PIP === pipDraw) globalThis.__H135_PIP = null; } catch (e) { /* */ } try { if (pipEl) pipEl.remove(); } catch (e) { /* */ } try { removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); } catch (e) { /* */ } X.props.remove(root); SH12.hold = false; SH12.sway = 0; SH12.slack = 0; own('kiyorWater', false); SH12.own.kiyorFull = false; void frame; },
     at() { return V3(X, MK.x, MK.axle.y, MK.wheel.z); },

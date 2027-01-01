@@ -1,0 +1,211 @@
+{
+  "row": "base:stage=1osef",
+  "reviewer": "B",
+  "itemType": "base",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "קליק עכבר על אריח ועל כפתור עובד בצורה צפויה", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0] קליק על אריח, צליל tap אחרי 6ms; still:pc/10-end-budget.jpg האריח נבחר והכפתור הופיע" },
+        { "test_he": "גלגלת: גוללת את רשת האריחים (אין זום במסך תפריט)", "result": "fail", "evidence": "code:src/game/h109/director.js:390-397 מאזין גלגלת על החלון בשלב capture עם preventDefault בלי בדיקת יעד; כשעבודה רצה מאחור הגלגלת לא גוללת את .grid (src/game/base141/css.js:100) ומזיזה את מצלמת העולם המוסתרת" },
+        { "test_he": "כפתור ימני בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/base141/ui.js:40-45 אין מניעת contextmenu בשום מקום בבסיס (grep contextmenu ב-src/game/base141 ריק); measure:profiles.pc.controls.probes[2] right-drag לא שינה דבר" },
+        { "test_he": "מקלדת לפעולות בסיס (Esc סוגר, חצים בין אריחים)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys escape reacted=false, arrows/wasd/space reacted=false; code: אין keydown ב-src/game/base141" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg האריחים תופסים שליש עליון של 60% מהמסך, השאר כחול ריק; measure:profiles.pc.hud.smallText תוויות אריחים 11px" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors 'phone640 skipped'; guess: הפריסה באחוזים ו-auto-fill (css.js:94-103) כנראה מחזיקה" }
+      ]
+    },
+    "6": {
+      "score": null,
+      "na_reason_he": "מסך בסיס ב-DOM מעל העולם. אין מצלמת עולם לשחקן במסך הזה; יש רק במה קטנה של הכהן שמסתובבת בגרירה.",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה", "result": "na", "evidence": "measure:profiles.pc.controls.probes wheel-out ו-right-drag: אין שינוי מצלמה, ואין מה לבדוק במסך תפריט" },
+        { "test_he": "המטרה בפריים (הכהן והבמה שלמים)", "result": "pass", "evidence": "still:pc/02-ready.jpg הכהן והבמה שלמים; code:src/game/base141/look3d.js:146-152 מרחק שמכניס דיסק ודמות" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/base141/look3d.js:163-167 גרירה מסובבת את הדמות, לא את המצלמה" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נגיעה באריח מלבישה את הכהן על הבמה (תצוגה מקדימה) לפי האיפיון", "result": "fail", "evidence": "code:src/game/base141/look3d.js:144 set() ריקה; code:src/game/base141/ui.js:269 st.set(B.lookNow(it.id)) לא עושה כלום" },
+        { "test_he": "'בחר'/'לבש' משנה את הכהן באמת", "result": "fail", "evidence": "code:src/game/base141/look3d.js:182 applyToHero מחזירה false לכהן Meshy; code:src/game/base141/ui.js:284" },
+        { "test_he": "אי אפשר לקבל פריט בלי לעמוד בתנאי (עקיפה)", "result": "pass", "evidence": "code:src/game/base141/model.js:130-132 בדיקת בעלות ו-spend עם מפתח; model.js:163-167 wear דורש own; model.js:180-184 loadOutfit מסנן פריטים לא שלי" },
+        { "test_he": "פעולות הכפתור ברורות (לבישה/הסרה)", "result": "fail", "evidence": "code:src/game/base141/model.js:164 נגיעה ב'לבוש עכשיו ✓' על כלי מסירה אותו בשקט; ui.js:288 תלבושת שמורה אי אפשר לשמור מחדש" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום שלו: מסך בסיס מעל העולם, העולם ממשיך מאחור", "result": "pass", "evidence": "code:src/game/base141/ui.js:154 שכבה מעל העולם; still:pc/01-open.jpg העולם לפני הפתיחה" },
+        { "test_he": "מה שנבחר באוסף נראה בעולם (הכהן בעולם לובש את המראה)", "result": "fail", "evidence": "code:src/game/base141/look3d.js:182 'if (api.dmut) return false'; code:src/game/base141/index.js:63,100" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין משימת בנייה במסך הזה; still:pc/10-end-budget.jpg אין כלים או פיגומים" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/base141/ui.js:284,288 persist אחרי כל לבישה ושמירה; ui.js:186 persist ביציאה מהבית" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/base141/model.js:130-132 owns + spend('seal:'+id) עם again" },
+        { "test_he": "נשמר אחרי טעינה", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone אותו דבר" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות כפול", "result": "pass", "evidence": "code:src/game/base141/ui.js:283 pick מחליף בחירה; ui.js:229 'קנה' מסיר את החלון לפני הקנייה; model.js:130 owns" },
+        { "test_he": "כל נגיעה מפיקה אירוע אחד", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds שני 'tap' באותו tGame 17213; code:src/game/base141/ui.js:41 + wire(home) ui.js:162 + wire(s) ui.js:209" },
+        { "test_he": "המצב לא משתנה בלי ידיעת השחקן בזמן שהמסך פתוח", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[3] before phase=walk, after phase=act act=bkia1 בזמן שהאוסף פתוח והקלט נפל על ה-DOM; code:src/game/h109/director.js:1186-1197 המגנט מתחיל עבודה לבד" },
+        { "test_he": "רענון באמצע וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'; code:src/game/base141/ui.js:196 screen() סוגר ומשחרר את המסך הקודם" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האוסף לא משנה כלום: נגיעה באריח ו'בחר'/'לבש' לא משנים את הכהן על הבמה ולא בעולם",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/look3d.js:144 function set() ריקה" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:182 applyToHero: if (api.dmut) return false" },
+        { "type": "code", "ref": "src/game/base141/ui.js:269 ו-:284 קוראים ל-st.set ול-applyWorld" },
+        { "type": "code", "ref": "docs/specs/osef-he.md §4: 'הכהן על הבמה לובש או מחזיק את הפריט מיד'" },
+        { "type": "still", "ref": "pc/02-ready.jpg ו-phone/08-play-mid.jpg: אותה דמות בכל לשונית" }
+      ],
+      "child_impact_he": "הילד נוגע במראה חדש, לוחץ 'בחר', שומע צליל, והכהן נשאר בדיוק אותו דבר. אין שום סיבה לאסוף. נראה שבור.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/base141/look3d.js:144",
+      "fix_he": "להחזיר הלבשה לכהן Meshy: החלפת טקסטורה או חלקי לבוש ומחזיק כלי לפי השלד החדש, בבמה ובעולם (גם בשוק, בפרופיל ובסיכום).",
+      "retest_he": "לנגוע ב-6 מראות ובכלי: הבמה משתנה מיד; 'בחר' ויציאה לעולם: הכהן בעולם לובש אותו, גם אחרי טעינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם לא נעצר מאחורי האוסף: עבודה מתחילה לבד בזמן שהמסך פתוח",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[3]: before phase=walk mission=bkia1, after phase=act act=bkia1, והאוסף עדיין פתוח (still pc/05-left-drag-right-side.jpg)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1186-1197 המגנט מושך את הכהן ומפעיל beginAct בלי לבדוק שמסך בסיס פתוח" },
+        { "type": "code", "ref": "src/game/base141/css.js:201 רק מסתיר HUD, לא עוצר את הבמאי" }
+      ],
+      "child_impact_he": "הילד מסתכל באוסף, וכשהוא סוגר הוא כבר באמצע עבודה שלא בחר להתחיל, בלי הפתיחה ובלי ההסבר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h109/director.js:1186",
+      "fix_he": "כשמסך בסיס פתוח (body.b41-open או BASE.on('home')) לעצור את הבמאי: לא להתחיל עבודה ולא להתקדם בסרט.",
+      "retest_he": "לפתוח את האוסף בזמן סרט או הליכה עם משימה ולחכות 60 שניות: phase לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הגלגלת נבלעת כשעבודה רצה מאחור: הרשת לא נגללת והמצלמה המוסתרת זזה",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:390-397 wheel על החלון, capture, preventDefault ו-stopImmediatePropagation בלי בדיקת יעד" },
+        { "type": "code", "ref": "src/game/base141/css.js:100 .grid overflow:auto (גלילה בגלגלת)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[3] after.st.phase=act בזמן שהאוסף פתוח" }
+      ],
+      "child_impact_he": "במחשב, בלשונית ארוכה או בחלון קטן, הגלגלת לא גוללת את האריחים. הילד חושב שאין עוד פריטים, ומאחור המצלמה עוברת למבט על.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "במאזין הגלגלת של הבמאי לצאת אם היעד בתוך .b41 או כל שכבת DOM, או אם body.b41-open.",
+      "retest_he": "חלון 1280×720, עבודה פעילה, פתיחת האוסף בלשונית לבוש: הגלגלת גוללת את הרשת, LOOK.u לא משתנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין מקלדת ואין טיפול בכפתור ימני במסך האוסף",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: escape, arrows, wasd, space – reacted=false" },
+        { "type": "code", "ref": "src/game/base141/ui.js:40-45 wire מטפל רק בעכבר/מגע; אין keydown או contextmenu ב-src/game/base141" }
+      ],
+      "child_impact_he": "ילד בן 13 במחשב לוחץ Esc כדי לצאת ולא קורה כלום; קליק ימני על הכהן פותח תפריט דפדפן.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/base141/ui.js:40",
+      "fix_he": "Esc = חזור בכל מסך בסיס, חצים ו-Enter בין אריחים, 1–4 ללשוניות, preventDefault ל-contextmenu בשכבת .b41.",
+      "retest_he": "Esc סוגר את האוסף; קליק ימני על הבמה בלי תפריט דפדפן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב המסך נראה כמו אפליקציית טלפון מוגדלת: אריחים קטנים בשליש העליון והשאר ריק",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "measure", "ref": "profiles.pc.hud.smallText: תוויות אריחים 11px באריחים 96×102 במסך 1600×900" }
+      ],
+      "child_impact_he": "רוב המסך כחול ריק, והשמות על האריחים קטנים לקריאה מהכיסא.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/base141/css.js:103",
+      "fix_he": "במסך רחב להגדיל אריחים (minmax 130px ומעלה) ותוויות ל-14px, או להציג פרטי הפריט ברווח.",
+      "retest_he": "צילום 1600×900: הרשת ממלאת לפחות חצי מהגובה, תוויות 14px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל לחיצה מפיקה צליל 'tap' פעמיים",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: tap ב-tWall 74298 ו-74299, אותו tGame 17213" },
+        { "type": "code", "ref": "src/game/base141/ui.js:41 מאזין capture ב-wire; גם wire(home) ב-:162 וגם wire(s) ב-:209, והמסך בתוך הבית" }
+      ],
+      "child_impact_he": "צליל הלחיצה כפול ורועש מעט יותר; בלחיצות מהירות הצלילים מצטברים.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "לנגן tap רק אם הכפתור שייך ל-el עצמו (b.closest('.b41-scr') === el) או לסמן את האירוע אחרי הנגינה הראשונה.",
+      "retest_he": "קליק אחד: צליל tap אחד ביומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תלבושת שמורה אי אפשר לשמור מחדש, והסרת כלי קורית בשקט",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:288 אם יש תלבושת שמורה, נגיעה רק טוענת אותה" },
+        { "type": "code", "ref": "src/game/base141/model.js:164 נגיעה בכלי שכבר ביד מסירה אותו, והכפתור כתוב 'לבוש עכשיו ✓'" }
+      ],
+      "child_impact_he": "ילד ששמר תלבושת לא יכול לעדכן אותה; ילד שלוחץ על 'לבוש עכשיו ✓' מאבד את הכלי בלי להבין.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לחיצה ארוכה או כפתור 'שמור כאן' לכתיבה מחדש; לכלי שביד כפתור 'הורד' מפורש.",
+      "retest_he": "לשמור תלבושת, להחליף מראה, לשמור שוב באותו משבצת; ללחוץ על כלי שביד ולראות כפתור 'הורד'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העולם נרסם במלואו מאחורי מסך אטום: 2.1 מיליון משולשים במחשב ומיליון בטלפון, ועוד במה תלת־ממדית",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0]: calls=243 triangles=2125360 בזמן שהאוסף מכסה את המסך" },
+        { "type": "measure", "ref": "profiles.phone.load[0]: calls=105 triangles=1014462 pixelRatio=1.5" },
+        { "type": "code", "ref": "src/game/base141/look3d.js:126 WebGLRenderer נוסף לבמה; src/game/base141/css.js:201 רק מסתיר HUD" }
+      ],
+      "child_impact_he": "בטלפון חלש המסך עלול להיות איטי ולחמם את המכשיר בזמן שהילד רק מסתכל באוסף.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/base141/css.js:201",
+      "fix_he": "כשמסך בסיס אטום פתוח לעצור את רינדור העולם (או לרנדר בקצב נמוך).",
+      "retest_he": "renderer.info בזמן שהאוסף פתוח: 0 קריאות ציור לעולם; בדיקת FPS בטלפון אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל של האוסף מוגן: אי אפשר לקבל או ללבוש פריט סגור, הקנייה בחותמים עם אישור ובלי כפל, ושמירה אחרי כל לבישה (model.js:130, ui.js:284).",
+    "worst": "האוסף לא עושה כלום לכהן: set() ריקה ו-applyToHero מוותרת על כהן Meshy, אז שום מראה, בגד או כלי לא נראים בבמה או בעולם.",
+    "prototype": "פריסת המחשב (אריחים קטנים בשליש העליון, תוויות 11px), אין מקלדת, והעולם רץ ומתחיל עבודה לבד מאחורי המסך.",
+    "needs_live": [
+      "גלילת הרשת בגלגלת בחלון קטן כשעבודה רצה מאחור",
+      "FPS וחום בטלפון כשהעולם נרסם מאחורי האוסף",
+      "רענון באמצע וכניסה חוזרת (מצבי הקצה דולגו)",
+      "תחושת סיבוב הכהן בגרירה"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך בסיס יציב בלי שגיאות, והמודל מוגן מעקיפות ומתגמול כפול. אבל ההלבשה לא עובדת בכלל (הבמה והכהן בעולם לא משתנים), העולם לא נעצר מאחור ומתחיל עבודה לבד, והגלגלת נבלעת בידי הבמאי. במחשב אין מקלדת והמסך נראה כמו אפליקציה מוגדלת."
+}

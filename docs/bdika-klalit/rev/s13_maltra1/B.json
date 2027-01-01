@@ -1,0 +1,217 @@
+{
+  "row": "s13:maltra1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחצן שמאלי על ידית מותח את החבל שלה", "result": "pass", "evidence": "code:src/game/h136/maltra.js:57-62 (אזורי הידיות), :76-84; still:pc/02-ready.jpg" },
+        { "test_he": "הכפתור הימני מושך את הידית הימנית ושני הכפתורים מושכים את שני החבלים (כפי שכתוב בקוד)", "result": "fail", "evidence": "code:src/game/h136/maltra.js:14,86-92 מול src/game/h109/director.js:172,467 (הבמאי לוקח את הכפתור הימני למבט ועוצר את האירוע לפני המאזין של המשחקון); measure:profiles.pc.controls.probes[right-drag].change.lookAround=true" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.distRatio=3.91; still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "pass", "evidence": "measure:profiles.pc.controls.lookAroundWorks=true; code:src/game/h109/director.js:338 (contextmenu נחסם)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (המשחק שוחק ע\"י בוט פנימי A.feed, לא בעכבר אמיתי)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/02-ready.jpg (שתי טבעות מגע בפינות התחתונות: עיצוב של אגודלים)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false; still:phone/03-pinch-zoom-out.jpg; code:src/game/h136/maltra.js:57-62,201 + src/game/h109/director.js:452" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא חותכת", "result": "pass", "evidence": "still:pc/04-right-drag.jpg; still:pc/03-wheel-out.jpg (הקורה בפריים, אבל ענן אבק לבן גדול מכסה את מרכז העבודה)" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (הקורה כ-55% מהרוחב, אין דמות בין המצלמה לקורה)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[left-drag-right-side].change.moved=0; code:src/game/h109/director.js:172-176" },
+        { "test_he": "משיכה לאחור בסוף יחידה ורואים את מה שנבנה בעולם", "result": "unknown", "evidence": "still:pc/14-end-budget.jpg (צילום קרוב של שתי קורות מכוסות חלקיקי זהב, בלי העולם); code:src/game/h136/maltra.js:134 (eye [-36,58,14] רק כ-40 אמה מהעבודה)" }
+      ]
+    },
+    "10": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:148-160 (קצות הקורה נוגעים בחזית ונהדפים; הקורה ישרה ולכן הקצוות הם נקודות המגע)" },
+        { "test_he": "אין ריחוף ואין שקיעה", "result": "pass", "evidence": "still:pc/14-end-budget.jpg (שתי הקורות יושבות על הנדבכים); code:src/game/h136/maltra.js:141-143" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "code:src/game/h136/maltra-model.js:47-48,128 (מסה ומומנט התמד לפי אורך) — התחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:132,163-168,81 (אין כוח מחזיר לסיבוב, הורדה רק כשהחבלים זוהרים, סף מקבילות 0.3 אמה בקורה של 22: בהמתנה או בהקשות אין הצלחה)" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg; still:pc/03-wheel-out.jpg (העיר וההר סביב)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "pass", "evidence": "code:src/game/h136/maltra.js:124 (Mo.st.beams נשמר), src/game/h136/world.js:119-131 (הקורות נבנות מהשמירה כפי שהונחו); אחרי טעינה לא נבדק בצילום כי הקישור מוחק שמירה" },
+        { "test_he": "הכלים, המנופים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h136/world.js:212 (המנוף נבנה בכל סנכרון אם own.crane לא מוגדר, ואין שום קוד שמגדיר אותו); still:pc/03-wheel-out.jpg (שער המנוף)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h136/maltra-model.js:210-212 (save/load: הקורות שהונחו נשארות, הבאה עולה)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h136/maltra.js:124 + src/game/h136/maltra-model.js:177-180,210-212 (טעינה בתוך 1.4 שניות אחרי הנחה מחזירה את אותה קורה עם הציון שכבר נרשם)" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[]; measure:profiles.pc.consoleErrors=[]; measure:edge.consoleErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].stuck.pointersStillDown=0, nextTapTaken=true (הציון +200 הוא בונוס 3 כוכבים של הבוט שסיים, לא של ההקשות: code:src/game/h136/maltra.js:57-62 — נקודת ההקשה במרכז אינה ידית)" },
+        { "test_he": "עזיבת אצבע או ביטול באמצע גרירה לא משאירים פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].delta.score=0, cases[cancel-mid-drag].stuck.pointersStillDown=0; code:src/game/h136/maltra.js:199" },
+        { "test_he": "רענון לא שובר מצב", "result": "pass", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false (הקישור #maltra1 מוחק את השמירה, לכן לא נבדקה טעינה רגילה)" },
+        { "test_he": "רענון וכניסה חוזרת לא נותנים תגמול כפול", "result": "fail", "evidence": "code:src/game/h136/maltra-model.js:177-180,210-212; src/game/h136/maltra.js:36,124,195 (השמירה נכתבת ברגע ההנחה כש-S.k עוד לא התקדם; S.cap לא נשמר)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב הכפתור הימני לא מושך את החבל הימני: הבמאי לוקח אותו למבט, ואין דרך למתוח שני חבלים יחד",
+      "dim": 5,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:14 (\"the right button pressed alone works the right handle; both pressed draw both\")" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:86-92,179 (מאזין onMouse על window שנרשם בתחילת המשחקון)" },
+        { "type": "code", "ref": "src/game/h109/director.js:172 (כפתור 2 = 'look' כי למשחקון אין act.mouseRight), :467 (stopImmediatePropagation על window capture שנרשם קודם)" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=true, yaw 0.576 (המצלמה הסתובבה, החבל לא נמתח: still:pc/04-right-drag.jpg)" }
+      ],
+      "child_impact_he": "שחקן מחשב יכול להחזיק רק ידית אחת בכל רגע. ברמה 1 זה עובד (המכונה מחזיקה את החבל השני), אבל ברמות 2 ו-3 ההוראה היא 'הרפו את שניהם יחד' ולעצור נדנוד בשני חבלים. לחיצה ימנית מסובבת לו את המצלמה במקום למשוך. הוא ירגיש שהשליטה שבורה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:172",
+      "fix_he": "לממש act.mouseRight במלתראות (להחזיר true כשהלחיצה באזור הידית הימנית או תמיד בזמן תלייה) ולהעביר את הכפתור הימני דרך ptr.btn2 במקום מאזין window נפרד. לבדוק כל משחקון אחר שמאזין לכפתור ימני או לגלגלת על window.",
+      "retest_he": "במחשב, #maltra2: לחיצה ימנית לבד מותחת את החבל הימני; שני כפתורים מותחים את שניהם; המצלמה לא זזה; רמה 2 נגמרת בעכבר בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צביטה לזום החוצה לא עובדת בטלפון: האצבעות נתפסות כאחיזה בידיות",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=false (אצבעות ב-250 ו-550, גובה 180 מתוך 360)" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:57-62 (ידית = כל 55% התחתונים של המסך, 40% מכל צד), :201 holds()" },
+        { "type": "code", "ref": "src/game/h109/director.js:452 (אצבעות על אחיזה לעולם לא נחשבות צביטה)" }
+      ],
+      "child_impact_he": "ילד שעושה צביטה באמצע המסך, ליד הקורה, לא מקבל זום. במקום זה שתי האצבעות 'תופסות' את שני החבלים. הוא לא יודע שצריך לצבוט בחלק העליון של המסך.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:452",
+      "fix_he": "לצמצם את אזור הידית לעיגול סביב הטבעת (למשל 1.5 מרדיוס הטבעת) במקום חצי מסך, או לזהות צביטה לפי שתי אצבעות שמתקרבות זו לזו גם כשהן על ידיות.",
+      "retest_he": "בטלפון 800x360: צביטה סגורה במרכז המסך מעלה את המצלמה; משיכה למטה על כל טבעת עדיין מותחת חבל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש מקלדת בזמן המשחקון",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows, wasd, space, escape → reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב בן 12 מנסה רווח או חצים ולא קורה כלום. אין קיצור להרפיה, ואין Esc לחזרה או ליציאה.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:399 (Esc רק בתוך המבט מלמעלה)",
+      "fix_he": "בבמאי: רווח = הרפיה/הקשה על ידית, Esc = חזרה לעמדת העבודה או תפריט, וגם מקשים למתיחת שני החבלים (למשל A ו-L) כדי שתהיה דרך לשני חבלים בלי עכבר.",
+      "retest_he": "במחשב: רווח משחרר כשהחבלים זוהרים; A/L מותחים חבל שמאלי וימני.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המנוף לא יורד לעולם, גם אחרי שכל המלתראות הונחו (כלל 69)",
+      "dim": 12,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/world.js:212 (const cr = own.crane ? null : crane(...)) — חיפוש בכל h136 לא מוצא קוד שמדליק own.crane או שתולה את המנוף בסיום" },
+        { "type": "code", "ref": "src/game/h136/world.js:178-189 (שער עם רגליים ב-z ±17 וזרוע)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (שער המנוף החום מעל הפתח)" }
+      ],
+      "child_impact_he": "בסוף העבודה הילד רואה עדיין את המנוף מעל הפתח, ולא רק את מה שבנה. האולם לא נראה גמור.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h136/world.js:212",
+      "fix_he": "להסיר את המנוף (ולתת לו לרדת בתנועה) כש-M.built('maltra') ברמה 3 או כשכל 5 הקורות של השחקן במקומן. לבדוק את אותו כלל בכל קובצי world של השלבים.",
+      "retest_he": "אחרי #maltra3 וטעינה מחדש: מבט מלמעלה על האולם בלי מנוף, חמש הקורות במקומן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טעינה מחדש מיד אחרי הנחת קורה מחזירה את אותה קורה ונותנת עליה ניקוד שוב",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h136/maltra.js:124 (keep() ו-X.save() ברגע ההנחה, אחרי award)" },
+        { "type": "code", "ref": "src/game/h136/maltra-model.js:177-180 (S.k עולה רק אחרי COURSE_T = 1.4 שניות)" },
+        { "type": "code", "ref": "src/game/h136/maltra-model.js:210-212 (load: S.k = b.k ואז arrive — אותה קורה; steps כבר כולל אותה; S.cap לא נשמר)" },
+        { "type": "guess", "ref": "לא נבדק ברובוט כי הקישור #maltra1 מוחק את השמירה בכל טעינה" }
+      ],
+      "child_impact_he": "ילד שמרענן ברגע הנכון מקבל שוב את אותה קורה ואת הניקוד שלה פעם שנייה, ובסיכום מופיעות יותר קורות מאשר ברמה. רענון אחרי שריטה גם מוחק את תקרת ה-20 של אותה קורה.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "בשמירה לשמור k+1 אחרי הנחה (או לשמור phase), ובטעינה לא להחזיר קורה שכבר יש לה step. לשמור גם את S.cap.",
+      "retest_he": "בלי קישור עומק: להניח קורה 1, לרענן תוך שנייה, לוודא שעולה קורה 2 והניקוד לא עלה פעמיים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסוף העבודה אין משיכה לאחור שמראה את האולם: הצילום נשאר קרוב ומכוסה חלקיקים",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/13-play-after.jpg, pc/14-end-budget.jpg" },
+        { "type": "code", "ref": "src/game/h136/maltra.js:134 (film eye [-36,58,14] מול aim [-77,60,0])" }
+      ],
+      "child_impact_he": "הילד לא רואה את המלתראות שלו בתוך האולם וההר, רק פס צבעוני קרוב עם נקודות אור.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "סרט סיום שמתרחק עד שרואים את כל חזית האולם והמעלות, והחלקיקים מתפוגגים לפני שהמצלמה נעצרת.",
+      "retest_he": "צילום 2 שניות אחרי הסיום: כל חזית האולם בפריים, הקורות ברורות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בזום החוצה בגלגלת ענן אבק לבן מכסה את מקום העבודה",
+      "dim": 6,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h136/world.js:250 (אבק של החומות העולות כל חצי שנייה)" }
+      ],
+      "child_impact_he": "כשהוא מתרחק לראות איפה הוא, מרכז התמונה הוא כתם לבן ולא הקורה.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לא לפזר אבק חומות בזמן משחקון, או להרחיק אותו מקו המבט אל העבודה.",
+      "retest_he": "גלגלת 5 צעדים החוצה: הקורה והחבלים נראים בלי כתם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה ובנייה מחדש של חבלים בכל פריים",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls 373, triangles 920498 (תקציב 300 / 500 אלף)" },
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls 651, triangles 1836312" },
+        { "type": "code", "ref": "src/game/h136/look.js:109-114 (TubeGeometry חדשה לכל חבל שזז, 5 חבלים); src/game/h136/maltra.js:138-170 (מערכים ואובייקטים חדשים בכל פריים)" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכנו גמגומים בדיוק ברגע העדין של הכיוון. לא נמדד בפועל.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h136/look.js:106",
+      "fix_he": "לעדכן מיקומי קודקודים של צינור קבוע במקום ליצור גאומטריה חדשה; לבדוק מה מעלה את המשולשים בעולם של שלב 13.",
+      "retest_he": "renderer.info בטלפון מתחת ל-300 קריאות; פרופיל זיכרון בלי GC חוזר בזמן תלייה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל הפיזיקלי אמיתי: סיבוב חופשי, נדנוד מרוסן, סף מקבילות צר. אי אפשר לנצח בהמתנה או בהקשות, צריך באמת לכוון. הגלגלת והמבט בכפתור ימני עובדים וחוזרים בדיוק לעמדה.",
+    "worst": "השליטה במחשב: רק ידית אחת בכל רגע כי הכפתור הימני נגנב למבט, ואין מקלדת. בטלפון הצביטה במרכז נבלעת בידיות.",
+    "prototype": "המנוף ושאר המבנה בנויים מתיבות ונשארים לתמיד; טבעות אגודל בפינות גם במחשב; סוף בלי משיכה לאחור.",
+    "needs_live": [
+      "האם רמות 2 ו-3 ניתנות לסיום בעכבר עם לחצן שמאלי בלבד",
+      "תחושת המשקל והשיהוי של הקורה במשיכה",
+      "קצב פריימים בטלפון בזמן תלייה (5 חבלים נבנים מחדש בכל פריים)",
+      "טעינה מחדש בלי קישור עומק: שמירה, וכפל ניקוד בחלון 1.4 שניות",
+      "המשחק כולו בעכבר אמיתי (בצילומים הבוט הזין את המודל ישירות: inputCount=0)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה עצמה מחייבת מיומנות ואין בה עקיפה, והזום בגלגלת עובד. אבל במחשב הכפתור הימני שמתועד כידית השנייה נבלע במבט ואין מקלדת, ובטלפון הצביטה נתפסת כאחיזה בידיות. המנוף לא יורד בסוף, ורענון ברגע הנחה יכול לתת ניקוד כפול."
+}

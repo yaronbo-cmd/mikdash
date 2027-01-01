@@ -9,6 +9,7 @@
  * beside the timber pile (the phase-1 decision 3, BOOK.s09.pile).
  *   WALLS3D (a lane: world.js addLane) · wmats(X) · dress(X) · hold(who, on) · wallHinge(k) · wallHead(k, deg) · outward(k)
  */
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { SH9, wallSet, mats } from './world.js';
@@ -90,6 +91,7 @@ export function stackAt(k) {
 }
 export function lieAfter() {
   if (!SH9.walls) return;
+  if (over(WL.X, 'sovev')) { for (const k of ['N', 'S', 'E', 'W']) if (SH9.walls[k]) SH9.walls[k].grp.visible = false; return; }   // ── tzevet-5 ── (R17: the owner's "brown plates": the form's walls lay on the court for ever)
   for (const k of ['N', 'S', 'E', 'W']) {
     const W = SH9.walls[k]; if (!W) continue; W.grp.visible = true; W.grp.position.set(HG[k].p[0], Y0, HG[k].p[1]);
     if (k === 'W') W.grp.rotation.set(0, 0, FELL_W); else wallSet(k, 0);

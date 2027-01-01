@@ -1,0 +1,221 @@
+{
+  "row": "b164:b164=parim1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "כל פעולה בעכבר צפויה (הקשה על לוחית, סיבוב היד בגרירה, ימין/שמאל בכבשים)", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:184 (claim לא בודק f.button: גם כפתור ימני מבצע פעולה)"},
+        {"test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה ליד התחנה); בתוך המשחקון הגלגלת עובדת רק לפי הקוד: code:src/game/h109/director.js:390"},
+        {"test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:158 (תפריט נחסם) אבל :107 dn מעביר את הלחיצה הימנית ל-claim כפעולה"},
+        {"test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space reacted=false); code:src/game/h109/director.js:399 (רק Esc בזמן מבט על)"},
+        {"test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (תרשים דו־ממדי של מלבנים ואימוג'י, שמות המשמרות בגופן 9px: code:src/game/h164/act-shana.js:203)"},
+        {"test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:phone/07-hit.jpg (לוחיות פתחיה/הפצץ/יחזקאל נערמות זו על זו ב-800×360); code:src/game/h164/act-shana.js:172"}
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure:profiles.pc.controls.probes נבדקו במצב הליכה בלבד (st.act=null) ושם zoomOut=false; בתוך המשחקון רק קוד: code:src/game/h109/director.js:390 (גלגלת→ovEnter); לא צולם"},
+        {"test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "fail", "evidence": "code:src/game/h139/act3d.js:153 (קנבס המשחקון pointer-events:auto, z-index 55, נשאר מעל מבט העל) + code:src/game/h109/director.js:1179 (העדכון נעצר: השולחן קפוא על המסך מעל ההר, וגרירה/גלגלת לא מגיעות ל-OrbitControls) — guess שדורש בדיקה חיה"},
+        {"test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg (טבעת הלוחיות כ-47% מרוחב המסך, אין כוהן בפריים)"},
+        {"test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-shana.js:182 (cam קבוע PR.cam, אין החלפת shot בתוך המשחקון)"},
+        {"test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין צילום סיום)"},
+        {"test_he": "העולם ברקע נראה ולא רק קיר", "result": "fail", "evidence": "still:pc/07-play-early.jpg (שני שלישים מהפריים הם גושי אבן קרובים ומטושטשים ורצפה; העבודה עצמה לא נמצאת בעולם)"}
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "התנגשויות לפי הצורה (הקשה פוגעת בלוחית שמצוירת מתחת לאצבע)", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:186 (הלוחית הראשונה ברדיוס 26px מנצחת); חישוב ב-800×360: מרכז לוחית 7 נרשם 6, 6→5, 18→17, 19→18; still:phone/07-hit.jpg"},
+        {"test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h164/act-shana.js:196-221 (הכול מצויר על קנבס דו־ממדי; אין חפצי עולם)"},
+        {"test_he": "משקל מורגש", "result": "na", "evidence": "מכניקת ספירה וסדר, אין חפץ פיזי"},
+        {"test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:174,:195 (שלב הסיבוב נבדק לפי זווית בלבד מכל מקום במסך, הסדר נקבע במודל, אין טעות אפשרית); code:src/game/h164/m-shana.js:176 (הקשה על כל 24 הלוחיות עד שאחת נכונה עדיין מסיימת עם 10)"},
+        {"test_he": "תנועה מהירה לא מאבדת קלט", "result": "unknown", "evidence": "code:src/game/h164/act-shana.js:195 (נדרש אירוע pointermove בתוך הסקטור הבא בדיוק; קפיצה של 15° ויותר בין אירועים עוצרת את היד בשקט) — דורש בדיקה חיה"}
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2538 (לשכת הגזית בספר) אבל code:src/game/h164/act-shana.js:55 דורס את המצלמה בקוד; השולחן עצמו אינו בעולם: code:src/game/h164/act-shana.js:183 (build מוסיף רק כוהן)"},
+        {"test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת המשחקון מוסרת בסוף); אין שימוש ב-out (grooves) בעולם: grep parim ב-world162/pack164 ריק"},
+        {"test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-187 (end מסיר את A.G ואת הקנבס; אין כלים או פיגומים במשחקון); אין צילום סיום: measure:profiles.pc.play.ended=false"},
+        {"test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h164/act-shana.js:211 + code:src/game/h160/m-common.js:9 (ברמה 1 dayDone קורה רק אחרי done, snapshot=null: אין שמירת ביניים; רענון מתחיל מחדש)"},
+        {"test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'; code:src/game/h160/m-common.js:10 (restore מאפס events, אין ניקוז חוזר) — לא נבדק בפועל"}
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], phone זהה"},
+        {"test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h164/m-shana.js:188 (lamb מוגבל ל-2), code:src/game/h160/kit160.js (claim חוזר null כש-D.done), code:src/game/h157/kit157.js:73 (finishAct פעם אחת)"},
+        {"test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'; קוד: רמה 1 מתחילה מחדש, רמה 2 משוחזרת מ-dayDone"},
+        {"test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped'"},
+        {"test_he": "פעולה בזמן מבט על לא משנה את המשחק", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107,:153 (dn פעיל כל עוד landed ולא finished, גם כש-OV.on) מול code:src/game/h109/director.js:1179 (המשחקון אמור לחכות) — guess"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון ההקשה על לוחית נרשמת ללוחית השכנה",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-shana.js:172 (ry=(H-210)/2=75 ב-H=360)"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:186 (הלוחית הראשונה ברדיוס 26 מנצחת)"},
+        {"type": "measure", "ref": "חישוב מהנוסחה ב-800×360: מרכז לוחית 7 (אביה)→6, 6→5, 18→17, 19→18"},
+        {"type": "still", "ref": "phone/07-hit.jpg (פתחיה והפצץ מוסתרות מתחת ליחזקאל)"}
+      ],
+      "child_impact_he": "ביום השישי הלוחית הנכונה היא אביה. ילד שמקיש בדיוק עליה מקבל 'האסימון מחליק הלאה' ומאבד ניקוד, שוב ושוב, בלי להבין למה. גם לוחיות בצד שמאל מוסתרות.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לבחור את הלוחית הקרובה ביותר (לא הראשונה ברדיוס), ולפרוס את הטבעת כך שאין חפיפה במסך נמוך (אליפסה רחבה יותר או שתי שורות).",
+      "retest_he": "ב-800×360 וב-640×360: הקשה על מרכז כל אחת מ-24 הלוחיות נרשמת לאותה לוחית; צילום בלי חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין זום ואין מקשים ליד התחנה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false (st.phase=walk, mission=parim1)"},
+        {"type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false, moved=0"},
+        {"type": "still", "ref": "pc/03-wheel-out.jpg זהה ל-pc/02-ready.jpg"},
+        {"type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=true (בטלפון הצביטה עובדת)"}
+      ],
+      "child_impact_he": "שחקן מחשב שמגיע ללשכה מגלגל, גורר בכפתור ימני ולוחץ על חיצים, ושום דבר לא זז. אין לו דרך לראות איפה הוא בהר.",
+      "systemic": true, "layer": "camera", "shared_code": "src/main.js:435 (twinCam מכבה את OrbitControls) ; src/game/twin.js (אין מאזין גלגלת)",
+      "fix_he": "להוסיף לגלגלת ולמקלדת במצב הליכה את אותו זום של הצביטה ב-twin.js, ו-WASD/חיצים להליכה.",
+      "retest_he": "במחשב, במצב הליכה ליד התחנה: גלגלת אחורה מרחיקה את המצלמה, קדימה מחזירה; חיצים מזיזים את הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני מבצע פעולה במשחקון במקום להסתכל סביב",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:107 (dn קורא ל-claim לכל כפתור)"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:184-193 (claim לא בודק f.button; בשלב הכבשים כל לחיצה בחצי ימין שמה כבש ובחצי שמאל מעבירה הלאה)"}
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה לגרור בכפתור ימני כדי להסתכל (כלל 61) שם כבש או עובר ללוחית הבאה בטעות, ומקבל 'הכבשים צפופים' וירידה בניקוד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: כפתור ימני לא נכנס ל-claim אלא עובר למבט של הבמאי (lookCandidate).",
+      "retest_he": "בכל שלב של המשחקון: גרירה בכפתור ימני מזיזה מבט ולא משנה ניקוד או מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מבט על בזמן המשחקון: השולחן נשאר קפוא על המסך והקליקים ממשיכים לשחק",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:153 (קנבס במסך מלא, pointer-events:auto בסגנון ישיר, גובר על .h109-ui{pointer-events:none} ב-director.js:491)"},
+        {"type": "code", "ref": "src/game/h109/director.js:1179 (update נעצר כש-OV.on: הקנבס לא מתנקה)"},
+        {"type": "code", "ref": "src/game/h109/director.js:394 (בזמן מבט על הגלגלת לא מטופלת, והקנבס חוסם את OrbitControls)"},
+        {"type": "guess", "ref": "לא צולם: הבדיקות רצו במצב הליכה"}
+      ],
+      "child_impact_he": "גלגלת אחורה מעלה את המצלמה מעל ההר, אבל טבעת הלוחיות נשארת מצוירת באמצע המסך. גרירה לא מסובבת את העולם, וקליק על לוחית משנה את המשחק כשהוא אמור לחכות. יוצאים רק בכפתור או Esc.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "בכניסה למבט על: להסתיר את קנבס המשחקון (או pointer-events:none), ולהחזיר ביציאה; dn לא פועל כש-OV.on.",
+      "retest_he": "במחשב בתוך המשחקון: גלגלת אחורה עד מבט על; צילום בלי השולחן; גרירה מסובבת את ההר; קליק לא משנה מצב; גלגלת קדימה מחזירה לעבודה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העבודה לא קיימת בעולם: שולחן מצויר על המסך ושום דבר לא נשאר",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-shana.js:196-221 (השולחן, הלוחיות והאסימונים מצוירים בקנבס דו־ממדי)"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:183 (build מוסיף רק כוהן)"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:183 (בסוף הכול מוסר); אין שימוש בתוצאת grooves בעולם"},
+        {"type": "still", "ref": "pc/07-play-early.jpg (רקע של רצפה וקירות קרובים, השולחן מודבק מעל)"}
+      ],
+      "child_impact_he": "הילד מחלק 70 פרים לאורך החג, אבל בזום החוצה ואחרי טעינה אין שום סימן בלשכה: לא שולחן, לא חריצים, לא פרים. זה מרגיש כמו דף עבודה ולא כמו מקום במקדש.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h160/kit160.js (שלד המשחקונים של גל 4 ואילך מצייר על קנבס)",
+      "fix_he": "לבנות שולחן ולוחיות תלת־ממדיים במקום שבספר הכתובות, ולהשאיר בעולם את החריצים שנצברו (שמורים ב-out.grooves).",
+      "retest_he": "סיום משחקון, זום החוצה ורענון: השולחן והחריצים נראים בלשכת הגזית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב הסיבוב לא בודק מיומנות ועלול להיעצר בשקט",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-shana.js:174 (sectorOf לפי זווית בלבד, מכל מרחק)"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:191,:195 (כל לחיצה בשלב sow תופסת, אסימון נופל רק בסקטור הבא בדיוק)"}
+      ],
+      "child_impact_he": "אפשר לסובב עכבר במעגל קטן בפינת המסך וכל האסימונים נופלים, אין דרך לטעות. מצד שני סיבוב מהיר שמדלג על לוחית עוצר את היד בלי הסבר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לדרוש שהיד תעבור קרוב לטבעת, ולספור גם לוחיות שדולגו בתנועה אחת (מעבר זוויתי), או להראות לאן לחזור.",
+      "retest_he": "סיבוב מהיר בעכבר: כל לוחית מקבלת אסימון; סיבוב מחוץ לשולחן לא סופר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין מקלדת לפעולות הבסיס בתוך המשחקון",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js (אין keydown); src/game/h109/director.js:399 (רק Esc)"},
+        {"type": "code", "ref": "src/game/h164/act-shana.js:192 (שלב הכבשים הוא ימין/שמאל בדיוק)"}
+      ],
+      "child_impact_he": "בשלב הכבשים שחקן מחשב לוחץ עשרות פעמים בשני צדי המסך, כשחץ ימינה/שמאלה היה טבעי.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "חיצים ימין/שמאל ורווח כקיצורי ימין/שמאל/הקשה במשחקוני act3d.",
+      "retest_he": "שלב הכבשים שלם במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 בלי שמירת ביניים",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-shana.js:211 (snapAt dayDone/flagged/pinned)"},
+        {"type": "code", "ref": "src/game/h164/m-shana.js:198-199 (ברמה 1 dayDone ואחריו finish מיד) + src/game/h160/m-common.js:9 (snapshot=null כש-done)"},
+        {"type": "measure", "ref": "v2.errors: edge cases skipped"}
+      ],
+      "child_impact_he": "רענון באמצע רמה 1 מחזיר את היום להתחלה. זה קצר, אבל ברמה 2 (עד שישה ימים) נשמר רק בסוף כל יום.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור גם ב-hand ובתחילת שלב הכבשים.",
+      "retest_he": "רענון באמצע הכבשים חוזר לאותו מצב, בלי ניקוד כפול.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מיקום המצלמה נקבע בקוד ולא בספר הכתובות",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h164/act-shana.js:55 (PR.cam נדרס ל-eye z 53)"},
+        {"type": "code", "ref": "src/game/world/grid.js:2538 (בספר: eye z 74, בתוך הקיר לפי ההערה)"}
+      ],
+      "child_impact_he": "לא מורגש ישירות; אבל הכלל 65 נשבר והתיקון הבא בספר לא ישפיע.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "לתקן את הכתובת בספר ולמחוק את הדריסה.",
+      "retest_he": "המצלמה נקראת מהספר בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב (העולם, לא המשחקון)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.pc.load: ready 265 calls/2,392,744 tris; play-mid 199 calls/1,888,462 tris"},
+        {"type": "measure", "ref": "profiles.phone.load: ready 142 calls/1,190,132 tris; play-mid 109 calls/945,912 tris (pixelRatio 2)"}
+      ],
+      "child_impact_he": "קריאות הציור בתקציב, אבל המשולשים פי 2 עד 4.8 מ-500 אלף. בטלפון חלש עלול לגמגם; לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, LOD לעולם בזמן משחקון סגור.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בתוך המשחקון.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי ובטוח: אי אפשר להגיע למצב שבור, הקשות מהירות לא נותנות ניקוד כפול, ואין שגיאות קונסול.",
+    "worst": "בטלפון ההקשה נרשמת ללוחית השכנה, ובמחשב הכפתור הימני והגלגלת לא עושים מה ששחקן מחשב מצפה.",
+    "prototype": "השולחן הוא תרשים דו־ממדי של מלבנים ואימוג'י מודבק על המסך, בלי שום דבר בעולם התלת־ממדי ובלי שום עקבה אחרי הסיום.",
+    "needs_live": [
+      "זום החוצה בגלגלת בתוך המשחקון וחזרה לעבודה (לא צולם: הבדיקות רצו במצב הליכה)",
+      "התנהגות קנבס המשחקון בזמן מבט על (קפוא, חוסם גרירה, קליקים פעילים)",
+      "סיבוב מהיר בעכבר: האם היד נעצרת בדילוג על לוחית",
+      "רענון באמצע וכניסה חוזרת (דולגו בריצת הרובוט)",
+      "FPS בטלפון אמיתי מול 0.95–1.19 מיליון משולשים",
+      "צילום סיום, רמות 2 ו-3 (דולגו בתקציב הזמן)"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון ספירה וסדר על שולחן מצויר על המסך, לא בעולם. בטלפון ההקשה נרשמת ללוחית השכנה (S1), ובמחשב אין זום ומקשים במצב הליכה (S1); בתוך המשחקון הכפתור הימני מבצע פעולה ומבט העל משאיר את השולחן קפוא ופעיל. לא מאושר."
+}

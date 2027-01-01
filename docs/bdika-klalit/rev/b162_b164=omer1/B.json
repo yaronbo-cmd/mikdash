@@ -1,0 +1,261 @@
+{
+  "row": "b162:b164=omer1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "evidence_note_he": "הרובוט לא שיחק את המשחקון: play.events ריק, drivenBy=none, timedOut=true. רמות 2 ו-3 ומצבי הקצה דולגו (row time budget). כל בדיקות השליטה רצו במצב הליכה (act=null) ולא בתוך המשחקון. 'end-budget' אינו מסך סיום: הוא נראה כמו play-early. לכן חלק גדול מהציונים נשען על קריאת קוד.",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק על כפתור, גרירה למטה, החזקה, סיבוב)", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:86-104" },
+        { "test_he": "גלגלת מזיזה זום (במצב הליכה, בדרך למשחקון)", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (probe wheel-out: distRatio 1, st.act=null)" },
+        { "test_he": "גלגלת בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (קיים מאזין גלגלת בזמן משחקון; לא נבדק בפועל)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107 (אין בדיקת e.button: ימני = עבודה) + shared.md §2 (קנבס .h109-ui חוסם את המבט); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h162/act-chag.js:79-138 (אין שום טיפול במקשים); measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (עיגול כפתור אגודל ענק בפינה, ציורי קנבס שטוחים על מסך כהה)" },
+        { "test_he": "הממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:103,171 (fit ב-resize, פינות לפי A.W/A.H)" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה); code:src/game/h139/act3d.js:154 (צביטה חסומה ע\"י קנבס .h109-ui בתוך המשחקון, shared.md §2)" },
+        { "test_he": "אחרי זום המטרה בפריים, המצלמה לא תקועה", "result": "fail", "evidence": "code:src/game/h109/director.js:363 (מבט-העל יורד ל-520/360, קרוב יותר ממצלמת המשחקון בגובה 900, מרחק 1215) + director.js:1179 (המשחקון לא מצויר כשהמבט בחוץ, הקנבס הכהה קופא מעל)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "still:pc/07-play-early.jpg (המצלמה מראה את כל ההר מ-1215 יחידות מתחת למסך כהה 60%; אין חפץ עבודה בעולם); code:src/game/h162/act-chag.js:84,119" },
+        { "test_he": "הכוהן לא מסתיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:163 (X.kohen(false)); still:pc/07-play-early.jpg" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:84 (צילום קבוע S6.map.cam)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (לא הגיע לסוף)" }
+      ]
+    },
+    "10": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h162/act-chag.js:85 (אין גופים תלת־ממדיים, הכול ציור קנבס)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "code:src/game/h162/act-chag.js:85" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:102,111 (קצירה = כל החלקה למטה; טחינה = צבירת זווית בלי התנגדות)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/m-chag.js:111 (Math.abs: נדנוד הלוך-חזור נספר כסיבוב) + act-chag.js:96,100,102 (הקשה בכל מקום נחשבת 'הקשה בשוליים'; ניסוי כל שלוש התנועות תמיד מסיים)" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "המשחקון במקום האמיתי שלו בעולם", "result": "fail", "evidence": "still:pc/02-ready.jpg (רצפת אבן מרוצפת שכתוב עליה 'שדה העומר'); still:pc/07-play-early.jpg (מפת ההר מרחוק); code:src/game/world/grid.js:2472 (map.omer x1400 לא בשימוש)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "code:src/game/h162/act-chag.js:85 (לא נבנה כלום); code:src/game/h162/world162.js:1-28 (העולם לא שומר שום עקבה של העומר)" },
+        { "test_he": "כלי העבודה והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h162/act-chag.js:85 (אין כלים בעולם); code:src/game/h139/act3d.js:180-187 (end מסיר את A.G); סוף המשחקון לא צולם (pc/09 אינו סוף)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h162/act-chag.js:113 (snapAt ktzor/gold/issaron) + src/game/h160/kit160.js (midSave/midGet). הערה: ברמה 1 12 הקריאות לפני 'קצור!' אובדות ברענון" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/plan164.js:147 (delete s.mid[k] בסיום)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "guess (המעבר לא צולם)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] , pageErrors=[]; profiles.phone זהה" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h162/m-chag.js:94-100 (הקשה בזמן 'הן!' = clash, רק מורידה ניקוד)" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "code:src/game/h164/plan164.js:147" },
+        { "test_he": "קלט בזמן שהמשחקון 'ממתין' (מבט-על) לא משנה מצב", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-112 (dn לא בודק מבט-על) + src/game/h109/director.js:1179 (update לא רץ)" }
+      ]
+    }
+  },
+  "static_load": {
+    "pc_ready": "263 קריאות ציור, 2.35 מיליון משולשים",
+    "pc_play": "2767 קריאות ציור, 2.28 מיליון משולשים",
+    "phone_play": "1396 קריאות ציור, 1.14 מיליון משולשים, pixelRatio 2 (1600×720)",
+    "budget": "300 קריאות, 500 אלף משולשים",
+    "verdict_he": "חריגה פי 4.6 בקריאות ופי 2.3 במשולשים בטלפון, בזמן שהעולם רק רקע כהה מאחורי ציור דו־ממדי. דורש מכשיר אמיתי."
+  },
+  "findings": [
+    {
+      "title_he": "המשחקון כולו ציור שטוח על קנבס: אין אף חפץ תלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:85 (build: S.sw=0, לא נבנה כלום בעולם)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:119-137 (מסך כהה 60%, אימוג'י 🌾🧺, עיגולים ומלבנים, אנשים מצוירים)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (שורות 'אנשים' דו־ממדיים בתחתית, עיגול כפתור)" }
+      ],
+      "child_impact_he": "ילד רואה מדבקות שטוחות על מסך חשוך, לא שדה, לא מגל ולא אבוב. זה נראה כמו אפליקציה, לא כמו המשחק התלת־ממדי שהוא הכיר.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js (stationAct: draw על קנבס act3d)",
+      "fix_he": "לבנות את השדה, השיבולים, המגל, האבוב, הרחיים והנפות כחפצים בעולם, עם דמויות הסט החדש, ולהשאיר על הקנבס רק רמז ופקדים.",
+      "retest_he": "צילום אמצע משחק ב-800×360: החפצים בעולם, בנפח, בלי מסך כהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון לא במקום שלו: 'שדה העומר' הוא רצפת אבן, והמשחק עצמו הוא מפה מרחוק",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg (הכוהן על רצפה מרוצפת, השורה 'שדה העומר · מוצאי יום טוב')" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:81,83-84 (stand 40,40; place 0,30,0; cam = S6.map.cam)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2472 (map.omer {x:1400,z:300} מוגדר ולא בשימוש)" }
+      ],
+      "child_impact_he": "כתוב 'שדה' אבל עומדים בחצר מרוצפת, ואז קופצים למבט לילה מגובה רב על המקדש. אין תחושה שיצאנו לקצור.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעמיד את התחנה ואת המצלמה בשדה עצמו (נקודת map.omer), עם שיבולים בגובה העבודה.",
+      "retest_he": "צילומי פתיחה ואמצע: שדה, לילה, המון סביב, השחקן בגובה העבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה לא מראה שום דבר לעבוד עליו, וה'זום החוצה' בעצם מתקרב",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.stills[pc/07-play-early.jpg].cam.dist=1215" },
+        { "type": "code", "ref": "src/game/h109/director.js:363 (מבט-על ב-520 אופקי, גובה 360, קרוב יותר ממצלמת המשחקון 900/1215)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "גלגלת אחורה בתוך המשחקון מקרבת את המקדש במקום להרחיק. אין 'עמדת עבודה' לחזור אליה, רק מפה חשוכה.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:354-372",
+      "fix_he": "מצלמת עבודה קרובה בשדה; ומבט-העל יחושב יחסית למרחק המצלמה הנוכחי ולא כמרחק קבוע.",
+      "retest_he": "גלגלת אחורה 3 פעמים בתוך המשחקון: המרחק גדל בכל צעד; Esc מחזיר לאותה עמדה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במבט-על הקנבס הכהה קופא מעל העולם, חוסם את העכבר ועדיין מקבל קליקים",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא נקרא כשהמבט בחוץ, הקנבס לא מתנקה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:155 (קנבס מלא מסך, pointer-events:auto, לא מוסתר במבט-על)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (dn קורא ל-claim גם כשהמשחקון 'ממתין')" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:119 (מסך כהה 60% על כל המסך)" }
+      ],
+      "child_impact_he": "יוצא לזום, רואה את העולם חשוך מתחת לשכבה קפואה עם כפתורים שלא זזים; גרירה לא מסובבת את העולם; קליק 'בטעות' על הכפתור הקפוא נרשם במשחק (למשל 'התנגשות' בקריאה).",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153-158",
+      "fix_he": "להסתיר את קנבס המשחקון ולבטל בו pointer-events כל עוד המבט בחוץ (האירוע h109overview כבר קיים), ולחסום claim בזמן המתנה.",
+      "retest_he": "בתוך המשחקון: גלגלת עד מבט-על, גרירה בעכבר מסובבת את העולם, אין שכבה כהה, 'חזרה לעבודה' ממשיכה מאותו מצב בלי שינוי בניקוד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכפתור הימני של העכבר לא מסתכל סביב: הוא פועל כמו קליק שמאלי",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (אין בדיקת e.button)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ובמקום זה מבצע קצירה או תנועת נפה בטעות.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "באוברליי act3d: כפתור ימני עובר למבט של הבמאי (lookCandidate) ולא ל-claim.",
+      "retest_he": "גרירה בכפתור ימני בתוך המשחקון מסובבת את המבט ולא משנה את מצב המשחק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגלת העכבר לא עושה כלום בדרך למשחקון (מצב הליכה), בעוד שבטלפון הצביטה עובדת",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (wheel-out distRatio=1)" },
+        { "type": "measure", "ref": "profiles.phone.controls.probes[pinch-zoom-out].change.distRatio=5" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "במחשב אי אפשר להתרחק ולראות את העולם לפני שנכנסים; הגלגלת 'מתה'.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "shared.md §2: twin.js בלי מאזין גלגלת, main.js:509",
+      "fix_he": "להוסיף ב-twin.js גלגלת שמפעילה את אותו זום כמו הצביטה.",
+      "retest_he": "במצב הליכה במחשב: גלגלת אחורה מגדילה מרחק פי 3 לפחות, קדימה מחזירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אפשר לעבור שלבים בלי המיומנות: נדנוד במקום סיבוב, הקשה בכל מקום, ניסוי של כל התנועות",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/m-chag.js:111 (M.mill סופר Math.abs: הלוך-חזור נחשב סיבוב; הטחינה תמיד 40)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:96 (הזווית נמדדת סביב מרכז המסך: אצבע שמנדנדת ליד המרכז צוברת עד חצי סיבוב בכל תזוזה)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:100 + m-chag.js:102 (קצירה = כל גרירה של 80px למטה בכל מקום, תמיד 40)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:102 (הקשה בכל מקום נחשבת 'הקשה בשוליים') + m-chag.js:114-120 (תנועה שגויה רק מורידה ניקוד; מחזור הקשה/סיבוב/ניעור תמיד מסיים 13 נפות)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה תוך דקה שמספיק לשפשף ליד מרכז המסך או לנסות הכול. אין מה לשפר בטחינה ובקצירה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לספור רק סיבוב בכיוון אחד סביב מרכז הרחיים עצמם ולדרג לפי קצב אחיד; קצירה לפי מקום השיבולים וכיוון; הקשה רק על השפה; טעות בנפה = הקמח נשפך ממש וצריך לחזור.",
+      "retest_he": "נדנוד הלוך-חזור לא מקדם את הטחינה; הקשה במרכז המסך בשלב הנפות לא נספרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקלדת לפעולות בסיס במחשב",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:79-138 (אין טיפול במקשים)" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[space].reacted=false (נבדק במצב הליכה)" }
+      ],
+      "child_impact_he": "רווח לא 'שואל' ולא קוצר; חייבים לרדוף עם העכבר אחרי עיגול בפינה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js (אין שכבת מקלדת משותפת)",
+      "fix_he": "רווח = הכפתור הפעיל (קריאה/הורידו), חצים = תנופה וכיוון קצירה.",
+      "retest_he": "רמה 1 שלמה במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מאחורי מסך כהה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=2767, triangles=2281674" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=1396, triangles=1142458, pixelRatio=2" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם כולו מצויר ברזולוציה כפולה רק כדי להיות רקע חשוך; עלול להאט ולחמם.",
+      "systemic": true, "layer": "world",
+      "shared_code": "src/main.js:446 (view.workRes)",
+      "fix_he": "כשהמצלמה רחוקה והמשחק על הקנבס: להוריד pixelRatio ולכבות צללים, או לבנות את המשחקון קרוב בעולם.",
+      "retest_he": "renderer.info באמצע משחק בטלפון: עד 300 קריאות ו-500 אלף משולשים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "העומר לא משאיר שום עקבה בעולם",
+      "dim": 12, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/world162.js:1-28 (רק לוח היום והחצוצרות)" },
+        { "type": "code", "ref": "src/game/h162/act-chag.js:85" }
+      ],
+      "child_impact_he": "אחרי הקציר השדה נשאר כמו שהיה; אין מה לראות מהזום.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "פס קצור בשדה ושלוש קופות שנשארות עד סוף היום.",
+      "retest_he": "אחרי סיום: זום החוצה ורענון, רואים את הפס הקצור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החזקה שנתקעת: אם ה-pointerup הולך לאיבוד, האבוב ממשיך להסתובב ונשרף שוב ושוב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-chag.js:105 (turn לפי A.has('turn'))" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:110-112 (אין טיפול ב-blur או lostpointercapture)" },
+        { "type": "guess", "ref": "מעבר לשונית או Alt+Tab באמצע החזקה" }
+      ],
+      "child_impact_he": "חוזר לחלון והגרגרים נשרפים בלולאה בלי שנגע.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:110-112",
+      "fix_he": "לנקות את כל האצבעות ב-blur, visibilitychange ו-lostpointercapture.",
+      "retest_he": "החזקה, Alt+Tab, חזרה: האבוב עומד.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל נקי וברור: הניקוד יורד במדרגות ולא נכשלים; שמירת אמצע בשלוש נקודות ומחיקתה בסיום (plan164.js:147); אפס שגיאות קונסול.",
+    "worst": "במחשב אין שליטה של משחק מחשב: הגלגלת מתה בדרך, הכפתור הימני עושה עבודה, אין מקלדת; והמצלמה מראה מפה חשוכה במקום שדה.",
+    "prototype": "כל המשחקון ציור קנבס שטוח (אימוג'י, עיגולים, אנשים מצוירים) מעל עולם מוחשך: זה אבטיפוס, לא משחקון בעולם.",
+    "needs_live": [
+      "האם הגלגלת בתוך המשחקון מגיעה למבט-על ואיך הוא נראה מתחת לקנבס הקפוא",
+      "Esc ו'חזרה לעבודה' מתוך מבט-על במשחקון הזה",
+      "רענון באמצע כל אחד מהשלבים ורמה 2 ו-3 (לא צולמו)",
+      "מסך הסיום וה'מושלם' (הרובוט לא שיחק)",
+      "FPS בטלפון אנדרואיד עם 1396 קריאות ציור ב-DPR 2",
+      "איך מתחילים את המשחקון מההליכה: ready הגיע ל-timeout עם act=null אחרי 88 שניות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "קצירת העומר נעשית בשדה סמוך לירושלים, אבל התחנה מוצגת על רצפת אבן מרוצפת שנקראת 'שדה העומר'",
+      "rule_or_source": "מנחות י, ב: \"מצות העומר לבוא מן הקרוב\"; י, ג: \"שלוחי בית דין יוצאין מערב יום טוב ועושין אותו כריכות במחובר לקרקע\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "במחשב המשחקון נכשל בשליטה ובמצלמה: הגלגלת מתה בהליכה, הכפתור הימני עושה עבודה, אין מקלדת, והמצלמה מראה מפה חשוכה מרחוק במקום שדה. המכניקה ניתנת לעקיפה (נדנוד במקום סיבוב, הקשה בכל מקום, ניסוי כל התנועות), והמשחקון כולו ציור שטוח על קנבס. הרובוט לא שיחק אותו, ולכן הסיום, רמות 2 ו-3 ומצבי הקצה עדיין דורשים בדיקה."
+}

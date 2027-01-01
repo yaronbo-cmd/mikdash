@@ -90,7 +90,8 @@ export const RING = {
     const tpl = add(new T.Mesh(tplGeo(), MT.h6timberL)); tpl.castShadow = true;
     const tplHome = [TB[0], TB[2] + 1.16, TB[1]]; tpl.position.set(...tplHome);
     const TP = { on: null, drag: false };
-    const light = add(new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFC21A })));   // (the line of light: a bright warm yellow, it must be seen on pale stone) light.visible = false;
+    const light = add(new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFC21A })));   // (the line of light: a bright warm yellow, it must be seen on pale stone) ── tzevet-5: a line break (R16) ──
+        light.visible = false;
     // (build 128 tuning T4) its bright core, so the line reads on a small tablet; and the gold edge a fitting stone shows for a moment
     const core = new T.Mesh(PR.geo.box, new T.MeshBasicMaterial({ color: 0xFFF4B0 })); light.add(core); core.scale.set(1, 1.2, 0.45); core.position.y = 0.1;
     light.visible = false;
@@ -187,8 +188,8 @@ export const RING = {
       for (const L of A.loose) { const s = byId(L.id); laidG.add(laidMesh(s, L.q - s.len / 2, L.q + s.len / 2, 0.18)); }
       const F = rowFit(P, { ...A.row, loose: A.loose, dressed: A.dressed });
       for (const j of F.over) jointBar(j, MT.h6red, 0.04);
-      cord.material = F.rest === P.C && F.mid ? MT.h6light : MT.h6rope;
-      { const q0 = P.g0 + F.sL, q1 = P.g0 + P.G - F.sR; if (q1 - q0 > 0.2) { const me = new T.Mesh(sectorGeo(T, R.R - STP.tread, R.R, qAng(q0), qAng(q1), R.base, R.base + 0.04), F.rest === P.C && F.mid ? MT.h6green : MT.h6gold); laidG.add(me); } }   // (the hole still open: lit gold, green when it is the closing stone's)
+      const shut = closes(F); cord.material = shut ? MT.h6light : MT.h6rope;
+      { const q0 = P.g0 + F.sL, q1 = P.g0 + P.G - F.sR; if (q1 - q0 > 0.2) { const me = new T.Mesh(sectorGeo(T, R.R - STP.tread, R.R, qAng(q0), qAng(q1), R.base, R.base + 0.04), shut ? MT.h6green : MT.h6gold); laidG.add(me); } }   // (the hole still open: lit gold, green when it is the closing stone's)
       A.fit = F;
       if (H.state === 'up' && (P.order === 'left' ? F.sL >= F.hL : F.sR >= F.hR)) hoistAway();   // ── h128 ── (T8) ── /h128 ──
     }
@@ -217,12 +218,20 @@ export const RING = {
       A.keyMen = { wA, wB };
     }
     const keyOut = (u) => 1.0 * (1 - u);   // (amot outside the gap at advance u)
+    const TILT = 0.55;
     function keyPlace() {
       if (!key) return; const s = A.k, u = Math.min(s.a, s.b), d = key.userData, o = keyOut(u), sk = (s.a - s.b) * 0.9;
       key.position.set(d.c[0] + d.out[0] * o, 0, d.c[2] + d.out[1] * o); key.rotation.y = sk;
       const shake = s.jam ? Math.sin(A.t * 60) * 0.04 : 0;
-      const place = (g, q, adv, lead) => { const p = ptAt(q, R.R + 0.25 + keyOut(adv), R.base + 0.2); g.position.set(p[0] + (lead ? shake : 0), p[1], p[2]); g.rotation.set(0, -d.am, 0); g.rotateZ(0.55); };
+      const place = (g, q, adv, lead) => { const p = ptAt(q, R.R + 0.25 + keyOut(adv), R.base + 0.2); g.position.set(p[0] + (lead ? shake : 0), p[1], p[2]); g.rotation.set(0, -d.am, 0); g.rotateZ(g === barB ? -TILT : TILT); };   // (each bar leans away from the gap, so its man does not stand before it)
       place(barA, d.q0, s.a, s.a > s.b), place(barB, d.q1, s.b, s.b > s.a);
+      // (each man stands behind his bar's head and both his hands are on it: he steps in as the bar goes in)
+      if (A.keyMen) for (const [w, g] of [[A.keyMen.wA, barA], [A.keyMen.wB, barB]]) {
+        if (!w || !w.a) continue; g.updateMatrixWorld(true);
+        const at = (h) => g.localToWorld(new T.Vector3(0, h, 0)), p = at(1.95);
+        w.a.path = null; w.a.x = p.x + d.out[0] * 0.85; w.a.z = p.z + d.out[1] * 0.85; w.fx = p.x - d.out[0]; w.fz = p.z - d.out[1];
+        w.a.dmutReach = () => ({ R: at(1.75), L: at(2.12), axis: at(2.2).sub(at(1.2)).normalize(), palm: true });
+      }
     }
     const barScr = (g) => { if (!g) return null; g.updateMatrixWorld(true); const p = g.localToWorld(new T.Vector3(0, 2.0, 0)); return sc(X, p.x, p.y, p.z); };
     const cScr = () => sc(X, C0[0], R.top, C0[1]);
@@ -369,9 +378,26 @@ export const RING = {
       const fresh = missingStone(P, inHand());   // (by length: a cracked twin in hand stands for its twin)
       trayLay(); if (fresh) setTimeout(() => { trayAdd(fresh); ev('brought:' + fresh.id); }, 600);
     }
+    /** the hole is the closing stone's: the right width, on the middle mark, no joint over a joint, no stranger, nothing loose. (The turn,
+     *  left then right, is how the masons work; a row that came out right without it is still right) */
+    const closes = (F) => F.bull || (F.rest === P.C && F.mid && !F.over.length && !F.gape.length && !A.loose.length);
+    /** the tray is empty and the row does not close: bring the stone that is missing, or show which laid stone to lift and why */
+    function rowHelp(dt) {
+      if (A.bulled || A.tray.length || !A.fit) { A.stuckT = 0; return; }
+      A.stuckT = (A.stuckT || 0) + dt; if (A.stuckT < 2.5) return; A.stuckT = -6;
+      const F = A.fit, fresh = missingStone(P, inHand());
+      if (fresh && !F.gape.length) { trayAdd(fresh); ev('brought:' + fresh.id); return; }
+      const at = (q) => { const p = ptAt(q, R.R - STP.tread / 2, R.top); X.hand({ x: p[0], y: p[1] + 0.1, z: p[2] }); };
+      const midOf = (id) => { let q = P.g0; for (const k of A.row.left) { const l = byId(k).len; if (k === id) return q + l / 2; q += l; } q = P.g0 + P.G; for (const k of A.row.right) { const l = byId(k).len; if (k === id) return q - l / 2; q -= l; } return P.g0 + P.G / 2; };
+      ev('help');
+      if (A.loose.length) { at(A.loose[0].q); X.line('אבן אחת לא צמודה לשכנתה · הקישו עליה, והניחו אותה צמוד', 5200); return; }
+      if (F.gape.length) { at(midOf(F.gape[0])); X.line('האבן הזאת ממעלה אחרת · הקישו עליה כדי להחזיר אותה', 5200); return; }
+      if (F.over.length) { const j = F.over[0]; at(j); X.line('תפר מעל תפר, והמעלה תיסדק · הקישו על אבן ליד הקו האדום, והחליפו סדר', 5600); return; }
+      const side = F.sL > F.hL ? 'left' : 'right', L = A.row[side]; if (L.length) { at(midOf(L[L.length - 1])); X.line('הרווח לא באמצע · הקישו על האבן הזאת, והעבירו אותה לצד השני', 5600); }
+    }
     function afterRow() {
       const F = A.fit;
-      if (F.bull && !A.bulled) { A.bulled = 1; X.quick({ x: cord.position.x, y: cord.position.y + 0.5, z: cord.position.z }, QUICK.bull, cord); V.gong(392, false); setTimeout(() => toKey(), 1200); }
+      if (closes(F) && !A.bulled) { A.bulled = 1; X.quick({ x: cord.position.x, y: cord.position.y + 0.5, z: cord.position.z }, QUICK.bull, cord); V.gong(392, false); setTimeout(() => toKey(), 1200); }
     }
     /* ── step 3 ── */
     function toKey() {
@@ -443,6 +469,7 @@ export const RING = {
           V.frame();
           if (A.phase === 'tpl' && TP.drag) X.hand(null);
           if (A.phase === 'tpl' || A.phase === 'row') tplFrame(dt);
+          if (A.phase === 'row') rowHelp(dt);
           hoistFrame(dt);   // ── h128 ── (T8) ── /h128 ──
           if (A.phase === 'key') keyFrame(dt);
           if (A.phase === 'moment') { A.mT += dt; if (A.mT > 4.6 || (A.skip && A.mT > 1)) end1(); }
@@ -457,6 +484,7 @@ export const RING = {
         if (A.phase === 'key') { const a = barScr(barA), b = barScr(barB); return [a, b].some((q) => q && Math.hypot(p.x - q[0], p.y - q[1]) < Math.max(160, gripR() * 1.6)); }
         return A.phase === 'moment';
       },
+      still: () => ['tpl', 'row', 'key'].includes(A.phase),
       holds() { return A.phase === 'key' && Object.keys(A.fing).length > 0; },
       end() {
         camLift(0);

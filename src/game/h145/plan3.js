@@ -10,6 +10,7 @@
  * THE SAVE (G.h145): what the child left in the world — every beam's locked angle, how many groups stand, each module's layers and
  * which one is loose, the corner sills' shifts, the tablets' red grooves and stains, the steps, the masts, the marks. */
 import { RUNS3, CORNERS, TABLETS } from './ring.js';
+import { GADER } from './gader-on.js';
 
 export const SEGS = Object.freeze(['E', 'N', 'E2', 'S', 'W']);
 export const CORNER_ORDER = Object.freeze(['NE', 'SE', 'NW', 'SW']);
@@ -42,10 +43,22 @@ const RAW = [
   P('maalot6', 'maalot', { kind: 'pair', pair: 5 }),
   P('hishtachavaya', 'hish', { kind: 'end' }),
 ];
+/* ── gader (30.12) ── the first place is built as a real fence in THREE short visits, another work between them (ירון 30.12: "לעבור באמצע השלב למשימה
+ * אחרת ואחכ לחזור למשימה של הגדר מהשלב בו הסתיימה"): string and sockets · a pair of steps · post and rails · a pair of steps · slats, and the friends
+ * go on. The whole place stands with both ways of slats, so its later completion (hashE) is part of the third visit. */
+if (GADER) {
+  const by = (id) => RAW.find((m) => m.id === id), g = (part) => P('gader' + part, 'gvul', { kind: 'gad', place: 'E', part, visit: 1 }), f = (id, gad) => ({ ...by(id), gad });
+  /* THE WHOLE LENGTH (ירון 31.12: "צריך לתת לילד לבנות את הגדר לכל אורכה, בוודאי עם משלבים עם משחקון מקביל אחר"): every side, every corner and the closing is
+   * built by him as this same fence, one short visit each, and between any two of them there is another work. gad = which of the short visits (act-gader.js SEQ);
+   * the completion of the north (hashN) goes: his fence has both ways of slats at once. */
+  const all = [g(1), by('maalot'), g(2), by('maalot2'), g(3), by('maalot3'), f('gvulN', 'a'), by('ot1'), f('gvul2', 'b'), by('maalot4'), f('gvulS', 'a'), by('otS1'), f('gvulW', 'b'), by('ot2'), f('gvul3', 'c'), by('otS2'),
+    f('pinaSE', 'c'), by('maalot5'), f('pinaNW', 'c'), by('ot3'), f('pinaSW', 'c'), by('otE2'), f('sgira', 'z'), by('maalot6'), by('hishtachavaya')];
+  RAW.splice(0, RAW.length, ...all);
+}
 export const PLAN3 = Object.freeze(RAW.map((m, i) => Object.freeze({ ...m, n: i, lv: 1, work: m.k })));
 const byId = (id) => PLAN3.find((m) => m.id === id) || null;
 /** the pairs open after these visits (§1.3) */
-export const PAIR_AT = Object.freeze([3, 6, 9, 12, 14, 16]);
+export const PAIR_AT = Object.freeze(GADER ? [1, 2, 3, 6, 13, 18] : [3, 6, 9, 12, 14, 16]);
 /** which places stand beside which on the ring (a built place opens these; §6 "מקטע שנבנה") */
 export const NEXT_TO = Object.freeze({ E: ['E2', 'N'], E2: ['E', 'S'], N: ['E', 'W'], S: ['E2', 'W'], W: ['N', 'S'] });
 export const CORNER_SIDES = Object.freeze({ NE: ['E', 'N'], SE: ['E2', 'S'], NW: ['N', 'W'], SW: ['S', 'W'] });
@@ -77,9 +90,14 @@ export function create3(save, o = {}) {
   const st = norm3(save);
   const rnd = o.random || (() => Math.random());
   const isDone = (id) => st.done.includes(id);
+  if (GADER && (isDone('gvul1') || (st.gv.E && st.gv.E.done))) {   // (a save from before: the first place stands, its three visits are done)
+    st.done = st.done.filter((id) => id !== 'gvul1' && id !== 'hashE'); for (const k of [1, 2, 3]) if (!isDone('gader' + k)) st.done.push('gader' + k);
+    const g = st.gv.E || (st.gv.E = {}); Object.assign(g, { done: 1, part: 3, built: 3, lv: 2, layers: [2, 2, 2], ang: g.ang || [0, 0, 0] }); st.gvB = Math.max(1, st.gvB | 0); st.visits = Math.max(3, st.visits | 0);
+  }
+  if (GADER) { for (const p of SEGS) { const g = st.gv[p]; if (g && g.done && (g.lv | 0) < 2) Object.assign(g, { lv: 2, hashed: 1, layers: [2, 2, 2] }); } if (st.pend && st.pend.k === 'gvul') st.pend = null; }   // (a save from the days of the completions: both ways of slats stand)
   const built = (p) => !!(st.gv[p] && st.gv[p].done);
   /** the level a straight place plays at (its own if built; else by how many straight places stand: two at A, then B) */
-  const segLv = (p) => (st.gv[p] && st.gv[p].lv) || (st.gvA < 2 ? 1 : 2);
+  const segLv = (p) => (st.gv[p] && st.gv[p].lv) || (GADER ? 2 : st.gvA < 2 ? 1 : 2);
   const M = {
     st,
     get plan() { return PLAN3; },
@@ -88,6 +106,7 @@ export function create3(save, o = {}) {
       if (!m) return 1;
       if (m.kind === 'seg') return segLv(m.place);
       if (m.kind === 'hash') return 2;
+      if (m.kind === 'gad') return 1;
       if (m.kind === 'corner' || m.kind === 'close') return 3;
       if (m.kind === 'ot') return TABLETS[m.place].lv;
       if (m.kind === 'ev') return m.lv || 1;
@@ -99,10 +118,11 @@ export function create3(save, o = {}) {
     /** is this plan work open now (§6) */
     canDo(m) {
       if (!m || isDone(m.id)) return false;
-      if (!st.intro && m.id !== 'gvul1') return false;
+      if (!st.intro && m.id !== PLAN3[0].id) return false;
       switch (m.kind) {
         case 'seg': return m.place === 'E' || NEXT_TO[m.place].some(built);
-        case 'hash': return st.gvA >= 2 && built(m.place) && (st.gv[m.place].lv | 0) === 1 && !st.gv[m.place].hashed;
+        case 'gad': return m.part === 1 || (isDone('gader' + (m.part - 1)) && isDone(m.part === 2 ? 'maalot' : 'maalot2'));
+        case 'hash': return st.gvA >= (GADER ? 1 : 2) && built(m.place) && (st.gv[m.place].lv | 0) === 1 && !st.gv[m.place].hashed;
         case 'corner': {
           if (!(st.gvB >= 1) || !CORNER_SIDES[m.place].every(built)) return false;
           if (m.place === 'SW') return ['NE', 'SE', 'NW'].every((c) => built(c));
@@ -137,7 +157,7 @@ export function create3(save, o = {}) {
     isDone,
     finished: () => PLAN3.every((m) => isDone(m.id)),
     progress: () => st.done.length / PLAN3.length,
-    count: () => [st.done.filter((id) => (byId(id) || {}).visit).length, 16],
+    count: () => [st.done.filter((id) => (byId(id) || {}).visit).length, PLAN3.filter((m) => m.visit).length],
     streak(n) { if (n > st.best) st.best = n; return st.best; },
     flaw(f, o2 = {}) { st.flaws.push({ f, at: o2.at || null }); return 0; },
     /** the act writes what it left in the world as it goes (the world draws from here) */
@@ -153,6 +173,7 @@ export function create3(save, o = {}) {
       st.res[m.id] = { stars };
       const was = { gvA: st.gvA };
       if (m.kind === 'seg') { const g = M.gv(m.place); g.done = 1; g.lv = g.lv || segLv(m.place); if (g.lv === 1) st.gvA++; else st.gvB++; if (g.lv === 2 && !st.demo) st.demo = 1; }
+      if (m.kind === 'gad') { const g = M.gv(m.place); g.part = m.part; if (m.part === 3) { Object.assign(g, { done: 1, built: 3, lv: 2, ang: [0, 0, 0], layers: [2, 2, 2], weak: g.weak || [], scores: [40, 40, 40] }); st.gvB++; } }
       if (m.kind === 'hash') { const g = M.gv(m.place); g.hashed = 1; }
       if (m.kind === 'corner') { M.gv(m.place).done = 1; st.corners++; }
       if (m.kind === 'close') { M.gv('C').done = 1; }
@@ -165,12 +186,12 @@ export function create3(save, o = {}) {
     },
     /** §3.4: decide the event after a visit (from the third on; one in three; never twice in a row; the fifth after four without) */
     maybeEvent(m) {
-      const E = st.ev; if (st.visits < 3) { E.since++; return null; }
+      const E = st.ev; if (st.visits < (GADER ? 5 : 3)) { E.since++; return null; }
       if (E.last) { E.last = 0; E.since = 1; return null; }
       const force = globalThis.__H145_EV;
       const go = force === 'off' ? false : force ? true : E.since >= 4 || rnd() < 1 / 3;
       if (!go) { E.since++; return null; }
-      const isG = m.k === 'gvul', kinds = isG ? (m.kind === 'seg' ? ['night', 'world'] : ['night']) : ['night'];
+      const isG = m.k === 'gvul'; if (isG && GADER) { E.since++; return null; } const kinds = isG ? (m.kind === 'seg' ? ['night', 'world'] : ['night']) : ['night'];
       const ev = typeof force === 'string' && kinds.includes(force) ? force : kinds[Math.floor(rnd() * kinds.length)] || 'night';
       st.pend = { k: isG ? 'gvul' : 'ot', ev, place: m.place, lv: M.levelOf(m) };
       E.last = 1; E.since = 0; E.n++;
@@ -199,7 +220,7 @@ export function create3(save, o = {}) {
 }
 /** the target masts a work aims at (driven in at its first visit) */
 export function mastsOf(m) {
-  if (!m) return [];
+  if (!m || m.gad) return [];   // (his fence goes by a string, not by far masts)
   if (m.kind === 'seg' || m.kind === 'close') return [RUNS3[m.kind === 'close' ? 'C' : m.place].target];
   if (m.kind === 'corner') return CORNERS[m.place].arms.map((a) => a.target);
   return [];

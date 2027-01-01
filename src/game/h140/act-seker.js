@@ -10,6 +10,8 @@
  *    the channel's cover pours the water; the rope pulled down (drag down on the right half) at a depth point; level C: hold the jug.
  *  · the camera behind the chorobates looking along the line to the staff (§12.1), the kohen out of the picture while his hands work.
  *  · what is measured stays: a stake and a pennant at every station, the fill's gold ghost over the depth points (world0.js). */
+import { slice1On } from '../h165/slice1-bkia.js';   // ── prusa0 ──
+import { makeCrew } from '../h146/slice2.js';   // ── prusa0 ── stage 0 inside the living world: יואב and a crew beside the child (?slice1=0: as 140) ── /prusa0 ──
 import { BOOK } from '../world/grid.js';
 import { makeSeker, SEKER } from './m-seker.js';
 import { act3d, DP } from '../h139/act3d.js';
@@ -235,6 +237,23 @@ export const SEKER_ACT = {
       if (M.jug.sealed) { A.seg({ x: x + 20, y: y + band * 3.5 }, { x: x + w - 40, y: y + band * 3.5 }, M.jug.ok ? '#3A70B8' : '#B0402A', 3); A.text('⤓', x + w - 34, y + band * 3.5, { px: 14, stroke: false, c: M.jug.ok ? '#3A70B8' : '#B0402A' }); }
     }
     void gy; void SEKER;
+    // ── prusa0 ── (ירון 22.12: stage 0 the same way as stages 1–2) the crew, wrapped around the act's own frame/dispose
+    let CW = null;
+    { const f0 = def.frame, d0 = def.dispose;
+      def.frame = function (dt, A) { const r = f0 ? f0.call(this, dt, A) : undefined; try { if (!CW && slice1On() && M) { CW = makeCrew(A, X); crewMake(A); } if (CW) { crewFrame(dt, A); if (M && M.done && !CW.fin) { CW.fin = 1; CW.cheer(); CW.say('end', END, 3200); } CW.frame(dt); } } catch (e) { /* */ } return r; };
+      def.dispose = function (...a) { try { CW && CW.dispose(); } catch (e) { /* */ } return d0 ? d0.apply(this, a) : undefined; }; }
+    const g0 = (A, x, z) => ({ x, y: A.ground(x, z), z });
+    const every = (k, act, secs) => { const F = CW.men[k]; if (!F) return; F.__t = (F.__t || 0) + 1 / 60; if (F.__t > secs) { F.__t = 0; try { F.play(act, { restart: true, once: true }); } catch (e) { /* */ } } };
+    const END = 'המדידה רשומה במגילה. ככה יודעים איפה ההר גבוה ואיפה נמוך';
+    function crewMake() { CW.man('yoav', 'banai-chason'); CW.man('rod', 'uman-bniya'); CW.man('k', 'naar-avoda', 'kneel');
+      CW.say('start', 'הוא מחזיק את המוט שם. תכוון אליו, והמים בתעלה יגידו לך אם זה ישר', 4200); }
+    function crewFrame(dt, A) {
+      const p = curPos(), t = aimTo(), a = Math.atan2(t.z - p.z, t.x - p.x), ux = Math.cos(a), uz = Math.sin(a), sx = -uz, sz = ux;
+      CW.put('yoav', g0(A, p.x + sx * 3.4 - ux * 1.5, p.z + sz * 3.4 - uz * 1.5), p); CW.put('k', g0(A, p.x - sx * 2.3, p.z - sz * 2.3), p);
+      CW.put('rod', g0(A, t.x + sx * 0.8, t.z + sz * 0.8), p);
+      if (S.flash !== CW.lf) { CW.lf = S.flash; if (S.flash) { CW.cheer(['yoav']); CW.say('lock', 'מפולס! עכשיו חותמים במגילה', 2400); } }
+    }
+    // ── /prusa0 ──
     return act3d(m, X, def);
   },
 };

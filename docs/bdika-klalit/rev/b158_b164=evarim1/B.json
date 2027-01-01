@@ -1,0 +1,242 @@
+{
+  "row": "b158:b164=evarim1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה (צעד, גרירת חלק, שפשוף מלח)", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:48-51 — המשחקון בנוי לשתי ידיים בו-זמנית (ימין צעד, שמאל מחזיקה כובד); לעכבר יש מצביע אחד, ולחיצה נוספת אחרי ההגעה מניחה את החלק מיד" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה ליד התחנה); בתוך המשחקון הגלגלת כן עובדת לפי הקוד: code:src/game/h109/director.js:390-397 — לא נבדק ברובוט בתוך המשחקון" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:455 (hudEl → return) + code:src/game/h139/act3d.js:154-158 — הקנבס של המשחקון הוא h109-ui, אז מבט ימני לא מתחיל; הלחיצה הימנית הולכת ל-claim כלחיצת עבודה. measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (arrows/wasd/space/escape: reacted=false); code:src/game/h139/act3d.js — אין שום keydown במשחקון, אין רווח לצעד" },
+        { "test_he": "גרירה לא מתנתקת, ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture), :105/:173 (fit על resize, הפינות מחושבות מחדש)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg — הוראה 'ימין: ... שמאל: ...' בשפת אגודלים, כפתור צעד עגול בפינה; still:pc/14-end-budget.jpg — אימוג'י ⬜ כחלק הנגרר" }
+      ]
+    },
+    "6": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "code:src/game/h109/director.js:417 + :348 — צביטה בתוך המשחקון לא מתחילה כי הקנבס h139-act מסומן h109-ui; גלגלת עובדת בקוד (director.js:390). הרובוט בדק רק במצב הליכה: measure:profiles.pc.controls.zoomOutWorks=false, measure:profiles.phone.controls.probes[pinch-zoom-out].zoomOut=true (בהליכה בלבד)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "guess — לא צולם זום בתוך המשחקון; בזמן מבט-על הקנבס של המשחקון (z-index 55, pointer-events auto) מכסה את קנבס העולם, כך ש-OrbitControls כנראה לא מקבל גרירה וגלגלת: code:src/game/h139/act3d.js:155, src/main.js:89" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/08-play-mid.jpg — מצלמה עוקבת מאחורי הכוהן, הכבש פנוי, העיגול מעל הראש ברור; code:src/game/h158/act-evarim.js:72 (X.track)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h158/act-evarim.js:72 — בשלב ההליכה המצלמה רודפת את הכוהן כל פריים בזמן שהיד השמאלית גוררת את נקודת הכובד; העיגול מצויר על ראש הכוהן ולכן נע יחד; דורש בדיקה חיה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "code:src/game/h158/act-evarim.js:88 (אירוע row → X.shot מלמעלה על השורה, פעמון); לא צולם — הרובוט לא הגיע לסוף" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (המקום שבו מניחים = המקום שהילד רואה)", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:60 — נקודת ההנחה מחושבת על מישור אופקי בגובה FL+6=22, בזמן שפני הכבש בגובה 16 עד 20.5 (src/game/world/grid.js:2257, :2309). חישוב לפי מצלמת התחנה (act-evarim.js:42): הנחה בדיוק על העיגול הזהב של רמה 1 (u=0.15) נרשמת כ-u≈0.33, כלומר כ-2.9 אמות: ציון 10 והודעת 'מחצי כבש ולמטה, במערבו'" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "code:src/game/h158/act-evarim.js:60 — החלק מונח ב-yAt(z)+0.35 בלי סיבוב לשיפוע הכבש (כ-16°), קצה אחד צף וקצה אחד נוגע; still:pc/08-play-mid.jpg — הכבש נראה במדרגות והכוהן הולך על קו ישר (yAt), לא אומת" },
+        { "test_he": "משקל מורגש (משא כבד = קצב איטי)", "result": "pass", "evidence": "code:src/game/h158/m-evarim.js:18-23 (beat 0.75 לראש עד 0.38 לידיים), :60 (החלקה כשמהר מדי)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h158/m-evarim.js:44-48,64 — הסחיפה של הכובד נעצרת על כל אבן יציבות ומתאפסת שם; בין אבנים (4 צעדים) הסחיפה המקסימלית בערך 0.08 ליחידה בשנייה מול סף 1.25, כך שהכובד לא יוצא מהעיגול אלא אם מחכים יותר מ-13 שניות. :60 — רק צעד מהיר מדי נענש, צעד איטי אף פעם לא. הליכה בזהב (40) בלי לגעת ביד השמאלית ובלי קצב" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2309 (BOOK.sB2.evarim, הכבש x −46…−30); still:pc/08-play-mid.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h158/world158.js:21 — בעולם נשארת שורה קבועה של 9 קופסאות במקומות קבועים (0.52+0.05i), לא המקום שבו הילד הניח; code:src/game/h161/plan161.js:193 שומר רק link.evarim=1, out.placed לא נשמר" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 — כל קבוצת המשחקון (אבני היציבות, הגשם ורצועות המלח של רמה 3, החלקים) מוסרת בסוף; אין כלים או פיגומים במשחקון הזה. צילום סיום לא קיים: still:pc/14-end-budget.jpg עדיין בשלב ההנחה" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h158/m-evarim.js:97 — נקודת שמירה רק בין משא למשא; ברמה 1 יש משא אחד, אז אין שמירה כלל" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "guess — code:src/game/h158/m-evarim.js:97-98 + src/game/h139/act3d.js:80: הנקודות של משא שהתחיל אחרי נקודת השמירה כבר נשלחו ל-X.hit; כניסה חוזרת מחזירה למשא הזה ומשלמת עליו שוב" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:profiles.phone.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/h158/act-evarim.js:51,60,103,111 — אחרי הצעד האחרון אייקון החלק מצויר בדיוק במקום כפתור הצעד, ואין מרחק גרירה מינימלי: הקשה נוספת בקצב הצעדים מניחה את החלק מיד במזרח, ציון 10, בלי ביטול" },
+        { "test_he": "קלט לא מגיע למשחקון כשהוא בהמתנה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-108 (dn בודק רק landed/finished) מול src/game/h109/director.js:1179 (update נעצר במבט-על) — לחיצה על פינת הצעד במבט-על קוראת ל-D.step בזמן שהזמן קפוא, וזה נרשם כהחלקה (m-evarim.js:60)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים מצב ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הנחה על העיגול הזהב נרשמת כהחטאה: נקודת ההנחה מחושבת בגובה הלא נכון",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:60 (onPlane בגובה FL+6)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2257,2309 (FL=16, TOP=25, הכבש z 10.5…42.5)" },
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:71-72 (d ≤ 0.75 → 40, ≤ 2 → 20, אחרת 10)" },
+        { "type": "guess", "ref": "חישוב גאומטרי לפי מצלמת התחנה act-evarim.js:42: הנחה על העיגול (u=0.15) נרשמת u≈0.33, הפרש כ-2.9 אמות" }
+      ],
+      "child_impact_he": "הילד גורר את החלק בדיוק לעיגול הזהב, מקבל 10 נקודות והודעה שהוא טעה, והחלק נוחת כשלוש אמות נמוך יותר. הוא לא מבין מה עשה לא נכון, ואי אפשר לקבל 'מושלם' בלי לנחש תיקון.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לחשב את נקודת ההנחה על פני הכבש עצמו (raycast על משטח הכבש, או מישור משופע לפי yAt), ולהציג צל נחיתה במקום שבו החלק ינחת באמת.",
+      "retest_he": "ברמה 1 להניח את החלק בדיוק על העיגול: ציון 40, בלי הודעת טעות, והחלק בתוך העיגול.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מיומנות האיזון מיותרת: הליכה בזהב בלי יד שמאל ובלי קצב",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:44-48 (אין סחיפה על אבן, הסחיפה איטית)" },
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:64 (cog=0 על כל אבן)" },
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:60 (רק צעד מהיר מדי נענש)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.feedback: 'quick מדויק! 1' אחרי ההליכה, בלי קלט שמאל (eventLog.inputCount=0)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלה מהר שמספיק ללחוץ לאט על כפתור הצעד. העיגול והנקודה שמעל הראש לא משנים כלום, וההליכה הופכת ללחיצה סתמית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "סחיפה שמצטברת גם בהמתנה ובצעד איטי, איפוס חלקי בלבד על אבן, ועונש גם על צעד איטי מדי, כך שהקצב והאיזון שניהם נדרשים לזהב.",
+      "retest_he": "לשחק רק עם כפתור הצעד, לאט: הכובד יוצא מהעיגול לפחות פעם אחת והציון של ההליכה יורד מ-40.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה אחת נוספת אחרי הצעד האחרון מניחה את החלק מיד במקום הלא נכון",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:51 (כל מגע בשלב ההנחה מתחיל גרירה)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:60 (השחרור מניח מיד, אין מרחק מינימלי ואין ביטול)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:103,111 (אייקון החלק מצויר בפינה הימנית, באותו מקום של כפתור הצעד)" }
+      ],
+      "child_impact_he": "ילד שמקיש צעדים בקצב לוחץ עוד פעם אחת מתוך הרגל, והחלק נוחת מיד בצד המזרחי עם 10 נקודות. אין דרך להרים אותו שוב.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לנעול את הקלט לרגע אחרי ההגעה, לדרוש גרירה של לפחות 40 פיקסלים כדי להניח, ולאפשר להרים חלק שהונח (כלל 24).",
+      "retest_he": "להקיש 13 פעמים על כפתור הצעד בקצב: החלק לא מונח, והוא נשאר בידי הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון: אין צביטה לזום ואין מבט בכפתור ימני; הלחיצה הימנית נחשבת לחיצת עבודה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:154-158 (קנבס מלא מסך עם המחלקה h109-ui)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348,417,455 (hudEl מדלג על צביטה ועל מבט)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:44-53 (claim לא בודק איזה כפתור נלחץ)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "בטלפון אי אפשר לצבוט החוצה באמצע ההליכה. במחשב לחיצה ימנית כדי להסתכל סביב מתחילה במקום זה החזקה של הכובד או צעד.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לפטור את הקנבס h139-act מבדיקת hudEl (או לבדוק רק אלמנטי DOM של ה-HUD), ולהעביר לחיצה ימנית ושתי אצבעות למצלמה לפני claim.",
+      "retest_he": "באמצע ההליכה: צביטה בטלפון מרחיקה את המצלמה, גרירה ימנית במחשב מסובבת אותה, ומצב המשחקון לא משתנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב: אין מקלדת, אין גלגלת במצב הליכה, והמשחקון דורש שתי ידיים בעכבר אחד",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; profiles.pc.controls.keys reacted=false (חיצים, WASD, רווח, Esc)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready.jpg)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:110 (הוראה 'ימין… שמאל…')" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה רווח לצעד ואת הגלגלת ליד התחנה, ושום דבר לא קורה. ההוראה מדברת על שתי ידיים, אבל יש לו רק עכבר אחד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "רווח או חץ למעלה לצעד, חצים ימינה ושמאלה לכובד, הוראה נפרדת למחשב, וגלגלת שעובדת גם במצב הליכה (twin).",
+      "retest_he": "במחשב: הליכה שלמה עם רווח וחצים; גלגלת ליד התחנה מרחיקה את המצלמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במבט-על הקנבס של המשחקון חוסם את סיבוב העולם, וקליקים עדיין מגיעים למשחקון הקפוא",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-108,155 (dn בלי בדיקת המתנה, קנבס מעל הכול)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (update לא רץ במבט-על)" },
+        { "type": "code", "ref": "src/main.js:89 (OrbitControls על קנבס העולם שמתחת)" }
+      ],
+      "child_impact_he": "הילד יוצא למבט-על כדי להסתכל, מנסה לסובב, והעולם לא זז. קליק בפינה הימנית נרשם כהחלקה, והציון של ההליכה יורד בלי שהוא שיחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:155",
+      "fix_he": "במבט-על: pointer-events:none לקנבס המשחקון, ו-dn שמתעלם מקלט כשהבמאי במצב המתנה.",
+      "retest_he": "גלגלת עד מבט-על, גרירה וגלגלת מסובבות ומקרבות את העולם, וספירת ההחלקות לא משתנה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "החלקים שהילד הניח לא נשארים: העולם מציג שורה קבועה של 9 קופסאות",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/world158.js:21" },
+        { "type": "code", "ref": "src/game/h161/plan161.js:193 (רק link.evarim=1)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:114 + src/game/h139/act3d.js:183 (החלקים של המשחקון נמחקים בסוף)" }
+      ],
+      "child_impact_he": "אחרי הסיום, ההנחה שלו (גם אם הייתה במזרח או במקום אחר) מוחלפת בשורה גנרית במקומות אחרים מאלה שבמשחקון. מה שהוא עשה לא נראה בעולם (כללים 6 ו-55).",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "לשמור את u ואת הצד של כל חלק (M.placed) בתוצאה, ולצייר בעולם את החלקים במקומות שלהם.",
+      "retest_he": "להניח חלק לא מדויק, לסיים, לטעון מחדש ולהסתכל מלמעלה: החלק נמצא בדיוק במקום שבו הונח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירה באמצע ברמה 1, ובכניסה חוזרת ייתכן תשלום כפול",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/m-evarim.js:97-98 (snapshot רק בין משא למשא, עם pts)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (כל ציון כבר נשלח ל-X.hit)" },
+        { "type": "guess", "ref": "לא נבדק: measure:v2.errors=['edge cases skipped: row time budget']" }
+      ],
+      "child_impact_he": "רענון באמצע רמה 1 מחזיר להתחלה. ברמות 2 ו-3, יציאה באמצע משא וכניסה חוזרת עלולות לשלם שוב על אותו משא.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h157/kit157.js:74",
+      "fix_he": "לשמור אחרי כל שלב (הליכה, הנחה, מלח), ולשמור את הניקוד הגלובלי של המשחקון רק בסיום או עם קיזוז.",
+      "retest_he": "רענון בשלב המלח של משא 2 ברמה 2: חוזרים לאותו שלב, והניקוד בכותרת לא גדל פעמיים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אבן יציבות זהובה שלא עושה כלום",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/world/grid.js:2309 (stones: 46, 40, 34, 28)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:29,35 (walkZ: עצירות ב-z≈41.7, 34.9, 28.1)" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg (ארבעה משטחים זהובים)" }
+      ],
+      "child_impact_he": "ארבעה משטחים זהובים מצוירים, אבל רק שלושה מייצבים. על המשטח שב-z=40 לא קורה כלום, וזה מבלבל את מי שמנסה להבין את החוק.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לצייר את האבנים מתוך walkZ(4k) של המודל ולא מטבלה נפרדת.",
+      "retest_he": "כל משטח זהוב בדרך מפעיל צליל, ניצוצות ואיפוס של הכובד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החלק שהשחקן נושא, מניח ומולח הוא קופסה חשופה, ובגרירה הוא אימוג'י ⬜",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h158/kit158.js:19 (wrapMesh = A.box עם flatShading)" },
+        { "type": "code", "ref": "src/game/h158/act-evarim.js:34,103 (הקופסה בידי הכוהן, '⬜' כאייקון גרירה)" },
+        { "type": "still", "ref": "pc/14-end-budget.jpg (קופסה כהה בידיים, ריבוע לבן בפינה)" }
+      ],
+      "child_impact_he": "החפץ המרכזי של המשחקון הוא תיבה אפורה וריבוע מצויר. אין רמז שזה אבר עטוף בפשתן.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h158/kit158.js:19",
+      "fix_he": "מודל של חבילה עטופה בבד עם קפלים וקשירה (לפי סוג החלק), וגרירה של המודל עצמו עם צל נחיתה במקום אימוג'י.",
+      "retest_he": "בצילום 800×360 מזהים צרור בד; בזמן גרירה רואים את אותו חפץ תלת-ממדי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 995 קריאות ציור ו-2.26 מיליון משולשים במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid]: calls=995, triangles=2260786, geometries=975" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid]: calls=518, triangles=1152764, pixelRatio=2" }
+      ],
+      "child_impact_he": "פי 1.7 עד 3 מהתקציב הזמני לנייד (300 קריאות, 500 אלף משולשים). בטלפון ישן זה עלול לגמגם; לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "למזג גאומטריות של העולם, להוריד צללים ופרטים רחוקים בזמן משחקון, ולהגביל pixelRatio בנייד.",
+      "retest_he": "renderer.info בתחנה: עד 300 קריאות ו-500 אלף משולשים בפרופיל הטלפון, ובדיקת FPS על מכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המצלמה העוקבת מאחורי הכוהן במעלה הכבש: הכבש פנוי, הכוהן בצד, והעיגול מעל הראש ברור (pc/08-play-mid.jpg). החלקה על צעד מהיר מדי עם משא כבד היא רעיון משקל טוב.",
+    "worst": "ההנחה מחושבת בגובה הלא נכון, כך שהנחה בדיוק על העיגול נענשת. בנוסף, האיזון לא נדרש כלל, והקשה נוספת אחת מניחה את החלק במזרח בלי ביטול.",
+    "prototype": "החלק הוא קופסה ואימוג'י ⬜. השליטה במחשב היא שליטת מגע מותאמת (אין מקלדת, אין מבט ימני). בעולם נשארת שורה קבועה של קופסאות במקום מה שהילד הניח.",
+    "needs_live": [
+      "זום בגלגלת ובצביטה בתוך המשחקון, וחזרה לעבודה",
+      "סיבוב העולם במבט-על כשהקנבס של המשחקון מעליו",
+      "סטיית ההנחה בפועל מול העיגול ברמה 1",
+      "סוף המשחקון: המשיכה לאחור, המסך המלא, ומה נשאר על הכבש אחרי טעינה",
+      "רמות 2 ו-3 (לא צולמו), רענון וכניסה חוזרת",
+      "FPS וגמגום בטלפון אנדרואיד אמיתי",
+      "תחושת הקצב והמשקל בהליכה"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בצילומים הכבש נראה כמו מדרגות או טרסות. הכבש היה משופע בלי מדרגות.",
+      "rule_or_source": "שמות כ, כב: \"ולא תעלה במעלות על מזבחי\"",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת עם מצלמה עוקבת טובה, אבל המכניקה לא אמינה. ההנחה מחושבת בגובה הלא נכון ומענישה הנחה מדויקת, האיזון לא נדרש לזהב, והקשה נוספת מניחה את החלק בלי ביטול. במחשב אין מקלדת ואין מבט ימני, בתוך המשחקון אין צביטה, והעולם לא שומר את מה שהילד הניח בפועל."
+}

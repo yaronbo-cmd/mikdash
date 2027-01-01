@@ -1,0 +1,192 @@
+{
+  "row": "b157:shift164",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (פתיחה: הקשה על הפשפש)", "result": "pass", "evidence": "code:src/game/h164/pack164.js:75-81 | still:phone/02-ready.jpg" },
+        { "test_he": "נוגעים בעולם עצמו בתחנה הראשונה (סיור) בלי כפתורי צד", "result": "fail", "evidence": "code:src/game/h157/act-siyur.js:122 (A.button 'פעימת אור' בימין, A.vslider 'הליכה' בשמאל)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח 8px", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבים 34px גובה, מרווחים 2-6px); profiles.phone640.hud.tightGaps gap=2" },
+        { "test_he": "יעד הפשפש וכפתור הכרטיס גדולים מספיק", "result": "pass", "evidence": "code:src/game/h164/pack164.js:77 (רדיוס 110px) ; code:src/game/h164/pack164.js:57 (min-height 56px)" },
+        { "test_he": "HUD לא מכסה את העבודה ושכבת המגע לא חוסמת את הממשק", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[*].coveredBy='canvas.h109-ui.h157-wicket' (גם כפתור התפריט מכוסה)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.stateLost=false, stateAfter='film|null|null'" },
+        { "test_he": "החפץ עוקב אחרי האצבע / שחרור אצבע לא משאיר פעולה תקועה", "result": "unknown", "evidence": "measure:profiles.phone.play.stations=[] steps=0 (הרובוט לא הגיע לתחנה)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess (דורש מכשיר אמיתי)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורת הוראה עד 5 מילים", "result": "fail", "evidence": "code:src/game/h164/pack164.js:113 (11 מילים + '(תמיד א, א)'); pack164.js:118 (10 מילים); code:src/game/h157/act-siyur.js:51 (כ-17 מילים)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "pass", "evidence": "still:phone/02-ready.jpg ; code:src/game/h164/pack164.js:71,78" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/game/h164/pack164.js:70-81 (טבעת על הפשפש, הקשה עליה)" },
+        { "test_he": "כל מונח מומחש (פשפש, ממונה, טבל, עוזר ההר, בית המוקד)", "result": "fail", "evidence": "still:phone/02-ready.jpg ; still:phone/04-drag-right-half.jpg" },
+        { "test_he": "החפץ שעליו ההוראה מדברת נראה", "result": "fail", "evidence": "still:phone/02-ready.jpg (הטבעת על שטח כהה, הפשפש והממונה לא נראים)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg ; still:phone/07-end-budget.jpg (שורות מצב בלי פעולה, מסך כהה)" }
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h164/pack164.js:77 (הקשה רחוקה מהפשפש ב-12 השניות הראשונות נבלעת בשקט) ; code:src/game/h157/act-siyur.js:108 (דיווח שגוי = צליל ui בלבד)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h109/director.js:1061-1063 + src/game/h164/pack164.js:407-411 (בתוך משמרת noSum מכריח 'next', אין 'שוב')" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h164/pack164.js:119 (60 ש' רק כרשת ביטחון, בלי טיימר גלוי)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h157/m-siyur.js:128 (ברמה 1 cost 0; ברמה 2 מינוס 10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:119 ; pack164.js:105,207,250 (פסק זמן 45-60 ש')" },
+        { "test_he": "רגע הכישלון עצמו נראה בצילום", "result": "unknown", "evidence": "measure:profiles.phone.play.steps=0, stations=[]" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, אין אותיות הפוכות", "result": "pass", "evidence": "still:phone/02-ready.jpg ; still:phone/04-drag-right-half.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (gm-db 10.5px, 'עד כאן בנוי המשחק' 11px, 'משחקים' 11px)" },
+        { "test_he": "טקסט חיוני 16px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (8 פריטים, 10.5-13.5px)" },
+        { "test_he": "ניגודיות: העולם והחפצים נראים", "result": "fail", "evidence": "still:phone/02-ready.jpg ; still:phone/05-play-early.jpg ; still:phone/07-end-budget.jpg" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h164/pack164.js:410 (כוכבים ★☆ ולא רק צבע)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h164/pack164.js:70 (טבעת נושמת 5px, לא הבהוב)" },
+        { "test_he": "טקסט לא חתוך ולא גולש", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg ; measure:profiles.phone640.hud" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון מכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h164/pack164.js:113,118 (ציטוטי 'תמיד א, א' ומונחים בלי הסבר)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/04-drag-right-half.jpg ('עוזר ההר', אייקונים בלי שמות)" },
+        { "test_he": "אין טקסט פיתוח/מנותק בתוך המשחק", "result": "fail", "evidence": "still:phone/02-ready.jpg (גלולה 'עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)')" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "measure:profiles.phone.dom.controls (אין קישור חיצוני)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/04-drag-right-half.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "10 השניות הראשונות כמעט שחורות: הממונה, הפשפש והכהנים היוצאים לא נראים",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h164/pack164.js:116-122" } ],
+      "child_impact_he": "הילד רואה מסך כהה עם דלת ומנורה. הוא קורא 'הממונה דופק' ו'הכהנים יוצאים', אבל לא רואה אף אחד. הפתיחה לא מרגשת ולא מסבירה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h164/pack164.js:38 (night)",
+      "fix_he": "אור חם חזק על הפשפש ועל הממונה בזמן הפתיחה, ומצלמה קרובה שבה הכהנים היוצאים בפריים.",
+      "retest_he": "צילום 02 ו-05 בטלפון: רואים את הממונה דופק ושלושה כהנים יוצאים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מונחים בלי המחשה בפתיחה: פשפש, ממונה, 'מי שטבל יבוא', בית המוקד, עוזר ההר",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/04-drag-right-half.jpg" }, { "type": "code", "ref": "src/game/h164/pack164.js:113,118,156" } ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה פשפש או ממונה. הוא מקיש רק בזכות הטבעת, בלי להבין מה קרה ולמה.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/h157/pack157.js:89",
+      "fix_he": "להראות את הדבר לפני המילה: הפשפש נדלק, הממונה מצביע. לכתוב 'פתחו את הדלת הקטנה'. לעוזר ההר: דמות מוצגת עם השם בפעם הראשונה.",
+      "retest_he": "כל מונח בשורה מופיע יחד עם החפץ או הדמות שלו בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות ההוראה ארוכות מ-5 מילים, עם ציטוט מקור באמצע",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:113" }, { "type": "code", "ref": "src/game/h164/pack164.js:118" }, { "type": "code", "ref": "src/game/h157/act-siyur.js:51" } ],
+      "child_impact_he": "שורה של 10-17 מילים בתחתית מסך קטן: ילד לא קורא אותה. בתחנת הסיור הוא לא יודע מה עושה כל אגודל.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:177 (A.hint)",
+      "fix_he": "שורה אחת עד 5 מילים ('הקישו על הדלת'), והמקור רק בספר המידות.",
+      "retest_he": "ספירת מילים בכל X.line ו-A.hint של המשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקשה ליד הפשפש נבלעת בשקט 12 שניות, ושכבת המגע מכסה גם את התפריט",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/pack164.js:64,77" }, { "type": "measure", "ref": "profiles.phone.dom.controls[0].coveredBy='canvas.h109-ui.h157-wicket'" } ],
+      "child_impact_he": "ילד שמקיש על הדלת הגדולה (שהיא מה שנראה) לא מקבל שום תגובה, וחושב שהמשחק תקוע. גם התפריט לא נלחץ.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h157/pack157.js:50-60",
+      "fix_he": "הקשה רחוקה: הטבעת קופצת ויד מראה לאן. להשאיר את ה-HUD מעל שכבת המגע.",
+      "retest_he": "הקשה במרחק 200px מהטבעת: יש תגובה גלויה תוך 100ms; התפריט נפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתחנה הראשונה (סיור) יש כפתור ומחוון בצדי המסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h157/act-siyur.js:122" } ],
+      "child_impact_he": "הילד לוחץ על כפתור 'פעימת אור' ומחוון 'הליכה' בפינות ולא נוגע בעולם, בניגוד לכלל 20 של בעל המשחק.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js (A.left/A.right corner controls)",
+      "fix_he": "הליכה בגרירה על השביל והאור בהקשה על המקום שבודקים.",
+      "retest_he": "צילום של תחנת הסיור בטלפון: אין כפתורים בצדדים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בתוך המשמרת אין 'שוב' אחרי תחנה חלשה, וטעות בסיור היא רק צליל",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:1061-1063" }, { "type": "code", "ref": "src/game/h164/pack164.js:407-411" }, { "type": "code", "ref": "src/game/h157/act-siyur.js:108" } ],
+      "child_impact_he": "ילד שקיבל כוכב אחד רואה שורה 'הלאה' לשתי שניות וממשיך. הוא לא יודע מה טעה ואין לו דרך לתקן מיד.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h109/director.js:1061",
+      "fix_he": "ברצועה שבין התחנות: כפתור 'שוב' גדול לתחנה מתחת ל-3 כוכבים. טעות בסיור: סימן בעולם במקום שהאיר.",
+      "retest_he": "תחנה ב-1 כוכב בתוך משמרת: מופיעה אפשרות לנסות שוב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פס עליון צפוף: תוויות 10.5px, שבבים בגובה 34px עם מרווח 2-6px, מספרים בלי שם",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets / smallText (gm-db 10.5px, gm-chip 34px)" }, { "type": "measure", "ref": "profiles.phone640.hud.tightGaps gap=2" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "שישה מספרים (0, 0, 735, 280, 0, 40) בלי מילה. ילד לא יודע מה הם, ואגודל לוחץ על השכן.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בזמן משמרת להשאיר רק ניקוד ורצף; תוויות 12px ומעלה; יעדים 48px עם מרווח 8px.",
+      "retest_he": "מדידת HUD ב-800x360 וב-640x360: אין smallTargets ואין smallText.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלולת פיתוח 'עד כאן בנוי המשחק · השלב הבא (בבנייה)' באמצע המסך כל הזמן",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.hud.smallTargets cls='gm-pill attn jobs' box=[231,58,338,38]" } ],
+      "child_impact_he": "בתחילת המשמרת הילד קורא שהמשחק 'בבנייה'. זה שובר את האווירה ונראה כמו אבטיפוס.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להסתיר את הגלולה בזמן משמרת ובמשחקון, ולהראות אותה רק במסך הבית.",
+      "retest_he": "צילומי המשמרת בלי הגלולה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כרטיס המשמרת: אייקונים בלי שמות, '⚱' נראה כמו 0, ולוח היום אומר 'משמרת רגילה' כשהכרטיס אומר 'משמרת לימוד'",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/04-drag-right-half.jpg" }, { "type": "still", "ref": "phone/07-end-budget.jpg" }, { "type": "code", "ref": "src/game/h164/pack164.js:156,177" } ],
+      "child_impact_he": "הילד רואה כבשה, טיפה ואש ולא יודע מה יעשה. 'עוזר ההר: 0' נראה כמו שגיאה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h157/pack157.js:110",
+      "fix_he": "מתחת לכל אייקון שם קצר (סיור, כיור...). להחליף ⚱ באייקון ברור. ללוח היום: 'משמרת לימוד'.",
+      "retest_he": "צילום הכרטיס בטלפון: לכל אייקון מילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמז ההליכה 'גררו כאן כדי ללכת' נשאר על המסך גם כשאי אפשר ללכת",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "still", "ref": "phone/04-drag-right-half.jpg" } ],
+      "child_impact_he": "ילד ינסה לגרור שם בזמן הפתיחה או הכרטיס, ולא יקרה כלום.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/twin.js",
+      "fix_he": "להסתיר את מקל ההליכה בזמן סרט, כרטיס או שכבת הפשפש.",
+      "retest_he": "צילומי 02 ו-04 בלי מקל ההליכה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "היד והטבעת על הפשפש ברורות וגדולות (רדיוס 110px), וכפתור 'יוצאים לעבודה' גדול (56px).",
+    "worst": "הפתיחה כהה ומלאה מונחים: ילד בן 9 רואה מסך שחור, קורא 'הממונה דופק... הקישו על הפשפש' ולא יודע מה זה ומי זה.",
+    "prototype": "גלולת 'עד כאן בנוי המשחק (בבנייה)', שישה מספרים בלי שם בפס העליון, וכרטיס עם אייקונים בלי מילים.",
+    "needs_live": [
+      "התחנות עצמן (סיור, כיור) ורגע הכישלון: הרובוט לא הגיע לאף תחנה (play.stations=[], steps=0)",
+      "האם הפתיחה כהה גם במכשיר אמיתי עם GPU",
+      "נוחות האגודלים בכיור ובסיור",
+      "משך המשמרת המלאה והאם ילד לא משתעמם",
+      "המעבר בין התחנות (הרצועה) והסיום המלא של המשמרת"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "במשחק הממונה דופק בפשפש והילד פותח אותו. במשנה נראה שהממונה דופק על הכהנים ופותחים לו, ואז הוא נוטל את המפתח ופותח את הפשפש בעצמו.",
+      "rule_or_source": "תמיד א, ג: \"נטל את המפתח ופתח את הפשפש\" (code:src/game/h157/pack157.js:49)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת משמרת: הפתיחה עובדת מכנית (טבעת ויד על הפשפש), אבל היא כהה, ארוכה במילים ומלאה מונחים שילד בן 9 לא מכיר. אין 'שוב' בתוך המשמרת, יש כפתורי צד בתחנת הסיור, וה-HUD צפוף וקטן. הרובוט לא הגיע לאף תחנה, ולכן התחנות ורגע הכישלון דורשים בדיקה חיה."
+}

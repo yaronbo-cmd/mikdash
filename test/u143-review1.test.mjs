@@ -70,7 +70,7 @@ test('review 2: the support legend is once ever (migdal:support), the 640 card r
   for (const w of ["'נתמך'", "'קרוב לקצה'", "'באוויר'"]) assert.ok(mv.includes(w), w);
   assert.match(mv, /game\.used >= leg\.used0 \+ 3/);
   const dv = fs.readFileSync(new URL('../src/game/ulam/daily/view.js', import.meta.url), 'utf8');
-  assert.match(dv, /@media \(max-width:760px\)\{\.u142 \.d-crows \.d-cfull\{display:none\}/);
+  assert.match(dv, /@media \(max-width:900px\)\{\.u142 \.d-crows \.d-cfull\{display:none\}/);
   const di = fs.readFileSync(new URL('../src/game/ulam/daily/index.js', import.meta.url), 'utf8');
   assert.match(di, /await banner\.ready;[\s\S]{0,80}r = await mod\.run\(/);
 });

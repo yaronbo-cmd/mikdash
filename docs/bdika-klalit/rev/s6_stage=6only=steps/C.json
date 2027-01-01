@@ -1,0 +1,203 @@
+{
+  "row": "s6:stage=6only=steps",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h128/model.js:670 (keyStep: שני מוטות, tol, תקיעה ושבירה); code:src/game/h128/model.js:642 (rowFit: סכום, תפרים, סדר)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "code:src/game/h128/steps.js:435 (שורה ראשונה היא ציטוט מקור, ההוראה מגיעה רק אחרי 4.3 שניות); code:src/game/h128/steps.js:328 (שורת השורה: 17 מילים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h128/model.js:694 (ringPts: שלושה צעדים מתכווצים לבוליאני אחד: 40/20/10); code:src/game/h128/model.js:87" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "pass", "evidence": "code:src/game/base141/ui.js:487 (כפתור 'נסה שוב' בסיכום)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה", "result": "fail", "evidence": "code:src/game/h128/steps.js:107-122 (צעד התבנית: אין מחיר לניסיון על אבן לא מתאימה, סריקה של כל 9 האבנים תמיד מצליחה); measure:profiles.pc.play.scriptLog (הבוט הניח את התבנית על 8 אבנים לפני הסימון השלישי)" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h128/steps.js:291,374,414 (המתנות 0.7, 1.2, 1.7 שניות בלבד)" }
+      ] },
+    "2": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs firstStateChange.dGameMs 19-187 (מצב בלבד; פיקסלים בלי כרטיס מסך)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h128/steps.js:234-270 (אין נעילה, רק מעבר שלבים)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback (perfect sound + vibrate 15 + quick בכל צעד מושלם); code:src/game/h128/steps.js:117 (thud + קצה זהב)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h128/steps.js:411 (נסגר! רק בלי נזק); code:src/game/h128/steps.js:352 (הנחה רגילה: tap בלבד)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/22-burst-end-1.jpg; measure:profiles.pc.play.events 'perfect screen' רק אחרי end" },
+        { "test_he": "האפקט לא מכסה את החפץ יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/14-burst-hit-1.jpg עד pc/21-burst-hit-8.jpg (הקצה הזהוב צובע את האבן, לא מסתיר)" },
+        { "test_he": "נקודות בכל צעד מושלם (איפיון §6 וכלל 51)", "result": "fail", "evidence": "code:src/game/h128/steps.js (אין X.hit; ניקוד רק ב-X.end:427); still:pc/23-burst-end-2.jpg (★ 0 עד סוף המעלה)" },
+        { "test_he": "המילה 'מושלם' נראית ברגע הפגיעה", "result": "unknown", "evidence": "still:pc/14-burst-hit-1.jpg (המילה 'בלי קו אור!' לא נראית בפריים, למרות שנרשמה ביומן)" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ פעיל נפח וחומר מזוהה", "result": "fail", "evidence": "still:pc/11-play-ring-light.jpg (האבנים קוביות לבנות חלקות בצבע הריצוף); code:src/game/h128/world.js:34 (h6stone צבע אחיד #EAE2CE בלי טקסטורה)" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "pass", "evidence": "still:pc/14-burst-hit-1.jpg (שולחן ותבנית עץ חום מול אבן בהירה); code:src/game/h128/world.js:29 (ברונזה מתכתית למוטות)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h128/steps.js:100 (סימן גיר = קופסה 0.5x0.02); code:src/game/h128/steps.js:210 (מוט = גליל חשוף); still:pc/23-burst-end-2.jpg" },
+        { "test_he": "הצללית מזוהה ב-800x360", "result": "fail", "evidence": "still:phone/09-play-ring-light.jpg (אבנים כמעט לבנות על ריצוף לבן, ניגודיות חלשה; האבן העליונה מתחת לפס המטרה)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "still:pc/23-burst-end-2.jpg (שני אנשי המוטות עומדים, המוטות באוויר ולא בידיהם); still:pc/11-play-ring-light.jpg (הבנאי עם פטיש: תקין)" },
+        { "test_he": "בלי סימונים צהובים במקום סימוני אתר", "result": "fail", "evidence": "still:pc/11-play-ring-light.jpg (קו האור הוא פס צהוב רווי); code:src/game/h128/steps.js:93; code:src/game/h128/world.js:47-49 (משטחי ירוק/זהב/אדום MeshBasic על הרווח)" }
+      ] },
+    "8": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h128/model.js:435-439 (RING_LV: רמה 2 חמש אבנים ופיתיון; רמה 3 tol 0.08, lag 0.35, סדק נסתר)" },
+        { "test_he": "רמות 2 ו-3 נראות בצילום", "result": "unknown", "evidence": "measure:levels=[] (רק מעלה 1 צולמה)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h128/model.js:435-439 (זרים בחצר 6→2→3: צעד התבנית קל יותר ברמה 2; אין צל יעד ברמה 1 ואין ירידה מתוכננת של רמזים)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: ברמה 3 בעכבר מוט אחד בכל פעם, tol 0.08 × PXF 260 ≈ 21px לדחיפה, עם שיהוי 0.35 שנ' (code:src/game/h128/steps.js:230, model.js:438); כל דחיפה ארוכה נתקעת ומבטלת את המושלם" }
+      ] },
+    "11": { "score": 8, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h128/steps.js:283 (tick בסימון), :352 (slide+tap בהנחה), :275 (פטיש)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "code:src/game/h128/steps.js:117 (thud של עץ על אבן), :374 (gong), :411 (V.step: לכל מעלה צליל משלה)" },
+        { "test_he": "צליל למושלם", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=['perfect'] (טינג עולה ברצף)" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h128/steps.js:121 (hollow לתבנית לא מתאימה: תקין); code:src/game/h128/steps.js:352-353 (אבן זרה בשורה או אבן רופפת: אותו tap של הנחה טובה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds levelUp+star ב-end" },
+        { "test_he": "אין הצטברות", "result": "pass", "evidence": "code:src/game/h109/director.js:892 (quick: מילה אחת לרבע שנייה); code:src/game/h128/sound128.js:57 (לולאות grind/strain ברווח אחד)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h128/sound128.js:47,104 (muted, frame)" }
+      ] },
+    "14": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/h128/model.js:463-468 (FREE_RULE: 12 מעלות חופשיות, לכל אחת כלל משלה: odd/order/stone); code:src/game/h128/model.js:874" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h128/steps.js:412-413 (st.rings נשמר עם סדק/פינה); code:src/game/h128/pack.js:141 (הלויים על המעלות, מעלה סדוקה נשמעת עמומה); still:pc/28-burst-end-7.jpg" },
+        { "test_he": "רואים שיפור (שיא אישי)", "result": "pass", "evidence": "code:src/game/base141/ui.js:470 (שיא חדש בסיכום)" },
+        { "test_he": "לא אותה חוויה בדיוק", "result": "fail", "evidence": "code:src/game/h128/model.js:445-449 (FIXED: מעלה 1 תמיד אותה חצר, אותו סדר ואותו פתרון); 'נסה שוב' = חידה שכבר ידועה" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "צעד התבנית הוא סריקה ולא מיומנות: אין מחיר לניסיון, מנצחים בסבלנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/steps.js:107-122" }, { "type": "code", "ref": "src/game/h128/model.js:611" }, { "type": "measure", "ref": "profiles.pc.play.scriptLog: התבנית הונחה על 8 אבנים, מושלם בכל זאת (stars 3)" } ],
+      "child_impact_he": "הילד גורר את התבנית על כל אבן עד שאין קו אור. זה עובד תמיד ונותן 'בלי קו אור!' בכל פעם. אין החלטה ואין סיכון, רק בדיקה של 9 אבנים. 'הצעד הקשה' של רמה 1 הוא הצעד הכי פחות מאתגר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת מחיר לבדיקה (למשל מספר הנחות מוגבל לניקוד מהודר, או שהבנאי מזיז את התבנית בחזרה), או להראות את קו האור רק כשהתבנית קרובה, כך שהעין צריכה לבחור לפני הגרירה.",
+      "retest_he": "בוט שסורק את כל האבנים לא מקבל מושלם; ילד שבוחר נכון מהמבט הראשון כן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנחה ראשונה נכונה בשורה תלויה במזל: התפרים של הנדבך שמתחת לא נראים לפני ההנחה",
+      "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/steps.js:189 (הקו האדום מופיע רק אחרי שהאבן הונחה)" }, { "type": "code", "ref": "src/game/h128/model.js:694 (firstLay: הרמה אחת מורידה ל-20)" }, { "type": "guess", "ref": "לא צולם שלב השורה כלל" } ],
+      "child_impact_he": "הילד מניח אבן, רואה קו אדום, מרים, ומאבד את המושלם. הוא לא יכול היה לדעת מראש, כי רואים את התפר רק אחרי הטעות. הצעד מרגיש כמו ניחוש ולא כמו פאזל.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לסמן בעולם את תפרי הנדבך שמתחת (קו דק בסיד) לפני ההנחה, ולהראות בזמן הגרירה איפה ייפול התפר. כך הבחירה נעשית בעין.",
+      "retest_he": "צילום של שלב השורה ברמה 1 ו-2 עם תפרי הנדבך התחתון נראים לפני ההנחה הראשונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הניקוד גס: שלושה צעדים נדחסים לשלוש דרגות בלבד, ואין נקודות לאורך הצעדים",
+      "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/model.js:694" }, { "type": "code", "ref": "src/game/h128/model.js:87-88" }, { "type": "code", "ref": "src/game/h128/steps.js:427 (הניקוד רק ב-X.end; אין X.hit)" }, { "type": "still", "ref": "pc/23-burst-end-2.jpg (★ 0 בזמן צעד המוטות)" } ],
+      "child_impact_he": "כל המעלה (כדקה) עוברת עם 0 נקודות במונה. תקיעה אחת קטנה של מוט שווה בדיוק כמו טעות גסה בשורה. הילד לא מבין מה הוריד לו, והאיפיון הבטיח נקודות בכל צעד מושלם.",
+      "systemic": false, "layer": "feedback", "shared_code": "src/game/h109/director.js:598",
+      "fix_he": "לתת X.hit לכל צעד (התבנית, הבול, הנסגר) לפי האיכות, ולחשב את הסוף מצבירה של שלושת הצעדים.",
+      "retest_he": "יומן אירועים: hit בכל אחד משלושת הצעדים, והמונה עולה בצילומים באמצע המעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה 'בלי קו אור!' לא נראית ברצף הפריימים של הפגיעה",
+      "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/14-burst-hit-1.jpg" }, { "type": "measure", "ref": "profiles.pc.bursts.hit.at.why='quick בלי קו אור! 1', lateWallMs=34" } ],
+      "child_impact_he": "אם המילה באמת לא מופיעה, הילד מקבל רק צליל וקצה זהב, בלי 'מושלם' כתוב. ייתכן שזו תוצאה של הצילום.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:888",
+      "fix_he": "לבדוק במכשיר; אם חסרה, לוודא ש-wordClear לא דוחף אותה מחוץ למסך.",
+      "retest_he": "וידאו של רגע ההתאמה: המילה נראית ליד האבן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אבני המעלה נראות כמו קוביות קצף לבנות על ריצוף לבן",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/11-play-ring-light.jpg" }, { "type": "still", "ref": "phone/09-play-ring-light.jpg" }, { "type": "code", "ref": "src/game/h128/world.js:34 (h6stone: צבע אחיד, flatShading, בלי טקסטורה)" }, { "type": "code", "ref": "src/game/h128/steps.js:64-80" } ],
+      "child_impact_he": "החפץ המרכזי של התחנה הוא אבן הורדיאנית, אבל הילד רואה לבנים חלקות בלי סיתות, בלי שוליים מסותתים ובלי גוון. בטלפון הן כמעט נבלעות בריצוף. קשה להאמין שאלה אבני מקדש, וקשה להבחין ביניהן.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h128/world.js:34",
+      "fix_he": "חומר אבן אמיתי (גוון חם, מרקם, שוליים מסותתים ובליטה מרכזית כמו בגזית הורדיאנית), צל מגע על הקרקע, וצבע ריצוף שונה באזור החצר.",
+      "retest_he": "צילום 800x360 של החצר: כל אבן מובחנת מהריצוף ונראית כאבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המוטות באוויר ואנשי המוטות עומדים בצד בלי לאחוז בהם",
+      "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/23-burst-end-2.jpg" }, { "type": "code", "ref": "src/game/h128/steps.js:210-217 (המוט גליל בודד; האנשים ב-role push בנקודה אחרת)" } ],
+      "child_impact_he": "ברגע השיא של המעלה שני מוטות ברונזה תלויים באוויר, ושני אנשים גדולים עומדים לידם ומסתכלים. זה נראה לא גמור, ומנוגד לכלל 'הדמויות בונות, לא עומדות'.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "להצמיד את ידי אנשי המוטות לראש המוט (IK פשוט או עצם יד), להטות אותם לפי הדחיפה, ולהוסיף גלילים ואבן סגירה שנראים.",
+      "retest_he": "צילום של צעד המוטות: כל מוט ביד של איש, והאיש נוטה כשהמוט מתקדם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סימוני משחק צבעוניים במקום סימוני אתר: פס צהוב, משטחי זהב/ירוק/אדום",
+      "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/11-play-ring-light.jpg" }, { "type": "code", "ref": "src/game/h128/steps.js:93,191" }, { "type": "code", "ref": "src/game/h128/world.js:47-49" } ],
+      "child_impact_he": "קו האור הוא פס צהוב עבה ולא סדק אור דק בין עץ לאבן. הרווח בשורה נצבע בשקיפות זהב או ירוק. זה ברור, אבל נראה כמו ממשק ולא כמו אתר בנייה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "קו אור כרווח פיזי עם אור שעובר בו (התבנית מורמת מעט), וגיר או חבל לסימון הרווח במקום משטחים צבעוניים.",
+      "retest_he": "צילומי צעדים 1 ו-2: אין משטח צבעוני שאינו חומר בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3 בעכבר: מוט אחד בכל פעם, סבולת של כ-21 פיקסלים ושיהוי. חשש לקיר קושי ולמטלה מייגעת",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/steps.js:230 (PXF 260)" }, { "type": "code", "ref": "src/game/h128/model.js:438 (tol 0.08, lag 0.35)" }, { "type": "code", "ref": "src/game/h128/steps.js:381 (בעכבר: 'אחד בכל פעם, בצעדים קטנים')" }, { "type": "measure", "ref": "profiles.pc.play.scriptLog: ברמה 1 (tol 0.2) הבוט צריך 12 דחיפות מתחלפות" } ],
+      "child_impact_he": "במחשב הילד יכול להזיז רק מוט אחד. ברמה 3 כל דחיפה ארוכה מ-21 פיקסלים נתקעת, והתגובה מגיעה אחרי שליש שנייה. כנראה עשרות גרירות קטנות, וכל תקיעה מבטלת את המושלם.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "במחשב: שני מוטות במקשים או בשני כפתורי עכבר, או סבולת וקצב שמכוילים לעכבר. למדוד כמה גרירות נדרשות לסגירה מושלמת.",
+      "retest_he": "רמה 3 בעכבר: סגירה מושלמת בפחות מ-10 פעולות בידי שחקן מנוסה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רמות 2 ו-3 לא צולמו: אין ראיה חזותית שהרמות נבדלות",
+      "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "levels=[]" }, { "type": "code", "ref": "src/game/h128/model.js:435-439" } ],
+      "child_impact_he": "לפי הקוד הרמות שונות באמת (חמש אבנים, סדר, סדק נסתר, אבן כבדה). אבל אין צילום שמראה שהילד רואה את ההבדל.",
+      "systemic": true, "layer": "other", "shared_code": null,
+      "fix_he": "להוסיף לרובוט קישור לכל רמה (ring8, ring15) ולצלם את שלושת הצעדים בכל אחת.",
+      "retest_he": "צילומי השורה ברמה 2 ואבן הסגירה ברמה 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אבן זרה בשורה ואבן רופפת נשמעות בדיוק כמו הנחה טובה",
+      "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/steps.js:352-353 (X.play('tap') בשני המקרים)" } ],
+      "child_impact_he": "הילד שומע אותו 'טק' גם כשטעה. רק שורת טקסט מסבירה שהתפר פעור.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל חלול או שריטה לאבן זרה, ו'קליק' רך בלי החלקה לאבן רופפת.",
+      "retest_he": "יומן הצלילים: שמות שונים להנחה טובה, רופפת וזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'נסה שוב' במעלה 1 הוא אותה חידה בדיוק",
+      "dim": 14, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h128/model.js:445-449 (FIXED)" }, { "type": "code", "ref": "src/game/h128/model.js:556 (סדר החצר קבוע לפי מספר המעלה)" } ],
+      "child_impact_he": "בניסיון השני הילד כבר יודע איזו אבן מתאימה ואיפה היא שוכבת. השיפור הוא זיכרון, לא מיומנות. המעלות החופשיות כן מגוונות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לערבב את סדר החצר בכל ניסיון (קבוע לכתובת אבל משתנה בין ניסיונות), או להפנות מ'נסה שוב' למעלה חופשית חדשה.",
+      "retest_he": "שני ניסיונות רצופים במעלה 1: החצר מסודרת אחרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון האבן הראשונה והבנאי מתחת לפס המטרה: הרובוט לא הצליח להניח את התבנית ולא סיים",
+      "dim": 4, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/09-play-ring-light.jpg" }, { "type": "measure", "ref": "profiles.phone.play.scriptLog: 'HUD under the touch 442,96 BUTTON.gm-pill'; play.timedOut=true, ended=false" } ],
+      "child_impact_he": "בטלפון לרוחב, אבן מהחצר והבנאי נמצאים מתחת לכפתור 'המטרה'. ילד שמנסה לגרור לשם את התבנית נוגע בכפתור במקום באבן, ועלול להיתקע.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h128/steps.js:433 (camOf yard) + src/game/ui.js (.gm-pill)",
+      "fix_he": "להוריד את מצלמת החצר כך שכל האבנים מתחת לפס העליון ב-800x360, או להסתיר את פס המטרה בזמן משחקון.",
+      "retest_he": "רובוט הטלפון מסיים את מעלה 1 במגע, וכל האבנים מחוץ לאזור ה-HUD.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "צעד אבן הסגירה: שני אגודלים על שני מוטות, האבן מתעקמת, נתקעת ונשברת אם מתעקשים, עם צליל שריטה שבא מהצד המקדים. זו מכניקה אמיתית של איזון, והצלילים (חבטת עץ, צליל חלול, צליל לכל מעלה) עשירים.",
+    "worst": "צעד התבנית ברמה 1 הוא סריקה בלי מחיר, וצעד השורה נותן לטעות לפני שאפשר לראות את התפרים. רוב הזמן הילד בודק ולא מחליט, והניקוד לא מספר לו מה עשה טוב.",
+    "prototype": "אבנים לבנות חלקות בלי חומר, מוטות שתלויים באוויר ואנשים שלא אוחזים בהם, פס צהוב ומשטחים צבעוניים, ומסך סיכום כחול מנותק מהעולם.",
+    "needs_live": [
+      "תחושת המשקל והשיהוי של אבן הסגירה ברמה 3, במגע ובעכבר",
+      "האם 'בלי קו אור!' ו'בול!' נראים בזמן",
+      "האם ילד מבחין בקו אור של 2-4 פיקסלים בטלפון",
+      "עוצמת הצלילים והאם שריטת המוט המקדים נשמעת",
+      "האם ילד ירצה לסגור עוד מעלות חופשיות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המעלות בנויות כחצי טבעת של אבני קשת עם אבן סגירה, תבנית עץ ובדיקת סדק בפטיש. המשנה אומרת רק שהמעלות מוקפות כחצי גורן עגולה; שיטת הבנייה היא המחשה וצריך לסמן אותה כך במשחק.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן המחשה'; מידות ב, ה",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של אבן הסגירה אמיתית ומעניינת, והסאונד טוב. אבל צעד התבנית הוא סריקה בלי מחיר, צעד השורה מעניש לפני שאפשר לראות, והניקוד גס ומגיע רק בסוף. האבנים והמוטות נראים כמו אבטיפוס, ובטלפון פס המטרה מכסה את אזור העבודה. לא מאושר."
+}

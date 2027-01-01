@@ -7,7 +7,8 @@
  * Touch: drag = turn around it, two fingers / wheel = zoom, double tap = the first view.
  * ──────────────────────────────────────────────────────────────────────────── */
 import * as THREE from 'three';
-import { VESSELS, MATS } from './vessels.js';
+import { MATS } from './vessels.js';
+import { vessels } from './vessels10.js';   // ── tzevet-10 ──
 import * as D from '../data.js';
 import { el, btn, esc, sleep, fxLayer } from '../../ulam/kit.js';
 
@@ -22,7 +23,8 @@ export const TSOFE_CSS = `
 .mv-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mv-dots{position:absolute;inset:0;pointer-events:none}
 .mv-dot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;pointer-events:auto}
-.mv-dot i{position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#F2B620 60%,#A86A08);border:2px solid #fff;box-shadow:0 2px 6px #0006}
+.mv-ln{position:absolute;left:0;top:0;height:2px;margin-top:-1px;background:#3E2A16;transform-origin:0 50%;opacity:.7}.mv-ln::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#C8321E;border:1px solid #fff}.nolines .mv-ln{display:none}
+.mv-dot i{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#F2B620 60%,#A86A08);border:2px solid #fff;box-shadow:0 2px 6px #0006}
 .mv-dot span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#3A2304}
 .mv-dot.seen i{background:radial-gradient(circle at 35% 30%,#D8FFD0,#5ABF6A 60%,#2A7A34)}.mv-dot.now i{outline:3px solid #2F6FB5}.mv-dot.far{opacity:.3}
 .mv-lab{position:absolute;left:0;top:0;transform:translate(-50%,-140%);background:#FFF9ECee;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:900;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #0003}
@@ -37,6 +39,7 @@ export const TSOFE_CSS = `
 
 export function run(root, o = {}) {
   const sfx = o.sfx || (() => {}), haptic = o.haptic || (() => {});
+  const VESSELS = vessels();   // ── tzevet-10 ──
   const scr = el('div', 'mv-scr');
   scr.innerHTML = `<div class="mv-top"><h3>הצופה</h3><div class="mv-ves"></div><div class="mv-modes"></div></div><div class="mv-stage"><canvas class="mv-cv"></canvas><div class="mv-dots"></div><div class="mv-card" hidden></div><div class="mv-hint"></div></div>`;
   root.appendChild(scr);
@@ -56,8 +59,9 @@ export function run(root, o = {}) {
   const seen = new Set();
   const cam = { th: 0.8, ph: 0.45, dist: 10 }, want = { ...cam }, target = new THREE.Vector3(), tWant = new THREE.Vector3();
   let home = { ...cam };
-  let W = 1, H = 1;
-  const resize = () => { const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); };
+  let W = 1, H = 1, shiftPx = 0;
+  function applyShift() { if (Math.abs(shiftPx) < 0.5) camera.clearViewOffset(); else camera.setViewOffset(W, H, shiftPx, 0, W, H); camera.updateProjectionMatrix(); }
+  const resize = () => { const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); camera.aspect = W / H; applyShift(); };
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
   function load(v) {
@@ -71,7 +75,7 @@ export function run(root, o = {}) {
     tWant.set(...v.look); target.copy(tWant);
     cur = -1; seen.clear(); card.hidden = true;
     dotsL.innerHTML = '';
-    parts.forEach((P, i) => { const b = btn('mv-dot', `<i></i><span>${i + 1}</span>`, () => show(i), { sfx, id: 'dot' + i }); b.dataset.k = i; P.dot = b; dotsL.appendChild(b); const lab = el('div', 'mv-lab', esc(P.p.he)); lab.hidden = true; P.lab = lab; dotsL.appendChild(lab); });
+    parts.forEach((P, i) => { const b = btn('mv-dot', `<i></i><span>${i + 1}</span>`, () => { if (moved < 12) show(i); }, { sfx, id: 'dot' + i }); b.dataset.k = i; P.dot = b; const ln = el('i', 'mv-ln'); dotsL.appendChild(ln); P.ln = ln; dotsL.appendChild(b); const lab = el('div', 'mv-lab', esc(P.p.he)); lab.hidden = true; P.lab = lab; dotsL.appendChild(lab); });
     drawTop(); setMode('tour');
   }
   function drawTop() {
@@ -132,11 +136,13 @@ export function run(root, o = {}) {
     const a = P.p.at; want.th = Math.atan2(a[0], a[2]);
     if (V.front) want.th = Math.max(-0.55, Math.min(0.55, want.th));   // (a flat vessel, the menorah: seen from the front, never edge-on)
     want.ph = Math.max(0.12, Math.min(0.9, 0.3 + (a[1] - V.look[1]) / V.fit)); want.dist = home.dist * (V.fit < 5 ? 0.95 : 0.72);   // a small vessel stays whole beside the card
+    /* the look goes to the part itself */
+    tWant.set(...V.look).lerp(v3.set(...a), 0.45);
     card.hidden = false;
     card.innerHTML = `<h4>${i + 1}. ${esc(P.p.he)}</h4>${it ? `<div>${esc(it.he)}</div><small>${esc(it.source)}</small><em><u>מה המקור מוכיח:</u> ${esc(it.proves)}</em>` : ''}${P.p.note ? `<div class="mv-note">${esc(P.p.note)}</div>` : ''}${P.p.illus ? `<div class="mv-ill">המחשה: ${esc(typeof P.p.illus === 'string' ? P.p.illus : 'המקור לא קובע את צורת החלק, והמודל מראה צורה אפשרית')}</div>` : ''}`;
     const row = el('div', 'mv-row');
     row.appendChild(btn('mv-go', i + 1 < parts.length ? 'הבא ←' : 'מהתחלה', () => show((i + 1) % parts.length), { sfx, id: 'next' }));
-    row.appendChild(btn('mv-go sec', 'סגור', () => { card.hidden = true; cur = -1; }, { sfx }));
+    row.appendChild(btn('mv-go sec', 'סגור', () => { card.hidden = true; cur = -1; tWant.set(...V.look); want.dist = home.dist; }, { sfx }));
     card.appendChild(row);
     if (seen.size === parts.length && !P.allSeen) { P.allSeen = true; hint.textContent = 'ראית את כל החלקים!'; sfx('win3'); }
   }
@@ -144,8 +150,11 @@ export function run(root, o = {}) {
   const ptr = new Map(); let lastTap = 0, pinch0 = 0, dist0 = 0, moved = 0, carry = null;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const pick = (x, y) => { const r = canvas.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(parts.map((P) => P.g), true)[0]; if (!hit) return null; let o2 = hit.object; while (o2 && o2.userData.k == null) o2 = o2.parent; return o2 ? parts[o2.userData.k] : null; };
-  canvas.addEventListener('pointerdown', (e) => {
-    canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0;
+  stage.addEventListener('pointerdown', (e) => {
+    if (card.contains(e.target)) return;
+    /* the whole stage feels the fingers, the numbers too: a finger that came down on a number was lost and the pinch never began */
+    if (e.target === canvas) canvas.setPointerCapture(e.pointerId);
+    ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptr.size === 1) moved = 0; else moved = 99;
     if (ptr.size === 1 && mode === 'apart') {
       // the label point of a part is its handle (a small part, the holes or the ash heap, is hard to hit); else the part under the finger
       const r = canvas.getBoundingClientRect(); let best = 44, P = null;
@@ -155,7 +164,7 @@ export function run(root, o = {}) {
     }
     if (ptr.size === 2) { carry = null; const [a, b] = [...ptr.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = want.dist; }
   });
-  canvas.addEventListener('pointermove', (e) => {
+  stage.addEventListener('pointermove', (e) => {
     const p = ptr.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
     if (carry) {
@@ -167,7 +176,7 @@ export function run(root, o = {}) {
       return;
     }
     if (ptr.size === 1) { want.th -= dx * 0.011; want.ph = Math.max(-0.05, Math.min(1.3, want.ph + dy * 0.008)); }
-    else if (ptr.size === 2) { const [a, b] = [...ptr.values()]; const s = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) want.dist = Math.max(V.fit * 0.6, Math.min(V.fit * 4, dist0 * pinch0 / s)); }
+    else if (ptr.size === 2) { const [a, b] = [...ptr.values()]; const s = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) want.dist = Math.max(V.fit * 0.35, Math.min(V.fit * 4, dist0 * pinch0 / s)); }
   });
   const up = (e) => {
     ptr.delete(e.pointerId); if (ptr.size < 2) pinch0 = 0;
@@ -177,10 +186,10 @@ export function run(root, o = {}) {
       else { P.offWant = 1; }
       return;
     }
-    if (moved < 6) { const t = performance.now(); if (t - lastTap < 320) { Object.assign(want, home); if (mode === 'apart') want.dist = home.dist * 1.6; } lastTap = t; }
+    if (moved < 6 && !card.contains(e.target)) { const t = performance.now(); if (t - lastTap < 320) { Object.assign(want, home); tWant.set(...V.look); if (mode === 'apart') want.dist = home.dist * 1.6; } lastTap = t; }
   };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('wheel', (e) => { e.preventDefault(); want.dist = Math.max(V.fit * 0.6, Math.min(V.fit * 4, want.dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); want.dist = Math.max(V.fit * 0.35, Math.min(V.fit * 4, want.dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
   async function done() {
     hint.textContent = `${V.he} מורכב!`; sfx('perfect'); haptic(50);
     try { fx.rays(true); const r = stage.getBoundingClientRect(); fx.burst(r.width / 2, r.height / 2, { n: 50, v: 8 }); await sleep(1400); fx.rays(false); } catch (e) { /* */ }
@@ -196,6 +205,8 @@ export function run(root, o = {}) {
     const k = 1 - Math.pow(0.0015, dt);
     cam.th += (want.th - cam.th) * k; cam.ph += (want.ph - cam.ph) * k; cam.dist += (want.dist - cam.dist) * k;
     target.lerp(tWant, k);
+    /* the card lies on the right: the picture moves to the free side */
+    const sw = card.hidden ? 0 : card.offsetWidth / 2; if (Math.abs(sw - shiftPx) > 0.4) { shiftPx += (sw - shiftPx) * k; applyShift(); }
     camera.position.set(target.x + Math.sin(cam.th) * Math.cos(cam.ph) * cam.dist, target.y + Math.sin(cam.ph) * cam.dist, target.z + Math.cos(cam.th) * Math.cos(cam.ph) * cam.dist);
     camera.lookAt(target);
     for (const P of parts) {
@@ -209,10 +220,27 @@ export function run(root, o = {}) {
       const far = camera.position.distanceTo(p) > dc + V.fit * 0.12;
       p.project(camera);
       const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
-      P.dot.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
       P.dot.classList.toggle('far', far); P.dot.classList.toggle('seen', seen.has(i)); P.dot.classList.toggle('now', i === cur);
       P._lx = x; P._ly = y;
     }
+    /* the numbers stand apart, each with a thin line to its part (two sat on one spot, and the tap on 1 opened 5) */
+    if (mode === 'tour') {
+      const Q = parts.map((P) => ({ P, x: P._lx + (P._lx < W / 2 - shiftPx ? -14 : 14), y: P._ly }));
+      for (let pass = 0; pass < 6; pass++) for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) {
+        const a = Q[i], c = Q[j]; let dx = c.x - a.x, dy = c.y - a.y; const dd = Math.hypot(dx, dy); if (dd >= 46) continue;
+        if (dd < 1) { dx = 0; dy = 1; } else { dx /= dd; dy /= dd; }
+        const push = (46 - dd) / 2; a.x -= dx * push; a.y -= dy * push; c.x += dx * push; c.y += dy * push;
+      }
+      for (const q of Q) {
+        q.x = Math.max(22, Math.min(W - 22, q.x)); q.y = Math.max(20, Math.min(H - 20, q.y));
+        /* (eased, so the numbers do not jump while the vessel turns) */
+        const P = q.P; P._dx = P._dx == null ? q.x : P._dx + (q.x - P._dx) * 0.35; P._dy = P._dy == null ? q.y : P._dy + (q.y - P._dy) * 0.35;
+        P.dot.style.transform = `translate(${P._dx.toFixed(1)}px,${P._dy.toFixed(1)}px)`;
+        const lx = P._lx - P._dx, ly = P._ly - P._dy, L = Math.hypot(lx, ly);
+        P.ln.style.cssText = `width:${L.toFixed(1)}px;transform:translate(${P._dx.toFixed(1)}px,${P._dy.toFixed(1)}px) rotate(${Math.atan2(ly, lx).toFixed(3)}rad)`;
+      }
+    }
+    dotsL.classList.toggle('nolines', mode !== 'tour');
     // review r1 (Gemini): the floating names never cover each other: from the top down, a label that hits one above it moves down
     const shown = parts.filter((P) => !P.lab.hidden).sort((a, b) => a._ly - b._ly), boxes = [];
     for (const P of shown) {

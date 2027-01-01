@@ -21,6 +21,7 @@
  * hall and looks down on the ring.
  * The model: model.js (legFresh, legStep, thrustOf, wedgeFresh, wedgeStep, wedgeLoads, joints, shoulder, vaultPts). Places: BOOK.s07.
  */
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
 import { VAULT_LV, LEG, WEDGE, QUICK, LOSS, legFresh, legStep, thrustOf, wedgeFresh, wedgeStep, wedgeLoads, wedgePreview, jointState, joints, shoulder, vaultPts, qOf, starsOf, lossPts } from './model.js';
 import { SH7, mats7, box, faceCrack, crackAng, fallen, ringGeos, ringCentering, centering, own, setBusy } from './world.js';
 import { createVoices } from './sound129.js';
@@ -229,9 +230,11 @@ export const VAULT = {
         to = [(G.xF + G.xB) / 2, G.sp + rr * Math.sin(a), G.zc + sg * rr * Math.cos(a)]; from = [to[0], to[1] + 6, to[2]];
       }
       P.g.add(mesh); P.courses.push(mesh);
+      const hookY = from[1] + (G.big ? 4 : 3); let rig = null;   // ── tzevet-10 ── (K1-39: the ropes hang from a beam that lies on two posts over the vault, no longer from the air)
+      if (MNOF && !instant) { rig = new T.Group(); root.add(rig); const Z = chizuk(T, rig), xm = (G.xF + G.xB) / 2, r = (G.r1 || 4) + 2.2, w = G.big ? 0.6 : 0.24; Z.rod([xm, hookY + w / 2, G.zc - r], [xm, hookY + w / 2, G.zc + r], w); for (const s of [-1, 1]) for (const d of [-1, 1]) Z.rod([xm + d * w * 3, G.sp - (G.big ? 4 : 2), G.zc + s * r], [xm, hookY, G.zc + s * (r - 0.2)], w * 0.7, 'dark'); setTimeout(() => root.remove(rig), 4500); }
       const rope = [cord(G.big ? 0.04 : 0.018, ropeM), cord(G.big ? 0.04 : 0.018, ropeM)];
       const at = (u) => [0, 1, 2].map((i) => from[i] + (to[i] - from[i]) * sm(u));
-      const ropes = (c) => rope.forEach((r, i) => { const o = (i ? 1 : -1) * (G.big ? 0.5 : 0.3); r.userData.set([c[0] + o, c[1] + 0.2, c[2]], [c[0] + o * 0.3, c[1] + (G.big ? 14 : 7), c[2]]); });
+      const ropes = (c) => rope.forEach((r, i) => { const o = (i ? 1 : -1) * (G.big ? 0.5 : 0.3); r.userData.set([c[0] + o, c[1] + 0.2, c[2]], [c[0] + o * 0.3, MNOF ? hookY : c[1] + (G.big ? 14 : 7), c[2]]); });
       const place = (p) => { mesh.position.set(...p); ropes(p); };
       if (instant) { place(to); rope.forEach((r) => root.remove(r)); return; }
       place(from);
@@ -312,6 +315,10 @@ export const VAULT = {
         if (e.e === 'run') { V.groan(); X.line('הרגל בורחת מן החוט והאבק נושר: לחצו פנימה', 2600); }
         if (e.e === 'lift') { V.groan(); X.line('לחצתם חזק מדי: הכתר עולה ואור נכנס בתפר · הרפו מעט', 2600); }
         if (e.e === 'loss') damage('vault.crack', 0, e.side);
+        if (e.e === 'reset') {
+          for (const q of ['L', 'R']) press[q] = null; A.fing = {}; V.knock(1.3);
+          setTimeout(() => { if (A.phase === 'legs' && !Object.keys(A.fing).length) { X.line('הצוות החזיר את הרגליים למקומן · שוב: לחצו על שתי התמוכות פנימה עד החוט, והחזיקו', 5200); const h = headAt(legs()[0]); X.hand({ x: h[0], y: h[1], z: h[2] }, (legs()[0] === 'L' ? 1 : -1) * gripR(), 0); } }, 900);
+        }
         if (e.e === 'holds') { X.quick(crownAt(), QUICK.holds, arch); V.thud(); }
       }
       drawA(dt);
@@ -515,6 +522,7 @@ export const VAULT = {
         return false;
       },
       holds() { return Object.keys(A.fing).length > 0; },
+      still: () => A.phase === 'legs' || A.phase === 'wedges',
       end() {
         lift(0); FG.detach(); V.stop(); X.hand(null); if (SH7.lookFn) SH7.lookFn = null;
         if (!A.film) teardown();   // (closing round: with a film, what stands in its picture goes when the film ends — res.film.after)

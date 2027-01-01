@@ -10,8 +10,11 @@
  *    points (§3.1, "רוח המילוי"); the plan's locked lines as pale gold on the ground (§3.2) — after the ending a region whose four
  *    level-A sheets are done shows them in full gold (§14.3).
  *  · the act's own things stand where the world's are while it runs (the world's ones at its station hidden then). */
+import { BEIT } from '../olam/tnu-beit.js';
+import { s0v2On } from '../s0v2/on.js';
 import { BOOK } from '../world/grid.js';
 import { shownGround } from '../h139/act3d.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const E0 = (id) => BOOK.s00.entries.find((e) => e.id === id);
 export const W0 = { X: null, g: null, key: '', mats: null, house: null, pulse: 0, glow: [] };
@@ -45,9 +48,27 @@ export function groundLine(X, D, mat, a, b, w = 1.2, up = 0.35) {
 export const pointOf = (region, id) => { const P = BOOK.s00.points[region]; return P && P[id] ? { x: P[id].x, z: P[id].z } : null; };
 
 /** the old house (§14.10): the porch 60 wide and 60 high on the east, the hall behind it lower and narrower, the court wall round them */
+/** ── tnufa ── (ירון 23.12: "להסיר את הבית מכל המשחקונים עד שנבנה, חוץ מסמן סמלי") in stages 0–2 the house is NOT drawn: only its
+ *  place, a low pale podium with a gold rope round the future house on four short stakes. ?bayit=1 brings the old house back. */
+const houseOn = () => { try { return new URLSearchParams(location.search).get('bayit') === '1'; } catch (e) { return false; } };
+function houseMark(X, D, H, cx, cz, y0) {
+  const Mt = mats(X), T = X.THREE, G = new T.Group(); G.name = 'h140-housemark'; D.add(G);
+  const b = (mat, w, h, d, x, y, z) => box(X, G, mat, w, h, d, x, y, z, 'h140-housemark');
+  const gold = new T.MeshBasicMaterial({ color: '#FFD24A' });
+  const c = [[H.x0, H.z0], [H.x1, H.z0], [H.x1, H.z1], [H.x0, H.z1]];
+  for (let i = 0; i < 4; i++) {
+    const [ax, az] = c[i], [bx, bz] = c[(i + 1) % 4], L = Math.hypot(bx - ax, bz - az);
+    const ya = gnd(X, ax, az), yb = gnd(X, bx, bz);
+    b(Mt.wood || Mt.old, 0.6, 3, 0.6, ax, ya + 1.5, az);
+    const r = new T.Mesh(new T.BoxGeometry(L, 0.18, 0.18), gold); r.position.set((ax + bx) / 2, (ya + yb) / 2 + 2.6, (az + bz) / 2); r.rotation.y = -Math.atan2(bz - az, bx - ax); r.name = 'h140-housemark'; G.add(r);
+  }
+  W0.house = { x0: H.x0, x1: H.x1, z0: H.z0, z1: H.z1, y0 };
+  return G;
+}
 function oldHouse(X, D) {
   const H = BOOK.s00.oldhouse, Mt = mats(X), cx = (H.x0 + H.x1) / 2, cz = (H.z0 + H.z1) / 2;
   let y0 = Infinity; for (const [x, z] of [[H.x0, H.z0], [H.x1, H.z0], [H.x0, H.z1], [H.x1, H.z1], [cx, cz]]) y0 = Math.min(y0, gnd(X, x, z));
+  if (!houseOn()) return houseMark(X, D, H, cx, cz, y0);
   const T = X.THREE, G = new T.Group(); G.name = 'h140-oldhouse'; D.add(G);
   const b = (mat, w, h, d, x, y, z) => box(X, G, mat, w, h, d, x, y, z, 'h140-oldhouse');
   // its podium (the ground under it is not level: the house stands on a low base of its own)
@@ -153,11 +174,14 @@ function busy(X) { try { if (!X.acting || !X.acting()) return null; const m = X.
 
 export function sync0(X, M) {
   if (!W0.g || !M || !M.st) return;
-  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
+  const late = KELIM && (() => { try { return X.stages._dbg.ST.har.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-60: the Mount is built: the stakes and ropes of the planning day are pulled out)
+  const s0 = M.st.s0, B = busy(X), key = JSON.stringify([late, s0 && s0.sheets, s0 && s0.slots, s0 && s0.heaps, s0 && s0.lines, s0 && s0.knots, s0 && s0.ended, s0 && s0.carved, s0 && s0.gilded, B]);
   if (key === W0.key) return; W0.key = key;
   const D = W0.g; clear(D);
+  if (late) return;
   try { oldHouse(X, D); } catch (e) { console.warn('[h140] house', e && e.message); }
-  try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
+  if (BEIT && s0v2On()) { try { lectern(X, D, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); } }   // ── tzevet-5 ── (O6-0-8, 10, 13: the stands of the cut documents are not drawn)
+  else try { board(X, D, s0); lectern(X, D, s0); waxTable(X, D, B, s0); rig(X, D, B, s0); sampleWall(X, D, B, s0); draftTable(X, D, B, s0); } catch (e) { console.warn('[h140] yard', e && e.message); }
   try { mountMarks(X, D, s0, B); } catch (e) { console.warn('[h140] marks', e && e.message); }
   try { beacon(X, D, s0, B); } catch (e) { /* */ }
 }

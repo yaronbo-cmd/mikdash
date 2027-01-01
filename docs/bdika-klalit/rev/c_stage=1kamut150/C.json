@@ -1,0 +1,200 @@
+{
+  "row": "c:stage=1kamut150",
+  "reviewer": "C",
+  "itemType": "management",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה (במסך ניהול: החלטה אמיתית ולא רק קריאה)", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:198-214 (רק כרטיסי קריאה וכפתור שמעביר למשחקון; אין בחירה, סדר, שריון או הזמנה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/02-ready.jpg (כותרת, 'חסרים N' בצהוב, כרטיסים נעולים חיוורים)" },
+        { "test_he": "מה הפעולה הבאה ברור במבט", "result": "fail", "evidence": "still:pc/02-ready.jpg (כרטיס 'סלע לבקוע · חסרים 1' בלי כפתור; 'נדבכי חומה' מציע 'בקע אבן'; 'מילוי העמק' מציע 'בנה נדבך')" },
+        { "test_he": "טבלה קריאה ב-800×360", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.tables[0].fits=true, sidewaysScroll=false" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "na", "evidence": "code:docs/bdika-klalit/shared.md §7 (nihulC: no scoring)" },
+        { "test_he": "ניסיון נוסף בלי ניווט / אין חזרות מיותרות", "result": "na", "evidence": "guess (מסך מידע, אין ניסיון)" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לקלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].firstFeedback.dWallMs=10 (צליל tap)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/nihul150/index.js:45-50 (מעבר למשחקון אחרי 240ms)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:65 (פס ההתקדמות בלי transition ובלי ספירה למעלה; אין רגע 'הושלם' במסך)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "na", "evidence": "guess (אין ציון במסך)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "na", "evidence": "guess (אין)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל", "result": "na", "evidence": "guess (אין אפקט)" }
+      ]
+    },
+    "3": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "na", "evidence": "code:src/game/nihul150/screens.js:203 (מסך DOM, אין חפץ תלת־ממדי)" },
+        { "test_he": "חומרים נבדלים (אבן, עץ, חבל, סיד)", "result": "fail", "evidence": "still:phone/02-ready.jpg (אימוג'י קטנים 🪨🌲⚪🪢 במקום ציור; 'יגיעו בהמשך' בלי שם החומר)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/02-ready.jpg (כרטיסים כחולים זהים, אימוג'י, כ-65% מהמסך במחשב ריק)" },
+        { "test_he": "קריא ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg" },
+        { "test_he": "דמויות מהסט החדש בעבודה", "result": "na", "evidence": "guess (מסך בלי דמויות)" }
+      ]
+    },
+    "8": {
+      "score": null,
+      "na_reason_he": "מסך ניהול בלי רמות. הקושי שהאיפיון שם בתכנון (§4) לא קיים במסך הזה, וזה נרשם בממצא של ממד 1.",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל", "result": "na", "evidence": "measure:levels=[]" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/base141/ui.js:41 (tap ב-pointerdown על כפתור)" },
+        { "test_he": "צליל להצלחה / למושלם / לטעות / לסיום במסך", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:198-214 (אין קריאת snd במסך; רק swoosh בפתיחה ui.js:203)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (שני 'tap' באותו קלט, tWall 62675 ו-62676)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34" }
+      ]
+    },
+    "14": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לביקור חוזר", "result": "pass", "evidence": "code:src/game/nihul150/model.js:146-163 (הכרטיסים קוראים את מצב ההר האמיתי)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/nihul150/screens.js:65 (הפס קופץ לערך חדש בלי הנפשה; אין 'מאז הביקור הקודם'; לא צולם מצב מלא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין החלטה במסך: רשימת קריאה עם כפתור 'לך לעבודה'",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:198-214" },
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "docs/specs/nihul-habniya-v2-he.md:41 (הקושי נמצא בתכנון: מה להזמין קודם, איך לשריין)" }
+      ],
+      "child_impact_he": "הילד רואה מספרים ולוחץ על כפתור שמעביר למשחקון. אין מה לחשוב או לבחור, ולכן אין סיבה לפתוח את המסך מעבר לפעם אחת.",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "לתת החלטה אחת אמיתית בכל שורה: סדר עדיפות, שריון אבנים לחומה מסוימת, או 'הזמן עגלה'. לפחות להראות מה כל בחירה משנה במספרים.",
+      "retest_he": "בצילום המסך יש פעולה שמשנה מספר בטבלה בלי לעזוב את המסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שש העמודות של טבלה 7 קרסו ל'0 מתוך N' ו'חסרים N'; עיצוב הטבלה קיים ולא בשימוש",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "docs/specs/nihul-habniya-v2-he.md:124 (נדרש, במחסן פנוי, מוקצה, בדרך, נבנה, חסר)" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:49-57 (.n150-kt מוגדר) מול :203-205 (כרטיסים בלבד)" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה למה חסר: אם האבן במחסן, בדרך או בכלל לא נבקעה. 'חסרים 8' לא מסביר מה לעשות.",
+      "systemic": false,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "להחזיר את הפירוק (במחסן, בדרך, מוקצה, נבנה) כאייקונים קטנים או פס מחולק בצבעים בתוך הכרטיס.",
+      "retest_he": "בכרטיס נדבכי החומה רואים כמה אבנים במחסן, כמה בדרך וכמה נבנו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכפתורים לא תואמים את השורות: לסלע אין כפתור, לחומה 'בקע אבן', למילוי 'בנה נדבך'; 'למה תקוע?' חסר",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:209-213 (actFor: רק take; map.why ב-:207 בלי כפתור)" },
+        { "type": "code", "ref": "src/game/nihul150/model.js:198 (מצב הסלע 'free' כשהמשחקון לא פתוח עכשיו)" }
+      ],
+      "child_impact_he": "השורה הראשונה והכי ברורה ('סלע לבקוע, חסרים 1') לא נותנת מה ללחוץ. הילד לוחץ 'בקע אבן' בכרטיס של החומה ולא מבין למה. 'בנה נדבך' כשבחומה אין אף אבן עלול להוביל למבוי סתום (לא נבדק).",
+      "systemic": false,
+      "layer": "other",
+      "shared_code": null,
+      "fix_he": "כל שורה פתוחה עם חוסר מקבלת כפתור לעבודה שלה, ואם התנאי חסר: 'למה תקוע?' עם ✓/✗ כמו בדגל. לכתוב בכרטיס את הקשר ('צריך אבן: בקע אבן').",
+      "retest_he": "בכל כרטיס פתוח שחסר בו משהו יש כפתור, ושם הכפתור מתאים לשם השורה או מוסבר בה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מראה של אבטיפוס: כרטיסים כחולים זהים, אימוג'י, ובמחשב רוב המסך ריק",
+      "dim": 3,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/nihul150/screens.js:61-68" }
+      ],
+      "child_impact_he": "המסך נראה כמו טופס ולא כמו משחק. אין תמונה של חומה, סלע או ערימה, ואין 'רגע מרכזי' כמו שהאיפיון מבקש. במחשב הכרטיסים נדחסים לפס עליון קטן.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/base141/css.js:74",
+      "fix_he": "ציור קטן לכל שורה (סלע, חומה בשכבות, עמק שמתמלא) שמתמלא לפי ההתקדמות; במחשב כרטיסים גדולים יותר או פריסה של 2-3 עמודות במרכז.",
+      "retest_he": "צילום מחשב 1600×900: הכרטיסים ממלאים את רוב המסך ולכל אחד ציור של החומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין משוב על התקדמות: הפס קופץ בלי ספירה, אין 'הושלם!' ואין נקודת 'חדש'",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul150/screens.js:65 (.pb i בלי transition)" },
+        { "type": "code", "ref": "docs/specs/nihul-habniya-v2-he.md:133 (מספרים שעולים סופרים למעלה)" }
+      ],
+      "child_impact_he": "ילד שחוזר אחרי שבנה נדבך לא מרגיש שמשהו קרה. אין דופמין במסך שהאיפיון ביקש שיהיה 'מלא תנועה'.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/base141/ui.js:88 (countUp קיים ולא בשימוש כאן)",
+      "fix_he": "לזכור את הערכים מהביקור הקודם; בפתיחה למלא את הפס בהנפשה עם countUp וצליל, ולשורה שהושלמה לתת חותם 'הושלם' עם זיקוק.",
+      "retest_he": "לבנות נדבך, לפתוח את המסך: הפס עולה בהנפשה ונשמע צליל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "סאונד: רק tap ו-swoosh כלליים, ונגיעה אחת מפעילה tap פעמיים",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: tap@62675, tap@62676 לאותו קלט" },
+        { "type": "code", "ref": "src/game/base141/ui.js:41, :203" }
+      ],
+      "child_impact_he": "כל לחיצה נשמעת אותו דבר; כרטיס נעול שותק. צליל כפול עלול להישמע חזק או 'מגמגם'.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/base141/ui.js:41",
+      "fix_he": "צליל אחד לכל לחיצה; צליל 'נעול' רך לכרטיס סגור; צליל התקדמות כשפס עולה.",
+      "retest_he": "יומן הצלילים: tap אחד לכל קלט; צליל נפרד לכרטיס נעול.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כרטיס נעול לא מגיב ולא אומר מה פותח אותו",
+      "dim": 14,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/02-ready.jpg ('נפתח בהמשך')" },
+        { "type": "code", "ref": "src/game/nihul150/model.js:241-246 (lockWhy קיים, לא מוצג בכתב הכמויות)" }
+      ],
+      "child_impact_he": "'נפתח בהמשך' לא נותן מטרה. הסיבה כבר כתובה בקוד ('הדרך לדרום נפתחת אחרי שבוקעים את הסלע בדרום־מערב') ולא מגיעה לילד.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להציג את lockWhy בכרטיס הנעול במקום 'נפתח בהמשך'.",
+      "retest_he": "בכרטיס 'דרום' כתוב מה צריך לעשות כדי לפתוח אותו.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "המספרים אמיתיים: הכרטיסים נבנים ממצב ההר (model.js:146), והכפתור מוביל ישר למשחקון הנכון בלי טעינה.",
+    "worst": "אין החלטה, והכפתורים לא תואמים לשורות: לסלע אין כפתור, לחומה 'בקע אבן'. ילד לא מבין מה חסר ולמה.",
+    "prototype": "כרטיסים כחולים זהים עם אימוג'י, שש העמודות של האיפיון קרסו לשתיים, עיצוב הטבלה קיים ולא בשימוש, ובמחשב רוב המסך ריק.",
+    "needs_live": [
+      "מה קורה בלחיצה על 'בנה נדבך' כשבחומה אין אבן",
+      "האם החלקת המסך (0.22 ש') מרגישה חלקה בטלפון",
+      "עוצמת ה-tap הכפול",
+      "האם ילד מבין את 'אמות' ואת הקשר בין סלע, אבן, נדבך ומילוי",
+      "האם ילד חוזר למסך מרצונו"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "כתב הכמויות הוא רשימת קריאה ולא מסך ניהול: אין בו החלטה, שש העמודות של האיפיון חסרות, והכפתורים לא תואמים לשורות. המראה של אבטיפוס (כרטיסים ואימוג'י) ואין שום משוב על התקדמות. לא מאושר."
+}

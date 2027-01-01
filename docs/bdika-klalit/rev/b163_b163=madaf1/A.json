@@ -1,0 +1,185 @@
+{
+  "row": "b163:b163=madaf1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "still:phone/05-play-early.jpg | code:src/game/h163/act-yachad.js:124 (שישה ריבועים עם אימוג'י 🪵 על שכבת קנבס דו־ממדית בתחתית המסך; המדף התלת־ממדי שבעולם לא נוגעים בו)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:61 (pileRect: ב-800 רוחב כל ריבוע 88×90 פיקסלים לוגיים, מרווח 8)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:30,51 (ברמות 2–3: אגודל בכל מקום בחצי הימני מזיז רק את הגובה של חפץ שמצויר במרכז המסך +40px, לא מתחת לאצבע); ברמה 1 אין גרירה בכלל" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-112 + act-yachad.js:89 (הבחירה נעשית ברגע הנגיעה, לכל אצבע בנפרד: צביטה שאחת מאצבעותיה נוחתת על ריבוע בוחרת גזר; לפי shared.md §2 הצביטה עצמה לא מגיעה לזום על שכבת act3d)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:53-54 (laneFrame: בלי אצבע D.hold(null))" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (שורת הריבועים במרכז התחתון, x 112–688; הריבועים המרכזיים רחוקים משני האגודלים בטלפון לרוחב — דורש בדיקה חיה)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/05-play-early.jpg (פס עליון, כרטיס 'עד כאן בנוי המשחק' ושורת ההוראה תופסים כ-135px מתוך 360 אבל לא את הריבועים)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:116 ('בחרו 3 גזרים טובים למדף: יבשים, ישרים, בלי תולעת ובלי גפן' = 11 מילים); still:phone/05-play-early.jpg; בנתיב: 'גררו את האגודל בצד ימין אל גובה היד המושטת' = 9 מילים" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:48 (A.hand רק בשלב היד ליד, רמות 2–3); ברמה 1 אין יד־רמז כלל; still:phone/05-play-early.jpg — אין יד" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:48 (היד מקפצת במקום בצד ימין ולא מדגימה גרירה אל גובה היד המושטת); המילה 'ישרים' בהוראה אבל אין גזר עקום בערימה: m-yachad.js:43 (good/wet/worm/gefen בלבד), וכל הגזרים מצוירים באותו 🪵" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg, phone/02-ready.jpg (פתיחה: לילה כהה, הכוהן בטבעת, 'מדף המסירה · יד ליד' בלי פועל — לא אומר ללכת ולא לאן; measure:profiles.phone.ready.state.phase=walk אחרי 80 שניות); ברמה 3 הסימון היחיד של גזר פסול הוא קו צבעוני קטן שלא הוסבר: act-yachad.js:124" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:89 (גזר פסול: חבטה, רטט, משפט עם מראה מקום שעף ונעלם תוך 1.4 שניות — act3d.js:151; הריבוע חוזר מעומעם אחרי 0.9 שניות); הטעות לא נראית בעולם (אין גזר במדף התלת־ממדי). בנתיב: act-yachad.js:111 'העוזר חוזרת ומושטת שוב — היכן שהיא' בלי סימון לאן להזיז" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:117-122 (היד חוזרת במחזור קבוע; אפשר לבחור גזר אחר מיד)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h161/m-common.js:5 (by: 40/20/10, לא מתחת לאפס); חלון היד הפתוחה 0.95 שניות חוזר בלי סוף — m-yachad.js:24" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:62-70 (שלושה גזרים טובים תמיד בערימה; פסול חוזר הצידה)" },
+        { "test_he": "טעות שלא בכוונה לא נענשת", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-110 + act-yachad.js:89 (הבחירה ברגע הנגיעה בלי ביטול: נגיעה מקרית בריבוע או אצבע של צביטה נספרת כטעות ומורידה את הניקוד)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/05-play-early.jpg, phone/07-end-budget.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.counts.smallText=20 (תוויות הפס העליון 10.5px, 'עד כאן בנוי המשחק' 11px, נשארים גם בזמן המשחקון); הוראה שמתכווצת עד 11px אם ארוכה: act3d.js:177" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טקסט בהיר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:124 (ברמה 3 הסימן היחיד של גזר לח/מתולע/גפן הוא קו של 12×6px שנבדל רק בצבע: כחול/חום/סגול)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess (אי אפשר לשפוט מצילומים)" },
+        { "test_he": "טקסט תקין", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:111 ('העוזר חוזרת ומושטת' — שגיאת מין במצב לבד)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/05-play-early.jpg (טון ענייני, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:116 ('גזרים' — לילד זה גזר־ירק; 'ישרים' בלי המחשה); act-yachad.js:59 ('למערכה', 'פסול למזבח', '(מידות ב, ה)', '(תמיד ב, ג)' בתוך הודעת הטעות); 'יד ליד' בפתיחה בלי הסבר: still:phone/02-ready.jpg" },
+        { "test_he": "בלי טקסט פיתוח או מבלבל בתוך המשחק", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('עד כאן בנוי המשחק · השלב הבא: חנוכת הבית (בבנייה)' מוצג כל הזמן)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/05-play-early.jpg; guess לגבי הצרור לשיתוף (ui163.js לא נבדק לעומק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הגזרים הם אימוג'י על כרטיסים דו־ממדיים ולא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:124" }, { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:81-83 (המדף בעולם: שלוש קופסאות flatShading)" } ],
+      "child_impact_he": "הילד בוחר בין שישה ריבועים עם אותו ציור 🪵. זה נראה כמו תפריט, לא כמו ערימת עצים, והמדף שבעולם נשאר ריק וקטן מאחור.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "ערימת גזרים תלת־ממדית ליד המדף; לוקחים גזר מהערימה ומניחים אותו על המדף בעולם. רטיבות, תולעת וגפן נראים על העץ עצמו.",
+      "retest_he": "צילום טלפון באמצע הבחירה: גזרים בנפח בעולם, אין ריבועי אימוג'י.", "needs_live": false
+    },
+    {
+      "title_he": "נוגעים בכרטיסים בתחתית המסך ולא בעולם",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:61,89" } ],
+      "child_impact_he": "הפעולה היא הקשה על ריבוע, כמו בטופס. אין הרגשה של להרים עץ ולהניח אותו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "גרירה של גזר מהערימה אל המדף בעולם (שני צעדים: מרימים ובודקים, מניחים).",
+      "retest_he": "בטלפון: הילד גורר גזר בעולם ורואה אותו מונח על המדף.", "needs_live": false
+    },
+    {
+      "title_he": "ההוראה ארוכה (11 מילים) ואין יד־רמז ברמה 1",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:116" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:48" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד בן 9 לא יקרא משפט של 11 מילים עם ארבעה תנאים. בלי יד שמראה, הוא יקיש על הראשון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:33",
+      "fix_he": "שורה אחת: 'בחרו 3 עצים טובים'. יד־רמז על גזר טוב, ואת הסיבה של הפסולים מראים על העץ עצמו.",
+      "retest_he": "ספירת מילים ≤5; צילום פתיחת המשחקון עם יד־רמז שנעלמת אחרי בחירה נכונה.", "needs_live": false
+    },
+    {
+      "title_he": "ההוראה דורשת 'ישרים' אבל אין גזר עקום, וכל הגזרים מצוירים זהה",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/m-yachad.js:43" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:124" }, { "type": "still", "ref": "phone/07-end-budget.jpg" } ],
+      "child_impact_he": "הילד מחפש גזר עקום ולא מוצא. הוא לומד שההוראה לא תמיד נכונה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "להוסיף גזר עקום שנראה עקום, או למחוק את 'ישרים' מההוראה.",
+      "retest_he": "כל תנאי בהוראה מופיע כגזר שונה למראה.", "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 גזר פסול מסומן רק בקו צבעוני זעיר שלא נלמד",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:124 (seg 12×6px, צבע בלבד)" } ],
+      "child_impact_he": "ילד עיוור צבעים, או סתם ילד בטלפון, לא יראה את ההבדל. ברמות 1–2 למד אימוג'י (💧🐛🍇), וברמה 3 פתאום קו בצבע. זה ניחוש, לא כישור.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 3 סימן על העץ עצמו (רטיבות כהה, חור תולעת, קליפת גפן מסולסלת) שנבדל בצורה ולא רק בצבע.",
+      "retest_he": "צילום רמה 3 בגווני אפור: אפשר להבדיל כל גזר פסול.", "needs_live": false
+    },
+    {
+      "title_he": "רגע הטעות: משפט עם מראה מקום שנעלם תוך 1.4 שניות",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:59,89" }, { "type": "code", "ref": "src/game/h139/act3d.js:151" } ],
+      "child_impact_he": "הילד שומע חבטה ורואה טקסט כמו 'עץ מתולע: פסול למזבח (מידות ב, ה)' שעף ונעלם לפני שסיים לקרוא. הוא לא יודע למה זה לא טוב.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:151",
+      "fix_he": "השותף מרים את הגזר בעולם ומראה את התולעת. משפט קצר בלי מראה מקום ('יש בו תולעת'), שנשאר עד הנגיעה הבאה. את המקור — בספר המידות.",
+      "retest_he": "ברצף פריימים אחרי בחירה פסולה: הסיבה נראית על העץ לפחות 2.5 שניות.", "needs_live": false
+    },
+    {
+      "title_he": "הבחירה נקבעת ברגע הנגיעה, בלי ביטול",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:107-112" }, { "type": "code", "ref": "src/game/h163/act-yachad.js:89" } ],
+      "child_impact_he": "נגיעה מקרית, או צביטה כדי להתרחק, בוחרת גזר פסול ומורידה ניקוד. הילד נענש על משהו שלא התכוון אליו.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "לבחור בשחרור (או בגרירה אל המדף), ולבטל אם יש אצבע שנייה.",
+      "retest_he": "צביטה על הריבועים לא בוחרת כלום; נגיעה וגרירה החוצה לא בוחרת.", "needs_live": false
+    },
+    {
+      "title_he": "10 השניות הראשונות: לילה כהה ושם תחנה בלי פועל",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.ready.state.phase=walk (אחרי 80 שניות המשחקון לא נפתח בלי הליכה)" } ],
+      "child_impact_he": "הילד רואה 'מדף המסירה · יד ליד', דמויות כהות וארבעה כפתורים לא קשורים. לא כתוב 'לכו אל' ולא רואים את המדף. המצפן 🤲 קטן בפינה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:28 (walkLine)",
+      "fix_he": "בשורת ההליכה: 'לכו אל המדף' עם חץ גדול או שביל אור בעולם אל התחנה.",
+      "retest_he": "ילד בלי הסבר מגיע לתחנה תוך 10 שניות.", "needs_live": true
+    },
+    {
+      "title_he": "שגיאת לשון בהודעת ההחטאה: 'העוזר חוזרת ומושטת'",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:111" } ],
+      "child_impact_he": "משפט שבור ברגע הכישלון. 'היכן שהיא' לא אומר לאן להזיז.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'העוזר מושיט שוב — הזיזו אל היד' עם חץ אל היד.",
+      "retest_he": "קריאת המחרוזות במצב לבד ובמצב חבר.", "needs_live": false
+    },
+    {
+      "title_he": "'גזרים', 'מערכה', 'יד ליד' בלי המחשה; טקסט פיתוח 'עד כאן בנוי המשחק' בתוך המשחקון",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:59,116" }, { "type": "still", "ref": "phone/05-play-early.jpg" } ],
+      "child_impact_he": "ילד קורא 'גזרים' וחושב על ירק. הכרטיס 'השלב הבא (בבנייה)' נראה כמו משחק לא גמור.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "'עצים' במקום 'גזרים'; 'מערכה' רק עם תמונה; להסתיר את כרטיס 'עד כאן בנוי' בתוך משחקון.",
+      "retest_he": "צילום משחקון: אין כרטיס פיתוח; כל מונח עם תמונה.", "needs_live": false
+    },
+    {
+      "title_he": "תוויות הפס העליון 10.5–11px בטלפון",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.counts.smallText=20, smallTargets=12" } ],
+      "child_impact_he": "קשה לקרוא ולפגוע בכפתורים הקטנים למעלה; 'צוותים' חופף ל'מסך הבית'.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "בטלפון: אייקונים בלי תווית או תווית 12px+, יעדים 48px, להסתיר את הפס בתוך משחקון.",
+      "retest_he": "meta.json: smallText=0 ו-smallTargets=0 ב-800×360.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הריבועים גדולים (88×90) וקל לפגוע בהם; ברמות 1–2 הסימן של כל עץ פסול (💧🐛🍇) ברור, ועץ פסול חוזר הצידה ולא נתקעים.",
+    "worst": "ברמה 1 זה תפריט של שישה ריבועים זהים עם הוראה של 11 מילים, בלי יד־רמז, ותנאי ('ישרים') שאין לו גזר. הטעות מוסברת במראה מקום שנעלם תוך 1.4 שניות.",
+    "prototype": "אימוג'י 🪵 על כרטיסים דו־ממדיים, מדף בעולם משלוש קופסאות, וכרטיס 'עד כאן בנוי המשחק (בבנייה)' שנשאר על המסך.",
+    "needs_live": [
+      "האם ילד מגיע לתחנה בלי עזרה ובכמה זמן",
+      "נוחות האגודל בנתיב היד ליד (חלון של כ-±12px גובה, החזקה 0.22 שניות) בטלפון אמיתי",
+      "האם הריבועים המרכזיים בטווח האגודלים בטלפון לרוחב",
+      "רמות 2 ו-3 לא צולמו (נגמר זמן הרובוט): measure:levels[].skipped",
+      "הרובוט לא סיים את רמה 1 (play.timedOut=true): לא נבדק מסך הסיום",
+      "עוצמת הצלילים והרטט בטעות",
+      "האם ילד בן 9 נהנה"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "'עץ לח: לא למערכה' מוצג כפסול בלי מקור", "rule_or_source": "כלל 37: 'כל טענה עם מקור… מה שאין לו מקור מסומן המחשה'", "verified": false },
+    { "claim_he": "הדרישה ל'ישרים' בהוראה בלי מקור", "rule_or_source": "כלל 37", "verified": false },
+    { "claim_he": "עץ גפן: 'אין מביאים למערכה (תמיד ב, ג)' — במשנה: 'כל העצים כשרים למערכה חוץ משל זית ושל גפן'; עץ זית לא מופיע בערימה", "rule_or_source": "משנה תמיד ב, ג", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון עובד ולא נתקע, אבל לילד בן 9 בטלפון זה תפריט: שישה ריבועי אימוג'י זהים, הוראה של 11 מילים בלי יד־רמז ועם תנאי שאין לו גזר. רגע הטעות מוסבר במראה מקום שנעלם תוך 1.4 שניות, וברמה 3 ההבדל הוא רק צבע של קו זעיר. לא מאושר."
+}

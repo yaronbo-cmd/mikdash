@@ -23,7 +23,7 @@ export const mulOf = (lv) => MUL[Math.max(1, Math.min(3, lv | 0 || 1))];
 export const NEXT_STAGE = 'האולם';
 export const TITLES = Object.freeze({ dadim: 'שנים עשר הדדים', mukhni: 'המוכני', hamshacha: 'ההמשכה מבור הגולה' });
 export const titleOf = (k) => TITLES[String(k).replace(/\d+$/, '')] || '';
-export const WORDS = Object.freeze({ dadim: 'כולן קיבלו!', mukhni: 'קול העץ!', hamshacha: 'מים חיים!', quick: 'מושלם!' });
+export const WORDS = Object.freeze({ dadim: 'כולן קיבלו!', mukhni: 'קול העץ!', hamshacha: 'המים הגיעו!', quick: 'מושלם!' });
 export const LINES = Object.freeze({ stage: 'שלב 12: הכיור · שנים עשר הדדים, המוכני, ההמשכה מבור הגולה' });
 
 /** the loss table (spec "טבלת ההפסד"): label, points at level 1, where it stays */

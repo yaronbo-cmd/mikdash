@@ -1,0 +1,182 @@
+{
+  "row": "c:stage=3need154=gvul",
+  "reviewer": "B",
+  "itemType": "management",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (כפתורי הכרטיס: לחצוב / לממן / סגור, קליק ברקע סוגר)", "result": "unknown", "evidence": "code:src/game/nihul154/index.js:296 (קליק בלבד; הכרטיס לא צולם בכלל: measure:profiles.pc.play.timedOut=true, ready.state.phase=walk)" },
+        { "test_he": "גלגלת מזיזה זום (בהליכה שבה הכרטיס נפתח)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1" },
+        { "test_he": "כפתור ימני מסתכל סביב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].change.lookAround=false, turnDeg=0" },
+        { "test_he": "מקלדת לפעולות בסיס (חיצים/WASD בעולם, Esc/Enter בכרטיס)", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd].change.moved=0 | code:src/game/nihul154/index.js:296 (אין keydown בקובץ)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/nihul150/flags3d.js:34 (כרטיס ברוחב 430px באמצע מסך 1600; פס תחתון של כפתורי 58px עם גופן 10.5: measure:profiles.pc.hud.smallText)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה)", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false (במחשב); בטלפון הצביטה עובדת: still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "חזרה לעמדה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[*].stateKept=true" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, בלי חיתוך גאומטריה", "result": "unknown", "evidence": "still:pc/03-wheel-out.jpg (המצלמה לא זזה כלל, אז אין מה לבדוק)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "na", "evidence": "כרטיס DOM, אין חפץ תלת־ממדי" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "na", "evidence": "כרטיס DOM מעל העולם (code:src/game/nihul150/flags3d.js:33 שכבה קבועה)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "na", "evidence": "מסך החלטה, לא יחידת בנייה" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, בלי ריחוף ושקיעה", "result": "na", "evidence": "מסך DOM; אין פיזיקה" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "מסך DOM" },
+        { "test_he": "אי אפשר לעקוף את השער (לבנות בלי אבן / אבן כפולה)", "result": "pass", "evidence": "code:src/game/nihul154/model.js:126-135 (שריון לפי מזהה פעולה) | code:src/game/h109/director.js:982-984 (העבודה לא מתחילה כש-ok=false)" },
+        { "test_he": "הקשה כפולה על כפתור בכרטיס לא מפעילה פעמיים", "result": "pass", "evidence": "code:src/game/nihul154/index.js:298 (הכרטיס מוסר בקליק הראשון)" },
+        { "test_he": "כל חסימה של השער מוצגת לילד", "result": "fail", "evidence": "code:src/game/nihul154/index.js:282 (4 שניות בלי כרטיס) מול code:src/game/h109/director.js:984 (החסימה תמיד)" },
+        { "test_he": "ניסיון ניצול של הרובוט", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget', attempts=[]" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם, לא מסך מנותק", "result": "pass", "evidence": "code:src/game/nihul150/flags3d.js:33 (שכבה חצי־שקופה מעל העולם, ההר נראה מאחור) | still:pc/02-ready.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "הכרטיס לא צולם; measure:edge.cases[reload-mid-play] (קישור עם hash מוחק את השמירה, shared.md §1)" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "אין כלים במסך הזה; הפועלים מוצגים רק בזמן משמרת: code:src/game/nihul154/index.js:96-100" },
+        { "test_he": "יציאה באמצע לא מוחקת (חזרה לאותה עבודה אחרי המחצבה)", "result": "fail", "evidence": "code:src/game/nihul154/index.js:259 (backTo רק בזיכרון) | code:src/game/nihul154/index.js:262 (כשל בפתיחת המחצבה מוחק את החזרה)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/nihul154/model.js:90,163 (מזהי פעולה, mark/land לפי op)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; measure:edge.cases[*].errors ריקים" },
+        { "test_he": "הקשות מהירות על הכרטיס לא שוברות", "result": "unknown", "evidence": "measure:edge.cases[rapid-taps] נעשה בהליכה, לא על הכרטיס (הכרטיס לא הופיע); בקוד מוגן: code:src/game/nihul154/index.js:298" },
+        { "test_he": "רענון לא שובר מצב ולא נותן כפול", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].doubled=false, אבל ה-hash מוחק שמירה ולכן לא מייצג שחקן" },
+        { "test_he": "כניסה חוזרת: כרטיס נפתח שוב בכל ניסיון", "result": "fail", "evidence": "code:src/game/nihul154/index.js:282 (gateT חוסם 4 שניות)" },
+        { "test_he": "הקישור לבדיקה מגיע למסך עצמו", "result": "fail", "evidence": "measure:profiles.pc.play.timedOut=true, ended=false, events=[] | code:src/game/nihul154/model.js:129 (opening נותן 4 אבנים לפני השריון, ולכן אבן אחת תמיד קיימת)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אין זום ואין מבט סביב בהליכה שבה הכרטיס נפתח",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.probes[wheel-out].change.zoomOut=false, distRatio=1" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[right-drag].change.lookAround=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2, §9.2 (twin.js פעיל בכל דפדפן מחשב ואין לו גלגלת)" }
+      ],
+      "child_impact_he": "ילד בן 12 מגלגל כדי לראות איפה המחצבה ואיפה העבודה. שום דבר לא זז. בטלפון הצביטה כן עובדת, ובמחשב לא.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/main.js:434 (twinCam מכבה את הזום של OrbitControls) ; src/game/twin.js:11",
+      "fix_he": "להוסיף ל-twin.js טיפול בגלגלת ובגרירה ימנית שעושה מה שהצביטה עושה בטלפון.",
+      "retest_he": "גלגלת וגרירה ימנית ב-1600×900 בהליכה של שלב 3: המרחק משתנה, וחזרה לעמדה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקישור #need154=gvul לא מביא את כרטיס 'חסרה אבן': יש 4 אבני פתיחה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/model.js:129 (gate קורא ל-opening ונותן 4 אבנים לפני השריון)" },
+        { "type": "code", "ref": "src/game/nihul154/model.js:25 (START_STONES = 4)" },
+        { "type": "code", "ref": "tools/p154-gate.cjs:6 (הרובוט של המפתח מרוקן את המחסן ידנית כדי לראות את הכרטיס)" },
+        { "type": "measure", "ref": "profiles.pc.play.timedOut=true, ended=false; ready.state={phase:walk, act:null}" }
+      ],
+      "child_impact_he": "לילד אין השפעה ישירה, אבל המסך הזה לא נבדק בכלל: אין צילום אחד שלו. כל מה שנאמר עליו כאן מהקוד בלבד.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "src/game/nihul155/index.js:347 ; src/game/nihul156/index.js:279 (אותו דפוס #needNNN)",
+      "fix_he": "שהקישור לבדיקה ירוקן את המחסן (או ידלג על מלאי הפתיחה) ויתחיל את העבודה, כדי שהכרטיס ייפתח בלי סקריפט.",
+      "retest_he": "לפתוח #stage=3#need154=gvul בפרופיל נקי: תוך 10 שניות כרטיס 'חסרה אבן במחסן ההר' בצילום.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניסיון שני תוך 4 שניות: העבודה נחסמת בשקט, בלי כרטיס",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:282 (if performance.now() - gateT < 4000 return)" },
+        { "type": "code", "ref": "src/game/h109/director.js:984 (החסימה וביטול המשימה קורים תמיד)" }
+      ],
+      "child_impact_he": "הילד לוחץ 'סגור', מיד מנסה שוב את העבודה, ושום דבר לא קורה: לא עבודה ולא הסבר. נראה כמו באג.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul155/index.js:352 ; src/game/nihul156/index.js (gateCard, אותו gateT)",
+      "fix_he": "להחליף את ההשהיה בבדיקת 'כרטיס פתוח'; אם הכרטיס נסגר, לפתוח אותו שוב בכל חסימה (או לפחות להראות שורה קצרה).",
+      "retest_he": "לסגור את הכרטיס וללחוץ מיד שוב על העבודה: הכרטיס חוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החזרה האוטומטית לעבודה אחרי המחצבה לא נשמרת",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:259 (let backTo בזיכרון בלבד)" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:262 (אם המחצבה לא נפתחת: backTo=null וטוסט 'תיפתח בעוד רגע')" },
+        { "type": "code", "ref": "src/game/nihul154/index.js:272 (אחרי 4 ניסיונות מוותר)" }
+      ],
+      "child_impact_he": "ילד שרענן או סגר באמצע החציבה חוזר להר בלי שיוביל אותו לעבודה שהייתה חסרה לה אבן. כשהמחצבה לא נפתחת הוא נשאר בלי כלום.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": null,
+      "fix_he": "לשמור את backTo במצב השמור (W.n), ולנסות לפתוח את המחצבה שוב לבד במקום טוסט.",
+      "retest_he": "כרטיס → לחצוב → רענון באמצע המחצבה → סיום: הכהן מובל לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכרטיס במחשב: אין מקלדת, ונראה כמו חלון טלפון",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/nihul154/index.js:296 (קליק בלבד, אין Esc/Enter)" },
+        { "type": "code", "ref": "src/game/nihul150/flags3d.js:34 (width:min(430px,92vw))" },
+        { "type": "measure", "ref": "profiles.pc.hud.smallText: פס תחתון 📯 שליחים / 🏛 מחסן / 👷 צוותים בגופן 10.5" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ Esc כדי לסגור ולא קורה כלום. כרטיס קטן באמצע מסך ענק.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/nihul150/flags3d.js:33",
+      "fix_he": "Esc = סגור, Enter = הכפתור הראשון (לחצוב), ובמחשב כרטיס רחב יותר עם גופן גדול יותר.",
+      "retest_he": "במחשב: Esc סוגר את הכרטיס; Enter פותח את המחצבה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העומס הסטטי של העולם מעל התקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=321, triangles=2518028" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=164, triangles=1218326 (פי 2.4 מתקציב 500 אלף)" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם מאחורי הכרטיס עלול לגמגם. לא הוכח: אין כרטיס מסך.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להוריד משולשים בעולם של שלב 3.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בהליכה של שלב 3.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "השער עצמו בנוי נכון: אבן משוריינת לפי מזהה פעולה, הקשה כפולה לא מפעילה פעמיים, וכפתור 'לחצוב בידיים · חינם' תמיד שם (model.js:126-135, index.js:292,298).",
+    "worst": "המסך לא צולם אף פעם, כי הקישור לא מרוקן את מלאי הפתיחה. ובמחשב, בהליכה שבה הוא נפתח, אין זום ואין מבט סביב.",
+    "prototype": "כרטיס DOM צר במרכז מסך מחשב, בלי מקלדת, עם השהיה של 4 שניות שבולעת ניסיון שני בשקט.",
+    "needs_live": [
+      "האם הכרטיס נפתח באמת כשמנסים עבודת אבן עם מחסן ריק, ומה רואים מאחוריו",
+      "המעבר למחצבה וחזרה אוטומטית לעבודה (שהייה, הבהוב)",
+      "FPS בטלפון בעולם של 1.2 מיליון משולשים",
+      "האם ילד בן 12 מבין שאפשר גם לבחור עבודה אחרת"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך ניהול קטן ובנוי היטב בקוד (שריון אבן, בלי תגמול כפול), אבל הוא לא נבדק בעין: הקישור לא מביא אותו, ואין צילום אחד שלו. במחשב אין זום ואין מבט סביב בהליכה, ויש חסימה שקטה של 4 שניות. לא מאושר."
+}

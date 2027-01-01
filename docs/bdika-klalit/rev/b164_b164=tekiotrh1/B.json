@@ -1,0 +1,221 @@
+{
+  "row": "b164:b164=tekiotrh1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:203 (שחרור כשרק יד אחת לחוצה = שגיאה 'alone'); code:src/game/h164/act-moadim.js:273 (הצד נקבע רק לפי x); code:src/game/h139/act3d.js:107 (עכבר = מצביע אחד, אין לחיצה שנייה במקביל)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (בתוך משחקון הגלגלת מטופלת); measure:profiles.pc.controls.zoomOutWorks=false (נמדד רק במצב הליכה, act=null)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:273 (כל לחיצה בשלב blow נתפסת כתקיעה, בלי בדיקת כפתור); code:src/game/h109/director.js:348 (קנבס h109-ui חוסם את המבט); measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js (אין keydown באף קובץ של המשחקון, grep); measure:profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (שני עיגולי אגודל בפינות, 'החזיקו שני אגודלים יחד' במחשב)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון וחזרה לעבודה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390-397 (גלגלת ו-ovEnter קיימים בקוד); measure:profiles.pc.controls.probes wheel-out zoomOut=false (רק במצב הליכה, לא בתוך המשחקון)" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:259-265,299-302 (הכלים מצוירים בקואורדינטות מסך קבועות, לא מעוגנים לעולם: זום מזיז את הכוהנים אבל לא את הכלים)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (קיר המזבח הלבן ממלא כ-60% מהפריים, כל כוהן כ-4% מהרוחב)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:271 (מצלמה קבועה TQ.cam); still:pc/07-play-early.jpg מול pc/09-end-budget.jpg (אותה עמדה)" },
+        { "test_he": "מבט סביב בכפתור ימני בתוך משחקון", "result": "fail", "evidence": "code:src/game/h109/director.js:348; code:src/game/h139/act3d.js:154" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (אין צילום סיום)" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:187-215 (כניסה יחד 0.3 ש', ימין מאריך 0.5 ש', אורך מינימלי; כל טעות = שוב, בלי ניקוד)" },
+        { "test_he": "התנגשויות לפי הצורה / משקל מורגש", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:259-265 (אין חפץ פיזיקלי: הכלים ציור דו־ממדי)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/09-end-budget.jpg (הכוהן השמאלי בתנוחה כפופה, קשה לקבוע מגע רגליים)" },
+        { "test_he": "קלט מרובה אצבעות לא משבש את השיפוט", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:273 (claim מחזיר יד גם כשה-press נדחה); code:src/game/h164/m-moadim.js:190-197 (שחרור תרועה נרשם תמיד על ההקשה האחרונה)" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2529 (S8.tokea ליד המזבח); still:pc/08-play-mid.jpg (המזבח והעזרה ברקע)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:296 (משחקון טקס, לא בונה דבר; הכלים רק ציור על קנבס)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (A.G עם שלושת הכוהנים מוסר); code:src/game/h160/kit160.js dispose→quiet(false). אין צילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:291 snapAt setDone; code:src/game/h164/plan164.js:148 (mid נמחק רק בסיום)" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h160/kit160.js (דגל ended); code:src/game/h157/kit157.js:77-80" },
+        { "test_he": "אותו משחקון מציג את התוכן שהשם שלו מבטיח", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (באנר 'שופר מקצר וחצוצרות מאריכות... (ראש השנה ג, ד)' תחת השם 'ראש השנה: התקיעות'); code:src/game/h164/cal164.js:71,98" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; measure:errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:190-197 (תרועה: הקשה שנייה בזמן שהראשונה לחוצה, השחרור נזקף לאחרונה וההקשה הראשונה נשארת 'דולקת' בציור act-moadim.js:298)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" },
+        { "test_he": "המשחקון ניתן לסיום בכל מכשיר יעד", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:203 (בעכבר בלבד כל תקיעה נכשלת ב'alone' ללא סוף)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב עם עכבר אי אפשר לתקוע בכלל: התקיעה דורשת שתי לחיצות בו־זמנית",
+      "dim": 5, "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:203" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:273" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד במחשב לוחץ בעכבר, צד אחד בלבד נדלק, וכשהוא משחרר מופיע 'שני קולות: גם הכלי שבאמצע'. כך בכל ניסיון, לנצח. אין שום דרך לסיים את רמה 1, 2 או 3 בעכבר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "להוסיף שכבת מקלדת/עכבר ל-act3d: למשל מקש A (או כפתור שמאלי) = יד שמאל, מקש L או רווח (או כפתור ימני) = יד ימין, עם keydown/keyup ו-pointer buttons. לבדוק את כל משחקוני 'שני אגודלים' בגלים 4–8.",
+      "retest_he": "במחשב בלי מסך מגע: לסיים רמה 1 של התקיעות בעכבר ומקלדת בלבד, עם 3 כוכבים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החצוצרות והשופרות הם קווים ועיגולים שטוחים על המסך, לא כלים תלת־ממדיים ביד הכוהנים",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:259-265" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" }
+      ],
+      "child_impact_he": "הכלים שהילד 'תוקע' בהם הם מקלות לבנים ובומרנג חום מעל ראשי הכוהנים, והכוהנים עומדים עם ידיים ריקות. נראה כמו סקיצה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js",
+      "fix_he": "מודלים תלת־ממדיים של חצוצרת כסף ושופר (יעל/זכר כפוף) ביד הכוהנים, עם אנימציית תקיעה; הגל של הצליל מעוגן לפה הכלי בעולם.",
+      "retest_he": "צילום 800×360 ו-1600×900: הכלים מזוהים כחומר (כסף, קרן) ובידי הכוהנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ממשק טלפון במחשב: עיגולי אגודל בפינות והוראה 'החזיקו שני אגודלים'",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:294" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:304-305" }
+      ],
+      "child_impact_he": "בן 13 במחשב קורא על אגודלים ורואה שני עיגולים בפינות. ברור לו שזה משחק טלפון מוגדל ולא ברור לו מה ללחוץ.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:74-75",
+      "fix_he": "לזהות עכבר (hover:hover, pointer:fine) ולהציג הוראה ומקשים של מחשב במקום אגודלים.",
+      "retest_he": "צילום מחשב: אין 'אגודלים' בטקסט, ויש הוראת מקשים/כפתורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתוך המשחקון אין מבט סביב בכפתור ימני: כל לחיצה נבלעת כתקיעה",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:273" },
+        { "type": "code", "ref": "src/game/h109/director.js:348" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:154" }
+      ],
+      "child_impact_he": "גרירה בכפתור ימני כדי להסתכל סביב פשוט מפעילה תקיעה וגורמת לשגיאה. אין דרך להציץ החוצה חוץ מהגלגלת.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "ב-act3d להעביר כפתור 2 (ובנגיעה: גרירה מחוץ לאזורי הכלים) לשכבת המבט של הבמאי; claim לא יתפוס כפתור ימני.",
+      "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מזיזה את המצלמה, אין שגיאת תקיעה, והתקיעה הבאה עובדת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במצב הליכה במחשב: גלגלת לא מזיזה זום, כפתור ימני לא מסתכל, חצים ו-WASD לא זזים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys arrows/wasd moved=0 reacted=false" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בדרך לתחנה ילד במחשב מגלגל, לוחץ ימני, לוחץ חצים, ושום דבר לא קורה. הדרך היחידה ללכת היא לגרור עיגול 'גררו כאן כדי ללכת'.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/twin.js:118",
+      "fix_he": "בהליכה במחשב: גלגלת לזום, כפתור ימני למבט, WASD/חצים להליכה (shared.md סעיף 2, פער 2).",
+      "retest_he": "מחשב 1600×900, מצב הליכה: גלגלת משנה מרחק, ימני מסובב, W מזיז את הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה בתוך המשחקון: קיר המזבח ממלא את המסך, הכוהנים קטנים, והכלים צפים במסך ולא בעולם",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:271" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:299-302" }
+      ],
+      "child_impact_he": "רוב המסך הוא קיר לבן עם פס אדום. שלושת הכוהנים קטנים בתחתית. אם מגלגלים לזום, הכוהנים מתרחקים והכלים נשארים תלויים באמצע המסך.",
+      "systemic": false, "layer": "camera",
+      "shared_code": null,
+      "fix_he": "עמדת מצלמה קרובה ונמוכה יותר על הכוהנים והכלים, עם אופק העזרה מאחור; לצייר את הכלים כאובייקטים בעולם או לעגן אותם בהקרנה A.scr לפי מיקום הכוהן.",
+      "retest_he": "צילום בתוך המשחקון: הכוהנים והכלים לפחות 30% מהרוחב; אחרי צעד גלגלת הכלים נשארים בידי הכוהנים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון 'ראש השנה' מציג את דין התענית לפי תאריך המחשב",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h164/cal164.js:71" },
+        { "type": "code", "ref": "src/game/h164/cal164.js:98" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:269" }
+      ],
+      "child_impact_he": "הילד נכנס ל'ראש השנה: התקיעות' וקורא 'שמצות היום בחצוצרות (ראש השנה ג, ד)', עם חצוצרות באמצע. ביום אחר אותו קישור מראה שופר באמצע. מבלבל, ולא ניתן לשחזר בבדיקה.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/h164/cal164.js:98",
+      "fix_he": "כשהמשחקון מוצג בשם ראש השנה, taanit=false. גרסת התענית תקבל שם וכותרת משלה ('תענית ציבור: החצוצרות').",
+      "retest_he": "לפתוח #b164=tekiotrh1 בתאריך י' בטבת: שופר באמצע ובאנר ראש השנה ג, ג.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אצבע נוספת באותו צד משבשת את השיפוט (תקיעה ותרועה)",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:273-274" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:190-197" }
+      ],
+      "child_impact_he": "ילד שמניח שתי אצבעות בצד ימין או מקיש תרועה מהר בשתי אצבעות יכול לקבל 'קצרה מדי' או 'יבבה קצרה' בלי שעשה טעות, ועיגול ימין נשאר דולק.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "claim יחזיר null כש-press נדחה; לשמור את מזהה האצבע בכל הקשה ולשחרר לפי המזהה.",
+      "retest_he": "בטלפון: שתי אצבעות בצד ימין בזמן תקיעה, ותרועה בשתי אצבעות לסירוגין: אין שגיאה שגויה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה בתוך המשחקון: 793 קריאות ציור ו-2.3 מיליון משולשים במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=793 triangles=2301946" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=481 triangles=1165160 pixelRatio=2" }
+      ],
+      "child_impact_he": "בטלפון אנדרואיד זול ייתכן גמגום דווקא ברגע שצריך להחזיק תקיעה מדויקת בזמן. לא הוכח בלי מכשיר.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להוריד עולם מחוץ לפריים בזמן משחקון (culling, LOD), לבדוק למה הקריאות קופצות פי 3 מול מצב הליכה.",
+      "retest_he": "renderer.info בתוך המשחקון: עד 300 קריאות ו-500 אלף משולשים בטלפון, ובדיקת FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל החוקים נקי וקשה באמת: כניסה יחד, צד מתקצר ואמצע מאריך, תרועה של שלוש הקשות, ורמה 2–3 מודדות תקיעה ביחס לתרועה של הילד עצמו. אין דרך לנצח בלי לבצע (m-moadim.js:187-215).",
+    "worst": "במחשב עם עכבר המשחקון בלתי עביר: כל תקיעה נכשלת כי אי אפשר ללחוץ בשני צדדים יחד, ואין מקשים.",
+    "prototype": "הכלים הם קווים ועיגולים מצוירים על המסך מעל כוהנים בידיים ריקות, מול קיר מזבח לבן שממלא את הפריים.",
+    "needs_live": [
+      "שיהוי בין לחיצה לצליל bell/fanfare ותחושת 'תקיעה' ברטט",
+      "האם אפשר להחזיק תקיעה 3–4 שניות בטלפון בלי גמגום (העומס הסטטי)",
+      "זום בגלגלת בתוך המשחקון וחזרה לעבודה (לא נמדד: הבדיקות רצו במצב הליכה)",
+      "רענון באמצע ורמה 3 עם שמירת ביניים (מצבי הקצה דולגו)",
+      "צילום סיום: מסך מלא 'מושלם' והורדת הכוהנים",
+      "רמות 2 ו-3 (לא צולמו)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "משחקון שכותרתו 'ראש השנה: התקיעות' מציג באנר ודין של תענית (חצוצרות באמצע, שופרות כפופים בצדדים). הדין עצמו נכון לתענית, אבל לא לראש השנה.",
+      "rule_or_source": "משנה ראש השנה ג, ג: 'שופר של ראש השנה של יעל פשוט... ושתי חצוצרות מן הצדדין, שופר מאריך וחצוצרות מקצרות, שמצות היום בשופר'; ג, ד: 'בתעניות... ושתי חצוצרות באמצע... שמצות היום בחצוצרות'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "במחשב אי אפשר לסיים את המשחקון: התקיעה דורשת שתי לחיצות בו־זמנית, ועכבר נותן רק אחת, בלי מקשים חלופיים. הכלים הם ציור שטוח על המסך, המבט בכפתור ימני חסום, והמשחקון 'ראש השנה' מציג דין תענית לפי תאריך המחשב. מודל החוקים עצמו נקי ואינו ניתן לעקיפה."
+}

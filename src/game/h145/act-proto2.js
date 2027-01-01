@@ -12,6 +12,7 @@
  * The switches are the prototype's own (spec §12.2: brush 6 / 12, the stream closed by a tap / held, the dip by a tap / carried). */
 import { lowEye, floorAt } from './cam.js';
 import { act3d } from '../h139/act3d.js';
+import { MK } from '../world/mekomot.js';
 import { makeWord, along, BRUSH } from './m-ot.js';
 
 const DP_W = 1 / 600;   // amot per word dp on the stone (a word of six letters ≈ an amah)
@@ -20,7 +21,7 @@ const TR = { 'ΑΟΕ': 'שלוש אותיות לניסיון', 'ΑΙΤΙΟΣ': '
 export const PROTO2_ACT = {
   icon: '🖌', title: 'אבטיפוס 2 · האות האדומה',
   walkLine: () => 'אל עמוד הכתובת שבצפון',
-  stand() { return { x: 40, z: -96, face: [40, -91.5] }; },
+  stand() { return { ...MK.proto2, face: [40, -91.5] }; },
   prepare() {},
   make: (m, X) => {
     const T = X.THREE;
@@ -171,7 +172,7 @@ export const PROTO2_ACT = {
       if (i === 7) { lens(S.fov0); A0.finish({ stars: 2, share: 1, pts: 0 }); }
     }
     const def = {
-      build(A) { A0 = A; S.unlow = lowEye(X); buildPillar(A); A.stand = { x: 40, z: -96 }; },
+      build(A) { A0 = A; S.unlow = lowEye(X); buildPillar(A); A.stand = { ...MK.proto2 }; },
       cam(A) { const y = floorAt(X, C0.x, C0.z); return { eye: [C0.x + 4, y + 3, C0.z - 9], aim: [C0.x, y + 1, C0.z] }; },
       ready(A) { A.hint = 'אבטיפוס 2: בחרו מילה למעלה (1 עד 3); הגדרות להשוואה בשורה השנייה'; },
       claim(f, A) {

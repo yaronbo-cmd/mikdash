@@ -147,6 +147,24 @@ export function makeShearim(o = {}) {
   M.drain = () => { const e = M.ev; M.ev = []; return e; };
   // ── the lanes ──
   M.canLink = (a, b) => net.cand.has(ekey(a, b));
+  /** the neighbouring points that lead from a to b when the finger ran past some of them: [b1, …, b] or null; it keeps to the
+   *  stream's side where it can, goes through no gate of the Mount and no chamber, and never wanders much farther than the finger */
+  M.bridge = (a, b) => {
+    const D0 = Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y), max = D0 * 1.7 + 26, dist = { [a]: 0 }, real = { [a]: 0 }, prev = {}, done = new Set(), open = [a];
+    while (open.length) {
+      let bi = 0; for (let i = 1; i < open.length; i++) if (dist[open[i]] < dist[open[bi]]) bi = i;
+      const u = open.splice(bi, 1)[0]; if (done.has(u)) continue; done.add(u);
+      if (u === b) { const out = []; for (let k = b; k !== a; k = prev[k]) out.unshift(k); return out; }
+      if (u !== a && (nodes[u].kind === 'gate' || nodes[u].kind === 'dest')) continue;
+      for (const v of net.nbr[u]) {
+        if (done.has(v)) continue;
+        const l = len(u, v), c = dist[u] + l * (pilgrimOK(net, u, v) ? 1 : 1.6) - (built.has(ekey(u, v)) ? l * 0.3 : 0);
+        if (real[u] + l > max) continue;
+        if (dist[v] == null || c < dist[v]) { dist[v] = c; real[v] = real[u] + l; prev[v] = u; open.push(v); }
+      }
+    }
+    return null;
+  };
   M.has = (a, b) => built.has(ekey(a, b));
   M.link = (a, b) => {
     const k = ekey(a, b);

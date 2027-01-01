@@ -1,0 +1,563 @@
+{
+ "row": "b158:b164=mincha1",
+ "reviewer": "B",
+ "itemType": "shift",
+ "scores": {
+  "5": {
+   "score": 4,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "כל פעולה בעכבר צפויה",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:107-114 (לחיצות נקלטות גם במבט על); code:src/game/h158/act-mincha.js:66-67 (החטאה שקטה)"
+    },
+    {
+     "test_he": "גלגלת מזיזה זום",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה); בתוך המשחקון עובד לפי code:src/game/h109/director.js:390, לא נבדק בהקלטה"
+    },
+    {
+     "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:158 (אין תפריט); code:src/game/h109/director.js:348 (אין מבט); measure:profiles.pc.controls.lookAroundWorks=false"
+    },
+    {
+     "test_he": "מקלדת לפעולות בסיס",
+     "result": "fail",
+     "evidence": "measure:profiles.pc.controls.keys reacted=false לכל הקבוצות"
+    },
+    {
+     "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת",
+     "result": "fail",
+     "evidence": "still:pc/07-play-early.jpg (אמוג'י בפינה, תוויות 10.5px ב-HUD)"
+    },
+    {
+     "test_he": "גרירה לא מתנתקת והממשק לא נשבר בגודל חלון אחר",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:113 (setPointerCapture); code:src/game/h139/act3d.js:173 (fit בשינוי גודל)"
+    }
+   ]
+  },
+  "6": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "זום החוצה וחזרה לעמדה בלי לאבד מצב",
+     "result": "fail",
+     "evidence": "code:src/game/h109/director.js:390-397 (גלגלת עובדת); code:src/game/h139/act3d.js:155 + src/main.js:89 (במבט על השכבה חוסמת סיבוב וגלגלת חזרה); measure:profiles.pc.controls.zoomOutWorks=false בהליכה"
+    },
+    {
+     "test_he": "אחרי זום או סיבוב המטרה בפריים ואין חיתוך",
+     "result": "unknown",
+     "evidence": "לא נעשה בדיקת שליטה בתוך המשחקון (הבדיקות רצו במצב walk)"
+    },
+    {
+     "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע והכהן לא מסתיר",
+     "result": "pass",
+     "evidence": "still:pc/07-play-early.jpg (הכלי כ-20% מהרוחב, הקמיצה בעדשה מוגדלת במרכז; הכהן מאחורי השולחן)"
+    },
+    {
+     "test_he": "המצלמה לא זזה מתחת לאצבע",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-mincha.js:118 (תנועה רק במעבר שלב, אחרי שחרור)"
+    },
+    {
+     "test_he": "משיכה לאחור בסוף יחידה",
+     "result": "pass",
+     "evidence": "measure:pc stills 19→26 cam.dist 14.14→46; still:pc/23-burst-end-6.jpg"
+    }
+   ]
+  },
+  "10": {
+   "score": 3,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "התנגשויות לפי הצורה",
+     "result": "na",
+     "evidence": "אין התנגשויות פיזיות; קבלה לפי רדיוס במסך (act-mincha.js:60,65,67)"
+    },
+    {
+     "test_he": "אין ריחוף ושקיעה",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-mincha.js:30-37; still:pc/17-play-mid.jpg"
+    },
+    {
+     "test_he": "משקל מורגש",
+     "result": "fail",
+     "evidence": "code:src/game/h158/act-mincha.js:92,105-107 (אמוג'י צמוד לעכבר בלי השהיה)"
+    },
+    {
+     "test_he": "אי אפשר להצליח בלי לבצע את המיומנות",
+     "result": "fail",
+     "evidence": "code:src/game/h158/m-mincha.js:192 (יתר+מחיקה = 40); code:src/game/h158/act-mincha.js:65 + kit157.js:85 (לחיצה = גרגר)"
+    }
+   ]
+  },
+  "12": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "במקום האמיתי שלו בעולם",
+     "result": "pass",
+     "evidence": "code:src/game/h158/act-mincha.js:15 (S2.card.table מספר הכתובות); still:pc/07-play-early.jpg"
+    },
+    {
+     "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה",
+     "result": "na",
+     "evidence": "תחנת עבודה במקדש: המנחה נשרפת ונאכלת, לא נבנה דבר"
+    },
+    {
+     "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)",
+     "result": "pass",
+     "evidence": "code:src/game/h139/act3d.js:183 (A.G מוסר); code:src/game/h158/act-mincha.js:111 (quiet false); still:pc/23-burst-end-6.jpg (השולחן והכלים אינם)"
+    },
+    {
+     "test_he": "יציאה באמצע לא מוחקת",
+     "result": "unknown",
+     "evidence": "code:src/game/h164/plan164.js:122 (נשמר רק מהליקוט והלאה ורק כשיש משמרת); מצבי הקצה דולגו: v2.errors 'edge cases skipped'"
+    },
+    {
+     "test_he": "אין תגמול כפול",
+     "result": "pass",
+     "evidence": "code:src/game/h164/plan164.js:136-145 (delete s.mid[k] בסיום)"
+    },
+    {
+     "test_he": "אין מסך מנותק או הבהוב במעבר",
+     "result": "fail",
+     "evidence": "still:pc/27-after-end.jpg (מסך סיום כחול בלי העולם)"
+    }
+   ]
+  },
+  "16": {
+   "score": 5,
+   "na_reason_he": "",
+   "tests": [
+    {
+     "test_he": "אין שגיאה שמשפיעה על המשחק",
+     "result": "pass",
+     "evidence": "measure:profiles.pc.consoleErrors=[] ו-pageErrors=[]; errors=[]"
+    },
+    {
+     "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול",
+     "result": "fail",
+     "evidence": "code:src/game/h139/act3d.js:107 + director.js:1179 (לחיצות במבט על נספרות במשחקון המושהה)"
+    },
+    {
+     "test_he": "רענון לא שובר מצב",
+     "result": "unknown",
+     "evidence": "מצבי קצה דולגו (v2.errors); code:src/game/h158/act-mincha.js:25 (grainsLeft לא משוחזר)"
+    },
+    {
+     "test_he": "כניסה חוזרת לא שוברת ולא נותנת תגמול כפול",
+     "result": "unknown",
+     "evidence": "מצבי קצה דולגו; לפי קוד plan164.js:136 כל משחק מוסיף כוכבים, בכוונה"
+    }
+   ]
+  }
+ },
+ "static_load": {
+  "pc": {
+   "ready": {
+    "calls": 263,
+    "triangles": 2369224
+   },
+   "play_mid": {
+    "calls": 373,
+    "triangles": 2025552
+   },
+   "end": {
+    "calls": 517,
+    "triangles": 2369788,
+    "geometries": 941,
+    "textures": 138
+   }
+  },
+  "phone": {
+   "ready": {
+    "calls": 144,
+    "triangles": 1170372
+   },
+   "play_mid": {
+    "calls": 228,
+    "triangles": 1015304
+   }
+  },
+  "note_he": "מעל התקציב (300 קריאות, 500 אלף משולשים) במחשב, בעיקר מהעולם; דורש מכשיר אמיתי. אין הקצאות בלולאת הפריים של המשחקון מלבד X.dust בזמן העשן."
+ },
+ "findings": [
+  {
+   "title_he": "הקמיצה עוקפת את המיומנות: גוררים עד הסוף, מוחקים, ומקבלים 40 מלאים",
+   "dim": 10,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-mincha.js:188-192"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:61-62"
+    }
+   ],
+   "child_impact_he": "ילד בן 12 מגלה מהר שלא צריך לעצור על הקו: גוררים עד למטה, משחררים, מחליקים פעם אחת ומקבלים ניקוד ראשון מלא ומסך מושלם. הדיוק לא שווה כלום.",
+   "systemic": false,
+   "layer": "levels",
+   "shared_code": null,
+   "fix_he": "מחיקה אחרי יתר תיתן פחות מעצירה מדויקת (למשל 20), ומושלם רק בעצירה על הקו בניסיון הראשון.",
+   "retest_he": "גרירה למטה עד הסוף, שחרור ומחיקה: לא מגיעים ל-40 ולא למסך מושלם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "ליקוט הלבונה בלחיצה: חמש לחיצות על העדשה במקום לגרור גרגרים",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:49"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:65"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h157/kit157.js:85"
+    }
+   ],
+   "child_impact_he": "כל לחיצה בכל מקום יוצרת גרירה; השחרור נמדד 72 פיקסלים מעל העכבר ורדיוס הקבלה 80, ולכן לחיצה פשוטה על העדשה נספרת כגרגר. אין צורך לתפוס גרגר.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לתפוס רק כשהלחיצה על גרגר (hit-test לגרגרים שבפינה), ולספור רק גרירה שהתחילה בגרגר.",
+   "retest_he": "חמש לחיצות על העדשה בלי גרירה: מספר הגרגרים לא עולה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "את הכף ואת המגש גוררים מכל נקודה במסך, לא מהחפץ עצמו",
+   "dim": 10,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:49"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:66-67"
+    }
+   ],
+   "child_impact_he": "בשלבי המערכה והשיריים כל גרירה בכל מקום מזיזה את האייקון; אין 'אחיזה' בחפץ, הפעולה מרגישה כמו כפתור.",
+   "systemic": false,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "לתפוס רק כשהלחיצה על הכף או המגש (בפינה או בעולם).",
+   "retest_he": "לחיצה וגרירה מאמצע המסך לא מזיזה את המגש.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בזמן מבט העל (גלגלת) לחיצות עדיין נקלטות במשחקון שאמור לחכות",
+   "dim": 16,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:107-114"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:155"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:1179"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:47"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-mincha.js:183-186"
+    }
+   ],
+   "child_impact_he": "הילד מגלגל החוצה ולוחץ כדי לסובב את העולם. שכבת המשחקון (מסך מלא, pointer-events auto) תופסת את הלחיצה: בשלב הקמיצה שחרור בעומק 0 נספר כניסיון 'חסר', והניקוד של הניסיון הראשון יורד מ-40 ל-20 בלי שראה כלום. בשלב הליקוט לחיצות נספרות כגרגרים.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h139/act3d.js:107",
+   "fix_he": "להסתיר את שכבת act3d (pointer-events:none) כשהמשחקון ממתין (OV.on או lookAway), או לבדוק את זה ב-dn().",
+   "retest_he": "בשלב הקמיצה: גלגלת החוצה, חמש לחיצות, חזרה לעבודה, עצירה מדויקת: מתקבלים 40.",
+   "needs_live": false
+  },
+  {
+   "title_he": "במבט העל אי אפשר לסובב או להתקרב בעכבר: שכבת המשחקון מכסה את קנבס העולם",
+   "dim": 6,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/main.js:89"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:155"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:349-352"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:392"
+    }
+   ],
+   "child_impact_he": "OrbitControls מחובר לקנבס העולם, אבל מעליו שכבה שקופה במסך מלא. במחשב: גרירה וגלגלת קדימה במבט העל לא מגיעים למצלמה; חוזרים רק בכפתור או ב-Esc. ההערה בקוד מבטיחה 'גלגלת קדימה מחזירה'.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h139/act3d.js:155",
+   "fix_he": "בזמן מבט על: pointer-events:none לשכבה, או להעביר את אירועי הגלגלת והגרירה למצלמה.",
+   "retest_he": "במשחקון: גלגלת החוצה עד מבט על, גרירה מסובבת את העולם, גלגלת קדימה מחזירה לעבודה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "כפתור ימני לא מסתכל סביב בתוך המשחקון",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:348"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:43-49"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h139/act3d.js:158"
+    }
+   ],
+   "child_impact_he": "הכפתור הימני לא פותח תפריט דפדפן, אבל גם לא מזיז מבט: המנהל מדלג על כל לחיצה על שכבת .h109-ui, והמשחקון תופס כל כפתור כמו שמאלי (בשלב הקמיצה ימני = יד בסולת).",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": "src/game/h109/director.js:348",
+   "fix_he": "במחשב: כפתור 2 תמיד למבט (director lookCandidate), והמשחקון יתעלם מכפתור 2 ב-claim.",
+   "retest_he": "בכל שלב: גרירה בכפתור ימני מסובבת מבט ולא מפעילה יד או גרירה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "בהליכה אל התחנה במחשב: גלגלת, כפתור ימני ומקשים לא עושים כלום",
+   "dim": 5,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.zoomOutWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.lookAroundWorks=false"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false"
+    },
+    {
+     "type": "still",
+     "ref": "pc/03-wheel-out.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/04-right-drag.jpg"
+    }
+   ],
+   "child_impact_he": "הקישור פותח את הכרטיס במצב הליכה. ילד במחשב מגלגל, גורר בימני, לוחץ חצים ו-WASD, ושום דבר לא זז. בטלפון הצביטה כן עובדת.",
+   "systemic": true,
+   "layer": "camera",
+   "shared_code": "src/game/h109/director.js:390 (רק בזמן act); shared.md §2 twin.js",
+   "fix_he": "גלגלת וכפתור ימני גם במצב הליכה; WASD/חצים להליכה.",
+   "retest_he": "במצב הליכה: גלגלת מרחיקה, ימני מסובב, W מזיז את הכהן.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אין מקלדת לפעולות בסיס בתוך המשחקון",
+   "dim": 5,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:27-112"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h109/director.js:401"
+    }
+   ],
+   "child_impact_he": "רק Esc (יציאה ממבט על). אין מקש לחזרה, לרמז או לביטול, וזה מרגיש כמו אפליקציית טלפון מוגדלת.",
+   "systemic": true,
+   "layer": "input",
+   "shared_code": null,
+   "fix_he": "מקשים בסיסיים ברמת המנהל: Esc חזרה לעבודה, רווח לאישור, H לרמז.",
+   "retest_he": "לחיצה על המקשים בזמן משחקון ותגובה גלויה.",
+   "needs_live": false
+  },
+  {
+   "title_he": "מסך סיום כחול מנותק מהעולם, עם '0 נקודות' ו'רמה ב' אחרי משחק ברמה 1",
+   "dim": 12,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "still",
+     "ref": "pc/26-end.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/27-after-end.jpg"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/base141/ui.js:440"
+    }
+   ],
+   "child_impact_he": "אחרי משיכה לאחור יפה בעולם, המסך מתחלף לרקע כחול עם ילד על במה: לא רואים את המקדש (כלל 1 וכלל 19). המונה מראה 0 נקודות אחרי 160 נקודות במשחקון, ותג הרמה כבר 'רמה ב'. אולי זה אנימציה שלא הסתיימה בלי כרטיס מסך.",
+   "systemic": true,
+   "layer": "hud",
+   "shared_code": "src/game/base141/ui.js:440",
+   "fix_he": "כרטיס סיום קטן מעל העולם; המונה מתחיל מהניקוד האמיתי; תג הרמה של מה ששוחק.",
+   "retest_he": "סיום רמה 1: רואים את העולם מאחורי הכרטיס, הניקוד תואם, כתוב 'רמה א' עם הודעת עלייה.",
+   "needs_live": true
+  },
+  {
+   "title_he": "החפצים שהילד גורר הם אמוג'י שטוחים, והכלי והמגש פרימיטיבים",
+   "dim": 3,
+   "severity": "S1",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:92"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:105-107"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:32"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:37"
+    },
+    {
+     "type": "still",
+     "ref": "pc/07-play-early.jpg"
+    },
+    {
+     "type": "still",
+     "ref": "pc/17-play-mid.jpg"
+    }
+   ],
+   "child_impact_he": "השמן, הלבונה, הכף והמגש נגררים כאמוג'י דו־ממדיים בפינת המסך (🫒 ⚪ 🥄 🍽); הכלי הוא גליל פתוח עם 20 צלעות והמגש קופסה צהובה. ילד בן 13 יראה אבטיפוס.",
+   "systemic": true,
+   "layer": "assets",
+   "shared_code": "src/game/h139/act3d.js:54",
+   "fix_he": "נכסי כלים תלת־ממדיים (kliMesh) לפך השמן, הבזך, הכף והמגש, ונגררים בעולם.",
+   "retest_he": "צילום 1600×900 בכל שלב: כל חפץ נגרר הוא מודל עם נפח וחומר.",
+   "needs_live": false
+  },
+  {
+   "title_he": "החטאה במערכה, בשיריים או בשמן רחוק נבלעת בשקט",
+   "dim": 10,
+   "severity": "S2",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:60"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:66-67"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-mincha.js:194-195"
+    }
+   ],
+   "child_impact_he": "שחרור הכף לא על המערכה או המגש לא ליד הכהן מחזיר 'miss' בלי צליל, בלי מילה ובלי סימון. הילד חושב שהקליק אבד.",
+   "systemic": false,
+   "layer": "feedback",
+   "shared_code": null,
+   "fix_he": "החטאה: האייקון חוזר בתנועה, צליל קצר ומילה 'אל המערכה'.",
+   "retest_he": "שחרור רחוק מהיעד: יש תגובה תוך 100ms.",
+   "needs_live": false
+  },
+  {
+   "title_he": "אחרי חזרה לשמירה באמצע הליקוט, הגרגרים שבפינה מתחילים שוב מ-5",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "code",
+     "ref": "src/game/h158/act-mincha.js:25"
+    },
+    {
+     "type": "code",
+     "ref": "src/game/h158/m-mincha.js:202"
+    }
+   ],
+   "child_impact_he": "המודל משחזר כמה גרגרים כבר לוקטו, אבל המונה הגרפי מתחיל מחמישה, כך שנשארים גרגרים מיותרים על המסך כשהשלב כבר עובר.",
+   "systemic": false,
+   "layer": "save",
+   "shared_code": null,
+   "fix_he": "grainsLeft = MN.GRAINS - C.grains אחרי restore.",
+   "retest_he": "שמירה באמצע הליקוט, טעינה: מספר הגרגרים בפינה תואם.",
+   "needs_live": false
+  },
+  {
+   "title_he": "עומס סטטי גבוה: עד 517 קריאות ציור ו-2.37 מיליון משולשים במחשב",
+   "dim": 16,
+   "severity": "S3",
+   "evidence": [
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[end].calls=517, triangles=2369788"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.pc.load[play-mid].calls=373"
+    },
+    {
+     "type": "measure",
+     "ref": "profiles.phone.load[play-mid].calls=228, triangles=1015304"
+    }
+   ],
+   "child_impact_he": "פי 1.7 מתקציב הקריאות ופי 4.7 מתקציב המשולשים במחשב; בטלפון פי 2 במשולשים. רוב העומס הוא העולם, לא המשחקון. לא הוכחה פגיעה.",
+   "systemic": true,
+   "layer": "world",
+   "shared_code": null,
+   "fix_he": "LOD ואיחוד גאומטריות בעולם ובדמויות.",
+   "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי.",
+   "needs_live": true
+  }
+ ],
+ "answers_he": {
+  "best": "משיכה לאחור רציפה בסוף אל החצר (dist 14→46), והניקוי המלא של השולחן והכלים: כלל 69 מתקיים.",
+  "worst": "אפשר לקבל ניקוד מלא ומסך מושלם בלי לדייק בקמיצה (גוררים עד הסוף ומוחקים), ולחיצות בזמן מבט העל נספרות במשחקון שאמור לחכות.",
+  "prototype": "החפצים הנגררים הם אמוג'י בפינת המסך, הכלי גליל והמגש קופסה; מסך הסיום הכחול מנותק מהעולם.",
+  "needs_live": [
+   "האם גלגלת קדימה וגרירה עובדות במבט על בתוך המשחקון (השכבה מכסה את הקנבס)",
+   "מונה '0 נקודות' ותג 'רמה ב' במסך הסיום: אנימציה או באג",
+   "תחושת הגרירה למטה בקמיצה בעכבר (160 פיקסלים, פס של ±14)",
+   "FPS עם 2.4 מיליון משולשים",
+   "רמות 2 ו-3 לא צולמו (row time budget)",
+   "רענון באמצע וכניסה חוזרת (מצבי קצה דולגו)"
+  ]
+ },
+ "sources_flags": [],
+ "approve": false,
+ "summary_he": "תחנת עבודה קצרה במקום הנכון בעולם, שמסתיימת במשיכה לאחור וניקוי כלים. אבל הקמיצה ניתנת לעקיפה בלי דיוק, הליקוט נעשה בלחיצות, השליטה במחשב (ימני, מקלדת, מבט על) חלשה, והסיום על מסך כחול מנותק. לא מאושר."
+}

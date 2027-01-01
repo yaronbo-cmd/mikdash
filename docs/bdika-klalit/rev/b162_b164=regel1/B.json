@@ -1,0 +1,215 @@
+{
+  "row": "b162:b164=regel1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה: אפשר לסיים את המשחקון בעכבר", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:183 (שלב הכהן: התנועה נספרת רק כשאצבע שנייה לחוצה, A.has של tn/tn2) + code:src/game/h162/m-regel.js:48 (שליחה בלי בהמה לשולחן נדחית, אז תמיד מגיעים לשלב שתי האצבעות) + code:src/game/h162/act-rc-regel.js:185 (הרמת השולחן דורשת שתי אצבעות)" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (מאזין גלגלת בזמן משחקון קיים בקוד). measure:profiles.pc.controls.probes[wheel-out].before.st.act=null (הבדיקה רצה בהליכה, לא בתוך המשחקון), zoomOutWorks=false" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:458 (hudEl מחזיר מוקדם לכל מגע על שכבה h109-ui) + code:src/game/h139/act3d.js:149 (קנבס המשחקון מסומן h109-ui ומכסה את כל המסך). measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js (אין מאזין מקשים במשחקון); measure:profiles.pc.controls.keys (חצים, WASD, רווח, Esc: moved=0, reacted=false)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (שני מלבנים שקופים, אימוג'י של בהמות ושורת טקסט על רקע קיר; ההוראה מדברת על 'שני אגודלים')" }
+      ]
+    },
+    "6": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בכל משחקון (גלגלת, צביטה) וחזרה לעמדה בלי לאבד מצב", "result": "unknown", "evidence": "code:src/game/h109/director.js:390 (גלגלת: קיים); code:src/game/h109/director.js:416 (צביטה נחסמת כשהמגע על שכבת h109-ui, וקנבס המשחקון כזה: act3d.js:149). measure: כל בדיקות השליטה רצו בהליכה (st.act=null)" },
+        { "test_he": "המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה, לא 'קיר בלבד' (כלל 66)", "result": "fail", "evidence": "still:pc/07-play-early.jpg, still:pc/08-play-mid.jpg, still:pc/09-end-budget.jpg (כל הפריים קיר אבן מקרוב); code:src/game/world/grid.js:2470 (cam eye [18,26,26] aim [-4,17,4])" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (הבהמות אימוג'י 30–40 פיקסל בשורה התחתונה; אין חפץ תלת־ממדי פעיל בפריים); code:src/game/h162/act-rc-regel.js:217" },
+        { "test_he": "הכוהן ובני המשפחה לא מסתירים / נראים ליד העבודה", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:168 (שלוש דמויות המשפחה ליד השער) מול still:pc/08-play-mid.jpg (אף דמות תלת־ממדית לא נראית)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills[6..8].cam.pos=[18,26,26] קבוע לאורך המשחק" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף); אין צילום סיום" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (גרירה למקום)", "result": "pass", "evidence": "code:src/game/h162/act-rc-regel.js:178-181 (הנחה לפי מלבן אזור המזבח/השולחן, inRect)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "na", "evidence": "אין חפצים תלת־ממדיים שהשחקן מזיז; הכול ציור דו־ממדי על קנבס (act-rc-regel.js:190-218)" },
+        { "test_he": "משקל מורגש", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:217 (פר וכבש הם טקסט אימוג'י שעוקב אחרי האצבע בלי משקל)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:183 (בתנופה נספר רק כיוון האצבע שמורמת; האצבע השנייה רק צריכה לגעת איפשהו, claim מחזיר tn לכל מגע: :174) + code:src/game/h162/act-rc-regel.js:200 (סדר הכיוונים כתוב בהוראה) + code:src/game/h162/m-regel.js:47-49 (ניסוי וטעייה בשליחה בלי גבול, עם תצוגה מקדימה)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "fail", "evidence": "code:src/game/world/grid.js:2470 (כתובת: שער ניקנור) אבל still:pc/08-play-mid.jpg מראה רק קיר עם לוחות דו־ממדיים; בני המשפחה בעולם לא בפריים" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "משחקון שירות, לא בונה דבר בעולם (act-rc-regel.js:168 בונה רק דמויות זמניות)" },
+        { "test_he": "כלל 69: הכלים, הדמויות הזמניות והפיגומים יורדים בסוף", "result": "pass", "evidence": "code:src/game/h157/kit157.js:27 (הדמויות נכנסות ל-A.G) + code:src/game/h139/act3d.js end() (A.G מוסר מהסצנה, הגאומטריות משוחררות). אין צילום סיום שמאשר" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h162/act-rc-regel.js:197 (snapAt רק familyOut: ברמה 1 משפחה אחת, אז שמירת ביניים רק אחרי התנופה); measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h160/m-common.js:11 (restore מחזיר גם את pts; לא ברור אם הבמאי מוסיף שוב בסוף) — guess" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "אין רצף פריימים של מעבר במחשב; measure:profiles.pc.bursts={}" }
+      ]
+    },
+    "16": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]; profiles.phone.consoleErrors=[]" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h162/act-rc-regel.js:174,183,185 (בעכבר יש מצביע אחד: שלב הכהן ושלב ההרמה לא מתקדמים לעולם ואין שום תגובה לגרירה בודדת)" },
+        { "test_he": "הקשות מהירות לא שוברות מצב ולא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h162/m-regel.js:47,52 (send ו-act שומרים על phase; ניקוד המשפחה ניתן פעם אחת במעבר לשלב כהן)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת", "result": "unknown", "evidence": "measure:v2.errors=['edge cases skipped: row time budget']" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים: שלב הכהן ושלב הרמת השולחן דורשים שתי אצבעות בבת אחת",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:174 (claim בשלב kohen מחזיר tn או tn2 לפי מספר המצביעים)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:183 (D.act נקרא רק אם המצביע האחר לחוץ)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:185 (D.lift רק כשגם lift וגם lift2 לחוצים)" },
+        { "type": "code", "ref": "src/game/h162/m-regel.js:48 (בלי בהמה לשולחן השליחה נדחית: תמיד יש tables>0, אז אין מסלול 'זריקה' בהקשה אחת)" },
+        { "type": "measure", "ref": "profiles.pc.play.events=[], ended=false; tools/p162-steps.js:43-47 (הרובוט עוקף את הקלט וקורא ישירות ל-D.act ול-D.lift)" }
+      ],
+      "child_impact_he": "ילד במחשב שולח את המשפחה, ואז גורר בעכבר שוב ושוב ושום דבר לא קורה, בלי צליל ובלי הודעה. ההוראה אומרת 'שני אגודלים'. הוא תקוע ולא יכול לסיים.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:139 (dn: מצביע אחד לכל עכבר; אין חלופה לשתי אצבעות בעכבר)",
+      "fix_he": "לכל מחוות שתי אצבעות לתת חלופה בעכבר: גרירה אחת בעכבר נחשבת לשתיים (או כפתור ימני מחזיק את 'היד השנייה'), ומקשי חצים לכיווני התנופה. לבדוק את כל המשחקונים שמשתמשים ב-tn2/lift2 ובכל 'שני אגודלים'.",
+      "retest_he": "במחשב, בעכבר בלבד, לשחק רמות 1–3 עד הסוף: התנופה מתקדמת, השולחן מתרומם, מסך הסיום מופיע.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המצלמה של המשחקון מראה רק קיר אבן מקרוב",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/world/grid.js:2470 (regel.cam eye [18,26,26] aim [-4,17,4])" }
+      ],
+      "child_impact_he": "הילד לא רואה את השער, את המשפחה, את הבהמות או את המזבח בעולם. הוא רואה קיר ועליו לוחות. אין תחושה שהוא בעזרה בזמן הרגל. זה מנוגד לכלל 66 (אף פעם לא קיר בלבד).",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": "src/game/world/grid.js:2470",
+      "fix_he": "לתקן את נקודת המצלמה בספר הכתובות כך שתראה את שער ניקנור, את תור העולים ואת המשפחה (המצלמה כנראה בתוך מבנה או מול קיר השער). לבדוק גם את 'לוח הרגל' שמשתמש באותה מצלמה (act-rc-regel.js:233).",
+      "retest_he": "צילום במחשב ובטלפון בשלב הבחירה: השער והדמויות בפריים, לא קיר בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני וצביטה לא מסתכלים סביב בתוך המשחקון",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:149 (קנבס המשחקון h109-ui על כל המסך)" },
+        { "type": "code", "ref": "src/game/h109/director.js:458 (if (hudEl(e.target)) return)" },
+        { "type": "code", "ref": "src/game/h109/director.js:416 (צביטה רק כשהמגע לא על h109-ui)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false (נמדד בהליכה בלבד)" }
+      ],
+      "child_impact_he": "בן 12 במחשב מנסה גרירה בכפתור ימני כדי להסתכל סביב: כלום. אם הכפתור הימני נלחץ על בהמה הוא דווקא גורר אותה. רק הגלגלת אמורה לעבוד.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:348 (hudEl כולל .h109-ui)",
+      "fix_he": "קנבס המשחקון לא יסומן כ-HUD לצורך המבט; מגע שהמשחקון לא תפס (claim מחזיר null) יעבור לבמאי למבט ולצביטה; כפתור ימני תמיד מבט.",
+      "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מסובבת את המצלמה, צביטה בטלפון מרחיקה, והמשחקון ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הבהמות, המזבח והשולחן הם אימוג'י ומלבנים שקופים על קנבס דו־ממדי",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:217 (A.text('🐂'/'🐑'))" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:193-194 (המזבח והשולחן: A.rr מלבן שקוף)" }
+      ],
+      "child_impact_he": "החפצים שהילד גורר הם אייקונים שטוחים מעל קיר. זה נראה כמו אפליקציה ולא כמו המקדש.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:30 (שלד stationAct: כל הציור על קנבס act3d)",
+      "fix_he": "בהמות תלת־ממדיות (lambMesh קיים) שנגררות בעולם, מזבח ושולחן אמיתיים בעולם, והקנבס רק להוראה ולכפתור 'שלחו'.",
+      "retest_he": "צילום בשלב הבחירה: פר וכבשים תלת־ממדיים ליד השער, נגררים למזבח ולשולחן בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התנופה לא דורשת מיומנות: אצבע אחת נחה, השנייה מושכת לפי חיצים כתובים",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:174 (כל מגע בכל מקום נתפס כ-tn)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:183 (נבדק רק כיוון האצבע שמורמת, dirOf, מעל 50 פיקסל)" },
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:200 (ההוראה כותבת את ארבעת הכיוונים לפי הסדר)" }
+      ],
+      "child_impact_he": "הילד מעתיק ארבעה חיצים מהשורה למעלה. אין מה לכוון ואין במה להשתפר. גם הרמת השולחן עוברת אם אצבע אחת זזה כפליים והשנייה לא זזה (ממוצע, :185).",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לדרוש ששתי האצבעות זזות יחד באותו כיוון ובאותו קצב, מתחת לידי האב בעולם; להסתיר את סדר הכיוונים אחרי פעם ראשונה.",
+      "retest_he": "ניסיון לבצע תנופה באצבע אחת בלבד (השנייה נחה) נכשל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בשלב הכהן גרירה לא נכונה או גרירה בודדת לא מקבלת שום תגובה",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h162/act-rc-regel.js:183 (אם אין אצבע שנייה או הגרירה קצרה מ-50: אין צליל, אין מילה)" }
+      ],
+      "child_impact_he": "גם בטלפון: ילד שמנסה באגודל אחד לא מבין למה לא קורה כלום.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "גרירה בודדת: להראות יד שנייה מהבהבת מתחת לידי האב ומילה קצרה 'שתי ידיים'.",
+      "retest_he": "גרירה באצבע אחת בשלב הכהן מראה רמז מיידי.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הרובוט לא הגיע לסוף ולא צילם רמות 2 ו-3 ומקרי קצה",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.play.timedOut=true, ended=false, inputCount=0" },
+        { "type": "measure", "ref": "levels[0..1].skipped='row time budget'; v2.errors=['edge cases skipped: row time budget','phone640 skipped: row time budget']" }
+      ],
+      "child_impact_he": "אין ראיה לסיום, להורדת הדמויות, למשיכת המצלמה לאחור, לרענון באמצע ולכניסה חוזרת.",
+      "systemic": true,
+      "layer": "other",
+      "shared_code": "tools/p162-steps.js:43",
+      "fix_he": "להריץ שוב את הצילום עם תקציב זמן לרמות 2–3 ולמקרי הקצה, ולהניע את המשחקון בקלט אמיתי ולא בקריאה למודל.",
+      "retest_he": "צילומי סיום, רמה 2, רמה 3, רענון באמצע וכניסה חוזרת קיימים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מהתקציב בזמן המשחקון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[play-mid].calls=576, triangles=2152058" },
+        { "type": "measure", "ref": "profiles.phone.load[play-mid].calls=330, triangles=1148570" }
+      ],
+      "child_impact_he": "בטלפון חלש עלול להיות איטי, למרות שעל המסך רואים רק קיר ולוחות.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה, להסתיר את העולם שמחוץ לפריים בזמן משחקון.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי בשלב הבחירה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המודל עצמו נקי: שליחה שנדחית מסבירה בדיוק מה חסר (צרור נקרע, צלחת ריקה), ויש תצוגה מקדימה בזמן הגרירה (m-regel.js:47, act-rc-regel.js:196). אין שגיאות קונסול.",
+    "worst": "במחשב אי אפשר לסיים: התנופה והרמת השולחן דורשות שתי אצבעות בבת אחת, ובעכבר אין דרך לעשות את זה ואין שום תגובה.",
+    "prototype": "כל המשחקון הוא לוח דו־ממדי של אימוג'י ומלבנים מעל קיר אבן; העולם התלת־ממדי והמשפחה לא נראים; אין מקלדת ואין מבט בכפתור ימני.",
+    "needs_live": [
+      "גלגלת בתוך המשחקון במחשב: האם המצלמה באמת מתרחקת וחוזרת בלי לאבד מצב",
+      "האם מגע בשתי אצבעות לתנופה לא מתפרש כצביטה בטלפון אמיתי",
+      "FPS בטלפון אנדרואיד עם 330 קריאות ציור ו-1.1 מיליון משולשים",
+      "רענון באמצע וכניסה חוזרת: מה נשמר והאם יש ניקוד כפול",
+      "מסך הסיום, משיכת המצלמה לאחור והורדת הדמויות בסוף"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במחשב המשחקון לא ניתן לסיום: שלב התנופה ושלב הרמת השולחן דורשים שתי אצבעות, ולעכבר אין חלופה (S0). המצלמה מראה רק קיר, והמשחק כולו הוא אימוג'י ומלבנים על קנבס דו־ממדי; כפתור ימני וצביטה חסומים בתוך המשחקון. לא מאושר."
+}

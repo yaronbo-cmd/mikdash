@@ -1,0 +1,241 @@
+{
+  "row": "b160:b164=magrefa1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי (כוח וכיוון) והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:288 (dy/240 = כוח, dx/160 = כיוון); code:src/game/h160/m-magrefa.js:23" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (שורת רמז של 11 מילים; אין יעד מסומן ברמה 1)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:37 (רמה 1: נחיתה תמיד 40, ועצירה תמיד בשורה 1 ומעלה כי כל אבן שלמה מחליקה 1 = 80/80 בכל זריקה); code:src/game/h160/m-magrefa.js:23,32 (רמה 3: היעד בשורה האחרונה, ההחלקה נעצרת בשורה האחרונה, אז זריקה ישרה וחזקה נוחתת עליו ישירות)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:42-46 (זריקה אחת ואז M.finish; אין ניסיון שני בתוך המשחקון)" },
+        { "test_he": "אין חזרות מיותרות", "result": "pass", "evidence": "code:src/game/h160/m-magrefa.js:28 (זריקה אחת)" },
+        { "test_he": "אין הצלחה במזל או בהמתנה / בלי מיומנות", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:37 (כל משיכה מעל 8% נותנת מושלם ברמה 1); code:src/game/h160/act-stations4.js:298 (תצוגת אזור הנחיתה בזמן המשיכה בכל הרמות)" }
+      ]
+    },
+    "2": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הרובוט קרא למודל ישירות, לא נמדד קלט אמיתי); code:src/game/h160/act-stations4.js:298 (קו זהב ואזור נחיתה בזמן המשיכה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:280-285 (מופע של 4.6 שניות אחרי הזריקה היחידה; אין קלט נוסף לנעול)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds (ui, perfect, good) + vibrate [12,30,18] באותו tGame 37898" },
+        { "test_he": "מושלם נבדל מטוב", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:37 (ברמה 1 כל זריקה זהב; אין טוב)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק ב-finishAct)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/08-hit.jpg (ההפך: ה-+40 וההבזק מעוגנים לנקודת עולם מאחורי רשת האבנים ונבלעים מתחתיה)" },
+        { "test_he": "התגובה מגיעה אחרי התוצאה ולא לפניה", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:34-41 (הניקוד נפלט ברגע השחרור); code:src/game/h139/act3d.js:75 (מדויק! באותו פריים, לפני הנחיתה ב-0.7 ש׳ והעצירה ב-1.4 ש׳)" }
+      ]
+    },
+    "3": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לחפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:303 (המגרפה היא האימוג׳י ⛏ שמצויר על קנבס דו־ממדי); still:phone/05-play-early.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:264-270,294 (האבנים מלבנים מעוגלים שטוחים בצבע אחיד עם קווים; רטובה = מלבן כחול)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-hit.jpg; still:phone/06-hit.jpg (רשת 5×3 של אריחים דו־ממדיים מעל העולם)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-early.jpg (⛏ הוא מכוש, לא מגרפה; הכהן מוסתר מאחורי הרשת)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:279 (kohenMesh בלבד, אין אנימציית זריקה); code:src/game/h157/kit157.js:19 (ambientDmut); still:pc/08-hit.jpg (הכהן עומד בגבו למצלמה)" }
+      ]
+    },
+    "8": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:40 (רמה 2: ניקוד העצירה r>=1 בלי קשר ליעד, אז סוגי האבנים לא משנים); code:src/game/h160/m-magrefa.js:23,32 (רמה 3: יעד בשורה האחרונה = נוחתים עליו ישירות, קריאת האבנים מיותרת)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget'; measure:levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:298 (תצוגת אזור הנחיתה בכל הרמות, בלי תנאי רמה)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h160/m-magrefa.js:41 (גם החטאה נותנת לפחות 30/80)" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h160/act-stations4.js:288 (pop בשחרור)" },
+        { "test_he": "צליל ייחודי להצלחה ולמושלם", "result": "fail", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=[ui,perfect,good] (אותו סט לשתי ההצלחות); code:src/game/h160/act-stations4.js:282 (ההחלקה מקבלת את צליל הממשק הכללי 'ui')" },
+        { "test_he": "צליל לטעות", "result": "fail", "evidence": "code:src/game/h160/act-stations4.js:284 (fanfare בכל זריקה, גם גרועה; אין צליל החטאה)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect עם fanfare)" },
+        { "test_he": "אין הצטברות", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds (ui+perfect+good פעמיים באותו tGame 37898, ושלוש רטטים באותו רגע)" },
+        { "test_he": "יש השתקה", "result": "unknown", "evidence": "guess (הגדרה כללית של המשחק, לא נבדקה בפריט)" }
+      ]
+    },
+    "14": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:16-20 (רק האבן המוארת וסידור האבנים מתחלפים לפי מספר הביקור); code:src/game/h160/act-stations4.js:279 (שום דבר לא נשאר בעולם אחרי הזריקה)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h160/m-magrefa.js:37-41 (ניקוד בדיד של 3 מדרגות; אין שיא אישי או מרחק)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המגרפה היא אימוג׳י ⛏ והרצפה היא רשת אריחים דו־ממדית על המסך",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:303 (A.text('⛏'...))" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:264,294 (STONE צבעים + A.rr)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הילד לא זורק כלי בעולם. הוא מושך כפתור עגול ורואה מכוש מצויר זז על לוח אריחים צבעוני שמכסה את המקדש. זה נראה כמו משחק לוח באפליקציה, לא כמו העזרה.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:143 (ציור על קנבס השכבה של כל תחנות שלב ב)",
+      "fix_he": "מגרפה תלת־ממדית אמיתית ביד הכוהן, ואבני הרצפה בין האולם למזבח כאבנים בעולם עם חומר שונה (רטובה מבריקה, מלח לבן, סדק בגאומטריה). הקנבס רק לקו המשיכה.",
+      "retest_he": "צילום 800×360 באמצע זריקה: מגרפה בנפח עפה מעל אבנים בעולם, בלי רשת שטוחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מיומנות: רמה 1 תמיד מושלמת, ורמה 3 נפתרת במשיכה ישרה וחזקה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:37 (רמה 1: 40 נחיתה תמיד + 40 עצירה כמעט תמיד)" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:16-17 (ברמה 1 רק אבנים שלמות ורטובות, שתיהן מחליקות לפחות 1)" },
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:23,30,32 (יעד רמה 3 = שורה אחרונה, ההחלקה לא יכולה לעבור אותה)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:298 (מראה איפה תנחת לפני השחרור)" }
+      ],
+      "child_impact_he": "כל משיכה מקבלת 'מושלם!' ומסך זהב. הילד מבין מהר שאין פה מה ללמוד. ברמה 3 הוא לא צריך לקרוא את האבנים בכלל.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "יעד שאפשר לפספס בכל רמה; יעד שאינו בשורה האחרונה כך שההחלקה יכולה לעבור אותו; ניקוד לפי מרחק רציף ולא 3 מדרגות; תצוגת הנחיתה רק ברמה 1.",
+      "retest_he": "בסימולציה של 100 זריקות אקראיות: פחות מ-20% מושלם ברמה 1 ופחות מ-5% ברמה 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כל המשחקון הוא זריקה אחת של כמה שניות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:28-46 (throw אחד ואז finish)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:285 (סוף אחרי 4.6 ש׳)" }
+      ],
+      "child_impact_he": "משיכה אחת, מופע קצר, וזהו. אין הזדמנות לתקן או להשתפר באותו ביקור, ואין 'יחידה שלמה' (כלל 28).",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סדרה של 3 עד 5 זריקות עם תנאי אבנים משתנים, או זריקה אחת עם שלב הכנה (ניגוב, פיזור מלח) שמשנה את המסלול.",
+      "retest_he": "משחקון שלם נמשך לפחות 30 שניות של החלטות, עם תוצאה שונה לכל זריקה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הניקוד ו'מדויק!' קופצים ברגע השחרור, לפני שהמגרפה נוחתת",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:34-41 (M.add באותה קריאה של throw)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:75 (drain → X.quick מיד)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: ui/perfect/good פעמיים ב-tGame 37898" }
+      ],
+      "child_impact_he": "הפרס מגיע לפני שהילד רואה איפה המגרפה עצרה. שלוש הפעימות (נחיתה, החלקה, עצירה) כבר לא מותחות, והחגיגה נשמעת כפולה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h160/kit160.js:45 (A.drain בכל פריים על כל אירועי המודל)",
+      "fix_he": "לפלוט את אירועי הניקוד רק בפעימת העצירה (t>1.4), ולאחד שתי ההצלחות לתגובה אחת.",
+      "retest_he": "יומן אירועים: צליל המושלם אחרי צליל ה-thud ולא באותו tGame של השחרור; פעם אחת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החגיגה בעולם נבלעת מאחורי לוח האבנים",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-hit.jpg (ה-+40 מציץ מאחורי האריחים)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:278 (place = נקודת עולם -66 שמתחת לרשת)" }
+      ],
+      "child_impact_he": "ההבזק והמספר שעף מוסתרים, אז ההצלחה מרגישה חלשה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס השכבה מעל העולם)",
+      "fix_he": "לעגן את הפידבק לאבן שבה המגרפה עצרה (ובעולם, כשהאבנים יהיו תלת־ממדיות).",
+      "retest_he": "רצף פריימים סביב הפגיעה: ה-+40 וההבזק גלויים על אבן העצירה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמות 2 ו-3 לא באמת מוסיפות כלל, והעזרה לא יורדת",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:40 (רמה 2: עצירה r>=1 = 40 בלי קשר ליעד)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:298 (תצוגת הנחיתה בלי תנאי רמה)" },
+        { "type": "measure", "ref": "levels: רמה 2 ו-3 skipped='row time budget'" }
+      ],
+      "child_impact_he": "ההוראה אומרת 'כל אבן מחליקה אחרת', אבל זה לא משנה את הניקוד. הילד לא מרגיש שהרמה עלתה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "ברמה 2 לתת ניקוד לעצירה ליד היעד; ברמה 3 יעד באמצע הלוח שאפשר לחלוף עליו; להוריד את תצוגת הנחיתה מרמה 2.",
+      "retest_he": "צילומי רמה 2 ו-3, ובדיקת קוד שהניקוד תלוי בסוג האבן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון אי אפשר להגיע לכוח מלא מהכפתור",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:71 (הכפתור 104px מתחתית המסך)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:288 (כוח מלא = 240px משיכה למטה)" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "במסך של 360 פיקסלים, משיכה מהכפתור נעצרת בקצה המסך בערך ב-43% כוח. הילד לא מגיע לשורה הרחוקה ולא מבין למה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "להתאים את אורך המשיכה לגובה המסך, או למשוך מנקודה גבוהה יותר.",
+      "retest_he": "ב-800×360 במגע: משיכה מהכפתור לתחתית המסך נותנת כוח מלא.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הכוהן עומד, ושלוש התגובות הן שורות טקסט עם אימוג׳י",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:279 (בלי אנימציית זריקה)" },
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:305 (פאנל עם 🏃 🎵 🚪)" },
+        { "type": "still", "ref": "pc/08-hit.jpg" }
+      ],
+      "child_impact_he": "הרגע החשוב, הכוהנים רצים והלויים עולים לדוכן, מופיע כפאנל טקסט ולא בעולם. הכוהן לא זורק כלום.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13 (kohenMesh בלי פעולה)",
+      "fix_he": "אנימציית זריקה לכוהן, וצוותים בעולם שרצים להשתחוות ולדוכן כשהקול נשמע.",
+      "retest_he": "רצף פריימים אחרי הזריקה: דמויות זזות בעולם.",
+      "needs_live": true
+    },
+    {
+      "title_he": "צלילים כלליים: אותה תרועה לכל זריקה, וההחלקה בצליל ממשק",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-stations4.js:282,284" }
+      ],
+      "child_impact_he": "זריקה טובה וגרועה נשמעות אותו דבר, אז האוזן לא מלמדת.",
+      "systemic": false, "layer": "sound",
+      "shared_code": null,
+      "fix_he": "צליל גרירה של ברזל על אבן לפי סוג האבן; קול המגרפה בעוצמה לפי הכוח; צליל שונה לפספוס.",
+      "retest_he": "קריאות sfx שונות לכל סוג אבן ולפספוס ביומן.",
+      "needs_live": true
+    },
+    {
+      "title_he": "אין מה לחזור אליו: שום דבר לא נשאר ואין שיא",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-magrefa.js:16-20" }
+      ],
+      "child_impact_he": "בביקור הבא רק האבן המוארת זזה. אין שיא אישי ואין שינוי בעולם.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "שיא מרחק או רצף זריקות מדויקות, ושינוי בעולם לפי ההצלחה.",
+      "retest_he": "ביקור רביעי שונה מהשלישי ומציג שיא.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון של שלוש פעימות (נחיתה, החלקה, עצירה) על אבנים עם התנהגות שונה הוא בסיס טוב למשחק מיומנות.",
+    "worst": "אין מיומנות: רמה 1 תמיד מושלמת, ורמה 3 נפתרת במשיכה ישרה. הכול מצויר כאריחים דו־ממדיים ואימוג׳י.",
+    "prototype": "המגרפה ⛏, לוח האבנים השטוח, פאנל הטקסט של התגובות, והכוהן העומד.",
+    "needs_live": ["תחושת המשיכה והשחרור", "האם משיכה של 240px נוחה בטלפון", "האם ילד מבין את סוגי האבנים", "עוצמת הצלילים", "האם ילד ירצה לזרוק שוב"]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "אבני רצפה 'מלוחות' בין האולם למזבח, ואבנים סדוקות. המלח שנזכר במקורות הוא על הכבש, לא על הרצפה. אבן סדוקה ברצפת העזרה לא מוכרת לי.",
+      "rule_or_source": "כלל 37: 'כל טענה עם מקור'; הקוד מסתמך על תמיד ה, ו שאין בו מלח ולא סדקים",
+      "verified": false
+    },
+    {
+      "claim_he": "האייקון ⛏ הוא מכוש ולא מגרפה של המקדש.",
+      "rule_or_source": "משנה תמיד ה, ו: 'נטל אחד את המגרפה וזורקה בין האולם ולמזבח'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה לא דורשת מיומנות: ברמה 1 כל משיכה מושלמת, וברמה 3 משיכה ישרה וחזקה פותרת. המגרפה היא אימוג׳י והרצפה רשת אריחים שטוחה מעל העולם. המשחקון כולו זריקה אחת, והניקוד קופץ לפני הנחיתה."
+}

@@ -1,0 +1,210 @@
+{
+  "row": "s1:miluy1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק על נקודת שפיכה, גרירה להטיה, גלגלת)", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[0].takenByGame=stopped, firstFeedback=sound rope 40ms wall" },
+        { "test_he": "הגלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 3.48); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false, right-drag moved 0; code:src/game/h139/act3d.js:158 (רק חוסם תפריט); code:src/game/h165/act165-miluy.js:41 (claim מתעלם מ-f.button: ימני = שמאלי)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false, moved 0" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת; הממשק לא נשבר בגודל חלון אחר", "result": "fail", "evidence": "still:pc/11-play-mid.jpg (לוח דו־ממדי 640×360 מוגדל, מכבש בצורת ⚙ של הגדרות); code:src/game/h165/act165-miluy.js:17 (אזורי יד שמאל/ימין קבועים 288/352 פיקסלים בלי קנה מידה)" },
+        { "test_he": "כפתור התפריט וה-HUD לחיצים בזמן המשחקון", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h139-act (תפריט, ניקוד, מטרה: covered)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg — הלוח הדו־ממדי נשאר קבוע על 70% מהמסך בזמן שהעולם מתרחק מאחוריו; code:src/game/h165/act165-miluy.js:137 (P(A) תלוי רק ב-A.W/A.H, לא במצלמה)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע", "result": "pass", "evidence": "still:pc/11-play-mid.jpg (לוח 1320 פיקסלים, תא 30 פיקסלים)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "measure:profiles.pc.stills 07–12 cam.pos זהה [-285,-28.38,385]" },
+        { "test_he": "הסתכלות סביב בגרירה ימנית", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; measure:profiles.phone.controls.zoomOutWorks=false" },
+        { "test_he": "משיכה לאחור בסוף יחידה (שכבה) ובסוף המשחקון", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:85 (סוף שכבה = רק מילה 'שכבה N' על הקנבס); still:pc/14-after-end.jpg (משיכה לאחור רק בסוף האזור, cam.dist 184)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "pass", "evidence": "code:src/game/h165/m165-miluy.js:60-68 (סימולציית חול לפי תאים, נערם ב-45°)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h165/m165-miluy.js:64 (תא נופל כשמתחתיו אוויר)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess — הכול ריבועים צבעוניים ואימוג׳י על קנבס דו־ממדי; דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h165/m165-miluy.js:166 (הענן בלי שום תנאי) + :242 (done=!!lastRain) + :255 (כוכב 1 גם ב-0 נקודות) + code:src/game/h165/act165-miluy.js:90 (cols=safe כשיש כוכב) + code:src/game/h139/site.js:106" }
+      ]
+    },
+    "12": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם (לא מסך מנותק)", "result": "fail", "evidence": "still:pc/02-ready.jpg — מאחורי הלוח קרקע שטוחה, אין עמק, אין סלע בשכבות; code:src/game/h165/act165-miluy.js:92-131 (כל העבודה מצוירת ב-2D על קנבס שכבה; build לא יוצר אף רשת תלת־ממדית)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "still:pc/25-burst-end-3.jpg (אותה קרקע שטוחה אחרי הסיום, רק שלט ✓); code:src/game/h165/act165-miluy.js:90 + src/game/h139/site.js:106 (העולם מקבל עמודות 'safe' מלאות, לא הפרופיל שהילד בנה)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:184-190 (end מסיר את הקנבס ואת A.G); still:pc/25-burst-end-3.jpg — לא נשארו עגלה/מכבש. אבל אין כלים תלת־ממדיים בכלל, אז זה עובר בלי משמעות" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].progressKept=false — אבל ה-hash מוחק שמירה בטעינה (shared.md §1), לכן לא ניתן לשפוט" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.rewardAgain='no score from the replay', coinsAgain=0" }
+      ]
+    },
+    "16": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד ולא שוברות", "result": "pass", "evidence": "measure:edge.cases[rapid-taps].delta.score=0; exploit.attempts[spam-taps].gained=false" },
+        { "test_he": "שחרור/ביטול באמצע גרירה לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0; cancel-mid-drag same" },
+        { "test_he": "רענון באמצע לא שובר מצב", "result": "unknown", "evidence": "measure:edge.cases[reload-mid-play].restartedClean=true, doubled=false (ה-hash מאפס את השמירה)" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "pass", "evidence": "measure:edge.reentry.replay.delta.score=0" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כל המשחקון הוא ציור דו־ממדי על לוח מעל העולם: אין עמק, עפר, עגלה, מכבש או שוורים בתלת־ממד",
+      "dim": 12, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:92-131 (fillRect לתאים, 🐂/🪨 אימוג׳י לעגלה ולשוורים, ⋔ למגרפה, ⚙ למכבש)" },
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:29-34 (build לא מוסיף אף רשת ל-A.G)" },
+        { "type": "still", "ref": "pc/11-play-mid.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד רואה טבלה של ריבועים חומים ואימוג׳י של שור על מסך כהה. מאחוריו קרקע שטוחה. זה לא מרגיש כמו למלא עמק אמיתי ליד החומה.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "לבנות את חתך העמק כתלת־ממד בעולם (כמו ב-h139: קופסאות לעמודות, עגלה, מכבש, שוורים), ולהשאיר את הקנבס רק לרמזים.",
+      "retest_he": "צילום מוכן ואמצע: רואים עמק, עגלה ושוורים תלת־ממדיים במקום, בלי לוח כהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 3 אפשר לקבל כוכב ומילוי מלא בעולם בלי לחפור בכלל: ענן → סיימנו",
+      "dim": 10, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/m165-miluy.js:166 (cloud בלי תנאי דגל/חפירה)" },
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:52 (כפתור 'סיימנו' מופיע אחרי גשם אחד)" },
+        { "type": "code", "ref": "src/game/h165/m165-miluy.js:242,255 (done=!!lastRain; כוכב 1 גם ב-0 נקודות)" },
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:90 + src/game/h139/site.js:106 (כוכב>0 → העמודות נרשמות עד הקו הבטוח)" }
+      ],
+      "child_impact_he": "ילד בן 12 שמנסה 'לשבור' יגלה ששני קליקים מסיימים את העבודה ומקדמים את האתר. ההתקדמות לא אומרת כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ענן רק אחרי דגל וחפירה מינימלית; 0 נקודות = 0 כוכבים; לרשום בעולם רק מה שנבנה בפועל.",
+      "retest_he": "רובוט: miluy3, הקשה על ענן, המתנה, סיימנו: אין כוכב ואין שינוי בעמודות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מה שנשאר בעולם לא קשור למה שהילד בנה: העמודות נקבעות לקו הבטוח, ובצילום אחרי הסיום לא רואים מילוי",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:90 (cols: r.stars>0 ? safe : [])" },
+        { "type": "still", "ref": "pc/25-burst-end-3.jpg" },
+        { "type": "still", "ref": "pc/14-after-end.jpg" }
+      ],
+      "child_impact_he": "שלוש שכבות שהילד יישר ביד נעלמות. בעולם אין רמז לגבשושית או לשכבה; גם לא רואים עמק מלא במקום.",
+      "systemic": false, "layer": "world", "shared_code": "src/game/h139/world3d.js:104",
+      "fix_he": "לשמור את פרופיל 44 העמודות (או את הממוצע לכל עמודה) ולצייר אותו בעולם; לוודא שהמילוי נראה מהמצלמה של סוף המשחקון.",
+      "retest_he": "אחרי miluy1: זום החוצה וטעינה מחדש, רואים את המילוי במקומו.",
+      "needs_live": true
+    },
+    {
+      "title_he": "במחשב: אין הסתכלות בכפתור ימני ואין מקלדת; ימני עושה בדיוק מה ששמאלי עושה",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false; keys reacted=false (arrows, wasd, space, escape)" },
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:41-57 (claim לא בודק f.button)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל ובמקום זה מטה את העגלה או מגרף. מקשים לא עושים כלום.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:150-160 (קנבס השכבה .h109-ui חוסם את onPtr של הבמאי, shared.md §2)",
+      "fix_he": "בקנבס act3d: לחצן 2 → מבט של הבמאי; מקשים: רווח לשפיכה, חצים למגרפה, Esc למבט רגיל.",
+      "retest_he": "גרירה ימנית במשחקון: המצלמה זזה; חצים מזיזים את המגרפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אזורי 'יד שמאל' ו'יד ימין' קבועים בפיקסלים (288/352) ולא לפי הלוח",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:17,47-48,54-55" },
+        { "type": "still", "ref": "pc/11-play-mid.jpg (הלוח מתחיל ב-x=140; המגרפה נתפסת רק ב-148 הפיקסלים הראשונים)" }
+      ],
+      "child_impact_he": "במסך 1600: כמעט כל הלוח הוא 'ימין', והמגרפה עובדת רק ברצועה צרה ליד החומה. בחלון אחר זה משתנה שוב. הילד לא מבין למה גרירה פעם מגרפת ופעם לא.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לחשב את הגבול כחלק מרוחב הלוח (P(A)), או לבחור את הכלי לפי מה שתופסים (מגרפה ליד פני העפר, חבל ליד העגלה).",
+      "retest_he": "1600×900 ו-1280×720: גרירה בחצי השמאלי של הלוח מזיזה את המגרפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכבש מוצג כאייקון ⚙ בפינה הימנית התחתונה, שנראה כמו כפתור הגדרות",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:112,142" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "ילד לא ינחש שגלגל השיניים הוא המכבש, ואולי יימנע ממנו כי זה נראה כמו הגדרות.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מכבש אבן אמיתי שגוררים בתוך העולם.",
+      "retest_he": "צילום מוכן: המכבש מזוהה בלי טקסט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בזום החוצה הלוח נשאר קבוע מעל העולם ומסתיר אותו",
+      "dim": 6, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:137" }
+      ],
+      "child_impact_he": "גלגלת החוצה מזיזה את העולם מאחורי מסגרת כהה שלא זזה. לא מבינים איפה העמק נמצא בעולם.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h139/act3d.js:155-157",
+      "fix_he": "בזמן מבט מרוחק להסתיר או להחליש את הלוח, או לעגן את החתך לנקודה בעולם.",
+      "retest_he": "גלגלת 3 שלבים החוצה: רואים את העולם בלי הלוח הכהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "סוף שכבה בלי משיכה לאחור של המצלמה",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h165/act165-miluy.js:85" },
+        { "type": "measure", "ref": "profiles.pc.stills 09–12 cam.dist=43.08 לאורך כל השכבות" }
+      ],
+      "child_impact_he": "שכבה נסגרת ורק מילה קטנה עולה. אין רגע של 'הנה מה שבניתי'.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בסוף כל שכבה: משיכה קצרה החוצה וחזרה (כלל 18).",
+      "retest_he": "רצף פריימים בסוף שכבה 1: המצלמה מתרחקת ומתקרבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור התפריט וכל ה-HUD מכוסים בקנבס של המשחקון",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[תפריט].coveredBy=canvas.h109-ui.h139-act, flags=covered" }
+      ],
+      "child_impact_he": "באמצע העבודה אי אפשר לפתוח תפריט או ללחוץ על הניקוד. הדרך היחידה החוצה היא גלגלת עד מבט על.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:155 (z-index:55, pointer-events:auto, מסך מלא)",
+      "fix_he": "להעלות את .gm-top מעל קנבס המשחקון, או להעביר לחיצות שהמשחקון לא תבע.",
+      "retest_he": "במשחקון: לחיצה על תפריט פותחת אותו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 1.69 מיליון משולשים במחשב ו-848 אלף בטלפון",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1686562, calls=177" },
+        { "type": "measure", "ref": "profiles.phone.load[0].triangles=847538, calls=96" }
+      ],
+      "child_impact_he": "בטלפון חלש העולם עלול להיות איטי. המשחקון עצמו כמעט לא מוסיף עומס.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "רמת פירוט לעולם הרחוק בטלפון.",
+      "retest_he": "מדידה במכשיר אנדרואיד אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "חוקי החול עצמם יציבים: תאים נופלים ונערמים ב-45°, הקשות מהירות וביטול באמצע לא נותנים ניקוד ולא תוקעים, ואין שגיאות קונסול.",
+    "worst": "זה לא בעולם: לוח דו־ממדי של ריבועים ואימוג׳י מעל קרקע שטוחה, ואחרי הסיום לא רואים בעולם את מה שנבנה. ברמה 3 אפשר לסיים בלי לחפור.",
+    "prototype": "כל חזות המשחקון: תאים צבועים, שור ועגלה כאימוג׳י, מגרפה כתו ⋔, מכבש כ-⚙. אזורי שליטה קבועים בפיקסלים.",
+    "needs_live": ["תחושת משקל של ההטיה והמגרפה", "האם המילוי נראה בעולם מהזום ואחרי טעינה", "FPS בטלפון עם 848 אלף משולשים", "שליטה במגרפה בחלונות בגדלים שונים", "האם ילד בן 12 נהנה מזה פעם שנייה"]
+  },
+  "sources_flags": [
+    { "claim_he": "בסיום נכתב 'מכוש ברזל נפתח'. כנראה תקין כי זה אתר הר הבית ולא המזבח, אבל כדאי לבדוק שהמכוש לא ישמש ליד אבני המזבח.", "rule_or_source": "כלל 41: אין ברזל במזבח, 'שהברזל פוסל בנגיעה' (מדות ג, ד)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המשחקון הוא סימולציית חול דו־ממדית על לוח שמכסה את העולם. אין בו עמק, עגלה או שוורים תלת־ממדיים, ואחרי הסיום לא רואים בעולם מה נבנה. במחשב הגלגלת עובדת, אבל אין הסתכלות בכפתור ימני, אין מקלדת, התפריט מכוסה, ואזורי הידיים קבועים בפיקסלים. ברמה 3 אפשר לקבל כוכב ומילוי מלא בלי לחפור."
+}

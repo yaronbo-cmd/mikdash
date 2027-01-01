@@ -1,0 +1,171 @@
+{
+  "row": "s5:stage=5",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בבול), בלי כפתורי צד בזמן העבודה", "result": "pass", "evidence": "code:src/game/h130/wood.js:182-213 | still:phone/06-stage-45s.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבי HUD בגובה 34px, תוויות 50x44) | code:src/game/h130/wood.js:34 BAND 0.42 אמה מתוך בול של 4 אמות = כ-21px לאורך בכל קצה בטלפון (הערכה מ-still:phone/06-stage-45s.jpg, הבול כ-197px CSS)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h130/wood.js:198 (גלגול לפי הגרירה), :216-221 (נשיאה באיחור מכוון)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false (נבדק רק בהליכה, לא בתוך העבודה)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h130/wood.js:206-211 (בול שלא הגיע חוזר לחמורים), :388 cancel" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: הבול במרכז התחתון (still:phone/06-stage-45s.jpg); דורש טלפון אמיתי" },
+        { "test_he": "HUD לא מכסה את העבודה; מחוות לא מתנגשות", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (תיבת הציטוט מכסה את הבול 6.5 שניות) | code:src/game/h130/wood.js:193 (גרירה לאורך = גלגול או נשיאה, לפי אזור קצה בלתי נראה)" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h130/wood.js:373 + src/game/h130/model.js:36 (השורה הראשונה היא ציטוט של 17 מילים) | still:phone/05-stage-20s.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h109/director.js:471-473 + :575 (היד נעלמת בכל נגיעה בחצי השמאלי, גם בנגיעה שלא פגעה בבול)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "pass", "evidence": "code:src/game/h130/wood.js:327 (ביד ברמה 1 זזה 60px לאורך הבול = גלגול), :326 (ביד ההחלטה זזה 70px ימינה מהקצה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/06-stage-45s.jpg, still:phone/07-stage-70s.jpg, still:phone/08-stage-90s.jpg (אין שורה, רק יד) | code:src/game/h130/wood.js:373 (ההוראה נעלמת אחרי 5 שניות), :326 (שורת ההחלטה 3.6 שניות, היד מראה רק ימינה)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h130/wood.js:303-319 (בול נגוע בערימה: נבקע, תולעת, ניכוי 20: נראה) | code:src/game/h130/wood.js:295 (בול נקי שנזרק: רק שורת טקסט 3.4 שניות, בלי הסבר למה היה נקי)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h130/wood.js:288-301 (החלטה סופית: בול שנזרק בטעות לא חוזר; רק הערימה הנקייה חוזרת לבדיקה)" },
+        { "test_he": "בלי לחץ זמן, בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h130/wood.js (אין טיימר) | docs/specs/shlav-05-hadash-he.md:193 (אף פעם לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h130/wood.js:210 (חוזר לחמורים), :388 cancel" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/02-ready.jpg, still:phone/05-stage-20s.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls (gm-db 10.5px, כפתורי הזמנות/צוותים/מחסן/שליחים 10.5px, 'המטרה' 11px); measure:profiles.phone640.hud (10px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/05-stage-20s.jpg (טקסט בהיר על רקע כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h130/wood.js:227-231 (חלול = רעד + אבק + מילה, גם בלי קול)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: דורש וידאו" },
+        { "test_he": "טקסט לא חתוך ולא מכוסה", "result": "fail", "evidence": "still:phone/05-stage-20s.jpg (יד הרמז מכסה מילים בשורה) | measure:profiles.phone.dom.controls צוותים coveredBy/overlap עם מסך הבית (still:phone/02-ready.jpg)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "code:src/game/h130/wood.js:57-73 (שורות קצרות, לא ילדותיות)" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "code:src/game/h130/model.js:36 ('בעלי מומין', 'מתליעין', 'פסול מעל גבי המזבח'), src/game/h109/director.js:738 ('יתד' כשאין יתד בפריים, still:phone/02-ready.jpg), src/game/h130/wood.js:58-65 ('(המחשה)', 'מלאי העצים')" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h130 (אין כתובות http) | still:phone/02-ready.jpg (נקודה אדומה על 'משחקים' היא משיכת תשומת לב קלה בלבד)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "ההוראה הראשונה בעבודה היא ציטוט משנה ארוך, והיא מכסה את הבול",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-stage-20s.jpg" }, { "type": "code", "ref": "src/game/h130/wood.js:373" }, { "type": "code", "ref": "src/game/h130/model.js:36" } ],
+      "child_impact_he": "בן 9 מגיע לבול ורואה שתי שורות בלשון משנה ('מתליעין', 'בעלי מומין') במשך 6.5 שניות, על הבול עצמו. הוא לא יודע מה לעשות ומחכה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "קודם שורת פעולה קצרה ('גלגלו את הבול'), והציטוט רק בכרטיס הסיום או בכרטיס קטן למעלה, לא על החפץ.",
+      "retest_he": "צילום טלפון בשנייה 2 ובשנייה 8 של העבודה: שורה של עד 5 מילים, והבול לא מכוסה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי כ-12 שניות אין שום טקסט, ושורת ההחלטה נראית רק 3.6 שניות",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/06-stage-45s.jpg" }, { "type": "still", "ref": "phone/08-stage-90s.jpg" }, { "type": "code", "ref": "src/game/h130/wood.js:326" }, { "type": "code", "ref": "src/game/h130/wood.js:373-374" } ],
+      "child_impact_he": "ילד שהתעכב או ניסה דבר אחר נשאר רק עם יד שמנדנדת. אחרי הגלגול הוא לא יודע שצריך להחליט, ולא שאפשר לזרוק שמאלה: היד מראה רק ימינה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:571",
+      "fix_he": "שורת הצעד הנוכחי נשארת כל עוד הצעד לא בוצע; ביד ההחלטה מראה את שני הכיוונים (ימינה ושמאלה לסירוגין).",
+      "retest_he": "שלושה צילומים במרווח 20 שניות בלי קלט: יש שורה בכל אחד. בשלב ההחלטה: היד זזה לשני הצדדים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד הרמז נעלמת בכל נגיעה, גם בנגיעה שלא פגעה בבול",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h109/director.js:471-473" }, { "type": "code", "ref": "src/game/h109/director.js:575" }, { "type": "code", "ref": "src/game/h130/wood.js:185" } ],
+      "child_impact_he": "נגיעה מקרית ליד הבול מעלימה את היד, והבול לא זז. הילד נשאר בלי הדגמה עד הבול הבא.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:473",
+      "fix_he": "להעלים את היד רק כשהמשחקון מאשר שהמגע התחיל פעולה נכונה (למשל act.down מחזיר true), לא בכל pointerdown.",
+      "retest_he": "נגיעה בחול ליד הבול: היד נשארת. גרירה על הבול: היד נעלמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גלגול ונשיאה הם אותה גרירה; ההבדל הוא אזור קצה קטן ובלתי נראה, וההחלטה בלתי הפיכה",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:34" }, { "type": "code", "ref": "src/game/h130/wood.js:178" }, { "type": "code", "ref": "src/game/h130/wood.js:193" }, { "type": "code", "ref": "src/game/h130/wood.js:208-209" }, { "type": "code", "ref": "src/game/h130/wood3d.js:60-120" }, { "type": "still", "ref": "phone/06-stage-45s.jpg" } ],
+      "child_impact_he": "ילד שמנסה לגלגל ומתחיל קרוב לקצה (כ-21px בטלפון, בלי סימון: הפסים הזהובים שבתיעוד לא מצוירים) גורר את הבול במקום לגלגל. גרירה של כ-60px שמאלה זורקת בול נקי, בלי דרך להחזיר.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לצייר את אזורי האחיזה בקצוות (פס זהוב בולט, לפחות 48px), ולתת לבטל: בול בערימת הפסולים אפשר להחזיר לחמורים בגרירה.",
+      "retest_he": "בטלפון אמיתי: 10 גרירות גלגול של ילד מאמצע ומקצה; ספירת נשיאות שלא התכוון אליהן; בדיקה שבול שנזרק חוזר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "זריקת בול נקי לא מסבירה מה פספסת",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:295" }, { "type": "code", "ref": "src/game/h130/model.js:322" } ],
+      "child_impact_he": "בבול עם הסיקוסים (1c) הילד זורק, מקבל 'בול נקי נזרק' ל-3 שניות, ולא רואה שלסיקוס אין טבעת אבקה. הוא לא לומד, וממשיך לטעות.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "אחרי זריקה שגויה: זום קצר על הסיקוס והשוואה לנקב עם אבקה, לפני שהבול עף.",
+      "retest_he": "זורקים את 1c: רואים בעולם הסבר לסיבה, ובבול הבא דומה הילד מחליט נכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי בול נגוע בערימה, גם הבולים הנכונים חוזרים לבדיקה",
+      "dim": 9, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:312-315" } ],
+      "child_impact_he": "הילד עושה שוב בולים שכבר הצליח בהם. זה מרגיש כמו עונש, לא כמו תיקון.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להחזיר רק בולים שהילד לא בדק בהם בכלל (בלי גלגול מלא או הקשה), או לסמן את הנבדקים כבר כ'בדוקים'.",
+      "retest_he": "בול נגוע לערימה אחרי 3 נכונים: כמה בולים חוזרים, והאם הילד מבין למה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "תוויות HUD בגודל 10.5px וחפיפה בין 'מסך הבית' ל'צוותים'",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.dom.controls gm-db font 10.5, flags small-font" }, { "type": "measure", "ref": "profiles.phone.hud.tightGaps צוותים/מסך הבית overlap=true" }, { "type": "measure", "ref": "profiles.phone640.hud gm-db font 10, gm-chip font 12, gap 2" }, { "type": "still", "ref": "phone/02-ready.jpg" } ],
+      "child_impact_he": "בטלפון הילד לא קורא את שמות הכפתורים העליונים, ו'צוותים' מוסתר מתחת לבית. שבבי המספרים (0, 0, 0) בגובה 34px בלי הסבר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "תוויות 12px ומעלה, כפתורים 48px עם מרווח 8px, ולהסתיר שבבים ריקים (0) בזמן עבודה.",
+      "retest_he": "מדידת DOM ב-800x360 וב-640x360: אין small-font ואין overlap.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'בחרו עבודה ולכו אל יתד' כשאין יתד במסך",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "code", "ref": "src/game/h109/director.js:738" } ],
+      "child_impact_he": "ילד בן 9 לא יודע מה זה יתד ולא רואה אחת. הרמז היחיד הוא סמל העץ הקטן בצד שמאל.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h109/director.js:738",
+      "fix_he": "'לכו אל העבודה המסומנת' עם חץ בעולם, או היתד עצמו בפריים עם הבהוב.",
+      "retest_he": "צילום ready: רואים את היעד או חץ אליו, והשורה בלי מונח לא מוסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המילה '(המחשה)' בתוך שורות ההוראה",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h130/wood.js:58-60" }, { "type": "code", "ref": "src/game/h130/wood.js:234" } ],
+      "child_impact_he": "מילה לא מוכרת בתוך ההוראה הקצרה; הילד חושב שזה חלק מהמשימה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "סימון ההמחשה בתג קבוע בפינה או בכרטיס הסיום, לא בשורת הפעולה.",
+      "retest_he": "שורות ההוראה עד 5 מילים בלי '(המחשה)'.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הבול גדול באמצע, נוגעים בו עצמו, והחלול מורגש גם בלי קול (רעד, אבק, 'חלול!'). בול שנשמט חוזר לחמורים ואין תקיעה.",
+    "worst": "10 השניות הראשונות בעבודה: ציטוט משנה ארוך על הבול, אחריו שורה של 5 שניות ואז שקט. ההחלטה (לקחת בקצה) נשענת על אזור קטן ובלתי נראה, וזריקה בטעות לא חוזרת.",
+    "prototype": "שורות ההדרכה (ציטוט במקום הוראה, '(המחשה)' בהוראה), אזורי האחיזה שלא מצוירים, וה-HUD העליון בגופן 10.5px עם 13 שבבים.",
+    "needs_live": [
+      "האם ילד בן 9 מגלגל ולא גורר בטעות כשהוא מתחיל ליד הקצה",
+      "צביטה בתוך עבודת העצים: מתפרשת כמהלך או כמצלמה",
+      "נוחות האגודל לגרירה לאורך בול בגודל כ-200px בטלפון",
+      "הבהוב ורעידות המסך (shake) בבקיעת בול נגוע",
+      "רגע הכישלון בפועל: הרובוט לא נגע בבול (inputCount 0), אין צילום של טעות או סיום",
+      "האם הילד מבין לבד שצריך להחליט אחרי שראה נקבים"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "השורה הראשונה מצטטת 'ששם הכהנים בעלי מומין מתליעין העצים', אבל בבדיקה במשחק לא מוצג כהן בעל מום; שני הכהנים נראים רגילים. ייתכן שזה בסדר, רק לשים לב שהציטוט והתמונה מתאימים.", "rule_or_source": "מידות ב, ה: 'לשכת העצים, ששם הכהנים בעלי מומין מתליעין העצים'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "התחנה הראשונה של השלב (לשכת העצים) נוגעת בעולם ואין בה תקיעה, אבל ההדרכה לבן 9 חלשה: ציטוט ארוך במקום הוראה, שקט אחרי 12 שניות, ויד שנעלמת בכל נגיעה. ההחלטה תלויה באזור קצה בלתי נראה וזריקה בטעות לא חוזרת; תוויות ה-HUD קטנות מ-12px. הרובוט לא שיחק בפועל, ולכן רגע הכישלון נבדק רק מהקוד."
+}

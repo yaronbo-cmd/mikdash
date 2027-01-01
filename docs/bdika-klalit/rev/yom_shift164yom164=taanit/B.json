@@ -1,0 +1,187 @@
+{
+  "row": "yom:shift164yom164=taanit",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:203 (תקיעה דורשת לחיצה של שמאל וימין יחד) + code:src/game/h139/act3d.js:106 (עכבר = אצבע אחת) + code:src/game/h164/act-moadim.js:273" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (בפתיחה); code:src/game/h109/director.js:391 (רק בתוך משחקון)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].lookAround=true בפתיחה; בתחנה עצמה code:src/game/h164/act-moadim.js:273 (claim לא בודק כפתור: ימני = יד ימין שתוקעת)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[arrows,wasd,space,escape].reacted=false; אין keydown ב-act3d.js וב-kit160.js" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:298 (ההוראה 'החזיקו שני אגודלים' גם במחשב)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors='phone640 skipped'" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[wheel-out].change.zoomOut=false, stateKept=true; בכל סרט הפתיחה (פשפש, לוח היום, כרטיס) אין זום. בתוך התחנה קיים בקוד בלבד: code:src/game/h109/director.js:390" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "unknown", "evidence": "measure:profiles.pc.controls.cameraReturned=false; התחנה לא צולמה (play.stations=[])" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, הכוהן לא מסתיר", "result": "unknown", "evidence": "measure:profiles.pc.play.stations=[] (הרובוט לא הגיע לתחנת החצוצרות)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false" },
+        { "test_he": "המסך קריא בשוט של לוח היום", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כמעט שחור, הלוח לא נראה)" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:200-213 (יחד בתוך 0.3 שנ', ימין מאריך 0.5 שנ' אחרי שמאל, אורך מינימלי)" },
+        { "test_he": "פעולה שלא קשורה לא נספרת כפעולת משחק", "result": "fail", "evidence": "code:src/game/h164/pack164.js:83 (אחרי 12 שנ' כל נגיעה בכל מקום פותחת את הפשפש, גם גרירת מצלמה) + measure:eventLog.sounds levelUp ב-touch" },
+        { "test_he": "המכניקה ניתנת לביצוע בכל התקן יעד", "result": "fail", "evidence": "code:src/game/h139/act3d.js:106 + src/game/h164/m-moadim.js:203 (בעכבר לא ניתן להחזיק שני קולות)" },
+        { "test_he": "התנגשויות, ריחוף, שקיעה", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:268-300 (אין פיזיקה: כלים מצוירים על משטח 2D)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:268 (stand ליד TQ מספר הכתובות BOOK.sB8)" },
+        { "test_he": "היום הנבחר באמת מופיע במשמרת", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (משמרת לימוד חוזרת לפני הוספת פריטי היום) + still:pc/09-shift-card.jpg (אין שורת 📅 ואין 🎺) מול still:pc/07-play-early.jpg ('החצוצרות באמצע')" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת התחנה A.G מוסרת) + code:src/game/h164/pack164.js:122 (כהני הפתיחה מוסרים). לא אומת בצילום סיום" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:293 (snapAt setDone בלבד); measure:v2.errors='edge cases skipped'" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[]" },
+        { "test_he": "קישור היום הכפוי נותן את היום הזה", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 + still:pc/09-shift-card.jpg" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:profiles.pc.bursts={}" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "לחיצה על כפתור הכרטיס מקדמת את המשמרת", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputs[1].target='canvas', firstStateChange=null; play.timedOut=true, stations=[]" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לתקוע: התקיעה דורשת שתי לחיצות בו זמנית, ולעכבר יש רק אחת",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:273 (claim: חצי שמאל = L, חצי ימין = R)" },
+        { "type": "code", "ref": "src/game/h164/m-moadim.js:203 (אם אין גם L וגם R: 'alone' ושוב)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-113 (עכבר = מצביע אחד, אין מקלדת)" },
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:298 (ההוראה: 'החזיקו שני אגודלים יחד')" }
+      ],
+      "child_impact_he": "ילד במחשב מגיע לתחנת החצוצרות של יום התענית, לוחץ, ומקבל שוב ושוב 'שני קולות: גם הכלים שבצדדים'. אין דרך לעבור. המשמרת נתקעת.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "במחשב: מקש לכל יד (למשל A לשמאל ו-L לימין, או רווח + כפתור עכבר), וההוראה מתחלפת לפי סוג הקלט. לבדוק את כל תחנות שלב ב שדורשות שתי אצבעות.",
+      "retest_he": "במחשב בעכבר ובמקלדת בלבד: שלוש תקיעות ברמה א, תקיעה-תרועה-תקיעה ברמה ב, עד סוף התחנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קישור יום התענית בפרופיל חדש לא מביא את החצוצרות: הלוח מבטיח, המשמרת לא נותנת",
+      "dim": 16,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (משמרת learn חוזרת לפני itemsOf)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg ('היום: תענית ציבור. החצוצרות באמצע')" },
+        { "type": "still", "ref": "pc/09-shift-card.jpg (משמרת לימוד: השומר, בלי 🎺 ובלי שורת היום)" }
+      ],
+      "child_impact_he": "הילד רואה 'החצוצרות באמצע' ואז מקבל משמרת לימוד רגילה בלי חצוצרות. היום שנבחר לא קורה בשתי המשמרות הראשונות.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49",
+      "fix_he": "כשהיום כפוי (או כשהוא יום אמיתי), להוסיף את תחנת היום גם למשמרת הלימוד, או לא להציג את שורת היום עד שהתחנה פתוחה. חל על כל 21 שורות היום.",
+      "retest_he": "פרופיל נקי, #shift164#yom164=taanit: כרטיס המשמרת מציג 🎺 והמשמרת מגיעה לתחנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה ואין מקלדת לאורך כל סרט הפתיחה",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.zoomOut=false" },
+        { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" },
+        { "type": "code", "ref": "src/game/h109/director.js:391 (if (!act || phase !== 'act') return)" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" }
+      ],
+      "child_impact_he": "בפתיחה הארוכה (דפיקות, פשפש עד 60 שנ', לוח היום, כרטיס) הגלגלת לא עושה כלום. הילד לא יכול לראות איפה הוא בעולם, בניגוד לכלל 53.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390",
+      "fix_he": "לאפשר גלגלת למבט על גם בשלב film של החבילה, עם חזרה לשוט הסרט.",
+      "retest_he": "בפתיחת המשמרת: גלגלת החוצה, רואים את הר הבית, גלגלת פנימה חוזרת לפשפש.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בתחנה הכפתור הימני תוקע במקום להסתכל סביב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/act-moadim.js:273 (claim לפי חצי מסך, בלי בדיקת f.button)" },
+        { "type": "code", "ref": "docs/bdika-klalit/shared.md §2 (שכבת act3d חוסמת את מבט הכפתור הימני של הבמאי)" }
+      ],
+      "child_impact_he": "ילד שגורר בכפתור ימני כדי להסתכל, מפעיל בטעות קול ומקבל הודעת טעות.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:109",
+      "fix_he": "ב-act3d: כפתור 2 של עכבר לא נתבע ע\"י המשחקון ועובר למבט של הבמאי.",
+      "retest_he": "בתחנה, גרירה בכפתור ימני: המצלמה מסתובבת, אין אירוע voice.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפשפש נפתח מכל נגיעה אחרי 12 שניות, גם מגרירת מצלמה, ומקבל חגיגת 'מושלם' מלאה",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:83-88 (t<12 בודק מרחק, אחר כך כל pointerdown; X.perfect('הפשפש שבנית'))" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds: creak + levelUp + vibrate [20,40,30] ברגע ה-touch" }
+      ],
+      "child_impact_he": "הקשה סתמית או ניסיון להזיז מצלמה נחשבים 'פתחתם', עם צליל עליית רמה ורעד. זה מוריד את הערך של 'מושלם' האמיתי.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לפתוח רק בנגיעה ליד הפשפש (אחרי 12 שנ' להגדיל רדיוס, לא לבטל), ולתת צליל חריקה בלי חגיגת מושלם.",
+      "retest_he": "גרירה בצד ימין בזמן הדפיקות: הפשפש לא נפתח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 610 קריאות ציור ו-2.6 מיליון משולשים במחשב, 1.3 מיליון בטלפון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready].calls=610, triangles=2594836, geometries=1114" },
+        { "type": "measure", "ref": "profiles.phone.load[ready].calls=365, triangles=1309114" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן גמגום. לא הוכח: אין כרטיס מסך בצילום.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": "src/game/h157/world157.js",
+      "fix_he": "לבדוק במכשיר אנדרואיד אמיתי; אם יש ירידה, לאחד גאומטריות של העולם הלילי ולקצץ צללים.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בפתיחת המשמרת ובתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "חוק התקיעה עצמו מדויק ונבדק בקוד: יחד, שמאל מרים ראשון, ימין מאריך, ובתענית החצוצרות באמצע והשופרות בצדדים. התחנה מנקה אחריה את מה שבנתה.",
+    "worst": "במחשב אי אפשר לסיים את תחנת היום (שתי לחיצות בו זמנית בעכבר אחד), ובפרופיל חדש הקישור בכלל לא מביא את החצוצרות.",
+    "prototype": "הכלים (שופרות וחצוצרות) מצוירים כקווים ועיגולים על משטח 2D (act-moadim.js:259-264), לא כחפצים בעולם. שוט לוח היום כמעט שחור. ההוראה כתובה לאגודלים גם במחשב.",
+    "needs_live": [
+      "האם לחיצה על 'יוצאים לעבודה' מקדמת את המשמרת: הלחיצה של הרובוט נחתה על canvas והתחנה לא הושגה",
+      "תחושת התזמון של תקיעה ותרועה (0.3 שנ' יחד, 0.6 שנ' ליבבה)",
+      "FPS בטלפון אמיתי עם 1.3 מיליון משולשים",
+      "רענון באמצע התחנה ומה נשמר",
+      "זום וגלגלת בתוך התחנה עצמה (קיים בקוד, לא נמדד)"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "המשחק מציג טקס חצוצרות במקדש בעשרה בטבת ובי\"ז בתמוז. בזמן הבית ארבעת הצומות הפכו לימי שמחה, והתעניות של המשנה הן תעניות על צרה (גשמים).",
+      "rule_or_source": "ראש השנה יח ע\"ב: 'בזמן שיש שלום יהיו לששון ולשמחה'; משנה ראש השנה ג, ד 'בתעניות'; כלל 37 (כל טענה עם מקור)",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "תחנת היום של התענית לא ניתנת לסיום במחשב: היא דורשת שתי אצבעות יחד ולעכבר יש אחת, ואין מקלדת. בפרופיל חדש הקישור מציג 'החצוצרות באמצע' אבל המשמרת היא משמרת לימוד בלי התחנה. בפתיחה אין זום. לא מאושר."
+}

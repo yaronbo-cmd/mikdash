@@ -8,6 +8,7 @@
  *   FRAME3D = { init(X, M), sync(X, M) (every 0.5 s), frame(dt, X, M), rest(X, M), owns() }
  *   SHF · fmats(X) · beamMesh(X, mat, parent) · setBeam(mesh, a, b, c, y0, y1) · ringMesh(X, mat, r, parent) · pegMesh(X, parent)
  */
+import { OR } from '../olam/tnu-or.js'; import { linenMat } from '../olam/tnu-props.js';
 import { BOOK } from '../world/grid.js';
 import { crackSide, SIDES, STAKE } from './frame-model.js';
 import { LOOK_RING_K } from '../world/look.js';
@@ -30,7 +31,7 @@ export function fmats(X) {
   M.y8red = new T.MeshBasicMaterial({ color: 0xE04A30, transparent: true, opacity: 0.9, depthWrite: false });
   M.y8peg = std('#5A3C22');
   M.y8lime = std('#F4F1E8', { roughness: 0.95 });
-  M.y8cloth = std('#E9E2D0', { roughness: 1, side: T.DoubleSide });
+  M.y8cloth = OR ? linenMat(T, '#E9E2D0') : std('#E9E2D0', { roughness: 1, side: T.DoubleSide });
   M.y8clay = std('#A8643A', { roughness: 0.8 });
   M.y8water = new T.MeshStandardMaterial({ color: '#8FB8D8', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.62, depthWrite: false });
   return M;

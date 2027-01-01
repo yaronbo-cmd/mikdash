@@ -13,9 +13,13 @@
  * An act holds what moves: SH13.hang (the lintel on the hook), SH13.pole (the pole on its trolley) and SH13.lean (the sections), SH13.climb.
  *   SH13 · own(k, on) · initWorld · frameWorld · restWorld · finalWorld · floorAt13 · bandsWave(t, k)
  */
+import { wallWindow } from '../olam/tnu-props.js'; import { crackGeo } from '../olam/tnu-melacha.js'; import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
+import { MNOF, chizuk } from '../olam/tnu-chizuk.js';   // ── tzevet-10 ── (what holds it up; ?mnof=0 = as before)
+import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats13, beamMat, linkGeo, crownMesh } from './look.js';
+import { KELIM } from '../olam/tnu-kelim.js';   // ── tzevet-1 ── (tools and machines, 01-kelim.md; ?kelim=0 = as before)
 
 const S13 = BOOK.s13, F = S13.floor, FL = S13.hallFloor, FR = S13.front, HW = S13.heichalWall, MA = S13.maltra, KS = S13.kelonsa, CH = S13.chains;
 export const SH13 = { X: null, g: null, dyn: null, key: '', own: {}, M: null, refs: null, H: 22, HT: 70, hang: null, pole: null, lean: null, climb: null, scaf: null, bands: null, wave: 0 };
@@ -105,9 +109,9 @@ function heichalWall(X, Mt, D, H) {
   if (H > HD.y1) box(X, Mt.y13stoneB, x0, HD.y1, HD.z0, x1, H, HD.z1, D);
   box(X, Mt.y13stoneB, x0, F, HD.z0, x1, HD.y0, HD.z1, D);
   // (the door open, no doors yet: the house beyond is dark)
-  const T = X.THREE, dk = new T.Mesh(new T.PlaneGeometry(HD.z1 - HD.z0, HD.y1 - HD.y0), Mt.y13hole); dk.rotation.y = Math.PI / 2; dk.position.set(x0 + 0.2, (HD.y0 + HD.y1) / 2, 0); D.add(dk);
+  const T = X.THREE, dk = new T.Mesh(new T.PlaneGeometry(HD.z1 - HD.z0, HD.y1 - HD.y0), Mt.y13hole); dk.rotation.y = Math.PI / 2; dk.position.set(x0 + 0.2, (HD.y0 + HD.y1) / 2, 0); if (!over(X, 'kodesh')) D.add(dk);   // ── tzevet-5 ── (R17: a black board stood in the doorway of the finished Heichal)
   // the windows (y 80 … 85) and the pockets for the poles (y 66) on its face
-  if (H > 85) for (const w of S13.windows) { const m = new T.Mesh(new T.PlaneGeometry(w.w, w.y1 - w.y0), Mt.y13window); m.rotation.y = Math.PI / 2; m.position.set(x1 + 0.02, (w.y0 + w.y1) / 2, w.z); m.name = 'h136-window'; D.add(m); }
+  if (H > 85) for (const w of S13.windows) { const m = OR ? wallWindow(T, w.w, w.y1 - w.y0) : new T.Mesh(new T.PlaneGeometry(w.w, w.y1 - w.y0), Mt.y13window); m.rotation.y = Math.PI / 2; m.position.set(x1 + 0.02, (w.y0 + w.y1) / 2, w.z); m.name = 'h136-window'; D.add(m); }
   if (H > KS.y + 1) for (const z of KS.zs) { const m = new T.Mesh(new T.CircleGeometry(KS.pocket.dia / 2, 14), Mt.y13hole); m.rotation.y = Math.PI / 2; m.position.set(x1 + 0.02, KS.y, z); m.name = 'h136-pocket'; D.add(m); }
 }
 function overOpening(X, Mt, D, top) {
@@ -151,6 +155,7 @@ function poles(X, Mt, D, M, H) {
   // the cracks: in the corners and between the lean's sections (st.flaws kelonsa.crack, and the act's live lean)
   const cracks = (M.st.flaws || []).filter((x) => x.f === 'kelonsa.crack');
   for (const c of cracks) { const zc = [-30, 0, 30][c.at] != null ? (c.at === 0 ? -29.6 : c.at === 1 ? 0.4 : 29.6) : 0; box(X, Mt.y13crack, FR.x0 - 0.03, KS.y - 6, zc - 0.06, FR.x0 + 0.01, KS.y + 5, zc + 0.06, D).name = 'h136-crack'; }
+  if (OR) for (const m of D.children) if (m.name === 'h136-crack') m.geometry = crackGeo(T);
   for (const x of M.st.flaws || []) if (x.f === 'kelonsa.rim') { const m = new T.Mesh(new T.RingGeometry(KS.pocket.dia / 2, KS.pocket.dia / 2 + 0.18, 14, 1, 0, 2), Mt.y13scratch); m.rotation.y = Math.PI / 2; m.position.set(HW.x1 + 0.03, KS.y, +x.at || 0); D.add(m); }
   return R;
 }
@@ -167,7 +172,12 @@ function chainsAndCrowns(X, Mt, D, M, H) {
     R.chains.push(piv);
   }
   for (const x of M.st.flaws || []) if (x.f === 'sharsheret.link') { const m = new T.Mesh(new T.SphereGeometry(0.12, 6, 5), Mt.y13break); m.position.set(CH.x, +x.at, CH.z[0]); D.add(m); }
-  for (const c of S13.crowns) { const g = crownMesh(X); g.position.set(c.x + 1.1, c.y0, c.z); g.scale.setScalar(0.9); D.add(g); g.userData.lit((M.st.crowns || []).includes(c.k)); R.crowns[c.k] = g; }
+  for (const c of S13.crowns) { const g = crownMesh(X); g.position.set(c.x + 1.1, c.y0, c.z); g.scale.setScalar(0.9); D.add(g); g.userData.lit((M.st.crowns || []).includes(c.k)); R.crowns[c.k] = g;
+    if (OR) for (const dz of [-0.55, 0.55]) {   // (each crown lies on two arms that come out of the wall; it hung in the air)
+      const arm = new T.Mesh(X.props.geo.box, Mt.y13goldDark); arm.scale.set(2.15, 0.12, 0.14); arm.position.set(c.x + 1.0, c.y0 - 0.06, c.z + dz); D.add(arm);
+      const cur = new T.Mesh(new T.TorusGeometry(1.25, 0.07, 8, 20, Math.PI / 2), Mt.y13goldDark); cur.rotation.z = Math.PI / 2; cur.rotation.y = 0; cur.position.set(c.x + 1.3, c.y0 - 1.37, c.z + dz); D.add(cur);
+    }
+  }
   return R;
 }
 function roof(X, Mt, D, H) {
@@ -184,6 +194,10 @@ function crane(X, Mt, D) {
   const boom = new T.Mesh(X.props.geo.box, Mt.y13wood); boom.scale.set(C.x - C.armTo + 1, 0.55, 0.55); boom.position.set((C.x + C.armTo) / 2, top + 0.6, 0); boom.castShadow = true; g.add(boom);
   const pul = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.3, 12), Mt.y13woodD); pul.rotation.x = Math.PI / 2; pul.position.set(C.armTo + 0.2, top + 0.2, 0); g.add(pul);
   for (const dz of [-17, 17]) { const b = new T.Mesh(X.props.geo.box, Mt.y13wood); b.scale.set(3, 0.4, 0.8); b.position.set(C.x + 1, y0 + 0.2, dz); g.add(b); }
+  if (MNOF) {   // ── tzevet-10 ── (K1-52: two bare posts of 56 amot) tied to the Ulam's wall every 12 amot, knees under the head beam, stays to the court
+    const Z = chizuk(T, g), wx = FR.face; for (const s of [-1, 1]) { for (let y = y0 + 12; y < top - 4; y += 12) Z.rod([C.x, y, s * 17], [wx, y, s * 17], 0.36, 'dark'); Z.rod([C.x, top - 8, s * 17], [C.x, top, s * 9], 0.4, 'dark'); Z.stay([C.x, top, s * 17], [C.x + 24, F, s * 30]); }
+    Z.rod([C.x + 0.4, top + 0.2, 0], [C.x + 0.4, top + 0.2, 16.4], 0.12, 'rope'); Z.rod([C.x + 0.4, top + 0.2, 16.4], [C.x + 0.6, y0 + 1.6, 16.2], 0.12, 'rope'); Z.rod([C.x + 0.6, y0 + 1.6, 14.6], [C.x + 0.6, y0 + 1.6, 18.4], 0.9, 'dark');   // (the hoisting rope comes down the south post to its winch)
+  }
   D.add(g);
   return { top, x: C.armTo + 0.2 };
 }
@@ -196,7 +210,8 @@ function sync(X, M) {
   if (!SH13.g || !M) return;
   const st = M.st, own = SH13.own;
   const Hk = Math.round(SH13.H * 2) / 2;
-  const key = JSON.stringify([st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
+  const built = KELIM && (() => { try { return X.stages._dbg.ST.ulam.status === 'done'; } catch (e) { return false; } })();   // ── tzevet-1 ── (K1-61: the crane stood on the Ulam's steps for ever, also on the holidays)
+  const key = JSON.stringify([over(X, 'kodesh'), built, st.done, st.beams, st.poles, st.crowns, st.crews, st.flaws.length, Object.keys(own), st.champion, st.walls, Hk >= CH.top, Hk >= FR.roof - 0.1, Hk > 85, Hk > KS.y + 1, M.roofed()]);
   if (key === SH13.key) { bandsAt(SH13.H); return; }
   SH13.key = key;
   const D = SH13.g, Mt = mats13(X); clear(D); SH13.bands = null;
@@ -209,8 +224,8 @@ function sync(X, M) {
   const P = poles(X, Mt, D, M, H);
   const C = chainsAndCrowns(X, Mt, D, M, H);
   roof(X, Mt, D, H);
-  const cr = own.crane ? null : crane(X, Mt, D);
-  champion(X, Mt, D, !!st.champion);
+  const cr = own.crane || built ? null : crane(X, Mt, D);
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);   // ── tzevet-5 ── (R17)
   SH13.refs = { L, P, C, crane: cr };
 }
 /* ───────── the floor: the steps, the hall, the scaffold an act puts up ───────── */

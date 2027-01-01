@@ -1,0 +1,214 @@
+{
+  "row": "s7:only=night",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (לפיד, טבעת הטבלה)", "result": "pass", "evidence": "code:src/game/h129/night.js:427-433 | still:phone/02-ready.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "code:src/game/h129/night.js:28,425 (רדיוס הלפיד והטבעת 64px: עובר) | measure:profiles.phone.hud.smallTargets (לשוניות HUD 50x44, צ'יפים בגובה 34, רווח 2px: נכשל)" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "pass", "evidence": "code:src/game/h129/night.js:433 (הלפיד צמוד לאצבע) ; code:src/game/h129/model.js:582 (הטבלה עולה באיחור, במכוון)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "code:src/game/h109/director.js:423 (holds() חוסם צביטה כשאגודלים על הטבעת) | measure:profiles.phone.controls.zoomOutWorks=true, stateLost=false" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0 ; measure:edge.cases[cancel-mid-drag].stuck.pointersStillDown=0 ; code:src/game/h129/night.js:434,451" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "still:phone/10-edge-rapid-taps.jpg (הטבעת במרכז התחתון, שתי נקודות האחיזה כ-53px זו מזו) | guess: ילד שמחזיק טלפון בשתי ידיים מגיע למרכז המסך בקושי" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/10-edge-rapid-taps.jpg (שורת ההוראה צמודה לקצה הטבלה אך לא לטבעת)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h129/night.js:331-332,339,374 (11, 20 ו-13 מילים) | still:phone/10-edge-rapid-taps.jpg (שתי שורות)" },
+        { "test_he": "יד-רמז שמדגימה את המכניקה עצמה", "result": "fail", "evidence": "code:src/game/h129/night.js:340 (יד אחת על צד אחד של הטבעת) מול code:src/game/h129/night.js:309-310 (בטלפון צריך שני אגודלים) | still:phone/10-edge-rapid-taps.jpg" },
+        { "test_he": "הרמז נעלם רק כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h129/night.js:431 (X.hand(null) כבר במגע הראשון, גם באגודל אחד שלא מזיז כלום) ; code:src/game/h109/director.js:576 hintSeen" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "code:src/game/h129/night.js:310 (אגודל אחד: target()=null, הטבלה לא זזה ואין הודעה) ; code:src/game/h129/night.js:339 (השורה נעלמת אחרי 6.5 שניות)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h129/night.js:403,406 (נפילה: אבק, רעד, זקן מרים ראש, שורה שמסבירה: עובר) ; code:src/game/h129/night.js:434 (לפיד שעוזבים לא ליד העצים קופץ חזרה בשקט: נכשל) ; code:src/game/h129/night.js:310 (אגודל אחד: אין תגובה כלל)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h129/night.js:403 (rebase ומרימים שוב) ; code:src/game/h129/model.js:619" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h129/night.js (אין טיימר) ; code:src/game/h129/model.js:59 (סדק = 10 במקום 40, לא מתחת לאפס)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[*].stuck.nextTapTaken=true ; measure:edge.cases[reload-mid-play].restartedClean=true ; measure:exploit.anyGain=false" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין, בלי טקסט חתוך או הפוך", "result": "pass", "evidence": "still:phone/02-ready.jpg | still:phone/10-edge-rapid-taps.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallEssentialText (לשוניות 10.5px, 'המטרה' 11px)" },
+        { "test_he": "ניגודיות", "result": "fail", "evidence": "still:phone/01-open.jpg (רמז 'גררו כאן כדי ללכת' אפור על אבן בהירה) ; שורת ההוראה עצמה בניגודיות טובה: still:phone/02-ready.jpg" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h129/night.js:225 (טבעות זהב מסתובבות + יד) ; code:src/game/h129/night.js:403 (צליל, רעד ומילים לנפילה)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h129/night.js:446 (הבזק זהב אחד 0.4 שנייה) | still:pc/22-burst-end-1.jpg (מסך מושלם אחד)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h129/night.js:335 ('זקני בית אב ישנים על רובדי האבן, ופרחי הכהונה איש כסתו בארץ') | still:phone/09-lock-probe.jpg — מכבד, אבל לא מובן לבן 8" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h129/night.js:331 ('עד שהסמוכה נכנסת תחתיה': המילה 'סמוכה' לא מוסברת ולא מסומנת) ; code:src/game/h129/model.js:41 ('(המחשה)' בתוך ההוראה) ; code:src/game/h129/night.js:392 (כרטיס סיום עם כל משנת מידות א, ט)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h129/night.js (אין קישורים; הזקן רק מרים ראש) | still:pc/23-burst-end-2.jpg" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון צריך שני אגודלים, אבל היד מדגימה אצבע אחת ונעלמת; אגודל אחד לא מזיז כלום ואין הסבר",
+      "dim": 7,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:309-310 need()=2 בלי עכבר, target()=null עם אצבע אחת" },
+        { "type": "code", "ref": "src/game/h129/night.js:340 X.hand על צד אחד בלבד של הטבעת" },
+        { "type": "code", "ref": "src/game/h129/night.js:431 X.hand(null) כבר באגודל הראשון" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 עושה מה שהיד מראה: שם אצבע אחת על הטבעת וגורר. הטבלה לא זזה, היד נעלמת, ואחרי 6 שניות גם ההוראה נעלמת. אין צליל ואין מילה. הוא תקוע ברגע הכי חשוב של הסיום.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h109/director.js:574 hand() מצייר יד אחת בנקודה אחת; אין רמז לשתי ידיים",
+      "fix_he": "בטלפון: שתי ידיים מונפשות, אחת על כל צד, עולות יחד. אגודל אחד בלבד: הטבלה רועדת קצת, צליל 'כבד', והמילים 'גם אגודל שני'. היד חוזרת אם לא נגעו נכון תוך 3 שניות.",
+      "retest_he": "בטלפון 800x360: אגודל אחד על הטבעת וגרירה למעלה. צריך לראות תגובה והסבר תוך שנייה, ויד כפולה שחוזרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ההוראות ארוכות מדי: 11 עד 20 מילים בשתי שורות, עם '(המחשה)' בתוך ההוראה",
+      "dim": 7,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:331-332,339,374" },
+        { "type": "code", "ref": "src/game/h129/model.js:41 LINES.night" },
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" }
+      ],
+      "child_impact_he": "ילד קורא 'כך ייראה הלילה בבית המוקד (המחשה)' ומפסיק לקרוא לפני שהוא מגיע ל'שני אגודלים'. החלק החשוב נמצא בסוף.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה אחת קצרה לכל צעד: 'גררו את הלפיד לעצים', 'שני אגודלים: הרימו לאט', 'הורידו לאט'. את '(המחשה)' לשים בכרטיס הסיום.",
+      "retest_he": "לספור מילים בכל קריאה ל-X.line בשלבי הפעולה: עד 5.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תנאי ההצלחה תלוי במונח 'סמוכה' שלא מוסבר ולא מסומן בעולם",
+      "dim": 15,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:331 'עד שהסמוכה נכנסת תחתיה'" },
+        { "type": "code", "ref": "src/game/h129/night.js:232-235 הסמוכה שוכבת על הרצפה ואין עליה סימון" },
+        { "type": "still", "ref": "pc/20-play-night-lift.jpg (קורה כהה בצד הטבלה, בלי סימן)" }
+      ],
+      "child_impact_he": "הילד לא יודע מה זה 'סמוכה' ועד מתי להרים. הוא מרים קצת, מפחד, משחרר, והטבלה נופלת.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "להחליף ב'עד שהמקל נכנס מתחת', או לסמן את הקורה בזהב ובקו גובה שמראה עד לאן להרים.",
+      "retest_he": "צילום של שלב ההרמה: רואים יעד גובה בעולם, וההוראה בלי מונח לא מוסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורות תיאור במשלב גבוה בלי המחשה, וכרטיס סיום עם כל המשנה",
+      "dim": 15,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:335 'רובדי האבן', 'פרחי הכהונה', 'כסתו'" },
+        { "type": "code", "ref": "src/game/h129/night.js:392 כרטיס עם ציטוט מידות א, ט (כ-45 מילים, 9 שניות)" },
+        { "type": "still", "ref": "phone/09-lock-probe.jpg" }
+      ],
+      "child_impact_he": "בן 13 מבין. בן 8 עד 10 רואה מילים שלא מכיר ומדלג. הכרטיס בסוף הוא חומת טקסט.",
+      "systemic": false,
+      "layer": "content",
+      "shared_code": null,
+      "fix_he": "בזמן הפעולה מילים פשוטות ('הזקנים ישנים על המדרגות'). את הציטוט המלא לתת בספר המידות, או לחלק לשלוש שורות קצרות שמופיעות ליד מה שהן מתארות.",
+      "retest_he": "לקרוא את השורות לילד בן 9 ולשאול מה הן אומרות.",
+      "needs_live": true
+    },
+    {
+      "title_he": "לפיד שעוזבים רחוק מהעצים חוזר למקומו בשקט",
+      "dim": 9,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h129/night.js:434 up(): torch.position.set(...th0) בלי צליל, שורה או יד" }
+      ],
+      "child_impact_he": "הילד גרר כמעט עד האש ועזב. הלפיד קופץ חזרה, בלי הסבר למה. היד כבר לא מוצגת שוב.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "כשהלפיד חוזר: עיגול זהב על העצים, 'קרוב יותר אל העצים', והיד מופיעה שוב.",
+      "retest_he": "לגרור את הלפיד לחצי הדרך ולעזוב: צריך לראות סימון יעד והסבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "HUD בנייד: לשוניות בגופן 10.5px ויעדים נמוכים מ-48px עם רווח 2px",
+      "dim": 13,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallEssentialText (10.5px, 11px)" },
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets (50x44, 53x34) ; tightGaps gap=2" }
+      ],
+      "child_impact_he": "אגודל של ילד לוחץ על 'מלכים' כשרצה 'ספר מידות'. את המילים הקטנות קשה לקרוא בטלפון.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/ui.js (.gm-top, .gm-db)",
+      "fix_he": "בנייד: לשוניות בגובה 48px לפחות, רווח 8px, גופן 12px לפחות; פחות לשוניות או תפריט אחד.",
+      "retest_he": "מדידת hud.smallTargets ו-smallEssentialText ב-800x360 וב-640x360: אפס פריטים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמז ההליכה בפתיחה כמעט לא נראה",
+      "dim": 13,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg ('גררו כאן כדי ללכת' אפור על אבן בהירה)" }
+      ],
+      "child_impact_he": "בשניות הראשונות הילד לא רואה איך הולכים.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": null,
+      "fix_he": "רקע כהה מאחורי הרמז, כמו בשורת ההוראה.",
+      "retest_he": "צילום פתיחה בטלפון: הרמז קריא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי נקודות האחיזה צמודות (כ-53px) במרכז המסך",
+      "dim": 4,
+      "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/10-edge-rapid-taps.jpg" },
+        { "type": "code", "ref": "src/game/h129/night.js:222,225 RR=0.26 (הטבעת קטנה), night.js:425 רדיוס 64px" }
+      ],
+      "child_impact_he": "הטבעות הזהובות אומרות לשים את שני האגודלים כמעט זה על זה, באמצע המסך. בפועל מותר רחוק יותר, אבל הילד לא יודע. ייתכן שהאגודלים לא מגיעים לאמצע בלי לשחרר אחיזה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "להציג את אזורי האחיזה רחבים יותר (שתי ידיות בקצות הטבעת, או זום על הטבעת בשלב ההרמה) כך שהם כ-150px זה מזה.",
+      "retest_he": "בטלפון אמיתי, ילד בן 9 מחזיק בשתי ידיים: מגיע לשתי הנקודות בלי לשנות אחיזה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הכישלון בהרמה טוב: הטבלה נופלת בקול, אבק, רעד, זקן מרים ראש, ושורה שאומרת מה לתקן; אפשר להרים שוב מיד (night.js:403).",
+    "worst": "בטלפון אגודל אחד על הטבעת לא עושה כלום, היד מראה אצבע אחת ונעלמת, וההוראה הארוכה נעלמת אחרי 6 שניות. ילד יכול להיתקע ברגע השיא.",
+    "prototype": "הוראות ארוכות עם '(המחשה)' בתוכן, מונח 'סמוכה' בלי סימון, כרטיס ציטוט ארוך בסוף. הנעילה של השערים היא סרט בלי פעולה של השחקן (כ-25 שניות צפייה).",
+    "needs_live": [
+      "האם אגודלים של ילד מגיעים לטבעת במרכז המסך בלי לשנות אחיזה",
+      "האם אפשר להרים בשני אגודלים בשווה (הטיה של כ-35px מפילה את הטבלה) או שזה מתסכל",
+      "האם ילדים קוראים את השורות או רק עוקבים אחרי היד",
+      "הרובוט בטלפון לא הדליק את הלפיד בזמן ההרצה (profiles.phone.play.timedOut=true, אין פגיעות), אף שבבדיקת הקצה האש נדלקה: לבדוק גרירת לפיד במגע אמיתי",
+      "עוצמת קול הנפילה והחריקה, ורטט"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בן הלוי מוצג יושב עם ראש מורכן, והאיפיון אומר שהוא נשכב לישון מבחוץ",
+      "rule_or_source": "מידות א, ט: 'ובן לוי ישן לו מבחוץ'; docs/specs/shlav-07-he.md: 'בן לוי נשכב לישון מבחוץ'; קוד: src/game/h129/night.js:290-294",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "סיום יפה ומכובד, והכישלון בהרמה מוסבר היטב בעולם. אבל בטלפון הפעולה המרכזית דורשת שני אגודלים שלא מודגמים: יד אחת, ואגודל אחד לא מזיז כלום ולא מקבל הסבר. ההוראות ארוכות ומלאות מונחים בלי המחשה ('סמוכה', 'רובדי האבן'), וה-HUD בנייד קטן מדי."
+}

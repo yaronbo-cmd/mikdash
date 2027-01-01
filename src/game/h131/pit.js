@@ -18,7 +18,9 @@
  * The rules: pit-model.js; the things: pit3d.js. Every place: BOOK.s08.pit.
  *   PIT_ACT = { icon, title, walkLine, stand, prepare, make(m, X) → act } · PLINES
  */
+import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
 import { BOOK } from '../world/grid.js';
+import { TNU_CUT } from '../olam/tnu-skip.js';   // ── havana ── ── /havana ──
 import { LINES, QUICK, LOSS, qOf, starsOf } from './model.js';
 import { goPit, backFromPit, SH8, pitXYZ } from './world.js';
 import { PIT, SIDES, sideDir, lipOf, halfOf, pitFresh, pitRead, scrape, seenSide, capOf, seat, wrongSide, pitStep, release, nailChip, nailFrom, freeOf, chipOut, leftOf, doneOf, pitPts, pitClean } from './pit-model.js';
@@ -57,7 +59,7 @@ const K = Object.freeze({ TAP: 14, TIP: 48, SEAT: 0.8, STEP: 0.35, THUMB: 0.32 }
 /** the shots (sheet amot round the stone in hand): work — from the south-east above and behind, the kohen whole in the left third, the
  *  stone a third of the screen; lever — square to the lever's line, from the camera's side; check — the cradle close; FOV each */
 const SHOT = Object.freeze({
-  work: { back: 11, up: 13, turn: -0.85, mid: 0.45, aimY: 0.6, fov: 46, k3: 1.1 },   // (look round 131: nearer and lower — the men a fifth of the frame)
+  work: GOVA1 ? { back: 9.5, up: 8.5, turn: -0.85, mid: 0.45, aimY: 0.9, fov: 42, k3: 1.1 } : { back: 11, up: 13, turn: -0.85, mid: 0.45, aimY: 0.6, fov: 46, k3: 1.1 },   // (look round 131: nearer and lower — the men a fifth of the frame)
   lever: { D: 13.5, H: 10, fov: 48, mid: 3.2, aimY: 1.0 },   // (look round 131: at 20/18.5 the men fell to a tenth; the near rim still clear of the floor)   // (b131 part 3: farther back — at 13.5/16.5 the kohen stood large at the right; the mid a little toward him)
   rejects: { back: 9, up: 2.6, on: 12, aimY: 2.4, fov: 60, dir: [0.75, -0.66] },   // (dir: toward the low hills to the north-east, where the Mount lies)
   open: { from: [6, 3.5, 2], secs: 2.6, fov: 58 },   // (the opening eases in from a little back and higher: its first frame and its line's are not one picture)
@@ -542,10 +544,14 @@ function pitAct(m, X) {
     if (A.ended) return;
     if (lv === 1 && A.fresh && !Mo.st.pit.betula) {
       // (the layered wall in the frame: the dark mixed top, the pale clean virgin soil under it)
-      const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) fovT = 48;
+      const s = W.stones[0], a = s.at; lookOff(); shotTo(A3(a[0] + 14, F + 9.5, a[1] + 5), A3(a[0] - 4, F + 1.6, a[1] - 1), 1.2);   // (from outside the east rim: inside it the eye stood over his turban) ── tzevet-5: a line break (R16) ──
+        fovT = 48;
       await X.wait(1.2); if (A.ended) return;
       X.line('', 0);
-      await card(X, `<b style="font:900 20px Heebo,system-ui">${PLINES.title}</b>${cite(LINES.middot34)}<p style="margin:8px 0">${LINES.betula}</p><small style="display:block;margin-top:6px">${PLINES.seen} ${LINES.ill}</small>`, 11000);
+      // ── havana ── (ירון 23.12: understand from the world, not from a window of text: the camera already stands on the layered wall;
+      // one short line names what is seen, the dark earth over the pale virgin soil, and the work begins. ?tnufa=0 = the card) ── /havana ──
+      if (TNU_CUT) { X.line('האדמה הכהה למעלה, והבהירה מתחתיה היא הבתולה: שם שוכבות האבנים השלמות', 0); await tapOr(X, 4200); }
+      else await card(X, `<b style="font:900 20px Heebo,system-ui">${PLINES.title}</b>${cite(LINES.middot34)}<p style="margin:8px 0">${LINES.betula}</p><small style="display:block;margin-top:6px">${PLINES.seen} ${LINES.ill}</small>`, 11000);
       try { Mo.st.pit.betula = 1; X.save(); } catch (e) { /* */ }
       if (A.ended) return;
     }

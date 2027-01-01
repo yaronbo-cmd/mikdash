@@ -22,7 +22,7 @@
  *  LEVEL C (Beit HaMoked's wicket, a separate visit): the wicket stood in its hole and lifted onto its two small pins; the light line
  *    round it evened by moving a pin; the leaf's collar settled 2 mm (toward 0°): one wedge, one push; the test with the wicket open.
  * Scores go out as events { k: 'score', grade, pts } / { k: 'damage', level, why } (h139/act3d.js drains them). */
-import { makeLeaf, tiltOf, vec, mag, dirOf, SW, hammerMm, bandDiff } from './m-swing.js';
+import { makeLeaf, tiltOf, vec, mag, dirOf, SW, hammerMm, bandDiff, windowOf } from './m-swing.js';
 
 export const TL = {
   sectors: 8, mmPerDp: 0.5, stoneWay: 240, tol40: 8, tol20: 16,
@@ -135,7 +135,10 @@ export function makeTliya(o = {}) {
   M.release = () => { const S = M.sw(); if (S) S.release(); };
   M.push = (dp) => { const f = Lf(), S = f.swing; if (!S || (M.part !== 'swing' && M.part !== 'wtest')) return null;
     // (a leaf already at its stop: open it by its edge first, then push)
-    if (S.th < 0.05) return ev({ k: 'atStop' });
+    if (S.th < (f.short ? 0.002 : 0.05)) return ev({ k: 'atStop' });
+    // ── bodkim ── (26.12: a leaf that stopped a hand's breadth from its stop took push after push, each going half of what was left; from
+    // the second push on the kohen walks with it to the end. The score of a leaf that stopped short is 20 at most all the same)
+    if (f.short && mag(S.L) < SW.STATIC) { const W = windowOf(S.th, 'soft', S.L); if (W && dp < W[0]) dp = Math.round((W[0] + W[1]) / 2); }
     f.pushes++; S.pushBy(dp); f.pending = true; return ev({ k: 'push', dp }); };
   M.step = (dt) => {
     const f = Lf(), S = f.swing; if (!S) return;

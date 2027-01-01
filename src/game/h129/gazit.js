@@ -117,7 +117,7 @@ export const GAZIT = {
     const rows = [[], [], []], scribes = [];
     const slotsOf = (k) => matSeats(mats[k]).filter((_, q) => q % 2 === 0);
     function seatStudents() {
-      for (let k = 0; k < 3; k++) slotsOf(k).forEach((p, q) => { const a = add(p[0], p[1], { col: STUD[(k * 3 + q) % STUD.length] }); if (a) { a.yaw = Math.PI; AC.pose(a, 'sit'); } rows[k].push(a); });
+      for (let k = 0; k < 3; k++) slotsOf(k).forEach((p, q) => { const a = add(p[0], p[1], { col: STUD[(k * 3 + q) % STUD.length] }); if (a) { a.yaw = Math.PI + 0.34 * Math.sin(k * 2.3 + q * 1.7);   /* (bamai-2: each turned his own way, two to one another) */ AC.pose(a, (k * 3 + q) % 4 === 2 ? 'kneel' : 'sit'); } rows[k].push(a); });
       (stands || []).forEach((s, q) => { const a = add(s.x + (s.side === 'W' ? -0.9 : 0.9), s.z, { variant: 'levite', item: 'scroll' }); if (a) { facing(a, s.x, s.z); AC.pose(a, 'lean'); } scribes.push(a); });
     }
     // ── the camera: high over the north wall, a wider lens (the room is 36 amot wide)
@@ -212,13 +212,16 @@ export const GAZIT = {
           if (m.id === 'gazit1') { hot(b.i, true); crewFor(b.i); V.knock(1.3); } else V.cloak();
           return;
         }
-        if (A.phase === 'walk' && !path) {
-          for (let k = 0; k < 4; k++) { if (SC.moved.includes(k)) continue; const a = walkerOf(k); if (a && near(f, [a.x, F16 + 1.4, a.z], 0.8)) { f.walk = k; pathK = k; path = [[a.x, a.z]]; drawPath(); X.hand(null); return; } }
+        if (A.phase === 'walk' && (!path || A.hintP === path)) {   // ── gal6 ── (a touch while the hint's way is drawn begins his own way at once)
+          for (let k = 0; k < 4; k++) { if (SC.moved.includes(k)) continue; const a = walkerOf(k); if (a && near(f, [a.x, F16 + 1.4, a.z], 0.8)) { f.walk = k; pathK = k; path = [[a.x, a.z]]; const q0 = onY(X, f, F16); f.w0 = q0 ? [q0.x, q0.z, a.x - q0.x, a.z - q0.z] : null; drawPath(); X.hand(null); return; } }
         }
       },
       move(f) {
         if (f.on) { const d = A.drag.get(f.id), q = onY(X, f, m.id === 'gazit1' ? F16 + SH : F16 + 0.1); if (d && q) { d.x = q.x; d.z = q.z; } return; }
-        if (f.walk != null && path) { const q = onY(X, f, F16); if (!q) return; const l = path[path.length - 1]; if (Math.hypot(q.x - l[0], q.z - l[1]) >= 0.3) { path.push([q.x, q.z]); drawPath(); } }
+        if (f.walk != null && path) { const q = onY(X, f, F16); if (!q) return; const l = path[path.length - 1];
+          // ── gal6 ── (he is taken by his body, and the floor behind it is another place: the way begins at his feet and comes under the finger within three amot)
+          if (f.w0) { const k = Math.max(0, 1 - Math.hypot(q.x - f.w0[0], q.z - f.w0[1]) / 3); q.x += f.w0[2] * k; q.z += f.w0[3] * k; }
+           if (Math.hypot(q.x - l[0], q.z - l[1]) >= 0.3) { path.push([q.x, q.z]); drawPath(); } }
       },
       up(f) {
         if (f.head) { if (f.moved < 20 && onHead(f)) runTest(false); return; }
@@ -228,7 +231,7 @@ export const GAZIT = {
           else { V.knock(1.6); roomNow(); paint(); roomWords(); if (room.ok) roomDone(); }
           return;
         }
-        if (f.walk != null && path) { const k = f.walk; f.walk = null; if (path.length < 3) { path = null; drawPath(); return; } send(k, path.slice()); }
+        if (f.walk != null && path) { const k = f.walk; f.walk = null; if (path.length < 3) { path = null; drawPath(); return; } send(k, path.slice()).catch((e) => { console.error('[h109] gazit send', e && e.message, String(e && e.stack).slice(0, 400)); A.busy = 0; path = null; drawPath(); }); }
       },
     });
     // ── gazit1: a stone's judge sees all (rule 64: within the frame of its move's end)
@@ -320,7 +323,7 @@ export const GAZIT = {
       } else {
         A.standing++; A.misses = (A.misses | 0) + 1; ev('stand:' + res.why);
         X.line(res.why === 'mat' ? 'הוא נעצר: אין דורכים על מחצלת שיושבים עליה, ולא על הספסל · ציירו לו דרך במעבר' : res.why === 'notFree' ? 'המקום הזה עוד לא פנוי · כל שורה עולה בתורה' : 'הדרך לא הגיעה עד המקום הפנוי · ציירו ממנו עד המקום', 4200);
-        if (A.misses >= 2) { const w = wayFor(k); if (w) { path = w; pathK = k; drawPath(); setTimeout(() => { if (!A.drag.size && path === w) { path = null; drawPath(); } }, 2600); } }
+        if (A.misses >= 2) { const w = wayFor(k); if (w) { path = w; A.hintP = w; pathK = k; drawPath(); setTimeout(() => { if (!A.drag.size && path === w) { path = null; drawPath(); } }, 2600); } }
         A.busy = 0;
       }
       A.busy = 0;

@@ -1,0 +1,236 @@
+{
+  "row": "yom:shift164yom164=chanukah",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה", "result": "fail", "evidence": "code:src/game/h164/pack164.js:73 (אחרי 12 שניות כל קליק בכל מקום, ובכל כפתור, פותח את הפשפש)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; code:src/game/h109/director.js:391 (הגלגלת פועלת רק כש-phase==='act')" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h109/director.js:338 (חסימת התפריט רק בעבודה או בהליכה, לא בסרט, בפשפש, בלוח היום ובכרטיס); measure:controls.probes[right-drag].change.look.yaw=[0,0] (התזוזה שנמדדה היא מעבר הסרט ללוח היום, לא מבט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys[*].reacted=false (חצים, WASD, רווח, Esc); still:pc/06-after-keys.jpg (הכרטיס נשאר)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/08-play-mid.jpg (כרטיס DOM קטן במרכז מסך כהה, כפתורי HUD בגופן 10.5px); measure:profiles.pc.hud.smallText (16 טקסטים קטנים)" },
+        { "test_he": "קליקים לא אובדים", "result": "fail", "evidence": "code:src/game/h164/pack164.js:72 (ב-12 השניות הראשונות קליק רחוק מ-110px מהטבעת נבלע בלי תגובה); code:src/game/h164/pack164.js:119 (קנבס שנשאר אחרי 60 שניות בולע קליק)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false; measure:profiles.phone.controls.zoomOutWorks=false; still:pc/03-wheel-out.jpg זהה ל-02-ready.jpg" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "measure:controls.cameraReturned=false; look.u/yaw נשארו 0, כלומר לא היה זום או מבט שאפשר לבדוק" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע", "result": "fail", "evidence": "still:pc/02-ready.jpg (טבעת הרמז ב-780,368 משמאל לפשפש שמתחיל ב-810, לא עליו); still:pc/04-right-drag.jpg (בשוט של לוח היום רואים קיר כהה וקו לבן, הלוח לא קריא)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "guess: הרובוט לא הגיע לאף תחנה (play.stations=[])" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h164/pack164.js:442 (שוט סיום SB.finale קיים), אבל אין צילום סיום: play.ended=false" }
+      ]
+    },
+    "10": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/pack164.js:72-76 (אחרי 12 שניות קליק בכל מקום פותח את הפשפש ומקבל X.perfect 'הפשפש שבנית'); code:src/game/h164/pack164.js:119 (אחרי 60 שניות בלי כלום הסרט ממשיך); code:src/game/h164/pack164.js:105,207,250,294 (הבריח, הסודרין והמפתח נפתרים לבד אחרי 45 שניות)" },
+        { "test_he": "התנגשויות לפי הצורה, אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/04-right-drag.jpg (תאורה כהה מדי לבדוק); הכוהנים שיוצאים מהפשפש זזים בקו ישר בלי אנימציית הליכה: code:src/game/h164/pack164.js:122" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: לא הגיעו לתחנה; דורש בדיקה חיה" },
+        { "test_he": "היום שנבחר משנה את המשחק כפי שהוא מבטיח", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49; measure:profiles.pc.play.shift.seq=[siyur,kiyor,olah] בלי pach; still:pc/04-right-drag.jpg ('היום: חנוכה. הפך')" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:pc/01-open.jpg (הר הבית, המקדש והעיר מסביב, ואז ירידה לבית המוקד: still:pc/02-ready.jpg)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:165 (נדבך למזבח בכל משמרת חנוכה נשמר ב-st.altar), אבל בתחנה הזו לא מגיעים אליו ואין צילום אחרי טעינה" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "na", "evidence": "code:src/game/h164/pack164.js:123 (קבוצת הפתיחה h164-open מוסרת); משמרת עבודה, אין פיגומים או מנופים לבנות ולהוריד" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/index.js:409 (כל טעינה עם הקישור מוחקת את השמירה: רענון באמצע מחזיר לפשפש); measure:v2.errors='edge cases skipped' (לא נבדק בכניסה הרגילה)" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "code:src/game/h164/plan164.js:141 (כוכבים נוספים בכל סיום תחנה, גם בחזרה); לא נמדד" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "pass", "evidence": "still:pc/01-open.jpg עד pc/08-play-mid.jpg (העולם תמיד מאחור, הכרטיס על רקע העולם)" }
+      ]
+    },
+    "16": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[]; pageErrors=[]; errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'" },
+        { "test_he": "אין שאריות מצב אחרי מסלול צדדי", "result": "fail", "evidence": "code:src/game/h164/pack164.js:119 (Promise.race עם sleep(60000) לא מסיר את קנבס הפשפש: נשאר במסך עם לולאת ציור והטבעת)" },
+        { "test_he": "המצב תואם את מה שהוכרז לילד", "result": "fail", "evidence": "code:src/game/h164/plan164.js:49 (משמרת לימוד חוזרת לפני הוספת פריטי היום); code:src/game/h164/pack164.js:142 (שמירה ריקה = defaultRole = learn1); measure:play.shift={role:learn1, seq:[siyur,kiyor,olah]}" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "יום חנוכה מוכרז, אבל אין תחנת חנוכה: משמרת הלימוד מתעלמת מהיום",
+      "dim": 16,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/plan164.js:49 (if role startsWith('learn') return s; לפני s.seq.push(...items))" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:142 (learned<2 → defaultRole) + src/game/index.js:409 (הקישור מוחק את השמירה, לכן תמיד learn1)" },
+        { "type": "measure", "ref": "profiles.pc.play.shift = {role:'learn1', seq:['siyur','kiyor','olah']}, day='chanukah'" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg ('📅 היום: חנוכה. הפך') מול pc/08-play-mid.jpg (כרטיס 'משמרת לימוד: השומר' 🐑💧🔥 בלי שורת 📅 ובלי פך)" }
+      ],
+      "child_impact_he": "הילד שומע 'היום חנוכה, הפך', ואז מקבל משמרת רגילה: סידור, כיור ועולה. הפך לא מופיע. גם בחנוכה אמיתי, שתי המשמרות הראשונות של ילד חדש בלי פך.",
+      "systemic": true,
+      "layer": "levels",
+      "shared_code": "src/game/h164/plan164.js:49 (וגם src/game/h162/plan162.js:53); פוגע בכל 21 שורות yom",
+      "fix_he": "להוסיף את פריט היום גם למשמרת לימוד (או לפחות כשהיום כפוי בקישור), או שהקישור #yom164 יקבע learned=2. לוח היום לא יכריז על פריט שלא בתור.",
+      "retest_he": "לטעון #shift164#yom164=chanukah בשמירה נקייה: play.shift.seq כולל pach, וכרטיס התפקיד מראה '📅 חנוכה: פך'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום החוצה במחשב בכל חלקי הסרט של המשמרת",
+      "dim": 6,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; probes[wheel-out].change.distRatio=1" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-pc/02-ready.jpg)" },
+        { "type": "code", "ref": "src/game/h109/director.js:391 (if (!act || phase !== 'act') return)" }
+      ],
+      "child_impact_he": "בפשפש, בלוח היום, בכרטיס התפקיד ובמעברים בין תחנות הגלגלת לא עושה כלום. אי אפשר להסתכל על ההר. נראה שבור.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390-398; twin.js בלי גלגלת (shared.md סעיף 2)",
+      "fix_he": "גלגלת ומבט על גם מחוץ לעבודה (סרט, כרטיס, הליכה): להעביר את ovEnter לשלב film/walk, והסרט ממתין עד החזרה.",
+      "retest_he": "גלגלת אחורה בזמן הפשפש ובזמן כרטיס התפקיד: zoomOutWorks=true, ואז חזרה לאותו מצב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הפשפש נפתח בקליק בכל מקום ונותן 'מושלם' בלי מיומנות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:72-76 (אחרי 12 שניות אין בדיקת מרחק; כל כפתור עכבר; בפעם הראשונה X.perfect 'הפשפש שבנית')" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:119 (אחרי 60 שניות ממשיך לבד)" },
+        { "type": "measure", "ref": "eventLog.inputs[0]: קליק → creak+levelUp+stamp ורטט [20,40,30] באותו רגע" }
+      ],
+      "child_impact_he": "בן 13 יגלה מהר שקליק בכל מקום עובד ומקבל חגיגת 'מושלם'. המילה 'מושלם' מאבדת ערך כבר בדקה הראשונה.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h164/pack164.js:61 (אותו דפוס בבריח, בסודרין ובמפתח: :105, :207, :250, :294 נפתרים לבד אחרי 45 שניות)",
+      "fix_he": "לפתוח רק בנגיעה על הפשפש (אחרי 12 שניות להגדיל את הטבעת ולהראות יד, לא לקבל כל קליק). את X.perfect לתת רק לפעולה אמיתית. בלי פתרון עצמי אחרי זמן.",
+      "retest_he": "קליק בפינת המסך אחרי 15 שניות: הפשפש לא נפתח ואין צליל levelUp.",
+      "needs_live": false
+    },
+    {
+      "title_he": "קנבס הפשפש נשאר במסך אחרי 60 שניות ובולע את הקליק הבא",
+      "dim": 16,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h164/pack164.js:119 (Promise.race([wicket(...), sleep(60000)]) בלי ביטול)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:63-76 (קנבס מסך מלא z-index 55, pointer-events auto, לולאת requestAnimationFrame, מוסר רק בקליק)" }
+      ],
+      "child_impact_he": "ילד שחיכה דקה רואה טבעת צהובה שמרחפת מעל העולם. הקליק הראשון שלו בתחנה נבלע, ובמקומו נשמע חריקה, ניצוצות ו'הפשפש שבנית' באמצע העבודה.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לתת ל-wicket פונקציית ביטול, ולקרוא לה כשהזמן נגמר (להסיר את הקנבס ולעצור את הלולאה).",
+      "retest_he": "להמתין 65 שניות בפשפש בלי לגעת: אין canvas.h157-wicket ב-DOM אחרי שהסרט ממשיך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני פותח תפריט דפדפן בכל חלקי הסרט",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:338 (preventDefault רק בעבודה או בהליכה)" },
+        { "type": "measure", "ref": "probes[right-drag].change.look.yaw=[0,0] (אין מבט; התזוזה היא מעבר הסרט ללוח היום)" }
+      ],
+      "child_impact_he": "שחקן מחשב לוחץ ימני כדי להסתכל, ומקבל תפריט 'שמור תמונה בשם'. בפשפש הלחיצה הימנית גם פותחת אותו.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:338",
+      "fix_he": "לחסום contextmenu בכל זמן שהמשחק פעיל, ולתת מבט בכפתור ימני גם בסרט ובכרטיסים.",
+      "retest_he": "גרירה ימנית בזמן הפשפש ובזמן לוח היום: אין תפריט, look.yaw משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שוט לוח היום מראה קיר כהה; הלוח לא קריא",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/04-right-drag.jpg (קיר אבן כהה, קו לבן דק במרכז, הכבשים בצד; היום מוכרז רק בשורה למטה)" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:176 (X.shot(L.cam.eye, L.cam.aim, 0.9) לשתי שניות)" }
+      ],
+      "child_impact_he": "המצלמה עפה לנקודה שאין בה כלום לראות. הילד לא יודע למה הוא מסתכל על קיר.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "לכוון את S6.luach.cam אל פני הלוח ולהאיר אותו בלילה; לכתוב את היום על הלוח עצמו.",
+      "retest_he": "צילום לוח היום: הלוח תופס לפחות 30% מרוחב המסך וכתוב עליו 'חנוכה'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המקלדת לא עושה כלום: לא Enter, לא רווח, לא Esc",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg" },
+        { "type": "code", "ref": "src/game/h164/pack164.js:57 (כפתורי הכרטיס בלי פוקוס אוטומטי ובלי מקש)" }
+      ],
+      "child_impact_he": "בן 13 במחשב לוחץ רווח או Enter כדי להמשיך ולא קורה כלום. צריך עכבר לכל דבר.",
+      "systemic": true,
+      "layer": "hud",
+      "shared_code": "src/game/h164/pack164.js:51 (card), אותו דפוס ב-h157 עד h162",
+      "fix_he": "פוקוס על הכפתור הזהוב, Enter/רווח מפעילים אותו; Esc לחזרה.",
+      "retest_he": "בכרטיס התפקיד ללחוץ Enter: המשמרת מתחילה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: פי 2 בקריאות ופי 5 במשולשים מהתקציב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[ready]: calls=610, triangles=2602836, geometries=1115, programs=310" },
+        { "type": "measure", "ref": "profiles.phone.load[ready]: calls=365, triangles=1313114; play-mid: 244 / 1244124" }
+      ],
+      "child_impact_he": "בטלפון זול ייתכן שהעולם ייתקע ויתחמם. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם יש בעיה, לאחד את נרות העיר (אלפי נקודות אור) ולצמצם גאומטריות.",
+      "retest_he": "מדידת FPS בטלפון אנדרואיד אמיתי בשוט הפתיחה ובבית המוקד.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקישור מוחק את השמירה בכל טעינה; רענון באמצע מחזיר לפשפש",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/index.js:409 (B164_ON && !B164_KEEP → store.remove)" },
+        { "type": "measure", "ref": "v2.errors='edge cases skipped: row time budget' (הכניסה הרגילה לא נבדקה)" }
+      ],
+      "child_impact_he": "מי שנכנס דרך הקישור ומרענן באמצע מאבד את המשמרת. בכניסה הרגילה מהבית: לא ידוע.",
+      "systemic": true,
+      "layer": "save",
+      "shared_code": "src/game/index.js:409",
+      "fix_he": "למחוק רק בטעינה ראשונה של הקישור (סימון ב-sessionStorage), ולבדוק רענון בכניסה הרגילה.",
+      "retest_he": "רענון באמצע תחנה שנייה, בשני סוגי הכניסה: המשמרת ממשיכה מאותה תחנה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הפתיחה במקום האמיתי: מבט על הר הבית בלילה עם העיר המוארת ויורדים לבית המוקד (pc/01-open.jpg). אין שגיאות קונסול.",
+    "worst": "השורה הזו לא בודקת חנוכה בכלל: ילד חדש מקבל משמרת לימוד בלי פך, אף שהלוח מכריז 'היום: חנוכה. הפך'. ובמחשב הגלגלת והכפתור הימני לא עובדים בכל הסרט.",
+    "prototype": "הפשפש: לוח חום שטוח עם טבעת צהובה לידו (לא עליו), שנפתח בקליק בכל מקום אחרי 12 שניות. כוהנים שיוצאים בקו ישר בלי הליכה. כרטיס DOM קטן על מסך כהה.",
+    "needs_live": [
+      "תחנת הפך עצמה: הרובוט לא הגיע לאף תחנה (play.stations=[], ended=false)",
+      "גלגלת ומבט בתוך תחנות המשמרת (בקוד הם אמורים לעבוד בעבודה)",
+      "רענון באמצע וכניסה חוזרת בכניסה הרגילה מהבית",
+      "FPS בטלפון אמיתי (1.3 מיליון משולשים)",
+      "סוף המשמרת: שוט הסיום, מסך 'משמרת מושלמת' וההר אחרי הטעינה",
+      "תפריט הדפדפן בלחיצה ימנית בדפדפן אמיתי"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "בכל משמרת בחנוכה יש במקדש תחנת 'פך', ובכל משמרת כזו נוסף נדבך למזבח. הנס של פך השמן מסופר פעם אחת; אין מקור לעבודה שנתית של פך במקדש. לפי כלל 37 צריך לסמן 'המחשה'.",
+      "rule_or_source": "שבת כא ע\"ב: \"ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול\"; כלל 37: \"מה שאין לו מקור מסומן המחשה\"; קוד: src/game/h164/plan164.js:165, src/game/h162/cal162.js:23",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "השורה לא מגיעה לחנוכה: בשמירה נקייה המשמרת היא משמרת לימוד, ופריט היום (הפך) לא נכנס לתור, אף שהלוח מכריז עליו. במחשב אין זום ואין מבט בכל חלקי הסרט, הפשפש נפתח בקליק בכל מקום עם 'מושלם', וקנבס הפשפש יכול להישאר במסך. לא מאושר."
+}

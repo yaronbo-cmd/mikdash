@@ -1,0 +1,199 @@
+{
+  "row": "b163:b163=knafayim1",
+  "reviewer": "A",
+  "itemType": "shift",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:159 (draw: שני קווים על קנבס דו־ממדי) | still:phone/06-play-mid.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה (אזור המשחק)", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:153 (כל חצי המסך הימני הוא אזור הדחיפה)" },
+        { "test_he": "יעדי מגע 48px ומעלה (HUD שנשאר במשחק)", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets (שבבים בגובה 34px, כפתורי gm-db ברוחב 50 עם רווח 2px, 'צוותים' חופף ל'מסך הבית')" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:155 (גובה האגודל קובע מהירות, לא מקום; הכנף לא נמצאת מתחת לאצבע)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "unknown", "evidence": "guess: claim מחזיר pushR לכל אצבע בחצי הימני (act-yachad.js:153); לא נבדק בזמן משחק" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:166 (כנף משוחררת נעצרת בהאטה FR)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:71 (יד־רמז בפינה הימנית התחתונה) | still:phone/05-play-early.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:157 ('דחפו את הכנף שלכם: אגודל למעלה — בקצב של עוזר ההר' = 9 מילים) | still:phone/05-play-early.jpg" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:164 (היד והחץ חוזרים בכל הרמת אצבע)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:149 (יד מקפצת בפינה, רחוקה מהכנף; לא מראה שהכנף זזה, לא מראה 'לאט בסוף')" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "measure:profiles.phone.eventLog.feedback (creak ב-tGame 30080 בלי אף קלט, 2 שניות אחרי act ב-27991) | still:phone/06-play-mid.jpg" }
+      ]
+    },
+    "9": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:160 ('〰 חורק' קבוע כל עוד נפרדו; כנף אדומה בטריקה) | still:phone/07-end-budget.jpg" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h163/act-yachad.js:147 ('השוו קצב' לא אומר להאיץ או להאט; ההודעה נמוגה תוך 1.4 שניות act3d.js:151)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:173 (creaks נספר ולא מתאפס; אין דרך להחזיר את השער; 'קול אחד' אבוד עד סוף הניסיון)" },
+        { "test_he": "בלי לחץ זמן", "result": "fail", "evidence": "code:src/game/h163/m-yachad.js:151-163 (עוזר ההר דוחף מהפריים הראשון בלי לחכות לילד; פער 0.16 בתוך כשנייה) | measure:eventLog.sounds creak tGame 30080 עם inputCount=0" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:178 (40/20 ועוד by(creaks), אין הורדה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h163/m-yachad.js:150 (הילד תמיד יכול לדחוף עד הקיר)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/06-play-mid.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText (כפתורי gm-db 10.5px, 'עד כאן בנוי המשחק' 11px, תוויות כפתורי התחתית 10.5px)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-end-budget.jpg (צהוב וורוד על כחול כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:147,160 (חריקה גם בטקסט, צליל ורטט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:151 (דהייה של 1.4 שניות)" }
+      ]
+    },
+    "15": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/06-play-mid.jpg" },
+        { "test_he": "כל מונח לא מוכר מומחש", "result": "fail", "evidence": "still:phone/05-play-early.jpg ('עוזר ההר' הוא רק תווית מתחת לקו, אין דמות; 'כנף' ו'ציר' בלי תמונה של שער אמיתי; מבט־על מופשט של שני קווים)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:144-167 (אין קישור במשחקון)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h163/act-yachad.js:146-151" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "עוזר ההר מתחיל לדחוף מיד, והילד 'נכשל' בחריקה בלי שנגע במסך",
+      "dim": 9, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:151-163" },
+        { "type": "measure", "ref": "profiles.phone.eventLog: creak+vibrate ב-tGame 30080, inputCount=0, act התחיל ב-27991" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "הילד עוד קורא שורה של 9 מילים, והכנף של העוזר כבר זזה, הטלפון רוטט וכתוב 'הציר חורק'. הוא נענש לפני שעשה משהו, ו'קול אחד' (המושלם) כבר אבוד.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "העוזר מחכה לדחיפה הראשונה של הילד (ספירה לאחור 3-2-1 או 'אני מוכן' בעולם), ורק אז מתחיל בקצב שלו. אין חריקה לפני קלט ראשון.",
+      "retest_he": "לפתוח את המשחקון ולא לגעת 10 שניות: אין creak ואין רטט; אחרי דחיפה ראשונה שתי הכנפיים זזות יחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחרי חריקה אין דרך לתקן או לנסות שוב בתוך המשחקון",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:173-179" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:52" }
+      ],
+      "child_impact_he": "ברגע שחרק פעם אחת, הניקוד והמושלם נקבעו. הילד ממשיך לדחוף בידיעה שזה כבר לא משנה, ואין כפתור 'שוב' בסוף.",
+      "systemic": true, "layer": "levels", "shared_code": "src/game/h160/kit160.js:52",
+      "fix_he": "השער נסגר בחזרה בתנועה ומתחילים ניסיון חדש מיד, או שתיקון מהיר (חזרה לקצב תוך שנייה) מוחק את החריקה.",
+      "retest_he": "לגרום לחריקה, ואז לוודא שיש ניסיון חוזר בלי ניווט ושאפשר עדיין להגיע לקול אחד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'השוו קצב' לא אומר לאיזה כיוון לתקן, וההודעה נעלמת תוך שנייה וחצי",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:147" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:151" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 לא יודע אם להאיץ או להאט. בפועל הכנף שלו מאחור ('אתם' כמעט סגורה) וצריך לדחוף יותר, אבל זה לא כתוב ולא מוצג.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "חץ על הכנף שמפגרת ('מהר יותר' / 'חכו') וצל של המקום שבו הכנף צריכה להיות לפי הכנף של העוזר.",
+      "retest_he": "בחריקה: רואים על הכנף של הילד סימן כיוון שנשאר עד שהפער נסגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טריקה בדחיפה מלאה לא מוסברת מראש: אגודל עד הסוף = עונש",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:143 (VMAX 0.6 > SLAM 0.5)" },
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:150" }
+      ],
+      "child_impact_he": "הילד עושה בדיוק מה שהיד מראה, דוחף אגודל עד הסוף, והשער נטרק והופך אדום. 'לאט בסוף' מופיע רק אחרי הטעות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לפני הקיר הכנף מאיטה ויש סימן 'לאט' בעולם (רמה 1), והטריקה ברמה 1 רק מזהירה.",
+      "retest_he": "ברמה 1 דחיפה מלאה עד הקיר: הילד רואה אזהרה לפני הקיר.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שורת ההוראה ארוכה (9 מילים), אומרת 'אגודל' גם במחשב, ו'עוזר ההר' לא מוצג",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:157" },
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" }
+      ],
+      "child_impact_he": "ילד לא מספיק לקרוא לפני שהעוזר מתחיל. במחשב אין אגודל. מי זה 'עוזר ההר'? אין דמות, רק מילה ירוקה מתחת לקו.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:38",
+      "fix_he": "'דחפו יחד, לאט בסוף' (4 מילים), נוסח 'גררו למעלה' במחשב, ודמות של העוזר ליד הכנף שלו.",
+      "retest_he": "ספירת מילים בשורה עד 5; בפרופיל המחשב אין 'אגודל'; בצילום רואים את העוזר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השער הוא שני קווים צהובים על קנבס, לא כנפי שער תלת־ממדיות בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:158-163 (A.rr ו-A.seg בלבד, אין build ואין מודל של הכנפיים)" },
+        { "type": "still", "ref": "phone/07-end-budget.jpg" },
+        { "type": "still", "ref": "pc/09-end-budget.jpg" }
+      ],
+      "child_impact_he": "הילד לא רואה שער. הוא רואה תרשים של שני מקלות מלמעלה על רקע כהה. קשה להבין שזו דלת ענקית ושום דבר בעולם לא נפתח.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "כנפי השער הגדול כמודל עץ ונחושת בעולם, שנפתחות באמת לפי הדחיפה, והכהן והעוזר דוחפים כל אחד כנף.",
+      "retest_he": "צילום טלפון באמצע: רואים שתי כנפיים בנפח וחומר, וחיבור ציר מזוהה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכנף לא עוקבת אחרי האצבע: גובה האגודל קובע מהירות",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h163/act-yachad.js:155" },
+        { "type": "code", "ref": "src/game/h163/m-yachad.js:165" }
+      ],
+      "child_impact_he": "הילד מושך למעלה ומצפה שהכנף 'תידבק' לאצבע. במקום זה היא ממשיכה לזוז כל עוד האצבע למעלה. זו מחווה של ג'ויסטיק בלי הדגמה.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לגעת בקצה הכנף עצמה ולגרור אותה בקשת (המקום הולך אחרי האצבע, עם משקל), או להמחיש בהדגמה שהאגודל הוא 'כוח'.",
+      "retest_he": "ילד ראשון מצליח לפתוח בלי טריקה עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "HUD עמוס נשאר בזמן המשחקון: כפתורים קטנים מ-48, גופן 10.5px, ו'עד כאן בנוי המשחק'",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets / smallText / tightGaps (צוותים חופף למסך הבית)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg" }
+      ],
+      "child_impact_he": "שורה עליונה צפופה עם מספרים בלי הסבר והודעת פיתוח 'השלב הבא בבנייה' מעל השער. מסיח, וקל ללחוץ בטעות על 'מסך הבית'.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "בזמן משחקון: HUD מצומצם (תפריט אחד), בלי הודעת 'עד כאן בנוי', כל כפתור 48 ומעלה וגופן 12 ומעלה.",
+      "retest_he": "מדידת dom בשלב המשחק ב-800×360: אין small-target ואין small-font.",
+      "needs_live": false
+    },
+    {
+      "title_he": "יד־הרמז חוזרת בכל הרמת אצבע, גם כשהילד כבר יודע",
+      "dim": 7, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h163/act-yachad.js:164" } ],
+      "child_impact_he": "כל פעם שמרימים את האגודל היד והחץ קופצים שוב. מרגיש כמו נדנוד.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:149",
+      "fix_he": "היד נעלמת אחרי דחיפה ראשונה נכונה וחוזרת רק אחרי כמה שניות בלי קלט.",
+      "retest_he": "דחיפה, שחרור: היד לא חוזרת מיד.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון חזק לילדים: לדחוף יחד בקצב, והחריקה כמדד לפירוד (צליל, רטט וטקסט). כל חצי המסך הימני הוא אזור דחיפה, נוח לאגודל.",
+    "worst": "החריקה מגיעה לפני שהילד נגע במסך: העוזר מתחיל לבד, והמושלם אבוד בשנייה הראשונה בלי דרך לנסות שוב.",
+    "prototype": "השער עצמו הוא תרשים של שני קווים צהובים על קנבס; 'עוזר ההר' הוא תווית בלי דמות.",
+    "needs_live": [
+      "האם ילד מבין 'אגודל למעלה' כמהירות ולא כמקום",
+      "כמה מהר ילד בן 9 מתחיל לדחוף אחרי שהמשחקון נפתח",
+      "תחושת המשקל וההשהיה (LAG) של הכנף",
+      "רמות 2 ו-3 (עצירות העוזר, כנף כבדה) לא צולמו",
+      "עוצמת צליל החריקה והרטט במכשיר",
+      "התנגשות צביטה עם הדחיפה בזמן משחק"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחק שיתוף עם רעיון טוב, אבל הכישלון הראשון מגיע לפני שהילד נגע: עוזר ההר מתחיל לדחוף לבד והציר חורק תוך שניות. ההוראה ארוכה ומשתמשת במונחים לא מוסברים, אין ניסיון חוזר מיידי, והשער הוא תרשים דו־ממדי ולא שער בעולם. לא מאושר."
+}

@@ -20,6 +20,11 @@
  *   SH10 · mats10(X) · wedge(...) · slabMesh(...) · addLane(L) · initWorld(X) · frameWorld(dt, X) · restWorld(X, M) · finalWorld(X)
  *   floorAt(x, z) · onRamp(x, z, st) · own(k, on)
  */
+import { logMesh10 } from '../olam/tnu-even.js';
+import { stoneMesh, wickerBasket, mound } from '../olam/tnu-props.js';   // ── bamai-2 ──
+import { HERO_K } from '../dmuyot/gova.js';   // ── bamai-2 ──
+import { sealFoot } from '../olam/tnu-props.js'; import { OR } from '../olam/tnu-or.js'; import { sirim } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
+import { TZ5, over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { mats as mats9 } from '../h132/world.js';
@@ -66,7 +71,8 @@ export function wedge(X, mat, x0, x1, z0, z1, yb0, yb1, yt0, yt1, parent) {
     [x0, yb0, z0], [x1, yb0, z0], [x1, yb1, z1], [x0, yb1, z1],
     [x0, yt0, z0], [x1, yt0, z0], [x1, yt1, z1], [x0, yt1, z1]];
   const q = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]], P = [];
-  for (const [a, b, c, d] of q) { for (const i of [a, c, b, a, d, c]) P.push(...v[i]); }
+  const out = TZ5 && (x1 - x0) * (z1 - z0) > 0;   // ── tzevet-5 ── (R08: the faces looked inwards: the kevesh was an empty shell)
+  for (const [a, b, c, d] of q) { for (const i of out ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) P.push(...v[i]); }
   const g = new Tt.BufferGeometry(); g.setAttribute('position', new Tt.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
   const m = new Tt.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; (parent || X.props.root).add(m); return m;
 }
@@ -90,7 +96,7 @@ const X0geo = () => (SH10.X && SH10.X.props && SH10.X.props.geo ? SH10.X.props.g
 function sync(X, M) {
   if (!SH10.g || !M) return;
   const st = M.st, own = SH10.own;
-  const key = [st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
+  const key = [over(X, 'guf'), over(X, 'karnot'), over(X, 'kodesh'), st.done.join(','), st.flaws.map((x) => x.f + ':' + (x.slab | 0) + ':' + (x.corner || '') + ':' + (x.work || '')).join(';'), st.basket | 0, st.crews, st.finale, st.champion, st.cur || '', st.rejects | 0, Object.keys(own).join(','), (M.shown || '')].join('|');
   if (key === SH10.key) return; SH10.key = key;
   const D = SH10.drawn, Mt = mats10(X); clear(D);
   const stock = builtOf(M, 'nail'), upper = builtOf(M, 'malben'), ramp = builtOf(M, 'kevesh'), head = builtOf(M, 'nima');
@@ -102,14 +108,14 @@ function sync(X, M) {
       for (const [dx, dz] of [[-hx, -hz], [hx, -hz], [-hx, hz], [hx, hz]]) box(X, Mt.y10woodD, x + dx - 0.12, y0, z + dz - 0.12, x + dx + 0.12, y0 + h, z + dz + 0.12, D);
       box(X, Mt.y10wood, x - hx, y0 + h - 0.2, z - hz, x + hx, y0 + h, z + hz, D).name = 'h133-scaff-' + k;
     }
-    S10.mat.forEach(([x, z], i) => { const m = [Mt.y10field, Mt.y10lime, Mt.y10pitch][i]; const c = new X.THREE.Mesh(new X.THREE.ConeGeometry(1.4, 1.2, 9), m); c.position.set(x, F + 0.6, z); c.castShadow = c.receiveShadow = true; c.name = 'h133-mat'; D.add(c); });
+    if (OR) sirim(X, D, S10.mat, F, Mt); else S10.mat.forEach(([x, z], i) => { const m = [Mt.y10field, Mt.y10lime, Mt.y10pitch][i]; const c = new X.THREE.Mesh(new X.THREE.ConeGeometry(1.4, 1.2, 9), m); c.position.set(x, F + 0.6, z); c.castShadow = c.receiveShadow = true; c.name = 'h133-mat'; D.add(c); });
   }
   // ── the upper block and its cracks on the sovev's step
   if (upper && !own.upper) { const b = box(X, Mt.y10white, U[0], Y0, U[1], U[2], Y1, U[3], D); b.name = 'h133-upper'; }
   for (const c of flawsOf(st, 'malben.crack')) crackAt(X, Mt, D, c.corner || 'SE');
   // ── the kevesh: its site in scaffold, or its slabs
   if (!own.ramp) {
-    rampBody(X, Mt, D);
+    rampBody(X, Mt, D, over(X, 'guf'));
     if (!ramp) rampScaffold(X, Mt, D);
     else rampSlabs(X, Mt, D, st);
   }
@@ -117,14 +123,14 @@ function sync(X, M) {
   if (head) smallRamps(X, Mt, D);
   for (const s of flawsOf(st, 'nima.scratch')) scratchAt(X, Mt, D, s.where || 'a');
   // ── the heaps by the kevesh's foot: the stones checked fit (stock), the shards
-  if (stock && !own.stock) stockHeap(X, Mt, D, st);
-  const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked) shardsHeap(X, Mt, D, cracked);
+  if (stock && !own.stock && !over(X, 'kodesh')) stockHeap(X, Mt, D, st);   // ── tzevet-5 ── (R17: heaps of the work in the finished court)
+  const cracked = flawsOf(st, 'kevesh.cracked').length; if (cracked && !over(X, 'kodesh')) shardsHeap(X, Mt, D, cracked);
   // ── the climb's things: the salt basket by the foot (until the climb), the wood on the fire's place after it
   if (!st.finale) saltBasket(X, Mt, D);
-  if (st.finale) woodBundle(X, Mt, D);
-  champion(X, Mt, D, !!st.champion);
+  if (st.finale && !over(X, 'karnot')) woodBundle(X, Mt, D);   // ── tzevet-5 ── (R17: the "black star" on the altar's top for ever)
+  if (!over(X, 'kodesh')) champion(X, Mt, D, !!st.champion);
   rejects(X, Mt, D, st.rejects | 0);
-  keeps(X, Mt, D, st.done || []);
+  if (!over(X, 'kodesh')) keeps(X, Mt, D, st.done || []);
 }
 function crackAt(X, Mt, D, corner) {
   const B = S10.block9, x = corner.includes('E') ? B[2] - 0.5 : B[0] + 0.5, z = corner.includes('S') ? B[3] - 0.5 : B[1] + 0.5;
@@ -132,9 +138,10 @@ function crackAt(X, Mt, D, corner) {
   for (let i = 0; i < 4; i++) { const m = box(X, Mt.y10crack, x + sx * i * 0.5 - 0.07, Y0 - 0.01, z + sz * (i % 2) * 0.25 - 0.3, x + sx * i * 0.5 + 0.07, Y0 + 0.012, z + sz * (i % 2) * 0.25 + 0.3, D); m.rotation.y = 0.5 * (i % 2 ? 1 : -1); m.name = 'h133-crack'; }
 }
 /** the kevesh's rough body: field stones and fill under the slabs (half an amah under the slope), from the foot to the ground's line */
-export function rampBody(X, Mt, D) {
+export function rampBody(X, Mt, D, white = false) {
   const z0 = R.ground, z1 = R.foot;
-  const m = wedge(X, Mt.y10rough, R.x0, R.x1, z0, z1, F - 0.02, F - 0.02, S10.rampY(z0) - 0.5, S10.rampY(z1) - 0.5 + 0.02, D); m.name = 'h133-body';
+  // ── tzevet-5 ── (R08: the stage over, the ramp's sides are whitened like the altar: Middot 3:4)
+  const m = wedge(X, white ? Mt.y10white : Mt.y10rough, R.x0, R.x1, z0, z1, F - 0.02, F - 0.02, S10.rampY(z0) - 0.5, S10.rampY(z1) - 0.5 + 0.02, D); m.name = 'h133-body';
   // its west side's rabuva: the opening in the body, one amah by one
   const rb = S10.rabuva; box(X, Mt.y10hole, rb.x - 0.03, rb.y0, rb.z0, rb.x + 0.6, rb.y1, rb.z1, D).name = 'h133-rabuva-hole';
 }
@@ -171,26 +178,29 @@ const SCR = { a: [MID[0] + 3, Y1 - 0.5, U[3] + 0.03, 'z'], b: [R.x1 + 1, Y0 - 0.
 function scratchAt(X, Mt, D, w) { const p = SCR[w] || SCR.a, m = box(X, Mt.y10scratch, p[0] - 0.9, p[1] - 0.05, p[2] - 0.02, p[0] + 0.9, p[1] + 0.05, p[2] + 0.02, D); m.rotation.z = 0.25; m.name = 'h133-scratch'; }
 function stockHeap(X, Mt, D, st) {
   const [x, z] = S10.stock, n = 6 + Math.min(10, (st.basket | 0));
+  if (HERO_K < 1) { for (let i = 0; i < n; i++) { const a = i * 2.39, r = 0.4 + (i % 4) * 0.45, row = Math.floor(i / 7), m = stoneMesh(X.THREE, 0.85 + 0.2 * (i % 3) * 0.5, 0.6, 0.72, i + 1); m.position.set(x + Math.cos(a) * r, F + row * 0.5, z + Math.sin(a) * r); m.rotation.y = a; m.name = 'h133-stock'; D.add(m); } return; }   // ── bamai-2 ──
   for (let i = 0; i < n; i++) { const a = i * 2.39, r = 0.4 + (i % 4) * 0.45, row = Math.floor(i / 7); box(X, Mt.y10field, x + Math.cos(a) * r - 0.45, F + row * 0.55, z + Math.sin(a) * r - 0.35, x + Math.cos(a) * r + 0.45, F + row * 0.55 + 0.55, z + Math.sin(a) * r + 0.35, D).name = 'h133-stock'; }
 }
 function shardsHeap(X, Mt, D, n) {
   const [x, z] = S10.shards;
+  if (HERO_K < 1) { for (let i = 0; i < n * 4; i++) { const a = i * 1.7, r = 0.25 + (i % 4) * 0.42, k = 0.3 + 0.35 * Math.abs(Math.sin(i * 5.1)), m = stoneMesh(X.THREE, k * 1.5, k * 0.45, k, i + 5, '#E4DED0'); m.position.set(x + Math.cos(a) * r, F, z + Math.sin(a) * r); m.rotation.y = a * 2; m.name = 'h133-shard'; D.add(m); } return; }   // ── bamai-2 ──
   for (let i = 0; i < n * 3; i++) { const a = i * 1.7, r = 0.3 + (i % 3) * 0.5; const m = box(X, Mt.y10white, x + Math.cos(a) * r - 0.7, F, z + Math.sin(a) * r - 0.4, x + Math.cos(a) * r + 0.7, F + 0.25, z + Math.sin(a) * r + 0.4, D); m.rotation.y = a; m.name = 'h133-shard'; }
 }
 function saltBasket(X, Mt, D) {
+  if (HERO_K < 1) { const T = X.THREE, [x, z] = S10.salt, b = wickerBasket(T, 0.62, 0.62); b.position.set(x, F, z); b.name = 'h133-salt'; const s = mound(T, 0.56, 0.3, '#F4F1EA', 2, 0.05); s.position.y = 0.42; b.add(s); D.add(b); for (let i = 0; i < 6; i++) { const q = logMesh10(1.8, 0.1, '#7C5838', i), g = new T.Group(); g.add(q); g.position.set(x + 1.3 + (i % 3) * 0.21 + (i > 2 ? 0.1 : 0), F + 0.1 + (i > 2 ? 0.18 : 0), z); g.rotation.y = Math.PI / 2 + 0.05 * Math.sin(i * 3); g.name = 'h133-wood'; D.add(g); } return; }   // ── bamai-2 ──
   const Tt = X.THREE, [x, z] = S10.salt, b = new Tt.Mesh(new Tt.CylinderGeometry(0.6, 0.45, 0.6, 12), mats9(X).y9wood); b.position.set(x, F + 0.3, z); b.castShadow = true; b.name = 'h133-salt'; D.add(b);
   const s = new Tt.Mesh(new Tt.SphereGeometry(0.5, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), Mt.y10salt); s.position.set(x, F + 0.55, z); s.scale.y = 0.4; D.add(s);
   for (let i = 0; i < 5; i++) box(X, Mt.y10woodD, x + 1.2 - 0.12, F + 0.15 + i * 0.12, z - 0.9 + i * 0.05, x + 1.2 + 0.12, F + 0.3 + i * 0.12, z + 0.9 + i * 0.05, D).name = 'h133-wood';
 }
-function woodBundle(X, Mt, D) { const [x, z] = MID; for (let i = 0; i < 6; i++) { const m = box(X, Mt.y10woodD, x - 1.1, Y1 + (i % 3) * 0.18, z - 0.4 + (i % 3) * 0.28 - 0.1, x + 1.1, Y1 + (i % 3) * 0.18 + 0.2, z - 0.4 + (i % 3) * 0.28 + 0.1, D); m.rotation.y = i * 0.5; m.name = 'h133-bundle'; } }
+function woodBundle(X, Mt, D) { const [x, z] = MID; if (HERO_K < 1) { const T = X.THREE; for (let i = 0; i < 7; i++) { const g = new T.Group(); g.add(logMesh10(2.2, 0.12, ['#7C5838', '#8E6A48'][i % 2], i)); g.position.set(x, Y1 + 0.12 + (i < 4 ? 0 : 0.21), z - 0.38 + (i < 4 ? i * 0.25 : (i - 4) * 0.25 + 0.12)); g.rotation.y = 0.05 * Math.sin(i * 4); g.name = 'h133-bundle'; D.add(g); } return; } for (let i = 0; i < 6; i++) { const m = box(X, Mt.y10woodD, x - 1.1, Y1 + (i % 3) * 0.18, z - 0.4 + (i % 3) * 0.28 - 0.1, x + 1.1, Y1 + (i % 3) * 0.18 + 0.2, z - 0.4 + (i % 3) * 0.28 + 0.1, D); m.rotation.y = i * 0.5; m.name = 'h133-bundle'; } }
 function champion(X, Mt, D, won) {
-  const [x, z] = S10.champion; box(X, Mt.y10white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h133-seal';
+  const [x, z] = S10.champion; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y10white, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h133-seal';
   if (won) { const Tt = X.THREE, c = new Tt.Mesh(new Tt.CylinderGeometry(0.42, 0.42, 0.12, 20), Mt.y10gold); c.position.set(x, F + 1.48, z); c.name = 'h133-seal-gold'; D.add(c); }
 }
 /** at the pit (BOOK.s08.pit.rejects): the rejected stones of every play, a heap that grows and stays */
 function rejects(X, Mt, D, n) {
   if (!n) return; const [rx, rz] = S8.pit.rejects;
-  for (let i = 0; i < Math.min(24, n); i++) { const a = i * 2.2, r = 1.2 + (i % 5) * 0.35, [x, y, z] = pitXYZ(rx + 2.5 + Math.cos(a) * r, 0, rz + 1.5 + Math.sin(a) * r); const m = box(X, Mt.y10field, x - 0.4, y, z - 0.3, x + 0.4, y + 0.45 + (i % 3) * 0.1, z + 0.3, D); m.rotation.y = a; m.name = 'h133-reject'; }
+  for (let i = 0; i < Math.min(24, n); i++) { const a = i * 2.2, r = 1.2 + (i % 5) * 0.35, [x, y, z] = pitXYZ(rx + 2.5 + Math.cos(a) * r, 0, rz + 1.5 + Math.sin(a) * r); if (HERO_K < 1) { const q = stoneMesh(X.THREE, 0.8, 0.5 + (i % 3) * 0.1, 0.62, i + 2); q.position.set(x, y, z); q.rotation.y = a; q.name = 'h133-reject'; D.add(q); continue; } const m = box(X, Mt.y10field, x - 0.4, y, z - 0.3, x + 0.4, y + 0.45 + (i % 3) * 0.1, z + 0.3, D); m.rotation.y = a; m.name = 'h133-reject'; }
 }
 /** (rule: each station keeps one thing for every level done) a fit stone (1, at the pit), a coiled rope (2), a roller (3), a feather on a stake (4) */
 export function keepCount(done, k) { return [1, 2, 3].filter((lv) => done.includes(k + lv)).length; }

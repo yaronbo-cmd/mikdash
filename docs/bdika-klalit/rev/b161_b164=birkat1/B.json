@@ -1,0 +1,248 @@
+{
+  "row": "b161:b164=birkat1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר בצורה צפויה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:202 + :206 — שלב הברכה דורש שתי אצבעות בו-זמנית (upL ו-upR); לעכבר יש מצביע אחד (act3d.js:107 dn לפי pointerId). אי אפשר לסיים את המשחקון בעכבר באף רמה" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (נבדק במצב הליכה ליד התחנה: הגלגלת לא הזיזה כלום). בתוך המשחקון הגלגלת עוברת דרך director.js:390 (קוד, לא נמדד)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h109/director.js:348 (hudEl מדלג על .h109-ui, וקנבס המשחקון act3d.js הוא h109-ui) — בתוך המשחקון אין מבט בכפתור ימני; תפריט הדפדפן חסום (act3d contextmenu preventDefault)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space reacted=false moved=0; code: אין keydown במשחקון (רק Esc ביציאה ממבט-על director.js:399)" },
+        { "test_he": "גרירה לא מתנתקת וקליקים לא אובדים", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:211 — 'גרירת הצידה' של כוהן: אין move ואין ציור של הגרירה, הכוהן לא זז מתחת לעכבר; שחרור כלי מחוץ לכוהן חוזר בשקט (:210 if p<0 return)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/13-play-mid.jpg — עיגולים ואימוג'י מצוירים על קנבס דו-ממדי מעל קיר כהה; כפתורי 🙌 בפינות (bigBtn) הם שתי ידיות מגע" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "measure:v2.errors 'phone640 skipped: row time budget'; code: bkRow/bkTray מחושבים מ-A.W, אמור להתאים (guess)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת/צביטה) וחזרה לעמדת העבודה בלי לאבד מצב", "result": "unknown", "evidence": "measure: בדיקות השליטה רצו במצב הליכה (stateBefore=walk|birkat1|null) ולא בתוך המשחקון; code:director.js:390 גלגלת במשחקון → מבט-על, act.update נעצר (director.js:1179) — לא נמדד" },
+        { "test_he": "אחרי זום/סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת", "result": "fail", "evidence": "code:src/game/h139/act3d.js:166-178 הקנבס מצויר רק ב-update; במבט-על update לא נקרא (director.js:1179) ולכן הכוהנים והכלים הדו-ממדיים נשארים קפואים על המסך מעל מבט העולם (guess מהקוד, דורש בדיקה חיה)" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות נקודת מגע, והכוהן לא מסתיר", "result": "fail", "evidence": "still:pc/13-play-mid.jpg — החפצים הפעילים הם ציורים דו-ממדיים קבועים במסך (bkRow), לא מעוגנים לעולם; הכוהנים התלת-ממדיים (BK.row x=-74.5) עומדים 38 מטר מהמצלמה (meta cam dist 38.43) וקטנים, מוסתרים מאחורי הציורים" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h161/act-stations5.js:200 — המצלמה מתחלפת רק במעבר לשלב 'bless', לא בזמן גרירה; still:pc/07..14 cam זהה" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:act-stations5.js:200 בשלב הברכה מצלמת עגורן BK.sun (eye -30,60,40); לא צולם — המשחקון לא הגיע לסוף (measure:profiles.pc.play.ended=false)" },
+        { "test_he": "מבט סביב בכפתור ימני בתוך המשחקון (כלל 61)", "result": "fail", "evidence": "code:src/game/h109/director.js:348 (hudEl כולל .h109-ui), shared.md §2 — חסום בכל משחקוני שלב ב" }
+      ]
+    },
+    "10": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות/פגיעה לפי הצורה", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:205,210 — רדיוסים עגולים 40/54/60 פיקסל סביב נקודות מסך, לא לפי צורת הכוהן; act-stations5.js:220 הכוהן ה'מוסתר' מצויר כפס צר בתוך המשבצת שלו ולא מאחורי אח" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "still:pc/13-play-mid.jpg — הכוהנים הם ציור שטוח מעל רצועת 'מדרגות' מצוירת (A.rr), אין מגע אמיתי עם המדרגות התלת-ממדיות" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "טקס של העברת כלים ואחיזה; אין חפץ כבד" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h161/m-birkat.js:22-24 — כלי שגוי רק קופץ חזרה, אין מגבלת ניסיונות: ניחוש של כל כוהן בתורו תמיד מצליח (ציון יורד ל-10 לכלי); code:act-stations5.js:224 בשלב הכלים הסימן מצויר מעל הכוהן בכל הרמות, וברמות 1-2 גם על הכלי — התאמת אימוג'י" },
+        { "test_he": "ההוראה מובילה לפעולה הנכונה (שלב המסתיר)", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:215 ההוראה 'גררו את המסתיר הצידה', אבל m-birkat.js:32 מצפה לגרירה של המוסתר עצמו (who===p); גרירת השכן שנראה כמסתיר נותנת 'הוא לא מסתיר איש' ושגיאה (act-stations5.js:211)" },
+        { "test_he": "שלב הברכה ניתן לביצוע בכל קלט נתמך", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:202 דורש A.has('upL') && A.has('upR') — בעכבר בלתי אפשרי" }
+      ]
+    },
+    "12": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2381 birkat על מעלות האולם (row x=-74.5), המצלמה מסתכלת על המדרגות; still:pc/13-play-mid.jpg רואים קיר ומדרגות כהים של האולם" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "טקס בתחנת משמרת, לא מניח חלק בבניין" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:183 end() מסיר את A.G (הכוהנים של המשחקון) ו-quiet(false) מחזיר את ההולכים (kit160.js dispose). אין צילום סיום: measure:profiles.pc.play.ended=false" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:195-226 — אין snapAt ל-birkat, לכן midSave לא נקרא (kit160.js:51); רענון באמצע מתחיל מחדש. measure:v2.errors 'edge cases skipped'" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "לא צולם מעבר לסיום; still:pc/02-ready.jpg מצב הליכה כהה מאוד ליד התחנה" }
+      ]
+    },
+    "16": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; errors=[]" },
+        { "test_he": "אין מצב תקוע", "result": "fail", "evidence": "code:src/game/h161/act-stations5.js:202 + m-birkat.js:39 — במחשב בעכבר שלב הברכה לא יכול להסתיים: הילד נתקע עם 'שני האגודלים למעלה, והחזיקו' בלי דרך לסיים" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "code:m-birkat.js:21 give מתעלם מכלי שכבר ניתן; לא נמדד (edge cases skipped)" },
+        { "test_he": "רענון וכניסה חוזרת לא שוברים ולא נותנים תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors 'edge cases skipped: row time budget'; code: visitOf (h158/kit158.js:8) קובע את התשובות לפי מספר הביקורים, לכן אחרי רענון אותן תשובות" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב אי אפשר לסיים את ברכת כהנים: שלב הברכה דורש שתי אצבעות בו-זמנית",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:202 (both = A.has('upL') && A.has('upR'))" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:206 (claim לפי חצי מסך)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107 (dn: אצבע אחת לכל pointerId; לעכבר מצביע אחד)" },
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:39 (hold מתאפס כשאין שתיים)" }
+      ],
+      "child_impact_he": "ילד במחשב מסדר את הכלים, מגיע ל'שני האגודלים למעלה, והחזיקו', לוחץ על כפתור אחד ואין מה לעשות. אין סיום, אין כוכבים, אין דרך החוצה חוץ מלעזוב. זה בכל שלוש הרמות (ברמה 1 עוברים ישר לברכה).",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "לתת לעכבר חלופה לשתי ידיים: לחיצה ארוכה אחת (או רווח במקלדת) נחשבת שתי ידיים במצב עכבר, או שני הכפתורים יחד דרך e.buttons. לבדוק את אותו דבר בכל משחקון שמבקש 'שני אגודלים' (שלמים, דם, רגל).",
+      "retest_he": "במחשב בעכבר: לשחק רמות 1, 2, 3 עד מסך הסיום; לוודא שהברכה מסתיימת אחרי 3 שניות אחיזה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 'המסתיר' (רמות 2-3): ההוראה אומרת לגרור את המסתיר, אבל המשחק מצפה לגרירת המוסתר",
+      "dim": 10,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:215 (hint: 'מישהו מוסתר: גררו את המסתיר הצידה')" },
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:32 (h.who === p — הנגרר חייב להיות המוסתר עצמו)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:220 (המוסתר מצויר כפס צר במשבצת שלו, לא מאחורי שכן)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:211 ('הוא לא מסתיר איש' על גרירת השכן)" }
+      ],
+      "child_impact_he": "הילד עושה בדיוק מה שכתוב, גורר את הכוהן שליד החור, ומקבל 'הוא לא מסתיר איש' ושגיאה. ההוראה והתגובה סותרות זו את זו, והוא מבין שהמשחק 'לא הוגן'.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להחליט מי נגרר: לצייר את המסתיר באמת מול המוסתר ולקבל גרירה שלו (p = המסתיר), או לשנות את ההוראה ל'גררו את המוסתר החוצה'. ולתת לכוהן לזוז עם העכבר בזמן הגרירה.",
+      "retest_he": "#b164=birkat2 ו-birkat3: לגרור את מי שנראה כמסתיר, לוודא שזה מצליח בניסיון הראשון בלי שגיאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהנים והכלים הם ציורים שטוחים על קנבס (עיגולים, מלבנים ואימוג'י), לא דמויות וכלים בעולם",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/13-play-mid.jpg" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:221-225 (A.disc ראש, A.rr גוף, VIC אימוג'י כלים)" },
+        { "type": "measure", "ref": "profiles.pc.stills play cam dist=38.43 — הכוהנים התלת-ממדיים רחוקים 38 מטר" }
+      ],
+      "child_impact_he": "ילד בן 12 רואה שלושה 'בקבוקי חלב' לבנים עם עיגול לראש ואימוג'י של סל ומחבת. זה נראה כמו אב-טיפוס, לא כמו רגע השיא של עבודת הבוקר.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js (stationAct: ציור דו-ממדי בכל משחקוני גל 4-5)",
+      "fix_he": "להשתמש בכוהנים התלת-ממדיים (kohenMesh) על המדרגות במצלמה קרובה, לגרור את הכלים (GLB מ-kelim) אל הידיים שלהם בעולם, ולעגן את נקודות המגע להקרנה שלהם (A.scr).",
+      "retest_he": "צילום pc/phone באמצע: הכוהנים הם הדמויות של הסט החדש, הכלים תלת-ממדיים, ואין צורות שטוחות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שכבת המשחק מודבקת למסך ולא לעולם: בזום החוצה הציור נשאר קפוא מעל מבט-העל",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (act.update לא נקרא במבט-על)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:166-178 (הקנבס נמחק ומצויר רק ב-update)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:191-192 (bkRow/bkTray במיקומי מסך קבועים)" }
+      ],
+      "child_impact_he": "הילד מגלגל החוצה לראות את העזרה, והכוהנים והכלים המצוירים נשארים תלויים באוויר באמצע המסך מעל ההר.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:166",
+      "fix_he": "לנקות או להסתיר את קנבס המשחקון כשהמבט עוזב את אזור המשחק, ולעגן את הנקודות לעולם בהקרנה.",
+      "retest_he": "במשחקון: גלגלת החוצה עד מבט-על, צילום; ואז 'חזרה לעבודה' והמשך מאותו מצב.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בתוך המשחקון אין מבט סביב בכפתור ימני, ובמצב הליכה הגלגלת והמקלדת לא עושות כלום",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false, lookAroundWorks=false, keys reacted=false (במצב הליכה ליד התחנה)" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מדלג על .h109-ui = קנבס המשחקון)" },
+        { "type": "code", "ref": "src/main.js:509 (גלגלת על הקנבס רק עוצרת טיסה)" }
+      ],
+      "child_impact_he": "שחקן מחשב מנסה גלגלת, WASD וכפתור ימני, ושום דבר לא זז. הוא מרגיש שזה משחק טלפון שהוגדל.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "לתת לכפתור ימני לעבור ל-look גם מעל קנבס act3d (לבדוק e.button===2 לפני hudEl), להוסיף גלגלת במצב הליכה ו-WASD להליכה.",
+      "retest_he": "בדיקות השליטה של הרובוט גם בתוך המשחקון (phase act): גלגלת, ימני, מקשים — המצלמה זזה והמשחקון לא נשבר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גרירת כוהן הצידה: הכוהן לא זז מתחת לעכבר, וכל תזוזה של 30 פיקסל לכל כיוון נחשבת",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:211 (רק |dx|>=30, בלי כיוון)" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:217-226 (draw לא משתמש באצבע 'aside'; אין move)" }
+      ],
+      "child_impact_he": "הוא 'גורר' ושום דבר לא זז, ורק בשחרור מתנגן צליל. זה מרגיש כמו קליק ולא כמו הזזת אדם.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "לצייר/להזיז את הכוהן לפי ההיסט של העכבר בזמן הגרירה ולחייב כיוון שחושף את המוסתר.",
+      "retest_he": "#b164=birkat2: גרירה איטית של כוהן — רואים אותו זז; גרירה לכיוון הלא נכון לא נחשבת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניחוש תמיד מצליח: כלי שגוי רק חוזר, בלי גבול, והתשובה היא התאמת אימוג'י",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/m-birkat.js:22-24" },
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:224 (סימן הכלי מעל הכוהן בכל הרמות) ו-:225 (גם על הכלי ברמות 1-2)" },
+        { "type": "code", "ref": "src/game/h158/kit158.js:8 (התשובות נקבעות לפי מספר הביקורים: רענון = אותן תשובות)" }
+      ],
+      "child_impact_he": "אפשר לגרור כל כלי לכל כוהן עד שהוא נתפס. ברמות 1-2 פשוט מתאימים 💧 ל-💧. אין צורך לזכור מי עבד במה היום.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לחבר את הבעלים למה שהשחקן ראה בפועל במשמרת (feed), להוריד את הסימן מעל הכוהן מרמה 2, ולתת לטעות תוצאה בעולם (הכוהן מחזיר את הכלי, נקודה יורדת לכל ניסיון).",
+      "retest_he": "רמה 3: בלי סימנים על הכוהנים; ניחוש סדרתי נותן כוכב אחד לכל היותר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שמירת אמצע למשחקון הזה: רענון מתחיל מחדש",
+      "dim": 12,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h161/act-stations5.js:195-226 (אין snapAt)" },
+        { "type": "code", "ref": "src/game/h160/kit160.js:51" }
+      ],
+      "child_impact_he": "אם הדף נטען מחדש באמצע, הכלים שכבר נמסרו נעלמים. משחקון קצר, אז הנזק קטן.",
+      "systemic": false,
+      "layer": "save",
+      "shared_code": "src/game/h160/kit160.js:51",
+      "fix_he": "להוסיף snapAt: ['lock','stand','bless'] ו-snapshot/restore במודל.",
+      "retest_he": "רענון אחרי שני כלים: הם עדיין בידיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שחרור כלי מחוץ לכוהן חוזר בשקט, בלי צליל ובלי סימן",
+      "dim": 5,
+      "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h161/act-stations5.js:210 (if (p < 0) return)" } ],
+      "child_impact_he": "הכלי קופץ למגש בלי הסבר; לא ברור אם זה טעות או החטאה.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "להחזיר את הכלי באנימציה עם צליל רך, ולהאיר את הכוהנים כשמחזיקים כלי.",
+      "retest_he": "לשחרר כלי בשטח ריק: רואים ושומעים חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה: 637 קריאות ציור ו-2.17 מיליון משולשים באמצע המשחקון במחשב",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[1] calls=637 triangles=2173696 (play-mid)" },
+        { "type": "measure", "ref": "profiles.phone.load[1] calls=472 triangles=1098646, pixelRatio 2" }
+      ],
+      "child_impact_he": "בטלפון זול עלול להיות איטי (התקציב 300 קריאות ו-500 אלף משולשים). לא הוכחה פגיעה.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק במכשיר אמיתי; אם יש פגיעה — להסתיר את העולם הרחוק בזמן משחקון ולאחד חומרים.",
+      "retest_he": "FPS בטלפון אנדרואיד אמיתי בתחנה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "גרירת כלי בעכבר עוקבת אחרי הסמן והכלי ננעל בכוהן הנכון עם צליל ורטט; אין שגיאות קונסול.",
+    "worst": "במחשב אי אפשר לסיים: הברכה דורשת שתי ידיים בו-זמנית ולעכבר יש אחת. ברמות 2-3 ההוראה של שלב המסתיר מובילה לפעולה הלא נכונה.",
+    "prototype": "כל המשחקון הוא ציור שטוח מעל קיר כהה: כוהנים כעיגול ומלבן, כלים כאימוג'י, מדרגות כפס אפור, כפתורי 🙌 בפינות. הכוהנים התלת-ממדיים עומדים רחוק ולא משתתפים.",
+    "needs_live": [
+      "האם שתי אצבעות בטלפון מחזיקות 3 שניות בנוחות בלי לגעת בכפתורי המערכת",
+      "זום החוצה בתוך המשחקון במחשב וחזרה לעבודה: האם הציור נשאר קפוא",
+      "רמות 2 ו-3 וסוף המשחקון לא צולמו (row time budget)",
+      "רענון באמצע, כניסה חוזרת ותגמול כפול (edge cases skipped)",
+      "FPS בטלפון אמיתי עם 1.1 מיליון משולשים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "במחשב המשחקון לא נגמר: שלב הברכה מחכה לשתי אצבעות בו-זמנית, ולעכבר יש מצביע אחד (S0). ברמות 2-3 ההוראה 'גררו את המסתיר' סותרת את הקוד שמצפה לגרירת המוסתר. כל המשחק הוא ציור דו-ממדי קבוע במסך, בלי מבט בכפתור ימני ובלי מקלדת."
+}

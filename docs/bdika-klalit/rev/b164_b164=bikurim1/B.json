@@ -1,0 +1,105 @@
+{
+  "row": "b164:b164=bikurim1", "reviewer": "B", "itemType": "shift",
+  "scores": {
+    "5": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (קליק על סל, עיטור, מין, החלקה)", "result": "pass", "evidence": "still:pc/08-play-mid.jpg (הסל הנבחר מסומן) | still:pc/09-hit.jpg (הסל מלא) | code:src/game/h164/act-moadim.js:185-199" },
+        { "test_he": "גלגלת מזיזה זום בתוך המשחקון", "result": "pass", "evidence": "code:src/game/h109/director.js:394-401 (גלגלת בזמן משחקון: צעד אחורה ואז מבט על). לא נמדד: הבדיקות רצו כשהמשחקון עוד לא התחיל" },
+        { "test_he": "גלגלת בתחנה לפני תחילת המשחקון", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (st=walk|bikurim1|null), still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "code:src/game/h139/act3d.js:107-113 (כל כפתור נתפס כאצבע עבודה) + code:src/game/h109/director.js:348 (.h109-ui חוסם את המבט) + measure:profiles.pc.controls.lookAroundWorks=false" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "code:src/game/h139/act3d.js (אין keydown), src/game/h164/act-moadim.js (אין מקשים) + measure:profiles.pc.controls.keys[*].reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (כרטיסים שטוחים ואימוג'י במרכז המסך, הבאנר מכסה את גלולת 'עד כאן בנוי המשחק')" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113,157 (setPointerCapture, pointercancel)" }
+      ] },
+    "6": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בתוך המשחקון וחזרה לעבודה בלי לאבד מצב", "result": "pass", "evidence": "code:src/game/h109/director.js:354-384 (ovEnter/ovLeave, Esc, כפתור חזרה). לא נמדד בתוך המשחקון" },
+        { "test_he": "זום החוצה בתחנה במחשב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false" },
+        { "test_he": "זום בצביטה בטלפון (בתחנה)", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.zoomOut=true, backToStart.moved=0.02" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים והמצלמה לא תקועה", "result": "unknown", "evidence": "guess: לא צולם זום בתוך המשחקון" },
+        { "test_he": "החפץ הפעיל גדול ומזוהה (30% מהרוחב)", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:168 (סל מצויר ברוחב קבוע 200px = 12.5% מ-1600) + still:pc/10-end-budget.jpg" },
+        { "test_he": "הכוהן לא מסתיר ונראה", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:184 (כוהן במזבח) + still:pc/10-end-budget.jpg (לא רואים כוהן; כנראה מאחורי כרטיס הסל: guess)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:183 (ברמה 1 זווית אחת: BKR.cam) + measure:stills pc/07..10 cam.pos זהה [-36,30,50]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "measure:profiles.pc.play.ended=false (הרובוט לא הגיע לסוף)" }
+      ] },
+    "10": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h164/act-moadim.js:167-176 (הכול ציור דו-ממדי על הקנבס, אין גוף פיזי)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "pass", "evidence": "code:src/game/h164/act-moadim.js:184 (הכוהן על FL) + still:pc/07-play-early.jpg" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "code: ברמה 1 אין נשיאה (carry רק מרמה 2, m-moadim.js:131)" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h164/m-moadim.js:127-133 (טעות בסידור רק מעלה arrErr, אין עונש מעבר לניקוד; לחיצה על כל המינים לפי הסדר במחצלת משלימה תמיד) + m-moadim.js:41,159 (סדר ההנפה קבוע out,in,up,down) + act-moadim.js:225 (היד מראה את הכיוון)" }
+      ] },
+    "12": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי בעולם", "result": "pass", "evidence": "still:pc/07-play-early.jpg (המזבח עם חוט הסיקרא) + code:src/game/h164/act-moadim.js:63" },
+        { "test_he": "מה שנעשה נשאר ונראה מהזום ואחרי טעינה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:183 (קבוצת המשחקון נמחקת בסוף) + act-moadim.js:167-176 (הסל לא קיים בעולם כלל, רק ציור). 'ומניחו בצד המזבח' לא משאיר סל ליד המזבח" },
+        { "test_he": "הכלים, העגורנים והפיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "still:pc/07-play-early.jpg ו-pc/10-end-budget.jpg (עגורן עץ ודלי נחושת עומדים ליד המזבח בזמן חג הביכורים, שלב ב) + code:src/game/h164/act-moadim.js:63,65 (ההערה מודה: 'west of the altar stands the Ulam's crane')" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h164/act-moadim.js:236 (snapAt רק 'full'; שלב הבחירה והסידור לא נשמרים לפני מילוי הסל) + measure:v2.errors='edge cases skipped'" },
+        { "test_he": "אין תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "בחירת הסל והעיטור נשמרת 'משנה לשנה' כפי שנכתב", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:181 (makeBikurim({lv,n}) בלי basket/decor) + m-moadim.js:12 (ההבטחה) ; grep: אף קוד לא קורא את out.decor" }
+      ] },
+    "16": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[], pageErrors=[], errors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "pass", "evidence": "code:src/game/h164/m-moadim.js:120-122 (בדיקת phase בכל פעולה) + src/game/h160/kit160.js:46 (ended מונע סיום כפול) + act3d.js:100" },
+        { "test_he": "רענון באמצע", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'; code:src/game/h160/m-common.js:10-11 (snapshot משחזר pts)" },
+        { "test_he": "כניסה חוזרת אחרי סיום לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:v2.errors='edge cases skipped'" },
+        { "test_he": "שתי אצבעות / כפתור ימני בזמן ההנפה", "result": "fail", "evidence": "code:src/game/h164/act-moadim.js:196 (כל מגע, כולל כפתור ימני, הוא 'wave') — גרירה ימנית למבט נספרת כהנפה, ואם בכיוון לא נכון: 'הסל נמשך בין ארבע ידיים' ונקודות יורדות" }
+      ] },
+    "static_load": { "score": null, "na_reason_he": "מדד מידע, לא ממד",
+      "tests": [
+        { "test_he": "עד 300 קריאות ציור ועד 500 אלף משולשים", "result": "fail", "evidence": "measure:profiles.pc.load[play-mid] calls=982 sceneCalls=488 triangles=2107078; profiles.phone.load[play-mid] calls=515 triangles=1134796" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "הסל והפירות הם כרטיס שטוח עם אימוג'י, לא חפץ תלת-ממדי", "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:165-176 (basketPic: מלבן מעוגל + אימוג'י)" }, { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/10-end-budget.jpg" } ],
+      "child_impact_he": "הילד מסדר סל ביכורים שנראה כמו מדבקה שצפה מעל המזבח. אין סל אמיתי, אין פירות אמיתיים, ושום דבר לא נוגע בעולם.", "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h139/act3d.js:153 (קנבס-על לכל משחקוני שלב ב)", "fix_he": "סל נצרים וסל זהב כמודלים, שבעת המינים כמודלים שנערמים בשכבות בתוך הסל בעולם, ליד המזבח.", "retest_he": "צילום מחשב וטלפון בשלב הסידור: הסל בעולם, תופס 30% מהרוחב, שכבות גלויות.", "needs_live": false },
+    { "title_he": "עגורן הבנייה ודלי הנחושת עומדים ליד המזבח בזמן חג הביכורים", "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "still", "ref": "pc/10-end-budget.jpg" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:63" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:65" } ],
+      "child_impact_he": "המקדש אמור להיות גמור ופעיל, אבל עגורן עץ ענק ודלי עדיין עומדים בעזרה. נראה כאתר בנייה ולא כחג.", "systemic": true, "layer": "world",
+      "shared_code": null, "fix_he": "בסוף הבנייה להוריד את העגורנים, הדליים והפיגומים מהעולם (כלל 69), ולהשאיר רק את המבנה.", "retest_he": "כל משחקוני שלב ב ליד המזבח: אין עגורן ואין דלי בפריים.", "needs_live": false },
+    { "title_he": "במחשב, כפתור ימני לא מסתכל סביב אלא נחשב לפעולת עבודה", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:107-113" }, { "type": "code", "ref": "src/game/h109/director.js:348" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:196" }, { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" } ],
+      "child_impact_he": "ילד במחשב שגורר בכפתור ימני כדי להסתכל סביב לא זז. בשלב ההנפה הגרירה נספרת כהנפה, ואם היא בכיוון אחר הוא מקבל 'הסל נמשך בין ארבע ידיים' ומאבד ניקוד בלי להבין למה.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107 ; src/game/h109/director.js:348", "fix_he": "ב-act3d להעביר כפתור 2 של עכבר לבמאי כמבט (לא claim), ולהחריג את הקנבס של המשחקון מ-hudEl לגבי מבט.", "retest_he": "בזמן משחקון: גרירה ימנית מסובבת מבט, ולא משנה את מצב המודל.", "needs_live": false },
+    { "title_he": "בתחנה לפני המשחקון, הגלגלת והמקשים לא עושים דבר במחשב", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false (walk|bikurim1)" }, { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" } ],
+      "child_impact_he": "ילד מגיע לתחנה, מגלגל כדי לראות את העזרה מלמעלה, ושום דבר לא קורה. בטלפון הצביטה עובדת, במחשב לא.", "systemic": true, "layer": "camera",
+      "shared_code": "src/main.js:509 ; twin.js (אין wheel), לפי shared.md §2", "fix_he": "להוסיף ל-twin.js זום בגלגלת כמו הצביטה, ותנועה בחצים/WASD.", "retest_he": "בתחנה במחשב: גלגלת אחורה מרחיקה פי 5 וחוזרת; חצים מזיזים את הכוהן.", "needs_live": false },
+    { "title_he": "אפשר לסיים את הסידור בלי לדעת את הסדר: לוחצים על הכול עד שעובר", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-moadim.js:127-133" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:20 (g3 לעולם לא פחות מ-10)" } ],
+      "child_impact_he": "טעות מחזירה את הפרי למחצלת בלי מחיר. מעבר משמאל לימין על המחצלת כמה פעמים משלים את הסל תמיד. הניקוד יורד, אבל אין סיבה להבין למה שעורים למטה ותאנים למעלה.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "לתת לטעות תוצאה בעולם שצריך לתקן (הסל נוטה ונשפך וצריך לפרק שכבה), או להגביל ניסיונות לשכבה.", "retest_he": "סקריפט שלוחץ על כל המינים בסדר המחצלת: לא מגיע לסל מלא בלי טעויות נראות שדורשות תיקון.", "needs_live": false },
+    { "title_he": "ההנפה ברמה 1 תמיד באותו סדר, והיד מראה את הכיוון: העתקה בלבד", "dim": 10, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/m-moadim.js:41 (WAVE4 קבוע)" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:225 (✋ זז בכיוון הנדרש)" } ],
+      "child_impact_he": "ארבע החלקות בכיוון שהיד מראה. אין שום החלטה או דיוק.", "systemic": false, "layer": "levels",
+      "shared_code": null, "fix_he": "לחייב קצב ומשרעת שתואמים את יד הכוהן (עקיבה רציפה), לא רק כיוון.", "retest_he": "החלקה מהירה וקצרה בכל כיוון נכון לא מקבלת 'מדויק'.", "needs_live": false },
+    { "title_he": "ימני בהנפה נספר כהנפה (ממשק שני הכפתורים מתנגש)", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h164/act-moadim.js:196" } ],
+      "child_impact_he": "ניסיון להסתכל סביב באמצע ההנפה הופך לטעות שמורידה ניקוד.", "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107", "fix_he": "לסנן f.button!==0 ב-claim של עכבר.", "retest_he": "כפתור ימני בשלב ההנפה: אין אירוע against.", "needs_live": false },
+    { "title_he": "שום דבר לא נשאר בעולם, ובחירת הסל והעיטור לא נשמרת", "dim": 12, "severity": "S3",
+      "evidence": [ { "type": "code", "ref": "src/game/h139/act3d.js:183" }, { "type": "code", "ref": "src/game/h164/act-moadim.js:181" }, { "type": "code", "ref": "src/game/h164/m-moadim.js:12" } ],
+      "child_impact_he": "אחרי 'ומניחו בצד המזבח' אין סל ליד המזבח. העיטור שבחר לא חוזר בשנה הבאה, למרות שהקוד מתאר זאת.", "systemic": false, "layer": "save",
+      "shared_code": null, "fix_he": "להניח מודל הסל בצד המזבח עד סוף היום, ולשמור basket/decor ב-save ולהעביר ל-makeBikurim.", "retest_he": "סיום, זום החוצה: הסל ליד המזבח; כניסה חוזרת: העיטור הקודם מסומן.", "needs_live": false },
+    { "title_he": "באנר ההלכה מכסה את גלולת 'עד כאן בנוי המשחק' במחשב", "dim": 5, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/07-play-early.jpg" }, { "type": "measure", "ref": "profiles.pc.dom.controls gm-pill box=[631,58,338,38]; act-moadim.js:28 באנר y=46..86" } ],
+      "child_impact_he": "שתי שורות טקסט זו על זו בראש המסך, קשה לקרוא.", "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h160/kit160.js:20 (law) ; src/game/h164/act-moadim.js:28", "fix_he": "להסתיר את הגלולה בזמן משחקון או להזיז את הבאנר מתחתיה.", "retest_he": "צילום מחשב בכל שלב: אין חפיפת טקסטים בראש המסך.", "needs_live": false },
+    { "title_he": "עומס סטטי גבוה: 982 קריאות ציור ו-2.1 מיליון משולשים", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[play-mid] calls=982 triangles=2107078" }, { "type": "measure", "ref": "profiles.phone.load[play-mid] calls=515 triangles=1134796" } ],
+      "child_impact_he": "בטלפון אנדרואיד זול זה עלול להיות מקוטע. מאחר שהמשחקון עצמו דו-ממדי, העומס כולו מהעולם.", "systemic": true, "layer": "world",
+      "shared_code": null, "fix_he": "לבדוק במכשיר אמיתי; אם יש בעיה: איחוד גאומטריות ו-LOD לעולם.", "retest_he": "FPS בטלפון אמיתי במשחקון הזה.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "המצלמה ברמה 1 יציבה ולא זזה מתחת לאצבע, אין שגיאות קונסול, והמודל מוגן מהקשות כפולות.",
+    "worst": "במחשב: הכפתור הימני לא מסתכל אלא עושה פעולה, ובתחנה הגלגלת לא עושה דבר. והסל עצמו הוא כרטיס שטוח מעל העולם.",
+    "prototype": "כל המשחקון הוא שכבת ציור דו-ממדית עם אימוג'י מעל המזבח; העגורן של הבנייה עוד עומד בעזרה.",
+    "needs_live": ["זום בגלגלת בתוך המשחקון וחזרה לעבודה", "משיכה לאחור והמסך המלא בסוף (הרובוט לא סיים, play.ended=false)", "רענון באמצע ותגמול כפול בכניסה חוזרת (לא נבדקו)", "רמות 2 ו-3 (לא צולמו)", "FPS בטלפון אמיתי"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבה הכול מצויר על קנבס שטוח מעל המזבח, והעגורן של הבנייה עוד עומד בעזרה. במחשב הכפתור הימני הופך לפעולה במקום למבט, ובתחנה אין זום בגלגלת. אפשר להשלים את הסידור בלחיצות סתם, ושום דבר לא נשאר בעולם בסוף."
+}

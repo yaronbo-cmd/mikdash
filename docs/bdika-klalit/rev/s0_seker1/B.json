@@ -1,0 +1,239 @@
+{
+  "row": "s0:seker1",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה (כיוון, רגל, חותם)", "result": "pass", "evidence": "measure:profiles.pc.play.ended=true, 4 פעולות 'מדויק!' בעכבר, 3 כוכבים; still:pc/13-end.jpg" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (distRatio 3.82); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h139/act3d.js:107-112 (claim לא בודק e.button, כפתור ימני נתפס כיד עבודה); תפריט הדפדפן חסום: code:src/game/h139/act3d.js:158" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys (חצים, WASD, רווח, Esc: reacted=false בכולם); אין keydown ב-act3d.js וב-act-seker.js" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/02-ready.jpg (סליידר אנכי וכפתור חותם בפינה ימנית תחתונה, פריסת מגע; העכבר נוסע לפינה בכל תחנה)" },
+        { "test_he": "גרירה לא מתנתקת, קליקים לא אובדים", "result": "pass", "evidence": "code:src/game/h139/act3d.js:113 setPointerCapture; measure:profiles.pc.eventLog.inputs takenByGame בכל הקליקים" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "pass", "evidence": "code:src/game/h139/act3d.js:156,173 (fit ב-resize); קיים פרופיל phone640 בלי שגיאות" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg; measure:profiles.pc.controls.probes[0].change.zoomOut=true" },
+        { "test_he": "זום החוצה בצביטה", "result": "fail", "evidence": "measure:profiles.phone.controls.probes[0].change.zoomOut=false; still:phone/03-pinch-zoom-out.jpg (הצביטה סובבה את הכורובטס ל-72°)" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[1].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים, בלי תקיעה וחיתוך", "result": "pass", "evidence": "still:pc/03-wheel-out.jpg (הכורובטס והמוט במרכז)" },
+        { "test_he": "החפץ הפעיל גדול (30% מהרוחב) והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/02-ready.jpg (הקורה כ-42% מהרוחב); code:src/game/h140/act-seker.js:81 X.kohen(false)" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:182 (מעבר מצלמה רק כשהמפתח משתנה, אחרי חותם = אחרי שחרור)" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1050,1095 (pullBack 46 יח' מעל התחנה האחרונה); הרצף pc/28-31 נגמר 0.7 שניות אחרי הסיום ומראה רק קרקע ויתד קרוב: still:pc/31-burst-end-8.jpg" },
+        { "test_he": "הסתכלות סביב (יד ימין / כפתור ימני) בזמן המשחקון", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; measure:profiles.phone.controls.probes[2].change.lookAround=false" }
+      ]
+    },
+    "10": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה, בלי חדירה", "result": "fail", "evidence": "still:pc/02-ready.jpg, still:phone/19-burst-hit-1.jpg (המוט של התחנה הנוכחית עובר דרך אמצע הקורה); code:src/game/h140/act-seker.js:70,179 (מוט ב-p1 והכורובטס מוצב באותה נקודה p1)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "guess: על מדרון הקורה נוטה (rotation.z) והרגליים לא מותאמות לשיפוע: code:src/game/h140/act-seker.js:201; אין צילום של תחנת מדרון בפריים" },
+        { "test_he": "משקל מורגש", "result": "na", "evidence": "מכשיר מדידה, לא חפץ כבד; תחושה דורשת בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h140/act-seker.js:132 (בעומק: צליל, רטט ושורה 'האנך נגע בקרקע' בדיוק בקשר הנכון, ואזהרה קשר אחד לפני; משיכה יתרה ניתנת להחזרה בלי מחיר); code:src/game/h140/m-seker.js:75 (כיוון נצמד לבד ב-4°)" },
+        { "test_he": "פילוס תחנה דורש מיומנות (חציה של הסימן נספרת)", "result": "pass", "evidence": "code:src/game/h140/m-seker.js:57-63 (40/20/10 לפי מספר חציות, החזקה 0.8 שנ')" }
+      ]
+    },
+    "12": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h140/act-seker.js:18 (BOOK.s00.points); still:pc/03-wheel-out.jpg (העיר וההר סביב)" },
+        { "test_he": "הכלים יורדים בסוף ורק התוצאה נשארת (כלל 69)", "result": "pass", "evidence": "still:pc/26-burst-end-3.jpg מול still:pc/27-burst-end-4.jpg (הכורובטס נעלם); code:src/game/h139/act3d.js:183 (A.G מוסר); code:src/game/h140/world0.js:142 (יתד ודגל בכל תחנה נבנים מחדש); still:pc/31-burst-end-8.jpg" },
+        { "test_he": "מה שנבנה נראה מהזום ואחרי טעינה", "result": "unknown", "evidence": "code:src/game/h140/world0.js:139-143; הטעינה בבדיקה הייתה עם #seker1 שמוחק את השמירה (shared.md §1), לכן לא הוכח" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "pass", "evidence": "measure:edge.cases[3] restartedClean=true, doubled=false (התקדמות בתוך המשחקון אובדת, צפוי)" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h140/m-seker.js:110-116,59 (ברמה 3 'מדידה שוב' מאפסת locked ונעילה חוזרת משלמת שוב 40, בלי תקרה)" },
+        { "test_he": "אין מסך מנותק בסוף", "result": "fail", "evidence": "still:pc/14-play-end.jpg, still:pc/15-after-end.jpg (מסך סיכום כחול מלא שמכסה את העולם)" },
+        { "test_he": "ההתקדמות נספרת ב-HUD", "result": "pass", "evidence": "still:pc/31-burst-end-8.jpg ('1 מתוך 4 עבודות' אחרי '0 מתוך 4')" }
+      ]
+    },
+    "16": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[], profiles.pc.pageErrors=[], edge.cases[*].errors ריקים" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases[0].delta.score=0, stuck.nextTapTaken=true; still:phone/38-edge-rapid-taps.jpg" },
+        { "test_he": "שחרור או ביטול באמצע גרירה לא משאיר מצב תקוע", "result": "pass", "evidence": "measure:edge.cases[1], edge.cases[2] pointersStillDown=0; still:phone/40-edge-cancel-mid-drag.jpg" },
+        { "test_he": "ביטול מערכת (pointercancel) לא מבצע פעולה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:157 (pointercancel → up), code:src/game/h140/act-seker.js:114-116 (חותם ומכסה מופעלים בשחרור קצר, גם בביטול)" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases[3].doubled=false" },
+        { "test_he": "כניסה חוזרת לא נותנת תגמול כפול", "result": "unknown", "evidence": "measure:edge.reentry.rewardAgain='replay paid 380' אבל ה-hash מוחק את השמירה, ונקודות על משחק חוזר הן לפי התכנון; dinars 0" },
+        { "test_he": "ניסיון ניצול לא מצליח", "result": "fail", "evidence": "code:src/game/h140/m-seker.js:93-116 (לולאת 'מדידה שוב' ברמה 3 ניתנת לחזרה בלי סוף, כל נעילה +40); measure:exploit.attempts רצו בשלב film אחרי הסיום ולכן לא בדקו את המשחקון עצמו" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "צביטה לא עושה זום, ובמקום זה מסובבת את הכורובטס",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls.probes[0].change.zoomOut=false" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg (הזווית קפצה מ-30° ל-72°)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153-158 (קנבס על כל המסך עם class h109-ui; הבמאי מדלג על צביטה עליו)" }
+      ],
+      "child_impact_he": "ילד בטלפון צובט כדי לראות את ההר, והמכשיר מסתובב לו. אין שום דרך לצאת לזום בטלפון במשחקון הזה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h109/director.js:413 (onPtr מדלג על .h109-ui); src/game/h139/act3d.js:154",
+      "fix_he": "ב-act3d: כשנוגעת אצבע שנייה, לבטל את התפקיד של הראשונה ולהעביר את שתיהן לצביטה של הבמאי.",
+      "retest_he": "צביטה 300→60px בתחנה 1: המצלמה יוצאת, הזווית של הכורובטס לא משתנה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כפתור ימני בעכבר לא מסתכל סביב, הוא עובד כמו כפתור שמאלי",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:107-112 (claim בלי בדיקת e.button)" },
+        { "type": "still", "ref": "pc/04-right-drag.jpg" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר בכפתור ימני כדי להסתכל, והמכשיר זז לו או שלא קורה כלום. אין הסתכלות סביב במחשב בזמן העבודה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:107",
+      "fix_he": "ב-act3d: e.button===2 לא נתפס בידי המשחקון ועובר להסתכלות של הבמאי (lookCandidate).",
+      "retest_he": "גרירה בכפתור ימני בתחנה 1: המצלמה מסתובבת, הכורובטס לא זז, אחרי שחרור חוזרים לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין שום מקש במקלדת",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys: arrows/wasd/space/escape reacted=false" },
+        { "type": "code", "ref": "src/game/h139/act3d.js (אין keydown)" }
+      ],
+      "child_impact_he": "בן 13 במחשב מנסה חצים לכיוון ורווח לחותם, ושום דבר לא קורה. מרגיש כמו אפליקציית טלפון מוגדלת.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להוסיף ל-act3d מפת מקשים כללית: חצים לשמאל/ימין = גרירה שמאלית, חצים למעלה/למטה = סליידר, רווח/Enter = כפתור הפעולה (כאן החותם).",
+      "retest_he": "משחק מלא של רמה 1 במקלדת בלבד.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 3: 'מדידה שוב' משלמת שוב, בלי תקרה",
+      "dim": 16, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/m-seker.js:110-116 (remeasure מאפס locked ו-cross)" },
+        { "type": "code", "ref": "src/game/h140/m-seker.js:59 (נעילה = gain 40 בכל פעם)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (כל אירוע score הולך ל-X.hit ולניקוד הכללי)" }
+      ],
+      "child_impact_he": "ילד שמגלה שזה משתלם יכול לנעול כל תחנה בקצה הסימן, לפתוח את המעגל בכוונה ולמדוד תחנה תקינה שוב ושוב, ולקבל 40 בכל פעם. הטעות משתלמת יותר מהדיוק.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "במדידה חוזרת לא לשלם על הנעילה (או להחליף את הניקוד הישן של התחנה בחדש, לא להוסיף).",
+      "retest_he": "רמה 3: לפתוח את המעגל ולמדוד שוב 3 פעמים; הניקוד הכללי לא עולה מעל המקסימום של המשחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב העומק נפתר בלי מיומנות: המשחק מודיע בדיוק מתי לעצור",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h140/act-seker.js:132 (צליל, רטט 30 ושורה בקשר הנכון; אזהרה קשר לפני; משיכה יתרה מתוקנת בלי מחיר)" },
+        { "type": "code", "ref": "src/game/h140/m-seker.js:88 (pull מצטבר, מעלה מחזיר)" }
+      ],
+      "child_impact_he": "ברמות 2 ו-3 הילד מושך עד שהטלפון רוטט ולוחץ חותם. אין מה לקרוא בעולם ואין סיכון, אז זה לא מבחן.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להראות את המגע בעולם בלבד (החבל מתרפה, האנך נוגע) בלי צליל/שורה מיוחדים, ומשיכה יתרה שנחתמה נשארת טעות.",
+      "retest_he": "רמה 2: עומק נכון מושג רק מהסתכלות על האנך; אין אירוע שונה בקשר הנכון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מסך סיכום כחול מלא מנתק מהעולם בסוף",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/14-play-end.jpg" },
+        { "type": "still", "ref": "pc/15-after-end.jpg" }
+      ],
+      "child_impact_he": "רגע הסיפוק הוא מסך כחול עם דמות על במה, לא קו הסקר שנשאר על ההר. הקשר לעולם נקטע (כלל 19).",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/base141/ui.js:440 summary()",
+      "fix_he": "כרטיס סיכום קטן בצד, והעולם עם היתדות שנשארו גלוי מאחוריו.",
+      "retest_he": "צילום אחרי הסיום: לפחות 60% מהמסך הוא העולם עם ארבע היתדות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המוט של התחנה עובר דרך אמצע הקורה",
+      "dim": 10, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "still", "ref": "phone/19-burst-hit-1.jpg" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:70,179 (מוט ב-p1, הכורובטס מוצב ב-p1)" }
+      ],
+      "child_impact_he": "מקל חודר דרך השולחן. נראה כמו באג ולא כמו כלי מדידה.",
+      "systemic": false, "layer": "world",
+      "shared_code": null,
+      "fix_he": "להזיז את המוט של התחנה הנוכחית הצידה או להסתיר אותו בזמן שהכורובטס עליה.",
+      "retest_he": "צילומי תחנה 1 עד 4: אין חפץ שחודר לקורה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ביטול מגע של המערכת מפעיל את החותם או את מכסה התעלה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:157 (pointercancel → up)" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:114-116" }
+      ],
+      "child_impact_he": "שיחה נכנסת או מחוות מערכת באמצע נגיעה בחותם עלולה לחתום בלי שהילד רצה.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:157",
+      "fix_he": "ב-pointercancel לנקות את האצבע ולקרוא ל-def.cancel, לא ל-up.",
+      "retest_he": "touchCancel על החותם אחרי נעילה: התחנה לא נחתמת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "זום חלקי בגלגלת עוצר את המשחקון, אין כפתור חזרה גלוי",
+      "dim": 6, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg ('המשחק ממתין • התקרבו כדי להמשיך')" },
+        { "type": "measure", "ref": "profiles.pc.controls.probes[0].after.look.play=false, backWayShown=null" }
+      ],
+      "child_impact_he": "כמה סיבובי גלגלת והמשחק נעצר. הילד צריך לנחש לגלגל חזרה. כלל 66 אומר שהמשחקון ממשיך כשהמצלמה קצת בחוץ.",
+      "systemic": true, "layer": "camera",
+      "shared_code": "src/game/h109/director.js:390 (wheel), zone5",
+      "fix_he": "להשאיר את המשחק פעיל עד u≈0.8 ולהציג '↩ מבט רגיל' בכל מצב עצירה.",
+      "retest_he": "3 ו-5 סיבובי גלגלת: אפשר לנעול תחנה; בעצירה יש כפתור חזרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי: 846 אלף משולשים בטלפון, 1.68 מיליון במחשב",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.load[0].triangles=846200, calls=75" },
+        { "type": "measure", "ref": "profiles.pc.load[0].triangles=1683886, calls=135" },
+        { "type": "code", "ref": "src/game/h140/act-seker.js:217 (A.mat עם JSON.stringify לארבעה דגלים בכל פריים)" }
+      ],
+      "child_impact_he": "לא ידוע. זה מעל תקציב 500 אלף לטלפון, ואולי יאט בטלפון זול. רוב העומס מהעולם ולא מהמשחקון.",
+      "systemic": true, "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק בטלפון אמיתי; אם יש האטה, LOD לעיר ולהר. במשחקון: לעדכן את חומר הדגל רק כשהמצב משתנה.",
+      "retest_he": "FPS בטלפון אנדרואיד בינוני בתחנה 1.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הניקוי בסוף עובד: הכורובטס יורד עם המשחקון, והיתד והדגל של כל תחנה נשארים בעולם (pc/26 מול pc/27, world0.js:142). הגלגלת יוצאת וחוזרת בלי לאבד מצב.",
+    "worst": "במגע הצביטה מסובבת את הכלי במקום לעשות זום. במחשב אין כפתור ימני ואין מקלדת. ברמה 3 אפשר לצבור נקודות בלי סוף ב'מדידה שוב'.",
+    "prototype": "פריסת מגע של טלפון (סליידר אנכי וכפתור חותם בפינה) גם במסך 1600; מסך סיכום כחול מנותק; מוט שחודר לקורה.",
+    "needs_live": [
+      "האם החבל, הכד ושלוש היציאות של רמה 3 נכנסים לפריים במסך 800×360",
+      "המסגור הסופי של המשיכה לאחור (הרצף נגמר אחרי 0.7 שנ')",
+      "קצב ועומס בטלפון אמיתי (846 אלף משולשים)",
+      "האם הכורובטס צף או חודר לקרקע בתחנות מדרון ושפת גיא",
+      "טעינה מחדש בלי hash: האם היתדות נשארות"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "מדידת העומק בחבל קשרים מסומנת בקוד 'הרחבה של המשחק: המחשה', אבל במשחק היא לא מסומנת כהמחשה",
+      "rule_or_source": "כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'; src/game/h140/m-seker.js:3-4",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "משחקון מדידה בעולם עם ניקוי טוב בסוף ושמירה של היתדות. השליטה במחשב ובמצלמה חלשה: אין כפתור ימני ואין מקלדת, והצביטה בטלפון מסובבת את הכלי במקום לעשות זום (S1). ברמה 3 אפשר לצבור נקודות בלי סוף ב'מדידה שוב', ושלב העומק נפתר לפי רטט."
+}

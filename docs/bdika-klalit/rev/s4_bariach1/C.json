@@ -1,0 +1,224 @@
+{
+  "row": "s4:bariach1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "pass", "evidence": "code:src/game/h144/m-bariach.js:56 (גובה בית הפינים מול סבולת 16/32) ; code:src/game/h144/m-bariach.js:67 (כנף פתוחה עוצרת את הנגר)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "fail", "evidence": "still:pc/02-ready.jpg (חלון עגול עם פס בז' ונקודה שחורה, שורה 'פי הכיס כולו, ואז יתדות'; לא ברור שזה מבט דרך בית הפינים אל הכיס) — guess לגבי הבנת ילד" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h144/act-bariach.js:190-191 (קו הפיח והיתד מצוירים באותו קנה מידה לפני הקביעה: התאמה ויזואלית, לא הסקה) ; measure:profiles.pc.play.scriptLog end pts 120/120 perfect בניסיון ראשון" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess: אחרי טעות ביתד מחליפים יתד במקום (m-bariach.js:105-110), אבל חזרה על כל המשחקון עוברת דרך תוכנית השלב (plan4.js:52)" },
+        { "test_he": "אין חזרות מיותרות / אין הקשה סתמית שמתקדמת", "result": "fail", "evidence": "code:src/game/h144/m-bariach.js:141-158 (10 הקשות רצופות על טבעת מהבהבת: נעילת ניסיון ופתיחת השער) ; code:src/game/h144/m-bariach.js:173 (רמה 3: 7 הקשות לתליית מפתחות)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "unknown", "evidence": "needs_live" }
+      ]
+    },
+    "2": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "pass", "evidence": "measure:profiles.pc.eventLog.inputs[1].firstFeedback.dGameMs=0 (צליל wedge) ; dWallMs state change 90" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h139/act3d.js:108 (חסימה רק עד נחיתת המצלמה 1.05 ש')" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (X.hit + X.quick + צליל) ; still:pc/07-hit.jpg" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (quick 'מדויק!' רק בזהב) ; measure:profiles.pc.play.events grade perfect/good" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/18-burst-end-1.jpg ; measure:profiles.pc.play.events 'perfect screen' רק ב-end" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "pass", "evidence": "still:pc/08-burst-hit-1.jpg..pc/15-burst-hit-8.jpg (הזוהר על בית הפינים שכבר נקבע; החפץ הפעיל הבא הוא ראש הנגר משמאל למטה)" },
+        { "test_he": "כל טקסט פידבק תקין", "result": "fail", "evidence": "still:pc/17-play-end.jpg 'השער נפתח: undefined' ; code:src/game/h144/act-bariach.js:169" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי אמין", "result": "fail", "evidence": "code:src/game/h144/act-bariach.js:182-200 (המפתח, היתדות והפינים מצוירים כמלבנים דו־ממדיים על קנבס) ; code:src/game/h144/act-bariach.js:37-40 (נגר, תושבת, כיס, טבלה = BoxGeometry) ; still:pc/02-ready.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים בחומר", "result": "fail", "evidence": "code:src/game/h144/world4.js:32-34 (צבע אחיד עם flatShading, בלי טקסטורה) ; still:pc/17-play-end.jpg (תושבת האבן קובייה בז' חלקה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/02-ready.jpg (הנגר: קורה מלבנית חלקה על הרצפה; בית הפינים: קופסה) ; code:src/game/h144/world4.js:61,113" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/02-ready.jpg (שער בשתי כנפיים מזוהה)" },
+        { "test_he": "דמויות בתנוחת עבודה ליד החפץ ואנימציית עבודה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:163 (X.kohen(false)) ; still:pc/07-hit.jpg (אין אף דמות ליד השער)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (קוד)", "result": "pass", "evidence": "code:src/game/h144/m-bariach.js:34 (פין 1 / 3 / 2) ; code:src/game/h144/act-bariach.js:32 (רמה 2: שתי כנפיים עלולות להיות פתוחות) ; code:src/game/h144/m-bariach.js:161-176 (רמה 3: מפתח עיוור, טבלה וסדר)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h144/act-bariach.js:104-107 (יד־רמז וטבעת מהבהבת בכל הרמות; קווי הפיח גלויים גם ברמה 2)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "needs_live" }
+      ]
+    },
+    "11": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h144/act-bariach.js:48-66 (wedge / wood / stone / tap לפי החלק)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "code:src/game/h139/act3d.js:80 (good) ; code:src/game/h109/director.js:888 (טינג עולה ב-quick)" },
+        { "test_he": "צליל ייחודי לטעות", "result": "fail", "evidence": "code:src/game/h144/act-bariach.js:148,152,154 (thud לכל טעות) וגם :156 (אותו thud להצלחת הנעילה) ; code:src/game/h139/act3d.js:30 (אין קול משלו ב-VOICE)" },
+        { "test_he": "צליל סיום", "result": "pass", "evidence": "code:src/game/h144/act-bariach.js:96 (tier)" },
+        { "test_he": "אין הצטברות", "result": "unknown", "evidence": "code:src/game/h144/act-bariach.js:150,153 (setTimeout לכל פין; עוצמה דורשת בדיקה חיה)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h144/plan4.js:52 (רמה B אחרי 3 ביקורים או 3 כוכבים)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h144/world4.js:113,158 (הנגר והבית נשארים בשער שננעל) ; still:pc/26-end.jpg" },
+        { "test_he": "רואים שיפור / שיא אישי", "result": "fail", "evidence": "guess: אין שיא אישי למשחקון; המפתח שנבנה (M.out) לא נראה בעולם — code:src/game/h144/m-bariach.js:182" },
+        { "test_he": "החוויה לא זהה בביקור חוזר", "result": "pass", "evidence": "code:src/game/h144/act-bariach.js:27 (זרע לפי מספר הביקור: כתפיים וכנף פתוחה משתנות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המנעול, המפתח והפינים הם ציור דו־ממדי בחלון עגול, לא חפץ תלת־ממדי",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:182-200 (drawKey: fillRect למפתח, ליתדות ולפינים)" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:174-181 (drawSight: מלבנים ועיגול)" },
+        { "type": "still", "ref": "pc/02-ready.jpg" }
+      ],
+      "child_impact_he": "לב המשחקון הוא לבנות מפתח, אבל הילד לא רואה מפתח. הוא מזיז מלבנים חומים מול קו שחור. זה נראה כמו מסך הגדרות, לא כמו מנעול עתיק.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h144/act4.js:54 (loupe)",
+      "fix_he": "לבנות את בית הפינים, הפינים והמפתח כמודל תלת־ממדי שנחתך לרוחב (מבט חתך), במצלמת מקרו קצרה. הפיח, היתדות והעלייה של הפינים קורים על המודל.",
+      "retest_he": "צילום שלב המפתח ברמה 1 ו-2 בטלפון ובמחשב: רואים מפתח עץ עם יתדות ופינים בנפח.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הנגר, התושבת, הכיס ובית הפינים הם קופסאות חלקות בצבע אחד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:37-40" },
+        { "type": "code", "ref": "src/game/h144/world4.js:32-34,61,113" },
+        { "type": "still", "ref": "pc/17-play-end.jpg" }
+      ],
+      "child_impact_he": "קורת ארז באורך 13 אמה נראית כמו קרש צבוע. תושבת האבן היא קובייה בז' בלי סימני סיתות. אין תחושה של משקל או של חומר.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h139/act3d.js:54 (A.box)",
+      "fix_he": "נגר עם סיבי עץ, קצוות מעובדים וחבל; תושבת וכיס מאבן מסותתת; בית פינים עם מכסה צד וחור מפתח.",
+      "retest_he": "צילום 02-ready ו-17-play-end: כל חפץ מזוהה לפי החומר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין דמות שעובדת בשער: הכהן מוסתר ואין עוזרים",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h139/act3d.js:163" },
+        { "type": "still", "ref": "pc/07-hit.jpg" },
+        { "type": "still", "ref": "pc/16-play-early.jpg" }
+      ],
+      "child_impact_he": "דלת ענקית נפתחת ונסגרת לבד. אף אחד לא מרים קורה של 13 אמה.",
+      "systemic": true, "layer": "world", "shared_code": "src/game/h139/act3d.js:163",
+      "fix_he": "שני לויים בצד הכנפיים שדוחפים, מרימים את ראש הנגר ומחזיקים את המפתח, באנימציה לפי השלב.",
+      "retest_he": "צילומי מוכן, פגיעה וסוף: דמות בתנוחת עבודה ליד החפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חצי מהמשחקון הוא הקשות על טבעת מהבהבת: 10 צעדי נעילה ופתיחה בלי מיומנות",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/m-bariach.js:141-158 (TLOCK, OPEN)" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:64,79-82,107" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: 10 צעדי tlock/open" }
+      ],
+      "child_impact_he": "אחרי שהמפתח עבד, הילד מקיש 10 פעמים איפה שהיד מראה. אין טעות אפשרית ואין החלטה. זה מרגיש כמו לעבור על רשימה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לקצר לשלוש פעולות עם מחווה אמיתית: לסובב את המפתח (גרירה), למשוך את הנגר החוצה (גרירה עם משקל), לדחוף כנף. או לתת לילד לסדר את הצעדים בעצמו, כמו ברמה 3.",
+      "retest_he": "ספירת הקשות שאין בהן אפשרות טעות: לא יותר מאחת בכל משחקון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בניית המפתח ברמה 1 היא התאמת גובה גלויה, לא חידה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:190-191 (קו הפיח והיתד באותו קנה מידה לפני הקביעה)" },
+        { "type": "code", "ref": "src/game/h144/m-bariach.js:34 (רמה 1: פין אחד, 5 אורכים)" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog end perfect=true pts 120/120" }
+      ],
+      "child_impact_he": "הילד רואה קו שחור ובוחר את היתד שמגיע אליו. בחירה אחת מחמש, והתשובה גלויה. אין רגע של 'הבנתי איך המנעול עובד'.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "כבר ברמה 1 להראות את הפין עולה תוך כדי (לא רק התאמה לקו). ברמה 2 להסתיר חלק מקווי הפיח ולתת לילד להסיק מספירת הקליקים, כמו ברמה 3.",
+      "retest_he": "קריאת קוד ובדיקה חיה: האם ילד פותר בלי לנסות את המפתח פעם אחת.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הרמת ראש הנגר היא גרירה של 120 נקודות למעלה בלי אפשרות לטעות",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/m-bariach.js:62" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:71" }
+      ],
+      "child_impact_he": "צעד שאין בו כלום: גוררים למעלה והוא עולה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לתת משקל: הקורה כבדה, צריך גרירה רציפה ואם עוזבים באמצע היא נופלת חזרה; או לאחד עם צעד ההחלקה.",
+      "retest_he": "בדיקה חיה של תחושת המשקל.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בסוף המשחקון מופיע 'השער נפתח: undefined'",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/17-play-end.jpg" },
+        { "type": "still", "ref": "phone/15-play-end.jpg" },
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:169 (OP_LBL[M.openStep()] אחרי seq=5)" }
+      ],
+      "child_impact_he": "ברגע הניצחון הילד קורא מילה באנגלית שלא מובנת. זה נראה שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "כשהמשחקון נגמר לא לקרוא ל-hintOf, או להציג 'השער נפתח' בלי המשך.",
+      "retest_he": "צילום play-end בשני הפרופילים: אין undefined.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אותו צליל 'thud' לכל טעות וגם לנעילה שהצליחה; אין קול משלו למשחקון",
+      "dim": 11, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:148,152,154,156" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:30,80,91 (VOICE בלי bariach: good/crack כלליים)" }
+      ],
+      "child_impact_he": "הילד לא שומע את ההבדל בין 'המפתח ארוך מדי', 'פין לא עלה' ו'נעלת נכון'. אין צליל של מנעול עץ: קליק של פין, חריקה של נגר.",
+      "systemic": true, "layer": "sound", "shared_code": "src/game/h139/act3d.js:30",
+      "fix_he": "קול משלו: קליק עץ לכל פין שעולה, חריקה כשהנגר נתקע, נקישה עמומה למפתח שלא נכנס, ונקישה סוגרת להצלחת הנעילה.",
+      "retest_he": "קריאת קוד: לכל אירוע טעות צליל שונה מאירועי ההצלחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות: יד־רמז, טבעת מהבהבת וקווי פיח גלויים גם ברמה 2",
+      "dim": 8, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:104-107,190" }
+      ],
+      "child_impact_he": "ברמה 2 הילד עדיין מובל צעד אחר צעד, ולכן הקושי עולה רק במספר הפינים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 2: בלי יד־רמז אחרי ביקור ראשון, טבעת רק אחרי המתנה, וכנף פתוחה בלי סימון עד שהנגר נתקע.",
+      "retest_he": "צילומי רמה 2 ו-3 (לא צולמו בהרצה הזו).",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי חגיגות ברצף כשהמפתח עובד",
+      "dim": 2, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h144/act-bariach.js:145" },
+        { "type": "measure", "ref": "profiles.pc.play.events: good ב-15444, perfect ב-15954" }
+      ],
+      "child_impact_he": "שני הבזקים בחצי שנייה על אותו רגע; קשה להבין מה מהם היה ה'מדויק'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בקליק של כל הפינים: רק צליל ורטט; החגיגה רק בשחרור הנגר.",
+      "retest_he": "רצף פריימים סביב שחרור הנגר.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון המכני עשיר: כנף פתוחה כאצבע שעוצרת את הנגר, ומנעול פינים שבו אורך היתד קובע. רמה 3 (מפתח עיוור שנבדק לפי מספר הקליקים) היא חידה אמיתית.",
+    "worst": "המנעול והמפתח, לב המשחקון, הם מלבנים דו־ממדיים בחלון עגול, וחצי מהזמן הוא הקשות על טבעת מהבהבת.",
+    "prototype": "קופסאות חלקות לנגר, לתושבת, לכיס ולבית הפינים; אין דמויות; החלון העגול עם פס ונקודה; 'undefined' בסוף.",
+    "needs_live": ["האם ילד מבין מהחלון העגול שהוא מכוון את בית הפינים מול הכיס", "האם ילד מזהה כנף פתוחה כאצבע לפני שהנגר נתקע", "תחושת משקל בהרמת הנגר ובהחלקתו", "עוצמת הצלילים והצטברות קליקי הפינים", "רמות 2 ו-3 לא צולמו: צריך צילום ומשחק חי", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [
+    { "claim_he": "הקוד מייחס את 'נגר הנגרר נועלים בו במקדש' לעירובין י, יא; ייתכן שהמשנה היא עירובין י, י", "rule_or_source": "כלל 37: כל טענה עם מקור, ובדיקת הלשון במקור עצמו (src/game/h144/m-bariach.js:2)", "verified": false },
+    { "claim_he": "מנעול פינים מעץ ושהמפתח נדרש גם לנעילה הם המחשה ובחירת עיצוב, לא מקור; צריך לסמן 'המחשה' במשחק", "rule_or_source": "כלל 37: מה שאין לו מקור מסומן 'המחשה' (m-bariach.js:18)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה בנויה על רעיון טוב, אבל ברמה 1 היא בעיקר התאמה גלויה ורצף הקשות מודרך. האמנות לא עומדת ברף: המנעול והמפתח מצוירים בדו־ממד, השאר קופסאות חלקות, ואין דמויות עובדות. בסוף מופיע 'undefined', וחסר צליל טעות ייחודי."
+}

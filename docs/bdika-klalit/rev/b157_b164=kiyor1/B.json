@@ -1,0 +1,245 @@
+{
+  "row": "b157:b164=kiyor1",
+  "reviewer": "B",
+  "itemType": "shift",
+  "scores": {
+    "5": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר עובדת בצורה צפויה", "result": "fail", "evidence": "code:src/game/h157/m-kiyor.js:82 (הרחצה מתחילה רק כששתי הידיים נעולות ושני האגודלים לוחצים יחד) + code:src/game/h139/act3d.js:106-116 (עכבר = אצבע אחת, אין מיפוי כפתור ימני ליד ימין)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (במצב הליכה אל התחנה); בתוך המשחקון הקוד כן מטפל בגלגלת: code:src/game/h109/director.js:390-398 (לא נבדק ברובוט)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h157/act-kiyor.js:48-56 (לחיצה ימנית בתוך המשחקון נתפסת כיד, לא כמבט) + code:src/game/h109/director.js:346 (שכבת h109-ui מדלגת על המבט)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space moved=0 reacted=false; אין מאזין מקשים ב-act-kiyor.js או act3d.js" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/07-play-early.jpg (במחשב כתוב 'שני האגודלים' ושתי ידיים בפינות המסך כמו בטלפון)" }
+      ]
+    },
+    "6": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה (גלגלת, צביטה) וחזרה לעבודה בלי לאבד מצב", "result": "fail", "evidence": "measure:profiles.pc.controls.zoomOutWorks=false (הליכה); code:src/game/h109/director.js:352-399 (בתוך המשחקון גלגלת למבט על וחזרה ב-Esc/כפתור: לא נבדק); צביטה בתוך משחקון חסומה בשכבת act3d: code:src/game/h139/act3d.js:154 + shared.md §2" },
+        { "test_he": "אחרי זום או סיבוב המטרה בפריים, המצלמה לא תקועה ולא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/07-play-early.jpg ו-pc/10-hit.jpg (פלג הגוף התחתון של הכוהן מוסתר בידי המדרגה); בדיקה אחרי זום בתוך המשחקון לא צולמה" },
+        { "test_he": "החפץ הפעיל בגודל שמאפשר לזהות את נקודת המגע, והכוהן לא מסתיר", "result": "pass", "evidence": "still:pc/07-play-early.jpg (טבעות הרגליים כ-100px בברור; רדיוס נעילה 48dp code:src/game/h157/m-kiyor.js:15). הערה: הטבעות על הרצפה ליד הכוהן ולא על כפות רגליו" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h157/act-kiyor.js:43 (זווית קבועה SB.kiyor.cam); measure:profiles.pc.stills 07-10 cam.pos זהה [-41,24,31]" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "fail", "evidence": "measure:profiles.pc.stills pc/12-burst-hit-2.jpg cam.dist 23.26→27.77 בלבד: חזרה למצלמת ההליכה, לא משיכה שמראה תוצאה; still:pc/13-end-budget.jpg" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה", "result": "na", "evidence": "code:src/game/h157/act-kiyor.js:64-65 (אין פיזיקה: נעילה לפי מרחק על המסך)" },
+        { "test_he": "אין ריחוף ואין שקיעה", "result": "fail", "evidence": "code:src/game/h157/act-kiyor.js:85 (kohen.position.y = FL - 0.3*bend והדמות כולה מוטה סביב כפות הרגליים) + still:pc/10-hit.jpg (הכוהן נראה שקוע במדרגה עד המותניים)" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: אין חפץ כבד; ההתכופפות אוטומטית 0.6 ש' (m-kiyor.js:15) — דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "pass", "evidence": "code:src/game/h157/m-kiyor.js:38-44,82-99 (נעילה רק בתוך 48dp, הניקוד פעם אחת ב-finishWash, done פעם אחת); code:src/game/h157/kit157.js:78 + act3d.js:100 (סיום כפול חסום)" },
+        { "test_he": "המים מגיעים אל הכוהן (אמינות פיזית של הפעולה)", "result": "fail", "evidence": "code:src/game/h157/act-kiyor.js:36 (הזרם ב-x=-61.3) מול code:src/game/world/grid.js:2274 (עמדת הכוהן x=-57): הזרם נגמר כ-4 יחידות מהכוהן; still:pc/10-hit.jpg ('המים זורמים' ואין זרם ליד הכוהן)" }
+      ]
+    },
+    "12": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/world/grid.js:2274 (BOOK.sB.kiyor בכתובת קבועה); still:pc/01-open.jpg ו-pc/13-end-budget.jpg (אותו כיור בעולם)" },
+        { "test_he": "מה שנבנה נשאר ונראה מהזום ואחרי טעינה", "result": "na", "evidence": "תחנת משמרת: לא נבנה דבר; התוצאה נשמרת: code:src/game/h157/plan157.js:94-96 (plays/best)" },
+        { "test_he": "הכלים והפיגומים יורדים בסוף (כלל 69)", "result": "pass", "evidence": "code:src/game/h139/act3d.js:180-186 (הקבוצה A.G עם הלפידים, הזרם והקערה מוסרת); still:pc/13-end-budget.jpg (אין לפידי המשחקון, הכיור נשאר). המסגרת והשרשראות מעל הכיור הן מבנה קבוע של העולם (grid.js:1895)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h157/act-kiyor.js:91-92 + kit157.js:74 (שמירת ביניים רק ברמה 2 ו-3); meta.v2.errors 'edge cases skipped' — לא נבדק" },
+        { "test_he": "אין תגמול כפול", "result": "pass", "evidence": "code:src/game/h157/plan157.js:90,104 (שמירת הביניים נמחקת בסיום); act-kiyor.js:41 (חגיגת 'הכיור שבנית' פעם אחת לפי firstUse)" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "still:pc/12-burst-hit-2.jpg (350ms אחרי הפגיעה כבר מצלמת הליכה; אי אפשר לשפוט רציפות בלי GPU)" }
+      ]
+    },
+    "16": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]; profiles.phone.consoleErrors=[]" },
+        { "test_he": "אין מצב שבור או תקוע", "result": "fail", "evidence": "code:src/game/h157/m-kiyor.js:46-53,82 + act-kiyor.js:71-74: בעכבר כל שחרור מוריד את האגודל (down=false), ושתי הידיים לא יכולות להיות לחוצות יחד; המשחקון נשאר בשלב hands לנצח, בלי טיימר ובלי מוצא. measure:profiles.pc.play.inputCount=0 (הרובוט הגיע לסוף רק בקריאות למודל)" },
+        { "test_he": "הקשות מהירות לא נותנות ניקוד כפול", "result": "pass", "evidence": "code:src/game/h157/m-kiyor.js:40 (יד נעולה מחזירה true בלי ניקוד), :96-98 (ניקוד אחד וסיום)" },
+        { "test_he": "רענון באמצע וכניסה חוזרת לא שוברים", "result": "unknown", "evidence": "measure:meta.v2.errors='edge cases skipped: row time budget'" },
+        { "test_he": "יציאה מהירה לא משאירה אירוע תלוי", "result": "fail", "evidence": "code:src/game/h157/act-kiyor.js:41 (setTimeout 1200ms ל-X.perfect לא מבוטל ב-dispose :125)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "במחשב עם עכבר אי אפשר לסיים את המשחקון: צריך שתי ידיים לחוצות בבת אחת",
+      "dim": 5,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/m-kiyor.js:82 (both = L.locked && R.locked && L.down && R.down)" },
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:71-74 (שחרור מוריד את האגודל)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:106-116 (מצביע אחד לעכבר; אין מיפוי כפתור ימני ליד ימין כמו ב-h139/kit.js:100)" },
+        { "type": "still", "ref": "pc/07-play-early.jpg (במחשב כתוב 'שני האגודלים')" },
+        { "type": "measure", "ref": "profiles.pc.play.inputCount=0, internalCalls=true (הסוף במחשב הושג רק בקריאות למודל)" }
+      ],
+      "child_impact_he": "ילד במחשב גורר יד שמאל לרגל, היא ננעלת, גורר יד ימין והיא ננעלת, ואז שום דבר לא קורה. אין רמז, אין טיימר, אין יציאה. כל שלוש הרמות נגמרות בשלב הידיים, ולכן גם משמרת הלימוד הראשונה (סיור, כיור, עולה) נתקעת.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "בשכבת act3d: לעכבר, יד שננעלה נחשבת 'מוחזקת' (או כפתור ימני = יד ימין, או רווח = מחזיקים), ושורת הוראה נפרדת למחשב. לבדוק כל תחנה שדורשת שתי אצבעות בו בזמן.",
+      "retest_he": "במחשב בעכבר בלבד, בלי קריאות למודל: לסיים את רמות 1, 2 ו-3 ולראות 'ידיים ורגליים קדושות'.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשמרת כולה נחסמת במחשב כי התחנה לא נגמרת",
+      "dim": 16,
+      "severity": "S0",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/plan157.js:24,107 (learn1 = siyur, kiyor, olah; s.i עולה רק כשהתחנה הסתיימה)" },
+        { "type": "code", "ref": "src/game/h157/m-kiyor.js:82" }
+      ],
+      "child_impact_he": "ילד שמשחק במחשב לא יכול לעבור את משמרת הלימוד הראשונה, ולכן לא נפתחים לו התפקידים הבאים בשלב ב.",
+      "systemic": true,
+      "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:106",
+      "fix_he": "אותו תיקון כמו בממצא הקודם; בנוסף, מוצא ברור ('דלג' או 'חזרה') שאינו משאיר את המשמרת תקועה.",
+      "retest_he": "משמרת לימוד 1 שלמה במחשב בעכבר, עד סיכום המשמרת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה ימנית וגרירה בתוך המשחקון מזיזות יד במקום להסתכל סביב",
+      "dim": 5,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:48-56 (claim לא בודק f.button)" },
+        { "type": "code", "ref": "src/game/h109/director.js:346 (hudEl: שכבת h109-ui לא מקבלת מבט)" },
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }
+      ],
+      "child_impact_he": "שחקן מחשב שמנסה להסתכל סביב עם הכפתור הימני תופס בטעות יד וגורם ל'היד לא על הרגל: עוד פעם' ולתיקון שמוריד ניקוד.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/h139/act3d.js:107-113",
+      "fix_he": "ב-act3d: כפתור ימני של עכבר עובר למבט של הבמאי (lookStart) ולא ל-claim של המשחקון.",
+      "retest_he": "בתוך המשחקון: גרירה בכפתור ימני מזיזה את המצלמה, אין תפריט דפדפן, ואין שינוי במצב הידיים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין זום בגלגלת בדרך אל התחנה, ואין מקלדת",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.zoomOutWorks=false; keys arrows/wasd moved=0" },
+        { "type": "still", "ref": "pc/03-wheel-out.jpg (זהה ל-02-ready)" },
+        { "type": "code", "ref": "src/game/h109/director.js:390-391 (הגלגלת פועלת רק כשיש act)" }
+      ],
+      "child_impact_he": "במחשב הגלגלת לא עושה כלום בזמן ההליכה לכיור, וחצים או WASD לא מזיזים את הכוהן. נראה כמו אפליקציה של טלפון.",
+      "systemic": true,
+      "layer": "camera",
+      "shared_code": "src/game/twin.js:11 / src/main.js:509 (shared.md §2)",
+      "fix_he": "גלגלת בהליכה מפעילה את אותו מבט-על; מקשי חצים ו-WASD להליכה.",
+      "retest_he": "במחשב במצב הליכה: גלגלת אחורה מרחיקה, קדימה מחזירה; WASD מזיז את הכוהן.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הכוהן שוקע ברצפה ונוטה כמו קרש בזמן ההתכופפות",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:85 (children[0].rotation.x = -0.5*bend; position.y = FL - 0.3*bend)" },
+        { "type": "still", "ref": "pc/10-hit.jpg" }
+      ],
+      "child_impact_he": "ברגע הרחצה הכוהן נראה תקוע בתוך המדרגה עד המותניים, בדיוק ברגע שאמור להיות השיא.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "לא להוריד את הדמות מתחת לרצפה; להשתמש באנימציית התכופפות של הדמות במקום הטיה של כל הגוף.",
+      "retest_he": "צילום ברגע wash מזווית המשחקון ומהצד: כפות הרגליים על הרצפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המים 'זורמים' רחוק מהכוהן: הזרם לא מגיע לידיים",
+      "dim": 10,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:36 (stream ב-SB.kiyor.x+2.2)" },
+        { "type": "code", "ref": "src/game/world/grid.js:2274 (stand x=-57, kiyor x=-63.5)" },
+        { "type": "still", "ref": "pc/10-hit.jpg" }
+      ],
+      "child_impact_he": "כתוב 'המים זורמים. לא להרים אגודל' אבל לא רואים מים על הידיים והרגליים. הילד לא רואה את הקשר בין מה שהוא מחזיק לבין הרחצה.",
+      "systemic": false,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "להעמיד את הכוהן מתחת לדד, או למשוך את הזרם מהדד אל הידיים, עם התזה על הרגליים.",
+      "retest_he": "צילום בשלב wash: הזרם נוגע בידיים ובכפות הרגליים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המדרגה מסתירה את פלג הגוף התחתון של הכוהן, והטבעות אינן על הרגליים",
+      "dim": 6,
+      "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:27 (טבעות ב-stand.x-0.2, z±1.0)" }
+      ],
+      "child_impact_he": "המשימה היא 'יד על הרגל', אבל את הרגליים לא רואים; הילד מכוון לעיגולים על הרצפה ולא לגוף של הכוהן.",
+      "systemic": false,
+      "layer": "camera",
+      "shared_code": null,
+      "fix_he": "להוריד את המצלמה או להזיז את העמדה כך שהכוהן שלם בפריים, ולעגן את הטבעות לעצמות הרגליים של הדמות.",
+      "retest_he": "צילום פתיחה במחשב ובטלפון: הכוהן שלם וכל טבעת על כף רגל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "לחיצה מחדש על צד נעול מקפיצה את היד מהרגל",
+      "dim": 10,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:53-55 (hand[side] נדרס גם כשהיד נעולה), :62 (move לא מחזיר אותה)" }
+      ],
+      "child_impact_he": "ילד שהרים אגודל ומחזיר אותו רואה את היד הנעולה קופצת אל האגודל, רחוק מהרגל, למרות שהיא עדיין 'ננעלה'.",
+      "systemic": false,
+      "layer": "input",
+      "shared_code": null,
+      "fix_he": "כשהיד נעולה, לצייר אותה תמיד על הרגל.",
+      "retest_he": "לנעול יד, להרים, ללחוץ שוב בצד אחר של אותו חצי מסך: היד נשארת על הרגל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חגיגת 'הכיור שבנית' בטיימר שלא מבוטל",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h157/act-kiyor.js:41 (setTimeout 1200), :125 (dispose לא מבטל)" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.sounds levelUp+stamp ב-tGame 37387 לפני כל פעולה" }
+      ],
+      "child_impact_he": "מי שיוצא מיד אחרי הכניסה יקבל חותמת וחגיגה כשהוא כבר בעולם.",
+      "systemic": false,
+      "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "לשמור את הטיימר ולבטל אותו ב-dispose, או להפעיל אותו מתוך frame.",
+      "retest_he": "כניסה ויציאה מיידית: אין חגיגה אחרי היציאה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עומס סטטי גבוה מאוד במשחקון",
+      "dim": 16,
+      "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load play-mid calls=980 triangles=2166764 (ready: 263 / 2353224)" },
+        { "type": "measure", "ref": "profiles.phone.load play-mid calls=517 sceneCalls=503 triangles=1089134" }
+      ],
+      "child_impact_he": "בטלפון ביתי פי 1.7 מתקציב קריאות הציור ופי 2 מתקציב המשולשים; עלול לגמגם. לא הוכח בלי מכשיר.",
+      "systemic": true,
+      "layer": "world",
+      "shared_code": null,
+      "fix_he": "לבדוק למה קריאות הציור קופצות מ-130 ל-490 בכניסה למשחקון (צל, לפידים עם PointLight, מצלמה קרובה), ולהוריד עולם מחוץ לפריים.",
+      "retest_he": "renderer.info באמצע המשחקון בטלפון: עד 300 קריאות ועד 500 אלף משולשים, ו-FPS במכשיר אמיתי.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הכללים במודל נקיים: אין טיימר, ניקוד ניתן פעם אחת, אין עקיפה שנותנת נקודות בלי לנעול את הידיים, ושמירת הביניים נמחקת בסוף. בסוף המשחקון הלפידים והזרם יורדים והכיור נשאר בעולם.",
+    "worst": "במחשב בעכבר אי אפשר לסיים: צריך שתי ידיים לחוצות יחד, ולעכבר יש מצביע אחד. המשחקון והמשמרת נתקעים בלי הסבר.",
+    "prototype": "הכוהן מוטה כמו קרש ושוקע במדרגה, הזרם לא מגיע אליו, הרגליים מוסתרות והטבעות על הרצפה, ובמחשב מופיעים 'אגודלים' וידיים בפינות כמו בטלפון.",
+    "needs_live": [
+      "האם החזקה של שני אגודלים נוחה בטלפון אמיתי ולא מתנגשת עם מחוות מערכת",
+      "FPS בטלפון בעומס 500 קריאות ציור ומיליון משולשים",
+      "גלגלת בתוך המשחקון: מבט על וחזרה לעבודה בלי לאבד ידיים נעולות",
+      "רענון באמצע רמה 2 ו-3 וכניסה חוזרת (לא צולם)",
+      "רמות 2 ו-3 בעכבר (גלגל המוכני והדדים) עד שלב הידיים"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "תחנת משמרת שבמחשב בעכבר אינה ניתנת לסיום: הרחצה דורשת שתי ידיים לחוצות בבת אחת, ולעכבר אין דרך לעשות זאת (S0, שכבת הקלט act3d). מעבר לכך אין מבט בכפתור ימני, אין זום בהליכה ואין מקלדת, והכוהן שוקע במדרגה בזמן שהזרם לא מגיע אליו. לא מאושר."
+}

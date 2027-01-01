@@ -1,0 +1,210 @@
+{
+  "row": "s14:hakzaa1",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי: כיוון (איזו ידית), עומק, מהירות, מספר מעברים; התוצאה משתנה (קרע, שבב שבור, זהב/טוב)", "result": "pass", "evidence": "code:src/game/h137/hakzaa-model.js:113-150" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:pc/07-play-start.jpg (שורת הוראה של 14 מילים; פחם וחצים קטנים)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק (יעד מעברים, קרע, שבב ארוך)", "result": "pass", "evidence": "code:src/game/h137/hakzaa-model.js:174-185" },
+        { "test_he": "ניסיון נוסף בלי ניווט: הלוח הבא מגיע לבד, קרע ראשון חינם", "result": "pass", "evidence": "code:src/game/h137/hakzaa-model.js:91-96" },
+        { "test_he": "אין הקשה סתמית או אסטרטגיה אחת שמנצחת: ברמה 1 'עמוק תמיד, עם החצים' נותן זהב בכל לוח, בחירת העומק לא משנה", "result": "fail", "evidence": "code:src/game/h137/hakzaa-model.js:139 (עם הסיבים: כל עומק נקי) + measure:profiles.pc.play.scriptLog depth:2 בכל המעברים, steps=ggg" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "unknown", "evidence": "code:src/game/h137/hakzaa-model.js:84 (0.9 ש' בין לוחות) - דורש בדיקה חיה" }
+      ]
+    },
+    "2": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 (הבוט הזין ישירות, אין מדידה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת (גלגל העומק רק בין משיכות: מוצדק)", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:152,158" },
+        { "test_he": "הצלחה בשני ערוצים לפחות (שבב, צליל, פחם נעלם, ברק, רטט, מספר)", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:218-225 + code:src/game/juice.js:190-224" },
+        { "test_he": "'מושלם' נבדל מ'טוב': אין מילה 'מושלם!' ללוח; ההבדל רק בצליל ובוויניטה, וצליל המיץ הכללי הוא 'ui'", "result": "fail", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.perfect=['ui'] + code:src/game/h137/kit14.js:21" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h137/kit14.js:32-37" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "fail", "evidence": "still:pc/08-play-mid.jpg..pc/12-end-budget.jpg (tGame 6359-8417), still:phone/08-hit.jpg" }
+      ]
+    },
+    "3": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח ומראה תלת־ממדי אמין: המקצועה היא קופסאות, גלגל העומק דיסקה על מוט, הלוח קופסה צבועה בלי סיבים", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:54,91-99 + still:pc/07-play-start.jpg" },
+        { "test_he": "חומרים נבדלים (עץ מזוהה): הלוח צבע אחיד בלי טקסטורת עץ, בעוד ערימת הבולים ברקע כן מעוצבת", "result": "fail", "evidence": "code:src/game/h137/look.js:23-26 + still:pc/07-play-start.jpg" },
+        { "test_he": "אפס נכסי placeholder: הסיבים (לב המכניקה) מוצגים כחרוטים שטוחים כהים, הפחם כריבועים שחורים, הקשרים עיגולים שטוחים, הידיים קוביות צבעוניות", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:56-75,98-99" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/05-play-start.jpg (לילה: הלוח והמקצועה כמעט בלתי נראים)" },
+        { "test_he": "דמויות מהסט החדש בתנוחת עבודה ליד החפץ", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:116 X.kohen(false) + still:pc/07-play-start.jpg (חצר ריקה)" }
+      ]
+    },
+    "8": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (קוד): סיבים מתהפכים, קשרים, הטיה ביד השנייה; ברמה 3 פיתול, עובי זוגות, בלי חצים", "result": "pass", "evidence": "code:src/game/h137/hakzaa-model.js:31-46" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת: רמזים ויד רק ברמה 1, חצים נעלמים ברמה 3", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:69,229,247" },
+        { "test_he": "רמה 1 עצמה מלמדת את כל מה שיידרש: בחירת עומק לא נדרשת ברמה 1, ואז ברמה 2 עמוק נגד הסיבים קורע", "result": "fail", "evidence": "code:src/game/h137/hakzaa-model.js:41,136-139" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: יעד 9 מעברים בלוח 4 ברמה 3 עם עובי, פיתול והטיה בבת אחת - דורש בדיקה חיה" }
+      ]
+    },
+    "11": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע: נקישת גלגל יש; אחיזת הידית שקטה עד שהמקצועה זזה", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:143 (אין V.* באחיזה)" },
+        { "test_he": "צליל ייחודי להצלחה ולמושלם (V.right מול V.clean)", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:222 + code:src/game/h137/kit14.js:72,77" },
+        { "test_he": "צליל לטעות (קרע, קרקוש נגד הסיבים)", "result": "pass", "evidence": "code:src/game/h137/hakzaa.js:200,210-212" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=['levelUp','star']" },
+        { "test_he": "אין הצטברות (קול מקצועה אחד מוחזק)", "result": "pass", "evidence": "code:src/game/h137/kit14.js:58-63" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/h137/kit14.js:40" },
+        { "test_he": "צליל השבב הארוך (התגמול של 'שבב אחד ארוך!') קיים בקוד אך לא נקרא", "result": "fail", "evidence": "code:src/game/h137/kit14.js:76 chip() - אין קריאה ב-hakzaa.js" }
+      ]
+    },
+    "14": {
+      "score": 7,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר: רמה עולה עם כלל חדש ומכפיל ×2/×4", "result": "pass", "evidence": "code:src/game/h137/hakzaa-model.js:31-46 + code:src/game/h137/kit14.js:20" },
+        { "test_he": "תוצאה שנשארת בעולם: כל קרש נכנס לתקרה, קרש עם קרע כהה יותר", "result": "pass", "evidence": "code:src/game/h137/world.js:60-61" },
+        { "test_he": "רואים את השיפור: הקרש עף למעלה ונעלם, ואין צילום שמראה אותו בתקרה", "result": "fail", "evidence": "code:src/game/h137/hakzaa.js:244,255 + still:pc/09-play-early.jpg" },
+        { "test_he": "שיא אישי", "result": "unknown", "evidence": "guess: לא נמצא בקוד המשחקון" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "המקצועה, הלוח והסיבים בנויים מקופסאות וצורות שטוחות בצבע אחיד",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:54,56-75,91-99" },
+        { "type": "code", "ref": "src/game/h137/look.js:23-28" },
+        { "type": "still", "ref": "pc/07-play-start.jpg" }
+      ],
+      "child_impact_he": "הילד רואה ספסל עם קופסה חומה ועליה מוט עם דיסקה וקוביות צהובה ותכלת. זה לא נראה כמו מקצועה של נגר. הלוח חלק בלי סיבים, אז המילה 'סיבים' לא אומרת לו כלום: הוא קורא משולשים כהים קטנים.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h137/look.js:52 box()",
+      "fix_he": "מודל מקצועה אמיתי (גוף עץ, להב, ידיות מעוגלות), טקסטורת עץ ללוח שבה הסיבים עצמם נראים ונוטים לכיוון, פחם כקווים מצוירים על העץ ולא ריבועים, קשר כעין עץ אמיתית.",
+      "retest_he": "צילום קרוב ב-800×360: ילד מזהה מקצועה ולוח עץ, וכיוון הסיבים נקרא מהעץ עצמו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון המשחקון רץ בלילה והלוח כמעט לא נראה",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "phone/05-play-start.jpg" },
+        { "type": "still", "ref": "phone/02-ready.jpg" }
+      ],
+      "child_impact_he": "הילד רואה מסך כחול כהה, יד ושתי נקודות צבע. את הפחם, החצים והלוח אי אפשר לראות, אז אי אפשר לשחק.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "בזמן משחקון: אור עבודה (מנורה, אש) על הספסל, או נעילת שעת יום, בכל המשחקונים.",
+      "retest_he": "צילום בשעת לילה בטלפון: הפחם והחצים נראים בבירור.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חצר הנגרים ריקה: אין נגרים, הכוהן מוסתר, הידיים הן קוביות צבע",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:116" },
+        { "type": "still", "ref": "pc/07-play-start.jpg" }
+      ],
+      "child_impact_he": "אין מי שעובד. הלוח והמקצועה עומדים לבד בחצר שקטה, וזה מרגיש כמו מעבדה ולא כמו אתר בנייה חי.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "נגרים מהסט החדש שמקציעים לוחות לידו, וידיים או אמות ידיים על הידיות במקום קוביות.",
+      "retest_he": "בכל צילום יש לפחות נגר אחד בתנוחת עבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ברמה 1 'עמוק תמיד' מנצח: בחירת העומק לא משנה, והרמז על הטריז מטעה",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:136-139" },
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:229" },
+        { "type": "measure", "ref": "profiles.pc.play.scriptLog: depth:2 בכל מעבר, steps=ggg" }
+      ],
+      "child_impact_he": "ילד שמגלגל לעמוק ודוחף עם החצים מקבל זהב בכל לוח. הוא לא לומד למה יש גלגל, ואז ברמה 2 עמוק פתאום קורע לו בלי שהבין.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1 לתת לעמוק מחיר אמיתי (לוח דק מדי, שבב שבור, משטח מחוספס שדורש מעבר דק בסוף לזהב), כך שהטריז באמת דורש עמוק ואז דק.",
+      "retest_he": "בוט 'עמוק תמיד' ברמה 1 לא מקבל זהב בלוח 3.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין 'מושלם!' ללוח, וצליל הזהב של המיץ הוא צליל ממשק כללי",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/kit14.js:21" },
+        { "type": "code", "ref": "src/game/juice.js:224" },
+        { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.perfect=['ui']" }
+      ],
+      "child_impact_he": "לוח מושלם ולוח טוב נראים כמעט אותו דבר: מספר עף ונקודת אור. הילד לא שומע ולא רואה שהוא עשה משהו מיוחד.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850 quick() (לא נקרא בשלבים 11-15)",
+      "fix_he": "לקרוא X.quick בכל לוח זהב, ולהעביר טקסט כך שהמיץ ינגן צליל 'perfect' ולא 'ui'.",
+      "retest_he": "ביומן האירועים: ללוח זהב יש מילה וצליל perfect, ללוח טוב צליל אחר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ענן אור לבן מכסה את הספסל שתי שניות אחרי ההצלחה",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/08-play-mid.jpg" },
+        { "type": "still", "ref": "pc/10-hit.jpg" },
+        { "type": "still", "ref": "phone/08-hit.jpg" }
+      ],
+      "child_impact_he": "אחרי לוח מוצלח המסך נשטף בלבן והילד לא רואה את הלוח הבא או מה קרה לקרש.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:190",
+      "fix_he": "להקטין אבק וניצוצות במשחקון קרוב, לקצר את הזוהר, ולא לערום שלושה אפקטים במקום אחד.",
+      "retest_he": "רצף פריימים אחרי לוח זהב: הספסל נראה תוך חצי שנייה. (חלק מהערימה כאן כי הבוט סיים שלושה לוחות באותו רגע)",
+      "needs_live": true
+    },
+    {
+      "title_he": "הקרש הגמור עף למעלה ונעלם, בלי לראות אותו נכנס לתקרה",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:244,255" },
+        { "type": "still", "ref": "pc/09-play-early.jpg" }
+      ],
+      "child_impact_he": "הקרש שהקציע פשוט נעלם. הילד לא רואה שהעבודה שלו הפכה לחלק מהתקרה של ההיכל, וזה התגמול העיקרי.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בסוף הרמה: משיכה לאחור אל ההיכל והקרשים שלו בתקרה (world.js:60 כבר בונה אותם).",
+      "retest_he": "צילום הסיום מראה את הקרשים של השחקן בתקרה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אחיזת הידית שקטה, וצליל השבב הארוך לא מתנגן",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa.js:143" },
+        { "type": "code", "ref": "src/game/h137/kit14.js:76" }
+      ],
+      "child_impact_he": "כשהילד תופס את הידית אין 'קליק' שאומר שתפס. השבב הארוך, שהוא מילת ההצלחה של המשחקון, נופל בשקט.",
+      "systemic": false, "layer": "sound", "shared_code": null,
+      "fix_he": "צליל עץ קצר באחיזה, וקריאה ל-V.chip כשהשבב הארוך נופל.",
+      "retest_he": "קריאה בקוד: יש צליל באחיזה ובנפילת שבב ארוך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה 1 קצרה מאוד: 7 משיכות טובות לכל הרמה",
+      "dim": 1, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h137/hakzaa-model.js:31" }
+      ],
+      "child_impact_he": "שלושה לוחות של 2-3 משיכות. ייתכן שזה נגמר לפני שהילד מרגיש שעשה עבודה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לשקול עוד לוח או לוח ארוך יותר ברמה 1.",
+      "retest_he": "בדיקה חיה: משך רמה 1 אצל ילד ותחושת סיום.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המכניקה עצמה עשירה ואמיתית: כיוון לפי הסיבים, עומק, מהירות, יעד מעברים, ובכל רמה כלל חדש (הטיה, קשרים, פיתול, עובי זוגות). הקרשים נשמרים בתקרה.",
+    "worst": "המראה: קופסאות בצבע אחיד במקום מקצועה ולוח עץ, סיבים שלא מצוירים, ובטלפון בלילה כמעט לא רואים כלום.",
+    "prototype": "המקצועה עם דיסקה על מוט וקוביות צבע, הפחם כריבועים שחורים, החצר הריקה בלי נגרים.",
+    "needs_live": ["תחושת המשקל של המקצועה העמוקה", "האם פס המהירות מובן לילד", "שיהוי ממגע לתגובה", "עוצמת הקרקוש והשריקה", "משך הזוהר אחרי לוח אחד (לא שלושה)", "האם ילד ירצה לחזור לרמה 2 ו-3", "קלט היד השנייה בעכבר (כפתור ימני) מול סיבוב המצלמה"]
+  },
+  "sources_flags": [
+    { "claim_he": "גלגל עומק על מוט מעל המקצועה: אין כלי כזה; צריך לסמן 'המחשה'", "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\"'", "verified": false },
+    { "claim_he": "חצר הנגרים ממוקמת בלשכת דיר העצים בעזרת נשים; שם בודקים עצים מתולעים, לא מקציעים קרשים", "rule_or_source": "משנה מידות ב, ה (לשכת דיר העצים)", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה של ההקצעה טובה ועמוקה, ויש בה כללים חדשים בכל רמה. אבל החפצים הם קופסאות בצבע אחיד, הסיבים לא מצוירים, אין נגרים, ובטלפון בלילה הלוח לא נראה. ברמה 1 'עמוק תמיד' מנצח, ואין 'מושלם!' או רגע שמראה את הקרש בתקרה."
+}

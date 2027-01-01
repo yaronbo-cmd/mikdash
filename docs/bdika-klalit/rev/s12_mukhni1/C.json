@@ -1,0 +1,116 @@
+{
+  "row": "s12:mukhni1", "reviewer": "C", "itemType": "skill",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:52,103-107 — ברמה 1 הבלם האוטומטי מחזיק את הגלגל על 0.34 סיבוב לשנייה, מתחת לסף 0.5 (שורה 23-24); אי אפשר להאיץ ואי אפשר להאט" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:pc/02-ready.jpg — יד־רמז על שפת הגלגל והכיור נראה גם בחלון הפינה" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "measure:profiles.pc.play.scriptLog leg 0..2 — שלושה סיבובים g,g,g; ברמה 1 כל סיבוב יוצא זהב בכל מקרה (code:src/game/h135/mukhni-model.js:83)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "guess — לא צולם חזרה; הסיכום הכללי base141 מציע כפתורים" },
+        { "test_he": "אין חזרות מיותרות / אין זמן מת / אין הצלחה בהמתנה", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:59-61 — כשהאצבע עוזבת והגלגל זז, הבלם האוטומטי שומר מהירות והגלגל ממשיך לבד עד הסוף; measure:profiles.pc.play.scriptLog leg 0 w=0.34 אחרי rim-up" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:profiles.pc.eventLog.inputCount=0 — לא נמדד; בקוד נקישת הלשון בכל חישור (code:src/game/h135/mukhni.js:97)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h135/mukhni.js:73,115 — נעילה רק בסוף (busy)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:profiles.pc.eventLog.feedback — juice craft:perfect + sound ui + vibrate [12,30,18] באותו tGame 6432" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h134/kit11.js:22-26 — award קורא רק X.hit; אין X.quick ואין המילה 'מושלם!' (WORDS.quick מוגדר ולא בשימוש: src/game/h135/model.js:26); still:pc/09-play-mukhni-bottom.jpg רק +40 +50" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "still:pc/14-end-budget.jpg — 'קול העץ!' בסוף בלבד" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:pc/09-play-mukhni-bottom.jpg, still:pc/10-play-early.jpg — עמוד אור לבן מכסה את הכיור בתמונה הראשית; משך לא נמדד (bursts ב-pc ריק)" }
+      ] },
+    "3": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h135/look.js:60-68 — הגלגל: טבעת torus בצבע שמנת, חישורים קופסאות, ידיות גלילים; code:src/game/h135/world.js:157 שרשראות = גלילים בני 6 פאות בלי חוליות; still:pc/08-play-mukhni-turning.jpg" },
+        { "test_he": "אבן, עץ, מתכת ומים נבדלים", "result": "pass", "evidence": "still:pc/08-play-mukhni-turning.jpg — נחושת הכיור, עץ התוף והבמה, מים בבור נבדלים" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "still:pc/08-play-mukhni-turning.jpg — הבמה קופסאות חומות חלקות, ידית הבלם כדור לבן שנראה כמו מנורה (code:src/game/h135/world.js:169)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "pass", "evidence": "still:phone/05-play-mukhni-start.jpg — הגלגל והכיור מזוהים" },
+        { "test_he": "הדמות בתנוחת עבודה ליד החפץ עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h135/mukhni.js:131 — רק hero.place; still:pc/09-play-mukhni-bottom.jpg — הכוהן עומד, ידיים למטה, מחזיק פטיש, לא נוגע בגלגל" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h135/mukhni-model.js:26-27,52,69 — רמה 2: מים, ציפה ובלם ידני; רמה 3: כיור מלא ושפיכה בשינוי מהירות חד" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0..1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "pass", "evidence": "code:src/game/h135/mukhni-model.js:52 — בלם אוטומטי רק ברמה 1" },
+        { "test_he": "אין קיר קושי", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:52,103-107 — רמה 1 לא מלמדת קצב ולא בלם (אי אפשר לטעות), רמה 2 קופצת לשתי ידיים + כוח מתהפך באמצע; docs/specs/shlav-12-kinematika-he.md טבלת העומס: יד אחת ברמה 2 = כוכב 1" }
+      ] },
+    "11": { "score": 6, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "pass", "evidence": "code:src/game/h135/mukhni.js:97 + kit12.js:45 — נקישת הלשון בכל חישור (לא בתפיסה עצמה)" },
+        { "test_he": "צליל להצלחה", "result": "pass", "evidence": "measure:profiles.pc.eventLog.sounds — 'ui' ב-moment perfect" },
+        { "test_he": "צליל נבדל למושלם", "result": "fail", "evidence": "measure:profiles.pc.eventLog.sounds — רק 'ui' כללי; V.gold של השלב (src/game/h135/kit12.js:40) לא נקרא במוכני" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h135/kit12.js:46-48 — creak, stuck, dent נפרדים; splash לשפיכה" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "measure:profiles.pc.eventLog.soundsByMoment.end=['levelUp','star']" },
+        { "test_he": "אין הצטברות ויש השתקה", "result": "pass", "evidence": "code:src/game/h135/kit12.js:20 — בודק sfx.muted; צלילים קצרים 35ms" }
+      ] },
+    "14": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "יש סיבה מהותית לחזור (רמה עולה)", "result": "pass", "evidence": "code:src/game/h135/model.js:68 — רמות 2-3 נפתחות אחרי ההמשכה" },
+        { "test_he": "שיא אישי או תוצאה שנשארת בעולם", "result": "fail", "evidence": "code:src/game/h135/world.js:16,324 — אחרי ירידה יבשה הכיור עולה לבד חזרה; אין שיא (זמן/חלקות); רק שקעים נשמרים (world.js:114)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h135/mukhni-model.js:113 — ברמה 1 תמיד 3 כוכבים; אין מה לשפר" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "רמה 1: נגיעה אחת והגלגל מסיים לבד, תמיד זהב", "dim": 1, "severity": "S1",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/mukhni-model.js:52,58-61,103-107 (AUTO_W 0.34 < W_SAFE 0.5, שורות 23-24)" }, { "type": "measure", "ref": "profiles.pc.play.scriptLog leg0: w=0.34, brake=0.382 אחרי rim-up; steps 'ggg'" } ],
+      "child_impact_he": "הילד נוגע בגלגל, עוזב, והכיור יורד לבד עד הסוף עם שלושה כוכבים. אין מה ללמוד ואין מה לנצח. ההוראה 'הקשיבו לנקישות' לא משנה כלום.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "ברמה 1: הגלגל נעצר כשהאצבע עוזבת (חיכוך), והבלם האוטומטי עוצר רק מכה (מעל W_HIT) ולא מתחת לסף הזהב. כך הקצב של האצבע קובע זהב או טוב. להוסיף יעד עצירה מסומן בסוף.",
+      "retest_he": "ברמה 1 נגיעה אחת ועזיבה: הגלגל נעצר. סיבוב מהיר: סיבוב 'טוב' ולא זהב.", "needs_live": false },
+    { "title_he": "הליבה ברמות 2-3: רק 'לא לעבור מהירות' לאורך 9 סיבובים זהים", "dim": 1, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/mukhni-model.js:26,83 (REVS 9, ציון לפי maxW בלבד)" } ],
+      "child_impact_he": "תשעה סיבובים באותו קצב, בלי רגע שיא. אין נקודה מדויקת לעצור בה; העצירה בסוף אוטומטית.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לסמן בעולם שלושה רגעים: שפת הבור, קו המים, ונקודת עצירה שהשחקן עוצר בה בבלם בדיוק (מהודר/כשר/נכשל). פחות סיבובים בין הרגעים.",
+      "retest_he": "בכל רמה יש לפחות רגע עדין אחד שבו דיוק מעניק זהב, ונראה בצילום.", "needs_live": true },
+    { "title_he": "אין 'מושלם!' על סיבוב זהב", "dim": 2, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h134/kit11.js:22-26" }, { "type": "code", "ref": "src/game/h135/model.js:26 (WORDS.quick לא בשימוש)" }, { "type": "still", "ref": "pc/09-play-mukhni-bottom.jpg" } ],
+      "child_impact_he": "סיבוב מושלם וסיבוב טוב נראים כמעט אותו דבר: מספר שעף. אין רגע דופמין לכל צעד (כלל 64).",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h109/director.js:850",
+      "fix_he": "ב-award של kit11/kit12 לקרוא X.quick על זהב (הבזק על הכיור, 'מושלם!', צליל עולה).", "retest_he": "סיבוב זהב: ארבע התגובות תוך 100ms; סיבוב טוב: בלי המילה.", "needs_live": false },
+    { "title_he": "עמוד אור ומספרים מכסים את הכיור בהצלחה", "dim": 2, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/09-play-mukhni-bottom.jpg" }, { "type": "still", "ref": "pc/10-play-early.jpg" }, { "type": "still", "ref": "phone/08-play-early.jpg" } ],
+      "child_impact_he": "בדיוק כשהכיור יורד ליד השפה, הוא נעלם מאחורי אור לבן ו-+40 +50.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/juice.js:55",
+      "fix_he": "להזיז את המספר הצידה ולקצר את עמוד האור על חפץ שעדיין זז.", "retest_he": "רצף פריימים: הכיור גלוי אחרי 0.5 ש'.", "needs_live": true },
+    { "title_he": "הכוהן עומד ליד הגלגל עם פטיש ולא מסובב", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "pc/09-play-mukhni-bottom.jpg" }, { "type": "still", "ref": "phone/05-play-mukhni-start.jpg" }, { "type": "code", "ref": "src/game/h135/mukhni.js:131" } ],
+      "child_impact_he": "הגלגל מסתובב לבד ליד דמות שמסתכלת הצידה. לא מרגיש שהיד שלי מסובבת.",
+      "systemic": true, "layer": "assets", "shared_code": null,
+      "fix_he": "תנוחת אחיזה בידיות הגלגל ותנועת משיכה שנקשרת למהירות הגלגל; בלי פטיש. ברמה 2 יד שנייה על הבלם.", "retest_he": "צילום אמצע: ידי הכוהן על הידיות.", "needs_live": true },
+    { "title_he": "המכונה בנויה מצורות בסיס: טבעת בצבע שמנת, שרשראות חלקות, במה קופסאות", "dim": 3, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/look.js:60-68" }, { "type": "code", "ref": "src/game/h135/world.js:157,169" }, { "type": "still", "ref": "pc/08-play-mukhni-turning.jpg" } ],
+      "child_impact_he": "הגלגל נראה כמו הגה פלסטיק, השרשראות כמו חוטים, ידית הבלם כמו מנורה לבנה. לא מכונת עץ ונחושת אמיתית.",
+      "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "שפת גלגל מקורות עץ עם סיבים וחישוקים, שרשרת חוליות (instanced), במה עם קורות ומסמרי עץ, ידית בלם עץ.", "retest_he": "צילום 800×360: חומר העץ והחוליות מזוהים.", "needs_live": false },
+    { "title_he": "קפיצה מרמה 1 בלי מיומנות לרמה 2 של שתי ידיים", "dim": 8, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/mukhni-model.js:52,103-107" }, { "type": "measure", "ref": "levels[*].skipped='row time budget' — רמות 2-3 לא צולמו" } ],
+      "child_impact_he": "ברמה 1 לא למד קצב ולא בלם. ברמה 2 הכיור צונח ואחר כך צף, וצריך שתי ידיים מיד. סביר שייכשל בלי להבין למה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 1: קצב ידני (זהב לפי הנקישות). רמה 2: מוסיפים בלם. רמה 3: מים וכיור מלא. סימן מהירות על הגלגל.", "retest_he": "צילומי רמות 2 ו-3 ובדיקת שחקן תמים.", "needs_live": true },
+    { "title_he": "צליל ההצלחה כללי; צליל הזהב של השלב לא בשימוש", "dim": 11, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.eventLog.soundsByMoment.perfect=['ui','xpTick']" }, { "type": "code", "ref": "src/game/h135/kit12.js:40" } ],
+      "child_impact_he": "סיבוב מושלם נשמע כמו לחיצה על כפתור.", "systemic": true, "layer": "sound", "shared_code": "src/game/h134/kit11.js:22",
+      "fix_he": "על זהב לנגן V.gold או צליל עץ-נחושת מיוחד; על טוב צליל אחר.", "retest_he": "יומן הצלילים: זהב וטוב שונים.", "needs_live": true },
+    { "title_he": "שום דבר לא נשאר בעולם אחרי רמה 1", "dim": 14, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h135/world.js:16,324" }, { "type": "code", "ref": "src/game/h135/mukhni-model.js:113" } ],
+      "child_impact_he": "הכיור עולה חזרה לבד, תמיד 3 כוכבים. אין שיא לשבור ואין סיבה לשחק שוב את רמה 1.",
+      "systemic": false, "layer": "save", "shared_code": null,
+      "fix_he": "שיא אישי (חלקות הירידה), וסימן שנשאר במכונה (כריכות, חותם) אחרי ירידה מהודרת.", "retest_he": "חזרה לתחנה: רואים את התוצאה הקודמת ואת השיא.", "needs_live": false },
+    { "title_he": "מרצפות הדדים בפריים: ידיים לבנות שטוחות שנראות כמו מסרקים", "dim": 3, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/20-end-budget.jpg" }, { "type": "code", "ref": "src/game/h135/look.js:76-82" } ],
+      "child_impact_he": "צורות לבנות מוזרות על הרצפה ליד הבור, גם בחלון הפינה.", "systemic": false, "layer": "assets", "shared_code": null,
+      "fix_he": "חריטה אמיתית (normal map או גאומטריה שקועה) במקום עיגול ופסים לבנים.", "retest_he": "צילום הסיום בטלפון.", "needs_live": false }
+  ],
+  "answers_he": {
+    "best": "הכיור מנחושת עם הברזים, וחלון הפינה שמראה את הכיור מעל המים (still:pc/08). המודל ברמות 2-3 (ציפה, בלם, שפיכה) הוא רעיון טוב.",
+    "worst": "רמה 1 היא נגיעה אחת והמתנה: הגלגל מסיים לבד עם שלושה כוכבים.",
+    "prototype": "הגלגל, השרשראות, הבמה וידית הבלם בנויים מצורות בסיס; הכוהן עומד עם פטיש ולא עובד.",
+    "needs_live": ["תחושת משקל הגלגל אחרי האצבע", "האם הנקישות נשמעות ומכתיבות קצב", "שתי אצבעות בטלפון ברמה 2 (גלגל + בלם)", "רווח רגיש כבלם במחשב", "משך עמוד האור מעל הכיור", "האם ילד ירצה לחזור"]
+  },
+  "sources_flags": [
+    { "claim_he": "צורת המוכני (גלגל אנכי, תוף ושרשראות נחושת) היא שחזור; לבדוק שמסומנת 'המחשה' במשחק", "rule_or_source": "klalim-he.md כלל 37; משנה יומא ג, י: 'בן קטין עשה... מוכני לכיור'", "verified": false },
+    { "claim_he": "מפלס מים בבור הגולה 15.9 נקבע להמחשה וסוטה ממשחקון בור הגולה", "rule_or_source": "docs/specs/shlav-12-kinematika-he.md סעיף 3 ('סטייה שצריך לדווח לירון')", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "ברמה 1 אין משחק: נגיעה אחת והגלגל יורד לבד, תמיד זהב (S1). ברמות 2-3 יש מכניקה אמיתית של שתי ידיים, אבל לא צולמו, והליבה חזרתית. המכונה נראית בנויה מצורות בסיס, הכוהן לא עובד, ואין 'מושלם!' לכל צעד."
+}

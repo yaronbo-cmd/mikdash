@@ -42,9 +42,9 @@ function flame(g, x, y, h, w = h * 0.42) {
 const VESSEL = [
   function menorah(g) {
     shade(g, 4, 3);
-    // straight diagonal branches (the project's default, REVIEW ⚑1; the Arch of Titus shows round ones)
+    // round branches (the owner's choice for the whole game, as in sanctuary.js)
     g.strokeStyle = lin(g, 10, 20, 90, 80, GOLD); g.lineCap = 'round'; g.lineWidth = 6;
-    for (const r of [36, 24, 12]) { g.beginPath(); g.moveTo(50 - r, 30); g.lineTo(50, 30 + r); g.lineTo(50 + r, 30); g.stroke(); }
+    for (const r of [36, 24, 12]) { g.beginPath(); g.arc(50, 30, r, 0, Math.PI); g.stroke(); }
     g.lineWidth = 7; g.beginPath(); g.moveTo(50, 28); g.lineTo(50, 80); g.stroke();
     g.fillStyle = lin(g, 20, 76, 80, 96, GOLD);
     g.beginPath(); g.moveTo(36, 80); g.lineTo(64, 80); g.lineTo(70, 88); g.lineTo(30, 88); g.closePath(); g.fill();
@@ -99,7 +99,7 @@ const VESSEL = [
     noShade(g);
     g.strokeStyle = 'rgba(120,70,0,0.8)'; g.lineWidth = 1.4;
     g.beginPath(); g.arc(50, 18, 5.2, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.moveTo(50, 14.5); g.lineTo(50, 21.5); g.moveTo(46.5, 18); g.lineTo(53.5, 18); g.stroke();
+    g.beginPath(); g.moveTo(46.6, 20.6); g.lineTo(46.6, 16); g.lineTo(48.6, 18); g.lineTo(50, 15); g.lineTo(51.4, 18); g.lineTo(53.4, 16); g.lineTo(53.4, 20.6); g.closePath(); g.stroke();   // (tzevet-4: a small crown; it was a cross)
     gloss(g, 36, 56, 8, 14, 0.6);
   },
   function bread(g) {

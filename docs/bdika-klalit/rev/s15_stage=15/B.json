@@ -1,0 +1,205 @@
+{
+  "row": "s15:stage=15",
+  "reviewer": "B",
+  "itemType": "skill",
+  "scores": {
+    "5": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה: לחצן שמאלי על הידית מזיז את הכלי, ימני מוחזק הוא המוט", "result": "pass", "evidence": "code:src/game/h138/teivah-view.js:22-31" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (dist 0.8→26.3)" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; code:src/game/h138/teivah-view.js:25 (button 2 = מוט)" },
+        { "test_he": "אין תפריט דפדפן בלחיצה ימנית", "result": "pass", "evidence": "code:src/game/h138/screen.js:57 (contextmenu preventDefault)" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys space/escape reacted=false; אין מאזין מקשים ב-h138" },
+        { "test_he": "ממשק לא נשבר וכל הכפתורים פעילים", "result": "fail", "evidence": "measure:profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h138-screen; code:src/game/h138/kit15.js:15 z-index 55 מול .gm z-index 20 (src/game/ui.css.js:30)" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "unknown", "evidence": "still:pc/02-ready.jpg (מסך 2D של 640×360 מוגדל, ידית ומוט מצוירים)" }
+      ]
+    },
+    "6": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה בגלגלת מראה את העולם", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (רק קרשי התיבה ושמיים כחולים); code:src/game/h138/teivah3d.js:105-115 (התיבה נצמדת למצלמה בכל רינדור)" },
+        { "test_he": "זום החוצה בצביטה (טלפון)", "result": "fail", "evidence": "measure:profiles.phone.controls probes pinch-zoom-out zoomOut=false; code:src/game/h109/director.js:348 (hudEl תופס .h109-ui)" },
+        { "test_he": "חזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes[wheel-back].backToStart.moved=0, stateKept=true" },
+        { "test_he": "אחרי זום המטרה בפריים והמצלמה לא חותכת גאומטריה", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (פתח התיבה מראה שמיים, הזהב לא בפריים)" },
+        { "test_he": "החפץ הפעיל גדול מספיק לזהות נקודת מגע", "result": "pass", "evidence": "still:pc/02-ready.jpg (הפתח כ-26% מהרוחב, 46% מהגובה); code:src/game/h138/teivah-model.js:18" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "unknown", "evidence": "code:src/game/h138/teivah3d.js:132 (X.track עוקב אחרי סיבוב התיבה בזמן גרירה: הפתח נודד בכוונה); דורש בדיקה חיה" },
+        { "test_he": "מבט סביב בגרירה ימנית / אגודל ימין", "result": "fail", "evidence": "measure:profiles.pc.controls.probes[right-drag].lookAround=false; measure:profiles.phone drag-right-half look u 0→0" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "unknown", "evidence": "code:src/game/h109/director.js:1050 pullBack; הרובוט לא סיים עבודה ואין צילום סיום" }
+      ]
+    },
+    "10": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשות לפי הצורה: הכלי מרגיש את הבליטה לפי מרחק אמיתי", "result": "pass", "evidence": "code:src/game/h138/teivah-model.js:120-130 (feel)" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "אין צילום של התיבה בעולם או של הפרוכות; robot לא הגיע" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: מהירות גרירה מוגבלת (SLOW/FAST) נותנת תחושת זהירות; דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי לבצע את המיומנות", "result": "fail", "evidence": "code:src/game/h138/teivah-view.js:23,126 + teivah-model.js:136 (החזקת החבל שנייה = סוף) + src/game/h109/director.js:1037 (M.done גם ב-0 כוכבים)" }
+      ]
+    },
+    "12": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "code:src/game/h138/teivah3d.js:40-48 (BOOK.s15.walls, lul); still:pc/01-open.jpg" },
+        { "test_he": "מה שנבנה נשאר ונראה אחרי טעינה", "result": "pass", "evidence": "code:src/game/h138/world.js:26-50 (sync מהשמירה: פרוכות, קרסים, קרעים)" },
+        { "test_he": "מה שנבנה נראה מהזום החוצה", "result": "unknown", "evidence": "אין צילום סיום; ובזמן העבודה הזום לא מראה עולם (still:pc/03-wheel-out.jpg)" },
+        { "test_he": "כלל 69: הכלים והפיגומים יורדים בסוף", "result": "fail", "evidence": "code:src/game/h138/world.js:45-46 (התיבה 'h138-teivah' נשארת תלויה בלול אחרי עבודה 2)" },
+        { "test_he": "יציאה באמצע לא מוחקת", "result": "unknown", "evidence": "code:src/game/h138/model.js:83 (עבודה שהסתיימה נשמרת; התקדמות בתוך העבודה לא נשמרת); robot edge=skipped" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h138/screen.js:28 + kit15.js:20 (נקודות לכל תחנה נכנסות מיד לניקוד; רענון באמצע מאפשר לשחק שוב את אותה רמה ולקבל שוב)" }
+      ]
+    },
+    "16": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:profiles.pc.consoleErrors=[] pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות מצב", "result": "unknown", "evidence": "measure:exploit.skipped='a whole-stage row'" },
+        { "test_he": "רענון באמצע לא שובר ולא נותן ניקוד כפול", "result": "fail", "evidence": "code:src/game/h138/kit15.js:20 (X.bonus מיידי לכל תחנה) — רענון ושוב אותה רמה = ניקוד שוב" },
+        { "test_he": "כניסה חוזרת אחרי סיום", "result": "unknown", "evidence": "measure:edge.skipped; code:src/game/h138/model.js:74 (רמה 3 חוזרת בלי סוף: עבודה חופשית לפי כלל 10)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h138/teivah-view.js:126 (החבל תמיד מסיים); code:src/game/h138/pack.js:61 (כרטיס התוצאה נסגר לבד אחרי 25 שניות)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "זום החוצה לא מראה את העולם: התיבה נצמדת למצלמה",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "still", "ref": "pc/03-wheel-out.jpg" },
+        { "type": "code", "ref": "src/game/h138/teivah3d.js:105-115 (ride ב-onBeforeRender מציב את התיבה במקום המצלמה בכל רינדור)" },
+        { "type": "code", "ref": "src/game/h138/teivah3d.js:127 (cam.far=400; מבט העל של director.js:362 מתרחק כ-630)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1179 (במבט על act.update לא רץ, הקנבס הדו-ממדי קפוא מעל הכול)" }
+      ],
+      "child_impact_he": "הילד מגלגל אחורה כדי לראות איפה הוא, ורואה שוב את פנים התיבה ושמיים כחולים. אין הר, אין היכל. נראה כמו באג.",
+      "systemic": false, "layer": "camera", "shared_code": null,
+      "fix_he": "בזמן מבט רחוק (LOOK.u>0 או מבט על): להסתיר את התיבה ואת הקנבס, להחזיר את near/far של המשחק, ולהראות את התיבה בתוך ההיכל מבחוץ.",
+      "retest_he": "גלגלת אחורה בעבודה 1 עד מבט על: רואים את ההיכל ואת התיבה בלול; גלגלת קדימה חוזרת בדיוק לפתח.",
+      "needs_live": true
+    },
+    {
+      "title_he": "בטלפון צביטה לא עושה זום, ואין מבט סביב באגודל ימין",
+      "dim": 6, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.controls probes pinch-zoom-out zoomOut=false, drag-right-half look u 0→0" },
+        { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" },
+        { "type": "code", "ref": "src/game/h109/director.js:348 (hudEl מתעלם ממגע על .h109-ui) + src/game/h138/kit15.js:14 (הקנבס הוא h109-ui)" }
+      ],
+      "child_impact_he": "בטלפון אין שום דרך לצאת לראות את העולם בזמן העבודה. כלל 53 של בעל המשחק נשבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:348",
+      "fix_he": "קנבס של עבודה מעביר שתי אצבעות שלא על ידית לצביטה של הבמאי (act.holds כבר קיים); לא לסנן את כל .h109-ui.",
+      "retest_he": "צביטה פנימה בעבודה 1 ובעבודה 2: המצלמה נסוגה, וחזרה לעבודה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "במחשב אין מבט סביב בכפתור ימני: הוא תפוס כמוט",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" },
+        { "type": "code", "ref": "src/game/h138/teivah-view.js:25; src/game/h138/parochot-view.js:38" }
+      ],
+      "child_impact_he": "שחקן מחשב גורר עם ימני כדי להסתכל, ובמקום זה המוט נלחץ או משתחרר. מבלבל, וכלל 61 לא מתקיים.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h138/screen.js:46",
+      "fix_he": "המוט במקש או בלחיצה שמאלית על אזור המוט; כפתור ימני נשאר למבט, כמו בשאר המשחק.",
+      "retest_he": "גרירה ימנית בעבודה 1: המצלמה מסתובבת מעט ושבה; המוט לא זז.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הקנבס של העבודה מכסה את כל ה-HUD: תפריט וכפתורים מתים",
+      "dim": 5, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.dom.controls[*].coveredBy=canvas.h109-ui.h138-screen (תפריט, המטרה, כל הלשוניות)" },
+        { "type": "code", "ref": "src/game/h138/kit15.js:15 (z-index:55, pointer-events:auto) מול src/game/ui.css.js:30 (.gm z-index:20)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:153 (אותו z-index 55)" }
+      ],
+      "child_impact_he": "הילד רואה תפריט וכפתורים ולוחץ, ולא קורה כלום. לחיצה ארוכה בפס העליון אף מסיימת את העבודה (החבל). Esc לא עושה דבר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h139/act3d.js:153",
+      "fix_he": "להעלות את .gm-top מעל קנבס העבודה או לחתוך את הקנבס מתחת לפס העליון; Esc פותח תפריט או יציאה.",
+      "retest_he": "בזמן עבודה 1 במחשב: לחיצה על התפריט פותחת אותו; Esc מגיב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "עקיפה: החזקת החבל שנייה מסיימת את עבודה 1 בלי לעבוד, והשלב מתקדם",
+      "dim": 10, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/teivah-view.js:23,108 (אצבע בפס העליון = חבל, שנייה = rise)" },
+        { "type": "code", "ref": "src/game/h138/teivah-model.js:136,206 (rise מוקדם = 0 כוכבים)" },
+        { "type": "code", "ref": "src/game/h109/director.js:1037 + src/game/h138/model.js:87 (M.done רושם את העבודה כגמורה בכל מקרה)" }
+      ],
+      "child_impact_he": "בן 13 מגלה שאפשר ללחוץ למעלה ולדלג על העבודה הקשה; הפרוכות נתלות והעבודה הבאה נפתחת. אין סיבה לנסות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "עלייה מוקדמת בלי אף תחנה לא נרשמת כעבודה גמורה (או שואלת 'לצאת בלי לסיים?'), ולא תולה את הפרוכות.",
+      "retest_he": "החזקת החבל בתחילת עבודה 1: המונה נשאר 0 מתוך 2 והעבודה פתוחה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "כלל 69: התיבה של האומנים נשארת תלויה בעולם בסוף",
+      "dim": 12, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/world.js:45-46 (בלוק עץ 'h138-teivah' תלוי מתחת לעלייה אחרי עבודה 2, לתמיד)" }
+      ],
+      "child_impact_he": "בסוף השלב, ובכל כניסה אחר כך, תיבת העבודה תלויה מעל הפרוכות כאילו העבודה לא נגמרה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "בסוף עבודה 2 התיבה עולה ונעלמת דרך הלול; בעולם נשארים רק הפרוכות, הקרסים וסימני הנזק.",
+      "retest_he": "לסיים את שתי העבודות, לטעון מחדש ולהסתכל מלמעלה: אין תיבה תלויה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין מקשים בזמן העבודה",
+      "dim": 5, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls.keys space reacted=false, escape reacted=false" }
+      ],
+      "child_impact_he": "שחקן מחשב לא מוצא קיצור למוט, לחבל או ליציאה; הכול בעכבר בלבד.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h138/screen.js:53",
+      "fix_he": "רווח = מוט, Esc = מבט על או תפריט, חיצים = סיבוב התיבה ברמה 3.",
+      "retest_he": "רווח בעבודה 1 נועץ את המוט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רענון באמצע עבודה נותן שוב את נקודות התחנות",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h138/screen.js:28 + src/game/h138/kit15.js:20 (נקודות לכל תחנה נכנסות לניקוד מיד)" },
+        { "type": "code", "ref": "src/game/h138/model.js:83-90 (הרמה נרשמת רק בסוף; אחרי רענון אותה רמה מחדש)" }
+      ],
+      "child_impact_he": "אפשר לעשות את התחנה הקלה הראשונה, לרענן, ולצבור נקודות שוב ושוב.",
+      "systemic": true, "layer": "save", "shared_code": "src/game/h109/director.js:1037",
+      "fix_he": "לשמור נקודות תחנה כ'ממתינות' ולהעביר לניקוד רק בסוף העבודה, או לשמור את מצב העבודה.",
+      "retest_he": "תחנה אחת, רענון, אותה תחנה: הניקוד לא עולה פעמיים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "עומס סטטי גבוה במחשב בזמן שהעולם מוסתר מאחורי התיבה",
+      "dim": 16, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.load[1].triangles=1912982, calls=429 (תקציב 500k/300)" },
+        { "type": "measure", "ref": "profiles.phone.load[1].triangles=949346, calls=271" }
+      ],
+      "child_impact_he": "כל המקדש מצויר בזמן שהילד רואה רק קרשים וריבוע זהב; בטלפון חלש זה עלול להאט.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "בזמן עבודה בתוך התיבה לכבות את רינדור העולם מחוץ לחדר (או להקטין את המרחק המצויר).",
+      "retest_he": "מדידה בטלפון אנדרואיד אמיתי בזמן עבודה 1.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "מודל העבודה 1 חכם וקשה באמת: הבליטה לא נראית, מרגישים אותה רק בכיפוף הכלי, ויש קמט ושריטה שנשארים (teivah-model.js).",
+    "worst": "יציאה לראות את העולם לא עובדת: בגלגלת רואים פנים של תיבה, בטלפון צביטה לא עושה כלום, וכפתור ימני הוא מוט.",
+    "prototype": "מסך דו-ממדי של 640×360 שמכסה את כל המשחק ואת ה-HUD; ידית ומוט מצוירים; התיבה שנשארת בעולם היא בלוק עץ פשוט.",
+    "needs_live": [
+      "מבט על מלא (מעבר ל-u=1) בעבודה 1 ו-2: מה רואים בפועל",
+      "עבודה 2 (הפרוכות) לא שוחקה ולא צולמה בכלל",
+      "הסיום, כרטיס התוצאה והגמר 'המקדש מתעורר': אין צילום",
+      "תחושת משקל וקצב בגרירת הכלי",
+      "FPS בטלפון אמיתי עם 950 אלף משולשים",
+      "רענון באמצע עבודה ומה נשמר"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "העבודה בתיבה מעניינת מכנית, אבל השליטה והמצלמה במחשב ובטלפון שבורות: זום החוצה מראה פנים של תיבה, אין צביטה, אין מבט סביב, וה-HUD מת מתחת לקנבס. יש עקיפה (החבל מסיים עבודה בלי לעבוד), ובסוף התיבה נשארת תלויה בעולם בניגוד לכלל 69. הרובוט לא שיחק, כך שהסיום ועבודה 2 לא נבדקו."
+}

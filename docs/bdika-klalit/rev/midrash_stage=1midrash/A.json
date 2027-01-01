@@ -1,0 +1,172 @@
+{
+  "row": "midrash:stage=1midrash",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/midrash/index.js:57 (מסך DOM מלא מעל העולם; מסך תפריט, אין חפץ לגעת בו)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls ✕=44x44, משחק/לימוד/הישגים=40px גובה" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/midrash/hub.js:45 (כפתורים בלבד)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, moved=0" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/kit.js:28 (pointerleave/pointercancel מנקים את הלחיצה)" },
+        { "test_he": "הכול בטווח האגודלים ובתוך המסך", "result": "fail", "evidence": "measure:profiles.phone640.dom.controls 'בעלי החיים ומומיהם' box=[-64,109] off-screen; still:phone/01-open.jpg (שורת המבחנים המשולבים חתוכה בתחתית)" },
+        { "test_he": "HUD לא מכסה את העבודה / אין התנגשות מחוות", "result": "pass", "evidence": "still:phone/01-open.jpg (הכפתור הראשי 'שחק' גדול 240x56, בצד ימין, לא מכוסה)" }
+      ]
+    },
+    "7": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "pass", "evidence": "still:phone/01-open.jpg ('אתגר מומלץ' + 'שחק: שמות')" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/midrash/index.js:61-66 (אין מסלול פעם ראשונה, אין יד־רמז)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (משחק 'שמות' נפתח בלי הדגמה איך מחברים שאלה לתשובה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "pass", "evidence": "measure:profiles.phone.play.screen.open.clearPrimary=true; primary='שחק: שמות'" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה (4 הנקודות, בקיא, דרגה)", "result": "fail", "evidence": "code:src/game/midrash/hub.js:86 (נקודות מצב בצבע בלבד; המקרא רק בגיליון ובהישגים, hub.js:132,206)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן (נגיעה בדבר נעול)", "result": "fail", "evidence": "code:src/game/midrash/hub.js:78,98 (נגיעה בנעול: רק צליל ui, שום דבר לא קורה); measure:profiles.phone.play.screen.open.clippedText 'חסר: רמה 2 ״בקיא״ ב-3 קבוצות' חתוך" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/midrash/index.js:232 (סיבוב נוסף / חזרה לבית המדרש)" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/midrash/hub.js (אין טיימר במסך); spec docs/specs/beit-midrash-he.md §0" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/midrash/hub.js:53,117,134 (✕ תמיד, גיליון נסגר ב-✕ או ברקע)" }
+      ]
+    },
+    "13": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "code:src/game/midrash/hub.js:234 (שם קבוצה 11.5px), :240 (שורת 'חסר' 11px), :235 (תג 'בקרוב' 9.5px)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/01-open.jpg (כותרות 'מקומות ומידות המקדש', 'עבודת הקרבן…' נחתכות למעלה); measure:profiles.phone.play.screen.open.clippedText (3)" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (טקסט כהה על קרם; טקסט נעול אפור על חום קריא בקושי אבל עובר)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/midrash/hub.js:13,86 (מצב שליטה = צבע הנקודה בלבד)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/midrash/hub.js:215,222 (אנימציות 1.6 שניות)" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/01-open.jpg (עיצוב ספר/עץ חם, לא ילדותי)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('איזהו מקומן', 'ומומיהם', 'בקיא', 'פרח כהונה', 'אזור מתקדם: מבחנים משולבים' בלי המחשה)" },
+        { "test_he": "בלי קישורים החוצה, הפחדה או מניפולציה", "result": "pass", "evidence": "code:src/game/midrash/hub.js:45-208 (אין קישור חיצוני)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "כותרות כרטיסי הקבוצות נחתכות למעלה בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/hub.js:233-234 (גובה קבוע 58px, שלוש שורות 11.5px + נקודות)" } ],
+      "child_impact_he": "הילד רואה מילים חצויות כמו 'מקומות' ו'עבודת הקרבן' בראש הכרטיס. נראה שבור.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "גובה אוטומטי לכרטיס או שם קצר יותר בטלפון, וגופן 12px לפחות.",
+      "retest_he": "צילום 800×360 ו-640×360: אף כותרת לא נוגעת בקצה הכרטיס.", "needs_live": false
+    },
+    {
+      "title_he": "ארבע הנקודות בכל כרטיס בלי הסבר, ורק בצבע",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/hub.js:86 (נקודות בלבד); מקרא רק ב-hub.js:132 וב-206" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "48 עיגולים אפורים במסך הראשון. ילד בן 9 לא יודע שזה מד התקדמות ולא יבין מה ירוק או כחול אומר.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מקרא קצר בלשונית משחק, או סמל בתוך הנקודה (כוכב, וי) ולא רק צבע; בפעם הראשונה אנימציה שממלאת נקודה אחרי סיבוב.",
+      "retest_he": "בלשונית משחק רואים מקרא או סמלים; צילום אחרי סיבוב אחד מראה נקודה מלאה ומוסברת.", "needs_live": false
+    },
+    {
+      "title_he": "אין הדרכה בפעם הראשונה: אין יד־רמז ואין הסבר על המסך",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/index.js:61-66 (open() מצייר מיד את כל המרכז, בלי מסלול פעם ראשונה)" }, { "type": "still", "ref": "phone/01-open.jpg" } ],
+      "child_impact_he": "ב-10 השניות הראשונות: 12 כרטיסים, 3 לשוניות, 4 כרטיסים נעולים. הכפתור הצהוב ברור, אבל כל השאר רעש.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בכניסה הראשונה: יד מהבהבת על 'שחק', והרשת מעומעמת עד הסיבוב הראשון.",
+      "retest_he": "שמירה חדשה: יד־רמז על 'שחק' ונעלמת אחרי הנגיעה, לא חוזרת בכניסה השנייה.", "needs_live": true
+    },
+    {
+      "title_he": "נגיעה בכרטיס נעול לא עושה כלום חוץ מקליק",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/midrash/hub.js:78 (אתגר מעורב: if rank>=2 && due)" }, { "type": "code", "ref": "src/game/midrash/hub.js:98 (מבחן משולב: if st.open)" }, { "type": "measure", "ref": "profiles.phone.play.screen.open.clippedText: 'חסר: רמה 2 ״בקיא״ ב-3 קבוצות' (sw 150 > cw 147)" } ],
+      "child_impact_he": "הילד נוגע ב'קרבן' או 'אתגר מעורב', שומע קליק, ושום דבר לא קורה. השורה שאומרת מה חסר קטנה, חתוכה ובמונחים שהוא לא מכיר. הוא חושב שהכפתור שבור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ulam/kit.js:29 (btn: הצליל מתנגן גם כשהפעולה לא מתבצעת)",
+      "fix_he": "בנגיעה בנעול: רעידה קטנה, צליל 'נעול' שונה, ובועה בשפה פשוטה ('עוד 2 קבוצות ירוקות') עם חץ אל הקבוצה שצריך.",
+      "retest_he": "נגיעה בכל כרטיס נעול: רעידה ובועה עם צעד הבא; אין טקסט חתוך.", "needs_live": false
+    },
+    {
+      "title_he": "ב-640×360 עמודה שלמה של קבוצות יוצאת מהמסך",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone640.dom.controls: 'בעלי החיים ומומיהם' box=[-64,109,113,58] flags off-screen" }, { "type": "still", "ref": "phone640/01-open.jpg" } ],
+      "child_impact_he": "בטלפון צר הילד לא רואה 3 מתוך 12 הקבוצות ולא יודע שיש עוד בצד.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "רשת של 3 עמודות מתחת לרוחב 700, או צד 'אתגר מומלץ' צר יותר.",
+      "retest_he": "640×360: 12 הכרטיסים בתוך המסך (גלילה אנכית בלבד).", "needs_live": false
+    },
+    {
+      "title_he": "מונחים לא מוכרים בלי המחשה בשמות ובכרטיסים",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/hub.js:78,90,97" } ],
+      "child_impact_he": "'איזהו מקומן', 'ומומיהם', 'בקיא', 'פרח כהונה', 'מבחנים משולבים': בן 9 לא יודע מה אלה ואין תמונה או הסבר בנגיעה.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "שם ידידותי לצד שם המקור ('איפה שוחטים כל קרבן'), והסבר קצר בנגיעה ארוכה על מונח.",
+      "retest_he": "כל כותרת במסך מובנת לילד בלי הסבר נוסף, או שיש לה המחשה בנגיעה.", "needs_live": true
+    },
+    {
+      "title_he": "המשחק הראשון ('שמות') נפתח בלי הדגמה של פעולת החיבור",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/07-play-mid.jpg" }, { "type": "guess", "ref": "האיפיון §3.1 קובע ברמה 1 איור↔שם; בצילום טקסט↔טקסט עם 2 מסיחים" } ],
+      "child_impact_he": "הילד רואה 'חברו כל שאלה לתשובה שלה' ולא יודע אם לגרור או לגעת בשניים. האזהרה 'היזהרו!' מלחיצה כבר בצעד הראשון.",
+      "systemic": true, "layer": "other", "shared_code": null,
+      "fix_he": "בסיבוב הראשון: יד שמראה נגיעה בשאלה ואז בתשובה, וזוג אחד שמתחבר לבד כהדגמה.",
+      "retest_he": "שמירה חדשה, 'שחק: שמות': יד־רמז מופיעה ונעלמת אחרי חיבור נכון ראשון.", "needs_live": true
+    },
+    {
+      "title_he": "יעדי מגע קטנים מ-48px (יציאה ולשוניות)",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets: ✕ 44x44, משחק 86x40, לימוד 80x40, הישגים 91x40" } ],
+      "child_impact_he": "אצבע של ילד עלולה לפספס לשונית, אבל אין סכנה גדולה.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/midrash/hub.js:218,220",
+      "fix_he": "גובה 48px ללשוניות ול-✕.",
+      "retest_he": "smallTargets ריק בטלפון.", "needs_live": false
+    },
+    {
+      "title_he": "החלק התחתון (מבחנים משולבים, איפה אני) חתוך בלי סימן שיש גלילה",
+      "dim": 4, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg" }, { "type": "measure", "ref": "profiles.phone.play.screen.open.scrollers mx-main sh=379 ch=248" } ],
+      "child_impact_he": "הכרטיסים בתחתית חצויים, ו'איפה אני' לא נראה בכלל בטלפון. ילד לא ינחש שצריך לגלול.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "צל או חץ גלילה בתחתית, או לסדר כך שהשורה נכנסת במלואה.",
+      "retest_he": "צילום 800×360: שורה תחתונה שלמה או סימן גלילה גלוי.", "needs_live": false
+    },
+    {
+      "title_he": "סרגל הארנק מופיע רק אחרי חזרה ממשחק, בלי תוויות",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/01-open.jpg (אין סרגל)" }, { "type": "still", "ref": "phone/10-end-budget.jpg (שני שבבי '0' בלי מילה)" } ],
+      "child_impact_he": "פעם יש מטבעות ופעם אין; '0' ליד חותם אדום לא אומר לילד כלום.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/midrash/hub.js:54 (o.purseBar בתוך try, נכשל בשקט)",
+      "fix_he": "לצייר את הסרגל תמיד, עם תווית או סמל מוכר.",
+      "retest_he": "צילום הפתיחה והחזרה זהים בסרגל העליון.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב: כרטיס 'אתגר מומלץ' נמתח לגובה המסך עם שטח ריק, וטקסט 11.5px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "pc/01-open.jpg" }, { "type": "code", "ref": "src/game/midrash/hub.js:226 (mx-rec flex:1)" } ],
+      "child_impact_he": "במחשב המסך נראה כמו אפליקציית טלפון מתוחה: לוח קרם ריק ענק וכתב זעיר בכרטיסים רחבים.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "גובה מוגבל לכרטיס המומלץ במחשב, וגופן גדול יותר ברוחב גדול.",
+      "retest_he": "צילום 1600×900: אין שטח ריק מעל חצי מסך, טקסט 14px ומעלה.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "שתי נגיעות עד משחק: כרטיס 'אתגר מומלץ' עם כפתור צהוב גדול (240x56) אחד ברור.",
+    "worst": "48 נקודות מצב בצבע בלבד ומונחים כמו 'איזהו מקומן', 'בקיא', 'פרח כהונה' בלי הסבר; כרטיסים נעולים שלא מגיבים.",
+    "prototype": "מסך DOM שטוח שמכסה את כל העולם; כותרות חתוכות, טקסט 11px, שורה תחתונה חצויה, ובמחשב לוח קרם ריק.",
+    "needs_live": ["האם ילד בן 9 מוצא את 'שחק' בלי עזרה ומבין את הנקודות", "נוחות האגודל בכפתורים בטלפון אמיתי", "האם ילד מגלה את הגלילה לחלק התחתון", "התנהגות גלילה לרוחב ב-640", "עוצמת צליל הקליק ובלבול בין קליק רגיל לנעול"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "הכניסה לבית המדרש מובילה מהר למשחק דרך כפתור צהוב אחד ברור. אבל המסך הראשון עמוס, מבוסס על צבע ועל מונחים שילד בן 9 לא מכיר, בלי הדגמה, עם טקסט חתוך וקטן, וכרטיסים נעולים שלא מסבירים כלום בנגיעה. בטלפון צר שלוש קבוצות יוצאות מהמסך."
+}

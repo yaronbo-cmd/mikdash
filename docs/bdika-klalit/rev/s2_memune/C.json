@@ -1,0 +1,235 @@
+{
+  "row": "s2:memune",
+  "reviewer": "C",
+  "itemType": "skill",
+  "scores": {
+    "1": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:168-172 (makeFix: הזווית מתחילה ב-30°, כבר בתחום השטוח; כל הקשה עדינה מקדמת) + code:src/game/h146/act-zizim.js:82,90 (כל נגיעה בחצי הימני = מכה)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "pass", "evidence": "still:phone/06-play-early.jpg (\"על מה הסרגל מתנדנד? הקישו שם\" + עיגול פועם על הגבנון)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h146/act-events.js:233 (3 כוכבים אם אין שריטה, 2 אם יש; pts:0 תמיד) + still:phone/13-edge-cancel-mid-drag.jpg (\"0 נקודות\")" },
+        { "test_he": "אין הצלחה בהקשה סתמית או בהמתנה", "result": "fail", "evidence": "measure:edge.cases[rapid-taps].delta.score=20 (20 הקשות על נקודת העבודה סיימו את התיקון) + code:src/game/h146/act-events.js:226 (אחרי 7 שניות ממשיכים גם בלי למצוא) + code:src/game/h146/act-events.js:227 (גרסת \"ישר\": אפס קלט, 3 כוכבים ו-40 בונוס)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "fail", "evidence": "code:src/game/h146/site2.js:66,137-138 (האירוע נפתח רק כש-ev.due; אחרי הסיום due=null ואין דרך לחזור)" },
+        { "test_he": "אין זמן מת בין פעולות", "result": "fail", "evidence": "code:src/game/h146/act-events.js:220-226,231,233 (2.4 ש' הליכה, 1.6 ש' בדיקה, 2.4 ש' בדיקה חוזרת: כ-7 שניות צפייה על 2 הקשות)" }
+      ]
+    },
+    "2": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "code:src/game/h146/act-zizim.js:96-106 (צליל ודבק באותו פריים מהקוד); זמן אמיתי דורש בדיקה חיה" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "fail", "evidence": "code:src/game/h146/act-events.js:211-212 (אין קלט בשלב ההליכה; claim מחזיר null עד t>0.5 בבדיקה) + code:src/game/h146/act-events.js:233 (2.4 ש' צפייה בסוף)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "code:src/game/h146/act-events.js:212 (\"מצאתי!\" + chime + רטט 16) ; code:src/game/h146/act-zizim.js:110-111 (גל זהב + צליל)" },
+        { "test_he": "\"מושלם\" נבדל מ\"טוב\"", "result": "fail", "evidence": "code:src/game/h146/act-events.js:172-177 (המודל לא פולט אירועי score, לכן A.drain לא קורא ל-X.hit או X.quick: אין \"מושלם!\" לשום מכה) + code:src/game/h146/act-zizim.js:111 (pts=0 → צליל 'ui')" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "fail", "evidence": "code:src/game/h146/act-events.js:231,233 (perfect:false קשיח: גם תיקון בלי טעות לא מקבל מסך זהב; כלל 60)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל מעל חצי שנייה", "result": "pass", "evidence": "still:pc/05-left-drag-right-side.jpg (המניפה והכלי ליד הגבנון, לא מעליו); רצף פריימים לא נאסף (bursts ריק)" }
+      ]
+    },
+    "3": {
+      "score": 2,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שפועלים עליו נפח, מראה תלת־ממדי אמין וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:43 (הגבנון = BoxGeometry בצבע אחד, עומק 0.18) + code:src/game/h146/act-zizim.js:51-54 (אזמל ופטיש = גליל, חרוט, קופסה) + still:pc/05-left-drag-right-side.jpg" },
+        { "test_he": "אבן, עץ, מתכת נבדלים", "result": "fail", "evidence": "still:pc/02-ready.jpg (קיר קופסאות חלקות בגוון אחד, בלי סיתות ובלי שוליים; הגבנון ריבוע בהיר שטוח) ; still:pc/05-left-drag-right-side.jpg (ראש הפטיש קופסה שחורה)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h146/act-events.js:199-200 (הממונה = קופסה + כדור + קופסה) + code:src/game/h146/act-events.js:206 (הסרגל = קופסה 13×0.32×0.18) + code:src/game/h146/act-events.js:203 (המגדל = שולחן מקופסאות)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/07-play-mid.jpg (הגבנון ריבוע כהה קטן מאחורי הפטיש; קשה לראות שזה בליטה באבן)" },
+        { "test_he": "הדמויות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h146/act-events.js:199 (לא createDmut) + code:src/game/h146/act-events.js:205,220 (גובה = ground + deckY, בעוד המגדל בגובה מוחלט deckY: השערה חזקה שהממונה מרחף הרחק מעל הפריים) + still:pc/02-ready.jpg..pc/10-end-noresult.jpg, phone/02..11 (הממונה לא נראה באף צילום)" }
+      ]
+    },
+    "8": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות", "result": "fail", "evidence": "code:src/game/h146/site2.js:24 (memune רק lv 1) + code:src/game/h146/site2.js:54 (מזהה בלי רמה)" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h146/act-events.js:165 (Z.lv=1 קבוע → המניפה מדליקה תמיד את התחום הנכון ו\"מכה עדינה\": act-zizim.js:127-131)" },
+        { "test_he": "הבעיה עצמה משתנה (גובה הגבנון)", "result": "fail", "evidence": "code:src/game/h146/act-events.js:164 (stages ['f','f'] קבוע: גבנון בגובה 1 או 2 דורש אותן 2 מכות; due.h לא בשימוש)" },
+        { "test_he": "אין קיר קושי", "result": "pass", "evidence": "code:src/game/h146/act-events.js:226 (אין קושי בכלל)" }
+      ]
+    },
+    "11": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל למגע", "result": "pass", "evidence": "code:src/game/h146/act-events.js:212 ('chime' בפגיעה, 'ui' בהחטאה) + code:src/game/h146/act-zizim.js:102 ('chisel')" },
+        { "test_he": "צליל להצלחה", "result": "fail", "evidence": "code:src/game/h146/act-zizim.js:111 (pts=0 → 'ui': אותו צליל כמו הקשה שגויה בשלב החיפוש, act-events.js:212)" },
+        { "test_he": "צליל ייחודי למושלם", "result": "fail", "evidence": "code:src/game/h146/act-events.js:172-177,231,233 (אין אירוע gold ואין perfect)" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h139/act3d.js:91 ('crack' לשריטה; memune לא ב-VOICE)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h146/act-events.js:227,233 ('chime' בהנהון) ; measure:profiles.pc.eventLog.sounds=[whoosh, stamp, measure] (הרובוט לא הגיע לסיום)" },
+        { "test_he": "יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,69 (bh_mute)" }
+      ]
+    },
+    "14": {
+      "score": 1,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "סיבה מהותית לביקור חוזר (רמה עולה, שיא, תוצאה בעולם)", "result": "fail", "evidence": "code:src/game/h146/site2.js:121 (התיקון מאפס את הגבנון; אחר כך אין גבנון לתקן) + code:src/game/h146/site2.js:66 (נפתח רק כאירוע אקראי)" },
+        { "test_he": "תחנה פתוחה בעולם שאפשר לחזור אליה (כלל 2)", "result": "fail", "evidence": "code:src/game/h146/site2.js:149-155 (הגרלה 1/3, לא פעמיים ברצף) + code:src/game/h146/site2.js:64-84 (memune לא ברשימת open())" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h146/act-events.js:233 (תוצאה בינארית 2/3 כוכבים, pts 0, אין שיא)" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "אין מיומנות: הקשה סתמית או המתנה מסיימות את המשחקון",
+      "dim": 1,
+      "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "edge.cases[rapid-taps].delta.score=20 (20 הקשות מהירות סיימו את התיקון וקיבלו בונוס)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:165 (Z.ang=30: הזווית ההתחלתית כבר נכונה)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:82,90 (כל נגיעה בחצי הימני היא מכה עדינה)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:226-227 (7 שניות בלי מציאה וממשיכים; גרסת 'ישר' בלי שום קלט נותנת 3 כוכבים + 40, יותר מתיקון אמיתי שמקבל 20)" }
+      ],
+      "child_impact_he": "הילד מקיש פעמיים ומקבל 3 כוכבים ו'מהודר'. אין החלטה, אין סיכון. בגרסה הישרה הוא רק מסתכל ומקבל יותר נקודות מילד שתיקן.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "להפוך את התיקון לאתגר: לקרוא את נדנוד הסרגל (איפה הציר), לבחור כמה מכות לפי גובה הגבנון, זווית שמתחילה תלולה, ומכה עמוקה מדי שוברת. גרסת 'ישר' צריכה פעולה (להניח סרגל ולאשר) ולא לתגמל יותר מתיקון.",
+      "retest_he": "20 הקשות מהירות לא מסיימות תיקון; ילד שלא בוחר זווית נכשל; גרסת 'ישר' דורשת קלט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שלב 'מצאו את הגבנון' טריוויאלי: התשובה מסומנת בעיגול פועם",
+      "dim": 1,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:237 (עיגול פועם מצויר בדיוק על הגבנון)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:212 (רדיוס 80px; החטאה = רק צליל 'ui')" },
+        { "type": "still", "ref": "phone/06-play-early.jpg" }
+      ],
+      "child_impact_he": "השאלה 'על מה הסרגל מתנדנד?' עונה על עצמה. מגע בעיגול, אין מה לגלות, ואין השפעה על הכוכבים.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "בלי עיגול: הסרגל מתנדנד באמת סביב הנקודה הגבוהה, הילד צריך לקרוא את הציר מהתנועה; מציאה מהירה = כוכב, ניחוש שגוי נראה בעולם.",
+      "retest_he": "בצילום שלב הבדיקה אין סימון על הגבנון; הקוד מתגמל מציאה נכונה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "הממונה לא נראה: דמות פרימיטיבית שכנראה מרחפת מעל הפריים",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:199-200 (גוף קופסה, ראש כדור, כיסוי קופסה: לא createDmut)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:202-205,220 (המגדל בגובה מוחלט deckY, הממונה ב-ground + deckY: נספר פעמיים)" },
+        { "type": "still", "ref": "pc/02-ready.jpg, pc/07..10, phone/02..11 (שולחן ריק, אין דמות)" },
+        { "type": "guess", "ref": "הסיבה לחוסר הנראות היא גובה כפול (לא נמדד מיקום בפועל)" }
+      ],
+      "child_impact_he": "המשחקון נקרא 'העולם מגיב' והטקסט מדבר על ממונה שמהנהן, אבל הילד רואה שולחן ריק וקורה שמתנדנדת לבד.",
+      "systemic": false,
+      "layer": "assets",
+      "shared_code": null,
+      "fix_he": "דמות ממונה מהסט החדש (createDmut) עומדת על המגדל, מניחה את הסרגל בידיים, ומהנהנת באנימציה; גובה מאותה מערכת צירים כמו המגדל.",
+      "retest_he": "בכל צילום של שלב הבדיקה וההנהון הממונה בפריים, שלם, עומד על הבמה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החפצים שפועלים עליהם הם פרימיטיבים חשופים: גבנון קופסה, פטיש קופסה, סרגל קופסה",
+      "dim": 3,
+      "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:43 (גבנון = BoxGeometry, צבע אחד, flatShading)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:51-54 (אזמל גליל 6 צלעות, פטיש קופסה על מקל 5 צלעות)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:206 (סרגל = קופסה)" },
+        { "type": "still", "ref": "pc/05-left-drag-right-side.jpg" },
+        { "type": "still", "ref": "pc/02-ready.jpg (קיר קופסאות חלקות, בלי סיתות שוליים)" }
+      ],
+      "child_impact_he": "זה נראה כמו שרטוט ולא כמו אבן. אין לבליטה נפח של אבן, והפטיש נראה כמו קובייה שחורה.",
+      "systemic": true,
+      "layer": "assets",
+      "shared_code": "src/game/h146/act-zizim.js:43-54 (bossKit, משמש גם את זיזי ההרמה, המשקוף ואבן הסגירה)",
+      "fix_he": "גבנון כגאומטריה מסותתת עם טקסטורת אבן ושוליים; פטיש ואזמל מ-kelim GLB (kliMesh); סרגל עץ עם סיבים וקצוות; אבני הקיר עם שוליים הורדיאניים.",
+      "retest_he": "צילום 800×360 של שלב התיקון: גבנון, פטיש ואזמל מזוהים בחומר שלהם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תגובות חסרות: אין 'מושלם!', אין מסך מושלם, ובסיכום '0 נקודות'",
+      "dim": 2,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-events.js:172-177 (אין אירועי score: אין X.hit ואין X.quick לאף מכה)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:231,233 (perfect:false, pts:0)" },
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:105 (הפופ למכה הוא '·' ואז מחרוזת ריקה)" },
+        { "type": "still", "ref": "phone/13-edge-cancel-mid-drag.jpg (★★★ ו'0 נקודות' בעוד שהמונה עלה ל-220, phone/12)" }
+      ],
+      "child_impact_he": "מכה טובה עונה רק בצליל ובקצת אבק. תיקון מושלם לא מקבל מסך זהב (כלל 60, 64), והסיכום אומר 0 נקודות למרות שהמונה עלה.",
+      "systemic": true,
+      "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:75-84 (A.drain מגיב רק לאירועי score)",
+      "fix_he": "המודל פולט score gold למכה שטוחה ועדינה; perfect=true כשאין שריטה; pts אמיתי שמוצג בסיכום.",
+      "retest_he": "תיקון בלי טעות: 'מושלם!' בכל מכה, מסך זהב בסוף, והנקודות בסיכום שוות לתוספת במונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רמה אחת, אותה בעיה תמיד",
+      "dim": 8,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:24 (memune lv 1 בלבד)" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:164-165 (תמיד 2 מכות, Z.lv=1: המניפה תמיד מדליקה את התשובה)" }
+      ],
+      "child_impact_he": "גבנון גבוה או נמוך, פעם ראשונה או חמישית: אותן שתי הקשות עם אותה עזרה.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "גובה הגבנון קובע מספר וסוג מכות; ברמה 2 בלי תחום מודלק; ברמה 3 שני גבנונים לאורך הסרגל ובוחרים סדר.",
+      "retest_he": "טבלת רמות בקוד; צילומים של רמה 2 ו-3 שונים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין סיבה לחזור: אירוע אקראי חד־פעמי ולא תחנה פתוחה",
+      "dim": 14,
+      "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/site2.js:147-155 (הגרלה 1/3)" },
+        { "type": "code", "ref": "src/game/h146/site2.js:64-84 (לא נפתח מ-open())" },
+        { "type": "code", "ref": "src/game/h146/site2.js:121 (התיקון מאפס את הגבנון)" }
+      ],
+      "child_impact_he": "ילד שאהב את זה לא יכול לבחור לשחק שוב; ייתכן שלא יפגוש את זה בכלל.",
+      "systemic": false,
+      "layer": "levels",
+      "shared_code": null,
+      "fix_he": "סיור הממונה כתחנה פתוחה אחרי כל קטע שגמר זיזים, עם שיא (כמה גבנונים תוקנו בלי שריטה).",
+      "retest_he": "אחרי זיזי קטע 1 אפשר ללכת לממונה מתי שרוצים ולראות שיא.",
+      "needs_live": false
+    },
+    {
+      "title_he": "צליל ההצלחה בגבנון זהה לצליל הקשה שגויה",
+      "dim": 11,
+      "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h146/act-zizim.js:111 (pts 0 → 'ui')" },
+        { "type": "code", "ref": "src/game/h146/act-events.js:212 ('ui' להחטאה)" }
+      ],
+      "child_impact_he": "הרגע שבו הגבנון נעלם נשמע כמו טעות קטנה.",
+      "systemic": true,
+      "layer": "sound",
+      "shared_code": "src/game/h146/act-zizim.js:111",
+      "fix_he": "צליל 'joint' או 'chime' להשלמת גבנון, וצליל מושלם ייחודי לסיום בלי שריטה.",
+      "retest_he": "רשימת הצלילים ביומן: השלמה ≠ החטאה.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: העולם בודק עבודה גמורה, והתיקון נשמר (site2.js:121). רצף ההוראות ברור (phone/06, phone/07).",
+    "worst": "אין מה לשלוט בו: שתי הקשות סתמיות מסיימות (edge rapid-taps +20), והדמות הראשית לא נראית בכלל.",
+    "prototype": "ממונה מקופסאות שלא בפריים, שולחן ריק, גבנון קופסה, פטיש קופסה, סיכום '0 נקודות'.",
+    "needs_live": [
+      "תחושת המכה (אבק, רטט 6ms) והאם מורגשת",
+      "עוצמת הצלילים וההבדל בין chisel ל-ui",
+      "האם נדנוד הסרגל קריא בטלפון",
+      "קצב: כמה שניות צפייה מול 2 הקשות",
+      "האם ילד ירצה שוב"
+    ]
+  },
+  "sources_flags": [
+    {
+      "claim_he": "'ממונה הבנייה' עם סרגל ואנך שבודק עבודה גמורה מוצג כעובדה בלי מקור ובלי סימון 'המחשה'; האנך מוזכר אך לא קיים בקוד",
+      "rule_or_source": "klalim-he.md כלל 37: 'כל טענה עם מקור... מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'",
+      "verified": false
+    }
+  ],
+  "approve": false,
+  "summary_he": "המכניקה ריקה: הזווית כבר נכונה, שתי הקשות סתמיות מסיימות, ובגרסה הישרה לא נוגעים כלל ומקבלים יותר. הממונה, שהוא כל הרעיון, לא נראה באף צילום, והחפצים הם קופסאות. רמה אחת, אין מושלם ואין סיבה לחזור."
+}

@@ -1,0 +1,201 @@
+{
+  "row": "ulam:stage=1daily",
+  "reviewer": "A",
+  "itemType": "hall",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (במסך האתגר: כפתורי 'שחק' גדולים; בשיר: נוגעים בעמודות עצמן)", "result": "pass", "evidence": "code:src/game/ulam/shir/model.js:276 (עמודה ברוחב 64–96px, גובה מלא) | still:phone/06-play-mid.jpg" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.hud.smallTargets: כפתור חזרה ➜ 44×44, חצי השבוע 44×44; profiles.phone640.hud.smallTargets: תאי הימים 44×56" },
+        { "test_he": "מרווח 8px ובלי חפיפה בין יעדים", "result": "fail", "evidence": "measure:profiles.phone.hud.tightGaps: בין תאי הימים 3px; חץ → לתא 17 4.4px" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].stateKept=true, zoomOut=false (לא קרה כלום ושום דבר לא נשבר)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:281-289 (pointerup ו-pointercancel משחררים)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "pass", "evidence": "still:phone/06-play-mid.jpg (שתי עמודות לכל אגודל, הכריות בתחתית)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "pass", "evidence": "still:phone/06-play-mid.jpg" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg (כרטיס של כותרת, 'המנגינה: המחשה', שורת שלוש דרגות, שתי שורות מקור) | code:src/game/ulam/daily/view.js:202 (עוד כרטיס לפני כן)" },
+        { "test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:308-314 (אין יד ואין הדגמה; רק טקסט) | code:src/game/ulam/shir/levels.js:59-68 (כרטיסי 'חדש' רק משלב 5; שלב 4 מקבל כלום)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/ulam/shir/view.js:313 (אין הדגמה בכלל)" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/01-open.jpg (שלב בינוני בלי שם משחק: 'בינוני · שלב 9') | still:phone/07-miss.jpg ('המיתרים נקרעו' בלי הסבר)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "still:phone/01-open.jpg ('טעימה', 'רגיל/טוב/מושלם' לצד 'קל/בינוני/קשה', 'ארד 0 עוד 200 לכסף') | still:phone/05-play-early.jpg ('המנגינה: המחשה')" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "pass", "evidence": "code:src/game/ulam/shir/view.js:171-175 (העמודה מהבהבת באדום, צליל קריעה, רטט 40) | code:src/game/ulam/shir/view.js:564-572 (המיתר נקרע בציור)" },
+        { "test_he": "ברור לאן לתקן / מה קרה", "result": "fail", "evidence": "still:phone/07-miss.jpg ('המיתרים נקרעו' בלבד, בלי 'פספסת 2 תווים') | code:src/game/ulam/shir/view.js:210" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "still:phone/07-miss.jpg (כפתור 'שוב' 88px) | code:src/game/ulam/shir/view.js:257" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/ulam/daily/index.js:3 (אין שעון לאתגר; התזמון בשיר הוא המיומנות עצמה, לא ספירה לאחור)" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/ulam/daily/index.js:53-62 (כישלון = 'fail' בלי הורדה) | code:src/game/ulam/daily/view.js:231 ('ניסיון חוזר חינם')" },
+        { "test_he": "אין מצב תקוע", "result": "unknown", "evidence": "guess: הנתיב 'לאולם' → כרטיס 'עוד לא הפעם' → מסך האתגר לא צולם (הרובוט נעצר בתקציב, play.ended=false)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg | still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.hud.smallText: 'ניסיונות: 0' 10.2px, אותיות הימים 10.2px, 'עוד 200 לכסף' 10.2px | code:src/game/ulam/daily/view.js:323 ('אחרי שלב N' עד 9px) | code:src/game/ulam/shir/view.js (sh-card small 11.5px)" },
+        { "test_he": "טקסט לא חתוך", "result": "fail", "evidence": "still:phone/01-open.jpg ('טוב: ראשון, ובלי להיתקע במעלה בלי...'; תגית 'טעימה:' של השלב השני מוסתרת מתחת לכרטיס הראשון) | still:phone640/01-open.jpg" },
+        { "test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/01-open.jpg (טקסט כהה על קרם, זהב על סגול כהה)" },
+        { "test_he": "לא רק צבע", "result": "pass", "evidence": "still:phone/01-open.jpg (דרגה בצבע וגם במילה; עמודות בצבע וגם בשם ובסמל)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: הבהוב פעמה וזיקוקים בשיר; קצב לא נמדד בלי וידאו" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/01-open.jpg (שני סולמות דרגות במקביל: 'קל' ו'רגיל:' באותה שורה; 'צריך: רגיל' לא מובן לבן 8)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg ('טעימה', 'ארד/כסף') | still:phone/06-play-mid.jpg (המיתרים = חיים, בלי הסבר) ; עובר: לכלי הנגינה יש ציור ושם" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/ulam/daily/view.js:162-172 (שיתוף טקסט בלבד, בלי קישור ובלי שם; אבל פותח את גיליון השיתוף של הטלפון)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/ulam/daily/view.js:157-158 (ספירה שלא יורדת, אין רצף שמתאפס) | code:src/game/ulam/daily/view.js:231" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "האתגר זורק ילד לשיר הלויים שלב 4 בלי שום הדגמה, ועם שני מיתרים בלבד",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:59-68 (כרטיסי 'חדש' רק משלב 5; ההקשה הבסיסית לא מוסברת אף פעם)" },
+        { "type": "code", "ref": "src/game/ulam/shir/levels.js:16 (שלב 4: L=2, שתי החטאות = סוף)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:308-314 (רק טקסט, אין יד ואין תו לדוגמה)" },
+        { "type": "still", "ref": "phone/06-play-mid.jpg → phone/07-miss.jpg" },
+        { "type": "measure", "ref": "profiles.phone.miss.at.tGame=28913 (נגן נלחץ ב-tGame≈19833: כ-9 שניות עד 'המיתרים נקרעו')" }
+      ],
+      "child_impact_he": "ילד בן 9 שלא שיחק בשיר מעולם (תגית 'טעימה') לוחץ 'שחק', רואה עמודות ריקות ולא יודע שצריך להקיש כשהאריח מגיע לקו. אחרי שתי החטאות, תוך שניות, המשחק נגמר. זה שלב ה'קל' של היום.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/ulam/daily/index.js:146 (האתגר מריץ כל משחק אולם בשלב אמצעי, בלי ההדרכה של השלבים הראשונים)",
+      "fix_he": "כשהאתגר פותח משחק שהילד לא שיחק (או 'טעימה'): להציג יד מדגימה על התו הראשון ותו ראשון שמחכה עד שנוגעים בו; בשלב 'קל' לתת לפחות 3 מיתרים או ניסיון חסד ראשון.",
+      "retest_he": "שמירה חדשה, #daily, שחק בשלב הראשון בלי לגעת 10 שניות: רואים יד ותו שמחכה; ילד תמים מצליח עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "שם המשחק חסר בשלב 'בינוני' (מרוץ המעלות) ובתגית הטעימה שלו",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg ('בינוני · שלב 9' עם סמל ⌂ בלבד; התגית 'טעימה:' ריקה)" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:16 (GAME_HE בלי maalot ו-arba, בניגוד ל-daily/index.js:23)" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:24-30 (lvLabel בלי 'תחנה' של arba)" }
+      ],
+      "child_impact_he": "הילד לא יודע איזה משחק מחכה לו בשלב השני: רק 'שלב 9' וסמל בית קטן.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "להשתמש ב-GAME_HE וב-levelLabel של daily/index.js גם במסך ובכרטיס האולם (רשימה אחת).",
+      "retest_he": "ביום שבו יש מרוץ המעלות או ארבע בנדבך: שם המשחק מופיע בכרטיס, בתגית ובכרטיס האולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חומת טקסט לפני הנגיעה הראשונה: כרטיס אתגר, כרטיס שלב עם שלוש דרגות ושני מקורות, ובטלפון אמיתי גם הצעת כיול",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/index.js:25 ו-:142 (כרטיס 1.5 שניות: 'אתגר היום · קל · שלב 1 מתוך 3 / שיר הלויים · שלב 4 · צריך: רגיל / נספר לאתגר היום')" },
+        { "type": "still", "ref": "phone/05-play-early.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:318-323 (בשעון שמע אמיתי: עוד כרטיס 'כיול קצב' של 25 מילים; הרובוט דילג עליו כי רץ במצב frames)" }
+      ],
+      "child_impact_he": "שלושה מסכים של מילים לפני שמנגנים תו אחד. ילד בן 9 לוחץ על הכפתור הצהוב בלי לקרוא, ומפספס את מה שבאמת צריך לדעת.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/daily/view.js:200-214 (stepIntro לכל משחק בתוך האתגר)",
+      "fix_he": "כרטיס אחד בלבד: שם המשחק ושורה של עד 5 מילים ('הקישו כשהאריח מגיע לקו'); המקורות והדרגות בכפתור 'מידע'; הכיול אחרי הסיבוב הראשון ולא לפניו.",
+      "retest_he": "סופרים מילים ומסכים מ'שחק' ועד התו הראשון, בטלפון עם צליל: מסך אחד, עד 5 מילים.",
+      "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון לא מסביר: 'המיתרים נקרעו', מיתרי החיים זעירים ובלי הסבר, והכפתור 'לאולם' מוביל בכלל לכרטיס האתגר",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/07-miss.jpg" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:210 (רק הכותרת ושני כפתורים)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:564-572 (החיים = קווים של 28px מתחת ללוח, בלי תווית)" },
+        { "type": "code", "ref": "src/game/ulam/shir/view.js:258 + src/game/ulam/daily/index.js:155 ('לאולם' = finish → כרטיס 'עוד לא הפעם' של האתגר)" }
+      ],
+      "child_impact_he": "הילד לא יודע שהיו לו רק שני 'חיים' ולא יודע מה עשה לא נכון. 'לאולם' מבטיח יציאה, ובפועל מגיע עוד כרטיס.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "בכרטיס הכישלון: 'פספסת 2 אריחים' ותמונה של העמודה שבה זה קרה; ליד המיתרים בזמן משחק סמל ברור (למשל ♥ או 'מיתרים: 2'); באתגר לקרוא לכפתור 'לאתגר'.",
+      "retest_he": "מפספסים שני תווים בכוונה: הכרטיס אומר כמה ואיפה, ו'לאתגר' מחזיר למסך האתגר.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שתי שפות דרגה באותה שורה ומונחים בלי המחשה: 'קל/בינוני/קשה' לצד 'רגיל/טוב/מושלם', 'טעימה', 'ארד/כסף'",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg ('קל · שיר הלויים · שלב 4 / רגיל: לנגן את השיר עד הסוף'; 'טעימה: שיר הלויים'; 'ארד 0 · עוד 200 לכסף')" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:115-116" }
+      ],
+      "child_impact_he": "'קל' ו'רגיל' נשמעים לילד כמו אותו דבר. 'טעימה' לא אומר לו שהמשחק עוד נעול אצלו, ו'ארד 0' לא אומר כלום.",
+      "systemic": true, "layer": "content",
+      "shared_code": "src/game/ulam/daily/view.js:17 (NEED_HE) ומודל הדרגות של האולם",
+      "fix_he": "בכרטיס השלב להראות רק את המטרה במילים ('לנגן עד הסוף'), בלי המילה 'רגיל'; 'טעימה' עם מנעול קטן ו'משחק חדש בשבילך'; ארד/כסף עם ציור מדליה ופס התקדמות.",
+      "retest_he": "שואלים ילד בן 9 מה צריך לעשות בשלב הראשון ומה זה 'טעימה'.",
+      "needs_live": true
+    },
+    {
+      "title_he": "יעדי מגע מתחת ל-48px ומרווחים של 3px בפס הימים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets: ➜ 44×44, חצי השבוע 44×44" },
+        { "type": "measure", "ref": "profiles.phone640.hud.smallTargets: תאי הימים 44×56" },
+        { "type": "measure", "ref": "profiles.phone.hud.tightGaps: בין תאי הימים 3px" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:326, :329-330" }
+      ],
+      "child_impact_he": "אצבע של ילד בטלפון 640 לוחצת על היום הלא נכון; כפתור החזרה הקטן בפינה קשה לפגיעה.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ulam/kit.js (u-btn / u-back משותף לכל מסכי האולם)",
+      "fix_he": "חצים וחזרה 48×48; תאי ימים לפחות 48 רוחב, או פס של 5 ימים בגלילה; מרווח 8px.",
+      "retest_he": "מדידת HUD ב-800×360 וב-640×360: אף יעד מתחת ל-48 ואף מרווח מתחת ל-8.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט זעיר וחתוך: 'ניסיונות' ואותיות הימים 10px, 'אחרי שלב N' עד 9px, הדרישה נחתכת ב'...', תגית הטעימה מוסתרת",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallText (10.2px ×10, 11.9px, 12px)" },
+        { "type": "still", "ref": "phone/01-open.jpg ('טוב: ראשון, ובלי להיתקע במעלה בלי...'; תגית 'טעימה:' של השלב השני חתוכה מתחת לכרטיס הראשון)" },
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:318, :323, :332" }
+      ],
+      "child_impact_he": "הילד לא קורא את מה שקטן מדי, ולא יודע מה הדרישה של השלב השני כי היא נחתכה.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "מינימום 12px לכל טקסט ו-16px לדרישה; כרטיס השלב הבא מתרחב או מציג את הדרישה בשתי שורות; להוסיף מרווח מעל כל כרטיס עם תגית.",
+      "retest_he": "מדידת smallText ב-800 וב-640: אין טקסט מתחת ל-12px ואין '...' בדרישה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "השיתוף פותח את גיליון השיתוף של הטלפון ושולח טקסט מחוץ למשחק",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/ulam/daily/view.js:162-172 (navigator.share, ואם אין: העתקה ללוח)" }
+      ],
+      "child_impact_he": "ילד בן 9 יכול לשלוח בלחיצה לכל אפליקציה בטלפון. הטקסט נקי (בלי שם ובלי קישור), אבל זו יציאה מהמשחק שהורה לא אישר.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לשקול: ברירת מחדל 'העתק' עם הודעה, ושיתוף מערכת רק אחרי הגדרת הורה.",
+      "retest_he": "לוחצים 'שתף' בטלפון: מה נפתח ומה נשלח.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "המסך אומר בבירור מה הצעד הבא: כרטיס השלב הראשון זוהר, גדול, עם כפתור 'שחק' גדול. אין רצף שמתאפס, וכרטיס הכישלון של האתגר אומר 'ניסיון חוזר חינם'. עמודות השיר רחבות ובטווח האגודלים.",
+    "worst": "השלב ה'קל' מפיל ילד חדש תוך כ-9 שניות: שיר הלויים שלב 4 בלי שום הדגמה, עם שני מיתרים, ואז 'המיתרים נקרעו' בלי הסבר.",
+    "prototype": "שם המשחק חסר בשלב הבינוני, תגית 'טעימה' ריקה ומוסתרת, טקסטים של 9–10px, ומעטפת של כרטיסי טקסט במקום הדגמה.",
+    "needs_live": [
+      "האם ילד בן 9 מבין את השיר בלי הסבר ומצליח עד הניסיון השלישי",
+      "המצב האמיתי של ילד (לא קישור ישיר): שלבים 2 ו-3 נעולים עם 'אחרי שלב N' — הצילומים הם מקישור ישיר שפותח הכול (src/game/ulam/index.js:172 direct)",
+      "הצעת הכיול בטלפון עם צליל אמיתי, ומשך כל הכרטיסים עד התו הראשון",
+      "כרטיס 'עוד לא הפעם' והחזרה למסך האתגר אחרי כישלון (לא צולמו)",
+      "רגע ההתקדמות (חותמת ✓, כוכב, פתיחת השלב הבא) כפי שילד רואה אותו",
+      "השהיית הקשה וצליל בשיר בטלפון אנדרואיד אמיתי",
+      "מה נפתח כשלוחצים 'שתף' בטלפון ילד"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך האתגר ברור ונדיב (בלי הפסד, ניסיון חוזר חינם), אבל השלב ה'קל' שולח ילד לשיר הלויים שלב 4 בלי הדגמה ועם שני מיתרים, והוא נכשל תוך שניות בלי להבין למה. בנוסף: חומת טקסט לפני התו הראשון, שם משחק חסר בשלב הבינוני, שתי שפות דרגה מבלבלות, ויעדי מגע וטקסטים קטנים מדי. לא מאושר."
+}

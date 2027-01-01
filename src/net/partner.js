@@ -16,10 +16,12 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 import { Vector3 } from 'three';
 import { createActors, ACTOR_S } from '../actors.js';
+import { HERO_K, GOVA1 } from '../game/dmuyot/gova.js';   // ── bamai-1 ──
 
 const CV = new Vector3();
 
-const SCALE = 1.6 / ACTOR_S;           // the builder's size (stages.js HERO_S 1.6)
+const SCALE = GOVA1 ? 3.74 / 3.5 : HERO_K / ACTOR_S;   // ── middot ── (the partner came out 2.74 amot, a dwarf beside the player's 3.74)
+//           // the builder's size (stages.js HERO_S 1.6)
 const HEAD = 3.5;                      // plate height over his feet, in the rig's units (× his size: 5.6 amot)
 const SWING = 0.5;                     // one blow (s): up 0.3, down 0.08, settle
 
@@ -33,7 +35,7 @@ export function createPartner({ scene, camera, life, ground, project, ui, size, 
     if (actors) return true;
     try {
       actors = createActors({ scene, camera, blobs: (life && life.blobs) || null, ground });
-      a = actors.add('kohen', 0, 0, { scale: SCALE, hidden: true, young: false, col2: '#3B2718' });
+      a = actors.add('kohen', 0, 0, { scale: SCALE, hidden: true, young: false, col2: '#3B2718' }); if (a) a.hero9 = true;
       actors.setItem(a, 'hammer');
       if (life && typeof life.addUpdater === 'function') life.addUpdater(update);
       return true;

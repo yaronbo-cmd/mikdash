@@ -5,6 +5,7 @@
  */
 import { BOOK } from '../world/grid.js';
 import { mats10 } from '../h133/world.js';
+import { OR } from '../olam/tnu-or.js';   // ── tzevet-10 ──
 
 const S11 = BOOK.s11;
 export const CELL = 1 / 12;                       // (half a tefach, in amot)
@@ -81,6 +82,14 @@ export function pebbleGeo(T, cells, seed = 1, h = LAYER_H) {
 /** a silver cup with its spout (the "חוטם" under it), local: the cup's foot at y 0; r its radius (amot) */
 export function cupMesh(X, r = 0.12, mat) {
   const T = X.THREE, M = mats11(X), g = new T.Group();
+  if (OR) {   // ── tzevet-10 ── (white plastic pails: a silver bowl with its lip, its foot and a drop-shaped spout)
+    const sv = mat || M.or11silver || (M.or11silver = new T.MeshStandardMaterial({ color: '#DDE2E8', metalness: 0.82, roughness: 0.3, side: T.DoubleSide })), L = (P, n = 44) => { const m = new T.Mesh(new T.LatheGeometry(P.map(([x, y]) => new T.Vector2(x * r, y * r)), n), sv); g.add(m); return m; };
+    L([[0.12, 0.16], [0.5, 0.17], [0.7, 0.26], [0.74, 0.3], [0.72, 0.34], [0.8, 0.5], [0.92, 0.9], [0.97, 1.3], [0.98, 1.58], [1.05, 1.68], [1.08, 1.73], [1.04, 1.76], [0.98, 1.72], [0.93, 1.56], [0.9, 1.1], [0.78, 0.6], [0.64, 0.33], [0.12, 0.29]]);
+    for (const y of [1.36, 1.44]) { const q = new T.Mesh(new T.TorusGeometry(r * (0.975 + (y - 1.36) * 0.1), r * 0.018, 6, 44), sv); q.rotation.x = Math.PI / 2; q.position.y = r * y; g.add(q); }
+    g.userData.spout = L([[0.24, 0.2], [0.2, 0.08], [0.15, -0.04], [0.17, -0.1], [0.12, -0.11], [0.1, 0]], 20);
+    const inner = new T.Mesh(new T.CircleGeometry(r * 0.62, 30), M.y11hollow); inner.rotation.x = -Math.PI / 2; inner.position.y = r * 0.335; g.add(inner); g.userData.inner = inner;
+    g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g;
+  }
   const body = new T.Mesh(new T.CylinderGeometry(r, r * 0.72, r * 1.5, 18, 1, true), mat || M.y11silver); body.position.y = r * 0.95; g.add(body);
   const base = new T.Mesh(new T.CylinderGeometry(r * 0.72, r * 0.72, r * 0.08, 18), mat || M.y11silver); base.position.y = r * 0.24; g.add(base);
   const rim = new T.Mesh(new T.TorusGeometry(r, r * 0.06, 6, 20), mat || M.y11silver); rim.rotation.x = Math.PI / 2; rim.position.y = r * 1.7; g.add(rim);

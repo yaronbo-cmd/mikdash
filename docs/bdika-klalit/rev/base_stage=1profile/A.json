@@ -1,0 +1,229 @@
+{
+  "row": "base:stage=1profile",
+  "reviewer": "A",
+  "itemType": "base",
+  "scores": {
+    "4": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו", "result": "na", "evidence": "code:src/game/base141/ui.js:195 (מסך DOM של תפריט, אין עולם לגעת בו)" },
+        { "test_he": "יעדי מגע 48px ומעלה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[b41-x].box=[744,6,46,44] small-target; code:src/game/base141/css.js:80 (46x42); כפתור 'שבור את השיא' min-height:36px ui.js:218" },
+        { "test_he": "שורות השיאים גדולות מספיק", "result": "pass", "evidence": "code:src/game/base141/css.js:86 min-height:56px; still:pc/02-ready.jpg" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "na", "evidence": "code:src/game/base141/ui.js:213 (אין גרירה במסך)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "pass", "evidence": "measure:profiles.phone.controls.probes[pinch-zoom-out].change.moved=0, stateKept=true; still:phone/03-pinch-zoom-out.jpg" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/base141/ui.js:42-43 (pointerup/pointercancel מסירים את מצב הלחיצה)" },
+        { "test_he": "הכול בטווח האגודלים ובמסך הראשון", "result": "fail", "evidence": "still:phone/01-open.jpg (טבלת השיאים כולה מתחת לקו המסך, רק הכותרת 'השיאים שלי' מציצה ב-y=336); measure:profiles.phone.dom.texts['השיאים שלי'].box=[14,336,772,23]" }
+      ]
+    },
+    "7": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/base141/ui.js:226 ('בחרו תואר וסיכה בלשונית \"אותות\" באוסף' = 7 מילים, מפנה למסך אחר בלי כפתור); still:phone/01-open.jpg" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "na", "evidence": "code:src/game/base141/ui.js:213-234 (מסך בסיס, אין מכניקה; אין יד)" },
+        { "test_he": "ההדגמה זהה למכניקה", "result": "na", "evidence": "guess (אין מכניקה במסך הזה)" },
+        { "test_he": "תמיד ברור מה הצעד הבא (מסך בסיס: כפתור המשך אחד ברור)", "result": "fail", "evidence": "still:pc/02-ready.jpg (8 שורות 'עוד לא נפתח', אין 'שבור את השיא', אין כפתור המשך); code:src/game/base141/ui.js:218,232" },
+        { "test_he": "כל מונח מומחש", "result": "fail", "evidence": "code:src/game/base141/ui.js:22 (האות 'א' בשורה בלי תווית), :224 'רמת אוסף', 'אותות', :215 'עוד אין מסגרת', :228 'ברמה ג'; still:phone/01-open.jpg" }
+      ]
+    },
+    "9": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית וברור לאן לתקן (נגיעה בשורה נעולה)", "result": "fail", "evidence": "code:src/game/base141/ui.js:41 (צליל tap והנפשת לחיצה) + :232 (map.beat חוזר בשקט כשלא נפתח); still:pc/02-ready.jpg (שורות נעולות נראות כמו כפתורים רגילים, בלי מנעול)" },
+        { "test_he": "ניסיון חוזר מיד / אין מצב תקוע", "result": "pass", "evidence": "code:src/game/base141/ui.js:204 (כפתור חזור תמיד פעיל); still:phone/01-open.jpg" },
+        { "test_he": "בלי לחץ זמן ובלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/base141/ui.js:213-234 (אין טיימר ואין הורדת ניקוד)" }
+      ]
+    },
+    "13": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "still:phone/01-open.jpg, still:pc/02-ready.jpg (יישור לימין, פס ההתקדמות מתמלא מימין)" },
+        { "test_he": "חץ החזרה בכיוון RTL", "result": "fail", "evidence": "code:src/game/base141/icons.js:18 (חץ '<' שמאלה); still:phone/01-open.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.texts['משחקונים ב-★★★'/'ברמה ג'/'השיא הגבוה'].font=11.5 small-font; code:src/game/base141/css.js:136" },
+        { "test_he": "טקסט לא חתוך, אין גלישה", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[], profiles.phone640.dom.overflow=[]" },
+        { "test_he": "דקדוק תקין", "result": "fail", "evidence": "code:src/game/base141/ui.js:225 ('עוד 1 פריטים'); still:phone/01-open.jpg" },
+        { "test_he": "ניגודיות ולא רק צבע", "result": "pass", "evidence": "still:phone/01-open.jpg (לבן וזהב על כחול כהה; נעילה כתובה במילים)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/base141/css.js:74-75 (רק החלקה של 0.22 שניות)" }
+      ]
+    },
+    "15": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "pass", "evidence": "still:phone/01-open.jpg ('הכהן שלי', 'השיאים שלי', 'שבור את השיא' ui.js:218: שפה של משחק, לא ילדותית)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/base141/ui.js:22,224,226,228 ('א', 'אותות', 'רמת אוסף', 'מסגרת', 'רמה ג' בלי תמונה); still:phone/01-open.jpg" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/base141/ui.js:213-234 (אין href)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/01-open.jpg ('עוד 1 לפרס' דחיפה עדינה בלבד)" },
+        { "test_he": "מסך ראשון לילד חדש לא מייאש", "result": "fail", "evidence": "still:pc/02-ready.jpg (שלושה אפסים גדולים, 8 שורות 'עוד לא שיחקת · עוד לא נפתח', 'עוד אין מסגרת')" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "מקשי המקלדת עוברים דרך מסך הפרופיל ומפעילים משחקון מאחוריו",
+      "dim": 16, "severity": "S1",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.pc.controls keys group=wasd: moved=22.25, stateKept=false, stateBefore=film|null|null, stateAfter=act|bkia1|bkia1" },
+        { "type": "still", "ref": "pc/06-after-keys.jpg (המסך נראה אותו דבר, המשחקון רץ מאחור)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:195-211 (המסך לא לוכד keydown)" }
+      ],
+      "child_impact_he": "ילד במחשב שלוחץ על מקשים בזמן שהוא מסתכל בפרופיל מתחיל בלי לדעת את 'מבקעים את הסלע' מאחורי המסך. כשהוא חוזר הוא נמצא באמצע משחקון שלא בחר.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/base141/ui.js:195",
+      "fix_he": "כשמסך בסיס פתוח: לחסום מקשי משחק (חוץ מ-Esc שסוגר את המסך) ולא לתת למשחקון להתחיל.",
+      "retest_he": "לפתוח #stage=1#profile במחשב, ללחוץ WASD ורווח, לסגור: המצב עדיין film ושום משחקון לא התחיל.",
+      "needs_live": false
+    },
+    {
+      "title_he": "פרופיל של ילד חדש הוא מבוי סתום: אין פעולה ואין כפתור המשך",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "pc/02-ready.jpg" },
+        { "type": "code", "ref": "src/game/base141/ui.js:218 (כפתור 'שבור את השיא' רק לשורה פתוחה)" }
+      ],
+      "child_impact_he": "הילד רואה שמונה שורות 'עוד לא נפתח' ושלושה אפסים, ואין שום דבר ללחוץ עליו חוץ מחזור. הוא לא יודע מה לעשות עכשיו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "כפתור צהוב אחד 'לעבודה!' או 'למשחקון הבא' במסך, ובשורה הנעולה: 'נפתח אחרי ...'.",
+      "retest_he": "שמירה חדשה, פתיחת הפרופיל: יש כפתור המשך אחד בולט במסך הראשון בטלפון.",
+      "needs_live": false
+    },
+    {
+      "title_he": "נגיעה בשורה נעולה: צליל ולחיצה ואז כלום",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:41 (צליל tap והנפשת לחיצה לכל כפתור)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:232 (map.beat יוצא בשקט כשלא נפתח)" },
+        { "type": "still", "ref": "pc/02-ready.jpg (שורות נעולות בלי סמל מנעול, באותו צבע כמו פתוחות)" }
+      ],
+      "child_impact_he": "הילד נוגע ב'מבקעים את הסלע', שומע קליק, ושום דבר לא קורה. הוא חושב שהמשחק תקוע ונוגע שוב ושוב.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:40",
+      "fix_he": "שורה נעולה: מנעול וצבע אפור, ובנגיעה רעידה קטנה ובועה 'נפתח אחרי שלב X'.",
+      "retest_he": "נגיעה בשורה נעולה מראה תוך 100ms הסבר למה ומתי היא נפתחת.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: 'א' לבד, אותות, רמת אוסף, מסגרת, רמה ג",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:22 (LV = א/ב/ג בלי תווית)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:215,224,228" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "ילד בן 9 רואה 'א' גדול בכל שורה ולא יודע שזו רמה. 'אותות 0 מתוך 19' ו'עוד אין מסגרת' לא אומרים לו כלום.",
+      "systemic": true, "layer": "content", "shared_code": "src/game/base141/ui.js:22",
+      "fix_he": "'רמה א' במקום 'א', ותמונה קטנה ליד כל מונח (סיכה, מסגרת), עם נגיעה שמסבירה כמו בארנק.",
+      "retest_he": "כל מונח במסך עם תמונה או נגיעה שמסבירה; אין אות בודדת בלי תווית.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראה של 7 מילים ששולחת למסך אחר בלי כפתור",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:226" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "הילד צריך לזכור 'אוסף', ואז 'לשונית אותות', ולמצוא אותן לבד. רוב הילדים לא יגיעו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "כפתור 'בחרו סיכה ›' שפותח ישר את האוסף בלשונית אותות (screen('osef',{tab:'badge'})).",
+      "retest_he": "נגיעה אחת מהפרופיל מגיעה ללשונית האותות.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בטלפון טבלת השיאים כולה מחוץ למסך הראשון",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg (רק הכותרת 'השיאים שלי' מציצה בתחתית)" },
+        { "type": "measure", "ref": "profiles.phone.dom.texts['השיאים שלי'].box=[14,336,772,23]" },
+        { "type": "code", "ref": "src/game/base141/ui.js:220 (כרטיס תלת-ממד קבוע 220x250)" }
+      ],
+      "child_impact_he": "התוכן המרכזי של המסך (השיאים ו'שבור את השיא') מוסתר. ילד שלא חושב לגלול לא יראה אותו.",
+      "systemic": false, "layer": "hud", "shared_code": null,
+      "fix_he": "בטלפון לרוחב: כרטיס הכהן קטן יותר והשיאים בעמודה ליד הכהן, או לפחות שתי שורות גלויות.",
+      "retest_he": "ב-800x360 וב-640x360 לפחות שתי שורות שיאים גלויות בלי גלילה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "כפתור החזרה קטן מ-48px",
+      "dim": 4, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.hud.smallTargets[חזור].box=[744,6,46,44]" },
+        { "type": "code", "ref": "src/game/base141/css.js:80" }
+      ],
+      "child_impact_he": "אצבע של ילד מפספסת לפעמים את היציאה היחידה מהמסך.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js:80",
+      "fix_he": "48x48 לפחות בכל ראש מסך בסיס.",
+      "retest_he": "מדידה: b41-x לפחות 48x48 בכל מסכי הבסיס.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תוויות הסטטיסטיקה 11.5px",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "measure", "ref": "profiles.phone.dom.texts['משחקונים ב-★★★'].font=11.5 small-font" },
+        { "type": "code", "ref": "src/game/base141/css.js:136" }
+      ],
+      "child_impact_he": "בטלפון קשה לקרוא מה המספר הגדול אומר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/css.js:136",
+      "fix_he": "13px לפחות.",
+      "retest_he": "מדידה: אין טקסט מתחת ל-12px במסך.",
+      "needs_live": false
+    },
+    {
+      "title_he": "'עוד 1 פריטים': שגיאת דקדוק",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/ui.js:225" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "נראה רשלני; ילד שקורא טוב שם לב.",
+      "systemic": false, "layer": "content", "shared_code": null,
+      "fix_he": "'עוד פריט אחד' כשנשאר 1.",
+      "retest_he": "שמירה עם פריט אחד חסר: הנוסח תקין.",
+      "needs_live": false
+    },
+    {
+      "title_he": "חץ החזרה מצביע שמאלה בממשק עברי",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/base141/icons.js:18" },
+        { "type": "still", "ref": "phone/01-open.jpg" }
+      ],
+      "child_impact_he": "בממשק מימין לשמאל 'אחורה' הוא ימינה; החץ שמאלה נראה כמו 'הבא'.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/icons.js:18",
+      "fix_he": "להפוך את החץ (›) בכל מסכי הבסיס.",
+      "retest_he": "צילום הראש בכל מסך בסיס: החץ מצביע ימינה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הארנק בראש המסך בלי מילים: חותם אדום, נקודות ומטבע",
+      "dim": 15, "severity": "S3",
+      "evidence": [
+        { "type": "still", "ref": "phone/01-open.jpg (0 עם חותם אדום וחמש נקודות, 0 עם מטבע)" },
+        { "type": "code", "ref": "src/game/base141/ui.js:61 (יש הסבר בנגיעה, אבל שום דבר לא מזמין לגעת)" }
+      ],
+      "child_impact_he": "הילד לא יודע מה החותם ומה הנקודות; ההסבר קיים רק למי שמנחש לגעת.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/base141/ui.js:51",
+      "fix_he": "בפעם הראשונה: בועה קצרה שמראה את ההסבר, או תווית מילה אחת.",
+      "retest_he": "שמירה חדשה: ההסבר מופיע פעם אחת בלי שהילד יחפש.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "הכהן בתלת-ממד על במה, מריע ומנופף (look3d.js:138, phone/02-ready.jpg), ושורות שיאים גדולות 56px עם כוכבים ברורים.",
+    "worst": "לילד חדש המסך הוא מבוי סתום: הכול 0 ו'עוד לא נפתח', נגיעה בשורה משמיעה קליק ולא עושה כלום, ובטלפון הטבלה בכלל מתחת לקו המסך.",
+    "prototype": "שורות נעולות בלי מנעול, אות 'א' בלי תווית, הוראה ארוכה שמפנה למסך אחר בלי כפתור, ו'עוד 1 פריטים'.",
+    "needs_live": [
+      "גלילה במגע ברשימת השיאים בטלפון אמיתי (אין צילום גלול)",
+      "האם ילד בן 9 מבין 'א', 'אותות', 'מסגרת' בלי הסבר",
+      "נוחות האגודל לכפתור החזרה בפינה העליונה",
+      "פרופיל של שחקן עם התקדמות: האם 'שבור את השיא' מוביל באמת למשחקון",
+      "עוצמת צליל ההחלקה והקליק"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "מסך פרופיל נקי וקריא, עם כהן תלת-ממדי חי, אבל לילד חדש אין בו שום פעולה: הכול נעול, נגיעה בשורה נעולה שותקת, והמונחים לא מוסברים. בטלפון הטבלה המרכזית מחוץ למסך. במחשב מקשים עוברים דרך המסך ומפעילים משחקון מאחוריו (S1)."
+}

@@ -1,0 +1,100 @@
+{
+  "row": "s4:kanaf1", "reviewer": "B", "itemType": "skill",
+  "scores": {
+    "5": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "כל פעולה בעכבר צפויה (גרירת התפר)", "result": "fail", "evidence": "measure:profiles.pc.play.scriptLog=28 פעמים 'step sweep 0 0' בלי שינוי מצב; code:src/game/h144/act4.js sweepStart/sweepMove (נקודת הלחיצה לא נספרת)" },
+        { "test_he": "גלגלת מזיזה זום", "result": "pass", "evidence": "measure:profiles.pc.controls.zoomOutWorks=true (dist 40→141); still:pc/03-wheel-out.jpg" },
+        { "test_he": "כפתור ימני מסתכל סביב בלי תפריט דפדפן", "result": "fail", "evidence": "measure:profiles.pc.controls.lookAroundWorks=false; התפריט נחסם: code:src/game/h139/act3d.js contextmenu preventDefault" },
+        { "test_he": "מקלדת לפעולות בסיס", "result": "fail", "evidence": "measure:profiles.pc.controls.keys arrows/wasd/space/escape reacted=false" },
+        { "test_he": "נראה כמו משחק מחשב ולא אפליקציה מוגדלת", "result": "fail", "evidence": "still:pc/09-hit.jpg (מסך חום ריק עם עיגולים צהובים)" },
+        { "test_he": "ממשק לא נשבר בגודל חלון אחר", "result": "unknown", "evidence": "code:src/game/h139/act3d.js fit() על resize; לא צולם שינוי חלון" }
+      ] },
+    "6": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "זום החוצה וחזרה לעמדת העבודה בלי לאבד מצב", "result": "pass", "evidence": "measure:profiles.pc.controls.probes wheel-back cameraReturned=true stateKept=true" },
+        { "test_he": "זום החוצה בצביטה (נייד)", "result": "fail", "evidence": "still:phone/03-pinch-zoom-out.jpg זהה ל-phone/02-ready.jpg" },
+        { "test_he": "אחרי זום המטרה בפריים ואין קיר שחותך", "result": "fail", "evidence": "still:pc/03-wheel-out.jpg (קיר ענק מכסה את מקום השער)" },
+        { "test_he": "החפץ הפעיל נראה ובגודל שמזהים בו נקודת מגע", "result": "fail", "evidence": "still:pc/02-ready.jpg, pc/09-hit.jpg, phone/07-hit.jpg: הכנף לא נראית בכלל, רק משטח חום וכחול" },
+        { "test_he": "המצלמה לא זזה מתחת לאצבע", "result": "pass", "evidence": "code:src/game/h144/act-kanaf.js:63 שוט קבוע; measure:probes right-drag moved=0" },
+        { "test_he": "משיכה לאחור בסוף יחידה", "result": "pass", "evidence": "still:phone/19-burst-end-3.jpg, phone/26-end.jpg" }
+      ] },
+    "10": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "התנגשויות לפי הצורה (השגמים מול השקעים)", "result": "pass", "evidence": "code:src/game/h144/m-kanaf.js (blocked/stuck לפי גובה ועובי); code:src/game/h144/act-kanaf.js:178" },
+        { "test_he": "אין ריחוף ושקיעה", "result": "unknown", "evidence": "הכנף לא נראית בזמן העבודה: still:pc/09-hit.jpg; בסוף עומדת על הרצפה: still:phone/26-end.jpg" },
+        { "test_he": "משקל מורגש", "result": "unknown", "evidence": "guess: דורש בדיקה חיה" },
+        { "test_he": "אי אפשר להצליח בלי המיומנות", "result": "fail", "evidence": "code:src/game/h144/m-kanaf.js:139-146 (לוח ישר: כל סדר של 3 נקודות עובר); code:src/game/h144/act-kanaf.js:177 (+20 קבוע על כל הושבה); measure:edge.miss.found=false" }
+      ] },
+    "12": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "במקום האמיתי שלו בעולם", "result": "pass", "evidence": "still:phone/26-end.jpg (הכנף בפתח, הכהן לפניה, החצר סביב)" },
+        { "test_he": "מה שנבנה נשאר ונשמר", "result": "pass", "evidence": "code:src/game/h144/plan4.js:120 x.built=1, leaves נשמרים; טעינה אחרי סיום לא צולמה" },
+        { "test_he": "כלים ופיגומים יורדים בסוף (כלל 69)", "result": "fail", "evidence": "code:src/game/h144/world4.js:93-95,160 (מסגרת זמנית וחמורים נשארים עד התלייה); still:phone/26-end.jpg (עמודים וחמורים קטנים בתחתית)" },
+        { "test_he": "יציאה באמצע לא מוחקת מה שנבנה", "result": "pass", "evidence": "measure:edge.cases reload-mid-play restartedClean=true doubled=false" },
+        { "test_he": "אין הבהוב או מסך ריק במעבר", "result": "unknown", "evidence": "code:src/game/h144/act4.js gateInAct מסתיר את שער העולם ומחזיר ב-onEnd; לא נבדק ברצף" },
+        { "test_he": "אין תגמול כפול", "result": "fail", "evidence": "code:src/game/h144/act-kanaf.js:177 (X.hit על הושבה) ועוד ניקוד על התפר דרך A.drain; still:phone/16-play-mid.jpg (100) מול max=160 של המודל" }
+      ] },
+    "16": { "score": 7, "na_reason_he": "",
+      "tests": [
+        { "test_he": "אין שגיאה שמשפיעה על המשחק", "result": "pass", "evidence": "measure:errors=[] ; profiles.pc.pageErrors=[]" },
+        { "test_he": "הקשות מהירות לא שוברות ולא נותנות ניקוד", "result": "pass", "evidence": "measure:edge.cases rapid-taps delta.score=0" },
+        { "test_he": "שחרור/ביטול באמצע גרירה לא משאיר פעולה תקועה", "result": "pass", "evidence": "measure:edge.cases release-mid-drag/cancel-mid-drag pointersStillDown=0" },
+        { "test_he": "רענון לא שובר ולא מכפיל", "result": "pass", "evidence": "measure:edge.cases reload-mid-play doubled=false" },
+        { "test_he": "ניסיון ניצול וכניסה חוזרת", "result": "unknown", "evidence": "measure:exploit.skipped='row time budget'; רמות 2-3 לא צולמו" }
+      ] }
+  },
+  "findings": [
+    { "title_he": "בזמן העבודה הכנף לא נראית: המצלמה מאחורי קיר", "dim": 6, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "pc/02-ready.jpg" }, { "type": "still", "ref": "pc/09-hit.jpg" }, { "type": "still", "ref": "phone/07-hit.jpg" }, { "type": "still", "ref": "pc/03-wheel-out.jpg" }, { "type": "measure", "ref": "profiles.pc.controls.before.pos=[-95,28,-27.5] target=[-95,26,-67.5]" }, { "type": "code", "ref": "src/game/h144/act-kanaf.js:63 gateCam(gk,{d:40,up:12})" } ],
+      "child_impact_he": "הילד רואה מסך חום ריק עם עיגולים צהובים. הוא לא רואה לוח, שגם, יתד או כנף. הוא בונה בעיוורון לפי עיגולים בלבד.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h144/act4.js gateCam",
+      "fix_he": "לבדוק מה עומד בין נקודת המצלמה לשער (40 אמה בתוך החצר) ולקצר את המרחק או להזיז את העין. להוסיף בדיקת חסימה (raycast מהמצלמה לכנף) לכל שוט של שלב 4.",
+      "retest_he": "צילום ready ו-hit במחשב ובטלפון: הכנף והזהב שלה ממלאים לפחות 30% מהרוחב, בלי קיר מלפנים.", "needs_live": false },
+    { "title_he": "גרירת התפר בעכבר נכשלת בשקט כשהתנועה מהירה", "dim": 5, "severity": "S1",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.play.scriptLog: 'step sweep 0 0' חוזר 28 פעמים, timedOut=true, hit אחד בלבד" }, { "type": "code", "ref": "src/game/h144/act4.js sweepStart (order=[] בלי נקודת הלחיצה) ו-sweepMove r=46" }, { "type": "code", "ref": "src/game/h144/act-kanaf.js:100,107" }, { "type": "code", "ref": "src/game/h144/m-kanaf.js:141 sweepPart בלי טיפול ב-onEvent" } ],
+      "child_impact_he": "במסך מחשב גדול העיגולים רחוקים (כ-280 פיקסל). מי שלוחץ על העיגול העליון וגורר מהר, הנקודה הראשונה לא נספרת. לא קורה כלום, אין צליל טעות ואין הסבר. הרובוט נתקע כאן 3 דקות. בטלפון זה עבר.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h144/act4.js sweepStart/sweepMove",
+      "fix_he": "לספור את נקודת הלחיצה ב-sweepStart, ולבדוק כל קטע בין שני אירועי תנועה (לא רק את הנקודות). על sweepPart לתת רמז ('עוברים על שלושת היתדות').",
+      "retest_he": "גרירה בעכבר ב-1600×900 ב-5 צעדים מהעיגול העליון לתחתון: התפר נסגר בפעם הראשונה.", "needs_live": false },
+    { "title_he": "המסגרת הזמנית והחמורים נשארים בעולם אחרי המשימה", "dim": 12, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/world4.js:93-95 (שני עמודים, קורת ראש, 4 חמורים)" }, { "type": "code", "ref": "src/game/h144/world4.js:160 Q.frame.visible = built && !hung" }, { "type": "still", "ref": "phone/26-end.jpg" } ],
+      "child_impact_he": "בסוף רואים את הכנף, אבל גם את הפיגום שלה. זה סותר את כלל 69: בסוף נשאר רק מה שנבנה.",
+      "systemic": false, "layer": "world", "shared_code": null,
+      "fix_he": "להוריד את המסגרת והחמורים בסוף המשימה (אנימציה קצרה של פירוק), או לבקש מבעל המשחק חריגה מפורשת כי הכנף עוד לא תלויה.",
+      "retest_he": "צילום סוף וצילום אחרי טעינה: רק הכנף בפתח, בלי עמודים וחמורים.", "needs_live": false },
+    { "title_he": "אין הסתכלות בכפתור ימני ואין מקלדת בזמן המשחקון", "dim": 5, "severity": "S2",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.controls.lookAroundWorks=false" }, { "type": "measure", "ref": "profiles.pc.controls.keys[*].reacted=false" }, { "type": "code", "ref": "src/game/h139/act3d.js begin(): canvas h109-ui pointer-events auto" } ],
+      "child_impact_he": "שחקן מחשב בן 13 מנסה לסובב מבט בכפתור ימני או בחיצים, ושום דבר לא זז.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h109/director.js:413 onPtr מדלג על .h109-ui",
+      "fix_he": "להעביר כפתור ימני מהקנבס של act3d למבט של הבמאי, ולהוסיף מקשים לזום ולחזרה לעבודה.",
+      "retest_he": "גרירה בכפתור ימני משנה yaw; חיצים או +/- משנים זום; המשחקון ממשיך.", "needs_live": false },
+    { "title_he": "צביטה בטלפון לא מוציאה את המצלמה", "dim": 6, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/03-pinch-zoom-out.jpg" }, { "type": "code", "ref": "src/game/h109/director.js:413 (צביטה מדולגת על .h109-ui)" } ],
+      "child_impact_he": "בטלפון אין דרך לראות את העולם מתוך המשחקון.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413",
+      "fix_he": "לתת לצביטה של שתי אצבעות על קנבס act3d לעבור למבט העל של הבמאי.",
+      "retest_he": "צביטה החוצה ב-800×360: המצלמה מתרחקת, וחזרה פנימה מחזירה לעבודה.", "needs_live": false },
+    { "title_he": "ניקוד לא קשור לדיוק: +20 קבוע על כל הושבה, והתפר הישר תמיד מצליח", "dim": 10, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h144/act-kanaf.js:177 X.hit(p,'good') על seated, גם crushed" }, { "type": "code", "ref": "src/game/h144/m-kanaf.js:139-146" }, { "type": "measure", "ref": "edge.miss.found=false; score 220 אחרי צעד שגוי מכוון" }, { "type": "still", "ref": "phone/18-burst-end-2.jpg (320) מול max=160 של המודל" } ],
+      "child_impact_he": "גם הושבה גרועה מקבלת +20 כמו טובה. בלוח ישר אין מה לעשות טוב יותר בתפר ובבריח: רק לעבור על שלושה עיגולים.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "להוריד את ה-X.hit של seated (להשאיר אבק וצליל), ולתת לתפר משתנה אמיתי (קצב אחיד, סדר, לחץ).",
+      "retest_he": "הושבה עם שגם מעוך: אין ניקוד על ההושבה; הניקוד הסופי שווה לניקוד המודל.", "needs_live": false },
+    { "title_he": "עומס סטטי גבוה: 1.73 מיליון משולשים במחשב, 0.87-1.02 מיליון בטלפון", "dim": 16, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.pc.load[0].triangles=1734810 calls=248" }, { "type": "measure", "ref": "profiles.phone.load[2].triangles=1022440 calls=216" } ],
+      "child_impact_he": "בטלפון חלש ייתכן גמגום. לא הוכח.",
+      "systemic": true, "layer": "world", "shared_code": null,
+      "fix_he": "לבדוק אילו רשתות של העולם נשארות בתמונה בזמן משחקון סגור (sceneCalls 117).",
+      "retest_he": "מדידה על אנדרואיד אמיתי.", "needs_live": true }
+  ],
+  "answers_he": {
+    "best": "המודל של הכנף עשיר: גובה, דחיפה, לוח קמור ושגם עבה, ובדיקה במנוף עם פס אור. אין שגיאות קונסול, והקשות מהירות ורענון לא שוברים.",
+    "worst": "בזמן העבודה לא רואים את הכנף בכלל: המצלמה מאחורי קיר. ובמחשב, גרירת התפר המהירה נכשלת בלי שום הסבר.",
+    "prototype": "מסך חום עם עיגולים צהובים וזכוכית מגדלת מצוירת בדו-ממד במקום עבודה על חפץ תלת-ממדי; פיגום שנשאר אחרי הסוף.",
+    "needs_live": ["תחושת המשקל בדחיפה ובפעימות של שגם עבה", "גרירת עכבר אמיתית מהירה בתפר", "FPS בטלפון עם מיליון משולשים", "רמות 2 ו-3 (לא צולמו)", "ניסיון ניצול (לא בוצע)", "טעינה מחדש אחרי סיום: הכנף נשארת"]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המשחקון מסתיים בטלפון עם 3 כוכבים, אבל כל העבודה נעשית בלי לראות את הכנף: המצלמה מאחורי קיר. במחשב גרירת התפר המהירה נכשלת בשקט והרובוט נתקע. בנוסף הפיגום נשאר אחרי הסוף, ואין מבט בכפתור ימני, מקלדת או צביטה."
+}

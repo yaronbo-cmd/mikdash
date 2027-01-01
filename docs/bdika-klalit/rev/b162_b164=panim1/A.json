@@ -1,0 +1,192 @@
+{
+  "row": "b162:b164=panim1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "נוגעים בעולם עצמו (בלחם, לא באזור כללי)", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:69-73 (כל נגיעה בחצי השמאלי = משיכה, בחצי הימני = דחיפה; על ציור דו-ממדי מעל העולם, act3d.js:154)" },
+        { "test_he": "יעדי מגע 48px ומעלה עם מרווח", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:102 (בזיך ברמה 3: מלבן 120x54 שיושב על קו האמצע, החצי השמאלי שלו נתפס כמשיכה לפי :70); חצאי המסך עצמם גדולים" },
+        { "test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:76-78 (span=0.42W: הלחם זז 620px כשהאצבע זזה 336px, פי 1.85; ברמה 3 פי 2.6)" },
+        { "test_he": "צביטה לא מתפרשת כמהלך", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:70-74 (שתי אצבעות = משיכה ודחיפה; קנבס h109-ui חוסם את צביטת הזום של הבמאי, shared.md §2)" },
+        { "test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "pass", "evidence": "code:src/game/h139/act3d.js:141-143 (pointerup/pointercancel מוחקים את האצבע; frame זז רק כשיש אצבע, act-shabbat.js:78)" },
+        { "test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "still:phone/05-play-early.jpg (פס ההוראה יושב על החלק העליון של השולחן; act3d.js:177 hy=96 מול tbl y=115)" },
+        { "test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess (האגודל השמאלי צריך 336px גרירה שמאלה; מי שמתחיל ליד הקצה צריך לאחוז מחדש 2-3 פעמים)" }
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "still:phone/05-play-early.jpg (ציטוט משנה של 12 מילים + הוראה של 12 מילים; act-shabbat.js:89-90)" },
+        { "test_he": "יד-רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h160/kit160.js:32-63 (stationAct לא קורא ל-A.hand); still:phone/05-play-early.jpg אין יד" },
+        { "test_he": "ההדגמה וההוראה זהות למכניקה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:71,89 (\"אגודל שטוח\" מול \"נגיעה קטנה\": הקוד בודק רק גובה הנגיעה, לא רוחב האגודל); במחשב יש עכבר אחד מול הוראה לשתי ידיים" },
+        { "test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/05-play-early.jpg (\"שלא ייראה זהב\" כשזהב השולחן נראה תמיד מעל ומתחת ללחם; שני שולחנות: תלת-ממדי מאחור וצהוב שטוח מלפנים)" },
+        { "test_he": "אין מונח לא מוכר בלי המחשה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:83,89,90 (טפח, בזיך, קנים, סדר, מגדל, מנחות יא ז)" }
+      ]
+    },
+    "9": {
+      "score": 6,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "הטעות נראית בעולם", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:94 (הפער מסומן רק בפס צהוב בהיר מהבהב על שולחן צהוב, בציור שטוח ולא בעולם); רגע הטעות לא צולם" },
+        { "test_he": "ברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:83 + src/game/h139/act3d.js:151 (הודעה של 10 מילים עם \"טפח\" שנעלמת אחרי 1.4 שניות)" },
+        { "test_he": "ניסיון חוזר מיד", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:44 (בשבר הלחם חוזר 0.05 אחורה וממשיכים לגרור)" },
+        { "test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:1 (\"Pure, no randomness, no clock\")" },
+        { "test_he": "בלי ניקוד שלילי", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:47 (40/20/10 לפי מספר השברים, אין הורדה)" },
+        { "test_he": "אין מצב תקוע", "result": "pass", "evidence": "code:src/game/h162/m-shabbat.js:39-44 (החדש לא עובר את הישן; p חוזר ל-q לכל היותר)" }
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:146 (direction='rtl'); still:phone/05-play-early.jpg" },
+        { "test_he": "גופן 12px ומעלה בנייד", "result": "fail", "evidence": "measure:profiles.phone.dom.controls gm-db font=10.5 (כפתורי HUD עליונים); בתוך המשחקון 14-20px" },
+        { "test_he": "ניגודיות וטקסט קריא בלי חפיפה", "result": "fail", "evidence": "still:phone/05-play-early.jpg, still:pc/09-end-budget.jpg (פס הציטוט מכסה את פס \"השלב הבא\" וטקסט רפאים נראה דרכו; kit160.js:20 y=46 מול gm-pill y=58)" },
+        { "test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:94 (הפער מסומן בצבע בלבד; במחשב אין רטט)" },
+        { "test_he": "בלי הבהוב מהיר", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:94 (sin(t*10) = כ-1.6 הרץ, שקיפות 0.6-1)" },
+        { "test_he": "טקסט לא חתוך ולא גולש", "result": "pass", "evidence": "measure:profiles.phone.dom.overflow=[]" }
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        { "test_he": "טון שמכבד גם בן 13 ומובן לבן 8", "result": "fail", "evidence": "still:phone/05-play-early.jpg (לשון משנה \"מושכין... טפחו של זה\" בלי תרגום)" },
+        { "test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "code:src/game/h162/act-shabbat.js:83,89 (טפח, בזיך, קנים לא מוסברים; הקנים מצוירים כקו דק)" },
+        { "test_he": "בלי קישורים החוצה", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:61-104 (אין קישור)" },
+        { "test_he": "בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "code:src/game/h162/act-shabbat.js:80-87 (הודעות עניניות)" },
+        { "test_he": "אין הודעות מפתחים בממשק", "result": "fail", "evidence": "measure:profiles.phone.dom.texts \"עד כאן בנוי המשחק\" / \"(בבנייה)\"" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "הלחם והשולחן הם ציור שטוח דו-ממדי מעל העולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [ { "type": "still", "ref": "phone/06-play-mid.jpg" }, { "type": "still", "ref": "pc/09-end-budget.jpg" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:93-99" }, { "type": "code", "ref": "src/game/h162/kit162.js:15-21" } ],
+      "child_impact_he": "הילד רואה מלבן צהוב ושני נקניקים חומים שטוחים מעל שולחן תלת-ממדי אמיתי. נראה כמו אפליקציה, לא כמו המקדש.",
+      "systemic": true, "layer": "assets", "shared_code": "src/game/h160/kit160.js:32 (stationAct מצייר על קנבס act3d)",
+      "fix_he": "להזיז לחמים תלת-ממדיים על השולחן התלת-ממדי עצמו, עם המצלמה מעליו; לבטל את הציור השטוח.",
+      "retest_he": "צילום אמצע משחק בטלפון: הלחמים חפצים בעולם, אין מלבן צהוב שטוח.", "needs_live": false
+    },
+    {
+      "title_he": "הנגיעה לא על הלחם והלחם לא נשאר מתחת לאצבע",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:69-78" } ],
+      "child_impact_he": "נוגעים בכל מקום בחצי המסך, והלחם רץ פי 2 מהר מהאצבע. הילד לא מרגיש שהוא מחזיק לחם, ומאבד שליטה בפער.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:136-143",
+      "fix_he": "לתפוס את הלחם עצמו ולהזיז אותו 1:1 עם האצבע (הקרנה על השולחן).",
+      "retest_he": "גרירה של 100px מזיזה את הלחם 100px ונשאר מתחת לאצבע.", "needs_live": true
+    },
+    {
+      "title_he": "ברמה 3 הבזיך יושב על קו האמצע: נגיעה בחציו השמאלי נחשבת משיכה",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:70" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:102" } ],
+      "child_impact_he": "הילד נוגע בכוס כמו שביקשו, ובמקום דחיפה הלחם הישן זז. זה נראה כמו באג.",
+      "systemic": false, "layer": "input", "shared_code": null,
+      "fix_he": "לבדוק את הנגיעה בכוס לפני חלוקת החצאים, או להזיז את הכוס לחצי הימני.",
+      "retest_he": "רמה 3: נגיעה בכל נקודה בכוס מפעילה דחיפה עדינה.", "needs_live": false
+    },
+    {
+      "title_he": "צביטה במשחקון נקראת כמשיכה ודחיפה ואין זום החוצה",
+      "dim": 4, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:70-74" }, { "type": "code", "ref": "src/game/h139/act3d.js:154" }, { "type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false" } ],
+      "child_impact_he": "ילד שמנסה לצבוט כדי לראות את ההיכל מזיז את הלחמים ופותח פער זהב.",
+      "systemic": true, "layer": "camera", "shared_code": "src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)",
+      "fix_he": "לזהות שתי אצבעות שנעות זו אל זו כצביטה ולהעביר לבמאי.",
+      "retest_he": "צביטה בתוך המשחקון: מבט על, הלחם לא זז, וחזרה לעבודה.", "needs_live": true
+    },
+    {
+      "title_he": "10 השניות הראשונות: שתי שורות של 12 מילים, בלי יד-רמז",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:89-90" } ],
+      "child_impact_he": "ילד בן 9 רואה ציטוט במשנה ועוד משפט ארוך, ואין יד שמראה איפה לשים אגודלים ולאן לגרור.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:32 (אין A.hand בגלים 4-8)",
+      "fix_he": "שורה קצרה (\"מושכים ודוחפים יחד\") ושתי ידיים מונפשות שגוררות שמאלה; הציטוט אחרי ההצלחה.",
+      "retest_he": "צילום פתיחה: עד 5 מילים ויד; היד נעלמת אחרי גרירה נכונה.", "needs_live": false
+    },
+    {
+      "title_he": "\"שלא ייראה זהב\" כשזהב נראה כל הזמן, ושני שולחנות על המסך",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/08-play-mid.jpg" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:93-94" } ],
+      "child_impact_he": "פסי זהב מעל ומתחת ללחם תמיד גלויים, אז הילד לא מבין איזה זהב אסור. מאחור רואים גם שולחן חום בעולם.",
+      "systemic": false, "layer": "other", "shared_code": null,
+      "fix_he": "לחם שממלא את כל רוחב המשטח, והפער היחיד שמתגלה הוא בין שני הלחמים.",
+      "retest_he": "צילום ברגע פער: הזהב היחיד שנראה הוא הפער.", "needs_live": false
+    },
+    {
+      "title_he": "במחשב עכבר אחד, וההוראה מבקשת שתי ידיים בבת אחת",
+      "dim": 7, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:70-78" }, { "type": "code", "ref": "src/game/h162/m-shabbat.js:42" }, { "type": "guess", "ref": "ברמה 2 הנטייה נמדדת מהפרש מהירויות; עם עכבר אחד תמיד רק יד אחת זזה" } ],
+      "child_impact_he": "במחשב הילד לא יודע מה זה \"שמאל\" ו\"ימין\" עם עכבר אחד, וצריך לגלות לבד שמחליפים חצאי מסך.",
+      "systemic": true, "layer": "input", "shared_code": "src/game/h139/act3d.js:136 (העכבר = אצבע אחת)",
+      "fix_he": "במחשב: מקשים או גרירה אחת שמזיזה את שניהם עם הפרש לפי מהירות; הוראה נפרדת למחשב.",
+      "retest_he": "רמות 1-2 במחשב בעכבר בלבד: הצלחה בלי שבירה ובלי הסבר חיצוני.", "needs_live": true
+    },
+    {
+      "title_he": "רגע הכישלון: הודעה של 10 מילים שנעלמת אחרי 1.4 שניות, והפער מסומן רק בצבע",
+      "dim": 9, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:83" }, { "type": "code", "ref": "src/game/h139/act3d.js:151" }, { "type": "code", "ref": "src/game/h162/act-shabbat.js:94" } ],
+      "child_impact_he": "הלחם קופץ אחורה, צליל חבטה, ומשפט עם \"טפח\" שנעלם לפני שילד בן 9 קורא אותו. הוא לא יודע שהיד השמאלית מהרה מדי.",
+      "systemic": true, "layer": "feedback", "shared_code": "src/game/h139/act3d.js:150-151 (A.pop 1.4s לכל המשחקונים)",
+      "fix_he": "הצגה בעולם: חץ על היד שמקדימה (\"לאט בשמאל\"), 3 מילים, שנשאר עד שהפער נסגר.",
+      "retest_he": "רצף פריימים של שבר: ההודעה קצרה ונשארת עד התיקון.", "needs_live": true
+    },
+    {
+      "title_he": "פס הציטוט מכסה את פס \"השלב הבא\" ופס ההוראה מכסה את השולחן בטלפון",
+      "dim": 13, "severity": "S2",
+      "evidence": [ { "type": "still", "ref": "phone/05-play-early.jpg" }, { "type": "still", "ref": "pc/09-end-budget.jpg" }, { "type": "code", "ref": "src/game/h160/kit160.js:20" }, { "type": "measure", "ref": "profiles.phone.dom.controls gm-pill box=[231,58,338,38]" } ],
+      "child_impact_he": "טקסט רפאים מבצבץ מתחת לציטוט ומבלבל, והקצה העליון של השולחן מוסתר.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/h160/kit160.js:20 (law y=46) + src/game/h139/act3d.js:177 (hint y=96)",
+      "fix_he": "להסתיר את פס \"השלב הבא\" בזמן משחקון ולמקם את ההוראה מחוץ לאזור העבודה.",
+      "retest_he": "צילום 800x360 ו-640x360: אין חפיפה בין פסים ואין פס על השולחן.", "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: טפח, בזיך, קנים, סדר",
+      "dim": 15, "severity": "S2",
+      "evidence": [ { "type": "code", "ref": "src/game/h162/act-shabbat.js:83,89,90" } ],
+      "child_impact_he": "ילד בן 8-10 לא יודע מה זה טפח או בזיך, והקנים מצוירים כקו דק שלא מזהים.",
+      "systemic": true, "layer": "content", "shared_code": null,
+      "fix_he": "תמונה קטנה ומילה פשוטה בפעם הראשונה (\"בזיך = כוס לבונה\", \"טפח = רוחב יד\").",
+      "retest_he": "כל מונח מופיע בפעם הראשונה עם ציור או הסבר של 3 מילים.", "needs_live": false
+    },
+    {
+      "title_he": "כפתורי ה-HUD העליונים בגופן 10.5px וקטנים מ-48px",
+      "dim": 13, "severity": "S3",
+      "evidence": [ { "type": "measure", "ref": "profiles.phone.hud.smallTargets gm-db 50x44 font 10.5; gm-chip 34px" } ],
+      "child_impact_he": "תוויות קטנות קשות לקריאה ולהקשה בטלפון.",
+      "systemic": true, "layer": "hud", "shared_code": "src/game/ui.js",
+      "fix_he": "12px לפחות ו-48px גובה, או להסתיר בזמן משחקון.",
+      "retest_he": "מדידת DOM בטלפון: אין small-font ואין small-target.", "needs_live": false
+    },
+    {
+      "title_he": "הודעת מפתחים בממשק: \"עד כאן בנוי המשחק... (בבנייה)\"",
+      "dim": 15, "severity": "S3",
+      "evidence": [ { "type": "still", "ref": "phone/02-ready.jpg" }, { "type": "measure", "ref": "profiles.phone.dom.texts \"עד כאן בנוי המשחק\"" } ],
+      "child_impact_he": "הילד מקבל תחושה שהמשחק לא גמור.",
+      "systemic": true, "layer": "hud", "shared_code": null,
+      "fix_he": "להסיר מהגרסה לשחקנים.",
+      "retest_he": "צילום פתיחה בלי הפס.", "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "אין מצב תקוע ואין לחץ זמן: שבר מחזיר את הלחם קצת אחורה וממשיכים, והניקוד לא יורד מתחת לאפס (m-shabbat.js:44,47).",
+    "worst": "ציור שטוח מעל שולחן אמיתי, נגיעה בחצי מסך שלא נשארת על הלחם, ושתי שורות ארוכות בלי יד-רמז. ילד בן 9 לא יבין שצריך שתי ידיים באותו קצב.",
+    "prototype": "הלחמים והשולחן הצהוב (קנבס דו-ממדי), הקנים כקו דק, הבזיך כעיגול; רמות 2 ו-3 לא צולמו כלל.",
+    "needs_live": [
+      "האם ילד מבין תוך 10 שניות שצריך לגרור בשתי ידיים שמאלה",
+      "נוחות שני אגודלים בטלפון לרוחב: מרחק 336px ואחיזה חוזרת",
+      "רגע השבר: האם הילד קורא ומבין את ההודעה",
+      "רמות 2 ו-3 (מגדל, קנים, בזיך) לא צולמו",
+      "משחק בעכבר אחד במחשב",
+      "עוצמת הצלילים והרטט"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "משחקון מיומנות עם רעיון טוב (שתי ידיים, טפחו כנגד טפחו), אבל בטלפון הוא ציור שטוח מעל העולם, הנגיעה לא על הלחם, ואין יד-רמז. רגע הכישלון מוסבר במשפט ארוך שנעלם מהר, ומונחים כמו טפח ובזיך לא מוסברים. לא מאושר."
+}

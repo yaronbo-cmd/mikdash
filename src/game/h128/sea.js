@@ -19,6 +19,8 @@
  * each stays to the eye (a rough knot, a hole in the plank and a bent ring) and goes on to the next work on the same ship.
  *   SEA = { icon, title, walkLine, stand, prepare, make(m, X) → act }
  */
+import { dropTex } from '../olam/tnu-tipa.js';
+import { lump } from '../olam/tnu-even.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createSea3d } from './sea3d.js';
@@ -31,6 +33,7 @@ import { filmFigs } from './figgate.js';
 import { fingers, MOUSE } from '../h113/acts.js';
 import { SH6, leafSlab, clamp, lerp, ease, TAU } from './world.js';
 import { BOOK } from '../world/grid.js';
+import { CUT68 } from '../olam/tnu-skip.js';   // ── tnufa 6–8 ── ── /tnufa ──
 
 const S6 = BOOK.s06, SB = S6.sea, DK = SB.deck, QY = SB.quay, CM = SB.cam, CM6 = S6.cam;
 const GRIP = 46;                 // (a tail's, a ring's, the hook's touch radius on the screen, px: at least 44, the nearest wins)
@@ -99,7 +102,7 @@ function buildExtras(S) {
   const fib = keep(new THREE.BoxGeometry(1, 1, 1)); fib.translate(0, 0.5, 0);
   E.NF = 4 * 12; E.fib = new THREE.InstancedMesh(fib, keep(new THREE.MeshLambertMaterial({ color: '#D9C9A0' })), E.NF); E.fib.frustumCulled = false; deck.add(E.fib);
   // the rough knots (lumps of rope) and the scars a ring pulled out leaves: a hole in the plank, the bent ring beside it
-  const kg = keep(new THREE.IcosahedronGeometry(0.26, 0)); kg.scale(1.25, 0.8, 1.05);
+  const kg = keep(lump(0.26, 2, 1.6)); kg.scale(1.25, 0.8, 1.05);
   E.knot = new THREE.InstancedMesh(kg, keep(new THREE.MeshLambertMaterial({ color: '#7A5E3A' })), 8); E.knot.count = 0; E.knot.frustumCulled = false; deck.add(E.knot);
   const hole = new THREE.BoxGeometry(0.75, 0.05, 0.42); hole.translate(0, 0.02, 0);
   const bent = new THREE.TorusGeometry(0.28, 0.07, 5, 10, Math.PI * 1.35); bent.rotateX(Math.PI / 2 - 0.5); bent.scale(1.25, 1, 0.7); bent.translate(0.65, 0.1, 0.15);
@@ -111,7 +114,7 @@ function buildExtras(S) {
   // the splash (points thrown up where the door hits the water; in the sea's frame)
   const NS = 160, sp = new Float32Array(NS * 3).fill(-999);
   const spG = keep(new THREE.BufferGeometry()); spG.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  E.splash = new THREE.Points(spG, keep(new THREE.PointsMaterial({ color: '#E8F0EE', size: 0.55, transparent: true, opacity: 0.9, depthWrite: false })));
+  E.splash = new THREE.Points(spG, keep(new THREE.PointsMaterial({ map: dropTex(), color: '#E8F0EE', size: 0.55, transparent: true, opacity: 0.9, depthWrite: false })));
   E.splash.frustumCulled = false; E.splash.visible = false; S.scene.add(E.splash); E.sp = { P: sp, V: new Float32Array(NS * 3), L: new Float32Array(NS), N: NS, G: spG };
   // the shore the ship leaves (the opening picture only; המחשה): a long low strip astern
   const C = SB.coast, shore = new THREE.Mesh(keep(new THREE.BoxGeometry(60, C.h, C.w)), keep(new THREE.MeshLambertMaterial({ color: '#B8A27E' })));
@@ -374,7 +377,10 @@ function makeSea(m, X) {
     if (ph === 'hold' || ph === 'turn' || ph === 'calm') { const b = CM.hold; const k = clamp(u / 0.45, 0, 1); S.camDeck([b[0][0], b[0][1] + 3 * k + (ph === 'calm' ? A.calmT * 2 : 0), b[0][2] - 1 * k - (ph === 'calm' ? A.calmT * 2 : 0)], b[1], 0.3, 0.6); return; }   // (B6: the act's own lift rises less: the rings 60 px and more at u 0.22)
     if (ph === 'sorry') { S.camDeck(CM.sorry[0], CM.sorry[1], 0.3, 0.6); return; }
     if (id === 'sea3') {
-      const k = clamp(u / 0.45, 0, 1) + clamp((u - 0.45) / 0.55, 0, 1) * 0.6, a = CM.akko, b = CM.akkoLift;
+      const k = clamp(u / 0.45, 0, 1) + clamp((u - 0.45) / 0.55, 0, 1) * 0.6, a0 = CM.akko, b = CM.akkoLift;
+      // ── gal6 ── (the hook over the ring: near and from above, eased in as the ship lies at the quay and out as the door hangs)
+      const near = CM.akkoHook && (ph === 'hook' || (ph === 'arrive' && A.arT > 3)) ? 1 : 0; A.hkK = (A.hkK || 0) + (near - (A.hkK || 0)) * Math.min(1, dt * 2.6);
+      const hk = A.hkK, a = hk < 0.002 ? a0 : [0, 1].map((i) => a0[i].map((v, j) => lerp(v, CM.akkoHook[i][j], hk)));
       S.camDeck([lerp(a[0][0], b[0][0], k), lerp(a[0][1], b[0][1], k), lerp(a[0][2], b[0][2], k)], [lerp(a[1][0], b[1][0], k), lerp(a[1][1], b[1][1], k), lerp(a[1][2], b[1][2], k)], 0, 0); return;
     }
     const n = s ? nextSwell(s) : null;
@@ -386,7 +392,7 @@ function makeSea(m, X) {
   /* ── the fingers ── */
   const tailScr = (k) => { const R = RP[k], c = DK.coil[k]; return deckScr(c[0] - R.pull * 1.4, 0.16 + R.pull * 0.3, c[1]); };
   const ringScr = (h) => { const hd = DK.handles.stbd[h === 'L' ? 0 : 1]; return deckScr(hd[0], P.top + 0.4, hd[1] + 0.5); };
-  function nearest(p, list) { let best = null, bd = 1e9; for (const [key, q] of list) { if (!q || !q.on) continue; const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < bd) { bd = d; best = key; } } return bd <= GRIP ? best : null; }
+  function nearest(p, list) { let best = null, bd = 1e9; for (const [key, q] of list) { if (!q || !q.on) continue; const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < bd) { bd = d; best = key; } } return bd <= GRIP || best === 'haul' ? best : null; }   // (the hauling end is the only grip of its phase: a pull anywhere hauls)
   const taken = (key) => [...A.fing.values()].includes(key);
   /** (the probe's measure of the play's frame) the ship's share of the screen's width (her deck's outline and her two ends), each
    *  coil's size on the screen (its torus across, px) and the least distance between two coils (px) */
@@ -644,16 +650,18 @@ function makeSea(m, X) {
   function hookScr() { return worldScr(ak3.hook); }
   function haulScr() { return worldScr(v3.set(QY.haul[0], qTop() + 1, QY.haul[1]).clone()); }
   function hookTo(f) {
-    const r = rayOf(f), d = r.direction, o = r.origin; if (Math.abs(d.z) < 1e-4) return;
+    const r = rayOf(f), d = r.direction, o = r.origin, wy = S.waterAt(BOB[0], BOB[1]);
+    // ── gal6 ── (seen from aft along the gap: the hook moves in the upright plane across it, at the ring)
+    if (CM.akkoHook) { if (Math.abs(d.x) < 1e-4) return; const t2 = (BOB[0] - o.x) / d.x; if (t2 < 0) return; ak3.hook.set(BOB[0], clamp(o.y + d.y * t2, wy - 0.8, E.headY - 3), clamp(o.z + d.z * t2, gapZ - 9, gapZ + 9)); return; }
+    if (Math.abs(d.z) < 1e-4) return;
     const tt = (gapZ - o.z) / d.z; if (tt < 0) return;
-    const wy = S.waterAt(BOB[0], BOB[1]);
     ak3.hook.set(clamp(o.x + d.x * tt, BOB[0] - 9, BOB[0] + 9), clamp(o.y + d.y * tt, wy - 0.8, E.headY - 3), gapZ);
   }
   function akkoBuild() {
     E.quay.visible = true; A.shipX = SS.t * 2.2;
     const g = door(); g.visible = true; g.userData = {}; if (g.parent !== S.scene) { S.ship.remove(g); S.scene.add(g); }
     g.rotation.set(0, 0, 0); g.quaternion.identity();
-    ak3.phi = 0; headAt(0, ak3.head); ak3.hook.set(QY.hookRest[0], E.Y0 + QY.hookRest[2], QY.hookRest[1]);
+    ak3.phi = 0; headAt(0, ak3.head); { const q = CM.akkoHook && QY.hookRest2 || QY.hookRest; ak3.hook.set(q[0], E.Y0 + q[2], q[1]); }
     // the derrick's crew on the quay, with the hauling end of the rope in their hands (they stand on the quay's top: the sea's frame)
     A.dcrew = [];
     for (const [x, z] of QY.crew) { const a = S.actors.add('worker', x, z, { y: 0, scale: 1.0, col: '#7A6046' }); if (a) { a.own128 = true; A.dcrew.push(a); } }
@@ -728,7 +736,9 @@ function makeSea(m, X) {
     const hv = Math.max(0, px) / 80 / Math.max(dt, 1e-3), ev2 = Math.max(0, -px) / 80 / Math.max(dt, 1e-3);
     const k = 1 - Math.exp(-dt / 0.15); A.haulV = lerp(A.haulV || 0, held('haul') ? hv : 0, k); A.easeV = lerp(A.easeV || 0, held('haul') ? ev2 : 0, k);
     const wy = S.waterAt(BOB[0], BOB[1]);
-    const inp = a.phase === 'hook' ? { hx: ak3.hook.x - BOB[0], hy: ak3.hook.y - wy } : a.phase === 'hoist' ? { haul: A.haulV } : a.phase === 'land' ? { ease: A.easeV } : {};
+    // ── gal6 ── (a thumb's worth of room on the screen: the hook's reach is at least 20 px of it)
+    let rk = 1; if (a.phase === 'hook') { const r0 = worldScr(ak3.ring), r1 = worldScr(_a.copy(ak3.ring).add(_b.set(0, 1, 0))), pxA = Math.hypot(r1.x - r0.x, r1.y - r0.y) || 1; rk = Math.min(1, AKKO.HOOK_R * pxA / 20); }
+    const inp = a.phase === 'hook' ? { hx: (CM.akkoHook ? ak3.hook.z - gapZ : ak3.hook.x - BOB[0]) * rk, hy: ringY(a.t) + (ak3.hook.y - wy - ringY(a.t)) * rk } : a.phase === 'hoist' ? { haul: A.haulV } : a.phase === 'land' ? { ease: A.easeV } : {};
     akkoStep(a, inp, dt);
     // (build 128 tuning T5) the derrick's block creaks with the swing: its pitch rising while the door swings toward the quay (ω > 0, the
     // time to haul), falling while it swings back; faster as it swings faster
@@ -892,6 +902,7 @@ function makeSea(m, X) {
         marks();
         if (id === 'sea3') { akkoBuild(); A.phase = 'arrive'; A.arT = 0; X.line(LINES.akko, 6200); }
         else if (id === 'sea1') { A.phase = 'open'; A.t = 0; X.line(LINES.open + ' · הקישו לדלג', 0); }
+        else if (CUT68 && id === 'sea2') ropesDone();   // ── tnufa 6–8 ── (the sea is one short story: from the throw, Yoma 38a) ── /tnufa ──
         else playStart();
         frame(0); if (fresh) fade(false, 600);
       }, fresh ? 1000 : 0);
@@ -908,6 +919,7 @@ function makeSea(m, X) {
     // (rule 66: a right-half touch is the act's only on one of its grips — a rope's tail, a ring, the hook, the hauling end — or to skip
     //  a film; any other right-half drag lifts the camera)
     wants(p) { if (['open', 'caravan', 'sorry'].includes(A.phase)) return true; if (!p || !S) return false; return !!nearest(p, gripsNow()); },
+    still: () => ['ropes', 'hold', 'hook', 'hoist', 'land'].includes(A.phase),
     holds() { return A.fing.size > 0; },
     end() {
       FG.detach(); V.stop(); X.line('', 0);

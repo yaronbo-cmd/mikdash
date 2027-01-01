@@ -1,0 +1,203 @@
+{
+  "row": "b160:b164=lechem1",
+  "reviewer": "C",
+  "itemType": "shift",
+  "scores": {
+    "1": { "score": 3, "na_reason_he": "",
+      "tests": [
+        { "test_he": "השחקן שולט במשתנה אמיתי והתוצאה משתנה", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:21 (גובה הדופן נחתך ל-1: גוררים את שתיהן עד הסוף ומקבלים שוויון מושלם); code:src/game/h160/m-lishkot4.js:46-48 + act-lishkot4.js:36 (שתי הקשות בלי תנועה = מהירות 0 ו-0 = 'שלם' 40 נקודות)" },
+        { "test_he": "המטרה מובנת תוך 5 שניות", "result": "unknown", "evidence": "still:phone/05-play-early.jpg (שורת הוראה של 9 מילים, הדפנות בגובה 0 לא נראות, רואים רק פס בצבע בצק וקו מקווקו)" },
+        { "test_he": "יש במה להשתפר והניקוד משקף דיוק", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:21,46-48 (ניקוד מלא בלי דיוק); code:src/game/h160/act-lishkot4.js:45 (צבע הלחם נעצר ב-b=1.1 ואילו הזהב נמשך עד 1.35: הצבע לא מלמד, רק מסגרת צהובה)" },
+        { "test_he": "ניסיון נוסף בלי ניווט", "result": "unknown", "evidence": "measure:levels[].skipped='row time budget'; play.ended=false בשני הפרופילים" },
+        { "test_he": "אין זמן מת ואין חזרות מיותרות", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:31 (ברמה 1 התנור הוא המתנה של כ-3.4 שניות עד מסגרת צהובה, בלי שום פעולה)" }
+      ] },
+    "2": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "תגובה ראשונית לכל קלט תוך 100ms", "result": "unknown", "evidence": "measure:eventLog.inputs=[] (הרובוט קרא למודל ישירות, אין קלט אמיתי); code:src/game/h160/act-lishkot4.js:28 (הדופן עולה בכל פריים בזמן גרירה)" },
+        { "test_he": "אין נעילת קלט שהמכניקה לא מחייבת", "result": "pass", "evidence": "code:src/game/h160/kit160.js:42-44 (אין נעילה בשלד, רק D.done)" },
+        { "test_he": "הצלחה בשני ערוצים לפחות", "result": "pass", "evidence": "measure:phone.eventLog.sounds chime/perfect/good + vibrate [12,30,18] ב-tGame 30062; still:phone/06-hit.jpg (+40)" },
+        { "test_he": "'מושלם' נבדל מ'טוב'", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:33 (בתבנית: 'טוב' (20) מקבל thud כמו כישלון); code:src/game/h139/act3d.js:80 (טוב וזהב אותו צליל good, לזהב נוסף רק quick)" },
+        { "test_he": "מסך מלא רק בסוף משחקון מושלם", "result": "pass", "evidence": "code:src/game/h157/kit157.js:79 (X.perfect רק כש-perfect ו-3 כוכבים בסוף)" },
+        { "test_he": "האפקט לא מכסה את החפץ הפעיל יותר מחצי שנייה", "result": "unknown", "evidence": "still:burst-hit-phone.jpg (אין הבזק או מילה נראים בשמונת הפריימים; טיימרי ה-juice בזמן קיר: הערכה בלי כרטיס מסך)" }
+      ] },
+    "3": { "score": 2, "na_reason_he": "",
+      "tests": [
+        { "test_he": "לכל חפץ שהשחקן פועל עליו נפח ומראה תלת־ממדי וחומר מזוהה", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:42-47 (התבנית, התנור, הלחמים והרדייה מצוירים כמלבנים מעוגלים ואמוג'י על קנבס דו־ממדי); still:phone/06-hit.jpg; still:phone/16-end-budget.jpg" },
+        { "test_he": "אבן, עץ, מתכת, זהב ומים נבדלים", "result": "fail", "evidence": "still:phone/16-end-budget.jpg (התנור והלחם הם צבעים שטוחים בלי חומר)" },
+        { "test_he": "אפס נכסי placeholder", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:26 (שולחן = A.box קופסה חשופה); code:src/game/h160/act-lishkot4.js:47 (רדייה = הטקסט '⟵ 🍞 ⟵' ושני 👍); code:src/game/h160/world160.js:21 (12 הלחמים בעולם = BoxGeometry)" },
+        { "test_he": "הצללית מזוהה ב-800×360", "result": "fail", "evidence": "still:phone/06-hit.jpg (אליפסה חומה ושני מלבנים בהירים: לא ניתן לזהות תנור או לחם בלי הטקסט)" },
+        { "test_he": "דמות מהסט החדש בתנוחת עבודה ליד החפץ, עם אנימציית עבודה", "result": "fail", "evidence": "code:src/game/h157/kit157.js:20 (ambientDmut, תנועת רקע ולא עבודה); still:pc/07-play-early.jpg (הכוהן עומד ליד קופסה); still:phone/06-hit.jpg (בשלב התנור הכוהן מוסתר מאחורי השכבה)" }
+      ] },
+    "8": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמות 2 ו-3 מוסיפות כלל או מיומנות (בקוד)", "result": "pass", "evidence": "code:src/game/h160/m-lishkot4.js:31,33 (רמה 2: צד חם והחלפת לחמים); :22,25 (רמה 3: קרנות); :19 (זוגות 1/2/3)" },
+        { "test_he": "רמות 2 ו-3 נבדלות בצילום", "result": "unknown", "evidence": "measure:levels[0].skipped='row time budget', levels[1].skipped='row time budget'" },
+        { "test_he": "העזרה יורדת", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:45 (מסגרת הזהב על לחם מוכן מופיעה בכל הרמות); :38 (אותה שורת רמז ארוכה); code:src/game/h160/act-lishkot4.js:42 (קו המטרה המקווקו בכל רמה)" },
+        { "test_he": "אין קיר קושי", "result": "unknown", "evidence": "guess: ברמה 3 שתי ידיים צריכות לנהל 4 גרירות (דפנות וקרנות) בעכבר אחד, לפי act-lishkot4.js:30" }
+      ] },
+    "11": { "score": 5, "na_reason_he": "",
+      "tests": [
+        { "test_he": "צליל ייחודי למגע", "result": "fail", "evidence": "code:src/game/h160/act-lishkot4.js:28-31 (אין צליל בגרירת הדופן או בנגיעה בלחם)" },
+        { "test_he": "צליל להצלחה ולמושלם", "result": "pass", "evidence": "measure:phone.eventLog.soundsByMoment.perfect=[chime,ui,perfect,good]" },
+        { "test_he": "צליל לטעות", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:33 (thud בתבנית, crack ברדייה; אבל 'low' ו-'raw' שקטים)" },
+        { "test_he": "צליל לסיום", "result": "pass", "evidence": "code:src/game/h160/act-lishkot4.js:33 (table → fanfare)" },
+        { "test_he": "צלילים ייחודיים למשחקון ולא צליל אחד לכל דבר", "result": "fail", "evidence": "code:src/game/h139/act3d.js:30 (אין VOICE ל-lechem: good/crack הכלליים); chime ו-starPop משותפים לכל התחנות" },
+        { "test_he": "אין הצטברות; יש השתקה", "result": "pass", "evidence": "code:src/game/audio.js:34,78 (bh_mute); הצטברות: דורש בדיקה חיה (ארבעה צלילים באותה מילישנייה, measure:phone.eventLog.sounds tWall 76638-76654)" }
+      ] },
+    "14": { "score": 4, "na_reason_he": "",
+      "tests": [
+        { "test_he": "רמה עולה בביקור חוזר", "result": "unknown", "evidence": "code:src/game/h160/kit160.js:33 (n = visitOf נשלח, אבל makeLechem מתעלם מ-n: m-lishkot4.js:17-19); הרמה נקבעת ב-hash" },
+        { "test_he": "שיא אישי", "result": "fail", "evidence": "code:src/game/h160/m-lishkot4.js:53 (out שומר רק pairs ו-cracks)" },
+        { "test_he": "תוצאה שנשארת בעולם", "result": "pass", "evidence": "code:src/game/h160/world160.js:21 (12 לחמים על השולחן אחרי המסירה; קופסאות חשופות, ולא תלויות באיכות)" },
+        { "test_he": "רואים שיפור", "result": "fail", "evidence": "code:src/game/h160/world160.js:21 (אותם 12 לחמים בין אם נסדקו ובין אם יצאו מושלמים)" }
+      ] }
+  },
+  "findings": [
+    {
+      "title_he": "התבנית, התנור והלחמים הם ציור שטוח על המסך ולא חפצים בעולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:42-47" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:26" },
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "phone/16-end-budget.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" }
+      ],
+      "child_impact_he": "הילד רואה אליפסה חומה עם שני מלבנים בהירים שמכסה את העולם. אין תנור, אין בצק, אין לחם. הרדייה היא חץ ואמוג'י. זה נראה כמו שרטוט, לא כמו משחק.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h160/kit160.js:57 (draw על קנבס ה-act3d, כל גל 4)",
+      "fix_he": "לבנות בעולם תנור אבן אמיתי בבית גרמו, טפוס עם שתי דפנות וקרנות שעולות בתלת־ממד, ולחם שמשחים בחומר. הקנבס רק לרמזים.",
+      "retest_he": "צילום 800×360 בכל שלב (תבנית, תנור, רדייה): מזהים תנור ולחם בלי לקרוא טקסט, והכוהן נראה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "רדייה מושלמת בשתי הקשות בלי תנועה",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:36" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:46-48" }
+      ],
+      "child_impact_he": "מהירות של הקשה בלי החלקה היא 0, ושתי מהירויות 0 נחשבות 'שוות'. ילד שמקיש פעמיים מקבל 'שלם' ו-40 נקודות. המיומנות של השלב לא נדרשת.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "לדרוש מרחק מינימלי (למשל 120 פיקסלים) ומהירות מינימלית לכל אגודל, ולבדוק ששתי הגרירות חופפות בזמן.",
+      "retest_he": "שתי הקשות בלי תנועה: אין ניקוד ומופיע רמז. החלקה אחת מהירה ואחת איטית: סדק.",
+      "needs_live": false
+    },
+    {
+      "title_he": "תבנית מושלמת בלי דיוק: גוררים את שתי הדפנות עד הסוף",
+      "dim": 1, "severity": "S1",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:21" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:28" }
+      ],
+      "child_impact_he": "הגובה נחתך ל-1. מי שמושך את שתי הדפנות למעלה עד הסוף מקבל שוויון מלא ו'מדויק!'. אין מה ללמוד ואין במה להשתפר.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יעד גובה בתוך הטווח (למשל 0.7 עם סימן חבל או קרן של שבע אצבעות), מעבר ליעד הבצק נשפך; או גובה יעד משתנה בכל זוג.",
+      "retest_he": "גרירה של שתי הדפנות עד הקצה לא נותנת זהב.",
+      "needs_live": false
+    },
+    {
+      "title_he": "התנור הוא המתנה למסגרת צהובה, והצבע לא מלמד",
+      "dim": 1, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:45" },
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:31,36-40" },
+        { "type": "still", "ref": "phone/15-play-mid.jpg" }
+      ],
+      "child_impact_he": "ברמה 1 אין מה לעשות עד שמופיעה מסגרת. הצבע נעצר כבר ב-1.1 ולכן לחם שעבר את הזהב נראה בדיוק כמו לחם זהוב, ואז ההודעה 'שחום מדי' מפתיעה. לחם שעוד לא הזהיב מקבל את אותה הודעה 'שחום מדי'.",
+      "systemic": false, "layer": "feedback", "shared_code": null,
+      "fix_he": "להמשיך את הצבע עד שריפה קלה, להסיר את מסגרת הזהב מרמה 2, ולהפריד הודעה ל'עוד לבן' ול'שחום מדי'. ברמה 1 לתת פעולה בזמן האפייה (למשל להזיז לחמים).",
+      "retest_he": "שני צילומים: לחם זהוב ולחם שעבר: הם נבדלים בצבע. לחם לבן מקבל הודעה נכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המשחקון קצר מדי: שלוש מחוות ברמה 1, ובעולם מופיעים 12 לחמים",
+      "dim": 14, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:19 (pairs: lv)" },
+        { "type": "code", "ref": "src/game/h160/world160.js:21" },
+        { "type": "code", "ref": "src/game/h160/plan160.js:56 ('שתים־עשרה שלמות')" }
+      ],
+      "child_impact_he": "ברמה 1 אופים שני לחמים בשלוש פעולות והמשחקון נגמר. בעולם מופיעים 12 לחמים על השולחן גם אם אחד נסדק. אין תחושה שעשיתי את העבודה, ואין סיבה לחזור כי התוצאה זהה.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "יחידה שלמה: 6 זוגות (12 חלות) לאורך הרמות או בכל ביקור, והלחמים על השולחן לפי מה שנאפה באמת (סדוק, זהוב, מושלם). שיא אישי של זוגות מושלמים.",
+      "retest_he": "אחרי משחק עם סדק: על השולחן רואים לחם סדוק או חסר. ספירת לחמים תואמת למה שנאפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "החגיגה של צעד מושלם לא נוחתת על החפץ",
+      "dim": 2, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/m-lishkot4.js:26 (המעבר לתנור באותה קריאה)" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:80 (quick בנקודת הדלת, בלי mesh)" },
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:33 ('טוב' מקבל thud כמו טעות)" },
+        { "type": "still", "ref": "burst-hit-phone.jpg" }
+      ],
+      "child_impact_he": "ברגע שהתבנית מושלמת היא נעלמת והתנור כבר על המסך. ההבזק והמילה נקבעים לנקודה בעולם שמתחת לשכבה. 'טוב' נשמע כמו כישלון. הילד לא יודע מה היה טוב.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:80",
+      "fix_he": "להשהות את המעבר לשלב הבא כחצי שנייה, להבזיק זהב על הדפנות עצמן, ולתת לרמת 'טוב' צליל משלה.",
+      "retest_he": "רצף פריימים סביב תבנית מושלמת: התבנית נראית עם הבזק זהב ו'מושלם!' עליה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "השכבה מכסה את הכוהן ואת העולם, והכוהן לא עובד",
+      "dim": 3, "severity": "S2",
+      "evidence": [
+        { "type": "still", "ref": "phone/06-hit.jpg" },
+        { "type": "still", "ref": "pc/07-play-early.jpg" },
+        { "type": "code", "ref": "src/game/h157/kit157.js:20" }
+      ],
+      "child_impact_he": "בשלב התנור והרדייה הכוהן נעלם מאחורי אליפסה חומה. בשלב התבנית הוא עומד ליד קופסה ולא עושה כלום עם הידיים. זה נוגד את הכלל 'הכוהן נראה רק כשהידיים שלו עובדות'.",
+      "systemic": true, "layer": "assets",
+      "shared_code": "src/game/h157/kit157.js:13",
+      "fix_he": "התנור והתבנית בעולם, והכוהן בתנוחת לישה, הכנסה לתנור ורדייה. אם אין אנימציה, להוריד אותו.",
+      "retest_he": "צילום בכל שלב: הכוהן שלם ובתנוחת עבודה ליד החפץ.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העזרה לא יורדת ברמות",
+      "dim": 8, "severity": "S2",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:42,45" },
+        { "type": "measure", "ref": "levels[].skipped='row time budget'" }
+      ],
+      "child_impact_he": "גם ברמה 3 מסגרת הזהב אומרת מתי להוציא, והקו המקווקו מראה את הגובה. הקושי עולה רק בכמות הגרירות.",
+      "systemic": false, "layer": "levels", "shared_code": null,
+      "fix_he": "רמה 2: בלי מסגרת זהב (רק צבע). רמה 3: בלי קו מטרה, רק סימן הקרן.",
+      "retest_he": "צילומי רמה 2 ו-3: אין מסגרת זהב ואין קו מקווקו.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין צליל למגע ואין צלילים משלו",
+      "dim": 11, "severity": "S3",
+      "evidence": [
+        { "type": "code", "ref": "src/game/h160/act-lishkot4.js:28-33" },
+        { "type": "code", "ref": "src/game/h139/act3d.js:30" }
+      ],
+      "child_impact_he": "גרירת הדפנות שקטה, 'קירות נמוכים' ו'עוד לבן' שקטים. אין צליל של בצק, אש או לחם שיוצא מהתנור.",
+      "systemic": true, "layer": "sound",
+      "shared_code": "src/game/h139/act3d.js:30 (VOICE רק לארבעה משחקונים)",
+      "fix_he": "צליל עץ קל בעליית הדופן, פצפוץ אש בתנור, החלקה רכה ברדייה, וצליל קצר להודעות הטעות.",
+      "retest_he": "יומן הצלילים: צליל בכל מגע ובכל אירוע.",
+      "needs_live": true
+    }
+  ],
+  "answers_he": {
+    "best": "הרעיון: שלושה שלבים שונים של אפייה לפי המשנה (תבנית, תנור, רדייה) עם מחוות שונות, ותוספת כלל אמיתי בכל רמה (צד חם, קרנות).",
+    "worst": "אפשר לקבל ניקוד מלא בלי מיומנות: הדפנות עד הסוף, המתנה למסגרת, ושתי הקשות ברדייה.",
+    "prototype": "כל מה שהילד נוגע בו מצויר שטוח על המסך: אליפסה, מלבנים, אמוג'י וקופסה חשופה, והשכבה מסתירה את הכוהן.",
+    "needs_live": [
+      "האם הבזק ו'מושלם!' נראים על המסך ברגע התבנית המושלמת",
+      "האם שני אגודלים בבת אחת בטלפון נוחים בתבנית וברדייה, ואיך זה מרגיש בעכבר אחד",
+      "הצטברות ארבעה צלילים באותו רגע",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [
+    { "claim_he": "צד אחד של התנור חם יותר, והשוואת מהירות האגודלים ברדייה: אין להם מקור ולא סומנו כהמחשה", "rule_or_source": "klalim-he.md כלל 37: 'מה שאין לו מקור מסומן \"המחשה\" או \"טיוטה\"'", "verified": false },
+    { "claim_he": "בעולם מופיעים 12 לחמים על השולחן אף שנאפו 2 עד 6", "rule_or_source": "klalim-he.md כלל 55: 'שום תווית לא טוענת דבר שהמשחק לא מדד'", "verified": false }
+  ],
+  "approve": false,
+  "summary_he": "הרעיון של שלושה שלבי אפייה לפי המשנה טוב, אבל בפועל אפשר להצליח בלי מיומנות: הדפנות עד הסוף, המתנה למסגרת, ושתי הקשות. כל החפצים מצוירים שטוח על המסך ומסתירים את הכוהן. המשחקון קצר מאוד ברמה 1, ובעולם מופיעים 12 לחמים בלי קשר לאיכות."
+}

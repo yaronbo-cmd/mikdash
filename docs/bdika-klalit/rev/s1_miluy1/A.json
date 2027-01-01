@@ -1,0 +1,279 @@
+{
+  "row": "s1:miluy1",
+  "reviewer": "A",
+  "itemType": "skill",
+  "scores": {
+    "4": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "נוגעים בעולם עצמו, בלי כפתורי צד", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:112 (המכבש הוא כפתור ⚙ בפינה הימנית התחתונה) ; still:phone/01-open.jpg ; code:src/game/h165/act165-miluy.js:111 (בחירת חומר ברמה 2 בכפתורי צד שמאליים, still:phone/13-L2-open.jpg)"},
+        {"test_he": "יעדי מגע 48px ומעלה", "result": "pass", "evidence": "code:src/game/h165/act165-miluy.js:44 (נקודת שפיכה נתפסת ברדיוס 32 = 64px), :46 (מכבש 34), :51 (ענן 34) ; ה-HUD העליון כן קטן: measure:profiles.phone.hud.smallTargets (40: 62x34)"},
+        {"test_he": "החפץ עוקב אחרי האצבע", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:60 (גרירה מטה משנה זווית הטיה מופשטת; העגלה עצמה לא זזה עם האצבע) ; :61 המגרפה כן עוקבת"},
+        {"test_he": "צביטה לא מתפרשת כמהלך, וצביטה מוציאה לזום", "result": "fail", "evidence": "measure:profiles.phone.controls.zoomOutWorks=false ; measure:profiles.phone.controls.lookAroundWorks=false ; measure:profiles.phone.controls.canvasOverlay=['h109-ui h139-act'] ; code:src/game/h139/act3d.js:155"},
+        {"test_he": "שחרור אצבע לא משאיר פעולה תקועה", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:7 ('it stays when the finger lifts') ; code:src/game/h165/m165-miluy.js:219 (העגלה ממשיכה לשפוך כל עוד tiltT>0.05, גם בלי אצבע). מקרי הקצה עצמם לא נתקעו: measure:edge.cases[release-mid-drag].stuck.pointersStillDown=0"},
+        {"test_he": "הכול בטווח האגודלים", "result": "unknown", "evidence": "guess: נקודות השפיכה למעלה במרכז הפאנל (y~125 מתוך 360) רחוקות מאגודל; דורש בדיקה חיה"},
+        {"test_he": "HUD לא מכסה את העבודה", "result": "fail", "evidence": "measure:profiles.phone.dom.controls[*].coveredBy='canvas.h109-ui.h139-act' (כפתור התפריט מכוסה בבד המשחקון: אין יציאה באמצע) ; still:phone/07-play-mid.jpg (שורת ההוראה יושבת על תחתית הפאנל)"}
+      ]
+    },
+    "7": {
+      "score": 3,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "שורה אחת עד 5 מילים", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:37 (רמה 1: 10 מילים, רמה 2: 14, רמה 3: 14) ; :70 (11 מילים) ; still:phone/16-L3-open.jpg"},
+        {"test_he": "יד־רמז שנעלמת כשמתחילים נכון", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:130 (היד מופיעה רק אחרי 6 שניות בלי מגע, ורק על נקודת שפיכה 0; אין יד לגרירת ההטיה, למגרפה או למכבש) ; still:phone/01-open.jpg (אין יד בפתיחה)"},
+        {"test_he": "ההדגמה זהה למכניקה", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:130 (אין הדגמה של גרירה מטה בחצי הימני, של המגרפה בחצי השמאלי ושל מעבר מכבש לרוחב כל השכבה)"},
+        {"test_he": "תמיד ברור מה הצעד הבא", "result": "fail", "evidence": "still:phone/09-play-layer1.jpg ('השכבה הודקה והתכהתה. החוט עלה' בלי לומר מה עושים עכשיו) ; code:src/game/h165/act165-miluy.js:72 (מצב מכבש הוא מתג נסתר; שורת ההוראה מתרוקנת כשמכבים אותו)"}
+      ]
+    },
+    "9": {
+      "score": 4,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "הטעות נראית בעולם וברור לאן לתקן", "result": "fail", "evidence": "code:src/game/h165/m165-miluy.js:119 (מילוי עבה מעל החוט יוצר 'כיס' קבור שאינו מצויר: act165-miluy.js:97-101 מצייר רק תאים) ; code:src/game/h165/m165-miluy.js:113 (גבשושית: אירוע bump עם x, לא מסומנת במקום) ; measure:edge.miss.found=false ('no failure feedback from any wrong gesture')"},
+        {"test_he": "ניסיון חוזר מיד", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:87,135 (השכבה השלישית נסגרת ומיד השוורים חוצים; הכיסים מתגלים רק אז ואי אפשר לתקן) ; ברמה 3 כן: code:src/game/h165/m165-miluy.js:166 גשם חוזר בחינם. כפתור 'שוב' בסיכום לא נראה בצילומים (code:src/game/h109/director.js:1064)"},
+        {"test_he": "בלי לחץ זמן", "result": "pass", "evidence": "code:src/game/h139/act3d.js:12 ('no timer') ; code:src/game/h165/m165-miluy.js (אין טיימר בכללים)"},
+        {"test_he": "בלי ניקוד שלילי", "result": "fail", "evidence": "code:src/game/h139/act3d.js:88 (נזק בינוני = X.loss(20)) ; code:src/game/h165/m165-miluy.js:143 (חומה רטובה, רמה 2) ; :238 (סדק ברגל החומה, רמה 3)"},
+        {"test_he": "אין מצב תקוע", "result": "pass", "evidence": "measure:edge.cases (rapid-taps, release-mid-drag, cancel-mid-drag: pointersStillDown=0, no errors) ; measure:exploit.anyGain=false"}
+      ]
+    },
+    "13": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "RTL תקין", "result": "pass", "evidence": "code:src/game/h139/act3d.js:121 (direction rtl) ; still:phone/01-open.jpg"},
+        {"test_he": "טקסט הוראה 16px ומעלה בנייד, משני 12px ומעלה", "result": "fail", "evidence": "code:src/game/h139/act3d.js:177 (הוראה ארוכה מתכווצת עד 11px; hintW=440 ב-act165-miluy.js:38) ; still:phone/16-L3-open.jpg (ההוראה ברמה 3 קטנה בעין) ; measure:profiles.phone.hud.smallText (המטרה 11px) ; measure:profiles.phone.hud.smallEssentialText (13.5px)"},
+        {"test_he": "טקסט לא חתוך ולא חופף", "result": "fail", "evidence": "still:phone/12-after-end.jpg (הכותרת '+250 אזור דרום־מערב' חופפת לשורת המשנה, ושורת המשנה עוברת מעל הכרטיס במרכז)"},
+        {"test_he": "ניגודיות", "result": "pass", "evidence": "still:phone/07-play-mid.jpg (טקסט בהיר על פס כהה)"},
+        {"test_he": "לא רק צבע", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:18,100 (עפר רפוי, מהודק ורטוב נבדלים בצבע בלבד, ריבוע מלא) ; still:phone/09-play-layer1.jpg"},
+        {"test_he": "בלי הבהוב מהיר", "result": "unknown", "evidence": "guess: אין מהבהבים בקוד המשחקון; מסך 'מושלם!' המלא דורש בדיקה חיה"}
+      ]
+    },
+    "15": {
+      "score": 5,
+      "na_reason_he": "",
+      "tests": [
+        {"test_he": "טון שמכבד בן 13 ומובן לבן 8", "result": "fail", "evidence": "code:src/game/h165/act165-miluy.js:37 ('שמאל: הציבו את דגל הסוללה. ימין: חפרו תעלה מהנגר אל הבור. ואז הענן' – לא מובן לבן 8) ; still:phone/16-L3-open.jpg"},
+        {"test_he": "כל מונח לא מוכר מומחש בתמונה", "result": "fail", "evidence": "still:phone/01-open.jpg (הקו הצהוב המקווקו נקרא 'החוט' בלי שנאמר; 'השקע' לא מסומן; הסמל ⋔ של המגרפה בלי הסבר) ; code:src/game/h165/act165-miluy.js:37,70,84 ('חבל ההטיה', 'סוללה', 'נגר', 'שברים', 'רגבים')"},
+        {"test_he": "בלי קישורים החוצה, בלי הפחדה ובלי מסר מניפולטיבי", "result": "pass", "evidence": "still:phone/12-after-end.jpg (רק כפתור 'משחקים' פנימי) ; code:src/game/h165/act165-miluy.js (אין קישורים)"}
+      ]
+    }
+  },
+  "findings": [
+    {
+      "title_he": "בטלפון אי אפשר לצאת לזום, להסתכל סביב או לפתוח תפריט באמצע המשחקון",
+      "dim": 4, "severity": "S1",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.controls.zoomOutWorks=false, lookAroundWorks=false"},
+        {"type": "measure", "ref": "profiles.phone.dom.controls[תפריט].coveredBy='canvas.h109-ui.h139-act'"},
+        {"type": "code", "ref": "src/game/h139/act3d.js:155"},
+        {"type": "still", "ref": "phone/03-pinch-zoom-out.jpg (אחרי צביטה: אותה תמונה) מול pc/03-wheel-out.jpg (בגלגלת המצלמה כן יוצאת)"}
+      ],
+      "child_impact_he": "ילד בטלפון לא יכול לראות איפה הוא בעולם ולא יכול לעצור או לצאת עד שיסיים. במחשב זה עובד, בטלפון לא.",
+      "systemic": true, "layer": "input",
+      "shared_code": "src/game/h139/act3d.js:155 ; src/game/h109/director.js:413 (onPtr מדלג על .h109-ui)",
+      "fix_he": "בד המשחקון יעביר צביטה וגרירת ימין שאינה נתפסת אל הבמאי, וכפתור התפריט יהיה מעל הבד.",
+      "retest_he": "צביטה בטלפון 800x360 באמצע רמה 1: המבט יוצא ו'חזרה לעבודה' מחזיר בלי לאבד מצב; הקשה על ☰ פותחת תפריט.",
+      "needs_live": false
+    },
+    {
+      "title_he": "אין הדגמה למחוות העיקריות: הטיית העגלה, המגרפה והמכבש",
+      "dim": 7, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:130 (יד־רמז רק אחרי 6 שניות בלי מגע ורק על נקודת שפיכה)"},
+        {"type": "still", "ref": "phone/01-open.jpg"},
+        {"type": "still", "ref": "phone/07-play-mid.jpg (אחרי הקשה: רק שורה 'ימין: משכו למטה את חבל ההטיה...')"}
+      ],
+      "child_impact_he": "ילד בן 9 מקיש על ▼, רואה שור מופיע, ולא יודע שצריך לגרור למטה בצד ימין של המסך. המגרפה (⋔) והמכבש (⚙) לא מוסברים בכלל, ובלי מכבש השכבה לא נסגרת לעולם.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:149 (A.hand סטטי, בלי מסלול גרירה)",
+      "fix_he": "יד שמדגימה כל מחווה פעם אחת בזמנה: גרירה מטה בימין אחרי שהעגלה באה, גרירה לצד בשמאל כשנוצרת תלולית, ומסלול מכבש לרוחב כשהשכבה מלאה.",
+      "retest_he": "ילד או רובוט 'תמים' שמקיש רק לפי היד: שכבה 1 נסגרת עד הניסיון השלישי.",
+      "needs_live": true
+    },
+    {
+      "title_he": "המשחק עצמו הוא לוח דו־ממדי של ריבועים ואימוג'י מעל העולם",
+      "dim": 3, "severity": "S1",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:95-129 (fillRect לתאים, 🐂 🪨 🟫 ⚙ כטקסט)"},
+        {"type": "still", "ref": "phone/07-play-mid.jpg ; phone/10-play-oxen.jpg (שור אימוג'י על משטח שטוח)"}
+      ],
+      "child_impact_he": "הילד לא שופך עפר בעמק בעולם: הוא מזיז ריבועים חומים על לוח כהה שמכסה את המסך. העולם התלת־ממדי נראה רק מאחור.",
+      "systemic": false, "layer": "assets",
+      "shared_code": null,
+      "fix_he": "חתך אמיתי בעולם (עגלה, שוורים ורגבים בתלת־ממד במקום העמק) או לפחות ציור חומרי ולא אימוג'י וריבועים.",
+      "retest_he": "צילום רמה 1 בטלפון: העגלה, השוורים והעפר נראים כחפצים בעולם.",
+      "needs_live": false
+    },
+    {
+      "title_he": "הוראות ארוכות מדי עם שלוש פעולות במשפט",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:37 ; :70"},
+        {"type": "still", "ref": "phone/13-L2-open.jpg ; phone/16-L3-open.jpg"}
+      ],
+      "child_impact_he": "בן 9 לא יקרא 14 מילים. הוא ינחש, ובד״כ ינחש לא נכון.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "שורה אחת עד 5 מילים לכל צעד, בזמנו: 'הקישו על ▼', 'גררו למטה', 'יישרו במגרפה', 'גלגלו את המכבש'.",
+      "retest_he": "ספירת מילים בכל A.hint של המשחקון: עד 5.",
+      "needs_live": false
+    },
+    {
+      "title_he": "המכבש מסומן בגלגל שיניים ⚙ שנראה כמו 'הגדרות'",
+      "dim": 7, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:112 ; :72 (מתג מצב, לא חפץ)"},
+        {"type": "still", "ref": "phone/01-open.jpg (⚙ בפינה ימין תחתונה, ליד ☰)"}
+      ],
+      "child_impact_he": "ילד לא יקיש על 'הגדרות' באמצע משחק, או יקיש ויופתע. המכבש הוא הפעולה שסוגרת שכבה, והוא מוסתר מאחורי סמל של תפריט.",
+      "systemic": false, "layer": "hud",
+      "shared_code": null,
+      "fix_he": "מכבש כחפץ בעולם (גליל שגוררים) שמופיע כשהשכבה מלאה, בלי מתג מצב.",
+      "retest_he": "צילום רגע 'השכבה מלאה': המכבש נראה כגליל עם יד שמדגימה גרירה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "מילוי יתר יוצר כיס נסתר שמתגלה רק כשהשוורים חוצים, ואז אי אפשר לתקן",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/m165-miluy.js:119 (כיס קבור) ; :246-248 (מתגלה רק ב-finish)"},
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:87,135 (סוף השכבה השלישית מפעיל מיד את השוורים)"},
+        {"type": "still", "ref": "phone/07-play-mid.jpg (עפר בהיר נערם מעל הקו הצהוב בלי שום סימן)"},
+        {"type": "measure", "ref": "edge.miss.found=false"}
+      ],
+      "child_impact_he": "הילד שופך יותר מדי, רואה 'השכבה הודקה', ורק בסוף רואה שור שוקע. הוא לא יודע מה עשה לא נכון ואיפה.",
+      "systemic": false, "layer": "levels",
+      "shared_code": null,
+      "fix_he": "לסמן מיד בזמן ההידוק עמודה עבה מדי (ריבוע בהיר מהבהב או רגב שקופץ), ולאפשר לחפור/לגרוף לפני הסגירה.",
+      "retest_he": "בעמודה אחת 4 רגבים מעל הקו ואז מכבש: יש סימן במקום תוך 100ms, ואפשר לתקן לפני השוורים.",
+      "needs_live": false
+    },
+    {
+      "title_he": "גבשושית מוצגת רק כטקסט, בלי סימון איפה היא",
+      "dim": 9, "severity": "S3",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/m165-miluy.js:113 (אירוע bump עם x) ; src/game/h165/act165-miluy.js:73 (רק שורת טקסט וצליל)"}
+      ],
+      "child_impact_he": "'גבשושית: המכבש קפץ' – הילד מחפש איפה, על פני 44 עמודות.",
+      "systemic": false, "layer": "feedback",
+      "shared_code": null,
+      "fix_he": "המכבש קופץ בדיוק מעל העמודה, וסימן נשאר שם עד שמיישרים.",
+      "retest_he": "גבשושית מכוונת: הסימן מופיע על העמודה הנכונה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "ניקוד שלילי על טעות (חומה רטובה, סדק ברגל החומה)",
+      "dim": 9, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:88 (X.loss(20))"},
+        {"type": "code", "ref": "src/game/h165/m165-miluy.js:143 ; :238"}
+      ],
+      "child_impact_he": "ילד שלומד רואה את הניקוד שלו יורד. לפי הפרוטוקול כישלון לא מוריד ניקוד.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h139/act3d.js:85-93",
+      "fix_he": "תוצאה בעולם (כתם, סדק) ואובדן הבונוס, בלי מינוס מהניקוד הקיים. דורש הכרעה של בעל המשחק מול כלל 31.",
+      "retest_he": "רמה 2 עם עפר על החומה: הניקוד לא יורד מתחת למה שהיה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "העגלה ממשיכה לשפוך אחרי שהאצבע עוזבת",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:7,60"},
+        {"type": "code", "ref": "src/game/h165/m165-miluy.js:219"}
+      ],
+      "child_impact_he": "ילד מרים אצבע כדי לעצור, והעפר ממשיך לרדת עד 40 רגבים. נוצרת תלולית שהוא לא רצה, וזה מוביל לכיס נסתר.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "שחרור אצבע מחזיר את העגלה בהדרגה לישר (כמו משקל), או שפיכה רק כשהאצבע למטה.",
+      "retest_he": "גרירה מטה ושחרור: השפיכה נפסקת תוך חצי שנייה.",
+      "needs_live": true
+    },
+    {
+      "title_he": "חלוקת 'ימין' ו'שמאל' סמויה ובפיקסלים קבועים",
+      "dim": 4, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:17,47-48 (ZONE L=288, R=352 בפיקסלים, לא יחסית לרוחב)"},
+        {"type": "still", "ref": "phone/01-open.jpg (אין סימון אזורים)"}
+      ],
+      "child_impact_he": "ההוראה אומרת 'ימין', אבל בטלפון 800 רוחב 'ימין' מתחיל ב-352 ולא באמצע, ופס באמצע לא עושה כלום. ילד שגורר במרכז הלוח לא מקבל שום תגובה.",
+      "systemic": false, "layer": "input",
+      "shared_code": null,
+      "fix_he": "לתפוס את העגלה עצמה (או את החבל שלה) ולא חצי מסך; אם נשארים בחצאים, ביחס לרוחב ועם סימון.",
+      "retest_he": "גרירה מטה ב-x=380 בטלפון 800x360 עם עגלה: העגלה נוטה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "שורת ההוראה מתכווצת עד 11px",
+      "dim": 13, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h139/act3d.js:177 ; src/game/h165/act165-miluy.js:38 (hintW=440)"},
+        {"type": "still", "ref": "phone/16-L3-open.jpg"},
+        {"type": "guess", "ref": "הגודל המדויק ברמה 3 משוער בכ-12px לפי אורך הטקסט"}
+      ],
+      "child_impact_he": "דווקא ההוראה הקשה ביותר (רמה 3) הכי קטנה לקריאה בטלפון.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/h139/act3d.js:177",
+      "fix_he": "לקצר את הטקסט במקום להקטין; מינימום 16px להוראה.",
+      "retest_he": "מדידת גופן שורת ההוראה בכל רמה ב-800x360: 16px ומעלה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "טקסט קטן ויעדים צפופים ב-HUD העליון",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "measure", "ref": "profiles.phone.hud.smallText: 'המטרה' 11px ; smallEssentialText 13.5px ; tightGaps 5-6px ; smallTargets '40' 62x34"}
+      ],
+      "child_impact_he": "שורת המטרה קשה לקריאה בטלפון, והצ'יפים צמודים.",
+      "systemic": true, "layer": "hud",
+      "shared_code": "src/game/ui.js",
+      "fix_he": "גופן 12px לפחות, מרווח 8px, גובה 48px לכפתורים.",
+      "retest_he": "meta.hud ב-800x360 בלי smallText ובלי tightGaps.",
+      "needs_live": false
+    },
+    {
+      "title_he": "בסוף האזור כותרות חופפות זו לזו",
+      "dim": 13, "severity": "S3",
+      "evidence": [
+        {"type": "still", "ref": "phone/12-after-end.jpg ; phone/30-burst-end-4.jpg"}
+      ],
+      "child_impact_he": "רגע התגמול נראה מבולגן: '+250 אזור דרום־מערב' נכתב על שורת המשנה.",
+      "systemic": true, "layer": "feedback",
+      "shared_code": "src/game/h109/director.js:1046 (bonus + J.big באותו רגע)",
+      "fix_he": "לפרוס את הבונוס והכותרת בזמנים או במקומות שונים.",
+      "retest_he": "צילום סוף אזור ב-800x360 בלי חפיפה.",
+      "needs_live": false
+    },
+    {
+      "title_he": "מונחים בלי המחשה: החוט, השקע, חבל ההטיה, סוללה, נגר",
+      "dim": 15, "severity": "S2",
+      "evidence": [
+        {"type": "code", "ref": "src/game/h165/act165-miluy.js:37,70,73"},
+        {"type": "still", "ref": "phone/01-open.jpg (קו צהוב מקווקו בלי שם; ⋔ בלי הסבר)"}
+      ],
+      "child_impact_he": "הילד לא יודע שהקו הצהוב הוא 'החוט' ושהמטרה היא להגיע אליו בדיוק, ולא יודע מה זה 'נגר' או 'סוללה'.",
+      "systemic": false, "layer": "content",
+      "shared_code": null,
+      "fix_he": "לסמן בעולם: יתדות וחבל אמיתיים עם תווית 'עד כאן', חץ אל השקע, דגל עם תמונה של סוללה; להחליף 'נגר' במילה פשוטה.",
+      "retest_he": "כל מונח בהוראות מופיע ליד סימון בתמונה.",
+      "needs_live": false
+    }
+  ],
+  "answers_he": {
+    "best": "בלי טיימר ובלי מצב תקוע: הקשות מהירות, עזיבה וביטול באמצע לא שברו כלום, וברמה 3 אפשר להוריד גשם שוב בחינם.",
+    "worst": "10 השניות הראשונות: לוח כהה, שלושה ▼, ⋔ ו-⚙, והוראה של 10 מילים. אין הדגמה של הגרירה מטה, של המגרפה או של המכבש, ובטלפון אי אפשר לצאת או לפתוח תפריט.",
+    "prototype": "לוח ריבועים דו־ממדי עם אימוג'י (🐂 🪨 🟫 ⚙) מעל העולם, ומכבש שהוא מתג מצב בכפתור גלגל שיניים.",
+    "needs_live": [
+      "האם ילד מגלה לבד את הגרירה מטה בחצי הימני",
+      "האם ילד מקיש על ⚙ בחשבו שזה הגדרות",
+      "נוחות אגודלים: נקודות השפיכה גבוהות במרכז המסך",
+      "תחושת השפיכה וההידוק, צלילים ועוצמה",
+      "האם ילד מבין למה השור שקע",
+      "האם ילד ירצה לשחק שוב"
+    ]
+  },
+  "sources_flags": [],
+  "approve": false,
+  "summary_he": "המכניקה עשירה (שפיכה, גריפה, הידוק, מים), אבל ילד בן 9 בטלפון לא יבין אותה: הוראות של 10-14 מילים, אין הדגמה למחוות, והמכבש מוסתר ב-⚙. בטלפון אין זום ואין תפריט באמצע המשחקון, וטעות של מילוי יתר מתגלה רק בסוף בלי אפשרות לתקן. לא מאושר."
+}

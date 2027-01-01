@@ -185,11 +185,11 @@ export function stepOf(k) {
 /** ── madregot ── the raw slope of the mount where the steps are still missing (ירון 1.1: "כבר יש מדרגות חומות ברקע אז מה יש לי לעשות פה"): broken rock, no steps in it.
  *  It passes under the back edge of every stone (y = 161.5 − x), never above it */
 function sela(T, W) {
-  const nx = 26, nz = 34, P = [], C = [], I = [], x0 = B3.steps.podium - 0.5, x1 = 161.75, c = new T.Color(), h = (i, j) => { const q = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return q - Math.floor(q); };
+  const nx = 26, nz = 34, P = [], C = [], I = [], x0 = B3.steps.podium - 0.5, x1 = B3.maalot.rock[1], c = new T.Color(), h = (i, j) => { const q = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return q - Math.floor(q); };
   const n2 = (x, z) => { const a = Math.floor(x), b = Math.floor(z), u = x - a, v = z - b; return (h(a, b) * (1 - u) + h(a + 1, b) * u) * (1 - v) + (h(a, b + 1) * (1 - u) + h(a + 1, b + 1) * u) * v; };
   for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) {
     const x = x0 + ((x1 - x0) * i) / nx, z = -W / 2 + (W * j) / nz, e = j === 0 || j === nz, d = 0.05 + 0.38 * n2(x * 1.15 + 7, z * 0.9 + 20) + 0.16 * h(i, j), jx = e || !i || i === nx ? 0 : (h(i + 9, j) - 0.5) * 0.14, jz = e ? 0 : (h(i, j + 9) - 0.5) * 0.14;
-    P.push(x + jx, Math.max(-0.06, 161.5 - x - jx - d), z + jz); const g = 0.72 + 0.3 * n2(x * 0.8 + 3, z * 0.7 + 11) + (h(i + 3, j + 5) - 0.5) * 0.16; c.set(n2(x * 0.6 + 40, z * 0.5) > 0.62 ? '#8C7350' : '#A79C86').multiplyScalar(g); C.push(c.r, c.g, c.b);
+    P.push(x + jx, Math.max(-0.06, B3.maalot.rock[0] - x - jx - d), z + jz); const g = 0.72 + 0.3 * n2(x * 0.8 + 3, z * 0.7 + 11) + (h(i + 3, j + 5) - 0.5) * 0.16; c.set(n2(x * 0.6 + 40, z * 0.5) > 0.62 ? '#8C7350' : '#A79C86').multiplyScalar(g); C.push(c.r, c.g, c.b);
   }
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + nz + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
   const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('color', new T.Float32BufferAttribute(C, 3)); G.setIndex(I); G.computeVertexNormals(); return G;

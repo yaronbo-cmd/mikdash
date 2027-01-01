@@ -13,6 +13,7 @@ import { BOOK } from '../world/grid.js';
 import { act3d } from '../h139/act3d.js';
 import { makeCrew } from '../h146/slice2.js';
 import { groundLine } from '../h140/world0.js';
+import { MK } from '../world/mekomot.js';
 import { MOUNT, PARTS, PART_NAME, ASK, SW_CORNER, twin, seq, tick } from './kit.js';
 
 const SNAP = 30;
@@ -38,7 +39,7 @@ export const TOCHNIT_ACT = {
       const cut = pegs.map((p) => ({ p, t: on(p, s) })).filter((o) => o.t != null).sort((u, v) => u.t - v.t);
       let a = pegAt(s.a); for (const c of cut) { want.push({ a, b: c.p, g: k, done: false }); a = c.p; } want.push({ a, b: pegAt(s.b), g: k, done: false });
     }
-    if (lv >= 2) for (const d of [{ x: -120, z: 120 }, { x: 80, z: -150 }, { x: 200, z: 30 }]) pegAt(d);   // (pegs of nothing: read the drawing, not the pegs)
+    if (lv >= 2) for (const d of MK.pegs) pegAt(d);   // (pegs of nothing: read the drawing, not the pegs)
     const drawn = Object.keys(PARTS).filter((k) => !asked.includes(k)).flatMap(segsOf);
     const findWant = (p, q) => want.find((w) => !w.done && ((w.a === p && w.b === q) || (w.a === q && w.b === p)));
     // the board on the canvas (north up, east right)

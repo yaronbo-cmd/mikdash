@@ -8,6 +8,7 @@ import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeChatat, makeYoledet, CT } from './m-cards4.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { chatatMan, hornCam, hornWay, yoledetMen, NIKCAM } from './yad160b.js';   // ── bamai-3 ──
+import { MK } from '../world/mekomot.js';
 import { stationAct, S4, FL, kohenMesh, lambMesh, guide, lost, panel, bigBtn, hitBtn } from './kit160.js';
 
 const K4 = S4.card4;
@@ -22,7 +23,7 @@ export const CHATAT_ACT = stationAct({
   stand: { x: K4.corners.se.x + 2, z: K4.corners.se.z + 3 }, quiet: { x0: -60, x1: -15, z0: -25, z1: 18 },
   law: 'ארבע מתנות על ארבע קרנות', lawFor: 5,
   model: (lv, n) => makeChatat({ lv, n }),
-  place: () => ({ x: -38, y: K4.sovev, z: -3.5 }),
+  place: () => ({ ...MK.sovev, y: K4.sovev }),
   cam: (A, D) => (D.phase === 'check' ? K4.cam.gate : GOVA1 && D.phase !== 'eat' ? hornCam(K4, (D.phase === 'horns' && D.horn()) || (D.phase === 'rest' ? 'sw' : 'se')) : K4.cam.sovev),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(K4.corners.se.x + (PB ? 0.3 : 1.5), K4.sovev, K4.corners.se.z + (PB ? 0.8 : 1.5)); S.a = lambMesh(A); S.a.position.set(K4.nikanor.x - 3, FL, 2); if (GOVA1) S.men9 = chatatMan(A, S, K4); },
   frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D); if (GOVA1 && D.phase === 'horns') { const h = D.horn(); if (S.h9 && h && S.h9 !== h) try { S.way9 = hornWay(A, X || A.X, K4, S.h9, h); } catch (e) { /* */ } S.h9 = h; }   /* (bodkim 14: the eye goes with him to the next horn, after the wipe) */ const w = S.way9; if (w && (w.t -= dt) <= 0) { S.way9 = null; try { (X || A.X).shot(w.eye, w.aim, 0.8); } catch (e) { /* */ } } },

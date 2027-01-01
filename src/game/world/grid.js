@@ -13,6 +13,7 @@
  *          stage's own tables the code reads its places from (stage 05: h120/layout.js, routes.js and model.js read BOOK.s05)
  */
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai ──
+import { MK } from './mekomot.js';
 import { KIYOR, KIYOR_MECHANISM, GAZIT, ULAM, HEICHAL_DOOR, ULAM_STEPS, LEVEL, ULAM_TABLES, HEICHAL, KODESH, UPPER_OPENINGS, AMAH_TRAKSIN } from '../../places.js';
 import { MENORAH as B160_MENORAH, MENORAH_STONE as B160_STONE, GOLD_ALTAR as B160_GALTAR, SHULCHAN as B160_SHULCHAN, GATES as B160_GATES } from '../../places.js';   // ── b160 ── (build 160: the Heichal's vessels and the court's gates for wave 4) ── /b160 ──   // ── h136 ── (+ stage 13's: the Ulam, the Heichal's door, the steps, the levels, the tables) ── /h136 ──   // ── h135 ── (stage 12's places are derived from the shared map) ── /h135 ──
 export const CELL = 25;
@@ -434,6 +435,7 @@ function makeBook() {
         [-20, -24, [[-19, -24, -0.8, 'hammer'], [-18, -22, -1.57, 'pull']], null],
       ],
     },
+    mk: MK,   // (the places of single minigames: world/mekomot.js)
     // ── h116 ── the great stone "down the slope" (build116-brief §A): it lies on its rollers on the rock in יט־6 and is let down
     // west, off the rock, then turned north along the west wall's top into its course (north of the causeway's gate, z −66…−52).
     // The rock it starts on (the cells round its way, k 17..19 r 4..6) stays standing until it is down. ── /h116 ──

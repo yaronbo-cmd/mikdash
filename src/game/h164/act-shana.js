@@ -30,6 +30,7 @@ import { TMUNA, man } from '../dmuyot/tmuna.js';
 import { NASHIM } from '../olam/tnu-pb.js';   // ── tzevet-5 ── (the women's court's floor)
 import { makeShoeva, makeParim, makePesach2, makeKupot, makeHakhel, SH, MISHMAROT, SUSPECT, KP, CHAIN } from './m-shana.js';
 import { parimTable, PARCAM } from './parim9.js';
+import { MK } from '../world/mekomot.js';
 import { stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, inRect, flame, clamp, feed164, lambMesh } from './kit164.js';
 
 /* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
@@ -97,7 +98,7 @@ function goldCup(A) {
   const oil = new T.Mesh(new T.CircleGeometry(1, 36).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#C9A21E', roughness: 0.55, metalness: 0.1 })); g.add(oil);
   const wick = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 0.62, 8), new T.MeshStandardMaterial({ color: '#F4EEDD', roughness: 0.95 })); wick.position.set(0.72, 0.02, 0.45); wick.rotation.z = -0.5; g.add(wick);
   const fire = flameMesh(T, 0.3, 1.0); fire.position.set(0.88, 0.24, 0.45); g.add(fire); const run = new T.Mesh(new T.CylinderGeometry(0.05, 0.035, 1, 8), oil.material); g.add(run); g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  g.position.set(61, 55.3, 26); A.G.add(g);   /* the menorah's own east bowl (temple.js lampBowl) */
+  g.position.set(...MK.sefel); A.G.add(g);   /* the menorah's own east bowl (temple.js lampBowl) */
   return (D, tilt) => { globalThis.__CUP20 = !D.lit && D.phase !== 'juggle' ? performance.now() : 0; const on = D.phase !== 'climb' && D.phase !== 'juggle'; g.visible = on; if (!on) return; const l = D.phase === 'pour' ? clamp(D.cup, 0, 1) : 1, y = -0.41 + 0.36 * l; oil.visible = l > 0.01; oil.position.y = y; oil.scale.setScalar(0.42 + 0.52 * l); wick.visible = D.phase === 'light' || D.lit; fire.visible = !!D.lit; run.visible = tilt > 0.75 && D.phase === 'pour'; if (run.visible) { const top = 0.42; run.scale.y = top - y; run.position.set(0.22, (top + y) / 2, 0); } };
 }
 /** (bodkim 20) real torches: bound rods with a living flame, in his fists, in the air between them, and on the floor before him. They were two circles and a drawn stick */

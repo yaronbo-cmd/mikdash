@@ -21,6 +21,7 @@ import { award, extra, hurt, finish, V3, lens, voices13, ring, HANDS, dp } from 
 import { fingers } from '../h113/acts.js';
 
 import { HERO_K } from '../dmuyot/gova.js';   // ── bamai ──
+import { MK } from '../world/mekomot.js';
 import { barHands } from '../dmuyot/yadayim.js';
 const S13 = BOOK.s13, KS = S13.kelonsa, FR = S13.front, HW = S13.heichalWall, RAD = Math.PI / 180;
 export const SEC_COL = Object.freeze(['#78B4F0', '#F0C850', '#D08CF0']);   // each wall section's colour: its waiting pole's ring and its band on the front
@@ -120,7 +121,7 @@ function make(m, X) {
     ghost.visible = lv === 1; ghost.scale.set(KS.len, 2 * KS.r, 2 * KS.r); ghost.position.set((KS.lock.w + KS.lock.e) / 2, KS.y, S.cur);
     // ── bamai-2 ── (on our side of the pole, beside its strap, both hands on it: he slides it and it does not hide his face)
     if (HERO_K < 1) {
-      try { X.stages.hero.place({ x: -86.5 - 2.3, z: S.cur + KS.r + 0.85, face: [-86.5 - 2.3, S.cur] }); } catch (e) { /* */ }
+      try { X.stages.hero.place({ x: MK.kelonsa.x - 2.3, z: S.cur + KS.r + 0.85, face: [MK.kelonsa.x - 2.3, S.cur] }); } catch (e) { /* */ }
       const ax7 = { x: 1, y: 0, z: 0 }, grip7 = () => { const p = S.phi * RAD, d = (X_7 - poleG.position.x) / Math.cos(p); ax7.x = Math.cos(p); ax7.y = Math.sin(p); return { x: X_7, y: KS.y + d * Math.sin(p) - KS.r * 0.45, z: S.cur + KS.r * 0.85 }; }, X_7 = -88.8;
       X.hands(barHands({ at: () => (S.cur == null ? null : grip7()), axis: ax7, gap: 1.0, fist: false }));
     } else
@@ -191,7 +192,7 @@ function make(m, X) {
   function hint() {
     if (A.finished || A.busy) return;
     try {
-      if (choosing()) { const z = K.leftPoles(S)[0]; if (z != null) X.hand({ x: -86.5, y: KS.y - 4, z }, 0, 8); return; }
+      if (choosing()) { const z = K.leftPoles(S)[0]; if (z != null) X.hand({ x: MK.kelonsa.x, y: KS.y - 4, z }, 0, 8); return; }
       if (S.cur == null || S.phase !== 'hang') return;
       if (Math.abs(S.phi) > S.th && lv > 1) { const c = (KS.half - 0.4), p = S.phi * RAD; X.hand({ x: S.px + c * Math.cos(p), y: KS.y + c * Math.sin(p), z: S.cur }, 0, Math.sign(S.phi) * 40); return; }
       const a = strapScr(), b = scr(S.px + (S.deep ? 1 : -1), KS.y, S.cur), L = Math.hypot(b.x - a.x, b.y - a.y) || 1; X.hand({ x: S.px, y: KS.y, z: S.cur }, (b.x - a.x) / L * 90, (b.y - a.y) / L * 90);

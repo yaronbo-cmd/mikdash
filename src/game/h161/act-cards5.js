@@ -13,6 +13,7 @@ import { NASHIM, PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeNazir, makeMetzora, makeBechor, makeTzeruf, CASES } from './m-cards5.js';
 import { GOVA1 } from '../dmuyot/gova.js';   // ── bamai-3 ──
 import { at } from '../h159/yad159.js'; import { nazirMen, NAZCAM, metzoraMen, METCAM, bechorMan, sideCam, tzerufMen, YI } from './yad161.js';   // ── bamai-3 ──
+import { MK } from '../world/mekomot.js';
 import { guide, lost, stationAct, S5, FL, kohenMesh, lambMesh, panel, bigBtn, hitBtn } from './kit161.js';
 
 const K5 = S5.card5;
@@ -172,7 +173,7 @@ export const BECHOR_ACT = stationAct({
   stand: { x: K5.yesodSE.x + 2, z: K5.yesodSE.z + 2 }, quiet: { x0: -60, x1: -15, z0: -25, z1: 18 },
   law: 'מתן אחת, ובלבד שיתן כנגד היסוד', lawFor: 7,
   model: (lv, n) => makeBechor({ lv, n }),
-  place: () => ({ x: -38, y: K5.sovev, z: -3.5 }),
+  place: () => ({ ...MK.sovev, y: K5.sovev }),
   cam: (A, D) => (D.phase === 'id' ? K5.cam.gate : GOVA1 ? sideCam(D.at) : K5.cam.yesod),
   build(A, D, S) { S.k = kohenMesh(A); S.k.position.set(PB ? -21 : K5.yesodSE.x, FL, PB ? 13 : K5.yesodSE.z); S.a = lambMesh(A); S.a.position.set(K5.nikanor.x - 3, FL, 2); if (GOVA1) S.men9 = bechorMan(A, S); },
   frame(dt, A, D, S, X) { if (S.men9) S.men9(dt, D, X); },

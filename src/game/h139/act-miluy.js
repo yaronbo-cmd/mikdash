@@ -13,15 +13,16 @@
  *  · what is filled stays: world3d.js draws the region's fill heights (the site's) where the gold was. */
 import { BOOK } from '../world/grid.js';
 import { makeMiluy, MIL, channelShape } from './m-miluy.js';
+import { MK } from '../world/mekomot.js';
 import { act3d, DP } from './act3d.js';
 
 const ST = (id) => BOOK.s01.site.entries.find((e) => e.id === id);
 export const COLW = 8, CELL = 6;
 /** the section's frame: o at the wall's foot line, a inward from the wall, b along the wall (the camera on +b) */
 export function sectionOf(region) {
-  if (region === 'e') { const e = ST('e:fill'); return { o: { x: 271, z: e.z }, a: { x: -1, z: 0 }, b: { x: 0, z: 1 } }; }
-  if (region === 's') { const e = ST('s:fill'); return { o: { x: e.x, z: 396 }, a: { x: 0, z: -1 }, b: { x: 1, z: 0 } }; }
-  const e = ST('sw:fill'); return { o: { x: -296, z: e.z }, a: { x: 1, z: 0 }, b: { x: 0, z: 1 } };
+  if (region === 'e') { const e = ST('e:fill'); return { o: { x: MK.miluy.e, z: e.z }, a: { x: -1, z: 0 }, b: { x: 0, z: 1 } }; }
+  if (region === 's') { const e = ST('s:fill'); return { o: { x: e.x, z: MK.miluy.s }, a: { x: 0, z: -1 }, b: { x: 1, z: 0 } }; }
+  const e = ST('sw:fill'); return { o: { x: MK.miluy.sw, z: e.z }, a: { x: 1, z: 0 }, b: { x: 0, z: 1 } };
 }
 export const MILUY_ACT = {
   icon: '🐂', title: 'ממלאים את העמק',

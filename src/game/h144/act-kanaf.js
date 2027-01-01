@@ -15,6 +15,7 @@ import { MNOF } from '../olam/menof7.js';   // ── tzevet-10 ──
 import { ish } from '../olam/tnu-mesi.js';   // ── tzevet-10 ──
 import { makeKanaf, KN } from './m-kanaf.js';
 import { act4, gateInAct, gateCam, standAt, gateOfWork, onLeaf, isLeft, way, sweepStart, sweepMove, loupe, loupeAt, board, rightBtn, leftBtn, near, onGlass, S, DP, FLOOR, LEAF_H, frameOf, mats } from './act4.js';
+import { MK } from '../world/mekomot.js';
 import { W4 } from './world4.js';
 const TNU4 = (() => { try { return new URLSearchParams(location.search).get('tnufa') !== '0'; } catch (e) { return true; } })();   // ── tnufa ──
 
@@ -41,7 +42,7 @@ export const KANAF_ACT = {
     /** THE PART THE RIGHT HAND TOUCHES (spec §0: "נוגעים בחלק שרואים"): the peg on the batten, the foot lever at the leaf's free
      *  corner, the beam's end, the board, the guard's stair — never a button in a corner */
     function actPt(A) {
-      if (A.lv === 3) { const Fd = M.floor; if (M.part === 'beam') return beamEnd(A, Fd.b); if (M.part === 'board') return boardPts(A, Fd.b)[1]; return S(A, { x: Fn.c + 6.6, y: FY + 1.2, z: -67.9 }); }
+      if (A.lv === 3) { const Fd = M.floor; if (M.part === 'beam') return beamEnd(A, Fd.b); if (M.part === 'board') return boardPts(A, Fd.b)[1]; return S(A, { x: Fn.c + 6.6, y: FY + 1.2, z: MK.kanaf.seat }); }
       const L = M.cur(), P = battenPts(A, M.leaf);
       if (M.part === 'batten') return P[L.batten.i] || P[0];
       if (M.part === 'fix' && L.fixing != null) return P[L.fixing];
@@ -273,9 +274,9 @@ export const KANAF_ACT = {
       for (let b = 0; b < 6; b++) Fl.boards.push(A.box(12, 0.3, 0.96, Ms.cedar, Fn.c, FY + 0.15, boardZ(b)));
       Fl.ghost = A.box(12, 0.3, 6, Ms.gold, Fn.c, FY + 0.15, -70.5);
       Fl.kohen = A.cyl(0.45, 2.6, Ms.cedarL); Fl.kohen.visible = false;
-      V.floorAt = { x: Fn.c, y: FY + 1, z: -70.5 }; A.stand = { x: Fn.c, z: -60 };
+      V.floorAt = { x: Fn.c, y: FY + 1, z: MK.kanaf.wall }; A.stand = { x: Fn.c, z: MK.kanaf.stand };
     }
-    const beamEnd = (A, i) => S(A, { x: beamX(i), y: FY - 0.3, z: -67.5 });
+    const beamEnd = (A, i) => S(A, { x: beamX(i), y: FY - 0.3, z: MK.kanaf.beam });
     const boardPts = (A, b) => [-4, 0, 4].map((dx) => S(A, { x: Fn.c + dx, y: FY + 0.3, z: boardZ(b) }));
     function claimFloor(f, A) {
       const F = M.floor, R = actPt(A);

@@ -29,6 +29,7 @@ import * as SR from './m-sorag.js';
 import { RUNS3, CORNERS, TARGETS, layPlace, layCorner, cornerAxes, meetStep, closingStep, runOf, OUT, SIDE_OF, B3, PLACES, CORNER_IDS, TABLET_IDS, tabletAt } from './ring.js';
 import { groupMesh, cornerSill, hide3, rebuild3, mats3, W3, TF } from './world3.js';
 import { lowEye, floorAt, ringBand } from './cam.js';
+import { MK } from '../world/mekomot.js';
 import { NAMES, mastsOf } from './plan3.js';
 
 const DEG = Math.PI / 180;
@@ -43,7 +44,7 @@ export const GVUL_ACT = {
     if (!m) return null;
     const p = m.place;
     if (m.kind === 'corner') { const c = CORNERS[p].c, o = OUT[CORNERS[p].arms[0].side], o2 = OUT[CORNERS[p].arms[1].side]; return { x: c[0] + (o[0] + o2[0]) * 3, z: c[1] + (o[1] + o2[1]) * 3, face: c }; }
-    if (p === 'C') return { x: -214, z: 46, face: [-211, 50] };
+    if (p === 'C') return { ...MK.gvulC };
     const R = RUNS3[p]; if (!R) return null;
     const o = OUT[SIDE_OF[p]], s = R.start, t = TARGETS[R.target], L = Math.hypot(t[0] - s[0], t[1] - s[1]), d = [(t[0] - s[0]) / L, (t[1] - s[1]) / L];
     return { x: s[0] + o[0] * 2.4 + d[0] * 0.6, z: s[1] + o[1] * 2.4 + d[1] * 0.6, face: [s[0] + d[0] * 4, s[1] + d[1] * 4] };

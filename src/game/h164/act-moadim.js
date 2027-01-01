@@ -34,6 +34,7 @@ import { loadKli } from '../dmuyot/kelim.js';
 import { PB } from '../olam/tnu-pb.js';   // ── tzevet-5 ──
 import { makeShtei, makeBikurim, makeTekiot, makeYk, makeAravot, SH, WAVE4, MINIM, MIN_HE, DECOR, AR, phraseLen, gripFor, baseFor } from './m-moadim.js';
 import { boardPic, sheetPic, troughPic, ovenPic } from '../olam/tnu-batzek.js';
+import { MK } from '../world/mekomot.js';
 import { guide, lost, stationAct as station0, S8, FL, kohenMesh, bigBtn, hitBtn, loaf, flame, dirOf, clamp, feed164 } from './kit164.js';
 
 /* the law's line, its font fitted to the banner (kit160's law draws 18px always, and a long mishna ran out past the banner's ends) */
@@ -74,7 +75,7 @@ const stationAct = (spec) => {
 // (build 164, the probe: three of the book's angles stood in the stone — the loaves' oven on the Ulam's steps, buried in them (its floor
 // at 21, not 16); the waving's and Yom Kippur's eyes inside the Nikanor gate's walls (x > −4); the bikkurim's eye in the altar's ramp.
 // The act's own places, on the court's floor, instead)
-const SHT = { ...S8.shtei, tanur: { x: -46, z: -34, y: FL }, cam: { eye: [-34, FL + 7, -22], aim: [-46, FL + 1.5, -34] }, tcam: { eye: [-7, FL + 5, 17], aim: [-16, FL + 1.5, 6] } };
+const SHT = { ...S8.shtei, tanur: { ...MK.tanur, y: FL }, cam: { eye: [-34, FL + 7, -22], aim: [-46, FL + 1.5, -34] }, tcam: { eye: [-7, FL + 5, 17], aim: [-16, FL + 1.5, 6] } };
 const BKR = { ...S8.bikurim, cam: { eye: [-36, FL + 14, 50], aim: [-52, FL + 1, 20] } };   // (from the south-east: west of the altar stands the Ulam's crane)
 const YKP = { ...S8.yk, cam: { eye: [-8, FL + 12, 26], aim: [-70, FL + 10, 0] } };
 const TQ = S8.tokea, ARV = { ...S8.arava, cam: { eye: [-12, FL + 14, 34], aim: [-38, FL + 6, 0] } };   // (and the willows' eye: the book's stood by the Ulam's crane, its boom across half the screen)

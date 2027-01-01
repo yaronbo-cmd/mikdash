@@ -17,6 +17,7 @@ import { OR } from '../olam/tnu-or.js';
 import { lumps, flameMesh, coalLook } from '../olam/tnu-props.js';
 import { zug } from '../olam/tnu-zug.js';   // ── bamai-2 ──
 import { kohenMesh } from '../h157/kit157.js';
+import { MK } from '../world/mekomot.js';
 import { GOVA1 } from '../dmuyot/gova.js';
 
 const P = S2.maaracha2, SE = P.seah, H = P.heap, GR = P.great;
@@ -25,7 +26,7 @@ const WIDE = { eye: [-40, 37.5, 19.5], aim: [-40, 26.4, 1.6] };
 export const MAARACHA2_ACT = {
   icon: '🔥', title: TITLES.maaracha2,
   walkLine: () => `${TITLES.maaracha2} · מערכה לקטורת, בקרן מערבית דרומית`,
-  stand() { return { x: -38, z: 14, face: [P.x, P.z] }; },
+  stand() { return { ...MK.ramp, face: [P.x, P.z] }; },
   prepare() {},
   make(m, X) {
     const tone = { t: 0 };

@@ -71,6 +71,7 @@ test('stage 06: no world place typed outside the book but the listed exceptions'
 
 // ── h129 ── (build 129) stage 07: its files read every place from the book (BOOK.s07); the allow list holds no place
 const ALLOW129 = [
+  ['h129/gazit.js', 1, 'an error text\'s length (slice 0, 400) — no place'],
   // (part 2)
   ['h129/sound129.js', 24, 'sounds, not places: filter frequencies in Hz (96 … 5200), their Q and the voices\' lengths in seconds (build 129 R3b adds the Golah rope\'s round and rough tones)'],
 ];
@@ -86,7 +87,7 @@ test('stage 07: no world place typed outside the book but the listed exceptions'
 // ── h130 ── (build 130) the new stage 05: its files read every place from the book (BOOK.s05 gal, wood, light, eve, cam); the allow
 // list holds no place
 const ALLOW130 = [
-  ['h130/light.js', 6, 'the hand hint\'s gesture in px (±40..60, 0..±50), six times — no place'],   // (build 130 L)
+  ['h130/light.js', 7, 'the hand hint\'s gesture in px (±40..60, 0..±50), six times, and its reach (110 px) — no place'],   // (build 130 L)
   ['h130/model.js', 29, 'no places: the logs\' tables in their own frame — a worm hole\'s angle round the log (degrees) and its place along it (amot from the log\'s end), a bark patch\'s stretch and angles, a knot\'s angle and place (build 130 review: the varied logs)'],
 ];
 test('stage 05 (build 130): no world place typed outside the book but the listed exceptions', () => {

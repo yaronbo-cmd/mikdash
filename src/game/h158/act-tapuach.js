@@ -12,13 +12,14 @@ import { act3d } from '../h139/act3d.js';
 import { S2, kohenMesh, TOP, visitOf, midSave, midGet, finishAct, quiet, lift, guide } from './kit158.js';
 import { TITLES } from './plan158.js';
 import { TNUOT } from '../olam/tnu-poal.js';   // ── tzevet-8 ──
+import { MK } from '../world/mekomot.js';
 import { ashField, charred } from '../olam/tnu-props.js';
 
 const P = S2.tapuach, C = P.cell;
 export const TAPUACH_ACT = {
   icon: '⛰', title: TITLES.tapuach,
   walkLine: () => `${TITLES.tapuach} · עולים לראש המזבח: שרידי אמש והאפר`,
-  stand() { return { x: -38, z: 14, face: [P.x, P.z] }; },
+  stand() { return { ...MK.ramp, face: [P.x, P.z] }; },
   prepare() {},
   make(m, X) {
     const lv = m.lv | 0 || 1;

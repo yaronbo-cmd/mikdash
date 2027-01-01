@@ -12,6 +12,7 @@ import { PB } from '../olam/tnu-pb.js'; import { OR } from '../olam/tnu-or.js'; 
 import { GOVA1 } from '../dmuyot/gova.js'; import { SCALECAM, KINCAM, todahMen, ashamMen, kinimMan } from './yad159b.js';   // ── bamai-3 ──
 import { DAMCAM } from './yad159.js';
 import { makeTodah, makeAsham, makeKinim, LECHEM, LK4, AS, KN } from './m-cards3.js';
+import { MK } from '../world/mekomot.js';
 import { stationAct, S3, FL, TOP, kohenMesh, lambMesh, panel, bigBtn, hitBtn, inRect, lift, either, guide } from './kit159.js';
 
 const K3 = S3.card3;
@@ -127,7 +128,7 @@ function verdict(A, r) { A.snd(r === 'wrong' ? 'thud' : r === 'swap' ? 'chime' :
 /* ───────── קינים ───────── */
 export const KINIM_ACT = stationAct({
   k: 'kinim', walk: 'כרטיס קינים · זוג תורים או בני יונה',
-  stand: GOVA1 ? { x: -50.4, z: 18.6 } : { x: -38, z: 18 }, quiet: { x0: -60, x1: -15, z0: 0, z1: 30 },
+  stand: GOVA1 ? { ...MK.cards3[1] } : { ...MK.cards3[0] }, quiet: { x0: -60, x1: -15, z0: 0, z1: 30 },
   law: 'מליקה, ופינה אחרת',
   model: (lv, n) => makeKinim({ lv, n }),
   place: (D) => ({ x: GOVA1 ? -50 : -38, y: KN.LINE + FL + 3, z: 10 }),

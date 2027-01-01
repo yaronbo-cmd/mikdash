@@ -14,6 +14,7 @@
  * ≈ 400 dp per amah at the pole (80 dp ≈ 0.2 amah). Scores 40 / 20 / 10 by m-sorag.beamScore. */
 import { act3d } from '../h139/act3d.js';
 import * as SR from './m-sorag.js';
+import { MK } from '../world/mekomot.js';
 import { lowEye, floorAt } from './cam.js';
 
 const TF = 1 / 6;   // a tefach in amot
@@ -34,7 +35,7 @@ function latticeTex(T, len, flip) {
 export const PROTO1_ACT = {
   icon: '▦', title: 'אבטיפוס 1 · מעמידים את הגבול',
   walkLine: () => 'אל הצלע הצפונית: מוט המטרה כבר עומד בקצה',
-  stand() { return { x: 122, z: -88, face: [-213, -91.5] }; },
+  stand() { return { ...MK.proto1, face: [-213, -91.5] }; },
   prepare() {},
   make: (m, X) => {
     const T = X.THREE;
@@ -323,7 +324,7 @@ export const PROTO1_ACT = {
     }
     const def = {
       build(A) {
-        A0 = A; S.unlow = lowEye(X); mats(A); A.stand = { x: 122, z: -88 };
+        A0 = A; S.unlow = lowEye(X); mats(A); A.stand = { ...MK.proto1 };
         goldLine(-211, 165, -91.5); goldLine(-211, 165, 91.5);
         S.mN = mast(-213, -91.5); S.mS = mast(-213, 91.5);
         S.mN.cloth.scale.set(1, 1, 1); S.mS.cloth.scale.set(1, 1, 1);

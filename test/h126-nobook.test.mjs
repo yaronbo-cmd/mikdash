@@ -25,7 +25,7 @@ const ALLOW = [
   ['h109/acts.js', 1, 'the rope act\'s closing shot: offsets from the book\'s square (+120 east, height 360; +260 south of it)'],
   ['h109/acts2.js', 7, 'a crack\'s point count (46), the tally\'s canvas (34 px apart, 10..54 px), the hand\'s screen offsets (0, −70 | −40 | −60; 40, −10)'],
   ['h109/acts3.js', 62, 'the inscription\'s letter strokes in the canvas\'s own units (GLYPH, 40); geometry segments (torus 0.11, 6, 36; rings 32 | 40); canvas sizes and boxes (512 × 256, 22, 468, 10, 492, the chalk tag 128, 70, the face\'s margin 36); dust (count, spread) ×2; the hand\'s screen offsets (0, 40 ×2 | 0, −70); the carving\'s tolerance px (30, 24, 18) and canvas points (50, 70; the half width cw / 2, 120); the aim\'s drag gain and limit (0.0032, −125°)'],
-  ['h109/director.js', 13, 'the overview\'s lift (520 back, 360 high, from the work: offsets); haptic patterns (ms) ×4; the lift\'s height clamp (60..180); the glow\'s canvas (32, 32, 64 px); spark counts; the loss cap (0..80 points); the stars\' bonus points (0, 50, 100, 200); the frame step clamp (s)'],
+  ['h109/director.js', 14, 'a timer and its easing (1000, 0, 0.25); the overview\'s lift (520 back, 360 high, from the work: offsets); haptic patterns (ms) ×4; the lift\'s height clamp (60..180); the glow\'s canvas (32, 32, 64 px); spark counts; the loss cap (0..80 points); the stars\' bonus points (0, 50, 100, 200); the frame step clamp (s)'],
   ['h109/grips.js', 1, 'the grip radius\'s floor and share of the screen (44 px, 0.15) — no place'],
   ['h109/props.js', 1, 'a ring geometry\'s segments (2, 48) — no place'],
 ];

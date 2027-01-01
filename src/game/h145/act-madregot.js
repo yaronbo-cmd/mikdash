@@ -1,6 +1,6 @@
 /* ── madregot (1.1.2027) ── h145/act-madregot.js — THE TWELVE STEPS AS THEY WERE REALLY RAISED (ירון 31.12–1.1; the page of the steps, his notes on it):
- *   1 the measure: the A-shaped level with its weight gives the line of nothing; the cubit stick (Kelim 17:9) stands on it, and at three handbreadths a red line is drawn
- *     on the builders' post at each side (so on the corner walls of Meidum: Badawy, JEA 63); a cord from mark to mark: up to it the stone will reach (ירון 1.1: "מה הלאה?")
+ *   1 the measure: the cubit stick (Kelim 17:9) stands on the floor, and at three handbreadths a red line is drawn on the builders' post at each side (so on the corner
+ *     walls of Meidum: Badawy, JEA 63); a cord from mark to mark: up to it the stone will reach. (No level here: the floor is built already — ירון 1.1, 10:10.)
  *   2 the stones come from the store on an ox cart
  *   3 the crane is driven by the two sticks of an excavator, each way the same as there (ISO): LEFT — sides turn, away = reach out, toward = draw in;
  *     RIGHT — away = down, toward = up, left = the tongs close, right = they open. Pushed more = faster; let go = back to the middle, all stops.
@@ -21,6 +21,7 @@ import { stonesOf, SHLAV } from './madregot-on.js';
 import * as K from './manof-kit.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ez = (u) => u * u * (3 - 2 * u), sgn = Math.sign;
+const MOUSE = (() => { try { return matchMedia('(pointer: fine)').matches; } catch (e) { return false; } })();   // (a computer: the keys are written by the sticks — ירון 1.1: "איזה מקשים?")
 const DEAD = 0.12, FULL = 54, big = () => clamp(innerHeight / 430, 1, 1.5), CARRY = 7.4, SOFT = 0.75, HARD = 1.5;
 const Sx = B3.steps, ZC = (Sx.z0 + Sx.z1) / 2;
 /** the stick's push → the speed: gentle at first, full at the end */
@@ -48,32 +49,27 @@ export const MADREGOT_ACT = {
     const PX = () => bed.face + 0.26, PZ = (s) => ZC + s * 4.3, kOf = (q) => q.k - k0, mk = (s, h = 0.5) => V(PX() + 0.03, by + h, PZ(s) - s * 0.2);
     const START = {
       amah() {
-        S.sd = S.sd || 1; if (S.sd > 0) for (const q of S.posts) if (q.userData.k === kOf(bed)) q.userData.sign(1, false); const z = PZ(S.sd); cam([PX() + 4.3, by + 1.35, z - S.sd * 0.7], [PX(), by + 0.8, z - S.sd * 0.25], 40); A.hint = S.sd > 0 ? 'מקל האמה עומד על קו האפס. גררו את הצבע האדום לסימן השלישי: חצי אמה' : 'עכשיו אותו גובה בצד השני';
-        S.h = S.sd > 0 ? 0.12 : 0.88; S.pl.visible = S.gz.visible = false; S.am.visible = S.kv.visible = true;
+        S.sd = S.sd || 1; if (S.sd > 0) for (const q of S.posts) if (q.userData.k === kOf(bed)) q.userData.sign(1, false); const z = PZ(S.sd); cam([PX() + 4.3, by + 1.35, z - S.sd * 0.7], [PX(), by + 0.8, z - S.sd * 0.25], 40); A.hint = S.sd > 0 ? 'כאן תהיה מדרגה בגובה חצי אמה. גררו את הצבע האדום לסימן השלישי במקל' : 'עכשיו אותו גובה בצד השני';
+        S.h = S.sd > 0 ? 0.12 : 0.88; S.am.visible = S.kv.visible = true;
       },
       /** the cord from mark to mark */
       hevel() {
         S.am.visible = S.kv.visible = false; cam([bed.x + 7.4, by + 2.9, ZC + 0.2], [bed.x, by + 0.85, ZC], 42); S.he = V(PX() + 0.3, by + 0.35, ZC + 2.4); A.hint = 'גררו את קצה החוט אל הסימן האדום שבצד השני';
       },
-      peles() {
-        S.am.visible = S.kv.visible = false; S.pl.visible = S.gz.visible = true; for (const q of S.posts) if (q.userData.k === kOf(bed)) q.userData.sign(0, false); S.tilt = ((m.pair + S.rnd) % 2 ? 1 : -1) * 0.17; S.sw = 0; S.swv = 0; S.bump = 1; S.hits = 0;
-        cam([bed.x + 6.6, by + 2.5, ZC + 0.2], [bed.x, by + 1.0, ZC], 40); A.hint = 'הפלס עומד עקום. הקישו בצד הגבוה, עד שהמשקולת על הסימן האדום';
-      },
-      agala() { S.am.visible = S.kv.visible = false; hold2('me', null); hold2('uman', null); S.pl.visible = S.gz.visible = false; C.act('uman', 'idle'); A.hint = 'העגלה הביאה אבנים ממחסן האבנים'; toCart(); later(1700, () => go('tzvat')); },
+      agala() { S.am.visible = S.kv.visible = false; hold2('me', null); hold2('uman', null); C.act('uman', 'idle'); A.hint = 'העגלה הביאה אבנים ממחסן האבנים'; toCart(); later(1700, () => go('tzvat')); },
       tzvat() { S.cur = S.st4[S.i]; S.tgt = PL[S.i]; Mn.open = 1; A.hint = S.i ? 'ימין קדימה: הצבת יורדת. ימין שמאלה: היא נסגרת' : 'מקל ימין קדימה: הצבת יורדת אל האבן'; },
       galgal() { S.w = 0; S.foot = 0; S.lastT = -9; S.good = 0; S.steps = 0; S.fast = 0; S.held = 0; S.y0 = S.p.y; S.stopT = 0; A.hint = 'צעד, צעד: ימין ושמאל לסירוגין, בקצב אחד'; },
       nosea() { S.cur = S.st4[S.i]; S.tgt = PL[S.i]; S.free = false; S.gold.visible = true; setGold(); A.hint = S.i === 0 ? 'מקל שמאל לשמאל: המנוף מסתובב אל המדרגות' : S.i === 1 ? 'מסובבים, מורידים לאט, ופותחים את הצבת' : ''; },
       /** (a part by itself: what comes after the child's own part is done by the friends, before his eyes) */
       otom() { S.tgt = PL[S.i]; S.v.a = S.v.r = S.v.y = 0; S.ot = [Mn.a, Mn.r, S.hy]; S.down = false; A.hint = 'החברים מניחים אותה במקום'; },
       shuv() { S.gold.visible = false; S.cl = [Mn.a, Mn.r, S.p.y, S.st4[S.i + 1]]; A.hint = ''; },
-      sof() { S.gold.visible = false; const e = PL[2]; cam([Sx.x1 + 10, base + 7, ZC + 13], [e.x, base + 2, ZC], 40, 1.1); C.cheer(['me', 'uman']); A.hint = SHLAV === 1 ? 'המקום מדוד וישר. אפשר להביא אבנים' : m.pair === 5 ? 'שתים עשרה מדרגות, וכל אחת חצי אמה' : `${k0 + 1} מדרגות מתוך 12`; later(2300, () => { S.done = true; const n = S.sc.length || 1, q = S.sc.reduce((a, b) => a + b, 0); A.finish({ stars: 0, share: q / (n * 40), pts: q, perfect: false }); }); },
+      sof() { S.gold.visible = false; const e = PL[2]; if (SHLAV === 1) { S.gold.visible = true; S.gold.position.set(PL[0].x, by - 0.25, ZC); S.gold.scale.set(1, 0.5, 7.9); cam([Sx.x1 + 7.6, base + 3.1, ZC - 1.2], [e.x, base + 1.1, ZC + 0.4], 42, 1.1); } else cam([Sx.x1 + 10, base + 7, ZC + 13], [e.x, base + 2, ZC], 40, 1.1); C.cheer(['me', 'uman']); A.hint = SHLAV === 1 ? 'שני החוטים מתוחים. עד אליהם יגיעו האבנים' : m.pair === 5 ? 'שתים עשרה מדרגות, וכל אחת חצי אמה' : `${k0 + 1} מדרגות מתוך 12`; later(SHLAV === 1 ? 4200 : 2300, () => { S.done = true; const n = S.sc.length || 1, q = S.sc.reduce((a, b) => a + b, 0); A.finish({ stars: 0, share: q / (n * 40), pts: q, perfect: false }); }); },
     };
     /** after the cord is tight: the place of the stone is seen under it */
     function tied() {
-      S.tie = true; S.he.copy(mk(-1)); S.cord.gold(true); sfx('rope'); later(350, () => sfx('chime')); A.buzz([12, 25, 12]); grade(40, mk(0, 0.5)); A.hint = 'עד החוט תגיע האבן: חצי אמה בדיוק'; S.gold.visible = true; S.gold.position.set(bed.x, by + 0.25, ZC); S.gold.scale.set(bed.D, 0.5, 7.9); S.gold.material.color.set('#FFD36A');
-      S.busy = true; later(2200, () => { S.gold.visible = false; S.tie = false; S.cord.gold(false); S.sd = 1; if (SHLAV === 1 && !S.rnd) { S.rnd = 1; bed = PL[2]; by = bed.y - 0.5; go('amah'); } else go(SHLAV === 1 ? 'sof' : 'agala'); });
+      S.tie = true; S.he.copy(mk(-1)); S.tied[kOf(bed)] = 1; S.cords[kOf(bed)].gold(true); sfx('rope'); later(350, () => sfx('chime')); A.buzz([12, 25, 12]); grade(40, mk(0, 0.5)); A.hint = 'עד החוט תגיע האבן: חצי אמה בדיוק'; S.gold.visible = true; S.gold.position.set(bed.x, by + 0.25, ZC); S.gold.scale.set(bed.D, 0.5, 7.9); S.gold.material.color.set('#FFD36A');
+      S.busy = true; later(2200, () => { S.gold.visible = false; S.tie = false; S.cords[kOf(bed)].gold(false); S.sd = 1; if (SHLAV === 1 && !S.rnd) { S.rnd = 1; bed = PL[2]; by = bed.y - 0.5; go('amah'); } else go(SHLAV === 1 ? 'sof' : 'agala'); });
     }
-    const signs = (i) => { for (const q of S.posts) if (q.userData.k === kOf(bed)) q.userData.sign(i, true); };
     function setGold() { const q = S.tgt; S.gold.position.set(q.x, q.y - 0.25, q.z); S.gold.scale.set(q.D + 0.02, 0.52, q.L + 0.02); }
     const toCart = () => { const c = S.st4[S.i]; if (!c) return; const [a, r] = Mn.aim(c.g.position.x + 0.5, c.g.position.z + 0.35); Mn.a = a; Mn.r = r; S.p.set(...pt()); };
     /** the plumb point under the head: [x, y, z] at the hook's height */
@@ -184,22 +180,19 @@ export const MADREGOT_ACT = {
         // the measure's things
         S.am = K.amah(); S.am.rotation.y = Math.PI / 2; S.am.visible = false; G.add(S.am);
         S.kv = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.34), new THREE.MeshBasicMaterial({ color: '#C4281E' })); S.kv.visible = false; G.add(S.kv);
-        S.posts = [0, 1].flatMap((k) => [1, -1].map((s) => { const g = K.amud(), q = PL[k * 2]; g.position.set(q.face + 0.14, q.y - 0.5, PZ(s)); g.userData.k = k; g.userData.s = s; if (SHLAV > 1 || k || (m.pair && SHLAV !== 1)) { const on = SHLAV !== 1; g.userData.sign(0, true); g.userData.sign(1, on); } G.add(g); return g; }));
-        S.cord = K.hut(G); S.cord.hide();
-        S.pl = K.peles(); S.pl.scale.setScalar(0.95); S.pl.position.set(bed.x + 0.2, by, ZC); S.pl.rotation.y = Math.PI / 2; S.pl.visible = false; G.add(S.pl);
-        S.gz = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.8), mat); S.gz.castShadow = true; S.gz.visible = false; G.add(S.gz);
+        S.posts = [0, 1].flatMap((k) => [1, -1].map((s) => { const g = K.amud(), q = PL[k * 2]; g.position.set(q.face + 0.14, q.y - 0.5, PZ(s)); g.userData.k = k; g.userData.s = s; g.userData.sign(1, SHLAV !== 1); G.add(g); return g; }));
+        S.cords = [0, 1].map(() => K.hut(G)); S.tied = SHLAV === 1 ? [0, 0] : [0, 1];   // (the cord stays where it was tied, to the end: ירון 1.1)
         C = makeCrew(A, X); twin(C); C.man('uman', 'uman-bniya', 'idle'); for (const [k, id] of [['h1', 'banai-chason'], ['h2', 'uman-bniya'], ['h3', 'banai-chason']]) C.man(k, id, 'climb');
         S.onK = (e) => { const d = e.type === 'keydown'; if (!/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Space)$/.test(e.code)) return; e.preventDefault(); e.stopPropagation(); if (d && !S.keys[e.code] && S.step === 'galgal' && !S.stopping && !S.busy) { if (/Left|KeyA/.test(e.code)) foot(1); if (/Right|KeyD/.test(e.code)) foot(2); } S.keys[e.code] = d; }; addEventListener('keydown', S.onK, true); addEventListener('keyup', S.onK, true);
         S.i = 0; toCart(); S.p.set(...pt());
       },
       cam() { X.camera.fov = EYE1[2]; X.camera.updateProjectionMatrix(); return { eye: EYE1[0], aim: EYE1[1] }; },
-      ready() { if (SHLAV > 1) { S.jump(['tzvat', 'galgal', 'nosea'][SHLAV - 2], 0); return; } go(m.pair && m.pair % 2 === 0 ? 'amah' : 'peles'); },   // (the first visit has all; then the level, or the marks, by turns)
+      ready() { if (SHLAV > 1) { S.jump(['tzvat', 'galgal', 'nosea'][SHLAV - 2], 0); return; } go(m.pair % 2 ? 'hevel' : 'amah'); },   // (by turns: the marks and the cord, or the cord alone)
       at: () => ({ x: PL[0].x, y: PL[0].y, z: ZC }),
       claim(f) {
         S.took = S.t; if (S.busy || f.y < 52) return null; const k = S.step;
         if (k === 'amah') { f.data = S.h; return 'hut'; }
         if (k === 'hevel') { const q = A.scr(S.he.x, S.he.y, S.he.z); if (Math.hypot(f.x - q.x, f.y - q.y) > 110) return null; f.data = [S.he.y, S.he.z]; return 'kat'; }
-        if (k === 'peles') { hit(f); return 'tap'; }
         if (k === 'galgal') { if (S.stopping) return 'stop'; foot(f.x < A.W / 2 ? 1 : 2); return 'tap'; }
         if (drives()) { const s = f.x < A.W / 2 ? 'L' : 'R'; if (A.has(s)) return null; const b = base2(s); if (Math.hypot(f.x - b.x, f.y - b.y) > 150 * big()) return null; return s; }
         return null;
@@ -230,38 +223,25 @@ export const MADREGOT_ACT = {
         if (S.gold.visible && q) { const d = Math.max(Math.abs(S.p.x - q.x), Math.abs(S.p.z - q.z)), ok = H && d < 0.9; if (k !== 'hevel') S.gold.material.color.set(ok ? '#7CFF8A' : '#FFD36A'); S.gold.material.opacity = S.down ? 0 : 0.3 + 0.15 * Math.sin(S.t * 4); S.edge.visible = !S.down; if (ok !== S.okk) { S.okk = ok; if (ok) { sfx('chime'); A.buzz([12, 25, 12]); if (S.step === 'nosea') A.hint = 'ירוק: בדיוק מעל המקום. ימין קדימה, לאט'; } } }
         if (k === 'amah') { const z = PZ(S.sd); S.am.position.set(PX() + 0.04, by, z - S.sd * 0.16); S.kv.position.set(PX() + 0.01, by + S.h, z + S.sd * 0.08); }
         cordFrame();
-        if (k === 'peles' || S.pl.visible) pelesFrame(dt);
         men(dt); camera(); C.frame(dt);
       },
       draw(g) {
         const k = S.step; if (!k || k === 'sof' || k === 'agala' || k === 'shuv' || k === 'otom') return;
         // the four stones of the visit: which are laid
-        if (k !== 'amah' && k !== 'peles' && k !== 'hevel') for (let i = 0; i < 4; i++) { const x = A.W / 2 + 51 - i * 34, y = A.H - 18, on = i < S.i || (i === S.i && S.st4[i].laid); g.save(); g.lineWidth = 2.5; g.strokeStyle = i <= S.i ? '#FFF6E0' : 'rgba(255,246,224,.45)'; g.fillStyle = on ? '#FFD36A' : 'rgba(30,20,10,.45)'; g.fillRect(x - 13, y - 7, 26, 14); g.strokeRect(x - 13, y - 7, 26, 14); g.restore(); }
+        if (k !== 'amah' && k !== 'hevel') for (let i = 0; i < 4; i++) { const x = A.W / 2 + 51 - i * 34, y = A.H - 18, on = i < S.i || (i === S.i && S.st4[i].laid); g.save(); g.lineWidth = 2.5; g.strokeStyle = i <= S.i ? '#FFF6E0' : 'rgba(255,246,224,.45)'; g.fillStyle = on ? '#FFD36A' : 'rgba(30,20,10,.45)'; g.fillRect(x - 13, y - 7, 26, 14); g.strokeRect(x - 13, y - 7, 26, 14); g.restore(); }
         const idle = S.t - S.took > 1.3; if (k === 'galgal') { walkUi(g); return; }
         if (k === 'amah') { if (idle && !S.busy) { const z = PZ(S.sd) + S.sd * 0.1, a = A.scr(PX(), by + S.h, z), b = A.scr(PX(), by + 0.5, z); way(g, a, b); } return; }
         if (k === 'hevel') { if (!S.busy) { const a = A.scr(S.he.x, S.he.y, S.he.z), q = mk(-1), b = A.scr(q.x, q.y, q.z); A.disc(b.x, b.y, 15 + 4 * Math.sin(S.t * 5), 'rgba(255,211,106,.35)', '#FFD36A', 3); A.disc(a.x, a.y, 15, 'rgba(255,246,224,.5)', '#FFF6E0', 3); if (idle) way(g, a, b); } return; }
-        if (k === 'peles') { if (idle && !S.busy) { const q = A.scr(...hiAt()); A.hand(q.x, q.y); } return; }
         if (k === 'tzvat' && !S.busy && S.cur) catchUi(g);
         if (S.busy && !S.opening) return; const w = S.want = want(); stickUi(g, 'L', S.L, w && w.L); stickUi(g, 'R', S.R, w && w.R);
       },
-      dbg: () => ({ step: S.step, i: S.i, busy: !!S.busy, t: +S.t.toFixed(1), sc: S.sc.slice(), done: !!S.done, want: drives() ? want() : null, stop: !!S.stopping, down: !!S.down, miss: S.miss, h: S.h, p: S.p ? [S.p.x, S.p.y, S.p.z].map((v) => +v.toFixed(2)) : null, hint: A && A.hint, q: S.step === 'peles' && !S.busy ? A.scr(...hiAt()) : S.step === 'amah' ? [A.scr(PX(), by + S.h, PZ(S.sd)), A.scr(PX(), by + 0.5, PZ(S.sd))] : S.step === 'hevel' ? [A.scr(S.he.x, S.he.y, S.he.z), A.scr(mk(-1).x, by + 0.5, mk(-1).z)] : null }),
+      dbg: () => ({ step: S.step, i: S.i, busy: !!S.busy, t: +S.t.toFixed(1), sc: S.sc.slice(), done: !!S.done, want: drives() ? want() : null, stop: !!S.stopping, down: !!S.down, miss: S.miss, h: S.h, p: S.p ? [S.p.x, S.p.y, S.p.z].map((v) => +v.toFixed(2)) : null, hint: A && A.hint, q: S.step === 'amah' ? [A.scr(PX(), by + S.h, PZ(S.sd)), A.scr(PX(), by + 0.5, PZ(S.sd))] : S.step === 'hevel' ? [A.scr(S.he.x, S.he.y, S.he.z), A.scr(mk(-1).x, by + 0.5, mk(-1).z)] : null }),
       dispose() { for (const t of S.timers) clearTimeout(t); removeEventListener('keydown', S.onK, true); removeEventListener('keyup', S.onK, true); try { C && C.dispose(); } catch (e) { /* */ } try { S.unlow && S.unlow(); } catch (e) { /* */ } zmanHold(null); X.camera.fov = S.fov0; X.camera.updateProjectionMatrix(); },
     };
     function cordFrame() {
-      const k = S.step; for (const q of S.posts) q.visible = SHLAV !== 1 || q.userData.k === S.rnd; if (k === 'hevel' && S.he) { const a = mk(1), l = S.tie ? 0 : clamp(S.he.distanceTo(mk(-1)) / 8, 0, 1); S.cord.set(a, S.tie ? mk(-1) : S.he, Math.min(0.42, 0.06 + l * 0.5) * (S.tie ? 0 : 1)); return; }
-      if ((k === 'nosea' || k === 'otom') && S.tgt) { const q = S.tgt, x = q.face + 0.29; S.cord.set(V(x, q.y, PZ(1) - 0.2), V(x, q.y, PZ(-1) + 0.2), 0); return; } S.cord.hide();
-    }
-    /* ── the level ── */
-    const hiAt = () => { const s = -sgn(S.tilt || 1) * -1; return [bed.x + 0.3, by + 0.3, ZC - s * 1.05]; };
-    function hit(f) {
-      if (S.swg > 0) return; const q = A.scr(...hiAt()), lo = A.scr(bed.x + 0.3, by + 0.3, 2 * ZC - hiAt()[2]); if (A.dist(f, q) > A.dist(f, lo)) { sfx('soft'); A.hint = 'זה הצד הנמוך. מקישים בצד הגבוה'; return; }
-      S.swg = 1; S.swh = false;
-    }
-    function pelesFrame(dt) {
-      if (S.swg > 0) { S.swg = Math.max(0, S.swg - dt / 0.4); if (!S.swh && S.swg < 0.55) { S.swh = true; S.hits++; S.bump = Math.max(0, S.bump - 0.25); sfx('chisel'); A.buzz(22); const h = hiAt(); try { X.dust(h[0], h[1], h[2], 6, 2); X.sparks(h[0], h[1], h[2], 4); } catch (e) { /* */ } } }
-      const s = sgn(S.tilt || 1), t = s * 0.17 * S.bump, v = (t - S.tilt0 || 0); S.tilt0 = t; S.cu = S.cu == null ? t : S.cu + (t - S.cu) * (1 - Math.exp(-dt * 12)); S.swv += (-S.sw * 40 - S.swv * 3.2 - v * 40) * dt; S.sw = clamp(S.sw + S.swv * dt, -0.3, 0.3); const ok = S.bump <= 0.01;
-      S.pl.userData.set(S.cu, S.sw, ok); const zz = hiAt()[2]; S.gz.position.set(bed.x + 0.1, by - 0.2 + Math.abs(S.cu) * 1.05, zz); S.gz.visible = S.pl.visible && S.bump > 0.01; S.pl.position.y = by + Math.abs(Math.sin(S.cu)) * 1.05;
-      if (ok && !S.busy && Math.abs(S.cu) < 0.01) { sfx('chime'); grade(40, V(bed.x + 0.3, by + 0.9, ZC)); signs(0); A.hint = 'המשקולת על הסימן: זה קו האפס'; next(1300, SHLAV === 1 || !m.pair ? 'amah' : 'agala'); }
+      const k = S.step; for (const q of S.posts) q.visible = SHLAV !== 1 || q.userData.k <= S.rnd;
+      for (const i of [0, 1]) { const c = S.cords[i], x = PL[i * 2].face + 0.29, y = PL[i * 2].y, a = V(x, y, PZ(1) - 0.2), b = V(x, y, PZ(-1) + 0.2);
+        if ((S.tied[i] && (SHLAV === 1 || i <= kOf(bed))) || ((SHLAV > 1 || m.pair >= 0) && k && k !== 'amah' && k !== 'hevel')) c.set(a, b, 0); else if (k === 'hevel' && i === kOf(bed) && S.he) c.set(a, S.he, Math.min(0.42, 0.06 + clamp(S.he.distanceTo(mk(-1)) / 8, 0, 1) * 0.5)); else c.hide(); }
     }
     /* ── who stands where ── */
     function men() {
@@ -269,13 +249,14 @@ export const MADREGOT_ACT = {
       for (const [n, x] of wheel) { const F = C.men[n]; if (!F) continue; const p = Mn.at(x - 0.3, 1.82, -1.75); F.root.position.copy(p); F.root.rotation.y = Mn.P.rotation.y; F.__set = true; if (F.act !== 'climb') C.act(n, 'climb'); try { if (S.walk || S.w > 0.1) { if (F.mixer) F.mixer.timeScale = S.walk < 0 ? -1 : k === 'galgal' ? 0.5 + Math.abs(S.w) : 1; } else if (F.mixer) F.mixer.timeScale = 0; } catch (e) { /* */ } }
       { const F = C.men.h3; if (F) { put('h3', S.cartG.position.x - 4.2, base, CART.z - 2.4, S.cartG.position.x + 2, CART.z); C.act('h3', 'idle'); } }
       if (k === 'amah') {
-        const s = S.sd, z = PZ(s), x = PX() + 0.75; put('uman', x, base + ground(x), z + s * 0.95, PX(), z - s * 0.1); put('me', x, base + ground(x), z - s * 1.15, PX(), z - s * 0.2);
-        hold2('uman', () => ({ R: V(PX() + 0.12, by + 0.94, z - s * 0.1), axis: UPV })); hold2('me', S.busy ? null : () => ({ R: V(PX() + 0.1, by + S.h, z - s * 0.02) })); return;
+        const s = S.sd, z = PZ(s), x = PX() + 0.75; put('uman', PX() + 0.5, base + ground(PX() + 0.5), z + s * 1.05, PX() + 0.1, z - s * 0.2); C.act('uman', 'kneel'); put('me', x, base + ground(x), z - s * 1.15, PX(), z - s * 0.2);
+        hold2('uman', () => ({ [s > 0 ? 'R' : 'L']: V(PX() + 0.1, by + 0.9, z - s * 0.16), axis: UPV })); hold2('me', S.busy ? null : () => ({ R: V(PX() + 0.1, by + S.h, z - s * 0.02) })); return;
       }
       if (k === 'hevel') {
-        const x = PX() + 0.95, a = mk(1); put('uman', x, base + ground(x), PZ(1) - 0.9, PX(), PZ(1)); put('me', x, base + ground(x), Math.min(S.he.z + 0.9, ZC + 3), S.he.x - 0.2, S.he.z - 0.4); hold2('uman', () => ({ R: V(a.x + 0.05, a.y, a.z) })); hold2('me', () => ({ R: S.he })); return;
+        const x = PX() + 0.95, a = mk(1); put('uman', PX() + 0.75, base + ground(PX() + 0.75), PZ(1) + 0.75, PX(), PZ(1) - 0.5); C.act('uman', 'kneel'); put('me', x, base + ground(x), Math.min(S.he.z + 0.9, ZC + 3), S.he.x - 0.2, S.he.z - 0.4); hold2('uman', () => ({ R: V(a.x + 0.05, a.y, a.z) })); hold2('me', () => ({ R: S.he })); return;
       }
-      if (k === 'peles' || k === 'agala') { const h = hiAt(), sd = sgn(h[2] - ZC); put('uman', bed.face + 0.8, base + ground(bed.face + 0.8), h[2] + sd * 0.75, h[0], h[2]); put('me', bed.face + 1.0, base + ground(bed.face + 1), ZC - sd * 1.75, bed.x, ZC); hold2('uman', null); hold2('me', null); if (k === 'peles') { C.act('uman', S.swg > 0 ? 'hammer' : 'idle'); C.act('me', 'idle'); } return; }
+      if (k === 'sof' && SHLAV === 1) { const x = PX() + 1.2; put('uman', x, base + ground(x), ZC + 5.6, PX(), ZC); put('me', x, base + ground(x), ZC + 4.1, PX(), ZC - 1); hold2('uman', null); hold2('me', null); return; }
+      if (k === 'agala') { const x = PX() + 1.4; put('uman', x, base + ground(x), ZC + 5.4, CART.x, CART.z); put('me', x, base + ground(x), ZC + 3.6, CART.x, CART.z); hold2('uman', null); hold2('me', null); return; }
       // at the crane: the child stands where he sees the load and gives the word; the master waits at the stone's place, and his hands receive it
       const q = S.tgt || PL[0], e = sgn(q.z - ZC) || 1, gx = q.x + q.D / 2 + 1.0, gy = base + ground(gx), H = holding();
 const zn = q.z - (S.cur ? S.cur.L : q.L) / 2; void e;   // (both stand at the stone's far end: between it and the eye there is nobody)
@@ -311,7 +292,8 @@ const zn = q.z - (S.cur ? S.cur.L : q.L) / 2; void e;   // (both stand at the st
       A.disc(b.x, b.y, 60, 'rgba(30,20,10,.5)', 'rgba(255,235,190,.75)', 2.5); const T4 = L ? ['רחוק', 'קרוב', 'סיבוב', 'סיבוב'] : ['להוריד', 'להרים', 'לסגור', 'לפתוח'];
       const on = (i) => (w ? [w && w[1] < -0.05, w && w[1] > 0.05, w && w[0] < -0.05, w && w[0] > 0.05][i] : false);
       A.text(T4[0], b.x, b.y - 74, { px: 14, c: on(0) ? gold : dim }); A.text(T4[1], b.x, b.y + 74, { px: 14, c: on(1) ? gold : dim }); A.text(T4[2], b.x - 82, b.y, { px: 14, c: on(2) ? gold : dim }); A.text(T4[3], b.x + 82, b.y, { px: 14, c: on(3) ? gold : dim });
-      for (const [i, dx, dy] of [[0, 0, -1], [1, 0, 1], [2, -1, 0], [3, 1, 0]]) { const o = on(i), p = o ? 4 * Math.abs(Math.sin(S.t * 5)) : 0, x = b.x + dx * (47 + p), y = b.y + dy * (47 + p); g.save(); g.translate(x, y); g.rotate(Math.atan2(dy, dx)); g.fillStyle = o ? gold : 'rgba(255,246,224,.55)'; g.beginPath(); const r = o ? 10 : 6; g.moveTo(r, 0); g.lineTo(-r * 0.7, -r); g.lineTo(-r * 0.7, r); g.closePath(); g.fill(); g.restore(); }
+      for (const [i, dx, dy] of [[0, 0, -1], [1, 0, 1], [2, -1, 0], [3, 1, 0]]) { if (MOUSE) { const kx2 = b.x + (dx || 0) * (i > 1 ? 82 : 0) + (i < 2 ? 46 : 0), ky2 = b.y + (i < 2 ? dy * 74 : 22), t = L ? ['W', 'S', 'A', 'D'][i] : ['↑', '↓', '←', '→'][i]; g.save(); g.fillStyle = on(i) ? gold : 'rgba(255,246,224,.92)'; g.strokeStyle = '#3A2210'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(kx2 - 10, ky2 - 10, 20, 20, 5); g.fill(); g.stroke(); g.fillStyle = '#2A1A0A'; g.font = '800 14px Rubik, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, kx2, ky2 + 1); g.restore(); }
+        const o = on(i), p = o ? 4 * Math.abs(Math.sin(S.t * 5)) : 0, x = b.x + dx * (47 + p), y = b.y + dy * (47 + p); g.save(); g.translate(x, y); g.rotate(Math.atan2(dy, dx)); g.fillStyle = o ? gold : 'rgba(255,246,224,.55)'; g.beginPath(); const r = o ? 10 : 6; g.moveTo(r, 0); g.lineTo(-r * 0.7, -r); g.lineTo(-r * 0.7, r); g.closePath(); g.fill(); g.restore(); }
       A.seg({ x: b.x, y: b.y }, { x: kx, y: ky }, '#5A4630', 12); A.disc(kx, ky, 25, '#C08A4C', '#FFF0C8', 3); A.disc(kx - 6, ky - 7, 7, 'rgba(255,255,255,.35)');
       if (w && (w[0] || w[1]) && S.t - S.took > 1.6) { const u = ez(Math.min(1, ((S.t % 1.5) / 1.5) * 1.3)), l = Math.hypot(w[0], w[1]) || 1; A.text('👆', b.x + (w[0] / l) * 40 * u, b.y + (w[1] / l) * 40 * u + 22, { px: 34, stroke: false }); }
       g.restore();
@@ -322,13 +304,13 @@ const zn = q.z - (S.cur ? S.cur.L : q.L) / 2; void e;   // (both stand at the st
       if (S.hy > topOf(c) + 0.25) A.seg(h, f, ok ? 'rgba(124,255,138,.8)' : 'rgba(255,211,106,.8)', 3, [7, 7]); g.save(); g.lineWidth = 4; g.strokeStyle = col; g.beginPath(); g.ellipse(t.x, t.y, r * 1.3, r * 0.75, 0, 0, 7); g.stroke(); g.restore(); if (S.down) A.text('לסגור!', t.x, t.y - 46, { px: 20, c: '#7CFF8A' });
     }
     function walkUi(g) {
-      if (S.busy) return; const y = A.H - 84; if (S.stopping) { const x = A.W / 2; A.disc(x, y, 52, 'rgba(30,20,10,.6)', '#FFD36A', 4); g.save(); g.lineWidth = 8; g.strokeStyle = '#7CFF8A'; g.beginPath(); g.arc(x, y, 52, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(S.held / 0.7, 0, 1)); g.stroke(); g.restore(); A.text('עצור', x, y, { px: 22 }); return; }
-      const nx = S.foot === 1 ? 2 : 1, d = S.t - S.lastT, ready = clamp(d / 0.45, 0, 1); for (const i of [1, 2]) { const x = i === 1 ? 104 : A.W - 104, on = i === nx; A.disc(x, y, on ? 46 + 6 * ready : 42, on ? `rgba(255,211,106,${0.25 + 0.5 * ready})` : 'rgba(30,20,10,.5)', on ? '#FFF6E0' : 'rgba(255,235,190,.5)', 3); sole(g, x, y, i === 1 ? -1 : 1, on ? '#FFF6E0' : 'rgba(255,246,224,.5)'); if (on && S.t - S.took > 1.4) A.hand(x, y); }
+      if (S.busy) return; const y = A.H - 84; if (S.stopping) { const x = A.W / 2; A.disc(x, y, 52, 'rgba(30,20,10,.6)', '#FFD36A', 4); g.save(); g.lineWidth = 8; g.strokeStyle = '#7CFF8A'; g.beginPath(); g.arc(x, y, 52, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(S.held / 0.7, 0, 1)); g.stroke(); g.restore(); A.text('עצור', x, y, { px: 22 }); if (MOUSE) A.text('מחזיקים רווח', x, y - 70, { px: 16 }); return; }
+      if (MOUSE) A.text('מקשים: ← →', A.W / 2, y - 22, { px: 16 }); const nx = S.foot === 1 ? 2 : 1, d = S.t - S.lastT, ready = clamp(d / 0.45, 0, 1); for (const i of [1, 2]) { const x = i === 1 ? 104 : A.W - 104, on = i === nx; A.disc(x, y, on ? 46 + 6 * ready : 42, on ? `rgba(255,211,106,${0.25 + 0.5 * ready})` : 'rgba(30,20,10,.5)', on ? '#FFF6E0' : 'rgba(255,235,190,.5)', 3); sole(g, x, y, i === 1 ? -1 : 1, on ? '#FFF6E0' : 'rgba(255,246,224,.5)'); if (on && S.t - S.took > 1.4) A.hand(x, y); }
     }
     function sole(g, x, y, s, c) { g.save(); g.translate(x, y); g.scale(s, 1); g.fillStyle = c; g.beginPath(); g.ellipse(0, -9, 10, 14, 0.12, 0, 7); g.fill(); g.beginPath(); g.ellipse(-1, 15, 7.5, 9, 0, 0, 7); g.fill(); g.restore(); }
     function way(g, a, b) { const u = ez(Math.min(1, ((S.t % 1.6) / 1.6) * 1.25)); A.seg(a, b, 'rgba(255,226,122,.75)', 5, [10, 9]); A.text('👆', a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u + 20, { px: 34, stroke: false }); }
     /** (the robots: straight to a moment of the work) */
-    S.jump = (k, i = 0) => { for (let j = 0; j < i; j++) { const q = PL[j], g = S.st4[j].g; g.position.set(q.x, q.y - 0.25, q.z); g.rotation.y = Math.PI / 2; S.st4[j].laid = true; } S.i = i; S.am.visible = S.kv.visible = S.pl.visible = S.gz.visible = false; S.cur = S.st4[i]; S.tgt = PL[i]; toCart(); S.hy = base + CARRY; if (k !== 'tzvat') { S.cur.on = true; Mn.open = 0; const [a, r] = Mn.aim(S.cur.g.position.x, S.cur.g.position.z); Mn.a = a; Mn.r = r; S.hy = k === 'galgal' ? topOf(S.cur) : base + CARRY; S.p.set(...pt()); } go(k); };
+    S.jump = (k, i = 0) => { for (let j = 0; j < i; j++) { const q = PL[j], g = S.st4[j].g; g.position.set(q.x, q.y - 0.25, q.z); g.rotation.y = Math.PI / 2; S.st4[j].laid = true; } S.i = i; S.am.visible = S.kv.visible = false; S.cur = S.st4[i]; S.tgt = PL[i]; toCart(); S.hy = base + CARRY; if (k !== 'tzvat') { S.cur.on = true; Mn.open = 0; const [a, r] = Mn.aim(S.cur.g.position.x, S.cur.g.position.z); Mn.a = a; Mn.r = r; S.hy = k === 'galgal' ? topOf(S.cur) : base + CARRY; S.p.set(...pt()); } go(k); };
     return act3d(m, X, def);
   },
 };

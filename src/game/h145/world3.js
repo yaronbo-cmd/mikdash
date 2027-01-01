@@ -182,6 +182,18 @@ export function stepOf(k) {
   if (k >= 12) return { k, face: S.podium, top: 6, D: 0.5 };
   return { k, face: S.podium + 6 - 0.5 * k, top: 0.5 * k, D: 1.0 };
 }
+/** ── madregot ── the raw slope of the mount where the steps are still missing (ירון 1.1: "כבר יש מדרגות חומות ברקע אז מה יש לי לעשות פה"): broken rock, no steps in it.
+ *  It passes under the back edge of every stone (y = 161.5 − x), never above it */
+function sela(T, W) {
+  const nx = 26, nz = 34, P = [], C = [], I = [], x0 = B3.steps.podium - 0.5, x1 = 161.75, c = new T.Color(), h = (i, j) => { const q = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return q - Math.floor(q); };
+  const n2 = (x, z) => { const a = Math.floor(x), b = Math.floor(z), u = x - a, v = z - b; return (h(a, b) * (1 - u) + h(a + 1, b) * u) * (1 - v) + (h(a, b + 1) * (1 - u) + h(a + 1, b + 1) * u) * v; };
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) {
+    const x = x0 + ((x1 - x0) * i) / nx, z = -W / 2 + (W * j) / nz, e = j === 0 || j === nz, d = 0.05 + 0.38 * n2(x * 1.15 + 7, z * 0.9 + 20) + 0.16 * h(i, j), jx = e || !i || i === nx ? 0 : (h(i + 9, j) - 0.5) * 0.14, jz = e ? 0 : (h(i, j + 9) - 0.5) * 0.14;
+    P.push(x + jx, Math.max(-0.06, 161.5 - x - jx - d), z + jz); const g = 0.72 + 0.3 * n2(x * 0.8 + 3, z * 0.7 + 11) + (h(i + 3, j + 5) - 0.5) * 0.16; c.set(n2(x * 0.6 + 40, z * 0.5) > 0.62 ? '#8C7350' : '#A79C86').multiplyScalar(g); C.push(c.r, c.g, c.b);
+  }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + nz + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+  const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('color', new T.Float32BufferAttribute(C, 3)); G.setIndex(I); G.computeVertexNormals(); return G;
+}
 function stepsBuild(X, st) {
   const T = X.THREE, M = mats3(X), S = B3.steps, W = S.z1 - S.z0, zc = (S.z0 + S.z1) / 2;
   if (W3.steps) { W3.G.remove(W3.steps); W3.steps.traverse((o) => o.geometry && o.geometry.dispose()); }
@@ -190,14 +202,14 @@ function stepsBuild(X, st) {
   for (let k = 1; k <= 12; k++) {
     const s = stepOf(k), laid = k <= n;
     // the prepared seat (§3.3: a stepped bed, ready like a scaffold): its top half an amah under the step's top, set back a hand
-    if (MADREGOT) {   // ── madregot ── (the bed stands half an amah behind the riser: the stone of step k reaches under the one above it; two stones to a step, their joints broken)
-      if (k < 12) { const b = new T.Mesh(new T.BoxGeometry(0.5, s.top - 0.5 || 0.02, W - 0.04), M.seat); b.position.set(s.face - 0.75, (s.top - 0.5) / 2, zc); b.receiveShadow = true; G.add(b); }
+    if (MADREGOT) {   // ── madregot ── (the bed is the raw slope of the mount, sela() below; each stone lies on the one under it and, behind, on the slope; two stones to a step, their joints broken)
       if (laid) for (const [z, L] of stonesOf(k)) { const o = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, L, 0.012) : new T.BoxGeometry(s.D, 0.5, L), M.step); o.position.set(s.face - s.D / 2, s.top - 0.25, zc + z); o.castShadow = o.receiveShadow = true; G.add(o); }
       continue;
     }
     const seat = new T.Mesh(new T.BoxGeometry(s.D, s.top - (laid ? 0.5 : 0.45), W - 0.04), M.seat); seat.position.set(s.face - s.D / 2, (s.top - (laid ? 0.5 : 0.45)) / 2, zc); seat.receiveShadow = true; G.add(seat);
     if (laid) { const e = err[k - 1] || 0, m = new T.Mesh(OR ? stepGeo(T, s.D, 0.5, W - 0.06, 0.02) : new T.BoxGeometry(s.D, 0.5, W - 0.06), M.step); m.position.set(s.face - s.D / 2 + e, s.top - 0.25, zc); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   }
+  if (MADREGOT && n < 12) { const r = new T.Mesh(sela(T, W - 0.02), W3.sela || (W3.sela = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true }))); r.position.z = zc; r.receiveShadow = true; G.add(r); }
   // the podium's own core behind the flight (the opening is keyed half an amah into it)
   const ch = n >= 12 ? 6 : MADREGOT && n < 11 ? 5 : 5.5, c = new T.Mesh(new T.BoxGeometry(S.podium - S.x0, ch, W - 0.02), M.stone); c.position.set((S.x0 + S.podium) / 2, ch / 2, zc); G.add(c);
   W3.stepsN = n;

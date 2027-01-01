@@ -93,7 +93,7 @@ export function drop(o) { try { if (o.parent) o.parent.remove(o); o.traverse((q)
  *  userData.sign(i, on): the lines — 0 the level, 1 half an amah */
 export function amud() {
   const G = new THREE.Group(), w = lam('#CDB187'), r = new THREE.MeshBasicMaterial({ color: '#B3201A' }), b = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.3, 0.5), w); b.position.y = 0.65; b.castShadow = b.receiveShadow = true; G.add(b);
-  const T = new THREE.Shape(); T.moveTo(0, 0); T.lineTo(0.06, 0.1); T.lineTo(-0.06, 0.1); T.closePath(); const S = [0.012, 0.5].map((y) => { const g = new THREE.Group(), l = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.024, 0.515), r), t = new THREE.Mesh(new THREE.ShapeGeometry(T), r); t.rotation.y = Math.PI / 2; t.position.set(0.126, 0.014, 0); g.add(l, t); g.position.y = y; g.visible = false; G.add(g); return g; });
+  const T = new THREE.Shape(); T.moveTo(0, 0); T.lineTo(0.06, 0.1); T.lineTo(-0.06, 0.1); T.closePath(); const S = [0.012, 0.5].map((y) => { const g = new THREE.Group(), l = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.024, 0.515), r), t = new THREE.Mesh(new THREE.ShapeGeometry(T), r); t.rotation.y = Math.PI / 2; t.position.set(0.134, 0.014, 0); g.add(l, t); g.position.y = y; g.visible = false; G.add(g); return g; });
   G.userData.sign = (i, on) => { S[i].visible = on; }; return G;
 }
 /** a cord between two points, hanging by sag at its middle */

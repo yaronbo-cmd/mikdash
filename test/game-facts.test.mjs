@@ -65,3 +65,18 @@ test('content/facts.json (when merged): every fact has a text ≤ 35 words and a
   assert.ok(n.length >= 60, `${n.length} facts`);
   for (const f of n) { assert.ok(f.ref, `${f.id}: a source`); assert.ok(f.he.split(/\s+/).length <= 40, `${f.id}: ${f.he.split(/\s+/).length} words`); }
 });
+
+test('── uvdot ── hundreds of facts, no two alike, and nothing comes back in a new save until all were seen', { skip: !fs.existsSync(new URL('../content/facts.json', import.meta.url)) }, () => {
+  const raw = JSON.parse(fs.readFileSync(new URL('../content/facts.json', import.meta.url), 'utf8')), n = setFacts(raw);
+  assert.ok(n >= 500, `${n} facts`);
+  assert.equal(new Set(allFacts().map((f) => f.he)).size, n);
+  assert.ok(!allFacts().some((f) => new RegExp('\\u05D9\\u05D4\\u05D5\\u05D4').test(f.he)), 'no Divine Name');
+  const mem = {}, had = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } } });
+  try {
+    const got = [];
+    for (let k = 0; k < n; k++) { const G = {}; got.push(createFacts({ G: () => G, stage: () => 'har' }).next().id); }   // a new save each time, as in a new version
+    assert.equal(new Set(got).size, n);
+    const G = {}; assert.ok(createFacts({ G: () => G, stage: () => 'har' }).next(), 'then over again');
+  } finally { if (had) Object.defineProperty(globalThis, 'localStorage', had); else delete globalThis.localStorage; setFacts([]); }
+});

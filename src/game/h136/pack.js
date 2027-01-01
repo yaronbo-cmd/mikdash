@@ -79,6 +79,7 @@ async function dawn(X) {
     X.track([FN.rail.x, FN.rail.y, C.z], [FN.look[0], FN.look[1], C.z * 0.4], 6, 0.4);
     if (C.touched && !C.drag && Math.abs(C.z) < 4) C.still += dt; else C.still = 0;
     if (C.t % 4 < dt) V.wind();
+    if (C.t > 2 && C.t % 0.5 < dt) try { X.sparks(-83.4, 53, (Math.floor(C.t * 2) % 5 - 2) * 0.9, 5); } catch (e) { /* */ }   // (the sun reaches the queen's lamp and sparks fly from it: Yoma 37b)
     return C.t > 15 || C.still > 1.5 || globalThis.__H136_AUTO_FINALE;
   });
   removeEventListener('pointerdown', dn, true); removeEventListener('pointermove', mv, true); removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true);
@@ -163,6 +164,7 @@ export function makePack13(env = {}) {
       if (m || st.intro) { if (st.intro) SH13.H = Math.max(SH13.H, SH13.HT); return null; }
       return (async () => {
         st.intro = 1; X.save(); near(X, true);
+        { const { maavarRei } = await import('../olam/maavar-rei.js'); if (await maavarRei(X)) { try { X.stages.hero.place({ x: S13.start[0], z: S13.start[1], face: [S13.front.face, 0] }); } catch (e) { /* */ } near(X, false); return; } }   // ── maavar ── (the mirror: from the laver to the Ulam; ?maavar=0 = the old opening)
         const acting = () => { try { return !!(X.acting && X.acting()); } catch (e) { return false; } };
         X.line(LINES.stage, 0);
         X.shot(CAM.open[0].slice(), CAM.open[1].slice(), 0.01);
@@ -178,7 +180,7 @@ export function makePack13(env = {}) {
     },
     /** the dawn (once, no points); then the result card */
     async finale(X) {
-      const M = X.M, st = M.st; finalWorld(X);
+      const M = X.M, st = M.st; SH13.front = true; finalWorld(X);   // (the dawn finds the front whole, with its columns)
       near(X, true);
       let figsBack = null; try { figsBack = filmFigs({}); } catch (e) { figsBack = null; }   // (no idle figures: only the kohen)
       if (!st.finale) {

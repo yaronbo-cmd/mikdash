@@ -1,3 +1,4 @@
+import { KOROT, korahMat } from '../../look/korot.js';
 import { OR } from '../olam/tnu-or.js'; import { link } from '../olam/tnu-sir.js';   // ── tzevet-10 ──
 import { crownParts } from '../olam/tnu-melacha.js';   // ── tzevet-10 ──
 import { GOVA1 } from '../dmuyot/gova.js'; import { swapDmut } from '../dmuyot/index.js';   // ── m168d ── the old prop-figure becomes a Meshy person
@@ -51,6 +52,7 @@ export function mats13(X) {
 const BM = {};
 /** a lintel's painted material: three bands of colour along it, a dark edge line (a canvas texture, made once each) */
 export function beamMat(X, i) {
+  if (KOROT) return korahMat(i % 5);   // ── maavar ── (carved and painted: look/korot.js)
   if (BM[i]) return BM[i];
   const T = X.THREE, c = BEAM_COLS[i % BEAM_COLS.length];
   let tex = null;

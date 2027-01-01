@@ -11,7 +11,8 @@ export function createMirror({ renderer, scene, camera, pmrem, phone }) {
   if (!BAVUA) return { tick() {} };
   const N = phone ? 64 : 128, rt = new THREE.WebGLCubeRenderTarget(N, { type: THREE.HalfFloatType, generateMipmaps: false }), eye = new THREE.PerspectiveCamera(-90, 1, 0.6, 700), at = new THREE.Vector3(), v = new THREE.Vector3(), base = new WeakMap();
   let key = null, side = -1, env = null, calm = 0, scan = 0, last = new THREE.Vector3();
-  const wants = (m) => m && m.isMeshStandardMaterial && (m.metalness >= 0.5 || (m.transparent && m.roughness <= 0.16));
+  const wants = (m) => m && m.isMeshStandardMaterial && !m.userData.sky &&   // (sky: the gold high on the House's front sees the open sky and not the walls round the eye)
+    (m.metalness >= 0.5 || (m.transparent && m.roughness <= 0.16));
   function give() {
     if (!env) return; const k = scene.environmentIntensity == null ? 1 : scene.environmentIntensity;
     scene.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) {

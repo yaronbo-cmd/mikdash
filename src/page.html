@@ -146,6 +146,20 @@
   .load .bar { width: min(260px, 70vw); height: 3px; background: rgba(120, 92, 52, 0.2); border-radius: 3px; overflow: hidden; margin: 18px auto 10px; }
   .load .bar i { display: block; height: 100%; width: 0; background: #A97A1E; transition: width 0.35s ease; }
   .load .lt { font-size: 13.5px; color: #6B5A45; min-height: 1.4em; }
+  /* ── teina ── the House of light in place of the bar (src/teina.js) */
+  .load canvas { display: none; }
+  .load.or { background: #05070F; color: #FFF4DE; transition: opacity 0.8s ease 1s; }
+  .load.or canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .load.or .bar { display: none; }
+  .load.or .inner { position: relative; text-shadow: 0 1px 3px rgba(8, 10, 30, 0.85), 0 0 18px rgba(8, 10, 30, 0.6); }
+  .load.or .k { color: #FFD684; } .load.or .m, .load.or .lt { color: #F0DDBD; }
+  .load.or .lt { margin-top: 14px; }
+  .load.or.gone .inner { opacity: 0; transition: opacity 0.45s; }   /* ── ptach ── (at the end the words make room for the light) */
+  /* ── uvdot ── the true facts of the loading page; room for the longest one, so that the page does not jump when they change */
+  .load.or .fx-boot { margin: 16px auto 0; max-width: min(86vw, 440px); min-height: 10.2em; font: 500 16px/1.55 "Heebo", system-ui, sans-serif; transition: opacity 0.4s; }
+  .load.or .fx-boot b { display: block; font-size: 12px; letter-spacing: 0.4px; color: #FFD684; margin-bottom: 4px; } .load.or .fx-boot small { display: block; margin-top: 6px; font-size: 12px; opacity: 0.8; }
+  @media (min-aspect-ratio: 105/100) { .load.or { justify-items: start; } .load.or .inner { width: 35vw; margin-inline-start: 2.6vw; padding: 0; } .load.or .t { font-size: clamp(28px, 4.7vw, 72px); } }
+  @media (max-aspect-ratio: 105/100) { .load.or { align-items: end; } .load.or .inner { padding-bottom: 6vh; } }
 
   @media (min-width: 760px) {
     .card { left: auto; right: 16px; margin: 0; width: min(540px, calc(100vw - var(--ui-side, 0px) - 28px)); box-sizing: border-box; bottom: max(calc(env(safe-area-inset-bottom, 0px) + 116px), calc(var(--ui-dock, 0px) + 10px)); }
@@ -194,6 +208,7 @@
 </div>
 
 <div class="load" id="load">
+  <canvas id="lor" aria-hidden="true"></canvas>
   <div class="inner">
     <div class="k">ירושלים · ימי הבית השני</div>
     <div class="t">בית המקדש השני</div>
@@ -219,4 +234,6 @@
   });
 })();
 </script>
-<script>/*__APP__*/</script>
+<script>/*__TEINA__*/</script>
+<!--__PTACH__-->
+<script id="app">/*__APP__*/</script>

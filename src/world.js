@@ -81,6 +81,12 @@ export function terrainColor(x, z, h, ny, c) {
   return c;
 }
 
+/** ── knisa ── the drawn ground itself (buildTerrain's triangles, up to 25 amot wide far from the Mount), for whoever stands on it */
+export function groundMeshH(x, z) {
+  const N = 260, at = (t) => 910 * t + 2730 * t * t * t, cell = (v) => { let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (at(m / N * 2 - 1) <= v) lo = m; else hi = m; } const p = at(lo / N * 2 - 1), q = at(hi / N * 2 - 1); return [p, q, (v - p) / (q - p)]; };
+  const [x0, x1, u] = cell(x), [z0, z1, w] = cell(z), b = terrainH(x1, z0), c = terrainH(x0, z1);
+  return u + w <= 1 ? terrainH(x0, z0) * (1 - u - w) + b * u + c * w : terrainH(x1, z1) * (u + w - 1) + b * (1 - w) + c * (1 - u);
+}
 export function buildTerrain(groundMap) {
   const N = 260, a = 910, b = 2730, n1 = N + 1;
   const xs = new Float32Array(n1);

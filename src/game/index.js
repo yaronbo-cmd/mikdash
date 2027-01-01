@@ -209,6 +209,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h111 ── the whole of stage 02 on its own page (window.__H111_FULL, or ?stage=2 / #stage=2): a fresh game with the Mount done
   const H11_FULL = (() => { try { return !!globalThis.__H111_FULL || /[?&#]stage=2\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || '')); } catch (e) { return false; } })();
   if (H11_FULL && !H9_ONLY) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
+  try { if (H11_FULL && /[?&#]shava\b/.test(String(globalThis.__QS56 || location.search || '') + String(globalThis.__QH56 || location.hash || ''))) globalThis.__SHAVA = true; } catch (e) { /* */ }   // ── maavar ── (#stage=2#shava: the film before stage 02, olam/maavar-shava.js)
   // ── h112 ── a stage-03 minigame's own page, and the whole of stage 03 on its own page (window.__H112_FULL, or ?stage=3 / #stage=3):
   // a fresh game with the Mount and the courts' wall done
   const H12_ONLY = ['posts', 'slab', 'warn', 'steps', 'close'].includes(H9_ONLY);
@@ -313,8 +314,8 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   // ── h138 ── stage 15 "קודש הקדשים" (build 138): its own page (window.__H138_FULL, or ?stage=15 / #stage=15: a fresh game with stages
   // 01–14 done, the crews'), each work's own page (#teivah1 … #parochot3), the finale's (#neshima, #hatzafa); __H138_KEEP keeps the save.
   const H138_ONLY = KINDS15.includes(H9_ONLY);
-  // (the finale's pages: #neshima — the last breath and the wave; #hatzafa — the wave alone, three stars: a stage-15 page that opens on it)
-  try { const f = /[?&#](neshima|hatzafa)\b/.exec(H135_QS); if (f && !globalThis.__H138_FIN) globalThis.__H138_FIN = f[1]; } catch (e) { /* */ }
+  // (the finale's pages: #neshima — the last breath and the wave; #hatzafa — the wave alone, three stars: a stage-15 page that opens on it; #orot — the film after it, olam/maavar-orot.js)
+  try { const f = /[?&#](neshima|hatzafa|orot)\b/.exec(H135_QS); if (f && !globalThis.__H138_FIN) globalThis.__H138_FIN = f[1]; } catch (e) { /* */ }
   const H138_FULL = (() => { try { return !!globalThis.__H138_FULL || !!globalThis.__H138_FIN || /[?&#]stage=15\b/.test(H135_QS); } catch (e) { return false; } })();
   const H138_KEEP = (() => { try { return !!globalThis.__H138_KEEP; } catch (e) { return false; } })();
   const H138_ON = H138_FULL || H138_ONLY || H138_KEEP;
@@ -406,7 +407,7 @@ export function createGame({ world, root, view, hooks = {}, onEvent, options = {
   const B164_RANK = /[?&#]rank164\b/.test(B157_QS);
   const B164_YOM = (() => { const f = /[?&#]yom164=(chol|erevpesach|erev|shabbat|rc|omer|cholpesach|sukkot|chanukah|shavuot|bikurim|rh|taanit|yk|hoshana|shmini|pesachsheni|karoz|shulchani|truma|hakhel)\b/.exec(B157_QS); return f ? f[1] : null; })();
   const B164_CHAI = /[?&#]chai164\b/.test(B157_QS);
-  const B164_ON = !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS);
+  const B164_ON = !!globalThis.__B164_FULL || B164_TEST || !!B164_START || B164_RANK || !!B164_YOM || B164_CHAI || /[?&#]shift164\b/.test(B157_QS) || /[?&#]knisa\b(?!=0)/.test(B157_QS);
   const B164_KEEP = (() => { try { return !!globalThis.__B164_KEEP; } catch (e) { return false; } })();
   if (B164_ON && !B164_KEEP) { try { store.remove(keyOf()); } catch (e) { /* */ } globalThis.__NO_OPENING = true; }
   // ── /b164 ──

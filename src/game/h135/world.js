@@ -26,9 +26,12 @@ import { over } from '../olam/tnu-tzevet.js';   // ── tzevet-5 ── (one s
 import { BOOK } from '../world/grid.js';
 import { box } from '../h131/world.js';
 import { wallsAt11 } from '../h134/world.js';
+import { kanenet, mukhniEtz, rackEtz } from '../olam/kanenet.js';   // ── kanenet ──
 import { mats12, kiyorGeo, spigotMesh, wheelMesh, slabMesh } from './look.js';
 import { mounts } from './dadim-model.js';
+import { kiyor12, wallR, innerR, finished, stone, spoutBear, SPOUT, RIM } from '../olam/kiyor12.js';   // ── maavar ── (ירון 29.12: the old laver is replaced; ?kiyor=yashan = the old)
 import { createWater } from '../h129/water.js';
+import { kan } from '../olam/tnu-nish.js';
 
 const S12 = BOOK.s12, F = S12.floor, K = S12.kiyor, MK = S12.mukhni, P = S12.pit;
 export const CAV = -7.5, MASK = -5;
@@ -58,6 +61,20 @@ function hole(X, D, bx, y0, mat, matF) {
   cav(box(X, matF || mat, x0, y0 - 0.2, z0, x1, y0, z1, D));
   const T = X.THREE, mk = new T.Mesh(new T.PlaneGeometry(x1 - x0, z1 - z0), Mt.y12mask); mk.rotation.x = -Math.PI / 2; mk.position.set((x0 + x1) / 2, F + 0.001, (z0 + z1) / 2); mk.renderOrder = MASK; mk.name = 'h135-cut'; D.add(mk);
 }
+/** the pit at night in the finished House: the Ulam's steps run over it, so its mouth is cut through their treads (the stone by day covers it; המחשה) */
+function nightPit(X, Mt, D) {
+  const T = X.THREE, g = new T.Group(), [x0, z0, x1, z1] = P.box, t = 0.3, xr = BOOK.s13.steps.xr, top = (x) => F + 0.5 * xr.filter((r) => x <= r).length, cuts = [x1, ...xr.filter((r) => r > x0 && r < x1).sort((a, b) => b - a), x0]; g.name = 'h135-night';
+  const mask = (w, h, x, y, z, up) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), Mt.y12mask); if (up) m.rotation.x = -Math.PI / 2; else m.rotation.y = Math.PI / 2; m.position.set(x, y, z); m.renderOrder = MASK; g.add(m); };
+  for (let i = 0; i < cuts.length - 1; i++) { const b = cuts[i], a = cuts[i + 1], y = top((a + b) / 2), w = b - a; if (w < 0.01) continue;
+    mask(w + 0.12, z1 - z0, (a + b) / 2, y + 0.03, (z0 + z1) / 2, true); if (i) mask(z1 - z0, y - top(b + 0.01) + 0.1, b + 0.04, (y + top(b + 0.01)) / 2, (z0 + z1) / 2, false);
+    cav(box(X, Mt.y12pitWall, a, F - 0.01, z0 - t, b, y - 0.002, z0, g)); cav(box(X, Mt.y12pitWall, a, F - 0.01, z1, b, y - 0.002, z1 + t, g)); }
+  cav(box(X, Mt.y12pitWall, x0 - t, F - 0.01, z0 - t, x0, top(x0) - 0.002, z1 + t, g)); cav(box(X, Mt.y12pitWall, x1, F - 0.01, z0 - t, x1 + t, top(x1) - 0.002, z1 + t, g));
+  g.visible = false; D.add(g); return g;
+}
+let STEP = null, stepWait = 0;
+/** do the Ulam's steps stand over the pit now? (asked each time: they are built after the laver, under their own stage's root) */
+const stepsOver = (X) => { let root = X.props.root; while (root.parent) root = root.parent; const live = () => { let p = STEP; while (p && p !== root) { if (!p.visible) return false; p = p.parent; } return !!p; };
+  if (STEP && live()) return true; if (stepWait-- > 0) return false; stepWait = 20; STEP = null; root.traverseVisible((o) => { if (!STEP && o.name === 'h136-step') STEP = o; }); return !!STEP; };
 function pit(X, Mt, D, st) {
   hole(X, D, P.box, P.floor, Mt.y12pitWall, Mt.y12pitFloor);
   // the low stone rim round it (a wall for him)
@@ -89,35 +106,39 @@ function basin(X, Mt, D, st) {
 }
 
 /* ───────── the kiyor, its seats and spigots ───────── */
-let SEATG0 = null, HOLEG0 = null;
+let SEATG0 = null, HOLEG0 = null, BALLG0 = null;
+const BALLG = (T) => BALLG0 || (BALLG0 = (() => { const g = new T.LatheGeometry([[0.1, -0.2], [0.22, -0.1], [0.23, 0], [0.19, 0.035], [0.15, 0.045], [0.12, 0.045]].map(([x, y]) => new T.Vector2(x, y)), 20); g.rotateZ(-Math.PI / 2); g.userData.shared = true; return g; })());   // (a rolled collar on the round bowl)
 const SEATG = (T) => SEATG0 || (SEATG0 = (() => { const g = new T.CylinderGeometry(0.15, 0.17, 0.08, 14); g.rotateZ(Math.PI / 2); return g; })());
 const HOLEG = (T) => HOLEG0 || (HOLEG0 = (() => { const g = new T.CircleGeometry(0.065, 12); g.rotateY(Math.PI / 2); return g; })());
 function kiyor(X, Mt, st) {
   const T = X.THREE, g = new T.Group(); g.name = 'h135-kiyor';
+  const good = kiyor12(() => { SH12.key = ''; jT = 0; }), R1 = good ? RIM : K.r1; if (good) g.add(SH12.rest ? finished(good) : good.bowl());
+  if (!good) {
   const geo = kiyorGeo(T), out = new T.Mesh(geo, Mt.y12copper), inn = new T.Mesh(geo, Mt.y12copperIn);
   out.castShadow = true; g.add(out); g.add(inn);
   const bot = new T.Mesh(new T.CircleGeometry(K.r0, 32), Mt.y12copperIn); bot.rotation.x = -Math.PI / 2; bot.position.y = 0.05; g.add(bot);
   const lip = new T.Mesh(new T.TorusGeometry(K.r1, 0.06, 6, 40), Mt.y12copper); lip.rotation.x = Math.PI / 2; lip.position.y = K.h; g.add(lip);
+  }
   // the sun ring and the moon ring, engraved inside (ChatGPT): the morning's full level and the evening's
-  const rIn = (y) => K.r0 + (K.r1 - K.r0) * Math.pow((y - K.y0) / K.h, 1.4) - 0.07;   // (tzevet-10: at 0.02 the engraved ring broke through the outer wall as a white dashed line)
-  for (const [y, m] of [[S12.rings.sun, Mt.y12ring], [S12.rings.moon, Mt.y12ringMoon]]) { const r = new T.Mesh(new T.TorusGeometry(rIn(y), 0.025, 4, 48), m); r.rotation.x = Math.PI / 2; r.position.y = y - K.y0; g.add(r); }
+  const rIn = good ? (y) => innerR(y - K.y0) : (y) => K.r0 + (K.r1 - K.r0) * Math.pow((y - K.y0) / K.h, 1.4) - 0.07;   // (tzevet-10: at 0.02 the engraved ring broke through the outer wall as a white dashed line)
+  for (const [y, m] of [[S12.rings.sun, Mt.y12ring], [S12.rings.moon, Mt.y12ringMoon]]) { const r = new T.Mesh(new T.TorusGeometry(rIn(y), good ? 0.03 : 0.025, 4, 48), m); r.rotation.x = Math.PI / 2; r.position.y = y - K.y0; g.add(r); }
   // the water inside (full to the sun ring by day; the evening's to the moon ring is the act's)
   const wm = new T.MeshStandardMaterial({ color: '#3E7E8C', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8 });
-  const water = new T.Mesh(new T.CircleGeometry(rIn(S12.rings.sun), 40), wm); water.rotation.x = -Math.PI / 2; water.position.y = S12.rings.sun - K.y0; water.name = 'h135-kiyor-water'; water.renderOrder = 4; g.add(water);
+  const water = new T.Mesh(new T.CircleGeometry(rIn(S12.rings.sun) + (good ? 0.03 : 0), 48), wm); water.rotation.x = -Math.PI / 2; water.position.y = S12.rings.sun - K.y0; water.name = 'h135-kiyor-water'; water.renderOrder = 4; g.add(water);
   g.userData.water = water; g.userData.rIn = rIn;
   // the two lugs the chains hold (spec v8 §13a: copper bars from the lip in to z ±1.9, right under the drum's grooves, and a ring)
-  for (const cz of MK.chains.z) { const dz = cz - K.z, sg = Math.sign(dz), Lb = K.r1 - Math.abs(dz) + 0.1, bar = new T.Mesh(new T.BoxGeometry(0.12, 0.08, Lb), Mt.y12copper); bar.position.set(0, K.h + 0.04, dz + (sg * (K.r1 - Math.abs(dz))) / 2); g.add(bar); const ring = new T.Mesh(new T.TorusGeometry(0.12, 0.035, 6, 12), Mt.y12copper); ring.rotation.y = Math.PI / 2; ring.position.set(0, K.h + 0.16, dz); g.add(ring); }
+  for (const cz of MK.chains.z) { const dz = cz - K.z, sg = Math.sign(dz), Lb = R1 - Math.abs(dz) + 0.1, bar = new T.Mesh(new T.BoxGeometry(0.12, 0.08, Lb), Mt.y12copper); bar.position.set(0, K.h + 0.04, dz + (sg * (R1 - Math.abs(dz))) / 2); g.add(bar); const ring = new T.Mesh(new T.TorusGeometry(0.12, 0.035, 6, 12), Mt.y12copper); ring.rotation.y = Math.PI / 2; ring.position.set(0, K.h + 0.16, dz); g.add(ring); }
   // the bands of the casting (the look: a thick foot ring, two raised bands, the rim rolled out — המחשה)
   const rAt = (k) => K.r0 + (K.r1 - K.r0) * Math.pow(k, 1.4);
-  for (const [k, t] of [[0.02, 0.09], [0.33, 0.035], [0.93, 0.04]]) { const b = new T.Mesh(new T.TorusGeometry(rAt(k) + 0.01, t, 6, 40), Mt.y12copper); b.rotation.x = Math.PI / 2; b.position.y = k * K.h; b.castShadow = true; g.add(b); }
+  if (!good) for (const [k, t] of [[0.02, 0.09], [0.33, 0.035], [0.93, 0.04]]) { const b = new T.Mesh(new T.TorusGeometry(rAt(k) + 0.01, t, 6, 40), Mt.y12copper); b.rotation.x = Math.PI / 2; b.position.y = k * K.h; b.castShadow = true; g.add(b); }
   // the twelve seats: a round copper collar on the wall each, its socket dark
-  for (const s of S12.seats) {
-    const a = s.bear * RAD, sm = new T.Mesh(SEATG(T), Mt.y12brass); sm.position.set(s.x - K.x + Math.cos(a) * 0.02, s.y - K.y0, s.z - K.z + Math.sin(a) * 0.02); sm.rotation.y = -a; g.add(sm);
+  if (!good || !SH12.rest) for (const s of S12.seats) {
+    const a = s.bear * RAD, sm = new T.Mesh(good ? BALLG(T) : SEATG(T), good ? good.mat : Mt.y12brass); sm.position.set(s.x - K.x + Math.cos(a) * 0.02, s.y - K.y0, s.z - K.z + Math.sin(a) * 0.02); sm.rotation.y = -a; g.add(sm);
     const ho = new T.Mesh(HOLEG(T), Mt.y12socket); ho.position.copy(sm.position); ho.position.x += Math.cos(a) * 0.045; ho.position.z += Math.sin(a) * 0.045; ho.rotation.y = -a; g.add(ho);
     if ((st.flaws || []).some((x) => x.f === 'dadim.scratch' && x.at === s.n)) { const sc = new T.Mesh(new T.BoxGeometry(0.02, 0.2, 0.05), Mt.y12scratch); sc.position.copy(sm.position); sc.position.x += Math.cos(a) * 0.09; sc.position.z += Math.sin(a) * 0.09; sc.rotation.y = -a + 0.5; sc.name = 'h135-scratch'; g.add(sc); }
   }
   // the dents (work 2): a dark patch low on the wall, one for each, round its foot
-  let nd = 0; for (const x of st.flaws || []) if (x.f === 'mukhni.dent') { const a = (200 + nd * 47) * RAD; const dm = new T.Mesh(new T.CircleGeometry(0.16, 10), Mt.y12dent); dm.position.set(Math.cos(a) * (K.r0 + 0.06), 0.4 + (nd % 3) * 0.3, Math.sin(a) * (K.r0 + 0.06)); dm.lookAt(Math.cos(a) * 9, dm.position.y, Math.sin(a) * 9); dm.name = 'h135-dent'; g.add(dm); nd++; }
+  let nd = 0; for (const x of st.flaws || []) if (x.f === 'mukhni.dent') { const a = (200 + nd * 47) * RAD; const dm = new T.Mesh(new T.CircleGeometry(0.16, 10), Mt.y12dent); dm.position.set(Math.cos(a) * ((good ? wallR(3.2 + (nd % 3) * 0.2) : K.r0) + (good ? 0.012 : 0.06)), good ? 3.2 + (nd % 3) * 0.2 : 0.4 + (nd % 3) * 0.3, Math.sin(a) * ((good ? wallR(3.2 + (nd % 3) * 0.2) : K.r0) + (good ? 0.012 : 0.06))); dm.lookAt(Math.cos(a) * 9, dm.position.y, Math.sin(a) * 9); dm.name = 'h135-dent'; g.add(dm); nd++; }
   g.position.set(K.x, K.y0, K.z);
   return g;
 }
@@ -134,6 +155,7 @@ function spigots(X, Mt, g, st, skip) {
 
 /* ───────── the mukhni ───────── */
 function mukhni(X, Mt, D) {
+  const etz = kanenet(() => { SH12.key = ''; jT = 0; }); if (etz) return mukhniEtz(etz, D, MK, F);   // ── kanenet ── (the real wheel, timbers and chains; without them or with ?kanenet=yashan, the drawn ones below)
   const T = X.THREE, R = {}, x = MK.x, [pz0, pz1] = MK.posts, w = MK.postW / 2, AX = MK.axle.y, WZ = MK.wheel.z;
   // the two posts on the pit's stone rim, a little over the axle; the double arm: two pairs of diagonal beams from each post to the axle
   for (const z of [pz0, pz1]) box(X, Mt.y12wood, x - w, F, z - w, x + w, AX + 0.6, z + w, D).name = 'h135-post';
@@ -188,14 +210,16 @@ function mukhni(X, Mt, D) {
 }
 function rack(X, Mt, D) {
   const T = X.THREE, [rx, rz] = S12.rack.at, y = S12.rack.y, r = S12.rack.r, knobs = [];
-  box(X, Mt.y12wood, rx - 0.12, F, rz - 0.12, rx + 0.12, y, rz + 0.12, D).name = 'h135-rack';
-  box(X, Mt.y12wood, rx - 0.15, y - 0.08, rz - r - 0.15, rx + 0.15, y + 0.06, rz + r + 0.15, D);
+  const etz = kanenet(); if (etz) rackEtz(etz, D, rx, rz, y, r, F); else box(X, Mt.y12wood, rx - 0.12, F, rz - 0.12, rx + 0.12, y, rz + 0.12, D).name = 'h135-rack';
+  if (!etz) box(X, Mt.y12wood, rx - 0.15, y - 0.08, rz - r - 0.15, rx + 0.15, y + 0.06, rz + r + 0.15, D);
   for (let i = 0; i < 12; i++) {
     const a = Math.PI * (0.05 + (0.9 * i) / 11), kx = rx - Math.sin(a) * 0.12, kz = rz - Math.cos(a) * r;
     const k = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.12, 10), Mt.y12woodL); k.position.set(kx, y + 0.12, kz); k.castShadow = true; D.add(k); knobs.push(k);
     // the rod along the kiyor's wall to its seat's plug (thin and light)
     const s = S12.seats[i], A = new T.Vector3(kx, y + 0.12, kz), B = new T.Vector3(s.x, s.y + 0.12, s.z), mid = A.clone().lerp(B, 0.5); mid.y = Math.max(A.y, B.y) + 0.3;
-    const c = new T.QuadraticBezierCurve3(A, mid, B), rod = new T.Mesh(new T.TubeGeometry(c, 10, 0.012, 4, false), Mt.y12woodL); rod.name = 'h135-rod'; D.add(rod); knobs[i].userData.rod = rod;
+    // (along the wall to its spout, not through the bowl)
+    const good = kiyor12(); let c = null; if (good) { const b = SH12.rest ? spoutBear((i + 6) % 12) : s.bear, a = ((b % 360) + 360) % 360, h = SH12.rest ? SPOUT.y + 0.24 : s.y - K.y0 + 0.24, r = wallR(h) + 0.05, p = [A, new T.Vector3(K.x - 2.75, K.y0 + h - 0.3, K.z + (kz - rz) * 0.5)], y = K.y0 + h + (i % 6) * 0.03; for (let q = 0; q <= 8; q++) { const t = (180 + (a - 180) * q / 8) * RAD; p.push(new T.Vector3(K.x + Math.cos(t) * r, y, K.z + Math.sin(t) * r)); } c = new T.CatmullRomCurve3(p); }
+    c = c || new T.QuadraticBezierCurve3(A, mid, B); const rod = new T.Mesh(new T.TubeGeometry(c, good ? 28 : 10, 0.012, 4, false), good ? Mt.y12woodD : Mt.y12woodL); rod.name = 'h135-rod'; D.add(rod); knobs[i].userData.rod = rod;
   }
   return knobs;
 }
@@ -235,21 +259,22 @@ function champion(X, Mt, D, won) {
   const [x, z] = S12.champion; if (OR) D.add(sealFoot(X.THREE, x, F, z)); else box(X, Mt.y12stone, x - 0.6, F, z - 0.6, x + 0.6, F + 1.4, z + 0.6, D).name = 'h135-seal';
   if (won) { const T = X.THREE, c = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.12, 20), Mt.y12gold); c.position.set(x, F + 1.48, z); D.add(c); }
 }
-function clear(G) { while (G.children.length) { const c = G.children[0]; G.remove(c); c.traverse && c.traverse((o) => { if (o.geometry && o.geometry !== (SH12.X && SH12.X.props.geo.box)) { try { o.geometry.dispose(); } catch (e) { /* */ } } if (o.material && o.material.map && o.material.map.isCanvasTexture) { try { o.material.map.dispose(); } catch (e) { /* */ } } }); } }
+function clear(G) { while (G.children.length) { const c = G.children[0]; G.remove(c); c.traverse && c.traverse((o) => { if (o.geometry && !o.geometry.userData.shared && o.geometry !== (SH12.X && SH12.X.props.geo.box)) { try { o.geometry.dispose(); } catch (e) { /* */ } } if (o.material && o.material.map && o.material.map.isCanvasTexture) { try { o.material.map.dispose(); } catch (e) { /* */ } } }); } }
 const lvShown = (M) => Math.max(1, Math.min(3, (M.levelsDone && M.levelsDone('dadim')) || 1));
 function sync(X, M) {
   if (!SH12.g || !M) return;
   const st = M.st, own = SH12.own;
-  const key = JSON.stringify([over(X, 'kodesh'), st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk]);
+  const key = JSON.stringify([over(X, 'kodesh'), st.done, st.spigots, st.trace ? st.trace.cells.length : 0, st.water, st.crews, st.flaws.length, Object.keys(own), lvShown(M), st.champion, st.sunk, !!SH12.rest, !!kiyor12()]);
   if (key === SH12.key) return; SH12.key = key;
   const D = SH12.g, Mt = mats12(X); clear(D);
   if (!SH12.W) SH12.W = createWater(X.THREE);
   pit(X, Mt, D, st);
-  const kg = kiyor(X, Mt, st); D.add(kg); cav(kg.children[0], 3);
+  const kg = kiyor(X, Mt, st); D.add(kg); if (kg.children[0].isMesh) cav(kg.children[0], 3);   // (an order on a group is another thing: the floor would be drawn over it)
+  if (SH12.rest && kiyor12()) { const s = new X.THREE.Group(); kan(X.THREE, s, K.x, K.z, F, K.y0, K.r0, P.box, stone); s.name = 'h135-stone'; D.add(s); SH12.stone = s; SH12.night = nightPit(X, Mt, D); } else SH12.stone = SH12.night = null;   // (by day it stands: planks over its pit, and a stone)
   kg.traverse((o) => { if (o.isMesh && o.renderOrder === 0) o.renderOrder = CAV + 0.03; });
   inCut(kg.userData.water, 2);
-  if (!own.spigots) spigots(X, Mt, kg, st, own.spigotsSkip);
-  const R = mukhni(X, Mt, D); R.kiyor = kg;
+  if (!own.spigots && !(SH12.rest && kiyor12())) spigots(X, Mt, kg, st, own.spigotsSkip);
+  const R = mukhni(X, Mt, D); R.kiyor = kg; for (const l of R.links || []) cav(l.o, 3); for (const c of R.chains || []) for (const m of [c.a, c.b, c.c]) cav(m, 3);   // ── kanenet ── (the chains go down into the pit with it: they ended at the floor)
   R.knobs = own.rack ? [] : rack(X, Mt, D);
   R.stations = own.stations ? [] : stations(X, Mt, D, lvShown(M));
   if (!own.basket && HERO_K < 1) { const [bx, bz] = S12.basket, b = wickerBasket(X.THREE, 0.46, 0.42), m = mound(X.THREE, 0.4, 0.14, '#B9B0A0', 2); m.position.y = 0.3; b.add(m); b.position.set(bx, F, bz); b.name = 'h135-basket'; D.add(b); } else if (!own.basket) { const [bx, bz] = S12.basket, T = X.THREE, b = new T.Mesh(new T.CylinderGeometry(0.42, 0.32, 0.36, 12), Mt.y10wood || Mt.y12wood); b.position.set(bx, F + 0.18, bz); b.castShadow = true; b.name = 'h135-basket'; D.add(b); }
@@ -263,6 +288,9 @@ function sync(X, M) {
 function pose() {
   const R = SH12.refs; if (!R) return;
   const d = SH12.d;
+  if (R.knobs && kiyor12()) for (const k of R.knobs) if (k.userData.rod) k.userData.rod.visible = d < 0.05;
+  if (SH12.stone) SH12.stone.visible = d < 0.05;
+  if (SH12.night) SH12.night.visible = d >= 0.05 && stepsOver(SH12.X);
   if (R.kiyor) { R.kiyor.position.y = K.y0 - d; R.kiyor.rotation.z = SH12.sway || 0; }
   if (R.axle) R.axle.rotation.z = -SH12.ang;
   const nW = 2 + 9 * Math.max(0, 1 - d / K.travel);   // (the coils still wound, continuous)
@@ -270,11 +298,12 @@ function pose() {
   if (R.shoe) R.shoe.position.x = R.shoe.userData.x0 - 0.12 * SH12.brake;
   // (the chain: from its groove's side of the drum down to its lug; two links of the drawing so that a slack chain bows out — spec v8:
   // the chains go taut and slack and the kiyor trembles a little as the load changes)
-  if (R.chains && R.kiyor) for (const c of R.chains) {
+  if ((R.chains || R.links) && R.kiyor) for (const c of R.chains || R.links) {
     const T = SH12.X.THREE, sd = c.userData.side, top = new T.Vector3(MK.x, MK.axle.y - MK.drum.rDraw, MK.chains.grooves[sd < 0 ? 0 : 1][0] + MK.chains.pitch * (nW - 0.5));
     const sw = SH12.sway || 0, hl = K.h + 0.16, bot = new T.Vector3(MK.x - hl * Math.sin(sw), K.y0 - d + hl * Math.cos(sw), c.userData.cz);
     const gd = new T.Vector3(MK.x, MK.chains.guideY, c.userData.cz);
     const sl = Math.max(0, Math.min(1, SH12.slack || 0)), mid = gd.clone().lerp(bot, 0.5); mid.x += sd * sl * 0.45; mid.z += sd * sl * 0.2; mid.y -= sl * 0.25;
+    if (R.links) { R.chain(c, [bot, mid, gd, top]); continue; }
     const put = (m, p, q) => { m.position.copy(p).lerp(q, 0.5); m.scale.set(1, Math.max(0.01, p.distanceTo(q)), 1); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), p.clone().sub(q).normalize()); };
     put(c.a, top, gd); put(c.b, gd, mid); put(c.c, mid, bot);
   }
@@ -312,11 +341,13 @@ export function wallsAt12(x, z, x0, z0) {
   return false;
 }
 function wallsSet(X) { try { const h = X.stages && X.stages.hero; if (h && h.twinExtra) h.twinExtra(wallsAt12); } catch (e) { /* */ } }
-function modelHide(X) { try { if (X.stages.stageOwn) X.stages.stageOwn('kiyor', true); } catch (e) { /* */ } }
+/** nobody walks into the pit: the crews go round it (crews.js borOut) */
+function borOut(X) { try { if (X.stages.borOut) X.stages.borOut({ x: K.x, z: K.z, r: 4.3 }); } catch (e) { /* */ } }
+function modelHide(X) { borOut(X); try { if (X.stages.stageOwn) X.stages.stageOwn('kiyor', true); } catch (e) { /* */ } }
 function build(X) { const g = new X.THREE.Group(); g.name = 'h135-site'; X.props.root.add(g); SH12.g = g; }
 
 export function initWorld(X) {
-  mats12(X); SH12.X = X; SH12.M = X.M;
+  mats12(X); SH12.X = X; SH12.M = X.M; SH12.rest = false;
   try { window.__H135_SH = SH12; } catch (e) { /* (the probes' eyes) */ }
   modelHide(X); floorSet(X); wallsSet(X);
   if (!SH12.g) build(X);
@@ -325,19 +356,24 @@ export function initWorld(X) {
   SH12.key = ''; sync(X, X.M);
 }
 let jT = 0;
+/** how far down the water's wheel has let the laver, 0 up … 1 in the pit (water.js mukhni); null = no such wheel here */
+function nightDown() { try { const s = globalThis.__T.water.state; return s.attached && Number.isFinite(s.lower) ? Math.max(0, Math.min(1, s.lower / 2.05)) : null; } catch (e) { return null; } }
 export function frameWorld(dt, X, loop) {
-  if (!SH12.X) return; SH12.M = X.M;
+  if (!SH12.X) return; const M = SH12.rest ? SH12.M : X.M; SH12.M = M;   // ── maavar ── (at rest X.M is another stage's, or none: the laver was never drawn again when its model came)
   const now = performance.now(); if (loop && now - (SH12.lastF || 0) < 80) return; if (!loop) SH12.lastF = now;
-  jT -= dt; if (jT <= 0) { jT = 0.4; modelHide(X); floorSet(X); wallsSet(X); sync(X, X.M); }
+  jT -= dt; if (jT <= 0) { jT = 0.4; modelHide(X); floorSet(X); wallsSet(X); sync(X, M); }
   // (no act holds the machine: the kiyor rises back slowly after a descent, or stays down while it is sunk for the night)
-  if (!SH12.hold) {
-    const st = X.M && X.M.st, want = st && st.sunk ? K.travel : 0;
+  // ── kiyor-bor ── (at rest the good laver goes with the water's own wheel: in its pit at night, raised before the first washing — Yoma 37a, Tamid 1:4)
+  const wl = SH12.rest && !SH12.hold && kiyor12() ? nightDown() : null;
+  if (wl !== null) { const d = wl * K.travel; SH12.ang += (d - SH12.d) * Math.PI * 2; SH12.d = d; }
+  else if (!SH12.hold) {
+    const st = M && M.st, want = st && st.sunk && !SH12.rest ? K.travel : 0;   // (sunk until the morning: in the stages after it, it is up again)
     if (Math.abs(SH12.d - want) > 1e-3) { const v = 0.6 * dt, dd = Math.max(-v, Math.min(v, want - SH12.d)); SH12.d += dd; SH12.ang += dd * Math.PI * 2; }
     SH12.brake = Math.max(0, SH12.brake - dt * 2);
   }
   if (SH12.W) SH12.W.tick(dt);
   pose();
 }
-export function restWorld(X, M) { mats12(X); SH12.X = X; SH12.M = M; modelHide(X); floorSet(X); wallsSet(X); if (!SH12.g) build(X); if (M && M.st && M.st.sunk) SH12.d = K.travel; SH12.key = ''; sync(X, M); try { if (!SH12.tick) { SH12.tick = true; const go = () => { try { frameWorld(1 / 60, SH12.X, true); } catch (e) { /* */ } if (SH12.restLoop) requestAnimationFrame(go); }; SH12.restLoop = true; requestAnimationFrame(go); } } catch (e) { /* */ } }
+export function restWorld(X, M) { mats12(X); SH12.X = X; SH12.M = M; SH12.rest = true; try { window.__H135_SH = SH12; } catch (e) { /* */ } modelHide(X); floorSet(X); wallsSet(X); if (!SH12.g) build(X); SH12.d = 0; SH12.key = ''; sync(X, M); try { if (!SH12.tick) { SH12.tick = true; const go = () => { try { frameWorld(1 / 60, SH12.X, true); } catch (e) { /* */ } if (SH12.restLoop) requestAnimationFrame(go); }; SH12.restLoop = true; requestAnimationFrame(go); } } catch (e) { /* */ } }
 export function finalWorld(X) { if (!SH12.X) return; SH12.key = ''; sync(X, X.M); }
 export { pose };

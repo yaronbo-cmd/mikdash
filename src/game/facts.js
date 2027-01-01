@@ -73,6 +73,11 @@ export function pickFact(list, { topic = '', stage = '', seen = new Set(), last 
 }
 
 export const BOOT_KEY = 'bh_fx_boot';
+/* ── uvdot (30.12.2026) ── what was shown, in the loading page (src/teina.js) or in the game, is kept in this browser under one name for every build and link:
+ * ירון 30.12: "שיהיה מעניין ולא יחזור על עצמו". The save's own list starts over with each new version; this one does not. */
+const SEEN_KEY = 'mikdash_uvdot';
+const seenEver = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const keepEver = (list) => { try { localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-2000))); } catch (e) { /* storage */ } };
 /** the game's rotation. G: () => the save; stage: () => the current stage id (the site in focus / the recommended one) */
 export function createFacts({ G, stage = () => '', store = null, rnd = Math.random } = {}) {
   function fx() {
@@ -87,10 +92,11 @@ export function createFacts({ G, stage = () => '', store = null, rnd = Math.rand
     const f = fx(), list = allFacts();
     if (!f || !list.length) return null;
     let st = ''; try { st = stage() || ''; } catch (e) { st = ''; }
-    const seen = new Set(f.seen);
+    let ever = seenEver(); const seen = new Set([...f.seen, ...ever]);   // ── uvdot ──
     const r = pickFact(list, { topic: String(topic || ''), stage: st, seen, last: f.last, rnd, stageTopics: stageTopics(topic && stageById(topic) ? topic : st) });
     if (!r.fact) return null;
-    if (r.reset.length) { const drop = new Set(r.reset); f.seen = f.seen.filter((id) => !drop.has(id)); }
+    if (r.reset.length) { const drop = new Set(r.reset); f.seen = f.seen.filter((id) => !drop.has(id)); ever = ever.filter((id) => !drop.has(id)); }
+    keepEver([...ever, r.fact.id]);   // ── uvdot ──
     f.seen.push(r.fact.id); if (f.seen.length > MAX_SEEN) f.seen.splice(0, f.seen.length - MAX_SEEN);
     f.last = r.fact.id; f.n = (f.n || 0) + 1;
     const o = r.fact;
@@ -103,6 +109,7 @@ export function createFacts({ G, stage = () => '', store = null, rnd = Math.rand
  *  its id waits in BOOT_KEY for the game (createFacts). el: the #load element. → the fact or null */
 export function bootFact(el, store = null, saveKey = 'bh_beta2') {
   if (!el || !el.querySelector) return null;
+  if (typeof window !== 'undefined' && window.__UVDA && !store) { try { localStorage.setItem(verKey(BOOT_KEY), window.__UVDA.id); } catch (e) { /* storage */ } return window.__UVDA; }   // ── uvdot ── the loading page shows them itself, since before this script came
   const get = (k) => { try { return store ? store.get(k) : localStorage.getItem(verKey(k)); } catch (e) { return null; } };   // ── b131 ── (verKey) ── /b131 ──
   const set = (k, v) => { try { if (store) store.set(k, v); else localStorage.setItem(verKey(k), v); } catch (e) { /* storage */ } };
   let seen = new Set(), last = '', stage = 'har';
@@ -114,10 +121,11 @@ export function bootFact(el, store = null, saveKey = 'bh_beta2') {
       if (b) stage = b.id; else if (g.st && g.st.har && g.st.har.done) stage = (STAGES.find((s) => !(g.st[s.id] && g.st[s.id].done)) || STAGES[0]).id;
     }
   } catch (e) { /* a fresh device */ }
+  if (!store) for (const id of seenEver()) seen.add(id);   // ── uvdot ──
   const prev = get(BOOT_KEY); if (prev) seen.add(prev);   // (a boot whose game never loaded)
   const r = pickFact(allFacts(), { stage, seen, last: prev || last, stageTopics: stageTopics(stage) });
   if (!r.fact) return null;
-  set(BOOT_KEY, r.fact.id);
+  set(BOOT_KEY, r.fact.id); if (!store) keepEver([...seenEver(), r.fact.id]);
   const inner = el.querySelector('.inner') || el;
   let box = inner.querySelector('.fx-boot');
   if (!box) {

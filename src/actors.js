@@ -20,6 +20,7 @@
 // Items: machta mizrak kaf bazach teni kuz flask limb salt log lamb oil trumpet bread torch cage kinor nevel cymbals
 // staff rope. "limb" is a neutral, non-anatomical portion on a small tray (PROJECT.md §2.9).
 // 1 unit = 1 amah; every model faces +z; no per-frame allocations.
+import { inRoom } from './game/olam/knisa-room.js';
 import { lump } from './game/olam/tnu-even.js';
 import { TZ5 } from './game/olam/tnu-tzevet.js';   // ── tzevet-5 ── (one switch: ?tzevet=0 = as before)
 import * as THREE from 'three';
@@ -498,10 +499,11 @@ export function createActors(ctx) {
     let ni = 0;
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
-      if (a.vis !== a.visT && instantVis) { a.vis = a.visT; if (a.vis === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }   // ── h120 ── (no figure drawn shrunk: shown or hidden at once) ── /h120 ──
-      if (a.vis !== a.visT) {
-        const dir = a.visT > a.vis ? 1 : -1; a.vis += dir * dt / 0.45;
-        if ((dir > 0 && a.vis >= a.visT) || (dir < 0 && a.vis <= a.visT)) { a.vis = a.visT; if (a.vis === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }
+      const vT = inRoom(a) ? 0 : a.visT; if (a.onHide && a.vis === 0 && a.visT === 0 && inRoom(a)) { const f = a.onHide; a.onHide = null; f(); }   // ── knisa ── (one who left for good while the room hid him still says so)
+      if (a.vis !== vT && instantVis) { a.vis = vT; if (a.vis === 0 && a.visT === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }   // ── h120 ── (no figure drawn shrunk: shown or hidden at once) ── /h120 ──
+      if (a.vis !== vT) {
+        const dir = vT > a.vis ? 1 : -1; a.vis += dir * dt / 0.45;
+        if ((dir > 0 && a.vis >= vT) || (dir < 0 && a.vis <= vT)) { a.vis = vT; if (a.vis === 0 && a.visT === 0 && a.onHide) { const f = a.onHide; a.onHide = null; f(); } }
       }
       a.keepOff = !!KEEP && (a.variant === 'pilgrim' || a.variant === 'woman') && !a.gang && !a.cast && a.x > KEEP[0] && a.x < KEEP[2] && a.z > KEEP[1] && a.z < KEEP[3];   // ── bitul 0–2 ── (a passer-by is not drawn inside a running act's ground, 70 amot round it: the physics eye saw a pilgrim standing in the giant's landing) ── /bitul ──
       if (ONLY !== null && older(a)) a.keepOff = true;

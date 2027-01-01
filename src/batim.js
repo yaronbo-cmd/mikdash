@@ -16,6 +16,7 @@ import { loadKli } from './game/dmuyot/kelim.js';
 import { BATIM, GROUPS, OLAM } from './game/world/ktovot.js';
 import { BOOK } from './game/world/grid.js';
 import { ROADS } from './game/dmuyot/chamorim.js';
+import { REAL, NOISE } from './look/teva.js';   // ── knisa ──
 import ATLAS from '../assets/olam/batim-atlas.webp';
 
 export const batimOn = () => { try { return !/[?&#]batim=0\b/.test(String(location.search) + String(location.hash)); } catch (e) { return true; } };
@@ -227,20 +228,20 @@ export const HOUSES = {
 const build = (key, D, lite) => { const g = new Geo(D, lite); HOUSES[key][2](g); return g.done(); };
 
 /* ───────── the stones: one material over a texture array ───────── */
-function stones(hq) {
-  const N = 512, data = new Uint8Array(N * N * 4 * 8), avg = [[214, 199, 172], [209, 193, 165], [196, 180, 152], [216, 203, 180], [178, 153, 124], [118, 98, 78], [196, 180, 150], [222, 209, 186]];
-  for (let l = 0; l < 8; l++) for (let i = 0, o = l * N * N * 4; i < N * N; i++, o += 4) { data[o] = avg[l][0]; data[o + 1] = avg[l][1]; data[o + 2] = avg[l][2]; data[o + 3] = 255; }
-  const tex = new THREE.DataArrayTexture(data, N, N, 8); tex.format = THREE.RGBAFormat; tex.type = THREE.UnsignedByteType; tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = hq ? 8 : 2; tex.needsUpdate = true;
-  try {
-    const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 2048, 1024); for (let l = 0; l < 8; l++) data.set(x.getImageData((l % 4) * N, (l >> 2) * N, N, N).data, l * N * N * 4); tex.needsUpdate = true; STATE.atlas = true; } catch (e) { STATE.err = String(e); } };
-    im.onerror = () => { STATE.err = 'atlas'; }; im.src = ATLAS;
-  } catch (e) { STATE.err = String(e); }
+let TEX = null;
+/** the low sun: what it does not meet is blue and dark (only from the far hill) */
+function sh2(mat) { const old = mat.onBeforeCompile; mat.onBeforeCompile = (sh, r) => { old(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+    #if NUM_DIR_LIGHTS > 0
+    if (uReal > .5) { float nl = max(0.0, dot(normal, directionalLights[0].direction)); outgoingLight *= mix(vec3(.50, .54, .66), vec3(1.10, 1.05, .98), smoothstep(.04, .6, nl)); }
+    #endif
+#include <opaque_fragment>`); }; }
+function stones(hq, farT) {   // (farT ── knisa ── the far houses, plain boxes until now: from the far hill they have windows, stains and shaded lanes)
+  const tex = TEX || (TEX = stoneTex(hq));
   const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.94 });
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uStones = { value: tex };
+    sh.uniforms.uStones = { value: tex }; sh.uniforms.uReal = REAL;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 aC; attribute vec4 iK; attribute vec3 iG; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; varying float vBY;
+      attribute vec4 aC; attribute vec4 iK; attribute vec3 iG; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; varying float vBY; varying vec4 vBR; uniform float uReal;
       vec3 cloth(float s) { s = floor(mod(s, 7.0)); return s < 1.0 ? vec3(.74,.30,.20) : s < 2.0 ? vec3(.86,.62,.28) : s < 3.0 ? vec3(.36,.45,.62) : s < 4.0 ? vec3(1.2,1.12,.98) : s < 5.0 ? vec3(.62,.40,.27) : s < 6.0 ? vec3(.48,.55,.32) : vec3(.60,.26,.34); }`)
       .replace('#include <color_vertex>', `
       { float l = aC.a, own = 0.0; vec3 c = aC.rgb / 180.0; vec3 sc = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)), an = abs(normal);
@@ -250,21 +251,41 @@ function stones(hq) {
         vec3 t = instanceColor; if (own < .5) t = mix(vec3(1.0), t, l < 3.5 || l > 6.5 ? .75 : l < 4.5 ? .5 : .15);
         float g = position.y - iG.x - iG.y * position.x - iG.z * position.z;           // the height over the ground right here: dark and earthy at the foot
         float k = smoothstep(-0.4, 2.8, g); c *= t * mix(vec3(.5, .45, .39), vec3(1.0), k);
-        vBC = c; vBU = vec3(u, l); vBY = own > .5 ? position.y : 9.0; vBW = vec2(uv.x * .19 + iK.z, uv.y * .23 + iK.w); }`);
+        vBC = c; vBU = vec3(u, l); vBY = own > .5 ? position.y : 9.0; vBW = vec2(uv.x * .19 + iK.z, uv.y * .23 + iK.w); vBR = vec4(normal.y, fract(iK.z * 7.31 + iK.w * 3.17), g, 0.0); if (uReal > .5) vBC *= mix(.34, 1.0, smoothstep(-.5, 9.0, g)); }`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      precision highp sampler2DArray; uniform sampler2DArray uStones; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; varying float vBY; float bL, bT;`)
+      precision highp sampler2DArray; uniform sampler2DArray uStones; varying vec3 vBC; varying vec3 vBU; varying vec2 vBW; varying float vBY; float bL, bT; varying vec4 vBR; uniform float uReal; ${NOISE}`)
       .replace('#include <map_fragment>', `
       { float l = vBY < -1.2 ? 2.0 : floor(vBU.z + .5); bT = l; vec3 q = texture(uStones, vec3(vBU.xy, l)).rgb; ${hq ? 'bL = dot(texture(uStones, vec3(vBU.xy, l), .7).rgb, vec3(.3, .5, .2));' : ''}
         ${hq ? 'float w = texture(uStones, vec3(vBW, 3.0)).g; q *= mix(1.0, .62 + w * .56, l < 3.5 || l > 6.5 ? 1.0 : .35);' : ''}
-        diffuseColor.rgb *= q * vBC * (1.0 - .45 * smoothstep(-2.2, -1.25, vBY) * step(vBY, -1.2)); }   // (under the threshold: a terrace wall of rough stones, with a shade under its ledge)`)
+        diffuseColor.rgb *= q * vBC * (1.0 - .45 * smoothstep(-2.2, -1.25, vBY) * step(vBY, -1.2)); }   // (under the threshold: a terrace wall of rough stones, with a shade under its ledge)
+      if (uReal > .5) { vec3 c = diffuseColor.rgb; float h = vBR.y, l = dot(c, vec3(.3, .59, .11)); vec2 p = vec2(vBU.x * 13.0, vBY);
+        c = mix(vec3(l) * mix(vec3(1.08, 1.0, .86), vec3(1.0, 1.0, .97), fract(h * 5.3)), c, .3 + .3 * fract(h * 9.7)); c *= .66 + .55 * fract(h * 3.7);   // (white lime, grey stone, honey stone: no two alike)
+        if (vBR.x < .5) { float a = tn2(vec2(p.x * .7, p.y * .11) + h * 40.0), b = tn2(p * .45 + h * 17.0); c *= (.74 + .4 * a) * (.84 + .3 * b);
+          ${farT ? `if (vBY < 8.99 || vBY > 9.01) { vec2 q = vec2(p.x / 3.7, (p.y - .3) / 4.7), i = floor(q), f = fract(q); float k = th2(i + floor(h * 97.0)), up = step(.5, i.y), w = mix(.13, .15, k), hh = mix(.12, .2, fract(k * 7.0));
+            vec2 d = abs(f - vec2(.5 + .2 * (fract(k * 13.0) - .5), .5)); float e = fwidth(q.x) * .6 + .01, win = smoothstep(w + e, w, d.x) * smoothstep(hh + e, hh, d.y) * step(k, up > .5 ? .55 : .3) * step(0.0, i.y);
+            c = mix(c, vec3(.05, .042, .036), win * .88); }` : ''} }
+        else c *= vec3(.80, .77, .74) * (.8 + .4 * tn2(vBU.xy * 6.0 + h * 9.0));
+        diffuseColor.rgb = c; }`)
       .replace('#include <color_fragment>', '');
     if (hq) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `
       { vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float l = bT, far = 1.0 - smoothstep(40.0, 190.0, vViewPosition.z);   // the relief of the stones, out of their own light and shade
         if (far > 0.0) { float hx = dot(texture(uStones, vec3(vBU.xy + dFdx(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL, hy = dot(texture(uStones, vec3(vBU.xy + dFdy(vBU.xy), l), .7).rgb, vec3(.3, .5, .2)) - bL;
         vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (hx * r1 + hy * r2) * .18 * far; normal = normalize(abs(det) * normal - g); } }`);
   };
-  mat.customProgramCacheKey = () => 'batim-' + (hq ? 1 : 0);
+  sh2(mat);
+  mat.customProgramCacheKey = () => 'batim-' + (hq ? 1 : 0) + (farT ? 'f' : '');
   return mat;
+}
+function stoneTex(hq) {
+  const N = 512, data = new Uint8Array(N * N * 4 * 8), avg = [[214, 199, 172], [209, 193, 165], [196, 180, 152], [216, 203, 180], [178, 153, 124], [118, 98, 78], [196, 180, 150], [222, 209, 186]];
+  for (let l = 0; l < 8; l++) for (let i = 0, o = l * N * N * 4; i < N * N; i++, o += 4) { data[o] = avg[l][0]; data[o + 1] = avg[l][1]; data[o + 2] = avg[l][2]; data[o + 3] = 255; }
+  const tex = new THREE.DataArrayTexture(data, N, N, 8); tex.format = THREE.RGBAFormat; tex.type = THREE.UnsignedByteType; tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = hq ? 8 : 2; tex.needsUpdate = true;
+  try {
+    const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 2048, 1024); for (let l = 0; l < 8; l++) data.set(x.getImageData((l % 4) * N, (l >> 2) * N, N, N).data, l * N * N * 4); tex.needsUpdate = true; STATE.atlas = true; } catch (e) { STATE.err = String(e); } };
+    im.onerror = () => { STATE.err = 'atlas'; }; im.src = ATLAS;
+  } catch (e) { STATE.err = String(e); }
+  return tex;
 }
 
 /* ───────── the layout ───────── */
@@ -349,11 +370,28 @@ export function plan(C, B = BATIM) {
   return out;
 }
 
+/** ── knisa ── a small quarter that stands in its own place and is drawn whole (no distances): rows of [x, z, turn, width, depth, house] → meshes */
+export function quarter(rows, seed, phone) {
+  const r = rng(seed), mat = stones(!phone), by = {}, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S3 = new THREE.Vector3(), out = [];
+  const TINT = [[1, 0.98, 0.94], [1.05, 1.0, 0.9], [0.9, 0.85, 0.78], [1.2, 1.18, 1.14], [1.0, 0.89, 0.77], [0.84, 0.82, 0.8], [1.14, 1.13, 1.12], [1.02, 0.87, 0.78]], W = [FIELD, WORN, ROUGH, ASH, PLAS, WORN];
+  for (const q of rows) (by[q[5]] = by[q[5]] || []).push(q);
+  for (const [key, L] of Object.entries(by)) {
+    const g = build(key, 1, phone), n = L.length, m = new THREE.InstancedMesh(g, mat, n), iK = new Float32Array(n * 4), iG = new Float32Array(n * 3), [half] = HOUSES[key]; m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
+    L.forEach(([x, z, ang, w, d], i) => {
+      const c = Math.cos(ang), s = Math.sin(ang), h = [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 1]].map(([u, v]) => ground(x + u * w / 2 * c + v * d / 2 * s, z - u * w / 2 * s + v * d / 2 * c)), y = Math.max(h[4], Math.max(h[2], h[3]) - 1.4) + 0.1, sy = 0.93 + r() * 0.2, t = TINT[Math.floor(r() * TINT.length)];
+      Q.setFromAxisAngle(UP, ang); m.setMatrixAt(i, M.compose(P.set(x, y, z), Q, S3.set(w / (2 * half), sy, d / 20))); m.instanceColor.array.set(t, i * 3); iK.set([W[Math.floor(r() * 6)], W[Math.floor(r() * 6)], r(), r()], i * 4);
+      iG.set([((h[0] + h[1] + h[2] + h[3]) / 4 - y) / sy, ((h[1] + h[2] - h[0] - h[3]) / 2) / (2 * half) / sy, ((h[2] + h[3] - h[0] - h[1]) / 2) / 20 / sy], i * 3);
+    });
+    g.setAttribute('iK', new THREE.InstancedBufferAttribute(iK, 4)); g.setAttribute('iG', new THREE.InstancedBufferAttribute(iG, 3)); m.frustumCulled = false; m.receiveShadow = false; m.castShadow = false; m.name = 'shchuna-' + key; out.push(m);
+  }
+  return out;
+}
+
 /* ───────── on the screen ───────── */
 const STATE = { atlas: false, err: null, houses: 0, seen: null };
 /** { scene, C, phone } → { lamps, smoke, courtTrees, meshes, count } (as city.js buildHouses gave) */
 export function buildBatim(scene, C, o = {}) {
-  const phone = !!o.phone, list = plan(C), mat = stones(!phone), keys = Object.keys(HOUSES), r = rng(515);
+  const phone = !!o.phone, list = plan(C), mat = stones(!phone), matF = stones(!phone, true), keys = Object.keys(HOUSES), r = rng(515);
   const NEAR = phone ? 95 : 210, MID = phone ? 270 : 600, REAL = phone ? 130 : 330;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   const lamps = [], smoke = [], courtTrees = [], mats = new Float32Array(list.length * 16);
@@ -366,7 +404,7 @@ export function buildBatim(scene, C, o = {}) {
     if (near ? r() < 0.55 : r() < 0.24) lamps.push(...loc((r() - 0.5) * 9, 3.6 + (r() < 0.4 ? q.H * 0.5 : 0), 10.3));
   });
   const cap = keys.map((k) => list.filter((q) => q.key === k).length), T = [2, 1, 0].map((D) => keys.map((k, i) => {   // T[tier][house]
-    const g = build(k, D, phone), n = cap[i], m = new THREE.InstancedMesh(g, mat, n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
+    const g = build(k, D, phone), n = cap[i], m = new THREE.InstancedMesh(g, D ? mat : matF, n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
     g.setAttribute('iK', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); g.setAttribute('iG', new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3));
     for (const a of [m.instanceMatrix, m.instanceColor, g.attributes.iK, g.attributes.iG]) a.setUsage(THREE.DynamicDrawUsage);
     m.count = 0; m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; m.matrixAutoUpdate = false; m.name = 'bayit-' + k + '-' + D; scene.add(m); return m;

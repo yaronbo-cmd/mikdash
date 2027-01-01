@@ -5,6 +5,7 @@
  */
 import { BOOK } from '../world/grid.js';
 import { mats10 } from '../h133/world.js';
+import { kiyor12 } from '../olam/kiyor12.js';   // ── maavar ── (the good laver's own spout)
 
 const S12 = BOOK.s12;
 export function mats12(X) {
@@ -54,6 +55,7 @@ export function spigotMesh(X) {
   const lip = new T.Mesh(new T.TorusGeometry(0.075, 0.018, 6, 14), M.y12copper); lip.rotation.y = Math.PI / 2; lip.position.x = 0.34; g.add(lip);
   const plug = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.12, 8), M.y12woodD); plug.position.set(0.12, 0.1, 0); g.add(plug); g.userData.plug = plug;
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+  const real = (p) => { g.remove(body, lip); g.add(p.spout()); plug.geometry.dispose(); plug.geometry = new T.CylinderGeometry(0.04, 0.03, 0.2, 10).translate(0, 0.06, 0); }, p = kiyor12(real); if (p) real(p);
   return g;
 }
 /** the big wooden wheel (the nut): rim, hub and spokes; local: lying flat, centre at the origin */
